@@ -74,7 +74,8 @@ const named = order && open.name ? t('open.named', { name: open.name }) : undefi
     {first && <span class="visually-hidden"> {t('open.newTab')}</span>}
   </a>
   {cookieKey && <p class="open-cookies">{cookieBefore}<strong>{cookieKey}</strong>{cookieAfter}</p>}
-  {then && <p class="open-then"><span class="open-n">3.</span> <Fragment set:html={renderInline(then, lang, 'then')} /></p>}
-  {then && <span class="open-n open-n-back">4.</span>}
+  {/* Numbered on after the keys (1 Copy, 2 Open, 3 then, 4 the way back); with no numbered key before, no numbers (walkthrough round 4: lesson 28's computer steps began a list at 3). */}
+  {then && <p class="open-then">{order && <><span class="open-n">{order + 1}.</span>{' '}</>}<Fragment set:html={renderInline(then, lang, 'then')} /></p>}
+  {then && order && <span class="open-n open-n-back">{order + 2}.</span>}
   <WayBack kind="tab" lang={lang} family={family} usual={usual} lead={first ? undefined : t('open.opens')} id="open-back" class="open-back" />
 </div>

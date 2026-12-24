@@ -229,7 +229,8 @@
       "android": "go to the home screen and press the browser.",
       "iphone": "go to the Home Screen and press Safari.",
       "iphoneOther": "go to the Home Screen and press the browser.",
-      "computer": "press the browser's icon at the bottom of the screen."
+      "computer": "press the browser's icon at the bottom of the screen, the one you opened this lesson with.",
+      "phoneOnly": "Do this on your phone: leave this lesson open on the computer and pick up your phone."
     },
     "icon": {
       "android": "the square with a number",

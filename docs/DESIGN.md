@@ -29,7 +29,7 @@ Big text and big keys stay: they help everyone, and they are never mentioned as 
 
 | Idea | Rule | Why |
 |---|---|---|
-| **The marker** | Amber is used for one thing per screen: the key to press next. It also marks "you are here" (current stone, current menu item, current learner). Nothing else is amber. On a step with "Open gmail.com" that key is the amber one until it is pressed; then "I did it, next" takes the amber back. | Like a highlighter on a paper manual: the eye finds the next action without reading. |
+| **The marker** | Amber is used for one thing per screen: the key to press next. It also marks "you are here" (current stone, current menu item, current learner). Nothing else is amber. On a step with "Open gmail.com" that key is the amber one until it is pressed; then "I did it, next" takes the amber back. Words to copy with no Open key after them: their "Copy" key is the amber one, then Next. | Like a highlighter on a paper manual: the eye finds the next action without reading. |
 | **Keys** | Everything you can press has a dark outline and a thick bottom edge, and sinks when pressed. Nothing else has them. | One sign for "this can be pressed", learned once on the first screen. No hover is needed to find out. |
 | **Stones** | Steps are a path of round stones: done = green with a tick (a step to read once opened, a step to do left with "Continue"), a step to do seen but not done = full grey, now = bigger, amber, with the number, not seen yet = hollow. Always next to the words "Step 3 of 8". | Shows how far it is without a percentage, and never by colour alone. A finished lesson is all green (owner, 2026-12-24: half grey read as "not finished"). Opened on step 6, steps 1 to 5 are hollow. |
 
@@ -397,7 +397,7 @@ word next to them is the name.
   closes it on this device for good (`<siteId>:come-back:v1`). Above the picture and the text, so
   it is read before the step sends the learner away (under the text it was two screens down). On a phone it takes the
   place of part of the picture: the picture shrinks as far as it may, and the card's title stands
-  on the first screen at every phone size, in every language (`tests/e2e/fold.spec.ts`). Closed,
+  on the first screen at every phone size, in every language, with the first line of the step's text still in sight under it (`tests/e2e/fold.spec.ts`). Closed,
   the picture takes its room back and the focus goes to it. On a Try it step (lessons 4, 6, 10 and
   12) the card follows the practice, right before the step's words: the practice never leaves the
   page, the real task after it does (look round 6: on a phone the card stood first and only the
@@ -1198,7 +1198,7 @@ is named "Ir aš moku · 3/8 …". The fold test now reads the iPhone's words on
 **Review round 6 (2026-12-17):** both ways between the tabs. The learner reads a step here and does
 it on the site, so a step in the site's tab starts with both ways and the site's name: "**Perjunkite
 į „Google“ skirtuką:** paspauskite ⧉ ir pasirinkite jį. Grįžkite taip pat – pasirinkite šią
-pamoką." A step with another app says what to do first, then "**Jei atidarėte kitą programėlę:**
+pamoką." A step with another app says what to do first, then "**Jei atidarėte kitą programą:**
 …" after its text. On a Try it step the Open key stays plain until the practice is finished.
 <img src="review/both-ways-2026-12-17.webp" alt="Three pairs of phone screens in Lithuanian, before with a grey frame, after with an amber one. Lesson 1 step 2: before, the line said only the way back; after, Perjunkite į Google skirtuką with both ways. Lesson 1 step 7: before, the line from an app stood under the title; after, the text comes first, then Jei atidarėte kitą programėlę. Lesson 5 step 1: before, the Open key under the text was amber before the practice was done; after, it is a plain key until then." width="800">
 

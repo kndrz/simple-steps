@@ -188,7 +188,7 @@
     "toTest": "Pasitikrinkite"
   },
   "comeBack": {
-    "text": "Palikite šią pamoką atvertą ir grįžkite čia.",
+    "text": "Palikite šią pamoką atvertą, tada grįžkite čia.",
     "how": "Kaip grįžti čia",
     "close": "Supratau"
   },
@@ -224,12 +224,13 @@
       "reopen": "Skirtuko nebėra? Atidaryti „{site}“ dar kartą"
     },
     "app": {
-      "label": "Jei atidarėte kitą programėlę:",
+      "label": "Jei atidarėte kitą programą:",
       "any": "vėl atidarykite naršyklę.",
       "android": "grįžkite į pradžios ekraną ir paspauskite naršyklę.",
       "iphone": "grįžkite į pradžios ekraną ir paspauskite „Safari“.",
       "iphoneOther": "grįžkite į pradžios ekraną ir paspauskite naršyklę.",
-      "computer": "paspauskite naršyklės ženkliuką ekrano apačioje."
+      "computer": "ekrano apačioje paspauskite naršyklės piktogramą – tą, kuria atidarėte šią pamoką.",
+      "phoneOnly": "Tai darykite telefonu: šią pamoką palikite atvertą kompiuteryje ir paimkite telefoną."
     },
     "icon": {
       "android": "kvadratėlį su skaičiumi",
@@ -276,7 +277,7 @@
       "computer": {
         "1": "Paspauskite šios pamokos skirtuką lango viršuje (1).",
         "2": "Į svetainę: paspauskite jos skirtuką šalia pamokos skirtuko (2).",
-        "3": "Esate kitoje programoje? Paspauskite naršyklės ženkliuką ekrano apačioje."
+        "3": "Esate kitoje programoje? Ekrano apačioje paspauskite naršyklės piktogramą."
       }
     }
   },

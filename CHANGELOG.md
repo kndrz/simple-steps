@@ -8,6 +8,15 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- **A lesson for phones only, read on a computer** (lesson 24, the camera): the line after a step that goes to
+  another app now says to do it on the phone and keep the lesson open on the computer (new `wayBack.app.phoneOnly`),
+  not to press the browser at the bottom of the computer's screen. Lithuanian says „programa“ and „piktograma“ on a
+  computer. The come-back card's keys stay 56px on a phone, and a test holds the step's first line in sight with it
+  open. Forks: translate `wayBack.app.phoneOnly`.
+- A step with words to copy and no Open key after them draws its **Copy** key amber, so the screen shows which key is next.
+- The lines after an Open key are numbered only after a numbered key (lesson 28's computer steps began a list at 3).
+- In a lesson for phones only, read on a computer, a step's **Copy** key stays plain and Next takes the amber: the
+  words are copied on the phone. The come-back card reads „Palikite šią pamoką atvertą, tada grįžkite čia.“
 - **Clearer level names.** The third level was called "New to AI" (lt "DI naujokams") but also holds lessons with
   no AI, such as browser extensions, so it is now **Confident steps** (lt "Drąsesni žingsniai"). The second level,
   **Everyday** (lt "Kasdien", which read as an adverb), is now **Everyday basics** (lt "Kasdieniai reikalai"). The summaries follow.
