@@ -61,12 +61,12 @@ const how = ai?.lesson !== from.slug ? ai?.lesson : undefined;
         </li>
         <li>
           <p>{t('help.ask')}</p>
-          <PromptCopy text={ask} lang={lang} textLang={lang} />
+          <PromptCopy text={ask} lang={lang} textLang={lang} id="prompt-help" />
         </li>
         <li>
           <p>{t('help.openAi', { name: ai.name })}</p>
           <a class="button button-secondary" href={ai.url} target="_blank" rel="noopener">
-            {t('help.openKey', { name: ai.name })}<ExternalLink class="icon" />
+            {t('help.openKey', { name: ai.name })}<ExternalLink class="icon" /><span class="visually-hidden"> {t('open.newTab')}</span>
           </a>
         </li>
       </ol>

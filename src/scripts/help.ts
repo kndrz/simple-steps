@@ -16,6 +16,8 @@ export function initHelp() {
   if (!canDialog(dialog)) return; // old browser: the link jumps to the section, which is fine
   dialog.className = 'sheet';
   dialog.setAttribute('aria-labelledby', 'help-title');
+  // In the sheet the dialog carries the name: the section inside it, named the same, would be said twice.
+  section.removeAttribute('aria-labelledby');
   const inner = document.createElement('div');
   inner.className = 'sheet-inner';
   dialog.append(inner);
