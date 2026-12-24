@@ -105,7 +105,7 @@ steps:
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Keistos žinutės dabar neturite? Spauskite **Praleisti šį žingsnį** ir sugrįžkite, kai gausite. Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
+    tip: Keistos žinutės dabar neturite? Praleiskite šį žingsnį ir sugrįžkite, kai gausite. Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
   - title: Dabar – jūsų žinutė
     kind: do
     only: [iphone]
@@ -119,7 +119,7 @@ steps:
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Keistos žinutės dabar neturite? Spauskite **Praleisti šį žingsnį** ir sugrįžkite, kai gausite. Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
+    tip: Keistos žinutės dabar neturite? Praleiskite šį žingsnį ir sugrįžkite, kai gausite. Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
   - title: Dabar – jūsų žinutė
     kind: do
     only: [windows, mac, chromebook]
@@ -131,7 +131,7 @@ steps:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Keistos žinutės dabar neturite? Spauskite **Praleisti šį žingsnį** ir sugrįžkite, kai gausite. „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd. Prašo prisijungti? Tinka nemokama paskyra.
+    tip: Keistos žinutės dabar neturite? Praleiskite šį žingsnį ir sugrįžkite, kai gausite. „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd. Prašo prisijungti? Tinka nemokama paskyra.
   - title: Prašo pinigų? Paskambinkite patys
     kind: read
     text: |

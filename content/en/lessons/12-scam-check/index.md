@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "75a2258893d2", practice: "220c76b97ffd"}
+translatedFrom: {lang: lt, source: "ae5274cad26b", practice: "220c76b97ffd"}
 countryChecked: [step 4 tip]
 order: 12
 group: safe
@@ -99,7 +99,7 @@ steps:
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
-    tip: Got no strange message right now? Press **Skip this step** and come back when you get one. A suspicious call? Just describe it to AI in your own words.
+    tip: Got no strange message right now? Skip this step and come back when you get one. A suspicious call? Just describe it to AI in your own words.
   - title: Now, a message of yours
     kind: do
     only: [iphone]
@@ -113,7 +113,7 @@ steps:
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
       marked: [+, Photo Library]
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
-    tip: Got no strange message right now? Press **Skip this step** and come back when you get one. A suspicious call? Just describe it to AI in your own words.
+    tip: Got no strange message right now? Skip this step and come back when you get one. A suspicious call? Just describe it to AI in your own words.
   - title: Now, a message of yours
     kind: do
     only: [windows, mac, chromebook]
@@ -125,7 +125,7 @@ steps:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send key with an arrow (2).'
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
-    tip: Got no strange message right now? Press **Skip this step** and come back when you get one. On a Mac, press Cmd instead of Ctrl. Asked to sign in? A free account will do.
+    tip: Got no strange message right now? Skip this step and come back when you get one. On a Mac, press Cmd instead of Ctrl. Asked to sign in? A free account will do.
   - title: Does it ask for money? Call them yourself
     kind: read
     text: |
