@@ -10,7 +10,7 @@
 id: 26-buy-cinema-ticket
 status: published
 countryChecked: [step 3 open]
-translatedFrom: {lang: lt, source: "a9dd890f1032", practice: "7881d6ad20b3"}
+translatedFrom: {lang: lt, source: "acc0e282c93e", practice: "7881d6ad20b3"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -78,7 +78,7 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Add the screenshot. Then hold your finger on the box, paste this question and send it.
+      Copy this question. To paste: hold your finger on the box and press “Paste”.
     prompt: I want to buy a cinema ticket. The screenshot shows my screen. What do I press next? Tell me one step at a time, in plain words.
     there: There, press **+** (1), **Photos** (2) and the screenshot. Paste the question, then the arrow.
     image:
@@ -91,7 +91,7 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Add the screenshot. Then hold your finger on the box, paste this question and send it.
+      Copy this question. To paste: hold your finger on the box and press “Paste”.
     prompt: I want to buy a cinema ticket. The screenshot shows my screen. What do I press next? Tell me one step at a time, in plain words.
     there: There, press **+** (1), **Photo Library** (2), the screenshot. Paste the question, then the arrow.
     image:

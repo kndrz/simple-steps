@@ -85,7 +85,7 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Pridėkite ekrano kopiją. Tada laukelyje palaikykite pirštą, įklijuokite šį klausimą ir nusiųskite.
+      Nukopijuokite šį klausimą. Įklijuoti: palaikykite pirštą laukelyje ir spauskite „Įklijuoti“.
     prompt: Noriu nusipirkti bilietą į kiną. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ir kopiją. Įklijuokite klausimą, tada rodyklę.
     image:
@@ -98,7 +98,7 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Pridėkite ekrano kopiją. Tada laukelyje palaikykite pirštą, įklijuokite šį klausimą ir nusiųskite.
+      Nukopijuokite šį klausimą. Įklijuoti: palaikykite pirštą laukelyje ir spauskite „Įklijuoti“.
     prompt: Noriu nusipirkti bilietą į kiną. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
     there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), kopiją. Įklijuokite klausimą, tada rodyklę.
     image:
@@ -121,7 +121,7 @@ steps:
     kind: do
     tabOf: 3
     text: |
-      Grįžkite į kino svetainę ir paspauskite, ką pasakė DI: seanso laiką, vėliau laisvą vietą (1) ir pirkimo mygtuką (2).
+      Grįžkite į kino svetainę ir paspauskite tai, ką pasakė DI: seanso laiką, vėliau laisvą vietą (1) ir pirkimo mygtuką (2).
 
       Vėl neaišku? Padarykite naują kopiją ir paklauskite to paties tame pokalbyje.
     image:

@@ -13,6 +13,8 @@ forks should read **Changed** and **Removed** before pulling).
   stands as a warning in the step, and the test's message is not only from a child. Lesson 26: step 3 asks for the
   screenshot that step 4 needs, a phone is told how to paste, the step texts are whole sentences, and the spam
   folder is called by its Gmail name.
+  Forks: lesson 12's country places are now `step 7 warning` (the police number) and `step 7 tip`; the old
+  `step 4 tip` pointed at another step. Update your `country:`/`countryChecked:` to match.
 - **A lesson for phones only, read on a computer** (lesson 24, the camera): the line after a step that goes to
   another app now says to do it on the phone and keep the lesson open on the computer (new `wayBack.app.phoneOnly`),
   not to press the browser at the bottom of the computer's screen. Lithuanian says „programa“ and „piktograma“ on a
