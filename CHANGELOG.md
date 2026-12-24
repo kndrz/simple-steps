@@ -8,6 +8,8 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- Back on a step by a detour's key back, the step says once: "You are back. Now do what you just learnt here, on
+  this step." (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - Lesson 28: Android and iPhone each see only their own menu line and drawing (steps 3 and 5 per phone).
   Saved ticks follow the new steps (migration `1766801300_devices_28`).
 - **A lesson for phones only, read on a computer** (lesson 24, the camera): the line after a step that goes to
