@@ -52,6 +52,8 @@ export function initVideos() {
     const broken = new Set<string>();
     const giveUp = () => {
       if (error) error.hidden = false;
+      // No file left: the video is stopped, so the key says Play (a failed source leaves it "not paused").
+      video.pause();
       sync();
     };
     video.addEventListener('error', () => {

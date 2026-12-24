@@ -24,7 +24,9 @@ forks should read **Changed** and **Removed** before pulling).
 ### Fixed
 - A video that played still said "The video did not load": the note now shows only when no file
   plays, after the other format was tried; Play and "Show me again" try once more after a failure.
-  The MP4 is offered first (every browser plays it).
+  The MP4 is offered first (every browser plays it). When no file plays, the key says Play.
+- The progress card with no lessons no longer has an empty list for a screen reader, and its name is
+  read once, not three times.
 
 ### Removed
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
