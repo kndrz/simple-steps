@@ -1576,16 +1576,6 @@ main:has(> .player) {
     flex: none;
     margin: 0;
   }
-  /* The words to copy: three lines in sight, the rest copied all the same (the key copies the whole). */
-  .prompt-text {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-  }
-  .prompt-text.is-open {
-    display: block;
-  }
   .example {
     padding: var(--s-2);
   }
@@ -1593,6 +1583,18 @@ main:has(> .player) {
   .example-chat {
     padding: var(--s-2) var(--s-3);
   }
+}
+/* The words to copy: three lines in sight on every screen, the rest copied all the same (the key
+   copies the whole; "Show all the text" unfolds them). On a 1366×768 laptop a four-line contract
+   pushed line 3 under Back / Next (prewalk of PR 70, lesson 11). */
+.prompt-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.prompt-text.is-open {
+  display: block;
 }
 .open-then {
   margin: var(--s-2) 0 0;

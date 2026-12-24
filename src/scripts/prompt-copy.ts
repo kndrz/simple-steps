@@ -5,7 +5,7 @@
  * unfolded and selected, and a calm line in sight says how to copy them by hand: on a touch screen
  * hold a finger on them, with a keyboard Ctrl and C. Without JavaScript the key stays hidden.
  *
- * Folded to three lines on a narrow screen (player.css): "Show all the text" unfolds them, a real
+ * Folded to three lines on every screen (player.css): "Show all the text" unfolds them, a real
  * button (Enter, Space, aria-expanded), in sight only while lines are hidden. Pressing the words
  * themselves still unfolds them for a finger or a mouse.
  */
