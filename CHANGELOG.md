@@ -13,6 +13,9 @@ forks should read **Changed** and **Removed** before pulling).
   itself and stands under the words.
 
 ### Changed
+- Lessons 12 and 26 ask which device you have. A computer gets its own steps and pictures (paste with Ctrl and V,
+  and the screenshot is pasted before the question is typed, so it is not lost); Android and iPhone each see only
+  their own menu. Lesson 12's own-message step links to the screenshot lesson. Saved ticks follow the new steps.
 - **"Stuck?" → "How do I take a screenshot?" is now a detour** to lesson 31 (`askAi.lesson` in
   `site.config.yaml`, was lesson 28) in the same tab: its last key says "Back to step 3" and lands
   on the very step the learner left; opened on its own, lesson 31 ends as usual. A detour taken

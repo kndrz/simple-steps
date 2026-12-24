@@ -8,8 +8,8 @@ import { expect, type Page, test } from '@playwright/test';
 import { config, openStuck, tIn } from './helpers';
 
 const shot = config.askAi?.lesson;
-/** A step with no `detour:` of its own, in each language: the sheet's key is the only one. */
-const STEP = 'lessons/12-scam-check/2/';
+/** A step with no `detour:` of its own, in each language: the sheet's key is the only one (lesson 12's paste step, a phone's). */
+const STEP = 'lessons/12-scam-check/android/2/';
 const prefix = (lang: string) => (lang === config.defaultLocale ? '' : `${lang}/`);
 const langs = [config.defaultLocale, ...(config.locales as string[]).filter((l) => l !== config.defaultLocale && l === 'en')];
 const kept = () => Object.keys(sessionStorage).filter((k) => k.endsWith(':detour'));

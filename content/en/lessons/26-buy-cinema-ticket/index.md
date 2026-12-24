@@ -4,11 +4,13 @@
 # 2026-12-23: a cookie window with Accept all / Choose / Reject, a city, a row of days, films with their times).
 # Translating: step 3's Open key is the place for your country's biggest cinema chain (country: step 3 open). Give it
 # its own name (name:), say that name in step 3's text, and add its cookie window to meta.cookieWindows.
+# Step 4 is written per device (beginner walk, 2026-12-24): on a computer the screenshot is on the clipboard, so the
+# question is typed, not copied: copying it would replace the screenshot.
 # Step 1's chat is an example written in advance: what an AI app would answer (docs/DECISIONS.md 005).
 id: 26-buy-cinema-ticket
 status: published
 countryChecked: [step 3 open]
-translatedFrom: {lang: lt, source: "dff6c56d2aab", practice: "7756bb6e64e3"}
+translatedFrom: {lang: lt, source: "4722eb64255a", practice: "7756bb6e64e3"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -20,6 +22,7 @@ level: confident
 ai-stage: ask
 teaches: [buy-ticket]
 uses: [screenshot, ask-ai]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Open a cinema's website. Not sure what to press? Take a screenshot.
   - 'Press **Open chatgpt.com**, add the screenshot and ask: “What do I press next? Tell me one step at a time.”'
@@ -72,16 +75,41 @@ steps:
     tip: Any cinema works, the order is the same.
   - title: Ask AI what to press
     kind: do
+    only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Add the screenshot and send this question.
     prompt: I want to buy a cinema ticket. The picture is my screen. What do I press next? Tell me one step at a time, in plain words.
-    there: There press **+** (1), **Photos** (2) or **Photo Library** (3), choose the screenshot, paste the question, then the arrow.
+    there: There press **+** (1), **Photos** (2), choose the screenshot. Paste the question, then the arrow.
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Two phones with ChatGPT. On the left, Android: 1 the plus, 2 the second line of its menu, with a picture. On the right, iPhone: 1 its plus, 3 the first line of its menu, with a picture.'
-      marked: [+, Photos, Photo Library]
-    tip: 'On a computer, paste the screenshot first: click the box, Ctrl and V (on a Mac, Cmd and V). Only then copy the question.'
+      src: media/shared/chatgpt/phone-plus-android.svg
+      alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
+      marked: [+, Photos]
+    tip: In a phone's browser you can add a picture without an account.
+  - title: Ask AI what to press
+    kind: do
+    only: [iphone]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Add the screenshot and send this question.
+    prompt: I want to buy a cinema ticket. The picture is my screen. What do I press next? Tell me one step at a time, in plain words.
+    there: There press **+** (1), **Photo Library** (2), choose the screenshot. Paste the question, then the arrow.
+    image:
+      src: media/shared/chatgpt/phone-plus-iphone.svg
+      alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
+      marked: [+, Photo Library]
+    tip: In a phone's browser you can add a picture without an account.
+  - title: Ask AI what to press
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Your computer already holds the screenshot. Paste it and type: **What do I press next? Tell me one step at a time.**
+    there: There click the box, Ctrl and V, type the question (1), then the arrow (2).
+    image:
+      src: media/shared/chatgpt/photo-question.svg
+      alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send key with an arrow (2).'
+    tip: On a Mac, press Cmd instead of Ctrl. Asked to sign in? A free account will do.
   - title: Do what AI says
     kind: do
     tabOf: 3
