@@ -31,7 +31,7 @@
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "22ee41651817", practice: "60a48f408d7b"}
+translatedFrom: {lang: lt, source: "dacdbb606978", practice: "60a48f408d7b"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -46,9 +46,9 @@ reviewed: 2026-12-20
 short:
   - For a beginner the four big AI apps do much the same. Pick one and start. You can change at any time.
   - 'You do not want to compare? [Start with ChatGPT](lesson:16-chatgpt). It is the best known, and in many countries it works without an account.'
-  - You have a Google account (an Android phone, Gmail)? Choose [Gemini](lesson:17-gemini). You sign in to Windows or Outlook? Choose [Copilot](lesson:19-copilot).
+  - You have a Google account (an Android phone, Gmail)? Choose [Gemini](lesson:17-gemini). You have a Microsoft account (Outlook mail)? Choose [Copilot](lesson:19-copilot).
   - The free version is enough. Close every offer to pay.
-  - In any of them, switch off the settings that let the app learn from your chats and remember them.
+  - Whichever you choose, switch off the settings that let it learn from your chats and remember them.
 explain:
   image: media/shared/explain/four-counters.svg
   alt: 'A hall with four counters side by side. Behind each stands the same kind of helper, under a sign with a plain shape: a circle, a square, a triangle, a diamond. A person looks at them.'
@@ -87,15 +87,15 @@ steps:
   - title: Or choose by what you already have
     kind: read
     text: |
-      1. You have a Google account (Android, Gmail): [Gemini](lesson:17-gemini).
-      2. You sign in to your own Windows or Outlook: [Copilot](lesson:19-copilot).
-      3. You have neither, or are not sure: [ChatGPT](lesson:16-chatgpt).
+      1. You have a Google account (an Android phone, Gmail): Gemini.
+      2. You have a Microsoft account (you sign in to Outlook mail): Copilot.
+      3. You have neither, or are not sure: ChatGPT.
 
-      Several fit? Any one will do. Open it with the button in its lesson.
+      Several fit? Choose any one. You find its lesson in the list of lessons.
     image:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Three cases, each with an arrow down to the name of an app. 1: a phone with an envelope, Gemini. 2: a desktop computer, Copilot. 3: a browser window, ChatGPT.'
-    tip: 'With an account you already have, you do not need to sign up. Signing in to Windows or Outlook usually means a Microsoft account. A work account belongs to your employer: do not use it for private questions.'
+    tip: 'With an account you already have, you do not need to sign up again. A work account belongs to your employer: do not use it for private questions.'
   - title: What each one asks of you
     kind: read
     text: |
@@ -120,16 +120,16 @@ steps:
       alt: An AI app covered by an offer with a star and coins. The wide pay button has a red cross next to it. The small cross that closes the offer is circled.
     tip: The free version has a limit. After many questions the app asks you to wait, or its answers get simpler. Come back in a few hours, or ask in another app in the meantime.
     warning: A free version never needs your bank card. A page that asks for your card is selling something, or it is a fake.
-  - title: The switches and one rule
+  - title: Two things for when you use it
     kind: read
     text: |
-      In the settings, turn off the switches that let the app learn from your chats and remember them. Each app's lesson shows where.
+      Once you start using an app, turn off the switches in its settings that let it learn from your chats and remember them. That app's lesson shows where. Nothing to do now.
 
-      There is no need to send AI your passwords or card PINs.
+      Never type your passwords or card PINs into an AI app.
     image:
       src: media/shared/ai-basics/training-off.svg
       alt: A list of settings in an AI app. The middle one, about learning from your chats, has its switch still on, and circled.
-  - title: Ask two of them
+  - title: Ask ChatGPT
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -145,12 +145,12 @@ steps:
     text: |
       Press **Open copilot.com** and ask exactly the same question. A strip about cookies? Press **Reject**.
 
-      You see “Sign into Copilot”? Press nothing there: stay with ChatGPT and press **Finish**. Otherwise choose the app whose answer you understood at once.
+      If Copilot shows only “Sign into Copilot”, press nothing there: your choice is ChatGPT. If both answered, choose the app whose answer you understood at once.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: The same question, ringed at the top, with arrows to two phones. Each shows a different answer. Neither one is marked. You choose.
       marked: [same question]
-    tip: 'Copilot asks some visitors to sign in with a Microsoft account first: [the Copilot lesson](lesson:19-copilot) shows how.'
+    tip: You do not need an account. Copilot asks you to sign in? Choose ChatGPT.
 ---
 Nobody pays to be named in this lesson, and this website earns nothing from your choice.
 
