@@ -143,7 +143,8 @@ forks should read **Changed** and **Removed** before pulling).
   one block per device's step. Forks: new `practice.parts.tabs` and `practice.screens.tabs` words.
 - Lesson 0's tab drawings on phones show the site's icon and the globe twice as big; the come-back
   line names "the lesson's tab", and Safari's says where ⋯ is. Forks: FORKING.md says those drawings
-  carry the logo. Lithuanian: the site's icon is „svetainės piktograma" everywhere.
+  carry the logo. Lithuanian: the site's icon is „svetainės piktograma" everywhere. Step 3: grey circles are
+  "not done yet" (steps ahead are grey too, so not "skipped").
 - **Lesson 0, the tab step:** says what a tab is, and the drawings show which tab is which: this
   lesson's tab carries the site's own icon, the other website's a globe; the tabs square carries
   no number (it read as "2 1" beside marker 1). Check question 1 fits computers too.
