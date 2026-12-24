@@ -3,7 +3,7 @@
 # Facts checked 2026-12-24:
 # - Android: "Open your device's Settings app. Tap Network & internet, then Internet. Tap a listed network. Networks
 #   that require a password have a lock icon"; "tap Connect" (https://support.google.com/android/answer/9075847).
-#   Makers name the way to that line differently, so the step teaches searching, as lesson 27 does (the magnifier
+#   Makers name the way to that line differently, so the step teaches searching, as lesson 27 does (the magnifying glass
 #   in Settings).
 # - iPhone: "In Settings, tap Wi-Fi, then turn on Wi-Fi. Tap the name of the Wi-Fi network that you want to join",
 #   enter the password if asked; connected: a blue checkmark next to the name and the Wi-Fi icon in the upper corner
@@ -31,7 +31,7 @@ teaches: [connect-wifi]
 platforms: [android, iphone]
 short:
   - At home, the network's name and password are often on a sticker on the router (the internet box). As a guest, ask your hosts.
-  - On an Android phone, open **Settings**, press the magnifier, type Wi-Fi and press the first line **Wi-Fi**.
+  - On an Android phone, open **Settings**, press the magnifying glass, type Wi-Fi and press the first line **Wi-Fi**.
   - On an iPhone, open **Settings** and press **Wi-Fi**.
   - Press the network's name and type the password.
   - A Wi-Fi sign, a few curved lines, at the top of the screen? Then you are connected. Next time, the phone connects by itself.
@@ -47,11 +47,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open **Settings** and press the magnifier (1). Type Wi-Fi and press the first line **Wi-Fi** (2).
+    text: Open **Settings** and press the magnifying glass (1). Type Wi-Fi and press the first line **Wi-Fi** (2).
     image:
       src: media/shared/wifi/android-open.svg
-      alt: 'Two phones. 1: at the top of Settings, the search box with a magnifier, circled. 2: in the search results, the line with the Wi-Fi sign, circled.'
-      marked: [magnifier, Wi-Fi]
+      alt: 'Two phones. 1: at the top of Settings, the search box with a magnifying glass, circled. 2: in the search results, the line with the Wi-Fi sign, circled.'
+      marked: [magnifying glass, Wi-Fi]
       unmarked: {Settings: earlier}
     tip: Wi-Fi is off? Turn on the switch at the top of the list.
   - title: Open the Wi-Fi list
