@@ -1,165 +1,31 @@
-# „Išbandykite čia“ 16-ajai pamokai (docs/LESSONS.md, "Try it"): 6 žingsnis, DI mokymo jungiklis.
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Ekrano užrašai – kaip
-# 6 žingsnyje (Nuostatos, Duomenų valdymas, Patobulinti modelį visiems): jūsų kalba juos rašykite taip,
-# kaip juos rodo „ChatGPT“ ir vadina jūsų pamoka. Kitų eilučių užrašai paimti iš „ChatGPT“ lietuviško
-# vertimo katalogo (2026-12-20), bet ekrane jų niekas nepatikrino.
-try:
-  step: 6
-  screen: settings
-  words:
-    pages:
-      - id: menu
-        title: Meniu
-        rows:
-          - id: new-chat
-            name: Naujas pokalbis
-            icon: message-circle
-          - id: find
-            name: Ieškoti pokalbių
-            icon: search
-          - id: chat-potatoes
-            name: Ką pagaminti iš bulvių?
-          - id: chat-plant
-            name: Koks čia augalas?
-          - id: name
-            name: Jūsų vardas
-            icon: user
-      - id: profile
-        title: Jūsų vardas
-        rows:
-          - id: profile-style
-            name: Pritaikomumas
-            icon: palette
-          - id: settings
-            name: Nuostatos
-            icon: settings
-          - id: help
-            name: Pagalba
-            icon: book-open
-          - id: log-out
-            name: Atsijungti
-            icon: log-out
-      - id: settings-page
-        title: Nuostatos
-        rows:
-          - id: general
-            name: Bendra
-            icon: settings
-          - id: notifications
-            name: Pranešimai
-            icon: bell
-          - id: style
-            name: Pritaikomumas
-            icon: palette
-          - id: data
-            name: Duomenų valdymas
-            icon: database
-          - id: security
-            name: Saugumas
-            icon: lock
-          - id: account
-            name: Paskyra
-            icon: user
-      - id: data-page
-        title: Duomenų valdymas
-        rows:
-          - id: improve
-            name: Patobulinti modelį visiems
-            switch: true
-          - id: links
-            name: Bendrinamos nuorodos
-          - id: archived
-            name: Archyvuoti pokalbiai
-          - id: archive-all
-            name: Archyvuoti visus pokalbius
-          - id: delete-all
-            name: Ištrinti visus pokalbius
-          - id: export
-            name: Eksportuoti duomenis
-  tasks:
-    - do: tap
-      target: name
-      show: menu
-      ask: Paspauskite savo vardą.
-      wrong:
-        new-chat: Taip pradedamas naujas pokalbis. Nustatymai – po jūsų vardu, paskutinėje eilutėje.
-      feedback:
-        right: Atsidaro mažas meniu.
-        again: Jūsų vardas – paskutinė meniu eilutė, su žmogaus ženklu.
-        hint: Paspauskite paskutinę eilutę, **Jūsų vardas**.
-    - do: tap
-      target: settings
-      show: profile
-      ask: Paspauskite **Nuostatos**.
-      wrong:
-        profile-style: Čia nustatoma, kaip jums atsakoma. Ieškokite eilutės su krumpliaračiu, **Nuostatos**.
-      feedback:
-        right: Atsidaro nustatymai.
-        again: Ieškokite eilutės su krumpliaračiu, **Nuostatos**.
-        hint: Tai antroji eilutė, su krumpliaračiu.
-    - do: tap
-      target: data
-      show: settings-page
-      ask: Paspauskite **Duomenų valdymas**.
-      wrong:
-        style: Čia nustatoma, kaip jums atsakoma. Mokymo jungiklis – skiltyje **Duomenų valdymas**.
-        security: Čia – slaptažodis ir prisijungimas. Mokymo jungiklis – skiltyje **Duomenų valdymas**.
-      feedback:
-        right: Atsidaro duomenų valdymas. Pirmoji eilutė – jungiklis.
-        again: Ieškokite eilutės su duomenų ženklu, **Duomenų valdymas**.
-        hint: Tai ketvirtoji eilutė.
-    - do: tap
-      target: improve
-      show: data-page
-      ask: Išjunkite **Patobulinti modelį visiems**.
-      wrong:
-        delete-all: Tai ištrintų visus jūsų pokalbius, o mokymas liktų įjungtas. Ieškokite eilutės su jungikliu.
-        archive-all: Archyvavimas pokalbius tik paslepia. Mokymą išjungia jungiklis pirmojoje eilutėje.
-      feedback:
-        right: Jungiklis išjungtas. Pokalbiai lieka, bet DI iš jų nebesimoko.
-        again: Mokymą išjungia jungiklis pirmojoje eilutėje.
-        hint: Paspauskite pirmąją eilutę, **Patobulinti modelį visiems**.
-  done:
-    text: 'Pratime mokymas išjungtas. Dabar tikrai, „ChatGPT“ skirtuke: paspauskite savo vardą, **Nuostatos**, **Duomenų valdymas**. Tada išjunkite **Patobulinti modelį visiems**.'
-
-# „Pasitikrinkite“ (docs/LESSONS.md, "Try it and Check yourself"): apie mintis, ne apie tikslius užrašus,
-# kurių prisijungus niekas nepatikrino. Verčiant: atsakymų tvarka, right: ir paveikslėliai lieka.
+# „Pasitikrinkite“ 16-ajai pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda
+# naują atvejį. Verčiant: verskite žodžius, palikite atsakymų tvarką, right: ir paveikslėlio failą. 1 klausimo žodžiai parašyti
+# be jūsų kalbos raidžių, kurių nėra tarp a–z (taip juos kartais užrašo diktavimas).
+# „Try it“ ekrano nėra: mokinys iškart klausia tikro „ChatGPT“.
 check:
-  - question: Kitą savaitę norite vėl rasti savo pokalbius su „ChatGPT“. Ko reikia?
-    image:
-      src: media/shared/chatgpt/send.svg
-      alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-    answers:
-      - text: Nemokamos paskyros.
-        right: true
-        why: Ji išsaugo jūsų pokalbius, kad vėliau galėtumėte tęsti.
-      - text: Mokamo plano.
-        why: Mokėti nereikia. Pokalbius išsaugo ir nemokama paskyra.
-      - text: Nieko. „ChatGPT“ ir taip saugo visus pokalbius.
-        why: Be paskyros niekas neišsaugoma. Pirma užsiregistruokite nemokamai.
-  - question: Pasakėte klausimą į mikrofoną. Jūsų žodžiai dabar teksto laukelyje. Ką darote?
+  - question: 'Pasakėte klausimą, o laukelyje atsirado: „kaip iskepti obuoliu pyraga“. Ar taisyti?'
     image:
       src: media/shared/chatgpt/voice.svg
       alt: 'Du „ChatGPT“ puslapiai. Kairėje 1 žymi mikrofoną teksto laukelyje. Dešinėje, kol kalbate, laukelį užpildo banguota linija; 2 žymi apvalų mygtuką su kvadratėliu jo gale.'
     answers:
-      - text: Perskaitau, pataisau klaidingą žodį ir išsiunčiu.
+      - text: Ne, DI supranta ir be lietuviškų raidžių.
         right: true
-        why: Mikrofonas kartais žodį išgirsta klaidingai, ypač vardą. Greitas žvilgsnis apsaugo nuo keisto atsakymo.
-      - text: Iškart išsiunčiu. Jis niekada neklysta.
-        why: Kartais suklysta. Todėl žodžiai ir laukia laukelyje, kol juos patikrinsite.
-      - text: Ištrinu juos ir klausimą parašau.
-        why: Nereikia. Pataisykite tą vieną žodį ir išsiųskite.
-  - question: „ChatGPT“ nuostatose išjungiate apibrėžtą DI mokymo jungiklį. Kas pasikeičia?
-    image:
-      src: media/shared/chatgpt/settings.svg
-      alt: „ChatGPT“ nuostatos. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su duomenų ženklu. 4 – pirmasis jungiklis, dar įjungtas, apibrėžtas.
+        why: Žodžiai teisingi, trūksta tik lietuviškų raidžių. DI supras ir taip.
+      - text: Taip, kitaip neatsakys.
+        why: Atsakys. Taisyti verta tik neteisingą žodį.
+      - text: Pakartoju garsiau.
+        why: Nereikia. Žodžiai teisingi, DI juos supras.
+  - question: Sakėte „be cukraus“, o laukelyje – „su cukrumi“. Ką darote?
     answers:
-      - text: Jūsų pokalbiai nebenaudojami DI mokyti.
+      - text: Pataisau ir tik tada siunčiu.
         right: true
-        why: Tik tiek. Pokalbiai ir atsakymai lieka kaip buvę.
-      - text: Seni pokalbiai ištrinami.
-        why: Niekas neištrinama. Pokalbį ištrinate patys, pokalbių sąraše.
-      - text: Atsakymai pablogėja.
-        why: Atsakymai lieka tokie patys. Jungiklis skirtas tik mokymui.
-      - text: Nauji pokalbiai nebeišsaugomi.
-        why: Išsaugomi kaip anksčiau. Kad pokalbis neliktų sąraše, rinkitės laikiną pokalbį.
+        why: Neteisingas žodis keičia klausimą. Pataisę gausite tai, ko klausėte.
+      - text: Siunčiu, supras.
+        why: DI atsako į tai, kas parašyta. Gautumėte receptą su cukrumi.
+  - question: Klausėte „ChatGPT“ be paskyros. Ar rytoj rasite šį pokalbį?
+    answers:
+      - text: Ne, be paskyros jis neišsaugomas.
+        right: true
+        why: Pokalbiai išsaugomi tik prisijungus. Paskyra nemokama.
+      - text: Taip, jis lieka telefone.
+        why: Be paskyros pokalbis neišsaugomas niekur. Kitą kartą prisijunkite.
