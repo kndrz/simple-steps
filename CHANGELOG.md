@@ -15,6 +15,8 @@ forks should read **Changed** and **Removed** before pulling).
   open. Forks: translate `wayBack.app.phoneOnly`.
 - A step with words to copy and no Open key after them draws its **Copy** key amber, so the screen shows which key is next.
 - The lines after an Open key are numbered only after a numbered key (lesson 28's computer steps began a list at 3).
+- In a lesson for phones only, read on a computer, a step's **Copy** key stays plain and Next takes the amber: the
+  words are copied on the phone. The come-back card reads „Palikite šią pamoką atvertą, tada grįžkite čia.“
 - **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
   AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words

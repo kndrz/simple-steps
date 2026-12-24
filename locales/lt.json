@@ -186,7 +186,7 @@
     "toTest": "Pasitikrinkite"
   },
   "comeBack": {
-    "text": "Palikite šią pamoką atvertą ir grįžkite čia.",
+    "text": "Palikite šią pamoką atvertą, tada grįžkite čia.",
     "how": "Kaip grįžti čia",
     "close": "Supratau"
   },
@@ -228,7 +228,7 @@
       "iphone": "grįžkite į pradžios ekraną ir paspauskite „Safari“.",
       "iphoneOther": "grįžkite į pradžios ekraną ir paspauskite naršyklę.",
       "computer": "ekrano apačioje paspauskite naršyklės piktogramą – tą, kuria atidarėte šią pamoką.",
-      "phoneOnly": "Tai daroma telefonu: šią pamoką palikite atvertą kompiuteryje ir paimkite telefoną."
+      "phoneOnly": "Tai darykite telefonu: šią pamoką palikite atvertą kompiuteryje ir paimkite telefoną."
     },
     "icon": {
       "android": "kvadratėlį su skaičiumi",

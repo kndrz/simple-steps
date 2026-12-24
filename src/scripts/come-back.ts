@@ -1,6 +1,6 @@
 /**
- * The come-back card (src/components/ComeBack.astro, src/lib/come-back.ts): "Doing it on this phone
- * or computer? Keep this lesson open", under the step's title (on a "Try it" step after the
+ * The come-back card (src/components/ComeBack.astro, src/lib/come-back.ts): "Keep this lesson open,
+ * then come back here.", under the step's title (on a "Try it" step after the
  * practice, before the step's words). It waits hidden in the page and shows until the learner
  * presses "Got it"; from then on this device never shows it again. Its
  * "How to come back here" opens the drawing of the way back over the step, like "Not back here?

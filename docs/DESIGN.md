@@ -1198,7 +1198,7 @@ is named "Ir aš moku · 3/8 …". The fold test now reads the iPhone's words on
 **Review round 6 (2026-12-17):** both ways between the tabs. The learner reads a step here and does
 it on the site, so a step in the site's tab starts with both ways and the site's name: "**Perjunkite
 į „Google“ skirtuką:** paspauskite ⧉ ir pasirinkite jį. Grįžkite taip pat – pasirinkite šią
-pamoką." A step with another app says what to do first, then "**Jei atidarėte kitą programėlę:**
+pamoką." A step with another app says what to do first, then "**Jei atidarėte kitą programą:**
 …" after its text. On a Try it step the Open key stays plain until the practice is finished.
 <img src="review/both-ways-2026-12-17.webp" alt="Three pairs of phone screens in Lithuanian, before with a grey frame, after with an amber one. Lesson 1 step 2: before, the line said only the way back; after, Perjunkite į Google skirtuką with both ways. Lesson 1 step 7: before, the line from an app stood under the title; after, the text comes first, then Jei atidarėte kitą programėlę. Lesson 5 step 1: before, the Open key under the text was amber before the practice was done; after, it is a plain key until then." width="800">
 

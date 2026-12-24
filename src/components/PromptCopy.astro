@@ -24,12 +24,14 @@ interface Props {
   order?: number;
   /** The step's own words to send and no key follows (no Open): Copy is the amber key, and after it Next (src/scripts/prompt-copy.ts). */
   primary?: boolean;
+  /** The lesson is for phones only: read on a computer, the words are copied on the phone, so Copy stays plain there and Next takes the amber (src/scripts/prompt-copy.ts). */
+  phonesOnly?: boolean;
   /** Starts with the learner's device ("I use an Android phone."), said by src/scripts/prompt-copy.ts. */
   device?: boolean;
   /** Unique in the page: the step's box and the one in "Stuck?" stand on the same page. */
   id?: string;
 }
-const { text, lang, labelLang, textLang, order, primary = false, device = false, id = 'prompt-step' } = Astro.props;
+const { text, lang, labelLang, textLang, order, primary = false, phonesOnly = false, device = false, id = 'prompt-step' } = Astro.props;
 const t = makeT(lang);
 ---
 <div class="prompt" data-prompt>
@@ -55,6 +57,7 @@ const t = makeT(lang);
     class:list={['button prompt-copy', { 'button-secondary': !order && !primary }]}
     lang={labelLang}
     data-prompt-copy
+    data-phones-only={phonesOnly ? '' : undefined}
     data-copied={t('prompt.copied')}
     data-say={t('prompt.say')}
     data-failed={t('prompt.failed')}
