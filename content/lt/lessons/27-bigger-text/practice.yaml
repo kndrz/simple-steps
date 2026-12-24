@@ -1,6 +1,8 @@
 # „Pasitikrinkite“ 27 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): klausimai duoda naują pavyzdį ir
 # prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. Eilučių pavadinimus
-# imkite iš tų pačių šaltinių kaip pamokoje („Android“: Šrifto dydis).
+# imkite iš tų pačių šaltinių kaip pamokoje. 2 klausimas: paieškai užtenka žodžio „dydis“ – jis yra ir „Android“
+# eilutėje „Šrifto dydis“, ir „iPhone“ eilutėje „Teksto dydis“ (tikrame telefone nebandyta). 3 klausimas – pamokos
+# pabaigos sakinys: kelios programėlės dydį renkasi pačios (Google pagalba, žr. index.md).
 # „Try it“ ekrano nėra: raides mokinys didina tikrame telefone (2 ir 3 žingsniai).
 check:
   - question: Padidinote raides, bet žinutė nebetelpa į ekraną. Ką darote?
@@ -17,10 +19,19 @@ check:
         why: Tai nieko nepakeis. Raidžių dydį nustato slankiklis nustatymuose.
   - question: Kaimyno telefone nustatymai atrodo visai kitaip. Kaip rasite raidžių dydį?
     answers:
-      - text: Nustatymų viršuje paspaudžiu didinamąjį stiklą ir parašau „Šrifto dydis“.
+      - text: Nustatymuose paspaudžiu paiešką ir parašau „dydis“.
         right: true
         why: Paieška randa eilutę, kad ir kaip gamintojas sudėliojo nustatymus.
       - text: Spaudau eilutes iš eilės, kol rasiu.
         why: Taip ilgai ir lengva pasiklysti. Paieška randa eilutę iš karto.
       - text: Niekaip. Kiekvienam telefonui reikia savo pamokos.
         why: Nereikia. Paieška nustatymuose veikia beveik kiekviename telefone.
+  - question: Raidės padidėjo žinutėse, bet vienoje programėlėje liko mažos. Ką tai reiškia?
+    answers:
+      - text: Ta programėlė raidžių dydį pasirenka pati.
+        right: true
+        why: Taip būna. Dauguma programėlių paiso nustatymo, kelios – ne.
+      - text: Nustatymas neišsisaugojo, reikia viską daryti iš naujo.
+        why: Išsisaugojo – žinutėse raidės jau didesnės. Kartoti nereikia.
+      - text: Telefonas per senas didelėms raidėms.
+        why: Ne. Jei kitur raidės padidėjo, telefonas tai moka.
