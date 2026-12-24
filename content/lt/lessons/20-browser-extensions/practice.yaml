@@ -24,3 +24,12 @@ check:
         why: Taip dažnai ir atsiranda plėtiniai, rodantys reklamas. Uždarykite puslapį.
       - text: Įsidiegiu, o po filmo pašalinsiu.
         why: Kol plėtinys įdiegtas, jis mato jūsų puslapius. Geriau nediekite visai.
+  - question: Paieškos puslapis staiga pasikeitė ir rodo daug reklamų. Ką darote?
+    answers:
+      - text: Atsiveriu plėtinių sąrašą ir pašalinu tą, kurio neprisimenu.
+        right: true
+        why: Toks pokytis dažnai atsiranda su nepažįstamu plėtiniu. Pašalinus jį, reklamų sumažėja.
+      - text: Pakenčiu, taip turi būti.
+        why: Nereikia kentėti. Pažiūrėkite plėtinių sąrašą.
+      - text: Įsidiegiu dar vieną plėtinį reklamoms blokuoti.
+        why: Dar vienas nepažįstamas plėtinys gali tik pabloginti. Pirma pašalinkite tą, kurio nepažįstate.

@@ -56,7 +56,7 @@ steps:
     away: none
     prompt: Atvažiuosim penktadeni apie šešias.
     field: Įklijuokite ir pataisykite čia
-    text: Nukopijuokite sakinį ir įklijuokite jį žemiau. Bakstelėkite iškart už žodžio „penktadeni“ (1), ištrinkite jį rodykle su kryželiu (2) ir parašykite iš naujo.
+    text: Nukopijuokite sakinį ir įklijuokite žemiau. Bakstelėkite už žodžio „penktadeni“ (1), ištrinkite jį rodykle su kryželiu (2) ir parašykite teisingai.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'Užrašas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
@@ -67,11 +67,9 @@ steps:
     field: Jūsų atsakymas
     text: |
       Ana klausia: „Ar atvažiuosite šeštadienį?“ Parašykite jai atsakymą laukelyje žemiau.
-
-      Nerandate „š“? Palaikykite pirštą ant „s“.
     image:
       src: media/shared/basics/type-box.svg
       alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
-    tip: Klaviatūros nėra? Vieną kartą paspauskite laukelį. Kompiuterio lietuviškoje klaviatūroje „š“ ir kitos lietuviškos raidės yra skaičių eilutėje.
+    tip: Nerandate „š“? Palaikykite pirštą ant „s“. Klaviatūros nėra? Vieną kartą paspauskite laukelį. Kompiuterio lietuviškoje klaviatūroje „š“ ir kitos lietuviškos raidės yra skaičių eilutėje.
 ---
 Ištaisyti vieną žodį ir parašyti atsakymą prireiks kasdien: žinutėse, el. laiškuose ir rašant DI.
