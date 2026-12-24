@@ -54,7 +54,9 @@ too), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-l
      or a phone call (`call:` lines of `them:` and `me:`);
    - or `compare:` two or three things side by side, each with `why:` and `good:` true or false
      (passwords, search results, requests).
-   One of `example:`, `compare:` or a picture per step.
+   One of `example:`, `compare:` or a picture per step. A step for some devices only (`only:`) shows
+   that device's screen in a picture of its own and may keep its `example:` next to it (lesson 25:
+   the message to copy, and how each device copies it).
 2. **Do** the same, with the Do block, the same on every Do step:
    `prompt:` (box + **1. Copy**), `open:` (**2. Open „ChatGPT“**, named by `{name:}`), `there:` (3. what
    to do there, in one line: "Hold a finger in the box, press **Paste**, then the arrow."), and the

@@ -547,6 +547,38 @@ describe('lesson checks', () => {
     expect(forStatus(bare, 'draft').every((i) => i.level === 'warning')).toBe(true);
   });
 
+  it('example:, compare: and a picture: one per step, but a step with only: keeps its example next to its own picture (lesson 25)', () => {
+    const chat = { example: { got: { from: 'Anna', text: 'The new address is 12 Lime Street.' } } };
+    const screen = (src: string) => ({ image: { src, alt: 'x' } });
+    const two = (a: Record<string, unknown>, b: Record<string, unknown>) =>
+      lesson({
+        platforms: ['android', 'windows'],
+        steps: [a, b].map((s, i) => ({ title: `Copy ${i + 1}`, kind: 'read', text: 'Copy the message.', ...s })),
+      });
+    const found = (l: Lesson) => run(l).filter((i) => i.rule === 'example');
+    // Each device's way to copy, its screen drawn, the message to copy on the page.
+    const split = two(
+      { only: ['android'], ...chat, ...screen('media/shared/a.svg') },
+      { only: ['windows'], ...chat, ...screen('media/shared/marked.svg') },
+    );
+    expect(found(split)).toEqual([]);
+    // For every device: one of them.
+    const both = found(lesson({}, { ...chat, ...screen('media/shared/a.svg') }));
+    expect(both.map((i) => `${i.level} ${i.where}`)).toEqual(['error step 1']);
+    // compare: stays alone, with only: too.
+    const compare = {
+      compare: [
+        { text: 'A', why: 'B', good: true },
+        { text: 'C', why: 'D', good: false },
+      ],
+    };
+    const crowded = two(
+      { only: ['android'], ...compare, ...screen('media/shared/a.svg') },
+      { only: ['windows'], ...chat, ...screen('media/shared/marked.svg') },
+    );
+    expect(found(crowded).map((i) => `${i.level} ${i.where}`)).toEqual(['error step 1']);
+  });
+
   it('a step that teaches the tabs, Back or the address bar comes once per device, covering every device', () => {
     const own = (n: number) => ({ image: { src: `media/shared/${['a', 'marked', 'idea'][n]}.svg`, alt: 'x' } });
     const step = (s: Record<string, unknown>) => ({ title: 'Step', kind: 'do', text: 'Press **Next**.', ...own(1), ...s });
