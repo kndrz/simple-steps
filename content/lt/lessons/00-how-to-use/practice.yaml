@@ -22,13 +22,13 @@ try:
       - do: tap
         target: lesson
         show: grid
-        ask: Paspauskite skirtuką su šios svetainės ženkliuku.
+        ask: Paspauskite skirtuką su šios svetainės piktograma.
         wrong:
-          wiki: Šis, su gaubliu, – Vikipedija. Pamokos skirtukas – su šios svetainės ženkliuku.
+          wiki: Šis, su gaubliu, – Vikipedija. Pamokos skirtukas – su šios svetainės piktograma.
         feedback:
           right: Grįžote į pamoką.
-          again: Ieškokite skirtuko su šios svetainės ženkliuku.
-          hint: Tai pirmasis skirtukas, su geltonu ženkliuku.
+          again: Ieškokite skirtuko su šios svetainės piktograma.
+          hint: Tai pirmasis skirtukas, su geltona piktograma.
     done: { text: 'Taip grįšite visada. Dabar tikrai: paspauskite **Atidaryti lt.wikipedia.org**, tada grįžkite čia.', show: lesson }
   # iPhone (9): Safari's ⋯, All Tabs, then the open tabs side by side.
   - step: 9
@@ -59,13 +59,13 @@ try:
       - do: tap
         target: lesson
         show: grid
-        ask: Paspauskite skirtuką su šios svetainės ženkliuku.
+        ask: Paspauskite skirtuką su šios svetainės piktograma.
         wrong:
-          wiki: Šis, su gaubliu, – Vikipedija. Pamokos skirtukas – su šios svetainės ženkliuku.
+          wiki: Šis, su gaubliu, – Vikipedija. Pamokos skirtukas – su šios svetainės piktograma.
         feedback:
           right: Grįžote į pamoką.
-          again: Ieškokite skirtuko su šios svetainės ženkliuku.
-          hint: Tai pirmasis skirtukas, su geltonu ženkliuku.
+          again: Ieškokite skirtuko su šios svetainės piktograma.
+          hint: Tai pirmasis skirtukas, su geltona piktograma.
     done: { text: 'Taip grįšite visada. Dabar tikrai: paspauskite **Atidaryti lt.wikipedia.org**, tada grįžkite čia.', show: lesson }
   # A computer (10): the tabs along the top of the window.
   - step: 10

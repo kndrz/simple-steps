@@ -103,10 +103,10 @@ steps:
 
       Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
 
-      Grįžkite: paspauskite kvadratėlį viršuje (1), tada pamokos skirtuką su šios svetainės ženkliuku (2). Vikipedija – šalia (3).
+      Grįžkite: paspauskite kvadratėlį viršuje (1), tada pamokos skirtuką su šios svetainės piktograma (2). Vikipedija – šalia (3).
     image:
       src: media/shared/how-to-use/new-tab-android.svg
-      alt: 'Trys „Android“ telefonai. 1: apibrėžtas skirtukų kvadratėlis viršuje dešinėje. 2: pamokos skirtukas su šios svetainės ženkliuku. 3: kitos svetainės skirtukas su gaubliu. 4: programėlių sąrašas.'
+      alt: 'Trys „Android“ telefonai. 1: apibrėžtas skirtukų kvadratėlis viršuje dešinėje. 2: pamokos skirtukas su šios svetainės piktograma. 3: kitos svetainės skirtukas su gaubliu. 4: programėlių sąrašas.'
     tip: |
       Tokį mygtuką rasite daugelyje pamokų. Skirtukais grįšite, kad ir kiek puslapių svetainėje atvertumėte. Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje.
 
@@ -121,10 +121,10 @@ steps:
 
       Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
 
-      Grįžkite: paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir pamokos skirtuką su šios svetainės ženkliuku (3). Vikipedija – šalia (4).
+      Grįžkite: paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir pamokos skirtuką su šios svetainės piktograma (3). Vikipedija – šalia (4).
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
-      alt: 'Trys „iPhone“ telefonai. 1: apibrėžtas ⋯ apačioje, virš jo meniu. 2: eilutė su dviem kvadratėliais. 3: pamokos skirtukas su svetainės ženkliuku. 4: skirtukas su gaubliu. 5: programėlių sąrašas.'
+      alt: 'Trys „iPhone“ telefonai. 1: apibrėžtas ⋯ apačioje, virš jo meniu. 2: eilutė su dviem kvadratėliais. 3: pamokos skirtukas su svetainės piktograma. 4: skirtukas su gaubliu. 5: programėlių sąrašas.'
       marked: [⋯, Visi skirtukai]
     tip: |
       Tokį mygtuką rasite daugelyje pamokų. Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje: paspauskite reikiamą.
@@ -139,10 +139,10 @@ steps:
 
           Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
 
-          Grįžkite: paspauskite kvadratėlį apačioje (1), tada pamokos skirtuką su šios svetainės ženkliuku (2). Vikipedija – šalia (3).
+          Grįžkite: paspauskite kvadratėlį apačioje (1), tada pamokos skirtuką su šios svetainės piktograma (2). Vikipedija – šalia (3).
         image:
           src: media/shared/how-to-use/new-tab-iphone-other.svg
-          alt: 'Trys „iPhone“ telefonai. 1: apibrėžtas skirtukų kvadratėlis apatinėje juostoje. 2: pamokos skirtukas su šios svetainės ženkliuku. 3: kitos svetainės skirtukas su gaubliu. 4: programėlių sąrašas.'
+          alt: 'Trys „iPhone“ telefonai. 1: apibrėžtas skirtukų kvadratėlis apatinėje juostoje. 2: pamokos skirtukas su šios svetainės piktograma. 3: kitos svetainės skirtukas su gaubliu. 4: programėlių sąrašas.'
         tip: |
           Tokį mygtuką rasite daugelyje pamokų. Telefoną laikote gulsčiai? Kvadratėlis su skaičiumi yra juostoje viršuje.
 
