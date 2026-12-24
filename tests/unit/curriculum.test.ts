@@ -389,8 +389,8 @@ describe('the lessons of this project', () => {
     const order = Object.fromEntries(levels.map((l) => [l.id, short(suggestedOrder(l.id, lessons, levels))]));
     expect(order).toEqual({
       start: ['00', '04', '23', '24', '25', '27', '31'],
-      everyday: ['01', '02', '03', '22', '29', '30', '37', '36'],
-      confident: ['05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28'],
+      everyday: ['01', '02', '03', '22', '29', '30', '37'],
+      confident: ['05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '36'],
       advanced: ['06', '07', '08', '09', '10', '11', '14', '21'],
     });
   });
@@ -399,8 +399,8 @@ describe('the lessons of this project', () => {
     const { levels } = ladderOf(lang);
     // start: 00, 04, 23, 24, 25, 27, 31 · everyday: 01, 02, 03, 22, 29, 30, 36, 37 · confident: 05, 12, 13, 15 … 20, 26, 28 · advanced: 06 … 11, 14, 21
     const start = ['00', '04', '23', '24', '25', '27', '31'];
-    const everyday = ['01', '02', '03', '22', '29', '30', '37', '36'];
-    const path = [...start, ...everyday, '05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28'];
+    const everyday = ['01', '02', '03', '22', '29', '30', '37'];
+    const path = [...start, ...everyday, '05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '36'];
     expect(short(levelPath(lessonsOf(lang), levels))).toEqual([...path, '06', '07', '08', '09', '10', '11', '14', '21']);
   });
 

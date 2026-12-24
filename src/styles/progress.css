@@ -96,6 +96,12 @@
   background: var(--warn-soft);
   color: var(--warn-ink);
 }
+/* A question with nothing to lose ("Add the progress from this card? Nothing is deleted."): blue
+   (info), not the red that says "careful" (docs/DESIGN.md, colour roles). */
+.confirm-box-info {
+  background: var(--info-soft);
+  color: var(--info-ink);
+}
 .confirm-box p {
   margin-top: 0;
   font-weight: 700;

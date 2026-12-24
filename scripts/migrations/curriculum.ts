@@ -125,7 +125,7 @@ export const UPSTREAM: Record<string, Tags> = {
   '30-fake-ads': { level: 'everyday', group: 'safe', teaches: ['spot-fake-ad'], uses: ['spot-scam'] },
   '31-take-screenshot': { level: 'start', group: 'device', teaches: ['screenshot'], platforms: ['android', 'iphone', 'windows', 'mac'] },
   '36-photo-backup': {
-    level: 'everyday',
+    level: 'confident',
     group: 'device',
     teaches: ['photo-backup'],
     uses: ['email-address'],
