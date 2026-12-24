@@ -53,6 +53,9 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- **Lesson 46: save a battery that is running low** (level Everyday, topic Your device, Android and
+  iPhone). Battery Saver found by searching Settings (Android) or Settings › Battery (iPhone), then its
+  switch. Four steps, three minutes, with three check questions. New skill `battery-saver`.
 - **Plural forms in UI strings**, for any language: `{n, plural, one {# person} other {# people}}`
   (the plural part of ICU MessageFormat), picked with `Intl.PluralRules` on the pages and in their
   scripts (`src/lib/strings.ts` › `formatMessage`). Five strings use it (`who.full`, `who.nameHint`,

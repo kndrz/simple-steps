@@ -71,6 +71,7 @@ export const UPSTREAM: Record<string, { recipe: Recipe; kinds: string }> = {
   '38-check-shop': { recipe: 'stay-safe', kinds: 'read do do do do do do' },
   '39-find-way': { recipe: 'how-to', kinds: 'read do do do do do do' },
   '40-translate-photo': { recipe: 'how-to', kinds: 'read do do do do' },
+  '46-battery-saver': { recipe: 'how-to', kinds: 'read do do do do' },
 };
 
 /** The kinds of a lesson's steps from the table, or undefined when the lesson is not in it or its steps changed. */
