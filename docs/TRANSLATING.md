@@ -230,7 +230,13 @@ MessageFormat, and the site picks one by the number with the browser's own `Intl
   and "iki 10 žmonių"): write both anyway. `=0 {…}` matches one number exactly, if you want it.
 - Every slot of the template stays in your string, with no new ones: a unit test compares the slots
   and the forms of every language with `locales/en.json`
-  (`tests/unit/i18n.test.ts`) and names a form you left out.
+  (`tests/unit/i18n.test.ts`) and names a form you left out. A language with more forms than
+  English (Polish, Russian, Arabic …) starts with that test failing right after
+  `npm run new-locale`: the copied English strings have only `one` and `other`. It passes once
+  you write your language's forms in each plural string. `other` is always needed, even where only
+  fractions take it.
+- `#` is the number written your language's way (`Intl.NumberFormat`: "1,000" in English,
+  "1 000" in Lithuanian).
 - A count that has no plural part in the template is written so that no form is needed: a label
   before the number ("Steps: {n}", "Žingsnių: {n}") or a unit's abbreviation ("About {n} min.").
   Keep it that way in your language, or ask for a plural part in the template.

@@ -76,11 +76,14 @@ export function pluralParts(text: string): { name: string; forms: string[] }[] {
 /**
  * The plural forms a whole number can take in `lang` (Intl.PluralRules over 0 to 1000): what a
  * translator must write for a count. Lithuanian `many` is for fractions only, so it is not asked for.
+ * `other` is always asked for: ICU MessageFormat needs it, and in Polish or Russian no whole number
+ * falls in it (it is for fractions there), so the scan alone would leave it out.
  */
 export function pluralFormsFor(lang: string): string[] {
   const rules = new Intl.PluralRules(lang);
   const seen = new Set<string>();
   for (let n = 0; n <= 1000; n++) seen.add(rules.select(n));
+  seen.add('other');
   return [...seen];
 }
 
@@ -131,5 +134,12 @@ function pluralForm(lang: string, body: string, value: string | number | undefin
     category = n === 1 ? 'one' : 'other';
   }
   const form = forms.find((f) => f.key === `=${n}`) ?? forms.find((f) => f.key === category) ?? forms.find((f) => f.key === 'other');
-  return form ? formatMessage(lang, form.text.replace(/#/g, String(value)), vars) : String(value);
+  // `#` is the number as the language writes it (1 000 in Lithuanian, 1,000 in English).
+  let shown = String(value);
+  try {
+    if (Number.isFinite(n)) shown = new Intl.NumberFormat(lang).format(n);
+  } catch {
+    /* an unknown language: the number as it came */
+  }
+  return form ? formatMessage(lang, form.text.replace(/#/g, shown), vars) : shown;
 }

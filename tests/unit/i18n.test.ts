@@ -73,6 +73,12 @@ describe('UI strings', () => {
     expect(messageArgs(times)).toEqual(['left', 'name']);
     expect(pluralFormsFor('lt')).toEqual(expect.arrayContaining(['one', 'few', 'other']));
     expect(pluralFormsFor('lt')).not.toContain('many'); // fractions only
+    // ICU needs `other`; Polish and Russian put only fractions in it, so it is added, not scanned.
+    expect(pluralFormsFor('pl')).toEqual(expect.arrayContaining(['one', 'few', 'many', 'other']));
+    expect(pluralFormsFor('ru')).toContain('other');
+    expect(pluralFormsFor('en').sort()).toEqual(['one', 'other']);
+    // `#` is written as the language writes numbers.
+    expect(formatMessage('en', '{n, plural, one {# day} other {# days}}', { n: 1000 })).toBe('1,000 days');
   });
 
   it('every language uses the slots of en.json, and writes every plural form its language needs', () => {
