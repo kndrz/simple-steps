@@ -1291,8 +1291,9 @@ after it (`only:`) keeps its number, so its old tick stays on one device's versi
 copies it to the new version (`copied: [[4, 5]]`), or a learner who finished the lesson on the
 other device finds it unfinished there. A unit test asks for that row. Another one
 (`tests/unit/step-moves-shipped.test.ts`) lists every row in order: add the new row's line at the
-end of its list. It fails when a row that shipped moves or changes, for example when a merge puts
-a branch's new rows in front of rows that reached `main` first.
+end of its list. It fails when a row that shipped moves or changes; when a merge conflicts there,
+main's lines stay first. On a pull request, CI also checks that main's own rows come first,
+unchanged (`npm run step-moves:order`).
 
 ## Keeping facts fresh
 

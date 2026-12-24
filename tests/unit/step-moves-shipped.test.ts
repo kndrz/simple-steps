@@ -10,9 +10,13 @@
  * steps that came in (+) and copied ticks (=from>to). A new row goes at the END of STEP_MOVES, and
  * its line goes at the END of SHIPPED, in the same pull request. Merging main into a branch with
  * new rows: main's rows and lines stay where they are, and the branch's come after them. A fork
- * that deletes a row before its first deploy (moves.ts) deletes its line here too.
+ * that deletes a row before its first deploy (moves.ts) deletes its line here too. This file can
+ * only compare the rows with its own list, which a merge may have put in the wrong order as well:
+ * on a pull request, CI also compares them with main's own (scripts/step-moves-order.ts).
  */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { firstMoved, movesRows } from '../../scripts/step-moves-order';
 import { STEP_MOVES, type StepMove } from '../../src/lib/progress/moves';
 
 const line = (m: StepMove) =>
@@ -82,5 +86,37 @@ describe('step moves keep their order', () => {
   it('a new row is added at the end, and its line at the end of SHIPPED', () => {
     const added = STEP_MOVES.slice(SHIPPED.length).map(line);
     expect(added, 'add these lines at the end of SHIPPED (tests/unit/step-moves-shipped.test.ts)').toEqual([]);
+  });
+});
+
+describe("CI's check against main (scripts/step-moves-order.ts)", () => {
+  const rows = movesRows(readFileSync('src/lib/progress/moves.ts', 'utf8'));
+
+  it('reads every row of moves.ts, in order', () => {
+    expect(rows).toHaveLength(STEP_MOVES.length);
+    expect(rows.map((row) => row.match(/^\{id:'([^']*)',/)?.[1])).toEqual(STEP_MOVES.map((m) => m.id));
+  });
+
+  it("passes main's rows first with new ones after them, fails new ones in front", () => {
+    const main = rows.slice(0, -2);
+    const branch = rows.slice(-2);
+    expect(firstMoved(main, [...main, ...branch])).toBeUndefined();
+    expect(firstMoved(main, [...main.slice(0, -1), ...branch, ...main.slice(-1)])).toEqual({
+      row: main.length,
+      base: main.at(-1),
+      now: branch[0],
+    });
+    expect(firstMoved(main, main.slice(1))?.row).toBe(1);
+  });
+
+  it('a row that only changed its line breaks is the same row', () => {
+    const wrapped = movesRows(
+      "export const STEP_MOVES = [\n  {\n    id: 'a',\n    lesson: 'b',\n    removed: [1, 2],\n    inserted: [\n      3,\n    ],\n  },\n];",
+    );
+    const flat = movesRows("export const STEP_MOVES = [\n  { id: 'a', lesson: 'b', removed: [1, 2], inserted: [3] },\n];");
+    expect(wrapped).toEqual(flat);
+    expect(
+      firstMoved(flat, movesRows("export const STEP_MOVES = [\n  { id: 'a', lesson: 'b', removed: [1], inserted: [3] },\n];"))?.row,
+    ).toBe(1);
   });
 });

@@ -50,6 +50,11 @@ jobs:
       - name: Translation stamps after a squash merge
         if: github.event_name == 'pull_request'
         run: scripts/in-container.sh npm run i18n:status -- --strict --history HEAD^1
+      # main's step moves come first in the merged list, each unchanged: the unit test compares them with its list in
+      # the same tree, and a merge can put a branch's rows first in both (scripts/step-moves-order.ts).
+      - name: Step moves after a merge
+        if: github.event_name == 'pull_request'
+        run: scripts/in-container.sh npm run step-moves:order -- --base HEAD^1
       - name: npm run gate:rest (in the dev image)
         run: scripts/in-container.sh npm run gate:rest
         env:
