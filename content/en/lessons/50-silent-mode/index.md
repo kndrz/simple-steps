@@ -15,7 +15,7 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "cd795040c4b1", practice: "e6d71c9ff4ed"}
+translatedFrom: {lang: lt, source: "20b840cb65c7", practice: "e6d71c9ff4ed"}
 title: Silence your phone
 summary: At the doctor's, in a meeting or at the cinema, your phone should not ring. You silence it in a few seconds.
 minutes: 2
@@ -38,6 +38,7 @@ steps:
   - title: Silence it
     kind: do
     only: [android]
+    away: none
     text: |
       Press the volume button on the side (1). Above the slider that appears, press the bell (2). Choose the vibrating phone or the crossed-out bell (3).
     image:
@@ -47,6 +48,7 @@ steps:
   - title: Silence it
     kind: do
     only: [iphone]
+    away: none
     text: |
       Is there a switch on the left side of your phone? Push it so that orange shows (1). A newer iPhone has no switch: press and hold the top button on the left (2).
     image:
@@ -54,4 +56,4 @@ steps:
       alt: 'Two iPhones. 1: on the left side, a switch with an orange stripe is outlined. 2: on the other phone, the top button on the left is outlined. Both screens show a crossed-out bell.'
     tip: A crossed-out bell shows on the screen for a moment. That way you know the phone is silenced.
 ---
-Your phone is silenced. When you want to hear calls again, do the same once more.
+Silence your phone ahead of time, before the meeting or the show, not once it is already ringing.

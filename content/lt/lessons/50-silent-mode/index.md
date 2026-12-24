@@ -36,6 +36,7 @@ steps:
   - title: Nutildykite
     kind: do
     only: [android]
+    away: none
     text: |
       Paspauskite garso mygtuką šone (1). Virš atsiradusios juostos paspauskite varpelį (2). Pasirinkite vibruojantį telefoną arba perbrauktą varpelį (3).
     image:
@@ -45,6 +46,7 @@ steps:
   - title: Nutildykite
     kind: do
     only: [iphone]
+    away: none
     text: |
       Telefono kairiajame šone yra jungiklis? Pastumkite jį, kad matytųsi oranžinė spalva (1). Naujesniame „iPhone“ jungiklio nėra: palaikykite viršutinį mygtuką kairėje (2).
     image:
@@ -52,4 +54,4 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – kairiajame šone apibrėžtas jungiklis su oranžine juostele. 2 – kitame telefone kairėje apibrėžtas viršutinis mygtukas. Abiejų ekrane – perbrauktas varpelis.'
     tip: Ekrane trumpai pasirodys perbrauktas varpelis. Taip žinosite, kad telefonas nutildytas.
 ---
-Telefonas nutildytas. Kai vėl norėsite girdėti skambučius, padarykite tą patį dar kartą.
+Nutildykite telefoną iš anksto, prieš susitikimą ar seansą, ne tada, kai jis jau skamba.
