@@ -74,10 +74,11 @@ export function initComeBack(root: ParentNode = document) {
     // (or a link of the text, the tick). When its top is on the screen the page stays where it is,
     // so it does not jump past the start of the text. On a Try it step the step's words follow the
     // card: they take the focus themselves, read from their start (nothing to press there).
-    // A step done on a phone may have "Do this on your phone" between them (src/components/WayBack.astro, phoneFirst): past it.
+    // A step done on a phone has "Do this on your phone" first (src/components/WayBack.astro,
+    // phoneFirst): shown (a computer), it takes the focus; hidden (a phone), the words do.
     let after = card.nextElementSibling;
-    while (after?.matches('.way-back-phone')) after = after.nextElementSibling;
-    const words = after instanceof HTMLElement && after.matches('.step-text') ? after : undefined;
+    while (after instanceof HTMLElement && after.hidden) after = after.nextElementSibling;
+    const words = after instanceof HTMLElement && after.matches('.step-text, .way-back-phone') ? after : undefined;
     words?.setAttribute('tabindex', '-1');
     const next =
       words ??

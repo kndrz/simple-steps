@@ -62,14 +62,12 @@ interface Props {
   phonesOnly?: boolean;
   /** For `app` with `phonesOnly`: the line before the step's text, on a computer only, "Do this on your phone." */
   phoneFirst?: boolean;
-  /** Its number in a list of what to press (under the Open key: 1 Copy, 2 Open, 3 then, 4 this). */
-  number?: number;
   /** For `site`: the short line under the title, which names the tab (and on a phone the key to it, wayBack.site.go). */
   short?: boolean;
   id?: string;
   class?: string;
 }
-const { kind, lang, site = '', labelLang, family, usual, reopen, lead, short = false, phonesOnly = false, phoneFirst = false, number, id, class: className } = Astro.props;
+const { kind, lang, site = '', labelLang, family, usual, reopen, lead, short = false, phonesOnly = false, phoneFirst = false, id, class: className } = Astro.props;
 /** Another app's way back: the label goes into each device's words, a phone's "app" is not a computer's "program" in every language (wayBack.app.labelComputer). */
 const ownLabel = kind === 'app';
 const t = makeT(lang);
@@ -108,7 +106,6 @@ const words = (f: 'any' | BackWay) => {
   data-short={short ? '' : undefined}
   hidden={phoneFirst && !shown.includes(family ?? usual ?? 'any')}
 >
-  {number && <><span class="open-n">{number}.</span>{' '}</>}
   {lead && <span class="way-back-lead">{lead} </span>}
   {!ownLabel && <><strong>{label}</strong>{' '}</>}
   {

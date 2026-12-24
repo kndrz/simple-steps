@@ -8,7 +8,7 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
-- A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, the computer's way back reads more clearly in English, and the number before the Open key's way back sits on its line.
+- A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
 - **A lesson for phones only, read on a computer** (lesson 24, the camera): the line after a step that goes to
   another app now says to do it on the phone and keep the lesson open on the computer (new `wayBack.app.phoneOnly`),
   not to press the browser at the bottom of the computer's screen. Lithuanian says „programa“ and „piktograma“ on a

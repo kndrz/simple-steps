@@ -435,8 +435,8 @@ open with the Open button; addresses are practised in Try it.**
   top of the screen, without opening it"): the lesson stays in front. Such a step, done on the
   site with a notice from another app, says `away: notice` (below).
 - **On a phone, in a lesson for every device** (the Phone app: save a number): `onPhone: true` next
-  to `away: true`. Read on a computer, the step opens with "Do this on your phone. Leave this lesson
-  open on the computer." and no line about a computer's programs follows. A lesson for phones only
+  to `away: true`. Read on a computer, the step opens with "Do this on your phone." (the come-back
+  card says to leave the lesson open) and no line about a computer's programs follows. A lesson for phones only
   (`platforms`) needs none: every step is on the phone.
 - **On paper or by hand** (make up a password, cover a line of a letter, clean a label, write
   notes, check a number in a catalogue): `away: none`. The learner stays with the lesson, so no
