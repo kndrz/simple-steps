@@ -13,6 +13,12 @@ forks should read **Changed** and **Removed** before pulling).
   itself and stands under the words.
 
 ### Added
+- **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
+  backup works, find it (Google Photos or iCloud), switch it on, see that it worked; one calm line that a
+  photo deleted on the phone also goes from the backup. **Lesson 37: connect to Wi-Fi** (level Everyday,
+  Android and iPhone): where the name and password are, open the Wi-Fi list, join, see the sign. New
+  skills `photo-backup` and `connect-wifi`; new wordless drawings in `media/shared/backup/` and
+  `media/shared/wifi/`. Forks: translate the two lessons and the two skill names.
 - **Lesson 31: take a screenshot** (level Start, all four devices). Two steps: take one of this
   very page, then see it on the page: a new box, `proof: true`, shows the picture the learner picks
   or pastes, read in the browser only, never sent. Lessons 26 and 28 send learners there by a detour;

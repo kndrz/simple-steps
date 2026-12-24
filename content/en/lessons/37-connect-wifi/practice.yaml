@@ -1,0 +1,28 @@
+check:
+  - question: You are visiting a friend. How do you get on their Wi-Fi?
+    answers:
+      - text: I ask for the network's name and password, then choose the network in the list.
+        right: true
+        why: Yes. Your hosts know both, or they are on the internet box.
+      - text: I choose any network without a lock sign.
+        why: That may be a neighbour's or a shop's network. Ask which one is your friend's.
+      - text: I type the password into the web browser.
+        why: The browser does not help here. Type the password in the Wi-Fi list, after pressing the network.
+  - question: You typed the password, but the phone says it is wrong. What do you do?
+    answers:
+      - text: I choose another network.
+        why: Another network is not yours. Type the same network's password again.
+      - text: I type it again and check the capital and small letters carefully.
+        right: true
+        why: That is where the mistake usually is. “A” and “a” are not the same in a password.
+      - text: I restart the phone and wait.
+        why: A wrong password does not become right that way. Type it again.
+  - question: Yesterday you joined your home Wi-Fi. Today you come home. What do you need to do?
+    answers:
+      - text: Type the password again.
+        why: No need. The phone remembers the password.
+      - text: Call the internet provider.
+        why: No need. Everything is already set up.
+      - text: Nothing, the phone connects by itself.
+        right: true
+        why: Yes. The phone joins a network it knows by itself.
