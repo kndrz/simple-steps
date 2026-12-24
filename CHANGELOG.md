@@ -776,6 +776,11 @@ forks should read **Changed** and **Removed** before pulling).
   least 3 do steps" and "practise a step in another app first on a look-alike screen". Forks: add
   `"patternStrict": "false"` to `meta` in each `locales/<lang>.json` (`"true"` makes the hints
   errors).
+- **The come-back card is slim**: one line, "Keep this lesson open, then come back here.", and its
+  two small keys side by side under it (about 140px on a 360px phone instead of the whole first
+  screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or
+  computer?", which named a computer in lessons for phones only. Forks: `comeBack.title` is gone,
+  `comeBack.text` is that one line, and your privacy page names the card by it.
 - **The checks on GitHub run side by side.** Eight jobs share the browser tests (four of them
   the longest file, `refit.spec.ts`) and one runs the rest (`npm run gate:rest`), so a pull request waits about 15 minutes, not 40. The same checks as
   `npm run gate`, and the same **Gate** check at the end. Forks: nothing to do.
@@ -1212,6 +1217,8 @@ forks should read **Changed** and **Removed** before pulling).
   `start.lesson` and `start.where`.
 
 ### Fixed
+- The question before a printed card's progress is added ("Add the progress from this card? Nothing
+  is deleted.") is blue, not the red that means careful.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag
