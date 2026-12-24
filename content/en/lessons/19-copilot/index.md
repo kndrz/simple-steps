@@ -82,14 +82,14 @@ steps:
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
-      No need to pay. A Google or a Microsoft account works.
+      A page “Sign into Copilot” opens. No need to pay: a Google or a Microsoft account works.
     there: There, press the round button at the top right, then **Continue with Google**.
     image:
       src: third-party/en/19-copilot/2.webp
       alt: Microsoft's page Sign in. The field for an email address is circled; under it, an arrow points at the link Create one! At the bottom, the button Continue with Google is circled.
       marked: [Create one!, Continue with Google]
       credit: Microsoft is a trademark of the Microsoft group of companies.
-    tip: 'Do not press “Download the app”: you do not need the app. No Google account? Type your email and press **Next**. No account at all? Press **Create one!** The chat opens at once? You can ask without signing in too, but nothing is saved.'
+    tip: 'Do not press “Download the app”: you do not need the app. No Google account? Type your email and press **Next**. No account at all? Press **Create one!** and follow the steps Microsoft shows. It is free. The chat opens at once? You can ask without signing in too, but nothing is saved.'
   - title: Ask it yourself
     kind: do
     open: {url: https://copilot.com, name: Copilot}
