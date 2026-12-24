@@ -49,7 +49,7 @@ steps:
       app: ChatGPT
       got:
         from: Parduotuvės puslapis
-        text: 'Vandens filtras, 14,90 €. **Prisijungti** · **Registruotis** · **Pirkti be registracijos**'
+        text: 'Vandens filtras, 14,90 €. Prisijungti · Registruotis · Pirkti be registracijos'
       turns:
         - me: Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.
         - ai: |
@@ -63,7 +63,7 @@ steps:
     example:
       got:
         from: Parduotuvės puslapis
-        text: 'Vandens filtras, 14,90 €. **Prisijungti** · **Registruotis** · **Pirkti be registracijos**'
+        text: 'Vandens filtras, 14,90 €. Prisijungti · Registruotis · Pirkti be registracijos'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: Telefone kopija atsiranda nuotraukose. Kompiuteris ją įsimena, kol nukopijuosite ką nors kita.
   - title: Parodykite ją DI
@@ -81,23 +81,24 @@ steps:
     kind: do
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: 'Įklijuokite ekrano kopiją ir paklauskite: „Ką spausti? Sakyk po vieną žingsnį.“ Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.'
+    text: 'Įklijuokite ekrano kopiją ir parašykite: „Noriu nusipirkti šį filtrą. Ką spausti?“ Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.'
     there: Spustelėkite laukelį, Ctrl ir V („Mac“ – Cmd ir V), parašykite klausimą (1), rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
+    tip: 'Prašo prisijungti? Tinka nemokama paskyra. Kaip ją susikurti, rodo pamoka „Pradėkite su „ChatGPT““.'
   - title: Dabar – jūsų ekranas
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Raskite ekraną, kur įstrigote, ir padarykite jo kopiją.
-    prompt: Nuotraukoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
+    prompt: Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), įklijuokite klausimą.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
-    tip: 'Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.** Kompiuteryje pirma įklijuokite kopiją, tik tada klausimą.'
+    tip: 'Pradžioje parašykite, ką norite padaryti. Pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“ Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.**'
   - title: Dabar – jūsų ekranas
     kind: do
     only: [windows, mac]
@@ -107,7 +108,7 @@ steps:
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
-    tip: 'Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.** Klausimą kopijuoti ir įklijuoti galima tik įklijavus ekrano kopiją: kitaip ji dings.'
+    tip: 'Pradžioje parašykite, ką norite padaryti. Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.** Klausimą kopijuoti ir įklijuoti galima tik įklijavus ekrano kopiją: kitaip ji dings.'
 ---
 Tinka bet kuri svetainė ar programėlė: bilietai, registracija, telefono nustatymai.
 

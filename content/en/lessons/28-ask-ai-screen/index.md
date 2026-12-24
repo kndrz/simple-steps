@@ -51,9 +51,9 @@ steps:
       app: ChatGPT
       got:
         from: Shop page
-        text: 'Water filter, 14.90. **Log in** · **Sign up** · **Buy without an account**'
+        text: 'Water filter, 14.90. Log in · Sign up · Buy without an account'
       turns:
-        - me: I only want to buy this filter. What do I press? Tell me one step at a time.
+        - me: I want to buy this filter. What do I press? One step at a time.
         - ai: |
             Press **Buy without an account**.
 
@@ -65,15 +65,15 @@ steps:
     example:
       got:
         from: Shop page
-        text: 'Water filter, 14.90. **Log in** · **Sign up** · **Buy without an account**'
+        text: 'Water filter, 14.90. Log in · Sign up · Buy without an account'
     detour: {lesson: 31-take-screenshot, label: "Don't know how to take a screenshot?"}
     tip: On a phone, the screenshot goes to your photos. A computer keeps it until you copy something else.
   - title: Show it to AI
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: Add the screenshot and send the question. Do not send a screen with a password or a card number.
-    prompt: I only want to buy this filter. What do I press? Tell me one step at a time.
+    text: Add the screenshot and send the question. No passwords or card numbers.
+    prompt: I want to buy this filter. What do I press? One step at a time.
     there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), then paste the question.
     image:
       src: media/shared/chatgpt/phone-plus.svg
@@ -83,23 +83,24 @@ steps:
     kind: do
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: 'Paste the screenshot and ask: “What do I press? Tell me one step at a time.” Do not send a screen with a password or a card number.'
+    text: 'Paste the screenshot and type: “I want to buy this filter. What do I press?” Do not send a screen with a password or a card number.'
     there: 'Click the box, Ctrl and V (Mac: Cmd and V), type the question (1), then the arrow (2).'
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send button with an arrow (2).'
+    tip: 'Asked to sign in? A free account works. The lesson “Start with ChatGPT” shows how to make one.'
   - title: Now, a screen of yours
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Find a screen where you're stuck and take a screenshot.
-    prompt: The picture shows my screen. What do I press next? Tell me one step at a time, in plain words.
+    prompt: This is a screenshot of my screen. What do I press next? Tell me one step at a time, in plain words.
     there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), then paste the question.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
       marked: [+, Photos, Photo Library]
-    tip: 'The button AI named isn''t there? Write: **I can''t see that button.** On a computer, paste the screenshot first, then the question.'
+    tip: 'Start with what you want to do: “I want to buy a train ticket.” The button AI named isn''t there? Write: **I can''t see that button.**'
   - title: Now, a screen of yours
     kind: do
     only: [windows, mac]
@@ -109,7 +110,7 @@ steps:
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send button with an arrow (2).'
-    tip: 'The button AI named isn''t there? Write: **I can''t see that button.** Copy and paste a question only after the screenshot is pasted: otherwise the screenshot is lost.'
+    tip: 'Start with what you want to do. The button AI named isn''t there? Write: **I can''t see that button.** Copy and paste a question only after the screenshot is pasted: otherwise the screenshot is lost.'
 ---
 Any website or app works: tickets, signing up for something, your phone's settings.
 
