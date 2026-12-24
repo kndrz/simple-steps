@@ -415,8 +415,10 @@ word next to them is the name.
   64px like any key on a laptop, 56px in the phone's one column (like a small key, so the picture
   keeps its room on the first screen).
 - "Stuck?" opens a sheet over the step: send this step to a helper (the device's own share sheet,
-  or the link is copied), print the whole lesson, go back to the step. Without JavaScript it is a
-  plain section at the end of the page.
+  or the link is copied), print the whole lesson, go back to the step. Its key back, **✕ Back to
+  the step**, stands first, pinned to the top of the sheet while it scrolls (live review
+  2026-12-24: at the end it was three screens down on a phone); on a phone held sideways it
+  scrolls away with the rest. Without JavaScript it is a plain section at the end of the page.
 - A step whose idea needs a comparison (`explain:` on the step) has a plain key under its text,
   "Explain it simply". It opens the same sheet as on the lesson's first page (below).
 - Wide screens: picture left, words and keys right (1 : 1.15: the words a little wider, about 60

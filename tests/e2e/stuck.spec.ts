@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
 import type { Lesson } from '../../src/lib/schema';
-import { builtPages, config, openStuck, t } from './helpers';
+import { builtPages, config, guideStepWith, guideUrl, openStuck, t } from './helpers';
 
 const html = (p: string) => readFileSync(`dist/${p}index.html`, 'utf8');
 const others = (config.locales as string[]).filter((l) => l !== config.defaultLocale);
@@ -159,4 +159,33 @@ test('without JavaScript "Stuck?" is a plain section at the end of the step, its
   const help = (await page.locator('[data-help]').boundingBox())!;
   expect(help.y).toBeGreaterThanOrEqual(nav.y);
   await context.close();
+});
+
+/**
+ * The way back to the step stands at the top of "Stuck?" and stays there while the sheet scrolls
+ * (live review 2026-12-24, F4): its key was at the end, three screens down at 360 × 640, and
+ * learners in the sheet did not find the way out. "✕ Back to the step" closes the sheet.
+ */
+test('"Stuck?": "✕ Back to the step" pinned at the top of the sheet, scrolled to its end too, and it closes the sheet', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'phone size');
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto(`${guideUrl}${guideStepWith('data-zoom')}/`);
+  await openStuck(page);
+  const sheet = page.getByRole('dialog', { name: t('help.title') });
+  const close = sheet.getByRole('button', { name: t('help.close') });
+  // The first thing in the sheet, whole, its ✕ before the words.
+  const atTop = async () => {
+    const s = (await sheet.boundingBox())!;
+    const c = (await close.boundingBox())!;
+    return c.y >= s.y - 0.5 && c.y <= s.y + 72 ? 'at the top' : `at ${Math.round(c.y - s.y)}px in the sheet`;
+  };
+  await expect.poll(atTop).toBe('at the top');
+  await expect(close.locator('svg')).toHaveCount(1);
+  await sheet.evaluate((d) => d.scrollTo(0, d.scrollHeight));
+  expect(await sheet.evaluate((d) => d.scrollTop), 'the sheet scrolls (else this checks nothing)').toBeGreaterThan(200);
+  await expect.poll(atTop).toBe('at the top');
+  await close.click();
+  await expect(sheet).toBeHidden();
 });

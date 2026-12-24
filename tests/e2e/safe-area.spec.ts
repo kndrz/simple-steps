@@ -136,10 +136,13 @@ test('safe areas: the help sheet and the bigger picture keep out of the clock an
     await page.evaluate(() => new Promise((r) => setTimeout(r, 400))); // the sheet slides in
     const box = await sheet.boundingBox();
     expect(box?.y ?? 0, `${at}: the help sheet's top under the clock`).toBeGreaterThanOrEqual(TOP);
-    // Scrolled to its end, its last key stays above the home bar.
+    // Scrolled to its end, its last key stays above the home bar, and the key back to the step,
+    // pinned at its top (live review 2026-12-24, F4), under the clock.
     await sheet.evaluate((d) => d.scrollTo(0, d.scrollHeight));
+    const last = await sheet.locator('.help-actions li:not([hidden])').last().locator('.button').boundingBox();
+    expect((last?.y ?? 0) + (last?.height ?? 0), `${at}: the sheet's last key over the home bar`).toBeLessThanOrEqual(size.height - BOTTOM);
     const close = await sheet.getByRole('button', { name: t('help.close') }).boundingBox();
-    expect((close?.y ?? 0) + (close?.height ?? 0), `${at}: help Close over the home bar`).toBeLessThanOrEqual(size.height - BOTTOM);
+    expect(close?.y ?? 0, `${at}: help Close under the clock`).toBeGreaterThanOrEqual(TOP);
     await sheet.getByRole('button', { name: t('help.close') }).click();
     await expect(sheet).toBeHidden();
 

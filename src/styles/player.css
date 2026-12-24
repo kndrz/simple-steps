@@ -637,8 +637,18 @@ html.has-bottom-keys {
 .help-status:empty {
   display: none;
 }
+/* The way back to the step, first in the sheet and pinned to its top while it scrolls (live review
+   2026-12-24, F4); on a very low screen (a phone held sideways) it scrolls away instead of taking
+   the room, as the tabs sheet's key does at its foot. */
 .help-close {
-  margin: 0;
+  position: sticky;
+  top: 0;
+  top: min(0px, calc((100vh - 24rem) * 100));
+  z-index: 1;
+  margin: 0 0 var(--s-4);
+  padding: var(--s-2) 0 var(--s-3);
+  border-bottom: var(--bw) solid var(--line);
+  background: var(--paper);
 }
 .help-close .button {
   width: 100%;

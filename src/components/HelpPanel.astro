@@ -4,12 +4,14 @@
  * screen, open the AI app, send the picture with a ready question that names the lesson and the
  * step. Then a person: send this step to a family member, or print the whole lesson.
  * Plain section at the end of the step (works without JavaScript: the top "Stuck?" link jumps here).
- * With JavaScript it becomes a sheet that opens over the step and closes back to the same place.
+ * With JavaScript it becomes a sheet that opens over the step and closes back to the same place; its
+ * key back to the step is pinned to the top of the sheet while it scrolls (live review 2026-12-24,
+ * F4: at the end it stood three screens down at 360 × 640, and learners did not find the way out).
  */
 import ExternalLink from '@lucide/astro/icons/external-link';
-import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import Printer from '@lucide/astro/icons/printer';
 import Send from '@lucide/astro/icons/send';
+import X from '@lucide/astro/icons/x';
 import PromptCopy from './PromptCopy.astro';
 import { loadConfig } from '../lib/config';
 import { makeT } from '../lib/i18n';
@@ -30,6 +32,9 @@ const ai = loadConfig().askAi;
 const how = ai?.lesson;
 ---
 <section id="help" class="help" aria-labelledby="help-title" data-help lang={lang}>
+  <p class="help-close" data-help-close-row hidden>
+    <button type="button" class="button button-secondary" data-help-close><X class="icon" />{t('help.close')}</button>
+  </p>
   <h2 id="help-title" tabindex="-1">{t('help.title')}</h2>
   {
     stepHelp && (
@@ -77,7 +82,4 @@ const how = ai?.lesson;
       <p class="hint">{t('help.printHint')}</p>
     </li>
   </ul>
-  <p class="help-close" data-help-close-row hidden>
-    <button type="button" class="button" data-help-close><ArrowLeft class="icon icon-dir" />{t('help.close')}</button>
-  </p>
 </section>
