@@ -38,7 +38,7 @@ export const UPSTREAM: Record<string, { recipe: Recipe; kinds: string }> = {
   '05-first-ai-question': { recipe: 'how-to', kinds: 'read do do do do' },
   '06-letter-photo': { recipe: 'how-to', kinds: 'read do do' },
   '07-family-message': { recipe: 'how-to', kinds: 'do do do do do' },
-  '08-part-photo': { recipe: 'how-to', kinds: 'read do' },
+  '08-part-photo': { recipe: 'how-to', kinds: 'read do do' },
   '09-quote-invoice': { recipe: 'how-to', kinds: 'do do do do do do do read' },
   '10-client-reply': { recipe: 'how-to', kinds: 'do do do do do do do do' },
   '11-explain-document': { recipe: 'how-to', kinds: 'read do do do do' },

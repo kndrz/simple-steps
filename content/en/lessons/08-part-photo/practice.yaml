@@ -12,9 +12,6 @@ check:
         right: true
         why: What you cannot read, AI often cannot read either. A sharp photo gives a more exact answer.
   - question: AI gave you the number of the part. What do you do before you order it?
-    image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
     answers:
       - text: I order it at once.
         why: AI can be wrong. The wrong part costs money and time.

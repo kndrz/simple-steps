@@ -21,9 +21,6 @@ check:
       - text: Apkarpau nuotrauką, kad lapas būtų didesnis.
         why: Apkarpius eilutė su suma neatsiras. Nufotografuokite visą lapą dar kartą.
   - question: DI paaiškino laišką, bet nesuprantate žodžio „įsiskolinimas“. Ką darote?
-    image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
     answers:
       - text: Tame pačiame pokalbyje paklausiu, ką jis reiškia.
         right: true

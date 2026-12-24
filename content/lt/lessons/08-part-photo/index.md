@@ -39,7 +39,7 @@ uses: [take-photo, ask-ai]
 short:
   - Nufotografuokite iš arti klaidos kodą ekranėlyje arba lentelę su skaičiais.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** ir pasirinkite nuotrauką.
-  - 'Paklauskite: „Kas tai ir ką tai reiškia? Ką galiu patikrinti pats?“ Prirašykite gamintojo pavadinimą.'
+  - 'Paklauskite: „Kas tai ir ką tai reiškia? Ką galiu patikrinti be meistro?“ Prirašykite gamintojo pavadinimą.'
   - Prieš užsakydami detalę, jos numerį palyginkite su numeriu ant senosios.
   - Dujų ir elektros patys netaisykite. Kvieskite meistrą.
 open: https://chatgpt.com
@@ -61,7 +61,7 @@ steps:
         from: Nuotraukoje
         text: Skalbyklės „Electrolux“ ekranėlis rodo **E20**.
       turns:
-        - me: Skalbyklė „Electrolux“, rodo E20. Ką tai reiškia ir ką galiu patikrinti pats?
+        - me: Skalbyklė „Electrolux“, rodo E20. Ką tai reiškia ir ką galiu patikrinti be meistro?
         - ai: |
             „Electrolux“ skalbyklės klaida **E20** paprastai reiškia vandens išleidimo sutrikimą – skalbyklė negali tinkamai išpumpuoti vandens iš būgno.
 
@@ -72,18 +72,28 @@ steps:
             3. Patikrinkite, ar neužlenkta išleidimo žarna.
 
             Jeigu E20 išlieka, reikalingas meistras.
+  - title: Pabandykite tą patį
+    kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      DI pasakys, ką reiškia klaida ir ką galite patikrinti patys.
+    prompt: Skalbyklė „Electrolux“ rodo klaidą E20. Ką tai reiškia ir ką galiu patikrinti be meistro?
+    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
+    image:
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
   - title: Paklauskite apie savo daiktą
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite iš arti klaidos kodą ar lentelę. Prie klausimo prirašykite gamintojo pavadinimą.
-      Dujų ir elektros patys netaisykite. Kvieskite meistrą.
-    prompt: Kas tai ir ką tai reiškia? Ką galiu patikrinti pats?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotrauką, įklijuokite klausimą, tada rodyklę.
+      Nufotografuokite iš arti klaidos kodą ar lentelę. Dujų ir elektros patys netaisykite.
+    prompt: Kas tai ir ką tai reiškia? Ką galiu patikrinti be meistro?
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), įklijuokite klausimą.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj **Nuotraukos** spauskite **Kamera** („iPhone“ – **Fotografuoti**).
+    tip: Prie klausimo prirašykite gamintojo pavadinimą – atsakymas bus tikslesnis. „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj **Nuotraukos** spauskite **Kamera** („iPhone“ – **Fotografuoti**).
 ---
 Nuotrauka pasako daugiau nei aprašymas. DI ją apžiūri ir atsako paprastais žodžiais.

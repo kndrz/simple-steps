@@ -3,9 +3,6 @@
 # „Try it“ ekrano nėra: mokinys sutartį iškart siunčia tikram DI (2–3 žingsniai).
 check:
   - question: 'DI rašo: „Už sutarties nutraukimą – 50 € bauda.“ Kaip tai patikrinti?'
-    image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
     answers:
       - text: 'Paklausiu: „Ar tikrai?“'
         why: DI gali tiesiog sutikti su jumis. Galioja tai, kas parašyta pačioje sutartyje.

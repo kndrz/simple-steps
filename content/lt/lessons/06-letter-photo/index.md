@@ -15,7 +15,7 @@
 #   letter, drawn as a printed sheet, sender „UAB „Pavyzdinės paslaugos““, sent as a photo) with „Paaiškink
 #   paprastais žodžiais. Ką turiu padaryti ir iki kada?“, then „Kas yra delspinigiai?“ in the same chat. Step 1
 #   shows both answers, shortened: the first cut after its point 3, the second without its middle (the debt and
-#   the rate again) and its last line. ChatGPT answered with „tu“: kept. Read off the page's screenshots (the
+#   the rate again) and its last line. ChatGPT answered with „tu“; the lesson shows it with „Jūs“ (beginner walk T07, the rest word for word). Read off the page's screenshots (the
 #   script's text capture missed the new page layout); 0,02 % of 18,40 € for 10 days = 0,04 €, right.
 # - 2026-12-24, rewritten (See, Do, Your own, Test). A do step cannot carry an example, so the „delspinigiai“
 #   turn of step 3 is shown in step 1 (as lesson 05 does). Step 2 is lesson 12's photo Do block: the photo is
@@ -61,25 +61,25 @@ steps:
       turns:
         - me: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
         - ai: |
-            Paprastai tariant, šiame pranešime tau pranešama, kad turi **18,40 € skolą** už lapkričio mėnesio paslaugas.
+            Paprastai tariant, jums pranešama, kad turite **18,40 € skolą** už lapkričio mėnesio paslaugas.
 
             Ką reikia padaryti:
 
             1. **Sumokėti 18,40 €.**
             2. Sumokėti reikia **iki 2027 m. sausio 15 d. (imtinai)**.
-            3. Jei iki šios datos nesumokėsi, už kiekvieną uždelstą dieną bus skaičiuojami **0,02 % delspinigiai**.
+            3. Jei iki šios datos nesumokėsite, už kiekvieną uždelstą dieną bus skaičiuojami **0,02 % delspinigiai**.
         - me: Kas yra delspinigiai?
         - ai: |
-            **Delspinigiai – tai papildomi pinigai, kuriuos turi sumokėti, jei pavėluoji apmokėti skolą.**
+            **Delspinigiai – tai papildomi pinigai, kuriuos turite sumokėti, jei pavėluojate apmokėti skolą.**
 
-            Pavyzdžiui, jei pavėluotum 10 dienų, delspinigiai būtų apie **0,04 €**.
+            Pavyzdžiui, jei pavėluotumėte 10 dienų, delspinigiai būtų apie **0,04 €**.
   - title: Parodykite DI savo lapą
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nufotografuokite lapą, kurio nesuprantate. „ChatGPT“ paskyros nereikia.
     prompt: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite lapo nuotrauką, įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), įklijuokite klausimą.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
@@ -88,7 +88,8 @@ steps:
   - title: Paklauskite dar
     kind: do
     text: |
-      Tame pačiame pokalbyje paklauskite apie neaiškų žodį. Pavyzdžiui: **Kas yra delspinigiai?**
+      Tame pačiame pokalbyje paklauskite apie neaiškų žodį, pavyzdžiui, šį.
+    prompt: Kas yra delspinigiai?
     image:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'

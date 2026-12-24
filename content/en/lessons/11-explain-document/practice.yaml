@@ -3,9 +3,6 @@
 # No Try it screen: the learner sends the contract to a real AI at once (steps 2-3).
 check:
   - question: 'AI writes: “Ending the contract early means a fine.” How do you check it?'
-    image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
     answers:
       - text: 'I ask: “Are you sure?”'
         why: AI may simply agree with you. What the contract itself says counts.

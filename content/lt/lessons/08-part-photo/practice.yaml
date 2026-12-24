@@ -12,9 +12,6 @@ check:
         right: true
         why: Ko neįskaitote jūs, dažnai neįskaitys ir DI. Ryški nuotrauka – tikslesnis atsakymas.
   - question: DI nurodė detalės numerį. Ką darote prieš užsakydami?
-    image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
     answers:
       - text: Užsakau iš karto.
         why: DI gali klysti. Netinkama detalė kainuoja pinigus ir laiką.

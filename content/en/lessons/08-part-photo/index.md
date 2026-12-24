@@ -39,7 +39,7 @@ uses: [take-photo, ask-ai]
 short:
   - Take a close photo of the error code on the display, or of the label with numbers.
   - Press **Open chatgpt.com** below. There, press **+**, **Photos** and choose the photo.
-  - 'Ask: “What is this and what does it mean? What can I check myself?” Add the brand.'
+  - 'Ask: “What is this and what does it mean? What can I check without a technician?” Add the brand.'
   - Before you order a part, compare its number with the number on the old one.
   - Do not repair gas or electrics yourself. Call a technician.
 open: https://chatgpt.com
@@ -61,7 +61,7 @@ steps:
         from: In the photo
         text: The display of an Electrolux washing machine shows **E20**.
       turns:
-        - me: Electrolux washing machine, it shows E20. What does it mean, and what can I check myself?
+        - me: Electrolux washing machine, it shows E20. What does it mean, and what can I check without a technician?
         - ai: |
             On an Electrolux washing machine, error **E20** usually means a draining problem. The machine cannot pump the water out of the drum properly.
 
@@ -72,18 +72,28 @@ steps:
             3. Check that the drain hose is not kinked.
 
             If E20 stays, you need a technician.
+  - title: Try the same
+    kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      AI tells you what the error means and what you can check yourself.
+    prompt: An Electrolux washing machine shows error E20. What does it mean, and what can I check without a technician?
+    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    image:
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
+      marked: [Paste]
   - title: Ask about your machine
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a close photo of the error code or the label. Add the brand to the question.
-      Do not repair gas or electrics yourself. Call a technician.
-    prompt: What is this and what does it mean? What can I check myself?
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo, paste the question, then press the arrow.
+      Take a close photo of the error code or the label. Do not repair gas or electrics yourself.
+    prompt: What is this and what does it mean? What can I check without a technician?
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), then paste the question.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
       marked: [+, Photos, Photo Library]
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (on an iPhone, **Take Photo**).
+    tip: Add the brand to the question for a more exact answer. ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (on an iPhone, **Take Photo**).
 ---
 A photo says more than a description. AI looks at it and answers in plain words.

@@ -21,9 +21,6 @@ check:
       - text: I crop the photo so the page looks bigger.
         why: Cropping will not bring the line with the amount back. Take a photo of the whole page again.
   - question: AI explained the letter, but you do not understand the word “arrears”. What do you do?
-    image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
     answers:
       - text: In the same chat, I ask what it means.
         right: true

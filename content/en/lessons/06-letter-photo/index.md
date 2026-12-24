@@ -80,7 +80,7 @@ steps:
     text: |
       Take a photo of the sheet you do not understand. You don't need a ChatGPT account.
     prompt: Explain this in simple words. What do I have to do, and by when?
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo of the sheet, paste the question, then press the arrow.
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), then paste the question.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
@@ -89,7 +89,8 @@ steps:
   - title: Ask more
     kind: do
     text: |
-      In the same chat, ask about a word you do not know. For example: **What are late fees?**
+      In the same chat, ask about a word you do not know, like this one.
+    prompt: What are late fees?
     image:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
