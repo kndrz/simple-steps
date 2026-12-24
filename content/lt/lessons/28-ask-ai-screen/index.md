@@ -30,7 +30,7 @@ short:
   - Įstrigote svetainėje ar programėlėje? Padarykite to ekrano kopiją.
   - Žemiau paspauskite **Atidaryti chatgpt.com** ir pridėkite kopiją.
   - 'Parašykite, ką norite padaryti, ir: „Ką spausti? Sakyk po vieną žingsnį.“'
-  - DI įvardijo mygtuką, kurio nėra? Parašykite jam tai ir nusiųskite naują kopiją.
+  - DI nurodė mygtuką, kurio nėra? Parašykite jam tai ir nusiųskite naują kopiją.
   - Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.
 open: https://chatgpt.com
 explain:
@@ -42,7 +42,7 @@ explain:
     - Jis pažiūri ir pasako, ką spausti.
     - Jis mato tik tai, ką parodote. Kartais jis suklysta.
 steps:
-  - title: 'Pažiūrėkite: ekranas, klausimas, atsakymas'
+  - title: Štai kaip tai veikia
     kind: read
     text: Štai ką DI atsakė, pamatęs ekrano kopiją.
     example:
@@ -59,7 +59,7 @@ steps:
   - title: Padarykite šio ekrano kopiją
     kind: do
     away: none
-    text: Padarykite ekrano kopiją, kol matote šį parduotuvės puslapį.
+    text: Padarykite ekrano kopiją, kol matote šią kortelę su parduotuvės mygtukais.
     example:
       got:
         from: Parduotuvės puslapis
@@ -70,7 +70,10 @@ steps:
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: Pridėkite ekrano kopiją ir nusiųskite klausimą. Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.
+    text: |
+      Ten pridėkite naujausią nuotrauką – ekrano kopiją. Tada laikykite pirštą laukelyje, įklijuokite klausimą ir paspauskite rodyklę.
+
+      Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.
     prompt: Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), įklijuokite klausimą.
     image:
@@ -81,8 +84,8 @@ steps:
     kind: do
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: 'Įklijuokite ekrano kopiją ir parašykite: „Noriu nusipirkti šį filtrą. Ką spausti?“ Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.'
-    there: Spustelėkite laukelį, Ctrl ir V („Mac“ – Cmd ir V), parašykite klausimą (1), rodyklę (2).
+    text: 'Spustelėkite laukelį, įklijuokite ekrano kopiją ir parašykite: „Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.“ Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.'
+    there: Paspauskite Ctrl ir V („Mac“ – Cmd ir V), parašykite klausimą (1), spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
@@ -91,20 +94,23 @@ steps:
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: Raskite ekraną, kur įstrigote, ir padarykite jo kopiją.
-    prompt: Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
+    text: |
+      Raskite ekraną, kur įstrigote (arba kurio nesuprantate), ir padarykite jo kopiją. Pridėkite ją kaip 3 žingsnyje.
+
+      Įklijavę klausimą, vietoj daugtaškio parašykite, ką norite padaryti.
+    prompt: Noriu … Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį.
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), įklijuokite klausimą.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
-    tip: 'Pradžioje parašykite, ką norite padaryti. Pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“ Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.**'
+    tip: 'Pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“ Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.**'
   - title: Dabar – jūsų ekranas
     kind: do
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: 'Raskite ekraną, kur įstrigote, padarykite jo kopiją ir paklauskite: „Ką spausti toliau? Sakyk po vieną žingsnį.“'
-    there: Spustelėkite laukelį, Ctrl ir V („Mac“ – Cmd ir V), parašykite klausimą (1), rodyklę (2).
+    text: 'Raskite ekraną, kur įstrigote, ir padarykite jo kopiją. Grįžkite į „ChatGPT“ skirtuką, įklijuokite kopiją, parašykite, ką norite padaryti, ir: „Ką spausti toliau? Sakyk po vieną žingsnį.“'
+    there: Paspauskite Ctrl ir V („Mac“ – Cmd ir V), parašykite klausimą (1), spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
