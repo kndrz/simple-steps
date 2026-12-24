@@ -3,10 +3,10 @@ id: 11-explain-document
 status: published
 order: 11
 group: work
-reviewed: 2026-12-20
-title: Dokumentas, sutartis ar sąskaita – DI paaiškins paprastais žodžiais
-summary: Keli puslapiai smulkaus šrifto. DI paprastai pasakys, kas ten parašyta, ką turite padaryti ir ko saugotis.
-minutes: 15
+reviewed: 2026-12-24
+title: Prieš pasirašydami sutartį paklauskite DI
+summary: DI per minutę parodo, į kuriuos sutarties punktus atkreipti dėmesį. Kiekvieną punktą susiraskite pačioje sutartyje.
+minutes: 5
 recipe: how-to
 level: advanced
 ai-stage: ask
@@ -21,19 +21,23 @@ platforms: [android, iphone, windows, mac, chromebook]
 # - In a phone's browser photos can be added before signing in:
 #   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq (read 2026-12-15).
 # - chatgpt.com, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie window first,
-#   „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (steps 1-2, rule first-visit). In a phone's
-#   browser the + opens a menu of three rows: "Kamera", "Nuotraukos", "Failai" (step 1). On a computer, signed
-#   out, the + offers "Pridėti nuotraukų" but "Pridėti failų" is greyed out until you log in: a PDF cannot be
-#   attached, so a computer reader copies the document's text (step 2, in sight).
-# Pictures of the AI app (steps 1, 3-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg);
-# step 2 (computers) a document and chatgpt.com on a computer (public/media/shared/chatgpt/copy-document.svg).
-# Real screenshots are an option: capture/manual/11-explain-document.md.
+#   „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (the Open key names it).
+# - Read live again 2026-12-24 (Chromium set up as a phone, 360 x 640, not a real phone): the + („Pridėti failus ir
+#   dar daugiau“) opens three rows, „Kamera“, „Nuotraukos“, „Failai“; its photo input takes several pictures at
+#   once (multiple), so step 3 says „pasirinkite nuotraukas“. Without an account only a few pictures a day pass
+#   (step 3 tip).
+# - Asked live 2026-12-24 on chatgpt.com, signed out, in Lithuanian, at 360 x 640: step 2's prompt, word for word.
+#   Step 1 shows the answer, shortened to its two points and one example each (it went on with what to ask, what to
+#   negotiate, a ready clause to propose and a question about the kind of contract). It answered with „jūs“.
+# - 2026-12-24, rewritten (See, Do, Your own, Test): 7 entries (a step per device) → 3 steps for every device.
+#   Step 2 is lesson 12's paste Do block, step 3 lesson 12's photo Do block (the photo is taken first, lesson 24).
+#   A computer reader with a paper contract does step 3 with a phone; "Stuck?" helps.
+# Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 short:
-  - Žemiau paspauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**. Įklijuokite ten dokumento tekstą arba pliuso ženklu pridėkite jo nuotrauką.
-  - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?“'
-  - 'Tada paklauskite: „Į ką atkreipti dėmesį prieš pasirašant?“'
-  - Sumas ir datas pasitikrinkite pačiame dokumente.
-  - Kai sutartyje – rimti pinigai, DI teisininko neatstoja. Prieš pasirašydami pasitarkite su teisininku.
+  - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten įklijuokite sutarties tekstą arba pridėkite jos nuotraukas su **+**.
+  - 'Paklauskite: „Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.“'
+  - Kiekvieną DI paminėtą punktą susiraskite sutartyje ir perskaitykite patys.
+  - Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/small-print.svg
@@ -45,101 +49,50 @@ explain:
     - Rašiklis – jūsų rankoje. Dėl paskolos ar būsto pasiimkite kartu ir teisininką.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  step 7 tip: free legal advice from the municipality
+  step 3 tip: free legal advice from the municipality
 steps:
-  - title: Parodykite dokumentą „ChatGPT“
-    kind: do
-    only: [android, iphone]
-    away: true
-    open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      Spauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**.
-
-      Dokumentas telefone? Atverkite, laikykite pirštą ant teksto, tempkite žymeklius, **Kopijuoti**. Laukelyje – **Įklijuoti** (1).
-
-      Popierius? **+** (2), **Kamera** (3), o „iPhone“ – **Fotografuoti** (4). Tada ✓ („iPhone“ – **Naudoti nuotrauką**).
-
-      Rodykite tik tai, ko reikia.
-    image:
-      src: media/shared/chatgpt/phone-plus-camera-paste.svg
-      alt: 'Trys telefonai su „ChatGPT“. Pirmas: pirštas laukelyje, 1 – meniu punktas įklijuoti. „Android“: 2 – pliusas, 3 – eilutė su fotoaparatu. „iPhone“: 2 – pliusas, 4 – jo eilutė su fotoaparatu.'
-      marked: [Įklijuoti, '+', Kamera, Fotografuoti]
-      unmarked: {Kopijuoti: earlier, Naudoti nuotrauką: later}
-    tip: |
-      Kiekvienam puslapiui – atskira nuotrauka: vėl paspauskite **+** ir **Kamera**. Fotografuokite iš viršaus, šviesioje vietoje. Jei telefonas paklaus, ar leisti naudotis kamera, leiskite. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
-  - title: Parodykite dokumentą „ChatGPT“
-    kind: do
-    only: [windows, mac, chromebook]
-    away: true
-    open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      Spauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**.
-
-      Pažymėkite tekstą pele (1) arba visą – „Ctrl“ ir „A“. Tada „Ctrl“ ir „C“. Spustelėkite laukelį (2), „Ctrl“ ir „V“ („Mac“ – „Cmd“, ne „Ctrl“).
-
-      Popierius? Telefone atsidarykite šią svetainę ir šią pamoką.
-
-      Rodykite tik tai, ko reikia.
-    image:
-      src: media/shared/chatgpt/copy-document.svg
-      alt: 'Kairėje – dokumentas kompiuterio lange, trys jo eilutės pažymėtos mėlynai, prie jų pelės žymeklis (1). Rodyklė veda į dešinę, į chatgpt.com: apibrėžtas tuščias teksto laukelis (2).'
-    tip: |
-      Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite iki paskutinio žodžio.
-
-      PDF failas? Atsidarykite jį ir pažymėkite tekstą taip pat.
-
-      Popierių fotografuosite telefone. Atsidarykite ten šią svetainę taip pat, kaip čia, ir šią pamoką.
-  - title: Paprašykite paaiškinti
-    kind: do
-    text: |
-      Teksto laukelyje po nuotrauka ar įklijuotu tekstu parašykite klausimą (1): **Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?**
-
-      Kompiuteryje nauja eilutė – „Shift“ ir „Enter“.
-
-      Paspauskite siuntimo mygtuką (2) – rodyklę šalia teksto laukelio.
-    image:
-      src: media/shared/chatgpt/phone-photo-question.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: nuotrauka teksto laukelyje, po ja klausimas (1) ir apvalus siuntimo mygtukas su rodykle (2).'
-  - title: Paklauskite, ko saugotis
-    kind: do
-    text: |
-      Kai DI atsakys, teksto laukelyje parašykite ir išsiųskite: **Į ką atkreipti dėmesį prieš pasirašant?**
-
-      Galite klausti ir tiksliau: **Ar yra baudų, papildomų mokesčių arba automatinio pratęsimo?**
-    image:
-      src: media/shared/chatgpt/phone-ask-more.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
-  - title: Klauskite apie nesuprantamas vietas
-    kind: do
-    text: |
-      Perskaitykite atsakymą. Nesupratote žodžio ar punkto? Klauskite tol, kol bus aišku. Pavyzdžiui:
-
-      **Ką reiškia 5.2 punktas?**
-
-      **Ką reiškia žodis „delspinigiai“?**
-    image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
-  - title: Sumas ir datas pasitikrinkite dokumente
-    kind: do
-    text: |
-      DI gali suklysti arba ką nors praleisti. Paklauskite: **Kuriuose punktuose parašytos šios sumos ir datos?**
-
-      Tada tuos punktus susiraskite pačiame dokumente ir palyginkite.
-    image:
-      src: media/shared/ai/check-source.svg
-      alt: Kairėje – DI atsakymas su paryškinta eilute. Dešinėje – dokumentas, kuriame ta pati eilutė surasta per didinamąjį stiklą.
-  - title: Dėl didelių pinigų tarkitės su teisininku
+  - title: 'Pažiūrėkite: du sutarties punktai'
     kind: read
-    text: |
-      DI padeda suprasti dokumentą ir pasiruošti klausimus. Pasirašote jūs.
+    text: DI nurodė abu punktus, į kuriuos verta atkreipti dėmesį, su jų numeriais.
+    example:
+      app: ChatGPT
+      got:
+        from: Sutartis
+        text: 4.2. Sutartis sudaroma 24 mėnesiams. Nutraukęs ją anksčiau, klientas sumoka likusių mėnesių mokestį. 4.3. Terminui pasibaigus, sutartis pratęsiama 12 mėnesių, jei klientas prieš 30 dienų raštu nepraneša kitaip.
+      turns:
+        - me: Į ką atkreipti dėmesį prieš pasirašant?
+        - ai: |
+            Prieš pasirašant siūlyčiau atidžiai įvertinti šiuos du punktus.
 
-      Prieš pasirašydami paskolos ar būsto sutartį, parodykite ją teisininkui.
+            1. **4.2 punktas – 24 mėnesių įsipareigojimas.** Jei po 6 mėnesių norėsite nutraukti sutartį, gali tekti sumokėti už likusius 18 mėnesių.
+            2. **4.3 punktas – automatinis pratęsimas.** Jei pamiršite pranešti prieš 30 dienų, įsipareigojimas pratęsiamas dar 12 mėnesių.
+  - title: Pabandykite tą patį
+    kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      „ChatGPT“ nurodys, į kuriuos punktus atkreipti dėmesį, ir paaiškins kodėl.
+    prompt: |
+      Į ką atkreipti dėmesį prieš pasirašant?
+      „4.2. Sutartis sudaroma 24 mėnesiams. Nutraukęs ją anksčiau, klientas sumoka likusių mėnesių mokestį.
+      4.3. Terminui pasibaigus, sutartis pratęsiama 12 mėnesių, jei klientas prieš 30 dienų raštu nepraneša kitaip.“
+    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     image:
-      src: media/shared/ai/ask-expert.svg
-      alt: Dokumentas su klaustuku. Rodyklė rodo į žmogų prie stalo, kuris į klausimą atsako.
-    tip: Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją. Kreipkitės į savo savivaldybę.
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+  - title: Parodykite savo sutartį
+    kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Nufotografuokite kiekvieną sutarties puslapį. DI paminėtus punktus susiraskite lape.
+    prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotraukas, įklijuokite klausimą, tada rodyklę.
+    image:
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
+      marked: [+, Nuotraukos, Nuotraukų biblioteka]
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
+    warning: Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku.
 ---
 Pasirašyti to, ko nesuprantate, neverta. DI padeda suprasti greičiau, bet sprendžiate jūs.
-
-Paveikslėliuose – „ChatGPT“ telefono naršyklėje, nupieštas be užrašų. Kitų DI programėlių mygtukai tie patys ir beveik tose pačiose vietose.
