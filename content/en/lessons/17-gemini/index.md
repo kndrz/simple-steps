@@ -19,7 +19,7 @@
 # - Pictures: the real page of gemini.google.com before signing in, made by capture/17-gemini.ts in each
 #   language. Step 3's picture still shows the capture's older example question (potatoes, eggs and an
 #   onion) typed in the box: the ring is on the send key.
-translatedFrom: {lang: lt, source: "34638daca9fc", practice: "ae98a23bb65a"}
+translatedFrom: {lang: lt, source: "90fd4136c42a", practice: "3d8e68611d56"}
 id: 17-gemini
 status: published
 unverified: "the first page, the sign-in key and a question signed out were read live (2026-12-24); what Google's account chooser shows after Sign in comes from Google's help pages; nobody signed in to write this lesson"
@@ -38,6 +38,7 @@ short:
   - Gemini is an AI app from the company Google, and it is free.
   - Have Gmail or an Android phone? Then you already have a Google account, and it works for Gemini too.
   - Ask in plain words, as you would ask a person. Check an important date or number elsewhere.
+  - 'Try it: press **Open gemini.google.com** below.'
 open: https://gemini.google.com
 explain:
   image: media/shared/explain/counter-second.svg

@@ -26,7 +26,7 @@
 #   of Claude's own layout without its words (public/media/shared/claude/). No drawing marks the key
 #   "Continue with Google": step 2 shows the sign-in page with its address ringed. A person may replace
 #   them with real screenshots: capture/manual/ai-providers.md.
-translatedFrom: {lang: lt, source: "968ae427803e", practice: "42c49cb0d770"}
+translatedFrom: {lang: lt, source: "c77b8738ecdc", practice: "3326201a104f"}
 id: 18-claude
 status: published
 unverified: "the sign-in page and its cookie window were read live, signed out (2026-12-24); everything after Continue with Google (the phone number, the SMS code, Verify code) comes from Anthropic's help pages; nobody signed up to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
@@ -45,6 +45,7 @@ short:
   - Claude is an AI app from the company Anthropic, free with an account.
   - To sign up you need a Google account or an email address, and a mobile phone for a code. You must be 18 or older.
   - Its buttons are in English, but you can write in your own language. AI explains a hard message in plain words.
+  - 'Try it: press **Open claude.ai** below.'
 open: https://claude.ai
 explain:
   image: media/shared/explain/counter-third.svg
@@ -73,11 +74,10 @@ steps:
     open: {url: https://claude.ai, name: Claude}
     text: |
       The buttons are in English. You can write in your own language.
-    there: There, press **Continue with Google**, type your number and the SMS code, then **Verify code**.
+    there: There, press **Continue with Google**, type your phone number and the code from the SMS, then **Verify code**.
     image:
-      src: media/shared/claude/sign-in.svg
-      alt: A browser window with claude.ai in the address bar. On the Claude sign-in page, the top button, for a Google account, is circled. Under it are a field for an email address and a dark button.
-      marked: [Continue with Google]
+      src: media/shared/claude/open.svg
+      alt: A browser window. The address bar at the top shows claude.ai and is circled. Under it is the Claude sign-in page, with a button for a Google account, a field for an email address and a dark button.
     tip: 'On an Android phone, a card “Get the app” sits above the form: do not press it. The phone number cannot be changed later. Read the code in the notification, without opening the message. No Google account? Type your email and press **Continue with email**.'
   - title: Ask it yourself
     kind: do

@@ -42,6 +42,7 @@ short:
   - „Claude“ – bendrovės „Anthropic“ DI programėlė, su paskyra nemokama.
   - Registracijai reikia „Google“ paskyros arba el. pašto ir mobiliojo telefono kodui gauti. Turite būti bent 18 metų.
   - Mygtukai angliški, bet rašyti galite lietuviškai. Angliškai parašytą laišką DI išvers ir paaiškins.
+  - 'Išbandykite: žemiau paspauskite **Atidaryti claude.ai**.'
 open: https://claude.ai
 explain:
   image: media/shared/explain/counter-third.svg
