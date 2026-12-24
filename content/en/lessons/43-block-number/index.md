@@ -18,7 +18,7 @@ status: published
 order: 112
 group: safe
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "2da81158d561", practice: "6d744fc3b0d2"}
+translatedFrom: {lang: lt, source: "a7c2d7cc751e", practice: "ac7fb1c352fa"}
 title: Block an unwanted number
 summary: The same unknown number keeps calling? Block it in a minute, and it can no longer get through.
 minutes: 3
@@ -45,12 +45,14 @@ steps:
     away: true
     text: |
       Open the **Phone** app and its calls list. Press the call from that number (1), then **Block / report spam** (2).
+
+      On a Samsung phone, press the call, then ⓘ, and look for “Block” at the bottom.
     image:
       src: media/shared/basics/block-find-android.svg
       alt: 'Two Android phones. 1: in the calls list, the top call is outlined. 2: in the menu that opened under it, the line with a crossed-out circle is outlined.'
       marked: [Block / report spam]
       unmarked: {Phone: earlier}
-    tip: No calls list? Press **More**, then **Call history**. Other words? Look for a crossed-out circle.
+    tip: No calls list? Press **More**, then **Call history**. Different words? Look for a crossed-out circle.
   - title: Find the call
     kind: do
     only: [iphone]
@@ -67,7 +69,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: The phone asks once more. Press **Block** (1). In the list, a crossed-out circle appears next to the number.
+    text: |
+      The phone asks once more. Press the **Block** key (1). In the list, a crossed-out circle appears next to the number.
+
+      Blocked the wrong number? You can unblock it in the same place.
     image:
       src: media/shared/basics/block-confirm-android.svg
       alt: 'Two Android phones. 1: in a box with a crossed-out circle, the right key at the bottom is outlined. Then, in the calls list, a red crossed-out circle next to the top number.'
@@ -76,7 +81,10 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: The phone asks once more. Press the red **Block Contact** (1). The red line at the bottom turns blue.
+    text: |
+      The phone asks once more. Press the red **Block Contact** (1). The red line at the bottom turns blue.
+
+      Blocked the wrong number? Press that blue line: it unblocks.
     image:
       src: media/shared/basics/block-confirm-iphone.svg
       alt: 'Two iPhones. 1: in the box that came up at the bottom, the red line is outlined. Then, at the bottom of the page, that line is blue.'

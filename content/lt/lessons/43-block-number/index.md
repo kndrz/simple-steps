@@ -46,12 +46,14 @@ steps:
     away: true
     text: |
       Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite to numerio skambutį (1), tada **Blokuoti / pranešti apie šlamštą** (2).
+
+      „Samsung“ telefone paspauskite skambutį, tada ⓘ, ir apačioje ieškokite žodžio „Blokuoti“.
     image:
       src: media/shared/basics/block-find-android.svg
       alt: 'Du „Android“ telefonai. 1 – skambučių sąraše apibrėžtas viršutinis skambutis. 2 – po juo atsivėrusiame meniu apibrėžta eilutė su perbrauktu apskritimu.'
       marked: [Blokuoti / pranešti apie šlamštą]
       unmarked: {Telefonas: earlier}
-    tip: Skambučių sąrašo nematote? Paspauskite **Daugiau**, tada **Skambučių istorija**. Kiti žodžiai? Ieškokite perbraukto apskritimo.
+    tip: Skambučių sąrašo nematote? Paspauskite **Daugiau**, tada **Skambučių istorija**. Užrašas kitas? Ieškokite perbraukto apskritimo.
   - title: Raskite skambutį
     kind: do
     only: [iphone]
@@ -68,7 +70,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Telefonas paklaus dar kartą. Paspauskite **Blokuoti** (1). Sąraše prie numerio atsiras perbrauktas apskritimas.
+    text: |
+      Telefonas paklaus dar kartą. Paspauskite mygtuką **Blokuoti** (1). Sąraše prie numerio atsiras perbrauktas apskritimas.
+
+      Užblokavote ne tą numerį? Toje pačioje vietoje dabar galėsite jį atblokuoti.
     image:
       src: media/shared/basics/block-confirm-android.svg
       alt: 'Du „Android“ telefonai. 1 – lange su perbrauktu apskritimu apibrėžtas dešinysis mygtukas apačioje. Paskui skambučių sąraše prie viršutinio numerio – raudonas perbrauktas apskritimas.'
@@ -77,7 +82,10 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Telefonas paklaus dar kartą. Paspauskite raudoną **Blokuoti adresatą** (1). Apačioje raudona eilutė taps mėlyna.
+    text: |
+      Telefonas paklaus dar kartą. Paspauskite raudoną **Blokuoti adresatą** (1). Apačioje raudona eilutė taps mėlyna.
+
+      Užblokavote ne tą numerį? Paspauskite tą mėlyną eilutę – ji atblokuoja.
     image:
       src: media/shared/basics/block-confirm-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje iškilusiame lange apibrėžta raudona eilutė. Paskui puslapio apačioje ta eilutė – mėlyna.'
