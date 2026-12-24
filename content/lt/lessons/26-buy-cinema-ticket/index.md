@@ -86,7 +86,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Pridėkite ekrano kopiją ir nusiųskite šį klausimą.
-    prompt: Noriu nusipirkti bilietą į kiną. Nuotraukoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
+    prompt: Noriu nusipirkti bilietą į kiną. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ir kopiją. Įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
@@ -99,7 +99,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Pridėkite ekrano kopiją ir nusiųskite šį klausimą.
-    prompt: Noriu nusipirkti bilietą į kiną. Nuotraukoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
+    prompt: Noriu nusipirkti bilietą į kiną. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
     there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), kopiją. Įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
@@ -112,7 +112,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Ekrano kopiją kompiuteris jau įsiminė. Įklijuokite ją ir parašykite: **Ką spausti toliau? Sakyk po vieną žingsnį.**
-    there: Ten spustelėkite laukelį, Ctrl ir V, parašykite klausimą (1), tada rodyklę (2).
+    there: Ten laukelyje paspauskite Ctrl ir V, parašykite klausimą (1), tada rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'

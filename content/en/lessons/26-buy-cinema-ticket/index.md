@@ -10,7 +10,7 @@
 id: 26-buy-cinema-ticket
 status: published
 countryChecked: [step 3 open]
-translatedFrom: {lang: lt, source: "9c7de6d303ca", practice: "7756bb6e64e3"}
+translatedFrom: {lang: lt, source: "37b0379038da", practice: "7756bb6e64e3"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -79,7 +79,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Add the screenshot and send this question.
-    prompt: I want to buy a cinema ticket. The picture is my screen. What do I press next? Tell me one step at a time, in plain words.
+    prompt: I want to buy a cinema ticket. The screenshot shows my screen. What do I press next? Tell me one step at a time, in plain words.
     there: There, press **+** (1), **Photos** (2) and the screenshot. Paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
@@ -92,7 +92,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Add the screenshot and send this question.
-    prompt: I want to buy a cinema ticket. The picture is my screen. What do I press next? Tell me one step at a time, in plain words.
+    prompt: I want to buy a cinema ticket. The screenshot shows my screen. What do I press next? Tell me one step at a time, in plain words.
     there: There, press **+** (1), **Photo Library** (2), the screenshot. Paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
@@ -105,7 +105,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Your computer already holds the screenshot. Paste it and type: **What do I press next? Tell me one step at a time.**
-    there: There, click the box, Ctrl and V, type the question (1), then the arrow (2).
+    there: There, in the box, press Ctrl and V, type the question (1), then the arrow (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send key with an arrow (2).'
