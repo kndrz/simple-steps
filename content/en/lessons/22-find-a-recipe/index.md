@@ -53,10 +53,10 @@ steps:
       - text: '**Sponsored** · Baking tins from 4.99 · shop.example'
         why: An ad, not a recipe.
         good: false
-      - text: Apple pie without eggs, 50 minutes · recipes.example
+      - text: Apple pie without eggs, 50 minutes · recipe.example
         why: This one fits. It is just what you were looking for.
         good: true
-      - text: 25 apple pies · baking.example
+      - text: 25 apple pies · bake.example
         why: Too broad. You would have to look long for the one without eggs.
         good: false
   - title: Find the same
@@ -65,7 +65,7 @@ steps:
     text: |
       Copy the words and open Google.
     prompt: apple pie without eggs
-    there: There, paste into the field (1), press search (2) and open a recipe without **Sponsored**.
+    there: There, paste (1), search (2), open a recipe without **Sponsored**.
     image:
       src: media/shared/search/search-both.svg
       alt: 'A phone and a computer browser. On both, 1: the field in the middle of the page, circled, with the pasted words. 2: on the phone, the key with a magnifying glass; on the computer, Enter.'

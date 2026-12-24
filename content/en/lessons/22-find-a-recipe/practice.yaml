@@ -24,7 +24,7 @@ check:
       - text: The first one, it is at the top.
         why: It is at the top because someone paid for the place. It is an ad, not the clinic.
       - text: Neither. The search can't be trusted.
-        why: It can. Skip the label “Sponsored”, and the second result is the clinic’s own website.
+        why: Search helps. Skip the label “Sponsored”, and the second result is the clinic’s own website.
   - question: You opened a recipe, but it has eggs in it. What do you do?
     answers:
       - text: Go back and open another result.

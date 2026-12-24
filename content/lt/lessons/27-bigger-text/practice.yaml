@@ -1,9 +1,9 @@
+# „Try it“ ekrano nėra: raides mokinys didina tikrame telefone (2 ir 3 žingsniai).
 # „Pasitikrinkite“ 27 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): klausimai duoda naują pavyzdį ir
 # prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. Eilučių pavadinimus
 # imkite iš tų pačių šaltinių kaip pamokoje. 2 klausimas: paieškai užtenka žodžio „dydis“ – jis yra ir „Android“
 # eilutėje „Šrifto dydis“, ir „iPhone“ eilutėje „Teksto dydis“ (tikrame telefone nebandyta). 3 klausimas – pamokos
 # pabaigos sakinys: kelios programėlės dydį renkasi pačios (Google pagalba, žr. index.md).
-# „Try it“ ekrano nėra: raides mokinys didina tikrame telefone (2 ir 3 žingsniai).
 check:
   - question: Padidinote raides, bet žinutė nebetelpa į ekraną. Ką darote?
     image:

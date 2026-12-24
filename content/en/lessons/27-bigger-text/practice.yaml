@@ -1,9 +1,9 @@
+# No Try it screen: the learner makes the words bigger on their real phone (steps 2 and 3).
 # "Check yourself" for lesson 27 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
 # example to judge. Translating: translate the words, keep the order of the answers and right:. Take the
 # names of the lines from the same sources as the lesson. Question 2: the word "size" is enough for the search, as
 # it is in Android's "Font size" and the iPhone's "Text Size" (not tried on a real phone). Question 3 is the
 # lesson's last line: a few apps pick their own size (Google's help, see index.md).
-# No Try it screen: the learner makes the words bigger on their real phone (steps 2 and 3).
 check:
   - question: You made the words bigger, but a message no longer fits on the screen. What do you do?
     image:

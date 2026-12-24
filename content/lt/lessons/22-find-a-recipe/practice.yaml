@@ -23,7 +23,7 @@ check:
       - text: Pirmąjį, jis aukščiausiai.
         why: Jis aukščiausiai, nes už vietą sumokėta. Tai reklama, ne poliklinika.
       - text: Nė vieno. Paieška nepatikima.
-        why: Patikima. Praleiskite žymą „Remiama“, ir antrasis rezultatas – pačios poliklinikos svetainė.
+        why: Paieška padeda. Praleiskite žymą „Remiama“, ir antrasis rezultatas – pačios poliklinikos svetainė.
   - question: Atvėrėte receptą, bet jame – kiaušiniai. Ką darote?
     answers:
       - text: Grįžtu atgal ir atveriu kitą rezultatą.

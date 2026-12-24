@@ -47,13 +47,13 @@ steps:
     kind: read
     text: Ieškojome „obuolių pyragas be kiaušinių“. Štai trys rezultatai.
     compare:
-      - text: '**Remiama** · Kepimo formos nuo 4,99 € · parduotuve.example'
+      - text: '**Remiama** · Kepimo formos nuo 4,99 € · pirk.example'
         why: Reklama, ne receptas.
         good: false
-      - text: Obuolių pyragas be kiaušinių, 50 minučių · receptai.example
+      - text: Obuolių pyragas be kiaušinių, 50 minučių · skanu.example
         why: Šis tinka – būtent tai, ko ieškojote.
         good: true
-      - text: 25 obuolių pyragai · kepiniai.example
+      - text: 25 obuolių pyragai · kepam.example
         why: Per platu – reikės ilgai ieškoti, kuris be kiaušinių.
         good: false
   - title: Suraskite tą patį
@@ -62,7 +62,7 @@ steps:
     text: |
       Nukopijuokite žodžius ir atverkite „Google“.
     prompt: obuolių pyragas be kiaušinių
-    there: Ten įklijuokite į laukelį (1), spauskite paiešką (2) ir atverkite receptą be **Remiama**.
+    there: Ten įklijuokite (1), spauskite paiešką (2), atverkite receptą be **Remiama**.
     image:
       src: media/shared/search/search-both.svg
       alt: 'Telefonas ir kompiuterio naršyklė. Abiejuose 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais. 2 – telefone klavišas su didinamuoju stiklu, kompiuteryje – „Enter“.'
