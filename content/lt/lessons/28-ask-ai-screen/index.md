@@ -71,11 +71,11 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Kopija – naujausia nuotrauka. Klausimą įklijuosite palaikę pirštą laukelyje.
+      Kopija – naujausia nuotrauka. Ją pridėję, palaikykite pirštą laukelyje, įklijuokite klausimą ir paspauskite rodyklę.
 
       Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.
     prompt: Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir kopiją. Įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir pasirinkite ekrano kopiją.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
@@ -85,11 +85,11 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Kopija – naujausia nuotrauka. Klausimą įklijuosite palaikę pirštą laukelyje.
+      Kopija – naujausia nuotrauka. Ją pridėję, palaikykite pirštą laukelyje, įklijuokite klausimą ir paspauskite rodyklę.
 
       Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.
     prompt: Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.
-    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), kopiją. Įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2) ir pasirinkite ekrano kopiją.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'
@@ -109,11 +109,11 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Raskite ekraną, kur įstrigote (arba kurio nesuprantate), ir padarykite jo kopiją. Pridėkite ją taip pat, kaip filtro kopiją.
+      Raskite ekraną, kur įstrigote, ir padarykite jo kopiją. Pridėkite ją taip pat, kaip filtro kopiją.
 
-      Laukelyje pirmiausia parašykite, ką norite padaryti, pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“ Tada įklijuokite klausimą.
+      Pridėję kopiją, laukelyje pirmiausia parašykite, ką norite padaryti, pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“ Tada įklijuokite klausimą ir paspauskite rodyklę.
     prompt: Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį.
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir kopiją. Įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir pasirinkite ekrano kopiją.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
@@ -124,11 +124,11 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Raskite ekraną, kur įstrigote (arba kurio nesuprantate), ir padarykite jo kopiją. Pridėkite ją taip pat, kaip filtro kopiją.
+      Raskite ekraną, kur įstrigote, ir padarykite jo kopiją. Pridėkite ją taip pat, kaip filtro kopiją.
 
-      Laukelyje pirmiausia parašykite, ką norite padaryti, pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“ Tada įklijuokite klausimą.
+      Pridėję kopiją, laukelyje pirmiausia parašykite, ką norite padaryti, pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“ Tada įklijuokite klausimą ir paspauskite rodyklę.
     prompt: Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį.
-    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), kopiją. Įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2) ir pasirinkite ekrano kopiją.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'
