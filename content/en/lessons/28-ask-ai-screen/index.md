@@ -10,12 +10,12 @@
 #   steps 3 and 4 have no Copy key: the screenshot is pasted and a short question typed.
 # - Step 1's example: the shop is made up; the AI's answer is written the way ChatGPT answers such questions
 #   (chatgpt.com could not be reached from here on 2026-12-24), shortened.
-# - Steps 3 and 4 show drawings of ChatGPT without words: phone-plus.svg on phones, photo-question.svg on
+# - Steps 3 and 4 show drawings of ChatGPT without words: phone-plus-android.svg on Android, phone-plus-iphone.svg on iPhone, photo-question.svg on
 #   computers (media/shared/chatgpt/).
 # Translating: write the names in bold as your language's phones and chatgpt.com show them.
 id: 28-ask-ai-screen
 status: published
-translatedFrom: {lang: lt, source: "47f455803cad", practice: "7aeb4232ff5c"}
+translatedFrom: {lang: lt, source: "770e00e6a12c", practice: "7aeb4232ff5c"}
 order: 28
 group: ai
 reviewed: 2026-12-24
@@ -70,18 +70,32 @@ steps:
     tip: On a phone, the screenshot goes to your photos. A computer keeps it until you copy something else.
   - title: Show it to AI
     kind: do
-    only: [android, iphone]
+    only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      There, add the newest picture, the screenshot. Then hold your finger in the box, paste the question and press the arrow.
+      The screenshot is the newest picture. To paste the question, hold your finger in the box.
 
       Do not send a screen with a password or a card number.
     prompt: I want to buy this filter. What do I press? One step at a time.
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), then paste the question.
+    there: There, press **+** (1), **Photos** (2), the screenshot. Paste the question, then the arrow.
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
-      marked: [+, Photos, Photo Library]
+      src: media/shared/chatgpt/phone-plus-android.svg
+      alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
+      marked: [+, Photos]
+  - title: Show it to AI
+    kind: do
+    only: [iphone]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      The screenshot is the newest picture. To paste the question, hold your finger in the box.
+
+      Do not send a screen with a password or a card number.
+    prompt: I want to buy this filter. What do I press? One step at a time.
+    there: There, press **+** (1), **Photo Library** (2), the screenshot. Paste the question, then the arrow.
+    image:
+      src: media/shared/chatgpt/phone-plus-iphone.svg
+      alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
+      marked: [+, Photo Library]
   - title: Show it to AI
     kind: do
     only: [windows, mac]
@@ -94,18 +108,33 @@ steps:
     tip: 'Asked to sign in? A free account works. The lesson “Start with ChatGPT” shows how to make one.'
   - title: Now, a screen of yours
     kind: do
-    only: [android, iphone]
+    only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Find a screen where you're stuck (or one you don't understand) and take a screenshot. Add it as in step 3.
+      Find a screen where you're stuck (or one you don't understand) and take a screenshot. Add it the same way as before.
 
       Once you paste the question, replace the dots with what you want to do.
     prompt: I want to … This is a screenshot of my screen. What do I press next? Tell me one step at a time.
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), then paste the question.
+    there: There, press **+** (1), **Photos** (2), the screenshot. Paste the question, then the arrow.
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
-      marked: [+, Photos, Photo Library]
+      src: media/shared/chatgpt/phone-plus-android.svg
+      alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
+      marked: [+, Photos]
+    tip: 'For example: “I want to buy a train ticket.” The button AI named isn''t there? Write: **I can''t see that button.**'
+  - title: Now, a screen of yours
+    kind: do
+    only: [iphone]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Find a screen where you're stuck (or one you don't understand) and take a screenshot. Add it the same way as before.
+
+      Once you paste the question, replace the dots with what you want to do.
+    prompt: I want to … This is a screenshot of my screen. What do I press next? Tell me one step at a time.
+    there: There, press **+** (1), **Photo Library** (2), the screenshot. Paste the question, then the arrow.
+    image:
+      src: media/shared/chatgpt/phone-plus-iphone.svg
+      alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
+      marked: [+, Photo Library]
     tip: 'For example: “I want to buy a train ticket.” The button AI named isn''t there? Write: **I can''t see that button.**'
   - title: Now, a screen of yours
     kind: do

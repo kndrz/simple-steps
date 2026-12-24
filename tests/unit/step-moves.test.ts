@@ -163,6 +163,15 @@ describe('step moves on a device saved before them', () => {
     });
   });
 
+  it('lesson 28: an iPhone version after steps 3 and 5; Android keeps the old numbers and ticks, the iPhone gets them too (beginner walk round 4)', () => {
+    const before = STEP_MOVES.map((m) => m.id).filter((id) => id !== '2026-12-devices-28');
+    const data = progress({ '28-ask-ai-screen': lesson([1, 2, 3, 4, 5, 6], [2, 3, 5]) });
+    expect(applyMoves(data, before).lessons['28-ask-ai-screen']).toMatchObject({
+      seenSteps: [1, 2, 3, 4, 5, 6, 7, 8],
+      doneSteps: [2, 3, 4, 6, 7],
+    });
+  });
+
   it('never move twice: a second read changes nothing', () => {
     const storage = oldDevice({ a: oldLessons() });
     new LocalProgressStore('site', storage).get();
