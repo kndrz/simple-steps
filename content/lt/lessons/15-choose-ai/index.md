@@ -41,7 +41,7 @@ teaches: [choose-ai-app]
 reviewed: 2026-12-20
 short:
   - Pradedančiajam keturios didžiosios DI programėlės daro beveik tą patį. Pasirinkite vieną ir pradėkite. Pakeisti galėsite bet kada.
-  - 'Nenorite lyginti? [Pradėkite nuo „ChatGPT“](lesson:16-chatgpt). Jis žinomiausias, be to, jį galima išbandyti be paskyros.'
+  - 'Nenorite lyginti? [Pradėkite su „ChatGPT“](lesson:16-chatgpt). Jis žinomiausias, be to, jį galima išbandyti be paskyros.'
   - Turite „Google“ paskyrą („Android“ telefoną, „Gmail“)? Rinkitės [„Gemini“](lesson:17-gemini). Turite „Microsoft“ paskyrą („Outlook“ paštą)? Rinkitės [„Copilot“](lesson:19-copilot).
   - Nemokamos versijos užtenka. Kiekvieną pasiūlymą mokėti uždarykite.
   - Kurią berinktumėte, nustatymuose išjunkite jungiklius, kurie leidžia jai mokytis iš jūsų pokalbių ir juos įsiminti.
@@ -74,7 +74,7 @@ steps:
     text: |
       Jis žinomiausias, todėl aplinkiniai dažnai galės padėti. Be to, jį galima išbandyti be paskyros: atsidarote svetainę, parašote klausimą, perskaitote atsakymą.
 
-      Kiekvieną žingsnį parodo pamoka [Pradėkite nuo „ChatGPT“](lesson:16-chatgpt).
+      Kiekvieną žingsnį parodo pamoka [Pradėkite su „ChatGPT“](lesson:16-chatgpt).
     image:
       src: media/shared/ai-basics/choose-one.svg
       alt: 'Keturi telefonai su DI programėlėmis greta: ChatGPT, Gemini, Claude, Copilot. Pirmasis, ChatGPT, apibrėžtas.'
