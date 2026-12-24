@@ -11,7 +11,7 @@ check:
         why: Dozė turi būti tiksli. Pasitikrinkite vaistinėje ar pas gydytoją.
       - text: „Sesei palinkėkite žydinčio sodo.“
         why: Sveikinimą perskaitote ir pataisote patys. Tikrinti nėra ko.
-  - question: DI parašė jūsų banko telefono numerį. Ką darote?
+  - question: DI parašė jūsų banko telefono numerį. Ką darysite?
     answers:
       - text: Numerį imu iš banko kortelės.
         right: true
@@ -20,9 +20,9 @@ check:
         why: Klaidingas atsakymas skamba taip pat užtikrintai kaip teisingas. Numerį paimkite iš kortelės.
       - text: Paklausiu DI „Ar tikrai?“
         why: DI dažnai tiesiog sutinka. Numerį paimkite iš kortelės.
-  - question: Klausiate DI, kodėl nepavyko sumokėti kortele. Ko į klausimą nerašote?
+  - question: Klausiate DI, kodėl nepavyko sumokėti kortele. Ko klausime nerašytumėte?
     answers:
-      - text: Kodo iš banko programėlės.
+      - text: Kodo, kurį atsiuntė bankas.
         right: true
         why: Kad atsakytų, DI nereikia slaptažodžių, PIN ar kodų. Problemą aprašykite žodžiais.
       - text: Parduotuvės pavadinimo.

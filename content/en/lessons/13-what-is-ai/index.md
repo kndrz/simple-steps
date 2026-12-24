@@ -48,7 +48,7 @@ explain:
   lines:
     - AI is a stranger at your table who has read almost everything.
     - 'Good company for words: explaining, writing, translating, ideas.'
-    - It never says “I do not know”. Wrong answers sound just as sure.
+    - It rarely says “I do not know”. Wrong answers sound just as sure.
     - Someone at the next table writes down what you say.
 steps:
   - title: AI sounds sure, even when it is wrong

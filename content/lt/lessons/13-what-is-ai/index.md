@@ -46,7 +46,7 @@ explain:
   lines:
     - DI – tarsi nepažįstamasis prie jūsų stalo, perskaitęs beveik viską.
     - 'Gera kompanija, kai reikia žodžių: paaiškinti, parašyti, išversti, sugalvoti.'
-    - Jis niekada nesako „nežinau“. Klaidingas atsakymas skamba taip pat užtikrintai.
+    - „Nežinau“ jis sako retai. Klaidingas atsakymas skamba taip pat užtikrintai.
     - Prie gretimo stalo kažkas užsirašinėja, ką sakote.
 steps:
   - title: DI atsako užtikrintai – net kai klysta
