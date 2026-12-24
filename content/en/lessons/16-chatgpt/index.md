@@ -10,9 +10,11 @@
 # - Read live 2026-12-20 (clarity round 3, signed out, en-GB and lt-LT, phone, iPhone and computer):
 #   a phone shows only "Log in" at the top right (it opens "Log in or sign up": Continue with Google, Apple,
 #   phone, an email field, Continue; no Microsoft); a computer shows "Log in" and "Sign up for free" (step 2:
-#   the drawing's 1 is the computer's "Sign up for free", the phone's only key there is "Log in", so the tip
-#   names both). The dictation bar: a cross at the left, the wave line, the square "Stop recording", then a
-#   blue arrow "Submit dictation" that sends at once (step 3 tip).
+#   the drawing's 1 rings "Log in", the dark key at the top right, the phone's only key there and the left
+#   one of a computer's two; that a computer's "Log in" opens the same window is not seen: chatgpt.com
+#   answered a script with 403 on 2026-12-24, the phone's does). The dictation bar: a cross at the left,
+#   the wave line, the square "Stop recording", then a blue arrow "Submit dictation" that sends at once
+#   (step 3 tip).
 # - Read live again 2026-12-24 (a phone-sized browser, 360 x 640, lt-LT, signed out): the cookie window
 #   first; at the top left a round key with two lines, "Open sidebar" (step 4); at the top right the dark
 #   "Log in", whose window has Continue with Google first (step 2); in the box the plus, the microphone and
@@ -27,7 +29,7 @@
 # Translators: write each bold button name as the app shows it in your language (the menus exist in
 # many languages: Settings > General > App language). Where you cannot see the screen, say what the
 # button does and keep the English name next to it.
-translatedFrom: {lang: lt, source: "10b2c5f76446", practice: "daffb119e19d"}
+translatedFrom: {lang: lt, source: "eea21cb7cb88", practice: "daffb119e19d"}
 id: 16-chatgpt
 status: published
 unverified: the first page, the sign-in window and the dictation keys were read live, signed out (2026-12-20 and 2026-12-24); signing in with Google and the side menu's list of chats (step 4) come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
@@ -39,7 +41,7 @@ minutes: 5
 recipe: app-tour
 level: confident
 ai-stage: ask
-teaches: [ai-account, ai-voice, ai-privacy-settings]
+teaches: [ai-account, ai-voice]
 uses: [email-address]
 reviewed: 2026-12-24
 short:
@@ -76,9 +78,9 @@ steps:
     there: There, press **Log in** (1), **Continue with Google** (2) and choose your account.
     image:
       src: media/shared/chatgpt/sign-up.svg
-      alt: The ChatGPT page. 1 marks the button at the top right. 2 marks the window that opens, with three ways to log in and an email field. 3 marks the dark button under it.
+      alt: The ChatGPT page. 1 marks the dark button at the top right. 2 marks the first of three ways to log in, in the window that opens. 3 marks the dark button under the email field.
       marked: [Log in, Continue with Google]
-    tip: On a computer, (1) is **Sign up for free**. No Google account? In the window, type your email, press **Continue** (3) and type the code from the email. An offer to pay for a plan? You do not need it.
+    tip: No Google account? In the window, type your email, press **Continue** (3) and type the code from the email. An offer to pay for a plan? You do not need it.
   - title: Ask by voice
     kind: do
     text: |
@@ -94,13 +96,13 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      This way you find the chat tomorrow too.
-    there: There, press the two lines at the top left and your chat. Type (1), then the arrow (2).
+      You find this chat in the list tomorrow too. Try it now.
+    there: There, open the list on the left and your chat. Ask something new (1), then the arrow (2).
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right, under the first answer, 1 marks a request typed in the box and not sent yet, 2 the round button with the arrow.
       marked: [arrow]
-    tip: On a computer, the list of chats is on the left at once. No need to repeat the question, AI remembers the chat.
+    tip: On a phone, the two lines at the top left open the list. On a computer, it is on the left at once. No need to repeat the question, AI remembers the chat.
 ---
 Everything here is free. ChatGPT also sells paid plans: you do not need one.
 
