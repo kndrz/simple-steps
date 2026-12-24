@@ -11,7 +11,7 @@
 # No real shop is named as good or bad. The drawing is shared and wordless (media/shared/shop/search-reviews.svg); steps 1 and 2 use a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "60a5b37a6295", practice: "11760beb124b"}
+translatedFrom: {lang: lt, source: "d19d5a6176af", practice: "11760beb124b"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe
@@ -88,9 +88,11 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Open the shop you want to check and take a screenshot of its page.
+
+      The screenshot is the newest picture. Once it's added, hold your finger in the box, paste the question and press the arrow.
     only: [android]
     prompt: Is this shop real? What else should I check before I pay?
-    there: There, press **+** (1), **Photos** (2), the screenshot. Paste the question, then the arrow.
+    there: There, press **+** (1), **Photos** (2) and choose the screenshot.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
@@ -102,9 +104,11 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Open the shop you want to check and take a screenshot of its page.
+
+      The screenshot is the newest picture. Once it's added, hold your finger in the box, paste the question and press the arrow.
     only: [iphone]
     prompt: Is this shop real? What else should I check before I pay?
-    there: There, press **+** (1), **Photo Library** (2), the screenshot. Paste the question, then the arrow.
+    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
