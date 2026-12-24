@@ -102,7 +102,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 |---|---|---|
 | `setup.ts` | `npm run setup` | Writes `site.config.yaml` for a site: name, address, languages, operator, authority ([FORKING.md](FORKING.md)) |
 | `new-locale.ts` | `npm run new-locale -- es --from en` | Copies a language: UI strings, content (lessons and pages as drafts that remember their source), media |
-| `new-lesson.ts` | `npm run new-lesson` | Starts a lesson from its recipe, as a draft ([LESSONS.md](LESSONS.md#1-start-npm-run-new-lesson)) |
+| `new-lesson.ts` | `npm run new-lesson` | Starts a lesson as a draft in the lesson pattern, See, Do, Your own, Test ([LESSONS.md](LESSONS.md#1-start-npm-run-new-lesson)) |
 | `lessons-check.ts` | `npm run lessons:check` | The lesson rules, errors and hints ([LESSONS.md](LESSONS.md#3-check-npm-run-lessonscheck)) |
 | `i18n-status.ts` | `npm run i18n:status` | What is translated, missing or outdated per language ([TRANSLATING.md](TRANSLATING.md)); `--strict` (in the gate) fails on a published translation without `translatedFrom`, on a stamp that names no version of its source or cannot be checked (no whole git history; `--allow-shallow`), and on an outdated lesson of the template language. Stamps are git blob ids of the source's files (`scripts/lib/lessons.ts`), so a rebase never breaks them |
 | `migrate.ts`, `migrations/` | `npm run migrate -- <name>` | One-time upgrades for forks and branches from before a change of the content model |
@@ -126,7 +126,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `gate.sh` | `scripts/gate.sh` | The gate on the bare machine, from a clean `npm ci` |
 | `lib/` | (imported) | Shared helpers: lesson files and git, config, emails, media budget, doc links, dist scans, free ports, `--help` of every tool (`cli.ts`), the command blocks of FORKING.md (`fork-steps.mjs`) |
 | `data/` | (read by `setup`) | The data protection authorities of the EU and EEA |
-| `templates/` | (read by `new-lesson`) | The lesson and step templates of each recipe |
+| `templates/` | (read by `new-lesson`) | The lesson in the pattern (lesson 12's shape), its extra step and its Test (`practice.yaml`) |
 
 ## Key modules
 
@@ -267,7 +267,7 @@ locally. No cookies, no requests to other servers ([SECURITY-MODEL.md](SECURITY-
 
 ## Extension points
 
-**A new lesson:** `npm run new-lesson -- --lang lt --slug send-a-photo --recipe how-to` → write → `lessons:check`
+**A new lesson:** `npm run new-lesson -- --lang lt --slug send-a-photo` → write → `lessons:check`
 → pull request ([LESSONS.md](LESSONS.md)). No code.
 
 **A new language:** `npm run new-locale -- es --from en`, translate, add it with `npm run setup`

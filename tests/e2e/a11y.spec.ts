@@ -505,6 +505,8 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
       `${guideUrl}${guideStepWith('data-zoom')}/`,
       ...Object.values(steps).filter((p) => p !== undefined),
       ...(longSender ? [longSender] : []),
+      // A compare list (the first lesson that has one, once one does): long web addresses in it.
+      ...[stepWith('class="compare"', 'data-open-site', 'data-try-data')].filter((p) => p !== undefined),
       `${guideUrl}done/`,
       ...pages.filter((p) => /^lessons\/[^/]+\/check\/$/.test(p)).slice(0, 1),
       `${guideUrl}print/`,

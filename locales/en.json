@@ -22,7 +22,8 @@
     "lackWords": "microphone",
     "countryWords": "",
     "textBudget": "220",
-    "textBudgetStrict": "true"
+    "textBudgetStrict": "true",
+    "patternStrict": "false"
   },
   "nav": {
     "skip": "Skip to the main part",

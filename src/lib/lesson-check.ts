@@ -8,7 +8,7 @@ import { SITE_SCREENS } from './links.ts';
 import { forwardKeys, PHONES } from './progress/devices.ts';
 import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLabel, openLink, openProblems, stepForWay } from './open-link.ts';
 import { aboutOtherApps, checkPicture, verdictMarks } from './picture-checks.ts';
-import { type Practice, type Task, taskStates, traps, variantTry } from './practice.ts';
+import { type Practice, type Screen, type Task, taskStates, traps, variantTry } from './practice.ts';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
 export type Level = 'error' | 'warning';
@@ -48,6 +48,8 @@ export interface CheckContext {
   hintWords?(lang: string): HintWords;
   /** How many letters a step of `lang` shows in sight (meta.textBudget, meta.textBudgetStrict; textBudgetOf); left out: not checked. */
   textBudget?(lang: string): TextBudget | undefined;
+  /** meta.patternStrict of `lang` (patternStrictOf): the hints of rule `pattern` are errors; left out: hints. */
+  patternStrict?(lang: string): boolean;
   /** How many marks a screenshot under public/ has (capture/picture-marks.json, pictureMarkCount; null: not listed); left out: not checked. */
   pictureMarks?(publicPath: string): number | null | undefined;
   /** The device names of `lang` (locales/<lang>.json › platforms › name): words that say whose route a paragraph gives (rule mark-on). */
@@ -80,6 +82,13 @@ export function textBudgetOf(meta: Record<string, unknown> | undefined): TextBud
   if (!/^\d+$/.test(value) || Number(value) === 0) return undefined;
   return { letters: Number(value), strict: meta?.textBudgetStrict === 'true' };
 }
+
+/**
+ * Does a locale file's meta make the lesson pattern a rule (rule `pattern`, PATTERN)? "true": a
+ * lesson off the pattern is an error, and the build refuses it once published; "false" or left
+ * out: hints, while the lessons are rewritten in batches.
+ */
+export const patternStrictOf = (meta: Record<string, unknown> | undefined): boolean => meta?.patternStrict === 'true';
 
 /** The letters a step shows in sight: its text and its warning (TextBudget). */
 export function lettersInSight(step: Pick<Step, 'text' | 'warning'>): number {
@@ -520,7 +529,8 @@ const foldAccents = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').nor
  * on the list.
  */
 export function countryWordsIn(text: string, words: readonly string[]): string[] {
-  const folded = foldAccents(text);
+  // One space for any run of white space: a two-word entry may break over a line.
+  const folded = foldAccents(text).replace(/\s+/g, ' ');
   return words.filter((entry) => {
     const w = foldAccents(entry);
     const [head, tail] = [w.startsWith('*'), w.endsWith('*') && w.length > 1];
@@ -582,6 +592,11 @@ export function localeMetaProblems(
   if (meta?.textBudgetStrict !== undefined && meta.textBudgetStrict !== 'true' && meta.textBudgetStrict !== 'false') {
     problems.push(
       `meta.textBudgetStrict is "${String(meta.textBudgetStrict)}": "true" (a step over meta.textBudget is an error) or "false" (a hint)`,
+    );
+  }
+  if (meta?.patternStrict !== undefined && meta.patternStrict !== 'true' && meta.patternStrict !== 'false') {
+    problems.push(
+      `meta.patternStrict is "${String(meta.patternStrict)}": "true" (a lesson off See, Do, Your own, Test is an error) or "false" (hints)`,
     );
   }
   const translated = copy && baseLang(copy.lang) !== baseLang(copy.template);
@@ -990,6 +1005,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkWayBack(lesson, practice?.try?.step, add);
   checkLinkMidTask(lesson, add);
   checkRecipe(lesson, add, practice?.try?.step);
+  checkPattern(lesson, practice, ctx.patternStrict?.(lang) ?? false, add);
   checkOneWarning(lesson, add);
   const places = ctx.positionWords?.(lang);
   if (places) checkPositions(lesson, practice, places, add);
@@ -1009,8 +1025,10 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
 }
 
 /**
- * What each recipe's steps look like (docs/LESSONS.md, "Recipes"), as hints: the shapes come from
- * 23 lessons, so they warn until more lessons show they hold. Each check returns what is off.
+ * What each recipe's steps look like (docs/LESSONS.md, "Recipes"), as hints. Each check returns what
+ * is off. The lesson pattern (rule `pattern`) took over the shape: See (a read step) and Do, Your own
+ * (two do steps) is a lesson of three, so the old counts ("at least 3 do steps" in a how-to and an
+ * app tour) went; what is left does not pull against it.
  */
 export const RECIPE_SHAPES: Record<Recipe, (count: Record<StepKind, number>, total: number, lesson: Lesson, tryStep?: number) => string[]> =
   {
@@ -1023,7 +1041,6 @@ export const RECIPE_SHAPES: Record<Recipe, (count: Record<StepKind, number>, tot
               : `after the Try it screen (step ${tryStep}) comes "do it for real": a do step after it`,
           ]
         : [
-            n.do < 3 ? `a how-to walks through a task: at least 3 do steps (it has ${n.do})` : '',
             n.do * 2 < total ? `most steps of a how-to are do steps: ${n.do} of ${total} here (is it recipe understand or stay-safe?)` : '',
             n.do > 8 ? `${n.do} do steps: a how-to of more than 8 is two tasks, so make it two lessons` : '',
           ],
@@ -1034,7 +1051,7 @@ export const RECIPE_SHAPES: Record<Recipe, (count: Record<StepKind, number>, tot
       lesson.explain ? '' : 'an understand lesson carries one everyday comparison: add explain: (docs/LESSONS.md#explain-it-simply)',
       n.read * 2 < total ? `most steps of an understand lesson are read steps: ${n.read} of ${total} here (is it a how-to?)` : '',
     ],
-    'app-tour': (n) => [n.do < 3 ? `an app tour opens the app and uses its main places: at least 3 do steps (it has ${n.do})` : ''],
+    'app-tour': () => [],
   };
 
 /**
@@ -1090,22 +1107,8 @@ function checkRecipe(lesson: Lesson, add: Add, tryStep?: number) {
     );
   }
   if (lesson.draft || lesson.steps.length === 0) return;
-  // No Try it, but the step one would stand on is done in another app: the learner does it there for
-  // the first time, with nothing to practise it on (the step a Try it may take, as above). A step
-  // with an Open key is done on that site; its other app is a side trip (lesson 11 step 1 on a phone).
-  if (!tryStep) {
-    const dos = lesson.steps.flatMap((s, i) => (s.kind === 'do' ? [i + 1] : []));
-    const room = lesson.recipe && TASK_PER_STEP.includes(lesson.recipe) ? dos : dos.slice(0, 1);
-    const elsewhere = room.find((n) => lesson.steps[n - 1]!.away === true && lesson.steps[n - 1]!.open === undefined);
-    if (elsewhere) {
-      add(
-        'warning',
-        'practice',
-        `step ${elsewhere}`,
-        `step ${elsewhere} is done in another app (away: true) and the lesson has no Try it: practise it first on a look-alike screen (browser, search, app-store, phone-home, settings or messages), or say in practice.yaml's first lines why none fits (docs/LESSONS.md#try-it-and-check-yourself)`,
-      );
-    }
-  }
+  // A step in another app without a Try it before it is no longer a hint: in the lesson pattern the
+  // learner does it for real after See has shown it done once (rule `pattern`).
   // Counted as a learner walks the lesson: with steps per device (only:), the device with the most steps.
   const walks = lesson.steps.some((s) => s.only)
     ? (lesson.platforms ?? []).map((d) => lesson.steps.filter((s) => !s.only || s.only.includes(d)))
@@ -1128,6 +1131,117 @@ function checkRecipe(lesson: Lesson, add: Add, tryStep?: number) {
 }
 
 type Add = (level: Level, rule: string, where: string, message: string) => void;
+
+/**
+ * The lesson pattern, See, Do, Your own, Test (docs/LESSONS.md#see-do-your-own-test; the owner,
+ * 2026-12-23): the whole thing done once with real words, the learner does the same, then their own
+ * case, then a short test. What rule `pattern` holds a lesson to:
+ * - `steps`: how many steps a learner walks (a step written once per device counts once).
+ * - `stepWords`: words of instruction a step: its text and its line for the opened tab (`there:`).
+ *   The example, the copy box, the folded tip and the one warning do not count.
+ * - `cases`: questions in a step's text that open a case of their own ("No message? …", caseQuestions):
+ *   one action a step, the main path; the rare cases go in the tip, which "Stuck?" shows.
+ * - `screens`: the Try it screens the pattern keeps: `ask-ai`, the AI loop on a made-up ticket site
+ *   (lesson 26). Any other practice gives way to the real thing: the Do block (`prompt:`, `open:`,
+ *   `there:`), or a box on the page itself (`field:`, `proof:`).
+ * The Test has CHECK_QUESTIONS questions. No `practiceFirst` (the lesson opens with See) and no `own:`
+ * (Your own is a step of the lesson, not a task on the done page).
+ */
+export const PATTERN: { steps: { min: number; max: number }; stepWords: number; cases: number; screens: readonly Screen[] } = {
+  steps: { min: 3, max: 5 },
+  stepWords: 40,
+  cases: 1,
+  screens: ['ask-ai'],
+};
+
+/**
+ * The questions of a step's text that open a case of their own: "No message? Call them." Not
+ * counted: words in bold or in quotes (what to type, what a screen says) and the items of a list
+ * (questions to ask, as examples).
+ */
+export function caseQuestions(text: string): string[] {
+  const prose = text
+    .split('\n')
+    .filter((line) => !/^\s*([-*+]|\d{1,2}[.)])\s/.test(line))
+    .join('\n')
+    .replace(/\*\*[^*]+\*\*/g, ' ')
+    .replace(/„[^“”]*[“”]|“[^”]*”|«[^»]*»|"[^"]*"/g, ' ');
+  return sentencesOf(prose).filter((s) => s.endsWith('?'));
+}
+
+/**
+ * Rule `pattern`: the lesson against PATTERN, as hints while the lessons are rewritten in batches;
+ * errors where the language's meta.patternStrict is "true". A lesson whose steps are not written
+ * yet (`draft: true`) has nothing to hold.
+ */
+function checkPattern(lesson: Lesson, practice: Practice | undefined, strict: boolean, add: Add) {
+  if (lesson.draft || lesson.steps.length === 0) return;
+  const off = (where: string, message: string) =>
+    add(strict ? 'error' : 'warning', 'pattern', where, `${message} (docs/LESSONS.md#see-do-your-own-test)`);
+  // Counted as a learner walks the lesson: with steps per device (only:), each device's own walk.
+  const perDevice = lesson.steps.some((s) => s.only)
+    ? (lesson.platforms ?? []).map((device) => ({ device, steps: lesson.steps.filter((s) => !s.only || s.only.includes(device)).length }))
+    : [];
+  const walks: { device?: string; steps: number }[] = perDevice.length ? perDevice : [{ steps: lesson.steps.length }];
+  const most = walks.reduce((a, b) => (b.steps > a.steps ? b : a));
+  const least = walks.reduce((a, b) => (b.steps < a.steps ? b : a));
+  const on = (w: { device?: string; steps: number }) => (w.device && walks.some((x) => x.steps !== w.steps) ? ` on ${w.device}` : '');
+  const { min, max } = PATTERN.steps;
+  if (most.steps > max) {
+    off(
+      'lesson',
+      `${most.steps} steps${on(most)} as a learner walks them: the pattern has ${min} to ${max}, one action each. Cut what the learner can do without, or make it two lessons`,
+    );
+  }
+  if (least.steps < min) {
+    off(
+      'lesson',
+      `${least.steps} step${least.steps === 1 ? '' : 's'}${on(least)}: the pattern has ${min} to ${max}: See it done once, Do the same, Your own case`,
+    );
+  }
+  for (const [i, step] of lesson.steps.entries()) {
+    const words = wordCount(step.text) + wordCount(step.there ?? '');
+    if (words > PATTERN.stepWords) {
+      off(
+        `step ${i + 1}`,
+        `${words} words of instruction (text and there:): the pattern keeps about ${PATTERN.stepWords} a step. Say the one action; the picture shows the rest, a side remark goes in the tip`,
+      );
+    }
+    const cases = caseQuestions(step.text);
+    if (cases.length > PATTERN.cases) {
+      off(
+        `step ${i + 1}`,
+        `${cases.length} questions open cases of their own (${cases.map((c) => `"${clip(c)}"`).join(', ')}): one action a step. Write the main path; the rare cases go in the tip, which Stuck? shows`,
+      );
+    }
+  }
+  if (lesson.practiceFirst) {
+    off(
+      'lesson',
+      'practiceFirst: true opens the lesson with a Try it: the pattern opens with See, the whole thing done once with real words (example: or compare:)',
+    );
+  }
+  const t = practice?.try;
+  if (t && !PATTERN.screens.includes(t.screen)) {
+    off(
+      'practice › try',
+      `a Try it on the look-alike ${t.screen} screen: in the pattern the learner does it for real, with the Do block (prompt:, open:, there:), or on the page itself (field:, proof:). Only the ${PATTERN.screens.join(', ')} practice stays`,
+    );
+  }
+  if (practice?.own) {
+    off(
+      'practice › own',
+      'own: puts a task on the done page: in the pattern, Your own case is a step of the lesson, before the Test, and the done page has none',
+    );
+  }
+  const questions = practice?.check?.length ?? 0;
+  if (questions && (questions < CHECK_QUESTIONS.min || questions > CHECK_QUESTIONS.max)) {
+    off(
+      'practice › check',
+      `${questions} question${questions === 1 ? '' : 's'}: the Test has ${CHECK_QUESTIONS.min} or ${CHECK_QUESTIONS.max}, each a new example to judge`,
+    );
+  }
+}
 
 /**
  * What a step's kind demands (docs/LESSONS.md, "Step kinds"). A `do` step shows where to act: a
@@ -1587,7 +1701,7 @@ interface Checks {
   add: Add;
 }
 
-/** Questions of "Check yourself" a lesson should have (a hint outside). */
+/** Questions of "Check yourself", the Test of the lesson pattern (rule `pattern`: a hint outside, until meta.patternStrict). */
 export const CHECK_QUESTIONS = { min: 2, max: 3 };
 
 /**
@@ -1675,15 +1789,8 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
       );
     }
   }
+  // How many questions: the Test of the lesson pattern (rule pattern, checkPattern).
   const questions = practice.check ?? [];
-  if (practice.check && (questions.length < CHECK_QUESTIONS.min || questions.length > CHECK_QUESTIONS.max)) {
-    add(
-      'warning',
-      'practice',
-      'practice › check',
-      `${questions.length} questions (aim for ${CHECK_QUESTIONS.min} to ${CHECK_QUESTIONS.max})`,
-    );
-  }
   if (practice.check && lesson.draft)
     add('warning', 'practice', 'practice › check', 'the lesson has draft: true, so the questions are not shown yet');
   if (questions.length && questions.every((q) => !q.image)) {

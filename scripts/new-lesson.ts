@@ -1,20 +1,22 @@
 #!/usr/bin/env node
 /**
- * Start a new lesson from the template, as a draft:
+ * Start a new lesson as a draft, in the lesson pattern: See, Do, Your own, Test.
  *
- *   npm run new-lesson -- --lang lt --slug send-a-photo [--recipe how-to] [--title "Send a photo"] [--steps 5]
+ *   npm run new-lesson -- --lang lt --slug send-a-photo [--title "Send a photo"] [--steps 3]
  *
  * Makes content/<lang>/lessons/<NN>-<slug>/index.md (NN = the next free number, shared by every
- * language; three digits from the hundredth lesson on) with the steps of its recipe (each with its
- * kind and TODO placeholders), in the first track and on the first level, a practice.yaml beside it
- * with two "Check yourself" questions to write, and the empty media folder public/media/<lang>/<NN>-<slug>/. Without --recipe it asks which one. `npm run dev` shows
- * it at once with a "Not published yet" band. Next steps: docs/LESSONS.md.
+ * language; three digits from the hundredth lesson on) with lesson 12's shape: See (an example with
+ * real words), Do (the Do block: words to copy, the Open key, what to do there) and Your own case,
+ * each with TODO placeholders; --steps 4 or 5 adds one or two more actions between Do and Your own.
+ * Beside it practice.yaml, the Test: three questions to write (keep two or three). In the first
+ * track and on the first level, with the empty media folder public/media/<lang>/<NN>-<slug>/.
+ * `npm run dev` shows it at once with a "Not published yet" band. Next steps: docs/LESSONS.md.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
-import { LESSON_ID, lessonNumber, RECIPES, type Recipe, type StepKind } from '../src/lib/schema.ts';
+import { PATTERN } from '../src/lib/lesson-check.ts';
+import { LESSON_ID, lessonNumber } from '../src/lib/schema.ts';
 import { contentLangs, lessonFile, lessonIds, localeCodeProblem, mediaFolder, readLesson } from './lib/lessons.ts';
 import { parse } from 'yaml';
 import { loadConfigFile } from './lib/config.mjs';
@@ -63,109 +65,55 @@ export function nextOrder(lang: string, root = '.'): number {
   return orders.length ? Math.max(...orders) + 1 : 0;
 }
 
-/** A scaffold step: its kind, and what its title should say (the TODO placeholder). */
-type Stub = [StepKind, string];
+/** How many steps the scaffold writes without --steps: See, Do, Your own. */
+export const SCAFFOLD_STEPS = 3;
 
 /**
- * The steps each recipe starts with (docs/LESSONS.md, "Recipes"): `steps` in order, and `more`,
- * the kind and title added before `tail` steps from the end when --steps asks for more.
+ * The lesson in the pattern (docs/LESSONS.md#see-do-your-own-test), lesson 12's shape: See, Do,
+ * then `steps - 3` more actions in the same place (lesson 5's "Write: Shorter"), then Your own.
  */
-export const RECIPE_STEPS: Record<Recipe, { about: string; steps: Stub[]; more: Stub; tail: number }> = {
-  'how-to': {
-    about: 'one task from start to end (create an email address): mostly do steps',
-    steps: [
-      ['read', 'Why it helps, e.g. "What an email address is for"'],
-      ['do', 'The first action, e.g. "Open the camera"'],
-      ['do', 'The next action, e.g. "Choose the photo"'],
-      ['do', 'The last action, e.g. "Press Send"'],
-    ],
-    more: ['do', 'The next action'],
-    tail: 1,
-  },
-  'stay-safe': {
-    about: 'a danger (scams, passwords): what it looks like, then what to do',
-    steps: [
-      ['read', 'The danger in a few words, e.g. "Three signs of a scam"'],
-      ['spot', 'An example to recognise, e.g. "A fake message about a parcel"'],
-      ['spot', 'Another example, e.g. "A call from the bank"'],
-      ['spot', 'One more example, e.g. "An offer that is too good"'],
-      ['do', 'What to do about it, e.g. "Switch on a second lock"'],
-    ],
-    more: ['spot', 'Another example to recognise'],
-    tail: 1,
-  },
-  understand: {
-    about: 'an idea (what AI is): mostly read steps, one everyday comparison, one try',
-    steps: [
-      ['read', 'The idea in a few words, e.g. "A program you talk to"'],
-      ['read', 'How it works, e.g. "It writes the most likely next word"'],
-      ['read', 'What follows for the learner, e.g. "Check what matters"'],
-      ['do', 'Try it once, e.g. "Test it on something you know well"'],
-    ],
-    more: ['read', 'One more idea'],
-    tail: 1,
-  },
-  'app-tour': {
-    about: 'the main places of one app (start with ChatGPT): open it, use it, its privacy settings',
-    steps: [
-      ['do', 'Open the app, e.g. "Open ChatGPT"'],
-      ['do', 'Sign in or create an account, e.g. "Create a free account"'],
-      ['do', 'Use it once, e.g. "Ask your first question"'],
-      ['do', 'Its privacy setting, e.g. "Switch off training on your chats"'],
-    ],
-    more: ['do', 'Another place of the app'],
-    tail: 1,
-  },
-};
-
-/** The recipe's steps, with `more` steps added before the tail up to `count` (never fewer than the recipe has). */
-export function recipeSteps(recipe: Recipe, count?: number): Stub[] {
-  const { steps, more, tail } = RECIPE_STEPS[recipe];
-  const extra = Math.max(0, (count ?? 0) - steps.length);
-  return [...steps.slice(0, steps.length - tail), ...Array.from({ length: extra }, () => more), ...steps.slice(steps.length - tail)];
-}
-
 export function renderLesson(o: {
   id: string;
   lang: string;
   order: number;
   group: string;
   level: string;
-  recipe: Recipe;
   title?: string;
   steps?: number;
 }): string {
-  const steps = recipeSteps(o.recipe, o.steps)
-    .map(([kind, title], i) =>
-      template(`step-${kind}.yaml`)
-        .replace('__TITLE__', title)
-        .replaceAll('__N__', String(i + 1))
-        .replaceAll('__MEDIA__', mediaFolder(o.lang, o.id))
-        .trimEnd(),
-    )
-    .join('\n');
-  const title = o.title ? JSON.stringify(o.title) : 'TODO What the learner can do afterwards, e.g. "Send a photo"';
-  // An idea lesson starts with its comparison written out; the others have it as a comment.
-  const explain = template(o.recipe === 'understand' ? 'explain.yaml' : 'explain-optional.yaml');
+  const count = o.steps ?? SCAFFOLD_STEPS;
+  const media = mediaFolder(o.lang, o.id);
+  const more = Array.from({ length: count - SCAFFOLD_STEPS }, (_, i) =>
+    template('step-more.yaml')
+      .replaceAll('__MEDIA__', media)
+      .replaceAll('__N__', String(i + 3)),
+  ).join('');
+  const title = o.title ? JSON.stringify(o.title) : 'TODO What the learner can do afterwards, e.g. Send a photo';
   return template('lesson.md')
     .replace('__ID__', o.id)
     .replace('__ORDER__', String(o.order))
     .replace('__GROUP__', o.group)
     .replace('__LEVEL__', o.level)
-    .replace('__RECIPE__', o.recipe)
-    .replace('__EXPLAIN__', explain)
+    .replace('__TODAY__', new Date().toISOString().slice(0, 10))
     .replace('__TITLE__', title)
-    .replace('__STEPS__', steps);
+    .replaceAll('__MEDIA__', media)
+    .replace('__MORE__', more);
 }
 
-const isRecipe = (value: string | undefined): value is Recipe => (RECIPES as readonly string[]).includes(value ?? '');
+/** --steps: the pattern's 3 to 5 (PATTERN.steps), or why not. */
+export function stepsProblem(steps: number | undefined): string | undefined {
+  const { min, max } = PATTERN.steps;
+  if (steps === undefined || (Number.isInteger(steps) && steps >= min && steps <= max)) return undefined;
+  return `--steps: ${min} to ${max}: See, Do, Your own, and up to ${max - min} more actions between Do and Your own (docs/LESSONS.md#see-do-your-own-test)`;
+}
 
-export function newLesson(o: { lang: string; slug: string; recipe: Recipe; id?: string; title?: string; steps?: number; root?: string }) {
+export function newLesson(o: { lang: string; slug: string; id?: string; title?: string; steps?: number; root?: string }) {
   const root = o.root ?? '.';
   const langProblem = localeCodeProblem(o.lang);
   if (langProblem) throw new Error(langProblem);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(o.slug)) throw new Error('--slug: lowercase letters, numbers and "-", e.g. send-a-photo');
-  if (!isRecipe(o.recipe)) throw new Error(`--recipe: one of ${RECIPES.join(', ')} (docs/LESSONS.md#recipes)`);
+  const stepsWrong = stepsProblem(o.steps);
+  if (stepsWrong) throw new Error(stepsWrong);
   const id = o.id ?? `${nextNumber(root)}-${o.slug}`;
   if (!LESSON_ID.test(id)) throw new Error(`"${id}" is not a lesson id like "13-send-a-photo"`);
   const file = lessonFile(o.lang, id, root);
@@ -179,12 +127,11 @@ export function newLesson(o: { lang: string; slug: string; recipe: Recipe; id?: 
       order: nextOrder(o.lang, root),
       group: firstGroup(o.lang, root),
       level: firstLevel(o.lang, root),
-      recipe: o.recipe,
       title: o.title,
       steps: o.steps,
     }),
   );
-  // Every lesson ends with a few questions (decision 010): the stub to write them in.
+  // The Test: every lesson ends with a few questions (decision 010), the stub to write them in.
   const practice = join(root, 'content', o.lang, 'lessons', id, 'practice.yaml');
   writeFileSync(practice, template('practice.yaml'));
   const media = join(root, 'public', mediaFolder(o.lang, id));
@@ -192,24 +139,7 @@ export function newLesson(o: { lang: string; slug: string; recipe: Recipe; id?: 
   return { id, file, practice, media };
 }
 
-/** Ask which recipe, in a terminal; elsewhere (a script, CI) --recipe is required. */
-async function askRecipe(): Promise<Recipe> {
-  const list = RECIPES.map((r, i) => `  ${i + 1}. ${r.padEnd(11)} ${RECIPE_STEPS[r].about}`).join('\n');
-  if (!process.stdin.isTTY) throw new Error(`which recipe? Pass --recipe with one of:\n${list}`);
-  const rl = createInterface({ input: process.stdin, output: process.stdout });
-  try {
-    console.log(`Which recipe does the lesson follow? (docs/LESSONS.md#recipes)\n${list}`);
-    for (;;) {
-      const answer = (await rl.question('Number or name: ')).trim();
-      const picked = RECIPES[Number(answer) - 1] ?? answer;
-      if (isRecipe(picked)) return picked;
-    }
-  } finally {
-    rl.close();
-  }
-}
-
-async function main() {
+function main() {
   answerHelp(import.meta.url);
   const { values } = parseArgs({
     options: {
@@ -221,32 +151,32 @@ async function main() {
       steps: { type: 'string' },
     },
   });
-  if (!values.slug) {
-    throw new Error(`usage: npm run new-lesson -- --lang lt --slug send-a-photo [--recipe ${RECIPES.join('|')}] [--title "…"] [--steps 5]`);
+  if (values.recipe !== undefined) {
+    throw new Error(
+      '--recipe is gone: every lesson starts as See, Do, Your own, Test (docs/LESSONS.md#see-do-your-own-test). The recipe is a label now: change recipe: in the front matter',
+    );
   }
-  const recipe = values.recipe ?? (await askRecipe());
-  if (!isRecipe(recipe)) throw new Error(`--recipe: one of ${RECIPES.join(', ')} (docs/LESSONS.md#recipes)`);
+  if (!values.slug) throw new Error('usage: npm run new-lesson -- --lang lt --slug send-a-photo [--title "…"] [--steps 3]');
   const { defaultLocale } = loadConfigFile();
   const lang = values.lang ?? defaultLocale;
   const steps = values.steps === undefined ? undefined : Number(values.steps);
-  const { id, file, practice, media } = newLesson({ lang, slug: values.slug, recipe, id: values.id, title: values.title, steps });
-  console.log(`new-lesson: ${file} (status: draft, recipe: ${recipe})
+  const { id, file, practice, media } = newLesson({ lang, slug: values.slug, id: values.id, title: values.title, steps });
+  console.log(`new-lesson: ${file} (status: draft: See, Do, Your own, Test)
   1. npm run dev → http://localhost:4321/${lang === defaultLocale ? '' : `${lang}/`}lessons/${id}/  (shown with a "Not published yet" band)
-  2. Write the steps: each has its kind (do, read, spot) and TODO placeholders.
-     Pictures and clips go in ${media} (npm run capture can make them).
+  2. Replace each TODO, the model is lesson 12 (docs/LESSONS.md#see-do-your-own-test):
+     See: the example with real words. Do: the words to copy, the site to open, one line for there.
+     Your own: one case of the learner's own. About 40 words a step, one action a step.
+     Pictures go in ${media} (npm run capture), or use a drawing from public/media/shared/.
      Set its track (group:), level and skills (teaches:, uses:) in the front matter.
-     Write 2 or 3 "Check yourself" questions in ${practice}.
-     A Try it (try: in the same file) goes on the step it practises: in a how-to the first step to do,
-     in an app tour or a stay-safe lesson any of its steps to do. A lesson for the first level
-     can open with it: try: on step 1 and practiceFirst: true (docs/LESSONS.md#recipes).
-  3. npm run lessons:check -- --lesson ${id}   until no errors are left
+     The Test: 2 or 3 questions in ${practice}, each a new example to judge.
+  3. npm run lessons:check -- --lesson ${id}   until no errors are left (and no pattern hints)
   4. npm run lesson:sheet -- ${id} --lang ${lang} --build   every step on a phone, light and dark
   5. Set status: review and open a pull request with the sheet (docs/LESSONS.md)`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
-    await main();
+    main();
   } catch (e) {
     console.error(`new-lesson: ${(e as Error).message}`);
     process.exit(1);
