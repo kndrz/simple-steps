@@ -74,7 +74,7 @@ steps:
     text: |
       Jis žinomiausias, todėl aplinkiniai dažnai galės padėti. Be to, jį galima išbandyti be paskyros: atsidarote svetainę, parašote klausimą, perskaitote atsakymą.
 
-      Kiekvieną žingsnį parodo pamoka [Pradėkite su „ChatGPT“](lesson:16-chatgpt).
+      Kiekvieną žingsnį parodys kita pamoka – „Pradėkite su „ChatGPT““.
     image:
       src: media/shared/ai-basics/choose-one.svg
       alt: 'Keturi telefonai su DI programėlėmis greta: ChatGPT, Gemini, Claude, Copilot. Pirmasis, ChatGPT, apibrėžtas.'
@@ -82,7 +82,7 @@ steps:
     kind: read
     text: |
       1. Turite „Google“ paskyrą („Android“ telefoną, „Gmail“ paštą): „Gemini“.
-      2. Turite „Microsoft“ paskyrą (jungiatės prie „Outlook“ pašto): „Copilot“.
+      2. Turite „Microsoft“ paskyrą (prisijungiate prie „Outlook“ pašto): „Copilot“.
       3. Neturite nė vienos arba nežinote: „ChatGPT“.
 
       Tinka kelios? Rinkitės bet kurią. Jos pamoką rasite pamokų sąraše.

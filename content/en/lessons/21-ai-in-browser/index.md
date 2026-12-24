@@ -32,7 +32,7 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "d053f543ebc7", practice: "199fdd19dd52"}
+translatedFrom: {lang: lt, source: "9b34668d6125", practice: "199fdd19dd52"}
 countryChecked: [short 1, step 1 tip, step 2 tip]
 order: 21
 group: safe
@@ -72,9 +72,9 @@ steps:
     text: |
       Browsers have AI built in: Copilot in Edge, Gemini in Chrome.
 
-      Its button (1) is at the top right, next to the address bar. It is the coloured Copilot logo or the Gemini star. It opens a panel next to the page (2).
+      Its button (1) is at the top right: the coloured Copilot logo or the Gemini star. It opens a panel next to the page (2).
 
-      One thing is new: this AI can read the page you have open.
+      One thing is new: this AI can read the page you have open. No button? It does not work in your browser yet.
     image:
       src: media/shared/browser/ai-panel.svg
       alt: A browser window with an article. At the top right, a button with a coloured star is circled and marked 1. On the right of the article there is a panel with a chat, marked 2.
@@ -118,7 +118,7 @@ steps:
       src: media/shared/browser/ai-private.svg
       alt: Two browser windows, each with the AI panel open. On the left a bank page with a card and a password, marked with a red cross. On the right an article, marked with a green tick.
     tip: The cross at the top of the panel closes it.
-    warning: There is no need to type passwords, card numbers or PIN codes into the panel.
+    warning: Never type passwords, card numbers or PIN codes into the panel.
   - title: 'AI that clicks for you: an agent'
     kind: read
     text: |
@@ -168,7 +168,7 @@ steps:
     kind: do
     away: browser
     text: |
-      In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). Switch off **Allow Copilot to read context clues on the web** (4).
+      In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). Switch off **Allow Copilot to read context clues on the web** (4). Back to this lesson: press its tab at the top of the window.
 
       No Edge? Press **Continue**.
     image:
@@ -180,7 +180,7 @@ steps:
     kind: do
     away: browser
     text: |
-      In Chrome, press the three dots (1), then **Settings** (2). Open **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5).
+      In Chrome, press the three dots (1), then **Settings** (2). Open **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5). Back to this lesson: press its tab at the top of the window.
 
       Not there? Nothing to switch off: press **Continue**.
     image:

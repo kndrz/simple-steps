@@ -169,9 +169,9 @@ steps:
     kind: do
     away: browser
     text: |
-      Naršyklėje „Edge“ viršuje dešinėje paspauskite tris taškus (1), tada nustatymus su krumpliaračiu (2). Atidarykite skyrių su žodžiu „Copilot“ (3).
+      Viršuje dešinėje paspauskite tris taškus (1), tada nustatymus su krumpliaračiu (2). Atidarykite skyrių su žodžiu „Copilot“ (3).
 
-      Pirmasis jungiklis jame (4) leidžia „Copilot“ skaityti jūsų puslapius. Išjunkite jį.
+      Išjunkite pirmąjį jungiklį (4) – jis leidžia „Copilot“ skaityti puslapius. Grįžti į pamoką: paspauskite jos skirtuką lango viršuje.
 
       Neturite „Edge“? Spauskite **Toliau**.
     image:
@@ -183,7 +183,7 @@ steps:
     kind: do
     away: browser
     text: |
-      Naršyklėje „Chrome“ paspauskite tris taškus (1), tada **Nustatymai** (2). Atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5).
+      Naršyklėje „Chrome“ paspauskite tris taškus (1), tada **Nustatymai** (2). Atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžti į pamoką: paspauskite jos skirtuką lango viršuje.
 
       Nėra? Spauskite **Toliau**.
     image:

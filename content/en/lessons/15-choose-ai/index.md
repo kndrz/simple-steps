@@ -31,7 +31,7 @@
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "dacdbb606978", practice: "60a48f408d7b"}
+translatedFrom: {lang: lt, source: "9a752fcd160d", practice: "60a48f408d7b"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -80,7 +80,7 @@ steps:
 
       It is the best known, so people around you can often help. In many countries you can also try it without an account: open the website, type a question, read the answer.
 
-      The lesson [Start with ChatGPT](lesson:16-chatgpt) shows every step.
+      The next lesson, Start with ChatGPT, shows every step.
     image:
       src: media/shared/ai-basics/choose-one.svg
       alt: 'Four phones with AI apps side by side: ChatGPT, Gemini, Claude, Copilot. The first one, ChatGPT, is circled.'
