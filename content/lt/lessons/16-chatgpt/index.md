@@ -47,6 +47,7 @@ short:
   - Su nemokama paskyra pokalbiai išsaugomi, rytoj galite tęsti. Be paskyros rytoj pokalbio neberasite.
   - Prisijungti paprasčiausia su „Google“ paskyra – ta pačia, kaip „Gmail“.
   - Nenorite rašyti? Laukelyje spauskite mikrofoną ir pasakykite klausimą. Prieš siųsdami pataisykite neteisingą žodį.
+  - 'Išbandykite: žemiau paspauskite **Atidaryti chatgpt.com**.'
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/counter-first.svg

@@ -40,6 +40,7 @@ short:
   - „Gemini“ – bendrovės „Google“ DI programėlė, nemokama.
   - Turite „Gmail“ arba „Android“ telefoną? Vadinasi, „Google“ paskyrą jau turite – ji tinka ir „Gemini“.
   - Klauskite paprastais žodžiais, kaip žmogaus. Svarbią datą ar skaičių pasitikrinkite kitur.
+  - 'Išbandykite: žemiau paspauskite **Atidaryti gemini.google.com**.'
 open: https://gemini.google.com
 explain:
   image: media/shared/explain/counter-second.svg

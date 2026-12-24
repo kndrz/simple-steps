@@ -49,6 +49,7 @@ short:
   - „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausti nemokama.
   - Prisijungti tinka „Google“ arba „Microsoft“ paskyra. Mokamo plano nereikia.
   - DI kartais prideda nuo savęs. Ką jis parašė, perskaitykite prieš siųsdami kitiems.
+  - 'Išbandykite: žemiau paspauskite **Atidaryti copilot.com**.'
 open: https://copilot.com
 explain:
   image: media/shared/explain/counter-fourth.svg

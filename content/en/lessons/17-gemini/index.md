@@ -38,6 +38,7 @@ short:
   - Gemini is an AI app from the company Google, and it is free.
   - Have Gmail or an Android phone? Then you already have a Google account, and it works for Gemini too.
   - Ask in plain words, as you would ask a person. Check an important date or number elsewhere.
+  - 'Try it: press **Open gemini.google.com** below.'
 open: https://gemini.google.com
 explain:
   image: media/shared/explain/counter-second.svg

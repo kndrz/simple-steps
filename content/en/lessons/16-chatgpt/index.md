@@ -47,6 +47,7 @@ short:
   - With a free account your chats are saved, so you can go on tomorrow. Without one, the chat is gone tomorrow.
   - The easiest way in is your Google account, the same one as for Gmail.
   - Rather not type? Press the microphone in the box and say your question. Fix a wrong word before you send.
+  - 'Try it: press **Open chatgpt.com** below.'
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/counter-first.svg

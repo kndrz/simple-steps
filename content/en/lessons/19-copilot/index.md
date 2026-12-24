@@ -53,6 +53,7 @@ short:
   - Copilot is an AI app from the company Microsoft. Asking is free.
   - A Google or a Microsoft account works to sign in. You do not need a paid plan.
   - AI sometimes adds things of its own. Read what it wrote before you send it to others.
+  - 'Try it: press **Open copilot.com** below.'
 open: https://copilot.com
 explain:
   image: media/shared/explain/counter-fourth.svg

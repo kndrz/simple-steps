@@ -45,6 +45,7 @@ short:
   - Claude is an AI app from the company Anthropic, free with an account.
   - To sign up you need a Google account or an email address, and a mobile phone for a code. You must be 18 or older.
   - Its buttons are in English, but you can write in your own language. AI explains a hard message in plain words.
+  - 'Try it: press **Open claude.ai** below.'
 open: https://claude.ai
 explain:
   image: media/shared/explain/counter-third.svg
