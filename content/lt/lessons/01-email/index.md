@@ -44,7 +44,7 @@ level: everyday
 teaches: [email-address]
 short:
   - El. pašto adresas – tai jūsų adresas internete. Į jį ateina sąskaitos, prisijungimo kodai ir laiškai.
-  - Turite „Android“ telefoną? „Gmail“ adresą tikriausiai jau turite.
+  - Turite „Android“ telefoną ar kada naudojote „Gmail“? Adresą tikriausiai jau turite.
   - Adresas nemokamas. Sugalvojate jį be lietuviškų raidžių, pridedate slaptažodį – ir jis jūsų.
   - Telefoną laikykite šalia. „Google“ gali atsiųsti kodą SMS žinute – taip patikrina, kad tai jūs.
 explain:
@@ -59,7 +59,7 @@ steps:
   - title: Gal adresą jau turite?
     kind: read
     text: |
-      Turite „Android“ telefoną? „Gmail“ adresą tikriausiai jau turite. „Gmail“ viršuje, dešinėje, paspauskite apskritimą: ten jūsų adresas. Radote? Naujo nereikia.
+      Turite „Android“ telefoną ar kada naudojote „Gmail“? Adresą tikriausiai jau turite. „Gmail“ viršuje, dešinėje, paspauskite apskritimą: ten jūsų adresas. Radote? Naujo nereikia.
   - title: Koks adresas tinka?
     kind: read
     text: |

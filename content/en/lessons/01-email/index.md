@@ -45,7 +45,7 @@ level: everyday
 teaches: [email-address]
 short:
   - An email address is your address on the internet. Bills, login codes and messages arrive there.
-  - Have an Android phone? You most likely have a Gmail address already.
+  - Have an Android phone, or ever used Gmail? You most likely have an address already.
   - It is free. You pick an address without accents, add a password, and it is yours.
   - Keep your phone next to you. Google may send a code by text message to check it is you.
 explain:
@@ -60,7 +60,7 @@ steps:
   - title: Maybe you have one already?
     kind: read
     text: |
-      Have an Android phone? Then you most likely have a Gmail address already. In Gmail, press the round picture at the top right: your address is there. Found it? No need for a new one.
+      Have an Android phone, or ever used Gmail? Then you most likely have an address already. In Gmail, press the round picture at the top right: your address is there. Found it? No need for a new one.
   - title: Which address works?
     kind: read
     text: |
