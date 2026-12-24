@@ -53,6 +53,9 @@ forks should read **Changed** and **Removed** before pulling).
   itself and stands under the words.
 
 ### Changed
+- Lessons 12 and 26 ask which device you have. A computer gets its own steps and pictures (paste with Ctrl and V,
+  and the screenshot is pasted before the question is typed, so it is not lost); Android and iPhone each see only
+  their own menu. Lesson 12's own-message step links to the screenshot lesson. Saved ticks follow the new steps.
 - **Lessons 15 and 21, after a walk:** 15 step 2 names the next lesson without stacked quotes; 21 step 1 pairs each
   browser with its AI („Edge“ – „Copilot“, „Chrome“ – „Gemini“), and steps 9 and 10 say what to do when that browser
   isn't the one in use.

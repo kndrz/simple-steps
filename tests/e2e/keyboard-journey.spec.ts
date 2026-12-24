@@ -42,7 +42,10 @@ const exampleStep = pages.find(
 const proofStep = pages.find(
   (p) => /^lessons\/[^/]+\/(\w+\/)?\d+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('data-proof-input'),
 );
-const noJsLesson = existsSync('dist/lessons/12-scam-check/1/index.html') ? 'lessons/12-scam-check/' : walks[0]?.start;
+// Lesson 12 has a version per device: without JavaScript the walk takes one device's steps (Android's),
+// since the device question in the middle of the shared steps has no "Stuck?" of its own.
+const noJsLesson =
+  ['lessons/12-scam-check/android/', 'lessons/12-scam-check/'].find((p) => existsSync(`dist/${p}1/index.html`)) ?? walks[0]?.start;
 
 /** What has the focus, in words a failing test can show. */
 const focused = (page: Page) =>
