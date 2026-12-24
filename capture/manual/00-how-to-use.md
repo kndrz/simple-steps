@@ -8,7 +8,10 @@ Steps 8 to 10 (do it for real on the same phone or computer, then come back) are
 per device: 8 for Android, 9 for an iPhone, 10 for computers. They show the browser's own tabs and
 the phone's list of open apps. No script reaches them, so each shows a drawing, the same in every
 language: `public/media/shared/how-to-use/new-tab-android.svg` (Chrome), `new-tab-iphone.svg`
-(Safari) and `new-tab-computer.svg` (a row of tabs).
+(Safari) and `new-tab-computer.svg` (a row of tabs). In each, this lesson's tab carries the site's own
+icon (`public/favicon.svg`, so a fork's drawings show its icon once it redraws them) and the other
+website's tab a globe, so the learner can tell the two apart; the tabs square carries no number
+(it stood beside marker 1 and read as "2 1").
 
 Rules for every picture and how to save one: [README.md](README.md). Use a phone set to the
 lesson's language, with this website open in its usual browser and one other tab.

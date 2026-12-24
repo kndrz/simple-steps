@@ -15,11 +15,11 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "705837091137", practice: "088e26be284e"}
+translatedFrom: {lang: lt, source: "f45e24074336", practice: "9c84e185f6a3"}
 order: 25
 group: device
 title: Copy and paste
-summary: Pass on an address or a number without retyping a word. Hold a finger on the message, Copy, then Paste somewhere else.
+summary: Pass on an address or a number without retyping a word. Hold your finger on the message, press Copy, then press Paste somewhere else.
 minutes: 4
 recipe: how-to
 level: start
@@ -27,8 +27,8 @@ teaches: [copy-paste]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Hold your finger on a message until a menu opens. Press **Copy**.
-  - Hold your finger in the box where the text should go. Press **Paste**.
-  - On a computer, select the text with the mouse, press Ctrl and C, then Ctrl and V. On a Mac, press Cmd instead of Ctrl.
+  - Hold your finger on the text box where the text should go. Press **Paste**.
+  - On a computer, select the text with the mouse and press Ctrl and C. Where it should go, press Ctrl and V. On a Mac, press Cmd instead of Ctrl.
 explain:
   diagram: flow
   parts: [message-square, {show: files, look: amber}, sticky-note]
@@ -51,18 +51,18 @@ steps:
     text: |
       Hold your finger on the message until a menu opens. Press **Copy**.
 
-      On a computer: select the message with the mouse, then press Ctrl and C (Mac: Cmd and C).
+      On a computer: click before the first word, hold the mouse button and drag to the end. Then hold Ctrl and press C (Mac: Cmd).
     example:
       got:
         from: Ana
         text: 'The new address of the clinic: 12 Linden Street, second floor.'
-    tip: Only one word selected? Drag both blue markers to the start and the end of the message, then press **Copy**.
+    tip: Only one word selected? Drag both blue markers to the start and the end of the message, then press **Copy**. A laptop with no mouse? Press the touchpad down and, without lifting your finger, slide to the end.
   - title: Paste it here
     kind: do
     only: [android, iphone]
     away: none
     field: Paste here
-    text: Hold your finger in the box and press **Paste**. Did the message appear? You did it.
+    text: Hold your finger on the text box and press **Paste**. Did the message appear? You did it.
     image:
       src: media/shared/phone/paste.svg
       alt: 'A finger is held in an empty text box on a phone. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
@@ -73,7 +73,7 @@ steps:
     only: [windows, mac, chromebook]
     away: none
     field: Paste here
-    text: 'Click in the box. Then press Ctrl and V (Mac: Cmd and V). Did the message appear (1)? You did it.'
+    text: 'Click in the box. Then hold Ctrl and press V (Mac: Cmd). Did the message appear (1)? You did it.'
     image:
       src: media/shared/basics/computer-paste.svg
       alt: 'A window on a computer. 1: three pasted lines at the top of its white page, circled.'
@@ -85,7 +85,7 @@ steps:
     text: Find a message with an address or a phone number. Copy it, paste it into a chat with someone close to you, and send it.
     image:
       src: media/shared/phone/copy-message.svg
-      alt: 'A messaging app on a phone. A finger is held on a message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
+      alt: 'A messaging app on a phone. A finger is held on a message, and a menu has opened under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
     tip: Does the app show two small sheets instead of the word **Copy**? Press them. They may be at the top of the screen.
   - title: Now, a real message
     kind: do
@@ -95,6 +95,6 @@ steps:
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'An email open on a computer. 1: three lines of its text selected in blue, the mouse pointer at their end, circled.'
-    tip: 'Copy: Ctrl and C. Paste: Ctrl and V (Mac: Cmd).'
+    tip: 'Select: click just before the first word, hold the mouse button down and drag to the end. Copy: hold Ctrl and press C. Paste: hold Ctrl and press V (Mac: Cmd).'
 ---
-The AI lessons need this. There you copy a text into the AI app, and its answer back out.
+You will need this in the AI lessons. There you copy text into the AI app and copy its answer back out.

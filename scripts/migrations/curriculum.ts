@@ -83,7 +83,8 @@ export const UPSTREAM: Record<string, Tags> = {
     group: 'safe',
     'ai-stage': 'check',
     teaches: ['ai-second-opinion'],
-    uses: ['copy-paste', 'ask-ai', 'spot-scam'],
+    uses: ['copy-paste', 'ask-ai', 'spot-scam', 'screenshot'],
+    platforms: everyDevice,
   },
   '13-what-is-ai': { ...assistant, 'ai-stage': 'understand', teaches: ['ai-limits', 'ai-private-data'], uses: ['ask-ai'] },
   '14-ai-agents': { level: 'advanced', group: 'ai', 'ai-stage': 'delegate', teaches: ['ai-agent'], uses: ['ask-ai', 'ai-limits'] },
@@ -111,6 +112,7 @@ export const UPSTREAM: Record<string, Tags> = {
     'ai-stage': 'ask',
     teaches: ['buy-ticket'],
     uses: ['web-search', 'email-address', 'ask-ai'],
+    platforms: everyDevice,
   },
   '27-bigger-text': { level: 'start', group: 'device', teaches: ['text-size'], platforms: ['android', 'iphone'] },
   '28-ask-ai-screen': {
@@ -124,6 +126,16 @@ export const UPSTREAM: Record<string, Tags> = {
   '29-confirm-on-phone': { level: 'everyday', group: 'services', teaches: ['confirm-on-phone'] },
   '30-fake-ads': { level: 'everyday', group: 'safe', teaches: ['spot-fake-ad'], uses: ['spot-scam'] },
   '31-take-screenshot': { level: 'start', group: 'device', teaches: ['screenshot'], platforms: ['android', 'iphone', 'windows', 'mac'] },
+  '32-book-doctor': {
+    level: 'confident',
+    group: 'services',
+    teaches: ['book-doctor'],
+    uses: ['confirm-on-phone'],
+    platforms: ['android', 'iphone'],
+  },
+  '33-free-space': { level: 'everyday', group: 'device', teaches: ['free-space'], platforms: ['android', 'iphone'] },
+  '34-install-app': { level: 'everyday', group: 'device', teaches: ['install-app'], platforms: ['android', 'iphone'] },
+  '35-video-call': { level: 'everyday', group: 'talk', teaches: ['video-call'], uses: ['copy-paste'], platforms: ['android', 'iphone'] },
   '36-photo-backup': {
     level: 'confident',
     group: 'device',
@@ -132,6 +144,23 @@ export const UPSTREAM: Record<string, Tags> = {
     platforms: ['android', 'iphone'],
   },
   '37-connect-wifi': { level: 'everyday', group: 'device', teaches: ['connect-wifi'], platforms: ['android', 'iphone'] },
+  '38-check-shop': {
+    level: 'confident',
+    group: 'safe',
+    'ai-stage': 'check',
+    teaches: ['check-shop'],
+    uses: ['web-search', 'screenshot', 'ask-ai'],
+    platforms: everyDevice,
+  },
+  '39-find-way': { level: 'everyday', group: 'life', teaches: ['find-way'], uses: ['type-text'], platforms: ['android', 'iphone'] },
+  '40-translate-photo': {
+    level: 'confident',
+    group: 'life',
+    'ai-stage': 'ask',
+    teaches: ['ai-translate'],
+    uses: ['take-photo', 'ask-ai'],
+    platforms: ['android', 'iphone'],
+  },
 };
 
 /** The old three levels → the new four (a fork's own lessons). */

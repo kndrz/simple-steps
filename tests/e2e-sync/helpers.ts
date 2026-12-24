@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
 import { parseConfig } from '../../src/lib/config';
+import { formatMessage } from '../../src/lib/strings';
 
 export const config = parseConfig(readFileSync(process.env.SITE_CONFIG!, 'utf8'));
 export const lang: string = config.defaultLocale;
@@ -11,7 +12,7 @@ const strings = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8'));
 export function t(key: string, vars: Record<string, string | number> = {}): string {
   const raw = key.split('.').reduce((o: any, k) => o?.[k], strings) as string;
   if (typeof raw !== 'string') throw new Error(`no string ${key}`);
-  return raw.replace(/\{(\w+)\}/g, (w, n) => (n in vars ? String(vars[n]) : w));
+  return formatMessage(lang, raw, vars);
 }
 
 let n = 0;

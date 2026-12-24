@@ -67,8 +67,9 @@ test('every step: the tip and the ways back wait first in "Stuck?" (In this step
       if (pattern.test(shown)) misses.push(`${p}: ${kind} stands in the step, not in "Stuck?"`);
     }
     // Another app: its way back in the step, after the step's words and its warning, never in "Stuck?" only.
-    const app = /data-way-back="app"/;
-    if (app.test(inStep ?? '')) misses.push(`${p}: "If you opened another app" waits in "Stuck?"`);
+    // ("Do this on your phone", before the words of a step done on a phone, is not this line: src/components/WayBack.astro, phoneFirst.)
+    const app = /class="way-back way-back-app"[^>]*data-way-back="app"/;
+    if (/data-way-back="app"/.test(inStep ?? '')) misses.push(`${p}: "If you opened another app" waits in "Stuck?"`);
     const at = shown.search(app);
     if (at >= 0) {
       if (at < shown.indexOf('class="step-text"') || at < shown.indexOf('class="note note-warning"'))

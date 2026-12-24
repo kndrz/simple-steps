@@ -1,34 +1,32 @@
-# "Check yourself" for lesson 7 (docs/LESSONS.md, "Try it and Check yourself").
-# Translating: translate the words; keep the order of the answers, right: and the picture files.
-# Anna is the first name the lesson uses: use the lesson's name in your language.
+# "Check yourself" for lesson 7 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example to
+# judge. Translating: translate the words, keep the order of the answers and right:.
+# Tom is a made-up name: use a name common in your language.
+# No Try it screen: the learner writes the message with a real AI at once (steps 2-4).
 check:
-  - question: AI's greeting for Anna could be for anyone. How do you make it more personal?
+  - question: Which request gives a more personal message?
     answers:
-      - text: Tell AI more about her, for example that she likes her garden.
+      - text: Write a thank-you message for me.
+        why: AI does not know who it is for or what for. You get a message that would fit anyone.
+      - text: Write a thank-you to my neighbour Tom for fixing the fence.
         right: true
-        why: The more you say about the person and the occasion, the more personal the message.
-      - text: Ask for a longer greeting.
-        why: Longer is not more personal. Tell AI something about Anna.
-      - text: Send it anyway. It is the thought that counts.
-        why: Anna will feel it could be for anyone. One line about her makes it hers.
-  - question: The new version sounds stiff, like a letter from an office. What do you do?
-    image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: ChatGPT on a phone, chatgpt.com at the top. Your request is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
+        why: It is clear who it is for and what for. The message will be about Tom and his help.
+      - text: Write a long and very beautiful thank-you.
+        why: Long is not the same as personal. Say who the message is for and the occasion.
+  - question: 'AI wrote: “Here is your message: Dear Tom, thank you for your help! If you like, I can write a funnier one.” What do you send?'
     answers:
-      - text: Write “Less formal.” under it.
+      - text: Only the message itself, and my name.
         right: true
-        why: AI writes a new message. You can ask as many times as you like.
-      - text: Send it to Anna. She will know you meant well.
-        why: It is your message, so it should sound like you. Ask for another version first.
-      - text: Start a new chat and explain it all again.
-        why: No need. Write what to change under the message, in the same chat.
-  - question: 'You pasted the message. It starts with “Here is a warm greeting for Anna:”. What do you do?'
+        why: The words before and after the message are for you, not for Tom. Your name at the end shows it is from you.
+      - text: All of it, word for word, as AI wrote it.
+        why: Tom would read AI's words to you as well. Keep only the message itself and add your name.
+      - text: Nothing. I write my own from scratch.
+        why: The message is good. Just delete AI's words and add your name.
+  - question: AI wrote a greeting for a friend, but it is too formal. What do you do?
     answers:
-      - text: Delete AI's lines, then write your name at the end.
+      - text: I write “Simpler” in the chat.
         right: true
-        why: Anna gets your message, not AI's notes to you. Your name at the end makes it yours.
-      - text: Send it as it is. Anna will not mind.
-        why: She would read that AI wrote it. Delete AI's lines before and after the message.
-      - text: Ask AI to send it to Anna.
-        why: You send it yourself, from your own chat with her. The last word is yours.
+        why: AI remembers the chat and writes a simpler version at once.
+      - text: I write the whole greeting again myself.
+        why: No need. One word in the same chat is enough.
+      - text: I send it as it is. It will do.
+        why: Your friend will feel these are not your words. Ask for a simpler one.

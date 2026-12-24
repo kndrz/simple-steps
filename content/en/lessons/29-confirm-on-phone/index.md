@@ -1,42 +1,58 @@
 ---
-# The first lesson of the topic "Services and paperwork": logging in to a bank or a public service and confirming
-# it in an app on the phone. Not learner text.
+# A lesson of the topic "Services and paperwork": logging in to a bank and paying, confirmed in a sign-in app on
+# the phone. Not learner text.
 # This is the general version every fork starts from: it names no app, no bank and no country. The source
-# language's lesson is about the app Smart-ID; its facts were read on smart-id.com on 2026-12-23:
-# - Two codes: PIN1, at least 4 digits, logs in to e-services; PIN2, at least 5 digits, signs documents or confirms
-#   actions such as bank transactions. Before typing: "Make sure that the e-service name and verification code
-#   match in the notification and e-service": https://www.smart-id.com/about-smart-id/
-# - Some services ask you to choose the right one of 3 control codes:
-#   https://www.smart-id.com/help/faq/using-smart-id/why-do-i-sometimes-see-one-confirmation-code-and-sometimes-three/
-# - A request you did not start: "don't enter the PIN: instead, click on Cancel (bottom left)"; requests time out
-#   after a few minutes: https://www.smart-id.com/help/faq/pin-codes/smart-id-asks-for-a-pin-code-without-you-initiating-the-authorisation/
-# - A QR code on a computer's screen, scanned with the app itself, then the first code; on the same phone the app
-#   opens by itself: https://www.smart-id.com/help/faq/smart-id-new-features/how-does-the-new-smart-id-protect-me-from-fraud/
+# language's lesson is about the app Smart-ID; its facts were read on smart-id.com on 2026-12-24:
+# - Two codes: PIN1 logs in to e-services and internet banking; PIN2 confirms operations such as bank transfers and
+#   signs documents; banks, service providers and public offices NEVER ask for them; a PIN typed wrong three times
+#   is locked, at first for a while: https://www.smart-id.com/lt/sauga/pin-kodai/
+# - PIN1 has at least 4 digits, PIN2 at least 5. "Make sure that the e-service name and verification code match in
+#   the notification and e-service and enter your PIN1 code": https://www.smart-id.com/about-smart-id/
+# - Always check the name of the service and the description of the action the app shows; if anything looks
+#   unusual or unclear, cancel the request:
+#   https://www.smart-id.com/lt/pagalba/duk/smart-id-naujos-funkcijos/ar-kas-nors-gali-sukciauti-naudodamas-qr-koda/
+# - A request you did not start: do not type the PIN, press Cancel (bottom left); requests end by themselves after a
+#   few minutes: https://www.smart-id.com/lt/pagalba/duk/pin-kodai/smart-id-praso-ivesti-pin-koda-neinicijavus-patvirtinimo-proceso/
+# - Only some e-services make you choose the right one of three codes in the app; so step 3 says "compare the
+#   codes", and the three codes are in its tip:
+#   https://www.smart-id.com/lt/pagalba/duk/smart-id-programeles-naudojimas/kodel-kartais-matau-viena-patvirtinimo-koda-o-kartais-tris/
+# - 2026-12-24, rewritten (See, Do, Your own, Test): 6 steps (read, do with a Try it, do, do, do, read), now 3: read,
+#   read, do. The two requests are step 1's cards, the two codes step 2, the real login one step 3, read to the end
+#   before it starts (a request waits only a few minutes). Steps 1 and 2 are read, not spot: a spot step needs a
+#   picture (rule kind), and cards or an example cannot share a step with a picture (rule example). Step 3's
+#   drawing is code-first.svg (1 the circles of the first code, 2 the key that cancels): two-codes.svg would leave
+#   its 2 (the second code) unsaid, and it does not mark the key that cancels.
+# - 2026-12-24, after the pre-merge walk: step 3 has no warning; Cancel is in its text, before the first code, not
+#   after it: "They match: the first code. They differ, or you started nothing: Cancel" (smart-id.com: cancel the
+#   request, above). The text says to type what the bank asks for; the tip, that a user ID or personal number may be
+#   typed only on the bank's real page or app (a bank's login asks for them before the code: the walk's finding).
 # The screen is drawn after the picture on smart-id.com: the service's name on top, a line that says what you
-# confirm, the circles of the code, round keys, the key that cancels at the bottom left. Every picture is a
-# drawing without words, shared by all languages (media/shared/services/).
-# Translating: the tips of steps 1, 3, 4 and 5 are the places for your country's app (country: below); the summary
-# and lines 1 and 4 of the short version may name it too. Write the names of the codes and the word on the key
-# that cancels as your app shows them, check them on the app maker's own pages and list those pages here.
+# confirm, the circles of the code, round keys, the key that cancels at the bottom left. The codes 4827 and 7391 are
+# made up. The drawing has no words, shared by all languages (media/shared/services/).
+# Translating: the title, the summary, lines 1 and 4 of the short version and the tip of step 3 are the places for
+# your country's app (country: below). The source language also names its app and its two codes in the steps
+# themselves, where people know them by name: you may do the same in steps 1 to 3. Write the names of the codes and
+# the word on the key that cancels as your app shows them, check them on the app maker's own pages and list those
+# pages here. The amounts are made up: add your currency.
 id: 29-confirm-on-phone
 status: published
-translatedFrom: {lang: lt, source: "6f30567a53a7", practice: "206d6a45b65b"}
-countryChecked: [summary, short 1, short 4, step 1 tip, step 3 tip, step 4 tip, step 5 tip]
+translatedFrom: {lang: lt, source: "3f9966a04a2e", practice: "c9318db604e1"}
+countryChecked: [title, summary, short 1, short 4, step 3 tip]
 order: 29
 group: services
-reviewed: 2026-12-23
-title: 'Log in to your bank: confirm on your phone'
-summary: Your bank or a public service asks you to confirm on your phone. Which code does what, and what to read before you type it.
-minutes: 8
+reviewed: 2026-12-24
+title: Log in to your bank with your sign-in app
+summary: You confirm a login or a payment in an app on your phone. When to type the first code, when the second, and when to press Cancel.
+minutes: 5
 recipe: how-to
 level: everyday
 teaches: [confirm-on-phone]
 short:
-  - 'The app on your phone has two codes: one to log in, one to confirm.'
-  - On your bank's page or in its app, choose to log in with the app on your phone. Always start it yourself.
-  - On the phone, read who asks and what for. The control code must be the same as on the bank's page.
-  - Logging in takes the first code. Paying or signing a document takes the second.
-  - A request arrives and you started nothing? Do not type the code. Press **Cancel**.
+  - 'Your sign-in app has two codes: the first logs you in, the second confirms a payment or signs a document.'
+  - Always start the login yourself, in your bank's app or on its page.
+  - Before you type a code, check that the control code on the phone matches the bank's page.
+  - Before the second code, read what you confirm and the amount.
+  - A request arrives and you started nothing? Press **Cancel**.
 explain:
   diagram: what-goes-where
   rows:
@@ -49,70 +65,42 @@ explain:
     - You use a key and a signature only when you want something yourself.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  step 1 tip: 'the app people log in and confirm with: its name, the names of its two codes, how long each is'
-  step 3 tip: what a bank may ask for first, and where the app scans a QR code
-  step 4 tip: 'what the app shows: one code or three to choose from, a request after a QR code'
-  step 5 tip: 'the app''s own rules: a code typed wrong several times, a request that ends by itself'
+  title: the app people log in to their bank with
+  summary: the app people log in to their bank with, and its two codes
+  short 1: the sign-in app and the names of its two codes
+  short 4: the name of the code that confirms a payment
+  step 3 tip: 'what the app shows: one code or three to choose from; how many wrong tries lock the code; what a bank login asks for'
 steps:
-  - title: Two codes, two jobs
+  - title: 'See it: two requests'
     kind: read
     text: |
-      The app on your phone has two codes. You made them up yourself when you set the app up.
-
-      1. The first code logs you in.
-      2. The second code confirms a payment or signs a document.
-    image:
-      src: media/shared/services/two-codes.svg
-      alt: Two phones. On the left one, a sign for coming in, with an arrow, and four circles for a code, marked 1. On the right one, a signed sheet, a payment card and five circles, marked 2.
-    tip: Your app may name the two codes in its own way.
-  - title: 'Practise: a request on the phone'
-    kind: do
+      Before you type a code, compare: did you start it yourself, and do the control codes match?
+    compare:
+      - text: You pressed “Log in”. The bank's page and your phone show the same control code, 4827.
+        why: You started it and the codes match, so you type the first code.
+        good: true
+      - text: Evening, the TV is on. Your phone suddenly shows a request with the control code 7391.
+        why: You started nothing, so press **Cancel**.
+        good: false
+  - title: The first code or the second?
+    kind: read
     text: |
-      Try it right away, on a copy of a request. No real code is needed here.
-
-      Then the real thing: logging in to your bank.
-  - title: Start the login yourself
-    kind: do
-    away: true
-    text: |
-      Now for real. Open your bank's app or page, as you always do. Choose to log in with the app on your phone (1). The page shows a control code (2).
-
-      A square QR code instead? Scan it with the app on your phone.
-    image:
-      src: media/shared/services/login-choose.svg
-      alt: Two pages of a bank. Left, three ways to log in; the middle one, with a phone, is circled and marked 1. Right, the code 4827 is circled and marked 2.
-    tip: The bank may first ask for your user name. For a QR code, use the scanner inside the app.
-  - title: Read what the phone shows
+      The first code lets you in. The second code signs a payment or a document. Read the amount before the second code. Wrong amount? Press **Cancel**.
+    example:
+      got:
+        from: Sign-in app
+        text: Your bank · Payment · **Water bill, 25.00**
+  - title: Log in to your bank
     kind: do
     away: true
     text: |
-      The app opens on your phone with a request. Do not type the code yet. First read:
+      Open your bank's app or page, choose your sign-in app and type what the bank asks for. Compare the control codes. They match: type the first code (1). They differ, or you started nothing: press **Cancel** (2).
 
-      1. Who asks. It is your bank.
-      2. The control code. It is the same as on the bank's page.
-    image:
-      src: media/shared/services/request-read.svg
-      alt: 'Left: a bank page with the code 4827. Right: a phone. At its top, the sign and name of the bank are circled and marked 1. Below, the same code 4827 is circled and marked 2.'
-    tip: Three codes? Press the one from the bank's page. No code after a QR code? Read who asks and what for.
-  - title: Type the first code
-    kind: do
-    away: true
-    text: |
-      Does it all match? Type the first code (1). The bank's page opens by itself. You are logged in.
+      Logging in on the same phone? The sign-in app opens by itself: check who is asking.
     image:
       src: media/shared/services/code-first.svg
       alt: A phone with the screen for a code, its lower part enlarged. At the top, four circles for the code are circled and marked 1. At the bottom left, the key that cancels is circled and marked 2.
       marked: [Cancel]
-    tip: A request you neither confirm nor cancel ends by itself after a few minutes.
-    warning: A request arrives and you started nothing? Do not type the code. Press **Cancel** (2).
-  - title: Paying? Then the second code
-    kind: read
-    text: |
-      When you send money or sign a document, the phone asks for the second code.
-
-      First read what you confirm (1). Is it your payment? Type the second code (2).
-    image:
-      src: media/shared/services/code-second.svg
-      alt: A phone with a request to pay, its upper part enlarged. The lines about who gets the money and about the payment are circled and marked 1. Below, five circles for the code are circled and marked 2.
+    tip: Some services show three codes. Press the one you see on the bank's page. A code typed wrong several times is locked for a while. The bank asks for a user ID or personal number? You may type it, but only on the bank's real page or app.
 ---
 This lesson needs the app you confirm a login with on your phone. No such app yet? Your bank helps you set it up.

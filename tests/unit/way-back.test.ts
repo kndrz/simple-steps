@@ -429,7 +429,7 @@ describe('the words of the way back', () => {
     expect(questionPlace({ android: [1, 2, 3], iphone: [1, 4, 5, 6] }, 5)).toEqual({ n: 3, total: 4 });
     const question = readFileSync('src/components/DeviceQuestion.astro', 'utf8');
     expect(question).toContain('stepTabTitle(lang, place, title)');
-    expect(question).toMatch(/title=\{tabTitle\} bareTitle=\{Boolean\(place\)\}/);
+    expect(question).toMatch(/title=\{tabTitle\} bareTitle noindex/);
     expect(readFileSync('src/pages/[...lang]/lessons/[lesson]/[step].astro', 'utf8')).toContain('place={questionPlace(variants!, n)}');
   });
 });

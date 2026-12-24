@@ -392,6 +392,8 @@ describe('practice.yaml schema', () => {
       { text: 'D', show: 'sent' },
     );
     expect(problems(typing)).toEqual([]);
+    // The camera went (old format): its words are an error now, not dropped in silence.
+    expect(practiceSchema.safeParse(chat({ photo: { label: 'Photo' } }, [{ do: 'tap', target: 'box', ...task }])).success).toBe(false);
     const typed = practiceSchema.parse(typing).try!;
     expect(screenStates(typed)).toEqual(['chat', 'sent']);
     expect(partsInState(typed, 'chat')).toEqual(['hi', 'me', 'box', 'send']);
@@ -410,19 +412,6 @@ describe('practice.yaml schema', () => {
     expect(screenStates(copied)).toEqual(['chat', 'menu', 'paste', 'pasted', 'sent']);
     expect(partsInState(copied, 'menu')).toEqual(['copy']);
     expect(practiceShape(practiceSchema.parse(chat({ copy: 'Copy', paste: 'Paste' }, copying)))).toContain('task 1: tap hi hold on chat');
-    // The camera needs its photo: the camera key, the round key, the check mark, send.
-    const photo = { photo: { icon: 'flower-2', name: 'A flower' } };
-    const shooting = [
-      { do: 'tap', target: 'camera', show: 'chat', ...task },
-      { do: 'tap', target: 'shutter', show: 'camera', ...task },
-      { do: 'tap', target: 'use', show: 'check', ...task },
-      { do: 'tap', target: 'send', show: 'chosen', ...task },
-    ];
-    expect(problems(chat(photo, shooting, { text: 'D', show: 'sent' }))).toEqual([]);
-    expect(ok(chat({}, shooting))).toBe(false); // no photo: no camera key, no camera
-    const shot = practiceSchema.parse(chat(photo, shooting)).try!;
-    expect(partsInState(shot, 'chat')).toEqual(['hi', 'me', 'box', 'send', 'camera']);
-    expect(partsInState(shot, 'check')).toEqual(['use']);
     // A message id is never the name of a part; the box takes typing, the send key does not.
     expect(ok(chat({ messages: [{ id: 'send', text: 'Hi' }] }, [{ do: 'tap', target: 'box', ...task }]))).toBe(false);
     expect(ok(chat({}, [{ do: 'type', target: 'send', accept: ['x'], ...task }]))).toBe(false);
@@ -836,10 +825,15 @@ describe('lesson checks of practice.yaml', () => {
     expect(found.some((i) => i.level === 'error' && /no links/.test(i.message))).toBe(true);
   });
 
-  it('two or three questions; fewer or more is a hint', () => {
-    const one = parsed(practice({ check: [practice().check[0]] }));
-    expect(issues(one).some((i) => i.level === 'warning' && i.where === 'practice › check')).toBe(true);
-    expect(issues(parsed(practice())).some((i) => i.where === 'practice › check')).toBe(false);
+  it('two or three questions, the Test of the lesson pattern; fewer or more is a hint (rule pattern)', () => {
+    const onCheck = (p: Practice) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson(), body: '', practice: p }, ctx).filter(
+        (i) => i.where === 'practice › check',
+      );
+    expect(onCheck(parsed(practice({ check: [practice().check[0]] })))).toMatchObject([
+      { level: 'warning', rule: 'pattern', message: expect.stringMatching(/^1 question: the Test has 2 or 3/) },
+    ]);
+    expect(onCheck(parsed(practice()))).toEqual([]);
   });
 
   it('every answer of a question says why, the right ones too (decision 010)', () => {
@@ -1006,7 +1000,7 @@ describe('lesson checks of practice.yaml', () => {
       checkLesson(
         { lang: 'en', folder: '01-x', lesson: lesson(), body: '', practice: parsed(practice({ own: text })) },
         { ...ctx, textBudget: () => (budget ? { letters: budget, strict: true } : undefined) },
-      ).filter((i) => i.where === 'practice › own');
+      ).filter((i) => i.where === 'practice › own' && i.rule !== 'pattern');
     expect(own('Find a recipe for a dish you like. Skip the ads.', 220)).toEqual([]);
     expect(own('Find [a recipe](https://example.com).')).toMatchObject([{ level: 'error', message: expect.stringMatching(/no links/) }]);
     expect(own('Find a recipe. Skip the ads. Then cook it. Then eat it.')).toMatchObject([

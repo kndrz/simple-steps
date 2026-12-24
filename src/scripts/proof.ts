@@ -24,6 +24,7 @@ export function initProof(): void {
   const wrong = box.querySelector<HTMLElement>('[data-proof-wrong]');
   const pick = box.querySelector<HTMLElement>('[data-proof-pick]');
   const label = box.querySelector<HTMLElement>('[data-proof-label]');
+  const status = box.querySelector<HTMLElement>('[data-proof-status]');
   if (!input || !shown || !img || !wrong || !pick || !label) return;
   box.hidden = false;
   const show = (file: File | undefined) => {
@@ -46,6 +47,12 @@ export function initProof(): void {
     box.classList.add('is-shown');
     label.textContent = pick.dataset.again ?? label.textContent;
     pick.classList.add('button-secondary');
+    if (status) {
+      status.textContent = '';
+      setTimeout(() => {
+        status.textContent = status.dataset.done ?? '';
+      }, 50);
+    }
     // The next key turns amber: the step is done.
     document.querySelector('.player-nav [rel="next"]')?.classList.remove('button-secondary');
     shown.scrollIntoView({ block: 'nearest', behavior: 'smooth' });

@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 14 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
 # Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
 check:
-  - question: Norite išbandyti DI agentą. Kokią užduotį jam duodate pirmiausia?
+  - question: Norite išbandyti DI agentą. Kokią užduotį jam duotumėte pirmiausia?
     image:
       src: media/shared/ai-basics/agent-acts.svg
       alt: 'Du paveikslėliai. 1 – DI programėlė su klausimu ir parašytu atsakymu. 2 – tinklalapis, kuriame žymeklis su maža žvaigždute pats spaudžia mygtuką.'
@@ -11,10 +11,10 @@ check:
         why: Jis tik žiūri, todėl klaida nieko nekainuoja. Gera pradžia.
       - text: Sumokėti už elektrą banko svetainėje.
         why: Banko puslapiuose agentui ne vieta. Mokate patys.
-      - text: Užsakyti naują telefoną su jūsų banko kortele.
+      - text: Užsakyti naują telefoną ir sumokėti jūsų banko kortele.
         why: Kortelės numerį įvedate ir sumokate patys.
       - text: Atsakyti už jus į visus naujus el. laiškus.
-        why: Kiekvieną žinutę perskaitykite patys, prieš ją išsiunčiant.
+        why: Kiekvieną žinutę perskaitykite patys, prieš ją išsiųsdami.
   - question: 'Agentas klausia: „Ar siųsti šią formą?“ Galite rinktis „visada“ arba „tik šį kartą“. Ką darote?'
     image:
       src: media/shared/ai-basics/agent-allow.svg
@@ -27,7 +27,7 @@ check:
         why: Tada jis veiks jūsų neklausęs. Rinkitės „tik šį kartą“.
       - text: Greitai spaudžiu „taip“, kad agentas dirbtų toliau.
         why: Pirma perskaitykite visą klausimą. Tik tada atsakykite taip arba ne.
-  - question: Agentas atidaro puslapį, kurio neprašėte. Ką darote?
+  - question: Agentas atidarė puslapį, kurio neprašėte. Ką darysite?
     image:
       src: media/shared/ai-basics/agent-trick.svg
       alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento žymeklį. Šalia – įspėjamasis trikampis.

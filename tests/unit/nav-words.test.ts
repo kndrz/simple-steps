@@ -1,8 +1,7 @@
 /**
  * The site's own keys never share their words with an app button the same step names in bold
  * (docs/DESIGN.md, "Lesson player"). A step that said "press **Next**" (Google's key) had the site's
- * "Next" right under it, and the learner pressed the wrong one. So the plain key under the tick is
- * "Skip this step", and this test compares, step by step and in every language, the bold words of
+ * "Next" right under it, and the learner pressed the wrong one. So this test compares, step by step and in every language, the bold words of
  * the text, tip and warning with the words of the keys that step shows (locales/<lang>.json).
  * Collisions known and kept on purpose are listed below by lesson, step and key, so they hold in
  * every language and in a fork; any other one fails.
@@ -35,13 +34,13 @@ interface Step {
 /**
  * The keys a step shows besides the lesson text (src/components/Player.astro). `on`: which keys go
  * on from it over the devices that see it (forwardKeys): a step for phones only can be the phones'
- * last while a computer step follows it in the file.
+ * last while a computer step follows it in the file. A device's last step says "Finish" only when
+ * no Check page follows it.
  */
 function keysOf(step: Step, on: { next: boolean; finish: boolean }): string[] {
   const keys = ['player.back', 'nav.lessons', 'help.open'];
   if (step.image) keys.push('player.zoom', 'player.zoomWhole');
   if (step.video) keys.push('player.play', 'player.pause', 'player.replay');
-  if (step.kind === 'do') keys.push('player.didIt', 'player.skip');
   if (on.next) keys.push(step.kind === 'do' ? 'player.didItNext' : 'player.next');
   if (on.finish) keys.push(step.kind === 'do' ? 'player.didItFinish' : 'player.finish');
   return keys;
@@ -65,8 +64,13 @@ describe('the site’s keys and the app buttons a step names', () => {
         const front = readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1];
         const data = (front && parse(front)) || {};
         const steps: Step[] = data.steps || [];
+        // A lesson with questions at the end (practice.yaml `check:`) has its Check page after the
+        // last step, so that step's key goes on ("Next"), as in src/components/Player.astro.
+        const practice = `${dir}/${id}/practice.yaml`;
+        const hasCheck = existsSync(practice) && Boolean(parse(readFileSync(practice, 'utf8'))?.check?.length);
         steps.forEach((step, i) => {
-          const on = forwardKeys({ platforms: data.platforms, steps }, i);
+          const ends = forwardKeys({ platforms: data.platforms, steps }, i);
+          const on = hasCheck ? { next: ends.next || ends.finish, finish: false } : ends;
           const words = new Map(keysOf(step, on).map((key) => [plain(say(key)), key]));
           const text = [step.text, step.tip, step.warning].filter(Boolean).join('\n');
           // A task with nothing to do for some learners names the key that ticks it, "Signed in? Press
@@ -88,13 +92,4 @@ describe('the site’s keys and the app buttons a step names', () => {
       expect(found, 'rename the key in locales/ or say which button the text means').toEqual([]);
     });
   }
-
-  it('the plain key under the tick is not called Next', () => {
-    for (const lang of config.locales) {
-      if (!existsSync(`locales/${lang}.json`)) continue;
-      const player = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8')).player;
-      expect(plain(player.skip), lang).not.toBe(plain(player.next));
-      expect(plain(player.skip), lang).not.toBe(plain(player.finish));
-    }
-  });
 });

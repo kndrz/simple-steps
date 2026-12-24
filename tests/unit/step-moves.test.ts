@@ -30,9 +30,10 @@ const progress = (lessons: Record<string, LessonProgress>): ProgressData => ({ v
 
 /**
  * Rows that rewrote a lesson whole (2026-12-23 on): they wipe its old steps, so the tests of the
- * earlier rows below treat them as applied already and read only the rows they are about.
+ * earlier rows below treat them as applied already and read only the rows they are about. The rows
+ * that later wrote a rewritten lesson per device (2026-12-24, `-devices-`) count as applied too.
  */
-const REWRITES = STEP_MOVES.filter((m) => /-(rework|pattern)-/.test(m.id)).map((m) => m.id);
+const REWRITES = STEP_MOVES.filter((m) => /-(rework|pattern|devices)-/.test(m.id)).map((m) => m.id);
 
 /** A device saved before the moves (numbers as main had them; the rewrites count as applied), or after the `moves` it names. */
 function oldDevice(profiles: Record<string, Record<string, LessonProgress>>, given?: string[]) {
@@ -162,6 +163,25 @@ describe('step moves on a device saved before them', () => {
     });
   });
 
+  it('lesson 28: an iPhone version after steps 3 and 5; Android keeps the old numbers and ticks, the iPhone gets them too (beginner walk round 4)', () => {
+    const before = STEP_MOVES.map((m) => m.id).filter((id) => id !== '2026-12-devices-28');
+    const data = progress({ '28-ask-ai-screen': lesson([1, 2, 3, 4, 5, 6], [2, 3, 5]) });
+    expect(applyMoves(data, before).lessons['28-ask-ai-screen']).toMatchObject({
+      seenSteps: [1, 2, 3, 4, 5, 6, 7, 8],
+      doneSteps: [2, 3, 4, 6, 7],
+    });
+  });
+
+  it('lesson 33: the trash goes to the end and loses its tick, the app steps move up with theirs; lesson 35: step 4 is to read now (round 8)', () => {
+    const before = STEP_MOVES.map((m) => m.id).filter((id) => id !== '2026-12-walk-33' && id !== '2026-12-walk-35');
+    const android = progress({ '33-free-space': lesson([1, 2, 4, 6, 8], [2, 4, 6, 8]), '35-video-call': lesson([1, 2, 3, 4], [2, 3, 4]) });
+    const moved = applyMoves(android, before).lessons;
+    expect(moved['33-free-space']).toMatchObject({ seenSteps: [1, 2, 4, 6], doneSteps: [2, 4, 6] });
+    expect(moved['35-video-call']).toMatchObject({ seenSteps: [1, 2, 3], doneSteps: [2, 3] });
+    const iphone = progress({ '33-free-space': lesson([1, 3, 5, 7, 9], [3, 5, 9]) });
+    expect(applyMoves(iphone, before).lessons['33-free-space']).toMatchObject({ seenSteps: [1, 3, 5, 7], doneSteps: [3, 5, 7] });
+  });
+
   it('never move twice: a second read changes nothing', () => {
     const storage = oldDevice({ a: oldLessons() });
     new LocalProgressStore('site', storage).get();
@@ -264,6 +284,19 @@ describe('moving numbers (pure)', () => {
     expect(moveLesson(lesson([2], [2]), { id: 'x', lesson: 'l', inserted: [1], copied: [[3, 4]] })).toEqual(lesson([3, 4], [3, 4]));
   });
 
+  it('lessons 12 and 26 per device: each old tick stays on its task, on every device’s version of it', () => {
+    const before = STEP_MOVES.filter((m) => !m.id.includes('-devices-')).map((m) => m.id);
+    const data = progress({
+      '12-scam-check': lesson([1, 2, 3, 4], [2, 3]),
+      '26-buy-cinema-ticket': lesson([1, 2, 3, 4, 5], [3, 4, 5]),
+    });
+    const after = applyMoves(data, before).lessons;
+    // 12: paste 2 → 2 (phones) and 3 (computers); your message 3 → 4, 5, 6; the last read 4 → 7.
+    expect(after['12-scam-check']).toEqual(lesson([1, 2, 3, 4, 5, 6, 7], [2, 3, 4, 5, 6]));
+    // 26: ask AI 4 → 4, 5, 6; do what it says 5 → 7.
+    expect(after['26-buy-cinema-ticket']).toEqual(lesson([1, 2, 3, 4, 5, 6, 7], [3, 4, 5, 6, 7]));
+  });
+
   it('applies only the moves not applied yet, and only to their lesson', () => {
     const data = progress({
       '06-letter-photo': lesson([2]),
@@ -322,6 +355,8 @@ describe('the table of step moves', () => {
     const numberAfter = (n: number | null, m: StepMove) =>
       n === null ? null : (moveLesson(lesson([n]), { ...m, copied: undefined }).seenSteps[0] ?? null);
     for (const [i, row] of STEP_MOVES.entries()) {
+      // As many steps out as in: steps that moved or changed their kind, not another device's version.
+      if (row.removed?.length === row.inserted.length) continue;
       const later = STEP_MOVES.slice(i + 1).filter((m) => m.lesson === row.lesson);
       for (const p of row.inserted) {
         // Came in next to another new step (a lesson rewritten whole): there was no old tick to copy.

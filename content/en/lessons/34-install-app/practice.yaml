@@ -1,0 +1,36 @@
+# "Check yourself" for lesson 34 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# case and asks the learner to judge it. Translating: translate the words, keep the order of the answers
+# and right:. Take the word of the ad label from the same sources as the lesson (Play Store: Sponsored).
+# There is no Try it screen: on a phone a copy of the store would show only one app of the three at a time, with
+# nothing to compare. The learner tells the real app from an ad and a look-alike in step 1, where all three stand together.
+check:
+  - question: You are looking for the app of your bank. The first line is another app with the label “Sponsored” or “Ad”. What do you do?
+    image:
+      src: media/shared/apps/results-plain.svg
+      alt: 'Search results in the store on a phone. Enlarged on the right, the first two lines: the first has a dark label under its name, the second has none.'
+    answers:
+      - text: I skip it and look for the line with the name of my bank.
+        right: true
+        why: The label means an ad. Someone paid for the first place. Your bank will be lower down.
+      - text: I install it. The first line is always the best fit.
+        why: The first line is often an ad, not what you looked for.
+      - text: I close the store. Something is wrong with it.
+        why: Nothing is wrong. Ads are usual in the store. Just skip them.
+  - question: You are looking for the app of your phone company. Two apps have the same name. The maker of one is your phone company, the maker of the other a name you do not know. Which do you install?
+    answers:
+      - text: The one whose maker is my phone company.
+        right: true
+        why: The maker shows who made the app. A phone company's app is made by the company itself.
+      - text: Either one. The name is the same.
+        why: Anyone can give an app that name. The maker shows which one is real.
+      - text: The one higher in the list.
+        why: An ad often stands higher up. Look at the maker, not the place in the list.
+  - question: A friend sent a message with a link, “Download this app.” How will you install it?
+    answers:
+      - text: I do not press the link. I find the name of the app in the store.
+        right: true
+        why: In the store you see the maker and the ratings. A link may lead somewhere else.
+      - text: I press the link and install what it offers.
+        why: That way you do not see who made the app. The store shows it.
+      - text: I ask my friend to send the app by email.
+        why: Apps are not sent like that. They come from the store.

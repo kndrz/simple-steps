@@ -1,8 +1,12 @@
 ---
 /**
- * The come-back card (src/lib/come-back.ts, src/scripts/come-back.ts): "Doing it on this phone or
- * computer? Keep this lesson open", on the first step that sends the learner to another website or
- * app. Hidden until the script shows it; "Got it" closes it on this device for good.
+ * The come-back card (src/lib/come-back.ts, src/scripts/come-back.ts): "Keep this lesson open, then
+ * come back here", on the first step that sends the learner to another website or app. Hidden until
+ * the script shows it; "Got it" closes it on this device for good, on every lesson.
+ *
+ * Slim (polish board, 2026-12-24: at 360 × 640 it took the whole first screen and pushed the step's
+ * first order under Back / Next): one short line and, under it, its small keys side by side. No
+ * question about the device: it named a computer in lessons for phones only.
  *
  * Where it stands (src/components/Player.astro): under the step's title, before the picture and the
  * text, so it is read before "type gmail.com in the address bar". On a "Try it" step it comes after
@@ -17,18 +21,17 @@ interface Props {
   lang: string;
   /** The site's language, set on the card when the lesson around it is in another one (not translated yet). */
   labelLang?: string;
-  /** "How to come back here": the drawing of the way back is in the page (src/components/WayBackHow.astro). */
+  /** "Show me how": the drawing of the way back is in the page (src/components/WayBackHow.astro). */
   how: boolean;
 }
 const { lang, labelLang, how } = Astro.props;
 const t = makeT(lang);
 ---
-<div class="come-back" role="note" aria-labelledby="come-back-title" lang={labelLang} data-come-back hidden>
-  <p class="come-back-title" id="come-back-title">
+<div class="come-back" role="note" aria-labelledby="come-back-text" lang={labelLang} data-come-back hidden>
+  <p class="come-back-title">
     <AppWindowPlus class="icon" />
-    <span>{t('comeBack.title')}</span>
+    <span id="come-back-text">{t('comeBack.text')}</span>
   </p>
-  <p>{t('comeBack.text')}</p>
   <p class="come-back-keys">
     {
       how && (

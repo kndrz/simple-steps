@@ -4,7 +4,7 @@
  */
 import { loadConfig, type SiteConfig } from './config';
 import { siteContext } from './context';
-import { flatKeys, lookup as get, type Strings } from './strings';
+import { flatKeys, formatMessage, lookup as get, type Strings } from './strings';
 
 export { flatKeys };
 
@@ -14,14 +14,14 @@ export const localeFiles: Record<string, Strings> = Object.fromEntries(
   Object.entries(files).map(([path, data]) => [path.replace(/^.*\/(.+)\.json$/, '$1'), data]),
 );
 
-/** Look up a UI string: the page's language first, then the default language. */
+/** Look up a UI string: the page's language first, then the default language; fill its {slots} and plural forms (formatMessage). */
 export function makeT(lang: string, config: SiteConfig = loadConfig()) {
   return (key: string, vars: Record<string, string | number> = {}): string => {
     const raw = get(localeFiles[lang], key) ?? get(localeFiles[config.defaultLocale], key);
     if (raw === undefined) {
       throw new Error(`UI string "${key}" is missing in locales/${lang}.json and locales/${config.defaultLocale}.json`);
     }
-    return raw.replace(/\{(\w+)\}/g, (whole, name: string) => (name in vars ? String(vars[name]) : whole));
+    return formatMessage(lang, raw, vars);
   };
 }
 
@@ -71,14 +71,18 @@ export function templateContext(lang: string, config: SiteConfig = loadConfig())
   return siteContext(lang, config);
 }
 
-/** The cookie window a site shows a first visitor (`meta.cookieWindows`: "host = key", more keys after " + "), or undefined. */
-export function cookieWindow(lang: string, url: string): { host: string; key: string } | undefined {
+/**
+ * The cookie window a site shows a first visitor (`meta.cookieWindows`: "host = key"), or undefined.
+ * `via`: the keys after " + ", pressed on the way to the key in the same window when it is not in
+ * sight yet ("gemini.google.com = Reject all + Read more": a phone shows Read more first).
+ */
+export function cookieWindow(lang: string, url: string): { host: string; key: string; via: string[] } | undefined {
   const host = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
   const list = (localeFiles[lang] as { meta?: { cookieWindows?: string } } | undefined)?.meta?.cookieWindows ?? '';
   for (const item of list.split(',')) {
     const [site, keys] = item.split(' = ').map((part) => part.trim());
-    const key = keys?.split(' + ')[0]?.trim();
-    if (site === host && key) return { host, key };
+    const [key, ...via] = (keys ?? '').split(' + ').map((part) => part.trim());
+    if (site === host && key) return { host, key, via: via.filter(Boolean) };
   }
   return undefined;
 }

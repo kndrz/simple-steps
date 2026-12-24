@@ -11,9 +11,9 @@
  *   elsewhere it is read from the steps already seen, and when they do not tell, the learner is
  *   asked (the lesson's first page lists the devices).
  * - A lesson for every device (`platforms:` names them all, lesson 0) is about something else than
- *   the device: only a step or two differ (where the tabs are). It asks later: the steps every
- *   device has at the start play without a device (/lessons/<id>/<n>/), and the question comes on
- *   the first step that differs (`sharedStart`).
+ *   the device: only a step or two differ (where the tabs are). Its first page asks too, but the
+ *   steps every device has at the start still play without a device (/lessons/<id>/<n>/), for a
+ *   link that leads there; such a walk asks on the first step that differs (`sharedStart`).
  *
  * Pure: the pages use it at build time, the browser scripts with the lists the pages hand them
  * (`data-variants`). No imports, so command-line tools can load it too.
@@ -230,6 +230,14 @@ export function viewFor(
 export function viewHref(lessonHref: string, view: View): string {
   if (!view.known) return view.shared.includes(view.resume) ? `${lessonHref}${view.resume}/` : lessonHref;
   return view.device ? `${lessonHref}${view.device}/${view.resume}/` : `${lessonHref}${view.resume}/`;
+}
+
+/**
+ * The questions page of a lesson (its `check/` page), told the learner's device when it is known,
+ * as the last step's key opens it (src/components/Player.astro).
+ */
+export function checkHref(lessonHref: string, view: View): string {
+  return `${lessonHref}check/#from=lesson${view.known && view.device ? `&device=${view.device}` : ''}`;
 }
 
 /**

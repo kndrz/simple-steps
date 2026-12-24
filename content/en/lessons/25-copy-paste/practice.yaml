@@ -8,14 +8,14 @@ check:
         right: true
         why: Paste puts in what you copied last.
       - text: The address.
-        why: The phone keeps one copy. When you copied the number, the copy of the address was gone.
+        why: The phone keeps one copy. Copying the number replaced the copy of the address.
       - text: Both the address and the number.
         why: The phone keeps only the last copy, the number.
-  - question: A friend sent you a Wi-Fi password of 20 characters. How do you type it in?
+  - question: A friend sent you a 20-character Wi-Fi password. How do you type it in?
     answers:
       - text: I copy it and paste it.
         right: true
-        why: That way not one character goes wrong.
+        why: That way you cannot get a single character wrong.
       - text: I retype it one character at a time.
         why: It is easy to make a mistake. Copy it and paste it.
       - text: I ask her for a shorter one.
@@ -23,7 +23,7 @@ check:
   - question: You copied Ana's message. Will Ana see that?
     image:
       src: media/shared/phone/copy-message.svg
-      alt: 'A messaging app on a phone. A finger is held on a message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
+      alt: 'A messaging app on a phone. A finger is held on a message, and a menu has opened under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
     answers:
       - text: No. Her message stays as it was.
         right: true

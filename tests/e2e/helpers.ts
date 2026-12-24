@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { type BrowserContext, expect, type Page, test } from '@playwright/test';
 import { parseConfig } from '../../src/lib/config';
 import { walk } from '../../scripts/lib/scan.mjs';
+import { formatMessage } from '../../src/lib/strings';
 
 export const config = parseConfig(readFileSync(process.env.SITE_CONFIG || 'site.config.yaml', 'utf8'));
 export const lang: string = config.defaultLocale;
@@ -9,20 +10,20 @@ const strings = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8'));
 
 /** UI string of the default locale (tests follow the config, so they also run on a fork). */
 export function t(key: string, vars: Record<string, string | number> = {}): string {
-  return say(strings, key, vars);
+  return say(lang, strings, key, vars);
 }
 
-function say(from: unknown, key: string, vars: Record<string, string | number>): string {
+function say(code: string, from: unknown, key: string, vars: Record<string, string | number>): string {
   const raw = key.split('.').reduce((o: any, k) => o?.[k], from) as string;
   if (typeof raw !== 'string') throw new Error(`no string ${key}`);
-  return raw.replace(/\{(\w+)\}/g, (w, n) => (n in vars ? String(vars[n]) : w));
+  return formatMessage(code, raw, vars);
 }
 
 /** `t` of one language: the page's own (langOf), for tests that walk every language's pages. */
 export function tIn(code: string): typeof t {
   if (code === lang) return t;
   const own = JSON.parse(readFileSync(`locales/${code}.json`, 'utf8'));
-  return (key, vars = {}) => say(own, key, vars);
+  return (key, vars = {}) => say(code, own, key, vars);
 }
 
 /** The language of a built page, by its path: "en/lessons/…" is English, "lessons/…" the default. */
@@ -52,6 +53,15 @@ export function builtPages(): string[] {
 /** The lesson every site has: "How to use this website" (it has a picture, a video and a tick). */
 export const guide = '00-how-to-use';
 export const guideUrl = `lessons/${guide}/`;
+
+/**
+ * The guide lesson's first page with the Start key: its own, or, when its steps differ per device
+ * and its first page asks for the device, the first device's (`lessons/<id>/<device>/`). Found in dist/.
+ */
+export function guideCover(): string {
+  const html = readFileSync(`dist/${guideUrl}index.html`, 'utf8');
+  return html.match(new RegExp(`data-device-pick[\\s\\S]*?href="[^"]*?(${guideUrl}[a-z]+/)"`))?.[1] ?? guideUrl;
+}
 
 /**
  * The built lesson steps that show the come-back card (src/lib/come-back.ts), by address: found in

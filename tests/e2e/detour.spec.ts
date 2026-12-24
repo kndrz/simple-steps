@@ -14,7 +14,20 @@ test('the detour key leads to the lesson, and its end back to the same step', as
   await page.goto('lessons/31-take-screenshot/android/done/');
   await page.locator('[data-detour-back] a').click();
   await expect(page).toHaveURL(new RegExp(`${STEP}$`));
+  // Back by the key: the step says once to do here what was just learnt.
+  await expect(page.locator('[data-detour-home]')).toBeVisible();
   await expect.poll(() => page.evaluate(kept)).toEqual([]);
+  await page.reload();
+  await expect(page.locator('[data-detour-home]')).toBeHidden();
+});
+
+test('back on the step by the browser, the step says nothing yet', async ({ page }) => {
+  await page.goto(STEP);
+  await page.locator(STEP_KEY).click();
+  await expect(page).toHaveURL(/31-take-screenshot/);
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`${STEP}$`));
+  await expect(page.locator('[data-detour-home]')).toBeHidden();
 });
 
 test('nobody who came by themselves sees a way back', async ({ page }) => {

@@ -1,0 +1,35 @@
+# „Pasitikrinkite“ 35 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): klausimai duoda naują atvejį ir
+# prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: skambinama tikram žmogui tikroje programėlėje (2 ir 3 žingsniai), o ką pamatysite per
+# pokalbį, 1 žingsnis parodo iš anksto.
+check:
+  - question: 'Sesuo sako: „Girdžiu tave, bet nematau.“ Kurį ženklą spaudžiate?'
+    image:
+      src: media/shared/calls/in-call.svg
+      alt: 'Vaizdo skambutis telefone. Dešinėje padidinta apatinė eilutė su keturiais ženklais: 1 – vaizdo kamera, 2 – mikrofonas, 3 – dvi rodyklės ratu, 4 – raudonas mygtukas su rageliu.'
+    answers:
+      - text: Vaizdo kamerą (1).
+        right: true
+        why: Kamera buvo išjungta. Paspaudus jos ženklą, sesuo vėl jus matys.
+      - text: Mikrofoną (2).
+        why: Mikrofonas valdo garsą, o sesuo jus girdi. Trūksta vaizdo.
+      - text: Raudoną mygtuką (4).
+        why: Jis baigia pokalbį. Užtenka įjungti kamerą.
+  - question: Per pokalbį norite parodyti draugui naują virtuvę, o ne savo veidą. Ką darote?
+    answers:
+      - text: Spaudžiu dvi rodykles ratu.
+        right: true
+        why: Kamera persijungia, ir draugas mato tai, kas priešais jus.
+      - text: Apsuku telefoną ekranu į virtuvę.
+        why: Taip nebematysite ekrano. Patogiau perjungti kamerą ženklu.
+      - text: Baigiu pokalbį ir siunčiu nuotrauką.
+        why: Nebūtina. Virtuvę parodysite iš karto, nenutraukę pokalbio.
+  - question: Skambinate broliui su vaizdu, bet jis neatsiliepia. Kas toliau?
+    answers:
+      - text: Spaudžiu raudoną mygtuką ir parašau, kad paskambinsiu vėliau.
+        right: true
+        why: Žmogus gali būti užsiėmęs. Žinutę jis pamatys, kai galės.
+      - text: Skambinu dar penkis kartus iš eilės.
+        why: Jei brolis negali atsiliepti dabar, negalės ir po minutės. Geriau parašyti.
+      - text: Ištrinu programėlę ir diegiu kitą.
+        why: Programėlė veikia gerai. Brolis tiesiog neatsiliepė.

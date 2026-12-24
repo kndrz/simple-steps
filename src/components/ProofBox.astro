@@ -4,6 +4,10 @@
  * took (a phone) or pastes it (a computer), and sees it on the page. The picture never leaves the
  * page: it is read in the browser (FileReader, a data: URL), not sent or saved (docs/SECURITY-MODEL.md).
  * Without JavaScript the box stays hidden (src/scripts/proof.ts shows it).
+ * On a step for computers only (`computer`: its `only:` names no phone) the step's text says Ctrl
+ * and V, which is what works there (a screenshot is not a file yet): the file key is a plain one,
+ * "Or choose a file", and the Ctrl and V line goes (prewalk of PR 70, lesson 31 on Windows: the
+ * amber key outshouted the paste).
  */
 import ImagePlus from '@lucide/astro/icons/image-plus';
 import PartyPopper from '@lucide/astro/icons/party-popper';
@@ -13,20 +17,26 @@ interface Props {
   lang: string;
   labelLang?: string;
   id: string;
+  /** The step is for computers only (its `only:` names no phone). */
+  computer?: boolean;
 }
-const { lang, labelLang, id } = Astro.props;
+const { lang, labelLang, id, computer = false } = Astro.props;
 const t = makeT(lang);
 ---
 <div class="proof" data-proof lang={labelLang} hidden>
-  <input class="proof-input" type="file" accept="image/*" id={id} data-proof-input />
-  <label class="button proof-pick" for={id} data-proof-pick data-again={t('player.proof.again')}>
-    <ImagePlus class="icon" /><span data-proof-label>{t('player.proof.pick')}</span>
+  {/* The input is the control screen readers and the keyboard meet, named by the key's words; the
+       key drawn over it is for eyes and fingers only, so the name is not said twice. */}
+  <input class="proof-input" type="file" accept="image/*" id={id} aria-labelledby={`${id}-label`} data-proof-input />
+  <label class:list={['button proof-pick', { 'button-secondary': computer }]} for={id} aria-hidden="true" data-proof-pick data-again={t('player.proof.again')}>
+    <ImagePlus class="icon" /><span id={`${id}-label`} data-proof-label>{t(computer ? 'player.proof.pickFile' : 'player.proof.pick')}</span>
   </label>
-  <p class="proof-paste">{t('player.proof.paste')}</p>
+  {!computer && <p class="proof-paste">{t('player.proof.paste')}</p>}
   <div class="proof-shown" data-proof-shown hidden>
-    <p class="proof-done" role="status"><PartyPopper class="icon" /><span>{t('player.proof.done')}</span></p>
+    <p class="proof-done"><PartyPopper class="icon" /><span>{t('player.proof.done')}</span></p>
     <img class="proof-img" alt={t('player.proof.alt')} data-proof-img />
   </div>
   <p class="proof-wrong" role="alert" data-proof-wrong hidden>{t('player.proof.wrong')}</p>
+  {/* Said when the picture shows: a live line that is always in the page (one that appears is not always heard). */}
+  <p class="visually-hidden" role="status" data-proof-status data-done={t('player.proof.done')}></p>
   <p class="proof-note">{t('player.proof.note')}</p>
 </div>

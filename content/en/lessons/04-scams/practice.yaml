@@ -1,94 +1,32 @@
-# "Try it" for lesson 4 (docs/LESSONS.md, "Try it").
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The apps'
-# names are the usual names of these apps on a phone in your language.
-try:
-  step: 4
-  screen: phone-home
-  words:
-    apps:
-      - { id: phone, name: Phone, icon: phone }
-      - { id: messages, name: Messages, icon: message-circle }
-      - { id: camera, name: Camera, icon: camera }
-      - { id: photos, name: Photos, icon: image }
-      - { id: mail, name: Mail, icon: mail }
-      - { id: calendar, name: Calendar, icon: calendar }
-      - { id: clock, name: Clock, icon: clock }
-      - { id: settings, name: Settings, icon: settings }
-  tasks:
-    - do: tap
-      target: phone
-      ask: Open the **Phone** app.
-      wrong:
-        messages: That one is for messages. The number goes into **Phone**, the app with a phone handset.
-      feedback:
-        right: Phone opens. Here you type the bank's number without calling.
-        again: Look for the app with a phone handset. Its name is **Phone**.
-        hint: It is the first app, at the top left.
-    - do: choose
-      show: opened
-      ask: Which number do you type and save as **My bank**?
-      options:
-        - text: The one on the back of my bank card.
-          right: true
-        - text: The one in a message that says my account is blocked.
-        - text: The one a caller “from the bank” just gave me.
-      feedback:
-        right: That number really belongs to your bank.
-        again: A message or a caller can give you a scammer's number. Take the real number from your card, your contract or the bank's website.
-        hint: Turn your bank card over. The number is on the back.
-      # Asked instead when this task comes back after a miss: the same skill, another example (a
-      # message with the signs of a scam: it hurries you and gives you a number).
-      variant:
-        ask: A message says your card is blocked and asks you to call a number now. Which number do you call?
-        options:
-          - text: The number in that message.
-          - text: The number on the back of my bank card.
-            right: true
-          - text: I reply to the message and ask for another number.
-        feedback:
-          right: Your card comes from the bank itself, so its number is the real one. A message that hurries you is a sign of a scam.
-          again: A scammer writes such a message and puts their own number in it. Take the number from your card or your contract.
-          hint: Use nothing the message gives you. Turn your bank card over.
-  done:
-    text: 'Now do it for real: turn your bank card over and type the bank''s phone number in **Phone**. Save it as **My bank**.'
-    show: opened
-
-# "Check yourself" (same page of docs/LESSONS.md). Translating: keep the order of the answers, right:
-# and the picture file. The sum of question 1 is the one in step 2 of your lesson.
+# "Check yourself" for lesson 4 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
+# to judge. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the examples are in the lesson's steps, and the learner saves the bank's number on their own phone.
+# Senders, amounts and addresses are made up (….example).
 check:
-  - question: A message you did not expect says your parcel is stopped. It asks you to pay 1.99 within 24 hours, by a link. What do you do?
-    image:
-      src: media/shared/safety/scam-signs.svg
-      alt: 'Three signs: 1, a clock (they hurry you); 2, a warning triangle (they scare or tempt you); 3, a card and a password (they ask for your details).'
+  - question: 'You get a text: “Tax office: you are owed a refund of 126.40. Enter your card details by 6 pm: tax-refund.example” What is it?'
     answers:
-      - text: Do not press the link. Check in the delivery company's own app or website.
+      - text: 'A scam: it hurries you, tempts you with money and asks for card details.'
         right: true
-        why: It hurries you and asks you to press a link. Those are two of the three signs.
-      - text: Press the link and pay. It is only 1.99.
-        why: The small sum is bait. The fake website wants your card details.
-      - text: Press the link, only to look.
-        why: The link opens a fake website made to look real. Leave it.
-  - question: Someone calls “from your bank”. Money is leaving your account, they say, and they need a code to stop it. What do you do?
+        why: Three signs at once. A real office does not ask for card details in a text message.
+      - text: 'A real message: the tax office does pay refunds.'
+        why: Refunds exist, but nobody asks for card details through a link. That is the scammers' bait.
+      - text: I need to press the link and see.
+        why: The link opens a fake website. It will ask for your card details.
+  - question: 'You ordered shoes. A text arrives: “Your parcel is in the parcel locker. Pick-up code 4471, valid until Friday.” What is it?'
     answers:
-      - text: End the call. Then call the number saved as “My bank”.
+      - text: 'It looks real: it asks you to pay nothing and press nothing.'
         right: true
-        why: Real banks never ask for codes. The number you saved really is your bank's.
-      - text: Tell them the code. The money is at stake.
-        why: The code lets them take the money. A bank never asks for it.
-      - text: Look at the number on the screen. If it is the bank's, go on.
-        why: Scammers can fake your bank's number, even the name you saved for it. End the call.
-      - text: Move the money to the “safe account” they give.
-        why: There is no safe account. It belongs to the scammers. End the call.
-  - question: An unknown number writes “Mum, my phone is broken, I need money fast”. What do you do first?
+        why: You are waiting for a parcel, and the message has no link and asks for no money.
+      - text: A scam. I delete it.
+        why: Not every message is a scam. This one asks nothing of you.
+      - text: I forward it to a friend and ask what to do.
+        why: No need. The message asks nothing, and you are waiting for a parcel.
+  - question: 'A call: “This is a police investigator. Move your money to a safe account.” What do you do?'
     answers:
-      - text: Call my child on the number I have always used.
+      - text: I end the call.
         right: true
-        why: Most often your child answers and knows nothing about it.
-      - text: Send the money. It is urgent.
-        why: Hurry is the main sign of a scam. Call your child first.
-      - text: Reply and ask what happened.
-        why: The scammer has an answer ready. Call the number you know instead.
-
-# "Try it on your own" (docs/LESSONS.md, "Try it"): the same kind of task with another example, done
-# without the steps. Shown on the end page and the printed lesson; no tick, nothing stored.
-own: Look at one message or email you got this week. Does it hurry you, scare or tempt you, or ask for money, details or a code?
+        why: The police never ask you to move money. The “safe account” belongs to the scammers.
+      - text: I ask for her name and rank.
+        why: Scammers have a name and a rank ready. End the call.
+      - text: I move part of the money.
+        why: That part would go to the scammers too. End the call.

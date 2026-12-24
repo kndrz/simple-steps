@@ -3,11 +3,11 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { parseConfig } from '../../src/lib/config';
-import { templateContext } from '../../src/lib/i18n';
+import { localeFiles, templateContext } from '../../src/lib/i18n';
 import { groupsSchema, lessonSchema, levelsSchema, pageSchema, skillNamesSchema, skillsSchema } from '../../src/lib/schema';
 import { renderTemplate } from '../../src/lib/template';
 import { lessonFile, lessonIds, practiceFile } from '../../scripts/lib/lessons';
-import { foreignFirst, isNationalHost, TEMPLATE_TEXT } from '../../src/lib/lesson-check';
+import { countryWordsIn, foreignFirst, isNationalHost, metaWordList, TEMPLATE_TEXT } from '../../src/lib/lesson-check';
 import { parseWords } from '../../src/lib/words';
 import { foldWord } from '../../src/lib/progress/card';
 
@@ -232,23 +232,97 @@ describe('fork rules', () => {
     }
   });
 
-  it('en content (the fork template) is country-neutral', () => {
-    const lt = /[ąčęėįšųūžĄČĘĖĮŠŲŪŽ]|lithuan|lietuv|\bvdai\b|sodra/i;
-    for (const kind of ['lessons', 'pages']) {
-      for (const f of files('en', kind)) expect(read(`content/en/${kind}/${f}`).text, f).not.toMatch(lt);
-    }
+  /** A language's meta (locales/<lang>.json): its alphabet and its optional word lists. */
+  const metaOf = (lang: string) => (localeFiles[lang]?.meta ?? {}) as Record<string, unknown>;
+  const otherLocales = Object.keys(localeFiles).filter((l) => l !== 'en');
+
+  /**
+   * Every text a learner of the template reads, each with where it stands. YAML comments are gone
+   * once parsed and HTML comments are cut: a comment may cite a source of any country
+   * (docs/LESSONS.md#country-facts), the learner's text may not.
+   */
+  const templateTexts = (): [string, string][] => {
+    const out: [string, string][] = [];
+    const add = (where: string, texts: string[]) => {
+      for (const t of texts) out.push([where, t.replace(/<!--[\s\S]*?-->/g, ' ')]);
+    };
     for (const id of lessonIds('en')) {
-      const f = practiceFile('en', id);
-      if (existsSync(f)) expect(readFileSync(f, 'utf8'), f).not.toMatch(lt);
+      const { data, body } = read(lessonFile('en', id));
+      const { id: _id, country: _places, translatedFrom: _from, unverified: _why, ...learner } = data;
+      add(id, [...strings(learner), body]);
+      if (existsSync(practiceFile('en', id))) add(`${id} practice`, strings(parse(readFileSync(practiceFile('en', id), 'utf8'))));
     }
-    for (const f of ['groups.yaml', 'levels.yaml', 'skills.yaml']) expect(readFileSync(`content/en/${f}`, 'utf8'), f).not.toMatch(lt);
-    for (const f of readdirSync('content/en/emails')) expect(readFileSync(`content/en/emails/${f}`, 'utf8'), f).not.toMatch(lt);
-    expect(readFileSync('locales/en.json', 'utf8')).not.toMatch(lt);
+    for (const f of files('en', 'pages')) {
+      const { data, body } = read(`content/en/pages/${f}`);
+      add(f, [...strings(data), body]);
+    }
+    for (const f of readdirSync('content/en/emails')) add(f, [readFileSync(`content/en/emails/${f}`, 'utf8')]);
+    for (const f of ['groups.yaml', 'levels.yaml', 'skills.yaml']) add(f, strings(parse(readFileSync(`content/en/${f}`, 'utf8'))));
+    add('words.txt', [readFileSync('content/en/words.txt', 'utf8').replace(/^#.*$/gm, '')]);
+    add('locales/en.json', strings(localeFiles.en));
+    return out;
+  };
+
+  it('en content (the fork template) has no letter only the language it was translated from writes', () => {
+    // Comments too: a fork copies the files whole. The letters come from meta.letters of each
+    // language an English lesson names in translatedFrom (Lithuanian upstream). Not every language's:
+    // English writes "café" and "señor", so a fork's Spanish alphabet would flag the template.
+    const english = new Set([...String(metaOf('en').letters ?? '')]);
+    const sources = new Set(
+      lessonIds('en')
+        .map((id) => (read(lessonFile('en', id)).data as { translatedFrom?: { lang?: string } }).translatedFrom?.lang)
+        .filter((l): l is string => !!l && l !== 'en'),
+    );
+    for (const lang of otherLocales.filter((l) => sources.has(l))) {
+      const own = [...String(metaOf(lang).letters ?? '')].filter((c) => !english.has(c) && /\p{L}/u.test(c));
+      if (!own.length) continue;
+      const letter = new RegExp(`[${own.join('')}]`, 'iu');
+      const where: string[] = [];
+      for (const kind of ['lessons', 'pages']) for (const f of files('en', kind)) where.push(`content/en/${kind}/${f}`);
+      for (const id of lessonIds('en')) if (existsSync(practiceFile('en', id))) where.push(practiceFile('en', id));
+      for (const f of ['groups.yaml', 'levels.yaml', 'skills.yaml', 'words.txt']) where.push(`content/en/${f}`);
+      for (const f of readdirSync('content/en/emails')) where.push(`content/en/emails/${f}`);
+      where.push('locales/en.json');
+      for (const f of where) expect(readFileSync(f, 'utf8'), `${f}: a letter of ${lang}`).not.toMatch(letter);
+    }
   });
 
-  it('en lessons (the fork template) name no country in what learners read: no national site, no currency, no template note', () => {
+  it("en content (the fork template) names nothing of another language's country: names, towns, dishes, shops, services", () => {
+    // meta.countryWords of every other language (locales/<lang>.json): the words a translation from
+    // it would carry over without accents ("Jonas", "cepelinai", "Siauliai"). The template's own
+    // list stays empty: it names no country.
+    expect(metaWordList(metaOf('en').countryWords), 'locales/en.json meta.countryWords').toEqual([]);
+    const problems: string[] = [];
+    const texts = templateTexts();
+    for (const lang of otherLocales) {
+      const words = metaWordList(metaOf(lang).countryWords);
+      if (!words.length) continue;
+      for (const [where, text] of texts) {
+        for (const word of countryWordsIn(text, words)) problems.push(`${where}: "${word}" (meta.countryWords of ${lang})`);
+      }
+    }
+    expect(
+      [...new Set(problems)],
+      'write a name, place or dish a reader anywhere knows (Ana, potatoes, "your town"); a word that is plain English too comes off that list',
+    ).toEqual([]);
+  });
+
+  it('countryWordsIn: whole words or stems, accents left out', () => {
+    const words = ['jonas', 'cepelin*', 'šiauli*', '*auskas', 'smart-id'];
+    expect(countryWordsIn('Write a thank-you to my neighbour Jonas.', words)).toEqual(['jonas']);
+    expect(countryWordsIn('How long do you boil Cepelinai?', words)).toEqual(['cepelin*']);
+    expect(countryWordsIn('A shop in Siauliai and one in Šiaulių street.', words)).toEqual(['šiauli*']);
+    expect(countryWordsIn('From Petras Kazlauskas.', words)).toEqual(['*auskas']);
+    expect(countryWordsIn('Open the Smart-ID app.', words)).toEqual(['smart-id']);
+    expect(countryWordsIn('A walk on the Kuršių\nnerija.', ['kuršių nerij*'])).toEqual(['kuršių nerij*']);
+    // Whole words: a word that only holds the letters is not it.
+    expect(countryWordsIn('Jonason, smart-identity, Kazlauskasai', words)).toEqual([]);
+  });
+
+  it('en lessons (the fork template) name no country in what learners read: no national site, no other language edition, no currency, no template note', () => {
     // Comments may cite sources of any country; the learner's text may not (docs/LESSONS.md#country-facts).
     const HOST = /\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b/gi;
+    const editions = config.locales.filter((l) => l !== 'en');
     const MONEY = /[€£$¥₹₽]|\b(EUR|USD|GBP|CHF|PLN|SEK|NOK|DKK|CZK|HUF|RON|JPY|CNY|INR|AUD|CAD|BRL|MXN)\b/;
     const problems: string[] = [];
     for (const id of lessonIds('en')) {
@@ -256,7 +330,11 @@ describe('fork rules', () => {
       const practice = existsSync(practiceFile('en', id)) ? parse(readFileSync(practiceFile('en', id), 'utf8')) : {};
       const { id: _id, country: _places, translatedFrom: _from, unverified: _why, ...learner } = data;
       for (const text of [...strings(learner), ...strings(practice), body]) {
-        for (const host of text.match(HOST) ?? []) if (isNationalHost(host)) problems.push(`${id}: ${host}`);
+        for (const host of text.match(HOST) ?? []) {
+          if (isNationalHost(host)) problems.push(`${id}: ${host}`);
+          // A language edition of another site language (lt.wikipedia.org): the step opens www.wikipedia.org.
+          if (editions.includes(host.toLowerCase().split('.')[0] ?? '')) problems.push(`${id}: ${host}, a ${host.split('.')[0]} edition`);
+        }
         if (MONEY.test(text)) problems.push(`${id}: a currency in "${text.slice(0, 60)}"`);
         if (TEMPLATE_TEXT.test(text)) problems.push(`${id}: "Adapt for your country" in "${text.slice(0, 60)}"`);
       }

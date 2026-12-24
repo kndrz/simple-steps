@@ -1,0 +1,36 @@
+# „Pasitikrinkite“ 34 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): klausimai duoda naują atvejį ir
+# prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. Reklamos žymės žodį
+# imkite iš tų pačių šaltinių kaip pamokoje („Play“ parduotuvė: Remiama).
+# „Try it“ ekrano nėra: parduotuvės kopijoje telefono ekrane tilptų tik viena programėlė iš trijų, tad palyginti nebūtų ką.
+# Atskirti tikrą nuo reklamos ir panašaus vardo mokinys mokosi 1 žingsnyje, kur visos trys šalia.
+check:
+  - question: Ieškote savo banko programėlės. Pirmoje eilutėje – kita programėlė su žyme „Remiama“ arba „Reklama“. Ką darote?
+    image:
+      src: media/shared/apps/results-plain.svg
+      alt: 'Paieškos rezultatai telefono parduotuvėje. Dešinėje padidintos dvi pirmos eilutės: pirmoje po pavadinimu yra tamsi žymė, antroje jos nėra.'
+    answers:
+      - text: Praleidžiu ją ir ieškau eilutės su savo banko pavadinimu.
+        right: true
+        why: Žymė reiškia reklamą – už pirmą vietą sumokėta. Jūsų bankas bus žemiau.
+      - text: Diegiu ją – pirma eilutė visada tinkamiausia.
+        why: Pirma eilutė dažnai yra reklama, ne tai, ko ieškojote.
+      - text: Uždarau parduotuvę – joje kažkas negerai.
+        why: Viskas gerai. Reklamos parduotuvėje įprastos – tiesiog jas praleiskite.
+  - question: Ieškote savo mobiliojo ryšio operatoriaus programėlės. Dvi programėlės vadinasi vienodai. Vienos kūrėjas – jūsų operatorius, kitos – nepažįstamas vardas. Kurią diegiate?
+    answers:
+      - text: Tą, kurios kūrėjas – mano operatorius.
+        right: true
+        why: Kūrėjas rodo, kas programėlę padarė. Operatoriaus programėlę kuria pats operatorius.
+      - text: Bet kurią – pavadinimas tas pats.
+        why: Tokį pavadinimą gali duoti bet kas. Tikrąją parodo kūrėjas.
+      - text: Tą, kuri sąraše aukščiau.
+        why: Aukščiau dažnai stovi reklama. Žiūrėkite kūrėją, ne vietą sąraše.
+  - question: 'Draugas atsiuntė žinutę su nuoroda: „Parsisiųsk šitą programėlę.“ Kaip ją įsidiegsite?'
+    answers:
+      - text: Nuorodos nespaudžiu. Programėlės pavadinimą susirandu parduotuvėje.
+        right: true
+        why: Parduotuvėje matote kūrėją ir įvertinimus. Nuoroda gali vesti ne ten.
+      - text: Spaudžiu nuorodą ir diegiu, ką ji pasiūlys.
+        why: Taip nematote, kas programėlę sukūrė. Parduotuvė tai parodo.
+      - text: Paprašau draugo atsiųsti programėlę el. paštu.
+        why: Programėlės taip nesiunčiamos. Jos imamos iš parduotuvės.

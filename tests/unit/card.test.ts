@@ -414,23 +414,22 @@ describe('a card keeps meaning the same tasks after a later release', () => {
   it('a v3 card: only what both of its histories agree on comes back', () => {
     // Step 2 of lesson 10: gone (printed with two moves) or today's step 2 (with all eight). Not kept.
     expect(decodeProgress('v3~10=2.2', site, now)!.lessons['10-client-reply']).toBeUndefined();
-    // Steps 1 to 4 seen, 3 and 4 ticked: either old 3-4 → 2-3, or 3-4 as they are. Both put a tick on 3.
-    expect(decodeProgress('v3~10=1-4.3-4!', site, now)!.lessons['10-client-reply']).toEqual({
-      seenSteps: [1, 2, 3],
-      doneSteps: [3],
+    // Steps 1 to 4 seen, 3 and 4 ticked: lesson 10 was rewritten whole since (2026-12-rework-10), so
+    // only its end comes back, whichever history the card had.
+    expect(decodeProgress('v3~10=1-4.3-4!', site, now)!.lessons['10-client-reply']).toMatchObject({
+      seenSteps: [],
       finishedAt: now,
-      updatedAt: now,
     });
     // A lesson rewritten whole since (lesson 5, 2026-12-rework-05) keeps only its end.
     expect(decodeProgress('v3~5=1-4.2-4!', site, now)!.lessons['05-first-ai-question']).toMatchObject({
       seenSteps: [],
       finishedAt: now,
     });
-    // Its "f=" list: the tasks of today (no task came in after either history).
-    expect(decodeProgress('v3~f=10', site, now, { '10-client-reply': [1, 2, 3] })!.lessons['10-client-reply']).toMatchObject({
-      doneSteps: [1, 2, 3],
-      finishedAt: now,
-    });
+    // Its "f=" list ticks the tasks the lesson had then: every task of today came in with the rewrite,
+    // after the card, so none is ticked; the end stays.
+    const f = decodeProgress('v3~f=10', site, now, { '10-client-reply': [1, 2, 3] })!.lessons['10-client-reply'];
+    expect(f).toMatchObject({ finishedAt: now });
+    expect(f?.doneSteps ?? []).toEqual([]);
   });
 
   it('a card printed today, restored after a later move: renumbered; lessons without a move keep their ticks', () => {

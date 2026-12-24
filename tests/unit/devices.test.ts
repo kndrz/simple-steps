@@ -370,9 +370,9 @@ describe('a finished lesson stays finished on another device’s page', () => {
     },
     ticks: [1, 2, 3, 4, 5, 6, 7, 8],
   };
-  const ids = Array.from({ length: 11 }, (_, i) => (i === 10 ? '10-client-reply' : `0${i}-x`));
+  const ids = Array.from({ length: 11 }, (_, i) => (i === 10 ? '10-x' : `0${i}-x`));
   // The card from the live site (22 Dec 2026): finished on a computer, every task ticked.
-  const restored = decodeProgress('v4~m13~10=1-6,8.1-6,8!', ids)!.lessons['10-client-reply']!;
+  const restored = decodeProgress('v4~m13~10=1-6,8.1-6,8!', ids)!.lessons['10-x']!;
 
   it('finished on Windows, then only the phone’s last task opened: still 7 of 7', () => {
     expect(lessonView(restored, facts).status).toEqual({ state: 'finished', ticked: 7, toDo: 7 });

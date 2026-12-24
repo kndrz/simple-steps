@@ -1,0 +1,35 @@
+# "Check yourself" for lesson 33 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new
+# example to judge. Translating: translate the words, keep the order of the answers and right:.
+# There is no Try it screen: the learner opens the storage of their own phone at once (step 2). Looking is safe,
+# nothing gets deleted.
+check:
+  - question: Your phone says it has almost no space left. The storage looks like this. Where do you start?
+    image:
+      src: media/shared/basics/storage-full.svg
+      alt: 'The storage of a phone, enlarged on the right. An almost full bar at the top. Under it, five lines with bars: the longest by a film strip, shorter ones by squares, a picture, a note and a trash can.'
+    answers:
+      - text: With the videos.
+        right: true
+        why: The longest bar is beside the film strip. Those are the videos, and they take the most space.
+      - text: With the photos.
+        why: The bar of the photos is shorter. Here the videos take the most space.
+      - text: With the music.
+        why: The bar of the music is short. Deleting it frees almost no space.
+  - question: Yesterday you deleted a birthday video, and today you need it. You have not emptied the trash. What do you do?
+    answers:
+      - text: Nothing can be done, it is gone.
+        why: It is not gone. You have not emptied the trash, so the video is still in it.
+      - text: I open the trash of deleted videos and get the video back.
+        right: true
+        why: Until the trash is emptied, yesterday's video is still there.
+      - text: I install an app that promises to restore files.
+        why: You do not need it. The video is still in your phone's trash.
+  - question: You still need more space. An ad offers an app that will “clean your phone”. What do you do?
+    answers:
+      - text: I install it. It will sort everything out.
+        why: You do not need it, and it takes space itself. The phone has its own tool, the storage in Settings.
+      - text: I open the storage in Settings and remove apps I do not open.
+        right: true
+        why: The storage shows what takes the space. You decide yourself what to delete.
+      - text: I buy a new phone.
+        why: Too early. A few long videos and unused apps free a lot of space.
