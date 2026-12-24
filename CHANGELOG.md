@@ -756,7 +756,7 @@ forks should read **Changed** and **Removed** before pulling).
 ### Changed
 - **Wording, Lithuanian and English**: a native-editor pass over the site's own words (locales), levels,
   topics, skills, legal pages, emails and lessons 00, 02, 05, 06, 08, 11, 12, 14, 15, 21, 24, 25, 26,
-  28 and 31: case endings, calques of English, sentences without a verb, the same thing named the same
+  and 31: case endings, calques of English, sentences without a verb, the same thing named the same
   way. "Stuck?"'s prepared question starts "Darau pamoką „…“, esu žingsnyje „…“"; the progress card
   says "Dar nepradėtos pamokos" and "Atliktos užduotys". English lesson 0 now opens wikipedia.org, as
   its steps do. No facts, labels of other companies' screens or lesson structure changed.
