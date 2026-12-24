@@ -1,42 +1,46 @@
 ---
-# Saugumo pamoka: reklama, kurioje žinomas žmogus žada lengvą pelną. Ne mokinio tekstas.
-# Faktai patikrinti 2026-12-23:
-# - Kaip tai veikia (reklama su žinomo žmogaus nuotrauka ir suklastotomis rekomendacijomis, „maža rizika“,
-#   užpildžius formą su jumis susisiekiama ir raginama investuoti vis daugiau) ir tai, kad DI sukuria netikrus
-#   vaizdo įrašus, nuotraukas ar garsą su žinomo žmogaus veidu ir balsu: Europos priežiūros institucijų (EBA,
-#   ESMA, EIOPA) atmintinė „Internetinės finansinės apgaulės ir sukčiavimas dirbtinio intelekto pasaulyje“
-#   (2026-01), paskelbta https://www.lb.lt/lt/kaip-galiu-apsisaugoti . Ten pat: įmonę susirasti patiems,
-#   tikrinti priežiūros institucijos įspėjimus; nukentėjus – nutraukti ryšį, nedelsiant kreiptis į banką,
-#   pranešti policijai.
-# - „Nedelsdami kreipkitės į savo mokėjimo paslaugų teikėją (banką …)“, jis kartais dar gali sustabdyti mokėjimą;
-#   tada policija; sukčiai žada grąžinti pinigus, jei pervesite dar:
-#   https://www.lb.lt/lt/pakliuvau-sukciams-ka-daryti (atnaujinta 2026-07-30).
-# - Lietuvos bankas blokuoja svetaines, siūlančias nelegalias finansines paslaugas; jų sąrašas
-#   „Nelegalias finansines paslaugas siūlančios interneto svetainės“: https://www.lb.lt/illegalwww
-# - Nuostoliai (ne pamokai; paieškos santrauka, pirminis šaltinis neperskaitytas): apie 1,5 mln. eurų per 2026 m.
-#   III ketvirtį investicinio sukčiavimo atvejais, apie 2,35 mln. per devynis mėnesius (žiniasklaida, cituojanti
-#   Pinigų plovimo prevencijos kompetencijų centrą). II ketvirčio ataskaita:
-#   https://amlcenter.lt/wp-content/uploads/2026/07/2026-metu-II-ket-sukciavimo-atveju-statistikos-analize-4.pdf
-# Netikras žinutes ir skambučius moko 4 pamoka: čia jų nekartojame, pabaigoje – nuoroda.
-# Piešiniuose nėra nė vieno atpažįstamo žmogaus, vardo ar prekės ženklo (media/shared/safety/, search/).
+# Saugumo pamoka: reklama, kurioje žinomas žmogus žada pelną. Ne mokinio tekstas.
+# Faktai patikrinti 2026-12-24:
+# - Kaip tai veikia: reklamoje – žinomo asmens nuotrauka ir rekomendacijos, dažnai suklastotos, „investavimo
+#   galimybė su maža rizika“; susidomėjusį (spustelėjus nuorodą ar užpildžius formą) kalbina ir ragina investuoti
+#   vis daugiau. DI sukuria netikrus vaizdo įrašus, nuotraukas ar garsą, imituojančius kieno nors balsą ar veidą
+#   (pvz., žinomo asmens): Europos priežiūros institucijų (EBA, EIOPA, ESMA) atmintinė „Internetinės finansinės
+#   apgaulės ir sukčiavimas dirbtinio intelekto pasaulyje“ (2025), paskelbta https://www.lb.lt/lt/kaip-galiu-apsisaugoti .
+#   Ten pat: nedelsiant kreiptis į banką, pranešti policijai; saugotis „pakartotinio išviliojimo“ – „už mokestį“
+#   žadama atgauti pinigus (testo 3 klausimas).
+# - „Nedelsdami kreipkitės į savo mokėjimo paslaugų teikėją“, finansų įstaigos kai kuriais atvejais dar gali
+#   sustabdyti mokėjimą; sukčiai žada grąžinti pinigus, jei pervesite dar: https://www.lb.lt/lt/pakliuvau-sukciams-ka-daryti
+#   (atnaujinta 2026-07-30).
+# - Lietuvos bankas skelbia sąrašą „Nelegalias finansines paslaugas siūlančios interneto svetainės“ (2 žingsnio
+#   patarimas): https://www.lb.lt/illegalwww
+# - 2 žingsnio klausimas užduotas 2026-12-24 chatgpt.com, neprisijungus, lietuviškai, 360 x 640 ekrane (Chromium
+#   kaip telefonas, ne tikras telefonas), žodis žodin. „ChatGPT“ atsakė: „Taip – ši reklama turi labai daug
+#   sukčiavimo požymių“, išvardijo visas penkias vietas (žinomas veidas ir DI vaizdo įrašai, nerealus pelnas,
+#   „Jokios rizikos!“, „Liko 9 vietos“, „Palikite numerį“) ir patarė numerio nepalikti. Prieš tai atsivėrė slapukų
+#   langas „Naudojame slapukus“, mygtukai „Atmesti nebūtinus“ / „Priimti visus“ (jį įvardija Atidaryti mygtukas).
+# - 2026-12-24 perrašyta („See, Do, Your own, Test“): 5 žingsniai (spot, read, do su „Try it“, read, read) → 3:
+#   read, do, read. 1 ir 3 žingsniai – read, ne spot: spot žingsniui reikia paveikslėlio (taisyklė kind), o
+#   paveikslėlis ir pavyzdys viename žingsnyje negali būti (taisyklė example).
+# Reklama, žmonės ir sumos išgalvoti: jokių tikrų vardų ar įmonių. Netikras žinutes ir skambučius moko 4 pamoka.
 id: 30-fake-ads
 status: published
 order: 30
 group: safe
-reviewed: 2026-12-23
-title: Reklamoje – žinomas veidas ir lengvas pelnas
-summary: Reklamoje žinomas žmogus žada lengvą pelną ir prašo palikti telefono numerį. Kaip tokią reklamą atpažinti ir ką daryti.
-minutes: 6
+reviewed: 2026-12-24
+title: 'Netikra reklama: žinomas veidas žada pelną'
+summary: Reklamoje žinomas žmogus žada pelną be rizikos ir prašo palikti numerį. Kaip tokią reklamą atpažinti ir ką daryti.
+minutes: 5
 recipe: stay-safe
 level: everyday
 teaches: [spot-fake-ad]
 uses: [spot-scam]
 short:
-  - Reklamoje žinomas žmogus žada didelį ir tikrą pelną? Taip dirba sukčiai.
-  - Vaizdo įrašas ar balsas nieko neįrodo. Juos gali sukurti DI.
-  - Nepalikite nei telefono numerio, nei vardo. Reklamą uždarykite.
-  - Norite patikrinti? Žmogaus ar įmonės svetainę susiraskite patys.
-  - Jau sumokėjote? Tuoj pat skambinkite savo bankui.
+  - Reklamoje žinomas žmogus žada didelį pelną be rizikos? Taip dirba sukčiai.
+  - Vaizdo įrašas ir balsas nieko neįrodo. Juos gali sukurti DI.
+  - 'Abejojate? Atidarykite „ChatGPT“, įklijuokite reklamos žodžius ir paklauskite: „Ar tai sukčiai?“'
+  - Numerio nepalikite. Paskambino „konsultantas“? Padėkite ragelį.
+  - Jau pervedėte pinigų? Tuoj pat skambinkite savo bankui.
+open: https://chatgpt.com
 explain:
   diagram: before-after
   before: [newspaper]
@@ -48,56 +52,40 @@ explain:
     - Pats žmogus apie tą lankstinuką nieko nežino.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  step 4 tip: 'the list of the national financial supervisor: the Bank of Lithuania, websites that offer illegal financial services'
+  step 2 tip: 'the list of the national financial supervisor, the Bank of Lithuania: websites that offer illegal financial services'
 steps:
-  - title: Trys tokios reklamos ženklai
-    kind: spot
+  - title: Pažiūrėkite į šią reklamą
+    kind: read
     text: |
-      Tokia reklama pasirodo socialiniame tinkle ar naujienų svetainėje. Ją išduoda trys dalykai:
-
-      1. Žinomas veidas: laidų vedėjas, politikas, verslininkas.
-      2. Didelis ir tikras pelnas, be rizikos.
-      3. Laukelis telefono numeriui: „Palikite savo numerį“.
-    image:
-      src: media/shared/safety/fake-ad.svg
-      alt: Telefone – reklama, jos dalys padidintos. 1 – žmogaus nuotrauka su žvaigžde. 2 – aukštyn kylanti linija ir monetos. 3 – laukelis telefono numeriui ir mygtukas po juo.
+      Trys ženklai: žinomas veidas, pelnas be rizikos, prašymas palikti numerį. Kalba pats, savo balsu? Ir veidą, ir balsą gali sukurti DI.
+    example:
+      got:
+        from: Reklama
+        text: '**Žinomas laidų vedėjas**: „Įnešiau 250 €, po mėnesio atsiėmiau 4000 €.“ **Jokios rizikos!** Liko 9 vietos. **Palikite numerį**, konsultantas paskambins.'
     tip: Žinomas žmogus šios reklamos nematė. Jo nuotrauką sukčiai paėmė be leidimo.
-  - title: Vaizdo įrašas irgi gali būti netikras
-    kind: read
-    text: |
-      Reklamoje žinomas žmogus pats, savo balsu, kviečia investuoti? Tai nieko neįrodo.
-
-      DI iš tikrų įrašų sukuria naują. Veidas ir balsas tie patys, o žodžiai – sukčių. Atskirti iš akies dažnai neįmanoma.
-    image:
-      src: media/shared/safety/fake-video.svg
-      alt: Kairėje – dvi to paties žmogaus nuotraukos. Rodyklės per keturkampę žvaigždę, DI ženklą, veda į vaizdo įrašą dešinėje. Jame tas pats žmogus kalba; jo veidas ir garso bangos apibrėžti.
-  - title: 'Pasipraktikuokite: numerio nepalikite'
+  - title: Paklauskite DI
     kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Išbandykite čia, išgalvotame puslapyje.
-
-      Pamatę tokią reklamą iš tikrųjų, darykite tą patį: nieko nerašykite ir iš puslapio išeikite.
-  - title: Norite patikrinti? Ieškokite patys
-    kind: read
-    text: |
-      Reklamos nuorodų nespauskite. Žmogaus ar įmonės pavadinimą paieškoje parašykite patys.
-
-      Reklamas (1) praleiskite ir atverkite jų pačių svetainę (2). Apie stebuklingą pelną ten nebus nė žodžio.
+      DI paaiškins, kas šioje reklamoje įtartina.
+    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+    prompt: |
+      Mačiau šią reklamą. Ar tai sukčiai? Kas čia įtartina?
+      Žinomas laidų vedėjas: „Įnešiau 250 €, po mėnesio atsiėmiau 4000 €.“ Jokios rizikos! Liko 9 vietos. Palikite numerį, konsultantas paskambins.
     image:
-      src: media/shared/search/results.svg
-      alt: Paieškos rezultatų sąrašas. Pirmasis rezultatas – reklama su tamsia žyma, pažymėta 1, šalia raudonas kryželis. Antrasis rezultatas apibrėžtas, šalia žalia varnelė ir skaičius 2.
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
     tip: 'Lietuvos bankas skelbia svetaines, kurios siūlo nelegalias finansines paslaugas: [lb.lt/illegalwww](https://www.lb.lt/illegalwww).'
-  - title: Jau palikote numerį ar sumokėjote?
+  - title: Kas būtų, jei paliktumėte numerį
     kind: read
     text: |
-      Palikote numerį? Skambins „konsultantas“. Padėkite ragelį.
-
-      Sumokėjote ar pasakėte kortelės duomenis? Tuoj pat skambinkite savo bankui. Jo numeris yra ant kortelės.
-
-      Apie netikrus skambučius ir žinutes – pamokoje [Sukčiai Lietuvoje](lesson:04-scams).
-    image:
-      src: media/shared/safety/call-back.svg
-      alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame renkamas šis numeris. Šalia – žalia varnelė.
+      Padėkite ragelį. Paskambins dar kartą? Vėl padėkite.
+    example:
+      call:
+        - them: Čia jūsų investicijų konsultantė. Pradžiai užtenka 250 €, padiktuokite kortelės numerį.
+        - me: Ne, ačiū.
     tip: Bankas kartais dar gali sustabdyti mokėjimą, todėl neatidėliokite. Tada praneškite policijai.
+    warning: 'Jau pervedėte pinigų? Tuoj pat skambinkite savo bankui: numeris ant kortelės.'
 ---
 Taip apgaunami ir atsargūs žmonės: reklama atrodo tikra, o veidas pažįstamas.
