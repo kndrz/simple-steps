@@ -206,6 +206,46 @@ than the device's (`wayBack.tab.iphone`): it is on the first screen of the small
 | `capture` | a step whose picture is not made yet |
 | `notFound`, `moved` | the page that does not exist, and a page with a new address |
 
+## Numbers and plural forms
+
+A count in a sentence takes the form your language needs for that number. English has two ("1
+more time", "3 more times"); Lithuanian three (1 kartą, 2 kartus, 10 kartų); Polish, Czech or
+Russian more. So a UI string with a count writes its forms in one value, the plural part of ICU
+MessageFormat, and the site picks one by the number with the browser's own `Intl.PluralRules`
+(`src/lib/strings.ts` › `formatMessage`, on the pages and in their scripts alike):
+
+```json
+"wrong": "This code is not right. You can try {left, plural, one {# more time} other {# more times}}."
+```
+
+```json
+"wrong": "Kodas neteisingas. Dar galite bandyti {left, plural, one {# kartą} few {# kartus} other {# kartų}}."
+```
+
+- Keep the name before `plural` (`left`) as the template has it: it is the number the site puts in.
+  `#` in a form is that number; a form may hold other `{slots}`.
+- Write every form your language has for whole numbers: the categories `Intl.PluralRules` names for
+  it (`one`, `two`, `few`, `many`, `other`; in a browser's console:
+  `new Intl.PluralRules('pl').resolvedOptions().pluralCategories`). A form only fractions take (the
+  Lithuanian `many`) is not needed. Two forms may have the same words (Lithuanian "iki 2 žmonių"
+  and "iki 10 žmonių"): write both anyway. `=0 {…}` matches one number exactly, if you want it.
+- Every slot of the template stays in your string, with no new ones: a unit test compares the slots
+  and the forms of every language with `locales/en.json`
+  (`tests/unit/i18n.test.ts`) and names a form you left out. A language with more forms than
+  English (Polish, Russian, Arabic …) starts with that test failing right after
+  `npm run new-locale`: the copied English strings have only `one` and `other`. It passes once
+  you write your language's forms in each plural string. `other` is always needed, even where only
+  fractions take it.
+- `#` is the number written your language's way (`Intl.NumberFormat`: "1,000" in English,
+  "1 000" in Lithuanian).
+- A count that has no plural part in the template is written so that no form is needed: a label
+  before the number ("Steps: {n}", "Žingsnių: {n}") or a unit's abbreviation ("About {n} min.").
+  Keep it that way in your language, or ask for a plural part in the template.
+
+Amounts, dates and numbers in lessons follow your language: your currency and decimal mark (en
+writes "1.99" with no currency, lt "1,99 €"), your order of day and month, your thousands separator
+("10,000,000" is "10 000 000" in many languages).
+
 ## Writing for beginners of any age
 
 The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are an adult who knows their own trade and has simply not needed a computer yet. Nobody should feel ashamed for being here.
@@ -217,6 +257,29 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
 - The short version (`short:`) must be useful on its own: what to do, the exact words to say to AI, the one thing to be careful about. Someone who reads only that should already be able to try.
 - Short button texts: two to four words. A phone screen is narrow.
 - No jargon. If a word is needed (for example "browser"), explain it once.
+- **Words to send to AI** (`prompt:`, the words to copy in "Stuck?") are the learner talking to a
+  program: use the informal "you" of your language for the AI (lt "Parašyk…", "Sakyk…"), while the
+  lesson speaks to the learner in the polite form. Write them so they fit anyone who sends them:
+  no word that shows the speaker's gender ("without a technician", not "by myself" where your
+  language marks it on the verb or adjective). A prompt with such a trap carries a `# Translating:`
+  comment in the template.
+- **Keys on a keyboard** are written as keyboards sold in your country print them (Ctrl is "Strg"
+  in German, Shift is "Maj" in French), and one way everywhere: "press Ctrl and V", never "Ctrl+V"
+  in one lesson and "hold Ctrl and press V" in another. Name keys as people say them where the
+  print is a symbol ("the Windows key").
+- **A site that has an edition per language** (en.wikipedia.org, lt.wikipedia.org) gets your
+  edition, in the step's `open:` and in every line that names the key ("Open lt.wikipedia.org").
+  The template opens the neutral address (www.wikipedia.org) so a fork starts from no language;
+  a unit test stops a source language's edition in it.
+- **One spelling and one word per thing.** The English template is British (metres, licence,
+  practise); keep one variety of your language too. Name each thing one way in every lesson: the
+  screenshot, the box you type in, the site's own key. The per-language style guide and glossary of
+  the sitewide wording work hold the chosen words; follow them where they exist for your language.
+- **A slot inside a sentence** (`{site}`, `{address}`, `{name}`) is put in unchanged, with no
+  ending. Place it where your language needs none: in quotes, after a colon ("Tab: {site}"), or as
+  the subject. A word in the next string that points back ("choose it" after "the {site} tab")
+  needs the same gender as the word it points at in your language: read the two strings together
+  (`wayBack.site.short` and `wayBack.site.go.*` stand on one line).
 - Picture descriptions (`alt`) say what the picture shows, not "image of".
 - The places listed under **`country:`** in a lesson's front matter hold facts of one country
   (`step 8 tip: where to report a scam`). Rewrite each with the facts of your country (the police

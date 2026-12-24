@@ -355,6 +355,8 @@ what `lessons:check` demands, so nobody has to remember a rule per step.
 - **A `do` step with nothing to press on screen** (write in a notebook, cover a line on a letter)
   still marks the spot in its drawing: the notebook's lines, the strip of paper. `data-mark="none"`
   is for drawings of `read` steps only.
+- **A `do` step that acts on its own `example:`** (take a screenshot of the shop page in it, lesson 28)
+  says `away: none`: the example on the page is where to act, so it needs no picture.
 - **Kinds are ids**, the same in every language: a translator never changes them
   (`lessons:check`, rule `structure`).
 - A branch or fork from before kinds (with `confirm: false` lines): run `npm run migrate -- step-kinds`

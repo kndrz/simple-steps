@@ -1,37 +1,31 @@
-# "Check yourself" for lesson 28 (docs/LESSONS.md, "Try it and Check yourself").
-# There is no Try it screen: the practice is the lesson's own page (step 1 is done here, away: none), and
-# no existing screen shows pressing real buttons or AI's real answer.
-# Translating: translate the words; keep the order of the answers, right: and the picture files.
+# Check yourself for lesson 28 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new case to
+# judge. No Try it screen: the learner sends the example to a real AI straight away.
+# Translating: translate the words; keep the order of the answers and right:.
 check:
-  - question: You are buying a ticket on a website and no longer know what to press. What do you send AI?
+  - question: You are buying a ticket and don't know what to press. What do you send AI?
     answers:
-      - text: A picture of this screen and the question what to press.
+      - text: A screenshot and a question.
         right: true
         why: AI sees the same screen as you, so it can name the exact button.
-      - text: Only the question “How do I buy a ticket?”
-        why: Without seeing your screen, AI answers in general. With the picture it names the button.
+      - text: Only the question “How do I buy a ticket?”.
+        why: Without seeing your screen, AI answers in general. With a screenshot, it names the button.
       - text: Only the website's address.
-        why: From the address, AI cannot see where you are stuck. The picture of the screen shows it.
-  - question: AI tells you to press a button that is not on your screen. What do you do?
-    image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
+        why: An address does not show AI where you are stuck. A screenshot does.
+  - question: AI tells you to press “Continue”, but there is no such button. What do you do?
     answers:
-      - text: Write that you cannot see that button, and send a new picture of the screen.
+      - text: I write that I can't see it and send a new screenshot.
         right: true
-        why: AI gets it wrong now and then. The new picture shows it what is really on the screen.
-      - text: Press the other buttons one by one until one fits.
-        why: That can take you somewhere else. It is quicker to tell AI the button is missing and show the screen.
-      - text: Keep looking. If AI wrote it, the button must be there.
-        why: AI can name a button that is not there. Tell it so and send a new picture.
-  - question: You pressed the button AI named. A new page opened, and again you do not know what to press. What do you do?
+        why: AI is sometimes wrong. In the new screenshot it sees what is really on the screen.
+      - text: I press other buttons one by one until one works.
+        why: That can take you somewhere you didn't mean to go. It's quicker to tell AI the button isn't there.
+      - text: I keep looking. If AI said so, the button is there.
+        why: AI can name a button that doesn't exist. Tell it so and show it the screen.
+  - question: The screen shows your card number and the words “Payment failed”. What do you do?
     answers:
-      - text: Take a new picture of this screen. Send it in the same chat and ask what to press now.
+      - text: I type only those words, without the number.
         right: true
-        why: AI sees only the pictures you send. The new one shows the page you are on now.
-      - text: Ask again without a picture. AI already knows the website.
-        why: AI saw the old page only. It cannot tell that the screen changed.
-      - text: Start again from the website's first page.
-        why: No need. A new picture of the page you are on is enough.
-
-own: Next time a website or an app leaves you stuck, take a picture of that screen. Ask AI what to press.
+        why: The words are enough for AI. It doesn't need your card number.
+      - text: I send a screenshot of the whole screen, as always.
+        why: There is no need to send anyone your card number. Type the words instead.
+      - text: I don't ask. AI can't help here.
+        why: It can. Type the words and ask what to do next.

@@ -239,6 +239,10 @@ describe('lesson checks', () => {
     expect(found({ kind: 'do', ...picture('media/shared/marked.svg') })).toEqual([]);
     expect(found({ kind: 'do', ...picture('media/en/01-x/1.webp') })).toEqual([]);
     expect(found({ kind: 'do', image: undefined })).toEqual(['error kind step 1']);
+    // A screenshot of the step's own example, taken on this page: the example is where to act.
+    const got = { example: { got: { from: 'A shop', text: 'Buy' } } };
+    expect(found({ kind: 'do', image: undefined, away: 'none', ...got })).toEqual([]);
+    expect(found({ kind: 'do', image: undefined, ...got })).toEqual(['error kind step 1']);
     expect(found({ kind: 'do', ...picture('media/shared/plain.svg') })).toEqual(['error kind step 1 › image']);
     // "Nothing to press" is a drawing for a step to read, not for one that asks to act.
     expect(found({ kind: 'do', ...picture('media/shared/idea.svg') })).toEqual(['error kind step 1 › image']);
