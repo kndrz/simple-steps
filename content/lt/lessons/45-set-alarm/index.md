@@ -1,0 +1,82 @@
+---
+# Pirmųjų žingsnių pamoka: žadintuvas programėlėje „Laikrodis“. Ne mokinio tekstas.
+# Faktai patikrinti 2026-12-24:
+# - „Android“ („Google“ programėlė „Laikrodis“): „Palieskite Signalas“, „palieskite Pridėti“, nustatykite valandą ir
+#   minutes, „Palieskite Gerai“ (https://support.google.com/android/answer/2840926?hl=lt, skaityta 2026-12-24).
+#   „Pridėti“ ekrane – pliuso mygtukas, todėl tekstas sako **+**. „Samsung“ žodžiai netikrinti: 4 žingsnio tip
+#   sako, kur ieškoti išsaugojimo mygtuko.
+# - „iPhone“ („iOS 26“): „Open the Clock app, then tap the Alarms tab. Tap the Add button“ (pliusas), nustatykite
+#   laiką, „Tap the Done button (the checkmark icon)“ (https://support.apple.com/en-gb/118444). Lietuviškas skilties
+#   pavadinimas neperskaitytas, todėl 3 žingsnis sako „žadintuvo ženklą apačioje“, o 5 – „varnelę“.
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/alarm-*.svg).
+id: 45-set-alarm
+status: published
+order: 114
+group: device
+reviewed: 2026-12-24
+title: Nustatykite žadintuvą telefone
+summary: Telefonas primins atsikelti, išgerti vaistus ar išeiti laiku. Žadintuvą nustatysite per minutę.
+minutes: 3
+recipe: how-to
+level: everyday
+teaches: [set-alarm]
+platforms: [android, iphone]
+short:
+  - Atidarykite programėlę **Laikrodis**.
+  - „Android“ telefone paspauskite **Signalas**, tada **+**. Nustatykite laiką ir paspauskite **Gerai**.
+  - „iPhone“ telefone paspauskite žadintuvo ženklą apačioje, tada **+**. Nustatykite laiką ir paspauskite varnelę.
+  - Nustatytą laiką telefonas suskambės, net jei ekranas užrakintas.
+steps:
+  - title: Kam to reikia
+    kind: read
+    text: Žadintuvas nebūna tik rytui. Jis primins išgerti vaistus, išeiti pas gydytoją ar pasiimti vaikus.
+    example:
+      call:
+        - them: Vizitas pas gydytoją rytoj 10 valandą. Prašome nevėluoti.
+        - me: Ačiū, nusistatysiu žadintuvą 9 valandai.
+  - title: Atidarykite žadintuvus
+    kind: do
+    only: [android]
+    away: true
+    text: |
+      Atidarykite programėlę **Laikrodis**. Paspauskite **Signalas** (1), tada **+** (2).
+    image:
+      src: media/shared/basics/alarm-add-android.svg
+      alt: 'Du „Android“ telefonai. 1 – apačioje apibrėžtas žadintuvo ženklas. 2 – žadintuvų sąraše apačioje apibrėžtas mygtukas su pliusu.'
+      marked: [Signalas, +]
+      unmarked: {Laikrodis: earlier}
+    tip: Programėlės nerandate? Pradiniame ekrane braukite aukštyn ir parašykite „Laikrodis“.
+  - title: Atidarykite žadintuvus
+    kind: do
+    only: [iphone]
+    away: true
+    text: |
+      Atidarykite programėlę **Laikrodis**. Paspauskite žadintuvo ženklą apačioje (1), tada **+** viršuje (2).
+    image:
+      src: media/shared/basics/alarm-add-iphone.svg
+      alt: 'Du „iPhone“ telefonai. 1 – apačioje apibrėžtas žadintuvo ženklas. 2 – žadintuvų puslapyje viršuje dešinėje apibrėžtas pliusas.'
+      marked: [+]
+      unmarked: {Laikrodis: earlier}
+    tip: Programėlės nerandate? Pradiniame ekrane braukite žemyn ir parašykite „Laikrodis“.
+  - title: Nustatykite laiką
+    kind: do
+    only: [android]
+    away: true
+    text: |
+      Paspauskite valandas ir nustatykite jas, tada minutes (1). Paspauskite **Gerai** (2).
+    image:
+      src: media/shared/basics/alarm-time-android.svg
+      alt: 'Du „Android“ telefonai su laikrodžio langu. 1 – viršuje apibrėžti valandų ir minučių laukeliai. 2 – nustačius laiką, apačioje dešinėje apibrėžtas mygtukas.'
+      marked: [Gerai]
+    tip: Mygtuko „Gerai“ nėra? Paspauskite tą, kuris išsaugo, dažnai ekrano apačioje.
+  - title: Nustatykite laiką
+    kind: do
+    only: [iphone]
+    away: true
+    text: |
+      Pirštu sukite valandas ir minutes (1). Tada paspauskite varnelę viršuje dešinėje (2).
+    image:
+      src: media/shared/basics/alarm-time-iphone.svg
+      alt: 'Du „iPhone“ telefonai. 1 – apibrėžta paryškinta valandų ir minučių eilutė. 2 – viršuje dešinėje apibrėžta varnelė mėlyname apskritime.'
+---
+Žadintuvas sąraše įjungtas. Nebereikia? Išjunkite jo jungiklį sąraše.
