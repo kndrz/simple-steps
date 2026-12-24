@@ -153,8 +153,15 @@ test('My progress: "Continue where you stopped" on the first screen of a phone, 
 // Finding 12 of the 2026-12-20 review: My progress offered email saving on a site without it.
 test('email saving off: "Continue on another device" offers the card only, not a word of email', async ({ page }) => {
   test.skip(config.features.progressSync && config.features.emailCodeLogin, 'this site saves progress with email (sync-e2e checks it)');
+  // Nothing begun: no card to print yet, only "I have a card".
+  await page.goto('progress/');
+  await expect(page.locator('[data-other-device-text]')).toBeHidden();
+  await expect(page.locator('[data-print-link]')).toBeHidden();
+  await expect(page.getByRole('link', { name: t('progress.restore') })).toBeVisible();
+  await page.goto(`${lesson}1/`);
   await page.goto('progress/');
   await expect(page.locator('[data-other-device-text]')).toHaveText(t('progress.otherDeviceText'));
+  await expect(page.locator('[data-print-link]')).toBeVisible();
   await expect(page.getByText(t('progress.otherDeviceEmail'))).toHaveCount(0);
   await expect(page.locator('[data-save-link]')).toHaveCount(0);
   await expect(page.locator('[data-saved-as]')).toBeHidden();
