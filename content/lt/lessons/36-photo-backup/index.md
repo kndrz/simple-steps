@@ -42,7 +42,7 @@ short:
 steps:
   - title: Kaip veikia atsarginė kopija
     kind: read
-    text: Telefonas pats siunčia nuotraukų kopijas į jūsų paskyrą. Naujame telefone jas vėl matysite.
+    text: Kai atsarginė kopija įjungta, telefonas pats siunčia nuotraukų kopijas į jūsų paskyrą. Naujame telefone jas vėl matysite.
     image:
       src: media/shared/backup/idea.svg
       alt: 'Iš kairės į dešinę: sudužęs telefonas su nuotraukomis, debesis su nuotraukomis ir naujas telefonas su tomis pačiomis nuotraukomis.'

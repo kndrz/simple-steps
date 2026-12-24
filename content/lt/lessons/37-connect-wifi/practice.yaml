@@ -6,7 +6,7 @@ check:
     answers:
       - text: Paprašau tinklo pavadinimo ir slaptažodžio, tada pasirenku tinklą sąraše.
         right: true
-        why: Taip. Šeimininkai žino abu, arba jie ant modemo lipduko.
+        why: Taip. Šeimininkai juos žino, o dažnai jie užrašyti ir ant modemo lipduko.
       - text: Pasirenku bet kurį tinklą be spynos ženklo.
         why: Tai gali būti kaimynų ar parduotuvės tinklas. Paklauskite, kuris yra draugo.
       - text: Slaptažodį įrašau į interneto naršyklę.

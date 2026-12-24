@@ -28,10 +28,10 @@ teaches: [connect-wifi]
 platforms: [android, iphone]
 short:
   - Namuose tinklo pavadinimas ir slaptažodis dažnai būna ant modemo (interneto dėžutės) lipduko. Svečiuose paklauskite šeimininkų.
-  - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite didinamąjį stiklą, parašykite žodį Wi-Fi ir atidarykite pirmąją eilutę **„Wi-Fi“**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite didinamąjį stiklą, parašykite Wi-Fi ir paspauskite pirmąją eilutę **„Wi-Fi“**.
   - „iPhone“ atidarykite programėlę **Nustatymai** ir paspauskite **„Wi-Fi“**.
   - Paspauskite tinklo pavadinimą ir įrašykite slaptažodį.
-  - Ekrano viršuje atsirado „Wi-Fi“ ženklas (lankeliai)? Prisijungėte. Kitą kartą telefonas prisijungs pats.
+  - Ekrano viršuje atsirado „Wi-Fi“ ženklas – keli lankeliai? Vadinasi, prisijungėte. Kitą kartą telefonas prisijungs pats.
 steps:
   - title: Raskite pavadinimą ir slaptažodį
     kind: read
@@ -44,7 +44,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite programėlę **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite žodį Wi-Fi ir atidarykite pirmąją eilutę **„Wi-Fi“** (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite Wi-Fi ir paspauskite pirmąją eilutę **„Wi-Fi“** (2).
     image:
       src: media/shared/wifi/android-open.svg
       alt: 'Du telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta eilutė su „Wi-Fi“ ženklu.'
@@ -84,7 +84,7 @@ steps:
   - title: Pažiūrėkite į ženklą
     kind: do
     away: true
-    text: Ekrano viršuje atsirado „Wi-Fi“ ženklas (lankeliai)? Prisijungėte. Kitą kartą telefonas prisijungs pats.
+    text: Ekrano viršuje atsirado „Wi-Fi“ ženklas – keli lankeliai? Vadinasi, prisijungėte. Kitą kartą telefonas prisijungs pats.
     image:
       src: media/shared/wifi/done.svg
       alt: Telefone tinklų sąrašas, prie pirmojo tinklo mėlyna varnelė. Ekrano viršuje apibrėžtas „Wi-Fi“ ženklas. Dešinėje jis padidintas.
