@@ -32,6 +32,11 @@ forks should read **Changed** and **Removed** before pulling).
 ### Fixed
 - The English lesson 0 test named lt.wikipedia.org; a unit test now stops another site language's
   edition in the template.
+- A video that played still said "The video did not load": the note now shows only when no file
+  plays, after the other format was tried; Play and "Show me again" try once more after a failure.
+  The MP4 is offered first (every browser plays it). When no file plays, the key says Play.
+- The progress card with no lessons no longer has an empty list for a screen reader, and its name is
+  read once, not three times.
 
 ### Removed
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
@@ -50,6 +55,14 @@ forks should read **Changed** and **Removed** before pulling).
   of a fixed Lithuanian list. The Lithuanian list also has greetings ("labas", "ačiū"), more names,
   district towns, city districts and national services, and no entry that is an English word
   without its accents ("plunge", "mantas", "maxima").
+- **Stones: a finished lesson is all green.** A step to read turns green with a tick once opened
+  (reading it is all it asks); grey now means only a step to do that was seen but not done. Lesson 0
+  step 3 says so, and its pictures and clip are taken again. `Stones` takes the lesson's steps to do
+  (`ticks`).
+- "Delete my progress on this device" also shows the come-back card again, so the device starts as
+  new. The printed progress card says what it is for (forks: new `card.purpose` in `locales/`).
+- The help, explanation and "Show me how" sheets on a wider screen stand in the middle with room
+  above and below.
 - **The cookie window line under an Open key is one sentence** with the key's words in it:
   `open.cookies` now takes `{key}` ("A window about cookies? Press {key}."), so each language puts
   them where its word order needs. Forks: add `{key}` to your `open.cookies`.
