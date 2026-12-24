@@ -12,6 +12,13 @@ forks should read **Changed** and **Removed** before pulling).
   Rules `first-visit` and the Open key's name in the text: the Open key names the cookie window
   itself and stands under the words.
 
+### Changed
+- **"Stuck?" → "How do I take a screenshot?" is now a detour** to lesson 31 (`askAi.lesson` in
+  `site.config.yaml`, was lesson 28) in the same tab: its last key says "Back to step 3" and lands
+  on the very step the learner left; opened on its own, lesson 31 ends as usual. A detour taken
+  while on another keeps the first way back. Forks: `player.detourDone` now takes `{n}`, and point
+  your `askAi.lesson` to the lesson that teaches the screenshot.
+
 ### Added
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
   backup works, find it (Google Photos or iCloud), switch it on, see that it worked; one calm line that a
