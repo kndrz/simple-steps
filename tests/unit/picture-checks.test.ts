@@ -74,8 +74,8 @@ describe('rule mark-on: the picture of a step to do marks the control its text n
     ).toEqual([]);
   });
   it('leaves out the step\'s own keys, which sit under the step, never in its picture (clarity round 5: "Signed in? Press **I did it, next**.")', () => {
-    const player = { didIt: 'I did it', didItNext: 'I did it, next', didItFinish: 'I did it, finish', skip: 'Skip this step' };
-    expect(stepKeysOf({ player })).toEqual({ tick: ['I did it, next', 'I did it, finish', 'I did it'], skip: 'Skip this step' });
+    const player = { didItNext: 'I did it, next', didItFinish: 'I did it, finish' };
+    expect(stepKeysOf({ player })).toEqual({ tick: ['I did it, next', 'I did it, finish'] });
     expect(stepKeysOf(undefined)).toEqual({ tick: [] });
     const keys = [...stepKeysOf({ player }).tick];
     expect(boldControls('Signed in? Press **I did it, next**. No account? Press **I did it, finish**.', keys)).toEqual([]);

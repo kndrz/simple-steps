@@ -99,9 +99,8 @@ const versionsOf = (part: 'text' | 'image' | 'tip'): { way?: BackWay; step: type
 const wayAttrs = (way?: BackWay) => (way ? { 'data-step-way': way, 'data-family': stepFamily, hidden: way !== stepFamily } : {});
 const figureFirst = shown && !practice;
 /**
- * A step to do now has the "I did it" tick. Its main key says "I did it, next" and ticks on the
- * way (src/scripts/did-it.ts); "Skip this step" under the tick goes on without ticking. It is not
- * called "Next": lessons tell the learner to press an app's own **Next** (tests/unit/nav-words.test.ts).
+ * A step to do is ticked by its one key, "Continue", on the way (src/scripts/did-it.ts): no box,
+ * no skip. Its words never match an app's own key the step names (tests/unit/nav-words.test.ts).
  */
 const tick = hasTick(step);
 const last = after === undefined && !hasCheck;

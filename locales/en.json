@@ -167,12 +167,8 @@
     "play": "Play",
     "pause": "Pause",
     "videoError": "The video did not load. The text below tells you the same thing.",
-    "didIt": "I did it",
     "didItNext": "Continue",
     "didItFinish": "Finish",
-    "skip": "Skip this step",
-    "skipHint": "Goes on without ticking this step.",
-    "praise": "Good.",
     "zoom": "Make the picture bigger",
     "zoomWhole": "Show the whole picture",
     "zoomTitle": "Enlarged picture",
@@ -184,8 +180,7 @@
       "tabs": "tabs",
       "app": "another app",
       "tip": "tip"
-    },
-    "toTest": "Check yourself"
+    }
   },
   "comeBack": {
     "text": "Keep this lesson open, then come back here.",

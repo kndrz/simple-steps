@@ -58,8 +58,8 @@ export interface CheckContext {
   offWords?(lang: string): string[];
   /** The clip player's own keys of `lang` (player.play, player.replay): under a clip, never in its poster (rule mark-on). */
   playerKeys?(lang: string): string[];
-  /** The step page's own keys of `lang` (stepKeysOf: the ticking keys, the skip key): rules mark-on, label, skip-unfinished. */
-  stepKeys?(lang: string): { tick: string[]; skip?: string };
+  /** The step page's own keys of `lang` (stepKeysOf: the ticking keys): rules mark-on, label. */
+  stepKeys?(lang: string): { tick: string[] };
 }
 
 /**
@@ -701,7 +701,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   const cookieKeys = [...new Set((hints?.cookies ?? []).flatMap((c) => [c.key, ...(c.more ?? [])]))];
   // Nor are this website's own keys under the step ("Signed in? Press **I did it, next**.").
   const stepKeys = ctx.stepKeys?.(lang);
-  const siteKeys = [...(stepKeys?.tick ?? []), ...(stepKeys?.skip ? [stepKeys.skip] : [])];
+  const siteKeys = stepKeys?.tick ?? [];
   const text = (where: string, value: string | undefined, kind: 'block' | 'inline' = 'inline', place?: string) => {
     if (!value) return;
     if (/\bTODO\b/.test(value)) add('error', 'todo', where, 'still has a TODO');

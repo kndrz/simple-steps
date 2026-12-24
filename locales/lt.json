@@ -167,12 +167,8 @@
     "play": "Paleisti",
     "pause": "Pristabdyti",
     "videoError": "Vaizdo įrašo įkelti nepavyko. Žemiau esantis tekstas pasako tą patį.",
-    "didIt": "Padariau",
     "didItNext": "Toliau",
     "didItFinish": "Baigti",
-    "skip": "Praleisti šį žingsnį",
-    "skipHint": "Eina toliau, šio žingsnio nepažymėjus.",
-    "praise": "Gerai.",
     "zoom": "Padidinti paveikslėlį",
     "zoomWhole": "Rodyti visą paveikslėlį",
     "zoomTitle": "Padidintas paveikslėlis",
@@ -184,8 +180,7 @@
       "tabs": "skirtukai",
       "app": "kita programėlė",
       "tip": "patarimas"
-    },
-    "toTest": "Pasitikrinkite"
+    }
   },
   "comeBack": {
     "text": "Palikite šią pamoką atvertą, tada grįžkite čia.",

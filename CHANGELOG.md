@@ -75,6 +75,8 @@ forks should read **Changed** and **Removed** before pulling).
 - Leftovers of the checker rules the new lesson shape dropped (`touch`, `skip-in-tip`, `may-lack`,
   `mac-keys`): the word lists `meta.touchWords`, `meta.skipWords` and `meta.lackWords`, and
   `src/lib/in-sight.ts`, which nothing called. Forks: drop the three lists from `locales/`.
+- Words of keys the step page no longer shows: `player.didIt`, `player.skip`, `player.skipHint`,
+  `player.praise` and `player.toTest`. Forks: drop them from `locales/`.
 
 ### Changed
 - Lessons 12 and 26 ask which device you have. A computer gets its own steps and pictures (paste with Ctrl and V,
