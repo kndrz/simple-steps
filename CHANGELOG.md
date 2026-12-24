@@ -39,6 +39,12 @@ forks should read **Changed** and **Removed** before pulling).
   them where its word order needs. Forks: add `{key}` to your `open.cookies`.
 - The way back from another program on a computer no longer mixes Mac and Windows: "press the
   browser's icon at the bottom of the screen" (the taskbar and the Dock both sit there).
+- **Lessons 14, 15 and 21 after the first beginner walk-through.** 15: step 3 names the apps
+  without links (pressing one left the lesson half-way), step 8 says what to do when Copilot asks
+  for an account, steps 6 and 7 ask only what can be done there. 21: Edge's switch is turned off on
+  its own step 9 (it was found on 9 and turned off on 10), step 1 says a missing button is not the
+  learner's fault, the warnings say "never". 14: rule 2 no longer repeats rule 3. Plainer
+  Lithuanian in all three.
 - **"Stuck?" → "How do I take a screenshot?" is now a detour** to lesson 31 (`askAi.lesson` in
   `site.config.yaml`, was lesson 28) in the same tab: its last key says "Back to step 3" and lands
   on the very step the learner left; opened on its own, lesson 31 ends as usual. A detour taken

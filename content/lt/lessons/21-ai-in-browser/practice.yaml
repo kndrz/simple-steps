@@ -93,7 +93,7 @@ try:
       wrong:
         show-button: Šis jungiklis tik paslepia mygtuką. Išjunkite esantį po juo, apie skirtuko bendrinimą.
       feedback:
-        right: Išjungta. Atidarius „Gemini“, jūsų skirtukas nebesiunčiamas pats.
+        right: Išjungta. Dabar, atidarius „Gemini“, jūsų skirtukas jam nebesiunčiamas savaime.
         again: Skirtuko bendrinimo jungiklis – žemiau.
         hint: Paspauskite eilutę apie skirtuko bendrinimą.
   done:
