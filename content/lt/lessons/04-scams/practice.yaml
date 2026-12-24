@@ -19,6 +19,8 @@ check:
         why: Siuntinio laukiate, o žinutėje nėra nei nuorodos, nei prašymo mokėti.
       - text: Sukčiai. Ištrinu.
         why: Ne kiekviena žinutė – apgavystė. Ši nieko iš jūsų neprašo.
+      - text: Persiunčiu ją draugui ir klausiu, ką daryti.
+        why: Nereikia. Žinutė nieko neprašo, o siuntinio laukiate.
   - question: 'Skambina: „Kalba policijos tyrėja. Perveskite pinigus į saugią sąskaitą.“ Ką darote?'
     answers:
       - text: Padedu ragelį.

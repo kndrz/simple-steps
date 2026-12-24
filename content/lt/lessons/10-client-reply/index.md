@@ -69,8 +69,8 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nukopijuokite kliento žinutę. Pavardės ir adreso DI nereikia. Prieš siųsdami patikrinkite datas ir pažadus.
-    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, savais žodžiais prirašykite, ką atsakyti, tada rodyklę.
+      Nukopijuokite kliento žinutę be pavardės ir adreso. Prieš siųsdami patikrinkite pažadus.
+    there: Ten laikykite pirštą laukelyje, spauskite **Įklijuoti**, prirašykite atsakymą ir rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'

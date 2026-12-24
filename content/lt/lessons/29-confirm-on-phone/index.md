@@ -46,7 +46,7 @@ teaches: [confirm-on-phone]
 short:
   - '„Smart-ID“ turi du kodus: PIN1 – prisijungti, PIN2 – patvirtinti mokėjimą ar pasirašyti dokumentą.'
   - Prisijungti visada pradėkite patys, banko programėlėje ar puslapyje.
-  - Prieš vesdami kodą palyginkite, ar kodas telefone toks pat kaip banko puslapyje.
+  - Prieš vesdami PIN1 palyginkite, ar kontrolinis kodas telefone toks pat kaip banko puslapyje.
   - Prieš PIN2 perskaitykite, ką tvirtinate, ir sumą.
   - Prašymas atėjo, nors nieko nepradėjote? Spauskite **Atšaukti**.
 explain:
@@ -70,18 +70,18 @@ steps:
   - title: 'Pažiūrėkite: du prašymai'
     kind: read
     text: |
-      Prieš vesdami kodą, palyginkite: ar pradėjote patys, ar kodai sutampa?
+      Prieš vesdami PIN, palyginkite: ar pradėjote patys, ar kontroliniai kodai sutampa?
     compare:
-      - text: Paspaudėte „Prisijungti“. Banko puslapyje ir telefone – tas pats kodas 4827.
+      - text: Paspaudėte „Prisijungti“. Banko puslapyje ir telefone – tas pats kontrolinis kodas 4827.
         why: Pradėjote patys, kodai sutampa – vedate PIN1.
         good: true
-      - text: Vakaras, žiūrite televizorių. Telefonas staiga parodo prašymą su kodu 7391.
+      - text: Vakaras, žiūrite televizorių. Telefonas staiga parodo prašymą su kontroliniu kodu 7391.
         why: Nieko nepradėjote – spauskite **Atšaukti**.
         good: false
   - title: PIN1 ar PIN2?
     kind: read
     text: |
-      PIN1 – įeinate. PIN2 – pasirašote mokėjimą ar dokumentą. Prieš PIN2 perskaitykite sumą.
+      PIN1 – įeinate. PIN2 – pasirašote mokėjimą ar dokumentą. Prieš PIN2 perskaitykite sumą. Ne ta? Spauskite **Atšaukti**.
     example:
       got:
         from: Smart-ID
@@ -90,12 +90,14 @@ steps:
     kind: do
     away: true
     text: |
-      Perskaitykite iki galo, tada darykite iš karto: atverkite banko programėlę ar puslapį, pasirinkite „Smart-ID“, palyginkite kodus ir įveskite PIN1 (1).
+      Atverkite banko programėlę ar puslapį ir pasirinkite „Smart-ID“. Palyginkite kontrolinius kodus ir įveskite PIN1 (1).
+
+      Prisijungiate tame pačiame telefone? „Smart-ID“ atsidarys pati: patikrinkite, kas prašo.
     image:
       src: media/shared/services/code-first.svg
       alt: Telefonas su kodo ekranu, jo apatinė dalis padidinta. Viršuje apibrėžti keturi apskritimai kodui, pažymėti 1. Apačioje kairėje apibrėžtas atšaukimo mygtukas, pažymėtas 2.
       marked: [Atšaukti]
     tip: „Smart-ID“ kartais parodo tris kodus. Paspauskite tą, kurį matote banko puslapyje. Tris kartus neteisingai įvestas PIN laikinai užblokuojamas.
-    warning: Nieko nepradėjote, o telefonas prašo kodo? Spauskite **Atšaukti** (2).
+    warning: Nieko nepradėjote, o telefonas prašo PIN? Spauskite **Atšaukti** (2).
 ---
 Šiai pamokai reikia programėlės, kuria telefone patvirtinate prisijungimą. Dar jos neturite? Įsidiegti padės jūsų bankas.

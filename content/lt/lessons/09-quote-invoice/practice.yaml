@@ -18,3 +18,14 @@ check:
         why: DI vardo nežino, todėl palieka vietą laužtiniuose skliaustuose. Užpildykite ją prieš siųsdami.
       - text: Siunčiu. Klientas supras.
         why: Supras, bet atrodys nerūpestingai. Pirma įrašykite vardą.
+      - text: Ištrinu visą kreipinį.
+        why: Be kreipinio laiškas atrodo šaltai. Geriau įrašykite vardą.
+  - question: Kuris prašymas duos tikslesnį pasiūlymą?
+    answers:
+      - text: Parašyk pasiūlymą vonios remontui.
+        why: DI nežino jūsų kainos ir terminų, todėl juos sugalvos.
+      - text: 'Iš šių užrašų parašyk pasiūlymą: vonios plytelės, 12 kv. m, darbas 960 €, 4 dienos. Nieko nepridėk.'
+        right: true
+        why: Kaina ir terminas – jūsų. DI tik gražiai juos surašo.
+      - text: Parašyk gražų ir ilgą pasiūlymą.
+        why: Ilgas dar nereiškia tikslaus. Duokite DI savo užrašus.

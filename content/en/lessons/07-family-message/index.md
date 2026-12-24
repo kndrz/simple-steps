@@ -18,7 +18,7 @@
 #   out, and use that answer. Rasa and Aldona are made-up names: use names common in your language.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: "7fb330115120", practice: "132ed49b5374"}
+translatedFrom: {lang: lt, source: "2e35e9f5881f", practice: "f07039e3150a"}
 order: 7
 group: talk
 reviewed: 2026-12-24
@@ -88,7 +88,7 @@ steps:
     kind: do
     away: true
     text: |
-      Under the answer, press the two sheets. Open your chat with that person, paste, add your name and send.
+      Under the answer, press the two sheets. Open your chat with that person in the app you send messages with, such as Messenger. Paste, add your name and send.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: a row of small signs under the answer. The first one, two sheets, is ringed.'

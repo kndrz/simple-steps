@@ -32,7 +32,7 @@
 # pages here. The amounts are made up: add your currency.
 id: 29-confirm-on-phone
 status: published
-translatedFrom: {lang: lt, source: "105f84421670", practice: "aa5aef15906f"}
+translatedFrom: {lang: lt, source: "5bed7802d41f", practice: "c9318db604e1"}
 countryChecked: [title, summary, short 1, short 4, step 3 tip]
 order: 29
 group: services
@@ -46,7 +46,7 @@ teaches: [confirm-on-phone]
 short:
   - 'Your sign-in app has two codes: the first logs you in, the second confirms a payment or signs a document.'
   - Always start the login yourself, in your bank's app or on its page.
-  - Before you type a code, check that the code on your phone is the same as on the bank's page.
+  - Before you type a code, check that the control code on the phone matches the bank's page.
   - Before the second code, read what you confirm and the amount.
   - A request arrives and you started nothing? Press **Cancel**.
 explain:
@@ -70,18 +70,18 @@ steps:
   - title: 'See it: two requests'
     kind: read
     text: |
-      Before you type a code, compare: did you start it yourself, and do the codes match?
+      Before you type a code, compare: did you start it yourself, and do the control codes match?
     compare:
-      - text: You pressed “Log in”. The bank's page and your phone show the same code, 4827.
+      - text: You pressed “Log in”. The bank's page and your phone show the same control code, 4827.
         why: You started it and the codes match, so you type the first code.
         good: true
-      - text: Evening, the TV is on. Your phone suddenly shows a request with the code 7391.
+      - text: Evening, the TV is on. Your phone suddenly shows a request with the control code 7391.
         why: You started nothing, so press **Cancel**.
         good: false
   - title: The first code or the second?
     kind: read
     text: |
-      The first code lets you in. The second code signs a payment or a document. Read the amount before the second code.
+      The first code lets you in. The second code signs a payment or a document. Read the amount before the second code. Wrong amount? Press **Cancel**.
     example:
       got:
         from: Sign-in app
@@ -90,7 +90,9 @@ steps:
     kind: do
     away: true
     text: |
-      Read it all first, then do it in one go: open your bank's app or page, choose your sign-in app, compare the codes and type the first code (1).
+      Open your bank's app or page and choose your sign-in app. Compare the control codes and type the first code (1).
+
+      Logging in on the same phone? The sign-in app opens by itself: check who is asking.
     image:
       src: media/shared/services/code-first.svg
       alt: A phone with the screen for a code, its lower part enlarged. At the top, four circles for the code are circled and marked 1. At the bottom left, the key that cancels is circled and marked 2.
