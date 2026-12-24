@@ -6,9 +6,9 @@
  * the way back never shows it. On a "Try it" step the card follows the practice, before the step's
  * words (src/components/ComeBack.astro): the practice never leaves the page, the real task does.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { agents, builtPages, comeBackPages, guide, guideUrl, t } from './helpers';
+import { agents, builtPages, comeBackPages, guide, guideUrl, openStuck, t } from './helpers';
 
 /** A built page's HTML, by its path. */
 const html = (path: string) => readFileSync(`dist/${path}index.html`, 'utf8');
@@ -213,5 +213,37 @@ test('lesson 0, a lesson for every device: its first page asks; an old link to i
     await expect(page.locator('.step-count')).toHaveText(t('player.stepOf', { n: asked, total }));
     await page.locator('.player-nav a[rel="prev"]').click();
     await expect(page).toHaveURL(new RegExp(`${guideUrl}${device}/${n}/$`));
+  }
+});
+
+test('a step done on a phone: on a computer no card and no way between the tabs; on a phone both', async ({ browser }) => {
+  // Walkthrough round 10: lesson 04 step 4 (save the bank's number in the Phone app) told a Windows
+  // learner to keep the lesson open and offered to switch tabs. Nothing leaves the page there.
+  const pages: string[] = [];
+  for (const id of existsSync('dist/lessons') ? readdirSync('dist/lessons').sort() : []) {
+    for (let n = 1; existsSync(`dist/lessons/${id}/${n}/index.html`); n++) {
+      if (html(`lessons/${id}/${n}/`).includes('data-come-back data-phones-only')) pages.push(`lessons/${id}/${n}/`);
+    }
+  }
+  test.skip(pages.length === 0, 'no lesson has a step done on a phone that sends the learner away');
+  for (const [family, userAgent] of Object.entries(agents)) {
+    const context = await browser.newContext({ userAgent });
+    const page = await context.newPage();
+    await page.goto(pages[0]!);
+    const card = page.locator('[data-come-back]');
+    const how = page.getByRole('button', { name: t('wayBack.how.open') });
+    if (family === 'computer') {
+      await expect(page.locator('.player-say > .way-back-phone')).toHaveText(t('wayBack.app.phoneOnly'));
+      await expect(card).toBeHidden();
+      await openStuck(page);
+      await expect(how).toBeHidden();
+    } else {
+      await expect(card, family).toBeVisible();
+      await card.getByRole('button', { name: t('comeBack.how') }).click();
+      const panel = page.getByRole('dialog', { name: t('wayBack.how.title') });
+      await expect(panel.locator('.way-back-device:visible'), family).toHaveAttribute('data-for', family);
+      await expect(panel.locator('[data-for="computer"]'), 'no computer in a phone task').toHaveCount(0);
+    }
+    await context.close();
   }
 });

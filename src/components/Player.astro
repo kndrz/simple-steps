@@ -148,9 +148,16 @@ const family = backFamily(device);
 /** A lesson for phones only (lesson 24, the camera), or a step done on a phone (`onPhone`, lesson 04 step 4): read on a computer, the step is done on the phone, not in another program. */
 const phonesOnly =
   step.onPhone === true || (Boolean(lesson.data.platforms?.length) && lesson.data.platforms!.every((p) => backFamily(p) !== 'computer'));
+/**
+ * Read on a computer, a step done on a phone sends nobody away from this page: no come-back card
+ * and no way between the tabs in "Stuck?" (walkthrough round 10: lesson 04 step 4 on Windows said
+ * "Keep this lesson open" and offered to switch tabs). A page whose address is a phone's keeps
+ * both; a page for any device has them marked, and the script hides them on a computer.
+ */
+const awayHere = !(phonesOnly && family === 'computer');
 const usual = family ?? (lesson.data.platforms?.length && lesson.data.platforms.every((p) => backFamily(p) === 'computer') ? 'computer' : undefined);
 const wayBack = wayBackLines(learnerSteps, isHome, lesson.data.steps)[position - 1];
-const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
+const wayBackHow = !isHome && awayHere && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
 /** The tab's name, so the lesson's tab is found in a list of tabs: "Simple Steps · 3/8 Create an email address". */
 const tabTitle = stepTabTitle(lang, { n: position, total }, f(lesson.data.title));
 /** What the "Help" fold holds, named on its key: "Help: tabs and tip". */
@@ -200,7 +207,7 @@ const extra: ('tabs' | 'tip')[] = [
         {/* Right under the title, before the picture and the text: read before the step says "type
              gmail.com in the address bar", so nobody types it into this lesson's own address bar.
              On a Try it step it waits after the practice, before the step's words (below). */}
-        {comeBack && !practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} />}
+        {comeBack && awayHere && !practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} phonesOnly={phonesOnly && family === undefined} />}
         {/* Which tab, under the title: read before the learner goes to the site's tab (both ways in full: the "Help" fold). */}
         {
           wayBack?.site !== undefined && !step.prompt && (
@@ -222,7 +229,7 @@ const extra: ('tabs' | 'tip')[] = [
          the site stand with them, in the order the learner uses them: read, copy, open. */}
     <div class="player-say">
       {/* A Try it step: the practice first, it never leaves the page; the card goes with the real task, read before the step's words. */}
-      {comeBack && practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} />}
+      {comeBack && awayHere && practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} phonesOnly={phonesOnly && family === undefined} />}
       {/* A step done on a phone, read on a computer: "Do this on your phone" opens the step's words (walkthrough round 7a: after them, the learner read "hold the phone over the sheet" before being told to pick it up). */}
       {wayBack?.app && phonesOnly && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} phonesOnly phoneFirst class="way-back-phone" />}
       {
@@ -337,7 +344,7 @@ const extra: ('tabs' | 'tip')[] = [
         {/* Both ways between the tabs, for the steps that go on in the site's tab. */}
         {wayBack?.site !== undefined && <WayBack kind="site" site={wayBack.site} lang={lang} labelLang={labelLang} family={family} usual={usual} />}
         {/* The way back on this device, drawn: opens over the step, the lesson's address stays. */}
-        {wayBackHow && <WayBackHow lang={lang} labelLang={labelLang} family={family} pictures={wayBackHow} />}
+        {wayBackHow && <WayBackHow lang={lang} labelLang={labelLang} family={family} pictures={wayBackHow} phonesOnly={phonesOnly} />}
         {
           step.tip &&
             versionsOf('tip').map((v) =>

@@ -72,7 +72,9 @@ export function comeBackPages(): string[] {
   if (!existsSync('dist/lessons')) return pages;
   for (const id of readdirSync('dist/lessons').sort()) {
     for (let n = 1; existsSync(`dist/lessons/${id}/${n}/index.html`); n++) {
-      if (readFileSync(`dist/lessons/${id}/${n}/index.html`, 'utf8').includes('data-come-back')) pages.push(`lessons/${id}/${n}/`);
+      const html = readFileSync(`dist/lessons/${id}/${n}/index.html`, 'utf8');
+      // A step done on a phone shows the card on a phone only (come-back.spec.ts tests it on its own).
+      if (html.includes('data-come-back') && !html.includes('data-come-back data-phones-only')) pages.push(`lessons/${id}/${n}/`);
     }
   }
   return pages;

@@ -64,6 +64,8 @@ export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay =
     const own = familyOfWay(way) === device && mine.some((v) => v.dataset.stepWay === way);
     for (const v of mine) v.hidden = v.dataset.stepWay !== (own ? way : device);
   }
+  // A step done on a phone, read on a computer: no way between the tabs (src/components/WayBackHow.astro).
+  for (const how of root.querySelectorAll<HTMLElement>('details[data-way-back-how][data-phones-only]')) how.hidden = family === 'computer';
   for (const panel of root.querySelectorAll<HTMLElement>('[data-way-back-panel]')) {
     const ways = [...panel.querySelectorAll<HTMLElement>('.way-back-device[data-for]')];
     const device = (panel.dataset.family as BackFamily | undefined) ?? family;

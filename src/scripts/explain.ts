@@ -51,6 +51,8 @@ export function initSheets(parts: SheetParts) {
     key.append(...summary.childNodes);
     const holder = document.createElement('p');
     holder.className = details.className;
+    // Hidden for this device (src/scripts/open-link.ts: a phone's task read on a computer): the key stays out of sight too.
+    holder.hidden = details.hidden;
     holder.append(key);
     details.replaceWith(holder);
     document.body.append(dialog);

@@ -7,6 +7,7 @@
  * Show me how" under the text. Without JavaScript it stays hidden (lesson 0 teaches the same).
  */
 import { clientSettings } from '../lib/progress';
+import { familyOf } from './open-link';
 
 /** Sent on the document when a part above the picture comes or goes, or the text size changes: the step is fitted again. */
 export const LAYOUT_CHANGED = 'player:layout';
@@ -36,9 +37,11 @@ function closed(): boolean {
   }
 }
 
-export function initComeBack(root: ParentNode = document) {
+export function initComeBack(root: ParentNode = document, userAgent = navigator.userAgent) {
   const card = root.querySelector<HTMLElement>('[data-come-back]');
   if (!card || closed()) return;
+  // A step done on a phone, read on a computer: nothing leaves this page (src/components/ComeBack.astro).
+  if (card.hasAttribute('data-phones-only') && familyOf(userAgent) === 'computer') return;
   card.hidden = false;
   // "How to come back here": the drawing of the way back on this device, over the step (src/components/WayBackHow.astro).
   const how = card.querySelector<HTMLElement>('[data-come-back-how]');

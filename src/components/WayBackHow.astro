@@ -30,8 +30,14 @@ interface Props {
   /** The device of the page's address, when it has one. */
   family?: BackFamily;
   pictures: Partial<Record<BackFamily, WayBackPicture>>;
+  /**
+   * The step is done on a phone (`onPhone`, or a lesson for phones only): a computer's tabs have
+   * nothing to do with it, so the panel holds the phones' ways only and, on a page for any device,
+   * src/scripts/open-link.ts hides the key on a computer.
+   */
+  phonesOnly?: boolean;
 }
-const { lang, labelLang, family, pictures } = Astro.props;
+const { lang, labelLang, family, pictures, phonesOnly = false } = Astro.props;
 const t = makeT(lang);
 /** A line of the panel, in the page's language, else the default one (as makeT); undefined: none. */
 const line = (key: string) => {
@@ -41,7 +47,9 @@ const line = (key: string) => {
     return undefined;
   }
 };
-const kinds: BackWay[] = (family ? waysOf(family) : BACK_FAMILIES.flatMap(waysOf)).filter((w) => line(`wayBack.how.${w}.1`) !== undefined);
+const kinds: BackWay[] = (family ? waysOf(family) : BACK_FAMILIES.flatMap(waysOf))
+  .filter((w) => !(phonesOnly && w === 'computer'))
+  .filter((w) => line(`wayBack.how.${w}.1`) !== undefined);
 const ways = kinds.map((w) => {
   const lines: string[] = [];
   for (let n = 1, l = line(`wayBack.how.${w}.1`); l !== undefined; n++, l = line(`wayBack.how.${w}.${n}`)) lines.push(l);
@@ -51,7 +59,7 @@ const ways = kinds.map((w) => {
 const name = (w: BackWay) =>
   w === 'computer' ? deviceList(lang, COMPUTERS) : (line(`wayBack.how.${w}.name`) ?? t(`platforms.${w}.name`));
 ---
-<details class="way-back-how" data-way-back-how>
+<details class="way-back-how" data-way-back-how data-phones-only={phonesOnly && !family ? '' : undefined}>
   <summary class="button button-secondary" lang={labelLang}><Undo2 class="icon" />{t('wayBack.how.open')}</summary>
   <div class="way-back-panel" data-way-back-panel data-family={family} lang={labelLang}>
     <h2 class="way-back-title" id="way-back-title" tabindex="-1">{t('wayBack.how.title')}</h2>
