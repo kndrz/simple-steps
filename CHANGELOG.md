@@ -30,6 +30,13 @@ forks should read **Changed** and **Removed** before pulling).
   needs it); send it to ChatGPT with the question; then a screen of your own. A 3-question test. A `do`
   step may act on its own `example:` when it says `away: none` (docs/LESSONS.md). Forks: translate the
   lesson again.
+- **Lesson 38: is this online shop real?** (level Confident, topic Stay safe). The three signs of a fake
+  shop on a made-up page, then the learner's own shop: its address, phone and returns at the bottom of the
+  page, reviews on other sites, and a ready question with a screenshot for AI. Four steps, five minutes.
+  Forks: step 1's tip names the body in your country that warns about fake shops (`country:`).
+- **Lesson 39: find your way with your phone** (level Everyday, topic Everyday life, Android and iPhone).
+  The maps app already on the phone: search a place you know, directions, how you travel, Start, the
+  first line. New wordless drawings in `public/media/shared/maps/` and `public/media/shared/shop/`.
 - Every page preloads the font files its own text needs, so on slow mobile data the text no
   longer jumps when the font arrives (build step, no change to the look).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a

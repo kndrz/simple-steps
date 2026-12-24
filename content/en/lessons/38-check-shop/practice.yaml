@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 38 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
+# to judge. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner checks a real shop (steps 2 to 4).
+check:
+  - question: 'In a shop, everything is 70% off. No contacts, only a box for a message. You can pay only by bank transfer. What is it?'
+    answers:
+      - text: Very much like a fake shop.
+        right: true
+        why: All three signs at once. Buy somewhere else.
+      - text: A great deal, better hurry.
+        why: A price too good and hurry are what scammers hope for.
+      - text: Real, the page looks nice.
+        why: A nice page is easy to make. Look at the contacts and the ways to pay.
+  - question: 'A shop gives an address and a phone number and says how to return an item. On other sites its reviews are mostly good; a few complain about delays. What is it?'
+    answers:
+      - text: Fake, there are complaints.
+        why: Real shops get a few complaints too. Look at all the signs together.
+      - text: Looks like a real shop.
+        right: true
+        why: Contacts, returns and reviews elsewhere. That is what a normal shop looks like.
+      - text: "I can't tell until I buy."
+        why: No need to buy to find out. What you already checked is enough.
+  - question: "The shop's own page shows only five-star reviews. A search finds nothing about it. What do you do?"
+    answers:
+      - text: I buy. The reviews are great.
+        why: A shop can write anything on its own page. Look at other sites.
+      - text: I ask AI, and if in doubt, I buy somewhere else.
+        right: true
+        why: Finding nothing elsewhere is a sign too. The same item is often sold in another shop.
+      - text: I pay by bank transfer, it is safer.
+        why: A bank transfer is hard to get back. Where you can, paying on delivery is safer.

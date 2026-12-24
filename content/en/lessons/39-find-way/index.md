@@ -1,0 +1,107 @@
+---
+# Facts checked 2026-12-24:
+# - Android, Google Maps (https://support.google.com/maps/answer/144339?hl=en&co=GENIE.Platform%3DAndroid): "Search for
+#   your destination or tap it on the map", "At the bottom left, tap Directions", choose a travel mode (Driving,
+#   Transit, Walking …); the starting point is your location. Navigation
+#   (https://support.google.com/maps/answer/3273406?co=GENIE.Platform%3DAndroid): tap Start; to stop, Close.
+# - iPhone, Maps (https://support.apple.com/guide/iphone/get-driving-directions-ipha84a94043/ios): "Enter an address
+#   in the search field", "Tap the directions button, then tap Go or Steps for the route you want". The directions
+#   button shows the way of travelling and the travel time, so step 3 teaches its look, not a word.
+# - Both apps: search, directions, the way of travelling, start.
+# The app screens are wordless drawings shared by every language (media/shared/maps/).
+id: 39-find-way
+status: published
+translatedFrom: {lang: lt, source: "86ccf8bc5701", practice: "f5daca678e48"}
+order: 155
+group: life
+reviewed: 2026-12-24
+title: Find your way with your phone
+summary: Your phone shows the way on foot, by car or by bus. The maps app already on it is all you need.
+minutes: 5
+recipe: how-to
+level: everyday
+teaches: [find-way]
+uses: [type-text]
+platforms: [android, iphone]
+short:
+  - Open the Maps app and type where you want to go in the search.
+  - Press the directions button and choose car, bus or walking.
+  - Press **Start** or **Go** and follow the directions.
+  - The first time, try it with a place you know.
+steps:
+  - title: This is how your phone shows the way
+    kind: read
+    text: |
+      The blue dot (1) is you, the pin (2) is where you go. The green bar (3) says what to do now: “In 100 m, turn left”.
+    image:
+      src: media/shared/maps/route.svg
+      alt: 'A map on a phone with a blue route line across it. 1: a blue dot at the start of the route. 2: a red pin at its end. 3: a green bar with a turn arrow.'
+  - title: Find the place
+    kind: do
+    only: [android]
+    away: true
+    text: |
+      Open Maps. In the search at the top, type a place you know.
+
+      Your phone asks about your location? Allow it, then it knows where you are.
+    image:
+      src: media/shared/maps/search-android.svg
+      alt: 'A map on an Android phone. The search box at the top is circled.'
+    tip: Can't find the app? Look for Google Maps in the list of all apps.
+  - title: Find the place
+    kind: do
+    only: [iphone]
+    away: true
+    text: |
+      Open Maps. In the search at the bottom, type a place you know.
+
+      Your phone asks about your location? Allow it, then it knows where you are.
+    image:
+      src: media/shared/maps/search-iphone.svg
+      alt: 'A map on an iPhone. The search box at the bottom is circled.'
+    tip: Can't find the app? Swipe down on the Home Screen and type Maps.
+  - title: Choose how you travel
+    kind: do
+    only: [android]
+    away: true
+    text: |
+      Press **Directions** (1), the blue button with an arrow. At the top, choose how you travel (2).
+    image:
+      src: media/shared/maps/directions-android.svg
+      alt: 'Two Android phones. 1: on the place card, the blue button with an arrow in a diamond is circled. 2: on the route screen, the row with a car, a bus, a walking person and a bike is circled.'
+      marked: [Directions]
+    tip: The time and the distance are at the bottom. They change when you choose another way.
+  - title: Choose how you travel
+    kind: do
+    only: [iphone]
+    away: true
+    text: |
+      Press the blue button with a car (1). At the top, choose how you travel (2).
+    image:
+      src: media/shared/maps/directions-iphone.svg
+      alt: 'Two iPhones. 1: on the place card, the blue button with a car is circled. 2: on the route card, the row with a car, a walking person, a bus and a bike is circled.'
+    tip: The time and the distance are shown by each route. They change when you choose another way.
+  - title: Start and check
+    kind: do
+    only: [android]
+    away: true
+    text: |
+      Press **Start**. The green bar shows the first direction. You know the place: is it right?
+    image:
+      src: media/shared/maps/start-android.svg
+      alt: 'A route on an Android phone. The blue button with an arrow at the bottom is circled.'
+      marked: [Start]
+    tip: Want to stop early? Press **Close** at the bottom left. Went the wrong way? The app finds a new way by itself.
+  - title: Start and check
+    kind: do
+    only: [iphone]
+    away: true
+    text: |
+      By the route, press **Go**. The green bar shows the first direction. You know the place: is it right?
+    image:
+      src: media/shared/maps/start-iphone.svg
+      alt: 'Routes on an iPhone. The green button with an arrow by the first route is circled.'
+      marked: [Go]
+    tip: Went the wrong way? The app finds a new way by itself.
+---
+The same way you find a new place too: the doctor's, a friend's home or the station.

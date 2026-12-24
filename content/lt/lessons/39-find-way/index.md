@@ -1,0 +1,108 @@
+---
+# Faktai patikrinti 2026-12-24 (ne mokinio tekstas):
+# - „Android“, „Google Žemėlapiai“ (https://support.google.com/maps/answer/144339?hl=lt&co=GENIE.Platform%3DAndroid):
+#   „Ieškokite kelionės tikslo arba palieskite jį žemėlapyje“, „Apačioje kairėje palieskite „Nuorodos““, judėjimo
+#   režimai „Važiavimas“, „Viešasis transportas“, „Ėjimas“; pradinis taškas – jūsų vieta. Navigacija
+#   (https://support.google.com/maps/answer/3273406?hl=lt&co=GENIE.Platform%3DAndroid): „palieskite „Pradėti““,
+#   sustabdyti – „Uždaryti“.
+# - „iPhone“, programa „Žemėlapiai“ (https://support.apple.com/lt-lt/guide/iphone/ipha84a94043/26/ios/26):
+#   „įveskite adresą paieškos lauke, tada bakstelėkite „Maršruto nurodymai““, „Bakstelėkite „Pradėti“ arba
+#   „Žingsniai“ šalia norimo maršruto“. Maršruto nurodymų mygtukas rodo transporto ženklą ir kelionės laiką,
+#   todėl 3 žingsnis moko ženklo, ne žodžio (abiejų programų žodžiai skiriasi: „Nuorodos“ ir „Maršruto nurodymai“).
+# - Abiejose programose ta pati eiga: paieška, maršrutas, kaip keliausite, „Pradėti“.
+# Programų ekranai – piešiniai be žodžių, bendri visoms kalboms (media/shared/maps/).
+id: 39-find-way
+status: published
+order: 155
+group: life
+reviewed: 2026-12-24
+title: Raskite kelią su telefonu
+summary: Telefonas parodo kelią pėsčiomis, automobiliu ar autobusu. Užtenka žemėlapių programėlės, kuri jau yra telefone.
+minutes: 5
+recipe: how-to
+level: everyday
+teaches: [find-way]
+uses: [type-text]
+platforms: [android, iphone]
+short:
+  - Atidarykite programėlę „Žemėlapiai“ ir paieškoje parašykite, kur norite nueiti.
+  - Paspauskite maršruto mygtuką ir pasirinkite automobilį, autobusą ar ėjimą pėsčiomis.
+  - Paspauskite **Pradėti** ir sekite nurodymus.
+  - Pirmą kartą išbandykite su vieta, kurią žinote.
+steps:
+  - title: Taip telefonas rodo kelią
+    kind: read
+    text: |
+      Mėlynas taškas (1) – jūs, smeigtukas (2) – kur einate. Juostoje (3) – ką daryti dabar: „Po 100 m sukite į kairę“.
+    image:
+      src: media/shared/maps/route.svg
+      alt: 'Žemėlapis telefone, per jį eina mėlyna maršruto linija. 1 – mėlynas taškas maršruto pradžioje. 2 – raudonas smeigtukas jo gale. 3 – žalia juosta su posūkio rodykle.'
+  - title: Suraskite vietą
+    kind: do
+    only: [android]
+    away: true
+    text: |
+      Atidarykite programėlę „Žemėlapiai“. Paieškoje viršuje parašykite vietą, kurią žinote.
+
+      Telefonas klausia apie vietą? Leiskite – tada jis žinos, kur esate.
+    image:
+      src: media/shared/maps/search-android.svg
+      alt: 'Žemėlapis „Android“ telefone. Apibrėžtas paieškos laukelis viršuje.'
+    tip: Programėlės nerandate? Ieškokite visų programėlių sąraše „Google Žemėlapiai“.
+  - title: Suraskite vietą
+    kind: do
+    only: [iphone]
+    away: true
+    text: |
+      Atidarykite programėlę „Žemėlapiai“. Paieškoje apačioje parašykite vietą, kurią žinote.
+
+      Telefonas klausia apie vietą? Leiskite – tada jis žinos, kur esate.
+    image:
+      src: media/shared/maps/search-iphone.svg
+      alt: 'Žemėlapis „iPhone“ telefone. Apibrėžtas paieškos laukelis apačioje.'
+    tip: Programėlės nerandate? Perbraukite pradžios ekraną žemyn ir parašykite „Žemėlapiai“.
+  - title: Pasirinkite, kaip keliausite
+    kind: do
+    only: [android]
+    away: true
+    text: |
+      Paspauskite **Nuorodos** (1), mėlyną mygtuką su rodykle. Viršuje pasirinkite, kaip keliausite (2).
+    image:
+      src: media/shared/maps/directions-android.svg
+      alt: 'Du „Android“ telefonai. 1 – vietos kortelėje apibrėžtas mėlynas mygtukas su rodykle rombe. 2 – maršruto ekrane apibrėžta eilutė su automobiliu, autobusu, einančiu žmogumi ir dviračiu.'
+      marked: [Nuorodos]
+    tip: Laikas ir atstumas rodomi apačioje. Pasirinkus kitaip, jie pasikeičia.
+  - title: Pasirinkite, kaip keliausite
+    kind: do
+    only: [iphone]
+    away: true
+    text: |
+      Paspauskite mėlyną mygtuką su automobiliu (1). Viršuje pasirinkite, kaip keliausite (2).
+    image:
+      src: media/shared/maps/directions-iphone.svg
+      alt: 'Du „iPhone“ telefonai. 1 – vietos kortelėje apibrėžtas mėlynas mygtukas su automobiliu. 2 – maršruto kortelėje apibrėžta eilutė su automobiliu, einančiu žmogumi, autobusu ir dviračiu.'
+    tip: Laikas ir atstumas rodomi prie kiekvieno maršruto. Pasirinkus kitaip, jie pasikeičia.
+  - title: Pradėkite ir patikrinkite
+    kind: do
+    only: [android]
+    away: true
+    text: |
+      Paspauskite **Pradėti**. Juostoje – pirmas nurodymas. Vietą žinote: ar jis teisingas?
+    image:
+      src: media/shared/maps/start-android.svg
+      alt: 'Maršrutas „Android“ telefone. Apibrėžtas mėlynas mygtukas su rodykle apačioje.'
+      marked: [Pradėti]
+    tip: Norite baigti anksčiau? Paspauskite **Uždaryti** apačioje kairėje. Nuklydote? Programėlė pati randa naują kelią.
+  - title: Pradėkite ir patikrinkite
+    kind: do
+    only: [iphone]
+    away: true
+    text: |
+      Prie maršruto paspauskite **Pradėti**. Juostoje – pirmas nurodymas. Vietą žinote: ar jis teisingas?
+    image:
+      src: media/shared/maps/start-iphone.svg
+      alt: 'Maršrutai „iPhone“ telefone. Apibrėžtas žalias mygtukas su rodykle prie pirmo maršruto.'
+      marked: [Pradėti]
+    tip: Nuklydote? Programėlė pati randa naują kelią.
+---
+Taip pat rasite kelią į naują vietą: pas gydytoją, į svečius ar į stotį.

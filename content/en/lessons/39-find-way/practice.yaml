@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 39 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
+# to judge. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner finds the way on their own phone (steps 2 to 4).
+check:
+  - question: You will walk to the pharmacy. The app shows 6 minutes by car. What do you do?
+    answers:
+      - text: I choose the walking person sign.
+        right: true
+        why: Then the app shows the way and the time on foot.
+      - text: I go as it shows. The time is the same.
+        why: By car the way and the time are different. On foot it may be shorter or longer.
+      - text: I close the app.
+        why: No need. Just choose the walking person.
+  - question: 'Your phone asks: “Allow Maps to use your location?” What do you do?'
+    answers:
+      - text: I don't allow it. It will show the way anyway.
+        why: Without your location the app does not know where you start and cannot guide you.
+      - text: I allow it while I use the app.
+        right: true
+        why: That way the phone knows where you are and guides you step by step.
+      - text: I switch off the phone.
+        why: It is a normal question, nothing bad. Allow it while you use the app.
+  - question: 'The green bar says: “In 200 m, turn right”. You turned the wrong way. What happens?'
+    answers:
+      - text: The app finds a new way.
+        right: true
+        why: It sees where you are and changes the route by itself.
+      - text: I must start all over again.
+        why: No need. The app finds a new way by itself.
+      - text: The app switches off.
+        why: It doesn't. It sees where you are and keeps guiding you.
