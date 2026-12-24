@@ -596,10 +596,8 @@ function setUp(root: HTMLElement) {
       return;
     }
     if (current.target.includes(id)) {
-      // What the part brings up next: the part itself (a result, an app, a message), or what it
-      // names (the check mark keeps the photo: data-picks="photo").
-      const pick = part.dataset.picks ?? id;
-      if (screen!.querySelector(`[data-try-item="${CSS.escape(pick)}"]`)) picked = pick;
+      // What the part brings up next: the part itself (a result, an app, a message).
+      if (screen!.querySelector(`[data-try-item="${CSS.escape(id)}"]`)) picked = id;
       if (switches.get(part) !== undefined) {
         const flipped = switches.get(part) === 'true' ? 'false' : 'true';
         for (const p of parts()) if (p.dataset.part === id) switches.set(p, flipped);

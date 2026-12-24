@@ -2,13 +2,13 @@
 # to judge. Translating: translate the words, keep the order of the answers and right:.
 # No "Try it" screen: the learner sends the example straight to the real AI.
 check:
-  - question: 'You get a text: “Mum, this is my new number. Please send 300 quickly, I will explain later.” What is it?'
+  - question: 'You get a text: “Hi, it’s me, this is my new number. Please send 300 quickly, I will explain later.” What is it?'
     answers:
       - text: Very much like a scam.
         right: true
-        why: A new number, hurry and money. Call your child on the old number.
-      - text: Probably real. My child may need help.
-        why: That is just what scammers hope for. First call your child on the old number.
+        why: A new number, hurry and money. Call the person they claim to be, on the old number.
+      - text: Probably real. Someone close may need help.
+        why: That is just what scammers hope for. First call them on the old number.
   - question: 'You get a text: “Reminder: your dentist visit is tomorrow at 10:00.” You did book that visit. What is it?'
     answers:
       - text: It looks like a real reminder.

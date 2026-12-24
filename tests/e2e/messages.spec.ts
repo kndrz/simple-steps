@@ -2,7 +2,7 @@
  * The "messages" practice screen (src/components/practice/MessagesScreen.astro), in every language of
  * the site: a finger at 360px (a press and hold to copy and paste, a short tap that says to hold
  * longer and brings the task back once, the press right after a hold), the keyboard alone (a mistake already in the box to fix),
- * and what the screen shows as it goes (typed words, the pasted message, the photo sent).
+ * and what the screen shows as it goes (typed words, the pasted message).
  * Found in the built pages, so a fork's own lessons with this screen are tested too.
  */
 import { readFileSync } from 'node:fs';

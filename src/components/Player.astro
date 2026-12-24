@@ -36,6 +36,7 @@ import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLink, step
 import { fill, isDetourTarget, practiceFor, renderInline, renderMarkdown, type LocalizedLesson, wayBackPictures } from '../lib/content';
 import { makeT, stepTabTitle } from '../lib/i18n';
 import { hasTick, ticksOf } from '../lib/schema';
+import { COMPUTERS } from '../lib/progress/devices';
 import { localeHref } from '../lib/urls';
 
 interface Props {
@@ -99,9 +100,8 @@ const versionsOf = (part: 'text' | 'image' | 'tip'): { way?: BackWay; step: type
 const wayAttrs = (way?: BackWay) => (way ? { 'data-step-way': way, 'data-family': stepFamily, hidden: way !== stepFamily } : {});
 const figureFirst = shown && !practice;
 /**
- * A step to do now has the "I did it" tick. Its main key says "I did it, next" and ticks on the
- * way (src/scripts/did-it.ts); "Skip this step" under the tick goes on without ticking. It is not
- * called "Next": lessons tell the learner to press an app's own **Next** (tests/unit/nav-words.test.ts).
+ * A step to do is ticked by its one key, "Continue", on the way (src/scripts/did-it.ts): no box,
+ * no skip. Its words never match an app's own key the step names (tests/unit/nav-words.test.ts).
  */
 const tick = hasTick(step);
 const last = after === undefined && !hasCheck;
@@ -239,7 +239,7 @@ const extra: ('tabs' | 'tip')[] = [
       {/* On a Try it step the key waits as a plain one until the practice is finished, then turns amber. */}
       {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice={Boolean(practice)} said={`${step.text} ${step.warning ?? ''}`} order={step.prompt && !practice ? 2 : undefined} then={step.there && f(step.there)} />}
       {step.field && <PracticeField label={f(step.field)} textLang={lesson.lang} id={`field-${n}`} />}
-      {step.proof && <ProofBox lang={lang} labelLang={labelLang} id={`proof-${n}`} />}
+      {step.proof && <ProofBox lang={lang} labelLang={labelLang} id={`proof-${n}`} computer={!!step.only?.length && step.only.every((d) => COMPUTERS.includes(d))} />}
       {/* The skill the step needs, for who does not have it yet: a short lesson, then back to this step. */}
       {step.detour && <DetourKey detour={step.detour} from={lesson} position={position} title={step.title} lang={lang} />}
       {/* The step's one careful line right after its words, read with them: on a laptop it is on the first screen (look round 4: after "Explain it simply" it stood under Back / Next). */}

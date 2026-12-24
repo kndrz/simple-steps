@@ -100,35 +100,27 @@ steps' text and warning letters and take the middle one ([LESSONS.md](LESSONS.md
 translate; once your published steps fit your own number, set it to `"true"` (English and
 Lithuanian did on 2026-12-19, after the second clarity round trimmed every step).
 
-**Eight more lists are optional.** `new-locale` leaves all but `cookieWindows` empty too, and an
+**Six more lists are optional.** `new-locale` leaves all but `cookieWindows` empty too, and an
 empty list keeps its rule silent, so fill them when your lessons are written. It copies
-`cookieWindows`: the copied lessons name those keys until you translate them; then write the keys
-as the windows say them in your language (rule `first-visit` names any it misses):
+`cookieWindows`: the Open keys name those keys until you translate them; then write the keys as
+the windows say them in your language:
 
 | Key | What to write | English | Lithuanian |
 |---|---|---|---|
-| `touchWords` | what only a phone has or does | hold a finger, swipe, camera … | palaikykite pirštą, pirštu, fotoaparat\* … |
-| `computerWords` | what says how to do it on a computer instead | computer, mouse, ctrl | kompiuter\*, pele, ctrl … |
+| `computerWords` | what names a computer or what is done on one, so a paragraph that gives a computer's own route reads as one (rule `mark-on`, `unmarked: device`) | computer, mouse, ctrl | kompiuter\*, pele, ctrl … |
 | `hardWords` | phrases beginners of your language misread, each with plainer words after `=` | by default = unless you change it, above all = most important … | jungiatės = prisijungiate |
 | `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language; a key pressed on the way to it in the same window follows after `+` (the line under the Open key then names it too: `open.cookiesVia`) | google.com = Reject all, gemini.google.com = Reject all + Read more … | google.com = Atmesti viską … |
 | `offWords` | what tells to switch something off or untick it | switch off, turn off, untick … | išjunk\*, nuimkite varnel\* … |
 | `phoneWords` | what names a phone, so a paragraph that gives a phone's own route reads as one (rule `mark-on`, `unmarked: device`; computer words and the device names count too) | phone, phones … | telefon\* |
-| `skipWords` | what sends the learner past a step, so a folded tip cannot hide that way on (not checked since the 2026-12-23 pattern) | skip this step, go to the next step, go to step … | praleiskite, eikite prie kito žingsnio, eikite į … |
-| `lackWords` | what a task may need that many computers do not have, so the task says in sight what to do without it (not checked since the 2026-12-23 pattern) | microphone | mikrofon\* |
 | `countryWords` | words that place a text in your country: common first names, towns, dishes, shops, banks, national apps, a surname ending after a leading `*`. No lesson rule reads it: a unit test fails when the English template (content/en, locales/en.json) uses one outside a comment, so an English lesson translated from yours keeps none of them. Leave out a word whose letters without accents spell an English word (bitė = bite). | (stays empty: the template names no country) | jonas, cepelin\*, vilni\*, \*auskas … |
 
-Rule `touch` (an error in a published lesson): a step to do in a lesson for computers too that
-says something only a phone does ("hold a finger on the text") says in its text or warning (in
-sight, not only in the folded tip) what to do
-on a computer ("on a computer, select it with the mouse, then press Ctrl and C"). Rule `plain` (a
-hint): a phrase of `hardWords` anywhere a learner reads, with the plainer words to write instead.
-Add a phrase when a reader of your language stumbled on it (review round clear-r1 found the
-English ones: a reader for whom English is a second language read "by default" and "another name"
-wrong). Rule `first-visit` (an error): an Open key to a site of `cookieWindows` stands on a step
-that names the window's key in bold in its text or warning (in sight: the folded tip comes too late),
-and a short version with that key says it in one of its lines ("A window about cookies opens first? Press **Reject all**."). Whether a site
-shows the window depends on the country you serve: read the site signed out, from there, and list
-only what you saw.
+Rule `plain` (a hint): a phrase of `hardWords` anywhere a learner reads, with the plainer words
+to write instead. Add a phrase when a reader of your language stumbled on it (review round
+clear-r1 found the English ones: a reader for whom English is a second language read "by default"
+and "another name" wrong). The Open key to a site of `cookieWindows` names the window's key itself
+("A window about cookies? Press **Reject all**"), so the step need not. Whether a site shows the
+window depends on the country you serve: read the site signed out, from there, and list only what
+you saw.
 Rule `switch-state` (an error): a step with a word of `offWords` whose drawing rings a switch draws
 that switch on, as the learner finds it ([CAPTURE.md](CAPTURE.md#drawings-without-words)).
 
@@ -182,7 +174,7 @@ than the device's (`wayBack.tab.iphone`): it is on the first screen of the small
   lesson teaches (`content/<lang>/skills.yaml`): write it so a verb phrase can follow it, as the
   skill names start with a verb. `lessons.tryFirst`, "Try it right away", is the Start key of a
   lesson that opens with its practice (`practiceFirst:`).
-- `player.next`, `player.didIt`, `help.open` and every other key of this website that a lesson
+- `player.next`, `player.didItNext`, `help.open` and every other key of this website that a lesson
   names in bold: lesson 0 and the steps use the same words ([below](#writing-for-beginners-of-any-age)).
 - `platforms.*` are the device names of the device question (`devices.*`) and of a lesson's
   `platforms:`; `levels.*` and `lessons.*` name what `levels.yaml` and `groups.yaml` hold.
@@ -254,7 +246,7 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
 - Adult, direct, respectful. A little dry humour is fine. Never talk down: no "easy", no "don't worry", no "even you can".
 - Nothing about age ("for seniors", "grandma", "older people") and no praise for children ("Well done!", "Good job"). No exclamation marks. A test checks this.
 - Short sentences. One action per step. Say which button to press, in **bold**, with the exact word on the screen.
-  For this website's own buttons that word is in your `locales/<lang>.json` (`player.next`, `player.didIt`, `help.open` …): lesson 0 must use the same words.
+  For this website's own buttons that word is in your `locales/<lang>.json` (`player.next`, `player.didItNext`, `help.open` …): lesson 0 must use the same words.
 - The short version (`short:`) must be useful on its own: what to do, the exact words to say to AI, the one thing to be careful about. Someone who reads only that should already be able to try.
 - Short button texts: two to four words. A phone screen is narrow.
 - No jargon. If a word is needed (for example "browser"), explain it once.

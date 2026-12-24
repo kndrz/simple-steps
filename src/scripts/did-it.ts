@@ -1,7 +1,7 @@
 /**
- * A step to do is ticked by its main key, "I did it, next": the tick is saved for the learner, then
- * the link goes on as usual (without JavaScript it is a plain Next). "Skip this step" goes on
- * without a tick. There is one key for "done", no box beside it (redesign 2026-12-23).
+ * A step to do is ticked by its main key, "Continue": the tick is saved for the learner, then the
+ * link goes on as usual (without JavaScript it is a plain Next). There is one key for "done", no
+ * box beside it and no skip (redesign 2026-12-23).
  */
 import { type ProgressStore, syncInBackground } from '../lib/progress';
 
