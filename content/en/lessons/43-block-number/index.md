@@ -2,13 +2,12 @@
 # First-steps lesson: an unwanted number is blocked from the calls list. Not learner text.
 # Facts checked 2026-12-24:
 # - Android (Phone app by Google): "Tap a call from the number you want to block. Tap Block / report spam"
-#   (https://support.google.com/phoneapp/answer/6325463). The word on the key of the confirm box was not read in a
-#   source, so step 4 says "the word with Block", not the exact word. Samsung's words were not checked: the step 2
+#   (https://support.google.com/phoneapp/answer/6325463). The confirm box has "Block" next to a "Report call as spam"
+#   tick (checked in review, high confidence). Samsung's words were not checked: the step 2
 #   tip teaches to look for a crossed-out circle.
 # - iPhone (iOS 26): in the calls list, tap the number or ⓘ, scroll down, tap "Block Caller"
 #   (https://support.apple.com/en-gb/HT202747); the iOS 26 guide blocks a contact with "Block Contact"
-#   (https://support.apple.com/guide/iphone/iphe4b3f7823/ios). Steps 3 and 5 say "the red word with Block" and
-#   show its place (at the bottom), so either word fits.
+#   (https://support.apple.com/guide/iphone/iphe4b3f7823/ios). The confirm key is the red "Block Contact".
 # - A blocked number can no longer get through, but can leave a voicemail (https://support.apple.com/en-gb/HT202747);
 #   scammers often change numbers, so the end says to hang up again.
 # Translating: take the words in your language from the same help pages (?hl=<code> for Google,
@@ -19,7 +18,7 @@ status: published
 order: 112
 group: safe
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "7d2fabe10941", practice: "6d744fc3b0d2"}
+translatedFrom: {lang: lt, source: "2da81158d561", practice: "6d744fc3b0d2"}
 title: Block an unwanted number
 summary: The same unknown number keeps calling? Block it in a minute, and it can no longer get through.
 minutes: 3
@@ -28,9 +27,9 @@ level: everyday
 teaches: [block-number]
 platforms: [android, iphone]
 short:
-  - Open the Phone app and its calls list.
+  - Open the **Phone** app and its calls list.
   - On Android, press the call, then **Block / report spam**.
-  - On iPhone, press ⓘ next to the number, then the red word with “Block” at the bottom.
+  - On iPhone, press ⓘ next to the number, scroll down and press the red **Block Caller**.
   - The phone asks once more. Confirm, and this number can no longer get through.
 steps:
   - title: When it helps
@@ -45,37 +44,42 @@ steps:
     only: [android]
     away: true
     text: |
-      Open the Phone app and its calls list. Press the call from that number (1), then **Block / report spam** (2).
+      Open the **Phone** app and its calls list. Press the call from that number (1), then **Block / report spam** (2).
     image:
       src: media/shared/basics/block-find-android.svg
       alt: 'Two Android phones. 1: in the calls list, the top call is outlined. 2: in the menu that opened under it, the line with a crossed-out circle is outlined.'
       marked: [Block / report spam]
-    tip: Other words on your phone? Look for a crossed-out circle.
+      unmarked: {Phone: earlier}
+    tip: No calls list? Press **More**, then **Call history**. Other words? Look for a crossed-out circle.
   - title: Find the call
     kind: do
     only: [iphone]
     away: true
     text: |
-      Open the Phone app and its calls list. Press ⓘ next to that number (1), not the number itself. At the bottom, press the red word with “Block” (2).
+      Open the **Phone** app and its calls list. Press ⓘ next to that number (1). Scroll down and press the red **Block Caller** (2).
     image:
       src: media/shared/basics/block-find-iphone.svg
       alt: 'Two iPhones. 1: in the calls list, the letter i in a circle next to the top number is outlined. 2: at the bottom of the page that opened, a red line is outlined.'
+      marked: [Block Caller]
+      unmarked: {Phone: earlier}
     tip: No red word? Scroll the page down.
   - title: Confirm
     kind: do
     only: [android]
     away: true
-    text: The phone asks once more. Press the word with “Block” (1). In the list, a crossed-out circle appears next to the number.
+    text: The phone asks once more. Press **Block** (1). In the list, a crossed-out circle appears next to the number.
     image:
       src: media/shared/basics/block-confirm-android.svg
       alt: 'Two Android phones. 1: in a box with a crossed-out circle, the right key at the bottom is outlined. Then, in the calls list, a red crossed-out circle next to the top number.'
+      marked: [Block]
   - title: Confirm
     kind: do
     only: [iphone]
     away: true
-    text: The phone asks once more. Press the red word with “Block” (1). The red line at the bottom turns blue.
+    text: The phone asks once more. Press the red **Block Contact** (1). The red line at the bottom turns blue.
     image:
       src: media/shared/basics/block-confirm-iphone.svg
       alt: 'Two iPhones. 1: in the box that came up at the bottom, the red line is outlined. Then, at the bottom of the page, that line is blue.'
+      marked: [Block Contact]
 ---
-This number can no longer get through to you. Scammers sometimes call from another number: then hang up again and block that one too.
+This number can no longer get through to you. Scammers sometimes call from another number: then hang up again and block that number the same way.

@@ -26,6 +26,6 @@ check:
         why: No message comes. But they can no longer get through to you.
       - text: No, no message comes, but they can no longer get through.
         right: true
-        why: Right. Made a mistake? You can unblock the number in the phone's settings.
+        why: Yes. Made a mistake? You can unblock the number in the phone's settings.
       - text: Their phone stops working.
         why: Their phone works. Only your phone does not take their calls.
