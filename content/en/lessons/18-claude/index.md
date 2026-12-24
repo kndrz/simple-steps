@@ -23,7 +23,7 @@
 # - Translating: the lt lesson asks AI to translate an English message and explain it; in English the
 #   example only asks to explain it. In your language, ask for a translation of the English message.
 #   Step 2's text gives Continue with Google's meaning in your language first, then the English key in
-#   bold (lt: „tęsti su „Google“ (**Continue with Google**)“); its tip does the same for Verify code.
+#   bold; its tip does the same for Verify code.
 # - claude.ai answers a script with a check for robots, and nobody signed up: the pictures are drawings
 #   of Claude's own layout without its words (public/media/shared/claude/). Step 2's drawing (sign-in.svg)
 #   rings the key "Continue with Google". A person may replace
