@@ -19,6 +19,8 @@ check:
         why: You are waiting for a parcel, and the message has no link and asks for no money.
       - text: A scam. I delete it.
         why: Not every message is a scam. This one asks nothing of you.
+      - text: I forward it to a friend and ask what to do.
+        why: No need. The message asks nothing, and you are waiting for a parcel.
   - question: 'A call: “This is a police investigator. Move your money to a safe account.” What do you do?'
     answers:
       - text: I end the call.

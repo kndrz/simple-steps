@@ -18,7 +18,7 @@
 #   out, and use that answer. Rasa and Aldona are made-up names: use names common in your language.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: "7fb330115120", practice: "132ed49b5374"}
+translatedFrom: {lang: lt, source: "7fb330115120", practice: "7c854883102c"}
 order: 7
 group: talk
 reviewed: 2026-12-24
