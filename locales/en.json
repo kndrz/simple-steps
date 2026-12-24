@@ -545,7 +545,7 @@
     "printButton": "Print this page",
     "learner": "Learner: {name}",
     "date": "Printed on: {date}",
-    "purpose": "This card keeps which lessons you have finished. Keep it. On another phone or computer, scan the code and your progress moves over. No account needed.",
+    "purpose": "This card keeps which lessons you have finished. Keep it somewhere safe. On another phone or computer, scan the code and your progress moves over. No account needed.",
     "lessons": "My lessons",
     "empty": "No lesson started yet. Start one, then print the card.",
     "notStarted": "Lessons not started yet: {n}",

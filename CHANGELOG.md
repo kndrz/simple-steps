@@ -129,6 +129,11 @@ forks should read **Changed** and **Removed** before pulling).
   new. The printed progress card says what it is for (forks: new `card.purpose` in `locales/`).
 - The help, explanation and "Show me how" sheets on a wider screen stand in the middle with room
   above and below.
+- Lesson 0 step 3: "Done with a step? Press Continue" for every step, its circle turns green; the
+  progress card says to keep it somewhere safe.
+- **Lesson 0, the tab step:** says what a tab is, and the drawings show which tab is which: this
+  lesson's tab carries the site's own icon, the other website's a globe; the tabs square carries
+  no number (it read as "2 1" beside marker 1). Check question 1 fits computers too.
 - **The cookie window line under an Open key is one sentence** with the key's words in it:
   `open.cookies` now takes `{key}` ("A window about cookies? Press {key}."), so each language puts
   them where its word order needs. Forks: add `{key}` to your `open.cookies`.
