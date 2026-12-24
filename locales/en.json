@@ -20,6 +20,7 @@
     "phoneWords": "phone, phones",
     "skipWords": "skip this step, skip, go to the next step, go on to the next step, go to step, go on to step, just read",
     "lackWords": "microphone",
+    "countryWords": "",
     "textBudget": "220",
     "textBudgetStrict": "true"
   },

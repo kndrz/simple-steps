@@ -195,6 +195,10 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
  * - `lack`: things a task may need that a computer often does not have, "microphone", "mikrofon*"
  *   (meta.lackWords): a task a computer sees that names one says in sight what to do without it
  *   (rule `may-lack`).
+ * - `countryWords`: words that place a text in the language's own country, "jonas, cepelin*,
+ *   vilni*" (meta.countryWords): first names, towns, dishes, shops, banks, national apps. No lesson
+ *   rule reads it; the unit tests hold the template forks copy (content/en, locales/en.json) to
+ *   every other language's list (countryWordsIn), so a word carried over in translation fails.
  * Same format as the other lists: comma-separated, small letters, a * ends a stem.
  */
 /** The keys of the optional lists in locales/<lang>.json › meta (HintWords): new-locale leaves them empty. */
@@ -207,6 +211,7 @@ export const HINT_WORDS = [
   'phoneWords',
   'skipWords',
   'lackWords',
+  'countryWords',
 ] as const;
 
 export interface HintWords {
@@ -503,6 +508,28 @@ export const metaWordList = (v: unknown): string[] =>
         .map((w) => w.trim().toLowerCase())
         .filter(Boolean)
     : [];
+
+/** A word as countryWordsIn compares it: small letters, no accents ("Šiauliai" and "Siauliai" are one word). */
+const foldAccents = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC').toLowerCase();
+
+/**
+ * The entries of a meta.countryWords list (metaWordList) that `text` uses. A * at the end or at the
+ * start of an entry makes it a stem ("vilni*": Vilnius, Vilniaus; "*auskas": any name that ends so);
+ * anything else is a whole word. Accents count on neither side: an English text writes "Siauliai",
+ * so an entry whose letters without accents spell an English word ("bitė", "bite") does not belong
+ * on the list.
+ */
+export function countryWordsIn(text: string, words: readonly string[]): string[] {
+  const folded = foldAccents(text);
+  return words.filter((entry) => {
+    const w = foldAccents(entry);
+    const [head, tail] = [w.startsWith('*'), w.endsWith('*') && w.length > 1];
+    const core = w.slice(head ? 1 : 0, tail ? -1 : undefined);
+    if (!core) return false;
+    const [before, after] = [head ? '' : '(?<![\\p{L}\\p{N}])', tail ? '' : '(?![\\p{L}\\p{N}])'];
+    return new RegExp(`${before}${escapeRegExp(core)}${after}`, 'u').test(folded);
+  });
+}
 
 /**
  * meta.sameWords: the words a language shares with the template's lists on purpose ("sms" in

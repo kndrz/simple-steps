@@ -1050,7 +1050,11 @@ country:
   the lesson has no text in.
 - **The English lesson is the template** forks copy: its country places say the fact in general
   words that hold anywhere ("Report it to the police by phone or on the police website"), never
-  a note to the translator. A fork that keeps English can publish it as it is.
+  a note to the translator. A fork that keeps English can publish it as it is. Its examples
+  hold anywhere too: a name, a town or a dish of the source country ("Jonas", "cepelinai") is a
+  country fact in disguise. A unit test checks the template against every language's
+  `meta.countryWords` ([TRANSLATING.md](TRANSLATING.md#the-sites-own-words)); comments may still
+  cite that country's sources.
 - **A fact still to write:** put `{{country}}` where it goes, in any language (`Denuncia la
   estafa en {{country}}.`). A draft shows the mark as it is; `lessons:check` and the build stop a
   published lesson that still has one (and the old English note "Adapt for your country").
