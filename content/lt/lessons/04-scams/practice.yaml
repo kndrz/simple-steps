@@ -1,94 +1,30 @@
-# „Išbandykite čia“ 4-ajai pamokai (docs/LESSONS.md, "Try it").
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Programėlių
-# pavadinimai – įprasti tų programėlių pavadinimai telefone jūsų kalba.
-try:
-  step: 4
-  screen: phone-home
-  words:
-    apps:
-      - { id: phone, name: Telefonas, icon: phone }
-      - { id: messages, name: Žinutės, icon: message-circle }
-      - { id: camera, name: Kamera, icon: camera }
-      - { id: photos, name: Nuotraukos, icon: image }
-      - { id: mail, name: Paštas, icon: mail }
-      - { id: calendar, name: Kalendorius, icon: calendar }
-      - { id: clock, name: Laikrodis, icon: clock }
-      - { id: settings, name: Nustatymai, icon: settings }
-  tasks:
-    - do: tap
-      target: phone
-      ask: Atidarykite programėlę **Telefonas**.
-      wrong:
-        messages: Ši skirta žinutėms. Numeris įvedamas programėlėje **Telefonas** – su ragelio ženklu.
-      feedback:
-        right: Atsidaro „Telefonas“. Čia banko numerį įvesite neskambindami.
-        again: Ieškokite programėlės su ragelio ženklu. Jos pavadinimas – **Telefonas**.
-        hint: Tai pirmoji programėlė, viršuje kairėje.
-    - do: choose
-      show: opened
-      ask: Kurį numerį įvedate ir išsisaugote pavadinimu **Mano bankas**?
-      options:
-        - text: 'Tą, kuris yra kitoje mano mokėjimo kortelės pusėje.'
-          right: true
-        - text: 'Tą, kuris yra žinutėje, kurioje rašoma, kad mano sąskaita užblokuota.'
-        - text: 'Tą, kurį ką tik padiktavo skambinęs „banko darbuotojas“.'
-      feedback:
-        right: Tas numeris tikrai yra jūsų banko.
-        again: Žinutė ar skambinantis žmogus gali duoti sukčiaus numerį. Tikrą numerį imkite iš kortelės, sutarties arba banko svetainės.
-        hint: Apverskite mokėjimo kortelę. Numeris – kitoje pusėje.
-      # Klausiama vietoj šios užduoties, kai ji grįžta po klaidos: tas pats įgūdis, kitas pavyzdys
-      # (žinutė su sukčių ženklais: skubina ir duoda numerį).
-      variant:
-        ask: Žinutėje rašoma, kad jūsų kortelė užblokuota, ir prašoma tuoj pat paskambinti numeriu. Kuriuo numeriu skambinate?
-        options:
-          - text: 'Tuo, kuris yra toje žinutėje.'
-          - text: 'Tuo, kuris yra kitoje mano mokėjimo kortelės pusėje.'
-            right: true
-          - text: 'Atsakau į žinutę ir paprašau kito numerio.'
-        feedback:
-          right: Kortelę jums davė pats bankas, todėl jos numeris tikras. Žinutė, kuri skubina, yra sukčių ženklas.
-          again: Tokią žinutę rašo sukčius ir įrašo savo numerį. Numerį imkite iš kortelės arba sutarties.
-          hint: Nenaudokite nieko, ką duoda žinutė. Apverskite mokėjimo kortelę.
-  done:
-    text: 'Dabar tikrai: apverskite mokėjimo kortelę ir įveskite banko telefono numerį programėlėje **Telefonas**. Išsisaugokite jį pavadinimu **Mano bankas**.'
-    show: opened
-
-# „Pasitikrinkite“ (tas pats docs/LESSONS.md skyrius). Verčiant: atsakymų tvarka, right: ir paveikslėlio
-# failas lieka. 1 klausimo suma – ta pati, kaip jūsų pamokos 2 žingsnyje.
+# „Pasitikrinkite“ 4 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: pavyzdžiai – pamokos žingsniuose, o banko numerį mokinys išsisaugo savo telefone.
+# Siuntėjai, sumos ir adresai išgalvoti (….example).
 check:
-  - question: Gaunate netikėtą žinutę, kad jūsų siuntinys sulaikytas. Prašo per 24 valandas sumokėti 1,99 € paspaudus nuorodą. Ką darote?
-    image:
-      src: media/shared/safety/scam-signs.svg
-      alt: 'Trys ženklai: 1 – laikrodis (skubina), 2 – įspėjamasis trikampis (gąsdina arba vilioja), 3 – kortelė ir slaptažodis (prašo duomenų).'
+  - question: 'Gavote SMS: „Mokesčių inspekcija: jums priklauso 126,40 € permoka. Iki 18 val. įveskite kortelės duomenis: mokesciai-lt.example“ Kas tai?'
     answers:
-      - text: Nuorodos nespaudžiu. Patikrinu pačio kurjerio programėlėje ar svetainėje.
+      - text: 'Sukčiai: skubina, vilioja pinigais ir prašo kortelės duomenų.'
         right: true
-        why: Žinutė skubina ir prašo paspausti nuorodą. Tai du iš trijų ženklų.
-      - text: Paspaudžiu ir sumoku. Tai tik 1,99 €.
-        why: Maža suma – tik masalas. Netikra svetainė nori jūsų kortelės duomenų.
-      - text: Paspaudžiu, tik pažiūrėti.
-        why: Nuoroda veda į netikrą svetainę, panašią į tikrą. Jos nespauskite.
-  - question: Skambina „iš banko“. Esą iš jūsų sąskaitos dingsta pinigai, o tam sustabdyti reikia jūsų kodo. Ką darote?
+        why: Trys ženklai iš karto. Tikra įstaiga kortelės duomenų žinute neprašo.
+      - text: 'Tikra žinutė: mokesčių inspekcija grąžina permokas.'
+        why: Permokų būna, bet kortelės duomenų per nuorodą niekas neprašo. Tai sukčių masalas.
+      - text: Reikia paspausti nuorodą ir pažiūrėti.
+        why: Nuoroda veda į netikrą svetainę. Ji paprašys kortelės duomenų.
+  - question: 'Užsisakėte batus. Ateina SMS: „Siunta paštomate. Atsiėmimo kodas 4471, galioja iki penktadienio.“ Kas tai?'
     answers:
-      - text: Padedu ragelį. Tada skambinu numeriu, išsaugotu kaip „Mano bankas“.
+      - text: 'Panaši į tikrą: neprašo nei mokėti, nei ko nors spausti.'
         right: true
-        why: Tikras bankas kodų neprašo. Jūsų išsaugotas numeris tikrai yra banko.
-      - text: Pasakau kodą – juk pinigai pavojuje.
-        why: Su kodu jie ir paims pinigus. Bankas jo niekada neprašo.
-      - text: Pasižiūriu numerį ekrane. Jei banko – kalbu toliau.
-        why: Sukčiai moka parodyti net tikrą banko numerį ar jūsų išsaugotą banko vardą. Padėkite ragelį.
-      - text: Perkeliu pinigus į jų nurodytą „saugią sąskaitą“.
-        why: Saugios sąskaitos nėra. Ji priklauso sukčiams. Padėkite ragelį.
-  - question: Žinutė iš nepažįstamo numerio – „Mama, sugedo mano telefonas, skubiai reikia pinigų“. Ką darote pirmiausia?
+        why: Siuntinio laukiate, o žinutėje nėra nei nuorodos, nei prašymo mokėti.
+      - text: Sukčiai. Ištrinu.
+        why: Ne kiekviena žinutė – apgavystė. Ši nieko iš jūsų neprašo.
+  - question: 'Skambina: „Kalba policijos tyrėja. Perveskite pinigus į saugią sąskaitą.“ Ką darote?'
     answers:
-      - text: Skambinu vaikui senuoju jo numeriu.
+      - text: Padedu ragelį.
         right: true
-        why: Dažniausiai vaikas atsilieps ir nieko apie tai nežinos.
-      - text: Pervedu pinigus – reikia skubiai.
-        why: Skubinimas – pagrindinis sukčių ženklas. Pirmiausia paskambinkite vaikui.
-      - text: Atrašau ir klausiu, kas nutiko.
-        why: Sukčius turi paruoštą atsakymą. Skambinkite senuoju numeriu.
-
-# „Pabandykite patys“ (docs/LESSONS.md, „Try it“): tokia pati užduotis su kitu pavyzdžiu, be žingsnių.
-# Rodoma pamokos pabaigoje ir spausdintoje pamokoje; nieko nepažymima ir neišsaugoma.
-own: Peržiūrėkite vieną šią savaitę gautą žinutę ar laišką. Ar jis skubina, gąsdina ar vilioja, prašo pinigų, duomenų ar kodo?
+        why: Policija pinigų pervesti neprašo. „Saugi sąskaita“ priklauso sukčiams.
+      - text: Klausiu jos vardo ir pareigų.
+        why: Sukčiai turi paruoštą vardą ir pareigas. Padėkite ragelį.
+      - text: Pervedu dalį pinigų.
+        why: Ir ta dalis atitektų sukčiams. Padėkite ragelį.
