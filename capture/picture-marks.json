@@ -1,7 +1,7 @@
 {
   "about": "Marks on step pictures: x, y, width, height in pixels of the file. Written by scripts/picture-marks.mjs; fix by hand if a find is wrong.",
   "pictures": {
-    "7558f8495eae6e71": {
+    "2855ce8935f2238b": {
       "file": "media/en/00-how-to-use/1.webp",
       "size": [1200,900],
       "marks": [
@@ -10,7 +10,7 @@
         [32,756,1104,144]
       ]
     },
-    "e2e2340fa3ee7e1a": {
+    "59dee869e4486ecc": {
       "file": "media/en/00-how-to-use/2.webp",
       "size": [1200,900],
       "marks": [
@@ -18,7 +18,7 @@
         [64,564,1072,336]
       ]
     },
-    "a261308cc1c74b88": {
+    "a810c11688ac578c": {
       "file": "media/en/00-how-to-use/4.webp",
       "size": [1200,900],
       "marks": [
@@ -35,16 +35,17 @@
         [292,492,188,64]
       ]
     },
-    "7f56b0c54a3c5d2c": {
+    "eaa83a0d034126f8": {
       "file": "media/en/00-how-to-use/6.webp",
       "size": [1200,900],
       "marks": [
-        [940,0,240,108],
-        [736,12,188,64],
+        [936,0,244,108],
+        [732,12,188,64],
+        [520,96,44,44],
         [700,448,168,88]
       ]
     },
-    "1d7bbab2a468eac8": {
+    "e0296db73e876b8a": {
       "file": "media/en/00-how-to-use/7.webp",
       "size": [1200,900],
       "marks": [
@@ -111,7 +112,7 @@
         [432,724,188,64]
       ]
     },
-    "2db4a92defe82843": {
+    "3a3467c51595dd19": {
       "file": "media/lt/00-how-to-use/1.webp",
       "size": [1200,900],
       "marks": [
@@ -120,7 +121,7 @@
         [32,756,1104,144]
       ]
     },
-    "fa4b0b7e72f63894": {
+    "a8c7f5196c3cd5ab": {
       "file": "media/lt/00-how-to-use/2.webp",
       "size": [1200,900],
       "marks": [
@@ -128,7 +129,7 @@
         [64,564,1072,336]
       ]
     },
-    "896740cd90a6dbef": {
+    "c64949460a4fb91d": {
       "file": "media/lt/00-how-to-use/4.webp",
       "size": [1200,900],
       "marks": [
@@ -145,16 +146,17 @@
         [292,492,188,64]
       ]
     },
-    "92aa0f0ee6b77344": {
+    "e4bc0510e1724d81": {
       "file": "media/lt/00-how-to-use/6.webp",
       "size": [1200,900],
       "marks": [
         [892,0,288,108],
         [688,12,192,64],
+        [520,96,44,44],
         [700,448,168,88]
       ]
     },
-    "ef03154cc1f24c65": {
+    "2dfef6f3a2d2b677": {
       "file": "media/lt/00-how-to-use/7.webp",
       "size": [1200,900],
       "marks": [
