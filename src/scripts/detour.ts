@@ -22,12 +22,52 @@ const ownPath = (path: unknown): path is string => typeof path === 'string' && /
 /** What is kept, when it is whole; else undefined. */
 export function parseDetour(text: string | null): Detour | undefined {
   try {
-    const d = JSON.parse(text ?? 'null') as Partial<Detour> | null;
-    if (!d || !ownPath(d.to) || [d.lesson, d.step, d.title].some((v) => typeof v !== 'string')) return undefined;
-    return d as Detour;
+    return whole(JSON.parse(text ?? 'null'));
   } catch {
     return undefined;
   }
+}
+
+function whole(value: unknown): Detour | undefined {
+  const d = value as Partial<Detour> | null;
+  if (!d || typeof d !== 'object' || Array.isArray(d) || !ownPath(d.to) || [d.lesson, d.step, d.title].some((v) => typeof v !== 'string'))
+    return undefined;
+  return d as Detour;
+}
+
+/**
+ * Every detour the learner is on, the first one first: a detour taken while on another (a key in
+ * the lesson they were sent to) goes back there first, then on to the step they first left.
+ * One detour alone (what older pages kept) reads as a list of one; anything not whole, as none.
+ */
+export function parseDetours(text: string | null): Detour[] {
+  try {
+    const kept: unknown = JSON.parse(text ?? 'null');
+    const list = Array.isArray(kept) ? kept.map(whole) : [whole(kept)];
+    return list.every((d) => d !== undefined) ? (list as Detour[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** The list with a new detour on top. Leaving the same step again starts over from there: no step is kept twice. */
+export function pushDetour(list: Detour[], from: Detour): Detour[] {
+  const again = list.findIndex((d) => d.to === from.to);
+  return [...(again === -1 ? list : list.slice(0, again)), from];
+}
+
+/**
+ * What is left of the list on a page (`path`, in lesson `here`): back on the step the last detour
+ * left, that detour is over and the one before it goes on; gone on to anything but the lesson the
+ * last one was for (or the lesson of the step it left), every detour is over, so no key back turns
+ * up days later in this tab.
+ */
+export function detoursOn(list: Detour[], path: string, here: string | undefined): Detour[] {
+  const top = list.at(-1);
+  if (!top) return [];
+  if (top.to === path) return list.slice(0, -1);
+  if (here !== undefined && here !== top.lesson && !top.to.includes(`/${here}/`)) return [];
+  return list;
 }
 
 /** The device a browser says it runs on, as the lessons name them (src/lib/schema.ts › PLATFORMS); undefined: not known. */
@@ -41,11 +81,20 @@ export function platformOf(userAgent: string): string | undefined {
   return undefined;
 }
 
-function read(): Detour | undefined {
+function read(): Detour[] {
   try {
-    return parseDetour(sessionStorage.getItem(key()));
+    return parseDetours(sessionStorage.getItem(key()));
   } catch {
-    return undefined; // storage switched off: the browser's own Back still works
+    return []; // storage switched off: the browser's own Back still works
+  }
+}
+
+function write(list: Detour[]) {
+  try {
+    if (list.length === 0) sessionStorage.removeItem(key());
+    else sessionStorage.setItem(key(), JSON.stringify(list));
+  } catch {
+    /* storage switched off: the lesson opens without the key back */
   }
 }
 
@@ -61,37 +110,30 @@ export function initDetour(root: ParentNode = document) {
         step: a.dataset.detourStep ?? '',
         title: a.dataset.detourTitle ?? '',
       };
-      try {
-        sessionStorage.setItem(key(), JSON.stringify(from));
-      } catch {
-        /* storage switched off: the lesson opens without the key back */
-      }
+      // Read again: the list may have changed in this tab since the page opened (bfcache, Back).
+      write(pushDetour(read(), from));
     });
   }
 
-  const from = read();
-  // Back on the step, or gone on to anything but the lesson it was for: the detour is over, so no
-  // key back turns up days later in this tab.
   const page = document.querySelector<HTMLElement>('[data-lesson], [data-cover], [data-finished]');
   const here = page?.dataset.lesson ?? page?.dataset.cover ?? page?.dataset.finished;
-  if (from && (from.to === location.pathname || (here !== undefined && here !== from.lesson && !from.to.includes(`/${here}/`)))) {
-    try {
-      sessionStorage.removeItem(key());
-    } catch {
-      /* nothing kept */
-    }
-    return;
-  }
-  // The last step of the lesson the detour was for: its main key goes straight back to the step left,
-  // past the questions and the end page (they wait for another day).
+  const kept = read();
+  const list = detoursOn(kept, location.pathname, here);
+  if (list.length !== kept.length) write(list);
+  const from = list.at(-1);
+  // Back on a step, the detour before (if any) is still on, but its key back is not on this page:
+  // only the lesson a detour was for has one.
+  if (!from || from.to === location.pathname) return;
+  // The last step of the lesson the detour was for: its main key goes straight back to the step left
+  // ("Back to step 3"), past the questions and the end page (they wait for another day).
   const last = root.querySelector<HTMLAnchorElement>('a[data-last-step][data-detour-done]');
-  if (from && last && here === from.lesson) {
+  if (last && here === from.lesson) {
     last.setAttribute('href', from.to);
     const words = last.querySelector('span');
-    if (words) words.textContent = last.dataset.detourDone ?? words.textContent;
+    if (words && last.dataset.detourDone) words.textContent = last.dataset.detourDone.replace('{n}', from.step);
   }
   for (const line of root.querySelectorAll<HTMLElement>('[data-detour-back]')) {
-    if (!from || line.dataset.detourBack !== from.lesson) continue;
+    if (line.dataset.detourBack !== from.lesson) continue;
     const link = line.querySelector('a');
     const words = line.querySelector<HTMLElement>('[data-text]');
     if (!link || !words) continue;

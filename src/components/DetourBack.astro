@@ -3,11 +3,11 @@
  * The way back from a detour (DetourKey.astro): "Back to your lesson" on every page of the lesson
  * the learner was sent to (one line, so the step keeps its room), and at its end, as the main key,
  * the step by its name: "Back to step 4: Buy a cinema ticket online". Hidden until
- * src/scripts/detour.ts finds that this tab came from a step (only in a lesson a `detour:` names); the learner may go back at any
+ * src/scripts/detour.ts finds that this tab came from a step (only in a lesson a `detour:` or "Stuck?" sends learners to); the learner may go back at any
  * moment, or stay and go on with the lessons.
  */
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
-import { lessonsFor } from '../lib/content';
+import { isDetourTarget } from '../lib/content';
 import { makeT } from '../lib/i18n';
 
 interface Props {
@@ -20,8 +20,8 @@ interface Props {
 }
 const { lesson, lang, labelLang, main = false } = Astro.props;
 const t = makeT(lang);
-/** Only a lesson some step sends learners to has the key (lesson 0's pages, photographed for its pictures, stay as they are). */
-const target = (await lessonsFor(lang)).some((l) => l.data.steps.some((s) => s.detour?.lesson === lesson));
+/** Only a lesson some step or "Stuck?" sends learners to has the key (lesson 0's pages, photographed for its pictures, stay as they are). */
+const target = await isDetourTarget(lang, lesson);
 ---
 {
   target && (
