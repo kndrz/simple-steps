@@ -77,6 +77,8 @@ forks should read **Changed** and **Removed** before pulling).
   `src/lib/in-sight.ts`, which nothing called. Forks: drop the three lists from `locales/`.
 - Words of keys the step page no longer shows: `player.didIt`, `player.skip`, `player.skipHint`,
   `player.praise` and `player.toTest`. Forks: drop them from `locales/`.
+- The `lessons:check` hint "done in another app and the lesson has no Try it": the new lesson
+  shape has no Try it, so it fired on every new lesson (36, 37 and the rewrites).
 
 ### Changed
 - Lessons 12 and 26 ask which device you have. A computer gets its own steps and pictures (paste with Ctrl and V,
