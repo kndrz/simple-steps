@@ -6,7 +6,7 @@
 #   to Google", buttons "Reject all" / "Accept all" (live google.com, hl=en, 2026-12-18, 2026-12-20). The Open
 #   key names "Reject all" (locales/en.json › meta.cookieWindows).
 # - An AI answer above the results (AI Overviews): Google's help page lists the countries and languages
-#   (https://support.google.com/websearch/answer/14901683, read 2026-12-24), so step 3 has one line on it.
+#   (https://support.google.com/websearch/answer/14901683, read 2026-12-24), so step 3's tip has one line on it.
 #   Whether it shows for "apple pie without eggs" has not been seen on a real phone.
 # - The way back (step 3): on a computer ← at the top left; Safari on an iPhone ‹ at the bottom left; Chrome on
 #   an Android phone has none of its own: the phone's back (swipe in from an edge, or its Back key).
@@ -19,7 +19,7 @@
 # (the field in the middle and the search key), back-*.svg (each device's way back, cut from the old recipe.svg),
 # results-phone.svg (the ad's label and the result below it).
 id: 22-find-a-recipe
-translatedFrom: {lang: lt, source: "d0169e21825a", practice: "5949b9841449"}
+translatedFrom: {lang: lt, source: "ea08510e4cd2", practice: "b662785e295e"}
 status: published
 order: 22
 group: internet
@@ -63,9 +63,9 @@ steps:
     kind: do
     open: {url: https://www.google.com, name: Google}
     text: |
-      Copy the search words and open Google.
+      Copy the words and open Google.
     prompt: apple pie without eggs
-    there: There, paste into the field in the middle (1), press the search key on the keyboard (2) and open a recipe without the label **Sponsored**.
+    there: There, paste into the field (1), press search (2) and open a recipe without **Sponsored**.
     image:
       src: media/shared/search/phone-search.svg
       alt: 'A search page on a phone. 1: the long field in the middle of the page, circled, with the pasted words in it. 2: the key with a magnifying glass at the bottom right of the keyboard, circled.'
@@ -75,40 +75,34 @@ steps:
     only: [android]
     text: |
       Swipe in from the edge of the screen, or press the phone's “Back” button. Open another recipe and compare the two.
-
-      An AI answer may stand at the top. It is handy, but it can be wrong.
     image:
       src: media/shared/search/back-android.svg
       alt: A recipe page on an Android phone. Circled, an arrow that swipes in from the left edge of the screen.
-    tip: The list of results stays, so you can open a third one too.
+    tip: An AI answer may stand at the top of the results. It is handy, but it can be wrong.
   - title: Not the one? Go back and open another
     kind: do
     only: [iphone]
     text: |
       Press ‹ at the bottom left. Open another recipe and compare the two.
-
-      An AI answer may stand at the top. It is handy, but it can be wrong.
     image:
       src: media/shared/search/back-iphone.svg
       alt: A recipe page on an iPhone. Circled, the button ‹ at the bottom left of the screen.
-    tip: The list of results stays, so you can open a third one too.
+    tip: An AI answer may stand at the top of the results. It is handy, but it can be wrong.
   - title: Not the one? Go back and open another
     kind: do
     only: [windows, mac, chromebook]
     text: |
       Press ← at the top left. Open another recipe and compare the two.
-
-      An AI answer may stand at the top. It is handy, but it can be wrong.
     image:
       src: media/shared/search/back-computer.svg
       alt: A recipe page in a computer's browser. Circled, the arrow ← at the top left, before the address bar.
-    tip: The list of results stays, so you can open a third one too.
+    tip: An AI answer may stand at the top of the results. It is handy, but it can be wrong.
   - title: Now, your own search
     kind: do
     open: {url: https://www.google.com, name: Google}
     text: |
       Write three things: what you are looking for, where, and what you want to know. For example: “pharmacy Greenfield opening hours”.
-    there: There, type the words in the field, press the search key, skip **Sponsored** (1) and open a result below (2).
+    there: There, search with your words, skip **Sponsored** (1) and open a result below (2).
     image:
       src: media/shared/search/results-phone.svg
       alt: 'A phone with a list of search results, and its top part enlarged beside it. 1: the dark label of the first result, with a red cross next to it. 2: the second result, circled, with a green tick.'

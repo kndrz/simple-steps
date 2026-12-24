@@ -2,7 +2,7 @@
 # example to judge. Translating: translate the words, keep the order of the answers and right:. The ….example
 # addresses are made up and stay as they are; write the ad's label as the search page shows it in your language.
 # The town Greenfield is made up: a fork may use a town of its own.
-# No Try it screen: the learner searches on the real google.com (steps 2 to 4).
+# No Try it screen: the learner searches on the real google.com (steps 2 to 4). Question 3 is step 3's way back.
 check:
   - question: You want to know when the post office in Greenfield opens on Saturday. What do you type into the search field?
     answers:
@@ -23,3 +23,14 @@ check:
         why: It is the clinic’s own website. The first one is an ad.
       - text: The first one, it is at the top.
         why: It is at the top because someone paid for the place. It is an ad, not the clinic.
+      - text: Neither. The search can't be trusted.
+        why: It can. Skip the label “Sponsored”, and the second result is the clinic’s own website.
+  - question: You opened a recipe, but it has eggs in it. What do you do?
+    answers:
+      - text: Go back and open another result.
+        right: true
+        why: The list of results stays. The next recipe is one press away.
+      - text: Type the whole search again.
+        why: 'No need. The list is still there: just go back.'
+      - text: Close the browser. There are no recipes without eggs.
+        why: 'There are. This one just did not fit: go back and open another.'
