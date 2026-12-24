@@ -3,37 +3,47 @@ id: 04-scams
 status: published
 order: 33
 group: safe
-title: Sukčiai Lietuvoje – kaip juos atpažinti
-summary: Netikros SMS apie siuntinius, skambučiai „iš banko“ ar „iš Sodros“ ir „artimasis pateko į bėdą“. Kaip atpažinti ir ką daryti.
-minutes: 15
+reviewed: 2026-12-24
+title: 'Sukčiai: kaip juos atpažinti'
+summary: Žinutė „iš banko“, skambutis dėl SMS kodo ir „vaikas“ iš naujo numerio. Kaip atpažinti sukčius ir ką daryti.
+minutes: 5
 recipe: stay-safe
 level: start
 teaches: [spot-scam]
-# Facts checked 2026-12-14 (Lithuania):
-# - Hang up, share no data, call the bank yourself on its official number; 112 for fraud; typical patterns
-#   (fake officials, "safe account", app installs, investment and romance scams): Lietuvos bankas, police and
-#   the banks' association, campaign "Padėk ragelį",
-#   https://www.lb.lt/lt/naujienos/pradedama-kampanija-padek-rageli-raginama-nesuteikti-sukciams-progos
-# - Report to the police on epolicija.lt or 112, keep the evidence: https://policija.lrv.lt/lt/naujienos/pranesk-apie-sukciavima/
-# - Fake messages and websites: NKSC, phone 1843, https://www.nksc.lt/pranesti.html
-# - Sodra and VMI do not ask for money, card data or codes by SMS:
-#   https://sodra.lt/naujienos/melagingos-zinutes-apie-skola-sodrai-nespauskite-nuorodu-telefone
-#   https://www.vmi.lt/evmi/gavau-itartina-pranesima-is-vmi
-# - Fake parcel SMS in the name of Lietuvos paštas and DPD:
-#   https://www.lrt.lt/naujienos/verslas/4/2978226/ispeja-gyventojus-sukciai-masiskai-siuncia-zinutes-apie-tariamai-sulaikytas-siuntas
-# - Smart-ID: PIN1 signs in, PIN2 confirms payments and signatures; nobody ever needs your PINs; cancel a
-#   request you did not start: https://www.smart-id.com/help/faq/pin-codes/smart-id-asks-for-a-pin-code-without-you-initiating-the-authorisation/
-# - Smart-ID PINs cannot be changed; if someone else may know them, delete the Smart-ID account and make a new
-#   one (read 2026-12-19): https://www.smart-id.com/help/faq/pin-codes/pin-codes-are-permanent-and-can-t-be-changed/
-# - Phone app words (read 2026-12-19, again 2026-12-22 on iOS 26.7.1; iPhone words in step 4 text): iPhone keypad „Įtraukti numerį“ › „Sukurti naują adresatą“
-#   (iOS 27 CallsDialer ADD_NUMBER, ADD_TO_NEW, via applelocalization.com); Android (AOSP Dialer, Google Phone)
-#   „Kurti naują kontaktą“ (search_shortcut_create_new_contact, values-lt). Samsung's own Phone app not checked.
+# Facts checked (not learner text), all read 2026-12-24 (Lithuania):
+# - Hang up and call the institution yourself on its official number; 112 for fraud: Lietuvos bankas, campaign
+#   „Padėk ragelį“ (2025-12-15), https://www.lb.lt/lt/naujienos/pradedama-kampanija-padek-rageli-raginama-nesuteikti-sukciams-progos
+# - Legitimate companies never ask for PIN codes, passwords, bank login data or security codes by email, message,
+#   social network or phone (step 2); a call can show a spoofed number that looks like the bank's own (step 2 tip):
+#   the European supervisors' factsheet „Internetinės finansinės apgaulės ir sukčiavimas dirbtinio intelekto
+#   pasaulyje“ (EBA, EIOPA, ESMA, 2025), published at https://www.lb.lt/lt/kaip-galiu-apsisaugoti
+# - Already lost money or data: report it to the police on epolicija.lt:
+#   https://policija.lrv.lt/lt/naujienos/pranesk-apie-sukciavima/ (updated 2026-04-23); 112: the page above.
+# - Fake messages, calls and websites: NKSC, phone 1843, forms „Pranešti apie žinutę / skambutį“ and „Pranešti
+#   apie svetainę“: https://www.nksc.lt/pranesti.html
+# - Phone app words (read 2026-12-19, again 2026-12-22 on iOS 26.7.1): iPhone keypad „Įtraukti numerį“ › „Sukurti
+#   naują adresatą“ (iOS 27 CallsDialer ADD_NUMBER, ADD_TO_NEW, via applelocalization.com); Android (AOSP Dialer,
+#   Google Phone) „Kurti naują kontaktą“ (search_shortcut_create_new_contact, values-lt). Samsung's own Phone app
+#   not checked.
+# - The key that saves the new contact (read 2026-12-24): iPhone „Atlikta“ (Apple's Lithuanian iPhone guide, „Kurkite
+#   adresatą“: https://support.apple.com/lt-lt/guide/iphone/iph3e0ca2db/ios); Android „Išsaugoti“ (Google Contacts
+#   help in Lithuanian, „Baigę palieskite Išsaugoti“:
+#   https://support.google.com/contacts/answer/1069522?hl=lt&co=GENIE.Platform%3DAndroid).
+# - 2026-12-24, after the pre-merge walk: step 4 names both phones' keys in its text, ends with the save key, and says
+#   to call the police too; the police number stays in the tip and short line 5 (country facts).
+# - 2026-12-24, rewritten (See, Do, Your own, Test): 8 steps (read, spot, spot, do, spot, spot, spot, read; a Try it
+#   on step 4) → 4: read, read, read, do. The three examples are words in the page: a message with its three signs
+#   marked, a call, a message from a "child". Offers that are too good are lesson 30, requests to confirm lesson 29.
+#   Steps 1 to 3 are read, not spot: a spot step needs a picture (rule kind), and a picture and an example cannot
+#   share a step (rule example).
+# Every message, sender and address is made up (….example). The drawing of step 4 has no words
+# (public/media/shared/safety/).
 short:
-  - Žinutė skubina, gąsdina ar žada pinigų? Sustokite. Tai pagrindinis sukčių ženklas.
-  - Nespauskite nuorodų netikėtose žinutėse apie siuntinius, baudas ar užblokuotas sąskaitas.
-  - Bankas, policija ar „Sodra“ niekada neprašo pasakyti slaptažodžių, kodų ar Smart-ID PIN – nei telefonu, nei žinute.
-  - Abejojate? Padėkite ragelį, patys susiraskite oficialų numerį ir paskambinkite juo.
-  - Jau sumokėjote ar pasakėte kodą? Tuoj pat skambinkite savo bankui, tada – policijai.
+  - Skubina, prašo duomenų ar kodo, siunčia nuorodą? Tai sukčių ženklai.
+  - Skambina „iš banko“ ir klausia kodo? Padėkite ragelį. Tikras bankas kodų neklausia.
+  - „Vaikas“ rašo iš naujo numerio ir prašo pinigų? Paskambinkite jam senuoju numeriu.
+  - Banko numerį paimkite nuo kortelės ir išsisaugokite telefone.
+  - 'Jau paspaudėte ar sumokėjote? Iškart skambinkite savo bankui, tada – policijai: 112.'
 explain:
   image: media/shared/explain/stranger-at-door.svg
   alt: Žmogus stovi savo atvirame tarpduryje ir laiko raktą. Lauke nepažįstamasis su kepure atnešė siuntinį ir tiesia ranką į raktą. Tarp jų – raudonas kryžiukas.
@@ -44,121 +54,48 @@ explain:
     - Rakto neduokite. Uždarykite duris ir paskambinkite įmonei numeriu, kurį susiradote patys.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  title: scams in Lithuania
-  summary: calls "from Sodra", the social insurance office
-  short 3: Sodra and the Smart-ID PIN codes
-  short 5: who to call
-  step 2 tip: the companies and offices whose names scammers use in Lithuania
-  step 7 tip: Smart-ID and its PIN1 and PIN2 codes
-  step 8 tip: 'where to report a scam in Lithuania: 112, epolicija.lt, the cyber security centre 1843'
+  short 5: 'the number to call the police in Lithuania (112)'
+  step 4 tip: 'where to report a scam in Lithuania: the police (112, epolicija.lt) and the cyber security centre (1843)'
 steps:
-  - title: Trys ženklai, kad tai sukčiai
+  - title: Pažiūrėkite į šią žinutę
     kind: read
     text: |
-      Sukčiai rašo ir skambina visiems. Beveik visada juos išduoda trys dalykai:
-
-      1. Skubina: „tuoj pat“, „per 24 valandas“.
-      2. Gąsdina ar vilioja: bauda, užblokuota sąskaita, laimėjimas, grąžinami pinigai.
-      3. Prašo pinigų, kortelės duomenų, kodo ar paspausti nuorodą.
-
-      Pamatėte bent vieną ženklą? Sustokite.
-    image:
-      src: media/shared/safety/scam-signs.svg
-      alt: 'Trys ženklai: 1 – laikrodis (skubina), 2 – įspėjamasis trikampis (gąsdina arba vilioja), 3 – kortelė ir slaptažodis (prašo duomenų).'
-  - title: Netikra žinutė apie siuntinį
-    kind: spot
+      Sukčių žinutę išduoda trys dalykai: skubina, prašo duomenų, siunčia nuorodą. Tokios nuorodos nespauskite.
+    example:
+      got:
+        from: Bankas
+        text: 'Jūsų kortelė užblokuota. **Per 1 valandą** **patvirtinkite duomenis**: **bankas-lt.example**'
+    tip: Abejojate? Banko programėlę ar svetainę atsidarykite patys, ne per nuorodą.
+  - title: Skambina „iš banko“
+    kind: read
     text: |
-      Žinutė, kurios nelaukėte: „Jūsų siuntinys sulaikytas. Sumokėkite 1,99 € per 24 valandas“.
-
-      Ženklai: nepažįstamas siuntėjas (1), skubus terminas (2) ir nuoroda (3).
-
-      Laukiate siuntinio? Patys atsidarykite kurjerio programėlę ar svetainę.
-    image:
-      src: media/shared/safety/scam-message.svg
-      alt: Telefone – žinutė. Skaičiumi 1 pažymėtas nepažįstamas siuntėjas, 2 – eilutė su laikrodžiu, 3 – mėlyna nuoroda su raudonu kryželiu šalia.
-    tip: |
-      Netikra svetainė paprašys kortelės duomenų. Tokia pati žinutė gali ateiti ir banko ar elektros tiekėjo vardu. Taisyklė ta pati.
-
-      Lietuvoje sukčiai dažnai rašo „Lietuvos pašto“, DPD, „Sodros“ ar VMI vardu. Nė viena iš jų žinute neprašo kortelės duomenų ar kodų.
-    warning: Nuorodos nespauskite – ji veda į netikrą svetainę.
-  - title: Skambutis „iš banko“ ar „iš policijos“
-    kind: spot
+      Padėkite ragelį. Tikras bankas kodų neklausia.
+    example:
+      call:
+        - them: Laba diena, banko saugumo skyrius. Iš jūsų sąskaitos bando nuskaityti 900 eurų. Pasakykite kodą iš SMS, ir mes tai sustabdysime.
+        - me: Ačiū. Bankui paskambinsiu numeriu nuo kortelės.
+    tip: 'Ekrane gali rodyti net tikrą banko numerį: sukčiai moka jį suklastoti. Vis tiek padėkite ragelį ir paskambinkite patys.'
+  - title: „Tėti, pamečiau telefoną“
+    kind: read
     text: |
-      Kažkas skambina „iš banko“ ar „iš policijos“. Esą iš jūsų sąskaitos dingsta pinigai.
-
-      Prašo kodų, liepia pervesti pinigus į „saugią sąskaitą“ ar įdiegti programėlę.
-
-      Tikras bankas ir policija taip nedaro. Padėkite ragelį.
-    image:
-      src: media/shared/safety/call-asks-code.svg
-      alt: Telefone – skambutis iš nepažįstamo numerio. Skambinantysis klausia slaptažodžio ir kortelės duomenų. Apibrėžtas raudonas mygtukas pokalbiui baigti.
-    tip: Padėti ragelį nėra nemandagu. Skambinantysis gali prisistatyti ir tyrėju arba sakyti, kad jūsų vardu imama paskola.
-    warning: Sukčiai moka parodyti net tikrą banko numerį ar jūsų išsaugotą banko vardą.
+      Naujas numeris, skubinimas, pinigai. Prieš ką nors darydami, paskambinkite vaikui senuoju numeriu.
+    example:
+      got:
+        from: Nežinomas numeris
+        text: Tėti, pamečiau telefoną, rašau iš **naujo numerio**. **Skubiai** pervesk **250 €**, rytoj grąžinsiu.
+    tip: Dažniausiai vaikas atsilieps ir nieko apie tai nežinos.
   - title: Išsisaugokite tikrą banko numerį
     kind: do
     away: true
     text: |
-      Numerį imkite iš mokėjimo kortelės kitos pusės ar oficialios banko svetainės.
+      Programėlėje „Telefonas“ surinkite numerį nuo banko kortelės. Spauskite **Kurti naują kontaktą** (1) („iPhone“ – **Įtraukti numerį**, tada **Sukurti naują adresatą**). Įrašykite vardą „Mano bankas“ ir spauskite **Išsaugoti** („iPhone“ – **Atlikta**).
 
-      Telefone, programėlėje „Telefonas“, įveskite jį, bet neskambinkite. Paspauskite naujo kontakto mygtuką (1). „iPhone“: **Įtraukti numerį** (1), tada **Sukurti naują adresatą**. Išsaugokite jį vardu „Mano bankas“.
+      Jau paspaudėte ar sumokėjote? Iškart skambinkite bankui ir policijai.
     image:
       src: media/shared/safety/save-number.svg
       alt: Kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris įvestas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogus su pliusu), pažymėtas 1.
-      marked: [Įtraukti numerį]
-      unmarked: {Sukurti naują adresatą: later}
-    tip: |
-      „Android“ telefone mygtukas gali vadintis **Kurti naują kontaktą**. Kai kuriuose telefonuose žodžiai šiek tiek kitokie. Numerį rasite ir banko sutartyje.
-
-      Abejojate, ar skambino tikrai bankas? Padėję ragelį, paskambinkite jam patys šiuo numeriu.
-  - title: „Mama, sugedo mano telefonas“
-    kind: spot
-    text: |
-      Žinutė iš nepažįstamo numerio: neva sugedo jūsų vaiko ar draugo telefonas ir jam skubiai reikia pinigų.
-
-      Kitas variantas – skambutis: artimasis esą pateko į avariją ir reikia sumokėti gydytojui ar pareigūnui.
-
-      Prieš ką nors darydami, paskambinkite artimajam jo senuoju numeriu.
-    image:
-      src: media/shared/safety/scam-relative.svg
-      alt: Kairėje nepažįstamas siuntėjas žinute prašo pinigų – taip nedarykite. Dešinėje – skambutis artimajam jo tikruoju numeriu.
-    tip: Dažniausiai artimasis atsilieps ir nieko apie tai nežinos.
-  - title: Pasiūlymas, kuris per geras
-    kind: spot
-    text: |
-      Reklama žada didelį pelną be rizikos. Žinutė sveikina laimėjus prizą. Naujas pažįstamas internete po kelių savaičių paprašo paskolinti. Tai sukčiai.
-
-      Parduodate daiktą, o „pirkėjas“ atsiunčia nuorodą kortelės duomenims? Irgi sukčius: pinigams gauti užtenka sąskaitos numerio.
-    image:
-      src: media/shared/safety/scam-offer.svg
-      alt: Žvejybos kabliukas su monetomis vietoj masalo. Šalia – dovanų dėžė ir raudonas kryželis.
-  - title: Prašymas patvirtinti, kurio nelaukėte
-    kind: spot
-    text: |
-      Programėlė telefone prašo PIN kodo, nors niekur nesijungėte ir nieko nemokėjote?
-
-      Kodo neveskite. Prašymą atšaukite. Taip pat darykite, jei skambinantysis liepia kodu „patvirtinti“ ar „atšaukti“ mokėjimą.
-    image:
-      src: media/shared/safety/confirm-request.svg
-      alt: Telefone – langas PIN kodui įvesti, šalia – didelis klaustukas. Apibrėžtas atšaukimo mygtukas su kryželiu.
-    tip: Lietuvoje tai dažniausiai „Smart-ID“ programėlė. PIN1 skirtas prisijungti, PIN2 – mokėjimui patvirtinti ar dokumentui pasirašyti. Jų neprašo nei bankas, nei policija, nei „Smart-ID“.
-    warning: Įvedę PIN kodą, leisite kitam žmogui prisijungti ar mokėti jūsų vardu.
-  - title: Jei jau sumokėjote ar pasakėte kodą
-    kind: read
-    text: |
-      Taip nutinka ir atsargiems. Veikite greitai.
-
-      1. Tuoj pat paskambinkite bankui („Mano bankas“).
-      2. Praneškite policijai.
-      3. Pakeiskite slaptažodžius – pirmiausia banko ir el. pašto.
-
-      Žinučių netrinkite – tai įrodymas.
-    image:
-      src: media/shared/safety/act-fast.svg
-      alt: 'Trys žingsniai: 1 – skambutis bankui, 2 – skambutis policijai, 3 – senas raktas pakeičiamas nauju.'
-    tip: |
-      Bankas gali sustabdyti mokėjimą ir užblokuoti kortelę. Lietuvoje policijai skambinkite 112 arba praneškite svetainėje [epolicija.lt](https://www.epolicija.lt). Apie netikras žinutes ir svetaines galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.
-
-      „Smart-ID“ PIN kodų pakeisti negalima, todėl paskyrą reikia susikurti iš naujo.
-    warning: Pasakėte programėlės PIN? Praneškite bankui ir programėlės pagalbos tarnybai.
+      marked: [Kurti naują kontaktą]
+      unmarked: {Įtraukti numerį: device, Sukurti naują adresatą: device, Išsaugoti: later, Atlikta: later}
+    tip: 'Lietuvoje apie sukčius praneškite policijai: 112 arba [epolicija.lt](https://www.epolicija.lt). Apie netikrą žinutę ar svetainę galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.'
 ---
-Sukčiai nėra kvaili, ir apgauti galima bet ką. Ši pamoka parodo, kaip jie veikia ir ką tada daryti.
+Apgauti galima bet ką. Ši pamoka parodo tris dažnus sukčių būdus ir ką tada daryti.

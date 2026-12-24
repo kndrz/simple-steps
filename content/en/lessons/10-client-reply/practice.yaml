@@ -1,76 +1,31 @@
-# "Try it" and "Check yourself" for lesson 10 (docs/LESSONS.md, "Try it and Check yourself").
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:), the order of
-# the answers, right: and the picture files. The client's name and the job are made up. copy: is the
-# word your language's phones show when you hold a finger on a message. hold: true asks a finger to
-# stay on the part; a mouse click is enough.
-try:
-  step: 1
-  screen: messages
-  words:
-    title: Mark
-    placeholder: Message
-    messages:
-      - id: mine
-        mine: true
-        text: All done. The heating works again.
-      - id: client
-        text: The heating stopped again. Can you come tomorrow?
-    copy: Copy
-  tasks:
-    - do: tap
-      hold: true
-      target: client
-      show: chat
-      ask: Hold your finger (or click) on the client's message.
-      wrong:
-        mine: That is your own message. Hold your finger on the client's message, on the left.
-      feedback:
-        right: The message is selected, and a menu appeared.
-        again: The client's message is the one on the left.
-        hint: Hold your finger on the message that starts with The heating stopped.
-    - do: tap
-      target: copy
-      show: menu
-      ask: Choose **Copy**.
-      feedback:
-        right: That is Copy. This is only practice, so nothing was copied.
-        again: Copy is in the menu under the message.
-        hint: Press the line with the word Copy and two small sheets.
-  done:
-    text: 'Now do it for real: hold your finger on your client''s message, then choose **Copy**.'
-    show: chat
-
+# "Check yourself" for lesson 10 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example to
+# judge. Translating: translate the words, keep the order of the answers and right:.
+# No Try it screen: the learner writes the reply with a real AI at once (steps 2-3).
 check:
-  - question: A client sends a long, angry message. What do you give AI?
-    image:
-      src: media/shared/phone/copy-message.svg
-      alt: 'A messaging app on a phone. A finger is held on the client''s message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
+  - question: 'You told AI “I can come on Thursday”. The reply says: “I will come tomorrow and give you your money back.” What do you do?'
     answers:
-      - text: The client's message, and under it what you want to answer.
+      - text: I fix both promises.
         right: true
-        why: AI needs both. You say what to answer, and AI says it politely.
-      - text: Only the client's message.
-        why: Then AI decides what to answer, and may promise what you cannot do. Add your own words.
-      - text: Only “Write a polite reply.”
-        why: AI does not know what to reply to. Paste the client's message and say what you want to answer.
-  - question: You told AI “Thursday, not sooner”. The reply says Tuesday. What do you do?
+        why: The reply goes out in your name. AI added two promises you never made.
+      - text: I send it, it sounds polite.
+        why: Polite, but not true. The client will expect you tomorrow, and the money.
+      - text: I change “tomorrow” to Thursday.
+        why: The promise to pay the money back stays. Delete it too and write Thursday.
+  - question: You pasted only the client's message and wrote “reply”. What can happen?
     answers:
-      - text: Write “Thursday, not Tuesday.” and get a new reply.
+      - text: AI makes up what to promise.
         right: true
-        why: The reply goes out in your name. Check the dates, prices and promises before you send it.
-      - text: Send it. You can sort it out by phone.
-        why: The client will wait for you on Tuesday. Fix it before it goes out.
-      - text: Send it. AI must know what it is doing.
-        why: Only you know when you can come. AI may add what you did not say.
-  - question: The client is very angry, and so are you. When do you send the reply?
-    image:
-      src: media/shared/explain/interpreter.svg
-      alt: Three people in a row. The first speaks in a spiky speech bubble. The helper in the middle passes it on to the third in a smooth bubble with even lines.
+        why: AI does not know what you can do. Always add what you want to answer.
+      - text: Nothing. AI knows my schedule.
+        why: AI does not know your schedule. Write yourself when you can come.
+      - text: AI will refuse to answer.
+        why: It will not. It answers, but makes up what to promise.
+  - question: A client writes angrily that you are late. What do you add under their message?
     answers:
-      - text: Prepare it now, and send it an hour later.
+      - text: 'Sorry, I will come at 3 pm.'
         right: true
-        why: An hour later you read it with a calm head. You can still change a word.
-      - text: At once, while it is fresh.
-        why: Fast is fine, angry is not. Prepare it now and send it an hour later.
-      - text: Never. Angry clients are best left alone.
-        why: Silence makes it worse. A short, polite reply an hour later works better.
+        why: AI knows what to answer and writes it calmly.
+      - text: Answer this message for me.
+        why: AI does not know when you will come, so it makes up a time.
+      - text: Answer them just as angrily.
+        why: An angry answer only feeds the argument. Write what you offer.

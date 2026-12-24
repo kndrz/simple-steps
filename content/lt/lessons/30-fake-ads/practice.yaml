@@ -1,73 +1,32 @@
-# „Išbandykite čia“ ir „Pasitikrinkite“ 30-ajai pamokai (docs/LESSONS.md, "Try it").
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Puslapis, adresas (….example) ir
-# žmonės išgalvoti; adresas lieka toks pat. Jokių tikrų vardų ar įmonių.
-try:
-  step: 3
-  screen: browser
-  words:
-    pages:
-      - id: ad
-        address: pelnas.example
-        title: Laidų vedėjas atskleidė, kaip uždirba kas mėnesį
-        lines: ['Jokios rizikos. Vietų liko nedaug.', 'Palikite numerį – konsultantas paskambins.']
-        links:
-          - { id: form, text: Palikti savo numerį }
-          - { id: video, text: Žiūrėti vaizdo įrašą }
-  tasks:
-    - do: tap
-      target: back
-      show: ad
-      ask: Paspaudėte reklamą ir atsivėrė šis puslapis. Išeikite iš jo nieko nepalikę.
-      wrong:
-        form: Čia paliekamas numeris. Jo sukčiai ir nori.
-        video: Vaizdo įrašas tik įkalbinėja pasilikti. Išeikite iš puslapio.
-      feedback:
-        right: Išėjote nieko nepalikę. Galima ir uždaryti puslapio skirtuką.
-        again: Puslapio nuorodų nespauskite. Ieškokite rodyklės, kuri grąžina atgal.
-        hint: Rodyklė **Atgal** yra viršuje, šalia adreso.
-    - do: choose
-      show: ad
-      ask: Kam sukčiams jūsų telefono numeris?
-      options:
-        - text: Kad paskambintų ir įkalbėtų pervesti pinigų.
-          right: true
-        - text: Kad atsiųstų daugiau informacijos.
-        - text: Niekam. Numeris – dar ne pinigai.
-      feedback:
-        right: Skambina „konsultantas“, ir ne vieną kartą. Be numerio jis jūsų neras.
-        again: Numerio reikia tam, kad jums paskambintų. Tada įkalbinėja pervesti pinigų.
-        hint: Reklama prašo numerio. Pagalvokite, kas tada skambina.
-  done:
-    text: Numerio nepalikote ir iš puslapio išėjote. Tiek ir tereikia.
-    show: ad
-
-# „Pasitikrinkite“. Verčiant: atsakymų tvarka, right: ir paveikslėlio failas lieka.
+# „Pasitikrinkite“ 30 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: reklamos žodžius mokinys iškart siunčia tikram DI (2 žingsnis).
+# Reklamos, žmonės ir sumos išgalvoti: jokių tikrų vardų ar įmonių.
 check:
-  - question: Socialiniame tinkle matote reklamą. Žinomas laidų vedėjas pasakoja, kaip per mėnesį uždirbo tūkstančius. Po ja – laukelis telefono numeriui. Ką darote?
-    image:
-      src: media/shared/safety/fake-ad.svg
-      alt: Telefone – reklama, jos dalys padidintos. 1 – žmogaus nuotrauka su žvaigžde. 2 – aukštyn kylanti linija ir monetos. 3 – laukelis telefono numeriui ir mygtukas po juo.
+  - question: Kuri reklama įtartina?
     answers:
-      - text: Numerio nepalieku. Reklamą uždarau.
+      - text: „Žieminės padangos –20 % iki sekmadienio.“
+        why: 'Įprasta akcija: nei žinomo veido, nei pelno pažadų.'
+      - text: '„Garsus gydytojas: šie lašai per savaitę išgydo sąnarius. Palikite numerį.“'
         right: true
-        why: Žinomas veidas, tikras pelnas ir prašymas palikti numerį – visi trys ženklai. Be numerio jums niekas nepaskambins.
-      - text: Palieku numerį – tik pasidomėti.
-        why: Tada paskambins „konsultantas“ ir įkalbinės pervesti pinigų. Skambins ne kartą.
-      - text: Pasidalinu reklama su draugais – gal jiems pravers.
-        why: Taip reklamą pamatytų dar daugiau žmonių. Geriau pasakykite draugams, kad tai sukčiai.
-  - question: Reklamoje – vaizdo įrašas. Žinomas žmogus pats, savo balsu, kviečia investuoti. Ar tai įrodo, kad pasiūlymas tikras?
+        why: Žinomas veidas, stebuklas ir prašymas palikti numerį – netikros reklamos ženklai.
+      - text: „Kavinė Kaune ieško virėjos.“
+        why: 'Įprastas darbo skelbimas: pelno nežada, numerio neprašo.'
+  - question: 'Draugė sako: „Bet juk ji pati kalba vaizdo įraše!“ Ką atsakote?'
     answers:
-      - text: Ne. Tokį įrašą gali sukurti DI.
+      - text: Veidą ir balsą gali sukurti DI. Pažiūrėk jos oficialioje paskyroje ar svetainėje.
         right: true
-        why: DI iš tikrų įrašų sukuria naują, su tuo pačiu veidu ir balsu. Pats žmogus to niekada nesakė.
-      - text: Taip. Juk matau jo veidą ir girdžiu balsą.
-        why: Veidą ir balsą DI moka pamėgdžioti. Tikrinkite paties žmogaus ar įmonės svetainėje.
-  - question: Prieš savaitę palikote numerį, o vakar „konsultantui“ pervedėte pinigų. Dabar suprantate, kad tai sukčiai. Ką darote pirmiausia?
+        why: Sukčiai tokį įrašą sukuria iš tikrų įrašų. Jos pačios paskyroje apie tai nebus nė žodžio.
+      - text: Tada, matyt, tiesa.
+        why: 'Šiandien veidas ir balsas nieko neįrodo: DI moka sukurti abu.'
+      - text: Įnešk nedaug ir pažiūrėsi.
+        why: Ir nedaug atitektų sukčiams, o paskui jie prašytų daugiau.
+  - question: '„Konsultantas“ sako: pelną atsiimsite, kai pervesite 500 € mokestį. Ką darote?'
     answers:
-      - text: Skambinu savo bankui.
+      - text: Nepervedu ir skambinu savo bankui.
         right: true
-        why: Bankas kartais dar gali sustabdyti mokėjimą. Kuo anksčiau paskambinsite, tuo geriau.
-      - text: Pervedu dar – „konsultantas“ žada, kad tada atgausiu viską.
-        why: Taip sukčiai išvilioja pinigus antrą kartą. Nebebendraukite su jais ir skambinkite bankui.
-      - text: Niekam nesakau. Gėda.
-        why: Taip nutinka ir atsargiems žmonėms. Kol tylite, bankas nieko sustabdyti negali.
+        why: Pelno nėra. Sukčiai prašo „dar vieno mokėjimo“ vėl ir vėl.
+      - text: Pervedu – pelnas juk didesnis.
+        why: Pelno nėra. Po šio mokesčio bus kitas.
+      - text: Deruosi dėl mažesnio mokesčio.
+        why: Bet koks mokestis atitektų sukčiams. Nieko nepervesdami skambinkite bankui.

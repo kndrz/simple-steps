@@ -97,6 +97,12 @@ forks should read **Changed** and **Removed** before pulling).
   shape has no Try it, so it fired on every new lesson (36, 37 and the rewrites).
 
 ### Changed
+- **Lessons 4, 7, 9, 10, 13, 29 and 30: what a beginner's walk found before they went live.** The
+  paste steps (7, 9, 10, 13, 30) show a computer's way beside the phone's, in a new wordless drawing
+  `media/shared/chatgpt/paste-devices.svg` (the phone's paste menu, Ctrl and V on a keyboard).
+  Lesson 4's last step names both phones' keys and ends with the save key; lesson 29's careful line
+  ("codes differ, or you started nothing: Cancel") is in the step, before the code; lessons 9 and 10
+  end with the text pasted into a letter or chat to the client. Forks: translate those steps again.
 - Lessons 12 and 26 ask which device you have. A computer gets its own steps and pictures (paste with Ctrl and V,
   and the screenshot is pasted before the question is typed, so it is not lost); Android and iPhone each see only
   their own menu. Lesson 12's own-message step links to the screenshot lesson. Saved ticks follow the new steps.
@@ -125,6 +131,11 @@ forks should read **Changed** and **Removed** before pulling).
   new. The printed progress card says what it is for (forks: new `card.purpose` in `locales/`).
 - The help, explanation and "Show me how" sheets on a wider screen stand in the middle with room
   above and below.
+- Lesson 0 step 3: "Done with a step? Press Continue" for every step, its circle turns green; the
+  progress card says to keep it somewhere safe.
+- **Lesson 0, the tab step:** says what a tab is, and the drawings show which tab is which: this
+  lesson's tab carries the site's own icon, the other website's a globe; the tabs square carries
+  no number (it read as "2 1" beside marker 1). Check question 1 fits computers too.
 - **The cookie window line under an Open key is one sentence** with the key's words in it:
   `open.cookies` now takes `{key}` ("A window about cookies? Press {key}."), so each language puts
   them where its word order needs. Forks: add `{key}` to your `open.cookies`.
@@ -143,6 +154,10 @@ forks should read **Changed** and **Removed** before pulling).
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
 ### Added
+- **Lesson 40: words in another language? Take a photo and ask AI** (level Confident, topic Everyday
+  life, Android and iPhone). An example (a label from abroad, translated and explained), the learner asks
+  AI about that label, then shows it their own photo of a letter, label or menu with a ready question, then
+  asks more in the same chat. Four steps, five minutes. New skill `ai-translate`.
 - **The Do block by keyboard and screen reader.** Words to copy that fold to three lines on a phone
   unfold with a real **Show all the text** button; when copying fails, the words unfold, stay
   selected and a calm line says how to copy them by hand (a finger on a phone, Ctrl and C on a

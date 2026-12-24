@@ -1,75 +1,31 @@
-# „Išbandykite“ ir „Pasitikrinkite“ 10 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
-# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:), atsakymų tvarką,
-# right: ir paveikslėlių failus. Kliento vardas ir darbas išgalvoti. copy: – žodis, kurį jūsų kalba
-# rodo telefonas, palaikius pirštą ant žinutės. hold: true prašo palaikyti pirštą; pelei užtenka spustelėti.
-try:
-  step: 1
-  screen: messages
-  words:
-    title: Marius
-    placeholder: Žinutė
-    messages:
-      - id: mine
-        mine: true
-        text: Viskas atlikta, šildymas veikia.
-      - id: client
-        text: Šildymas vėl neveikia. Atvažiuosite rytoj?
-    copy: Kopijuoti
-  tasks:
-    - do: tap
-      hold: true
-      target: client
-      show: chat
-      ask: Palaikykite pirštą (ar spustelėkite) ant kliento žinutės.
-      wrong:
-        mine: Tai jūsų žinutė. Palaikykite pirštą ant kliento žinutės kairėje.
-      feedback:
-        right: Žinutė pažymėta, atsivėrė meniu.
-        again: Kliento žinutė yra kairėje.
-        hint: Palaikykite pirštą ant žinutės, kuri prasideda žodžiais Šildymas vėl neveikia.
-    - do: tap
-      target: copy
-      show: menu
-      ask: Pasirinkite **Kopijuoti**.
-      feedback:
-        right: Tai Kopijuoti. Čia tik bandymas, todėl nieko nenukopijuota.
-        again: Kopijuoti yra meniu po žinute.
-        hint: Paspauskite eilutę su žodžiu Kopijuoti ir dviem lapeliais.
-  done:
-    text: 'Dabar tikrai: palaikykite pirštą ant savo kliento žinutės ir pasirinkite **Kopijuoti**.'
-    show: chat
-
+# „Pasitikrinkite“ 10 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: atsakymą mokinys iškart rašo su tikru DI (2–3 žingsniai).
 check:
-  - question: Klientas atsiuntė ilgą, piktą žinutę. Ką duodate DI?
-    image:
-      src: media/shared/phone/copy-message.svg
-      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant kliento žinutės, po ja atsirado meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
+  - question: 'Parašėte DI: „galiu ketvirtadienį“. O jo atsakyme: „Atvažiuosiu rytoj ir grąžinsiu pinigus.“ Ką darote?'
     answers:
-      - text: Kliento žinutę, o po ja – ką noriu atsakyti.
+      - text: Taisau abu pažadus.
         right: true
-        why: DI reikia abiejų. Ką atsakyti, sakote jūs, o DI tai pasako mandagiai.
-      - text: Tik kliento žinutę.
-        why: Tada atsakymą sugalvos DI ir gali pažadėti, ko negalite. Pridėkite savo žodžius.
-      - text: Tik „Parašyk mandagų atsakymą.“
-        why: DI nežino, į ką atsakyti. Įklijuokite kliento žinutę ir parašykite, ką norite atsakyti.
-  - question: DI parašėte „ketvirtadienį, ne anksčiau“. Atsakyme – antradienis. Ką darote?
+        why: Atsakymas išeis jūsų vardu. DI pridėjo du pažadus, kurių nedavėte.
+      - text: Siunčiu, nes skamba mandagiai.
+        why: Mandagu, bet netiesa. Klientas lauks jūsų rytoj ir pinigų.
+      - text: Pakeičiu „rytoj“ į ketvirtadienį.
+        why: Lieka pažadas grąžinti pinigus. Ištrinkite ir jį, įrašykite ketvirtadienį.
+  - question: Įklijavote tik kliento žinutę ir parašėte „atsakyk“. Kas gali nutikti?
     answers:
-      - text: Parašau „Ketvirtadienį, ne antradienį.“ ir gaunu naują atsakymą.
+      - text: DI pats sugalvos, ką pažadėti.
         right: true
-        why: Atsakymas išeis jūsų vardu. Prieš siųsdami patikrinkite datas, kainas ir pažadus.
-      - text: Siunčiu. Susitarsiu telefonu.
-        why: Klientas lauks jūsų antradienį. Pataisykite prieš siųsdami.
-      - text: Siunčiu. DI turbūt žino, ką daro.
-        why: Kada galite atvažiuoti, žinote tik jūs. DI gali pridėti to, ko nesakėte.
-  - question: Klientas labai piktas, jūs irgi. Kada siunčiate atsakymą?
-    image:
-      src: media/shared/explain/interpreter.svg
-      alt: Trys žmonės iš eilės. Pirmasis kalba dygliuotu kalbos burbulu. Pagalbininkas viduryje perduoda tą patį trečiajam lygiu burbulu su tvarkingomis eilutėmis.
+        why: DI nežino, ką galite. Visada prirašykite, ką norite atsakyti.
+      - text: Nieko. DI žino mano grafiką.
+        why: Jūsų grafiko DI nežino. Parašykite patys, kada galite.
+      - text: DI atsisakys atsakyti.
+        why: Neatsisakys. Atsakys, bet pats sugalvos, ką žadėti.
+  - question: Klientas piktai rašo, kad vėluojate. Ką prirašote po jo žinute?
     answers:
-      - text: Paruošiu dabar, o išsiųsiu po valandos.
+      - text: 'Atsiprašau, atvyksiu 15 val.'
         right: true
-        why: Po valandos perskaitysite ramia galva. Dar galėsite pakeisti žodį.
-      - text: Iš karto, kol karšta.
-        why: Greitai – gerai, piktai – ne. Paruoškite dabar, išsiųskite po valandos.
-      - text: Niekada. Piktų klientų geriau nekalbinti.
-        why: Tyla padėtį tik pablogina. Trumpas, mandagus atsakymas po valandos veikia geriau.
+        why: DI žino, ką atsakyti, ir parašo tai ramiai.
+      - text: Atsakyk jam į šią žinutę.
+        why: DI nežino, kada atvyksite, todėl pats sugalvos laiką.
+      - text: Atsakyk jam taip pat piktai.
+        why: Piktas atsakymas tik įžiebs ginčą. Parašykite, ką siūlote.
