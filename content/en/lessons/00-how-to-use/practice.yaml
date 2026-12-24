@@ -23,12 +23,12 @@ check:
         why: Nothing here can break. **Stuck?** at the top gets you help.
       - text: Wait. Help pops up after a while.
         why: Nothing here pops up by itself, and nothing has a timer. Press **Stuck?** at the top.
-  - question: Yesterday you stopped halfway. Today you open the website on the same phone. How do you go on?
+  - question: Yesterday you stopped halfway. Today you open the website on the same phone or computer. How do you carry on with the lesson?
     answers:
       - text: On the home page, press **Continue where you stopped**.
         right: true
-        why: On this phone the website remembers which steps you have seen. You don't need to do anything.
+        why: On the same device the website remembers which steps you have seen. You don't need to do anything.
       - text: Make an account first.
-        why: No account needed. On this phone the website remembers by itself.
+        why: No account needed. On the same device the website remembers by itself.
       - text: Start the lesson again. The website forgot.
-        why: It did not forget. On this phone it remembers which steps you have seen.
+        why: It did not forget. On the same device it remembers which steps you have seen.

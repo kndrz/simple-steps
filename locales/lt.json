@@ -293,7 +293,7 @@
     "shotHow": "Kaip padaryti ekrano kopiją?",
     "ask": "Nukopijuokite šį klausimą.",
     "openAi": "Atidarykite „{name}“. Įklijuokite klausimą, pridėkite nuotrauką ir išsiųskite.",
-    "askText": "Darau pamokos „{lesson}“ žingsnį „{step}“. Nuotraukoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.",
+    "askText": "Darau pamoką „{lesson}“, esu žingsnyje „{step}“. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.",
     "person": "Arba paprašykite žmogaus",
     "inStep": "Šiame žingsnyje",
     "askAi": "Vis dar neaišku? Paklauskite DI",
