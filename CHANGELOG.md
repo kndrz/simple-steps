@@ -53,6 +53,10 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- **Lesson 44: scan a QR code** (level Everyday, topic Your device, Android and iPhone). Point the
+  camera at the code, read the address in the link, and only then open it; a code on a street machine
+  that asks for your card is a scam sign. Three steps, three minutes, three check questions. New skill
+  `scan-qr`, three wordless drawings in `media/shared/qr/`.
 - **Plural forms in UI strings**, for any language: `{n, plural, one {# person} other {# people}}`
   (the plural part of ICU MessageFormat), picked with `Intl.PluralRules` on the pages and in their
   scripts (`src/lib/strings.ts` › `formatMessage`). Five strings use it (`who.full`, `who.nameHint`,

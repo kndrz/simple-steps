@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 44 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys kodą nuskenuoja savo telefonu (2–3 žingsniai).
+check:
+  - question: Kavinės meniu – QR kodas. Ką darote su telefonu?
+    answers:
+      - text: Atveriu kamerą ir nukreipiu ją į kodą.
+        right: true
+        why: Kamera kodą perskaito pati ir parodo nuorodą.
+      - text: Nufotografuoju kodą ir nusiunčiu sau.
+        why: Fotografuoti nereikia. Užtenka nukreipti kamerą.
+      - text: Atsisiunčiu specialią programėlę.
+        why: Daugumoje telefonų kamera kodą skaito pati.
+  - question: Kamera parodė nuorodą, bet adresas ilgas, keistas ir nepanašus į kavinės. Ką darote?
+    answers:
+      - text: Paspaudžiu. Juk kodas buvo ant meniu.
+        why: Kodą galėjo kas nors užklijuoti. Keistas adresas – ženklas sustoti.
+      - text: Nespaudžiu ir paklausiu padavėjo.
+        right: true
+        why: Padavėjas žino, kur veda tikras meniu.
+      - text: Paspaudžiu ir įvedu kortelės duomenis, jei prašys.
+        why: Kortelės duomenų niekada neveskite puslapyje iš nežinomo kodo.
+  - question: Ant stovėjimo automato užklijuotas lipdukas su QR kodu ir užrašu „Mokėkite čia“. Ką darote?
+    answers:
+      - text: Nuskenuoju ir sumoku per atsivėrusį puslapį.
+        why: Tokius lipdukus klijuoja sukčiai. Puslapis gali pavogti kortelės duomenis.
+      - text: Moku pačiame automate arba oficialioje stovėjimo programėlėje.
+        right: true
+        why: Taip mokate tikram savininkui, ne svetimam lipdukui.
+      - text: Nuskenuoju ir parodau kodą draugui.
+        why: Kodas lieka tas pats. Mokėkite automate ar oficialioje programėlėje.
