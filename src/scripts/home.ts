@@ -62,6 +62,11 @@ if (root) {
     }));
     const walk = shown.filter((l) => !l.draft);
     const byId = new Map(walk.map((l) => [l.id, l]));
+    // "What you can learn here": a finished lesson says so, as on its card in the lists.
+    for (const link of root.querySelectorAll<HTMLElement>('[data-home-lesson]')) {
+      const tick = link.parentElement?.querySelector<HTMLElement>('[data-home-done]');
+      if (tick) tick.hidden = byId.get(link.dataset.homeLesson ?? '')?.status.state !== 'finished';
+    }
     // The one "next lesson" rule, the same as the lesson lists' marker and the end of a lesson.
     const nextId = nextLessonId(walk, progress, (id) => byId.get(id)?.status.state === 'finished');
     const next = nextId === undefined ? undefined : byId.get(nextId);

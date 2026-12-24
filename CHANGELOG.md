@@ -12,6 +12,10 @@ forks should read **Changed** and **Removed** before pulling).
   AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
+- Home's lists of lessons show "Done" with a tick after a finished lesson, as the lists do. With
+  nothing begun, My progress no longer offers "Practise what you learned" or a card to print ("I
+  have a card" stays), and the card page shows no square code or Print key. On a phone the footer's
+  Copy key no longer sits glued under the email address.
 - **"Continue" after every step opens the questions.** A lesson whose steps are all done but whose
   questions page was left before "Finish the lesson" is "Steps done, the questions are left" on My
   progress, the card, the lists and its cover, and every "Continue" opens its questions (it said
