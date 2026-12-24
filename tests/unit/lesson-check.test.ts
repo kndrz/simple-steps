@@ -1593,7 +1593,7 @@ describe('the test lessons of npm run devices-e2e', () => {
       return typeof quotes === 'string' ? quotes : undefined;
     },
     // The word lists the build passes too (src/lib/content.ts): without them a rule of an optional
-    // list (touchWords, cookieWindows …) showed on these lessons only at the end of the gate.
+    // list (cookieWindows, offWords …) showed on these lessons only at the end of the gate.
     openWords: (lang) => openWordsOf(localeFiles[lang] as Parameters<typeof openWordsOf>[0]),
     textBudget: (lang) => textBudgetOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
     patternStrict: (lang) => patternStrictOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),

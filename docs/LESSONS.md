@@ -416,15 +416,13 @@ open with the Open button; addresses are practised in Try it.**
   ("What you look for goes in the address bar"): rule `open` (review round clear-r2).
 - **The first visit.** A stranger to a site sees more than its regulars: Google, signed out in the
   EU, first covers its page with a window about cookies („Prieš pereinant į „Google““, "Before you
-  continue to Google"). A step whose Open key goes to such a site names the window's key in bold
-  in its text, in sight (the folded tip comes too late: the learner presses the key first), and so
-  does a line of a short version with that key ("A window about cookies
-  opens first? Press **Reject all**."). The sites and their keys are `meta.cookieWindows` of
-  `locales/<lang>.json` (rule `first-visit`, an error; review round clear-r2). A regular sees
-  something else again, and that needs a line in sight too: a phone already signed in to Google
-  opens the inbox at **Open gmail.com**, an account page (myaccount.google.com) asks for the
-  password first. A sign-up step says, in sight, where its code or link arrives (the mailbox, a
-  text message) before the next thing to type.
+  continue to Google"). The Open key to such a site names the window's key itself ("A window about
+  cookies? Press **Reject all**"; the sites and their keys are `meta.cookieWindows` of
+  `locales/<lang>.json`), so the step need not. A regular sees something else again: a phone
+  already signed in to Google opens the inbox at **Open gmail.com**, an account page
+  (myaccount.google.com) asks for the password first; such rare cases go in **Stuck?**. A sign-up
+  step says, in sight, where its code or link arrives (the mailbox, a text message) before the next
+  thing to type.
 - **Another app** (the email app, WhatsApp, the phone's camera, a texted code): `away: true` on the
   step. The player shows a card once, on the first step of a lesson that sends the learner out:
   "Keep this lesson open: do it in a new tab or in the app, then come back here"
@@ -445,14 +443,11 @@ open with the Open button; addresses are practised in Try it.**
   `away: browser`. Any tab opens them, this lesson's too, so the step is not "in the Wikipedia
   tab" that an earlier Open key opened: no card and no line about tabs, and the site's part ends
   there (lesson 21, switch it off).
-- **A step only a phone can do** ("hold a finger on the text", "choose the camera") in a lesson for
-  computers too says what to do on a computer, in its text or warning, in sight (the tip waits
-  folded, and a reader at a computer stops at the first line that does not fit): "On a computer,
-  select the text with the mouse, then press Ctrl and C"; "On a computer? Take the photo with your
-  phone and do these steps there". Rule `touch`, an error in a published lesson (`meta.touchWords`
-  and `meta.computerWords` of the language, [TRANSLATING.md](TRANSLATING.md#the-sites-own-words)).
-- **Ctrl on a Mac is Cmd.** Better still, give the Mac its own version of the step (`only: [mac]`)
-  so each learner reads their own keys.
+- **A step only a phone can do** ("hold a finger on the text", "choose the camera") is written for
+  the phones (`only:`), with the computer's own version beside it; the computer's keys never stand
+  in a phone's step ([One lesson, several devices](#one-lesson-several-devices)).
+- **Ctrl on a Mac is Cmd.** Give the Mac its own version of the step (`only: [mac]`) so each
+  learner reads their own keys.
 
 **Both ways between the tabs, on every step.** Back is never a way back. On a phone, Back on the
 first page of a tab a link opened closes that tab (table below): the lesson shows, but the next
