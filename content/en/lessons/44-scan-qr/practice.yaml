@@ -24,8 +24,8 @@ check:
     answers:
       - text: I scan it and pay on the page that opens.
         why: Scammers put up stickers like that. The page may steal your card details.
-      - text: I pay at the machine itself or in the official parking app.
+      - text: I pay at the machine or in the official app.
         right: true
         why: That way you pay the real owner, not a stranger's sticker.
-      - text: I scan it and show the code to a friend.
-        why: The code stays the same. Pay at the machine or in the official app.
+      - text: I scan it, but pay only if the page looks real.
+        why: A fake page can look just like the real one. Pay at the machine or in the app.

@@ -57,6 +57,6 @@ steps:
     image:
       src: media/shared/qr/qr-link.svg
       alt: 'Telefono kamera rodo QR kodą, po juo – nuoroda su gaublio ženklu ir adresu example.com. Dešinėje nuoroda padidinta ir apibrėžta (1).'
-    warning: Kodą ant stovėjimo automato ar skelbimo gali užklijuoti sukčiai. Puslapis prašo kortelės? Mokėkite tik oficialioje programėlėje ar pačiame automate.
+    warning: Kodą ant automato gali užklijuoti sukčiai. Prašo kortelės? Mokėkite tik oficialioje programėlėje.
 ---
 Kitą kartą meniu, bilietą ar instrukciją atidarysite akimirksniu. Tik visada pirma perskaitykite adresą.

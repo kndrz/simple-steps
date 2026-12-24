@@ -24,8 +24,8 @@ check:
     answers:
       - text: Nuskaitau ir sumoku per atsivėrusį puslapį.
         why: Tokius lipdukus klijuoja sukčiai. Puslapis gali pavogti kortelės duomenis.
-      - text: Moku pačiame automate arba oficialioje stovėjimo programėlėje.
+      - text: Moku automate arba oficialioje programėlėje.
         right: true
         why: Taip mokate tikram savininkui, ne svetimam lipdukui.
-      - text: Nuskaitau ir parodau kodą draugui.
-        why: Kodas lieka tas pats. Mokėkite automate ar oficialioje programėlėje.
+      - text: Nuskaitau, bet moku, tik jei puslapis atrodo tikras.
+        why: Netikras puslapis gali atrodyti kaip tikras. Mokėkite automate ar programėlėje.

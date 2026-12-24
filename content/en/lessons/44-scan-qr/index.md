@@ -14,7 +14,7 @@
 # example.com is an example address.
 id: 44-scan-qr
 status: published
-translatedFrom: {lang: lt, source: "30674d4edaef", practice: "515f2908a9fe"}
+translatedFrom: {lang: lt, source: "588004f1ff2a", practice: "c6fe9eb162ba"}
 order: 120
 group: device
 reviewed: 2026-12-24
@@ -57,6 +57,6 @@ steps:
     image:
       src: media/shared/qr/qr-link.svg
       alt: 'The phone camera shows a QR code with a link under it: a globe sign and the address example.com. On the right, the link enlarged and ringed (1).'
-    warning: Scammers can stick their own code on a parking meter or a poster. The page asks for your card? Pay only in the official app or at the machine itself.
+    warning: Scammers can stick their own code on a machine. It asks for your card? Pay only in the official app.
 ---
 Next time you'll open a menu, a ticket or instructions in a moment. Just always read the address first.
