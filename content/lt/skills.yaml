@@ -3,12 +3,15 @@ names:
   this-website: Susigaudyti šioje svetainėje
   type-text: Rašyti laukelyje ir ištaisyti klaidą
   take-photo: Nufotografuoti, patikrinti ir nusiųsti nuotrauką
+  free-space: Atlaisvinti vietos telefone
   photo-backup: Įjungti nuotraukų atsarginę kopiją
   text-size: Pasididinti raides telefone
+  install-app: Įsidiegti programėlę iš telefono parduotuvės
   web-search: Ieškoti internete ir praleisti reklamas
   connect-wifi: Prisijungti prie „Wi-Fi“
   buy-ticket: Nusipirkti bilietą internetu
   find-way: Rasti kelią su telefono žemėlapiu
+  book-doctor: Rasti laisvą laiką pas gydytoją ir užsiregistruoti internetu
   email-address: Turėti savo el. pašto adresą
   login-code: Prisijungti su el. paštu atsiųstu kodu
   strong-password: Susikurti sunkiai atspėjamą slaptažodį
@@ -17,6 +20,7 @@ names:
   check-shop: Patikrinti, ar internetinė parduotuvė tikra
   confirm-on-phone: Prisijungti ir patvirtinti programėle telefone
   copy-paste: Nukopijuoti tekstą ir įklijuoti jį kitur
+  video-call: Paskambinti su vaizdu
   ask-ai: Užduoti klausimą DI
   ai-limits: Žinoti, kur DI klysta
   ai-private-data: Žinoti, ko nesakyti DI
