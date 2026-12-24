@@ -53,6 +53,9 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- **Lesson 47: turn on the flashlight on your phone** (level Start, topic Your device, Android and
+  iPhone). Swipe down (from the top, or the top right corner on iPhone), press the flashlight sign, press it
+  again to turn it off. Two steps, two minutes, with three check questions. New skill `flashlight`.
 - **Plural forms in UI strings**, for any language: `{n, plural, one {# person} other {# people}}`
   (the plural part of ICU MessageFormat), picked with `Intl.PluralRules` on the pages and in their
   scripts (`src/lib/strings.ts` › `formatMessage`). Five strings use it (`who.full`, `who.nameHint`,
