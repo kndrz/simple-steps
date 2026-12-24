@@ -2,13 +2,13 @@
 # „Išbandykite“ ekrano nėra: praktika – pats pamokos puslapis (kopija daroma čia, 2 žingsnis ją parodo).
 # Verčiant: verskite žodžius; atsakymų tvarką ir right: palikite.
 check:
-  - question: Norite parodyti DI ar artimam žmogui, ką matote telefone ar kompiuteryje. Kas greičiausia?
+  - question: Norite parodyti DI ar artimam žmogui, ką matote telefone. Kas greičiausia?
     answers:
       - text: Padaryti ekrano kopiją ir ją nusiųsti.
         right: true
         why: Kopijoje matyti tas pats, ką matote jūs. Nieko nereikia aprašinėti.
-      - text: Nufotografuoti ekraną kitu telefonu ar fotoaparatu.
-        why: Taip irgi galima, bet ilgiau, o nuotrauka būna neryški. Ekrano kopija ryški ir padaroma akimirksniu.
+      - text: Nufotografuoti telefoną kitu telefonu.
+        why: Taip irgi galima, bet ilgiau, o nuotrauka būna neryški. Ekrano kopija aiški ir paprasta.
       - text: Perrašyti viską, kas parašyta ekrane.
         why: Tai ilgai ir lengva suklysti. Ekrano kopija parodo viską iš karto.
   - question: Padarėte ekrano kopiją telefone. Kur ją rasite?
@@ -19,6 +19,6 @@ check:
       - text: Niekur, ji dingsta.
         why: Nedingsta. Telefonas ją išsaugo nuotraukose.
       - text: Laiškuose.
-        why: Laišku ji savaime neišsiunčiama. Ji išsaugoma nuotraukose.
+        why: Laiškais ji pati nesiunčiama. Ji laukia nuotraukose.
 
-own: Kai kitą kartą norėsite kam nors parodyti, ką matote ekrane, padarykite ekrano kopiją.
+own: Kai kitą kartą norėsite ką nors parodyti ekrane, padarykite ekrano kopiją.

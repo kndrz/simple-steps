@@ -30,9 +30,9 @@ platforms: [android, iphone, windows, mac]
 short:
   - „Android“ telefone vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.
   - „iPhone“ telefone vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.
-  - „Windows“ kompiuteryje laikydami nuspaustus „Windows“ ir Shift klavišus, paspauskite S, tada pele apveskite ekraną.
-  - „Mac“ kompiuteryje, laikydami Control, Shift ir Cmd, paspauskite 3.
-  - Telefone kopija išsaugoma tarp nuotraukų. Kompiuteryje ją įklijuokite paspaudę Ctrl ir V („Mac“ – Cmd ir V).
+  - „Windows“ kompiuteryje laikykite „Windows“ klavišą ir Shift ir paspauskite S, tada pele apveskite ekraną.
+  - „Mac“ kompiuteryje laikykite Control, Shift ir Cmd ir paspauskite 3.
+  - Telefone kopija atsiranda nuotraukose. Kompiuteryje ją įklijuokite su Ctrl ir V („Mac“ – Cmd ir V).
 explain:
   diagram: flow
   parts: [smartphone, {show: camera, look: amber}, helper]
@@ -46,19 +46,19 @@ steps:
     only: [android]
     away: none
     text: |
-      Pabandykite nufotografuoti šį puslapį.
+      Pabandykite su šiuo puslapiu.
 
-      Vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus ir atleiskite. Ekranas mirkteli: kopija išsaugota tarp nuotraukų.
+      Vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus ir atleiskite. Ekranas mirkteli: kopija jau jūsų nuotraukose.
     image:
       src: media/shared/basics/screenshot-android.svg
       alt: „Android“ telefono viršus iš priekio. Dešiniajame krašte apibrėžti du mygtukai – ilgo garsumo mygtuko apatinis galas ir po juo trumpas maitinimo mygtukas.
-    tip: Nieko neįvyko? Kelias sekundes palaikykite nuspaudę maitinimo mygtuką, tada paspauskite **Ekrano kopija**.
+    tip: Nieko neįvyko? Palaikykite maitinimo mygtuką kelias sekundes ir paspauskite **Ekrano kopija**.
   - title: Padarykite ekrano kopiją
     kind: do
     only: [iphone]
     away: none
     text: |
-      Pabandykite nufotografuoti šį puslapį.
+      Pabandykite su šiuo puslapiu.
 
       Vienu metu paspauskite šoninį ir garsumo didinimo mygtukus ir iškart atleiskite. Kopija užėmė visą ekraną? Viršuje paspauskite varnelę, tada **Išsaugoti programoje „Nuotraukos“**.
     image:
@@ -66,15 +66,15 @@ steps:
       alt: „iPhone“ viršus iš priekio. Apibrėžti du mygtukai – garsumo didinimo mygtukas kairiajame krašte ir šoninis mygtukas dešiniajame.
       marked: [šoninį, garsumo didinimo]
       unmarked: {Išsaugoti programoje „Nuotraukos“: later}
-    tip: Maža kopija ekrano kampe išsisaugo pati. „iPhone“ su apvaliu pradžios mygtuku? Vienu metu paspauskite pradžios ir šoninį mygtukus.
+    tip: Maža kopija ekrano kampe išsisaugo pati. „iPhone“ su apvaliu pradžios mygtuku – vienu metu paspauskite pradžios ir šoninį mygtukus.
   - title: Padarykite ekrano kopiją
     kind: do
     only: [windows]
     away: none
     text: |
-      Pabandykite nufotografuoti šį puslapį.
+      Pabandykite su šiuo puslapiu.
 
-      Laikydami nuspaustus „Windows“ ir Shift klavišus, paspauskite S (1). Ekranas pritemsta. Laikydami pelės mygtuką, apveskite puslapį (2) ir atleiskite. Kopiją kompiuteris įsimena pats.
+      Laikykite „Windows“ klavišą ir Shift ir paspauskite S (1). Ekranas pritemsta. Laikydami pelės mygtuką, apveskite puslapį (2) ir atleiskite. Kopiją kompiuteris įsimena pats.
     image:
       src: media/shared/basics/screenshot-windows.svg
       alt: 'Klaviatūra ir ekranas. 1 – apibrėžti klavišai S, Shift ir „Windows“ klavišas su keturiais langeliais. 2 – pritemusiame ekrane pele apvestas plotas, jo kampe apibrėžta rodyklė.'
@@ -83,9 +83,9 @@ steps:
     only: [mac]
     away: none
     text: |
-      Pabandykite nufotografuoti šį puslapį.
+      Pabandykite su šiuo puslapiu.
 
-      Laikydami Control, Shift ir Cmd, paspauskite 3. Ekrane niekas nepasikeičia, bet „Mac“ įsimena viso ekrano kopiją.
+      Laikykite Control, Shift ir Cmd ir paspauskite 3. Ekrane niekas nepasikeičia, bet „Mac“ įsimena viso ekrano kopiją.
     image:
       src: media/shared/basics/screenshot-mac.svg
       alt: „Mac“ klaviatūros dalis. Apibrėžti keturi klavišai – skaičius 3 viršuje ir Shift, Control bei Cmd apačioje.
@@ -99,4 +99,4 @@ steps:
       Matote šį puslapį? Pavyko.
     tip: '„iPhone“ gali paklausti, iš kur imti: pasirinkite nuotraukų biblioteką. Kopijos nėra? Grįžkite atgal ir padarykite ją dar kartą.'
 ---
-Ekrano kopijos telefone lieka tarp kitų nuotraukų. Nereikalingas galite ištrinti.
+Telefono kopijos lieka nuotraukose, kaip ir kitos nuotraukos. Nereikalingą galite ištrinti.

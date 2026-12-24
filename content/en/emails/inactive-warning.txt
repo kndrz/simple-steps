@@ -4,7 +4,7 @@ Hello,
 
 You saved your progress on {{site.name}} with this email address, but you have not logged in for about {MONTHS} months.
 
-To protect your privacy, we will delete your account in {DAYS} days: your email address and the list of lesson steps you finished.
+To protect your privacy, we will delete your account in {DAYS} days: your email address, the tasks you completed and the lessons you finished.
 
 Do you want to keep it? Just log in once:
 {{site.home}}save/

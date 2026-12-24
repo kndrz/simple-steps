@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "9be11a720347", practice: "220c76b97ffd"}
+translatedFrom: {lang: lt, source: "dcbbf5c830d2", practice: "220c76b97ffd"}
 countryChecked: [step 4 tip]
 order: 12
 group: safe
@@ -20,8 +20,8 @@ uses: [copy-paste, ask-ai, spot-scam]
 #   window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (step 3, rule first-visit).
 # Pictures of the AI app are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/).
 short:
-  - Got a strange message? Do not press anything in it.
-  - 'Press **Open chatgpt.com** below. Paste the message, or add a screenshot of it, and ask: “Is this a scam?”'
+  - Got a strange message? Press nothing in it.
+  - 'Press **Open chatgpt.com** below. Paste the message or a screenshot of it and ask: “Is this a scam?”'
   - 'Does it ask for money? Call your bank or the company yourself before you pay.'
 open: https://chatgpt.com
 explain:
@@ -58,7 +58,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      At the start of its answer, AI says if it is a scam, and why.
+      At the start, AI says if it is a scam, and why.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: |
       I got this message. Is it a scam?
@@ -68,13 +68,13 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
     tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
-  - title: Now, a message of your own
+  - title: Now, a message of yours
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Find a strange message and take a screenshot of it. Do not send codes or passwords.
     prompt: Is this a scam? What looks suspicious here, and what should I do?
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the screenshot, paste the question, then press the arrow.
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the screenshot, paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'

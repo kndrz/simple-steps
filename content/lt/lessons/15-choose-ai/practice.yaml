@@ -20,7 +20,7 @@ check:
       - text: Uždarau pasiūlymą mažu kryželiu arba „Ne dabar“.
         right: true
         why: Mokytis užtenka nemokamos versijos. Jai banko kortelės niekada nereikia.
-      - text: Įvedu kortelės duomenis. Atšaukti galėsiu vėliau.
+      - text: Įvedu kortelę. Atšaukti galėsiu vėliau.
         why: Nėra reikalo jos duoti. Nemokamai versijai kortelės niekada nereikia.
       - text: Sumoku už mėnesį, kad atsakymai būtų geresni.
         why: Mokytis ir kasdien klausti užtenka nemokamos versijos.

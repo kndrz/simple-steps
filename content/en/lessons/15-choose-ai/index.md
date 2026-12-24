@@ -31,7 +31,7 @@
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "c5a53acfc7c5", practice: "c4dc63a7d295"}
+translatedFrom: {lang: lt, source: "22ee41651817", practice: "60a48f408d7b"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -45,8 +45,8 @@ teaches: [choose-ai-app]
 reviewed: 2026-12-20
 short:
   - For a beginner the four big AI apps do much the same. Pick one and start. You can change at any time.
-  - 'Rather not compare? [Start with ChatGPT](lesson:16-chatgpt). It is the best known, and in many countries it works without an account.'
-  - Do you have a Google account (an Android phone, Gmail)? Choose [Gemini](lesson:17-gemini). Do you sign in to Windows or Outlook? Choose [Copilot](lesson:19-copilot).
+  - 'You do not want to compare? [Start with ChatGPT](lesson:16-chatgpt). It is the best known, and in many countries it works without an account.'
+  - You have a Google account (an Android phone, Gmail)? Choose [Gemini](lesson:17-gemini). You sign in to Windows or Outlook? Choose [Copilot](lesson:19-copilot).
   - The free version is enough. Close every offer to pay.
   - In any of them, switch off the settings that let the app learn from your chats and remember them.
 explain:
@@ -72,11 +72,11 @@ steps:
     image:
       src: media/shared/ai-basics/choose-alike.svg
       alt: 'Four phones side by side. Each shows the same kind of AI app; only the name at the top differs: ChatGPT, Gemini, Claude, Copilot.'
-    tip: There are more AI apps than these four, and they all work in a similar way. Once you know one, you can use any of them.
+    tip: There are more AI apps than these four, and they work in the same way. Once you know one, you can use any of them.
   - title: 'The quick answer: start with ChatGPT'
     kind: read
     text: |
-      Rather not compare? Start with ChatGPT.
+      You do not want to compare? Start with ChatGPT.
 
       It is the best known, so people around you can often help. In many countries you can also try it without an account: open the website, type a question, read the answer.
 
@@ -145,7 +145,7 @@ steps:
     text: |
       Press **Open copilot.com** and ask exactly the same question. A strip about cookies? Press **Reject**.
 
-      Do you see “Sign into Copilot”? Press nothing there: stay with ChatGPT and press **Finish**. You don't see it? Choose the app whose answer you understood at once.
+      You see “Sign into Copilot”? Press nothing there: stay with ChatGPT and press **Finish**. Otherwise choose the app whose answer you understood at once.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: The same question, ringed at the top, with arrows to two phones. Each shows a different answer. Neither one is marked. You choose.

@@ -37,7 +37,7 @@
     "start": "Pradėti čia",
     "featured": "Pradėkite iš karto: {title}",
     "startHint": "Pirmiausia pasirinkite, ko norite išmokti.",
-    "startTry": "Pradėti čia: išbandykite",
+    "startTry": "Pradėti čia: išbandyti",
     "tryHint": "Pirmoji užduotis: {title}.",
     "allLessons": "Visos pamokos",
     "noAccount": "Be paskyros ir be slaptažodžio.",
@@ -169,7 +169,7 @@
     "didItNext": "Toliau",
     "didItFinish": "Baigti",
     "skip": "Praleisti šį žingsnį",
-    "skipHint": "Pereisite prie kito žingsnio, šio nepažymėję.",
+    "skipHint": "Eina toliau, šio žingsnio nepažymėjus.",
     "praise": "Gerai.",
     "zoom": "Padidinti paveikslėlį",
     "zoomWhole": "Rodyti visą paveikslėlį",
@@ -187,7 +187,7 @@
   },
   "comeBack": {
     "title": "Darote tai šiame telefone ar kompiuteryje?",
-    "text": "Šią pamoką palikite atvertą: veiksmus atlikite naujame skirtuke ar programėlėje, tada grįžkite čia.",
+    "text": "Šią pamoką palikite atvertą: darykite naujame skirtuke ar programėlėje, tada grįžkite čia.",
     "how": "Kaip grįžti čia",
     "close": "Supratau"
   },
@@ -243,7 +243,7 @@
         "2": "Paspauskite šios pamokos skirtuką (2).",
         "3": "Į svetainę pereisite taip pat: paspauskite jos skirtuką (3).",
         "4": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite naršyklę (4).",
-        "note": "Naudojate „Samsung Internet“ arba adreso eilutė yra apačioje? Tada ir kvadratėlis su skaičiumi yra apačioje.",
+        "note": "Jei naudojate „Samsung Internet“ arba adreso eilutė yra apačioje, kvadratėlis su skaičiumi taip pat bus apačioje.",
         "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Į pamoką grįšite perbraukę nuo kairiojo arba dešiniojo ekrano krašto."
       },
       "androidSamsung": {
@@ -292,7 +292,7 @@
     "shot": "Padarykite ekrano kopiją ten, kur įstrigote.",
     "shotHow": "Kaip padaryti ekrano kopiją?",
     "ask": "Nukopijuokite šį klausimą.",
-    "openAi": "Atidarykite „{name}“. Įklijuokite klausimą, pridėkite ekrano kopiją ir išsiųskite.",
+    "openAi": "Atidarykite „{name}“. Įklijuokite klausimą, pridėkite nuotrauką ir išsiųskite.",
     "askText": "Darau pamoką „{lesson}“, esu žingsnyje „{step}“. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.",
     "person": "Arba paprašykite žmogaus pagalbos",
     "inStep": "Šiame žingsnyje",
@@ -484,7 +484,7 @@
     "yourData": "Jūsų duomenys",
     "download": "Atsisiųsti mano duomenis",
     "downloadHint": "Failas su viskuo, ką ši svetainė apie jus saugo.",
-    "exportAbout": "Viskas, ką ši svetainė apie jus saugo. 0 žingsnis: pasiekėte pamokos pabaigą. Kiti žingsniai: užduotys, kurias pažymėjote „Padariau“ („undone“: vėliau žymėjimą nuėmėte).",
+    "exportAbout": "Viskas, ką ši svetainė apie jus saugo. 0 žingsnis: pasiekėte pamokos pabaigą. Kiti žingsniai: užduotys, kurias pažymėjote paspaudę „Toliau“ („undone“: vėliau žymą nuėmėte).",
     "deleteDevice": "Ištrinti mano pažangą šiame įrenginyje",
     "deleteDeviceAsk": "Ar tikrai? Žingsniai, baigti šiame įrenginyje, dings.",
     "deleteDeviceYes": "Taip, ištrinti",
@@ -520,7 +520,7 @@
     "deleteAsk": "Ištrinti paskyrą dabar? Iš karto ištrinsime jūsų el. pašto adresą ir išsaugotą pažangą. To atšaukti negalima. Pažanga šiame įrenginyje liks. Atspausdintoje kortelėje esantys žodžiai su paskyra nesusieti: jie nustoja veikti, jei {months} mėn. niekas jais nesinaudoja.",
     "deleteYes": "Taip, ištrinti mano paskyrą",
     "accountDeleted": "Paskyra ištrinta. Jūsų el. pašto adresą pašalinome iš savo serverio. Iš senų atsarginių kopijų jis dings, kai jos bus atnaujintos – kada, rašoma privatumo puslapyje.",
-    "privacy": "Saugome tik jūsų el. pašto adresą, užduotis, pažymėtas „Padariau“, ir baigtas pamokas.",
+    "privacy": "Saugome tik jūsų el. pašto adresą, atliktas užduotis ir baigtas pamokas.",
     "privacyLink": "Kaip saugome jūsų duomenis",
     "busy": "Palaukite akimirką…",
     "err": {

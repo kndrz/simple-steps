@@ -40,7 +40,7 @@ steps:
     text: |
       Paspauskite [**Mano pažanga**](tab:progress). Ji atsivers naujame skirtuke, o ši pamoka liks savo skirtuke.
 
-      Norėdami grįžti, pasirinkite šios pamokos skirtuką. Telefone pirma paspauskite kvadratėlį su skaičiumi („iPhone“ telefone – du kvadratėlius arba ⋯ ir „Visi skirtukai“).
+      Grįžti čia: pasirinkite šios pamokos skirtuką. Telefone pirma paspauskite kvadratėlį su skaičiumi („iPhone“ – du kvadratėlius arba ⋯ ir „Visi skirtukai“).
     image:
       src: media/lt/02-save-progress/2.webp
       alt: Šis pamokos žingsnis. Rodyklė rodo į nuorodą „Mano pažanga“ jo tekste.
@@ -74,10 +74,10 @@ steps:
     text: |
       Atsidarykite savo el. paštą. Raskite naujausią laišką nuo „{{site.name}}“. Nėra? Pažiūrėkite aplanke „Šlamštas“.
 
-      Laiške rasite 6 skaitmenų kodą. Jis galioja tik kelias minutes ir tik vieną kartą.
+      Laiške yra 6 skaičiai – tai jūsų kodas. Jis galioja tik kelias minutes ir tik vieną kartą.
     image:
       src: media/lt/02-save-progress/5.webp
-      alt: El. laiškas nuo šios svetainės. Apibrėžti 6 dideli skaitmenys laiško viduryje – prisijungimo kodas. Pabaigoje – nuoroda kitam telefonui ar kompiuteriui.
+      alt: El. laiškas nuo šios svetainės. Apibrėžti 6 dideli skaičiai laiško viduryje – prisijungimo kodas. Pabaigoje – nuoroda kitam telefonui ar kompiuteriui.
     explain:
       diagram: flow
       parts:
@@ -95,12 +95,12 @@ steps:
   - title: Įveskite kodą
     kind: do
     text: |
-      Įrašykite kodą iš laiško į laukelį **Kodas iš laiško (6 skaičiai)** (1).
+      Įrašykite 6 skaičius iš laiško į laukelį **Kodas iš laiško (6 skaičiai)** (1).
 
       Paspauskite **Tikrinti kodą**. Pamatysite užrašą „Atlikta. Jūsų pažanga išsaugota.“
     image:
       src: media/lt/02-save-progress/6.webp
-      alt: Puslapis „Įveskite kodą iš laiško“. Laukelyje įrašytas 6 skaitmenų kodas. Rodyklė rodo į mygtuką „Tikrinti kodą“.
+      alt: Puslapis „Įveskite kodą iš laiško“. Laukelyje įrašyti 6 skaičiai. Rodyklė rodo į mygtuką „Tikrinti kodą“.
       marked: [Kodas iš laiško (6 skaičiai), Tikrinti kodą]
     tip: Laiško vis nėra? Paspauskite **Atsiųsti naują kodą**.
   - title: Tęskite kitame įrenginyje

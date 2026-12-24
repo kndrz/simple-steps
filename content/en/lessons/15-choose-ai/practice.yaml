@@ -21,7 +21,7 @@ check:
       - text: Close the offer with the small cross or “Not now”.
         right: true
         why: The free version is enough to learn. It never needs your bank card.
-      - text: Type in your card details. You can cancel later.
+      - text: Type in your card. You can cancel later.
         why: No need to give it. The free version never needs your card.
       - text: Pay for one month to get better answers.
         why: For learning and everyday questions, the free version is enough.

@@ -73,9 +73,9 @@ try:
       show: settings-page
       ask: Open **AI innovations**.
       wrong:
-        privacy: This is about cookies and safety. The AI settings are under **AI innovations**.
+        privacy: This is cookies and safety. The AI settings are under **AI innovations**.
       feedback:
-        right: The AI innovations page opens.
+        right: AI innovations open.
         again: Look for the line with the word AI, **AI innovations**.
         hint: It is the last line, with the sparkles.
     - do: tap

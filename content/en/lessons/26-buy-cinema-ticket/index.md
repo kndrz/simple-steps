@@ -8,12 +8,12 @@
 id: 26-buy-cinema-ticket
 status: published
 countryChecked: [step 3 open]
-translatedFrom: {lang: lt, source: "666e3e814ead", practice: "5337771b8cc8"}
+translatedFrom: {lang: lt, source: "dff6c56d2aab", practice: "7756bb6e64e3"}
 order: 26
 group: life
 reviewed: 2026-12-23
 title: Buy a cinema ticket online
-summary: Take a screenshot, ask AI, and press what it says. Step by step, all the way to the ticket.
+summary: A screenshot, a question to AI, then press what it says. Step by step, up to the ticket.
 minutes: 10
 recipe: how-to
 level: confident
@@ -23,7 +23,7 @@ uses: [screenshot, ask-ai]
 short:
   - Open a cinema's website. Not sure what to press? Take a screenshot.
   - 'Press **Open chatgpt.com**, add the screenshot and ask: “What do I press next? Tell me one step at a time.”'
-  - Press what AI told you to. Still unclear? Take a new screenshot and ask the same question.
+  - Press what AI named. Unclear again? A new screenshot, the same question.
   - Never send AI a page with your card number or bank codes.
   - The ticket comes by email. At the cinema, show it on your phone.
 open: https://chatgpt.com
@@ -57,46 +57,46 @@ steps:
   - title: Practise buying a ticket
     kind: do
     text: |
-      Take a screenshot, ask AI, then press what it says. You pay nothing here.
+      A screenshot, a question to AI, then press what it says. You pay nothing here.
   - title: Open a cinema's website
     kind: do
     open: {url: https://www.google.com, name: Google}
     text: |
-      In the Google tab, search for your cinema and open its own website. You will see days (1), films (2) and times (3).
+      In the Google tab, search for your cinema and open its own website. You see days (1), films (2) and times (3).
 
       Not sure what to press? Take a screenshot.
     image:
       src: media/shared/tickets/film-time.svg
       alt: 'A cinema website on a phone, enlarged on the right. 1 is a day in the row of days, 2 a film poster, 3 the time 18:30.'
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
-    tip: Any cinema works; the steps are the same.
+    tip: Any cinema works, the order is the same.
   - title: Ask AI what to press
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Add the screenshot and send this question.
     prompt: I want to buy a cinema ticket. The picture is my screen. What do I press next? Tell me one step at a time, in plain words.
-    there: There press **+** (1), **Photos** (2) or **Photo Library** (3), choose the screenshot, paste the question and press the arrow.
+    there: There press **+** (1), **Photos** (2) or **Photo Library** (3), choose the screenshot, paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. On the left, Android: 1 the plus, 2 the second line of its menu, with a picture. On the right, iPhone: 1 its plus, 3 the first line of its menu, with a picture.'
       marked: [+, Photos, Photo Library]
-    tip: 'On a computer, paste the screenshot first. Click the text box and press Ctrl and V (on a Mac, Cmd and V). Only then copy the question.'
+    tip: 'On a computer, paste the screenshot first: click the box, Ctrl and V (on a Mac, Cmd and V). Only then copy the question.'
   - title: Do what AI says
     kind: do
     tabOf: 3
     text: |
-      In the cinema's tab, press what AI told you to. For example a free seat (1), then the buy button (2).
+      In the cinema's tab, press what AI named. For example a free seat (1), then the buy button (2).
 
-      New page and still unclear? Take a new screenshot and ask the same question. You don't have to buy today.
+      A new page, unclear again? A new screenshot, the same question. You need not buy today.
     image:
       src: media/shared/tickets/seats.svg
-      alt: 'The seating plan on a phone, enlarged on the right. At the top the screen, under it rows of seats, the taken ones grey. 1 two free seats side by side, 2 the dark buy button.'
+      alt: 'The plan of the hall on a phone, enlarged on the right. At the top the screen, under it rows of seats, the taken ones grey. 1 two free seats side by side, 2 the dark buy button.'
     warning: Never send AI a page with your card number or bank codes. There, ask in words.
     tip: Bought it? The ticket comes by email; show it on your phone at the cinema. No email? Look in the spam folder.
 ---
-You can buy concert, theatre and bus tickets the same way.
+Concert, theatre and bus tickets are bought the same way.
 
-The pictures are general drawings without words. A real website looks a little different, but the steps are much the same.
+The pictures are general drawings without words. A real website looks a little different, but the order is much the same.
 
 AI suggests what to press. What to buy, and whether to pay, is your decision.

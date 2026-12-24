@@ -42,27 +42,27 @@ try:
     - do: tap
       target: shot
       show: films
-      ask: You want to go to the cinema, but you are not sure what to press. Show the screen to AI. Press “Screenshot”.
+      ask: You want to go to the cinema, but what do you press? Show the screen to AI. Press “Screenshot”.
       feedback:
-        right: You have taken a screenshot. On a real phone you take it with the side buttons.
-        again: First show the screen to AI. The button is above the cinema's page.
-        hint: It is the wide dark button at the top, “Screenshot”.
+        right: You have a picture of your screen. On a real phone you take it with the side buttons.
+        again: First show the screen to AI. The key is above the cinema's page.
+        hint: It is the wide dark key at the top, “Screenshot”.
     - do: tap
       target: send
       show: films-ask
-      ask: The screenshot and the question are in the chat. Press **Send**.
+      ask: The picture and the question are in the chat. Press **Send**.
       feedback:
-        right: This is how AI would answer after seeing your screen.
-        again: The “Send” button is under the question.
-        hint: It is the button with the arrow, “Send”.
+        right: That is how AI would answer, seeing your screen.
+        again: The key “Send” is under the question.
+        hint: It is the key with the arrow, “Send”.
     - do: tap
       target: site
       show: films-answer
       ask: Read what to press. Then press “Back to the cinema”.
       feedback:
         right: You are on the cinema's page again.
-        again: The button is under the answer.
-        hint: It is the wide button at the bottom, “Back to the cinema”.
+        again: The key is under the answer.
+        hint: It is the wide key at the bottom, “Back to the cinema”.
     - do: tap
       target: sea-evening
       show: films
@@ -70,49 +70,49 @@ try:
       wrong:
         sea-day: That one is in the afternoon. AI said 18:30.
         bear: That is another film. AI said 18:30, next to Secret of the Sea.
-        shot: You already have the screenshot. Now press the time AI said.
+        shot: You have the picture already. Now press the time AI said.
       feedback:
-        right: The seating plan opens.
+        right: The plan of the hall opens.
         again: AI said 18:30, next to Secret of the Sea.
-        hint: It is the second yellow button, 18:30.
+        hint: It is the second yellow key, 18:30.
     - do: tap
       target: shot
       show: seats
-      ask: 'A new page, and again you are not sure. Do the same: take a screenshot.'
+      ask: A new page, and it is not clear again. Do the same and take a screenshot.
       feedback:
-        right: A new screenshot, because the screen has changed.
-        again: First show AI this new screen. The button is at the top.
-        hint: It is the wide dark button at the top, “Screenshot”.
+        right: A new picture, because the screen has changed.
+        again: First show AI this new screen. The key is at the top.
+        hint: It is the wide dark key at the top, “Screenshot”.
     - do: tap
       target: send
       show: seats-ask
       ask: Send it to AI.
       feedback:
         right: That is how AI would answer.
-        again: The “Send” button is under the question.
-        hint: It is the button with the arrow, “Send”.
+        again: The key “Send” is under the question.
+        hint: It is the key with the arrow, “Send”.
     - do: tap
       target: site
       show: seats-answer
       ask: Read the answer and go back to the cinema.
       feedback:
-        right: You see the seating plan again.
-        again: The button is under the answer.
-        hint: It is the wide button at the bottom, “Back to the cinema”.
+        right: You see the plan of the hall again.
+        again: The key is under the answer.
+        hint: It is the wide key at the bottom, “Back to the cinema”.
     - do: tap
       target: [r6s2, r6s3]
       show: seats
-      ask: Press a seat that AI suggested.
+      ask: Press a seat AI suggested.
       wrong:
         r1s1: That is row 1, right by the screen. AI suggested row 6.
         r1s2: That is row 1, right by the screen. AI suggested row 6.
-        shot: You already have the screenshot. Now press a seat that AI suggested.
+        shot: You have the picture already. Now press a seat AI suggested.
       feedback:
         right: The seat is yours.
         again: AI suggested row 6, seat 2 or 3.
         hint: They are the yellow seats in the bottom row.
   done:
-    text: 'Screenshot, question, answer, press. That is how you get through any website.'
+    text: 'A picture, a question, the answer, the press. That is how you get through any website.'
     show: ticket
 
 check:
@@ -122,7 +122,7 @@ check:
         right: true
         why: AI sees the same screen as you and names one button.
       - text: I press every button in turn.
-        why: That can take you to the wrong page, or even make you pay. Better to send AI a screenshot and ask.
+        why: That can take you the wrong way, or even pay. Better ask AI with a screenshot.
       - text: I close the page. It must be too hard for me.
         why: Websites are confusing for everybody. A screenshot and one question are enough.
   - question: The payment page opened, and it shows your card number. You do not know what to press. What do you do?
@@ -136,7 +136,7 @@ check:
       - text: I send a screenshot, as before.
         why: The screenshot would show your card number. Here, ask in words.
       - text: I give AI my card number so it can help faster.
-        why: Never give AI your card number or bank codes.
+        why: Never write your card number or bank codes to AI.
   - question: You paid for a cinema ticket, but you see no email with the ticket. What do you do first?
     answers:
       - text: I look in the spam folder.

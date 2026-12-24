@@ -5,7 +5,7 @@ order: 0
 reviewed: 2026-12-20
 group: internet
 title: Kaip veikia ši svetainė
-summary: Mygtukai „Toliau“ ir „Atgal“, paveikslėlio didinimas ir ką daryti įstrigus. Po šios pamokos žinosite, kaip veikia visa svetainė.
+summary: „Toliau“, „Atgal“, didesnis paveikslėlis ir ką daryti įstrigus. Po šios pamokos žinosite, kaip veikia visa svetainė.
 minutes: 5
 recipe: app-tour
 level: start
@@ -14,7 +14,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Viename ekrane – vienas žingsnis. **Toliau** veda pirmyn, **Atgal** – vienu žingsniu atgal.
   - Paveikslėlis per mažas? Paspauskite jį – atsivers per visą ekraną.
-  - Įstrigote? Ekrano viršuje paspauskite mygtuką **Įstrigote?** – ten rasite paruoštą klausimą DI arba galėsite nusiųsti žingsnį žmogui.
+  - Įstrigote? Viršuje paspauskite **Įstrigote?** – rasite paruoštą klausimą DI arba nusiųsite žingsnį žmogui.
   - Svetainė prisimena, kur sustojote. Paskyros nereikia.
   - Čia nieko nesugadinsite. Spauskite drąsiai.
 explain:
@@ -23,13 +23,13 @@ explain:
   lines:
     - Pamoka – tarsi akmenų takas per upelį.
     - Po vieną akmenį. Pirmyn – kai būsite pasiruošę, atgal – bet kada.
-    - Niekas nematuoja laiko ir niekas neskubina iš paskos.
-    - Jei išeisite pusiaukelėje, grįžę rasite savo akmenį pažymėtą.
+    - Niekas nematuoja laiko ir niekas nelaukia už nugaros.
+    - Išeisite pusiaukelėje – grįžę rasite savo akmenį pažymėtą.
 steps:
   - title: Viename ekrane – vienas žingsnis
     kind: read
     text: |
-      Kiekvienoje pamokoje yra keli trumpi žingsniai. Viename ekrane – vienas žingsnis. Viršuje matote žingsnio numerį ir skrituliukus (1), po jais – žingsnio pavadinimą (2). Apačioje – mygtukai, kuriais einate pirmyn ar atgal (3).
+      Kiekvienoje pamokoje yra keli trumpi žingsniai. Viename ekrane – vienas žingsnis. Viršuje matote žingsnio numerį ir skrituliukus (1), po jais – žingsnio pavadinimą (2). Apačioje – mygtukus, kuriais einate toliau ar atgal (3).
 
       Eikite savo tempu. Čia niekas neskaičiuoja laiko.
     image:
@@ -48,9 +48,9 @@ steps:
   - title: Skrituliukai rodo, kur esate
     kind: read
     text: |
-      Skrituliukai viršuje – tai pamokos žingsniai. Geltonas – žingsnis, kuriame esate. Žali – jau atlikti.
+      Viršuje esantys skrituliukai – tai pamokos žingsniai. Geltonas – žingsnis, kuriame esate. Žali – jau praeiti.
 
-      Žingsnį atlikote? Spauskite **Toliau**. Taip svetainė pažymi jį kaip atliktą.
+      Žingsnį atlikote? Spauskite **Toliau**. Taip svetainė jį pažymi.
   - title: Padidinkite paveikslėlį
     kind: do
     text: |
@@ -67,7 +67,7 @@ steps:
     text: |
       Kai kuriuose žingsniuose yra trumpas vaizdo įrašas. Paspauskite mygtuką **Paleisti**.
 
-      Apačioje rodomi subtitrai. Jei norite pažiūrėti iš naujo, paspauskite apvalią rodyklę **Parodyti dar kartą**.
+      Apačioje rodomi subtitrai. Jei norite pažiūrėti iš naujo, paspauskite rodyklę ratu – **Parodyti dar kartą**.
     video:
       mp4: media/lt/00-how-to-use/5.mp4
       webm: media/lt/00-how-to-use/5.webm
@@ -78,7 +78,7 @@ steps:
     text: |
       Ekrano viršuje yra mygtukas **Įstrigote?**
 
-      Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir būdą nusiųsti žingsnį žmogui.
+      Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir kaip nusiųsti žingsnį žmogui.
     image:
       src: media/lt/00-how-to-use/6.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į mygtuką „Įstrigote?“ ekrano viršuje, dešinėje.
@@ -110,16 +110,16 @@ steps:
     tip: |
       Tokį mygtuką rasite daugelyje pamokų. Skirtukais grįšite, kad ir kiek puslapių svetainėje atvertumėte. Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje.
 
-      Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4). Ekrano apačioje yra trys mygtukai? Programėlių sąrašą atveria tas, ant kurio kvadratas arba trys brūkšniai.
+      Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4). Ekrano apačioje trys mygtukai? Programėlių sąrašą atveria tas, kuris su kvadratu arba trimis brūkšniais.
   - title: Pereikite tarp pamokos ir svetainės
     kind: do
     only: [iphone]
     comeBack: true
     open: https://lt.wikipedia.org
     text: |
-      Mygtukas **Atidaryti lt.wikipedia.org** atveria svetainę naujame skirtuke.
+      **Atidaryti lt.wikipedia.org** atveria svetainę naujame skirtuke.
 
-      Norėdami grįžti, paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir šios pamokos skirtuką (3). Į svetainę pereisite paspaudę jos skirtuką (4).
+      Grįžti čia: paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir šios pamokos skirtuką (3). Į svetainę – jos skirtuką (4).
 
       Pabandykite: paspauskite mygtuką ir grįžkite čia.
     image:
@@ -129,7 +129,7 @@ steps:
     tip: |
       Tokį mygtuką rasite daugelyje pamokų. Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje: paspauskite reikiamą.
 
-      Atsivėrė programėlė, ne „Safari“? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (5). Po ekranu yra apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
+      Atsivėrė programėlė, ne „Safari“? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (5). Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
     # „Chrome“, „Firefox“ ir „Edge“ „iPhone“ telefone (src/lib/open-link.ts › BROWSER_WAYS): skirtukų mygtukas,
     # kvadratėlis su skaičiumi, yra apačioje.
     browsers:
@@ -146,7 +146,7 @@ steps:
         tip: |
           Tokį mygtuką rasite daugelyje pamokų. Telefoną laikote gulsčiai? Kvadratėlis su skaičiumi yra juostoje viršuje.
 
-          Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite savo naršyklę (4). Po ekranu yra apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
+          Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite savo naršyklę (4). Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
   - title: Pereikite tarp pamokos ir svetainės
     kind: do
     only: [windows, mac, chromebook]

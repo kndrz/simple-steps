@@ -32,7 +32,7 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "335461a90f36", practice: "2dde4058f907"}
+translatedFrom: {lang: lt, source: "5bcbff4c4cdc", practice: "9900845f5c54"}
 countryChecked: [step 1 tip, step 2 tip]
 order: 21
 group: safe
@@ -92,7 +92,7 @@ steps:
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'The browser with an article and the AI panel. 1: the star button at the top right, circled. 2: the field at the bottom of the panel, with a question. 3: the round arrow button next to it, circled.'
-    tip: 'Some countries do not have the AI button yet. Copilot works only when Edge is signed in to a Microsoft account. Gemini works only when Chrome is signed in to Google. You need no account for the rest of this lesson. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it.'
+    tip: 'Some countries do not have the AI button yet. Copilot works only in an Edge signed in to a Microsoft account. Gemini works only in a Chrome signed in to Google. You need no account for the rest of this lesson. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it.'
   - title: What it can see
     kind: read
     text: |
@@ -104,7 +104,7 @@ steps:
     image:
       src: media/shared/browser/ai-sees.svg
       alt: 'Three things in a row, with arrows from one to the next: 1, a web page with its text marked in blue; 2, the AI panel with an eye; 3, a cloud and the computers of the company.'
-    tip: The same rules apply to your chats as in that company's AI app. Its account settings may let you stop the AI from learning from your chats.
+    tip: Your chats follow the rules of that company's AI app. Its account settings may let you stop the AI from learning from your chats.
   - title: Keep it away from private pages
     kind: read
     text: |
@@ -117,7 +117,7 @@ steps:
       src: media/shared/browser/ai-private.svg
       alt: Two browser windows, each with the AI panel open. On the left a bank page with a card and a password, marked with a red cross. On the right an article, marked with a green tick.
     tip: The cross at the top of the panel closes it.
-    warning: Do not type passwords, card numbers or PIN codes into the panel.
+    warning: There is no need to type passwords, card numbers or PIN codes into the panel.
   - title: 'AI that clicks for you: an agent'
     kind: read
     text: |
@@ -168,7 +168,7 @@ steps:
     text: |
       In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). The switch is **Allow Copilot to read context clues on the web** (4).
 
-      You switch it off in the next step. To come back to this lesson, press its tab at the top of the window.
+      You switch it off in the next step. Back to this lesson: press its tab at the top of the window.
     image:
       src: media/shared/browser/ai-off-edge.svg
       alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a speech bubble on the left. 4: the first switch, still on.'
@@ -201,7 +201,7 @@ steps:
       alt: The page of one extension in the store. Under its name, the line with the maker and a small tick badge is circled.
     tip: Check an extension as in [the lesson about extensions](lesson:20-browser-extensions). Start from the website of the company and read what it asks for. You have stopped using an AI extension? Remove it. [Step 8 of the extensions lesson](lesson:20-browser-extensions/8) shows how.
 ---
-Chrome, Edge and other browsers now come with AI. It can explain the page you are reading. Some of it can even click buttons for you.
+Chrome, Edge and other browsers now come with AI. It can explain the page you are reading. Some of it can even click for you.
 
 This lesson shows what that AI sees, where it has no place and how to switch it off. Most of it is reading. Only steps 2 and 10 ask you to do something on a computer.
 

@@ -1,12 +1,12 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "99b3418f49cd", practice: "5b61fd504e74"}
+translatedFrom: {lang: lt, source: "1b347e9047b3", practice: "9c6f7d1276fb"}
 order: 0
 reviewed: 2026-12-20
 group: internet
 title: How this website works
-summary: The Continue and Back buttons, making a picture bigger and what to do when you are stuck. After this lesson, you know how the whole website works.
+summary: Continue, Back, a bigger picture and what to do when you are stuck. After this you know the whole website.
 minutes: 5
 recipe: app-tour
 level: start
@@ -14,10 +14,10 @@ teaches: [this-website]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - One step per screen. **Continue** moves on, **Back** goes one step back.
-  - Picture too small? Press it, and it fills the whole screen.
-  - Stuck? Press the **Stuck?** button at the top of the screen. There you find a ready question for AI, or a way to send the step to a person.
+  - Picture too small? Press it and it opens on the whole screen.
+  - Stuck? Press **Stuck?** at the top. It has a ready question for AI, or sends the step to a person.
   - The website remembers where you stopped. No account needed.
-  - You can't break anything here. Press freely.
+  - Nothing here can break. Press anything.
 explain:
   image: media/shared/explain/stepping-stones.svg
   alt: A person stands on a stepping stone in a stream. The two stones behind have green ticks. The stone under the person is yellow. One more stone and the far bank are ahead.
@@ -25,18 +25,18 @@ explain:
     - A lesson is a row of stepping stones across a stream.
     - One stone at a time. Forward when ready, back whenever you like.
     - Nobody is timing you, and nobody is waiting behind you.
-    - If you leave halfway, your stone is still marked when you return.
+    - Leave halfway, and your stone is still marked when you return.
 steps:
   - title: One step per screen
     kind: read
     text: |
-      Every lesson has a few short steps. One step per screen. At the top: the step number and the circles (1), and under them the title of the step (2). At the bottom: the buttons to go on or back (3).
+      Every lesson has a few short steps. One step per screen. At the top: the step number and the circles (1), then the title of the step (2). At the bottom: the buttons to go on or back (3).
 
       Go at your own speed. Nothing here has a timer.
     image:
       src: media/en/00-how-to-use/1.webp
-      alt: 'A screenshot of a lesson. Marked: 1, the step number and the circles; 2, the title of the step; 3, the “Back” and “Continue” buttons at the bottom.'
-    tip: You can't break anything on this website. You can always go back.
+      alt: 'A screenshot of a lesson. Marked: 1, the step number and the circles; 2, the title of the step; 3, the “Back” and “Next” buttons at the bottom.'
+    tip: Nothing on this website can break. You can always go back.
   - title: The “Continue” and “Back” buttons
     kind: read
     text: |
@@ -45,17 +45,17 @@ steps:
       Press **Continue** to go to the next step. Press **Back** to read the previous step again.
     image:
       src: media/en/00-how-to-use/2.webp
-      alt: A screenshot of a lesson. An arrow points at the yellow “Continue” button at the bottom of the screen. The “Back” button next to it is circled too.
+      alt: A screenshot of a lesson. An arrow points at the yellow “Next” button at the bottom of the screen. The “Back” button next to it is circled too.
   - title: The circles show where you are
     kind: read
     text: |
       The circles at the top are the lesson's steps. The yellow one is the step you are on. The green ones are done.
 
-      Done with a step? Press **Continue**. That marks it as done.
+      Done with a step? Press **Continue**. That marks it done.
   - title: Make the picture bigger
     kind: do
     text: |
-      If a picture is too small, press it, or the **Make the picture bigger** strip under it. It then fills the whole screen.
+      If a picture is too small, press it, or the **Make the picture bigger** strip under it. It opens on the whole screen.
 
       The **Bigger** and **Smaller** buttons change its size. Press **Close the picture** when you want to go back.
     image:
@@ -79,11 +79,11 @@ steps:
     text: |
       At the top of the screen there is a **Stuck?** button.
 
-      It offers help with this step, a ready AI question and a way to send the step to a person.
+      It holds help for this step, a ready question for AI and a way to send the step to a person.
     image:
       src: media/en/00-how-to-use/6.webp
       alt: A screenshot of a lesson. An arrow points at the “Stuck?” button at the top right of the screen.
-    tip: Asking is normal. That is how everyone learns.
+    tip: Asking is normal. That is how everyone learns anything.
   - title: Your progress is saved
     kind: read
     text: |
@@ -93,7 +93,7 @@ steps:
     image:
       src: media/en/00-how-to-use/7.webp
       alt: A screenshot of the home page. An arrow points at the yellow button “Continue where you stopped”. Under it, the lesson and step where you stopped.
-    tip: On another phone or computer, the website does not know which steps you have seen.
+    tip: On another phone or computer, the website does not know these steps.
   - title: Switch between the lesson and the website
     kind: do
     only: [android]
@@ -118,7 +118,7 @@ steps:
     comeBack: true
     open: https://www.wikipedia.org
     text: |
-      The **Open wikipedia.org** button opens the website in a new tab.
+      **Open wikipedia.org** opens the website in a new tab.
 
       To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and this lesson's tab (3). To go to the website, press its tab (4).
 

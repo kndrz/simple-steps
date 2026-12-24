@@ -4,16 +4,16 @@
 check:
   - question: 'You get a text: “Mum, this is my new number. Please send 300 quickly, I will explain later.” What is it?'
     answers:
-      - text: It looks very much like a scam.
+      - text: Very much like a scam.
         right: true
-        why: A new number, a rush and money. Call your child on the old number.
+        why: A new number, hurry and money. Call your child on the old number.
       - text: Probably real. My child may need help.
         why: That is just what scammers hope for. First call your child on the old number.
   - question: 'You get a text: “Reminder: your dentist visit is tomorrow at 10:00.” You did book that visit. What is it?'
     answers:
       - text: It looks like a real reminder.
         right: true
-        why: You expected the visit, and the message does not ask for money or codes, or ask you to press anything.
+        why: You expected the visit, and the message asks for no money, no codes and no press.
       - text: A scam. All such messages are fake.
         why: Not every message is a scam. This one asks nothing of you.
   - question: AI says an email “from your bank” looks real. The email asks you to sign in through a link. What do you do?
