@@ -347,5 +347,8 @@ describe('keepShortHyphens', () => {
     expect(keepShortHyphens('siuntos-lt.example')).toBe('siuntos-lt.example');
     expect(keepShortHyphens('https://a-b.example/x-y')).toBe('https://a-b.example/x-y');
     expect(keepShortHyphens('well-known')).toBe('well-known');
+    expect(keepShortHyphens('Turn on **Wi-Fi**.')).toBe('Turn on **Wi-\u2060Fi**.');
+    expect(keepShortHyphens('(Wi-Fi)')).toBe('(Wi-\u2060Fi)');
+    expect(keepShortHyphens('[help](ab-cd)')).toBe('[help](ab-cd)');
   });
 });
