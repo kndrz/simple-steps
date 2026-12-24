@@ -425,11 +425,11 @@ describe('a card keeps meaning the same tasks after a later release', () => {
       seenSteps: [],
       finishedAt: now,
     });
-    // Its "f=" list: the tasks of today (no task came in after either history).
-    expect(decodeProgress('v3~f=10', site, now, { '10-client-reply': [1, 2, 3] })!.lessons['10-client-reply']).toMatchObject({
-      doneSteps: [1, 2, 3],
-      finishedAt: now,
-    });
+    // Its "f=" list ticks the tasks the lesson had then: every task of today came in with the rewrite,
+    // after the card, so none is ticked; the end stays.
+    const f = decodeProgress('v3~f=10', site, now, { '10-client-reply': [1, 2, 3] })!.lessons['10-client-reply'];
+    expect(f).toMatchObject({ finishedAt: now });
+    expect(f?.doneSteps ?? []).toEqual([]);
   });
 
   it('a card printed today, restored after a later move: renumbered; lessons without a move keep their ticks', () => {
