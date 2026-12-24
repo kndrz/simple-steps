@@ -358,7 +358,7 @@
     "title": "Check yourself",
     "open": "Check yourself",
     "count": "Questions:\u00a0{n}",
-    "intro": "Press an answer to see at once whether it is right.",
+    "intro": "Press an answer.",
     "questionOf": "Question\u00a0{n} of\u00a0{total}",
     "right": "Right.",
     "wrong": "Not this one.",

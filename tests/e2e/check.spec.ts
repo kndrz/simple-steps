@@ -4,6 +4,9 @@
  * its reason, nothing is cut off with the text twice as big, and it all works without JavaScript.
  * The questions stand between a lesson's last step and its end page (docs/LESSONS.md, "See, Do,
  * Your own, Test"): the last step's key opens them, their one key, "Finish the lesson", ends it.
+ * They are the lesson's last stone, in the player's frame (live review 2026-12-24, F6): its top
+ * bar, the stones with the test last, Back to the last step, and "Finish the lesson" plain until
+ * every question has an answer opened.
  * tests/e2e/practice.spec.ts covers the first page's look (axe, 48px keys) and that nothing is stored.
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -190,10 +193,24 @@ test("the questions' one key, \"Finish the lesson\", leads to the end page (the 
     expect(new URL((await finish.getAttribute('href')) ?? '', page.url()).pathname, path).toBe(
       `${config.basePath}${path.replace(/check\/$/, 'done/')}`,
     );
-    // The one amber key in sight (the next lesson's is gone; the closed picture viewer's Close waits
-    // hidden), and the one link to the end page.
-    await expect(page.locator('main .button:not(.button-secondary):visible'), path).toHaveCount(1);
+    // No amber key until every question has an answer opened (live review 2026-12-24, F6: an amber
+    // "Finish" said "done" before any answer; the next lesson's key is gone, the closed picture
+    // viewer's Close waits hidden). The one link to the end page.
+    await expect(page.locator('main .button:not(.button-secondary):visible'), path).toHaveCount(0);
     await expect(page.locator('main a[href$="/done/"]'), path).toHaveCount(1);
+  }
+  // Every question answered in turn, in each language: amber only after the last one, the one amber key.
+  for (const lang of new Set(pages.map((p) => p.lang))) {
+    const { path } = pages.find((p) => p.lang === lang)!;
+    await page.goto(`${path}#from=lesson`);
+    const amber = page.locator('main .button:not(.button-secondary):visible');
+    const questions = await page.locator('.check-question').all();
+    for (const [i, q] of questions.entries()) {
+      await expect(amber, `${path}: ${questions.length - i} question(s) left`).toHaveCount(0);
+      await q.locator('details.check-answer > summary').first().click();
+    }
+    await expect(amber, path).toHaveCount(1);
+    await expect(page.getByRole('link', { name: tIn(lang, 'check.finish'), exact: true }), path).not.toHaveClass(/button-secondary/);
   }
   // A lesson with steps per device: on to that device's end page.
   const split = pages.find(({ path }) => lessonPages(path, /^[a-z]+\/done\/$/).length > 0);
@@ -212,5 +229,58 @@ test("the questions' one key, \"Finish the lesson\", leads to the end page (the 
     await page.goto(`${path}#from=home`);
     await expect(page.getByRole('link', { name: tIn(lang, 'check.finish'), exact: true })).toBeHidden();
     await expect(page.getByRole('link', { name: tIn(lang, 'lookBack.back.home') })).toBeVisible();
+  }
+});
+
+/**
+ * The test is the lesson's last stone, in the player's frame (live review 2026-12-24, F6): it
+ * opened as a page of the site, with the site's menu and no way back to the step. The player's top
+ * bar (Lessons, "Stuck?", no site menu), the lesson's stones with one more, the test, last and
+ * "now", the intro "Press an answer.", and Back to the lesson's last step, on the learner's device
+ * for a lesson with steps per device.
+ */
+test("the test in the player's frame: its top bar, the stones with the test last, Back to the last step on the learner's device", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  /** The steps of a check page's lesson (on one device, or the same on every device), by number. */
+  const stepsOn = (path: string, device?: string) =>
+    lessonPages(path, device ? new RegExp(`^${device}/\\d+/$`) : /^\d+\/$/)
+      .map((p) => Number(p.replace(/\/$/, '').split('/').pop()))
+      .sort((a, b) => a - b);
+  const split = pages.find(({ path }) => lessonPages(path, /^[a-z]+\/done\/$/).length > 0);
+  const whole = pages.find(({ path }) => stepsOn(path).length > 0 && lessonPages(path, /^[a-z]+\/done\/$/).length === 0);
+  const cases = [
+    ...(whole ? [{ ...whole, device: undefined }] : []),
+    ...(split
+      ? [split].map((c) => {
+          const base = c.path.replace(/check\/$/, '');
+          const devices = lessonPages(c.path, /^[a-z]+\/done\/$/).map((p) => p.slice(base.length).split('/')[0]!);
+          return { ...c, device: devices[devices.length - 1] };
+        })
+      : []),
+  ];
+  expect(cases.length, 'a lesson the same on every device, or one with steps per device').toBeGreaterThan(0);
+  for (const { path, lang, device } of cases) {
+    const base = path.replace(/check\/$/, '');
+    const list = stepsOn(path, device);
+    await page.goto(`${path}#from=lesson${device ? `&device=${device}` : ''}`);
+    await expect(page.locator('.site-header'), `${path}: no site menu`).toHaveCount(0);
+    await expect(page.locator('.player-bar [data-help-open]'), path).toBeVisible();
+    await expect(page.locator('.player-bar a[href$="/lessons/"]'), path).toBeVisible();
+    await expect(page.locator('.lead'), path).toHaveText(tIn(lang, 'check.intro'));
+    // The stones shown: one per step of the walk, then the test, "now".
+    const stones = page.locator('.player-head .stones:visible .stone');
+    await expect(stones, path).toHaveCount(list.length + 1);
+    await expect(stones.last(), path).toHaveClass(/is-now/);
+    // Back: to the last step, on the device of the address.
+    const back = page.locator('.player-nav a[rel="prev"]');
+    await expect(back, path).toBeVisible();
+    expect(new URL((await back.getAttribute('href')) ?? '', page.url()).pathname, path).toBe(
+      `${config.basePath}${base}${device ? `${device}/` : ''}${list[list.length - 1]}/`,
+    );
+    // "Stuck?" opens its sheet here too.
+    await page.locator('.player-bar [data-help-open]').click();
+    await expect(page.getByRole('dialog'), path).toBeVisible();
   }
 });

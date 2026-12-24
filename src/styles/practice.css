@@ -864,6 +864,19 @@
 }
 
 /* ---- "Check yourself" ---- */
+/* The lesson's last stone, in the player's frame (src/components/CheckYourself.astro; live review
+   2026-12-24): its questions take the page's width on a laptop (each picture left, its answers
+   right); the head and Back / Finish keep the reading width, as on a step without a picture. */
+.player.check-player {
+  max-width: var(--page);
+}
+.check-player > :is(.player-head, .player-nav) {
+  width: 100%;
+  max-width: var(--measure);
+}
+.check-player > .player-say {
+  padding-bottom: var(--s-4);
+}
 .check-list {
   margin: 0 0 var(--s-6);
   padding: 0;

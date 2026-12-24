@@ -805,13 +805,18 @@ A field being typed into shows a still caret; nothing blinks or slides. On a nar
 or with big text the address bar moves under the browser's keys. No amber key in the block: Next
 stays the one amber key of the step.
 
-**Check yourself** (`/lessons/<id>/check/`, a plain key on every lesson's end page): two or three
-questions, each with "Question 1 of 3", most with a picture, and the answers as full-width plain
-keys in a mixed order (the same in every language, so the right one is not always first). A key
-opens its verdict under it: a tick and "Right." in green, or a cross and "Not this one." in grey,
-with one line why. The tick or the cross shows only once the key is open, and the picture never
-carries one. The learner may open every answer; no score, nothing remembered. The amber key
-is the next lesson. On a laptop (from 992px) each question stands like a step, its picture left,
+**Check yourself** (`/lessons/<id>/check/`, the lesson's last stone: its last step's key opens it):
+two or three questions, each with "Question 1 of 3", most with a picture, and the answers as
+full-width plain keys in a mixed order (the same in every language, so the right one is not
+always first). It stands in the player's frame: the top bar (Lessons, "Stuck?", no site menu),
+the lesson's name, its stones with one more for the test, last and "now", the intro "Press an
+answer." and **Back** to the lesson's last step, on the learner's device (live review 2026-12-24:
+as a page of the site it lost the stones and Back, and its first answer stood under the fold). A
+key opens its verdict under it: a tick and "Right." in green, or a cross and "Not this one." in
+grey, with one line why. The tick or the cross shows only once the key is open, and the picture
+never carries one. The learner may open every answer; no score, nothing remembered. Its one key,
+**Finish the lesson**, leads to the end page: plain until every question has an answer opened,
+then amber (amber from the start, following amber skipped the test). On a laptop (from 992px) each question stands like a step, its picture left,
 the question and its answers right, with a thin line between questions (without `:has()`, in old
 browsers, one column; `tests/e2e/look.spec.ts`).
 

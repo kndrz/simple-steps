@@ -227,8 +227,10 @@ Every new or rewritten lesson follows one shape; lesson 12 is the model to copy.
 3. **Your own** case: one case, one short preparation line, then the Do block. No second or third
    case ("no message? call?"): the rest waits in **Stuck?**.
 4. **Test**: `check:` in practice.yaml, 2 or 3 questions that each give a new example to judge, never
-   "which button did the lesson name". Every answer has its why. The last step's key opens the test;
-   the test's one key, **Finish the lesson**, ends it. No `own:` on the done page.
+   "which button did the lesson name". Every answer has its why. The last step's key opens the test,
+   the lesson's last stone in the player's frame ("Press an answer.", **Back** to the last step);
+   the test's one key, **Finish the lesson**, ends it, amber once every question has an answer
+   opened. No `own:` on the done page.
 
 One key on every step: **Continue** (the last: **Finish**). The amber walks the Do block: Copy,
 then Open, then Continue. The first screen of a 360 x 640 phone shows the action: the text, the

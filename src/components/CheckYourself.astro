@@ -10,16 +10,30 @@
  * a fragment, never sent to the server), the first link under the questions leads back to that
  * page, and the look back counts once this page has opened (when the lesson is due: noteLookBack);
  * the rest of the page is the same.
+ *
+ * The last stone of the lesson, in the player's frame (live review 2026-12-24, F6: it opened as a
+ * page of the site, with its menu, and its amber "Finish the lesson" said "done" before any
+ * answer): the player's top bar (Lessons, "Stuck?"), the lesson's stones with the test as the last
+ * one, and Back / "Finish the lesson" at the bottom. Back leads to the lesson's last step on the
+ * learner's device (`#from=lesson&device=`, from the last step's key). "Finish the lesson" is
+ * plain until every question has an answer opened, then amber; without JavaScript it is amber.
  */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import BookOpen from '@lucide/astro/icons/book-open';
 import Check from '@lucide/astro/icons/check';
+import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import X from '@lucide/astro/icons/x';
 import Base from '../layouts/Base.astro';
 import Figure from './Figure.astro';
+import HelpPanel from './HelpPanel.astro';
+import Stones from './Stones.astro';
 import ZoomDialog from './ZoomDialog.astro';
 import { loadConfig } from '../lib/config';
 import { fill, lessonFacts, renderInline, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
 import { mixedAnswers, type Question } from '../lib/practice';
+import { variantsOf } from '../lib/progress/devices';
 import { isStaySafe } from '../lib/progress/look-back';
 import { jsonForScript } from '../lib/safe-json';
 import { localeHref } from '../lib/urls';
@@ -44,61 +58,114 @@ const wayBack = lookBack
       { from: 'practice', href: localeHref(lang, 'practice') },
     ]
   : [];
+/**
+ * The steps the learner walked: each device's own for a lesson with steps per device (the script
+ * below shows the one of `#device=`, else the first), or every step. The test is one stone more,
+ * the last, "now" (0: no step of the lesson, so the stones' painting leaves it as it is).
+ */
+const variants = variantsOf(lesson.data);
+const walks = variants
+  ? Object.entries(variants).map(([device, list]) => ({ device, list }))
+  : [{ device: undefined, list: lesson.data.steps.map((_, i) => i + 1) }];
+const lastStep = (w: (typeof walks)[number]) => localeHref(lang, 'lessons', lesson.slug, ...(w.device ? [w.device] : []), w.list[w.list.length - 1] ?? 1);
+/** Back: to the last step; on a lesson with steps per device, the device's (the script below), else the lesson's first page. */
+const back = variants ? localeHref(lang, 'lessons', lesson.slug) : lastStep(walks[0]!);
+const backOn = variants ? Object.fromEntries(walks.map((w) => [w.device, lastStep(w)])) : undefined;
 ---
-<Base lang={lang} title={`${t('check.title')}: ${f(lesson.data.title)}`} contentLang={lesson.lang} status={lesson.data.status}>
-  <div class="column check">
-    <p class="lesson-name" lang={lesson.lang}>{f(lesson.data.title)}</p>
-    <h1>{t('check.title')}</h1>
-    <p class="lead">{t('check.intro')}</p>
-    <ol class="check-list">
+<Base lang={lang} title={`${t('check.title')}: ${f(lesson.data.title)}`} contentLang={lesson.lang} kind="player" status={lesson.data.status}>
+  <header slot="header" class="player-bar" data-squeeze-row>
+    <a class="button button-secondary button-small" href={localeHref(lang, 'lessons')} data-squeeze-label="1">
+      <BookOpen class="icon" /><span class="key-label">{t('nav.lessons')}</span>
+    </a>
+    <div class="player-bar-stones" data-squeeze-skip>
       {
-        questions.map((q, i) => (
-          <li class="check-question" lang={lesson.lang}>
-            <p class="check-count" lang={labelLang ?? lang}>
-              {t('check.questionOf', { n: i + 1, total })}
-            </p>
-            <h2 set:html={md(q.question)} />
-            {q.image && <Figure src={q.image.src} alt={f(q.image.alt)} lang={lang} credit={q.image.credit && f(q.image.credit)} contentLang={lesson.lang} />}
-            <ul class="check-answers">
-              {mixedAnswers(lesson.data.id, i + 1, q.answers).map((a) => (
-                <li>
-                  <details class="check-answer">
-                    <summary class="button button-secondary">
-                      {a.right ? <Check class="icon" /> : <X class="icon" />}
-                      <span set:html={md(a.text)} />
-                    </summary>
-                    <p class:list={['try-says', a.right ? 'is-right' : 'is-again']}>
-                      <span>
-                        <strong lang={labelLang ?? lang}>{t(a.right ? 'check.right' : 'check.wrong')}</strong>
-                        {a.why && (
-                          <>
-                            {' '}
-                            <span set:html={md(a.why)} />
-                          </>
-                        )}
-                      </span>
-                    </p>
-                  </details>
-                </li>
-              ))}
-            </ul>
-          </li>
+        walks.map((w, i) => (
+          <div data-check-device={w.device} hidden={i > 0}>
+            <Stones total={w.list.length + 1} current={w.list.length + 1} steps={[...w.list, 0]} />
+          </div>
         ))
       }
-    </ol>
-    {/* The test stands between the last step and the end page: one key on, on the learner's device (`#from=lesson&device=`). */}
-    <a class="button button-giant" href={localeHref(lang, 'lessons', lesson.slug, 'done')} data-check-finish>{t('check.finish')}</a>
-    <ul class="link-list">
+    </div>
+    <a class="button button-secondary button-small" href="#help" data-help-open data-squeeze-label="2">
+      <CircleQuestionMark class="icon" /><span class="key-label">{t('help.open')}</span>
+    </a>
+  </header>
+  <div class="player check-player" data-check-lesson={lesson.slug}>
+    <div class="player-head">
+      <p class="lesson-name" lang={lesson.lang}>{f(lesson.data.title)}</p>
+      <div class="step-progress">
+        {
+          walks.map((w, i) => (
+            <div data-check-device={w.device} hidden={i > 0}>
+              <Stones total={w.list.length + 1} current={w.list.length + 1} steps={[...w.list, 0]} />
+            </div>
+          ))
+        }
+      </div>
+      <h1>{t('check.title')}</h1>
+    </div>
+    <div class="player-say column check">
+      <p class="lead">{t('check.intro')}</p>
+      <ol class="check-list">
+        {
+          questions.map((q, i) => (
+            <li class="check-question" lang={lesson.lang}>
+              <p class="check-count" lang={labelLang ?? lang}>
+                {t('check.questionOf', { n: i + 1, total })}
+              </p>
+              <h2 set:html={md(q.question)} />
+              {q.image && <Figure src={q.image.src} alt={f(q.image.alt)} lang={lang} credit={q.image.credit && f(q.image.credit)} contentLang={lesson.lang} />}
+              <ul class="check-answers">
+                {mixedAnswers(lesson.data.id, i + 1, q.answers).map((a) => (
+                  <li>
+                    <details class="check-answer">
+                      <summary class="button button-secondary">
+                        {a.right ? <Check class="icon" /> : <X class="icon" />}
+                        <span set:html={md(a.text)} />
+                      </summary>
+                      <p class:list={['try-says', a.right ? 'is-right' : 'is-again']}>
+                        <span>
+                          <strong lang={labelLang ?? lang}>{t(a.right ? 'check.right' : 'check.wrong')}</strong>
+                          {a.why && (
+                            <>
+                              {' '}
+                              <span set:html={md(a.why)} />
+                            </>
+                          )}
+                        </span>
+                      </p>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
       {
-        wayBack.map((w) => (
-          <li data-look-back-way={w.from} hidden>
-            <a href={w.href}>{t(`lookBack.back.${w.from}`)}</a>
-          </li>
-        ))
+        wayBack.length > 0 && (
+          <ul class="link-list">
+            {wayBack.map((w) => (
+              <li data-look-back-way={w.from} hidden>
+                <a href={w.href}>{t(`lookBack.back.${w.from}`)}</a>
+              </li>
+            ))}
+          </ul>
+        )
       }
-      <li><a href={localeHref(lang, 'lessons')}>{t('player.backToLessons')}</a></li>
-    </ul>
+    </div>
+    {/* The test stands between the last step and the end page: Back to the last step, one key on, on the learner's device (`#from=lesson&device=`). */}
+    <nav class="player-nav" aria-label={t('check.title')} lang={labelLang} data-squeeze-row>
+      <a class="button button-secondary" href={back} rel="prev" data-check-back data-check-back-on={backOn && JSON.stringify(backOn)} data-squeeze-label="1">
+        <ArrowLeft class="icon icon-dir" /><span class="key-label">{t('player.back')}</span>
+      </a>
+      <a class="button" href={localeHref(lang, 'lessons', lesson.slug, 'done')} rel="next" data-check-finish data-squeeze-arrow="2">
+        <span>{t('check.finish')}</span>
+        <ArrowRight class="icon icon-dir" />
+      </a>
+    </nav>
   </div>
+  <HelpPanel lang={lang} printHref={localeHref(lang, 'lessons', lesson.slug, 'print')} ask={t('help.askText', { lesson: f(lesson.data.title), step: t('check.title') })} labelLang={labelLang} />
   {
     lookBack && (
       <script
@@ -112,17 +179,51 @@ const wayBack = lookBack
   {questions.some((q) => q.image) && <ZoomDialog lang={lang} />}
 </Base>
 <script>
+  import { progressStore } from '../lib/progress';
+  import { initHelp } from '../scripts/help';
   import { noteLookBack } from '../scripts/look-back';
+  import { initOpenLink } from '../scripts/open-link';
+  import { initPromptCopy } from '../scripts/prompt-copy';
+  import { squeezeRows } from '../scripts/squeeze';
+  import { paintStones } from '../scripts/stones';
   import { initZoom } from '../scripts/zoom';
 
   initZoom();
+  initHelp();
+  initPromptCopy();
+  initOpenLink();
+  // The top keys and Back / Finish keep one row each, as on a step (src/scripts/squeeze.ts).
+  squeezeRows();
+  void document.fonts?.ready.then(() => squeezeRows());
+  window.addEventListener('resize', () => squeezeRows());
   // Opened from the quick look back: the way back to the page it was offered on (only the names
   // above), and the look back counts now that its questions are here.
   const params = new URLSearchParams(location.hash.slice(1));
   const from = params.get('from');
   const device = params.get('device');
   const finish = document.querySelector<HTMLAnchorElement>('[data-check-finish]');
-  if (finish && device && /^[a-z]+$/.test(device)) finish.href = finish.href.replace(/done\/$/, `${device}/done/`);
+  const known = device && /^[a-z]+$/.test(device) ? device : null;
+  if (finish && known) finish.href = finish.href.replace(/done\/$/, `${known}/done/`);
+  // The learner's device: its stones, and Back to its last step.
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-check-device]')];
+  if (known && rows.some((r) => r.dataset.checkDevice === known)) for (const r of rows) r.hidden = r.dataset.checkDevice !== known;
+  const back = document.querySelector<HTMLAnchorElement>('[data-check-back]');
+  const backOn = back?.dataset.checkBackOn ? (JSON.parse(back.dataset.checkBackOn) as Record<string, string>) : {};
+  if (back && known && backOn[known]) back.href = backOn[known];
+  const lesson = document.querySelector<HTMLElement>('[data-check-lesson]')?.dataset.checkLesson;
+  if (lesson) paintStones(progressStore().get().lessons[lesson]);
+  // "Finish the lesson" turns amber once every question has an answer opened: the next thing to press.
+  const questions = [...document.querySelectorAll<HTMLElement>('.check-question')];
+  const answered = new Set(questions.filter((q) => q.querySelector('details.check-answer[open]')));
+  const paint = () => finish?.classList.toggle('button-secondary', answered.size < questions.length);
+  for (const q of questions)
+    for (const answer of q.querySelectorAll<HTMLDetailsElement>('details.check-answer'))
+      answer.addEventListener('toggle', () => {
+        if (!answer.open) return;
+        answered.add(q);
+        paint();
+      });
+  paint();
   let fromLookBack = false;
   for (const li of document.querySelectorAll<HTMLElement>('[data-look-back-way]')) {
     li.hidden = li.dataset.lookBackWay !== from;

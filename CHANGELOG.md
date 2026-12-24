@@ -1187,6 +1187,10 @@ forks should read **Changed** and **Removed** before pulling).
   "Stuck?" has its key back to the step, **✕ Back to the step**, at the top of the sheet, pinned
   there while it scrolls (it was at the end, three screens down on a phone). A detour key ("Not
   sure how to take a screenshot?") stands right under the step's words, before Copy and Open.
+  The test after a lesson's steps opens in the player's frame, as its last stone: the top bar with
+  Lessons and "Stuck?", the stones, **Back** to the last step (on the learner's device) and
+  "Press an answer." over the questions. Its key, **Finish the lesson**, turns amber only once
+  every question has an answer opened: amber from the start, it let learners skip the test.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag
