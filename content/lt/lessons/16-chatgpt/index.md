@@ -39,7 +39,7 @@ minutes: 5
 recipe: app-tour
 level: confident
 ai-stage: ask
-teaches: [ai-account, ai-voice, ai-privacy-settings]
+teaches: [ai-account, ai-voice]
 uses: [email-address]
 reviewed: 2026-12-24
 short:

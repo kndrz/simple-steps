@@ -119,7 +119,7 @@ steps:
   - title: Jungikliai ir viena taisyklė
     kind: read
     text: |
-      Nustatymuose išjunkite jungiklius, kurie leidžia programėlei mokytis iš pokalbių ir juos įsiminti. Kur jie, parodo kiekvienos programėlės pamoka.
+      Nustatymuose išjunkite jungiklius, kurie leidžia programėlei mokytis iš pokalbių ir juos įsiminti. Dažniausiai jie būna skiltyje apie duomenis ar privatumą.
 
       Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
     image:
