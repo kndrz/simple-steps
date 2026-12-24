@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 22 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): klausimai duoda naują pavyzdį ir
 # prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. Adresai ….example –
 # išgalvoti ir lieka tokie patys; reklamos žodį rašykite tokį, kokį rodo paieška jūsų kalba.
-# „Try it“ ekrano nėra: mokinys ieško tikrame google.com (2–4 žingsniai).
+# „Try it“ ekrano nėra: mokinys ieško tikrame google.com (2–4 žingsniai). 3 klausimas – 3 žingsnio kelias atgal.
 check:
   - question: Norite sužinoti, kada šeštadienį dirba paštas Utenoje. Ką rašote į paieškos laukelį?
     answers:
@@ -22,3 +22,14 @@ check:
         why: Tai pačios poliklinikos svetainė. Pirmasis – reklama.
       - text: Pirmąjį, jis aukščiausiai.
         why: Jis aukščiausiai, nes už vietą sumokėta. Tai reklama, ne poliklinika.
+      - text: Nė vieno. Paieška nepatikima.
+        why: Patikima. Praleiskite žymą „Remiama“, ir antrasis rezultatas – pačios poliklinikos svetainė.
+  - question: Atvėrėte receptą, bet jame – kiaušiniai. Ką darote?
+    answers:
+      - text: Grįžtu atgal ir atveriu kitą rezultatą.
+        right: true
+        why: Rezultatų sąrašas lieka. Kitas receptas – vienas paspaudimas.
+      - text: Viską rašau į paiešką iš naujo.
+        why: Nereikia. Sąrašas tebėra ten – užtenka grįžti atgal.
+      - text: Uždarau naršyklę. Receptų be kiaušinių nėra.
+        why: Yra. Šis tiesiog netiko – grįžkite ir atverkite kitą.

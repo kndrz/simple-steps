@@ -6,7 +6,7 @@
 #   mygtukai „Atmesti viską“ / „Priimti viską“ (gyvas google.com, hl=lt, 2026-12-18, 2026-12-20). Žodį
 #   „Atmesti viską“ pasako mygtukas „Atidaryti“ (locales/lt.json › meta.cookieWindows).
 # - DI atsakymas virš rezultatų („AI Overviews“): „Google“ pagalbos puslapis jį rodo Lietuvai ir lietuvių
-#   kalbai (https://support.google.com/websearch/answer/14901683, skaityta 2026-12-24), todėl 3 žingsnyje – viena
+#   kalbai (https://support.google.com/websearch/answer/14901683, skaityta 2026-12-24), todėl 3 žingsnio tip – viena
 #   eilutė apie jį. Ar jis rodomas paieškai „obuolių pyragas be kiaušinių“, tikrame telefone nematyta.
 # - Kelias atgal (3 žingsnis): kompiuteryje ← viršuje kairėje; „iPhone“ „Safari“ – ‹ apačioje kairėje;
 #   „Chrome“ „Android“ telefone savo rodyklės neturi – telefono grįžimas (perbraukti nuo krašto arba „Atgal“).
@@ -60,9 +60,9 @@ steps:
     kind: do
     open: {url: https://www.google.com, name: Google}
     text: |
-      Nukopijuokite paieškos žodžius ir atverkite „Google“.
+      Nukopijuokite žodžius ir atverkite „Google“.
     prompt: obuolių pyragas be kiaušinių
-    there: Ten įklijuokite į laukelį viduryje (1), spauskite paieškos mygtuką klaviatūroje (2) ir atverkite receptą be žymos **Remiama**.
+    there: Ten įklijuokite į laukelį (1), spauskite paiešką (2) ir atverkite receptą be **Remiama**.
     image:
       src: media/shared/search/phone-search.svg
       alt: 'Paieškos puslapis telefone. 1 – apibrėžtas ilgas laukelis puslapio viduryje, jame įklijuoti žodžiai. 2 – apibrėžtas klavišas su didinamuoju stiklu klaviatūros apačioje dešinėje.'
@@ -72,40 +72,34 @@ steps:
     only: [android]
     text: |
       Perbraukite nuo ekrano krašto į vidurį arba spauskite telefono mygtuką „Atgal“. Atverkite kitą receptą ir palyginkite abu.
-
-      Viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
     image:
       src: media/shared/search/back-android.svg
       alt: 'Recepto puslapis „Android“ telefone. Apibrėžta rodyklė, kuri perbraukia nuo kairiojo ekrano krašto į vidurį.'
-    tip: Rezultatų sąrašas lieka, tad galite atverti ir trečią.
+    tip: Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
   - title: Ne tas? Grįžkite ir atverkite kitą
     kind: do
     only: [iphone]
     text: |
       Spauskite ‹ apačioje kairėje. Atverkite kitą receptą ir palyginkite abu.
-
-      Viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
     image:
       src: media/shared/search/back-iphone.svg
       alt: 'Recepto puslapis „iPhone“ telefone. Apibrėžtas mygtukas ‹ ekrano apačioje kairėje.'
-    tip: Rezultatų sąrašas lieka, tad galite atverti ir trečią.
+    tip: Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
   - title: Ne tas? Grįžkite ir atverkite kitą
     kind: do
     only: [windows, mac, chromebook]
     text: |
       Spauskite ← viršuje kairėje. Atverkite kitą receptą ir palyginkite abu.
-
-      Viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
     image:
       src: media/shared/search/back-computer.svg
       alt: 'Recepto puslapis kompiuterio naršyklėje. Apibrėžta rodyklė ← viršuje kairėje, prieš adreso eilutę.'
-    tip: Rezultatų sąrašas lieka, tad galite atverti ir trečią.
+    tip: Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
   - title: Dabar – jūsų paieška
     kind: do
     open: {url: https://www.google.com, name: Google}
     text: |
       Parašykite tris dalykus: ko ieškote, kur ir ką norite sužinoti. Pavyzdžiui: „vaistinė Utena darbo laikas“.
-    there: Ten parašykite žodžius laukelyje, spauskite paieškos mygtuką, praleiskite **Remiama** (1) ir atverkite rezultatą žemiau (2).
+    there: Ten ieškokite savo žodžiais, praleiskite **Remiama** (1) ir atverkite rezultatą žemiau (2).
     image:
       src: media/shared/search/results-phone.svg
       alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
