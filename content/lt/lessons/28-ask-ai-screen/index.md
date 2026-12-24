@@ -34,8 +34,8 @@ minutes: 8
 recipe: how-to
 level: confident
 ai-stage: ask
-teaches: [screenshot, ask-ai-screen]
-uses: [ask-ai]
+teaches: [ask-ai-screen]
+uses: [screenshot, ask-ai]
 platforms: [android, iphone, windows, mac]
 short:
   - Įstrigote svetainėje ar programėlėje? Padarykite ekrano kopiją – ekrano kopiją.

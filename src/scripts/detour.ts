@@ -82,6 +82,14 @@ export function initDetour(root: ParentNode = document) {
     }
     return;
   }
+  // The last step of the lesson the detour was for: its main key goes straight back to the step left,
+  // past the questions and the end page (they wait for another day).
+  const last = root.querySelector<HTMLAnchorElement>('a[data-last-step][data-detour-done]');
+  if (from && last && here === from.lesson) {
+    last.setAttribute('href', from.to);
+    const words = last.querySelector('span');
+    if (words) words.textContent = last.dataset.detourDone ?? words.textContent;
+  }
   for (const line of root.querySelectorAll<HTMLElement>('[data-detour-back]')) {
     if (!from || line.dataset.detourBack !== from.lesson) continue;
     const link = line.querySelector('a');
