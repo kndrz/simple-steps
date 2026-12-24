@@ -4,7 +4,7 @@
 check:
   - question: Paspaudėte **Atidaryti lt.wikipedia.org** ir pamokos nebematote. Kur ji?
     answers:
-      - text: Liko atverta. Paspaudžiu skirtukų mygtuką ir pasirenku pamoką.
+      - text: Liko atverta savo skirtuke. Grįžtu į tą skirtuką.
         right: true
         why: Mygtukas atveria svetainę naujame skirtuke, o pamoka lieka savo skirtuke.
       - text: Užsidarė. Pradedu iš naujo.

@@ -402,6 +402,13 @@ export const stepSchema = z.object({
    */
   away: z.union([z.literal(true), z.literal('notice'), z.literal('none'), z.literal('browser')]).optional(),
   /**
+   * The step is done on a phone, whatever device reads the lesson (a phone's own app: lesson 04
+   * step 4, "In the Phone app"): read on a computer, it opens with "Do this on your phone", and no
+   * line about a computer's programs follows (src/components/WayBack.astro). A lesson for phones
+   * only (`platforms`) needs none: all its steps are.
+   */
+  onPhone: z.literal(true).optional(),
+  /**
    * The real website this step sends the learner to: the player shows a big key, "Open gmail.com",
    * that opens it in a new tab, so the lesson keeps its own tab (src/lib/open-link.ts, docs/LESSONS.md
    * "Doing it on the same device"). A web address (`https://gmail.com`), or `{url, label}` when the

@@ -90,9 +90,11 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Atidarykite parduotuvę, kurią norite patikrinti, ir padarykite jos puslapio ekrano kopiją.
+
+      Kopija – naujausia nuotrauka. Ją pridėję, palaikykite pirštą laukelyje, įklijuokite klausimą ir paspauskite rodyklę.
     only: [android]
     prompt: Ar ši parduotuvė patikima? Ką dar patikrinti prieš mokant?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2), ekrano kopiją. Įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir pasirinkite ekrano kopiją.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
@@ -104,9 +106,11 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Atidarykite parduotuvę, kurią norite patikrinti, ir padarykite jos puslapio ekrano kopiją.
+
+      Kopija – naujausia nuotrauka. Ją pridėję, palaikykite pirštą laukelyje, įklijuokite klausimą ir paspauskite rodyklę.
     only: [iphone]
     prompt: Ar ši parduotuvė patikima? Ką dar patikrinti prieš mokant?
-    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), kopiją. Įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2) ir pasirinkite ekrano kopiją.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'

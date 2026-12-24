@@ -5,16 +5,26 @@
  * gets steps per device; this page asks for the device and leads to the same place on it (step
  * `n` when the device has it, else the device's own version of it, else the nearest step before
  * it: stepOn in src/lib/progress/devices.ts).
- * Plain links, no script, nothing stored, and not for search engines.
+ * Plain links, no script needed, nothing stored, and not for search engines.
  *
- * On a step's address (`place`) the tab is named like a step's, "Ir aš moku · 8/8 Kaip veikia ši
- * svetainė": lesson 0 asks here, in its step on switching tabs, and teaches to find the lesson's
- * tab by the site's name (src/lib/i18n.ts › stepTabTitle).
+ * On a step's address (`place`) it is a step of the lesson, in the player's frame (walk of lessons
+ * 02 and 25, 2026-12-24: it opened as a page of the site, with no stones, no Back and no "Stuck?"):
+ * the player's top bar (Lessons, "Stuck?"), "Step 8 of 8" and the stones, the question, and Back
+ * at the bottom (to the step before, when it plays without a device, else the lesson's first page).
+ * The devices are the way on, so there is no Next. `data-device-question` holds the question and
+ * its devices only (tests pick the devices as its links), not Back. The tab is named like a step's, "Ir aš moku ·
+ * 8/8 Kaip veikia ši svetainė" (src/lib/i18n.ts › stepTabTitle).
  */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import BookOpen from '@lucide/astro/icons/book-open';
+import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import DevicePicker from './DevicePicker.astro';
+import HelpPanel from './HelpPanel.astro';
+import Stones from './Stones.astro';
 import Base from '../layouts/Base.astro';
 import { fill, type LocalizedLesson } from '../lib/content';
 import { makeT, stepTabTitle } from '../lib/i18n';
+import { localeHref } from '../lib/urls';
 
 interface Props {
   lesson: LocalizedLesson;
@@ -22,17 +32,89 @@ interface Props {
   links: { device: string; href: string }[];
   /** The step this address is, for the learner (questionPlace); left out on the print sheet's address. */
   place?: { n: number; total: number };
+  /** On a step's address: the step number of each stone (the steps of a device that has this step). */
+  steps?: number[];
+  /** On a step's address: where Back leads. */
+  back?: string;
 }
-const { lesson, lang, links, place } = Astro.props;
+const { lesson, lang, links, place, steps, back } = Astro.props;
 const t = makeT(lang);
 const title = fill(lesson.data.title, lesson.lang, lesson.source);
 const tabTitle = place ? stepTabTitle(lang, place, title) : `${t('devices.title')} (${title})`;
+const labelLang = lesson.fallback ? lang : undefined;
 ---
-<Base lang={lang} title={tabTitle} bareTitle={Boolean(place)} noindex status={lesson.data.status}>
-  <div class="device-question" data-device-question={lesson.slug}>
-    <p class="lesson-name" lang={lesson.fallback ? lesson.lang : undefined}>{title}</p>
-    <h1>{t('devices.title')}</h1>
-    <p class="lead measure">{t('devices.hint')}</p>
-    <DevicePicker lang={lang} links={links} />
-  </div>
-</Base>
+{
+  place ? (
+    <Base lang={lang} title={tabTitle} bareTitle noindex contentLang={lesson.lang} kind="player" status={lesson.data.status}>
+      <header slot="header" class="player-bar" data-squeeze-row>
+        <a class="button button-secondary button-small" href={localeHref(lang, 'lessons')} data-squeeze-label="1">
+          <BookOpen class="icon" />
+          <span class="key-label">{t('nav.lessons')}</span>
+        </a>
+        <div class="player-bar-stones" data-squeeze-skip>
+          <Stones total={place.total} current={place.n} steps={steps} />
+        </div>
+        <a class="button button-secondary button-small" href="#help" data-help-open data-squeeze-label="2">
+          <CircleQuestionMark class="icon" />
+          <span class="key-label">{t('help.open')}</span>
+        </a>
+      </header>
+      <div class="player device-question">
+        <div class="player-head">
+          <p class="lesson-name" lang={lesson.fallback ? lesson.lang : undefined}>{title}</p>
+          <div class="step-progress" lang={labelLang}>
+            <p class="step-count">{t('player.stepOf', place)}</p>
+            <Stones total={place.total} current={place.n} steps={steps} />
+          </div>
+          <h1 lang={labelLang}>{t('devices.title')}</h1>
+        </div>
+        <div class="player-say column" lang={labelLang} data-device-question={lesson.slug}>
+          <p class="lead measure">{t('devices.hint')}</p>
+          <DevicePicker lang={lang} links={links} />
+        </div>
+        <nav class="player-nav" aria-label={t('player.stepOf', place)} lang={labelLang} data-squeeze-row>
+          <a class="button button-secondary" href={back ?? localeHref(lang, 'lessons', lesson.slug)} rel="prev" data-squeeze-label="1">
+            <ArrowLeft class="icon icon-dir" />
+            <span class="key-label">{t('player.back')}</span>
+          </a>
+        </nav>
+      </div>
+      <HelpPanel
+        lang={lang}
+        printHref={localeHref(lang, 'lessons', lesson.slug, 'print')}
+        from={lesson}
+        position={place.n}
+        title={t('devices.title')}
+        ask={t('help.askText', { lesson: title, step: t('devices.title') })}
+        labelLang={labelLang}
+      />
+    </Base>
+  ) : (
+    <Base lang={lang} title={tabTitle} noindex status={lesson.data.status}>
+      <div class="device-question" data-device-question={lesson.slug}>
+        <p class="lesson-name" lang={lesson.fallback ? lesson.lang : undefined}>{title}</p>
+        <h1>{t('devices.title')}</h1>
+        <p class="lead measure">{t('devices.hint')}</p>
+        <DevicePicker lang={lang} links={links} />
+      </div>
+    </Base>
+  )
+}
+<script>
+  import { progressStore } from '../lib/progress';
+  import { initHelp } from '../scripts/help';
+  import { initPromptCopy } from '../scripts/prompt-copy';
+  import { squeezeRows } from '../scripts/squeeze';
+  import { paintStones } from '../scripts/stones';
+  // On a step's address: "Stuck?" opens as a sheet, the top keys and Back keep one row, and the
+  // stones show the steps done, as on any step.
+  if (document.querySelector('.player-bar')) {
+    initHelp();
+    initPromptCopy();
+    squeezeRows();
+    void document.fonts?.ready.then(() => squeezeRows());
+    window.addEventListener('resize', () => squeezeRows());
+    const lesson = document.querySelector<HTMLElement>('[data-device-question]')?.dataset.deviceQuestion;
+    if (lesson) paintStones(progressStore().get().lessons[lesson]);
+  }
+</script>

@@ -21,6 +21,9 @@ const guideHasCheck = existsSync(`dist/${guideUrl}check/index.html`);
 
 test('player: step x of n, Continue, Back, the last step to the test, its key to the end, progress saved', async ({ page }) => {
   await page.goto(guideUrl);
+  // A lesson with steps per device asks first, on its first page: the first device it lists.
+  const pick = page.locator('[data-device-pick] a');
+  if (await pick.count()) await pick.first().click();
   await page.getByRole('link', { name: t('lessons.stepByStep') }).click();
   const total = await page
     .locator('.step-count')
