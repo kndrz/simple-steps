@@ -19,7 +19,7 @@
 # - Pictures: the real page of gemini.google.com before signing in, made by capture/17-gemini.ts in each
 #   language. Step 3's picture still shows the capture's older example question (potatoes, eggs and an
 #   onion) typed in the box: the ring is on the send key.
-translatedFrom: {lang: lt, source: "34638daca9fc", practice: "ae98a23bb65a"}
+translatedFrom: {lang: lt, source: "90fd4136c42a", practice: "ae98a23bb65a"}
 id: 17-gemini
 status: published
 unverified: "the first page, the sign-in key and a question signed out were read live (2026-12-24); what Google's account chooser shows after Sign in comes from Google's help pages; nobody signed in to write this lesson"
