@@ -245,30 +245,32 @@ const settingsWords = z.object({
  * choice `copy`); `paste` (the bubble over the box) and `pasted` (the copied message in the box);
  * `sent` (what was typed or pasted, sent as the last message).
  */
-const messagesWords = z.object({
-  /** Who the chat is with, at the top: a made-up name. */
-  title: text,
-  /** Grey words in the empty box ("Message"). */
-  placeholder: text,
-  /** The messages, oldest first; each is a part a task can name (hold it to copy it). */
-  messages: z
-    .array(
-      z
-        .object({
-          id: slug,
-          text,
-          /** Sent by the learner (on the right); left out: by the other person (on the left). */
-          mine: z.boolean().optional(),
-        })
-        .strict(),
-    )
-    .min(1)
-    .max(4),
-  /** The first choice of the menu over a message held down ("Copy"): states `menu`. */
-  copy: text.optional(),
-  /** The bubble over the box held down ("Paste"): states `paste`, `pasted`. */
-  paste: text.optional(),
-});
+const messagesWords = z
+  .object({
+    /** Who the chat is with, at the top: a made-up name. */
+    title: text,
+    /** Grey words in the empty box ("Message"). */
+    placeholder: text,
+    /** The messages, oldest first; each is a part a task can name (hold it to copy it). */
+    messages: z
+      .array(
+        z
+          .object({
+            id: slug,
+            text,
+            /** Sent by the learner (on the right); left out: by the other person (on the left). */
+            mine: z.boolean().optional(),
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(4),
+    /** The first choice of the menu over a message held down ("Copy"): states `menu`. */
+    copy: text.optional(),
+    /** The bubble over the box held down ("Paste"): states `paste`, `pasted`. */
+    paste: text.optional(),
+  })
+  .strict(); // a word it no longer has (`photo:`, the camera) is an error, not dropped in silence
 
 /**
  * ask-ai: a made-up ticket site on a phone and an AI chat beside it, for the loop "take a

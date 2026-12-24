@@ -174,7 +174,7 @@ than the device's (`wayBack.tab.iphone`): it is on the first screen of the small
   lesson teaches (`content/<lang>/skills.yaml`): write it so a verb phrase can follow it, as the
   skill names start with a verb. `lessons.tryFirst`, "Try it right away", is the Start key of a
   lesson that opens with its practice (`practiceFirst:`).
-- `player.next`, `player.didIt`, `help.open` and every other key of this website that a lesson
+- `player.next`, `player.didItNext`, `help.open` and every other key of this website that a lesson
   names in bold: lesson 0 and the steps use the same words ([below](#writing-for-beginners-of-any-age)).
 - `platforms.*` are the device names of the device question (`devices.*`) and of a lesson's
   `platforms:`; `levels.*` and `lessons.*` name what `levels.yaml` and `groups.yaml` hold.
@@ -246,7 +246,7 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
 - Adult, direct, respectful. A little dry humour is fine. Never talk down: no "easy", no "don't worry", no "even you can".
 - Nothing about age ("for seniors", "grandma", "older people") and no praise for children ("Well done!", "Good job"). No exclamation marks. A test checks this.
 - Short sentences. One action per step. Say which button to press, in **bold**, with the exact word on the screen.
-  For this website's own buttons that word is in your `locales/<lang>.json` (`player.next`, `player.didIt`, `help.open` …): lesson 0 must use the same words.
+  For this website's own buttons that word is in your `locales/<lang>.json` (`player.next`, `player.didItNext`, `help.open` …): lesson 0 must use the same words.
 - The short version (`short:`) must be useful on its own: what to do, the exact words to say to AI, the one thing to be careful about. Someone who reads only that should already be able to try.
 - Short button texts: two to four words. A phone screen is narrow.
 - No jargon. If a word is needed (for example "browser"), explain it once.

@@ -1577,8 +1577,8 @@ function checkLinkMidTask(lesson: Lesson, add: Add) {
 
 /**
  * One key's name, written twice: the same whatever the capitals (**Reject all** = **Reject All**).
- * Rules first-visit and label both compare a cookie window's key (meta.cookieWindows) with this, so
- * a name one rule accepts the other accepts too.
+ * Rule label compares a cookie window's key (meta.cookieWindows) with this, so a name written with
+ * other capitals still counts as the same key.
  */
 export const sameKey = (a: string, b: string) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
 

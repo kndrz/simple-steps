@@ -392,6 +392,8 @@ describe('practice.yaml schema', () => {
       { text: 'D', show: 'sent' },
     );
     expect(problems(typing)).toEqual([]);
+    // The camera went (old format): its words are an error now, not dropped in silence.
+    expect(practiceSchema.safeParse(chat({ photo: { label: 'Photo' } }, [{ do: 'tap', target: 'box', ...task }])).success).toBe(false);
     const typed = practiceSchema.parse(typing).try!;
     expect(screenStates(typed)).toEqual(['chat', 'sent']);
     expect(partsInState(typed, 'chat')).toEqual(['hi', 'me', 'box', 'send']);
