@@ -297,7 +297,14 @@ word next to them is the name.
   Steps to read or to spot keep "Next". The keys never cut a key in two (WCAG 2.5.8: half a key is
   too small to press): the tick, "Skip this step", help after the text and each part of Try it
   (the practice's drawn keys too). A block whose key would peek out from under them moves down just
-  enough for their top edge to fall between two keys (`src/scripts/fit.ts`, `tests/e2e/fold.spec.ts`). Browser Back to a step shows its tick as
+  enough for their top edge to fall between two keys (`src/scripts/fit.ts`, `tests/e2e/fold.spec.ts`).
+  **Not the Do block** (the step's own action: the way to a skill, Copy, Open with lines 3 and 4,
+  the box to paste into, the screenshot to pick): it stays where the words leave it, and a key of
+  it cut by Back / Next says "there is more". Moved whole under them it left a screen that looked
+  finished, and learners pressed Next past the task (live review 2026-12-24). A key that turns
+  amber comes into sight: after **Copy** the step scrolls so the Open key, line 3 and line 4 stand
+  above Back / Next (`fold.spec.ts` at 320 × 568, 360 × 640 and 412 × 760, also with the text 1.3
+  times bigger). Browser Back to a step shows its tick as
   saved (the page is read again when the browser shows it from its memory).
 - Picture: the whole picture is a key with the words "Make the picture bigger". It opens full
   screen with Smaller / Bigger / Close keys (no pinching needed) and scrolls with one finger.
@@ -423,10 +430,11 @@ word next to them is the name.
   (`tests/e2e/fold.spec.ts`; round 2: 67 of 161 steps ran under the keys, now 10 in Lithuanian, 2
   in English, the come-back card closed); tips and the tick may follow under them.
 - **Back / Next never cut a control in two** (WCAG 2.5.8): a link in the step's text, the come-back
-  card's keys, the Open key and the way back, the zoom key, help, the tick and each part of Try it.
+  card's keys, an Open key and way back under the title, the zoom key, help, the tick and each part
+  of Try it. The Do block is the one exception: never moved, it may stand cut (see "Back / Next
+  always in the same place" above).
   The picture above the text gives way when it may; otherwise the block moves down whole, just below
-  the keys' top edge (with the text twice as big a 1280 × 800 laptop may show the Open key only
-  after scrolling) (`src/scripts/fit.ts`; `tests/e2e/fold.spec.ts` at 320 × 568, 768 × 1024 and
+  the keys' top edge (`src/scripts/fit.ts`; `tests/e2e/fold.spec.ts` at 320 × 568, 768 × 1024 and
   1280 × 800, `tests/e2e/a11y.spec.ts` with the text twice as big). The step fits itself again when
   the text size changes while it is open, and when the window changes: at once for a new width or
   60px of height, and after a smaller change of height once it settles with the page at its top (a

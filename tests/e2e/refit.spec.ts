@@ -7,12 +7,12 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
-import { builtPages, config } from './helpers';
+import { builtPages, config, DO_BLOCK } from './helpers';
 import { practicePages } from './practice-helpers';
 
-/** What Back / Next stuck to the bottom cut in two, the page at its top (a11y.spec's rule). */
+/** What Back / Next stuck to the bottom cut in two, the page at its top (a11y.spec's rule; not the Do block, never moved). */
 const cuts = (page: Page) =>
-  page.evaluate(() => {
+  page.evaluate((doBlock) => {
     const nav = document.querySelector('.player-nav')!;
     const keys = nav.getBoundingClientRect().top;
     if (Math.abs(nav.getBoundingClientRect().bottom - window.innerHeight) > 2) return [];
@@ -21,10 +21,10 @@ const cuts = (page: Page) =>
         '.player :is(a[href], button, input, select, textarea, summary):not(.zoom-link, [data-did-it] input), .player :is(.zoom-hint, [data-did-it])',
       ),
     ]
-      .filter((el) => el.getClientRects().length && !el.closest('.player-nav, .player-bar, dialog, [hidden], template'))
+      .filter((el) => el.getClientRects().length && !el.closest(`.player-nav, .player-bar, dialog, [hidden], template, ${doBlock}`))
       .filter((el) => [...el.getClientRects()].some((r) => r.top < keys - 0.5 && r.bottom > keys + 0.5))
       .map((el) => `"${(el.textContent ?? '').trim().slice(0, 30)}" (keys at ${Math.round(keys)})`);
-  });
+  }, DO_BLOCK);
 
 const steps = builtPages().filter((p) => /^lessons\/[^/]+\/\d+\/$/.test(p));
 /** The first step whose page has the marker, so a fork's own lessons get the same check. */
@@ -317,13 +317,14 @@ for (const [width, height] of [...PHONES, ...LAPTOPS])
 
 /**
  * Text twice as big on a laptop (look round 4, the outside review of round 3): the step is one
- * column, as on a tablet. As it opens, the Open key stands whole above Back / Next or whole under
- * them, never cut in two (since 2026-12-23 it follows the step's words: read, copy, open; on a
- * phone too, tests/e2e/fold.spec.ts), no line of the way back stands half under them, and on a
- * Try it step the task and what it asks to press are above them (src/scripts/try-it.ts places its
- * screen in one column; it took the laptop for two columns).
+ * column, as on a tablet. As it opens, an Open key under the title stands whole above Back / Next
+ * or whole under them, never cut in two, and no line of the way back under the title stands half
+ * under them. The Do block after the step's words (read, copy, open since 2026-12-23) is never
+ * moved down under them: it may stand cut, which says there is more (live review 2026-12-24, F2;
+ * on a phone, tests/e2e/fold.spec.ts). On a Try it step the task and what it asks to press are
+ * above them (src/scripts/try-it.ts places its screen in one column; it took the laptop for two columns).
  */
-test("text twice as big on a laptop: the Open key and the way back never cut by Back / Next, Try it's first target above them", async ({
+test("text twice as big on a laptop: the Open key and the way back under the title never cut by Back / Next, the Do block never moved, Try it's first target above them", async ({
   page,
 }) => {
   const all = steps.filter((p) => /data-open-site|data-try-data|data-way-back/.test(readFileSync(`dist/${p}index.html`, 'utf8')));
@@ -347,11 +348,11 @@ test("text twice as big on a laptop: the Open key and the way back never cut by 
         const nav = document.querySelector('.player-nav')!.getBoundingClientRect();
         if (Math.abs(nav.bottom - window.innerHeight) > 2) return out; // the keys wait at the end
         const keys = nav.top;
-        // The Open key after the step's words (a Try it step: after the practice, plain until it is done).
-        const open = document.querySelector('.player:not(.has-try) :is(.player-head, .player-say) [data-open]')?.getBoundingClientRect();
+        // The Open key under the title (a Try it step: after the practice, plain until it is done).
+        const open = document.querySelector('.player:not(.has-try) .player-head [data-open]')?.getBoundingClientRect();
         if (open && open.top < keys - 0.5 && open.bottom > keys + 0.5)
           out.push(`the Open key cut in two at ${Math.round(open.top)}-${Math.round(open.bottom)}`);
-        for (const line of document.querySelectorAll(':is(.player-head, .player-say) .way-back')) {
+        for (const line of document.querySelectorAll('.player-head .way-back')) {
           const range = document.createRange();
           range.selectNodeContents(line);
           const cut = [...range.getClientRects()].find((r) => r.height > 0 && r.top < keys - 0.5 && r.bottom > keys + 0.5);
@@ -381,6 +382,11 @@ test("text twice as big on a laptop: the Open key and the way back never cut by 
         return out.map((w) => `${w} (keys at ${Math.round(keys)})`);
       }, size.tryIt);
       wrong.push(...found.map((w) => `/${path} at ${size.width} × ${size.height}: ${w}`));
+      const moved = await page.evaluate(
+        (doBlock) => [...document.querySelectorAll<HTMLElement>(doBlock)].filter((b) => b.style.marginTop).map((b) => b.classList[0]),
+        DO_BLOCK,
+      );
+      wrong.push(...moved.map((b) => `/${path} at ${size.width} × ${size.height}: the Do block's .${b} moved down`));
     }
   }
   expect(wrong).toEqual([]);

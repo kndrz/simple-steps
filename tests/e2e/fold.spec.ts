@@ -4,9 +4,10 @@
  * the first line of its text (on a "Try it" step: the practice screen and its task) above Back /
  * Next; the words to copy, the Open key and the picture follow. The two top keys keep one row, Back
  * and Next stand side by side in a bar no taller than 80px. On any screen the keys never cut the
- * zoom key or a key after the step's text (Copy, Open, a box to paste into) or of "Try it" (its
- * drawn keys too) in two (WCAG 2.5.8, src/scripts/fit.ts), and the stones of the longest lesson
- * keep one row.
+ * zoom key or a key after the step's text or of "Try it" (its drawn keys too) in two (WCAG 2.5.8,
+ * src/scripts/fit.ts), and the stones of the longest lesson keep one row. Not the Do block (Copy,
+ * Open, a box to paste into): never moved down under the keys, it may stand cut by them, its amber
+ * key in sight (live review 2026-12-24, F2; checked on its own below).
  * Every step of every lesson in every language, on five phones from the first iPhone SE (320 × 568)
  * up, so a new lesson, a longer title or a longer language can't break it; and once more in a
  * made-up language whose words are 40% longer (what a German or Finnish fork brings).
@@ -24,7 +25,7 @@ import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { PAD } from '../../src/lib/crop';
 import { allMarks, pictureId } from '../../src/lib/picture-marks';
-import { agents, builtPages, config } from './helpers';
+import { agents, builtPages, config, DO_BLOCK, guide } from './helpers';
 import { stretched, stretcher } from './long-words';
 
 const locales = config.locales as string[];
@@ -79,7 +80,7 @@ async function measure(page: Page, path: string) {
     await document.fonts.ready;
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
   });
-  return page.evaluate(() => {
+  return page.evaluate((doBlock) => {
     const box = (el: Element | null) => {
       if (!el?.getClientRects().length) return null; // not shown
       const r = el.getBoundingClientRect();
@@ -129,8 +130,9 @@ async function measure(page: Page, path: string) {
       screen: tryBlock ? box(tryBlock.querySelector('[data-try-screen]')) : null,
       // What a learner presses after the step's text and in "Try it" (src/scripts/fit.ts moves them).
       // A part of the practice screen that waits unseen under the keys as the step opens (is-out,
-      // src/scripts/try-it.ts) shows no half key: not counted.
+      // src/scripts/try-it.ts) shows no half key: not counted. Nor the Do block, never moved (F2).
       keys: [...document.querySelectorAll(':is(.player-say, .player-body) > :not(.step-text), .player-try [data-try]:not([hidden]) > *')]
+        .filter((block) => !block.matches(doBlock))
         .flatMap((block) => [
           ...block.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])'),
         ])
@@ -141,6 +143,8 @@ async function measure(page: Page, path: string) {
         }))
         .filter((k) => k.box && k.box.height > 0),
       card: box(document.querySelector('[data-come-back]:not([hidden])')),
+      // The Do block, never moved down under the keys (live review 2026-12-24, F2).
+      moved: [...document.querySelectorAll<HTMLElement>(doBlock)].filter((b) => b.style.marginTop).map((b) => `.${b.classList[0]}`),
       // "Back to this lesson: …" under the title of a step that goes on in the opened tab or an app.
       line: firstLine(document.querySelector('.player-head > [data-way-back]:not([hidden])')),
       // The rows of words in "Work in the Google tab. Press ⋯ …" under the title (wayBack.site.short + go).
@@ -180,7 +184,7 @@ async function measure(page: Page, path: string) {
         })),
       ],
     };
-  });
+  }, DO_BLOCK);
 }
 
 type Box = { top: number; bottom: number; height: number; left: number; right: number } | null;
@@ -229,7 +233,10 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
     }
     if (m.text && m.text.bottom > keys) wrong(`first line of the text ends at ${m.text.bottom}`);
   }
-  // Wherever they stand, the keys never cut the zoom key, the Open key or another key in two.
+  // The Do block stays where the step's words leave it: moved whole under the keys, the step looked
+  // finished (live review 2026-12-24, F2). Cut by them, it says there is more.
+  for (const b of m.moved) wrong(`the Do block's ${b} moved down under the keys`);
+  // Wherever they stand, the keys never cut the zoom key or another key in two (not the Do block's, F2).
   if (cut(m.zoom, keys)) wrong(`zoom key cut in two at ${m.zoom!.top}-${m.zoom!.bottom}`);
   for (const k of m.keys) if (cut(k.box, keys)) wrong(`${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}`);
   return misses;
@@ -516,6 +523,91 @@ for (const { iphone, ...size } of DO_PHONES) {
             return out;
           });
           misses.push(...found.map((w) => `${path}: ${w}`));
+        }
+        expect(misses).toEqual([]);
+      });
+    }
+  });
+}
+
+/**
+ * Characters of a Do step's text that leave its amber key on the first screen, as lessons:check's
+ * rule `do-step` counts them (src/lib/lesson-check.ts › DO_TEXT; docs/LESSONS.md: one short line).
+ */
+const DO_TEXT = 100;
+/**
+ * The Do steps the live review judged (2026-12-24): those with words to copy (the new shape, `prompt:`)
+ * and the guide lesson's (its one action, the Open key of its tabs step). Not a Try it step.
+ */
+const reviewedDoSteps = (l: string) => [
+  ...new Set([
+    ...copySteps(l),
+    ...stepsOf(l).filter(
+      (p) => p.includes(`lessons/${guide}/`) && !hasTry(p) && /class="player-say"[\s\S]*data-open-site/.test(readFileSync(html(p), 'utf8')),
+    ),
+  ]),
+];
+
+/**
+ * The Do block stays where the step's words leave it (live review 2026-12-24, F2). fit.ts moved a
+ * block that Back / Next would cut down under them, whole, and the step looked finished: at
+ * 320 × 568 no amber key was in sight after Copy, at 360 × 640 with the text 1.3 times bigger not
+ * even Copy, and the guide's tabs step showed its Open key at y=640 under 12 lines of text; learners
+ * pressed Continue past the task. No part of the Do block is ever moved (every step: firstScreen),
+ * and on these steps its amber key shows at least its top above Back / Next as the step opens (cut
+ * by them, it says there is more), in every language, the come-back card closed: a step whose text
+ * is longer than DO_TEXT is noted, not held to it (lessons:check warns about it). A key that turns
+ * amber later comes into sight on its own (the test above).
+ */
+for (const { iphone, big, ...size } of [...DO_PHONES, { width: 360, height: 640, big: true }]) {
+  test.describe(() => {
+    if (iphone) test.use({ userAgent: agents.iphone });
+    for (const l of locales) {
+      test(`phone ${size.width}x${size.height}${big ? ', text 1.3 times bigger' : ''}, ${l}: the Do block is never moved under Back / Next, its amber key in sight`, async ({
+        page,
+      }, info) => {
+        test.skip(info.project.name !== 'phone', 'phone sizes');
+        const paths = reviewedDoSteps(l);
+        expect(paths.length, "the review's Do steps: lessons 0, 12 and 26").toBeGreaterThan(0);
+        test.setTimeout(timeFor(paths.length));
+        await page.addInitScript((key) => localStorage.setItem(key, 'closed'), cardKey);
+        await page.setViewportSize(size);
+        const misses: string[] = [];
+        for (const path of paths) {
+          await page.goto(path);
+          await page.evaluate(async (bigger) => {
+            await document.fonts.ready;
+            // The step fits itself again to the new text size (src/scripts/fit.ts).
+            if (bigger) document.documentElement.style.fontSize = '130%';
+            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          }, !!big);
+          const found = await page.evaluate(
+            ({ doBlock, most }) => {
+              const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+              const out: string[] = [];
+              for (const block of document.querySelectorAll<HTMLElement>(doBlock))
+                if (block.style.marginTop) out.push(`.${block.classList[0]} moved down (margin-top: ${block.style.marginTop})`);
+              const words =
+                [...document.querySelectorAll<HTMLElement>('.step-text')].find((t) => t.checkVisibility())?.innerText.trim() ?? '';
+              const amber = document.querySelector(
+                '.player-say :is([data-prompt-copy], [data-open], [data-proof-pick]):not(.button-secondary, [hidden])',
+              );
+              const top = amber?.getBoundingClientRect().top;
+              // 12px of it: its amber top edge shows.
+              if (amber && top !== undefined && top > keys - 12) {
+                const where = `the amber key "${(amber.textContent ?? '').trim().slice(0, 30)}" starts at ${Math.round(top)} (keys at ${Math.round(keys)})`;
+                return {
+                  out,
+                  long: words.length > most ? `${where}, after ${words.length} characters of text` : '',
+                  miss: words.length > most ? '' : where,
+                };
+              }
+              return { out, long: '', miss: '' };
+            },
+            { doBlock: DO_BLOCK, most: DO_TEXT },
+          );
+          misses.push(...[...found.out, found.miss].filter(Boolean).map((w) => `${path}: ${w}`));
+          if (found.long) info.annotations.push({ type: 'Do step longer than DO_TEXT', description: `${path}: ${found.long}` });
         }
         expect(misses).toEqual([]);
       });

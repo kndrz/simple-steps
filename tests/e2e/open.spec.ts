@@ -4,14 +4,14 @@
  * website in a new tab (target=_blank, rel=noopener, the step's own url), with its words from the
  * page language's UI string and the address; after a box of words to copy it is numbered, "2. Open
  * „ChatGPT“" (1 Copy, 2 Open, docs/LESSONS.md "See, Do, Your own, Test"). It follows the step's
- * words, and Back / Next never cut it in two (fold.spec.ts measures every step on five phones; here
- * the review's phone, 360x740). Pressing it opens a new page and the lesson's page stays as it was.
+ * words, never moved down under Back / Next (it may stand cut by them: live review 2026-12-24, F2;
+ * fold.spec.ts measures every step on phones; here the review's phone, 360x740). Pressing it opens a new page and the lesson's page stays as it was.
  * Nothing leaves the test machine: the outside website is answered by a stand-in page.
  */
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
-import { agents, builtPages, config, openStuck, shownWays, standIn } from './helpers';
+import { agents, builtPages, config, DO_BLOCK, openStuck, shownWays, standIn } from './helpers';
 
 const say = (l: string, key: string): string =>
   key.split('.').reduce((o: any, k) => o?.[k], JSON.parse(readFileSync(`locales/${l}.json`, 'utf8')));
@@ -94,13 +94,20 @@ test("every step with open: has its key: the step's url in a new tab, its words 
     if (shown.words !== want) misses.push(`${s.path}: the key says "${shown.words}", not "${want}"`);
     if (shown.n !== (s.order ? `${s.order}.` : ''))
       misses.push(`${s.path}: the key is numbered "${shown.n}", the step wants "${s.order ?? ''}"`);
-    // After the step's words (read, copy, open), never cut in two by Back / Next (on a short step it
-    // stands on the first screen: docs/LESSONS.md asks for one short line of text).
+    // After the step's words (read, copy, open; on a short step it stands on the first screen:
+    // docs/LESSONS.md asks for one short line of text). In the Do block it is never moved down under
+    // Back / Next, and may stand cut by them (live review 2026-12-24, F2); elsewhere (after a Try it)
+    // it is never cut in two.
     const box = (await key.boundingBox())!;
     const words = (await page.locator('.step-text').boundingBox())!;
     const keys = (await page.locator('.player-nav').boundingBox())!.y;
     if (box.y < words.y) misses.push(`${s.path}: the key at ${Math.round(box.y)}, before the step's words at ${Math.round(words.y)}`);
-    if (box.y < keys - 0.5 && box.y + box.height > keys + 0.5)
+    const moved = await key.evaluate((a, doBlock) => {
+      const block = a.closest<HTMLElement>(doBlock);
+      return block ? block.style.marginTop || 'no' : null;
+    }, DO_BLOCK);
+    if (moved && moved !== 'no') misses.push(`${s.path}: the key moved down under Back / Next (margin-top: ${moved})`);
+    if (moved === null && box.y < keys - 0.5 && box.y + box.height > keys + 0.5)
       misses.push(
         `${s.path}: the key at ${Math.round(box.y)}-${Math.round(box.y + box.height)}, cut by Back / Next at ${Math.round(keys)}`,
       );

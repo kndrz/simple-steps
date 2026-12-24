@@ -25,7 +25,8 @@
  *   out of it, whole. A link inside the text that the keys would cut: the picture above the text
  *   gives way when it may, else the text moves down until that line waits whole under them.
  *   Only what stands under the keys counts: on a laptop they are under the words' column, and Try
- *   it's screen beside them never moves for them.
+ *   it's screen beside them never moves for them. Never the step's own action, the Do block
+ *   (DO_BLOCK): it stays where the words leave it, a key of it cut by the keys says there is more.
  *   On a phone the look-alike screen places its own parts instead (src/scripts/try-it.ts, `is-placed`):
  *   what the task asks to press in view, the parts under the keys unseen until the page moves.
  * - When the Open key or the come-back card's keys would still wait under the keys (text twice as
@@ -52,6 +53,17 @@ const AIR = 8; // px between the first line and the keys
 const CONTROLS = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
 /** px: the smallest a mark may show in a window around the marks (tests/e2e/fold.spec.ts). */
 const MARK = 24;
+/**
+ * The step's own action, the Do block (docs/LESSONS.md, "See, Do, Your own, Test"): the way to a
+ * skill it needs, the words to copy with their Copy key, the Open key with lines 3 and 4, the box
+ * to paste into, the screenshot to pick. Never moved down under Back / Next (live review
+ * 2026-12-24, F2): moved whole out of sight it left a screen that looked finished (at 320px no amber
+ * key was in sight after Copy, with the text 1.3 times bigger not even Copy), and learners pressed
+ * Continue past the task. Cut by the keys it shows there is more; a key that turns amber scrolls
+ * into sight (showAboveKeys). tests/e2e/fold.spec.ts holds it to that (the same selector:
+ * tests/e2e/helpers.ts › DO_BLOCK).
+ */
+const DO_BLOCK = '.player-say > :is(.detour, [data-prompt], [data-open-site], [data-proof], .practice-field)';
 
 /** Four numbers from a data attribute ("x y width height"), or null. */
 function numbers(text: string | undefined): number[] | null {
@@ -153,12 +165,13 @@ export function initFit() {
   // Open key and the way back under it each on its own (text twice as big on a laptop, look round
   // 3): the way back may wait under the keys while the Open key stays in sight. The picture under
   // the step's words (2026-12-23: the words come first) by its zoom key: at 768 × 1000 the keys ran
-  // through "Make the picture bigger".
+  // through "Make the picture bigger". Not the Do block (DO_BLOCK): it stays where the step's words
+  // leave it, cut by the keys or not.
   const blocks = [
     ...document.querySelectorAll<HTMLElement>(
       '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), [data-fit-media], .player-try [data-try]:not([hidden]) > :not(template, script)',
     ),
-  ];
+  ].filter((block) => !block.matches(DO_BLOCK));
 
   // Keys not stuck (a short screen, very big text): they wait at the end, nothing to make room for.
   const stuck = () => !!nav && getComputedStyle(nav).position === 'sticky' && Number.parseFloat(getComputedStyle(nav).bottom) === 0;

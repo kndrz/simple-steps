@@ -1179,7 +1179,11 @@ forks should read **Changed** and **Removed** before pulling).
 ### Fixed
 - **The lesson player after the live review of 2026-12-24.** After **Copy** the step scrolls so
   the Open key, line 3 (what to do there) and line 4 (the way back) stand above Back / Next on a
-  phone: at 360 × 640 they were under them, and learners left without reading them.
+  phone: at 360 × 640 they were under them, and learners left without reading them. The step's
+  own action (the Do block: Copy, Open, the box, the screenshot to pick) is never moved down under
+  Back / Next any more: moved whole out of sight the step looked finished; cut by the keys it says
+  there is more. Lesson 0's tabs step says it in one line: the key opens the site in a new tab,
+  the lesson stays open, try it and come back (how to come back moved into its tip).
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag
