@@ -20,10 +20,10 @@ check:
         right: true
         why: DI prisimena pokalbį. Paprašykite, ir jis paaiškins kitaip.
       - text: Uždarau. DI ne man.
-        why: Pirmas atsakymas – dar ne paskutinis. Paprašykite paprasčiau.
+        why: Pirmas atsakymas – dar ne paskutinis. Paprašykite paaiškinti paprasčiau.
       - text: Ieškau specialios komandos.
         why: Specialių komandų nėra. Rašykite paprastais žodžiais.
-  - question: Klausiate, kiek tablečių gerti. DI atsako labai užtikrintai. Ką darote?
+  - question: Klausiate DI, kiek tablečių išgerti. DI atsako labai užtikrintai. Ką darote?
     answers:
       - text: Pasitikslinu vaistinėje.
         right: true

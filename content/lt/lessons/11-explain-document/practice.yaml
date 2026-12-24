@@ -14,10 +14,10 @@ check:
         why: DI gali tiesiog sutikti su jumis. Galioja tai, kas parašyta pačioje sutartyje.
       - text: Patikiu.
         why: DI gali suklysti arba ką nors praleisti. Susiraskite tą punktą sutartyje.
-  - question: Pasirašote būsto paskolos sutartį. DI joje nieko blogo nerado. Ką darote?
+  - question: Ketinate pasirašyti būsto paskolos sutartį. DI joje nieko blogo nerado. Ką darote?
     answers:
       - text: Vis tiek parodau sutartį teisininkui.
         right: true
-        why: Dėl paskolos ar būsto DI teisininko neatstoja. Jis padeda pasiruošti klausimus.
+        why: Dėl paskolos ar būsto DI teisininko neatstoja, tik padeda paruošti jam klausimus.
       - text: Pasirašau.
         why: DI gali praleisti svarbią eilutę. Dėl tokios sutarties pirma pasitarkite su teisininku.
