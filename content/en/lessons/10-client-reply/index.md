@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "2d654d9f1348", practice: "6a058c1f627c"}
+translatedFrom: {lang: lt, source: "02adafae5364", practice: "6a058c1f627c"}
 order: 10
 group: work
 reviewed: 2026-12-24
@@ -72,7 +72,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Copy the client's message. AI needs no surname or address. Check dates and promises before you send.
+      Copy the client's message without surname or address. Check the promises before you send.
     there: There, hold your finger on the box, press **Paste**, add what to answer, then the arrow.
     image:
       src: media/shared/chatgpt/phone-paste.svg
