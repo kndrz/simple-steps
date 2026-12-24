@@ -68,7 +68,7 @@ if (root) {
     if (next && underWay(next.status.state)) {
       // Counted over the learner's device; not known from the steps seen: the lesson asks for it.
       // Every step done: its questions; reached the end with a task skipped: that task.
-      start.textContent = start.dataset.continue ?? '';
+      start.textContent = (next.status.state === 'questions' ? start.dataset.toCheck : start.dataset.continue) ?? '';
       start.href = continueHref(next.url, next);
       hint.textContent =
         next.status.state === 'questions'

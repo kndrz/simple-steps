@@ -178,6 +178,23 @@ test('one "next lesson": the end page skips a lesson already finished, and home 
   await expect(page.locator('[data-go]')).toHaveText(t('lessons.again'));
 });
 
+test('a lesson half done stays next after another one is finished: home, the lists and My progress agree', async ({ page }) => {
+  const { path } = await playableByLevel(page);
+  const [neighbour, after] = path.slice(path.indexOf(guide) + 1);
+  test.skip(!neighbour || !after || builtPages().includes(`lessons/${neighbour}/android/`), 'no plain lesson after the guide');
+  // The lesson after the neighbour opened at step 1, then the neighbour finished: still the first one.
+  await page.goto(`lessons/${after}/1/`);
+  await walkSteps(page, neighbour!);
+  await page.goto(`lessons/${neighbour}/done/`);
+  await page.goto('');
+  await expect(page.locator('.button-giant')).toHaveText(t('home.continue'));
+  await expect(page.locator('.button-giant')).toHaveAttribute('href', new RegExp(`/lessons/${after}/`));
+  await page.goto(`lessons/`);
+  await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', after!);
+  await page.goto('progress/');
+  await expect(page.locator('[data-continue-link]')).toHaveAttribute('href', new RegExp(`/lessons/${after}/`));
+});
+
 test('every step done, the questions left: "Continue" opens the questions everywhere, and the lesson is not finished', async ({ page }) => {
   // A lesson the same on every device whose last step leads to its questions.
   const id = builtPages()
@@ -188,7 +205,7 @@ test('every step done, the questions left: "Continue" opens the questions everyw
   await expect(page).toHaveURL(new RegExp(`/lessons/${id}/check/`));
   const toCheck = new RegExp(`/lessons/${id}/check/#from=lesson$`);
   await page.goto('');
-  await expect(page.locator('.button-giant')).toHaveText(t('home.continue'));
+  await expect(page.locator('.button-giant')).toHaveText(t('lessons.toCheck'));
   await expect(page.locator('.button-giant')).toHaveAttribute('href', toCheck);
   await expect(page.locator('[data-start-hint]')).toContainText(t('home.continueCheck', { title: '' }).replace(/^\P{L}+/u, ''));
   await page.goto(`lessons/`);
@@ -198,6 +215,7 @@ test('every step done, the questions left: "Continue" opens the questions everyw
   await expect(card).not.toHaveClass(/is-done/);
   await page.goto('progress/');
   await expect(page.locator('[data-continue-link]')).toHaveAttribute('href', toCheck);
+  await expect(page.locator('[data-continue-link]')).toHaveText(t('lessons.toCheck'));
   await expect(page.locator(`[data-lesson-id="${id}"]`)).toContainText(t('progress.checkLeft'));
   await expect(page.locator('[data-summary]')).toContainText(t('progress.checkCount', { n: 1 }));
   await page.goto(`lessons/${id}/`);
