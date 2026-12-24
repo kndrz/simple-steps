@@ -70,6 +70,7 @@ export const UPSTREAM: Record<string, { recipe: Recipe; kinds: string }> = {
   '37-connect-wifi': { recipe: 'how-to', kinds: 'read do do do do do' },
   '38-check-shop': { recipe: 'stay-safe', kinds: 'read do do do do do do' },
   '39-find-way': { recipe: 'how-to', kinds: 'read do do do do do do' },
+  '41-scan-qr': { recipe: 'how-to', kinds: 'read do do do' },
   '40-translate-photo': { recipe: 'how-to', kinds: 'read do do do do' },
 };
 

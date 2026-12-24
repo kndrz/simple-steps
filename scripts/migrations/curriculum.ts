@@ -153,6 +153,7 @@ export const UPSTREAM: Record<string, Tags> = {
     platforms: everyDevice,
   },
   '39-find-way': { level: 'everyday', group: 'life', teaches: ['find-way'], uses: ['type-text'], platforms: ['android', 'iphone'] },
+  '41-scan-qr': { level: 'everyday', group: 'life', teaches: ['scan-qr'], uses: ['take-photo'], platforms: ['android', 'iphone'] },
   '40-translate-photo': {
     level: 'confident',
     group: 'life',

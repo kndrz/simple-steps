@@ -11,6 +11,7 @@ names:
   connect-wifi: Prisijungti prie „Wi-Fi“
   buy-ticket: Nusipirkti bilietą internetu
   find-way: Rasti kelią su telefono žemėlapiu
+  scan-qr: Atidaryti QR kodą telefono fotoaparatu
   book-doctor: Rasti laisvą laiką pas gydytoją ir užsiregistruoti internetu
   email-address: Turėti savo el. pašto adresą
   login-code: Prisijungti su el. paštu atsiųstu kodu

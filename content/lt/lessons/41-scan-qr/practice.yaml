@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 41 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys skenuoja tikrą kodą savo telefonu (2 ir 3 žingsniai).
+check:
+  - question: Nukreipėte fotoaparatą į kodą, bet nuoroda nepasirodo. Ką darote?
+    image:
+      src: media/shared/qr/too-close.svg
+      alt: 'Telefono fotoaparatas per arti kodo: kodas netelpa ekrane, jo kraštai nukirpti. Nuorodos nėra.'
+    answers:
+      - text: Fotografuoju kodą ir laukiu.
+        why: Fotografuoti nereikia. Telefonas perskaito kodą, kai visas jis telpa ekrane.
+      - text: Atitraukiu telefoną toliau, kad kodas tilptų visas.
+        right: true
+        why: Taip. Kai kodas visas ekrane, po juo pasirodo nuoroda.
+      - text: Atsisiunčiu atskirą programėlę kodams skaityti.
+        why: Dažniausiai nereikia. Užtenka fotoaparato, kuris jau yra telefone.
+  - question: 'Ant stovėjimo automato užklijuotas lipdukas su QR kodu. Telefonas rodo adresą „parking-pay.example“. Ką darote?'
+    answers:
+      - text: Atidarau ir sumoku, juk kodas ant automato.
+        why: Sukčiai užklijuoja savo kodus ant automatų. Kortelės duomenys atitektų jiems.
+      - text: Moku automatu arba miesto programėle, ne per kodą.
+        right: true
+        why: Taip. Lipdukas ant automato gali būti netikras. Mokėkite būdu, kurį žinote.
+      - text: Įvedu kortelės duomenis, bet greitai, kol niekas nemato.
+        why: Greitis nepadeda. Jei puslapis netikras, kortelės duomenys atitenka sukčiams.
+  - question: 'Kavinėje ant stalo QR kodas. Nuskenavus atsidaro kavinės puslapis su patiekalais. Kas tai?'
+    answers:
+      - text: Kavinės meniu telefone.
+        right: true
+        why: Taip. Kodas atidarė puslapį, kuriame galite skaityti meniu.
+      - text: Telefonas jau sumokėjo už pietus.
+        why: Ne. Kodas tik atidaro puslapį. Mokate tik tada, kai patys patvirtinate.
+      - text: Kavinė dabar mato mano nuotraukas.
+        why: Ne. Kodas atidaro puslapį, jūsų nuotraukos lieka telefone.
