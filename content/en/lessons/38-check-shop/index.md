@@ -11,7 +11,7 @@
 # No real shop is named as good or bad. The drawing is shared and wordless (media/shared/shop/search-reviews.svg); steps 1 and 2 use a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "07ddaa320bf4", practice: "8dbe5089ebb0"}
+translatedFrom: {lang: lt, source: "6724e64c4e7b", practice: "8dbe5089ebb0"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe
@@ -121,7 +121,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Open the shop in a new tab. An address and a phone number at the bottom? Take a screenshot and come back.
+      Check the shop's address at the bottom. Take a screenshot, come back.
     only: [windows, mac, chromebook]
     there: There, click the box, Ctrl and V, type **Is this shop real?** (1), then the arrow (2).
     image:
@@ -133,7 +133,7 @@ steps:
     kind: do
     open: https://www.google.com
     text: |
-      Search for the shop's name and the word “reviews” (1). Read the reviews on other sites (2), not on the shop's own page.
+      Search for the shop's name and the word “reviews” (1). Read them on other sites (2).
     image:
       src: media/shared/shop/search-reviews.svg
       alt: 'A search on a phone, google.com at the top. 1: the search box with two words. 2: the stars of the first result.'

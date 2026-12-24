@@ -123,7 +123,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Naujame skirtuke atidarykite parduotuvę ir nuslinkite į apačią: ar yra adresas ir telefonas? Tada padarykite ekrano kopiją ir grįžkite čia.
+      Patikrinkite parduotuvės adresą apačioje. Padarykite ekrano kopiją ir grįžkite.
     only: [windows, mac, chromebook]
     there: Ten spustelėkite laukelį, Ctrl ir V, parašykite **Ar ji patikima?** (1), tada rodyklę (2).
     image:
@@ -135,7 +135,7 @@ steps:
     kind: do
     open: https://www.google.com
     text: |
-      Paieškoje parašykite parduotuvės pavadinimą ir žodį „atsiliepimai“ (1). Atsiliepimus skaitykite kitose svetainėse (2), ne pačios parduotuvės puslapyje.
+      Paieškoje parašykite parduotuvės pavadinimą ir žodį „atsiliepimai“ (1). Skaitykite juos kitose svetainėse (2).
     image:
       src: media/shared/shop/search-reviews.svg
       alt: 'Paieška telefone, viršuje – google.com. 1 – paieškos laukelis su dviem žodžiais. 2 – pirmojo rezultato žvaigždutės.'
