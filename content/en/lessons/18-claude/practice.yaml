@@ -4,9 +4,6 @@
 # No "Try it" screen: the learner asks the real Claude straight away.
 check:
   - question: A button has a word you do not understand. What do you do?
-    image:
-      src: media/shared/claude/open.svg
-      alt: A browser window with the Claude sign-in page, with a button for a Google account, a field for an email address and a dark button.
     answers:
       - text: I ask AI what it means.
         right: true

@@ -3,9 +3,6 @@
 # „Try it“ ekrano nėra: mokinys iškart klausia tikro „Claude“.
 check:
   - question: Mygtukas angliškas ir neaiškus. Ką darote?
-    image:
-      src: media/shared/claude/open.svg
-      alt: Naršyklės langas su „Claude“ prisijungimo puslapiu – mygtukas „Google“ paskyrai, laukelis el. pašto adresui ir tamsus mygtukas.
     answers:
       - text: Lietuviškai paklausiu DI, ką jis reiškia.
         right: true
