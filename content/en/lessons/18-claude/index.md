@@ -17,11 +17,11 @@
 #   follows Continue with Google (the account chooser, the phone number, Verify code) was not seen: nobody
 #   signed up.
 # - Step 1's example: Claude needs an account, so the question was not asked in Claude. The answer shown is
-#   the real answer of signed-out chatgpt.com (lt-LT, 2026-12-24) to the Lithuanian lesson's question
-#   ("translate and explain simply"), shortened and translated, shown under "AI app", not under Claude's
+#   the real answer of signed-out chatgpt.com (lt-LT, 2026-12-24) to the source language's question (lt:
+#   "translate and explain simply"), shortened and translated, shown under "AI app", not under Claude's
 #   name. Not asked live in Claude: check it there once somebody can.
-# - Translating: the Lithuanian lesson asks AI to translate an English message and explain it; in English
-#   the example only asks to explain it. In your language, ask for a translation of the English message.
+# - Translating: the lt lesson asks AI to translate an English message and explain it; in English the
+#   example only asks to explain it. In your language, ask for a translation of the English message.
 # - claude.ai answers a script with a check for robots, and nobody signed up: the pictures are drawings
 #   of Claude's own layout without its words (public/media/shared/claude/). No drawing marks the key
 #   "Continue with Google": step 2 shows the sign-in page with its address ringed. A person may replace
