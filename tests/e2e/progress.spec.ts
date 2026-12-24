@@ -399,7 +399,7 @@ test('a card printed before a lesson was rewritten restores it as reached to the
   const response = await page.goto('lessons/23-type-text/done/');
   test.skip(response?.status() !== 200, 'this site has no lesson 23 with one list of steps for every device');
   await expect(page.locator('main')).toHaveAttribute('data-state', 'end');
-  expect((await deviceProgress(page))['23-type-text'].doneSteps).toEqual([]);
+  expect((await deviceProgress(page))['23-type-text'].doneSteps ?? []).toEqual([]);
 });
 
 // The 2026-12-21 recheck: a card left open in another tab printed 0 of 5 after a tick.

@@ -59,6 +59,14 @@ test.describe('"Start here" without JavaScript', () => {
   });
 });
 
+test('"Start here" with no start.first opens the start question, not a lesson picked from the walk', async ({ page }) => {
+  test.skip(Boolean(config.start?.first) || !question, 'this site names a first try, or has no start question');
+  expect(firstTry()).toBeUndefined();
+  await page.goto(``);
+  await page.getByRole('link', { name: t('home.start'), exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`${root}start/$`));
+});
+
 test('home: the start question is a plain link among the ways into the lessons, in the place of "Where do I start?"', async ({ page }) => {
   await page.goto(``);
   const ways = page.locator('.home-ways');
