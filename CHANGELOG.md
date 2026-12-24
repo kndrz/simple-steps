@@ -22,6 +22,8 @@ forks should read **Changed** and **Removed** before pulling).
 ### Added
 - Phones get an 800 px copy of each big step picture (made at build time, `public/` unchanged):
   lesson 0's pictures drop from about 70 KB to about 30 KB each on a phone, and look the same.
+- Every page preloads the font files its own text needs, so on slow mobile data the text no
+  longer jumps when the font arrives (build step, no change to the look).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
   backup works, find it (Google Photos or iCloud), switch it on, see that it worked; one calm line that a
   photo deleted on the phone also goes from the backup. **Lesson 37: connect to Wi-Fi** (level Everyday,
