@@ -56,7 +56,7 @@ steps:
     away: none
     prompt: Atvažiuosim penktadeni.
     field: Įklijuokite ir pataisykite čia
-    text: Už „penktadeni“ (1) trinkite (2), rašykite teisingai.
+    text: Įklijuokite sakinį laukelyje ir pataisykite „penktadeni“ (1, 2).
     image:
       src: media/shared/basics/fix-both.svg
       alt: 'Kairėje telefonas, dešinėje kompiuteris. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – trynimo klavišas: telefone rodyklė su kryželiu, kompiuteryje „Backspace“.'

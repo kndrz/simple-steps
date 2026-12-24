@@ -1,5 +1,7 @@
 ---
 # Not learner text. Facts checked:
+# - Edge (step 2 tip): the puzzle piece in the same place, the menu line "Remove from Microsoft Edge": unverified,
+#   not seen in a real Edge on 2026-12-24 (as in the lesson's earlier version).
 # - The list of extensions and removing one, Google's help page (read again 2026-12-24):
 #   https://support.google.com/chrome_webstore/answer/2664769 – the Extensions button "looks like a puzzle piece",
 #   the extension's menu **Remove from Chrome**, confirm with **Remove**; the other way: More at the top right,
@@ -60,7 +62,7 @@ steps:
     image:
       src: media/shared/browser/extension.svg
       alt: A browser window. On the page, a big puzzle piece. An arrow leads from it to the puzzle-piece button at the top right, which is circled.
-    tip: No puzzle piece? At the top right, press the three dots, then **Extensions** and **Manage extensions**. Using Edge? Its puzzle piece is in the same place, and you remove an extension the same way.
+    tip: No puzzle piece? At the top right, press the three dots, then **Extensions** and **Manage extensions**. Using Edge? Its puzzle piece is in the same place; only the menu line says **Remove from Microsoft Edge**.
   - title: Remove what you don’t know
     kind: do
     away: browser

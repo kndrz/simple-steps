@@ -1,5 +1,7 @@
 ---
 # Ne mokinio tekstas. Facts checked:
+# - „Edge“ (2 žingsnio tip): dėlionės detalė toje pačioje vietoje, meniu eilutė „Pašalinti iš „Microsoft Edge““ –
+#   unverified: tikrame „Edge“ 2026-12-24 nematyta (kaip ir ankstesnėje pamokos versijoje).
 # - Plėtinių sąrašas ir šalinimas, „Google“ pagalba lietuviškai (perskaityta vėl 2026-12-24):
 #   https://support.google.com/chrome_webstore/answer/2664769?hl=lt – plėtinių mygtukas „atrodo kaip dėlionės
 #   gabalėlis“, plėtinio meniu **Pašalinti iš „Chrome“**, patvirtinimas **Pašalinti**; kitas kelias – viršuje
@@ -57,7 +59,7 @@ steps:
     image:
       src: media/shared/browser/extension.svg
       alt: Naršyklės langas. Puslapyje – didelė dėlionės detalė. Rodyklė nuo jos veda į mygtuką su dėlionės detale viršuje dešinėje, jis apibrėžtas.
-    tip: Dėlionės detalės nėra? Viršuje dešinėje spauskite tris taškus, tada **Plėtiniai** ir **Tvarkyti plėtinius**. Naudojate „Edge“? Ten dėlionės detalė yra toje pačioje vietoje, o plėtinys šalinamas taip pat.
+    tip: Dėlionės detalės nėra? Viršuje dešinėje spauskite tris taškus, tada **Plėtiniai** ir **Tvarkyti plėtinius**. Naudojate „Edge“? Ten dėlionės detalė yra toje pačioje vietoje, tik meniu eilutė vadinasi **Pašalinti iš „Microsoft Edge“**.
   - title: Pašalinkite, ko nepažįstate
     kind: do
     away: browser

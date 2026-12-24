@@ -54,7 +54,7 @@ steps:
     away: none
     prompt: We'll come on Fridya.
     field: Paste and fix it here
-    text: After “Fridya” (1), delete (2), type it right.
+    text: Paste the sentence in the box and fix “Fridya” (1, 2).
     image:
       src: media/shared/basics/fix-both.svg
       alt: 'A phone on the left, a computer on the right. 1: the blinking line right after an underlined word. 2: the delete key: the arrow with a cross on the phone, Backspace on the computer.'
