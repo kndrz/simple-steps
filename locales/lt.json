@@ -22,7 +22,8 @@
     "lackWords": "mikrofon*",
     "countryWords": "lietuv*, lithuan*, vilni*, kaun*, klaipėd*, šiauli*, panevėž*, alyt*, marijampol*, utena, utenos, palang*, trakai, trakų, druskinink*, nering*, birštona*, dusetos, dusetose, kėdaini*, telši*, tauragė*, ukmerg*, jonav*, visagin*, anykšči*, molėt*, zarasai, zarasų, plungė*, mažeiki*, žemaiti*, aukštaiti*, dzūkij*, suvalkij*, kuršių nerij*, gedimin*, cepelin*, šaltibarš*, kibin*, kugeli*, skiland*, vėdar*, balandėli*, šakoti*, šimtalap*, kastinys, koldūn*, varškėči*, maxima, maximos, rimi, norfa, senukai, senukų, varle, pigu, barbora, topocentr*, eurovaistin*, swedbank*, luminor, citadele, paysera, telia, smart-id, epaslaug*, regitr*, sodra, sodros, vdai, registrų centr*, esveikat*, ignitis, lrt, delfi, omniva, litai, litų, litas, joninės, joninių, užgavėn*, vėlinės, vėlinių, kūčios, kūčių, kaziuk*, jonas, jono, jonui, petras, antanas, kazys, juozas, vytautas, algirdas, mindaugas, rimantas, saulius, arūnas, giedrius, mantas, žygimantas, andrius, tadas, aurimas, kęstutis, vaidas, vidmantas, rokas, dovydas, ignas, domantas, nojus, marius, ona, onutė, aldona, rasa, rūta, asta, birutė, danutė, aušra, eglė, giedrė, jūratė, gintarė, agnė, indrė, gabija, austėja, ugnė, kotryna, milda, vida, laima, genovaitė, stasė, daiva, jurgita, živilė, aistė, sigita, vilija, ieva, *auskas, *auskienė, *auskaitė, *evičius, *avičius, *aitienė, *iūtė, *aitė",
     "textBudget": "240",
-    "textBudgetStrict": "true"
+    "textBudgetStrict": "true",
+    "patternStrict": "false"
   },
   "nav": {
     "skip": "Pereiti prie pagrindinės dalies",

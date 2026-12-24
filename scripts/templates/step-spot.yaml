@@ -1,8 +1,0 @@
-  - title: TODO __TITLE__
-    kind: spot # an example to recognise: no tick; the picture numbers each sign (docs/LESSONS.md#step-kinds)
-    text: |
-      TODO The example, then each sign to notice with its number from the picture: 1 is …, 2 is ….
-    image:
-      # The example (a message, a page, a call) with each sign numbered: 1, 2, 3. E.g. __MEDIA____N__.webp
-      src: media/placeholder.svg
-      alt: TODO What the example is and what each number marks.
