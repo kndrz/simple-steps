@@ -1,0 +1,111 @@
+---
+# Nauja tema (2026-12-24): nuotraukos išlieka, kai telefonas sudūžta ar dingsta. Ne mokinio tekstas.
+# Faktai patikrinti 2026-12-24:
+# - „Android“, „Google“ nuotraukos: „Viršuje dešinėje palieskite profilio nuotrauką arba inicialą. Palieskite
+#   „Nuotraukų nustatymai“ ir tada „Atsarginė kopija“. Įjunkite arba išjunkite parinktį „Atsarginė kopija““
+#   (https://support.google.com/photos/answer/6193313, skaityta hl=lt ir hl=en: Photos settings, Backup).
+#   Būseną rodo profilio nuotrauka; baigus – „Atsarginis kopijavimas baigtas“ / „Backup complete“ (tas pats
+#   puslapis ir https://support.google.com/photos/answer/9343402). Tikslių būsenos žodžių pamoka nekartoja: jų
+#   yra keli, todėl rodomas debesėlis su varnele.
+# - Ištrynus atsarginę kopiją turinčią nuotrauką, ji ištrinama ir kituose įrenginiuose; šiukšlinėje laikoma 30
+#   dienų (https://support.google.com/photos/answer/6128858, skaityta hl=en).
+# - „iPhone“: „Atidarykite „iPhone“ programą „Nustatymai“. Bakstelėkite savo vardą, tada bakstelėkite „iCloud“.
+#   Palieskite „Nuotraukos“, tada įjunkite „Sinchronizuoti šį „iPhone““. Būsena: programoje „Nuotraukos“
+#   palieskite „Kolekcijos“, tada paskyros mygtuką viršuje dešinėje
+#   (https://support.apple.com/lt-lt/guide/iphone/iph961b96c4d/ios, „iOS 27“; angliškai
+#   https://support.apple.com/108782: Settings, your name, iCloud, Photos, Sync this [device]).
+#   „When you delete photos and videos on one device, they're deleted everywhere“; „Recently Deleted“ – 30 dienų
+#   (https://support.apple.com/108782).
+# - Laisvos vietos kiekis ir mokami planai pamokoje sąmoningai neminimi.
+# Visi paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/backup/).
+id: 36-photo-backup
+status: published
+order: 255
+group: device
+reviewed: 2026-12-24
+title: Išsaugokite nuotraukas, jei telefonas suges
+summary: Telefonas sudužo ar dingo, o nuotraukos lieka. Patikrinkite atsarginę kopiją, įjunkite ją ir pamatykite, kad veikia.
+minutes: 5
+recipe: how-to
+level: confident
+teaches: [photo-backup]
+uses: [email-address]
+platforms: [android, iphone]
+short:
+  - „Android“ telefone atverkite „Google“ nuotraukos, paspauskite profilio nuotrauką, **Nuotraukų nustatymai**, **Atsarginė kopija** ir įjunkite jungiklį.
+  - „iPhone“ atverkite **Nustatymai**, paspauskite savo vardą, **„iCloud“**, **Nuotraukos** ir įjunkite **Sinchronizuoti šį „iPhone“**.
+  - Pirmą kartą nuotraukos keliasi kelias valandas. Palikite telefoną prie „Wi-Fi“ ir kroviklio.
+  - Naujame telefone prisijunkite prie tos pačios paskyros, ir nuotraukos vėl bus ten.
+  - Telefone ištrinta nuotrauka dingsta ir iš atsarginės kopijos.
+steps:
+  - title: Kaip veikia atsarginė kopija
+    kind: read
+    text: Telefonas pats siunčia nuotraukų kopijas į jūsų paskyrą. Telefonas sudužo ar dingo? Naujame prisijunkite prie tos pačios paskyros, ir nuotraukos vėl ten.
+    image:
+      src: media/shared/backup/idea.svg
+      alt: 'Iš kairės į dešinę: sudužęs telefonas su nuotraukomis, debesis su nuotraukomis ir naujas telefonas su tomis pačiomis nuotraukomis.'
+  - title: Raskite atsarginę kopiją
+    kind: do
+    only: [android]
+    away: true
+    text: Atverkite „Google“ nuotraukos. Paspauskite profilio nuotrauką (1), **Nuotraukų nustatymai** (2), tada **Atsarginė kopija** (3).
+    image:
+      src: media/shared/backup/android-open.svg
+      alt: 'Trys telefonai su „Google“ nuotraukomis. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – lange apibrėžta eilutė su krumpliaračiu. 3 – sąraše apibrėžta eilutė su debesėliu.'
+      marked: [Nuotraukų nustatymai, Atsarginė kopija]
+    tip: Programėlę rasite tarp visų programėlių. Paprašė prisijungti? Prisijunkite su „Google“ paskyra, kurią naudojate telefone.
+  - title: Raskite atsarginę kopiją
+    kind: do
+    only: [iphone]
+    away: true
+    text: Atverkite **Nustatymai**. Paspauskite savo vardą (1), **„iCloud“** (2), tada **Nuotraukos** (3).
+    image:
+      src: media/shared/backup/iphone-open.svg
+      alt: 'Trys „iPhone“ ekranai. 1 – nustatymų viršuje apibrėžta eilutė su jūsų vardu. 2 – paskyros puslapyje apibrėžta eilutė su debesėliu. 3 – apibrėžta eilutė su nuotraukos ženklu.'
+      marked: [„iCloud“, Nuotraukos]
+      unmarked: {Nustatymai: earlier}
+    tip: Viršuje nėra vardo, tik „Prisijunkite“? Prisijunkite su „Apple“ paskyra ir grįžkite čia.
+  - title: Įjunkite atsarginę kopiją
+    kind: do
+    only: [android]
+    away: true
+    text: Įjunkite jungiklį **Atsarginė kopija**. Jau įjungtas? Puiku, kopijos jau daromos.
+    image:
+      src: media/shared/backup/android-switch.svg
+      alt: Telefone atsarginės kopijos puslapis. Apibrėžtas jungiklis pirmojoje eilutėje, dar išjungtas. Dešinėje ta pati eilutė padidinta.
+      marked: [Atsarginė kopija]
+    tip: Pirmą kartą nuotraukos gali keltis kelias valandas. Palikite telefoną prijungtą prie „Wi-Fi“ ir kroviklio.
+  - title: Įjunkite atsarginę kopiją
+    kind: do
+    only: [iphone]
+    away: true
+    text: Įjunkite **Sinchronizuoti šį „iPhone“**. Jau įjungta? Puiku, kopijos jau daromos.
+    image:
+      src: media/shared/backup/iphone-switch.svg
+      alt: „iPhone“ nuotraukų nustatymų puslapis. Apibrėžtas jungiklis pirmojoje eilutėje, dar išjungtas. Dešinėje ta pati eilutė padidinta.
+      marked: [Sinchronizuoti šį „iPhone“]
+    tip: Pirmą kartą nuotraukos gali keltis kelias valandas. Palikite telefoną prijungtą prie „Wi-Fi“ ir kroviklio.
+  - title: Pažiūrėkite, ar pavyko
+    kind: do
+    only: [android]
+    away: true
+    text: Grįžkite į nuotraukas ir paspauskite profilio nuotrauką (1). Prie debesėlio su varnele (2) parašyta, kad kopija baigta? Pavyko.
+    image:
+      src: media/shared/backup/android-done.svg
+      alt: 'Du telefonai su „Google“ nuotraukomis. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – atsivėrusiame lange apibrėžta eilutė su debesėliu ir varnele.'
+    tip: Parašyta, kiek dar liko? Kopijos dar keliasi. Pažiūrėkite vėliau.
+  - title: Pažiūrėkite, ar pavyko
+    kind: do
+    only: [iphone]
+    away: true
+    text: Atverkite **Nuotraukos**, apačioje paspauskite **Kolekcijos** (1), tada savo nuotrauką viršuje dešinėje (2). Po vardu matysite, kaip sekasi sinchronizuoti.
+    image:
+      src: media/shared/backup/iphone-done.svg
+      alt: 'Du „iPhone“ ekranai su nuotraukomis. 1 – apačioje apibrėžtas antrasis skirtukas. 2 – kitame ekrane apibrėžta jūsų nuotrauka viršuje dešinėje.'
+      marked: [Kolekcijos]
+      unmarked: {Nuotraukos: earlier}
+    tip: Kopijos keliasi, kai telefonas prijungtas prie „Wi-Fi“. Dar liko nuotraukų? Pažiūrėkite vėliau.
+---
+Telefone ištrinta nuotrauka dingsta ir iš atsarginės kopijos. Per klaidą ištrintą dar 30 dienų galima susigrąžinti.
+
+Naujame telefone prisijunkite prie tos pačios „Google“ ar „Apple“ paskyros: nuotraukos atsiras pačios.
