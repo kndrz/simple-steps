@@ -397,7 +397,7 @@ word next to them is the name.
   closes it on this device for good (`<siteId>:come-back:v1`). Above the picture and the text, so
   it is read before the step sends the learner away (under the text it was two screens down). On a phone it takes the
   place of part of the picture: the picture shrinks as far as it may, and the card's title stands
-  on the first screen at every phone size, in every language (`tests/e2e/fold.spec.ts`). Closed,
+  on the first screen at every phone size, in every language, with the first line of the step's text still in sight under it (`tests/e2e/fold.spec.ts`). Closed,
   the picture takes its room back and the focus goes to it. On a Try it step (lessons 4, 6, 10 and
   12) the card follows the practice, right before the step's words: the practice never leaves the
   page, the real task after it does (look round 6: on a phone the card stood first and only the

@@ -858,9 +858,8 @@ html.has-bottom-keys {
   .come-back {
     margin-bottom: var(--s-3);
   }
-  /* 48px, the smallest anything pressable may be: the card is a side note, the step's keys stay 64px. */
   .come-back-keys .button {
-    min-height: 2.4rem;
+    min-height: 2.8rem;
   }
   /* "Open gmail.com" and its way back, tight like the come-back card: the key's words on one line
      on a 360px phone, the way back in two. */
