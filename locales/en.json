@@ -197,6 +197,7 @@
     "button": "Open {address}",
     "opens": "It opens in a new tab.",
     "cookies": "A window about cookies? Press {key}.",
+    "cookiesVia": "A window about cookies? Press {key}. Not there yet? Press {via} first.",
     "named": "Open {name}"
   },
   "wayBack": {
