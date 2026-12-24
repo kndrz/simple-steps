@@ -21,8 +21,8 @@
 #   the real answer of signed-out chatgpt.com (lt-LT, 2026-12-24) to the same words, shortened, shown under
 #   „DI programėlė“, not under Claude's name. Not asked live in Claude: check it there once somebody can.
 # - claude.ai answers a script with a check for robots, and nobody signed up: the pictures are drawings
-#   of Claude's own layout without its words (public/media/shared/claude/). No drawing marks the key
-#   "Continue with Google": step 2 shows the sign-in page with its address ringed. A person may replace
+#   of Claude's own layout without its words (public/media/shared/claude/). Step 2's drawing (sign-in.svg)
+#   rings the key "Continue with Google". A person may replace
 #   them with real screenshots: capture/manual/ai-providers.md.
 id: 18-claude
 status: published

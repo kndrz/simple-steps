@@ -34,7 +34,7 @@
 #   screenshot: capture/manual/ai-providers.md.
 # Translating: the price has no currency and the ad no town; add yours. Write each bold button name as
 # Microsoft's sign-in page shows it in your language.
-translatedFrom: {lang: lt, source: "1ac81724e557", practice: "2bf4f4f984c2"}
+translatedFrom: {lang: lt, source: "db95b1b99004", practice: "453fcc22fa3e"}
 id: 19-copilot
 status: published
 unverified: "copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-24); what follows Continue with Google or Next, and the chat itself, come from Microsoft's help pages; nobody signed in to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
@@ -83,13 +83,13 @@ steps:
     open: {url: https://copilot.com, name: Copilot}
     text: |
       No need to pay. A Google or a Microsoft account works.
-    there: There, press the round button at the top right, then **Continue with Google**, or type your email and press **Next**.
+    there: There, press the round button at the top right, then **Continue with Google**.
     image:
       src: third-party/en/19-copilot/2.webp
       alt: Microsoft's page Sign in. The field for an email address is circled; under it, an arrow points at the link Create one! At the bottom, the button Continue with Google is circled.
       marked: [Create one!, Continue with Google]
       credit: Microsoft is a trademark of the Microsoft group of companies.
-    tip: 'Do not press “Download the app”: you do not need the app. No account? Press **Create one!** The chat opens at once? You can ask without signing in too, but nothing is saved.'
+    tip: 'Do not press “Download the app”: you do not need the app. No Google account? Type your email and press **Next**. No account at all? Press **Create one!** The chat opens at once? You can ask without signing in too, but nothing is saved.'
   - title: Ask it yourself
     kind: do
     open: {url: https://copilot.com, name: Copilot}
