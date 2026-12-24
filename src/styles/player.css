@@ -1471,6 +1471,9 @@ main:has(> .player) {
   line-height: 1.4;
 }
 .compare-item {
+  /* A long web address must not widen the list past the screen (text twice as big at 320px). */
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: var(--s-3);
   border: 2px solid var(--line);
   border-radius: var(--r-2);
