@@ -7,6 +7,7 @@
  *
  * The resizing uses sharp, which Astro already installs for its own pictures (no new dependency).
  * Where it could not be installed, the copy is the original file: the page still works.
+ * A `.license` file beside the original is copied beside the copy too.
  */
 
 /** sharp, or null where it is not installed. Loaded with require: Vite's runner is closed by then. */
@@ -54,6 +55,8 @@ export async function makeSmallCopies(dist, base) {
     const { source, width } = smallCopyOf(rel);
     const from = join(dist, source);
     if (!existsSync(from)) throw new Error(`small-pictures: ${rel} is named, but ${source} is missing`);
+    // A third-party screenshot's licence travels with every copy of it.
+    if (existsSync(`${from}.license`)) copyFileSync(`${from}.license`, `${join(dist, rel)}.license`);
     if (!sharp) {
       copyFileSync(from, join(dist, rel));
       continue;
