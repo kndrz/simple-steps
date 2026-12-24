@@ -110,7 +110,7 @@ as the windows say them in your language (rule `first-visit` names any it misses
 | `touchWords` | what only a phone has or does | hold a finger, swipe, camera … | palaikykite pirštą, pirštu, fotoaparat\* … |
 | `computerWords` | what says how to do it on a computer instead | computer, mouse, ctrl | kompiuter\*, pele, ctrl … |
 | `hardWords` | phrases beginners of your language misread, each with plainer words after `=` | by default = unless you change it, above all = most important … | jungiatės = prisijungiate |
-| `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language; a key pressed on the way to it in the same window follows after `+` | google.com = Reject all, gemini.google.com = Reject all + Read more … | google.com = Atmesti viską … |
+| `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language; a key pressed on the way to it in the same window follows after `+` (the line under the Open key then names it too: `open.cookiesVia`) | google.com = Reject all, gemini.google.com = Reject all + Read more … | google.com = Atmesti viską … |
 | `offWords` | what tells to switch something off or untick it | switch off, turn off, untick … | išjunk\*, nuimkite varnel\* … |
 | `phoneWords` | what names a phone, so a paragraph that gives a phone's own route reads as one (rule `mark-on`, `unmarked: device`; computer words and the device names count too) | phone, phones … | telefon\* |
 | `skipWords` | what sends the learner past a step, so a folded tip cannot hide that way on (not checked since the 2026-12-23 pattern) | skip this step, go to the next step, go to step … | praleiskite, eikite prie kito žingsnio, eikite į … |
@@ -153,7 +153,7 @@ device (no JavaScript), `android`, `iphone` and `computer`. `{site}` is the site
 shows it (a lesson's `open: {name: Google}`, else the address), so write the label to take any name
 ("Switch to the {site} tab:", in Lithuanian „Perjunkite į „{site}“ skirtuką:“). `{icon}` is a small
 drawing of the tabs key: put it where the key's name stands in your sentence. The app's label
-starts with its condition ("If you opened another app:", „Jei atidarėte kitą programėlę:“): the
+starts with its condition ("If you opened another app:", „Jei atidarėte kitą programą:“): the
 step has already said what to do, and this line is only for the learner who left. Write "this
 lesson" as the learner finds it among the tabs: its tab is named by `player.tabTitle` below.
 

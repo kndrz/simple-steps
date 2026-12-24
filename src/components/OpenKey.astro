@@ -55,7 +55,11 @@ const [lead, ...rest] = openLabel(t('open.button'), '\u0000').split('\u0000');
 const pieces = addressPieces(open.address);
 /** Numbered with a Copy key before it (1 Copy, 2 Open): the site's name is shorter than its address and reads as a name ("Open ChatGPT"). */
 /** One sentence with the key's words in it ({key}), so a language puts them where it needs (bold, as written on the key). */
-const [cookieBefore = '', cookieAfter = ''] = t('open.cookies', { key: '\u0000' }).split('\u0000');
+/** With keys on the way to it ("Read more" first on a phone), a second sentence names them, each in bold. */
+const [cookieBefore = '', cookieMiddle = '', cookieAfter = ''] = (
+  cookies?.via.length ? t('open.cookiesVia', { key: '\u0000', via: '\u0000' }) : t('open.cookies', { key: '\u0000' })
+).split('\u0000');
+const cookieVia = cookies?.via ?? [];
 const named = order && open.name ? t('open.named', { name: open.name }) : undefined;
 ---
 <div class="open-site" lang={labelLang} data-open-site>
@@ -73,9 +77,13 @@ const named = order && open.name ? t('open.named', { name: open.name }) : undefi
     {/* On a step the way back under it does not say "new tab" (under the short version it starts with it): the key says so to screen readers. */}
     {first && <span class="visually-hidden"> {t('open.newTab')}</span>}
   </a>
-  {cookieKey && <p class="open-cookies">{cookieBefore}<strong>{cookieKey}</strong>{cookieAfter}</p>}
-  {/* Numbered only after "1. Copy, 2. Open": a step with no words to copy has nothing to count from. */}
-  {then && <p class="open-then">{order && <span class="open-n">3.</span>} <Fragment set:html={renderInline(then, lang, 'then')} /></p>}
-  {then && order && <span class="open-n open-n-back">4.</span>}
+  {cookieKey && (
+    <p class="open-cookies">
+      {cookieBefore}<strong>{cookieKey}</strong>{cookieVia.length ? [cookieMiddle, cookieVia.map((via, i) => [i ? ', ' : '', <strong>{via}</strong>]), cookieAfter] : cookieMiddle}
+    </p>
+  )}
+  {/* Numbered on after the keys (1 Copy, 2 Open, 3 then, 4 the way back); with no numbered key before, no numbers (walkthrough round 4: lesson 28's computer steps began a list at 3). */}
+  {then && <p class="open-then">{order && <><span class="open-n">{order + 1}.</span>{' '}</>}<Fragment set:html={renderInline(then, lang, 'then')} /></p>}
+  {then && order && <span class="open-n open-n-back">{order + 2}.</span>}
   <WayBack kind="tab" lang={lang} family={family} usual={usual} lead={first ? undefined : t('open.opens')} id="open-back" class="open-back" />
 </div>

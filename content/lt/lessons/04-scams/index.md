@@ -1,7 +1,7 @@
 ---
 id: 04-scams
 status: published
-order: 4
+order: 33
 group: safe
 reviewed: 2026-12-24
 title: 'Sukčiai: kaip juos atpažinti'

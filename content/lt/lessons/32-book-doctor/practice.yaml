@@ -1,0 +1,35 @@
+# „Pasitikrinkite“ 32 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys ieško tikroje svetainėje neprisijungęs (2 ir 3 žingsniai), tai nieko nekainuoja
+# ir nieko neužregistruoja.
+check:
+  - question: Šiandien gruodžio 14-oji. Ieškote akių gydytojo savo savivaldybėje. Laikai tokie. Ką darote?
+    image:
+      src: media/shared/services/doctor-rows.svg
+      alt: 'Registracijos svetainė telefone, dešinėje padidintas sąrašas. Eilutėse – datos ir laikai: pirmoji 01-14 08:20, paskutinė 01-22 15:30.'
+    answers:
+      - text: Paieškoje pasirenku gretimą savivaldybę.
+        right: true
+        why: Čia laukti mėnesį, o ten gali būti ir anksčiau. Paieška nieko nekainuoja.
+      - text: Registruojuosi pas kardiologą, jis laisvas anksčiau.
+        why: Tai kitas gydytojas, akių jis netikrins. Geriau paieškokite gretimoje savivaldybėje.
+      - text: Vakare ieškau dar kartą lygiai taip pat.
+        why: Greičiausiai matysite tą patį. Pakeiskite savivaldybę, ir laikų bus daugiau.
+  - question: Eilutėje pas odos gydytoją parašyta „Su siuntimu“. Siuntimo neturite. Ką darote?
+    answers:
+      - text: Registruojuosi vis tiek.
+        why: Eilutė sako, kad šiam vizitui reikia siuntimo. Pirmiausia jį gaukite.
+      - text: Ieškau eilutės „Be siuntimo“ arba pirmiausia gaunu siuntimą.
+        right: true
+        why: „Su siuntimu“ reiškia, kad šiam vizitui reikia gydytojo siuntimo.
+      - text: Uždarau svetainę. Internetu neišeis.
+        why: Išeis. Sąraše būna ir vizitų be siuntimo.
+  - question: Užsiregistravote, bet tą dieną ateiti nebegalėsite. Ką darote?
+    answers:
+      - text: Nieko. Tiesiog neateinu.
+        why: Laikas liks užimtas, nors jo reikia kitam žmogui. Atšaukti užtrunka minutę.
+      - text: Registruojuosi kitam laikui, o senąjį palieku.
+        why: Taip užimsite du laikus. Senąjį vizitą atšaukite.
+      - text: Prisijungiu ir vizitą atšaukiu ten pat, kur jis rodomas.
+        right: true
+        why: Atsilaisvinusį laiką galės užimti kitas žmogus.

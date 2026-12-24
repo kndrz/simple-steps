@@ -116,35 +116,112 @@ async function expectMarkerOnLevels(page: Page, byLevel: Map<string, string[]>, 
 }
 
 test('"next for you" on a level page is the lesson the other lists mark, or none at all', async ({ page }) => {
-  const { path, byLevel, toOpen } = await playableByLevel(page);
+  const { byLevel, toOpen } = await playableByLevel(page);
   const later = levelIds.slice(1).find((id) => toOpen.get(id));
   test.skip(!later, 'this site has lessons with steps on one level only');
-  // Finish the guide, then open a lesson of a later level: next is still the guide's neighbour on the path.
+  // Finish the guide, then open a lesson of a later level: that lesson is under way and the last
+  // one touched, so it is next (the one rule, src/lib/progress/state.ts › nextLessonId) in every list.
   await finishGuide(page);
-  await page.goto(`lessons/${toOpen.get(later!)}/1/`);
-  const next = path.find((id) => id !== guide)!;
+  const opened = toOpen.get(later!)!;
+  await page.goto(`lessons/${opened}/1/`);
   await page.goto(`lessons/`);
-  await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', next);
-  await expectMarkerOnLevels(page, byLevel, next);
+  await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', opened);
+  await expectMarkerOnLevels(page, byLevel, opened);
 });
 
 test('"next for you" on a level page counts progress made on other levels', async ({ page }) => {
   const { path, byLevel, toOpen } = await playableByLevel(page);
   const last = [...levelIds].reverse().find((id) => toOpen.get(id) && !byLevel.get(id)?.includes(path[0]!));
   test.skip(!last, 'this site has lessons with steps on one level only');
-  // Progress only on a later level: the first lesson of the path is next, on its level's page too.
-  await page.goto(`lessons/${toOpen.get(last!)}/1/`);
+  // Progress only on a later level: that lesson is next, on its level's page, and on no other level's.
+  const opened = toOpen.get(last!)!;
+  await page.goto(`lessons/${opened}/1/`);
   await page.goto(`lessons/`);
-  await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', path[0]!);
-  await expectMarkerOnLevels(page, byLevel, path[0]!);
+  await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', opened);
+  await expectMarkerOnLevels(page, byLevel, opened);
 });
 
 test('the end of a lesson offers the next lesson on the level path', async ({ page }) => {
-  await page.goto(`lessons/`);
-  const path = await cardIds(page);
+  const { path } = await playableByLevel(page);
   await page.goto(`${guideUrl}done/`);
   const key = page.locator('.button-giant');
   await expect(key).toHaveAttribute('href', new RegExp(`/lessons/${path[path.indexOf(guide) + 1]}/$`));
+});
+
+/** Every step of a lesson, from its step 1, with its forward key (ticking each task), up to its questions or its end. */
+async function walkSteps(page: Page, id: string) {
+  await page.goto(`lessons/${id}/1/`);
+  for (let i = 0; i < 40 && !/\/(check|done)\//.test(page.url()); i++) {
+    const from = page.url();
+    await Promise.all([page.waitForURL((u) => u.href !== from), page.locator('a[rel="next"]').first().click()]);
+  }
+}
+
+test('one "next lesson": the end page skips a lesson already finished, and home and the lists name the same', async ({ page }) => {
+  const { path } = await playableByLevel(page);
+  const [neighbour, after] = path.slice(path.indexOf(guide) + 1);
+  test.skip(!neighbour || !after || builtPages().includes(`lessons/${neighbour}/android/`), 'no plain lesson after the guide');
+  // The guide's neighbour finished first, then the guide: next is the one after the neighbour.
+  await walkSteps(page, neighbour!);
+  await page.goto(`lessons/${neighbour}/done/`);
+  await finishGuide(page);
+  const key = page.locator('[data-next-lesson]');
+  await expect(key).toHaveAttribute('data-next-lesson', after!);
+  await page.goto('');
+  await expect(page.locator('.button-giant')).toHaveText(t('home.nextLesson'));
+  await expect(page.locator('.button-giant')).toHaveAttribute('href', new RegExp(`/lessons/${after}/$`));
+  await page.goto(`lessons/`);
+  await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', after!);
+  // A finished lesson's own page says so, and its key goes through it again.
+  await page.goto(`lessons/${neighbour}/`);
+  await expect(page.locator('[data-cover-done]')).toBeVisible();
+  await expect(page.locator('[data-go]')).toHaveText(t('lessons.again'));
+});
+
+test('a lesson half done stays next after another one is finished: home, the lists and My progress agree', async ({ page }) => {
+  const { path } = await playableByLevel(page);
+  const [neighbour, after] = path.slice(path.indexOf(guide) + 1);
+  test.skip(!neighbour || !after || builtPages().includes(`lessons/${neighbour}/android/`), 'no plain lesson after the guide');
+  // The lesson after the neighbour opened at step 1, then the neighbour finished: still the first one.
+  await page.goto(`lessons/${after}/1/`);
+  await walkSteps(page, neighbour!);
+  await page.goto(`lessons/${neighbour}/done/`);
+  await page.goto('');
+  await expect(page.locator('.button-giant')).toHaveText(t('home.continue'));
+  await expect(page.locator('.button-giant')).toHaveAttribute('href', new RegExp(`/lessons/${after}/`));
+  await page.goto(`lessons/`);
+  await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', after!);
+  await page.goto('progress/');
+  await expect(page.locator('[data-continue-link]')).toHaveAttribute('href', new RegExp(`/lessons/${after}/`));
+});
+
+test('every step done, the questions left: "Continue" opens the questions everywhere, and the lesson is not finished', async ({ page }) => {
+  // A lesson the same on every device whose last step leads to its questions.
+  const id = builtPages()
+    .map((p) => p.match(/^lessons\/([^/]+)\/check\/$/)?.[1])
+    .find((x) => x && !builtPages().includes(`lessons/${x}/android/`) && !builtPages().includes(`lessons/${x}/computer/`));
+  test.skip(!id, 'no lesson with questions the same on every device');
+  await walkSteps(page, id!);
+  await expect(page).toHaveURL(new RegExp(`/lessons/${id}/check/`));
+  const toCheck = new RegExp(`/lessons/${id}/check/#from=lesson$`);
+  await page.goto('');
+  await expect(page.locator('.button-giant')).toHaveText(t('lessons.toCheck'));
+  await expect(page.locator('.button-giant')).toHaveAttribute('href', toCheck);
+  await expect(page.locator('[data-start-hint]')).toContainText(t('home.continueCheck', { title: '' }).replace(/^\P{L}+/u, ''));
+  await page.goto(`lessons/`);
+  const card = page.locator(`[data-lesson-id="${id}"]`);
+  await expect(card.locator('[data-go]')).toHaveText(t('lessons.toCheck'));
+  await expect(card.locator('[data-go]')).toHaveAttribute('href', toCheck);
+  await expect(card).not.toHaveClass(/is-done/);
+  await page.goto('progress/');
+  await expect(page.locator('[data-continue-link]')).toHaveAttribute('href', toCheck);
+  await expect(page.locator('[data-continue-link]')).toHaveText(t('lessons.toCheck'));
+  await expect(page.locator(`[data-lesson-id="${id}"]`)).toContainText(t('progress.checkLeft'));
+  await expect(page.locator('[data-summary]')).toContainText(t('progress.checkCount', { n: 1 }));
+  await page.goto(`lessons/${id}/`);
+  await expect(page.locator('[data-go]')).toHaveText(t('lessons.toCheck'));
+  await page.locator('[data-go]').click();
+  await expect(page).toHaveURL(toCheck);
 });
 
 test('levels: the ladder leads to each level; a level lists its lessons and the levels around it', async ({ page }) => {

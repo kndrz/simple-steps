@@ -84,9 +84,9 @@ steps:
     text: |
       You do not want to compare? Start with ChatGPT.
 
-      It is the best known, so people around you can often help. In many countries you can also try it without an account: open the website, type a question, read the answer.
+      It is the best known, so others can often help. In many countries you can also try it without an account: open the website, type a question, read the answer.
 
-      The next lesson, about ChatGPT, shows every step.
+      The next lesson, about ChatGPT, shows every step. We will offer it at the end.
     image:
       src: media/shared/ai-basics/choose-one.svg
       alt: 'Four phones with AI apps side by side: ChatGPT, Gemini, Claude, Copilot. The first one, ChatGPT, is circled.'

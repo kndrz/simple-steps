@@ -241,7 +241,10 @@ test('a step that involves another app says what to do first, then, in sight aft
     const body = step.split('class="player-body"')[1] ?? '';
     expect(inStep(html(p)) ?? '', p).not.toMatch(lineOf('app'));
     expect(body, p).toMatch(
-      new RegExp(`<p class="way-back way-back-app" [^>]*data-way-back="app"[^>]*>\\s*<strong>${t('wayBack.app.label')}</strong>`),
+      // In a lesson for phones only the label stands in each device's words (the computer's say "on your phone").
+      new RegExp(
+        `<p class="way-back way-back-app" [^>]*data-way-back="app"[^>]*>\\s*(?:<span [^>]*>)?<strong>${t('wayBack.app.label')}</strong>`,
+      ),
     );
     expect(step.search(lineOf('app')), `${p}: after the step's words`).toBeGreaterThan(step.indexOf('class="step-text"'));
     expect(step.split('class="player-body"')[0], p).not.toMatch(lineOf('app'));
@@ -253,12 +256,23 @@ test('a step that involves another app says what to do first, then, in sight aft
     const page = await context.newPage();
     await page.goto(notice ?? all[0]!);
     const line = page.locator('.player-body .way-back-app');
-    await expect(line.locator('strong'), family).toHaveText(t('wayBack.app.label'));
+    await expect(line.locator('strong:visible'), family).toHaveText(t('wayBack.app.label'));
     await expect(line.locator(`[data-for="${family}"]`), family).toBeVisible();
     await expect
       .poll(() => shownWays(page, '.player-body .way-back-app'), { message: family })
       .toEqual([{ device: family, words: written(`wayBack.app.${family}`, family) }]);
     if (notice) await expect(page.locator('.player-head > h1 + [data-way-back="site"]'), family).toBeVisible();
+    await context.close();
+  }
+  // A lesson for phones only, read on a computer (walkthrough round 3, lesson 24): do it on the phone, not in another program.
+  const phonesOnly = all.find((p) => /data-for="computer" hidden>\s*[^<]/.test(html(p)) && html(p).includes(t('wayBack.app.phoneOnly')));
+  if (phonesOnly) {
+    const context = await browser.newContext({ userAgent: agents.computer });
+    const page = await context.newPage();
+    await page.goto(phonesOnly);
+    const line = page.locator('.player-body .way-back-app');
+    await expect(line.locator('[data-for="computer"]')).toHaveText(t('wayBack.app.phoneOnly'));
+    await expect(line.locator('strong:visible')).toHaveCount(0);
     await context.close();
   }
 });

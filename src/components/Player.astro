@@ -145,6 +145,8 @@ const family = backFamily(device);
  * Open key opens a tab on that phone, and the phone's way back is the one that helps (look round
  * 5, the outside review: lessons 20 and 21 told a phone to press a tab at the top of the window).
  */
+/** A lesson for phones only (lesson 24, the camera): read on a computer, the step is done on the phone, not in another program. */
+const phonesOnly = Boolean(lesson.data.platforms?.length) && lesson.data.platforms!.every((p) => backFamily(p) !== 'computer');
 const usual = family ?? (lesson.data.platforms?.length && lesson.data.platforms.every((p) => backFamily(p) === 'computer') ? 'computer' : undefined);
 const wayBack = wayBackLines(learnerSteps, isHome, lesson.data.steps)[position - 1];
 const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
@@ -231,7 +233,7 @@ const extra: ('tabs' | 'tip')[] = [
           <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
         )
       }
-      {step.prompt && <PromptCopy text={f(step.prompt)} lang={lang} labelLang={labelLang} textLang={lesson.lang} order={open ? 1 : undefined} />}
+      {step.prompt && <PromptCopy text={f(step.prompt)} lang={lang} labelLang={labelLang} textLang={lesson.lang} order={open ? 1 : undefined} primary={!open && !practice} phonesOnly={phonesOnly} />}
       {/* On a Try it step the key waits as a plain one until the practice is finished, then turns amber. */}
       {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice={Boolean(practice)} said={`${step.text} ${step.warning ?? ''}`} order={step.prompt && !practice ? 2 : undefined} then={step.there && f(step.there)} />}
       {step.field && <PracticeField label={f(step.field)} textLang={lesson.lang} id={`field-${n}`} />}
@@ -280,7 +282,7 @@ const extra: ('tabs' | 'tip')[] = [
 
     <div class="player-body">
       {/* Another app (the email app, a texted code): the way back from it right after the step's words, in sight (look round 5, the outside review of clarity round 4: folded, a learner in the mail app had no way back on view). */}
-      {wayBack?.app && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} class="way-back-app" />}
+      {wayBack?.app && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} phonesOnly={phonesOnly} class="way-back-app" />}
       {/* "Tab gone? Open … again" after the text: only on the shortest phones (player.css), where its row in the line under the title would shrink the picture's marks. */}
       {
         wayBack?.site !== undefined && wayBack.url && (

@@ -23,6 +23,16 @@ export function initPromptCopy(root: ParentNode = document, userAgent = navigato
     if (!box || !words || !label || !status) continue;
     button.hidden = false;
     box.dataset.ready = '';
+    // A lesson for phones only, read on a computer (review of PR 94): the words are copied on the
+    // phone, and a copy here can't reach it. Copy stays plain, Next takes the amber.
+    if (family === 'computer' && button.dataset.phonesOnly !== undefined && button.closest('.player-say')) {
+      button.classList.add('button-secondary');
+      const next = (root as Document | Element).querySelector<HTMLElement>('.player-nav [data-open-first]');
+      if (next && !(root as Document | Element).querySelector('.player-say [data-open]')) {
+        next.classList.remove('button-secondary');
+        delete next.dataset.openFirst;
+      }
+    }
     const more = box.querySelector<HTMLButtonElement>('[data-prompt-more]');
     const what = box.querySelector<HTMLElement>('[data-prompt-what]');
     const unfold = (open: boolean) => {
