@@ -11,7 +11,7 @@
 # No real shop is named as good or bad. The drawing is shared and wordless (media/shared/shop/search-reviews.svg); steps 1 and 2 use a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "ed963f2d6b77", practice: "11760beb124b"}
+translatedFrom: {lang: lt, source: "60a5b37a6295", practice: "11760beb124b"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe
@@ -38,7 +38,7 @@ country:
 steps:
   - title: See how AI checks a shop
     kind: read
-    text: This is what AI said about the page of a made-up shop.
+    text: 'An example: AI may answer something like this about a made-up shop''s page.'
     example:
       app: ChatGPT
       got:

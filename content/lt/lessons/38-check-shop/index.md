@@ -40,7 +40,7 @@ country:
 steps:
   - title: Pažiūrėkite, kaip DI tikrina parduotuvę
     kind: read
-    text: Štai ką DI pasakė apie išgalvotos parduotuvės puslapį.
+    text: "Pavyzdys: taip DI gali atsakyti apie išgalvotos parduotuvės puslapį."
     example:
       app: ChatGPT
       got:
