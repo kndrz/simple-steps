@@ -7,6 +7,21 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
+### Added
+- **Plural forms in UI strings**, for any language: `{n, plural, one {# person} other {# people}}`
+  (the plural part of ICU MessageFormat), picked with `Intl.PluralRules` on the pages and in their
+  scripts (`src/lib/strings.ts` › `formatMessage`). Five strings use it (`who.full`, `who.nameHint`,
+  `save.deleteAsk`, `save.err.wrong`, `save.err.wait`), so English no longer says "1 more times"
+  and Lithuanian no longer abbreviates ("3 k."). A unit test holds every language to the template's
+  slots and to every form its language needs. Forks: write the forms of your language in those five
+  strings (docs/TRANSLATING.md, "Numbers and plural forms").
+- docs/TRANSLATING.md: how prompts speak to AI (informal, no gender), keyboard key names, language
+  editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
+
+### Fixed
+- The English lesson 0 test named lt.wikipedia.org; a unit test now stops another site language's
+  edition in the template.
+
 ### Removed
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
   Rules `first-visit` and the Open key's name in the text: the Open key names the cookie window
@@ -16,6 +31,12 @@ forks should read **Changed** and **Removed** before pulling).
 - Lessons 12 and 26 ask which device you have. A computer gets its own steps and pictures (paste with Ctrl and V,
   and the screenshot is pasted before the question is typed, so it is not lost); Android and iPhone each see only
   their own menu. Lesson 12's own-message step links to the screenshot lesson. Saved ticks follow the new steps.
+- **The English template names no other country's people, towns or dishes**: each language may list
+  such words in `meta.countryWords` (Lithuanian does: first names, towns, dishes, shops, banks,
+  national apps), and a unit test fails when an English lesson, page, email or UI string uses one
+  outside a comment, accents or not ("Jonas", "cepelinai", "Siauliai"). The letters check now takes
+  the alphabet (`meta.letters`) of each language the English lessons were translated from, instead
+  of a fixed Lithuanian list.
 - **The cookie window line under an Open key is one sentence** with the key's words in it:
   `open.cookies` now takes `{key}` ("A window about cookies? Press {key}."), so each language puts
   them where its word order needs. Forks: add `{key}` to your `open.cookies`.
@@ -28,11 +49,26 @@ forks should read **Changed** and **Removed** before pulling).
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
 ### Added
+- **The Do block by keyboard and screen reader.** Words to copy that fold to three lines on a phone
+  unfold with a real **Show all the text** button; when copying fails, the words unfold, stay
+  selected and a calm line says how to copy them by hand (a finger on a phone, Ctrl and C on a
+  computer); without JavaScript nothing folds and a line says to select and copy. Copy is named
+  "Copy the text", the Open keys say they open a new tab, "Stuck?" and the example chat are named
+  once, and the screenshot box says "It worked" aloud. A new browser test walks lessons 12, 25, 05
+  and 26 by keyboard. Forks: new `prompt.copyWhat`, `prompt.more`, `prompt.less`, `prompt.noScript`
+  and `prompt.failedTouch` words, and `prompt.failed` now names Ctrl and C.
 - **Lesson 28 in the new format: stuck on a screen, show it to AI.** Four steps, about 5 minutes: see a
   shop page, the question and AI's answer; take a screenshot of that page (a detour to lesson 31 for who
   needs it); send it to ChatGPT with the question; then a screen of your own. A 3-question test. A `do`
   step may act on its own `example:` when it says `away: none` (docs/LESSONS.md). Forks: translate the
   lesson again.
+- **Lesson 38: is this online shop real?** (level Confident, topic Stay safe). What AI says about a made-up
+  shop's page (a huge discount, no address or phone, bank transfer only), the learner asks it the same, then
+  shows AI a screenshot of their own shop and looks for reviews on other sites. Four steps, five minutes.
+  Forks: step 1's tip names the body in your country that warns about fake shops (`country:`).
+- **Lesson 39: find your way with your phone** (level Everyday, topic Everyday life, Android and iPhone).
+  The maps app already on the phone: search a place you know, directions, how you travel, Start, the
+  first line. New wordless drawings in `public/media/shared/maps/` and `public/media/shared/shop/`.
 - Every page preloads the font files its own text needs, so on slow mobile data the text no
   longer jumps when the font arrives (build step, no change to the look).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a

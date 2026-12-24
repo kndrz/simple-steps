@@ -2,7 +2,7 @@
 # Translating: translate the words; keep the order of the answers, right: and the picture file. The bold
 # words are this website's own: write them as the steps of your lesson do (from locales/<lang>.json).
 check:
-  - question: You pressed **Open lt.wikipedia.org** and the lesson is gone. Where is it?
+  - question: You pressed **Open wikipedia.org** and the lesson is gone. Where is it?
     answers:
       - text: Still open. I press the tabs button and pick the lesson.
         right: true
