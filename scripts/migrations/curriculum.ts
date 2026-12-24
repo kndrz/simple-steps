@@ -92,6 +92,7 @@ export const UPSTREAM: Record<string, Tags> = {
     'ai-stage': 'check',
     teaches: ['ai-second-opinion'],
     uses: ['copy-paste', 'ask-ai', 'spot-scam'],
+    platforms: everyDevice,
   },
   '13-what-is-ai': { ...assistant, 'ai-stage': 'understand', teaches: ['ai-limits', 'ai-private-data'], uses: ['ask-ai'] },
   '14-ai-agents': { level: 'advanced', group: 'ai', 'ai-stage': 'delegate', teaches: ['ai-agent'], uses: ['ask-ai', 'ai-limits'] },

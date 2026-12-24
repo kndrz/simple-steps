@@ -29,7 +29,7 @@
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
  * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
  * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows); lesson 28's row (both at once)
- * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; the computer steps of lessons 5, 11 and 31, 1766800500_computer_steps; lesson 8's new step 2, 1766800900_try_08.
+ * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; the computer steps of lessons 5, 11 and 31, 1766800500_computer_steps; lesson 8's new step 2, 1766800900_try_08; lesson 12's computer steps, 1766801000_computer_12.
  *
  * Pure: no storage, no clock.
  */
@@ -147,6 +147,17 @@ export const STEP_MOVES: readonly StepMove[] = [
   },
   // Lesson 8 (beginner walk, 2026-12-24): a "try the same" step comes in as step 2; the own-photo step goes to 3.
   { id: '2026-12-try-08', lesson: '08-part-photo', inserted: [2] },
+  // Lesson 12 (Lithuanian review of 00 to 25, 2026-12-24): a computer saw the phone's paste and the
+  // phone's photo picker. Steps 2 and 3 get a computer's own version right after the phone's; the tick goes to both.
+  {
+    id: '2026-12-computer-12',
+    lesson: '12-scam-check',
+    inserted: [3, 5],
+    copied: [
+      [2, 3],
+      [4, 5],
+    ],
+  },
 ];
 
 /** One step number after a move, or null when its step went out. */

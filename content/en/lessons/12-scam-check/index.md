@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "9be11a720347", practice: "220c76b97ffd"}
+translatedFrom: {lang: lt, source: "c451e5d560af", practice: "220c76b97ffd"}
 countryChecked: [step 4 tip]
 order: 12
 group: safe
@@ -14,6 +14,7 @@ level: confident
 ai-stage: check
 teaches: [ai-second-opinion]
 uses: [copy-paste, ask-ai, spot-scam]
+platforms: [android, iphone, windows, mac, chromebook]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
@@ -56,6 +57,7 @@ steps:
             Do not press the link.
   - title: Now ask it yourself
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       At the start of its answer, AI says if it is a scam, and why.
@@ -68,18 +70,46 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
     tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
+  - title: Now ask it yourself
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      At the start of its answer, AI says if it is a scam, and why.
+    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then Enter.
+    prompt: |
+      I got this message. Is it a scam?
+      “Your parcel is waiting. Pay 1.99 today or it goes back: parcels.example”
+    image:
+      src: media/shared/chatgpt/type.svg
+      alt: 'ChatGPT in a browser window, chatgpt.com at the top. In the circled text box, a few lines of pasted text, the send arrow on the right.'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
   - title: Now, a message of your own
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Find a strange message and take a screenshot of it. Do not send codes or passwords.
     prompt: Is this a scam? What looks suspicious here, and what should I do?
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the screenshot, paste the question, then press the arrow.
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), paste the question.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
       marked: [+, Photos, Photo Library]
-    tip: Never taken a screenshot? The lesson “Stuck on a screen? Show it to AI” shows how. A suspicious call? Just describe it to AI in your own words.
+    tip: Never taken a screenshot? The lesson “Take a screenshot” shows how. A suspicious call? Just describe it to AI in your own words.
+  - title: Now, a message of your own
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Find a strange message and take a screenshot of it. Do not send codes or passwords.
+
+      Then, in the box under the screenshot, type (1): **Is this a scam? What looks suspicious here, and what should I do?** Press the arrow (2).
+    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), type the question.
+    image:
+      src: media/shared/chatgpt/photo-question.svg
+      alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text field: the pasted picture, the question under it (1) and, at the right end, the round send button with the arrow (2).'
+    tip: The screenshot stays in the computer's memory until you copy something else. The lesson “Take a screenshot” shows how to take one. A suspicious call? Just describe it to AI in your own words.
   - title: Does it ask for money? Call them yourself
     kind: read
     text: |
