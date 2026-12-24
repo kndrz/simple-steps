@@ -8,6 +8,12 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- **A lesson for phones only, read on a computer** (lesson 24, the camera): the line after a step that goes to
+  another app now says to do it on the phone and keep the lesson open on the computer (new `wayBack.app.phoneOnly`),
+  not to press the browser at the bottom of the computer's screen. Lithuanian says „programa“ and „piktograma“ on a
+  computer. The come-back card's keys stay 56px on a phone, and a test holds the step's first line in sight with it
+  open. Forks: translate `wayBack.app.phoneOnly`.
+- A step with words to copy and no Open key after them draws its **Copy** key amber, so the screen shows which key is next.
 - **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
   AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words

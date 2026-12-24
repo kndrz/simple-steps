@@ -17,17 +17,19 @@ interface Props {
   textLang?: string;
   /** "1" when another key follows it on the step: the order to press them in. */
   order?: number;
+  /** The step's own words to send and no key follows (no Open): Copy is the amber key, and after it Next (src/scripts/prompt-copy.ts). */
+  primary?: boolean;
   /** Starts with the learner's device ("I use an Android phone."), said by src/scripts/prompt-copy.ts. */
   device?: boolean;
 }
-const { text, lang, labelLang, textLang, order, device = false } = Astro.props;
+const { text, lang, labelLang, textLang, order, primary = false, device = false } = Astro.props;
 const t = makeT(lang);
 ---
 <div class="prompt" data-prompt>
   <p class="prompt-text" data-prompt-text lang={textLang}>{device && <span data-device-words data-android={t('prompt.device.android')} data-iphone={t('prompt.device.iphone')} data-computer={t('prompt.device.computer')} />}{text}</p>
   <button
     type="button"
-    class:list={['button prompt-copy', { 'button-secondary': !order }]}
+    class:list={['button prompt-copy', { 'button-secondary': !order && !primary }]}
     lang={labelLang}
     data-prompt-copy
     data-copied={t('prompt.copied')}

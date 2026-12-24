@@ -29,7 +29,7 @@ Big text and big keys stay: they help everyone, and they are never mentioned as 
 
 | Idea | Rule | Why |
 |---|---|---|
-| **The marker** | Amber is used for one thing per screen: the key to press next. It also marks "you are here" (current stone, current menu item, current learner). Nothing else is amber. On a step with "Open gmail.com" that key is the amber one until it is pressed; then "I did it, next" takes the amber back. | Like a highlighter on a paper manual: the eye finds the next action without reading. |
+| **The marker** | Amber is used for one thing per screen: the key to press next. It also marks "you are here" (current stone, current menu item, current learner). Nothing else is amber. On a step with "Open gmail.com" that key is the amber one until it is pressed; then "I did it, next" takes the amber back. Words to copy with no Open key after them: their "Copy" key is the amber one, then Next. | Like a highlighter on a paper manual: the eye finds the next action without reading. |
 | **Keys** | Everything you can press has a dark outline and a thick bottom edge, and sinks when pressed. Nothing else has them. | One sign for "this can be pressed", learned once on the first screen. No hover is needed to find out. |
 | **Stones** | Steps are a path of round stones: ticked "I did it" = green with a tick, passed (read, or skipped) = full grey, now = bigger, amber, with the number, not seen yet = hollow. Always next to the words "Step 3 of 8". | Shows how far it is without a percentage, and never by colour alone. A tick only where the learner ticked: opened on step 6, steps 1 to 5 are hollow. |
 
@@ -397,7 +397,7 @@ word next to them is the name.
   closes it on this device for good (`<siteId>:come-back:v1`). Above the picture and the text, so
   it is read before the step sends the learner away (under the text it was two screens down). On a phone it takes the
   place of part of the picture: the picture shrinks as far as it may, and the card's title stands
-  on the first screen at every phone size, in every language (`tests/e2e/fold.spec.ts`). Closed,
+  on the first screen at every phone size, in every language, with the first line of the step's text still in sight under it (`tests/e2e/fold.spec.ts`). Closed,
   the picture takes its room back and the focus goes to it. On a Try it step (lessons 4, 6, 10 and
   12) the card follows the practice, right before the step's words: the practice never leaves the
   page, the real task after it does (look round 6: on a phone the card stood first and only the

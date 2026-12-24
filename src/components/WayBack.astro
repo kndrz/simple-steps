@@ -15,7 +15,10 @@
  *   tab: press ② and choose it. Come back the same way: choose this lesson.", wait in the step's
  *   "Help" fold (src/components/StepExtra.astro).
  * - `app`, after the text of a step that involves another app (`away:`): the step says what to do
- *   first, then "If you opened another app: go to the home screen and press the browser."
+ *   first, then "If you opened another app: go to the home screen and press the browser." In a
+ *   lesson for phones only, read on a computer, the computer's words say to do the step on the phone
+ *   instead (`phonesOnly`, wayBack.app.phoneOnly: walkthrough round 3, lesson 24 on Windows was sent
+ *   to the taskbar); each device's words then carry their own label.
  *
  * The words differ by device (locales › wayBack.<kind>.<device>), and on a phone by browser
  * (wayBack.<kind>.iphoneOther: Chrome, Firefox or Edge on an iPhone; src/lib/open-link.ts ›
@@ -48,13 +51,18 @@ interface Props {
   reopen?: string;
   /** Words before the way back, in the same line: "It opens in a new tab." under the Open key. */
   lead?: string;
+  /** For `app`: the lesson is for phones only, so a computer's reader does the step on the phone (wayBack.app.phoneOnly). */
+  phonesOnly?: boolean;
   /** For `site`: the short line under the title, which names the tab (and on a phone the key to it, wayBack.site.go). */
   short?: boolean;
   id?: string;
   class?: string;
 }
-const { kind, lang, site = '', labelLang, family, usual, reopen, lead, short = false, id, class: className } = Astro.props;
+const { kind, lang, site = '', labelLang, family, usual, reopen, lead, short = false, phonesOnly = false, id, class: className } = Astro.props;
+/** The label goes into each device's words when the computer's differ in kind (a phones-only lesson). */
+const ownLabel = kind === 'app' && phonesOnly;
 const t = makeT(lang);
+const label = t(`wayBack.${kind}.${short ? 'short' : 'label'}`, { site });
 /** The words of a way, when it has its own for this kind of line (a browser's may not: the device's stand; the short line has a phone's only). */
 const own = (f: 'any' | BackWay) => {
   try {
@@ -83,12 +91,14 @@ const words = (f: 'any' | BackWay) => {
   data-short={short ? '' : undefined}
 >
   {lead && <span class="way-back-lead">{lead} </span>}
-  <strong>{t(`wayBack.${kind}.${short ? 'short' : 'label'}`, { site })}</strong>{' '}
+  {!ownLabel && <><strong>{label}</strong>{' '}</>}
   {
     shown.map((f) => {
-      const w = words(f);
+      const onPhone = ownLabel && f !== 'any' && familyOfWay(f) === 'computer';
+      const w = onPhone ? { before: t('wayBack.app.phoneOnly'), icon: undefined, after: '' } : words(f);
       return (
         <span data-for={f} hidden={f !== (family ?? usual ?? 'any')}>
+          {ownLabel && !onPhone && <><strong>{label}</strong>{' '}</>}
           {w.before}
           {w.icon && <TabsIcon family={w.icon} label={t(`wayBack.icon.${w.icon}`)} />}
           {w.after}
