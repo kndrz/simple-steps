@@ -4,7 +4,7 @@
 # There is no Try it screen: on a phone a copy of the store would show only one app of the three at a time, with
 # nothing to compare. The learner tells the real app from an ad and a look-alike in step 1, where all three stand together.
 check:
-  - question: You are looking for the app of your bank. The first line is another app with the label “Sponsored” or “Ad” (in the picture the label is dark). What do you do?
+  - question: You are looking for the app of your bank. The first line is another app with the label “Sponsored” or “Ad”. What do you do?
     image:
       src: media/shared/apps/results-plain.svg
       alt: 'Search results in the store on a phone. Enlarged on the right, the first two lines: the first has a dark label under its name, the second has none.'
