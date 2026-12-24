@@ -1,0 +1,91 @@
+---
+# Nauja tema: telefonas užrakintas PIN kodu, todėl pamesto telefono niekas neatvers. Ne mokinio tekstas.
+# Faktai patikrinti 2026-12-24:
+# - „Android“: „Atidarykite telefono programą „Nustatymai“, palieskite „Sauga“, „Ekrano užraktas“, pasirinkite
+#   „PIN kodas“ ir vadovaukitės ekrane pateikiamomis instrukcijomis“; PIN – bent 4 skaitmenys, rekomenduojama 6
+#   (https://support.google.com/android/answer/9079129?hl=lt, angliškai – Security, Screen lock, PIN). Gamintojų
+#   meniu skiriasi, todėl pamoka moko ieškoti nustatymuose (kaip 27 ir 37 pamokos): „ekrano užraktas“.
+#   Jau nustačius užraktą telefonas pirma paprašo dabartinio kodo (tas pats puslapis).
+# - „iPhone“: „Nustatymai“ › „Face ID ir prieigos kodas“ („Touch ID ir prieigos kodas“ telefone su mygtuku) ›
+#   „Įjungti prieigos kodą“ (https://support.apple.com/lt-lt/guide/iphone/iph14a867ae/ios; angliškai – Face ID &
+#   Passcode, Turn Passcode On). Tas pats puslapis: pamiršus kodą telefoną tenka ištrinti per kompiuterį, todėl
+#   pamoka pataria kodą užsirašyti ir laikyti namuose.
+# - Kad kodas įvedamas du kartus, šaltiniai nesako: pamoka sako „pakartokite, kai paprašys“.
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/lock/).
+id: 49-screen-lock
+status: published
+order: 118
+group: device
+reviewed: 2026-12-24
+title: Užrakinkite telefoną PIN kodu
+summary: Pametėte telefoną? Jei jis užrakintas kodu, niekas neperskaitys jūsų žinučių ir neatvers banko.
+minutes: 3
+recipe: how-to
+level: everyday
+teaches: [screen-lock]
+platforms: [android, iphone]
+short:
+  - „Android“ telefone atidarykite **Nustatymai**, paieškoje parašykite „ekrano užraktas“ ir pasirinkite **PIN kodas**.
+  - „iPhone“ atidarykite **Nustatymai**, **Face ID ir prieigos kodas**, tada **Įjungti prieigos kodą**.
+  - Įrašykite 6 skaitmenis, kuriuos atsiminsite, ir pakartokite, kai paprašys.
+  - Kodą užsirašykite ir laikykite namuose, ne prie telefono.
+steps:
+  - title: Koks kodas tinka
+    kind: read
+    text: Kodas turi būti lengvas jums, bet sunkiai atspėjamas kitam. Gimimo metai ar 123456 – tai pirmi, kuriuos bandys.
+    compare:
+      - text: 123456 arba 111111
+        why: Atspėjama per kelias sekundes.
+        good: false
+      - text: Jūsų gimimo metai
+        why: Juos lengva sužinoti iš dokumentų ar socialinių tinklų.
+        good: false
+      - text: Šeši skaitmenys, kurie jums ką nors reiškia, bet kitiems – nieko
+        why: Lengva atsiminti, sunku atspėti.
+        good: true
+  - title: Raskite ekrano užraktą
+    kind: do
+    only: [android]
+    away: true
+    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „ekrano užraktas“ ir paspauskite pirmąją eilutę (2).
+    image:
+      src: media/shared/lock/lock-find-android.svg
+      alt: 'Du telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su spynos ženklu.'
+      marked: [didinamąjį stiklą]
+      unmarked: {Nustatymai: earlier}
+    tip: Telefonas prašo dabartinio kodo? Užraktas jau yra. Įrašykite kodą ir galėsite jį pakeisti.
+  - title: Įrašykite PIN kodą
+    kind: do
+    only: [android]
+    away: true
+    sensitive: true
+    text: Paspauskite **PIN kodas** (1). Įrašykite 6 skaitmenis (2) ir pakartokite, kai paprašys.
+    image:
+      src: media/shared/lock/lock-pin-android.svg
+      alt: 'Du telefonai. 1 – užrakto būdų sąraše apibrėžta eilutė su skaičiais 123. 2 – kitame ekrane apibrėžti šeši taškai virš skaičių mygtukų.'
+      marked: [PIN kodas]
+    tip: Kodą užsirašykite ir laikykite namuose, ne prie telefono. Pamiršus jį telefoną tektų ištrinti.
+  - title: Įjunkite prieigos kodą
+    kind: do
+    only: [iphone]
+    away: true
+    sensitive: false
+    text: Atidarykite **Nustatymai**. Paspauskite **Face ID ir prieigos kodas** (1), tada **Įjungti prieigos kodą** (2).
+    image:
+      src: media/shared/lock/lock-open-iphone.svg
+      alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su veido ženklu. 2 – kitame ekrane apibrėžta mėlyna eilutė.'
+      marked: [Face ID ir prieigos kodas, Įjungti prieigos kodą]
+      unmarked: {Nustatymai: earlier}
+    tip: Telefone apačioje – apvalus mygtukas? Ieškokite eilutės **Touch ID ir prieigos kodas**. Prašo kodo? Jis jau įjungtas.
+  - title: Įrašykite kodą
+    kind: do
+    only: [iphone]
+    away: true
+    sensitive: true
+    text: Įrašykite 6 skaitmenis (1) ir pakartokite, kai paprašys.
+    image:
+      src: media/shared/lock/lock-pin-iphone.svg
+      alt: '„iPhone“ ekranas su apvaliais skaičių mygtukais. 1 – apibrėžti šeši apskritimai virš jų, du jau užpildyti.'
+    tip: Kodą užsirašykite ir laikykite namuose, ne prie telefono. Pamiršus jį telefoną tektų ištrinti.
+---
+Dabar telefonas paprašys kodo kiekvieną kartą, kai jį įjungsite ar pažadinsite. Kodo niekam nesakykite.

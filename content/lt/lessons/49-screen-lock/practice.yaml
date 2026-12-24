@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 49 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys kodą nustato savo telefone (2–5 žingsniai), o kodo nerodo niekam.
+check:
+  - question: Renkatės naują kodą. Kuris tinka geriausiai?
+    image:
+      src: media/shared/lock/lock-pin-iphone.svg
+      alt: 'Telefono ekranas su skaičių mygtukais ir šešiais apskritimais kodui virš jų.'
+    answers:
+      - text: '123456'
+        why: Jį bandys pirmiausia. Rinkitės skaičius, kurių kitas neatspės.
+      - text: Šeši skaitmenys, kuriuos atsimenate tik jūs.
+        right: true
+        why: Taip. Lengva jums, sunku kitiems.
+      - text: Jūsų gimimo metai.
+        why: Juos sužinoti lengva. Rinkitės skaičius, kurie nesusiję su jumis viešai.
+  - question: Kur geriausia laikyti užrašytą kodą?
+    answers:
+      - text: Ant lapelio telefono dėkle.
+        why: Pametus telefoną, kodas būtų kartu su juo.
+      - text: Namuose, saugioje vietoje.
+        right: true
+        why: Taip. Pamiršę rasite, o radęs telefoną žmogus jo nematys.
+      - text: Žinutėje sau tame pačiame telefone.
+        why: Užrakintame telefone jos neperskaitysite, kai kodą pamiršite.
+  - question: Draugas prašo jūsų telefono kodo, „kad galėtų pažiūrėti nuotraukas“. Ką darote?
+    answers:
+      - text: Pasakau kodą.
+        why: Kodas – kaip namų raktas. Geriau patys atrakinkite ir parodykite.
+      - text: Atrakinu telefoną pats ir parodau nuotraukas.
+        right: true
+        why: Taip. Nuotraukas pamatys, o kodas liks jūsų.
+      - text: Išjungiu kodą, kad nereikėtų jo sakyti.
+        why: Tada telefonas liktų neapsaugotas. Atrakinkite pats.
