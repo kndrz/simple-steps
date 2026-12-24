@@ -50,12 +50,12 @@ steps:
     text: |
       Palaikykite pirštą ant žinutės, kol atsiras meniu. Spauskite **Kopijuoti**.
 
-      Kompiuteryje: pažymėkite žinutę pele, tada spauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
+      Kompiuteryje: spustelėkite pele prieš pirmą žodį ir, laikydami mygtuką, patempkite iki galo. Tada laikykite „Ctrl“ ir paspauskite „C“ („Mac“ – „Cmd“).
     example:
       got:
         from: Ana
         text: Naujas poliklinikos adresas – Liepų g. 12, antras aukštas.
-    tip: Pažymėtas tik vienas žodis? Patempkite abu mėlynus žymeklius iki žinutės pradžios ir galo, tada spauskite **Kopijuoti**.
+    tip: Pažymėtas tik vienas žodis? Patempkite abu mėlynus žymeklius iki žinutės pradžios ir galo, tada spauskite **Kopijuoti**. Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.
   - title: Įklijuokite čia
     kind: do
     only: [android, iphone]
@@ -72,7 +72,7 @@ steps:
     only: [windows, mac, chromebook]
     away: none
     field: Įklijuokite čia
-    text: Spustelėkite laukelį. Tada spauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Žinutė atsirado (1)? Pavyko.
+    text: Spustelėkite laukelį. Tada laikykite „Ctrl“ ir paspauskite „V“ („Mac“ – „Cmd“). Žinutė atsirado (1)? Pavyko.
     image:
       src: media/shared/basics/computer-paste.svg
       alt: 'Langas kompiuteryje. 1 – apibrėžtos trys įklijuotos eilutės balto lapo viršuje.'
@@ -94,6 +94,6 @@ steps:
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės rodyklė.'
-    tip: Nukopijuoti – „Ctrl“ ir „C“, įklijuoti – „Ctrl“ ir „V“ („Mac“ – „Cmd“).
+    tip: 'Pažymėti: spustelėkite prieš pirmą žodį ir, laikydami pelės mygtuką, patempkite iki galo. Nukopijuoti: laikykite „Ctrl“ ir paspauskite „C“. Įklijuoti: laikykite „Ctrl“ ir paspauskite „V“ („Mac“ – „Cmd“).'
 ---
 Šito prireiks DI pamokose: ten kopijuosite tekstą į DI programėlę, o jos atsakymą – atgal.

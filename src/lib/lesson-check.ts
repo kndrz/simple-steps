@@ -44,7 +44,7 @@ export interface CheckContext {
   positionWords?(lang: string): PositionWords | undefined;
   /** Words of `lang` for typing an address and the "Open …" key's words (meta.addressWords, meta.typeWords, open.button); left out: not checked. */
   openWords?(lang: string): OpenWords | undefined;
-  /** The optional word lists of `lang` (meta.touchWords, meta.computerWords, meta.hardWords, meta.cookieWindows); left out: not checked. */
+  /** The optional word lists of `lang` (meta.computerWords, meta.hardWords, meta.cookieWindows …); left out: not checked. */
   hintWords?(lang: string): HintWords;
   /** How many letters a step of `lang` shows in sight (meta.textBudget, meta.textBudgetStrict; textBudgetOf); left out: not checked. */
   textBudget?(lang: string): TextBudget | undefined;
@@ -58,8 +58,8 @@ export interface CheckContext {
   offWords?(lang: string): string[];
   /** The clip player's own keys of `lang` (player.play, player.replay): under a clip, never in its poster (rule mark-on). */
   playerKeys?(lang: string): string[];
-  /** The step page's own keys of `lang` (stepKeysOf: the ticking keys, the skip key): rules mark-on, label, skip-unfinished. */
-  stepKeys?(lang: string): { tick: string[]; skip?: string };
+  /** The step page's own keys of `lang` (stepKeysOf: the ticking keys): rules mark-on, label. */
+  stepKeys?(lang: string): { tick: string[] };
 }
 
 /**
@@ -184,26 +184,19 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
 /**
  * Optional word lists of locales/<lang>.json › meta (docs/TRANSLATING.md#the-sites-own-words); an
  * empty list keeps its rule silent, so a new language can fill them later:
- * - `touch`: what only a phone has or does, "hold a finger", "swipe", "camera" (meta.touchWords), and
- *   `computer`: the words that say what to do on a computer instead, "computer", "mouse", "ctrl"
- *   (meta.computerWords). A step to do with one of the first in a lesson for computers too names
- *   one of the second (rule `touch`).
+ * - `computer`: the words that name a computer or what is done on one, "computer", "mouse", "ctrl"
+ *   (meta.computerWords): with `phone` below, they mark a paragraph that gives one device's route.
  * - `hard`: words and phrases beginners of the language misread, each with a plainer way to say it
  *   after "=": "by default = unless you change it" (meta.hardWords, a hint: rule `plain`).
  * - `cookies`: websites that show a stranger a window about cookies before anything else, each with
  *   the key the learner presses there, as the window says it in this language after "=":
- *   "google.com = Reject all" (meta.cookieWindows, rule `first-visit`). The host is compared without
- *   "www."; the key keeps its capitals. Keys pressed on the way to it in the same window follow after
- *   "+" ("gemini.google.com = Reject all + Read more"): rules label and mark-on skip them too, as no
+ *   "google.com = Reject all" (meta.cookieWindows): the Open key to such a site names the key
+ *   (src/components/OpenKey.astro). The host is compared without "www."; the key keeps its
+ *   capitals. Keys pressed on the way to it in the same window follow after "+"
+ *   ("gemini.google.com = Reject all + Read more"): rules label and mark-on skip them too, as no
  *   control of the step's picture.
  * - `phone`: words that name a phone, "phone", "telefon*" (meta.phoneWords): a paragraph with one,
  *   a computer word or a device name gives that device's route (rule `mark-on`, `unmarked: device`).
- * - `skip`: words that send the learner past a step, "skip this step", "go to the next step"
- *   (meta.skipWords): after a question in a folded tip ("Nothing asked? Go to the next step.") they
- *   hide the way on of a learner who does not meet the step (rule `skip-in-tip`).
- * - `lack`: things a task may need that a computer often does not have, "microphone", "mikrofon*"
- *   (meta.lackWords): a task a computer sees that names one says in sight what to do without it
- *   (rule `may-lack`).
  * - `countryWords`: words that place a text in the language's own country, "jonas, cepelin*,
  *   vilni*" (meta.countryWords): first names, towns, dishes, shops, banks, national apps. No lesson
  *   rule reads it; the unit tests hold the template forks copy (content/en, locales/en.json) to
@@ -211,35 +204,19 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
  * Same format as the other lists: comma-separated, small letters, a * ends a stem.
  */
 /** The keys of the optional lists in locales/<lang>.json › meta (HintWords): new-locale leaves them empty. */
-export const HINT_WORDS = [
-  'touchWords',
-  'computerWords',
-  'hardWords',
-  'cookieWindows',
-  'offWords',
-  'phoneWords',
-  'skipWords',
-  'lackWords',
-  'countryWords',
-] as const;
+export const HINT_WORDS = ['computerWords', 'hardWords', 'cookieWindows', 'offWords', 'phoneWords', 'countryWords'] as const;
 
 export interface HintWords {
-  touch: string[];
   computer: string[];
   hard: { word: string; plain?: string }[];
   cookies: { host: string; key: string; more?: string[] }[];
   /** Words that name a phone, "phone", "telefon*" (meta.phoneWords): rule mark-on reads a phone's route by them. */
   phone?: string[];
-  /** Words that send the learner past a step, "skip this step", "go to step" (meta.skipWords): rule skip-in-tip. */
-  skip?: string[];
-  /** Things a computer often does not have, "microphone" (meta.lackWords): rule may-lack. */
-  lack?: string[];
 }
 
 export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWords {
   const list = metaWordList;
   return {
-    touch: list(meta?.touchWords),
     computer: list(meta?.computerWords),
     hard: list(meta?.hardWords).map((entry) => {
       const [word = '', plain] = entry.split('=').map((w) => w.trim());
@@ -253,8 +230,6 @@ export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWord
         return { host: host.toLowerCase().replace(/^www\./, ''), key, ...(more.length ? { more } : {}) };
       }),
     phone: list(meta?.phoneWords),
-    skip: list(meta?.skipWords),
-    lack: list(meta?.lackWords),
   };
 }
 
@@ -726,7 +701,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   const cookieKeys = [...new Set((hints?.cookies ?? []).flatMap((c) => [c.key, ...(c.more ?? [])]))];
   // Nor are this website's own keys under the step ("Signed in? Press **I did it, next**.").
   const stepKeys = ctx.stepKeys?.(lang);
-  const siteKeys = [...(stepKeys?.tick ?? []), ...(stepKeys?.skip ? [stepKeys.skip] : [])];
+  const siteKeys = stepKeys?.tick ?? [];
   const text = (where: string, value: string | undefined, kind: 'block' | 'inline' = 'inline', place?: string) => {
     if (!value) return;
     if (/\bTODO\b/.test(value)) add('error', 'todo', where, 'still has a TODO');
@@ -1602,8 +1577,8 @@ function checkLinkMidTask(lesson: Lesson, add: Add) {
 
 /**
  * One key's name, written twice: the same whatever the capitals (**Reject all** = **Reject All**).
- * Rules first-visit and label both compare a cookie window's key (meta.cookieWindows) with this, so
- * a name one rule accepts the other accepts too.
+ * Rule label compares a cookie window's key (meta.cookieWindows) with this, so a name written with
+ * other capitals still counts as the same key.
  */
 export const sameKey = (a: string, b: string) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
 
@@ -2143,7 +2118,6 @@ function screenWords(t: NonNullable<Practice['try']>): [string, string | undefin
       break;
     case 'messages':
       out.push(['title', t.words.title], ['placeholder', t.words.placeholder], ['copy', t.words.copy], ['paste', t.words.paste]);
-      out.push(['photo › name', t.words.photo?.name]);
       for (const m of t.words.messages) out.push([`${m.id} › text`, m.text]);
       break;
     case 'ask-ai':
@@ -2217,7 +2191,6 @@ function screenShape(t: NonNullable<Practice['try']>): string[] {
         ...t.words.messages.map((m) => `${m.id}${m.mine ? ':mine' : ''}`),
         ...(t.words.copy ? ['copy'] : []),
         ...(t.words.paste ? ['paste'] : []),
-        ...(t.words.photo ? [`photo:${t.words.photo.icon}`] : []),
       ];
     case 'app-store':
       return t.words.apps.map((a) => `${a.id}:${a.icon}${a.ad ? ':ad' : ''}`);

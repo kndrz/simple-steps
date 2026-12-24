@@ -95,12 +95,14 @@ function windowFloor(crop: SVGSVGElement, width: number): number {
 }
 
 /**
- * The lines of words of the way back under the title (read, not pressed): the keys' edge falls
- * between two of them, never through one (look round 4: with the text twice as big on a laptop a
- * line stood half under Back / Next). Other blocks: none (their controls count).
+ * The lines of words of the way back (under the title, and line 4 under the Open key) and of line 3
+ * and the cookie line under the Open key (read, not pressed): the keys' edge falls between two of
+ * them, never through one (look round 4: with the text twice as big on a laptop a line stood half
+ * under Back / Next; prewalk of PR 70: lesson 11's "3. There…" was cut through its letters on a
+ * 1366×768 laptop). Other blocks: none (their controls count).
  */
 function linesOf(block: Element): DOMRect[] {
-  if (!block.matches('.way-back')) return [];
+  if (!block.matches('.way-back, .open-then, .open-cookies')) return [];
   const lines: DOMRect[] = [];
   const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -138,7 +140,7 @@ export function initFit() {
   // through "Make the picture bigger".
   const blocks = [
     ...document.querySelectorAll<HTMLElement>(
-      '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), [data-fit-media], .player-try [data-try]:not([hidden]) > :not(template, script)',
+      '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), :is(.player-say, .player-body) > .open-site > :is(.open-cookies, .open-then, .open-back), [data-fit-media], .player-try [data-try]:not([hidden]) > :not(template, script)',
     ),
   ];
 
