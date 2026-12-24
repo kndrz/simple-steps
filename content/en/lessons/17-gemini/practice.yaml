@@ -25,3 +25,12 @@ check:
         why: Longer is not always more right. Check on the packet or with a gardener.
       - text: I toss a coin.
         why: Better to check on the packet or with a gardener. It takes a minute.
+  - question: Gemini's answer is too long and confusing. What do you do?
+    answers:
+      - text: 'I write: “Shorter and simpler.”'
+        right: true
+        why: AI writes it again, shorter. You can ask as often as you like.
+      - text: I close it, AI is not for me.
+        why: Just ask for it shorter. AI writes it again.
+      - text: I read it to the end, though I do not understand it.
+        why: No need to struggle. Write “Shorter”, and AI writes it again.

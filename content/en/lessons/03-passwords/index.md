@@ -2,7 +2,7 @@
 id: 03-passwords
 status: published
 unverified: "step 3 follows Google's help page (answer 41078, read 2026-12-20): nobody saw the password page and its Change Password button signed in. Signed out, step 3's address opens Google's sign-in page (read 2026-12-24)"
-translatedFrom: {lang: lt, source: "322a37392235", practice: "8c25c1de7f45"}
+translatedFrom: {lang: lt, source: "1e188ec88a60", practice: "8c25c1de7f45"}
 order: 3
 group: safe
 reviewed: 2026-12-24
@@ -68,7 +68,7 @@ steps:
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
       For Gmail. Make up another password for your bank.
-    there: There, sign in with your old password, type the new one twice and press **Change Password**.
+    there: There, sign in, type the new password twice and press **Change Password**.
     image:
       src: media/shared/safety/password-page.svg
       alt: A computer and a phone at myaccount.google.com, its password page. Two fields for the new password, and under them the button, circled on both.

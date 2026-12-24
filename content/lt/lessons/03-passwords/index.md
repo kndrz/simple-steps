@@ -70,7 +70,7 @@ steps:
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
       Tinka „Gmail“. Bankui sugalvokite kitą slaptažodį.
-    there: Ten prisijunkite senuoju slaptažodžiu, du kartus įrašykite naująjį ir spauskite **Keisti slaptažodį**.
+    there: Ten prisijunkite, du kartus įrašykite naują slaptažodį ir spauskite **Keisti slaptažodį**.
     image:
       src: media/shared/safety/password-page.svg
       alt: 'Kompiuteris ir telefonas, juose myaccount.google.com slaptažodžio puslapis: du laukeliai naujam slaptažodžiui, po jais abiejuose apibrėžtas mygtukas.'

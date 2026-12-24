@@ -33,7 +33,7 @@
 id: 01-email
 status: published
 unverified: steps 3 and 4 were read live off Google's sign-up pages at phone size (2026-12-24, up to the password page); step 1 (the address in the Gmail app) and step 5 (phone number, SMS code, Skip, I agree) come from Google's help pages, because nobody may make an account to write this lesson (capture/manual/01-email.md)
-translatedFrom: {lang: lt, source: "841d27eeb80c", practice: "f8c20f1de8c1"}
+translatedFrom: {lang: lt, source: "5a27fff188f3", practice: "f8c20f1de8c1"}
 order: 1
 reviewed: 2026-12-24
 group: talk
@@ -60,7 +60,7 @@ steps:
   - title: Maybe you have one already?
     kind: read
     text: |
-      Have an Android phone? Then you most likely have a Gmail address already. The Gmail app shows it when you press the round picture at the top right. Found it? No need for a new one.
+      Have an Android phone? Then you most likely have a Gmail address already. In the Gmail app, press the round picture at the top right: your address is there. Found it? No need for a new one.
   - title: Which address works?
     kind: read
     text: |
@@ -80,13 +80,13 @@ steps:
     open: {url: https://gmail.com, name: Gmail}
     text: |
       You make your new address on the Gmail page.
-    there: There, press **Create account** (1), **For my personal use**. Type your name and birthday, each time **Next**.
+    there: There, press **Create account** (1), **For my personal use**, then type your name and birthday.
     image:
       src: third-party/en/01-email/3.webp
       alt: Google's sign-in page in a new tab, its address accounts.google.com at the top. An arrow points at the link “Create account”, marked 1.
       credit: Gmail is a trademark of Google LLC.
       marked: [Create account]
-    tip: A list of accounts instead of this page? Choose to use another account, then **Create account**. Other people do not see your birthday.
+    tip: After each page, press **Next**. A list of accounts instead of this page? Choose to use another account, then **Create account**. Other people do not see your birthday.
   - title: Address and password
     kind: do
     text: |

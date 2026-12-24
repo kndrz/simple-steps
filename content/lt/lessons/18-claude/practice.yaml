@@ -20,3 +20,12 @@ check:
         why: Kodas ateis vaikui, o paskyra liks susieta su jo numeriu. Rašykite savo.
       - text: Bet kokį.
         why: Kodas ateis į tą telefoną. Be jo paskyros nesukursite.
+  - question: 'DI išvertė laišką: „Siunta sulaikyta. Sumokėkite 2 € per nuorodą.“ Ką darote?'
+    answers:
+      - text: Nuorodos nespaudžiu. Siuntą patikrinu vežėjo svetainėje.
+        right: true
+        why: Tokius laiškus dažnai siunčia sukčiai. Vežėjo svetainė ar programėlė pasakys, ar siunta tikrai laukia.
+      - text: Spaudžiu nuorodą ir moku, juk tik 2 €.
+        why: Taip sukčiai gauna kortelės duomenis. Pirma patikrinkite vežėjo svetainėje.
+      - text: Ištrinu laišką neperskaitęs.
+        why: Siunta gali būti tikra. Patikrinkite ją vežėjo svetainėje.
