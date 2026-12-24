@@ -110,6 +110,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `lesson-review-prompt.md` | (copied by `lesson:sheet`) | The prompt for an AI reader of the rubric, layer B of the checks |
 | `steps-overview.mjs` | `node scripts/steps-overview.mjs` | Every step picture on one sheet, for reviewers |
 | `screenshots.mjs` | `npm run shots` | The pictures in `docs/screenshots/` |
+| `ux-walk.mjs` | `npm run ux:walk` | A new learner walks several lessons in a row on phones and a laptop; flags what single-page checks miss ([ux-audit-checklist.md](ux-audit-checklist.md)) |
 | `picture-marks.mjs` | `npm run marks` | Finds the marks on step pictures for the phone's bigger window around them: `capture/picture-marks.json` ([CAPTURE.md](CAPTURE.md#run)) |
 | `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, every email address with its Copy key, sitemap and robots |
 | `check-media.mjs` | `npm run check:media` | The size budget of pictures and clips |
