@@ -12,6 +12,18 @@ forks should read **Changed** and **Removed** before pulling).
   AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
+- **Stones: a finished lesson is all green.** A step to read turns green with a tick once opened
+  (reading it is all it asks); grey now means only a step to do that was seen but not done. Lesson 0
+  step 3 says so, and its pictures and clip are taken again. `Stones` takes the lesson's steps to do
+  (`ticks`).
+- "Delete my progress on this device" also shows the come-back card again, so the device starts as
+  new. The printed progress card says what it is for (forks: new `card.purpose` in `locales/`).
+- The help, explanation and "Show me how" sheets on a wider screen stand in the middle with room
+  above and below. Home's line under the giant key has a little more room.
+
+### Fixed
+- A video that played still said "The video did not load": the note now shows only when no file
+  plays, after the other format was tried; Play and "Show me again" try once more after a failure.
 
 ### Removed
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).

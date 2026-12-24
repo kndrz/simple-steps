@@ -62,6 +62,9 @@ export default async function capture(cap: Capture) {
   await cap.shot(page, '4', [{ target: page.locator('.zoom-hint'), arrow: 'top' }]);
   await nav('next').click();
   await page.waitForLoadState('networkidle');
+  // 5, the clip's step, is a step to do too: on with "Continue", so no stone in the pictures is grey.
+  await nav('next').click();
+  await page.waitForLoadState('networkidle');
 
   // 6. "Stuck?" at the top.
   await open(6);
@@ -76,7 +79,9 @@ export default async function capture(cap: Capture) {
     .locator('[data-start]')
     .filter({ hasText: cap.t('home.continue') })
     .waitFor();
-  await cap.shot(page, '7', [{ target: page.locator('[data-start]'), arrow: 'right' }], {
+  // A close ring (pad 4), so it stays clear of the line under the key (owner, 2026-12-24: the
+  // ring touched it).
+  await cap.shot(page, '7', [{ target: page.locator('[data-start]'), arrow: 'right', pad: 4 }], {
     scroll: { to: page.locator('[data-start-hint]'), block: 'end' },
   });
 

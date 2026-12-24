@@ -547,6 +547,7 @@
     "printButton": "Spausdinti šį puslapį",
     "learner": "Mokinys: {name}",
     "date": "Atspausdinta: {date}",
+    "purpose": "Kortelė saugo, kurias pamokas jau baigėte. Pasidėkite ją. Pradėję kitame telefone ar kompiuteryje, nuskenuokite kodą – pažanga persikels. Paskyros nereikia.",
     "lessons": "Mano pamokos",
     "empty": "Dar nepradėjote nė vienos pamokos. Pradėkite, tada atsispausdinkite kortelę.",
     "notStarted": "Dar nepradėtų pamokų: {n}",

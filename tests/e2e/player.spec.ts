@@ -129,7 +129,7 @@ test('after "Continue" on a step to do, its stone shows the tick, also on a page
   await expect(stone(n)).toHaveClass(/is-passed/);
 });
 
-test('stones: a tick only on a step to do left with "Continue"; one only seen, or a step to read, is a grey stone; one not seen is empty', async ({
+test('stones: green on a step to read once seen and on a step to do left with "Continue"; a step to do only seen is grey; one not seen is empty', async ({
   page,
 }) => {
   const n = guideStepWith('data-did-it-next');
@@ -148,7 +148,8 @@ test('stones: a tick only on a step to do left with "Continue"; one only seen, o
   await expect(stone(n)).toHaveClass(/is-passed/);
   await expect(stone(n)).not.toHaveClass(/is-done/);
   await expect(stone(n).locator('svg')).toBeHidden();
-  for (let k = 1; k < n; k++) await expect(stone(k), `step ${k} (read)`).toHaveClass(/is-passed/);
+  // The steps to read before it ask only to be read: seen, they are done.
+  for (let k = 1; k < n; k++) await expect(stone(k), `step ${k} (read)`).toHaveClass(/is-done/);
   // Left with its "Continue": now it has its tick.
   await page.goto(`${guideUrl}${n}/`);
   await mainKey(page).click();
