@@ -24,7 +24,7 @@ check:
         why: Taip galite nueiti ne ten. Greičiau pasakyti DI, kad mygtuko nėra, ir parodyti ekraną.
       - text: Ieškote toliau. Jei DI taip parašė, mygtukas tikrai yra.
         why: DI gali įvardyti mygtuką, kurio nėra. Pasakykite jam tai ir nusiųskite naują kopiją.
-  - question: Paspaudėte mygtuką, kurį įvardijo DI. Atsivėrė naujas puslapis ir vėl nežinote, ką spausti. Ką darote?
+  - question: Paspaudėte mygtuką, kurį įvardijo DI. Atsivėrė naujas puslapis, ir vėl nežinote, ką spausti. Ką darote?
     answers:
       - text: Padarote naują šio ekrano kopiją. Nusiunčiate ją tame pačiame pokalbyje ir klausiate, ką spausti dabar.
         right: true
@@ -32,6 +32,6 @@ check:
       - text: Klausiate dar kartą be kopijos. DI svetainę jau žino.
         why: DI matė tik seną puslapį. Jis nežino, kad ekranas pasikeitė.
       - text: Pradedate iš naujo nuo svetainės pirmo puslapio.
-        why: Nereikia. Užtenka naujos kopijos to puslapio, kuriame esate dabar.
+        why: Nereikia. Užtenka naujos puslapio, kuriame esate, kopijos.
 
 own: Kai kitą kartą įstrigsite svetainėje ar programėlėje, padarykite to ekrano kopiją. Paklauskite DI, ką spausti.

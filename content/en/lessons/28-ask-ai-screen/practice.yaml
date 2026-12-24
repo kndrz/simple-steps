@@ -5,33 +5,33 @@
 check:
   - question: You are buying a ticket on a website and no longer know what to press. What do you send AI?
     answers:
-      - text: A screenshot of this screen and a question about what to press.
+      - text: A picture of this screen and the question what to press.
         right: true
         why: AI sees the same screen as you, so it can name the exact button.
       - text: Only the question “How do I buy a ticket?”
-        why: Without seeing your screen, AI answers in general. With the screenshot it names the button.
+        why: Without seeing your screen, AI answers in general. With the picture it names the button.
       - text: Only the website's address.
-        why: From the address, AI cannot see where you are stuck. The screenshot shows it.
+        why: From the address, AI cannot see where you are stuck. The picture of the screen shows it.
   - question: AI tells you to press a button that is not on your screen. What do you do?
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
     answers:
-      - text: Write that you cannot see that button, and send a new screenshot.
+      - text: Write that you cannot see that button, and send a new picture of the screen.
         right: true
-        why: AI gets it wrong now and then. The new screenshot shows it what is really on the screen.
+        why: AI gets it wrong now and then. The new picture shows it what is really on the screen.
       - text: Press the other buttons one by one until one fits.
-        why: That can take you to the wrong place. It is quicker to tell AI the button is missing and show the screen.
+        why: That can take you somewhere else. It is quicker to tell AI the button is missing and show the screen.
       - text: Keep looking. If AI wrote it, the button must be there.
-        why: AI can name a button that is not there. Tell it so and send a new screenshot.
+        why: AI can name a button that is not there. Tell it so and send a new picture.
   - question: You pressed the button AI named. A new page opened, and again you do not know what to press. What do you do?
     answers:
-      - text: Take a new screenshot of this screen. Send it in the same chat and ask what to press now.
+      - text: Take a new picture of this screen. Send it in the same chat and ask what to press now.
         right: true
-        why: AI sees only the screenshots you send. The new one shows the page you are on now.
-      - text: Ask again without a screenshot. AI already knows the website.
+        why: AI sees only the pictures you send. The new one shows the page you are on now.
+      - text: Ask again without a picture. AI already knows the website.
         why: AI saw the old page only. It cannot tell that the screen changed.
       - text: Start again from the website's first page.
-        why: No need. A new screenshot of the page you are on is enough.
+        why: No need. A new picture of the page you are on is enough.
 
-own: Next time a website or an app leaves you stuck, take a screenshot of that screen. Ask AI what to press.
+own: Next time a website or an app leaves you stuck, take a picture of that screen. Ask AI what to press.
