@@ -33,7 +33,7 @@
 id: 01-email
 status: published
 unverified: steps 3 and 4 were read live off Google's sign-up pages at phone size (2026-12-24, up to the password page); step 1 (the address in the Gmail app) and step 5 (phone number, SMS code, Skip, I agree) come from Google's help pages, because nobody may make an account to write this lesson (capture/manual/01-email.md)
-translatedFrom: {lang: lt, source: "068686e0ffb4", practice: "f8c20f1de8c1"}
+translatedFrom: {lang: lt, source: "1d1e4f3f11eb", practice: "f8c20f1de8c1"}
 order: 1
 reviewed: 2026-12-24
 group: talk
