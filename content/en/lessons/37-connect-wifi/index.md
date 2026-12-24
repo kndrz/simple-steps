@@ -16,7 +16,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/wifi/).
 id: 37-connect-wifi
 status: published
-translatedFrom: {lang: lt, source: "f271c50ac8d9", practice: "e5915f743982"}
+translatedFrom: {lang: lt, source: "c325a3721e2f", practice: "22c89a51b87c"}
 order: 105
 group: device
 reviewed: 2026-12-24
@@ -28,26 +28,27 @@ level: everyday
 teaches: [connect-wifi]
 platforms: [android, iphone]
 short:
-  - At home, the network's name and password are often on a sticker on the internet box. As a guest, ask your hosts.
+  - At home, the network's name and password are often on a sticker on the router (the internet box). As a guest, ask your hosts.
   - On an Android phone, open **Settings**, press the magnifier, type Wi-Fi and open the line **Wi-Fi**.
   - On an iPhone, open **Settings** and press **Wi-Fi**.
   - Press the network's name and type the password.
-  - A fan sign in the corner of the screen? You are connected. Next time, the phone connects by itself.
+  - The Wi-Fi sign (curved lines) in the corner of the screen? You are connected. Next time, the phone connects by itself.
 steps:
   - title: Find the name and password
     kind: read
-    text: They are often on the internet box's sticker, by a fan (1) and a key (2). As a guest, ask your hosts.
+    text: They are often on the router's sticker (the internet box), by the Wi-Fi sign (1) and a key (2). As a guest, ask your hosts.
     image:
       src: media/shared/wifi/router-label.svg
-      alt: 'An internet box with two aerials, and its sticker enlarged. 1: the line with a fan sign, the network name. 2: the line with a key sign, the password.'
+      alt: 'A router with two aerials, and its sticker enlarged. 1: the line with the Wi-Fi sign, the network name. 2: the line with a key sign, the password.'
+    tip: On the sticker, the name is often called SSID or WLAN, and the password Password or Key.
   - title: Open the Wi-Fi list
     kind: do
     only: [android]
     away: true
-    text: Open **Settings** and press the magnifier (1). Type Wi-Fi and open **Wi-Fi** (2).
+    text: Open **Settings** and press the magnifier (1). Type the word Wi-Fi and open **Wi-Fi** (2).
     image:
       src: media/shared/wifi/android-open.svg
-      alt: 'Two phones. 1: at the top of Settings, the search box with a magnifier, circled. 2: in the search results, the line with a fan sign, circled.'
+      alt: 'Two phones. 1: at the top of Settings, the search box with a magnifier, circled. 2: in the search results, the line with the Wi-Fi sign, circled.'
       marked: [magnifier, Wi-Fi]
       unmarked: {Settings: earlier}
     tip: Wi-Fi is off? Switch on the switch at the top of the list.
@@ -58,7 +59,7 @@ steps:
     text: Open **Settings** and press **Wi-Fi** (1).
     image:
       src: media/shared/wifi/iphone-open.svg
-      alt: 'The iPhone''s Settings. 1: the line with a fan sign, circled. On the right, the same line enlarged.'
+      alt: 'The iPhone''s Settings. 1: the line with the Wi-Fi sign, circled. On the right, the same line enlarged.'
       marked: [Wi-Fi]
       unmarked: {Settings: earlier}
     tip: Wi-Fi is off? Switch on the switch at the top of the list.
@@ -84,10 +85,10 @@ steps:
   - title: Look for the sign
     kind: do
     away: true
-    text: A fan sign in the corner of the screen? You are connected. Next time, the phone connects by itself.
+    text: The Wi-Fi sign (curved lines) in the corner of the screen? You are connected. Next time, the phone connects by itself.
     image:
       src: media/shared/wifi/done.svg
-      alt: A list of networks on a phone, a blue tick next to the first one. The fan sign in the corner of the screen is circled. On the right, it is enlarged.
+      alt: A list of networks on a phone, a blue tick next to the first one. The Wi-Fi sign in the corner of the screen is circled. On the right, it is enlarged.
     tip: No sign, but a tick next to the name in the list? Then you are connected. On some phones the sign is small.
 ---
 At a friend's or in a hotel it works the same: ask for the network's name and password.
