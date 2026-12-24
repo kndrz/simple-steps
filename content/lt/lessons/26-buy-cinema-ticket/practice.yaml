@@ -17,11 +17,9 @@ try:
         title: Šiandien rodome
         films:
           - title: Jūros paslaptis
-            line: 2 val. 5 min.
             icon: sailboat
             times: [{ id: sea-day, text: '15:00' }, { id: sea-evening, text: '18:30' }]
           - title: Meškiukas ir medus
-            line: 1 val. 20 min.
             icon: paw-print
             times: [{ id: bear, text: '16:00' }]
         ask: Noriu vakare pamatyti „Jūros paslaptį“. Ką spausti?

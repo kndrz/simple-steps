@@ -1039,15 +1039,16 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 4rem;
-  min-height: 6rem;
+  align-self: flex-start;
+  width: 3.25rem;
+  height: 4.5rem;
   border-radius: var(--r-1);
   background: var(--info-soft);
   color: var(--info-ink);
 }
 .try-poster .icon {
-  width: 2.4rem;
-  height: 2.4rem;
+  width: 2rem;
+  height: 2rem;
 }
 .try-film-text {
   flex: 1 1 8rem;

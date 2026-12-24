@@ -28,7 +28,7 @@ country:
   step 3 open: didžiausio šalies kino tinklo svetainė
 short:
   - Atsidarykite kino svetainę. Neaišku, ką spausti? Padarykite ekrano kopiją.
-  - 'Atidarykite „ChatGPT“, pridėkite kopiją ir paklauskite: „Ką spausti toliau? Sakyk po vieną žingsnį.“'
+  - 'Paspauskite **Atidaryti chatgpt.com**, pridėkite kopiją ir paklauskite: „Ką spausti toliau? Sakyk po vieną žingsnį.“'
   - Paspauskite tai, ką DI įvardijo. Vėl neaišku? Nauja kopija, tas pats klausimas.
   - Puslapio su kortelės numeriu ar banko kodais DI nesiųskite.
   - Bilietas ateina el. paštu. Kine parodykite jį telefone.

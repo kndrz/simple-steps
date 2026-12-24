@@ -8,7 +8,7 @@
 id: 26-buy-cinema-ticket
 status: published
 countryChecked: [step 3 open]
-translatedFrom: {lang: lt, source: "0ef3ca0534d4", practice: "b407ac2d51d9"}
+translatedFrom: {lang: lt, source: "dff6c56d2aab", practice: "7756bb6e64e3"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -24,7 +24,7 @@ country:
   step 3 open: "the website of your country's biggest cinema chain: give it its own name (name:) and say it in the text"
 short:
   - Open a cinema's website. Not sure what to press? Take a screenshot.
-  - 'Open ChatGPT, add the screenshot and ask: “What do I press next? Tell me one step at a time.”'
+  - 'Press **Open chatgpt.com**, add the screenshot and ask: “What do I press next? Tell me one step at a time.”'
   - Press what AI named. Unclear again? A new screenshot, the same question.
   - Never send AI a page with your card number or bank codes.
   - The ticket comes by email. At the cinema, show it on your phone.
@@ -56,7 +56,7 @@ steps:
             I see a list of films. Next to the film you want, press a time, for example **18:30**.
 
             When a new page opens, send me a new screenshot.
-  - title: Practise at a made-up cinema
+  - title: Practise buying a ticket
     kind: do
     text: |
       A screenshot, a question to AI, then press what it says. You pay nothing here.

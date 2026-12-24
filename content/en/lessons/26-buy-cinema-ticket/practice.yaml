@@ -17,11 +17,9 @@ try:
         title: On today
         films:
           - title: Secret of the Sea
-            line: 2 h 5 min
             icon: sailboat
             times: [{ id: sea-day, text: '15:00' }, { id: sea-evening, text: '18:30' }]
           - title: Bear and Honey
-            line: 1 h 20 min
             icon: paw-print
             times: [{ id: bear, text: '16:00' }]
         ask: I want to see Secret of the Sea this evening. What do I press?
