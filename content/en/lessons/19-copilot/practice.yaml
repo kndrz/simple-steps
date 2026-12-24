@@ -20,3 +20,15 @@ check:
         why: The company can look at chats in a work account. Ask on your own phone.
       - text: Yes, if I delete it afterwards.
         why: The company can keep a copy. Ask personal things on your own phone.
+  - question: In the ad, AI wrote “bike like new”. Your bike is scratched. What do you do?
+    image:
+      src: media/shared/copilot/send.svg
+      alt: The Copilot page with a request typed in the text field. At the right end of the field, a round button with an arrow.
+    answers:
+      - text: I delete those words, and only then post it.
+        right: true
+        why: An ad must tell the truth. Read what AI added by itself and fix it.
+      - text: I post it, it sells faster.
+        why: The buyer sees the scratches and is let down. Delete what is not true.
+      - text: I ask AI to write it even nicer.
+        why: Nicer is not always truer. Delete what is not true.

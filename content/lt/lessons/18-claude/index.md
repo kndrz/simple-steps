@@ -72,7 +72,7 @@ steps:
     open: {url: https://claude.ai, name: Claude}
     text: |
       Mygtukai angliški. Rašyti galite lietuviškai.
-    there: Ten spauskite **Continue with Google**, įrašykite telefono numerį ir kodą iš SMS, tada **Verify code**.
+    there: Ten spauskite **Continue with Google**, įrašykite numerį ir SMS kodą, tada **Verify code**.
     image:
       src: media/shared/claude/open.svg
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta claude.ai. Po ja – „Claude“ prisijungimo puslapis – mygtukas „Google“ paskyrai, laukelis el. pašto adresui ir tamsus mygtukas.

@@ -73,7 +73,7 @@ steps:
     open: {url: https://claude.ai, name: Claude}
     text: |
       The buttons are in English. You can write in your own language.
-    there: There, press **Continue with Google**, type your phone number and the code from the SMS, then **Verify code**.
+    there: There, press **Continue with Google**, type your number and the SMS code, then **Verify code**.
     image:
       src: media/shared/claude/open.svg
       alt: A browser window. The address bar at the top shows claude.ai and is circled. Under it is the Claude sign-in page, with a button for a Google account, a field for an email address and a dark button.

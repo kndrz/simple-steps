@@ -4,6 +4,9 @@
 # No "Try it" screen: the learner asks the real Claude straight away.
 check:
   - question: A button has a word you do not understand. What do you do?
+    image:
+      src: media/shared/claude/open.svg
+      alt: A browser window with the Claude sign-in page, with a button for a Google account, a field for an email address and a dark button.
     answers:
       - text: I ask AI what it means.
         right: true
@@ -21,3 +24,12 @@ check:
         why: The code goes to your child, and the account stays tied to their number. Type your own.
       - text: Any number.
         why: The code goes to that phone. Without it, you cannot make the account.
+  - question: 'AI translated a message: “Your parcel is held. Pay a small fee through this link.” What do you do?'
+    answers:
+      - text: I do not press the link. I check the parcel on the delivery company's website.
+        right: true
+        why: Scammers often send messages like this. The company's website or app tells you if a parcel really waits.
+      - text: I press the link and pay, it is only a small fee.
+        why: This is how scammers get card details. Check on the company's website first.
+      - text: I delete the message without reading it.
+        why: The parcel may be real. Check it on the company's website.

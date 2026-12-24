@@ -94,7 +94,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       This way you find the chat tomorrow too.
-    there: There, press the two lines at the top left, choose your chat, type a question (1) and press the arrow (2).
+    there: There, press the two lines at the top left, pick your chat, type (1), then the arrow (2).
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right, under the first answer, 1 marks a request typed in the box and not sent yet, 2 the round button with the arrow.
