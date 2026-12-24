@@ -25,7 +25,7 @@
 #   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "2188506423f8", practice: "b1ddc251b15e"}
+translatedFrom: {lang: lt, source: "5e01dc8930da", practice: "f954de3bceac"}
 order: 13
 group: ai
 title: How far you can trust AI
@@ -48,7 +48,7 @@ explain:
   lines:
     - AI is a stranger at your table who has read almost everything.
     - 'Good company for words: explaining, writing, translating, ideas.'
-    - It never says “I do not know”. Wrong answers sound just as sure.
+    - It rarely says “I do not know”. Wrong answers sound just as sure.
     - Someone at the next table writes down what you say.
 steps:
   - title: AI sounds sure, even when it is wrong
