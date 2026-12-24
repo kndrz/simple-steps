@@ -25,7 +25,7 @@ check:
     answers:
       - text: Write a quote for a bathroom repair.
         why: AI does not know your price and dates, so it makes them up.
-      - text: 'Write a quote from these notes: bathroom tiles, 12 m², 960 €, 4 days. Add nothing.'
+      - text: 'Write a quote from these notes: bathroom tiles, 12 sq m, work 960, 4 days. Add nothing.'
         right: true
         why: The price and the dates are yours. AI only writes them up nicely.
       - text: Write a nice, long quote.
