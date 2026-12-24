@@ -5,7 +5,7 @@ order: 8
 group: work
 reviewed: 2026-12-24
 title: Sugedo? Parodykite DI nuotrauką
-summary: Klaidos kodas ekranėlyje ar nežinoma detalė? Nufotografuokite ir paklauskite DI, ką tai reiškia ir ką patikrinti pačiam.
+summary: Klaidos kodas ekranėlyje ar nežinoma detalė? Nufotografuokite ir paklauskite DI, ką tai reiškia ir ką galite patikrinti patys.
 minutes: 4
 recipe: how-to
 level: advanced
@@ -38,7 +38,7 @@ uses: [take-photo, ask-ai]
 short:
   - Nufotografuokite iš arti klaidos kodą ekranėlyje arba lentelę su skaičiais.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** ir pasirinkite nuotrauką.
-  - 'Paklauskite: „Kas tai ir ką tai reiškia? Ką galiu patikrinti pats?“ Prirašykite gamintoją.'
+  - 'Paklauskite: „Kas tai ir ką tai reiškia? Ką galiu patikrinti pats?“ Prirašykite gamintojo pavadinimą.'
   - Prieš užsakydami detalę, jos numerį palyginkite su numeriu ant senosios.
   - Dujų ir elektros patys netaisykite. Kvieskite meistrą.
 open: https://chatgpt.com
@@ -46,7 +46,7 @@ explain:
   image: media/shared/explain/parts-counter.svg
   alt: Žmogus padėjo ant prekystalio nudilusį krumpliaratį ir klausia, kas tai. Pagalbininkas prie detalių lentynų rodo dvi panašias detales. Viena pažymėta žalia varnele, kita – raudonu kryžiuku.
   lines:
-    - Tai tarsi padėti detalę ant prekystalio detalių parduotuvėje.
+    - Tai tarsi nunešti detalę į parduotuvę ir padėti ant prekystalio.
     - Pardavėjas matė tūkstančius detalių, todėl dažniausiai iškart pasako, kas tai.
     - Pasakykite markę, modelį ir metus – atsakymas bus tikslesnis.
     - Dvi panašias detales jis vis tiek gali supainioti. Prieš mokėdami palyginkite numerį.
@@ -75,7 +75,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite iš arti klaidos kodą ar lentelę. Prie klausimo prirašykite gamintoją.
+      Nufotografuokite iš arti klaidos kodą ar lentelę. Prie klausimo prirašykite gamintojo pavadinimą.
       Dujų ir elektros patys netaisykite. Kvieskite meistrą.
     prompt: Kas tai ir ką tai reiškia? Ką galiu patikrinti pats?
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotrauką, įklijuokite klausimą, tada rodyklę.
@@ -83,6 +83,6 @@ steps:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Nuotraukos dar nepadarėte? Vietoj **Nuotraukos** spauskite **Kamera** („iPhone“ – **Fotografuoti**).
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj **Nuotraukos** spauskite **Kamera** („iPhone“ – **Fotografuoti**).
 ---
 Nuotrauka pasako daugiau nei aprašymas. DI ją apžiūri ir atsako paprastais žodžiais.

@@ -13,14 +13,16 @@ export function localePaths() {
 
 /**
  * A page for every lesson, also one whose switch is off on this site (reachable by its address
- * only). "Next lesson" is the next one in the walking order that the lists show.
+ * only). "Next lesson" is the next one with steps in the walking order that the lists show.
  */
 export async function lessonPaths() {
   const out = [];
   for (const lang of loadConfig().locales) {
     const lessons = await lessonPagesFor(lang);
     for (const [i, lesson] of lessons.entries()) {
-      const next = lessons.slice(i + 1).find((l) => !isSwitchedOff(l)) ?? null;
+      // The next lesson with steps (a draft has none to follow), as src/lib/progress/state.ts ›
+      // nextLessonId walks; the end page's script skips the ones the learner already finished.
+      const next = lessons.slice(i + 1).find((l) => !isSwitchedOff(l) && !l.data.draft) ?? null;
       out.push({ params: { lang: langParam(lang), lesson: lesson.slug }, props: { lesson, next } });
     }
   }

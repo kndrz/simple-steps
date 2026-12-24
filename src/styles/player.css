@@ -1631,6 +1631,18 @@ main:has(> .player) {
   justify-content: flex-start;
   text-align: start;
 }
+/* With big text on a phone the words take a row of their own under the icon, instead of breaking
+   inside a word ("padaryt / i"): they need room for about one long word beside it (review T05). */
+.detour .button {
+  flex-wrap: wrap;
+}
+.detour .button > span {
+  flex: 1 1 9ch;
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: auto; /* a word too long for the row ("screenshot?" at 320 px) breaks with a hyphen */
+  hyphenate-limit-chars: 10 4 4; /* but a short word that fits a row stays whole ("padaryti", "ekrano") */
+}
 .detour-back {
   margin: 0 0 var(--s-3);
 }

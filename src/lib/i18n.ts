@@ -71,14 +71,18 @@ export function templateContext(lang: string, config: SiteConfig = loadConfig())
   return siteContext(lang, config);
 }
 
-/** The cookie window a site shows a first visitor (`meta.cookieWindows`: "host = key", more keys after " + "), or undefined. */
-export function cookieWindow(lang: string, url: string): { host: string; key: string } | undefined {
+/**
+ * The cookie window a site shows a first visitor (`meta.cookieWindows`: "host = key"), or undefined.
+ * `via`: the keys after " + ", pressed on the way to the key in the same window when it is not in
+ * sight yet ("gemini.google.com = Reject all + Read more": a phone shows Read more first).
+ */
+export function cookieWindow(lang: string, url: string): { host: string; key: string; via: string[] } | undefined {
   const host = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
   const list = (localeFiles[lang] as { meta?: { cookieWindows?: string } } | undefined)?.meta?.cookieWindows ?? '';
   for (const item of list.split(',')) {
     const [site, keys] = item.split(' = ').map((part) => part.trim());
-    const key = keys?.split(' + ')[0]?.trim();
-    if (site === host && key) return { host, key };
+    const [key, ...via] = (keys ?? '').split(' + ').map((part) => part.trim());
+    if (site === host && key) return { host, key, via: via.filter(Boolean) };
   }
   return undefined;
 }

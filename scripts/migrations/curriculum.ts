@@ -126,6 +126,16 @@ export const UPSTREAM: Record<string, Tags> = {
   '29-confirm-on-phone': { level: 'everyday', group: 'services', teaches: ['confirm-on-phone'] },
   '30-fake-ads': { level: 'everyday', group: 'safe', teaches: ['spot-fake-ad'], uses: ['spot-scam'] },
   '31-take-screenshot': { level: 'start', group: 'device', teaches: ['screenshot'], platforms: ['android', 'iphone', 'windows', 'mac'] },
+  '32-book-doctor': {
+    level: 'confident',
+    group: 'services',
+    teaches: ['book-doctor'],
+    uses: ['confirm-on-phone'],
+    platforms: ['android', 'iphone'],
+  },
+  '33-free-space': { level: 'everyday', group: 'device', teaches: ['free-space'], platforms: ['android', 'iphone'] },
+  '34-install-app': { level: 'everyday', group: 'device', teaches: ['install-app'], platforms: ['android', 'iphone'] },
+  '35-video-call': { level: 'everyday', group: 'talk', teaches: ['video-call'], uses: ['copy-paste'], platforms: ['android', 'iphone'] },
   '36-photo-backup': {
     level: 'confident',
     group: 'device',

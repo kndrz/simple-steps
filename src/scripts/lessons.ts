@@ -2,9 +2,11 @@
  * A list of lessons (by level, by topic, one level), in the browser: finished lessons (every task
  * done, src/lib/progress/state.ts) get the green tick, started ones a "Continue from step n" key
  * (after the end with a task skipped: that task), and one lesson, the next one, gets the marker
- * key. The next one is the first unfinished lesson in the walking order of the whole site (the
- * list's data-walk: every lesson with steps, with its steps and tasks), so every list marks the same lesson,
- * whatever order it shows them in, and a list that does not hold it (one level) marks none.
+ * key. The next one follows the site's one rule (src/lib/progress/state.ts › nextLessonId, over the
+ * walking order of the whole site, the list's data-walk: every lesson with steps, with its steps,
+ * tasks and questions), so every list, home and the end of a lesson name the same lesson, whatever
+ * order a list shows them in, and a list that does not hold it (one level) marks none. A lesson
+ * whose steps are all done with only its questions left leads to its questions ("Answer the questions").
  * A first-time visitor gets no marker at all: they came for something, and pick it themselves.
  * Lessons that only have their short version yet (drafts) have no steps to follow, so no state.
  * A lesson with steps per device (data-variants) is counted over the learner's device; when the
@@ -13,8 +15,8 @@
  */
 import { $ } from '../lib/client/ui';
 import { onProgressChange, progressStore, syncInBackground, type ProgressData } from '../lib/progress';
-import { parseVariants, viewHref } from '../lib/progress/devices';
-import { begun, type LessonFacts, factsById, lessonView } from '../lib/progress/state';
+import { parseVariants } from '../lib/progress/devices';
+import { continueHref, type LessonFacts, factsById, lessonView, nextLessonId, underWay } from '../lib/progress/state';
 
 const list = document.querySelector<HTMLElement>('[data-lesson-list]');
 
@@ -35,7 +37,7 @@ function render(data: ProgressData) {
     const f = facts.get(id);
     return !!f && lessonView(at(id), f).status.state === 'finished';
   };
-  const next = walk.some((l) => begun(at(l.id))) ? walk.find((l) => !finished(l.id))?.id : undefined;
+  const next = nextLessonId(walk, progress, finished);
   for (const card of cards) {
     const id = card.dataset.lessonId ?? '';
     const p = at(id);
@@ -51,22 +53,22 @@ function render(data: ProgressData) {
     $<HTMLElement>('[data-done]', card).hidden = true;
     $<HTMLElement>('[data-next]', card).hidden = true;
 
-    const { status, view } = lessonView(
-      p,
-      facts.get(id) ?? { steps: parseVariants(card.dataset.variants) ?? Number(card.dataset.steps), ticks: [] },
-    );
+    const lv = lessonView(p, facts.get(id) ?? { steps: parseVariants(card.dataset.variants) ?? Number(card.dataset.steps), ticks: [] });
+    const { status, view } = lv;
     if (status.state === 'finished') {
       card.classList.add('is-done');
       $<HTMLElement>('[data-done]', card).hidden = false;
       go.hidden = true;
       continue;
     }
-    // Started, or reached the end with a task left: "Continue" leads where they stopped, or to the first task they skipped.
-    const started = status.state === 'started' || status.state === 'end';
+    // Under way: "Continue" leads where they stopped, to the questions once only they are left, or
+    // after the end to the first task they skipped.
+    const started = underWay(status.state);
     const isNext = id === next;
     if (started) {
-      go.href = viewHref(base, view);
-      go.textContent = (list.dataset.continue ?? '').replace('{n}', String(view.position));
+      go.href = continueHref(base, lv);
+      go.textContent =
+        status.state === 'questions' ? (list.dataset.toCheck ?? '') : (list.dataset.continue ?? '').replace('{n}', String(view.position));
     }
     if (isNext) {
       card.classList.add('is-next');
