@@ -60,6 +60,9 @@ steps:
     kind: read
     text: |
       Turite „Android“ telefoną ar kada naudojote „Gmail“? Adresą tikriausiai jau turite. „Gmail“ viršuje, dešinėje, paspauskite apskritimą: ten jūsų adresas. Radote? Naujo nereikia.
+    image:
+      src: media/shared/email/gmail-account.svg
+      alt: 'Telefonas su „Gmail“: viršuje paieškos juosta, po ja laiškų sąrašas. Apibrėžtas apskritimas su žmogaus ženklu viršuje, dešinėje; šalia jis padidintas.'
   - title: Koks adresas tinka?
     kind: read
     text: |

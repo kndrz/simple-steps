@@ -61,6 +61,9 @@ steps:
     kind: read
     text: |
       Have an Android phone, or ever used Gmail? Then you most likely have an address already. In Gmail, press the round picture at the top right: your address is there. Found it? No need for a new one.
+    image:
+      src: media/shared/email/gmail-account.svg
+      alt: 'A phone with Gmail: a search bar at the top, the list of emails under it. The circle with a person sign at the top right is ringed; beside it, the same corner enlarged.'
   - title: Which address works?
     kind: read
     text: |
