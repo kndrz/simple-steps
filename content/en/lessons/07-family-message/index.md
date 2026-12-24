@@ -15,10 +15,10 @@
 #   paste Do block. Step 3 goes on in the same chat (no Open key), step 4 copies and sends.
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 # Translating: translate ChatGPT's greeting in step 1 as it is, or ask step 2's prompt once in your language, signed
-#   out, and use that answer. Rasa and Aldona are made-up names: use names common in your language.
+#   out, and use that answer. Anna and Maria are made-up names: use names common in your language.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: "2e35e9f5881f", practice: "f07039e3150a"}
+translatedFrom: {lang: lt, source: "a37eeca2434f", practice: "e9e117697d12"}
 order: 7
 group: talk
 reviewed: 2026-12-24
@@ -52,13 +52,13 @@ explain:
 steps:
   - title: 'See it: a greeting for a sister'
     kind: read
-    text: Before sending it, Aldona added “See you on Saturday!” and her name.
+    text: Before sending it, Maria will add “See you on Saturday!” and her name at the end.
     example:
       app: ChatGPT
       turns:
-        - me: Write a short, warm greeting for my sister Rasa's 50th birthday. She loves her garden.
+        - me: Write a short, warm greeting for my sister Anna's 50th birthday. She loves her garden.
         - ai: |
-            Dear sister Rasa!
+            Dear Anna!
 
             Happy 50th birthday! May the garden of your life always bloom with the brightest flowers. May you never lack sunshine, joy, health and love. May every day bring beautiful moments, and may it always be spring in your heart!
 
@@ -68,8 +68,8 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       ChatGPT writes the greeting in a few seconds.
-    prompt: Write a short, warm greeting for my sister Rasa's 50th birthday. She loves her garden.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    prompt: Write a short, warm greeting for my sister Anna's 50th birthday. She loves her garden.
+    there: There, paste the text into the box, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'

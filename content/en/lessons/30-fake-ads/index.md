@@ -25,7 +25,7 @@
 # currency.
 id: 30-fake-ads
 status: published
-translatedFrom: {lang: lt, source: "dd2e195ded72", practice: "f3df5ce91344"}
+translatedFrom: {lang: lt, source: "71247881895c", practice: "f3df5ce91344"}
 countryChecked: [step 2 tip]
 order: 30
 group: safe
@@ -71,7 +71,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       AI explains what looks suspicious in this ad.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    there: There, paste the text into the box, then press the arrow.
     prompt: |
       I saw this ad. Is it a scam? What looks suspicious here?
       A well-known TV host: “I put in 250 and took out 4,000 a month later.” No risk at all! 9 places left. Leave your number, a consultant will call you.
@@ -79,7 +79,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: Your country's financial supervisor publishes a list of warnings about companies that offer investments without a licence.
+    tip: "Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). Your country's financial supervisor publishes a list of warnings about companies that offer investments without a licence."
   - title: What if you left your number
     kind: read
     text: |

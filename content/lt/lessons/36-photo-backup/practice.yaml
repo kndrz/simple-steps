@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 36 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys įjungia atsarginę kopiją savo telefone (2–4 žingsniai).
+check:
+  - question: Telefonas įkrito į ežerą. Atsarginė kopija buvo įjungta. Kas su nuotraukomis?
+    answers:
+      - text: Jos dingo kartu su telefonu.
+        why: Nedingo. Kopijos buvo jūsų paskyroje, ne tik telefone.
+      - text: Naujame telefone prisijungiu prie tos pačios paskyros, ir jos ten.
+        right: true
+        why: Būtent tam kopija ir yra. Nuotraukos atsiranda pačios.
+      - text: Jos liko SIM kortelėje.
+        why: SIM kortelė nuotraukų nelaiko. Jos jūsų paskyroje.
+  - question: Atsarginė kopija įjungta. Telefone ištrinate nuotrauką. Kas nutinka?
+    answers:
+      - text: Ji lieka atsarginėje kopijoje visam laikui.
+        why: Ne. Kopija rodo tą patį, ką telefonas, todėl ištrinta dingsta ir iš jos.
+      - text: Ji dingsta ir iš kopijos, bet dar 30 dienų ją galima susigrąžinti.
+        right: true
+        why: Taip. Per klaidą ištrintą nuotrauką galima grąžinti per 30 dienų.
+      - text: Telefonas jos ištrinti neleis.
+        why: Leis. Todėl ištrinkite tik tai, ko tikrai nereikia.
+  - question: Ką tik įjungėte atsarginę kopiją, o telefone 3000 nuotraukų. Ką darote toliau?
+    answers:
+      - text: Kiekvieną nuotrauką nusiunčiu sau el. paštu.
+        why: Nereikia. Kopija visas nuotraukas įkels pati.
+      - text: Kasdien kopiją įjungiu iš naujo.
+        why: Nereikia. Įjungta kopija veikia pati, kol jos neišjungiate.
+      - text: Palieku telefoną prie „Wi-Fi“ ir kroviklio, vėliau pažiūriu, ar baigta.
+        right: true
+        why: Pirmą kartą kopijos keliasi kelias valandas. Paskui naujos nuotraukos keliasi pačios.
