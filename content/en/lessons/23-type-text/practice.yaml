@@ -20,3 +20,12 @@ check:
         why: The keyboard is not an app. It appears when you press the box.
       - text: I switch the phone off and on again.
         why: No need. Pressing the box once is enough.
+  - question: You are writing “Café at six”, but you can't find “é”. What do you do?
+    answers:
+      - text: I hold my finger on “e” and choose “é”.
+        right: true
+        why: Letters with marks hide under the plain letter. Hold your finger on it and choose.
+      - text: I type “e”. They will understand.
+        why: They will, but you can write it right. Hold your finger on “e”.
+      - text: I look for another keyboard app.
+        why: No need. “é” is under “e”, so hold your finger on it.

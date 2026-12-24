@@ -14,7 +14,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "ae9bce7e7dd2", practice: "c8607a299ed4"}
+translatedFrom: {lang: lt, source: "f5d2ec625016", practice: "b7c4c4632627"}
 order: 23
 group: device
 reviewed: 2026-12-24
@@ -54,7 +54,7 @@ steps:
     away: none
     prompt: We'll come on Fridya at about six.
     field: Paste and fix it here
-    text: Copy the sentence and paste it below. Tap right after the word “Fridya” (1), delete it with the arrow with a cross (2) and type it again.
+    text: Copy the sentence and paste it below. Tap right after “Fridya” (1), delete it with the arrow with a cross (2) and type it correctly.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'A note and the keyboard on a phone. 1: the blinking line right after an underlined word. 2: the arrow with a cross, circled.'
@@ -65,11 +65,9 @@ steps:
     field: Your reply
     text: |
       Ana asks: “Are you coming on Saturday?” Write her a reply in the box below.
-
-      Can't find “é”? Hold your finger on “e”.
     image:
       src: media/shared/basics/type-box.svg
       alt: A messages app on a phone. The box under the messages, with a blinking line in it, is circled. Under it, the keyboard is open.
-    tip: No keyboard? Press the box once. On a computer keyboard, letters with marks depend on the keyboard's language.
+    tip: Can't find “é”? Hold your finger on “e”. No keyboard? Press the box once. On a computer keyboard, letters with marks depend on the keyboard's language.
 ---
 You will fix words and write replies every day: in messages, emails and questions to AI.

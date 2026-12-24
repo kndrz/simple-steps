@@ -24,3 +24,12 @@ check:
         why: That is often how ad-showing extensions get in. Close the page.
       - text: I add it and remove it after the film.
         why: While it is installed, it sees your pages. Better not to add it at all.
+  - question: Your search page suddenly changed and shows lots of ads. What do you do?
+    answers:
+      - text: I open my list of extensions and remove the one I don't remember adding.
+        right: true
+        why: Such a change often comes with an unknown extension. Remove it, and the ads drop.
+      - text: I put up with it. That is how it is.
+        why: No need. Look at your list of extensions.
+      - text: I add another extension to block ads.
+        why: Another unknown extension can make it worse. First remove the one you don't know.
