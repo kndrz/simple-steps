@@ -103,7 +103,7 @@ test('a second device: ticks and finished lessons travel, steps only seen stay',
   // No untick since the one Continue key (redesign 2026-12-23), which went on to the next step: seen too.
   await a.goto('progress/');
   await expect.poll(async () => (await deviceLessons(a))['00-how-to-use']?.doneSteps).toEqual([first]);
-  expect((await deviceLessons(a))['00-how-to-use']?.seenSteps).toEqual([1, first, first + 1]);
+  expect((await deviceLessons(a))['00-how-to-use']?.seenSteps).toEqual([1, first, first! + 1]);
 });
 
 /**
@@ -180,7 +180,7 @@ test('download my data includes the account; log out keeps the device progress',
   // Logging out ends the login key on the server too (audit BE-8).
   expect((await fetch(`${backend}/api/ss/export`, { headers: { Authorization: old } })).status).toBe(401);
   // The steps seen: the first, the one ticked and the next one its Continue key went on to.
-  expect((await deviceLessons(page))['00-how-to-use']?.seenSteps).toEqual([1, task, task + 1]);
+  expect((await deviceLessons(page))['00-how-to-use']?.seenSteps).toEqual([1, task, task! + 1]);
 });
 
 test('delete my account: asks once, then the server forgets the email at once', async ({ page }) => {
