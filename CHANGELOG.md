@@ -40,6 +40,14 @@ forks should read **Changed** and **Removed** before pulling).
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
 ### Added
+- **The Do block by keyboard and screen reader.** Words to copy that fold to three lines on a phone
+  unfold with a real **Show all the text** button; when copying fails, the words unfold, stay
+  selected and a calm line says how to copy them by hand (a finger on a phone, Ctrl and C on a
+  computer); without JavaScript nothing folds and a line says to select and copy. Copy is named
+  "Copy the text", the Open keys say they open a new tab, "Stuck?" and the example chat are named
+  once, and the screenshot box says "It worked" aloud. A new browser test walks lessons 12, 25, 05
+  and 26 by keyboard. Forks: new `prompt.copyWhat`, `prompt.more`, `prompt.less`, `prompt.noScript`
+  and `prompt.failedTouch` words, and `prompt.failed` now names Ctrl and C.
 - **Lesson 28 in the new format: stuck on a screen, show it to AI.** Four steps, about 5 minutes: see a
   shop page, the question and AI's answer; take a screenshot of that page (a detour to lesson 31 for who
   needs it); send it to ChatGPT with the question; then a screen of your own. A 3-question test. A `do`

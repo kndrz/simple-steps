@@ -1059,9 +1059,17 @@ only shows what an address looks like and passes).
 
 ## Old devices
 
-No `light-dark()`, no `:has()`, no container queries, no `color-mix()`. Dark theme is a media
+No `light-dark()`, no `color-mix()`; `:has()` and container queries are used (see "Oldest browsers" below). Dark theme is a media
 query over custom properties. `<dialog>` is feature-tested: without it, help is a section on the
 page and the picture link opens the file. `min()` and `dvh` have plain fallbacks before them.
+
+**Oldest browsers we support:** the scripts need Safari and iOS 15.4, Chrome and Edge 98, Samsung
+Internet 18, Firefox 94 (`structuredClone`, `Object.hasOwn`, `.at()`; Astro ships them as written).
+The layout also uses `:has()` and container queries (Safari and iOS 16, Chrome and Edge 105, Firefox
+121); older browsers skip those rules (not tested). Checked automatically: only today's Chromium, as
+a desktop and an emulated Pixel 7 (`tests/config/playwright.config.ts`), and lesson 12 without
+JavaScript (`tests/e2e/keyboard-journey.spec.ts`). No WebKit, Firefox, old engine or real old phone
+runs in the gate.
 
 ## Text size and zoom
 
