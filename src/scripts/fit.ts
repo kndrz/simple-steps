@@ -338,6 +338,14 @@ export function initFit() {
     rem = now;
     document.dispatchEvent(new Event(LAYOUT_CHANGED));
   }).observe(probe);
+  // The web font come late (font-display: swap, a slow line): the words were placed in the
+  // fallback font, and document.fonts.ready above had nothing to wait for yet as the step opened.
+  // Its rows change, with nothing scrolled: told as a change of the layout, so Try it places its
+  // screen again too (2026-12-24: at 320 × 568 the bubble to press, unseen under Back / Next in
+  // the fallback font, stayed unseen above them once the font came), then the step fits.
+  document.fonts?.addEventListener('loadingdone', () => {
+    if (window.scrollY < 1) document.dispatchEvent(new Event(LAYOUT_CHANGED));
+  });
   // The come-back card above the picture closed: the picture takes its room back.
   document.addEventListener(LAYOUT_CHANGED, refit);
   let width = window.innerWidth;
