@@ -1647,6 +1647,13 @@ main:has(> .player) {
 .detour-back[hidden] {
   display: none;
 }
+.detour-home {
+  margin: 0 0 var(--s-3);
+  font-weight: 700;
+}
+.detour-home[hidden] {
+  display: none;
+}
 
 /* ---- See your own screenshot (src/components/ProofBox.astro) ---- */
 .proof {
