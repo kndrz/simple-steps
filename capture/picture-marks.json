@@ -221,13 +221,6 @@
         [388,724,188,64]
       ]
     },
-    "e37c257f4f99e345": {
-      "file": "third-party/en/01-email/3.webp",
-      "size": [1200,900],
-      "marks": [
-        [84,708,424,112]
-      ]
-    },
     "bb25be7f8ac3ff3e": {
       "file": "third-party/en/01-email/2.webp",
       "size": [1200,900],
@@ -236,6 +229,13 @@
         [568,292,52,52],
         [1020,412,172,116],
         [816,440,192,64]
+      ]
+    },
+    "e37c257f4f99e345": {
+      "file": "third-party/en/01-email/3.webp",
+      "size": [1200,900],
+      "marks": [
+        [84,708,424,112]
       ]
     },
     "9f290fbfa9d27550": {
@@ -302,36 +302,6 @@
         [164,796,872,104]
       ]
     },
-    "4f51f51379ebfb86": {
-      "file": "third-party/en/20-browser-extensions/3.webp",
-      "size": [1200,900],
-      "marks": [
-        [184,4,1004,96]
-      ]
-    },
-    "74a82288d38a60fc": {
-      "file": "third-party/en/20-browser-extensions/4.webp",
-      "size": [1200,900],
-      "marks": [
-        [4,416,172,84],
-        [56,516,64,188]
-      ]
-    },
-    "72e3773d35ba946f": {
-      "file": "third-party/en/20-browser-extensions/5.webp",
-      "size": [1200,900],
-      "marks": [
-        [180,400,584,120],
-        [284,528,68,188]
-      ]
-    },
-    "3326fcda37271a16": {
-      "file": "third-party/lt/01-email/3.webp",
-      "size": [1200,900],
-      "marks": [
-        [84,740,428,108]
-      ]
-    },
     "fd83fc9dea57218d": {
       "file": "third-party/lt/01-email/2.webp",
       "size": [1200,900],
@@ -340,6 +310,13 @@
         [568,292,52,52],
         [1016,412,176,116],
         [812,440,188,64]
+      ]
+    },
+    "3326fcda37271a16": {
+      "file": "third-party/lt/01-email/3.webp",
+      "size": [1200,900],
+      "marks": [
+        [84,740,428,108]
       ]
     },
     "f76e7448c4211852": {
@@ -404,29 +381,6 @@
       "marks": [
         [244,200,712,180],
         [164,796,872,104]
-      ]
-    },
-    "e2a18fcfe0432e2c": {
-      "file": "third-party/lt/20-browser-extensions/3.webp",
-      "size": [1200,900],
-      "marks": [
-        [184,4,1004,96]
-      ]
-    },
-    "eb2ed9fb30c03ae6": {
-      "file": "third-party/lt/20-browser-extensions/4.webp",
-      "size": [1200,900],
-      "marks": [
-        [4,416,172,84],
-        [56,516,64,188]
-      ]
-    },
-    "8991e3e615e43dff": {
-      "file": "third-party/lt/20-browser-extensions/5.webp",
-      "size": [1200,900],
-      "marks": [
-        [180,400,680,120],
-        [316,528,64,188]
       ]
     }
   }

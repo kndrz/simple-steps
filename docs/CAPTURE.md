@@ -53,10 +53,10 @@ Every step of every lesson on one sheet, to check that rule by eye:
 
 - Pictures: the project's container is enough (`scripts/in-container.sh npm run capture -- --lang es
   --no-video`). Without it: `npm ci` and `npx playwright install chromium` once.
-- Lesson 20 (the Chrome Web Store) also needs **Google Chrome** itself: in Chromium the store greys
-  out "Add to Chrome" and shows a "Switch to Chrome" banner. `npx playwright install chrome`, or
-  `CHROME=/path/to/chrome`; `cap.chromePage()` opens it in a fresh profile. Without it those steps
-  get "picture coming" cards, which never replace a real picture.
+- A page that looks different in Google Chrome than in Chromium (the Chrome Web Store greys out "Add
+  to Chrome" in Chromium) needs **Google Chrome** itself: `npx playwright install chrome`, or
+  `CHROME=/path/to/chrome`; `cap.chromePage()` opens it in a fresh profile. No lesson uses it today
+  (lesson 20 shows drawings since 2026-12-24).
 - Clips also need **ffmpeg** with H.264 and VP9 (`apt install ffmpeg`, `brew install ffmpeg`,
   `winget install ffmpeg`), or `FFMPEG=/path/to/ffmpeg`. The container has none, so make clips on
   your own machine, or add `--no-video` for pictures alone.
@@ -189,7 +189,7 @@ A screen no script can reach gets a drawing too:
 | `shared/safety/`, `shared/how-to-use/` | Passwords, scams, calls; this website's own screen |
 | `shared/ai-basics/` | Lessons 13 to 15. Ideas about AI, not screens: how it picks the next word, what it is good and bad at, where your words go, what never to type; an agent at work (a pointer with a small four-point star means "AI does this by itself"), its stop key, its question before it acts; the four AI apps side by side, each with its name; an offer to pay, a setting switched off |
 | `shared/phone/` | A messaging app on a phone (lessons 7, 10 and 12): a message held and Copy in its menu (also a message from an unknown sender, the finger on its words, not on its link), Paste over the field, the send key. Drawn like `chatgpt/phone-*.svg` |
-| `shared/basics/` | The first basics (lessons 23 to 25): a phone's home screen, its keyboard, a note, the camera; and a computer's own (`computer-*.svg`): the Start button and its search box, Notepad's page with a typed list, the blinking line after a word and the Backspace key, text selected with the mouse, pasted text. A phone's settings (lesson 27): the gear on the home screen, the search at the top of Settings, the line about the screen, the slider between a small and a big letter A. The buttons and keys that take a picture of the screen (lesson 28, `screenshot-*.svg`), one drawing per device: the letters and signs on the keys are drawn as shapes, never typed |
+| `shared/basics/` | The first basics (lessons 23 to 25): a messages app with its box and keyboard, a note with the blinking line after a word and the delete key, the camera, a photo sent; and a computer's own (`computer-*.svg`): text selected with the mouse, pasted text. A phone's settings (lesson 27): the gear on the home screen, the search at the top of Settings, the line about the screen, the slider between a small and a big letter A. The buttons and keys that take a picture of the screen (lesson 28, `screenshot-*.svg`), one drawing per device: the letters and signs on the keys are drawn as shapes, never typed |
 | `shared/services/` | An app that confirms a login on the phone (lesson 29), drawn after no one bank or country: two codes and their jobs (four circles to come in, five to sign or pay), a bank's page with the way to log in by phone and the control code it then shows (a QR code beside it), the request on the phone (who asks, the same code), the code screen with its key that cancels at the bottom left, a payment to read before the second code. The bank is a sign of a building and grey lines, never a name |
 | `shared/safety/fake-*.svg` | An ad with a known face (lesson 30): on a phone, a bust with a star, a rising line with coins and a field for a phone number, numbered 1 to 3; two photos that turn into a talking video through the four-point star of AI. A bust without a face: nobody can be recognised, and no name or brand is drawn |
 
@@ -274,7 +274,7 @@ words. Colours are the design tokens: the amber marker with an ink line, as on t
 ([DESIGN.md](DESIGN.md)). One ringed thing per picture where possible. A picture without a mark
 is refused (`{ unmarked: true }` for the rare one that only shows a result).
 
-**Another company's page** (see `capture/17-gemini.ts`, `capture/20-browser-extensions.ts`):
+**Another company's page** (see `capture/17-gemini.ts`):
 
 ```ts
 const page = await cap.page({ browserBar: true });           // room for the bar from the start
