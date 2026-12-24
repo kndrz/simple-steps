@@ -79,8 +79,10 @@ export default async function capture(cap: Capture) {
     .locator('[data-start]')
     .filter({ hasText: cap.t('home.continue') })
     .waitFor();
-  // A close ring (pad 2), so it stays clear of the line under the key (owner, 2026-12-24: the
-  // ring touched it).
+  // The ring needs room the page does not keep under its key: for the picture only, the line under
+  // the key moves down, so ring and line stay apart (owner and the lesson 0 walk, 2026-12-24: the
+  // ring touched it), and the picture ends with room under that line.
+  await page.addStyleTag({ content: '[data-start-hint] { margin-top: 1.75rem !important; padding-bottom: 2rem; }' });
   await cap.shot(page, '7', [{ target: page.locator('[data-start]'), arrow: 'right', pad: 2 }], {
     scroll: { to: page.locator('[data-start-hint]'), block: 'end' },
   });
