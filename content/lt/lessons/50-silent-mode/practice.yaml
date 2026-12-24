@@ -19,7 +19,7 @@ check:
         right: true
         why: Praleistus skambučius pamatysite sąraše.
       - text: Tik iš išsaugotų numerių.
-        why: Nutildymas nesirenka numerių. Ateis visi skambučiai, tik be garso.
+        why: Nutildžius ateina visi skambučiai, tik be garso.
   - question: Po spektaklio pamiršote grąžinti garsą. Kas nutiks?
     answers:
       - text: Telefonas pats įjungs garsą rytoj.

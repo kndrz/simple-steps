@@ -10,7 +10,7 @@ check:
       - text: I switch the phone off.
         why: Then you miss the important call. Vibrate is enough.
       - text: I leave it ringing.
-        why: A ring in the doctor's room disturbs. Turn on vibrate.
+        why: A ringing phone disturbs the doctor's appointment. Turn on vibrate.
   - question: Your phone is silenced. Can people still call you?
     answers:
       - text: No, a silenced phone cannot be called.
@@ -19,7 +19,7 @@ check:
         right: true
         why: You see missed calls in the list.
       - text: Only from saved numbers.
-        why: Silencing does not pick numbers. All calls come in, just without sound.
+        why: Silent mode lets every call through, just without sound.
   - question: After the play, you forgot to bring the sound back. What happens?
     answers:
       - text: The phone turns the sound back on by itself tomorrow.

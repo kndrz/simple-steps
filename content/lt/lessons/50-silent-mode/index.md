@@ -22,7 +22,7 @@ level: everyday
 teaches: [silent-mode]
 platforms: [android, iphone]
 short:
-  - „Android“ telefone paspauskite garso mygtuką šone, tada varpelį virš juostos. Pasirinkite vibraciją arba perbrauktą varpelį.
+  - „Android“ telefone paspauskite garsumo mygtuką šone, tada varpelį virš garsumo juostos. Pasirinkite vibraciją arba perbrauktą varpelį.
   - „iPhone“ telefone pastumkite jungiklį kairiajame šone, kad matytųsi oranžinė spalva. Naujesniame „iPhone“ palaikykite viršutinį mygtuką kairėje.
   - Garsą grąžinsite tuo pačiu keliu.
 steps:
@@ -38,11 +38,11 @@ steps:
     only: [android]
     away: none
     text: |
-      Paspauskite garso mygtuką šone (1). Virš atsiradusios juostos paspauskite varpelį (2). Pasirinkite vibruojantį telefoną arba perbrauktą varpelį (3).
+      Paspauskite garsumo mygtuką šone (1). Virš atsiradusios garsumo juostos paspauskite varpelį (2). Pasirinkite vibruojančio telefono ženklą arba perbrauktą varpelį (3).
     image:
       src: media/shared/basics/silent-android.svg
-      alt: 'Du „Android“ telefonai. 1 – apibrėžtas mygtukas dešiniajame šone. 2 – garso juostos viršuje apibrėžtas varpelis. 3 – apibrėžti vibruojančio telefono ir perbraukto varpelio ženklai.'
-    tip: Varpelio virš juostos nėra? Laikykite garso mygtuką žemyn, kol telefonas suvibruos.
+      alt: 'Du „Android“ telefonai. 1 – apibrėžtas mygtukas dešiniajame šone. 2 – garsumo juostos viršuje apibrėžtas varpelis. 3 – apibrėžti vibruojančio telefono ir perbraukto varpelio ženklai.'
+    tip: Varpelio virš juostos nėra? Laikykite nuspaudę garsumo mažinimo mygtuką, kol telefonas suvibruos.
   - title: Nutildykite
     kind: do
     only: [iphone]
