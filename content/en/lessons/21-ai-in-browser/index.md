@@ -32,7 +32,7 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "9b34668d6125", practice: "199fdd19dd52"}
+translatedFrom: {lang: lt, source: "c329f6b313ec", practice: "199fdd19dd52"}
 countryChecked: [short 1, step 1 tip, step 2 tip]
 order: 21
 group: safe
@@ -170,7 +170,7 @@ steps:
     text: |
       In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). Switch off **Allow Copilot to read context clues on the web** (4). Back to this lesson: press its tab at the top of the window.
 
-      No Edge? Press **Continue**.
+      Not using Edge? Press **Continue**.
     image:
       src: media/shared/browser/ai-off-edge.svg
       alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a speech bubble on the left. 4: the first switch, still on.'
@@ -182,7 +182,7 @@ steps:
     text: |
       In Chrome, press the three dots (1), then **Settings** (2). Open **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5). Back to this lesson: press its tab at the top of the window.
 
-      Not there? Nothing to switch off: press **Continue**.
+      Not using Chrome, or no such lines? Press **Continue**.
     image:
       src: media/shared/browser/ai-off-chrome.svg
       alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a star on the left. 4: a line with an arrow ›. 5: the third switch of its page, still on.'
