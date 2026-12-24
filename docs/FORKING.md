@@ -179,12 +179,12 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    ([LESSONS.md](LESSONS.md#levels-tracks-and-skills)).
 5. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
    other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
-   Lessons 1, 3, 16, 17, 18, 19, 20 and 21 carry `unverified:`: their button names come from help pages,
+   Lessons 1, 3, 16, 17, 18, 19 and 21 carry `unverified:`: their button names come from help pages,
    nobody signed up to write them. Check them on the real screen in your language and drop the line, or
    set `allowUnverified:` in `site.config.yaml` to your site's url (or `true`) to publish their
    steps with a note (`npm run setup` sets it to `false` for a new site; while it is, they show only
    their short version, and `lessons:check` lists them as hints).
-   Lessons 0, 1, 2, 17, 19 and 20 have screenshots. The others show drawings that every language
+   Lessons 0, 1, 2, 17 and 19 have screenshots. The others show drawings that every language
    shares: nothing to make, only their `alt:` text to translate. `new-locale` puts the English
    screenshots in your folders as stand-ins; `npm run lessons:check` stops a published lesson that
    still has one byte for byte, so keep such a lesson in `status: review` until its pictures are yours.
@@ -205,13 +205,12 @@ app? Draw its screen by [the same rules](CAPTURE.md#drawings-without-words).
 
 ### The start question
 
-**"Start here" opens a practice at once.** For a newcomer the big key on home opens step 1 of
-`start.first` in `site.config.yaml` (upstream: lesson 23, typing in the box of a drawn messages
-app), so a first right answer comes within a minute. It must be a lesson that opens with its Try it
-(`practiceFirst: true`) and is published in every language of your site (a Spanish draft shows the
-English it was translated from, which counts). Leave the line out and the first such lesson of your
-walking order is used; with none, "Start here" opens the question below, or your first lesson. The
-build stops with the reason when `start.first` cannot be opened that way.
+**"Start here" can open a practice at once.** With `start.first` in `site.config.yaml`, the big
+key on home opens step 1 of that lesson for a newcomer, so a first right answer comes within a
+minute. The lesson must open with its Try it (`practiceFirst: true`) and be published in every
+language of your site (a Spanish draft shows the English it was translated from, which counts).
+Leave the line out (as upstream does) and "Start here" opens the question below, or your first
+lesson when there is no question: no lesson is picked for you. The build stops with the reason when `start.first` cannot be opened that way.
 
 **"What do you want to do?"** (`/start/`, linked from home) offers the tasks of `start.choices`, at
 most four: each its words (a key under `start.choices` in every `locales/<lang>.json`, the task as
@@ -220,7 +219,6 @@ your country come for; a new task needs its words in every locales file:
 
 ```yaml
 start:
-  first: 23-type-text
   choices:
     - { words: device, lesson: 23-type-text }
     - { words: email, lesson: 01-email }

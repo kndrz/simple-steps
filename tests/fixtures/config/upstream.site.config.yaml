@@ -78,11 +78,9 @@ features:
 
 # How a newcomer starts. Lessons are named by id (the folder name in content/<lang>/lessons/).
 start:
-  # "Start here" on home opens this lesson at step 1, a practice to try at once: a first right answer
-  # within a minute. It must be published and open with its practice (practiceFirst: true). Leave the
-  # line out for the first such lesson of the walking order; with none at all, "Start here" opens
-  # the question below, or the first lesson.
-  first: 23-type-text
+  # first: <lesson id> makes "Start here" on home open that lesson at step 1, a practice to try at
+  # once. It must be published and open with its practice (practiceFirst: true). Left out (as here),
+  # "Start here" opens the question below, or the first lesson when there is no question.
   # The question "What do you want to do?" (/start/, linked from home): up to 4 tasks, each the key
   # of its words in every locales/<lang>.json (start.choices.<words>) and the lesson it opens. Under
   # them: "Not sure? Answer a few questions" and "See all lessons". Leave it out for no question.

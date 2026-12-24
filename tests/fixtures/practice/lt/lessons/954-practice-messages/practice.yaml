@@ -1,0 +1,50 @@
+# Bandomoji praktika: žinučių ekranas – laukelis, rašymas, klaida, siuntimas (23-iosios pamokos „Išbandykite čia“ iki 2026-12).
+try:
+  step: 1
+  screen: messages
+  words:
+    title: Ana
+    placeholder: Žinutė
+    messages:
+      - id: question
+        text: Labas! Ar atvažiuosite šeštadienį?
+  tasks:
+    - do: tap
+      target: box
+      show: chat
+      ask: Paspauskite laukelį po Anos žinute.
+      wrong:
+        question: Tai Anos žinutė. Jūsų žodžiai rašomi laukelyje po ja.
+      feedback:
+        right: Laukelis paruoštas. Brūkšnelis rodo, kur atsiras raidės.
+        again: Laukelis – ilgas baltas laukas po žinutėmis.
+        hint: Paspauskite lauką su pilku žodžiu Žinutė.
+    - do: type
+      target: box
+      ask: Parašykite **Atvažiuosiu** ir paspauskite „Enter“.
+      accept: [atvažiuosiu, atvažiuosim, atvažiuosime, taip atvažiuosiu]
+      feedback:
+        right: Jūsų žodžiai laukelyje.
+        again: Laukelyje po ekranu parašykite žodį **Atvažiuosiu**, tada paspauskite „Enter“.
+        hint: Parašykite Atvažiuosiu. Maža rašybos klaida netrukdo.
+    - do: type
+      target: box
+      start: Atvažiuosui
+      typos: false
+      ask: 'Žodžio gale sukeistos dvi raidės: **atvažiuosui**. Ištrinkite jas rodykle su kryželiu (kompiuteryje – „Backspace“) ir parašykite **iu**.'
+      accept: [atvažiuosiu]
+      feedback:
+        right: Ištaisyta. Rodyklė su kryželiu ištrina, tada rašote iš naujo.
+        again: Laukelyje po ekranu turi likti **Atvažiuosiu**. Ištrinkite paskutines raides ir parašykite jas iš naujo.
+        close: Dar viena raidė ne vietoje. Ištrinkite žodžio galą ir parašykite **iu**.
+        hint: Du kartus paspauskite rodyklę su kryželiu, tada parašykite i ir u.
+    - do: tap
+      target: send
+      ask: Nusiųskite žinutę. Paspauskite apvalią rodyklę šalia laukelio.
+      feedback:
+        right: Išsiųsta. Tikrame pokalbyje Ana jau matytų jūsų atsakymą.
+        again: Siuntimo mygtukas – tamsus apskritimas su rodykle šalia laukelio.
+        hint: Paspauskite tamsų apskritimą dešinėje nuo laukelio.
+  done:
+    text: Parašėte, ištaisėte klaidą ir nusiuntėte. Toliau – kiekviena dalis atskirai, tada tikrai, telefone ar kompiuteryje.
+    show: sent

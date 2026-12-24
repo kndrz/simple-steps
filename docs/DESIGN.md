@@ -546,8 +546,9 @@ another lesson than the first) and "Do several people learn on this device? Choo
 learning" (`users`). No pictures: the lessons are the content.
 
 **"Start here: try it"** ([decision 010](decisions/DECISIONS.md)). For a newcomer the giant key
-opens step 1 of a lesson that opens with its practice (`practiceFirst:`; `start.first` in
-`site.config.yaml`, else the first such lesson of the walking order, `src/lib/start.ts`): the Try
+opens step 1 of a lesson that opens with its practice (`practiceFirst:`; the one `start.first` in
+`site.config.yaml` names, `src/lib/start.ts`; left out, as upstream since 2026-12-24, the key opens
+the start question instead): the Try
 it is right under the step's title, so the first thing a visitor does is press the box of a drawn
 messages app and see "Right.", not read a question or a lesson's first page. Duolingo's onboarding
 does the same: succeed first, ask afterwards. Under the key one line names it, "Your first task:

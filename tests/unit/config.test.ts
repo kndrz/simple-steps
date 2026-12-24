@@ -24,7 +24,7 @@ legal:
 features: { progressSync: false, emailCodeLogin: false }
 backend: { url: '' }
 start:
-  first: 23-type-text
+  first: 90-try-first
   choices: [{ words: device, lesson: 23-type-text }, { words: email, lesson: 01-email }]
 `);
 const variant = (patch: (c: any) => void) => {
@@ -103,7 +103,7 @@ describe('site config', () => {
     }
     expect(parseConfig(variant((c) => delete c.start)).start).toBeUndefined();
     expect(parseConfig(variant((c) => delete c.start.first)).start).toEqual({ choices: base.start.choices });
-    expect(parseConfig(variant((c) => delete c.start.choices)).start).toEqual({ first: '23-type-text' });
+    expect(parseConfig(variant((c) => delete c.start.choices)).start).toEqual({ first: '90-try-first' });
   });
 
   it('an older config with the email question (start.noEmail / hasEmail) stops with what to do, not in silence', () => {

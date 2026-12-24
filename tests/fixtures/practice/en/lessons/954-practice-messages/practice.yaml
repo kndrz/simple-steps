@@ -1,0 +1,50 @@
+# Test practice: the messages screen – the box, typing, a mistake, sending (lesson 23's Try it until 2026-12).
+try:
+  step: 1
+  screen: messages
+  words:
+    title: Ana
+    placeholder: Message
+    messages:
+      - id: question
+        text: Hi! Are you coming on Saturday?
+  tasks:
+    - do: tap
+      target: box
+      show: chat
+      ask: Press the box under Ana's message.
+      wrong:
+        question: That is Ana's message. Your words go in the box under it.
+      feedback:
+        right: The box is ready. The line shows where the letters will go.
+        again: The box is the long white field under the messages.
+        hint: Press the field with the grey word Message.
+    - do: type
+      target: box
+      ask: Type **I am coming**, then press Enter.
+      accept: [I am coming, I'm coming, I will come, yes I am coming]
+      feedback:
+        right: Your words are in the box.
+        again: In the field under the screen, type the words **I am coming**, then press Enter.
+        hint: Type I am coming. A small typing mistake is fine.
+    - do: type
+      target: box
+      start: I am comign
+      typos: false
+      ask: 'The last two letters are swapped: **comign**. Delete them with the arrow with a cross (on a computer: Backspace), then type **ng**.'
+      accept: [I am coming]
+      feedback:
+        right: Fixed. The arrow with a cross deletes, then you type again.
+        again: The field under the screen should say **I am coming**. Delete the last letters and type them again.
+        close: One letter is still out of place. Delete the end of the word and type **ng**.
+        hint: Press the arrow with a cross twice, then type n and g.
+    - do: tap
+      target: send
+      ask: Send the message. Press the round arrow next to the box.
+      feedback:
+        right: Sent. In a real chat, Ana would see your answer now.
+        again: The send key is the dark circle with an arrow, next to the box.
+        hint: Press the dark circle to the right of the box.
+  done:
+    text: You typed, fixed a mistake and sent it. Next, each part on its own, then for real, on your phone or computer.
+    show: sent

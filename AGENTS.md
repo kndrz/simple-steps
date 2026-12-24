@@ -11,7 +11,7 @@ Static Astro site teaching any adult beginner computers, phones and AI: the shor
 The site is for any adult who is just starting, not only for old people: a 35-year-old mechanic who never needed a computer, a plumber who has never used AI, a pensioner with a first smartphone. Nobody should feel ashamed that they came to learn, and they should get the information quickly.
 - Any age, any job. Never write "seniors", "older people", "easy for grandma"; never childish praise ("Well done!"). A unit test fails on these.
 - Adult, direct, respectful, a bit of humour allowed, zero condescension. Say once (on home) that nobody keeps score; don't repeat it everywhere.
-- Fast: every lesson opens with its short version (`short:`, 3 to 5 lines), nothing is locked, "Start here" opens a practice at once (no question stands before it).
+- Fast: every lesson opens with its short version (`short:`, 3 to 5 lines), nothing is locked, "Start here" opens the start question ("What do you want to do?"), never a practice lesson picked from the walk (a fork may name one in `start.first`).
 - Each lesson has a level (`content/<lang>/levels.yaml`), a topic (`groups.yaml`) and the skills it teaches and uses: content, not code (`docs/CURRICULUM.md`). A lesson without written steps is `draft: true` and publishes only its short version.
 
 ## Gate (run before calling work done)

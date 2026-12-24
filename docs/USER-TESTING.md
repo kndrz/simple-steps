@@ -48,7 +48,7 @@ else here (no name with them). They are the only honest measure of whether tryin
 2. **A return visit, 3 to 7 days later.** At the end of the session ask whether they would show
    you one thing again in a few days; the tester picks the day (keep no contact details in the
    notes). Then ask them to do one task from the first session for real, on their own device, with
-   the site closed: "Write a short shopping list in your notes app" (lesson 23), "Ask an AI app one
+   the site closed: "Fix one wrong word in a message and reply" (lesson 23), "Ask an AI app one
    question" (lesson 5). Note one of three, and where it stopped:
    - **Did it alone.**
    - **Did it with the lesson open** (they opened the site to look).
