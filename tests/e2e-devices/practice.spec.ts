@@ -174,8 +174,6 @@ test('messages: press the box, type, fix the mistake already in it, send', async
   await expect(feedback(page)).toContainText(await says(page, 'done'));
 });
 
-for (const path of [store, home, settings, browser, messages]) {
-
 test('search: the address bar, the typed words, results with an ad; a wrong part says why; a recipe opens', async ({ page }) => {
   await page.goto(search);
   await ready(page);
@@ -196,7 +194,7 @@ test('search: the address bar, the typed words, results with an ad; a wrong part
   await expect(shown('page')).toBeVisible();
 });
 
-for (const path of [store, home, settings, browser, search]) {
+for (const path of [store, home, settings, browser, search, messages]) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${path} (${colorScheme}): axe in every state`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
