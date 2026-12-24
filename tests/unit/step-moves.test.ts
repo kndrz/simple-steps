@@ -318,6 +318,8 @@ describe('the table of step moves', () => {
     for (const [i, row] of STEP_MOVES.entries()) {
       const later = STEP_MOVES.slice(i + 1).filter((m) => m.lesson === row.lesson);
       for (const p of row.inserted) {
+        // Came in next to another new step (a lesson rewritten whole): there was no old tick to copy.
+        if (row.inserted.includes(p - 1)) continue;
         let step: number | null = p;
         let old: number | null = p - 1;
         // The row itself may copy it (numbers after its move), or a later one.
@@ -339,9 +341,18 @@ describe('the table of step moves', () => {
   it('every move names a lesson of every content language, and a step it has', () => {
     const langs = contentLangs();
     expect(langs).toContain('en');
+    // A lesson rewritten whole (a row that takes every old step out and puts steps 1 to n in) starts
+    // over: the rows before it spoke of steps that are gone, so only that row and later ones are read.
+    const whole = (m: (typeof STEP_MOVES)[number]) =>
+      m.removed?.[0] === 1 && m.inserted.length > 0 && m.inserted.every((p, j) => p === j + 1);
+    const lastWhole = new Map<string, number>();
+    STEP_MOVES.forEach((m, i) => {
+      if (whole(m)) lastWhole.set(m.lesson, i);
+    });
     for (const lang of langs)
-      for (const m of STEP_MOVES) {
+      for (const [i, m] of STEP_MOVES.entries()) {
         expect(lessonIds(lang), `${lang}: ${m.id}`).toContain(m.lesson);
+        if (i < (lastWhole.get(m.lesson) ?? -1)) continue;
         const steps = readLesson(lang, m.lesson).data.steps;
         const count = Array.isArray(steps) ? steps.length : 0;
         for (const p of m.inserted) expect(p, `${lang}/${m.lesson}: ${m.id} inserts step ${p} of ${count}`).toBeLessThanOrEqual(count);

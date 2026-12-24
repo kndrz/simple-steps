@@ -291,7 +291,9 @@ describe('cards keep the ticks (v3)', () => {
 
   it('old cards still restore what they hold: v2 and v1 have steps and the end, no ticks', () => {
     const v2 = decodeProgress('v2~5=1-7!~7=1-3!', site, now, tasks)!.lessons;
-    expect(v2['05-first-ai-question']).toEqual({ seenSteps: [1, 2, 3, 4, 5, 6, 7], finishedAt: now, updatedAt: now });
+    // Lesson 5 was rewritten whole since (row 2026-12-rework-05, its 5 old steps out, 4 new in): of
+    // this made-up 7-step history only 6 and 7 stay, behind the new steps; the end stays.
+    expect(v2['05-first-ai-question']).toEqual({ seenSteps: [5, 6], finishedAt: now, updatedAt: now });
     expect(state(v2['05-first-ai-question'], '05-first-ai-question').state).toBe('end'); // its ticks were never printed
     expect(state(v2['07-family-message'], '07-family-message').state).toBe('finished'); // no tasks: the end is enough
     // A long v2 card's "f=" meant "end reached": no ticks come from it.
@@ -301,7 +303,7 @@ describe('cards keep the ticks (v3)', () => {
       updatedAt: now,
     });
     const v1 = decodeProgress('v1~05-first-ai-question=1-2!', site, now, tasks)!.lessons;
-    expect(v1['05-first-ai-question']).toEqual({ seenSteps: [1, 2], finishedAt: now, updatedAt: now });
+    expect(v1['05-first-ai-question']).toEqual({ seenSteps: [], finishedAt: now, updatedAt: now });
   });
 
   it('a long card lists only the lessons finished with every task done; they come back with their tasks ticked', () => {
@@ -419,10 +421,9 @@ describe('a card keeps meaning the same tasks after a later release', () => {
       finishedAt: now,
       updatedAt: now,
     });
-    // A lesson no move touched keeps everything.
+    // A lesson rewritten whole since (lesson 5, 2026-12-rework-05) keeps only its end.
     expect(decodeProgress('v3~5=1-4.2-4!', site, now)!.lessons['05-first-ai-question']).toMatchObject({
-      seenSteps: [1, 2, 3, 4],
-      doneSteps: [2, 3, 4],
+      seenSteps: [],
       finishedAt: now,
     });
     // Its "f=" list: the tasks of today (no task came in after either history).
