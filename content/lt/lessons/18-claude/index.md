@@ -21,8 +21,8 @@
 #   the real answer of signed-out chatgpt.com (lt-LT, 2026-12-24) to the same words, shortened, shown under
 #   „DI programėlė“, not under Claude's name. Not asked live in Claude: check it there once somebody can.
 # - claude.ai answers a script with a check for robots, and nobody signed up: the pictures are drawings
-#   of Claude's own layout without its words (public/media/shared/claude/). No drawing marks the key
-#   "Continue with Google": step 2 shows the sign-in page with its address ringed. A person may replace
+#   of Claude's own layout without its words (public/media/shared/claude/). Step 2's drawing (sign-in.svg)
+#   rings the key "Continue with Google". A person may replace
 #   them with real screenshots: capture/manual/ai-providers.md.
 id: 18-claude
 status: published
@@ -69,14 +69,14 @@ steps:
             - Per 5 dienas pateikti jį muitinei arba siuntos vežėjui.
   - title: Prisijunkite prie „Claude“
     kind: do
-    away: notice
     open: {url: https://claude.ai, name: Claude}
     text: |
       Mygtukai angliški. Rašyti galite lietuviškai.
     there: Ten spauskite **Continue with Google**, įrašykite numerį ir SMS kodą, tada **Verify code**.
     image:
-      src: media/shared/claude/open.svg
-      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta claude.ai. Po ja – „Claude“ prisijungimo puslapis – mygtukas „Google“ paskyrai, laukelis el. pašto adresui ir tamsus mygtukas.
+      src: media/shared/claude/sign-in.svg
+      alt: Naršyklės langas, adreso eilutėje claude.ai. „Claude“ prisijungimo puslapyje apibrėžtas viršutinis mygtukas – „Google“ paskyrai. Po juo laukelis el. pašto adresui ir tamsus mygtukas.
+      marked: [Continue with Google]
     tip: '„Android“ telefone virš formos yra kortelė „Get the app“: jos nespauskite. Telefono numerio vėliau pakeisti negalima. Kodą skaitykite pranešime, žinutės neatidarę. Be „Google“: įrašykite el. paštą ir spauskite **Continue with email**.'
   - title: Paklauskite patys
     kind: do
