@@ -7,7 +7,14 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
+### Added
+- `docs/ux-audit-checklist.md` and `npm run ux:walk`: walk several lessons in a row as a new learner on phones and a
+  laptop, and flag what no single-page check sees (a question asked twice, a next lesson that does not fit the device,
+  a picture that opens cut, anything under the bottom bar, a dead end).
+
 ### Changed
+- Home: the "Jump straight in" link above the title (`featured:`) shows only until the learner begins a lesson; after
+  that the big key alone says where to go on (a returning learner saw two ways forward, the top one elsewhere).
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
