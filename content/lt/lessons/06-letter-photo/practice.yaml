@@ -1,66 +1,32 @@
-# „Išbandykite čia“ ir „Pasitikrinkite“ 6-ajai pamokai (docs/LESSONS.md, "Try it").
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Programėlių
-# pavadinimai – įprasti tų programėlių pavadinimai telefone jūsų kalba.
-try:
-  step: 1
-  screen: phone-home
-  words:
-    apps:
-      - { id: camera, name: Kamera, icon: camera }
-      - { id: photos, name: Nuotraukos, icon: image }
-      - { id: phone, name: Telefonas, icon: phone }
-      - { id: messages, name: Žinutės, icon: message-circle }
-      - { id: mail, name: Paštas, icon: mail }
-      - { id: calendar, name: Kalendorius, icon: calendar }
-      - { id: clock, name: Laikrodis, icon: clock }
-      - { id: settings, name: Nustatymai, icon: settings }
-  tasks:
-    - do: tap
-      target: camera
-      ask: Paveikslėlyje žemiau paspauskite **Kamera**.
-      wrong:
-        photos: Ši rodo jau turimas nuotraukas. Naujai nuotraukai atidarykite programėlę **Kamera**.
-      feedback:
-        right: Atsidaro kamera.
-        again: Ieškokite programėlės su fotoaparato ženklu. Jos pavadinimas – **Kamera**.
-        hint: Tai pirmoji programėlė, viršuje kairėje.
-  done:
-    text: 'Dabar tikrai: nufotografuokite savo laišką.'
-    show: opened
-
+# „Pasitikrinkite“ 6 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys savo lapo nuotrauką iškart siunčia tikram DI (2–3 žingsniai).
 check:
-  - question: Jūsų laiško nuotraukoje netilpo lapo apačia. Ką darote?
+  - question: DI rašo, kad sumokėti reikia iki sausio 25 d. Laiške – iki sausio 15 d. Kuria data vadovaujatės?
     answers:
-      - text: Fotografuoju dar kartą, kad tilptų suma ir data.
+      - text: Laiško – sausio 15 d.
         right: true
-        why: Suma ir data dažnai būna apačioje. DI perskaito tik tai, kas yra nuotraukoje.
-      - text: Siunčiu. Užtenka viršutinės dalies.
-        why: Svarbiausia gali būti apačioje, pavyzdžiui, suma ar data. Fotografuokite dar kartą.
-      - text: Siunčiu. Likusią dalį DI atspės.
-        why: DI neperskaitys to, ko nėra nuotraukoje, o spėjimas – ne jūsų laiškas. Fotografuokite dar kartą.
-  - question: Atsakyme parašyta, kad turite „delspinigių“. Šio žodžio nežinote. Ką darote?
+        why: DI gali neteisingai perskaityti skaičių. Galioja tai, kas parašyta pačiame lape.
+      - text: DI. Jis skaito tiksliau.
+        why: DI skaito greitai ir gali supainioti skaičių. Vadovaukitės laišku.
+      - text: Vėlesne. Taip ramiau.
+        why: Pavėlavę mokėsite delspinigius. Galioja laiško data.
+  - question: Nuotraukoje netilpo eilutė su suma. Ką darote?
+    answers:
+      - text: Fotografuoju dar kartą, kad tilptų visa.
+        right: true
+        why: DI perskaito tik tai, kas yra nuotraukoje. Suma dažnai būna pačioje apačioje.
+      - text: Siunčiu. DI atspės.
+        why: DI neperskaitys to, ko nėra nuotraukoje, o spėjimas – ne jūsų laiškas.
+  - question: DI paaiškino laišką. Bet nesuprantate žodžio „įsiskolinimas“. Ką darote?
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
     answers:
-      - text: Paklausiu DI, ką reiškia „delspinigiai“.
+      - text: Tame pačiame pokalbyje paklausiu, ką jis reiškia.
         right: true
-        why: Ko nors nesupratote? Klauskite toliau. DI nuo klausimų nepavargsta.
-      - text: Praleidžiu. Visa kita aišku.
-        why: Būtent šis žodis gali būti laiško esmė. Paklauskite, ką jis reiškia.
-      - text: Atspėju iš sakinio.
-        why: Spėjimas gali būti klaidingas, o žodis – svarbiausias. Paklausti užtrunka akimirką.
-      - text: Fotografuoju iš naujo ir pradedu iš pradžių.
-        why: Nereikia. Klauskite teksto laukelyje po atsakymu.
-  - question: 'DI atsakyme parašyta: sumokėti iki kovo 15-osios. Laiške – iki kovo 5-osios. Kuri data galioja?'
-    image:
-      src: media/shared/explain/plain-words.svg
-      alt: Prie langelio žmogus paduoda ilgą laišką. Pagalbininkas grąžina trumpą geltoną raštelį su trimis aiškiomis eilutėmis.
-    answers:
-      - text: Kovo 5-oji, parašyta laiške.
-        right: true
-        why: DI gali neteisingai perskaityti skaičių. Galioja tai, kas parašyta pačiame lape.
-      - text: Kovo 15-oji, kurią nurodė DI.
-        why: DI skaito greitai ir gali supainioti skaičių. Vadovaukitės laišku.
-      - text: Paklausiu DI, kuri data teisinga.
-        why: Jis gali tiesiog su jumis sutikti. Galioja laiškas. Abejojate? Paskambinkite įstaigai.
+        why: DI prisimena pokalbį ir jūsų lapą. Paaiškins paprastais žodžiais.
+      - text: Pradedu naują pokalbį ir siunčiu nuotrauką iš naujo.
+        why: Nereikia. Klauskite ten pat – DI jau matė jūsų lapą.
+      - text: Praleidžiu. Gal nesvarbu.
+        why: Būtent šis žodis gali būti laiško esmė. Paklausti užtrunka akimirką.

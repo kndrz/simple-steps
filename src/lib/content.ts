@@ -319,6 +319,16 @@ export async function lessonsFor(lang: string): Promise<LocalizedLesson[]> {
 }
 
 /**
+ * The lessons a learner may be sent to on a detour and brought back from (src/scripts/detour.ts):
+ * the ones a step's `detour:` names, and the one "Stuck?" teaches the screenshot in
+ * (site.config.yaml › askAi › lesson). Their pages have the key back, and their last step goes back.
+ */
+export async function isDetourTarget(lang: string, slug: string): Promise<boolean> {
+  if (loadConfig().askAi?.lesson === slug) return true;
+  return (await lessonsFor(lang)).some((l) => l.data.steps.some((s) => s.detour?.lesson === slug));
+}
+
+/**
  * Every lesson with a page in one language, in the walking order, as starting needs to know it
  * (src/lib/start.ts: the lesson "Start here" opens, the tasks of the start question).
  */

@@ -1050,9 +1050,14 @@ detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
 - The step gets a second key with these words under its text. It opens that lesson, for the
   learner's own device. On each of its pages a key leads back to the very step they left, and at
   its end that key is the main one; going back is always up to them. On a detour the last
-  step's main key itself goes back ("Back to where you were"): the questions wait for another day.
+  step's main key itself goes back ("Back to step 3"): the questions wait for another day. A
+  detour taken while on one (a key in the lesson they were sent to) goes back there first, then on
+  to the step they first left.
 - `label:` is the learner's own question, short. The skill's lesson is short too (a few steps).
 - Where they were is kept in this tab only (`sessionStorage`, [security model](SECURITY-MODEL.md)).
+  With storage switched off the key still opens the lesson, without the way back.
+- "Stuck?" on every step does the same for the screenshot: "How do I take a screenshot?" opens
+  `site.config.yaml › askAi › lesson` (not on that lesson's own steps).
 - It may stand in the middle of a task, unlike a `lesson:` link (rule `link-mid-task`), because
   the way back is exact. The same lesson in every language (rule `structure`).
 

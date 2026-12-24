@@ -7,12 +7,38 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
+### Changed
+- **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
+  AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
+  "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
+  in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
+
 ### Removed
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
   Rules `first-visit` and the Open key's name in the text: the Open key names the cookie window
   itself and stands under the words.
 
+### Changed
+- **The cookie window line under an Open key is one sentence** with the key's words in it:
+  `open.cookies` now takes `{key}` ("A window about cookies? Press {key}."), so each language puts
+  them where its word order needs. Forks: add `{key}` to your `open.cookies`.
+- The way back from another program on a computer no longer mixes Mac and Windows: "press the
+  browser's icon at the bottom of the screen" (the taskbar and the Dock both sit there).
+- **"Stuck?" → "How do I take a screenshot?" is now a detour** to lesson 31 (`askAi.lesson` in
+  `site.config.yaml`, was lesson 28) in the same tab: its last key says "Back to step 3" and lands
+  on the very step the learner left; opened on its own, lesson 31 ends as usual. A detour taken
+  while on another keeps the first way back. Forks: `player.detourDone` now takes `{n}`, and point
+  your `askAi.lesson` to the lesson that teaches the screenshot.
+
 ### Added
+- Every page preloads the font files its own text needs, so on slow mobile data the text no
+  longer jumps when the font arrives (build step, no change to the look).
+- **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
+  backup works, find it (Google Photos or iCloud), switch it on, see that it worked; one calm line that a
+  photo deleted on the phone also goes from the backup. **Lesson 37: connect to Wi-Fi** (level Everyday,
+  Android and iPhone): where the name and password are, open the Wi-Fi list, join, see the sign. New
+  skills `photo-backup` and `connect-wifi`; new wordless drawings in `media/shared/backup/` and
+  `media/shared/wifi/`. Forks: translate the two lessons and the two skill names.
 - **Lesson 31: take a screenshot** (level Start, all four devices). Two steps: take one of this
   very page, then see it on the page: a new box, `proof: true`, shows the picture the learner picks
   or pastes, read in the browser only, never sent. Lessons 26 and 28 send learners there by a detour;

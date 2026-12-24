@@ -155,7 +155,7 @@
     "lessonDoneText": "Pažanga išsaugota šiame įrenginyje. Tęsti galėsite bet kada.",
     "canNow": "Dabar mokate:",
     "ownTitle": "Išbandykite patys",
-    "detourDone": "Grįžti ten, kur sustojote",
+    "detourDone": "Grįžti prie {n} žingsnio",
     "detourBackShort": "Grįžti į ankstesnę pamoką",
     "detourBack": "Grįžti prie {n} žingsnio: {title}",
     "nextLesson": "Kita pamoka: {title}",
@@ -196,7 +196,7 @@
     "newTab": "(atsivers naujame skirtuke)",
     "button": "Atidaryti {address}",
     "opens": "Atsivers naujame skirtuke.",
-    "cookies": "Langas apie slapukus? Paspauskite",
+    "cookies": "Langas apie slapukus? Paspauskite {key}.",
     "named": "Atidaryti „{name}“"
   },
   "wayBack": {
@@ -229,7 +229,7 @@
       "android": "grįžkite į pradžios ekraną ir paspauskite naršyklę.",
       "iphone": "grįžkite į pradžios ekraną ir paspauskite „Safari“.",
       "iphoneOther": "grįžkite į pradžios ekraną ir paspauskite naršyklę.",
-      "computer": "paspauskite naršyklę juostoje ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“)."
+      "computer": "paspauskite naršyklės ženkliuką ekrano apačioje."
     },
     "icon": {
       "android": "kvadratėlį su skaičiumi",
@@ -276,7 +276,7 @@
       "computer": {
         "1": "Paspauskite šios pamokos skirtuką lango viršuje (1).",
         "2": "Į svetainę: paspauskite jos skirtuką šalia pamokos skirtuko (2).",
-        "3": "Esate kitoje programoje? Paspauskite naršyklę juostoje ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“)."
+        "3": "Esate kitoje programoje? Paspauskite naršyklės ženkliuką ekrano apačioje."
       }
     }
   },

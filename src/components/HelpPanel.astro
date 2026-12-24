@@ -3,6 +3,8 @@
  * "Stuck?". First the way out the site teaches (site.config.yaml › askAi): take a picture of the
  * screen, open the AI app, send the picture with a ready question that names the lesson and the
  * step. Then a person: send this step to a family member, or print the whole lesson.
+ * "How do I take a screenshot?" is a detour (DetourKey.astro): it opens the lesson that teaches it
+ * (askAi › lesson) for the learner's device, and its end leads back to this very step.
  * Plain section at the end of the step (works without JavaScript: the top "Stuck?" link jumps here).
  * With JavaScript it becomes a sheet that opens over the step and closes back to the same place.
  */
@@ -10,24 +12,31 @@ import ExternalLink from '@lucide/astro/icons/external-link';
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import Printer from '@lucide/astro/icons/printer';
 import Send from '@lucide/astro/icons/send';
+import DetourKey from './DetourKey.astro';
 import PromptCopy from './PromptCopy.astro';
+import type { LocalizedLesson } from '../lib/content';
 import { loadConfig } from '../lib/config';
 import { makeT } from '../lib/i18n';
-import { localeHref } from '../lib/urls';
 
 interface Props {
   lang: string;
   printHref: string;
+  /** The step the sheet stands on: the screenshot lesson brings the learner back to it. */
+  from: LocalizedLesson;
+  /** Its place in the learner's steps ("Step 4 of 9") and its own title. */
+  position: number;
+  title: string;
   /** The ready question for the AI app: this lesson and this step by name. */
   ask: string;
   /** This step's own help (its tip, the way between the tabs) comes first, under "In this step". */
   stepHelp?: boolean;
   labelLang?: string;
 }
-const { lang, printHref, ask, stepHelp = false, labelLang } = Astro.props;
+const { lang, printHref, from, position, title, ask, stepHelp = false, labelLang } = Astro.props;
 const t = makeT(lang);
 const ai = loadConfig().askAi;
-const how = ai?.lesson;
+/** Not in the screenshot lesson itself: there the learner is already learning it. */
+const how = ai?.lesson !== from.slug ? ai?.lesson : undefined;
 ---
 <section id="help" class="help" aria-labelledby="help-title" data-help lang={lang}>
   <h2 id="help-title" tabindex="-1">{t('help.title')}</h2>
@@ -48,7 +57,7 @@ const how = ai?.lesson;
           <p class="help-shot-how" data-way-back data-short>
             {(['android', 'iphone', 'computer'] as const).map((d) => <span data-for={d} hidden={d !== 'android'}>{t(`help.shotOn.${d}`)}</span>)}
           </p>
-          {how && <p class="small"><a href={localeHref(lang, 'lessons', how)} target="_blank" rel="noopener">{t('help.shotHow')}</a></p>}
+          {how && <DetourKey detour={{ lesson: how, label: t('help.shotHow') }} from={from} position={position} title={title} lang={lang} />}
         </li>
         <li>
           <p>{t('help.ask')}</p>

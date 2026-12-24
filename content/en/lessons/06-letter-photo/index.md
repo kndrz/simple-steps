@@ -2,36 +2,45 @@
 # Facts checked 2026-12-14 (not learner text):
 # - "On mobile web, you can also attach photos before signing in"
 #   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq, read 2026-12-15). The app and
-#   a computer may ask to log in; the photo is on the phone, so a computer reader does the lesson there from
-#   its start, step 1 ticked on the phone too (end of step 1, in sight on step 2).
+#   a computer may ask to log in.
 # - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2):
-#   a cookie window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (step 2, rule
-#   first-visit). The + next to the text field opens a menu of three rows: "Camera", "Photos", "Files"
-#   (no paper clip: the paper clip line is the computer's menu). "Photos" attached a photo without an account.
-# - Steps 2 to 4 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
-#   the others wordless drawings (public/media/shared/ai/); real pictures are an option: capture/manual/06-letter-photo.md.
-# Translating: the tip of step 6 is a country fact (country: below): say where people in your country
-# report a scam (police, national cyber security centre) and the phone number.
+#   a cookie window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (the Open key names it).
+# - Read live again 2026-12-24 on the source language's page (Chromium set up as a phone, 360 x 640, not a real
+#   phone): the + opens three rows, Camera, Photos, Files; a photo attached without an account. The page still
+#   says to log in to upload files: hence "you need no account" in step 2. Without an account only a few
+#   pictures a day pass (step 2 tip).
+# - The iPhone's own chooser: "Photo Library", "Take Photo"; its confirm button "Use Photo" (iOS 26,
+#   applelocalization.com, read 2026-12-20 for lesson 08); on Android a tick.
+# - Asked live 2026-12-24 on chatgpt.com, signed out, in the source language (lt), at 360 x 640: a made-up
+#   notice (the step 1 letter, drawn as a printed sheet with a made-up sender, sent as a photo) and the step 1
+#   question, then the late fees question in the same chat. Step 1 shows both answers, translated and
+#   shortened: the first cut after its point 3, the second without its middle and its last line. Read off the
+#   page's screenshots; 0.02% of 18.40 for 10 days = 0.04, right.
+# - 2026-12-24, rewritten (See, Do, Your own, Test). A do step cannot carry an example, so the late fees turn of
+#   step 3 is shown in step 1 (as lesson 05 does). Step 2 is lesson 12's photo Do block: the photo is taken
+#   first (lesson 24), then + and Photos.
+# Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
+# Translating: translate ChatGPT's answers in step 1 as they are, or ask once in your language, signed out.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "c94e57f2771c", practice: "acc2b8f4b8a6"}
+translatedFrom: {lang: lt, source: "ec91c3e269c4", practice: "c845479e8286"}
 order: 6
 group: life
-reviewed: 2026-12-19
+reviewed: 2026-12-24
 title: "Photo of a letter: ask AI"
-summary: Take a photo of a letter or a bill and ask AI to explain in plain words what it wants from you.
-minutes: 15
+summary: A letter or a bill you do not understand? Take a photo and ask AI what to do, and by when.
+minutes: 5
 recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-photo, ai-explain]
 uses: [take-photo, ask-ai]
 short:
-  - Take a sharp photo of the letter.
-  - Press **Open chatgpt.com** below. A window about cookies? Press **Reject non-essential**. Then press the plus sign and add the photo. Reading on a computer and the photo is on your phone? Open this lesson on the phone.
+  - Take a photo of the sheet you do not understand.
+  - Press **Open chatgpt.com** below. There, press **+**, **Photos** and choose the photo.
   - 'Ask: “Explain this in simple words. What do I have to do, and by when?”'
-  - Keep asking until it is clear. It never gets tired of questions.
-  - Check dates and amounts on the paper itself. AI can misread a number.
+  - Ask about a word you do not know in the same chat.
+  - Compare the date and the amount with the sheet. AI can be wrong.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/plain-words.svg
@@ -41,70 +50,51 @@ explain:
     - 'You get plain words back: what they want, how much, by when.'
     - It reads fast and can misread a number. The paper itself counts.
 steps:
-  - title: Take a photo of the letter
-    kind: do
-    away: true
-    text: |
-      Put the sheet on a table, in a bright place. Hold the phone straight above the sheet.
+  - title: 'See it: a letter and an explanation'
+    kind: read
+    text: Here is what AI said about a photo of a letter. You can ask about a word you do not know in the same chat.
+    example:
+      app: ChatGPT
+      got:
+        from: Letter
+        text: We inform you that arrears of 18.40 have built up for services in November. Please pay them by 15 January 2027. If they are not paid on time, late fees of 0.02% are charged for each day.
+      turns:
+        - me: Explain this in simple words. What do I have to do, and by when?
+        - ai: |
+            Put simply, this notice tells you that you owe **18.40** for services in November.
 
-      Photograph the text, not the top with your name and address. Blurry? Take the photo again.
+            What you need to do:
 
-      On a computer? Open {{site.name}} on your phone as you did here, then this lesson from step 1.
-    image:
-      src: media/shared/ai/photo-document.svg
-      alt: A phone held flat above a sheet of paper on a table. The phone's screen shows the text of the sheet. A sun shows that the place is bright.
-    tip: 'To find your place on the phone, open this website there the way you opened it here. Press **Lessons** and open this lesson.'
-  - title: Add the photo to your question
+            1. **Pay 18.40.**
+            2. You need to pay **by 15 January 2027 (inclusive)**.
+            3. If you do not pay by that date, **late fees of 0.02%** are charged for each day of delay.
+        - me: What are late fees?
+        - ai: |
+            **Late fees are extra money you have to pay if you pay a debt late.**
+
+            For example, if you were 10 days late, the late fees would come to about **0.04**.
+  - title: Show AI your own sheet
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
-
-      Next to the text field, press the plus sign (**+**) (1), then **Photos** (2). On an iPhone: **Photo Library** (3). Choose the photo you have just taken.
-
-      On a computer? On your phone, open this website, then this lesson.
+      Take a photo of the sheet you do not understand. You need no ChatGPT account.
+    prompt: Explain this in simple words. What do I have to do, and by when?
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo of the sheet, paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
       marked: [+, Photos, Photo Library]
-    tip: |
-      In a phone's browser you can add a photo without an account. You have not taken the photo yet? Press **Camera** instead of **Photos** (iPhone: **Take Photo**), take the photo and confirm it: ✓ (iPhone: **Use Photo**).
-
-      There is no need to send AI your passwords or card PINs.
-  - title: Ask what the letter wants
+    tip: ChatGPT says you have reached a limit? Go on tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (iPhone, **Take Photo**).
+  - title: Ask more
     kind: do
     text: |
-      In the text field, write your question (1):
-
-      **Explain this in simple words. What do I have to do, and by when?**
-
-      Press the button with the arrow (2) and wait for the answer.
-    image:
-      src: media/shared/chatgpt/phone-photo-question.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send button with the arrow (2).'
-  - title: Keep asking until it is clear
-    kind: do
-    text: |
-      Something you did not understand? Ask again. For example:
-
-      - What does the word “arrears” mean?
-      - What happens if I do nothing?
-      - Who do I have to call?
+      In the same chat, ask about a word you do not know. For example: **What are late fees?**
     image:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
-  - title: Check the dates and amounts
-    kind: do
-    text: |
-      AI can misread a number. Check the date, the amount and the account number on the paper itself.
-
-      Not sure? Call the office.
-    image:
-      src: media/shared/ai/check-source.svg
-      alt: On the left an answer from AI with one line highlighted. On the right the letter, where the same line is found with a magnifying glass.
+    tip: No need to send the sheet again. AI remembers the chat. Answer too hard to follow? Write “Explain it more simply”.
+    warning: Compare the date and the amount with the sheet. AI can be wrong.
 ---
-Any printed letter works: a bill, an office's notice, an insurer's letter.
+Any printed sheet works: a bill, an office's notice, a manual.
 
-The app in the pictures is ChatGPT in a phone's browser, drawn without its words. Other AI apps have the same buttons in much the same places.
-
-AI explains what the letter says. What to do about it is your decision.
+AI explains what it says. What to do about it is your decision.

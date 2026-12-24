@@ -389,7 +389,7 @@ describe('the lessons of this project', () => {
     const order = Object.fromEntries(levels.map((l) => [l.id, short(suggestedOrder(l.id, lessons, levels))]));
     expect(order).toEqual({
       start: ['00', '04', '23', '24', '25', '27', '31'],
-      everyday: ['01', '02', '03', '22', '29', '30'],
+      everyday: ['01', '02', '03', '22', '29', '30', '37', '36'],
       confident: ['05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28'],
       advanced: ['06', '07', '08', '09', '10', '11', '14', '21'],
     });
@@ -397,9 +397,9 @@ describe('the lessons of this project', () => {
 
   it.each(contentLangs())('%s: the walking order of the site (the level path)', (lang) => {
     const { levels } = ladderOf(lang);
-    // start: 00, 04, 23, 24, 25, 27, 31 · everyday: 01, 02, 03, 22, 29, 30 · confident: 05, 12, 13, 15 … 20, 26, 28 · advanced: 06 … 11, 14, 21
+    // start: 00, 04, 23, 24, 25, 27, 31 · everyday: 01, 02, 03, 22, 29, 30, 37 · confident: 05, 12, 13, 15 … 20, 26, 28, 36 · advanced: 06 … 11, 14, 21
     const start = ['00', '04', '23', '24', '25', '27', '31'];
-    const everyday = ['01', '02', '03', '22', '29', '30'];
+    const everyday = ['01', '02', '03', '22', '29', '30', '37', '36'];
     const path = [...start, ...everyday, '05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28'];
     expect(short(levelPath(lessonsOf(lang), levels))).toEqual([...path, '06', '07', '08', '09', '10', '11', '14', '21']);
   });
@@ -444,6 +444,8 @@ describe('the lessons of this project', () => {
     expect(first('27-bigger-text')).toEqual([]);
     expect(first('28-ask-ai-screen')).toEqual(['screenshot → 31-take-screenshot', 'ask-ai → 05-first-ai-question']);
     expect(first('31-take-screenshot')).toEqual([]);
+    expect(first('36-photo-backup')).toEqual(['email-address → 01-email']);
+    expect(first('37-connect-wifi')).toEqual([]);
     expect(first('29-confirm-on-phone')).toEqual([]);
     expect(first('30-fake-ads')).toEqual(['spot-scam → 04-scams']);
     expect(first('21-ai-in-browser')).toEqual([

@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 37 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys prisijungia savo telefonu (2–4 žingsniai).
+check:
+  - question: Esate svečiuose pas draugą. Kaip prisijungti prie jo „Wi-Fi“?
+    answers:
+      - text: Paprašau tinklo pavadinimo ir slaptažodžio, tada pasirenku tinklą sąraše.
+        right: true
+        why: Taip. Šeimininkai žino abu, arba jie ant modemo lipduko.
+      - text: Pasirenku bet kurį tinklą be spynos ženklo.
+        why: Tai gali būti kaimynų ar parduotuvės tinklas. Paklauskite, kuris yra draugo.
+      - text: Slaptažodį įrašau į interneto naršyklę.
+        why: Naršyklė čia nepadės. Slaptažodį įrašykite „Wi-Fi“ sąraše, paspaudę tinklą.
+  - question: Įrašėte slaptažodį, bet telefonas sako, kad jis neteisingas. Ką darote?
+    answers:
+      - text: Pasirenku kitą tinklą.
+        why: Kitas tinklas – ne jūsų. Įrašykite to paties tinklo slaptažodį dar kartą.
+      - text: Įrašau dar kartą ir atidžiai tikrinu didžiąsias bei mažąsias raides.
+        right: true
+        why: Dažniausiai klaida ten. „A“ ir „a“ slaptažodyje skiriasi.
+      - text: Išjungiu ir vėl įjungiu telefoną.
+        why: Neteisingas slaptažodis nuo to netaps teisingas. Įrašykite jį dar kartą.
+  - question: Vakar prisijungėte prie namų „Wi-Fi“. Šiandien grįžote namo. Ką reikia daryti?
+    answers:
+      - text: Vėl įrašyti slaptažodį.
+        why: Nereikia. Telefonas slaptažodį prisimena.
+      - text: Paskambinti interneto tiekėjui.
+        why: Nereikia. Viskas jau nustatyta.
+      - text: Nieko, telefonas prisijungs pats.
+        right: true
+        why: Taip. Prie žinomo tinklo telefonas prisijungia pats.
