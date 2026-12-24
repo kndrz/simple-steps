@@ -63,12 +63,12 @@ steps:
     text: |
       Apie savo miestelį žinote daugiau nei DI. Ar visi penki dalykai teisingi?
     prompt: 'Kuo garsus mano miestelis? Išvardyk penkis dalykus. Miestelis:'
-    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, prirašykite miestelį ir rodyklę.
+    there: Ten įklijuokite tekstą, prirašykite savo miestelį ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: 'Viskas teisinga? Paklauskite apie tai, ką išmanote dar geriau: savo darbą ar pomėgį.'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Viskas teisinga? Paklauskite apie tai, ką išmanote dar geriau: savo darbą ar pomėgį.'
   - title: Kada tikėti, kada tikrinti
     kind: read
     text: Slaptažodžių, PIN ir asmens kodo DI nerašykite.

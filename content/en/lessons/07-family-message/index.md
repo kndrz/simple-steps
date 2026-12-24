@@ -18,7 +18,7 @@
 #   out, and use that answer. Anna and Maria are made-up names: use names common in your language.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: "bef4b390e717", practice: "e9e117697d12"}
+translatedFrom: {lang: lt, source: "a37eeca2434f", practice: "e9e117697d12"}
 order: 7
 group: talk
 reviewed: 2026-12-24
@@ -69,7 +69,7 @@ steps:
     text: |
       ChatGPT writes the greeting in a few seconds.
     prompt: Write a short, warm greeting for my sister Anna's 50th birthday. She loves her garden.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    there: There, paste the text into the box, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'

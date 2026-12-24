@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "1966a1ca95e8", practice: "5cc155627bba"}
+translatedFrom: {lang: lt, source: "c1d3ea1834d6", practice: "5cc155627bba"}
 order: 10
 group: work
 reviewed: 2026-12-24
@@ -62,7 +62,7 @@ steps:
     prompt: |
       A client wrote: “The heating is broken again! I paid 200, and for what? Be here tomorrow!”
       Tell him I can come on Thursday at 10, and there is nothing to pay for the check. Write a polite, short reply.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    there: There, paste the text into the box, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
@@ -73,12 +73,12 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Copy the client's message without surname or address. Check the promises before you send.
-    there: There, hold your finger on the box, press **Paste**, add what to answer, then the arrow.
+    there: There, paste the client's message, add what to answer, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: Too soft? Write **Firmer**. To copy a message, hold your finger on it and press **Copy**.
+    tip: 'Too soft? Write **Firmer**. Copy a message on a phone: hold your finger on it and press **Copy**. On a computer: select it, then Ctrl and C.'
 ---
 You decide what to answer. AI helps you say it politely and briefly.
 

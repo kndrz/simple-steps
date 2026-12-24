@@ -68,7 +68,7 @@ steps:
     text: |
       „ChatGPT“ parašys sveikinimą per kelias sekundes.
     prompt: Parašyk trumpą, šiltą sveikinimą sesei Rasai 50 metų jubiliejaus proga. Ji mėgsta sodą.
-    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
