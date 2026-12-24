@@ -6,7 +6,7 @@ order: 31
 group: device
 reviewed: 2026-12-23
 title: Take a screenshot
-summary: A screenshot is a picture of your screen. You can show it to AI or to someone close. You take one in a minute.
+summary: A screenshot is a picture of your screen. You can show it to AI or to someone close. You will take one in a minute.
 minutes: 3
 recipe: how-to
 level: start
@@ -31,7 +31,7 @@ steps:
     only: [android]
     away: none
     text: |
-      Try it with this page.
+      Try it on this page.
 
       Press the power button and the volume down button at the same time, then let go. The screen blinks: the screenshot is in your photos.
     image:
@@ -43,7 +43,7 @@ steps:
     only: [iphone]
     away: none
     text: |
-      Try it with this page.
+      Try it on this page.
 
       Press the side button and the volume up button at the same time, and let go at once. The screenshot fills the screen? Press the tick at the top, then **Save to Photos**.
     image:
@@ -57,9 +57,9 @@ steps:
     only: [windows]
     away: none
     text: |
-      Try it with this page.
+      Try it on this page.
 
-      Hold the Windows key and Shift, and press S (1). The screen goes darker. Hold the mouse button, drag across the page (2) and let go. The computer keeps the screenshot.
+      Hold the Windows key and Shift, and press S (1). The screen goes darker. Hold the mouse button, drag across the page (2) and let go. The computer remembers the screenshot.
     image:
       src: media/shared/basics/screenshot-windows.svg
       alt: 'A keyboard and a screen. 1: the keys S, Shift and the Windows key with four squares, circled. 2: on the darker screen, an area dragged with the mouse, the pointer at its corner circled.'
@@ -68,9 +68,9 @@ steps:
     only: [mac]
     away: none
     text: |
-      Try it with this page.
+      Try it on this page.
 
-      Hold Control, Shift and Cmd, and press 3. Nothing changes on the screen, but the Mac keeps a screenshot of the whole screen.
+      Hold Control, Shift and Cmd, and press 3. Nothing changes on the screen, but the Mac remembers a screenshot of the whole screen.
     image:
       src: media/shared/basics/screenshot-mac.svg
       alt: Part of a Mac keyboard. Four keys are circled, the number 3 at the top and Shift, Control and Cmd at the bottom.

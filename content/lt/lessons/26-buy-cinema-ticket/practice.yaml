@@ -112,7 +112,7 @@ try:
         again: DI patarė 6 eilę, 2 arba 3 vietą.
         hint: Tai geltonos vietos apatinėje eilėje.
   done:
-    text: 'Kopija, klausimas, atsakymas, paspaudimas. Taip pereisite bet kurią svetainę.'
+    text: 'Kopija, klausimas, atsakymas, paspaudimas. Taip susitvarkysite bet kurioje svetainėje.'
     show: ticket
 
 check:

@@ -40,7 +40,7 @@ steps:
     text: |
       Paspauskite [**Mano pažanga**](tab:progress). Ji atsivers naujame skirtuke, o ši pamoka liks savo skirtuke.
 
-      Grįžti čia: pasirinkite šios pamokos skirtuką. Telefone pirma paspauskite kvadratėlį su skaičiumi („iPhone“ – du kvadratėlius arba ⋯ ir „Visi skirtukai“).
+      Norėdami grįžti, pasirinkite šios pamokos skirtuką. Telefone pirma paspauskite kvadratėlį su skaičiumi („iPhone“ telefone – du kvadratėlius arba ⋯ ir „Visi skirtukai“).
     image:
       src: media/lt/02-save-progress/2.webp
       alt: Šis pamokos žingsnis. Rodyklė rodo į nuorodą „Mano pažanga“ jo tekste.

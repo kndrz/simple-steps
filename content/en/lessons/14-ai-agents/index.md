@@ -30,7 +30,7 @@ short:
   - 'It helps with long, boring jobs: comparing prices, collecting information into one list.'
   - It can press the wrong thing, and a web page can trick it. Watch it, and stop it when something looks strange.
   - Do not let it pay or log in for you. Read every message before it is sent.
-  - You do not need an agent to start with AI. Learn a normal AI chat first.
+  - You do not need an agent to start with AI. Learn to use a normal AI chat first.
 explain:
   image: media/shared/explain/errand.svg
   alt: In a shop, a helper carries a full basket with a shopping list on it past the shelves. A person stands apart and keeps a payment card in their own hand.
@@ -142,6 +142,6 @@ steps:
       src: media/shared/ai-basics/agent-look.svg
       alt: 'Two pictures. With a green tick: a magnifying glass over a list. With a red cross: the agent''s pointer on a pay button, next to coins.'
 ---
-An AI agent is AI that does a job for you, and does not only answer. This lesson explains what that means and gives three rules.
+An AI agent is AI that does not only answer, but also does a job for you. This lesson explains what that means and gives three rules.
 
 You do not need an agent for this lesson. There is nothing to install and nothing to pay for.

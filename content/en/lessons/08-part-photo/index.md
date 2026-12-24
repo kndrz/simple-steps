@@ -46,7 +46,7 @@ explain:
   image: media/shared/explain/parts-counter.svg
   alt: A person has put a worn gear wheel on a shop counter and asks what it is. A helper in front of shelves full of parts shows two parts that look alike. One has a green tick, the other a red cross.
   lines:
-    - Like putting the part on a parts shop counter.
+    - Like putting the part on the counter of a parts shop.
     - The clerk has seen thousands and usually knows yours at once.
     - Say the brand, model and year, and the answer gets sharper.
     - Look-alike parts still get mixed up. Compare the number before paying.

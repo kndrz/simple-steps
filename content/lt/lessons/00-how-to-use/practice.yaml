@@ -8,7 +8,7 @@ check:
         right: true
         why: Mygtukas atveria svetainę naujame skirtuke, o pamoka lieka savo skirtuke.
       - text: Užsidarė. Pradedu iš naujo.
-        why: Niekas neužsidarė. Pamoka laukia savo skirtuke – jį rasite paspaudę skirtukų mygtuką.
+        why: Niekas neužsidarė. Pamoka tebėra atverta savo skirtuke – jį rasite paspaudę skirtukų mygtuką.
       - text: Ją pakeitė kita svetainė.
         why: Kita svetainė atsivėrė šalia, naujame skirtuke. Pamoka liko.
   - question: Žingsnis neaiškus, ir jūs įstrigote. Ką darote?
@@ -18,10 +18,10 @@ check:
     answers:
       - text: Ekrano viršuje paspaudžiu mygtuką **Įstrigote?**
         right: true
-        why: Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir kaip nusiųsti žingsnį žmogui.
+        why: Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir būdą nusiųsti žingsnį žmogui.
       - text: Uždarau svetainę. Turbūt kažkas sugedo.
         why: Čia nieko nesugadinsite. Pagalbą rasite viršuje, paspaudę **Įstrigote?**
-      - text: Laukiu. Pagalba po kurio laiko pasirodys pati.
+      - text: Laukiu. Po kurio laiko pagalba pasirodys pati.
         why: Čia niekas neiššoka savaime ir niekas neskaičiuoja laiko. Viršuje spauskite **Įstrigote?**
   - question: Vakar sustojote pusiaukelėje. Šiandien tame pačiame telefone ar kompiuteryje vėl atsidarote svetainę. Kaip tęsite pamoką?
     answers:

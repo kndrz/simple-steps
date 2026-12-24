@@ -48,7 +48,7 @@ explain:
   lines:
     - It is like a counter clerk who reads official letters all day.
     - 'You get plain words back: what they want, how much, by when.'
-    - It reads fast and can misread a number. The paper itself counts.
+    - It reads fast and can misread a number. What the paper says counts.
 steps:
   - title: 'See it: a letter and an explanation'
     kind: read
@@ -95,6 +95,6 @@ steps:
     tip: No need to send the sheet again. AI remembers the chat. Answer too hard to follow? Write “Explain it more simply”.
     warning: Compare the date and the amount with the sheet. AI can be wrong.
 ---
-Any printed sheet works: a bill, an office's notice, a manual.
+Any printed sheet works: a bill, a notice from an office, a manual.
 
 AI explains what it says. What to do about it is your decision.

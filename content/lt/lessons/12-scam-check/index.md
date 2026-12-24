@@ -30,12 +30,12 @@ short:
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/second-opinion.svg
-  alt: Už durų laukia nepažįstamasis su kepure – jis matyti pro durų langelį. Viduje žmogus su klausimu prieš atidarydamas rodo raštelį pagalbininkui.
+  alt: Už durų laukia nepažįstamasis su kepure – jį matyti pro durų langelį. Viduje žmogus su klausimu prieš atidarydamas rodo raštelį pagalbininkui.
   lines:
     - Kažkas už durų pasakoja istoriją apie pinigus. Prieš atidarydami parodote raštelį kaimynui.
-    - 'Kaimynas tokių matė daug ir parodo ženklus: skubinimą, keistą nuorodą, prašymą mokėti.'
+    - 'Kaimynas tokių istorijų matė daug ir parodo ženklus: skubinimą, keistą nuorodą, prašymą mokėti.'
     - Kas iš tikrųjų stovi už durų, nemato ir kaimynas. Kartais jis suklysta.
-    - Todėl kai kalba apie pinigus, bankui vis tiek paskambinate patys.
+    - Todėl, kai kalbama apie pinigus, bankui vis tiek paskambinate patys.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   step 4 tip: 'where to report a scam in Lithuania: the cyber security centre 1843, 112, epolicija.lt'
@@ -55,14 +55,14 @@ steps:
 
             - Skubina mokėti šiandien.
             - Prašo mokėti per nuorodą.
-            - Adresas nepanašus į tikros siuntų tarnybos.
+            - Adresas nepanašus į tikros siuntų tarnybos adresą.
 
             Nuorodos nespauskite.
   - title: Dabar paklauskite patys
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Pradžioje DI pasakys, ar tai sukčiai, ir kodėl.
+      Atsakymo pradžioje DI pasakys, ar tai sukčiai, ir kodėl taip mano.
     there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Gavau šią žinutę. Ar tai sukčiai?
@@ -83,7 +83,7 @@ steps:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
-    tip: Nemokate padaryti ekrano kopijos? Parodo pamoka „Įstrigote ekrane? Parodykite jį DI“. Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
+    tip: Nemokate padaryti ekrano kopijos? Kaip ją padaryti, rodo pamoka „Įstrigote ekrane? Parodykite jį DI“. Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
   - title: Prašo pinigų? Paskambinkite patys
     kind: read
     text: |

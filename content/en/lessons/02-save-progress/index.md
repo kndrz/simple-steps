@@ -19,14 +19,14 @@ teaches: [login-code]
 uses: [email-address]
 needs: emailCodeLogin
 short:
-  - Your progress is already saved on this device, by itself. You need no account for that.
-  - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}Logging in is not available on this website yet. For now, print a progress card: [**My progress**](tab:progress) › **Print my progress card**. With it, you continue on another device.{{/if}}"
+  - Your progress is already saved on this device, automatically. You need no account for that.
+  - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}Logging in is not available on this website yet. For now, print a progress card: [**My progress**](tab:progress) › **Print my progress card**. With it, you can continue on another device.{{/if}}"
   - "{{#if features.emailCodeLogin}}There is no password. You type your email address and get a 6-digit code by email.{{else}}For now, your progress is sent nowhere.{{/if}}"
 explain:
   image: media/shared/explain/same-bookmark.svg
   alt: Two open books on two stands. Both have the same yellow bookmark in the same place, joined by a dotted line. Between them, a person holds an envelope.
   lines:
-    - Your progress is a bookmark in the book you read here.
+    - Your progress is a bookmark in the book you are reading here.
     - '{{#if features.emailCodeLogin}}Log in on another phone or computer: the same bookmark is there.{{else}}Once logging in is available, the same bookmark is on your other phone or computer too.{{/if}}'
     - "{{#if features.emailCodeLogin}}The website finds it by your email address. No password needed.{{else}}Then the website will find it by your email address, with no password.{{/if}}"
 steps:
@@ -69,7 +69,7 @@ steps:
       src: media/en/02-save-progress/4.webp
       alt: The page “Save my progress”. An email address is typed in the field. An arrow points at the button “Send me the code”.
       marked: [Your email address, Send me the code]
-    tip: No email address yet? The lesson “Create an email address” makes one; then come back here.
+    tip: No email address yet? The lesson “Create an email address” shows how to make one; then come back here.
   - title: Find the email with the code
     kind: do
     away: true

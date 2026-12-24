@@ -5,7 +5,7 @@
 check:
   - question: You are buying a ticket on a website and no longer know what to press. What do you send AI?
     answers:
-      - text: A picture of this screen and the question what to press.
+      - text: A picture of this screen, and the question of what to press.
         right: true
         why: AI sees the same screen as you, so it can name the exact button.
       - text: Only the question “How do I buy a ticket?”
@@ -21,7 +21,7 @@ check:
         right: true
         why: AI gets it wrong now and then. The new picture shows it what is really on the screen.
       - text: Press the other buttons one by one until one fits.
-        why: That can take you somewhere else. It is quicker to tell AI the button is missing and show the screen.
+        why: That can take you to the wrong place. It is quicker to tell AI the button is missing and show the screen.
       - text: Keep looking. If AI wrote it, the button must be there.
         why: AI can name a button that is not there. Tell it so and send a new picture.
   - question: You pressed the button AI named. A new page opened, and again you do not know what to press. What do you do?

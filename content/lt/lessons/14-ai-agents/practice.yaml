@@ -14,7 +14,7 @@ check:
       - text: Užsakyti naują telefoną su jūsų banko kortele.
         why: Kortelės numerį įvedate ir sumokate patys.
       - text: Atsakyti už jus į visus naujus el. laiškus.
-        why: Kiekvieną žinutę perskaitykite patys, prieš ją išsiunčiant.
+        why: Kiekvieną žinutę perskaitykite patys prieš išsiųsdami.
   - question: 'Agentas klausia: „Ar siųsti šią formą?“ Galite rinktis „visada“ arba „tik šį kartą“. Ką darote?'
     image:
       src: media/shared/ai-basics/agent-allow.svg
@@ -34,7 +34,7 @@ check:
     answers:
       - text: Spaudžiu sustabdymo mygtuką – kvadratą. Tada patikrinu, ką jis padarė.
         right: true
-        why: Kas jau padaryta, liks. Todėl pirma sustabdykite, tada žiūrėkite.
+        why: Kas jau padaryta, savaime neatsišauks. Todėl pirma sustabdykite, tada žiūrėkite.
       - text: Leidžiu baigti. Jis žino kelią.
         why: Tinklalapis gali agentą apgauti. Kai kas nors atrodo keistai, sustabdykite.
       - text: Leidžiu baigti, o paskui atšaukiu, ką jis padarė.

@@ -104,7 +104,7 @@ steps:
     image:
       src: media/shared/browser/ai-sees.svg
       alt: 'Three things in a row, with arrows from one to the next: 1, a web page with its text marked in blue; 2, the AI panel with an eye; 3, a cloud and the computers of the company.'
-    tip: Your chats follow the rules of that company's AI app. Its account settings may let you stop the AI from learning from your chats.
+    tip: The same rules apply to your chats as in that company's AI app. Its account settings may let you stop the AI from learning from your chats.
   - title: Keep it away from private pages
     kind: read
     text: |
@@ -168,7 +168,7 @@ steps:
     text: |
       In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). The switch is **Allow Copilot to read context clues on the web** (4).
 
-      You switch it off in the next step. Back to this lesson: press its tab at the top of the window.
+      You switch it off in the next step. To come back to this lesson, press its tab at the top of the window.
     image:
       src: media/shared/browser/ai-off-edge.svg
       alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a speech bubble on the left. 4: the first switch, still on.'
@@ -201,7 +201,7 @@ steps:
       alt: The page of one extension in the store. Under its name, the line with the maker and a small tick badge is circled.
     tip: Check an extension as in [the lesson about extensions](lesson:20-browser-extensions). Start from the website of the company and read what it asks for. You have stopped using an AI extension? Remove it. [Step 8 of the extensions lesson](lesson:20-browser-extensions/8) shows how.
 ---
-Chrome, Edge and other browsers now come with AI. It can explain the page you are reading. Some of it can even click for you.
+Chrome, Edge and other browsers now come with AI. It can explain the page you are reading. Some of it can even click buttons for you.
 
 This lesson shows what that AI sees, where it has no place and how to switch it off. Most of it is reading. Only steps 2 and 10 ask you to do something on a computer.
 

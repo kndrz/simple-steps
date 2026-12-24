@@ -20,7 +20,7 @@ uses: [copy-paste, ask-ai, spot-scam]
 #   window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (step 3, rule first-visit).
 # Pictures of the AI app are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/).
 short:
-  - Got a strange message? Press nothing in it.
+  - Got a strange message? Do not press anything in it.
   - 'Press **Open chatgpt.com** below. Paste the message or a screenshot of it and ask: “Is this a scam?”'
   - 'Does it ask for money? Call your bank or the company yourself before you pay.'
 open: https://chatgpt.com
@@ -68,7 +68,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
     tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
-  - title: Now, a message of yours
+  - title: Now, a message of your own
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |

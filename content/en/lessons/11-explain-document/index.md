@@ -68,7 +68,7 @@ steps:
 
             1. **Point 4.2, a 24-month commitment.** If you want to end the contract after 6 months, you may have to pay for the remaining 18 months.
             2. **Point 4.3, automatic extension.** If you forget to give notice 30 days before, the commitment goes on for another 12 months.
-  - title: Try the same
+  - title: Try it yourself
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |

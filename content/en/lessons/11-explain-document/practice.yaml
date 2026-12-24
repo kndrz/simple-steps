@@ -14,7 +14,7 @@ check:
         why: AI may simply agree with you. What the contract itself says counts.
       - text: I believe it.
         why: AI can be wrong or miss something. Find that point in the contract.
-  - question: You are signing a loan for a home. AI found nothing wrong in the contract. What do you do?
+  - question: You are about to sign a home loan. AI found nothing wrong in the contract. What do you do?
     answers:
       - text: I still show the contract to a lawyer.
         right: true

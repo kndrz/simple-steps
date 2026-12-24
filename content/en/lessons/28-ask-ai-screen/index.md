@@ -31,7 +31,7 @@ order: 28
 group: ai
 reviewed: 2026-12-23
 title: Stuck on a screen? Show it to AI
-summary: Stuck on a website or in an app? Take a picture of the screen, give it to AI and ask what to press next. You practise on this very page.
+summary: Stuck on a website or in an app? Take a picture of the screen, show it to AI and ask what to press next. You practise on this very page.
 minutes: 8
 recipe: how-to
 level: confident
@@ -88,7 +88,7 @@ steps:
     text: |
       Practise right here: this page is the screen you are stuck on.
 
-      Hold the Windows key and Shift, and press S (1). The screen goes darker. Hold the mouse button, drag across the page (2) and let go. The computer keeps the picture.
+      Hold the Windows key and Shift, and press S (1). The screen goes darker. Hold the mouse button, drag across the page (2) and let go. The computer remembers the picture.
     image:
       src: media/shared/basics/screenshot-windows.svg
       alt: 'A keyboard and a screen. 1: the keys S, Shift and the Windows key with four squares, circled. 2: on the darker screen, an area dragged with the mouse, the pointer at its corner circled.'
@@ -99,7 +99,7 @@ steps:
     text: |
       Practise right here: this page is the screen you are stuck on.
 
-      Hold Control, Shift and Cmd, and press 3. Nothing changes on the screen, but the Mac keeps a picture of the whole screen. You paste it in the next step.
+      Hold Control, Shift and Cmd, and press 3. Nothing changes on the screen, but the Mac remembers a picture of the whole screen. You paste it in the next step.
     image:
       src: media/shared/basics/screenshot-mac.svg
       alt: A part of a Mac's keyboard. Four keys are circled, the number 3 at the top and Shift, Control and Cmd at the bottom.
@@ -156,25 +156,25 @@ steps:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text field: the pasted picture, the question under it (1) and, at the right end, the round send button with the arrow (2).'
     tip: 'For a real task, change the first sentence to your own. For example: “I want to buy a train ticket.”'
-  - title: Press what it names
+  - title: Press the button AI names
     kind: do
     text: |
       In the ChatGPT tab, read the answer. It should name one button. In this lesson that is **Continue**: come back to this lesson's tab and press it.
 
-      AI named a button you cannot see? Write to it: **I cannot see that button.** Then send a new picture.
+      AI named a button you cannot see? Tell it: **I cannot see that button.** Then send a new picture.
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
   - title: Stuck again? Send a new picture
     kind: do
     text: |
-      The screen changed and you are stuck again? Take a new picture of the screen, as in step 1. Add it in the same chat and write: **What do I press now?**
+      The screen changed and you are stuck again? Take a new picture of the screen, as in step 1. Add it to the same chat and write: **What do I press now?**
 
       Go on like this, screen by screen, until you have done what you wanted.
     image:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top: your picture and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
-    tip: AI sees only what is in the picture. The place you need is further down? Scroll the page and take one more picture.
+    tip: AI sees only what is in the picture. What you need is further down? Scroll the page and take one more picture.
 ---
 Any website or app works: buying a ticket, signing up for something, your phone's settings.
 

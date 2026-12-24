@@ -43,7 +43,7 @@ explain:
     - AI is like a helper who has read a whole library.
     - You ask in your own words; it answers at once, plainly.
     - It answers from memory. Sometimes it is wrong, but still sounds sure.
-    - So check anything that matters in a second place.
+    - So check anything that matters somewhere else too.
 steps:
   - title: 'See it: a question and an answer'
     kind: read
@@ -77,7 +77,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      You need no ChatGPT account. The answer comes in a few seconds.
+      You can use ChatGPT without an account. The answer comes in a few seconds.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: How do I remove limescale from a kettle?
     image:
@@ -103,6 +103,6 @@ steps:
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top, with a question typed in the text field. Enlarged on the right: the round send button with the arrow is circled.'
-    tip: Typing is awkward? Press the microphone in the box and say your question.
+    tip: Hard to type? Press the microphone in the box and say your question.
 ---
 AI (artificial intelligence) is a program you talk to in plain words. It answers in a few seconds. There are no special commands.

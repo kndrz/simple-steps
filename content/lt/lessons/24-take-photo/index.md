@@ -29,21 +29,21 @@ explain:
   parts: [camera, {show: archive, look: amber}, send]
   alt: 'Iš kairės į dešinę: fotoaparatas, geltona dėžutė ir siuntimo ženklas.'
   lines:
-    - Telefonas nuotraukas laiko kaip batų dėžutė – atspaudus.
+    - Telefonas nuotraukas laiko taip, kaip batų dėžutėje laikomos popierinės nuotraukos.
     - Kiekviena nauja nuotrauka keliauja į tą pačią dėžutę.
     - Kai siunčiate, programėlė atidaro dėžutę, o nuotrauką išsirenkate jūs.
-    - Kol nepaspaudėte siųsti, niekas iš dėžutės neiškeliauja.
+    - Kol nepaspaudžiate siuntimo mygtuko, niekas iš dėžutės neiškeliauja.
 steps:
   - title: Kurią nuotrauką galima perskaityti?
     kind: read
-    text: Kairėje nuotrauka kreiva ir neryški – jos neperskaitys nei žmogus, nei DI. Dešinėje – tiesiai iš viršaus, šviesoje, visa lentelė.
+    text: Kairėje nuotrauka kreiva ir neryški – jos neperskaitys nei žmogus, nei DI. Dešinėje – nufotografuota tiesiai iš viršaus, šviesoje, matyti visa lentelė.
     image:
       src: media/shared/ai/sharp-photo.svg
       alt: Du telefonai su tos pačios lentelės nuotrauka. Kairėje, su raudonu kryžiumi, – kreiva ir susiliejusi. Dešinėje, su žalia varnele, – tiesi, ryški ir visa telpa į kadrą, šalia – saulė.
   - title: Nufotografuokite lapą
     kind: do
     away: true
-    text: Padėkite sąskaitą ar instrukciją prie lango. Telefoną laikykite tiesiai virš lapo, kad tilptų visas. Spauskite didelį apvalų mygtuką.
+    text: Padėkite sąskaitą ar instrukciją prie lango. Telefoną laikykite tiesiai virš lapo, kad jis tilptų visas. Paspauskite didelį apvalų mygtuką.
     image:
       src: media/shared/basics/camera-shutter.svg
       alt: Kameros programėlė telefone, ekrane – gėlė vazone. Apibrėžtas didelis apvalus mygtukas apačioje.

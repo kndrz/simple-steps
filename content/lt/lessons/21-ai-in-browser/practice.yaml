@@ -75,7 +75,7 @@ try:
       wrong:
         privacy: Čia – slapukai ir saugumas. DI nustatymai – skiltyje **DI naujovės**.
       feedback:
-        right: Atsidaro DI naujovės.
+        right: Atsidaro skiltis **DI naujovės**.
         again: Ieškokite eilutės su žodžiu DI, **DI naujovės**.
         hint: Tai paskutinė eilutė, su žvaigždutėmis.
     - do: tap
@@ -93,11 +93,11 @@ try:
       wrong:
         show-button: Šis jungiklis tik paslepia mygtuką. Išjunkite esantį po juo, apie skirtuko bendrinimą.
       feedback:
-        right: Išjungta. Atidarius „Gemini“, jūsų skirtukas nebesiunčiamas pats.
+        right: Išjungta. Atidarius „Gemini“, jūsų skirtukas nebesiunčiamas savaime.
         again: Skirtuko bendrinimo jungiklis – žemiau.
         hint: Paspauskite eilutę apie skirtuko bendrinimą.
   done:
-    text: 'Pratime išjungta. Dabar tikrai: naršyklėje „Chrome“ – kaip čia, „Edge“ – kaip 9 žingsnyje.'
+    text: 'Pratime išjungėte. Dabar padarykite tai iš tikrųjų: naršyklėje „Chrome“ – kaip čia, „Edge“ – kaip rodo 9 žingsnis.'
 
 # „Pasitikrinkite“ (docs/LESSONS.md, „Try it and Check yourself“). Verčiant: atsakymų tvarka, right: ir
 # paveikslėliai lieka.
@@ -111,9 +111,9 @@ check:
         right: true
         why: DI skaito jūsų atidarytą puslapį. Jo įmonė gautų ir jūsų banko puslapį.
       - text: Klausiu. DI skaito tik mano klausimą.
-        why: Jis skaito ir jūsų atidarytą puslapį, o tada siunčia jį savo įmonei.
+        why: Jis skaito ir jūsų atidarytą puslapį, o tada perduoda jį savo įmonei.
       - text: Klausiu, tik į skydelį nerašau slaptažodžio.
-        why: Į įmonę keliauja visas puslapis, kartu ir jūsų likutis. Pirma uždarykite banko skirtuką.
+        why: Įmonei keliauja visas puslapis, kartu ir jūsų sąskaitos likutis. Pirma uždarykite banko skirtuką.
   - question: Norite, kad agentas palygintų tris skalbykles. Ką darote, kol jis dar nepradėjo?
     image:
       src: media/shared/explain/errand.svg
@@ -123,7 +123,7 @@ check:
         right: true
         why: Kur esate prisijungę jūs, ten prisijungęs ir agentas. Laikykite jį toliau nuo pinigų ir dokumentų.
       - text: Prisijungiu prie banko, kad pabaigoje jis galėtų sumokėti.
-        why: Perkate patys. Banke agentui ne vieta.
+        why: Pirkite patys. Banke agentui ne vieta.
       - text: Duodu jam kortelės numerį, kad būtų greičiau.
         why: Slaptažodžius, kodus ir kortelės numerius rašykite patys, kai ateis laikas.
       - text: Nieko. Paleidžiu jį ir grįžtu vėliau.
@@ -139,4 +139,4 @@ check:
       - text: Įsidiegiu plėtinį, kuris blokuoja DI.
         why: Plėtinio nereikia, o netikrų „DI“ plėtinių daug. Jungiklis yra nustatymuose.
       - text: Nieko. Jo išjungti neįmanoma.
-        why: 'Įmanoma. Naudoti to neprivalote: jungiklis nustatymuose jį išjungia.'
+        why: 'Įmanoma. Naudoti jo neprivalote: jungiklis nustatymuose jį išjungia.'

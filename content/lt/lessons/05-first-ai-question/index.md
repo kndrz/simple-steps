@@ -42,8 +42,8 @@ explain:
   lines:
     - DI – tarsi pagalbininkas, perskaitęs visą biblioteką.
     - Klausiate savais žodžiais. Jis iškart atsako, irgi paprastais žodžiais.
-    - Atsako iš to, ką prisimena. Kartais suklysta, bet kalba vis tiek užtikrintai.
-    - Todėl tai, kas svarbu, pasitikrinkite dar kitur.
+    - Atsakymą sudeda iš to, ką prisimena. Kartais suklysta, bet kalba vis tiek užtikrintai.
+    - Todėl tai, kas svarbu, pasitikrinkite ir kitur.
 steps:
   - title: 'Pažiūrėkite: klausimas ir atsakymas'
     kind: read
@@ -77,7 +77,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ paskyros nereikia. Atsakymas atsiras per kelias sekundes.
+      „ChatGPT“ galima naudotis ir be paskyros. Atsakymas atsiras per kelias sekundes.
     there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: Kaip pašalinti kalkes iš virdulio?
     image:

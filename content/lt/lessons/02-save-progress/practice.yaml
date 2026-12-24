@@ -16,13 +16,13 @@ check:
       src: media/shared/explain/same-bookmark.svg
       alt: Dvi atverstos knygos ant dviejų stovų. Abiejose toje pačioje vietoje – toks pat geltonas skirtukas, juos jungia taškuota linija. Tarp jų žmogus laiko voką.
     answers:
-      - text: Tą patį, kaip anksčiau.
+      - text: Tą patį kaip anksčiau.
         right: true
         why: Svetainė suranda jūsų pažangą pagal el. pašto adresą. Baigtos pamokos atsiras ir ten.
       - text: Naują – juk telefonas naujas.
-        why: Naujas adresas prasideda tuščias. Įrašykite tą patį.
+        why: Su nauju adresu pradėsite nuo nulio. Įrašykite tą patį.
       - text: Bet kurį. Svetainė mane žino.
-        why: Naujame telefone ji jūsų dar nežino. Pamokas atneš tik tas pats adresas.
+        why: Naujame telefone ji jūsų dar nežino. Baigtas pamokas parodys tik tas pats adresas.
   - question: Paspaudėte **Atsiųsti man kodą**, bet laiško nėra. Ką darote?
     answers:
       - text: Pažiūriu aplanke „Šlamštas“ arba paspaudžiu **Atsiųsti naują kodą**.

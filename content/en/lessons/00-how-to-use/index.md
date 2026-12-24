@@ -6,7 +6,7 @@ order: 0
 reviewed: 2026-12-20
 group: internet
 title: How this website works
-summary: Continue, Back, a bigger picture and what to do when you are stuck. After this you know the whole website.
+summary: The Continue and Back buttons, making a picture bigger and what to do when you are stuck. After this lesson, you know how the whole website works.
 minutes: 5
 recipe: app-tour
 level: start
@@ -14,10 +14,10 @@ teaches: [this-website]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - One step per screen. **Continue** moves on, **Back** goes one step back.
-  - Picture too small? Press it and it opens on the whole screen.
-  - Stuck? Press **Stuck?** at the top. It has a ready question for AI, or sends the step to a person.
+  - Picture too small? Press it, and it fills the whole screen.
+  - Stuck? Press the **Stuck?** button at the top of the screen. There you find a ready question for AI, or a way to send the step to a person.
   - The website remembers where you stopped. No account needed.
-  - Nothing here can break. Press anything.
+  - You can't break anything here. Press freely.
 explain:
   image: media/shared/explain/stepping-stones.svg
   alt: A person stands on a stepping stone in a stream. The two stones behind have green ticks. The stone under the person is yellow. One more stone and the far bank are ahead.
@@ -25,18 +25,18 @@ explain:
     - A lesson is a row of stepping stones across a stream.
     - One stone at a time. Forward when ready, back whenever you like.
     - Nobody is timing you, and nobody is waiting behind you.
-    - Leave halfway, and your stone is still marked when you return.
+    - If you leave halfway, your stone is still marked when you return.
 steps:
   - title: One step per screen
     kind: read
     text: |
-      Every lesson has a few short steps. One step per screen. At the top: the step number and the circles (1), then the title of the step (2). At the bottom: the buttons to go on or back (3).
+      Every lesson has a few short steps. One step per screen. At the top: the step number and the circles (1), and under them the title of the step (2). At the bottom: the buttons to go on or back (3).
 
       Go at your own speed. Nothing here has a timer.
     image:
       src: media/en/00-how-to-use/1.webp
       alt: 'A screenshot of a lesson. Marked: 1, the step number and the circles; 2, the title of the step; 3, the “Back” and “Next” buttons at the bottom.'
-    tip: Nothing on this website can break. You can always go back.
+    tip: You can't break anything on this website. You can always go back.
   - title: The “Continue” and “Back” buttons
     kind: read
     text: |
@@ -51,11 +51,11 @@ steps:
     text: |
       The circles at the top are the lesson's steps. The yellow one is the step you are on. The green ones are done.
 
-      Done with a step? Press **Continue**. That marks it done.
+      Done with a step? Press **Continue**. That marks it as done.
   - title: Make the picture bigger
     kind: do
     text: |
-      If a picture is too small, press it, or the **Make the picture bigger** strip under it. It opens on the whole screen.
+      If a picture is too small, press it, or the **Make the picture bigger** strip under it. It then fills the whole screen.
 
       The **Bigger** and **Smaller** buttons change its size. Press **Close the picture** when you want to go back.
     image:
@@ -79,11 +79,11 @@ steps:
     text: |
       At the top of the screen there is a **Stuck?** button.
 
-      It holds help for this step, a ready question for AI and a way to send the step to a person.
+      It gives help with this step, a ready question for AI and a way to send it to a person.
     image:
       src: media/en/00-how-to-use/6.webp
       alt: A screenshot of a lesson. An arrow points at the “Stuck?” button at the top right of the screen.
-    tip: Asking is normal. That is how everyone learns anything.
+    tip: Asking is normal. That is how everyone learns.
   - title: Your progress is saved
     kind: read
     text: |
@@ -93,7 +93,7 @@ steps:
     image:
       src: media/en/00-how-to-use/7.webp
       alt: A screenshot of the home page. An arrow points at the yellow button “Continue where you stopped”. Under it, the lesson and step where you stopped.
-    tip: On another phone or computer, the website does not know these steps.
+    tip: On another phone or computer, the website does not know which steps you have seen.
   - title: Switch between the lesson and the website
     kind: do
     only: [android]

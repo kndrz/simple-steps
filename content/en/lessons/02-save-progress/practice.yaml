@@ -20,9 +20,9 @@ check:
         right: true
         why: The website finds your progress by your email address. Your finished lessons appear there too.
       - text: A new one, for the new phone.
-        why: A new address starts empty. Type the same one.
+        why: A new address starts with nothing saved. Type the same one.
       - text: Any address. The website knows me.
-        why: On a new phone it does not know you yet. Only the same address brings your lessons.
+        why: On a new phone it does not know you yet. Only the same address brings back your lessons.
   - question: You pressed **Send me the code**, but no email came. What do you do?
     answers:
       - text: Look in the “Spam” folder, or press **Send a new code**.

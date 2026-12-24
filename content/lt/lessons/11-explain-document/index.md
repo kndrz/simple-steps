@@ -34,7 +34,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 #   A computer reader with a paper contract does step 3 with a phone; "Stuck?" helps.
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 short:
-  - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten įklijuokite sutarties tekstą arba pridėkite jos nuotraukas su **+**.
+  - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten įklijuokite sutarties tekstą arba mygtuku **+** pridėkite jos nuotraukas.
   - 'Paklauskite: „Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.“'
   - Kiekvieną DI paminėtą punktą susiraskite sutartyje ir perskaitykite patys.
   - Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku.
@@ -45,7 +45,7 @@ explain:
   lines:
     - Tai tarsi pasiimti kartu žmogų, kuris smulkų šriftą skaito greitai ir nepavargsta.
     - 'Jis parodo: čia mokestis, čia terminas, čia bauda už vėlavimą.'
-    - Jis gali parodyti ne tą eilutę ar kurią praleisti. Kiekvieną punktą susiraskite patys.
+    - Jis gali parodyti ne tą eilutę ar kurią nors praleisti. Kiekvieną punktą susiraskite patys.
     - Rašiklis – jūsų rankoje. Dėl paskolos ar būsto pasiimkite kartu ir teisininką.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
@@ -53,7 +53,7 @@ country:
 steps:
   - title: 'Pažiūrėkite: du sutarties punktai'
     kind: read
-    text: DI nurodė abu punktus, į kuriuos verta atkreipti dėmesį, su jų numeriais.
+    text: DI nurodė abu punktus, į kuriuos verta atkreipti dėmesį, ir jų numerius.
     example:
       app: ChatGPT
       got:
@@ -70,7 +70,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ nurodys, į kuriuos punktus atkreipti dėmesį, ir paaiškins kodėl.
+      „ChatGPT“ nurodys, į kuriuos punktus atkreipti dėmesį, ir paaiškins, kodėl.
     prompt: |
       Į ką atkreipti dėmesį prieš pasirašant?
       „4.2. Sutartis sudaroma 24 mėnesiams. Nutraukęs ją anksčiau, klientas sumoka likusių mėnesių mokestį.
@@ -85,7 +85,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite kiekvieną sutarties puslapį. DI paminėtus punktus susiraskite lape.
+      Nufotografuokite kiekvieną sutarties puslapį. DI paminėtus punktus susiraskite sutartyje.
       Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotraukas, įklijuokite klausimą, tada rodyklę.

@@ -85,7 +85,7 @@ steps:
     text: Find a message with an address or a phone number. Copy it, paste it into a chat with someone close to you, and send it.
     image:
       src: media/shared/phone/copy-message.svg
-      alt: 'A messaging app on a phone. A finger is held on a message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
+      alt: 'A messaging app on a phone. A finger is held on a message, and a menu has opened under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
     tip: Does the app show two small sheets instead of the word **Copy**? Press them. They may be at the top of the screen.
   - title: Now, a real message
     kind: do

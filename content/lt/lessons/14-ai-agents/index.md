@@ -26,11 +26,11 @@ short:
   - DI agentas ne tik atsako. Jis pats atlieka darbą. Atidaro svetaines, spaudžia mygtukus ir pildo formas.
   - 'Jis padeda atlikti ilgus, nuobodžius darbus: palyginti kainas, surinkti informaciją į vieną sąrašą.'
   - Jis gali paspausti ne tą mygtuką, o tinklalapis – jį apgauti. Stebėkite jį ir sustabdykite, kai kas nors atrodo keistai.
-  - Mokėti ir prisijungti už jus jam neleiskite. Kiekvieną žinutę perskaitykite prieš išsiunčiant.
-  - Pradedant naudotis DI, agento nereikia. Pirmiausia išmokite naudotis paprastu pokalbiu.
+  - Neleiskite jam mokėti ir prisijungti už jus. Kiekvieną žinutę perskaitykite prieš išsiųsdami.
+  - Pradėti naudotis DI galima ir be agento. Pirmiausia išmokite paprastai kalbėtis su DI.
 explain:
   image: media/shared/explain/errand.svg
-  alt: Parduotuvėje pagalbininkas palei lentynas neša pilną krepšį, prie kurio prisegtas pirkinių sąrašas. Žmogus stovi atokiau ir mokėjimo kortelę laiko savo rankoje.
+  alt: Parduotuvėje pagalbininkas palei lentynas neša pilną krepšį, prie kurio prisegtas pirkinių sąrašas. Žmogus stovi atokiau ir mokėjimo kortelę laiko rankoje.
   lines:
     - Pokalbis pasako kelią iki parduotuvės. Agentas paima jūsų sąrašą ir eina pats.
     - Jis vaikšto tarp lentynų, lygina kainas ir pildo krepšį už jus.
@@ -42,7 +42,7 @@ steps:
     text: |
       Pokalbyje jūs klausiate, DI parašo atsakymą, o visa kita darote patys.
 
-      DI agentas žengia žingsnį toliau. Jūs duodate jam užduotį, ir jis ją atlieka jūsų įrenginyje arba naršyklėje. Atidaro puslapius, spaudžia mygtukus ir rašo į formas.
+      DI agentas eina toliau. Jūs duodate jam užduotį, ir jis ją atlieka jūsų įrenginyje arba naršyklėje. Atidaro puslapius, spaudžia mygtukus ir pildo formas.
 
       Paveikslėlyje: pokalbis (1) ir dirbantis agentas (2).
     image:
@@ -61,7 +61,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-steps.svg
       alt: Kairėje – trumpas prašymas. Rodyklė rodo į žingsnių sąrašą. Du pažymėti varnele, trečias atliekamas, dar du laukia.
-    tip: Kiekvienoje programėlėje agentas vadinasi kitaip, dažnai jo pavadinime yra žodis „agentas“ (agent). Šiandien jis dažniausiai yra mokamo plano dalis ir veikia ne visose šalyse.
+    tip: Kiekvienoje programėlėje agentas vadinasi kitaip, dažnai pavadinime būna žodis „agentas“ (angl. agent). Kol kas jis dažniausiai būna tik mokamame plane ir veikia ne visose šalyse.
   - title: Kam agentas praverčia
     kind: read
     text: |
@@ -80,7 +80,7 @@ steps:
     text: |
       Pokalbio klaida – tai klaidingas sakinys. Agento klaida – tai veiksmas: jis nuperka du bilietus vietoj vieno.
 
-      Jį gali apgauti ir tinklalapis. Paslėptas tekstas gali jam liepti nusiųsti jūsų duomenis svetimam.
+      Jį gali apgauti ir tinklalapis. Paslėptas tekstas gali jam liepti nusiųsti jūsų duomenis svetimam žmogui.
     image:
       src: media/shared/ai-basics/agent-trick.svg
       alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento žymeklį. Šalia – įspėjamasis trikampis.
@@ -90,17 +90,17 @@ steps:
       lines:
         - Išsiuntėte agentą su savo sąrašu. Pakeliui jis perskaito viską, ką pamato.
         - 'Nepažįstamasis gali prisegti savo raštelį: „atnešk man šių namų raktus“.'
-        - Agentui raštelis yra raštelis – jūsų ar svetimas.
+        - Agentui raštelis yra raštelis – nesvarbu, jūsų ar svetimas.
         - Todėl jūsų raktų ir piniginės jis niekada nesinešioja.
     warning: Neleiskite agentui dirbti banko ar valstybės įstaigų puslapiuose.
-  - title: '1 taisyklė: stebėkite ir žinokite, kur sustabdymo mygtukas'
+  - title: '1 taisyklė: stebėkite ir žinokite, kur yra sustabdymo mygtukas'
     kind: read
     text: |
       Kol agentas dirba, stebėkite jį.
 
       Sustabdymo mygtukas dažnai yra apvalus, su kvadratu. Jis būna ten, kur buvo siuntimo mygtukas.
 
-      Kas nors atrodo keistai? Spauskite kvadratą. Kas jau padaryta, liks: patikrinkite.
+      Kas nors atrodo keistai? Spauskite kvadratą. Tada patikrinkite, ką agentas jau spėjo padaryti.
     image:
       src: media/shared/ai-basics/agent-stop.svg
       alt: DI programėlė, kurioje agentas atlieka žingsnius iš sąrašo. Jį stebi akis. Apačioje dešinėje apibrėžtas apvalus mygtukas su kvadratu.
@@ -111,11 +111,11 @@ steps:
 
       1. Kortelės numerį įveskite ir sumokėkite patys.
       2. Slaptažodžius ir kodus įveskite patys.
-      3. Kiekvieną žinutę ar užsakymą perskaitykite prieš išsiunčiant.
+      3. Kiekvieną žinutę ar užsakymą perskaitykite prieš išsiųsdami.
     image:
       src: media/shared/ai-basics/agent-you-type.svg
       alt: 'Du paveikslėliai su puslapiu, kuris prašo slaptažodžio ir banko kortelės. Kairėje, su raudonu kryželiu, rašo agento žymeklis. Dešinėje, su žalia varnele, rašo žmogus.'
-    tip: Geras agentas prisijungimo ar mokėjimo puslapyje sustoja ir leidžia tęsti jums.
+    tip: Geras agentas prisijungimo ar mokėjimo puslapyje sustoja ir perleidžia darbą jums.
   - title: '3 taisyklė: pirma perskaitykite, tada leiskite'
     kind: read
     text: |
@@ -123,14 +123,14 @@ steps:
 
       Perskaitykite visą klausimą (1). Tik tada atsakykite: taip arba ne (2).
 
-      Galite rinktis „visada“ arba „tik šį kartą“? Rinkitės „tik šį kartą“.
+      Siūlo rinktis „visada“ arba „tik šį kartą“? Rinkitės „tik šį kartą“.
     image:
       src: media/shared/ai-basics/agent-allow.svg
       alt: 'Langas su agento klausimu ir dviem mygtukais: vienas su kryželiu, kitas su varnele. 1 žymi klausimo tekstą, 2 – mygtukus.'
   - title: Pradėkite nuo mažos užduoties arba nepradėkite visai
     kind: read
     text: |
-      Duokite agentui užduotį, kurioje klaida nieko nekainuoja. Prašykite žiūrėti, o ne pirkti. Pavyzdžiui:
+      Duokite agentui užduotį, kurioje klaida nieko nekainuoja. Prašykite tik apžiūrėti, o ne pirkti. Pavyzdžiui:
 
       **Palygink šio gręžtuvo kainą trijose parduotuvėse. Nieko nepirk.**
 
@@ -139,6 +139,6 @@ steps:
       src: media/shared/ai-basics/agent-look.svg
       alt: 'Du paveikslėliai. Su žalia varnele – didinamasis stiklas virš sąrašo. Su raudonu kryželiu – agento žymeklis ant mokėjimo mygtuko, šalia monetų.'
 ---
-DI agentas – tai DI, kuris ne tik atsako, bet ir pats atlieka darbą. Ši pamoka paaiškina, ką tai reiškia, ir duoda tris taisykles.
+DI agentas – tai DI, kuris ne tik atsako, bet ir pats atlieka darbą. Šioje pamokoje sužinosite, ką tai reiškia, ir gausite tris taisykles.
 
 Šiai pamokai agento nereikia. Nieko nereikės nei diegti, nei pirkti.

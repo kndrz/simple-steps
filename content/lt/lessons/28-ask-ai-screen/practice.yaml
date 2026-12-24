@@ -32,6 +32,6 @@ check:
       - text: Klausiate dar kartą be kopijos. DI svetainę jau žino.
         why: DI matė tik seną puslapį. Jis nežino, kad ekranas pasikeitė.
       - text: Pradedate iš naujo nuo svetainės pirmo puslapio.
-        why: Nereikia. Užtenka naujos puslapio, kuriame esate, kopijos.
+        why: Nereikia. Užtenka naujos to puslapio, kuriame esate dabar, kopijos.
 
 own: Kai kitą kartą įstrigsite svetainėje ar programėlėje, padarykite to ekrano kopiją. Paklauskite DI, ką spausti.

@@ -2,13 +2,13 @@
 # Translating: translate the words; keep the order of the answers, right: and the picture file. The bold
 # words are this website's own: write them as the steps of your lesson do (from locales/<lang>.json).
 check:
-  - question: You pressed **Open lt.wikipedia.org** and the lesson is gone. Where is it?
+  - question: You pressed **Open wikipedia.org** and the lesson is gone. Where is it?
     answers:
       - text: Still open. I press the tabs button and pick the lesson.
         right: true
         why: The button opens the website in a new tab, and the lesson stays in its own tab.
       - text: It closed. I start again.
-        why: Nothing closed. The lesson waits in its own tab.
+        why: Nothing closed. The lesson is still open in its own tab. Press the tabs button to find it.
       - text: The other website replaced it.
         why: The other website opened next to it, in a new tab. The lesson stayed.
   - question: A step is not clear, and you are stuck. What do you do?
@@ -18,12 +18,12 @@ check:
     answers:
       - text: Press **Stuck?** at the top.
         right: true
-        why: It holds help for this step, a ready question for AI and a way to send the step to a person.
+        why: It gives help with this step, a ready question for AI and a way to send it to a person.
       - text: Close the website. Something must be broken.
-        why: Nothing here can break. **Stuck?** at the top gets you help.
+        why: You can't break anything here. Press **Stuck?** at the top to get help.
       - text: Wait. Help pops up after a while.
         why: Nothing here pops up by itself, and nothing has a timer. Press **Stuck?** at the top.
-  - question: Yesterday you stopped halfway. Today you open the website on the same phone or computer. How do you carry on with the lesson?
+  - question: Yesterday you stopped halfway. Today you open the website on the same phone or computer. How do you continue the lesson?
     answers:
       - text: On the home page, press **Continue where you stopped**.
         right: true

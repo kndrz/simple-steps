@@ -17,7 +17,7 @@ order: 26
 group: life
 reviewed: 2026-12-23
 title: Nusipirkite kino bilietą internetu
-summary: Ekrano kopija, klausimas DI, paspaudžiate, ką jis sako. Taip žingsnis po žingsnio iki bilieto.
+summary: Padarote ekrano kopiją, paklausiate DI ir paspaudžiate, ką jis sako. Taip žingsnis po žingsnio – iki bilieto.
 minutes: 10
 recipe: how-to
 level: confident
@@ -29,7 +29,7 @@ country:
 short:
   - Atsidarykite kino svetainę. Neaišku, ką spausti? Padarykite ekrano kopiją.
   - 'Paspauskite **Atidaryti chatgpt.com**, pridėkite kopiją ir paklauskite: „Ką spausti toliau? Sakyk po vieną žingsnį.“'
-  - Paspauskite tai, ką DI įvardijo. Vėl neaišku? Nauja kopija, tas pats klausimas.
+  - Paspauskite tai, ką įvardijo DI. Vėl neaišku? Padarykite naują kopiją ir paklauskite to paties.
   - Puslapio su kortelės numeriu ar banko kodais DI nesiųskite.
   - Bilietas ateina el. paštu. Kine parodykite jį telefone.
 open: https://chatgpt.com
@@ -42,13 +42,13 @@ explain:
     - {show: door-open, mark: tick}
   alt: 'Iš kairės į dešinę: jūs, šalia – pagalbininkas, geltonas bilietas ir atviros durys su žalia varnele.'
   lines:
-    - Tai tarsi eiti prie kino kasos su draugu, kuris čia jau buvęs.
+    - Tai tarsi eiti prie kino kasos su draugu, kuris čia jau buvo.
     - Jūs sakote, ką matote. Jis sako, ką daryti toliau.
     - Filmą renkatės ir mokate jūs.
 steps:
   - title: Pažiūrėkite, kaip DI padeda
     kind: read
-    text: Įstrigote kino svetainėje? Ekrano kopija, klausimas, ir DI pasako, ką spausti.
+    text: Įstrigote kino svetainėje? Ekrano kopija, vienas klausimas – ir DI pasako, ką spausti.
     example:
       app: ChatGPT
       turns:
@@ -63,7 +63,7 @@ steps:
   - title: Pasipraktikuokite išgalvotame kine
     kind: do
     text: |
-      Ekrano kopija, klausimas DI, tada paspauskite, ką jis sako. Čia nieko nemokate.
+      Padarykite ekrano kopiją, paklauskite DI ir paspauskite, ką jis sako. Čia nieko nemokėsite.
   - title: Atsidarykite kino svetainę
     kind: do
     open: {url: https://forumcinemas.lt/lt/, name: Forum Cinemas}
@@ -75,34 +75,34 @@ steps:
       src: media/shared/tickets/film-time.svg
       alt: 'Kino svetainė telefone, dešinėje padidinta. 1 – diena dienų juostoje, 2 – filmo plakatas, 3 – seanso laikas 18:30.'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Kitas kino teatras? Tinka bet kurio svetainė, eiga ta pati.
+    tip: Einate į kitą kino teatrą? Tinka bet kurio svetainė, eiga ta pati.
   - title: Paklauskite DI, ką spausti
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Pridėkite ekrano kopiją ir nusiųskite šį klausimą.
     prompt: Noriu nusipirkti bilietą į kiną. Nuotraukoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite kopiją, įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite kopiją, įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
-    tip: 'Kompiuteryje pirma įklijuokite kopiją: spustelėkite laukelį, Ctrl ir V („Mac“ – Cmd ir V). Tik tada kopijuokite klausimą.'
+    tip: 'Kompiuteryje pirma įklijuokite kopiją: spustelėkite laukelį ir paspauskite Ctrl ir V („Mac“ kompiuteryje – Cmd ir V). Tik tada kopijuokite klausimą.'
   - title: Darykite, ką sako DI
     kind: do
     tabOf: 3
     text: |
       Kino skirtuke paspauskite tai, ką įvardijo DI. Pavyzdžiui, laisvą vietą (1), tada pirkimo mygtuką (2).
 
-      Naujas puslapis, vėl neaišku? Nauja kopija, tas pats klausimas. Pirkti šiandien nebūtina.
+      Atsivėrė naujas puslapis ir vėl neaišku? Nauja kopija, tas pats klausimas. Pirkti šiandien nebūtina.
     image:
       src: media/shared/tickets/seats.svg
       alt: 'Salės planas telefone, dešinėje padidintas. Viršuje – ekranas, po juo – vietų eilės, užimtos pilkos. 1 – dvi laisvos vietos greta, 2 – tamsus pirkimo mygtukas.'
     warning: Puslapio su kortelės numeriu ar banko kodais DI nesiųskite. Ten klauskite žodžiais.
-    tip: Nusipirkote? Bilietas ateina el. paštu, kine parodykite jį telefone. Laiško nėra? Pažiūrėkite brukalo aplanke.
+    tip: Nusipirkote? Bilietą gausite el. paštu, kine parodykite jį telefone. Laiško nėra? Pažiūrėkite brukalo aplanke.
 ---
-Taip pat perkami koncerto, teatro ir autobuso bilietai.
+Taip pat galite nusipirkti koncerto, spektaklio ar autobuso bilietą.
 
-Paveikslėliuose – bendri piešiniai be užrašų. Tikra svetainė atrodys kiek kitaip, o eiga bus panaši.
+Paveikslėliuose – bendri piešiniai be užrašų. Tikra svetainė atrodys kiek kitaip, bet eiga bus panaši.
 
 DI pataria, ką spausti. Ką pirkti ir ar mokėti, sprendžiate jūs.

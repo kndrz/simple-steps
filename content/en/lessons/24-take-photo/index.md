@@ -47,7 +47,7 @@ steps:
     text: Put a bill or a manual by a window. Hold the phone straight above the sheet so all of it fits. Press the big round button.
     image:
       src: media/shared/basics/camera-shutter.svg
-      alt: A camera app on a phone, showing a flower in a pot. The big round button at the foot is circled.
+      alt: A camera app on a phone, showing a flower in a pot. The big round button at the bottom is circled.
     tip: The camera is on the home screen or in the list of all apps. The phone asks for permission to use the camera? Allow it.
   - title: Check that it can be read
     kind: do
