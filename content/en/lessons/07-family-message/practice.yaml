@@ -1,23 +1,32 @@
 # "Check yourself" for lesson 7 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example to
 # judge. Translating: translate the words, keep the order of the answers and right:.
-# Jonas is a made-up name: use a name common in your language.
+# Tom is a made-up name: use a name common in your language.
 # No Try it screen: the learner writes the message with a real AI at once (steps 2-4).
 check:
   - question: Which request gives a more personal message?
     answers:
-      - text: Write a thank-you.
+      - text: Write a thank-you message for me.
         why: AI does not know who it is for or what for. You get a message that would fit anyone.
-      - text: Write a short thank-you to my neighbour Jonas, who helped me fix the fence.
+      - text: Write a thank-you to my neighbour Tom for fixing the fence.
         right: true
-        why: It is clear who it is for and what for. The message will be about Jonas and his help.
-      - text: Write something long and beautiful.
+        why: It is clear who it is for and what for. The message will be about Tom and his help.
+      - text: Write a long and very beautiful thank-you.
         why: Long is not the same as personal. Say who the message is for and the occasion.
-  - question: 'AI wrote: “Here is your message: Dear Jonas, thank you for your help! If you like, I can write a funnier one.” What do you send?'
+  - question: 'AI wrote: “Here is your message: Dear Tom, thank you for your help! If you like, I can write a funnier one.” What do you send?'
     answers:
-      - text: Only “Dear Jonas, thank you for your help!” and my name.
+      - text: Only the message itself, and my name.
         right: true
-        why: The words before and after the message are for you, not for Jonas. Your name at the end shows it is from you.
-      - text: All of it, as AI wrote it.
-        why: Jonas would read AI's words to you as well. Keep only the message itself and add your name.
-      - text: I send nothing.
+        why: The words before and after the message are for you, not for Tom. Your name at the end shows it is from you.
+      - text: All of it, word for word, as AI wrote it.
+        why: Tom would read AI's words to you as well. Keep only the message itself and add your name.
+      - text: Nothing. I write my own from scratch.
         why: The message is good. Just delete AI's words and add your name.
+  - question: AI wrote a greeting for a friend, but it is too formal. What do you do?
+    answers:
+      - text: I write “Simpler” in the chat.
+        right: true
+        why: AI remembers the chat and writes a simpler version at once.
+      - text: I write the whole greeting again myself.
+        why: No need. One word in the same chat is enough.
+      - text: I send it as it is. It will do.
+        why: Your friend will feel these are not your words. Ask for a simpler one.

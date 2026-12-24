@@ -86,6 +86,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nufotografuokite kiekvieną sutarties puslapį. DI paminėtus punktus susiraskite lape.
+      Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotraukas, įklijuokite klausimą, tada rodyklę.
     image:
@@ -93,6 +94,5 @@ steps:
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
     tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
-    warning: Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku.
 ---
 Pasirašyti to, ko nesuprantate, neverta. DI padeda suprasti greičiau, bet sprendžiate jūs.

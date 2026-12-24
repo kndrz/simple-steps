@@ -2,7 +2,7 @@
 id: 03-passwords
 status: published
 unverified: "step 3 follows Google's help page (answer 41078, read 2026-12-20): nobody saw the password page and its Change Password button signed in. Signed out, step 3's address opens Google's sign-in page (read 2026-12-24)"
-translatedFrom: {lang: lt, source: "322a37392235", practice: "8c25c1de7f45"}
+translatedFrom: {lang: lt, source: "dafa9f92058f", practice: "8c25c1de7f45"}
 order: 3
 group: safe
 reviewed: 2026-12-24
@@ -58,7 +58,7 @@ steps:
     kind: do
     away: none
     text: |
-      Three or four unrelated words joined with hyphens, without accents. Write it in a notebook you keep at home.
+      Think of three or four unrelated words and join them with hyphens, without accents. Write it in a notebook you keep at home.
     image:
       src: media/shared/safety/password-notebook.svg
       alt: On the left a note with a password is stuck to the screen, which is the wrong way. On the right a notebook with passwords is kept at home.
@@ -67,8 +67,8 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      For Gmail. Make up another password for your bank.
-    there: There, sign in with your old password, type the new one twice and press **Change Password**.
+      This key is for a Gmail account. Make up another password for your bank.
+    there: There, sign in, type the new password twice and press **Change Password**.
     image:
       src: media/shared/safety/password-page.svg
       alt: A computer and a phone at myaccount.google.com, its password page. Two fields for the new password, and under them the button, circled on both.

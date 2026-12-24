@@ -60,7 +60,7 @@ steps:
     kind: do
     away: none
     text: |
-      Trys ar keturi nesusiję žodžiai su brūkšneliais, be lietuviškų raidžių. Užsirašykite sąsiuvinyje, kurį laikote namie.
+      Sugalvokite tris ar keturis nesusijusius žodžius ir sujunkite juos brūkšneliais, be lietuviškų raidžių. Užsirašykite į sąsiuvinį, kurį laikote namie.
     image:
       src: media/shared/safety/password-notebook.svg
       alt: Kairėje lapelis su slaptažodžiu priklijuotas prie ekrano – taip nedarykite. Dešinėje sąsiuvinis su slaptažodžiais laikomas namuose.
@@ -69,8 +69,8 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      Tinka „Gmail“. Bankui sugalvokite kitą slaptažodį.
-    there: Ten prisijunkite senuoju slaptažodžiu, du kartus įrašykite naująjį ir spauskite **Keisti slaptažodį**.
+      Šis mygtukas – „Gmail“ paskyrai. Bankui sugalvokite kitą slaptažodį.
+    there: Ten prisijunkite, du kartus įrašykite naują slaptažodį ir spauskite **Keisti slaptažodį**.
     image:
       src: media/shared/safety/password-page.svg
       alt: 'Kompiuteris ir telefonas, juose myaccount.google.com slaptažodžio puslapis: du laukeliai naujam slaptažodžiui, po jais abiejuose apibrėžtas mygtukas.'

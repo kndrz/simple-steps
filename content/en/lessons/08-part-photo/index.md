@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: "97b3c8e6909c", practice: "86a6c9458981"}
+translatedFrom: {lang: lt, source: "1d923bd1e39b", practice: "86a6c9458981"}
 order: 8
 group: work
 reviewed: 2026-12-24
@@ -76,6 +76,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Take a close photo of the error code or the label. Add the maker to the question.
+      Do not repair gas or electrics yourself. Call a technician.
     prompt: What is this and what does it mean? What can I check myself?
     there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo, paste the question, then the arrow.
     image:
@@ -83,6 +84,5 @@ steps:
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
       marked: [+, Photos, Photo Library]
     tip: ChatGPT says you have reached a limit? Go on tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (iPhone, **Take Photo**).
-    warning: Do not repair gas or electrics yourself. Call a technician.
 ---
 A photo says more than a description. AI looks at it and answers in plain words.

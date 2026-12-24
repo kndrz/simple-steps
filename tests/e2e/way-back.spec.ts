@@ -142,8 +142,8 @@ test('every step after an Open key that goes on in the site\'s tab names that ta
   }
   expect(misses).toEqual([]);
   expect(checked.length, 'lessons 1 and 5 go on in the tabs their keys open').toBeGreaterThan(0);
-  // The review's steps: lesson 1, steps 2 to 8 (the new email address), when the site has that lesson.
-  const email = steps().filter((p) => p.startsWith('lessons/01-email/') && !/\/1\/$/.test(p));
+  // Lesson 1 after its Open key (step 3, Gmail): steps 4 and 5 go on in that tab, when the site has that lesson.
+  const email = steps().filter((p) => /^lessons\/01-email\/(?:[^/]+\/)?[45]\/$/.test(p));
   for (const p of email) expect(checked, p).toContain(p);
 });
 

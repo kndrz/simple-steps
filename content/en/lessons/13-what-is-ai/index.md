@@ -7,7 +7,12 @@
 #   https://help.openai.com/en/articles/7730893-data-controls-faq, https://support.google.com/gemini/answer/13594961
 # - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
 #   window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (the Open key names it).
-# - Step 1: "How long do you boil cepelinai?" asked live 2026-12-24 on chatgpt.com, signed out, in the source
+# - Step 1 in the source language (lt) asks about cepelinai, its national dish; this template asks about potatoes,
+#   which people cook everywhere. The right time: "Cubed starchy potatoes take around 20 to 25 minutes to cook,
+#   including the time they take to come to a boil" (Food Network, How to Boil Potatoes, read 2026-12-24:
+#   https://www.foodnetwork.com/recipes/packages/comfort-foods/easy-comfort-food-recipes/how-to-boil-potatoes).
+#   The wrong answer is made up and stands under "AI app", never under a product's name (builder rule 6).
+# - The lt step 1: "How long do you boil cepelinai?" asked live 2026-12-24 on chatgpt.com, signed out, in the source
 #   language (lt), at 360 x 640 (Chromium set up as a phone, not a real phone). ChatGPT answered right: about 25-35
 #   minutes from when the water boils again and the cepelinai float up. So the wrong answer of step 1 is made up and
 #   stands under "AI app", never under a product's name (builder rule 6).
@@ -21,11 +26,12 @@
 # - 2026-12-24, rewritten (See, Do, Your own, Test): 9 steps, now 3: read, do, read. The theory ("it picks the next
 #   word") is gone; what AI is good and bad at is step 3's two cards; the privacy steps are one line in step 3.
 # Pictures: step 2 is lesson 12's paste Do block, a drawing of ChatGPT in a phone's browser (public/media/shared/chatgpt/).
-# Translating: cepelinai are the source country's national dish, so every learner there can judge the answer. Use a
+# Translating: potatoes are cooked everywhere, so every learner can judge the answer (the lt lesson uses its national
+#   dish, cepelinai). Or use a
 #   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "a55c2abf30bf", practice: "b1ddc251b15e"}
+translatedFrom: {lang: lt, source: "7d1aec12c376", practice: "28a6e7848ea9"}
 order: 13
 group: ai
 title: How far you can trust AI
@@ -48,29 +54,29 @@ explain:
   lines:
     - AI is a stranger at your table who has read almost everything.
     - 'Good company for words: explaining, writing, translating, ideas.'
-    - It never says “I do not know”. Wrong answers sound just as sure.
+    - It rarely says “I do not know”. Wrong answers sound just as sure.
     - Someone at the next table writes down what you say.
 steps:
   - title: AI sounds sure, even when it is wrong
     kind: read
-    text: It sounds sure, but it is not true. Cepelinai boil for about half an hour.
+    text: It sounds sure, but it is not true. Potatoes in pieces need about 20 minutes.
     example:
       app: AI app
       turns:
-        - me: How long do you boil cepelinai?
-        - ai: Boil them for about 10 minutes. When the cepelinai float to the top, they are ready.
+        - me: How long do you boil potatoes cut in pieces?
+        - ai: Boil them for about 5 minutes. When the water boils, they are ready.
   - title: Catch AI making a mistake
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       You know your town better than AI does. Are all five things right?
     prompt: 'What is my town known for? Name five things. My town:'
-    there: There, hold your finger on the box, press **Paste**, add the name of your town, then the arrow.
+    there: There, paste the text, add your town, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: 'All of it right? Ask about something you know even better: your work or a hobby.'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). All of it right? Ask about something you know even better: your work or a hobby.'
   - title: When to trust it, when to check
     kind: read
     text: Do not type passwords, PINs or your ID number into AI.

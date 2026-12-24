@@ -23,6 +23,8 @@ check:
         why: A wrong word changes the question. Fixed, you get what you asked.
       - text: I send it, it will understand.
         why: AI answers what is written. You would get a recipe with sugar.
+      - text: I send it and fix it later.
+        why: The answer would already be with sugar. Fix it before you send.
   - question: You asked ChatGPT without an account. Will you find this chat tomorrow?
     answers:
       - text: No, without an account it is not saved.
@@ -30,3 +32,5 @@ check:
         why: Chats are saved only when you are logged in. The account is free.
       - text: Yes, it stays on the phone.
         why: Without an account the chat is saved nowhere. Log in next time.
+      - text: Yes, if I keep the browser open.
+        why: Without an account the chat can go at any time. With one, it stays.

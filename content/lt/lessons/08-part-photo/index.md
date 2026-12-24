@@ -76,6 +76,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nufotografuokite iš arti klaidos kodą ar lentelę. Prie klausimo prirašykite gamintoją.
+      Dujų ir elektros patys netaisykite. Kvieskite meistrą.
     prompt: Kas tai ir ką tai reiškia? Ką galiu patikrinti pats?
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotrauką, įklijuokite klausimą, tada rodyklę.
     image:
@@ -83,6 +84,5 @@ steps:
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
     tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Nuotraukos dar nepadarėte? Vietoj **Nuotraukos** spauskite **Kamera** („iPhone“ – **Fotografuoti**).
-    warning: Dujų ir elektros patys netaisykite. Kvieskite meistrą.
 ---
 Nuotrauka pasako daugiau nei aprašymas. DI ją apžiūri ir atsako paprastais žodžiais.

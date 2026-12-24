@@ -40,6 +40,7 @@ short:
   - „Gemini“ – bendrovės „Google“ DI programėlė, nemokama.
   - Turite „Gmail“ arba „Android“ telefoną? Vadinasi, „Google“ paskyrą jau turite – ji tinka ir „Gemini“.
   - Klauskite paprastais žodžiais, kaip žmogaus. Svarbią datą ar skaičių pasitikrinkite kitur.
+  - 'Išbandykite: žemiau paspauskite **Atidaryti gemini.google.com**.'
 open: https://gemini.google.com
 explain:
   image: media/shared/explain/counter-second.svg
@@ -77,7 +78,7 @@ steps:
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
     text: |
-      Svarbią datą pasitikrinkite ir kitur.
+      Paklauskite to paties.
     there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: Kada Lietuvoje sodinti česnaką?
     image:
@@ -85,7 +86,7 @@ steps:
       alt: „Gemini“ puslapis, apačioje laukelyje įrašytas klausimas. Rodyklė rodo į apibrėžtą apvalų mygtuką su rodykle laukelio dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
       marked: [rodyklę]
-    tip: 'Įklijuoti kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Atsakymas per ilgas? Parašykite „Trumpiau“.'
+    tip: 'Įklijuoti kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Atsakymas per ilgas? Parašykite „Trumpiau“. Svarbią datą pasitikrinkite ir kitur. Paskui paklauskite apie savo darželį ar daržovę.'
 ---
 Viskas, kas čia aprašyta, nemokama. „Google“ turi ir mokamų planų – jų nereikia.
 

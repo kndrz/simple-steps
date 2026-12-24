@@ -20,3 +20,15 @@ check:
         why: Darbo paskyros pokalbius įmonė gali peržiūrėti. Klauskite savo telefone.
       - text: Taip, jei paskui ištrinsiu.
         why: Įmonė gali pasilikti kopiją. Asmeniškus dalykus klauskite savo telefone.
+  - question: DI skelbime parašė „dviratis kaip naujas“. Jūsų dviratis subraižytas. Ką darote?
+    image:
+      src: media/shared/copilot/send.svg
+      alt: „Copilot“ puslapis, teksto laukelyje parašytas prašymas. Laukelio dešinėje apvalus mygtukas su rodykle.
+    answers:
+      - text: Tuos žodžius ištrinu ir tik tada skelbiu.
+        right: true
+        why: Skelbime turi būti tiesa. Ką DI pridėjo pats, perskaitykite ir pataisykite.
+      - text: Skelbiu, taip greičiau parduosiu.
+        why: Pirkėjas pamatys įbrėžimus ir nusivils. Ištrinkite, kas netiesa.
+      - text: Prašau DI parašyti dar gražiau.
+        why: Gražiau – nebūtinai teisingiau. Ištrinkite, kas netiesa.

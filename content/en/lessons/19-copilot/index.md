@@ -34,7 +34,7 @@
 #   screenshot: capture/manual/ai-providers.md.
 # Translating: the price has no currency and the ad no town; add yours. Write each bold button name as
 # Microsoft's sign-in page shows it in your language.
-translatedFrom: {lang: lt, source: "ef4baaab9cde", practice: "2bf4f4f984c2"}
+translatedFrom: {lang: lt, source: "de84a6cbe801", practice: "453fcc22fa3e"}
 id: 19-copilot
 status: published
 unverified: "copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-24); what follows Continue with Google or Next, and the chat itself, come from Microsoft's help pages; nobody signed in to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
@@ -53,6 +53,7 @@ short:
   - Copilot is an AI app from the company Microsoft. Asking is free.
   - A Google or a Microsoft account works to sign in. You do not need a paid plan.
   - AI sometimes adds things of its own. Read what it wrote before you send it to others.
+  - 'Try it: press **Open copilot.com** below.'
 open: https://copilot.com
 explain:
   image: media/shared/explain/counter-fourth.svg
@@ -81,26 +82,26 @@ steps:
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
-      No need to pay. A Google or a Microsoft account works.
-    there: There, press the round button at the top right, then **Continue with Google**, or type your email and press **Next**.
+      A page “Sign into Copilot” opens. No need to pay: a Google or a Microsoft account works.
+    there: There, press the round button at the top right, then **Continue with Google**.
     image:
       src: third-party/en/19-copilot/2.webp
       alt: Microsoft's page Sign in. The field for an email address is circled; under it, an arrow points at the link Create one! At the bottom, the button Continue with Google is circled.
       marked: [Create one!, Continue with Google]
       credit: Microsoft is a trademark of the Microsoft group of companies.
-    tip: 'Do not press “Download the app”: you do not need the app. No account? Press **Create one!** The chat opens at once? You can ask without signing in too, but nothing is saved.'
+    tip: 'Do not press “Download the app”: you do not need the app. No Google account? Type your email and press **Next**. No account at all? Press **Create one!** and follow the steps Microsoft shows. It is free. The chat opens at once? You can ask without signing in too, but nothing is saved.'
   - title: Ask it yourself
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
-      What AI added by itself, keep only if it is true.
+      Ask for an ad.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: 'Write an ad: selling a bike, used for 2 years, price 120.'
     image:
       src: media/shared/copilot/send.svg
       alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
       marked: [arrow]
-    tip: 'Paste on a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). Selling something else? Change the item and the price, and add your town.'
+    tip: 'Paste on a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). What AI added by itself, keep only if it is true. Selling something else? Change the item and the price, and add your town.'
 ---
 Everything here is free. Microsoft also sells paid plans: you do not need one.
 

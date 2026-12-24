@@ -44,7 +44,7 @@ level: everyday
 teaches: [email-address]
 short:
   - El. pašto adresas – tai jūsų adresas internete. Į jį ateina sąskaitos, prisijungimo kodai ir laiškai.
-  - Turite „Android“ telefoną? „Gmail“ adresą tikriausiai jau turite.
+  - Turite „Android“ telefoną ar kada naudojote „Gmail“? Adresą tikriausiai jau turite.
   - Adresas nemokamas. Sugalvojate jį be lietuviškų raidžių, pridedate slaptažodį – ir jis jūsų.
   - Telefoną laikykite šalia. „Google“ gali atsiųsti kodą SMS žinute – taip patikrina, kad tai jūs.
 explain:
@@ -59,7 +59,10 @@ steps:
   - title: Gal adresą jau turite?
     kind: read
     text: |
-      Turite „Android“ telefoną? „Gmail“ adresą tikriausiai jau turite. Jį parodo programėlė „Gmail“, kai paspaudžiate apskritimą viršuje, dešinėje. Radote adresą? Naujo kurti nereikia.
+      Turite „Android“ telefoną ar kada naudojote „Gmail“? Adresą tikriausiai jau turite. „Gmail“ viršuje, dešinėje, paspauskite apskritimą: ten jūsų adresas. Radote? Naujo nereikia.
+    image:
+      src: media/shared/email/gmail-account.svg
+      alt: 'Telefonas su „Gmail“: viršuje paieškos juosta, po ja laiškų sąrašas. Apibrėžtas apskritimas su žmogaus ženklu viršuje, dešinėje; šalia jis padidintas.'
   - title: Koks adresas tinka?
     kind: read
     text: |
@@ -79,13 +82,13 @@ steps:
     open: {url: https://gmail.com, name: Gmail}
     text: |
       Naują adresą sukursite „Gmail“ puslapyje.
-    there: Ten spauskite **Sukurti paskyrą** (1), **Asmeniniais tikslais**. Įrašykite vardą ir gimimo datą, kaskart – **Kitas**.
+    there: Ten spauskite **Sukurti paskyrą** (1), **Asmeniniais tikslais**, įrašykite vardą ir gimimo datą.
     image:
       src: third-party/lt/01-email/3.webp
       alt: „Google“ prisijungimo puslapis naujame skirtuke, viršuje jo adresas accounts.google.com. Rodyklė rodo į nuorodą „Sukurti paskyrą“, pažymėtą skaičiumi 1.
       credit: Gmail yra Google LLC prekių ženklas.
       marked: [Sukurti paskyrą]
-    tip: Vietoj šio puslapio – paskyrų sąrašas? Pasirinkite naudoti kitą paskyrą, tada **Sukurti paskyrą**. Gimimo datos kiti žmonės nemato.
+    tip: Po kiekvieno puslapio spauskite **Kitas**. Vietoj šio puslapio – paskyrų sąrašas? Pasirinkite naudoti kitą paskyrą, tada **Sukurti paskyrą**. Gimimo datos kiti žmonės nemato.
   - title: Adresas ir slaptažodis
     kind: do
     text: |

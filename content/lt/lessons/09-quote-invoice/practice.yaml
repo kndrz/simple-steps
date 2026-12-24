@@ -4,12 +4,12 @@
 check:
   - question: 'Užrašuose: 960 €, 4 dienos. DI tekste: „690 €, 4 dienos, valymas nemokamai.“ Kiek klaidų?'
     answers:
-      - text: Dvi – kaina ir valymas, kurio nežadėjote.
+      - text: Dvi – kaina ir valymas.
         right: true
         why: 690 vietoj 960 – sukeisti skaitmenys. O valymo užrašuose nebuvo – jį pridėjo DI.
-      - text: Viena.
+      - text: Viena – tik kaina.
         why: Yra dvi. Kaina kita, o valymo jūs nežadėjote.
-      - text: Nė vienos.
+      - text: Nė vienos – viskas sutampa.
         why: 690 – ne 960. Ir valymo užrašuose nebuvo.
   - question: Tekste liko „Gerb. [kliento vardas]“. Ką darote?
     answers:
@@ -18,3 +18,14 @@ check:
         why: DI vardo nežino, todėl palieka vietą laužtiniuose skliaustuose. Užpildykite ją prieš siųsdami.
       - text: Siunčiu. Klientas supras.
         why: Supras, bet atrodys nerūpestingai. Pirma įrašykite vardą.
+      - text: Ištrinu visą kreipinį.
+        why: Be kreipinio laiškas atrodo šaltai. Geriau įrašykite vardą.
+  - question: Kuris prašymas duos tikslesnį pasiūlymą?
+    answers:
+      - text: Parašyk kainos pasiūlymą mano klientui vonios remontui.
+        why: DI nežino jūsų kainos ir terminų, todėl juos sugalvos.
+      - text: 'Iš užrašų: plytelės, 12 kv. m, 960 €, 4 dienos. Nieko nepridėk.'
+        right: true
+        why: Kaina ir terminas – jūsų. DI tik gražiai juos surašo.
+      - text: Parašyk gražų, ilgą ir labai išsamų pasiūlymą.
+        why: Ilgas dar nereiškia tikslaus. Duokite DI savo užrašus.

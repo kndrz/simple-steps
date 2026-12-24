@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-translatedFrom: {lang: lt, source: "2c9745806afe", practice: "f5ac2f3de484"}
+translatedFrom: {lang: lt, source: "4b08aea5701a", practice: "ca20bd4212c9"}
 countryChecked: [step 3 tip]
 order: 9
 group: work
@@ -73,7 +73,7 @@ steps:
     prompt: |
       Bathroom tiles, 12 sq m. Work 960, 4 days. Client buys the tiles. Start on 3 March.
       Write a short, clear price quote for a client.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    there: There, paste the text into the box, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
