@@ -70,7 +70,8 @@ const named = order && open.name ? t('open.named', { name: open.name }) : undefi
     <ExternalLink class="icon" />
   </a>
   {cookieKey && <p class="open-cookies">{t('open.cookies')} <strong>{cookieKey}</strong>.</p>}
-  {then && <p class="open-then"><span class="open-n">3.</span> <Fragment set:html={renderInline(then, lang, 'then')} /></p>}
-  {then && <span class="open-n open-n-back">4.</span>}
+  {/* Numbered only after "1. Copy, 2. Open": a step with no words to copy has nothing to count from. */}
+  {then && <p class="open-then">{order && <span class="open-n">3.</span>} <Fragment set:html={renderInline(then, lang, 'then')} /></p>}
+  {then && order && <span class="open-n open-n-back">4.</span>}
   <WayBack kind="tab" lang={lang} family={family} usual={usual} lead={first ? undefined : t('open.opens')} id="open-back" class="open-back" />
 </div>
