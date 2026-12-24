@@ -12,10 +12,11 @@
 #   a phone shows only „Prisijungti“ / "Log in" at the top right (it opens „Prisijungti arba užsiregistruoti“:
 #   „Tęsti su „Google““, „Tęsti su „Apple““, „Tęsti su telefonu“, an email field, „Tęsti“; no Microsoft);
 #   a computer shows „Prisijungti“ and „Registruotis nemokamai“ / "Sign up for free" (step 2: the drawing's
-#   1 is the computer's „Registruotis nemokamai“, the phone's only key there is „Prisijungti“, so the tip
-#   names both). The dictation bar: a cross at the left, the wave line, the square „Stabdyti įrašymą“ /
-#   "Stop recording", then a blue arrow „Pateikti padiktuotą tekstą“ / "Submit dictation" that sends at
-#   once (step 3 tip).
+#   1 rings „Prisijungti“, the dark key at the top right, the phone's only key there and the left one of
+#   a computer's two; that a computer's „Prisijungti“ opens the same window is not seen: chatgpt.com
+#   answered a script with 403 on 2026-12-24, the phone's does). The dictation bar: a cross at the left,
+#   the wave line, the square „Stabdyti įrašymą“ / "Stop recording", then a blue arrow „Pateikti
+#   padiktuotą tekstą“ / "Submit dictation" that sends at once (step 3 tip).
 # - Read live again 2026-12-24 (a phone-sized browser, 360 x 640, lt-LT, signed out): the cookie window
 #   „Naudojame slapukus“, keys „Atmesti nebūtinus“ / „Priimti visus“; at the top left a round key with two
 #   lines, „Atidaryti šoninę juostą“ (step 4), at the top right the dark „Prisijungti“, whose window has
@@ -76,9 +77,9 @@ steps:
     there: Ten spauskite **Prisijungti** (1), **Tęsti su „Google“** (2) ir pasirinkite savo paskyrą.
     image:
       src: media/shared/chatgpt/sign-up.svg
-      alt: „ChatGPT“ puslapis. 1 – mygtukas viršuje, dešinėje. 2 – atsidaręs langas su trimis prisijungimo būdais ir el. pašto laukeliu. 3 – tamsus mygtukas po juo.
+      alt: „ChatGPT“ puslapis. 1 – tamsus mygtukas viršuje, dešinėje. 2 – atsidariusiame lange pirmasis iš trijų prisijungimo būdų. 3 – tamsus mygtukas po el. pašto laukeliu.
       marked: [Prisijungti, Tęsti su „Google“]
-    tip: Kompiuteryje (1) yra **Registruotis nemokamai**. „Google“ paskyros neturite? Lange įrašykite el. paštą, spauskite **Tęsti** (3) ir įrašykite kodą iš laiško. Siūlo mokamą planą? Jo nereikia.
+    tip: „Google“ paskyros neturite? Lange įrašykite el. paštą, spauskite **Tęsti** (3) ir įrašykite kodą iš laiško. Siūlo mokamą planą? Jo nereikia.
   - title: Paklauskite balsu
     kind: do
     text: |
@@ -94,13 +95,13 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Taip pokalbį rasite ir rytoj.
-    there: Ten spauskite dvi linijas kairėje ir pokalbį. Parašykite klausimą (1), tada rodyklę (2).
+      Šį pokalbį rasite sąraše ir rytoj. Pabandykite dabar.
+    there: Ten kairėje atverkite sąrašą ir pokalbį, parašykite naują klausimą (1), tada rodyklę (2).
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta – po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.
       marked: [rodyklę]
-    tip: Kompiuteryje pokalbių sąrašas matyti kairėje iš karto. Klausimo kartoti nereikia – DI prisimena pokalbį.
+    tip: Telefone sąrašą atveria dvi linijos viršuje kairėje. Kompiuteryje jis matyti kairėje iš karto. Klausimo kartoti nereikia – DI prisimena pokalbį.
 ---
 Viskas, kas čia aprašyta, nemokama. „ChatGPT“ turi ir mokamų planų – jų nereikia.
 
