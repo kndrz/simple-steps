@@ -186,7 +186,7 @@ const extra: ('tabs' | 'tip')[] = [
     <div class="player-top">
       <div class="player-head">
         {/* Sent here from a step of another lesson to learn this first: the way back to that step (src/scripts/detour.ts). */}
-        <DetourBack lesson={lesson.slug} lang={lang} labelLang={labelLang} />
+        <DetourBack lesson={lesson.slug} lang={lang} labelLang={labelLang} trip={position === 1} />
         <p class="lesson-name">{f(lesson.data.title)}</p>
         <!-- "Step 3 of 8" above the stones, so the stones keep one row (tests/e2e/fold.spec.ts). -->
         <div class="step-progress" lang={labelLang}>

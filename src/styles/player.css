@@ -1629,6 +1629,11 @@ main:has(> .player) {
 .detour-back[hidden] {
   display: none;
 }
+.detour-trip {
+  display: block;
+  margin-top: var(--s-1);
+  color: var(--ink);
+}
 
 /* ---- See your own screenshot (src/components/ProofBox.astro) ---- */
 .proof {

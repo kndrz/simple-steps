@@ -26,7 +26,7 @@
 # have them); the key "Continue" is player.didItNext of your locales file.
 id: 28-ask-ai-screen
 status: published
-translatedFrom: {lang: lt, source: "52c6f6bb759e", practice: "f7781278dd17"}
+translatedFrom: {lang: lt, source: "353d4c7cc2bf", practice: "f7781278dd17"}
 order: 28
 group: ai
 reviewed: 2026-12-23
@@ -62,10 +62,10 @@ steps:
     text: |
       Practise right here: this page is the screen you are stuck on.
 
-      Press the power button and the volume down button at the same time, then let go. The screen blinks: the screenshot is saved in your photos.
+      Press the volume down button (1) and the power button (2) at the same time, then let go. The screen blinks: the screenshot is saved in your photos.
     image:
       src: media/shared/basics/screenshot-android.svg
-      alt: The top of an Android phone, seen from the front. Two buttons on its right edge are circled, the lower end of the long volume button and the short power button under it.
+      alt: The top of an Android phone, seen from the front. Two buttons on its right edge are circled, the lower end of the long volume button (1) and the short power button under it (2).
     tip: Nothing happens? Hold the power button for a few seconds, then press **Screenshot**.
   - title: Take a screenshot
     kind: do

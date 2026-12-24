@@ -13,6 +13,12 @@
 #   (https://support.microsoft.com/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec).
 # - „Mac“: „Shift-Command-3“ išsaugo failą; pridėjus „Control“, kopija patenka į iškarpinę
 #   (https://support.apple.com/102646). Visur ta pati „Mac“ kombinacija: 28 pamokoje ir „Įstrigote?“ lange.
+# - „Chromebook“ (patikrinta 2026-12-24): „Ctrl + Show windows“ – viso ekrano kopija; kopijos ir įrašai
+#   „are automatically copied to your clipboard“ ir išsaugomi aplanke „Downloads“
+#   (https://support.google.com/chromebook/answer/10474268). Langų rodymo klavišas – stačiakampis su dviem
+#   brūkšneliais viršutinėje eilėje. Įklijuojama Ctrl + V, kaip „Windows“ kompiuteryje.
+# - „Chromebook“ žingsniai (8, 9) eina pamokos gale: kitų žingsnių numeriai nepasikeitė, todėl STEP_MOVES
+#   eilutės ir serverio migracijos nereikia.
 # - 2 žingsnis: kopiją mokinys pamato šiame puslapyje (proof: true). Telefone – failo pasirinkimas (atsiveria
 #   nuotraukos), kompiuteryje – įklijavimas. Paveikslėlis niekur nesiunčiamas (docs/SECURITY-MODEL.md).
 id: 31-take-screenshot
@@ -26,12 +32,12 @@ minutes: 3
 recipe: how-to
 level: start
 teaches: [screenshot]
-platforms: [android, iphone, windows, mac]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - „Android“ telefone vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.
   - „iPhone“ telefone vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.
-  - „Windows“ kompiuteryje laikydami nuspaustus „Windows“ ir Shift klavišus, paspauskite S, tada pele apveskite ekraną.
-  - „Mac“ kompiuteryje, laikydami Control, Shift ir Cmd, paspauskite 3.
+  - „Windows“ kompiuteryje laikydami „Windows“ klavišą ir Shift, paspauskite S, tada pele pažymėkite ekrano dalį.
+  - „Mac“ kompiuteryje laikydami Control, Shift ir Cmd, paspauskite 3. „Chromebook“ – laikydami Ctrl, paspauskite langų rodymo klavišą.
   - Telefone kopija išsaugoma tarp nuotraukų. Kompiuteryje ją įklijuokite paspaudę Ctrl ir V („Mac“ – Cmd ir V).
 explain:
   diagram: flow
@@ -46,19 +52,19 @@ steps:
     only: [android]
     away: none
     text: |
-      Pabandykite nufotografuoti šį puslapį.
+      Išbandykite čia pat – padarykite šio puslapio kopiją.
 
-      Vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus ir atleiskite. Ekranas mirkteli: kopija išsaugota tarp nuotraukų.
+      Vienu metu paspauskite garsumo mažinimo (1) ir maitinimo (2) mygtukus ir atleiskite. Ekranas mirkteli: kopija išsaugota tarp nuotraukų.
     image:
       src: media/shared/basics/screenshot-android.svg
-      alt: „Android“ telefono viršus iš priekio. Dešiniajame krašte apibrėžti du mygtukai – ilgo garsumo mygtuko apatinis galas ir po juo trumpas maitinimo mygtukas.
+      alt: „Android“ telefono viršus iš priekio. Dešiniajame krašte apibrėžti du mygtukai – ilgo garsumo mygtuko apatinis galas (1) ir po juo trumpas maitinimo mygtukas (2).
     tip: Nieko neįvyko? Kelias sekundes palaikykite nuspaudę maitinimo mygtuką, tada paspauskite **Ekrano kopija**.
   - title: Padarykite ekrano kopiją
     kind: do
     only: [iphone]
     away: none
     text: |
-      Pabandykite nufotografuoti šį puslapį.
+      Išbandykite čia pat – padarykite šio puslapio kopiją.
 
       Vienu metu paspauskite šoninį ir garsumo didinimo mygtukus ir iškart atleiskite. Kopija užėmė visą ekraną? Viršuje paspauskite varnelę, tada **Išsaugoti programoje „Nuotraukos“**.
     image:
@@ -72,18 +78,19 @@ steps:
     only: [windows]
     away: none
     text: |
-      Pabandykite nufotografuoti šį puslapį.
+      Išbandykite čia pat – padarykite šio puslapio kopiją.
 
-      Laikydami nuspaustus „Windows“ ir Shift klavišus, paspauskite S (1). Ekranas pritemsta. Laikydami pelės mygtuką, apveskite puslapį (2) ir atleiskite. Kopiją kompiuteris įsimena pats.
+      Laikydami „Windows“ klavišą ir Shift, paspauskite S (1). Ekranas patamsės. Puslapio kampe nuspauskite pelės mygtuką ir, neatleisdami, tempkite iki priešingo kampo (2). Atleiskite: kopija įsiminta.
     image:
       src: media/shared/basics/screenshot-windows.svg
-      alt: 'Klaviatūra ir ekranas. 1 – apibrėžti klavišai S, Shift ir „Windows“ klavišas su keturiais langeliais. 2 – pritemusiame ekrane pele apvestas plotas, jo kampe apibrėžta rodyklė.'
+      alt: 'Klaviatūra ir ekranas. 1 – apibrėžti klavišai S, Shift ir „Windows“ klavišas su keturiais langeliais. 2 – patamsėjusiame ekrane pele pažymėtas plotas, jo kampe apibrėžta rodyklė.'
+    tip: Ekranas nepatamsėjo? Paspauskite klavišą PrtSc viršutinėje eilėje dešinėje. Patamsėjo – tempkite pele taip pat. Nepatamsėjo – kopija vis tiek įsiminta.
   - title: Padarykite ekrano kopiją
     kind: do
     only: [mac]
     away: none
     text: |
-      Pabandykite nufotografuoti šį puslapį.
+      Išbandykite čia pat – padarykite šio puslapio kopiją.
 
       Laikydami Control, Shift ir Cmd, paspauskite 3. Ekrane niekas nepasikeičia, bet „Mac“ įsimena viso ekrano kopiją.
     image:
@@ -97,7 +104,7 @@ steps:
     text: |
       Paspauskite **Pasirinkti ekrano kopiją**. Telefone atsivers nuotraukos: paspauskite naujausią, ką tik padarytą kopiją.
 
-      Matote šį puslapį? Pavyko.
+      Kopijoje matote šią pamoką? Pavyko.
     image:
       src: media/shared/basics/proof-pick.svg
       alt: 'Ši pamoka telefone. Apibrėžtas didelis geltonas mygtukas su paveikslėlio ženklu – pasirinkti ekrano kopiją.'
@@ -111,7 +118,7 @@ steps:
     text: |
       Laikykite Ctrl ir paspauskite V. Kopija atsiras čia pat.
 
-      Matote šį puslapį? Pavyko.
+      Kopijoje matote šią pamoką? Pavyko.
     image:
       src: media/shared/basics/paste-windows.svg
       alt: Klaviatūra. Apibrėžti du klavišai – Ctrl apačioje kairėje ir V.
@@ -124,10 +131,35 @@ steps:
     text: |
       Laikykite Cmd ir paspauskite V. Kopija atsiras čia pat.
 
-      Matote šį puslapį? Pavyko.
+      Kopijoje matote šią pamoką? Pavyko.
     image:
       src: media/shared/basics/paste-mac.svg
       alt: „Mac“ klaviatūra. Apibrėžti du klavišai – Cmd apačioje ir V.
     tip: Nieko neatsirado? Grįžkite atgal ir dar kartą paspauskite Control, Shift, Cmd ir 3.
+  - title: Padarykite ekrano kopiją
+    kind: do
+    only: [chromebook]
+    away: none
+    text: |
+      Išbandykite čia pat – padarykite šio puslapio kopiją.
+
+      Laikydami Ctrl, paspauskite langų rodymo klavišą viršutinėje eilėje – stačiakampį su dviem brūkšneliais. Apačioje dešinėje trumpam pasirodo maža kopija – ji įsiminta.
+    image:
+      src: media/shared/basics/screenshot-chromebook.svg
+      alt: Kompiuterio klaviatūra. Apibrėžti du klavišai – Ctrl apačioje kairėje ir langų rodymo klavišas viršutinėje eilėje, stačiakampis su dviem brūkšneliais.
+    tip: Nieko neįvyko? Laikykite Ctrl nuspaustą ir langų rodymo klavišą paspauskite dar kartą.
+  - title: Pažiūrėkite savo kopiją
+    kind: do
+    only: [chromebook]
+    away: none
+    proof: true
+    text: |
+      Laikykite Ctrl ir paspauskite V. Kopija atsiras čia pat.
+
+      Kopijoje matote šią pamoką? Pavyko.
+    image:
+      src: media/shared/basics/paste-chromebook.svg
+      alt: Kompiuterio klaviatūra. Apibrėžti du klavišai – Ctrl apačioje kairėje ir V.
+    tip: Nieko neatsirado? Grįžkite atgal ir dar kartą paspauskite Ctrl ir langų rodymo klavišą.
 ---
-Ekrano kopijos telefone lieka tarp kitų nuotraukų. Nereikalingas galite ištrinti.
+Ekrano kopijos telefone lieka tarp kitų nuotraukų. Nereikalingas galite ištrinti. „Chromebook“ kompiuteryje jos lieka aplanke „Atsisiuntimai“.

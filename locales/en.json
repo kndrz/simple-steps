@@ -137,7 +137,7 @@
       "done": "Here is your screenshot. It worked!",
       "alt": "Your screenshot",
       "wrong": "That is not a picture. Take a screenshot first, then try again.",
-      "note": "The picture is shown only here. It is not sent or saved anywhere."
+      "note": "Only you can see it: this site does not send it anywhere."
     },
     "tabTitle": "{site} · {n}/{total} {lesson}",
     "stepOf": "Step\u00a0{n} of\u00a0{total}",
@@ -154,9 +154,10 @@
     "lessonDoneText": "Your progress is saved on this device. You can keep learning whenever you like.",
     "canNow": "You can now:",
     "ownTitle": "Try it on your own",
-    "detourDone": "Back to step {n}",
+    "detourDone": "Back to your lesson (step {n})",
     "detourBackShort": "Back to your lesson",
-    "detourBack": "Back to step {n}: {title}",
+    "detourBack": "Back to “{title}” (step {n})",
+    "detourTrip": "Learn it here, then go back and do it where you got stuck.",
     "nextLesson": "Next lesson: {title}",
     "backToLessons": "Back to all lessons",
     "lessonStart": "Back to the start of the lesson",
@@ -294,6 +295,9 @@
     "ask": "Copy this question.",
     "openAi": "Open {name}. Paste the question, add the screenshot and send.",
     "askText": "I am doing step “{step}” of the lesson “{lesson}”. The picture shows my screen. What do I press next? Tell me one step at a time, in plain words.",
+    "askNoShot": "The screenshot will not work? AI can help without one. Copy this question.",
+    "openAiNoShot": "Open {name}, paste the question and send it. AI will ask which phone or computer you have.",
+    "askTextNoShot": "I am learning to take a screenshot, but it does not work. Ask me which phone or computer I have, then tell me one step at a time, in plain words.",
     "person": "Or ask a person",
     "inStep": "In this step",
     "askAi": "Still not clear? Ask AI",
@@ -301,7 +305,7 @@
     "shotOn": {
       "android": "Android: press the power and volume down buttons at the same time.",
       "iphone": "iPhone: press the side and volume up buttons at the same time.",
-      "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3."
+      "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3. Chromebook: Ctrl and the show windows key."
     }
   },
   "explain": {

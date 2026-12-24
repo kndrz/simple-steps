@@ -137,7 +137,7 @@
       "done": "Štai jūsų ekrano kopija. Pavyko!",
       "alt": "Jūsų ekrano kopija",
       "wrong": "Tai ne paveikslėlis. Pirmiausia padarykite ekrano kopiją, tada bandykite dar kartą.",
-      "note": "Ekrano kopija rodoma tik čia. Ji niekur nesiunčiama ir neišsaugoma."
+      "note": "Kopiją matote tik jūs – ši svetainė jos niekur nesiunčia."
     },
     "tabTitle": "{site} · {n}/{total} {lesson}",
     "stepOf": "Žingsnis\u00a0{n} iš\u00a0{total}",
@@ -154,9 +154,10 @@
     "lessonDoneText": "Pažanga išsaugota šiame įrenginyje. Mokytis toliau galėsite bet kada.",
     "canNow": "Dabar mokate:",
     "ownTitle": "Išbandykite patys",
-    "detourDone": "Grįžti prie {n} žingsnio",
-    "detourBackShort": "Grįžti į ankstesnę pamoką",
-    "detourBack": "Grįžti prie {n} žingsnio: {title}",
+    "detourDone": "Grįžti į savo pamoką ({n} žingsnis)",
+    "detourBackShort": "Grįžti į savo pamoką",
+    "detourBack": "Grįžti į pamoką „{title}“ ({n} žingsnis)",
+    "detourTrip": "Išmokite čia, tada grįžkite ir padarykite tai ten, kur įstrigote.",
     "nextLesson": "Kita pamoka: {title}",
     "backToLessons": "Grįžti į pamokų sąrašą",
     "lessonStart": "Grįžti į pamokos pradžią",
@@ -294,6 +295,9 @@
     "ask": "Nukopijuokite šį klausimą.",
     "openAi": "Atidarykite „{name}“. Įklijuokite klausimą, pridėkite ekrano kopiją ir išsiųskite.",
     "askText": "Darau pamoką „{lesson}“, esu žingsnyje „{step}“. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.",
+    "askNoShot": "Ekrano kopija nepavyksta? DI padės ir be jos. Nukopijuokite šį klausimą.",
+    "openAiNoShot": "Atidarykite „{name}“, įklijuokite klausimą ir išsiųskite. DI paklaus, kokį telefoną ar kompiuterį turite.",
+    "askTextNoShot": "Mokausi padaryti ekrano kopiją, bet nepavyksta. Paklausk, kokį telefoną ar kompiuterį turiu, tada sakyk po vieną žingsnį, paprastais žodžiais.",
     "person": "Arba paprašykite žmogaus pagalbos",
     "inStep": "Šiame žingsnyje",
     "askAi": "Vis dar neaišku? Paklauskite DI",
@@ -301,7 +305,7 @@
     "shotOn": {
       "android": "„Android“: vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.",
       "iphone": "„iPhone“: vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.",
-      "computer": "Kompiuteryje vienu metu paspauskite klavišus. „Windows“: „Windows“ klavišą, „Shift“ ir „S“. „Mac“: „Control“, „Shift“, „Cmd“ ir „3“."
+      "computer": "Kompiuteryje vienu metu paspauskite klavišus. „Windows“: „Windows“ klavišą, „Shift“ ir „S“. „Mac“: „Control“, „Shift“, „Cmd“ ir „3“. „Chromebook“: „Ctrl“ ir langų rodymo klavišą."
     }
   },
   "explain": {

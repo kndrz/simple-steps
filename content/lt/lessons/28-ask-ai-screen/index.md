@@ -60,10 +60,10 @@ steps:
     text: |
       Pasipraktikuokite čia pat: šis puslapis – ekranas, kuriame įstrigote.
 
-      Vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus ir atleiskite. Ekranas mirkteli: kopija išsaugota tarp nuotraukų.
+      Vienu metu paspauskite garsumo mažinimo (1) ir maitinimo (2) mygtukus ir atleiskite. Ekranas mirkteli: kopija išsaugota tarp nuotraukų.
     image:
       src: media/shared/basics/screenshot-android.svg
-      alt: „Android“ telefono viršus iš priekio. Dešiniajame krašte apibrėžti du mygtukai – ilgo garsumo mygtuko apatinis galas ir po juo trumpas maitinimo mygtukas.
+      alt: „Android“ telefono viršus iš priekio. Dešiniajame krašte apibrėžti du mygtukai – ilgo garsumo mygtuko apatinis galas (1) ir po juo trumpas maitinimo mygtukas (2).
     tip: Nieko neįvyko? Kelias sekundes palaikykite nuspaudę maitinimo mygtuką, tada paspauskite **Ekrano kopija**.
   - title: Padarykite ekrano kopiją
     kind: do

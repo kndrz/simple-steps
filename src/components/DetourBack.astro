@@ -17,8 +17,10 @@ interface Props {
   labelLang?: string;
   /** The end of the lesson: the key to press next. */
   main?: boolean;
+  /** The first step: one line under the key says what the side trip is for (review round 2). */
+  trip?: boolean;
 }
-const { lesson, lang, labelLang, main = false } = Astro.props;
+const { lesson, lang, labelLang, main = false, trip = false } = Astro.props;
 const t = makeT(lang);
 /** Only a lesson some step or "Stuck?" sends learners to has the key (lesson 0's pages, photographed for its pictures, stay as they are). */
 const target = await isDetourTarget(lang, lesson);
@@ -30,6 +32,7 @@ const target = await isDetourTarget(lang, lesson);
   <a class="button button-secondary button-small" href="#">
     <ArrowLeft class="icon icon-dir" /><span data-text={main ? t('player.detourBack', { n: '{n}', title: '{title}' }) : t('player.detourBackShort')}></span>
   </a>
+  {trip && !main && <span class="detour-trip">{t('player.detourTrip')}</span>}
 </p>
   )
 }
