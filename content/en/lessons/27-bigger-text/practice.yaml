@@ -1,95 +1,26 @@
-# "Try it" and "Check yourself" for lesson 27 (docs/LESSONS.md, "Try it").
-# The practice is the same for an Android phone and an iPhone: find the line about the screen, then the line about
-# the size of the words. Its words are the systems' own where both share them (Android: packages/apps/Settings,
-# values/strings.xml; iPhone: iOS 26.7.1, applelocalization.com): Wi-Fi, Notifications, Battery, and Display, the
-# start of the iPhone's Display & Brightness, then the iPhone's Text Size. The feedback names the other phone's
-# word for each line (Android: Font size).
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:) and icon:. Take the line
-# names from the same sources. The copy has no slider (the line Size stands in its place), so the last task is
-# a question.
-try:
-  step: 1
-  screen: settings
-  words:
-    pages:
-      - id: settings
-        title: Settings
-        rows:
-          - id: wifi
-            name: Wi-Fi
-            icon: wifi
-          - id: notifications
-            name: Notifications
-            icon: bell
-          - id: display
-            name: Display
-            icon: sun
-          - id: battery
-            name: Battery
-            icon: battery
-      - id: display-page
-        title: Display
-        rows:
-          - id: text-size
-            name: Text Size
-            icon: a-large-small
-      - id: size-page
-        title: Text Size
-        rows:
-          - id: size
-            name: Size
-            value: Small
-  tasks:
-    - do: tap
-      target: display
-      show: settings
-      ask: The words on this phone are too small. Press the line about the screen, **Display**.
-      feedback:
-        right: The page about the screen opens. On an iPhone this line is **Display & Brightness**.
-        again: Look for the line with a sun, **Display**.
-        hint: It is the third line, with a sun.
-    - do: tap
-      target: text-size
-      show: display-page
-      ask: Press the line about the size of the words, **Text Size**.
-      feedback:
-        right: The size of the words opens. On an Android phone this line is **Font size**.
-        again: Look for the line with two letters A.
-        hint: It is the only line on this page, with two letters A.
-    - do: choose
-      show: size-page
-      ask: On a real phone, a slider stands here. Which way do you drag it to make the words bigger?
-      options:
-        - text: To the right.
-          right: true
-        - text: To the left.
-      feedback:
-        right: To the right the words grow, to the left they shrink.
-        again: The slider goes from small letters on the left to big ones on the right.
-        hint: Drag towards the big letters, to the right.
-  done:
-    text: 'You found the size of the words. Next, for real on your own phone: open **Settings**.'
-    show: size-page
-
+# "Check yourself" for lesson 27 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# example to judge. Translating: translate the words, keep the order of the answers and right:. Take the
+# names of the lines from the same sources as the lesson (Android: Font size).
+# No Try it screen: the learner makes the words bigger on their real phone (steps 2 and 3).
 check:
-  - question: You made the words bigger, but now they are too big. A message no longer fits on the screen. What do you do?
+  - question: You made the words bigger, but a message no longer fits on the screen. What do you do?
     image:
       src: media/shared/basics/text-size-slider.svg
       alt: 'Two phones with a slider between a small and a big letter A. Left: small words, the knob of the slider circled. Right: the knob dragged to the right, the words big.'
     answers:
-      - text: Drag the same slider a little to the left.
+      - text: Drag the same slider to the left.
         right: true
         why: The slider works both ways. Stop where reading is comfortable.
       - text: Nothing. Bigger words cannot be made smaller again.
         why: They can. The same slider goes both ways.
       - text: Turn the phone off and on again.
         why: That changes nothing. The slider in Settings sets the size of the words.
-  - question: You changed the size of the words in Settings. Where are the words bigger now?
+  - question: The settings on your neighbour's phone look quite different. How do you find the size of the words?
     answers:
-      - text: In messages, in Settings and in most apps.
+      - text: At the top of Settings, I press the magnifying glass and type “Font size”.
         right: true
-        why: The setting is for the whole phone. Only a few apps choose the size themselves.
-      - text: Only in Settings.
-        why: Settings is only where you change it. It holds in messages and in most apps too.
-      - text: Only on this website.
-        why: The website has nothing to do with it. You changed the size for the whole phone.
+        why: The search finds the line, however the phone maker arranged the settings.
+      - text: I press one line after another until I find it.
+        why: That takes long and it is easy to get lost. The search finds the line at once.
+      - text: I can't. Every phone needs a lesson of its own.
+        why: It doesn't. The search in Settings works on almost every phone.

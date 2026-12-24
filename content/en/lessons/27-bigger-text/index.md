@@ -9,25 +9,31 @@
 # - iPhone: Settings > Display & Brightness > Text Size, drag the slider; larger still: Settings > Accessibility >
 #   Display & Text Size > Larger Text (https://support.apple.com/102453, page dated 2023-08-22). The words are
 #   those of iOS 26.7.1 (applelocalization.com), with "Larger Accessibility Sizes" for the switch.
-# Every picture is a drawing without words, shared by all languages (media/shared/basics/).
+# - Samsung: Settings > Display > Font size and style, slider (Samsung's support pages, read 2026-12-24). A search
+#   for "Font size" finds that line too: its name starts with those words. Not yet tried on a real Samsung or
+#   plain Android phone.
+# - 2026-12-24, trimmed ("See, Do, Your own, Test"): 5 -> 3 steps. No Try it (it drilled Display > Text Size,
+#   while a real Android phone needs Font size), no step of its own to open Settings, the long iPhone extra is
+#   step 2's tip.
+# Every picture is a drawing without words, shared by all languages (media/shared/basics/). Step 1's
+# text-size-before-after.svg: the same message in small and in big letters (the words drawn as bars).
 # Translating: write the names in bold as your language's phones show them (the two sources above have them).
 id: 27-bigger-text
 status: published
-translatedFrom: {lang: lt, source: "8d8cd3a70bb1", practice: "7ea799a7b8bc"}
+translatedFrom: {lang: lt, source: "9a32c304bf52", practice: "ab3329ed8c35"}
 order: 27
 group: device
-reviewed: 2026-12-23
+reviewed: 2026-12-24
 title: Make the words on your phone bigger
-summary: Are the words on your phone too small? Make them bigger in Settings, in a few minutes. Practise first on a copy of a phone's settings.
+summary: Are the words on your phone too small? Make them bigger in Settings, in a few minutes.
 minutes: 3
 recipe: how-to
-practiceFirst: true
 level: start
 teaches: [text-size]
 platforms: [android, iphone]
 short:
   - Open **Settings**, the app with a gear.
-  - On an Android phone, press the magnifying glass, type **Font size** and open that line.
+  - On an Android phone, press the magnifying glass at the top, type **Font size** and open that line.
   - On an iPhone, press **Display & Brightness**, then **Text Size**.
   - Drag the slider to the right and the words grow. Too big? Drag it to the left.
 explain:
@@ -40,56 +46,44 @@ explain:
     - The words are the same. Only the letters are bigger.
     - Fewer lines fit on the screen, so you scroll a little more.
 steps:
-  - title: Practise on a copy of a phone's settings
-    kind: do
-    text: |
-      Try it right away, on a copy of a phone's settings.
-
-      Then the next steps, on your own phone.
-  - title: Open Settings
-    kind: do
-    away: true
-    text: |
-      Now for real. On your phone's home screen, press the gear: **Settings**. Not on the first screen? Swipe to the next one.
+  - title: The same message, before and after
+    kind: read
+    text: On the left, a message in small letters; on the right, the same one in bigger letters. Your phone can do the same.
     image:
-      src: media/shared/basics/home-settings.svg
-      alt: A phone's home screen with app icons. The icon with a gear is circled.
-      marked: [Settings]
-    tip: You can also look in the list of all apps.
-  - title: Search for the font size
+      src: media/shared/basics/text-size-before-after.svg
+      alt: Two phones with the same chat. On the left the letters of the messages are small, an arrow, on the right the same messages in big letters.
+  - title: Make your words bigger
     kind: do
     only: [android]
     away: true
     text: |
-      Each phone maker names the lines its own way, so search. At the top of Settings, press the magnifying glass (1). Type **Font size** and press the line with these words (2).
+      Open **Settings**. At the top, press the magnifying glass (1), type **Font size** and open that line (2). Drag the slider to the right.
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Two Android phones. 1: the search field with a magnifying glass at the top of Settings, circled. 2: after typing, the first line found, circled.'
       marked: [Font size]
-    tip: No search? Look for the line **Display**. The font size is often in there.
-  - title: Open the text size
+      unmarked: {Settings: earlier}
+    tip: Settings is on the home screen or in the list of all apps, the gear. No search? Open the line **Display**. The font size is often in there.
+  - title: Make your words bigger
     kind: do
     only: [iphone]
     away: true
     text: |
-      In Settings, press **Display & Brightness** (1), then **Text Size** (2).
+      Open **Settings**. Press **Display & Brightness** (1), then **Text Size** (2). Drag the slider to the right.
     image:
       src: media/shared/basics/settings-text-size.svg
       alt: 'Two iPhones. 1: in Settings, the line with a sun, circled. 2: on the page that opens, the line under the two small phones, circled.'
       marked: [Display & Brightness, Text Size]
-  - title: Drag the slider
+      unmarked: {Settings: earlier}
+    tip: The slider is at its end and the words are still too small? In Settings, press **Accessibility**, **Display & Text Size**, **Larger Text** and switch on **Larger Accessibility Sizes**. Then drag the slider on that page to the right.
+  - title: 'Open your messages: is it comfortable?'
     kind: do
     away: true
     text: |
-      Put your finger on the knob of the slider (1) and drag it to the right. The words on the screen grow at once.
-
-      Too big? Drag the knob to the left. You can change the size whenever you like.
+      Open your messages and read a little. Too big? Drag the same slider (1) to the left.
     image:
       src: media/shared/basics/text-size-slider.svg
       alt: 'Two phones. Left: small words, and the knob of the slider circled (1), between a small and a big letter A. Right: the knob dragged to the right, the words big.'
-    tip: |
-      On an iPhone the slider is at its end and the words are still too small? In Settings, press **Accessibility**, **Display & Text Size**, **Larger Text** and switch on **Larger Accessibility Sizes**. Then drag the slider on that page to the right.
-
-      A few apps choose the size of their words themselves. There it stays as it was.
+    tip: A few apps choose the size of their words themselves. There it stays as it was. You can change the size whenever you like.
 ---
 The new size holds in messages, in Settings and in most apps.
