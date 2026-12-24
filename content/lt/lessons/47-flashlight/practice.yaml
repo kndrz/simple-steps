@@ -13,19 +13,19 @@ check:
         why: Laukti nereikia. Įsijunkite žibintuvėlį telefone.
   - question: Įjungėte žibintuvėlį, o dabar jo nebereikia. Kaip jį išjungti?
     answers:
-      - text: Išjungti visą telefoną.
+      - text: Išjungiu visą telefoną.
         why: To nereikia. Užtenka paspausti tą patį ženklą.
-      - text: Dar kartą paspausti žibintuvėlio ženklą.
+      - text: Dar kartą paspaudžiu žibintuvėlio ženklą.
         right: true
         why: Taip. Tas pats ženklas įjungia ir išjungia.
-      - text: Palaukti, kol išsijungs pats.
+      - text: Palaukiu, kol išsijungs pats.
         why: Pats jis neišsijungs ir eikvos akumuliatorių. Paspauskite ženklą.
   - question: Braukėte žemyn, bet žibintuvėlio ženklo skydelyje nematote. Ką darote?
     answers:
       - text: Nusprendžiu, kad telefonas jo neturi.
         why: Beveik kiekvienas telefonas jį turi. Ženklas gali būti paslėptas.
-      - text: Perkraunu telefoną.
-        why: To nereikia. Ženklas tiesiog dar nesimato.
-      - text: Braukiu žemyn dar kartą, kad skydelis išsiskleistų visas.
+      - text: Ieškau žibintuvėlio programėlės parduotuvėje.
+        why: Nereikia. Žibintuvėlis jau yra telefone, ženklas tiesiog dar nesimato.
+      - text: Braukiu žemyn dar kartą.
         right: true
-        why: Taip. „Android“ telefone daugiau mygtukų atsiranda braukus antrą kartą.
+        why: Skydelis išsiskleis visas. „Android“ telefone daugiau mygtukų atsiranda braukus antrą kartą.

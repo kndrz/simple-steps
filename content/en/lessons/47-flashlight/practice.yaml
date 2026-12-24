@@ -13,19 +13,19 @@ check:
         why: No need to wait. Turn on the flashlight on your phone.
   - question: You turned on the flashlight and no longer need it. How do you turn it off?
     answers:
-      - text: Switch the whole phone off.
+      - text: I switch the whole phone off.
         why: No need. Pressing the same sign is enough.
-      - text: Press the flashlight sign again.
+      - text: I press the flashlight sign again.
         right: true
         why: Yes. The same sign turns it on and off.
-      - text: Wait until it turns off by itself.
+      - text: I wait until it turns off by itself.
         why: It does not turn off by itself, and it uses up the battery. Press the sign.
   - question: You swiped down, but you see no flashlight sign in the panel. What do you do?
     answers:
       - text: I decide the phone does not have one.
         why: Almost every phone has one. The sign may be hidden.
-      - text: I restart the phone.
-        why: No need. The sign is just not showing yet.
-      - text: I swipe down once more so the whole panel opens.
+      - text: I look for a flashlight app in the store.
+        why: No need. The flashlight is already on the phone; the sign is just not showing yet.
+      - text: I swipe down once more.
         right: true
-        why: Yes. On Android, more keys appear when you swipe a second time.
+        why: The whole panel opens. On Android, more keys appear when you swipe a second time.

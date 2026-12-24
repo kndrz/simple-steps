@@ -27,7 +27,7 @@ short:
 steps:
   - title: Kada to reikia
     kind: read
-    text: Telefonas turi šviesą ant nugarėlės. Ji padės tamsoje rasti rakto skylutę, laiptus ar nukritusį daiktą.
+    text: Telefono nugarėlėje yra lemputė. Ji padės tamsoje rasti rakto skylutę, laiptus ar nukritusį daiktą.
     example:
       call:
         - them: Laiptinėje vėl neveikia šviesa, nieko nematau.
@@ -35,20 +35,22 @@ steps:
   - title: Įjunkite šviesą
     kind: do
     only: [android]
+    away: none
     text: |
       Braukite pirštu nuo pat ekrano viršaus žemyn (1). Paspauskite žibintuvėlio ženklą (2). Išjungsite paspaudę jį dar kartą.
     image:
       src: media/shared/basics/torch-android.svg
-      alt: 'Du „Android“ telefonai. 1 – apibrėžtas ekrano viršus ir rodyklė žemyn. 2 – atsivėrusiame tamsiame skydelyje apibrėžtas mygtukas su žibintuvėlio ženklu.'
+      alt: 'Du „Android“ telefonai. 1 – apibrėžtas ekrano viršus ir rodyklė žemyn. 2 – tamsiame skydelyje apibrėžtas mygtukas su žibintuvėlio ženklu.'
     tip: Ženklo nematote? Braukite žemyn dar kartą, ir skydelis išsiskleis visas.
   - title: Įjunkite šviesą
     kind: do
     only: [iphone]
+    away: none
     text: |
       Braukite pirštu žemyn nuo viršutinio dešiniojo kampo (1). Paspauskite žibintuvėlio ženklą (2). Išjungsite paspaudę jį dar kartą.
     image:
       src: media/shared/basics/torch-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – apibrėžtas viršutinis dešinysis ekrano kampas ir rodyklė žemyn. 2 – atsivėrusiame skydelyje apibrėžtas apvalus mygtukas su žibintuvėlio ženklu.'
+      alt: 'Du „iPhone“ telefonai. 1 – apibrėžtas viršutinis dešinysis ekrano kampas ir rodyklė žemyn. 2 – skydelyje apibrėžtas apvalus mygtukas su žibintuvėlio ženklu.'
     tip: „iPhone“ su apvaliu mygtuku apačioje? Braukite ne žemyn, o aukštyn nuo ekrano apačios.
 ---
-Šviesa dega, kol ją išjungsite. Užrakintame „iPhone“ ekrane žibintuvėlio ženklas yra apačioje kairėje: palaikykite ant jo pirštą.
+Šviesa dega, kol ją išjungsite. Užrakintame „iPhone“ ekrane žibintuvėlio ženklas yra apačioje kairėje: paspauskite jį ir palaikykite.
