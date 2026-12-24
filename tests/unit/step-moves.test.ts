@@ -28,15 +28,22 @@ const lesson = (seenSteps: number[], doneSteps?: number[]): LessonProgress => ({
 });
 const progress = (lessons: Record<string, LessonProgress>): ProgressData => ({ version: 1, lessons, updatedAt: at });
 
-/** A device saved before the moves (no `moves`, numbers as main had them), or after the `moves` it names. */
-function oldDevice(profiles: Record<string, Record<string, LessonProgress>>, moves?: string[]) {
+/**
+ * Rows that rewrote a lesson whole (2026-12-23 on): they wipe its old steps, so the tests of the
+ * earlier rows below treat them as applied already and read only the rows they are about.
+ */
+const REWRITES = STEP_MOVES.filter((m) => /-(rework|pattern)-/.test(m.id)).map((m) => m.id);
+
+/** A device saved before the moves (numbers as main had them; the rewrites count as applied), or after the `moves` it names. */
+function oldDevice(profiles: Record<string, Record<string, LessonProgress>>, given?: string[]) {
+  const moves = [...(given ?? []), ...REWRITES];
   const storage = new MemoryStorage();
   const ids = Object.keys(profiles);
   storage.setItem(
     KEY,
     JSON.stringify({
       version: 1,
-      ...(moves ? { moves } : {}),
+      moves,
       activeProfileId: ids[0],
       profiles: ids.map((id) => ({ id, label: id, emoji: 'cat', createdAt: at })),
       progress: Object.fromEntries(ids.map((id) => [id, progress(profiles[id]!)])),
@@ -65,13 +72,12 @@ describe('step moves on a device saved before them', () => {
     expect(lessons['11-explain-document']).toMatchObject({ seenSteps: [1, 2], doneSteps: [1, 2] });
     // Lessons 10 and 12 got a step and lost it again: back on the numbers the device had.
     expect(lessons['10-client-reply']).toMatchObject({ seenSteps: [1, 2, 3, 4], doneSteps: [1, 2, 3] });
-    // ...and lesson 12 was then rewritten (row 2026-12-pattern-12): every old step went out.
-    expect(lessons['12-scam-check']).toMatchObject({ seenSteps: [], doneSteps: [] });
+    expect(lessons['12-scam-check']).toMatchObject({ seenSteps: [1, 2, 3, 4], doneSteps: [3, 4] });
     // Other lessons stay as they were.
     expect(lessons['01-email']).toEqual(lesson([1, 2, 3], [2, 3]));
     // Written back, with the moves noted.
     const saved = JSON.parse(storage.getItem(KEY)!);
-    expect(saved.moves).toEqual(STEP_MOVES.map((m) => m.id));
+    expect([...saved.moves].sort()).toEqual(STEP_MOVES.map((m) => m.id).sort());
     expect(saved.progress.a.lessons['06-letter-photo'].doneSteps).toEqual([1]);
   });
 
@@ -79,7 +85,7 @@ describe('step moves on a device saved before them', () => {
     const storage = oldDevice({ a: { '10-client-reply': lesson([1, 2, 3, 5], [2, 3]), '12-scam-check': lesson([3, 4], [3, 4]) } }, SAFETY);
     const lessons = new LocalProgressStore('site', storage).get().lessons;
     expect(lessons['10-client-reply']).toMatchObject({ seenSteps: [1, 2, 4], doneSteps: [2] });
-    expect(lessons['12-scam-check']).toMatchObject({ seenSteps: [], doneSteps: [] }); // rewritten since (2026-12-pattern-12)
+    expect(lessons['12-scam-check']).toMatchObject({ seenSteps: [3], doneSteps: [3] });
   });
 
   it('lesson 21: the tick of the one task "Switch it off" (old 9) moves with it to 10, after Edge\'s new step to read (outside review of clarity round 4)', () => {
@@ -164,7 +170,7 @@ describe('step moves on a device saved before them', () => {
     expect(storage.getItem(KEY)).toBe(once);
     expect(lessons['06-letter-photo']?.doneSteps).toEqual([1]);
     expect(lessons['10-client-reply']?.doneSteps).toEqual([1, 2, 3]);
-    expect(lessons['12-scam-check']?.doneSteps).toEqual([]);
+    expect(lessons['12-scam-check']?.doneSteps).toEqual([3, 4]);
   });
 
   it('a device with tick times moves them too', () => {
@@ -265,19 +271,16 @@ describe('moving numbers (pure)', () => {
       '12-scam-check': lesson([3]),
       other: lesson([2]),
     });
-    const all = applyMoves(data, []);
+    const all = applyMoves(data, REWRITES);
     expect(all.lessons).toEqual({
       '06-letter-photo': lesson([1]),
       '10-client-reply': lesson([2]),
-      '12-scam-check': lesson([]),
+      '12-scam-check': lesson([3]),
       other: lesson([2]),
     });
     // After the 2026-12-20 rows, step 2 of lesson 10 and step 3 of lesson 12 are the cover-up steps: they go.
-    expect(applyMoves(data, SAFETY).lessons).toMatchObject({ '10-client-reply': lesson([]), '12-scam-check': lesson([]) });
-    expect(applyMoves(data, ['2026-12-safety-10']).lessons['12-scam-check']).toEqual(lesson([]));
-    // Only the rewrite row left to apply: lesson 12's old steps go, nothing else moves.
-    const allBut = STEP_MOVES.map((m) => m.id).filter((id) => id !== '2026-12-pattern-12');
-    expect(applyMoves(data, allBut).lessons).toEqual({ ...data.lessons, '12-scam-check': lesson([]) });
+    expect(applyMoves(data, [...SAFETY, ...REWRITES]).lessons).toMatchObject({ '10-client-reply': lesson([]), '12-scam-check': lesson([]) });
+    expect(applyMoves(data, ['2026-12-safety-10', ...REWRITES]).lessons['12-scam-check']).toEqual(lesson([3]));
     expect(
       applyMoves(
         data,
