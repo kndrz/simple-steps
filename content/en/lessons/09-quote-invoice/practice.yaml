@@ -1,36 +1,21 @@
-# "Check yourself" for lesson 9 (docs/LESSONS.md, "Try it and Check yourself").
-# Translating: translate the words; keep the order of the answers, right: and the picture files.
+# "Check yourself" for lesson 9 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example to
+# judge. Translating: translate the words, keep the order of the answers and right:.
 # The prices have no currency, as in step 1; add yours.
+# No Try it screen: the learner writes the quote with a real AI at once (steps 2-3).
 check:
-  - question: Your notes say 960. The quote AI wrote says 690. What do you do?
-    image:
-      src: media/shared/chatgpt/answer.svg
-      alt: The ChatGPT page. Your notes are at the top right and, under them, the text AI wrote. The text is circled.
+  - question: 'Your notes: 960, 4 days. AI''s text: “690, 4 days, cleaning free of charge.” How many mistakes?'
     answers:
-      - text: 'Write what to fix, for example: “The price is 960.”'
+      - text: Two, the price and the cleaning you did not promise.
         right: true
-        why: AI writes a new text. Check every number again before you send it.
-      - text: Send it. The client will say if something is wrong.
-        why: The client may be happy to pay 690. Fix it before it goes out.
-      - text: Go with 690. AI is good at sums.
-        why: AI can make mistakes in sums, and it does not know your prices. Your notes count.
-      - text: Fix it later, on the invoice.
-        why: The quote is your word to the client. Fix the number before you send it.
-  - question: The text says [client's name]. What do you do before you send it?
+        why: 690 instead of 960 has two digits swapped. And the cleaning was not in your notes; AI added it.
+      - text: One.
+        why: There are two. The price is different, and you did not promise any cleaning.
+      - text: None.
+        why: 690 is not 960. And the cleaning was not in your notes.
+  - question: The text still says “Dear [client's name]”. What do you do?
     answers:
-      - text: Write the client's name in its place.
+      - text: I write in the client's name.
         right: true
-        why: AI does not know the name, so it leaves a gap in square brackets. Fill in every one.
-      - text: Send it. The client knows their own name.
-        why: True, but a gap in brackets looks careless. Fill in the name first.
-      - text: Ask AI to find the client's name.
-        why: It cannot know it. Write the name yourself, and anything else in [square brackets].
-  - question: A client asks for an invoice. AI can write its text. Who tells you what it must contain?
-    answers:
-      - text: Your accountant or the tax office.
-        right: true
-        why: An invoice has things it must contain. They depend on how your work is registered.
-      - text: AI. It knows all the rules.
-        why: It writes the words well, but the rules depend on your work. Ask your accountant or the tax office.
-      - text: The client who asked for it.
-        why: The client knows what they ordered, not the rules for invoices. Ask your accountant or the tax office.
+        why: AI does not know the name, so it leaves a gap in square brackets. Fill it in before you send it.
+      - text: I send it. The client will understand.
+        why: They will, but it looks careless. Write in the name first.
