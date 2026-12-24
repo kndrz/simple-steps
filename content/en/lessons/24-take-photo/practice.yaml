@@ -20,12 +20,12 @@ check:
         why: In good light the shadow goes, and the amount can be read.
       - text: I make the screen brighter.
         why: A brighter screen does not fix the photo. Take it again in a brighter place.
-  - question: You took a photo of a page. How do you check that it can be read?
+  - question: The photo cut off the edge of the page with its last line. What do you do?
     answers:
-      - text: I open the photo, zoom in and read the smallest line.
+      - text: I take it again so the whole page fits.
         right: true
-        why: If you can read the smallest line, so can another person or AI.
-      - text: I send it and wait to hear back.
-        why: 'That can waste time. Check it yourself before you send it: it takes a few seconds.'
-      - text: I look at the small picture next to the button.
-        why: You cannot read letters in the small picture. Open the photo and zoom in.
+        why: Step back until all four corners of the page fit on the screen. Then take the photo.
+      - text: I send it as it is. The last line may not matter.
+        why: The last line often holds the total or a signature. Take it again so the whole page fits.
+      - text: I type that line in a separate message.
+        why: That is easy to get wrong. It is quicker to take the photo again so the whole page fits.

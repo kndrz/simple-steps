@@ -46,7 +46,7 @@ steps:
     only: [android]
     away: none
     text: |
-      Pabandykite su šiuo puslapiu.
+      Išbandykite čia pat: padarykite šio puslapio kopiją.
 
       Vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus ir atleiskite. Ekranas mirkteli: kopija jau jūsų nuotraukose.
     image:
@@ -58,7 +58,7 @@ steps:
     only: [iphone]
     away: none
     text: |
-      Pabandykite su šiuo puslapiu.
+      Išbandykite čia pat: padarykite šio puslapio kopiją.
 
       Vienu metu paspauskite šoninį ir garsumo didinimo mygtukus ir iškart atleiskite. Kopija užėmė visą ekraną? Viršuje paspauskite varnelę, tada **Išsaugoti programoje „Nuotraukos“**.
     image:
@@ -72,7 +72,7 @@ steps:
     only: [windows]
     away: none
     text: |
-      Pabandykite su šiuo puslapiu.
+      Išbandykite čia pat: padarykite šio puslapio kopiją.
 
       Laikykite „Windows“ klavišą ir Shift ir paspauskite S (1). Ekranas pritemsta. Laikydami pelės mygtuką, apveskite puslapį (2) ir atleiskite. Kopiją kompiuteris įsimena pats.
     image:
@@ -83,7 +83,7 @@ steps:
     only: [mac]
     away: none
     text: |
-      Pabandykite su šiuo puslapiu.
+      Išbandykite čia pat: padarykite šio puslapio kopiją.
 
       Laikykite Control, Shift ir Cmd ir paspauskite 3. Ekrane niekas nepasikeičia, bet „Mac“ įsimena viso ekrano kopiją.
     image:

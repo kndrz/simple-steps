@@ -17,14 +17,14 @@ check:
         why: The phone saves it as a photo. The newest comes first.
       - text: In your email.
         why: It is not sent by email on its own. It waits in your photos.
-  - question: On your phone you pressed the two buttons, but the screen did not flash. What do you do?
+  - question: You pressed the keys or buttons, but nothing happened. What do you do?
     answers:
-      - text: I decide my phone cannot do it.
-        why: Every phone can. Press both buttons again, at the same time.
-      - text: I take a photo of the screen with another phone.
-        why: You can, but the photo will be blurry. Try the buttons again.
-      - text: I press both buttons again, at the same time.
+      - text: I decide my device cannot do it.
+        why: Every phone and computer can. Press them again, all at the same time.
+      - text: I switch the device off and on again.
+        why: Nothing is broken, so there is no need to restart. Press them again, all at the same time.
+      - text: I press them again, all together.
         right: true
-        why: The buttons have to be pressed together. It often works on the second or third try.
+        why: They have to be pressed at the same time. It often works on the second or third try.
 
 own: Next time you want to show something on your screen, take a screenshot.

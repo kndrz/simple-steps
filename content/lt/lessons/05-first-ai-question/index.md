@@ -96,8 +96,8 @@ steps:
     there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.
     prompt: Kaip pašalinti kalkes iš virdulio?
     image:
-      src: media/shared/chatgpt/paste-picture.svg
-      alt: '„ChatGPT“ naršyklės lange, viršuje – chatgpt.com. Apibrėžtas teksto laukelis su rodykle dešinėje.'
+      src: media/shared/chatgpt/type.svg
+      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.'
     tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
   - title: 'Parašykite: Trumpiau'
     kind: do

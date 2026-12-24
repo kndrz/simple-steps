@@ -20,14 +20,14 @@ check:
         why: Telefonas kopiją išsaugo kaip nuotrauką. Naujausia būna pirma.
       - text: Laiškuose.
         why: Laiškais ji pati nesiunčiama. Ji laukia nuotraukose.
-  - question: Telefone paspaudėte du mygtukus, bet ekranas nemirktelėjo. Ką darote?
+  - question: Paspaudėte klavišus ar mygtukus, bet nieko neįvyko. Ką darote?
     answers:
-      - text: Nusprendžiu, kad mano telefonas to nemoka.
-        why: Moka kiekvienas telefonas. Paspauskite abu mygtukus dar kartą, tuo pačiu metu.
-      - text: Fotografuoju ekraną kitu telefonu.
-        why: Galima, bet nuotrauka bus neryški. Pabandykite mygtukus dar kartą.
-      - text: Paspaudžiu abu mygtukus dar kartą, tuo pačiu metu.
+      - text: Nusprendžiu, kad mano įrenginys to nemoka.
+        why: Moka kiekvienas telefonas ir kompiuteris. Paspauskite dar kartą, visus tuo pačiu metu.
+      - text: Išjungiu ir vėl įjungiu įrenginį.
+        why: Nieko nesugedo, perkrauti nereikia. Paspauskite dar kartą, visus tuo pačiu metu.
+      - text: Paspaudžiu juos dar kartą, visus kartu.
         right: true
-        why: Mygtukus reikia paspausti vienu metu. Dažnai pavyksta iš antro ar trečio karto.
+        why: Juos reikia paspausti tuo pačiu metu. Dažnai pavyksta iš antro ar trečio karto.
 
 own: Kai kitą kartą norėsite ką nors parodyti ekrane, padarykite ekrano kopiją.

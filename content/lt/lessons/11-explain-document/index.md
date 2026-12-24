@@ -94,8 +94,8 @@ steps:
       4.3. Terminui pasibaigus, sutartis pratęsiama 12 mėnesių, jei klientas prieš 30 dienų raštu nepraneša kitaip.“
     there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.
     image:
-      src: media/shared/chatgpt/paste-picture.svg
-      alt: '„ChatGPT“ naršyklės lange, viršuje – chatgpt.com. Apibrėžtas teksto laukelis su rodykle dešinėje.'
+      src: media/shared/chatgpt/type.svg
+      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.'
     tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
   - title: Parodykite savo sutartį
     kind: do
@@ -105,7 +105,7 @@ steps:
       Nufotografuokite kiekvieną sutarties puslapį. DI paminėtus punktus susiraskite sutartyje.
       Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotraukas, įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), tada **Nuotraukos** (2) ar „iPhone“ – **Nuotraukų biblioteka** (3). Įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
@@ -119,7 +119,7 @@ steps:
       Sutartį gavote el. paštu ar kaip failą? Pridėkite ją. Popierinę nufotografuokite telefonu ir šį žingsnį darykite jame.
       Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
-    there: Ten spauskite pliusą, pasirinkite sutarties failą, tada „Ctrl“ ir „V“ ir „Enter“.
+    there: Ten spauskite pliusą ir pasirinkite failą (dažniausiai jis aplanke **Atsisiuntimai**). Įklijuokite klausimą ir spauskite „Enter“.
     image:
       src: media/shared/chatgpt/paste-picture.svg
       alt: '„ChatGPT“ naršyklės lange, viršuje – chatgpt.com. Apibrėžtas teksto laukelis: jame – pridėto failo paveikslėlis, apačioje kairėje – pliusas.'

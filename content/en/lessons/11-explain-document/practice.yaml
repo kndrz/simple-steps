@@ -23,12 +23,12 @@ check:
       - text: I still show the contract to a lawyer.
         right: true
         why: For a loan or a home, AI does not replace a lawyer, but it can help you prepare your questions.
-  - question: There is a point in the contract you do not understand. What do you do?
+  - question: AI explained the clause, but you still do not understand it. What do you do?
     answers:
-      - text: I take a photo of that point and ask AI to explain it in plain words.
+      - text: I ask for it more simply, with an example.
         right: true
-        why: AI explains it simply, and you read the point again, this time understanding it.
-      - text: I sign. Maybe it is not important.
-        why: A fine or an automatic renewal can hide in a point you do not understand. Asking takes a minute.
-      - text: I look for an explanation on forums.
-        why: Forums talk about other contracts. AI explains your own point.
+        why: AI explains it another way as many times as you need. An example with numbers often helps most.
+      - text: I sign, since AI explained it all.
+        why: You sign, not AI. Only sign what you understand.
+      - text: I stop asking. AI is too hard to follow.
+        why: Write “simpler” or “with an example”, and AI adjusts the answer to you.

@@ -20,12 +20,12 @@ check:
         why: Šviesoje šešėlio neliks ir suma bus įskaitoma.
       - text: Pašviesinu ekraną.
         why: Ekrano šviesumas nuotraukos nepataiso. Fotografuokite dar kartą, šviesesnėje vietoje.
-  - question: Nufotografavote lapą. Kaip patikrinti, ar jį bus galima perskaityti?
+  - question: Nuotraukoje nukirptas lapo kraštas su paskutine eilute. Ką darote?
     answers:
-      - text: Atveriu nuotrauką, padidinu ir perskaitau smulkiausią eilutę.
+      - text: Fotografuoju iš naujo, kad tilptų visas lapas.
         right: true
-        why: Jei smulkiausią eilutę perskaitote jūs, perskaitys ir kitas žmogus ar DI.
-      - text: Siunčiu ir laukiu, ką pasakys.
-        why: Galite sugaišti laiko. Patikrinkite patys prieš siųsdami – tai trunka kelias sekundes.
-      - text: Žiūriu į mažą paveikslėlį šalia mygtuko.
-        why: Mažame paveikslėlyje raidžių neįskaitysite. Atverkite nuotrauką ir padidinkite.
+        why: Atsitraukite, kol visi keturi lapo kampai tilps ekrane. Tada nufotografuokite.
+      - text: Siunčiu taip – paskutinė eilutė gal nesvarbi.
+        why: Paskutinėje eilutėje dažnai būna suma ar parašas. Nufotografuokite, kad tilptų visas lapas.
+      - text: Perrašau tą eilutę žinutėje atskirai.
+        why: Taip lengva suklysti. Greičiau nufotografuoti dar kartą, kad tilptų visas lapas.

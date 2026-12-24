@@ -23,12 +23,12 @@ check:
       - text: Vis tiek parodau sutartį teisininkui.
         right: true
         why: Dėl paskolos ar būsto DI teisininko neatstoja, tik padeda paruošti jam klausimus.
-  - question: Sutartyje yra punktas, kurio nesuprantate. Ką darote?
+  - question: DI paaiškino punktą, bet jūs vis tiek nesuprantate. Ką darote?
     answers:
-      - text: Nufotografuoju tą punktą ir paprašau DI paaiškinti paprastais žodžiais.
+      - text: Paprašau paprasčiau, su pavyzdžiu.
         right: true
-        why: DI paaiškins paprastai, o punktą perskaitysite dar kartą jau suprasdami.
-      - text: Pasirašau. Gal nieko svarbaus.
-        why: Neaiškiame punkte gali slėptis bauda ar pratęsimas. Paklausti užtrunka minutę.
-      - text: Ieškau paaiškinimo forumuose.
-        why: Forume rašo apie kitas sutartis. DI paaiškins būtent jūsų punktą.
+        why: DI paaiškins kitaip tiek kartų, kiek reikia. Pavyzdys su skaičiais dažnai padeda geriausiai.
+      - text: Pasirašau, nes DI juk viską paaiškino.
+        why: Pasirašote jūs, ne DI. Pasirašykite tik tai, ką supratote.
+      - text: Daugiau nebeklausiu – DI kalba per sudėtingai.
+        why: Parašykite „paprasčiau“ arba „su pavyzdžiu“, ir DI pritaikys atsakymą jums.

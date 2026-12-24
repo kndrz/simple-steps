@@ -96,8 +96,8 @@ steps:
     there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then Enter.
     prompt: How do I remove limescale from a kettle?
     image:
-      src: media/shared/chatgpt/paste-picture.svg
-      alt: 'ChatGPT in a browser window, chatgpt.com at the top. The text box with the arrow on its right is circled.'
+      src: media/shared/chatgpt/type.svg
+      alt: 'The ChatGPT page, chatgpt.com in the address bar. Several lines of notes in the grown text field, which is circled. The microphone sign is at its bottom right, next to the round send button.'
     tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
   - title: 'Write: Shorter'
     kind: do
