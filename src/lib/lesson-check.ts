@@ -1157,7 +1157,7 @@ function checkPattern(lesson: Lesson, practice: Practice | undefined, strict: bo
   const walks: { device?: string; steps: number }[] = perDevice.length ? perDevice : [{ steps: lesson.steps.length }];
   const most = walks.reduce((a, b) => (b.steps > a.steps ? b : a));
   const least = walks.reduce((a, b) => (b.steps < a.steps ? b : a));
-  const on = (w: { device?: string }) => (w.device && walks.some((x) => x.steps !== w.steps) ? ` on ${w.device}` : '');
+  const on = (w: { device?: string; steps: number }) => (w.device && walks.some((x) => x.steps !== w.steps) ? ` on ${w.device}` : '');
   const { min, max } = PATTERN.steps;
   if (most.steps > max) {
     off(
