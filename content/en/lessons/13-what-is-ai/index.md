@@ -1,36 +1,47 @@
 ---
-# Facts checked 2026-12-14 on the makers' help pages (not learner text):
+# Facts checked (not learner text):
 # - AI "can produce incorrect or misleading outputs", often called a hallucination:
 #   https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth
-# - On personal plans chats are used to improve the AI by default, and a switch turns that off:
-#   https://help.openai.com/en/articles/7730893-data-controls-faq
-# - "Human reviewers ... review some of the data"; do not enter what a reviewer must not see:
-#   https://support.google.com/gemini/answer/13594961
-# - Cookie window: chatgpt.com, signed out, EU, phone, read 2026-12-19: "We use cookies", keys
-#   **Reject non-essential** / **Accept all**; **Log in** at the top right, no account needed to ask.
-# - Every picture is a wordless drawing shared by all languages (public/media/shared/ai-basics/ and
-#   …/ai/), so there is nothing to capture.
-# Translating: the four app names in step 1 are examples. Keep the ones people in your country use.
+# - What you write goes to the company; on personal plans chats are used to improve the AI by default, and
+#   "Human reviewers ... review some of the data" (step 3's line on passwords, PINs and ID numbers):
+#   https://help.openai.com/en/articles/7730893-data-controls-faq, https://support.google.com/gemini/answer/13594961
+# - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
+#   window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (the Open key names it).
+# - Step 1: "How long do you boil cepelinai?" asked live 2026-12-24 on chatgpt.com, signed out, in the source
+#   language (lt), at 360 x 640 (Chromium set up as a phone, not a real phone). ChatGPT answered right: about 25-35
+#   minutes from when the water boils again and the cepelinai float up. So the wrong answer of step 1 is made up and
+#   stands under "AI app", never under a product's name (builder rule 6).
+# - The right time, read 2026-12-24 in two recipes (not a search summary): LRT's recipe for World Cepelinai Day,
+#   "boil … for 30–40 minutes" (https://www.lrt.lt/en/news-in-english/19/1337712/world-cepelinai-day-how-make-the-potato-royalty-dish-at-home),
+#   and a food expert's tips on alkas.lt, "about half an hour", longer for big ones
+#   (https://alkas.lt/2021/11/02/keletas-gudrybiu-gaminant-cepelinus). Hence "about half an hour" in step 1.
+# - Step 2: its prompt asked live the same day in the source language, with the town Dusetos. ChatGPT searched the
+#   web and listed five things with links: nothing plainly wrong. So step 2 asks the learner to check, it does not
+#   promise a mistake; its tip names a topic the learner knows even better.
+# - 2026-12-24, rewritten (See, Do, Your own, Test): 9 steps, now 3: read, do, read. The theory ("it picks the next
+#   word") is gone; what AI is good and bad at is step 3's two cards; the privacy steps are one line in step 3.
+# Pictures: step 2 is lesson 12's paste Do block, a drawing of ChatGPT in a phone's browser (public/media/shared/chatgpt/).
+# Translating: cepelinai are the source country's national dish, so every learner there can judge the answer. Use a
+#   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "0b85650652e9", practice: "25e8ce363a75"}
-countryChecked: [step 9 tip]
+translatedFrom: {lang: lt, source: "a55c2abf30bf", practice: "b1ddc251b15e"}
 order: 13
 group: ai
-title: What AI is and how far to trust it
-summary: What a chat AI is, what it does well, where it goes wrong and what it does not need from you.
-minutes: 15
+title: How far you can trust AI
+summary: AI sounds sure even when it is wrong. When you can trust it, and what to check.
+minutes: 5
 recipe: understand
 level: confident
 ai-stage: understand
 teaches: [ai-limits, ai-private-data]
 uses: [ask-ai]
-reviewed: 2026-12-14
+reviewed: 2026-12-24
 short:
-  - A chat AI is a program that answers in plain words. It is not a person, and it does not know you.
-  - 'It is good with words: it explains, writes, translates, shortens a long text and gives ideas.'
-  - It can be wrong and still sound sure. Check anything about health, money, law and dates somewhere else.
-  - What you type is sent to the company that makes the app, and it is kept there. There is no need to send AI your passwords or card PINs.
+  - AI sounds sure, even when it is wrong.
+  - 'A greeting, an idea for dinner or a letter explained: a mistake costs nothing.'
+  - 'Medicines, money, dates, phone numbers: check them somewhere else.'
+  - Do not type passwords, PINs or your ID number into AI.
 explain:
   image: media/shared/explain/well-read-stranger.svg
   alt: A person and a helper at a table. Beside the helper, a pile of books. Of its three lines, two have a green tick, one a red cross. At the next table, someone takes notes.
@@ -39,134 +50,38 @@ explain:
     - 'Good company for words: explaining, writing, translating, ideas.'
     - It never says “I do not know”. Wrong answers sound just as sure.
     - Someone at the next table writes down what you say.
-# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
-country:
-  step 9 tip: the codes people sign in and confirm payments with (the bank app, the national e-ID)
 steps:
-  - title: A program you talk to
+  - title: AI sounds sure, even when it is wrong
     kind: read
-    text: |
-      A chat AI, also called a chatbot, is a program. You write a question in plain words, and it writes an answer.
-
-      ChatGPT, Gemini, Claude and Copilot are apps of this kind. They work in much the same way.
-
-      It writes like a person, but it is not one.
-    image:
-      src: media/shared/ai/chat-answer.svg
-      alt: The question at the top right and, under it, the answer from AI. The answer is circled.
-  - title: AI writes the most likely next word
-    kind: read
-    text: |
-      The program has read a huge amount of text and learned which words usually follow each other.
-
-      When you ask, it writes the answer word by word. Each time it picks the most likely word.
-
-      It does not check facts in books. It writes what sounds right. Usually that is true.
-    image:
-      src: media/shared/ai-basics/next-word.svg
-      alt: On the left a pile of sheets with text. On the right an answer being written, with an empty place for the next word. Of three words under it, one is circled.
-    explain:
-      image: media/shared/explain/by-ear.svg
-      alt: A helper plays a guitar and does not look at the music stand behind it. A person listens. Of three notes in the air, two have a green tick and one a red cross.
-      lines:
-        - AI answers the way a practised musician plays by ear.
-        - It has heard so many tunes it knows the likely next note.
-        - It does not read the sheet. Mostly, the tune is right.
-        - A wrong note is played just as surely as the right ones.
-    tip: Many AI apps can also search the internet while they answer. Then they show links, and you can check where the answer comes from.
-  - title: What AI is good at
-    kind: read
-    text: |
-      AI is good with words. It can:
-
-      - Explain a letter or a contract in simple words, or make it shorter.
-      - Write a message, a letter or a price quote, or make one better.
-      - Give ideas for a dinner, a present or a plan.
-    image:
-      src: media/shared/ai-basics/good-at.svg
-      alt: 'Three things with a green tick: a long text made short, a sheet with a pencil, a light bulb.'
-    tip: AI also translates a text and explains a difficult word. Did not understand the answer? Ask again.
-  - title: What AI is bad at
-    kind: read
-    text: |
-      AI is weak where a fact must be exact.
-
-      - Dates, numbers, names, prices, phone numbers. It may invent them.
-      - News. What it learned may be months old.
-      - Your own situation. It does not know your contract, your health or what is new in your town.
-    image:
-      src: media/shared/ai-basics/bad-at.svg
-      alt: 'Three things with a red cross: a calendar with a question mark, a clock with an arrow that points back, a pin on a map.'
-    tip: AI also agrees too quickly. Ask “Am I right?” and it often says yes.
-  - title: AI can be wrong and still sound sure
-    kind: read
-    text: |
-      This is the most important thing to know about AI.
-
-      A wrong answer looks exactly like a right one: just as calm and just as clear. AI rarely says “I do not know”.
-    image:
-      src: media/shared/ai-basics/same-look.svg
-      alt: Two answers that look the same, with an equals sign between them. Under one is a green tick, under the other a red cross.
-    tip: AI does not lie on purpose. It simply cannot tell that it is wrong.
-    warning: An invented law, dose of medicine or phone number looks as real as a true one.
-  - title: Check what matters
-    kind: read
-    text: |
-      The more it matters, the more you check.
-
-      Health, money, law, documents, deadlines: ask a person who knows, or read the official website. That can be a doctor, a pharmacist, your bank or the office that sent the letter.
-    image:
-      src: media/shared/ai/ask-expert.svg
-      alt: A document with a question mark. An arrow points to a person at a desk who answers the question.
-    tip: 'Everyday things need less checking: a greeting, a shopping list, an idea for the weekend.'
-  - title: Test AI on something you know well
+    text: It sounds sure, but it is not true. Cepelinai boil for about half an hour.
+    example:
+      app: AI app
+      turns:
+        - me: How long do you boil cepelinai?
+        - ai: Boil them for about 10 minutes. When the cepelinai float to the top, they are ready.
+  - title: Catch AI making a mistake
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**. No account is needed.
-
-      In the field, ask about something you know well. For example: **How do I change a car tire?** Then press the arrow.
-
-      Read the answer slowly. What is right? What is missing? What is wrong?
+      You know your town better than AI does. Are all five things right?
+    prompt: 'What is my town known for? Name five things. My town:'
+    there: There, hold your finger on the box, press **Paste**, add the name of your town, then the arrow.
     image:
-      src: media/shared/chatgpt/phone-send.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top, with a question typed in the text field. Enlarged on the right: the round send button with the arrow is circled.'
-    tip: The topic can be your work, your town or your hobby. The answer shows how far to trust AI on things you do not know.
-  - title: Where your words go
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
+      marked: [Paste]
+    tip: 'All of it right? Ask about something you know even better: your work or a hobby.'
+  - title: When to trust it, when to check
     kind: read
-    text: |
-      What you type does not stay on your device. It is sent to the company that makes the app, and it is kept there.
-
-      People at the company may read some chats.
-    image:
-      src: media/shared/ai-basics/stored.svg
-      alt: A phone with a message. An arrow points to the company's computers, where the same message is kept. An eye looks at it.
-    explain:
-      diagram: flow
-      parts:
-        - you
-        - {show: mail-open, look: amber}
-        - someone
-        - archive
-      alt: 'From left to right: you, an open yellow letter, a person at the company reading it, and a filing box where it stays.'
-      lines:
-        - What you type is an open letter, not a sealed one.
-        - It travels to the company, and people there can read it.
-        - Then it is filed, and it stays in the drawer.
-    tip: Many apps also use your chats to teach their AI. You can switch that off in the settings. Each app's own lesson shows how, for example “Start with ChatGPT”.
-  - title: What AI does not need
-    kind: read
-    text: |
-      To answer you, AI needs none of these:
-
-      - Your passwords, PINs and codes from your bank or an app.
-      - Your bank card number.
-      - Your ID number, or a photo of your ID.
-    image:
-      src: media/shared/ai-basics/never-type.svg
-      alt: 'Three things with a red cross: a key with a password, a bank card with its code, an identity document with its number.'
-    tip: Most important are the codes you sign in and confirm payments with. They come from your bank's app or your electronic ID.
+    text: Do not type passwords, PINs or your ID number into AI.
+    compare:
+      - text: A greeting, an idea for dinner, a letter explained
+        why: A mistake costs nothing.
+        good: true
+      - text: Medicines, money, dates, phone numbers
+        why: 'A mistake costs you. Check somewhere else: at the pharmacy, with the bank, on the official website.'
+        good: false
 ---
-A chat AI answers almost any question in a few seconds. This lesson explains in plain words what it is, when to trust it and when not.
+AI answers almost any question in a few seconds. Mostly right, but not always.
 
-There is one thing to try, in step 7. The rest is for reading.
+A wrong answer sounds just as sure as a right one. So check the things that matter.
