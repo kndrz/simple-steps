@@ -12,7 +12,8 @@ forks should read **Changed** and **Removed** before pulling).
   such words in `meta.countryWords` (Lithuanian does: first names, towns, dishes, shops, banks,
   national apps), and a unit test fails when an English lesson, page, email or UI string uses one
   outside a comment, accents or not ("Jonas", "cepelinai", "Siauliai"). The letters check now takes
-  each language's alphabet from `meta.letters` instead of a fixed Lithuanian list.
+  the alphabet (`meta.letters`) of each language the English lessons were translated from, instead
+  of a fixed Lithuanian list.
 - **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
   AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words

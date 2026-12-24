@@ -263,11 +263,17 @@ describe('fork rules', () => {
     return out;
   };
 
-  it('en content (the fork template) has no letter only another language writes', () => {
-    // Comments too: a fork copies the files whole. The letters come from each language's
-    // meta.letters, so a fork with its own language holds the template to its alphabet as well.
+  it('en content (the fork template) has no letter only the language it was translated from writes', () => {
+    // Comments too: a fork copies the files whole. The letters come from meta.letters of each
+    // language an English lesson names in translatedFrom (Lithuanian upstream). Not every language's:
+    // English writes "café" and "señor", so a fork's Spanish alphabet would flag the template.
     const english = new Set([...String(metaOf('en').letters ?? '')]);
-    for (const lang of otherLocales) {
+    const sources = new Set(
+      lessonIds('en')
+        .map((id) => (read(lessonFile('en', id)).data as { translatedFrom?: { lang?: string } }).translatedFrom?.lang)
+        .filter((l): l is string => !!l && l !== 'en'),
+    );
+    for (const lang of otherLocales.filter((l) => sources.has(l))) {
       const own = [...String(metaOf(lang).letters ?? '')].filter((c) => !english.has(c) && /\p{L}/u.test(c));
       if (!own.length) continue;
       const letter = new RegExp(`[${own.join('')}]`, 'iu');
