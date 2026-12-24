@@ -91,12 +91,43 @@ steps:
       alt: „Mac“ klaviatūros dalis. Apibrėžti keturi klavišai – skaičius 3 viršuje ir Shift, Control bei Cmd apačioje.
   - title: Pažiūrėkite savo kopiją
     kind: do
+    only: [android, iphone]
     away: none
     proof: true
     text: |
       Paspauskite **Pasirinkti ekrano kopiją**. Telefone atsivers nuotraukos: paspauskite naujausią, ką tik padarytą kopiją.
 
       Matote šį puslapį? Pavyko.
+    image:
+      src: media/shared/basics/proof-pick.svg
+      alt: 'Ši pamoka telefone. Apibrėžtas didelis geltonas mygtukas su paveikslėlio ženklu – pasirinkti ekrano kopiją.'
+      marked: [Pasirinkti ekrano kopiją]
     tip: '„iPhone“ gali paklausti, iš kur imti: pasirinkite nuotraukų biblioteką. Kopijos nėra? Grįžkite atgal ir padarykite ją dar kartą.'
+  - title: Pažiūrėkite savo kopiją
+    kind: do
+    only: [windows]
+    away: none
+    proof: true
+    text: |
+      Laikykite Ctrl ir paspauskite V. Kopija atsiras čia pat.
+
+      Matote šį puslapį? Pavyko.
+    image:
+      src: media/shared/basics/paste-windows.svg
+      alt: Klaviatūra. Apibrėžti du klavišai – Ctrl apačioje kairėje ir V.
+    tip: Nieko neatsirado? Grįžkite atgal ir dar kartą paspauskite „Windows“ klavišą, Shift ir S.
+  - title: Pažiūrėkite savo kopiją
+    kind: do
+    only: [mac]
+    away: none
+    proof: true
+    text: |
+      Laikykite Cmd ir paspauskite V. Kopija atsiras čia pat.
+
+      Matote šį puslapį? Pavyko.
+    image:
+      src: media/shared/basics/paste-mac.svg
+      alt: „Mac“ klaviatūra. Apibrėžti du klavišai – Cmd apačioje ir V.
+    tip: Nieko neatsirado? Grįžkite atgal ir dar kartą paspauskite Control, Shift, Cmd ir 3.
 ---
 Telefono kopijos lieka nuotraukose, kaip ir kitos nuotraukos. Nereikalingą galite ištrinti.
