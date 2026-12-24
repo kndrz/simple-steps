@@ -18,7 +18,7 @@ status: published
 order: 25
 group: device
 title: Nukopijuokite ir įklijuokite
-summary: Persiųskite adresą ar numerį neperrašę nė žodžio. Palaikykite pirštą ant žinutės, „Kopijuoti“, tada kitur – „Įklijuoti“.
+summary: Persiųskite adresą ar numerį neperrašę nė žodžio. Palaikykite pirštą ant žinutės, paspauskite „Kopijuoti“, o kitoje vietoje – „Įklijuoti“.
 minutes: 4
 recipe: how-to
 level: start
@@ -27,20 +27,20 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Palaikykite pirštą ant žinutės, kol atsiras meniu. Spauskite **Kopijuoti**.
   - Palaikykite pirštą laukelyje, kur tekstas turi atsirasti. Spauskite **Įklijuoti**.
-  - Kompiuteryje pažymėkite tekstą pele, spauskite „Ctrl“ ir „C“, tada – „Ctrl“ ir „V“. „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
+  - Kompiuteryje pažymėkite tekstą pele, spauskite „Ctrl“ ir „C“, tada ten, kur reikia, – „Ctrl“ ir „V“. „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
 explain:
   diagram: flow
   parts: [message-square, {show: files, look: amber}, sticky-note]
-  alt: 'Iš kairės į dešinę: žinutė, geltona lapų kopija ir užrašų lapelis.'
+  alt: 'Iš kairės į dešinę: žinutė, geltona kopijų krūvelė ir užrašų lapelis.'
   lines:
     - Kopijuoti – tarsi padaryti kopiją kopijavimo aparatu.
     - Žinutė lieka savo vietoje, o telefonas pasilieka jos kopiją.
     - Įklijuoti – padėti tą kopiją ten, kur palaikėte pirštą.
-    - Telefonas laiko vieną kopiją. Nukopijavus ką nors nauja, senoji dingsta.
+    - Telefonas laiko vieną kopiją. Nukopijavus ką nors naujo, senoji dingsta.
 steps:
   - title: Kam to reikia
     kind: read
-    text: Tokią žinutę persiųsite tėčiui neperrašę nė žodžio.
+    text: Tokią žinutę galėsite persiųsti tėčiui neperrašę nė žodžio.
     example:
       got:
         from: Ana
@@ -90,10 +90,10 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Raskite laišką su adresu ar telefono numeriu. Pažymėkite tą tekstą pele (1) ir nukopijuokite. Įklijuokite laiške artimam žmogui ir išsiųskite.
+    text: Raskite laišką su adresu ar telefono numeriu. Pažymėkite tą tekstą pele (1) ir nukopijuokite. Įklijuokite jį į laišką artimam žmogui ir išsiųskite.
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės rodyklė.'
     tip: Nukopijuoti – „Ctrl“ ir „C“, įklijuoti – „Ctrl“ ir „V“ („Mac“ – „Cmd“).
 ---
-Šito prireiks DI pamokose: ten tekstą kopijuosite į DI programėlę ir atgal.
+Šito prireiks DI pamokose: ten kopijuosite tekstą į DI programėlę, o jos atsakymą – atgal.

@@ -393,6 +393,8 @@ export interface CardLesson {
   variants?: Variants;
   /** Its tasks: the steps with the tick (src/lib/schema.ts › ticksOf). */
   ticks?: number[];
+  /** Questions at the end (practice.yaml `check:`): "Steps done, the questions are left". */
+  check?: boolean;
 }
 
 /** One line of the printed card: a lesson begun, counted over the learner's device (src/lib/progress/state.ts). */
@@ -419,7 +421,7 @@ export function cardRows(lessons: readonly CardLesson[], progress: ProgressData)
   for (const l of lessons) {
     const p = Object.hasOwn(progress.lessons, l.id) ? progress.lessons[l.id] : undefined;
     if (!begun(p)) continue;
-    const { status, view } = lessonView(p, { steps: l.variants ?? l.steps, ticks: l.ticks ?? [] });
+    const { status, view } = lessonView(p, { steps: l.variants ?? l.steps, ticks: l.ticks ?? [], check: l.check });
     rows.push({
       id: l.id,
       title: l.title,

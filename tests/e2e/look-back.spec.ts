@@ -272,8 +272,8 @@ test("home's first screen: the giant key whole at every size, a laptop's look ba
           await page.setViewportSize({ width, height });
           await page.goto(at(code, offerPages.home));
           await page.evaluate(() => document.fonts.ready);
+          // No wait after it: the home page has no resize script, and reading a box lays the page out at the new height.
           if (by) await page.setViewportSize({ width, height: height + by });
-          await page.waitForTimeout(100);
           const h = height + by;
           const where = `${code} ${width} × ${h}${due ? ', a look back due' : ''}`;
           const key = (await page.locator('[data-start]').boundingBox())!;

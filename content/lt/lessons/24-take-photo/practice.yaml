@@ -15,8 +15,8 @@ check:
     answers:
       - text: Fotografuoju dar kartą, arčiau lango.
         right: true
-        why: Šviesoje šešėlio neliks, ir suma bus įskaitoma.
-      - text: Siunčiu, gal įskaitys.
+        why: Šviesoje šešėlio neliks ir suma bus įskaitoma.
+      - text: Siunčiu – gal pavyks perskaityti.
         why: Šešėlyje skaičių lengva perskaityti neteisingai. Geriau nufotografuoti dar kartą.
       - text: Pašviesinu ekraną.
         why: Ekrano šviesumas nuotraukos nepataiso. Fotografuokite dar kartą, šviesesnėje vietoje.

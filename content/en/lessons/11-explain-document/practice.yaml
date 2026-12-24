@@ -7,17 +7,17 @@ check:
       src: media/shared/chatgpt/phone-answer.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
     answers:
-      - text: I ask which point says so, and find that point in the contract.
+      - text: I ask which clause says so, and find that clause in the contract.
         right: true
-        why: With the number of the point you find it in a minute and read it yourself.
+        why: With the number of the clause, you find it in a minute and read it yourself.
       - text: 'I ask: “Are you sure?”'
         why: AI may simply agree with you. What the contract itself says counts.
       - text: I believe it.
-        why: AI can be wrong or miss something. Find that point in the contract.
-  - question: You are signing a loan for a home. AI found nothing wrong in the contract. What do you do?
+        why: AI can be wrong or miss something. Find that clause in the contract.
+  - question: You are about to sign a home loan. AI found nothing wrong in the contract. What do you do?
     answers:
       - text: I still show the contract to a lawyer.
         right: true
-        why: For a loan or a home, AI does not replace a lawyer. It helps you prepare your questions.
+        why: For a loan or a home, AI does not replace a lawyer, but it can help you prepare your questions.
       - text: I sign it.
         why: AI can miss an important line. For a contract like this, ask a lawyer first.

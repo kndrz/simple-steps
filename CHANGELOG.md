@@ -8,6 +8,32 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- Lesson 28: Android and iPhone each see only their own menu line and drawing (steps 3 and 5 per phone).
+  Saved ticks follow the new steps (migration `1766801300_devices_28`).
+- **A lesson for phones only, read on a computer** (lesson 24, the camera): the line after a step that goes to
+  another app now says to do it on the phone and keep the lesson open on the computer (new `wayBack.app.phoneOnly`),
+  not to press the browser at the bottom of the computer's screen. Lithuanian says „programa“ and „piktograma“ on a
+  computer. The come-back card's keys stay 56px on a phone, and a test holds the step's first line in sight with it
+  open. Forks: translate `wayBack.app.phoneOnly`.
+- A step with words to copy and no Open key after them draws its **Copy** key amber, so the screen shows which key is next.
+- The lines after an Open key are numbered only after a numbered key (lesson 28's computer steps began a list at 3).
+- In a lesson for phones only, read on a computer, a step's **Copy** key stays plain and Next takes the amber: the
+  words are copied on the phone. The come-back card reads „Palikite šią pamoką atvertą, tada grįžkite čia.“
+- Home's lists of lessons show "Done" with a tick after a finished lesson, as the lists do. With
+  nothing begun, My progress no longer offers "Practise what you learned" or a card to print ("I
+  have a card" stays), and the card page shows no square code or Print key. On a phone the footer's
+  Copy key no longer sits glued under the email address.
+- **"Continue" after every step opens the questions.** A lesson whose steps are all done but whose
+  questions page was left before "Finish the lesson" is "Steps done, the questions are left" on My
+  progress, the card, the lists and its cover, and every "Continue" key opens its questions and says
+  "Answer the questions" (it said "Finished: 0" and led back to the last step). New keys: `home.continueCheck`, `lessons.toCheck`,
+  `progress.checkLeft`, `progress.checkCount`.
+- **One "next lesson" everywhere.** Home's giant key, "next for you" in the lists and the end of a
+  lesson follow one rule (`nextLessonId`): the lesson under way that was touched last, as My
+  progress continues it (a half-done lesson stays first after another one is finished, and after a
+  card restore), else the next one in the walking order not finished yet. Before, the end page, home and the list could
+  name three different lessons. The end of a lesson no longer offers a lesson without steps.
+  A finished lesson's own page says "Done", and its key says "Go through it again" (`lessons.again`).
 - **Clearer level names.** The third level was called "New to AI" (lt "DI naujokams") but also holds lessons with
   no AI, such as browser extensions, so it is now **Confident steps** (lt "Drąsesni žingsniai"). The second level,
   **Everyday** (lt "Kasdien", which read as an adverb), is now **Everyday basics** (lt "Kasdieniai reikalai"). The summaries follow.
@@ -50,9 +76,18 @@ forks should read **Changed** and **Removed** before pulling).
   Lesson 4's last step names both phones' keys and ends with the save key; lesson 29's careful line
   ("codes differ, or you started nothing: Cancel") is in the step, before the code; lessons 9 and 10
   end with the text pasted into a letter or chat to the client. Forks: translate those steps again.
+- Lessons 12 and 26 ask which device you have. A computer gets its own steps and pictures (paste with Ctrl and V,
+  and the screenshot is pasted before the question is typed, so it is not lost); Android and iPhone each see only
+  their own menu. Lesson 12's own-message step links to the screenshot lesson. Saved ticks follow the new steps.
+- A detour ("Stuck?" › "How do I take a screenshot?", or a step's `detour:` key) keeps its way back
+  after the browser's Back and Forward; the key back, or carrying on in the lesson it left, ends it.
+  With text twice as big, the detour key's words go under its icon instead of breaking inside a word.
 - **Lessons 15 and 21, after a walk:** 15 step 2 names the next lesson without stacked quotes; 21 step 1 pairs each
   browser with its AI („Edge“ – „Copilot“, „Chrome“ – „Gemini“), and steps 9 and 10 say what to do when that browser
   isn't the one in use.
+- **A cookie window with a key on the way names both keys** under the Open key: "A window about cookies?
+  Press **Reject all**. Not there yet? Press **Read more** first." (`meta.cookieWindows` after ` + `, new
+  string `open.cookiesVia`). Before, only the first key was said, and a phone shows Google's Read more first.
 - **The English template names no other country's people, towns or dishes**: each language may list
   such words in `meta.countryWords` (Lithuanian does: first names, towns, dishes, shops, banks,
   national apps), and a unit test fails when an English lesson, page, email or UI string uses one
@@ -107,6 +142,8 @@ forks should read **Changed** and **Removed** before pulling).
 - **Lesson 39: find your way with your phone** (level Everyday, topic Everyday life, Android and iPhone).
   The maps app already on the phone: search a place you know, directions, how you travel, Start, the
   first line. New wordless drawings in `public/media/shared/maps/` and `public/media/shared/shop/`.
+- Phones get 800 and 1000 px copies of each big step picture (made at build time, `public/`
+  unchanged): on a phone, lesson 0's pictures drop from about 70 KB to about 30 to 45 KB each, and look the same.
 - Every page preloads the font files its own text needs, so on slow mobile data the text no
   longer jumps when the font arrives (build step, no change to the look).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
@@ -121,6 +158,16 @@ forks should read **Changed** and **Removed** before pulling).
   lesson 28 now uses the skill instead of teaching it. On a detour, the last step's main key goes
   straight back to the step the learner left ("Back to where you were"). Forks: new `player.proof.*`
   and `player.detourDone` words in `locales/`.
+- **Lesson 34: install an app** (level Everyday, topic Your device, Android and iPhone). The learner
+  finds a free app in the phone's own store, tells the real one by its name and its maker (an ad
+  often stands first), installs it and opens it, then gets an app of their own. Removing it again
+  is in the tip. New skill `install-app`, drawings in `public/media/shared/apps/`. Forks: the words
+  on the stores' keys come from the systems' own translations; the lesson's first lines name the sources.
+- **Lesson 35: make a video call** (level Everyday, topic Stay in touch, Android and iPhone), in
+  the messaging app the learner already has: write first (a ready question with a Copy key), press
+  the video camera sign, end with the red button. One numbered drawing shows the four signs of a
+  call; the apps name them differently, so the lesson teaches the sign, not the word. New skill
+  `video-call`, drawings in `public/media/shared/calls/`.
 - **A new shape for lessons: see it done, do it, your own, a short test** (docs/LESSONS.md). A step
   may show a worked example drawn as a chat (`example:`) and words to send with a **Copy** key
   (`prompt:`), numbered with the Open key under them (1 Copy, 2 Open). What to do stands before the
@@ -129,6 +176,16 @@ forks should read **Changed** and **Removed** before pulling).
   step, open the AI app (`site.config.yaml › askAi`; leave it out for none). Lesson 12 is the first
   in the new shape: 4 steps, 5 minutes. Forks: add `askAi` and the new `prompt`, `example`,
   `help.*` and `check.finish` words; nothing else is needed.
+- **Lesson 32: book a doctor's visit online** (level Confident, Android and iPhone). See
+  what a search for free times shows, search for real without signing in, read the list on a phone
+  (it is wider than the screen), and book when a visit is needed. The English template names no
+  country: its Open key leads to a search engine, and the booking website, the
+  referral and the sign-in are `country:` places. New skill `book-doctor`.
+- **Lesson 33: free up space on your phone** (level Everyday, Android and iPhone). See what takes
+  the space (on Android first on a copy of Settings), delete long videos first and unused apps
+  second; deleted videos usually stay in the trash for 30 days and can come back, and a step of its
+  own empties the trash when the room is needed now. No paid storage, no "cleaner" apps. New skill
+  `free-space`.
 - **Practise the whole loop: screenshot, ask AI, press what it says.** New practice screen `ask-ai`
   (a made-up ticket site with big keys, and a chat whose answers are written in advance and say so);
   lesson 26 starts with it instead of a page of small links.
@@ -852,6 +909,12 @@ forks should read **Changed** and **Removed** before pulling).
   least 3 do steps" and "practise a step in another app first on a look-alike screen". Forks: add
   `"patternStrict": "false"` to `meta` in each `locales/<lang>.json` (`"true"` makes the hints
   errors).
+- **Wording, Lithuanian and English**: a native-editor pass over the site's own words (locales), skills,
+  legal pages, emails, the checks of lessons 00 and 02, and lessons 05, 06, 08, 11, 24 and 25: case
+  endings, calques of English, sentences without a verb, the same thing named the same way. "Stuck?"'s
+  prepared question starts "Darau pamoką „…“, esu žingsnyje „…“"; the progress card says "Dar
+  nepradėtos pamokos" and "Atliktos užduotys". English lesson 0 now opens wikipedia.org, as its steps
+  do. No facts, labels of other companies' screens or lesson structure changed.
 - **The come-back card is slim**: one line, "Keep this lesson open, then come back here.", and its
   two small keys side by side under it (about 140px on a 360px phone instead of the whole first
   screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or
@@ -1296,6 +1359,7 @@ forks should read **Changed** and **Removed** before pulling).
 - The question before a printed card's progress is added ("Add the progress from this card? Nothing
   is deleted.") is blue, not the red that means careful.
 - A compare list with a long web address no longer scrolls sideways when the text is twice as big.
+- The screenshot in a worked example no longer loads late and pushes the words below it down.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag

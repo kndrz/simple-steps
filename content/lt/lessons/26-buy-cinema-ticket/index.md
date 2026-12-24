@@ -10,6 +10,9 @@
 # - „ChatGPT“: paveikslėliai priimami ir nemokamame plane, telefono naršyklėje ir be paskyros
 #   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq); pliuso meniu – kaip 12 pamokoje.
 # - 1 žingsnio pokalbis – pavyzdys, parašytas iš anksto: taip atsakytų DI (docs/DECISIONS.md 005).
+# - 2026-12-24, pradedančiojo pasivaikščiojimas (1 ratas): kompiuteris matė tik telefonus, o nukopijavus klausimą
+#   dingdavo ekrano kopija (ji iškarpinėje, 31 pamoka). 4 žingsnis dabar turi „Android“, „iPhone“ ir kompiuterio
+#   versiją; kompiuteryje klausimas rašomas, ne kopijuojamas. Kompiuteryje gali paprašyti prisijungti (28 pamoka).
 # Kino svetainės skiriasi, todėl paveikslėliai – bendri piešiniai (media/shared/tickets/).
 id: 26-buy-cinema-ticket
 status: published
@@ -24,6 +27,7 @@ level: confident
 ai-stage: ask
 teaches: [buy-ticket]
 uses: [screenshot, ask-ai]
+platforms: [android, iphone, windows, mac, chromebook]
 country:
   step 3 open: didžiausio šalies kino tinklo svetainė
 short:
@@ -78,16 +82,41 @@ steps:
     tip: Kitas kino teatras? Tinka bet kurio svetainė, eiga ta pati.
   - title: Paklauskite DI, ką spausti
     kind: do
+    only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Pridėkite ekrano kopiją ir nusiųskite šį klausimą.
-    prompt: Noriu nusipirkti bilietą į kiną. Nuotraukoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite kopiją, įklijuokite klausimą, tada rodyklę.
+    prompt: Noriu nusipirkti bilietą į kiną. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir kopiją. Įklijuokite klausimą, tada rodyklę.
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
-      marked: [+, Nuotraukos, Nuotraukų biblioteka]
-    tip: 'Kompiuteryje pirma įklijuokite kopiją: spustelėkite laukelį, Ctrl ir V („Mac“ – Cmd ir V). Tik tada kopijuokite klausimą.'
+      src: media/shared/chatgpt/phone-plus-android.svg
+      alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
+      marked: [+, Nuotraukos]
+    tip: Telefono naršyklėje paveikslėlį galima pridėti ir be paskyros.
+  - title: Paklauskite DI, ką spausti
+    kind: do
+    only: [iphone]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Pridėkite ekrano kopiją ir nusiųskite šį klausimą.
+    prompt: Noriu nusipirkti bilietą į kiną. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
+    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), kopiją. Įklijuokite klausimą, tada rodyklę.
+    image:
+      src: media/shared/chatgpt/phone-plus-iphone.svg
+      alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'
+      marked: [+, Nuotraukų biblioteka]
+    tip: Telefono naršyklėje paveikslėlį galima pridėti ir be paskyros.
+  - title: Paklauskite DI, ką spausti
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Ekrano kopiją kompiuteris jau įsiminė. Įklijuokite ją ir parašykite: **Ką spausti toliau? Sakyk po vieną žingsnį.**
+    there: Ten įklijuokite kopiją, parašykite klausimą (1), tada rodyklę (2).
+    image:
+      src: media/shared/chatgpt/photo-question.svg
+      alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
+    tip: „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd. Prašo prisijungti? Tinka nemokama paskyra.
   - title: Darykite, ką sako DI
     kind: do
     tabOf: 3

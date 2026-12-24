@@ -7,13 +7,19 @@
  * differ whenever a lesson has steps to read. A lesson is
  * finished only when every step to do on the learner's device is ticked; pressing Finish without
  * that is "Reached the end". A lesson without steps to do is finished at its end, as before.
+ * A lesson with questions at the end (practice.yaml `check:`) whose every step was seen and every
+ * task ticked, but whose questions page was left before "Finish the lesson", is "Steps done, the
+ * questions are left" (`questions`): it is not finished, and "Continue" opens its questions.
  *
  * Pure: "My progress" uses it in the browser with the lists the page hands it (`data-ticks`).
  */
-import { parseVariants, type Variants, type View, viewFor } from './devices';
+import { checkHref, parseVariants, type Variants, type View, viewFor, viewHref } from './devices';
 import type { LessonProgress } from './types';
 
-export type LessonState = 'new' | 'started' | 'end' | 'finished';
+export type LessonState = 'new' | 'started' | 'questions' | 'end' | 'finished';
+
+/** Under way: begun and not finished, so "Continue" has somewhere to lead. */
+export const underWay = (state: LessonState): boolean => state === 'started' || state === 'questions' || state === 'end';
 
 export interface LessonStatus {
   state: LessonState;
@@ -24,14 +30,15 @@ export interface LessonStatus {
 
 /**
  * `view` is the learner's device list (devices.ts › viewFor); `ticks` the numbers of the lesson's
- * steps to do, on any device.
+ * steps to do, on any device; `check`: the lesson has questions at the end.
  */
-export function lessonStatus(progress: LessonProgress | undefined, view: View, ticks: readonly number[]): LessonStatus {
+export function lessonStatus(progress: LessonProgress | undefined, view: View, ticks: readonly number[], check = false): LessonStatus {
   const toDo = view.list.filter((n) => ticks.includes(n));
   const done = new Set(progress?.doneSteps ?? []);
   const ticked = toDo.filter((n) => done.has(n)).length;
   const count = { ticked, toDo: toDo.length };
   if (progress?.finishedAt) return { state: ticked === toDo.length ? 'finished' : 'end', ...count };
+  if (check && view.allSeen && ticked === toDo.length) return { state: 'questions', ...count };
   if (progress?.seenSteps.length || ticked > 0) return { state: 'started', ...count };
   return { state: 'new', ...count };
 }
@@ -40,6 +47,8 @@ export function lessonStatus(progress: LessonProgress | undefined, view: View, t
 export interface LessonFacts {
   steps: Variants | number;
   ticks: readonly number[];
+  /** Questions at the end (practice.yaml `check:`): after the last step comes the questions page. */
+  check?: boolean;
 }
 
 /** A lesson as one learner sees it: their device's steps, its state, and where "Continue" leads. */
@@ -55,7 +64,7 @@ export interface LessonView {
 
 export function lessonView(progress: LessonProgress | undefined, lesson: LessonFacts, urlDevice?: string): LessonView {
   const view = viewFor(progress, lesson.steps, urlDevice, lesson.ticks);
-  const status = lessonStatus(progress, view, lesson.ticks);
+  const status = lessonStatus(progress, view, lesson.ticks, lesson.check);
   if (status.state === 'end') return { status, view: missedTask(progress, lesson, view) ?? view };
   return { status, view };
 }
@@ -85,7 +94,7 @@ export function factsById(text: string | undefined): Map<string, LessonFacts> {
       if (!l || typeof l.id !== 'string') continue;
       const steps = typeof l.steps === 'number' ? l.steps : parseVariants(JSON.stringify(l.steps));
       const ticks = Array.isArray(l.ticks) ? l.ticks.filter((n: unknown): n is number => Number.isInteger(n)) : [];
-      if (steps !== undefined) out.set(l.id, { steps, ticks });
+      if (steps !== undefined) out.set(l.id, { steps, ticks, check: l.check === true });
     }
   } catch {
     /* not valid: no lessons */
@@ -121,14 +130,16 @@ export function countLine(
   status: LessonStatus,
   view: Pick<View, 'seen' | 'total'>,
 ): { key: 'progress.ticked' | 'progress.stepsSeen'; n: number; total: number } | undefined {
-  if (status.state === 'new' || status.state === 'finished') return undefined;
+  // Steps done, questions left: the state's own words say it all.
+  if (status.state === 'new' || status.state === 'finished' || status.state === 'questions') return undefined;
   return status.toDo
     ? { key: 'progress.ticked', n: status.ticked, total: status.toDo }
     : { key: 'progress.stepsSeen', n: view.seen, total: view.total };
 }
 
 /**
- * The lesson to continue: of the lessons under way (started, or reached the end with a task left),
+ * The lesson to continue: of the lessons under way (started, steps done with the questions left,
+ * or reached the end with a task left),
  * the one the learner changed last. Home's giant key and the top of "My progress" both lead there.
  */
 export function lessonToContinue<T extends { id: string; state: LessonState }>(
@@ -136,7 +147,7 @@ export function lessonToContinue<T extends { id: string; state: LessonState }>(
   progress: Readonly<Record<string, LessonProgress | undefined>>,
 ): T | undefined {
   const changed = (id: string) => progress[id]?.updatedAt ?? '';
-  return lessons.filter((l) => l.state === 'started' || l.state === 'end').sort((a, b) => changed(b.id).localeCompare(changed(a.id)))[0];
+  return lessons.filter((l) => underWay(l.state)).sort((a, b) => changed(b.id).localeCompare(changed(a.id)))[0];
 }
 
 /** The three lists of "My progress", top to bottom. */
@@ -153,8 +164,55 @@ export function progressGroups<T extends { id: string; state: LessonState }>(
 ): Record<ProgressGroup, T[]> {
   const changed = (id: string) => progress[id]?.updatedAt ?? '';
   return {
-    started: rows.filter((r) => r.state === 'started' || r.state === 'end').sort((a, b) => changed(b.id).localeCompare(changed(a.id))),
+    started: rows.filter((r) => underWay(r.state)).sort((a, b) => changed(b.id).localeCompare(changed(a.id))),
     done: rows.filter((r) => r.state === 'finished'),
     new: rows.filter((r) => r.state === 'new'),
   };
+}
+
+/**
+ * Where "Continue" leads for a lesson under way: its questions page once every step is done and
+ * only the questions are left; else where the learner stopped, or the first task they skipped.
+ * `lessonHref`: the lesson's own address, ending in "/".
+ */
+export function continueHref(lessonHref: string, { status, view }: LessonView): string {
+  return status.state === 'questions' ? checkHref(lessonHref, view) : viewHref(lessonHref, view);
+}
+
+/**
+ * The one "next lesson" rule: home's giant key, the marker in every lesson list and the end of a
+ * lesson all name the same one. It follows the learner along the walking order (`walk`: the lessons
+ * with steps, as content.ts › walkFor gives them). Without `from`: the lesson under way (begun,
+ * not finished) they changed last, as "My progress" continues it (lessonToContinue; a tie, after a
+ * card restore or with records that have no date, goes to the first in the order); with none under
+ * way, the first one after the lesson they changed last that is not finished, going round to the
+ * start of the order at its end. With `from` (the end of a lesson): the first not finished from
+ * there. None while nothing is begun (a first-time visitor picks themselves) and none when
+ * everything is finished.
+ */
+export function nextLessonId(
+  walk: readonly { id: string }[],
+  progress: Readonly<Record<string, LessonProgress | undefined>>,
+  finished: (id: string) => boolean,
+  /** The lesson to go on from when it is known (the end of a lesson: that lesson). */
+  from?: string,
+): string | undefined {
+  const changed = (id: string) => progress[id]?.updatedAt ?? '';
+  if (from === undefined) {
+    let going: string | undefined;
+    for (const l of walk)
+      if (begun(progress[l.id]) && !finished(l.id) && (going === undefined || changed(l.id) > changed(going))) going = l.id;
+    if (going !== undefined) return going;
+  }
+  let at = from === undefined ? -1 : walk.findIndex((l) => l.id === from);
+  if (from === undefined)
+    walk.forEach((l, i) => {
+      if (begun(progress[l.id]) && (at < 0 || changed(l.id) > changed(walk[at]!.id))) at = i;
+    });
+  if (at < 0) return undefined;
+  for (let k = 0; k < walk.length; k++) {
+    const l = walk[(at + k) % walk.length]!;
+    if (!finished(l.id)) return l.id;
+  }
+  return undefined;
 }

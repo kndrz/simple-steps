@@ -13,12 +13,12 @@ check:
         why: If you pay late, you pay late fees. The date in the letter counts.
   - question: The line with the amount did not fit in the photo. What do you do?
     answers:
-      - text: I take the photo again so that all of it fits.
+      - text: I take the photo again so that the whole sheet fits.
         right: true
         why: AI reads only what is in the photo. The amount is often right at the bottom.
       - text: I send it. AI will guess.
         why: AI cannot read what is not in the photo, and a guess is not your letter.
-  - question: AI explained the letter. But you do not understand the word “arrears”. What do you do?
+  - question: AI explained the letter, but you do not understand the word “arrears”. What do you do?
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.

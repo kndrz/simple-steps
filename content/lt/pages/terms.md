@@ -6,7 +6,7 @@ Atnaujinta: {{legal.lastUpdated}}
 
 ## Kas tai
 
-{{site.name}} ({{site.domain}}) – nemokamos mokomosios pamokos apie kompiuterius, telefonus ir dirbtinį intelektą. {{#unless site.testSite}}Svetainę valdo {{operator.name}} (daugiau – puslapyje „Kas valdo svetainę“).{{/unless}}
+{{site.name}} ({{site.domain}}) – nemokamos pamokos apie kompiuterius, telefonus ir dirbtinį intelektą. {{#unless site.testSite}}Svetainę valdo {{operator.name}} (daugiau – puslapyje „Kas valdo svetainę“).{{/unless}}
 
 ## Nemokama ir be įsipareigojimų
 
@@ -16,22 +16,22 @@ Atnaujinta: {{legal.lastUpdated}}
 ## Tik mokymuisi
 
 - Pamokos skirtos mokytis. Tai **nėra** medicininis, teisinis, finansinis ar kitoks profesionalus patarimas.
-- Dirbtinis intelektas gali klysti. Svarbius dalykus visada pasitikrinkite pas gydytoją, vaistininką, banką ar kitą specialistą.
+- Dirbtinis intelektas gali klysti. Svarbius dalykus visada pasitikrinkite – paklauskite gydytojo, vaistininko, banko ar kito specialisto.
 - Niekada niekam nesakykite savo slaptažodžių, PIN kodų ar prisijungimo kodų.
 
 ## Kitų bendrovių paslaugos
 
-Pamokose rodome, kaip naudotis kitų bendrovių paslaugomis (pvz., el. paštu ar dirbtinio intelekto programomis). Tas paslaugas teikia tos bendrovės pagal savo sąlygas ir privatumo taisykles. Mes su jomis nesusiję ir jų neatstovaujame.
+Pamokose rodome, kaip naudotis kitų bendrovių paslaugomis (pvz., el. paštu ar DI programėlėmis). Tas paslaugas teikia tos bendrovės pagal savo sąlygas ir privatumo taisykles. Mes su jomis nesusiję ir jų neatstovaujame.
 
 ## Svetainė teikiama „tokia, kokia yra“
 
-Stengiamės, kad pamokos būtų teisingos ir naujos, bet programos keičiasi, todėl dalis informacijos gali pasenti. Svetainę teikiame „tokią, kokia yra“. Kiek leidžia įstatymai, neatsakome už nuostolius, atsiradusius naudojantis pamokomis ar kitų bendrovių paslaugomis. Tai neriboja jūsų teisių, kurių pagal įstatymus negalima apriboti.
+Stengiamės, kad pamokos būtų teisingos ir atnaujintos, bet programos keičiasi, todėl dalis informacijos gali pasenti. Svetainę teikiame „tokią, kokia yra“. Kiek leidžia įstatymai, neatsakome už nuostolius, atsiradusius naudojantis pamokomis ar kitų bendrovių paslaugomis. Tai neriboja jūsų teisių, kurių pagal įstatymus negalima apriboti.
 
 ## Licencijos
 
 - Pamokų tekstus galite laisvai naudoti ir pritaikyti pagal [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.lt) licenciją, nurodę šaltinį.
 - Svetainės programinis kodas platinamas pagal MIT licenciją.
-- Kitų bendrovių programų ekrano nuotraukos ir prekių ženklai priklauso jų savininkams ir šioms licencijoms nepriklauso.
+- Kitų bendrovių programų ekrano kopijos ir prekių ženklai priklauso jų savininkams ir šios licencijos joms netaikomos.
 
 ## Klausimai ir pranešimai
 

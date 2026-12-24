@@ -208,10 +208,12 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
     if (!m.screen || m.card.top < m.screen.bottom) wrong(`the come-back card starts at ${m.card.top}, before the end of the practice`);
     if (!m.task || m.task.bottom > keys) wrong(`task line ends at ${m.task?.bottom}`);
   } else if (m.card) {
-    // The come-back card: under the title, its own title line above the keys. It takes the place of
-    // the picture and the text on this screen; they are checked with the card closed.
+    // The come-back card: under the title, its one line above the keys, and the first line of the
+    // step's text still in sight under it (one slim line since 2026-12-24). The picture is checked
+    // with the card closed.
     if (m.card.top < m.h1.bottom) wrong(`the come-back card starts at ${m.card.top}, above the end of the title`);
     if (!m.cardTitle || m.cardTitle.bottom > keys) wrong(`the come-back card's title ends at ${m.cardTitle?.bottom}`);
+    if (m.text && m.text.bottom > keys) wrong(`first line of the text ends at ${m.text.bottom} under the open card`);
   } else if (m.screen || m.task) {
     // "Try it": the task right under the title; what it asks to press follows (practiceWalk).
     if (!m.task || m.task.bottom > keys) wrong(`task line ends at ${m.task?.bottom}`);

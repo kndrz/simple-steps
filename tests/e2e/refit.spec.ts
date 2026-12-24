@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { builtPages, config } from './helpers';
 import { practicePages } from './practice-helpers';
+import { opened, resizeTo, textTwiceAsBig } from './settle';
 
 /** What Back / Next stuck to the bottom cut in two, the page at its top (a11y.spec's rule). */
 const cuts = (page: Page) =>
@@ -54,12 +55,10 @@ for (const { path, width, height, big } of cases)
     for (const by of [-44, -28, -24, 24, 28, 44]) {
       await page.setViewportSize({ width, height });
       await page.goto(path);
-      await page.evaluate(() => document.fonts.ready);
-      if (big) await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
-      await page.waitForTimeout(300);
-      await page.setViewportSize({ width, height: height + by });
-      // The step refits once the change settles (fit.ts waits 150ms for the last resize).
-      await page.waitForTimeout(500);
+      await opened(page);
+      if (big) await textTwiceAsBig(page);
+      // The step refits once the change settles (fit.ts waits 150ms for the last resize): waited for, not slept.
+      await resizeTo(page, { width, height: height + by });
       wrong.push(...(await cuts(page)).map((cut) => `${height} → ${height + by}: ${cut}`));
     }
     expect(wrong).toEqual([]);
@@ -196,12 +195,8 @@ for (const [width, height] of [...PHONES, ...LAPTOPS])
       for (const by of [0, -44, -24, 24, 44]) {
         await page.setViewportSize({ width, height });
         await page.goto(path);
-        await page.evaluate(() => document.fonts.ready);
-        await page.waitForTimeout(300);
-        if (by) {
-          await page.setViewportSize({ width, height: height + by });
-          await page.waitForTimeout(500);
-        }
+        await opened(page);
+        if (by) await resizeTo(page, { width, height: height + by });
         const miss = await targetMiss(page);
         if (miss) wrong.push(`/${path} at ${width} × ${height + by}: ${miss}`);
       }
@@ -224,8 +219,7 @@ for (const [width, height] of PHONES)
     const wrong: string[] = [];
     for (const path of tries) {
       await page.goto(path);
-      await page.evaluate(() => document.fonts.ready);
-      await page.waitForTimeout(200);
+      await opened(page);
       type Task = { do: string; target: string | string[]; accept: string[] };
       const data = JSON.parse((await page.locator('[data-try-data]').textContent()) ?? '{}') as {
         tasks: Task[];
@@ -278,8 +272,7 @@ for (const [width, height] of [...PHONES, ...LAPTOPS])
       for (const by of [-24, -44]) {
         await page.setViewportSize({ width, height });
         await page.goto(path);
-        await page.evaluate(() => document.fonts.ready);
-        await page.waitForTimeout(200);
+        await opened(page);
         type Task = { do: string; target: string | string[]; accept: string[] };
         const task = (JSON.parse((await page.locator('[data-try-data]').textContent()) ?? '{}') as { tasks: Task[] }).tasks[0]!;
         if (task.do === 'tap')
@@ -296,8 +289,7 @@ for (const [width, height] of [...PHONES, ...LAPTOPS])
         await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
         if ((await page.evaluate(() => window.scrollY)) > 0) scrolled++;
         for (const to of [height + by, height]) {
-          await page.setViewportSize({ width, height: to });
-          await page.waitForTimeout(500);
+          await resizeTo(page, { width, height: to });
           const at = `/${path} after task 1, ${to === height ? `${height + by} → ${height}` : `${height} → ${to}`}`;
           wrong.push(...(await practiceCuts(page)).map((cut) => `${at}: ${cut} cut in two`));
           const miss = await targetMiss(page);
@@ -336,12 +328,11 @@ test("text twice as big on a laptop: the Open key and the way back never cut by 
     await page.setViewportSize(size);
     for (const path of all) {
       await page.goto(path);
-      await page.evaluate(() => document.fonts.ready);
+      await opened(page);
       // The come-back card closed: what is under it is checked (the card has its own tests).
       const close = page.locator('[data-come-back-close]');
       if (await close.isVisible()) await close.click();
-      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
-      await page.waitForTimeout(300);
+      await textTwiceAsBig(page);
       const found = await page.evaluate((tryIt) => {
         const out: string[] = [];
         const nav = document.querySelector('.player-nav')!.getBoundingClientRect();

@@ -38,20 +38,20 @@ short:
   - Nufotografuokite lapą, kurio nesuprantate.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** ir pasirinkite nuotrauką.
   - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'
-  - Neaiškų žodį paklauskite tame pačiame pokalbyje.
+  - Ką reiškia neaiškus žodis, paklauskite tame pačiame pokalbyje.
   - Datą ir sumą palyginkite su lapu. DI gali suklysti.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/plain-words.svg
   alt: Prie langelio žmogus paduoda ilgą laišką. Pagalbininkas grąžina trumpą geltoną raštelį su trimis aiškiomis eilutėmis.
   lines:
-    - Tai tarsi paduoti laišką žmogui prie langelio, kuris oficialius raštus skaito kasdien.
-    - 'Atgal gaunate paprastais žodžiais: ko iš jūsų nori, kiek ir iki kada.'
+    - Tai tarsi paduoti laišką langelyje dirbančiam žmogui, kuris kasdien skaito oficialius raštus.
+    - Jis paprastais žodžiais paaiškina, ko iš jūsų norima, kiek ir iki kada.
     - Jis skaito greitai ir gali supainioti skaičių. Galioja tai, kas parašyta pačiame lape.
 steps:
   - title: 'Pažiūrėkite: laiškas ir paaiškinimas'
     kind: read
-    text: Štai ką DI atsakė apie laiško nuotrauką. Neaiškų žodį galima paklausti tame pačiame pokalbyje.
+    text: Štai ką DI atsakė apie laiško nuotrauką. Ką reiškia neaiškus žodis, galima paklausti tame pačiame pokalbyje.
     example:
       app: ChatGPT
       got:
@@ -83,7 +83,7 @@ steps:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Nuotraukos dar nepadarėte? Vietoj **Nuotraukos** spauskite **Kamera** („iPhone“ – **Fotografuoti**).
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj **Nuotraukos** spauskite **Kamera** („iPhone“ – **Fotografuoti**).
   - title: Paklauskite dar
     kind: do
     text: |

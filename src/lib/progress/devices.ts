@@ -233,6 +233,14 @@ export function viewHref(lessonHref: string, view: View): string {
 }
 
 /**
+ * The questions page of a lesson (its `check/` page), told the learner's device when it is known,
+ * as the last step's key opens it (src/components/Player.astro).
+ */
+export function checkHref(lessonHref: string, view: View): string {
+  return `${lessonHref}check/#from=lesson${view.known && view.device ? `&device=${view.device}` : ''}`;
+}
+
+/**
  * The step of a device's list that stands for step `n` of the lesson: `n` itself when the device
  * has it, else the nearest step before it, else the device's first step. An old link to step 5
  * of a lesson that later got steps per device still lands on the right spot.
