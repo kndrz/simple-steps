@@ -220,7 +220,7 @@ test('the printed lesson ends with the task on your own, when it has one', () =>
  * the one rule (src/lib/progress/state.ts) gets the win; otherwise the page says how many tasks are
  * done and leads back to the first one skipped.
  */
-test('every task skipped: "You reached the end", 0 of n done, Continue to the first task; all ticked: the win', async ({ page }) => {
+test('every task skipped: "You reached the end", 0 of n done, Start from the first task; all ticked: the win', async ({ page }) => {
   const toDo = guideStepsToDo();
   test.skip(toDo.length === 0, 'the guide lesson has no task');
   await page.goto(`${guideUrl}1/`);
@@ -233,6 +233,8 @@ test('every task skipped: "You reached the end", 0 of n done, Continue to the fi
   await expect(page.locator('[data-done-count]')).toHaveText(t('progress.ticked', { n: 0, total: toDo.length }));
   const go = page.locator('[data-done-continue]');
   await expect(go).toHaveClass(/button-secondary/); // the amber key stays "Next lesson"
+  // Nothing ticked: it starts the tasks ("Start from step n"), there is nothing to continue.
+  await expect(go).toHaveText(new RegExp(`^${t('lessons.startAt', { n: '@' }).split('@')[0]}\\d`));
   await expect(page.locator('main .button:not(.button-secondary)')).toHaveCount(await page.locator('[data-next-lesson]').count());
   await go.click();
   await expect(page).toHaveURL(new RegExp(`${toDo[0]}$`));
