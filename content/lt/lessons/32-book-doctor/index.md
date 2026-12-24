@@ -113,14 +113,14 @@ steps:
   - title: Tada – prisijungimas
     kind: read
     text: |
-      Paspaudus **Registruotis**, svetainė paprašo prisijungti. Spauskite **Prisijungti per valdžios vartus**, pasirinkite savo banką ir prisijunkite telefonu (1), sutikrinę kodą (2).
+      Paspaudus **Registruotis**, svetainė paprašo prisijungti. Pasirinkite telefoną (1) ir sutikrinkite kodą (2).
 
-      Grįžę į esveikata.lt, įrašykite telefono numerį ir patvirtinkite vizitą.
+      Grįžę į registracijos svetainę, įrašykite telefono numerį ir patvirtinkite vizitą.
     image:
       src: media/shared/services/login-choose.svg
       alt: 'Du puslapiai. Kairiajame – trys prisijungimo būdai; vidurinis, su telefonu, apibrėžtas ir pažymėtas 1. Dešiniajame apibrėžtas kodas 4827, pažymėtas 2.'
-      unmarked: {Registruotis: earlier, Prisijungti per valdžios vartus: earlier}
-    tip: Kaip patvirtinti telefonu, rodo pamoka apie prisijungimą prie banko. Be banko tiks ir mobilusis el. parašas ar asmens tapatybės kortelė.
+      unmarked: {Registruotis: earlier}
+    tip: Lietuvoje spauskite **Prisijungti per valdžios vartus** ir pasirinkite savo banką. Kaip patvirtinti telefonu, rodo [prisijungimo prie banko pamoka](lesson:29-confirm-on-phone).
 ---
 Pamokoje ieškosite laiko pas šeimos gydytoją. Pas kitus gydytojus ieškoma lygiai taip pat.
 

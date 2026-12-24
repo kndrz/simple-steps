@@ -213,7 +213,8 @@ forks should read **Changed** and **Removed** before pulling).
 - **Lesson 33: free up space on your phone** (level Everyday, Android and iPhone). See what takes
   the space, delete long videos first and unused apps second; deleted videos usually stay in the
   trash for 30 days and can come back, and the last step empties it when the room is needed now. No
-  paid storage, no "cleaner" apps. New skill `free-space`.
+  paid storage, no "cleaner" apps. Saved ticks of lessons 33 and 35 follow the new steps (migration
+  `1766801500_walk_33_35`). New skill `free-space`.
 - **Practise the whole loop: screenshot, ask AI, press what it says.** New practice screen `ask-ai`
   (a made-up ticket site with big keys, and a chat whose answers are written in advance and say so);
   lesson 26 starts with it instead of a page of small links.

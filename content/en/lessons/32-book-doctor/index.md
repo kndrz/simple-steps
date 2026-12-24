@@ -8,13 +8,14 @@
 # Translating: step 2's Open key is the place for your country's or your clinic's booking page (country: step 2
 # open). Give it its own name (name:), say that name in step 2's text, write the buttons' real words in bold,
 # and add its cookie window to meta.cookieWindows if it shows one. Keep name: short, about twelve letters (the
-# word of the page's logo will do): with a longer one the line about the tab takes four rows on the smallest phone. Step 5 names the ways to sign in: write your page's own words there. Steps 3 and 4 say how the page's list and
-# its calendar work: read your page on a phone first, and rewrite them if it works another way.
+# word of the page's logo will do): with a longer one the line about the tab takes four rows on the smallest phone. Steps 3 and 4 say how the
+# page's list and its calendar work: read your page on a phone first, and rewrite them if it works another way. Step 5
+# is the sign-in: its tip is the place for your page's own words.
 # The pictures are general drawings without words (media/shared/services/doctor-*.svg).
 id: 32-book-doctor
 status: published
 countryChecked: [short 1, short 5, step 2 open, step 3 tip, step 4 tip, step 5 tip]
-translatedFrom: {lang: lt, source: "f9ce87dc7442", practice: "6351a6893a04"}
+translatedFrom: {lang: lt, source: "c2e4fb64abd0", practice: "6351a6893a04"}
 order: 250
 group: services
 reviewed: 2026-12-24
@@ -30,7 +31,6 @@ platforms: [android, iphone]
 country:
   short 1: the country's website that books doctors' visits
   short 5: where that website lists a booked visit
-  step 2 open: the country's website that books doctors' visits
   step 3 tip: 'which family doctor people go to, and where the list says whether a referral is needed'
   step 4 tip: where the booking page lists a booked visit
   step 5 tip: in what ways people sign in to the booking page
@@ -101,7 +101,7 @@ steps:
     image:
       src: media/shared/services/login-choose.svg
       alt: 'Two pages. Left, three ways to sign in; the middle one, with a phone, is circled and marked 1. Right, the code 4827 is circled and marked 2.'
-    tip: The lesson about logging in to your bank shows how to confirm with your phone. Some pages have other ways too, such as an identity card.
+    tip: See how to confirm with your phone in [the lesson about logging in to your bank](lesson:29-confirm-on-phone). Some pages have other ways too, such as an identity card.
 ---
 In this lesson you look for a time with a family doctor. Any other doctor is found the same way.
 
