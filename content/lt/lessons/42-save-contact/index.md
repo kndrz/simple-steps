@@ -5,7 +5,8 @@
 #   sąrašo, palieskite skambutį ir tada Pridėti prie kontakto arba Kurti naują kontaktą“
 #   (https://support.google.com/phoneapp/answer/2811854?hl=lt, skaityta 2026-12-24). Išsaugojimo mygtukas
 #   „Išsaugoti“ – kaip 4 pamokoje („Baigę palieskite Išsaugoti“, https://support.google.com/contacts/answer/1069522?hl=lt).
-#   „Samsung“ savo programėlės žodžiai netikrinti: 2 žingsnio tip moko ieškoti žmogaus su pliusu.
+#   „Samsung“ savo programėlės žodžiai netikrinti: 2 žingsnio tip moko ieškoti žmogaus su pliusu, 4 žingsnis sako,
+#   kad „Samsung“ išsaugojimo mygtukas – ekrano apačioje (vieta, ne žodis: žodis šaltinyje neperskaitytas).
 # - „iPhone“ („iOS 26“): „Tap a number in the Calls list. Tap Create New Contact, then enter the contact's
 #   information“ (https://support.apple.com/en-za/guide/iphone/iph9b90d0aba/26/ios/26, „Add a recent caller to
 #   Contacts“). Lietuviškai „Create New Contact“ = „Sukurti naują adresatą“ (ADD_TO_NEW, kaip 4 pamokoje, iOS 26.7.1),
@@ -27,13 +28,13 @@ uses: [type-text]
 platforms: [android, iphone]
 short:
   - Atverkite programėlę „Telefonas“ ir skambučių sąrašą.
-  - „Android“ telefone paspauskite skambutį, tada **Kurti naują kontaktą**.
-  - „iPhone“ paspauskite ⓘ šalia numerio, tada **Sukurti naują adresatą**.
+  - „Android“ telefone paspauskite skambutį iš numerio be vardo, tada **Kurti naują kontaktą**.
+  - „iPhone“ paspauskite ⓘ šalia numerio be vardo, tada **Sukurti naują adresatą**.
   - Įrašykite vardą ir spauskite **Išsaugoti** („iPhone“ – **Atlikta**).
 steps:
   - title: Kam to reikia
     kind: read
-    text: Išsaugotą numerį rasite pagal vardą, o kai jis skambins, matysite vardą, ne skaičius.
+    text: Išsaugotą numerį rasite pagal vardą, o kai tas žmogus skambins, ekrane matysite jo vardą, ne skaičius.
     example:
       call:
         - them: Laba diena, čia elektrikas Tomas. Atvažiuosiu ketvirtadienį. Jei kas pasikeis, skambinkite šiuo numeriu.
@@ -43,7 +44,9 @@ steps:
     only: [android]
     away: true
     text: |
-      Atverkite programėlę „Telefonas“ ir skambučių sąrašą. Paspauskite skambutį (1), tada **Kurti naują kontaktą** (2).
+      Atverkite programėlę „Telefonas“ ir skambučių sąrašą. Paspauskite skambutį iš numerio be vardo (1), tada **Kurti naują kontaktą** (2).
+
+      Tokio skambučio nėra? Grįžkite, kai paskambins nepažįstamas numeris.
     image:
       src: media/shared/basics/contact-new-android.svg
       alt: 'Du „Android“ telefonai. 1 – skambučių sąraše apibrėžtas viršutinis skambutis. 2 – po juo atsivėrusiame meniu apibrėžta eilutė su žmogumi ir pliusu.'
@@ -54,7 +57,9 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Atverkite programėlę „Telefonas“ ir skambučių sąrašą. Paspauskite ⓘ šalia numerio (1), tada **Sukurti naują adresatą** (2).
+      Atverkite programėlę „Telefonas“ ir skambučių sąrašą. Paspauskite ⓘ šalia numerio be vardo (1), ne patį numerį. Tada **Sukurti naują adresatą** (2).
+
+      Tokio skambučio nėra? Grįžkite, kai paskambins nepažįstamas numeris.
     image:
       src: media/shared/basics/contact-new-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – skambučių sąraše apibrėžtas raidės i ženklas apskritime šalia viršutinio numerio. 2 – atsivėrusiame puslapyje apibrėžta pirmoji eilutė.'
@@ -64,12 +69,12 @@ steps:
     only: [android]
     away: true
     text: |
-      Įrašykite vardą (1), pavyzdžiui, „Elektrikas Tomas“. Tada spauskite **Išsaugoti** (2).
+      Įrašykite vardą (1), pavyzdžiui, „Elektrikas Tomas“. Tada spauskite **Išsaugoti** (2). „Samsung“ telefone šis mygtukas – ekrano apačioje.
     image:
       src: media/shared/basics/contact-save-android.svg
       alt: 'Du „Android“ telefonai su nauju kontaktu. 1 – apibrėžtas pirmasis laukelis vardui. 2 – įrašius vardą, apibrėžtas mygtukas viršuje dešinėje.'
       marked: [Išsaugoti]
-    tip: Vardą rašykite taip, kaip ieškosite. Darbas prie vardo padeda rasti greičiau.
+    tip: Rašykite taip, kaip ieškosite. Prirašykite, kuo žmogus dirba, ir rasite greičiau.
   - title: Įrašykite vardą
     kind: do
     only: [iphone]
@@ -80,6 +85,6 @@ steps:
       src: media/shared/basics/contact-save-iphone.svg
       alt: 'Du „iPhone“ telefonai su nauju adresatu. 1 – apibrėžtas pirmasis laukelis vardui. 2 – įrašius vardą, apibrėžtas žodis viršuje dešinėje.'
       marked: [Atlikta]
-    tip: Vardą rašykite taip, kaip ieškosite. Darbas prie vardo padeda rasti greičiau.
+    tip: Rašykite taip, kaip ieškosite. Prirašykite, kuo žmogus dirba, ir rasite greičiau.
 ---
 Kitą kartą šis žmogus skambins jau su vardu. Numerį rasite ir skambučių sąraše, ir kontaktuose.

@@ -4,7 +4,8 @@
 # - Android (Phone app by Google): "To add a number from your call history to your contacts list, tap the call and then
 #   Add to a contact or Create new contact" (https://support.google.com/phoneapp/answer/2811854). The save key is
 #   "Save", as in lesson 04 (https://support.google.com/contacts/answer/1069522). Samsung's own app words were not
-#   checked: the step 2 tip teaches to look for a person with a plus.
+#   checked: the step 2 tip teaches to look for a person with a plus, and step 4 says Samsung's save key is at the
+#   bottom of the screen (its place, not its word: the word was not read in a source).
 # - iPhone (iOS 26): "Tap a number in the Calls list. Tap Create New Contact, then enter the contact's information"
 #   (https://support.apple.com/guide/iphone/iph9b90d0aba/26/ios/26, "Add a recent caller to Contacts"); the key that
 #   saves is "Done" (https://support.apple.com/guide/iphone/iph3e0ca2db/ios).
@@ -17,7 +18,7 @@ status: published
 order: 110
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "e365c36482d9", practice: "09af050eb476"}
+translatedFrom: {lang: lt, source: "050a16c9fdb0", practice: "78193fd612e5"}
 title: Save a number with a name
 summary: Did the electrician or the clinic call? Save the number with a name, and next time you see who is calling.
 minutes: 3
@@ -28,13 +29,13 @@ uses: [type-text]
 platforms: [android, iphone]
 short:
   - Open the Phone app and its calls list.
-  - On Android, press the call, then **Create new contact**.
-  - On iPhone, press ⓘ next to the number, then **Create New Contact**.
+  - On Android, press a call from a number with no name, then **Create new contact**.
+  - On iPhone, press ⓘ next to a number with no name, then **Create New Contact**.
   - Type a name and press **Save** (iPhone **Done**).
 steps:
   - title: Why it helps
     kind: read
-    text: A saved number you find by its name, and when it calls, you see the name, not digits.
+    text: You find a saved number by its name, and when that person calls, you see their name, not digits.
     example:
       call:
         - them: Hello, this is Tom, the electrician. I'll come on Thursday. If anything changes, call me on this number.
@@ -44,7 +45,9 @@ steps:
     only: [android]
     away: true
     text: |
-      Open the Phone app and its calls list. Press the call (1), then **Create new contact** (2).
+      Open the Phone app and its calls list. Press a call from a number with no name (1), then **Create new contact** (2).
+
+      No such call? Come back when an unknown number calls.
     image:
       src: media/shared/basics/contact-new-android.svg
       alt: 'Two Android phones. 1: in the calls list, the top call is outlined. 2: in the menu that opened under it, the line with a person and a plus is outlined.'
@@ -55,7 +58,9 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Open the Phone app and its calls list. Press ⓘ next to the number (1), then **Create New Contact** (2).
+      Open the Phone app and its calls list. Press ⓘ next to a number with no name (1), not the number itself. Then **Create New Contact** (2).
+
+      No such call? Come back when an unknown number calls.
     image:
       src: media/shared/basics/contact-new-iphone.svg
       alt: 'Two iPhones. 1: in the calls list, the letter i in a circle next to the top number is outlined. 2: on the page that opened, the first line is outlined.'
@@ -65,22 +70,22 @@ steps:
     only: [android]
     away: true
     text: |
-      Type a name (1), for example “Tom electrician”. Then press **Save** (2).
+      Type a name (1), for example “Electrician Tom”. Then press **Save** (2). On a Samsung phone, this key is at the bottom of the screen.
     image:
       src: media/shared/basics/contact-save-android.svg
       alt: 'Two Android phones with a new contact. 1: the first box, for the name, is outlined. 2: with the name typed, the key at the top right is outlined.'
       marked: [Save]
-    tip: Write the name the way you will search for it. The job next to the name helps you find it faster.
+    tip: Write it the way you will search. Add the person's job to the name, and you find it faster.
   - title: Type a name
     kind: do
     only: [iphone]
     away: true
     text: |
-      Type a name (1), for example “Tom electrician”. Then press **Done** (2).
+      Type a name (1), for example “Electrician Tom”. Then press **Done** (2).
     image:
       src: media/shared/basics/contact-save-iphone.svg
       alt: 'Two iPhones with a new contact. 1: the first box, for the name, is outlined. 2: with the name typed, the word at the top right is outlined.'
       marked: [Done]
-    tip: Write the name the way you will search for it. The job next to the name helps you find it faster.
+    tip: Write it the way you will search. Add the person's job to the name, and you find it faster.
 ---
 Next time this person calls, you see the name. You find the number in the calls list and in your contacts.

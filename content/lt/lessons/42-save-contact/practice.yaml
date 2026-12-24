@@ -2,21 +2,21 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys numerį išsaugo savo telefone (2–5 žingsniai).
 check:
-  - question: Jums paskambino elektrikas. Po savaitės vėl jo prireiks. Kaip lengviausiai jį rasite?
+  - question: Jums paskambino elektrikas. Po savaitės vėl jo prireiks. Ką darote dabar, kad greitai jį rastumėte?
     answers:
-      - text: Išsaugau numerį su vardu dabar.
+      - text: Išsaugau numerį su vardu.
         right: true
         why: Po savaitės jį rasite pagal vardą per kelias sekundes.
-      - text: Ieškosiu skambučių sąraše.
+      - text: Nieko, ieškosiu skambučių sąraše.
         why: Per savaitę jame atsiras daug kitų skambučių. Numerį sunku atskirti.
-      - text: Įsiminsiu numerį.
-        why: Devynių skaitmenų lengva neįsiminti. Išsaugokite jį telefone.
+      - text: Įsimenu numerį.
+        why: Devynis skaitmenis lengva pamiršti. Išsaugokite jį telefone.
   - question: Kokį vardą rašyti, kad greitai rastumėte?
     answers:
       - text: Pagal tai, kaip ieškosite, pavyzdžiui, „Elektrikas Tomas“.
         right: true
         why: Prisiminsite darbą ar vardą ir rasite.
-      - text: Tik raides, pavyzdžiui, „T“.
+      - text: Tik vieną raidę, pavyzdžiui, „T“.
         why: Po mėnesio sunku prisiminti, kas tai. Parašykite visą vardą.
       - text: Nieko. Užtenka numerio.
         why: Be vardo numeris – tik skaičiai. Vardas padeda jį rasti.
