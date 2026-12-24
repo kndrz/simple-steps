@@ -1,36 +1,38 @@
 ---
-# Faktai patikrinti 2026-12-15 (ne mokinio tekstas): „Chrome“, „Safari“, „Edge“ ir „Firefox“ adreso
-# eilutė ieško naršyklės paieškos sistema, kai įrašytas tekstas nėra svetainės adresas. Paieškos
-# puslapiai apmokamus rezultatus žymi savo žodžiu: „Google“ – „Remiama“, kiti – „Reklama“
-# (žodžius gimtakalbis recenzentas tepasitikrina tikrame ekrane). Visi paveikslėliai – piešiniai,
-# bendri visoms kalboms (media/shared/search/).
-# Slapukų langas (trumpoji versija, 7 žingsnis): „Google“ jį rodo naršyklei, neprisijungusiai prie „Google“
-# (ES): „Prieš pereinant į „Google““, mygtukai „Atmesti viską“ / „Priimti viską“ (gyvas google.com, hl=lt, 2026-12-18;
-# vėl patikrinta 2026-12-19: tai matoma antraštė (h1); ekrano skaitytuvo pavadinimas – „Prieš pereidami į „Google“ paiešką“).
-# Peržiūrėta 2026-12-20: „Prieš pereinant į „Google““, „Atmesti viską“, „Priimti viską“ – gyvas google.com (hl=lt);
-# reklamos žodžių peržiūros kompiuteris pamatyti negalėjo („Google“ atsakė patikra, „Bing“ ir „DuckDuckGo“
-# reklamų nerodė): „Remiama“ ir „Reklama“ – kaip matyta 2026-12-15.
-# „Edge“ adreso eilutė ieško per „Bing“ (jo reklamos žymimos kitaip), todėl 7 žingsnyje – abu žodžiai.
-# Mygtukas atgal (6 žingsnis): kompiuteryje ← viršuje kairėje; „iPhone“ „Safari“ – ‹ apačioje kairėje;
-# „Chrome“ „Android“ telefone savo rodyklės neturi – telefono grįžimas (perbraukti nuo krašto arba „Atgal“).
+# Faktai (ne mokinio tekstas):
+# - Paieškos puslapiai apmokamus rezultatus žymi savo žodžiu: „Google“ – „Remiama“ (matyta 2026-12-15; 2026-12-20
+#   ir 2026-12-24 kompiuteris to pamatyti negalėjo: „Google“ atsakė patikra arba „JavaScript“ puslapiu).
+# - Slapukų langas: „Google“ jį rodo naršyklei, neprisijungusiai prie „Google“ (ES): „Prieš pereinant į „Google““,
+#   mygtukai „Atmesti viską“ / „Priimti viską“ (gyvas google.com, hl=lt, 2026-12-18, 2026-12-20). Žodį
+#   „Atmesti viską“ pasako mygtukas „Atidaryti“ (locales/lt.json › meta.cookieWindows).
+# - DI atsakymas virš rezultatų („AI Overviews“): „Google“ pagalbos puslapis jį rodo Lietuvai ir lietuvių
+#   kalbai (https://support.google.com/websearch/answer/14901683, skaityta 2026-12-24), todėl 3 žingsnyje – viena
+#   eilutė apie jį. Ar jis rodomas paieškai „obuolių pyragas be kiaušinių“, tikrame telefone nematyta.
+# - Kelias atgal (3 žingsnis): kompiuteryje ← viršuje kairėje; „iPhone“ „Safari“ – ‹ apačioje kairėje;
+#   „Chrome“ „Android“ telefone savo rodyklės neturi – telefono grįžimas (perbraukti nuo krašto arba „Atgal“).
+# - 2026-12-24, perrašyta („See, Do, Your own, Test“): 8 → 4 žingsniai. Be „Try it“ (jis vidurinį laukelį
+#   žymėjo kaip klaidą, o tikrame google.com rašoma būtent ten), be skaitymo žingsnių apie naršyklę, adreso
+#   eilutę ir ką rašyti, be „Edge“ ir „Bing“, be own:. Adresai ….example – išgalvoti.
+# Visi paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/search/): phone-search.svg
+# (laukelis viduryje ir paieškos klavišas), back-*.svg (kelias atgal kiekvienam įrenginiui, iš buvusio recipe.svg),
+# results-phone.svg (reklamos žyma ir rezultatas po ja).
 id: 22-find-a-recipe
 status: published
 order: 22
 group: internet
-reviewed: 2026-12-20
+reviewed: 2026-12-24
 title: Raskite receptą internete
-summary: Ieškokite per adreso eilutę, praleiskite reklamas, atidarykite rezultatą. Pirmiausia pasipraktikuokite panašiame puslapyje.
-minutes: 10
+summary: Įrašykite kelis žodžius, praleiskite reklamą ir atverkite tinkamą receptą. Tada – savo paieška.
+minutes: 5
 recipe: how-to
-practiceFirst: true
 level: everyday
 teaches: [web-search]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti google.com**. Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti viską**.
-  - Paspauskite naujo skirtuko adreso eilutę. Įrašykite, ko ieškote, pavyzdžiui, **sriubos receptas**, ir paspauskite „Enter“.
-  - Rezultatai su užrašu **Remiama** arba **Reklama** yra reklamos. Kažkas sumokėjo, kad jie būtų pirmi. Praleiskite juos.
-  - 'Paspauskite rezultato pavadinimą, kad jį atidarytumėte. Atgal į sąrašą: naršyklėje paspauskite ← arba ‹. „Android“ telefone perbraukite nuo kairiojo ar dešiniojo ekrano krašto.'
+  - 'Į laukelį viduryje parašykite, ko ieškote, pavyzdžiui: **obuolių pyragas be kiaušinių**. Paspauskite paieškos mygtuką.'
+  - Rezultatai su užrašu **Remiama** yra reklamos. Praleiskite juos ir atverkite rezultatą žemiau.
+  - Ne tas? Grįžkite atgal ir atverkite kitą.
 open: https://www.google.com
 explain:
   image: media/shared/explain/market-stalls.svg
@@ -41,84 +43,71 @@ explain:
     - Pirmasis prekystalis už savo vietą sumokėjo ir iškabino mažą vėliavėlę, kuri tai sako. Tai reklama.
     - Praeikite pro jį. Gera sriuba dažniausiai būna prie kito prekystalio.
 steps:
-  - title: Pasipraktikuokite panašiame puslapyje
+  - title: Kuris rezultatas tinka?
+    kind: read
+    text: Ieškojome „obuolių pyragas be kiaušinių“. Štai trys rezultatai.
+    compare:
+      - text: '**Remiama** · Kepimo formos nuo 4,99 € · parduotuve.example'
+        why: Reklama, ne receptas.
+        good: false
+      - text: Obuolių pyragas be kiaušinių, 50 minučių · receptai.example
+        why: Šis tinka – būtent tai, ko ieškojote.
+        good: true
+      - text: 25 obuolių pyragai · kepiniai.example
+        why: Per platu – reikės ilgai ieškoti, kuris be kiaušinių.
+        good: false
+  - title: Suraskite tą patį
     kind: do
+    open: {url: https://www.google.com, name: Google}
     text: |
-      Išbandykite iš karto, paieškos puslapio kopijoje.
-
-      Kiti žingsniai paaiškins kiekvieną dalį.
-  - title: Naršyklė
-    kind: read
-    text: |
-      Naršyklė – programėlė, kuria atidarote svetaines. Telefone ji gali būti „Chrome“, „Safari“ arba „Samsung Internet“. Kompiuteryje – „Chrome“, „Edge“ arba „Safari“.
-
-      Šią pamoką dabar skaitote naršyklėje. Ją atidarote vieną kartą paspaudę jos piktogramą. Kompiuteryje ji dažnai – juostoje ekrano apačioje.
+      Nukopijuokite paieškos žodžius ir atverkite „Google“.
+    prompt: obuolių pyragas be kiaušinių
+    there: Ten įklijuokite į laukelį viduryje (1), spauskite paieškos mygtuką klaviatūroje (2) ir atverkite receptą be žymos **Remiama**.
     image:
-      src: media/shared/search/open-browser.svg
-      alt: Telefono pradžios ekranas su programėlių piktogramų eilėmis. Apibrėžta naršyklės piktograma – gaublys.
-    tip: Kompiuterio darbalaukyje (ne juostoje) piktogramą paspauskite du kartus greitai.
-  - title: Adreso eilutė
-    kind: read
+      src: media/shared/search/phone-search.svg
+      alt: 'Paieškos puslapis telefone. 1 – apibrėžtas ilgas laukelis puslapio viduryje, jame įklijuoti žodžiai. 2 – apibrėžtas klavišas su didinamuoju stiklu klaviatūros apačioje dešinėje.'
+    tip: 'Įklijuoti telefone: palaikykite pirštą laukelyje ir spauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.'
+  - title: Ne tas? Grįžkite ir atverkite kitą
+    kind: do
+    only: [android]
     text: |
-      Ilgas laukelis su svetainės adresu – tai adreso eilutė. Telefone ji būna ekrano viršuje arba apačioje.
+      Perbraukite nuo ekrano krašto į vidurį arba spauskite telefono mygtuką „Atgal“. Atverkite kitą receptą ir palyginkite abu.
 
-      Paspaudus ją vieną kartą, adresas nusidažo mėlynai arba atsiranda mirksintis brūkšnelis. Tada parašyti žodžiai pakeičia adresą. Tai išbandysite 7 žingsnyje, naujame skirtuke.
+      Viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
     image:
-      src: media/shared/search/address-bar.svg
-      alt: Naršyklės langas su tuščiu puslapiu. Apibrėžtas ilgas laukelis viršuje – adreso eilutė.
-  - title: Ką įrašyti
-    kind: read
+      src: media/shared/search/back-android.svg
+      alt: 'Recepto puslapis „Android“ telefone. Apibrėžta rodyklė, kuri perbraukia nuo kairiojo ekrano krašto į vidurį.'
+    tip: Rezultatų sąrašas lieka, tad galite atverti ir trečią.
+  - title: Ne tas? Grįžkite ir atverkite kitą
+    kind: do
+    only: [iphone]
     text: |
-      Tai, ko ieškote, rašoma į adreso eilutę paprastais žodžiais. Pavyzdžiui: **sriubos receptas** (1).
+      Spauskite ‹ apačioje kairėje. Atverkite kitą receptą ir palyginkite abu.
 
-      Tada paspaudžiate klavišą „Enter“ (2). Telefone tai klavišas apačioje dešinėje: su rodykle, didinamuoju stiklu arba žodžiu.
+      Viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
     image:
-      src: media/shared/search/type.svg
-      alt: 'Naršyklės langas, po juo klaviatūra. 1 – adreso eilutėje įrašyti žodžiai. 2 – klavišas „Enter“ su lenkta rodykle.'
-    tip: Rašybos klaidos nesvarbu. Paieška dažniausiai supranta.
-  - title: Praleiskite reklamas
-    kind: spot
+      src: media/shared/search/back-iphone.svg
+      alt: 'Recepto puslapis „iPhone“ telefone. Apibrėžtas mygtukas ‹ ekrano apačioje kairėje.'
+    tip: Rezultatų sąrašas lieka, tad galite atverti ir trečią.
+  - title: Ne tas? Grįžkite ir atverkite kitą
+    kind: do
     only: [windows, mac, chromebook]
     text: |
-      Atsiras rezultatų sąrašas. Kiekvienas rezultatas turi pavadinimą ir svetainės adresą.
+      Spauskite ← viršuje kairėje. Atverkite kitą receptą ir palyginkite abu.
 
-      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama** (1). Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau (2).
+      Viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
     image:
-      src: media/shared/search/results.svg
-      alt: Paieškos rezultatų sąrašas. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
-  - title: Praleiskite reklamas
-    kind: spot
-    only: [android, iphone]
+      src: media/shared/search/back-computer.svg
+      alt: 'Recepto puslapis kompiuterio naršyklėje. Apibrėžta rodyklė ← viršuje kairėje, prieš adreso eilutę.'
+    tip: Rezultatų sąrašas lieka, tad galite atverti ir trečią.
+  - title: Dabar – jūsų paieška
+    kind: do
+    open: {url: https://www.google.com, name: Google}
     text: |
-      Atsiras rezultatų sąrašas. Kiekvienas rezultatas turi pavadinimą ir svetainės adresą.
-
-      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama** (1). Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau (2).
+      Parašykite tris dalykus: ko ieškote, kur ir ką norite sužinoti. Pavyzdžiui: „vaistinė Utena darbo laikas“.
+    there: Ten parašykite žodžius laukelyje, spauskite paieškos mygtuką, praleiskite **Remiama** (1) ir atverkite rezultatą žemiau (2).
     image:
       src: media/shared/search/results-phone.svg
       alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
-  - title: Rezultatas ir kelias atgal
-    kind: read
-    text: |
-      Paspaudus rezultato pavadinimą, atsidaro jo puslapis.
-
-      Ne tas? Grįžkite į sąrašą. „Android“ telefone perbraukite nuo kairiojo ar dešiniojo ekrano krašto į vidurį arba paspauskite mygtuką „Atgal“. „iPhone“ telefone paspauskite ‹ apačioje kairėje. Kompiuteryje paspauskite ← viršuje kairėje.
-    image:
-      src: media/shared/search/recipe.svg
-      alt: 'Recepto puslapis kompiuteryje, „Android“ telefone ir „iPhone“. Apibrėžta: rodyklė atgal kompiuterio viršuje kairėje, perbraukimas nuo kairiojo „Android“ ekrano krašto ir ‹ „iPhone“ apačioje kairėje.'
-    tip: Rezultatų sąrašas vis dar ten, tad galite išbandyti kitą.
-  - title: Dabar tikrai
-    kind: do
-    open: https://www.google.com
-    text: |
-      Paspauskite **Atidaryti google.com**. Langas „Prieš pereinant į „Google““? Paspauskite **Atmesti viską**.
-
-      - Paspauskite adreso eilutę (1).
-      - Parašykite, ką norite išvirti, ir paspauskite „Enter“. „Edge“ gali ieškoti per „Bing“: tinka.
-      - Praleiskite reklamas su užrašu **Remiama** arba **Reklama** (2).
-      - Palyginkite du receptus.
-    image:
-      src: media/shared/search/for-real.svg
-      alt: 'Paieškos rezultatai kompiuteryje, „Android“ telefone ir „iPhone“. 1 – adreso eilutė: viršuje, „iPhone“ – apačioje. 2 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas.'
-      marked: [Remiama, Reklama]
-    tip: Paspaudus **Atmesti viską**, paieška veikia taip pat.
+    tip: Rašybos klaidos nesvarbu – paieška dažniausiai supranta.
 ---

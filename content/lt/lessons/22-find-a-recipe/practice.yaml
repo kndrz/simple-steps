@@ -1,131 +1,24 @@
-# „Išbandykite čia“ ir „Pasitikrinkite“ 22-ajai pamokai (docs/LESSONS.md, "Try it").
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Išgalvoti adresai
-# (….example) lieka tokie patys. accept: – kas laikoma parašyta teisingai.
-try:
-  step: 1
-  screen: search
-  words:
-    address: search.example
-    placeholder: Ieškoti
-    button: Ieškoti
-    results:
-      - id: pots
-        ad: Remiama
-        title: Sriubos puodai perpus pigiau
-        address: shop.example
-        line: Pristatymas nemokamas, tik šiandien.
-      - id: vegetable
-        title: Paprasta daržovių sriuba
-        address: recipes.example/darzoviu-sriuba
-        line: Paruošiama per 30 minučių, 6 žingsniai.
-        page:
-          title: Paprasta daržovių sriuba
-          lines:
-            - 1. Supjaustykite 2 morkas, 2 bulves ir svogūną.
-            - 2. Užpilkite vandeniu ir virkite 20 minučių.
-            - 3. Įberkite druskos ir pipirų, patiekite.
-      - id: chicken
-        title: Vištienos sultinys šaltai dienai
-        address: kitchen.example/vistienos-sultinys
-        line: Paruošiamas per valandą, 8 žingsniai.
-        page:
-          title: Vištienos sultinys šaltai dienai
-          lines:
-            - 1. Įdėkite vištieną į puodą su šaltu vandeniu.
-            - 2. Lėtai virkite 40 minučių.
-            - 3. Paskutinėms 15 minučių įdėkite morkų ir makaronų.
-  tasks:
-    - do: tap
-      target: address
-      show: home
-      ask: Paspauskite adreso eilutę paveikslėlyje žemiau.
-      wrong:
-        search-box: Tas laukelis irgi tinka. Čia naudokite adreso eilutę pačiame viršuje. Ji yra kiekvienoje naršyklėje.
-      feedback:
-        right: Adreso eilutė paruošta. Dabar galite rašyti.
-        again: Šiame ekrane adreso eilutė – ilga juosta pačiame viršuje, šalia rodyklės.
-        hint: Tai juosta viršuje, kurioje parašyta search.example.
-    - do: type
-      target: address
-      ask: Parašykite **sriubos receptas**, tada paspauskite „Enter“.
-      accept: [sriubos receptas, sriubos receptai, sriubos recepto, receptas sriuba, sriuba receptas]
-      feedback:
-        right: Atsiranda rezultatai.
-        again: Laukelyje po ekranu parašykite du žodžius **sriubos receptas**, tada paspauskite „Enter“.
-        hint: Parašykite sriubos receptas. Smulkios rašybos klaidos nesvarbu.
-    - do: tap
-      target: [vegetable, chicken]
-      show: results
-      ask: Atidarykite receptą. Reklamą praleiskite.
-      wrong:
-        pots: Šis rezultatas pažymėtas **Remiama**. Kažkas sumokėjo, kad jis būtų viršuje. Pasirinkite rezultatą žemiau.
-      feedback:
-        right: Receptas atsidaro.
-        again: Paspauskite recepto pavadinimą rezultatų sąraše.
-        hint: Pirmasis rezultatas pažymėtas Remiama. Paspauskite vieną iš dviejų žemiau.
-      # Klausiama vietoj šios užduoties, kai ji grįžta po klaidos: tas pats įgūdis, reklama kitoje vietoje.
-      variant:
-        target: [chicken, vegetable]
-        ask: Atidarykite receptą. Reklamą praleiskite.
-        wrong:
-          bowls: Šis rezultatas pažymėtas **Remiama**. Reklama gali būti bet kurioje sąrašo vietoje, ne tik pirma. Pasirinkite receptą.
-        feedback:
-          right: Receptas atsidaro.
-          again: Paspauskite recepto pavadinimą rezultatų sąraše.
-          hint: Antrasis rezultatas pažymėtas Remiama. Paspauskite pirmąjį arba paskutinį.
-        words:
-          results:
-            - id: chicken
-              title: Vištienos sultinys šaltai dienai
-              address: kitchen.example/vistienos-sultinys
-              line: Paruošiamas per valandą, 8 žingsniai.
-            - id: bowls
-              ad: Remiama
-              title: Sriubos dubenėliai – trys už dviejų kainą
-              address: shop.example
-              line: Užsakykite šiandien, atvešime rytoj.
-            - id: vegetable
-              title: Paprasta daržovių sriuba
-              address: recipes.example/darzoviu-sriuba
-              line: Paruošiama per 30 minučių, 6 žingsniai.
-  done:
-    text: 'Radote receptą ir praleidote reklamą. Toliau – kiekviena dalis atskirai, tada tikra paieška.'
-    show: page
-
+# „Pasitikrinkite“ 22 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): klausimai duoda naują pavyzdį ir
+# prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. Adresai ….example –
+# išgalvoti ir lieka tokie patys; reklamos žodį rašykite tokį, kokį rodo paieška jūsų kalba.
+# „Try it“ ekrano nėra: mokinys ieško tikrame google.com (2–4 žingsniai).
 check:
-  - question: Kodėl šiame paveikslėlyje pirmąjį rezultatą reikia praleisti?
+  - question: Norite sužinoti, kada šeštadienį dirba paštas Utenoje. Ką rašote į paieškos laukelį?
+    answers:
+      - text: paštas Utena darbo laikas
+        right: true
+        why: Ko ieškote, kur ir ką norite sužinoti – trys dalykai, ir paieška randa tai, ko reikia.
+      - text: paštas
+        why: Per mažai. Rasite paštų visoje šalyje, bet ne jų darbo laiką.
+      - text: Laba diena, gal galite pasakyti, kada dirba paštas?
+        why: Paieška ne žmogus. Užtenka kelių žodžių, o vietos čia trūksta.
+  - question: 'Ieškote savo poliklinikos telefono. Viršuje: „Remiama · Registracija pas gydytojus · greitaregistracija.example“. Žemiau: „Kontaktai · Jūsų poliklinika · poliklinika.example“. Kurį atveriate?'
     image:
       src: media/shared/search/results-plain.svg
       alt: Paieškos rezultatų sąrašas. 1 – tamsi pirmojo rezultato žyma.
     answers:
-      - text: Tai reklama. Kažkas sumokėjo, kad ji būtų pirma.
+      - text: Antrąjį.
         right: true
-        why: Reklamos pažymėtos **Remiama** arba **Reklama**. Jos nori jums ką nors parduoti.
-      - text: Tai geriausias receptas.
-        why: Reklamos vieta nupirkta, o ne užsitarnauta.
-      - text: Jis neveikia.
-        why: Jis veikia. Tiesiog tai reklama.
-  - question: Parašėte žodžius. Ką darote toliau?
-    image:
-      src: media/shared/search/typed.svg
-      alt: Naršyklės langas, adreso eilutėje įrašyti žodžiai. Po juo klaviatūra, dešinėje klavišas „Enter“.
-    answers:
-      - text: Paspaudžiu „Enter“.
-        right: true
-        why: Telefone tai klavišas su rodykle, didinamuoju stiklu arba žodžiu.
-      - text: Laukiu. Rezultatai atsiras patys.
-        why: Kol nepaspausite „Enter“, niekas neįvyks.
-  - question: Receptas ne toks, kokio norėjote. Kaip grįžti į sąrašą?
-    image:
-      src: media/shared/search/recipe-page.svg
-      alt: Recepto puslapis su pavadinimu, puodo paveikslėliu ir trimis sunumeruotomis eilutėmis. Viršuje kairėje rodyklės, po to adreso eilutė.
-    answers:
-      - text: Grįžtu vienu puslapiu atgal.
-        right: true
-        why: Rezultatų sąrašas vis dar ten. Kompiuteryje paspauskite ←, „iPhone“ telefone – ‹ apačioje kairėje. „Android“ telefone perbraukite nuo kairiojo ar dešiniojo krašto.
-      - text: Uždarau naršyklę.
-        why: Nereikia. Užtenka grįžti vienu puslapiu atgal.
-
-# „Pabandykite patys“ (docs/LESSONS.md, „Try it“): tokia pati užduotis su kitu pavyzdžiu, be žingsnių.
-# Rodoma pamokos pabaigoje ir spausdintoje pamokoje; nieko nepažymima ir neišsaugoma.
-own: Suraskite netoliese esančios parduotuvės darbo laiką. Pakeliui praleiskite reklamas.
+        why: Tai pačios poliklinikos svetainė. Pirmasis – reklama.
+      - text: Pirmąjį, jis aukščiausiai.
+        why: Jis aukščiausiai, nes už vietą sumokėta. Tai reklama, ne poliklinika.
