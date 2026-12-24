@@ -154,7 +154,7 @@
     "lessonDoneText": "Pažanga išsaugota šiame įrenginyje. Mokytis toliau galėsite bet kada.",
     "canNow": "Dabar mokate:",
     "ownTitle": "Išbandykite patys",
-    "detourDone": "Grįžti ten, kur sustojote",
+    "detourDone": "Grįžti prie {n} žingsnio",
     "detourBackShort": "Grįžti į ankstesnę pamoką",
     "detourBack": "Grįžti prie {n} žingsnio: {title}",
     "nextLesson": "Kita pamoka: {title}",
