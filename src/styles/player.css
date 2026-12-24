@@ -1049,7 +1049,10 @@ html.has-bottom-keys {
     gap: 0.55em;
     font-size: var(--t-button);
   }
+  /* A card in the middle of the screen with room around it, never a strip from edge to edge. */
   .sheet {
+    max-height: calc(100vh - 2 * var(--s-5));
+    max-height: calc(100dvh - 2 * var(--s-5));
     margin: auto;
     border-radius: var(--r-3);
   }
@@ -1471,6 +1474,9 @@ main:has(> .player) {
   line-height: 1.4;
 }
 .compare-item {
+  /* A long web address must not widen the list past the screen (text twice as big at 320px). */
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: var(--s-3);
   border: 2px solid var(--line);
   border-radius: var(--r-2);

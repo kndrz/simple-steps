@@ -71,7 +71,7 @@ steps:
   - title: Kur naršyklėje yra DI
     kind: read
     text: |
-      Naršyklėse yra DI: „Copilot“ naršyklėje „Edge“, „Gemini“ – „Chrome“.
+      Naršyklėse yra DI: naršyklėje „Edge“ – „Copilot“, naršyklėje „Chrome“ – „Gemini“.
 
       Jo mygtukas (1) yra viršuje dešinėje: „Copilot“ ženklas arba „Gemini“ žvaigždutė. Jis atidaro skydelį šalia puslapio (2).
 
@@ -173,7 +173,7 @@ steps:
 
       Išjunkite pirmąjį jungiklį (4) – jis leidžia „Copilot“ skaityti puslapius. Grįžti į pamoką: paspauskite jos skirtuką lango viršuje.
 
-      Neturite „Edge“? Spauskite **Toliau**.
+      Naudojate ne „Edge“? Spauskite **Toliau**.
     image:
       src: media/shared/browser/ai-off-edge.svg
       alt: 'Naršyklės nustatymų puslapis. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – kairiojo meniu eilutė su kalbos debesėliu. 4 – pirmasis jungiklis dešinėje, dar įjungtas.'
@@ -183,9 +183,9 @@ steps:
     kind: do
     away: browser
     text: |
-      Naršyklėje „Chrome“ paspauskite tris taškus (1), tada **Nustatymai** (2). Atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžti į pamoką: paspauskite jos skirtuką lango viršuje.
+      Paspauskite tris taškus (1), tada **Nustatymai** (2). Atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžti į pamoką: paspauskite jos skirtuką lango viršuje.
 
-      Nėra? Spauskite **Toliau**.
+      Ne „Chrome“ arba tokių eilučių nėra? Spauskite **Toliau**.
     image:
       src: media/shared/browser/ai-off-chrome.svg
       alt: 'Naršyklės nustatymai. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – eilutė su žvaigžde kairėje. 4 – eilutė su rodykle ›. 5 – jos puslapio trečiasis jungiklis, įjungtas.'

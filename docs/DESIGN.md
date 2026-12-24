@@ -31,7 +31,7 @@ Big text and big keys stay: they help everyone, and they are never mentioned as 
 |---|---|---|
 | **The marker** | Amber is used for one thing per screen: the key to press next. It also marks "you are here" (current stone, current menu item, current learner). Nothing else is amber. On a step with "Open gmail.com" that key is the amber one until it is pressed; then "I did it, next" takes the amber back. | Like a highlighter on a paper manual: the eye finds the next action without reading. |
 | **Keys** | Everything you can press has a dark outline and a thick bottom edge, and sinks when pressed. Nothing else has them. | One sign for "this can be pressed", learned once on the first screen. No hover is needed to find out. |
-| **Stones** | Steps are a path of round stones: ticked "I did it" = green with a tick, passed (read, or skipped) = full grey, now = bigger, amber, with the number, not seen yet = hollow. Always next to the words "Step 3 of 8". | Shows how far it is without a percentage, and never by colour alone. A tick only where the learner ticked: opened on step 6, steps 1 to 5 are hollow. |
+| **Stones** | Steps are a path of round stones: done = green with a tick (a step to read once opened, a step to do left with "Continue"), a step to do seen but not done = full grey, now = bigger, amber, with the number, not seen yet = hollow. Always next to the words "Step 3 of 8". | Shows how far it is without a percentage, and never by colour alone. A finished lesson is all green (owner, 2026-12-24: half grey read as "not finished"). Opened on step 6, steps 1 to 5 are hollow. |
 
 Tone: a sturdy everyday tool, the kind you would keep in a workshop. Amber on near-black ink
 (the colours of a tape measure or a warning label), warm grey paper, plain words, nothing cute.
@@ -439,12 +439,12 @@ word next to them is the name.
   phone's sliding address bar comes with a scrolled page, so nothing moves under the finger;
   `tests/e2e/refit.spec.ts`).
 
-- The stones show what the learner did, not where they are: a tick only on a step they ticked, a
-  full grey stone on one they read or skipped, an empty one on a step they never opened (lesson 0
-  says so on its tick step). The page is built without the learner, so it draws every stone before
+- The stones show what the learner did, not where they are: a tick on a step that is done (a step
+  to read they opened, a step to do they left with "Continue"), a full grey stone on a step to do
+  they saw without doing it, an empty one on a step they never opened (lesson 0 says so on step 3). The page is built without the learner, so it draws every stone before
   "now" grey; `src/scripts/stones.ts` paints them from the saved progress (`tests/e2e/player.spec.ts`).
 
-**End of lesson:** one green tick that draws once, the stones as the learner left them (ticked
+**End of lesson:** one green tick that draws once, the stones as the learner left them (done
 green, the rest grey or empty), then the win: "You can now:" / "Dabar mokate:", with the names of
 the skills the lesson teaches (`teaches:`, `content/<lang>/skills.yaml`, each a verb phrase) each
 after a small green tick. Right under it the one amber key to the next lesson, still on a 390 px

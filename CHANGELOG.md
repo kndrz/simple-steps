@@ -7,6 +7,17 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
+### Changed
+- **Clearer level names.** The third level was called "New to AI" (lt "DI naujokams") but also holds lessons with
+  no AI, such as browser extensions, so it is now **Confident steps** (lt "Drąsesni žingsniai"). The second level,
+  **Everyday** (lt "Kasdien", which read as an adverb), is now **Everyday basics** (lt "Kasdieniai reikalai"). The summaries follow.
+  The everyday word for each level loses its jargon: "amateur" and "full prompter" (lt „mėgėjas“, „užklausų meistras“)
+  become "Your phone or computer is familiar", "Confident online, new to AI" and "AI as an everyday helper". The ids are unchanged, so
+  forks only translate the new words.
+- **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
+  AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
+  "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
+  in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
 - **Plural forms in UI strings**, for any language: `{n, plural, one {# person} other {# people}}`
   (the plural part of ICU MessageFormat), picked with `Intl.PluralRules` on the pages and in their
@@ -28,6 +39,11 @@ forks should read **Changed** and **Removed** before pulling).
   press C or V.
 - The English lesson 0 test named lt.wikipedia.org; a unit test now stops another site language's
   edition in the template.
+- A video that played still said "The video did not load": the note now shows only when no file
+  plays, after the other format was tried; Play and "Show me again" try once more after a failure.
+  The MP4 is offered first (every browser plays it). When no file plays, the key says Play.
+- The progress card with no lessons no longer has an empty list for a screen reader, and its name is
+  read once, not three times.
 
 ### Removed
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
@@ -35,12 +51,25 @@ forks should read **Changed** and **Removed** before pulling).
   itself and stands under the words.
 
 ### Changed
+- **Lessons 15 and 21, after a walk:** 15 step 2 names the next lesson without stacked quotes; 21 step 1 pairs each
+  browser with its AI („Edge“ – „Copilot“, „Chrome“ – „Gemini“), and steps 9 and 10 say what to do when that browser
+  isn't the one in use.
 - **The English template names no other country's people, towns or dishes**: each language may list
   such words in `meta.countryWords` (Lithuanian does: first names, towns, dishes, shops, banks,
   national apps), and a unit test fails when an English lesson, page, email or UI string uses one
   outside a comment, accents or not ("Jonas", "cepelinai", "Siauliai"). The letters check now takes
   the alphabet (`meta.letters`) of each language the English lessons were translated from, instead
-  of a fixed Lithuanian list.
+  of a fixed Lithuanian list. The Lithuanian list also has greetings ("labas", "ačiū"), more names,
+  district towns, city districts and national services, and no entry that is an English word
+  without its accents ("plunge", "mantas", "maxima").
+- **Stones: a finished lesson is all green.** A step to read turns green with a tick once opened
+  (reading it is all it asks); grey now means only a step to do that was seen but not done. Lesson 0
+  step 3 says so, and its pictures and clip are taken again. `Stones` takes the lesson's steps to do
+  (`ticks`).
+- "Delete my progress on this device" also shows the come-back card again, so the device starts as
+  new. The printed progress card says what it is for (forks: new `card.purpose` in `locales/`).
+- The help, explanation and "Show me how" sheets on a wider screen stand in the middle with room
+  above and below.
 - **The cookie window line under an Open key is one sentence** with the key's words in it:
   `open.cookies` now takes `{key}` ("A window about cookies? Press {key}."), so each language puts
   them where its word order needs. Forks: add `{key}` to your `open.cookies`.
@@ -815,6 +844,15 @@ forks should read **Changed** and **Removed** before pulling).
   `docs/review/duo-first-win-2026-12-20.webp`.
 
 ### Changed
+- **`npm run new-lesson` writes the new shape: See, Do, Your own, Test** (docs/LESSONS.md). Lesson
+  12's steps with a TODO in every line: an example chat, then the Do block (words to copy, the Open
+  key, what to do there) twice, and three questions to write; `--steps 4` or `5` adds actions
+  between Do and Your own. `--recipe` is gone: `recipe:` stays in the file, a label. `lessons:check`
+  has a new rule, `pattern` (hints): 3 to 5 steps, about 40 words and one case a step, 2 or 3
+  questions, no Try it but the `ask-ai` one, no `own:`, no `practiceFirst`. Gone: the hints "at
+  least 3 do steps" and "practise a step in another app first on a look-alike screen". Forks: add
+  `"patternStrict": "false"` to `meta` in each `locales/<lang>.json` (`"true"` makes the hints
+  errors).
 - **The come-back card is slim**: one line, "Keep this lesson open, then come back here.", and its
   two small keys side by side under it (about 140px on a 360px phone instead of the whole first
   screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or
@@ -1258,6 +1296,7 @@ forks should read **Changed** and **Removed** before pulling).
 ### Fixed
 - The question before a printed card's progress is added ("Add the progress from this card? Nothing
   is deleted.") is blue, not the red that means careful.
+- A compare list with a long web address no longer scrolls sideways when the text is twice as big.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag

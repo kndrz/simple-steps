@@ -1,13 +1,14 @@
 ---
 /**
  * The path of steps: one stone per step. Decoration only (the words "Step 3 of 8" sit next to it).
- * - ticked ("I did it"): green with a tick;
- * - passed (seen, but not ticked: a step to read, or one skipped): a full grey stone;
+ * - done: green with a tick: a step to do left with "Continue", or a step to read that was opened
+ *   (reading it is all it asks);
+ * - passed (a step to do that was seen, but left without "Continue"): a full grey stone;
  * - not seen yet: an empty stone;
  * - now: bigger, in the marker colour, with its number.
  * The page is built without knowing the learner, so it draws the stones before "now" as passed;
  * src/scripts/stones.ts then paints each one from the saved progress (`data-steps`: the step
- * number of each stone). A stone shows a tick only for a step the learner ticked.
+ * number of each stone; `data-ticks`: the steps to do, which turn green only when ticked).
  */
 import Check from '@lucide/astro/icons/check';
 
@@ -17,15 +18,17 @@ interface Props {
   current?: number;
   /** The step number of each stone (the learner's device list); default 1 … total. */
   steps?: number[];
+  /** The step numbers of the lesson's steps to do (ticksOf); the others are done once seen. */
+  ticks?: number[];
 }
-const { total, current, steps = Array.from({ length: total }, (_, i) => i + 1) } = Astro.props;
+const { total, current, steps = Array.from({ length: total }, (_, i) => i + 1), ticks } = Astro.props;
 const size = total <= 8 ? 's' : total <= 14 ? 'm' : 'l';
 const stones = Array.from({ length: total }, (_, i) => {
   const n = i + 1;
   return { n, passed: current === undefined || n < current, now: n === current };
 });
 ---
-<div class={`stones stones-${size}`} aria-hidden="true" data-stones data-steps={JSON.stringify(steps)}>
+<div class={`stones stones-${size}`} aria-hidden="true" data-stones data-steps={JSON.stringify(steps)} data-ticks={ticks ? JSON.stringify(ticks) : undefined}>
   {
     stones.map((s) => (
       <>
