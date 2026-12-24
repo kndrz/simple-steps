@@ -5,28 +5,28 @@
 check:
   - question: Kuris prašymas duos asmeniškesnę žinutę?
     answers:
-      - text: Parašyk padėką.
+      - text: Parašyk man padėkos žinutę.
         why: DI nežino, kam ir už ką. Gausite žinutę, kuri tiktų bet kam.
-      - text: Parašyk trumpą padėką kaimynui Jonui, kuris padėjo sutvarkyti tvorą.
+      - text: Parašyk padėką kaimynui Jonui už pataisytą tvorą.
         right: true
         why: Aišku, kam ir už ką. Žinutė bus apie Joną ir jo pagalbą.
-      - text: Parašyk ilgai ir gražiai.
+      - text: Parašyk ilgą ir labai gražią padėką.
         why: Ilgai – dar ne asmeniškai. Parašykite, kam žinutė ir kokia proga.
   - question: 'DI parašė: „Štai jūsų žinutė: Mielas Jonai, ačiū už pagalbą! Jei norite, galiu parašyti linksmesnę.“ Ką siunčiate?'
     answers:
-      - text: Tik „Mielas Jonai, ačiū už pagalbą!“ ir savo vardą.
+      - text: Tik pačią žinutę ir savo vardą.
         right: true
         why: Žodžiai prieš žinutę ir po jos skirti jums, ne Jonui. Vardas pabaigoje parodo, kad žinutė nuo jūsų.
-      - text: Viską, kaip parašė DI.
+      - text: Viską, žodis į žodį, kaip parašė DI.
         why: Jonas perskaitys ir DI žodžius jums. Palikite tik pačią žinutę ir pridėkite savo vardą.
-      - text: Nieko nesiunčiu.
+      - text: Nieko. Parašau savo iš naujo.
         why: Žinutė gera. Užtenka ištrinti DI žodžius ir pridėti savo vardą.
   - question: DI parašė sveikinimą draugui, bet jis per daug oficialus. Ką darote?
     answers:
-      - text: Tame pačiame pokalbyje parašau „Paprasčiau“.
+      - text: Pokalbyje parašau „Paprasčiau“.
         right: true
         why: DI prisimena pokalbį ir iškart parašys paprastesnį variantą.
-      - text: Viską parašau iš naujo.
+      - text: Visą sveikinimą parašau iš naujo.
         why: Nereikia. Užtenka vieno žodžio tame pačiame pokalbyje.
-      - text: Siunčiu, kaip yra.
+      - text: Siunčiu, kaip yra. Tiks.
         why: Draugas pajus, kad tai ne jūsų žodžiai. Paprašykite paprastesnio.

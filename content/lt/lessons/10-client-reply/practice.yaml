@@ -4,12 +4,12 @@
 check:
   - question: 'DI parašėte „galiu ketvirtadienį“. Atsakyme: „Atvažiuosiu rytoj ir grąžinsiu pinigus.“ Ką darote?'
     answers:
-      - text: Taisau. Nei rytojaus, nei pinigų nežadėjau.
+      - text: Taisau abu pažadus.
         right: true
         why: Atsakymas išeis jūsų vardu. DI pridėjo du pažadus, kurių nedavėte.
-      - text: Siunčiu. Skamba mandagiai.
+      - text: Siunčiu, nes skamba mandagiai.
         why: Mandagu, bet netiesa. Klientas lauks jūsų rytoj ir pinigų.
-      - text: Ištrinu tik žodį „rytoj“.
+      - text: Pakeičiu „rytoj“ į ketvirtadienį.
         why: Lieka pažadas grąžinti pinigus. Ištrinkite ir jį, įrašykite ketvirtadienį.
   - question: Įklijavote tik kliento žinutę ir parašėte „atsakyk“. Kas gali nutikti?
     answers:
@@ -22,10 +22,10 @@ check:
         why: Neatsisakys. Atsakys, bet pats sugalvos, ką žadėti.
   - question: Klientas piktai rašo, kad vėluojate. Ką prirašote po jo žinute?
     answers:
-      - text: 'Atsakyk mandagiai: atsiprašau, atvyksiu šiandien 15 val.'
+      - text: 'Atsiprašau, atvyksiu 15 val.'
         right: true
         why: DI žino, ką atsakyti, ir parašo tai ramiai.
-      - text: Atsakyk.
+      - text: Atsakyk jam į šią žinutę.
         why: DI nežino, kada atvyksite, todėl pats sugalvos laiką.
-      - text: Atsakyk taip pat piktai.
+      - text: Atsakyk jam taip pat piktai.
         why: Piktas atsakymas tik įžiebs ginčą. Parašykite, ką siūlote.

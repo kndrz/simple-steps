@@ -51,7 +51,7 @@ explain:
 steps:
   - title: 'Pažiūrėkite: sveikinimas sesei'
     kind: read
-    text: Prieš siųsdama Aldona pridėjo „Iki šeštadienio!“ ir savo vardą.
+    text: Prieš siųsdama Aldona pabaigoje pridės „Iki šeštadienio!“ ir savo vardą.
     example:
       app: ChatGPT
       turns:

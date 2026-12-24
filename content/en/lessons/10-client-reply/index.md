@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "02adafae5364", practice: "6a058c1f627c"}
+translatedFrom: {lang: lt, source: "1966a1ca95e8", practice: "5cc155627bba"}
 order: 10
 group: work
 reviewed: 2026-12-24
@@ -49,7 +49,7 @@ steps:
     example:
       app: ChatGPT
       got:
-        from: Marius
+        from: Sam
         text: The heating is broken again! I paid 200, and for what? Be here tomorrow!
       turns:
         - me: Tell him I can come on Thursday at 10, and there is nothing to pay for the check. Write a polite, short reply.
