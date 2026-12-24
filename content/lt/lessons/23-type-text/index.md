@@ -28,9 +28,9 @@ level: start
 teaches: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Vieną kartą paspauskite laukelį – atsiras klaviatūra.
-  - Klaida? Bakstelėkite iškart už klaidingo žodžio, ištrinkite jį rodykle su kryželiu ir parašykite iš naujo. Visa kita lieka.
-  - Nerandate „š“? Palaikykite pirštą ant „s“.
+  - Vieną kartą paspauskite laukelį. Telefone atsiras klaviatūra.
+  - Klaida? Paspauskite iškart už klaidingo žodžio, ištrinkite jį ir parašykite iš naujo. Telefone trina rodyklė su kryželiu, kompiuteryje – „Backspace“.
+  - Telefone nerandate „š“? Palaikykite pirštą ant „s“.
 explain:
   diagram: flow
   parts: [you, {show: pen-line, look: amber}, file-pen-line]
@@ -56,11 +56,11 @@ steps:
     away: none
     prompt: Atvažiuosim penktadeni apie šešias.
     field: Įklijuokite ir pataisykite čia
-    text: Įklijuokite sakinį žemiau. Bakstelėkite už „penktadeni“ (1), ištrinkite rodykle su kryželiu (2), parašykite teisingai.
+    text: Įklijuokite sakinį žemiau. Paspauskite iškart už „penktadeni“ (1), ištrinkite jį (2) ir parašykite teisingai.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'Užrašas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
-    tip: 'Įklijuoti: palaikykite pirštą laukelyje ir spauskite **Įklijuoti**. Kompiuteryje spustelėkite iškart už žodžio ir spauskite „Backspace“ („Mac“ – „delete“).'
+    tip: 'Telefone: įklijuoja palaikytas pirštas laukelyje ir **Įklijuoti**, trina rodyklė su kryželiu. Kompiuteryje: įklijuoja „Ctrl“ ir „V“, trina „Backspace“ („Mac“ – „Cmd“ ir „V“, „delete“).'
   - title: Parašykite atsakymą
     kind: do
     away: none

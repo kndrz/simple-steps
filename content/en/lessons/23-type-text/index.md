@@ -26,9 +26,9 @@ level: start
 teaches: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Press the box once and the keyboard appears.
-  - A mistake? Tap right after the wrong word, delete it with the arrow with a cross, and type it again. The rest stays.
-  - Can't find “é”? Hold your finger on “e”.
+  - Press the box once. On a phone, the keyboard appears.
+  - A mistake? Press right after the wrong word, delete it and type it again. On a phone the arrow with a cross deletes, on a computer Backspace.
+  - Can't find “é” on your phone? Hold your finger on “e”.
 explain:
   diagram: flow
   parts: [you, {show: pen-line, look: amber}, file-pen-line]
@@ -54,11 +54,11 @@ steps:
     away: none
     prompt: We'll come on Fridya at about six.
     field: Paste and fix it here
-    text: Paste the sentence below. Tap right after “Fridya” (1), delete it with the arrow with a cross (2), type it correctly.
+    text: Paste the sentence below. Press right after “Fridya” (1), delete it (2) and type it correctly.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'A note and the keyboard on a phone. 1: the blinking line right after an underlined word. 2: the arrow with a cross, circled.'
-    tip: 'To paste: hold your finger in the box and press **Paste**. On a computer, click right after the word and press Backspace (on a Mac: delete).'
+    tip: 'On a phone: hold your finger in the box and press **Paste**; the arrow with a cross deletes. On a computer: Ctrl and V pastes, Backspace deletes (on a Mac: Cmd and V, delete).'
   - title: Write a reply
     kind: do
     away: none

@@ -4,14 +4,14 @@
 check:
   - question: You wrote a long message, and the mistake is right at the start. What do you do?
     answers:
-      - text: I tap right after the wrong word and fix only that word.
+      - text: I press right after the wrong word and fix only that word.
         right: true
         why: That way you fix one word, and the rest stays.
       - text: I delete everything from the end back to the mistake.
-        why: No need. Tap right after the wrong word and fix only that one.
+        why: No need. Press right after the wrong word and fix only that one.
       - text: I write the whole message again.
         why: That wastes your work. Fixing one word is enough.
-  - question: You want to reply to a message, but there is no keyboard on the screen. What do you do?
+  - question: On your phone, you want to reply to a message, but there is no keyboard on the screen. What do you do?
     answers:
       - text: I press the box once.
         right: true
@@ -20,7 +20,7 @@ check:
         why: The keyboard is not an app. It appears when you press the box.
       - text: I switch the phone off and on again.
         why: No need. Pressing the box once is enough.
-  - question: You are writing “Café at six”, but you can't find “é”. What do you do?
+  - question: On your phone, you are writing “Café at six”, but you can't find “é”. What do you do?
     answers:
       - text: I hold my finger on “e” and choose “é”.
         right: true

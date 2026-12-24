@@ -4,14 +4,14 @@
 check:
   - question: Parašėte ilgą žinutę, o klaida – pačioje pradžioje. Ką darote?
     answers:
-      - text: Bakstelėju iškart už klaidingo žodžio ir pataisau tik jį.
+      - text: Paspaudžiu iškart už klaidingo žodžio ir pataisau tik jį.
         right: true
         why: Taip pataisote vieną žodį, o visa kita lieka.
       - text: Trinu viską nuo galo iki klaidos.
-        why: Nereikia. Bakstelėkite iškart už klaidingo žodžio ir pataisykite tik jį.
+        why: Nereikia. Paspauskite iškart už klaidingo žodžio ir pataisykite tik jį.
       - text: Rašau visą žinutę iš naujo.
         why: Gaila darbo. Užtenka pataisyti vieną žodį.
-  - question: Norite atsakyti į žinutę, bet klaviatūros ekrane nėra. Ką darote?
+  - question: Telefone norite atsakyti į žinutę, bet klaviatūros ekrane nėra. Ką darote?
     answers:
       - text: Vieną kartą paspaudžiu laukelį.
         right: true
@@ -20,7 +20,7 @@ check:
         why: Klaviatūra – ne programėlė. Ji atsiranda, kai paspaudžiate laukelį.
       - text: Išjungiu ir vėl įjungiu telefoną.
         why: Nereikia. Užtenka vieną kartą paspausti laukelį.
-  - question: Rašote „Ačiū, iki rytojaus“, bet nerandate raidės „ū“. Ką darote?
+  - question: Telefone rašote „Ačiū, iki rytojaus“, bet nerandate raidės „ū“. Ką darote?
     answers:
       - text: Palaikau pirštą ant „u“ ir pasirenku „ū“.
         right: true
