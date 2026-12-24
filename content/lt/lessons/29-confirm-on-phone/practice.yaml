@@ -1,126 +1,32 @@
-# „Išbandykite čia“ ir „Pasitikrinkite“ 29-ajai pamokai (docs/LESSONS.md, "Try it").
-# Ekranas – nustatymų kopija, čia ji rodo prašymą: viršuje – ko prašo (prisijungimas ar mokėjimas), tada kas
-# prašo, kontrolinis kodas ar suma ir du mygtukai.
-# Tai ne tikros programėlės kopija: tikra programėlė rodo klavišus kodui, o čia kodo niekas neveda.
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:) ir icon:. Kodai 4827 ir 7391
-# išgalvoti; 4827 – tas pats, kaip pamokos 3 ir 4 žingsnių piešiniuose.
-try:
-  step: 2
-  screen: settings
-  words:
-    pages:
-      - id: mine
-        title: Prisijungimas
-        rows:
-          - id: who
-            name: Jūsų bankas
-            icon: landmark
-          - id: code
-            name: Kodas
-            icon: lock
-            value: '4827'
-          - id: enter
-            name: Įvesti pirmąjį kodą
-            key: true
-          - id: cancel
-            name: Atšaukti
-            key: true
-      - id: stray
-        title: Prisijungimas
-        rows:
-          - id: who-stray
-            name: Jūsų bankas
-            icon: landmark
-          - id: code-stray
-            name: Kodas
-            icon: lock
-            value: '7391'
-          - id: enter-stray
-            name: Įvesti pirmąjį kodą
-            key: true
-          - id: cancel-stray
-            name: Atšaukti
-            key: true
-      - id: pay
-        title: Mokėjimas
-        rows:
-          - id: who-pay
-            name: Jūsų bankas
-            icon: landmark
-          - id: bill
-            name: Už vandenį
-            icon: file-text
-            value: 25 €
-          - id: enter-pay
-            name: Įvesti antrąjį kodą
-            key: true
-          - id: cancel-pay
-            name: Atšaukti
-            key: true
-  tasks:
-    - do: tap
-      target: enter
-      show: mine
-      ask: Prisijungiate prie banko. Jo puslapis rodo kodą 4827. Ką spaudžiate telefone?
-      wrong:
-        cancel: Šį prašymą pradėjote patys, ir kodas sutampa. Atšaukti jo nereikia.
-      feedback:
-        right: Prašymas jūsų. Tikrame telefone dabar įvestumėte pirmąjį kodą.
-        again: Palyginkite kodą. Banko puslapyje – 4827, telefone – irgi 4827.
-        hint: Bankas jūsų, kodas sutampa. Spauskite mygtuką kodui įvesti.
-    - do: tap
-      target: cancel-stray
-      show: stray
-      ask: Vakare skaitote naujienas. Prie banko neprisijungiate, nieko nemokate. Telefone atsidarė šis prašymas. Ką spaudžiate?
-      wrong:
-        enter-stray: Šio prašymo nepradėjote. Įvedę kodą, į savo banką įleistumėte kitą žmogų.
-      feedback:
-        right: Prašymas dingo, ir niekas neprisijungė. Kodo vesti nereikėjo.
-        again: Banko pavadinimas tikras, bet prisijungti bandote ne jūs. Ieškokite mygtuko, kuris prašymą atšaukia.
-        hint: Spauskite apatinį mygtuką – **Atšaukti**.
-    - do: tap
-      target: enter-pay
-      show: pay
-      ask: Banko puslapyje mokate 25 € už vandenį. Ką spaudžiate telefone?
-      wrong:
-        cancel-pay: Mokėjimas jūsų, suma ta pati. Atšaukti jo nereikia.
-      feedback:
-        right: Mokėjimą patvirtina antrasis kodas. Pirmuoju tik prisijungiate.
-        again: Perskaitykite prašymą. Mokėjimas ir suma tie patys kaip banko puslapyje.
-        hint: Spauskite mygtuką antrajam kodui įvesti.
-  done:
-    text: Prašymą perskaityti mokate. Dabar tikrai – prisijunkite prie savo banko.
-    show: pay
-
-# „Pasitikrinkite“. Verčiant: atsakymų tvarka, right: ir paveikslėlio failas lieka.
+# „Pasitikrinkite“ 29 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. PIN1 ir PIN2 –
+# „Smart-ID“ kodų vardai: rašykite taip, kaip juos vadina jūsų šalies programėlė.
+# „Try it“ ekrano nėra: tikrą prisijungimą mokinys atlieka savo banke (3 žingsnis). Įmonės ir sumos išgalvotos.
 check:
-  - question: Sėdite namie ir prie banko neprisijungiate. Telefone atsidaro programėlė ir prašo pirmojo kodo – „prisijungimas prie jūsų banko“. Ką darote?
+  - question: 'Skambina „elektros bendrovė“: „Grąžinsime permoką, tik įveskite PIN2.“ Ką darote?'
     answers:
-      - text: Kodo nevedu. Prašymą atšaukiu.
+      - text: 'Nevedu: PIN2 patvirtina mokėjimą iš mano sąskaitos.'
         right: true
-        why: Prašymo nepradėjote, vadinasi, prisijungti bando kažkas kitas. Atšaukus niekas neįleidžiamas.
-      - text: Įvedu kodą – juk prašo mano bankas.
-        why: Banko pavadinimą matote ir tada, kai prie jūsų banko bando prisijungti kitas žmogus. Įvedę kodą, jį įleistumėte.
-      - text: Įvedu antrąjį kodą – jis saugesnis.
-        why: Jei prašymo nepradėjote, neveskite nė vieno kodo. Antrasis kodas patvirtina mokėjimus.
-  - question: Kompiuteryje prisijungiate prie savo banko. Banko puslapis rodo kontrolinį kodą 4827, telefonas – irgi 4827. Ką darote?
-    image:
-      src: media/shared/services/request-read.svg
-      alt: Kairėje – banko puslapis su kodu 4827. Dešinėje – telefonas. Jo viršuje – banko ženklas ir pavadinimas, pažymėti 1. Žemiau – toks pat kodas 4827, pažymėtas 2.
+        why: Pinigams gauti kodo nereikia. Su PIN2 patvirtintumėte mokėjimą sukčiams.
+      - text: Vedu – juk grąžina pinigus.
+        why: Grąžinant pinigus jūsų kodo nereikia. PIN2 patvirtintų mokėjimą iš jūsų sąskaitos.
+      - text: Vedu PIN1.
+        why: 'Neveskite nė vieno: su PIN1 sukčiai patektų į jūsų banką.'
+  - question: Mokate už vandenį 25 €. Telefone parašyta 250 €. Ką darote?
     answers:
-      - text: Įvedu pirmąjį kodą.
+      - text: Atšaukiu ir tikrinu sumą.
         right: true
-        why: Pradėjote patys, bankas jūsų, kodas sutampa. Pirmasis kodas skirtas prisijungti.
-      - text: Įvedu antrąjį kodą.
-        why: Antrasis kodas skirtas mokėjimui patvirtinti ar dokumentui pasirašyti. Prisijungti reikia pirmojo.
-      - text: Atšaukiu – vienodi kodai atrodo įtartinai.
-        why: Kodai ir turi būti vienodi. Taip matote, kad telefonas tvirtina būtent jūsų prisijungimą.
-  - question: Mokate sąskaitą internetu. Telefonas paprašo antrojo kodo. Ką padarote prieš jį įvesdami?
+        why: Prieš PIN2 suma turi sutapti. Kitokia suma – ženklas, kad kažkas negerai.
+      - text: Vedu PIN2 – bankas pataisys.
+        why: 'Su PIN2 patvirtinate tai, kas parašyta telefone: 250 €.'
+      - text: Vedu PIN1.
+        why: 'PIN1 skirtas prisijungti. Čia mokėjimas su neteisinga suma: atšaukite jį.'
+  - question: Prisijungiate prie draudimo bendrovės puslapio. Telefone – jos pavadinimas ir toks pat kodas kaip puslapyje. Ką darote?
     answers:
-      - text: Perskaitau, ką tvirtinu.
+      - text: Vedu PIN1.
         right: true
-        why: Antrasis kodas – kaip parašas. Prieš pasirašydami skaitote, ką pasirašote.
-      - text: Nieko. Kodą vedu iš karto.
-        why: Perskaityti trunka kelias sekundes. Antruoju kodu patvirtinti pinigai iškeliauja iš karto.
-      - text: Įvedu pirmąjį kodą – jį geriau prisimenu.
-        why: Mokėjimui tinka tik antrasis kodas. Pirmuoju tik prisijungiate.
+        why: Pradėjote patys, pavadinimas ir kodas sutampa. Prisijungti skirtas PIN1.
+      - text: Atšaukiu – tai įtartina.
+        why: Viskas sutampa, ir pradėjote patys. Taip ir turi būti.
+      - text: Vedu PIN2.
+        why: PIN2 skirtas mokėjimams ir parašams. Prisijungti reikia PIN1.
