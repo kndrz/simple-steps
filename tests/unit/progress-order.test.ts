@@ -3,7 +3,16 @@
  * changed last, and the lessons stand in three lists: under way, finished, not started.
  */
 import { describe, expect, it } from 'vitest';
-import { begun, type LessonState, lessonToContinue, lessonView, progressGroups } from '../../src/lib/progress/state';
+import {
+  begun,
+  continueHref,
+  type LessonState,
+  lessonToContinue,
+  lessonView,
+  nextLessonId,
+  progressGroups,
+  underWay,
+} from '../../src/lib/progress/state';
 import type { LessonProgress } from '../../src/lib/progress/types';
 
 const at = (day: number) => `2026-12-${String(day).padStart(2, '0')}T10:00:00.000Z`;
@@ -89,5 +98,70 @@ describe('one definition of done', () => {
     expect(view.seen).toBe(2);
     expect(begun({ seenSteps: [], doneSteps: [2], updatedAt: '' })).toBe(true);
     expect(begun({ seenSteps: [], updatedAt: '' })).toBe(false);
+  });
+});
+
+/**
+ * A lesson with questions at the end (practice.yaml `check:`): every step done but the questions
+ * page left before "Finish the lesson" said "Finished: 0" and led back to the last step (walk of
+ * 2026-12-24). It is "Steps done, the questions are left", and "Continue" opens the questions.
+ */
+describe('steps done, the questions left', () => {
+  const lesson = { steps: 4, ticks: [2, 4], check: true };
+  const all: LessonProgress = { seenSteps: [1, 2, 3, 4], doneSteps: [2, 4], updatedAt: at(5) };
+
+  it('every step seen and every task ticked, no Finish yet: questions, not finished', () => {
+    expect(lessonView(all, lesson).status.state).toBe('questions');
+    expect(underWay('questions')).toBe(true);
+    expect(continueHref('/lessons/x/', lessonView(all, lesson))).toBe('/lessons/x/check/#from=lesson');
+  });
+
+  it('a task left, a step not seen, or no questions: started as before; Finish pressed: finished', () => {
+    expect(lessonView({ ...all, doneSteps: [2] }, lesson).status.state).toBe('started');
+    expect(lessonView({ ...all, seenSteps: [1, 2, 4] }, lesson).status.state).toBe('started');
+    expect(lessonView(all, { ...lesson, check: false }).status.state).toBe('started');
+    expect(lessonView({ ...all, finishedAt: at(6) }, lesson).status.state).toBe('finished');
+  });
+
+  it('a lesson with steps per device: its questions, told the device', () => {
+    const split = { steps: { android: [1, 2], iphone: [1, 3] }, ticks: [2, 3], check: true };
+    const p: LessonProgress = { seenSteps: [1, 2], doneSteps: [2], updatedAt: at(5) };
+    expect(continueHref('/lessons/y/', lessonView(p, split, 'android'))).toBe('/lessons/y/check/#from=lesson&device=android');
+  });
+});
+
+/**
+ * One "next lesson" (walk of 2026-12-24: the end page, home and the list named three different
+ * ones): the lesson changed last while it is not finished, else the first one after it in the
+ * walking order that is not finished, round to the start.
+ */
+describe('the one next lesson', () => {
+  const walk = ['a', 'b', 'c', 'd'].map((id) => ({ id }));
+  const done =
+    (...ids: string[]) =>
+    (id: string) =>
+      ids.includes(id);
+
+  it('nothing begun: none, so a first-time visitor picks for themselves', () => {
+    expect(nextLessonId(walk, {}, done())).toBeUndefined();
+  });
+
+  it('the lesson touched last, while it is under way', () => {
+    expect(nextLessonId(walk, { c: { seenSteps: [1], updatedAt: at(2) } }, done())).toBe('c');
+  });
+
+  it('after a finished lesson: the next one not finished, skipping those done, round to the start', () => {
+    const p: Record<string, LessonProgress> = {
+      b: { seenSteps: [1], finishedAt: at(4), updatedAt: at(4) },
+      c: { seenSteps: [1], finishedAt: at(2), updatedAt: at(2) },
+    };
+    expect(nextLessonId(walk, p, done('b', 'c'))).toBe('d');
+    expect(nextLessonId(walk, p, done('b', 'c', 'd'))).toBe('a');
+    expect(nextLessonId(walk, p, done('a', 'b', 'c', 'd'))).toBeUndefined();
+  });
+
+  it('from a lesson named (its end page): on from that one', () => {
+    const p: Record<string, LessonProgress> = { d: { seenSteps: [1], updatedAt: at(9) } };
+    expect(nextLessonId(walk, p, done('a'), 'a')).toBe('b');
   });
 });

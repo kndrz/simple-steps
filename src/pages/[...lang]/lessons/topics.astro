@@ -48,7 +48,7 @@ const otherLang = (l: string) => (l !== lang ? l : undefined);
       </nav>
     )
   }
-  <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })} data-walk={walk}>
+  <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })} data-to-check={t('lessons.toCheck')} data-walk={walk}>
     {
       groups.map((g) => (
         <section class="lesson-group" id={`group-${g.id}`} aria-labelledby={`group-${g.id}-title`}>

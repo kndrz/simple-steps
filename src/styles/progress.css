@@ -270,6 +270,7 @@
 .progress-row[data-state='done'] [data-icon='done'],
 .progress-row[data-state='end'] [data-icon='end'],
 .progress-row[data-state='started'] [data-icon='started'],
+.progress-row[data-state='questions'] [data-icon='questions'],
 .progress-row[data-state='new'] [data-icon='new'] {
   display: inline;
 }

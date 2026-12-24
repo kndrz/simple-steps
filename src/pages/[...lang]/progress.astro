@@ -12,6 +12,7 @@ import ArrowRight from '@lucide/astro/icons/arrow-right';
 import Flag from '@lucide/astro/icons/flag';
 import CircleCheck from '@lucide/astro/icons/circle-check';
 import CircleDashed from '@lucide/astro/icons/circle-dashed';
+import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import Download from '@lucide/astro/icons/download';
 import Footprints from '@lucide/astro/icons/footprints';
 import Mail from '@lucide/astro/icons/mail';
@@ -25,7 +26,7 @@ import ConfirmDelete from '../../components/ConfirmDelete.astro';
 import LookBack from '../../components/LookBack.astro';
 import PageData from '../../components/PageData.astro';
 import { loadConfig } from '../../lib/config';
-import { fill, lessonsFor } from '../../lib/content';
+import { fill, hasCheck, lessonsFor } from '../../lib/content';
 import { makeT, stringsFor } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
 import { practiceLevelsFor } from '../../lib/practice-page';
@@ -39,6 +40,8 @@ const lang = langOf(Astro.params.lang);
 const config = loadConfig();
 const t = makeT(lang);
 const lessons = (await lessonsFor(lang)).filter((l) => !l.data.draft);
+/** The lessons with questions at the end: "Steps done, the questions are left" once every step is done. */
+const checks = new Set((await Promise.all(lessons.map(async (l) => ((await hasCheck(l)) ? l.slug : '')))).filter(Boolean));
 const emailLogin = config.features.progressSync && config.features.emailCodeLogin;
 // "Practise what you learned": the Practise page, when this site has one (src/lib/paths.ts › practicePaths).
 const practise = (await practiceLevelsFor(lang)).length > 0;
@@ -58,7 +61,7 @@ const lists = [
         {t('home.continue')}<ArrowRight class="icon icon-dir" />
       </a>
     </p>
-    <p class="hint" id="continue-hint" data-continue-hint data-text={t('home.continueHint', { title: '{title}', n: '{n}', total: '{total}' })}></p>
+    <p class="hint" id="continue-hint" data-continue-hint data-text={t('home.continueHint', { title: '{title}', n: '{n}', total: '{total}' })} data-check-text={t('home.continueCheck', { title: '{title}' })}></p>
   </div>
   <!-- The quick look back, when one is due: under "Continue", a plain link (src/components/LookBack.astro). -->
   <LookBack lang={lang} from="progress" />
@@ -80,6 +83,7 @@ const lists = [
                   data-steps={l.data.steps.length}
                   data-variants={variantsOf(l.data) ? JSON.stringify(variantsOf(l.data)) : undefined}
                   data-ticks={JSON.stringify(ticksOf(l.data))}
+                  data-check={checks.has(l.slug) ? '' : undefined}
                   data-state="new"
                   lang={l.fallback ? l.lang : undefined}
                 >
@@ -88,6 +92,7 @@ const lists = [
                     <CircleCheck class="icon" data-icon="done" />
                     <Flag class="icon" data-icon="end" />
                     <Footprints class="icon" data-icon="started" />
+                    <CircleQuestionMark class="icon" data-icon="questions" />
                     <CircleDashed class="icon" data-icon="new" />
                     <span>
                       <span data-state-text>{t('progress.notStarted')}</span>
@@ -151,8 +156,8 @@ const lists = [
 </Base>
 <script>
   import { clientSettings, deleteProgress, onProgressChange, progressStore, syncAdapter } from '../../lib/progress';
-  import { parseVariants, viewHref } from '../../lib/progress/devices';
-  import { countLine, type LessonState, lessonToContinue, lessonView, parseTicks, progressGroups } from '../../lib/progress/state';
+  import { parseVariants } from '../../lib/progress/devices';
+  import { continueHref, countLine, type LessonState, lessonToContinue, lessonView, parseTicks, progressGroups } from '../../lib/progress/state';
   import type { LessonProgress } from '../../lib/progress/types';
   import { $, confirmButton, downloadJson, fmt, must, pageData, say } from '../../lib/client/ui';
   import { exportMyData } from '../../lib/client/data';
@@ -170,6 +175,7 @@ const lists = [
   const factsOf = (li: HTMLElement) => ({
     steps: parseVariants(li.dataset.variants) ?? Number(li.dataset.steps),
     ticks: parseTicks(li.dataset.ticks),
+    check: li.hasAttribute('data-check'),
   });
 
   /**
@@ -182,15 +188,18 @@ const lists = [
     box.hidden = !li;
     if (!li) return;
     const link = $<HTMLAnchorElement>('a', li);
-    const { view } = lessonView(lessons[li.dataset.lessonId!], factsOf(li));
-    $<HTMLAnchorElement>('[data-continue-link]', box).href = viewHref(link.getAttribute('href') ?? '', view);
+    const lv = lessonView(lessons[li.dataset.lessonId!], factsOf(li));
+    const { view } = lv;
+    $<HTMLAnchorElement>('[data-continue-link]', box).href = continueHref(link.getAttribute('href') ?? '', lv);
     const hint = $('[data-continue-hint]', box);
-    hint.textContent = fmt(hint.dataset.text ?? '', { title: link.textContent?.trim() ?? '', n: view.position, total: view.total });
+    const text = lv.status.state === 'questions' ? hint.dataset.checkText : hint.dataset.text;
+    hint.textContent = fmt(text ?? '', { title: link.textContent?.trim() ?? '', n: view.position, total: view.total });
   }
 
   function render() {
     const progress = progressStore().get();
     let done = 0;
+    let questions = 0;
     const rows: { id: string; state: LessonState; el: HTMLElement }[] = [];
     for (const li of items) {
       const p = progress.lessons[li.dataset.lessonId!];
@@ -203,15 +212,19 @@ const lists = [
         finished: s.progress.done,
         end: s.progress.reachedEnd,
         started: s.progress.started,
+        questions: s.progress.checkLeft,
         new: s.progress.notStarted,
       }[status.state];
       if (status.state === 'finished') done++;
+      if (status.state === 'questions') questions++;
       // Ticked tasks (steps to do); a lesson without any counts the steps seen.
       const line = countLine(status, view);
       count.hidden = !line;
       count.textContent = line ? fmt(line.key === 'progress.ticked' ? s.progress.ticked : s.progress.stepsSeen, line) : '';
     }
-    $('[data-summary]').textContent = fmt(s.progress.summary, { done, total: items.length });
+    // Steps done, the questions left: said under the count, so a lesson all but finished is not a plain 0.
+    const summary = fmt(s.progress.summary, { done, total: items.length });
+    $('[data-summary]').textContent = questions ? `${summary} ${fmt(s.progress.checkCount, { n: questions })}` : summary;
     for (const [group, list] of Object.entries(progressGroups(rows, progress.lessons))) {
       const section = $(`[data-group="${group}"]`, page);
       $('ul', section).append(...list.map((r) => r.el));

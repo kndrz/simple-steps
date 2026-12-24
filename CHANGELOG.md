@@ -12,6 +12,15 @@ forks should read **Changed** and **Removed** before pulling).
   AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
+- **"Continue" after every step opens the questions.** A lesson whose steps are all done but whose
+  questions page was left before "Finish the lesson" is "Steps done, the questions are left" on My
+  progress, the card, the lists and its cover, and every "Continue" opens its questions (it said
+  "Finished: 0" and led back to the last step). New keys: `home.continueCheck`, `lessons.toCheck`,
+  `progress.checkLeft`, `progress.checkCount`.
+- **One "next lesson" everywhere.** Home's giant key, "next for you" in the lists and the end of a
+  lesson follow one rule (`nextLessonId`): the lesson touched last while it is not finished, else
+  the next one in the walking order not finished yet. Before, the end page, home and the list could
+  name three different lessons. The end of a lesson no longer offers a lesson without steps.
 - **Stones: a finished lesson is all green.** A step to read turns green with a tick once opened
   (reading it is all it asks); grey now means only a step to do that was seen but not done. Lesson 0
   step 3 says so, and its pictures and clip are taken again. `Stones` takes the lesson's steps to do

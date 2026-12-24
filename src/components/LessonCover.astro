@@ -31,7 +31,7 @@ import ExplainSimply from './ExplainSimply.astro';
 import GroupIcon from './GroupIcon.astro';
 import LearnFirst from './LearnFirst.astro';
 import ShortVersion from './ShortVersion.astro';
-import { fill, groupsFor, isSwitchedOff, learnFirstFor, levelsFor, renderMarkdown, type LocalizedLesson } from '../lib/content';
+import { fill, groupsFor, hasCheck, isSwitchedOff, learnFirstFor, levelsFor, renderMarkdown, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
 import { sharedStart, variantsOf } from '../lib/progress/devices';
 import { backFamily } from '../lib/open-link';
@@ -55,6 +55,8 @@ const { draft, steps, explain } = lesson.data;
 const off = isSwitchedOff(lesson);
 const lessonsHref = localeHref(lang, 'lessons');
 const coverHref = localeHref(lang, 'lessons', lesson.slug);
+/** Questions at the end: once every step is done, the key opens them (src/scripts/cover.ts). */
+const check = await hasCheck(lesson);
 // Where am I: the track this lesson sits in, as the way back to its place in the list by topic.
 const groups = await groupsFor(lang);
 const group = groups.groups.find((g) => g.id === lesson.data.group)!;
@@ -92,6 +94,7 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
     data-steps={steps.length}
     data-variants={variants ? JSON.stringify(variants) : undefined}
     data-ticks={JSON.stringify(ticksOf(lesson.data))}
+    data-check={check ? '' : undefined}
     data-device={device}
   >
     <ul class="cover-place">
@@ -126,7 +129,8 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
               lang={labelLang}
               data-go
               data-base={coverHref}
-              data-continue={t('lessons.continue', { n: '{n}' })}>{lesson.data.practiceFirst ? t('lessons.tryFirst') : t('lessons.stepByStep')}</a
+              data-continue={t('lessons.continue', { n: '{n}' })}
+              data-to-check={t('lessons.toCheck')}>{lesson.data.practiceFirst ? t('lessons.tryFirst') : t('lessons.stepByStep')}</a
             >
             <ul class="meta" lang={labelLang}>
               <li><Clock class="icon" />{t('lessons.minutes', { n: lesson.data.minutes })}</li>

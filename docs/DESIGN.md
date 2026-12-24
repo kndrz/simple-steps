@@ -602,7 +602,10 @@ amber key of the page (`tests/e2e/look.spec.ts` counts them on every kind of pag
 player's "Step 4 of 7" counts every step, steps to read too; `countLine` in `src/lib/progress/state.ts`
 picks the words, `tests/unit/progress-words.test.ts`). A lesson is "Finished" only when
 every one is ticked; pressing Finish before that is "Reached the end" (a lesson without steps to
-do is finished at its end). Every screen says the same (`lessonView` in `src/lib/progress/state.ts`:
+do is finished at its end). A lesson with questions at the end whose every step was seen and every
+task ticked, left on its questions page before "Finish the lesson", is "Steps done, the questions
+are left": not finished, counted under the summary ("Lessons with only the questions left: 1"), and
+its "Continue" opens the questions ("Answer the questions" on its card and cover). Every screen says the same (`lessonView` in `src/lib/progress/state.ts`:
 the lists, the cover, home, My progress, the printed card): a lesson with a task skipped is not
 "Done" anywhere, and its "Continue" leads to the first task skipped. Every link and button is at least 44 × 44px
 (a link inside a sentence is the one exception); a test presses its way through every kind of page
@@ -652,7 +655,12 @@ arrow at the end: centred, its two or three lines looked like a sign.
 and inside a level in its suggested order (a lesson after the ones that teach what it uses). Home,
 the lessons list, a level's page, "Next lesson" at the end of a lesson and "next for you" all
 follow it, so the site never points two ways at once. Only the list by topic groups differently,
-and inside each topic it keeps the same order.
+and inside each topic it keeps the same order. **The next lesson** is one rule for all of them
+(`nextLessonId` in `src/lib/progress/state.ts`): the lesson the learner touched last while it is
+not finished, else the first one after it in the walking order that is not finished, round to the
+start. The end of a lesson names the next one in the walking order and its script skips one
+already finished; home's giant key ("Continue" or "Start the next lesson") and "next for you"
+name the same lesson.
 
 **Lessons list** (`/lessons/`): by level. Under the title one row of plain links, "By level" (this
 one, marked as current) · "By topic" · "Where do I start?" (`signpost`) · "Practise" (`pointer`, the
@@ -663,9 +671,9 @@ says "do these in order"); on a laptop (from 992px) they stand two by two, row b
 walking order, here, on a level's page and in the list by topic (the ladder of levels stays one column), every card says how long it takes, its topic (icon + word) and, when
 it is for some devices only, "For: …". Done = green tick + the word "Done" (every task ticked);
 started ones, and ones whose end was reached with a task skipped, say "Continue from step n". A card is marked "next for you" with the amber key only after the learner
-has begun something: on a first visit nothing is pushed. It is the first open lesson of the
-walking order of the whole site, the same one in every list; a level's page that does not hold it
-marks none. A lesson with only its short version says "Half a minute. Only the short version, for
+has begun something: on a first visit nothing is pushed. It is the next lesson by the one rule
+above, the same one in every list, on home and at the end of a lesson; a level's page that does
+not hold it marks none. A lesson with only its short version says "Half a minute. Only the short version, for
 now." A lesson that needs something switched off on this website (`needs:` in its front matter,
 `features` in `site.config.yaml`) is in no list, path, menu or sitemap; its own address still opens
 and says plainly that it is not switched on here (`toggle-left`).

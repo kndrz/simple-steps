@@ -9,7 +9,7 @@ import Printer from '@lucide/astro/icons/printer';
 import Base from '../../layouts/Base.astro';
 import PageData from '../../components/PageData.astro';
 import { loadConfig } from '../../lib/config';
-import { fill, lessonsFor } from '../../lib/content';
+import { fill, hasCheck, lessonsFor } from '../../lib/content';
 import { makeT, stringsFor } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
 import { variantsOf } from '../../lib/progress/devices';
@@ -24,6 +24,8 @@ const config = loadConfig();
 const t = makeT(lang);
 const siteName = config.siteName[lang] ?? config.siteName[config.defaultLocale];
 const lessons = (await lessonsFor(lang)).filter((l) => !l.data.draft);
+/** The lessons with questions at the end: a card line says "Steps done, the questions are left". */
+const checks = new Set((await Promise.all(lessons.map(async (l) => ((await hasCheck(l)) ? l.slug : '')))).filter(Boolean));
 const restorePath = localeHref(lang, 'restore');
 const restoreUrl = absolute(restorePath);
 const shortUrl = restoreUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -89,6 +91,7 @@ const words = config.features.progressSync;
         steps: l.data.steps.length,
         variants: variantsOf(l.data),
         ticks: ticksOf(l.data),
+        check: checks.has(l.slug),
       })),
       words: words ? wordsFor(lang) : [],
     }}
@@ -166,7 +169,14 @@ const words = config.features.progressSync;
         li.dataset.state = r.state;
         const line = countLine({ state: r.state, ticked: r.ticked, toDo: r.toDo }, { seen: r.seen, total: r.total });
         const count = line ? fmt(line.key === 'progress.ticked' ? s.progress.ticked : s.progress.stepsSeen, line) : '';
-        const said = r.state === 'finished' ? s.progress.done : r.state === 'end' ? `${s.progress.reachedEnd}. ${count}` : count;
+        const said =
+          r.state === 'finished'
+            ? s.progress.done
+            : r.state === 'end'
+              ? `${s.progress.reachedEnd}. ${count}`
+              : r.state === 'questions'
+                ? s.progress.checkLeft
+                : count;
         li.textContent = `${r.title}: ${said}`;
         return li;
       }),
