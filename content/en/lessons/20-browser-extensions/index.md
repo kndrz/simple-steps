@@ -16,7 +16,7 @@
 # Pictures: wordless drawings of a generic browser (public/media/shared/browser/).
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: "299c44452d44", practice: "de40722ff892"}
+translatedFrom: {lang: lt, source: "04ad3bc91a6a", practice: "973c35ac1899"}
 order: 20
 group: internet
 reviewed: 2026-12-24
