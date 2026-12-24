@@ -82,14 +82,14 @@ steps:
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      Taip DI išvers bet kokį angliškai parašytą laišką.
+      Paprašykite išversti.
     there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: 'Išversk ir paaiškink paprastai: „Your parcel is held at customs. Please provide an invoice within 5 days.“'
     image:
       src: media/shared/claude/send.svg
       alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
       marked: [rodyklę]
-    tip: 'Įklijuoti kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Laiškas prašo spausti nuorodą ar mokėti? Pirma patikrinkite, ar jis tikrai iš vežėjo.'
+    tip: 'Įklijuoti kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Laiškas prašo spausti nuorodą ar mokėti? Pirma patikrinkite, ar jis tikrai iš vežėjo. Turite tikrą angliškai parašytą laišką? Įklijuokite jį vietoj šio.'
 ---
 Viskas, kas čia aprašyta, nemokama. „Anthropic“ turi ir mokamų planų – jų nereikia.
 

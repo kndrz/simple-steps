@@ -76,7 +76,7 @@ steps:
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
     text: |
-      Check an important date elsewhere too.
+      Ask the same question.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: When should I plant garlic?
     image:
@@ -84,7 +84,7 @@ steps:
       alt: The Gemini page with a question typed in the field at the bottom. An arrow points at the round button with an arrow at the right end of the field, which is circled.
       credit: Gemini is a trademark of Google LLC.
       marked: [arrow]
-    tip: 'Paste on a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). The answer is too long? Write “Shorter”.'
+    tip: 'Paste on a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). The answer is too long? Write “Shorter”. Check an important date elsewhere too. Then ask about your own garden.'
 ---
 Everything here is free. Google also sells paid plans: you do not need one.
 

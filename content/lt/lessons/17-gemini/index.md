@@ -78,7 +78,7 @@ steps:
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
     text: |
-      Svarbią datą pasitikrinkite ir kitur.
+      Paklauskite to paties.
     there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: Kada Lietuvoje sodinti česnaką?
     image:
@@ -86,7 +86,7 @@ steps:
       alt: „Gemini“ puslapis, apačioje laukelyje įrašytas klausimas. Rodyklė rodo į apibrėžtą apvalų mygtuką su rodykle laukelio dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
       marked: [rodyklę]
-    tip: 'Įklijuoti kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Atsakymas per ilgas? Parašykite „Trumpiau“.'
+    tip: 'Įklijuoti kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Atsakymas per ilgas? Parašykite „Trumpiau“. Svarbią datą pasitikrinkite ir kitur. Paskui paklauskite apie savo darželį ar daržovę.'
 ---
 Viskas, kas čia aprašyta, nemokama. „Google“ turi ir mokamų planų – jų nereikia.
 

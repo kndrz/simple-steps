@@ -60,7 +60,7 @@ steps:
   - title: Maybe you have one already?
     kind: read
     text: |
-      Have an Android phone? Then you most likely have a Gmail address already. In the Gmail app, press the round picture at the top right: your address is there. Found it? No need for a new one.
+      Have an Android phone? Then you most likely have a Gmail address already. In Gmail, press the round picture at the top right: your address is there. Found it? No need for a new one.
   - title: Which address works?
     kind: read
     text: |

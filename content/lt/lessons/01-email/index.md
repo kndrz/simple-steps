@@ -59,7 +59,7 @@ steps:
   - title: Gal adresą jau turite?
     kind: read
     text: |
-      Turite „Android“ telefoną? „Gmail“ adresą tikriausiai jau turite. Programėlėje „Gmail“ paspauskite apskritimą viršuje, dešinėje: ten jūsų adresas. Radote? Naujo nereikia.
+      Turite „Android“ telefoną? „Gmail“ adresą tikriausiai jau turite. „Gmail“ viršuje, dešinėje, paspauskite apskritimą: ten jūsų adresas. Radote? Naujo nereikia.
   - title: Koks adresas tinka?
     kind: read
     text: |

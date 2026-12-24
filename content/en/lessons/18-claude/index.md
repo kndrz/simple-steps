@@ -73,7 +73,7 @@ steps:
     open: {url: https://claude.ai, name: Claude}
     text: |
       The buttons are in English. You can write in your own language.
-    there: There, press **Continue with Google**, type your phone number and the code from the SMS, then **Verify code**.
+    there: There, press **Continue with Google**, add your number and the SMS code, then **Verify code**.
     image:
       src: media/shared/claude/sign-in.svg
       alt: A browser window with claude.ai in the address bar. On the Claude sign-in page, the top button, for a Google account, is circled. Under it are a field for an email address and a dark button.
@@ -83,14 +83,14 @@ steps:
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      This way AI explains any hard message.
+      Ask for a translation.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: 'Explain simply: “Your parcel is held at customs. Please provide an invoice within 5 days.”'
     image:
       src: media/shared/claude/send.svg
       alt: The Claude page with a question typed in the text field. In the lower right corner of the field, the button with an arrow is circled.
       marked: [arrow]
-    tip: 'Paste on a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). The message asks you to press a link or to pay? First check that it really is from the delivery company.'
+    tip: 'Paste on a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). The message asks you to press a link or to pay? First check that it really is from the delivery company. Have a real message in a language you do not read? Paste it instead of this one.'
 ---
 Everything here is free. Anthropic also sells paid plans: you do not need one.
 

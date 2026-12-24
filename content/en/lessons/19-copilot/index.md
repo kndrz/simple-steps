@@ -94,14 +94,14 @@ steps:
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
-      What AI added by itself, keep only if it is true.
+      Ask for an ad.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: 'Write an ad: selling a bike, used for 2 years, price 120.'
     image:
       src: media/shared/copilot/send.svg
       alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
       marked: [arrow]
-    tip: 'Paste on a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). Selling something else? Change the item and the price, and add your town.'
+    tip: 'Paste on a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). What AI added by itself, keep only if it is true. Selling something else? Change the item and the price, and add your town.'
 ---
 Everything here is free. Microsoft also sells paid plans: you do not need one.
 
