@@ -64,6 +64,9 @@ forks should read **Changed** and **Removed** before pulling).
   strings (docs/TRANSLATING.md, "Numbers and plural forms").
 - docs/TRANSLATING.md: how prompts speak to AI (informal, no gender), keyboard key names, language
   editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
+- A unit test pins the order of the step moves (`tests/unit/step-moves-shipped.test.ts`): a row that shipped
+  never moves or changes, so a merge cannot put new rows in front of it. A new row's line goes at the end of
+  its list. Forks: a row you delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says

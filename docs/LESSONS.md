@@ -1289,7 +1289,10 @@ ticks by number too: the same pull request adds a server migration that renumber
 rows (see the note at the top of `moves.ts`). A task that gets another device's own version right
 after it (`only:`) keeps its number, so its old tick stays on one device's version: the row also
 copies it to the new version (`copied: [[4, 5]]`), or a learner who finished the lesson on the
-other device finds it unfinished there. A unit test asks for that row.
+other device finds it unfinished there. A unit test asks for that row. Another one
+(`tests/unit/step-moves-shipped.test.ts`) lists every row in order: add the new row's line at the
+end of its list. It fails when a row that shipped moves or changes, for example when a merge puts
+a branch's new rows in front of rows that reached `main` first.
 
 ## Keeping facts fresh
 
