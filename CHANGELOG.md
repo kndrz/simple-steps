@@ -17,7 +17,7 @@ forks should read **Changed** and **Removed** before pulling).
   detour from a Chromebook no longer lands on the lesson's cover. Its words follow the review: "ekrano kopija", the
   Windows drag explained corner to corner with a PrtSc tip, numbered Android buttons (lesson 28 too), and "Do you see
   this lesson in the screenshot?". Its own "Stuck?" asks the AI in words instead of asking for a screenshot. A detour
-  says what it is for on its first step, and its keys back name the learner's lesson ("Back to your lesson (step 3)").
+  says what it is for on its first step, and its keys back say "Back to your lesson" instead of a bare step number.
 - **"Stuck?" → "How do I take a screenshot?" is now a detour** to lesson 31 (`askAi.lesson` in
   `site.config.yaml`, was lesson 28) in the same tab: its last key says "Back to step 3" and lands
   on the very step the learner left; opened on its own, lesson 31 ends as usual. A detour taken
