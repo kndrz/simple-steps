@@ -23,11 +23,13 @@ interface Props {
   labelLang?: string;
   /** "Show me how": the drawing of the way back is in the page (src/components/WayBackHow.astro). */
   how: boolean;
+  /** The task is done on a phone (src/components/Player.astro › phonesOnly): read on a computer, the card has nothing to say, "Do this on your phone" does (src/scripts/come-back.ts). */
+  phoneTask?: boolean;
 }
-const { lang, labelLang, how } = Astro.props;
+const { lang, labelLang, how, phoneTask = false } = Astro.props;
 const t = makeT(lang);
 ---
-<div class="come-back" role="note" aria-labelledby="come-back-text" lang={labelLang} data-come-back hidden>
+<div class="come-back" role="note" aria-labelledby="come-back-text" lang={labelLang} data-come-back data-phone-task={phoneTask ? '' : undefined} hidden>
   <p class="come-back-title">
     <AppWindowPlus class="icon" />
     <span id="come-back-text">{t('comeBack.text')}</span>

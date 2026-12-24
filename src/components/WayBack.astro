@@ -52,6 +52,8 @@ interface Props {
   usual?: BackFamily;
   /** For `site`: the address the Open key opened, for "Tab gone? Open Google again". */
   reopen?: string;
+  /** With `reopen`: the name of the site it opens, when the tab shows another page now (`inTab:`, en lesson 32: the booking page, found through Google). */
+  reopenSite?: string;
   /** Words before the way back, in the same line: "It opens in a new tab." under the Open key. */
   lead?: string;
   /**
@@ -69,7 +71,7 @@ interface Props {
   id?: string;
   class?: string;
 }
-const { kind, lang, site = '', labelLang, family, usual, reopen, lead, short = false, phonesOnly = false, phoneFirst = false, n, id, class: className } = Astro.props;
+const { kind, lang, site = '', labelLang, family, usual, reopen, reopenSite, lead, short = false, phonesOnly = false, phoneFirst = false, n, id, class: className } = Astro.props;
 /** Another app's way back: the label goes into each device's words, a phone's "app" is not a computer's "program" in every language (wayBack.app.labelComputer). */
 const ownLabel = kind === 'app';
 const t = makeT(lang);
@@ -128,7 +130,7 @@ const words = (f: 'any' | BackWay) => {
     kind === 'site' && reopen && (
       <>
         {' '}
-        <ReopenLink lang={lang} url={reopen} site={site} />
+        <ReopenLink lang={lang} url={reopen} site={reopenSite ?? site} />
       </>
     )
   }

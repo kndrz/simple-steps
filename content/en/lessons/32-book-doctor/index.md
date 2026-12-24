@@ -65,7 +65,7 @@ steps:
   - title: Find the free times
     kind: do
     open: {url: https://www.google.com, name: Google}
-    text: In the Google tab, search for your clinic and open its page for booking a visit. Often you do not need to sign in yet.
+    text: In the Google tab, search for your clinic and open its booking page. Often you do not need to sign in yet.
     there: There, choose your area (1) and the kind of doctor (2), then press the search button (3).
     image:
       src: media/shared/services/doctor-search.svg
@@ -73,6 +73,8 @@ steps:
     tip: The list of areas is long, so type the first letters of yours. No free time, or it is far off? Search in the area next to yours.
   - title: Look through the list
     kind: do
+    # The tab now shows the clinic's booking page, not Google: the way-back lines say so.
+    inTab: booking page
     text: Wait for the list and slide it to the left (1). You see the earliest time (2). At the end of your clinic's line, press the blue number (3).
     image:
       src: media/shared/services/doctor-list.svg

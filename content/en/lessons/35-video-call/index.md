@@ -31,7 +31,7 @@
 # The pictures are drawings without words, shared by all languages (media/shared/calls/, media/shared/phone/).
 id: 35-video-call
 status: published
-translatedFrom: {lang: lt, source: "b46711e7cf01", practice: "9651338017dc"}
+translatedFrom: {lang: lt, source: "bd639e1464df", practice: "9651338017dc"}
 order: 115
 group: talk
 reviewed: 2026-12-24
@@ -74,7 +74,7 @@ steps:
     kind: do
     away: true
     text: |
-      Copy the question. Open your chat with the person in the app you already write to them in, Messenger, WhatsApp or another. Hold a finger in the box, press **Paste** and send it.
+      Open your chat with the person in the app you already write to them in, Messenger, WhatsApp or another. Write this question and send it. Reading on your phone? Copy the question, hold a finger in the box and press **Paste**.
     prompt: Can I video call you now?
     image:
       src: media/shared/phone/paste.svg
