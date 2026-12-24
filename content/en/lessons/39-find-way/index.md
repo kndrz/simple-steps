@@ -11,7 +11,7 @@
 # The app screens are wordless drawings shared by every language (media/shared/maps/).
 id: 39-find-way
 status: published
-translatedFrom: {lang: lt, source: "d42f5a7f3e8d", practice: "47494d1410b2"}
+translatedFrom: {lang: lt, source: "07e156aabae2", practice: "f2cc97d63b60"}
 order: 155
 group: life
 reviewed: 2026-12-24
@@ -42,9 +42,9 @@ steps:
     only: [android]
     away: true
     text: |
-      Open Maps. In the search at the top, type a place you know and choose it in the list.
+      Open Maps. In the search box at the top, type a place you know and choose it in the list.
 
-      Your phone asks about your location? Allow it, then it knows where you are.
+      Your phone asks for permission to use your location? Allow it, then it knows where you are.
     image:
       src: media/shared/maps/search-android.svg
       alt: 'A map on an Android phone. The search box at the top is circled.'
@@ -54,9 +54,9 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Open Maps. In the search at the bottom, type a place you know and choose it in the list.
+      Open Maps. In the search box at the bottom, type a place you know and choose it in the list.
 
-      Your phone asks about your location? Allow it, then it knows where you are.
+      Your phone asks for permission to use your location? Allow it, then it knows where you are.
     image:
       src: media/shared/maps/search-iphone.svg
       alt: 'A map on an iPhone. The search box at the bottom is circled.'
@@ -102,6 +102,6 @@ steps:
     image:
       src: media/shared/maps/start-iphone.svg
       alt: 'Routes on an iPhone. The green button with an arrow by the first route is circled.'
-    tip: Want to stop? Tap the card at the bottom and end the route. Went the wrong way? The app finds a new way by itself.
+    tip: Want to stop? Press the card at the bottom and end the route. Went the wrong way? The app finds a new way by itself.
 ---
 The same way you find a new place too: the doctor's, a friend's home or the station.

@@ -9,10 +9,10 @@
 # - Mokėjimas tik pavedimu neaiškiam gavėjui – VVTAT ženklas (tyrimo santrauka 2026-12-24); pamokoje: „tik pavedimu“.
 # - 14 dienų grąžinimo teisė pamokoje neminima: oficialiame puslapyje dar nepatikrinta.
 # - „ChatGPT“: paveikslėliai priimami ir nemokamame plane, telefono naršyklėje ir be paskyros
-#   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq); 4 žingsnis telefone – kaip 12
-#   pamokos; kompiuteryje kopija įklijuojama Ctrl ir V, nes 31 pamokos kopija lieka iškarpinėje (Kopijuoti ją pakeistų).
-# Nė viena tikra parduotuvė neįvardyta nei gera, nei bloga. Piešiniai – bendri, be žodžių (media/shared/shop/):
-# išgalvota parduotuvė shop.example.
+#   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq); 3 žingsnis telefone – kaip 12
+#   pamokos 3 žingsnis; kompiuteryje kopija įklijuojama Ctrl ir V, nes 31 pamokos kopija lieka iškarpinėje (Kopijuoti ją pakeistų).
+# Nė viena tikra parduotuvė neįvardyta nei gera, nei bloga. Piešinys – bendras, be žodžių (media/shared/shop/search-reviews.svg);
+# 1 ir 2 žingsnių pavyzdys – išgalvota parduotuvė shop.example.
 id: 38-check-shop
 status: published
 order: 245
@@ -59,9 +59,10 @@ steps:
     tip: Lietuvoje Valstybinė vartotojų teisių apsaugos tarnyba aiškina, kaip atpažinti netikrą parduotuvę.
   - title: Dabar paklauskite patys
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Pradžioje DI pasakys, ar parduotuvė atrodo patikima, ir kodėl.
+      DI pirmiausia pasakys, ar parduotuvė atrodo patikima, ir paaiškins kodėl.
     there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Noriu pirkti šioje parduotuvėje. Ar ji patikima?
@@ -70,7 +71,20 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+    tip: Meniu neatsirado? Bakstelėkite laukelį vieną kartą, tada vėl palaikykite pirštą.
+  - title: Dabar paklauskite patys
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      DI pirmiausia pasakys, ar parduotuvė atrodo patikima, ir paaiškins kodėl.
+    there: Ten spustelėkite laukelį, paspauskite Ctrl ir V („Mac“ – Cmd ir V), tada rodyklę.
+    prompt: |
+      Noriu pirkti šioje parduotuvėje. Ar ji patikima?
+      „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
+    image:
+      src: media/shared/chatgpt/send.svg
+      alt: „ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas tekstas, dešiniajame jo krašte apibrėžtas apvalus mygtukas su rodykle.
   - title: Dabar – jūsų parduotuvė
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -78,7 +92,7 @@ steps:
       Atidarykite parduotuvę, kurią norite patikrinti, ir padarykite jos puslapio ekrano kopiją.
     only: [android]
     prompt: Ar ši parduotuvė patikima? Ką dar patikrinti prieš mokant?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2), kopiją. Įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2), ekrano kopiją. Įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
@@ -119,6 +133,6 @@ steps:
     image:
       src: media/shared/shop/search-reviews.svg
       alt: 'Paieška telefone, viršuje – google.com. 1 – paieškos laukelis su dviem žodžiais. 2 – pirmojo rezultato žvaigždutės.'
-    tip: 'Pačios parduotuvės puslapio atsiliepimai neverti pasitikėjimo: ten ji rašo, ką nori. Atsiliepimų niekur nėra? Ir tai ženklas.'
+    tip: 'Pačios parduotuvės puslapio atsiliepimai neverti pasitikėjimo: ten ji rašo, ką nori. Atsiliepimų niekur nėra? Tai irgi įspėjamasis ženklas.'
 ---
 Dvi minutės patikrinimo – ir perkate ramiai.

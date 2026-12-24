@@ -43,21 +43,21 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite programėlę „Žemėlapiai“. Paieškoje viršuje parašykite vietą, kurią žinote, ir pasirinkite ją sąraše.
+      Atidarykite programėlę „Žemėlapiai“. Paieškos laukelyje viršuje parašykite vietą, kurią žinote, ir pasirinkite ją sąraše.
 
-      Telefonas klausia apie vietą? Leiskite – tada jis žinos, kur esate.
+      Telefonas prašo leidimo naudoti jūsų buvimo vietą? Leiskite – tada jis žinos, kur esate.
     image:
       src: media/shared/maps/search-android.svg
       alt: 'Žemėlapis „Android“ telefone. Apibrėžtas paieškos laukelis viršuje.'
-    tip: Programėlės nerandate? Ieškokite visų programėlių sąraše „Žemėlapiai“ arba aplanke „Google“.
+    tip: Programėlės nerandate? Visų programėlių sąraše ieškokite „Žemėlapių“ arba atverkite aplanką „Google“.
   - title: Suraskite vietą
     kind: do
     only: [iphone]
     away: true
     text: |
-      Atidarykite programėlę „Žemėlapiai“. Paieškoje apačioje parašykite vietą, kurią žinote, ir pasirinkite ją sąraše.
+      Atidarykite programėlę „Žemėlapiai“. Paieškos laukelyje apačioje parašykite vietą, kurią žinote, ir pasirinkite ją sąraše.
 
-      Telefonas klausia apie vietą? Leiskite – tada jis žinos, kur esate.
+      Telefonas prašo leidimo naudoti jūsų buvimo vietą? Leiskite – tada jis žinos, kur esate.
     image:
       src: media/shared/maps/search-iphone.svg
       alt: 'Žemėlapis „iPhone“ telefone. Apibrėžtas paieškos laukelis apačioje.'

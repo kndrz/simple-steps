@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 38 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
-# „Try it“ ekrano nėra: mokinys tikrina tikrą parduotuvę (2–4 žingsniai).
+# „Try it“ ekrano nėra: mokinys tikrina tikrą parduotuvę (3 ir 4 žingsniai).
 check:
   - question: 'Parduotuvėje visos prekės 70 % pigesnės. Kontaktų nėra, tik laukelis žinutei. Mokėti galima tik pavedimu. Kas tai?'
     answers:

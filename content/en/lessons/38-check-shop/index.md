@@ -6,12 +6,12 @@
 #   positive" reviews); pay on delivery where you can. Paying only by bank transfer to an unclear receiver is a sign.
 # - The 14-day return right is left out: not yet read on an official page.
 # - ChatGPT takes pictures on the free plan, in a phone's browser and without an account
-#   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq); on phones step 4 is as lesson 12; on a computer the screenshot is pasted with Ctrl and V, because lesson 31's screenshot stays on the clipboard (Copy would replace it).
+#   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq); on phones step 3 is as lesson 12's step 3; on a computer the screenshot is pasted with Ctrl and V, because lesson 31's screenshot stays on the clipboard (Copy would replace it).
 # Translating: step 1's tip is the place for the body in your country that warns about fake shops (country: step 1 tip).
-# No real shop is named as good or bad. The drawings are shared and wordless (media/shared/shop/): a made-up shop.example.
+# No real shop is named as good or bad. The drawing is shared and wordless (media/shared/shop/search-reviews.svg); steps 1 and 2 use a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "ab60fa7fa708", practice: "ea50bff7a781"}
+translatedFrom: {lang: lt, source: "ed963f2d6b77", practice: "11760beb124b"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe
@@ -57,9 +57,10 @@ steps:
     tip: Your country's consumer authority explains on its website how to spot a fake shop.
   - title: Now ask it yourself
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      First, AI says whether the shop looks real, and why.
+      AI first says whether the shop looks real, and explains why.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: |
       I want to buy from this shop. Is it real?
@@ -68,8 +69,21 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
-  - title: Now, a shop of yours
+    tip: No menu? Tap the box once, then hold your finger on it again.
+  - title: Now ask it yourself
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      AI first says whether the shop looks real, and explains why.
+    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then the arrow.
+    prompt: |
+      I want to buy from this shop. Is it real?
+      “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
+    image:
+      src: media/shared/chatgpt/send.svg
+      alt: ChatGPT in a computer's browser, chatgpt.com at the top. Pasted text in the text box; at its right end the round key with an arrow is ringed.
+  - title: Now check a shop you want to buy from
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -83,7 +97,7 @@ steps:
       marked: [+, Photos]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
     tip: Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
-  - title: Now, a shop of yours
+  - title: Now check a shop you want to buy from
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -97,7 +111,7 @@ steps:
       marked: [+, Photo Library]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
     tip: Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
-  - title: Now, a shop of yours
+  - title: Now check a shop you want to buy from
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -117,6 +131,6 @@ steps:
     image:
       src: media/shared/shop/search-reviews.svg
       alt: 'A search on a phone, google.com at the top. 1: the search box with two words. 2: the stars of the first result.'
-    tip: 'Reviews on the shop''s own page don''t count: it writes what it likes there. No reviews anywhere? That is a sign too.'
+    tip: 'Reviews on the shop''s own page don''t count: it writes what it likes there. No reviews anywhere? That is a warning sign too.'
 ---
 Two minutes of checking, and you buy with peace of mind.

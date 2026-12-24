@@ -1,6 +1,6 @@
 # "Check yourself" for lesson 38 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
 # to judge. Translating: translate the words, keep the order of the answers and right:.
-# No "Try it" screen: the learner checks a real shop (steps 2 to 4).
+# No "Try it" screen: the learner checks a real shop (steps 3 and 4).
 check:
   - question: 'In a shop, everything is 70% off. No contacts, only a box for a message. You can pay only by bank transfer. What is it?'
     answers:
@@ -9,11 +9,11 @@ check:
         why: All three signs at once. Buy somewhere else.
       - text: A great deal, better hurry.
         why: A price too good and hurry are what scammers hope for.
-      - text: Real, the page looks nice.
+      - text: Real, because the page looks nice.
         why: A nice page is easy to make. Look at the contacts and the ways to pay.
   - question: 'A shop gives an address and a phone number and says how to return an item. On other sites its reviews are mostly good; a few complain about delays. What is it?'
     answers:
-      - text: Fake, there are complaints.
+      - text: Fake, because there are complaints.
         why: Real shops get a few complaints too. Look at all the signs together.
       - text: Looks like a real shop.
         right: true

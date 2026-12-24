@@ -4,13 +4,13 @@
 check:
   - question: Į vaistinę eisite pėsčiomis. Programėlė rodo 6 minutes automobiliu. Ką darote?
     answers:
-      - text: Pasirenku žmogeliuko ženklą (pėsčiomis).
+      - text: Pasirenku einančio žmogaus ženklą.
         right: true
         why: Tada programėlė parodo kelią ir laiką pėsčiomis.
       - text: Einu, kaip rodo. Laikas tas pats.
         why: Automobiliu kelias ir laikas kitokie. Pėsčiomis gali būti trumpiau arba ilgiau.
       - text: Ieškau kitos programėlės pėstiesiems.
-        why: Nereikia. Ta pati programėlė rodo ir kelią pėsčiomis – pasirinkite žmogeliuko ženklą.
+        why: Nereikia. Ta pati programėlė rodo ir kelią pėsčiomis – pasirinkite einančio žmogaus ženklą.
   - question: 'Telefonas klausia: „Leisti „Žemėlapiams“ naudoti jūsų vietą?“ Ką darote?'
     answers:
       - text: Neleidžiu. Ir be to parodys.
