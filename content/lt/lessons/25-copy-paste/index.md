@@ -55,7 +55,7 @@ steps:
       got:
         from: Ana
         text: Naujas poliklinikos adresas – Liepų g. 12, antras aukštas.
-    tip: Pažymėtas tik vienas žodis? Patempkite abu mėlynus žymeklius iki žinutės pradžios ir galo, tada spauskite **Kopijuoti**.
+    tip: Pažymėtas tik vienas žodis? Patempkite abu mėlynus žymeklius iki žinutės pradžios ir galo, tada spauskite **Kopijuoti**. Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.
   - title: Įklijuokite čia
     kind: do
     only: [android, iphone]
@@ -94,6 +94,6 @@ steps:
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės rodyklė.'
-    tip: 'Pažymėti: spustelėkite prieš pirmą žodį ir, laikydami pelės mygtuką, patempkite iki galo. Nukopijuoti: laikykite „Ctrl“ ir paspauskite „C“. Įklijuoti: „Ctrl“ ir „V“ („Mac“ – „Cmd“).'
+    tip: 'Pažymėti: spustelėkite prieš pirmą žodį ir, laikydami pelės mygtuką, patempkite iki galo. Nukopijuoti: laikykite „Ctrl“ ir paspauskite „C“. Įklijuoti: laikykite „Ctrl“ ir paspauskite „V“ („Mac“ – „Cmd“).'
 ---
 Šito prireiks DI pamokose: ten tekstą kopijuosite į DI programėlę ir atgal.

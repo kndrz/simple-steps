@@ -56,7 +56,7 @@ steps:
       got:
         from: Ana
         text: 'The new address of the clinic: 12 Linden Street, second floor.'
-    tip: Only one word selected? Drag both blue markers to the start and the end of the message, then press **Copy**.
+    tip: Only one word selected? Drag both blue markers to the start and the end of the message, then press **Copy**. A laptop with no mouse? Press the touchpad down and, without lifting your finger, slide to the end.
   - title: Paste it here
     kind: do
     only: [android, iphone]
@@ -95,6 +95,6 @@ steps:
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'An email open on a computer. 1: three lines of its text selected in blue, the mouse pointer at their end, circled.'
-    tip: 'Select: click just before the first word, hold the mouse button down and drag to the end. Copy: hold Ctrl and press C. Paste: Ctrl and V (Mac: Cmd).'
+    tip: 'Select: click just before the first word, hold the mouse button down and drag to the end. Copy: hold Ctrl and press C. Paste: hold Ctrl and press V (Mac: Cmd).'
 ---
 The AI lessons need this. There you copy a text into the AI app, and its answer back out.
