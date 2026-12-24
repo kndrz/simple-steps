@@ -16,7 +16,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/wifi/).
 id: 37-connect-wifi
 status: published
-translatedFrom: {lang: lt, source: "3fb39e28c691", practice: "e5915f743982"}
+translatedFrom: {lang: lt, source: "f271c50ac8d9", practice: "e5915f743982"}
 order: 105
 group: device
 reviewed: 2026-12-24
@@ -36,7 +36,7 @@ short:
 steps:
   - title: Find the name and password
     kind: read
-    text: At home, they are often on a sticker on the internet box. Look for a fan sign (1) and a key sign (2). As a guest, ask your hosts.
+    text: They are often on the internet box's sticker, by a fan (1) and a key (2). As a guest, ask your hosts.
     image:
       src: media/shared/wifi/router-label.svg
       alt: 'An internet box with two aerials, and its sticker enlarged. 1: the line with a fan sign, the network name. 2: the line with a key sign, the password.'
@@ -44,7 +44,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open **Settings** and press the magnifier (1). Type Wi-Fi and press the line **Wi-Fi** (2).
+    text: Open **Settings** and press the magnifier (1). Type Wi-Fi and open **Wi-Fi** (2).
     image:
       src: media/shared/wifi/android-open.svg
       alt: 'Two phones. 1: at the top of Settings, the search box with a magnifier, circled. 2: in the search results, the line with a fan sign, circled.'
@@ -66,7 +66,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Press your network's name (1). Type the password (2) and press **Connect** (3).
+    text: Press your network (1), type the password (2) and press **Connect** (3).
     image:
       src: media/shared/wifi/android-join.svg
       alt: 'Two phones. 1: in the list of networks, the first network with a lock sign, circled. 2: in the window that opens, the password box, circled. 3: the dark button under it, circled.'
@@ -76,7 +76,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Press your network's name (1). Type the password (2) and press the word at the top right (3).
+    text: Press your network (1), type the password (2) and press the word at the top right (3).
     image:
       src: media/shared/wifi/iphone-join.svg
       alt: 'Two iPhone screens. 1: in the list of networks, the first network with a lock sign, circled. 2: the password box, circled. 3: the word at the top right, circled.'

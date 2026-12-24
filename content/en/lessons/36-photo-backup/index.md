@@ -17,7 +17,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/backup/).
 id: 36-photo-backup
 status: published
-translatedFrom: {lang: lt, source: "a4bd30095a33", practice: "1b2dc226fcb0"}
+translatedFrom: {lang: lt, source: "48e5345f141a", practice: "1b2dc226fcb0"}
 order: 255
 group: device
 reviewed: 2026-12-24
@@ -38,7 +38,7 @@ short:
 steps:
   - title: How a backup works
     kind: read
-    text: The phone sends copies of your photos to your account by itself. The phone broke or went missing? Sign in to the same account on a new one, and the photos are there again.
+    text: The phone sends copies of your photos to your account by itself. On a new phone, they are there again.
     image:
       src: media/shared/backup/idea.svg
       alt: 'From left to right: a broken phone with photos, a cloud with photos, and a new phone with the same photos.'
@@ -46,7 +46,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open Google Photos. Press your profile picture (1), **Photos settings** (2), then **Backup** (3).
+    text: Open Google Photos. Press your profile picture (1), **Photos settings** (2) and **Backup** (3).
     image:
       src: media/shared/backup/android-open.svg
       alt: 'Three phones with Google Photos. 1: the profile picture at the top right, circled. 2: in the window, the line with a gear, circled. 3: in the list, the line with a cloud, circled.'
@@ -87,7 +87,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Go back to your photos and press your profile picture (1). Next to the cloud with a tick (2), it says the backup is done? It worked.
+    text: Press your profile picture (1). Next to the cloud with a tick (2), it says done? It worked.
     image:
       src: media/shared/backup/android-done.svg
       alt: 'Two phones with Google Photos. 1: the profile picture at the top right, circled. 2: in the window that opens, the line with a cloud and a tick, circled.'
@@ -96,7 +96,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Open **Photos**, press **Collections** at the bottom (1), then your picture at the top right (2). Under your name you see how syncing is going.
+    text: Open **Photos**, press **Collections** (1), then your picture (2). The status is under your name.
     image:
       src: media/shared/backup/iphone-done.svg
       alt: 'Two iPhone screens with photos. 1: at the bottom, the second tab, circled. 2: on the next screen, your picture at the top right, circled.'
