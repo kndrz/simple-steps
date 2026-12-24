@@ -13,13 +13,13 @@ check:
         why: You read the greeting and change it yourself. There is nothing to check.
   - question: AI wrote down your bank's phone number. What do you do?
     answers:
-      - text: I take the number from my bank card.
+      - text: I look the number up on my bank card.
         right: true
         why: AI may invent a number. An invented one looks as real as a true one.
       - text: I call it. The number looks real.
-        why: A wrong answer sounds just as sure as a right one. Take the number from your card.
+        why: A wrong answer sounds just as sure as a right one. Look the number up on your card.
       - text: I ask AI “Are you sure?”
-        why: AI often just agrees. Take the number from your card.
+        why: AI often just agrees. Look the number up on your card.
   - question: You ask AI why a card payment did not go through. What do you leave out of your question?
     answers:
       - text: The code from my bank's app.

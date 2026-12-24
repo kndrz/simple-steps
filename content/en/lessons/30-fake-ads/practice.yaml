@@ -14,9 +14,9 @@ check:
         why: 'An ordinary job ad: it promises no profit and asks for no number.'
   - question: 'A friend says: “But she speaks in the video herself!” What do you answer?'
     answers:
-      - text: AI can make the face and the voice. Look on her own website.
+      - text: AI can make the face and the voice. Look on her official page or website.
         right: true
-        why: Scammers make such a video out of real recordings. The person's own website says nothing about it.
+        why: Scammers make such a video out of real recordings. Her own page says nothing about it.
       - text: Then it must be true.
         why: 'Today a face and a voice prove nothing: AI can make both.'
       - text: Put in a little and see.

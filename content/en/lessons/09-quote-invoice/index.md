@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-translatedFrom: {lang: lt, source: "4b08aea5701a", practice: "ca20bd4212c9"}
+translatedFrom: {lang: lt, source: "50f3897aa2d4", practice: "cd33acf36af6"}
 countryChecked: [step 3 tip]
 order: 9
 group: work
@@ -27,12 +27,17 @@ platforms: [android, iphone, windows, mac, chromebook]
 # - 2026-12-24, rewritten (See, Do, Your own, Test): 8 entries (the last step written per device), now 3 steps for
 #   every device: read, do, do. Step 2 is lesson 12's paste Do block; step 3 goes on in the same chat. Copying and
 #   sending are taught in lessons 25 and 07; the invoice step is one line in step 3's tip.
-# Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
+# - 2026-12-24, after the pre-merge walk: step 3 asks for the request sentence too and ends with the quote pasted
+#   into a letter to the client; step 2 draws pasting on a phone and on a computer side by side (paste-devices.svg);
+#   question 2 of the check is about a changed term, which step 1 teaches, not a gap in brackets.
+# Pictures: drawings of ChatGPT in a phone's browser, and on step 2 beside a computer's (public/media/shared/chatgpt/),
+#   shared by every language.
 # Translating: the prices have no currency; add yours. The tip of step 3 is a country fact (country: below).
 short:
   - Press **Open chatgpt.com** below. No account needed.
-  - 'Write your notes: what you will do, how much, when, and the price. Add: “Write a short, clear price quote for a client.”'
+  - 'Write your notes: the job, its size, when and for how much. Add: “Write a short, clear price quote for a client.”'
   - Compare every number with your notes. Delete anything you did not promise.
+  - Looks right? Under the answer, press the two sheets and paste the text into a letter to the client.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/clean-copy.svg
@@ -69,25 +74,27 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Compare ChatGPT's answer with the notes: did it add anything?
+      ChatGPT writes a quote from the same notes. Then compare it with the notes: did it add anything?
     prompt: |
       Bathroom tiles, 12 sq m. Work 960, 4 days. Client buys the tiles. Start on 3 March.
       Write a short, clear price quote for a client.
     there: There, paste the text into the box, then press the arrow.
     image:
-      src: media/shared/chatgpt/phone-paste.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
-      marked: [Paste]
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
+      src: media/shared/chatgpt/paste-devices.svg
+      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
+      marked: [Paste, Ctrl, V]
+    tip: 'On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).'
   - title: Now, a quote of yours
     kind: do
     text: |
-      In the same chat, write (1) what you will do, how much, when, and the price. Press the arrow (2). Compare every number with your notes.
+      In the same chat, in the box (1), write your notes: the job, its size, when and for how much. Add: “Write a short, clear price quote for a client.” Press the arrow (2).
+
+      Compare the numbers with your notes. Looks right? Under the answer, press the two sheets and paste it into a letter to the client.
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first answer, 1 marks a request typed in the box and not sent yet, 2 the round button with the arrow.'
       marked: [arrow]
-    tip: What must an invoice contain? Your accountant or the tax office can tell you.
+    tip: Writing an invoice too? Your accountant or the tax office can tell you what it must contain.
 ---
 You work out the price. AI turns your notes into a clear text.
 

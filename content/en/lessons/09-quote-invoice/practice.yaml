@@ -12,15 +12,15 @@ check:
         why: There are two. The price is different, and you did not promise any cleaning.
       - text: None, all of it matches my notes.
         why: 690 is not 960. And the cleaning was not in your notes.
-  - question: The text still says “Dear [client's name]”. What do you do?
+  - question: 'Your notes: “The client buys the tiles.” AI''s text: “Price including tiles: 960.” What do you do?'
     answers:
-      - text: I write in the client's name.
+      - text: 'I fix it: the client buys the tiles.'
         right: true
-        why: AI does not know the name, so it leaves a gap in square brackets. Fill it in before you send it.
-      - text: I send it. The client will understand.
-        why: They will, but it looks careless. Write in the name first.
-      - text: I delete the whole greeting.
-        why: Without a greeting the letter feels cold. Write in the name instead.
+        why: AI changed a term. The client would think the tiles are included in the price.
+      - text: I send it. The total is the same.
+        why: The total is the same, but the client will expect tiles too. Fix it to match your notes.
+      - text: I write it all again myself.
+        why: No need. Fixing one sentence is enough.
   - question: Which request gives a more exact quote?
     answers:
       - text: Write a price quote for my client's bathroom repair.
