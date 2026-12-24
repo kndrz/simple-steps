@@ -15,7 +15,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "1de45ca4f164", practice: "9c84e185f6a3"}
+translatedFrom: {lang: lt, source: "f45e24074336", practice: "9c84e185f6a3"}
 order: 25
 group: device
 title: Copy and paste
@@ -51,12 +51,12 @@ steps:
     text: |
       Hold your finger on the message until a menu opens. Press **Copy**.
 
-      On a computer: select the message with the mouse, then press Ctrl and C (Mac: Cmd and C).
+      On a computer: click before the first word, hold the mouse button and drag to the end. Then hold Ctrl and press C (Mac: Cmd).
     example:
       got:
         from: Ana
         text: 'The new address of the clinic: 12 Linden Street, second floor.'
-    tip: Only one word selected? Drag both blue markers to the start and the end of the message, then press **Copy**.
+    tip: Only one word selected? Drag both blue markers to the start and the end of the message, then press **Copy**. A laptop with no mouse? Press the touchpad down and, without lifting your finger, slide to the end.
   - title: Paste it here
     kind: do
     only: [android, iphone]
@@ -73,7 +73,7 @@ steps:
     only: [windows, mac, chromebook]
     away: none
     field: Paste here
-    text: 'Click in the box. Then press Ctrl and V (Mac: Cmd and V). Did the message appear (1)? You did it.'
+    text: 'Click in the box. Then hold Ctrl and press V (Mac: Cmd). Did the message appear (1)? You did it.'
     image:
       src: media/shared/basics/computer-paste.svg
       alt: 'A window on a computer. 1: three pasted lines at the top of its white page, circled.'
@@ -95,6 +95,6 @@ steps:
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'An email open on a computer. 1: three lines of its text selected in blue, the mouse pointer at their end, circled.'
-    tip: 'Copy: Ctrl and C. Paste: Ctrl and V (Mac: Cmd).'
+    tip: 'Select: click just before the first word, hold the mouse button down and drag to the end. Copy: hold Ctrl and press C. Paste: hold Ctrl and press V (Mac: Cmd).'
 ---
 You will need this in the AI lessons. There you copy text into the AI app and copy its answer back out.

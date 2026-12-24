@@ -390,17 +390,17 @@ describe('the lessons of this project', () => {
     expect(order).toEqual({
       start: ['00', '23', '24', '25', '27', '31', '04'],
       everyday: ['01', '02', '03', '22', '29', '30', '37', '35', '34', '39', '33'],
-      confident: ['05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '38', '32', '36'],
+      confident: ['05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '38', '32', '36', '40'],
       advanced: ['06', '07', '08', '09', '10', '11', '14', '21'],
     });
   });
 
   it.each(contentLangs())('%s: the walking order of the site (the level path)', (lang) => {
     const { levels } = ladderOf(lang);
-    // start: 00, 23, 24, 25, 27, 31, 04 · everyday: 01, 02, 03, 22, 29, 30, 37, 35, 34, 39, 33 · confident: 05, 12, 13, 15 … 20, 26, 28, 38, 32, 36 · advanced: 06 … 11, 14, 21
+    // start: 00, 23, 24, 25, 27, 31, 04 · everyday: 01, 02, 03, 22, 29, 30, 37, 35, 34, 39, 33 · confident: 05, 12, 13, 15 … 20, 26, 28, 38, 32, 36, 40 · advanced: 06 … 11, 14, 21
     const start = ['00', '23', '24', '25', '27', '31', '04'];
     const everyday = ['01', '02', '03', '22', '29', '30', '37', '35', '34', '39', '33'];
-    const path = [...start, ...everyday, '05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '38', '32', '36'];
+    const path = [...start, ...everyday, '05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '38', '32', '36', '40'];
     expect(short(levelPath(lessonsOf(lang), levels))).toEqual([...path, '06', '07', '08', '09', '10', '11', '14', '21']);
   });
 
@@ -458,6 +458,7 @@ describe('the lessons of this project', () => {
       'ask-ai → 05-first-ai-question',
     ]);
     expect(first('39-find-way')).toEqual(['type-text → 23-type-text']);
+    expect(first('40-translate-photo')).toEqual(['take-photo → 24-take-photo', 'ask-ai → 05-first-ai-question']);
     expect(first('21-ai-in-browser')).toEqual([
       'ask-ai → 05-first-ai-question',
       'ai-agent → 14-ai-agents',
