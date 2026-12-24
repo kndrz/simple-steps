@@ -95,7 +95,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Taip pokalbį rasite ir rytoj.
-    there: Ten spauskite dvi linijas viršuje kairėje ir savo pokalbį. Parašykite klausimą (1), tada rodyklę (2).
+    there: Ten spauskite dvi linijas kairėje ir pokalbį. Parašykite klausimą (1), tada rodyklę (2).
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta – po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.

@@ -33,7 +33,7 @@
 id: 01-email
 status: published
 unverified: steps 3 and 4 were read live off Google's sign-up pages at phone size (2026-12-24, up to the password page); step 1 (the address in the Gmail app) and step 5 (phone number, SMS code, Skip, I agree) come from Google's help pages, because nobody may make an account to write this lesson (capture/manual/01-email.md)
-translatedFrom: {lang: lt, source: "6511b752859d", practice: "f8c20f1de8c1"}
+translatedFrom: {lang: lt, source: "1d1e4f3f11eb", practice: "f8c20f1de8c1"}
 order: 1
 reviewed: 2026-12-24
 group: talk
@@ -45,7 +45,7 @@ level: everyday
 teaches: [email-address]
 short:
   - An email address is your address on the internet. Bills, login codes and messages arrive there.
-  - Have an Android phone? You most likely have a Gmail address already.
+  - Have an Android phone, or ever used Gmail? You most likely have an address already.
   - It is free. You pick an address without accents, add a password, and it is yours.
   - Keep your phone next to you. Google may send a code by text message to check it is you.
 explain:
@@ -60,7 +60,10 @@ steps:
   - title: Maybe you have one already?
     kind: read
     text: |
-      Have an Android phone? Then you most likely have a Gmail address already. In Gmail, press the round picture at the top right: your address is there. Found it? No need for a new one.
+      Have an Android phone, or ever used Gmail? Then you most likely have an address already. In Gmail, press the round picture at the top right: your address is there. Found it? No need for a new one.
+    image:
+      src: media/shared/email/gmail-account.svg
+      alt: 'A phone with Gmail: a search bar at the top, the list of emails under it. The circle with a person sign at the top right is ringed; beside it, the same corner enlarged.'
   - title: Which address works?
     kind: read
     text: |
