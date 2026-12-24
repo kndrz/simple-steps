@@ -1,24 +1,25 @@
-/** The lesson player: one step per screen, Back / Next, the tick, the bigger picture, video, help. */
+/** The lesson player: one step per screen, Back / Continue (it ticks a step to do), the bigger picture, video, help. */
+import { existsSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { config, guide, guideStepWith, guideUrl, lang, storedProgress, t } from './helpers';
 
 const back = { name: t('player.back'), exact: true };
-const skip = { name: t('player.skip'), exact: true };
-/** The main key at the bottom: "Next", or "I did it, next" on a step with the tick. */
+/** The one main key at the bottom: "Continue" (the last step: "Finish"); on a step to do it ticks the step on the way. */
 const mainKey = (page: import('@playwright/test').Page) => page.locator('.player-nav a[rel="next"]');
 /**
- * On without ticking: "Skip this step" on a step to do, the main key ("Next", "Finish") elsewhere.
- * A step that differs by device asks for it first (lesson 0's new tab): the first device it lists.
+ * On with the main key, as a learner goes. A step that differs by device asks for it first
+ * (lesson 0's new tab): the first device it lists.
  */
 async function goOn(page: import('@playwright/test').Page) {
-  const plain = page.locator('[data-plain-next]');
-  await ((await plain.count()) ? plain : mainKey(page)).click();
+  await mainKey(page).click();
   await page.waitForLoadState();
   const asks = page.locator('[data-device-question] a');
   if (await asks.count()) await asks.first().click();
 }
+/** The guide lesson has questions (practice.yaml › check): its last step's key opens them. */
+const guideHasCheck = existsSync(`dist/${guideUrl}check/index.html`);
 
-test('player: step x of n, Next, Back, finish, progress saved', async ({ page }) => {
+test('player: step x of n, Continue, Back, the last step to the test, its key to the end, progress saved', async ({ page }) => {
   await page.goto(guideUrl);
   await page.getByRole('link', { name: t('lessons.stepByStep') }).click();
   const total = await page
@@ -32,94 +33,89 @@ test('player: step x of n, Next, Back, finish, progress saved', async ({ page })
   await page.getByRole('link', back).click();
   await expect(page.locator('.step-count')).toHaveText(t('player.stepOf', { n: 1, total }));
 
-  for (let n = 1; n <= total; n++) await goOn(page);
-  // Every task skipped: the end of the lesson, not the win (tests/e2e/lesson-end.spec.ts).
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('player.lessonEnd'));
+  for (let n = 1; n < total; n++) await goOn(page);
+  await expect(page.locator('.step-count')).toHaveText(t('player.stepOf', { n: total, total }));
+  // The last step: "Continue" to the lesson's test when it has one (on the learner's device), else "Finish" to its end.
+  await expect(mainKey(page)).toHaveText(guideHasCheck ? t('player.next') : t('player.finish'));
+  await goOn(page);
+  if (guideHasCheck) {
+    await expect(page).toHaveURL(new RegExp(`${guideUrl}check/#from=lesson(&device=[a-z]+)?$`));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('check.title'));
+    // Its one key ends the lesson, on the same device's end page.
+    const device = new URLSearchParams(new URL(page.url()).hash.slice(1)).get('device');
+    await page.getByRole('link', { name: t('check.finish') }).click();
+    await expect(page).toHaveURL(new RegExp(`${guideUrl}${device ? `${device}/` : ''}done/$`));
+  }
+  // Every task left with its "Continue" key, so ticked: the win (tests/e2e/lesson-end.spec.ts).
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('player.lessonDone'));
 
-  // The heading is static HTML; the page script saves "finished" right after, so wait for it.
+  // The heading is filled in by the page script, which saves "finished" too: wait for it.
   await expect.poll(async () => (await storedProgress(page)).lessons[guide]?.finishedAt).toBeTruthy();
   const { lessons } = await storedProgress(page);
   expect(lessons[guide].seenSteps).toHaveLength(total);
 
-  // Every task skipped on the way: the list does not call it done, it offers "Continue" back to the
-  // first one (tests/e2e/progress.spec.ts follows that link; a ticked lesson: tests/e2e/levels.spec.ts).
+  // The list calls it done (a lesson with a task left: tests/e2e/progress.spec.ts follows its "Continue").
   await page.getByRole('link', { name: t('player.backToLessons') }).click();
   const card = page.locator(`[data-lesson-id="${guide}"]`);
-  await expect(card.locator('[data-go]')).toBeVisible();
-  await expect(card.locator('[data-done]')).toBeHidden();
+  await expect(card.locator('[data-done]')).toBeVisible();
+  await expect(card.locator('[data-go]')).toBeHidden();
 });
 
 test('Back and Next stay at the same place on every step', async ({ page }) => {
+  // At the same height on every step. Sideways, at the foot of the words' column (docs/DESIGN.md):
+  // on a wide screen it stands beside the picture, or alone in the middle on a step without one
+  // (lesson 0's step 3 since 2026-12-23).
   const place = async (n: number) => {
     await page.goto(`${guideUrl}${n}/`);
     const box = await mainKey(page).boundingBox();
-    return { x: Math.round(box!.x), fromBottom: Math.round(page.viewportSize()!.height - box!.y) };
+    const picture = (await page.locator('.player.has-media').count()) > 0;
+    return { picture, x: Math.round(box!.x), fromBottom: Math.round(page.viewportSize()!.height - box!.y) };
   };
-  const first = await place(1);
-  expect(await place(2)).toEqual(first);
-  expect(await place(3)).toEqual(first);
+  const places = [await place(1), await place(2), await place(3), await place(4)];
+  for (const [i, at] of places.entries()) {
+    expect(at.fromBottom, `step ${i + 1}`).toBe(places[0]!.fromBottom);
+    expect(at.x, `step ${i + 1}`).toBe(places.find((p) => p.picture === at.picture)!.x);
+  }
   await expect(mainKey(page)).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('link', back)).toBeInViewport({ ratio: 1 });
 });
 
-test('"I did it": the tick is remembered and answered with praise', async ({ page }) => {
-  const n = guideStepWith('data-did-it');
+test('a step to do: its one key, "Continue", saves the tick on the way; no tick box, no skip, no untick', async ({ page }) => {
+  const n = guideStepWith('data-did-it-next');
   await page.goto(`${guideUrl}${n}/`);
-  const box = page.getByRole('checkbox', { name: t('player.didIt') });
-  await expect(box).not.toBeChecked();
-  await box.check();
-  await expect(page.locator('[data-praise]')).toHaveText(t('player.praise'));
-  expect((await storedProgress(page)).lessons[guide].doneSteps).toEqual([n]);
-
-  await page.reload();
-  await expect(box).toBeChecked();
-  await box.uncheck();
-  await expect(page.locator('[data-praise]')).toHaveText('');
-  expect((await storedProgress(page)).lessons[guide].doneSteps).toEqual([]);
-});
-
-test('a step to do: the main key says "I did it, next" and ticks; "Skip this step" under the tick does not', async ({ page }) => {
-  const n = guideStepWith('data-did-it');
-  await page.goto(`${guideUrl}${n}/`);
-  await expect(mainKey(page)).toHaveText(t('player.didItNext'));
-  // The plain one stands right under the tick and goes on without ticking. It is not called "Next":
-  // the lesson's text may ask to press an app's own Next right above it.
-  const plain = page.locator('.player-body').getByRole('link', skip);
-  await expect(plain).toHaveAccessibleDescription(t('player.skipHint'));
-  await plain.click();
-  await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
-  expect((await storedProgress(page)).lessons[guide].doneSteps ?? []).toEqual([]);
-  await page.goto(`${guideUrl}${n}/`);
+  await expect(mainKey(page)).toHaveText(t('player.next'));
+  await expect(mainKey(page)).toHaveAttribute('data-did-it-next', '');
+  // One key for "done" (redesign 2026-12-23): no box beside it, no "Skip this step" under it.
+  await expect(page.locator('.player').getByRole('checkbox')).toHaveCount(0);
+  await expect(page.locator('[data-did-it], [data-plain-next]')).toHaveCount(0);
+  expect((await storedProgress(page)).lessons[guide]?.doneSteps ?? []).toEqual([]);
   await mainKey(page).click();
   await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
   expect((await storedProgress(page)).lessons[guide].doneSteps).toEqual([n]);
-  // Back on the step, the tick shows it; the main key never unticks.
+  // Back on the step and on again: still the one tick, never taken away.
   await page.goto(`${guideUrl}${n}/`);
-  await expect(page.getByRole('checkbox', { name: t('player.didIt') })).toBeChecked();
   await mainKey(page).click();
   await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
   expect((await storedProgress(page)).lessons[guide].doneSteps).toEqual([n]);
 });
 
-test('Back after "I did it, next": the step shows its tick, also when the browser keeps the page in memory', async ({ page }) => {
-  const n = guideStepWith('data-did-it');
+test('after "Continue" on a step to do, its stone shows the tick, also on a page the browser kept in memory', async ({ page }) => {
+  const n = guideStepWith('data-did-it-next');
+  // The stones shown: under "Step 3 of 8", or in the top bar on a laptop.
+  const stone = (k: number) => page.locator('[data-stones]:visible [data-stone]').nth(k - 1);
   await page.goto(`${guideUrl}${n}/`);
   await mainKey(page).click();
   await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
-  await page.goBack();
-  await expect(page.getByRole('checkbox', { name: t('player.didIt') })).toBeChecked();
-  await expect(page.locator('[data-praise]')).toHaveText(t('player.praise'));
+  await expect(stone(n)).toHaveClass(/is-done/);
 
   // The page from the back/forward cache, as it looked before the tick (the test browser may not
   // keep pages there, so the same is played here): showing it again reads the saved tick.
-  await page.goto(`${guideUrl}${n}/`);
   await page.evaluate(() => {
-    const box = document.querySelector<HTMLInputElement>('#did-it')!;
-    box.checked = false;
+    for (const s of document.querySelectorAll('[data-stone]')) s.classList.remove('is-done');
     window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
   });
-  await expect(page.getByRole('checkbox', { name: t('player.didIt') })).toBeChecked();
-  // A tick taken away on another page counts too: the page reads the storage again.
+  await expect(stone(n)).toHaveClass(/is-done/);
+  // A tick gone from the storage counts too (another tab, a card restored): the page reads it again.
   await page.evaluate(
     ([key, lesson]) => {
       const state = JSON.parse(localStorage.getItem(key)!);
@@ -129,11 +125,14 @@ test('Back after "I did it, next": the step shows its tick, also when the browse
     },
     [`${config.siteId}:progress:v1`, guide] as const,
   );
-  await expect(page.getByRole('checkbox', { name: t('player.didIt') })).not.toBeChecked();
+  await expect(stone(n)).not.toHaveClass(/is-done/);
+  await expect(stone(n)).toHaveClass(/is-passed/);
 });
 
-test('stones: a tick only on a step ticked "I did it"; a step skipped or read is a grey stone, one not seen is empty', async ({ page }) => {
-  const n = guideStepWith('data-did-it');
+test('stones: a tick only on a step to do left with "Continue"; one only seen, or a step to read, is a grey stone; one not seen is empty', async ({
+  page,
+}) => {
+  const n = guideStepWith('data-did-it-next');
   // The stones shown: under "Step 3 of 8", or in the top bar on a laptop.
   const stone = (k: number) => page.locator('[data-stones]:visible [data-stone]').nth(k - 1);
   // Opened straight on a later step: the steps before were never seen, so none of them has a tick.
@@ -142,17 +141,15 @@ test('stones: a tick only on a step ticked "I did it"; a step skipped or read is
     await expect(stone(k), `step ${k}`).not.toHaveClass(/is-done/);
     await expect(stone(k), `step ${k}`).not.toHaveClass(/is-passed/);
   }
-  // Skip the step to do: on the next step its stone is grey, without a tick.
-  for (let k = 1; k <= n; k++) {
-    await page.goto(`${guideUrl}${k}/`);
-    await goOn(page);
-  }
+  // Every step seen, the step to do left without its key (Back, the Lessons key, a closed tab):
+  // on the next step its stone is grey, without a tick.
+  for (let k = 1; k <= n + 1; k++) await page.goto(`${guideUrl}${k}/`);
   await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
   await expect(stone(n)).toHaveClass(/is-passed/);
   await expect(stone(n)).not.toHaveClass(/is-done/);
   await expect(stone(n).locator('svg')).toBeHidden();
   for (let k = 1; k < n; k++) await expect(stone(k), `step ${k} (read)`).toHaveClass(/is-passed/);
-  // Ticked with the main key: now it has its tick.
+  // Left with its "Continue": now it has its tick.
   await page.goto(`${guideUrl}${n}/`);
   await mainKey(page).click();
   await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
@@ -161,15 +158,17 @@ test('stones: a tick only on a step ticked "I did it"; a step skipped or read is
   if (await stone(n).locator('svg').count()) await expect(stone(n).locator('svg')).toBeVisible();
 });
 
-test('a step to read or spot: the main key is the plain Next', async ({ page }) => {
+test('a step to read or spot: the same "Continue" key, and leaving with it ticks nothing', async ({ page }) => {
   for (let n = 1; n <= 3; n++) {
     await page.goto(`${guideUrl}${n}/`);
-    if (await page.locator('[data-did-it]').count()) continue;
+    if (await page.locator('[data-did-it-next]').count()) continue;
     await expect(mainKey(page)).toHaveText(t('player.next'));
-    await expect(page.locator('[data-plain-next]')).toHaveCount(0);
+    await mainKey(page).click();
+    await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
+    expect((await storedProgress(page)).lessons[guide]?.doneSteps ?? []).toEqual([]);
     return;
   }
-  throw new Error(`no step without the tick among the first steps of ${guide}`);
+  throw new Error(`no step to read among the first steps of ${guide}`);
 });
 
 test('keyboard: nothing in focus hides under the Back / Next keys', async ({ page }) => {
@@ -306,10 +305,11 @@ test.describe('without JavaScript', () => {
     await page.goto(`${guideUrl}${guideStepWith('<video')}/`);
     await expect(page.locator('video')).toHaveAttribute('controls', '');
 
-    // The tick still ticks (it is a plain checkbox); only remembering it needs JavaScript.
-    await page.goto(`${guideUrl}${guideStepWith('data-did-it')}/`);
-    await page.getByRole('checkbox', { name: t('player.didIt') }).check();
-    await expect(page.getByRole('checkbox', { name: t('player.didIt') })).toBeChecked();
+    // A step to do goes on with its "Continue" all the same (a plain link); only the tick needs JavaScript.
+    const n = guideStepWith('data-did-it-next');
+    await page.goto(`${guideUrl}${n}/`);
+    await mainKey(page).click();
+    await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
   });
 });
 

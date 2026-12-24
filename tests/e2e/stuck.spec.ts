@@ -1,0 +1,162 @@
+/**
+ * "Stuck?" on every step (src/components/HelpPanel.astro, docs/LESSONS.md "See, Do, Your own,
+ * Test"). A step shows its title, picture, words, Open key, warning and its one key, "Continue",
+ * and on a step that involves another app "If you opened another app: …" after its words, in sight
+ * (look round 5: folded, the learner in the mail app had no way back in sight). What else it says
+ * waits in "Stuck?", first, under "In this step": both ways between the tabs in full, "Show me how
+ * to switch tabs" and the tip. Then "ask AI" (a screenshot, the way on this device; a ready
+ * question that names the lesson and the step, with its Copy key; the AI app's key), then "ask a
+ * person" (send the step, print the lesson). Nothing is lost: every tip and every way back is still
+ * in the page, and without JavaScript "Stuck?" is a plain section at the end of the step.
+ */
+import { readFileSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import { parse } from 'yaml';
+import type { Lesson } from '../../src/lib/schema';
+import { builtPages, config, openStuck, t } from './helpers';
+
+const html = (p: string) => readFileSync(`dist/${p}index.html`, 'utf8');
+const others = (config.locales as string[]).filter((l) => l !== config.defaultLocale);
+/** The language of a built page, by its address. */
+const langOf = (p: string) => others.find((o) => p.startsWith(`${o}/`)) ?? config.defaultLocale;
+/** Every step page: /lessons/<id>/<n>/ and /lessons/<id>/<device>/<n>/, in every language. */
+const steps = builtPages()
+  .map((p) => ({ p, m: p.match(/^(?:[a-z-]+\/)?lessons\/([^/]+)\/(?:[a-z]+\/)?(\d+)\/$/) }))
+  .filter((x) => x.m)
+  .map(({ p, m }) => ({ p, id: m![1]!, n: Number(m![2]) }));
+
+/** A lesson as written in the page's language (or undefined: shown from another language). */
+const sources = new Map<string, Lesson | undefined>();
+function lessonOf(lang: string, id: string): Lesson | undefined {
+  const key = `${lang}/${id}`;
+  if (!sources.has(key)) {
+    try {
+      const source = readFileSync(`content/${lang}/lessons/${id}/index.md`, 'utf8');
+      sources.set(key, parse(source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? ''));
+    } catch {
+      sources.set(key, undefined);
+    }
+  }
+  return sources.get(key);
+}
+
+/** A built step page in two: the step itself, and "Stuck?"'s "In this step" (undefined: the step has no help of its own). */
+const partsOf = (page: string) => {
+  const [step = '', help = ''] = page.split('<section id="help"');
+  return { step, inStep: help.split('<section class="help-step"')[1]?.split('<h3 class="help-or">')[0] };
+};
+
+test('every step: the tip and the ways back wait first in "Stuck?" (In this step), nothing is lost; "If you opened another app" stays in sight after the words', () => {
+  test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
+  const misses: string[] = [];
+  let helped = 0;
+  for (const { p, id, n } of steps) {
+    const lang = langOf(p);
+    const step = lessonOf(lang, id)?.steps?.[n - 1];
+    const page = html(p);
+    // A step address without a device in a lesson with steps per device: the device question, no step.
+    if (!page.includes('class="player-body"')) continue;
+    const { step: shown, inStep } = partsOf(page);
+    // Out of the step, never out of the page: the tip, the ways back in full, "Show me how".
+    const kinds = {
+      tip: /class="note note-tip"/,
+      site: /<p class="way-back" [^>]*data-way-back="site"/,
+      how: /data-way-back-how/,
+    };
+    for (const [kind, pattern] of Object.entries(kinds)) {
+      if (pattern.test(shown)) misses.push(`${p}: ${kind} stands in the step, not in "Stuck?"`);
+    }
+    // Another app: its way back in the step, after the step's words and its warning, never in "Stuck?" only.
+    const app = /data-way-back="app"/;
+    if (app.test(inStep ?? '')) misses.push(`${p}: "If you opened another app" waits in "Stuck?"`);
+    const at = shown.search(app);
+    if (at >= 0) {
+      if (at < shown.indexOf('class="step-text"') || at < shown.indexOf('class="note note-warning"'))
+        misses.push(`${p}: "If you opened another app" stands before the step's words`);
+    }
+    // A step in another app (`away: true` or `notice`, src/lib/come-back.ts) has the line: a line lost
+    // from every page fails here too (look round 5, the outside review). The lesson that teaches the
+    // way back (a come-back step, lesson 0) has no line.
+    else if ((step?.away === true || step?.away === 'notice') && !lessonOf(lang, id)?.steps?.some((s) => s.comeBack))
+      misses.push(`${p}: a step in another app without "If you opened another app"`);
+    if (!inStep) {
+      if (step?.tip) misses.push(`${p}: a tip and no "In this step" in "Stuck?"`);
+      continue;
+    }
+    helped++;
+    if (step?.tip && !kinds.tip.test(inStep)) misses.push(`${p}: the step's tip is not in "Stuck?"`);
+    // Named, and first: before "ask AI" and "ask a person".
+    const named = inStep.match(/^[^>]*>\s*<h3>([\s\S]*?)<\/h3>/)?.[1]?.trim();
+    if (lang === config.defaultLocale && named !== t('help.inStep'))
+      misses.push(`${p}: "Stuck?" starts with "${named}", not "${t('help.inStep')}"`);
+  }
+  expect(misses).toEqual([]);
+  expect(helped, 'steps with a tip or a way back').toBeGreaterThan(10);
+});
+
+/** A step of the default language with a tip of its own (one version: no browser's in the page). */
+const withTip = steps.find(
+  ({ p }) =>
+    langOf(p) === config.defaultLocale && /class="note note-tip"/.test(partsOf(html(p)).inStep ?? '') && !html(p).includes('data-step-way'),
+);
+
+test('"Stuck?": the step\'s own help first (its tip), then ask AI (a screenshot on this device, the ready question to copy, the AI app), then a person', async ({
+  page,
+  context,
+}, info) => {
+  test.skip(!withTip, 'no step has a tip');
+  const desktop = info.project.name === 'desktop';
+  if (desktop) await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto(withTip!.p);
+  const title = (await page.locator('.player-head h1').innerText()).trim();
+  const lesson = (await page.locator('.player-head .lesson-name').innerText()).trim();
+  const opener = page.getByRole('button', { name: t('help.open') });
+  await openStuck(page);
+  const sheet = page.getByRole('dialog', { name: t('help.title') });
+  await expect(sheet).toBeVisible();
+  // In this order: the step's own help, ask AI (when the site names an AI app), a person.
+  await expect(sheet.locator('h3')).toHaveText([t('help.inStep'), ...(config.askAi ? [t('help.askAi')] : []), t('help.person')]);
+  await expect(sheet.locator('.help-step .note-tip')).toBeVisible();
+  if (config.askAi) {
+    // The screenshot: this device's way only (Pixel 7: Android; Desktop Chrome: a computer).
+    const family = desktop ? 'computer' : 'android';
+    await expect(sheet.locator('.help-shot-how [data-for]:visible')).toHaveCount(1);
+    await expect(sheet.locator(`.help-shot-how [data-for="${family}"]`)).toHaveText(t(`help.shotOn.${family}`));
+    // The ready question names the lesson and the step; its Copy key puts it on the clipboard.
+    const ask = t('help.askText', { lesson, step: title });
+    await expect(sheet.locator('.help-ai [data-prompt-text]')).toHaveText(ask);
+    if (desktop) {
+      const next = page.locator('.player-nav a[rel="next"]');
+      const before = await next.getAttribute('class');
+      await sheet.locator('.help-ai [data-prompt-copy]').click();
+      await expect(sheet.locator('.help-ai [data-prompt-copy]')).toHaveText(t('prompt.copied'));
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(ask);
+      // The step's own keys stay as they were: the amber walk is the step's, not the sheet's.
+      await expect(next).toHaveAttribute('class', before ?? '');
+    }
+    // The AI app, in a new tab.
+    const ai = sheet.getByRole('link', { name: t('help.openKey', { name: config.askAi.name }) });
+    await expect(ai).toHaveAttribute('href', config.askAi.url);
+    await expect(ai).toHaveAttribute('target', '_blank');
+  }
+  // Back to the step by keyboard: Escape, and the focus is on "Stuck?" again.
+  await page.keyboard.press('Escape');
+  await expect(sheet).toBeHidden();
+  await expect(opener).toBeFocused();
+});
+
+test('without JavaScript "Stuck?" is a plain section at the end of the step, its tip in sight', async ({ browser }, info) => {
+  test.skip(info.project.name !== 'phone', 'one run without JavaScript');
+  test.skip(!withTip, 'no step has a tip');
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport });
+  const page = await context.newPage();
+  await page.goto(withTip!.p);
+  await page.getByRole('link', { name: t('help.open') }).click();
+  await expect(page).toHaveURL(/#help$/);
+  await expect(page.locator('.help-step .note-tip')).toBeVisible();
+  // After the step: below its Back / Next.
+  const nav = (await page.locator('.player-nav').boundingBox())!;
+  const help = (await page.locator('[data-help]').boundingBox())!;
+  expect(help.y).toBeGreaterThanOrEqual(nav.y);
+  await context.close();
+});

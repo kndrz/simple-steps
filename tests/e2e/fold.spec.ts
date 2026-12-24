@@ -1,9 +1,10 @@
 /**
- * The first screen of every step (docs/DESIGN.md, "Lesson player"): on a phone the learner sees,
- * without scrolling, the step's title, the top of its picture or practice screen and the first line
- * of its text (on a "Try it" step: the task) above Back / Next. The two top keys keep one row, Back
+ * The first screen of every step (docs/DESIGN.md, "Lesson player"; what to do, in words, first since
+ * 2026-12-23, docs/LESSONS.md): on a phone the learner sees, without scrolling, the step's title and
+ * the first line of its text (on a "Try it" step: the practice screen and its task) above Back /
+ * Next; the words to copy, the Open key and the picture follow. The two top keys keep one row, Back
  * and Next stand side by side in a bar no taller than 80px. On any screen the keys never cut the
- * zoom key or a key after the step's text ("I did it", "Skip this step", help) or of "Try it" (its
+ * zoom key or a key after the step's text (Copy, Open, a box to paste into) or of "Try it" (its
  * drawn keys too) in two (WCAG 2.5.8, src/scripts/fit.ts), and the stones of the longest lesson
  * keep one row.
  * Every step of every lesson in every language, on five phones from the first iPhone SE (320 × 568)
@@ -12,11 +13,9 @@
  * A step that sends the learner away shows the come-back card under its title (src/lib/come-back.ts):
  * there the card is on the first screen, read before the step's text; once closed, the step's own
  * first screen is checked as on any other step. On a "Try it" step the card follows the practice
- * (src/components/ComeBack.astro): the practice is walked as the learner first sees it, card open. A step with the "Open gmail.com" key
- * (src/components/OpenKey.astro) has the key and the first line of its way back on the first
- * screen, then the top of the picture; the text's first line follows when there is room (it says
- * the same as the key). A step that goes on in the opened tab has the first line of "Back to this
- * lesson: …" (src/components/WayBack.astro) under its title, then the top of the picture.
+ * (src/components/ComeBack.astro): the practice is walked as the learner first sees it, card open. A
+ * step that goes on in the opened tab has the first line of "Back to this lesson: …"
+ * (src/components/WayBack.astro) under its title, then the step's words.
  * On a "Try it" step every task is done as a learner does it, without scrolling: before each press,
  * what the task asks to press is whole above Back / Next and nothing lies over it (src/scripts/try-it.ts),
  * and a wrong try first gets its answer whole above them.
@@ -123,22 +122,18 @@ async function measure(page: Page, path: string) {
       scrollY: window.scrollY,
       nav: box(document.querySelector('.player-nav'))!,
       h1: box(document.querySelector('.player-head h1'))!,
-      picture: box([...document.querySelectorAll('.player-media :is(img, video, .crop)')].find((el) => el.getClientRects().length) ?? null),
       zoom: box(document.querySelector('.player-media .zoom-hint')),
-      text: firstLine(document.querySelector('.player-body .step-text')),
-      textBox: box(document.querySelector('.player-body .step-text')),
+      text: firstLine(document.querySelector('.step-text')),
+      textBox: box(document.querySelector('.step-text')),
       task: tryBlock ? firstLine(tryBlock.querySelector('[data-try-ask]')) : null,
       screen: tryBlock ? box(tryBlock.querySelector('[data-try-screen]')) : null,
-      tick: box(document.querySelector('[data-did-it]')),
       // What a learner presses after the step's text and in "Try it" (src/scripts/fit.ts moves them).
       // A part of the practice screen that waits unseen under the keys as the step opens (is-out,
       // src/scripts/try-it.ts) shows no half key: not counted.
-      keys: [...document.querySelectorAll('.player-body > :not(.step-text), .player-try [data-try]:not([hidden]) > *')]
-        .flatMap((block) =>
-          block.matches('[data-did-it]')
-            ? [block]
-            : [...block.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')],
-        )
+      keys: [...document.querySelectorAll(':is(.player-say, .player-body) > :not(.step-text), .player-try [data-try]:not([hidden]) > *')]
+        .flatMap((block) => [
+          ...block.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])'),
+        ])
         .filter((el) => el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
         .map((el) => ({
           name: `${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 30)}"`,
@@ -146,8 +141,6 @@ async function measure(page: Page, path: string) {
         }))
         .filter((k) => k.box && k.box.height > 0),
       card: box(document.querySelector('[data-come-back]:not([hidden])')),
-      open: box(document.querySelector('.player-head [data-open]')),
-      openBack: firstLine(document.querySelector('.player-head .open-back')),
       // "Back to this lesson: …" under the title of a step that goes on in the opened tab or an app.
       line: firstLine(document.querySelector('.player-head > [data-way-back]:not([hidden])')),
       // The rows of words in "Work in the Google tab. Press ⋯ …" under the title (wayBack.site.short + go).
@@ -169,7 +162,7 @@ async function measure(page: Page, path: string) {
       // Links inside the step's text, line by line, and the come-back card's keys (look round 3):
       // the text reads on under Back / Next, its links never stand cut in two (src/scripts/fit.ts).
       inText: [
-        ...[...document.querySelectorAll('.player-body .step-text a[href]')].flatMap((a) =>
+        ...[...document.querySelectorAll('.step-text a[href]')].flatMap((a) =>
           [...a.getClientRects()].map((r) => ({
             name: `link "${(a.textContent ?? '').trim().slice(0, 30)}"`,
             box: {
@@ -219,31 +212,25 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
     // the picture and the text on this screen; they are checked with the card closed.
     if (m.card.top < m.h1.bottom) wrong(`the come-back card starts at ${m.card.top}, above the end of the title`);
     if (!m.cardTitle || m.cardTitle.bottom > keys) wrong(`the come-back card's title ends at ${m.cardTitle?.bottom}`);
-  } else if (m.open) {
-    // "Open gmail.com": the key whole and the way back's first line, under the title; the picture starts above the keys.
-    if (m.open.top < m.h1.bottom || m.open.bottom > keys) wrong(`the Open key at ${m.open.top}-${m.open.bottom}`);
-    if (!m.openBack || m.openBack.bottom > keys) wrong(`the way back's first line ends at ${m.openBack?.bottom}`);
-    if (m.picture && m.picture.top + 48 > keys) wrong(`picture starts at ${m.picture.top}`);
-    if (cut(m.zoom, keys)) wrong(`zoom key cut in two at ${m.zoom!.top}-${m.zoom!.bottom}`);
-  } else if (m.line) {
-    // "Back to this lesson: …" under the title, its first line above the keys; then the top of the picture.
-    if (m.line.top < m.h1.bottom || m.line.bottom > keys) wrong(`the way back's first line at ${m.line.top}-${m.line.bottom}`);
-    // The tab line names the tab and the phone's key in three rows on the smallest phone, or it
-    // pushes the picture down (review of clarity round 7: four or five rows at 320px). Not in a lesson
-    // for computers only (lesson 20's long store name): a phone reads it but does not do it.
-    if (m.tabRows > 3 && page.viewportSize()?.width === 320 && forPhones(path))
-      wrong(`the tab line under the title takes ${m.tabRows} rows (3 at most)`);
-    if (m.picture && m.picture.top + 48 > keys) wrong(`picture starts at ${m.picture.top}`);
-    if (cut(m.zoom, keys)) wrong(`zoom key cut in two at ${m.zoom!.top}-${m.zoom!.bottom}`);
   } else if (m.screen || m.task) {
     // "Try it": the task right under the title; what it asks to press follows (practiceWalk).
     if (!m.task || m.task.bottom > keys) wrong(`task line ends at ${m.task?.bottom}`);
   } else {
-    if (m.picture && m.picture.bottom > keys) wrong(`picture ends at ${m.picture.bottom}`);
+    // What to do, in words, first (2026-12-23): under the title (and the first line of "Back to this
+    // lesson: …" of a step that goes on in the opened tab), the first line of the step's text. The
+    // words to copy, the Open key and the picture follow it, as far as the text leaves room.
+    if (m.line) {
+      if (m.line.top < m.h1.bottom || m.line.bottom > keys) wrong(`the way back's first line at ${m.line.top}-${m.line.bottom}`);
+      // The tab line names the tab and the phone's key in three rows on the smallest phone, or it
+      // pushes the step's words down (review of clarity round 7: four or five rows at 320px). Not in a
+      // lesson for computers only (lesson 20's long store name): a phone reads it but does not do it.
+      if (m.tabRows > 3 && page.viewportSize()?.width === 320 && forPhones(path))
+        wrong(`the tab line under the title takes ${m.tabRows} rows (3 at most)`);
+    }
     if (m.text && m.text.bottom > keys) wrong(`first line of the text ends at ${m.text.bottom}`);
-    if (m.zoom && m.zoom.bottom > keys) wrong(`zoom key ends at ${m.zoom.bottom}`);
   }
-  if (cut(m.tick, keys)) wrong(`tick cut in two at ${m.tick!.top}-${m.tick!.bottom}`);
+  // Wherever they stand, the keys never cut the zoom key, the Open key or another key in two.
+  if (cut(m.zoom, keys)) wrong(`zoom key cut in two at ${m.zoom!.top}-${m.zoom!.bottom}`);
   for (const k of m.keys) if (cut(k.box, keys)) wrong(`${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}`);
   return misses;
 }
@@ -389,7 +376,7 @@ for (const { iphone, ...size } of PHONES) {
   test.describe(() => {
     if (iphone) test.use({ userAgent: agents.iphone });
     for (const l of locales) {
-      test(`phone ${size.width}x${size.height}, ${l}: title, picture or practice and the first line above Back / Next`, async ({
+      test(`phone ${size.width}x${size.height}, ${l}: title and the first line (or the practice) above Back / Next`, async ({
         page,
       }, info) => {
         test.skip(info.project.name !== 'phone', 'phone sizes');
@@ -507,9 +494,7 @@ for (const size of [
   { width: 768, height: 1024 },
   { width: 1280, height: 800 },
 ])
-  test(`tablet and laptop ${size.width}x${size.height}: the keys never cut the tick, another key or a link in the text in two; at the end of the step the tick is in full view`, async ({
-    page,
-  }, info) => {
+  test(`tablet and laptop ${size.width}x${size.height}: the keys never cut a key or a link in the text in two`, async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'one size per test');
     test.setTimeout(timeFor(locales.flatMap(stepsOf).length));
     await page.setViewportSize(size);
@@ -521,21 +506,14 @@ for (const size of [
         for (const k of [...m.keys, ...m.inText])
           if (cut(k.box, m.nav.top) && under(k.box, m.nav))
             misses.push(`${path}: ${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}, keys at ${m.nav.top}`);
-        if (!m.tick) continue;
-        if (cut(m.tick, m.nav.top)) misses.push(`${path}: tick cut in two at ${m.tick.top}-${m.tick.bottom}, keys at ${m.nav.top}`);
-        // Scrolled to the end, the tick stands whole above the keys.
-        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-        const end = await page.evaluate(() => ({
-          tick: document.querySelector('[data-did-it]')!.getBoundingClientRect().bottom,
-          keys: document.querySelector('.player-nav')!.getBoundingClientRect().top,
-        }));
-        if (end.tick > end.keys + 1) misses.push(`${path}: at the end the tick ends at ${end.tick}, keys at ${end.keys}`);
       }
     }
     expect(misses).toEqual([]);
   });
 
-test('"Step 3 of 8" stands above the stones, and the stones of every lesson keep one row (360px)', async ({ page }, info) => {
+test('"Step 3 of 8" stands beside the stones (above them where they do not fit beside it), and the stones of every lesson keep one row (360px)', async ({
+  page,
+}, info) => {
   test.skip(info.project.name !== 'phone', 'phone size');
   await page.setViewportSize({ width: 360, height: 740 });
   const firstSteps = locales.flatMap((l) => stepsOf(l).filter((p) => /\/1\/$/.test(p)));
@@ -543,18 +521,20 @@ test('"Step 3 of 8" stands above the stones, and the stones of every lesson keep
   const misses: string[] = [];
   for (const path of firstSteps) {
     await page.goto(path);
-    const { rows, above } = await page.evaluate(() => {
+    const { rows, placed } = await page.evaluate(() => {
       // The stone of "now" is bigger: a row is told by the middles.
       const tops = [...document.querySelectorAll('.player-head .stones .stone')].map((s) => {
         const r = s.getBoundingClientRect();
         return Math.round((r.top + r.bottom) / 2);
       });
-      const count = document.querySelector('.step-count')!.getBoundingClientRect();
+      const count = document.querySelector('.player-head .step-count')!.getBoundingClientRect();
       const stones = document.querySelector('.player-head .stones')!.getBoundingClientRect();
-      return { rows: new Set(tops).size, above: count.bottom <= stones.top + 1 };
+      // Beside: in the stones' row, before them (the phone's one-row head, 2026-12-23). Above: wholly over them.
+      const beside = count.right <= stones.left + 1 && count.top < stones.bottom && count.bottom > stones.top;
+      return { rows: new Set(tops).size, placed: beside || count.bottom <= stones.top + 1 };
     });
     if (rows !== 1) misses.push(`${path}: ${rows} rows of stones`);
-    if (!above) misses.push(`${path}: "Step x of y" is not above the stones`);
+    if (!placed) misses.push(`${path}: "Step x of y" is neither beside the stones nor above them`);
   }
   expect(misses).toEqual([]);
 });

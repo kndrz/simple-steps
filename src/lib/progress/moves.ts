@@ -29,7 +29,7 @@
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
  * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
  * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows); lesson 28's row (both at once)
- * 1766700000_computer_ask_28.
+ * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12.
  *
  * Pure: no storage, no clock.
  */
@@ -109,6 +109,10 @@ export const STEP_MOVES: readonly StepMove[] = [
   // right after the phone's (which keeps its number, 7); the old tick goes to both (review of lane
   // ss-new-topics-a: a computer saw a phone).
   { id: '2026-12-computer-28', lesson: '28-ask-ai-screen', inserted: [8], copied: [[7, 8]] },
+  // One key, Continue (2026-12-23): lesson 0's step 3, the "I did it" box, becomes a step to read
+  // (the circles); lesson 12 is a new lesson in the See, Do, Your own, Test pattern, every old step out.
+  { id: '2026-12-pattern-00', lesson: '00-how-to-use', removed: [3], inserted: [3] },
+  { id: '2026-12-pattern-12', lesson: '12-scam-check', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [1, 2, 3, 4] },
 ];
 
 /** One step number after a move, or null when its step went out. */

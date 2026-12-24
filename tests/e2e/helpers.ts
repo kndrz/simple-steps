@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { type BrowserContext, type Page, test } from '@playwright/test';
+import { type BrowserContext, expect, type Page, test } from '@playwright/test';
 import { parseConfig } from '../../src/lib/config';
 import { walk } from '../../scripts/lib/scan.mjs';
 
@@ -83,9 +83,10 @@ export function guideStepWith(marker: string): number {
 }
 
 /**
- * The steps to do (with the "I did it" tick) of the guide lesson, by address, from the built pages.
- * A step that asks for the device (lesson 0's new tab differs by device) counts as its first
- * device's version: the device "My progress" counts while it does not know the learner's.
+ * The steps to do (their "Continue" key ticks them, `data-did-it-next`) of the guide lesson, by
+ * address, from the built pages. A step that asks for the device (lesson 0's new tab differs by
+ * device) counts as its first device's version: the device "My progress" counts while it does not
+ * know the learner's.
  */
 export function guideStepsToDo(): string[] {
   const list: string[] = [];
@@ -94,19 +95,26 @@ export function guideStepsToDo(): string[] {
     let path = `${guideUrl}${n}/`;
     const asks = page(path).match(/data-device-question[\s\S]*?href="[^"]*?(lessons\/[^"]+\/)"/);
     if (asks) path = asks[1]!;
-    if (page(path).includes('data-did-it') && !list.includes(path)) list.push(path);
+    if (page(path).includes('data-did-it-next') && !list.includes(path)) list.push(path);
   }
   return list;
 }
 
+/** Leave a step with its main key ("Continue", "Finish"), as a learner does: on a step to do it saves the tick, then goes on. */
+export async function goOnFrom(page: Page) {
+  const from = page.url();
+  await Promise.all([page.waitForURL((u) => u.href !== from), page.locator('.player-nav a[rel="next"]').click()]);
+}
+
 /**
- * The guide lesson finished as a learner finishes it: every task ticked "I did it", then its end
+ * The guide lesson finished as a learner finishes it: every task left with its "Continue" key, then its end
  * page. Reaching the end alone is "Reached the end" (src/lib/progress/state.ts).
  */
 export async function finishGuide(page: Page) {
   for (const path of guideStepsToDo()) {
     await page.goto(path);
-    await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+    // One key ticks a task now, "Continue" (redesign 2026-12-23): it saves the tick, then goes on.
+    await Promise.all([page.waitForURL((u) => !u.pathname.endsWith(path)), page.locator('[data-did-it-next]').click()]);
   }
   await page.goto(`${guideUrl}done/`);
 }
@@ -215,12 +223,14 @@ export async function shownWays(page: Page, selector: string) {
 }
 
 /**
- * Open the step's "Help: tabs and tip" fold (src/components/StepExtra.astro), as a learner does:
- * the full way between the tabs, "If you opened another app", "Show me how to switch tabs" and the
- * tip wait in it, closed.
+ * Open "Stuck?" (src/components/HelpPanel.astro) as a learner does, with its key in the top bar:
+ * the step's own help waits there first, under "In this step" (`.help-step`): both ways between
+ * the tabs in full, "Show me how to switch tabs" and the tip. Without JavaScript it is a plain
+ * section at the end of the step, in sight already.
  */
-export async function openExtra(page: Page) {
-  const fold = page.locator('details[data-step-extra]');
-  if ((await fold.count()) === 0 || (await fold.getAttribute('open')) !== null) return;
-  await fold.locator('> summary').click();
+export async function openStuck(page: Page) {
+  const help = page.locator('[data-help]');
+  if (await help.isVisible()) return;
+  await page.locator('[data-help-open]').click();
+  await expect(help).toBeVisible();
 }

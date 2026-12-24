@@ -15,7 +15,7 @@ import {
   guide,
   guideStepWith,
   guideUrl,
-  openExtra,
+  openStuck,
   scrollsSideways,
   switchedOffLessons,
   t,
@@ -33,12 +33,18 @@ const learnFirst = pages.find(
 const level = pages.find((p) => /^levels\/[^/]+\/$/.test(p));
 /**
  * A step that goes on in the tab an Open key opened (src/components/WayBack.astro, `site`): "Do this
- * step in the Google tab." under its title, "Show me how to switch tabs" in its Help fold. (It looked
- * for the `tab` line under an Open key with a class that changed: no page matched, and the tests
- * that use it skipped; outside review of look round 3.)
+ * step in the Google tab." under its title, "Show me how to switch tabs" in "Stuck?" (In this step).
+ * (It looked for the `tab` line under an Open key with a class that changed: no page matched, and
+ * the tests that use it skipped; outside review of look round 3.)
  */
 const wayBack = pages.find(
   (p) => /^lessons\/[^/]+\/\d+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('data-way-back="site"'),
+);
+/** A step with words to send to an AI app (`prompt:`, src/components/PromptCopy.astro): the box in the step's words, not the one in "Stuck?". */
+const promptStep = pages.find(
+  (p) =>
+    /^lessons\/[^/]+\/\d+\/$/.test(p) &&
+    /class="player-say"[\s\S]*data-prompt-copy[\s\S]*class="player-body"/.test(readFileSync(`dist/${p}index.html`, 'utf8')),
 );
 
 /**
@@ -158,26 +164,28 @@ for (const colorScheme of ['light', 'dark'] as const) {
       });
     }
 
-    test('the step\'s "Help" fold open', async ({ page }) => {
+    test('"Stuck?" with the step\'s own help first (the ways between the tabs, the tip)', async ({ page }) => {
       test.skip(!wayBack, 'no step goes on in an opened tab');
       await page.goto(wayBack!);
-      await openExtra(page);
-      await expect(page.locator('details[data-step-extra] > .step-extra-body')).toBeVisible();
+      await openStuck(page);
+      await expect(page.locator('.help-step')).toBeVisible();
       expect(await axe(page)).toEqual([]);
     });
 
     test('"Show me how to switch tabs" open', async ({ page }) => {
       test.skip(!wayBack, 'no step goes on in an opened tab');
       await page.goto(wayBack!);
-      await openExtra(page);
+      await openStuck(page);
       await page.getByRole('button', { name: t('wayBack.how.open') }).click();
       await expect(page.getByRole('dialog', { name: t('wayBack.how.title') })).toBeVisible();
       expect(await axe(page)).toEqual([]);
     });
 
-    test('ticked "I did it"', async ({ page }) => {
-      await page.goto(`${guideUrl}${guideStepWith('data-did-it')}/`);
-      await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+    test('words to copy, copied (the amber on to Open)', async ({ page }) => {
+      test.skip(!promptStep, 'no step has words to copy');
+      await page.goto(promptStep!);
+      await page.locator('.player-say [data-prompt-copy]').click();
+      await expect(page.locator('.player-say [data-prompt]')).toHaveAttribute('data-state', /copied|failed/);
       expect(await axe(page)).toEqual([]);
     });
 
@@ -444,8 +452,8 @@ test('text twice as big: nothing is cut off or scrolls sideways', async ({ page 
  * layouts with columns (footer, legal pages, a lesson's first page) give up their columns before
  * the words lose room (review of look round 2: Privacy over Terms at 768px, the legal side column
  * one letter wide at 1280px, a lesson name on Progress cut by its list's edge at 320px). Every kind
- * of page (look round 3): a step in one column on a laptop too, the top keys in one row, a ticked
- * "I did it" that does not push the page sideways, nothing cut in two by Back / Next.
+ * of page (look round 3): a step in one column on a laptop too, the top keys in one row, nothing
+ * cut in two by Back / Next.
  */
 test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, nothing past the page, no two links over each other, no word of a key broken in two, nothing cut by Back / Next', async ({
   page,
@@ -510,11 +518,6 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
     await page.setViewportSize({ width, height: 800 });
     for (const path of paths) {
       await page.goto(path);
-      // A step ticked "I did it": its row says "Good." too.
-      const tick = page.locator('[data-did-it] input');
-      if ((await tick.count()) && !(await tick.isChecked())) await tick.check();
-      // The page at its top again (ticking scrolled to the tick): the first screen is checked.
-      await page.evaluate(() => window.scrollTo(0, 0));
       await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
       // The step fits itself again to the new text size (src/scripts/fit.ts).
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
@@ -620,7 +623,7 @@ test('text twice as big: the open explanation and "Show me how" are not cut off'
     if (!path) continue;
     await page.goto(path);
     if (phone) await page.evaluate(() => (document.documentElement.style.fontSize = '250%'));
-    if (key === 'wayBack.how') await openExtra(page);
+    if (key === 'wayBack.how') await openStuck(page);
     await page.getByRole('button', { name: t(`${key}.open`) }).click();
     const dialog = page.getByRole('dialog', { name: t(`${key}.title`) });
     await expect(dialog).toBeVisible();

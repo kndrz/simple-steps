@@ -10,7 +10,7 @@
 # Translators: step 4's tip names the usual cinema websites of your country.
 id: 26-buy-cinema-ticket
 status: published
-translatedFrom: {lang: lt, source: "4eebe3715b47", practice: "9089d019d34b"}
+translatedFrom: {lang: lt, source: "7beb84e26003", practice: "9089d019d34b"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -114,7 +114,7 @@ steps:
     text: |
       Check the film, the day and the time (1). Type your email address (2). Choose your bank or card (3) and pay.
 
-      Not buying today? Press **I did it, next**.
+      Not buying today? Press **Continue**.
     image:
       src: media/shared/tickets/pay.svg
       alt: 'An order on a phone, enlarged on the right. 1 is the film, day and time, 2 the field with an envelope for the email address, 3 the ways to pay: two banks and a card.'
@@ -126,7 +126,7 @@ steps:
     text: |
       Open your email. The ticket is in a message from the cinema. Show it on your phone at the cinema.
 
-      No message? Look in the spam folder. Did not buy a ticket? Press **I did it, finish**.
+      No message? Look in the spam folder. Did not buy a ticket? Press **Finish**.
     image:
       src: media/shared/tickets/ticket.svg
       alt: An email with a ticket on a phone, enlarged on the right. The square code of the ticket is circled.

@@ -5,11 +5,11 @@
  * here and done there, so its first line, under its title, names that tab: "Work in the Google
  * tab." It ends with "Tab gone? Open Google again": the key's address, in a new tab. Both
  * ways by the tabs in full, with the site's name ("Switch to the Google tab: press ⧉ and choose it.
- * Come back the same way: choose this lesson."), wait in the step's "Help" fold after its text
- * (src/components/WayBack.astro, StepExtra.astro, src/lib/come-back.ts › wayBackLines). A step that
+ * Come back the same way: choose this lesson."), wait in "Stuck?", first, under "In this step"
+ * (src/components/WayBack.astro, HelpPanel.astro, src/lib/come-back.ts › wayBackLines). A step that
  * involves another app says first what to do, then, in sight after its words, "If you opened another
  * app: …".
- * "Show me how to switch tabs" (in the fold too) opens the drawing of the way over the step: the
+ * "Show me how to switch tabs" (in "Stuck?" too) opens the drawing of the way over the step: the
  * lesson's address stays.
  * On a "Try it" step the Open key comes once the practice is finished, in sight under "Practice
  * finished", and it is the amber key until it is pressed. The tab's name starts with the site's
@@ -23,25 +23,31 @@ import { wayBackLines } from '../../src/lib/come-back';
 import type { Lesson } from '../../src/lib/schema';
 import { doFirst, ready, tasksOf } from './practice-helpers';
 import { BACK_FAMILIES, type BrowserWay, familyOfWay, waysOf } from '../../src/lib/open-link';
-import { agents, browserAgents, builtPages, config, openExtra, shownWays, standIn, t } from './helpers';
+import { agents, browserAgents, builtPages, config, openStuck, shownWays, standIn, t } from './helpers';
 
 const others = (config.locales as string[]).filter((l) => l !== config.defaultLocale);
 const ownLanguage = (p: string) => !others.some((o) => p.startsWith(`${o}/`));
 const html = (p: string) => readFileSync(`dist/${p}index.html`, 'utf8');
 /**
- * A line with the ways in full: the site's in a step's "Help" fold (not the one under the Open key,
- * which has the class open-back too, nor the short one under the title), the app's after the step's
- * words (its own class too, way-back-app).
+ * A line with the ways in full: the site's in "Stuck?" (not the one under the Open key, which has
+ * the class open-back too, nor the short one under the title), the app's after the step's words
+ * (its own class too, way-back-app).
  */
 const lineOf = (kind: string) => new RegExp(`<p class="way-back(?: way-back-${kind})?" [^>]*data-way-back="${kind}"`);
-/** The step's "Help" fold, as built: the last part of the step's body before the tick (or Back / Next). */
-const foldOf = (page: string) => page.split('<details class="step-extra"')[1]?.split(/<div class="tick"|<nav class="player-nav"/)[0];
+/** "In this step", the first part of "Stuck?" (src/components/HelpPanel.astro), as built: up to its "ask AI" or "ask a person". */
+const inStep = (page: string) => page.split('<section class="help-step"')[1]?.split('<h3 class="help-or">')[0];
+/** The step itself, as built: everything before "Stuck?". */
+const stepOf = (page: string) => page.split('<section id="help"')[0] ?? '';
 const steps = () => builtPages().filter((p) => ownLanguage(p) && /^lessons\/[^/]+\/\d+\/$/.test(p));
 
-/** A step with the Open key on its first screen whose next step goes on in the opened tab. */
+/**
+ * A step with the Open key on its first screen, in the step's words (not a Try it step: its key
+ * leads once the practice is finished), whose next step goes on in the opened tab.
+ */
 function openThenTab(): { open: string; next: string } | undefined {
   for (const p of steps()) {
-    if (!/class="player-head"[\s\S]*data-open[\s>]/.test(html(p).split('class="player-body"')[0] ?? '')) continue;
+    if (html(p).includes('data-try-data') || !/class="player-say"[\s\S]*data-open[\s>]/.test(html(p).split('class="player-body"')[0] ?? ''))
+      continue;
     const next = p.replace(/(\d+)\/$/, (_, n) => `${Number(n) + 1}/`);
     try {
       if (lineOf('site').test(html(next))) return { open: p, next };
@@ -74,7 +80,7 @@ function lessonOf(p: string): Lesson['steps'] | undefined {
   }
 }
 
-test("every step after an Open key that goes on in the site's tab names that tab first, and has both ways in its fold", () => {
+test('every step after an Open key that goes on in the site\'s tab names that tab first, and has both ways in "Stuck?"', () => {
   test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
   const checked: string[] = [];
   const misses: string[] = [];
@@ -89,9 +95,8 @@ test("every step after an Open key that goes on in the site's tab names that tab
     const first = head.match(
       /<\/h1>\s*<p class="way-back way-back-short" [^>]*data-way-back="site"[^>]*data-site="([^"]*)"[^>]*>([\s\S]*?)<\/p>/,
     );
-    // Both ways in full, in the "Help" fold after the step's text.
-    const fold = foldOf(page.split('class="player-body"')[1] ?? '') ?? '';
-    const full = fold.match(
+    // Both ways in full, first in "Stuck?" (In this step).
+    const full = (inStep(page) ?? '').match(
       /<p class="way-back" [^>]*data-way-back="site"[^>]*data-site="([^"]*)"(?:[^>]*data-family="([^"]*)")?[^>]*>([\s\S]*?)<\/p>/,
     );
     if (want?.site === undefined) {
@@ -104,7 +109,7 @@ test("every step after an Open key that goes on in the site's tab names that tab
       continue;
     }
     if (!full) {
-      misses.push(`${p}: no "${t('wayBack.site.label', { site: want.site })}" line in the step's "Help" fold`);
+      misses.push(`${p}: no "${t('wayBack.site.label', { site: want.site })}" line in "Stuck?"`);
       continue;
     }
     const plain = (text: string) =>
@@ -117,7 +122,7 @@ test("every step after an Open key that goes on in the site's tab names that tab
     }
     const words = plain(full[3]!);
     if (decode(full[1]!) !== want.site || !words.startsWith(t('wayBack.site.label', { site: want.site }))) {
-      misses.push(`${p}: the fold's line names "${full[1]}", not the site of its Open key, "${want.site}"`);
+      misses.push(`${p}: the line in "Stuck?" names "${full[1]}", not the site of its Open key, "${want.site}"`);
     }
     // Both ways for every device (the page shows the reader's, a lesson for computers only too):
     // to the site's tab, then back to this lesson, in the locale's words
@@ -183,15 +188,18 @@ test('open, two pages further in the new tab, back to the lesson: its next step 
     // Above the picture and the text: read before the learner goes to the other tab.
     const box = (await line.boundingBox())!;
     expect(box.y + box.height, family).toBeLessThanOrEqual((await page.locator('.step-text').boundingBox())!.y + 1);
-    // Both ways, in the step's "Help" fold: the page's script shows this device's words (src/scripts/open-link.ts).
-    const both = page.locator('[data-step-extra] [data-way-back="site"]');
+    // Both ways, in "Stuck?": the page's script shows this device's words (src/scripts/open-link.ts).
+    const both = page.locator('.help-step [data-way-back="site"]');
     await expect(both, family).toBeHidden();
-    await openExtra(page);
+    await openStuck(page);
     await expect(both.locator(`[data-for="${family}"]`), family).toBeVisible();
     await expect(both.locator('strong')).toHaveText(t('wayBack.site.label', { site: name }));
     await expect
-      .poll(() => shownWays(page, '[data-step-extra] [data-way-back="site"]'), { message: family })
+      .poll(() => shownWays(page, '.help-step [data-way-back="site"]'), { message: family })
       .toEqual([{ device: family, words: written(`wayBack.site.${family}`, family, name) }]);
+    // Closed again: back to the step.
+    await page.keyboard.press('Escape');
+    await expect(both, family).toBeHidden();
     // Back on the site's first page closed its tab (a phone does): "Tab gone? Open … again" opens it once more.
     await site.close();
     const again = line.getByRole('link', { name: t('wayBack.site.reopen', { site: name }) });
@@ -227,16 +235,16 @@ test('a step that involves another app says what to do first, then, in sight aft
   const all = steps().filter((p) => lineOf('app').test(html(p)));
   expect(all, 'the steps with the line are the steps that involve another app').toEqual(expect.arrayContaining(want));
   test.skip(all.length === 0, 'no step involves another app');
-  // On every such step: after the step's text, before the fold, never in the head; its first words are the condition.
+  // On every such step: in sight after the step's text, never in the head, never only in "Stuck?"; its first words are the condition.
   for (const p of all) {
-    const body = html(p).split('class="player-body"')[1] ?? '';
-    const before = body.split('<details class="step-extra"')[0] ?? '';
-    expect(foldOf(body) ?? '', p).not.toMatch(lineOf('app'));
-    expect(before, p).toMatch(
+    const step = stepOf(html(p));
+    const body = step.split('class="player-body"')[1] ?? '';
+    expect(inStep(html(p)) ?? '', p).not.toMatch(lineOf('app'));
+    expect(body, p).toMatch(
       new RegExp(`<p class="way-back way-back-app" [^>]*data-way-back="app"[^>]*>\\s*<strong>${t('wayBack.app.label')}</strong>`),
     );
-    expect(before.search(lineOf('app')), `${p}: after the step's words`).toBeGreaterThan(before.indexOf('class="step-text"'));
-    expect(html(p).split('class="player-body"')[0], p).not.toMatch(lineOf('app'));
+    expect(step.search(lineOf('app')), `${p}: after the step's words`).toBeGreaterThan(step.indexOf('class="step-text"'));
+    expect(step.split('class="player-body"')[0], p).not.toMatch(lineOf('app'));
   }
   // Lesson 1's text message is read in its notice on the site's page: both lines there.
   const notice = all.find((p) => lineOf('site').test(html(p)));
@@ -255,13 +263,13 @@ test('a step that involves another app says what to do first, then, in sight aft
   }
 });
 
-test('"Show me how to switch tabs" opens over the step, the drawing for this device; the address stays', async ({ page }) => {
+test('"Show me how to switch tabs" in "Stuck?" opens over the step, the drawing for this device; the address stays', async ({ page }) => {
   const step = steps().find((p) => lineOf('site').test(html(p)));
   test.skip(!step, 'no step goes on in an opened tab');
   await page.goto(step!);
   const lesson = page.url();
   const key = page.getByRole('button', { name: t('wayBack.how.open') });
-  await openExtra(page);
+  await openStuck(page);
   await key.click();
   const panel = page.getByRole('dialog', { name: t('wayBack.how.title') });
   await expect(panel).toBeVisible();
@@ -290,7 +298,8 @@ test('without JavaScript, "Show me how" opens under its key with every device\'s
   const page = await context.newPage();
   await page.goto(step!);
   const lesson = page.url();
-  await openExtra(page);
+  // "Stuck?" is a plain section at the end of the step: "Show me how" is in it.
+  await openStuck(page);
   await page.locator('details[data-way-back-how] > summary').click();
   const ways = page.locator('details[data-way-back-how] .way-back-device');
   // Every device's, and every browser's with its own (Chrome, Firefox or Edge on an iPhone, Samsung Internet).
@@ -330,16 +339,16 @@ test("Chrome, Firefox and Edge on an iPhone, Samsung Internet: each browser's ow
       const page = await context.newPage();
       // Under the Open key: back to this lesson, with this browser's tabs key (a square with a number but in Safari).
       await page.goto(found!.open);
-      await expect(page.locator(`.player-head [data-way-back="tab"] [data-for="${shown('tab')}"]`), who).toBeVisible();
+      await expect(page.locator(`.player-say [data-way-back="tab"] [data-for="${shown('tab')}"]`), who).toBeVisible();
       await expect
-        .poll(() => shownWays(page, '.player-head [data-way-back="tab"]'), { message: who })
+        .poll(() => shownWays(page, '.player-say [data-way-back="tab"]'), { message: who })
         .toEqual([{ device: shown('tab'), words: written(`wayBack.tab.${shown('tab')}`, 'android') }]);
-      // The next step, in the site's tab: both ways in the fold, then "Show me how" with this browser's lines, no drawing.
+      // The next step, in the site's tab: both ways in "Stuck?", then "Show me how" with this browser's lines, no drawing.
       await page.goto(found!.next);
-      await openExtra(page);
+      await openStuck(page);
       const site = (await page.locator('.player-head > h1 + [data-way-back="site"]').getAttribute('data-site'))!;
       await expect
-        .poll(() => shownWays(page, '[data-step-extra] [data-way-back="site"]'), { message: who })
+        .poll(() => shownWays(page, '.help-step [data-way-back="site"]'), { message: who })
         .toEqual([{ device: shown('site'), words: written(`wayBack.site.${shown('site')}`, 'android', site) }]);
       await page.getByRole('button', { name: t('wayBack.how.open') }).click();
       const panel = page.getByRole('dialog', { name: t('wayBack.how.title') });
@@ -391,7 +400,7 @@ test("a step written for a browser too (lesson 0's iPhone step): Chrome, Firefox
       const context = await browser.newContext({ userAgent, viewport: { width: 375, height: 667 } });
       const page = await context.newPage();
       await page.goto(path);
-      await openExtra(page);
+      await openStuck(page);
       // Every part with versions shows this browser's, and only it.
       const shown = await page
         .locator('[data-step-way]')
@@ -402,7 +411,7 @@ test("a step written for a browser too (lesson 0's iPhone step): Chrome, Firefox
         );
       expect(shown.length, `${who} on ${path}`).toBeGreaterThan(0);
       expect(new Set(shown), `${who} on ${path}`).toEqual(new Set([way]));
-      const words = `${await page.locator('.step-text').innerText()}\n${await page.locator('[data-step-extra]').innerText()}`;
+      const words = `${await page.locator('.step-text').innerText()}\n${await page.locator('.help-step').innerText()}`;
       if (way !== family) {
         // Chrome, Firefox or Edge: no ⋯, no All Tabs, no Safari; its own drawing.
         for (const w of ['⋯', allTabs, 'Safari']) expect(words, `${who} on ${path}`).not.toContain(w);
@@ -450,7 +459,7 @@ for (const size of [
     await page.goto(step!);
     const next = page.locator('.player-nav a[rel="next"]');
     // Before the practice it waits as a plain key under the text: the practice comes first (review round 6).
-    await expect(page.locator('.player-body [data-open]')).toHaveClass(/button-secondary/);
+    await expect(page.locator('.player-say [data-open]')).toHaveClass(/button-secondary/);
     await finishPractice(page);
     const key = page.locator('[data-try-open] [data-open]');
     await expect(key).toBeFocused();
@@ -461,7 +470,7 @@ for (const size of [
     expect(box.y + box.height, `the Open key ends above Back / Next (${Math.round(bar.y)})`).toBeLessThanOrEqual(bar.y);
     // Its way back stands with it.
     await expect(page.locator('[data-try-open] .open-back')).toBeVisible();
-    // The Open key is the amber one, "I did it, next" waits; once pressed, the main key leads.
+    // The Open key is the amber one, "Continue" waits; once pressed, the main key leads.
     await expect(key).not.toHaveClass(/button-secondary/);
     await expect(next).toHaveClass(/button-secondary/);
     const [site] = await Promise.all([context.waitForEvent('page'), key.click()]);
@@ -490,9 +499,9 @@ test('a Try it on a step that goes on in the opened tab: "Work in the … tab" f
     await page.goto(step!);
     await ready(page);
     const at = `${size.width}x${size.height} ${step}`;
-    // Not under the title (read there, it sends the learner away before the practice): at the top of the step's text.
+    // Not under the title (read there, it sends the learner away before the practice): at the top of the step's words.
     await expect(page.locator('.player-head [data-way-back]'), at).toHaveCount(0);
-    const line = page.locator('.player-body > [data-way-back="site"]:first-child');
+    const line = page.locator('.player-say > [data-way-back="site"]:first-child');
     await expect(line, at).toBeVisible();
     const screen = (await page.locator('[data-try-screen]').boundingBox())!;
     expect((await line.boundingBox())!.y, `${at}: under the practice screen`).toBeGreaterThan(screen.y + screen.height);

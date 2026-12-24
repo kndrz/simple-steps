@@ -206,6 +206,42 @@ steps:
   learner finds it, still on, with the ring on it. A drawing whose ringed switch is off fails
   ([CAPTURE.md](CAPTURE.md#drawings-without-words)).
 
+### See, Do, Your own, Test (the lesson pattern, 2026-12-23)
+
+Every new or rewritten lesson follows one shape; lesson 12 is the model to copy.
+
+1. **See** it done once, with real words in the page, never a grey drawing:
+   - `example:` a chat (`got:` what was received, `turns:` with `me:` and `ai:`, and `app:`), a
+     message or ad alone (`got:` with its two or three give-away spots in **bold**: drawn marked),
+     or a phone call (`call:` lines of `them:` and `me:`);
+   - or `compare:` two or three things side by side, each with `why:` and `good:` true or false
+     (passwords, search results, requests).
+   One of `example:`, `compare:` or a picture per step.
+2. **Do** the same, with the Do block, the same on every Do step:
+   `prompt:` (box + **1. Copy**), `open:` (**2. Open „ChatGPT“**, named by `{name:}`), `there:` (3. what
+   to do there, in one line: "Hold a finger in the box, press **Paste**, then the arrow."), and the
+   player adds 4. the way back and the cookie line. The step's text is at most one short line.
+   For practising paste on the page itself, `field:` puts a real box to paste into.
+3. **Your own** case: one case, one short preparation line, then the Do block. No second or third
+   case ("no message? call?"): the rest waits in **Stuck?**.
+4. **Test**: `check:` in practice.yaml, 2 or 3 questions that each give a new example to judge, never
+   "which button did the lesson name". Every answer has its why. The last step's key opens the test;
+   the test's one key, **Finish the lesson**, ends it. No `own:` on the done page.
+
+One key on every step: **Continue** (the last: **Finish**). The amber walks the Do block: Copy,
+then Open, then Continue. The first screen of a 360 x 640 phone shows the action: the text, the
+copy box and the Open key above the bottom bar.
+
+3 to 5 steps, about 5 minutes, about 40 words a step, one action a step. Words and pictures for
+the learner's own device only (`only:`). Rare cases (no message, another device, a computer's
+keys) go in "Stuck?", never in the step's text. The cookie window of a site in
+`meta.cookieWindows` is named by the Open key itself; the step need not. "Stuck?" on every step
+holds the step's tip first, then the same move: a screenshot, a ready question that names the
+lesson and the step (`help.askText`), the AI app of `site.config.yaml › askAi`.
+
+Words: **ekrano kopija** (screenshot) everywhere, never "ekrano nuotrauka" or "nufotografuokite
+ekraną" (Android says „Ekrano kopija“; lessons 26, 28 and 31 use it); one Mac shortcut, Control, Shift, Cmd and 3 (to the clipboard, ready to paste); name apps as people know them („Smart-ID“, not „programėlė telefone“).
+
 ### Simple first
 
 The owner, 2026-12-21, on a step that had learners cover their name and numbers with slips of
@@ -280,20 +316,11 @@ what `lessons:check` demands, so nobody has to remember a rule per step.
 
 - **Ask: does the learner do something on this screen, now?** Yes: `do`. "If a bank calls, end the
   call" is advice for later: `read`. "This message is fake, see the three signs" is `spot`.
-- **The tick follows the kind.** There is no other switch: a `read` or `spot` step never has a
-  tick, a `do` step always has one. On a `do` step the amber key says **I did it, next** and ticks.
-- **A task some learners have nothing to do in ticks too.** A lesson is finished when every `do`
-  step is ticked, and **Skip this step** goes on without a tick. So "Signed in? Go to step 3." or
-  "Not there? Skip this step." leaves the lesson unfinished for that learner for good. Write the
-  key that ticks: "Signed in? Press **I did it, next**." (rule `skip-unfinished`, an error).
-- **Ask who has nothing to do here** (clarity round 6). Before a task is done, read it as each
-  learner who cannot do it: no account and none wanted, no message or client yet (they used the
-  lesson's example), no photo on this device, no microphone on a desktop, another email service,
-  a password that is already fine. Each gets one short line in sight that ends with the key that
-  ticks ("No photo on this device? Press **I did it, next**."), or the step gives them something to
-  do (a made-up message to ask about). A step whose only action waits on a condition ("If it is
-  about money, call the bank") is advice for later: `read`. The microphone is checked (rule
-  `may-lack`, `meta.lackWords`); the rest is the reviewers' question.
+- **One key, Toliau.** Every step ends with the same key, **Continue** (the last: **Finish**). Leaving a
+  step with it counts the step as done; there is no tick and no skip.
+- **Speak to this learner only.** Words and pictures are for the learner's own device (`only:`).
+  A learner with nothing to do here (no message, no photo, no microphone) is not given a line of
+  their own: the step's example stands in, and the rest waits in **Stuck?**.
 - **A phone's first screen** holds the title, the top of the picture and the first line of the
   text (the picture shrinks to make room, [DESIGN.md](DESIGN.md#screens)): a long title or a long
   first sentence costs picture, so keep both short.
@@ -395,10 +422,8 @@ open with the Open button; addresses are practised in Try it.**
   select the text with the mouse, then press Ctrl and C"; "On a computer? Take the photo with your
   phone and do these steps there". Rule `touch`, an error in a published lesson (`meta.touchWords`
   and `meta.computerWords` of the language, [TRANSLATING.md](TRANSLATING.md#the-sites-own-words)).
-- **Ctrl on a Mac is Cmd.** A step that names Ctrl in a lesson for Macs too (no `platforms:`, or
-  one with `mac`) names Cmd (or ⌘) beside it, in sight: "press Ctrl and V (on a Mac, Cmd and V)".
-  A Mac copies and pastes with Cmd, not Ctrl. Rule `mac-keys`, an error in a published lesson; a step for
-  other devices only (`only:` without `mac`) is left alone.
+- **Ctrl on a Mac is Cmd.** Better still, give the Mac its own version of the step (`only: [mac]`)
+  so each learner reads their own keys.
 
 **Both ways between the tabs, on every step.** Back is never a way back. On a phone, Back on the
 first page of a tab a link opened closes that tab (table below): the lesson shows, but the next
@@ -1132,11 +1157,6 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a web address in capital letters on a `do` step (the come-back card cannot read it); `away: true` on a step that is not `do`; a `do` step naming a text message, a notification or another app's code (`meta.appWords`) without `away: true` ([same device](#doing-it-on-the-same-device)) | |
 | a `do` step after an Open key whose place the data cannot tell: no picture of its own, no address, no `away: true` (rule `way-back`, [same device](#doing-it-on-the-same-device)) | |
 | a `do` step whose drawing shows no screen (`data-screen="none"`) without `away: none`; `away: none` or `away: browser` on a step that is not `do`, or with `open:` or a web address (rule `come-back`) | a phrase beginners misread, from `meta.hardWords`, anywhere a learner reads (rule `plain`) |
-| a `do` step that only a phone can do (`meta.touchWords`: "hold a finger", "camera") in a lesson for computers too, saying nothing of a computer in its text or warning (`meta.computerWords`; the folded tip does not count) (rule `touch`) | |
-| Ctrl in a step's text or warning without Cmd (or ⌘) beside it, in a lesson for Macs too (rule `mac-keys`) | |
-| a tip that, after a question, sends the learner past the step (`meta.skipWords`: "Nothing asked? Go to the next step."): that way on goes in the text, in sight (rule `skip-in-tip`) | |
-| a `do` step whose text or warning answers a question with a way past the task without its tick (`meta.skipWords` or the **Skip this step** key: "Signed in? Go to step 3."): press **I did it, next** instead, or **I did it, finish** on a device's last step, even with another device's version after it in the file ([step kinds](#step-kinds), rule `skip-unfinished`) | |
-| a `do` step a computer sees that names a thing many computers lack (`meta.lackWords`: a microphone) without a question in its text that names it, answered with the key that ticks: "No microphone? Press **I did it, next**." ([step kinds](#step-kinds), rule `may-lack`) | |
 | a link to another lesson (`lesson:`) once a step has sent the learner to another site, app or tab (an Open key, `away:`, `inTab:`, a `tab:` link), before each device's last step: it replaces the tab they come back to; name the lesson in words (rule `link-mid-task`, [write](#2-write)) | |
 | a `do` step whose text names a control in bold, beside a screenshot with no mark in `capture/picture-marks.json` or not listed there, without `marked:`, with a `marked:` word that is neither a bold name of its text nor the look it gives an icon, or with a bold control neither in `marked:` nor in `unmarked:` with a reason that holds (rule `mark-on`, [write](#2-write)) | |
 | a step (to do or to read) that switches something off (`meta.offWords`) beside a drawing whose ringed switch is drawn off (rule `switch-state`) | |

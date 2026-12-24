@@ -208,7 +208,7 @@ function build(name, extraEnv = {}) {
  * Screens only a new fork has: every lesson "not translated yet", a note in every list and on every
  * step, which upstream's own pages never show. Four checks of the gate's browser tests (tests/e2e),
  * on the fork's build: text twice as big cuts nothing off; the first screen of every step on the
- * smallest phone keeps its title, picture and first line above Back / Next; and the pictures of
+ * smallest phone keeps its title and first line above Back / Next; and the pictures of
  * this website: lesson 0's match the pages as the fork builds them (in the language each page
  * actually shows), and none shows upstream's name (desktop only, they skip themselves on the phone).
  */

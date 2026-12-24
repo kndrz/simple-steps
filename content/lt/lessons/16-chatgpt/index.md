@@ -118,7 +118,7 @@ steps:
     kind: do
     away: notice
     text: |
-      Prisijungę ar paskyros nenorite? Spauskite **Padariau, toliau**.
+      Prisijungę ar paskyros nenorite? Spauskite **Toliau**.
 
       Telefone – **Prisijungti**: tinka ir naujai paskyrai. Kompiuteryje – **Registruotis nemokamai** (1) arba, turint paskyrą, **Prisijungti**.
 
@@ -146,7 +146,7 @@ steps:
     text: |
       Paspauskite mikrofoną (1) ir pasakykite klausimą. Tada paspauskite kvadratėlį (2), ne mėlyną rodyklę: žodžiai atsiras teksto laukelyje. Patikrinkite juos ir išsiųskite.
 
-      Pirmą kartą leiskite naudotis mikrofonu. Mikrofono nėra? Spauskite **Padariau, toliau**.
+      Pirmą kartą leiskite naudotis mikrofonu. Mikrofono nėra? Spauskite **Toliau**.
     image:
       src: media/shared/chatgpt/voice.svg
       alt: Du „ChatGPT“ puslapiai. Kairėje 1 žymi mikrofoną teksto laukelyje. Dešinėje, kol kalbate, laukelyje banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
@@ -158,7 +158,7 @@ steps:
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“ – **Nuotraukų biblioteka** (3). Kompiuteryje – **Pridėti nuotraukų** (4). Pasirinkite nuotrauką. Įrenginyje nuotraukų nėra? Spauskite **Padariau, toliau**.
+      Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“ – **Nuotraukų biblioteka** (3). Kompiuteryje – **Pridėti nuotraukų** (4). Pasirinkite nuotrauką. Įrenginyje nuotraukų nėra? Spauskite **Toliau**.
 
       Parašykite klausimą ir išsiųskite, pavyzdžiui:
 
@@ -182,9 +182,9 @@ steps:
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
-      Be paskyros jo nėra: spauskite **Padariau, toliau**.
+      Be paskyros jo nėra: spauskite **Toliau**.
 
-      Telefone atverkite šoninį meniu: du brūkšniai kairėje. Paspauskite pieštuką (1), tada punktyrinį debesėlį (2). Nėra? Paspauskite teksto laukelį, tada debesėlį. Vis tiek nėra? Spauskite **Padariau, toliau**.
+      Telefone atverkite šoninį meniu: du brūkšniai kairėje. Paspauskite pieštuką (1), tada punktyrinį debesėlį (2). Nėra? Paspauskite teksto laukelį, tada debesėlį. Vis tiek nėra? Spauskite **Toliau**.
 
       Klauskite, kai parašyta **Laikinas pokalbis**.
     image:
@@ -207,7 +207,7 @@ steps:
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
-      Be paskyros spauskite **Padariau, baigti**. Telefone atverkite šoninį meniu (du brūkšniai kairėje). Kompiuteryje užveskite pelę ant pokalbio.
+      Be paskyros spauskite **Baigti**. Telefone atverkite šoninį meniu (du brūkšniai kairėje). Kompiuteryje užveskite pelę ant pokalbio.
 
       Trys taškai (1), **Ištrinti** (2). Taškų nėra? Laikykite pirštą ant pokalbio. Tada **Ištrinti pokalbį**: atkurti nebus galima.
     image:

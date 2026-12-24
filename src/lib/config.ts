@@ -143,6 +143,11 @@ const configSchema = z
           .optional(),
       })
       .optional(),
+    /**
+     * "Stuck?" on every step: take a picture of the screen, open this AI app, send the ready
+     * question. `lesson`: the one that teaches taking the picture. Left out = no AI help there.
+     */
+    askAi: z.object({ url: z.url({ protocol: /^https$/ }), name: z.string().min(1), lesson: lessonId.optional() }).optional(),
     /** One lesson offered on home above the title, for those who came for it (lesson 5, a first AI question). Left out = none. */
     featured: lessonId.optional(),
   })

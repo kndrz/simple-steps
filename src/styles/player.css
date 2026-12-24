@@ -39,16 +39,19 @@ html.has-bottom-keys {
   flex: 1 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas: 'head' 'body' 'nav';
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: 'head' 'say' 'body' 'nav';
   column-gap: var(--s-6);
   width: 100%;
   max-width: var(--measure);
   margin-inline: auto;
 }
 .player.has-media {
-  grid-template-rows: auto auto 1fr auto;
-  grid-template-areas: 'head' 'media' 'body' 'nav';
+  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-areas: 'head' 'say' 'media' 'body' 'nav';
+}
+.player.has-try {
+  grid-template-areas: 'head' 'media' 'say' 'body' 'nav';
 }
 /* A wrapper for reading order only: its parts are the grid's own (wide screens: picture left, title right). */
 .player-top {
@@ -59,6 +62,10 @@ html.has-bottom-keys {
 }
 .player-media {
   grid-area: media;
+}
+/* What to do, in words, with the words to copy and the key to the site: before the picture. */
+.player-say {
+  grid-area: say;
 }
 .player-body {
   grid-area: body;
@@ -598,89 +605,6 @@ html.has-bottom-keys {
 .way-back-sheet .sheet-inner {
   padding-bottom: 0;
 }
-
-/* ---- "I did it": a tick like on a paper list ---- */
-.tick {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap; /* text twice as big on a phone: "Good." takes a row of its own, the page never scrolls sideways */
-  align-items: center;
-  gap: var(--s-3);
-  min-height: var(--target);
-  /* src/scripts/fit.ts adds to the top margin when the keys would cut the tick in two. */
-  margin: var(--s-5) 0 calc(var(--s-2) + var(--edge));
-  padding: var(--s-2) var(--s-4);
-}
-.tick input {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-.tick-frame {
-  position: absolute;
-  inset: 0;
-  border: var(--bw) solid var(--key-line);
-  border-radius: var(--r-2);
-  box-shadow: 0 var(--edge) 0 var(--key-line);
-  background: var(--card);
-  transition: background-color var(--dur-2) var(--ease-out);
-}
-.tick-box,
-.tick label,
-.tick-praise {
-  position: relative;
-  z-index: 1;
-}
-.tick-box {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border: var(--bw) solid var(--key-line);
-  border-radius: var(--r-1);
-  background: var(--paper);
-  color: transparent;
-}
-.tick-box .icon {
-  width: 1.4rem;
-  height: 1.4rem;
-}
-.tick label {
-  font-size: var(--t-button);
-  font-weight: 750;
-}
-.tick-praise {
-  margin-inline-start: auto;
-  color: var(--done-ink);
-  font-size: var(--t-button);
-  font-weight: 750;
-}
-.tick input:checked ~ .tick-frame {
-  background: var(--done-soft);
-}
-.tick input:checked ~ .tick-box {
-  border-color: var(--done);
-  background: var(--done);
-  color: var(--on-done);
-}
-.tick input:checked ~ label {
-  color: var(--done-ink);
-}
-.tick input:hover ~ .tick-box {
-  border-width: 0.2rem;
-}
-.tick input:focus-visible ~ .tick-frame {
-  outline: 0.2rem solid var(--focus);
-  outline-offset: 0.4rem;
-}
-
-/* ---- "Stuck?" help: a plain section, or (with JavaScript) a sheet over the step ---- */
 .help {
   width: 100%;
   max-width: var(--measure);
@@ -1223,9 +1147,10 @@ main:has(> .player) {
      Next seldom: at 1280 × 800, 67 of 161 steps had text under the keys, 14 after round 2. */
   .player.has-media {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto auto 1fr auto;
     grid-template-areas:
       'media head'
+      'media say'
       'media body'
       'media nav';
     max-width: none;
@@ -1296,6 +1221,7 @@ main:has(> .player) {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     grid-template-areas:
       'head head'
+      'media say'
       'media body'
       'media nav';
   }
@@ -1381,6 +1307,308 @@ main:has(> .player) {
   }
 }
 
+/* ---- Words to send to an AI app, with a Copy key (src/components/PromptCopy.astro) ---- */
+.prompt {
+  margin: 0 0 var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  border: 0.125rem dashed var(--line-strong);
+  border-radius: var(--r-2);
+  background: var(--card);
+}
+.prompt-text {
+  margin: 0 0 var(--s-2);
+  font-size: var(--t-body);
+  line-height: 1.4;
+  white-space: pre-line;
+  user-select: all;
+}
+.prompt .prompt-copy {
+  width: 100%;
+}
+.prompt .prompt-copy[hidden] {
+  display: none;
+}
+.prompt-icon-done,
+.prompt[data-state='copied'] .prompt-icon-copy {
+  display: none;
+}
+.prompt[data-state='copied'] .prompt-icon-done {
+  display: inline-block;
+}
+.prompt[data-state='copied'] .prompt-copy {
+  background: var(--done-soft);
+  color: var(--done-ink);
+}
+.prompt-status {
+  margin: 0;
+}
+/* The key itself says "Copied"; the line is for screen readers, and in sight when copying failed. */
+.prompt:not([data-state='failed']) .prompt-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- A worked example, drawn as a chat (src/components/ExampleChat.astro) ---- */
+.example {
+  margin: 0 0 var(--s-5);
+  padding: var(--s-3);
+  border-radius: var(--r-3);
+  background: var(--sunken);
+  font-size: var(--t-body);
+  line-height: 1.45;
+}
+.example-label {
+  margin: 0 0 var(--s-2);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.example-from {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0 0 var(--s-1);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.example-got {
+  margin: 0 0 var(--s-3);
+  padding: var(--s-3);
+  border-inline-start: 0.3rem solid var(--ink-soft);
+  border-radius: var(--r-1);
+  background: var(--card);
+}
+.example-chat {
+  padding: var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--card);
+}
+.example p,
+.example ul,
+.example ol {
+  margin: 0 0 var(--s-2);
+}
+.example ul,
+.example ol {
+  padding-inline-start: 1.2em;
+}
+.example-got > :last-child,
+.example-me > :last-child,
+.example-ai > :last-child {
+  margin-bottom: 0;
+}
+.example-me {
+  margin: 0 0 var(--s-3);
+  margin-inline-start: 15%;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--info-soft);
+  color: var(--info-ink);
+}
+.example-ai + .example-me {
+  margin-top: var(--s-3);
+}
+
+/* The marked spots of a received message or ad: **bold** in got: */
+.example-got strong {
+  padding: 0 0.15em;
+  border-radius: var(--r-1);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-weight: 700;
+}
+/* The learner's screenshot in their bubble. */
+.example-shot {
+  display: block;
+  max-width: 8rem;
+  max-height: 10rem;
+  margin: 0 0 var(--s-2) auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-1);
+}
+/* A phone call, line by line: the caller on the left, the learner on the right. */
+.example-call {
+  padding: var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--card);
+}
+.example-call .example-me,
+.example-call .example-them {
+  margin: 0 0 var(--s-2);
+}
+.example-them {
+  margin-inline-end: 15%;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--sunken);
+}
+.example-who {
+  font-weight: 700;
+}
+.example-got + .example-chat,
+.example-got + .example-call {
+  margin-top: 0;
+}
+
+/* ---- Two or three things side by side (src/components/CompareCards.astro) ---- */
+.compare {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-5);
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-body);
+  line-height: 1.4;
+}
+.compare-item {
+  padding: var(--s-3);
+  border: 2px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--card);
+}
+.compare-item.is-good {
+  border-color: var(--done);
+  background: var(--done-soft);
+}
+.compare-text {
+  display: flex;
+  gap: 0.4em;
+  align-items: flex-start;
+  margin: 0 0 var(--s-1);
+  font-weight: 600;
+}
+.compare-text .icon {
+  flex: none;
+  margin-top: 0.15em;
+}
+.is-good .compare-text .icon {
+  color: var(--done);
+}
+.is-bad .compare-text .icon {
+  color: var(--warn-icon);
+}
+.compare-why {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* ---- A box to paste into (src/components/PracticeField.astro) ---- */
+.practice-field {
+  margin: var(--s-3) 0;
+}
+.practice-field label {
+  display: block;
+  margin-bottom: var(--s-1);
+  font-weight: 600;
+}
+.practice-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 5.5rem;
+  padding: var(--s-2) var(--s-3);
+  border: 2px solid var(--ink-soft);
+  border-radius: var(--r-2);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: max(16px, var(--t-body));
+}
+
+/* ---- "Stuck?": the way to ask an AI app ---- */
+.help-ai {
+  margin: 0 0 var(--s-5);
+  padding-inline-start: 1.4em;
+}
+.help-ai > li {
+  margin-bottom: var(--s-4);
+}
+.help-ai p {
+  margin: 0 0 var(--s-2);
+}
+.help-or {
+  margin: 0 0 var(--s-3);
+}
+.open-cookies {
+  margin: var(--s-2) 0 0;
+}
+/* The Copy key and the Open key under it: one pair, close together, both on a phone's first screen. */
+.prompt + .open-site {
+  margin-top: 0;
+}
+
+/* ---- The first screen of a phone holds the action (lesson pattern, 2026-12-23) ---- */
+@media (max-width: 61.99em) {
+  /* The lesson's name is the tab's and the cover's; on a step the count and the stones say where. */
+  .player-head .lesson-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* "Step 3 of 8" and the stones share a row (a row: the rule above stacks them in a column, and
+     centred there the stones shrank to two rows at 320px). Where they do not fit beside it (a long
+     lesson, the text twice as big) they go under it as a whole and keep one row (tests/e2e/look.spec.ts). */
+  .player-head .step-progress {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--s-1) var(--s-3);
+  }
+  .player-head .step-progress .stones {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+  }
+  .player-head .step-count {
+    flex: none;
+    margin: 0;
+  }
+  /* The words to copy: three lines in sight, the rest copied all the same (the key copies the whole). */
+  .prompt-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .prompt-text.is-open {
+    display: block;
+  }
+  .example {
+    padding: var(--s-2);
+  }
+  .example-got,
+  .example-chat {
+    padding: var(--s-2) var(--s-3);
+  }
+}
+.open-then {
+  margin: var(--s-2) 0 0;
+}
+.open-n {
+  flex: none;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.open-n-back {
+  float: inline-start;
+  margin: var(--s-1) 0.3em 0 0;
+}
+.help-step {
+  margin: 0 0 var(--s-5);
+}
+.help-step > h3,
+.help-or {
+  margin: 0 0 var(--s-2);
+  font-size: var(--t-read);
+}
+.help-shot-how {
+  color: var(--ink);
+}
 /* ---- A detour (src/components/DetourKey.astro, DetourBack.astro): to a skill the step needs, and back ---- */
 .detour {
   margin: var(--s-4) 0;

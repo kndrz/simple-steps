@@ -108,3 +108,11 @@ allowUnverified: https://irasmoku.lt
 # Only used when features.progressSync is on.
 backend:
   url: ""
+
+# "Stuck?" on a step: take a picture of the screen, open this AI app, send the ready question
+# (help.askText in locales/<lang>.json). lesson: the one that teaches taking the picture. Leave the
+# whole block out for no AI help there.
+askAi:
+  url: https://chatgpt.com
+  name: ChatGPT
+  lesson: 28-ask-ai-screen

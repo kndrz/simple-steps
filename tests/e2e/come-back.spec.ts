@@ -50,7 +50,7 @@ test('come-back card: once on the step that sends the learner away, closed for g
   // words), not down past the text.
   const focused = page.locator(':focus');
   await expect(focused).toHaveCount(1);
-  expect(await focused.evaluate((el) => !!el.closest('.player-media, .player-body, .player-nav'))).toBe(true);
+  expect(await focused.evaluate((el) => !!el.closest('.player-media, .player-say, .player-body, .player-nav'))).toBe(true);
   await expect(focused).toBeInViewport();
   // The page does not move down to it, past the start of the step text.
   expect(await page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(before + 1);
@@ -138,7 +138,7 @@ test('come-back card on a Try it step: the practice first, the card after it, at
   const scrolled = await page.evaluate(() => window.scrollY);
   await close.click();
   await expect(page.locator('[data-come-back]')).toBeHidden();
-  await expect(page.locator('.player-body > .step-text')).toBeFocused();
+  await expect(page.locator('.player-say > .step-text')).toBeFocused();
   expect(await page.evaluate(() => window.scrollY), 'the page does not jump down past the words').toBeLessThanOrEqual(scrolled + 1);
   expect(await page.locator('[data-try-ask]').evaluate((el) => el.getBoundingClientRect().top + window.scrollY)).toBeCloseTo(top, 0);
 });

@@ -7,7 +7,7 @@ import type { Page } from '@playwright/test';
 import type { Capture } from './lib/session.ts';
 
 /** Inside a screenshot of a lesson-0 step, the step's own picture is its wordless drawing. */
-const drawings: Record<string, string> = { 1: 'screen', 2: 'next-back', 3: 'tick', 4: 'bigger', 6: 'stuck', 7: 'screen' };
+const drawings: Record<string, string> = { 1: 'screen', 2: 'next-back', 4: 'bigger', 6: 'stuck', 7: 'screen' };
 
 async function useDrawings(cap: Capture, page: Page) {
   await cap.standIn(
@@ -26,20 +26,22 @@ export default async function capture(cap: Capture) {
     await page.waitForLoadState('networkidle');
   };
 
-  // 1. One step per screen: 1 which step of how many, 2 this step, 3 the two keys.
+  // 1. One step per screen: 1 which step of how many, 2 this step, 3 the two keys. The title stands
+  // close under the stones (the one-row head, 2026-12-23): a ring round either crossed the title's
+  // letters, so those two have their numbers only.
   await open(1);
   await cap.shot(
     page,
     '1',
     [
-      { target: page.locator('.step-progress'), badge: 1, fit: true, pad: 4 },
-      { target: page.locator('.player-head h1'), badge: 2, fit: true, pad: 4 },
+      { target: page.locator('.player-head .stones'), badge: 1, fit: true, ring: false },
+      { target: page.locator('.player-head h1'), badge: 2, fit: true, ring: false },
       { target: page.locator('.player-nav'), badge: 3 },
     ],
     { scroll: false },
   );
 
-  // 2. Next and Back.
+  // 2. Continue and Back.
   await open(2);
   await cap.shot(
     page,
@@ -51,14 +53,15 @@ export default async function capture(cap: Capture) {
     { scroll: false },
   );
 
-  // 3. "I did it", as the learner finds it: the box still empty. Then ticked, so home offers "Continue" (7).
+  // 3. The circles: no picture of its own (they stand over the step's words), seen on the way.
   await open(3);
-  await cap.shot(page, '3', [{ target: page.locator('[data-did-it]'), arrow: 'top' }]);
-  await page.locator('[data-did-it] input').check({ force: true });
 
-  // 4. Press the picture to make it bigger.
+  // 4. Press the picture to make it bigger. Then on with "Continue", which ticks this step to do
+  // (redesign 2026-12-23), so home offers "Continue" (7).
   await open(4);
   await cap.shot(page, '4', [{ target: page.locator('.zoom-hint'), arrow: 'top' }]);
+  await nav('next').click();
+  await page.waitForLoadState('networkidle');
 
   // 6. "Stuck?" at the top.
   await open(6);
@@ -77,7 +80,7 @@ export default async function capture(cap: Capture) {
     scroll: { to: page.locator('[data-start-hint]'), block: 'end' },
   });
 
-  // 5. The clip: Next, the tick, the bigger picture, "Stuck?".
+  // 5. The clip: Continue, the circles (Continue marks a step done), the bigger picture, "Stuck?".
   await cap.clip('5', async (rec) => {
     const p = rec.page;
     await useDrawings(cap, p);
@@ -89,10 +92,7 @@ export default async function capture(cap: Capture) {
     await go(2);
     rec.start();
     await rec.scene(cap.sentence(2, cap.t('player.next')), () => rec.press(next));
-    await rec.scene(cap.sentence(3, cap.t('player.didIt')), async () => {
-      await rec.press(p.locator('[data-did-it]'), { click: p.locator('[data-did-it] input') });
-      await rec.press(next);
-    });
+    await rec.scene(cap.sentence(3, cap.t('player.next')), () => rec.press(next));
     await rec.scene(cap.firstSentence(4), async () => {
       await rec.press(p.locator('.zoom-hint'), { click: p.locator('[data-zoom]') });
       await rec.press(p.locator('[data-zoom-in]'));

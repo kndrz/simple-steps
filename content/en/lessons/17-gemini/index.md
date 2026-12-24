@@ -45,7 +45,7 @@
 id: 17-gemini
 status: published
 unverified: "steps 6 to 8 need an account: their words and drawings follow Google's help pages (read 2026-12-20), not a signed-in screen. Still to see: the settings path and the tick's words, Temporary chat next to New chat, More at the top of an open chat on a phone, and what a work or school account shows instead"
-translatedFrom: {lang: lt, source: "cd65194cd92c", practice: "48437d1aa1dc"}
+translatedFrom: {lang: lt, source: "fd19d811fdf9", practice: "48437d1aa1dc"}
 order: 17
 group: ai
 title: Start with Gemini
@@ -88,7 +88,7 @@ steps:
     text: |
       Gemini needs a Google account. Gmail or an Android phone? Then you have one. None? The lesson “Create an email address” makes one; then come back here.
 
-      Press **Sign in** and sign in as you do for Gmail. No **Sign in** at the top right? You are signed in: press **I did it, next**.
+      Press **Sign in** and sign in as you do for Gmail. No **Sign in** at the top right? You are signed in: press **Continue**.
     image:
       src: third-party/en/17-gemini/2.webp
       alt: The Gemini page. An arrow points at the Sign in button at the top right, which is circled.
@@ -113,7 +113,7 @@ steps:
     text: |
       Press the microphone in the text field and speak. Your words become text. Send them as usual.
 
-      The first time, your browser or phone asks to use the microphone. Allow it. No microphone? Press **I did it, next**.
+      The first time, your browser or phone asks to use the microphone. Allow it. No microphone? Press **Continue**.
     image:
       src: third-party/en/17-gemini/4.webp
       alt: The Gemini page. An arrow points at the microphone at the right end of the text field, which is circled.
@@ -122,7 +122,7 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus sign (**+**) (1), then **Upload files** (2). On a phone: **Photos** (2). Pick the photo. No photo on this device? Press **I did it, next**.
+      Press the plus sign (**+**) (1), then **Upload files** (2). On a phone: **Photos** (2). Pick the photo. No photo on this device? Press **Continue**.
 
       Write your question and send it. For example:
 
@@ -138,7 +138,7 @@ steps:
     text: |
       Phone: first press the three lines, top left. Press **Settings** (1), **Gemini History** (2) (phone: **History**).
 
-      Remove the tick (✓) from **Chat content including text & uploads** (3), then **Turn off** (4). Not there? Press **I did it, next**.
+      Remove the tick (✓) from **Chat content including text & uploads** (3), then **Turn off** (4). Not there? Press **Continue**.
     image:
       src: media/shared/gemini/history.svg
       alt: The Gemini page. 1 is the settings, with a gear, at the bottom of the side panel. 2 is the line with a clock in the small menu. 3 is a ticked box, circled. 4 is the dark button, circled.
@@ -154,7 +154,7 @@ steps:
     text: |
       Menu closed? Open it: the three lines (1). Next to **New chat** (2), press **Temporary chat** (3): the speech bubble drawn with a dashed line.
 
-      Ask as usual. Not there? Press **I did it, next**.
+      Ask as usual. Not there? Press **Continue**.
     image:
       src: media/shared/gemini/temporary.svg
       alt: The side panel of Gemini. 1 is the menu sign at the top. 2 is the line for a new chat, with a pen. 3 is the speech bubble drawn with a dashed line next to it, circled.

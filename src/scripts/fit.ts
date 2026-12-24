@@ -126,17 +126,19 @@ function firstLineBottom(text: Element): number | null {
 
 export function initFit() {
   const nav = document.querySelector<HTMLElement>('.player-nav');
-  const text = document.querySelector<HTMLElement>('.player-body .step-text');
+  const text = document.querySelector<HTMLElement>('.step-text');
   const media = document.querySelector<HTMLElement>('[data-fit-media]');
   // The Open key or the one way back under the title: read first, before the text (see above).
-  const openKey = document.querySelector('.player-head :is([data-open], [data-way-back])');
+  const openKey = document.querySelector(':is(.player-head, .player-say) :is([data-open], [data-way-back])');
   // What the keys must never cut in two, top to bottom (see above); a block moves whole. The
   // come-back card's keys too: on the first iPhone SE its text leaves them at the keys' edge. The
   // Open key and the way back under it each on its own (text twice as big on a laptop, look round
-  // 3): the way back may wait under the keys while the Open key stays in sight.
+  // 3): the way back may wait under the keys while the Open key stays in sight. The picture under
+  // the step's words (2026-12-23: the words come first) by its zoom key: at 768 × 1000 the keys ran
+  // through "Make the picture bigger".
   const blocks = [
     ...document.querySelectorAll<HTMLElement>(
-      '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), .player-body > :not(.step-text), .player-try [data-try]:not([hidden]) > :not(template, script)',
+      '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), [data-fit-media], .player-try [data-try]:not([hidden]) > :not(template, script)',
     ),
   ];
 
@@ -197,8 +199,13 @@ export function initFit() {
    */
   const cutBy = (block: HTMLElement) => {
     const edge = keysTop();
-    // The tick's row, or a block that is itself a key (the Open key), is measured whole.
-    const controls = block.matches(`[data-did-it], ${CONTROLS}`) ? [block] : [...block.querySelectorAll<HTMLElement>(CONTROLS)];
+    // The tick's row, or a block that is itself a key (the Open key), is measured whole. The picture
+    // by its zoom key (and a video's keys): the picture itself may run under the keys, its top in sight.
+    const controls = block.matches(`[data-did-it], ${CONTROLS}`)
+      ? [block]
+      : block.matches('[data-fit-media]')
+        ? [...block.querySelectorAll<HTMLElement>(`.zoom-hint, ${CONTROLS}`)].filter((control) => !control.matches('.zoom-link'))
+        : [...block.querySelectorAll<HTMLElement>(CONTROLS)];
     // Only what stands under the keys: on a laptop they stand under the words' column, and the
     // practice screen beside them is never under them (look round 4: Try it's phone moved down
     // for nothing, an empty band under its task).
@@ -284,7 +291,9 @@ export function initFit() {
   const player = document.querySelector<HTMLElement>('.player');
   // The Open key or the come-back card's keys under the title, moved to wait under the keys.
   const headWaits = () =>
-    blocks.some((block) => block.matches('.player-head :is(.come-back-keys, [data-open])') && block.style.marginTop !== '');
+    blocks.some(
+      (block) => block.matches(':is(.player-head, .player-say) :is(.come-back-keys, [data-open])') && block.style.marginTop !== '',
+    );
   const fitAll = () => {
     fitPicture();
     clearLinks();
@@ -329,6 +338,14 @@ export function initFit() {
     rem = now;
     document.dispatchEvent(new Event(LAYOUT_CHANGED));
   }).observe(probe);
+  // The web font come late (font-display: swap, a slow line): the words were placed in the
+  // fallback font, and document.fonts.ready above had nothing to wait for yet as the step opened.
+  // Its rows change, with nothing scrolled: told as a change of the layout, so Try it places its
+  // screen again too (2026-12-24: at 320 × 568 the bubble to press, unseen under Back / Next in
+  // the fallback font, stayed unseen above them once the font came), then the step fits.
+  document.fonts?.addEventListener('loadingdone', () => {
+    if (window.scrollY < 1) document.dispatchEvent(new Event(LAYOUT_CHANGED));
+  });
   // The come-back card above the picture closed: the picture takes its room back.
   document.addEventListener(LAYOUT_CHANGED, refit);
   let width = window.innerWidth;

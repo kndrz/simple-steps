@@ -54,7 +54,7 @@
 # see the screen, say what the button does and keep the English name next to it.
 id: 19-copilot
 status: published
-translatedFrom: {lang: lt, source: "0b5e7d8a4493", practice: "806b5ba93ba3"}
+translatedFrom: {lang: lt, source: "4180681540d6", practice: "806b5ba93ba3"}
 unverified: copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-20); what follows Next, the plus sign and its menu, and where your name, the settings and the new-chat pencil (step 7) sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
 group: ai
@@ -98,7 +98,7 @@ steps:
     kind: do
     away: notice
     text: |
-      Press **Sign in**; on a phone it may be the round button at the top right. None there? You are signed in: press **I did it, next**.
+      Press **Sign in**; on a phone it may be the round button at the top right. None there? You are signed in: press **Continue**.
 
       On Microsoft's page **Sign in**: use Gmail? Lower down, press **Continue with Google**. No account? Press **Create one!** Or type your personal email address and press **Next**.
     image:
@@ -123,7 +123,7 @@ steps:
   - title: Talk instead of typing
     kind: do
     text: |
-      For voice, you must be signed in. Press the voice button on the right of the text field: a microphone or sound waves. Your browser asks to use the microphone: allow it. No microphone? Press **I did it, next**.
+      For voice, you must be signed in. Press the voice button on the right of the text field: a microphone or sound waves. Your browser asks to use the microphone: allow it. No microphone? Press **Continue**.
 
       Copilot greets you. Speak, and it answers aloud. To end, press the **X**.
     image:
@@ -135,7 +135,7 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus sign (**+**) (1). Choose the line for adding a photo or a file (2), then the photo. No photo on this device? Press **I did it, next**.
+      Press the plus sign (**+**) (1). Choose the line for adding a photo or a file (2), then the photo. No photo on this device? Press **Continue**.
 
       Write your question and press the button with the arrow. For example:
 

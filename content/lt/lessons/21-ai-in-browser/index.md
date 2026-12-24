@@ -89,7 +89,7 @@ steps:
 
       Laukelyje (2) rašykite **Apie ką šis puslapis? Atsakyk 5 sakiniais.** Spauskite rodyklę (3).
 
-      DI mygtuko nėra, prašo prisijungti ar sutikti? Spauskite **Padariau, toliau**.
+      DI mygtuko nėra, prašo prisijungti ar sutikti? Spauskite **Toliau**.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'Naršyklė su straipsniu ir DI skydeliu. 1 – apibrėžtas žvaigždutės mygtukas viršuje dešinėje. 2 – laukelis skydelio apačioje su klausimu. 3 – apibrėžtas apvalus mygtukas su rodykle.'
@@ -183,7 +183,7 @@ steps:
 
       Naršyklėje „Chrome“ paspauskite tris taškus (1), tada **Nustatymai** (2). Atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5).
 
-      Nėra? Spauskite **Padariau, toliau**.
+      Nėra? Spauskite **Toliau**.
     image:
       src: media/shared/browser/ai-off-chrome.svg
       alt: 'Naršyklės nustatymai. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – eilutė su žvaigžde kairėje. 4 – eilutė su rodykle ›. 5 – jos puslapio trečiasis jungiklis, įjungtas.'

@@ -72,7 +72,7 @@
     "steps": "Steps:\u00a0{n}",
     "short": "Short version",
     "shortHint": "The main points in half a minute.",
-    "stepByStep": "Show me step by step",
+    "stepByStep": "Start the lesson",
     "tryFirst": "Try it right away",
     "draft": "Half a minute. Only the short version, for now.",
     "draftNote": "The step-by-step version with pictures is still being written. The short version above has the main points.",
@@ -133,7 +133,7 @@
     "tabTitle": "{site} · {n}/{total} {lesson}",
     "stepOf": "Step\u00a0{n} of\u00a0{total}",
     "back": "Back",
-    "next": "Next",
+    "next": "Continue",
     "finish": "Finish",
     "replay": "Show me again",
     "tip": "Tip",
@@ -156,8 +156,8 @@
     "pause": "Pause",
     "videoError": "The video did not load. The text below tells you the same thing.",
     "didIt": "I did it",
-    "didItNext": "I did it, next",
-    "didItFinish": "I did it, finish",
+    "didItNext": "Continue",
+    "didItFinish": "Finish",
     "skip": "Skip this step",
     "skipHint": "Goes on without ticking this step.",
     "praise": "Good.",
@@ -172,7 +172,8 @@
       "tabs": "tabs",
       "app": "another app",
       "tip": "tip"
-    }
+    },
+    "toTest": "Check yourself"
   },
   "comeBack": {
     "title": "Doing it on this phone or computer?",
@@ -183,7 +184,9 @@
   "open": {
     "newTab": "(opens in a new tab)",
     "button": "Open {address}",
-    "opens": "It opens in a new tab."
+    "opens": "It opens in a new tab.",
+    "cookies": "A window about cookies? Press",
+    "named": "Open {name}"
   },
   "wayBack": {
     "tab": {
@@ -268,15 +271,28 @@
   },
   "help": {
     "open": "Stuck?",
-    "title": "Stuck? It happens to everyone.",
-    "text": "Nothing here can break. Send this step to someone who can help, or print the whole lesson.",
+    "title": "Stuck? Ask AI",
     "share": "Send this step to someone",
     "shareHint": "A friend, a colleague or a family member gets a link and sees the same step as you.",
     "shareText": "Can you help me with this step?",
     "copied": "The link is copied. Paste it into a message to someone who can help.",
     "print": "Print this lesson",
     "printHint": "All the steps on paper, to keep next to you.",
-    "close": "Back to the step"
+    "close": "Back to the step",
+    "shot": "Take a screenshot where you got stuck.",
+    "shotHow": "How do I take a screenshot?",
+    "ask": "Copy this question.",
+    "openAi": "Open {name}. Paste the question, add the picture and send.",
+    "askText": "I am doing step “{step}” of the lesson “{lesson}”. The picture shows my screen. What do I press next? Tell me one step at a time, in plain words.",
+    "person": "Or ask a person",
+    "inStep": "In this step",
+    "askAi": "Still not clear? Ask AI",
+    "openKey": "Open {name}",
+    "shotOn": {
+      "android": "Android: press the power and volume down buttons at the same time.",
+      "iphone": "iPhone: press the side and volume up buttons at the same time.",
+      "computer": "On a computer: Windows, press Windows, Shift and S; Mac, press Control, Shift, Cmd and 3."
+    }
   },
   "explain": {
     "open": "Explain it simply",
@@ -332,11 +348,11 @@
     "title": "Check yourself",
     "open": "Check yourself",
     "count": "Questions:\u00a0{n}",
-    "intro": "A few questions about this lesson. Press an answer to see if it is right. Nothing is counted or saved.",
+    "intro": "Press an answer to see at once whether it is right.",
     "questionOf": "Question\u00a0{n} of\u00a0{total}",
     "right": "Right.",
     "wrong": "Not this one.",
-    "back": "Back to the end of the lesson"
+    "finish": "Finish the lesson"
   },
   "practicePage": {
     "title": "Practise",
@@ -554,5 +570,27 @@
     "notFound": "We could not find these words. Please check them on your card.",
     "noWords": "This website has no word codes. Use the square code on your card with a phone camera.",
     "toLessons": "Go to the lessons"
+  },
+  "prompt": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "say": "Copied.",
+    "failed": "Could not copy. Select the text and copy it yourself.",
+    "device": {
+      "android": "I use an Android phone.",
+      "iphone": "I use an iPhone.",
+      "computer": "I use a computer."
+    }
+  },
+  "example": {
+    "title": "Example",
+    "me": "You:",
+    "ai": "AI:",
+    "them": "Caller:",
+    "call": "Phone call"
+  },
+  "compare": {
+    "good": "Good:",
+    "bad": "Not good:"
   }
 }

@@ -317,12 +317,15 @@ for (const [width, height] of [...PHONES, ...LAPTOPS])
 
 /**
  * Text twice as big on a laptop (look round 4, the outside review of round 3): the step is one
- * column, as on a tablet. As it opens, the Open key is whole above Back / Next (the step's head
- * gives way when it must, src/scripts/fit.ts › `is-snug`), no line of the way back stands half
- * under them, and on a Try it step the task and what it asks to press are above them too
- * (src/scripts/try-it.ts places its screen in one column; it took the laptop for two columns).
+ * column, as on a tablet. As it opens, the Open key stands whole above Back / Next or whole under
+ * them, never cut in two (since 2026-12-23 it follows the step's words: read, copy, open; on a
+ * phone too, tests/e2e/fold.spec.ts), no line of the way back stands half under them, and on a
+ * Try it step the task and what it asks to press are above them (src/scripts/try-it.ts places its
+ * screen in one column; it took the laptop for two columns).
  */
-test("text twice as big on a laptop: the Open key, the way back and Try it's first target above Back / Next", async ({ page }) => {
+test("text twice as big on a laptop: the Open key and the way back never cut by Back / Next, Try it's first target above them", async ({
+  page,
+}) => {
   const all = steps.filter((p) => /data-open-site|data-try-data|data-way-back/.test(readFileSync(`dist/${p}index.html`, 'utf8')));
   test.setTimeout(60_000 + all.length * 2 * 3_000);
   const wrong: string[] = [];
@@ -344,9 +347,11 @@ test("text twice as big on a laptop: the Open key, the way back and Try it's fir
         const nav = document.querySelector('.player-nav')!.getBoundingClientRect();
         if (Math.abs(nav.bottom - window.innerHeight) > 2) return out; // the keys wait at the end
         const keys = nav.top;
-        const open = document.querySelector('.player-head [data-open]')?.getBoundingClientRect();
-        if (open && open.bottom > keys + 0.5) out.push(`the Open key at ${Math.round(open.top)}-${Math.round(open.bottom)}`);
-        for (const line of document.querySelectorAll('.player-head .way-back')) {
+        // The Open key after the step's words (a Try it step: after the practice, plain until it is done).
+        const open = document.querySelector('.player:not(.has-try) :is(.player-head, .player-say) [data-open]')?.getBoundingClientRect();
+        if (open && open.top < keys - 0.5 && open.bottom > keys + 0.5)
+          out.push(`the Open key cut in two at ${Math.round(open.top)}-${Math.round(open.bottom)}`);
+        for (const line of document.querySelectorAll(':is(.player-head, .player-say) .way-back')) {
           const range = document.createRange();
           range.selectNodeContents(line);
           const cut = [...range.getClientRects()].find((r) => r.height > 0 && r.top < keys - 0.5 && r.bottom > keys + 0.5);

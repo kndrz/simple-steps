@@ -8,7 +8,7 @@ Atnaujinta: {{legal.lastUpdated}}
 
 - Visas pamokas galite naudoti **be paskyros**. Mums nereikia jūsų vardo, amžiaus ar telefono numerio.
 - Nėra reklamų, nėra sekimo, nėra analitikos įrankių, nėra kitų bendrovių įskiepių (pvz., „YouTube“ ar „Google“ šriftų).
-{{#if features.progressSync}}- Jei patys norite išsaugoti pažangą keliuose įrenginiuose, saugome tik jūsų **el. pašto adresą, užduotis, pažymėtas „Padariau“, ir baigtas pamokas**. Žingsniai, kuriuos tik atsidarėte, lieka jūsų įrenginyje.
+{{#if features.progressSync}}- Jei patys norite išsaugoti pažangą keliuose įrenginiuose, saugome tik jūsų **el. pašto adresą, užduotis, atliktas (paspaudus „Toliau“), ir baigtas pamokas**. Žingsniai, kuriuos tik atsidarėte, lieka jūsų įrenginyje.
 {{else}}- Šiuo metu svetainė neprašo jūsų el. pašto ir jokių kitų asmens duomenų.
 {{/if}}- Savo duomenis galite bet kada peržiūrėti arba ištrinti.
 
@@ -37,7 +37,7 @@ Kaip ir bet kurios svetainės, puslapius jums siunčiantis serveris (jį valdo {
 
 ### 2. Pažanga jūsų įrenginyje
 
-Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, angl. *localStorage*) įsimena, kas šiame įrenginyje mokosi (jūsų pasirinktą vardą ar paveikslėlį, pvz., „Mama“), ir kiekvienam iš jų – kuriuos pamokų žingsnius jau matė, kuriuos pažymėjo „Padariau“ ir kada baigė pamoką{{#if features.lookBack}}, taip pat kiek kartų pamokos klausimai buvo atverti trumpam prisiminimui (ne daugiau kaip tris) ir kada paskutinį kartą{{else}}, o jei ši svetainė anksčiau siūlė trumpą prisiminimą, – ir kiek kartų pamokos klausimai buvo dėl jo atverti ir kada paskutinį kartą{{/if}}. Ji taip pat įsimena, kad uždarėte kortelę „Darote tai šiame telefone ar kompiuteryje?“. Kol puslapis atidarytas, ji dar pasižymi, kad į klausimą „Kas mokosi?“ jau atsakyta kieno pažangą rodo šis skirtukas ir į kurį pamokos žingsnį grįžti, jei iš jo nuėjote pasimokyti kitos pamokos (angl. *sessionStorage*, dingsta uždarius skirtuką). Šie duomenys **lieka jūsų įrenginyje ir mums nesiunčiami**. Juos gali matyti visi, kurie naudojasi tuo pačiu įrenginiu ir naršykle.
+Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, angl. *localStorage*) įsimena, kas šiame įrenginyje mokosi (jūsų pasirinktą vardą ar paveikslėlį, pvz., „Mama“), ir kiekvienam iš jų – kuriuos pamokų žingsnius jau matė, kuriuos atliko (paspaudė „Toliau“) ir kada baigė pamoką{{#if features.lookBack}}, taip pat kiek kartų pamokos klausimai buvo atverti trumpam prisiminimui (ne daugiau kaip tris) ir kada paskutinį kartą{{else}}, o jei ši svetainė anksčiau siūlė trumpą prisiminimą, – ir kiek kartų pamokos klausimai buvo dėl jo atverti ir kada paskutinį kartą{{/if}}. Ji taip pat įsimena, kad uždarėte kortelę „Darote tai šiame telefone ar kompiuteryje?“. Kol puslapis atidarytas, ji dar pasižymi, kad į klausimą „Kas mokosi?“ jau atsakyta, kieno pažangą rodo šis skirtukas ir į kurį pamokos žingsnį grįžti, jei iš jo nuėjote pasimokyti kitos pamokos (angl. *sessionStorage*, dingsta uždarius skirtuką). Šie duomenys **lieka jūsų įrenginyje ir mums nesiunčiami**. Juos gali matyti visi, kurie naudojasi tuo pačiu įrenginiu ir naršykle.
 
 - **Kodėl:** kad galėtumėte tęsti nuo ten, kur sustojote. To prašote patys, naudodamiesi pamokomis.
 - **Kaip ištrinti:** puslapyje „Mano pažanga“ arba naršyklės nustatymuose ištrynę šios svetainės duomenis.
@@ -47,7 +47,7 @@ Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, an
 Jei pasirenkate „Išsaugoti pažangą“, tvarkome:
 
 - jūsų **el. pašto adresą** – kad galėtume atsiųsti 6 skaitmenų prisijungimo kodą;
-- **užduotis, pažymėtas „Padariau“** (pamoka, žingsnis ir kada pažymėjote) ir **baigtas pamokas** (pamoka ir data; pamoka baigta, kai pažymėtos visos jos užduotys, todėl vien pasiekta pabaiga nesiunčiama) – kad pažanga jus lydėtų kitame įrenginyje. Jei pažymėjimą nuimate, įsimename, kad jis nuimtas ir kada, kad jis būtų nuimtas ir kituose jūsų įrenginiuose. Žingsniai, kuriuos tik atsidarėte, niekur nesiunčiami: jie lieka kiekviename įrenginyje;
+- **užduotis, atliktas (paspaudus „Toliau“)** (pamoka, žingsnis ir kada pažymėjote) ir **baigtas pamokas** (pamoka ir data; pamoka baigta, kai pažymėtos visos jos užduotys, todėl vien pasiekta pabaiga nesiunčiama) – kad pažanga jus lydėtų kitame įrenginyje. Jei pažymėjimą nuimate, įsimename, kad jis nuimtas ir kada, kad jis būtų nuimtas ir kituose jūsų įrenginiuose. Žingsniai, kuriuos tik atsidarėte, niekur nesiunčiami: jie lieka kiekviename įrenginyje;
 - kada paskyra sukurta ir kada paskutinį kartą naudota – kad galėtume ištrinti nenaudojamas paskyras;
 - jums siųstus prisijungimo kodus, saugomus užšifruotus (maišos reikšme), ne ilgiau kaip dvi paras – kad apsisaugotume nuo piktnaudžiavimo (pvz., per daug kodų ar klaidingų bandymų vienam adresui).
 

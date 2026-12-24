@@ -2,15 +2,15 @@
 # Translating: translate the words; keep the order of the answers, right: and the picture file. The bold
 # words are this website's own: write them as the steps of your lesson do (from locales/<lang>.json).
 check:
-  - question: You did what a step asks. What do you press?
+  - question: You pressed **Open lt.wikipedia.org** and the lesson is gone. Where is it?
     answers:
-      - text: '**I did it, next** at the bottom.'
+      - text: Still open. I press the tabs button and pick the lesson.
         right: true
-        why: It ticks the step and goes on. That one alone is enough.
-      - text: '**Skip this step**.'
-        why: It goes on without a tick. Keep it for a step you leave out.
-      - text: The **I did it** box, then wait.
-        why: The box only ticks the step. Nothing here moves by itself, so press **I did it, next**.
+        why: The button opens the website in a new tab, and the lesson stays in its own tab.
+      - text: It closed. I start again.
+        why: Nothing closed. The lesson waits in its own tab.
+      - text: The other website replaced it.
+        why: The other website opened next to it, in a new tab. The lesson stayed.
   - question: A step is not clear, and you are stuck. What do you do?
     image:
       src: media/shared/how-to-use/screen.svg
@@ -18,7 +18,7 @@ check:
     answers:
       - text: Press **Stuck?** at the top.
         right: true
-        why: You can send the step to someone who can help, or print the whole lesson.
+        why: It holds help for this step, a ready question for AI and a way to send the step to a person.
       - text: Close the website. Something must be broken.
         why: Nothing here can break. **Stuck?** at the top gets you help.
       - text: Wait. Help pops up after a while.

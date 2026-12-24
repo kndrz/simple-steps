@@ -6,7 +6,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, test, type BrowserContext, type Page, type Request } from '@playwright/test';
-import { builtPages, comeBackPage, config, guide, guideStepWith, guideUrl, t } from './helpers';
+import { builtPages, comeBackPage, config, goOnFrom, guide, guideStepWith, guideUrl, t } from './helpers';
 
 /** Rows of the allow-list table in docs/SECURITY-MODEL.md: | `localStorage` | `<siteId>:progress:v1` | … | always | */
 function allowList(sync: boolean): { local: string[]; session: string[] } {
@@ -94,8 +94,8 @@ test('default build: every page talks only to this site, no cookies, only allow-
 
   // The learner flows that write storage: pick the learner, tick a step, finish, close the come-back card, the card, restore.
   await page.goto('who/');
-  await page.goto(`${guideUrl}${guideStepWith('data-did-it')}/`);
-  await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+  await page.goto(`${guideUrl}${guideStepWith('data-did-it-next')}/`);
+  await goOnFrom(page); // its "Continue" ticks it
   await page.goto(`${guideUrl}done/`);
   const comeBack = comeBackPage();
   if (comeBack) {

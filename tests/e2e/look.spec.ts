@@ -396,9 +396,12 @@ test('a step with the text twice as big on a laptop: one column, the top keys in
   const keys = page.locator('.player-bar > .button');
   const [first, last] = [(await keys.nth(0).boundingBox())!, (await keys.nth(1).boundingBox())!];
   expect(Math.abs(first.y - last.y), 'one row').toBeLessThan(2);
+  // In reading order, as on a phone: the step's words, the picture, then the rest of the step.
   const media = await box(page, '.player-media');
-  const text = await box(page, '.player-body');
-  expect(text.y, 'the words under the picture').toBeGreaterThanOrEqual(media.y + media.height - 1);
+  const words = await box(page, '.player-say');
+  expect(words.y + words.height, "the step's words above the picture").toBeLessThanOrEqual(media.y + 1);
+  const rest = await box(page, '.player-body');
+  expect(rest.y, 'the rest under the picture').toBeGreaterThanOrEqual(media.y + media.height - 1);
 });
 
 /** Step pages with Try it's drawn browser: each address of their address bars (as built). */
@@ -632,7 +635,7 @@ test("a laptop: a step's warning starts above Back / Next, its label whole", asy
         await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
       });
       const where = await page.evaluate(() => {
-        const label = document.querySelector('.player-body > .note-warning .note-label')!.getBoundingClientRect();
+        const label = document.querySelector(':is(.player-say, .player-body) > .note-warning .note-label')!.getBoundingClientRect();
         const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
         return label.bottom <= keys + 0.5
           ? ''
@@ -757,6 +760,50 @@ test('Try it on phones from 320 to 412px, every language: what the first task as
       });
       if (miss) wrong.push(`/${path} at ${size.width} × ${size.height}: ${miss}`);
     }
+  }
+  expect(wrong).toEqual([]);
+});
+
+/**
+ * The web font come late (a slow line; font-display: swap): the step first placed in the fallback
+ * font, then in its own (PR 43's CI, 2026-12-24: at 320 × 568 the bubble lesson 10 asks to press,
+ * hidden under Back / Next in the fallback font, stayed unseen above them once the font came).
+ * What the first task asks to press, a part of the screen, is shown whole above Back / Next all
+ * the same, as with the font at once. English steps on the first iPhone SE.
+ */
+test('Try it with a late web font at 320 × 568: what the first task asks to press is shown above Back / Next', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const paths = tryItSteps().filter((p) => p.startsWith('en/') && /"do":"tap"/.test(readFileSync(`dist/${p}index.html`, 'utf8')));
+  test.setTimeout(60_000 + paths.length * 3_000);
+  await page.route('**/*.woff2', async (route) => {
+    await new Promise((done) => setTimeout(done, 300));
+    await route.continue();
+  });
+  await page.setViewportSize({ width: 320, height: 568 });
+  const wrong: string[] = [];
+  for (const path of paths) {
+    await page.goto(path);
+    await page.evaluate(async () => {
+      await new Promise((done) => setTimeout(done, 400));
+      await document.fonts.ready;
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
+    const miss = await page.evaluate(() => {
+      const task = JSON.parse(document.querySelector('[data-try-data]')!.textContent ?? '{}').tasks[0] as { do: string; target: string[] };
+      if (task.do !== 'tap') return '';
+      const keys = Math.min(document.querySelector('.player-nav')!.getBoundingClientRect().top, window.innerHeight);
+      const parts = task.target
+        .flatMap((id) => [...document.querySelectorAll<HTMLElement>(`[data-try-screen] [data-part="${CSS.escape(id)}"]`)])
+        .filter((el) => el.getClientRects().length > 0 && !el.closest('[hidden]'));
+      const ok = parts.some((el) => {
+        const r = el.getBoundingClientRect();
+        return el.checkVisibility({ opacityProperty: true }) && r.top >= -0.5 && r.bottom <= keys + 0.5;
+      });
+      return ok
+        ? ''
+        : `${task.target.join(' or ')}: ${parts.map((el) => `${Math.round(el.getBoundingClientRect().top)} ${el.className}`).join(', ') || 'nowhere'} (keys at ${Math.round(keys)})`;
+    });
+    if (miss) wrong.push(`/${path}: ${miss}`);
   }
   expect(wrong).toEqual([]);
 });

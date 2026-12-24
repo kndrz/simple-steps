@@ -17,9 +17,8 @@ export async function getStaticPaths() {
 
 interface Props {
   lesson: LocalizedLesson;
-  next: LocalizedLesson | null;
   questions: Question[];
 }
-const { lesson, next, questions } = Astro.props;
+const { lesson, questions } = Astro.props;
 ---
-<CheckYourself lesson={lesson} next={next} questions={questions} lang={langOf(Astro.params.lang)} />
+<CheckYourself lesson={lesson} questions={questions} lang={langOf(Astro.params.lang)} />

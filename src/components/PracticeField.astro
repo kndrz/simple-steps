@@ -1,0 +1,16 @@
+---
+/**
+ * A box to type or paste into (`field:` on a step): practising paste on a real field. Nothing is
+ * sent or saved (docs/PRIVACY: no tracking).
+ */
+interface Props {
+  label: string;
+  textLang: string;
+  id: string;
+}
+const { label, textLang, id } = Astro.props;
+---
+<div class="practice-field">
+  <label for={id} lang={textLang}>{label}</label>
+  <textarea id={id} rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+</div>

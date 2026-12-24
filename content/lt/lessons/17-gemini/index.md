@@ -89,7 +89,7 @@ steps:
     text: |
       „Gemini“ reikia „Google“ paskyros. Turite „Gmail“ ar „Android“ telefoną? Vadinasi, ją turite. Neturite? Susikurkite ją pamokoje „Susikurkite el. pašto dėžutę“ ir grįžkite.
 
-      Paspauskite **Prisijungti** ir prisijunkite taip pat, kaip prie „Gmail“. **Prisijungti** nėra? Jūs prisijungę: spauskite **Padariau, toliau**.
+      Paspauskite **Prisijungti** ir prisijunkite taip pat, kaip prie „Gmail“. **Prisijungti** nėra? Jūs prisijungę: spauskite **Toliau**.
     image:
       src: third-party/lt/17-gemini/2.webp
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mygtuką „Prisijungti“ viršuje dešinėje.
@@ -114,16 +114,16 @@ steps:
     text: |
       Teksto laukelyje paspauskite mikrofoną ir kalbėkite. Žodžiai virsta tekstu. Išsiųskite jį kaip įprastai.
 
-      Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite. Mikrofono nėra? Spauskite **Padariau, toliau**.
+      Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite. Mikrofono nėra? Spauskite **Toliau**.
     image:
       src: third-party/lt/17-gemini/4.webp
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mikrofoną teksto laukelio dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: 'Telefono programėlėje „Gemini“ galima ir pokalbis balsu. Ekrano apačioje paspauskite **Live**, ir „Gemini“ atsakys balsu. Norėdami baigti, paspauskite **Baigti**. Svetainėje jo nėra, o kai kuriuose telefonuose jo dar gali nebūti.'
+    tip: 'Telefono programėlėje „Gemini“ galima ir pokalbis balsu. Ekrano apačioje paspauskite **Live**, ir „Gemini“ atsakys balsu. Svetainėje jo nėra, o kai kuriuose telefonuose jo dar gali nebūti.'
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliuso ženklą (**+**) (1), tada **Failų įkėlimas** (2). Telefone – **Nuotraukos** (2). Pasirinkite nuotrauką. Įrenginyje nuotraukų nėra? Spauskite **Padariau, toliau**.
+      Paspauskite pliuso ženklą (**+**) (1), tada **Failų įkėlimas** (2). Telefone – **Nuotraukos** (2). Pasirinkite nuotrauką. Įrenginyje nuotraukų nėra? Spauskite **Toliau**.
 
       Parašykite klausimą ir išsiųskite. Pavyzdžiui:
 
@@ -139,7 +139,7 @@ steps:
     text: |
       Telefone atverkite meniu viršuje kairėje. Paspauskite **Nustatymai** (1), **„Gemini“ istorija** (2) (telefone **Istorija**).
 
-      Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus** (3), **Išjungti** (4). Nėra? Spauskite **Padariau, toliau**.
+      Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus** (3), **Išjungti** (4). Nėra? Spauskite **Toliau**.
     image:
       src: media/shared/gemini/history.svg
       alt: „Gemini“ puslapis. 1 – nustatymai su krumpliaračiu šoninio skydelio apačioje. 2 – eilutė su laikrodžiu mažame meniu. 3 – apibrėžtas pažymėtas žymimasis langelis. 4 – apibrėžtas tamsus mygtukas.
@@ -155,7 +155,7 @@ steps:
     text: |
       Meniu uždarytas? Atverkite jį (1). Šalia **Naujas pokalbis** (2) paspauskite **Laikinas pokalbis** (3): punktyru nupieštą kalbos burbulą.
 
-      Klauskite. Nėra? Spauskite **Padariau, toliau**.
+      Klauskite. Nėra? Spauskite **Toliau**.
     image:
       src: media/shared/gemini/temporary.svg
       alt: „Gemini“ šoninis skydelis. 1 – meniu ženklas viršuje. 2 – naujo pokalbio eilutė su pieštuku. 3 – šalia jos apibrėžtas punktyru nupieštas pokalbio burbulas.

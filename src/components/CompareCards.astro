@@ -1,0 +1,33 @@
+---
+/**
+ * Two or three things side by side (`compare:` on a step), each with its one-line reason: the
+ * good one(s) with a tick, the others with a cross. Words in the page, nothing to press.
+ */
+import CircleCheck from '@lucide/astro/icons/circle-check';
+import CircleX from '@lucide/astro/icons/circle-x';
+import { renderInline } from '../lib/content';
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  items: { text: string; why: string; good: boolean }[];
+  contentLang: string;
+  source: string;
+  lang: string;
+}
+const { items, contentLang, source, lang } = Astro.props;
+const t = makeT(lang);
+---
+<ul class="compare" lang={contentLang}>
+  {
+    items.map((c) => (
+      <li class:list={['compare-item', c.good ? 'is-good' : 'is-bad']}>
+        <p class="compare-text">
+          {c.good ? <CircleCheck class="icon" /> : <CircleX class="icon" />}
+          <span class="visually-hidden" lang={lang}>{t(c.good ? 'compare.good' : 'compare.bad')}</span>
+          <span set:html={renderInline(c.text, contentLang, source)} />
+        </p>
+        <p class="compare-why" set:html={renderInline(c.why, contentLang, source)} />
+      </li>
+    ))
+  }
+</ul>

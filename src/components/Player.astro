@@ -10,18 +10,20 @@
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import BookOpen from '@lucide/astro/icons/book-open';
-import Check from '@lucide/astro/icons/check';
 import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import Base from '../layouts/Base.astro';
 import ComeBack from './ComeBack.astro';
+import CompareCards from './CompareCards.astro';
+import ExampleChat from './ExampleChat.astro';
+import PracticeField from './PracticeField.astro';
 import DetourBack from './DetourBack.astro';
 import DetourKey from './DetourKey.astro';
 import ExplainSimply from './ExplainSimply.astro';
 import HelpPanel from './HelpPanel.astro';
 import Note from './Note.astro';
 import OpenKey from './OpenKey.astro';
+import PromptCopy from './PromptCopy.astro';
 import StepMedia from './StepMedia.astro';
-import StepExtra from './StepExtra.astro';
 import Stones from './Stones.astro';
 import TryIt from './TryIt.astro';
 import ReopenLink from './ReopenLink.astro';
@@ -58,7 +60,14 @@ const here = (...rest: (string | number)[]) => localeHref(lang, 'lessons', lesso
 const before = list[position - 2];
 const after = list[position];
 const back = before === undefined ? here() : here(before);
-const next = after === undefined ? here('done') : here(after);
+/** After the last step: the lesson's short test, when it has one (src/components/CheckYourself.astro), then the end page. */
+const hasCheck = Boolean((await practiceFor(lesson))?.check?.length);
+const next =
+  after !== undefined
+    ? here(after)
+    : hasCheck
+      ? `${localeHref(lang, 'lessons', lesson.slug, 'check')}#from=lesson${device ? `&device=${device}` : ''}`
+      : here('done');
 const labelLang = lesson.fallback ? lang : undefined;
 /** "Try it" on this step (practice.yaml): a look-alike screen to practise on. */
 const tryIt = (await practiceFor(lesson))?.try;
@@ -69,6 +78,8 @@ const practice = tryIt?.step === n ? tryIt : undefined;
  * it has one, follows its text.
  */
 const shown = Boolean(step.image || step.video);
+/** What stands in the media place: the worked example (`example:`), else the picture or clip. */
+const example = step.example;
 /**
  * A step with versions for a browser (`browsers:`, lesson 0's iPhone step for Chrome, Firefox and
  * Edge): each part that differs (text, picture, tip) is in the page once per version, the step's
@@ -90,7 +101,7 @@ const figureFirst = shown && !practice;
  * called "Next": lessons tell the learner to press an app's own **Next** (tests/unit/nav-words.test.ts).
  */
 const tick = hasTick(step);
-const forward = after === undefined ? t('player.finish') : t('player.next');
+const last = after === undefined && !hasCheck;
 /**
  * "Do it for real, then come back" (src/lib/come-back.ts): on the first step of the learner's steps
  * that sends them to another website or app, a card says to keep the lesson open and links to the
@@ -167,7 +178,7 @@ const extra: ('tabs' | 'tip')[] = [
     </a>
   </header>
 
-  <div class:list={['player', { 'has-media': shown || practice, 'has-try': practice }]}>
+  <div class:list={['player', { 'has-media': shown || example || step.compare || practice, 'has-try': practice }]}>
     <!-- The first screen on a phone: title, what to act on, then the text starts (docs/DESIGN.md). -->
     <div class="player-top">
       <div class="player-head">
@@ -180,20 +191,60 @@ const extra: ('tabs' | 'tip')[] = [
           <Stones total={total} current={position} steps={list} />
         </div>
         <h1>{f(step.title)}</h1>
-        {open && !practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first />}
         {/* Right under the title, before the picture and the text: read before the step says "type
              gmail.com in the address bar", so nobody types it into this lesson's own address bar.
              On a Try it step it waits after the practice, before the step's words (below). */}
         {comeBack && !practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} />}
         {/* Which tab, under the title: read before the learner goes to the site's tab (both ways in full: the "Help" fold). */}
         {
-          wayBack?.site !== undefined && (
+          wayBack?.site !== undefined && !step.prompt && (
             <WayBack kind="site" short site={wayBack.site} reopen={wayBack.url} lang={lang} labelLang={labelLang} family={family} usual={usual} />
           )
         }
       </div>
 
       {
+        practice && (
+          <div class="player-media player-try">
+            <TryIt tryIt={practice} lesson={lesson} lang={lang} />
+          </div>
+        )
+      }
+    </div>
+
+    {/* What to do, in words, before the picture on every screen; the words to send and the key to
+         the site stand with them, in the order the learner uses them: read, copy, open. */}
+    <div class="player-say">
+      {/* A Try it step: the practice first, it never leaves the page; the card goes with the real task, read before the step's words. */}
+      {comeBack && practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} />}
+      {
+        versionsOf('text').length > 1 ? (
+          <div class="step-text">
+            {versionsOf('text').map((v) => (
+              <div {...wayAttrs(v.way)} set:html={renderMarkdown(v.step.text, lesson.lang, src)} />
+            ))}
+          </div>
+        ) : (
+          <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
+        )
+      }
+      {step.prompt && <PromptCopy text={f(step.prompt)} lang={lang} labelLang={labelLang} textLang={lesson.lang} order={open ? 1 : undefined} />}
+      {/* On a Try it step the key waits as a plain one until the practice is finished, then turns amber. */}
+      {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice={Boolean(practice)} said={`${step.text} ${step.warning ?? ''}`} order={step.prompt && !practice ? 2 : undefined} then={step.there && f(step.there)} />}
+      {step.field && <PracticeField label={f(step.field)} textLang={lesson.lang} id={`field-${n}`} />}
+      {/* The skill the step needs, for who does not have it yet: a short lesson, then back to this step. */}
+      {step.detour && <DetourKey detour={step.detour} from={lesson} position={position} title={step.title} lang={lang} />}
+      {/* The step's one careful line right after its words, read with them: on a laptop it is on the first screen (look round 4: after "Explain it simply" it stood under Back / Next). */}
+      {
+        step.warning && (
+          <Note kind="warning" label={t('player.warning')} labelLang={labelLang}>
+            <p set:html={renderInline(step.warning, lesson.lang, src)} />
+          </Note>
+        )
+      }
+    </div>
+
+    {
         figureFirst && (
           <div class="player-media" data-fit-media>
             {versionsOf('image').map((v) =>
@@ -208,39 +259,22 @@ const extra: ('tabs' | 'tip')[] = [
           </div>
         )
       }
-      {
-        practice && (
-          <div class="player-media player-try">
-            <TryIt tryIt={practice} lesson={lesson} lang={lang} />
-          </div>
-        )
-      }
-    </div>
+    {
+      example && !practice && (
+        <div class="player-media">
+          <ExampleChat example={example} contentLang={lesson.lang} source={src} lang={lang} />
+        </div>
+      )
+    }
+    {
+      step.compare && !practice && (
+        <div class="player-media">
+          <CompareCards items={step.compare.map((c) => ({ ...c, text: f(c.text), why: f(c.why) }))} contentLang={lesson.lang} source={src} lang={lang} />
+        </div>
+      )
+    }
 
     <div class="player-body">
-      {/* A Try it step: the practice first, it never leaves the page; the card goes with the real task, read before the step's words. */}
-      {comeBack && practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} />}
-      {
-        versionsOf('text').length > 1 ? (
-          <div class="step-text">
-            {versionsOf('text').map((v) => (
-              <div {...wayAttrs(v.way)} set:html={renderMarkdown(v.step.text, lesson.lang, src)} />
-            ))}
-          </div>
-        ) : (
-          <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
-        )
-      }
-      {/* The skill the step needs, for who does not have it yet: a short lesson, then back to this step. */}
-      {step.detour && <DetourKey detour={step.detour} from={lesson} position={position} title={step.title} lang={lang} />}
-      {/* The step's one careful line right after its words, read with them: on a laptop it is on the first screen (look round 4: after "Explain it simply" it stood under Back / Next). */}
-      {
-        step.warning && (
-          <Note kind="warning" label={t('player.warning')} labelLang={labelLang}>
-            <p set:html={renderInline(step.warning, lesson.lang, src)} />
-          </Note>
-        )
-      }
       {/* Another app (the email app, a texted code): the way back from it right after the step's words, in sight (look round 5, the outside review of clarity round 4: folded, a learner in the mail app had no way back on view). */}
       {wayBack?.app && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} class="way-back-app" />}
       {/* "Tab gone? Open … again" after the text: only on the shortest phones (player.css), where its row in the line under the title would shrink the picture's marks. */}
@@ -251,8 +285,6 @@ const extra: ('tabs' | 'tip')[] = [
           </p>
         )
       }
-      {/* A Try it step practises first (the screen under the title), then opens the real site: the key turns amber when the practice is finished. */}
-      {open && practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice />}
       {/* After the text, not above it: on a small phone its first line stays above Back / Next. */}
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
       {figureFirst && step.image?.credit && <p class="figure-credit" lang={lesson.lang}>{f(step.image.credit)}</p>}
@@ -264,55 +296,6 @@ const extra: ('tabs' | 'tip')[] = [
         )
       }
       {step.explain && <ExplainSimply explain={step.explain} lesson={lesson} lang={lang} />}
-      {/* Everything else the step says, under one key that names it ("Help: tabs and tip"), closed until opened. */}
-      {
-        extra.length > 0 && (
-          <StepExtra lang={lang} labelLang={labelLang} parts={extra}>
-            {/* Both ways between the tabs, for the steps that go on in the site's tab. */}
-            {wayBack?.site !== undefined && <WayBack kind="site" site={wayBack.site} lang={lang} labelLang={labelLang} family={family} usual={usual} />}
-            {/* The way back on this device, drawn: opens over the step, the lesson's address stays. */}
-            {wayBackHow && <WayBackHow lang={lang} labelLang={labelLang} family={family} pictures={wayBackHow} />}
-            {
-              step.tip &&
-                versionsOf('tip').map((v) =>
-                  v.way ? (
-                    <div {...wayAttrs(v.way)}>
-                      <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
-                        <p set:html={renderInline(v.step.tip ?? '', lesson.lang, src)} />
-                      </Note>
-                    </div>
-                  ) : (
-                    <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
-                      <p set:html={renderInline(step.tip ?? '', lesson.lang, src)} />
-                    </Note>
-                  ),
-                )
-            }
-          </StepExtra>
-        )
-      }
-      {
-        hasTick(step) && (
-          <div class="tick" data-did-it lang={labelLang}>
-            <input type="checkbox" id="did-it" />
-            <span class="tick-frame" />
-            <span class="tick-box"><Check class="icon" stroke-width="3.5" /></span>
-            <label for="did-it">{t('player.didIt')}</label>
-            <span class="tick-praise" role="status" data-praise={t('player.praise')} />
-          </div>
-        )
-      }
-      {
-        tick && (
-          <p class="tick-next" lang={labelLang}>
-            <a class="button button-secondary" href={next} data-plain-next aria-describedby="skip-hint">
-              {t('player.skip')}
-              <ArrowRight class="icon icon-dir" />
-            </a>
-            <span id="skip-hint" hidden>{t('player.skipHint')}</span>
-          </p>
-        )
-      }
     </div>
 
     <!-- Back and Next side by side in a bar no taller than 80px on a phone. When the words do not fit,
@@ -322,20 +305,48 @@ const extra: ('tabs' | 'tip')[] = [
         <ArrowLeft class="icon icon-dir" /><span class="key-label">{t('player.back')}</span>
       </a>
       <a
-        class:list={['button', { 'button-secondary': open }]}
+        class:list={['button', { 'button-secondary': open || step.prompt }]}
         href={next}
         rel="next"
         data-did-it-next={tick ? '' : undefined}
-        data-open-first={open ? '' : undefined}
+        data-open-first={open || step.prompt ? '' : undefined}
         data-squeeze-arrow="2"
       >
-        <span>{tick ? (after === undefined ? t('player.didItFinish') : t('player.didItNext')) : forward}</span>
+        <span>{last ? t('player.finish') : t('player.next')}</span>
         <ArrowRight class="icon icon-dir" />
       </a>
     </nav>
   </div>
 
-  <HelpPanel lang={lang} printHref={here('print')} />
+  {/* "Stuck?": this step's own help first (the tip, the way between the tabs), then ask AI, then a person. */}
+  <HelpPanel lang={lang} printHref={here('print')} ask={t('help.askText', { lesson: f(lesson.data.title), step: f(step.title) })} stepHelp={extra.length > 0} labelLang={labelLang}>
+  {
+    extra.length > 0 && (
+      <Fragment>
+        {/* Both ways between the tabs, for the steps that go on in the site's tab. */}
+        {wayBack?.site !== undefined && <WayBack kind="site" site={wayBack.site} lang={lang} labelLang={labelLang} family={family} usual={usual} />}
+        {/* The way back on this device, drawn: opens over the step, the lesson's address stays. */}
+        {wayBackHow && <WayBackHow lang={lang} labelLang={labelLang} family={family} pictures={wayBackHow} />}
+        {
+          step.tip &&
+            versionsOf('tip').map((v) =>
+              v.way ? (
+                <div {...wayAttrs(v.way)}>
+                  <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
+                    <p set:html={renderInline(v.step.tip ?? '', lesson.lang, src)} />
+                  </Note>
+                </div>
+              ) : (
+                <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
+                  <p set:html={renderInline(step.tip ?? '', lesson.lang, src)} />
+                </Note>
+              ),
+            )
+        }
+      </Fragment>
+    )
+  }
+  </HelpPanel>
   {step.image && <ZoomDialog lang={lang} />}
 </Base>
 <script>

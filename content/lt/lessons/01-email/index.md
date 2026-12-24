@@ -104,7 +104,7 @@ steps:
     text: |
       „Google“ gali paprašyti jau turimo el. pašto adreso arba telefono numerio. Net jei juos turite, į laukelį nieko nerašykite: taip gausite naują „Gmail“ adresą.
 
-      Po laukeliu paspauskite nuorodą **Neturite el. pašto adreso ar telefono numerio?** Iš karto siūlomi adresai? Spauskite **Padariau, toliau**.
+      Po laukeliu paspauskite nuorodą **Neturite el. pašto adreso ar telefono numerio?** Iš karto siūlomi adresai? Spauskite **Toliau**.
     image:
       src: third-party/lt/01-email/4.webp
       alt: „Google“ puslapis, prašantis el. pašto adreso arba telefono numerio. Rodyklė rodo į nuorodą „Neturite el. pašto adreso ar telefono numerio?“ po laukeliu.
@@ -142,7 +142,7 @@ steps:
     kind: do
     away: notice
     text: |
-      Nieko neprašo? Spauskite **Padariau, toliau**. Įveskite telefono numerį, spauskite **Kitas**. SMS kodą (1) įrašykite į laukelį (2), spauskite **Kitas**.
+      Nieko neprašo? Spauskite **Toliau**. Įveskite telefono numerį, spauskite **Kitas**. SMS kodą (1) įrašykite į laukelį (2), spauskite **Kitas**.
 
       QR kodas kompiuteryje (3)? Nukreipkite į jį kamerą. Jis telefone? Rinkitės SMS arba kurkite kompiuteriu. Siūlo išsiųsti SMS? Išsiųskite.
     image:

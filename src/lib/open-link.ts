@@ -25,6 +25,8 @@ export interface OpenLink {
   url: string;
   /** The address on the key, as the address bar shows it: `gmail.com` (no https://, no www.). */
   address: string;
+  /** The site's name, when `open:` gives one (`name:`). */
+  name?: string;
 }
 
 /** Only a real website on the open internet: https, a host with a dot, no user name or port. */
@@ -39,7 +41,8 @@ export function hostOf(url: string): string {
 export function openLink(open: OpenField | undefined): OpenLink | undefined {
   if (open === undefined) return undefined;
   const { url, label } = typeof open === 'string' ? { url: open, label: undefined } : open;
-  return { url, address: label ?? hostOf(url) };
+  const name = typeof open === 'string' ? undefined : open.name;
+  return { url, address: label ?? hostOf(url), ...(name ? { name } : {}) };
 }
 
 /**

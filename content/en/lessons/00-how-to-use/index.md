@@ -1,21 +1,21 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "20ebededad9b", practice: "834b28dfb606"}
+translatedFrom: {lang: lt, source: "1b347e9047b3", practice: "9c6f7d1276fb"}
 order: 0
 reviewed: 2026-12-20
 group: internet
 title: How this website works
-summary: Next, Back, a bigger picture and what to do when you are stuck. After this you know the whole website.
+summary: Continue, Back, a bigger picture and what to do when you are stuck. After this you know the whole website.
 minutes: 5
 recipe: app-tour
 level: start
 teaches: [this-website]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - One step per screen. **Next** moves on, **Back** goes one step back.
+  - One step per screen. **Continue** moves on, **Back** goes one step back.
   - Picture too small? Press it and it opens on the whole screen.
-  - 'Stuck? Press **Stuck?** at the top: send the step to someone, or print the lesson.'
+  - Stuck? Press **Stuck?** at the top. It has a ready question for AI, or sends the step to a person.
   - The website remembers where you stopped. No account needed.
   - Nothing here can break. Press anything.
 explain:
@@ -37,26 +37,21 @@ steps:
       src: media/en/00-how-to-use/1.webp
       alt: 'A screenshot of a lesson. Marked: 1, the step number and the circles; 2, the title of the step; 3, the “Back” and “Next” buttons at the bottom.'
     tip: Nothing on this website can break. You can always go back.
-  - title: The “Next” and “Back” buttons
+  - title: The “Continue” and “Back” buttons
     kind: read
     text: |
       At the bottom of the screen there are always two big buttons.
 
-      Press **Next** to go to the next step. Press **Back** to read the previous step again.
+      Press **Continue** to go to the next step. Press **Back** to read the previous step again.
     image:
       src: media/en/00-how-to-use/2.webp
       alt: A screenshot of a lesson. An arrow points at the yellow “Next” button at the bottom of the screen. The “Back” button next to it is circled too.
-  - title: Tick “I did it”
-    kind: do
+  - title: The circles show where you are
+    kind: read
     text: |
-      When you have done a step, press the **I did it** box: a tick appears in it. Try it now: press the box under this text.
+      The circles at the top are the lesson's steps. The yellow one is the step you are on. The green ones are done.
 
-      The **I did it, next** button at the bottom ticks the step and goes on: that one alone is enough. **Skip this step** goes on without a tick.
-    image:
-      src: media/en/00-how-to-use/3.webp
-      alt: A screenshot of a lesson. An arrow points at the “I did it” box. It is still empty.
-      marked: [I did it]
-    tip: 'The circles at the top show each step. Green with a tick: done. Grey: skipped or read. Empty: not seen yet.'
+      Done with a step? Press **Continue**. That marks it done.
   - title: Make the picture bigger
     kind: do
     text: |
@@ -84,7 +79,7 @@ steps:
     text: |
       At the top of the screen there is a **Stuck?** button.
 
-      Press it to send the step to someone who can help, or to print the whole lesson.
+      It holds help for this step, a ready question for AI and a way to send the step to a person.
     image:
       src: media/en/00-how-to-use/6.webp
       alt: A screenshot of a lesson. An arrow points at the “Stuck?” button at the top right of the screen.

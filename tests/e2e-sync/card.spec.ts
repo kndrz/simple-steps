@@ -68,9 +68,10 @@ test('word code: print on one device, type the words (without accents) on anothe
 
   expect(toBackend).toEqual([`POST ${backend}/api/ss/snapshot`]);
   // Only the tick goes to the server: not the steps opened, not the end reached with tasks left
-  // (finding 14 of the 2026-12-20 review, the 2026-12-21 recheck). The square code keeps them.
+  // (finding 14 of the 2026-12-20 review, the 2026-12-21 recheck). The square code keeps them
+  // (step 1, the task and the step its Continue key went on to: "1,4-5").
   expect(sent).toEqual([expect.stringMatching(new RegExp(`^v4~m\\d+~0=\\.${task}$`))]);
-  expect(await page.locator('[data-card]').getAttribute('data-restore')).toMatch(new RegExp(`~0=1(-\\d+)?(,\\d+)*\\.${task}!$`));
+  expect(await page.locator('[data-card]').getAttribute('data-restore')).toMatch(new RegExp(`~0=1(-\\d+)?(,\\d+(-\\d+)?)*\\.${task}!$`));
 
   // Reload: same progress → same words, shown at once (no new copy on the server).
   await page.reload();

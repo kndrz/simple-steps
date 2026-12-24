@@ -150,7 +150,7 @@ steps:
   - title: Laikykite jį matomoje vietoje
     kind: do
     text: |
-      Nieko neįdiegėte? Spauskite **Padariau, toliau**.
+      Nieko neįdiegėte? Spauskite **Toliau**.
 
       Viršuje dešinėje paspauskite mygtuką su dėlionės detale, **Plėtiniai** (1). Sąraše šalia plėtinio pavadinimo paspauskite smeigtuką (2). „Edge“ ženklas gali atrodyti kitaip.
     image:
@@ -161,7 +161,7 @@ steps:
   - title: Pašalinkite plėtinį
     kind: do
     text: |
-      Nieko neįdiegėte ar paliekate jį? Spauskite **Padariau, toliau**.
+      Nieko neįdiegėte ar paliekate jį? Spauskite **Toliau**.
 
       Vėl paspauskite mygtuką su dėlionės detale. Šalia plėtinio, kurį norite pašalinti, paspauskite tris taškus (1).
 

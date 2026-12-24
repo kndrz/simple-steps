@@ -12,7 +12,8 @@ test('the detour key leads to the lesson, and its end back to the same step', as
   await page.goto('lessons/28-ask-ai-screen/android/done/');
   await page.locator('[data-detour-back] a').click();
   await expect(page).toHaveURL(new RegExp(`${STEP}$`));
-  expect(await page.evaluate(kept)).toEqual([]);
+  // The step's script forgets it once it runs: the address changes first (a slow phone read it before).
+  await expect.poll(() => page.evaluate(kept)).toEqual([]);
 });
 
 test('nobody who came by themselves sees a way back', async ({ page }) => {

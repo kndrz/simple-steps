@@ -1,24 +1,69 @@
 ---
 /**
- * "Stuck? Ask a helper": send this step to a family member, or print the whole lesson.
+ * "Stuck?". First the way out the site teaches (site.config.yaml › askAi): take a picture of the
+ * screen, open the AI app, send the picture with a ready question that names the lesson and the
+ * step. Then a person: send this step to a family member, or print the whole lesson.
  * Plain section at the end of the step (works without JavaScript: the top "Stuck?" link jumps here).
  * With JavaScript it becomes a sheet that opens over the step and closes back to the same place.
  */
+import ExternalLink from '@lucide/astro/icons/external-link';
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import Printer from '@lucide/astro/icons/printer';
 import Send from '@lucide/astro/icons/send';
+import PromptCopy from './PromptCopy.astro';
+import { loadConfig } from '../lib/config';
 import { makeT } from '../lib/i18n';
+import { localeHref } from '../lib/urls';
 
 interface Props {
   lang: string;
   printHref: string;
+  /** The ready question for the AI app: this lesson and this step by name. */
+  ask: string;
+  /** This step's own help (its tip, the way between the tabs) comes first, under "In this step". */
+  stepHelp?: boolean;
+  labelLang?: string;
 }
-const { lang, printHref } = Astro.props;
+const { lang, printHref, ask, stepHelp = false, labelLang } = Astro.props;
 const t = makeT(lang);
+const ai = loadConfig().askAi;
+const how = ai?.lesson;
 ---
 <section id="help" class="help" aria-labelledby="help-title" data-help lang={lang}>
   <h2 id="help-title" tabindex="-1">{t('help.title')}</h2>
-  <p class="lead">{t('help.text')}</p>
+  {
+    stepHelp && (
+      <section class="help-step" lang={labelLang}>
+        <h3>{t('help.inStep')}</h3>
+        <slot />
+      </section>
+    )
+  }
+  {stepHelp && ai && <h3 class="help-or">{t('help.askAi')}</h3>}
+  {
+    ai && (
+      <ol class="help-ai">
+        <li>
+          <p>{t('help.shot')}</p>
+          <p class="help-shot-how" data-way-back data-short>
+            {(['android', 'iphone', 'computer'] as const).map((d) => <span data-for={d} hidden={d !== 'android'}>{t(`help.shotOn.${d}`)}</span>)}
+          </p>
+          {how && <p class="small"><a href={localeHref(lang, 'lessons', how)} target="_blank" rel="noopener">{t('help.shotHow')}</a></p>}
+        </li>
+        <li>
+          <p>{t('help.ask')}</p>
+          <PromptCopy text={ask} lang={lang} textLang={lang} />
+        </li>
+        <li>
+          <p>{t('help.openAi', { name: ai.name })}</p>
+          <a class="button button-secondary" href={ai.url} target="_blank" rel="noopener">
+            {t('help.openKey', { name: ai.name })}<ExternalLink class="icon" />
+          </a>
+        </li>
+      </ol>
+    )
+  }
+  <h3 class="help-or">{t('help.person')}</h3>
   <ul class="help-actions">
     <li data-share-item hidden>
       <button type="button" class="button button-secondary" data-share data-share-text={t('help.shareText')} data-copied={t('help.copied')}>

@@ -59,7 +59,7 @@ async function copyAddress(button: HTMLButtonElement) {
 }
 
 /** Put text on the clipboard: the clipboard API, else the old select-and-copy. False when neither worked. */
-async function copyText(text: string, link: HTMLElement): Promise<boolean> {
+export async function copyText(text: string, link: HTMLElement): Promise<boolean> {
   try {
     if (window.isSecureContext && navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);

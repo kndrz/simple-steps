@@ -7,7 +7,20 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
+### Removed
+- The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
+  Rules `first-visit` and the Open key's name in the text: the Open key names the cookie window
+  itself and stands under the words.
+
 ### Added
+- **A new shape for lessons: see it done, do it, your own, a short test** (docs/LESSONS.md). A step
+  may show a worked example drawn as a chat (`example:`) and words to send with a **Copy** key
+  (`prompt:`), numbered with the Open key under them (1 Copy, 2 Open). What to do stands before the
+  picture on a phone. The last step leads into the questions, and their page ends the lesson.
+  "Stuck?" now says first: take a screenshot, copy a ready question that names the lesson and the
+  step, open the AI app (`site.config.yaml › askAi`; leave it out for none). Lesson 12 is the first
+  in the new shape: 4 steps, 5 minutes. Forks: add `askAi` and the new `prompt`, `example`,
+  `help.*` and `check.finish` words; nothing else is needed.
 - **Practise the whole loop: screenshot, ask AI, press what it says.** New practice screen `ask-ai`
   (a made-up ticket site with big keys, and a chat whose answers are written in advance and say so);
   lesson 26 starts with it instead of a page of small links.

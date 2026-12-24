@@ -1,80 +1,26 @@
-# „Išbandykite“ ir „Pasitikrinkite“ 12 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
-# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:), atsakymų tvarką,
-# right: ir paveikslėlių failus. Siuntėjas, žinutė ir adresas išgalvoti (.example lieka). copy: – žodis,
-# kurį jūsų kalba rodo telefonas, palaikius pirštą ant žinutės. hold: true prašo palaikyti pirštą;
-# pelei užtenka spustelėti.
-try:
-  step: 2
-  screen: messages
-  words:
-    title: Siuntų tarnyba
-    placeholder: Žinutė
-    messages:
-      - id: message
-        text: Jūsų siuntinys laukia. Sumokėkite mokestį šiandien, kitaip jis grįš.
-      - id: link
-        text: siuntos-lt.example
-    copy: Kopijuoti
-  tasks:
-    - do: tap
-      hold: true
-      target: message
-      show: chat
-      ask: Palaikykite pirštą (ar spustelėkite) ant teksto, ne ant nuorodos.
-      wrong:
-        link: Tai nuoroda – jos nelieskite. Palaikykite pirštą ant teksto virš jos.
-      feedback:
-        right: Tekstas pažymėtas, atsivėrė meniu.
-        again: Tekstas – žinutė su žodžiais. Adresas po ja – nuoroda.
-        hint: Palaikykite pirštą ant žinutės, kuri prasideda žodžiais Jūsų siuntinys.
-    - do: tap
-      target: copy
-      show: menu
-      ask: Pasirinkite **Kopijuoti**.
-      feedback:
-        right: Tai Kopijuoti. Čia tik bandymas, todėl nieko nenukopijuota.
-        again: Kopijuoti yra meniu po žinute.
-        hint: Paspauskite eilutę su žodžiu Kopijuoti ir dviem lapeliais.
-  done:
-    text: 'Dabar tikrai, įrenginyje su žinute: palaikykite pirštą ant jos teksto, ne ant nuorodos. Tada pasirinkite **Kopijuoti**.'
-    show: chat
-
+# „Pasitikrinkite“ 12 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): klausimai duoda naują pavyzdį ir
+# prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: pavyzdį mokinys iškart siunčia tikram DI.
 check:
-  - question: SMS žinutė sako, kad jūsų banko sąskaita užblokuota. Ji prašo šiandien paspausti nuorodą. Ką darote pirmiausia?
-    image:
-      src: media/shared/safety/scam-signs.svg
-      alt: 'Trys ženklai: 1 – laikrodis (skubina), 2 – įspėjamasis trikampis (gąsdina arba vilioja), 3 – kortelė ir slaptažodis (prašo duomenų).'
+  - question: 'Gavote SMS: „Mama, čia mano naujas numeris. Skubiai pervesk 300 €, vėliau paaiškinsiu.“ Kas tai?'
     answers:
-      - text: Nieko nespaudžiu. Nukopijuoju tekstą į DI ir klausiu, ar tai sukčiai.
+      - text: Labai panašu į sukčius.
         right: true
-        why: Pasitikrinti užtruks minutę. Sukčiai kaip tik tikisi, kad skubėsite.
-      - text: Paspaudžiu nuorodą, kad pamatyčiau, kas ten.
-        why: Nuoroda ir yra spąstai. Kopijuokite žinutės tekstą, ne nuorodą.
-      - text: Perskambinu žinutėje nurodytu numeriu.
-        why: Tas numeris gali vesti tiesiai pas sukčius. Neperskambinkite.
-      - text: Atsakau ir klausiu, ar tikrai rašo bankas.
-        why: Atsakymas jiems parodo, kad jūsų numeris veikia. Neatsakykite.
-  - question: Paklausėte DI. Jis sako, kad žinutė atrodo tikra. Žinutė prašo sumokėti. Ką darote?
-    image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
+        why: Naujas numeris, skubinimas ir pinigai. Paskambinkite savo vaikui senuoju numeriu.
+      - text: Tikriausiai tikra. Vaikui gali reikėti pagalbos.
+        why: Sukčiai kaip tik to ir tikisi. Pirmiausia paskambinkite vaikui senuoju numeriu.
+  - question: 'Gavote SMS: „Primename: rytoj 10:00 vizitas pas odontologą.“ Pas jį tikrai užsiregistravote. Kas tai?'
     answers:
-      - text: Skambinu bankui ar įmonei numeriu iš jų oficialios svetainės.
+      - text: Panašu į tikrą priminimą.
         right: true
-        why: DI nemato, kas iš tikrųjų atsiuntė žinutę, ir gali suklysti. Kai kalba apie pinigus, tikrinkite patys.
-      - text: Sumoku. DI sakė, kad žinutė atrodo tikra.
-        why: DI gali apgavystę palaikyti tikra žinute. Pirmiausia patys paskambinkite įmonei.
-      - text: Paskambinu žinutėje nurodytu numeriu ir pasitikrinu.
-        why: Tas numeris gali vesti pas sukčius. Numerį imkite iš kortelės arba oficialios svetainės.
-  - question: Kažkas paskambino „iš jūsų banko“ ir paprašė kodo. Padėjote ragelį. Kaip pasitikrinti skambutį su DI?
-    image:
-      src: media/shared/chatgpt/phone-send.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje parašytos kelios eilutės. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
+        why: Vizito laukėte, o žinutė neprašo nei pinigų, nei kodų, nei ko nors spausti.
+      - text: Sukčiai. Visos tokios žinutės netikros.
+        why: Ne kiekviena žinutė – apgavystė. Ši nieko iš jūsų neprašo.
+  - question: DI sako, kad laiškas „iš banko“ atrodo tikras. Laiške prašoma prisijungti per nuorodą. Ką darote?
     answers:
-      - text: 'Aprašau jį savais žodžiais: kas skambino, ko norėjo, kuo gąsdino.'
+      - text: Nuorodos nespaudžiu ir skambinu bankui kortelėje nurodytu numeriu.
         right: true
-        why: DI patikrina ir aprašytą skambutį, ne tik žinutę. Patį kodą pasilikite sau.
-      - text: Įrašau kodą į DI, kad jis patikrintų.
-        why: Kodų ir slaptažodžių DI siųsti nereikia. Geriau aprašykite skambutį.
-      - text: Niekaip. DI tikrina tik parašytas žinutes.
-        why: DI patikrina ir skambutį. Aprašykite jį savais žodžiais.
+        why: DI gali suklysti. Bankas pasakys, ar laišką tikrai siuntė.
+      - text: Spaudžiu nuorodą. DI sakė, kad laiškas tikras.
+        why: DI nemato, kas iš tikrųjų išsiuntė laišką. Pasitikrinkite banke.
+

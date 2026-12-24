@@ -2,15 +2,15 @@
 # Verčiant: verčiami žodžiai; atsakymų tvarka, right: ir paveikslėlio failas lieka. Paryškinti žodžiai –
 # šios svetainės mygtukai: rašykite juos taip, kaip jūsų pamokos žingsniai (iš locales/<lang>.json).
 check:
-  - question: Atlikote, ko prašo žingsnis. Ką spaudžiate?
+  - question: Paspaudėte **Atidaryti lt.wikipedia.org** ir pamokos nebematote. Kur ji?
     answers:
-      - text: '**Padariau, toliau** apačioje.'
+      - text: Liko atverta. Paspaudžiu skirtukų mygtuką ir pasirenku pamoką.
         right: true
-        why: Jis pažymi žingsnį ir veda toliau. Užtenka jo vieno.
-      - text: '**Praleisti šį žingsnį**.'
-        why: Jis veda toliau be varnelės. Jis skirtas žingsniui, kurį praleidžiate.
-      - text: Langelį **Padariau** – ir laukiu.
-        why: Langelis tik pažymi žingsnį. Čia niekas nejuda savaime, todėl spauskite **Padariau, toliau**.
+        why: Mygtukas atveria svetainę naujame skirtuke, o pamoka lieka savo skirtuke.
+      - text: Užsidarė. Pradedu iš naujo.
+        why: Niekas neužsidarė. Pamoka laukia savo skirtuke.
+      - text: Ją pakeitė kita svetainė.
+        why: Kita svetainė atsivėrė šalia, naujame skirtuke. Pamoka liko.
   - question: Žingsnis neaiškus, ir jūs įstrigote. Ką darote?
     image:
       src: media/shared/how-to-use/screen.svg
@@ -18,7 +18,7 @@ check:
     answers:
       - text: Viršuje paspaudžiu **Įstrigote?**
         right: true
-        why: Galėsite nusiųsti žingsnį žmogui, kuris gali padėti, arba atsispausdinti visą pamoką.
+        why: Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir kaip nusiųsti žingsnį žmogui.
       - text: Uždarau svetainę. Turbūt kažkas sugedo.
         why: Čia nieko nesugadinsite. Pagalbą rasite viršuje, paspaudę **Įstrigote?**
       - text: Laukiu. Pagalba po kurio laiko pasirodys pati.

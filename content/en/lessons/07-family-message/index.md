@@ -14,7 +14,7 @@
 # write them as your phone shows them. Use a first name that is common in your country.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: "81c215862f63", practice: "549cd1b5d1c2"}
+translatedFrom: {lang: lt, source: "59bdc5cfc329", practice: "549cd1b5d1c2"}
 order: 7
 group: talk
 reviewed: 2026-12-19
@@ -103,7 +103,7 @@ steps:
     text: |
       Delete AI's lines before and after the message (“Here is…”). Write your name at the end. Would you say it this way yourself?
 
-      If yes, send it. Not sending it today? Press **I did it, finish**.
+      If yes, send it. Not sending it today? Press **Finish**.
     image:
       src: media/shared/phone/send.svg
       alt: 'A messaging app on a phone with your text in the field at the bottom. Enlarged on the right: the round send button next to the field is circled.'

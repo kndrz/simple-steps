@@ -1,0 +1,70 @@
+---
+/**
+ * A worked example (`example:` on a step): a message somebody received, what they asked an AI app
+ * and what it answered. Words in the page, drawn as a chat; nothing in it can be pressed, so it
+ * has no key's outline (docs/DESIGN.md, "Keys").
+ */
+import MessageSquare from '@lucide/astro/icons/message-square';
+import Phone from '@lucide/astro/icons/phone';
+import Sparkles from '@lucide/astro/icons/sparkles';
+import { renderInline, renderMarkdown } from '../lib/content';
+import { makeT } from '../lib/i18n';
+import { asset } from '../lib/urls';
+import type { Example } from '../lib/schema';
+
+interface Props {
+  example: Example;
+  /** The language the lesson's words are in. */
+  contentLang: string;
+  source: string;
+  lang: string;
+}
+const { example, contentLang, source, lang } = Astro.props;
+const t = makeT(lang);
+---
+<figure class="example" lang={contentLang}>
+  <figcaption class="visually-hidden" lang={lang}>{t('example.title')}</figcaption>
+  {
+    example.got && (
+      <div class="example-got">
+        <p class="example-from"><MessageSquare class="icon" />{example.got.from}</p>
+        <p set:html={renderInline(example.got.text, contentLang, source)} />
+      </div>
+    )
+  }
+  {
+    example.call && (
+      <div class="example-call">
+        <p class="example-from"><Phone class="icon" />{t('example.call')}</p>
+        {example.call.map((line) =>
+          'me' in line ? (
+            <p class="example-me"><span class="example-who" lang={lang}>{t('example.me')}</span> <span set:html={renderInline(line.me, contentLang, source)} /></p>
+          ) : (
+            <p class="example-them"><span class="example-who" lang={lang}>{t('example.them')}</span> <span set:html={renderInline(line.them, contentLang, source)} /></p>
+          ),
+        )}
+      </div>
+    )
+  }
+  {
+    example.turns && (
+      <div class="example-chat">
+        <p class="example-from"><Sparkles class="icon" />{example.app}</p>
+        {example.turns.map((turn) =>
+          'me' in turn ? (
+            <div class="example-me">
+              <span class="visually-hidden" lang={lang}>{t('example.me')}</span>
+              {turn.image && <img class="example-shot" src={asset(turn.image.src)} alt={turn.image.alt} loading="lazy" decoding="async" />}
+              <Fragment set:html={renderMarkdown(turn.me, contentLang, source)} />
+            </div>
+          ) : (
+            <div class="example-ai">
+              <span class="visually-hidden" lang={lang}>{t('example.ai')}</span>
+              <Fragment set:html={renderMarkdown(turn.ai, contentLang, source)} />
+            </div>
+          ),
+        )}
+      </div>
+    )
+  }
+</figure>

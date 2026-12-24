@@ -36,7 +36,7 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: "922448f2637f", practice: "b0bdc83f71a2"}
+translatedFrom: {lang: lt, source: "b48d7884dcc2", practice: "b0bdc83f71a2"}
 unverified: "Edge's words (Get, Allow, Add extension, Extensions, More actions, Remove from Microsoft Edge, Remove) come from Microsoft's help page (read 2026-12-22), not a real Edge screen; Chrome's words were read on the live store, Google's help pages and Chromium's string files"
 order: 20
 group: internet
@@ -147,7 +147,7 @@ steps:
   - title: Keep it where you can see it
     kind: do
     text: |
-      You added nothing? Press **I did it, next**.
+      You added nothing? Press **Continue**.
 
       At the top right, press the button with a puzzle piece, **Extensions** (1). In the list, press the pin next to the extension's name (2). In Edge the sign may look different.
     image:
@@ -158,7 +158,7 @@ steps:
   - title: Remove an extension
     kind: do
     text: |
-      You added nothing, or you keep it? Press **I did it, next**.
+      You added nothing, or you keep it? Press **Continue**.
 
       Press the button with a puzzle piece again. Next to the extension you want to remove, press the three dots (1).
 

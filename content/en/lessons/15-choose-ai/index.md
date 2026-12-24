@@ -31,7 +31,7 @@
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "c1216781f09a", practice: "60a48f408d7b"}
+translatedFrom: {lang: lt, source: "22ee41651817", practice: "60a48f408d7b"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -145,7 +145,7 @@ steps:
     text: |
       Press **Open copilot.com** and ask exactly the same question. A strip about cookies? Press **Reject**.
 
-      You see “Sign into Copilot”? Press nothing there: stay with ChatGPT and press **I did it, finish**. Otherwise choose the app whose answer you understood at once.
+      You see “Sign into Copilot”? Press nothing there: stay with ChatGPT and press **Finish**. Otherwise choose the app whose answer you understood at once.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: The same question, ringed at the top, with arrows to two phones. Each shows a different answer. Neither one is marked. You choose.

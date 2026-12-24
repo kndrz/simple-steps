@@ -14,7 +14,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Viename ekrane – vienas žingsnis. **Toliau** veda pirmyn, **Atgal** – vienu žingsniu atgal.
   - Paveikslėlis per mažas? Paspauskite jį – atsivers per visą ekraną.
-  - Įstrigote? Viršuje paspauskite **Įstrigote?** – galėsite nusiųsti žingsnį kam nors arba atsispausdinti pamoką.
+  - Įstrigote? Viršuje paspauskite **Įstrigote?** – rasite paruoštą klausimą DI arba nusiųsite žingsnį žmogui.
   - Svetainė prisimena, kur sustojote. Paskyros nereikia.
   - Čia nieko nesugadinsite. Spauskite drąsiai.
 explain:
@@ -45,17 +45,12 @@ steps:
     image:
       src: media/lt/00-how-to-use/2.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į geltoną mygtuką „Toliau“ ekrano apačioje. Šalia jo apibrėžtas mygtukas „Atgal“.
-  - title: Pažymėkite „Padariau“
-    kind: do
+  - title: Skrituliukai rodo, kur esate
+    kind: read
     text: |
-      Kai atliksite žingsnį, paspauskite langelį **Padariau**: jame atsiras varnelė. Pabandykite dabar: paspauskite langelį po šiuo tekstu.
+      Viršuje esantys skrituliukai – tai pamokos žingsniai. Geltonas – žingsnis, kuriame esate. Žali – jau praeiti.
 
-      Apačioje **Padariau, toliau** pažymi žingsnį ir veda toliau: užtenka jo vieno. **Praleisti šį žingsnį** veda toliau be varnelės.
-    image:
-      src: media/lt/00-how-to-use/3.webp
-      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į langelį „Padariau“. Jis dar tuščias.
-      marked: [Padariau]
-    tip: Skrituliukai viršuje rodo kiekvieną žingsnį. Žalias su varnele – padaryta. Pilkas – praleista ar perskaityta. Tuščias – dar nematyta.
+      Žingsnį atlikote? Spauskite **Toliau**. Taip svetainė jį pažymi.
   - title: Padidinkite paveikslėlį
     kind: do
     text: |
@@ -83,7 +78,7 @@ steps:
     text: |
       Ekrano viršuje yra mygtukas **Įstrigote?**
 
-      Paspaudę jį galėsite nusiųsti žingsnį žmogui, kuris gali padėti, arba atsispausdinti visą pamoką.
+      Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir kaip nusiųsti žingsnį žmogui.
     image:
       src: media/lt/00-how-to-use/6.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į mygtuką „Įstrigote?“ ekrano viršuje, dešinėje.
