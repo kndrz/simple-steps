@@ -1,74 +1,22 @@
-# "Try it" and "Check yourself" for lesson 24 (docs/LESSONS.md, "Try it").
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:) and icon:. The name Ana is made up.
-try:
-  step: 1
-  screen: messages
-  words:
-    title: Ana
-    placeholder: Message
-    messages:
-      - id: ask
-        text: Are the flowers out yet? Send me a photo!
-    photo:
-      icon: flower-2
-      name: A flower in a pot
-  tasks:
-    - do: tap
-      target: camera
-      show: chat
-      ask: Press the camera sign next to the box.
-      feedback:
-        right: The camera is open.
-        again: The camera sign is next to the box, before the round arrow.
-        hint: Press the small camera between the box and the round arrow.
-    - do: tap
-      target: shutter
-      show: camera
-      ask: Take the photo. Press the big round button.
-      feedback:
-        right: Photo taken. Now the phone asks whether to keep it.
-        again: The big round button is under the picture, in the middle.
-        hint: Press the white circle under the flower.
-    - do: tap
-      target: use
-      show: check
-      ask: Keep the photo. Press the check mark.
-      feedback:
-        right: The photo is in the box, ready to send.
-        again: The check mark is the white circle in the middle. The cross would throw the photo away.
-        hint: Press the white circle with the tick.
-    - do: tap
-      target: send
-      show: chosen
-      ask: Send it. Press the round arrow next to the photo.
-      feedback:
-        right: Sent. In a real chat, Ana would see your photo now.
-        again: The round arrow is right next to the photo.
-        hint: Press the dark circle with the arrow.
-  done:
-    text: 'You took a photo and sent it. Next, for real on your own phone: first the camera, then a chat.'
-    show: sent
-
+# "Check yourself" for lesson 24 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
+# to judge. Translating: translate the words, keep the order of the answers and right:.
+# No Try it screen: the learner takes and sends a photo on their own phone (steps 2-4).
 check:
-  - question: What does the circled button do?
-    image:
-      src: media/shared/basics/camera-shutter.svg
-      alt: A camera app on a phone, showing a flower in a pot. The big round button at the foot is circled.
+  - question: A technician asks for a photo of the boiler's label. Which one do you send?
     answers:
-      - text: It takes the photo.
+      - text: The whole boiler, from far away.
+        why: From far away the numbers on the label are too small. Take the label itself, up close.
+      - text: The label up close, every number sharp.
         right: true
-        why: Press it once, holding the phone still.
-      - text: It opens the photos you have taken.
-        why: That is the small picture next to it.
-      - text: It turns the camera to face you.
-        why: That is the round arrows on the right.
-  - question: Which photo is worth sending?
-    image:
-      src: media/shared/ai/blur-or-sharp.svg
-      alt: Two phones with a photo of a label. On the left the photo is blurred. On the right it is sharp, the label is lit and fits in the picture.
+        why: The technician can read the model and the number, and knows what to bring.
+      - text: The label with the flash shining on the numbers.
+        why: The glare hides the numbers. Take it again with the phone tilted a little.
+  - question: The shadow of your hand falls on the amount on a bill. What do you do?
     answers:
-      - text: The one on the right, the sharp one.
+      - text: I take the photo again, closer to the window.
         right: true
-        why: Every letter and number can be read.
-      - text: The one on the left, the blurred one.
-        why: Nobody can read a blurred photo. Take it again, holding the phone still.
+        why: In good light the shadow goes, and the amount can be read.
+      - text: I send it. Maybe it can be read.
+        why: In a shadow, numbers are easy to misread. Better to take it again.
+      - text: I make the screen brighter.
+        why: A brighter screen does not fix the photo. Take it again in a brighter place.
