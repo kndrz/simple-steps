@@ -9,6 +9,13 @@ forks should read **Changed** and **Removed** before pulling).
 
 ### Changed
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
+- Lessons 12 and 26 read more plainly (beginner walk, round 8). Lesson 12: the sample step says what to do
+  first, the own-message step says to skip it when there is no strange message, "call the bank, then the police"
+  stands as a warning in the step, and the test's message is not only from a child. Lesson 26: step 3 asks for the
+  screenshot that step 4 needs, a phone is told how to paste, the step texts are whole sentences, and the spam
+  folder is called by its Gmail name.
+  Forks: lesson 12's country places are now `step 7 warning` (the police number) and `step 7 tip`; the old
+  `step 4 tip` pointed at another step. Update your `country:`/`countryChecked:` to match.
 - Lesson 28: Android and iPhone each see only their own menu line and drawing (steps 3 and 5 per phone).
   Saved ticks follow the new steps (migration `1766801300_devices_28`).
 - **A lesson for phones only, read on a computer** (lesson 24, the camera): the line after a step that goes to
@@ -76,6 +83,17 @@ forks should read **Changed** and **Removed** before pulling).
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
   Rules `first-visit` and the Open key's name in the text: the Open key names the cookie window
   itself and stands under the words.
+- The camera on the "messages" practice screen (`photo:` in a Try it's words, the parts `camera`,
+  `shutter` and `use`, the states `camera`, `check` and `chosen`): no lesson has used it since
+  lesson 24 moved to the new format. Forks: drop `practice.parts.camera`, `shutter` and `use` from
+  `locales/`.
+- Leftovers of the checker rules the new lesson shape dropped (`touch`, `skip-in-tip`, `may-lack`,
+  `mac-keys`): the word lists `meta.touchWords`, `meta.skipWords` and `meta.lackWords`, and
+  `src/lib/in-sight.ts`, which nothing called. Forks: drop the three lists from `locales/`.
+- Words of keys the step page no longer shows: `player.didIt`, `player.skip`, `player.skipHint`,
+  `player.praise` and `player.toTest`. Forks: drop them from `locales/`.
+- The `lessons:check` hint "done in another app and the lesson has no Try it": the new lesson
+  shape has no Try it, so it fired on every new lesson (36, 37 and the rewrites).
 
 ### Changed
 - Lessons 12 and 26 ask which device you have. A computer gets its own steps and pictures (paste with Ctrl and V,

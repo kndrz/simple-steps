@@ -35,19 +35,20 @@ short:
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/second-opinion.svg
-  alt: Už durų laukia nepažįstamasis su kepure – jis matyti pro durų langelį. Viduje žmogus su klausimu prieš atidarydamas rodo raštelį pagalbininkui.
+  alt: Už durų laukia nepažįstamasis su kepure – jis matyti pro durų langelį. Viduje žmogus su klausimu prieš atidarydamas rodo raštelį kaimynui.
   lines:
-    - Kažkas už durų pasakoja istoriją apie pinigus. Prieš atidarydami parodote raštelį kaimynui.
+    - Už durų kažkas prašo pinigų ir pasakoja graudžią istoriją. Prieš atidarydami pasitariate su kaimynu.
     - 'Kaimynas tokių matė daug ir parodo ženklus: skubinimą, keistą nuorodą, prašymą mokėti.'
     - Kas iš tikrųjų stovi už durų, nemato ir kaimynas. Kartais jis suklysta.
     - Todėl kai kalba apie pinigus, bankui vis tiek paskambinate patys.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  step 4 tip: 'where to report a scam in Lithuania: the cyber security centre 1843, 112, epolicija.lt'
+  step 7 warning: the police number, 112
+  step 7 tip: 'where to report a scam in Lithuania: the cyber security centre 1843, epolicija.lt'
 steps:
   - title: Pažiūrėkite, kaip DI atpažįsta sukčius
     kind: read
-    text: Štai ką DI pasakė apie keistą žinutę.
+    text: Žmogus įklijavo keistą žinutę ir paklausė DI. Štai ką DI atsakė.
     example:
       app: ChatGPT
       got:
@@ -68,7 +69,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Pradžioje DI pasakys, ar tai sukčiai, ir kodėl.
+      Pirmiausia išbandykite su pavyzdine žinute. DI pasakys, ar tai sukčiai, ir paaiškins kodėl.
     there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Gavau šią žinutę. Ar tai sukčiai?
@@ -77,13 +78,13 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Meniu neatsirado? Bakstelėkite laukelį vieną kartą, tada vėl palaikykite pirštą.
+    tip: Meniu neatsirado? Bakstelėkite laukelį vieną kartą, tada vėl palaikykite pirštą. Rodyklė dešinėje atsiranda tik įklijavus tekstą.
   - title: Dabar paklauskite patys
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Pradžioje DI pasakys, ar tai sukčiai, ir kodėl.
+      Pirmiausia išbandykite su pavyzdine žinute. DI pasakys, ar tai sukčiai, ir paaiškins kodėl.
     there: Ten spustelėkite laukelį, paspauskite Ctrl ir V („Mac“ – Cmd ir V), tada rodyklę.
     prompt: |
       Gavau šią žinutę. Ar tai sukčiai?
@@ -96,7 +97,9 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Raskite keistą žinutę ir padarykite jos ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
+      Raskite keistą žinutę ir padarykite ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
+
+      Tokios žinutės dabar neturite? Praleiskite šį žingsnį.
     prompt: Ar tai sukčiai? Kas čia įtartina ir ką man daryti?
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ir kopiją. Įklijuokite klausimą, tada rodyklę.
     image:
@@ -104,13 +107,15 @@ steps:
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Keistos žinutės dabar neturite? Praleiskite šį žingsnį ir sugrįžkite, kai gausite. Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
+    tip: Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
   - title: Dabar – jūsų žinutė
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Raskite keistą žinutę ir padarykite jos ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
+      Raskite keistą žinutę ir padarykite ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
+
+      Tokios žinutės dabar neturite? Praleiskite šį žingsnį.
     prompt: Ar tai sukčiai? Kas čia įtartina ir ką man daryti?
     there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), kopiją. Įklijuokite klausimą, tada rodyklę.
     image:
@@ -118,28 +123,29 @@ steps:
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Keistos žinutės dabar neturite? Praleiskite šį žingsnį ir sugrįžkite, kai gausite. Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
+    tip: Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
   - title: Dabar – jūsų žinutė
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Raskite keistą laišką ar žinutę ir padarykite jos ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
+      Raskite keistą laišką ar žinutę ir padarykite ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
+
+      Tokios žinutės dabar neturite? Praleiskite šį žingsnį.
     there: Ten įklijuokite kopiją, parašykite **Ar tai sukčiai?** (1), tada rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Keistos žinutės dabar neturite? Praleiskite šį žingsnį ir sugrįžkite, kai gausite. „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd. Prašo prisijungti? Tinka nemokama paskyra.
+    tip: „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd. Prašo prisijungti? Tinka nemokama paskyra.
   - title: Prašo pinigų? Paskambinkite patys
     kind: read
     text: |
       DI kartais suklysta. Prieš mokėdami paskambinkite bankui ar įmonei. Numerį raskite ant savo kortelės arba oficialioje svetainėje, ne žinutėje.
-
-      Jau sumokėjote ar pasakėte kodą? Iškart skambinkite bankui.
+    warning: Jau sumokėjote ar pasakėte kodą? Iškart skambinkite bankui, paskui – policijai 112.
     image:
       src: media/shared/safety/call-back.svg
       alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriuo šis numeris renkamas.
-    tip: Lietuvoje apie netikrą žinutę ar svetainę galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843. Jei praradote pinigų, skambinkite 112 arba praneškite svetainėje epolicija.lt.
+    tip: Lietuvoje apie netikrą žinutę ar svetainę galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843. Jei praradote pinigų, apie tai galite pranešti ir svetainėje epolicija.lt.
 ---
 DI – tai antra nuomonė per minutę. Sprendžiate vis tiek jūs.

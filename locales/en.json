@@ -12,14 +12,11 @@
     "appWords": "text message, sms, notification*",
     "goWords": "open, go to, visit",
     "sameWords": "sms",
-    "touchWords": "hold a finger, hold your finger, with your finger, with a finger, swipe, camera",
     "computerWords": "computer, computers, mouse, ctrl",
     "hardWords": "above all = most important, by default = unless you change it, another name = a different name, carry on = continue, carrying on = continuing, answer for = be responsible for, send it on = forward it, tidy = clean up, your own case = your situation, dull = boring, odd = strange, neat = clear, in the notice = in the notification",
     "cookieWindows": "chatgpt.com = Reject non-essential, google.com = Reject all, gemini.google.com = Reject all + Read more, chromewebstore.google.com = Reject all, copilot.com = Reject, claude.ai = Reject",
     "offWords": "switch off, switch it off, switch them off, turn off, turn it off, turn them off, untick",
     "phoneWords": "phone, phones",
-    "skipWords": "skip this step, skip, go to the next step, go on to the next step, go to step, go on to step, just read",
-    "lackWords": "microphone",
     "countryWords": "",
     "textBudget": "220",
     "textBudgetStrict": "true",
@@ -171,12 +168,8 @@
     "play": "Play",
     "pause": "Pause",
     "videoError": "The video did not load. The text below tells you the same thing.",
-    "didIt": "I did it",
     "didItNext": "Continue",
     "didItFinish": "Finish",
-    "skip": "Skip this step",
-    "skipHint": "Goes on without ticking this step.",
-    "praise": "Good.",
     "zoom": "Make the picture bigger",
     "zoomWhole": "Show the whole picture",
     "zoomTitle": "Enlarged picture",
@@ -188,8 +181,7 @@
       "tabs": "tabs",
       "app": "another app",
       "tip": "tip"
-    },
-    "toTest": "Check yourself"
+    }
   },
   "comeBack": {
     "text": "Keep this lesson open, then come back here.",
@@ -340,9 +332,6 @@
       "off": "Off",
       "box": "Message box",
       "send": "Send",
-      "camera": "Camera",
-      "shutter": "Take the photo",
-      "use": "Use photo",
       "ticked": "Ticked",
       "unticked": "Not ticked"
     },

@@ -12,14 +12,11 @@
     "appWords": "sms, pranešim*",
     "goWords": "atidaryk*, atsidaryk*, atverk*, atsiverk*, eik*, nueik*, užeik*, apsilank*",
     "sameWords": "sms",
-    "touchWords": "palaikykite pirštą, palaikyti pirštą, pirštu, perbrauk*, fotoaparat*, kamer*",
     "computerWords": "kompiuter*, pele, pelės, ctrl",
     "hardWords": "jungiatės = prisijungiate, jungiasi = prisijungia",
     "cookieWindows": "chatgpt.com = Atmesti nebūtinus, forumcinemas.lt = Atmesti, google.com = Atmesti viską, gemini.google.com = Atmesti viską + Skaityti daugiau, chromewebstore.google.com = Atmesti viską, copilot.com = Reject, claude.ai = Reject",
     "offWords": "išjunk*, nuimkite varnel*, atžymėk*",
     "phoneWords": "telefon*",
-    "skipWords": "praleiskite, šį žingsnį praleiskite, eikite prie, eikite į, pereikite prie, tik perskaitykite, šį ir kitą žingsnį tik perskaitykite",
-    "lackWords": "mikrofon*",
     "countryWords": "lietuv*, lithuan*, vilni*, kaun*, klaipėd*, šiauli*, panevėž*, alyt*, marijampol*, utena, utenos, palang*, trakai, trakų, druskinink*, nering*, birštona*, dusetos, dusetose, kėdaini*, telši*, tauragė*, ukmerg*, jonav*, visagin*, anykšči*, molėt*, zarasai, zarasų, mažeiki*, žemaiti*, aukštaiti*, dzūkij*, suvalkij*, kuršių nerij*, gedimin*, cepelin*, šaltibarš*, kibin*, kugeli*, skiland*, vėdar*, balandėli*, šakoti*, šimtalap*, kastinys, koldūn*, varškėči*, maximos, rimi, norfa, senukai, senukų, varle, pigu, barbora, topocentr*, eurovaistin*, swedbank*, luminor, citadele, paysera, telia, smart-id, epaslaug*, regitr*, sodra, sodros, vdai, registrų centr*, esveikat*, ignitis, lrt, delfi, omniva, litai, litų, litas, joninės, joninių, užgavėn*, vėlinės, vėlinių, kūčios, kūčių, kaziuk*, jonas, jono, jonui, petras, antanas, kazys, juozas, vytautas, algirdas, mindaugas, rimantas, saulius, arūnas, giedrius, žygimantas, andrius, tadas, aurimas, kęstutis, vaidas, vidmantas, rokas, dovydas, ignas, domantas, nojus, marius, ona, onutė, aldona, rasa, rūta, asta, birutė, danutė, aušra, eglė, giedrė, jūratė, gintarė, agnė, indrė, gabija, austėja, ugnė, kotryna, milda, vida, laima, genovaitė, stasė, daiva, jurgita, živilė, aistė, sigita, vilija, ieva, *auskas, *auskienė, *auskaitė, *evičius, *avičius, *aitienė, *iūtė, *aitė, plungė, plungės, plungėje, plungiškiai, labas, labą, ačiū, sveiki, paulius, matas, justas, karolis, laurynas, povilas, valdas, ramūnas, nerijus, evaldas, audrius, egidijus, remigijus, donatas, stasys, kazimieras, jokūbas, augustas, kajus, herkus, pijus, vilius, algis, edvinas, deividas, domas, gediminas, nijolė, danguolė, janina, ramunė, vilma, saulė, urtė, kamilė, smiltė, viltė, elzė, gabrielė, jolanta, vaida, marytė, jadvyga, kretinga*, radvilišk*, biržai, biržų, rokišk*, kelmė*, šilut*, prienai, raseini*, kupišk*, pasval*, jonišk*, kaišiador*, elektrėn*, gargžd*, šalčinink*, švenčion*, ignalin*, varėn*, lazdij*, vilkavišk*, šakiai, jurbark*, skuod*, širvint*, pakruoj*, nida, nidoje, kernav*, rumšišk*, nemun*, antakalni*, žirmūn*, fabijonišk*, pašilaiči*, šeškin*, karolinišk*, žvėryn*, užupi*, žaliakalni*, šilaini*, aleksot*, iki, aibė, gintarinė vaistinė, benu, pildyk, ežys, tele2, venipak, lp express, trafi, vmi, užimtumo tarnyb*, 15min, lrytas, tiketa, forum cinemas, skelbiu, autoplius, aruodas, kūčiuk*, šaltien*, *aitis, *inskas, *aitytė, *evičiūtė",
     "textBudget": "240",
     "textBudgetStrict": "true",
@@ -171,12 +168,8 @@
     "play": "Paleisti",
     "pause": "Pristabdyti",
     "videoError": "Vaizdo įrašo įkelti nepavyko. Žemiau esantis tekstas pasako tą patį.",
-    "didIt": "Padariau",
     "didItNext": "Toliau",
     "didItFinish": "Baigti",
-    "skip": "Praleisti šį žingsnį",
-    "skipHint": "Eina toliau, šio žingsnio nepažymėjus.",
-    "praise": "Gerai.",
     "zoom": "Padidinti paveikslėlį",
     "zoomWhole": "Rodyti visą paveikslėlį",
     "zoomTitle": "Padidintas paveikslėlis",
@@ -188,8 +181,7 @@
       "tabs": "skirtukai",
       "app": "kita programėlė",
       "tip": "patarimas"
-    },
-    "toTest": "Pasitikrinkite"
+    }
   },
   "comeBack": {
     "text": "Palikite šią pamoką atvertą, tada grįžkite čia.",
@@ -340,9 +332,6 @@
       "off": "Išjungta",
       "box": "Žinutės laukelis",
       "send": "Siųsti",
-      "camera": "Kamera",
-      "shutter": "Fotografuoti",
-      "use": "Naudoti nuotrauką",
       "ticked": "Pažymėta",
       "unticked": "Nepažymėta"
     },
