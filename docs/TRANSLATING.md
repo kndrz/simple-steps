@@ -153,7 +153,7 @@ device (no JavaScript), `android`, `iphone` and `computer`. `{site}` is the site
 shows it (a lesson's `open: {name: Google}`, else the address), so write the label to take any name
 ("Switch to the {site} tab:", in Lithuanian „Perjunkite į „{site}“ skirtuką:“). `{icon}` is a small
 drawing of the tabs key: put it where the key's name stands in your sentence. The app's label
-starts with its condition ("If you opened another app:", „Jei atidarėte kitą programėlę:“): the
+starts with its condition ("If you opened another app:", „Jei atidarėte kitą programą:“): the
 step has already said what to do, and this line is only for the learner who left. Write "this
 lesson" as the learner finds it among the tabs: its tab is named by `player.tabTitle` below.
 

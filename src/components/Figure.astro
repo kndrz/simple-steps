@@ -27,6 +27,16 @@ const { src, alt, lang, credit, contentLang } = Astro.props;
 const t = makeT(lang);
 const size = imageSize(`public/${src}`); // so the page does not jump when the picture loads
 const { crop, keep, spread, mark } = size ? phoneCrop(`public/${src}`) : { crop: null, keep: null, spread: false, mark: undefined };
+// A big photo-like picture also comes as 800 and 1000 px copies for phones (made at build time,
+// scripts/lib/small-pictures.mjs): 800 for a 2x phone, 1000 for a ~2.6x one (412 px wide).
+// Not with a phone window (`crop`): that shows the whole file.
+const raster = size && !crop && /\.(webp|png|jpe?g)$/i.test(src);
+const copies = raster ? [800, 1000].filter((w) => w <= size.width * 0.85) : [];
+const srcset = copies.length
+  ? [...copies.map((w) => `${asset(src.replace(/(\.\w+)$/, `-${w}w$1`))} ${w}w`), `${asset(src)} ${size?.width}w`].join(', ')
+  : undefined;
+// On a phone the picture is the screen minus the page margins (about 20 px a side).
+const sizes = copies.length ? `(max-width: 450px) calc(100vw - 40px), ${size?.width}px` : undefined;
 // Ids for the link's name and description: counted per page, so two pictures never share one.
 const page = Astro.locals as { figures?: number };
 page.figures = (page.figures ?? 0) + 1;
@@ -41,7 +51,7 @@ const id = `figure-${page.figures}`;
     aria-labelledby={`${id}-key`}
     aria-describedby={`${id}-alt`}
   >
-    <img id={`${id}-alt`} src={asset(src)} alt={alt} width={size?.width} height={size?.height} loading="eager" decoding="async" />
+    <img id={`${id}-alt`} src={asset(src)} srcset={srcset} sizes={sizes} alt={alt} width={size?.width} height={size?.height} loading="eager" decoding="async" />
     {
       crop && keep && size && (
         <svg

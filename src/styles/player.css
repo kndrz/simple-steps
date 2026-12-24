@@ -405,7 +405,7 @@ html.has-bottom-keys {
    practice, before the step's words (src/components/ComeBack.astro). ---- */
 /* Slim on every screen (look round 3: 230px tall on a laptop; polish board 2026-12-24: the whole
    first screen at 360 × 640, the step's first order under Back / Next): one short line in bold, and
-   under it two small keys side by side, as wide as their words. About 130px on a 360px phone. */
+   under it two small keys side by side, as wide as their words. About 150px on a 360px phone. */
 .come-back {
   margin: 0 0 var(--s-4);
   padding: var(--s-2) var(--s-3);
@@ -858,9 +858,8 @@ html.has-bottom-keys {
   .come-back {
     margin-bottom: var(--s-3);
   }
-  /* 48px, the smallest anything pressable may be: the card is a side note, the step's keys stay 64px. */
   .come-back-keys .button {
-    min-height: 2.4rem;
+    min-height: 2.8rem;
   }
   /* "Open gmail.com" and its way back, tight like the come-back card: the key's words on one line
      on a 360px phone, the way back in two. */

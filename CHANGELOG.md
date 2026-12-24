@@ -8,8 +8,15 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
-- **"Stuck?" on a computer** gives screenshot keys that save a file (Windows and Print Screen; Shift, Cmd and 3 on a
-  Mac): the old ones kept the picture only on the clipboard, and copying the question next erased it.
+- **A lesson for phones only, read on a computer** (lesson 24, the camera): the line after a step that goes to
+  another app now says to do it on the phone and keep the lesson open on the computer (new `wayBack.app.phoneOnly`),
+  not to press the browser at the bottom of the computer's screen. Lithuanian says „programa“ and „piktograma“ on a
+  computer. The come-back card's keys stay 56px on a phone, and a test holds the step's first line in sight with it
+  open. Forks: translate `wayBack.app.phoneOnly`.
+- A step with words to copy and no Open key after them draws its **Copy** key amber, so the screen shows which key is next.
+- The lines after an Open key are numbered only after a numbered key (lesson 28's computer steps began a list at 3).
+- In a lesson for phones only, read on a computer, a step's **Copy** key stays plain and Next takes the amber: the
+  words are copied on the phone. The come-back card reads „Palikite šią pamoką atvertą, tada grįžkite čia.“
 - **Clearer level names.** The third level was called "New to AI" (lt "DI naujokams") but also holds lessons with
   no AI, such as browser extensions, so it is now **Confident steps** (lt "Drąsesni žingsniai"). The second level,
   **Everyday** (lt "Kasdien", which read as an adverb), is now **Everyday basics** (lt "Kasdieniai reikalai"). The summaries follow.
@@ -103,6 +110,8 @@ forks should read **Changed** and **Removed** before pulling).
 - **Lesson 39: find your way with your phone** (level Everyday, topic Everyday life, Android and iPhone).
   The maps app already on the phone: search a place you know, directions, how you travel, Start, the
   first line. New wordless drawings in `public/media/shared/maps/` and `public/media/shared/shop/`.
+- Phones get 800 and 1000 px copies of each big step picture (made at build time, `public/`
+  unchanged): on a phone, lesson 0's pictures drop from about 70 KB to about 30 to 45 KB each, and look the same.
 - Every page preloads the font files its own text needs, so on slow mobile data the text no
   longer jumps when the font arrives (build step, no change to the look).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
@@ -1292,6 +1301,7 @@ forks should read **Changed** and **Removed** before pulling).
 - The question before a printed card's progress is added ("Add the progress from this card? Nothing
   is deleted.") is blue, not the red that means careful.
 - A compare list with a long web address no longer scrolls sideways when the text is twice as big.
+- The screenshot in a worked example no longer loads late and pushes the words below it down.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag
