@@ -60,9 +60,15 @@ forks should read **Changed** and **Removed** before pulling).
   itself and stands under the words.
 
 ### Changed
+- Lessons 12 and 26 ask which device you have. A computer gets its own steps and pictures (paste with Ctrl and V,
+  and the screenshot is pasted before the question is typed, so it is not lost); Android and iPhone each see only
+  their own menu. Lesson 12's own-message step links to the screenshot lesson. Saved ticks follow the new steps.
 - **Lessons 15 and 21, after a walk:** 15 step 2 names the next lesson without stacked quotes; 21 step 1 pairs each
   browser with its AI („Edge“ – „Copilot“, „Chrome“ – „Gemini“), and steps 9 and 10 say what to do when that browser
   isn't the one in use.
+- **A cookie window with a key on the way names both keys** under the Open key: "A window about cookies?
+  Press **Reject all**. Not there yet? Press **Read more** first." (`meta.cookieWindows` after ` + `, new
+  string `open.cookiesVia`). Before, only the first key was said, and a phone shows Google's Read more first.
 - **The English template names no other country's people, towns or dishes**: each language may list
   such words in `meta.countryWords` (Lithuanian does: first names, towns, dishes, shops, banks,
   national apps), and a unit test fails when an English lesson, page, email or UI string uses one

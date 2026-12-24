@@ -198,6 +198,7 @@
     "button": "Atidaryti {address}",
     "opens": "Atsivers naujame skirtuke.",
     "cookies": "Langas apie slapukus? Paspauskite {key}.",
+    "cookiesVia": "Langas apie slapukus? Paspauskite {key}. Tokio mygtuko dar nėra? Pirma paspauskite {via}.",
     "named": "Atidaryti „{name}“"
   },
   "wayBack": {
