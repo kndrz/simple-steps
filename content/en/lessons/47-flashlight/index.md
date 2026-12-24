@@ -14,7 +14,7 @@ status: published
 order: 32
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "ca13caadfd09", practice: "2aa33bd8c542"}
+translatedFrom: {lang: lt, source: "627ae35d6d90", practice: "2aa33bd8c542"}
 title: Turn on the flashlight on your phone
 summary: A dark stairwell, or keys dropped under the car seat? Your phone has a flashlight, and you turn it on in two seconds.
 minutes: 2
@@ -39,7 +39,7 @@ steps:
     only: [android]
     away: none
     text: |
-      Swipe your finger down from the very top of the screen (1). Press the flashlight sign (2). Press it again to turn it off.
+      Swipe your finger down from the very top of the screen (1). Press the flashlight sign (2). Press it again to turn it off. Swipe up to close the panel.
     image:
       src: media/shared/basics/torch-android.svg
       alt: 'Two Android phones. 1: the top of the screen and an arrow down are outlined. 2: in the dark panel that opened, the key with a flashlight sign is outlined.'
@@ -49,10 +49,10 @@ steps:
     only: [iphone]
     away: none
     text: |
-      Swipe your finger down from the top right corner (1). Press the flashlight sign (2). Press it again to turn it off.
+      Swipe your finger down from the top right corner (1). With a round button at the bottom, swipe up instead. Press the flashlight sign (2). Press it again to turn it off. Press an empty spot to close the panel.
     image:
       src: media/shared/basics/torch-iphone.svg
       alt: 'Two iPhones. 1: the top right corner of the screen and an arrow down are outlined. 2: in the panel that opened, the round key with a flashlight sign is outlined.'
-    tip: 'An iPhone with a round button at the bottom? Swipe up from the bottom of the screen. On the locked screen, the flashlight sign is at the bottom left: press and hold it.'
+    tip: 'On the locked screen, the flashlight sign is at the bottom left: press and hold it.'
 ---
 The light stays on until you turn it off, and it uses up the battery. Not needed? Turn it off at once.

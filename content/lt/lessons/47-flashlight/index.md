@@ -37,7 +37,7 @@ steps:
     only: [android]
     away: none
     text: |
-      Braukite pirštu nuo pat ekrano viršaus žemyn (1). Paspauskite žibintuvėlio ženklą (2). Išjungsite paspaudę jį dar kartą.
+      Braukite pirštu nuo pat ekrano viršaus žemyn (1). Paspauskite žibintuvėlio ženklą (2). Išjungsite paspaudę jį dar kartą. Skydelį uždarysite braukę aukštyn.
     image:
       src: media/shared/basics/torch-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžtas ekrano viršus ir rodyklė žemyn. 2 – tamsiame skydelyje apibrėžtas mygtukas su žibintuvėlio ženklu.'
@@ -47,10 +47,10 @@ steps:
     only: [iphone]
     away: none
     text: |
-      Braukite pirštu žemyn nuo viršutinio dešiniojo kampo (1). Paspauskite žibintuvėlio ženklą (2). Išjungsite paspaudę jį dar kartą.
+      Braukite pirštu žemyn nuo viršutinio dešiniojo kampo (1). Su apvaliu mygtuku apačioje – braukite aukštyn. Paspauskite žibintuvėlio ženklą (2). Išjungsite paspaudę jį dar kartą. Skydelį uždarysite paspaudę tuščią vietą.
     image:
       src: media/shared/basics/torch-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžtas viršutinis dešinysis ekrano kampas ir rodyklė žemyn. 2 – skydelyje apibrėžtas apvalus mygtukas su žibintuvėlio ženklu.'
-    tip: '„iPhone“ su apvaliu mygtuku apačioje? Braukite aukštyn nuo ekrano apačios. Užrakintame ekrane žibintuvėlio ženklas yra apačioje kairėje: paspauskite jį ir palaikykite.'
+    tip: 'Užrakintame ekrane žibintuvėlio ženklas yra apačioje kairėje: paspauskite jį ir palaikykite.'
 ---
 Šviesa dega, kol ją išjungsite, ir eikvoja akumuliatorių. Nebereikia? Išjunkite iš karto.
