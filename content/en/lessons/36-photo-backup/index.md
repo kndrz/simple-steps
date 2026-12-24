@@ -11,6 +11,9 @@
 #   says Sync this iPhone. Status: in Photos, tap Collections, then the account button at the top right
 #   (https://support.apple.com/108782, https://support.apple.com/guide/icloud/mm7e90c1ba48). "When you delete photos
 #   and videos on one device, they're deleted everywhere"; Recently Deleted keeps them 30 days.
+# - Where deleted photos wait: Android, "At the bottom, tap Collections", "Trash", "Restore"; "permanently deleted after
+#   30 days" (https://support.google.com/photos/answer/9343482). iPhone: Collections, Utilities, Recently Deleted,
+#   Recover; "stays there for 30 days" (https://support.apple.com/124460). Read 2026-12-24.
 # - The amount of free space and paid plans are left out on purpose.
 # Translating: name the Google Photos app as its label reads under the icon on a phone in your language (in
 # English: Photos, not "Google Photos"); keep the pinwheel tip. Take the words of Google Photos and of the iPhone in your language from the same help pages
@@ -106,6 +109,6 @@ steps:
       unmarked: {Photos: earlier}
     tip: 'The copies upload while the phone is on Wi-Fi. Look again in a few hours: it will say done.'
 ---
-A photo deleted on the phone also goes from the backup. One deleted by mistake can still be brought back for 30 days.
+A photo deleted on the phone also goes from the backup. One deleted by mistake can still be brought back for 30 days: in the **Photos** app, press **Collections**, then **Trash** on an Android phone or **Recently Deleted** on an iPhone.
 
 On a new phone, sign in to the same Google or Apple account: the photos come back by themselves.
