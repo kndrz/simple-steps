@@ -182,10 +182,13 @@ export function continueHref(lessonHref: string, { status, view }: LessonView): 
 /**
  * The one "next lesson" rule: home's giant key, the marker in every lesson list and the end of a
  * lesson all name the same one. It follows the learner along the walking order (`walk`: the lessons
- * with steps, as content.ts › walkFor gives them): the lesson they changed last when it is not
- * finished (they go on with it), else the first one after it that is not finished, going round to
- * the start of the order at its end. None while nothing is begun (a first-time visitor picks
- * themselves) and none when everything is finished.
+ * with steps, as content.ts › walkFor gives them). Without `from`: the lesson under way (begun,
+ * not finished) they changed last, as "My progress" continues it (lessonToContinue; a tie, after a
+ * card restore or with records that have no date, goes to the first in the order); with none under
+ * way, the first one after the lesson they changed last that is not finished, going round to the
+ * start of the order at its end. With `from` (the end of a lesson): the first not finished from
+ * there. None while nothing is begun (a first-time visitor picks themselves) and none when
+ * everything is finished.
  */
 export function nextLessonId(
   walk: readonly { id: string }[],
@@ -195,6 +198,12 @@ export function nextLessonId(
   from?: string,
 ): string | undefined {
   const changed = (id: string) => progress[id]?.updatedAt ?? '';
+  if (from === undefined) {
+    let going: string | undefined;
+    for (const l of walk)
+      if (begun(progress[l.id]) && !finished(l.id) && (going === undefined || changed(l.id) > changed(going))) going = l.id;
+    if (going !== undefined) return going;
+  }
   let at = from === undefined ? -1 : walk.findIndex((l) => l.id === from);
   if (from === undefined)
     walk.forEach((l, i) => {

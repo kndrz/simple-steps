@@ -160,6 +160,26 @@ describe('the one next lesson', () => {
     expect(nextLessonId(walk, p, done('a', 'b', 'c', 'd'))).toBeUndefined();
   });
 
+  it('a lesson half done wins over the one finished after it (as "My progress" continues it)', () => {
+    // 'a' at step 2, then 'b' finished: home and the lists offer 'a' again, not 'c'.
+    const p: Record<string, LessonProgress> = {
+      a: { seenSteps: [1, 2], updatedAt: at(1) },
+      b: { seenSteps: [1, 2, 3], finishedAt: at(5), updatedAt: at(5) },
+    };
+    expect(nextLessonId(walk, p, done('b'))).toBe('a');
+  });
+
+  it('a card restore (every lesson the same date) or records without one: the first under way in the order', () => {
+    const restored: Record<string, LessonProgress> = {
+      a: { seenSteps: [1], finishedAt: at(3), updatedAt: at(3) },
+      b: { seenSteps: [1], updatedAt: at(3) },
+      d: { seenSteps: [1], updatedAt: at(3) },
+    };
+    expect(nextLessonId(walk, restored, done('a'))).toBe('b');
+    const undated: Record<string, LessonProgress> = { a: { seenSteps: [1], finishedAt: at(3) }, c: { seenSteps: [1] } };
+    expect(nextLessonId(walk, undated, done('a'))).toBe('c');
+  });
+
   it('from a lesson named (its end page): on from that one', () => {
     const p: Record<string, LessonProgress> = { d: { seenSteps: [1], updatedAt: at(9) } };
     expect(nextLessonId(walk, p, done('a'), 'a')).toBe('b');

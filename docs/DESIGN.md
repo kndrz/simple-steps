@@ -656,9 +656,11 @@ and inside a level in its suggested order (a lesson after the ones that teach wh
 the lessons list, a level's page, "Next lesson" at the end of a lesson and "next for you" all
 follow it, so the site never points two ways at once. Only the list by topic groups differently,
 and inside each topic it keeps the same order. **The next lesson** is one rule for all of them
-(`nextLessonId` in `src/lib/progress/state.ts`): the lesson the learner touched last while it is
-not finished, else the first one after it in the walking order that is not finished, round to the
-start. The end of a lesson names the next one in the walking order and its script skips one
+(`nextLessonId` in `src/lib/progress/state.ts`): the lesson under way (begun, not finished) the
+learner touched last, the same one "Continue" on My progress opens (a tie, as after a card restore,
+goes to the first in the walking order); with none under way, the first one after the lesson
+touched last that is not finished, round to the start. Only the questions left: every "Continue"
+key says "Answer the questions". The end of a lesson names the next one in the walking order and its script skips one
 already finished; home's giant key ("Continue" or "Start the next lesson") and "next for you"
 name the same lesson.
 

@@ -58,7 +58,7 @@ const lists = [
   <div class="progress-continue" data-continue hidden>
     <p>
       <a class="button" href={localeHref(lang, 'lessons')} data-continue-link aria-describedby="continue-hint">
-        {t('home.continue')}<ArrowRight class="icon icon-dir" />
+        <span data-continue-words data-text={t('home.continue')} data-check-text={t('lessons.toCheck')}>{t('home.continue')}</span><ArrowRight class="icon icon-dir" />
       </a>
     </p>
     <p class="hint" id="continue-hint" data-continue-hint data-text={t('home.continueHint', { title: '{title}', n: '{n}', total: '{total}' })} data-check-text={t('home.continueCheck', { title: '{title}' })}></p>
@@ -191,6 +191,9 @@ const lists = [
     const lv = lessonView(lessons[li.dataset.lessonId!], factsOf(li));
     const { view } = lv;
     $<HTMLAnchorElement>('[data-continue-link]', box).href = continueHref(link.getAttribute('href') ?? '', lv);
+    // Only the questions left: the key says so ("Answer the questions"), as the cover and the lists do.
+    const words = $('[data-continue-words]', box);
+    words.textContent = (lv.status.state === 'questions' ? words.dataset.checkText : words.dataset.text) ?? '';
     const hint = $('[data-continue-hint]', box);
     const text = lv.status.state === 'questions' ? hint.dataset.checkText : hint.dataset.text;
     hint.textContent = fmt(text ?? '', { title: link.textContent?.trim() ?? '', n: view.position, total: view.total });
