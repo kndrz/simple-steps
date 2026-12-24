@@ -8,6 +8,8 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- Lesson 28: Android and iPhone each see only their own menu line and drawing (steps 3 and 5 per phone).
+  Saved ticks follow the new steps (migration `1766801300_devices_28`).
 - **A lesson for phones only, read on a computer** (lesson 24, the camera): the line after a step that goes to
   another app now says to do it on the phone and keep the lesson open on the computer (new `wayBack.app.phoneOnly`),
   not to press the browser at the bottom of the computer's screen. Lithuanian says „programa“ and „piktograma“ on a
