@@ -28,6 +28,8 @@ forks should read **Changed** and **Removed** before pulling).
 - A lesson with steps per device asks "Which device do you have?" where the Start key stands, on a
   phone's first screen; the short version follows under it.
 - Lesson 24's pictures show a sheet of paper in the camera, the zoom and the photo list (not a flower).
+- Every page preloads the font files its own text needs, so on slow mobile data the text no
+  longer jumps when the font arrives (build step, no change to the look).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
   backup works, find it (Google Photos or iCloud), switch it on, see that it worked; one calm line that a
   photo deleted on the phone also goes from the backup. **Lesson 37: connect to Wi-Fi** (level Everyday,
