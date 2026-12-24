@@ -279,7 +279,10 @@ describe('moving numbers (pure)', () => {
       other: lesson([2]),
     });
     // After the 2026-12-20 rows, step 2 of lesson 10 and step 3 of lesson 12 are the cover-up steps: they go.
-    expect(applyMoves(data, [...SAFETY, ...REWRITES]).lessons).toMatchObject({ '10-client-reply': lesson([]), '12-scam-check': lesson([]) });
+    expect(applyMoves(data, [...SAFETY, ...REWRITES]).lessons).toMatchObject({
+      '10-client-reply': lesson([]),
+      '12-scam-check': lesson([]),
+    });
     expect(applyMoves(data, ['2026-12-safety-10', ...REWRITES]).lessons['12-scam-check']).toEqual(lesson([3]));
     expect(
       applyMoves(
