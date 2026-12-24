@@ -17,15 +17,15 @@ check:
         why: Niekas nesugedo. Taip telefonas taupo energiją.
       - text: Ne, taip telefonas taupo energiją.
         right: true
-        why: Taip. Įkrovę telefoną, režimą galite išjungti.
+        why: Įkrovę telefoną, režimą galite išjungti.
       - text: Taip, reikia ištrinti programėles.
         why: Ištrinti nereikia. Tai tausojimo režimo darbas.
   - question: Telefonas jau įkrautas iki galo. Ką daryti su tausojimo režimu?
     answers:
       - text: Nieko, jo išjungti negalima.
         why: Galima. Išjunkite tą patį jungiklį.
-      - text: Ištrinti nustatymus.
+      - text: Ištrinu nustatymus.
         why: To nereikia. Užtenka išjungti jungiklį.
-      - text: Galite jį išjungti tuo pačiu jungikliu.
+      - text: Išjungiu jį tuo pačiu jungikliu.
         right: true
-        why: Taip. Telefonas vėl veiks visu pajėgumu.
+        why: Telefonas vėl veiks visu pajėgumu.

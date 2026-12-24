@@ -61,7 +61,7 @@ and hidden from search engines. *Simple Steps* is the project; every country sit
 name.
 
 Today: 42 lessons written in Lithuanian and English, from "how this site works", typing, taking a
-photo, a screenshot, copying text, bigger words, Wi-Fi, saving a low battery, a backup of your photos and freeing up space
+photo, a screenshot, copying text, bigger words, Wi-Fi, making the battery last longer, a backup of your photos and freeing up space
 on your phone to your first email address, a video call, installing an app, passwords, scams,
 fake ads with a known face, logging in to your bank with the app on your phone, finding a recipe,
 buying a cinema ticket, booking a doctor's visit, checking an online shop before you buy, finding

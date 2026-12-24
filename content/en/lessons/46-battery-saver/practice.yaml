@@ -4,28 +4,28 @@
 check:
   - question: You are travelling, your phone has 15% left, and you must make a call tonight. What do you do?
     answers:
-      - text: I turn on the saver mode.
+      - text: I turn on power saving mode.
         right: true
         why: The phone saves power, and there is enough left for the call.
       - text: I watch videos while I still can.
         why: Videos drain the battery especially fast. Save it for the call.
       - text: I switch the phone off until the evening.
-        why: Then nobody can reach you. The saver mode is enough.
-  - question: With the saver mode on, some apps update more slowly. Is something broken?
+        why: Then nobody can reach you. Power saving mode is enough.
+  - question: With power saving mode on, some apps update more slowly. Is something broken?
     answers:
       - text: Yes, it needs a repair.
         why: Nothing is broken. That is how the phone saves power.
       - text: No, that is how the phone saves power.
         right: true
-        why: Yes. Once the phone is charged, you can turn the mode off.
+        why: Once the phone is charged, you can turn the mode off.
       - text: Yes, I must delete apps.
-        why: No need to delete anything. It is the saver mode at work.
-  - question: The phone is fully charged. What about the saver mode?
+        why: No need to delete anything. It is power saving mode at work.
+  - question: The phone is fully charged. What do you do about power saving mode?
     answers:
       - text: Nothing, it cannot be turned off.
         why: It can. Turn off the same switch.
-      - text: Reset the settings.
+      - text: I reset the settings.
         why: No need. Turning off the switch is enough.
-      - text: You can turn it off with the same switch.
+      - text: I turn it off with the same switch.
         right: true
-        why: Yes. The phone works at full power again.
+        why: The phone works at full power again.
