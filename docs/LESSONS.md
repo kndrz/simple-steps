@@ -595,11 +595,11 @@ explain:                                     # optional
     - It answers from what it remembers. Now and then an answer is wrong, and it sounds just as sure.
     - So check anything that matters in a second place.
 steps:
-  - title: Switch on a second lock
+  - title: Make your own password
     text: |
       …
     explain:                                 # the same three lines on a step: the key sits under its text
-      image: media/shared/explain/second-lock.svg
+      image: media/shared/explain/own-keys.svg
       alt: …
       lines:
         - …
