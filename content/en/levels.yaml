@@ -25,13 +25,13 @@ levels:
     canAlready: You can already read your email and log in to a website.
     ladder: Novice with AI
     questions:
-      - Do you have an email address that you can open and read?
-      - Have you logged in somewhere with a password or with a code sent to you?
+      - Do you have an email address, and can you open and read your emails?
+      - Have you ever logged in to a website with a password or with a code sent to you?
   - id: advanced
     title: Advanced
     summary: AI as a helper with letters, clients and documents, and AI that does tasks for you.
     canAlready: You can already ask AI a question, and you check what it answers.
-    ladder: Expert, then full prompter
+    ladder: Expert, then a true prompt master
     questions:
       - Have you asked an AI assistant a question and got a useful answer?
       - Do you check what AI tells you before you rely on it?

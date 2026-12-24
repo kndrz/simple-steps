@@ -7,8 +7,8 @@ Atnaujinta: {{legal.lastUpdated}}
 ## Trumpai
 
 - Visas pamokas galite naudoti **be paskyros**. Mums nereikia jūsų vardo, amžiaus ar telefono numerio.
-- Nėra reklamų, nėra sekimo, nėra analitikos įrankių, nėra kitų bendrovių įskiepių (pvz., „YouTube“ ar „Google“ šriftų).
-{{#if features.progressSync}}- Jei patys norite išsaugoti pažangą keliuose įrenginiuose, saugome tik jūsų **el. pašto adresą, užduotis, atliktas (paspaudus „Toliau“), ir baigtas pamokas**. Žingsniai, kuriuos tik atsidarėte, lieka jūsų įrenginyje.
+- Nėra reklamos, sekimo, analitikos įrankių ir kitų bendrovių įskiepių (pvz., „YouTube“ ar „Google“ šriftų).
+{{#if features.progressSync}}- Jei patys norite išsaugoti pažangą keliuose įrenginiuose, saugome tik jūsų **el. pašto adresą, atliktas užduotis (pažymėtas paspaudus „Toliau“) ir baigtas pamokas**. Žingsniai, kuriuos tik atsidarėte, lieka jūsų įrenginyje.
 {{else}}- Šiuo metu svetainė neprašo jūsų el. pašto ir jokių kitų asmens duomenų.
 {{/if}}- Savo duomenis galite bet kada peržiūrėti arba ištrinti.
 
@@ -29,7 +29,7 @@ Visais privatumo klausimais rašykite šiuo el. pašto adresu.
 
 ### 1. Kai atidarote svetainę
 
-Kaip ir bet kurios svetainės, puslapius jums siunčiantis serveris (jį valdo {{legal.hostingProvider.name}}) gauna techninę informaciją: IP adresą, laiką, atidarytą puslapį ir naršyklės tipą (serverio žurnalai). Pati svetainė šios informacijos neskaito ir nesaugo.
+Kaip ir bet kurioje svetainėje, puslapius jums siunčiantis serveris (jį valdo {{legal.hostingProvider.name}}) gauna techninę informaciją: IP adresą, laiką, atidarytą puslapį ir naršyklės tipą (serverio žurnalai). Pati svetainė šios informacijos neskaito ir nesaugo.
 
 - **Kodėl:** kad svetainė veiktų ir būtų apsaugota nuo atakų.
 - **Teisinis pagrindas:** teisėtas interesas užtikrinti svetainės saugumą (BDAR 6 straipsnio 1 dalies f punktas).
@@ -44,10 +44,10 @@ Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, an
 {{#if features.progressSync}}
 ### 3. Jei išsaugote pažangą (neprivaloma)
 
-Jei pasirenkate „Išsaugoti pažangą“, tvarkome:
+Jei pasirenkate „Išsaugoti mano pažangą“, tvarkome:
 
 - jūsų **el. pašto adresą** – kad galėtume atsiųsti 6 skaitmenų prisijungimo kodą;
-- **užduotis, atliktas (paspaudus „Toliau“)** (pamoka, žingsnis ir kada pažymėjote) ir **baigtas pamokas** (pamoka ir data; pamoka baigta, kai pažymėtos visos jos užduotys, todėl vien pasiekta pabaiga nesiunčiama) – kad pažanga jus lydėtų kitame įrenginyje. Jei pažymėjimą nuimate, įsimename, kad jis nuimtas ir kada, kad jis būtų nuimtas ir kituose jūsų įrenginiuose. Žingsniai, kuriuos tik atsidarėte, niekur nesiunčiami: jie lieka kiekviename įrenginyje;
+- **atliktas užduotis (pažymėtas paspaudus „Toliau“)** (pamoka, žingsnis ir kada pažymėjote) ir **baigtas pamokas** (pamoka ir data; pamoka baigta, kai pažymėtos visos jos užduotys, todėl vien tai, kad pasiekėte pabaigą, nesiunčiama) – kad savo pažangą matytumėte ir kitame įrenginyje. Jei žymą nuimate, įsimename, kad ji nuimta ir kada, kad ji būtų nuimta ir kituose jūsų įrenginiuose. Žingsniai, kuriuos tik atsidarėte, niekur nesiunčiami: jie lieka kiekviename įrenginyje;
 - kada paskyra sukurta ir kada paskutinį kartą naudota – kad galėtume ištrinti nenaudojamas paskyras;
 - jums siųstus prisijungimo kodus, saugomus užšifruotus (maišos reikšme), ne ilgiau kaip dvi paras – kad apsisaugotume nuo piktnaudžiavimo (pvz., per daug kodų ar klaidingų bandymų vienam adresui).
 
@@ -59,18 +59,18 @@ Jei pasirenkate „Išsaugoti pažangą“, tvarkome:
 {{/if}}
 ### {{#if features.progressSync}}4{{else}}3{{/if}}. Spausdinama pažangos kortelė (neprivaloma)
 
-Kai atsispausdinate pažangos kortelę, jos kvadratiniame kode (QR kode) yra, kuriuos pamokų žingsnius atsidarėte, kurias užduotis pažymėjote ir kurias pamokas baigėte. Jis yra tik jūsų popieriuje ir jo atidaromoje nuorodoje; mums nieko nesiunčiama. Atidarius tokią nuorodą, prieš ką nors pridedant, jūsų paklausiama.
+Kai atsispausdinate pažangos kortelę, jos kvadratiniame kode (QR kode) užrašyta, kuriuos pamokų žingsnius atsidarėte, kurias užduotis pažymėjote ir kurias pamokas baigėte. Šie duomenys yra tik jūsų popieriuje ir nuorodoje, kurią kodas atidaro; mums nieko nesiunčiama. Atidarius tokią nuorodą, prieš ką nors pridedant, jūsų pirmiausia paklausiama.
 {{#if features.progressSync}}
 Jei paspaudžiate „Sukurti žodžius“, kortelėje atsiranda ir trumpas žodžių kodas. Tik tada po šiuo kodu saugome pažymėtas užduotis ir baigtas pamokas (ne žingsnius, kuriuos tik atsidarėte) ir jo sukūrimo dieną, **be jūsų el. pašto adreso, vardo ar kitų duomenų apie jus**. Jis nesusietas su paskyra, todėl ištrynus paskyrą neištrinamas; jis ištrinamas, jei niekas juo nesinaudoja {{legal.inactiveAccountMonths}} mėn.
 {{/if}}
 ## Slapukai
 
-{{#if features.progressSync}}Ši svetainė **slapukų nenaudoja**. Kai esate prisijungę, jūsų naršyklė vietinėje saugykloje laiko prisijungimo raktą. Jis **būtinas** jūsų pageidaujamam prisijungimui, todėl sutikimo neprašome. Atsijungus arba ištrynus paskyrą, jis pašalinamas. Analitikai ar reklamai nieko nenaudojame.
+{{#if features.progressSync}}Ši svetainė **slapukų nenaudoja**. Kai esate prisijungę, jūsų naršyklė vietinėje saugykloje laiko prisijungimo raktą. Jis **būtinas**, kad veiktų prisijungimas, kurio patys norite, todėl sutikimo neprašome. Atsijungus arba ištrynus paskyrą, jis pašalinamas. Analitikai ar reklamai nieko nenaudojame.
 {{else}}Ši svetainė **slapukų nenaudoja**. Pažanga įsimenama tik jūsų naršyklės vietinėje saugykloje, kaip aprašyta aukščiau.
 {{/if}}
 ## Kas dar mato duomenis
 
-Duomenų neparduodame ir niekam neperduodame reklamos tikslais. Dalį jų mato tik šios bendrovės, nes jos mums vykdo dalį svetainės darbo:
+Duomenų neparduodame ir niekam neperduodame reklamos tikslais. Dalį jų mato tik šios bendrovės, nes jos mūsų pavedimu atlieka dalį svetainės darbų:
 
 | Bendrovė | Kam | Šalis |
 |---|---|---|

@@ -8,7 +8,7 @@ Svetainė „{{site.name}}“ kuriama žmonėms, kurie tik pradeda naudotis komp
 
 ## Mūsų tikslas
 
-Siekiame atitikti [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA lygio reikalavimus, o kai kuriais atvejais – ir griežtesnius.
+Siekiame atitikti [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA lygio reikalavimus, o kai kur – ir griežtesnius.
 
 ## Ką jau padarėme
 
@@ -16,8 +16,8 @@ Siekiame atitikti [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA lygio reikalavimu
 - Dideli mygtukai, kuriuos lengva paspausti ir pirštu.
 - Viename ekrane – vienas žingsnis. Nėra laiko apribojimų ir nieko, kas judėtų savaime.
 - Svetainę galima valdyti klaviatūra.
-- Vaizdo įrašai turi subtitrus, jie įjungti iš karto.
-- Paveikslėliai turi tekstinius aprašymus.
+- Vaizdo įrašuose yra subtitrai, ir jie įjungti iš karto.
+- Prie paveikslėlių yra tekstiniai aprašymai.
 - Kiekvieną svetainės pakeitimą automatiškai tikriname prieinamumo įrankiu (axe).
 
 ## Ką dar tobuliname
@@ -29,4 +29,4 @@ Svetainė dar kuriama, todėl šiuo metu ji WCAG 2.2 AA reikalavimus **atitinka 
 
 ## Praneškite mums
 
-Jei kas nors buvo sunku ar nepatogu, labai norime apie tai sužinoti. {{#unless site.testSite}}Rašykite [{{operator.email}}](mailto:{{operator.email}}). Atsakysime per 10 darbo dienų.{{/unless}}
+Jei kas nors buvo sunku ar nepatogu, labai norėtume apie tai sužinoti. {{#unless site.testSite}}Rašykite [{{operator.email}}](mailto:{{operator.email}}). Atsakysime per 10 darbo dienų.{{/unless}}

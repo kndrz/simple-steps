@@ -17,24 +17,24 @@ levels:
     canAlready: Jau mokate atsidaryti svetainę ir parašyti kelis žodžius.
     ladder: Pradedantysis, mėgėjas
     questions:
-      - Ar mokate atsidaryti svetainę ir joje judėti – slinkti, paspausti nuorodą, grįžti atgal?
-      - Ar mokate savo įrenginyje parašyti kelis žodžius, pavyzdžiui, vardą paieškos laukelyje?
+      - Ar mokate atsidaryti svetainę ir ja naudotis – slinkti, paspausti nuorodą, grįžti atgal?
+      - Ar mokate įrenginyje parašyti kelis žodžius, pavyzdžiui, įrašyti vardą į paieškos laukelį?
   - id: confident
     title: DI naujokams
     summary: Pirmieji klausimai DI, kurį DI pasirinkti ir kiek juo pasitikėti.
-    canAlready: Jau mokate perskaityti savo el. laiškus ir prisijungti svetainėje.
+    canAlready: Jau mokate perskaityti savo el. laiškus ir prisijungti prie svetainės.
     ladder: Naujokas su DI
     questions:
       - Ar turite el. pašto adresą ir mokate atsidaryti bei perskaityti laiškus?
-      - Ar esate kur nors prisijungę su slaptažodžiu arba jums atsiųstu kodu?
+      - Ar esate kada nors prisijungę prie svetainės slaptažodžiu arba jums atsiųstu kodu?
   - id: advanced
     title: Pažengusiems
-    summary: DI kaip pagalbininkas laiškams, klientams ir dokumentams – ir DI, kuris atlieka užduotis už jus.
-    canAlready: Jau mokate užduoti klausimą DI ir pasitikrinate, ką jis atsako.
+    summary: DI kaip pagalbininkas rašant laiškus, bendraujant su klientais ir tvarkant dokumentus, ir DI, kuris atlieka užduotis už jus.
+    canAlready: Jau mokate užduoti DI klausimą ir patikrinti jo atsakymą.
     ladder: Žinovas, o vėliau – tikras užklausų meistras
     questions:
       - Ar esate uždavę klausimą dirbtiniam intelektui (DI) ir gavę naudingą atsakymą?
-      - Ar pasitikrinate, ką DI pasako, prieš tuo pasikliaudami?
+      - Ar patikrinate, ką atsako DI, prieš tuo pasikliaudami?
 
 # DI laipteliai: kad ir apie ką būtų pamoka, įgūdžiai su DI auga tokia tvarka.
 aiStages:
@@ -49,7 +49,7 @@ aiStages:
     summary: Patikrinti atsakymą prieš juo pasikliaujant.
   - id: create
     title: Kurti
-    summary: Ką nors su juo sukurti – žinutę, laišką, kainos pasiūlymą.
+    summary: Padedant DI sukurti žinutę, laišką ar kainos pasiūlymą.
   - id: delegate
     title: Pavesti
     summary: Leisti jam atlikti užduotį, o paskutinį žodį tarti pačiam.

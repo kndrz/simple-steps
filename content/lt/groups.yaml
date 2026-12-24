@@ -18,14 +18,14 @@ groups:
     icon: message-circle
   - id: ai
     title: Pažinkite DI
-    summary: Kas yra DI ir agentai, kurį pasirinkti ir kaip pradėti.
+    summary: Kas yra DI ir DI agentai, kurį DI pasirinkti ir nuo ko pradėti.
     icon: lightbulb
   - id: life
     title: Kasdieniai reikalai
     summary: Laiškai, sąskaitos ir visa kita, ką atneša diena.
     icon: house
   - id: work
-    title: Dirbtinis intelektas darbui
+    title: DI darbe
     summary: Sugedusi detalė, kainos pasiūlymas, kliento žinutė, sutartis.
     icon: wrench
   - id: services

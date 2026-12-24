@@ -12,6 +12,6 @@ description: Kas valdo šią svetainę ir kaip su mumis susisiekti.
 {{/if}}{{#if operator.website}}- Interneto svetainė: {{operator.website}}
 {{/if}}
 {{/if}}
-{{site.name}} yra nemokama mokomoji svetainė. Joje nėra reklamų ir nieko neparduodama.
+{{site.name}} yra nemokama mokomoji svetainė. Joje nėra reklamos ir niekas neparduodama.
 
-Svetainė sukurta naudojant atvirąjį kodą (MIT licencija). Pamokų tekstai platinami pagal CC BY 4.0 licenciją.
+Svetainės kodas yra atvirasis (MIT licencija). Pamokų tekstai platinami pagal CC BY 4.0 licenciją.

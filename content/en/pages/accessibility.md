@@ -13,7 +13,7 @@ We aim to meet [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA, and in some p
 ## What we have done
 
 - Big text (at least 20 pixels) and strong contrast.
-- Big buttons that are easy to press, also with a finger.
+- Big buttons that are easy to press, even with a finger.
 - One step per screen. No time limits and nothing that moves by itself.
 - The website works with a keyboard.
 - Videos have captions, switched on from the start.
