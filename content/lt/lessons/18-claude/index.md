@@ -82,7 +82,7 @@ steps:
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      Paprašykite išversti. Jei laiškas prašo spausti nuorodą ar mokėti, pirma patikrinkite siuntą vežėjo svetainėje.
+      Paprašykite išversti. Nuorodų laiške nespauskite.
     there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     prompt: 'Išversk ir paaiškink paprastai: „Your parcel is held at customs. Please provide an invoice within 5 days.“'
     image:

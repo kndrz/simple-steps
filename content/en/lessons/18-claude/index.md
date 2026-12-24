@@ -85,7 +85,7 @@ steps:
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      Ask it to explain the message. If the message asks you to press a link or pay, first check the parcel on the delivery company's website.
+      Ask it to explain. Don't press links in the message.
     there: There, paste the text into the box, then press the arrow.
     prompt: 'Explain simply: “Your parcel is held at customs. Please provide an invoice within 5 days.”'
     image:
