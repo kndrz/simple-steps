@@ -13,6 +13,12 @@ forks should read **Changed** and **Removed** before pulling).
   itself and stands under the words.
 
 ### Changed
+- **The English template names no other country's people, towns or dishes**: each language may list
+  such words in `meta.countryWords` (Lithuanian does: first names, towns, dishes, shops, banks,
+  national apps), and a unit test fails when an English lesson, page, email or UI string uses one
+  outside a comment, accents or not ("Jonas", "cepelinai", "Siauliai"). The letters check now takes
+  the alphabet (`meta.letters`) of each language the English lessons were translated from, instead
+  of a fixed Lithuanian list.
 - **The cookie window line under an Open key is one sentence** with the key's words in it:
   `open.cookies` now takes `{key}` ("A window about cookies? Press {key}."), so each language puts
   them where its word order needs. Forks: add `{key}` to your `open.cookies`.
