@@ -28,11 +28,16 @@ platforms: [android, iphone, windows, mac, chromebook]
 # - 2026-12-24, rewritten (See, Do, Your own, Test): 8 entries (the last step written per device) → 3 steps for every
 #   device: read, do, do. Step 2 is lesson 12's paste Do block; step 3 goes on in the same chat. Copying and sending
 #   are taught in lessons 25 and 07; the invoice step is one line in step 3's tip.
-# Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
+# - 2026-12-24, after the pre-merge walk: step 3 asks for the request sentence too and ends with the quote pasted
+#   into a letter to the client; step 2 draws pasting on a phone and on a computer side by side (paste-devices.svg);
+#   question 2 of the check is about a changed term, which step 1 teaches, not a gap in brackets.
+# Pictures: drawings of ChatGPT in a phone's browser, and on step 2 beside a computer's (public/media/shared/chatgpt/),
+#   shared by every language.
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros nereikia.
-  - 'Parašykite užrašus: ką darysite, kiek, kada ir už kiek. Pridėkite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“'
+  - 'Parašykite užrašus: koks darbas, kokio dydžio, kada ir už kiek. Pridėkite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“'
   - Kiekvieną skaičių palyginkite su užrašais. Ko nežadėjote, ištrinkite.
+  - Tinka? Po atsakymu spauskite du lapelius ir įklijuokite tekstą laiške klientui.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/clean-copy.svg
@@ -69,25 +74,27 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Palyginkite „ChatGPT“ atsakymą su užrašais: ar ko nors nepridėjo?
+      „ChatGPT“ iš tų pačių užrašų parašys pasiūlymą. Tada palyginkite jį su užrašais: ar ko nors nepridėjo?
     prompt: |
       Vonios plytelės, 12 kv. m. Darbas 960 €, 4 dienos. Plyteles perka klientas. Pradžia kovo 3 d.
       Parašyk trumpą ir aiškų kainos pasiūlymą klientui.
     there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     image:
-      src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
-      marked: [Įklijuoti]
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+      src: media/shared/chatgpt/paste-devices.svg
+      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
+      marked: [Įklijuoti, Ctrl, V]
+    tip: 'Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
   - title: Dabar – jūsų pasiūlymas
     kind: do
     text: |
-      Tame pačiame pokalbyje parašykite (1): ką darysite, kiek, kada ir už kiek. Spauskite rodyklę (2). Kiekvieną skaičių palyginkite su savo užrašais.
+      Tame pačiame pokalbyje, laukelyje (1), parašykite užrašus: koks darbas, kokio dydžio, kada ir už kiek. Pridėkite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“ Spauskite rodyklę (2).
+
+      Skaičius palyginkite su užrašais. Tinka? Po atsakymu spauskite du lapelius ir įklijuokite laiške klientui.
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'
       marked: [rodyklę]
-    tip: Kas privaloma sąskaitoje, pasakys buhalteris arba VMI, telefonu +370 5 260 5060.
+    tip: Rašysite ir sąskaitą? Kas joje privaloma, pasakys buhalteris arba Valstybinė mokesčių inspekcija (VMI), tel. +370 5 260 5060.
 ---
 Kainą skaičiuojate jūs. DI iš jūsų užrašų padaro tvarkingą tekstą.
 

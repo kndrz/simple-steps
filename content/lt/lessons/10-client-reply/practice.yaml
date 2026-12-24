@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: atsakymą mokinys iškart rašo su tikru DI (2–3 žingsniai).
 check:
-  - question: 'DI parašėte „galiu ketvirtadienį“. Atsakyme: „Atvažiuosiu rytoj ir grąžinsiu pinigus.“ Ką darote?'
+  - question: 'Parašėte DI: „galiu ketvirtadienį“. O jo atsakyme: „Atvažiuosiu rytoj ir grąžinsiu pinigus.“ Ką darote?'
     answers:
       - text: Taisau abu pažadus.
         right: true

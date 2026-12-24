@@ -13,13 +13,13 @@ check:
         why: Sveikinimą perskaitote ir pataisote patys. Tikrinti nėra ko.
   - question: DI parašė jūsų banko telefono numerį. Ką darysite?
     answers:
-      - text: Numerį imu iš banko kortelės.
+      - text: Numerį pasižiūriu banko kortelėje.
         right: true
         why: DI gali numerį išgalvoti. Išgalvotas atrodo taip pat tikroviškai kaip tikras.
       - text: Skambinu. Numeris atrodo tikras.
-        why: Klaidingas atsakymas skamba taip pat užtikrintai kaip teisingas. Numerį paimkite iš kortelės.
+        why: Klaidingas atsakymas skamba taip pat užtikrintai kaip teisingas. Numerį pasižiūrėkite kortelėje.
       - text: Paklausiu DI „Ar tikrai?“
-        why: DI dažnai tiesiog sutinka. Numerį paimkite iš kortelės.
+        why: DI dažnai tiesiog sutinka. Numerį pasižiūrėkite kortelėje.
   - question: Klausiate DI, kodėl nepavyko sumokėti kortele. Ko klausime nerašytumėte?
     answers:
       - text: Kodo, kurį atsiuntė bankas.

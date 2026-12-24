@@ -13,6 +13,12 @@ forks should read **Changed** and **Removed** before pulling).
   itself and stands under the words.
 
 ### Changed
+- **Lessons 4, 7, 9, 10, 13, 29 and 30: what a beginner's walk found before they went live.** The
+  paste steps (7, 9, 10, 13, 30) show a computer's way beside the phone's, in a new wordless drawing
+  `media/shared/chatgpt/paste-devices.svg` (the phone's paste menu, Ctrl and V on a keyboard).
+  Lesson 4's last step names both phones' keys and ends with the save key; lesson 29's careful line
+  ("codes differ, or you started nothing: Cancel") is in the step, before the code; lessons 9 and 10
+  end with the text pasted into a letter or chat to the client. Forks: translate those steps again.
 - **The cookie window line under an Open key is one sentence** with the key's words in it:
   `open.cookies` now takes `{key}` ("A window about cookies? Press {key}."), so each language puts
   them where its word order needs. Forks: add `{key}` to your `open.cookies`.

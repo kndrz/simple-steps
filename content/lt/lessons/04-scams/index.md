@@ -25,6 +25,12 @@ teaches: [spot-scam]
 #   naują adresatą“ (iOS 27 CallsDialer ADD_NUMBER, ADD_TO_NEW, via applelocalization.com); Android (AOSP Dialer,
 #   Google Phone) „Kurti naują kontaktą“ (search_shortcut_create_new_contact, values-lt). Samsung's own Phone app
 #   not checked.
+# - The key that saves the new contact (read 2026-12-24): iPhone „Atlikta“ (Apple's Lithuanian iPhone guide, „Kurkite
+#   adresatą“: https://support.apple.com/lt-lt/guide/iphone/iph3e0ca2db/ios); Android „Išsaugoti“ (Google Contacts
+#   help in Lithuanian, „Baigę palieskite Išsaugoti“:
+#   https://support.google.com/contacts/answer/1069522?hl=lt&co=GENIE.Platform%3DAndroid).
+# - 2026-12-24, after the pre-merge walk: step 4 names both phones' keys in its text, ends with the save key, and says
+#   to call the police too; the police number stays in the tip and short line 5 (country facts).
 # - 2026-12-24, rewritten (See, Do, Your own, Test): 8 steps (read, spot, spot, do, spot, spot, spot, read; a Try it
 #   on step 4) → 4: read, read, read, do. The three examples are words in the page: a message with its three signs
 #   marked, a call, a message from a "child". Offers that are too good are lesson 30, requests to confirm lesson 29.
@@ -37,7 +43,7 @@ short:
   - Skambina „iš banko“ ir klausia kodo? Padėkite ragelį. Tikras bankas kodų neklausia.
   - „Vaikas“ rašo iš naujo numerio ir prašo pinigų? Paskambinkite jam senuoju numeriu.
   - Banko numerį paimkite nuo kortelės ir išsisaugokite telefone.
-  - Jau paspaudėte ar sumokėjote? Iškart skambinkite savo bankui.
+  - 'Jau paspaudėte ar sumokėjote? Iškart skambinkite savo bankui, tada – policijai: 112.'
 explain:
   image: media/shared/explain/stranger-at-door.svg
   alt: Žmogus stovi savo atvirame tarpduryje ir laiko raktą. Lauke nepažįstamasis su kepure atnešė siuntinį ir tiesia ranką į raktą. Tarp jų – raudonas kryžiukas.
@@ -48,6 +54,7 @@ explain:
     - Rakto neduokite. Uždarykite duris ir paskambinkite įmonei numeriu, kurį susiradote patys.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
+  short 5: 'the number to call the police in Lithuania (112)'
   step 4 tip: 'where to report a scam in Lithuania: the police (112, epolicija.lt) and the cyber security centre (1843)'
 steps:
   - title: Pažiūrėkite į šią žinutę
@@ -81,15 +88,14 @@ steps:
     kind: do
     away: true
     text: |
-      Apverskite banko kortelę. Programėlėje „Telefonas“ įveskite numerį, paspauskite naujo kontakto mygtuką (1) ir išsaugokite kaip „Mano bankas“.
+      Programėlėje „Telefonas“ surinkite numerį nuo banko kortelės. Spauskite **Kurti naują kontaktą** (1) („iPhone“ – **Įtraukti numerį**, tada **Sukurti naują adresatą**). Įrašykite vardą „Mano bankas“ ir spauskite **Išsaugoti** („iPhone“ – **Atlikta**).
 
-      Jau paspaudėte ar sumokėjote? Skambinkite šiuo numeriu iškart.
+      Jau paspaudėte ar sumokėjote? Iškart skambinkite bankui ir policijai.
     image:
       src: media/shared/safety/save-number.svg
       alt: Kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris įvestas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogus su pliusu), pažymėtas 1.
-    tip: |
-      „Android“ telefone šis mygtukas vadinasi **Kurti naują kontaktą**, „iPhone“ – **Įtraukti numerį**, tada **Sukurti naują adresatą**.
-
-      Lietuvoje apie sukčius praneškite policijai: 112 arba [epolicija.lt](https://www.epolicija.lt). Apie netikrą žinutę ar svetainę galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.
+      marked: [Kurti naują kontaktą]
+      unmarked: {Įtraukti numerį: device, Sukurti naują adresatą: device, Išsaugoti: later, Atlikta: later}
+    tip: 'Lietuvoje apie sukčius praneškite policijai: 112 arba [epolicija.lt](https://www.epolicija.lt). Apie netikrą žinutę ar svetainę galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.'
 ---
 Apgauti galima bet ką. Ši pamoka parodo tris dažnus sukčių būdus ir ką tada daryti.

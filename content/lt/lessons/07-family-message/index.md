@@ -13,7 +13,11 @@
 #   left „Kopijuoti atsakymą“ (two sheets), then „Geras atsakymas“, „Blogas atsakymas“, „Bendrinti“ (step 4 and its tip).
 # - 2026-12-24, trimmed (See, Do, Your own, Test): 5 do steps → 4 steps: read, do, do, do. Step 2 is lesson 12's paste
 #   Do block. Step 3 goes on in the same chat (no Open key), step 4 copies and sends.
-# Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
+# - 2026-12-24, after the pre-merge walk: step 1 says who Aldona is first; step 2 draws pasting on a phone and on a
+#   computer side by side (paste-devices.svg), as lesson 16 does for the plus; step 4 also offers an email, which a
+#   computer has.
+# Pictures: drawings of ChatGPT in a phone's browser, and on step 2 beside a computer's (public/media/shared/chatgpt/),
+#   shared by every language.
 # Translating: translate ChatGPT's greeting in step 1 as it is, or ask step 2's prompt once in your language, signed
 #   out, and use that answer. Rasa and Aldona are made-up names: use names common in your language.
 id: 07-family-message
@@ -51,7 +55,7 @@ explain:
 steps:
   - title: 'Pažiūrėkite: sveikinimas sesei'
     kind: read
-    text: Prieš siųsdama Aldona pabaigoje pridės „Iki šeštadienio!“ ir savo vardą.
+    text: Aldona paprašė „ChatGPT“ sveikinimo sesei. Ji parašė, kam, kokia proga ir ką sesuo mėgsta. Prieš siųsdama pabaigoje pridės „Iki šeštadienio!“ ir savo vardą.
     example:
       app: ChatGPT
       turns:
@@ -70,14 +74,14 @@ steps:
     prompt: Parašyk trumpą, šiltą sveikinimą sesei Rasai 50 metų jubiliejaus proga. Ji mėgsta sodą.
     there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     image:
-      src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
-      marked: [Įklijuoti]
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+      src: media/shared/chatgpt/paste-devices.svg
+      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
+      marked: [Įklijuoti, Ctrl, V]
+    tip: 'Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
   - title: Dabar – jūsų žinutė
     kind: do
     text: |
-      Tame pačiame pokalbyje parašykite (1), kam žinutė, kokia proga ir ką tas žmogus mėgsta. Tada spauskite rodyklę (2).
+      Tame pačiame pokalbyje, laukelyje (1), parašykite, kam žinutė, kokia proga ir ką tas žmogus mėgsta. Tada spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'
@@ -87,11 +91,11 @@ steps:
     kind: do
     away: true
     text: |
-      Po atsakymu spauskite du lapelius. Atverkite pokalbį su tuo žmogumi programėlėje, kuria rašote žinutes, pvz., „Messenger“. Įklijuokite, pridėkite vardą ir išsiųskite.
+      Po atsakymu spauskite du lapelius. Tada atverkite el. laišką ar pokalbį su tuo žmogumi, pvz., „Messenger“. Įklijuokite, pridėkite vardą ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
-    tip: Du lapeliai yra ir rėmelio „Rašymas“ viršuje – tinka bet kurie. Įklijuoti pokalbyje – palaikykite pirštą laukelyje ir spauskite **Įklijuoti**.
+    tip: 'Jei atsakymas rėmelyje, du lapeliai yra ir jo viršuje – tinka bet kurie. Kaip įklijuoti: telefone palaikykite pirštą rašymo laukelyje ir paspauskite **Įklijuoti**, kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“.'
 ---
 Sveikinimas, padėka ar užuojauta. DI parašo pirmą variantą, o jūs pridedate savo žodžių.
 
