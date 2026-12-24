@@ -96,7 +96,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Rodykle atgal grįžkite į pirmąjį programėlės ekraną. Paspauskite profilio nuotrauką ar raidę (1). Prie debesėlio (2) parašyta, kad baigta, ar kiek liko? Kopija veikia.
+    text: Spauskite rodyklę atgal viršuje kairėje, kol pamatysite pirmąjį programėlės ekraną su nuotraukomis. Paspauskite profilio nuotrauką ar raidę (1). Prie debesėlio (2) parašyta, kad baigta, ar kiek liko? Kopija veikia.
     image:
       src: media/shared/backup/android-done.svg
       alt: 'Du telefonai su „Google“ nuotraukomis. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – atsivėrusiame lange apibrėžta eilutė su debesėliu ir varnele.'
