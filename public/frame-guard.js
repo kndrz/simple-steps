@@ -3,3 +3,13 @@
 // (GitHub Pages). When another page shows this site inside a frame, hide it: nobody can be
 // tricked into pressing "Delete" through an invisible frame. Without JavaScript nothing changes.
 if (window.top !== window.self) document.documentElement.style.display = 'none';
+
+// Before the first paint: was the come-back card ("Keep this lesson open, then come back here.")
+// closed on this device? player.css shows the card from the start unless it was, so it no longer
+// pushes the step down when src/scripts/come-back.ts shows it (a layout shift of 0.2 on a phone).
+try {
+  var root = document.documentElement;
+  if (localStorage.getItem(root.dataset.site + ':come-back:v1') === 'closed') root.dataset.comeBackClosed = '';
+} catch (_storageOff) {
+  /* storage switched off: the card shows each time, as come-back.ts does */
+}

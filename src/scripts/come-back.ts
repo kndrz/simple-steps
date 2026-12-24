@@ -67,6 +67,8 @@ export function initComeBack(root: ParentNode = document) {
     } catch {
       /* private mode: it shows again next time */
     }
+    // player.css keeps an unclosed card in the page from the first paint (public/frame-guard.js).
+    document.documentElement.dataset.comeBackClosed = '';
     card.hidden = true;
     // The picture takes back the room the card had (src/scripts/fit.ts).
     document.dispatchEvent(new Event(LAYOUT_CHANGED));
