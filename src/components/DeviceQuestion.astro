@@ -25,7 +25,7 @@ import Stones from './Stones.astro';
 import Base from '../layouts/Base.astro';
 import { fill, type LocalizedLesson } from '../lib/content';
 import { makeT, stepTabTitle } from '../lib/i18n';
-import { localeHref } from '../lib/urls';
+import { lessonsAt, localeHref } from '../lib/urls';
 
 interface Props {
   lesson: LocalizedLesson;
@@ -48,7 +48,7 @@ const labelLang = lesson.fallback ? lang : undefined;
   place ? (
     <Base lang={lang} title={tabTitle} bareTitle noindex contentLang={lesson.lang} kind="player" status={lesson.data.status}>
       <header slot="header" class="player-bar" data-squeeze-row>
-        <a class="button button-secondary button-small" href={localeHref(lang, 'lessons')} data-squeeze-label="1">
+        <a class="button button-secondary button-small" href={lessonsAt(lang, lesson.slug)} data-squeeze-label="1">
           <BookOpen class="icon" />
           <span class="key-label">{t('nav.lessons')}</span>
         </a>

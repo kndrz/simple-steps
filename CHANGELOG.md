@@ -25,6 +25,8 @@ forks should read **Changed** and **Removed** before pulling).
   results"), and **lesson 21** says where Chrome's AI settings are, so it still fits when Chrome renames them.
 - An enlarged picture opens whole, fitted to the screen, not at 1.5× cut on both sides; Bigger zooms in from there.
   The answer cards of a comparison (lesson 34 step 1) each wait whole under Back / Next instead of being cut by them.
+- Lesson 0's tab practice for Chrome, Firefox and Edge on an iPhone looks like the real browser: the address at the top, the
+  square in the row of buttons at the bottom. A tap on the pretend page or address says where to look; Safari's pretend phone is centred.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - Back on the step from "Stuck?" › "How do I take a screenshot?", the step now says what comes next: "You are back.
@@ -78,6 +80,12 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- A site icon added to the Home screen carries the site's name in the learner's language and the
+  site's own icon, and opens the page that was added: a web app manifest per language
+  (`site-<lang>.webmanifest`, from `siteName` and `basePath`) and an iPhone icon
+  (`apple-touch-icon.png`), drawn at build time from `public/favicon.svg`. On Android it opens in
+  the browser as any link does. On an iPhone (iOS 26) it opens as a web app with storage of its
+  own unless the learner switches off "Open as Web App".
 - A new lesson brings its new skill itself: `skills: {set-alarm: Set an alarm on the phone}` under `teaches:` in its front matter, in every language. A lesson pull request no longer edits `content/skills.yaml`, the `skills.yaml` name files, the upgrade tables in `scripts/migrations/`, the curriculum test or the README, which no longer counts the lessons.
 - **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
   camera at the code, read the address in the link, and only then open it; a code on a street machine
@@ -108,6 +116,7 @@ forks should read **Changed** and **Removed** before pulling).
   delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
+- Lessons 05, 06, 08 and 24, small wording fixes from the walk after #70: the computer step says the keys as hold and press (Ctrl, or Cmd on a Mac, then V) and has its own tip, plainer short lines, a check answer that makes sense, a prompt that suits everyone ("be meistro"), and how to zoom and send a photo said in full.
 - Line 3, the cookie line and line 4 under an Open key are never split between rows by Back / Next, on a laptop or
   a phone: a line that would be split waits whole under the keys (lessons 11, 12, 26, 28 and 38).
 - Lesson 25's last computer step says how to select with the mouse and copy with Ctrl and C, as steps 2 and 3 do.

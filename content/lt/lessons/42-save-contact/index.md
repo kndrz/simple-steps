@@ -46,7 +46,7 @@ steps:
     text: |
       Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite skambutį iš numerio be vardo (1), tada **Kurti naują kontaktą** (2).
 
-      Tokio skambučio nėra? Grįžkite, kai paskambins nepažįstamas numeris.
+      Tokio skambučio nėra? Grįžkite prie šios pamokos, kai paskambins nepažįstamas numeris.
     image:
       src: media/shared/basics/contact-new-android.svg
       alt: 'Du „Android“ telefonai. 1 – skambučių sąraše apibrėžtas viršutinis skambutis. 2 – po juo atsivėrusiame meniu apibrėžta eilutė su žmogumi ir pliusu.'
@@ -60,7 +60,7 @@ steps:
     text: |
       Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite ⓘ šalia numerio be vardo (1). Tada **Sukurti naują adresatą** (2).
 
-      Tokio skambučio nėra? Grįžkite, kai paskambins nepažįstamas numeris.
+      Tokio skambučio nėra? Grįžkite prie šios pamokos, kai paskambins nepažįstamas numeris.
     image:
       src: media/shared/basics/contact-new-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – skambučių sąraše apibrėžtas raidės i ženklas apskritime šalia viršutinio numerio. 2 – atsivėrusiame puslapyje apibrėžta pirmoji eilutė.'
@@ -89,4 +89,4 @@ steps:
       marked: [Atlikta]
     tip: Rašykite taip, kaip ieškosite. Prirašykite, kuo žmogus dirba, ir rasite greičiau.
 ---
-Kai šis žmogus skambins kitą kartą, ekrane matysite jo vardą. Numerį rasite ir skambučių sąraše, ir kontaktuose.
+Išsaugotas numeris skambinant rodo vardą, ne skaičius. Jį rasite ir kontaktuose.

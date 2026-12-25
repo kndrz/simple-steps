@@ -1,13 +1,9 @@
 /**
  * Lesson 17, "Start with Gemini": steps 1 to 4 are the real front page of gemini.google.com as a
  * visitor sees it without signing in, in the lesson's language. The script declines the cookie
- * window (as a visitor would), types the lesson's example question and stops: it never sends the
- * question, never signs in and never opens an account.
- *
- * Step 5 (the menu under the plus sign, which differs per device) is a drawing too.
- * Steps 6 to 8 (the history setting, the temporary chat, deleting a chat) need an account. They
- * show drawings of Gemini's layout, shared by every language (public/media/shared/gemini/). A
- * person may replace them with real screenshots: capture/manual/ai-providers.md.
+ * window (as a visitor would), types the lesson's questions (step 3's copy box, step 4's example in
+ * bold) and stops: it never sends a question, never signs in and never opens an account. Picture 1
+ * (the front page) is kept for the lessons that may show it; the lesson's step 1 is an example chat.
  *
  * Any language: the browser and `hl=` follow --lang; things are found by Google's own element
  * names and by their place on the page, never by their words. If Google shows a check for robots
@@ -27,7 +23,6 @@ const reachable = ['1', '2', '3', '4'] as const;
 export default async function capture(cap: Capture) {
   const page = await cap.page({ browserBar: true });
   const field = page.locator('[role="textbox"]').first();
-  const microphone = page.locator('speech-dictation-mic-button button').first();
   const send = page.locator('[data-test-id="send-button-container"] button').first();
   const signIn = page.locator('.signed-out-buttons button').first();
   const shot = (name: string, marks: { target: Locator; arrow?: 'left' | 'right' | 'top' | 'bottom' }[], markAddress = false) =>
@@ -72,11 +67,14 @@ export default async function capture(cap: Capture) {
       await page.locator(':focus').blur();
       await shot('3', [{ target: send, arrow: 'top' }]);
     },
-    // 4. The empty field again: the microphone.
+    // 4. Your own question (the step's example, in bold), typed, not sent: the round button with the arrow.
     '4': async () => {
       await open(page);
-      await microphone.waitFor({ timeout: TIMEOUT });
-      await shot('4', [{ target: microphone, arrow: 'top' }]);
+      await field.click();
+      await page.keyboard.type(cap.example(4));
+      await send.waitFor({ timeout: TIMEOUT });
+      await page.locator(':focus').blur();
+      await shot('4', [{ target: send, arrow: 'top' }]);
     },
   };
 

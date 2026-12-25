@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 47 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys šviesą įjungia savo telefone (2–3 žingsniai).
+check:
+  - question: Vakare grįžtate namo, laiptinėje tamsu, o raktas kišenėje. Kas padės greičiausiai?
+    answers:
+      - text: Telefono žibintuvėlis.
+        right: true
+        why: Jis visada su jumis ir įsijungia per dvi sekundes.
+      - text: Telefono ekrano šviesa.
+        why: Ekranas šviečia silpnai. Žibintuvėlis šviečia daug ryškiau.
+      - text: Laukti, kol kas nors ateis.
+        why: Laukti nereikia. Įsijunkite žibintuvėlį telefone.
+  - question: Įjungėte žibintuvėlį, o dabar jo nebereikia. Kaip jį išjungti?
+    answers:
+      - text: Išjungiu visą telefoną.
+        why: To nereikia. Užtenka paspausti tą patį ženklą.
+      - text: Dar kartą paspaudžiu žibintuvėlio ženklą.
+        right: true
+        why: Tas pats ženklas įjungia ir išjungia.
+      - text: Palaukiu, kol išsijungs pats.
+        why: Pats jis neišsijungs ir eikvos akumuliatorių. Paspauskite ženklą.
+  - question: Braukėte žemyn, bet žibintuvėlio ženklo skydelyje nematote. Ką darote?
+    answers:
+      - text: Nusprendžiu, kad telefonas jo neturi.
+        why: Beveik kiekvienas telefonas jį turi. Ženklas gali būti paslėptas.
+      - text: Ieškau žibintuvėlio programėlės parduotuvėje.
+        why: Nereikia. Žibintuvėlis jau yra telefone, ženklas tiesiog dar nesimato.
+      - text: Braukiu žemyn dar kartą.
+        right: true
+        why: Skydelis išsiskleis visas. „Android“ telefone daugiau mygtukų atsiranda braukus antrą kartą.

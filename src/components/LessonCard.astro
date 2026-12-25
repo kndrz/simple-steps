@@ -44,6 +44,7 @@ const steps = variants ? (counts.size === 1 ? [...counts][0] : undefined) : l.da
 ---
 <li
   class="lesson-card"
+  id={`lesson-${l.slug}`}
   lang={l.fallback ? l.lang : undefined}
   data-lesson-id={l.slug}
   data-steps={l.data.steps.length}
