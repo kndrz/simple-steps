@@ -44,7 +44,7 @@ steps:
       src: media/shared/callsound/callsound-android.svg
       alt: 'Du telefonai su pokalbio ekranu. 1 – apibrėžtas garsumo mygtukas dešiniajame šone, ekrane garsumo juosta. 2 – apibrėžtas apvalus mygtukas su garsiakalbio ženklu.'
       marked: [garsiakalbio ženklą]
-    tip: Ne tas mygtukas? Šone paprastai yra du. Ilgesnis – garsumo, trumpesnis – įjungimo. Garsiakalbio mygtukas dažnai užrašytas „Garsiakalbis“. Paspaudus dar kartą, garsas grįžta į ausinę.
+    tip: Ne tas mygtukas? Šone paprastai yra du. Ilgesnis – garsumo, trumpesnis – įjungimo. Garsiakalbio mygtukas dažnai užrašytas „Garsiakalbis“. Paspaudus dar kartą, garsas grįžta į ausinę. Nėra kam paskambinti? Išbandykite, kai kas nors paskambins jums.
   - title: Pagarsinkite pokalbį
     kind: do
     only: [iphone]
@@ -54,6 +54,6 @@ steps:
       src: media/shared/callsound/callsound-iphone.svg
       alt: 'Du „iPhone“ ekranai su pokalbiu. 1 – apibrėžtas garsumo didinimo mygtukas kairiajame šone, ekrane garsumo juosta. 2 – apibrėžtas apvalus mygtukas su garsiakalbio ženklu.'
       marked: [garsiakalbio ženklą]
-    tip: Kairėje yra du garsumo mygtukai – reikia viršutinio iš jų. Atsirado sąrašas? Pasirinkite eilutę su garsiakalbio ženklu. Paspaudus dar kartą, garsas grįžta į ausinę.
+    tip: Kairėje viršuje yra mažas mygtukas ar jungiklis – jo nelieskite. Žemiau – du garsumo mygtukai, reikia viršutinio iš jų. Atsirado sąrašas? Pasirinkite eilutę su garsiakalbio ženklu. Paspaudus dar kartą, garsas grįžta į ausinę. Nėra kam paskambinti? Išbandykite, kai kas nors paskambins jums.
 ---
 Pokalbis su gydytoju ar banku? Kalbėkite be garsiakalbio, kad negirdėtų aplinkiniai.
