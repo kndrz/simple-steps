@@ -1,166 +1,34 @@
-# "Try it" for lesson 19 (docs/LESSONS.md, "Try it"): step 6, memory and personalised ads.
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The rows the
-# step names (Settings, Personalization, Saved memories, Allow ads personalization) use the same
-# words as step 6: where your lesson keeps the app's English words, keep them here too. The screen
-# starts with the side menu, your name on its last line. Your name and the chat titles are in your
-# language. The other rows look like real ones, but nobody checked their exact labels.
-try:
-  step: 6
-  screen: settings
-  words:
-    pages:
-      - id: menu
-        title: Menu
-        rows:
-          - id: new-chat
-            name: New chat
-            icon: message-circle
-          - id: chat-potatoes
-            name: What can I cook with potatoes?
-          - id: chat-plant
-            name: What plant is this?
-          - id: name
-            name: Your name
-            icon: user
-      - id: profile
-        title: Your name
-        rows:
-          - id: settings
-            name: Settings
-            icon: settings
-          - id: feedback
-            name: Give feedback
-            icon: message-circle
-          - id: sign-out
-            name: Sign out
-            icon: log-out
-      - id: settings-page
-        title: Settings
-        rows:
-          - id: account
-            name: Account
-            icon: lock
-          - id: personalization
-            name: Personalization
-            icon: user
-          - id: voice
-            name: Voice
-            icon: volume-2
-          - id: appearance
-            name: Appearance
-            icon: sun
-          - id: language
-            name: Language
-            icon: languages
-      - id: personalization-page
-        title: Personalization
-        rows:
-          - id: memories
-            name: Saved memories
-            switch: true
-          - id: shared
-            name: One shared experience
-            switch: true
-          - id: web
-            name: Web search
-            switch: true
-          - id: ads
-            name: Allow ads personalization
-            switch: true
-  tasks:
-    - do: tap
-      target: name
-      show: menu
-      ask: Press your name.
-      wrong:
-        new-chat: That starts a new chat. The settings are behind your name, on the last line.
-      feedback:
-        right: A small menu opens.
-        again: Your name is the last line of the menu, with a person sign.
-        hint: Press the last line, **Your name**.
-    - do: tap
-      target: settings
-      show: profile
-      ask: Press **Settings**.
-      wrong:
-        sign-out: That would sign you out. Look for the line with a gear, **Settings**.
-      feedback:
-        right: The settings open.
-        again: Look for the line with a gear, **Settings**.
-        hint: It is the first line, with a gear.
-    - do: tap
-      target: personalization
-      show: settings-page
-      ask: Press **Personalization**.
-      wrong:
-        account: This is your account and signing in. Look for the line with a person sign, **Personalization**.
-      feedback:
-        right: Personalization opens. You switch off the first and the last switch.
-        again: Look for the line with a person sign, **Personalization**.
-        hint: It is the second line, with a person sign.
-    - do: tap
-      target: memories
-      show: personalization-page
-      ask: Switch off **Saved memories**.
-      wrong:
-        ads: This switch is about ads. You switch it off next. First, **Saved memories**.
-        shared: Leave this one on. First, **Saved memories**, the first line.
-        web: Leave this one on. First, **Saved memories**, the first line.
-      feedback:
-        right: It is off. Copilot stops keeping details about you.
-        again: The switch for memories is on the first line.
-        hint: Press the first line, **Saved memories**.
-    - do: tap
-      target: ads
-      ask: Switch off **Allow ads personalization**.
-      wrong:
-        shared: Leave this one on. **Allow ads personalization** is the last line.
-        web: Leave this one on. **Allow ads personalization** is the last line.
-      feedback:
-        right: It is off. Ads stop using your chats.
-        again: The switch for ads is on the last line.
-        hint: Press the last line, **Allow ads personalization**.
-  done:
-    text: 'Both switches are off in the practice. Now do it for real in the Copilot tab: press your name, **Settings**, **Personalization**. Then switch off the first and the last switch.'
-
-# "Check yourself" (docs/LESSONS.md, "Try it and Check yourself"): ideas, not the exact labels, which
-# nobody checked on a signed-in screen. Translating: keep the order of the answers, right: and the pictures.
+# "Check yourself" for lesson 19 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# case. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner asks the real Copilot straight away.
 check:
-  - question: You are not signed in to Copilot, and you want to talk to it by voice. What do you do first?
-    image:
-      src: media/shared/copilot/voice.svg
-      alt: The Copilot page. At the right end of the text field, the microphone button is circled.
+  - question: The page offers an “Upgrade” for money. You only want to ask for a recipe. What do you do?
     answers:
-      - text: Sign in with a free Microsoft account.
+      - text: I close the offer and ask.
         right: true
-        why: Voice works only when you are signed in. The account is free.
-      - text: Pay for a bigger plan.
-        why: No need. Voice comes with the free account.
-      - text: Download the app.
-        why: No need. Once you are signed in, the website talks too.
-  - question: You told Copilot about your knee operation. You would rather it did not keep such details about you. What do you do?
-    image:
-      src: media/shared/copilot/settings.svg
-      alt: 'The settings of Copilot. 1 marks the section with a person sign. It has four switches, all on: 2 is the first one, 3 the last one.'
+        why: Asking is free. You do not need a paid plan.
+      - text: I pay, or it will not answer.
+        why: It answers for free too. Just close the offer.
+      - text: I close Copilot.
+        why: No need. Close only the offer, then ask.
+  - question: On your work computer, Copilot is signed in with the company account. Do you ask about your health there?
     answers:
-      - text: Switch off its memory in the settings.
+      - text: No, the work account belongs to my employer.
         right: true
-        why: Memory is what Copilot keeps about you. You can also delete what it has already saved.
-      - text: Switch off personalised ads.
-        why: That switch is about ads from your chats. Memory is the other one.
-      - text: Look for the training switch.
-        why: 'The new Copilot has none: Microsoft says its chats do not train its AI. Memory is the switch you want.'
-      - text: Sign out of Copilot.
-        why: The details stay with your account. Switch off the memory instead.
-  - question: Copilot has no temporary chat. You asked it a private question and have your answer. What now?
+        why: The company can look at what you ask. Ask personal things on your own phone.
+      - text: Yes, nobody sees it.
+        why: The company can look at chats in a work account. Ask on your own phone.
+      - text: Yes, if I delete it afterwards.
+        why: The company can keep a copy. Ask personal things on your own phone.
+  - question: In the ad, AI wrote “bike like new”. Your bike is scratched. What do you do?
     image:
       src: media/shared/copilot/send.svg
-      alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
+      alt: The Copilot page with a request typed in the text field. At the right end of the field, a round button with an arrow.
     answers:
-      - text: Delete that chat.
+      - text: I delete those words, and only then post it.
         right: true
-        why: Then it is gone from your list. That is the way Copilot offers for private matters.
-      - text: Nothing. Copilot forgets it by itself.
-        why: The chat stays in your list until you delete it.
-      - text: Start a new chat, so the old one is hidden.
-        why: The old one stays in your list. Delete it instead.
+        why: An ad must tell the truth. Read what AI added by itself and fix it.
+      - text: I post it, it sells faster.
+        why: The buyer sees the scratches and is let down. Delete what is not true.
+      - text: I ask AI to write it even nicer.
+        why: Nicer is not always truer. Delete what is not true.
