@@ -192,6 +192,8 @@ const extra: ('tabs' | 'tip')[] = [
         <DetourBack lesson={lesson.slug} lang={lang} labelLang={labelLang} />
         {/* Back here from a detour by its key back: do here what was just learnt (src/scripts/detour.ts › cameBack). */}
         <p class="detour-home" data-detour-home lang={labelLang} hidden>{t('player.detourHome')}</p>
+        {/* Back from "Stuck?" › "How do I take a screenshot?": now the screenshot, then "Stuck?" again. */}
+        <p class="detour-home" data-detour-home="help" lang={labelLang} hidden>{t('player.detourHomeHelp', { stuck: t('help.open') })}</p>
         <p class="lesson-name">{f(lesson.data.title)}</p>
         <!-- "Step 3 of 8" above the stones, so the stones keep one row (tests/e2e/fold.spec.ts). -->
         <div class="step-progress" lang={labelLang}>

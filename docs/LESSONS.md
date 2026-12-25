@@ -1064,6 +1064,9 @@ detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
   With storage switched off the key still opens the lesson, without the way back.
 - "Stuck?" on every step does the same for the screenshot: "How do I take a screenshot?" opens
   `site.config.yaml › askAi › lesson` (not on that lesson's own steps).
+- Back on the step by the key back, the step says so once, with the next move: after a step's own
+  key, to use here what was just learnt (`player.detourHome`); after "Stuck?", to take the
+  screenshot and press "Stuck?" again (`player.detourHomeHelp`).
 - It may stand in the middle of a task, unlike a `lesson:` link (rule `link-mid-task`), because
   the way back is exact. The same lesson in every language (rule `structure`).
 
