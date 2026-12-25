@@ -104,7 +104,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite visus sutarties puslapius. DI paminėtus punktus paskui susiraskite popieriuje.
+      Nufotografuokite visus sutarties puslapius. DI nurodytus punktus raskite popieriuje.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
     there: Ten spauskite **+** (1), tada **Nuotraukos** (2) ar „iPhone“ – **Nuotraukų biblioteka** (3). Įklijuokite klausimą ir spauskite rodyklę.
     image:
