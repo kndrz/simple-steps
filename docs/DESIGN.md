@@ -251,7 +251,10 @@ word next to them is the name.
 - Lesson name, "Step 3 of 8" with the stones under it (one row: fourteen stones fit at 360px), the
   step title, then the picture or video, the text, the warning, the "Help" fold and the "I did it"
   tick. The warning comes right after the text, before "Explain it simply": on a laptop its label
-  is on the first screen (round 4: at 1366 × 768 Back / Next ran through it). On a step with a
+  is on the first screen (round 4: at 1366 × 768 Back / Next ran through it). Line 3, the cookie
+  line and line 4 under an Open key are sentences: Back / Next never split one between its rows,
+  it is in sight whole or waits whole under them (round 9: a Lithuanian line 3 stopped at
+  "…spauskite **Įklijuoti**, tada"; `src/scripts/fit.ts`, `tests/e2e/open.spec.ts`). On a step with a
   Try it screen the screen takes the picture's place, right under the title, and the step's own
   picture (if any) follows the text: on a phone the thing to act on is on the first screen.
 - **One action on top, the rest in one fold** (council 2026-12-18, [decision 008](decisions/DECISIONS.md#008-less-reading-a-clear-win)).
@@ -623,7 +626,8 @@ at 360px. **Not found:** a wrong address answers in the language of the address 
 English), its menu and footer too; under the amber "Go to home" key the two ways into the lessons,
 as on home ("See all lessons", "Where do I start?"), so nobody has to start over from the top.
 
-**Footer** (every page but the player): a band of its own in `--sunken` under a thin line, so the
+**Footer** (every page; under the player a key's height and more below Back / Next, so a finger
+that slips off Next never lands on the language): a band of its own in `--sunken` under a thin line, so the
 end of the page is seen at a glance, on a short page too (small print on it 5.3:1 light, 8.4:1
 dark). The language and the four page links (privacy, terms,
 accessibility, who runs the site) left, as wide as their words so none breaks its line, the
