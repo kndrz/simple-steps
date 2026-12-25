@@ -72,12 +72,11 @@ steps:
             3. Patikrinkite, ar neužlenkta išleidimo žarna.
 
             Jeigu E20 išlieka, reikalingas meistras.
-  - title: Paklauskite apie savo daiktą
+  - title: Paklauskite apie daiktą
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite iš arti klaidos kodą ar lentelę. Prie klausimo prirašykite gamintojo pavadinimą.
-      Dujų ir elektros patys netaisykite. Kvieskite meistrą.
+      Iš arti nufotografuokite klaidos kodą ar lentelę. Prirašykite ir gamintoją. Dujų ir elektros netaisykite patys.
     prompt: Kas tai ir ką tai reiškia? Ką galiu patikrinti pats?
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotrauką, įklijuokite klausimą, tada rodyklę.
     image:

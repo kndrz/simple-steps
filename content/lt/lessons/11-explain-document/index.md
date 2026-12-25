@@ -103,26 +103,24 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nufotografuokite kiekvieną sutarties puslapį. DI paminėtus punktus susiraskite sutartyje.
-      Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
     there: Ten spauskite **+** (1), tada **Nuotraukos** (2) ar „iPhone“ – **Nuotraukų biblioteka** (3). Įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
   - title: Parodykite savo sutartį
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Sutartį gavote el. paštu ar kaip failą? Pridėkite ją. Popierinę nufotografuokite telefonu ir šį žingsnį darykite jame.
-      Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku.
+      Pridėkite sutarties failą. Sutartis popierinė? Šį žingsnį darykite telefone.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
     there: Ten spauskite pliusą ir pasirinkite failą (dažniausiai jis aplanke **Atsisiuntimai**). Įklijuokite klausimą ir spauskite „Enter“.
     image:
       src: media/shared/chatgpt/paste-picture.svg
       alt: '„ChatGPT“ naršyklės lange, viršuje – chatgpt.com. Apibrėžtas teksto laukelis: jame – pridėto failo paveikslėlis, apačioje kairėje – pliusas.'
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
 ---
 Pasirašyti to, ko nesuprantate, neverta. DI padeda suprasti greičiau, bet sprendžiate jūs.
