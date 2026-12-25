@@ -11,7 +11,7 @@
 # No real shop is named as good or bad. The drawing is shared and wordless (media/shared/shop/search-reviews.svg); steps 1 and 2 use a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "6724e64c4e7b", practice: "8dbe5089ebb0"}
+translatedFrom: {lang: lt, source: "111138e7ad67", practice: "8dbe5089ebb0"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe
@@ -77,46 +77,43 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      AI first says whether the shop looks real, and explains why.
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then the arrow.
+      AI says whether the shop looks real, and why.
+    there: There, click the box, press Ctrl and V, then the arrow.
     prompt: |
       I want to buy from this shop. Is it real?
       “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
     image:
       src: media/shared/chatgpt/send.svg
       alt: ChatGPT in a computer's browser, chatgpt.com at the top. Pasted text in the text box; at its right end the round key with an arrow is ringed.
+    tip: On a Mac, press Cmd instead of Ctrl.
   - title: Now check a shop you want to buy from
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Check the shop's address at the bottom. Take a screenshot, come back.
-
-      The screenshot is the newest picture. Once it's added, hold your finger in the box, paste the question and press the arrow.
+      Take a screenshot of the shop's page and come back.
     only: [android]
     prompt: Is this shop real? What else should I check before I pay?
-    there: There, press **+** (1), **Photos** (2) and choose the screenshot.
+    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
-    tip: Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
+    tip: Before the screenshot, check the bottom of the page for the shop's address. Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
   - title: Now check a shop you want to buy from
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Check the shop's address at the bottom. Take a screenshot, come back.
-
-      The screenshot is the newest picture. Once it's added, hold your finger in the box, paste the question and press the arrow.
+      Take a screenshot of the shop's page and come back.
     only: [iphone]
     prompt: Is this shop real? What else should I check before I pay?
-    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot.
+    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
       marked: [+, Photo Library]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
-    tip: Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
+    tip: Before the screenshot, check the bottom of the page for the shop's address. Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
   - title: Now check a shop you want to buy from
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}

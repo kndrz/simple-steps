@@ -46,7 +46,7 @@ steps:
     text: Padėkite sąskaitą ar instrukciją prie lango. Telefoną laikykite tiesiai virš lapo, kad į kadrą tilptų visas lapas. Paspauskite didelį apvalų mygtuką.
     image:
       src: media/shared/basics/camera-shutter.svg
-      alt: Kameros programėlė telefone, ekrane – gėlė vazone. Apibrėžtas didelis apvalus mygtukas apačioje.
+      alt: Kameros programėlė telefone, ekrane – popieriaus lapas su eilutėmis. Apibrėžtas didelis apvalus mygtukas apačioje.
     tip: Kamerą rasite pradžios ekrane arba visų programėlių sąraše. Telefonas prašo leidimo naudotis kamera? Leiskite.
   - title: Patikrinkite, ar įskaitoma
     kind: do
