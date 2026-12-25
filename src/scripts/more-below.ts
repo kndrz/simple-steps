@@ -21,16 +21,21 @@ export function initMoreBelow() {
   const main = player?.parentElement;
   if (!nav || !player || !main) return;
 
+  // How far the bar's top edge stands above its keys while the line is off. The keys never move
+  // when the line shows (the bar is stuck to the foot and grows upwards), so the plain edge is
+  // always the keys' top less this, whatever height the line takes.
+  let inset = 0;
   const update = () => {
     const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     const bar = nav.getBoundingClientRect();
+    const keys = nav.querySelector<HTMLElement>('.button')?.getBoundingClientRect();
+    if (!nav.hasAttribute('data-more-below') && keys) inset = keys.top - bar.top;
     // The keys stand at the foot of the screen (stuck there): not where they wait after the step.
     const stuck = bar.bottom >= window.innerHeight - 1;
     let under = false;
     if (main.clientWidth >= TWO_COLUMNS_REM * rem && stuck) {
-      // Where the keys start without the line, so the line does not keep itself on.
-      const line = nav.hasAttribute('data-more-below') ? Number.parseFloat(getComputedStyle(nav, '::before').height) || 0 : 0;
-      const keysTop = bar.top + line;
+      // Where the keys' bar starts without the line, so the line does not keep itself on.
+      const keysTop = (keys?.top ?? bar.top) - inset;
       for (const part of player.querySelectorAll<HTMLElement>(':is(.player-say, .player-body) > *')) {
         if (!part.getClientRects().length || part.closest('dialog')) continue;
         if (part.getBoundingClientRect().bottom > keysTop + SLACK) {
