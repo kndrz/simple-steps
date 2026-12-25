@@ -18,8 +18,8 @@ check:
       - text: I take the photo again so that the whole sheet fits.
         right: true
         why: AI reads only what is in the photo. The amount is often right at the bottom.
-      - text: I crop the photo so the page looks bigger.
-        why: Cropping will not bring the line with the amount back. Take a photo of the whole page again.
+      - text: I zoom in on the photo. Maybe the amount will show.
+        why: Zooming in will not bring the line with the amount back. Take a photo of the whole page again.
   - question: AI explained the letter, but you do not understand the word “arrears”. What do you do?
     image:
       src: media/shared/chatgpt/phone-answer.svg
