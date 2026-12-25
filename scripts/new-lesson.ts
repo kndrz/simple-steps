@@ -167,7 +167,8 @@ function main() {
      See: the example with real words. Do: the words to copy, the site to open, one line for there.
      Your own: one case of the learner's own. About 40 words a step, one action a step.
      Pictures go in ${media} (npm run capture), or use a drawing from public/media/shared/.
-     Set its track (group:), level and skills (teaches:, uses:) in the front matter.
+     Set its track (group:), level and skills (teaches:, uses:) in the front matter. A skill no
+     lesson teaches yet: name it under teaches: (skills: {id: name}), in every language.
      The Test: 2 or 3 questions in ${practice}, each a new example to judge.
   3. npm run lessons:check -- --lesson ${id}   until no errors are left (and no pattern hints)
   4. npm run lesson:sheet -- ${id} --lang ${lang} --build   every step on a phone, light and dark
