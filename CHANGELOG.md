@@ -55,6 +55,10 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- **Lesson 42: save a phone number with a name** (level Everyday, topic Your device, Android and
+  iPhone). From the calls list: the call (Android) or ⓘ (iPhone), a new contact, a name you will search by,
+  save. Four steps, three minutes, with three check questions (one on a "new number" scam). New skill
+  `save-contact`.
 - **Lesson 49: lock your phone with a PIN** (level Everyday, topic Your device, Android and iPhone).
   Which code works (not 123456, not a birth year), then Settings: on Android search for the screen
   lock and choose PIN, on iPhone Face ID & Passcode and Turn Passcode On; six digits, written down and
