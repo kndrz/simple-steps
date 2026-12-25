@@ -94,7 +94,7 @@ steps:
     sensitive: false
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: 'Įklijuokite kopiją į laukelį ir parašykite: „Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.“ Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.'
+    text: 'Įklijuokite ekrano kopiją į laukelį ir parašykite: „Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.“ Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.'
     there: Paspauskite Ctrl ir V („Mac“ – Cmd ir V), parašykite klausimą (1), spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg

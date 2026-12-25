@@ -86,11 +86,11 @@ steps:
       src: media/shared/chatgpt/send.svg
       alt: ChatGPT in a computer's browser, chatgpt.com at the top. Pasted text in the text box; at its right end the round key with an arrow is ringed.
     tip: On a Mac, press Cmd instead of Ctrl.
-  - title: Now, a shop of yours
+  - title: Now, a shop you found
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Open the shop, scroll down, take a screenshot.
+      Open the shop, scroll to the bottom and take a screenshot.
     only: [android]
     prompt: Is this shop real? What else should I check before I pay?
     there: There, press **+** (1), **Photos** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
@@ -100,11 +100,11 @@ steps:
       marked: [+, Photos]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
     tip: At the bottom there should be an address, a phone number and how to return items. None of these? That is a warning sign. Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
-  - title: Now, a shop of yours
+  - title: Now, a shop you found
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Open the shop, scroll down, take a screenshot.
+      Open the shop, scroll to the bottom and take a screenshot.
     only: [iphone]
     prompt: Is this shop real? What else should I check before I pay?
     there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
@@ -114,11 +114,11 @@ steps:
       marked: [+, Photo Library]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
     tip: At the bottom there should be an address, a phone number and how to return items. None of these? That is a warning sign. Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
-  - title: Now, a shop of yours
+  - title: Now, a shop you found
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Open the shop, scroll down, take a screenshot.
+      Open the shop, scroll to the bottom and take a screenshot.
     only: [windows, mac, chromebook]
     there: Paste the screenshot (Ctrl and V), type **Is this shop real?** (1), press the arrow (2).
     image:
