@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/emergency/*.svg).
 id: 60-emergency-contact
 status: published
-translatedFrom: {lang: lt, source: "764abdb293bc", practice: "a594407b0ce0"}
+translatedFrom: {lang: lt, source: "e88343f05d1c", practice: "a594407b0ce0"}
 unverified: the phone menu names come from help pages, not from a real screen
 order: 285
 group: safe
@@ -32,7 +32,7 @@ short:
   - On an iPhone, open **Health**, press your picture and **Medical ID**.
   - On a Samsung phone, open **Settings** and **Safety and emergency**; on others, the Safety app.
   - Add the person and turn on showing them on the locked screen.
-  - Check it on the locked screen with “Emergency”.
+  - 'Check it on the locked screen: on an iPhone, “Emergency” and “Medical ID”; on a Samsung, “Emergency call” and the green phone sign.'
 steps:
   - title: How it works
     kind: read

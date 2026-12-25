@@ -35,7 +35,7 @@ short:
   - „iPhone“ telefone atidarykite **Sveikata**, paspauskite savo nuotrauką ir **Medicininė kortelė**.
   - „Samsung“ telefone atidarykite **Nustatymai** ir **Saugumas ir pavojus**, kituose – programėlę „Saugumas“.
   - Įtraukite artimąjį ir įjunkite rodymą užrakintame ekrane.
-  - Pasitikrinkite – užrakintame ekrane paspauskite „Pagalba“.
+  - 'Pasitikrinkite užrakintame ekrane: „iPhone“ – „Pagalba“ ir „Medicininė kortelė“, „Samsung“ – „Pagalbos skambutis“ ir žalias ragelis.'
 steps:
   - title: Kaip tai veikia
     kind: read
