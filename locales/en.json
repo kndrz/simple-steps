@@ -132,7 +132,14 @@
     "hint": "The steps differ a little from one device to another.",
     "stepsFor": "Steps for: {device}",
     "other": "Not your device? Choose another",
-    "here": "You were here last time"
+    "here": "You were here last time",
+    "remember": "We'll remember your answer on this device, so the next lessons won't ask again. You can change it on any lesson.",
+    "seems": "It looks like you're reading this on: {device}.",
+    "howTo": {
+      "title": "Not sure which one you have?",
+      "phones": "An iPhone or iPad has an apple on its back. Every other phone or tablet (Samsung, Xiaomi, Motorola, Pixel and many more) is Android.",
+      "computers": "A Mac has an apple at the top left of the screen. A Chromebook usually says Chromebook on its lid or under the screen. Most other computers are Windows: at the bottom of the screen there is a key with four squares."
+    }
   },
   "player": {
     "practiceCode": {
@@ -307,11 +314,14 @@
     "person": "Or ask a person",
     "inStep": "In this step",
     "askAi": "Still not clear? Ask AI",
+    "askNoShot": "The screenshot will not work? AI can help without one. Copy this question.",
+    "openAiNoShot": "Open {name}, paste the question and send it. AI will ask which phone or computer you have.",
+    "askTextNoShot": "I am learning to take a screenshot, but it does not work. Ask me which phone or computer I have, then tell me one step at a time, in plain words.",
     "openKey": "Open {name}",
     "shotOn": {
       "android": "Android: press the power and volume down buttons at the same time.",
       "iphone": "iPhone: press the side and volume up buttons at the same time.",
-      "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3."
+      "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3. Chromebook: Ctrl and the show windows key."
     }
   },
   "explain": {

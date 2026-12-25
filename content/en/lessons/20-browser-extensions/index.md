@@ -36,7 +36,7 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: "a12aa3e8e9fb", practice: "b0bdc83f71a2"}
+translatedFrom: {lang: lt, source: "e5ff6711cd3a", practice: "b0bdc83f71a2"}
 unverified: "Edge's words (Get, Allow, Add extension, Extensions, More actions, Remove from Microsoft Edge, Remove) come from Microsoft's help page (read 2026-12-22), not a real Edge screen; Chrome's words were read on the live store, Google's help pages and Chromium's string files"
 order: 20
 group: internet
@@ -87,9 +87,7 @@ steps:
     kind: do
     open: {url: https://chromewebstore.google.com, name: Chrome Web Store}
     text: |
-      Press **Open chromewebstore.google.com**: the Chrome Web Store opens in a new tab. A window about cookies? Press **Reject all**.
-
-      Edge uses this store too. Never add extensions from an advert or an email.
+      The Chrome Web Store opens in a new tab. Edge uses it too. Never add extensions from an advert or an email.
     image:
       src: third-party/en/20-browser-extensions/3.webp
       alt: A browser bar with the address chromewebstore.google.com, circled. Under it is the front page of the Chrome Web Store.
