@@ -1,0 +1,33 @@
+# Check yourself for lesson 90 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real phone.
+check:
+  - question: Every month your bank statement shows a charge for an app you deleted long ago. What do you do?
+    image:
+      src: media/shared/subscriptions/subs-statement.svg
+      alt: A bank statement on a phone. Three rows have the same blue app icon and the same amount, minus 5; between them, one purchase.
+    answers:
+      - text: I cancel its subscription.
+        right: true
+        why: The app is gone, but the subscription stayed. Cancel it and the payments stop.
+      - text: Nothing, the app is gone.
+        why: The charge keeps coming until you cancel the subscription.
+      - text: I install it again and delete it.
+        why: That does not stop the payments. Cancel the subscription.
+  - question: An app offers 7 days free, then charges. You tried it and did not like it. What do you do?
+    answers:
+      - text: I cancel before the 7 days are up.
+        right: true
+        why: Cancel in time and you pay nothing. Best at least a day before the end.
+      - text: Nothing, it was free.
+        why: After 7 days the subscription starts charging by itself. Cancel it in time.
+      - text: I delete the app. That is enough.
+        why: Deleting the app does not cancel the subscription. Cancel it within the 7 days.
+  - question: You cancelled a yearly subscription you paid for a month ago. What happens next?
+    answers:
+      - text: You can use it until the year is up.
+        right: true
+        why: You keep the time you paid for. Next year nothing is charged.
+      - text: It stops that very minute.
+        why: No. You can use the paid period until it ends.
+      - text: The money comes back by itself.
+        why: Cancelling does not refund you by itself, but no new charge is taken.
