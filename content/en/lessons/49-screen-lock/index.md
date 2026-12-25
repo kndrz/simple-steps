@@ -18,7 +18,7 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "2167c11d0704", practice: "84c191072595"}
+translatedFrom: {lang: lt, source: "07a706152412", practice: "84c191072595"}
 title: Lock your phone with a PIN
 summary: Lost your phone? If it is locked with a code, nobody can open your phone, your messages or your banking app.
 minutes: 3
@@ -89,6 +89,6 @@ steps:
     image:
       src: media/shared/lock/lock-pin-iphone.svg
       alt: 'An iPhone screen with the number keypad at the bottom. 1: six circles, two already filled, circled.'
-    tip: Keep the slip with the code at home, not with the phone.
+    tip: Keep the slip with the code at home, not with the phone. Don't know your Apple Account password? Press “Cancel”; your code is already set.
 ---
 A locked phone asks for the code every time you turn it on or wake it up. Don't tell anyone the code.

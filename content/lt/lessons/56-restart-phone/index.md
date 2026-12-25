@@ -42,12 +42,12 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Palaikykite šoninį mygtuką kartu su garsumo mygtuku (1), kol ekrane atsiras didelių mygtukų. Paspauskite **Paleisti iš naujo** (2), jei reikia – du kartus. Po paleidimo įveskite kodą ir atidarykite naršyklę – ši pamoka bus ten pat.
+    text: Palaikykite šoninį mygtuką kartu su garsumo mygtuku (1). „Samsung“ – su mažinimo, „Pixel“ – su didinimo. Kai ekrane atsiras dideli mygtukai, paspauskite **Paleisti iš naujo** (2), jei reikia – du kartus. Po paleidimo įveskite kodą ir atidarykite naršyklę – ši pamoka bus ten pat.
     image:
       src: media/shared/restart/restart-hold-android.svg
       alt: 'Du telefonai. 1 – dešiniajame šone apibrėžti mygtukai. 2 – patamsėjusiame ekrane du apvalūs mygtukai, apibrėžtas apatinis su rodykle ratu.'
       marked: [Paleisti iš naujo]
-    tip: „Samsung“ – šoninis ir garsumo mažinimo mygtukas, „Pixel“ – šoninis ir garsumo didinimo. Nieko neatsiranda? Palaikykite vien šoninį. Ekranas visai nereaguoja? Laikykite mygtukus toliau, kol ekranas užges („Pixel“ – vien šoninį, iki minutės, kol atsiras raidė G).
+    tip: Kitas telefonas? Pabandykite vieną garsumo mygtuką, paskui kitą. Nieko neatsiranda? Palaikykite vien šoninį. Ekranas visai nereaguoja? Laikykite mygtukus toliau, kol ekranas užges („Pixel“ – vien šoninį, iki minutės, kol atsiras raidė G).
   - title: Įveskite kodą
     kind: do
     only: [android]
