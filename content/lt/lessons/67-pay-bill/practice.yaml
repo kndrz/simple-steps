@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 67 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys apmoka savo tikrą sąskaitą (2–4 žingsniai).
+check:
+  - question: Sąskaitoje už vandenį yra įmokos kodas 482911. Kur jį įrašote?
+    answers:
+      - text: Į paskirtį ar įmokos kodo laukelį.
+        right: true
+        why: Pagal kodą įmonė žino, kad mokate būtent jūs.
+      - text: Į gavėjo pavadinimo laukelį.
+        why: Ten rašomas įmonės pavadinimas. Kodas eina į paskirtį.
+      - text: Niekur, jis skirtas tik įmonei.
+        why: Be kodo įmonė gali nežinoti, kas sumokėjo.
+  - question: 'Gavote laišką: „Mūsų sąskaitos numeris pasikeitė, mokėkite į naują.“ Ką darote?'
+    answers:
+      - text: Moku į naują numerį, kaip prašo.
+        why: Taip dažnai apgaudinėja sukčiai. Pirma pasitikrinkite.
+      - text: Atsakau į laišką ir klausiu, ar tiesa.
+        why: Į laišką gali atsakyti tas pats sukčius.
+      - text: Paskambinu įmonei žinomu numeriu.
+        right: true
+        why: Numerį imkite iš senos sąskaitos ar įmonės svetainės, ne iš laiško.
+  - question: Prieš patvirtindami matote mokėjimo santrauką. Ką būtina patikrinti?
+    answers:
+      - text: Ar gražiai įrašėte gavėją.
+        why: Svarbiausia ne gavėjo pavadinimas, o numeris ir suma.
+      - text: Sąskaitos numerį ir sumą.
+        right: true
+        why: Išsiųstus pinigus atgauti sunku. Patikrinkite prieš patvirtindami.
+      - text: Kiek pinigų liko sąskaitoje.
+        why: Tai galite pažiūrėti ir vėliau. Pirma – numeris ir suma.
