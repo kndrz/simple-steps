@@ -21,7 +21,7 @@ reviewed: 2026-12-25
 sensitive: true
 unverified: "Samsung's words come from its help page; nobody checked the iPhone setting's name in your language or other Android phones' words"
 title: Share your phone's internet with a computer
-summary: No Wi-Fi? The phone can share its internet over Wi-Fi, and your laptop uses it.
+summary: No Wi-Fi nearby? Your phone can share its internet with your laptop.
 minutes: 4
 recipe: how-to
 level: confident
