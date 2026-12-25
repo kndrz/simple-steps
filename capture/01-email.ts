@@ -9,10 +9,13 @@
  * Any language: the browser and `hl=` follow --lang; things are found by Google's own field
  * names and by their place on the page, never by their words.
  *
- * Step 1 shows the page the lesson's key "Open gmail.com" opens in a new tab, under a plain browser
- * bar with the address that tab shows (Google sends gmail.com on to its sign-in page).
+ * Lesson step 3 shows the page the lesson's key "Open gmail.com" opens in a new tab, under a plain
+ * browser bar with the address that tab shows (Google sends gmail.com on to its sign-in page).
  *
- * Output: public/third-party/<lang>/01-email/<step>.webp (+ .license per file). The lesson must
+ * Output: public/third-party/<lang>/01-email/<file>.webp (+ .license per file), named after the
+ * lesson step that shows it (FILE below); the names of `reachable` are the script's own stages.
+ * Since the rewrite of 2026-12 the lesson shows 3 (the sign-in page), 4, and 5 in Check yourself;
+ * the birthday page is filled in but no longer shot. The lesson must
  * add `credit:` (the trademark line) to every such picture; a unit test checks it.
  */
 import type { Locator, Page } from '@playwright/test';
@@ -24,6 +27,8 @@ const TIMEOUT = 20_000;
 
 /** Steps a script can reach, in order. When Google stops it, that step and the later ones keep what they have. */
 const reachable = ['1', '2', '3', '4', '5', '6'] as const;
+/** The picture a stage writes, when it is not the stage's own name ('' = none). */
+const FILE: Partial<Record<(typeof reachable)[number], string>> = { '1': '3', '3': '' };
 
 /**
  * The whole box around a field or a tick box (its outline, the words inside and next to it): the
@@ -70,7 +75,7 @@ export default async function capture(cap: Capture) {
       // The only link or button on the page that leads to the sign-up pages.
       const create = page.locator('a[href*="signup" i], a[href*="lifecycle" i], button[jsname][type="button"]:not([aria-haspopup])');
       const visible = create.filter({ visible: true }).filter({ hasNotText: /^$/ });
-      await cap.shot(page, '1', [{ target: (await visible.count()) ? visible.last() : next(page), arrow: 'left', badge: 1 }], {
+      await cap.shot(page, '3', [{ target: (await visible.count()) ? visible.last() : next(page), arrow: 'left', badge: 1 }], {
         thirdParty: google,
         scroll: false,
         browser: { address: new URL(page.url()).hostname },
@@ -88,7 +93,7 @@ export default async function capture(cap: Capture) {
         { target: next(page), arrow: 'left' },
       ]);
     },
-    // 3. Birthday and gender (Google's own lists; the third gender choice is "rather not say" in every language).
+    // 3. Birthday and gender, filled in, not shot (Google's own lists; the third gender choice is "rather not say" in every language).
     '3': async () => {
       await next(page).click();
       await settle(field('day'));
@@ -100,7 +105,6 @@ export default async function capture(cap: Capture) {
       };
       await pick(0, 4); // month: the fifth
       await pick(1, 2); // gender: the third
-      await shot('3', [{ target: next(page), arrow: 'left' }]);
     },
     // 4. "Use an email address or phone number": a learner without one presses the link under the field.
     '4': async () => {
@@ -165,6 +169,7 @@ export default async function capture(cap: Capture) {
         blocked = `Google stopped the script at step ${name} (${String(err).split('\n')[0]}); run it again later (capture/manual/README.md)`;
       }
     }
-    await cap.placeholder(name, blocked);
+    const file = FILE[name] ?? name;
+    if (file) await cap.placeholder(file, blocked);
   }
 }

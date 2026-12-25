@@ -23,7 +23,6 @@ names:
   video-call: Make a video call
   save-contact: Save a phone number with a name
   scan-qr: Scan a QR code with the phone camera
-  set-alarm: Set an alarm on the phone
   ask-ai: Ask AI a question
   ai-limits: Know where AI gets things wrong
   ai-private-data: Know what not to tell AI

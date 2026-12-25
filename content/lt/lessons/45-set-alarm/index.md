@@ -22,6 +22,7 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [set-alarm]
+skills: {set-alarm: Nustatyti žadintuvą telefone}
 platforms: [android, iphone]
 short:
   - Atidarykite programėlę **Laikrodis**.

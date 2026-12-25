@@ -24,6 +24,7 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [set-alarm]
+skills: {set-alarm: Set an alarm on the phone}
 platforms: [android, iphone]
 short:
   - Open the **Clock** app.

@@ -17,7 +17,8 @@
  * keeps its dots and slashes but loses "https://", "www." and a slash at the end.
  */
 export function normalise(text: string, lang?: string): string {
-  let s = text.normalize('NFKD').replace(/\p{M}/gu, '');
+  // The word joiner that keeps "Wi-Fi" on one line (src/lib/hyphens.ts) is never part of an answer.
+  let s = text.replaceAll('\u2060', '').normalize('NFKD').replace(/\p{M}/gu, '');
   try {
     s = s.toLocaleLowerCase(lang);
   } catch {
@@ -98,7 +99,7 @@ const ADDRESS = /^(?:https?:\/{2})?(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])
 
 /** True when an accepted answer is a web address (ADDRESS): the typed one must then open the very same site. */
 export function isAddress(answer: string): boolean {
-  return ADDRESS.test(answer.trim());
+  return ADDRESS.test(answer.replaceAll('\u2060', '').trim());
 }
 
 /**
@@ -109,7 +110,7 @@ export function isAddress(answer: string): boolean {
  * dot, a name and password before the host, or what the browser cannot read.
  */
 export function siteOf(text: string): string | null {
-  const s = text.trim();
+  const s = text.replaceAll('\u2060', '').trim();
   if (!s || /\s/u.test(s) || !s.includes('.')) return null;
   try {
     // \/{2}, not two escaped slashes: check-dist would read the built "//i.test" as an outside address.
@@ -123,7 +124,7 @@ export function siteOf(text: string): string | null {
 
 /** Small letters, without "https://", "www." and end marks, but with every accent: for how far off an address is. */
 function asTyped(text: string, lang?: string): string {
-  let s = text.normalize('NFC');
+  let s = text.replaceAll('\u2060', '').normalize('NFC');
   try {
     s = s.toLocaleLowerCase(lang);
   } catch {
