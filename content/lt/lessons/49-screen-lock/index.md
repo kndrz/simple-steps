@@ -6,7 +6,7 @@
 #   (https://support.google.com/android/answer/9079129?hl=lt, angliškai – Security, Screen lock, PIN). Gamintojų
 #   meniu skiriasi, todėl pamoka moko ieškoti nustatymuose (kaip 27 ir 37 pamokos): „ekrano užraktas“.
 #   Jau nustačius užraktą telefonas pirma paprašo dabartinio kodo (tas pats puslapis).
-# - „iPhone“: „Nustatymai“ › „Face ID ir prieigos kodas“ („Touch ID ir prieigos kodas“ telefone su mygtuku) ›
+# - „iPhone“: „Nustatymai“ › „„Face ID“ ir prieigos kodas“ („„Touch ID“ ir prieigos kodas“ telefone su mygtuku) ›
 #   „Įjungti prieigos kodą“ (https://support.apple.com/lt-lt/guide/iphone/iph14a867ae/ios; angliškai – Face ID &
 #   Passcode, Turn Passcode On). Tas pats puslapis: pamiršus kodą telefoną tenka ištrinti per kompiuterį, todėl
 #   pamoka pataria kodą užsirašyti ir laikyti namuose.
@@ -28,7 +28,7 @@ teaches: [screen-lock]
 platforms: [android, iphone]
 short:
   - „Android“ telefone atidarykite **Nustatymai**, paieškoje parašykite „ekrano užraktas“ ir pasirinkite **PIN kodas**.
-  - „iPhone“ telefone atidarykite **Nustatymai**, **Face ID ir prieigos kodas**, tada **Įjungti prieigos kodą**.
+  - „iPhone“ telefone atidarykite **Nustatymai**, **„Face ID“ ir prieigos kodas**, tada **Įjungti prieigos kodą**.
   - Įrašykite 6 skaitmenis, kuriuos atsiminsite, ir pakartokite, kai paprašys.
   - Kodą užsirašykite ir laikykite namuose, ne prie telefono.
 steps:
@@ -72,13 +72,13 @@ steps:
     only: [iphone]
     away: true
     sensitive: false
-    text: Atidarykite **Nustatymai**. Paspauskite **Face ID ir prieigos kodas** (1), tada **Įjungti prieigos kodą** (2).
+    text: Atidarykite **Nustatymai**. Paspauskite **„Face ID“ ir prieigos kodas** (1), tada **Įjungti prieigos kodą** (2).
     image:
       src: media/shared/lock/lock-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su veido ženklu. 2 – kitame ekrane apibrėžta mėlyna eilutė.'
-      marked: [Face ID ir prieigos kodas, Įjungti prieigos kodą]
+      marked: ["„Face ID“ ir prieigos kodas", Įjungti prieigos kodą]
       unmarked: {Nustatymai: earlier}
-    tip: Telefone apačioje – apvalus mygtukas? Ieškokite eilutės **Touch ID ir prieigos kodas**. Prašo kodo? Jis jau įjungtas.
+    tip: Telefone apačioje – apvalus mygtukas? Ieškokite eilutės **„Touch ID“ ir prieigos kodas**. Prašo kodo? Jis jau įjungtas.
   - title: Įrašykite kodą
     kind: do
     only: [iphone]
