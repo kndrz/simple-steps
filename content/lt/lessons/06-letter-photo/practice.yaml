@@ -18,8 +18,8 @@ check:
       - text: Fotografuoju dar kartą, kad tilptų visas lapas.
         right: true
         why: DI perskaito tik tai, kas yra nuotraukoje. Suma dažnai būna pačioje apačioje.
-      - text: Apkarpau nuotrauką, kad lapas būtų didesnis.
-        why: Apkarpius eilutė su suma neatsiras. Nufotografuokite visą lapą dar kartą.
+      - text: Padidinu nuotrauką – gal suma matysis.
+        why: Padidinus eilutė su suma neatsiras. Nufotografuokite visą lapą dar kartą.
   - question: DI paaiškino laišką, bet nesuprantate žodžio „įsiskolinimas“. Ką darote?
     image:
       src: media/shared/chatgpt/phone-answer.svg

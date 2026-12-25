@@ -1,0 +1,31 @@
+# Check yourself for lesson 62 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new example
+# and asks the learner to judge it. Translating: translate the words, keep the order of answers and right:.
+# No "Try it" screen: the learner puts their own appointment in the calendar (steps 2 to 5).
+check:
+  - question: A tradesperson is coming next week. How do you make sure you remember?
+    answers:
+      - text: I put it in the phone's calendar.
+        right: true
+        why: The phone reminds you in good time.
+      - text: I hope I'll remember.
+        why: A week is long enough to forget. The calendar reminds you.
+      - text: I ask them to call before they come.
+        why: They might, but a reminder is surer.
+  - question: You saved an appointment, but the phone reminds you only 30 minutes before, and the trip takes an hour. What do you do?
+    answers:
+      - text: I delete the appointment.
+        why: No need. Just change when it reminds you.
+      - text: Nothing, I'll make it somehow.
+        why: You won't. The trip takes longer.
+      - text: I set the reminder earlier.
+        right: true
+        why: For example, 2 hours before, so you make it in time.
+  - question: Your dentist appointment is cancelled. What happens in the calendar?
+    answers:
+      - text: It deletes itself.
+        why: No. The calendar doesn't know it was cancelled.
+      - text: It stays until you delete it.
+        right: true
+        why: Open it and delete it, so the phone doesn't remind you for nothing.
+      - text: The phone asks if it should delete it.
+        why: It won't. The phone doesn't know it was cancelled.

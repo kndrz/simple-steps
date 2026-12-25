@@ -238,7 +238,10 @@ word next to them is the name.
 ## Screens
 
 **Player** (`/lessons/<id>/<n>/`), the core:
-- Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). No site menu here. On a
+- Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). "Lessons", like "Back to all
+  lessons" at the end of a lesson and on its questions, opens the list at this lesson's card, its
+  "Continue" in sight (`lessonsAt`; journey audit 2026-12-24: the list is 26 phone screens long);
+  a card taller than the screen scrolls on to its key, its title above the edge. No site menu here. On a
   laptop (from 992px) the stones stand between the two keys, like an app's progress bar, and the
   words' column starts with the lesson's name and "Step 3 of 8" (`tests/e2e/look.spec.ts`). The
   laptop layout follows the step's room in rem (45.6rem, a container query), not the screen's width:
@@ -265,7 +268,9 @@ word next to them is the name.
   language's own way), and stays down while open. Inside: both ways between the tabs in full,
   "Show me how to switch tabs" and the tip. "If you opened another app: …" stands in sight after
   the step's words and its warning (look round 5, the outside review of clarity round 4: folded, a
-  learner already in the mail app had no way back on view; decision 008's "watch" item). One level only: "Show
+  learner already in the mail app had no way back on view; decision 008's "watch" item), on the
+  first step of the lesson that involves another app; on its later ones it waits in "Stuck?" (journey
+  audit 2026-12-24: word for word on lesson 34's steps 2 to 5, it only pushed the picture down). One level only: "Show
   me how" opens a sheet over the step, never a second fold. It opens without JavaScript and by
   keyboard, and nothing leaves the page (`tests/e2e/step-extra.spec.ts`). About half of a step's
   words were lines the site adds: lesson 1 step 7 on a 390px phone went from 115 visible words
@@ -413,7 +418,12 @@ word next to them is the name.
   empty top of the practice showed above Back / Next). The practice comes first, as after "Start
   here"; the card is read on the way to the real task (`src/components/ComeBack.astro`, fold and
   come-back tests at 320 to 412px with the card open). Never in lesson 0; hidden without
-  JavaScript (`tests/e2e/come-back.spec.ts`). Tight on every screen (round 3: 196 to 230px on a
+  JavaScript (`tests/e2e/come-back.spec.ts`). Only on the device the task is done on: on a
+  computer, a phone task shows none; on a device's own steps (`/android/…`, `/windows/…`), only that
+  device shows it, an iPad on the iPhone's ("iPhone or iPad"). Read on another device, the lesson
+  stays open where it is (2026-12-25 walk of main: lessons 23 and 25 showed it to a phone on their
+  Windows steps).
+  Tight on every screen (round 3: 196 to 230px on a
   laptop, 160px now beside a picture); where the step's head runs across the page (no picture) on a
   laptop its keys stand right of its words, one band about 95px tall. Its keys are
   64px like any key on a laptop, 56px in the phone's one column (like a small key, so the picture
@@ -574,7 +584,8 @@ twice as big the page may scroll, but the task is never under Back / Next. A sit
 lesson keeps the key "Start here", to the start question or the first lesson of the level path.
 Above the headline, one lesson may wait as a short link with its track's icon, "Jump straight in:
 Your first question to AI" (`featured:` in `site.config.yaml`, so a fork picks its own): for the
-visitor who came for that one thing, on the first screen of a phone (a test at 375 × 667). It is a
+visitor who came for that one thing, on the first screen of a phone (a test at 375 × 667); once the
+learner has begun any lesson it goes, and the giant key alone leads on (journey audit 2026-12-24). It is a
 plain bordered link, not a second amber key; on a short phone (up to 640px high: the first
 iPhone SE, a 320 × 612 one) it follows "Start here", which keeps the first screen. On a laptop
 the headline takes three lines in its column (sized by the column, never under 2rem), and on a
@@ -769,7 +780,7 @@ only the tasks that come back, and the task's words follow one plain line in the
 count: "This task comes back once, so it sticks." (with a `variant:`, "This task comes back once,
 with another example."). No blame and no number of mistakes. The screen is as it was when the task
 was first asked (the switch off again, the search box empty), or the variant's own screen when it
-changes the screen's words (lesson 22: the ad second in the list); the hint is one press away and
+changes the screen's words (the search practice: the ad second in the list); the hint is one press away and
 rings nothing by itself. Missed again, it does not come back a third time. What the task done again
 changed stays at the end (the recipe opened the second time). Kept in memory only.
 

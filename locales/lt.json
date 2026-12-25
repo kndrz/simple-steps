@@ -10,6 +10,7 @@
     "addressWords": "adreso eilut*, interneto adres*, svetainės adres*",
     "typeWords": "įrašyk*, įvesk*, parašyk*, rašyk*, paspausk*, spausk*, bakstel*",
     "appWords": "sms, pranešim*",
+    "handWords": "supakuok*, priklijuok*, pašto skyri*, ranka, dangtel*",
     "goWords": "atidaryk*, atsidaryk*, atverk*, atsiverk*, eik*, nueik*, užeik*, apsilank*",
     "sameWords": "sms",
     "computerWords": "kompiuter*, pele, pelės, ctrl",
@@ -87,6 +88,7 @@
     "unverified": "Dar nepatikrinta tikrame ekrane: mygtukas jūsų ekrane gali vadintis kitaip.",
     "whatYouDo": "Ką darysite",
     "next": "Toliau – ši pamoka",
+    "jumpNext": "Toliau – ši pamoka: {title}",
     "unpublished": "Dar nepaskelbta: {status}",
     "views": "Pamokų sąrašai",
     "byLevel": "Pagal lygį",
@@ -207,23 +209,23 @@
     "tab": {
       "label": "Grįžti į pamoką:",
       "any": "perjunkite į jos skirtuką.",
-      "android": "paspauskite {icon} ir pasirinkite šią pamoką.",
+      "android": "paspauskite skirtukų mygtuką {icon} ir pasirinkite šią pamoką.",
       "iphone": "paspauskite {icon}, tada „Visi skirtukai“ (arba du kvadratėlius) ir šią pamoką.",
-      "iphoneOther": "paspauskite {icon} apačioje ir pasirinkite šią pamoką.",
+      "iphoneOther": "paspauskite skirtukų mygtuką {icon} apačioje ir pasirinkite šią pamoką.",
       "computer": "paspauskite jos skirtuką lango viršuje."
     },
     "site": {
       "label": "Perjunkite į „{site}“ skirtuką:",
       "any": "pasirinkite jį tarp naršyklės skirtukų. Į pamoką grįšite taip pat: pasirinkite šią pamoką.",
-      "android": "paspauskite {icon} ir pasirinkite jį. Į pamoką grįšite taip pat: pasirinkite šią pamoką.",
+      "android": "paspauskite skirtukų mygtuką {icon} ir pasirinkite jį. Į pamoką grįšite taip pat: pasirinkite šią pamoką.",
       "iphone": "paspauskite {icon} (arba du kvadratėlius), tada „Visi skirtukai“, jei toks yra, ir pasirinkite jį. Jei telefoną laikote gulsčiai, skirtukai yra viršuje. Į pamoką grįšite taip pat: pasirinkite šią pamoką.",
-      "iphoneOther": "paspauskite {icon} apačioje (telefoną laikant gulsčiai – viršuje) ir pasirinkite jį. Į pamoką grįšite taip pat: pasirinkite šią pamoką.",
+      "iphoneOther": "paspauskite skirtukų mygtuką {icon} apačioje (telefoną laikant gulsčiai – viršuje) ir pasirinkite jį. Į pamoką grįšite taip pat: pasirinkite šią pamoką.",
       "computer": "paspauskite jį lango viršuje. Į pamoką grįšite taip pat: paspauskite šios pamokos skirtuką.",
       "short": "Dirbkite „{site}“ skirtuke.",
       "go": {
-        "android": "Jį rasite paspaudę {icon}.",
+        "android": "Jį rasite paspaudę skirtukų mygtuką {icon}.",
         "iphone": "Jį rasite paspaudę {icon}, tada „Visi skirtukai“.",
-        "iphoneOther": "Jį rasite paspaudę {icon} apačioje."
+        "iphoneOther": "Jį rasite paspaudę skirtukų mygtuką {icon} apačioje."
       },
       "reopen": "Skirtuko nebėra? Atidaryti „{site}“ dar kartą"
     },
