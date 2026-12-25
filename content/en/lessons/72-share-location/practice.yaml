@@ -12,19 +12,19 @@ check:
         why: It's easy to get lost in the woods. Sharing for a few hours is worth it.
   - question: On social media, a stranger asks you to share your location “for a parcel”. What do you do?
     answers:
-      - text: Share for an hour; it ends soon.
+      - text: I share for an hour; it ends soon.
         why: In an hour they learn where you live. Don't show strangers your location.
-      - text: Share, but only until the end of the day.
+      - text: I share, but only until the end of the day.
         why: Don't show a stranger your location at all. A parcel needs no location.
       - text: I don't share.
         right: true
         why: Show your location only to people you trust.
   - question: You're home again, and your son still sees where you are. What do you do?
     answers:
-      - text: Delete the maps app.
+      - text: I delete the maps app.
         why: Sharing may go on after you delete it. Stop it in the app.
-      - text: Open the sharing and stop it.
+      - text: I open the sharing and stop it.
         right: true
         why: Press the person and the stop key, and your location is no longer shown.
-      - text: Turn the phone off.
+      - text: I turn the phone off.
         why: When the phone is on again, your location shows again. Stop the sharing.
