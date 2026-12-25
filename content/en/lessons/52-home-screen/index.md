@@ -11,7 +11,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/homescreen/*.svg).
 id: 52-home-screen
 status: published
-translatedFrom: {lang: lt, source: "93dc98a776c0", practice: "01efa3656654"}
+translatedFrom: {lang: lt, source: "24a84b98927f", practice: "01efa3656654"}
 unverified: the Android menu words come from how-to pages, not from a real screen
 order: 277
 group: device
@@ -75,14 +75,14 @@ steps:
       src: media/shared/homescreen/add-iphone.svg
       alt: 'Two iPhones. 1: in the share list, the line with a square and a plus, circled. 2: in the next screen, the key at the top right, circled.'
       marked: [Add to Home Screen, Add]
-    tip: No such line? At the bottom of the list, press “Edit Actions” and add it.
+    tip: No such line? At the bottom of the list, press “Edit Actions” and add it. You see an “Open as Web App” switch? Leave it as it is.
   - title: Open it from the icon
     kind: do
     away: true
     text: |
       Go back to the Home screen and find the new icon (1). It is most often on the last page.
 
-      Press it: this website opens. Did it open? It worked.
+      Press it: this lesson opens where you made the icon. It worked. Press “Continue” up to “Now a website of yours”.
     image:
       src: media/shared/homescreen/home-icon-phone.svg
       alt: 'A phone Home screen with app icons. 1: a new yellow icon at the bottom, circled. On the right it is shown bigger.'

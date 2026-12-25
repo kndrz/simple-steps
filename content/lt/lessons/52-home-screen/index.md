@@ -6,6 +6,7 @@
 #   (https://support.apple.com/guide/iphone/iph42ab2f3a7/26/ios/26). Lietuviški žodžiai „Bendrinti“,
 #   „Pridėti prie pagrindinio ekrano“, „Pridėti“ – iš svetainių aprašų (support.churchapps.org/lt, widget-club.com/lt),
 #   ne iš „Apple“ šaltinio ir ne nuo ekrano: todėl unverified.
+#   „Atidaryti kaip žiniatinklio programą“ (iOS 26 jungiklis „Open as Web App“) – vertimas spėtas, patikrinti.
 # - „Android“ („Chrome“): trys taškai viršuje dešinėje › „Pridėti prie pagrindinio ekrano“ › kartais „Sukurti nuorodą“
 #   arba „Įdiegti“ › „Pridėti“ (support.churchapps.org/lt, widget-club.com/lt; vienas aprašas rašo „Įtraukti į
 #   pagrindinį ekraną“ – tai 2 žingsnio tip). „Google“ lietuviško aprašo nerasta.
@@ -76,14 +77,14 @@ steps:
       src: media/shared/homescreen/add-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – bendrinimo sąraše apibrėžta eilutė su kvadratu ir pliusu. 2 – kitame lange viršuje dešinėje apibrėžtas mygtukas.'
       marked: [Pridėti prie pagrindinio ekrano, Pridėti]
-    tip: Tokios eilutės nėra? Sąrašo apačioje paspauskite „Redaguoti veiksmus“ ir ją pridėkite.
+    tip: Tokios eilutės nėra? Sąrašo apačioje paspauskite „Redaguoti veiksmus“ ir ją pridėkite. Matote jungiklį „Atidaryti kaip žiniatinklio programą“? Palikite, kaip yra.
   - title: Atverkite iš ženklo
     kind: do
     away: true
     text: |
       Grįžkite į pradžios ekraną ir raskite naują ženklą (1). Dažniausiai jis – paskutiniame puslapyje.
 
-      Paspauskite jį: atsivers ši svetainė. Atsivėrė? Pavyko.
+      Paspauskite jį: ši pamoka atsivers ten, kur kūrėte ženklą. Atsivėrė? Pavyko. Spauskite „Toliau“, kol pasieksite žingsnį „Dabar – jūsų svetainė“.
     image:
       src: media/shared/homescreen/home-icon-phone.svg
       alt: 'Telefono pradžios ekranas su programėlių ženklais. 1 – apačioje apibrėžtas naujas geltonas ženklas. Dešinėje jis padidintas.'
