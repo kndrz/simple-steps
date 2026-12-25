@@ -16,7 +16,7 @@ check:
         why: Taip sukčiai sužino, kad adresas tikras. Pažymėkite laišką kaip šlamštą.
       - text: Atsakau ir paprašau nebesiųsti.
         why: Atsakymas irgi parodo, kad adresas tikras. Pažymėkite kaip šlamštą.
-      - text: Pažymiu kaip šlamštą.
+      - text: Nieko nespaudžiu ir pažymiu kaip šlamštą.
         right: true
         why: Paštas tokius laiškus nukreips į šlamštą ir ateityje.
   - question: Atsisakėte prenumeratos, bet rytoj atėjo dar vienas laiškas. Ką darote?
@@ -26,5 +26,5 @@ check:
         why: Parduotuvės sąrašą atnaujina ne iškart. Ateis toliau? Pažymėkite kaip šlamštą.
       - text: Spaudžiu „Atsisakyti“ dešimt kartų.
         why: Pakartoti nereikia. Palaukite kelias dienas.
-      - text: Skundžiuosi policijai.
-        why: Policija tuo neužsiima. Palaukite kelias dienas arba pažymėkite kaip šlamštą.
+      - text: Parašau parduotuvei piktą laišką.
+        why: Nereikia. Sąrašas atnaujinamas ne iškart – palaukite kelias dienas.

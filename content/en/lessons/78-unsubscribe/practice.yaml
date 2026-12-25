@@ -16,7 +16,7 @@ check:
         why: That tells scammers your address is real. Mark the letter as spam.
       - text: Reply and ask them to stop.
         why: A reply also shows your address is real. Mark it as spam.
-      - text: Mark it as spam.
+      - text: Press nothing in it, and mark it as spam.
         right: true
         why: Your mail sends such letters to spam from now on.
   - question: You unsubscribed, but another letter came the next day. What do you do?
@@ -26,5 +26,5 @@ check:
         why: Shops update their lists not at once. Still coming? Mark them as spam.
       - text: Press “Unsubscribe” ten times.
         why: No need to repeat it. Wait a few days.
-      - text: Complain to the police.
-        why: That's not a police matter. Wait a few days or mark it as spam.
+      - text: Write the shop an angry letter.
+        why: No need. The list isn't updated at once; wait a few days.
