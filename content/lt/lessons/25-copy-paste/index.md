@@ -41,7 +41,7 @@ explain:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Tokią žinutę galėsite persiųsti tėčiui neperrašę nė žodžio.
+    text: Tokią žinutę galėsite persiųsti artimam žmogui, neperrašę nė žodžio.
     example:
       got:
         from: Ana
@@ -70,7 +70,7 @@ steps:
       src: media/shared/basics/computer-copy.svg
       alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės rodyklė.'
     tip: Pažymėjote ne viską? Spustelėkite tuščioje vietoje ir patempkite dar kartą. Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.
-  - title: Įklijuokite čia
+  - title: Įklijuokite žinutę
     kind: do
     only: [android, iphone]
     away: none
@@ -81,15 +81,15 @@ steps:
       alt: 'Telefone pirštas laikomas tuščiame teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Bakstelėkite laukelį vieną kartą, tada vėl palaikykite pirštą.
-  - title: Įklijuokite čia
+  - title: Įklijuokite žinutę
     kind: do
     only: [windows, mac, chromebook]
     away: none
     field: Įklijuokite čia
-    text: Spustelėkite laukelį. Tada laikykite „Ctrl“ ir paspauskite „V“ („Mac“ – „Cmd“). Žinutė atsirado (1)? Pavyko.
+    text: Spustelėkite baltą laukelį „Įklijuokite čia“ (1). Tada laikykite „Ctrl“ ir paspauskite „V“ („Mac“ – „Cmd“). Atsirado Anos žinutė? Pavyko.
     image:
-      src: media/shared/basics/computer-paste.svg
-      alt: 'Langas kompiuteryje. 1 – apibrėžtos trys įklijuotos eilutės balto lapo viršuje.'
+      src: media/shared/basics/computer-paste-field.svg
+      alt: 'Baltas laukelis su užrašu virš jo. Jame trys įklijuotos eilutės, mirksintis brūkšnelis ir pelės rodyklė. Laukelis apibrėžtas ir pažymėtas 1.'
     tip: Nieko neatsirado? Grįžkite atgal ir nukopijuokite žinutę dar kartą.
   - title: Dabar – tikra žinutė
     kind: do

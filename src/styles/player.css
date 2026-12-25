@@ -1716,3 +1716,6 @@ main:has(> .player) {
     display: none;
   }
 }
+.player-figure-example {
+  margin-top: var(--s-3);
+}
