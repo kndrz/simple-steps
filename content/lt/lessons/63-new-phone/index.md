@@ -19,7 +19,7 @@ unverified: lietuviški telefonų žodžiai paimti iš pagalbos puslapių, ne nu
 order: 290
 group: device
 reviewed: 2026-12-25
-title: Persikelkite į naują telefoną
+title: Perkelkite viską į naują telefoną
 summary: Naujas telefonas? Nuotraukas, adresatus ir programėles jis pasiims iš senojo pats.
 minutes: 5
 recipe: how-to
@@ -33,6 +33,9 @@ short:
   - Senajame iššokusiame lange paspauskite mygtuką ir patvirtinkite.
   - Palaukite, kol baigs – gali užtrukti valandą.
   - Senojo netrinkite, kol nepatikrinote naujojo.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 7 warning: the sign-in and bank apps that must be set up again on a new phone (Smart-ID)
 steps:
   - title: Kaip tai veikia
     kind: read
@@ -43,16 +46,16 @@ steps:
   - title: Pasiruoškite
     kind: do
     away: none
-    text: Įkraukite abu telefonus – senąjį (1) ir naująjį (2). Senąjį prijunkite prie „Wi-Fi“. Prisiminkite senojo kodą ir „Google“ ar „Apple“ paskyros slaptažodį. Šią pamoką atidarykite kompiuteryje – telefonai bus užimti.
+    text: Įkraukite abu telefonus – senąjį (1) ir naująjį (2). Senajame įjunkite „Wi-Fi“ ir „Bluetooth“. Prisiminkite senojo kodą ir „Google“ ar „Apple“ paskyros slaptažodį. Šią pamoką atidarykite kompiuteryje – telefonai bus užimti.
     image:
       src: media/shared/new-phone/charge.svg
       alt: 'Du telefonai su įkrovikliais, tarp jų „Wi-Fi“ ženklas. 1 – kairėje senasis. 2 – dešinėje naujasis.'
-    tip: 'Numeris – SIM kortelėje: perkelkite ją į naująjį (padės telefono pardavėjas) arba naujajame sekite eSIM pasiūlymą. Perkėlimas gali užtrukti valandą – pradėkite, kai turite laiko.'
+    tip: 'Numeris – SIM kortelėje: perkelkite ją į naująjį arba sekite eSIM pasiūlymą. Naudojate „WhatsApp“? Senajame dabar padarykite jos atsarginę kopiją: „WhatsApp“ › Nustatymai › Pokalbiai.'
   - title: Įjunkite naująjį
     kind: do
     only: [android]
     away: true
-    text: Įjunkite naująjį, paspauskite „Pradėti“ ir prisijunkite prie „Wi-Fi“. Paklaus laido? Paspauskite **Nėra laido** (1), tada „Kitas“ ir įveskite senojo telefono kodą.
+    text: Įjunkite naująjį, paspauskite „Pradėti“ ir prisijunkite prie „Wi-Fi“. Paklaus laido? Paspauskite **Nėra laido** (1), tada „Kitas“ ir įveskite senojo kodą. „Samsung“ rodo QR kodą? Nuskenuokite jį senuoju.
     image:
       src: media/shared/new-phone/android-no-cable.svg
       alt: 'Naujo telefono nustatymo langas su kištuko paveikslėliu. 1 – apačioje kairėje apibrėžtas mygtukas be rėmelio.'
@@ -62,11 +65,11 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: 'Atrakinkite senąjį. Įjunkite naująjį ir padėkite šalia. Senajame iššoks langas – paspauskite jo mygtuką (1). Naujajame atsiras mėlynas debesėlis: laikykite senąjį virš jo, kad kamera jį matytų. Tada naujajame įveskite senojo kodą.'
+    text: 'Atrakinkite senąjį ir šalia įjunkite naująjį. Senajame paspauskite mėlyną mygtuką (1). Senasis atvers kamerą: laikykite jį virš naujojo, kad mėlynas raštas būtų rato viduryje. Tada naujajame įveskite senojo kodą.'
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'Senasis „iPhone“, apačioje iššokęs langas. 1 – apibrėžtas mėlynas mygtukas lango apačioje.'
-    tip: 'Senasis – „Android“? Naujajame „iPhone“ pasirinkite „Iš „Android““, o „Android“ telefone atidarykite programėlę „Perkėlimas į „iOS““.'
+    tip: 'Langas neiššoko? Įjunkite „Bluetooth“ ir perkraukite abu telefonus. Nespauskite „Nustatyti be kito įrenginio“. Senasis – „Android“? Naujajame pasirinkite „Iš „Android““, o senajame atidarykite programėlę „Perkėlimas į „iOS““.'
   - title: Perkelkite ir palaukite
     kind: do
     only: [android]
@@ -89,11 +92,11 @@ steps:
   - title: Patikrinkite
     kind: do
     away: true
-    text: Naujajame atidarykite nuotraukas ir adresatus (1). Viskas yra? Persikėlėte.
+    text: Naujajame atidarykite nuotraukas ir adresatus (1). Viskas yra? Perkėlėte.
     image:
       src: media/shared/new-phone/new-home-check.svg
       alt: 'Naujo telefono pradžios ekranas. 1 – apibrėžtos dvi pirmosios programėlės: nuotraukos ir adresatai.'
-    warning: Senojo netrinkite kelias savaites – kartais kažko pasigendama vėliau.
-    tip: „WhatsApp“ pokalbiai persikelia per pačios „WhatsApp“ atsarginę kopiją. Ausines ir laikrodį prijunkite iš naujo.
+    warning: „Smart-ID“ ir banko programėlę naujajame reikės įjungti iš naujo – dažnai su senuoju telefonu. Senojo netrinkite, kol jos neveiks, ir dar kelias savaites.
+    tip: Ausines ir laikrodį prijunkite iš naujo.
 ---
 Senąjį telefoną prieš atiduodant ar parduodant reikės išvalyti – tam bus atskira pamoka.

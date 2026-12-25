@@ -14,7 +14,8 @@
 # Pictures: wordless drawings shared by every language (media/shared/new-phone/*.svg).
 id: 63-new-phone
 status: published
-translatedFrom: {lang: lt, source: "e003deccd45f", practice: "6c71c2ecfaa8"}
+countryChecked: [step 7 warning]
+translatedFrom: {lang: lt, source: "4e3d92a9634e", practice: "6c71c2ecfaa8"}
 unverified: the phone words come from help pages, not from a real screen
 order: 290
 group: device
@@ -33,6 +34,9 @@ short:
   - On the old one, press the button in the window that pops up, and confirm.
   - Wait until it is done; it can take an hour.
   - Don’t wipe the old phone until you have checked the new one.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 7 warning: the sign-in and bank apps that must be set up again on a new phone
 steps:
   - title: How it works
     kind: read
@@ -43,16 +47,16 @@ steps:
   - title: Get ready
     kind: do
     away: none
-    text: 'Charge both phones, old (1) and new (2), and put the old one on Wi-Fi. Remember its code and your Google or Apple password. Open this lesson on a computer: both phones will be busy.'
+    text: 'Charge both phones, old (1) and new (2). Turn on Wi-Fi and Bluetooth on the old one. Remember its code and your Google or Apple password. Open this lesson on a computer: both phones will be busy.'
     image:
       src: media/shared/new-phone/charge.svg
       alt: 'Two phones on chargers with a Wi-Fi sign between them. 1: on the left, the old one. 2: on the right, the new one.'
-    tip: 'Your number is on the SIM card. Move it to the new phone (the shop can help), or follow its eSIM offer. Moving can take an hour; start when you have time.'
+    tip: 'Your number is on the SIM card. Move it to the new phone, or follow its eSIM offer. Use WhatsApp? Back up its chats on the old one now: WhatsApp › Settings › Chats.'
   - title: Turn on the new one
     kind: do
     only: [android]
     away: true
-    text: Turn on the new one, press “Start” and join Wi-Fi. Asked for a cable? Press **No cable?** (1), then “Next”, and type the old phone’s code.
+    text: Turn on the new one, press “Start” and join Wi-Fi. Asked for a cable? Press **No cable?** (1), then “Next”, and type the old code. A Samsung shows a QR code? Scan it with the old one.
     image:
       src: media/shared/new-phone/android-no-cable.svg
       alt: 'A new phone’s setup window with a picture of a plug. 1: the button without a frame at the bottom left, circled.'
@@ -62,16 +66,16 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Unlock the old phone and turn on the new one beside it. On the old one, press the window’s button (1). Hold it over the blue swirl on the new one, then type the old code there.
+    text: 'Unlock the old phone and turn on the new one beside it. On the old one, press the blue button (1). Its camera opens: hold it over the new one’s blue pattern. Then type the old code on the new one.'
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'The old iPhone with a window popped up at the bottom. 1: the blue button at the bottom of the window, circled.'
-    tip: The old one is an Android phone? On the new iPhone choose “From Android”, and on the Android phone open the Move to iOS app.
+    tip: No window? Turn on Bluetooth and restart both phones. Don’t choose to set up without another device. The old one is an Android phone? On the new iPhone choose “From Android”, and on the Android phone open the Move to iOS app.
   - title: Copy and wait
     kind: do
     only: [android]
     away: true
-    text: A notice appears on the old one. Press **Next** and check both codes match. Then **Copy** (1). Asked what to copy? Leave all ticked. Wait, the phones side by side, charging.
+    text: A notice appears on the old one. Press **Next** and check that the codes on both match. Then **Copy** (1). Asked what to copy? Leave everything ticked and go on. Wait until it is done, the phones side by side, on the charger.
     image:
       src: media/shared/new-phone/android-copy.svg
       alt: 'The old phone with a window popped up at the bottom. 1: the yellow button at the bottom right, circled.'
@@ -93,7 +97,7 @@ steps:
     image:
       src: media/shared/new-phone/new-home-check.svg
       alt: 'The new phone’s home screen. 1: the first two apps, photos and contacts, circled.'
-    warning: Don’t wipe the old one for a few weeks; sometimes you miss something later.
-    tip: WhatsApp chats move through WhatsApp’s own backup. Pair headphones and a watch again.
+    warning: Bank and ID apps often need setting up again on the new phone, with the old one’s help. Don’t wipe the old one until they work, and for a few weeks after.
+    tip: Pair headphones and a watch again.
 ---
 Before you give away or sell the old phone, wipe it. A separate lesson will cover that.
