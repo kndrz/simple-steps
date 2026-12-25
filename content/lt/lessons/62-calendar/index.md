@@ -54,7 +54,7 @@ steps:
       src: media/shared/calendar/calendar-save-android.svg
       alt: 'Du telefonai su įvykio forma. 1 – apibrėžtas pavadinimo laukelis. 2 – apibrėžtos dienos ir laiko eilutės. 3 – viršuje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Išsaugoti]
-    tip: Telefonas pagal nutylėjimą primena prieš 30 minučių. Norite anksčiau? Paspauskite eilutę su varpeliu ir pasirinkite kitą laiką.
+    tip: „Google“ kalendorius pagal nutylėjimą primena prieš 30 minučių. Norite anksčiau? Paspauskite eilutę su varpeliu ir pasirinkite kitą laiką. Įrašėte bandomąjį vizitą? Atidarykite jį ir ištrinkite.
   - title: Sukurkite įvykį
     kind: do
     only: [iphone]
@@ -68,11 +68,11 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Paspauskite pradžios ir pabaigos eilutes ir nustatykite dieną bei laiką (1). Viršuje dešinėje paspauskite varnelę (2).
+    text: Paspauskite pradžios ir pabaigos eilutes ir nustatykite dieną bei laiką (1). Paspauskite eilutę su varpeliu „Įspėjimas“ ir pasirinkite, pavyzdžiui, prieš 1 valandą. Tada viršuje dešinėje paspauskite varnelę (2).
     image:
       src: media/shared/calendar/calendar-save-iphone.svg
       alt: '„iPhone“ ekranas su įvykio forma. 1 – apibrėžtos dienos ir laiko eilutės. 2 – viršuje dešinėje apibrėžta mėlyna varnelė.'
       marked: [varnelę]
-    tip: Norite priminimo? Prieš išsaugodami paspauskite „Įspėjimas“ ir pasirinkite, pavyzdžiui, prieš 1 valandą.
+    tip: Vietoj varnelės matote žodį „Pridėti“? Paspauskite jį. Įrašėte bandomąjį vizitą? Atidarykite jį ir ištrinkite.
 ---
 Vizitas atšauktas? Atidarykite jį kalendoriuje ir ištrinkite. Gavote SMS su vizito laiku? Dažnai užtenka paspausti datą žinutėje – telefonas pasiūlys įrašyti ją į kalendorių.
