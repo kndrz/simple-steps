@@ -7,6 +7,9 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
+### Added
+- Lesson 44 (scan a QR code) read on a computer shows a real QR code to practise on (`practiceCode: true` of a step, `player.practiceCode`): it opens the lesson's next step on the site's own address, so a fork's code points at its own domain. A phone doesn't see it.
+
 ### Changed
 - Lessons 36 and 37 after a second beginner walk: lesson 36's last step says how to get back to the
   main screen and that "how many are left" also means the backup works; lesson 37 names the words
