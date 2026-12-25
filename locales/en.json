@@ -10,6 +10,7 @@
     "addressWords": "address bar, web address, website address",
     "typeWords": "type, enter, press, tap, write",
     "appWords": "text message, sms, notification*",
+    "handWords": "pack, packing, packed, stick on, post office, by hand, the lid",
     "goWords": "open, go to, visit",
     "sameWords": "sms",
     "computerWords": "computer, computers, mouse, ctrl",
@@ -87,6 +88,7 @@
     "unverified": "Not yet checked on a real screen: a button on yours may have a different name.",
     "whatYouDo": "What you will do",
     "next": "Next for you",
+    "jumpNext": "Next for you: {title}",
     "unpublished": "Not published yet: {status}",
     "views": "Lists of lessons",
     "byLevel": "By level",
@@ -207,23 +209,23 @@
     "tab": {
       "label": "Back to this lesson:",
       "any": "switch to its tab.",
-      "android": "press {icon} and choose this lesson.",
+      "android": "press the tabs key {icon} and choose this lesson.",
       "iphone": "press {icon}, then “All Tabs” (or two squares), then this lesson.",
-      "iphoneOther": "press {icon} at the bottom, then choose this lesson.",
+      "iphoneOther": "press the tabs key {icon} at the bottom, then choose this lesson.",
       "computer": "press its tab at the top of the window."
     },
     "site": {
       "label": "Switch to the {site} tab:",
       "any": "choose it among the browser's tabs. Come back the same way: choose this lesson.",
-      "android": "press {icon} and choose it. Come back the same way: choose this lesson.",
+      "android": "press the tabs key {icon} and choose it. Come back the same way: choose this lesson.",
       "iphone": "press {icon} (or two squares), then “All Tabs” if you see it, and choose it. With the phone sideways, the tabs are at the top. Come back the same way: choose this lesson.",
-      "iphoneOther": "press {icon} at the bottom (phone sideways: at the top) and choose it. Come back the same way: choose this lesson.",
+      "iphoneOther": "press the tabs key {icon} at the bottom (phone sideways: at the top) and choose it. Come back the same way: choose this lesson.",
       "computer": "press its tab at the top of the window. Come back the same way: press this lesson's tab.",
       "short": "Work in the {site} tab.",
       "go": {
-        "android": "Press {icon} and choose it.",
+        "android": "Press the tabs key {icon} and choose it.",
         "iphone": "Press {icon}, then “All Tabs” (or two squares), then choose it.",
-        "iphoneOther": "Press {icon} at the bottom, then choose it."
+        "iphoneOther": "Press the tabs key {icon} at the bottom, then choose it."
       },
       "reopen": "Tab gone? Open {site} again"
     },

@@ -21,7 +21,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { parse } from 'yaml';
 import { wayBackLines } from '../../src/lib/come-back';
 import type { Lesson } from '../../src/lib/schema';
-import { doFirst, ready, tasksOf } from './practice-helpers';
+import { doFirst, feedbackText, ready, says, tasksOf } from './practice-helpers';
 import { BACK_FAMILIES, type BrowserWay, familyOfWay, waysOf } from '../../src/lib/open-link';
 import { agents, browserAgents, builtPages, config, openStuck, shownWays, standIn, t } from './helpers';
 
@@ -238,8 +238,22 @@ test('a step that involves another app says what to do first, then, in sight aft
   const all = steps().filter((p) => lineOf('app').test(html(p)));
   expect(all, 'the steps with the line are the steps that involve another app').toEqual(expect.arrayContaining(want));
   test.skip(all.length === 0, 'no step involves another app');
-  // On every such step: in sight after the step's text, never in the head, never only in "Stuck?"; its first words are the condition.
-  for (const p of all) {
+  // In sight on the first step of a lesson's way that involves another app; on the later ones in
+  // "Stuck?" only (Player.astro › appInSight: word for word on every step it only pushed the picture
+  // down, journey audit 2026-12-24). One way: the steps of one address folder, in their order.
+  const num = (p: string) => Number(p.match(/(\d+)\/$/)![1]);
+  const ways = new Map<string, string[]>();
+  for (const p of all) ways.set(p.replace(/\d+\/$/, ''), [...(ways.get(p.replace(/\d+\/$/, '')) ?? []), p]);
+  const later = all.filter((p) => {
+    const way = ways.get(p.replace(/\d+\/$/, ''))!;
+    return num(p) !== Math.min(...way.map(num));
+  });
+  for (const p of later) {
+    expect(stepOf(html(p)), `${p}: a later step in another app, in sight`).not.toMatch(lineOf('app'));
+    expect(inStep(html(p)) ?? '', `${p}: in "Stuck?"`).toMatch(lineOf('app'));
+  }
+  // On the first such step: in sight after the step's text, never in the head, never only in "Stuck?"; its first words are the condition.
+  for (const p of all.filter((x) => !later.includes(x))) {
     const step = stepOf(html(p));
     const body = step.split('class="player-body"')[1] ?? '';
     expect(inStep(html(p)) ?? '', p).not.toMatch(lineOf('app'));
@@ -584,4 +598,35 @@ test("the device question on a step's address is named like that step (lesson 0 
   await page.goBack();
   const start = t('player.tabTitle', { site, n: place, total, lesson: '' }).trim();
   expect((await page.title()).startsWith(start), `step ${n}: "${await page.title()}" starts with "${start}"`).toBe(true);
+});
+
+test("iPhone Chrome's own tab practice: the row of buttons, a word for a tap beside the square, no console error", async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'a phone');
+  const path = builtPages().find(
+    (p) => ownLanguage(p) && /^lessons\/00-[^/]+\/iphone\/\d+\/$/.test(p) && html(p).includes('data-try-way="iphoneOther"'),
+  );
+  test.skip(!path, 'no step with a practice of its own for Chrome on an iPhone');
+  const context = await browser.newContext({ userAgent: browserAgents.iphoneOther!.Chrome, hasTouch: true });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  await page.goto(path!);
+  await ready(page);
+  const square = page.locator('[data-try] .try-toolbar [data-part="tabs"]:visible').first();
+  await expect(square).toBeVisible();
+  const count = page.locator('[data-try] [data-try-count]');
+  const first = t('practice.taskOf', { n: 1, total: 2 });
+  await expect(count).toHaveText(first);
+  // The page itself is no part: the tap says where to look and is no miss.
+  await page.locator('[data-try] .try-tab-page:visible .try-tab-body').tap();
+  await expect.poll(() => feedbackText(page)).toContain(await says(page, 'again-0'));
+  await expect(count).toHaveText(first);
+  await square.tap();
+  await expect(count).toHaveText(t('practice.taskOf', { n: 2, total: 2 }));
+  expect(errors).toEqual([]);
+  await context.close();
 });

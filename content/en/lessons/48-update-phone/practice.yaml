@@ -1,0 +1,34 @@
+# "Check yourself" for lesson 48 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new case
+# and asks to judge it. When translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner finds the update on their own phone (steps 2 to 4).
+check:
+  - question: 'The phone says: “Update available”. The battery is almost empty. What do you do?'
+    answers:
+      - text: I plug in the charger, then update.
+        right: true
+        why: Installing takes a while. On the charger, the phone won't switch off halfway.
+      - text: I put it off for good.
+        why: Without updates the phone keeps gaps that scammers creep through.
+      - text: I update at once.
+        why: If the battery runs out, the install stops. Plug in the charger first.
+  - question: 'A message: “Your phone is infected! Press the link and update.” What do you do?'
+    image:
+      src: media/shared/update/update-fake.svg
+      alt: 'A message on a phone with a yellow warning triangle and a link at the bottom.'
+    answers:
+      - text: I press the link to fix it faster.
+        why: That is how scammers slip in a harmful app. Don't press the link.
+      - text: I don't press the link. I check for updates in Settings.
+        right: true
+        why: Real updates come through Settings, not through links in messages.
+      - text: I reply and ask who is writing.
+        why: A reply shows the number works. Delete the message.
+  - question: While the update installs, the screen goes dark and the phone restarts. What do you do?
+    answers:
+      - text: I wait until it finishes.
+        right: true
+        why: A restart is a normal part of installing. The phone turns on by itself.
+      - text: I hold the power key until it goes off.
+        why: Stopping an install halfway can damage the phone. Wait.
+      - text: I take the phone in for repair.
+        why: Nothing is broken. It can take up to an hour.
