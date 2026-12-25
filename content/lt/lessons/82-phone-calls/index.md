@@ -52,6 +52,7 @@ steps:
     image:
       src: media/shared/call/call-missed.svg
       alt: 'Telefonas su skambučių sąrašu. 1 – apačioje apibrėžta skiltis su skambučių sąrašu. 2 – apibrėžtas raudonas įrašas. 3 – šalia jo apibrėžtas mažas ragelis.'
+    tip: Skiltis gali vadintis „Naujausi“, „Pagrindinis“ ar „Skambučiai“.
     warning: Praleistas skambutis iš nežinomo užsienio numerio? Neperskambinkite – tai gali būti brangus sukčių triukas.
 ---
 Raudonas nuleistas ragelis visada baigia pokalbį. Paspaudėte ne tą? Paskambinkite dar kartą.

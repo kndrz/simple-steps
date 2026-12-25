@@ -11,7 +11,7 @@
 # handset beside it and the tab at the bottom. No words, every text is a bar.
 id: 82-phone-calls
 status: published
-translatedFrom: {lang: lt, source: "2b55a3b5ed0b", practice: "569a1b591ba0"}
+translatedFrom: {lang: lt, source: "252b95811049", practice: "569a1b591ba0"}
 order: 310
 group: talk
 reviewed: 2026-12-25
@@ -53,6 +53,7 @@ steps:
     image:
       src: media/shared/call/call-missed.svg
       alt: 'A phone with a list of calls. 1, at the bottom, the tab with the list of calls, outlined. 2, a red entry, outlined. 3, beside it, a small handset, outlined.'
+    tip: The tab may be called “Recents”, “Home” or “Calls”.
     warning: A missed call from an unknown foreign number? Don't call back; it can be a costly scam.
 ---
 The red handset turned down always ends the call. Pressed the wrong one? Just call again.
