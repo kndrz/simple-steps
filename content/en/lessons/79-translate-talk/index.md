@@ -29,7 +29,7 @@ platforms: [android, iphone]
 short:
   - Install the free Google Translate app.
   - At the top, choose your language and theirs.
-  - At the bottom, press the button with two people. It offers several ways? Choose a conversation.
+  - At the bottom, press the button with two people. It offers several choices? Choose a conversation.
   - Take turns speaking; the phone translates out loud. It needs the internet.
 country:
   step 1 tip: what mobile internet costs abroad, by the country's roaming rules
@@ -38,7 +38,7 @@ steps:
   - title: Choose the languages
     kind: do
     away: true
-    text: Install and open Google Translate. At the top, press the languages (1) and choose yours and the other person's. Then, at the bottom right, press the button with two people (2). It offers several ways? Choose a conversation.
+    text: Install and open Google Translate. At the top, press the languages (1) and choose yours and the other person's. Then, at the bottom right, press the button with two people (2). It offers several choices? Choose a conversation.
     image:
       src: media/shared/translate/translate-open.svg
       alt: 'A phone with a translation app. 1, at the top, two language buttons with arrows between them, outlined. 2, at the bottom right, a round button with two people, outlined.'
@@ -46,16 +46,16 @@ steps:
   - title: Take turns speaking
     kind: do
     away: true
-    text: Speak in short sentences (1). The phone translates and says it out loud, then the other person speaks. Didn't hear it? Press the text (2) to hear it again.
+    text: Speak in short sentences (1). The phone translates and says it out loud. Then the other person speaks. Didn't hear it? Press the text (2) to hear it again.
     image:
       src: media/shared/translate/translate-talk.svg
       alt: 'Two phones with a conversation. 1, at the bottom, a blue microphone with waves around it, outlined. 2, on the other phone, a text box with a speaker, outlined.'
     tip: You see two microphones? Before you speak, press the one with your language; the other person presses theirs. Hold the phone between the two of you.
-    warning: At the doctor's or when signing a contract, the app can make mistakes. For important things, ask for a real interpreter.
+    warning: At the doctor's or when you sign a contract, remember the app can make mistakes. For important things, ask for a real interpreter.
   - title: Pause and finish
     kind: do
     away: true
-    text: Need a pause? Press the microphone (1); translating stops, and pressing again resumes it. When you're done, press the back arrow at the top left (2).
+    text: Need a pause? Press the microphone (1); translating stops; press it again to go on. When you're done, press the back arrow at the top left (2).
     image:
       src: media/shared/translate/translate-stop.svg
       alt: 'A phone with a conversation. 1, at the bottom, a white microphone with a blue edge, outlined. 2, at the top left, the back arrow, outlined.'

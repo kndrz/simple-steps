@@ -3,21 +3,21 @@
 check:
   - question: A tradesperson speaks only a language you don't know. What do you do?
     answers:
-      - text: Speak louder and slower in my language.
+      - text: I speak louder and slower in my language.
         why: Louder doesn't help if they don't know the language. Open the translation app.
-      - text: Open a conversation in the translation app.
+      - text: I open a conversation in the translation app.
         right: true
         why: Choose both languages and take turns speaking.
-      - text: Point with my hands and hope they get it.
+      - text: I point with my hands and hope they get it.
         why: Hands can help, but it's easy to misunderstand. The phone translates.
   - question: The phone translated, but the other person didn't hear it. What do you do?
     answers:
-      - text: Say everything again.
+      - text: I say everything again.
         why: You can, but pressing the text is faster; the phone repeats it.
-      - text: Press the translated text.
+      - text: I press the translated text.
         right: true
         why: The phone says the translation again.
-      - text: Close the app.
+      - text: I close the app.
         why: Then the conversation stops. Press the text to hear it again.
   - question: A doctor abroad explains how to take your medicine. What do you do?
     answers:
