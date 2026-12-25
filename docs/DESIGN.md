@@ -434,6 +434,9 @@ word next to them is the name.
   plain section at the end of the page. On a step whose screen holds a secret (`sensitive:`) it is
   titled "Stuck? Ask a person": a warning not to photograph the screen for an AI app, then the
   person's keys. On a step in another app its way back is "How to come back to this lesson", not tabs.
+  On a phone's task read on a computer it asks the AI in words (a ready question that says the task
+  is on a phone), not with the computer's screenshot keys; an iPad, which does the task itself,
+  keeps the screenshot. "In this step" with nothing left to show there goes out of sight.
 - A step whose idea needs a comparison (`explain:` on the step) has a plain key under its text,
   "Explain it simply". It opens the same sheet as on the lesson's first page (below).
 - Wide screens: picture left, words and keys right (1 : 1.15: the words a little wider, about 60

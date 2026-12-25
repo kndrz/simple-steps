@@ -12,6 +12,13 @@
  * first (walkthrough round 1, lessons 03 and 29).
  * "How do I take a screenshot?" is a detour (DetourKey.astro): it opens the lesson that teaches it
  * (askAi › lesson) for the learner's device, and its end leads back to this very step.
+ * A task done on a phone (a lesson for phones only, `onPhone`), read on a computer: the screen the
+ * learner is stuck on is the phone's, which the computer cannot photograph, so there the AI is asked
+ * in words (`phoneAsk`: it says the task is on a phone, and the AI asks what the phone shows). On a
+ * phone the same step keeps the screenshot route; src/scripts/open-link.ts shows the one that fits
+ * (walkthrough round 17, lesson 24: a computer's screenshot keys for a problem on the phone).
+ * "In this step" that has nothing left to show on a computer (such a task without a tip: its way
+ * back is a phone's) goes out of sight there, with the "Still not clear?" after it.
  * Plain section at the end of the step (works without JavaScript: the top "Stuck?" link jumps here).
  * With JavaScript it becomes a sheet that opens over the step and closes back to the same place.
  */
@@ -40,9 +47,11 @@ interface Props {
   stepHelp?: boolean;
   /** The learner's screen holds a secret on this step: no screenshot for an AI app, a person instead. */
   sensitive?: boolean;
+  /** A task done on a phone: the question in words that a computer gives the AI instead of a screenshot. */
+  phoneAsk?: string;
   labelLang?: string;
 }
-const { lang, printHref, from, position, title, ask, stepHelp = false, sensitive = false, labelLang } = Astro.props;
+const { lang, printHref, from, position, title, ask, stepHelp = false, sensitive = false, phoneAsk, labelLang } = Astro.props;
 const t = makeT(lang);
 /** The AI route, unless the screen holds a secret. */
 const ai = sensitive ? undefined : loadConfig().askAi;
@@ -96,7 +105,7 @@ const noShot = ai?.lesson === from.slug;
   }
   {
     ai && !noShot && (
-      <ol class="help-ai">
+      <ol class="help-ai" data-help-way={phoneAsk ? 'shot' : undefined}>
         <li>
           <p>{t('help.shot')}</p>
           <p class="help-shot-how" data-way-back data-short>
@@ -119,6 +128,22 @@ const noShot = ai?.lesson === from.slug;
         </li>
         <li>
           <p>{t('help.send', { name: ai.name })}</p>
+        </li>
+      </ol>
+    )
+  }
+  {
+    ai && phoneAsk && !noShot && (
+      <ol class="help-ai" data-help-way="words" hidden>
+        <li>
+          <p>{t('help.askOnPhone')}</p>
+          <PromptCopy text={phoneAsk} lang={lang} textLang={lang} id="prompt-help-phone" />
+        </li>
+        <li>
+          <p>{t('help.openAiOnPhone', { name: ai.name })}</p>
+          <a class="button button-secondary" href={ai.url} target="_blank" rel="noopener">
+            {t('help.openKey', { name: ai.name })}<ExternalLink class="icon" /><span class="visually-hidden"> {t('open.newTab')}</span>
+          </a>
         </li>
       </ol>
     )

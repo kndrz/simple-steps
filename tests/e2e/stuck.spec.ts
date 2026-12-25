@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
 import type { Lesson } from '../../src/lib/schema';
-import { builtPages, config, openStuck, t } from './helpers';
+import { agents, builtPages, config, openStuck, t } from './helpers';
 
 const html = (p: string) => readFileSync(`dist/${p}index.html`, 'utf8');
 const others = (config.locales as string[]).filter((l) => l !== config.defaultLocale);
@@ -105,7 +105,9 @@ const withTip = steps.find(
     langOf(p) === config.defaultLocale &&
     /class="note note-tip"/.test(partsOf(html(p)).inStep ?? '') &&
     !html(p).includes('data-step-way') &&
-    !html(p).includes('data-help-secret'),
+    !html(p).includes('data-help-secret') &&
+    // A task done on a phone: read on a computer, "Stuck?" asks the AI in words (its own test below).
+    !html(p).includes('data-help-way'),
 );
 
 test('"Stuck?": the step\'s own help first (its tip), then ask AI (a screenshot on this device, the ready question to copy, the AI app), then a person', async ({
@@ -261,4 +263,81 @@ test('a step in another app: "Stuck?" shows how to come back from an app, not ho
   await expect(panel.locator('img')).toHaveCount(0);
   const family = desktop ? 'computer' : 'android';
   await expect(panel.getByText(t(`wayBack.how.away.${family}.1`))).toBeVisible();
+});
+
+test('a task done on a phone, read on a computer: "Stuck?" asks the AI in words, never with a computer\'s screenshot; a phone keeps the screenshot', async ({
+  page,
+}, info) => {
+  const ai = config.askAi;
+  test.skip(!ai, 'the site names no AI app');
+  const desktop = info.project.name === 'desktop';
+  const tipOf = (p: string) => /class="note note-tip"/.test(partsOf(html(p)).inStep ?? '');
+  // A lesson for phones only (lesson 24, the camera): its steps done on the phone have the words.
+  const forPhones = (id: string) => {
+    const platforms = lessonOf(config.defaultLocale, id)?.platforms ?? [];
+    return platforms.length > 0 && platforms.every((x) => x === 'android' || x === 'iphone');
+  };
+  test.skip(!steps.some(({ id }) => forPhones(id)), 'no lesson for phones only');
+  const phone = steps.filter(({ p }) => langOf(p) === config.defaultLocale && html(p).includes('data-help-way="words"'));
+  expect(phone.length, 'a lesson for phones only has steps whose "Stuck?" asks in words on a computer').toBeGreaterThan(0);
+  // One with a tip (its "In this step" keeps it) and one without (on a computer it has nothing left to show).
+  const tipped = phone.find(({ p }) => tipOf(p));
+  const bare = phone.find(({ p }) => !tipOf(p));
+  for (const one of [tipped, bare]) {
+    if (!one) continue;
+    await page.goto(one.p);
+    const title = (await page.locator('.player-head h1').innerText()).trim();
+    const lesson = (await page.locator('.player-head .lesson-name').innerText()).trim();
+    await openStuck(page);
+    const sheet = page.locator('[data-help]');
+    const words = sheet.locator('[data-help-way="words"]');
+    const shot = sheet.locator('[data-help-way="shot"]');
+    if (desktop) {
+      await expect(words, one.p).toBeVisible();
+      await expect(shot, one.p).toBeHidden();
+      // The question says it is done on a phone; the AI app opens in a new tab.
+      await expect(words.locator('[data-prompt-text]')).toHaveText(t('help.askTextOnPhone', { lesson, step: title }));
+      await expect(words.getByRole('link', { name: t('help.openKey', { name: ai!.name }) })).toHaveAttribute('href', ai!.url);
+      // No computer's screenshot keys for a problem on the phone (walkthrough round 17, lesson 24).
+      await expect(sheet.getByText(t('help.shotOn.computer'))).toBeHidden();
+      // "In this step" only with something in it: the tip, else no heading over nothing (review of PR 210).
+      await expect(sheet.locator('h3:visible')).toHaveText(
+        one === tipped ? [t('help.inStep'), t('help.askAi'), t('help.person')] : [t('help.person')],
+      );
+    } else {
+      await expect(shot, one.p).toBeVisible();
+      await expect(words, one.p).toBeHidden();
+      await expect(sheet.locator('.help-shot-how [data-for="android"]')).toHaveText(t('help.shotOn.android'));
+      if (partsOf(html(one.p)).inStep !== undefined) await expect(sheet.locator('h3:visible').first()).toHaveText(t('help.inStep'));
+    }
+  }
+});
+
+/** A Mac's name for itself. An iPad says the same: its touch screen tells it apart (src/scripts/open-link.ts › pathOf). */
+const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15';
+
+test('a task done on a phone, on an iPad: "Stuck?" keeps the screenshot, as on an iPhone, since the iPad does the task itself; a Mac asks in words', async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
+  test.skip(!config.askAi, 'the site names no AI app');
+  const one = steps.find(({ p }) => langOf(p) === config.defaultLocale && html(p).includes('data-help-way="words"'));
+  test.skip(!one, 'no step done on a phone');
+  for (const { name, userAgent, touchPoints, words } of [
+    { name: 'Mac', userAgent: mac, touchPoints: 0, words: true },
+    { name: 'iPad', userAgent: mac, touchPoints: 5, words: false },
+    { name: 'iPhone', userAgent: agents.iphone, touchPoints: 0, words: false },
+  ]) {
+    const context = await browser.newContext({ userAgent });
+    if (touchPoints)
+      await context.addInitScript((n) => Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => n }), touchPoints);
+    const page = await context.newPage();
+    await page.goto(one!.p);
+    await openStuck(page);
+    const sheet = page.locator('[data-help]');
+    const on = `${one!.p} read on ${name}`;
+    await expect(sheet.locator('[data-help-way="words"]'), on).toBeVisible({ visible: words });
+    await expect(sheet.locator('[data-help-way="shot"]'), on).toBeVisible({ visible: !words });
+    await context.close();
+  }
 });
