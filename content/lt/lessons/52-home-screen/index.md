@@ -6,7 +6,10 @@
 #   (https://support.apple.com/guide/iphone/iph42ab2f3a7/26/ios/26). Lietuviški žodžiai „Bendrinti“,
 #   „Pridėti prie pagrindinio ekrano“, „Pridėti“ – iš svetainių aprašų (support.churchapps.org/lt, widget-club.com/lt),
 #   ne iš „Apple“ šaltinio ir ne nuo ekrano: todėl unverified.
-#   „Atidaryti kaip žiniatinklio programą“ (iOS 26 jungiklis „Open as Web App“) – vertimas spėtas, patikrinti.
+#   „Pridėti prie pradžios ekrano“ – Microsoft Learn LT (iOS 14+), mano.nnt.lt; „Atidaryti kaip internetinę programą“ (iOS 26 jungiklis
+#   „Open as Web App“, įjungtas iš pradžių; ženklas tada atsiveria be „Safari“ juostos, su atskira atmintimi).
+# - „Samsung Internet“: trys brūkšniai apačioje dešinėje › „Add page to“ › „Home screen“ (Tom's Guide); lietuviški žodžiai spėti.
+# - Svetainė neturi manifesto: ženklas atveria tą puslapį, kuriame sukurtas (4 žingsnis tai sako).
 # - „Android“ („Chrome“): trys taškai viršuje dešinėje › „Pridėti prie pagrindinio ekrano“ › kartais „Sukurti nuorodą“
 #   arba „Įdiegti“ › „Pridėti“ (support.churchapps.org/lt, widget-club.com/lt; vienas aprašas rašo „Įtraukti į
 #   pagrindinį ekraną“ – tai 2 žingsnio tip). „Google“ lietuviško aprašo nerasta.
@@ -29,15 +32,15 @@ platforms: [android, iphone]
 short:
   - Atidarykite svetainę, kurią lankote dažnai.
   - „Android“ telefone paspauskite tris taškus viršuje, tada **Pridėti prie pagrindinio ekrano** ir **Pridėti**.
-  - „iPhone“ telefone apačioje paspauskite tris taškus, **Bendrinti**, tada **Pridėti prie pagrindinio ekrano** ir **Pridėti**.
+  - „iPhone“ telefone apačioje paspauskite tris taškus, **Bendrinti**, tada **Pridėti prie pradžios ekrano** ir **Pridėti**.
   - Svetainę atversite paspaudę jos ženklą pradžios ekrane.
 steps:
   - title: Kam to reikia
     kind: read
-    text: Svetainę, kurią atidarote dažnai, atversite vienu paspaudimu – jos ženklu (1), kaip programėlę. Išbandysite su šia svetaine.
+    text: 'Dažnai lankomą svetainę atversite vienu paspaudimu, kaip programėlę: paspaudę jos ženklą (1) pradžios ekrane. Išbandysite su šia svetaine telefone.'
     image:
       src: media/shared/homescreen/home-icon-phone.svg
-      alt: 'Telefono pradžios ekranas su programėlių ženklais. 1 – apačioje apibrėžtas naujas geltonas ženklas. Dešinėje jis padidintas.'
+      alt: 'Telefono pradžios ekranas su programėlių ženklais. 1 – apačioje apibrėžtas naujas ženklas. Dešinėje jis padidintas.'
   - title: Atidarykite meniu
     kind: do
     only: [android]
@@ -47,7 +50,7 @@ steps:
       src: media/shared/homescreen/menu-android.svg
       alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsivėrusiame meniu apibrėžta eilutė su telefonu ir pliusu.'
       marked: [Pridėti prie pagrindinio ekrano]
-    tip: Tokios eilutės nėra? Ieškokite „Įtraukti į pagrindinį ekraną“ arba „Įdiegti“ – tai tas pats.
+    tip: Viršuje trijų taškų nėra, o apačioje dešinėje – trys brūkšniai? Paspauskite juos, tada „Pridėti puslapį prie“ ir „Pradžios ekranas“.
   - title: Atidarykite meniu
     kind: do
     only: [iphone]
@@ -57,43 +60,43 @@ steps:
       src: media/shared/homescreen/share-iphone.svg
       alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje dešinėje apibrėžti trys taškai. 2 – atsivėrusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
       marked: [Bendrinti]
-    tip: Trijų taškų nėra? Paspauskite kvadratą su rodykle aukštyn – tai bendrinimo mygtukas.
+    tip: Trijų taškų nėra? Paspauskite kvadratą su rodykle aukštyn – tai bendrinimo mygtukas. „iPad“ jis viršuje dešinėje.
   - title: Pridėkite ženklą
     kind: do
     only: [android]
     away: none
-    text: Jei telefonas paklaus, pasirinkite „Sukurti nuorodą“. Tada paspauskite **Pridėti** (1).
+    text: Jei telefonas paklaus, pasirinkite „Sukurti nuorodą“. Tada paspauskite **Pridėti** (1), o jei paklaus dar kartą – vėl „Pridėti“.
     image:
       src: media/shared/homescreen/add-android.svg
       alt: '„Android“ telefone langelis su svetainės ženklu ir pavadinimu. 1 – apačioje dešinėje apibrėžtas mygtukas. Dešinėje jis padidintas.'
       marked: [Pridėti]
-    tip: Telefonas klausia dar kartą? Vėl paspauskite „Pridėti“.
+    tip: Pavadinimas per ilgas? Prieš spausdami „Pridėti“, parašykite trumpesnį.
   - title: Pridėkite ženklą
     kind: do
     only: [iphone]
     away: none
-    text: Slinkite žemyn ir paspauskite **Pridėti prie pagrindinio ekrano** (1). Tada viršuje dešinėje paspauskite **Pridėti** (2).
+    text: Slinkite žemyn ir paspauskite **Pridėti prie pradžios ekrano** (1). Tada viršuje dešinėje paspauskite **Pridėti** (2).
     image:
       src: media/shared/homescreen/add-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – bendrinimo sąraše apibrėžta eilutė su kvadratu ir pliusu. 2 – kitame lange viršuje dešinėje apibrėžtas mygtukas.'
-      marked: [Pridėti prie pagrindinio ekrano, Pridėti]
-    tip: Tokios eilutės nėra? Sąrašo apačioje paspauskite „Redaguoti veiksmus“ ir ją pridėkite. Matote jungiklį „Atidaryti kaip žiniatinklio programą“? Palikite, kaip yra.
+      marked: [Pridėti prie pradžios ekrano, Pridėti]
+    tip: Tokios eilutės nėra? Sąrašo apačioje paspauskite „Redaguoti veiksmus“ ir ją pridėkite. Matote jungiklį „Atidaryti kaip internetinę programą“? Nieko nekeiskite.
   - title: Atverkite iš ženklo
     kind: do
     away: true
     text: |
-      Grįžkite į pradžios ekraną ir raskite naują ženklą (1). Dažniausiai jis – paskutiniame puslapyje.
+      Grįžkite į pradžios ekraną ir raskite naują ženklą su svetainės pavadinimu (1).
 
-      Paspauskite jį: ši pamoka atsivers ten, kur kūrėte ženklą. Atsivėrė? Pavyko. Spauskite „Toliau“, kol pasieksite žingsnį „Dabar – jūsų svetainė“.
+      Paspauskite jį: atsivers puslapis, kurį pridėjote, – šios pamokos žingsnis „Atidarykite meniu“. Atsivėrė? Pavyko. Ten spauskite „Toliau“, kol pasieksite „Dabar – jūsų svetainė“.
     image:
       src: media/shared/homescreen/home-icon-phone.svg
-      alt: 'Telefono pradžios ekranas su programėlių ženklais. 1 – apačioje apibrėžtas naujas geltonas ženklas. Dešinėje jis padidintas.'
-    tip: Ženklo nerandate? Perbraukite pradžios ekraną į kairę iki paskutinio puslapio.
+      alt: 'Telefono pradžios ekranas su programėlių ženklais. 1 – apačioje apibrėžtas naujas ženklas. Dešinėje jis padidintas.'
+    tip: Ženklo nerandate? Perbraukite pradžios ekraną į kairę iki paskutinio puslapio. „iPhone“ jis atsiveria be „Safari“ juostos – tai normalu.
   - title: Dabar – jūsų svetainė
     kind: do
     only: [android]
     away: true
-    text: 'Atidarykite svetainę, kurią lankote dažnai, pavyzdžiui, registracijos pas gydytoją. Darykite tą patį: trys taškai (1), tada **Pridėti prie pagrindinio ekrano** (2).'
+    text: 'Atidarykite svetainę, kurią lankote dažnai, pavyzdžiui, registracijos pas gydytoją svetainę. Darykite tą patį: trys taškai (1), tada **Pridėti prie pagrindinio ekrano** (2).'
     image:
       src: media/shared/homescreen/menu-android.svg
       alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsivėrusiame meniu apibrėžta eilutė su telefonu ir pliusu.'
@@ -103,12 +106,12 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: 'Atidarykite svetainę, kurią lankote dažnai, pavyzdžiui, registracijos pas gydytoją. Darykite tą patį: trys taškai (1), **Bendrinti** (2), tada **Pridėti prie pagrindinio ekrano**.'
+    text: 'Atidarykite svetainę, kurią lankote dažnai, pavyzdžiui, registracijos pas gydytoją svetainę. Darykite tą patį: trys taškai (1), **Bendrinti** (2), tada **Pridėti prie pradžios ekrano**.'
     image:
       src: media/shared/homescreen/share-iphone.svg
       alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje dešinėje apibrėžti trys taškai. 2 – atsivėrusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
       marked: [Bendrinti]
-      unmarked: {Pridėti prie pagrindinio ekrano: later}
+      unmarked: {Pridėti prie pradžios ekrano: later}
     warning: Banko svetainės ženklo nekurkite iš nuorodos žinutėje. Bankui naudokite jo programėlę.
 ---
 Ženklas – tik nuoroda. Nebereikia? Palaikykite ant jo pirštą ir pašalinkite: svetainei nieko nenutiks.

@@ -7,11 +7,15 @@
 # - Android (Chrome): the three dots at the top right › "Add to Home screen" › sometimes "Create shortcut" or
 #   "Install" › "Add". The words come from how-to pages of other sites, not from a Google source or a real
 #   screen: hence unverified.
-# - The practice is this site itself (away: none in steps 2 and 3); the icon opens it from the Home screen.
+# - iOS 26: the Add screen has an "Open as Web App" switch, on by default; the icon then opens without the Safari bar,
+#   with its own storage (WebKit bug 181849).
+# - Samsung Internet: three lines at the bottom right › "Add page to" › "Home screen" (Tom's Guide).
+# - The practice is this site itself (away: none in steps 2 and 3). The site has no web manifest, so the icon opens the
+#   page it was made on, the step "Open the menu": step 4 says so.
 # Pictures: wordless drawings shared by every language (media/shared/homescreen/*.svg).
 id: 52-home-screen
 status: published
-translatedFrom: {lang: lt, source: "24a84b98927f", practice: "01efa3656654"}
+translatedFrom: {lang: lt, source: "b90d8ca4049d", practice: "01efa3656654"}
 unverified: the Android menu words come from how-to pages, not from a real screen
 order: 277
 group: device
@@ -32,10 +36,10 @@ short:
 steps:
   - title: Why it helps
     kind: read
-    text: A website you open often opens with one press, with its icon (1), like an app. You will try it with this website.
+    text: Open a website you use often with one press on its icon (1), like an app. You will try it with this website, on your phone.
     image:
       src: media/shared/homescreen/home-icon-phone.svg
-      alt: 'A phone Home screen with app icons. 1: a new yellow icon at the bottom, circled. On the right it is shown bigger.'
+      alt: 'A phone Home screen with app icons. 1: a new icon at the bottom, circled. On the right it is shown bigger.'
   - title: Open the menu
     kind: do
     only: [android]
@@ -45,7 +49,7 @@ steps:
       src: media/shared/homescreen/menu-android.svg
       alt: 'Two Android phones with a website. 1: the three dots at the top right, circled. 2: in the menu that opened, the line with a phone and a plus, circled.'
       marked: [Add to Home screen]
-    tip: 'No such line? Look for “Install app” or “Add to home screen” with other words: it is the same.'
+    tip: No three dots at the top, but three lines at the bottom right? Press them, then “Add page to” and “Home screen”.
   - title: Open the menu
     kind: do
     only: [iphone]
@@ -55,17 +59,17 @@ steps:
       src: media/shared/homescreen/share-iphone.svg
       alt: 'Two iPhones with a website. 1: the three dots at the bottom right, circled. 2: in the menu that opened, the line with a square and an arrow up, circled.'
       marked: [Share]
-    tip: 'No three dots? Press the square with the arrow up: it is the Share button.'
+    tip: 'No three dots? Press the square with the arrow up: it is the Share button. On an iPad it is at the top right.'
   - title: Add the icon
     kind: do
     only: [android]
     away: none
-    text: If the phone asks, choose “Create shortcut”. Then press **Add** (1).
+    text: If the phone asks, choose “Create shortcut”. Then press **Add** (1), and “Add” again if the phone asks once more.
     image:
       src: media/shared/homescreen/add-android.svg
       alt: 'A box on an Android phone with the website’s icon and name. 1: the key at the bottom right, circled. On the right it is shown bigger.'
       marked: [Add]
-    tip: The phone asks again? Press “Add” again.
+    tip: Name too long? Type a shorter one before you press “Add”.
   - title: Add the icon
     kind: do
     only: [iphone]
@@ -75,19 +79,19 @@ steps:
       src: media/shared/homescreen/add-iphone.svg
       alt: 'Two iPhones. 1: in the share list, the line with a square and a plus, circled. 2: in the next screen, the key at the top right, circled.'
       marked: [Add to Home Screen, Add]
-    tip: No such line? At the bottom of the list, press “Edit Actions” and add it. You see an “Open as Web App” switch? Leave it as it is.
+    tip: No such line? At the bottom of the list, press “Edit Actions” and add it. See an “Open as Web App” switch? Leave it as it is.
   - title: Open it from the icon
     kind: do
     away: true
     text: |
-      Go back to the Home screen and find the new icon (1). It is most often on the last page.
+      Go back to the Home screen and find the new icon with the website’s name (1).
 
-      Press it: this lesson opens where you made the icon. It worked. Press “Continue” up to “Now a website of yours”.
+      Press it: the page you added opens, this lesson’s step “Open the menu”. It worked. There, press “Continue” up to “Now your own website”.
     image:
       src: media/shared/homescreen/home-icon-phone.svg
-      alt: 'A phone Home screen with app icons. 1: a new yellow icon at the bottom, circled. On the right it is shown bigger.'
-    tip: Cannot find the icon? Swipe the Home screen to the left, to the last page.
-  - title: Now a website of yours
+      alt: 'A phone Home screen with app icons. 1: a new icon at the bottom, circled. On the right it is shown bigger.'
+    tip: 'Cannot find the icon? Swipe the Home screen to the left, to the last page. On an iPhone it opens without the Safari bar: that is normal.'
+  - title: Now your own website
     kind: do
     only: [android]
     away: true
@@ -97,7 +101,7 @@ steps:
       alt: 'Two Android phones with a website. 1: the three dots at the top right, circled. 2: in the menu that opened, the line with a phone and a plus, circled.'
       marked: [Add to Home screen]
     warning: Never make an icon for your bank from a link in a message. For the bank, use its app.
-  - title: Now a website of yours
+  - title: Now your own website
     kind: do
     only: [iphone]
     away: true
@@ -109,4 +113,4 @@ steps:
       unmarked: {Add to Home Screen: later}
     warning: Never make an icon for your bank from a link in a message. For the bank, use its app.
 ---
-The icon is only a link. Do not need it? Hold your finger on it and remove it: nothing happens to the website.
+The icon is only a link. Don't need it any more? Hold your finger on it and remove it. The website stays as it is.
