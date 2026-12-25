@@ -5,9 +5,9 @@ check:
   - question: Nukopijavote adresą, paskui – telefono numerį. Kas atsiras, kai įklijuosite?
     answers:
       - text: Adresas.
-        why: Telefonas laiko vieną kopiją. Nukopijavus numerį, adreso kopija dingo.
+        why: Laikoma tik viena kopija. Nukopijavus numerį, adreso kopija dingo.
       - text: Ir adresas, ir numeris.
-        why: Telefonas laiko tik paskutinę kopiją – numerį.
+        why: Laikoma tik paskutinė kopija – numeris.
       - text: Numeris.
         right: true
         why: Įklijuojama tai, ką nukopijavote paskutinį kartą.
@@ -27,7 +27,7 @@ check:
     answers:
       - text: Ne. Jos žinutė lieka tokia, kokia buvo.
         right: true
-        why: Kopija lieka jūsų telefone. Anai niekas nesiunčiama ir nepranešama.
+        why: Kopija lieka jūsų telefone ar kompiuteryje. Anai niekas nesiunčiama ir nepranešama.
       - text: Taip, ji gaus pranešimą.
         why: Kopijuojant niekas nesiunčiama. Ana nieko negauna.
       - text: Taip, žinutė iš jos pokalbio dings.
