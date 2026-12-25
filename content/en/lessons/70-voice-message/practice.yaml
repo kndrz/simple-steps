@@ -3,28 +3,28 @@
 check:
   - question: While recording, you make a mistake and don't want to send it. What do you do?
     answers:
-      - text: Without letting go, slide my finger left.
+      - text: Without letting go, I slide my finger left.
         right: true
         why: That deletes the recording, and nothing is sent.
-      - text: Let go and hope it isn't sent.
+      - text: I let go and hope it isn't sent.
         why: Letting go sends the message. Slide your finger left first.
-      - text: Turn the screen off with the button.
+      - text: I turn the screen off with the button.
         why: The message may still be sent. Slide your finger left while you hold.
   - question: You want to tell a long story, and your finger gets tired of holding. What do you do?
     answers:
-      - text: Record a few short messages in a row.
+      - text: I record a few short messages in a row.
         why: 'You can, but locking the recording is easier: slide up to the lock.'
-      - text: Slide up to the lock and talk.
+      - text: I slide up to the lock and talk.
         right: true
         why: The lock holds the recording for you. When you finish, press the send arrow.
-      - text: Hold the microphone with my other hand.
+      - text: I hold the microphone with my other hand.
         why: No need. Slide up to the lock and talk without holding.
-  - question: Your child sent a message with sound waves. How do you listen to it?
+  - question: Someone close to you sent a message with sound waves. How do you listen to it?
     answers:
-      - text: Call them and ask them to read it.
+      - text: I call them and ask what it says.
         why: No need to call. Press the triangle on the message.
-      - text: Hold the microphone.
+      - text: I hold my finger on the microphone.
         why: The microphone records your message. To listen, press the triangle on the one you got.
-      - text: Press the triangle on the message.
+      - text: I press the triangle on the message.
         right: true
         why: You hear the message. Can't hear it? Turn the volume up with the button on the side.

@@ -3,9 +3,9 @@
 # Why: speaking is faster than typing, above all with stiff fingers or small letters; families often talk
 # on Viber, WhatsApp or Messenger.
 # Facts (2026-12-25):
-# - Viber: "tap and hold the microphone button", "Release the button to Send", slide to cancel, swipe up to
+# - Viber: "tap and hold your finger on the microphone button", "Release the button to Send", slide to cancel, swipe up to
 #   lock and talk hands-free, then Send (https://help.viber.com/hc/en/articles/9423180947869).
-# - WhatsApp: hold the microphone to record, release to send, slide up to lock (WhatsApp FAQ,
+# - WhatsApp: hold your finger on the microphone to record, release to send, slide up to lock (WhatsApp FAQ,
 #   https://faq.whatsapp.com/657157755756612; the page did not open automatically, the search summary is used).
 # - Messenger: recording may start on a single tap of the microphone, then the send arrow, hence the tip.
 # A fork: name the chat apps people use in your country (short 1).
@@ -18,7 +18,7 @@ group: device
 reviewed: 2026-12-25
 unverified: "The chat apps' screens are drawn in general, after no one app; no app's flow was seen on a real phone, the steps follow Viber's and WhatsApp's help pages"
 title: Send a voice message
-summary: Typing takes long? Say your message out loud, and the other person listens when it suits them.
+summary: Typing takes too long? Say your message out loud, and the other person listens when it suits them.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -27,7 +27,7 @@ skills: {voice-message: Send a voice message in a chat app}
 platforms: [android, iphone]
 short:
   - Open a chat in Viber, WhatsApp or Messenger.
-  - Hold the microphone at the end of the text box and talk.
+  - Hold your finger on the microphone at the end of the text box and talk.
   - Let go, and the message is sent. Changed your mind? Without letting go, slide your finger left.
   - A long message? Slide your finger up to the lock and talk without holding.
 steps:
@@ -42,15 +42,15 @@ steps:
   - title: Hold and talk
     kind: do
     away: true
-    text: Hold the microphone (1) and talk as you would on the phone. When you finish, let go, and the message is sent (2).
+    text: Hold your finger on the microphone (1) and talk as you would on the phone. When you finish, let go, and the message is sent (2).
     image:
       src: media/shared/basics/voice-hold.svg
       alt: 'Two phones. 1, a finger holds the red microphone button; to its left, a red dot and an arrow pointing left. 2, in the chat, a blue message with sound waves, outlined.'
-    tip: The phone asks whether to allow recording? Press “Allow” and hold the microphone again. Changed your mind? Without letting go, slide your finger left. In Messenger, recording starts as soon as you press? Talk, then press the send arrow. Want to delete it? Press the bin.
+    tip: The phone asks whether to allow recording? Press “Allow” and hold your finger on the microphone again. Changed your mind? Without letting go, slide your finger left. In Messenger, does recording start as soon as you press? Talk, then press the send arrow. Want to delete it? Press the bin.
   - title: A long message, without holding
     kind: do
     away: true
-    text: Hold the microphone and slide your finger up to the lock (1). Now talk without holding. When you finish, press the send arrow (2).
+    text: Hold your finger on the microphone and slide your finger up to the lock (1). Now talk without holding. When you finish, press the send arrow (2).
     image:
       src: media/shared/basics/voice-lock.svg
       alt: 'Two phones. 1, above the red microphone, a lock, outlined, and an arrow pointing up. 2, in place of the microphone, a blue send arrow, outlined.'
