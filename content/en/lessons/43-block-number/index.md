@@ -29,7 +29,7 @@ skills: {block-number: Block an unwanted number}
 platforms: [android, iphone]
 short:
   - Open the **Phone** app and its calls list.
-  - On Android, press the call, then **Block / report spam** (on Samsung, ⓘ and then “Block”).
+  - On Android, press the call, then **Block / report spam**. On Samsung, press ⓘ and then “Block”.
   - On iPhone, press ⓘ next to the number, or the number itself if there is no ⓘ. Scroll down and press the red **Block Caller**.
   - The phone asks once more. Confirm, and this number can no longer get through.
 steps:
