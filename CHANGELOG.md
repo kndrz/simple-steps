@@ -60,6 +60,10 @@ forks should read **Changed** and **Removed** before pulling).
   iPhone). From the calls list: the call (Android) or ⓘ (iPhone), a new contact, a name you will search by,
   save. Four steps, three minutes, with three check questions (one on a "new number" scam). New skill
   `save-contact`.
+- **A glossary of phone words** (`docs/ui-labels.md`): the Lithuanian and English labels of iPhone,
+  Google Android and Samsung screens that lessons name, each with its system version, source and
+  confidence, the look-alike traps (taupymo or tausojimo, adresatas or kontaktas), and the words
+  still to check. A fork adds its own language's column.
 - **Plural forms in UI strings**, for any language: `{n, plural, one {# person} other {# people}}`
   (the plural part of ICU MessageFormat), picked with `Intl.PluralRules` on the pages and in their
   scripts (`src/lib/strings.ts` › `formatMessage`). Five strings use it (`who.full`, `who.nameHint`,

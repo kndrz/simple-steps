@@ -1156,7 +1156,8 @@ check what a machine can):
   text, made-up people from `capture/test-data.yaml`; the browser language and `hl=` come from
   `--lang` (a unit test checks for literal words and fixed languages).
 - [ ] **Button names in the text are what that language's screen shows**, in **bold**. The
-  translator reads them off their own screen or off the re-made pictures. This website's own
+  translator reads them off their own screen or off the re-made pictures. Phone and system words
+  are checked against [ui-labels.md](ui-labels.md) first, and a new one gets a row there. This website's own
   buttons are named as `locales/<lang>.json` names them (lessons 0 and 2; a unit test compares
   lesson 2).
 - [ ] **Plain, literal sentences** in `content/en/`: no idioms, puns, rhymes, local sayings or
