@@ -193,7 +193,7 @@
     "zoomTitle": "Padidintas paveikslėlis",
     "zoomBigger": "Didesnis",
     "zoomSmaller": "Mažesnis",
-    "zoomClose": "Užverti paveikslėlį",
+    "zoomClose": "Uždaryti paveikslėlį",
     "extra": {
       "summary": "Pagalba: {parts}",
       "tabs": "skirtukai",
@@ -207,9 +207,9 @@
     "close": "Supratau"
   },
   "open": {
-    "newTab": "(atsivers naujame skirtuke)",
+    "newTab": "(atsidarys naujame skirtuke)",
     "button": "Atidaryti {address}",
-    "opens": "Atsivers naujame skirtuke.",
+    "opens": "Atsidarys naujame skirtuke.",
     "cookies": "Langas apie slapukus? Paspauskite {key}.",
     "cookiesVia": "Langas apie slapukus? Paspauskite {key}. Tokio mygtuko dar nėra? Pirma paspauskite {via}.",
     "named": "Atidaryti „{name}“"
