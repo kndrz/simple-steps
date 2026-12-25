@@ -22,8 +22,8 @@ check:
         why: The page can look real and ask for your card. Better not press it.
   - question: At the locker you typed the code, but no door opened. What do you do?
     image:
-      src: media/shared/parcel/parcel-open.svg
-      alt: 'A locker screen with a blue key and, on the next screen, a box for a six-character code above the number keys.'
+      src: media/shared/parcel/parcel-idea.svg
+      alt: 'A phone with a message holding a six-character code, and a parcel locker beside it.'
     answers:
       - text: I try other numbers until one of the doors opens.
         why: Other people's doors will not open. First check your code and the address.

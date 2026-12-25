@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/parcel/*.svg).
 id: 61-parcel-locker
 status: published
-translatedFrom: {lang: lt, source: "bca6707f7f35", practice: "8eb9bcb84bf4"}
+translatedFrom: {lang: lt, source: "acd1af8938e2", practice: "2984fedbc114"}
 order: 160
 group: life
 reviewed: 2026-12-25
@@ -57,7 +57,7 @@ steps:
       marked: [code]
       alt: 'A phone with messages. The bottom message holds a six-character code. On the right, that message is enlarged and the code is outlined (1).'
     tip: A parcel waits in the locker for a few days only. The message says how many.
-    warning: 'A message with a link asks you to pay or enter a card? Do not press it. Check the parcel in the shop''s email or the delivery company''s own app.'
+    warning: 'A message with a link asks you to pay or enter a card? Do not press it: it is a scam.'
   - title: Open the door
     kind: do
     away: none

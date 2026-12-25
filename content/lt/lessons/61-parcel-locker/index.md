@@ -58,7 +58,7 @@ steps:
       marked: [kodą]
       alt: 'Telefonas su žinutėmis. Apatinėje žinutėje – šešių ženklų kodas. Dešinėje ta žinutė padidinta, kodas apibrėžtas (1).'
     tip: Siunta paštomate laukia tik kelias dienas. Kiek, parašyta žinutėje.
-    warning: 'Žinutė su nuoroda prašo sumokėti ar įvesti kortelę? Nespauskite. Siuntą patikrinkite parduotuvės laiške arba siuntų tarnybos programėlėje.'
+    warning: 'Žinutė su nuoroda prašo sumokėti ar įvesti kortelę? Nespauskite – tai sukčiai.'
   - title: Atidarykite dureles
     kind: do
     away: none
