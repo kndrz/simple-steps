@@ -29,10 +29,10 @@ check:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Trys atvejai, nuo kiekvieno rodyklė veda žemyn į programėlės pavadinimą. 1: telefonas su voku – Gemini. 2: stalinis kompiuteris – Copilot. 3: naršyklės langas – ChatGPT.'
     answers:
-      - text: Prisijungsiu su turima paskyra, registruotis iš naujo nereikės.
+      - text: Prisijungsiu su turima paskyra, be naujos registracijos.
         right: true
         why: Tik dėl to. Su jau turima paskyra registruotis nereikia.
-      - text: Tik ji nemokama.
+      - text: Ji vienintelė nemokama.
         why: Visos keturios pradžiai nemokamos.
-      - text: Jos atsakymai visada geriausi.
+      - text: Jos atsakymai visada geriausi ir tiksliausi.
         why: Pradedančiajam visos keturios daro beveik tą patį.
