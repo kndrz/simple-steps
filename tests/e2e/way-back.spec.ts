@@ -21,7 +21,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { parse } from 'yaml';
 import { wayBackLines } from '../../src/lib/come-back';
 import type { Lesson } from '../../src/lib/schema';
-import { doFirst, ready, tasksOf } from './practice-helpers';
+import { doFirst, feedbackText, ready, says, tasksOf } from './practice-helpers';
 import { BACK_FAMILIES, type BrowserWay, familyOfWay, waysOf } from '../../src/lib/open-link';
 import { agents, browserAgents, builtPages, config, openStuck, shownWays, standIn, t } from './helpers';
 
@@ -584,4 +584,35 @@ test("the device question on a step's address is named like that step (lesson 0 
   await page.goBack();
   const start = t('player.tabTitle', { site, n: place, total, lesson: '' }).trim();
   expect((await page.title()).startsWith(start), `step ${n}: "${await page.title()}" starts with "${start}"`).toBe(true);
+});
+
+test("iPhone Chrome's own tab practice: the row of buttons, a word for a tap beside the square, no console error", async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'a phone');
+  const path = builtPages().find(
+    (p) => ownLanguage(p) && /^lessons\/00-[^/]+\/iphone\/\d+\/$/.test(p) && html(p).includes('data-try-way="iphoneOther"'),
+  );
+  test.skip(!path, 'no step with a practice of its own for Chrome on an iPhone');
+  const context = await browser.newContext({ userAgent: browserAgents.iphoneOther!.Chrome, hasTouch: true });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  await page.goto(path!);
+  await ready(page);
+  const square = page.locator('[data-try] .try-toolbar [data-part="tabs"]:visible').first();
+  await expect(square).toBeVisible();
+  const count = page.locator('[data-try] [data-try-count]');
+  const first = t('practice.taskOf', { n: 1, total: 2 });
+  await expect(count).toHaveText(first);
+  // The page itself is no part: the tap says where to look and is no miss.
+  await page.locator('[data-try] .try-tab-page:visible .try-tab-body').tap();
+  await expect.poll(() => feedbackText(page)).toContain(await says(page, 'again-0'));
+  await expect(count).toHaveText(first);
+  await square.tap();
+  await expect(count).toHaveText(t('practice.taskOf', { n: 2, total: 2 }));
+  expect(errors).toEqual([]);
+  await context.close();
 });

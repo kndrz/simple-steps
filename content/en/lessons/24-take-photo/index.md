@@ -11,7 +11,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/, media/shared/ai/).
 id: 24-take-photo
 status: published
-translatedFrom: {lang: lt, source: "8e892b51625d", practice: "4c24fd5fca36"}
+translatedFrom: {lang: lt, source: "a014fa0c798b", practice: "4c24fd5fca36"}
 order: 24
 group: device
 title: Take a photo of a sheet and send it
@@ -23,7 +23,7 @@ teaches: [take-photo]
 platforms: [android, iphone]
 short:
   - Put the sheet by a window. Hold the phone straight above it and press the big round button.
-  - Press the small picture next to the button and spread two fingers on the photo. Hard to read? Take it again.
+  - Press the small picture next to the button. Put two fingers on the photo and move them apart. Hard to read? Take it again.
   - In a chat, press the photo sign by the text box, choose the photo and send it.
 explain:
   diagram: flow
@@ -52,7 +52,7 @@ steps:
   - title: Check that it can be read
     kind: do
     away: true
-    text: Press the small picture next to the round button (1). Spread two fingers on the photo (2) and read the smallest line. Hard to read? Take it again.
+    text: Press the small picture next to the round button (1). Put two fingers on the photo and move them apart (2), and the photo gets bigger. Read the smallest line. Hard to read? Take it again.
     image:
       src: media/shared/basics/photo-zoom.svg
       alt: 'Two phones. 1: in the camera, the small picture next to the round button, circled. 2: the photo open, and two fingers moving apart.'
@@ -60,7 +60,7 @@ steps:
   - title: Send it to someone close
     kind: do
     away: true
-    text: Open a chat with someone close to you. Press the photo sign by the text box (1), choose the photo (2) and send it.
+    text: Open the app you text in (Messenger, WhatsApp or Messages) and a chat with someone close to you. By the text box, press the photo sign (1), choose the photo (2) and press the send arrow.
     image:
       src: media/shared/basics/photo-send.svg
       alt: 'Two phones. 1: in a messages app, the photo sign at the end of the box, circled. 2: in the list of photos, the first photo, circled.'
