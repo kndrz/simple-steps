@@ -7,7 +7,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/topup/*.svg); amounts are plain numbers.
 id: 74-top-up
 status: published
-translatedFrom: {lang: lt, source: "96dc89240737", practice: "fd53342988f7"}
+translatedFrom: {lang: lt, source: "3b4852d52544", practice: "fd53342988f7"}
 order: 303
 group: services
 reviewed: 2026-12-25

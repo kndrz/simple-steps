@@ -21,7 +21,7 @@ teaches: [top-up]
 skills: {top-up: Papildyti telefono sąskaitą internetu}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Atverkite savo operatoriaus svetainę ar programėlę ir paspauskite papildymo mygtuką.
+  - Atidarykite savo operatoriaus svetainę ar programėlę ir paspauskite papildymo mygtuką.
   - Įrašykite telefono numerį ir dar kartą jį patikrinkite.
   - Pasirinkite sumą ir sumokėkite per savo banką.
   - Lietuvoje išankstinio mokėjimo planus turi „Pildyk“, „Labas“ ir „Ežys“.
@@ -30,10 +30,10 @@ country:
   short 4: the country's prepaid phone brands
   step 1 tip: the country's prepaid phone brands and their apps
 steps:
-  - title: Atverkite papildymą
+  - title: Atidarykite papildymą
     kind: do
     away: true
-    text: Atverkite savo telefono operatoriaus svetainę ar programėlę. Paspauskite didelį mygtuką „Papildyti“ (1).
+    text: Atidarykite savo telefono operatoriaus svetainę ar programėlę. Paspauskite didelį mygtuką „Papildyti“ (1).
     image:
       src: media/shared/topup/topup-open.svg
       alt: Operatoriaus svetainė telefone. 1 – apibrėžtas mėlynas mygtukas su telefono ir pliuso ženklais.
@@ -45,12 +45,12 @@ steps:
     image:
       src: media/shared/topup/topup-form.svg
       alt: 'Papildymo forma telefone. 1 – apibrėžtas numerio laukelis su telefono ženklu. 2 – trijose sumose 5, 10 ir 20 apibrėžta mėlyna 10. 3 – apačioje apibrėžtas žalias mygtukas.'
-    tip: Pildote kito žmogaus telefoną? Numerį nusikopijuokite iš jo žinutės, ne iš atminties. Pinigų, nusiųstų kitu numeriu, atgauti gali nepavykti.
+    tip: Pildote kito žmogaus telefoną? Numerį nusikopijuokite iš jo žinutės, ne iš atminties. Pinigus, išsiųstus kitam numeriui, atgauti gali nepavykti.
   - title: Sumokėkite
     kind: do
     sensitive: true
     away: true
-    text: Pasirinkite savo banką (1). Atsivers banko puslapis – patvirtinkite mokėjimą. Grįžę pamatysite žalią varnelę (2).
+    text: Pasirinkite savo banką (1). Atsidarys banko puslapis – patvirtinkite mokėjimą. Grįžę pamatysite žalią varnelę (2).
     image:
       src: media/shared/topup/topup-pay.svg
       alt: 'Du telefonai. 1 – tarp keturių bankų ženklų apibrėžtas pirmasis. 2 – kitame ekrane apibrėžta didelė žalia varnelė.'
