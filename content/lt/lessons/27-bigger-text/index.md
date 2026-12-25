@@ -27,7 +27,7 @@ teaches: [text-size]
 platforms: [android, iphone]
 short:
   - Atidarykite programėlę **Nustatymai** – tą, su krumpliaračiu.
-  - „Android“ telefone paspauskite didinamąjį stiklą, parašykite **Šrifto dydis** ir atverkite tą eilutę.
+  - „Android“ telefone paspauskite didinamąjį stiklą, parašykite **Šrifto dydis** ir atidarykite tą eilutę.
   - „iPhone“ telefone paspauskite **Ekranas ir šviesumas**, tada **Teksto dydis**.
   - Slankiklį traukite į dešinę – raidės didėja. Per didelės? Traukite jį į kairę.
 explain:

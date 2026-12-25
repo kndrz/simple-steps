@@ -87,7 +87,7 @@ steps:
     text: |
       Bankas ar el. paštas kitame skirtuke? Uždarykite jį.
 
-      Paspauskite **Atidaryti lt.wikipedia.org**, atverkite straipsnį, spauskite DI mygtuką (1).
+      Paspauskite **Atidaryti lt.wikipedia.org**, raskite straipsnį, spauskite DI mygtuką (1).
 
       Laukelyje (2) parašykite **Apie ką šis puslapis? Atsakyk 5 sakiniais.** Spauskite rodyklę (3).
 

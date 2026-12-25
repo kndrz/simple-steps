@@ -72,7 +72,7 @@ steps:
     kind: do
     away: true
     text: |
-      Nukopijuokite klausimą. Atverkite pokalbį su tuo žmogumi programėlėje, kuria jau susirašinėjate, – „Messenger“, „Viber“, „WhatsApp“ ar kitoje. Palaikykite pirštą laukelyje, spauskite **Įklijuoti** ir išsiųskite.
+      Nukopijuokite klausimą. Atidarykite pokalbį su tuo žmogumi programėlėje, kuria jau susirašinėjate, – „Messenger“, „Viber“, „WhatsApp“ ar kitoje. Palaikykite pirštą laukelyje, spauskite **Įklijuoti** ir išsiųskite.
     prompt: Ar galiu dabar paskambinti su vaizdu?
     image:
       src: media/shared/phone/paste.svg

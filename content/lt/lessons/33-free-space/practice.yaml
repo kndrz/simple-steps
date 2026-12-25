@@ -18,7 +18,7 @@ check:
     answers:
       - text: Nieko nebepadarysi, jis dingo.
         why: Nedingo. Šiukšliadėžės netuštinote, todėl įrašas dar joje.
-      - text: Atveriu ištrintų įrašų šiukšliadėžę ir įrašą susigrąžinu.
+      - text: Atidarau ištrintų įrašų šiukšliadėžę ir įrašą susigrąžinu.
         right: true
         why: Kol šiukšliadėžė neištuštinta, vakarykštis įrašas ten ir guli.
       - text: Diegiu programėlę, kuri žada atkurti failus.
@@ -27,7 +27,7 @@ check:
     answers:
       - text: Įsidiegiu. Ji viską sutvarkys.
         why: Jos nereikia, ji pati užima vietos. Telefonas turi savo įrankį – saugyklą nustatymuose.
-      - text: Nustatymuose atveriu saugyklą ir pašalinu programėles, kurių neatidarau.
+      - text: Nustatymuose atidarau saugyklą ir pašalinu programėles, kurių neatidarau.
         right: true
         why: Saugykla parodo, kas užima vietą. Ką trinti, nusprendžiate patys.
       - text: Perku naują telefoną.

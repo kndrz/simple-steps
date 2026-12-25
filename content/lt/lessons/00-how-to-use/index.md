@@ -110,7 +110,7 @@ steps:
     tip: |
       Tokį mygtuką rasite daugelyje pamokų. Skirtukais grįšite, kad ir kiek puslapių svetainėje atvertumėte. Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje.
 
-      Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4). Ekrano apačioje trys mygtukai? Programėlių sąrašą atveria tas, kuris su kvadratu arba trimis brūkšniais.
+      Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4). Ekrano apačioje trys mygtukai? Programėlių sąrašą atidaro tas, kuris su kvadratu arba trimis brūkšniais.
   - title: Iš pamokos į kitą svetainę ir atgal
     kind: do
     only: [iphone]

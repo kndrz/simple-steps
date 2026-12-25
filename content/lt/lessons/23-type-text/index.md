@@ -19,7 +19,7 @@ level: start
 teaches: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Vieną kartą paspauskite laukelį. Jame ima mirksėti brūkšnelis – ten atsiras raidės. Telefonas atveria klaviatūrą.
+  - Vieną kartą paspauskite laukelį. Jame ima mirksėti brūkšnelis – ten atsiras raidės. Telefonas atidaro klaviatūrą.
   - Rašykite žodžius. Tarpas – ilgiausias klavišas.
   - Suklydote? Rodyklė su kryželiu ištrina raidę prieš brūkšnelį. Kompiuteryje tai „Backspace“.
   - Parašę paspauskite siuntimo mygtuką – rodyklę šalia laukelio.
@@ -44,7 +44,7 @@ steps:
     text: |
       Laukelis, kuriame galima rašyti, yra baltas. Jame dažnai būna pilki žodžiai, kurie sako, ką rašyti.
 
-      Paspaudus jį vieną kartą, jame ima mirksėti brūkšnelis: raidės atsiras ten. Telefonas atveria klaviatūrą.
+      Paspaudus jį vieną kartą, jame ima mirksėti brūkšnelis: raidės atsiras ten. Telefonas atidaro klaviatūrą.
     image:
       src: media/shared/basics/type-box.svg
       alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
@@ -82,7 +82,7 @@ steps:
       „Mac“ – paspauskite „Cmd“ ir tarpą, įrašykite „Notes“, tada „Enter“. „Cmd“ ir „N“ – naujas užrašas. „Chromebook“ – el. pašte pradėkite naują laišką.
     image:
       src: media/shared/basics/computer-start.svg
-      alt: 'Kompiuterio ekranas. 1 – apibrėžtas pradžios mygtukas apačioje. Virš jo atvertas pradžios meniu; 2 – apibrėžtas jo paieškos laukelis viršuje.'
+      alt: 'Kompiuterio ekranas. 1 – apibrėžtas pradžios mygtukas apačioje. Virš jo atidarytas pradžios meniu; 2 – apibrėžtas jo paieškos laukelis viršuje.'
   - title: Parašykite trumpą sąrašą
     kind: do
     only: [android, iphone]
