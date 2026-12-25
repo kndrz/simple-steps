@@ -14,7 +14,7 @@ Atnaujinta: {{legal.lastUpdated}}
 
 ## Kas tvarko jūsų duomenis
 
-{{#if site.testSite}}**Tai bandomoji svetainė.** Ji dar neatverta visiems, todėl duomenys apie tai, kas ją valdo, dar neįrašyti. Jie atsiras čia prieš atveriant svetainę.
+{{#if site.testSite}}**Tai bandomoji svetainė.** Ji dar neatidaryta visiems, todėl duomenys apie tai, kas ją valdo, dar neįrašyti. Jie atsiras čia prieš atidarant svetainę.
 {{else}}Duomenų valdytojas:
 
 - {{operator.name}}
@@ -37,7 +37,7 @@ Kaip ir bet kurioje svetainėje, puslapius jums siunčiantis serveris (jį valdo
 
 ### 2. Pažanga jūsų įrenginyje
 
-Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, angl. *localStorage*) įsimena, kas šiame įrenginyje mokosi (jūsų pasirinktą vardą ar paveikslėlį, pvz., „Mama“), ir kiekvienam iš jų – kuriuos pamokų žingsnius jau matė, kuriuos atliko (paspaudė „Toliau“) ir kada baigė pamoką{{#if features.lookBack}}, taip pat kiek kartų pamokos klausimai buvo atidaryti trumpam prisiminimui (ne daugiau kaip tris) ir kada paskutinį kartą{{else}}, o jei ši svetainė anksčiau siūlė trumpą prisiminimą, – ir kiek kartų pamokos klausimai buvo dėl jo atverti ir kada paskutinį kartą{{/if}}. Ji taip pat įsimena, kad uždarėte kortelę „Palikite šią pamoką atvertą, tada grįžkite čia.“ mygtuku „Supratau“, ir kiekvienam besimokančiajam – kokį telefoną ir kokį kompiuterį jis naudoja (tą, kurį pasirinko, kai pamoka paklausė „Kokį įrenginį turite?“, arba tą, kurio žingsnius jau atliko), kad kitos pamokos to nebeklaustų. Kol puslapis atidarytas, ji dar pasižymi, kad į klausimą „Kas mokosi?“ jau atsakyta, kieno pažangą rodo šis skirtukas ir į kurį pamokos žingsnį grįžti, jei iš jo nuėjote pasimokyti kitos pamokos (angl. *sessionStorage*, dingsta uždarius skirtuką). Šie duomenys **lieka jūsų įrenginyje ir mums nesiunčiami**. Juos gali matyti visi, kurie naudojasi tuo pačiu įrenginiu ir naršykle.
+Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, angl. *localStorage*) įsimena, kas šiame įrenginyje mokosi (jūsų pasirinktą vardą ar paveikslėlį, pvz., „Mama“), ir kiekvienam iš jų – kuriuos pamokų žingsnius jau matė, kuriuos atliko (paspaudė „Toliau“) ir kada baigė pamoką{{#if features.lookBack}}, taip pat kiek kartų pamokos klausimai buvo atidaryti trumpam prisiminimui (ne daugiau kaip tris) ir kada paskutinį kartą{{else}}, o jei ši svetainė anksčiau siūlė trumpą prisiminimą, – ir kiek kartų pamokos klausimai buvo dėl jo atidaryti ir kada paskutinį kartą{{/if}}. Ji taip pat įsimena, kad uždarėte kortelę „Palikite šią pamoką atidarytą, tada grįžkite čia.“ mygtuku „Supratau“, ir kiekvienam besimokančiajam – kokį telefoną ir kokį kompiuterį jis naudoja (tą, kurį pasirinko, kai pamoka paklausė „Kokį įrenginį turite?“, arba tą, kurio žingsnius jau atliko), kad kitos pamokos to nebeklaustų. Kol puslapis atidarytas, ji dar pasižymi, kad į klausimą „Kas mokosi?“ jau atsakyta, kieno pažangą rodo šis skirtukas ir į kurį pamokos žingsnį grįžti, jei iš jo nuėjote pasimokyti kitos pamokos (angl. *sessionStorage*, dingsta uždarius skirtuką). Šie duomenys **lieka jūsų įrenginyje ir mums nesiunčiami**. Juos gali matyti visi, kurie naudojasi tuo pačiu įrenginiu ir naršykle.
 
 - **Kodėl:** kad galėtumėte tęsti nuo ten, kur sustojote. To prašote patys, naudodamiesi pamokomis.
 - **Kaip ištrinti:** puslapyje „Mano pažanga“ arba naršyklės nustatymuose, ištrynus šios svetainės duomenis.
