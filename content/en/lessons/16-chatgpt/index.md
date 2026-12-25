@@ -31,7 +31,7 @@
 # Translators: write each bold button name as the app shows it in your language (the menus exist in
 # many languages: Settings > General > App language). Where you cannot see the screen, say what the
 # button does and keep the English name next to it.
-translatedFrom: {lang: lt, source: "76b8c0a35863", practice: "daffb119e19d"}
+translatedFrom: {lang: lt, source: "05ea7a4e25a6", practice: "c8bf27cd6a31"}
 id: 16-chatgpt
 status: published
 unverified: the first page, the sign-in window and the dictation keys were read live, signed out (2026-12-20 and 2026-12-24); signing in with Google and the side menu's list of chats (step 4) come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
@@ -91,7 +91,7 @@ steps:
       Press the square (2), fix a wrong word, then the arrow.
     image:
       src: media/shared/chatgpt/voice.svg
-      alt: Two ChatGPT pages. Left, 1 marks the microphone in the text field. Right, a wavy line fills the field as you speak; 2 marks the round button with a square, not the blue arrow beside it.
+      alt: Two ChatGPT text fields. In the top one, 1 marks the microphone. In the bottom one, a wavy line shows as you speak; 2 marks the round button with a square, not the blue arrow beside it.
       marked: [microphone, square]
     tip: The first time, allow the use of the microphone. The blue arrow beside the square sends the words at once, unchecked. The cross throws the recording away. No microphone? Type your question.
   - title: Go on with an old chat

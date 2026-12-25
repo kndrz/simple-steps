@@ -7,7 +7,7 @@ check:
   - question: 'You said your question, and the box shows: “how do i bake an apple pie”. Fix it?'
     image:
       src: media/shared/chatgpt/voice.svg
-      alt: Two ChatGPT pages. Left, 1 marks the microphone in the text field. Right, a wavy line fills the field as you speak; 2 marks the round button with a square at its end.
+      alt: Two ChatGPT text fields. In the top one, 1 marks the microphone. In the bottom one, a wavy line fills the field as you speak; 2 marks the round button with a square.
     answers:
       - text: No, AI understands it without capitals too.
         right: true

@@ -39,7 +39,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite telefono nustatymus. Paspauskite **Pranešimai** (1), tada **Programų pranešimai** (2).
+    text: Atidarykite telefono nustatymus – pradžios ekrane paspauskite krumpliaratį. Paspauskite **Pranešimai** (1), tada **Programų pranešimai** (2).
     image:
       src: media/shared/notifications/notifications-open-android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – kitame ekrane apibrėžta pirmoji eilutė.'
@@ -58,7 +58,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite telefono nustatymus ir paspauskite **Pranešimai** (1). Žemiau, skiltyje „Pranešimų stilius“, paspauskite programėlę, kuri jums trukdo (2).
+    text: Atidarykite telefono nustatymus – pradžios ekrane paspauskite pilką krumpliaratį. Paspauskite **Pranešimai** (1). Žemiau, skiltyje „Pranešimų stilius“, paspauskite programėlę, kuri jums trukdo (2).
     image:
       src: media/shared/notifications/notifications-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – programėlių sąraše apibrėžta antroji eilutė.'

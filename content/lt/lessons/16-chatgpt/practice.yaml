@@ -6,7 +6,7 @@ check:
   - question: 'Pasakėte klausimą, o laukelyje atsirado: „kaip iskepti obuoliu pyraga“. Ar taisyti?'
     image:
       src: media/shared/chatgpt/voice.svg
-      alt: 'Du „ChatGPT“ puslapiai. Kairėje 1 žymi mikrofoną teksto laukelyje. Dešinėje, kol kalbate, laukelį užpildo banguota linija; 2 žymi apvalų mygtuką su kvadratėliu jo gale.'
+      alt: 'Du „ChatGPT“ teksto laukeliai. Viršutiniame 1 žymi mikrofoną. Apatinį, kol kalbate, užpildo banguota linija; 2 žymi apvalų mygtuką su kvadratėliu.'
     answers:
       - text: Ne, DI supranta ir be lietuviškų raidžių.
         right: true

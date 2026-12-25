@@ -15,7 +15,7 @@ status: published
 order: 128
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "be340139553e", practice: "1e6f49f5c3c0"}
+translatedFrom: {lang: lt, source: "97718bf4cd51", practice: "1e6f49f5c3c0"}
 title: Turn off an app's pushy notifications
 summary: A shop or a game keeps buzzing? Turn off that one app's notifications, and calls and messages still come as before.
 minutes: 3
@@ -40,7 +40,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open your phone’s settings. Press **Notifications** (1), then **App notifications** (2).
+    text: Open your phone’s settings. On the Home screen, press the gear. Press **Notifications** (1), then **App notifications** (2).
     image:
       src: media/shared/notifications/notifications-open-android.svg
       alt: 'Two phones. 1: in the settings list, the line with a bell is ringed. 2: on the next screen, the first line is ringed.'
@@ -59,7 +59,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Open your phone’s settings and press **Notifications** (1). Further down, under “Notification Style”, press the app that bothers you (2).
+    text: Open your phone’s settings. On the Home screen, press the grey gear. Press **Notifications** (1). Further down, under “Notification Style”, press the app that bothers you (2).
     image:
       src: media/shared/notifications/notifications-open-iphone.svg
       alt: 'Two iPhone screens. 1: in the settings list, the line with a bell is ringed. 2: in the list of apps, the second line is ringed.'
