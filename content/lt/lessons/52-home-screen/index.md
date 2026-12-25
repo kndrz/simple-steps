@@ -88,7 +88,7 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – bendrinimo sąraše apibrėžta eilutė su kvadratu ir pliusu. 2 – kitame lange viršuje dešinėje apibrėžtas mygtukas.'
       marked: [Įtraukti į pradžios ekraną, Įtraukti]
     tip: Tokios eilutės nėra? Sąrašo apačioje paspauskite „Redaguoti veiksmus“ ir ją pridėkite. Jungiklį išjungėte? Ženklas atsivers „Safari“ naršyklėje, su jūsų pažanga.
-  - title: Atverkite iš ženklo
+  - title: Atidarykite iš ženklo
     kind: do
     away: true
     text: |

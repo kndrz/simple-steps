@@ -13,7 +13,7 @@ teaches: [web-search]
 short:
   - Paieškos puslapyje suraskite receptą.
   - Reklamą praleiskite.
-  - Atverkite receptą.
+  - Atidarykite receptą.
 steps:
   - title: Raskite receptą
     kind: do

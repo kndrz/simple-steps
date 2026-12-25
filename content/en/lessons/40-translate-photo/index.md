@@ -11,7 +11,7 @@
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 id: 40-translate-photo
 status: published
-translatedFrom: {lang: lt, source: "b1ef5b065c01", practice: "9b2ab11a1a95"}
+translatedFrom: {lang: lt, source: "ee124accc9d5", practice: "9b2ab11a1a95"}
 order: 275
 group: life
 reviewed: 2026-12-24
@@ -62,15 +62,14 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: No menu? Tap the box once, then hold your finger on it again.
+    tip: No menu? Press the box once, then hold your finger on it again.
   - title: Add your photo
     kind: do
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Photograph the whole text. Cover ID numbers with a finger.
-
-      Copy the question below and open ChatGPT. There, paste it, press **+** (1), **Photos** (2), the photo and the arrow.
+      Photograph the text (cover ID numbers with a finger) and send it to ChatGPT.
+    there: There, paste the question, press **+** (1), **Photos** (2), choose the photo, then press the arrow.
     prompt: Translate this into English and explain in plain words what it means.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
@@ -82,9 +81,8 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Photograph the whole text. Cover ID numbers with a finger.
-
-      Copy the question below and open ChatGPT. There, paste it, press **+** (1), **Photo Library** (2), the photo and the arrow.
+      Photograph the text (cover ID numbers with a finger) and send it to ChatGPT.
+    there: There, paste the question, press **+** (1), **Photo Library** (2), choose the photo, then press the arrow.
     prompt: Translate this into English and explain in plain words what it means.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg

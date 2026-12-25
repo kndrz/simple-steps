@@ -175,7 +175,10 @@ else: an everyday scene instead of a screen, with their own style, colours and a
 the same file, and never a word. Their rules: [DESIGN.md](DESIGN.md#explain-simply-illustrations);
 how a lesson uses one: [LESSONS.md](LESSONS.md#explain-it-simply).
 
-A screen no script can reach gets a drawing too:
+A screen no script can reach gets a drawing too. A new lesson describes its own drawings in its header
+comment (the `# Pictures:` line: the folder, what each drawing shows, that it has no words), not in this
+table, so lesson pull requests don't all edit the same rows; add a row here only for a folder that several
+lessons share.
 
 | Folder | What is drawn |
 |---|---|
