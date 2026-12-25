@@ -15,7 +15,7 @@
 id: 63-new-phone
 status: published
 countryChecked: [step 7 warning]
-translatedFrom: {lang: lt, source: "4e3d92a9634e", practice: "6c71c2ecfaa8"}
+translatedFrom: {lang: lt, source: "0dc232427c54", practice: "82f612e69d62"}
 unverified: the phone words come from help pages, not from a real screen
 order: 290
 group: device
@@ -29,7 +29,7 @@ teaches: [move-phone]
 skills: {move-phone: Move everything to a new phone}
 platforms: [android, iphone]
 short:
-  - 'Charge both phones and put them side by side. Open this lesson on a computer: both phones will be busy.'
+  - 'Charge both phones and put them side by side. If you can, open this lesson on a computer: both phones will be busy.'
   - Turn on the new one and follow its screen.
   - On the old one, press the button in the window that pops up, and confirm.
   - Wait until it is done; it can take an hour.
@@ -47,7 +47,7 @@ steps:
   - title: Get ready
     kind: do
     away: none
-    text: 'Charge both phones, old (1) and new (2). Turn on Wi-Fi and Bluetooth on the old one. Remember its code and your Google or Apple password. Open this lesson on a computer: both phones will be busy.'
+    text: 'Charge both phones, old (1) and new (2). Turn on Wi-Fi and Bluetooth on the old one. Remember the old phone’s code and your Google or Apple password. Have a computer or tablet? Open this lesson there: both phones will be busy.'
     image:
       src: media/shared/new-phone/charge.svg
       alt: 'Two phones on chargers with a Wi-Fi sign between them. 1: on the left, the old one. 2: on the right, the new one.'
@@ -55,7 +55,7 @@ steps:
   - title: Turn on the new one
     kind: do
     only: [android]
-    away: true
+    away: none
     text: Turn on the new one, press “Start” and join Wi-Fi. Asked for a cable? Press **No cable?** (1), then “Next”, and type the old code. A Samsung shows a QR code? Scan it with the old one.
     image:
       src: media/shared/new-phone/android-no-cable.svg
@@ -65,8 +65,8 @@ steps:
   - title: Turn on the new one
     kind: do
     only: [iphone]
-    away: true
-    text: 'Unlock the old phone and turn on the new one beside it. On the old one, press the blue button (1). Its camera opens: hold it over the new one’s blue pattern. Then type the old code on the new one.'
+    away: none
+    text: 'Unlock the old phone and turn on the new one beside it. On the old one, press the blue button (1). Its camera opens: hold the old phone over the blue pattern on the new one. Then type the old code there.'
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'The old iPhone with a window popped up at the bottom. 1: the blue button at the bottom of the window, circled.'
@@ -74,8 +74,8 @@ steps:
   - title: Copy and wait
     kind: do
     only: [android]
-    away: true
-    text: A notice appears on the old one. Press **Next** and check that the codes on both match. Then **Copy** (1). Asked what to copy? Leave everything ticked and go on. Wait until it is done, the phones side by side, on the charger.
+    away: none
+    text: A window pops up on the old one. Press **Next** and check that the codes on both match. Then **Copy** (1). Asked what to copy? Leave everything ticked and go on. Wait until it is done, the phones side by side, on the charger.
     image:
       src: media/shared/new-phone/android-copy.svg
       alt: 'The old phone with a window popped up at the bottom. 1: the yellow button at the bottom right, circled.'
@@ -85,14 +85,14 @@ steps:
   - title: Copy and wait
     kind: do
     only: [iphone]
-    away: true
+    away: none
     text: On the new one, choose to move straight from the old iPhone (1). Wait until it is done, the phones side by side, on the charger.
     image:
       src: media/shared/new-phone/iphone-choose.svg
       alt: 'A window on the new iPhone with two choices. 1: the top one, with an arrow, circled.'
   - title: Check it
     kind: do
-    away: true
+    away: none
     text: On the new one, open your photos and contacts (1). Everything there? You have moved.
     image:
       src: media/shared/new-phone/new-home-check.svg

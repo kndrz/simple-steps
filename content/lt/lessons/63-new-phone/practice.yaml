@@ -1,12 +1,12 @@
 # The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
 check:
-  - question: Naujas telefonas klausia kodo. Kurį įvedate?
+  - question: Perkeliant naujasis telefonas prašo kodo. Kurį įvedate?
     answers:
       - text: Senojo telefono atrakinimo kodą.
         right: true
         why: Taip naujasis įsitikina, kad senasis tikrai jūsų.
-      - text: Naujojo telefono dėžutėje parašytą kodą.
-        why: Tai SIM kortelės kodas, ne tas. Įveskite senojo telefono kodą.
+      - text: SIM kortelės PIN kodą.
+        why: Jo telefonas paprašo pačioje pradžioje, kai įdedate kortelę. Perkeliant reikia senojo telefono kodo.
       - text: Bet kokį naują – telefonas naujas.
         why: Naują kodą sukursite vėliau. Dabar reikia senojo telefono kodo.
   - question: Perkėlimas rodo „liko 40 min.“, o jums reikia išeiti. Ką darote?

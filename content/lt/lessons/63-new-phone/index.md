@@ -28,7 +28,7 @@ teaches: [move-phone]
 skills: {move-phone: Perkelti viską į naują telefoną}
 platforms: [android, iphone]
 short:
-  - Įkraukite abu telefonus ir padėkite šalia. Pamoką atidarykite kompiuteryje – telefonai bus užimti.
+  - Įkraukite abu telefonus ir padėkite šalia. Jei galite, pamoką atidarykite kompiuteryje – telefonai bus užimti.
   - Įjunkite naująjį ir sekite jo ekraną.
   - Senajame iššokusiame lange paspauskite mygtuką ir patvirtinkite.
   - Palaukite, kol baigs – gali užtrukti valandą.
@@ -46,7 +46,7 @@ steps:
   - title: Pasiruoškite
     kind: do
     away: none
-    text: Įkraukite abu telefonus – senąjį (1) ir naująjį (2). Senajame įjunkite „Wi-Fi“ ir „Bluetooth“. Prisiminkite senojo kodą ir „Google“ ar „Apple“ paskyros slaptažodį. Šią pamoką atidarykite kompiuteryje – telefonai bus užimti.
+    text: Įkraukite abu telefonus – senąjį (1) ir naująjį (2). Senajame įjunkite „Wi-Fi“ ir „Bluetooth“. Prisiminkite senojo kodą ir „Google“ ar „Apple“ paskyros slaptažodį. Turite kompiuterį ar planšetę? Šią pamoką atidarykite ten – telefonai bus užimti.
     image:
       src: media/shared/new-phone/charge.svg
       alt: 'Du telefonai su įkrovikliais, tarp jų „Wi-Fi“ ženklas. 1 – kairėje senasis. 2 – dešinėje naujasis.'
@@ -54,7 +54,7 @@ steps:
   - title: Įjunkite naująjį
     kind: do
     only: [android]
-    away: true
+    away: none
     text: Įjunkite naująjį, paspauskite „Pradėti“ ir prisijunkite prie „Wi-Fi“. Paklaus laido? Paspauskite **Nėra laido** (1), tada „Kitas“ ir įveskite senojo kodą. „Samsung“ rodo QR kodą? Nuskenuokite jį senuoju.
     image:
       src: media/shared/new-phone/android-no-cable.svg
@@ -64,8 +64,8 @@ steps:
   - title: Įjunkite naująjį
     kind: do
     only: [iphone]
-    away: true
-    text: 'Atrakinkite senąjį ir šalia įjunkite naująjį. Senajame paspauskite mėlyną mygtuką (1). Senasis atvers kamerą: laikykite jį virš naujojo, kad mėlynas raštas būtų rato viduryje. Tada naujajame įveskite senojo kodą.'
+    away: none
+    text: Atrakinkite senąjį ir šalia įjunkite naująjį. Senajame paspauskite iššokusio lango mygtuką (1). Laikykite senąjį virš mėlyno debesėlio naujajame, tada ten įveskite senojo kodą.
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'Senasis „iPhone“, apačioje iššokęs langas. 1 – apibrėžtas mėlynas mygtukas lango apačioje.'
@@ -73,8 +73,8 @@ steps:
   - title: Perkelkite ir palaukite
     kind: do
     only: [android]
-    away: true
-    text: Senajame atsiras pranešimas. Paspauskite **Kitas** ir patikrinkite, ar kodai abiejuose sutampa. Tada **Kopijuoti** (1). Paklaus, ką kopijuoti? Palikite viską pažymėtą ir tęskite. Palaukite, kol baigs – telefonai šalia, prie įkroviklio.
+    away: none
+    text: Senajame iššoks langas. Paspauskite **Kitas** ir patikrinkite, ar kodai abiejuose sutampa. Tada **Kopijuoti** (1). Paklaus, ką kopijuoti? Palikite viską pažymėtą ir tęskite. Palaukite, kol baigs – telefonai šalia, prie įkroviklio.
     image:
       src: media/shared/new-phone/android-copy.svg
       alt: 'Senasis telefonas, apačioje iššokęs langas. 1 – apibrėžtas geltonas mygtukas dešinėje apačioje.'
@@ -84,14 +84,14 @@ steps:
   - title: Perkelkite ir palaukite
     kind: do
     only: [iphone]
-    away: true
+    away: none
     text: Naujajame pasirinkite perkelti tiesiai iš senojo „iPhone“ (1). Palaukite, kol baigs – telefonai šalia, prie įkroviklio.
     image:
       src: media/shared/new-phone/iphone-choose.svg
       alt: 'Naujojo „iPhone“ langas su dviem pasirinkimais. 1 – apibrėžtas viršutinis, su rodykle.'
   - title: Patikrinkite
     kind: do
-    away: true
+    away: none
     text: Naujajame atidarykite nuotraukas ir adresatus (1). Viskas yra? Perkėlėte.
     image:
       src: media/shared/new-phone/new-home-check.svg
