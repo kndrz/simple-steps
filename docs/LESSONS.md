@@ -389,6 +389,11 @@ open with the Open button; addresses are practised in Try it.**
 
   `open: {url: https://lt.wikipedia.org, label: wikipedia.org}` shows another address on the key;
   `name: Google` is the site's name as its tab shows it, for the steps after the key (below).
+  `site: doctorBooking` names one of the country's own websites (`countrySites:` in
+  `site.config.yaml`): where the site has it, the build opens that website, with its address and
+  name, in place of `url` (the general one, a search engine), and the text says its name with
+  `{{countrySites.doctorBooking.name}}` inside `{{#if countrySites.doctorBooking.url}}…{{else}}…{{/if}}`
+  (lesson 32). The lesson file and `lessons:check` keep the general site.
   The key's words are a UI string with the address in it (`open.button` in `locales/<lang>.json`,
   "Open {address}"), so a fork's language gets them without touching a lesson; the step's text
   names the key in bold, as the screen shows it, and says the site opens in a new tab. Under the
