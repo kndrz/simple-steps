@@ -12,6 +12,9 @@ forks should read **Changed** and **Removed** before pulling).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
+- Back on the step from "Stuck?" › "How do I take a screenshot?", the step now says what comes next: "You are back.
+  Take a screenshot where you got stuck, then press “Stuck?” at the top again." (new `player.detourHomeHelp`, with
+  `{stuck}` for the key's name). "Use what you just learned" stays for a step's own detour key (beginner walk on main).
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
 - Lessons 12 and 26 read more plainly (beginner walk, round 8). Lesson 12: the sample step says what to do
   first, the own-message step says to skip it when there is no strange message, "call the bank, then the police"
