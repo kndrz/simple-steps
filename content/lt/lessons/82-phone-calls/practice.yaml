@@ -21,9 +21,9 @@ check:
         why: Ne, tai skambučių sąrašas. Ji skambino.
   - question: Naktį buvo praleistas skambutis iš keisto užsienio numerio. Ką darote?
     answers:
-      - text: Perskambinu – gal kas svarbaus.
-        why: Toks skambutis gali kainuoti brangiai. Svarbus žmogus paskambins dar kartą ar parašys.
-      - text: Neperskambinu.
+      - text: Parašau tuo numeriu ir klausiu, kas skambino.
+        why: Ir žinutė į užsienį gali kainuoti, be to, sukčiai sužino, kad numeris veikia.
+      - text: Neperskambinu – svarbus žmogus parašys.
         right: true
         why: Sukčiai tikisi, kad perskambinsite brangiu numeriu.
       - text: Perskambinu, bet tik trumpai.

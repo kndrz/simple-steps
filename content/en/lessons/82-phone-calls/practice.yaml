@@ -21,9 +21,9 @@ check:
         why: No, this is the list of calls. She called.
   - question: At night, you missed a call from a strange foreign number. What do you do?
     answers:
-      - text: Call back; it may be important.
-        why: Such a call can cost a lot. Someone important will call again or write.
-      - text: Don't call back.
+      - text: Text that number and ask who called.
+        why: A text abroad can cost too, and scammers learn your number works.
+      - text: Don't call back; someone important will write.
         right: true
         why: Scammers hope you call back a premium number.
       - text: Call back, but only briefly.
