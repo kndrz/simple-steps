@@ -11,7 +11,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/bluetooth/*.svg).
 id: 58-bluetooth
 status: published
-translatedFrom: {lang: lt, source: "5fbbb8cd1d87", practice: "a748b74773da"}
+translatedFrom: {lang: lt, source: "031d81357ab9", practice: "a748b74773da"}
 unverified: the phone menu names come from help pages, not from a real screen
 order: 280
 group: device
@@ -77,10 +77,10 @@ steps:
   - title: Listen
     kind: do
     away: true
-    text: 'A tick by the headphones’ name (1): connected. Play a song: the sound goes to them. Next time, just open the case, with Bluetooth on. Back in the case, the sound returns to the phone.'
+    text: 'By the headphones’ name it now says they are connected (1). Play a song: the sound goes to them. Next time, just open the case, with Bluetooth on. Back in the case, the sound returns to the phone.'
     image:
       src: media/shared/bluetooth/bt-connected-phone.svg
-      alt: 'A list of devices on a phone. 1: the first line, with a headphones icon and a tick, circled. On the right it is shown bigger.'
+      alt: 'A list of devices on a phone. 1: the first line, with a headphones icon and a short word at its end, circled. On the right it is shown bigger.'
     tip: Sound still on the phone? Open Bluetooth again and press your headphones’ name in the list.
 ---
 You can pair headphones with a computer too. The idea is the same: pairing mode, then their name in the Bluetooth list.
