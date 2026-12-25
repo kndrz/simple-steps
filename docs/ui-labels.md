@@ -69,6 +69,8 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Žadintuvas | Alarm | Clock tab | MobileTimer.axbundle · alarm.selected | high |
 | Sukurti naują adresatą | Create New Contact | Phone › number › ⓘ | MobilePhone.app · CREATE_NEW_CONTACT | high |
 | Blokuoti adresatą | Block Contact / Block Caller | Phone › ⓘ, and its confirm | ContactsUI.framework · BLOCK_CALLER, BLOCK_THIS_CALLER, CARD_ACTION_BLOCK_CONTACT | high |
+| Kopijuoti · Įklijuoti | Copy · Paste | text menu (hold a finger on text) | UIKitCore.framework (see lesson 25); UIKit.axbundle · paste.keyboard.key | high |
+| Visi skirtukai | Tabs | Safari toolbar, the two-squares key | MobileSafari.framework · Tabs | high |
 | Nuotraukos | Photos | app name | PhotosUICore | high |
 | Kolekcijos | Collections | Photos, bottom | PhotosUICore | high |
 | Medijos tipai | Media Types | Photos › Collections | PhotosUICore | high |
@@ -101,6 +103,7 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Pašalinti | Uninstall | app page | AOSP `uninstall_text`; [Play help 13627402](https://support.google.com/googleplay/answer/13627402?hl=lt) | high |
 | Akumuliatorius | Battery | Settings | [help 7664692](https://support.google.com/android/answer/7664692?hl=lt) | high |
 | Akumuliatoriaus tausojimo priemonė | Battery Saver | Settings › Battery | [help 7664692](https://support.google.com/android/answer/7664692?hl=lt) (Android 13+) | high |
+| Kopijuoti · Įklijuoti | Copy · Paste | text menu (hold a finger on text) | AOSP frameworks/base `copy`, `paste` (see lesson 25) | high |
 | Ekrano kopija | Screenshot | power-button menu | AOSP frameworks/base `global_action_screenshot` | high |
 | „Play“ parduotuvė | Play Store | app name | [Play help 190860](https://support.google.com/googleplay/answer/190860?hl=lt) | high |
 | Įdiegti | Install | Play Store app page | [Play help 113409](https://support.google.com/googleplay/answer/113409?hl=lt) | high |
