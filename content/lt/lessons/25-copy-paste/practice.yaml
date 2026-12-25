@@ -1,16 +1,16 @@
 # „Pasitikrinkite“ 25 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): klausimai duoda naują pavyzdį ir
 # prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. Vardas „Ana“ išgalvotas.
-# „Try it“ ekrano nėra: kopijuojama ir įklijuojama pačiame pamokos puslapyje (2 ir 3 žingsniai).
+# „Try it“ ekrano nėra: kopijuojama ir įklijuojama pačiame pamokos puslapyje (2–5 žingsniai).
 check:
   - question: Nukopijavote adresą, paskui – telefono numerį. Kas atsiras, kai įklijuosite?
     answers:
-      - text: Numeris.
-        right: true
-        why: Įklijuojama tai, ką nukopijavote paskutinį kartą.
       - text: Adresas.
         why: Telefonas laiko vieną kopiją. Nukopijavus numerį, adreso kopija dingo.
       - text: Ir adresas, ir numeris.
         why: Telefonas laiko tik paskutinę kopiją – numerį.
+      - text: Numeris.
+        right: true
+        why: Įklijuojama tai, ką nukopijavote paskutinį kartą.
   - question: Draugė atsiuntė „Wi-Fi“ slaptažodį iš 20 ženklų. Kaip jį įrašysite?
     answers:
       - text: Nukopijuosiu ir įklijuosiu.

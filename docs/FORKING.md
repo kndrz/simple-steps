@@ -203,7 +203,9 @@ Your own look, if you want one: the logo is `public/favicon.svg`, the colours ar
 `public/media/shared/` (this website's screen, passwords and scams, a generic AI app, a generic
 sign-up page, a generic browser, a messaging app on a phone, the screens of ChatGPT, Gemini, Claude
 and Copilot) have no words of ours in them, only web addresses and product names, so you can keep
-them. You teach another AI
+them. Only lesson 0's tab drawings (`public/media/shared/how-to-use/new-tab-*.svg`) carry the logo,
+on this lesson's tab: with a logo of your own, copy it there too, or "the lesson's tab, with this
+website's icon" points at ours. You teach another AI
 app? Draw its screen by [the same rules](CAPTURE.md#drawings-without-words).
 
 ### The start question

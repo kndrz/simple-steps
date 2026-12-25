@@ -13,9 +13,12 @@ const STEP = 'lessons/12-scam-check/android/2/';
 const prefix = (lang: string) => (lang === config.defaultLocale ? '' : `${lang}/`);
 const langs = [config.defaultLocale, ...(config.locales as string[]).filter((l) => l !== config.defaultLocale && l === 'en')];
 const kept = () => Object.keys(sessionStorage).filter((k) => k.endsWith(':detour'));
-/** The screenshot lesson's steps on the test's device: Pixel 7 is Android; Desktop Chrome on Linux names no device, so Windows' steps. */
-const deviceOf = (project: string) => (project === 'phone' ? { device: 'android', first: 1 } : { device: 'windows', first: 3 });
-const LAST = 5;
+/**
+ * The screenshot lesson's steps on the test's device: Pixel 7 is Android; Desktop Chrome on Linux
+ * names no device, so Windows' steps (its own "see your screenshot", step 6).
+ */
+const deviceOf = (project: string) =>
+  project === 'phone' ? { device: 'android', first: 1, last: 5 } : { device: 'windows', first: 3, last: 6 };
 
 async function shotKey(page: Page, lang: string) {
   await openStuck(page);
@@ -31,7 +34,7 @@ for (const lang of langs) {
   test(`${lang}: "Stuck?" opens the screenshot lesson in the same tab, and its last key goes back to the same step`, async ({
     page,
   }, info) => {
-    const { device, first } = deviceOf(info.project.name);
+    const { device, first, last } = deviceOf(info.project.name);
     await page.goto(step);
     const key = await shotKey(page, lang);
     await expect(key).not.toHaveAttribute('target', /.+/);
@@ -42,7 +45,7 @@ for (const lang of langs) {
     if (info.project.name === 'phone') await expect(page).toHaveURL(new RegExp(`${lessonAt(device, first)}$`));
     else await page.goto(lessonAt(device, first)); // no device in the browser's name: the lesson asks, the learner picks
     await expect(page.locator('[data-detour-back]').first()).toBeVisible();
-    await page.goto(lessonAt(device, LAST));
+    await page.goto(lessonAt(device, last));
     const next = page.locator('.player-nav [rel="next"]');
     await expect(next).toHaveText(tIn(lang)('player.detourDone', { n: 2 }));
     await next.click();
@@ -65,23 +68,23 @@ for (const lang of langs) {
 }
 
 test('the screenshot lesson opened on its own ends as usual, with no way back and no key to itself', async ({ page }, info) => {
-  const { device, first } = deviceOf(info.project.name);
+  const { device, first, last } = deviceOf(info.project.name);
   await page.goto(`lessons/${shot}/${device}/${first}/`);
   await expect(page.locator('[data-detour-back]')).toBeHidden();
   await openStuck(page);
   await expect(page.locator('[data-help] [data-detour]')).toHaveCount(0);
-  await page.goto(`lessons/${shot}/${device}/${LAST}/`);
+  await page.goto(`lessons/${shot}/${device}/${last}/`);
   await expect(page.locator('.player-nav [rel="next"]')).toHaveAttribute('href', new RegExp(`${shot}/check/`));
 });
 
 test('a detour into the screenshot lesson keeps its first way back, whatever is pressed there', async ({ page }, info) => {
-  const { device } = deviceOf(info.project.name);
+  const { device, last } = deviceOf(info.project.name);
   // Lesson 26 sends learners there from its own step; "Stuck?" inside the lesson offers no second detour.
   const from = 'lessons/26-buy-cinema-ticket/3/';
   await page.goto(from);
   await page.locator('[data-detour]:not([data-help] [data-detour])').click();
   await expect(page).toHaveURL(new RegExp(`/${shot}/`));
-  await page.goto(`lessons/${shot}/${device}/${LAST}/`);
+  await page.goto(`lessons/${shot}/${device}/${last}/`);
   await openStuck(page);
   await expect(page.locator('[data-help] [data-detour]')).toHaveCount(0);
   await page.keyboard.press('Escape');
@@ -90,7 +93,7 @@ test('a detour into the screenshot lesson keeps its first way back, whatever is 
 });
 
 test('with storage switched off the key still opens the lesson, which then ends as usual', async ({ page }, info) => {
-  const { device } = deviceOf(info.project.name);
+  const { device, last } = deviceOf(info.project.name);
   await page.addInitScript(() => {
     Object.defineProperty(window, 'sessionStorage', {
       get() {
@@ -101,7 +104,7 @@ test('with storage switched off the key still opens the lesson, which then ends 
   await page.goto(STEP);
   await (await shotKey(page, config.defaultLocale)).click();
   await expect(page).toHaveURL(new RegExp(`/${shot}/`));
-  await page.goto(`lessons/${shot}/${device}/${LAST}/`);
+  await page.goto(`lessons/${shot}/${device}/${last}/`);
   await expect(page.locator('[data-detour-back]')).toBeHidden();
   await expect(page.locator('.player-nav [rel="next"]')).toHaveAttribute('href', new RegExp(`${shot}/check/`));
   // Nothing about the detour is left anywhere another site could read it (the tab's name).
@@ -109,7 +112,7 @@ test('with storage switched off the key still opens the lesson, which then ends 
 });
 
 test("the browser's Back to the step and Forward again: the key back is still there", async ({ page }, info) => {
-  const { device } = deviceOf(info.project.name);
+  const { device, last } = deviceOf(info.project.name);
   await page.goto(STEP);
   await (await shotKey(page, config.defaultLocale)).click();
   await expect(page).toHaveURL(new RegExp(`/${shot}/`));
@@ -118,14 +121,14 @@ test("the browser's Back to the step and Forward again: the key back is still th
   await page.goForward();
   await expect(page).toHaveURL(new RegExp(`/${shot}/`));
   await expect(page.locator('[data-detour-back]').first()).toBeVisible();
-  await page.goto(`lessons/${shot}/${device}/${LAST}/`);
+  await page.goto(`lessons/${shot}/${device}/${last}/`);
   await expect(page.locator('.player-nav [rel="next"]')).toHaveAttribute('href', new RegExp(`${STEP}$`));
 });
 
 test('back on the step by the browser, then on in that lesson: the detour is over, and the screenshot lesson ends as usual', async ({
   page,
 }, info) => {
-  const { device } = deviceOf(info.project.name);
+  const { device, last } = deviceOf(info.project.name);
   await page.goto(STEP);
   await (await shotKey(page, config.defaultLocale)).click();
   await expect(page).toHaveURL(new RegExp(`/${shot}/`));
@@ -137,7 +140,7 @@ test('back on the step by the browser, then on in that lesson: the detour is ove
   await expect(page).not.toHaveURL(new RegExp(`${STEP}$`));
   // That page's own script ends the detour: let it run before leaving.
   await page.waitForLoadState('load');
-  await page.goto(`lessons/${shot}/${device}/${LAST}/`);
+  await page.goto(`lessons/${shot}/${device}/${last}/`);
   await expect(page.locator('[data-detour-back]')).toBeHidden();
   await expect(page.locator('.player-nav [rel="next"]')).toHaveAttribute('href', new RegExp(`${shot}/check/`));
 });

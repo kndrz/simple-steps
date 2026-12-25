@@ -91,7 +91,7 @@ const settings = jsonForScript({
 });
 ---
 <!doctype html>
-<html lang={lang} dir={t('meta.dir')} class={kind === 'player' ? 'has-bottom-keys' : undefined}>
+<html lang={lang} dir={t('meta.dir')} class={kind === 'player' ? 'has-bottom-keys' : undefined} data-site={config.siteId}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -100,7 +100,8 @@ const settings = jsonForScript({
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
     <meta name="referrer" content="no-referrer" />
-    <!-- Hides the page when another site frames it (GitHub Pages cannot send frame-ancestors). -->
+    <!-- Hides the page when another site frames it (GitHub Pages cannot send frame-ancestors), and marks
+         a closed come-back card before the first paint (player.css). -->
     <script is:inline src={asset('frame-guard.js')}></script>
     <meta name="color-scheme" content="light dark" />
     <!-- The browser bar takes the colour of the page: --paper (sand-2, dark: sand-1). -->
