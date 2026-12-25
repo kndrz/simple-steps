@@ -1074,7 +1074,10 @@ test('phone 360x640: after Copy on lesson 40 step 3, line 3 and the picture it p
 }, info) => {
   test.skip(info.project.name !== 'phone', 'a phone size');
   const path = 'lessons/40-translate-photo/android/3/';
-  test.skip(!existsSync(html(path)) || !readFileSync(html(path), 'utf8').includes('class="open-then"'), 'lesson 40 step 3 has no line 3 (#218)');
+  test.skip(
+    !existsSync(html(path)) || !readFileSync(html(path), 'utf8').includes('class="open-then"'),
+    'lesson 40 step 3 has no line 3 (#218)',
+  );
   await page.addInitScript(() =>
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.resolve() } }),
   );

@@ -489,7 +489,8 @@ word next to them is the name.
   unseen under the keys; so lessons 8, 11 and 22). It says the shorter "↓ More below"
   (`player.moreBelowShort`), one row at 320px, and goes once those parts are scrolled into sight,
   back only at the top again (after **Copy**, which scrolls to them itself, it stays off). The bar grows upwards by it and the keys stay where they are; the
-  step fits again for the taller bar, the head giving way and the step's words and the words to copy
+  step fits again for the taller bar, the picture above the words giving way first (down to its
+  smallest, in its place), then the head giving way and the step's words and the words to copy
   standing a little closer when it must, and the line covers no key in sight (a key shown whole stays
   whole; one the keys cut keeps 48px with its words, or goes under the line when it showed less). Where even that leaves no room it stays off (a step with a
   long text). `tests/e2e/open.spec.ts` at 360 × 740, 360 × 640 and 320 × 568 in every language:

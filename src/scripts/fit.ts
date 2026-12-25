@@ -651,10 +651,11 @@ export function initFit() {
   /**
    * A phone's step with the Open key whose line 3, line 4, cookie line or picture waits under the
    * keys as it opens: "More below" over them (src/scripts/more-below.ts shows and hides it, the
-   * words `data-more-short`). The bar grows upwards by that line, so the step fits again for it; when
-   * that pushes a key in sight under the keys the head gives way as on a short phone and the step's
-   * words stand a little closer (`is-snug`, `is-words-close`; a short phone's head has given way
-   * already), and when even that does not do, no line.
+   * words `data-more-short`). The bar grows upwards by that line, so the step fits again for it, the
+   * picture keeping its place and giving way first; when that pushes a key in sight under the keys
+   * the head gives way as on a short phone and the step's words stand a little closer (`is-snug`,
+   * `is-words-close`; a short phone's head has given way already), and when even that does not do,
+   * no line.
    */
   const moreFirst = (keepPlace: boolean) => {
     if (!nav || !openSite || !window.matchMedia?.(PHONE).matches) return;
@@ -663,10 +664,12 @@ export function initFit() {
     const snug = player?.classList.contains('is-snug') ?? true;
     nav.setAttribute('data-more-first', '');
     nav.setAttribute('data-more-below', '');
-    fitAll(keepPlace);
+    // The picture keeps its place and gives way first, down to its smallest (fitPicture): placed
+    // again for the taller bar it went under the Do block, out of sight (lesson 6 step 2 at 360 × 640).
+    fitAll(true);
     if (stillInSight(before)) return;
     player?.classList.add('is-snug', 'is-words-close');
-    fitAll(keepPlace);
+    fitAll(true);
     if (stillInSight(before)) return;
     player?.classList.remove('is-words-close');
     if (!snug) player?.classList.remove('is-snug');

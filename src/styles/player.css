@@ -174,6 +174,10 @@ html.has-bottom-keys {
 .player-nav[data-more-first][data-more-below]::before {
   content: '↓ ' attr(data-more-short);
   content: '↓ ' attr(data-more-short) / '';
+  line-height: 1.1; /* its row as low as reads well: the room comes from the step above it */
+}
+.player-nav[data-more-first][data-more-below] {
+  padding-top: 0;
 }
 .player-nav .button {
   min-height: 3.6rem; /* 72px */
@@ -1059,7 +1063,10 @@ html.has-bottom-keys {
   .player.is-words-close .step-text {
     line-height: 1.4;
   }
-  .player.is-words-close :is(.step-text > :last-child, .step-text > [data-step-way] > :last-child) {
+  /* Never more than a short phone's own (5px before Copy or the Open key): the :where keeps this
+     rule as weak as the plain one it replaces. */
+  :where(.player.is-words-close) .step-text > :last-child,
+  :where(.player.is-words-close) .step-text > [data-step-way] > :last-child {
     margin-bottom: var(--s-3);
   }
   .player.is-words-close .prompt-text {

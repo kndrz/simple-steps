@@ -75,7 +75,8 @@ test('every step: the tip and the ways back wait first in "Stuck?" (In this step
     const at = shown.search(app);
     if (/data-way-back="app"/.test(inStep ?? '') && /data-way-back-how/.test(inStep ?? ''))
       misses.push(`${p}: "If you opened another app" and "How to come back to this lesson" both in "Stuck?"`);
-    if (/data-way-back="app"/.test(inStep ?? '') && at >= 0) misses.push(`${p}: "If you opened another app" both in the step and in "Stuck?"`);
+    if (/data-way-back="app"/.test(inStep ?? '') && at >= 0)
+      misses.push(`${p}: "If you opened another app" both in the step and in "Stuck?"`);
     if (folded) {
       // in "Stuck?": nothing more to check of the line
     } else if (at >= 0) {
