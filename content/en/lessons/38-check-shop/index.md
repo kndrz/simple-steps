@@ -46,8 +46,7 @@ steps:
         text: 'Everything −80%! Contact: only a message box. Payment: bank transfer only.'
       turns:
         - me: |
-            I want to buy from this shop. Is it real?
-            “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
+            Is this shop real? “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
         - ai: |
             **This looks very much like a fake shop.**
 
@@ -65,8 +64,7 @@ steps:
       AI first says whether the shop looks real, and explains why.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: |
-      I want to buy from this shop. Is it real?
-      “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
+      Is this shop real? “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
@@ -80,8 +78,7 @@ steps:
       AI says whether the shop looks real, and why.
     there: There, click the box, press Ctrl and V, then the arrow.
     prompt: |
-      I want to buy from this shop. Is it real?
-      “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
+      Is this shop real? “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
     image:
       src: media/shared/chatgpt/send.svg
       alt: ChatGPT in a computer's browser, chatgpt.com at the top. Pasted text in the text box; at its right end the round key with an arrow is ringed.
