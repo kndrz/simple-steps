@@ -1667,3 +1667,26 @@ describe('answers that give themselves away (answerTells)', () => {
     ).toEqual([]);
   });
 });
+
+describe('steps done by hand (meta.handWords, rule come-back)', () => {
+  const withHand: CheckContext = {
+    ...ctx,
+    openWords: () => ({ address: ['address bar'], type: ['type'], go: [], app: [], hand: ['pack', 'the lid'], button: 'Open {address}' }),
+  };
+  const box = { text: 'Pack the item and stick on the label (1).', image: { src: 'media/shared/numbered.svg', alt: 'A box. 1: the label.' } };
+  const handHints = (step: Record<string, unknown>) =>
+    checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({}, { ...box, ...step }), body: '' }, withHand).filter(
+      (i) => i.rule === 'come-back' && /work done by hand/.test(i.message),
+    );
+
+  it('hints at a step to do that names work by hand while its drawing is not marked and it is not away: none', () => {
+    expect(handHints({ away: true }).map((i) => `${i.level} ${i.where}`)).toEqual(['warning step 1']);
+    expect(handHints({})).toHaveLength(1);
+  });
+
+  it('is quiet once the step says away: none, on a step to read, and on a step without such a word', () => {
+    expect(handHints({ away: 'none' })).toEqual([]);
+    expect(handHints({ kind: 'read' })).toEqual([]);
+    expect(handHints({ away: true, text: 'Press **Send** (1).' })).toEqual([]);
+  });
+});
