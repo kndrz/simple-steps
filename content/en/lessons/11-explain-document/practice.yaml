@@ -7,11 +7,11 @@ check:
       src: media/shared/chatgpt/phone-answer.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
     answers:
-      - text: 'I ask: “Are you sure?”'
+      - text: 'I ask: “Are you sure?” If AI says yes, I trust it.'
         why: AI may simply agree with you. What the contract itself says counts.
-      - text: I believe it.
+      - text: I believe it. AI read the whole contract.
         why: AI can be wrong or miss something. Find that clause in the contract.
-      - text: I ask which clause says so, and find that clause in the contract.
+      - text: I ask which clause says so, and find it in the contract.
         right: true
         why: With the number of the clause, you find it in a minute and read it yourself.
   - question: You are about to sign a home loan. AI found nothing wrong in the contract. What do you do?
