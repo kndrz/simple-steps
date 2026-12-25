@@ -15,7 +15,7 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "2b6761999d06", practice: "2030fe43cb8b"}
+translatedFrom: {lang: lt, source: "4d754282f79f", practice: "2030fe43cb8b"}
 title: Silence your phone
 summary: At the doctor's, in a meeting or at the cinema, your phone should not ring. You silence it in a few seconds.
 minutes: 2
@@ -40,9 +40,9 @@ steps:
     only: [android]
     away: none
     text: |
-      Press the volume button (1), then the bell above the slider (2). Choose vibrate (you feel calls) or the crossed-out bell (full silence) (3).
+      Press the volume button (1), then the bell above the slider (2). Choose the vibrating phone (you feel calls) or the crossed-out bell (full silence) (3).
 
-      The sound comes back the same way, with the plain bell. On Samsung, the bell may change with each press.
+      To bring the sound back, do the same and choose the plain bell. On Samsung, press the bell until the sign you want shows.
     image:
       src: media/shared/basics/silent-android.svg
       alt: 'Two Android phones. 1: the button on the right side is outlined. 2: at the top of the volume slider, the bell is outlined. 3: the vibrating phone and crossed-out bell signs are outlined.'
@@ -54,7 +54,7 @@ steps:
     text: |
       Is there a switch on the left side of your phone? Push it so that orange shows (1). A newer iPhone has no switch: press and hold the top button on the left (2).
 
-      The sound comes back the same way.
+      A silenced iPhone vibrates. To bring the sound back, push the switch back or press and hold the button again.
     image:
       src: media/shared/basics/silent-iphone.svg
       alt: 'Two iPhones. 1: on the left side, a switch with an orange stripe is outlined. 2: on the other phone, the top button on the left is outlined. Both screens show a crossed-out bell.'

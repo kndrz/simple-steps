@@ -38,9 +38,9 @@ steps:
     only: [android]
     away: none
     text: |
-      Paspauskite garsumo mygtuką (1), tada varpelį virš juostos (2). Pasirinkite vibraciją (pajusite skambutį) arba perbrauktą varpelį (visiška tyla) (3).
+      Paspauskite garsumo mygtuką (1), tada varpelį virš juostos (2). Pasirinkite vibruojantį telefoną (skambutį pajusite) arba perbrauktą varpelį (visiška tyla) (3).
 
-      Garsą grąžinsite taip pat: pasirinkite paprastą varpelį. „Samsung“ varpelis gali keistis kas paspaudimą.
+      Garsą grąžinsite taip pat: pasirinkite paprastą varpelį. „Samsung“ telefone spauskite varpelį, kol atsiras reikiamas ženklas.
     image:
       src: media/shared/basics/silent-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžtas mygtukas dešiniajame šone. 2 – garsumo juostos viršuje apibrėžtas varpelis. 3 – apibrėžti vibruojančio telefono ir perbraukto varpelio ženklai.'
@@ -52,7 +52,7 @@ steps:
     text: |
       Telefono kairiajame šone yra jungiklis? Pastumkite jį, kad matytųsi oranžinė spalva (1). Naujesniame „iPhone“ jungiklio nėra: palaikykite viršutinį mygtuką kairėje (2).
 
-      Garsas grįš tuo pačiu keliu.
+      Nutildytas „iPhone“ vibruoja. Garsą grąžinsite taip pat: pastumkite jungiklį atgal arba vėl palaikykite mygtuką.
     image:
       src: media/shared/basics/silent-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – kairiajame šone apibrėžtas jungiklis su oranžine juostele. 2 – kitame telefone kairėje apibrėžtas viršutinis mygtukas. Abiejų ekrane – perbrauktas varpelis.'
