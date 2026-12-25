@@ -11,7 +11,7 @@
 # rain signs and blue numbers under them, an arrow to the right. No words, every text is a bar.
 id: 86-weather
 status: published
-translatedFrom: {lang: lt, source: "04821ba73134", practice: "5355c3bad20d"}
+translatedFrom: {lang: lt, source: "b4c786f1c9f9", practice: "4c713ca97424"}
 order: 314
 group: life
 reviewed: 2026-12-25
@@ -25,20 +25,20 @@ teaches: [weather]
 skills: {weather: Check the weather forecast}
 platforms: [android, iphone]
 short:
-  - In the search box, type “weather” and your town.
+  - Below, press **Open google.com** and type “weather” and your town.
   - Under today's weather, press tomorrow.
   - Slide the hours; the number with % shows the chance of rain.
+open: https://www.google.com
 steps:
   - title: Search for the weather
     kind: do
-    away: true
-    text: Open the browser. In the search box, type “weather” and your town (1). Press the search key (2).
+    open: {url: https://www.google.com, name: Google}
+    text: Press **Open google.com**; the search opens in a new tab. There, type “weather” and your town (1) and press the search key (2).
     image:
       src: media/shared/weather/weather-search.svg
       alt: 'A phone with a search. 1, at the top, the search box, outlined. 2, at the bottom right of the keyboard, the blue search key, outlined.'
   - title: Choose tomorrow
     kind: do
-    away: true
     text: At the top you see today's weather. Below is a row of days; press the second one, tomorrow (1).
     image:
       src: media/shared/weather/weather-days.svg
@@ -46,11 +46,10 @@ steps:
     tip: An iPhone also has the Weather app; there the days are listed one under another.
   - title: Look at the hours
     kind: do
-    away: true
     text: Slide the row of hours (1) to the left with your finger. The number with % under an hour is the chance of rain.
     image:
       src: media/shared/weather/weather-hours.svg
       alt: 'A phone with a forecast. 1, the row of hours with rain signs and blue numbers under them, outlined.'
-    tip: 70 % or more? Take an umbrella.
+    tip: No % shown? Press “Precipitation” above the hours. 70 % or more? Take an umbrella.
 ---
 Tomorrow's forecast is usually right. A week ahead, it's only a guess.

@@ -23,20 +23,20 @@ teaches: [weather]
 skills: {weather: Pažiūrėti orų prognozę}
 platforms: [android, iphone]
 short:
-  - Paieškos laukelyje parašykite „orai“ ir miestą.
+  - Žemiau paspauskite **Atidaryti google.com** ir parašykite „orai“ ir miestą.
   - Po šiandienos orais paspauskite rytojaus dieną.
   - Slinkite valandas – skaičius su % rodo lietaus tikimybę.
+open: https://www.google.com
 steps:
   - title: Ieškokite orų
     kind: do
-    away: true
-    text: Atidarykite naršyklę. Paieškos laukelyje parašykite „orai“ ir miestą (1), pavyzdžiui, „orai Kaunas“. Paspauskite paieškos mygtuką (2).
+    open: {url: https://www.google.com, name: Google}
+    text: Paspauskite **Atidaryti google.com** – paieška atsivers naujame skirtuke. Ten parašykite „orai“ ir miestą (1), pavyzdžiui, „orai Kaunas“, ir paspauskite paieškos mygtuką (2).
     image:
       src: media/shared/weather/weather-search.svg
       alt: 'Telefonas su paieška. 1 – viršuje apibrėžtas paieškos laukelis. 2 – klaviatūros apačioje dešinėje apibrėžtas mėlynas paieškos mygtukas.'
   - title: Pasirinkite rytojų
     kind: do
-    away: true
     text: Viršuje matysite šiandienos orus. Apačioje yra dienų eilė – paspauskite antrąją, rytojaus (1).
     image:
       src: media/shared/weather/weather-days.svg
@@ -44,11 +44,10 @@ steps:
     tip: „iPhone“ turi ir programą „Orai“ – ten dienos išrikiuotos viena po kitos.
   - title: Pažiūrėkite valandas
     kind: do
-    away: true
     text: Valandų eilę (1) slinkite pirštu į kairę. Skaičius su % po valanda – lietaus tikimybė.
     image:
       src: media/shared/weather/weather-hours.svg
       alt: 'Telefonas su prognoze. 1 – apibrėžta valandų eilė su lietaus ženklais ir mėlynais skaičiais po jais.'
-    tip: 70 % ir daugiau – pasiimkite skėtį.
+    tip: Nematote %? Paspauskite „Krituliai“ virš valandų. 70 % ir daugiau – pasiimkite skėtį.
 ---
 Prognozė rytojui dažniausiai pataiko. Po savaitės – tik spėjimas.

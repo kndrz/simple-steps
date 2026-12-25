@@ -3,10 +3,10 @@
 check:
   - question: Rytoj ryte reikia dažyti tvorą. Ką rašote paieškoje?
     answers:
-      - text: „Orai“ ir savo miesto pavadinimą.
+      - text: „Orai“ ir miesto pavadinimą.
         right: true
         why: Paieška parodys prognozę jūsų vietai.
-      - text: Tik žodį „rytoj“.
+      - text: Tik žodį „rytoj“ – juk reikia rytojaus.
         why: Taip rasite ne orus. Parašykite „orai“ ir miestą.
       - text: „Orai Lietuvoje“.
         why: Taip matysite visą šalį, ne savo vietą. Parašykite „orai“ ir miestą.

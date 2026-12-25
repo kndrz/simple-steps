@@ -6,7 +6,7 @@ check:
       - text: “Weather” and my town's name.
         right: true
         why: The search shows the forecast for your place.
-      - text: Just the word “tomorrow”.
+      - text: Just “tomorrow”, since that is the day I need.
         why: That won't find the weather. Type “weather” and your town.
       - text: “Weather” and the country's name.
         why: That shows the whole country, not your place. Type “weather” and your town.
