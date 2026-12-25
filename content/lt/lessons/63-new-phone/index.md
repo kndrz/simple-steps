@@ -56,7 +56,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Įjunkite naująjį, paspauskite „Pradėti“ ir prisijunkite prie „Wi-Fi“. Paklaus laido? Paspauskite **Nėra laido** (1), tada „Kitas“ ir įveskite senojo kodą. „Samsung“ rodo QR kodą? Nuskenuokite jį senuoju.
+    text: Įjunkite naująjį, paspauskite „Pradėti“ ir prisijunkite prie „Wi-Fi“. Paklaus laido? Paspauskite **Nėra laido** (1), tada „Kitas“ ir įveskite senojo kodą. „Samsung“ rodo QR kodą? Nuskaitykite jį senuoju.
     image:
       src: media/shared/new-phone/android-no-cable.svg
       alt: 'Naujo telefono nustatymo langas su kištuko paveikslėliu. 1 – apačioje kairėje apibrėžtas mygtukas be rėmelio.'

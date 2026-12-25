@@ -81,10 +81,10 @@ steps:
   - title: Pasiklausykite
     kind: do
     away: true
-    text: 'Prie ausinių pavadinimo – varnelė (1): prijungta. Įsidėkite ausines ir paleiskite dainą – garsas eis į jas. Kitą kartą užteks atidaryti dėklą, jei telefone įjungtas „Bluetooth“. Grąžinsite ausines į dėklą – garsas grįš į telefoną.'
+    text: 'Prie ausinių pavadinimo dabar parašyta, kad jos prijungtos (1). Įsidėkite ausines ir paleiskite dainą – garsas eis į jas. Kitą kartą užteks atidaryti dėklą, jei telefone įjungtas „Bluetooth“. Grąžinsite ausines į dėklą – garsas grįš į telefoną.'
     image:
       src: media/shared/bluetooth/bt-connected-phone.svg
-      alt: 'Telefone įrenginių sąrašas. 1 – apibrėžta pirmoji eilutė su ausinių ženklu ir varnele. Dešinėje ji padidinta.'
+      alt: 'Telefone įrenginių sąrašas. 1 – apibrėžta pirmoji eilutė su ausinių ženklu ir trumpu žodžiu gale. Dešinėje ji padidinta.'
     tip: Garsas vis tiek telefone? Vėl atverkite „Bluetooth“ ir sąraše paspauskite ausinių pavadinimą.
 ---
 Ausines galite susieti ir su kompiuteriu – principas tas pats: susiejimo režimas, tada „Bluetooth“ sąraše jų pavadinimas.
