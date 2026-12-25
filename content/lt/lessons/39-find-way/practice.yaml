@@ -13,7 +13,7 @@ check:
         why: Nereikia. Ta pati programėlė rodo ir kelią pėsčiomis – pasirinkite einančio žmogaus ženklą.
   - question: 'Telefonas klausia: „Leisti „Žemėlapiams“ naudoti jūsų vietą?“ Ką darote?'
     answers:
-      - text: Neleidžiu. Ir be to parodys.
+      - text: Neleidžiu – ir taip parodys.
         why: Be vietos programėlė nežino, iš kur einate, ir negali vesti.
       - text: Leidžiu, kai naudoju programėlę.
         right: true

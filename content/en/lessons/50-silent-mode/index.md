@@ -22,6 +22,7 @@ minutes: 2
 recipe: how-to
 level: everyday
 teaches: [silent-mode]
+skills: {silent-mode: Silence the phone}
 platforms: [android, iphone]
 short:
   - On Android, press the volume button on the side, then the bell above the slider. Choose vibrate or the crossed-out bell.

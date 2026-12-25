@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 44 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new example
+# and asks to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No Try it screen: the learner scans a code with their own phone (steps 2 and 3).
+check:
+  - question: A café menu has a QR code. What do you do with your phone?
+    answers:
+      - text: I open the camera and point it at the code.
+        right: true
+        why: The camera reads the code by itself and shows a link.
+      - text: I take a photo of the code and send it to myself.
+        why: No photo needed. Pointing the camera is enough.
+      - text: I download a special app.
+        why: On most phones the camera reads codes by itself.
+  - question: The camera shows a link, but the address is long, strange and nothing like the café's. What do you do?
+    answers:
+      - text: I press it. The code was on the menu, after all.
+        why: Someone may have stuck that code there. A strange address is a sign to stop.
+      - text: I don't press it, and I ask the waiter.
+        right: true
+        why: The waiter knows where the real menu is.
+      - text: I press it and type my card details if it asks.
+        why: Never type card details on a page from a code you don't know.
+  - question: A sticker on a parking meter has a QR code and says “Pay here”. What do you do?
+    answers:
+      - text: I scan it and pay on the page that opens.
+        why: Scammers put up stickers like that. The page may steal your card details.
+      - text: I pay at the machine or in the official app.
+        right: true
+        why: That way you pay the real owner, not a stranger's sticker.
+      - text: I scan it, but pay only if the page looks real.
+        why: A fake page can look just like the real one. Pay at the machine or in the app.

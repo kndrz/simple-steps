@@ -1,70 +1,9 @@
-# "Try it" for lesson 1 (docs/LESSONS.md, "Try it").
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The address
-# accounts.google.com stays as it is. Write the page's words as Google shows them in your language
-# (its sign-in page with ?hl=<code>).
-try:
-  step: 1
-  screen: browser
-  words:
-    pages:
-      - id: sign-in
-        address: accounts.google.com
-        title: Sign in
-        lines: [to continue to Gmail, Email or phone]
-        links:
-          - { id: forgot, text: Forgot email? }
-          - { id: create, text: Create account }
-          - { id: next, text: Next }
-      - id: who
-        address: accounts.google.com
-        title: Create account
-        links:
-          - { id: personal, text: For my personal use }
-          - { id: child, text: For my child }
-          - { id: work, text: For work or my business }
-      - id: name
-        address: accounts.google.com
-        title: Enter your name
-        lines: [First name, Last name]
-  tasks:
-    - do: tap
-      target: create
-      ask: This is Google's sign-in page. Press **Create account**.
-      wrong:
-        next: '**Next** is for an address you already have. You are making a new one.'
-        forgot: That is for an address you have forgotten. You are making a new one.
-      feedback:
-        right: A short list opens. It asks who the account is for.
-        again: Look at the three blue lines under the text. One of them is **Create account**.
-        hint: It is the middle one of the three, between Forgot email? and Next.
-    - do: tap
-      target: personal
-      show: who
-      ask: Who is the account for? Choose **For my personal use**.
-      wrong:
-        work: That one is for a company. This account is for you.
-        child: That one is for a child's account. This account is for you.
-      feedback:
-        right: The page for your name opens.
-        again: Look at the list under Create account. Press **For my personal use**.
-        hint: It is the first line of the list.
-  done:
-    text: 'That is how it starts. Now do it for real: press **Open gmail.com**, then **Create account**.'
-    show: name
-
-# "Check yourself" (same page of docs/LESSONS.md). Translating: keep the order of the answers, right:
-# and the picture file. The name in question 2 has a letter of your language beyond a to z; the answers
-# write it with plain letters, with a space and with a hyphen.
+# "Check yourself" for lesson 1 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# case. Translating: translate the words, keep the order of the answers, right: and the picture's file.
+# The name in question 1 has a letter of your language that is not among a-z; the answers write it with
+# plain letters and with a space.
+# No "Try it" screen: Google's real page is one press away.
 check:
-  - question: Google asks for an email address or phone number you already have. You want a new Gmail address. What do you do?
-    answers:
-      - text: Type nothing. Under the field, press **Don't have an email address or phone number?**
-        right: true
-        why: That way you get a new Gmail address.
-      - text: Type the email address I already have.
-        why: Then you get no new Gmail address. Leave the field empty and press the link under it.
-      - text: Type my phone number.
-        why: That gets you no new Gmail address either. Press the link under the field.
   - question: Your name is Renée Martin. You make up your own address in the circled field. Which one works?
     image:
       src: third-party/en/01-email/5.webp
@@ -73,23 +12,26 @@ check:
     answers:
       - text: renee.martin
         right: true
-        why: Plain letters and a dot work. If the address is taken, add a number.
+        why: Plain letters and a dot work. Taken? Add a number.
       - text: renée.martin
-        why: Use plain letters, without accents. Write e instead of é.
+        why: Letters with accents do not work. Write e instead of é.
       - text: renee martin
         why: An address has no spaces. Put a dot between the names.
-      - text: renee-martin
-        why: Letters, numbers and dots only. Put a dot instead of the hyphen.
-  - question: Google sends you a code by text message. What do you do with it?
+  - question: A neighbour wants to send you photos by email. What do you tell her?
     answers:
-      - text: Type it in the field on Google's page, then press **Next**.
+      - text: My email address.
         right: true
-        why: The code checks that it is you. You type it on Google's page and nowhere else.
-      - text: Reply to the text message with the code.
-        why: The code goes into the field on Google's page, not back by text.
-      - text: Forward it to the friend who helps me.
-        why: Never tell or forward this code to anyone. Type it in yourself.
-
-# "Try it on your own" (docs/LESSONS.md, "Try it"): the same kind of task with another example, done
-# without the steps. Shown on the end page and the printed lesson; no tick, nothing stored.
-own: 'Sign in to your new email on another device: your phone, a tablet or a computer.'
+        why: An address is all it takes to send you an email. You can give it to anyone who writes to you.
+      - text: My address and password.
+        why: Never tell anyone your password. The address is enough to send you an email.
+      - text: The code from the SMS.
+        why: Never tell anyone that code. The address is enough to send you an email.
+  - question: You bought a new phone. How do you see your old emails on it?
+    answers:
+      - text: I type in the same address and password.
+        right: true
+        why: Emails are kept on the internet, not on the phone. Signed in, you see them all.
+      - text: I make a new address.
+        why: A new address has none of the old emails. Sign in with your old address.
+      - text: I can't, they stayed on the old phone.
+        why: Emails are kept on the internet. You see them on any phone, signed in with the same address.

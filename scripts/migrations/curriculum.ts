@@ -37,23 +37,34 @@ const computer = ['windows', 'mac', 'chromebook'];
 /** Lesson 0 (where the tabs are) and lessons with a step per device (9, 10, 11, 22): the rest the same everywhere. */
 const everyDevice = ['android', 'iphone', ...computer];
 
-/** The lessons of this project: their place in the curriculum (the same in every language). */
+/**
+ * The lessons of this project: their place in the curriculum (the same in every language).
+ * Frozen: a lesson written after this upgrade carries its own tags, so new lessons are not added here.
+ */
 export const UPSTREAM: Record<string, Tags> = {
   '00-how-to-use': { level: 'start', group: 'internet', teaches: ['this-website'], platforms: everyDevice },
   '01-email': { level: 'everyday', group: 'talk', teaches: ['email-address'] },
   '02-save-progress': { level: 'everyday', group: 'internet', teaches: ['login-code'], uses: ['email-address'] },
   '03-passwords': { level: 'everyday', group: 'safe', teaches: ['strong-password'] },
   '04-scams': { level: 'start', group: 'safe', teaches: ['spot-scam'] },
-  '05-first-ai-question': { ...assistant, teaches: ['ask-ai'], uses: ['type-text'] },
+  '05-first-ai-question': { ...assistant, teaches: ['ask-ai'], uses: ['type-text'], platforms: everyDevice },
   '06-letter-photo': {
     level: 'advanced',
     group: 'life',
     'ai-stage': 'ask',
     teaches: ['ai-photo', 'ai-explain'],
     uses: ['take-photo', 'ask-ai'],
+    platforms: ['android', 'iphone'],
   },
   '07-family-message': { level: 'advanced', group: 'talk', 'ai-stage': 'create', teaches: ['ai-draft'], uses: ['copy-paste', 'ask-ai'] },
-  '08-part-photo': { level: 'advanced', group: 'work', 'ai-stage': 'ask', teaches: ['ai-photo'], uses: ['take-photo', 'ask-ai'] },
+  '08-part-photo': {
+    level: 'advanced',
+    group: 'work',
+    'ai-stage': 'ask',
+    teaches: ['ai-photo'],
+    uses: ['take-photo', 'ask-ai'],
+    platforms: ['android', 'iphone'],
+  },
   '09-quote-invoice': {
     level: 'advanced',
     group: 'work',
@@ -161,7 +172,14 @@ export const UPSTREAM: Record<string, Tags> = {
     uses: ['take-photo', 'ask-ai'],
     platforms: ['android', 'iphone'],
   },
-  '50-silent-mode': { level: 'everyday', group: 'device', teaches: ['silent-mode'], platforms: ['android', 'iphone'] },
+  '42-save-contact': {
+    level: 'everyday',
+    group: 'device',
+    teaches: ['save-contact'],
+    uses: ['type-text'],
+    platforms: ['android', 'iphone'],
+  },
+  '44-scan-qr': { level: 'everyday', group: 'device', teaches: ['scan-qr'], uses: ['take-photo'], platforms: ['android', 'iphone'] },
 };
 
 /** The old three levels → the new four (a fork's own lessons). */

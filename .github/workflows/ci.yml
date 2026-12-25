@@ -2,9 +2,11 @@
 # on a pull request a newer push cancels the older run. On main a running run is never cancelled (else back-to-back
 # merges cancel each other and nothing deploys); a newer merge waits, and only the newest waiting one runs, so the
 # latest main is always tested and published.
-# The browser tests take most of the time, so eight jobs share them: four take refit.spec.ts (it walks every
+# The browser tests take most of the time, so six jobs share them: two take refit.spec.ts (it walks every
 # Try it at every window size, 17 minutes on its own on 2026-12-23), four take all the others. One job runs the rest. The last
-# one, Gate, is the check a pull request needs: green only when all are.
+# one, Gate, is the check a pull request needs: green only when all are. Refit had four jobs until 2026-12-25: they ran
+# 15 s to 4 min of tests each after a minute and a half of setup, while the longest other part took 15 min, so two
+# carry it in the same time and every run asks the shared runners for two jobs fewer.
 # Every npm/node command runs inside the project's pinned image (Containerfile, through scripts/in-container.sh),
 # the same one contributors use, so CI and a laptop test with the same Node, browsers and dependencies.
 # Actions are pinned to full commit SHAs (tag in the comment).
@@ -50,20 +52,30 @@ jobs:
       - name: Translation stamps after a squash merge
         if: github.event_name == 'pull_request'
         run: scripts/in-container.sh npm run i18n:status -- --strict --history HEAD^1
+      # main's step moves come first in the merged list, each unchanged: the unit test compares them with its list in
+      # the same tree, and a merge can put a branch's rows first in both (scripts/step-moves-order.ts).
+      - name: Step moves after a merge
+        if: github.event_name == 'pull_request'
+        run: scripts/in-container.sh npm run step-moves:order -- --base HEAD^1
       - name: npm run gate:rest (in the dev image)
         run: scripts/in-container.sh npm run gate:rest
         env:
           CI: 'true'
 
   browser:
-    name: Browser tests, ${{ matrix.tests }} ${{ matrix.part }} of 4
+    name: Browser tests, ${{ matrix.tests }} ${{ matrix.part }} of ${{ matrix.of }}
     runs-on: ubuntu-latest
     timeout-minutes: 30 # a cap for a hung run; the longest part takes about 15
     strategy:
       fail-fast: false # one run names every failing test
       matrix:
-        tests: [refit, others]
-        part: [1, 2, 3, 4]
+        include:
+          - { tests: refit, part: 1, of: 2 }
+          - { tests: refit, part: 2, of: 2 }
+          - { tests: others, part: 1, of: 4 }
+          - { tests: others, part: 2, of: 4 }
+          - { tests: others, part: 3, of: 4 }
+          - { tests: others, part: 4, of: 4 }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -77,11 +89,12 @@ jobs:
         env:
           CI: 'true'
       - name: Browser tests (npm run a11y, this job's part)
-        run: scripts/in-container.sh npm run a11y -- "$TESTS" 'refit\.spec' "--shard=$PART/4"
+        run: scripts/in-container.sh npm run a11y -- "$TESTS" 'refit\.spec' "--shard=$PART/$OF"
         env:
           CI: 'true'
           TESTS: ${{ matrix.tests == 'refit' && '--grep' || '--grep-invert' }}
           PART: ${{ matrix.part }}
+          OF: ${{ matrix.of }}
 
   gate:
     name: Gate (typecheck, tests, build, a11y, fork test, backend)

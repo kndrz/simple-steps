@@ -21,7 +21,8 @@ names:
   confirm-on-phone: Prisijungti ir patvirtinti programėle telefone
   copy-paste: Nukopijuoti tekstą ir įklijuoti jį kitur
   video-call: Paskambinti su vaizdu
-  silent-mode: Nutildyti telefoną
+  save-contact: Išsaugoti telefono numerį su vardu
+  scan-qr: Nuskaityti QR kodą telefono kamera
   ask-ai: Užduoti klausimą DI
   ai-limits: Žinoti, kur DI klysta
   ai-private-data: Žinoti, ko nesakyti DI

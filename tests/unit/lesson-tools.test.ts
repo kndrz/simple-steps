@@ -730,8 +730,12 @@ describe('migrate curriculum', () => {
 
   it('gives every lesson its level, track and skills, changes nothing else, and is safe to run twice', async () => {
     const { migrateCurriculum, UPSTREAM } = await import('../../scripts/migrations/curriculum');
-    const ids = lessonIds('en', root);
-    expect(Object.keys(UPSTREAM).sort()).toEqual(ids);
+    // The table is frozen: the lessons from before levels. A newer lesson has its tags already, so
+    // the upgrade leaves it alone and a lesson pull request never edits the table.
+    const all = lessonIds('en', root);
+    const ids = all.filter((id) => id in UPSTREAM);
+    expect(ids.length).toBeGreaterThan(30);
+    for (const id of all.filter((x) => !(x in UPSTREAM))) expect(readLesson('en', id, root).data, id).toHaveProperty('teaches');
     const before = new Map(ids.map((id) => [id, old(readFileSync(file('en', id), 'utf8'))]));
     for (const [id, text] of before) writeFileSync(file('en', id), text);
     // A fork's own lesson, with a comment block and an old level.
@@ -816,8 +820,17 @@ describe('migrate step-kinds', () => {
 
   it('gives every step its kind and every lesson its recipe, drops confirm:, changes nothing else, and is safe to run twice', async () => {
     const { migrateStepKinds, UPSTREAM } = await import('../../scripts/migrations/step-kinds');
-    const ids = lessonIds('en', root);
-    expect(Object.keys(UPSTREAM).sort()).toEqual(ids);
+    // The table is frozen: the lessons as they were before step kinds. A newer lesson, or one whose
+    // steps changed since, has its kinds and recipe already, so the upgrade leaves it alone.
+    const all = lessonIds('en', root);
+    const kindsOf = (id: string) =>
+      lessonSchema
+        .parse(readLesson('en', id, root).data)
+        .steps.map((s) => s.kind)
+        .join(' ');
+    const ids = all.filter((id) => UPSTREAM[id]?.kinds === kindsOf(id));
+    expect(ids.length).toBeGreaterThan(30);
+    for (const id of all.filter((x) => !ids.includes(x))) expect(readLesson('en', id, root).data, id).toHaveProperty('recipe');
     const now = new Map(ids.map((id) => [id, readFileSync(file('en', id), 'utf8')]));
     for (const [id, text] of now) writeFileSync(file('en', id), old(text));
     // A fork's own lesson: its kinds come from confirm: (false → read, else do), and it is named.

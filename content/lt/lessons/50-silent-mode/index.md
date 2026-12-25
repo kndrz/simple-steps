@@ -20,6 +20,7 @@ minutes: 2
 recipe: how-to
 level: everyday
 teaches: [silent-mode]
+skills: {silent-mode: Nutildyti telefoną}
 platforms: [android, iphone]
 short:
   - „Android“ telefone paspauskite garsumo mygtuką šone, tada varpelį virš garsumo juostos. Pasirinkite vibraciją arba perbrauktą varpelį.
