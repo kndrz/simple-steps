@@ -15,7 +15,7 @@ status: published
 order: 128
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "deb3a4d431b9", practice: "0c5b569302e7"}
+translatedFrom: {lang: lt, source: "950b5506e4c3", practice: "0c5b569302e7"}
 title: Turn off an app's pushy notifications
 summary: A shop or a game keeps buzzing? Turn off that one app's notifications, and calls and messages still come as before.
 minutes: 3
@@ -46,17 +46,16 @@ steps:
       alt: 'Two phones. 1: in the settings list, the line with a bell is ringed. 2: on the next screen, the first line is ringed.'
       marked: [Notifications, App notifications]
       unmarked: {Settings: device}
-    tip: Can't see the app in the list? Press “More” or “All” on that screen.
+    tip: Can't see the app you want in the list? Press “More” or “All” on that screen.
   - title: Turn off one app
     kind: do
     only: [android]
     away: true
-    text: Find the app that bothers you in the list. Press the switch beside it (1) so that it turns grey.
+    text: Find the app that bothers you. Apps that sent something lately are usually near the top. Press the switch beside it (1) so that it turns grey. Leave your bank's switches alone.
     image:
       src: media/shared/notifications/notifications-off-android.svg
       alt: 'A list of apps with switches. 1: the switch on the second line is ringed; it is off and grey.'
       marked: [switch]
-    warning: Leave your bank's notifications on, and those of the app you sign in to the bank with. You use them to confirm sign-ins and payments.
   - title: Open the app's notifications
     kind: do
     only: [iphone]
@@ -71,11 +70,10 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: At the top, turn off **Allow Notifications** (1). The switch turns grey and the lines below go pale.
+    text: At the top, turn off **Allow Notifications** (1). The switch turns grey and the settings below it disappear. Leave your bank's notifications on.
     image:
       src: media/shared/notifications/notifications-off-iphone.svg
-      alt: 'An iPhone screen. 1: the switch at the top is ringed; it is off and grey, and the lines below are pale.'
+      alt: 'An iPhone screen. 1: the switch at the top is ringed. It is off and grey, and nothing is below it.'
       marked: [Allow Notifications]
-    warning: Leave your bank's notifications on, and those of the app you sign in to the bank with. You use them to confirm sign-ins and payments.
 ---
-Missing the notifications? Go back to the same place and turn the switch on again. Want the whole phone quiet, in a meeting for example? That's what the phone's silent mode is for.
+Leave your bank's notifications on. You confirm sign-ins and payments with them. Missing other notifications? Go back to the same place and turn the switch on again. Want the whole phone quiet, in a meeting for example? That's what the phone's silent mode is for.
