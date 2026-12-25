@@ -1196,4 +1196,3 @@ describe('typed answers and the word joiner (src/lib/hyphens.ts)', () => {
     expect(judge('siuntos-lt.exampel', [joined('siuntos-lt.example')], { typos: true })).not.toBe('right');
   });
 });
-
