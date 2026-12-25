@@ -6,18 +6,19 @@
 #   Camera, Files (iPhone also Google Photos, Google Drive).
 # - Computer: "Click Compose", "At the bottom, click Attach", choose the files, "Click Open" (a Mac's Safari names the key otherwise, so the text says "double-click").
 # - The send key is "Send" (Gmail Help, https://support.google.com/mail/answer/9259856). On a phone it is the arrow at the top.
-# - The names of the To and Subject fields were not read in a source: the text says "the recipient line", not the word. On a phone the sender line (your address) is above it, so not "the first line".
+# - The names of the To and Subject fields were not read in a source: the text writes them in quotes (“To”, “Subject”), not in bold; the site footer already says “To”. On a phone the sender line (your address) is above “To”, so not “the first line”.
+# - Translators: take Gmail's key names from Gmail Help in your language (https://support.google.com/mail/answer/6584?hl=xx).
 # - In a personal Gmail account attachments together may be up to 25 MB; bigger ones go as a Google Drive link.
 # - The step 1 message is made up; the address is .example (nobody owns it).
 # Pictures: wordless drawings shared by every language (media/shared/email/email-*.svg).
 id: 51-send-attachment
 status: published
-translatedFrom: {lang: lt, source: "f10f8c3b6a8c", practice: "381044384f3c"}
+translatedFrom: {lang: lt, source: "ceeb5fb40173", practice: "a261f4b7c190"}
 order: 276
 group: internet
 reviewed: 2026-12-25
 title: Send a document by email
-summary: Need to send a bill, a form or a photo? Attach it to an email. The first one goes to yourself, to try.
+summary: Need to send a bill, a form or a photo? Attach it to an email. The first one goes to yourself.
 minutes: 5
 recipe: how-to
 level: everyday
@@ -27,7 +28,7 @@ uses: [email-address, take-photo]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Open Gmail and press **Compose**.
-  - In the recipient line, type their address.
+  - In the “To” line, type their address; in the “Subject” line, what it is.
   - Press the paper clip, **Attach**, and choose the photo or file.
   - Check that the attachment shows in the email, then press **Send**.
 steps:
@@ -45,7 +46,7 @@ steps:
     text: |
       Open the Gmail app and press **Compose** (1) at the bottom right.
 
-      In the recipient line, where the cursor blinks, type your own email address: the first email goes to yourself.
+      In the “To” line, type your own email address: the first email goes to yourself.
     image:
       src: media/shared/email/email-compose-phone.svg
       alt: 'A list of emails on a phone. 1: the key with a pencil at the bottom right, circled. On the right it is shown bigger.'
@@ -56,7 +57,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://mail.google.com, name: Gmail}
     text: The first email goes to yourself.
-    there: There, click **Compose** (1) and type your own email address in the recipient line.
+    there: There, click **Compose** (1) and type your own email address in the “To” line.
     image:
       src: media/shared/email/email-compose-computer.svg
       alt: 'Email in a browser on a computer. 1: the key with a pencil at the top left, circled.'
@@ -71,7 +72,7 @@ steps:
       src: media/shared/email/email-attach-phone.svg
       alt: 'Two phones with a new email. 1: the paper clip at the top, circled. 2: in the menu that opened at the bottom, the first line with a picture, circled.'
       marked: [Attach, Photos]
-    tip: A document, not a photo? Choose **Files** instead of **Photos**.
+    tip: A document, not a photo? Choose “Files” instead of “Photos”. The phone asks whether Gmail may see your photos? Allow it.
   - title: Attach a photo
     kind: do
     only: [windows, mac, chromebook]
@@ -81,38 +82,39 @@ steps:
       src: media/shared/email/email-attach-computer.svg
       alt: 'A new email window on a computer. 1: the paper clip at the bottom of the window, circled.'
       marked: [Attach]
+    tip: 'Cannot find the file? On the left of the window, click “Downloads” or “Pictures”: downloaded files and photos are most often there.'
   - title: Send it and check
     kind: do
     only: [android, iphone]
     away: true
     text: |
-      Look that the photo shows in the email, then press the arrow, **Send** (1), at the top right.
+      Check that the photo is in the email: that is the attachment. Then press the arrow, **Send** (1), at the top right.
 
-      In a minute the email with the photo is among the emails you got. Is it there? It worked.
+      In a minute it arrives among your emails. Is it there? It worked.
     image:
       src: media/shared/email/email-send-phone.svg
       alt: 'A new email on a phone with a photo attached. 1: the arrow at the top right, circled. On the right it is shown bigger.'
       marked: [Send]
-    tip: No email? Wait one more minute and check that the address in the recipient line has no typo.
+    tip: No email? Wait one more minute and check that the address in the “To” line has no typo.
   - title: Send it and check
     kind: do
     only: [windows, mac, chromebook]
     away: none
     text: |
-      Look that the photo shows in the email, then click **Send** (1).
+      Check that the file name shows at the bottom of the email: that is the attachment. Then click **Send** (1).
 
-      In a minute the email with the photo is among the emails you got. Is it there? It worked.
+      In a minute it arrives among your emails. Is it there? It worked.
     image:
       src: media/shared/email/email-send-computer.svg
       alt: 'A new email window with a file attached. 1: the dark key at the bottom left, circled.'
       marked: [Send]
-    tip: No email? Wait one more minute and check that the address in the recipient line has no typo.
+    tip: No email? Wait one more minute and check that the address in the “To” line has no typo.
   - title: Now a real document
     kind: do
     only: [android, iphone]
     away: true
     text: |
-      What do you need to send: a bill, a form, a photo? Do the same, only type the other person's address in the recipient line.
+      Send your bill, form or photo the same way, with their address in the “To” line. In the “Subject” line, say what it is, for example “Bill”.
 
       Before you press **Send** (1), check that the attachment shows in the email.
     image:
@@ -125,7 +127,7 @@ steps:
     only: [windows, mac, chromebook]
     away: none
     text: |
-      What do you need to send: a bill, a form, a photo? Do the same, only type the other person's address in the recipient line.
+      Send your bill, form or photo the same way, with their address in the “To” line. In the “Subject” line, say what it is, for example “Bill”.
 
       Before you click **Send** (1), check that the attachment shows in the email.
     image:
@@ -134,4 +136,4 @@ steps:
       marked: [Send]
     tip: 'Got the address in a message? Copy it and paste it: not one letter wrong.'
 ---
-Works with any email: the keys look alike and sit in almost the same places.
+In another email app, look for a pencil (new email) and a paper clip (attachment).

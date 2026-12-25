@@ -8,10 +8,10 @@ check:
       - text: Buhalterės el. paštas sugedo.
         why: Kartais taip būna, bet dažniausiai priedas tiesiog nebuvo pridėtas. Pirmiausia patikrinkite savo išsiųstą laišką.
       - text: Nuotraukų el. paštu siųsti negalima.
-        why: Galima – sąvaržėle „Pridėti“. Asmeniniame „Gmail“ pašte vienu laišku tinka iki 25 MB.
+        why: Galima – sąvaržėle „Pridėti“. Labai didelius failus „Gmail“ pats nusiųs kaip nuorodą.
   - question: Laiškas iš nežinomo adreso prašo atsiųsti paso nuotrauką, „kad nebūtų užblokuota sąskaita“. Ką darote?
     answers:
-      - text: Nesiunčiu. Paskambinu įstaigai numeriu iš jos svetainės ar kortelės ir paklausiu.
+      - text: 'Nesiunčiu. Paskambinu įstaigai numeriu, kurį randu pats: jos oficialioje svetainėje ar savo kortelėje, ir paklausiu.'
         right: true
         why: Asmens dokumento kopija – brangus grobis sukčiams. Tikra įstaiga neskubins grasindama.
       - text: Nusiunčiu, bet tik paso nuotrauką, be kitų dokumentų.

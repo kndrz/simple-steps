@@ -8,10 +8,10 @@ check:
       - text: The accountant’s email is broken.
         why: It happens, but most often the attachment just was not added. First look at the email you sent.
       - text: You cannot send photos by email.
-        why: You can, with the paper clip, Attach. A personal Gmail account takes up to 25 MB in one email.
+        why: You can, with the paper clip, Attach. Gmail sends very big files as a link by itself.
   - question: An email from an unknown address asks for a photo of your passport, “so your account is not blocked”. What do you do?
     answers:
-      - text: I do not send it. I call the organisation on the number from its website or card and ask.
+      - text: 'I do not send it. I call the organisation on a number I find myself: on its official website or on my own card, and ask.'
         right: true
         why: A copy of an ID is a prize for scammers. A real organisation does not rush you with threats.
       - text: I send it, but only the passport photo, nothing else.
