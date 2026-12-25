@@ -969,7 +969,7 @@ forks should read **Changed** and **Removed** before pulling).
   screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or
   computer?", which named a computer in lessons for phones only. Forks: `comeBack.title` is gone,
   `comeBack.text` is that one line, and your privacy page names the card by it.
-- **The checks on GitHub run side by side.** Eight jobs share the browser tests (four of them
+- **The checks on GitHub run side by side.** Six jobs share the browser tests (two of them
   the longest file, `refit.spec.ts`) and one runs the rest (`npm run gate:rest`), so a pull request waits about 15 minutes, not 40. The same checks as
   `npm run gate`, and the same **Gate** check at the end. Forks: nothing to do.
 - **Look and feel, round 6.** Round 5's outside review was checked again on the built site: Try it
