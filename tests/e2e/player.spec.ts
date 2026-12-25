@@ -353,3 +353,11 @@ test('language switch keeps you on the same page', async ({ page }) => {
   await expect(page).toHaveURL(new RegExp(`/${other}/lessons/${guide}/2/$`));
   await expect(page.locator('html')).toHaveAttribute('lang', other);
 });
+
+test("the footer's links never stand right under Back / Next: a finger that slips off Next lands on nothing", async ({ page }) => {
+  await page.goto(`${guideUrl}1/`);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const nav = (await page.locator('.player-nav').boundingBox())!;
+  const first = (await page.locator('.site-footer a').first().boundingBox())!;
+  expect(first.y - (nav.y + nav.height)).toBeGreaterThanOrEqual(64);
+});
