@@ -29,11 +29,12 @@ if (cover) {
   const go = cover.querySelector<HTMLAnchorElement>('[data-go]');
   // Under way: where they stopped; reached the end with a task skipped: that task.
   const goOn = status.state === 'end' || (status.state === 'started' && !view.allSeen && view.position > 1);
-  if (go && status.state === 'finished') {
-    // Finished: said above the key, which goes through the steps again from the start.
+  if (status.state === 'finished') {
+    // Finished: said above the key (or above the device question), and the key goes through the
+    // steps again from the start.
     const done = cover.querySelector<HTMLElement>('[data-cover-done]');
     if (done) done.hidden = false;
-    go.textContent = go.dataset.again ?? go.textContent;
+    if (go) go.textContent = go.dataset.again ?? go.textContent;
   } else if (go && status.state === 'questions') {
     // Every step done, the questions left: they are what is still to do.
     go.href = continueHref(go.dataset.base ?? '', lv);
@@ -47,8 +48,9 @@ if (cover) {
     view.known && view.device && p?.seenSteps.length ? choices?.querySelector<HTMLElement>(`[data-device="${view.device}"]`) : null;
   if (choices && mine) {
     choices.prepend(mine);
+    // "You were here last time" fits a lesson under way; a finished one says Done above (walkthrough round 10).
     const here = mine.querySelector<HTMLElement>('[data-here]');
-    if (here) here.hidden = false;
+    if (here) here.hidden = status.state === 'finished';
   }
 }
 initDetour();

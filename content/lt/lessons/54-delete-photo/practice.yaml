@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 54 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys ištrina ir grąžina savo bandomąją nuotrauką (2–5 žingsniai).
+check:
+  - question: Vakar per klaidą ištrynėte gimtadienio nuotrauką. Ką darote?
+    answers:
+      - text: Ieškau jos šiukšliadėžėje.
+        right: true
+        why: Ištrinta nuotrauka ten guli 30 dienų. Grąžinkite ją.
+      - text: Nieko, ji dingo visam laikui.
+        why: Ne iškart. 30 dienų ją dar galima grąžinti.
+      - text: Paprašau, kad kas nors atsiųstų ją dar kartą.
+        why: Galima, bet pirma pažiūrėkite šiukšliadėžėje.
+  - question: Telefone – dešimt beveik vienodų saulėlydžio nuotraukų. Kurias verta ištrinti?
+    answers:
+      - text: Visas, kad būtų tvarka.
+        why: Tada neliks nė vienos. Palikite geriausią.
+      - text: Neryškias ir pasikartojančias.
+        right: true
+        why: Palikite vieną gerą, kitos tik užima vietą.
+      - text: Nė vienos, gal prireiks.
+        why: Dešimt vienodų nereikia. Palikite vieną gerą.
+  - question: Nuotrauką ištrynėte prieš du mėnesius. Ar ją dar rasite šiukšliadėžėje?
+    answers:
+      - text: Taip, šiukšliadėžė saugo amžinai.
+        why: Saugo tik 30 dienų.
+      - text: Taip, jei telefonas naujas.
+        why: Telefono amžius nesvarbu. Po 30 dienų nuotrauka dingsta.
+      - text: Ne, ji ten guli tik 30 dienų.
+        right: true
+        why: Po to ji ištrinama visam laikui.

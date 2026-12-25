@@ -27,6 +27,23 @@ const NEW_TAB_ICON =
 const needsEmailHint = (html: string) => html.includes('data-email-copy') && !html.includes('data-email-hint');
 
 /**
+ * A short word with a hyphen in it, a name or an address ("Smart-ID", "bankas-lt.example"):
+ * kept on one line when it fits, so "Smart- / ID" and "bankas- / lt.example" don't split at the
+ * hyphen (walkthrough round 10). A line never ends after a dot inside a word, so one joined by
+ * dots alone stays as written ("chatgpt.com", a company's "S.L.", which the fork test looks for).
+ * `.whole` is an inline block (base.css): one too long for the row still breaks inside it, as any
+ * long word does.
+ */
+const WHOLE =
+  /(?<![\p{L}\p{N}&#])([„“«‘(]|&quot;|&#39;)?([\p{L}\p{N}]+(?:[-.\u2011][\p{L}\p{N}]+)+)(?![\p{L}\p{N}])((?:[“”»’),.:;!?]|&quot;|&#39;)*)/gu;
+export function keepWhole(html: string): string {
+  // The quotes and the punctuation around it go in too: an inline block may start a line, and „ alone must not end one.
+  return html.replace(WHOLE, (all: string, before: string | undefined, word: string, after: string | undefined) =>
+    /[-\u2011]/u.test(word) && word.length <= 24 ? `<span class="whole">${before ?? ''}${word}${after ?? ''}</span>` : all,
+  );
+}
+
+/**
  * A Markdown renderer for one language. `newTab`: the words a screen reader says after an outside
  * link, "(opens in a new tab)" (locales › open.newTab); `email`: the words around an email address
  * (locales › email.*).
@@ -35,6 +52,10 @@ export function createMarkdown(newTab: string, email: EmailWords): Marked {
   return new Marked({
     renderer: {
       html: ({ text }) => escapeHtml(text),
+      text(token: Tokens.Text | Tokens.Escape) {
+        if ('tokens' in token && token.tokens) return this.parser.parseInline(token.tokens);
+        return keepWhole('escaped' in token && token.escaped ? token.text : escapeHtml(token.text));
+      },
       paragraph({ tokens }: Tokens.Paragraph) {
         const inner = this.parser.parseInline(tokens);
         return `<p>${inner}</p>\n${needsEmailHint(inner) ? `${emailHintHtml(email)}\n` : ''}`;
