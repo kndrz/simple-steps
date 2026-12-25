@@ -31,3 +31,11 @@ export function backWay(step: Pick<AwayStep, 'open' | 'away'>, line: StepWayBack
 export function askKey(kind: string): 'help.askText' | 'help.askTextRead' {
   return kind === 'do' ? 'help.askText' : 'help.askTextRead';
 }
+
+/**
+ * The same question in words, for a lesson before the screenshot lesson (src/lib/content.ts ›
+ * beforeScreenshot): no picture of the screen, so the AI asks what it shows, or what is unclear.
+ */
+export function wordsKey(kind: string): 'help.askTextWords' | 'help.askTextWordsRead' {
+  return kind === 'do' ? 'help.askTextWords' : 'help.askTextWordsRead';
+}

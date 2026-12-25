@@ -433,7 +433,11 @@ word next to them is the name.
   or the link is copied), print the whole lesson, go back to the step. Without JavaScript it is a
   plain section at the end of the page. On a step whose screen holds a secret (`sensitive:`) it is
   titled "Stuck? Ask a person": a warning not to photograph the screen for an AI app, then the
-  person's keys. On a step in another app its way back is "How to come back to this lesson", not tabs.
+  person's keys. The title names the way, so after the step's own help ("In this step") the way's
+  heading is a plain "Still not clear?". In a lesson the walking order puts before the screenshot
+  lesson (`askAi › lesson`) it asks the AI in words: the ready question, then the AI app, which asks
+  what the screen shows, and nothing about a screenshot yet (walkthrough round 23, lesson 23).
+  On a step in another app its way back is "How to come back to this lesson", not tabs.
   On a phone's task read on a computer it asks the AI in words (a ready question that says the task
   is on a phone), not with the computer's screenshot keys; an iPad, which does the task itself,
   keeps the screenshot. How to take the screenshot and add it are the device in hand's: an iPad

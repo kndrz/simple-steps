@@ -4,7 +4,7 @@
  * question that fits a step to read.
  */
 import { describe, expect, it } from 'vitest';
-import { askKey, backWay, isSensitive } from '../../src/lib/stuck';
+import { askKey, backWay, isSensitive, wordsKey } from '../../src/lib/stuck';
 
 describe('"Stuck?" fits its step', () => {
   it('a secret: the step says so, else the lesson; a step may say false in a sensitive lesson', () => {
@@ -33,5 +33,11 @@ describe('"Stuck?" fits its step', () => {
     expect(askKey('do')).toBe('help.askText');
     expect(askKey('read')).toBe('help.askTextRead');
     expect(askKey('spot')).toBe('help.askTextRead');
+  });
+
+  it('before the screenshot lesson the same question in words: what the screen shows, or what is unclear', () => {
+    expect(wordsKey('do')).toBe('help.askTextWords');
+    expect(wordsKey('read')).toBe('help.askTextWordsRead');
+    expect(wordsKey('spot')).toBe('help.askTextWordsRead');
   });
 });

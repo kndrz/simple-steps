@@ -14,6 +14,11 @@
  * A step whose screen holds a secret (`sensitive:`, src/lib/stuck.ts: a password, a PIN, a bank's
  * confirmation) never says to photograph it for an AI app: a line says why, and a person comes
  * first (walkthrough round 1, lessons 03 and 29).
+ * The title names the way ("Stuck? Ask AI", or "… a person"), so after the step's own help ("In this
+ * step") the way's heading is a plain "Still not clear?", which says nothing twice (walkthrough round 23).
+ * A lesson the walking order puts before the screenshot lesson (`wordsAsk`, src/lib/content.ts ›
+ * beforeScreenshot) has no screenshot to take yet: there the AI is asked in words, as in the screenshot
+ * lesson itself, and asks what the screen shows (walkthrough round 23: lesson 23, at the first level).
  * "How do I take a screenshot?" is a detour (DetourKey.astro): it opens the lesson that teaches it
  * (askAi › lesson) for the learner's device, and its end leads back to this very step.
  * A task done on a phone (a lesson for phones only, `onPhone`), read on a computer: the screen the
@@ -54,9 +59,11 @@ interface Props {
   sensitive?: boolean;
   /** A task done on a phone: the question in words that a computer gives the AI instead of a screenshot. */
   phoneAsk?: string;
+  /** A lesson before the screenshot lesson: the question in words that stands in for the screenshot route. */
+  wordsAsk?: string;
   labelLang?: string;
 }
-const { lang, printHref, from, position, title, ask, stepHelp = false, sensitive = false, phoneAsk, labelLang } = Astro.props;
+const { lang, printHref, from, position, title, ask, stepHelp = false, sensitive = false, phoneAsk, wordsAsk, labelLang } = Astro.props;
 const t = makeT(lang);
 /** The AI route, unless the screen holds a secret. */
 const ai = sensitive ? undefined : loadConfig().askAi;
@@ -69,6 +76,8 @@ const how = ai?.lesson !== from.slug ? ai?.lesson : undefined;
  * which phone or computer they have.
  */
 const noShot = ai?.lesson === from.slug;
+/** Before the screenshot lesson: the question in words, in place of the screenshot route. */
+const words = noShot ? undefined : wordsAsk;
 ---
 <section id="help" class="help" aria-labelledby="help-title" data-help lang={lang}>
   <h2 id="help-title" tabindex="-1">{t(sensitive ? 'help.titleSafe' : 'help.title')}</h2>
@@ -80,8 +89,7 @@ const noShot = ai?.lesson === from.slug;
       </section>
     )
   }
-  {stepHelp && ai && <h3 class="help-or">{t('help.askAi')}</h3>}
-  {stepHelp && sensitive && <h3 class="help-or">{t('help.askPerson')}</h3>}
+  {stepHelp && (ai || sensitive) && <h3 class="help-or">{t('help.notClear')}</h3>}
   {
     sensitive && (
       <div class="help-secret" data-help-secret>
@@ -109,8 +117,24 @@ const noShot = ai?.lesson === from.slug;
     )
   }
   {
-    ai && !noShot && (
-      <ol class="help-ai" data-help-way={phoneAsk ? 'shot' : undefined}>
+    ai && words && (
+      <ol class="help-ai" data-help-words data-help-way={phoneAsk ? 'here' : undefined}>
+        <li>
+          <p>{t('help.askWords')}</p>
+          <PromptCopy text={words} lang={lang} textLang={lang} id="prompt-help" />
+        </li>
+        <li>
+          <p>{t('help.openAiWords', { name: ai.name })}</p>
+          <a class="button button-secondary" href={ai.url} target="_blank" rel="noopener">
+            {t('help.openKey', { name: ai.name })}<ExternalLink class="icon" /><span class="visually-hidden"> {t('open.newTab')}</span>
+          </a>
+        </li>
+      </ol>
+    )
+  }
+  {
+    ai && !noShot && !words && (
+      <ol class="help-ai" data-help-way={phoneAsk ? 'here' : undefined}>
         <li>
           <p>{t('help.shot')}</p>
           {/* The device in hand's buttons, by whose steps the browser follows: an iPad's are an iPhone's,

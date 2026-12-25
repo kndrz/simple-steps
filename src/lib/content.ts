@@ -363,6 +363,19 @@ export async function isDetourTarget(lang: string, slug: string): Promise<boolea
 }
 
 /**
+ * A lesson the walking order puts before the one "Stuck?" teaches the screenshot in (site.config.yaml ›
+ * askAi › lesson): its learner may not have met a screenshot yet, so its "Stuck?" asks the AI in words
+ * (src/components/HelpPanel.astro; walkthrough round 23: lesson 23, at the first level, began with one).
+ */
+export async function beforeScreenshot(lang: string, slug: string): Promise<boolean> {
+  const shot = loadConfig().askAi?.lesson;
+  if (!shot) return false;
+  const path = (await lessonsFor(lang)).map((l) => l.slug);
+  const at = path.indexOf(slug);
+  return at !== -1 && at < path.indexOf(shot);
+}
+
+/**
  * Every lesson with a page in one language, in the walking order, as starting needs to know it
  * (src/lib/start.ts: the lesson "Start here" opens, the tasks of the start question).
  */

@@ -86,6 +86,9 @@ askAi` with the screenshot added, then a ready question that names the lesson an
 the question is copied on a computer, whose screenshot keys put it on the clipboard. A phone (an
 iPad too) copies the question first, before the AI app opens, so the learner need not come back
 from the app for it; without JavaScript the sheet shows the computer's order, which works on either.
+In a lesson the walking order puts before the screenshot lesson (`askAi › lesson`) the learner may
+not know screenshots yet, so the move is in words: the ready question (`help.askTextWords`;
+`help.askTextWordsRead` on a step to read), then the AI app, which asks what the screen shows.
 
 A step whose screen holds a secret (a password, a PIN, a code to confirm with, a bank, a card) says
 `sensitive: true` (or the whole lesson does; a step of such a lesson may say `false`). "Stuck?"
@@ -1099,7 +1102,8 @@ detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
 - Where they were is kept in this tab only (`sessionStorage`, [security model](SECURITY-MODEL.md)).
   With storage switched off the key still opens the lesson, without the way back.
 - "Stuck?" on every step does the same for the screenshot: "How do I take a screenshot?" opens
-  `site.config.yaml › askAi › lesson` (not on that lesson's own steps).
+  `site.config.yaml › askAi › lesson` (not on that lesson's own steps, nor before it in the walking
+  order, where "Stuck?" asks the AI in words).
 - Back on the step by the key back, the step says so once, with the next move: after a step's own
   key, to use here what was just learnt (`player.detourHome`); after "Stuck?", to take the
   screenshot and press "Stuck?" again (`player.detourHomeHelp`).

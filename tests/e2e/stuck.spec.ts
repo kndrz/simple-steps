@@ -107,7 +107,9 @@ const withTip = steps.find(
     !html(p).includes('data-step-way') &&
     !html(p).includes('data-help-secret') &&
     // A task done on a phone: read on a computer, "Stuck?" asks the AI in words (its own test below).
-    !html(p).includes('data-help-way'),
+    !html(p).includes('data-help-way') &&
+    // A lesson before the screenshot lesson asks in words too (its own test below).
+    !html(p).includes('data-help-words'),
 );
 
 test('"Stuck?": the step\'s own help first (its tip), then ask AI (a screenshot on this device, the ready question to copy, the AI app), then a person', async ({
@@ -125,7 +127,8 @@ test('"Stuck?": the step\'s own help first (its tip), then ask AI (a screenshot 
   const sheet = page.getByRole('dialog', { name: t('help.title') });
   await expect(sheet).toBeVisible();
   // In this order: the step's own help, ask AI (when the site names an AI app), a person.
-  await expect(sheet.locator('h3')).toHaveText([t('help.inStep'), ...(config.askAi ? [t('help.askAi')] : []), t('help.person')]);
+  // The title names the way, so after the step's own help a plain "Still not clear?" (walkthrough round 23).
+  await expect(sheet.locator('h3')).toHaveText([t('help.inStep'), ...(config.askAi ? [t('help.notClear')] : []), t('help.person')]);
   await expect(sheet.locator('.help-step .note-tip')).toBeVisible();
   if (config.askAi) {
     // The screenshot: this device's way only (Pixel 7: Android; Desktop Chrome: a computer).
@@ -288,7 +291,10 @@ test('a task done on a phone, read on a computer: "Stuck?" asks the AI in words,
     return platforms.length > 0 && platforms.every((x) => x === 'android' || x === 'iphone');
   };
   test.skip(!steps.some(({ id }) => forPhones(id)), 'no lesson for phones only');
-  const phone = steps.filter(({ p }) => langOf(p) === config.defaultLocale && html(p).includes('data-help-way="words"'));
+  // Not before the screenshot lesson: there a phone asks in words too (its own test below).
+  const phone = steps.filter(
+    ({ p }) => langOf(p) === config.defaultLocale && html(p).includes('data-help-way="words"') && !html(p).includes('data-help-words'),
+  );
   expect(phone.length, 'a lesson for phones only has steps whose "Stuck?" asks in words on a computer').toBeGreaterThan(0);
   // One with a tip (its "In this step" keeps it) and one without (on a computer it has nothing left to show).
   const tipped = phone.find(({ p }) => tipOf(p));
@@ -301,7 +307,7 @@ test('a task done on a phone, read on a computer: "Stuck?" asks the AI in words,
     await openStuck(page);
     const sheet = page.locator('[data-help]');
     const words = sheet.locator('[data-help-way="words"]');
-    const shot = sheet.locator('[data-help-way="shot"]');
+    const shot = sheet.locator('[data-help-way="here"]');
     if (desktop) {
       await expect(words, one.p).toBeVisible();
       await expect(shot, one.p).toBeHidden();
@@ -312,7 +318,7 @@ test('a task done on a phone, read on a computer: "Stuck?" asks the AI in words,
       await expect(sheet.getByText(t('help.shotOn.computer'))).toBeHidden();
       // "In this step" only with something in it: the tip, else no heading over nothing (review of PR 210).
       await expect(sheet.locator('h3:visible')).toHaveText(
-        one === tipped ? [t('help.inStep'), t('help.askAi'), t('help.person')] : [t('help.person')],
+        one === tipped ? [t('help.inStep'), t('help.notClear'), t('help.person')] : [t('help.person')],
       );
     } else {
       await expect(shot, one.p).toBeVisible();
@@ -320,6 +326,65 @@ test('a task done on a phone, read on a computer: "Stuck?" asks the AI in words,
       await expect(sheet.locator('.help-shot-how [data-for="android"]')).toHaveText(t('help.shotOn.android'));
       if (partsOf(html(one.p)).inStep !== undefined) await expect(sheet.locator('h3:visible').first()).toHaveText(t('help.inStep'));
     }
+  }
+});
+
+/** The walking order of the lessons with steps, as the lesson list hands it to its script (src/lib/content.ts › walkFor). */
+function walkOrder(): string[] {
+  const attr = html('lessons/').match(/data-walk="([^"]*)"/)?.[1] ?? '[]';
+  return (JSON.parse(attr.replaceAll('&quot;', '"').replaceAll('&#34;', '"').replaceAll('&amp;', '&')) as { id: string }[]).map(
+    (l) => l.id,
+  );
+}
+
+test('a lesson before the screenshot lesson: "Stuck?" asks the AI in words, with no screenshot to take yet; the lessons after it keep the screenshot', async ({
+  page,
+}, info) => {
+  const ai = config.askAi;
+  test.skip(!ai, 'the site names no AI app');
+  const desktop = info.project.name === 'desktop';
+  const walk = walkOrder();
+  const at = ai?.lesson ? walk.indexOf(ai.lesson) : -1;
+  test.skip(at < 1, 'no screenshot lesson, or no lesson comes before it');
+  // In words exactly in the lessons the walking order puts before it (walkthrough round 23: lesson 23,
+  // at the first level, began with a screenshot), wherever "Stuck?" has an AI route.
+  const withAi = steps.filter(({ p }) => langOf(p) === config.defaultLocale && html(p).includes('class="help-ai"'));
+  const inWords = new Set(withAi.filter(({ p }) => html(p).includes('data-help-words')).map(({ id }) => id));
+  const before = new Set(walk.slice(0, at).filter((id) => withAi.some((s) => s.id === id)));
+  expect([...inWords].sort(), 'the lessons whose "Stuck?" asks the AI in words').toEqual([...before].sort());
+  // On a step of one: the ready question in words, then the AI app, which asks what it needs to know.
+  const one = withAi.find(
+    ({ p }) => html(p).includes('data-help-words') && !html(p).includes('data-help-way') && html(p).includes('class="player-body"'),
+  );
+  test.skip(!one, 'no such step any device does itself');
+  await page.goto(one!.p);
+  const title = (await page.locator('.player-head h1').innerText()).trim();
+  const lesson = (await page.locator('.player-head .lesson-name').innerText()).trim();
+  await openStuck(page);
+  const sheet = page.locator('[data-help]');
+  const route = sheet.locator('[data-help-words]');
+  await expect(route).toBeVisible();
+  // No screenshot to take, and no detour to the lesson that teaches it.
+  await expect(sheet.locator('.help-shot-how')).toHaveCount(0);
+  await expect(sheet.getByText(t('help.shotHow'))).toHaveCount(0);
+  const kind = lessonOf(config.defaultLocale, one!.id)?.steps?.[one!.n - 1]?.kind;
+  await expect(route.locator('[data-prompt-text]')).toHaveText(
+    t(kind === 'do' ? 'help.askTextWords' : 'help.askTextWordsRead', { lesson, step: title }),
+  );
+  const order = await route
+    .locator('li')
+    .evaluateAll((items) =>
+      items.map((li) => (li.querySelector('a[target="_blank"]') ? 'open' : li.querySelector('[data-prompt-copy]') ? 'copy' : 'other')),
+    );
+  expect(order, 'the question first, then the AI app').toEqual(['copy', 'open']);
+  await expect(route.getByRole('link', { name: t('help.openKey', { name: ai!.name }) })).toHaveAttribute('href', ai!.url);
+  // A phone's task among them (lesson 24, the camera): a computer asks in words about the phone, a phone in its own words.
+  const phoneTask = withAi.find(({ p }) => html(p).includes('data-help-words') && html(p).includes('data-help-way="words"'));
+  if (phoneTask) {
+    await page.goto(phoneTask.p);
+    await openStuck(page);
+    await expect(sheet.locator('[data-help-way="words"]'), phoneTask.p).toBeVisible({ visible: desktop });
+    await expect(sheet.locator('[data-help-words]'), phoneTask.p).toBeVisible({ visible: !desktop });
   }
 });
 
@@ -350,7 +415,7 @@ test("an iPad does a phone's task itself: \"Stuck?\" keeps the screenshot there,
     let sheet = page.locator('[data-help]');
     let on = `${phoneTask!.p} read on ${name}`;
     await expect(sheet.locator('[data-help-way="words"]'), on).toBeVisible({ visible: words });
-    await expect(sheet.locator('[data-help-way="shot"]'), on).toBeVisible({ visible: !words });
+    await expect(sheet.locator('[data-help-way="here"]'), on).toBeVisible({ visible: !words });
     // The buttons to take the screenshot and the way to add it are the device in hand's: an iPad's
     // are an iPhone's, not the keyboard keys of the computer its tabs look like.
     await page.goto(own!.p);
