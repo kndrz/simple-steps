@@ -91,7 +91,7 @@ steps:
     kind: do
     away: true
     text: |
-      Po atsakymu spauskite du lapelius. Tada atverkite el. laišką ar pokalbį su tuo žmogumi, pvz., „Messenger“. Įklijuokite, pridėkite vardą ir išsiųskite.
+      Po atsakymu spauskite du lapelius. Tada atidarykite el. laišką ar pokalbį su tuo žmogumi, pavyzdžiui, „Messenger“. Įklijuokite, pridėkite vardą ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'

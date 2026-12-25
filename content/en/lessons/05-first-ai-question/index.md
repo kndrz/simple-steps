@@ -17,7 +17,7 @@
 #   language, signed out, and use that answer, shortened.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: "7cd6d804f0a8", practice: "ddef0bff3353"}
+translatedFrom: {lang: lt, source: "a34ad72a0a82", practice: "ddef0bff3353"}
 order: 5
 group: ai
 reviewed: 2026-12-23
@@ -86,7 +86,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: No menu? Tap the box once, then hold your finger on it again.
+    tip: No menu? Press the box once, then hold your finger on it again.
   - title: Ask the same thing
     kind: do
     only: [windows, mac, chromebook]

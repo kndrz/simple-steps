@@ -6,16 +6,18 @@
 #   apačioje „Print“ (su PDF – „Save“), šalia „Cancel“. „Edge“ – tas pats išdėstymas. „Mac“ („Safari“): „Printer“ viršuje,
 #   „Print“ apačioje dešinėje; macOS neturi lietuviškos sąsajos, todėl „Mac“ žingsnis sako angliškai.
 # - Lietuviški „Chrome“ ir „Edge“ žodžiai („Spausdinti“, „Išsaugoti kaip PDF“, „Išsaugoti“, „Puslapiai“) paimti ne nuo
-#   tikro ekrano: todėl unverified.
+#   tikro ekrano: todėl unverified. 2026-12-25 su „Google“ „Chrome“ pagalba lietuviškai
+#   (https://support.google.com/chrome/answer/1069693?hl=lt) sutampa „Spausdinti“, „Išsaugoti“, „Išsaugoti kaip PDF“;
+#   „Puslapiai“, „Visi“, „Atšaukti“ ten neminimi.
 # Paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/print/*.svg); klavišų užrašai – kaip ant klaviatūros.
 id: 57-print
 status: published
-unverified: lietuviški naršyklių spausdinimo lango žodžiai paimti ne nuo tikro ekrano
+unverified: "„Spausdinti“, „Išsaugoti“ ir „Išsaugoti kaip PDF“ sutikrinti su „Chrome“ pagalba lietuviškai (2026-12-25); „Puslapiai“, „Visi“ ir „Atšaukti“ dar nepatvirtinti; nuo tikro ekrano niekas neperskaitė"
 order: 279
 group: device
 reviewed: 2026-12-25
 title: Atsispausdinkite dokumentą
-summary: Reikia popierinės sąskaitos, bilieto ar prašymo? Kompiuteryje du klavišai atveria spausdinimą beveik bet kurioje programoje.
+summary: Reikia popierinės sąskaitos, bilieto ar prašymo? Kompiuteryje du klavišai atidaro spausdinimą beveik bet kurioje programoje.
 minutes: 3
 recipe: how-to
 level: everyday

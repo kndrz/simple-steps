@@ -15,7 +15,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/new-phone/*.svg).
 id: 63-new-phone
 status: published
-unverified: lietuviški telefonų žodžiai paimti iš pagalbos puslapių, ne nuo tikro ekrano
+unverified: "„Android“ žodžiai („Pradėti“, „Nėra laido“, „Kitas“, „Kopijuoti“) ir „iPhone“ programų vardai – iš oficialių „Google“ ir „Apple“ pagalbos puslapių lietuviškai (2026-12-25); niekas neperkėlė tikrų telefonų"
 order: 290
 group: device
 reviewed: 2026-12-25
@@ -56,7 +56,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Įjunkite naująjį, paspauskite „Pradėti“ ir prisijunkite prie „Wi-Fi“. Paklaus laido? Paspauskite **Nėra laido** (1), tada „Kitas“ ir įveskite senojo kodą. „Samsung“ rodo QR kodą? Nuskenuokite jį senuoju.
+    text: Įjunkite naująjį, paspauskite „Pradėti“ ir prisijunkite prie „Wi-Fi“. Paklaus laido? Paspauskite **Nėra laido** (1), tada „Kitas“ ir įveskite senojo kodą. „Samsung“ rodo QR kodą? Nuskaitykite jį senuoju.
     image:
       src: media/shared/new-phone/android-no-cable.svg
       alt: 'Naujo telefono nustatymo langas su kištuko paveikslėliu. 1 – apačioje kairėje apibrėžtas mygtukas be rėmelio.'
