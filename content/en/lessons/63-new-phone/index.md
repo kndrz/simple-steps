@@ -15,7 +15,7 @@
 id: 63-new-phone
 status: published
 countryChecked: [step 7 warning]
-translatedFrom: {lang: lt, source: "0dc232427c54", practice: "82f612e69d62"}
+translatedFrom: {lang: lt, source: "395dcd9e9fed", practice: "82f612e69d62"}
 unverified: the phone words come from help pages, not from a real screen
 order: 290
 group: device
@@ -55,7 +55,7 @@ steps:
   - title: Turn on the new one
     kind: do
     only: [android]
-    away: none
+    away: true
     text: Turn on the new one, press “Start” and join Wi-Fi. Asked for a cable? Press **No cable?** (1), then “Next”, and type the old code. A Samsung shows a QR code? Scan it with the old one.
     image:
       src: media/shared/new-phone/android-no-cable.svg
@@ -65,7 +65,7 @@ steps:
   - title: Turn on the new one
     kind: do
     only: [iphone]
-    away: none
+    away: true
     text: 'Unlock the old phone and turn on the new one beside it. On the old one, press the blue button (1). Its camera opens: hold the old phone over the blue pattern on the new one. Then type the old code there.'
     image:
       src: media/shared/new-phone/iphone-old-card.svg
@@ -74,7 +74,7 @@ steps:
   - title: Copy and wait
     kind: do
     only: [android]
-    away: none
+    away: true
     text: A window pops up on the old one. Press **Next** and check that the codes on both match. Then **Copy** (1). Asked what to copy? Leave everything ticked and go on. Wait until it is done, the phones side by side, on the charger.
     image:
       src: media/shared/new-phone/android-copy.svg
@@ -97,7 +97,7 @@ steps:
     image:
       src: media/shared/new-phone/new-home-check.svg
       alt: 'The new phone’s home screen. 1: the first two apps, photos and contacts, circled.'
-    warning: Bank and ID apps often need setting up again on the new phone, with the old one’s help. Don’t wipe the old one until they work, and for a few weeks after.
+    warning: Bank and ID apps often need setting up again, with the old phone’s help. Keep the old one until they work, and a few weeks more.
     tip: Pair headphones and a watch again.
 ---
 Before you give away or sell the old phone, wipe it. A separate lesson will cover that.

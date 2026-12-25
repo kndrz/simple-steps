@@ -54,7 +54,7 @@ steps:
   - title: Įjunkite naująjį
     kind: do
     only: [android]
-    away: none
+    away: true
     text: Įjunkite naująjį, paspauskite „Pradėti“ ir prisijunkite prie „Wi-Fi“. Paklaus laido? Paspauskite **Nėra laido** (1), tada „Kitas“ ir įveskite senojo kodą. „Samsung“ rodo QR kodą? Nuskenuokite jį senuoju.
     image:
       src: media/shared/new-phone/android-no-cable.svg
@@ -64,7 +64,7 @@ steps:
   - title: Įjunkite naująjį
     kind: do
     only: [iphone]
-    away: none
+    away: true
     text: Atrakinkite senąjį ir šalia įjunkite naująjį. Senajame paspauskite iššokusio lango mygtuką (1). Laikykite senąjį virš mėlyno debesėlio naujajame, tada ten įveskite senojo kodą.
     image:
       src: media/shared/new-phone/iphone-old-card.svg
@@ -73,7 +73,7 @@ steps:
   - title: Perkelkite ir palaukite
     kind: do
     only: [android]
-    away: none
+    away: true
     text: Senajame iššoks langas. Paspauskite **Kitas** ir patikrinkite, ar kodai abiejuose sutampa. Tada **Kopijuoti** (1). Paklaus, ką kopijuoti? Palikite viską pažymėtą ir tęskite. Palaukite, kol baigs – telefonai šalia, prie įkroviklio.
     image:
       src: media/shared/new-phone/android-copy.svg
