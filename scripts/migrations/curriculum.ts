@@ -168,6 +168,7 @@ export const UPSTREAM: Record<string, Tags> = {
     uses: ['type-text'],
     platforms: ['android', 'iphone'],
   },
+  '44-scan-qr': { level: 'everyday', group: 'device', teaches: ['scan-qr'], uses: ['take-photo'], platforms: ['android', 'iphone'] },
 };
 
 /** The old three levels → the new four (a fork's own lessons). */
