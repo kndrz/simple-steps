@@ -6,7 +6,7 @@ check:
   - question: Šiandien gruodžio 14-oji. Ieškote akių gydytojo savo savivaldybėje. Laikai tokie. Ką darote?
     image:
       src: media/shared/services/doctor-rows.svg
-      alt: 'Registracijos svetainė telefone, dešinėje padidintas sąrašas. Eilutėse – datos ir laikai: pirmoji 01-14 08:20, paskutinė 01-22 15:30.'
+      alt: 'Registracijos svetainė telefone, dešinėje padidintas sąrašas. Eilutėse – datos ir laikai: pirmoji 2027-01-14 08:20, paskutinė 2027-01-22 15:30.'
     answers:
       - text: Paieškoje pasirenku gretimą savivaldybę.
         right: true

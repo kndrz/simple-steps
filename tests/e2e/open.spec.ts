@@ -30,6 +30,15 @@ interface OpenStep {
   order?: number;
 }
 
+/**
+ * An `open:` as the build shows it: one with `site:` opens the country's own website where
+ * site.config.yaml › countrySites has it (src/lib/lesson-versions.ts › withCountrySites).
+ */
+function asBuilt(open: any): any {
+  const own = typeof open === 'object' && open?.site ? config.countrySites?.[open.site as 'doctorBooking'] : undefined;
+  return own ? { url: own.url, label: own.label, name: own.name } : open;
+}
+
 /** Every built step page whose step has `open:`, with what the lesson says it opens. */
 function openSteps(): OpenStep[] {
   const found: OpenStep[] = [];
@@ -47,6 +56,7 @@ function openSteps(): OpenStep[] {
     }
     const step = parse(source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '')?.steps?.[Number(m[2]) - 1];
     if (!step?.open) continue;
+    step.open = asBuilt(step.open);
     const url: string = typeof step.open === 'string' ? step.open : step.open.url;
     const address: string = (typeof step.open === 'string' ? undefined : step.open.label) ?? new URL(url).hostname.replace(/^www\./, '');
     const name: string | undefined = typeof step.open === 'string' ? undefined : step.open.name;
@@ -194,7 +204,7 @@ function openCovers(): OpenStep[] {
     } catch {
       continue;
     }
-    const open = parse(source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '')?.open;
+    const open = asBuilt(parse(source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '')?.open);
     if (!open) continue;
     const url: string = typeof open === 'string' ? open : open.url;
     const address: string = (typeof open === 'string' ? undefined : open.label) ?? new URL(url).hostname.replace(/^www\./, '');

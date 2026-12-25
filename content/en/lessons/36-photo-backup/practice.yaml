@@ -3,7 +3,7 @@ check:
     answers:
       - text: They are gone with the phone.
         why: They are not. The copies were in your account, not only on the phone.
-      - text: On a new phone I sign in to the same account, and they are there.
+      - text: On a new phone I sign in to the same account, and they come back.
         right: true
         why: That is what the backup is for. The photos come back by themselves.
       - text: They stayed on the SIM card.
