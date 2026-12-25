@@ -691,7 +691,8 @@
   outline: 0.2rem solid var(--focus);
   outline-offset: 0.4rem;
 }
-.lesson-list .lesson-card :is(h2, h3) a:focus-visible::after {
+/* Only where the card draws it (a browser with :has()): an older one keeps the link's own ring. */
+.lesson-list .lesson-card:has(> :is(h2, h3) a:focus-visible) :is(h2, h3) a:focus-visible::after {
   outline: none;
 }
 .lesson-card p {
