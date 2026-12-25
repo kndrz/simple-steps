@@ -72,9 +72,9 @@ steps:
         why: Pokalbiai lieka, galite tęsti.
         good: true
   - title: Prisijunkite su „Google“
-    sensitive: true
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
+    sensitive: true
     text: |
       Prie „ChatGPT“ prisijunkite ta pačia „Google“ paskyra, kaip prie „Gmail“.
     there: Ten spauskite **Prisijungti** (1), **Tęsti su „Google“** (2) ir pasirinkite savo paskyrą.

@@ -49,9 +49,9 @@ steps:
       alt: 'Du telefonai. 1 – laiške apie užsakymą apibrėžtas mėlynas mygtukas. Paskui puslapis su siuntos keliu: trys žali taškai ir vienas tuščias.'
     tip: Laiško neradote? Parduotuvės svetainėje atidarykite savo užsakymus. Siuntos dar nėra? Grįžkite prie šios pamokos, kai ji atkeliaus.
   - title: Raskite kodą
-    sensitive: true
     kind: do
     away: true
+    sensitive: true
     text: |
       Atidarykite žinutes arba el. paštą. Žinutėje iš siuntų tarnybos rasite paštomato adresą ir kodą (1). Su telefonu eikite prie to paštomato.
     image:
@@ -61,9 +61,9 @@ steps:
     tip: Siunta paštomate laukia tik kelias dienas. Kiek, parašyta žinutėje.
     warning: 'Žinutė su nuoroda prašo sumokėti ar įvesti kortelę? Nespauskite – tai sukčiai.'
   - title: Atidarykite dureles
-    sensitive: true
     kind: do
     away: none
+    sensitive: true
     text: |
       Prie paštomato paspauskite mygtuką siuntai atsiimti (1). Įveskite kodą iš žinutės (2). Atsidarys durelės: paimkite siuntą ir jas uždarykite.
     image:
