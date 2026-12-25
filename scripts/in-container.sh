@@ -63,7 +63,7 @@ args=(run --rm --init --pull=never
   --shm-size=1g
   # Settings the scripts read, passed only when set on the host (GITHUB_REPOSITORY: the fork test
   # never skips in upstream's own CI, scripts/lib/fork-steps.mjs).
-  -e CI -e GITHUB_ACTIONS -e GITHUB_REPOSITORY -e NOINDEX -e SITE_CONFIG -e PW_PORT)
+  -e CI -e GITHUB_ACTIONS -e GITHUB_REPOSITORY -e NOINDEX -e SITE_CONFIG -e PW_PORT -e PW_WORKERS)
 # An empty tmpfs hides a host node_modules (maybe built for another OS); the entrypoint fills it
 # with links to the image's dependencies. Podman would copy the host's in first (tmpcopyup): off.
 tmpfs=/work/node_modules:rw,exec,mode=1777
