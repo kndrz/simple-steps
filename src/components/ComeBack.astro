@@ -17,6 +17,7 @@
  */
 import AppWindowPlus from '@lucide/astro/icons/app-window-plus';
 import { makeT } from '../lib/i18n';
+import type { BackFamily } from '../lib/open-link';
 
 interface Props {
   lang: string;
@@ -26,11 +27,18 @@ interface Props {
   how: boolean;
   /** The task is done on a phone (src/components/Player.astro › phonesOnly): read on a computer, the card has nothing to say, "Do this on your phone" does (src/scripts/come-back.ts). */
   phoneTask?: boolean;
+  /**
+   * The step is on one device's own path (`/android/…`, `/iphone/…`, a computer's `/windows/…`): that
+   * path, by its way back (src/lib/open-link.ts › backFamily). Read on a browser that follows another
+   * path (src/scripts/open-link.ts › pathOf), the task is done on that other device and the lesson
+   * stays open where it is read: the card has nothing to say (src/scripts/come-back.ts).
+   */
+  path?: BackFamily;
 }
-const { lang, labelLang, how, phoneTask = false } = Astro.props;
+const { lang, labelLang, how, phoneTask = false, path } = Astro.props;
 const t = makeT(lang);
 ---
-<div class="come-back" role="note" aria-labelledby="come-back-text" lang={labelLang} data-come-back data-phone-task={phoneTask ? '' : undefined} hidden>
+<div class="come-back" role="note" aria-labelledby="come-back-text" lang={labelLang} data-come-back data-phone-task={phoneTask ? '' : undefined} data-path={path} hidden>
   <p class="come-back-title">
     <AppWindowPlus class="icon" />
     <span id="come-back-text">{t('comeBack.text')}</span>

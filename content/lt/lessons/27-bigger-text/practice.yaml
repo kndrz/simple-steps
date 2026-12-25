@@ -1,94 +1,37 @@
-# „Išbandykite“ ir „Pasitikrinkite“ 27 pamokai (docs/LESSONS.md, „Try it“).
-# Praktika ta pati „Android“ telefonui ir „iPhone“: rasti eilutę apie ekraną, tada eilutę apie raidžių dydį. Žodžiai
-# – pačių sistemų, kur jie sutampa („Android“: packages/apps/Settings, values-lt/strings.xml; „iPhone“: iOS 26.7.1,
-# applelocalization.com): Wi-Fi, Pranešimai, Akumuliatorius ir Ekranas – „iPhone“ eilutės „Ekranas ir šviesumas“
-# pradžia, tada „iPhone“ Teksto dydis. Kiekvienos eilutės kito telefono žodį pasako atsakymas („Android“:
-# Šrifto dydis).
-# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:) ir icon:. Eilučių pavadinimus
-# imkite iš tų pačių šaltinių. Slankiklio kopijoje nėra (jo vietoje – eilutė Dydis), todėl paskutinė užduotis – klausimas.
-try:
-  step: 1
-  screen: settings
-  words:
-    pages:
-      - id: settings
-        title: Nustatymai
-        rows:
-          - id: wifi
-            name: Wi-Fi
-            icon: wifi
-          - id: notifications
-            name: Pranešimai
-            icon: bell
-          - id: display
-            name: Ekranas
-            icon: sun
-          - id: battery
-            name: Akumuliatorius
-            icon: battery
-      - id: display-page
-        title: Ekranas
-        rows:
-          - id: text-size
-            name: Teksto dydis
-            icon: a-large-small
-      - id: size-page
-        title: Teksto dydis
-        rows:
-          - id: size
-            name: Dydis
-            value: Mažas
-  tasks:
-    - do: tap
-      target: display
-      show: settings
-      ask: Raidės šiame telefone per mažos. Paspauskite eilutę apie ekraną – **Ekranas**.
-      feedback:
-        right: Atsivėrė puslapis apie ekraną. „iPhone“ telefone ši eilutė – **Ekranas ir šviesumas**.
-        again: Ieškokite eilutės su saule – **Ekranas**.
-        hint: Tai trečioji eilutė, su saule.
-    - do: tap
-      target: text-size
-      show: display-page
-      ask: Paspauskite eilutę apie raidžių dydį – **Teksto dydis**.
-      feedback:
-        right: Atsivėrė raidžių dydis. „Android“ telefone ši eilutė – **Šrifto dydis**.
-        again: Ieškokite eilutės su dviem raidėmis A.
-        hint: Tai vienintelė eilutė šiame puslapyje, su dviem raidėmis A.
-    - do: choose
-      show: size-page
-      ask: Tikrame telefone čia yra slankiklis. Į kurią pusę jį trauksite, kad raidės padidėtų?
-      options:
-        - text: Į dešinę.
-          right: true
-        - text: Į kairę.
-      feedback:
-        right: Į dešinę raidės didėja, į kairę – mažėja.
-        again: Slankiklio kairėje raidės mažos, dešinėje – didelės.
-        hint: Traukite link didelių raidžių, į dešinę.
-  done:
-    text: 'Radote raidžių dydį. Toliau – tikrai, jūsų telefone: atidarykite programėlę **Nustatymai**.'
-    show: size-page
-
+# „Try it“ ekrano nėra: raides mokinys didina tikrame telefone (2 ir 3 žingsniai).
+# „Pasitikrinkite“ 27 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): klausimai duoda naują pavyzdį ir
+# prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. Eilučių pavadinimus
+# imkite iš tų pačių šaltinių kaip pamokoje. 2 klausimas: paieškai užtenka žodžio „dydis“ – jis yra ir „Android“
+# eilutėje „Šrifto dydis“, ir „iPhone“ eilutėje „Teksto dydis“ (tikrame telefone nebandyta). 3 klausimas – pamokos
+# pabaigos sakinys: kelios programėlės dydį renkasi pačios (Google pagalba, žr. index.md).
 check:
-  - question: Padidinote raides, bet dabar jos per didelės – žinutė nebetelpa į ekraną. Ką darote?
+  - question: Padidinote raides, bet žinutė nebetelpa į ekraną. Ką darote?
     image:
       src: media/shared/basics/text-size-slider.svg
       alt: 'Du telefonai su slankikliu tarp mažos ir didelės raidės A. Kairėje raidės mažos, slankiklio rutuliukas apibrėžtas. Dešinėje rutuliukas nutemptas į dešinę, raidės didelės.'
     answers:
-      - text: Tą patį slankiklį patraukiu šiek tiek į kairę.
+      - text: Tą patį slankiklį patraukiu į kairę.
         right: true
         why: Slankiklis veikia į abi puses. Sustokite ten, kur skaityti patogu.
       - text: Nieko. Padidintų raidžių sumažinti nebegalima.
         why: Galima. Tas pats slankiklis traukiamas į abi puses.
       - text: Išjungiu ir vėl įjungiu telefoną.
         why: Tai nieko nepakeis. Raidžių dydį nustato slankiklis nustatymuose.
-  - question: Raidžių dydį pakeitėte nustatymuose. Kur raidės dabar didesnės?
+  - question: Kaimyno telefone nustatymai atrodo visai kitaip. Kaip rasite raidžių dydį?
     answers:
-      - text: Žinutėse, nustatymuose ir daugumoje programėlių.
+      - text: Nustatymuose paspaudžiu paiešką ir parašau „dydis“.
         right: true
-        why: Nustatymas galioja visam telefonui. Tik kelios programėlės dydį pasirenka pačios.
-      - text: Tik nustatymuose.
-        why: Nustatymuose dydį tik pakeičiate. Jis galioja ir žinutėse, ir daugumoje programėlių.
-      - text: Tik šioje svetainėje.
-        why: Svetainė čia niekuo dėta. Dydį pakeitėte visam telefonui.
+        why: Paieška randa eilutę, kad ir kaip gamintojas sudėliojo nustatymus.
+      - text: Spaudau eilutes iš eilės, kol rasiu.
+        why: Taip ilgai ir lengva pasiklysti. Paieška randa eilutę iš karto.
+      - text: Niekaip. Kiekvienam telefonui reikia savo pamokos.
+        why: Nereikia. Paieška nustatymuose veikia beveik kiekviename telefone.
+  - question: Raidės padidėjo žinutėse, bet vienoje programėlėje liko mažos. Ką tai reiškia?
+    answers:
+      - text: Ta programėlė raidžių dydį pasirenka pati.
+        right: true
+        why: Taip būna. Dauguma programėlių paiso nustatymo, kelios – ne.
+      - text: Nustatymas neišsisaugojo, reikia viską daryti iš naujo.
+        why: Išsisaugojo – žinutėse raidės jau didesnės. Kartoti nereikia.
+      - text: Telefonas per senas didelėms raidėms.
+        why: Ne. Jei kitur raidės padidėjo, telefonas tai moka.

@@ -29,7 +29,7 @@ try:
           right: You are back in the lesson.
           again: Look for the tab with this website's icon.
           hint: It is the first tab.
-    done: { text: 'This way always brings you back. Now do it for real: press **Open wikipedia.org**, then come back here.', show: lesson }
+    done: { text: 'This way always brings you back. Now in your real browser: press **Open wikipedia.org**, then come back here.', show: lesson }
   # iPhone (9): Safari's ⋯, All Tabs, then the open tabs side by side.
   - step: 9
     screen: tabs
@@ -66,7 +66,7 @@ try:
           right: You are back in the lesson.
           again: Look for the tab with this website's icon.
           hint: It is the first tab.
-    done: { text: 'This way always brings you back. Now do it for real: press **Open wikipedia.org**, then come back here.', show: lesson }
+    done: { text: 'This way always brings you back. Now in your real browser: press **Open wikipedia.org**, then come back here.', show: lesson }
   # iPhone with Chrome, Firefox or Edge (9, browser: iphoneOther): the tabs square in the bar at the bottom.
   - step: 9
     browser: iphoneOther
@@ -83,8 +83,8 @@ try:
         ask: Wikipedia opened. Press the tabs square.
         feedback:
           right: You see every open tab.
-          again: The square is at the bottom, next to the address bar.
-          hint: It is the small square right of the address.
+          again: The square is at the bottom, in the row of buttons.
+          hint: It is the small square between the plus and the three dots.
       - do: tap
         target: lesson
         show: grid
@@ -95,7 +95,7 @@ try:
           right: You are back in the lesson.
           again: Look for the tab with this website's icon.
           hint: It is the first tab.
-    done: { text: 'This way always brings you back. Now do it for real: press **Open wikipedia.org**, then come back here.', show: lesson }
+    done: { text: 'This way always brings you back. Now in your real browser: press **Open wikipedia.org**, then come back here.', show: lesson }
   # A computer (10): the tabs along the top of the window.
   - step: 10
     screen: tabs
@@ -125,7 +125,7 @@ try:
           right: Wikipedia again. This is how you move between any tabs.
           again: Wikipedia's tab has a globe.
           hint: It is the second tab at the top.
-    done: { text: 'Now do it for real: press **Open wikipedia.org**, then come back here with its tab.', show: lesson }
+    done: { text: 'Now in your real browser: press **Open wikipedia.org**, then come back here with its tab.', show: lesson }
 check:
   - question: You pressed **Open wikipedia.org** and the lesson is gone. Where is it?
     answers:

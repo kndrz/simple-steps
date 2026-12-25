@@ -46,7 +46,7 @@ const partsOf = (page: string) => {
   return { step, inStep: help.split('<section class="help-step"')[1]?.split('<h3 class="help-or">')[0] };
 };
 
-test('every step: the tip and the ways back wait first in "Stuck?" (In this step), nothing is lost; "If you opened another app" stays in sight after the words', () => {
+test('every step: the tip and the ways back wait first in "Stuck?" (In this step), nothing is lost; "If you opened another app" in sight after the words, or in "Stuck?" on a later step', () => {
   test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
   const misses: string[] = [];
   let helped = 0;
@@ -66,12 +66,16 @@ test('every step: the tip and the ways back wait first in "Stuck?" (In this step
     for (const [kind, pattern] of Object.entries(kinds)) {
       if (pattern.test(shown)) misses.push(`${p}: ${kind} stands in the step, not in "Stuck?"`);
     }
-    // Another app: its way back in the step, after the step's words and its warning, never in "Stuck?" only.
+    // Another app: its way back in the step, after the step's words and its warning, on the lesson's first
+    // step in another app; on the later ones in "Stuck?" (Player.astro › appInSight). Once, never both.
     // ("Do this on your phone", before the words of a step done on a phone, is not this line: src/components/WayBack.astro, phoneFirst.)
     const app = /class="way-back way-back-app"[^>]*data-way-back="app"/;
-    if (/data-way-back="app"/.test(inStep ?? '')) misses.push(`${p}: "If you opened another app" waits in "Stuck?"`);
+    const folded = /data-way-back="app"/.test(inStep ?? '');
     const at = shown.search(app);
-    if (at >= 0) {
+    if (folded && at >= 0) misses.push(`${p}: "If you opened another app" both in the step and in "Stuck?"`);
+    if (folded) {
+      // in "Stuck?": nothing more to check of the line
+    } else if (at >= 0) {
       if (at < shown.indexOf('class="step-text"') || at < shown.indexOf('class="note note-warning"'))
         misses.push(`${p}: "If you opened another app" stands before the step's words`);
     }

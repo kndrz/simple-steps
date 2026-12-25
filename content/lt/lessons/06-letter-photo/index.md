@@ -39,7 +39,7 @@ short:
   - Nufotografuokite lapą, kurio nesuprantate.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** ir pasirinkite nuotrauką.
   - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'
-  - Ką reiškia neaiškus žodis, paklauskite tame pačiame pokalbyje.
+  - Nesuprantate žodžio? Paklauskite tame pačiame pokalbyje.
   - Datą ir sumą palyginkite su lapu. DI gali suklysti.
 open: https://chatgpt.com
 explain:
@@ -52,7 +52,7 @@ explain:
 steps:
   - title: 'Pažiūrėkite: laiškas ir paaiškinimas'
     kind: read
-    text: Štai ką DI atsakė apie laiško nuotrauką. Ką reiškia neaiškus žodis, galima paklausti tame pačiame pokalbyje.
+    text: Štai ką DI atsakė apie laiško nuotrauką. Nesuprantate žodžio? Paklauskite tame pačiame pokalbyje.
     example:
       app: ChatGPT
       got:

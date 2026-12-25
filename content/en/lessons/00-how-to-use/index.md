@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "75c1244ea919", practice: "9581b134d12a"}
+translatedFrom: {lang: lt, source: "75c1244ea919", practice: "656510eb2ac2"}
 order: 0
 reviewed: 2026-12-20
 group: internet
@@ -17,7 +17,7 @@ short:
   - Picture too small? Press it and it opens on the whole screen.
   - Stuck? Press **Stuck?** at the top. It has a ready question for AI, or sends the step to a person.
   - The website remembers where you stopped. No account needed.
-  - You can't break anything here. Press freely.
+  - Nothing here can break. Press anything.
 explain:
   image: media/shared/explain/stepping-stones.svg
   alt: A person stands on a stepping stone in a stream. The two stones behind have green ticks. The stone under the person is yellow. One more stone and the far bank are ahead.
@@ -36,7 +36,7 @@ steps:
     image:
       src: media/en/00-how-to-use/1.webp
       alt: 'A screenshot of a lesson. Marked: 1, the step number and the circles; 2, the title of the step; 3, the “Back” and “Next” buttons at the bottom.'
-    tip: You can't break anything on this website. You can always go back.
+    tip: Nothing on this website can break. You can always go back.
   - title: The “Continue” and “Back” buttons
     kind: read
     text: |
@@ -79,7 +79,7 @@ steps:
     text: |
       At the top of the screen there is a **Stuck?** button.
 
-      It has help for this step and a ready question for AI. It can also send the step to a person.
+      It holds help for this step, a ready question for AI and a way to send the step to a person.
     image:
       src: media/en/00-how-to-use/6.webp
       alt: A screenshot of a lesson. An arrow points at the “Stuck?” button at the top right of the screen.

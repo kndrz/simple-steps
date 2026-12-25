@@ -10,6 +10,7 @@
     "addressWords": "address bar, web address, website address",
     "typeWords": "type, enter, press, tap, write",
     "appWords": "text message, sms, notification*",
+    "handWords": "pack, packing, packed, stick on, post office, by hand, the lid",
     "goWords": "open, go to, visit",
     "sameWords": "sms",
     "computerWords": "computer, computers, mouse, ctrl",
@@ -143,7 +144,7 @@
       "pickFile": "Or choose a file",
       "again": "Choose another",
       "paste": "On a computer, hold Ctrl and press V (on a Mac, Cmd and V).",
-      "done": "Here is your screenshot.",
+      "done": "Here is your screenshot. It worked!",
       "alt": "Your screenshot",
       "wrong": "That is not a picture. Take a screenshot first, then try again.",
       "note": "The picture is shown only here. It is not sent or saved anywhere."
@@ -152,6 +153,7 @@
     "stepOf": "Step\u00a0{n} of\u00a0{total}",
     "back": "Back",
     "next": "Continue",
+    "moreBelow": "More below: scroll down",
     "finish": "Finish",
     "replay": "Show me again",
     "tip": "Tip",
@@ -206,25 +208,25 @@
   },
   "wayBack": {
     "tab": {
-      "label": "To come back to this lesson,",
+      "label": "Back to this lesson:",
       "any": "switch to its tab.",
-      "android": "press {icon} and choose this lesson.",
+      "android": "press the tabs key {icon} and choose this lesson.",
       "iphone": "press {icon}, then “All Tabs” (or two squares), then this lesson.",
-      "iphoneOther": "press {icon} at the bottom, then choose this lesson.",
+      "iphoneOther": "press the tabs key {icon} at the bottom, then choose this lesson.",
       "computer": "press its tab at the top of the window."
     },
     "site": {
       "label": "Switch to the {site} tab:",
       "any": "choose it among the browser's tabs. Come back the same way: choose this lesson.",
-      "android": "press {icon} and choose it. Come back the same way: choose this lesson.",
+      "android": "press the tabs key {icon} and choose it. Come back the same way: choose this lesson.",
       "iphone": "press {icon} (or two squares), then “All Tabs” if you see it, and choose it. With the phone sideways, the tabs are at the top. Come back the same way: choose this lesson.",
-      "iphoneOther": "press {icon} at the bottom (phone sideways: at the top) and choose it. Come back the same way: choose this lesson.",
+      "iphoneOther": "press the tabs key {icon} at the bottom (phone sideways: at the top) and choose it. Come back the same way: choose this lesson.",
       "computer": "press its tab at the top of the window. Come back the same way: press this lesson's tab.",
       "short": "Work in the {site} tab.",
       "go": {
-        "android": "Press {icon} and choose that tab.",
-        "iphone": "Press {icon}, then “All Tabs”, then choose that tab.",
-        "iphoneOther": "Press {icon} at the bottom, then choose that tab."
+        "android": "Press the tabs key {icon} and choose it.",
+        "iphone": "Press {icon}, then “All Tabs” (or two squares), then choose it.",
+        "iphoneOther": "Press the tabs key {icon} at the bottom, then choose it."
       },
       "reopen": "Tab gone? Open {site} again"
     },
@@ -353,7 +355,7 @@
     "enter": "Enter",
     "hint": "Show me a hint",
     "right": "Right.",
-    "again": "Not there. Try again.",
+    "again": "Not there yet.",
     "close": "Almost.",
     "holdLonger": "Keep your finger on it a little longer, until a menu opens.",
     "hintLabel": "Hint:",
@@ -483,7 +485,7 @@
     "listNew": "Not started yet",
     "onDevice": "Your progress is saved on this device, in this browser. You don't need an account.",
     "otherDevice": "Continue on another device",
-    "otherDeviceText": "Print your progress card: with it you can continue on another device, even without email.",
+    "otherDeviceText": "Print your progress card.",
     "otherDeviceEmail": "Or save your progress with your email address.",
     "print": "Print my progress card",
     "save": "Save my progress with my email",
@@ -499,7 +501,7 @@
     "deleteDeviceYes": "Yes, delete it",
     "cancel": "No, keep it",
     "deletedDevice": "Done. Your progress on this device is deleted.",
-    "deletedDeviceAccount": "You are also logged out on this device. Your progress saved with your email stays until you delete your account on the “Save my progress” page.",
+    "deletedDeviceAccount": "You are also logged out on this device. Your progress saved with your email stays until you delete your account on \"Save my progress\".",
     "needsJs": "This page needs JavaScript in your browser. The lessons work without it."
   },
   "save": {
@@ -510,15 +512,15 @@
     "emailHint": "For example: name@example.com",
     "send": "Send me the code",
     "codeTitle": "Type the code from the email",
-    "sent": "We sent an email to {email}. Open your email and find the newest email from {site}.",
+    "sent": "We sent an email to {email}. Open your email and find the newest message from {site}.",
     "codeLabel": "The code from the email (6 numbers)",
     "check": "Check the code",
-    "notArrived": "No email after a few minutes? Look in the “Spam” folder too.",
+    "notArrived": "No email after a few minutes? Look in the \"Spam\" folder too.",
     "resend": "Send a new code",
     "resent": "We sent a new code. Use the newest email.",
     "otherEmail": "Use another email address",
     "doneTitle": "Done. Your progress is saved.",
-    "doneText": "On another device, open this website, choose “Save my progress” and type the same email address.",
+    "doneText": "On another device, open this website, choose \"Save my progress\" and type the same email address.",
     "toLessons": "Go to the lessons",
     "signedIn": "You are logged in. Your progress is saved with your email address.",
     "syncNow": "Update now",
@@ -588,7 +590,7 @@
     "find": "Find my progress",
     "found": "Done. The progress from your card is on this device now.",
     "notFound": "We could not find these words. Please check them on your card.",
-    "noWords": "Your card has a square code. Open your phone's camera, point it at the code and press the link that appears.",
+    "noWords": "This website has no word codes. Scan the square code on your card with a phone camera.",
     "toLessons": "Go to the lessons"
   },
   "prompt": {

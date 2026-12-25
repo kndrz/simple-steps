@@ -100,7 +100,7 @@ steps:
       Eilutėje poliklinikos, prie kurios esate prisirašę, paspauskite mėlyną skaičių (3) – tiek yra laisvų laikų.
     image:
       src: media/shared/services/doctor-list.svg
-      alt: 'Svetainė telefone: 1 – pirštas braukia įstaigų sąrašą į kairę. Dešinėje padidintas pastumtas sąrašas: 2 – pirmos eilutės data ir laikas, 12-17 07:00, 3 – mėlynas skaičius 12 tos eilutės gale.'
+      alt: 'Svetainė telefone: 1 – pirštas braukia įstaigų sąrašą į kairę. Dešinėje padidintas pastumtas sąrašas: 2 – pirmos eilutės data ir laikas, 2026-12-17 07:00, 3 – mėlynas skaičius 12 tos eilutės gale.'
     tip: Stulpelis „Siuntimo poreikis“ rodo, ar reikia siuntimo. Prie poliklinikos dar neprisirašėte arba sąrašas tuščias? Skambinkite į registratūrą.
   - title: Reikia vizito? Užsiregistruokite
     kind: do
