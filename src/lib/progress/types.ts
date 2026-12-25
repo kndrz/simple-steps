@@ -66,6 +66,8 @@ export interface ProgressStore {
   renameProfile(id: string, label: string, emoji?: string): void;
   deleteProfile(id: string): void;
   activeProfile(): Profile;
+  /** The active learner's id, with the learner written down first when nothing is stored yet. */
+  keepLearner(): string;
   setActiveProfile(id: string): void;
   get(profileId?: string): ProgressData;
   /**

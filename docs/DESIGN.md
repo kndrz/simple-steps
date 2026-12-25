@@ -283,7 +283,9 @@ word next to them is the name.
   gets just that much smaller: never under 160px, on a short phone (under 700px) a window around
   marks 140px and a whole picture or clip 120px (`src/scripts/fit.ts`). A short phone also sets the
   parts above the picture closer, the title smaller, and leaves "Step 3 of 8" to the stones (screen
-  readers still hear it). The trademark line of a step's picture stands under the step's text, so
+  readers still hear it), and a step's words, its Copy key and the Open key after them closer, the
+  two keys 56px like the come-back card's (the fold sweep of 2026-12-25: on the first SE the Open key
+  waited 0 to 10px under Back / Next on 72 pages; under 700px covers the 375 × 667 phones too). The trademark line of a step's picture stands under the step's text, so
   the text starts right under the picture. A step that shows the come-back card (below) has the
   card there instead of part of the picture, until the learner closes it.
 - **Sizes and languages it must hold** (`tests/e2e/fold.spec.ts`): every step of every lesson in
@@ -519,19 +521,28 @@ to the list and "Good to know first"; it has no player, end or print page, so no
 empty step.
 
 **One lesson, several devices** (a lesson whose steps differ a little per device, `only:` on a
-step; `docs/LESSONS.md`). The device is chosen by the address alone (`/lessons/<id>/iphone/`),
-never stored, so a shared link or a bookmark opens the same steps for anyone.
+step; `docs/LESSONS.md`). The address names the device (`/lessons/<id>/iphone/`), so a shared link
+or a bookmark opens the same steps for anyone. Asked once ([decision 011](decisions/DECISIONS.md#011-ask-the-device-once)):
+the device a learner presses is kept on their device (one phone and one computer per learner,
+`src/lib/progress/my-device.ts`), and a later page that would ask is replaced by that device's own,
+so Back still leads where they came from, and the question waits out of sight meanwhile
+(`public/device-wait.js`), so it does not flash. Progress from before it was kept tells the device
+too: a learner who walked the iPhone's own steps is not asked again. Without JavaScript every lesson asks.
 - **The question, on the lesson's first page:** where the Start key stands, on a phone's first screen
   (the way in, as Start is elsewhere), a heading "Which device do you have?" and one plain link per
   device, stacked in one column, each a big card with the device's full name ("iPhone or iPad").
-  Words only, no logos; no amber key, the learner picks. The short version follows right under it:
+  Words only, no logos; no amber key, the learner picks. Under the devices, with JavaScript, one
+  line: "We'll remember your answer on this device, so the next lessons won't ask again. You can
+  change it on any lesson." Then a fold, "Not sure which one you have?": how to tell the phones
+  apart and the computers apart, in a line each, and (with JavaScript) "It looks like you're
+  reading this on: Android phone or tablet" when the lesson has that device. The short version follows right under it:
   someone who only came for the answer reads on without choosing.
   The number of steps shows only when it is the same on every device; the list of steps waits for
   the device's page. With JavaScript, the device the learner used before (when their finished
   steps tell it) moves to the top and says "You were here last time"; nothing jumps on its own.
 - **The device's first page** (`/lessons/<id>/<device>/`): the same first page with "Steps for:
   iPhone" under the Start key and a plain link under it, "Not your device? Choose another", back to
-  the question. The giant key, the step count, "Continue from step n" and the list of steps are the
+  the question (`#choose`: it asks again even with a device kept, and the new pick replaces it). The giant key, the step count, "Continue from step n" and the list of steps are the
   device's own.
 - **Player, end, print on a device:** the same screens, counted over that device's steps only:
   "Step 4 of 5" and five stones even when the lesson has six entries. The address keeps the step's

@@ -104,6 +104,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `new-locale.ts` | `npm run new-locale -- es --from en` | Copies a language: UI strings, content (lessons and pages as drafts that remember their source), media |
 | `new-lesson.ts` | `npm run new-lesson` | Starts a lesson as a draft in the lesson pattern, See, Do, Your own, Test ([LESSONS.md](LESSONS.md#1-start-npm-run-new-lesson)) |
 | `lessons-check.ts` | `npm run lessons:check` | The lesson rules, errors and hints ([LESSONS.md](LESSONS.md#3-check-npm-run-lessonscheck)) |
+| `lessons-orders.ts` | `npm run lessons:orders` | Each lesson's `order:` here and in every open pull request (GitHub CLI): two lessons on one number in a language fail the content test once both are merged, though each pull request passes alone. Names each clash with the nearest free numbers; `--list` prints every order. Run before auto-merge of a lesson pull request |
 | `i18n-status.ts` | `npm run i18n:status` | What is translated, missing or outdated per language ([TRANSLATING.md](TRANSLATING.md)); `--strict` (in the gate) fails on a published translation without `translatedFrom`, on a stamp that names no version of its source or cannot be checked (no whole git history; `--allow-shallow`), and on an outdated lesson of the template language. Stamps are git blob ids of the source's files (`scripts/lib/lessons.ts`), so a rebase never breaks them |
 | `step-moves-order.ts` | `npm run step-moves:order -- --base HEAD^1` | On a pull request (CI): main's step moves (`src/lib/progress/moves.ts`) come first in the merged list, each unchanged; the unit test `step-moves-shipped.test.ts` can only compare them with its own list |
 | `changelog.ts` | `npm run changelog` | The changelog pieces in `changes/` ([changes/README.md](../changes/README.md)): checks them and shows Unreleased as it will read; `-- --release <x.y.z>` gathers them into `CHANGELOG.md` and deletes them |
@@ -160,8 +161,10 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 - **`src/lib/progress/devices.ts`** (pure) holds steps per device: each device's step list
   (`deviceSteps`, `variantsOf`), which device a learner is on (`deviceFor`: the address, else the
   steps already seen) and what they see counted over that list (`viewFor`: "Step 4 of 5", where to
-  continue, finished). Pages hand the lists to the browser scripts as `data-variants`; nothing about
-  the device is stored.
+  continue, finished). Pages hand the lists to the browser scripts as `data-variants`.
+  **`src/lib/progress/my-device.ts`** keeps the device a learner pressed on "Which device do you
+  have?" (one phone, one computer, in localStorage); **`src/scripts/my-device.ts`** sends a page that
+  would ask again straight to that device's page (decision 011).
 - **`src/lib/practice.ts`** is the model of `practice.yaml`: the look-alike screens (browser,
   search, app-store, phone-home, settings, messages) with their parts, fields and states, the tasks
   (press or hold, type, choose) and the "Check yourself" questions, whose answers it mixes by the

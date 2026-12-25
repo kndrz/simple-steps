@@ -1593,6 +1593,29 @@ main:has(> .player) {
 .prompt + .open-site {
   margin-top: 0;
 }
+/* A short phone (under 700px, the iPhone SE): the Copy key and an Open key after the step's text
+   56px, like the come-back card's keys, so the step's key stands above Back / Next on the first SE
+   (fold sweep 2026-12-25: 72 pages at 320 × 568 had it 0 to 10px under them). */
+@media (max-width: 61.99em) and (max-height: 43.75em) {
+  .prompt .prompt-copy,
+  :is(.player-say, .player-body) > .open-site > .button-open {
+    min-height: 2.8rem;
+  }
+  /* The step's words, the Copy key and the Open key closer together: one group, one action. */
+  .step-text:has(+ :is(.prompt, .open-site)) > :last-child,
+  .step-text:has(+ :is(.prompt, .open-site)) > [data-step-way] > :last-child {
+    margin-bottom: var(--s-1);
+  }
+  .prompt:has(+ .open-site) {
+    margin-bottom: var(--s-1);
+  }
+  .prompt {
+    padding-block: 0.125rem;
+  }
+  .prompt-text {
+    margin-bottom: var(--s-1);
+  }
+}
 
 /* ---- The first screen of a phone holds the action (lesson pattern, 2026-12-23) ---- */
 @media (max-width: 61.99em) {
