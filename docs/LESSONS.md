@@ -82,8 +82,17 @@ copy box and the Open key above the bottom bar.
 the learner's own device only (`only:`). Rare cases (no message, another device, a computer's
 keys) go in "Stuck?", never in the step's text. The cookie window of a site in
 `meta.cookieWindows` is named by the Open key itself; the step need not. "Stuck?" on every step
-holds the step's tip first, then the same move: a screenshot, a ready question that names the
-lesson and the step (`help.askText`), the AI app of `site.config.yaml › askAi`.
+holds the step's tip first, then the same move: a screenshot, the AI app of `site.config.yaml ›
+askAi` with the screenshot added, then a ready question that names the lesson and the step
+(`help.askText`; `help.askTextRead` on a step to read), pasted and sent. The picture goes in before
+the question is copied: on a computer the screenshot keys put it on the clipboard.
+
+A step whose screen holds a secret (a password, a PIN, a code to confirm with, a bank, a card) says
+`sensitive: true` (or the whole lesson does; a step of such a lesson may say `false`). "Stuck?"
+then has no screenshot and no AI app: a line says why, and it offers a person the learner trusts.
+`lessons:check` (rule `sensitive`) stops a step to do that names a secret (`meta.secretWords`)
+without either. On a step done in another app (`away: true`, no site's tab open) "Stuck?" shows
+"How to come back to this lesson", the way from an app, then the lesson's tab.
 
 **Three rules for authors** (live review 2026-12-24; `lessons:check` hints where a machine can tell):
 
@@ -182,7 +191,7 @@ Open `index.md`. The front matter holds everything (see `src/lib/schema.ts` for 
 ```yaml
 id: 13-send-a-photo        # = folder name, same in every language
 status: draft              # draft | review | published
-order: 13                  # place among lessons of the same level (ties: the id)
+order: 13                  # place among lessons of the same level; one lesson per number in a language (npm run lessons:orders)
 group: talk                # the topic: an id from content/<lang>/groups.yaml
 reviewed: 2026-12-14       # optional: the day the facts were last checked (lessons about other companies' apps)
 title: Send a photo
@@ -814,7 +823,7 @@ steps:
 - **What the learner sees:** the lesson's first page asks "Which device do you have?" (one link per
   device, under the title, before the short version: the first thing to answer). Then only that device's steps: the steps without `only:` and the
   ones whose `only:` names it, counted from 1 ("Step 4 of 5" on an iPhone above). Lists, home and
-  "My progress" count the same way. Nothing about the device is stored: it is in the address.
+  "My progress" count the same way. The address names the device; the one a learner presses on "Which device do you have?" is also kept on their device, so later lessons do not ask again (decision 011).
 - **The addresses:**
 
   | Address | What it shows |
@@ -1274,6 +1283,15 @@ npm run lessons:check -- --lesson 13-send-a-photo
 
 For drafts the errors are listed as reminders. For `published` lessons they fail the gate,
 and the build itself refuses to publish them (so no host can serve a broken lesson).
+
+**Its number among the open pull requests.** Two lessons may not share an `order:` in one language
+(`tests/unit/content.test.ts`), but a pull request's checks see only that branch on top of main: two
+new lessons on one number each pass, and main fails once both are merged (2026-12-25: lessons 49
+and 50 both at 118). `npm run lessons:orders` reads the open pull requests (GitHub CLI, signed in)
+and names each clash with the nearest free numbers (exit 1; exit 2 when it could not read them, a
+rate limit or gh signed out: nothing was checked). Your own branch's pull request is read from your
+working tree, so renumber and run it again. Run it before a lesson pull request merges, and give the
+newer lesson a free number, in every language.
 
 ## 4. Review: pull request
 

@@ -2,7 +2,7 @@
 id: 03-passwords
 status: published
 unverified: "step 3 follows Google's help page (answer 41078, read 2026-12-20): nobody saw the password page and its Change Password button signed in. Signed out, step 3's address opens Google's sign-in page (read 2026-12-24)"
-translatedFrom: {lang: lt, source: "f89b1b9bce77", practice: "424c4229fbfd"}
+translatedFrom: {lang: lt, source: "f89b1b9bce77", practice: "f09fa310e568"}
 order: 3
 group: safe
 reviewed: 2026-12-24
@@ -11,6 +11,7 @@ summary: How to make a password that is hard to guess and easy to remember, and 
 minutes: 5
 recipe: stay-safe
 level: everyday
+sensitive: true
 teaches: [strong-password]
 # Facts checked 2026-12-14:
 # - Three random words, long beats complex: UK NCSC, https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words

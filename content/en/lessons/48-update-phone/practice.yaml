@@ -9,7 +9,7 @@ check:
         why: Installing takes a while. On the charger, the phone won't switch off halfway.
       - text: I put it off for good.
         why: Without updates the phone keeps gaps that scammers creep through.
-      - text: I update at once.
+      - text: I update at once, while it still works.
         why: If the battery runs out, the install stops. Plug in the charger first.
   - question: 'A message: “Your phone is infected! Press the link and update.” What do you do?'
     image:
@@ -18,7 +18,7 @@ check:
     answers:
       - text: I press the link to fix it faster.
         why: That is how scammers slip in a harmful app. Don't press the link.
-      - text: I don't press the link. I check for updates in Settings.
+      - text: I ignore the link. I check Settings for updates.
         right: true
         why: Real updates come through Settings, not through links in messages.
       - text: I reply and ask who is writing.

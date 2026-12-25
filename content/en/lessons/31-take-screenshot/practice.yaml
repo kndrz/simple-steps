@@ -12,7 +12,7 @@ check:
     answers:
       - text: Nowhere, it is gone.
         why: It is not gone. The phone saves it in your photos.
-      - text: In your photos, with your other photos.
+      - text: In your photos, with the others.
         right: true
         why: The phone saves it as a photo. The newest comes first.
       - text: In your email.

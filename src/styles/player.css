@@ -466,9 +466,10 @@ html.has-bottom-keys {
   html:not([data-come-back-closed], [data-come-back-ready]) .come-back[hidden] {
     display: block !important; /* over base.css's [hidden] rule, which is !important too */
   }
-  /* A task done on a phone, read on a computer: no flash before come-back.ts leaves its card hidden.
-     The card carries data-phone-task on such a step (ComeBack.astro › phoneTask). */
-  html[data-computer] .come-back[data-phone-task][hidden] {
+  /* A task done on a phone, read on a computer (not an iPad: it does the task itself): no flash
+     before come-back.ts leaves its card hidden. The card carries data-phone-task on such a step
+     (ComeBack.astro › phoneTask). */
+  html[data-own-path='computer'] .come-back[data-phone-task][hidden] {
     display: none !important;
   }
   /* A step of one device's own path, read on a browser that follows another's: the same. The card
@@ -1680,6 +1681,29 @@ main:has(> .player) {
 .prompt + .open-site {
   margin-top: 0;
 }
+/* A short phone (under 700px, the iPhone SE): the Copy key and an Open key after the step's text
+   56px, like the come-back card's keys, so the step's key stands above Back / Next on the first SE
+   (fold sweep 2026-12-25: 72 pages at 320 × 568 had it 0 to 10px under them). */
+@media (max-width: 61.99em) and (max-height: 43.75em) {
+  .prompt .prompt-copy,
+  :is(.player-say, .player-body) > .open-site > .button-open {
+    min-height: 2.8rem;
+  }
+  /* The step's words, the Copy key and the Open key closer together: one group, one action. */
+  .step-text:has(+ :is(.prompt, .open-site)) > :last-child,
+  .step-text:has(+ :is(.prompt, .open-site)) > [data-step-way] > :last-child {
+    margin-bottom: var(--s-1);
+  }
+  .prompt:has(+ .open-site) {
+    margin-bottom: var(--s-1);
+  }
+  .prompt {
+    padding-block: 0.125rem;
+  }
+  .prompt-text {
+    margin-bottom: var(--s-1);
+  }
+}
 
 /* ---- The first screen of a phone holds the action (lesson pattern, 2026-12-23) ---- */
 @media (max-width: 61.99em) {
@@ -1756,8 +1780,16 @@ main:has(> .player) {
   margin: 0 0 var(--s-2);
   font-size: var(--t-read);
 }
-.help-shot-how {
+.help-shot-how,
+.help-add-how {
   color: var(--ink);
+}
+/* No screenshot on a step whose screen holds a secret: why, then who to ask, before the person's keys. */
+.help-secret {
+  margin: 0 0 var(--s-4);
+}
+.help-secret > p {
+  margin: var(--s-3) 0 0;
 }
 /* ---- A detour (src/components/DetourKey.astro, DetourBack.astro): to a skill the step needs, and back ---- */
 .detour {

@@ -1,7 +1,7 @@
 ---
 id: 31-take-screenshot
 status: published
-translatedFrom: {lang: lt, source: "fc7bb71f3372", practice: "6f1d72f60513"}
+translatedFrom: {lang: lt, source: "0856ae9e77be", practice: "1b488dfd1c9d"}
 order: 31
 group: device
 reviewed: 2026-12-23
@@ -11,12 +11,12 @@ minutes: 3
 recipe: how-to
 level: start
 teaches: [screenshot]
-platforms: [android, iphone, windows, mac]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - On an Android phone, press the power and volume down buttons at the same time.
   - On an iPhone, press the side and volume up buttons at the same time.
-  - On a Windows computer, hold the Windows key and Shift and press S, then drag across the screen.
-  - On a Mac, hold Control, Shift and Cmd and press 3.
+  - On a Windows computer, hold down the Windows key and Shift, press S, then drag across part of the screen.
+  - On a Mac, hold Control, Shift and Cmd and press 3. On a Chromebook, hold Ctrl and press the show windows key.
   - On a phone the screenshot is in your photos. On a computer, paste it with Ctrl and V (on a Mac, Cmd and V).
 explain:
   diagram: flow
@@ -51,7 +51,7 @@ steps:
       alt: The top of an iPhone, seen from the front. Two buttons are circled, the volume up button on its left edge and the side button on its right edge.
       marked: [side button, volume up button]
       unmarked: {Save to Photos: later}
-    tip: A small screenshot in the corner of the screen saves itself. On an iPhone with a round Home button, press the Home button and the side button at the same time.
+    tip: A small screenshot in the corner of the screen saves itself. On an iPhone with a round Home button, press the Home button and the side button at the same time. On an iPad, press the top button and either volume button at the same time, or the top button and the Home button if it has one.
   - title: Take a screenshot
     kind: do
     only: [windows]
@@ -59,10 +59,11 @@ steps:
     text: |
       Try it with this page.
 
-      Hold the Windows key and Shift, and press S (1). The screen goes darker. Hold the mouse button, drag across the page (2) and let go. The computer keeps the screenshot.
+      Hold down the Windows key and Shift, and press S (1). The screen goes darker. Press the mouse button at one corner of the page and, without letting go, drag to the opposite corner (2). The computer keeps the screenshot.
     image:
       src: media/shared/basics/screenshot-windows.svg
       alt: 'A keyboard and a screen. 1: the keys S, Shift and the Windows key with four squares, circled. 2: on the darker screen, an area dragged with the mouse, the pointer at its corner circled.'
+    tip: Nothing happened? Press the Print Screen key (PrtSc).
   - title: Take a screenshot
     kind: do
     only: [mac]
@@ -114,5 +115,30 @@ steps:
       src: media/shared/basics/paste-mac.svg
       alt: A Mac keyboard. Two keys are circled, Cmd at the bottom and V.
     tip: Nothing appeared? Go back and press Control, Shift, Cmd and 3 again.
+  - title: Take a screenshot
+    kind: do
+    only: [chromebook]
+    away: none
+    text: |
+      Try it right here: take a screenshot of this page.
+
+      Hold Ctrl and press the show windows key in the top row, a rectangle with two lines. A small copy shows at the bottom right: the computer has kept it.
+    image:
+      src: media/shared/basics/screenshot-chromebook.svg
+      alt: A computer keyboard. Two keys are circled, Ctrl at the bottom left and the show windows key in the top row, a rectangle with two lines.
+    tip: Nothing happened? Keep holding Ctrl and press the show windows key again.
+  - title: See your screenshot
+    kind: do
+    only: [chromebook]
+    away: none
+    proof: true
+    text: |
+      Hold Ctrl and press V. The screenshot appears right here.
+
+      Do you see this page? It worked.
+    image:
+      src: media/shared/basics/paste-chromebook.svg
+      alt: A computer keyboard. Two keys are circled, Ctrl at the bottom left and V.
+    tip: Nothing appeared? Go back and press Ctrl and the show windows key again.
 ---
-Screenshots on a phone stay in your photos, like any other photo. You can delete one you do not need.
+Screenshots on a phone stay in your photos, like any other photo. You can delete one you do not need. On a Chromebook they stay in the Downloads folder.

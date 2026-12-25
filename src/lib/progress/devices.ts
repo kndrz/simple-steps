@@ -7,9 +7,10 @@
  * - What the learner sees is counted over the steps of their device (the steps without `only:` and
  *   those whose `only:` names it): "Step 4 of 5", the stones, Back and Next, where to continue,
  *   "Steps seen: 3 of 5", finished, the print sheet, the progress card.
- * - The device comes from the address only (/lessons/<id>/<device>/…). Nothing about it is stored:
- *   elsewhere it is read from the steps already seen, and when they do not tell, the learner is
- *   asked (the lesson's first page lists the devices).
+ * - The device comes from the address (/lessons/<id>/<device>/…). Elsewhere it is read from the
+ *   steps already seen, and when they do not tell, the learner is asked (the lesson's first page
+ *   lists the devices). The device they pressed there is kept (my-device.ts) and later pages that
+ *   ask go straight to it; these functions never read it.
  * - A lesson for every device (`platforms:` names them all, lesson 0) is about something else than
  *   the device: only a step or two differ (where the tabs are). Its first page asks too, but the
  *   steps every device has at the start still play without a device (/lessons/<id>/<n>/), for a

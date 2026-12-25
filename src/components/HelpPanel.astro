@@ -1,8 +1,15 @@
 ---
 /**
  * "Stuck?". First the way out the site teaches (site.config.yaml › askAi): take a picture of the
- * screen, open the AI app, send the picture with a ready question that names the lesson and the
- * step. Then a person: send this step to a family member, or print the whole lesson.
+ * screen, open the AI app and add the picture, then copy the ready question that names the lesson
+ * and the step, paste it and send. Then a person: send this step to a family member, or print the
+ * whole lesson.
+ * The picture goes into the AI app before the question is copied: on a computer the screenshot
+ * keys put the picture on the clipboard, and copying the question first would replace it
+ * (walkthrough round 1, lessons 25, 26 and 28; lesson 28 teaches the same order).
+ * A step whose screen holds a secret (`sensitive:`, src/lib/stuck.ts: a password, a PIN, a bank's
+ * confirmation) never says to photograph it for an AI app: a line says why, and a person comes
+ * first (walkthrough round 1, lessons 03 and 29).
  * "How do I take a screenshot?" is a detour (DetourKey.astro): it opens the lesson that teaches it
  * (askAi › lesson) for the learner's device, and its end leads back to this very step.
  * Plain section at the end of the step (works without JavaScript: the top "Stuck?" link jumps here).
@@ -15,6 +22,7 @@ import Printer from '@lucide/astro/icons/printer';
 import Send from '@lucide/astro/icons/send';
 import X from '@lucide/astro/icons/x';
 import DetourKey from './DetourKey.astro';
+import Note from './Note.astro';
 import PromptCopy from './PromptCopy.astro';
 import type { LocalizedLesson } from '../lib/content';
 import { loadConfig } from '../lib/config';
@@ -32,19 +40,29 @@ interface Props {
   ask: string;
   /** This step's own help (its tip, the way between the tabs) comes first, under "In this step". */
   stepHelp?: boolean;
+  /** The learner's screen holds a secret on this step: no screenshot for an AI app, a person instead. */
+  sensitive?: boolean;
   labelLang?: string;
 }
-const { lang, printHref, from, position, title, ask, stepHelp = false, labelLang } = Astro.props;
+const { lang, printHref, from, position, title, ask, stepHelp = false, sensitive = false, labelLang } = Astro.props;
 const t = makeT(lang);
-const ai = loadConfig().askAi;
+/** The AI route, unless the screen holds a secret. */
+const ai = sensitive ? undefined : loadConfig().askAi;
+const devices = ['android', 'iphone', 'computer'] as const;
 /** Not in the screenshot lesson itself: there the learner is already learning it. */
 const how = ai?.lesson !== from.slug ? ai?.lesson : undefined;
+/**
+ * In the screenshot lesson the learner is stuck because the screenshot does not work, so "take a
+ * screenshot first" would go round in a circle: there the AI gets a question in words, and asks
+ * which phone or computer they have.
+ */
+const noShot = ai?.lesson === from.slug;
 ---
 <section id="help" class="help" aria-labelledby="help-title" data-help lang={lang}>
   <p class="help-close" data-help-close-row hidden>
     <button type="button" class="button button-secondary" data-help-close><X class="icon" />{t('help.close')}</button>
   </p>
-  <h2 id="help-title" tabindex="-1">{t('help.title')}</h2>
+  <h2 id="help-title" tabindex="-1">{t(sensitive ? 'help.titleSafe' : 'help.title')}</h2>
   {
     stepHelp && (
       <section class="help-step" lang={labelLang}>
@@ -54,22 +72,26 @@ const how = ai?.lesson !== from.slug ? ai?.lesson : undefined;
     )
   }
   {stepHelp && ai && <h3 class="help-or">{t('help.askAi')}</h3>}
+  {stepHelp && sensitive && <h3 class="help-or">{t('help.askPerson')}</h3>}
   {
-    ai && (
+    sensitive && (
+      <div class="help-secret" data-help-secret>
+        <Note kind="warning" label={t('player.warning')}>
+          <p>{t('help.secret')}</p>
+        </Note>
+        <p>{t('help.secretPerson')}</p>
+      </div>
+    )
+  }
+  {
+    ai && noShot && (
       <ol class="help-ai">
         <li>
-          <p>{t('help.shot')}</p>
-          <p class="help-shot-how" data-way-back data-short>
-            {(['android', 'iphone', 'computer'] as const).map((d) => <span data-for={d} hidden={d !== 'android'}>{t(`help.shotOn.${d}`)}</span>)}
-          </p>
-          {how && <DetourKey detour={{ lesson: how, label: t('help.shotHow') }} from={from} position={position} title={title} lang={lang} />}
+          <p>{t('help.askNoShot')}</p>
+          <PromptCopy text={t('help.askTextNoShot')} lang={lang} textLang={lang} id="prompt-help" />
         </li>
         <li>
-          <p>{t('help.ask')}</p>
-          <PromptCopy text={ask} lang={lang} textLang={lang} id="prompt-help" />
-        </li>
-        <li>
-          <p>{t('help.openAi', { name: ai.name })}</p>
+          <p>{t('help.openAiNoShot', { name: ai.name })}</p>
           <a class="button button-secondary" href={ai.url} target="_blank" rel="noopener">
             {t('help.openKey', { name: ai.name })}<ExternalLink class="icon" /><span class="visually-hidden"> {t('open.newTab')}</span>
           </a>
@@ -77,7 +99,36 @@ const how = ai?.lesson !== from.slug ? ai?.lesson : undefined;
       </ol>
     )
   }
-  <h3 class="help-or">{t('help.person')}</h3>
+  {
+    ai && !noShot && (
+      <ol class="help-ai">
+        <li>
+          <p>{t('help.shot')}</p>
+          <p class="help-shot-how" data-way-back data-short>
+            {devices.map((d) => <span data-for={d} hidden={d !== 'android'}>{t(`help.shotOn.${d}`)}</span>)}
+          </p>
+          {how && <DetourKey detour={{ lesson: how, label: t('help.shotHow') }} from={from} position={position} title={title} lang={lang} />}
+        </li>
+        <li>
+          <p>{t('help.openAi', { name: ai.name })}</p>
+          <p class="help-add-how" data-way-back data-short>
+            {devices.map((d) => <span data-for={d} hidden={d !== 'android'}>{t(`help.addOn.${d}`)}</span>)}
+          </p>
+          <a class="button button-secondary" href={ai.url} target="_blank" rel="noopener">
+            {t('help.openKey', { name: ai.name })}<ExternalLink class="icon" /><span class="visually-hidden"> {t('open.newTab')}</span>
+          </a>
+        </li>
+        <li>
+          <p>{t('help.ask')}</p>
+          <PromptCopy text={ask} lang={lang} textLang={lang} id="prompt-help" />
+        </li>
+        <li>
+          <p>{t('help.send', { name: ai.name })}</p>
+        </li>
+      </ol>
+    )
+  }
+  {!sensitive && <h3 class="help-or">{t('help.person')}</h3>}
   <ul class="help-actions">
     <li data-share-item hidden>
       <button type="button" class="button button-secondary" data-share data-share-text={t('help.shareText')} data-copied={t('help.copied')}>

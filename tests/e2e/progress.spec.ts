@@ -411,7 +411,8 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
  * Clarity round 7 wrote each task of lesson 23 once for phones (the old step: its number and tick)
  * and once for computers (step moves 2026-12-clear-23), so a lesson finished on a computer before
  * that showed "Reached the end" on the computer's pages. Row 2026-12-twins-23 copies the old ticks
- * to the computer's versions (src/lib/progress/moves.ts).
+ * to the computer's versions (src/lib/progress/moves.ts). Row 2026-12-devices-23 then gives a Mac
+ * and a Chromebook their own "open a place to type" steps (6, 7), each with the old tick of step 5.
  */
 test('a lesson finished on a computer before it had a computer’s own steps is finished on the computer’s end page', async ({ page }) => {
   // A card printed with round 7's rows (m15): steps 1-4, 6 and 8 seen, tasks 1, 4, 6 and 8 ticked, finished.
@@ -421,7 +422,7 @@ test('a lesson finished on a computer before it had a computer’s own steps is 
   const response = await page.goto('lessons/23-type-text/windows/done/');
   test.skip(response?.status() !== 200, 'this site has no lesson 23 with steps of its own for a computer');
   await expect(page.locator('main[data-finished]')).toHaveAttribute('data-state', 'finished');
-  expect((await deviceProgress(page))['23-type-text'].doneSteps).toEqual([1, 4, 5, 6, 7, 8, 9]);
+  expect((await deviceProgress(page))['23-type-text'].doneSteps).toEqual([1, 4, 5, 6, 7, 8, 9, 10, 11]);
 });
 
 // The 2026-12-21 recheck: a card left open in another tab printed 0 of 5 after a tick.
@@ -535,7 +536,10 @@ test('a finished lesson that asks the device first says "Done" above the questio
   const variants = JSON.parse((await cover.getAttribute('data-variants')) ?? '{}') as Record<string, number[]>;
   const ticks = JSON.parse((await cover.getAttribute('data-ticks')) ?? '[]') as number[];
   // Finished on one device: its steps seen, its tasks ticked (a step opened first, so the device keeps a record).
-  const [device, own] = Object.entries(variants)[0]!;
+  // On the device the browser reads as (a computer's here; decision 011 asks when read on another kind).
+  const phones = ['android', 'iphone'];
+  const mine = test.info().project.name === 'phone' ? (d: string) => d === 'android' : (d: string) => !phones.includes(d);
+  const [device, own] = Object.entries(variants).find(([d]) => mine(d)) ?? Object.entries(variants)[0]!;
   await page.goto(`lessons/${id}/${device}/${own[0]}/`);
   await expect.poll(async () => (await deviceProgress(page))[id!]?.seenSteps).toEqual([own[0]]);
   await page.evaluate(
@@ -552,7 +556,14 @@ test('a finished lesson that asks the device first says "Done" above the questio
     },
     { k: key, id: id!, own, ticks },
   );
+  // When the steps seen tell the device (only it has that list; decision 011), the lesson's page goes
+  // on to that device's, which says Done; when two devices share the list (a Mac and a Chromebook), it asks.
+  const told = !Object.entries(variants).some(([d, l]) => d !== device && JSON.stringify(l) === JSON.stringify(own));
   await page.goto(`lessons/${id}/`);
+  await expect(page).toHaveURL(new RegExp(`lessons/${id}/${told ? `${device}/` : ''}$`));
+  await expect(page.locator('[data-cover-done]')).toBeVisible();
+  // Asked on purpose ("Not your device? Choose another"): Done above the question too.
+  await page.goto(`lessons/${id}/#choose`);
   await expect(page.locator('[data-cover-done]')).toHaveText(t('lessons.done'));
   await expect(page.locator('[data-cover-done]')).toBeVisible();
   await expect(page.locator('[data-device-choices]')).toBeVisible();

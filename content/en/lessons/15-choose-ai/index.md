@@ -37,7 +37,7 @@
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "0f7e8ec6f25d", practice: "63dc7a43f484"}
+translatedFrom: {lang: lt, source: "aab2363afd71", practice: "63dc7a43f484"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -139,9 +139,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Think of a real question of your own. Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**. Type your question in the field and press the arrow.
-
-      Remember the question: in the next step you ask a second app the same question.
+      Think of a real question of your own. Remember it: you will ask a second app too. Press **Open chatgpt.com**, type your question and press the arrow.
     image:
       src: media/shared/chatgpt/send.svg
       alt: The ChatGPT page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
@@ -149,14 +147,14 @@ steps:
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
-      Press **Open copilot.com** and ask exactly the same question. A strip about cookies? Press **Reject**.
+      Press **Open copilot.com** and ask exactly the same question.
 
-      If Copilot shows only “Sign into Copilot”, press nothing there: your choice is ChatGPT. If both answered, choose the app whose answer you understood at once.
+      Only “Sign into Copilot”? Press nothing there. Both answered? Choose the app whose answer you understood at once.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: The same question, ringed at the top, with arrows to two phones. Each shows a different answer. Neither one is marked. You choose.
       marked: [same question]
-    tip: You do not need an account. Copilot asks you to sign in? Choose ChatGPT.
+    tip: 'Copilot shows only “Sign into Copilot”? Press nothing there: choose ChatGPT. You do not need an account.'
 ---
 Nobody pays to be named in this lesson, and this website earns nothing from your choice.
 

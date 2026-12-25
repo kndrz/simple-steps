@@ -4,9 +4,9 @@
 check:
   - question: Telefonas įkrito į ežerą. Atsarginė kopija buvo įjungta. Kas su nuotraukomis?
     answers:
-      - text: Jos dingo kartu su telefonu.
+      - text: Jos dingo kartu su telefonu ir jo atmintimi.
         why: Nedingo. Kopijos buvo jūsų paskyroje, ne tik telefone.
-      - text: Naujame telefone prisijungiu prie tos pačios paskyros – ir jos vėl atsiranda.
+      - text: Prisijungiu prie tos pačios paskyros naujame telefone.
         right: true
         why: Būtent tam kopija ir yra. Nuotraukos atsiranda pačios.
       - text: Jos liko SIM kortelėje.
@@ -15,7 +15,7 @@ check:
     answers:
       - text: Ji lieka atsarginėje kopijoje visam laikui.
         why: Ne. Kopija rodo tą patį, ką telefonas, todėl ištrinta dingsta ir iš jos.
-      - text: Ji dingsta ir iš kopijos, bet dar 30 dienų ją galima susigrąžinti.
+      - text: Dingsta ir iš kopijos, bet 30 dienų ją galima susigrąžinti.
         right: true
         why: Taip. Per klaidą ištrintą nuotrauką galima grąžinti per 30 dienų.
       - text: Telefonas jos ištrinti neleis.
@@ -26,6 +26,6 @@ check:
         why: Nereikia. Kopija visas nuotraukas įkels pati.
       - text: Kasdien kopiją įjungiu iš naujo.
         why: Nereikia. Įjungta kopija veikia pati, kol jos neišjungiate.
-      - text: Palieku telefoną prijungtą prie „Wi-Fi“ ir įkroviklio, o vėliau pažiūriu, ar baigta.
+      - text: Palieku prie „Wi-Fi“ ir kroviklio, vėliau patikrinu.
         right: true
-        why: Pirmą kartą kopijos įkeliamos kelias valandas. Paskui naujos nuotraukos įkeliamos pačios.
+        why: Pirmą kartą kopijos keliasi kelias valandas. Paskui naujos nuotraukos keliasi pačios.

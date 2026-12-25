@@ -5,6 +5,7 @@
  */
 import { goesAway, ownTabName, unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
 import { SITE_SCREENS } from './links.ts';
+import { isSensitive } from './stuck.ts';
 import { forwardKeys, PHONES } from './progress/devices.ts';
 import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLabel, openLink, openProblems, stepForWay } from './open-link.ts';
 import { aboutOtherApps, checkPicture, verdictMarks } from './picture-checks.ts';
@@ -209,10 +210,23 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
  *   vilni*" (meta.countryWords): first names, towns, dishes, shops, banks, national apps. No lesson
  *   rule reads it; the unit tests hold the template forks copy (content/en, locales/en.json) to
  *   every other language's list (countryWordsIn), so a word carried over in translation fails.
+ * - `secret`: what a screen shows that nobody else may see, "password*", "pin", "card number*"
+ *   (meta.secretWords): a step to do that names one says whether its screen holds a secret
+ *   (`sensitive:`, rule `sensitive`), so "Stuck?" never tells the learner to photograph it for an
+ *   AI app by mistake.
  * Same format as the other lists: comma-separated, small letters, a * ends a stem.
  */
 /** The keys of the optional lists in locales/<lang>.json › meta (HintWords): new-locale leaves them empty. */
-export const HINT_WORDS = ['computerWords', 'hardWords', 'cookieWindows', 'offWords', 'phoneWords', 'countryWords', 'handWords'] as const;
+export const HINT_WORDS = [
+  'computerWords',
+  'hardWords',
+  'cookieWindows',
+  'offWords',
+  'phoneWords',
+  'countryWords',
+  'secretWords',
+  'handWords',
+] as const;
 
 export interface HintWords {
   computer: string[];
@@ -220,6 +234,8 @@ export interface HintWords {
   cookies: { host: string; key: string; more?: string[] }[];
   /** Words that name a phone, "phone", "telefon*" (meta.phoneWords): rule mark-on reads a phone's route by them. */
   phone?: string[];
+  /** What a screen shows that nobody else may see, "password*", "pin" (meta.secretWords): rule sensitive. */
+  secret?: string[];
 }
 
 export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWords {
@@ -238,6 +254,7 @@ export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWord
         return { host: host.toLowerCase().replace(/^www\./, ''), key, ...(more.length ? { more } : {}) };
       }),
     phone: list(meta?.phoneWords),
+    secret: list(meta?.secretWords),
   };
 }
 
@@ -248,6 +265,14 @@ export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWord
 export function hardWordsIn(text: string, hard: HintWords['hard']): HintWords['hard'] {
   const ours = text.replace(/\*\*[^*]+\*\*/g, ' ');
   return hard.filter((h) => h.word && wordPattern(h.word).test(ours));
+}
+
+/**
+ * The secret words (meta.secretWords) a text names, in the list's order. Bold counts too: **PIN1**
+ * on the learner's screen is the very secret.
+ */
+export function secretWordsIn(text: string, secret: readonly string[]): string[] {
+  return secret.filter((w) => w && wordPattern(w).test(text));
 }
 
 const wordPattern = (w: string) => {
@@ -1054,6 +1079,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkRecipe(lesson, add, practice?.try?.step);
   checkPattern(lesson, practice, ctx.patternStrict?.(lang) ?? false, add);
   checkOneWarning(lesson, add);
+  checkSensitive(lesson, hints?.secret ?? [], lang, add);
   const places = ctx.positionWords?.(lang);
   if (places) checkPositions(lesson, practice, places, add);
   if (practice) checkPractice(lesson, practice, { media, text, add, goesOut, read: ctx.read, budget, go: ctx.openWords?.(lang)?.go });
@@ -1662,6 +1688,31 @@ export const sameKey = (a: string, b: string) => a.trim().toLocaleLowerCase() ==
 
 /** The Stay-safe lessons' track: the same id as SAFETY_TRACK in curriculum.ts (no value imports here). */
 const STAY_SAFE_TRACK = 'safe';
+
+/**
+ * Rule `sensitive`: a step to do whose text names a secret (meta.secretWords: a password, a PIN, a
+ * code to confirm with, a card) says whether the learner's screen holds one there. `sensitive:
+ * true` (on the step or the lesson): "Stuck?" offers a person, never a screenshot for an AI app
+ * (src/components/HelpPanel.astro). `sensitive: false` on the step: checked, its screen shows none
+ * (the learner writes a password on paper). Its text, line 3, prompt and warning count (a warning
+ * not to send the card's page stands on the step that shows it); a tip may name a secret freely.
+ */
+function checkSensitive(lesson: Lesson, secret: readonly string[], lang: string, add: Add) {
+  if (!secret.length) return;
+  for (const [i, step] of lesson.steps.entries()) {
+    if (step.kind !== 'do' || step.sensitive !== undefined || isSensitive(lesson, step)) continue;
+    // A warning counts too: a step that warns against sending a card's page shows that page (review of
+    // PR 71: lesson 26's paying step). A tip may name a secret freely.
+    const named = secretWordsIn([step.text, step.there ?? '', step.prompt ?? '', step.warning ?? ''].join('\n'), secret);
+    if (!named.length) continue;
+    add(
+      'error',
+      'sensitive',
+      `step ${i + 1}`,
+      `names ${named.map((w) => `"${w}"`).join(', ')} (meta.secretWords in locales/${lang}.json): does the learner's screen hold a secret here? Write "sensitive: true" on the step (or the lesson), so "Stuck?" offers a person instead of a screenshot for an AI app; or "sensitive: false" when it shows none`,
+    );
+  }
+}
 
 /**
  * Rule `one-warning` (owner 2026-12-21: "easy lessons, not a hyper paranoid doomsday scenario"):
@@ -2561,6 +2612,27 @@ export function checkAcrossLanguages(
         level: 'error',
         where: lang,
         message: `the lesson has ${mine}, but ${first.lang} has ${theirs}: every language keeps explain: with the same drawing and translates alt and lines`,
+      });
+    }
+  }
+
+  // A screen that holds a secret (sensitive:) holds it in every language: "Stuck?" offers a person
+  // there, never a screenshot for an AI app (src/lib/stuck.ts).
+  for (const { lang, lesson } of versions) {
+    if (!first || lang === first.lang) continue;
+    const marks = (l: Lesson) =>
+      [
+        l.sensitive === undefined ? 'none' : `lesson ${l.sensitive}`,
+        ...l.steps.map((s, i) => (s.sensitive === undefined ? '' : `step ${i + 1} ${s.sensitive}`)),
+      ]
+        .filter(Boolean)
+        .join(', ');
+    if (marks(lesson) !== marks(first.lesson)) {
+      issues.push({
+        rule: 'structure',
+        level: 'error',
+        where: lang,
+        message: `sensitive: ${marks(lesson)}, but ${first.lang} has ${marks(first.lesson)}: a screen that holds a secret holds it in every language`,
       });
     }
   }

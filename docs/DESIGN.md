@@ -299,7 +299,9 @@ word next to them is the name.
   its practice is the first task there). After Copy on a phone, the page brings up the Open key's
   lines and, when it fits too, the picture right under them (lesson 40 step 3). A short phone also sets the
   parts above the picture closer, the title smaller, and leaves "Step 3 of 8" to the stones (screen
-  readers still hear it). The trademark line of a step's picture stands under the step's text, so
+  readers still hear it), and a step's words, its Copy key and the Open key after them closer, the
+  two keys 56px like the come-back card's (the fold sweep of 2026-12-25: on the first SE the Open key
+  waited 0 to 10px under Back / Next on 72 pages; under 700px covers the 375 × 667 phones too). The trademark line of a step's picture stands under the step's text, so
   the text starts right under the picture. A step that shows the come-back card (below) has the
   card there instead of part of the picture, until the learner closes it.
 - **Sizes and languages it must hold** (`tests/e2e/fold.spec.ts`): every step of every lesson in
@@ -446,8 +448,9 @@ word next to them is the name.
   here"; the card is read on the way to the real task (`src/components/ComeBack.astro`, fold and
   come-back tests at 320 to 412px with the card open). Never in lesson 0; hidden without
   JavaScript (`tests/e2e/come-back.spec.ts`). Only on the device the task is done on: on a
-  computer, a phone task shows none; on a device's own steps (`/android/…`, `/windows/…`), only that
-  device shows it, an iPad on the iPhone's ("iPhone or iPad"). Read on another device, the lesson
+  computer, a phone task shows none (an iPad does a phone's task itself, as an iPhone does); on a
+  device's own steps (`/android/…`, `/windows/…`), only that device shows it, an iPad on the
+  iPhone's ("iPhone or iPad"). Read on another device, the lesson
   stays open where it is (2026-12-25 walk of main: lessons 23 and 25 showed it to a phone on their
   Windows steps).
   Tight on every screen (round 3: 196 to 230px on a
@@ -460,6 +463,9 @@ word next to them is the name.
   the step**, stands first, pinned to the top of the sheet while it scrolls (live review
   2026-12-24: at the end it was three screens down on a phone); on a phone held sideways it
   scrolls away with the rest. Without JavaScript it is a plain section at the end of the page.
+  On a step whose screen holds a secret (`sensitive:`) it is titled "Stuck? Ask a person": a
+  warning not to photograph the screen for an AI app, then the person's keys. On a step in another
+  app its way back is "How to come back to this lesson", not tabs.
 - A step whose idea needs a comparison (`explain:` on the step) has a plain key under its text,
   "Explain it simply". It opens the same sheet as on the lesson's first page (below).
 - Wide screens: picture left, words and keys right (1 : 1.15: the words a little wider, about 60
@@ -562,19 +568,28 @@ to the list and "Good to know first"; it has no player, end or print page, so no
 empty step.
 
 **One lesson, several devices** (a lesson whose steps differ a little per device, `only:` on a
-step; `docs/LESSONS.md`). The device is chosen by the address alone (`/lessons/<id>/iphone/`),
-never stored, so a shared link or a bookmark opens the same steps for anyone.
+step; `docs/LESSONS.md`). The address names the device (`/lessons/<id>/iphone/`), so a shared link
+or a bookmark opens the same steps for anyone. Asked once ([decision 011](decisions/DECISIONS.md#011-ask-the-device-once)):
+the device a learner presses is kept on their device (one phone and one computer per learner,
+`src/lib/progress/my-device.ts`), and a later page that would ask is replaced by that device's own,
+so Back still leads where they came from, and the question waits out of sight meanwhile
+(`public/device-wait.js`), so it does not flash. Progress from before it was kept tells the device
+too: a learner who walked the iPhone's own steps is not asked again. Without JavaScript every lesson asks.
 - **The question, on the lesson's first page:** where the Start key stands, on a phone's first screen
   (the way in, as Start is elsewhere), a heading "Which device do you have?" and one plain link per
   device, stacked in one column, each a big card with the device's full name ("iPhone or iPad").
-  Words only, no logos; no amber key, the learner picks. The short version follows right under it:
+  Words only, no logos; no amber key, the learner picks. Under the devices, with JavaScript, one
+  line: "We'll remember your answer on this device, so the next lessons won't ask again. To change
+  it, press "Not your device? Choose another" at the start of a lesson that asks this." Then a fold, "Not sure which one you have?": how to tell the phones
+  apart and the computers apart, in a line each, and (with JavaScript) "It looks like you're
+  reading this on: Android phone or tablet" when the lesson has that device. The short version follows right under it:
   someone who only came for the answer reads on without choosing.
   The number of steps shows only when it is the same on every device; the list of steps waits for
   the device's page. With JavaScript, the device the learner used before (when their finished
   steps tell it) moves to the top and says "You were here last time"; nothing jumps on its own.
 - **The device's first page** (`/lessons/<id>/<device>/`): the same first page with "Steps for:
   iPhone" under the Start key and a plain link under it, "Not your device? Choose another", back to
-  the question. The giant key, the step count, "Continue from step n" and the list of steps are the
+  the question (`#choose`: it asks again even with a device kept, and the new pick replaces it). The giant key, the step count, "Continue from step n" and the list of steps are the
   device's own.
 - **Player, end, print on a device:** the same screens, counted over that device's steps only:
   "Step 4 of 5" and five stones even when the lesson has six entries. The address keeps the step's

@@ -7,7 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, source: "af17f07885a8", practice: "f5f994665a96"}
+translatedFrom: {lang: lt, source: "af17f07885a8", practice: "772ddd2c4e73"}
 order: 2
 group: internet
 title: How to continue on another phone or computer
@@ -72,6 +72,7 @@ steps:
     tip: No email address yet? The lesson “Create an email address” makes one; then come back here.
   - title: Find the email with the code
     kind: do
+    sensitive: true
     away: true
     text: |
       Open your email. Find the newest message from “{{site.name}}”. Not there? Look in the “Spam” folder.
@@ -96,6 +97,7 @@ steps:
     warning: Type the code only on this website, and never tell it to anyone.
   - title: Type the code
     kind: do
+    sensitive: true
     text: |
       Type the 6 numbers from the message in the field **The code from the email (6 numbers)** (1).
 

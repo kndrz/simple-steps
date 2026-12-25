@@ -15,7 +15,7 @@
 # example.com is an example address.
 id: 44-scan-qr
 status: published
-translatedFrom: {lang: lt, source: "2d4a261476eb", practice: "28ea5f6c7f89"}
+translatedFrom: {lang: lt, source: "ad49771b6ca8", practice: "fd410626e5f9"}
 order: 120
 group: device
 reviewed: 2026-12-24
@@ -44,9 +44,9 @@ steps:
     away: true
     practiceCode: true
     text: |
-      Open the app with the camera sign (“Camera”). Find a QR code on a package, a receipt or a poster. Aim the phone at it so the whole code shows on the screen (1). No need to take a photo.
+      When a link shows, don't press it yet: read the address first, then come back here.
 
-      A link will show. Don't press it yet: read the address first, then come back here.
+      Open the app with the camera sign (“Camera”). Find a QR code on a package, a receipt or a poster. Aim the phone at it so the whole code shows on the screen (1). No need to take a photo.
     image:
       src: media/shared/qr/qr-point.svg
       marked: [code]

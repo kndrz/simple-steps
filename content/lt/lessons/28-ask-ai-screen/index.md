@@ -44,12 +44,9 @@ explain:
 steps:
   - title: Štai kaip tai veikia
     kind: read
-    text: Štai ką DI atsakė, pamatęs ekrano kopiją.
+    text: Štai ką DI atsakė, pamatęs parduotuvės puslapio ekrano kopiją.
     example:
       app: ChatGPT
-      got:
-        from: Parduotuvės puslapis
-        text: 'Vandens filtras, 14,90 €. Prisijungti · Registruotis · Pirkti be registracijos'
       turns:
         - me: Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.
         - ai: |
@@ -68,6 +65,7 @@ steps:
     tip: Telefone kopija atsiranda nuotraukose. Kompiuteris ją įsimena, kol nukopijuosite ką nors kita.
   - title: Parodykite ją DI
     kind: do
+    sensitive: false
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -80,6 +78,7 @@ steps:
       marked: [+, Nuotraukos]
   - title: Parodykite ją DI
     kind: do
+    sensitive: false
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -92,6 +91,7 @@ steps:
       marked: [+, Nuotraukų biblioteka]
   - title: Parodykite ją DI
     kind: do
+    sensitive: false
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: 'Spustelėkite laukelį, įklijuokite ekrano kopiją ir parašykite: „Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.“ Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.'

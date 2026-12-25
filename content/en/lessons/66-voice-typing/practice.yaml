@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 66 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# example and asks to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner speaks to their own phone's keyboard (steps 2–4).
+check:
+  - question: You said “I’ll be home at seven”, and the phone wrote “I’ll be Rome at seven”. What do you do?
+    answers:
+      - text: I send it as it is. They'll get it.
+        why: They may not. Fix the word before you send.
+      - text: I fix that word and send it.
+        right: true
+        why: The phone sometimes mishears a word. Fixing that one is enough.
+      - text: I delete it all and type by hand.
+        why: No need. Fix only the wrong word.
+  - question: You press the microphone for the first time, and the phone asks whether to allow the microphone. What do you do?
+    answers:
+      - text: I allow it.
+        right: true
+        why: Without the microphone the phone can't hear you. You can take it back in Settings.
+      - text: I say no and speak louder.
+        why: Without permission the phone hears nothing, however loud you speak.
+      - text: I close the app.
+        why: No need. Allow the microphone and speak.
+  - question: You speak, but the words come out half right, with mistakes. What helps?
+    answers:
+      - text: I speak faster to keep up.
+        why: Speaking fast only adds mistakes.
+      - text: I speak calmly and clearly.
+        right: true
+        why: The phone understands calm, clear speech best, with quiet around.
+      - text: I hold the phone as far away as I can.
+        why: From far away the phone hears worse. Hold it as you would for a call.

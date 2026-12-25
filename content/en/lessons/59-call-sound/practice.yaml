@@ -1,0 +1,31 @@
+# Check yourself for lesson 59 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new example
+# and asks the learner to judge it. Translating: translate the words, keep the order of answers and right:.
+# No "Try it" screen: the learner calls someone they know and turns the call up (steps 2 and 3).
+check:
+  - question: You're on the phone in a noisy street and can barely hear the other person. What do you do first?
+    answers:
+      - text: I press volume up during the call.
+        right: true
+        why: Their voice gets louder at once.
+      - text: I hang up and call back from somewhere quieter.
+        why: You can, but try turning it up first.
+      - text: I ask them to shout.
+        why: Pressing the volume button is easier.
+  - question: You're fixing a bike and want to talk with your hands free. What do you switch on?
+    answers:
+      - text: Silent mode.
+        why: It only silences rings and alerts. You'd still have to hold the phone to your ear.
+      - text: The speaker.
+        right: true
+        why: You can put the phone down beside you and talk.
+      - text: Airplane mode.
+        why: That ends the call.
+  - question: On the bus, your doctor calls about your test results. Do you switch on the speaker?
+    answers:
+      - text: Yes, to hear better.
+        why: Then the whole bus hears the call.
+      - text: Yes, but quietly.
+        why: The people next to you still hear it.
+      - text: No, I hold the phone to my ear.
+        right: true
+        why: Then only you hear a private call.
