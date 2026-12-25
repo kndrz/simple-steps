@@ -94,10 +94,22 @@ subject (*Išjungus jungiklį, pokalbiai niekur nedingsta*). No comma between tw
 | prompt (to AI) | klausimas, prašymas; *užklausa* only for experts | promptas |
 | browser extension | plėtinys | papildinys |
 | spam folder | aplankas „Šlamštas“ (the mail apps' word, as in lesson 02) | brukalo aplankas |
+| app icon (the picture you press to open an app) | piktograma | ikona, ikonėlė |
+| sign (a small symbol on a button: an arrow, three dots, a cogwheel) | ženklas | simbolis, ženkliukas |
 
 Brand and app names go in Lithuanian quotes: „ChatGPT“, „Google“, „iPhone“, „Smart-ID“. A label of
 another company's screen in another language goes in bold in brackets after your words:
 *nustatymai (**Settings**)*.
+
+**Screen names after a verb.** A name of a screen, app, section, switch or option stays exactly as the
+screen shows it, in bold, in the nominative: the learner looks for those letters. When the verb needs
+a case (atidarykite, įjunkite, išjunkite), put a plain noun before the name and inflect that noun:
+*Atidarykite programėlę **Nustatymai***, *atidarykite skiltį **DI naujovės***, *išjunkite jungiklį
+**Patobulinti modelį visiems***, *atidarykite puslapį **Mano pažanga***. Not *Atidarykite
+**Nustatymai*** (wrong case) and not *Atidarykite **Nustatymus*** (letters the screen does not show).
+After *paspauskite* and *pasirinkite*, a key's or an option's own words may stand alone
+(*paspauskite **Siųsti***, *pasirinkite **Kopijuoti***): that is how every manual words a key. A
+name that already reads in the right case stays as it is (*pasirinkite **Asmeniniams tikslams***).
 
 ## Verbs: one action, one verb
 

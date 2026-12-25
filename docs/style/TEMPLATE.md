@@ -47,6 +47,12 @@ Fill in the right column; keep the left one.
 | step / lesson / task | | |
 | digits of a code | | |
 | browser extension | | |
+| app icon | | |
+| sign (a symbol on a button) | | |
+
+**Screen names after a verb.** Keep the name exactly as the screen shows it (the learner looks for
+those letters). If your language changes a noun's ending after a verb, write here how a step keeps the
+name unchanged: for example a plain noun before it that takes the ending (see `lt.md`).
 
 ## Numbers and placeholders
 

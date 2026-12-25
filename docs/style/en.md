@@ -49,8 +49,12 @@ for someone whose English is a second language. The fixer and the reviewer of a 
 | switch | switch | toggle |
 | digits | digits (the site's label still says *6 numbers*: change it together with lesson 02) | |
 | progress card | progress card | |
+| app icon (the picture you press to open an app) | icon | |
+| a small symbol on a button (an arrow, three dots, a cogwheel) | sign | symbol, glyph |
 
 Screen words go in **bold**, exactly as the screen shows them. Quotes are “ … ”.
+English needs no case, so a screen name follows the verb as it is: *Open **Settings***, *turn off
+**Improve the model for everyone***.
 
 ## Country-neutral
 

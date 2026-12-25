@@ -67,7 +67,7 @@ try:
         again: Slankiklio kairėje raidės mažos, dešinėje – didelės.
         hint: Traukite link didelių raidžių, į dešinę.
   done:
-    text: 'Radote raidžių dydį. Toliau – tikrai, jūsų telefone: atidarykite **Nustatymai**.'
+    text: 'Radote raidžių dydį. Toliau – tikrai, jūsų telefone: atidarykite programėlę **Nustatymai**.'
     show: size-page
 
 check:

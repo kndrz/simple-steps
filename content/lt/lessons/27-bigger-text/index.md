@@ -26,7 +26,7 @@ level: start
 teaches: [text-size]
 platforms: [android, iphone]
 short:
-  - Atidarykite **Nustatymai** – programėlę su krumpliaračiu.
+  - Atidarykite programėlę **Nustatymai** – tą, su krumpliaračiu.
   - „Android“ telefone paspauskite didinamąjį stiklą, parašykite **Šrifto dydis** ir atverkite tą eilutę.
   - „iPhone“ telefone paspauskite **Ekranas ir šviesumas**, tada **Teksto dydis**.
   - Slankiklį traukite į dešinę – raidės didėja. Per didelės? Traukite jį į kairę.
@@ -88,7 +88,7 @@ steps:
       src: media/shared/basics/text-size-slider.svg
       alt: 'Du telefonai. Kairėje raidės mažos, apibrėžtas slankiklio rutuliukas (1) tarp mažos ir didelės raidės A. Dešinėje rutuliukas nutemptas į dešinę, raidės didelės.'
     tip: |
-      „iPhone“ slankiklis jau gale, o raidės vis dar per mažos? Nustatymuose paspauskite **Prieinamumas**, **Ekranas ir teksto dydis**, **Padidintas tekstas** ir įjunkite **Didesni prieinamumo dydžiai**. Tada tame puslapyje patraukite slankiklį į dešinę.
+      „iPhone“ slankiklis jau gale, o raidės vis dar per mažos? Nustatymuose paspauskite **Prieinamumas**, **Ekranas ir teksto dydis**, **Padidintas tekstas** ir įjunkite jungiklį **Didesni prieinamumo dydžiai**. Tada tame puslapyje patraukite slankiklį į dešinę.
 
       Kelios programėlės raidžių dydį pasirenka pačios – jose jis nepasikeis.
 ---

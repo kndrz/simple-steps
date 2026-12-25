@@ -49,7 +49,7 @@ steps:
     image:
       src: media/shared/maps/search-android.svg
       alt: 'Žemėlapis „Android“ telefone. Apibrėžtas paieškos laukelis viršuje.'
-    tip: Programėlės nerandate? Visų programėlių sąraše ieškokite „Žemėlapių“ arba atverkite aplanką „Google“.
+    tip: Programėlės nerandate? Visų programėlių sąraše ieškokite „Žemėlapių“ arba atidarykite aplanką „Google“.
   - title: Suraskite vietą
     kind: do
     only: [iphone]
