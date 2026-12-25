@@ -87,6 +87,7 @@
     "unverified": "Dar nepatikrinta tikrame ekrane: mygtukas jūsų ekrane gali vadintis kitaip.",
     "whatYouDo": "Ką darysite",
     "next": "Toliau – ši pamoka",
+    "jumpNext": "Toliau – ši pamoka: {title}",
     "unpublished": "Dar nepaskelbta: {status}",
     "views": "Pamokų sąrašai",
     "byLevel": "Pagal lygį",
