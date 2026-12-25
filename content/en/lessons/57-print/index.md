@@ -9,7 +9,7 @@
 # Pictures: drawings shared by every language (media/shared/print/*.svg); the key labels are as on a keyboard.
 id: 57-print
 status: published
-translatedFrom: {lang: lt, source: "bdfd5d0f6d6e", practice: "c68cb7519d5b"}
+translatedFrom: {lang: lt, source: "28dcd99cf3bd", practice: "c68cb7519d5b"}
 unverified: the print window's names come from help pages, not from a real screen
 order: 279
 group: device
@@ -25,63 +25,35 @@ platforms: [windows, mac, chromebook]
 short:
   - Open what you want to print.
   - Press the keys Ctrl and P together (on a Mac, Command and P).
-  - At the top right, choose the printer.
-  - Click **Print**.
+  - In the window, choose the printer, the first box.
+  - Click “Print” at the bottom.
 steps:
-  - title: Why it helps
+  - title: What it looks like
     kind: read
-    text: You can print a bill, a ticket or a form from a browser, an email or a document. In the print window you choose the printer (1). You will try it with this page.
+    text: On a computer, the print window opens from a browser, an email or a document. In it you choose the printer, the first box (1), and at the bottom you click the print button (2). The window covers this page, so read this now.
     image:
-      src: media/shared/print/print-printer.svg
-      alt: 'A computer screen with the print window: the page on the left, boxes on the right. 1: the first box, with a printer, circled.'
-  - title: Open printing
+      src: media/shared/print/print-window.svg
+      alt: 'A computer screen with the print window: the page and boxes. 1: the first box, with a printer, circled. 2: the dark button at the bottom, circled.'
+  - title: Print this page
     kind: do
     only: [windows, chromebook]
     away: none
-    text: On this page, press **Ctrl** (1) and **P** (2) together. The print window opens.
+    text: Press **Ctrl** (1) and **P** (2) together. In the window, choose the printer, then click “Print” at the bottom. The window closes and this page comes back.
     image:
       src: media/shared/print/keys-ctrl-p.svg
       alt: 'A keyboard. 1: the Ctrl key at the left of the bottom row, circled. 2: the letter P in a row of letters, circled.'
       marked: [Ctrl, P]
-    tip: Nothing opened? Click anywhere on this page and press them again.
-  - title: Open printing
+    tip: No printer? In the box, choose “Save as PDF”, then “Save”, and you get a file. Changed your mind? Click “Cancel”.
+  - title: Print this page
     kind: do
     only: [mac]
     away: none
-    text: On this page, press **Command** (1), the key with ⌘ on it, and **P** (2) together. The print window opens.
+    text: Press **Command** (1), the key with ⌘ on it, and **P** (2) together. In the window, choose the printer, then click “Print” at the bottom. The window closes and this page comes back.
     image:
       src: media/shared/print/keys-cmd-p.svg
       alt: 'A keyboard. 1: the Command key left of the space bar, circled. 2: the letter P in a row of letters, circled.'
       marked: [Command, P]
-    tip: Nothing opened? Click anywhere on this page and press them again.
-  - title: Choose the printer
-    kind: do
-    away: none
-    text: On the right, in the first box, click the arrow and choose your printer (1).
-    image:
-      src: media/shared/print/print-printer.svg
-      alt: 'A computer screen with the print window: the page on the left, boxes on the right. 1: the first box, with a printer, circled.'
-    tip: No printer? Choose “Save as PDF” and you get a file. The key at the bottom is then called “Save”.
-  - title: Print
-    kind: do
-    only: [windows, chromebook]
-    away: none
-    text: At the bottom right, click **Print** (1). In a minute the page comes out of the printer.
-    image:
-      src: media/shared/print/print-button.svg
-      alt: 'The same print window. 1: the dark key at the bottom right, circled.'
-      marked: [Print]
-    tip: Nothing came out? Check that the printer is on and has paper.
-  - title: Print
-    kind: do
-    only: [mac]
-    away: none
-    text: At the bottom right, click **Print** (1). In a minute the page comes out of the printer.
-    image:
-      src: media/shared/print/print-button.svg
-      alt: 'The same print window. 1: the dark key at the bottom right, circled.'
-      marked: [Print]
-    tip: Nothing came out? Check that the printer is on and has paper.
+    tip: No printer? At the bottom left, click “PDF”, then “Save as PDF”, and you get a file. Changed your mind? Click “Cancel”.
   - title: Now your own document
     kind: do
     only: [windows, chromebook]
@@ -91,7 +63,7 @@ steps:
       src: media/shared/print/keys-ctrl-p.svg
       alt: 'A keyboard. 1: the Ctrl key at the left of the bottom row, circled. 2: the letter P in a row of letters, circled.'
       marked: [Ctrl, P]
-    tip: Need only one page? In the print window, type its number in the “Pages” box.
+    tip: Need only one page? In the window, in the “Pages” box, choose your own pages and type the number.
   - title: Now your own document
     kind: do
     only: [mac]
@@ -101,6 +73,6 @@ steps:
       src: media/shared/print/keys-cmd-p.svg
       alt: 'A keyboard. 1: the Command key left of the space bar, circled. 2: the letter P in a row of letters, circled.'
       marked: [Command, P]
-    tip: Need only one page? In the print window, type its number in the “Pages” box.
+    tip: Need only one page? In the window, next to “Pages” or “Range”, type its number.
 ---
-You can print from a phone too. The simplest way is a computer on the same Wi-Fi as the printer.
+This lesson is for a computer. You can print from a phone too, but a computer on the same Wi-Fi as the printer is the simplest way.

@@ -25,63 +25,35 @@ platforms: [windows, mac, chromebook]
 short:
   - Atidarykite, ką norite atsispausdinti.
   - Kartu paspauskite klavišus Ctrl ir P („Mac“ kompiuteryje – Command ir P).
-  - Viršuje dešinėje pasirinkite spausdintuvą.
-  - Spustelėkite **Spausdinti**.
+  - Lange pasirinkite spausdintuvą – tai pirmas laukelis.
+  - Apačioje spustelėkite „Spausdinti“.
 steps:
-  - title: Kam to reikia
+  - title: Kaip tai atrodo
     kind: read
-    text: Sąskaitą, bilietą ar prašymą atsispausdinsite iš naršyklės, el. pašto ar dokumento. Spausdinimo lange pasirinksite spausdintuvą (1). Išbandysite su šiuo puslapiu.
+    text: Kompiuteryje spausdinimo langas atsiveria iš naršyklės, el. pašto ar dokumento. Jame pasirinksite spausdintuvą – tai pirmas laukelis (1), o apačioje spustelėsite spausdinimo mygtuką (2). Langas uždengs šį puslapį, todėl perskaitykite tai dabar.
     image:
-      src: media/shared/print/print-printer.svg
-      alt: 'Kompiuterio ekranas su spausdinimo langu: kairėje lapo vaizdas, dešinėje laukeliai. 1 – apibrėžtas pirmasis laukelis su spausdintuvu.'
-  - title: Atverkite spausdinimą
+      src: media/shared/print/print-window.svg
+      alt: 'Kompiuterio ekranas su spausdinimo langu: lapo vaizdas ir laukeliai. 1 – apibrėžtas pirmasis laukelis su spausdintuvu. 2 – apačioje apibrėžtas tamsus mygtukas.'
+  - title: Atsispausdinkite šį puslapį
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Šiame puslapyje kartu paspauskite **Ctrl** (1) ir **P** (2). Atsivers spausdinimo langas.
+    text: Kartu paspauskite **Ctrl** (1) ir **P** (2). Lange pasirinkite spausdintuvą, tada apačioje spustelėkite „Spausdinti“. Langas užsidarys, ir šis puslapis grįš.
     image:
       src: media/shared/print/keys-ctrl-p.svg
       alt: 'Klaviatūra. 1 – apatinės eilės kairėje apibrėžtas klavišas Ctrl. 2 – raidžių eilėje apibrėžta raidė P.'
       marked: [Ctrl, P]
-    tip: Nieko neatsivėrė? Spustelėkite bet kur šiame puslapyje ir paspauskite dar kartą.
-  - title: Atverkite spausdinimą
+    tip: Spausdintuvo neturite? Laukelyje pasirinkite „Išsaugoti kaip PDF“, tada „Išsaugoti“ – gausite failą. Persigalvojote? Spustelėkite „Atšaukti“.
+  - title: Atsispausdinkite šį puslapį
     kind: do
     only: [mac]
     away: none
-    text: Šiame puslapyje kartu paspauskite **Command** (1) – klavišą su ženklu ⌘ – ir **P** (2). Atsivers spausdinimo langas.
+    text: Kartu paspauskite **Command** (1) – klavišą su ženklu ⌘ – ir **P** (2). Lange pasirinkite spausdintuvą, tada apačioje spustelėkite „Print“ (taip angliškai – „Spausdinti“). Langas užsidarys, ir šis puslapis grįš.
     image:
       src: media/shared/print/keys-cmd-p.svg
       alt: 'Klaviatūra. 1 – kairėje nuo tarpo klavišo apibrėžtas klavišas Command. 2 – raidžių eilėje apibrėžta raidė P.'
       marked: [Command, P]
-    tip: Nieko neatsivėrė? Spustelėkite bet kur šiame puslapyje ir paspauskite dar kartą.
-  - title: Pasirinkite spausdintuvą
-    kind: do
-    away: none
-    text: Dešinėje, pirmame laukelyje, spustelėkite rodyklę ir pasirinkite savo spausdintuvą (1).
-    image:
-      src: media/shared/print/print-printer.svg
-      alt: 'Kompiuterio ekranas su spausdinimo langu: kairėje lapo vaizdas, dešinėje laukeliai. 1 – apibrėžtas pirmasis laukelis su spausdintuvu.'
-    tip: Spausdintuvo neturite? Pasirinkite „Išsaugoti kaip PDF“ – gausite failą. Tada mygtukas apačioje vadinsis „Išsaugoti“.
-  - title: Spausdinkite
-    kind: do
-    only: [windows, chromebook]
-    away: none
-    text: Apačioje dešinėje spustelėkite **Spausdinti** (1). Po minutės lapas išlįs iš spausdintuvo.
-    image:
-      src: media/shared/print/print-button.svg
-      alt: 'Tas pats spausdinimo langas. 1 – apačioje dešinėje apibrėžtas tamsus mygtukas.'
-      marked: [Spausdinti]
-    tip: Nieko neišlindo? Patikrinkite, ar spausdintuvas įjungtas ir jame yra popieriaus.
-  - title: Spausdinkite
-    kind: do
-    only: [mac]
-    away: none
-    text: Apačioje dešinėje spustelėkite **Print** (1) – taip angliškai vadinasi „Spausdinti“. Po minutės lapas išlįs iš spausdintuvo.
-    image:
-      src: media/shared/print/print-button.svg
-      alt: 'Tas pats spausdinimo langas. 1 – apačioje dešinėje apibrėžtas tamsus mygtukas.'
-      marked: [Print]
-    tip: Nieko neišlindo? Patikrinkite, ar spausdintuvas įjungtas ir jame yra popieriaus.
+    tip: Spausdintuvo neturite? Apačioje kairėje spustelėkite „PDF“, tada „Save as PDF“ – gausite failą. Persigalvojote? Spustelėkite „Cancel“.
   - title: Dabar – jūsų dokumentas
     kind: do
     only: [windows, chromebook]
@@ -91,7 +63,7 @@ steps:
       src: media/shared/print/keys-ctrl-p.svg
       alt: 'Klaviatūra. 1 – apatinės eilės kairėje apibrėžtas klavišas Ctrl. 2 – raidžių eilėje apibrėžta raidė P.'
       marked: [Ctrl, P]
-    tip: Reikia tik vieno puslapio? Spausdinimo lange, laukelyje „Puslapiai“, nurodykite jo numerį.
+    tip: Reikia tik vieno puslapio? Lange, laukelyje „Puslapiai“, pasirinkite savo puslapius ir įrašykite numerį.
   - title: Dabar – jūsų dokumentas
     kind: do
     only: [mac]
@@ -101,6 +73,6 @@ steps:
       src: media/shared/print/keys-cmd-p.svg
       alt: 'Klaviatūra. 1 – kairėje nuo tarpo klavišo apibrėžtas klavišas Command. 2 – raidžių eilėje apibrėžta raidė P.'
       marked: [Command, P]
-    tip: Reikia tik vieno puslapio? Spausdinimo lange, laukelyje „Pages“, nurodykite jo numerį.
+    tip: Reikia tik vieno puslapio? Lange, prie „Pages“ arba „Range“, įrašykite jo numerį.
 ---
-Telefonu spausdinti irgi galima. Paprasčiausia – kompiuteriu, prijungtu prie to paties „Wi-Fi“ kaip spausdintuvas.
+Ši pamoka – kompiuteriui. Telefonu spausdinti irgi galima, bet kompiuteriu, prijungtu prie to paties „Wi-Fi“ kaip spausdintuvas, paprasčiausia.
