@@ -18,7 +18,8 @@
 #   sutrumpinta pačioje naršyklėje), „Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką“ (skiltyje
 #   „Permissions“, žemiau pirmųjų jungiklių). Artėjantis pokytis: nuo „Chrome 161“ (2026-12-20 – beta) meniu eilutė
 #   bus „DI naršyklėje „Chrome““ (IDS_SETTINGS_AI_PAGE_TITLE); pakeiskite žingsnį, kai 161 taps stabili
-#   (numatyta 2027-01-19, chromiumdash.appspot.com).
+#   (numatyta 2027-01-19, chromiumdash.appspot.com). 10 žingsnis sako, kur ieškoti (kairėje), o
+#   patarimas – ieškoti eilutės su žodžiu DI: tai tiks ir po pervadinimo (pastaba 2026-12-25).
 # - Agentai. „Google“ automatinis naršymas (mokami planai, dvi šalys; agentas pasiekia visas svetaines, prie kurių
 #   esate prisijungę; jautrių žingsnių patvirtinimas, „Perimti užduotį“, „Sustabdyti“):
 #   https://support.google.com/gemini/answer/16821166
@@ -183,7 +184,7 @@ steps:
     kind: do
     away: browser
     text: |
-      Paspauskite tris taškus (1), tada **Nustatymai** (2). Atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžti į pamoką: paspauskite jos skirtuką lango viršuje.
+      Paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžti į pamoką: spauskite jos skirtuką viršuje.
 
       Ne „Chrome“ arba tokių eilučių nėra? Spauskite **Toliau**.
     image:

@@ -418,6 +418,14 @@ export const stepSchema = z.object({
    */
   onPhone: z.literal(true).optional(),
   /**
+   * A real QR code to practise on, shown on a computer only, after "Do this on your phone" (a
+   * step done on a phone: `onPhone`, or a lesson for phones only). It opens the lesson's next step
+   * on this site (`url` of site.config.yaml), so a phone pointed at the screen finds a link to a
+   * known, harmless page and the learner carries on there (lesson 44, scan a QR code;
+   * src/components/PracticeCode.astro). A phone does not see it: it cannot scan its own screen.
+   */
+  practiceCode: z.literal(true).optional(),
+  /**
    * The real website this step sends the learner to: the player shows a big key, "Open gmail.com",
    * that opens it in a new tab, so the lesson keeps its own tab (src/lib/open-link.ts, docs/LESSONS.md
    * "Doing it on the same device"). A web address (`https://gmail.com`), or `{url, label}` when the

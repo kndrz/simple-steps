@@ -1845,6 +1845,7 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
       goesOut(`${at} › answer`, a.text);
       goesOut(`${at} › why`, a.why);
     }
+    for (const tell of answerTells(q.answers)) add('warning', 'practice', at, tell);
     // A question may go without a picture (none fits, or every one would answer it); a lesson
     // whose questions all do is a hint, once.
     if (!q.image) continue;
@@ -1868,6 +1869,37 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
     }
   }
   if (practice.own) checkOwn(practice.own, { text, goesOut, budget, add });
+}
+
+/** The right answer is "much longer" than the longest wrong one: both this many times and this many letters longer. */
+export const ANSWER_TELL = { times: 1.5, letters: 15 };
+
+/**
+ * What gives a question's right answer away before the learner thinks (rule practice): it is much
+ * longer than every wrong one (careful, full, explained, while the wrong ones are a word or two), or
+ * it is the only one that names a key in bold. Measured without the ** marks, on questions with one
+ * right answer. Fix it in the words, not the order: the page mixes the order itself (answerOrder).
+ */
+export function answerTells(answers: readonly { text: string; right?: boolean }[]): string[] {
+  const right = answers.filter((a) => a.right);
+  const wrong = answers.filter((a) => !a.right);
+  if (right.length !== 1 || !wrong.length) return [];
+  const plainLength = (t: string) => t.replace(/\*\*/g, '').trim().length;
+  const tells: string[] = [];
+  const r = plainLength(right[0]!.text);
+  const w = Math.max(...wrong.map((a) => plainLength(a.text)));
+  if (r >= ANSWER_TELL.times * w && r - w >= ANSWER_TELL.letters) {
+    tells.push(
+      `the right answer has ${r} characters, the longest wrong one ${w}: the longest answer gives itself away. Shorten the right one or give a wrong one a reason of its own (docs/LESSONS.md#see-do-your-own-test)`,
+    );
+  }
+  const bold = (t: string) => /\*\*[^*]+\*\*/.test(t);
+  if (bold(right[0]!.text) && !wrong.some((a) => bold(a.text))) {
+    tells.push(
+      'only the right answer names a key in **bold**: a wrong one should press a real key too, the wrong one (docs/LESSONS.md#see-do-your-own-test)',
+    );
+  }
+  return tells;
 }
 
 /** Sentences a task on your own (`own:`) may have. */

@@ -224,6 +224,14 @@ export function initFit() {
       .map((box) => [box.top + window.scrollY, box.bottom + window.scrollY] as const);
     // Half a pixel either way: a control that only touches the edge is not cut.
     const cutAt = (line: number) => spans.some(([top, bottom]) => top < line - 0.5 && bottom > line + 0.5);
+    // Line 3, the cookie line and line 4 under the Open key are sentences: one the keys' edge would
+    // split between its rows waits whole under the keys (round 9: a Lithuanian line 3 stopped at
+    // "…spauskite Įklijuoti, tada" with nothing to say there was more, and line 4 hid under it).
+    if (block.matches('.open-site > :is(.open-then, .open-cookies, .open-back)') && spans.length) {
+      const top = Math.min(...spans.map(([t]) => t));
+      const bottom = Math.max(...spans.map(([, b]) => b));
+      if (top < edge - 0.5 && bottom > edge + 0.5) return edge - top;
+    }
     if (!cutAt(edge)) {
       // A block wholly under the keys that runs out of the window is half hidden too (axe
       // target-size): it waits whole under the window's bottom edge instead.
