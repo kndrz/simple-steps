@@ -31,7 +31,7 @@ skills: {family-code-word: Susitarti su šeima dėl slapto žodžio}
 uses: [spot-scam, copy-paste]
 platforms: [android, iphone]
 short:
-  - Balsą galima nukopijuoti iš kelių sekundžių vaizdo įrašo. Pažįstamas balsas dar neįrodo, kad skambina artimasis.
+  - Balsą galima nukopijuoti iš trumpo įrašo internete. Pažįstamas balsas dar neįrodo, kad skambina artimasis.
   - Skambina ir skubiai prašo pinigų? Padėkite ragelį ir paskambinkite artimajam patys, numeriu iš savo kontaktų.
   - Susitarkite su šeima dėl slapto žodžio. Kas jo nežino, tas ne jūsų artimasis.
   - Jau sumokėjote? Tuoj pat skambinkite savo bankui, paskui – policijai.
@@ -53,7 +53,7 @@ steps:
   - title: Skambina „sūnus“
     kind: read
     text: |
-      Balsas – lygiai kaip sūnaus, bet jį galima nukopijuoti iš kelių sekundžių vaizdo įrašo. Skuba, prašo tylėti, pinigų atvažiuos svetimas? Padėkite ragelį.
+      Balsas – lygiai kaip sūnaus, bet jį galima nukopijuoti iš trumpo įrašo internete. Skuba, prašo tylėti, pinigų atvažiuos svetimas? Padėkite ragelį.
     example:
       call:
         - them: Mama, čia aš! Patekau į avariją, šiandien reikia 3000 €, kitaip mane sulaikys.

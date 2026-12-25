@@ -13,7 +13,7 @@
 # The call, the people and the amount are made up. Fake messages and calls "from the bank": lesson 4; AI videos in
 # ads: lesson 30.
 id: 75-voice-clone-call
-translatedFrom: {lang: lt, source: "27ca7dadc45d", practice: "996aa55ddf28"}
+translatedFrom: {lang: lt, source: "6f64b8c600c3", practice: "996aa55ddf28"}
 countryChecked: [step 1 warning, step 1 tip]
 status: published
 order: 35
@@ -29,7 +29,7 @@ skills: {family-code-word: Agree on a secret word with your family}
 uses: [spot-scam, copy-paste]
 platforms: [android, iphone]
 short:
-  - A voice can be copied from a few seconds of video. A familiar voice does not prove that your family is calling.
+  - A voice can be copied from a short clip online. A familiar voice does not prove that your family is calling.
   - A call asks for money in a hurry? Hang up and call your family member yourself, on the number in your contacts.
   - Agree on a secret word with your family. Whoever does not know it is not your family.
   - Already paid? Call your bank right away, then the police.
@@ -51,7 +51,7 @@ steps:
   - title: Your “son” calls
     kind: read
     text: |
-      The voice is just like your son's, but a voice can be copied from a few seconds of video. Hurry, secrecy, a stranger coming for the money? Hang up.
+      The voice is just like your son's, but a voice can be copied from a short clip online. Hurry, secrecy, a stranger coming for the money? Hang up.
     example:
       call:
         - them: Mum, it's me! I had an accident, I need 3,000 today or they will arrest me.
