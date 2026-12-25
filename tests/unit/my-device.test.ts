@@ -39,13 +39,13 @@ describe('remembered', () => {
     expect(remembered({ phone: 'iphone' }, ['windows', 'mac'])).toBeUndefined();
     expect(remembered({}, ['android', 'iphone'])).toBeUndefined();
   });
-  it('a lesson for phones and computers: the kind the page is read on, else the last picked', () => {
-    const mine = { phone: 'android', computer: 'windows', last: 'phone' as const };
+  it('a lesson for phones and computers: the kind the page is read on', () => {
+    const mine = { phone: 'android', computer: 'windows' };
     const all = ['android', 'iphone', 'windows', 'mac', 'chromebook'];
     expect(remembered(mine, all, 'mac')).toBe('windows');
     expect(remembered(mine, all, 'iphone')).toBe('android');
-    expect(remembered(mine, all)).toBe('android');
-    expect(remembered({ ...mine, last: 'computer' }, all)).toBe('windows');
+    // A browser that does not say what it is: a computer's (phones always say).
+    expect(remembered(mine, all)).toBe('windows');
   });
 });
 
@@ -56,10 +56,10 @@ describe('MyDeviceStore', () => {
     store.pick('a', 'iphone');
     store.pick('a', 'windows');
     store.pick('b', 'android');
-    expect(store.get('a')).toEqual({ phone: 'iphone', computer: 'windows', last: 'computer' });
+    expect(store.get('a')).toEqual({ phone: 'iphone', computer: 'windows' });
     store.pick('a', 'android');
-    expect(store.get('a')).toEqual({ phone: 'android', computer: 'windows', last: 'phone' });
-    expect(store.get('b')).toEqual({ phone: 'android', last: 'phone' });
+    expect(store.get('a')).toEqual({ phone: 'android', computer: 'windows' });
+    expect(store.get('b')).toEqual({ phone: 'android' });
     expect(kindOf('chromebook')).toBe('computer');
   });
   it('forgets a learner, and the key goes with the last one', () => {
@@ -97,7 +97,7 @@ describe('fromProgress (progress from before the device was kept)', () => {
       'a-lesson': { seenSteps: [1, 4], updatedAt: '2026-12-20T10:00:00Z' },
       'b-lesson': { seenSteps: [1, 2], updatedAt: '2026-12-21T10:00:00Z' },
     };
-    expect(fromProgress(lessons, all)).toEqual({ phone: 'iphone', computer: 'windows', last: 'computer' });
+    expect(fromProgress(lessons, all)).toEqual({ phone: 'iphone', computer: 'windows' });
   });
   it('steps every device has, or two devices share, tell nothing', () => {
     const lessons = { 'a-lesson': { seenSteps: [1, 2], updatedAt: 'x' }, 'b-lesson': { seenSteps: [3], updatedAt: 'x' } };
@@ -106,8 +106,8 @@ describe('fromProgress (progress from before the device was kept)', () => {
   it('fill keeps only the kinds nothing is kept for', () => {
     const store = new MyDeviceStore('site', new Memory());
     store.pick('a', 'android');
-    expect(store.fill('a', { phone: 'iphone', computer: 'mac', last: 'computer' })).toBe(true);
-    expect(store.get('a')).toEqual({ phone: 'android', computer: 'mac', last: 'phone' });
+    expect(store.fill('a', { phone: 'iphone', computer: 'mac' })).toBe(true);
+    expect(store.get('a')).toEqual({ phone: 'android', computer: 'mac' });
     expect(store.fill('a', { phone: 'iphone' })).toBe(false);
   });
 });

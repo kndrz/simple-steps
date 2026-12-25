@@ -304,17 +304,48 @@ test('"Next lesson" passes over a lesson for none of the learner\'s devices (jou
         progress: {},
       };
       localStorage.setItem(progressKey, JSON.stringify(state));
-      localStorage.setItem(key, JSON.stringify({ me: { computer: 'windows', last: 'computer' } }));
+      localStorage.setItem(key, JSON.stringify({ me: { computer: 'windows' } }));
     },
-    [`${config.siteId}:device:v1`, `${config.siteId}:progress:v1`],
+    [`${config.siteId}:device:v1`, `${config.siteId}:progress:v1`] as const,
   );
   await page.goto(done);
   await expect(page.locator('[data-next-lesson]')).toHaveAttribute('data-next-lesson', '25-copy-paste');
   // With a phone kept too, lesson 24 is theirs again.
   await page.evaluate(
-    (key) => localStorage.setItem(key, JSON.stringify({ me: { computer: 'windows', phone: 'android', last: 'computer' } })),
+    (key) => localStorage.setItem(key, JSON.stringify({ me: { computer: 'windows', phone: 'android' } })),
     `${config.siteId}:device:v1`,
   );
   await page.goto(done);
   await expect(page.locator('[data-next-lesson]')).toHaveAttribute('data-next-lesson', '24-take-photo');
+});
+
+test.describe('a laptop learner walks 23, 25, 27 and 31 (laptop journey walk)', () => {
+  test.use({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' });
+
+  test('"Next lesson" never offers a phone-only lesson, and Android picked for lesson 27 does not take the laptop\'s place', async ({
+    page,
+  }) => {
+    const lessons = ['23-type-text', '25-copy-paste', '27-bigger-text', '31-take-screenshot'];
+    test.skip(!lessons.every((l) => builtPages().some((p) => p.endsWith(`lessons/${l}/`))), 'these lessons are not in this build');
+    const phoneOnly = ['24-take-photo', '27-bigger-text'];
+    // 23: asked once, Windows picked.
+    await page.goto('lessons/23-type-text/');
+    await page.getByRole('link', { name: t('platforms.windows.long') }).click();
+    await expect(page).toHaveURL(/23-type-text\/windows\/$/);
+    await page.goto('lessons/23-type-text/windows/done/');
+    expect(phoneOnly).not.toContain(await page.locator('[data-next-lesson]').getAttribute('data-next-lesson'));
+    // 25: not asked again; its end does not send the laptop to 27.
+    await page.goto('lessons/25-copy-paste/');
+    await expect(page).toHaveURL(/25-copy-paste\/windows\/$/);
+    await page.goto('lessons/25-copy-paste/windows/done/');
+    await expect(page.locator('[data-next-lesson]')).not.toHaveAttribute('data-next-lesson', '');
+    expect(phoneOnly).not.toContain(await page.locator('[data-next-lesson]').getAttribute('data-next-lesson'));
+    // 27 (phones only), opened by hand: asked, Android picked.
+    await page.goto('lessons/27-bigger-text/');
+    await page.getByRole('link', { name: t('platforms.android.long') }).click();
+    await expect(page).toHaveURL(/27-bigger-text\/android\/$/);
+    // 31 (phones and computers), read on the laptop: the laptop's steps, not Android's.
+    await page.goto('lessons/31-take-screenshot/');
+    await expect(page).toHaveURL(/31-take-screenshot\/windows\/$/);
+  });
 });

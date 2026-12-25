@@ -16,11 +16,10 @@ import type { KeyValueStorage } from './types';
 
 export type Kind = 'phone' | 'computer';
 
-/** What is kept for one learner: their phone, their computer, and which of the two was picked last. */
+/** What is kept for one learner: their phone and their computer. */
 export interface MyDevices {
   phone?: string;
   computer?: string;
-  last?: Kind;
 }
 
 export const kindOf = (device: string): Kind => (PHONES.includes(device) ? 'phone' : 'computer');
@@ -43,12 +42,14 @@ export function browserDevice(userAgent: string, touchPoints = 0): string | unde
 /**
  * Which of `choices` (the devices a lesson has steps for) the learner said they have, or undefined
  * (then the lesson asks). When the lesson has steps for both their phone and their computer (a
- * lesson for every device, lesson 0): the one of the kind this page is read on, else the last picked.
+ * lesson for every device, lesson 0): the one of the kind this page is read on. Phones always say
+ * what they are (Android, iPhone, an iPad by its touch screen), so a browser that says nothing is
+ * a computer's: a pick on a phone-only lesson (lesson 27 on a laptop) never takes the laptop's place.
  */
 export function remembered(mine: MyDevices, choices: readonly string[], reading?: string): string | undefined {
   const fits = [mine.phone, mine.computer].filter((d): d is string => d !== undefined && choices.includes(d));
   if (fits.length < 2) return fits[0];
-  const kind = reading ? kindOf(reading) : mine.last;
+  const kind = reading ? kindOf(reading) : 'computer';
   return fits.find((d) => kindOf(d) === kind) ?? fits[0];
 }
 
@@ -74,9 +75,7 @@ export function fromProgress(
     if (!now || at > now.at) latest[kind] = { device: guess.device, at };
   }
   const { phone, computer } = latest;
-  const last: Kind | undefined =
-    phone && computer ? (phone.at >= computer.at ? 'phone' : 'computer') : phone ? 'phone' : computer ? 'computer' : undefined;
-  return { ...(phone && { phone: phone.device }), ...(computer && { computer: computer.device }), ...(last && { last }) };
+  return { ...(phone && { phone: phone.device }), ...(computer && { computer: computer.device }) };
 }
 
 /**
@@ -130,8 +129,7 @@ export class MyDeviceStore {
     const ok = (d: unknown, kind: Kind) => (typeof d === 'string' && KNOWN.has(d) && kindOf(d) === kind ? d : undefined);
     const phone = ok(mine.phone, 'phone');
     const computer = ok(mine.computer, 'computer');
-    const last = mine.last === 'phone' || mine.last === 'computer' ? mine.last : undefined;
-    return { ...(phone && { phone }), ...(computer && { computer }), ...(last && { last }) };
+    return { ...(phone && { phone }), ...(computer && { computer }) };
   }
 
   /** The learner picked `device`: it replaces the one of its kind. */
@@ -139,7 +137,7 @@ export class MyDeviceStore {
     if (!KNOWN.has(device)) return;
     const all = this.read();
     const kind = kindOf(device);
-    all[profileId] = { ...this.get(profileId), [kind]: device, last: kind };
+    all[profileId] = { ...this.get(profileId), [kind]: device };
     this.write(all);
   }
 
@@ -150,8 +148,7 @@ export class MyDeviceStore {
     const computer = kept.computer ?? found.computer;
     if (phone === kept.phone && computer === kept.computer) return false;
     const all = this.read();
-    const last = kept.last ?? found.last;
-    all[profileId] = { ...(phone && { phone }), ...(computer && { computer }), ...(last && { last }) };
+    all[profileId] = { ...(phone && { phone }), ...(computer && { computer }) };
     this.write(all);
     return true;
   }
