@@ -11,9 +11,9 @@ check:
       - text: arbata-traukinys-pienas-lova
         right: true
         why: Keturi nesusiję žodžiai – ilgas, sunkiai atspėjamas ir lengvai įsimenamas.
-      - text: Petras1968
-        why: Vardas ir gimimo metai – tai pirmiausia ir bandoma. Atspėti lengva.
-      - text: Zalgiris123
+      - text: Petras1968Petras1968
+        why: Vardas ir gimimo metai, net ir du kartus – tai pirmiausia ir bandoma. Atspėti lengva.
+      - text: Zalgiris123Zalgiris123
         why: Mėgstama komanda ir „123“ – atspėti lengva.
   - question: Parduotuvės svetainė prašo susikurti slaptažodį. Jūsų pašto slaptažodis labai geras. Ką rašote?
     answers:
