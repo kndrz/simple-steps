@@ -10,7 +10,7 @@
 id: 26-buy-cinema-ticket
 status: published
 countryChecked: [step 3 open]
-translatedFrom: {lang: lt, source: "f2435bb24f19", practice: "7881d6ad20b3"}
+translatedFrom: {lang: lt, source: "496d41c3020c", practice: "7881d6ad20b3"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -78,9 +78,9 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Copy this question. In ChatGPT, after adding the screenshot, hold your finger on the box, press “Paste”, then the arrow.
+      Copy this question and open ChatGPT.
     prompt: I want to buy a cinema ticket. The screenshot shows my screen. What do I press next? Tell me one step at a time, in plain words.
-    there: There, press **+** (1), **Photos** (2) and choose the screenshot.
+    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
@@ -91,9 +91,9 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Copy this question. In ChatGPT, after adding the screenshot, hold your finger on the box, press “Paste”, then the arrow.
+      Copy this question and open ChatGPT.
     prompt: I want to buy a cinema ticket. The screenshot shows my screen. What do I press next? Tell me one step at a time, in plain words.
-    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot.
+    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'

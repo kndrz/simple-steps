@@ -4,13 +4,13 @@
 check:
   - question: Nukopijavote adresą, paskui – telefono numerį. Kas atsiras, kai įklijuosite?
     answers:
-      - text: Numeris.
-        right: true
-        why: Įklijuojama tai, ką nukopijavote paskutinį kartą.
       - text: Adresas.
         why: Telefonas laiko vieną kopiją. Nukopijavus numerį, adreso kopija dingo.
       - text: Ir adresas, ir numeris.
         why: Telefonas laiko tik paskutinę kopiją – numerį.
+      - text: Numeris.
+        right: true
+        why: Įklijuojama tai, ką nukopijavote paskutinį kartą.
   - question: Draugė atsiuntė „Wi-Fi“ slaptažodį iš 20 ženklų. Kaip jį įrašysite?
     answers:
       - text: Nukopijuosiu ir įklijuosiu.
