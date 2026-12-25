@@ -35,7 +35,7 @@ country:
   short 4: how many days you have to return something bought online, and that no reason is needed (EU law)
   step 1 tip: the return right in the EU and what it leaves out
   step 3 tip: that the shop must be told in writing, not only sent the item (EU law)
-  step 4 tip: how fast the shop must pay back, and what it may wait for (EU law)
+  step 4 tip: who pays to send it back, how fast the shop must pay back, and what it may wait for (EU law)
 steps:
   - title: Kam to reikia
     kind: read
@@ -43,7 +43,7 @@ steps:
     image:
       src: media/shared/return/return-idea.svg
       alt: 'Dėžė su lipduku keliauja atgal į parduotuvę, o iš parduotuvės atgal grįžta pinigai.'
-    tip: 'Visoje ES, taip pat Lietuvoje, turite 14 dienų nuo prekės gavimo. Netinka: maistas, pagal užsakymą pagaminti daiktai ir pirkiniai iš privataus asmens.'
+    tip: 'Visoje ES, taip pat Lietuvoje, turite 14 dienų nuo prekės gavimo. Netinka: greitai gendantys produktai, pagal užsakymą pagaminti daiktai ir pirkiniai iš privataus asmens.'
   - title: Raskite grąžinimą
     kind: do
     away: true
@@ -64,12 +64,12 @@ steps:
     tip: Parduotuvei reikia pranešti raštu, vien išsiųsti prekę neužtenka. Formos nėra? Parašykite el. laišką, kad atsisakote pirkinio.
   - title: Išsiųskite prekę
     kind: do
-    away: true
+    away: none
     text: |
       Supakuokite prekę. Priklijuokite grąžinimo lipduką (1) arba užrašykite kodą iš laiško. Nuneškite į paštomatą ar paštą ir pasilikite kvitą.
     image:
       src: media/shared/return/return-send.svg
       alt: 'Dėžė, ant jos apibrėžtas lipdukas su brūkšniniu kodu (1), šalia – kvitas. Rodyklė veda į paštomatą su atidarytomis durelėmis.'
-    tip: Pinigus parduotuvė turi grąžinti per 14 dienų. Ji gali palaukti, kol gaus prekę ar Jūsų siuntimo kvitą.
+    tip: Grąžinimo siuntą dažniausiai apmokate jūs, nebent parduotuvė siūlo nemokamą. Pinigus ji turi grąžinti per 14 dienų, bet gali palaukti, kol gaus prekę ar jūsų siuntimo kvitą.
 ---
 Grąžinimą pradėkite kuo greičiau: laikas grąžinti prekę ribotas.

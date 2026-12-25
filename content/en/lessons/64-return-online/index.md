@@ -12,7 +12,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/return/*.svg). No shop is named.
 id: 64-return-online
 status: published
-translatedFrom: {lang: lt, source: "812cc4740d32", practice: "0dda6baafdfd"}
+translatedFrom: {lang: lt, source: "05984100fc9e", practice: "0dda6baafdfd"}
 countryChecked: [short 4, step 1 tip, step 3 tip, step 4 tip]
 order: 262
 group: life
@@ -35,7 +35,7 @@ country:
   short 4: how many days you have to return something bought online, and whether a reason is needed
   step 1 tip: the return right in your country and what it leaves out
   step 3 tip: how the shop must be told
-  step 4 tip: how fast the shop must pay back
+  step 4 tip: who pays to send it back, and how fast the shop must pay back
 steps:
   - title: Why it helps
     kind: read
@@ -43,7 +43,7 @@ steps:
     image:
       src: media/shared/return/return-idea.svg
       alt: 'A box with a label goes back to a shop, and money comes back from the shop.'
-    tip: Many countries give you a set number of days after delivery. Food, made-to-order items and things bought from a private person are often left out.
+    tip: Many countries give you a set number of days after delivery. Goods that spoil quickly, made-to-order items and things bought from a private person are often left out.
   - title: Find the return
     kind: do
     away: true
@@ -64,12 +64,12 @@ steps:
     tip: Tell the shop in writing; sending the item back alone may not be enough. No form? Send an email saying you are returning it.
   - title: Send the item
     kind: do
-    away: true
+    away: none
     text: |
       Pack the item. Stick on the return label (1) or write the code from the email. Take it to a parcel locker or the post office, and keep the receipt.
     image:
       src: media/shared/return/return-send.svg
       alt: 'A box with an outlined barcode label (1) and a receipt beside it. An arrow leads to a parcel locker with an open door.'
-    tip: The shop's returns page says how soon you get your money back. A shop may wait until it has the item or your receipt.
+    tip: You usually pay to send it back, unless the shop offers it free. The shop's returns page says how soon you get your money back. It may wait until it has the item or your receipt.
 ---
 Start the return soon: the time to send it back is limited.
