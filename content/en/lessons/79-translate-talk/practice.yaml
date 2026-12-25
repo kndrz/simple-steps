@@ -25,6 +25,6 @@ check:
         why: The app can make mistakes. For important things, ask for an interpreter.
       - text: I ask for a real interpreter.
         right: true
-        why: With medicine and contracts, being exact matters most.
+        why: With medicine and contracts, being exact matters most. No interpreter? Ask them to write it down and check at a pharmacy.
       - text: I guess from the doctor's face.
         why: That's easy to get wrong. Ask for an interpreter.

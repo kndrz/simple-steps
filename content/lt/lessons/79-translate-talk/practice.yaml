@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 79 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame telefone.
 check:
-  - question: Meistras kalba tik ukrainiečių kalba, o jūs jos nemokate. Ką darote?
+  - question: Meistras kalba tik kita kalba, kurios nemokate. Ką darote?
     answers:
       - text: Kalbu garsiau ir lėčiau lietuviškai.
         why: Garsiau nepadės, jei kalbos nemoka. Atverkite vertimo programėlę.
@@ -25,6 +25,6 @@ check:
         why: Programėlė gali suklysti. Svarbiems dalykams paprašykite vertėjo.
       - text: Paprašau tikro vertėjo.
         right: true
-        why: Vaistams ir sutartims tikslumas svarbiausias.
+        why: Vaistams ir sutartims tikslumas svarbiausias. Vertėjo nėra? Paprašykite užrašyti ir pasitikslinkite vaistinėje.
       - text: Spėju iš gydytojo veido.
         why: Taip lengva suklysti. Paprašykite vertėjo.

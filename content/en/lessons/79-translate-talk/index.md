@@ -12,7 +12,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/translate/translate-*.svg).
 id: 79-translate-talk
 status: published
-translatedFrom: {lang: lt, source: "584de8fd33f7", practice: "6d7e658bd34e"}
+translatedFrom: {lang: lt, source: "2e77b5d711ff", practice: "fddddf14f6e0"}
 order: 307
 group: talk
 reviewed: 2026-12-25
@@ -31,6 +31,9 @@ short:
   - At the top, choose your language and theirs.
   - At the bottom, tap the button with two people and choose a conversation.
   - Take turns speaking; the phone translates out loud. It needs the internet.
+country:
+  step 1 tip: what mobile internet costs abroad, by the country's roaming rules
+countryChecked: [step 1 tip]
 steps:
   - title: Choose the languages
     kind: do
@@ -39,7 +42,7 @@ steps:
     image:
       src: media/shared/translate/translate-open.svg
       alt: 'A phone with a translation app. 1, at the top, two language buttons with arrows between them, outlined. 2, at the bottom right, a round button with two people, outlined.'
-    tip: The button is called “Live translate”, and the conversation is “Conversation”.
+    tip: The button is called “Live translate”, and the conversation is “Conversation”. Abroad, mobile internet can cost extra; use Wi-Fi or check your plan first.
   - title: Take turns speaking
     kind: do
     away: true

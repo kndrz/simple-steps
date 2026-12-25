@@ -30,6 +30,8 @@ short:
   - Viršuje pasirinkite savo ir pašnekovo kalbas.
   - Apačioje paspauskite mygtuką su dviem žmonėmis ir pasirinkite pokalbį.
   - Kalbėkite pakaitomis – telefonas verčia garsiai. Reikia interneto.
+country:
+  step 1 tip: what mobile internet costs abroad, by the country's roaming rules
 steps:
   - title: Pasirinkite kalbas
     kind: do
@@ -38,7 +40,7 @@ steps:
     image:
       src: media/shared/translate/translate-open.svg
       alt: 'Telefonas su vertimo programėle. 1 – viršuje apibrėžti du kalbų mygtukai su rodyklėmis tarp jų. 2 – apačioje dešinėje apibrėžtas apvalus mygtukas su dviem žmonėmis.'
-    tip: Programėlė angliška? Mygtukas vadinasi „Live translate“, o pokalbis – „Conversation“.
+    tip: Programėlė angliška? Mygtukas vadinasi „Live translate“, o pokalbis – „Conversation“. Užsienyje, ypač už ES ribų, mobilusis internetas gali brangiai kainuoti – junkitės prie „Wi-Fi“ arba pasitikrinkite savo planą.
   - title: Kalbėkite pakaitomis
     kind: do
     away: true
