@@ -56,7 +56,7 @@ export const SHARE_SIZE = { width: 1200, height: 630 } as const;
  */
 export function lightPaper(): string {
   const css = ['tokens.css', 'radix.css'].map((f) => readFileSync(join(process.cwd(), 'src', 'styles', f), 'utf8')).join('\n');
-  const first = (name: string) => css.match(new RegExp(`${name}\\s*:\\s*([^;]+);`))?.[1].trim();
+  const first = (name: string) => css.match(new RegExp(`${name}\\s*:\\s*([^;]+);`))?.[1]?.trim();
   let value = first('--paper');
   for (let hops = 0; value?.startsWith('var(') && hops < 5; hops++) value = first(value.slice(4, -1).trim());
   return value && /^#[0-9a-f]{3,8}$/i.test(value) ? value : '#ffffff';
