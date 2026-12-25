@@ -40,7 +40,8 @@ test('legal pages never show the template operator', async ({ page }) => {
 
 test('the privacy notice names the host and tells the truth about transfers', async ({ page }) => {
   await page.goto('privacy/');
-  const text = await page.locator('main').innerText();
+  // Short hyphenated words carry an invisible word joiner (src/lib/hyphens.ts): "EU-US" stays on one line.
+  const text = (await page.locator('main').innerText()).replaceAll('\u2060', '');
   const host = config.legal.hostingProvider;
   expect(text).toContain(host.name);
   if (host.outsideEEA) {

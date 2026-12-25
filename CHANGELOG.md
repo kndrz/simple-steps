@@ -192,6 +192,9 @@ forks should read **Changed** and **Removed** before pulling).
   while on another keeps the first way back. Forks: `player.detourDone` now takes `{n}`, and point
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
+### Fixed
+- Short words with a hyphen ("Wi-Fi", "e-mail") no longer break at the hyphen on a phone: an invisible word joiner keeps them whole in titles and text; Copy keys leave it out of the clipboard. Titles and alt text also keep names in quotes („Smart-ID“) and addresses (bankas-lt.example) whole.
+
 ### Added
 - **Lesson 40: words in another language? Take a photo and ask AI** (level Confident, topic Everyday
   life, Android and iPhone). An example (a label from abroad, translated and explained), the learner asks
