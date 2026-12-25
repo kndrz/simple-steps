@@ -283,7 +283,9 @@ word next to them is the name.
   gets just that much smaller: never under 160px, on a short phone (under 700px) a window around
   marks 140px and a whole picture or clip 120px (`src/scripts/fit.ts`). A short phone also sets the
   parts above the picture closer, the title smaller, and leaves "Step 3 of 8" to the stones (screen
-  readers still hear it). The trademark line of a step's picture stands under the step's text, so
+  readers still hear it), and a step's words, its Copy key and the Open key after them closer, the
+  two keys 56px like the come-back card's (the fold sweep of 2026-12-25: on the first SE the Open key
+  waited 0 to 10px under Back / Next on 72 pages; under 700px covers the 375 × 667 phones too). The trademark line of a step's picture stands under the step's text, so
   the text starts right under the picture. A step that shows the come-back card (below) has the
   card there instead of part of the picture, until the learner closes it.
 - **Sizes and languages it must hold** (`tests/e2e/fold.spec.ts`): every step of every lesson in
