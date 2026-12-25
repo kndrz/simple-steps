@@ -13,12 +13,12 @@ check:
   - question: The phone translated, but the other person didn't hear it. What do you do?
     answers:
       - text: Say everything again.
-        why: You can, but tapping the text is faster; the phone repeats it.
-      - text: Tap the translated text.
+        why: You can, but pressing the text is faster; the phone repeats it.
+      - text: Press the translated text.
         right: true
         why: The phone says the translation again.
       - text: Close the app.
-        why: Then the conversation stops. Tap the text to hear it again.
+        why: Then the conversation stops. Press the text to hear it again.
   - question: A doctor abroad explains how to take your medicine. What do you rely on?
     answers:
       - text: Only the app; it makes no mistakes.

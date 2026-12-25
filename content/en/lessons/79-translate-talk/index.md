@@ -12,7 +12,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/translate/translate-*.svg).
 id: 79-translate-talk
 status: published
-translatedFrom: {lang: lt, source: "2e77b5d711ff", practice: "fddddf14f6e0"}
+translatedFrom: {lang: lt, source: "804b089432b7", practice: "032cffb95e05"}
 order: 307
 group: talk
 reviewed: 2026-12-25
@@ -29,7 +29,7 @@ platforms: [android, iphone]
 short:
   - Install the free Google Translate app.
   - At the top, choose your language and theirs.
-  - At the bottom, tap the button with two people and choose a conversation.
+  - At the bottom, press the button with two people and choose a conversation.
   - Take turns speaking; the phone translates out loud. It needs the internet.
 country:
   step 1 tip: what mobile internet costs abroad, by the country's roaming rules
@@ -38,7 +38,7 @@ steps:
   - title: Choose the languages
     kind: do
     away: true
-    text: Install and open Google Translate. At the top, tap the languages (1) and choose yours and the other person's. Then, at the bottom right, tap the button with two people (2) and choose a conversation.
+    text: Install and open Google Translate. At the top, press the languages (1) and choose yours and the other person's. Then, at the bottom right, press the button with two people (2) and choose a conversation.
     image:
       src: media/shared/translate/translate-open.svg
       alt: 'A phone with a translation app. 1, at the top, two language buttons with arrows between them, outlined. 2, at the bottom right, a round button with two people, outlined.'
@@ -46,7 +46,7 @@ steps:
   - title: Take turns speaking
     kind: do
     away: true
-    text: Speak in short sentences (1). The phone translates and says it out loud, then the other person speaks. Didn't hear it? Tap the text (2) to hear it again.
+    text: Speak in short sentences (1). The phone translates and says it out loud, then the other person speaks. Didn't hear it? Press the text (2) to hear it again.
     image:
       src: media/shared/translate/translate-talk.svg
       alt: 'Two phones with a conversation. 1, at the bottom, a blue microphone with waves around it, outlined. 2, on the other phone, a text box with a speaker, outlined.'
@@ -55,7 +55,7 @@ steps:
   - title: Pause and finish
     kind: do
     away: true
-    text: Need a pause? Tap the microphone (1); translating stops, and tapping again resumes it. When you're done, tap the back arrow at the top left (2).
+    text: Need a pause? Press the microphone (1); translating stops, and pressing again resumes it. When you're done, press the back arrow at the top left (2).
     image:
       src: media/shared/translate/translate-stop.svg
       alt: 'A phone with a conversation. 1, at the bottom, a white microphone with a blue edge, outlined. 2, at the top left, the back arrow, outlined.'

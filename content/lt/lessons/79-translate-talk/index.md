@@ -17,7 +17,7 @@ group: talk
 reviewed: 2026-12-25
 unverified: "Žingsniai paimti iš anglų kalbos „Google Translate“ pagalbos puslapio; programėlės lietuviškų žodžių ir jos mygtukų vietos tikrame telefone niekas nepatikrino"
 title: Susikalbėkite su žmogumi kita kalba
-summary: Žmogus kalba kalba, kurios nemokate? Telefonas išvers jūsų žodžius garsiai, o jo – jums.
+summary: Žmogus kalba jums nesuprantama kalba? Telefonas išvers jūsų žodžius garsiai, o jo – jums.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -36,7 +36,7 @@ steps:
   - title: Pasirinkite kalbas
     kind: do
     away: true
-    text: Įsidiekite ir atverkite programėlę „Google vertėjas“. Viršuje paspauskite kalbas (1) ir pasirinkite savo bei pašnekovo kalbą. Tada apačioje dešinėje paspauskite mygtuką su dviem žmonėmis (2) ir pasirinkite pokalbį.
+    text: Įsidiekite ir atidarykite programėlę „Google vertėjas“. Viršuje paspauskite kalbas (1) ir pasirinkite savo bei pašnekovo kalbą. Tada apačioje dešinėje paspauskite mygtuką su dviem žmonėmis (2) ir pasirinkite pokalbį.
     image:
       src: media/shared/translate/translate-open.svg
       alt: 'Telefonas su vertimo programėle. 1 – viršuje apibrėžti du kalbų mygtukai su rodyklėmis tarp jų. 2 – apačioje dešinėje apibrėžtas apvalus mygtukas su dviem žmonėmis.'
@@ -48,12 +48,12 @@ steps:
     image:
       src: media/shared/translate/translate-talk.svg
       alt: 'Du telefonai su pokalbiu. 1 – apačioje apibrėžtas mėlynas mikrofonas su bangomis aplink. 2 – kitame telefone apibrėžtas teksto langelis su garsiakalbiu.'
-    tip: Telefoną laikykite tarp jūsų abiejų. Triukšminga aplink? Prisitraukite telefoną arčiau burnos.
+    tip: Telefoną laikykite tarp savęs ir pašnekovo. Triukšminga aplink? Prisitraukite telefoną arčiau burnos.
     warning: Pas gydytoją ar pasirašant sutartį programėlė gali suklysti. Svarbiems dalykams paprašykite tikro vertėjo.
   - title: Sustabdykite ir užbaikite
     kind: do
     away: true
-    text: Reikia pauzės? Paspauskite mikrofoną (1) – vertimas sustos, paspaudus vėl tęsis. Baigę viršuje kairėje paspauskite rodyklę atgal (2).
+    text: Reikia pauzės? Paspauskite mikrofoną (1) – vertimas sustos, paspaudus dar kartą – tęsis. Baigę viršuje kairėje paspauskite rodyklę atgal (2).
     image:
       src: media/shared/translate/translate-stop.svg
       alt: 'Telefonas su pokalbiu. 1 – apačioje apibrėžtas baltas mikrofonas mėlynu kraštu. 2 – viršuje kairėje apibrėžta rodyklė atgal.'
