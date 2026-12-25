@@ -23,7 +23,7 @@ teaches: [set-alarm]
 platforms: [android, iphone]
 short:
   - Atidarykite programėlę **Laikrodis**.
-  - „Android“ telefone paspauskite **Signalas**, tada **+**. Nustatykite laiką ir paspauskite **Gerai**.
+  - „Android“ telefone paspauskite skirtuką **Signalas**, tada **+**. Nustatykite laiką ir paspauskite **Gerai**.
   - „iPhone“ telefone paspauskite žadintuvo ženklą apačioje, tada **+**. Nustatykite laiką ir paspauskite varnelę viršuje dešinėje.
   - Nustatytu laiku telefonas suskambės, net jei ekranas užrakintas.
 steps:
@@ -39,7 +39,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite programėlę **Laikrodis**. Paspauskite **Signalas** (1), tada **+** (2). „Samsung“ telefone **+** dažnai būna viršuje.
+      Atidarykite programėlę **Laikrodis**. Paspauskite skirtuką **Signalas** (1), tada **+** (2). „Samsung“ telefone **+** dažnai būna viršuje.
     image:
       src: media/shared/basics/alarm-add-android.svg
       alt: 'Du „Android“ telefonai. 1 – apačioje apibrėžtas žadintuvo ženklas. 2 – žadintuvų sąraše apačioje apibrėžtas mygtukas su pliusu.'
