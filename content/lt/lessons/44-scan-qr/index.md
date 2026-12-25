@@ -45,9 +45,9 @@ steps:
     away: true
     practiceCode: true
     text: |
-      Atidarykite programėlę su fotoaparato ženklu („Kamera“ arba „Fotoaparatas“). Raskite QR kodą ant pakuotės, kvito ar plakato. Nukreipkite telefoną į jį, kad visas kodas matytųsi ekrane (1). Fotografuoti nereikia.
+      Kai atsiras nuoroda, jos dar nespauskite – pirma perskaitykite adresą ir grįžkite čia.
 
-      Atsiras nuoroda. Jos dar nespauskite: pirma perskaitykite adresą ir grįžkite čia.
+      Atidarykite programėlę su fotoaparato ženklu („Kamera“ arba „Fotoaparatas“). Raskite QR kodą ant pakuotės, kvito ar plakato. Nukreipkite telefoną į jį, kad visas kodas matytųsi ekrane (1). Fotografuoti nereikia.
     image:
       src: media/shared/qr/qr-point.svg
       marked: [kodą]

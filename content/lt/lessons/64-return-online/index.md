@@ -49,6 +49,8 @@ steps:
     away: true
     text: |
       Parduotuvės svetainėje atidarykite savo užsakymus. Prie prekės paspauskite grąžinimo mygtuką (1). Atsivers grąžinimo forma.
+
+      Dabar nieko grąžinti nereikia? Perskaitykite žingsnius ir spauskite **Toliau** – prireiks, grįšite.
     image:
       src: media/shared/return/return-order.svg
       alt: 'Du telefonai. 1 – užsakymų sąraše po pirmąja preke apibrėžtas mygtukas. Paskui – grąžinimo forma su trimis pasirinkimais.'
@@ -57,7 +59,7 @@ steps:
     kind: do
     away: true
     text: |
-      Pažymėkite prekę, pasirinkite priežastį ir kaip siųsite. Paspauskite siuntimo mygtuką (1). Gausite laišką su patvirtinimu ir dažnai su lipduku: jį pasilikite.
+      Pažymėkite prekę, pasirinkite priežastį ir siuntimo būdą. Tada apačioje paspauskite formos mygtuką, pavyzdžiui, „Pateikti“ (1). Gausite laišką su patvirtinimu ir dažnai su lipduku. Laišką pasilikite.
     image:
       src: media/shared/return/return-form.svg
       alt: 'Du telefonai. Formoje pažymėta prekė ir pirmas pasirinkimas, 1 – apibrėžtas mėlynas mygtukas apačioje. Paskui – laiškas su žaliu varnele ir brūkšniniu kodu.'
@@ -66,7 +68,7 @@ steps:
     kind: do
     away: none
     text: |
-      Supakuokite prekę. Priklijuokite grąžinimo lipduką (1) arba užrašykite kodą iš laiško. Nuneškite į paštomatą ar paštą ir pasilikite kvitą.
+      Supakuokite prekę. Lipduką atsispausdinkite ir priklijuokite (1). Spausdintuvo nėra? Dažnai užtenka kodo iš laiško: jį įvesite paštomato ekrane arba parodysite pašte. Nuneškite į paštomatą ar paštą ir pasilikite kvitą.
     image:
       src: media/shared/return/return-send.svg
       alt: 'Dėžė, ant jos apibrėžtas lipdukas su brūkšniniu kodu (1), šalia – kvitas. Rodyklė veda į paštomatą su atidarytomis durelėmis.'
