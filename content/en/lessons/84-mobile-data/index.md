@@ -51,7 +51,7 @@ steps:
     image:
       src: media/shared/data/data-open-iphone.svg
       alt: 'iPhone Settings. 1, the line with a green square and an antenna sign, outlined.'
-    tip: The line is called “Cellular” or “Mobile Data”.
+    tip: The line is called “Cellular” or “Mobile Data”. No such line on your iPad? It has no SIM card: nothing to count.
   - title: See how much is used
     kind: do
     away: true

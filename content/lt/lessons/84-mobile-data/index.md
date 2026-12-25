@@ -51,7 +51,7 @@ steps:
     image:
       src: media/shared/data/data-open-iphone.svg
       alt: '„iPhone“ nustatymai. 1 – apibrėžta eilutė su žaliu kvadratu ir antenos ženklu.'
-    tip: Eilutė gali vadintis „Mobilusis ryšys“. Telefonas anglų kalba? „Cellular“ arba „Mobile Data“.
+    tip: Eilutė gali vadintis „Mobilusis ryšys“. Telefonas anglų kalba? „Cellular“ arba „Mobile Data“. „iPad“ planšetėje eilutės nėra? Joje nėra SIM kortelės – skaičiuoti nėra ko.
   - title: Pažiūrėkite, kiek išnaudota
     kind: do
     away: true
