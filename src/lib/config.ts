@@ -37,7 +37,6 @@ function goneKeys(raw: unknown): string[] {
   return found.length ? [`  - start.${found.join(', start.')}: ${GONE_START}`] : [];
 }
 
-/** https in production; plain http only for local tests (localhost / 127.0.0.1). */
 /**
  * The websites of this site's country that a lesson may open in place of its general one
  * (site.config.yaml › countrySites; a lesson's `open: {url, site: doctorBooking}`, src/lib/schema.ts).
@@ -53,6 +52,7 @@ const countrySite = z
     for (const m of openProblems(site)) ctx.addIssue({ code: 'custom', message: `countrySites: ${m}` });
   });
 
+/** https in production; plain http only for local tests (localhost / 127.0.0.1). */
 const BACKEND_URL = /^(https:\/\/[a-z0-9.-]+(:\d+)?|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)(\/[\w.-]+)*$/i;
 
 /**
