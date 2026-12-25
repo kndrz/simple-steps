@@ -8,8 +8,11 @@
  *
  * SHIPPED is every row as it stands, one line each, in order: id, lesson, steps that went out (-),
  * steps that came in (+) and copied ticks (=from>to). A new row goes at the END of STEP_MOVES, and
- * its line goes at the END of SHIPPED, in the same pull request. Merging main into a branch with
- * new rows: main's rows and lines stay where they are, and the branch's come after them. A fork
+ * its line at the END of SHIPPED (the test prints it). A row without its line yet still passes: two
+ * pull requests that each add a row may merge in either order (main does not ask a branch to be up
+ * to date first), and a failure here would then stop every pull request after them. Merging main
+ * into a branch with new rows: main's rows and lines stay where they are, and the branch's come
+ * after them. A fork
  * that deletes a row before its first deploy (moves.ts) deletes its line here too. This file can
  * only compare the rows with its own list, which a merge may have put in the wrong order as well:
  * on a pull request, CI also compares them with main's own (scripts/step-moves-order.ts).
@@ -83,9 +86,11 @@ describe('step moves keep their order', () => {
     }
   });
 
-  it('a new row is added at the end, and its line at the end of SHIPPED', () => {
-    const added = STEP_MOVES.slice(SHIPPED.length).map(line);
-    expect(added, 'add these lines at the end of SHIPPED (tests/unit/step-moves-shipped.test.ts)').toEqual([]);
+  it('a new row comes after every listed one, and the test prints its line for SHIPPED', () => {
+    // No failure for a row without its line: see the top of this file.
+    expect(STEP_MOVES.length).toBeGreaterThanOrEqual(SHIPPED.length);
+    const added = STEP_MOVES.slice(SHIPPED.length).map((m) => `  '${line(m)}',`);
+    if (added.length) console.info(`Step moves: add these lines at the end of SHIPPED (tests/unit/step-moves-shipped.test.ts):\n${added.join('\n')}`);
   });
 });
 
