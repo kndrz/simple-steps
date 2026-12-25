@@ -1,0 +1,30 @@
+# Check yourself for lesson 80 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real phone.
+check:
+  - question: In the evening, the phone asks whether you're signing in from another city. You aren't. What do you do?
+    answers:
+      - text: I press “Yes” so it stops asking.
+        why: That would let a stranger in. Press “No” and change your password.
+      - text: I press “No” and change my password.
+        right: true
+        why: Someone knows your password, but without your phone they didn't get in.
+      - text: I leave the question unanswered.
+        why: Better to press “No” and change your password.
+  - question: A library computer offers to stop asking for the code on this computer. What do you do?
+    answers:
+      - text: I agree; it's quicker next time.
+        why: The next person at that computer gets in without a code. Don't agree.
+      - text: I don't agree; it's not my computer.
+        right: true
+        why: Otherwise it wouldn't ask for the code from whoever sits there after you.
+      - text: I agree, but sign out afterwards.
+        why: It's easy to forget, and the setting stays. Don't agree on someone else's computer.
+  - question: You lost your phone and need to sign in to your email. What helps?
+    answers:
+      - text: The backup codes kept at home.
+        right: true
+        why: One code lets you in instead of the phone.
+      - text: A new password, without the phone.
+        why: The second step needs the phone or a backup code.
+      - text: Asking for the code by text message.
+        why: The message would go to the lost phone. The backup codes help.

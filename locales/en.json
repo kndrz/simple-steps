@@ -15,6 +15,7 @@
     "sameWords": "sms",
     "computerWords": "computer, computers, mouse, ctrl",
     "hardWords": "above all = most important, by default = unless you change it, another name = a different name, carry on = continue, carrying on = continuing, answer for = be responsible for, send it on = forward it, tidy = clean up, your own case = your situation, dull = boring, odd = strange, neat = clear, in the notice = in the notification",
+    "avoidWords": "tap = press, taps = presses, tapped = pressed, tapping = pressing, toggle = switch, screen capture = screenshot, omnibox = address bar, url bar = address bar",
     "cookieWindows": "chatgpt.com = Reject non-essential, google.com = Reject all, gemini.google.com = Reject all + Read more, chromewebstore.google.com = Reject all, copilot.com = Reject, claude.ai = Reject",
     "offWords": "switch off, switch it off, switch them off, turn off, turn it off, turn them off, untick",
     "phoneWords": "phone, phones",
@@ -476,7 +477,7 @@
     "noScript": "This browser can't show names here. All the lessons still work."
   },
   "footer": {
-    "notAffiliated": "This website is not affiliated with or endorsed by any company it mentions. Gmail and Gemini are trademarks of Google LLC, ChatGPT of OpenAI, Claude of Anthropic and Copilot of the Microsoft group of companies.",
+    "notAffiliated": "This website is not affiliated with or endorsed by any company it mentions. Gmail, Gemini, Chrome, Android, Google Maps and Google Play are trademarks of Google LLC; iPhone, Mac, Safari, App Store and iCloud of Apple Inc.; Copilot, Windows and Edge of the Microsoft group of companies; WhatsApp and Messenger of Meta Platforms, Inc.; ChatGPT of OpenAI; Claude of Anthropic; Viber of Rakuten Viber; Firefox of the Mozilla Foundation; Samsung of Samsung Electronics Co., Ltd.",
     "licenses": "Website code: MIT licence. Lesson texts: CC BY 4.0. Screenshots of other companies' apps are shown for teaching (quotation) and are not covered by these licences.",
     "thirdParty": "Licences of the font, icons and colours",
     "contact": "Contact:",

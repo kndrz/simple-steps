@@ -19,7 +19,7 @@ level: start
 teaches: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Vieną kartą paspauskite laukelį. Jame ima mirksėti brūkšnelis – ten atsiras raidės. Telefonas atidaro klaviatūrą.
+  - Vieną kartą paspauskite laukelį. Jame ima mirksėti brūkšnelis – ten atsiras raidės. Telefone atsiras klaviatūra.
   - Rašykite žodžius. Tarpas – ilgiausias klavišas.
   - Suklydote? Rodyklė su kryželiu ištrina raidę prieš brūkšnelį. Kompiuteryje tai „Backspace“.
   - Parašę paspauskite siuntimo mygtuką – rodyklę šalia laukelio.
@@ -44,7 +44,7 @@ steps:
     text: |
       Laukelis, kuriame galima rašyti, yra baltas. Jame dažnai būna pilki žodžiai, kurie sako, ką rašyti.
 
-      Paspaudus jį vieną kartą, jame ima mirksėti brūkšnelis: raidės atsiras ten. Telefonas atidaro klaviatūrą.
+      Paspaudus jį vieną kartą, jame ima mirksėti brūkšnelis: raidės atsiras ten. Telefone atsiras klaviatūra.
     image:
       src: media/shared/basics/type-box.svg
       alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
@@ -66,12 +66,10 @@ steps:
     away: true
     text: |
       Dabar – savo telefone. Raskite užrašų programėlę – jos piktograma panaši į bloknotą („Keep“ – lemputė). Paspauskite ją.
-
-      Jos nėra? Atidarykite bet kurį žinučių pokalbį. Paspauskite rašymo laukelį apačioje.
     image:
       src: media/shared/basics/home-notes.svg
       alt: Telefono pradžios ekranas su programėlių piktogramomis. Apibrėžta užrašų programėlė, panaši į bloknotą.
-    tip: „iPhone“ telefone ji vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“.
+    tip: '„iPhone“ ji vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“. Pradžios ekrane jos nėra? „Android“ perbraukite nuo apačios aukštyn, „iPhone“ – kelis kartus į kairę: atsivers visos programėlės.'
   - title: Atsidarykite „Užrašinę“
     kind: do
     only: [windows]
@@ -107,9 +105,9 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Užrašų programėlėje pradėkite naują užrašą: paspauskite pliuso ženklą **+** arba pieštuką (1). Pokalbyje to nereikia: rašykite iš karto.
+      Užrašų programėlėje pradėkite naują užrašą: paspauskite pliuso ženklą **+** arba pieštuką (1).
 
-      Parašykite trumpą sąrašą (2), pavyzdžiui: duona, pienas, obuoliai. Pokalbio nesiųskite.
+      Parašykite trumpą sąrašą (2), pavyzdžiui: duona, pienas, obuoliai.
     image:
       src: media/shared/basics/note-type.svg
       alt: 'Du telefonai su užrašų programėle. 1 – apibrėžtas apvalus pliuso ženklas užrašų sąraše. 2 – naujas užrašas su trimis parašytomis eilutėmis, jos apibrėžtos.'

@@ -49,7 +49,7 @@ steps:
       alt: 'Du „Android“ telefonai su nustatymų sąrašu. 1 – apibrėžta eilutė sąrašo apačioje. 2 – kitame puslapyje apibrėžta pirmoji eilutė su apskritos rodyklės ženklu.'
       marked: [Sistema, Programinės įrangos naujiniai]
       unmarked: {Nustatymai: earlier}
-    tip: Paieškoje užtenka žodžio pradžios. Spauskite pirmą eilutę, kuri atsiras.
+    tip: Paieškoje užtenka žodžio pradžios. Spauskite pirmą eilutę, kuri atsiras. Atsivėrė dar vienas sąrašas? Spauskite **Sistemos naujinys**.
   - title: Raskite naujinius
     kind: do
     only: [iphone]

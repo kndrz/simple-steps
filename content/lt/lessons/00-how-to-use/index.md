@@ -14,7 +14,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Viename ekrane – vienas žingsnis. **Toliau** veda pirmyn, **Atgal** – vienu žingsniu atgal.
   - Paveikslėlis per mažas? Paspauskite jį – atsivers per visą ekraną.
-  - Įstrigote? Viršuje paspauskite **Įstrigote?** – rasite paruoštą klausimą DI arba nusiųsite žingsnį žmogui.
+  - Įstrigote? Viršuje paspauskite **Įstrigote?** – rasite paruoštą klausimą dirbtiniam intelektui (DI) arba nusiųsite žingsnį žmogui.
   - Svetainė prisimena, kur sustojote. Paskyros nereikia.
   - Čia nieko nesugadinsite. Spauskite drąsiai.
 explain:
@@ -56,12 +56,12 @@ steps:
     text: |
       Jei paveikslėlis per mažas, paspauskite jį arba juostą **Padidinti paveikslėlį** po juo. Jis atsivers per visą ekraną.
 
-      Mygtukai **Didesnis** ir **Mažesnis** keičia jo dydį. Kai norėsite grįžti, paspauskite **Užverti paveikslėlį**.
+      Mygtukai **Didesnis** ir **Mažesnis** keičia jo dydį. Kai norėsite grįžti, paspauskite **Uždaryti paveikslėlį**.
     image:
       src: media/lt/00-how-to-use/4.webp
       alt: Pamokos ekrano kopija. Rodyklė rodo į juostą „Padidinti paveikslėlį“ po paveikslėliu.
       marked: [Padidinti paveikslėlį]
-      unmarked: {Didesnis: later, Mažesnis: later, Užverti paveikslėlį: later}
+      unmarked: {Didesnis: later, Mažesnis: later, Uždaryti paveikslėlį: later}
   - title: Kaip žiūrėti vaizdo įrašą
     kind: do
     text: |
@@ -101,7 +101,7 @@ steps:
     text: |
       Skirtukas – vienas atidarytas puslapis. Ši pamoka – savo skirtuke.
 
-      Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
+      Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsidarys naujame skirtuke.
 
       Grįžkite: paspauskite kvadratėlį viršuje (1), tada pamokos skirtuką su šios svetainės piktograma (2). Vikipedija – šalia (3).
     image:
@@ -119,7 +119,7 @@ steps:
     text: |
       Skirtukas – vienas atidarytas puslapis. Ši pamoka – savo skirtuke.
 
-      Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
+      Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsidarys naujame skirtuke.
 
       Grįžkite: paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir pamokos skirtuką su šios svetainės piktograma (3). Vikipedija – šalia (4).
     image:
@@ -137,7 +137,7 @@ steps:
         text: |
           Skirtukas – vienas atidarytas puslapis. Ši pamoka – savo skirtuke.
 
-          Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
+          Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsidarys naujame skirtuke.
 
           Grįžkite: paspauskite kvadratėlį apačioje (1), tada pamokos skirtuką su šios svetainės piktograma (2). Vikipedija – šalia (3).
         image:
@@ -155,7 +155,7 @@ steps:
     text: |
       Skirtukai – lapeliai lango viršuje, kiekviename – kitas puslapis.
 
-      Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
+      Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsidarys naujame skirtuke.
 
       Grįžkite: paspauskite pamokos skirtuką su šios svetainės piktograma (1). Vikipedija – savo skirtuke (2).
     image:
