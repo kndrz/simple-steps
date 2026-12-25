@@ -9,7 +9,7 @@
 # media/shared/basics/photo-zoom.svg).
 id: 68-magnifier
 status: published
-translatedFrom: {lang: lt, source: "f1ef611cf0b7", practice: "ef8c2873c245"}
+translatedFrom: {lang: lt, source: "ef19f74421cd", practice: "bd1246f2232f"}
 order: 297
 group: device
 reviewed: 2026-12-25
@@ -25,7 +25,7 @@ platforms: [android, iphone]
 short:
   - Open the camera and point it at the small print.
   - Put two fingers on the screen and move them apart. The letters get bigger.
-  - Blurry? Move the phone a little further away and tap the screen on the text.
+  - Blurry? Move the phone a little further away and press the screen on the text.
   - Shaky hands? Take a photo and zoom into the photo.
 steps:
   - title: Your phone is a magnifying glass
@@ -41,7 +41,7 @@ steps:
     image:
       src: media/shared/magnify/magnify-zoom.svg
       alt: A phone with the camera open, lines of text on the screen. 1, two fingers outlined, moving apart.
-    tip: Blurry? Move the phone a little further away and tap the screen on the text, and the camera makes it sharp.
+    tip: Blurry? Move the phone a little further away and press the screen on the text, and the camera makes it sharp.
   - title: Hold the picture still
     kind: do
     away: true
