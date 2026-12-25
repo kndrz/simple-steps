@@ -18,9 +18,9 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "cd24b0b0dbe5", practice: "40a29a09e1c3"}
+translatedFrom: {lang: lt, source: "525f8ff12263", practice: "36f188ba6e5c"}
 title: Lock your phone with a PIN
-summary: Lost your phone? If it is locked with a code, nobody can read your messages or open your banking app.
+summary: Lost your phone? If it is locked with a code, nobody can open your phone, your messages or your banking app.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -34,7 +34,7 @@ short:
 steps:
   - title: Which code works
     kind: read
-    text: The code should be easy for you and hard for anyone else to guess. A birth year and 123456 are the first codes anyone tries.
+    text: The code should be hard for anyone else to guess. A birth year, 123456 and other dates that matter to you are the first codes anyone tries.
     compare:
       - text: 123456 or 111111
         why: Guessed in a few seconds.
@@ -42,8 +42,8 @@ steps:
       - text: Your birth year
         why: Easy to find in documents or on social media.
         good: false
-      - text: Six digits that mean something to you and nothing to others
-        why: Easy to remember, hard to guess.
+      - text: Six digits with no pattern and no date in them
+        why: Hard to guess, and you will learn it in a few days.
         good: true
   - title: Find the screen lock
     kind: do
