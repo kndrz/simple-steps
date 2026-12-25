@@ -64,22 +64,23 @@ steps:
   - title: Patikrinkite artimųjų numerius
     kind: do
     away: true
+    sensitive: true
     text: |
-      Atverkite telefono kontaktus ir raskite artimą žmogų (1). Jo balsu skambina ir prašo pinigų? Padėkite ragelį ir paskambinkite jam patys iš čia (2).
+      Atidarykite telefono kontaktus. Patikrinkite, ar ten yra visų artimųjų numeriai (1). Jei kas nors jų balsu prašys pinigų, padėkite ragelį ir skambinkite iš čia – mygtuku su rageliu (2).
     image:
       src: media/shared/safety/call-relative.svg
-      alt: 'Du telefonai. 1 – kontaktų sąraše apibrėžtas artimo žmogaus vardas su širdele. Rodyklė veda į jo puslapį, kuriame apibrėžtas žalias skambinimo mygtukas – 2.'
+      alt: 'Du telefonai. 1 – kontaktų sąraše apibrėžtas artimo žmogaus vardas su širdele. Rodyklė veda į jo puslapį, kuriame apibrėžtas skambinimo mygtukas su rageliu – 2.'
     tip: Numerio nėra? Įrašykite jį dabar, kol nieko neatsitiko. Artimasis neatsiliepia? Skambinkite kitam šeimos nariui.
   - title: Susitarkite dėl šeimos žodžio
     kind: do
     away: true
     text: |
-      Atverkite pokalbį su artimaisiais („Messenger“, „Viber“, „WhatsApp“ ar kitoje programėlėje). Įklijuokite šią žinutę ir išsiųskite.
+      Atidarykite pokalbį su artimaisiais programėlėje, kuria jau naudojatės („Messenger“, „Viber“, „WhatsApp“ ar kita). Įklijuokite šią žinutę ir išsiųskite.
     prompt: Susitarkime dėl šeimos slapto žodžio. Jei kas nors paskambins mano balsu ir prašys pinigų, paklausk šio žodžio. Tik ne vardas ir ne gimimo data – tokius sukčiai randa internete. Patį žodį sugalvokime susitikę.
     image:
       src: media/shared/phone/paste.svg
       alt: 'Telefone pirštas laikomas tuščiame teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Skaitote telefone? Nukopijuokite žinutę, palaikykite pirštą laukelyje ir spauskite **Įklijuoti**. Paskambinęs „artimasis“ žodžio nežino ar išsisukinėja? Padėkite ragelį.
+    tip: Skaitote kompiuteriu? Atidarykite šią pamoką telefone arba parašykite žinutę savais žodžiais. Telefone nukopijuokite žinutę, palaikykite pirštą laukelyje ir spauskite **Įklijuoti**. Paskambinęs „artimasis“ žodžio nežino ar išsisukinėja? Padėkite ragelį.
 ---
 Pažįstamas balsas dar nėra įrodymas. Slaptas žodis ir skambutis patiems – yra.
