@@ -5,7 +5,7 @@
 # kodu“ (https://apps.apple.com/lt/app/pildyk/id1490428789); „Mano EŽYS“ – „papildyti sąskaitą“
 # (https://apps.apple.com/us/app/mano-ezys/id642834295). Operatorių svetainių papildymo puslapių niekas neatidarė,
 # todėl eiga nubraižyta bendrai ir unverified:. Forkas: operatorių pavadinimai – country: vietose.
-# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/topup/*.svg); sumos – tik skaičiai.
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/topup/*.svg); sumos – tik skaičiai. Puslapiai be įrenginio rėmo, kad tiktų ir telefonui, ir kompiuteriui.
 id: 74-top-up
 status: published
 order: 303
@@ -13,7 +13,7 @@ group: services
 reviewed: 2026-12-25
 unverified: "Operatorių papildymo puslapių tikrame ekrane niekas nematė: mygtukas, forma ir banko pasirinkimas nubraižyti bendrai"
 title: Papildykite telefono sąskaitą internetu
-summary: Baigiasi pinigai telefono sąskaitoje? Papildykite ją telefonu per minutę, neidami į kioską.
+summary: Baigiasi pinigai telefono sąskaitoje? Papildykite ją telefonu ar kompiuteriu per minutę, neidami į kioską.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -36,16 +36,16 @@ steps:
     text: Atidarykite savo telefono operatoriaus svetainę ar programėlę. Paspauskite didelį mygtuką „Papildyti“ (1).
     image:
       src: media/shared/topup/topup-open.svg
-      alt: Operatoriaus svetainė telefone. 1 – apibrėžtas mėlynas mygtukas su telefono ir pliuso ženklais.
-    tip: Lietuvoje tai „Pildyk“, „Labas“ ar „Ežys“, programėlės – „Pildyk“ ir „Mano EŽYS“. Adresą įrašykite patys, ne per reklamą paieškoje.
+      alt: Operatoriaus svetainė. 1 – apibrėžtas mėlynas mygtukas su telefono ir pliuso ženklais.
+    tip: Lietuvoje tai „Pildyk“, „Labas“ ar „Ežys“, programėlės – „Pildyk“, „Mano LABAS“ ir „Mano EŽYS“. Adresą įrašykite patys, ne per reklamą paieškoje.
   - title: Numeris ir suma
     kind: do
     away: true
     text: Įrašykite telefono numerį (1) ir patikrinkite kiekvieną skaitmenį. Pasirinkite sumą (2) ir paspauskite mokėjimo mygtuką (3).
     image:
       src: media/shared/topup/topup-form.svg
-      alt: 'Papildymo forma telefone. 1 – apibrėžtas numerio laukelis su telefono ženklu. 2 – trijose sumose 5, 10 ir 20 apibrėžta mėlyna 10. 3 – apačioje apibrėžtas žalias mygtukas.'
-    tip: Pildote kito žmogaus telefoną? Numerį nusikopijuokite iš jo žinutės, ne iš atminties. Pinigus, išsiųstus kitam numeriui, atgauti gali nepavykti.
+      alt: 'Papildymo forma. 1 – apibrėžtas numerio laukelis su telefono ženklu. 2 – trijose sumose 5, 10 ir 20 apibrėžta mėlyna 10. 3 – apačioje apibrėžtas žalias mygtukas.'
+    tip: Pildote kito žmogaus telefoną? Numerį nusikopijuokite iš jo žinutės, ne iš atminties. Pinigus, išsiųstus ne tuo numeriu, atgauti gali nepavykti.
   - title: Sumokėkite
     kind: do
     sensitive: true
@@ -53,7 +53,7 @@ steps:
     text: Pasirinkite savo banką (1). Atsidarys banko puslapis – patvirtinkite mokėjimą. Grįžę pamatysite žalią varnelę (2).
     image:
       src: media/shared/topup/topup-pay.svg
-      alt: 'Du telefonai. 1 – tarp keturių bankų ženklų apibrėžtas pirmasis. 2 – kitame ekrane apibrėžta didelė žalia varnelė.'
-    warning: Žinutė iš nežinomo numerio prašo skubiai papildyti telefoną, net jei rašo „vaikas“? Nemokėkite – paskambinkite tikru numeriu.
+      alt: 'Du svetainės ekranai. 1 – tarp keturių bankų ženklų apibrėžtas pirmasis. 2 – kitame ekrane apibrėžta didelė žalia varnelė.'
+    warning: Nežinomas numeris skubiai prašo papildyti telefoną, net jei rašosi jūsų vaiku? Nemokėkite – paskambinkite vaikui jo tikru numeriu.
 ---
 Kai kuriuos papildymus galite atlikti ir savo banko programėlėje – ieškokite mokėjimų skiltyje.
