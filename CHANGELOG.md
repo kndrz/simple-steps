@@ -114,6 +114,7 @@ forks should read **Changed** and **Removed** before pulling).
   delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
+- Lessons 05, 06, 08 and 24, small wording fixes from the walk after #70: the computer step says the keys as hold and press (Ctrl, or Cmd on a Mac, then V) and has its own tip, plainer short lines, a check answer that makes sense, a prompt that suits everyone ("be meistro"), and how to zoom and send a photo said in full.
 - Line 3, the cookie line and line 4 under an Open key are never split between rows by Back / Next, on a laptop or
   a phone: a line that would be split waits whole under the keys (lessons 11, 12, 26, 28 and 38).
 - Lesson 25's last computer step says how to select with the mouse and copy with Ctrl and C, as steps 2 and 3 do.
