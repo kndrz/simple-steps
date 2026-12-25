@@ -209,9 +209,9 @@ export const STEP_MOVES: readonly StepMove[] = [
   { id: '2026-12-rework-18', lesson: '18-claude', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3] },
   { id: '2026-12-rework-19', lesson: '19-copilot', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3] },
   // Lessons 17, 18 and 19 (review of PR 120, S1): a "Your own" step at the end (4), in the same chat. Nothing moves.
-  { id: '2026-12-own-17', lesson: '17-gemini', inserted: [4] },
-  { id: '2026-12-own-18', lesson: '18-claude', inserted: [4] },
-  { id: '2026-12-own-19', lesson: '19-copilot', inserted: [4] },
+  { id: '2026-12-step4-17', lesson: '17-gemini', inserted: [4] },
+  { id: '2026-12-step4-18', lesson: '18-claude', inserted: [4] },
+  { id: '2026-12-step4-19', lesson: '19-copilot', inserted: [4] },
 ];
 
 /** One step number after a move, or null when its step went out. */
