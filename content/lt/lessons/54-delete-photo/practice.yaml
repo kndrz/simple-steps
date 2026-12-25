@@ -9,9 +9,9 @@ check:
         why: Ištrinta nuotrauka ten guli 30 dienų. Grąžinkite ją.
       - text: Nieko, ji dingo visam laikui.
         why: Ne iškart. 30 dienų ją dar galima grąžinti.
-      - text: Prašau, kad atsiųstų iš naujo.
+      - text: Paprašau, kad kas nors atsiųstų ją dar kartą.
         why: Galima, bet pirma pažiūrėkite šiukšliadėžėje.
-  - question: Telefone dešimt beveik vienodų stalo nuotraukų. Kurias verta ištrinti?
+  - question: Telefone – dešimt beveik vienodų saulėlydžio nuotraukų. Kurias verta ištrinti?
     answers:
       - text: Visas, kad būtų tvarka.
         why: Tada neliks nė vienos. Palikite geriausią.
