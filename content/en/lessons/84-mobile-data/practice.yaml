@@ -1,0 +1,30 @@
+# Check yourself for lesson 84 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real phone.
+check:
+  - question: In the middle of the month, the internet on your phone got very slow. What do you check first?
+    answers:
+      - text: How much data I've already used.
+        right: true
+        why: Once the plan is used up, providers often slow the internet down.
+      - text: Whether the phone is overheating.
+        why: That rarely slows the internet. Look at the data usage.
+      - text: Whether the battery is full.
+        why: The battery doesn't change internet speed. Look at the data usage.
+  - question: First in the list is a video app that ate almost the whole plan. What do you do?
+    answers:
+      - text: I watch videos on Wi-Fi.
+        right: true
+        why: Wi-Fi doesn't use your plan, so data is left for other things.
+      - text: I delete all my photos.
+        why: Photos on the phone don't use data. Watch videos on Wi-Fi.
+      - text: I restart the phone.
+        why: That won't bring the data back. Watch videos on Wi-Fi.
+  - question: At home, you're on Wi-Fi. Does watching a film use your plan's data?
+    answers:
+      - text: Yes, always.
+        why: On Wi-Fi, the phone uses it, not your plan.
+      - text: No, it uses the Wi-Fi.
+        right: true
+        why: The plan's data is used only without Wi-Fi.
+      - text: Only if the film is long.
+        why: Length doesn't matter; on Wi-Fi the plan isn't used.

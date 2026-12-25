@@ -1,0 +1,79 @@
+---
+# Device lesson: how much mobile data is used, and how not to run past the plan by accident. Not learner text.
+# Why: at the month's end the internet slows down or an extra charge appears; the phone shows what ate the data.
+# Facts (2026-12-25):
+# - Samsung (Android): Settings › Connections › Data usage › Mobile data usage; the gear › Set data warning / Set data
+#   limit (Samsung support). Other Android phones are similar, so the step teaches a settings search.
+# - iPhone: Settings › Cellular (Mobile Data); below, the apps and their switches, the current period, Reset
+#   Statistics (https://support.apple.com/HT201299).
+# A fork: take the words from your country's Samsung and Apple help pages.
+# Pictures: drawings without words, shared by every language (media/shared/data/ and shared/basics/settings-search.svg):
+# iPhone Settings with a green line and an antenna sign; the amount of data used with a bar and the list of apps; the
+# Android gear and a warning switch turned on; the iPhone list of apps with switches, one turned off. No words, every
+# text is a bar.
+id: 84-mobile-data
+status: published
+translatedFrom: {lang: lt, source: "8bbd0ba5ecf3", practice: "8a9375384680"}
+order: 312
+group: device
+reviewed: 2026-12-25
+unverified: "Samsung's words come from its help page; nobody checked the iPhone setting's name in your language or other Android phones' words"
+title: See how much mobile data you've used
+summary: The internet slow at the month's end? The phone shows how much data is used and which app ate the most.
+minutes: 4
+recipe: how-to
+level: everyday
+teaches: [mobile-data]
+skills: {mobile-data: See your mobile data use}
+platforms: [android, iphone]
+short:
+  - On Android, search Settings for “Data usage”; on an iPhone, open “Cellular”.
+  - At the top you see how much is used; below, which apps use the most.
+  - On Android, set a warning; on an iPhone, turn off data for a hungry app.
+  - At home, use Wi-Fi; it doesn't use your plan.
+steps:
+  - title: Open data usage
+    kind: do
+    only: [android]
+    away: true
+    text: Open Settings. At the top, press the magnifying glass (1), type “Data usage” and open the first line (2).
+    image:
+      src: media/shared/basics/settings-search.svg
+      alt: 'Two Android phones. 1, at the top of Settings, the search box with a magnifying glass, outlined. 2, after typing, the first line found, outlined.'
+    tip: Nothing found? Look under “Connections” or “Network & internet”.
+  - title: Open data usage
+    kind: do
+    only: [iphone]
+    away: true
+    text: Open Settings and press the line with a green antenna sign (1).
+    image:
+      src: media/shared/data/data-open-iphone.svg
+      alt: 'iPhone Settings. 1, the line with a green square and an antenna sign, outlined.'
+    tip: The line is called “Cellular” or “Mobile Data”.
+  - title: See how much is used
+    kind: do
+    away: true
+    text: At the top you see how much data is used this period (1). Below are the apps; the one that ate the most is often first (2).
+    image:
+      src: media/shared/data/data-usage.svg
+      alt: 'A phone with data usage. 1, at the top, a number with a bar, outlined. 2, the first app in the list, outlined.'
+    tip: How much data your plan has is in your provider's app or bill.
+  - title: Set a warning
+    kind: do
+    only: [android]
+    away: true
+    text: Press the gear (1). Turn on “Set data warning” (2) and type a little less than your plan has.
+    image:
+      src: media/shared/data/data-warn-android.svg
+      alt: 'Two phones. 1, at the top right, the gear, outlined. 2, on the next page, a line with a green switch turned on, outlined.'
+    warning: “Set data limit” turns mobile internet off completely at the limit; chat messages stop coming until you join Wi-Fi.
+  - title: Turn off a hungry app
+    kind: do
+    only: [iphone]
+    away: true
+    text: In the list, find the app that uses a lot and turn off the switch beside it (1). It then works only on Wi-Fi.
+    image:
+      src: media/shared/data/data-app-iphone.svg
+      alt: 'A phone with a list of apps. 1, one grey switch turned off, outlined.'
+---
+Videos and video calls use the most data. At home, use Wi-Fi.
