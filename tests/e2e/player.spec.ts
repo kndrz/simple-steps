@@ -381,6 +381,11 @@ test('the lesson list: nothing on top on a first visit; once begun, "Next for yo
   await expect(jump).toHaveText(t('lessons.jumpNext', { title: (await card.locator('[data-lesson-link]').textContent())!.trim() }));
   await jump.click();
   await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
+  // A second press, on a screen too short for the card: the hash is already there, so no hashchange.
+  await page.setViewportSize({ width: 320, height: 400 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await jump.click();
+  await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
 });
 
 test("the footer's links never stand right under Back / Next: a finger that slips off Next lands on nothing", async ({ page }) => {

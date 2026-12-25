@@ -115,6 +115,8 @@ if (list) {
   if (document.readyState === 'complete') afterJump();
   else window.addEventListener('load', afterJump, { once: true });
   window.addEventListener('hashchange', revealKey);
+  // "Next for you" pointing at the hash already in the address fires no hashchange: reveal on its press too.
+  document.querySelector('[data-list-next] a')?.addEventListener('click', afterJump);
   onProgressChange(() => render(progressStore().get()));
   syncInBackground(render);
 }
