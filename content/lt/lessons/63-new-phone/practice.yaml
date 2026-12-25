@@ -5,8 +5,8 @@ check:
       - text: Senojo telefono atrakinimo kodą.
         right: true
         why: Taip naujasis įsitikina, kad senasis tikrai jūsų.
-      - text: Banko kortelės PIN kodą, nes jis slaptas.
-        why: Kortelės kodo jokiam telefonui nereikia. Įveskite senojo telefono kodą.
+      - text: Naujojo telefono dėžutėje parašytą kodą.
+        why: Tai SIM kortelės kodas, ne tas. Įveskite senojo telefono kodą.
       - text: Bet kokį naują – telefonas naujas.
         why: Naują kodą sukursite vėliau. Dabar reikia senojo telefono kodo.
   - question: Perkėlimas rodo „liko 40 min.“, o jums reikia išeiti. Ką darote?

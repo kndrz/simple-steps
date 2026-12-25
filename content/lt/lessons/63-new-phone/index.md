@@ -28,7 +28,7 @@ teaches: [move-phone]
 skills: {move-phone: Perkelti viską į naują telefoną}
 platforms: [android, iphone]
 short:
-  - Įkraukite abu telefonus ir padėkite juos šalia.
+  - Įkraukite abu telefonus ir padėkite šalia. Pamoką atidarykite kompiuteryje – telefonai bus užimti.
   - Įjunkite naująjį ir sekite jo ekraną.
   - Senajame iššokusiame lange paspauskite mygtuką ir patvirtinkite.
   - Palaukite, kol baigs – gali užtrukti valandą.
@@ -42,12 +42,12 @@ steps:
       alt: 'Du telefonai, tarp jų rodyklė ir „Wi-Fi“ ženklas. 1 – kairėje senasis su programėlėmis. 2 – dešinėje naujasis, kuriame sukasi ratas.'
   - title: Pasiruoškite
     kind: do
-    away: true
-    text: Įkraukite abu telefonus – senąjį (1) ir naująjį (2). Senąjį prijunkite prie „Wi-Fi“. Prisiminkite senojo telefono kodą – naujasis jo paklaus. SIM kortelę perkelkite į naująjį.
+    away: none
+    text: Įkraukite abu telefonus – senąjį (1) ir naująjį (2). Senąjį prijunkite prie „Wi-Fi“. Prisiminkite senojo kodą ir „Google“ ar „Apple“ paskyros slaptažodį. Šią pamoką atidarykite kompiuteryje – telefonai bus užimti.
     image:
-      src: media/shared/new-phone/two-phones.svg
-      alt: 'Du telefonai, tarp jų rodyklė ir „Wi-Fi“ ženklas. 1 – kairėje senasis su programėlėmis. 2 – dešinėje naujasis, kuriame sukasi ratas.'
-    tip: Turite valandą laiko? Tada pradėkite – perkėlimas gali užtrukti. Kortelės nėra, nes eSIM? Naujasis pasiūlys ją perkelti arba padės operatorius.
+      src: media/shared/new-phone/charge.svg
+      alt: 'Du telefonai su įkrovikliais, tarp jų „Wi-Fi“ ženklas. 1 – kairėje senasis. 2 – dešinėje naujasis.'
+    tip: 'Numeris – SIM kortelėje: perkelkite ją į naująjį (padės telefono pardavėjas) arba naujajame sekite eSIM pasiūlymą. Perkėlimas gali užtrukti valandą – pradėkite, kai turite laiko.'
   - title: Įjunkite naująjį
     kind: do
     only: [android]
@@ -62,7 +62,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atrakinkite senąjį. Įjunkite naująjį ir padėkite šalia. Senajame iššoks langas – paspauskite jo mygtuką (1) ir sekite abiejų telefonų ekranus.
+    text: 'Atrakinkite senąjį. Įjunkite naująjį ir padėkite šalia. Senajame iššoks langas – paspauskite jo mygtuką (1). Naujajame atsiras mėlynas debesėlis: laikykite senąjį virš jo, kad kamera jį matytų. Tada naujajame įveskite senojo kodą.'
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'Senasis „iPhone“, apačioje iššokęs langas. 1 – apibrėžtas mėlynas mygtukas lango apačioje.'
@@ -71,7 +71,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Senajame paspauskite **Kitas** ir patikrinkite, ar kodai abiejuose sutampa. Tada **Kopijuoti** (1). Paklaus, ką kopijuoti? Palikite viską pažymėtą ir tęskite. Palaukite, kol baigs – telefonai šalia, prie įkroviklio.
+    text: Senajame atsiras pranešimas. Paspauskite **Kitas** ir patikrinkite, ar kodai abiejuose sutampa. Tada **Kopijuoti** (1). Paklaus, ką kopijuoti? Palikite viską pažymėtą ir tęskite. Palaukite, kol baigs – telefonai šalia, prie įkroviklio.
     image:
       src: media/shared/new-phone/android-copy.svg
       alt: 'Senasis telefonas, apačioje iššokęs langas. 1 – apibrėžtas geltonas mygtukas dešinėje apačioje.'

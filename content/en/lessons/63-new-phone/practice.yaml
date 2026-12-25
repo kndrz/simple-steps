@@ -5,8 +5,8 @@ check:
       - text: The old phone’s unlock code.
         right: true
         why: That way the new one makes sure the old one is really yours.
-      - text: My bank card’s PIN, as it is secret.
-        why: No phone needs your card’s code. Type the old phone’s code.
+      - text: The code printed in the new phone’s box.
+        why: That is the SIM card’s code, not this one. Type the old phone’s code.
       - text: Any new one, as the phone is new.
         why: You will make a new code later. Now it needs the old phone’s code.
   - question: Moving shows “40 min left”, and you have to go out. What do you do?

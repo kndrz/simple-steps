@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/new-phone/*.svg).
 id: 63-new-phone
 status: published
-translatedFrom: {lang: lt, source: "81f344406b2d", practice: "d0aaaf91adc9"}
+translatedFrom: {lang: lt, source: "e003deccd45f", practice: "6c71c2ecfaa8"}
 unverified: the phone words come from help pages, not from a real screen
 order: 290
 group: device
@@ -28,7 +28,7 @@ teaches: [move-phone]
 skills: {move-phone: Move everything to a new phone}
 platforms: [android, iphone]
 short:
-  - Charge both phones and put them side by side.
+  - 'Charge both phones and put them side by side. Open this lesson on a computer: both phones will be busy.'
   - Turn on the new one and follow its screen.
   - On the old one, press the button in the window that pops up, and confirm.
   - Wait until it is done; it can take an hour.
@@ -42,12 +42,12 @@ steps:
       alt: 'Two phones with an arrow and a Wi-Fi sign between them. 1: on the left, the old one with apps. 2: on the right, the new one with a spinning circle.'
   - title: Get ready
     kind: do
-    away: true
-    text: Charge both phones, the old one (1) and the new one (2). Connect the old one to Wi-Fi. Remember the old phone’s code; the new one will ask for it. Move the SIM card to the new phone.
+    away: none
+    text: 'Charge both phones, old (1) and new (2), and put the old one on Wi-Fi. Remember its code and your Google or Apple password. Open this lesson on a computer: both phones will be busy.'
     image:
-      src: media/shared/new-phone/two-phones.svg
-      alt: 'Two phones with an arrow and a Wi-Fi sign between them. 1: on the left, the old one with apps. 2: on the right, the new one with a spinning circle.'
-    tip: Do you have an hour? Then start; moving can take a while. No card because it is an eSIM? The new phone offers to move it, or your mobile operator helps.
+      src: media/shared/new-phone/charge.svg
+      alt: 'Two phones on chargers with a Wi-Fi sign between them. 1: on the left, the old one. 2: on the right, the new one.'
+    tip: 'Your number is on the SIM card. Move it to the new phone (the shop can help), or follow its eSIM offer. Moving can take an hour; start when you have time.'
   - title: Turn on the new one
     kind: do
     only: [android]
@@ -62,7 +62,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Unlock the old one. Turn on the new one and put it next to it. A window pops up on the old one; press its button (1) and follow both phones’ screens.
+    text: Unlock the old phone and turn on the new one beside it. On the old one, press the window’s button (1). Hold it over the blue swirl on the new one, then type the old code there.
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'The old iPhone with a window popped up at the bottom. 1: the blue button at the bottom of the window, circled.'
@@ -71,7 +71,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: On the old one, press **Next** and check that the codes on both match. Then **Copy** (1). Asked what to copy? Leave everything ticked and go on. Wait until it is done, the phones side by side, on the charger.
+    text: A notice appears on the old one. Press **Next** and check both codes match. Then **Copy** (1). Asked what to copy? Leave all ticked. Wait, the phones side by side, charging.
     image:
       src: media/shared/new-phone/android-copy.svg
       alt: 'The old phone with a window popped up at the bottom. 1: the yellow button at the bottom right, circled.'
