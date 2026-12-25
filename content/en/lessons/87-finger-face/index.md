@@ -8,7 +8,8 @@
 #   72 hours (https://support.google.com/pixelphone/answer/6285273).
 # - Samsung: Settings › Biometrics and security (newer phones: Security and privacy › Biometrics) › Fingerprints ›
 #   Continue; lift and place the finger until it is registered; the PIN is needed after a restart (Samsung support,
-#   Galaxy S22). Menus differ by maker, so the step teaches searching Settings for “fingerprint”.
+#   Galaxy S22). Menus differ by maker, so the step teaches searching Settings for “fingerprint”. Step 2 names
+#   its buttons in quotes, “I agree” (Pixel) and “Continue” (Samsung): nobody read them off a real screen.
 # - iPhone: Settings › Face ID & Passcode › Set Up Face ID › Get Started, then turn the head in a circle, twice; a
 #   passcode is required (https://support.apple.com/guide/iphone/iph6d162927a/ios). Touch ID: Touch ID & Passcode ›
 #   Add a Fingerprint (https://support.apple.com/guide/iphone/iph672384a0b/ios). The iPhone asks for the passcode
@@ -21,7 +22,7 @@
 # blue button and a face in a circle of short strokes; a dark iPhone and a lock screen with the bar at the bottom.
 id: 87-finger-face
 status: published
-translatedFrom: {lang: lt, source: "d0185640df05", practice: "8fae70e27a5b"}
+translatedFrom: {lang: lt, source: "b51fff585755", practice: "8fae70e27a5b"}
 order: 315
 group: device
 reviewed: 2026-12-25
@@ -37,9 +38,9 @@ skills: {finger-face-unlock: Unlock your phone with a finger or face}
 platforms: [android, iphone]
 short:
   - On Android, open **Settings**, search for “fingerprint” and press the fingerprint line.
-  - On iPhone, open **Settings**, **Face ID & Passcode**, then **Set Up Face ID**.
+  - On an iPhone, open **Settings**, **Face ID & Passcode**, then **Set Up Face ID**.
   - Type your code, then touch the sensor a few times or turn your head slowly in a circle.
-  - After a restart the phone asks for the code again, so keep it written down at home.
+  - After a restart the phone asks for the code again. Keep it written down at home, not with the phone.
 steps:
   - title: Find the fingerprint setting
     kind: do
@@ -57,7 +58,7 @@ steps:
     only: [android]
     away: true
     sensitive: true
-    text: Type your PIN, then press the button at the bottom until a fingerprint sign appears. Put your finger on it (1). Lift it each time the phone vibrates, and put it back until it's done (2).
+    text: Type your PIN and press “I agree” or “Continue” until a fingerprint sign appears. Put your finger on it (1) and lift it each time the phone vibrates, until it's done (2).
     image:
       src: media/shared/lock/finger-add-android.svg
       alt: 'Two phones. 1: at the bottom of the screen, a grey fingerprint sign, circled. 2: on the next screen, the same sign with a full green ring around it, circled.'
@@ -87,6 +88,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
+    sensitive: true
     text: Press **Get Started** (1). Hold the phone in front of your face. Turn your head slowly in a circle until the ring around your face is full (2). When the phone asks, do it once more.
     image:
       src: media/shared/lock/faceid-scan-iphone.svg
@@ -103,4 +105,4 @@ steps:
       alt: 'Two iPhone screens. 1: on the side of a dark phone, the button, circled. 2: on the lock screen, an open lock at the top and the bar at the bottom, circled.'
     tip: Not recognised? Swipe up and type the code; that works too.
 ---
-After a restart the phone asks for the code first; then your finger or face works again. Keep the code written down at home.
+After a restart the phone asks for the code first; then your finger or face works again. Keep the code written down at home, not with the phone.
