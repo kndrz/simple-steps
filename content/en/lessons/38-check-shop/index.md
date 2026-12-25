@@ -77,14 +77,15 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      AI first says whether the shop looks real, and explains why.
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then the arrow.
+      AI says whether the shop looks real, and why.
+    there: There, click the box, press Ctrl and V, then the arrow.
     prompt: |
       I want to buy from this shop. Is it real?
       “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
     image:
       src: media/shared/chatgpt/send.svg
       alt: ChatGPT in a computer's browser, chatgpt.com at the top. Pasted text in the text box; at its right end the round key with an arrow is ringed.
+    tip: On a Mac, press Cmd instead of Ctrl.
   - title: Now check a shop you want to buy from
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}

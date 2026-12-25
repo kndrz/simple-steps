@@ -79,14 +79,15 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      DI pirmiausia pasakys, ar parduotuvė atrodo patikima, ir paaiškins kodėl.
-    there: Ten spustelėkite laukelį, paspauskite Ctrl ir V („Mac“ – Cmd ir V), tada rodyklę.
+      DI pasakys, ar parduotuvė atrodo patikima, ir kodėl.
+    there: Ten spustelėkite laukelį, paspauskite Ctrl ir V, tada rodyklę.
     prompt: |
       Noriu pirkti šioje parduotuvėje. Ar ji patikima?
       „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas tekstas, dešiniajame jo krašte apibrėžtas apvalus mygtukas su rodykle.
+    tip: „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd.
   - title: Dabar – jūsų parduotuvė
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
