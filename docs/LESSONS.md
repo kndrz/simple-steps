@@ -629,11 +629,11 @@ explain:                                     # optional
     - It answers from what it remembers. Now and then an answer is wrong, and it sounds just as sure.
     - So check anything that matters in a second place.
 steps:
-  - title: Switch on a second lock
+  - title: Make your own password
     text: |
       …
     explain:                                 # the same three lines on a step: the key sits under its text
-      image: media/shared/explain/second-lock.svg
+      image: media/shared/explain/own-keys.svg
       alt: …
       lines:
         - …
@@ -728,6 +728,7 @@ uses. The whole model, with a diagram: [CURRICULUM.md](CURRICULUM.md).
 | `group: talk` | yes | The topic: an id from `content/<lang>/groups.yaml` (`device`, `internet`, `talk`, `ai`, `life`, `work`, `services`, `safe`). The field keeps its old name. |
 | `ai-stage: ask` | lessons that use AI | Its rung on the AI ladder (`aiStages` in `levels.yaml`): `understand`, `ask`, `check`, `create`, `delegate`. |
 | `teaches: [email-address]` | yes, at least one | What a learner can do after it: ids from `content/skills.yaml`. Only what its steps really do. Its end page says "You can now:" with their names (`content/<lang>/skills.yaml`), so it is never empty (`lessons:check` rule `teaches`). |
+| `skills: {set-alarm: Set an alarm on the phone}` | a lesson with a new skill | The new skill it teaches, named in this language (each id is in `teaches:`). It counts as a skill of `content/skills.yaml`, so a lesson pull request touches no shared skill file. An id lives here or in `content/skills.yaml`, never both, in one lesson only, and that lesson names it in every language it is in (`lessons:check` errors otherwise). |
 | `uses: [email-address]` | no | What it builds on. A skill it also teaches itself does not count. |
 | `platforms: [windows, mac]` | no | The devices it is for; left out, it works on any device (it happens in a web page). Ids: `android`, `iphone`, `windows`, `mac`, `chromebook`. |
 | `only: [iphone]` on a step | no | The step is for these devices only ([below](#one-lesson-several-devices)). |
@@ -1073,6 +1074,9 @@ detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
   With storage switched off the key still opens the lesson, without the way back.
 - "Stuck?" on every step does the same for the screenshot: "How do I take a screenshot?" opens
   `site.config.yaml › askAi › lesson` (not on that lesson's own steps).
+- Back on the step by the key back, the step says so once, with the next move: after a step's own
+  key, to use here what was just learnt (`player.detourHome`); after "Stuck?", to take the
+  screenshot and press "Stuck?" again (`player.detourHomeHelp`).
 - It may stand in the middle of a task, unlike a `lesson:` link (rule `link-mid-task`), because
   the way back is exact. The same lesson in every language (rule `structure`).
 
@@ -1299,7 +1303,12 @@ ticks by number too: the same pull request adds a server migration that renumber
 rows (see the note at the top of `moves.ts`). A task that gets another device's own version right
 after it (`only:`) keeps its number, so its old tick stays on one device's version: the row also
 copies it to the new version (`copied: [[4, 5]]`), or a learner who finished the lesson on the
-other device finds it unfinished there. A unit test asks for that row.
+other device finds it unfinished there. A unit test asks for that row. Another one
+(`tests/unit/step-moves-shipped.test.ts`) lists every row in order: add the new row's line at the
+end of its list (a row without one still passes, as two pull requests that add
+rows may merge in either order). It fails when a listed row moves or changes; when a merge conflicts there,
+main's lines stay first. On a pull request, CI also checks that main's own rows come first,
+unchanged (`npm run step-moves:order`).
 
 ## Keeping facts fresh
 

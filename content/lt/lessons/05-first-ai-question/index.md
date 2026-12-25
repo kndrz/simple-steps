@@ -29,6 +29,7 @@ level: confident
 ai-stage: ask
 teaches: [ask-ai]
 uses: [type-text]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros nereikia.
@@ -75,6 +76,7 @@ steps:
             4. Užvirink švarų vandenį ir išpilk.
   - title: Paklauskite to paties
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ galima naudotis ir be paskyros. Atsakymas atsiras per kelias sekundes.
@@ -84,6 +86,18 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+  - title: Paklauskite to paties
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      „ChatGPT“ galima naudotis ir be paskyros. Atsakymas atsiras per kelias sekundes.
+    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.
+    prompt: Kaip pašalinti kalkes iš virdulio?
+    image:
+      src: media/shared/chatgpt/type.svg
+      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.'
     tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
   - title: 'Parašykite: Trumpiau'
     kind: do
