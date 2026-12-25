@@ -23,7 +23,7 @@ check:
     answers:
       - text: Ištrinu žemėlapių programėlę.
         why: Ištrynus bendrinimas gali likti. Sustabdykite jį programėlėje.
-      - text: Atveriu bendrinimą ir sustabdau.
+      - text: Atidarau bendrinimą ir jį sustabdau.
         right: true
         why: Paspaudę žmogų ir mygtuką „Sustabdyti“, vietą rodyti nustosite.
       - text: Išjungiu telefoną.
