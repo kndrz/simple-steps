@@ -19,7 +19,7 @@ level: start
 teaches: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Vieną kartą paspauskite laukelį. Jame ima mirksėti brūkšnelis – ten atsiras raidės. Telefonas atidaro klaviatūrą.
+  - Vieną kartą paspauskite laukelį. Jame ima mirksėti brūkšnelis – ten atsiras raidės. Telefonas atveria klaviatūrą.
   - Rašykite žodžius. Tarpas – ilgiausias klavišas.
   - Suklydote? Rodyklė su kryželiu ištrina raidę prieš brūkšnelį. Kompiuteryje tai „Backspace“.
   - Parašę paspauskite siuntimo mygtuką – rodyklę šalia laukelio.
@@ -44,7 +44,7 @@ steps:
     text: |
       Laukelis, kuriame galima rašyti, yra baltas. Jame dažnai būna pilki žodžiai, kurie sako, ką rašyti.
 
-      Paspaudus jį vieną kartą, jame ima mirksėti brūkšnelis: raidės atsiras ten. Telefonas atidaro klaviatūrą.
+      Paspaudus jį vieną kartą, jame ima mirksėti brūkšnelis: raidės atsiras ten. Telefonas atveria klaviatūrą.
     image:
       src: media/shared/basics/type-box.svg
       alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
@@ -67,22 +67,41 @@ steps:
     text: |
       Dabar tikrai. Raskite užrašų programėlę – jos piktograma panaši į bloknotą („Keep“ – lemputė). Paspauskite ją.
 
-      Jos nėra? Atidarykite bet kurį žinučių pokalbį. Paspauskite rašymo laukelį apačioje.
+      Jos nėra? Atverkite bet kurį žinučių pokalbį. Paspauskite rašymo laukelį apačioje.
     image:
       src: media/shared/basics/home-notes.svg
       alt: Telefono pradžios ekranas su programėlių piktogramomis. Apibrėžta užrašų programėlė, panaši į bloknotą.
-    tip: „iPhone“ telefone ji vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“.
+    tip: „iPhone“ ji vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“.
   - title: Atsidarykite „Užrašinę“
     kind: do
-    only: [windows, mac, chromebook]
+    only: [windows]
     away: true
     text: |
       Dabar tikrai. Paspauskite pradžios mygtuką ekrano apačioje (1). Įrašykite „Užrašinė“ arba „Notepad“ (2), tada paspauskite „Enter“.
-
-      „Mac“ – paspauskite „Cmd“ ir tarpą, įrašykite „Notes“, tada „Enter“. „Cmd“ ir „N“ – naujas užrašas. „Chromebook“ – el. pašte pradėkite naują laišką.
     image:
       src: media/shared/basics/computer-start.svg
       alt: 'Kompiuterio ekranas. 1 – apibrėžtas pradžios mygtukas apačioje. Virš jo atidarytas pradžios meniu; 2 – apibrėžtas jo paieškos laukelis viršuje.'
+  - title: Atsidarykite „Notes“
+    kind: do
+    only: [mac]
+    away: true
+    text: |
+      Dabar tikrai. Laikykite „Cmd“ ir paspauskite tarpą: ekrano viduryje atsiras paieškos laukelis (1). Įrašykite „Notes“ ir paspauskite „Enter“.
+
+      Naujas užrašas – laikykite „Cmd“ ir paspauskite „N“.
+    image:
+      src: media/shared/basics/computer-spotlight-mac.svg
+      alt: 'Kompiuterio ekranas su meniu juosta viršuje ir programų juosta apačioje. Ekrano viduryje – paieškos laukelis su mirksinčiu brūkšneliu, apibrėžtas ir pažymėtas 1.'
+  - title: Pradėkite naują laišką
+    kind: do
+    only: [chromebook]
+    away: true
+    text: |
+      Dabar tikrai. Naršyklėje atidarykite „Gmail“ ar kitą savo el. paštą ir paspauskite „Rašyti“ (1). Atsidarys tuščias laiškas: jame ir rašysite.
+    image:
+      src: media/shared/basics/computer-compose-chromebook.svg
+      alt: 'Kompiuterio ekranas, naršyklėje atidarytas el. paštas. Kairėje viršuje apibrėžtas mygtukas su pieštuku, pažymėtas 1. Dešinėje – laiškų sąrašas.'
+    tip: Ne „Gmail“? Ieškokite mygtuko „Naujas laiškas“ arba pieštuko.
   - title: Parašykite trumpą sąrašą
     kind: do
     only: [android, iphone]
@@ -125,7 +144,7 @@ steps:
     text: |
       Sąraše spustelėkite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
 
-      Spauskite „Backspace“ (2), kol žodis išnyks. Tada parašykite jį iš naujo. „Mac“ kompiuteryje šis klavišas vadinasi „delete“.
+      Spauskite „Backspace“ (2), kol žodis išnyks. Tada parašykite jį iš naujo. „Mac“ šis klavišas vadinasi „delete“.
     image:
       src: media/shared/basics/computer-fix.svg
       alt: 'Kairėje – eilutės kompiuteryje, 1 – apibrėžtas mirksintis brūkšnelis už pabraukto žodžio. Dešinėje – klaviatūros kampas, 2 – apibrėžtas ilgas klavišas su rodykle į kairę.'
