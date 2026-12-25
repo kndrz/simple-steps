@@ -38,7 +38,7 @@ steps:
   - title: Atidarykite „Mano pažanga“
     kind: do
     text: |
-      Paspauskite [**Mano pažanga**](tab:progress). Ji atsivers naujame skirtuke, o ši pamoka liks savo skirtuke.
+      Paspauskite [**Mano pažanga**](tab:progress). Ji atsidarys naujame skirtuke, o ši pamoka liks savo skirtuke.
 
       Grįžti čia: pasirinkite šios pamokos skirtuką. Telefone pirma paspauskite kvadratėlį su skaičiumi („iPhone“ – du kvadratėlius arba ⋯ ir „Visi skirtukai“).
     image:
