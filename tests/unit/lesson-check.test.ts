@@ -1549,7 +1549,7 @@ describe('rule pattern: See, Do, Your own, Test', () => {
 
   it('a Try it only on the ask-ai screen (the AI loop on a made-up ticket site), never practiceFirst, never own:', () => {
     const askAi = practiceSchema.parse({
-      ...quiz,
+      check: quiz.check,
       try: {
         step: 2,
         screen: 'ask-ai',
@@ -1575,7 +1575,7 @@ describe('rule pattern: See, Do, Your own, Test', () => {
       },
     });
     expect(pattern(lesson(), askAi)).toEqual([]);
-    expect(pattern(lesson(), practiceSchema.parse({ ...quiz, own: 'Ask about a film near you.' }))).toEqual([
+    expect(pattern(lesson(), practiceSchema.parse({ check: quiz.check, own: 'Ask about a film near you.' }))).toEqual([
       'warning practice › own: own: puts a task on the done page: in the pattern, Your own case is a step of the lesson, before the Test, and the done page has none',
     ]);
     expect(pattern(lesson({ practiceFirst: true }))[0]).toMatch(/^warning lesson: practiceFirst: true opens the lesson with a Try it/);

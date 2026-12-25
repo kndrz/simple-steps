@@ -37,6 +37,7 @@ import { fill, isDetourTarget, practiceFor, renderInline, renderMarkdown, type L
 import { makeT, stepTabTitle } from '../lib/i18n';
 import { hasTick, ticksOf } from '../lib/schema';
 import { COMPUTERS } from '../lib/progress/devices';
+import { triesOf } from '../lib/practice';
 import { localeHref } from '../lib/urls';
 
 interface Props {
@@ -73,9 +74,12 @@ const next =
       ? `${localeHref(lang, 'lessons', lesson.slug, 'check')}#from=lesson${device ? `&device=${device}` : ''}`
       : here('done');
 const labelLang = lesson.fallback ? lang : undefined;
-/** "Try it" on this step (practice.yaml): a look-alike screen to practise on. */
-const tryIt = (await practiceFor(lesson))?.try;
-const practice = tryIt?.step === n ? tryIt : undefined;
+/**
+ * "Try it" on this step (practice.yaml): a look-alike screen to practise on. A step with versions for
+ * a browser may have one per browser (`browser:`): that browser gets it in place of the step's own.
+ */
+const practices = triesOf(await practiceFor(lesson)).filter((t) => t.step === n);
+const practice = practices.find((t) => !t.browser) ?? practices[0];
 /**
  * What the learner acts on comes first, right under the title (docs/DESIGN.md, "Lesson player"): the
  * step's picture or clip, or on a "Try it" step the practice screen. Such a step's own picture, if
@@ -98,7 +102,13 @@ const versionsOf = (part: 'text' | 'image' | 'tip'): { way?: BackWay; step: type
     ? [{ way: stepFamily, step }, ...ways.map((w) => ({ way: w, step: stepForWay(step, w) }))]
     : [{ step }];
 const wayAttrs = (way?: BackWay) => (way ? { 'data-step-way': way, 'data-family': stepFamily, hidden: way !== stepFamily } : {});
-const figureFirst = shown && !practice;
+/**
+ * The picture before the words, unless the worked example already stands there: a step for one
+ * device keeps both (lesson 25: the message to copy, and how this device copies it), and two blocks
+ * above the words would push the step's order off a phone's first screen. Its picture then follows
+ * the words, as a Try it step's does.
+ */
+const figureFirst = shown && !practice && !example;
 /**
  * A step to do is ticked by its one key, "Continue", on the way (src/scripts/did-it.ts): no box,
  * no skip. Its words never match an app's own key the step names (tests/unit/nav-words.test.ts).
@@ -215,6 +225,15 @@ const extra: ('tabs' | 'tip')[] = [
         practice && (
           <div class="player-media player-try">
             <TryIt tryIt={practice} lesson={lesson} lang={lang} />
+            {/* Another browser's own Try it (`browser:`): out of the page until src/scripts/try-it.ts
+                 puts it in place of the one above for that browser (one practice on the page, ids once). */}
+            {practices
+              .filter((t) => t !== practice && t.browser)
+              .map((t) => (
+                <template data-try-way={t.browser}>
+                  <TryIt tryIt={t} lesson={lesson} lang={lang} />
+                </template>
+              ))}
           </div>
         )
       }
@@ -302,7 +321,15 @@ const extra: ('tabs' | 'tip')[] = [
       {
         shown && !figureFirst && (
           <div class="player-figure">
-            <StepMedia step={step} lesson={lesson} lang={lang} />
+            {versionsOf('image').map((v) =>
+              v.way ? (
+                <div {...wayAttrs(v.way)}>
+                  <StepMedia step={v.step} lesson={lesson} lang={lang} />
+                </div>
+              ) : (
+                <StepMedia step={v.step} lesson={lesson} lang={lang} />
+              ),
+            )}
           </div>
         )
       }
