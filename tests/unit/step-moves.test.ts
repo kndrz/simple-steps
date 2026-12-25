@@ -172,6 +172,15 @@ describe('step moves on a device saved before them', () => {
     });
   });
 
+  it('lesson 22: a computer version of the last step; phones keep step 6 and its tick, the computer gets them too (walk round 20)', () => {
+    const before = STEP_MOVES.map((m) => m.id).filter((id) => id !== '2026-12-devices-22');
+    const data = progress({ '22-find-a-recipe': lesson([1, 2, 5, 6], [2, 6]) });
+    expect(applyMoves(data, before).lessons['22-find-a-recipe']).toMatchObject({
+      seenSteps: [1, 2, 5, 6, 7],
+      doneSteps: [2, 6, 7],
+    });
+  });
+
   it('lesson 33: the trash goes to the end and loses its tick, the app steps move up with theirs; lesson 35: step 4 is to read now (round 8)', () => {
     const before = STEP_MOVES.map((m) => m.id).filter((id) => id !== '2026-12-walk-33' && id !== '2026-12-walk-35');
     const android = progress({ '33-free-space': lesson([1, 2, 4, 6, 8], [2, 4, 6, 8]), '35-video-call': lesson([1, 2, 3, 4], [2, 3, 4]) });
