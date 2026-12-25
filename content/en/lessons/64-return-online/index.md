@@ -57,7 +57,7 @@ steps:
     kind: do
     away: true
     text: |
-      Tick the item and how you will send it. Asked for a reason? The closest one will do. Then press the button at the bottom, such as “Submit” (1). You get an email with a confirmation and often a label. Keep the email.
+      Tick the item and choose how you will send it. Asked for a reason? The closest one will do. Then press the button at the bottom, such as “Submit” (1). You get an email with a confirmation and often a label. Keep the email.
     image:
       src: media/shared/return/return-form.svg
       alt: 'Two phones. In the form, the item and the first choice are ticked. 1: the blue button at the bottom is outlined. Then an email with a green tick and a barcode.'

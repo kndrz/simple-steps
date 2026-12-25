@@ -52,7 +52,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: 'Ekranas užgeso ir vėl įsijungė, o telefonas paprašė kodo (1). Taip ir turi būti: po paleidimo veidas ar pirštas pirmą kartą netinka. Matote šią pamoką vėl? Telefonas paleistas iš naujo.'
+    text: 'Ekranas užgeso ir vėl įsijungė. Telefonas paprašė kodo (1)? Taip ir turi būti: po paleidimo veidas ar pirštas pirmą kartą netinka. Matote šią pamoką vėl? Telefonas paleistas iš naujo.'
     image:
       src: media/shared/restart/restart-code-android.svg
       alt: 'Du telefonai. Pirmasis tamsus, besisukantis ratukas. 1 – antrajame apibrėžti skaičių mygtukai kodui.'
@@ -71,7 +71,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: 'Ekranas nušvito, kai palaikėte šoninį mygtuką (1), o telefonas paprašė kodo (2). Taip ir turi būti: po paleidimo veidas ar pirštas pirmą kartą netinka. Matote šią pamoką vėl? Telefonas paleistas iš naujo.'
+    text: 'Ekranas nušvito, kai palaikėte šoninį mygtuką (1). Telefonas paprašė kodo (2)? Taip ir turi būti: po paleidimo veidas ar pirštas pirmą kartą netinka. Matote šią pamoką vėl? Telefonas paleistas iš naujo.'
     image:
       src: media/shared/restart/restart-on-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – tamsus telefonas, apibrėžtas šoninis mygtukas. 2 – apibrėžti skaičių mygtukai kodui.'
