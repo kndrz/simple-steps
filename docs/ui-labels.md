@@ -120,6 +120,8 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Nuorodos | Directions | Google Maps, place card | [Maps help 144339](https://support.google.com/maps/answer/144339?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
 | Pradėti · Uždaryti | Start · Exit | Google Maps navigation | [Maps help 3273406](https://support.google.com/maps/answer/3273406?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
 | Tinklas ir internetas › Internetas · Prisijungti | Network & internet › Internet · Connect | Settings, Wi-Fi | [help 9075847](https://support.google.com/android/answer/9075847?hl=lt) | medium |
+| Įspėjimas dėl duomenų ir riba | Data warning & limit | Pixel, Settings › SIM cards (lesson 84) | [Pixel help 2819524](https://support.google.com/pixelphone/answer/2819524?hl=lt) | medium |
+| Ryšiai › Duomenų naudojimas › Mobiliųjų duomenų naudojimas | Connections › Data usage › Mobile data usage | Samsung settings (lesson 84) | [samsung.com/lt, mobile data limit](https://www.samsung.com/lt/support/mobile-devices/kaip-nustatyti-mobiliuju-duomenu-limita/) | medium |
 
 ## Samsung (One UI, Lithuanian)
 

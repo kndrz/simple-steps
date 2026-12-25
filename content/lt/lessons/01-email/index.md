@@ -107,6 +107,7 @@ steps:
   - title: SMS kodas ir sutikimas
     kind: do
     away: notice
+    sensitive: true
     text: |
       Jei „Google“ paprašys, įrašykite telefono numerį, tada kodą iš SMS. Kai paprašys atsarginio el. pašto, spauskite **Praleisti** (1). Taisyklių gale spauskite **Sutinku** (2). Atsivers jūsų pašto dėžutė.
     warning: Kodo niekam nesakykite.
