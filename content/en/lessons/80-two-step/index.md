@@ -56,7 +56,7 @@ steps:
   - title: Confirm it's you
     kind: do
     away: true
-    text: Next time you sign in on a new device, the phone asks whether it's you. Read which device and where (1). It's you? Press “Yes” (2).
+    text: Next time you sign in on a new device, the phone asks whether it's you. Read which device it is and where (1). It's you? Press “Yes” (2).
     image:
       src: media/shared/twostep/twostep-prompt.svg
       alt: 'A phone with a question. 1, a box with the device and the place, outlined. 2, at the bottom right, a blue key, outlined.'

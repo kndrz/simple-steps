@@ -3,21 +3,21 @@
 check:
   - question: In the evening, the phone asks whether you're signing in from another city. You aren't. What do you do?
     answers:
-      - text: Press “Yes” so it stops asking.
+      - text: I press “Yes” so it stops asking.
         why: That would let a stranger in. Press “No” and change your password.
-      - text: Press “No” and change my password.
+      - text: I press “No” and change my password.
         right: true
         why: Someone knows your password, but without your phone they didn't get in.
-      - text: Leave the question unanswered.
+      - text: I leave the question unanswered.
         why: Better to press “No” and change your password.
   - question: A library computer offers to stop asking for the code on this computer. What do you do?
     answers:
-      - text: Agree; it's quicker next time.
+      - text: I agree; it's quicker next time.
         why: The next person at that computer gets in without a code. Don't agree.
-      - text: Don't agree; it's not my computer.
+      - text: I don't agree; it's not my computer.
         right: true
         why: Otherwise it wouldn't ask for the code from whoever sits there after you.
-      - text: Agree, but sign out afterwards.
+      - text: I agree, but sign out afterwards.
         why: It's easy to forget, and the setting stays. Don't agree on someone else's computer.
   - question: You lost your phone and need to sign in to your email. What helps?
     answers:
