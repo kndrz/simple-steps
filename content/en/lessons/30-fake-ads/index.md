@@ -28,7 +28,7 @@
 # currency.
 id: 30-fake-ads
 status: published
-translatedFrom: {lang: lt, source: "7c5bef27c12a", practice: "0010e028a712"}
+translatedFrom: {lang: lt, source: "c0b935b33ba1", practice: "0010e028a712"}
 countryChecked: [step 2 tip]
 order: 30
 group: safe
@@ -73,7 +73,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      AI explains what looks suspicious in this ad. Seen a similar one? Describe it to AI in your own words and ask: “Is this a scam?”
+      AI explains what looks suspicious in this ad.
     there: There, paste the text into the box, then press the arrow.
     prompt: |
       I saw this ad. Is it a scam? What looks suspicious here?
@@ -83,6 +83,8 @@ steps:
       alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
       marked: [Paste, Ctrl, V]
     tip: |
+      Seen a similar one? Describe it to AI in your own words and ask: “Is this a scam?”
+
       On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).
 
       The ad leads to a website? Check whether it is on your country's financial supervisor's list of warnings about companies that offer investments without a licence.
