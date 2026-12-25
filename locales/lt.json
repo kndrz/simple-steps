@@ -2,6 +2,7 @@
   "meta": {
     "langName": "Lietuvių",
     "dir": "ltr",
+    "ogLocale": "lt_LT",
     "quotes": "„“",
     "letters": "aąbcčdeęėfghiįyjklmnoprsštuųūvzž",
     "tagline": "Kompiuteris, telefonas ir dirbtinis intelektas – paprastais žodžiais",
@@ -477,7 +478,7 @@
     "noScript": "Ši naršyklė negali čia parodyti vardų. Visos pamokos vis tiek veikia."
   },
   "footer": {
-    "notAffiliated": "Ši svetainė nesusijusi su joje minimomis bendrovėmis ir jų neatstovauja. Gmail, Gemini, Chrome, Android, Google Maps ir Google Play yra Google LLC prekių ženklai; iPhone, Mac, Safari, App Store ir iCloud – Apple Inc.; Copilot, Windows ir Edge – Microsoft bendrovių grupės; WhatsApp ir Messenger – Meta Platforms, Inc.; ChatGPT – OpenAI; Claude – Anthropic; Viber – Rakuten Viber; Firefox – Mozilla Foundation; Samsung – Samsung Electronics Co., Ltd.; Smart-ID – SK ID Solutions AS.",
+    "notAffiliated": "Ši svetainė nesusijusi su joje minimomis bendrovėmis ir jų neatstovauja. Gmail, Gemini, Chrome, Android, Google Maps ir Google Play yra Google LLC prekių ženklai; iPhone, Mac, Safari, App Store ir iCloud – Apple Inc.; Copilot, Windows ir Edge – Microsoft bendrovių grupės; WhatsApp ir Messenger – Meta Platforms, Inc.; ChatGPT – OpenAI; Claude – Anthropic; Viber – Rakuten Viber; Firefox – Mozilla Foundation; Samsung – Samsung Electronics Co., Ltd.; Smart-ID – SK ID Solutions AS. Kiti produktų pavadinimai priklauso jų savininkams.",
     "licenses": "Svetainės kodas – MIT licencija. Pamokų tekstai – CC BY 4.0. Kitų bendrovių programų ekrano kopijos rodomos mokymo tikslais (citavimo išimtis) ir šioms licencijoms nepriklauso.",
     "thirdParty": "Šrifto, piktogramų ir spalvų licencijos",
     "contact": "Kontaktai:",

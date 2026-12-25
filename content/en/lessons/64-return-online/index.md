@@ -12,7 +12,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/return/*.svg). No shop is named.
 id: 64-return-online
 status: published
-translatedFrom: {lang: lt, source: "39984e404363", practice: "0dda6baafdfd"}
+translatedFrom: {lang: lt, source: "4e57af81517c", practice: "0dda6baafdfd"}
 countryChecked: [short 4, step 1 tip, step 3 tip, step 4 tip]
 order: 262
 group: life
@@ -65,6 +65,7 @@ steps:
   - title: Send the item
     kind: do
     away: none
+    sensitive: true
     text: |
       Pack the item. Print the label and stick it on (1). No printer? The code in the email is often enough. Take the parcel to a parcel locker or the post office. Type the code on the locker's screen or show it at the counter. Keep the receipt.
     image:
