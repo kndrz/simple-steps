@@ -95,13 +95,13 @@ steps:
     kind: do
     away: true
     text: |
-      Atverkite banko programėlę ar puslapį, pasirinkite „Smart-ID“ ir įrašykite, ko prašo bankas. Palyginkite kontrolinius kodus. Sutampa – įveskite PIN1 (1). Nesutampa ar nieko nepradėjote – spauskite **Atšaukti** (2).
+      Atidarykite banko programėlę ar puslapį, pasirinkite „Smart-ID“ ir įrašykite, ko prašo bankas. Palyginkite kontrolinius kodus. Sutampa – įveskite PIN1 (1). Nesutampa ar nieko nepradėjote – spauskite **Atšaukti** (2).
 
       Prisijungiate tame pačiame telefone? „Smart-ID“ atsidarys pati: patikrinkite, kas prašo.
     image:
       src: media/shared/services/code-first.svg
       alt: Telefonas su kodo ekranu, jo apatinė dalis padidinta. Viršuje apibrėžti keturi apskritimai kodui, pažymėti 1. Apačioje kairėje apibrėžtas atšaukimo mygtukas, pažymėtas 2.
       marked: [Atšaukti]
-    tip: „Smart-ID“ kartais parodo tris kodus. Paspauskite tą, kurį matote banko puslapyje. Tris kartus neteisingai įvestas PIN laikinai užblokuojamas. Bankas prašo naudotojo ID ar asmens kodo? Juos rašyti galima, bet tik tikrame banko puslapyje ar programėlėje.
+    tip: „Smart-ID“ kartais parodo tris kodus. Paspauskite tą, kurį matote banko puslapyje. Tris kartus neteisingai įvedus PIN, jis laikinai užblokuojamas. Bankas prašo naudotojo ID ar asmens kodo? Juos rašyti galima, bet tik tikrame banko puslapyje ar programėlėje.
 ---
 Šiai pamokai reikia programėlės, kuria telefone patvirtinate prisijungimą. Dar jos neturite? Įsidiegti padės jūsų bankas.

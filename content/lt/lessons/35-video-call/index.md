@@ -67,12 +67,12 @@ steps:
     image:
       src: media/shared/calls/in-call.svg
       alt: 'Vaizdo skambutis telefone: ekrane kitas žmogus, kampe mažas jūsų vaizdas. Dešinėje padidinta apatinė eilutė: 1 – vaizdo kamera, 2 – mikrofonas, 3 – dvi rodyklės ratu, 4 – raudonas mygtukas su rageliu.'
-    tip: Ženklų nematote? Bakstelėkite ekraną – jie vėl atsiras. Jūsų programėlėje jie gali stovėti kitoje vietoje, bet piešinėliai tie patys.
+    tip: Ženklų nematote? Paspauskite ekraną – jie vėl atsiras. Jūsų programėlėje jie gali stovėti kitoje vietoje, bet piešinėliai tie patys.
   - title: Pirma parašykite
     kind: do
     away: true
     text: |
-      Atverkite pokalbį su tuo žmogumi („Messenger“, „Viber“, „WhatsApp“ ar kitoje programėlėje). Parašykite šį klausimą ir išsiųskite.
+      Atidarykite pokalbį su tuo žmogumi („Messenger“, „Viber“, „WhatsApp“ ar kitoje programėlėje). Parašykite šį klausimą ir išsiųskite.
     prompt: Ar galiu dabar paskambinti su vaizdu?
     image:
       src: media/shared/phone/paste.svg

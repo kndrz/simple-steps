@@ -74,7 +74,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Atverkite kliento žinutę ar laišką ir ją nukopijuokite.
+      Atidarykite kliento žinutę ar laišką ir ją nukopijuokite.
     there: Ten įklijuokite ją, ištrinkite pavardę ir adresą, prirašykite, ką atsakyti, ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-devices.svg
