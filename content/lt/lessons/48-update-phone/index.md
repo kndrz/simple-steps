@@ -61,8 +61,8 @@ steps:
       alt: 'Du „iPhone“ telefonai su nustatymų sąrašu. 1 – apibrėžta eilutė su krumpliaračiu sąrašo viduryje. 2 – kitame puslapyje apibrėžta antroji eilutė su apskritos rodyklės ženklu.'
       marked: [Bendrieji, Programinės įrangos atnaujinimas]
       unmarked: {Nustatymai: earlier}
-    tip: Nerandate? „Nustatymų“ viršuje esančioje paieškoje parašykite „atnaujin“ ir spauskite eilutę, kuri atsiras.
-  - title: Įdiekite naujinį
+    tip: Nerandate? „Nustatymuose“ paspauskite paiešką (ekrano apačioje, senesniame „iPhone“ – viršuje), parašykite „atnaujin“ ir spauskite eilutę, kuri atsiras.
+  - title: Įdiekite naujinį, jei jis yra
     kind: do
     away: true
     text: |
