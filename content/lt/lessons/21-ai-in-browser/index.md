@@ -91,7 +91,7 @@ steps:
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'Naršyklė su straipsniu ir DI skydeliu. 1 – apibrėžtas žvaigždutės mygtukas viršuje dešinėje. 2 – laukelis skydelio apačioje su klausimu. 3 – apibrėžtas apvalus mygtukas su rodykle.'
-    tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. Mygtukas prašo prisijungti? Spauskite **Toliau**. „Copilot“ veikia tik tada, kai „Edge“ prisijungta „Microsoft“ paskyra, o „Gemini“ – kai „Chrome“ prisijungta prie „Google“. Likusiai pamokai paskyros nereikia. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį.'
+    tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. Mygtukas prašo prisijungti? Spauskite **Toliau**. „Copilot“ veikia tik tada, kai naršyklėje „Edge“ esate prisijungę su „Microsoft“ paskyra, o „Gemini“ – kai naršyklėje „Chrome“ esate prisijungę prie „Google“. Likusiai pamokai paskyros nereikia. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį.'
   - title: Ką jis mato
     kind: read
     text: |

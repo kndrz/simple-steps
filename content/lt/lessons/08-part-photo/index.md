@@ -78,7 +78,7 @@ steps:
     text: |
       Iš arti nufotografuokite klaidos kodą ar lipduką su numeriais. Prirašykite ir gamintoją. Dujų ir elektros netaisykite patys.
     prompt: Kas tai ir ką tai reiškia? Ką galiu patikrinti be meistro?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotrauką, įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotrauką, įklijuokite klausimą ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'

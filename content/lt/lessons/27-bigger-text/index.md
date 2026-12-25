@@ -58,30 +58,30 @@ steps:
     only: [android]
     away: true
     text: |
-      Atverkite **Nustatymai**. Viršuje spauskite didinamąjį stiklą (1), parašykite **Šrifto dydis** ir atidarykite tą eilutę (2). Slankiklį patraukite į dešinę.
+      Atidarykite programėlę **Nustatymai**. Viršuje spauskite didinamąjį stiklą (1), parašykite **Šrifto dydis** ir atidarykite tą eilutę (2). Slankiklį patraukite į dešinę.
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodžius, apibrėžta pirmoji rasta eilutė.'
       marked: [Šrifto dydis]
       unmarked: {Nustatymai: earlier}
-    tip: Nustatymus rasite pradžios ekrane arba visų programėlių sąraše – tai krumpliaratis. Paieškos nėra? Atverkite eilutę **Ekranas**, šrifto dydis dažnai būna joje.
+    tip: Nustatymus rasite pradžios ekrane arba visų programėlių sąraše – tai krumpliaratis. Paieškos nėra? Atidarykite eilutę **Ekranas**, šrifto dydis dažnai būna joje.
   - title: Padidinkite savo raides
     kind: do
     only: [iphone]
     away: true
     text: |
-      Atverkite **Nustatymai**. Spauskite **Ekranas ir šviesumas** (1), tada **Teksto dydis** (2). Slankiklį patraukite į dešinę.
+      Atidarykite programėlę **Nustatymai**. Spauskite **Ekranas ir šviesumas** (1), tada **Teksto dydis** (2). Slankiklį patraukite į dešinę.
     image:
       src: media/shared/basics/settings-text-size.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su saule. 2 – atsivėrusiame puslapyje apibrėžta eilutė po dviem mažais telefonais.'
       marked: [Ekranas ir šviesumas, Teksto dydis]
       unmarked: {Nustatymai: earlier}
     tip: Slankiklis jau gale, o raidės vis dar per mažos? Nustatymuose spauskite **Prieinamumas**, **Ekranas ir teksto dydis**, **Padidintas tekstas** ir įjunkite **Didesni prieinamumo dydžiai**. Tada tame puslapyje patraukite slankiklį į dešinę.
-  - title: 'Atverkite žinutes: ar patogu?'
+  - title: 'Atidarykite žinutes: ar patogu?'
     kind: do
     away: true
     text: |
-      Atverkite žinutes ir paskaitykite. Per didelės? Tą patį slankiklį (1) patraukite į kairę.
+      Atidarykite žinutes ir paskaitykite. Per didelės? Tą patį slankiklį (1) patraukite į kairę.
     image:
       src: media/shared/basics/text-size-slider-smaller.svg
       alt: 'Du telefonai. Kairėje raidės didelės, apibrėžtas slankiklio rutuliukas (1) arti didelės raidės A. Dešinėje rutuliukas patrauktas į kairę, raidės mažesnės.'
