@@ -12,8 +12,6 @@ forks should read **Changed** and **Removed** before pulling).
 
 ### Changed
 - Under a lesson step the footer starts further down, so its language links no longer sit right under Back / Next.
-- New lesson 52, "A website on your Home screen" (lt, en): add the icon of a site you use often from Chrome on
-  Android or Safari on iPhone, practised on this site itself. Five new wordless drawings.
 - Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
