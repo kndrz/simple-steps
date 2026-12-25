@@ -38,7 +38,7 @@ steps:
   - title: Atidarykite „Mano pažanga“
     kind: do
     text: |
-      Paspauskite [**Mano pažanga**](tab:progress). Ji atsivers naujame skirtuke, o ši pamoka liks savo skirtuke.
+      Paspauskite [**Mano pažanga**](tab:progress). Ji atsidarys naujame skirtuke, o ši pamoka liks savo skirtuke.
 
       Grįžti čia: pasirinkite šios pamokos skirtuką. Telefone pirma paspauskite kvadratėlį su skaičiumi („iPhone“ – du kvadratėlius arba ⋯ ir „Visi skirtukai“).
     image:
@@ -108,9 +108,9 @@ steps:
   - title: Tęskite kitame įrenginyje
     kind: read
     text: |
-      Kitame įrenginyje atidarykite laišką nuo „{{site.name}}“ ir paspauskite nuorodą jo pabaigoje. Ten pakartokite 4–6 žingsnius su tuo pačiu adresu. Baigtos pamokos atsiras ir ten.
+      Kitame įrenginyje atidarykite laišką nuo „{{site.name}}“ ir paspauskite nuorodą jo pabaigoje. Ten pakartokite 4–6 žingsnius tuo pačiu adresu. Baigtos pamokos atsiras ir ten.
 
-      Kompiuteris ne jūsų? Baigę atidarykite **Mano pažanga**, paspauskite **Mano paskyra**, tada **Atsijungti šiame įrenginyje**.
+      Kompiuteris ne jūsų? Baigę atidarykite puslapį **Mano pažanga**, paspauskite **Mano paskyra**, tada **Atsijungti šiame įrenginyje**.
     image:
       src: media/lt/02-save-progress/7.webp
       alt: Šios svetainės laiškas, jo pabaiga. Rodyklė rodo į nuorodą kitam telefonui ar kompiuteriui.

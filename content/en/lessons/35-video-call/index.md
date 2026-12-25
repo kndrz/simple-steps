@@ -31,7 +31,7 @@
 # The pictures are drawings without words, shared by all languages (media/shared/calls/, media/shared/phone/).
 id: 35-video-call
 status: published
-translatedFrom: {lang: lt, source: "daf1d03413ee", practice: "67b5cdb8f24a"}
+translatedFrom: {lang: lt, source: "c938136753e2", practice: "67b5cdb8f24a"}
 order: 115
 group: talk
 reviewed: 2026-12-24
@@ -69,7 +69,7 @@ steps:
     image:
       src: media/shared/calls/in-call.svg
       alt: 'A video call on a phone, a small picture of you in the corner. Enlarged on the right, the bottom row: 1 a video camera, 2 a microphone, 3 two arrows in a circle, 4 a red button with a handset.'
-    tip: Cannot see the signs? Tap the screen and they come back. In your app they may stand in another place, but the small drawings are the same.
+    tip: Cannot see the signs? Press the screen and they come back. In your app they may stand in another place, but the small drawings are the same.
   - title: Write first
     kind: do
     away: true

@@ -1,7 +1,7 @@
 {
   "about": "Marks on step pictures: x, y, width, height in pixels of the file. Written by scripts/picture-marks.mjs; fix by hand if a find is wrong.",
   "pictures": {
-    "7558f8495eae6e71": {
+    "95652dbeade2c134": {
       "file": "media/en/00-how-to-use/1.webp",
       "size": [1200,900],
       "marks": [
@@ -10,7 +10,7 @@
         [32,756,1104,144]
       ]
     },
-    "960b02458217f012": {
+    "7e64ec1748f3739d": {
       "file": "media/en/00-how-to-use/2.webp",
       "size": [1200,900],
       "marks": [
@@ -18,7 +18,7 @@
         [64,564,1072,336]
       ]
     },
-    "5c257d77bc931ba7": {
+    "4c69146b950b20e2": {
       "file": "media/en/00-how-to-use/4.webp",
       "size": [1200,900],
       "marks": [
@@ -26,7 +26,7 @@
         [64,284,1072,120]
       ]
     },
-    "c0a49f2fc2b29ce5": {
+    "ec343523bc2892e8": {
       "file": "media/en/00-how-to-use/5-poster.webp",
       "size": [1200,900],
       "marks": [
@@ -35,15 +35,15 @@
         [292,492,188,64]
       ]
     },
-    "c2ff102a94303df8": {
+    "0b9ad0414b028dc4": {
       "file": "media/en/00-how-to-use/6.webp",
       "size": [518,248],
       "marks": [
-        [256,8,240,128],
-        [52,44,192,60]
+        [252,8,244,128],
+        [52,40,188,64]
       ]
     },
-    "4e40791a11467f66": {
+    "e74cba4c798a9022": {
       "file": "media/en/00-how-to-use/7.webp",
       "size": [1200,900],
       "marks": [
@@ -110,7 +110,7 @@
         [432,724,188,64]
       ]
     },
-    "2db4a92defe82843": {
+    "84a03dcc3ff2e5c3": {
       "file": "media/lt/00-how-to-use/1.webp",
       "size": [1200,900],
       "marks": [
@@ -119,7 +119,7 @@
         [32,756,1104,144]
       ]
     },
-    "01cc75ae0c7fb94d": {
+    "e6df8c986111fdd3": {
       "file": "media/lt/00-how-to-use/2.webp",
       "size": [1200,900],
       "marks": [
@@ -127,7 +127,7 @@
         [64,564,1072,336]
       ]
     },
-    "c35c001e61cd0b09": {
+    "d547d32addf075a8": {
       "file": "media/lt/00-how-to-use/4.webp",
       "size": [1200,900],
       "marks": [
@@ -135,7 +135,7 @@
         [64,284,1072,120]
       ]
     },
-    "3dc7ced0563a0b67": {
+    "09126c796c31895d": {
       "file": "media/lt/00-how-to-use/5-poster.webp",
       "size": [1200,900],
       "marks": [
@@ -144,7 +144,7 @@
         [292,492,188,64]
       ]
     },
-    "1d99f938c46e852e": {
+    "d99edc32d9dd595c": {
       "file": "media/lt/00-how-to-use/6.webp",
       "size": [518,248],
       "marks": [
@@ -152,7 +152,7 @@
         [8,40,188,64]
       ]
     },
-    "f11640b47a8a50bb": {
+    "bcbfad1e0424847b": {
       "file": "media/lt/00-how-to-use/7.webp",
       "size": [1200,900],
       "marks": [

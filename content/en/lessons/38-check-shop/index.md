@@ -14,7 +14,7 @@
 # No real shop is named as good or bad. The drawing is shared and wordless (media/shared/shop/search-reviews.svg); steps 1 and 2 use a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "1992edbdd3ab", practice: "343c98172a9c"}
+translatedFrom: {lang: lt, source: "2a47dc85c7d4", practice: "343c98172a9c"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe
@@ -72,7 +72,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: No menu? Tap the box once, then hold your finger on it again.
+    tip: No menu? Press the box once, then hold your finger on it again.
   - title: Now ask it yourself
     kind: do
     only: [windows, mac, chromebook]
@@ -86,7 +86,7 @@ steps:
       src: media/shared/chatgpt/send.svg
       alt: ChatGPT in a computer's browser, chatgpt.com at the top. Pasted text in the text box; at its right end the round key with an arrow is ringed.
     tip: On a Mac, press Cmd instead of Ctrl.
-  - title: Now check a shop you want to buy from
+  - title: Now, a shop you found
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -100,7 +100,7 @@ steps:
       marked: [+, Photos]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
     tip: At the bottom there should be an address, a phone number and how to return items. None of these? That is a warning sign. Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
-  - title: Now check a shop you want to buy from
+  - title: Now, a shop you found
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -114,7 +114,7 @@ steps:
       marked: [+, Photo Library]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
     tip: At the bottom there should be an address, a phone number and how to return items. None of these? That is a warning sign. Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
-  - title: Now check a shop you want to buy from
+  - title: Now, a shop you found
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |

@@ -927,6 +927,28 @@ describe('lesson checks', () => {
     expect(hints[0]?.message).toMatch(/write "unless you change it"/);
   });
 
+  it('glossary: a word the style guide replaced (meta.avoidWords) is an error with the word to write', () => {
+    const words = hintWordsOf({ avoidWords: 'atverk* = atidarykite, tap = press' });
+    expect(words.avoid).toEqual([
+      { word: 'atverk*', plain: 'atidarykite' },
+      { word: 'tap', plain: 'press' },
+    ]);
+    // A stem catches every ending; another verb that only starts alike does not match ("atversti").
+    expect(hardWordsIn('Atverkite programėlę.', words.avoid ?? [])).toEqual([words.avoid?.[0]]);
+    expect(hardWordsIn('Atverskite knygą.', words.avoid ?? [])).toEqual([]);
+    // A negative form starts with "ne", so the language lists it as its own stem.
+    const negative = hintWordsOf({ avoidWords: 'atverk* = atidarykite, neatverk* = neatidarykite' }).avoid ?? [];
+    expect(hardWordsIn('Nežinomo failo neatverkite.', negative)).toEqual([negative[1]]);
+    // A screen's own label in bold stays as the screen shows it.
+    expect(hardWordsIn('Press **Tap to pay**.', words.avoid ?? [])).toEqual([]);
+    const errors = checkLesson(
+      { lang: 'en', folder: '01-x', lesson: lesson({}, { tip: 'Tap the box once.' }), body: '' },
+      { ...ctx, hintWords: () => words },
+    ).filter((i) => i.rule === 'glossary');
+    expect(errors).toMatchObject([{ level: 'error', where: 'step 1 › tip' }]);
+    expect(errors[0]?.message).toMatch(/write "press"/);
+  });
+
   it('away: none, a step done on paper or by hand; a drawing that shows no screen asks for it', () => {
     const paper = { image: { src: 'media/shared/paper.svg', alt: 'A sheet of paper' } };
     const comeBack = (l: Lesson) =>
