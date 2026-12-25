@@ -17,7 +17,7 @@ status: published
 order: 129
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "3cc077b03826", practice: "2a3de8714a82"}
+translatedFrom: {lang: lt, source: "3cc077b03826", practice: "b994f2625031"}
 title: Phone stuck? Restart it
 summary: An app froze, the phone is slow or acting oddly? A restart usually clears it. Nothing gets deleted.
 minutes: 3

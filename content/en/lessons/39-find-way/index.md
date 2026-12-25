@@ -13,7 +13,7 @@
 #   (docs/ui-labels.md), don't translate them. Write distances the way your maps app says them (100 m or 300 ft).
 id: 39-find-way
 status: published
-translatedFrom: {lang: lt, source: "4c18bef33a8c", practice: "420fd239a68f"}
+translatedFrom: {lang: lt, source: "c95df07901e8", practice: "420fd239a68f"}
 order: 155
 group: life
 reviewed: 2026-12-24

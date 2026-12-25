@@ -11,7 +11,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/bluetooth/*.svg).
 id: 58-bluetooth
 status: published
-translatedFrom: {lang: lt, source: "031d81357ab9", practice: "a748b74773da"}
+translatedFrom: {lang: lt, source: "17239817acd2", practice: "a748b74773da"}
 unverified: the phone menu names come from help pages, not from a real screen
 order: 280
 group: device
@@ -44,7 +44,7 @@ steps:
     image:
       src: media/shared/bluetooth/earbuds-case.svg
       alt: 'An open headphone case with two earbuds. 1: the button at the bottom, circled. 2: the blinking light at the front, circled.'
-    tip: 'Over-ear headphones without a case? Hold their power button until the light blinks. No button on the case? Look at the manual: sometimes you tap the case twice.'
+    tip: 'Over-ear headphones without a case? Hold their power button until the light blinks. No button on the case? Look at the manual: sometimes you press the case twice.'
   - title: Open Bluetooth
     kind: do
     only: [android]
