@@ -121,6 +121,12 @@ name that already reads in the right case stays as it is (*pasirinkite **Asmenin
 | type | įrašykite (into a field), parašykite (a message) | įveskite | |
 | choose | pasirinkite | išsirinkite | |
 
+
+The banned words of these tables that a machine can find are in `locales/lt.json` › `meta.avoidWords`:
+`npm run lessons:check` fails a lesson that uses one (rule `glossary`). Add a word there when a review
+finds it twice.
+A negative form starts with „ne“, so it is listed as its own stem („neatverk*“, „nebakstel*“).
+
 ## Numbers and placeholders
 
 - A number before a noun changes its case (1 pamoka, 2 pamokos, 10 pamokų, 21 pamoka). The site fills
