@@ -12,7 +12,8 @@
  * 02 and 25, 2026-12-24: it opened as a page of the site, with no stones, no Back and no "Stuck?"):
  * the player's top bar (Lessons, "Stuck?"), "Step 8 of 8" and the stones, the question, and Back
  * at the bottom (to the step before, when it plays without a device, else the lesson's first page).
- * The devices are the way on, so there is no Next. `data-device-question` holds the question and
+ * The devices are the way on, so there is no Next. Back leaves no sliver of a device's key
+ * (src/scripts/device-fit.ts). `data-device-question` holds the question and
  * its devices only (tests pick the devices as its links), not Back. The tab is named like a step's, "Ir aš moku ·
  * 8/8 Kaip veikia ši svetainė" (src/lib/i18n.ts › stepTabTitle).
  */
@@ -109,6 +110,7 @@ const labelLang = lesson.fallback ? lang : undefined;
 <script>
   import { progressStore } from '../lib/progress';
   import { initDetour } from '../scripts/detour';
+  import { initDeviceFit } from '../scripts/device-fit';
   import { initHelp } from '../scripts/help';
   import { initOpenLink } from '../scripts/open-link';
   import { initPromptCopy } from '../scripts/prompt-copy';
@@ -128,6 +130,8 @@ const labelLang = lesson.fallback ? lang : undefined;
     squeezeRows();
     void document.fonts?.ready.then(() => squeezeRows());
     window.addEventListener('resize', () => squeezeRows());
+    // No sliver of a device's key above Back; a key shown 48px or more stays (src/scripts/device-fit.ts).
+    initDeviceFit();
     const lesson = document.querySelector<HTMLElement>('[data-device-question]')?.dataset.deviceQuestion;
     if (lesson) paintStones(progressStore().get().lessons[lesson]);
   }
