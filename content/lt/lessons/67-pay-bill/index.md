@@ -43,7 +43,7 @@ country:
 steps:
   - title: Ko reikės
     kind: read
-    text: 'Atsiverskite sąskaitą – popierinę ar laiške. Jums reikės keturių dalykų: gavėjo (1), jo sąskaitos numerio (2), sumos (3) ir to, ką įrašyti į paskirtį (4).'
+    text: 'Pasiimkite sąskaitą – popierinę ar laiške. Jums reikės keturių dalykų: gavėjo (1), jo sąskaitos numerio (2), sumos (3) ir to, ką įrašyti į paskirtį (4).'
     image:
       src: media/shared/bill/bill-parts.svg
       alt: 'Popierinė sąskaita. 1 – gavėjo pavadinimas, 2 – ilgas sąskaitos numeris, 3 – suma, 4 – kodas 123456. Apačioje – QR kodas.'
