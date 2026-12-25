@@ -1762,6 +1762,12 @@ main:has(> .player) {
     max-width: none;
     padding: 0;
   }
+  /* The words to copy whole: on paper there is no "Show all the text" key (R194 S1). */
+  .prompt-text {
+    display: block;
+    -webkit-line-clamp: none;
+    overflow: visible;
+  }
   .zoom-link {
     border: 0;
     box-shadow: none;
