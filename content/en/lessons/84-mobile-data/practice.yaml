@@ -25,6 +25,6 @@ check:
         why: On Wi-Fi, the phone uses it, not your plan.
       - text: No, it uses the Wi-Fi.
         right: true
-        why: Usually, yes. Only on very weak Wi-Fi may the phone switch to mobile data.
+        why: Usually it uses the Wi-Fi. Only on very weak Wi-Fi may the phone switch to mobile data.
       - text: Only if the film is long.
         why: Length doesn't matter; on Wi-Fi the plan usually isn't used.

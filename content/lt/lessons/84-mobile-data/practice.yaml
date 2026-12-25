@@ -25,6 +25,6 @@ check:
         why: Kai prisijungta prie „Wi-Fi“, telefonas naudoja jį, ne planą.
       - text: Ne, naudojamas „Wi-Fi“.
         right: true
-        why: Paprastai taip. Tik esant labai silpnam „Wi-Fi“ telefonas gali pereiti prie mobiliųjų duomenų.
+        why: Paprastai naudojamas „Wi-Fi“. Tik esant labai silpnam „Wi-Fi“ telefonas gali pereiti prie mobiliųjų duomenų.
       - text: Tik jei filmas ilgas.
         why: Ilgis nesvarbu – su „Wi-Fi“ planas paprastai nenaudojamas.

@@ -15,7 +15,7 @@
 # text is a bar.
 id: 84-mobile-data
 status: published
-translatedFrom: {lang: lt, source: "486de6e3fd20", practice: "f87950636a7b"}
+translatedFrom: {lang: lt, source: "486de6e3fd20", practice: "02c0e0da5421"}
 order: 312
 group: device
 reviewed: 2026-12-25
