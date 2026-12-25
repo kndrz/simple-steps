@@ -258,6 +258,13 @@ test('a task done on a phone, read on a computer: no come-back card and no tab h
         await expect(page.locator('.player-say > .way-back-phone'), on).toBeHidden();
         expect(await how.evaluate((el) => (el as HTMLElement).hidden), on).toBe(false);
       }
+      // Lesson 44's code to practise on (`practiceCode`): on a computer, for the phone in hand; a phone
+      // or an iPad does the task with its own camera, which cannot read its own screen.
+      const code = page.locator('.practice-code');
+      if ((await code.count()) > 0) {
+        if (phone) await expect(code, on).toBeHidden();
+        else await expect(code, on).toBeVisible();
+      }
     }
     await context.close();
   }
