@@ -15,6 +15,8 @@ forks should read **Changed** and **Removed** before pulling).
 - English lesson 32: the steps after the Google search name the clinic's tab (`inTab:` now works for another site's tab too), and "Tab gone?" still opens Google.
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
+- An enlarged picture opens whole, fitted to the screen, not at 1.5× cut on both sides; Bigger zooms in from there.
+  The answer cards of a comparison (lesson 34 step 1) each wait whole under Back / Next instead of being cut by them.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - Back on the step from "Stuck?" › "How do I take a screenshot?", the step now says what comes next: "You are back.
@@ -86,6 +88,12 @@ forks should read **Changed** and **Removed** before pulling).
   strings (docs/TRANSLATING.md, "Numbers and plural forms").
 - docs/TRANSLATING.md: how prompts speak to AI (informal, no gender), keyboard key names, language
   editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
+- A unit test pins the order of the step moves (`tests/unit/step-moves-shipped.test.ts`): it fails when a row that
+  shipped moves or changes, for example when a merge puts a branch's new rows in front of them. A new row's line
+  goes at the end of its list (a row without one still passes, so pull requests that add rows
+  can merge in either order); when a merge conflicts there, main's lines stay first. On a pull request, CI also
+  checks that main's own rows come first, unchanged (`npm run step-moves:order -- --base HEAD^1`). Forks: a row you
+  delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
 - **Lesson 37's Android drawings show an Android phone**: the two Wi-Fi pictures for Android had the

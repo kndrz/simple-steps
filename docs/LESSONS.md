@@ -1302,7 +1302,12 @@ ticks by number too: the same pull request adds a server migration that renumber
 rows (see the note at the top of `moves.ts`). A task that gets another device's own version right
 after it (`only:`) keeps its number, so its old tick stays on one device's version: the row also
 copies it to the new version (`copied: [[4, 5]]`), or a learner who finished the lesson on the
-other device finds it unfinished there. A unit test asks for that row.
+other device finds it unfinished there. A unit test asks for that row. Another one
+(`tests/unit/step-moves-shipped.test.ts`) lists every row in order: add the new row's line at the
+end of its list (a row without one still passes, as two pull requests that add
+rows may merge in either order). It fails when a listed row moves or changes; when a merge conflicts there,
+main's lines stay first. On a pull request, CI also checks that main's own rows come first,
+unchanged (`npm run step-moves:order`).
 
 ## Keeping facts fresh
 
