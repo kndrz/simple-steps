@@ -155,8 +155,9 @@ export function initDetour(root: ParentNode = document) {
     });
   }
 
-  const page = document.querySelector<HTMLElement>('[data-lesson], [data-cover], [data-finished]');
-  const here = page?.dataset.lesson ?? page?.dataset.cover ?? page?.dataset.finished;
+  // A step's address that asks the device (src/components/DeviceQuestion.astro) is a page of its lesson too.
+  const page = document.querySelector<HTMLElement>('[data-lesson], [data-cover], [data-finished], [data-device-question]');
+  const here = page?.dataset.lesson ?? page?.dataset.cover ?? page?.dataset.finished ?? page?.dataset.deviceQuestion;
   const kept = read();
   const home = cameBack(kept, location.pathname);
   // The line for how they left: `data-detour-home` alone is the step's own key's, "help" the one of "Stuck?".
