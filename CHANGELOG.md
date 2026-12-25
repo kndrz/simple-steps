@@ -56,6 +56,10 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
+  camera at the code, read the address in the link, and only then open it; a code on a street machine
+  that asks for your card is a scam sign. Three steps, three minutes, three check questions. New skill
+  `scan-qr`, three wordless drawings in `media/shared/qr/`.
 - **Lesson 42: save a phone number with a name** (level Everyday, topic Your device, Android and
   iPhone). From the calls list: the call (Android) or ⓘ (iPhone), a new contact, a name you will search by,
   save. Four steps, three minutes, with three check questions (one on a "new number" scam). New skill
@@ -81,6 +85,8 @@ forks should read **Changed** and **Removed** before pulling).
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
   **Continue**; the text now names that key. The test of the keys' words knows that a lesson with
   questions ends its last step with Continue.
+- The card "Keep this lesson open, then come back here." is in place from the first paint, so the step no
+  longer jumps down when it appears (a layout shift of about 0.2 on a phone).
 - On a laptop the words to copy fold to three lines, as on a phone, and Back / Next never cut a
   line of "3. There…" or the cookie line (lesson 11 at 1366×768).
 - A step written for computers only that shows your screenshot (`proof: true`) keeps the file key

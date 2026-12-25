@@ -22,6 +22,7 @@ names:
   copy-paste: Nukopijuoti tekstą ir įklijuoti jį kitur
   video-call: Paskambinti su vaizdu
   save-contact: Išsaugoti telefono numerį su vardu
+  scan-qr: Nuskaityti QR kodą telefono kamera
   set-alarm: Nustatyti žadintuvą telefone
   ask-ai: Užduoti klausimą DI
   ai-limits: Žinoti, kur DI klysta
