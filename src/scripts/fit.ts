@@ -313,18 +313,50 @@ export function initFit() {
    * the page put it when neither leaves it that much: the words and the Do block keep the first
    * screen.
    */
+  /**
+   * Moves the picture (`move`) and gives the focus back to the key of it that had it: a node moved
+   * in the page loses the focus to <body>, and a screen reader's cursor starts over (review of the
+   * player round: text size, rotation, a late font and the come-back card closing each moved it).
+   */
+  const keepingFocus = (move: () => void) => {
+    const had = media?.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
+    move();
+    if (had && document.activeElement !== had) had.focus({ preventScroll: true });
+  };
+  /**
+   * What the place depends on: the window, the text size, the fonts in, the come-back card shown.
+   * The same as at the last placement: the picture stays where it is, no moves to try places.
+   */
+  const placeFor = () =>
+    [
+      window.innerWidth,
+      window.innerHeight,
+      getComputedStyle(document.documentElement).fontSize,
+      [...(document.fonts ?? [])].filter((font) => font.status === 'loaded').length,
+      document.querySelector('[data-come-back]:not([hidden])') ? 1 : 0,
+      player?.classList.contains('is-snug') ? 1 : 0,
+    ].join(' ');
+  let placedFor = '';
   const placePicture = () => {
-    placeAt('late');
-    if (!media || !text || !stuck() || !window.matchMedia?.(PHONE).matches) return;
+    if (!media || !text) return;
     unclear();
     text.style.removeProperty('padding-top');
-    const tries = (['mid', 'up'] as const).flatMap((where) => {
-      placeAt(where);
-      const it = room();
-      return it ? [{ where, ...it }] : [];
+    if (!stuck() || !window.matchMedia?.(PHONE).matches) {
+      placedFor = '';
+      return keepingFocus(() => placeAt('late'));
+    }
+    const now = placeFor();
+    if (now === placedFor) return;
+    placedFor = now;
+    keepingFocus(() => {
+      const tries = (['mid', 'up'] as const).flatMap((where) => {
+        placeAt(where);
+        const it = room();
+        return it ? [{ where, ...it }] : [];
+      });
+      const pick = tries.find((it) => it.most >= Math.max(it.smallest, NEARLY * it.height)) ?? tries.find((it) => it.most >= it.smallest);
+      placeAt(pick?.where ?? 'late');
     });
-    const pick = tries.find((it) => it.most >= Math.max(it.smallest, NEARLY * it.height)) ?? tries.find((it) => it.most >= it.smallest);
-    placeAt(pick?.where ?? 'late');
   };
 
   const fitPicture = () => {
@@ -442,19 +474,28 @@ export function initFit() {
     blocks.some(
       (block) => block.matches(':is(.player-head, .player-say) :is(.come-back-keys, [data-open])') && block.style.marginTop !== '',
     );
-  const fitAll = () => {
-    placePicture();
+  const fitAll = (keepPlace = false) => {
+    if (keepPlace) {
+      unclear();
+      text?.style.removeProperty('padding-top');
+    } else placePicture();
     fitPicture();
     clearLinks();
     clearCuts();
   };
 
-  const refit = () => {
+  /**
+   * `keepPlace`: the picture stays where it stands (the window got taller or lower while the page is
+   * scrolled: a phone's address bar sliding away; moved then, it jumped from above the words to
+   * under them under the learner's finger).
+   */
+  const refit = (keepPlace = false) => {
     player?.classList.remove('is-snug');
     openTight(false);
     squeezeRows();
     if (!stuck()) {
-      placeAt('late');
+      placedFor = '';
+      keepingFocus(() => placeAt('late'));
       media?.style.removeProperty('--fit');
       const crop = [...(media?.querySelectorAll<SVGSVGElement>('svg.crop') ?? [])].find((el) => !el.closest('[hidden]'));
       if (crop) shapeWindow(crop, null);
@@ -462,23 +503,23 @@ export function initFit() {
       unclear();
       return;
     }
-    fitAll();
+    fitAll(keepPlace);
     // Still waiting under the keys: the step's head gives way as on a short phone ("Step 2 of 7"
     // left to the stones, a smaller title; player.css, one column only), then the step fits again
     // (look round 4: with the text twice as big a laptop showed the title and Back / Next only).
     if (player && headWaits()) {
       player.classList.add('is-snug');
-      fitAll();
+      fitAll(keepPlace);
     }
     // A laptop (not a phone: there the lines may wait under the keys, the picture keeps its room).
     if (openSite && !window.matchMedia?.(PHONE).matches && numberedWaits()) {
       openTight(true);
-      fitAll();
+      fitAll(keepPlace);
     }
   };
 
   refit();
-  void document.fonts?.ready.then(refit);
+  void document.fonts?.ready.then(() => refit());
   // The text made bigger or smaller while the step is open (the browser's text size, a reader's
   // own style sheet): the step may change its columns, and no resize comes. A probe 1rem wide,
   // unseen, says so. Told as a change of the layout: Try it places its screen again too (its page
@@ -503,18 +544,22 @@ export function initFit() {
     if (window.scrollY < 1) document.dispatchEvent(new Event(LAYOUT_CHANGED));
   });
   // The come-back card above the picture closed: the picture takes its room back.
-  document.addEventListener(LAYOUT_CHANGED, refit);
+  document.addEventListener(LAYOUT_CHANGED, () => refit());
   let width = window.innerWidth;
   let height = window.innerHeight;
   let settle = 0;
-  const again = () => {
+  const again = (keepPlace = false) => {
     width = window.innerWidth;
     height = window.innerHeight;
-    refit();
+    refit(keepPlace);
   };
   window.addEventListener('resize', () => {
     window.clearTimeout(settle);
-    if (Math.abs(window.innerWidth - width) >= 1 || Math.abs(window.innerHeight - height) >= 60) return again();
+    if (Math.abs(window.innerWidth - width) >= 1) return again();
+    // A big change of height (an iPhone's bar collapsing is about 80px): fitted again, but while the
+    // page is scrolled the picture keeps its place (review of the player round: a taller window made
+    // 'mid' fit where 'up' was picked, and the picture jumped under the learner's finger).
+    if (Math.abs(window.innerHeight - height) >= 60) return again(window.scrollY >= 1);
     if (Math.abs(window.innerHeight - height) < 1) return;
     // A small change of height (a window made a little lower, a browser's bar shown or hidden; the
     // outside review of look round 3: 800 → 844px left half the Open key under the keys): once it
