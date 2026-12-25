@@ -4,14 +4,14 @@
  * website in a new tab (target=_blank, rel=noopener, the step's own url), with its words from the
  * page language's UI string and the address; after a box of words to copy it is numbered, "2. Open
  * „ChatGPT“" (1 Copy, 2 Open, docs/LESSONS.md "See, Do, Your own, Test"). It follows the step's
- * words, and Back / Next never cut it in two (fold.spec.ts measures every step on five phones; here
- * the review's phone, 360x740). Pressing it opens a new page and the lesson's page stays as it was.
+ * words, never moved down under Back / Next (it may stand cut by them: live review 2026-12-24, F2;
+ * fold.spec.ts measures every step on phones; here the review's phone, 360x740). Pressing it opens a new page and the lesson's page stays as it was.
  * Nothing leaves the test machine: the outside website is answered by a stand-in page.
  */
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
-import { agents, builtPages, config, openStuck, shownWays, standIn } from './helpers';
+import { agents, builtPages, config, DO_BLOCK, openStuck, shownWays, standIn } from './helpers';
 
 const say = (l: string, key: string): string =>
   key.split('.').reduce((o: any, k) => o?.[k], JSON.parse(readFileSync(`locales/${l}.json`, 'utf8')));
@@ -94,18 +94,40 @@ test("every step with open: has its key: the step's url in a new tab, its words 
     if (shown.words !== want) misses.push(`${s.path}: the key says "${shown.words}", not "${want}"`);
     if (shown.n !== (s.order ? `${s.order}.` : ''))
       misses.push(`${s.path}: the key is numbered "${shown.n}", the step wants "${s.order ?? ''}"`);
-    // After the step's words (read, copy, open), never cut in two by Back / Next (on a short step it
-    // stands on the first screen: docs/LESSONS.md asks for one short line of text).
+    // After the step's words (read, copy, open; on a short step it stands on the first screen:
+    // docs/LESSONS.md asks for one short line of text). In the Do block it is never moved down under
+    // Back / Next, and may stand cut by them (live review 2026-12-24, F2); elsewhere (after a Try it)
+    // it is never cut in two.
     const box = (await key.boundingBox())!;
     const words = (await page.locator('.step-text').boundingBox())!;
     const keys = (await page.locator('.player-nav').boundingBox())!.y;
     if (box.y < words.y) misses.push(`${s.path}: the key at ${Math.round(box.y)}, before the step's words at ${Math.round(words.y)}`);
-    if (box.y < keys - 0.5 && box.y + box.height > keys + 0.5)
+    const moved = await key.evaluate((a, doBlock) => {
+      const block = a.closest<HTMLElement>(doBlock);
+      return block ? block.style.marginTop || 'no' : null;
+    }, DO_BLOCK);
+    if (moved && moved !== 'no') misses.push(`${s.path}: the key moved down under Back / Next (margin-top: ${moved})`);
+    if (moved === null && box.y < keys - 0.5 && box.y + box.height > keys + 0.5)
       misses.push(
         `${s.path}: the key at ${Math.round(box.y)}-${Math.round(box.y + box.height)}, cut by Back / Next at ${Math.round(keys)}`,
       );
   }
   expect(misses).toEqual([]);
+});
+
+/**
+ * The cookie window's key is said once on a page (beginner walkthrough round 3: a lesson's first
+ * page said it in its short version and again under the Open key, lessons 16 and 22). The line
+ * under the key stays out when the words before it name the key in bold (OpenKey.astro › said).
+ */
+test("the cookie window's line under an Open key never repeats a key the page names before it", () => {
+  const twice: string[] = [];
+  for (const p of builtPages()) {
+    const html = readFileSync(`dist/${p.endsWith('.html') ? p : `${p}index.html`}`, 'utf8');
+    const line = /<p class="open-cookies"[^>]*>[\s\S]*?<strong>([^<]+)<\/strong>/.exec(html);
+    if (line && html.slice(0, line.index).includes(`<strong>${line[1]}</strong>`)) twice.push(`${p}: ${line[1]}`);
+  }
+  expect(twice).toEqual([]);
 });
 
 test('pressing the key opens the website in a new tab; the lesson stays in its own tab, as it was', async ({ page, context }) => {
@@ -309,4 +331,42 @@ test('on a laptop the words to copy fold to three lines, and Back / Next never c
     }
   }
   expect(cut).toEqual([]);
+});
+
+test('on a 1366x768 laptop lines 3 and 4 under the Open key stand whole above Back / Next, the cookie line after them when needed', async ({
+  page,
+}, info) => {
+  // Round 13 after PR 70: lesson 8 step 2's "4. Back to the lesson" stood wholly under the keys,
+  // lesson 11's computer steps lost the end of line 3 ("then Enter", the Downloads folder) and line 4.
+  test.skip(info.project.name !== 'desktop', 'a laptop');
+  // A laptop's own steps: not a phone's address (…/android/4/) opened on a laptop, whose way back
+  // speaks of the phone's keys at more length.
+  const steps = openSteps().filter(
+    (s) => !/\/(android|iphone)\//.test(s.path) && readFileSync(`dist/${s.path}index.html`, 'utf8').includes('class="open-then"'),
+  );
+  test.skip(!steps.length, 'no step has line 3');
+  test.setTimeout(60_000 + steps.length * 4_000);
+  await page.setViewportSize({ width: 1366, height: 768 });
+  const under: string[] = [];
+  for (const s of steps) {
+    await page.goto(s.path);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(150);
+    const lines = await page.evaluate(() => {
+      const edge = document.querySelector('.player-nav')?.getBoundingClientRect().top ?? innerHeight;
+      const out: string[] = [];
+      for (const block of document.querySelectorAll('.player-say > .open-site > :is(.open-then, .open-back)')) {
+        const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (!node.textContent?.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          for (const r of range.getClientRects()) if (r.height > 0 && r.bottom > edge + 0.5) out.push(node.textContent.trim().slice(0, 30));
+        }
+      }
+      return [...new Set(out)];
+    });
+    for (const line of lines) under.push(`${s.path}: "${line}…" under Back / Next`);
+  }
+  expect(under).toEqual([]);
 });

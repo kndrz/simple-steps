@@ -247,7 +247,8 @@ const extra: ('tabs' | 'tip')[] = [
       {/* A Try it step: the practice first, it never leaves the page; the card goes with the real task, read before the step's words. */}
       {comeBack && practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} />}
       {/* A step done on a phone, read on a computer: "Do this on your phone" opens the step's words (walkthrough round 7a: after them, the learner read "hold the phone over the sheet" before being told to pick it up). */}
-      {wayBack?.app && phonesOnly && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} phonesOnly phoneFirst class="way-back-phone" />}
+      {/* The same on a step that opens a website (lessons 6 and 8: ChatGPT is opened on the phone, round 13): the tab's way back under the Open key then says the phone's ways only. */}
+      {(wayBack?.app || open) && phonesOnly && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} phonesOnly phoneFirst class="way-back-phone" />}
       {
         versionsOf('text').length > 1 ? (
           <div class="step-text">
@@ -261,7 +262,7 @@ const extra: ('tabs' | 'tip')[] = [
       }
       {step.prompt && <PromptCopy text={f(step.prompt)} lang={lang} labelLang={labelLang} textLang={lesson.lang} order={open ? 1 : undefined} primary={!open && !practice} phonesOnly={phonesOnly} />}
       {/* On a Try it step the key waits as a plain one until the practice is finished, then turns amber. */}
-      {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice={Boolean(practice)} said={`${step.text} ${step.warning ?? ''}`} order={step.prompt && !practice ? 2 : undefined} then={step.there && f(step.there)} />}
+      {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice={Boolean(practice)} said={`${step.text} ${step.warning ?? ''}`} order={step.prompt && !practice ? 2 : undefined} then={step.there && f(step.there)} phonesOnly={phonesOnly} />}
       {step.field && <PracticeField label={f(step.field)} textLang={lesson.lang} id={`field-${n}`} />}
       {step.proof && <ProofBox lang={lang} labelLang={labelLang} id={`proof-${n}`} computer={!!step.only?.length && step.only.every((d) => COMPUTERS.includes(d))} />}
       {/* The skill the step needs, for who does not have it yet: a short lesson, then back to this step. */}

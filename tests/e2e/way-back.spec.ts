@@ -295,6 +295,32 @@ test('a step that involves another app says what to do first, then, in sight aft
   }
 });
 
+test('a step done on a phone that opens a website: on a computer "Do this on your phone" first and no way back under the Open key; on a phone its way back', async ({
+  browser,
+}) => {
+  // Round 13 after PR 70: lessons 6 and 8 step 2 (ChatGPT on the phone) told a computer to press the lesson's tab at the top of the window.
+  const all = steps().filter((p) => {
+    const step = stepOf(html(p));
+    return step.includes('class="way-back way-back-phone"') && step.includes('data-open-site');
+  });
+  test.skip(!all.length, 'no step done on a phone opens a website');
+  for (const [family, userAgent] of Object.entries(agents)) {
+    const context = await browser.newContext({ userAgent });
+    const page = await context.newPage();
+    await page.goto(all[0]!);
+    const first = page.locator('.player-say > .way-back-phone');
+    const back = page.locator('.player-say .open-site .open-back');
+    if (family === 'computer') {
+      await expect(first).toHaveText(t('wayBack.app.phoneOnly'));
+      await expect(back).toBeHidden();
+    } else {
+      await expect(first, family).toBeHidden();
+      await expect(back, family).toBeVisible();
+    }
+    await context.close();
+  }
+});
+
 test('"Show me how to switch tabs" in "Stuck?" opens over the step, the drawing for this device; the address stays', async ({ page }) => {
   const step = steps().find((p) => lineOf('site').test(html(p)));
   test.skip(!step, 'no step goes on in an opened tab');

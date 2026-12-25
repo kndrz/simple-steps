@@ -55,7 +55,9 @@ html.has-bottom-keys {
   grid-template-rows: auto auto auto 1fr auto;
   grid-template-areas: 'head' 'say' 'media' 'body' 'nav';
 }
-.player.has-try {
+/* is-picture-up: a phone whose picture fits only above the step's words (src/scripts/fit.ts › placePicture). */
+.player.has-try,
+.player.is-picture-up {
   grid-template-areas: 'head' 'media' 'say' 'body' 'nav';
 }
 /* A wrapper for reading order only: its parts are the grid's own (wide screens: picture left, title right). */
@@ -657,8 +659,18 @@ html.has-bottom-keys {
 .help-status:empty {
   display: none;
 }
+/* The way back to the step, first in the sheet and pinned to its top while it scrolls (live review
+   2026-12-24, F4); on a very low screen (a phone held sideways) it scrolls away instead of taking
+   the room, as the tabs sheet's key does at its foot. */
 .help-close {
-  margin: 0;
+  position: sticky;
+  top: 0;
+  top: min(0px, calc((100vh - 24rem) * 100));
+  z-index: 1;
+  margin: 0 0 var(--s-4);
+  padding: var(--s-2) 0 var(--s-3);
+  border-bottom: var(--bw) solid var(--line);
+  background: var(--paper);
 }
 .help-close .button {
   width: 100%;
@@ -1068,10 +1080,13 @@ html.has-bottom-keys {
     gap: 0.55em;
     font-size: var(--t-button);
   }
-  /* A card in the middle of the screen with room around it, never a strip from edge to edge. */
+  /* A card in the middle of the screen with room around it, never a strip from edge to edge. The room
+     is at least the clock's, above and below: with less, a tall sheet went under the clock of a
+     tablet's home-screen web app, and with it the key pinned to the sheet's top ("Stuck?",
+     .help-close). */
   .sheet {
-    max-height: calc(100vh - 2 * var(--s-5));
-    max-height: calc(100dvh - 2 * var(--s-5));
+    max-height: calc(100vh - 2 * max(var(--s-5), var(--safe-top)));
+    max-height: calc(100dvh - 2 * max(var(--s-5), var(--safe-top)));
     margin: auto;
     border-radius: var(--r-3);
   }
@@ -1276,6 +1291,36 @@ main:has(> .player) {
     grid-column: 2;
     grid-row: 1 / span 2;
     margin: 0;
+  }
+}
+
+/* The come-back card on a 320px phone at the usual text size (14rem of page; review of PR 171: three
+   lines of words and its two keys on two rows, 250px, so a step with a two-line title had its first
+   line under Back / Next): its icon in the words' line, slim sides, its keys in one row, each one's
+   words on two lines when they must (still 56px tall). Not with bigger text (12rem or less, below):
+   there a key in half the row would break its words inside. */
+@container player-page (min-width: 12.01rem) and (max-width: 15rem) {
+  .come-back {
+    padding-inline: var(--s-2);
+  }
+  .come-back-title {
+    display: block;
+  }
+  .come-back-title .icon {
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    margin: 0 0.3em 0 0;
+    vertical-align: -0.25em;
+  }
+  .come-back-keys {
+    flex-wrap: nowrap;
+  }
+  .come-back-keys .button {
+    flex: 1 1 auto;
+    min-width: min-content; /* a key breaks between words, never inside one ("Suprata|u") */
+    padding-inline: var(--s-2);
+    overflow-wrap: normal;
   }
 }
 
@@ -1623,6 +1668,14 @@ main:has(> .player) {
 }
 .open-then {
   margin: var(--s-2) 0 0;
+}
+/* A laptop where lines 3 and 4 would wait under Back / Next (src/scripts/fit.ts, `is-open-tight`;
+   round 13: lessons 8 and 11 at 1366 × 768): they stand closer, the cookie line after them. */
+.player.is-open-tight .open-site {
+  line-height: 1.4;
+}
+.player.is-open-tight .open-site > :is(.open-then, .open-back, .open-cookies) {
+  margin-top: var(--s-1);
 }
 .open-n {
   flex: none;

@@ -190,6 +190,14 @@ export async function standIn(context: BrowserContext) {
   );
 }
 
+/**
+ * The Do block of a step, as src/scripts/fit.ts › DO_BLOCK: the way to a skill, the words to copy,
+ * the Open key with lines 3 and 4, the box to paste into, the screenshot to pick. Never moved down
+ * under Back / Next, so they may cut it (live review 2026-12-24, F2): the "never cut" checks leave
+ * it out, and tests/e2e/fold.spec.ts checks it on its own.
+ */
+export const DO_BLOCK = '.player-say > :is(.detour, [data-prompt], [data-open-site], [data-proof], .practice-field)';
+
 /** A browser on each device a way back is written for (src/scripts/open-link.ts › familyOf). */
 export const agents = {
   android: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36',

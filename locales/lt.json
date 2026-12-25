@@ -360,7 +360,7 @@
     "title": "Pasitikrinkite",
     "open": "Pasitikrinkite",
     "count": "Klausimų:\u00a0{n}",
-    "intro": "Paspauskite atsakymą ir iškart matysite, ar jis teisingas.",
+    "intro": "Paspauskite atsakymą.",
     "questionOf": "Klausimas\u00a0{n} iš\u00a0{total}",
     "right": "Teisingai.",
     "wrong": "Ne šis.",

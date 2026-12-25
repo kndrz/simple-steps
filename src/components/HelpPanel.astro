@@ -6,12 +6,14 @@
  * "How do I take a screenshot?" is a detour (DetourKey.astro): it opens the lesson that teaches it
  * (askAi › lesson) for the learner's device, and its end leads back to this very step.
  * Plain section at the end of the step (works without JavaScript: the top "Stuck?" link jumps here).
- * With JavaScript it becomes a sheet that opens over the step and closes back to the same place.
+ * With JavaScript it becomes a sheet that opens over the step and closes back to the same place; its
+ * key back to the step is pinned to the top of the sheet while it scrolls (live review 2026-12-24,
+ * F4: at the end it stood three screens down at 360 × 640, and learners did not find the way out).
  */
 import ExternalLink from '@lucide/astro/icons/external-link';
-import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import Printer from '@lucide/astro/icons/printer';
 import Send from '@lucide/astro/icons/send';
+import X from '@lucide/astro/icons/x';
 import DetourKey from './DetourKey.astro';
 import PromptCopy from './PromptCopy.astro';
 import type { LocalizedLesson } from '../lib/content';
@@ -39,6 +41,9 @@ const ai = loadConfig().askAi;
 const how = ai?.lesson !== from.slug ? ai?.lesson : undefined;
 ---
 <section id="help" class="help" aria-labelledby="help-title" data-help lang={lang}>
+  <p class="help-close" data-help-close-row hidden>
+    <button type="button" class="button button-secondary" data-help-close><X class="icon" />{t('help.close')}</button>
+  </p>
   <h2 id="help-title" tabindex="-1">{t('help.title')}</h2>
   {
     stepHelp && (
@@ -86,7 +91,4 @@ const how = ai?.lesson !== from.slug ? ai?.lesson : undefined;
       <p class="hint">{t('help.printHint')}</p>
     </li>
   </ul>
-  <p class="help-close" data-help-close-row hidden>
-    <button type="button" class="button" data-help-close><ArrowLeft class="icon icon-dir" />{t('help.close')}</button>
-  </p>
 </section>

@@ -9,6 +9,7 @@ import { expect, test, type Page } from '@playwright/test';
 import {
   builtPages,
   config,
+  DO_BLOCK,
   draftLesson,
   explainPages,
   finishGuide,
@@ -528,7 +529,7 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
       await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
       // The step fits itself again to the new text size (src/scripts/fit.ts).
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-      const found = await page.evaluate(() => {
+      const found = await page.evaluate((doBlock) => {
         const out: string[] = [];
         const edge = document.documentElement.clientWidth + 1;
         if (document.documentElement.scrollWidth > edge) out.push(`the page is ${document.documentElement.scrollWidth}px wide`);
@@ -598,6 +599,7 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
         // A step, the page at its top: Back / Next stuck to the bottom never cut a control in two
         // (a link of the text line by line, the tick, the zoom key; the picture itself may run under them).
         // A part of a Try it screen under them waits unseen until the page scrolls (try-it.ts › hideUnderKeys).
+        // The Do block is never moved: it may stand cut (live review 2026-12-24, F2; fold.spec.ts).
         const nav = document.querySelector('.player-nav');
         const keys = nav?.getBoundingClientRect().top ?? 0;
         if (nav && Math.abs(nav.getBoundingClientRect().bottom - window.innerHeight) < 2) {
@@ -605,13 +607,15 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
             ...document.querySelectorAll(
               '.player :is(a[href], button, input, select, textarea, summary):not(.zoom-link, [data-did-it] input), .player :is(.zoom-hint, [data-did-it])',
             ),
-          ].filter((el) => shown(el) && !el.closest('.player-nav, .player-bar, dialog, [hidden], template, .is-out'));
+          ].filter(
+            (el) => shown(el) && !el.closest('.player-nav, .player-bar, dialog, [hidden], template, .is-out') && !el.closest(doBlock),
+          );
           for (const el of controls)
             if ([...el.getClientRects()].some((r) => r.top < keys - 0.5 && r.bottom > keys + 0.5))
               out.push(`${name(el)} cut in two by Back / Next`);
         }
         return [...new Set(out)];
-      });
+      }, DO_BLOCK);
       wrong.push(...found.map((w) => `/${path} at ${width}px: ${w}`));
     }
   }

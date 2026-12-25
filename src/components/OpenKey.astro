@@ -41,8 +41,10 @@ interface Props {
   then?: string;
   /** On a Try it step: plain until the practice is finished, then amber (src/scripts/try-it.ts). */
   afterPractice?: boolean;
+  /** A step done on a phone (Player.astro › phonesOnly): the way back says the phone's ways only; read on a computer, "Do this on your phone" opens the step instead. */
+  phonesOnly?: boolean;
 }
-const { open, lang, labelLang, family, usual, first = false, afterPractice = false, said = '', order, then } = Astro.props;
+const { open, lang, labelLang, family, usual, first = false, afterPractice = false, said = '', order, then, phonesOnly = false } = Astro.props;
 const t = makeT(lang);
 /** The window about cookies this site shows a stranger first (locales/<lang>.json › meta.cookieWindows): which key to press there, said once, here, so no lesson has to. */
 const cookies = cookieWindow(lang, open.url);
@@ -84,5 +86,5 @@ const named = order && open.name ? t('open.named', { name: open.name }) : undefi
   )}
   {/* Numbered on after the keys (1 Copy, 2 Open, 3 then, 4 the way back); with no numbered key before, no numbers (walkthrough round 4: lesson 28's computer steps began a list at 3). The way back's number stands in its own line (WayBack `n`), so the two move as one (src/scripts/fit.ts). */}
   {then && <p class="open-then">{order && <><span class="open-n">{order + 1}.</span>{' '}</>}<Fragment set:html={renderInline(then, lang, 'then')} /></p>}
-  <WayBack kind="tab" lang={lang} family={family} usual={usual} lead={first ? undefined : t('open.opens')} n={then && order ? order + 2 : undefined} id="open-back" class="open-back" />
+  <WayBack kind="tab" lang={lang} family={family} usual={usual} lead={first ? undefined : t('open.opens')} n={then && order ? order + 2 : undefined} id="open-back" class="open-back" phonesOnly={phonesOnly} />
 </div>
