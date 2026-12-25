@@ -20,7 +20,7 @@ order: 35
 group: safe
 reviewed: 2026-12-25
 title: A “relative” calls and asks for money
-summary: Scammers can copy a family member's voice. How to recognise such a call and what to agree with your family in advance.
+summary: Scammers can copy a family member's voice. How to recognise such a call and what to agree on with your family in advance.
 minutes: 5
 recipe: stay-safe
 level: everyday
@@ -64,7 +64,7 @@ steps:
     away: true
     sensitive: true
     text: |
-      Open your phone's contacts. Check that every close family member's number is there (1). If someone ever asks for money in their voice, hang up and call from here, with the handset key (2).
+      Open your phone's contacts. Check that every close family member's number is there (1). If someone ever asks for money in their voice, hang up and call from here, with the handset button (2).
     image:
       src: media/shared/safety/call-relative.svg
       alt: 'Two phones. 1: in the list of contacts, the name of someone close with a heart is ringed. An arrow leads to their page, where the call button with a handset is ringed: 2.'
@@ -80,6 +80,6 @@ steps:
       src: media/shared/phone/paste.svg
       alt: 'On a phone a finger is held in an empty text box. Enlarged on the right: in the small dark menu above the finger the first choice is ringed, paste.'
       marked: [Paste]
-    tip: Reading on a computer? Open this lesson on your phone, or write the message in your own words. On the phone, copy the message, hold a finger in the box and press **Paste**. The “relative” who calls does not know the word, or dodges the question? Hang up.
+    tip: Reading on a computer? Open this lesson on your phone, or write the message in your own words. On the phone, copy the message, hold your finger on the box and press **Paste**. The “relative” who calls does not know the word, or dodges the question? Hang up.
 ---
 A familiar voice is no proof. A secret word and a call back are.

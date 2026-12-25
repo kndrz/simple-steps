@@ -26,7 +26,7 @@ check:
       - text: Scammers. They did not know the word.
         right: true
         why: Your real daughter knows the word. Dodging and hurrying are signs of a scam.
-      - text: My daughter, she was just in a hurry.
+      - text: My daughter. She was just in a hurry.
         why: Even in a hurry your daughter would know the word. Call her yourself.
       - text: I cannot tell, so I send part of it.
         why: Send nothing. Call your daughter on her own number.
