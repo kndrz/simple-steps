@@ -15,7 +15,7 @@
 # example.com is an example address.
 id: 44-scan-qr
 status: published
-translatedFrom: {lang: lt, source: "2d4a261476eb", practice: "28ea5f6c7f89"}
+translatedFrom: {lang: lt, source: "2d4a261476eb", practice: "155514149f03"}
 order: 120
 group: device
 reviewed: 2026-12-24

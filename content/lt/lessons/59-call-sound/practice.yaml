@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 59 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys paskambina pažįstamam ir pagarsina pokalbį (2–3 žingsniai).
+check:
+  - question: Kalbate telefonu triukšmingoje gatvėje ir vos girdite pašnekovą. Ką darote pirmiausia?
+    answers:
+      - text: Pokalbio metu spaudžiu garsumo didinimo mygtuką.
+        right: true
+        why: Pašnekovo balsas iškart taps garsesnis.
+      - text: Padedu ragelį ir perskambinu iš tylesnės vietos.
+        why: Galima, bet pirma pabandykite pagarsinti.
+      - text: Prašau pašnekovo rėkti.
+        why: Paprasčiau paspausti garsumo mygtuką.
+  - question: Taisote dviratį ir norite kalbėtis laisvomis rankomis. Ką įjungiate?
+    answers:
+      - text: Tylųjį režimą.
+        why: Jis tik nutildo skambėjimą ir pranešimus. Telefoną vis tiek reikia laikyti prie ausies.
+      - text: Garsiakalbį.
+        right: true
+        why: Telefoną galite padėti šalia ir kalbėtis.
+      - text: Lėktuvo režimą.
+        why: Jis nutrauks pokalbį.
+  - question: Autobuse skambina gydytojas dėl jūsų tyrimų. Ar įjungti garsiakalbį?
+    answers:
+      - text: Taip, kad geriau girdėtumėte.
+        why: Tada pokalbį girdės visas autobusas.
+      - text: Taip, bet tyliai.
+        why: Šalia sėdintys vis tiek išgirs.
+      - text: Ne, laikau telefoną prie ausies.
+        right: true
+        why: Taip pokalbį girdite tik jūs.

@@ -21,7 +21,7 @@ check:
       - text: I check on the packet or with a gardener.
         right: true
         why: Both may be right, as winter garlic is planted in autumn and spring garlic in spring. The packet or a gardener tells you which one you have.
-      - text: I trust the longer answer.
+      - text: I trust whichever answer is longer.
         why: Longer is not always more right. Check on the packet or with a gardener.
       - text: I toss a coin.
         why: Better to check on the packet or with a gardener. It takes a minute.

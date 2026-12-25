@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/parcel/*.svg).
 id: 61-parcel-locker
 status: published
-translatedFrom: {lang: lt, source: "acd1af8938e2", practice: "2984fedbc114"}
+translatedFrom: {lang: lt, source: "acd1af8938e2", practice: "bd998181f532"}
 order: 160
 group: life
 reviewed: 2026-12-25

@@ -338,6 +338,16 @@ export class LocalProgressStore implements ProgressStore {
     return structuredClone(active);
   }
 
+  /**
+   * The learner this tab works for, written down first when nothing is stored yet: a value kept
+   * beside the progress for that learner (the device they said they have, my-device.ts) then
+   * points at a learner who stays, not at one made up afresh on every page.
+   */
+  keepLearner(): string {
+    if (!this.read()) this.change(() => {}, 'action');
+    return this.activeProfile().id;
+  }
+
   /** This tab works for `id` from now on, and so does every tab opened after it. */
   setActiveProfile(id: string) {
     const state = this.load();
