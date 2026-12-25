@@ -1023,6 +1023,11 @@ forks should read **Changed** and **Removed** before pulling).
   least 3 do steps" and "practise a step in another app first on a look-alike screen". Forks: add
   `"patternStrict": "false"` to `meta` in each `locales/<lang>.json` (`"true"` makes the hints
   errors).
+- **Wording, second pass**: fresh reviewers and a beginner walk-through over lessons 00 to 39, the site
+  words and the pages. English test answers speak as "I", like the Lithuanian ones; "press" everywhere
+  (no "tap"), „Atidarykite“ and „Paspauskite“ in Lithuanian; the home greeting names the learner
+  without „Sveiki“ („Mokosi: …“); the practice's wrong-place line says „Ne čia. Pabandykite dar
+  kartą.“ Forks: nothing to do.
 - **Wording, Lithuanian and English**: a native-editor pass over the site's own words (locales), skills,
   legal pages, emails, the checks of lessons 00 and 02, and lessons 05, 06, 08, 11, 24 and 25: case
   endings, calques of English, sentences without a verb, the same thing named the same way. "Stuck?"'s
