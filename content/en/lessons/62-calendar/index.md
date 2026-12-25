@@ -12,7 +12,7 @@
 # Translating: take the words from the same help pages in your language (?hl=<code> for Google,
 # support.apple.com/<lang>-<country>/ for Apple).
 # All pictures are wordless drawings shared by every language (media/shared/calendar/*.svg).
-id: 61-calendar
+id: 62-calendar
 status: published
 order: 113
 group: device

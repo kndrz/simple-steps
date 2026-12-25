@@ -10,7 +10,7 @@
 #   mygtukas „Įtraukti“, pavadinimas, pradžios ir pabaigos laikas, „Atlikta“; „Įspėjimas“ priminimui.
 # - Praktika saugi: įrašomas tikras arba bandomasis susitikimas; jį galima ištrinti.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/calendar/*.svg).
-id: 61-calendar
+id: 62-calendar
 status: published
 order: 113
 group: device
