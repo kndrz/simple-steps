@@ -61,10 +61,10 @@ steps:
     only: [android]
     away: true
     sensitive: true
-    text: Pirma kodą užsirašykite ant lapelio – pamiršus jį, telefoną tektų ištrinti su visomis nuotraukomis. Paspauskite **PIN kodas** (1). Įrašykite 6 skaitmenis (2) ir paspauskite mygtuką apačioje. Pakartokite ir vėl paspauskite mygtuką apačioje.
+    text: Pirma kodą užsirašykite ant lapelio – pamiršus jį, telefoną tektų ištrinti su visomis nuotraukomis. Paspauskite **PIN kodas** (1). Įrašykite 6 skaitmenis (2) ir paspauskite mygtuką apačioje dešinėje (3). Pakartokite ir vėl paspauskite jį.
     image:
       src: media/shared/lock/lock-pin-android.svg
-      alt: 'Du telefonai. 1 – užrakto būdų sąraše apibrėžta eilutė su skaičiais 123. 2 – kitame ekrane apibrėžti šeši taškai virš skaičių mygtukų.'
+      alt: 'Du telefonai. 1 – užrakto būdų sąraše apibrėžta eilutė su skaičiais 123. 2 – kitame ekrane apibrėžti šeši taškai virš skaičių mygtukų. 3 – apibrėžtas mėlynas mygtukas apačioje dešinėje.'
       marked: [PIN kodas]
     tip: Paklaus, ką rodyti užrakintame ekrane? Pasirinkite bet kurį atsakymą. Lapelį su kodu laikykite namuose, ne prie telefono.
   - title: Įjunkite prieigos kodą
@@ -87,7 +87,7 @@ steps:
     text: Pirma kodą užsirašykite ant lapelio – pamiršus jį, telefoną tektų ištrinti su visomis nuotraukomis. Įrašykite 6 skaitmenis (1) ir pakartokite, kai telefonas paprašys. Paprašys „Apple“ paskyros slaptažodžio? Įrašykite jį – taip ir turi būti.
     image:
       src: media/shared/lock/lock-pin-iphone.svg
-      alt: '„iPhone“ ekranas su apvaliais skaičių mygtukais. 1 – apibrėžti šeši apskritimai virš jų, du jau užpildyti.'
+      alt: '„iPhone“ ekranas su skaičių klaviatūra apačioje. 1 – apibrėžti šeši apskritimai, du jau užpildyti.'
     tip: Lapelį su kodu laikykite namuose, ne prie telefono.
 ---
 Užrakintas telefonas prašo kodo kiekvieną kartą, kai jį įjungiate ar pažadinate. Kodo niekam nesakykite.
