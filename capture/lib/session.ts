@@ -125,12 +125,14 @@ export class Capture {
 
   /**
    * The example the learner types on step n: the step's copy box (`prompt:`), else the paragraph of
-   * the step text that is bold from start to end. So a picture shows the same words as the lesson,
+   * the step text that is bold from start to end, else its last words in bold that make a sentence
+   * ("For example: **How do I clean an oven?**"). So a picture shows the same words as the lesson,
    * in the lesson's language.
    */
   example(n: number): string {
     const step = this.step(n);
-    const line = step.prompt?.replace(/\s+/g, ' ').trim() || exampleLine(step.text);
+    const inline = [...step.text.matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1]!.trim()).filter((b) => b.split(/\s+/).length >= 3);
+    const line = step.prompt?.replace(/\s+/g, ' ').trim() || exampleLine(step.text) || inline.at(-1);
     if (!line) throw new Error(`capture: step ${n} of ${this.lessonId} has no example line (prompt:, or a paragraph in **bold**)`);
     return line;
   }

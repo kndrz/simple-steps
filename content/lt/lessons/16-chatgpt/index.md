@@ -22,9 +22,11 @@
 #   lines, „Atidaryti šoninę juostą“ (step 4), at the top right the dark „Prisijungti“, whose window has
 #   „Tęsti su „Google““ first (step 2); in the box „Klauskite „ChatGPT““, the plus, the microphone
 #   („Diktavimo pradžia“) and „Pradėti pokalbį balsu“.
-# - Not on a help page, not seen: the side menu's chat list once signed in, where step 4 picks the chat
-#   (the 2026-12-18 notes: in a phone's browser the side menu is closed and opens with the key with two
-#   lines at the top left); what Google's account chooser shows. Nobody signed in.
+# - The side menu (sidebar) holds the chats once signed in; read 2026-12-24, "Finding your chats, projects,
+#   and files in ChatGPT" ("Open Search from the ChatGPT sidebar"; archived chats "do not appear in your
+#   regular chat history"): https://help.openai.com/en/articles/10056348. Not seen: the list itself, where
+#   step 4 picks the chat (the 2026-12-18 notes: in a phone's browser the side menu is closed and opens
+#   with the key with two lines at the top left); what Google's account chooser shows. Nobody signed in.
 # - chatgpt.com answers a script with a check for robots, and nobody signed up: every picture is a
 #   drawing of ChatGPT's own layout without its words (public/media/shared/chatgpt/). Step 4 shows a
 #   computer with the side menu's chat list and a phone's key with two lines (history.svg). A person

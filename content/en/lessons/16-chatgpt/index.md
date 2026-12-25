@@ -19,9 +19,11 @@
 #   first; at the top left a round key with two lines, "Open sidebar" (step 4); at the top right the dark
 #   "Log in", whose window has Continue with Google first (step 2); in the box the plus, the microphone and
 #   "Start Voice".
-# - Not on a help page, not seen: the side menu's chat list once signed in, where step 4 picks the chat
-#   (the 2026-12-18 notes: in a phone's browser the side menu is closed and opens with the key with two
-#   lines at the top left); what Google's account chooser shows. Nobody signed in.
+# - The side menu (sidebar) holds the chats once signed in; read 2026-12-24, "Finding your chats, projects,
+#   and files in ChatGPT" ("Open Search from the ChatGPT sidebar"; archived chats "do not appear in your
+#   regular chat history"): https://help.openai.com/en/articles/10056348. Not seen: the list itself, where
+#   step 4 picks the chat (the 2026-12-18 notes: in a phone's browser the side menu is closed and opens
+#   with the key with two lines at the top left); what Google's account chooser shows. Nobody signed in.
 # - chatgpt.com answers a script with a check for robots, and nobody signed up: every picture is a
 #   drawing of ChatGPT's own layout without its words (public/media/shared/chatgpt/). Step 4 shows a
 #   computer with the side menu's chat list and a phone's key with two lines (history.svg). A person
@@ -29,7 +31,7 @@
 # Translators: write each bold button name as the app shows it in your language (the menus exist in
 # many languages: Settings > General > App language). Where you cannot see the screen, say what the
 # button does and keep the English name next to it.
-translatedFrom: {lang: lt, source: "7228833314a4", practice: "daffb119e19d"}
+translatedFrom: {lang: lt, source: "1a62d25d15b0", practice: "daffb119e19d"}
 id: 16-chatgpt
 status: published
 unverified: the first page, the sign-in window and the dictation keys were read live, signed out (2026-12-20 and 2026-12-24); signing in with Google and the side menu's list of chats (step 4) come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)

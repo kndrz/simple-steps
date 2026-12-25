@@ -71,14 +71,14 @@ steps:
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      Mygtukai angliški: tęsti su „Google“ (**Continue with Google**). Kodui gauti reikės mobiliojo telefono. Telefone ten kortelės „Get the app“ nespauskite.
-    there: Ten spauskite **Continue with Google**, pasirinkite paskyrą, įrašykite numerį ir SMS kodą, tada patvirtinti kodą (**Verify code**).
+      Mygtukai angliški. Kodui reikės mobiliojo telefono. Telefone kortelės „Get the app“ nespauskite.
+    there: Ten spauskite tęsti su „Google“ (**Continue with Google**), įrašykite numerį, SMS kodą ir patvirtinti kodą (**Verify code**).
     image:
       src: media/shared/claude/sign-in.svg
       alt: Naršyklės langas, adreso eilutėje claude.ai. „Claude“ prisijungimo puslapyje apibrėžtas viršutinis mygtukas – „Google“ paskyrai. Po juo laukelis el. pašto adresui ir tamsus mygtukas.
       marked: [Continue with Google]
     tip: 'Telefono numerio vėliau pakeisti negalima. Kodą skaitykite pranešime, žinutės neatidarę. Be „Google“: įrašykite el. paštą ir spauskite **Continue with email**.'
-  - title: Paklauskite patys
+  - title: Paklauskite „Claude“
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
@@ -89,7 +89,15 @@ steps:
       src: media/shared/claude/send.svg
       alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
       marked: [rodyklę]
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Turite tikrą angliškai parašytą laišką? Įklijuokite jį vietoj šio.'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+  - title: Dabar – jūsų laiškas
+    kind: do
+    text: |
+      Turite laišką, kurio nesuprantate? Įklijuokite jį tame pačiame pokalbyje ir paprašykite paaiškinti. Užtenka reikalingų eilučių, be vardų, adresų ir sąskaitų numerių.
+    image:
+      src: media/shared/claude/send.svg
+      alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
 ---
 Viskas, kas čia aprašyta, nemokama. „Anthropic“ turi ir mokamų planų – jų nereikia.
 
