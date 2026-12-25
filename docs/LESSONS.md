@@ -554,7 +554,10 @@ Rule `away`: a `do` step whose text names a text message, a notification or anot
 (`meta.appWords` in `locales/<lang>.json`, `*` ends a word stem) needs `away: true`. `away: none`
 stands only on a `do` step, without `open:` or a web address, and a step whose drawing shows no
 screen (`data-screen="none"`) has it (rule `come-back`); so does `away: browser`, without the
-drawing rule.
+drawing rule. A `do` step whose text names work done by hand (`meta.handWords`: "pack", "the lid")
+while its drawing is not marked `data-screen="none"` and it is not `away: none` gets a hint: mark
+the drawing and say `away: none`, or the player shows the come-back card on a step with no screen.
+The list can't know every task: a step at a machine (a parcel locker, a ticket machine) is checked by eye.
 
 Write web addresses in small letters, as the address bar shows them (rule `come-back`).
 `away: true` marks a step done in another app, also one that shows a capture of this site (the
@@ -1210,7 +1213,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | more than one `warning:` a learner meets in a lesson outside the Stay-safe lessons (rule `one-warning`, [simple first](#simple-first)) | |
 | | a drawing of a `read` step that marks nothing: no ring, arrow, number, tick or cross, and no `data-mark="none"` ([CAPTURE.md](CAPTURE.md#drawings-without-words)) |
 | | `reviewed:` is over 6 months old, or a day that has not come yet; a lesson that shows or presses another company's app (a screenshot with `credit:`, a drawing in `media/shared/<app>/`, a control of the site an Open key opens named in bold) without `reviewed:` ([keeping facts fresh](#keeping-facts-fresh)) |
-| a file over the size budget | |
+| a file over the size budget | a `do` step whose text names work done by hand (`meta.handWords`) while its drawing is not marked `data-screen="none"` and it is not `away: none` (rule `come-back`) |
 | a third-party screenshot without `credit:` | |
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | `{{country}}` (or "Adapt for your country") left anywhere; a link to a site of one country (a national domain, a government site) outside a place listed under `country:`; a translation that has not checked a `country:` place of its source (`countryChecked:`), or keeps it word for word ([country facts](#country-facts)) | |
