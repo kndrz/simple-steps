@@ -21,6 +21,18 @@ export function familyOf(userAgent: string): BackFamily {
 }
 
 /**
+ * Whose steps a browser follows in a lesson that asks the device first (src/components/DevicePicker.astro):
+ * an Android's, an iPhone's or a computer's (`/windows/`, `/mac/` …, one way back). An iPad follows
+ * the iPhone's, which the question calls "iPhone or iPad": it says it is a Mac, its touch screen tells
+ * it apart (as in src/scripts/detour.ts › platformOf). public/frame-guard.js tells the same.
+ */
+export function pathOf(userAgent: string, touchPoints = typeof navigator === 'undefined' ? 0 : navigator.maxTouchPoints): BackFamily {
+  const family = familyOf(userAgent);
+  if (family !== 'computer') return family;
+  return /iPad/.test(userAgent) || (/Macintosh/.test(userAgent) && touchPoints > 1) ? 'iphone' : 'computer';
+}
+
+/**
  * The words for this browser (src/lib/open-link.ts › BROWSER_WAYS): Chrome (CriOS), Firefox (FxiOS)
  * and Edge (EdgiOS) on an iPhone, Samsung Internet (SamsungBrowser) on Android have their own;
  * any other browser gets its device's (Safari's on an iPhone, Chrome's on Android).

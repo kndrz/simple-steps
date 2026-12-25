@@ -1,6 +1,6 @@
 /** Which version of a lesson a build shows, and when only its short version (src/lib/lesson-versions.ts). */
 import { describe, expect, it } from 'vitest';
-import { asShown, pickVersions, shownAs } from '../../src/lib/lesson-versions';
+import { asShown, pickVersions, shownAs, withCountrySites } from '../../src/lib/lesson-versions';
 import { lessonSchema } from '../../src/lib/schema';
 
 const lesson = (patch: Record<string, unknown> = {}) =>
@@ -75,5 +75,33 @@ describe('which language version is shown', () => {
 
   it('a draft is in neither list, so it is not shown', () => {
     expect(pick(['lt', 'en'], {}, {})).toEqual({});
+  });
+});
+
+describe("an Open key that names one of the country's websites (open: {…, site: doctorBooking})", () => {
+  const booking = lesson({
+    open: { url: 'https://www.google.com', site: 'doctorBooking' },
+    steps: [
+      {
+        title: 'Open',
+        kind: 'do',
+        text: 'Press **Open**.',
+        open: { url: 'https://www.google.com', name: 'Google', site: 'doctorBooking' },
+      },
+      { title: 'Read', kind: 'do', text: 'Press **Next**.' },
+    ],
+  });
+
+  it("opens the site's own booking website, with its address and name, where site.config.yaml has it", () => {
+    const own = withCountrySites(booking, {
+      doctorBooking: { url: 'https://ipr.booking.example', label: 'booking.example', name: 'Booking' },
+    });
+    expect(own.open).toEqual({ url: 'https://ipr.booking.example', label: 'booking.example', name: 'Booking' });
+    expect(own.steps[0]?.open).toEqual({ url: 'https://ipr.booking.example', label: 'booking.example', name: 'Booking' });
+    expect(own.steps[1]?.open).toBeUndefined();
+  });
+
+  it('keeps the general site where the site has none', () => {
+    expect(withCountrySites(booking, {})).toBe(booking);
   });
 });
