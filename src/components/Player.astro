@@ -15,6 +15,7 @@ import Base from '../layouts/Base.astro';
 import ComeBack from './ComeBack.astro';
 import CompareCards from './CompareCards.astro';
 import ExampleChat from './ExampleChat.astro';
+import PracticeCode from './PracticeCode.astro';
 import PracticeField from './PracticeField.astro';
 import ProofBox from './ProofBox.astro';
 import DetourBack from './DetourBack.astro';
@@ -260,6 +261,8 @@ const extra: ('tabs' | 'tip')[] = [
           <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
         )
       }
+      {/* A real code to scan, on a computer (`practiceCode`): it opens the next step here, on the phone. After the words, so "don't press it yet" is read first. */}
+      {step.practiceCode && phonesOnly && after !== undefined && <PracticeCode lang={lang} labelLang={labelLang} href={localeHref(lang, 'lessons', lesson.slug, after)} family={family} />}
       {step.prompt && <PromptCopy text={f(step.prompt)} lang={lang} labelLang={labelLang} textLang={lesson.lang} order={open ? 1 : undefined} primary={!open && !practice} phonesOnly={phonesOnly} />}
       {/* On a Try it step the key waits as a plain one until the practice is finished, then turns amber. */}
       {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice={Boolean(practice)} said={`${step.text} ${step.warning ?? ''}`} order={step.prompt && !practice ? 2 : undefined} then={step.there && f(step.there)} />}

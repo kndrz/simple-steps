@@ -7,6 +7,9 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
+### Added
+- Lesson 44 (scan a QR code) read on a computer shows a real QR code to practise on (`practiceCode: true` of a step, `player.practiceCode`): it opens the lesson's next step on the site's own address, so a fork's code points at its own domain. A phone doesn't see it.
+
 ### Changed
 - Under a lesson step the footer starts further down, so its language links no longer sit right under Back / Next.
 - Lesson 25 on a computer: the copy step's picture stands under the message, in sight beside the words (it was under Back / Next); the paste step points at this page's own box with a new drawing, not another app's window; "artimam žmogui" / "someone close to you" instead of a father. A step with an example and a picture shows the picture under the example on every screen.
