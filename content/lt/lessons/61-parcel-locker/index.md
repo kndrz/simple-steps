@@ -43,7 +43,7 @@ steps:
     kind: do
     away: true
     text: |
-      Atidarykite parduotuvės laišką apie užsakymą. Paspauskite siuntos sekimo nuorodą (1). Atsivers puslapis, kuriame matysite, kur siunta dabar.
+      Atidarykite parduotuvės laišką apie užsakymą. Paspauskite siuntos sekimo nuorodą (1). Atsidarys puslapis, kuriame matysite, kur siunta dabar.
     image:
       src: media/shared/parcel/parcel-track.svg
       alt: 'Du telefonai. 1 – laiške apie užsakymą apibrėžtas mėlynas mygtukas. Paskui puslapis su siuntos keliu: trys žali taškai ir vienas tuščias.'

@@ -28,7 +28,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Palaikykite pirštą ant žinutės, kol atsiras meniu. Spauskite **Kopijuoti**.
   - Palaikykite pirštą laukelyje, kur tekstas turi atsirasti. Spauskite **Įklijuoti**.
-  - Kompiuteryje pažymėkite tekstą pele. Laikydami nuspaustą „Ctrl“, paspauskite „C“. Ten, kur reikia, vėl laikydami „Ctrl“, paspauskite „V“. „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
+  - Kompiuteryje pažymėkite tekstą pele. Paspauskite „Ctrl“ ir „C“. Ten, kur reikia, paspauskite „Ctrl“ ir „V“. „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
 explain:
   diagram: flow
   parts: [message-square, {show: files, look: amber}, sticky-note]
@@ -56,12 +56,12 @@ steps:
         text: Naujas poliklinikos adresas – Liepų g. 12, antras aukštas.
     image:
       src: media/shared/phone/copy-message.svg
-      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsivėrė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
+      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsidarė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
     tip: Pažymėtas tik vienas žodis? Patempkite abu mėlynus žymeklius iki žinutės pradžios ir galo, tada spauskite **Kopijuoti**.
   - title: Nukopijuokite šią žinutę
     kind: read
     only: [windows, mac, chromebook]
-    text: Spustelėkite pele prieš pirmą žodį ir, laikydami mygtuką, patempkite iki galo (1). Tada laikykite „Ctrl“ ir paspauskite „C“ („Mac“ – „Cmd“).
+    text: Spustelėkite pele prieš pirmą žodį ir, laikydami mygtuką, patempkite iki galo (1). Tada paspauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     example:
       got:
         from: Ana
@@ -86,7 +86,7 @@ steps:
     only: [windows, mac, chromebook]
     away: none
     field: Įklijuokite čia
-    text: Spustelėkite baltą laukelį „Įklijuokite čia“ (1). Tada laikykite „Ctrl“ ir paspauskite „V“ („Mac“ – „Cmd“). Atsirado Anos žinutė? Pavyko.
+    text: Spustelėkite baltą laukelį „Įklijuokite čia“ (1). Tada paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Atsirado Anos žinutė? Pavyko.
     image:
       src: media/shared/basics/computer-paste-field.svg
       alt: 'Baltas laukelis su užrašu virš jo. Jame trys įklijuotos eilutės, mirksintis brūkšnelis ir pelės rodyklė. Laukelis apibrėžtas ir pažymėtas 1.'
@@ -98,16 +98,16 @@ steps:
     text: Raskite žinutę su adresu ar telefono numeriu. Nukopijuokite ją, įklijuokite pokalbyje su artimu žmogumi ir išsiųskite.
     image:
       src: media/shared/phone/copy-message.svg
-      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsivėrė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
+      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsidarė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
     tip: Programėlė vietoj žodžio **Kopijuoti** rodo du lapelius? Spauskite juos. Jie gali būti ir ekrano viršuje.
   - title: Dabar – tikras laiškas
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Raskite laišką su adresu ar telefono numeriu. Spustelėkite prieš pirmą žodį ir, laikydami pelės mygtuką, patempkite iki galo – tekstas pasidarys mėlynas (1). Laikykite „Ctrl“ ir paspauskite „C“ („Mac“ – „Cmd“). Įklijuokite jį į laišką artimam žmogui ir išsiųskite.
+    text: Raskite laišką su adresu ar telefono numeriu. Spustelėkite prieš pirmą žodį ir, laikydami pelės mygtuką, patempkite iki galo – tekstas pasidarys mėlynas (1). Paspauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“). Įklijuokite jį į laišką artimam žmogui ir išsiųskite.
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės rodyklė.'
-    tip: 'Įklijuoti: spustelėkite laiško laukelį, laikykite „Ctrl“ ir paspauskite „V“ („Mac“ – „Cmd“). Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.'
+    tip: 'Įklijuoti: spustelėkite laiško laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.'
 ---
 Šito prireiks DI pamokose: ten kopijuosite tekstą į DI programėlę, o jos atsakymą – atgal.

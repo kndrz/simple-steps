@@ -73,7 +73,7 @@ steps:
       Atidarykite programėlę **Nustatymai**. Spauskite **Ekranas ir šviesumas** (1), tada **Teksto dydis** (2). Slankiklį patraukite į dešinę.
     image:
       src: media/shared/basics/settings-text-size.svg
-      alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su saule. 2 – atsivėrusiame puslapyje apibrėžta eilutė po dviem mažais telefonais.'
+      alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su saule. 2 – atsidariusiame puslapyje apibrėžta eilutė po dviem mažais telefonais.'
       marked: [Ekranas ir šviesumas, Teksto dydis]
       unmarked: {Nustatymai: earlier}
     tip: Slankiklis jau gale, o raidės vis dar per mažos? Nustatymuose spauskite **Prieinamumas**, **Ekranas ir teksto dydis**, **Padidintas tekstas** ir įjunkite **Didesni prieinamumo dydžiai**. Tada tame puslapyje patraukite slankiklį į dešinę.

@@ -93,12 +93,12 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ galima naudotis ir be paskyros. Atsakymas atsiras per kelias sekundes.
-    there: Ten spustelėkite laukelį. Laikydami „Ctrl“ („Mac“ – „Cmd“), paspauskite „V“, tada „Enter“.
+    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.
     prompt: Kaip pašalinti kalkes iš virdulio?
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.'
-    tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir laikydami „Ctrl“ paspauskite „V“. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
+    tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir paspauskite „Ctrl“ ir „V“. „Mac“ kompiuteryje – „Cmd“ ir „V“.
   - title: 'Parašykite: Trumpiau'
     kind: do
     text: |

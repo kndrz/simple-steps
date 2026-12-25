@@ -10,7 +10,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "5dcf897aac2a", practice: "74938fa99645"}
+translatedFrom: {lang: lt, source: "47b59e16dc61", practice: "e7de688c94f2"}
 order: 23
 group: device
 title: Type in a box
@@ -89,9 +89,9 @@ steps:
     only: [mac]
     away: true
     text: |
-      Now on your own computer. Hold Cmd and press space: a search box appears in the middle of the screen (1). Type Notes, then press Enter.
+      Now on your own computer. Press Cmd and the space bar: a search box appears in the middle of the screen (1). Type Notes, then press Enter.
 
-      For a new note, hold Cmd and press N.
+      For a new note, press Cmd and N.
     image:
       src: media/shared/basics/computer-spotlight-mac.svg
       alt: 'A computer screen with a menu bar at the top and a row of apps at the bottom. In the middle, a search box with a blinking line, circled and marked 1.'

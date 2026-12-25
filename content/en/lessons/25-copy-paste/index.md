@@ -15,7 +15,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "d7f07f9d31e2", practice: "6db97f275db4"}
+translatedFrom: {lang: lt, source: "1c01db2c8b6e", practice: "73a1c1ca80df"}
 order: 25
 group: device
 title: Copy and paste
@@ -61,7 +61,7 @@ steps:
   - title: Copy this message
     kind: read
     only: [windows, mac, chromebook]
-    text: 'Click before the first word, hold the mouse button and drag to the end (1). Then hold Ctrl and press C (Mac: Cmd).'
+    text: 'Click before the first word, hold the mouse button and drag to the end (1). Then press Ctrl and C (Mac: Cmd and C).'
     example:
       got:
         from: Ana
@@ -86,7 +86,7 @@ steps:
     only: [windows, mac, chromebook]
     away: none
     field: Paste here
-    text: 'Click in the white box “Paste here” (1). Then hold Ctrl and press V (Mac: Cmd). Did Ana’s message appear? You did it.'
+    text: 'Click in the white box “Paste here” (1). Then press Ctrl and V (Mac: Cmd and V). Did Ana’s message appear? You did it.'
     image:
       src: media/shared/basics/computer-paste-field.svg
       alt: 'A white box with a label above it. Inside: three pasted lines, a blinking line and the mouse pointer. The box is circled and marked 1.'
@@ -104,10 +104,10 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: 'Find an email with an address or phone number. Click and hold before the first word, then drag to the end: it turns blue (1). Hold Ctrl and press C (Mac: Cmd). Paste it into an email to someone close.'
+    text: 'Find an email with an address or phone number. Click before the first word and drag to the end: it turns blue (1). Press Ctrl and C (Mac: Cmd and C). Paste it into an email to someone close.'
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'An email open on a computer. 1: three lines of its text selected in blue, the mouse pointer at their end, circled.'
-    tip: 'Paste: click where you write the email, hold Ctrl and press V (Mac: Cmd). A laptop without a mouse? Press the touchpad and, without lifting your finger, slide to the end.'
+    tip: 'Paste: click where you write the email, press Ctrl and V (Mac: Cmd and V). A laptop without a mouse? Press the touchpad and, without lifting your finger, slide to the end.'
 ---
 You will need this in the AI lessons. There you copy text into the AI app and copy its answer back out.

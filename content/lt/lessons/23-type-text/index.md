@@ -47,7 +47,7 @@ steps:
       Paspaudus jį vieną kartą, jame ima mirksėti brūkšnelis: raidės atsiras ten. Telefonas atidaro klaviatūrą.
     image:
       src: media/shared/basics/type-box.svg
-      alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
+      alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsidariusi klaviatūra.
   - title: Trys klavišai, kurių prireiks
     kind: read
     text: |
@@ -86,9 +86,9 @@ steps:
     only: [mac]
     away: true
     text: |
-      Dabar – savo kompiuteryje. Laikykite „Cmd“ ir paspauskite tarpą: ekrano viduryje atsiras paieškos laukelis (1). Įrašykite „Notes“ ir paspauskite „Enter“.
+      Dabar – savo kompiuteryje. Paspauskite „Cmd“ ir tarpą: ekrano viduryje atsiras paieškos laukelis (1). Įrašykite „Notes“ ir paspauskite „Enter“.
 
-      Naujas užrašas – laikykite „Cmd“ ir paspauskite „N“.
+      Naujas užrašas – paspauskite „Cmd“ ir „N“.
     image:
       src: media/shared/basics/computer-spotlight-mac.svg
       alt: 'Kompiuterio ekranas su meniu juosta viršuje ir programų juosta apačioje. Ekrano viduryje – paieškos laukelis su mirksinčiu brūkšneliu, apibrėžtas ir pažymėtas 1.'

@@ -109,7 +109,7 @@ steps:
       Matysite, kiek vietos užima kiekviena programėlė. Jūsų vaizdo įrašai ir nuotraukos – eilutėje „Nuotraukos“.
     image:
       src: media/shared/basics/storage-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su krumpliaračiu. 2 – atsivėrusiame puslapyje apibrėžta trečioji eilutė.'
+      alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su krumpliaračiu. 2 – atsidariusiame puslapyje apibrėžta trečioji eilutė.'
       marked: [Bendrieji, „iPhone“ saugykla]
       unmarked: {Nustatymai: earlier}
     tip: Sąrašas pasirodo ne iš karto – telefonas kelias sekundes skaičiuoja.
@@ -165,10 +165,10 @@ steps:
     text: Vietos reikia iš karto? Vėl atidarykite programėlę **Nustatymai** ir **Saugykla**. Spauskite **Šiukšliadėžė** (1), tada **Išvalyti šiukšliadėžę** (2). Po to nieko iš jos nebesusigrąžinsite.
     image:
       src: media/shared/basics/storage-trash-android.svg
-      alt: 'Du „Android“ telefonai. Kairėje 1 – saugyklos sąraše apibrėžta apatinė eilutė su šiukšliadėže. Dešinėje virš pritemusio puslapio atsivėręs langas: 2 – apibrėžtas dešinysis jo mygtukas.'
+      alt: 'Du „Android“ telefonai. Kairėje 1 – saugyklos sąraše apibrėžta apatinė eilutė su šiukšliadėže. Dešinėje virš pritemusio puslapio atsidaręs langas: 2 – apibrėžtas dešinysis jo mygtukas.'
       marked: [Šiukšliadėžė, Išvalyti šiukšliadėžę]
       unmarked: {Nustatymai: earlier, Saugykla: earlier}
-    tip: 'Vietos jau užtenka? Šiukšliadėžės netuštinkite: įrašai paprastai dings patys po 30 dienų. Atsivėrė ištrintų failų sąrašas? Pažymėkite visus ir ištrinkite. „Samsung“ telefone ši eilutė vadinasi „Šiukšlinė“.'
+    tip: 'Vietos jau užtenka? Šiukšliadėžės netuštinkite: įrašai paprastai dings patys po 30 dienų. Atsidarė ištrintų failų sąrašas? Pažymėkite visus ir ištrinkite. „Samsung“ telefone ši eilutė vadinasi „Šiukšlinė“.'
   - title: Ištuštinkite šiukšliadėžę
     kind: do
     only: [iphone]
