@@ -89,8 +89,8 @@ name, operator, domain) shows up in the Spanish site. It is part of the gate, so
   A new site starts with `allowUnverified: false`: the three lessons whose button names nobody has
   read off a real screen yet (`unverified:`) show only their short version until you decide
   ([below](#after-the-10-minutes-make-it-spanish), point 5).
-  Editing `site.config.yaml` by hand instead of `npm run setup`? Change every value above, and set
-  `allowUnverified: false`. Upstream's line names upstream's address (`allowUnverified:
+  Editing `site.config.yaml` by hand instead of `npm run setup`? Change every value above, set
+  `allowUnverified: false`, and take out `countrySites:` (upstream's country's websites). Upstream's line names upstream's address (`allowUnverified:
   https://…`), so on your address it already counts as false and `lessons:check` says so. Under
   `operator:`, write your own name, address and email and set `forUrl:` to your `url`: it says
   whose site the details are for, and a public build stops while it still names upstream's address
@@ -191,8 +191,13 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    shares: nothing to make, only their `alt:` text to translate. `new-locale` puts the English
    screenshots in your folders as stand-ins; `npm run lessons:check` stops a published lesson that
    still has one byte for byte, so keep such a lesson in `status: review` until its pictures are yours.
-6. **Progress:** `npm run i18n:status` shows what is still missing, draft or outdated.
-7. **Tell us:** open a "New country" issue upstream so we can link to you.
+6. **Your country's own websites:** `countrySites:` in `site.config.yaml` names them, and the
+   English lessons open them in place of a general site. `doctorBooking` is the site that books
+   doctors' visits (lesson 32: without it, its key opens a search engine and the text says to look
+   for your clinic). `npm run setup` takes upstream's out for a new site; add yours, with the address
+   on its key (`label:`) and the word on its tab (`name:`, about twelve letters).
+7. **Progress:** `npm run i18n:status` shows what is still missing, draft or outdated.
+8. **Tell us:** open a "New country" issue upstream so we can link to you.
 
 Home offers one lesson above its title, a short link for visitors who came for it: `featured:` in
 `site.config.yaml` (upstream: lesson 5, a first question to AI; the link shows the lesson's
