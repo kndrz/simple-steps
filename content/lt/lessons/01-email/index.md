@@ -104,6 +104,7 @@ steps:
       unmarked: {Sukurti savo „Gmail“ adresą: later}
     tip: Po kiekvieno puslapio spauskite **Kitas**. Pažymėkite **Rodyti slaptažodį** – matysite, ką rašote. Adresą ir slaptažodį galite užsirašyti ir laikyti namuose.
   - title: SMS kodas ir sutikimas
+    sensitive: true
     kind: do
     away: notice
     text: |

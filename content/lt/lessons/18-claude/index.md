@@ -68,6 +68,7 @@ steps:
             - Rasti pirkimo sąskaitą arba užsakymo patvirtinimą.
             - Per 5 dienas pateikti jį muitinei arba siuntos vežėjui.
   - title: Prisijunkite prie „Claude“
+    sensitive: true
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
