@@ -5,6 +5,8 @@
 # Facts (read 2026-12-25, https://support.google.com/accounts/answer/185839):
 # - “Open your Google Account”, “Security & sign-in”, under “How you sign in to Google” select “Turn on 2-Step
 #   Verification”, “Follow the onscreen steps”.
+# - Backup codes: on the 2-Step Verification page, the “Backup codes” section, “Get backup codes”
+#   (https://support.google.com/accounts/answer/1187538).
 # - The second step can be a Google prompt on the phone, a text or voice code, an authenticator app, backup codes,
 #   a security key or a passkey.
 # Nobody saw the screens (they need a sign-in), so they are drawn in general, hence unverified:.
@@ -14,7 +16,7 @@
 # box for the device and place and two keys (the right one blue). No words, every text is a bar.
 id: 80-two-step
 status: published
-translatedFrom: {lang: lt, source: "cbbcdc24569f", practice: "713d54f0787d"}
+translatedFrom: {lang: lt, source: "674a016f7156", practice: "713d54f0787d"}
 order: 308
 group: safe
 reviewed: 2026-12-25
@@ -38,7 +40,7 @@ steps:
   - title: Open security
     kind: do
     away: true
-    text: Open your Google Account; in the phone's settings it's the “Google” line, or in the Gmail app your picture. Press “Security & sign-in” (1).
+    text: Open your Google Account. On Android, it's the “Google” line in Settings. On an iPhone, tap your picture in the Gmail app, then “Manage your Google Account”. Press “Security & sign-in” (1).
     image:
       src: media/shared/twostep/twostep-open.svg
       alt: 'A phone with an account page. 1, the line with a shield sign, outlined.'
@@ -50,7 +52,7 @@ steps:
     image:
       src: media/shared/twostep/twostep-on.svg
       alt: 'Two phones. 1, in the list, the line with a phone sign, outlined. 2, on the next page, at the bottom, a blue key, outlined.'
-    tip: The screen offers backup codes? Print them or write them down and keep them at home; they help if you lose your phone.
+    tip: Once it's on, press “Backup codes” on the same page, then “Get backup codes”. Print them or write them down and keep them at home; they help if you lose your phone.
   - title: Confirm it's you
     kind: do
     away: true
@@ -58,6 +60,7 @@ steps:
     image:
       src: media/shared/twostep/twostep-prompt.svg
       alt: 'A phone with a question. 1, a box with the device and the place, outlined. 2, at the bottom right, a blue key, outlined.'
+    tip: The phone shows a number? Tap the same number the other screen shows.
     warning: The question came, but you aren't signing in? Press “No” and change your password. Never tell anyone the code.
 ---
 A password can be stolen; your phone is much harder to take. The second step uses that.

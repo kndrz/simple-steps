@@ -5,6 +5,8 @@
 # Faktai (skaityta 2026-12-25, https://support.google.com/accounts/answer/185839?hl=lt):
 # - „Atidarykite „Google“ paskyrą“, „Sauga ir prisijungimas“, skiltyje „Kaip prisijungiate prie „Google“ pasirinkite
 #   „Įjungti patvirtinimą dviem veiksmais“, „Atlikite ekrane pateiktus veiksmus“.
+# - Atsarginiai kodai: „Patvirtinimas dviem veiksmais“ puslapyje, skiltis „Atsarginiai kodai“, „Gauti atsarginių kodų“
+#   (https://support.google.com/accounts/answer/1187538?hl=lt).
 # - Antras žingsnis gali būti „Google“ raginimas telefone, SMS ar balso kodas, autentifikavimo programėlė, atsarginiai
 #   kodai, saugos raktas ar slaptaraktis.
 # Ekranų niekas nematė (reikia prisijungti), todėl piešta bendrai ir unverified:.
@@ -36,7 +38,7 @@ steps:
   - title: Atverkite saugą
     kind: do
     away: true
-    text: Atverkite „Google“ paskyrą – telefono nustatymuose eilutę „Google“ arba „Gmail“ programėlėje savo nuotrauką. Paspauskite „Sauga ir prisijungimas“ (1).
+    text: Atverkite „Google“ paskyrą. „Android“ telefone – nustatymuose eilutė „Google“. „iPhone“ – „Gmail“ programėlėje paspauskite savo nuotrauką, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
     image:
       src: media/shared/twostep/twostep-open.svg
       alt: 'Telefonas su paskyros puslapiu. 1 – apibrėžta eilutė su skydo ženklu.'
@@ -48,7 +50,7 @@ steps:
     image:
       src: media/shared/twostep/twostep-on.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su telefono ženklu. 2 – kitame puslapyje apačioje apibrėžtas mėlynas mygtukas.'
-    tip: Ekranas siūlo atsarginius kodus? Atsispausdinkite ar užsirašykite ir laikykite namie – jie padės, jei pamesite telefoną.
+    tip: Įjungę tame pačiame puslapyje paspauskite „Atsarginiai kodai“, tada „Gauti atsarginių kodų“. Atsispausdinkite ar užsirašykite ir laikykite namie – jie padės, jei pamesite telefoną.
   - title: Patvirtinkite, kad tai jūs
     kind: do
     away: true
@@ -56,6 +58,7 @@ steps:
     image:
       src: media/shared/twostep/twostep-prompt.svg
       alt: 'Telefonas su klausimu. 1 – apibrėžtas langelis su įrenginiu ir vieta. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
+    tip: Telefonas rodo skaičių? Paspauskite tą patį skaičių, kurį mato kitas ekranas.
     warning: Klausimas atėjo, o jūs nesijungiate? Spauskite „Ne“ ir pasikeiskite slaptažodį. Kodo niekam nesakykite.
 ---
 Slaptažodį galima išvogti, o jūsų telefoną – daug sunkiau. Antras žingsnis tai ir naudoja.
