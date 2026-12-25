@@ -64,6 +64,8 @@ const labelLang = lesson.fallback ? lang : undefined;
       <DeviceWait />
       <div class="player device-question">
         <div class="player-head">
+          {/* Back from "Stuck?" › "How do I take a screenshot?": now the screenshot, then "Stuck?" again (src/scripts/detour.ts › cameBack). */}
+          <p class="detour-home" data-detour-home="help" lang={labelLang} hidden>{t('player.detourHomeHelp', { stuck: t('help.open') })}</p>
           <p class="lesson-name" lang={lesson.fallback ? lesson.lang : undefined}>{title}</p>
           <div class="step-progress" lang={labelLang}>
             <p class="step-count">{t('player.stepOf', place)}</p>
@@ -106,7 +108,9 @@ const labelLang = lesson.fallback ? lang : undefined;
 }
 <script>
   import { progressStore } from '../lib/progress';
+  import { initDetour } from '../scripts/detour';
   import { initHelp } from '../scripts/help';
+  import { initOpenLink } from '../scripts/open-link';
   import { initPromptCopy } from '../scripts/prompt-copy';
   import { squeezeRows } from '../scripts/squeeze';
   import { paintStones } from '../scripts/stones';
@@ -115,6 +119,12 @@ const labelLang = lesson.fallback ? lang : undefined;
   if (document.querySelector('.player-bar')) {
     initHelp();
     initPromptCopy();
+    // "Stuck?" works as on any step (walk round 14: from lesson 5 step 2 its "How do I take a
+    // screenshot?" opened the screenshot lesson's first page and kept nothing, so no way back): the
+    // key opens that lesson for this device and leads back here (src/scripts/detour.ts), and the
+    // line above it names this device's keys, not Android's (src/scripts/open-link.ts › showWayBack).
+    initDetour();
+    initOpenLink();
     squeezeRows();
     void document.fonts?.ready.then(() => squeezeRows());
     window.addEventListener('resize', () => squeezeRows());

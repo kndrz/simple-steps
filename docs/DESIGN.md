@@ -531,7 +531,9 @@ too: a learner who walked the iPhone's own steps is not asked again. Without Jav
   question on a page of its own ("Which device do you have?", the lesson's name above it), whose
   links open that step on the chosen device: the step itself, the device's own version of it (lesson
   0's new tab: step 8 on Android, 9 on an iPhone), else the nearest earlier one. Plain links: it works
-  without JavaScript.
+  without JavaScript. On a step's address it is a step of the lesson, in the player's frame (stones,
+  Back, **Stuck?**), and **Stuck?** works as on any step: its screenshot line is the learner's device's,
+  and "How do I take a screenshot?" ends back on this question.
 - **Lists, home, "My progress", the progress card:** "Continue from step n", "n of total" and Done
   count the learner's device. When the steps seen and ticked cannot tell which device (only common steps
   so far, or steps that two devices share), the link opens the question instead of guessing.
@@ -630,7 +632,8 @@ at 360px. **Not found:** a wrong address answers in the language of the address 
 English), its menu and footer too; under the amber "Go to home" key the two ways into the lessons,
 as on home ("See all lessons", "Where do I start?"), so nobody has to start over from the top.
 
-**Footer** (every page but the player): a band of its own in `--sunken` under a thin line, so the
+**Footer** (every page; under the player a key's height and more below Back / Next, so a finger
+that slips off Next never lands on the language): a band of its own in `--sunken` under a thin line, so the
 end of the page is seen at a glance, on a short page too (small print on it 5.3:1 light, 8.4:1
 dark). The language and the four page links (privacy, terms,
 accessibility, who runs the site) left, as wide as their words so none breaks its line, the
