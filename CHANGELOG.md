@@ -8,6 +8,7 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
@@ -59,6 +60,10 @@ forks should read **Changed** and **Removed** before pulling).
   iPhone). From the calls list: the call (Android) or ⓘ (iPhone), a new contact, a name you will search by,
   save. Four steps, three minutes, with three check questions (one on a "new number" scam). New skill
   `save-contact`.
+- **A glossary of phone words** (`docs/ui-labels.md`): the Lithuanian and English labels of iPhone,
+  Google Android and Samsung screens that lessons name, each with its system version, source and
+  confidence, the look-alike traps (taupymo or tausojimo, adresatas or kontaktas), and the words
+  still to check. A fork adds its own language's column.
 - **Lesson 49: lock your phone with a PIN** (level Everyday, topic Your device, Android and iPhone).
   Which code works (not 123456, not a birth year), then Settings: on Android search for the screen
   lock and choose PIN, on iPhone Face ID & Passcode and Turn Passcode On; six digits, written down and
@@ -109,6 +114,11 @@ forks should read **Changed** and **Removed** before pulling).
   shape has no Try it, so it fired on every new lesson (36, 37 and the rewrites).
 
 ### Changed
+- **Lesson 25: the copy step has a phone's and a computer's version**, each with its own picture and
+  the message to copy on the page; the computer's says to hold the mouse button and select it all.
+  On a step with both an example and a picture, the picture follows the words, so the step's order
+  stays on a phone's first screen. Step moves `2026-12-devices-25`, server migration
+  `1766801700_devices_25`.
 - **Lessons 4, 7, 9, 10, 13, 29 and 30: what a beginner's walk found before they went live.** The
   paste steps (7, 9, 10, 13, 30) show a computer's way beside the phone's, in a new wordless drawing
   `media/shared/chatgpt/paste-devices.svg` (the phone's paste menu, Ctrl and V on a keyboard).
@@ -145,6 +155,15 @@ forks should read **Changed** and **Removed** before pulling).
   above and below.
 - Lesson 0 step 3: "Done with a step? Press Continue" for every step, its circle turns green; the
   progress card says to keep it somewhere safe.
+- **Try it on a browser's tabs** (new screen `tabs`): lesson 0's tab step lets the learner press the
+  tabs on a look-alike browser before doing it for real, in the form of their device (a computer's
+  row of tabs, Android's square, Safari's ⋯ and All Tabs). `try:` in practice.yaml may now be a list,
+  one block per device's step. Forks: new `practice.parts.tabs` and `practice.screens.tabs` words. On an iPhone, Chrome, Firefox and Edge get their own (the square at the bottom):
+  a Try it may name its `browser:` like a step's `browsers:` version.
+- Lesson 0's tab drawings on phones show the site's icon and the globe twice as big; the come-back
+  line names "the lesson's tab", and Safari's says where ⋯ is. Forks: FORKING.md says those drawings
+  carry the logo. Lithuanian: the site's icon is „svetainės piktograma" everywhere. Step 3: grey circles are
+  "not done yet" (steps ahead are grey too, so not "skipped").
 - **Lesson 0, the tab step:** says what a tab is, and the drawings show which tab is which: this
   lesson's tab carries the site's own icon, the other website's a globe; the tabs square carries
   no number (it read as "2 1" beside marker 1). Check question 1 fits computers too.
