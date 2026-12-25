@@ -70,7 +70,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      DI paaiškins, kas šioje reklamoje įtartina. Matėte panašią? Aprašykite ją DI savais žodžiais ir paklauskite: „Ar tai sukčiai?“
+      DI paaiškins, kas šioje reklamoje įtartina.
     there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     prompt: |
       Mačiau šią reklamą. Ar tai sukčiai? Kas čia įtartina?
@@ -81,6 +81,8 @@ steps:
       marked: [Įklijuoti, Ctrl, V]
     tip: |
       Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
+
+      Matėte panašią? Aprašykite ją DI savais žodžiais ir paklauskite: „Ar tai sukčiai?“
 
       Reklama veda į svetainę? Patikrinkite, ar jos nėra Lietuvos banko nelegalių svetainių sąraše: [lb.lt/illegalwww](https://www.lb.lt/illegalwww).
   - title: Kas būtų, jei paliktumėte numerį

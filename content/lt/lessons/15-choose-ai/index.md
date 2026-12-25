@@ -133,9 +133,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Sugalvokite tikrą, jums rūpimą klausimą. Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Parašykite klausimą laukelyje ir paspauskite rodyklę.
-
-      Klausimą įsiminkite: kitame žingsnyje tą patį paklausite antros programėlės.
+      Sugalvokite tikrą savo klausimą. Įsiminkite jį: paklausite ir antros programėlės. Paspauskite **Atidaryti chatgpt.com**, parašykite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
@@ -143,14 +141,14 @@ steps:
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
-      Paspauskite **Atidaryti copilot.com** ir užduokite tą patį klausimą. Juosta apie slapukus? Paspauskite atmetimo mygtuką (**Reject**).
+      Paspauskite **Atidaryti copilot.com** ir užduokite tą patį klausimą.
 
-      Jei „Copilot“ rodo tik „Sign into Copilot“, nieko ten nespauskite: jūsų pasirinkimas – „ChatGPT“. Jei atsakė abi, rinkitės tą, kurios atsakymą supratote iš karto.
+      Tik „Sign into Copilot“? Nieko nespauskite. Atsakė abi? Rinkitės tą, kurios atsakymą supratote iš karto.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: Viršuje apibrėžtas tas pats klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Nė vienas nepažymėtas – renkatės jūs.
       marked: [tą patį klausimą]
-    tip: Paskyros kurti nebūtina. „Copilot“ prašo prisijungti? Rinkitės „ChatGPT“.
+    tip: '„Copilot“ rodo tik „Sign into Copilot“? Nieko ten nespauskite: rinkitės „ChatGPT“. Paskyros kurti nebūtina.'
 ---
 Niekas nemoka už tai, kad būtų paminėtas šioje pamokoje, ir ši svetainė iš jūsų pasirinkimo nieko neuždirba.
 

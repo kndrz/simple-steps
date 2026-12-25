@@ -27,6 +27,9 @@ In the pull request:
 - [ ] The lesson follows [See, Do, Your own, Test](../docs/LESSONS.md#see-do-your-own-test) and every
   step has its `kind:` (do, read or spot); `npm run lessons:check -- --lesson <id>` has no errors
   (a new lesson: no `pattern` hint; other hints answered or explained).
+- [ ] Its `order:` is free: `npm run lessons:orders` (needs the GitHub CLI) finds no clash with main
+  or with another open pull request. Each pull request's checks see only itself, so two new lessons
+  on one number both pass and break main once both are merged.
 - [ ] The lesson sheet is attached: `npm run lesson:sheet -- <id> --lang <code> --build` writes
   `.cache/lesson-sheets/<code>-<id>.png`. On it: a tick only on `do` steps, the picture or the
   Try it screen above the red line on every step.

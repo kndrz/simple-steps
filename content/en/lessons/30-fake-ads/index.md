@@ -28,7 +28,7 @@
 # currency.
 id: 30-fake-ads
 status: published
-translatedFrom: {lang: lt, source: "286f26b5a3ce", practice: "0010e028a712"}
+translatedFrom: {lang: lt, source: "44dbb9b7a909", practice: "0010e028a712"}
 countryChecked: [step 2 tip]
 order: 30
 group: safe
@@ -73,7 +73,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      AI explains what looks suspicious in this ad. Seen a similar one? Describe it to AI in your own words and ask: “Is this a scam?”
+      AI explains what looks suspicious in this ad.
     there: There, paste the text into the box, then press the arrow.
     prompt: |
       I saw this ad. Is it a scam? What looks suspicious here?
@@ -85,11 +85,13 @@ steps:
     tip: |
       On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).
 
+      Seen a similar one? Describe it to AI in your own words and ask: “Is this a scam?”
+
       The ad leads to a website? Check whether it is on your country's financial supervisor's list of warnings about companies that offer investments without a licence.
   - title: What if you left your number
     kind: read
     text: |
-      Leave your number and an “adviser” calls and pushes you to send money. End the call. They call again? End it again.
+      End the call. They call again? End it again.
     example:
       call:
         - them: This is your investment consultant. 250 is enough to start, just read me your card number.
