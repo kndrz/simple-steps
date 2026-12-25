@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/new-phone/*.svg).
 id: 63-new-phone
 status: published
-translatedFrom: {lang: lt, source: "3ddc1297f0c2", practice: "d0aaaf91adc9"}
+translatedFrom: {lang: lt, source: "81f344406b2d", practice: "d0aaaf91adc9"}
 unverified: the phone words come from help pages, not from a real screen
 order: 290
 group: device
@@ -43,11 +43,11 @@ steps:
   - title: Get ready
     kind: do
     away: true
-    text: Charge both phones, the old one (1) and the new one (2). Connect the old one to Wi-Fi. Remember the old phone’s code; the new one will ask for it.
+    text: Charge both phones, the old one (1) and the new one (2). Connect the old one to Wi-Fi. Remember the old phone’s code; the new one will ask for it. Move the SIM card to the new phone.
     image:
       src: media/shared/new-phone/two-phones.svg
       alt: 'Two phones with an arrow and a Wi-Fi sign between them. 1: on the left, the old one with apps. 2: on the right, the new one with a spinning circle.'
-    tip: Do you have an hour? Then start; moving can take a while.
+    tip: Do you have an hour? Then start; moving can take a while. No card because it is an eSIM? The new phone offers to move it, or your mobile operator helps.
   - title: Turn on the new one
     kind: do
     only: [android]
@@ -71,7 +71,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: On the old one, press **Next** and check that the codes on both match. Then **Copy** (1). Wait until it is done, the phones side by side, on the charger.
+    text: On the old one, press **Next** and check that the codes on both match. Then **Copy** (1). Asked what to copy? Leave everything ticked and go on. Wait until it is done, the phones side by side, on the charger.
     image:
       src: media/shared/new-phone/android-copy.svg
       alt: 'The old phone with a window popped up at the bottom. 1: the yellow button at the bottom right, circled.'

@@ -43,11 +43,11 @@ steps:
   - title: Pasiruoškite
     kind: do
     away: true
-    text: Įkraukite abu telefonus – senąjį (1) ir naująjį (2). Senąjį prijunkite prie „Wi-Fi“. Prisiminkite senojo telefono kodą – naujasis jo paklaus.
+    text: Įkraukite abu telefonus – senąjį (1) ir naująjį (2). Senąjį prijunkite prie „Wi-Fi“. Prisiminkite senojo telefono kodą – naujasis jo paklaus. SIM kortelę perkelkite į naująjį.
     image:
       src: media/shared/new-phone/two-phones.svg
       alt: 'Du telefonai, tarp jų rodyklė ir „Wi-Fi“ ženklas. 1 – kairėje senasis su programėlėmis. 2 – dešinėje naujasis, kuriame sukasi ratas.'
-    tip: Turite valandą laiko? Tada pradėkite – perkėlimas gali užtrukti.
+    tip: Turite valandą laiko? Tada pradėkite – perkėlimas gali užtrukti. Kortelės nėra, nes eSIM? Naujasis pasiūlys ją perkelti arba padės operatorius.
   - title: Įjunkite naująjį
     kind: do
     only: [android]
@@ -66,18 +66,18 @@ steps:
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'Senasis „iPhone“, apačioje iššokęs langas. 1 – apibrėžtas mėlynas mygtukas lango apačioje.'
-    tip: 'Senasis – „Android“? Naujajame „iPhone“ pasirinkite „Iš „Android““, o „Android“ telefone atverkite programą „Perkėlimas į „iOS““.'
+    tip: 'Senasis – „Android“? Naujajame „iPhone“ pasirinkite „Iš „Android““, o „Android“ telefone atidarykite programėlę „Perkėlimas į „iOS““.'
   - title: Perkelkite ir palaukite
     kind: do
     only: [android]
     away: true
-    text: Senajame paspauskite **Kitas** ir patikrinkite, ar kodai abiejuose sutampa. Tada **Kopijuoti** (1). Palaukite, kol baigs – telefonai šalia, prie įkroviklio.
+    text: Senajame paspauskite **Kitas** ir patikrinkite, ar kodai abiejuose sutampa. Tada **Kopijuoti** (1). Paklaus, ką kopijuoti? Palikite viską pažymėtą ir tęskite. Palaukite, kol baigs – telefonai šalia, prie įkroviklio.
     image:
       src: media/shared/new-phone/android-copy.svg
       alt: 'Senasis telefonas, apačioje iššokęs langas. 1 – apibrėžtas geltonas mygtukas dešinėje apačioje.'
       marked: [Kopijuoti]
       unmarked: {Kitas: earlier}
-    tip: Senajame niekas neiššoko? Atverkite „Google“ programą ir paieškoje įrašykite „set up my device“.
+    tip: Senajame niekas neiššoko? Atidarykite „Google“ programėlę ir paieškoje įrašykite „set up my device“.
   - title: Perkelkite ir palaukite
     kind: do
     only: [iphone]
@@ -89,7 +89,7 @@ steps:
   - title: Patikrinkite
     kind: do
     away: true
-    text: Naujajame atverkite nuotraukas ir adresatus (1). Viskas yra? Persikėlėte.
+    text: Naujajame atidarykite nuotraukas ir adresatus (1). Viskas yra? Persikėlėte.
     image:
       src: media/shared/new-phone/new-home-check.svg
       alt: 'Naujo telefono pradžios ekranas. 1 – apibrėžtos dvi pirmosios programėlės: nuotraukos ir adresatai.'
