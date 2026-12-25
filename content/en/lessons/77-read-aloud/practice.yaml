@@ -3,28 +3,28 @@
 check:
   - question: A long letter from the council arrives, and your eyes are tired in the evening. What do you do?
     answers:
-      - text: Start reading aloud and listen.
+      - text: I start reading aloud and listen.
         right: true
         why: The phone reads the letter while you rest your eyes.
-      - text: Put the letter off for a week.
+      - text: I put the letter off for a week.
         why: The letter may have a deadline. Listen to it now.
-      - text: Turn the screen brightness all the way up.
+      - text: I turn the screen brightness all the way up.
         why: A bright screen tires your eyes even more. Start reading aloud.
   - question: The phone reads too fast, and you can't follow. What do you do?
     answers:
-      - text: Listen a few times in a row.
+      - text: I listen a few times in a row.
         why: You can, but slowing it down is easier. Press the speed button in the player.
-      - text: Press the speed button in the player.
+      - text: I press the speed button in the player.
         right: true
         why: Each press changes the speed. Pick the one that suits you.
-      - text: Turn reading off altogether.
+      - text: I turn reading off altogether.
         why: No need to give up. Slow it down in the player.
   - question: On a bus, you want to listen to a letter from your bank. What do you do?
     answers:
-      - text: Play it out loud; no one listens.
+      - text: I play it out loud; no one listens.
         why: The people next to you hear everything. Use headphones or wait until home.
-      - text: Connect my headphones, then play it.
+      - text: I connect my headphones, then play it.
         right: true
         why: In headphones, only you hear the letter.
-      - text: Play it, but quieter.
+      - text: I play it, but quieter.
         why: The people next to you may still hear it. Headphones are better.

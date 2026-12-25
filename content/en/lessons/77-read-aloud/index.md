@@ -27,7 +27,7 @@ skills: {read-aloud: Turn on reading the screen aloud}
 platforms: [android, iphone]
 short:
   - In Settings, turn on reading aloud (Android, “Select to Speak”; iPhone, “Speak Screen”).
-  - On an Android phone, press the round person button and press the text.
+  - On an Android phone, press the round person button, then press the text.
   - On an iPhone, swipe down with two fingers from the top of the screen.
   - Too fast or too slow? Change the speed in the player.
 steps:
@@ -39,7 +39,7 @@ steps:
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Two Android phones. 1, at the top of Settings, the search box with a magnifying glass, outlined. 2, after typing, the first line found, outlined.'
-    tip: The phone asks which shortcut you want? Choose the button on the screen. It asks whether to allow it? Allow it. Not found? Look in the accessibility part of Settings.
+    tip: The phone asks which shortcut you want? Choose the button on the screen. It asks whether to allow it? Allow it. Can't find it? Look under “Accessibility” in Settings.
   - title: Turn on reading aloud
     kind: do
     only: [iphone]
