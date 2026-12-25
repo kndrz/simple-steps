@@ -112,7 +112,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Ekrano kopiją kompiuteris jau įsiminė. Įklijuokite ją ir parašykite: **Ką spausti toliau? Sakyk po vieną žingsnį.**
-    there: Ten įklijuokite kopiją, parašykite klausimą (1), tada rodyklę (2).
+    there: Ten įklijuokite kopiją, parašykite klausimą (1), tada paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
