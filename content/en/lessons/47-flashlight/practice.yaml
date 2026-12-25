@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 47 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# example and asks to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner turns the light on on their own phone (steps 2–3).
+check:
+  - question: You come home in the evening, the stairwell is dark and your key is in your pocket. What helps fastest?
+    answers:
+      - text: The phone's flashlight.
+        right: true
+        why: It is always with you and turns on in two seconds.
+      - text: The light of the phone's screen.
+        why: The screen is dim. The flashlight is much brighter.
+      - text: Waiting until someone comes.
+        why: No need to wait. Turn on the flashlight on your phone.
+  - question: You turned on the flashlight and no longer need it. How do you turn it off?
+    answers:
+      - text: I switch the whole phone off.
+        why: No need. Pressing the same sign is enough.
+      - text: I press the flashlight sign again.
+        right: true
+        why: The same sign turns it on and off.
+      - text: I wait until it turns off by itself.
+        why: It does not turn off by itself, and it uses up the battery. Press the sign.
+  - question: You swiped down, but you see no flashlight sign in the panel. What do you do?
+    answers:
+      - text: I decide the phone does not have one.
+        why: Almost every phone has one. The sign may be hidden.
+      - text: I look for a flashlight app in the store.
+        why: No need. The flashlight is already on the phone; the sign is just not showing yet.
+      - text: I swipe down once more.
+        right: true
+        why: The whole panel opens. On Android, more keys appear when you swipe a second time.
