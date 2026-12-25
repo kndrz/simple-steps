@@ -7,6 +7,8 @@
 # - „iPhone“: „Swipe down from the upper-right corner“ (su „Face ID“), „Swipe up from the bottom“ (su pagrindiniu
 #   mygtuku), „Tap the Flashlight button to turn it on, and tap it again to turn it off“; užrakintame ekrane –
 #   „Press and hold the Flashlight button in the bottom-left corner“ (https://support.apple.com/105001).
+# - „Samsung“ („One UI 8.5“): greitasis skydelis atsidaro braukus žemyn nuo viršutinio dešiniojo kampo (Samsung lt
+#   puslapis, patikrino koordinatorius 2026-12-25).
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/torch-*.svg).
 id: 47-flashlight
 status: published
@@ -38,6 +40,8 @@ steps:
     away: none
     text: |
       Braukite pirštu nuo pat ekrano viršaus žemyn (1). Paspauskite žibintuvėlio ženklą (2). Išjungsite paspaudę jį dar kartą. Skydelį uždarysite braukę aukštyn.
+
+      „Samsung“ telefone braukite žemyn nuo viršutinio dešiniojo kampo.
     image:
       src: media/shared/basics/torch-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžtas ekrano viršus ir rodyklė žemyn. 2 – tamsiame skydelyje apibrėžtas mygtukas su žibintuvėlio ženklu.'

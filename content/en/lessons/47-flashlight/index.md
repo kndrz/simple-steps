@@ -7,6 +7,7 @@
 # - iPhone: "Swipe down from the upper-right corner" (Face ID), "Swipe up from the bottom" (Home button), "Tap the
 #   Flashlight button to turn it on, and tap it again to turn it off"; on the Lock Screen, "Press and hold the
 #   Flashlight button in the bottom-left corner" (https://support.apple.com/105001).
+# - Samsung (One UI 8.5): the quick panel opens with a swipe down from the top right corner (Samsung's lt page).
 # Translating: the lesson names signs and places, not words, so only the text needs translating.
 # All pictures are wordless drawings shared by every language (media/shared/basics/torch-*.svg).
 id: 47-flashlight
@@ -14,7 +15,7 @@ status: published
 order: 32
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "627ae35d6d90", practice: "2aa33bd8c542"}
+translatedFrom: {lang: lt, source: "84a05ae74a30", practice: "2aa33bd8c542"}
 title: Turn on the flashlight on your phone
 summary: A dark stairwell, or keys dropped under the car seat? Your phone has a flashlight, and you turn it on in two seconds.
 minutes: 2
@@ -40,6 +41,8 @@ steps:
     away: none
     text: |
       Swipe your finger down from the very top of the screen (1). Press the flashlight sign (2). Press it again to turn it off. Swipe up to close the panel.
+
+      On a Samsung phone, swipe down from the top right corner.
     image:
       src: media/shared/basics/torch-android.svg
       alt: 'Two Android phones. 1: the top of the screen and an arrow down are outlined. 2: in the dark panel that opened, the key with a flashlight sign is outlined.'
