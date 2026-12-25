@@ -12,17 +12,150 @@ forks should read **Changed** and **Removed** before pulling).
   main screen and that "how many are left" also means the backup works; lesson 37 names the words
   on the router's sticker (kept as printed, a translator note says so) and what the lock next to a
   network means. Lesson 36 says copies go up once the backup is on; translator notes name the apps.
+- Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
+  (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
+- A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
+- Lessons 12 and 26 read more plainly (beginner walk, round 8). Lesson 12: the sample step says what to do
+  first, the own-message step says to skip it when there is no strange message, "call the bank, then the police"
+  stands as a warning in the step, and the test's message is not only from a child. Lesson 26: step 3 asks for the
+  screenshot that step 4 needs, a phone is told how to paste, the step texts are whole sentences, and the spam
+  folder is called by its Gmail name.
+  Forks: lesson 12's country places are now `step 7 warning` (the police number) and `step 7 tip`; the old
+  `step 4 tip` pointed at another step. Update your `country:`/`countryChecked:` to match.
+- Lesson 28: Android and iPhone each see only their own menu line and drawing (steps 3 and 5 per phone).
+  Saved ticks follow the new steps (migration `1766801300_devices_28`).
+- **A lesson for phones only, read on a computer** (lesson 24, the camera): the line after a step that goes to
+  another app now says to do it on the phone and keep the lesson open on the computer (new `wayBack.app.phoneOnly`),
+  not to press the browser at the bottom of the computer's screen. Lithuanian says „programa“ and „piktograma“ on a
+  computer. The come-back card's keys stay 56px on a phone, and a test holds the step's first line in sight with it
+  open. Forks: translate `wayBack.app.phoneOnly`.
+- A step with words to copy and no Open key after them draws its **Copy** key amber, so the screen shows which key is next.
+- The lines after an Open key are numbered only after a numbered key (lesson 28's computer steps began a list at 3).
+- In a lesson for phones only, read on a computer, a step's **Copy** key stays plain and Next takes the amber: the
+  words are copied on the phone. The come-back card reads „Palikite šią pamoką atvertą, tada grįžkite čia.“
+- Home's lists of lessons show "Done" with a tick after a finished lesson, as the lists do. With
+  nothing begun, My progress no longer offers "Practise what you learned" or a card to print ("I
+  have a card" stays), and the card page shows no square code or Print key. On a phone the footer's
+  Copy key no longer sits glued under the email address.
+- **"Continue" after every step opens the questions.** A lesson whose steps are all done but whose
+  questions page was left before "Finish the lesson" is "Steps done, the questions are left" on My
+  progress, the card, the lists and its cover, and every "Continue" key opens its questions and says
+  "Answer the questions" (it said "Finished: 0" and led back to the last step). New keys: `home.continueCheck`, `lessons.toCheck`,
+  `progress.checkLeft`, `progress.checkCount`.
+- **One "next lesson" everywhere.** Home's giant key, "next for you" in the lists and the end of a
+  lesson follow one rule (`nextLessonId`): the lesson under way that was touched last, as My
+  progress continues it (a half-done lesson stays first after another one is finished, and after a
+  card restore), else the next one in the walking order not finished yet. Before, the end page, home and the list could
+  name three different lessons. The end of a lesson no longer offers a lesson without steps.
+  A finished lesson's own page says "Done", and its key says "Go through it again" (`lessons.again`).
+- **Clearer level names.** The third level was called "New to AI" (lt "DI naujokams") but also holds lessons with
+  no AI, such as browser extensions, so it is now **Confident steps** (lt "Drąsesni žingsniai"). The second level,
+  **Everyday** (lt "Kasdien", which read as an adverb), is now **Everyday basics** (lt "Kasdieniai reikalai"). The summaries follow.
+  The everyday word for each level loses its jargon: "amateur" and "full prompter" (lt „mėgėjas“, „užklausų meistras“)
+  become "Your phone or computer is familiar", "Confident online, new to AI" and "AI as an everyday helper". The ids are unchanged, so
+  forks only translate the new words.
 - **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
   AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
+### Added
+- **Plural forms in UI strings**, for any language: `{n, plural, one {# person} other {# people}}`
+  (the plural part of ICU MessageFormat), picked with `Intl.PluralRules` on the pages and in their
+  scripts (`src/lib/strings.ts` › `formatMessage`). Five strings use it (`who.full`, `who.nameHint`,
+  `save.deleteAsk`, `save.err.wrong`, `save.err.wait`), so English no longer says "1 more times"
+  and Lithuanian no longer abbreviates ("3 k."). A unit test holds every language to the template's
+  slots and to every form its language needs. Forks: write the forms of your language in those five
+  strings (docs/TRANSLATING.md, "Numbers and plural forms").
+- docs/TRANSLATING.md: how prompts speak to AI (informal, no gender), keyboard key names, language
+  editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
+
+### Fixed
+- Lesson 36 is at level Everyday again, as its walk decided: a later merge had put it back under Confident steps.
+- Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
+  **Continue**; the text now names that key. The test of the keys' words knows that a lesson with
+  questions ends its last step with Continue.
+- On a laptop the words to copy fold to three lines, as on a phone, and Back / Next never cut a
+  line of "3. There…" or the cookie line (lesson 11 at 1366×768).
+- A step written for computers only that shows your screenshot (`proof: true`) keeps the file key
+  plain, "Or choose a file", and drops the Ctrl and V line its text already says (new string
+  `player.proof.pickFile`; forks: translate it).
+- Lesson 25 says how to select with the mouse (click, hold, drag) and that Ctrl stays held while you
+  press C or V.
+- The English lesson 0 test named lt.wikipedia.org; a unit test now stops another site language's
+  edition in the template.
+- A video that played still said "The video did not load": the note now shows only when no file
+  plays, after the other format was tried; Play and "Show me again" try once more after a failure.
+  The MP4 is offered first (every browser plays it). When no file plays, the key says Play.
+- The progress card with no lessons no longer has an empty list for a screen reader, and its name is
+  read once, not three times.
 
 ### Removed
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
   Rules `first-visit` and the Open key's name in the text: the Open key names the cookie window
   itself and stands under the words.
+- The camera on the "messages" practice screen (`photo:` in a Try it's words, the parts `camera`,
+  `shutter` and `use`, the states `camera`, `check` and `chosen`): no lesson has used it since
+  lesson 24 moved to the new format. Forks: drop `practice.parts.camera`, `shutter` and `use` from
+  `locales/`.
+- Leftovers of the checker rules the new lesson shape dropped (`touch`, `skip-in-tip`, `may-lack`,
+  `mac-keys`): the word lists `meta.touchWords`, `meta.skipWords` and `meta.lackWords`, and
+  `src/lib/in-sight.ts`, which nothing called. Forks: drop the three lists from `locales/`.
+- Words of keys the step page no longer shows: `player.didIt`, `player.skip`, `player.skipHint`,
+  `player.praise` and `player.toTest`. Forks: drop them from `locales/`.
+- The `lessons:check` hint "done in another app and the lesson has no Try it": the new lesson
+  shape has no Try it, so it fired on every new lesson (36, 37 and the rewrites).
 
 ### Changed
+- **Lessons 4, 7, 9, 10, 13, 29 and 30: what a beginner's walk found before they went live.** The
+  paste steps (7, 9, 10, 13, 30) show a computer's way beside the phone's, in a new wordless drawing
+  `media/shared/chatgpt/paste-devices.svg` (the phone's paste menu, Ctrl and V on a keyboard).
+  Lesson 4's last step names both phones' keys and ends with the save key; lesson 29's careful line
+  ("codes differ, or you started nothing: Cancel") is in the step, before the code; lessons 9 and 10
+  end with the text pasted into a letter or chat to the client. Forks: translate those steps again.
+- Lessons 12 and 26 ask which device you have. A computer gets its own steps and pictures (paste with Ctrl and V,
+  and the screenshot is pasted before the question is typed, so it is not lost); Android and iPhone each see only
+  their own menu. Lesson 12's own-message step links to the screenshot lesson. Saved ticks follow the new steps.
+- A detour ("Stuck?" › "How do I take a screenshot?", or a step's `detour:` key) keeps its way back
+  after the browser's Back and Forward; the key back, or carrying on in the lesson it left, ends it.
+  With text twice as big, the detour key's words go under its icon instead of breaking inside a word.
+- **Lessons 15 and 21, after a walk:** 15 step 2 names the next lesson without stacked quotes; 21 step 1 pairs each
+  browser with its AI („Edge“ – „Copilot“, „Chrome“ – „Gemini“), and steps 9 and 10 say what to do when that browser
+  isn't the one in use.
+- **A cookie window with a key on the way names both keys** under the Open key: "A window about cookies?
+  Press **Reject all**. Not there yet? Press **Read more** first." (`meta.cookieWindows` after ` + `, new
+  string `open.cookiesVia`). Before, only the first key was said, and a phone shows Google's Read more first.
+- **The English template names no other country's people, towns or dishes**: each language may list
+  such words in `meta.countryWords` (Lithuanian does: first names, towns, dishes, shops, banks,
+  national apps), and a unit test fails when an English lesson, page, email or UI string uses one
+  outside a comment, accents or not ("Jonas", "cepelinai", "Siauliai"). The letters check now takes
+  the alphabet (`meta.letters`) of each language the English lessons were translated from, instead
+  of a fixed Lithuanian list. The Lithuanian list also has greetings ("labas", "ačiū"), more names,
+  district towns, city districts and national services, and no entry that is an English word
+  without its accents ("plunge", "mantas", "maxima").
+- **Stones: a finished lesson is all green.** A step to read turns green with a tick once opened
+  (reading it is all it asks); grey now means only a step to do that was seen but not done. Lesson 0
+  step 3 says so, and its pictures and clip are taken again. `Stones` takes the lesson's steps to do
+  (`ticks`).
+- "Delete my progress on this device" also shows the come-back card again, so the device starts as
+  new. The printed progress card says what it is for (forks: new `card.purpose` in `locales/`).
+- The help, explanation and "Show me how" sheets on a wider screen stand in the middle with room
+  above and below.
+- Lesson 0 step 3: "Done with a step? Press Continue" for every step, its circle turns green; the
+  progress card says to keep it somewhere safe.
+- **Lesson 0, the tab step:** says what a tab is, and the drawings show which tab is which: this
+  lesson's tab carries the site's own icon, the other website's a globe; the tabs square carries
+  no number (it read as "2 1" beside marker 1). Check question 1 fits computers too.
+- **The cookie window line under an Open key is one sentence** with the key's words in it:
+  `open.cookies` now takes `{key}` ("A window about cookies? Press {key}."), so each language puts
+  them where its word order needs. Forks: add `{key}` to your `open.cookies`.
+- The way back from another program on a computer no longer mixes Mac and Windows: "press the
+  browser's icon at the bottom of the screen" (the taskbar and the Dock both sit there).
+- **Lessons 14, 15 and 21 after the first beginner walk-through.** 15: step 3 names the apps
+  without links (pressing one left the lesson half-way), step 8 says what to do when Copilot asks
+  for an account, steps 6 and 7 ask only what can be done there. 21: Edge's switch is turned off on
+  its own step 9 (it was found on 9 and turned off on 10), step 1 says a missing button is not the
+  learner's fault, the warnings say "never". 14: rule 2 no longer repeats rule 3. Plainer
+  Lithuanian in all three.
 - **"Stuck?" → "How do I take a screenshot?" is now a detour** to lesson 31 (`askAi.lesson` in
   `site.config.yaml`, was lesson 28) in the same tab: its last key says "Back to step 3" and lands
   on the very step the learner left; opened on its own, lesson 31 ends as usual. A detour taken
@@ -30,6 +163,32 @@ forks should read **Changed** and **Removed** before pulling).
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
 ### Added
+- **Lesson 40: words in another language? Take a photo and ask AI** (level Confident, topic Everyday
+  life, Android and iPhone). An example (a label from abroad, translated and explained), the learner asks
+  AI about that label, then shows it their own photo of a letter, label or menu with a ready question, then
+  asks more in the same chat. Four steps, five minutes. New skill `ai-translate`.
+- **The Do block by keyboard and screen reader.** Words to copy that fold to three lines on a phone
+  unfold with a real **Show all the text** button; when copying fails, the words unfold, stay
+  selected and a calm line says how to copy them by hand (a finger on a phone, Ctrl and C on a
+  computer); without JavaScript nothing folds and a line says to select and copy. Copy is named
+  "Copy the text", the Open keys say they open a new tab, "Stuck?" and the example chat are named
+  once, and the screenshot box says "It worked" aloud. A new browser test walks lessons 12, 25, 05
+  and 26 by keyboard. Forks: new `prompt.copyWhat`, `prompt.more`, `prompt.less`, `prompt.noScript`
+  and `prompt.failedTouch` words, and `prompt.failed` now names Ctrl and C.
+- **Lesson 28 in the new format: stuck on a screen, show it to AI.** Four steps, about 5 minutes: see a
+  shop page, the question and AI's answer; take a screenshot of that page (a detour to lesson 31 for who
+  needs it); send it to ChatGPT with the question; then a screen of your own. A 3-question test. A `do`
+  step may act on its own `example:` when it says `away: none` (docs/LESSONS.md). Forks: translate the
+  lesson again.
+- **Lesson 38: is this online shop real?** (level Confident, topic Stay safe). What AI says about a made-up
+  shop's page (a huge discount, no address or phone, bank transfer only), the learner asks it the same, then
+  shows AI a screenshot of their own shop and looks for reviews on other sites. Four steps, five minutes.
+  Forks: step 1's tip names the body in your country that warns about fake shops (`country:`).
+- **Lesson 39: find your way with your phone** (level Everyday, topic Everyday life, Android and iPhone).
+  The maps app already on the phone: search a place you know, directions, how you travel, Start, the
+  first line. New wordless drawings in `public/media/shared/maps/` and `public/media/shared/shop/`.
+- Phones get 800 and 1000 px copies of each big step picture (made at build time, `public/`
+  unchanged): on a phone, lesson 0's pictures drop from about 70 KB to about 30 to 45 KB each, and look the same.
 - Every page preloads the font files its own text needs, so on slow mobile data the text no
   longer jumps when the font arrives (build step, no change to the look).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
@@ -44,6 +203,16 @@ forks should read **Changed** and **Removed** before pulling).
   lesson 28 now uses the skill instead of teaching it. On a detour, the last step's main key goes
   straight back to the step the learner left ("Back to where you were"). Forks: new `player.proof.*`
   and `player.detourDone` words in `locales/`.
+- **Lesson 34: install an app** (level Everyday, topic Your device, Android and iPhone). The learner
+  finds a free app in the phone's own store, tells the real one by its name and its maker (an ad
+  often stands first), installs it and opens it, then gets an app of their own. Removing it again
+  is in the tip. New skill `install-app`, drawings in `public/media/shared/apps/`. Forks: the words
+  on the stores' keys come from the systems' own translations; the lesson's first lines name the sources.
+- **Lesson 35: make a video call** (level Everyday, topic Stay in touch, Android and iPhone), in
+  the messaging app the learner already has: write first (a ready question with a Copy key), press
+  the video camera sign, end with the red button. One numbered drawing shows the four signs of a
+  call; the apps name them differently, so the lesson teaches the sign, not the word. New skill
+  `video-call`, drawings in `public/media/shared/calls/`.
 - **A new shape for lessons: see it done, do it, your own, a short test** (docs/LESSONS.md). A step
   may show a worked example drawn as a chat (`example:`) and words to send with a **Copy** key
   (`prompt:`), numbered with the Open key under them (1 Copy, 2 Open). What to do stands before the
@@ -52,6 +221,16 @@ forks should read **Changed** and **Removed** before pulling).
   step, open the AI app (`site.config.yaml › askAi`; leave it out for none). Lesson 12 is the first
   in the new shape: 4 steps, 5 minutes. Forks: add `askAi` and the new `prompt`, `example`,
   `help.*` and `check.finish` words; nothing else is needed.
+- **Lesson 32: book a doctor's visit online** (level Confident, Android and iPhone). See
+  what a search for free times shows, search for real without signing in, read the list on a phone
+  (it is wider than the screen), book when a visit is needed, and see how signing in goes. The English template names no
+  country: its Open key leads to a search engine, and the booking website, the
+  referral and the sign-in are `country:` places. New skill `book-doctor`.
+- **Lesson 33: free up space on your phone** (level Everyday, Android and iPhone). See what takes
+  the space, delete long videos first and unused apps second; deleted videos usually stay in the
+  trash for 30 days and can come back, and the last step empties it when the room is needed now. No
+  paid storage, no "cleaner" apps. Saved ticks of lessons 33 and 35 follow the new steps (migration
+  `1766801500_walk_33_35`). New skill `free-space`.
 - **Practise the whole loop: screenshot, ask AI, press what it says.** New practice screen `ask-ai`
   (a made-up ticket site with big keys, and a chat whose answers are written in advance and say so);
   lesson 26 starts with it instead of a page of small links.
@@ -766,6 +945,31 @@ forks should read **Changed** and **Removed** before pulling).
   `docs/review/duo-first-win-2026-12-20.webp`.
 
 ### Changed
+- **The device question comes first** on every lesson with steps per device, lessons 0 and 25 too:
+  under the title, before the short version. They asked it later, on the first step that differs,
+  which broke lesson 25's copy-then-paste in two. Asked on a step's address (an old link), the
+  question is a step of the lesson: its stones, Back and **Stuck?**. `lessons:check` lets a step
+  for some devices only (`only:`) keep its `example:` next to its own picture.
+- **`npm run new-lesson` writes the new shape: See, Do, Your own, Test** (docs/LESSONS.md). Lesson
+  12's steps with a TODO in every line: an example chat, then the Do block (words to copy, the Open
+  key, what to do there) twice, and three questions to write; `--steps 4` or `5` adds actions
+  between Do and Your own. `--recipe` is gone: `recipe:` stays in the file, a label. `lessons:check`
+  has a new rule, `pattern` (hints): 3 to 5 steps, about 40 words and one case a step, 2 or 3
+  questions, no Try it but the `ask-ai` one, no `own:`, no `practiceFirst`. Gone: the hints "at
+  least 3 do steps" and "practise a step in another app first on a look-alike screen". Forks: add
+  `"patternStrict": "false"` to `meta` in each `locales/<lang>.json` (`"true"` makes the hints
+  errors).
+- **Wording, Lithuanian and English**: a native-editor pass over the site's own words (locales), skills,
+  legal pages, emails, the checks of lessons 00 and 02, and lessons 05, 06, 08, 11, 24 and 25: case
+  endings, calques of English, sentences without a verb, the same thing named the same way. "Stuck?"'s
+  prepared question starts "Darau pamoką „…“, esu žingsnyje „…“"; the progress card says "Dar
+  nepradėtos pamokos" and "Atliktos užduotys". English lesson 0 now opens wikipedia.org, as its steps
+  do. No facts, labels of other companies' screens or lesson structure changed.
+- **The come-back card is slim**: one line, "Keep this lesson open, then come back here.", and its
+  two small keys side by side under it (about 140px on a 360px phone instead of the whole first
+  screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or
+  computer?", which named a computer in lessons for phones only. Forks: `comeBack.title` is gone,
+  `comeBack.text` is that one line, and your privacy page names the card by it.
 - **The checks on GitHub run side by side.** Eight jobs share the browser tests (four of them
   the longest file, `refit.spec.ts`) and one runs the rest (`npm run gate:rest`), so a pull request waits about 15 minutes, not 40. The same checks as
   `npm run gate`, and the same **Gate** check at the end. Forks: nothing to do.
@@ -1202,6 +1406,10 @@ forks should read **Changed** and **Removed** before pulling).
   `start.lesson` and `start.where`.
 
 ### Fixed
+- The question before a printed card's progress is added ("Add the progress from this card? Nothing
+  is deleted.") is blue, not the red that means careful.
+- A compare list with a long web address no longer scrolls sideways when the text is twice as big.
+- The screenshot in a worked example no longer loads late and pushes the words below it down.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag

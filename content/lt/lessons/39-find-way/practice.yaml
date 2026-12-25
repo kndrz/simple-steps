@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 39 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys ieško kelio tikru telefonu (2–4 žingsniai).
+check:
+  - question: Į vaistinę eisite pėsčiomis. Programėlė rodo 6 minutes automobiliu. Ką darote?
+    answers:
+      - text: Pasirenku einančio žmogaus ženklą.
+        right: true
+        why: Tada programėlė parodo kelią ir laiką pėsčiomis.
+      - text: Einu, kaip rodo. Laikas tas pats.
+        why: Automobiliu kelias ir laikas kitokie. Pėsčiomis gali būti trumpiau arba ilgiau.
+      - text: Ieškau kitos programėlės pėstiesiems.
+        why: Nereikia. Ta pati programėlė rodo ir kelią pėsčiomis – pasirinkite einančio žmogaus ženklą.
+  - question: 'Telefonas klausia: „Leisti „Žemėlapiams“ naudoti jūsų vietą?“ Ką darote?'
+    answers:
+      - text: Neleidžiu – ir taip parodys.
+        why: Be vietos programėlė nežino, iš kur einate, ir negali vesti.
+      - text: Leidžiu, kai naudoju programėlę.
+        right: true
+        why: Taip telefonas žino, kur esate, ir veda žingsnis po žingsnio.
+      - text: Spaudžiu bet ką, kad tik dingtų.
+        why: Geriau perskaityti. Pasirinkite „kai naudoju programėlę“ – tada telefonas žinos, kur esate.
+  - question: 'Juostoje parašyta: „Po 200 m sukite į dešinę“. Pasukote ne ten. Kas bus?'
+    answers:
+      - text: Programėlė ras naują kelią.
+        right: true
+        why: Ji mato, kur esate, ir pati pakeičia maršrutą.
+      - text: Reikia viską pradėti iš naujo.
+        why: Nereikia. Programėlė pati randa naują kelią.
+      - text: Reikia grįžti ten, kur suklydote.
+        why: Nereikia. Programėlė pati randa naują kelią nuo ten, kur esate.

@@ -29,9 +29,9 @@ Big text and big keys stay: they help everyone, and they are never mentioned as 
 
 | Idea | Rule | Why |
 |---|---|---|
-| **The marker** | Amber is used for one thing per screen: the key to press next. It also marks "you are here" (current stone, current menu item, current learner). Nothing else is amber. On a step with "Open gmail.com" that key is the amber one until it is pressed; then "I did it, next" takes the amber back. | Like a highlighter on a paper manual: the eye finds the next action without reading. |
+| **The marker** | Amber is used for one thing per screen: the key to press next. It also marks "you are here" (current stone, current menu item, current learner). Nothing else is amber. On a step with "Open gmail.com" that key is the amber one until it is pressed; then "I did it, next" takes the amber back. Words to copy with no Open key after them: their "Copy" key is the amber one, then Next. | Like a highlighter on a paper manual: the eye finds the next action without reading. |
 | **Keys** | Everything you can press has a dark outline and a thick bottom edge, and sinks when pressed. Nothing else has them. | One sign for "this can be pressed", learned once on the first screen. No hover is needed to find out. |
-| **Stones** | Steps are a path of round stones: ticked "I did it" = green with a tick, passed (read, or skipped) = full grey, now = bigger, amber, with the number, not seen yet = hollow. Always next to the words "Step 3 of 8". | Shows how far it is without a percentage, and never by colour alone. A tick only where the learner ticked: opened on step 6, steps 1 to 5 are hollow. |
+| **Stones** | Steps are a path of round stones: done = green with a tick (a step to read once opened, a step to do left with "Continue"), a step to do seen but not done = full grey, now = bigger, amber, with the number, not seen yet = hollow. Always next to the words "Step 3 of 8". | Shows how far it is without a percentage, and never by colour alone. A finished lesson is all green (owner, 2026-12-24: half grey read as "not finished"). Opened on step 6, steps 1 to 5 are hollow. |
 
 Tone: a sturdy everyday tool, the kind you would keep in a workshop. Amber on near-black ink
 (the colours of a tape measure or a warning label), warm grey paper, plain words, nothing cute.
@@ -363,7 +363,11 @@ word next to them is the name.
   involves another app says what to do first, then, after its words and in sight, "**If you opened
   another app:**" the app switcher, then the browser. Which steps get a line is found from the steps' data
   (`src/lib/come-back.ts`, [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Under the Open
-  key the line is one way, "**Back to this lesson:** …". The site's line ends with a plain link
+  key the line is one way, "**Back to this lesson:** …", its number ("4.") in the line itself. The
+  words to copy above the keys show three lines and **Show all the text** on every screen; the Copy
+  key copies them all, and without JavaScript every line shows. On a step for computers only, the
+  screenshot box's key is a plain **Or choose a file** and the step's text says Ctrl and V; once the
+  picture shows, Next turns amber. The site's line ends with a plain link
   (the Open key's arrow out of a box), "Tab gone? Open Google again", running on after its words
   and 48px tall to press: the key's address again, in a new tab. On the shortest phones (568px) it
   follows the step's text instead, so the picture's marks stay 24px. On a Try it step (a later
@@ -372,7 +376,7 @@ word next to them is the name.
   title it would send the learner to the other tab before practising. Without JavaScript the
   practice is hidden and the line stays under the title.
 - **"Show me how to switch tabs"**, a plain key in the "Help" fold of every step with the key or a
-  way-back line, and behind the come-back card's "How to come back here" (which opens the sheet
+  way-back line, and behind the come-back card's "Show me how" (which opens the sheet
   without opening the fold). It opens a sheet over the
   step, like "Explain it simply": lesson 0's drawing of both ways on the learner's device and its
   lines, numbered like the drawing, then Close. The lesson's address never changes, so nothing is
@@ -389,13 +393,15 @@ word next to them is the name.
 - **Come-back card**, for another app. Some steps send the learner to another app (the email app,
   WhatsApp, the camera), often on the phone they read the lesson on. On the first of the learner's
   steps that sends them out (found from the step's data, `src/lib/come-back.ts`; a lesson whose
-  first step out has the Open key gets none), a framed card right under the step's title says "Doing it on this phone
-  or computer? Keep this lesson open: do it in a new tab or in the app, then come back here.", with
-  "How to come back here" (it opens the "Show me how" sheet over the step), and "Got it". "Got it"
+  first step out has the Open key gets none), a slim framed card right under the step's title says, in one bold line, "Keep this
+  lesson open, then come back here.", with two small keys side by side under it: "Show me how" (it
+  opens the "Show me how" sheet over the step) and "Got it". About 140px on a 360px phone (polish
+  board 2026-12-24: with a question about the device, a second sentence and two keys a row each it
+  took the whole first screen, and the question named a computer in lessons for phones only). "Got it"
   closes it on this device for good (`<siteId>:come-back:v1`). Above the picture and the text, so
   it is read before the step sends the learner away (under the text it was two screens down). On a phone it takes the
   place of part of the picture: the picture shrinks as far as it may, and the card's title stands
-  on the first screen at every phone size, in every language (`tests/e2e/fold.spec.ts`). Closed,
+  on the first screen at every phone size, in every language, with the first line of the step's text still in sight under it (`tests/e2e/fold.spec.ts`). Closed,
   the picture takes its room back and the focus goes to it. On a Try it step (lessons 4, 6, 10 and
   12) the card follows the practice, right before the step's words: the practice never leaves the
   page, the real task after it does (look round 6: on a phone the card stood first and only the
@@ -433,12 +439,12 @@ word next to them is the name.
   phone's sliding address bar comes with a scrolled page, so nothing moves under the finger;
   `tests/e2e/refit.spec.ts`).
 
-- The stones show what the learner did, not where they are: a tick only on a step they ticked, a
-  full grey stone on one they read or skipped, an empty one on a step they never opened (lesson 0
-  says so on its tick step). The page is built without the learner, so it draws every stone before
+- The stones show what the learner did, not where they are: a tick on a step that is done (a step
+  to read they opened, a step to do they left with "Continue"), a full grey stone on a step to do
+  they saw without doing it, an empty one on a step they never opened (lesson 0 says so on step 3). The page is built without the learner, so it draws every stone before
   "now" grey; `src/scripts/stones.ts` paints them from the saved progress (`tests/e2e/player.spec.ts`).
 
-**End of lesson:** one green tick that draws once, the stones as the learner left them (ticked
+**End of lesson:** one green tick that draws once, the stones as the learner left them (done
 green, the rest grey or empty), then the win: "You can now:" / "Dabar mokate:", with the names of
 the skills the lesson teaches (`teaches:`, `content/<lang>/skills.yaml`, each a verb phrase) each
 after a small green tick. Right under it the one amber key to the next lesson, still on a 390 px
@@ -494,10 +500,11 @@ empty step.
 **One lesson, several devices** (a lesson whose steps differ a little per device, `only:` on a
 step; `docs/LESSONS.md`). The device is chosen by the address alone (`/lessons/<id>/iphone/`),
 never stored, so a shared link or a bookmark opens the same steps for anyone.
-- **The question, on the lesson's first page:** under the short version (where the giant key stood before Start came first), a heading "Which
-  device do you have?" and one plain link per device, stacked in one column, each a big card with
-  the device's full name ("iPhone or iPad"). Words only, no logos; no amber key, the learner picks.
-  The short version stays above it: someone who only came for the answer never has to choose.
+- **The question, on the lesson's first page:** where the Start key stands, on a phone's first screen
+  (the way in, as Start is elsewhere), a heading "Which device do you have?" and one plain link per
+  device, stacked in one column, each a big card with the device's full name ("iPhone or iPad").
+  Words only, no logos; no amber key, the learner picks. The short version follows right under it:
+  someone who only came for the answer reads on without choosing.
   The number of steps shows only when it is the same on every device; the list of steps waits for
   the device's page. With JavaScript, the device the learner used before (when their finished
   steps tell it) moves to the top and says "You were here last time"; nothing jumps on its own.
@@ -602,7 +609,10 @@ amber key of the page (`tests/e2e/look.spec.ts` counts them on every kind of pag
 player's "Step 4 of 7" counts every step, steps to read too; `countLine` in `src/lib/progress/state.ts`
 picks the words, `tests/unit/progress-words.test.ts`). A lesson is "Finished" only when
 every one is ticked; pressing Finish before that is "Reached the end" (a lesson without steps to
-do is finished at its end). Every screen says the same (`lessonView` in `src/lib/progress/state.ts`:
+do is finished at its end). A lesson with questions at the end whose every step was seen and every
+task ticked, left on its questions page before "Finish the lesson", is "Steps done, the questions
+are left": not finished, counted under the summary ("Lessons with only the questions left: 1"), and
+its "Continue" opens the questions ("Answer the questions" on its card and cover). Every screen says the same (`lessonView` in `src/lib/progress/state.ts`:
 the lists, the cover, home, My progress, the printed card): a lesson with a task skipped is not
 "Done" anywhere, and its "Continue" leads to the first task skipped. Every link and button is at least 44 × 44px
 (a link inside a sentence is the one exception); a test presses its way through every kind of page
@@ -652,7 +662,14 @@ arrow at the end: centred, its two or three lines looked like a sign.
 and inside a level in its suggested order (a lesson after the ones that teach what it uses). Home,
 the lessons list, a level's page, "Next lesson" at the end of a lesson and "next for you" all
 follow it, so the site never points two ways at once. Only the list by topic groups differently,
-and inside each topic it keeps the same order.
+and inside each topic it keeps the same order. **The next lesson** is one rule for all of them
+(`nextLessonId` in `src/lib/progress/state.ts`): the lesson under way (begun, not finished) the
+learner touched last, the same one "Continue" on My progress opens (a tie, as after a card restore,
+goes to the first in the walking order); with none under way, the first one after the lesson
+touched last that is not finished, round to the start. Only the questions left: every "Continue"
+key says "Answer the questions". The end of a lesson names the next one in the walking order and its script skips one
+already finished; home's giant key ("Continue" or "Start the next lesson") and "next for you"
+name the same lesson.
 
 **Lessons list** (`/lessons/`): by level. Under the title one row of plain links, "By level" (this
 one, marked as current) · "By topic" · "Where do I start?" (`signpost`) · "Practise" (`pointer`, the
@@ -663,9 +680,9 @@ says "do these in order"); on a laptop (from 992px) they stand two by two, row b
 walking order, here, on a level's page and in the list by topic (the ladder of levels stays one column), every card says how long it takes, its topic (icon + word) and, when
 it is for some devices only, "For: …". Done = green tick + the word "Done" (every task ticked);
 started ones, and ones whose end was reached with a task skipped, say "Continue from step n". A card is marked "next for you" with the amber key only after the learner
-has begun something: on a first visit nothing is pushed. It is the first open lesson of the
-walking order of the whole site, the same one in every list; a level's page that does not hold it
-marks none. A lesson with only its short version says "Half a minute. Only the short version, for
+has begun something: on a first visit nothing is pushed. It is the next lesson by the one rule
+above, the same one in every list, on home and at the end of a lesson; a level's page that does
+not hold it marks none. A lesson with only its short version says "Half a minute. Only the short version, for
 now." A lesson that needs something switched off on this website (`needs:` in its front matter,
 `features` in `site.config.yaml`) is in no list, path, menu or sitemap; its own address still opens
 and says plainly that it is not switched on here (`toggle-left`).
@@ -1057,9 +1074,17 @@ only shows what an address looks like and passes).
 
 ## Old devices
 
-No `light-dark()`, no `:has()`, no container queries, no `color-mix()`. Dark theme is a media
+No `light-dark()`, no `color-mix()`; `:has()` and container queries are used (see "Oldest browsers" below). Dark theme is a media
 query over custom properties. `<dialog>` is feature-tested: without it, help is a section on the
 page and the picture link opens the file. `min()` and `dvh` have plain fallbacks before them.
+
+**Oldest browsers we support:** the scripts need Safari and iOS 15.4, Chrome and Edge 98, Samsung
+Internet 18, Firefox 94 (`structuredClone`, `Object.hasOwn`, `.at()`; Astro ships them as written).
+The layout also uses `:has()` and container queries (Safari and iOS 16, Chrome and Edge 105, Firefox
+121); older browsers skip those rules (not tested). Checked automatically: only today's Chromium, as
+a desktop and an emulated Pixel 7 (`tests/config/playwright.config.ts`), and lesson 12 without
+JavaScript (`tests/e2e/keyboard-journey.spec.ts`). No WebKit, Firefox, old engine or real old phone
+runs in the gate.
 
 ## Text size and zoom
 
@@ -1188,7 +1213,7 @@ is named "Ir aš moku · 3/8 …". The fold test now reads the iPhone's words on
 **Review round 6 (2026-12-17):** both ways between the tabs. The learner reads a step here and does
 it on the site, so a step in the site's tab starts with both ways and the site's name: "**Perjunkite
 į „Google“ skirtuką:** paspauskite ⧉ ir pasirinkite jį. Grįžkite taip pat – pasirinkite šią
-pamoką." A step with another app says what to do first, then "**Jei atidarėte kitą programėlę:**
+pamoką." A step with another app says what to do first, then "**Jei atidarėte kitą programą:**
 …" after its text. On a Try it step the Open key stays plain until the practice is finished.
 <img src="review/both-ways-2026-12-17.webp" alt="Three pairs of phone screens in Lithuanian, before with a grey frame, after with an amber one. Lesson 1 step 2: before, the line said only the way back; after, Perjunkite į Google skirtuką with both ways. Lesson 1 step 7: before, the line from an app stood under the title; after, the text comes first, then Jei atidarėte kitą programėlę. Lesson 5 step 1: before, the Open key under the text was amber before the practice was done; after, it is a plain key until then." width="800">
 

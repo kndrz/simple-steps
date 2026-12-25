@@ -83,6 +83,7 @@ A word your language really shares with the English list ("sms") goes in `sameWo
 | `sameWords` | words of the lists above your language shares with English on purpose; may be empty | sms | sms |
 | `textBudget` | how many letters a step may show in sight (its text and warning; the tip is folded), a whole number as text; `new-locale` copies the template's | 220 | 240 |
 | `textBudgetStrict` | `"true"`: a step over `textBudget` is an error; `"false"`: a hint; `new-locale` sets `"false"` until you have set your own `textBudget` | true | true |
+| `patternStrict` | `"true"`: a lesson off [See, Do, Your own, Test](LESSONS.md#see-do-your-own-test) is an error (rule `pattern`); `"false"`: hints; `new-locale` copies the template's | false | false |
 
 The lists are comma-separated, in small letters. A word ending in `*` is a stem (`skirtuk*`:
 skirtukas, skirtuke, skirtukų), so one entry covers every ending your language adds; a word in
@@ -99,34 +100,27 @@ steps' text and warning letters and take the middle one ([LESSONS.md](LESSONS.md
 translate; once your published steps fit your own number, set it to `"true"` (English and
 Lithuanian did on 2026-12-19, after the second clarity round trimmed every step).
 
-**Seven more lists are optional.** `new-locale` leaves all but `cookieWindows` empty too, and an
+**Six more lists are optional.** `new-locale` leaves all but `cookieWindows` empty too, and an
 empty list keeps its rule silent, so fill them when your lessons are written. It copies
-`cookieWindows`: the copied lessons name those keys until you translate them; then write the keys
-as the windows say them in your language (rule `first-visit` names any it misses):
+`cookieWindows`: the Open keys name those keys until you translate them; then write the keys as
+the windows say them in your language:
 
 | Key | What to write | English | Lithuanian |
 |---|---|---|---|
-| `touchWords` | what only a phone has or does | hold a finger, swipe, camera … | palaikykite pirštą, pirštu, fotoaparat\* … |
-| `computerWords` | what says how to do it on a computer instead | computer, mouse, ctrl | kompiuter\*, pele, ctrl … |
+| `computerWords` | what names a computer or what is done on one, so a paragraph that gives a computer's own route reads as one (rule `mark-on`, `unmarked: device`) | computer, mouse, ctrl | kompiuter\*, pele, ctrl … |
 | `hardWords` | phrases beginners of your language misread, each with plainer words after `=` | by default = unless you change it, above all = most important … | jungiatės = prisijungiate |
-| `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language; a key pressed on the way to it in the same window follows after `+` | google.com = Reject all, gemini.google.com = Reject all + Read more … | google.com = Atmesti viską … |
+| `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language; a key pressed on the way to it in the same window follows after `+` (the line under the Open key then names it too: `open.cookiesVia`) | google.com = Reject all, gemini.google.com = Reject all + Read more … | google.com = Atmesti viską … |
 | `offWords` | what tells to switch something off or untick it | switch off, turn off, untick … | išjunk\*, nuimkite varnel\* … |
 | `phoneWords` | what names a phone, so a paragraph that gives a phone's own route reads as one (rule `mark-on`, `unmarked: device`; computer words and the device names count too) | phone, phones … | telefon\* |
-| `skipWords` | what sends the learner past a step, so a folded tip cannot hide that way on (not checked since the 2026-12-23 pattern) | skip this step, go to the next step, go to step … | praleiskite, eikite prie kito žingsnio, eikite į … |
-| `lackWords` | what a task may need that many computers do not have, so the task says in sight what to do without it (not checked since the 2026-12-23 pattern) | microphone | mikrofon\* |
+| `countryWords` | words that place a text in your country: common first names, towns, dishes, shops, banks, national apps, a surname ending after a leading `*`. No lesson rule reads it: a unit test fails when the English template (content/en, locales/en.json) uses one outside a comment, so an English lesson translated from yours keeps none of them. Leave out a word whose letters without accents spell an English word (bitė = bite). | (stays empty: the template names no country) | jonas, cepelin\*, vilni\*, \*auskas … |
 
-Rule `touch` (an error in a published lesson): a step to do in a lesson for computers too that
-says something only a phone does ("hold a finger on the text") says in its text or warning (in
-sight, not only in the folded tip) what to do
-on a computer ("on a computer, select it with the mouse, then press Ctrl and C"). Rule `plain` (a
-hint): a phrase of `hardWords` anywhere a learner reads, with the plainer words to write instead.
-Add a phrase when a reader of your language stumbled on it (review round clear-r1 found the
-English ones: a reader for whom English is a second language read "by default" and "another name"
-wrong). Rule `first-visit` (an error): an Open key to a site of `cookieWindows` stands on a step
-that names the window's key in bold in its text or warning (in sight: the folded tip comes too late),
-and a short version with that key says it in one of its lines ("A window about cookies opens first? Press **Reject all**."). Whether a site
-shows the window depends on the country you serve: read the site signed out, from there, and list
-only what you saw.
+Rule `plain` (a hint): a phrase of `hardWords` anywhere a learner reads, with the plainer words
+to write instead. Add a phrase when a reader of your language stumbled on it (review round
+clear-r1 found the English ones: a reader for whom English is a second language read "by default"
+and "another name" wrong). The Open key to a site of `cookieWindows` names the window's key itself
+("A window about cookies? Press **Reject all**"), so the step need not. Whether a site shows the
+window depends on the country you serve: read the site signed out, from there, and list only what
+you saw.
 Rule `switch-state` (an error): a step with a word of `offWords` whose drawing rings a switch draws
 that switch on, as the learner finds it ([CAPTURE.md](CAPTURE.md#drawings-without-words)).
 
@@ -151,7 +145,7 @@ device (no JavaScript), `android`, `iphone` and `computer`. `{site}` is the site
 shows it (a lesson's `open: {name: Google}`, else the address), so write the label to take any name
 ("Switch to the {site} tab:", in Lithuanian „Perjunkite į „{site}“ skirtuką:“). `{icon}` is a small
 drawing of the tabs key: put it where the key's name stands in your sentence. The app's label
-starts with its condition ("If you opened another app:", „Jei atidarėte kitą programėlę:“): the
+starts with its condition ("If you opened another app:", „Jei atidarėte kitą programą:“): the
 step has already said what to do, and this line is only for the learner who left. Write "this
 lesson" as the learner finds it among the tabs: its tab is named by `player.tabTitle` below.
 
@@ -180,7 +174,7 @@ than the device's (`wayBack.tab.iphone`): it is on the first screen of the small
   lesson teaches (`content/<lang>/skills.yaml`): write it so a verb phrase can follow it, as the
   skill names start with a verb. `lessons.tryFirst`, "Try it right away", is the Start key of a
   lesson that opens with its practice (`practiceFirst:`).
-- `player.next`, `player.didIt`, `help.open` and every other key of this website that a lesson
+- `player.next`, `player.didItNext`, `help.open` and every other key of this website that a lesson
   names in bold: lesson 0 and the steps use the same words ([below](#writing-for-beginners-of-any-age)).
 - `platforms.*` are the device names of the device question (`devices.*`) and of a lesson's
   `platforms:`; `levels.*` and `lessons.*` name what `levels.yaml` and `groups.yaml` hold.
@@ -205,6 +199,46 @@ than the device's (`wayBack.tab.iphone`): it is on the first screen of the small
 | `capture` | a step whose picture is not made yet |
 | `notFound`, `moved` | the page that does not exist, and a page with a new address |
 
+## Numbers and plural forms
+
+A count in a sentence takes the form your language needs for that number. English has two ("1
+more time", "3 more times"); Lithuanian three (1 kartą, 2 kartus, 10 kartų); Polish, Czech or
+Russian more. So a UI string with a count writes its forms in one value, the plural part of ICU
+MessageFormat, and the site picks one by the number with the browser's own `Intl.PluralRules`
+(`src/lib/strings.ts` › `formatMessage`, on the pages and in their scripts alike):
+
+```json
+"wrong": "This code is not right. You can try {left, plural, one {# more time} other {# more times}}."
+```
+
+```json
+"wrong": "Kodas neteisingas. Dar galite bandyti {left, plural, one {# kartą} few {# kartus} other {# kartų}}."
+```
+
+- Keep the name before `plural` (`left`) as the template has it: it is the number the site puts in.
+  `#` in a form is that number; a form may hold other `{slots}`.
+- Write every form your language has for whole numbers: the categories `Intl.PluralRules` names for
+  it (`one`, `two`, `few`, `many`, `other`; in a browser's console:
+  `new Intl.PluralRules('pl').resolvedOptions().pluralCategories`). A form only fractions take (the
+  Lithuanian `many`) is not needed. Two forms may have the same words (Lithuanian "iki 2 žmonių"
+  and "iki 10 žmonių"): write both anyway. `=0 {…}` matches one number exactly, if you want it.
+- Every slot of the template stays in your string, with no new ones: a unit test compares the slots
+  and the forms of every language with `locales/en.json`
+  (`tests/unit/i18n.test.ts`) and names a form you left out. A language with more forms than
+  English (Polish, Russian, Arabic …) starts with that test failing right after
+  `npm run new-locale`: the copied English strings have only `one` and `other`. It passes once
+  you write your language's forms in each plural string. `other` is always needed, even where only
+  fractions take it.
+- `#` is the number written your language's way (`Intl.NumberFormat`: "1,000" in English,
+  "1 000" in Lithuanian).
+- A count that has no plural part in the template is written so that no form is needed: a label
+  before the number ("Steps: {n}", "Žingsnių: {n}") or a unit's abbreviation ("About {n} min.").
+  Keep it that way in your language, or ask for a plural part in the template.
+
+Amounts, dates and numbers in lessons follow your language: your currency and decimal mark (en
+writes "1.99" with no currency, lt "1,99 €"), your order of day and month, your thousands separator
+("10,000,000" is "10 000 000" in many languages).
+
 ## Writing for beginners of any age
 
 The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are an adult who knows their own trade and has simply not needed a computer yet. Nobody should feel ashamed for being here.
@@ -212,10 +246,33 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
 - Adult, direct, respectful. A little dry humour is fine. Never talk down: no "easy", no "don't worry", no "even you can".
 - Nothing about age ("for seniors", "grandma", "older people") and no praise for children ("Well done!", "Good job"). No exclamation marks. A test checks this.
 - Short sentences. One action per step. Say which button to press, in **bold**, with the exact word on the screen.
-  For this website's own buttons that word is in your `locales/<lang>.json` (`player.next`, `player.didIt`, `help.open` …): lesson 0 must use the same words.
+  For this website's own buttons that word is in your `locales/<lang>.json` (`player.next`, `player.didItNext`, `help.open` …): lesson 0 must use the same words.
 - The short version (`short:`) must be useful on its own: what to do, the exact words to say to AI, the one thing to be careful about. Someone who reads only that should already be able to try.
 - Short button texts: two to four words. A phone screen is narrow.
 - No jargon. If a word is needed (for example "browser"), explain it once.
+- **Words to send to AI** (`prompt:`, the words to copy in "Stuck?") are the learner talking to a
+  program: use the informal "you" of your language for the AI (lt "Parašyk…", "Sakyk…"), while the
+  lesson speaks to the learner in the polite form. Write them so they fit anyone who sends them:
+  no word that shows the speaker's gender ("without a technician", not "by myself" where your
+  language marks it on the verb or adjective). A prompt with such a trap carries a `# Translating:`
+  comment in the template.
+- **Keys on a keyboard** are written as keyboards sold in your country print them (Ctrl is "Strg"
+  in German, Shift is "Maj" in French), and one way everywhere: "press Ctrl and V", never "Ctrl+V"
+  in one lesson and "hold Ctrl and press V" in another. Name keys as people say them where the
+  print is a symbol ("the Windows key").
+- **A site that has an edition per language** (en.wikipedia.org, lt.wikipedia.org) gets your
+  edition, in the step's `open:` and in every line that names the key ("Open lt.wikipedia.org").
+  The template opens the neutral address (www.wikipedia.org) so a fork starts from no language;
+  a unit test stops a source language's edition in it.
+- **One spelling and one word per thing.** The English template is British (metres, licence,
+  practise); keep one variety of your language too. Name each thing one way in every lesson: the
+  screenshot, the box you type in, the site's own key. The per-language style guide and glossary of
+  the sitewide wording work hold the chosen words; follow them where they exist for your language.
+- **A slot inside a sentence** (`{site}`, `{address}`, `{name}`) is put in unchanged, with no
+  ending. Place it where your language needs none: in quotes, after a colon ("Tab: {site}"), or as
+  the subject. A word in the next string that points back ("choose it" after "the {site} tab")
+  needs the same gender as the word it points at in your language: read the two strings together
+  (`wayBack.site.short` and `wayBack.site.go.*` stand on one line).
 - Picture descriptions (`alt`) say what the picture shows, not "image of".
 - The places listed under **`country:`** in a lesson's front matter hold facts of one country
   (`step 8 tip: where to report a scam`). Rewrite each with the facts of your country (the police

@@ -1,9 +1,0 @@
-  - title: TODO __TITLE__
-    kind: do # the learner acts now: shows the "I did it" tick (docs/LESSONS.md#step-kinds)
-    text: |
-      TODO One action. Name the button in **bold**, with the exact word on the screen.
-    image:
-      # The real screen with the spot marked (a ring, an arrow, a number). Put it in public/__MEDIA__
-      # (npm run capture can make it), e.g. __MEDIA____N__.webp
-      src: media/placeholder.svg
-      alt: TODO What the picture shows and what is marked, in a short sentence.

@@ -22,8 +22,9 @@ const t = makeT(lang);
 <figure class="step-video" data-video-player>
   <div class="video-frame">
     <video controls preload="none" playsinline poster={video.poster ? asset(video.poster) : undefined} data-video>
-      {video.webm && <source src={asset(video.webm)} type="video/webm" />}
+      {/* MP4 first: every browser plays it, and a Safari that answers "maybe" for WebM never picks that. */}
       {video.mp4 && <source src={asset(video.mp4)} type="video/mp4" />}
+      {video.webm && <source src={asset(video.webm)} type="video/webm" />}
       <track kind="captions" src={asset(video.captions)} srclang={contentLang} label={t('player.captions')} default />
       <p>{t('player.videoFallback')}</p>
     </video>

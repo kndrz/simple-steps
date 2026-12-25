@@ -1,33 +1,40 @@
 # Kiekvieno įgūdžio iš content/skills.yaml pavadinimas: ką žmogus moka; pradedama veiksmažodžiu.
 names:
   this-website: Susigaudyti šioje svetainėje
-  type-text: Rašyti laukelyje ir ištaisyti klaidą
+  type-text: Rašyti į laukelį ir ištaisyti klaidą
   take-photo: Nufotografuoti, patikrinti ir nusiųsti nuotrauką
+  free-space: Atlaisvinti vietos telefone
   photo-backup: Įjungti nuotraukų atsarginę kopiją
   text-size: Pasididinti raides telefone
+  install-app: Įsidiegti programėlę iš telefono parduotuvės
   web-search: Ieškoti internete ir praleisti reklamas
   connect-wifi: Prisijungti prie „Wi-Fi“
   buy-ticket: Nusipirkti bilietą internetu
+  find-way: Rasti kelią su telefono žemėlapiu
+  book-doctor: Rasti laisvą laiką pas gydytoją ir užsiregistruoti internetu
   email-address: Turėti savo el. pašto adresą
   login-code: Prisijungti su el. paštu atsiųstu kodu
   strong-password: Susikurti sunkiai atspėjamą slaptažodį
   spot-scam: Atpažinti sukčius
-  spot-fake-ad: Atpažinti reklamą, kurioje žinomas veidas žada lengvą pelną
+  spot-fake-ad: Atpažinti reklamą, kurioje žinomas žmogus žada lengvą pelną
+  check-shop: Patikrinti, ar internetinė parduotuvė tikra
   confirm-on-phone: Prisijungti ir patvirtinti programėle telefone
   copy-paste: Nukopijuoti tekstą ir įklijuoti jį kitur
+  video-call: Paskambinti su vaizdu
   ask-ai: Užduoti klausimą DI
   ai-limits: Žinoti, kur DI klysta
   ai-private-data: Žinoti, ko nesakyti DI
   choose-ai-app: Pasirinkti DI pagalbininką
-  ai-account: Pasiruošti DI programėlę
+  ai-account: Paruošti DI programėlę darbui
   ai-voice: Kalbėtis su DI balsu
   ai-privacy-settings: Nuspręsti, ką DI programėlė apie jus saugo
-  ai-second-opinion: Pasitikrinti įtartiną žinutę su DI
+  ai-second-opinion: Patikrinti įtartiną žinutę padedant DI
   ai-photo: Parodyti DI nuotrauką ir apie ją paklausti
+  ai-translate: Išsiversti užrašą svetima kalba su DI
   screenshot: Padaryti ekrano kopiją
   ask-ai-screen: Parodyti DI savo ekraną ir paklausti, ką spausti
   ai-explain: Paprašyti DI paaiškinti tekstą paprastais žodžiais
-  ai-draft: Parašyti žinutę ar laišką su DI
+  ai-draft: Parašyti žinutę ar laišką padedant DI
   ai-agent: Žinoti, kas yra DI agentas ir kada leisti jam veikti
   browser-extension: Įsidiegti ir pašalinti naršyklės plėtinį
-  browser-ai: Matyti, ką DI naršyklėje gali skaityti, ir jį sustabdyti
+  browser-ai: Pamatyti, ką naršyklės DI gali perskaityti, ir jį sustabdyti

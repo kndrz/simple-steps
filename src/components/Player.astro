@@ -35,7 +35,8 @@ import { comeBackStep, wayBackLines } from '../lib/come-back';
 import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLink, stepForWay } from '../lib/open-link';
 import { fill, isDetourTarget, practiceFor, renderInline, renderMarkdown, type LocalizedLesson, wayBackPictures } from '../lib/content';
 import { makeT, stepTabTitle } from '../lib/i18n';
-import { hasTick } from '../lib/schema';
+import { hasTick, ticksOf } from '../lib/schema';
+import { COMPUTERS } from '../lib/progress/devices';
 import { localeHref } from '../lib/urls';
 
 interface Props {
@@ -99,9 +100,8 @@ const versionsOf = (part: 'text' | 'image' | 'tip'): { way?: BackWay; step: type
 const wayAttrs = (way?: BackWay) => (way ? { 'data-step-way': way, 'data-family': stepFamily, hidden: way !== stepFamily } : {});
 const figureFirst = shown && !practice;
 /**
- * A step to do now has the "I did it" tick. Its main key says "I did it, next" and ticks on the
- * way (src/scripts/did-it.ts); "Skip this step" under the tick goes on without ticking. It is not
- * called "Next": lessons tell the learner to press an app's own **Next** (tests/unit/nav-words.test.ts).
+ * A step to do is ticked by its one key, "Continue", on the way (src/scripts/did-it.ts): no box,
+ * no skip. Its words never match an app's own key the step names (tests/unit/nav-words.test.ts).
  */
 const tick = hasTick(step);
 const last = after === undefined && !hasCheck;
@@ -145,6 +145,9 @@ const family = backFamily(device);
  * Open key opens a tab on that phone, and the phone's way back is the one that helps (look round
  * 5, the outside review: lessons 20 and 21 told a phone to press a tab at the top of the window).
  */
+/** A lesson for phones only (lesson 24, the camera), or a step done on a phone (`onPhone`, lesson 04 step 4): read on a computer, the step is done on the phone, not in another program. */
+const phonesOnly =
+  step.onPhone === true || (Boolean(lesson.data.platforms?.length) && lesson.data.platforms!.every((p) => backFamily(p) !== 'computer'));
 const usual = family ?? (lesson.data.platforms?.length && lesson.data.platforms.every((p) => backFamily(p) === 'computer') ? 'computer' : undefined);
 const wayBack = wayBackLines(learnerSteps, isHome, lesson.data.steps)[position - 1];
 const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
@@ -174,7 +177,7 @@ const extra: ('tabs' | 'tip')[] = [
     {/* A laptop: the stones in the bar's empty middle, so the step's words get their row
          (player.css; the stones under "Step 3 of 8" stay for every other size). Decoration only. */}
     <div class="player-bar-stones" data-squeeze-skip>
-      <Stones total={total} current={position} steps={list} />
+      <Stones total={total} current={position} steps={list} ticks={ticksOf(lesson.data)} />
     </div>
     <a class="button button-secondary button-small" href="#help" data-help-open data-squeeze-label="2">
       <CircleQuestionMark class="icon" /><span class="key-label">{t('help.open')}</span>
@@ -187,11 +190,13 @@ const extra: ('tabs' | 'tip')[] = [
       <div class="player-head">
         {/* Sent here from a step of another lesson to learn this first: the way back to that step (src/scripts/detour.ts). */}
         <DetourBack lesson={lesson.slug} lang={lang} labelLang={labelLang} />
+        {/* Back here from a detour by its key back: do here what was just learnt (src/scripts/detour.ts › cameBack). */}
+        <p class="detour-home" data-detour-home lang={labelLang} hidden>{t('player.detourHome')}</p>
         <p class="lesson-name">{f(lesson.data.title)}</p>
         <!-- "Step 3 of 8" above the stones, so the stones keep one row (tests/e2e/fold.spec.ts). -->
         <div class="step-progress" lang={labelLang}>
           <p class="step-count">{t('player.stepOf', { n: position, total })}</p>
-          <Stones total={total} current={position} steps={list} />
+          <Stones total={total} current={position} steps={list} ticks={ticksOf(lesson.data)} />
         </div>
         <h1>{f(step.title)}</h1>
         {/* Right under the title, before the picture and the text: read before the step says "type
@@ -220,6 +225,8 @@ const extra: ('tabs' | 'tip')[] = [
     <div class="player-say">
       {/* A Try it step: the practice first, it never leaves the page; the card goes with the real task, read before the step's words. */}
       {comeBack && practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} />}
+      {/* A step done on a phone, read on a computer: "Do this on your phone" opens the step's words (walkthrough round 7a: after them, the learner read "hold the phone over the sheet" before being told to pick it up). */}
+      {wayBack?.app && phonesOnly && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} phonesOnly phoneFirst class="way-back-phone" />}
       {
         versionsOf('text').length > 1 ? (
           <div class="step-text">
@@ -231,11 +238,11 @@ const extra: ('tabs' | 'tip')[] = [
           <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
         )
       }
-      {step.prompt && <PromptCopy text={f(step.prompt)} lang={lang} labelLang={labelLang} textLang={lesson.lang} order={open ? 1 : undefined} />}
+      {step.prompt && <PromptCopy text={f(step.prompt)} lang={lang} labelLang={labelLang} textLang={lesson.lang} order={open ? 1 : undefined} primary={!open && !practice} phonesOnly={phonesOnly} />}
       {/* On a Try it step the key waits as a plain one until the practice is finished, then turns amber. */}
       {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice={Boolean(practice)} said={`${step.text} ${step.warning ?? ''}`} order={step.prompt && !practice ? 2 : undefined} then={step.there && f(step.there)} />}
       {step.field && <PracticeField label={f(step.field)} textLang={lesson.lang} id={`field-${n}`} />}
-      {step.proof && <ProofBox lang={lang} labelLang={labelLang} id={`proof-${n}`} />}
+      {step.proof && <ProofBox lang={lang} labelLang={labelLang} id={`proof-${n}`} computer={!!step.only?.length && step.only.every((d) => COMPUTERS.includes(d))} />}
       {/* The skill the step needs, for who does not have it yet: a short lesson, then back to this step. */}
       {step.detour && <DetourKey detour={step.detour} from={lesson} position={position} title={step.title} lang={lang} />}
       {/* The step's one careful line right after its words, read with them: on a laptop it is on the first screen (look round 4: after "Explain it simply" it stood under Back / Next). */}
@@ -280,7 +287,7 @@ const extra: ('tabs' | 'tip')[] = [
 
     <div class="player-body">
       {/* Another app (the email app, a texted code): the way back from it right after the step's words, in sight (look round 5, the outside review of clarity round 4: folded, a learner in the mail app had no way back on view). */}
-      {wayBack?.app && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} class="way-back-app" />}
+      {wayBack?.app && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} phonesOnly={phonesOnly} class="way-back-app" />}
       {/* "Tab gone? Open … again" after the text: only on the shortest phones (player.css), where its row in the line under the title would shrink the picture's marks. */}
       {
         wayBack?.site !== undefined && wayBack.url && (

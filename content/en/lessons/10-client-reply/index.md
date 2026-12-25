@@ -1,34 +1,43 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "33bd8d71847f", practice: "4f6fe5120845"}
+translatedFrom: {lang: lt, source: "b0049989b9c4", practice: "c22416c7a554"}
 order: 10
 group: work
-reviewed: 2026-12-19
+reviewed: 2026-12-24
 title: Reply to a client politely and fast
-summary: An angry, vague or very long message from a client. AI drafts the answer, you send it.
-minutes: 10
+summary: An angry or unclear message from a client? Tell AI in your own words what to answer, and it writes it politely.
+minutes: 5
 recipe: how-to
 level: advanced
 ai-stage: create
 teaches: [ai-draft]
 uses: [copy-paste, ask-ai]
 platforms: [android, iphone, windows, mac, chromebook]
-# Facts checked 2026-12-14:
+# Facts checked (not learner text):
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
-# - Chats may be used to improve the model unless the setting is switched off, so personal details stay out:
-#   https://help.openai.com/en/articles/7730893-data-controls-faq
+# - Chats may be used to improve the model unless the setting is switched off, so personal details stay out
+#   (step 3's line): https://help.openai.com/en/articles/7730893-data-controls-faq
 # - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
-#   window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (step 2, rule first-visit).
-#   On a computer Enter sends at once, Shift and Enter make a new line (step 3, in sight).
-# Pictures of the AI app (steps 2-6) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
-# step 1 of a messaging app (public/media/shared/phone/).
-# Real screenshots are an option: capture/manual/10-client-reply.md. Translating: write Copy and Paste in bold as your phone shows them.
+#   window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (the Open key names it).
+# - Step 2's prompt asked live 2026-12-24 on chatgpt.com, signed out, in the source language (lt), at 360 x 640
+#   (Chromium set up as a phone, not a real phone), word for word. Step 1 shows the answer translated, whole.
+# - 2026-12-24, rewritten (See, Do, Your own, Test): 8 entries (a Try it on step 1, the last step written per
+#   device), now 3 steps for every device: read, do, do. Step 2 is lesson 12's paste Do block; step 3 opens a new
+#   chat for the learner's own client. The made-up client and his message are the review's.
+# - 2026-12-24, after the pre-merge walk: step 3 says where the client's message comes from, to delete the surname
+#   and address after pasting, and how the reply goes back to the client ("Firmer" stays first in the tip, to keep
+#   the Do block high); steps 2 and 3 draw pasting on a phone and on a computer side by side (paste-devices.svg).
+# Pictures: drawings of ChatGPT in a phone's browser beside a computer's (public/media/shared/chatgpt/), shared by
+#   every language.
+# Translating: the client's name, the job and the amount are made up; use a name common in your language and add your
+#   currency. Write Copy and Paste in bold as your phone shows them.
 short:
-  - Copy the client's message. Press **Open chatgpt.com** below. Cookie window? **Reject non-essential**. Paste the message there.
-  - 'Say what you want to answer, in simple words: “Tell the client I can come on Thursday, not sooner.”'
-  - 'Ask: “Write a polite, short reply.” Not strict enough? Say “stricter”.'
-  - Read it before you send it. It is sent in your name.
+  - Copy the client's message. Press **Open chatgpt.com** below and paste it there.
+  - 'Add in your own words what to answer, and ask: “Write a polite, short reply.”'
+  - Too soft? Write **Firmer**.
+  - Check dates and promises before you send it. The reply goes out in your name.
+  - Looks right? Under the answer, press the two sheets and paste it into your chat with the client.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/interpreter.svg
@@ -39,99 +48,45 @@ explain:
     - The interpreter says it politely. What is said is still your call.
     - It may add a word you never said. Read the reply before sending.
 steps:
-  - title: Copy the client's message
-    kind: do
-    away: true
-    text: |
-      Message on another device? Open this lesson there. Hold a finger on a client's message, or any other. In an email, drag the markers over what you need, without names, addresses or account numbers. Then **Copy** or two sheets.
-
-      Computer: select it with the mouse, Ctrl and C (Mac: Cmd and C).
-    image:
-      src: media/shared/phone/copy-message.svg
-      alt: 'A messaging app on a phone. A finger is held on the client''s message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
-      marked: [Copy]
-    tip: |
-      To select with the mouse, press at the first word, hold the button and move to the last word.
-
-      To find your place on the other device, open this website there the way you opened it here. Press **Lessons**, then open this lesson.
-  - title: Paste it into the AI app
+  - title: 'See it: an angry client, a calm reply'
+    kind: read
+    text: You say what to answer. AI writes it politely.
+    example:
+      app: ChatGPT
+      got:
+        from: Sam
+        text: The heating is broken again! I paid 200, and for what? Be here tomorrow!
+      turns:
+        - me: Tell him I can come on Thursday at 10, and there is nothing to pay for the check. Write a polite, short reply.
+        - ai: I am sorry for the trouble. I can come on Thursday at 10:00 and check the heating system again. There is nothing to pay for the second check. Thank you for your patience!
+  - title: Try the same
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
-
-      Hold your finger in the field, **Paste**. On a computer: click in the field, Ctrl and V (Mac: Cmd and V). Do not send yet.
+      ChatGPT writes a calm reply to the client.
+    prompt: |
+      A client wrote: “The heating is broken again! I paid 200, and for what? Be here tomorrow!”
+      Tell him I can come on Thursday at 10, and there is nothing to pay for the check. Write a polite, short reply.
+    there: There, paste the text into the box, then press the arrow.
     image:
-      src: media/shared/chatgpt/phone-paste.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
-      marked: [Paste]
-  - title: Say what you want to answer
+      src: media/shared/chatgpt/paste-devices.svg
+      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
+      marked: [Paste, Ctrl, V]
+    tip: 'On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).'
+  - title: Now, a client of yours
     kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      In the same field, under the client's message, write your answer the way you would say it to a colleague.
+      Open the client's message or email and copy it. After pasting, delete the surname and address.
 
-      For example: **Tell the client I can come on Thursday, not sooner. The price stays the same.**
-
-      Do not send it yet. On a computer, Shift and Enter together make a new line.
+      Promises right? Under the answer, press the two sheets and paste it into your chat with the client.
+    there: There, paste the client's message, add what to answer, then press the arrow.
     image:
-      src: media/shared/chatgpt/phone-type.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. The text field holds a long text: the client''s message, then your own words. On the right the whole field is enlarged and circled.'
-    tip: It does not have to sound nice.
-  - title: Ask for a polite reply
-    kind: do
-    text: |
-      Under your words, add: **Write a polite, short reply to the client.**
-
-      Press the send button, the arrow next to the text field.
-    image:
-      src: media/shared/chatgpt/phone-send.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top, with your text in the text field. Enlarged on the right: the round send button with the arrow is circled.'
-  - title: Change the tone
-    kind: do
-    text: |
-      Try another tone, in one word or one sentence (1):
-
-      **Stricter.**
-
-      **Shorter.**
-
-      **Simpler, the way I talk.**
-
-      Press the arrow (2). AI writes a new reply.
-    image:
-      src: media/shared/chatgpt/phone-shorter.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first reply, 1 marks a short request typed in the field, not sent yet, and 2 the round button with the arrow.'
-  - title: Check it and copy it
-    kind: do
-    text: |
-      The reply goes out in your name. Check the dates, prices and promises. AI may have added what you did not say.
-
-      Under the reply, press the two sheets. The reply is now copied.
-    image:
-      src: media/shared/chatgpt/phone-copy.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the reply, a row of small signs. The first one, two sheets, is circled.'
-  - title: Paste it and send it yourself
-    kind: do
-    away: true
-    only: [android, iphone]
-    text: |
-      In your message to the client, hold a finger in the text box, then **Paste**. Delete AI's lines (“Here is…”) and fill in anything in [square brackets]. Then send it. Not sending it now? Press **Finish**.
-    image:
-      src: media/shared/phone/paste.svg
-      alt: 'A messaging app on a phone. A finger is held in the empty text field at the bottom. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
-      marked: [Paste]
-    tip: The client is very angry? Prepare the reply now, and send it an hour later.
-  - title: Paste it and send it yourself
-    kind: do
-    away: true
-    only: [windows, mac, chromebook]
-    text: |
-      You copied it with the two sheets (1). In your message to the client, click in the text box (2), then Ctrl and V (Mac: Cmd and V). Delete AI's lines (“Here is…”) and fill in anything in [square brackets]. Then send it. Not sending it now? Press **Finish**.
-    image:
-      src: media/shared/chatgpt/copy-paste.svg
-      alt: Left, chatgpt.com. Under ChatGPT's answer the two sheets are ringed (1). An arrow leads right, to a new email at mail.google.com. Its text box is ringed (2).
-    tip: The client is very angry? Prepare the reply now, and send it an hour later.
+      src: media/shared/chatgpt/paste-devices.svg
+      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
+      marked: [Paste, Ctrl, V]
+    tip: 'Too soft? Write **Firmer**. Wrong promises? Tell ChatGPT what to fix. Copy a message on a phone: hold your finger on it and press **Copy**. On a computer: select it, then Ctrl and C. No such message right now? Make one up.'
 ---
-You decide what to answer. AI only helps you say it politely and briefly.
+You decide what to answer. AI helps you say it politely and briefly.
 
-The app in the pictures is ChatGPT in a phone's browser, drawn without its words. Other AI apps have the same buttons in much the same places.
+The reply goes out in your name, so read it before you send it.

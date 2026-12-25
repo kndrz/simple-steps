@@ -28,7 +28,7 @@ test('come-back card: once on the step that sends the learner away, closed for g
   await page.goto(first);
   const card = page.locator('[data-come-back]');
   await expect(card).toBeVisible();
-  await expect(card).toContainText(t('comeBack.title'));
+  await expect(card).toContainText(t('comeBack.text'));
   await expect(card.getByRole('button', { name: t('comeBack.how') })).toBeVisible();
   // Under the title, above the picture and the step text: read before "type gmail.com in the
   // address bar", so the address does not go into this lesson's own address bar.
@@ -179,12 +179,13 @@ test("come-back card: its key opens the way back over the step, drawn for the le
   expect(drawings.size).toBe(Object.keys(agents).length);
 });
 
-test('lesson 0, a lesson for every device: its first steps play without asking; the step that differs asks, then goes on on that device', async ({
+test('lesson 0, a lesson for every device: its first page asks; an old link to its first steps plays them, and the step that differs asks', async ({
   page,
 }) => {
-  // The cover starts the steps straight away: no device question on it.
+  // The cover asks for the device, like any lesson with steps per device (a question between two
+  // steps broke a task in two); a link to its shared first steps still plays them without a device.
   await page.goto(guideUrl);
-  await expect(page.locator('[data-device-pick]')).toHaveCount(0);
+  await expect(page.locator('[data-device-pick] a').first()).toBeVisible();
   await page.goto(`${guideUrl}1/`);
   const total = Number((await page.locator('.step-count').innerText()).match(/(\d+)\D*$/)![1]);
   let n = 1;

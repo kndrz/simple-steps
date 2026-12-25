@@ -13,7 +13,16 @@ import { getCollection } from 'astro:content';
 import { loadConfig } from './config';
 import { localeFiles, makeT, templateContext } from './i18n';
 import { curriculumIssues, learnFirst, levelPath, type WhereQuestion, whereWalk } from './curriculum';
-import { checkLesson, formatIssue, hintWordsOf, openWordsOf, textBudgetOf, type CheckContext, unverifiedAllowed } from './lesson-check';
+import {
+  checkLesson,
+  formatIssue,
+  hintWordsOf,
+  openWordsOf,
+  patternStrictOf,
+  textBudgetOf,
+  type CheckContext,
+  unverifiedAllowed,
+} from './lesson-check';
 import { asShown, pickVersions, shownAs, switchedOff } from './lesson-versions';
 import { resolveContentLinks } from './links';
 import type { StartLesson } from './start';
@@ -26,7 +35,7 @@ import { backFamily, type BackFamily } from './open-link';
 import { localeHref } from './urls';
 import type { Practice } from './practice';
 import type { LessonFacts } from './progress/state';
-import { sharedStart, variantsOf } from './progress/devices';
+import { deviceForNext, sharedStart, variantsOf } from './progress/devices';
 import { ticksOf, type AiStage, type Group, type Lesson, type Level } from './schema';
 
 interface Localized<T> {
@@ -89,7 +98,8 @@ function validatePublishedLessons(): Promise<void> {
       },
       openWords: (lang) => openWordsOf(localeFiles[lang] as Parameters<typeof openWordsOf>[0]),
       textBudget: (lang) => textBudgetOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
-      // The optional word lists: rule first-visit is an error, and rule label skips a cookie window's key.
+      patternStrict: (lang) => patternStrictOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
+      // The optional word lists: rule label skips a cookie window's key.
       hintWords: (lang) => hintWordsOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
       offWords: (lang) => offWordsOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
       playerKeys: (lang) => playerKeysOf(localeFiles[lang] as { player?: Record<string, unknown> } | undefined),
@@ -335,18 +345,79 @@ export async function startLessonsFor(lang: string): Promise<(StartLesson & { lo
 }
 
 /** What the browser needs to tell how far a learner is in a lesson (src/lib/progress/state.ts › lessonView). */
-export function lessonFacts(lesson: LocalizedLesson): LessonFacts {
-  return { steps: variantsOf(lesson.data) ?? lesson.data.steps.length, ticks: ticksOf(lesson.data) };
+export function lessonFacts(lesson: LocalizedLesson, check = false): LessonFacts {
+  return { steps: variantsOf(lesson.data) ?? lesson.data.steps.length, ticks: ticksOf(lesson.data), ...(check ? { check } : {}) };
+}
+
+/** The lesson has questions at the end (practice.yaml `check:`): its last step leads to them. */
+export async function hasCheck(lesson: LocalizedLesson): Promise<boolean> {
+  return Boolean((await practiceFor(lesson))?.check?.length);
+}
+
+/** lessonFacts with its questions at the end, for a page whose script tells "only the questions are left". */
+export async function lessonFactsWithCheck(lesson: LocalizedLesson): Promise<LessonFacts> {
+  return lessonFacts(lesson, await hasCheck(lesson));
 }
 
 /**
  * The walking order of the whole site (lessons with steps) as the lesson lists hand it to their
  * script, so "next for you" is the same lesson in every list, and in none when it is not on the
- * page (src/scripts/lessons.ts): each lesson's id with its steps and tasks.
+ * page (src/scripts/lessons.ts): each lesson's id with its steps, tasks and whether questions end it.
  */
 export async function walkFor(lang: string): Promise<string> {
   const lessons = (await lessonsFor(lang)).filter((l) => !l.data.draft);
-  return JSON.stringify(lessons.map((l) => ({ id: l.slug, ...lessonFacts(l) })));
+  return JSON.stringify(await Promise.all(lessons.map(async (l) => ({ id: l.slug, ...(await lessonFactsWithCheck(l)) }))));
+}
+
+/** A lesson the end of another may offer next, with what its card says (src/components/LessonDone.astro). */
+export interface NextCard extends LessonFacts {
+  id: string;
+  /** Its address, on the learner's device when it has steps for it. */
+  href: string;
+  title: string;
+  /** The language of its words when they are a fallback. */
+  lang?: string;
+  about: string;
+  minutes: number;
+  /** Its number of steps on that device, or the same on every device; none when it differs. */
+  count?: number;
+}
+
+/**
+ * The number of steps a lesson's card says: on the device, or the same on every device, else none
+ * (as on its card in the lists).
+ */
+export function stepsToSay(lesson: LocalizedLesson, device: string | undefined): number | undefined {
+  const variants = variantsOf(lesson.data);
+  if (!variants) return lesson.data.steps.length;
+  const own = deviceForNext(lesson.data, device);
+  const counts = own && variants[own] ? [variants[own].length] : [...new Set(Object.values(variants).map((l) => l.length))];
+  return counts.length === 1 ? counts[0] : undefined;
+}
+
+/**
+ * Every lesson with steps, in the walking order, as the end of a lesson hands them to its script:
+ * with the one "next lesson" rule (src/lib/progress/state.ts › nextLessonId) and the learner's
+ * progress, it may offer another than the one written in the page (one already finished).
+ */
+export async function nextCardsFor(lang: string, device: string | undefined): Promise<NextCard[]> {
+  const lessons = (await lessonsFor(lang)).filter((l) => !l.data.draft);
+  return Promise.all(
+    lessons.map(async (l) => {
+      const own = deviceForNext(l.data, device);
+      const count = stepsToSay(l, device);
+      return {
+        id: l.slug,
+        ...(await lessonFactsWithCheck(l)),
+        href: localeHref(lang, 'lessons', l.slug, ...(own ? [own] : [])),
+        title: fill(l.data.title, l.lang, l.source),
+        ...(l.fallback ? { lang: l.lang } : {}),
+        about: fill(l.data.summary, l.lang, l.source),
+        minutes: l.data.minutes,
+        ...(count !== undefined ? { count } : {}),
+      };
+    }),
+  );
 }
 
 /** A drawing of the way back on one device, as the lesson that teaches it shows it. */

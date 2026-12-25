@@ -403,9 +403,9 @@ html.has-bottom-keys {
    under the step's title, before the picture: on a phone it takes the place of part of the
    picture, so it is on the first screen (tests/e2e/fold.spec.ts). On a Try it step it follows the
    practice, before the step's words (src/components/ComeBack.astro). ---- */
-/* Tight on every screen (look round 3: 230px tall on a laptop, its text pushed the step's words
-   under Back / Next): its title, its line and its two keys take as little room as they can; the
-   keys share a row when their words fit. */
+/* Slim on every screen (look round 3: 230px tall on a laptop; polish board 2026-12-24: the whole
+   first screen at 360 × 640, the step's first order under Back / Next): one short line in bold, and
+   under it two small keys side by side, as wide as their words. About 150px on a 360px phone. */
 .come-back {
   margin: 0 0 var(--s-4);
   padding: var(--s-2) var(--s-3);
@@ -448,9 +448,9 @@ html.has-bottom-keys {
   pointer-events: none;
 }
 .come-back-keys .button {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-height: var(--target);
-  padding: 0.2rem 0.7rem;
+  padding: 0.2rem 0.6rem;
   font-size: var(--t-body);
   line-height: 1.2;
 }
@@ -1048,7 +1048,10 @@ html.has-bottom-keys {
     gap: 0.55em;
     font-size: var(--t-button);
   }
+  /* A card in the middle of the screen with room around it, never a strip from edge to edge. */
   .sheet {
+    max-height: calc(100vh - 2 * var(--s-5));
+    max-height: calc(100dvh - 2 * var(--s-5));
     margin: auto;
     border-radius: var(--r-3);
   }
@@ -1276,7 +1279,7 @@ main:has(> .player) {
     min-width: 0.15rem;
   }
   /* The come-back card: its icon in the title's line and slim sides, so a word of the title fits
-     ("kompiuter|yje?" beside the icon). */
+     (a long word beside the icon). */
   .come-back {
     padding-inline: var(--s-2);
   }
@@ -1372,6 +1375,8 @@ main:has(> .player) {
   margin: 0 0 var(--s-1);
   color: var(--ink-soft);
   font-weight: 600;
+  /* A sender that is one web address (shop.example) breaks inside the card, text twice as big at 320px. */
+  overflow-wrap: anywhere;
 }
 /* A received message copies whole on a long press (lesson 25 copies it by hand). */
 .example-got > p:not(.example-from) {
@@ -1468,6 +1473,9 @@ main:has(> .player) {
   line-height: 1.4;
 }
 .compare-item {
+  /* A long web address must not widen the list past the screen (text twice as big at 320px). */
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: var(--s-3);
   border: 2px solid var(--line);
   border-radius: var(--r-2);
@@ -1573,16 +1581,6 @@ main:has(> .player) {
     flex: none;
     margin: 0;
   }
-  /* The words to copy: three lines in sight, the rest copied all the same (the key copies the whole). */
-  .prompt-text {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-  }
-  .prompt-text.is-open {
-    display: block;
-  }
   .example {
     padding: var(--s-2);
   }
@@ -1591,6 +1589,18 @@ main:has(> .player) {
     padding: var(--s-2) var(--s-3);
   }
 }
+/* The words to copy: three lines in sight on every screen, the rest copied all the same (the key
+   copies the whole; "Show all the text" unfolds them). On a 1366×768 laptop a four-line contract
+   pushed line 3 under Back / Next (prewalk of PR 70, lesson 11). */
+.prompt-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.prompt-text.is-open {
+  display: block;
+}
 .open-then {
   margin: var(--s-2) 0 0;
 }
@@ -1598,10 +1608,6 @@ main:has(> .player) {
   flex: none;
   font-weight: 750;
   white-space: nowrap;
-}
-.open-n-back {
-  float: inline-start;
-  margin: var(--s-1) 0.3em 0 0;
 }
 .help-step {
   margin: 0 0 var(--s-5);
@@ -1623,10 +1629,29 @@ main:has(> .player) {
   justify-content: flex-start;
   text-align: start;
 }
+/* With big text on a phone the words take a row of their own under the icon, instead of breaking
+   inside a word ("padaryt / i"): they need room for about one long word beside it (review T05). */
+.detour .button {
+  flex-wrap: wrap;
+}
+.detour .button > span {
+  flex: 1 1 9ch;
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: auto; /* a word too long for the row ("screenshot?" at 320 px) breaks with a hyphen */
+  hyphenate-limit-chars: 10 4 4; /* but a short word that fits a row stays whole ("padaryti", "ekrano") */
+}
 .detour-back {
   margin: 0 0 var(--s-3);
 }
 .detour-back[hidden] {
+  display: none;
+}
+.detour-home {
+  margin: 0 0 var(--s-3);
+  font-weight: 700;
+}
+.detour-home[hidden] {
   display: none;
 }
 

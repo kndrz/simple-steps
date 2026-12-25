@@ -12,18 +12,18 @@ levels:
     canAlready: Jau mokate įjungti savo įrenginį. To užtenka.
     ladder: Visiškas naujokas
   - id: everyday
-    title: Kasdien
-    summary: El. pašto adresas, prisijungimas, slaptažodžiai – tai, ko prireikia beveik kasdien.
+    title: Kasdieniai reikalai
+    summary: El. paštas, slaptažodžiai, „Wi-Fi“, prisijungimas prie banko – tai, ko prireikia beveik kasdien.
     canAlready: Jau mokate atsidaryti svetainę ir parašyti kelis žodžius.
-    ladder: Pradedantysis, mėgėjas
+    ladder: Telefonas ar kompiuteris – jau pažįstami
     questions:
       - Ar mokate atsidaryti svetainę ir joje judėti – slinkti, paspausti nuorodą, grįžti atgal?
       - Ar mokate savo įrenginyje parašyti kelis žodžius, pavyzdžiui, vardą paieškos laukelyje?
   - id: confident
-    title: DI naujokams
-    summary: Pirmieji klausimai DI, kurį DI pasirinkti ir kiek juo pasitikėti.
+    title: Drąsesni žingsniai
+    summary: Pirmieji klausimai DI ir kiek juo pasitikėti, saugūs naršyklės plėtiniai ir pirkimas internetu.
     canAlready: Jau mokate perskaityti savo el. laiškus ir prisijungti svetainėje.
-    ladder: Naujokas su DI
+    ladder: Naršote laisvai, DI – dar naujiena
     questions:
       - Ar turite el. pašto adresą ir mokate atsidaryti bei perskaityti laiškus?
       - Ar esate kur nors prisijungę su slaptažodžiu arba jums atsiųstu kodu?
@@ -31,7 +31,7 @@ levels:
     title: Pažengusiems
     summary: DI kaip pagalbininkas laiškams, klientams ir dokumentams – ir DI, kuris atlieka užduotis už jus.
     canAlready: Jau mokate užduoti klausimą DI ir pasitikrinate, ką jis atsako.
-    ladder: Žinovas, o vėliau – tikras užklausų meistras
+    ladder: DI – kasdienis pagalbininkas
     questions:
       - Ar esate uždavę klausimą dirbtiniam intelektui (DI) ir gavę naudingą atsakymą?
       - Ar pasitikrinate, ką DI pasako, prieš tuo pasikliaudami?

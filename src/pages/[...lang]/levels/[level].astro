@@ -51,7 +51,7 @@ const [nextBefore, nextAfter] = around('levels.after');
   </div>
   <section class="level-lessons" aria-labelledby="level-lessons-title">
     <h2 id="level-lessons-title">{t('levels.lessonsHere')}</h2>
-    <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })} data-walk={walk}>
+    <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })} data-to-check={t('lessons.toCheck')} data-walk={walk}>
       <ol class="lesson-list">
         {level.lessons.map((l) => <LessonCard lesson={l} lang={lang} track={trackOf(l.data.group)} />)}
       </ol>

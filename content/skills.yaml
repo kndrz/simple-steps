@@ -5,18 +5,24 @@ skills:
   - this-website
   - type-text
   - take-photo
+  - free-space
   - photo-backup
   - text-size
+  - install-app
   - web-search
   - connect-wifi
   - buy-ticket
+  - find-way
+  - book-doctor
   - email-address
   - login-code
   - strong-password
   - spot-scam
   - spot-fake-ad
+  - check-shop
   - confirm-on-phone
   - copy-paste
+  - video-call
   - ask-ai
   - ai-limits
   - ai-private-data
@@ -26,6 +32,7 @@ skills:
   - ai-privacy-settings
   - ai-second-opinion
   - ai-photo
+  - ai-translate
   - screenshot
   - ask-ai-screen
   - ai-explain

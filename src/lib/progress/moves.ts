@@ -29,7 +29,7 @@
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
  * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
  * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows); lesson 28's row (both at once)
- * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2.
+ * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; lessons 12 and 26 per device, 1766801200_devices_12_26; lesson 28 per phone, 1766801300_devices_28; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; lessons 33 and 35, 1766801500_walk_33_35.
  *
  * Pure: no storage, no clock.
  */
@@ -123,6 +123,56 @@ export const STEP_MOVES: readonly StepMove[] = [
   { id: '2026-12-rework-06', lesson: '06-letter-photo', removed: [1, 2, 3, 4, 5], inserted: [1, 2, 3] },
   { id: '2026-12-rework-08', lesson: '08-part-photo', removed: [1, 2, 3, 4, 5], inserted: [1, 2] },
   { id: '2026-12-rework-11', lesson: '11-explain-document', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [1, 2, 3] },
+  // Lesson 28 (2026-12-24) rewritten whole: see, take the screenshot, show it to AI (a phone's and a
+  // computer's own version), your own screen (the same).
+  { id: '2026-12-rework-28', lesson: '28-ask-ai-screen', removed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], inserted: [1, 2, 3, 4, 5, 6] },
+  { id: '2026-12-walk-21', lesson: '21-ai-in-browser', removed: [9], inserted: [9] },
+  // Lessons 12 and 26 per device (beginner walk, 2026-12-24: a computer saw only phones). Lesson 12: step 2 gets a
+  // computer's version (3) after the phones' (2); step 3, now Android's (4), gets an iPhone's (5) and a computer's (6).
+  // Lesson 26: step 4, now Android's, gets an iPhone's (5) and a computer's (6). The old tick goes to each version.
+  {
+    id: '2026-12-devices-12',
+    lesson: '12-scam-check',
+    inserted: [3, 5, 6],
+    copied: [
+      [2, 3],
+      [4, 5],
+      [4, 6],
+    ],
+  },
+  {
+    id: '2026-12-devices-26',
+    lesson: '26-buy-cinema-ticket',
+    inserted: [5, 6],
+    copied: [
+      [4, 5],
+      [4, 6],
+    ],
+  },
+  // Lesson 28 per phone (beginner walk round 4, 2026-12-24: Android was told about iPhone, with two phones in one
+  // picture). Steps 3 and 5 become Android's; each gets an iPhone's version right after it (4 and 7). The tick goes to both.
+  {
+    id: '2026-12-devices-28',
+    lesson: '28-ask-ai-screen',
+    inserted: [4, 7],
+    copied: [
+      [3, 4],
+      [6, 7],
+    ],
+  },
+  // Batch 3 (2026-12-24): lessons 07, 13, 09 and 10 rewritten whole.
+  { id: '2026-12-rework-07', lesson: '07-family-message', removed: [1, 2, 3, 4, 5], inserted: [1, 2, 3, 4] },
+  { id: '2026-12-rework-13', lesson: '13-what-is-ai', removed: [1, 2, 3, 4, 5, 6, 7, 8, 9], inserted: [1, 2, 3] },
+  { id: '2026-12-rework-09', lesson: '09-quote-invoice', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3] },
+  { id: '2026-12-rework-10', lesson: '10-client-reply', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3] },
+  // Batch 4 (2026-12-24): lessons 04, 30 and 29 rewritten whole.
+  { id: '2026-12-rework-04', lesson: '04-scams', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3, 4] },
+  { id: '2026-12-rework-30', lesson: '30-fake-ads', removed: [1, 2, 3, 4, 5], inserted: [1, 2, 3] },
+  { id: '2026-12-rework-29', lesson: '29-confirm-on-phone', removed: [1, 2, 3, 4, 5, 6], inserted: [1, 2, 3] },
+  // Lesson 33 (beginner walk round 8, 2026-12-24): emptying the trash (6, 7) goes to the end (8, 9), so removing an app
+  // moves up (6, 7) with its tick. Lesson 35: step 4, for the next call, is a step to read now.
+  { id: '2026-12-walk-33', lesson: '33-free-space', removed: [6, 7], inserted: [8, 9] },
+  { id: '2026-12-walk-35', lesson: '35-video-call', removed: [4], inserted: [4] },
 ];
 
 /** One step number after a move, or null when its step went out. */

@@ -1,6 +1,6 @@
 /**
- * The come-back card (src/components/ComeBack.astro, src/lib/come-back.ts): "Doing it on this phone
- * or computer? Keep this lesson open", under the step's title (on a "Try it" step after the
+ * The come-back card (src/components/ComeBack.astro, src/lib/come-back.ts): "Keep this lesson open,
+ * then come back here.", under the step's title (on a "Try it" step after the
  * practice, before the step's words). It waits hidden in the page and shows until the learner
  * presses "Got it"; from then on this device never shows it again. Its
  * "How to come back here" opens the drawing of the way back over the step, like "Not back here?
@@ -74,8 +74,11 @@ export function initComeBack(root: ParentNode = document) {
     // (or a link of the text, the tick). When its top is on the screen the page stays where it is,
     // so it does not jump past the start of the text. On a Try it step the step's words follow the
     // card: they take the focus themselves, read from their start (nothing to press there).
-    const after = card.nextElementSibling;
-    const words = after instanceof HTMLElement && after.matches('.step-text') ? after : undefined;
+    // A step done on a phone has "Do this on your phone" first (src/components/WayBack.astro,
+    // phoneFirst): shown (a computer), it takes the focus; hidden (a phone), the words do.
+    let after = card.nextElementSibling;
+    while (after instanceof HTMLElement && after.hidden) after = after.nextElementSibling;
+    const words = after instanceof HTMLElement && after.matches('.step-text, .way-back-phone') ? after : undefined;
     words?.setAttribute('tabindex', '-1');
     const next =
       words ??

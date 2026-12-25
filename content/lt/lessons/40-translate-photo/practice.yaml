@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 40 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys savo užrašo nuotrauką iškart siunčia tikram DI (3 ir 4 žingsniai).
+check:
+  - question: Gavote laišką angliškai iš užsienio įmonės. Nieko nesuprantate. Ką darote?
+    answers:
+      - text: Nufotografuoju visą lapą ir paprašau DI išversti ir paaiškinti.
+        right: true
+        why: Per minutę lietuviškai sužinosite, ko iš jūsų nori įmonė.
+      - text: Išmetu. Tikriausiai reklama.
+        why: Gal ir reklama, o gal svarbus laiškas. Pirma sužinokite, kas parašyta.
+      - text: Laukiu, kol kas nors išvers.
+        why: Nereikia laukti. DI išvers dabar pat.
+  - question: Vertime parašyta „5 dienas“, o ant pakuotės matote skaičių 3. Kuo pasitikite?
+    answers:
+      - text: Vertimu. DI geriau moka kalbą.
+        why: DI kartais suklysta. Skaičiai originale tie patys bet kuria kalba.
+      - text: 'Pakuote: 3 dienos.'
+        right: true
+        why: Skaičių galite pasitikrinti patys. Galioja tai, kas parašyta originale.
+      - text: Vidurkiu – 4 dienos.
+        why: Spėti nereikia. Galioja pakuotėje parašytas skaičius.
+  - question: Kelionėje DI išvertė meniu nuotrauką. Norite sužinoti, kuris patiekalas be mėsos. Kaip klausiate?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
+    answers:
+      - text: Lietuviškai, tame pačiame pokalbyje.
+        right: true
+        why: DI supranta lietuviškai ir jau matė meniu. Atsakys lietuviškai.
+      - text: Angliškai, kitaip nesupras.
+        why: Nebūtina. Klauskite ta kalba, kuria jums patogu.
+      - text: Siunčiu nuotrauką iš naujo naujame pokalbyje.
+        why: Nereikia. Tame pačiame pokalbyje DI meniu jau matė.
