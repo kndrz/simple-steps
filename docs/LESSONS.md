@@ -627,11 +627,11 @@ explain:                                     # optional
     - It answers from what it remembers. Now and then an answer is wrong, and it sounds just as sure.
     - So check anything that matters in a second place.
 steps:
-  - title: Switch on a second lock
+  - title: Make your own password
     text: |
       …
     explain:                                 # the same three lines on a step: the key sits under its text
-      image: media/shared/explain/second-lock.svg
+      image: media/shared/explain/own-keys.svg
       alt: …
       lines:
         - …
@@ -1071,6 +1071,9 @@ detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
   With storage switched off the key still opens the lesson, without the way back.
 - "Stuck?" on every step does the same for the screenshot: "How do I take a screenshot?" opens
   `site.config.yaml › askAi › lesson` (not on that lesson's own steps).
+- Back on the step by the key back, the step says so once, with the next move: after a step's own
+  key, to use here what was just learnt (`player.detourHome`); after "Stuck?", to take the
+  screenshot and press "Stuck?" again (`player.detourHomeHelp`).
 - It may stand in the middle of a task, unlike a `lesson:` link (rule `link-mid-task`), because
   the way back is exact. The same lesson in every language (rule `structure`).
 
@@ -1297,7 +1300,12 @@ ticks by number too: the same pull request adds a server migration that renumber
 rows (see the note at the top of `moves.ts`). A task that gets another device's own version right
 after it (`only:`) keeps its number, so its old tick stays on one device's version: the row also
 copies it to the new version (`copied: [[4, 5]]`), or a learner who finished the lesson on the
-other device finds it unfinished there. A unit test asks for that row.
+other device finds it unfinished there. A unit test asks for that row. Another one
+(`tests/unit/step-moves-shipped.test.ts`) lists every row in order: add the new row's line at the
+end of its list (a row without one still passes, as two pull requests that add
+rows may merge in either order). It fails when a listed row moves or changes; when a merge conflicts there,
+main's lines stay first. On a pull request, CI also checks that main's own rows come first,
+unchanged (`npm run step-moves:order`).
 
 ## Keeping facts fresh
 

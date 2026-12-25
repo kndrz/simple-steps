@@ -416,3 +416,32 @@ describe('progress card word lists', () => {
     for (const w of parseWords(readFileSync('content/en/words.txt', 'utf8'))) expect(w).toMatch(/^[a-z]+$/);
   });
 });
+
+describe('keepShortHyphens', () => {
+  it('keeps "Wi-Fi" whole, leaves addresses and long words alone', async () => {
+    const { keepShortHyphens } = await import('../../src/lib/hyphens');
+    expect(keepShortHyphens('Prisijunkite prie „Wi-Fi“.')).toBe('Prisijunkite prie „Wi-\u2060Fi“.');
+    expect(keepShortHyphens('Wi-Fi')).toBe('Wi-\u2060Fi');
+    expect(keepShortHyphens('siuntos-lt.example')).toBe('siuntos-lt.example');
+    expect(keepShortHyphens('https://a-b.example/x-y')).toBe('https://a-b.example/x-y');
+    expect(keepShortHyphens('well-known')).toBe('well-known');
+    expect(keepShortHyphens('Turn on **Wi-Fi**.')).toBe('Turn on **Wi-\u2060Fi**.');
+    expect(keepShortHyphens('(Wi-Fi)')).toBe('(Wi-\u2060Fi)');
+    expect(keepShortHyphens('[help](ab-cd)')).toBe('[help](ab-cd)');
+  });
+});
+
+describe('keepWordsWhole (plain strings: titles, alt text)', () => {
+  it('keeps names in quotes and addresses whole at their hyphen, nothing else', async () => {
+    const { keepWordsWhole } = await import('../../src/lib/hyphens');
+    expect(keepWordsWhole('Prisijunkite prie banko su „Smart-ID“')).toBe('Prisijunkite prie banko su „Smart-\u2060ID“');
+    expect(keepWordsWhole('Sign in with "Smart-ID"')).toBe('Sign in with "Smart-\u2060ID"');
+    expect(keepWordsWhole('duomenis: mokesciai-lt.example“')).toBe('duomenis: mokesciai-\u2060lt.example“');
+    expect(keepWordsWhole('Wi-Fi')).toBe('Wi-\u2060Fi');
+    expect(keepWordsWhole('https://a-b.example/x-y')).toBe('https://a-b.example/x-y');
+    expect(keepWordsWhole('me@a-b.example')).toBe('me@a-b.example');
+    expect(keepWordsWhole('shop.example/sign-up')).toBe('shop.example/sign-up');
+    expect(keepWordsWhole('well-known words, a twenty-letter-long-name')).toBe('well-known words, a twenty-letter-long-name');
+    expect(keepWordsWhole('„Wi-Fi“')).toBe('„Wi-\u2060Fi“');
+  });
+});

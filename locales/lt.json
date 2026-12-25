@@ -161,6 +161,7 @@
     "detourDone": "Grįžti prie {n} žingsnio",
     "detourBackShort": "Grįžti į ankstesnę pamoką",
     "detourHome": "Grįžote. Dabar šiame žingsnyje panaudokite tai, ką išmokote.",
+    "detourHomeHelp": "Grįžote. Padarykite ekrano kopiją ten, kur įstrigote, tada vėl paspauskite „{stuck}“ viršuje.",
     "detourBack": "Grįžti prie {n} žingsnio: {title}",
     "nextLesson": "Kita pamoka: {title}",
     "backToLessons": "Grįžti į pamokų sąrašą",
