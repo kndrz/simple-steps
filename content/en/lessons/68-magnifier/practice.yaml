@@ -1,0 +1,30 @@
+# Check yourself for lesson 68 (docs/LESSONS.md): each question is a new situation. When translating:
+# translate the words, keep the order of answers and right:. No Try it screen: the learner tries the real camera.
+check:
+  - question: A medicine leaflet says in tiny print how many tablets to take. What do you do?
+    answers:
+      - text: Guess from a similar medicine.
+        why: Never guess a dose. Make the text bigger with the camera and read it.
+      - text: Open the camera and zoom in with my fingers.
+        right: true
+        why: The camera makes the letters big, and you read the dose yourself.
+      - text: Wait for someone to come and read it.
+        why: No need to wait. The phone's camera makes the text bigger right now.
+  - question: When you zoom in, the letters go blurry. What do you do?
+    answers:
+      - text: Hold the phone even closer to the text.
+        why: Too close, and the camera can't focus. Move the phone a little further away.
+      - text: Turn the screen brightness all the way up.
+        why: Brightness doesn't make the picture sharp. Move the phone back and tap the screen on the text.
+      - text: Move it back and tap the text on screen.
+        right: true
+        why: That way the camera focuses on the text and it gets sharp.
+  - question: Your hands shake and the zoomed text jumps about. What do you do?
+    answers:
+      - text: Take a photo and zoom into the photo.
+        right: true
+        why: A photo stays still, so you can zoom in and read calmly.
+      - text: Read fast before it moves.
+        why: That's an easy way to misread. Take a photo and read it there.
+      - text: Make the phone's letters bigger in Settings.
+        why: That makes the phone's menus bigger, not the camera picture. Take a photo and zoom into it.

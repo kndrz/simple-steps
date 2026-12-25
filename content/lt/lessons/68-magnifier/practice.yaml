@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 68 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikra kamera.
+check:
+  - question: Ant vaistų lapelio labai smulkiai parašyta, kiek tablečių gerti. Ką darote?
+    answers:
+      - text: Spėju pagal panašų vaistą.
+        why: Dozės spėti negalima. Padidinkite tekstą kamera ir perskaitykite.
+      - text: Atidarau kamerą ir pirštais padidinu tekstą.
+        right: true
+        why: Kamera padidina raides, ir dozę perskaitote patys.
+      - text: Laukiu, kol kas nors ateis ir perskaitys.
+        why: Laukti nereikia – telefono kamera padidins tekstą dabar.
+  - question: Priartinus raidės susilieja. Ką darote?
+    answers:
+      - text: Kišu telefoną dar arčiau prie teksto.
+        why: Iš per arti kamera nesufokusuoja. Atitraukite telefoną šiek tiek toliau.
+      - text: Nustatymuose pašviesinu ekraną iki galo.
+        why: Ekrano šviesumas vaizdo nepaaštrina. Atitraukite telefoną ir paspauskite ekraną ant teksto.
+      - text: Atitraukiu telefoną ir paliečiu tekstą.
+        right: true
+        why: Taip kamera sufokusuoja tekstą, ir jis tampa ryškus.
+  - question: Rankos dreba, ir padidintas tekstas šokinėja. Ką darote?
+    answers:
+      - text: Nufotografuoju ir padidinu nuotrauką.
+        right: true
+        why: Nuotrauka nejuda – ją galite didinti ir skaityti ramiai.
+      - text: Skaitau greitai, kol nesujudėjo.
+        why: Taip lengva perskaityti neteisingai. Nufotografuokite ir skaitykite nuotraukoje.
+      - text: Nustatymuose padidinu telefono raides.
+        why: Tai didina telefono meniu raides, ne vaizdą kameroje. Nufotografuokite ir padidinkite nuotrauką.
