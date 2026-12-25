@@ -173,8 +173,8 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    - `groups.yaml`: the topics. Translate, rename, reorder, or add one of your own (a new id, the
      same in every language of your site; a lesson joins it with `group: <id>`). A topic without
      lessons is not shown.
-   - `skills.yaml`: the name of each skill in `content/skills.yaml`, starting with a verb. Add a
-     skill for your own lessons to `content/skills.yaml` and name it in every language.
+   - `skills.yaml`: the name of each skill in `content/skills.yaml`, starting with a verb. A skill
+     of your own lessons goes in the lesson that teaches it (`skills:`, docs/LESSONS.md).
 
    Start each lesson of your own with `npm run new-lesson`: it writes the lesson pattern, See, Do,
    Your own, Test, in lesson 12's shape ([LESSONS.md](LESSONS.md#1-start-npm-run-new-lesson)).
@@ -203,7 +203,9 @@ Your own look, if you want one: the logo is `public/favicon.svg`, the colours ar
 `public/media/shared/` (this website's screen, passwords and scams, a generic AI app, a generic
 sign-up page, a generic browser, a messaging app on a phone, the screens of ChatGPT, Gemini, Claude
 and Copilot) have no words of ours in them, only web addresses and product names, so you can keep
-them. You teach another AI
+them. Only lesson 0's tab drawings (`public/media/shared/how-to-use/new-tab-*.svg`) carry the logo,
+on this lesson's tab: with a logo of your own, copy it there too, or "the lesson's tab, with this
+website's icon" points at ours. You teach another AI
 app? Draw its screen by [the same rules](CAPTURE.md#drawings-without-words).
 
 ### The start question

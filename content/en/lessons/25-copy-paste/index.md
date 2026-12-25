@@ -15,7 +15,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "f45e24074336", practice: "9c84e185f6a3"}
+translatedFrom: {lang: lt, source: "7fdf08e13c32", practice: "6db97f275db4"}
 order: 25
 group: device
 title: Copy and paste
@@ -48,15 +48,28 @@ steps:
         text: 'The new address of the clinic: 12 Linden Street, second floor.'
   - title: Copy this message
     kind: read
-    text: |
-      Hold your finger on the message until a menu opens. Press **Copy**.
-
-      On a computer: click before the first word, hold the mouse button and drag to the end. Then hold Ctrl and press C (Mac: Cmd).
+    only: [android, iphone]
+    text: Hold your finger on the message until a menu opens. Press **Copy**.
     example:
       got:
         from: Ana
         text: 'The new address of the clinic: 12 Linden Street, second floor.'
-    tip: Only one word selected? Drag both blue markers to the start and the end of the message, then press **Copy**. A laptop with no mouse? Press the touchpad down and, without lifting your finger, slide to the end.
+    image:
+      src: media/shared/phone/copy-message.svg
+      alt: 'A messaging app on a phone. A finger is held on a message, and a menu has opened under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
+    tip: Only one word selected? Drag both blue markers to the start and the end of the message, then press **Copy**.
+  - title: Copy this message
+    kind: read
+    only: [windows, mac, chromebook]
+    text: 'Click before the first word, hold the mouse button and drag to the end (1). Then hold Ctrl and press C (Mac: Cmd).'
+    example:
+      got:
+        from: Ana
+        text: 'The new address of the clinic: 12 Linden Street, second floor.'
+    image:
+      src: media/shared/basics/computer-copy.svg
+      alt: 'An email open on a computer. 1: three lines of its text selected in blue, the mouse pointer at their end, circled.'
+    tip: Not all of it selected? Click an empty spot and drag again. A laptop with no mouse? Press the touchpad down and, without lifting your finger, slide to the end.
   - title: Paste it here
     kind: do
     only: [android, iphone]

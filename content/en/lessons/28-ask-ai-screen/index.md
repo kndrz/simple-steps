@@ -15,7 +15,7 @@
 # Translating: write the names in bold as your language's phones and chatgpt.com show them.
 id: 28-ask-ai-screen
 status: published
-translatedFrom: {lang: lt, source: "8ac5deb47588", practice: "7aeb4232ff5c"}
+translatedFrom: {lang: lt, source: "3d1c0b38d73c", practice: "7aeb4232ff5c"}
 order: 28
 group: ai
 reviewed: 2026-12-24
@@ -73,11 +73,9 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      The screenshot is the newest picture. Once it's added, hold your finger in the box, paste the question and press the arrow.
-
       Do not send a screen with a password or a card number.
     prompt: I want to buy this filter. What do I press? One step at a time.
-    there: There, press **+** (1), **Photos** (2) and choose the screenshot.
+    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
@@ -87,11 +85,9 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      The screenshot is the newest picture. Once it's added, hold your finger in the box, paste the question and press the arrow.
-
       Do not send a screen with a password or a card number.
     prompt: I want to buy this filter. What do I press? One step at a time.
-    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot.
+    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
@@ -111,11 +107,9 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Find a screen where you're stuck and take a screenshot. Add it the same way as before.
-
-      Once the screenshot is added, first write in the box what you want to do, for example: “I want to buy a train ticket.” Then paste the question after it and press the arrow.
+      Find a screen where you're stuck and take a screenshot.
     prompt: This is a screenshot of my screen. What do I press next? Tell me one step at a time.
-    there: There, press **+** (1), **Photos** (2) and choose the screenshot.
+    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Write what you want to do, paste the question, press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
@@ -126,11 +120,9 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Find a screen where you're stuck and take a screenshot. Add it the same way as before.
-
-      Once the screenshot is added, first write in the box what you want to do, for example: “I want to buy a train ticket.” Then paste the question after it and press the arrow.
+      Find a screen where you're stuck and take a screenshot.
     prompt: This is a screenshot of my screen. What do I press next? Tell me one step at a time.
-    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot.
+    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Write what you want to do, paste the question, press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'

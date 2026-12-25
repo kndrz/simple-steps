@@ -79,6 +79,7 @@
     "offNote": "This website has not switched this on, so there are no steps to follow here.",
     "start": "Start the lesson",
     "continue": "Continue from step\u00a0{n}",
+    "startAt": "Start from step\u00a0{n}",
     "toCheck": "Answer the questions",
     "again": "Go through it again",
     "done": "Done",
@@ -159,6 +160,8 @@
     "ownTitle": "Try it on your own",
     "detourDone": "Back to step {n}",
     "detourBackShort": "Back to your lesson",
+    "detourHome": "You are back. Now, in this step, use what you just learned.",
+    "detourHomeHelp": "You are back. Take a screenshot where you got stuck, then press “{stuck}” at the top again.",
     "detourBack": "Back to step {n}: {title}",
     "nextLesson": "Next lesson: {title}",
     "backToLessons": "Back to all lessons",
@@ -320,12 +323,14 @@
       "phone-home": "a phone's home screen",
       "settings": "settings",
       "messages": "a messages app",
-      "ask-ai": "a cinema website and an AI chat"
+      "ask-ai": "a cinema website and an AI chat",
+      "tabs": "a browser with two tabs"
     },
     "parts": {
       "back": "Back",
       "reload": "Reload",
       "menu": "Menu",
+      "tabs": "Tabs",
       "address": "Address bar",
       "searchBox": "Search box",
       "on": "On",

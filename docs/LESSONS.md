@@ -627,11 +627,11 @@ explain:                                     # optional
     - It answers from what it remembers. Now and then an answer is wrong, and it sounds just as sure.
     - So check anything that matters in a second place.
 steps:
-  - title: Switch on a second lock
+  - title: Make your own password
     text: |
       …
     explain:                                 # the same three lines on a step: the key sits under its text
-      image: media/shared/explain/second-lock.svg
+      image: media/shared/explain/own-keys.svg
       alt: …
       lines:
         - …
@@ -726,6 +726,7 @@ uses. The whole model, with a diagram: [CURRICULUM.md](CURRICULUM.md).
 | `group: talk` | yes | The topic: an id from `content/<lang>/groups.yaml` (`device`, `internet`, `talk`, `ai`, `life`, `work`, `services`, `safe`). The field keeps its old name. |
 | `ai-stage: ask` | lessons that use AI | Its rung on the AI ladder (`aiStages` in `levels.yaml`): `understand`, `ask`, `check`, `create`, `delegate`. |
 | `teaches: [email-address]` | yes, at least one | What a learner can do after it: ids from `content/skills.yaml`. Only what its steps really do. Its end page says "You can now:" with their names (`content/<lang>/skills.yaml`), so it is never empty (`lessons:check` rule `teaches`). |
+| `skills: {set-alarm: Set an alarm on the phone}` | a lesson with a new skill | The new skill it teaches, named in this language (each id is in `teaches:`). It counts as a skill of `content/skills.yaml`, so a lesson pull request touches no shared skill file. An id lives here or in `content/skills.yaml`, never both, in one lesson only, and that lesson names it in every language it is in (`lessons:check` errors otherwise). |
 | `uses: [email-address]` | no | What it builds on. A skill it also teaches itself does not count. |
 | `platforms: [windows, mac]` | no | The devices it is for; left out, it works on any device (it happens in a web page). Ids: `android`, `iphone`, `windows`, `mac`, `chromebook`. |
 | `only: [iphone]` on a step | no | The step is for these devices only ([below](#one-lesson-several-devices)). |
@@ -860,7 +861,7 @@ before, so write the step text as if the screen were not there (and never "below
 ```yaml
 try:
   step: 6                       # the step whose page shows the screen
-  screen: search                # browser, search, app-store, phone-home, settings or messages
+  screen: search                # browser, search, app-store, phone-home, settings, messages, ask-ai or tabs
   words:                        # every word on the screen (the screen's own list, below)
     address: search.example     # made-up addresses: <something>.example
     placeholder: Search
@@ -931,6 +932,13 @@ The screens, their parts (what a task may name besides the ids in `words:`) and 
 | `settings` | back, row ids (a row with `switch:` or `tick:` flips when it is the right answer; `key: true` draws a row as a key, "Turn off") | none | the page ids | `pages:` id, title, rows (icon, value, a switch or a tick box; or `key: true` alone) |
 | `messages` | box, send, message ids; copy, paste (with their words) | box | chat, menu, paste, pasted, sent | title, placeholder, messages (1 to 4: id, text, `mine:`), copy, paste |
 | `ask-ai` | shot, send, site, ids of times and seats | none | each page id; for a page with `ask:` also `<id>-ask` and `<id>-answer` | site, address (….example), shot, back, chat, note (says the answer was written in advance), pages (id, title, lines, films: title, line, icon, times; hall: front, rows with seats, a seat without an id is taken; ask + answer) |
+| `tabs` | tab ids; tabs (the phone's square), menu (Safari's ⋯), all-tabs (its row) | none | each tab's id; grid (the open tabs side by side), menu (form `menu` only) | form (`strip`: a computer's row of tabs; `square-top`, `square-bottom`: a phone's square key; `menu`: Safari's ⋯ and **All Tabs**), allTabs (form menu), tabs (2 or 3: id, title, address, lines; the first carries the site's own icon, the others a globe) |
+
+A lesson with steps per device may give each device's own step a screen of its own: `try:` is
+then a list, one block per step (lesson 0 practises the way between tabs on a computer, on Android
+and on an iPhone). Each block is checked as one. A step with versions for a browser (`browsers:`)
+may have one block per browser: `browser: iphoneOther` gives Chrome, Firefox and Edge on an iPhone
+their own (lesson 0: the square at the bottom, not Safari's ⋯), put in place of the step's own.
 
 Icons are names from `src/lib/practice.ts` (`PRACTICE_ICONS`): plain shapes, never an app's logo.
 A screen shows the state of the item pressed last (the recipe opened, the app installed).
@@ -1064,6 +1072,9 @@ detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
   With storage switched off the key still opens the lesson, without the way back.
 - "Stuck?" on every step does the same for the screenshot: "How do I take a screenshot?" opens
   `site.config.yaml › askAi › lesson` (not on that lesson's own steps).
+- Back on the step by the key back, the step says so once, with the next move: after a step's own
+  key, to use here what was just learnt (`player.detourHome`); after "Stuck?", to take the
+  screenshot and press "Stuck?" again (`player.detourHomeHelp`).
 - It may stand in the middle of a task, unlike a `lesson:` link (rule `link-mid-task`), because
   the way back is exact. The same lesson in every language (rule `structure`).
 
@@ -1156,7 +1167,8 @@ check what a machine can):
   text, made-up people from `capture/test-data.yaml`; the browser language and `hl=` come from
   `--lang` (a unit test checks for literal words and fixed languages).
 - [ ] **Button names in the text are what that language's screen shows**, in **bold**. The
-  translator reads them off their own screen or off the re-made pictures. This website's own
+  translator reads them off their own screen or off the re-made pictures. Phone and system words
+  are checked against [ui-labels.md](ui-labels.md) first, and a new one gets a row there. This website's own
   buttons are named as `locales/<lang>.json` names them (lessons 0 and 2; a unit test compares
   lesson 2).
 - [ ] **Plain, literal sentences** in `content/en/`: no idioms, puns, rhymes, local sayings or
@@ -1289,7 +1301,12 @@ ticks by number too: the same pull request adds a server migration that renumber
 rows (see the note at the top of `moves.ts`). A task that gets another device's own version right
 after it (`only:`) keeps its number, so its old tick stays on one device's version: the row also
 copies it to the new version (`copied: [[4, 5]]`), or a learner who finished the lesson on the
-other device finds it unfinished there. A unit test asks for that row.
+other device finds it unfinished there. A unit test asks for that row. Another one
+(`tests/unit/step-moves-shipped.test.ts`) lists every row in order: add the new row's line at the
+end of its list (a row without one still passes, as two pull requests that add
+rows may merge in either order). It fails when a listed row moves or changes; when a merge conflicts there,
+main's lines stay first. On a pull request, CI also checks that main's own rows come first,
+unchanged (`npm run step-moves:order`).
 
 ## Keeping facts fresh
 

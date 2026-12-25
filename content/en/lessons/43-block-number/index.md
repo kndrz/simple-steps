@@ -25,6 +25,7 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [block-number]
+skills: {block-number: Block an unwanted number}
 platforms: [android, iphone]
 short:
   - Open the **Phone** app and its calls list.

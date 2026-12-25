@@ -27,6 +27,7 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [block-number]
+skills: {block-number: Užblokuoti įkyrų numerį}
 platforms: [android, iphone]
 short:
   - Atidarykite programėlę **Telefonas** ir skambučių sąrašą.
