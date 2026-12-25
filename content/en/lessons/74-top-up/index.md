@@ -21,7 +21,7 @@ teaches: [top-up]
 skills: {top-up: Top up a phone plan online}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Open your phone provider's website or app and press the top-up key.
+  - Open your phone provider's website or app and press the top-up button.
   - Type the phone number and check it once more.
   - Choose the amount and pay through your bank.
   - Prepaid phone brands let you top up on their own websites and apps.
@@ -34,19 +34,19 @@ steps:
   - title: Open the top-up
     kind: do
     away: true
-    text: Open your phone provider's website or app. Press the big “Top up” key (1).
+    text: Open your phone provider's website or app. Press the big “Top up” button (1).
     image:
       src: media/shared/topup/topup-open.svg
       alt: A provider's website. 1, a blue key with a phone and a plus sign, outlined.
-    tip: Use your provider's own website or app. Type the address yourself, not through an ad in the search results.
+    tip: Use your provider's own website or app. Type the address yourself; don't go through an ad in the search results.
   - title: Number and amount
     kind: do
     away: true
-    text: Type the phone number (1) and check every digit. Choose the amount (2) and press the pay key (3).
+    text: Type the phone number (1) and check every digit. Choose the amount (2) and press the pay button (3).
     image:
       src: media/shared/topup/topup-form.svg
       alt: 'A top-up form. 1, the number box with a phone sign, outlined. 2, of three amounts, 5, 10 and 20, the blue 10, outlined. 3, at the bottom, a green key, outlined.'
-    tip: Topping up someone else's phone? Copy the number from their message, not from memory. Money sent to the wrong number may not come back.
+    tip: Topping up someone else's phone? Copy the number from their message; don't type it from memory. Money sent to the wrong number may not come back.
   - title: Pay
     kind: do
     sensitive: true
