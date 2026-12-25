@@ -12,9 +12,9 @@ check:
       - text: tea-train-milk-bed
         right: true
         why: Four unrelated words make it long, hard to guess and easy to remember.
-      - text: Peter1968
-        why: A name and a year of birth are what gets tried first. Easy to guess.
-      - text: Arsenal123
+      - text: Peter1968Peter1968
+        why: A name and a year of birth, even twice, are what gets tried first. Easy to guess.
+      - text: Arsenal123Arsenal123
         why: A favourite team and “123” are easy to guess.
   - question: A shop's website asks you to make a password. Your email password is a very good one. What do you type?
     answers:
