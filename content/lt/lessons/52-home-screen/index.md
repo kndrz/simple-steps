@@ -7,7 +7,8 @@
 #   „Pridėti prie pagrindinio ekrano“, „Pridėti“ – iš svetainių aprašų (support.churchapps.org/lt, widget-club.com/lt),
 #   ne iš „Apple“ šaltinio ir ne nuo ekrano: todėl unverified.
 #   „Pridėti prie pradžios ekrano“ – Microsoft Learn LT (iOS 14+), mano.nnt.lt; „Atidaryti kaip internetinę programą“ (iOS 26 jungiklis
-#   „Open as Web App“, įjungtas iš pradžių; ženklas tada atsiveria be „Safari“ juostos, su atskira atmintimi).
+#   „Open as Web App“, įjungtas iš pradžių; ženklas tada atsiveria be „Safari“ juostos, su atskira atmintimi,
+#   todėl pažanga nesimatytų: tip liepia jį išjungti).
 # - „Samsung Internet“: trys brūkšniai apačioje dešinėje › „Add page to“ › „Home screen“ (Tom's Guide); lietuviški žodžiai spėti.
 # - Be manifesto ženklas atveria puslapį, kuriame sukurtas; su manifestu (PR 184) – svetainės pradžią. 4 žingsnis tinka abiem
 #   atvejais: „atsivers ši svetainė“, o grįžti – per „Pamokos“, kurias rodo abu puslapiai.
@@ -81,7 +82,7 @@ steps:
       src: media/shared/homescreen/add-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – bendrinimo sąraše apibrėžta eilutė su kvadratu ir pliusu. 2 – kitame lange viršuje dešinėje apibrėžtas mygtukas.'
       marked: [Pridėti prie pradžios ekrano, Pridėti]
-    tip: Tokios eilutės nėra? Sąrašo apačioje paspauskite „Redaguoti veiksmus“ ir ją pridėkite. Matote jungiklį „Atidaryti kaip internetinę programą“? Nieko nekeiskite.
+    tip: 'Tokios eilutės nėra? Sąrašo apačioje paspauskite „Redaguoti veiksmus“ ir ją pridėkite. Matote jungiklį „Atidaryti kaip internetinę programą“? Išjunkite jį: svetainė atsivers „Safari“, su jūsų pažanga.'
   - title: Atverkite iš ženklo
     kind: do
     away: true
@@ -94,7 +95,7 @@ steps:
     image:
       src: media/shared/homescreen/home-icon-phone.svg
       alt: 'Telefono pradžios ekranas su programėlių ženklais. 1 – apačioje apibrėžtas naujas ženklas. Dešinėje jis padidintas.'
-    tip: Ženklo nerandate? Perbraukite pradžios ekraną į kairę iki paskutinio puslapio. „iPhone“ jis atsiveria be „Safari“ juostos – tai normalu.
+    tip: Ženklo nerandate? Perbraukite pradžios ekraną į kairę iki paskutinio puslapio.
   - title: Dabar – jūsų svetainė
     kind: do
     only: [android]

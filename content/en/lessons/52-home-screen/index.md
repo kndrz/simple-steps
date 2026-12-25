@@ -16,7 +16,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/homescreen/*.svg).
 id: 52-home-screen
 status: published
-translatedFrom: {lang: lt, source: "14d53aac2498", practice: "01efa3656654"}
+translatedFrom: {lang: lt, source: "badde6f1ca5a", practice: "01efa3656654"}
 unverified: the Android menu words come from how-to pages, not from a real screen
 order: 277
 group: device
@@ -80,7 +80,7 @@ steps:
       src: media/shared/homescreen/add-iphone.svg
       alt: 'Two iPhones. 1: in the share list, the line with a square and a plus, circled. 2: in the next screen, the key at the top right, circled.'
       marked: [Add to Home Screen, Add]
-    tip: No such line? At the bottom of the list, press “Edit Actions” and add it. See an “Open as Web App” switch? Leave it as it is.
+    tip: 'No such line? At the bottom of the list, press “Edit Actions” and add it. See an “Open as Web App” switch? Turn it off: the website then opens in Safari, with your progress.'
   - title: Open it from the icon
     kind: do
     away: true
@@ -93,7 +93,7 @@ steps:
     image:
       src: media/shared/homescreen/home-icon-phone.svg
       alt: 'A phone Home screen with app icons. 1: a new icon at the bottom, circled. On the right it is shown bigger.'
-    tip: 'Cannot find the icon? Swipe the Home screen to the left, to the last page. On an iPhone it opens without the Safari bar: that is normal.'
+    tip: 'Cannot find the icon? Swipe the Home screen to the left, to the last page.'
   - title: Now your own website
     kind: do
     only: [android]
