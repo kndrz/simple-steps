@@ -137,11 +137,17 @@ async function measure(page: Page, path: string) {
       text: firstLine(document.querySelector('.step-text')),
       textBox: box(document.querySelector('.step-text')),
       // The foot of the step's last shown part (text, keys, card), and whether "More below" is on (src/scripts/more-below.ts).
+      // The cookie line a tight Open block put last may wait under the keys unsaid (more-below.ts › bottomOf).
       lastPart: Math.round(
         Math.max(
           0,
           ...[...document.querySelectorAll(':is(.player-say, .player-body) > *')]
             .filter((el) => el.getClientRects().length && !el.closest('dialog'))
+            .flatMap((el) =>
+              el.matches('.player.is-open-tight .open-site')
+                ? [...el.children].filter((c) => !c.matches('.open-cookies') && c.getClientRects().length)
+                : [el],
+            )
             .map((el) => el.getBoundingClientRect().bottom),
         ),
       ),
@@ -227,7 +233,8 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
   if (m.scrollY !== 0) wrong(`opens scrolled to ${m.scrollY}`);
   if (!m.barOneRow) wrong('the top keys take two rows');
   if (!m.navOneRow) wrong('Back and Next take two rows');
-  if (m.nav.height > 80) wrong(`the bar with Back / Next is ${m.nav.height}px tall`);
+  // "More below" over a phone's Open step adds one row of words, 32px at most (open.spec.ts), over the keys.
+  if (m.nav.height > (m.moreBelow ? 112 : 80)) wrong(`the bar with Back / Next is ${m.nav.height}px tall`);
   if (!m.keysWhole) wrong('the words of a key spill out of it');
   for (const k of m.inText) if (cut(k.box, keys)) wrong(`${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}`);
   if (m.h1.top < 0 || m.h1.bottom > keys) wrong(`title at ${m.h1.top}-${m.h1.bottom}`);
