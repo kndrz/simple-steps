@@ -13,7 +13,7 @@ id: 48-update-phone
 status: published
 order: 130
 group: device
-translatedFrom: {lang: lt, source: "31727c580a03", practice: "e1f2f0076191"}
+translatedFrom: {lang: lt, source: "fb2b79b57f80", practice: "e1f2f0076191"}
 reviewed: 2026-12-24
 title: Update your phone
 summary: Updates close the gaps scammers creep through. Find the update in Settings and install it.
@@ -61,7 +61,7 @@ steps:
       marked: [General, Software Update]
       unmarked: {Settings: earlier}
     tip: Can't find it? In Settings, press the search at the bottom of the screen (at the top on older iPhones). Type “update” and press the line that appears.
-  - title: Install any update
+  - title: Install the update
     kind: do
     away: true
     text: |
