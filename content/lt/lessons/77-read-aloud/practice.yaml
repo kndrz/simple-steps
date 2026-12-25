@@ -19,12 +19,12 @@ check:
         why: Kairėn – lėčiau. Pasirinkite greitį, kuris jums patogus.
       - text: Išjungiu skaitymą visai.
         why: Nereikia atsisakyti. Sulėtinkite skaitymą grotuve.
-  - question: Ar garsinis skaitymas siunčia jūsų laiškus kam nors?
+  - question: Autobuse norite paklausyti laiško iš banko. Ką darote?
     answers:
-      - text: Taip, kažkam internete.
-        why: Ne. Telefonas skaito tik tai, kas ekrane, ir nieko nesiunčia.
-      - text: Taip, bet tik nuotraukas.
-        why: Ne. Niekas niekur nesiunčiama.
-      - text: Ne, telefonas tik skaito ekraną.
+      - text: Paleidžiu garsiai – niekas neklauso.
+        why: Šalia sėdintys išgirs viską. Prisijunkite ausines arba palaukite namų.
+      - text: Prisijungiu ausines ir tada paleidžiu.
         right: true
-        why: Tiesa. Telefonas perskaito ekrano tekstą ir nieko nesiunčia.
+        why: Ausinėse laišką girdėsite tik jūs.
+      - text: Paleidžiu, bet tyliau.
+        why: Šalia sėdintys vis tiek gali išgirsti. Geriau ausinės.

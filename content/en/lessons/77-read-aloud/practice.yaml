@@ -19,12 +19,12 @@ check:
         why: Left is slower. Pick the speed that suits you.
       - text: Turn reading off altogether.
         why: No need to give up. Slow it down in the player.
-  - question: Does reading aloud send your letters to anyone?
+  - question: On a bus, you want to listen to a letter from your bank. What do you do?
     answers:
-      - text: Yes, to someone on the internet.
-        why: No. The phone reads only what's on the screen and sends nothing.
-      - text: Yes, but only photos.
-        why: No. Nothing is sent anywhere.
-      - text: No, the phone only reads the screen.
+      - text: Play it out loud; no one listens.
+        why: The people next to you hear everything. Use headphones or wait until home.
+      - text: Connect my headphones, then play it.
         right: true
-        why: Right. The phone reads the screen's text and sends nothing.
+        why: In headphones, only you hear the letter.
+      - text: Play it, but quieter.
+        why: The people next to you may still hear it. Headphones are better.

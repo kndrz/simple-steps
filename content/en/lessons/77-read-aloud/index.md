@@ -7,11 +7,12 @@
 #   (https://support.google.com/accessibility/android/answer/7349565).
 # - iPhone: Settings › Accessibility › Spoken Content › Speak Screen; start it by swiping down with two fingers from the
 #   top of the screen; the controls have pause and speed (https://support.apple.com/guide/iphone/iph96b214f0).
+# Speech can use online voices, so the lesson makes no claim that nothing is sent anywhere.
 # A fork: check that your language has a voice on both phones (the iPhone step's tip says to look in Voices).
 # Pictures: drawings without words, shared by every language (media/shared/basics/speak-*.svg, settings-search.svg).
 id: 77-read-aloud
 status: published
-translatedFrom: {lang: lt, source: "ec3e55f2601b", practice: "1ff3c98cf765"}
+translatedFrom: {lang: lt, source: "9485656bbe18", practice: "33d5f4c419a4"}
 order: 305
 group: device
 reviewed: 2026-12-25
@@ -34,11 +35,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open Settings. At the top, press the magnifying glass (1), type “Select to Speak” and open the first line (2). Turn the switch on.
+    text: Open Settings. At the top, press the magnifying glass (1), type “Select to Speak” and open the first line (2). Turn on “Select to Speak shortcut”.
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Two Android phones. 1, at the top of Settings, the search box with a magnifying glass, outlined. 2, after typing, the first line found, outlined.'
-    tip: The phone asks whether to allow it? Allow it; otherwise it can't read the screen.
+    tip: The phone asks whether to allow it? Allow it; otherwise it can't read the screen. Not found? Open “Accessibility” and look there.
   - title: Turn on reading aloud
     kind: do
     only: [iphone]
@@ -47,12 +48,12 @@ steps:
     image:
       src: media/shared/basics/speak-on-iphone.svg
       alt: 'Two iPhones. 1, at the top of Settings, the search box, outlined. 2, on the next page, a green switch that is on, outlined.'
-    tip: Search finds nothing? Look for “Spoken Content” under “Accessibility”.
+    tip: Search finds nothing? Open “Accessibility”, then “Spoken Content”.
   - title: Listen to the text
     kind: do
     only: [android]
     away: true
-    text: Open a letter or a news story. At the bottom right, press the blue button with a person (1). Tap the line to start from, or the triangle (2).
+    text: Open a letter or a news story. At the bottom right, press the blue button with a person (1). Tap the line to start from, or the triangle, “Play” (2).
     image:
       src: media/shared/basics/speak-use-android.svg
       alt: 'Two Android phones with text. 1, at the bottom right, a blue round button with a person, outlined. 2, in a black player, a white triangle, outlined.'
@@ -75,4 +76,4 @@ steps:
       alt: A phone with text, a dark player at the bottom. 1, the white knob of a slider between a slow and a fast sign, outlined.
     tip: No slider? In the player, press the speed sign or “1x”.
 ---
-The phone reads only what's on your screen. It sends nothing anywhere.
+The phone reads what's on your screen. Before it reads passwords or codes, think whether other people are near.
