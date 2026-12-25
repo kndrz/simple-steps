@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "b02378c40064", practice: "d3ec1e4903e1"}
+translatedFrom: {lang: lt, source: "a4ffc63622c9", practice: "8dc693ff620c"}
 countryChecked: [step 3 tip]
 order: 11
 group: work
@@ -70,6 +70,7 @@ steps:
             2. **Clause 4.3, automatic extension.** If you forget to give notice 30 days before, the commitment goes on for another 12 months.
   - title: Try it yourself
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       ChatGPT names the clauses to look at, and says why.
@@ -83,18 +84,47 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
     tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
+  - title: Try it yourself
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      ChatGPT names the clauses to look at, and says why.
+    prompt: |
+      What should I look out for before I sign?
+      “4.2. The contract is made for 24 months. A customer who ends it early pays the fee for the remaining months.
+      4.3. When the term ends, the contract is extended for 12 months unless the customer gives written notice 30 days before.”
+    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then Enter.
+    image:
+      src: media/shared/chatgpt/type.svg
+      alt: 'The ChatGPT page, chatgpt.com in the address bar. Several lines of notes in the grown text field, which is circled. The microphone sign is at its bottom right, next to the round send button.'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
   - title: Show your own contract
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Take a photo of each page of the contract. Find each clause AI names on the paper.
       For a loan or a home contract, ask a lawyer too.
     prompt: What should I look out for before I sign? Give the numbers of the clauses.
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photos, paste the question, then press the arrow.
+    there: There, press **+** (1), then **Photos** (2), or on an iPhone **Photo Library** (3). Paste the question and press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
       marked: [+, Photos, Photo Library]
+    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
+  - title: Show your own contract
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Did the contract come by email or as a file? Add it. A paper one: take photos with your phone and do this step there.
+      For a loan or a home contract, ask a lawyer too.
+    prompt: What should I look out for before I sign? Give the numbers of the clauses.
+    there: There, press the plus and choose the file (usually in the **Downloads** folder). Paste the question and press Enter.
+    image:
+      src: media/shared/chatgpt/paste-picture.svg
+      alt: 'ChatGPT in a browser window, chatgpt.com at the top. The text box is circled: an added file in it, the plus at the bottom left.'
     tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
 ---
 Do not sign what you do not understand. AI helps you understand faster, but the decision is yours.

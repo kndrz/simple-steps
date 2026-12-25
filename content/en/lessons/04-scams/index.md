@@ -86,6 +86,7 @@ steps:
   - title: Save your bank's real number
     kind: do
     away: true
+    onPhone: true
     text: |
       In the Phone app, dial the number from your bank card. Press **Create new contact** (1) (iPhone: **Add Number**, then **Create New Contact**). Type the name “My bank” and press **Save** (iPhone: **Done**).
 

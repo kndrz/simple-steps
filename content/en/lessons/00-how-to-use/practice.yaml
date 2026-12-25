@@ -1,10 +1,135 @@
 # "Check yourself" for lesson 0 (docs/LESSONS.md, "Try it and Check yourself").
 # Translating: translate the words; keep the order of the answers, right: and the picture file. The bold
 # words are this website's own: write them as the steps of your lesson do (from locales/<lang>.json).
+try:
+  # Android (8): Chrome's square at the top, then the open tabs side by side.
+  - step: 8
+    screen: tabs
+    words:
+      form: square-top
+      tabs:
+        - { id: lesson, title: How this website works, lines: [Step 8 of 8] }
+        - { id: wiki, title: Wikipedia, address: wikipedia.org, lines: [The free encyclopedia] }
+    tasks:
+      - do: tap
+        target: tabs
+        show: wiki
+        ask: Wikipedia opened. Press the tabs square.
+        feedback:
+          right: You see every open tab.
+          again: The square is at the top, next to the address bar.
+          hint: It is the small square right of the address.
+      - do: tap
+        target: lesson
+        show: grid
+        ask: Press the tab with this website's icon.
+        wrong:
+          wiki: This one, with a globe, is Wikipedia. The lesson's tab has this website's icon.
+        feedback:
+          right: You are back in the lesson.
+          again: Look for the tab with this website's icon.
+          hint: It is the first tab.
+    done: { text: 'This way always brings you back. Now do it for real: press **Open wikipedia.org**, then come back here.', show: lesson }
+  # iPhone (9): Safari's ⋯, All Tabs, then the open tabs side by side.
+  - step: 9
+    screen: tabs
+    words:
+      form: menu
+      allTabs: All Tabs
+      tabs:
+        - { id: lesson, title: How this website works, lines: [Step 8 of 8] }
+        - { id: wiki, title: Wikipedia, address: wikipedia.org, lines: [The free encyclopedia] }
+    tasks:
+      - do: tap
+        target: menu
+        show: wiki
+        ask: Wikipedia opened. Press **⋯**.
+        feedback:
+          right: The menu opened.
+          again: '**⋯** is at the bottom right.'
+          hint: It is the three dots at the right of the bottom bar.
+      - do: tap
+        target: all-tabs
+        show: menu
+        ask: Press **All Tabs**.
+        feedback:
+          right: You see every open tab.
+          again: Look for the row **All Tabs** in the menu.
+          hint: It is the row with two squares.
+      - do: tap
+        target: lesson
+        show: grid
+        ask: Press the tab with this website's icon.
+        wrong:
+          wiki: This one, with a globe, is Wikipedia. The lesson's tab has this website's icon.
+        feedback:
+          right: You are back in the lesson.
+          again: Look for the tab with this website's icon.
+          hint: It is the first tab.
+    done: { text: 'This way always brings you back. Now do it for real: press **Open wikipedia.org**, then come back here.', show: lesson }
+  # iPhone with Chrome, Firefox or Edge (9, browser: iphoneOther): the tabs square in the bar at the bottom.
+  - step: 9
+    browser: iphoneOther
+    screen: tabs
+    words:
+      form: square-bottom
+      tabs:
+        - { id: lesson, title: How this website works, lines: [Step 8 of 8] }
+        - { id: wiki, title: Wikipedia, address: wikipedia.org, lines: [The free encyclopedia] }
+    tasks:
+      - do: tap
+        target: tabs
+        show: wiki
+        ask: Wikipedia opened. Press the tabs square.
+        feedback:
+          right: You see every open tab.
+          again: The square is at the bottom, next to the address bar.
+          hint: It is the small square right of the address.
+      - do: tap
+        target: lesson
+        show: grid
+        ask: Press the tab with this website's icon.
+        wrong:
+          wiki: This one, with a globe, is Wikipedia. The lesson's tab has this website's icon.
+        feedback:
+          right: You are back in the lesson.
+          again: Look for the tab with this website's icon.
+          hint: It is the first tab.
+    done: { text: 'This way always brings you back. Now do it for real: press **Open wikipedia.org**, then come back here.', show: lesson }
+  # A computer (10): the tabs along the top of the window.
+  - step: 10
+    screen: tabs
+    words:
+      form: strip
+      tabs:
+        - { id: lesson, title: How this website works, lines: [Step 8 of 8] }
+        - { id: wiki, title: Wikipedia, address: wikipedia.org, lines: [The free encyclopedia] }
+    tasks:
+      - do: tap
+        target: lesson
+        show: wiki
+        ask: Wikipedia opened. Come back – press the tab with this website's icon.
+        wrong:
+          wiki: This one, with a globe, is Wikipedia, and it is open already. The lesson's tab has this website's icon.
+        feedback:
+          right: You are back in the lesson.
+          again: The tabs are along the top of the window. Look for this website's icon.
+          hint: It is the first tab at the top.
+      - do: tap
+        target: wiki
+        show: lesson
+        ask: Now open Wikipedia again – press its tab.
+        wrong:
+          lesson: This tab is the lesson, and it is open already. Wikipedia's tab has a globe.
+        feedback:
+          right: Wikipedia again. This is how you move between any tabs.
+          again: Wikipedia's tab has a globe.
+          hint: It is the second tab at the top.
+    done: { text: 'Now do it for real: press **Open wikipedia.org**, then come back here with its tab.', show: lesson }
 check:
   - question: You pressed **Open wikipedia.org** and the lesson is gone. Where is it?
     answers:
-      - text: Still open. I press the tabs button and pick the lesson.
+      - text: Still open, in its own tab. I go back to that tab.
         right: true
         why: The button opens the website in a new tab, and the lesson stays in its own tab.
       - text: It closed. I start again.

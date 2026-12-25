@@ -66,7 +66,7 @@ steps:
     text: Šalia plėtinio, kurio nepažįstate, spauskite tris taškus (1), **Pašalinti iš „Chrome“** (2), tada **Pašalinti**.
     image:
       src: media/shared/browser/extension-remove.svg
-      alt: Plėtinių sąrašas. Trys taškai šalia pirmojo plėtinio pažymėti skaičiumi 1. Atsidariusiame meniu eilutė su šiukšliadėže apibrėžta ir pažymėta skaičiumi 2.
+      alt: Plėtinių sąrašas. Trys taškai šalia pirmojo plėtinio apibrėžti ir pažymėti skaičiumi 1. Atsidariusiame meniu eilutė su šiukšliadėže apibrėžta ir pažymėta skaičiumi 2.
       marked: [Pašalinti iš „Chrome“]
       unmarked: {Pašalinti: later}
     tip: Suklydote? Pašalintą plėtinį vėl įsidiegsite iš „Chrome“ internetinės parduotuvės.

@@ -1,7 +1,7 @@
 # "Check yourself" for lesson 35 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
 # case and asks the learner to judge it. Translating: translate the words, keep the order of the answers
 # and right:.
-# There is no Try it screen: the learner calls a real person in a real app (steps 2 to 4), and step 1
+# There is no Try it screen: the learner calls a real person in a real app (steps 2 and 3), and step 1
 # shows beforehand what the call looks like.
 check:
   - question: Your sister says, “I can hear you, but I cannot see you.” Which sign do you press?
@@ -20,9 +20,9 @@ check:
     answers:
       - text: I press the two arrows in a circle.
         right: true
-        why: The camera turns round, and your friend sees what is in front of you.
+        why: The camera switches, and your friend sees what is in front of you.
       - text: I turn the phone with its screen to the kitchen.
-        why: Then you no longer see the screen. Turning the camera with the sign is easier.
+        why: Then you no longer see the screen. Switching the camera with the sign is easier.
       - text: I end the call and send a photo.
         why: No need. You can show the kitchen at once, without ending the call.
   - question: You video call your brother, but he does not answer. What next?

@@ -11,6 +11,7 @@ import MessagesScreen from './MessagesScreen.astro';
 import PhoneHomeScreen from './PhoneHomeScreen.astro';
 import SearchScreen from './SearchScreen.astro';
 import SettingsScreen from './SettingsScreen.astro';
+import TabsScreen from './TabsScreen.astro';
 import type { makeT } from '../../lib/i18n';
 import type { TryIt } from '../../lib/practice';
 
@@ -29,3 +30,4 @@ const { tryIt, t, w, labelLang } = Astro.props;
 {tryIt.screen === 'settings' && <SettingsScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
 {tryIt.screen === 'messages' && <MessagesScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
 {tryIt.screen === 'ask-ai' && <AskAiScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
+{tryIt.screen === 'tabs' && <TabsScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}

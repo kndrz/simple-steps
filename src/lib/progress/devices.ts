@@ -11,9 +11,9 @@
  *   elsewhere it is read from the steps already seen, and when they do not tell, the learner is
  *   asked (the lesson's first page lists the devices).
  * - A lesson for every device (`platforms:` names them all, lesson 0) is about something else than
- *   the device: only a step or two differ (where the tabs are). It asks later: the steps every
- *   device has at the start play without a device (/lessons/<id>/<n>/), and the question comes on
- *   the first step that differs (`sharedStart`).
+ *   the device: only a step or two differ (where the tabs are). Its first page asks too, but the
+ *   steps every device has at the start still play without a device (/lessons/<id>/<n>/), for a
+ *   link that leads there; such a walk asks on the first step that differs (`sharedStart`).
  *
  * Pure: the pages use it at build time, the browser scripts with the lists the pages hand them
  * (`data-variants`). No imports, so command-line tools can load it too.

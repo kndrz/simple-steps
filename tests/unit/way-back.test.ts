@@ -256,8 +256,11 @@ describe('the real lessons', () => {
       // Lesson 1 rewritten 2026-12-24: read, read, the Open key, the tab, the text message (an app).
       const google = { site: lines('01-email')?.[3]?.site, url: lines('01-email')?.[3]?.url };
       expect(lines('01-email') ?? []).toEqual(lines('01-email') ? [undefined, undefined, undefined, google, { ...google, app: true }] : []);
-      const chat = { site: lines('05-first-ai-question')?.[2]?.site, url: lines('05-first-ai-question')?.[2]?.url }; // rewritten 2026-12-24: see, ask, shorter, your own
-      expect(lines('05-first-ai-question') ?? []).toEqual(lines('05-first-ai-question') ? [undefined, undefined, chat, undefined] : []);
+      // Rewritten 2026-12-24: see, ask (a phone's, then a computer's), shorter, your own.
+      const chat = { site: lines('05-first-ai-question')?.[3]?.site, url: lines('05-first-ai-question')?.[3]?.url };
+      expect(lines('05-first-ai-question') ?? []).toEqual(
+        lines('05-first-ai-question') ? [undefined, undefined, undefined, chat, undefined] : [],
+      );
       // The names the learner sees on the tabs (a fork's copy may name them otherwise).
       if (lang === 'lt' || lang === 'en') {
         expect([google, chat]).toEqual(
@@ -428,7 +431,7 @@ describe('the words of the way back', () => {
     expect(questionPlace({ android: [1, 2, 3], iphone: [1, 4, 5, 6] }, 5)).toEqual({ n: 3, total: 4 });
     const question = readFileSync('src/components/DeviceQuestion.astro', 'utf8');
     expect(question).toContain('stepTabTitle(lang, place, title)');
-    expect(question).toMatch(/title=\{tabTitle\} bareTitle=\{Boolean\(place\)\}/);
+    expect(question).toMatch(/title=\{tabTitle\} bareTitle noindex/);
     expect(readFileSync('src/pages/[...lang]/lessons/[lesson]/[step].astro', 'utf8')).toContain('place={questionPlace(variants!, n)}');
   });
 });

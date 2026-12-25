@@ -71,6 +71,8 @@ test('a skipped task: no screen says finished, and Continue leads back to it', a
   // The learner's device version of that step when the lesson has one (…/android/3/), like the lessons list.
   const n = skipped!.match(/(\d+)\/$/)![1];
   await expect(page.locator('[data-done-continue]')).toHaveAttribute('href', new RegExp(`/${n}/$`));
+  // Some tasks ticked: "Continue from step n" (with none ticked it says "Start from step n").
+  await expect(page.locator('[data-done-continue]')).toHaveText(new RegExp(`^${t('lessons.continue', { n: '@' }).split('@')[0]}\\d`));
 
   await page.goto('progress/');
   const row = page.locator('[data-lesson-id="00-how-to-use"]');

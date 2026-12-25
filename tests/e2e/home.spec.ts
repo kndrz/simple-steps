@@ -1,7 +1,7 @@
 /** Home, the start question, the lessons list, a lesson's short version and "Who is learning?". Levels and topics: levels.spec.ts. */
 import { expect, test } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
-import { builtPages, config, draftLesson, guide, guideUrl, lang, root, storedProgress, switchedOffLessons, t } from './helpers';
+import { builtPages, config, draftLesson, guide, guideCover, guideUrl, lang, root, storedProgress, switchedOffLessons, t } from './helpers';
 
 const homeHtml = () => readFileSync('dist/index.html', 'utf8');
 /** The lesson "Start here" opens at step 1, a practice to try at once (src/lib/start.ts), if any. */
@@ -116,7 +116,7 @@ test('start: under the tasks, "Not sure? Answer a few questions" and "See all le
 });
 
 test('lesson: "Show me step by step" comes first, then the short version', async ({ page }) => {
-  await page.goto(guideUrl);
+  await page.goto(guideCover());
   await expect(page.getByRole('heading', { level: 2, name: t('lessons.short') })).toBeVisible();
   const lines = await page.locator('.short-list li').count();
   expect(lines).toBeGreaterThanOrEqual(3);
@@ -126,7 +126,7 @@ test('lesson: "Show me step by step" comes first, then the short version', async
   await expect(key).toHaveText(t('lessons.stepByStep'));
   expect((await key.boundingBox())!.y).toBeLessThan((await page.locator('.short').boundingBox())!.y);
   await key.click();
-  await expect(page).toHaveURL(new RegExp(`${guideUrl}1/$`));
+  await expect(page).toHaveURL(new RegExp(`${guideCover()}1/$`));
 });
 
 test('a lesson whose switch is off here is in no list, path or menu: only at its own address', async ({ page }) => {
@@ -226,12 +226,13 @@ test('lessons list: nothing is pushed on a first visit; then "continue" and one 
 });
 
 test('lesson cover: the big key continues where the learner stopped', async ({ page }) => {
-  await page.goto(`${guideUrl}1/`);
-  await page.goto(`${guideUrl}2/`);
-  await page.goto(`${guideUrl}3/`);
-  await page.goto(guideUrl);
+  const cover = guideCover();
+  await page.goto(`${cover}1/`);
+  await page.goto(`${cover}2/`);
+  await page.goto(`${cover}3/`);
+  await page.goto(cover);
   await page.getByRole('link', { name: t('lessons.continue', { n: 3 }) }).click();
-  await expect(page).toHaveURL(new RegExp(`${guideUrl}3/$`));
+  await expect(page).toHaveURL(new RegExp(`${cover}3/$`));
 });
 
 test('home: "Continue where you stopped" leads to the step the learner was on, also one opened straight away, and says which', async ({

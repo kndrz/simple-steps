@@ -11,7 +11,7 @@
 # The app screens are wordless drawings shared by every language (media/shared/maps/).
 id: 39-find-way
 status: published
-translatedFrom: {lang: lt, source: "07e156aabae2", practice: "f2cc97d63b60"}
+translatedFrom: {lang: lt, source: "553361fac0d5", practice: "420fd239a68f"}
 order: 155
 group: life
 reviewed: 2026-12-24
@@ -26,8 +26,8 @@ uses: [type-text]
 platforms: [android, iphone]
 short:
   - Open the Maps app and type where you want to go in the search.
-  - Press the directions button and choose car, bus or walking.
-  - Press the start button and follow the directions.
+  - "Press the directions button and choose how you travel: by car, by bus or on foot."
+  - Press **Start** and follow the directions. On an iPhone, it is the green button.
   - The first time, try it with a place you know.
 steps:
   - title: This is how your phone shows the way
@@ -88,20 +88,24 @@ steps:
     away: true
     text: |
       Press **Start**. The bar at the top shows the first direction. You know the place: is it right?
+
+      Then press ✕ at the bottom left and come back here.
     image:
       src: media/shared/maps/start-android.svg
       alt: 'A route on an Android phone. The blue button with an arrow at the bottom is circled.'
       marked: [Start]
-    tip: Want to stop early? Press **Close** at the bottom left. Went the wrong way? The app finds a new way by itself.
+    tip: Went the wrong way? The app finds a new way by itself.
   - title: Start and check
     kind: do
     only: [iphone]
     away: true
     text: |
       By the route, press the green button. The bar at the top shows the first direction. You know the place: is it right?
+
+      Then press the card at the bottom, end the route and come back here.
     image:
       src: media/shared/maps/start-iphone.svg
       alt: 'Routes on an iPhone. The green button with an arrow by the first route is circled.'
-    tip: Want to stop? Press the card at the bottom and end the route. Went the wrong way? The app finds a new way by itself.
+    tip: Went the wrong way? The app finds a new way by itself.
 ---
 The same way you find a new place too: the doctor's, a friend's home or the station.

@@ -1111,7 +1111,8 @@ describe('"Check yourself": the answers in a mixed order', () => {
     expect(orders).toEqual(new Set(['0,1', '1,0']));
     // And on this site's own two-answer questions (each language publishes the same ones).
     const two = langs.flatMap(published).filter((q) => q.answers.length === 2);
-    if (two.length >= 6) expect(new Set(two.map((q) => answerOrder(q.id, q.n, 2).join())).size).toBe(2);
+    // Counted per question, not per language copy: four questions say little about a spread.
+    if (new Set(two.map((q) => `${q.id} ${q.n}`)).size >= 6) expect(new Set(two.map((q) => answerOrder(q.id, q.n, 2).join())).size).toBe(2);
   });
 });
 
@@ -1171,7 +1172,10 @@ describe('practice.yaml files', () => {
         expect(problems(data), `${lang}/${id}`).toEqual([]);
         screens.add(data.try.screen);
       }
-      const real = new Set(files.map((f) => parse(readFileSync(f.path, 'utf8')).try?.screen));
+      // A lesson may hold a list of Try its (one per device's step): every one counts.
+      const real = new Set(
+        files.flatMap((f) => [parse(readFileSync(f.path, 'utf8')).try ?? []].flat().map((t: { screen: string }) => t.screen)),
+      );
       // Every screen is tried in a browser: by a real lesson (tests/e2e/practice.spec.ts) or a test lesson.
       for (const screen of SCREENS) expect(real.has(screen) || screens.has(screen), screen).toBe(true);
     });
@@ -1179,5 +1183,20 @@ describe('practice.yaml files', () => {
     it('are not lessons of the site', () => {
       for (const { id } of all) for (const lang of contentLangs()) expect(existsSync(join('content', lang, 'lessons', id))).toBe(false);
     });
+  });
+});
+
+describe('typed answers and the word joiner (src/lib/hyphens.ts)', () => {
+  // Answers pass through fill(), which keeps "Wi-Fi" whole with an invisible U+2060: it is never part of the answer.
+  const joined = (text: string) => text.replaceAll('-', '-\u2060');
+  it('judges a hyphenated word as if the joiner were not there', () => {
+    expect(normalise(joined('Wi-Fi'))).toBe(normalise('Wi-Fi'));
+    expect(judge('Wi-Fi', [joined('Wi-Fi')], { typos: true })).toBe('right');
+    expect(judge('Wi-Fo', [joined('Wi-Fi')], { typos: false })).not.toBe('right');
+  });
+  it('keeps the exact-site rule for a hyphenated address', () => {
+    expect(siteOf(joined('siuntos-lt.example'))).toBe('siuntos-lt.example');
+    expect(judge('siuntos-lt.example', [joined('siuntos-lt.example')])).toBe('right');
+    expect(judge('siuntos-lt.exampel', [joined('siuntos-lt.example')], { typos: true })).not.toBe('right');
   });
 });

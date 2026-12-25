@@ -79,6 +79,7 @@
     "offNote": "This website has not switched this on, so there are no steps to follow here.",
     "start": "Start the lesson",
     "continue": "Continue from step\u00a0{n}",
+    "startAt": "Start from step\u00a0{n}",
     "toCheck": "Answer the questions",
     "again": "Go through it again",
     "done": "Done",
@@ -159,6 +160,8 @@
     "ownTitle": "Try it on your own",
     "detourDone": "Back to step {n}",
     "detourBackShort": "Back to your lesson",
+    "detourHome": "You are back. Now, in this step, use what you just learned.",
+    "detourHomeHelp": "You are back. Take a screenshot where you got stuck, then press “{stuck}” at the top again.",
     "detourBack": "Back to step {n}: {title}",
     "nextLesson": "Next lesson: {title}",
     "backToLessons": "Back to all lessons",
@@ -222,12 +225,13 @@
     },
     "app": {
       "label": "If you opened another app:",
+      "labelComputer": "If you opened another app:",
       "any": "open the browser again.",
       "android": "go to the home screen and press the browser.",
       "iphone": "go to the Home Screen and press Safari.",
       "iphoneOther": "go to the Home Screen and press the browser.",
-      "computer": "press the browser's icon at the bottom of the screen, the one you opened this lesson with.",
-      "phoneOnly": "Do this on your phone: leave this lesson open on the computer and pick up your phone."
+      "computer": "at the bottom of the screen, press the icon of the browser you opened this lesson in.",
+      "phoneOnly": "Do this on your phone."
     },
     "icon": {
       "android": "the square with a number",
@@ -319,12 +323,14 @@
       "phone-home": "a phone's home screen",
       "settings": "settings",
       "messages": "a messages app",
-      "ask-ai": "a cinema website and an AI chat"
+      "ask-ai": "a cinema website and an AI chat",
+      "tabs": "a browser with two tabs"
     },
     "parts": {
       "back": "Back",
       "reload": "Reload",
       "menu": "Menu",
+      "tabs": "Tabs",
       "address": "Address bar",
       "searchBox": "Search box",
       "on": "On",
@@ -545,7 +551,7 @@
     "printButton": "Print this page",
     "learner": "Learner: {name}",
     "date": "Printed on: {date}",
-    "purpose": "This card keeps which lessons you have finished. Keep it. On another phone or computer, scan the code and your progress moves over. No account needed.",
+    "purpose": "This card keeps which lessons you have finished. Keep it somewhere safe. On another phone or computer, scan the code and your progress moves over. No account needed.",
     "lessons": "My lessons",
     "empty": "No lesson started yet. Start one, then print the card.",
     "notStarted": "Lessons not started yet: {n}",

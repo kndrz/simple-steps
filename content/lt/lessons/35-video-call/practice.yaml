@@ -1,9 +1,9 @@
 # „Pasitikrinkite“ 35 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): klausimai duoda naują atvejį ir
 # prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
-# „Try it“ ekrano nėra: skambinama tikram žmogui tikroje programėlėje (2–4 žingsniai), o ką pamatysite per
+# „Try it“ ekrano nėra: skambinama tikram žmogui tikroje programėlėje (2 ir 3 žingsniai), o ką pamatysite per
 # pokalbį, 1 žingsnis parodo iš anksto.
 check:
-  - question: Sesuo sako – „Girdžiu tave, bet nematau.“ Kurį ženklą spaudžiate?
+  - question: 'Sesuo sako: „Girdžiu tave, bet nematau.“ Kurį ženklą spaudžiate?'
     image:
       src: media/shared/calls/in-call.svg
       alt: 'Vaizdo skambutis telefone. Dešinėje padidinta apatinė eilutė su keturiais ženklais: 1 – vaizdo kamera, 2 – mikrofonas, 3 – dvi rodyklės ratu, 4 – raudonas mygtukas su rageliu.'
@@ -19,9 +19,9 @@ check:
     answers:
       - text: Spaudžiu dvi rodykles ratu.
         right: true
-        why: Kamera apsisuka, ir draugas mato tai, kas priešais jus.
+        why: Kamera persijungia, ir draugas mato tai, kas priešais jus.
       - text: Apsuku telefoną ekranu į virtuvę.
-        why: Taip nebematysite ekrano. Patogiau apsukti kamerą ženklu.
+        why: Taip nebematysite ekrano. Patogiau perjungti kamerą ženklu.
       - text: Baigiu pokalbį ir siunčiu nuotrauką.
         why: Nebūtina. Virtuvę parodysite iš karto, nenutraukę pokalbio.
   - question: Skambinate broliui su vaizdu, bet jis neatsiliepia. Kas toliau?
