@@ -19,7 +19,7 @@ check:
         why: On your language's keyboard, its letters are under the letter you hold.
       - text: Install a new app.
         why: No new app is needed. You add the keyboard in Settings.
-  - question: You have two keyboards, and it types in English again. What do you do?
+  - question: You have two keyboards, and it types without your letters again. What do you do?
     answers:
       - text: Delete the English keyboard.
         why: No need. Just switch keyboards.

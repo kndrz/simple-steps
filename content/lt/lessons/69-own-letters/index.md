@@ -41,11 +41,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite žinutę, kad atsirastų klaviatūra. Virš jos paspauskite krumpliaratį (1). Spauskite „Kalbos“, tada pliusą „Pridėti klaviatūrą“ (2). Pasirinkite lietuvių kalbą ir spauskite „Atlikta“.
+    text: Atidarykite žinutes ir paspauskite laukelį apačioje – atsiras klaviatūra. Virš jos paspauskite krumpliaratį (1). Spauskite „Kalbos“, tada pliusą „Pridėti klaviatūrą“ (2). Pasirinkite lietuvių kalbą ir spauskite „Atlikta“.
     image:
       src: media/shared/basics/keyboard-add-android.svg
       alt: 'Du „Android“ telefonai. 1 – virš klaviatūros apibrėžtas krumpliaratis. 2 – sąraše apibrėžta mėlyna eilutė su pliusu.'
-    tip: Lietuvių kalba jau sąraše? Šį žingsnį praleiskite. „Samsung“ klaviatūroje ieškokite „Kalbos ir tipai“.
+    tip: Lietuvių kalba jau sąraše? Šį žingsnį praleiskite. „Samsung“ telefone – krumpliaratis › „Kalbos ir tipai“ › „Tvarkyti įvesties kalbas“ › „Lietuvių“. Kalbą perjungsite perbraukę tarpo klavišą.
   - title: Pridėkite lietuvių klaviatūrą
     kind: do
     only: [iphone]
@@ -58,7 +58,7 @@ steps:
   - title: Palaikykite raidę
     kind: do
     away: true
-    text: Atidarykite žinutę. Palaikykite raidę a (1). Virš jos atsiras tos pačios raidės su ženklais. Nepaleisdami nuslinkite pirštu iki ą (2) ir atleiskite.
+    text: Žinutėse paspauskite laukelį apačioje. Palaikykite raidę a (1). Virš jos atsiras tos pačios raidės su ženklais. Nepaleisdami nuslinkite pirštu iki ą (2) ir atleiskite.
     image:
       src: media/shared/basics/key-hold.svg
       alt: Klaviatūra iš arti. 1 – apibrėžta paspausta raidė a su pirštu. 2 – virš jos eilutėje raidžių su ženklais apibrėžta pirmoji, ą.
@@ -70,6 +70,6 @@ steps:
     image:
       src: media/shared/basics/type-box.svg
       alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsidariusi klaviatūra.
-    tip: Suklydote? Paspauskite rodyklę su kryželiu ir palaikykite raidę iš naujo.
+    tip: Siųsti nebūtina. Suklydote? Paspauskite rodyklę su kryželiu ir palaikykite raidę iš naujo.
 ---
 Taip pat rašysite č (palaikę c), ę ir ė (palaikę e), į, š, ų, ū ir ž.

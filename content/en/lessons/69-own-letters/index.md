@@ -14,7 +14,7 @@
 # keyboard-add-*.svg). The letters are drawn as shapes.
 id: 69-own-letters
 status: published
-translatedFrom: {lang: lt, source: "aa60b8583181", practice: "d064a5e457f4"}
+translatedFrom: {lang: lt, source: "8bee00fa8e9d", practice: "d064a5e457f4"}
 order: 298
 group: device
 reviewed: 2026-12-25
@@ -38,11 +38,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open a message so the keyboard appears. Above it, press the gear (1). Press “Languages”, then the plus “Add keyboard” (2). Pick your language and press “Done”.
+    text: Open your messages and press the box at the bottom; the keyboard appears. Above it, press the gear (1). Press “Languages”, then the plus “Add keyboard” (2). Pick your language and press “Done”.
     image:
       src: media/shared/basics/keyboard-add-android.svg
       alt: 'Two Android phones. 1, the gear above the keyboard, outlined. 2, in a list, a blue line with a plus, outlined.'
-    tip: Your language is already in the list? Skip this step. On a Samsung keyboard, look for “Languages and types”.
+    tip: Your language is already in the list? Skip this step. On a Samsung, the gear › “Languages and types” › “Manage input languages” › your language. Switch by swiping the space bar.
   - title: Add your language's keyboard
     kind: do
     only: [iphone]
@@ -55,7 +55,7 @@ steps:
   - title: Touch and hold a letter
     kind: do
     away: true
-    text: Open a message. Touch and hold a letter, such as a (1). The same letter with marks appears above it. Without letting go, slide your finger to the one you need (2) and let go.
+    text: In your messages, press the box at the bottom. Touch and hold a letter, such as a (1). The same letter with marks appears above it. Without letting go, slide your finger to the one you need (2) and let go.
     image:
       src: media/shared/basics/key-hold.svg
       alt: A close-up of a keyboard. 1, the pressed letter a under a finger, outlined. 2, above it, in a row of the letter with marks, the first one, outlined.
@@ -67,6 +67,6 @@ steps:
     image:
       src: media/shared/basics/type-box.svg
       alt: A messages app on a phone. The box under the messages, with a blinking line in it, is circled. Under it, the keyboard is open.
-    tip: Made a mistake? Press the arrow with a cross and hold the letter again.
+    tip: You don't need to send it. Made a mistake? Press the arrow with a cross and hold the letter again.
 ---
 Every letter of your language works the same: hold the plain one, slide to the mark.
