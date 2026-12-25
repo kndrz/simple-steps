@@ -46,6 +46,7 @@ summary: You confirm a login or a payment in an app on your phone. When to type 
 minutes: 5
 recipe: how-to
 level: everyday
+sensitive: true
 teaches: [confirm-on-phone]
 short:
   - 'Your sign-in app has two codes: the first logs you in, the second confirms a payment or signs a document.'
