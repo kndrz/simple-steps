@@ -17,7 +17,7 @@ order: 279
 group: device
 reviewed: 2026-12-25
 title: Atsispausdinkite dokumentą
-summary: Reikia popierinės sąskaitos, bilieto ar prašymo? Kompiuteryje du klavišai atveria spausdinimą beveik bet kurioje programoje.
+summary: Reikia popierinės sąskaitos, bilieto ar prašymo? Kompiuteryje du klavišai atidaro spausdinimą beveik bet kurioje programoje.
 minutes: 3
 recipe: how-to
 level: everyday

@@ -19,7 +19,7 @@ check:
         why: Ne. Programėlės lieka savo vietose.
       - text: Nieko svarbaus.
         right: true
-        why: Užsidarys tik atvertos programėlės. Po paleidimo jas atidarysite iš naujo.
+        why: Užsidarys tik atidarytos programėlės. Po paleidimo jas atidarysite iš naujo.
   - question: Telefonas įsijungė, bet neatsirakina veidu. Kodėl?
     answers:
       - text: Telefonas sugedo.

@@ -56,6 +56,13 @@ Screen words go in **bold**, exactly as the screen shows them. Quotes are “ �
 English needs no case, so a screen name follows the verb as it is: *Open **Settings***, *turn off
 **Improve the model for everyone***.
 
+
+The banned words of these tables that a machine can find are in `locales/en.json` › `meta.avoidWords`:
+`npm run lessons:check` fails a lesson that uses one (rule `glossary`). Add a word there when a review
+finds it twice.
+One exception: for paying by card, "tap" is the real word (*tap your card on the reader*). The rule can't
+tell the two apart, so reword it (*hold your card to the reader*) or keep it inside a screen's bold label.
+
 ## Country-neutral
 
 No national phone numbers, institutions, laws, currencies or sites outside the lesson's `country:`
