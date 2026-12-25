@@ -24,7 +24,7 @@ platforms: [android, iphone]
 short:
   - Atidarykite kamerą ir nukreipkite ją į smulkų tekstą.
   - Uždėkite du pirštus ant ekrano ir atitraukite juos vieną nuo kito – raidės padidės.
-  - Susilieja? Atitraukite telefoną šiek tiek toliau ir paspauskite ekraną ant teksto.
+  - Neryšku? Atitraukite telefoną šiek tiek toliau ir paspauskite ekraną ant teksto.
   - Rankos dreba? Nufotografuokite ir padidinkite nuotrauką.
 steps:
   - title: Telefonas – didinamasis stiklas
@@ -40,14 +40,14 @@ steps:
     image:
       src: media/shared/magnify/magnify-zoom.svg
       alt: Telefonas su kamera, ekrane – teksto eilutės. 1 – apibrėžti du pirštai, kurie skleidžiasi į šonus.
-    tip: Vaizdas susiliejęs? Atitraukite telefoną šiek tiek toliau ir paspauskite ekraną ant teksto – kamera jį paryškins.
-  - title: Sulaikykite vaizdą
+    tip: Vaizdas neryškus? Atitraukite telefoną šiek tiek toliau ir paspauskite ekraną ant teksto – kamera jį paryškins.
+  - title: Užfiksuokite vaizdą
     kind: do
     away: true
     text: Rankos dreba ir tekstas šokinėja? Paspauskite didelį apvalų mygtuką. Tada paspauskite mažą paveikslėlį šalia jo (1) ir nuotraukoje atitraukite du pirštus (2).
     image:
       src: media/shared/basics/photo-zoom.svg
-      alt: 'Du telefonai. 1 – kameroje apibrėžtas mažas paveikslėlis šalia apvalaus mygtuko. 2 – atverta nuotrauka ir du pirštai, kurie skleidžiasi į šonus.'
+      alt: 'Du telefonai. 1 – kameroje apibrėžtas mažas paveikslėlis šalia apvalaus mygtuko. 2 – atidaryta nuotrauka ir du pirštai, kurie skleidžiasi į šonus.'
     tip: Perskaitėte? Nuotrauką galite ištrinti šiukšliadėžės ženklu.
 ---
 Kamera nieko neišsaugo, kol nepaspaudžiate apvalaus mygtuko.
