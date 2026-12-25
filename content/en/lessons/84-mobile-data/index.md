@@ -21,7 +21,7 @@ group: device
 reviewed: 2026-12-25
 unverified: "Samsung's words come from its help page; nobody checked the iPhone setting's name in your language or other Android phones' words"
 title: See how much mobile data you've used
-summary: The internet slow at the month's end? The phone shows how much data is used and which app ate the most.
+summary: Is the internet slow at the end of the month? The phone shows how much data is used and which app ate the most.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -59,12 +59,12 @@ steps:
     image:
       src: media/shared/data/data-usage.svg
       alt: 'A phone with data usage. 1, at the top, a number with a bar, outlined. 2, the first app in the list, outlined.'
-    tip: How much data your plan has is in your provider's app or bill. An iPhone counts from the last time you pressed “Reset Statistics” (at the bottom of the list). Your provider's app shows the true month.
+    tip: Your provider's app or bill shows how much data your plan has. An iPhone counts from the last time you pressed “Reset Statistics” (at the bottom of the list). Your provider's app shows the true month.
   - title: Set a warning
     kind: do
     only: [android]
     away: true
-    text: Press the gear (1); no gear? Press “Data warning & limit”. Turn on the warning (2), press the line with the number and type a little less than your plan has.
+    text: Press the gear (1). No gear? Press “Data warning & limit”. Turn on the warning (2), press the line with the number and type a little less than your plan has.
     image:
       src: media/shared/data/data-warn-android.svg
       alt: 'Two phones. 1, at the top right, the gear, outlined. 2, on the next page, a line with a green switch turned on, outlined.'
