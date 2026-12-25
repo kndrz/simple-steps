@@ -213,3 +213,5 @@ row.
 | Everything after signing in to ChatGPT, Gemini, Claude and Copilot (settings, chat list, delete) | web | Nobody signed in to write the lessons; only help pages. |
 | Edge's own Lithuanian words on screen | Edge | Only Microsoft's machine-translated help page. |
 | Chrome 161 renames "DI naujovės" to „DI naršyklėje „Chrome““ | Chrome | Due as stable on 2027-01-19 (Chromium dashboard). Update lesson 21 then. |
+| Google Photos: the tab that holds the bin ("Kolekcijos" or "Rinkiniai"?) | Android | Google's lt help says "Kolekcijos"; a reviewer recalls "Rinkiniai" (low). Lesson 54 teaches the place and names it in a tip. |
+| Samsung: searching "Find Hub" in Settings finds the lost-phone switch | Samsung | Samsung keeps its own "SmartThings Find"; not seen on a Lithuanian Samsung (lesson 41). |

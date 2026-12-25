@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 46 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# example and asks to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner turns the mode on on their own phone (steps 2–5).
+check:
+  - question: You are travelling, your phone has 15% left, and you must make a call tonight. What do you do?
+    answers:
+      - text: I turn on power saving mode.
+        right: true
+        why: The phone saves power, and there is enough left for the call.
+      - text: I watch videos while I still can.
+        why: Videos drain the battery especially fast. Save it for the call.
+      - text: I switch the phone off until the evening.
+        why: Then nobody can reach you. Power saving mode is enough.
+  - question: With power saving mode on, some apps update more slowly. Is something broken?
+    answers:
+      - text: Yes, it needs a repair.
+        why: Nothing is broken. That is how the phone saves power.
+      - text: No, that is how the phone saves power.
+        right: true
+        why: Nothing is broken; that is how the phone saves power. Once the phone is charged, you can turn the mode off.
+      - text: Yes, I must delete apps.
+        why: No need to delete anything. It is power saving mode at work.
+  - question: The phone is fully charged. What do you do about power saving mode?
+    answers:
+      - text: Nothing, it cannot be turned off.
+        why: It can. Turn off the same switch.
+      - text: I reset the settings.
+        why: No need. Turning off the switch is enough.
+      - text: I turn it off with the same switch.
+        right: true
+        why: The phone works at full power again.
