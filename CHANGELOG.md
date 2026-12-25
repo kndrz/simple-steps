@@ -78,6 +78,8 @@ forks should read **Changed** and **Removed** before pulling).
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
   **Continue**; the text now names that key. The test of the keys' words knows that a lesson with
   questions ends its last step with Continue.
+- The card "Keep this lesson open, then come back here." is in place from the first paint, so the step no
+  longer jumps down when it appears (a layout shift of about 0.2 on a phone).
 - On a laptop the words to copy fold to three lines, as on a phone, and Back / Next never cut a
   line of "3. There…" or the cookie line (lesson 11 at 1366×768).
 - A step written for computers only that shows your screenshot (`proof: true`) keeps the file key
