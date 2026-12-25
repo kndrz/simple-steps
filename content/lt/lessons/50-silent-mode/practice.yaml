@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 50 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys telefoną nutildo savo telefone (2–3 žingsniai).
+check:
+  - question: Einate pas gydytoją, bet laukiate svarbaus skambučio. Ką darote su telefonu?
+    answers:
+      - text: Įjungiu vibraciją.
+        right: true
+        why: Telefonas neskambės garsiai, bet pajusite, kad kas nors skambina.
+      - text: Išjungiu telefoną.
+        why: Tada svarbaus skambučio nesulauksite. Užtenka vibracijos.
+      - text: Palieku skambėti.
+        why: Skambutis kabinete trukdys. Įjunkite vibraciją.
+  - question: Telefonas nutildytas. Ar jums vis tiek gali paskambinti?
+    answers:
+      - text: Ne, nutildytam telefonui paskambinti negalima.
+        why: Galima. Telefonas tik neskamba garsiai.
+      - text: Taip, skambutis ateis, tik be garso.
+        right: true
+        why: Praleistus skambučius pamatysite sąraše.
+      - text: Tik iš išsaugotų numerių.
+        why: Nutildžius ateina visi skambučiai, tik be garso.
+  - question: Po spektaklio pamiršote grąžinti garsą. Kas nutiks?
+    answers:
+      - text: Telefonas pats įjungs garsą rytoj.
+        why: Pats jis garso negrąžins. Padarykite tai patys.
+      - text: Skambučiai nebeateis.
+        why: Ateis, tik be garso. Praleistus pamatysite sąraše.
+      - text: Kol negrąžinsite garso, skambučių negirdėsite.
+        right: true
+        why: Grąžinkite garsą tuo pačiu keliu, kaip nutildėte.

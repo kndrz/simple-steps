@@ -23,8 +23,9 @@ export default defineConfig({
   use: { baseURL: `http://127.0.0.1:${port}${config.basePath}` },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    // refit.spec.ts sets every window size itself: once is enough.
-    { name: 'phone', use: { ...devices['Pixel 7'] }, testIgnore: '**/refit.spec.ts' },
+    // refit.spec.ts sets every window size itself: once is enough. A check of every page (tag @every-page,
+    // tests/e2e/a11y.spec.ts) runs in the desktop run; the phone run checks the main screens.
+    { name: 'phone', use: { ...devices['Pixel 7'] }, testIgnore: '**/refit.spec.ts', grepInvert: /@every-page/ },
   ],
   webServer: {
     command: `npx astro preview --host 127.0.0.1 --port ${port} --ignore-lock`,

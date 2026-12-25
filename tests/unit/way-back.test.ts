@@ -143,6 +143,17 @@ describe('which steps say how to switch to the site and back', () => {
       undefined,
     ]);
   });
+  it('inTab: on another site\'s tab names the page the search led to (en lesson 32: "Work in the Google tab" on the booking page)', () => {
+    const g = open();
+    const lines = wayBackLines([g, site(), site({ inTab: 'booking page' }), site()]);
+    expect(lines.slice(2).map((l) => l?.site)).toEqual(['booking page', 'booking page']);
+    // "Tab gone? Open Google again" still names the site the key opens.
+    expect(lines[2]?.opened).toBe(lines[1]?.site);
+    expect(lines[1]?.opened).toBeUndefined();
+    expect(lines[1]?.site).not.toBe('booking page');
+    // Before any key, inTab: makes no line of its own.
+    expect(wayBackLines([read(), site({ inTab: 'booking page' })])[1]?.site).toBeUndefined();
+  });
   it('the lesson that teaches the way back shows no line', () => {
     expect(wayBackLines([open(), site(), here({ away: true })], true)).toEqual([undefined, undefined, undefined]);
   });

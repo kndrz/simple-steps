@@ -90,4 +90,4 @@ steps:
       marked: [Done]
     tip: Write it the way you will search. Add the person's job to the name, and you find it faster.
 ---
-Next time this person calls, you see their name. You find the number in the calls list and in your contacts.
+A saved number shows a name when it calls, not digits. You also find it in your contacts.

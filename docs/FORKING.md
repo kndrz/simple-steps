@@ -198,7 +198,8 @@ Home offers one lesson above its title, a short link for visitors who came for i
 `site.config.yaml` (upstream: lesson 5, a first question to AI; the link shows the lesson's
 title). Name another lesson, or leave the line out for none.
 
-Your own look, if you want one: the logo is `public/favicon.svg`, the colours are the role names in
+Your own look, if you want one: the logo is `public/favicon.svg` (the build draws the Home screen
+icons from it, and their name is `siteName`), the colours are the role names in
 `src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](DESIGN.md)). The drawings in
 `public/media/shared/` (this website's screen, passwords and scams, a generic AI app, a generic
 sign-up page, a generic browser, a messaging app on a phone, the screens of ChatGPT, Gemini, Claude
