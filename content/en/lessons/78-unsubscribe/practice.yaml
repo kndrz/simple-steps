@@ -3,28 +3,28 @@
 check:
   - question: Every week, letters come from a shop where you bought something once. What do you do?
     answers:
-      - text: Press “Unsubscribe” by the sender.
+      - text: I press “Unsubscribe” by the sender.
         right: true
         why: The shop stops sending newsletters. Order emails still come.
-      - text: Delete them by hand every week.
+      - text: I delete them by hand every week.
         why: You can, but unsubscribing is quicker; the letters stop by themselves.
-      - text: Close my mailbox and make a new one.
+      - text: I close my mailbox and make a new one.
         why: You'd lose all your other mail. Unsubscribing is enough.
   - question: A letter from a stranger about a “prize”, with “Unsubscribe” at the bottom. What do you do?
     answers:
-      - text: Press “Unsubscribe” so they stop.
+      - text: I press “Unsubscribe” so they stop.
         why: That tells scammers your address is real. Mark the letter as spam.
-      - text: Reply and ask them to stop.
+      - text: I reply and ask them to stop.
         why: A reply also shows your address is real. Mark it as spam.
-      - text: Don't press anything in it; mark it as spam.
+      - text: I don't press anything in it; I mark it as spam.
         right: true
         why: Your mail sends such letters to spam from now on.
   - question: You unsubscribed, but another letter came the next day. What do you do?
     answers:
-      - text: Wait a few days.
+      - text: I wait a few days.
         right: true
-        why: Shops update their lists not at once. Still coming? Mark them as spam.
-      - text: Press “Unsubscribe” ten times.
+        why: Shops don't update their lists at once. Still coming? Mark them as spam.
+      - text: I press “Unsubscribe” ten times.
         why: No need to repeat it. Wait a few days.
-      - text: Write the shop an angry letter.
+      - text: I write the shop an angry letter.
         why: No need. The list isn't updated at once; wait a few days.

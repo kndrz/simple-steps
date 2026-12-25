@@ -24,8 +24,8 @@ uses: [email-address]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - A letter from a shop you know? At the top, by the sender, press “Unsubscribe”.
-  - A sender you don't know? Press nothing in the letter; mark it as spam.
-  - You find all your subscriptions in one place, “Manage subscriptions”, and stop them one after another.
+  - A sender you don't know? Do not press anything in the letter; mark it as spam.
+  - You find all your subscriptions in one place, “Manage subscriptions”, and stop them one by one.
 
 steps:
   - title: Stop a shop's emails
@@ -50,7 +50,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: A letter from an unknown sender, or a suspicious one? Press nothing in it. At the top, press the three dots (1), then “Report spam” (2).
+    text: A letter from an unknown sender, or a suspicious one? Do not press anything in it. At the top, press the three dots (1), then “Report spam” (2).
     image:
       src: media/shared/mail/unsub-spam.svg
       alt: 'Two phones with a letter from a grey sender. 1, on the right, three dots, outlined. 2, in the menu, a line, outlined.'
@@ -59,7 +59,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: A letter from an unknown sender, or a suspicious one? Press nothing in it. Above the letter, press the sign with an exclamation mark (1), “Report spam”.
+    text: A letter from an unknown sender, or a suspicious one? Do not press anything in it. Above the letter, press the sign with an exclamation mark (1), “Report spam”.
     image:
       src: media/shared/mail/unsub-spam-computer.svg
       alt: 'A computer screen with a letter from a grey sender. 1, in the row of keys above the letter, the sign with an exclamation mark, outlined.'
@@ -68,7 +68,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: In your mail app, at the top left, press the three lines, then “Manage subscriptions” (1). Next to a sender you don't want, press the key on the right (2).
+    text: In your mail app, at the top left, press the three lines, then “Manage subscriptions” (1). Next to a sender you don't want, press the button on the right (2).
     image:
       src: media/shared/mail/unsub-manage-phone.svg
       alt: 'Two phones. 1, in the menu that opens, a line, outlined. 2, in the list of senders, the first key on the right, outlined.'
@@ -77,10 +77,10 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Open your mail. On the left, press “Manage subscriptions” (1). Next to each sender you don't want, press the key on the right (2).
+    text: Open your mail. On the left, press “Manage subscriptions” (1). Next to each sender you don't want, press the button on the right (2).
     image:
       src: media/shared/mail/unsub-manage.svg
       alt: 'A computer screen with a list of senders. 1, on the left, a highlighted line, outlined. 2, on the right, the first key next to a sender, outlined.'
     tip: Can't see the line? On the left, press “More”.
 ---
-The emails stop not at once; sometimes it takes a few days.
+The emails may not stop at once; sometimes it takes a few days.
