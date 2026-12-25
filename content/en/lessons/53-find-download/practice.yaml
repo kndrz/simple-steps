@@ -9,13 +9,13 @@ check:
         why: A downloaded file does not turn up in an email. It stays on your device, in “Downloads”.
       - text: Nowhere. I press again until it works.
         why: Pressing many times makes many copies of the same file. First look in “Downloads”.
-  - question: In “Downloads” you see a file “bill.exe” that you did not ask for. What do you do?
+  - question: In “Downloads” you see a file that you did not download and do not know. What do you do?
     answers:
       - text: I do not open it, and I delete it.
         right: true
-        why: A file that ends in .exe is a program. A program you did not ask for can be harmful.
+        why: An unknown file can be a harmful program. It is not worth opening.
       - text: I open it. Maybe it is a real bill.
-        why: A bill is a .pdf or a photo, not an .exe. Do not open a program you did not ask for.
+        why: You would know a real bill, because you downloaded it yourself. Do not open a file you do not know.
       - text: I send it to a friend to check.
         why: That passes the danger on to your friend. Just delete it.
   - question: You opened your files app or window. Where do you look for the form you just downloaded?

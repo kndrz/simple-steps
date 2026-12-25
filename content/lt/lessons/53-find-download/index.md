@@ -6,9 +6,10 @@
 # - „Android“: „Files by Google“ › „Categories“ › „Downloads“ (https://support.google.com/files/answer/9765314,
 #   androidauthority.com); „Samsung“: „My Files“ › „Categories“ › „Downloads“ (samsung.com/ie/support).
 # - „Windows“: „Failų naršyklė“ (geltonas aplankas užduočių juostoje, Windows + E) › kairėje „Atsisiuntimai“.
-# - „Mac“: „Finder“ (veidas doko kairėje) › šoninėje juostoje „Downloads“. „Chromebook“: paleidimo priemonė › „Files“ ›
+# - „Mac“: „Finder“ (veidas doko kairėje) › šoninėje juostoje „Downloads“ (macOS neturi lietuviškos sąsajos, todėl
+#   tekstas sako angliškai; meniu „Go“ › „Downloads“ – tip). „Windows“ be „Atsisiuntimai“ kairėje – „Šis kompiuteris“. „Chromebook“: paleidimo priemonė › „Files“ ›
 #   „My files“ › „Downloads“.
-# - Lietuviški „Apple“, „Google“ ir „Samsung“ žodžiai („Failai“, „Naršyti“, „Kategorijos“, „Atsisiuntimai“, „Mano failai“)
+# - Lietuviški „Apple“, „Google“ ir „Samsung“ žodžiai („Failai“, „Naršyti“, „Kategorijos“, „Atsisiuntimai“, „Mano failai“, „Data“, „Ištrinti“)
 #   paimti ne nuo tikro ekrano: todėl unverified.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/files/*.svg).
 id: 53-find-download
@@ -18,7 +19,7 @@ order: 278
 group: device
 reviewed: 2026-12-25
 title: Raskite atsisiųstą failą
-summary: Atsisiuntėte sąskaitą ar prašymą, o dabar jo nerandate? Visi atsisiųsti failai guli viename aplanke. Parodysime kur.
+summary: Atsisiuntėte sąskaitą ar prašymą, o dabar jo nerandate? Visi atsisiųsti failai guli viename aplanke. Parodysime, kur.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -27,17 +28,25 @@ skills: {find-download: Rasti atsisiųstą failą}
 platforms: [windows, mac, chromebook, android, iphone]
 short:
   - Atsisiųsti failai patenka į aplanką „Atsisiuntimai“.
-  - Kompiuteryje atverkite failų langą ir kairėje spustelėkite **Atsisiuntimai**.
+  - 'Kompiuteryje atverkite failų langą ir kairėje spustelėkite **Atsisiuntimai**. „Mac“ kompiuteryje ši eilutė angliška: Atsisiuntimai (**Downloads**).'
   - Telefone atverkite programėlę **Failai** („Samsung“ telefone – **Mano failai**) ir raskite **Atsisiuntimai**.
   - Naujausi failai dažniausiai būna viršuje.
 steps:
   - title: Kur dingsta failas
     kind: read
-    text: Atsisiųsta sąskaita, prašymas ar nuotrauka nedingsta. Ji patenka į aplanką „Atsisiuntimai“ (1) – kompiuteryje ir telefone.
+    only: [windows, mac, chromebook]
+    text: Atsisiųsti failai – sąskaita, prašymas ar nuotrauka – niekur nedingsta. Jie patenka į aplanką „Atsisiuntimai“ (1).
     image:
       src: media/shared/files/files-downloads-computer.svg
       alt: 'Kompiuterio failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. Dešinėje failų sąrašas.'
-  - title: Atverkite failus
+  - title: Kur dingsta failas
+    kind: read
+    only: [android, iphone]
+    text: Atsisiųsti failai – sąskaita, prašymas ar nuotrauka – niekur nedingsta. Jie patenka į aplanką „Atsisiuntimai“ (1).
+    image:
+      src: media/shared/files/downloads-android.svg
+      alt: 'Telefone failų programėlė. 1 – apibrėžta plytelė su rodykle žemyn. Dešinėje ji padidinta.'
+  - title: Atverkite failų langą
     kind: do
     only: [windows]
     away: true
@@ -47,7 +56,7 @@ steps:
       alt: 'Kompiuterio ekranas. 1 – apačioje juostoje apibrėžtas geltonas aplankas. Viršuje jis padidintas.'
       marked: [Failų naršyklė]
     tip: Aplanko nėra? Kartu paspauskite klavišą su „Windows“ ženklu ir raidę E.
-  - title: Atverkite failus
+  - title: Atverkite failų langą
     kind: do
     only: [mac]
     away: true
@@ -57,7 +66,7 @@ steps:
       alt: 'Kompiuterio ekranas. 1 – apačioje, juostos kairėje, apibrėžtas dviejų spalvų veidas. Viršuje jis padidintas.'
       marked: [Finder]
     tip: Apačioje juostos nėra? Nuveskite pelę į pačią ekrano apačią – ji pasirodys.
-  - title: Atverkite failus
+  - title: Atverkite failų langą
     kind: do
     only: [chromebook]
     away: true
@@ -67,26 +76,56 @@ steps:
       alt: 'Kompiuterio ekranas. 1 – apačioje kairėje apibrėžtas apskritimas. 2 – atsivėrusiame programų sąraše apibrėžtas ženklas su aplanku.'
       marked: [Failai]
     tip: Nerandate? Viršuje esančiame paieškos laukelyje parašykite „Failai“.
-  - title: Atverkite failus
+  - title: Atverkite programėlę „Failai“
     kind: do
-    only: [android, iphone]
+    only: [android]
     away: true
-    text: Pradžios ekrane paspauskite programėlę su aplanku – **Failai** (1). „Samsung“ telefone ji vadinasi **Mano failai**.
+    text: Paspauskite programėlę su aplanku – **Failai** (1). „Samsung“ telefone ji vadinasi **Mano failai**.
     image:
       src: media/shared/files/files-icon-phone.svg
       alt: 'Telefono pradžios ekranas. 1 – apačioje apibrėžtas ženklas su aplanku. Dešinėje jis padidintas.'
       marked: [Failai, Mano failai]
-    tip: Nerandate? „Android“ telefone perbraukite ekraną aukštyn, „iPhone“ – ekrano viduryje žemyn, ir parašykite „Failai“.
+    tip: Nerandate? Perbraukite ekraną aukštyn, viršuje paspauskite paieškos laukelį ir parašykite „Failai“.
+  - title: Atverkite programėlę „Failai“
+    kind: do
+    only: [iphone]
+    away: true
+    text: Paspauskite programėlę **Failai** (1) – mėlyną aplanką baltame fone.
+    image:
+      src: media/shared/files/files-icon-phone.svg
+      alt: 'Telefono pradžios ekranas. 1 – apačioje apibrėžtas ženklas su aplanku. Dešinėje jis padidintas.'
+      marked: [Failai]
+    tip: Nerandate? Pradžios ekrano viduryje perbraukite žemyn ir parašykite „Failai“.
   - title: Atverkite „Atsisiuntimai“
     kind: do
-    only: [windows, mac, chromebook]
+    only: [windows]
     away: true
     text: Lango kairėje spustelėkite **Atsisiuntimai** (1). Dešinėje matysite viską, ką atsisiuntėte.
     image:
       src: media/shared/files/files-downloads-computer.svg
       alt: 'Kompiuterio failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. Dešinėje failų sąrašas.'
       marked: [Atsisiuntimai]
-    tip: Kairėje tokios eilutės nėra? Pirmiausia spustelėkite „Mano failai“ arba savo vardą – ji bus viduje.
+    tip: Eilutės nėra? Kairėje spustelėkite „Šis kompiuteris“ – „Atsisiuntimai“ bus ten.
+  - title: Atverkite „Atsisiuntimai“
+    kind: do
+    only: [mac]
+    away: true
+    text: Lango kairėje spustelėkite **Downloads** (1) – taip angliškai vadinasi „Atsisiuntimai“. Dešinėje matysite viską, ką atsisiuntėte.
+    image:
+      src: media/shared/files/files-downloads-computer.svg
+      alt: 'Kompiuterio failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. Dešinėje failų sąrašas.'
+      marked: [Downloads]
+    tip: Eilutės nėra? Ekrano viršuje spustelėkite „Go“, tada „Downloads“.
+  - title: Atverkite „Atsisiuntimai“
+    kind: do
+    only: [chromebook]
+    away: true
+    text: Lango kairėje spustelėkite **Atsisiuntimai** (1). Dešinėje matysite viską, ką atsisiuntėte.
+    image:
+      src: media/shared/files/files-downloads-computer.svg
+      alt: 'Kompiuterio failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. Dešinėje failų sąrašas.'
+      marked: [Atsisiuntimai]
+    tip: Eilutės nėra? Pirmiausia spustelėkite „Mano failai“ – „Atsisiuntimai“ bus viduje.
   - title: Atverkite „Atsisiuntimai“
     kind: do
     only: [android]
@@ -109,23 +148,53 @@ steps:
     tip: Eilutės „iCloud Drive“ nėra? Paspauskite „Mano iPhone“ – aplankas „Atsisiuntimai“ bus ten.
   - title: Atverkite failą
     kind: do
-    only: [windows, mac, chromebook]
+    only: [windows]
     away: true
     text: Naujausi failai dažniausiai viršuje. Dukart spustelėkite failą (1) – jis atsivers.
     image:
       src: media/shared/files/open-file-computer.svg
       alt: 'Kompiuterio failų langas. 1 – dešinėje apibrėžta pirmoji sąrašo eilutė.'
     tip: Failų daug? Viršuje dešinėje paieškos laukelyje parašykite dalį pavadinimo.
-    warning: Failo neprašėte ir nežinote, kas tai? Neatverkite – ištrinkite, ypač jei pavadinimas baigiasi .exe.
+    warning: Failo nesisiuntėte ir nežinote, kas tai? Neatverkite. Spustelėkite jį ir paspauskite klavišą Delete – ypač jei prie jo parašyta „Programa“.
   - title: Atverkite failą
     kind: do
-    only: [android, iphone]
+    only: [mac]
+    away: true
+    text: Naujausi failai dažniausiai viršuje. Dukart spustelėkite failą (1) – jis atsivers.
+    image:
+      src: media/shared/files/open-file-computer.svg
+      alt: 'Kompiuterio failų langas. 1 – dešinėje apibrėžta pirmoji sąrašo eilutė.'
+    tip: Failų daug? Viršuje dešinėje paieškos laukelyje parašykite dalį pavadinimo.
+    warning: Failo nesisiuntėte ir nežinote, kas tai? Neatverkite. Spustelėkite jį ir kartu paspauskite klavišus Command ir Delete.
+  - title: Atverkite failą
+    kind: do
+    only: [chromebook]
+    away: true
+    text: Naujausi failai dažniausiai viršuje. Dukart spustelėkite failą (1) – jis atsivers.
+    image:
+      src: media/shared/files/open-file-computer.svg
+      alt: 'Kompiuterio failų langas. 1 – dešinėje apibrėžta pirmoji sąrašo eilutė.'
+    tip: Failų daug? Viršuje dešinėje paieškos laukelyje parašykite dalį pavadinimo.
+    warning: Failo nesisiuntėte ir nežinote, kas tai? Neatverkite. Spustelėkite jį, tada viršuje – šiukšliadėžę.
+  - title: Atverkite failą
+    kind: do
+    only: [android]
     away: true
     text: Naujausi failai dažniausiai viršuje. Paspauskite failą (1) – jis atsivers.
     image:
       src: media/shared/files/open-file-phone.svg
       alt: 'Telefone failų sąrašas. 1 – apibrėžta pirmoji eilutė. Dešinėje ji padidinta.'
     tip: Failų daug? Viršuje paspauskite didinamąjį stiklą ir parašykite dalį pavadinimo.
-    warning: Failo neprašėte ir nežinote, kas tai? Neatverkite – ištrinkite.
+    warning: Failo nesisiuntėte ir nežinote, kas tai? Neatverkite. Palaikykite ant jo pirštą ir paspauskite šiukšliadėžę.
+  - title: Atverkite failą
+    kind: do
+    only: [iphone]
+    away: true
+    text: Raskite failą pagal pavadinimą ir paspauskite jį (1) – jis atsivers.
+    image:
+      src: media/shared/files/open-file-phone.svg
+      alt: 'Telefone failų sąrašas. 1 – apibrėžta pirmoji eilutė. Dešinėje ji padidinta.'
+    tip: Failų daug? Viršuje dešinėje paspauskite tris taškus ir pasirinkite „Data“ – naujausi bus viršuje.
+    warning: Failo nesisiuntėte ir nežinote, kas tai? Neatverkite. Palaikykite ant jo pirštą ir pasirinkite „Ištrinti“.
 ---
-Aplankas tuščias? Vadinasi, šiame įrenginyje dar nieko neatsisiuntėte. Kitą kartą atsisiuntę failą ieškokite jo čia.
+Jei aplankas „Atsisiuntimai“ bus tuščias, šiame įrenginyje dar nieko neatsisiuntėte. Kitą kartą atsisiuntę failą ieškokite jo čia.

@@ -9,13 +9,13 @@ check:
         why: Atsisiųstas failas laiške neatsiranda. Jis lieka jūsų įrenginyje, aplanke „Atsisiuntimai“.
       - text: Niekur – reikia spausti dar kartą, kol pavyks.
         why: Spaudžiant daug kartų atsiranda daug vienodų failų. Pirmiausia pažiūrėkite į „Atsisiuntimai“.
-  - question: Aplanke „Atsisiuntimai“ matote failą „saskaita.exe“, kurio neprašėte. Ką darote?
+  - question: Aplanke „Atsisiuntimai“ matote failą, kurio nesisiuntėte ir nežinote, kas tai. Ką darote?
     answers:
       - text: Neatveriu ir ištrinu.
         right: true
-        why: Failas, kuris baigiasi .exe, yra programa. Neprašyta programa gali būti kenkėjiška.
+        why: Nežinomas failas gali būti kenkėjiška programa. Atverti jo neverta.
       - text: Atveriu – gal tai tikra sąskaita.
-        why: Sąskaita būna .pdf ar nuotrauka, ne .exe. Neprašytos programos neatverkite.
+        why: Tikrą sąskaitą žinotumėte, nes ją atsisiuntėte patys. Nežinomo failo neatverkite.
       - text: Nusiunčiu draugui, kad jis patikrintų.
         why: Taip pavojų perduosite draugui. Tiesiog ištrinkite.
   - question: Atvėrėte failų programėlę ar langą. Kur ieškosite ką tik atsisiųsto prašymo?

@@ -6,13 +6,13 @@
 # - Android: Files by Google › Categories › Downloads (https://support.google.com/files/answer/9765314,
 #   androidauthority.com); Samsung: My Files › Categories › Downloads (samsung.com/ie/support).
 # - Windows: File Explorer (the yellow folder on the taskbar, Windows + E) › Downloads on the left.
-# - Mac: Finder (the face at the left of the Dock) › Downloads in the sidebar. Chromebook: Launcher › Files ›
+# - Mac: Finder (the face at the left of the Dock) › Downloads in the sidebar (Go › Downloads in the tip). Chromebook: Launcher › Files ›
 #   My files › Downloads.
 # - Translators: take the app and folder names from the Apple, Google, Microsoft and Samsung help pages in your language.
 # Pictures: wordless drawings shared by every language (media/shared/files/*.svg).
 id: 53-find-download
 status: published
-translatedFrom: {lang: lt, source: "a96cd590b137", practice: "c74ba4dd2c6b"}
+translatedFrom: {lang: lt, source: "d21ffd803c12", practice: "6bf650243847"}
 unverified: the app and folder names come from help pages, not from a real screen
 order: 278
 group: device
@@ -33,11 +33,19 @@ short:
 steps:
   - title: Where the file goes
     kind: read
-    text: A downloaded bill, form or photo does not vanish. It goes to the “Downloads” folder (1), on a computer and on a phone.
+    only: [windows, mac, chromebook]
+    text: Downloaded files – a bill, a form or a photo – do not vanish. They go to the “Downloads” folder (1).
     image:
       src: media/shared/files/files-downloads-computer.svg
       alt: 'A file window on a computer. 1: on the left, the line with an arrow down, circled. On the right, a list of files.'
-  - title: Open your files
+  - title: Where the file goes
+    kind: read
+    only: [android, iphone]
+    text: Downloaded files – a bill, a form or a photo – do not vanish. They go to the “Downloads” folder (1).
+    image:
+      src: media/shared/files/downloads-android.svg
+      alt: 'A files app on a phone. 1: the tile with an arrow down, circled. On the right it is shown bigger.'
+  - title: Open the file window
     kind: do
     only: [windows]
     away: true
@@ -47,7 +55,7 @@ steps:
       alt: 'A computer screen. 1: in the bar at the bottom, the yellow folder, circled. Above, it is shown bigger.'
       marked: [File Explorer]
     tip: No folder? Press the key with the Windows logo and the letter E together.
-  - title: Open your files
+  - title: Open the file window
     kind: do
     only: [mac]
     away: true
@@ -57,7 +65,7 @@ steps:
       alt: 'A computer screen. 1: at the bottom, on the left of the bar, the two-coloured face, circled. Above, it is shown bigger.'
       marked: [Finder]
     tip: No bar at the bottom? Move the mouse to the very bottom of the screen and it shows.
-  - title: Open your files
+  - title: Open the file window
     kind: do
     only: [chromebook]
     away: true
@@ -67,26 +75,56 @@ steps:
       alt: 'A computer screen. 1: the circle at the bottom left, circled. 2: in the list of apps that opened, the icon with a folder, circled.'
       marked: [Files]
     tip: Cannot find it? In the search box at the top, type “Files”.
-  - title: Open your files
+  - title: Open the Files app
     kind: do
-    only: [android, iphone]
+    only: [android]
     away: true
-    text: On the Home screen, press the app with a folder, **Files** (1). On a Samsung phone it is called **My Files**.
+    text: Press the app with a folder, **Files** (1). On a Samsung phone it is called **My Files**.
     image:
       src: media/shared/files/files-icon-phone.svg
       alt: 'A phone Home screen. 1: the icon with a folder at the bottom, circled. On the right it is shown bigger.'
       marked: [Files, My Files]
-    tip: Cannot find it? Swipe up on an Android phone, or down in the middle of an iPhone screen, and type “Files”.
+    tip: Cannot find it? Swipe the screen up, press the search box at the top and type “Files”.
+  - title: Open the Files app
+    kind: do
+    only: [iphone]
+    away: true
+    text: Press the **Files** app (1), a blue folder on white.
+    image:
+      src: media/shared/files/files-icon-phone.svg
+      alt: 'A phone Home screen. 1: the icon with a folder at the bottom, circled. On the right it is shown bigger.'
+      marked: [Files]
+    tip: Cannot find it? Swipe down in the middle of the Home Screen and type “Files”.
   - title: Open “Downloads”
     kind: do
-    only: [windows, mac, chromebook]
+    only: [windows]
     away: true
     text: On the left of the window, click **Downloads** (1). On the right you see everything you downloaded.
     image:
       src: media/shared/files/files-downloads-computer.svg
       alt: 'A file window on a computer. 1: on the left, the line with an arrow down, circled. On the right, a list of files.'
       marked: [Downloads]
-    tip: 'No such line on the left? First click “My files” or your name: it is inside.'
+    tip: 'No such line? On the left, click “This PC”: “Downloads” is there.'
+  - title: Open “Downloads”
+    kind: do
+    only: [mac]
+    away: true
+    text: On the left of the window, click **Downloads** (1). On the right you see everything you downloaded.
+    image:
+      src: media/shared/files/files-downloads-computer.svg
+      alt: 'A file window on a computer. 1: on the left, the line with an arrow down, circled. On the right, a list of files.'
+      marked: [Downloads]
+    tip: No such line? At the top of the screen, click “Go”, then “Downloads”.
+  - title: Open “Downloads”
+    kind: do
+    only: [chromebook]
+    away: true
+    text: On the left of the window, click **Downloads** (1). On the right you see everything you downloaded.
+    image:
+      src: media/shared/files/files-downloads-computer.svg
+      alt: 'A file window on a computer. 1: on the left, the line with an arrow down, circled. On the right, a list of files.'
+      marked: [Downloads]
+    tip: 'No such line? First click “My files”: “Downloads” is inside.'
   - title: Open “Downloads”
     kind: do
     only: [android]
@@ -109,23 +147,53 @@ steps:
     tip: 'No “iCloud Drive” line? Press “On My iPhone”: the “Downloads” folder is there.'
   - title: Open the file
     kind: do
-    only: [windows, mac, chromebook]
+    only: [windows]
     away: true
     text: The newest files are most often at the top. Double-click a file (1) and it opens.
     image:
       src: media/shared/files/open-file-computer.svg
       alt: 'A file window on a computer. 1: on the right, the first line of the list, circled.'
     tip: Lots of files? In the search box at the top right, type part of the name.
-    warning: 'A file you did not ask for and do not know? Do not open it: delete it, most of all if its name ends in .exe.'
+    warning: A file you did not download and do not know? Do not open it. Click it and press the Delete key, especially if it says “Application” next to it.
   - title: Open the file
     kind: do
-    only: [android, iphone]
+    only: [mac]
+    away: true
+    text: The newest files are most often at the top. Double-click a file (1) and it opens.
+    image:
+      src: media/shared/files/open-file-computer.svg
+      alt: 'A file window on a computer. 1: on the right, the first line of the list, circled.'
+    tip: Lots of files? In the search box at the top right, type part of the name.
+    warning: A file you did not download and do not know? Do not open it. Click it and press the Command and Delete keys together.
+  - title: Open the file
+    kind: do
+    only: [chromebook]
+    away: true
+    text: The newest files are most often at the top. Double-click a file (1) and it opens.
+    image:
+      src: media/shared/files/open-file-computer.svg
+      alt: 'A file window on a computer. 1: on the right, the first line of the list, circled.'
+    tip: Lots of files? In the search box at the top right, type part of the name.
+    warning: A file you did not download and do not know? Do not open it. Click it, then the bin at the top.
+  - title: Open the file
+    kind: do
+    only: [android]
     away: true
     text: The newest files are most often at the top. Press a file (1) and it opens.
     image:
       src: media/shared/files/open-file-phone.svg
       alt: 'A list of files on a phone. 1: the first line, circled. On the right it is shown bigger.'
     tip: Lots of files? At the top, press the magnifying glass and type part of the name.
-    warning: 'A file you did not ask for and do not know? Do not open it: delete it.'
+    warning: A file you did not download and do not know? Do not open it. Hold your finger on it and press the bin.
+  - title: Open the file
+    kind: do
+    only: [iphone]
+    away: true
+    text: Find the file by its name and press it (1). It opens.
+    image:
+      src: media/shared/files/open-file-phone.svg
+      alt: 'A list of files on a phone. 1: the first line, circled. On the right it is shown bigger.'
+    tip: 'Lots of files? At the top right, press the three dots and choose “Date”: the newest are then at the top.'
+    warning: A file you did not download and do not know? Do not open it. Hold your finger on it and choose “Delete”.
 ---
-The folder is empty? Then nothing has been downloaded on this device yet. Next time you download a file, look for it here.
+If the “Downloads” folder is empty, nothing has been downloaded on this device yet. Next time you download a file, look for it here.
