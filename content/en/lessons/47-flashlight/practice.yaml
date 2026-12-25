@@ -17,7 +17,7 @@ check:
         why: No need. Pressing the same sign is enough.
       - text: I press the flashlight sign again.
         right: true
-        why: Yes. The same sign turns it on and off.
+        why: The same sign turns it on and off.
       - text: I wait until it turns off by itself.
         why: It does not turn off by itself, and it uses up the battery. Press the sign.
   - question: You swiped down, but you see no flashlight sign in the panel. What do you do?

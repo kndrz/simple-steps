@@ -15,7 +15,7 @@ status: published
 order: 32
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "915c42d7f97c", practice: "2aa33bd8c542"}
+translatedFrom: {lang: lt, source: "5533c9cfcd7b", practice: "52c5fe7efb8c"}
 title: Turn on the flashlight on your phone
 summary: A dark stairwell, or keys dropped under the car seat? Your phone has a flashlight, and you turn it on in two seconds.
 minutes: 2
@@ -25,8 +25,8 @@ teaches: [flashlight]
 skills: {flashlight: Turn on the phone’s flashlight}
 platforms: [android, iphone]
 short:
-  - On Android, swipe down from the top of the screen and press the flashlight sign.
-  - On iPhone, swipe down from the top right corner and press the flashlight sign.
+  - On Android, swipe down from the top of the screen (on Samsung, from the top right corner) and press the flashlight sign.
+  - On iPhone, swipe down from the top right corner (with a round button at the bottom, up from the bottom edge) and press the flashlight sign.
   - Press the same sign again to turn it off.
 steps:
   - title: When it helps
@@ -53,7 +53,7 @@ steps:
     only: [iphone]
     away: none
     text: |
-      Swipe your finger down from the top right corner (1). With a round button at the bottom, swipe up instead. Press the flashlight sign (2). Press it again to turn it off. Press an empty spot to close the panel.
+      Swipe your finger down from the top right corner (1). On an iPhone with a round button at the bottom, swipe up from the bottom edge instead. Press the flashlight sign (2). Press it again to turn it off. Press an empty spot to close the panel.
     image:
       src: media/shared/basics/torch-iphone.svg
       alt: 'Two iPhones. 1: the top right corner of the screen and an arrow down are outlined. 2: in the panel that opened, the round key with a flashlight sign is outlined.'

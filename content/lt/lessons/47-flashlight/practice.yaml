@@ -17,7 +17,7 @@ check:
         why: To nereikia. Užtenka paspausti tą patį ženklą.
       - text: Dar kartą paspaudžiu žibintuvėlio ženklą.
         right: true
-        why: Taip. Tas pats ženklas įjungia ir išjungia.
+        why: Tas pats ženklas įjungia ir išjungia.
       - text: Palaukiu, kol išsijungs pats.
         why: Pats jis neišsijungs ir eikvos akumuliatorių. Paspauskite ženklą.
   - question: Braukėte žemyn, bet žibintuvėlio ženklo skydelyje nematote. Ką darote?

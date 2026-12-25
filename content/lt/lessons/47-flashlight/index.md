@@ -24,8 +24,8 @@ teaches: [flashlight]
 skills: {flashlight: Įjungti žibintuvėlį telefone}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone braukite nuo ekrano viršaus žemyn ir paspauskite žibintuvėlio ženklą.
-  - „iPhone“ telefone braukite žemyn nuo viršutinio dešiniojo kampo ir paspauskite žibintuvėlio ženklą.
+  - „Android“ telefone braukite nuo ekrano viršaus žemyn („Samsung“ telefone – nuo viršutinio dešiniojo kampo) ir paspauskite žibintuvėlio ženklą.
+  - „iPhone“ telefone braukite žemyn nuo viršutinio dešiniojo kampo (su apvaliu mygtuku apačioje – aukštyn nuo ekrano apačios) ir paspauskite žibintuvėlio ženklą.
   - Išjungsite paspaudę tą patį ženklą dar kartą.
 steps:
   - title: Kada to reikia
@@ -52,7 +52,7 @@ steps:
     only: [iphone]
     away: none
     text: |
-      Braukite pirštu žemyn nuo viršutinio dešiniojo kampo (1). Su apvaliu mygtuku apačioje – braukite aukštyn. Paspauskite žibintuvėlio ženklą (2). Išjungsite paspaudę jį dar kartą. Skydelį uždarysite paspaudę tuščią vietą.
+      Braukite pirštu žemyn nuo viršutinio dešiniojo kampo (1). Telefone su apvaliu mygtuku apačioje braukite aukštyn nuo ekrano apačios. Paspauskite žibintuvėlio ženklą (2). Išjungsite paspaudę jį dar kartą. Skydelį uždarysite paspaudę tuščią vietą.
     image:
       src: media/shared/basics/torch-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžtas viršutinis dešinysis ekrano kampas ir rodyklė žemyn. 2 – skydelyje apibrėžtas apvalus mygtukas su žibintuvėlio ženklu.'
