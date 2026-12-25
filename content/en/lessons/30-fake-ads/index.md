@@ -28,7 +28,7 @@
 # currency.
 id: 30-fake-ads
 status: published
-translatedFrom: {lang: lt, source: "1bb254569a03", practice: "629784fcc4c7"}
+translatedFrom: {lang: lt, source: "835eef64edb1", practice: "629784fcc4c7"}
 countryChecked: [step 2 tip]
 order: 30
 group: safe
@@ -95,7 +95,7 @@ steps:
     example:
       call:
         - them: This is your investment consultant. 250 is enough to start, just read me your card number.
-        - me: No, thank you.
+        - me: No. I am hanging up.
     warning: 'Already sent money? Call your bank at once (the number is on your card): it can sometimes still stop the payment.'
 ---
 Careful people are fooled this way too: the ad looks real, and the face is one you know.

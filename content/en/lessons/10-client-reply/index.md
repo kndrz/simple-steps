@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "b0049989b9c4", practice: "c22416c7a554"}
+translatedFrom: {lang: lt, source: "f8d9eda0b075", practice: "c22416c7a554"}
 order: 10
 group: work
 reviewed: 2026-12-24
@@ -77,15 +77,13 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Open the client's message or email and copy it. After pasting, delete the surname and address.
-
-      Promises right? Under the answer, press the two sheets and paste it into your chat with the client.
-    there: There, paste the client's message, add what to answer, then press the arrow.
+      Open the client's message or email and copy it.
+    there: There, paste it, delete the surname and address, add what to answer, then press the arrow.
     image:
       src: media/shared/chatgpt/paste-devices.svg
       alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
       marked: [Paste, Ctrl, V]
-    tip: 'Too soft? Write **Firmer**. Wrong promises? Tell ChatGPT what to fix. Copy a message on a phone: hold your finger on it and press **Copy**. On a computer: select it, then Ctrl and C. No such message right now? Make one up.'
+    tip: 'Promises right? Under the answer, press the two sheets and paste it into your chat with the client. Wrong? Tell ChatGPT what to fix. Too soft? Write **Firmer**. Copy a message on a phone: hold your finger on it and press **Copy**. On a computer: select it, then Ctrl and C. No such message right now? Make one up.'
 ---
 You decide what to answer. AI helps you say it politely and briefly.
 

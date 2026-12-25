@@ -74,15 +74,13 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Atverkite kliento žinutę ar laišką ir ją nukopijuokite. Įklijavę ištrinkite pavardę ir adresą.
-
-      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite pokalbyje su klientu.
-    there: Ten įklijuokite kliento žinutę, prirašykite, ką atsakyti, ir spauskite rodyklę.
+      Atverkite kliento žinutę ar laišką ir ją nukopijuokite.
+    there: Ten įklijuokite ją, ištrinkite pavardę ir adresą, prirašykite, ką atsakyti, ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-devices.svg
       alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
       marked: [Įklijuoti, Ctrl, V]
-    tip: 'Per švelnu? Parašykite **Griežčiau**. Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Nukopijuoti žinutę telefone: palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Kompiuteryje: pažymėkite ją, tada „Ctrl“ ir „C“. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
+    tip: 'Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite atsakymą pokalbyje su klientu. Ne tie? Parašykite „ChatGPT“, ką pataisyti. Per švelnu? Parašykite **Griežčiau**. Nukopijuoti žinutę telefone: palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Kompiuteryje: pažymėkite ją, tada „Ctrl“ ir „C“. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
 ---
 Ką atsakyti, nusprendžiate jūs. DI padeda tai pasakyti mandagiai ir trumpai.
 

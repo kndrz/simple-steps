@@ -92,7 +92,7 @@ steps:
     example:
       call:
         - them: Čia jūsų investicijų konsultantė. Pradžiai užtenka 250 €, padiktuokite kortelės numerį.
-        - me: Ne, ačiū.
+        - me: Ne. Padedu ragelį.
     warning: 'Jau pervedėte pinigų? Tuoj pat skambinkite savo bankui (numeris ant kortelės): mokėjimą kartais dar galima sustabdyti.'
 ---
 Taip apgaunami ir atsargūs žmonės: reklama atrodo tikra, o veidas pažįstamas.

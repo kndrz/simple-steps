@@ -18,7 +18,9 @@
 #   eilutę ir ką rašyti, be „Edge“ ir „Bing“, be own:. Adresai ….example – išgalvoti.
 # Visi paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/search/): search-both.svg
 # (laukelis viduryje ir paieškos klavišas: telefonas ir kompiuteris, nes 2 žingsnis bendras visiems įrenginiams), back-*.svg (kelias atgal kiekvienam įrenginiui, iš buvusio recipe.svg),
-# results-phone.svg (reklamos žyma ir rezultatas po ja).
+# results-phone.svg ir results-computer.svg (reklamos žyma ir rezultatas po ja; telefonui ir kompiuteriui).
+# - 2026-12-25, 20-asis ėjimas: trumpojoje versijoje nebėra slapukų eilutės (ją jau sako Atidaryti mygtukas),
+#   „užrašas **Remiama**“ (piešinyje jis – tamsi žyma be žodžių), paskutinis žingsnis – atskirai telefonui ir kompiuteriui.
 id: 22-find-a-recipe
 status: published
 order: 22
@@ -32,7 +34,7 @@ level: everyday
 teaches: [web-search]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Žemiau paspauskite **Atidaryti google.com**. Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti viską**.
+  - Žemiau paspauskite **Atidaryti google.com**.
   - 'Į laukelį viduryje parašykite, ko ieškote, pavyzdžiui: **obuolių pyragas be kiaušinių**. Paspauskite paieškos mygtuką.'
   - Rezultatai su užrašu **Remiama** yra reklamos. Užrašas būna prie rezultato arba virš kelių rezultatų – tada reklamos yra visi po juo. Praleiskite juos ir atidarykite rezultatą žemiau.
   - Ne tas? Grįžkite atgal ir atidarykite kitą.
@@ -65,7 +67,7 @@ steps:
     text: |
       Nukopijuokite žodžius ir atidarykite „Google“.
     prompt: obuolių pyragas be kiaušinių
-    there: Ten įklijuokite (1), spauskite paiešką (2), atidarykite receptą be **Remiama**.
+    there: Ten įklijuokite (1), spauskite paiešką (2), atidarykite receptą be užrašo **Remiama**.
     image:
       src: media/shared/search/search-both.svg
       alt: 'Telefonas ir kompiuterio naršyklė. Abiejuose 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais. 2 – telefone klavišas su didinamuoju stiklu, kompiuteryje – „Enter“.'
@@ -99,12 +101,24 @@ steps:
     tip: Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
   - title: Dabar – jūsų paieška
     kind: do
+    only: [android, iphone]
     open: {url: https://www.google.com, name: Google}
     text: |
       Parašykite tris dalykus: ko ieškote, kur ir ką norite sužinoti. Pavyzdžiui: „vaistinė Utena darbo laikas“.
-    there: Ten ieškokite savo žodžiais, praleiskite **Remiama** (1) ir atidarykite rezultatą žemiau (2).
+    there: Ten ieškokite savo žodžiais, praleiskite rezultatus su užrašu **Remiama** (1) ir atidarykite rezultatą žemiau (2).
     image:
       src: media/shared/search/results-phone.svg
       alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
+    tip: Rašybos klaidos nesvarbu – paieška dažniausiai supranta.
+  - title: Dabar – jūsų paieška
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://www.google.com, name: Google}
+    text: |
+      Parašykite tris dalykus: ko ieškote, kur ir ką norite sužinoti. Pavyzdžiui: „vaistinė Utena darbo laikas“.
+    there: Ten ieškokite savo žodžiais, praleiskite rezultatus su užrašu **Remiama** (1) ir atidarykite rezultatą žemiau (2).
+    image:
+      src: media/shared/search/results-computer.svg
+      alt: Kompiuterio naršyklė su paieškos rezultatų sąrašu. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
     tip: Rašybos klaidos nesvarbu – paieška dažniausiai supranta.
 ---
