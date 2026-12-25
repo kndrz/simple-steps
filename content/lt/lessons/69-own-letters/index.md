@@ -35,13 +35,13 @@ short:
   - Klaviatūroje palaikykite raidę, pavyzdžiui, a. Virš jos atsiras tos pačios raidės su ženklais.
   - Nepaleisdami pirštu nuslinkite iki ą ir atleiskite.
   - Ženklų nėra? Nustatymuose pridėkite lietuvių klaviatūrą.
-  - Klaviatūrų kelios? Perjunkite palaikę tarpo klavišą ar gaublio ženklą.
+  - Kelios klaviatūros? Perjunkite palaikę tarpo klavišą ar gaublio ženklą.
 steps:
   - title: Pridėkite lietuvių klaviatūrą
     kind: do
     only: [android]
     away: true
-    text: Atverkite žinutę, kad atsirastų klaviatūra. Virš jos paspauskite krumpliaratį (1). Spauskite „Kalbos“, tada pliusą „Pridėti klaviatūrą“ (2). Pasirinkite lietuvių kalbą ir spauskite „Atlikta“.
+    text: Atidarykite žinutę, kad atsirastų klaviatūra. Virš jos paspauskite krumpliaratį (1). Spauskite „Kalbos“, tada pliusą „Pridėti klaviatūrą“ (2). Pasirinkite lietuvių kalbą ir spauskite „Atlikta“.
     image:
       src: media/shared/basics/keyboard-add-android.svg
       alt: 'Du „Android“ telefonai. 1 – virš klaviatūros apibrėžtas krumpliaratis. 2 – sąraše apibrėžta mėlyna eilutė su pliusu.'
@@ -50,7 +50,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atverkite „Nustatymai“, spauskite „Bendrieji“, tada „Klaviatūra“ (1). Spauskite „Klaviatūros“, tada „Įtraukti naują klaviatūrą“ (2). Pasirinkite lietuvių kalbą.
+    text: Atidarykite „Nustatymai“, spauskite „Bendrieji“, tada „Klaviatūra“ (1). Spauskite „Klaviatūros“, tada „Įtraukti naują klaviatūrą“ (2). Pasirinkite lietuvių kalbą.
     image:
       src: media/shared/basics/keyboard-add-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų sąraše apibrėžta eilutė. 2 – kitame puslapyje apibrėžta mėlyna eilutė.'
@@ -58,7 +58,7 @@ steps:
   - title: Palaikykite raidę
     kind: do
     away: true
-    text: Atverkite žinutę. Palaikykite raidę a (1). Virš jos atsiras tos pačios raidės su ženklais. Nepaleisdami nuslinkite pirštu iki ą (2) ir atleiskite.
+    text: Atidarykite žinutę. Palaikykite raidę a (1). Virš jos atsiras tos pačios raidės su ženklais. Nepaleisdami nuslinkite pirštu iki ą (2) ir atleiskite.
     image:
       src: media/shared/basics/key-hold.svg
       alt: Klaviatūra iš arti. 1 – apibrėžta paspausta raidė a su pirštu. 2 – virš jos eilutėje raidžių su ženklais apibrėžta pirmoji, ą.
@@ -66,10 +66,10 @@ steps:
   - title: Parašykite savo žodį
     kind: do
     away: true
-    text: Parašykite žinutę su savo gatvės ar miesto pavadinimu – su visomis raidėmis, pavyzdžiui, „Šiaulių gatvė“. Kiekvieną raidę su ženklu gaukite palaikę paprastą.
+    text: Parašykite žinutę su savo gatvės ar miesto pavadinimu – su visomis raidėmis, pavyzdžiui, „Šiaulių gatvė“. Raidę su ženklu gausite palaikę tą pačią raidę be ženklo.
     image:
       src: media/shared/basics/type-box.svg
-      alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
+      alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsidariusi klaviatūra.
     tip: Suklydote? Paspauskite rodyklę su kryželiu ir palaikykite raidę iš naujo.
 ---
 Taip pat rašysite č (palaikę c), ę ir ė (palaikę e), į, š, ų, ū ir ž.

@@ -19,12 +19,12 @@ check:
         why: Lietuvių klaviatūroje ą ir kitos raidės yra po palaikyta raide.
       - text: Įsidiegiu naują programėlę.
         why: Naujos programėlės nereikia – lietuvių klaviatūrą pridėsite nustatymuose.
-  - question: Klaviatūros dvi, ir vėl rašo angliškai. Ką darote?
+  - question: Telefone dvi klaviatūros, ir jis vėl rašo angliškai. Ką darote?
     answers:
       - text: Ištrinu anglišką klaviatūrą nustatymuose.
         why: Nebūtina. Užtenka perjungti klaviatūrą.
       - text: Išjungiu ir vėl įjungiu telefoną.
         why: Telefono iš naujo paleisti nereikia. Palaikykite tarpo klavišą ar gaublio ženklą.
-      - text: Palaikau tarpą ar gaublį, renkuosi lietuvių.
+      - text: Palaikau tarpą ar gaublį ir renkuosi lietuvių.
         right: true
         why: Taip perjungiate klaviatūrą, ir raidės su ženklais grįžta.
