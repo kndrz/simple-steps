@@ -24,7 +24,7 @@
 # - 2026-12-25, walk round 20: the short version no longer has the cookie line (the Open key says it), "the
 #   **Sponsored** label" (a dark label without words in the drawings), the last step once for phones, once for computers.
 id: 22-find-a-recipe
-translatedFrom: {lang: lt, source: "11454e579e57", practice: "79f713e3e2f9"}
+translatedFrom: {lang: lt, source: "11454e579e57", practice: "16b44b4f7877"}
 status: published
 order: 22
 group: internet
