@@ -15,7 +15,7 @@ check:
       - text: Išsaugau jo numerį telefone su vardu.
         right: true
         why: Išsaugotas kontaktas atsiras „Viber“ sąraše, ir jį pažymėsite.
-      - text: Kuriu grupę be jo – vėliau neįmanoma.
+      - text: Kuriu grupę be jo – vėliau pridėti neįmanoma.
         why: Žmonių galima pridėti ir vėliau. Pirma išsaugokite numerį.
       - text: Įrašau jo vardą grupės pavadinime.
         why: Pavadinimas žmogaus nepakviečia. Išsaugokite numerį ir pažymėkite brolį.
