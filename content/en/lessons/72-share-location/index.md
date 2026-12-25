@@ -60,10 +60,10 @@ steps:
   - title: Stop when you no longer need it
     kind: do
     away: true
-    text: Open the same place where you started and press the person. At the bottom, press the stop key (1). Someone in the list you didn't expect? Press them and stop that too.
+    text: Open the same place where you started and press the person. At the bottom, press “Stop” (1). Someone in the list you didn't expect? Press them and stop that too.
     image:
       src: media/shared/basics/loc-stop.svg
-      alt: A person's page on a phone. 1, at the bottom, the stop key, outlined.
+      alt: A person's page on a phone. 1, at the bottom, the “Stop” button, outlined.
     warning: Show your location only to people you trust. A stranger asks where you are? Say no.
 ---
 The person sees your location only for as long as you allow.

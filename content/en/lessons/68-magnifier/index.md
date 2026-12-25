@@ -30,7 +30,7 @@ short:
 steps:
   - title: Your phone is a magnifying glass
     kind: read
-    text: Small print on a medicine box, a receipt or an appliance label? Your phone's camera makes it bigger. You need no new app.
+    text: Small print on a medicine box, a receipt or an appliance label? Your phone's camera makes it bigger. You don't need a new app.
     image:
       src: media/shared/magnify/magnify-idea.svg
       alt: On the left, a box with small lines, one spot outlined. An arrow leads to a phone showing the same lines big.
