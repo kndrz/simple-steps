@@ -71,7 +71,7 @@ try:
     - do: tap
       target: ai
       show: settings-page
-      ask: Atidarykite **DI naujovės**.
+      ask: Atidarykite skiltį **DI naujovės**.
       wrong:
         privacy: Čia – slapukai ir saugumas. DI nustatymai – skiltyje **DI naujovės**.
       feedback:
@@ -81,7 +81,7 @@ try:
     - do: tap
       target: gemini
       show: ai-page
-      ask: Atidarykite **„Gemini“ narš. „Chrome“**.
+      ask: Atidarykite skiltį **„Gemini“ narš. „Chrome“**.
       feedback:
         right: Atsidaro „Gemini“ nustatymai.
         again: Ieškokite eilutės su DI pavadinimu, **„Gemini“ narš. „Chrome“**.
@@ -89,7 +89,7 @@ try:
     - do: tap
       target: share-tab
       show: gemini-page
-      ask: Išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką**.
+      ask: Išjunkite jungiklį **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką**.
       wrong:
         show-button: Šis jungiklis tik paslepia mygtuką. Išjunkite esantį po juo, apie skirtuko bendrinimą.
       feedback:
