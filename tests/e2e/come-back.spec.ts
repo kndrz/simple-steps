@@ -13,16 +13,25 @@ import { agents, builtPages, comeBackPages, devicePathComeBackPages, guide, guid
 /** A built page's HTML, by its path. */
 const html = (path: string) => readFileSync(`dist/${path}index.html`, 'utf8');
 
-test('come-back card: once on the step that sends the learner away, closed for good with "Got it"', async ({ page }) => {
-  const pages = comeBackPages();
+test('come-back card: once on the step that sends the learner away, closed for good with "Got it"', async ({ page }, info) => {
+  // The steps every device shares, then those of the browser's own path (Pixel 7: Android; Desktop
+  // Chrome on Linux: a computer). Most lessons that send the learner away have steps per device by
+  // now, and a phone task's card is not a computer's: the shared steps alone left one page here.
+  const own = info.project.name === 'phone' ? 'android' : 'computer';
+  const pages = [
+    ...comeBackPages(),
+    ...devicePathComeBackPages()
+      .filter((p) => p.path === own)
+      .map((p) => p.page),
+  ];
   test.skip(pages.length < 2, 'this site has fewer than two lessons that send the learner away');
   expect(
     pages.filter((p) => p.startsWith(guideUrl)),
     'lesson 0 teaches the way back: no card there',
   ).toEqual([]);
-  // One card per lesson: on its first step that goes away.
-  const lessons = pages.map((p) => p.split('/')[1]);
-  expect(new Set(lessons).size).toBe(lessons.length);
+  // One card per lesson, on each device's steps: on its first step that goes away.
+  const places = pages.map((p) => p.split('/').slice(1, -2).join('/'));
+  expect(new Set(places).size).toBe(places.length);
 
   const [first, second] = pages as [string, string];
   await page.goto(first);
