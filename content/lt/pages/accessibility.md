@@ -29,4 +29,4 @@ Svetainė dar kuriama, todėl šiuo metu ji WCAG 2.2 AA reikalavimus **atitinka 
 
 ## Praneškite mums
 
-Jei kas nors buvo sunku ar nepatogu, labai norėtume apie tai sužinoti. {{#unless site.testSite}}Rašykite [{{operator.email}}](mailto:{{operator.email}}). Atsakysime per 10 darbo dienų.{{/unless}}
+Jei kas nors buvo sunku ar nepatogu, labai norėtume apie tai sužinoti. {{#unless site.testSite}}Rašykite el. paštu [{{operator.email}}](mailto:{{operator.email}}). Atsakysime per 10 darbo dienų.{{/unless}}
