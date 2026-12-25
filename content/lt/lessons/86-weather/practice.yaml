@@ -3,17 +3,17 @@
 check:
   - question: Rytoj ryte reikia dažyti tvorą. Ką rašote paieškoje?
     answers:
-      - text: Orai ir savo miestą.
+      - text: „Orai“ ir savo miesto pavadinimą.
         right: true
         why: Paieška parodys prognozę jūsų vietai.
       - text: Tik žodį „rytoj“.
         why: Taip rasite ne orus. Parašykite „orai“ ir miestą.
-      - text: Dažų pavadinimą.
-        why: Tai orų neparodys. Parašykite „orai“ ir miestą.
+      - text: „Orai Lietuvoje“.
+        why: Taip matysite visą šalį, ne savo vietą. Parašykite „orai“ ir miestą.
   - question: Rytojaus 9 valandą po lietaus ženklu parašyta 80 %. Ką tai reiškia?
     answers:
-      - text: Bus 80 laipsnių šilumos.
-        why: Ne, tai lietaus tikimybė. Tikėtina, kad lis.
+      - text: 80 % dangaus bus debesuota.
+        why: Ne, skaičius po lietaus ženklu – lietaus tikimybė.
       - text: Lietus labai tikėtinas.
         right: true
         why: 80 % – greičiausiai lis. Pasiimkite skėtį.

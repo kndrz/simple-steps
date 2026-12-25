@@ -3,17 +3,17 @@
 check:
   - question: Tomorrow morning you need to paint a fence. What do you type in the search?
     answers:
-      - text: Weather and my town.
+      - text: “Weather” and my town's name.
         right: true
         why: The search shows the forecast for your place.
       - text: Just the word “tomorrow”.
         why: That won't find the weather. Type “weather” and your town.
-      - text: The name of the paint.
-        why: That won't show the weather. Type “weather” and your town.
+      - text: “Weather” and the country's name.
+        why: That shows the whole country, not your place. Type “weather” and your town.
   - question: Tomorrow at 9, under a rain sign, it says 80 %. What does it mean?
     answers:
-      - text: It will be 80 degrees warm.
-        why: No, that's the chance of rain. It will likely rain.
+      - text: 80 % of the sky will be cloudy.
+        why: No, the number under the rain sign is the chance of rain.
       - text: Rain is very likely.
         right: true
         why: 80 % means it will most likely rain. Take an umbrella.

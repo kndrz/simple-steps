@@ -11,7 +11,7 @@
 # rain signs and blue numbers under them, an arrow to the right. No words, every text is a bar.
 id: 86-weather
 status: published
-translatedFrom: {lang: lt, source: "04821ba73134", practice: "f1b009357ba2"}
+translatedFrom: {lang: lt, source: "04821ba73134", practice: "5355c3bad20d"}
 order: 314
 group: life
 reviewed: 2026-12-25
