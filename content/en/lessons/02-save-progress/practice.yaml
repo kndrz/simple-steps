@@ -28,7 +28,7 @@ check:
       - text: Look in the “Spam” folder, or press **Send a new code**.
         right: true
         why: Such an email sometimes lands in Spam. If not, a new code is one press away.
-      - text: Type the code from an older email.
+      - text: Type the code from an older email; it still works.
         why: A code works for a few minutes only, and only once. Ask for a new one.
-      - text: Make a new email address.
-        why: No need. Look in the “Spam” folder first, or press **Send a new code**.
+      - text: Press **Send me the code** ten more times in a row.
+        why: 'No need. Look in the “Spam” folder first: it is often there.'

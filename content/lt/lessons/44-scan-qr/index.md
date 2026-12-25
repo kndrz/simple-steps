@@ -43,6 +43,7 @@ steps:
   - title: Nukreipkite kamerą
     kind: do
     away: true
+    practiceCode: true
     text: |
       Atidarykite programėlę su fotoaparato ženklu („Kamera“ arba „Fotoaparatas“). Raskite QR kodą ant pakuotės, kvito ar plakato. Nukreipkite telefoną į jį, kad visas kodas matytųsi ekrane (1). Fotografuoti nereikia.
 
