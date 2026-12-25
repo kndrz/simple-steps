@@ -92,6 +92,7 @@ forks should read **Changed** and **Removed** before pulling).
   delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
+- Lessons 05, 06, 08 and 24, small wording fixes from the walk after #70: a Windows step no longer names the Mac's keys (they moved to its tip, and the tip is the computer's own), plainer short lines, a check answer that makes sense, a prompt that suits everyone ("be meistro"), and how to zoom and send a photo said in full.
 - Lessons 26, 28 and 38 on the smallest phone (320×568): the Copy key is in sight above Back / Next again. How to
   paste moved into line 3 under the Open key, and in lesson 38 the address check moved to the tip.
 - Lesson 38 step 2 on a laptop (1366×768): line 3 and the way back fit above Back / Next. The Mac's Cmd key moved to the tip.
