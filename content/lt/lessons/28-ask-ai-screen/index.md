@@ -68,6 +68,7 @@ steps:
     tip: Telefone kopija atsiranda nuotraukose. Kompiuteris ją įsimena, kol nukopijuosite ką nors kita.
   - title: Parodykite ją DI
     kind: do
+    sensitive: false
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -80,6 +81,7 @@ steps:
       marked: [+, Nuotraukos]
   - title: Parodykite ją DI
     kind: do
+    sensitive: false
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -92,6 +94,7 @@ steps:
       marked: [+, Nuotraukų biblioteka]
   - title: Parodykite ją DI
     kind: do
+    sensitive: false
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: 'Spustelėkite laukelį, įklijuokite ekrano kopiją ir parašykite: „Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.“ Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.'

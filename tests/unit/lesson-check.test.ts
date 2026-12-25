@@ -24,6 +24,7 @@ import {
   quoteProblem,
   rawHtml,
   reviewProblem,
+  secretWordsIn,
   sentences,
   stepShape,
   textBudgetOf,
@@ -1639,5 +1640,51 @@ describe('the test lessons of npm run devices-e2e', () => {
     const practice = existsSync(practiceFile) ? practiceSchema.parse(parseYaml(readFileSync(practiceFile, 'utf8'))) : undefined;
     const errors = checkLessonOf({ lang, folder: id, lesson: data, body, practice }, real).filter((i) => i.level === 'error');
     expect(errors.map((i) => `${i.where}: ${i.message} [${i.rule}]`)).toEqual([]);
+  });
+});
+
+describe('rule sensitive: a step that names a secret says whether its screen holds one', () => {
+  const secret = (meta: Record<string, unknown>): CheckContext => ({ ...ctx, hintWords: () => hintWordsOf(meta) });
+  const words = { secretWords: 'password*, pin1, card number*' };
+  const sensitive = (l: Lesson, c = secret(words)) =>
+    checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '' }, c).filter((i) => i.rule === 'sensitive');
+
+  it('reads meta.secretWords: stems, whole words, bold too (what the screen shows is the secret)', () => {
+    expect(secretWordsIn('Type your new password twice.', ['password*', 'pin1'])).toEqual(['password*']);
+    expect(secretWordsIn('Enter **PIN1** in the app.', ['password*', 'pin1'])).toEqual(['pin1']);
+    expect(secretWordsIn('Press the spinner.', ['pin1'])).toEqual([]);
+  });
+
+  it('a step to do that names one, unmarked: an error; marked on the step or the lesson, or false on the step: none', () => {
+    const step = {
+      text: 'Type your **Password** and press **Next**.',
+      image: { src: 'media/en/01-x/1.webp', alt: 'A sign-in page', marked: ['Password', 'Next'] },
+    };
+    expect(sensitive(lesson({}, step)).map((i) => i.where)).toEqual(['step 1']);
+    expect(sensitive(lesson({}, { ...step, sensitive: true }))).toEqual([]);
+    expect(sensitive(lesson({ sensitive: true }, step))).toEqual([]);
+    expect(sensitive(lesson({}, { ...step, sensitive: false }))).toEqual([]);
+  });
+
+  it('a warning counts (the step shows what it warns about); a tip may name a secret; a step to read is read here; a language without the list is not checked', () => {
+    expect(sensitive(lesson({}, { warning: 'Never send a page with your card number.' })).map((i) => i.where)).toEqual(['step 1']);
+    expect(sensitive(lesson({}, { warning: 'Never send a page with your card number.', sensitive: false }))).toEqual([]);
+    expect(sensitive(lesson({}, { tip: 'Your card number stays yours.' }))).toEqual([]);
+    expect(sensitive(lesson({}, { kind: 'read', text: 'A long password is a strong one.' }))).toEqual([]);
+    expect(sensitive(lesson({}, { text: 'Type your password.' }), secret({}))).toEqual([]);
+  });
+
+  it('every language marks the same screens: a translation that drops sensitive: is an error', () => {
+    const lt = { ...lesson({ sensitive: true }), translatedFrom: { lang: 'en' } } as Lesson;
+    const issues = checkAcrossLanguages([
+      { lang: 'en', lesson: lesson({ sensitive: true }) },
+      { lang: 'lt', lesson: { ...lesson(), translatedFrom: { lang: 'en' } } as Lesson },
+    ]);
+    expect(issues.some((i) => i.rule === 'structure' && i.message.startsWith('sensitive:'))).toBe(true);
+    const same = checkAcrossLanguages([
+      { lang: 'en', lesson: lesson({ sensitive: true }) },
+      { lang: 'lt', lesson: lt },
+    ]);
+    expect(same.some((i) => i.message.startsWith('sensitive:'))).toBe(false);
   });
 });

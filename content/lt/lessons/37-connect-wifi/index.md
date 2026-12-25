@@ -63,6 +63,7 @@ steps:
     tip: '„Wi-Fi“ išjungtas? Įjunkite jungiklį sąrašo viršuje.'
   - title: Prisijunkite prie tinklo
     kind: do
+    sensitive: true
     only: [android]
     away: true
     text: Paspauskite savo tinklą (1), įrašykite slaptažodį (2) ir paspauskite **Prisijungti** (3).
@@ -73,6 +74,7 @@ steps:
     tip: Neprisijungia? Įrašykite slaptažodį dar kartą. Didžiosios ir mažosios raidės skiriasi.
   - title: Prisijunkite prie tinklo
     kind: do
+    sensitive: true
     only: [iphone]
     away: true
     text: Paspauskite savo tinklą (1), įrašykite slaptažodį (2) ir paspauskite žodį viršuje dešinėje (3).

@@ -113,6 +113,7 @@ the windows say them in your language:
 | `offWords` | what tells to switch something off or untick it | switch off, turn off, untick … | išjunk\*, nuimkite varnel\* … |
 | `phoneWords` | what names a phone, so a paragraph that gives a phone's own route reads as one (rule `mark-on`, `unmarked: device`; computer words and the device names count too) | phone, phones … | telefon\* |
 | `countryWords` | words that place a text in your country: common first names, towns, dishes, shops, banks, national apps, a surname ending after a leading `*`. No lesson rule reads it: a unit test fails when the English template (content/en, locales/en.json) uses one outside a comment, so an English lesson translated from yours keeps none of them. Leave out a word whose letters without accents spell an English word (bitė = bite). | (stays empty: the template names no country) | jonas, cepelin\*, vilni\*, \*auskas … |
+| `secretWords` | what a screen shows that nobody else may see: a step to do that names one must say `sensitive: true` or `false` (rule `sensitive`), so "Stuck?" never says to photograph a password or a bank's confirmation for an AI app | password\*, pin1, card number\*, control code\* | slaptažod\*, pin1, smart-id, kontrolin\* |
 
 Rule `plain` (a hint): a phrase of `hardWords` anywhere a learner reads, with the plainer words
 to write instead. Add a phrase when a reader of your language stumbled on it (review round

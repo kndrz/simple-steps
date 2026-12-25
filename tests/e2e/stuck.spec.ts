@@ -95,10 +95,13 @@ test('every step: the tip and the ways back wait first in "Stuck?" (In this step
   expect(helped, 'steps with a tip or a way back').toBeGreaterThan(10);
 });
 
-/** A step of the default language with a tip of its own (one version: no browser's in the page). */
+/** A step of the default language with a tip of its own (one version: no browser's in the page), whose screen holds no secret. */
 const withTip = steps.find(
   ({ p }) =>
-    langOf(p) === config.defaultLocale && /class="note note-tip"/.test(partsOf(html(p)).inStep ?? '') && !html(p).includes('data-step-way'),
+    langOf(p) === config.defaultLocale &&
+    /class="note note-tip"/.test(partsOf(html(p)).inStep ?? '') &&
+    !html(p).includes('data-step-way') &&
+    !html(p).includes('data-help-secret'),
 );
 
 test('"Stuck?": the step\'s own help first (its tip), then ask AI (a screenshot on this device, the ready question to copy, the AI app), then a person', async ({
@@ -123,8 +126,20 @@ test('"Stuck?": the step\'s own help first (its tip), then ask AI (a screenshot 
     const family = desktop ? 'computer' : 'android';
     await expect(sheet.locator('.help-shot-how [data-for]:visible')).toHaveCount(1);
     await expect(sheet.locator(`.help-shot-how [data-for="${family}"]`)).toHaveText(t(`help.shotOn.${family}`));
-    // The ready question names the lesson and the step; its Copy key puts it on the clipboard.
-    const ask = t('help.askText', { lesson, step: title });
+    // Then how to add it to the AI app on this device, before the question is copied (a computer's
+    // screenshot is on the clipboard: copying first would replace it).
+    await expect(sheet.locator('.help-add-how [data-for]:visible')).toHaveCount(1);
+    await expect(sheet.locator(`.help-add-how [data-for="${family}"]`)).toHaveText(t(`help.addOn.${family}`));
+    const order = await sheet
+      .locator('.help-ai > li')
+      .evaluateAll((items) =>
+        items.map((li) => (li.querySelector('a[target="_blank"]') ? 'open' : li.querySelector('[data-prompt-copy]') ? 'copy' : 'other')),
+      );
+    expect(order.indexOf('open'), 'the AI app opens before the question is copied').toBeLessThan(order.indexOf('copy'));
+    // The ready question names the lesson and the step (what to press on a step to do, what it
+    // means on one to read); its Copy key puts it on the clipboard.
+    const kind = lessonOf(config.defaultLocale, withTip!.id)?.steps?.[withTip!.n - 1]?.kind;
+    const ask = t(kind === 'do' ? 'help.askText' : 'help.askTextRead', { lesson, step: title });
     await expect(sheet.locator('.help-ai [data-prompt-text]')).toHaveText(ask);
     if (desktop) {
       const next = page.locator('.player-nav a[rel="next"]');
@@ -160,4 +175,82 @@ test('without JavaScript "Stuck?" is a plain section at the end of the step, its
   const help = (await page.locator('[data-help]').boundingBox())!;
   expect(help.y).toBeGreaterThanOrEqual(nav.y);
   await context.close();
+});
+
+/**
+ * A screen that holds a secret (`sensitive:`, src/lib/stuck.ts: a password, a PIN, a bank's
+ * confirmation) is never photographed for an AI app (walkthrough round 1, lessons 03 and 29):
+ * "Stuck?" says why and offers a person. Every such step in every language, from the built pages.
+ */
+test('a step whose screen holds a secret: "Stuck?" has no screenshot and no AI app, only a person', () => {
+  test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
+  const misses: string[] = [];
+  let secret = 0;
+  for (const { p, id, n } of steps) {
+    const lang = langOf(p);
+    const lesson = lessonOf(lang, id);
+    const step = lesson?.steps?.[n - 1];
+    const page = html(p);
+    if (!page.includes('class="player-body"') || !step) continue;
+    const help = page.split('<section id="help"')[1] ?? '';
+    const sensitive = step.sensitive ?? lesson?.sensitive ?? false;
+    if (!sensitive) {
+      if (help.includes('data-help-secret')) misses.push(`${p}: the secret's line on a step without a secret`);
+      continue;
+    }
+    secret++;
+    if (!help.includes('data-help-secret')) misses.push(`${p}: no line on the secret`);
+    for (const [what, pattern] of Object.entries({
+      screenshot: /class="help-ai"/,
+      'AI app': /data-prompt-copy/,
+      'screenshot lesson': /data-detour/,
+    }))
+      if (pattern.test(help)) misses.push(`${p}: "Stuck?" offers the ${what}`);
+  }
+  expect(misses).toEqual([]);
+  expect(secret, 'steps whose screen holds a secret').toBeGreaterThan(5);
+});
+
+test('lesson 29 (a bank\'s confirmation): "Stuck?" is titled "ask a person", says why, and keeps sending the step and printing', async ({
+  page,
+}) => {
+  const step = steps.find(
+    ({ p, id }) => langOf(p) === config.defaultLocale && id === '29-confirm-on-phone' && html(p).includes('class="player-body"'),
+  );
+  test.skip(!step, 'no lesson 29');
+  await page.goto(step!.p);
+  await openStuck(page);
+  const sheet = page.getByRole('dialog', { name: t('help.titleSafe') });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByText(t('help.secret'))).toBeVisible();
+  await expect(sheet.getByText(t('help.secretPerson'))).toBeVisible();
+  await expect(sheet.locator('.help-ai')).toHaveCount(0);
+  await expect(sheet.getByRole('link', { name: t('help.print') })).toBeVisible();
+});
+
+/**
+ * A step done in another app (the camera, the phone's settings: `away: true`, no site's tab open)
+ * speaks of apps, not tabs (walkthrough round 1, lessons 24, 27 and 29): "Stuck?"'s key is "How to
+ * come back to this lesson", and its panel has the way from another app, no drawing of tabs.
+ */
+test('a step in another app: "Stuck?" shows how to come back from an app, not how to switch tabs', async ({ page }, info) => {
+  const lang = config.defaultLocale;
+  const app = steps.find(({ p, id, n }) => {
+    if (langOf(p) !== lang) return false;
+    const s = lessonOf(lang, id)?.steps?.[n - 1];
+    return s?.away === true && s.open === undefined && html(p).includes('data-way-back-how') && !html(p).includes('data-way-back="site"');
+  });
+  test.skip(!app, 'no step in another app');
+  await page.goto(app!.p);
+  await openStuck(page);
+  const sheet = page.getByRole('dialog').filter({ has: page.locator('[data-help]') });
+  await expect(sheet.getByText(t('wayBack.how.open'))).toHaveCount(0);
+  const key = sheet.locator('.way-back-how summary, [data-way-back-how-open]').first();
+  await expect(key).toHaveText(t('wayBack.how.openApp'));
+  await key.click();
+  const panel = page.getByRole('dialog', { name: t('wayBack.how.titleApp') });
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('img')).toHaveCount(0);
+  const family = info.project.name === 'desktop' ? 'computer' : 'android';
+  await expect(panel.getByText(t(`wayBack.how.away.${family}.1`))).toBeVisible();
 });

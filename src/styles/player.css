@@ -1632,8 +1632,16 @@ main:has(> .player) {
   margin: 0 0 var(--s-2);
   font-size: var(--t-read);
 }
-.help-shot-how {
+.help-shot-how,
+.help-add-how {
   color: var(--ink);
+}
+/* No screenshot on a step whose screen holds a secret: why, then who to ask, before the person's keys. */
+.help-secret {
+  margin: 0 0 var(--s-4);
+}
+.help-secret > p {
+  margin: var(--s-3) 0 0;
 }
 /* ---- A detour (src/components/DetourKey.astro, DetourBack.astro): to a skill the step needs, and back ---- */
 .detour {

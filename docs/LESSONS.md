@@ -78,8 +78,17 @@ copy box and the Open key above the bottom bar.
 the learner's own device only (`only:`). Rare cases (no message, another device, a computer's
 keys) go in "Stuck?", never in the step's text. The cookie window of a site in
 `meta.cookieWindows` is named by the Open key itself; the step need not. "Stuck?" on every step
-holds the step's tip first, then the same move: a screenshot, a ready question that names the
-lesson and the step (`help.askText`), the AI app of `site.config.yaml › askAi`.
+holds the step's tip first, then the same move: a screenshot, the AI app of `site.config.yaml ›
+askAi` with the screenshot added, then a ready question that names the lesson and the step
+(`help.askText`; `help.askTextRead` on a step to read), pasted and sent. The picture goes in before
+the question is copied: on a computer the screenshot keys put it on the clipboard.
+
+A step whose screen holds a secret (a password, a PIN, a code to confirm with, a bank, a card) says
+`sensitive: true` (or the whole lesson does; a step of such a lesson may say `false`). "Stuck?"
+then has no screenshot and no AI app: a line says why, and it offers a person the learner trusts.
+`lessons:check` (rule `sensitive`) stops a step to do that names a secret (`meta.secretWords`)
+without either. On a step done in another app (`away: true`, no site's tab open) "Stuck?" shows
+"How to come back to this lesson", the way from an app, then the lesson's tab.
 
 Words: **ekrano kopija** (screenshot) everywhere, never "ekrano nuotrauka" or "nufotografuokite
 ekraną" (Android says „Ekrano kopija“; lessons 26, 28 and 31 use it); one Mac shortcut, Control, Shift, Cmd and 3 (to the clipboard, ready to paste); name apps as people know them („Smart-ID“, not „programėlė telefone“).

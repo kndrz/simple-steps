@@ -88,6 +88,7 @@ steps:
       alt: ChatGPT in a computer's browser, chatgpt.com at the top. Pasted text in the text box; at its right end the round key with an arrow is ringed.
   - title: Now, a message of yours
     kind: do
+    sensitive: false
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -104,6 +105,7 @@ steps:
     tip: A suspicious call? Just describe it to AI in your own words.
   - title: Now, a message of yours
     kind: do
+    sensitive: false
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -120,6 +122,7 @@ steps:
     tip: A suspicious call? Just describe it to AI in your own words.
   - title: Now, a message of yours
     kind: do
+    sensitive: false
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |

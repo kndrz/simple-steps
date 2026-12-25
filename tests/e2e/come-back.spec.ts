@@ -147,8 +147,9 @@ test("come-back card: its key opens the way back over the step, drawn for the le
   browser,
 }, info) => {
   test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
-  const [first] = comeBackPages();
-  test.skip(!first, 'no lesson sends the learner away');
+  // A step that goes to a website (a step in another app has the way from an app: the next test).
+  const first = comeBackPages().find((p) => !html(p).includes(t('wayBack.how.titleApp')));
+  test.skip(!first, 'no lesson sends the learner to a website');
   const drawings = new Set<string>();
   for (const [family, userAgent] of Object.entries(agents)) {
     const context = await browser.newContext({ userAgent, viewport: { width: 375, height: 667 } });
@@ -177,6 +178,36 @@ test("come-back card: its key opens the way back over the step, drawn for the le
   }
   // One drawing for Android, one for an iPhone, one for a computer.
   expect(drawings.size).toBe(Object.keys(agents).length);
+});
+
+/**
+ * A step done in another app (the camera, the phone's contacts: `away: true`, src/lib/stuck.ts ›
+ * backWay) has no tabs to switch (walkthrough round 1, lessons 24, 27 and 29): the card's key opens
+ * the way from another app back to the browser on the learner's device, no drawing of tabs.
+ */
+test("come-back card on a step in another app: its key opens the way back from an app, for the learner's device", async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
+  const app = comeBackPages().find((p) => html(p).includes(t('wayBack.how.titleApp')));
+  test.skip(!app, 'no lesson sends the learner to another app first');
+  for (const [family, userAgent] of Object.entries(agents)) {
+    const context = await browser.newContext({ userAgent, viewport: { width: 375, height: 667 } });
+    const page = await context.newPage();
+    await page.goto(app!);
+    await page
+      .locator('[data-come-back]')
+      .getByRole('button', { name: t('comeBack.how') })
+      .click();
+    const panel = page.getByRole('dialog', { name: t('wayBack.how.titleApp') });
+    await expect(panel, family).toBeVisible();
+    const ways = panel.locator('.way-back-device:visible');
+    await expect(ways, family).toHaveCount(1);
+    await expect(ways).toHaveAttribute('data-for', family);
+    await expect(ways.locator('img')).toHaveCount(0);
+    await expect(ways.locator('.way-back-lines li').first()).toHaveText(t(`wayBack.how.away.${family}.1`));
+    await context.close();
+  }
 });
 
 test('lesson 0, a lesson for every device: its first page asks; an old link to its first steps plays them, and the step that differs asks', async ({

@@ -91,6 +91,7 @@ steps:
     tip: Vietoj šio puslapio – paskyrų sąrašas? Pasirinkite naudoti kitą paskyrą, tada **Sukurti paskyrą**. Gimimo datos kiti žmonės nemato.
   - title: Adresas ir slaptažodis
     kind: do
+    sensitive: true
     text: |
       Jei „Google“ prašo jau turimo el. pašto, nieko nerašykite – spauskite **Neturite el. pašto adreso ar telefono numerio?**
 

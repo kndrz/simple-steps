@@ -64,6 +64,7 @@ steps:
     tip: Wi-Fi is off? Switch on the switch at the top of the list.
   - title: Join the network
     kind: do
+    sensitive: true
     only: [android]
     away: true
     text: Press your network (1), type the password (2) and press **Connect** (3).
@@ -74,6 +75,7 @@ steps:
     tip: It does not connect? Type the password again. Capital and small letters are not the same.
   - title: Join the network
     kind: do
+    sensitive: true
     only: [iphone]
     away: true
     text: Press your network (1), type the password (2) and press the word at the top right (3).

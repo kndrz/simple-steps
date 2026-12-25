@@ -33,7 +33,7 @@
 id: 01-email
 status: published
 unverified: steps 3 and 4 were read live off Google's sign-up pages at phone size (2026-12-24, up to the password page); step 1 (the address in the Gmail app) and step 5 (phone number, SMS code, Skip, I agree) come from Google's help pages, because nobody may make an account to write this lesson (capture/manual/01-email.md)
-translatedFrom: {lang: lt, source: "6608791d65a7", practice: "f8c20f1de8c1"}
+translatedFrom: {lang: lt, source: "04924e353931", practice: "f8c20f1de8c1"}
 order: 1
 reviewed: 2026-12-24
 group: talk
@@ -92,6 +92,7 @@ steps:
     tip: A list of accounts instead of this page? Choose to use another account, then **Create account**. Other people do not see your birthday.
   - title: Address and password
     kind: do
+    sensitive: true
     text: |
       If Google asks for an email you already have, type nothing. Press **Don't have an email address or phone number?**
 
