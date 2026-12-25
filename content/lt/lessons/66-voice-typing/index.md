@@ -64,15 +64,15 @@ steps:
       src: media/shared/voicetype/voice-iphone.svg
       alt: 'Telefonas su žinučių laukeliu ir klaviatūra. Šalia padidinta juosta po klaviatūra: 1 – apibrėžtas mikrofonas dešinėje. Žemiau – laukelis, 2 – apibrėžti jame atsiradę žodžiai.'
       marked: [mikrofoną, laukelyje]
-    tip: 'Mikrofono nėra? Atidarykite **Nustatymai** › **Bendrieji** › **Klaviatūra** ir įjunkite jungiklį **Įjungti diktavimą**. Apačioje apvalus mygtukas? Mikrofonas – šalia tarpo klavišo. Baigę kalbėti, paspauskite mikrofoną dar kartą. Kaip kalbėti „ChatGPT“ ir kopijuoti – pamokose „„ChatGPT“ paskyra ir klausimas balsu“ ir „Nukopijuokite ir įklijuokite“.'
+    tip: 'Mikrofono nėra? Atidarykite **Nustatymai** › **Bendrieji** › **Klaviatūra** ir įjunkite jungiklį **Įjungti diktavimą**. Apačioje apvalus mygtukas? Mikrofonas – šalia tarpo klavišo. Baigę kalbėti, paspauskite mikrofoną dar kartą. Kaip kalbėti su „ChatGPT“ ir kopijuoti – pamokose „„ChatGPT“ paskyra ir klausimas balsu“ ir „Nukopijuokite ir įklijuokite“.'
   - title: Patikrinkite prieš siųsdami
     kind: do
     away: true
     text: |
-      Perskaitykite, ką telefonas užrašė. Neteisingą žodį pataisykite: paspauskite iškart už jo (1) ir trinkite rodykle su kryželiu (2). Tada parašykite jį iš naujo ir siųskite.
+      Perskaitykite, ką telefonas užrašė. Neteisingą žodį pataisykite: paspauskite iškart už jo (1) ir ištrinkite jį rodykle su kryželiu (2). Tada parašykite jį iš naujo ir siųskite.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'Užrašas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
-    tip: Telefonas dažnai suklysta su vardais ir pavadinimais. Juos geriau parašykite ranka.
+    tip: Telefonas dažnai klysta rašydamas vardus ir pavadinimus. Juos geriau parašykite ranka.
 ---
 Balsu rašyti galite bet kur, kur yra klaviatūra: žinutėse, laiškuose, paieškoje.
