@@ -18,7 +18,7 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "f9a5b6354d14", practice: "fe4b838ff831"}
+translatedFrom: {lang: lt, source: "0007fabe12b9", practice: "7087c26c6f81"}
 title: Lock your phone with a PIN
 summary: Lost your phone? If it is locked with a code, nobody can read your messages or open your bank.
 minutes: 3
@@ -61,7 +61,7 @@ steps:
     only: [android]
     away: true
     sensitive: true
-    text: Press **PIN** (1). Type 6 digits (2), and type them again when asked.
+    text: Press **PIN** (1). Type 6 digits (2) and press the button at the bottom. Type them again and press the button at the bottom again. Asked about notifications? Choose any of them.
     image:
       src: media/shared/lock/lock-pin-android.svg
       alt: 'Two phones. 1: in the list of lock types, the line with the numbers 123, circled. 2: on the next screen, six dots above the number keys, circled.'
@@ -84,7 +84,7 @@ steps:
     only: [iphone]
     away: true
     sensitive: true
-    text: Type 6 digits (1), and type them again when asked.
+    text: Type 6 digits (1), and type them again when asked. Asked for your Apple Account password? Type it in, that is normal.
     image:
       src: media/shared/lock/lock-pin-iphone.svg
       alt: 'An iPhone screen with round number keys. 1: six circles above them, two already filled, circled.'

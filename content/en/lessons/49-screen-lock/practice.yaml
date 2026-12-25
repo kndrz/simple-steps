@@ -7,13 +7,13 @@ check:
       src: media/shared/lock/lock-pin-iphone.svg
       alt: 'A phone screen with number keys and six circles for the code above them.'
     answers:
-      - text: '123456'
-        why: It is the first one people try. Choose digits nobody else would guess.
-      - text: Six digits only you remember.
+      - text: '258025: a column down the middle of the keypad.'
+        why: Patterns like this are among the first people try. Choose digits nobody else would guess.
+      - text: Your flat number and your birthday.
+        why: Neighbours and friends know them. Choose digits with no public link to you.
+      - text: Numbers from something old that nobody knows about, like what your first bike cost.
         right: true
         why: Yes. Easy for you, hard for others.
-      - text: Your birth year.
-        why: It is easy to find out. Choose digits with no public link to you.
   - question: Where is the best place to keep the code you wrote down?
     answers:
       - text: On a slip of paper in the phone case.
