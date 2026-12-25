@@ -10,12 +10,13 @@
 # - iOS 26: the Add screen has an "Open as Web App" switch, on by default; the icon then opens without the Safari bar,
 #   with its own storage (WebKit bug 181849).
 # - Samsung Internet: three lines at the bottom right › "Add page to" › "Home screen" (Tom's Guide).
-# - The practice is this site itself (away: none in steps 2 and 3). The site has no web manifest, so the icon opens the
-#   page it was made on, the step "Open the menu": step 4 says so.
+# - The practice is this site itself (away: none in steps 2 and 3). Without a web manifest the icon opens the page it was
+#   made on; with one, the site's home page. Step 4 holds either way: "this website opens", and "Lessons" (on both pages)
+#   leads back.
 # Pictures: wordless drawings shared by every language (media/shared/homescreen/*.svg).
 id: 52-home-screen
 status: published
-translatedFrom: {lang: lt, source: "b90d8ca4049d", practice: "01efa3656654"}
+translatedFrom: {lang: lt, source: "14d53aac2498", practice: "01efa3656654"}
 unverified: the Android menu words come from how-to pages, not from a real screen
 order: 277
 group: device
@@ -86,7 +87,9 @@ steps:
     text: |
       Go back to the Home screen and find the new icon with the website’s name (1).
 
-      Press it: the page you added opens, this lesson’s step “Open the menu”. It worked. There, press “Continue” up to “Now your own website”.
+      Press it: this website opens. Did it open? It worked.
+
+      To come back to this lesson, press “Lessons” at the top and open it again.
     image:
       src: media/shared/homescreen/home-icon-phone.svg
       alt: 'A phone Home screen with app icons. 1: a new icon at the bottom, circled. On the right it is shown bigger.'

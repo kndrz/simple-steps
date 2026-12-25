@@ -9,7 +9,8 @@
 #   „Pridėti prie pradžios ekrano“ – Microsoft Learn LT (iOS 14+), mano.nnt.lt; „Atidaryti kaip internetinę programą“ (iOS 26 jungiklis
 #   „Open as Web App“, įjungtas iš pradžių; ženklas tada atsiveria be „Safari“ juostos, su atskira atmintimi).
 # - „Samsung Internet“: trys brūkšniai apačioje dešinėje › „Add page to“ › „Home screen“ (Tom's Guide); lietuviški žodžiai spėti.
-# - Svetainė neturi manifesto: ženklas atveria tą puslapį, kuriame sukurtas (4 žingsnis tai sako).
+# - Be manifesto ženklas atveria puslapį, kuriame sukurtas; su manifestu (PR 184) – svetainės pradžią. 4 žingsnis tinka abiem
+#   atvejais: „atsivers ši svetainė“, o grįžti – per „Pamokos“, kurias rodo abu puslapiai.
 # - „Android“ („Chrome“): trys taškai viršuje dešinėje › „Pridėti prie pagrindinio ekrano“ › kartais „Sukurti nuorodą“
 #   arba „Įdiegti“ › „Pridėti“ (support.churchapps.org/lt, widget-club.com/lt; vienas aprašas rašo „Įtraukti į
 #   pagrindinį ekraną“ – tai 2 žingsnio tip). „Google“ lietuviško aprašo nerasta.
@@ -87,7 +88,9 @@ steps:
     text: |
       Grįžkite į pradžios ekraną ir raskite naują ženklą su svetainės pavadinimu (1).
 
-      Paspauskite jį: atsivers puslapis, kurį pridėjote, – šios pamokos žingsnis „Atidarykite meniu“. Atsivėrė? Pavyko. Ten spauskite „Toliau“, kol pasieksite „Dabar – jūsų svetainė“.
+      Paspauskite jį: atsivers ši svetainė. Atsivėrė? Pavyko.
+
+      Kad grįžtumėte į šią pamoką, viršuje paspauskite „Pamokos“ ir vėl ją atverkite.
     image:
       src: media/shared/homescreen/home-icon-phone.svg
       alt: 'Telefono pradžios ekranas su programėlių ženklais. 1 – apačioje apibrėžtas naujas ženklas. Dešinėje jis padidintas.'
