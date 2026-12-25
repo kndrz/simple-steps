@@ -76,3 +76,88 @@ for (const size of PHONES) {
     expect(misses).toEqual([]);
   });
 }
+
+/** Where the picture stands: 'up' (before the step's words), 'mid' (right after them) or 'late' (where the page puts it). */
+const placeOf = (page: import('@playwright/test').Page) =>
+  page.evaluate(() => {
+    const media = document.querySelector('[data-fit-media]')!;
+    if (media.nextElementSibling?.matches('.player-say')) return 'up';
+    if (media.parentElement?.matches('.player-say')) return 'mid';
+    return 'late';
+  });
+
+test('the smallest phone, 320x568: the first line of the words and the Do key whole on the first screen, a moved picture with its zoom key', async ({
+  page,
+}, info) => {
+  // DESIGN's floor (docs/DESIGN.md): the picture may stay where the page puts it, never the words or the Do key under the keys for it.
+  test.skip(info.project.name !== 'phone', 'phone sizes');
+  await page.setViewportSize({ width: 320, height: 568 });
+  const misses: string[] = [];
+  for (const path of STEPS) {
+    await page.goto(path);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
+    const place = await placeOf(page);
+    const found = await page.evaluate((moved) => {
+      const out: string[] = [];
+      const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+      const whole = (name: string, r: DOMRect | undefined) => {
+        if (r?.height && (r.top < -0.5 || r.bottom > keys + 0.5))
+          out.push(`${name} at ${Math.round(r.top)}-${Math.round(r.bottom)} (keys at ${Math.round(keys)})`);
+      };
+      const text = document.querySelector('.step-text')!;
+      const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+      let line: DOMRect | undefined;
+      for (let n = walker.nextNode(); n && !line; n = walker.nextNode()) {
+        if (!n.textContent?.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(n);
+        line = range.getClientRects()[0];
+      }
+      whole("the first line of the step's words", line);
+      if (moved) whole('the zoom key of the moved picture', document.querySelector('[data-fit-media] .zoom-hint')?.getBoundingClientRect());
+      return out;
+    }, place !== 'late');
+    misses.push(...found.map((miss) => `${path} [${place}]: ${miss}`));
+  }
+  expect(misses).toEqual([]);
+});
+
+test('phone, laptop, phone again: the picture goes back where the page puts it on the laptop and to its place on the phone, the focus stays on its key', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'one window made narrow and wide');
+  const settle = () =>
+    page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise((done) => setTimeout(done, 300));
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(STEPS[0]!);
+  await settle();
+  const onPhone = await placeOf(page);
+  expect(onPhone, 'lesson 0 step 1 on a phone: the picture moved up to the words').not.toBe('late');
+  // The zoom key has the focus (a keyboard, a screen reader's cursor), then the window changes.
+  await page.locator('[data-fit-media] .zoom-link').first().focus();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await settle();
+  expect(await placeOf(page), 'on a laptop the picture stands where the page puts it').toBe('late');
+  expect(await page.evaluate(() => document.querySelector('.player')!.classList.contains('is-picture-up'))).toBe(false);
+  expect(await page.evaluate(() => !!document.activeElement?.closest('[data-fit-media]')), 'the focus stays on the picture').toBe(true);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await settle();
+  expect(await placeOf(page), 'back on a phone: the same place as before').toBe(onPhone);
+  expect(await page.evaluate(() => !!document.activeElement?.closest('[data-fit-media]')), 'the focus stays on the picture').toBe(true);
+  // The text made bigger: the step fits again, the focus stays.
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '130%';
+  });
+  await settle();
+  expect(
+    await page.evaluate(() => !!document.activeElement?.closest('[data-fit-media]')),
+    'the focus stays after the text size changed',
+  ).toBe(true);
+});
