@@ -299,11 +299,14 @@
     "person": "Arba paprašykite žmogaus pagalbos",
     "inStep": "Šiame žingsnyje",
     "askAi": "Vis dar neaišku? Paklauskite DI",
+    "askNoShot": "Ekrano kopija nepavyksta? DI padės ir be jos. Nukopijuokite šį klausimą.",
+    "openAiNoShot": "Atidarykite „{name}“, įklijuokite klausimą ir išsiųskite. DI paklaus, kokį telefoną ar kompiuterį turite.",
+    "askTextNoShot": "Mokausi padaryti ekrano kopiją, bet nepavyksta. Paklausk, kokį telefoną ar kompiuterį turiu, tada sakyk po vieną žingsnį, paprastais žodžiais.",
     "openKey": "Atidaryti „{name}“",
     "shotOn": {
       "android": "„Android“: vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.",
       "iphone": "„iPhone“: vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.",
-      "computer": "Kompiuteryje vienu metu paspauskite klavišus. „Windows“: „Windows“ klavišą, „Shift“ ir „S“. „Mac“: „Control“, „Shift“, „Cmd“ ir „3“."
+      "computer": "Kompiuteryje vienu metu paspauskite klavišus. „Windows“: „Windows“ klavišą, „Shift“ ir „S“. „Mac“: „Control“, „Shift“, „Cmd“ ir „3“. „Chromebook“: „Ctrl“ ir langų rodymo klavišą."
     }
   },
   "explain": {

@@ -8,6 +8,9 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- Lesson 31 (take a screenshot) has a Chromebook version (Ctrl and the show windows key, then Ctrl and V), so a detour from a Chromebook
+  no longer lands on the lesson's cover. Its own "Stuck?" asks the AI in words instead of asking for a screenshot, and the
+  "Stuck?" sheet's screenshot keys name a Chromebook's too.
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
