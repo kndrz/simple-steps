@@ -246,6 +246,9 @@ const backOn = variants ? Object.fromEntries(walks.map((w) => [w.device, lastSte
   for (const li of document.querySelectorAll<HTMLElement>('[data-look-back-way]')) {
     li.hidden = li.dataset.lookBackWay !== from;
     fromLookBack ||= !li.hidden;
+    // Back goes where the look back was offered (home, My progress, practice), not to the lesson's last step.
+    const way = li.querySelector('a')?.getAttribute('href');
+    if (!li.hidden && back && way) back.href = way;
   }
   // From the quick look back the lesson was finished long ago: only the way back.
   if (finish) finish.hidden = fromLookBack;
