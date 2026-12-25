@@ -8,7 +8,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { agents, builtPages, comeBackPages, guide, guideUrl, phoneTaskComeBackPages, t } from './helpers';
+import { agents, builtPages, comeBackPages, devicePathComeBackPages, guide, guideUrl, phoneTaskComeBackPages, t } from './helpers';
 
 /** A built page's HTML, by its path. */
 const html = (path: string) => readFileSync(`dist/${path}index.html`, 'utf8');
@@ -269,6 +269,42 @@ test('a task done on a phone, read on a computer: no come-back card and no tab h
       await expect(page.locator('[data-come-back]'), family).toBeVisible();
       await expect(page.locator('.way-back-how[data-phone-task]'), family).toHaveCount(1);
       expect(await page.locator('.way-back-how[data-phone-task]').evaluate((el) => (el as HTMLElement).hidden), family).toBe(false);
+    }
+    await context.close();
+  }
+});
+
+test("a step of one device's own path: the come-back card on that device only, an iPad's on the iPhone's steps (2026-12-25 walk, lessons 23 and 25)", async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
+  const pages = devicePathComeBackPages();
+  const steps = (['android', 'iphone', 'computer'] as const).map((path) => ({ path, page: pages.find((p) => p.path === path)?.page }));
+  test.skip(
+    steps.some((s) => !s.page),
+    'no lesson with a come-back card on the steps of each device',
+  );
+  // An iPad says it is a Mac: its touch screen tells it apart, and it follows the iPhone's steps ("iPhone or iPad").
+  const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15';
+  const readers = [
+    { name: 'Android', userAgent: agents.android, own: 'android' },
+    { name: 'iPhone', userAgent: agents.iphone, own: 'iphone' },
+    { name: 'iPad', userAgent: mac, own: 'iphone', touchPoints: 5 },
+    { name: 'Mac', userAgent: mac, own: 'computer' },
+    { name: 'Windows', userAgent: agents.computer, own: 'computer' },
+  ];
+  for (const { name, userAgent, own, touchPoints } of readers) {
+    const context = await browser.newContext({ userAgent });
+    if (touchPoints)
+      await context.addInitScript((n) => Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => n }), touchPoints);
+    const page = await context.newPage();
+    for (const { path, page: step } of steps) {
+      await page.goto(step!);
+      const card = page.locator('[data-come-back]');
+      if (path === own) await expect(card, `${step} read on ${name}`).toBeVisible();
+      else await expect(card, `${step} read on ${name}`).toBeHidden();
+      // Hidden from the first paint too, not shown and then taken away: <html> says whose steps this browser follows.
+      expect(await page.evaluate(() => document.documentElement.dataset.ownPath), name).toBe(own);
     }
     await context.close();
   }

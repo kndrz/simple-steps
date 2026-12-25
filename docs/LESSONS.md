@@ -398,6 +398,11 @@ open with the Open button; addresses are practised in Try it.**
 
   `open: {url: https://lt.wikipedia.org, label: wikipedia.org}` shows another address on the key;
   `name: Google` is the site's name as its tab shows it, for the steps after the key (below).
+  `site: doctorBooking` names one of the country's own websites (`countrySites:` in
+  `site.config.yaml`): where the site has it, the build opens that website, with its address and
+  name, in place of `url` (the general one, a search engine), and the text says its name with
+  `{{countrySites.doctorBooking.name}}` inside `{{#if countrySites.doctorBooking.url}}…{{else}}…{{/if}}`
+  (lesson 32). The lesson file and `lessons:check` keep the general site.
   The key's words are a UI string with the address in it (`open.button` in `locales/<lang>.json`,
   "Open {address}"), so a fork's language gets them without touching a lesson; the step's text
   names the key in bold, as the screen shows it, and says the site opens in a new tab. Under the
@@ -1023,10 +1028,10 @@ fix (`I am comign`).
   or `options`), `show`, `wrong` and `feedback`, checked by the same rules; `words:` changes words
   of the screen while it is asked (the ad in another place: `results:`), each key given replacing
   the screen's own. Every language has the same variants with the same ids. Not required anywhere:
-  it doubles the words to translate. Lessons 4 and 22 have one.
+  it doubles the words to translate. The search practice (test lesson 954-practice-search) has one.
 - **Recognise or press first, type later.** The first task of a practice is not typing (a hint):
   pressing the field or picking an answer is the easier first win. After that the real screen's
-  order wins (lesson 22: press, type, press).
+  order wins (the search practice: press, type, press).
 - **No links** in a practice text (it never leads anywhere), plain short sentences like the steps.
 - **Check yourself on every lesson.** Two or three questions on the lesson's main point (its
   `teaches:` skills), in the steps' own words; at least one is a situation ("A message says your
