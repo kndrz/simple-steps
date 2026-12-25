@@ -17,7 +17,7 @@ status: published
 order: 129
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "d8e57f6a0140", practice: "004d464bbdfa"}
+translatedFrom: {lang: lt, source: "a71f02cc0164", practice: "004d464bbdfa"}
 title: Phone stuck? Restart it
 summary: An app froze, the phone is slow or acting oddly? A restart usually clears it. Nothing gets deleted.
 minutes: 3
@@ -29,7 +29,7 @@ platforms: [android, iphone]
 short:
   - A restart clears a lot of trouble. Your photos, messages and apps stay.
   - On Android, hold the side button (often with a volume button) and press **Restart**.
-  - On an iPhone, hold the side and a volume button, and drag the slider. Half a minute later, hold the side button again.
+  - On an iPhone, hold the side and a volume button, let go as soon as the slider appears and drag it. Half a minute later, hold the side button.
   - After the restart the phone asks for your code, so have it ready.
 steps:
   - title: Why bother
@@ -47,7 +47,7 @@ steps:
       src: media/shared/restart/restart-hold-android.svg
       alt: 'Two phones. 1: the buttons on the right side are ringed. 2: on the darkened screen, two round buttons; the lower one, with a round arrow, is ringed.'
       marked: [Restart]
-    tip: Samsung uses the side and volume down buttons. Pixel uses the side and volume up buttons. Nothing shows up? Hold the side button alone.
+    tip: Samsung uses the side and volume down buttons, Pixel the side and volume up. Nothing shows up? Hold the side button alone. The screen doesn't react at all? Keep holding until it goes dark. That can take up to a minute.
   - title: Type your code
     kind: do
     only: [android]
@@ -57,26 +57,26 @@ steps:
       src: media/shared/restart/restart-code-android.svg
       alt: 'Two phones. The first is dark with a spinning circle. 1: on the second, the number keys for the code are ringed.'
       marked: [code]
-    tip: The screen doesn't react at all? Hold the side button (on a Samsung, with volume down) until the screen goes dark. That can take up to a minute.
+    tip: Phone back on? Open the browser, and this lesson is right there.
   - title: Turn the phone off
     kind: do
     only: [iphone]
     away: true
-    text: Hold the side button and either volume button (1) until a slider appears at the top. Drag it to the right with your finger (2). The phone turns off.
+    text: Hold the side button and either volume button (1). As soon as a slider appears at the top, let go. Drag the slider to the right with your finger (2). The phone turns off.
     image:
       src: media/shared/restart/restart-hold-iphone.svg
       alt: 'Two iPhone screens. 1: the side button on the right and a volume button on the left are ringed. 2: at the top, a slider with a red circle and an arrow to the right is ringed.'
       marked: [slider]
-    tip: Your phone has a round button at the bottom? Hold the side button alone.
+    tip: Heard a signal? Let go of the buttons, and no call is made. Your phone has a round button at the bottom? Hold the side button alone. The screen doesn't react? Press and let go of volume up, then volume down, then hold the side button until the screen goes dark.
   - title: Turn it on and type your code
     kind: do
     only: [iphone]
     away: true
-    text: Wait half a minute. Then hold the side button (1) until a logo appears. The phone asks for your code, so type it (2). Right after a restart, your face or finger doesn't work the first time.
+    text: Wait half a minute. Hold the side button (1) until the screen lights up. Type your code (2). Right after a restart, your face or finger doesn't work the first time.
     image:
       src: media/shared/restart/restart-on-iphone.svg
       alt: 'Two iPhone screens. 1: a dark phone, its side button ringed. 2: the number keys for the code are ringed.'
       marked: [side button, code]
-    tip: The screen doesn't react at all? Press and let go of volume up, then volume down, then hold the side button until a logo appears.
+    tip: Phone back on? Open the browser, and this lesson is right there.
 ---
 A restart helps even when nothing is stuck: once a week keeps the phone running smoothly. If the trouble comes back every day, check whether the phone has [free space](lesson:33-free-space).
