@@ -2,7 +2,7 @@
 check:
   - question: Nusiuntėte sąskaitos nuotrauką, bet buhalterė atrašo, kad laiške jos nėra. Kas greičiausiai nutiko?
     answers:
-      - text: Paspaudėte „Siųsti“, kol nuotrauka dar nebuvo pridėta.
+      - text: Paspaudėte „Siųsti“ per anksti.
         right: true
         why: Prieš siųsdami pažiūrėkite, ar nuotrauka matyti laiške. Jei nematyti, pridėkite ją ir siųskite dar kartą.
       - text: Buhalterės el. paštas sugedo.
@@ -11,9 +11,9 @@ check:
         why: Galima – sąvaržėle „Pridėti“. Labai didelius failus „Gmail“ pats nusiųs kaip nuorodą.
   - question: Laiškas iš nežinomo adreso prašo atsiųsti paso nuotrauką, „kad nebūtų užblokuota sąskaita“. Ką darote?
     answers:
-      - text: Nesiunčiu. Paskambinu įstaigai numeriu iš jos oficialios svetainės ar savo kortelės ir paklausiu.
+      - text: Nesiunčiu. Skambinu įstaigos oficialiu numeriu.
         right: true
-        why: Asmens dokumento kopija – brangus grobis sukčiams. Tikra įstaiga neskubins grasindama.
+        why: Asmens dokumento kopija – brangus grobis sukčiams. Tikra įstaiga neskubins grasindama. Numerį susiraskite patys – oficialioje svetainėje ar savo kortelėje.
       - text: Nusiunčiu, bet tik paso nuotrauką, be kitų dokumentų.
         why: Ir vienos paso nuotraukos užtenka, kad kas nors bandytų apsimesti jumis.
       - text: Atsakau į laišką ir paklausiu, ar tai tikrai jie.
