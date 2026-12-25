@@ -18,7 +18,7 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "a8f851b5520c", practice: "40a29a09e1c3"}
+translatedFrom: {lang: lt, source: "cd24b0b0dbe5", practice: "40a29a09e1c3"}
 title: Lock your phone with a PIN
 summary: Lost your phone? If it is locked with a code, nobody can read your messages or open your banking app.
 minutes: 3
@@ -61,10 +61,10 @@ steps:
     only: [android]
     away: true
     sensitive: true
-    text: First write the code down on a slip of paper. If you forget it, the phone would have to be erased with all your photos. Press **PIN** (1). Type 6 digits (2) and press the button at the bottom. Type them again and press it again.
+    text: First write the code down on a slip of paper. If you forget it, the phone would have to be erased with all your photos. Press **PIN** (1). Type 6 digits (2) and press the button at the bottom right (3). Type them again and press it again.
     image:
       src: media/shared/lock/lock-pin-android.svg
-      alt: 'Two phones. 1: in the list of lock types, the line with the numbers 123, circled. 2: on the next screen, six dots above the number keys, circled.'
+      alt: 'Two phones. 1: in the list of lock types, the line with the numbers 123, circled. 2: on the next screen, six dots above the number keys, circled. 3: the blue button at the bottom right, circled.'
       marked: [PIN]
     tip: Asked what to show on the lock screen? Pick any option. Keep the slip with the code at home, not with the phone.
   - title: Turn on the passcode
@@ -87,7 +87,7 @@ steps:
     text: First write the code down. If you forget it, the phone would have to be erased with all your photos. Type 6 digits (1), and type them again when the phone asks. Asked for your Apple Account password? Type it in; that's normal.
     image:
       src: media/shared/lock/lock-pin-iphone.svg
-      alt: 'An iPhone screen with round number keys. 1: six circles above them, two already filled, circled.'
+      alt: 'An iPhone screen with the number keypad at the bottom. 1: six circles, two already filled, circled.'
     tip: Keep the slip with the code at home, not with the phone.
 ---
 A locked phone asks for the code every time you turn it on or wake it up. Don't tell anyone the code.
