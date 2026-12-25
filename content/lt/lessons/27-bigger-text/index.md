@@ -33,8 +33,8 @@ level: start
 teaches: [text-size]
 platforms: [android, iphone]
 short:
-  - Atverkite **Nustatymai** – programėlę su krumpliaračiu.
-  - „Android“ telefone viršuje spauskite didinamąjį stiklą, parašykite **Šrifto dydis** ir atverkite tą eilutę.
+  - Atidarykite programėlę **Nustatymai** – tą, su krumpliaračiu.
+  - „Android“ telefone viršuje spauskite didinamąjį stiklą, parašykite **Šrifto dydis** ir atidarykite tą eilutę.
   - „iPhone“ telefone spauskite **Ekranas ir šviesumas**, tada **Teksto dydis**.
   - Slankiklį traukite į dešinę – raidės didėja. Per didelės? Traukite jį į kairę.
 explain:
@@ -58,7 +58,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Atverkite **Nustatymai**. Viršuje spauskite didinamąjį stiklą (1), parašykite **Šrifto dydis** ir atverkite tą eilutę (2). Slankiklį patraukite į dešinę.
+      Atverkite **Nustatymai**. Viršuje spauskite didinamąjį stiklą (1), parašykite **Šrifto dydis** ir atidarykite tą eilutę (2). Slankiklį patraukite į dešinę.
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodžius, apibrėžta pirmoji rasta eilutė.'

@@ -80,7 +80,7 @@ steps:
       Dabar tikrai. Paspauskite pradžios mygtuką ekrano apačioje (1). Įrašykite „Užrašinė“ arba „Notepad“ (2), tada paspauskite „Enter“.
     image:
       src: media/shared/basics/computer-start.svg
-      alt: 'Kompiuterio ekranas. 1 – apibrėžtas pradžios mygtukas apačioje. Virš jo atvertas pradžios meniu; 2 – apibrėžtas jo paieškos laukelis viršuje.'
+      alt: 'Kompiuterio ekranas. 1 – apibrėžtas pradžios mygtukas apačioje. Virš jo atidarytas pradžios meniu; 2 – apibrėžtas jo paieškos laukelis viršuje.'
   - title: Atsidarykite „Notes“
     kind: do
     only: [mac]
@@ -97,7 +97,7 @@ steps:
     only: [chromebook]
     away: true
     text: |
-      Dabar tikrai. Naršyklėje atidarykite „Gmail“ ar kitą savo el. paštą ir paspauskite „Rašyti“ (1). Atsivers tuščias laiškas: jame ir rašysite.
+      Dabar tikrai. Naršyklėje atidarykite „Gmail“ ar kitą savo el. paštą ir paspauskite „Rašyti“ (1). Atsidarys tuščias laiškas: jame ir rašysite.
     image:
       src: media/shared/basics/computer-compose-chromebook.svg
       alt: 'Kompiuterio ekranas, naršyklėje atidarytas el. paštas. Kairėje viršuje apibrėžtas mygtukas su pieštuku, pažymėtas 1. Dešinėje – laiškų sąrašas.'

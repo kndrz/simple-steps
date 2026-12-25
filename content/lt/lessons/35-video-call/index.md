@@ -72,7 +72,7 @@ steps:
     kind: do
     away: true
     text: |
-      Atverkite pokalbį su tuo žmogumi („Messenger“, „Viber“, „WhatsApp“ ar kitoje programėlėje). Parašykite šį klausimą ir išsiųskite.
+      Atidarykite pokalbį su tuo žmogumi („Messenger“, „Viber“, „WhatsApp“ ar kitoje programėlėje). Parašykite šį klausimą ir išsiųskite.
     prompt: Ar galiu dabar paskambinti su vaizdu?
     image:
       src: media/shared/phone/paste.svg

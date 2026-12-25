@@ -59,7 +59,7 @@ steps:
   - title: Nusiųskite artimam žmogui
     kind: do
     away: true
-    text: Atverkite programėlę, kurioje rašote žinutes („Messenger“, „Viber“ ar „Žinutės“), ir pokalbį su artimu žmogumi. Prie laukelio paspauskite paveikslėlio ženklą (1), pasirinkite nuotrauką (2) ir paspauskite siuntimo rodyklę.
+    text: Atidarykite programėlę, kurioje rašote žinutes („Messenger“, „Viber“ ar „Žinutės“), ir pokalbį su artimu žmogumi. Prie laukelio paspauskite paveikslėlio ženklą (1), pasirinkite nuotrauką (2) ir paspauskite siuntimo rodyklę.
     image:
       src: media/shared/basics/photo-send.svg
       alt: 'Du telefonai. 1 – žinučių programėlėje apibrėžtas nuotraukos ženklas laukelio gale. 2 – nuotraukų sąraše apibrėžta pirmoji nuotrauka.'

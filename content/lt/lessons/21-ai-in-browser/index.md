@@ -87,7 +87,7 @@ steps:
     text: |
       Bankas ar el. paštas kitame skirtuke? Uždarykite jį.
 
-      Vikipedijoje atverkite straipsnį, spauskite DI mygtuką (1), laukelyje (2) parašykite **Apie ką šis puslapis?** ir spauskite rodyklę (3). Nėra DI mygtuko? Spauskite **Toliau**.
+      Vikipedijoje atidarykite straipsnį, spauskite DI mygtuką (1), laukelyje (2) parašykite **Apie ką šis puslapis?** ir spauskite rodyklę (3). Nėra DI mygtuko? Spauskite **Toliau**.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'Naršyklė su straipsniu ir DI skydeliu. 1 – apibrėžtas žvaigždutės mygtukas viršuje dešinėje. 2 – laukelis skydelio apačioje su klausimu. 3 – apibrėžtas apvalus mygtukas su rodykle.'

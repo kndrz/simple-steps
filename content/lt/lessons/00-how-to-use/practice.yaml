@@ -82,7 +82,7 @@ try:
         show: wiki
         ask: Atsivėrė Vikipedija. Paspauskite skirtukų kvadratėlį.
         feedback:
-          right: Matote visus atvertus skirtukus.
+          right: Matote visus atidarytus skirtukus.
           again: Kvadratėlis – apačioje, mygtukų eilėje.
           hint: Tai mažas kvadratėlis tarp pliuso ir trijų taškų.
       - do: tap
@@ -110,7 +110,7 @@ try:
         show: wiki
         ask: Atsivėrė Vikipedija. Grįžkite – paspauskite skirtuką su šios svetainės piktograma.
         wrong:
-          wiki: Šis skirtukas su gaubliu – Vikipedija, ji jau atverta. Pamokos skirtukas – su šios svetainės piktograma.
+          wiki: Šis skirtukas su gaubliu – Vikipedija, ji jau atidaryta. Pamokos skirtukas – su šios svetainės piktograma.
         feedback:
           right: Grįžote į pamoką.
           again: Skirtukai – lango viršuje. Ieškokite šios svetainės piktogramos.

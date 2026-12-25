@@ -76,7 +76,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Iš arti nufotografuokite klaidos kodą ar lentelę. Prirašykite ir gamintoją. Dujų ir elektros netaisykite patys.
+      Iš arti nufotografuokite klaidos kodą ar lipduką su numeriais. Prirašykite ir gamintoją. Dujų ir elektros netaisykite patys.
     prompt: Kas tai ir ką tai reiškia? Ką galiu patikrinti be meistro?
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotrauką, įklijuokite klausimą, tada rodyklę.
     image:
