@@ -32,7 +32,7 @@ import {
 } from '../../src/lib/open-link';
 import { practiceSchema } from '../../src/lib/practice';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
-import { familyOf, wayOf } from '../../src/scripts/open-link';
+import { familyOf, pathOf, wayOf } from '../../src/scripts/open-link';
 
 describe('the key', () => {
   it('shows the address as the address bar does: no https://, no www.', () => {
@@ -100,6 +100,20 @@ describe('the key', () => {
     // An iPad says it is a Mac, and has its tabs at the top like a computer.
     expect(familyOf('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.2 Safari/605.1.15')).toBe('computer');
     expect(familyOf('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36')).toBe('computer');
+  });
+
+  it('whose steps a browser follows (the come-back card, 2026-12-25 walk): its own device\'s, an iPad the iPhone\'s ("iPhone or iPad")', () => {
+    const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.2 Safari/605.1.15';
+    expect(pathOf('Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36', 5)).toBe('android');
+    expect(pathOf('Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1', 5)).toBe(
+      'iphone',
+    );
+    // An iPad says it is a Mac; its touch screen tells it apart. An older one, or asked for the phone pages, says iPad.
+    expect(pathOf(mac, 5)).toBe('iphone');
+    expect(pathOf('Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1', 5)).toBe('iphone');
+    expect(pathOf(mac, 0)).toBe('computer');
+    expect(pathOf('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36', 10)).toBe('computer');
+    expect(pathOf('Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 Chrome/131.0 Safari/537.36', 0)).toBe('computer');
   });
 
   it("and on a phone the browser's own way: Chrome, Firefox or Edge on an iPhone, Samsung Internet (review 2026-12-20)", () => {

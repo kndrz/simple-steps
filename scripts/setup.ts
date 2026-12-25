@@ -127,6 +127,8 @@ export function applySetup(doc: Document, a: SetupAnswers): Document {
   // The same site at a new address keeps its choice (given as its address: moved along).
   if (doc.get('siteId') !== a.siteId && doc.has('allowUnverified')) doc.set('allowUnverified', false);
   else if (typeof doc.get('allowUnverified') === 'string') doc.set('allowUnverified', a.url);
+  // The old site's country websites (a booking site of its country) are not the new site's.
+  if (doc.get('siteId') !== a.siteId && doc.has('countrySites')) doc.delete('countrySites');
   doc.set('siteId', a.siteId);
   doc.set('url', a.url);
   doc.set('basePath', a.basePath);
