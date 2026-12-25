@@ -12,7 +12,7 @@
 # and an empty box. No words, every text is a bar.
 id: 81-text-message
 status: published
-translatedFrom: {lang: lt, source: "4fd57aebd763", practice: "c65dee8542e5"}
+translatedFrom: {lang: lt, source: "484e275ab19b", practice: "c65dee8542e5"}
 order: 309
 group: talk
 reviewed: 2026-12-25
@@ -40,6 +40,7 @@ steps:
     image:
       src: media/shared/sms/sms-new-android.svg
       alt: 'A phone with a list of conversations. 1, at the bottom right, a big key with a bubble, outlined.'
+    tip: The app asks about the default app or chat features? Press “OK” or “Not now”.
   - title: Start a new message
     kind: do
     only: [iphone]
@@ -48,6 +49,7 @@ steps:
     image:
       src: media/shared/sms/sms-new-iphone.svg
       alt: 'A phone with a list of conversations. 1, at the top right, a pencil in a square, outlined.'
+    tip: An iPad sends no text messages; Messages on it reaches only Apple devices. Use your phone.
   - title: Write and send
     kind: do
     away: true

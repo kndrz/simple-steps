@@ -38,6 +38,7 @@ steps:
     image:
       src: media/shared/sms/sms-new-android.svg
       alt: 'Telefonas su pokalbių sąrašu. 1 – apačioje dešinėje apibrėžtas didelis mygtukas su burbulu.'
+    tip: Programėlė klausia apie numatytąją programėlę ar pokalbių funkcijas? Paspauskite „Gerai“ arba „Ne dabar“.
   - title: Pradėkite naują žinutę
     kind: do
     only: [iphone]
@@ -46,6 +47,7 @@ steps:
     image:
       src: media/shared/sms/sms-new-iphone.svg
       alt: 'Telefonas su pokalbių sąrašu. 1 – viršuje dešinėje apibrėžtas pieštukas kvadrate.'
+    tip: „iPad“ planšetė SMS žinučių nesiunčia – „Žinutės“ joje pasiekia tik „Apple“ įrenginius. Rašykite telefonu.
   - title: Parašykite ir išsiųskite
     kind: do
     away: true
