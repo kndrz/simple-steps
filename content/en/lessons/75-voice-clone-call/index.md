@@ -13,7 +13,7 @@
 # The call, the people and the amount are made up. Fake messages and calls "from the bank": lesson 4; AI videos in
 # ads: lesson 30.
 id: 75-voice-clone-call
-translatedFrom: {lang: lt, source: "7ec446029269", practice: "996aa55ddf28"}
+translatedFrom: {lang: lt, source: "e2f614662f07", practice: "996aa55ddf28"}
 countryChecked: [step 1 warning, step 1 tip]
 status: published
 order: 35
@@ -70,6 +70,7 @@ steps:
       alt: 'Two phones. 1: in the list of contacts, the name of someone close with a heart is ringed. An arrow leads to their page, where the call button with a handset is ringed: 2.'
     tip: Number missing? Save it now, while nothing has happened. No answer? Call another family member.
   - title: Agree on a family word
+    sensitive: true
     kind: do
     away: true
     text: |

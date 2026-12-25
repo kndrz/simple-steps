@@ -72,6 +72,7 @@ steps:
       alt: 'Du telefonai. 1 – kontaktų sąraše apibrėžtas artimo žmogaus vardas su širdele. Rodyklė veda į jo puslapį, kuriame apibrėžtas skambinimo mygtukas su rageliu – 2.'
     tip: Numerio nėra? Įrašykite jį dabar, kol nieko neatsitiko. Artimasis neatsiliepia? Skambinkite kitam šeimos nariui.
   - title: Susitarkite dėl šeimos žodžio
+    sensitive: true
     kind: do
     away: true
     text: |
