@@ -63,16 +63,22 @@ describe('dev/CI image', () => {
     expect(ci.jobs.rest.steps.some((s: Step) => s.run === 'scripts/in-container.sh npm run gate:rest')).toBe(true);
     // Every part of the browser tests has a job, and the check a pull request needs waits for all jobs.
     const { browser, gate } = ci.jobs;
-    // refit.spec.ts has parts of its own, the others leave exactly that file out: no test falls between.
-    // Each group's jobs are parts 1 to n of n (refit fewer than the others: its parts are short).
+    // refit.spec.ts and the checks of every page (tag @every-page) have jobs of their own, the others leave
+    // out exactly those: no test falls between. Each group's jobs are parts 1 to n of n.
     const jobs: { tests: string; part: number; of: number }[] = browser.strategy.matrix.include;
     const step = browser.steps.find((s: Step) => s.run?.includes('npm run a11y'));
-    expect(step.run).toBe(`scripts/in-container.sh npm run a11y -- "$TESTS" 'refit\\.spec' "--shard=$PART/$OF"`);
-    expect(step.env.TESTS).toContain("matrix.tests == 'refit' && '--grep' || '--grep-invert'");
+    expect(step.run).toBe('scripts/in-container.sh npm run a11y -- "$TESTS" "$WHICH" "--shard=$PART/$OF"');
+    expect(step.env.TESTS).toContain("matrix.tests == 'others' && '--grep-invert' || '--grep'");
+    expect(step.env.WHICH).toContain(
+      "matrix.tests == 'refit' && 'refit\\.spec' || matrix.tests == 'pages' && '@every-page' || 'refit\\.spec|@every-page'",
+    );
     expect(step.env.OF).toContain('matrix.of');
-    expect([...new Set(jobs.map((j) => j.tests))]).toEqual(['refit', 'others']);
+    expect([...new Set(jobs.map((j) => j.tests))]).toEqual(['refit', 'pages', 'others']);
     expect(existsSync('tests/e2e/refit.spec.ts')).toBe(true);
-    for (const group of ['refit', 'others']) {
+    // The tag of the pages job is the one the phone run leaves out: those checks run once, in the desktop run.
+    expect(read('tests/e2e/a11y.spec.ts')).toContain("{ tag: '@every-page' }");
+    expect(read('tests/config/playwright.config.ts')).toContain('grepInvert: /@every-page/');
+    for (const group of ['refit', 'pages', 'others']) {
       const own = jobs.filter((j) => j.tests === group);
       expect(
         own.map((j) => j.part),

@@ -89,4 +89,4 @@ steps:
       marked: [Atlikta]
     tip: Rašykite taip, kaip ieškosite. Prirašykite, kuo žmogus dirba, ir rasite greičiau.
 ---
-Kai šis žmogus skambins kitą kartą, ekrane matysite jo vardą. Numerį rasite ir skambučių sąraše, ir kontaktuose.
+Išsaugotas numeris skambinant rodo vardą, ne skaičius. Jį rasite ir kontaktuose.
