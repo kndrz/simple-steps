@@ -11,8 +11,6 @@ forks should read **Changed** and **Removed** before pulling).
 - Lesson 44 (scan a QR code) read on a computer shows a real QR code to practise on (`practiceCode: true` of a step, `player.practiceCode`): it opens the lesson's next step on the site's own address, so a fork's code points at its own domain. A phone doesn't see it.
 
 ### Changed
-- "If you opened another app: …" stands in sight on the first step of a lesson that involves another app; on the
-  later ones it waits in "Stuck?" (it repeated word for word on every step and pushed the picture down).
 - Under a lesson step the footer starts further down, so its language links no longer sit right under Back / Next.
 - Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
