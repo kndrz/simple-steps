@@ -1,5 +1,5 @@
 /**
- * "Try it" on the look-alike screens no real lesson uses yet: app-store, phone-home, settings, browser
+ * "Try it" on the look-alike screens no real lesson uses yet: app-store, phone-home, settings, browser, search
  * (test lessons in tests/fixtures/practice/, added to the scratch copy by scripts/devices-e2e.mjs).
  * What each screen shows in each state, switches, wrong parts, a choice; axe in both themes; 320px
  * and text twice as big. The engine itself (hint, keyboard, nothing stored) is in tests/e2e/practice.spec.ts.
@@ -27,6 +27,7 @@ const store = 'lessons/950-practice-store/1/';
 const home = 'lessons/951-practice-home/1/';
 const settings = 'lessons/952-practice-settings/1/';
 const browser = 'lessons/953-practice-browser/1/';
+const search = 'lessons/954-practice-search/1/';
 const state = (page: Page, name: string) => page.locator(`[data-try-screen] [data-try-state="${name}"]`);
 
 test('app-store: search, results with an ad, installing, Open, the app opened', async ({ page }) => {
@@ -161,7 +162,27 @@ test('browser: the address bar shows the page; a wrong link says why; the next p
   await expect(state(page, 'name')).toBeVisible();
 });
 
-for (const path of [store, home, settings, browser]) {
+test('search: the address bar, the typed words, results with an ad; a wrong part says why; a recipe opens', async ({ page }) => {
+  await page.goto(search);
+  await ready(page);
+  const tasks = await tasksOf(page);
+  // The variant (the ad elsewhere) has a screen of its own with the same states: the one on view counts.
+  const shown = (name: string) => page.locator(`[data-try-screen] [data-try-state="${name}"]:visible`);
+  await expect(shown('home')).toBeVisible();
+  await part(page, 'search-box').click();
+  expect(await feedbackText(page)).toBe(await says(page, 'wrong-0-search-box'));
+  await doFirst(page, tasks, 2);
+  await expect(shown('results')).toBeVisible();
+  await expect(shown('results').locator('.try-ad')).toHaveCount(1);
+  await part(page, 'pots').click();
+  expect(await feedbackText(page)).toBe(await says(page, 'wrong-2-pots'));
+  await doRight(page, tasks[2]!);
+  // Both tasks missed first come back once (the ad elsewhere the second time), then the end.
+  expect(await doReturns(page)).toBe(2);
+  await expect(shown('page')).toBeVisible();
+});
+
+for (const path of [store, home, settings, browser, search]) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${path} (${colorScheme}): axe in every state`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
