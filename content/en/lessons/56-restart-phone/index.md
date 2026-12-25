@@ -66,7 +66,7 @@ steps:
       src: media/shared/restart/restart-hold-iphone.svg
       alt: 'Two iPhone screens. 1: the side button on the right and a volume button on the left are ringed. 2: at the top, a slider with a red circle and an arrow to the right is ringed.'
       marked: [slider]
-    tip: Heard a signal? Let go of the buttons, and no call is made. A call started anyway? Stay on the line and say it was a mistake. Your phone has a round button at the bottom? Hold the side button alone. The screen doesn't react? Quickly press and let go of volume up, then volume down, then hold the side button until the Apple logo appears.
+    tip: Heard a signal? Let go of the buttons, and no call is made. A call started anyway? Stay on the line and say it was a mistake. Your phone has a round button at the bottom? Hold the side button alone. The screen doesn't react? Quickly press and let go of volume up, then volume down, then hold the side button until the Apple logo appears. On an iPad, the top button does the side button's job.
   - title: Turn it on and type your code
     kind: do
     only: [iphone]
@@ -76,5 +76,6 @@ steps:
       src: media/shared/restart/restart-on-iphone.svg
       alt: 'Two iPhone screens. 1: a dark phone, its side button ringed. 2: the number keys for the code are ringed.'
       marked: [side button, code]
+    tip: On an iPad, hold the top button.
 ---
 A restart helps even when nothing is stuck: once a week keeps the phone running smoothly. If the trouble comes back every day, check whether the phone has [free space](lesson:33-free-space).
