@@ -28,6 +28,7 @@ short:
 
 steps:
   - title: Atsisakykite parduotuvės laiškų
+    sensitive: true
     kind: do
     only: [android, iphone]
     away: true
@@ -37,6 +38,7 @@ steps:
       alt: 'Du telefonai su laišku. 1 – šalia siuntėjo vardo apibrėžta nuoroda. 2 – atsidariusiame langelyje apibrėžtas mygtukas.'
     tip: Kitose programose – „Atsisakyti prenumeratos“, dažnai laiško apačioje. Svetainė prašo slaptažodžio ar kortelės? Uždarykite – jų nereikia.
   - title: Atsisakykite parduotuvės laiškų
+    sensitive: true
     kind: do
     only: [windows, mac, chromebook]
     away: true
@@ -46,6 +48,7 @@ steps:
       alt: 'Kompiuterio ekranas su laišku. 1 – šalia siuntėjo vardo apibrėžta nuoroda. 2 – langelyje dešinėje apibrėžtas mygtukas.'
     tip: Kitose programose – „Atsisakyti prenumeratos“, dažnai laiško apačioje. Svetainė prašo slaptažodžio ar kortelės? Uždarykite – jų nereikia.
   - title: Nepažįstamas siuntėjas – į šlamštą
+    sensitive: true
     kind: do
     only: [android, iphone]
     away: true
@@ -55,6 +58,7 @@ steps:
       alt: 'Du telefonai su laišku nuo pilko siuntėjo. 1 – dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė.'
     tip: Nuorodos „Atsisakyti“ tokiame laiške nespauskite – sukčiai sužinotų, kad adresas tikras.
   - title: Nepažįstamas siuntėjas – į šlamštą
+    sensitive: true
     kind: do
     only: [windows, mac, chromebook]
     away: true

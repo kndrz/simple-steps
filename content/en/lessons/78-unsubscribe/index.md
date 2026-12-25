@@ -8,7 +8,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/mail/unsub-*.svg).
 id: 78-unsubscribe
 status: published
-translatedFrom: {lang: lt, source: "0c3770614577", practice: "0529957a37de"}
+translatedFrom: {lang: lt, source: "7b3d36bd4291", practice: "0529957a37de"}
 order: 306
 group: safe
 reviewed: 2026-12-25
@@ -29,6 +29,7 @@ short:
 
 steps:
   - title: Stop a shop's emails
+    sensitive: true
     kind: do
     only: [android, iphone]
     away: true
@@ -38,6 +39,7 @@ steps:
       alt: 'Two phones with a letter. 1, next to the sender''s name, a link, outlined. 2, in the window that opens, a key, outlined.'
     tip: Not at the top? Look for a small “Unsubscribe” at the bottom of the letter. The page asks for a password or a card? Close it; you don't need them.
   - title: Stop a shop's emails
+    sensitive: true
     kind: do
     only: [windows, mac, chromebook]
     away: true
@@ -47,6 +49,7 @@ steps:
       alt: 'A computer screen with a letter. 1, next to the sender''s name, a link, outlined. 2, in the window on the right, a key, outlined.'
     tip: Not at the top? Look for a small “Unsubscribe” at the bottom of the letter. The page asks for a password or a card? Close it; you don't need them.
   - title: A sender you don't know goes to spam
+    sensitive: true
     kind: do
     only: [android, iphone]
     away: true
@@ -56,6 +59,7 @@ steps:
       alt: 'Two phones with a letter from a grey sender. 1, on the right, three dots, outlined. 2, in the menu, a line, outlined.'
     tip: Don't press “Unsubscribe” in such a letter; it would tell scammers your address is real.
   - title: A sender you don't know goes to spam
+    sensitive: true
     kind: do
     only: [windows, mac, chromebook]
     away: true
