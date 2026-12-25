@@ -64,7 +64,14 @@ try {
   let base = process.env.BASE?.replace(/\/$/, '');
   if (!base) {
     const port = 4329;
-    server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(port), '--ignore-lock'], { stdio: 'ignore' });
+    // Astro itself, not through npx: killing npx would leave the server running on the port.
+    server = spawn(
+      process.execPath,
+      ['node_modules/astro/bin/astro.mjs', 'preview', '--host', '127.0.0.1', '--port', String(port), '--ignore-lock'],
+      {
+        stdio: 'ignore',
+      },
+    );
     base = `http://127.0.0.1:${port}`;
     for (let i = 0; ; i++) {
       try {
