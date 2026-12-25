@@ -15,7 +15,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "9594233ac00c", practice: "6db97f275db4"}
+translatedFrom: {lang: lt, source: "c192d86f1201", practice: "6db97f275db4"}
 order: 25
 group: device
 title: Copy and paste
@@ -100,7 +100,7 @@ steps:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on a message, and a menu has opened under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
     tip: Does the app show two small sheets instead of the word **Copy**? Press them. They may be at the top of the screen.
-  - title: Now, a real message
+  - title: Now, a real email
     kind: do
     only: [windows, mac, chromebook]
     away: true
