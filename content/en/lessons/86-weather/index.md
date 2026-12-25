@@ -50,6 +50,6 @@ steps:
     image:
       src: media/shared/weather/weather-hours.svg
       alt: 'A phone with a forecast. 1, the row of hours with rain signs and blue numbers under them, outlined.'
-    tip: No % shown? Press “Precipitation” above the hours. 70 % or more? Take an umbrella.
+    tip: No % shown? Press “Precipitation” above the hours. 70% or more? Take an umbrella.
 ---
 Tomorrow's forecast is usually right. A week ahead, it's only a guess.

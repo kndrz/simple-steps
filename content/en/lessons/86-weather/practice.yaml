@@ -10,19 +10,19 @@ check:
         why: That won't find the weather. Type “weather” and your town.
       - text: “Weather” and the country's name.
         why: That shows the whole country, not your place. Type “weather” and your town.
-  - question: Tomorrow at 9, under a rain sign, it says 80 %. What does it mean?
+  - question: Tomorrow at 9, under a rain sign, it says 80%. What does it mean?
     answers:
-      - text: 80 % of the sky will be cloudy.
+      - text: 80% of the sky will be cloudy.
         why: No, the number under the rain sign is the chance of rain.
       - text: Rain is very likely.
         right: true
-        why: 80 % means it will most likely rain. Take an umbrella.
+        why: 80% means it will most likely rain. Take an umbrella.
       - text: It will rain for 80 minutes.
         why: No, it's a chance, not a length of time.
   - question: The forecast ten days ahead shows sun. Do you plan a trip on that alone?
     answers:
       - text: Yes, the forecast is always right.
-        why: A far forecast often changes. Check again the day before.
+        why: A forecast that far ahead often changes. Check again the day before.
       - text: I check again the day before.
         right: true
         why: Tomorrow's forecast is much more exact than one ten days ahead.
