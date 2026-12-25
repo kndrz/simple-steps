@@ -17,7 +17,7 @@ group: talk
 reviewed: 2026-12-25
 unverified: "The phone apps' screens are drawn in general; nobody checked where their buttons sit on a real phone"
 title: Call, answer, and call back
-summary: A call is three keys. The green handset to talk, the red one turned down to end, and a missed call waits in the list.
+summary: A call is three buttons. The green handset to talk, the red one turned down to end, and a missed call waits in the list.
 minutes: 3
 recipe: how-to
 level: start
@@ -27,13 +27,13 @@ platforms: [android, iphone]
 short:
   - To call, open the Phone app, find the person and press the handset.
   - Someone's calling you? Press or swipe the green handset.
-  - To end the call, the red handset turned down.
+  - To end the call, press the red handset turned down.
   - A missed call is at the top of the list; press it to call back.
 steps:
   - title: Make a call
     kind: do
     away: true
-    text: Open the Phone app (a handset sign) and the contacts. Press the person (1), then the handset (2).
+    text: Open the Phone app (its icon is a handset), then the contacts. Press the person (1), then the handset (2).
     image:
       src: media/shared/call/call-dial.svg
       alt: 'Two phones. 1, in the contacts list, one person, outlined. 2, on their page, a round handset, outlined.'
@@ -45,7 +45,7 @@ steps:
     image:
       src: media/shared/call/call-answer.svg
       alt: 'A phone with an incoming call. 1, on the right, a green handset, outlined. 2, on the left, a red handset, outlined.'
-    tip: The call shows as a strip at the top? Press the green key in it. Doesn't work? Swipe the handset up or sideways.
+    tip: The call shows as a strip at the top? Press the green button in it. Doesn't work? Swipe the handset up or sideways.
   - title: Call back
     kind: do
     away: true
