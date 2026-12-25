@@ -1,0 +1,30 @@
+# Check yourself for lesson 70 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real app.
+check:
+  - question: While recording, you make a mistake and don't want to send it. What do you do?
+    answers:
+      - text: Without letting go, slide my finger left.
+        right: true
+        why: That deletes the recording, and nothing is sent.
+      - text: Let go and hope it isn't sent.
+        why: Letting go sends the message. Slide your finger left first.
+      - text: Turn the screen off with the button.
+        why: The message may still be sent. Slide your finger left while you hold.
+  - question: You want to tell a long story, and your finger gets tired of holding. What do you do?
+    answers:
+      - text: Record a few short messages in a row.
+        why: 'You can, but locking the recording is easier: slide up to the lock.'
+      - text: Slide up to the lock and talk.
+        right: true
+        why: The lock holds the recording for you. When you finish, press the send arrow.
+      - text: Hold the microphone with my other hand.
+        why: No need. Slide up to the lock and talk without holding.
+  - question: Your son sent a message with sound waves. How do you listen to it?
+    answers:
+      - text: Call him and ask him to read it.
+        why: No need to call. Press the triangle on the message.
+      - text: Hold the microphone.
+        why: The microphone records your message. To listen, press the triangle on the one you got.
+      - text: Press the triangle on the message.
+        right: true
+        why: You hear the message. Can't hear it? Turn the volume up with the button on the side.

@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 70 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikroje programėlėje.
+check:
+  - question: Įrašinėdami suklydote ir nenorite to siųsti. Ką darote?
+    answers:
+      - text: Nepaleisdamas nuslenku pirštu į kairę.
+        right: true
+        why: Taip įrašas išsitrina ir niekur neiškeliauja.
+      - text: Atleidžiu ir tikiuosi, kad neišsiųs.
+        why: Atleidus žinutė išsiunčiama. Pirma nuslinkite pirštu į kairę.
+      - text: Išjungiu telefono ekraną mygtuku.
+        why: Taip žinutė gali išsiųsti. Nuslinkite pirštu į kairę, kol laikote.
+  - question: Norite papasakoti ilgą istoriją, o pirštas pavargsta laikyti. Ką darote?
+    answers:
+      - text: Įrašau kelias trumpas žinutes iš eilės.
+        why: 'Galima, bet patogiau užrakinti įrašą: nuslinkite aukštyn iki spynos.'
+      - text: Nuslenku aukštyn iki spynos ir kalbu.
+        right: true
+        why: Spyna laiko įrašą už jus. Baigę paspauskite siuntimo rodyklę.
+      - text: Laikau mikrofoną kita ranka.
+        why: Nereikia. Nuslinkite aukštyn iki spynos ir kalbėkite nelaikę.
+  - question: Vaikas atsiuntė žinutę su garso bangelėmis. Kaip ją išklausyti?
+    answers:
+      - text: Paskambinu ir paprašau perskaityti.
+        why: Nereikia skambinti. Paspauskite trikampį ant žinutės.
+      - text: Palaikau mikrofoną.
+        why: Mikrofonas įrašo jūsų žinutę. Išklausyti – trikampis ant gautos žinutės.
+      - text: Paspaudžiu trikampį ant žinutės.
+        right: true
+        why: Žinutė pasigirs. Negirdite? Pagarsinkite telefoną mygtuku šone.
