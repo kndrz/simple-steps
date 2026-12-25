@@ -6,12 +6,12 @@
 #   (https://support.apple.com/guide/iphone/iph42ab2f3a7/26/ios/26). Lietuviški žodžiai „Bendrinti“,
 #   „Pridėti prie pagrindinio ekrano“, „Pridėti“ – iš svetainių aprašų (support.churchapps.org/lt, widget-club.com/lt),
 #   ne iš „Apple“ šaltinio ir ne nuo ekrano: todėl unverified.
-#   „Pridėti prie pradžios ekrano“ – Microsoft Learn LT (iOS 14+), mano.nnt.lt; „Atidaryti kaip internetinę programą“ (iOS 26 jungiklis
+#   „Įtraukti į pradžios ekraną“, „Įtraukti“ ir „Atidaryti kaip internetinę programą“ – „Apple“ „iPhone“ vadovas lietuviškai, iOS 26 (jungiklis
 #   „Open as Web App“, įjungtas iš pradžių; ženklas tada atsiveria be „Safari“ juostos, su atskira atmintimi,
 #   todėl pažanga nesimatytų: tip liepia jį išjungti).
 # - „Samsung Internet“: trys brūkšniai apačioje dešinėje › „Add page to“ › „Home screen“ (Tom's Guide); lietuviški žodžiai spėti.
-# - Be manifesto ženklas atveria puslapį, kuriame sukurtas; su manifestu (PR 184) – svetainės pradžią. 4 žingsnis tinka abiem
-#   atvejais: „atsivers ši svetainė“, o grįžti – per „Pamokos“, kurias rodo abu puslapiai.
+# - Svetainės manifestas neturi start_url: ženklas atveria puslapį, kuriame sukurtas. 4 žingsnis tinka bet kuriuo atveju:
+#   „atsivers ši svetainė“, o grįžti – per „Pamokos“.
 # - „Android“ („Chrome“): trys taškai viršuje dešinėje › „Pridėti prie pagrindinio ekrano“ › kartais „Sukurti nuorodą“
 #   arba „Įdiegti“ › „Pridėti“ (support.churchapps.org/lt, widget-club.com/lt; vienas aprašas rašo „Įtraukti į
 #   pagrindinį ekraną“ – tai 2 žingsnio tip). „Google“ lietuviško aprašo nerasta.
@@ -34,12 +34,12 @@ platforms: [android, iphone]
 short:
   - Atidarykite svetainę, kurią lankote dažnai.
   - „Android“ telefone paspauskite tris taškus viršuje, tada **Pridėti prie pagrindinio ekrano** ir **Pridėti**.
-  - „iPhone“ telefone apačioje paspauskite tris taškus, **Bendrinti**, tada **Pridėti prie pradžios ekrano** ir **Pridėti**.
+  - „iPhone“ telefone apačioje paspauskite tris taškus, **Bendrinti**, tada **Įtraukti į pradžios ekraną** ir **Įtraukti**.
   - Svetainę atversite paspaudę jos ženklą pradžios ekrane.
 steps:
   - title: Kam to reikia
     kind: read
-    text: 'Dažnai lankomą svetainę atversite vienu paspaudimu, kaip programėlę: paspaudę jos ženklą (1) pradžios ekrane. Išbandysite su šia svetaine telefone.'
+    text: 'Dažnai lankomą svetainę atversite vienu paspaudimu, kaip programėlę: paspaudę jos ženklą (1) pradžios ekrane. Išbandysite su šia svetaine. Jei skaitote kompiuteryje, šią pamoką atsidarykite telefone.'
     image:
       src: media/shared/homescreen/home-icon-phone.svg
       alt: 'Telefono pradžios ekranas su programėlių ženklais. 1 – apačioje apibrėžtas naujas ženklas. Dešinėje jis padidintas.'
@@ -62,7 +62,7 @@ steps:
       src: media/shared/homescreen/share-iphone.svg
       alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje dešinėje apibrėžti trys taškai. 2 – atsivėrusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
       marked: [Bendrinti]
-    tip: Trijų taškų nėra? Paspauskite kvadratą su rodykle aukštyn – tai bendrinimo mygtukas. „iPad“ jis viršuje dešinėje.
+    tip: Trijų taškų nėra? Paspauskite kvadratą su rodykle aukštyn – tai bendrinimo mygtukas. „iPad“ planšetėje jis viršuje dešinėje.
   - title: Pridėkite ženklą
     kind: do
     only: [android]
@@ -77,12 +77,12 @@ steps:
     kind: do
     only: [iphone]
     away: none
-    text: Slinkite žemyn ir paspauskite **Pridėti prie pradžios ekrano** (1). Tada viršuje dešinėje paspauskite **Pridėti** (2).
+    text: Slinkite žemyn ir paspauskite **Įtraukti į pradžios ekraną** (1). Matote jungiklį „Atidaryti kaip internetinę programą“? Išjunkite jį. Tada viršuje dešinėje paspauskite **Įtraukti** (2).
     image:
       src: media/shared/homescreen/add-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – bendrinimo sąraše apibrėžta eilutė su kvadratu ir pliusu. 2 – kitame lange viršuje dešinėje apibrėžtas mygtukas.'
-      marked: [Pridėti prie pradžios ekrano, Pridėti]
-    tip: 'Tokios eilutės nėra? Sąrašo apačioje paspauskite „Redaguoti veiksmus“ ir ją pridėkite. Matote jungiklį „Atidaryti kaip internetinę programą“? Išjunkite jį: svetainė atsivers „Safari“, su jūsų pažanga.'
+      marked: [Įtraukti į pradžios ekraną, Įtraukti]
+    tip: Tokios eilutės nėra? Sąrašo apačioje paspauskite „Redaguoti veiksmus“ ir ją pridėkite. Jungiklį išjungėte? Ženklas atsivers „Safari“ naršyklėje, su jūsų pažanga.
   - title: Atverkite iš ženklo
     kind: do
     away: true
@@ -91,7 +91,7 @@ steps:
 
       Paspauskite jį: atsivers ši svetainė. Atsivėrė? Pavyko.
 
-      Kad grįžtumėte į šią pamoką, viršuje paspauskite „Pamokos“ ir vėl ją atverkite.
+      Kad grįžtumėte į šią pamoką, viršuje paspauskite „Pamokos“ ir slinkite iki „Svetainė pradžios ekrane“.
     image:
       src: media/shared/homescreen/home-icon-phone.svg
       alt: 'Telefono pradžios ekranas su programėlių ženklais. 1 – apačioje apibrėžtas naujas ženklas. Dešinėje jis padidintas.'
@@ -110,12 +110,12 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: 'Atidarykite svetainę, kurią lankote dažnai, pavyzdžiui, registracijos pas gydytoją svetainę. Darykite tą patį: trys taškai (1), **Bendrinti** (2), tada **Pridėti prie pradžios ekrano**.'
+    text: 'Atidarykite svetainę, kurią lankote dažnai, pavyzdžiui, registracijos pas gydytoją svetainę. Darykite tą patį: trys taškai (1), **Bendrinti** (2), tada **Įtraukti į pradžios ekraną**.'
     image:
       src: media/shared/homescreen/share-iphone.svg
       alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje dešinėje apibrėžti trys taškai. 2 – atsivėrusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
       marked: [Bendrinti]
-      unmarked: {Pridėti prie pradžios ekrano: later}
+      unmarked: {Įtraukti į pradžios ekraną: later}
     warning: Banko svetainės ženklo nekurkite iš nuorodos žinutėje. Bankui naudokite jo programėlę.
 ---
 Ženklas – tik nuoroda. Nebereikia? Palaikykite ant jo pirštą ir pašalinkite: svetainei nieko nenutiks.

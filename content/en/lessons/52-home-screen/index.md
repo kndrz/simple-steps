@@ -10,13 +10,12 @@
 # - iOS 26: the Add screen has an "Open as Web App" switch, on by default; the icon then opens without the Safari bar,
 #   with its own storage (WebKit bug 181849).
 # - Samsung Internet: three lines at the bottom right › "Add page to" › "Home screen" (Tom's Guide).
-# - The practice is this site itself (away: none in steps 2 and 3). Without a web manifest the icon opens the page it was
-#   made on; with one, the site's home page. Step 4 holds either way: "this website opens", and "Lessons" (on both pages)
-#   leads back.
+# - The practice is this site itself (away: none in steps 2 and 3). The site's manifest has no start_url, so the icon
+#   opens the page it was made on. Step 4 holds either way: "this website opens", and "Lessons" leads back.
 # Pictures: wordless drawings shared by every language (media/shared/homescreen/*.svg).
 id: 52-home-screen
 status: published
-translatedFrom: {lang: lt, source: "badde6f1ca5a", practice: "01efa3656654"}
+translatedFrom: {lang: lt, source: "97a19ec35e0a", practice: "01efa3656654"}
 unverified: the Android menu words come from how-to pages, not from a real screen
 order: 277
 group: device
@@ -37,7 +36,7 @@ short:
 steps:
   - title: Why it helps
     kind: read
-    text: Open a website you use often with one press on its icon (1), like an app. You will try it with this website, on your phone.
+    text: Open a website you use often with one press on its icon (1), like an app. You will try it with this website. Reading on a computer? Open this lesson on your phone.
     image:
       src: media/shared/homescreen/home-icon-phone.svg
       alt: 'A phone Home screen with app icons. 1: a new icon at the bottom, circled. On the right it is shown bigger.'
@@ -75,12 +74,12 @@ steps:
     kind: do
     only: [iphone]
     away: none
-    text: Scroll down and press **Add to Home Screen** (1). Then press **Add** (2) at the top right.
+    text: Scroll down and press **Add to Home Screen** (1). See an “Open as Web App” switch? Turn it off. Then press **Add** (2) at the top right.
     image:
       src: media/shared/homescreen/add-iphone.svg
       alt: 'Two iPhones. 1: in the share list, the line with a square and a plus, circled. 2: in the next screen, the key at the top right, circled.'
       marked: [Add to Home Screen, Add]
-    tip: 'No such line? At the bottom of the list, press “Edit Actions” and add it. See an “Open as Web App” switch? Turn it off: the website then opens in Safari, with your progress.'
+    tip: No such line? At the bottom of the list, press “Edit Actions” and add it. Switch turned off? The icon then opens in Safari, with your progress.
   - title: Open it from the icon
     kind: do
     away: true
@@ -89,7 +88,7 @@ steps:
 
       Press it: this website opens. Did it open? It worked.
 
-      To come back to this lesson, press “Lessons” at the top and open it again.
+      To come back to this lesson, press “Lessons” at the top and scroll to “A website on your Home screen”.
     image:
       src: media/shared/homescreen/home-icon-phone.svg
       alt: 'A phone Home screen with app icons. 1: a new icon at the bottom, circled. On the right it is shown bigger.'
