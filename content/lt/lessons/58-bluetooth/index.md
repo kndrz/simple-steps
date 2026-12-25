@@ -77,7 +77,7 @@ steps:
   - title: Pasiklausykite
     kind: do
     away: true
-    text: 'Prie ausinių pavadinimo – varnelė (1): prijungta. Įsidėkite ausines ir paleiskite dainą – garsas eis į jas. Kitą kartą užteks atidaryti dėklą, jei telefone įjungtas „Bluetooth“. Grąžinsite ausines į dėklą – garsas grįš į telefoną.'
+    text: 'Prie ausinių pavadinimo dabar parašyta, kad jos prijungtos (1). Įsidėkite ausines ir paleiskite dainą – garsas eis į jas. Kitą kartą užteks atidaryti dėklą, jei telefone įjungtas „Bluetooth“. Grąžinsite ausines į dėklą – garsas grįš į telefoną.'
     image:
       src: media/shared/bluetooth/bt-connected-phone.svg
       alt: 'Telefone įrenginių sąrašas. 1 – apibrėžta pirmoji eilutė su ausinių ženklu ir varnele. Dešinėje ji padidinta.'
