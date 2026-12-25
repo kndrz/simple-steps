@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 61 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys savo siuntą seka ir atsiima tikrame paštomate (2–4 žingsniai).
+check:
+  - question: Vakar užsisakėte batus. Norite žinoti, kada jie atkeliaus. Ką darote?
+    answers:
+      - text: Kas valandą einu pažiūrėti prie paštomato.
+        why: Nereikia vaikščioti. Kai siunta atkeliaus, gausite žinutę su kodu.
+      - text: Parduotuvės laiške paspaudžiu siuntos sekimo nuorodą.
+        right: true
+        why: Ten matysite, kur siunta dabar ir kada ji bus paštomate.
+      - text: Skambinu į parduotuvę ir klausiu, kur siunta.
+        why: Galima, bet ilgiau. Sekimo nuoroda laiške atsako iš karto.
+  - question: 'Gavote žinutę: „Jūsų siunta sulaikyta. Sumokėkite 1,99 € per nuorodą.“ Nieko nelaukiate. Ką darote?'
+    answers:
+      - text: Nespaudžiu nuorodos ir žinutę ištrinu.
+        right: true
+        why: Tokias žinutes siunčia sukčiai. Tikrą siuntą matysite parduotuvės laiške ar siuntų tarnybos programėlėje.
+      - text: Sumoku. Tai tik 1,99 €.
+        why: Nuoroda gali pavogti kortelės duomenis. Tada prarasite daug daugiau.
+      - text: Paspaudžiu nuorodą ir pažiūriu, kas ten parašyta.
+        why: Puslapis gali atrodyti tikras ir paprašyti kortelės. Geriau nespauskite.
+  - question: Prie paštomato įvedėte kodą, bet durelės neatsidarė. Ką darote?
+    image:
+      src: media/shared/parcel/parcel-idea.svg
+      alt: 'Telefonas su žinute, joje – šešių ženklų kodas, o šalia – paštomatas.'
+    answers:
+      - text: Bandau kitus skaičius, kol atsidarys kurios nors durelės.
+        why: Svetimos durelės neatsidarys. Pirma patikrinkite savo kodą ir adresą.
+      - text: Einu namo. Siunta dingo.
+        why: Siunta niekur nedingo. Ji laukia paštomate kelias dienas.
+      - text: Patikrinu kodą ir adresą žinutėje.
+        right: true
+        why: Dažnai siunta laukia kitame paštomate netoliese arba įvestas klaidingas skaitmuo.

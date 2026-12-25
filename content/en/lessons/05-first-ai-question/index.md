@@ -17,7 +17,7 @@
 #   language, signed out, and use that answer, shortened.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: "674d7d74e8cd", practice: "36624114cf40"}
+translatedFrom: {lang: lt, source: "7cd6d804f0a8", practice: "36624114cf40"}
 order: 5
 group: ai
 reviewed: 2026-12-23
@@ -86,19 +86,19 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
+    tip: No menu? Tap the box once, then hold your finger on it again.
   - title: Ask the same thing
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       You can use ChatGPT without an account. The answer comes in a few seconds.
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then Enter.
+    there: There, click the box. Hold Ctrl (on a Mac, Cmd) and press V, then Enter.
     prompt: How do I remove limescale from a kettle?
     image:
       src: media/shared/chatgpt/type.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. Several lines of notes in the grown text field, which is circled. The microphone sign is at its bottom right, next to the round send button.'
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
+    tip: Nothing appeared? First press **1. Copy**, then click the box again, hold Ctrl and press V. On a Mac, press Cmd instead of Ctrl.
   - title: 'Write: Shorter'
     kind: do
     text: |

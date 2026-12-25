@@ -6,7 +6,7 @@ check:
   - question: Today is 14 December. You look for an eye doctor in your area. These are the times. What do you do?
     image:
       src: media/shared/services/doctor-rows.svg
-      alt: 'A booking page on a phone, its list enlarged on the right. The lines show dates and times: the first is 01-14 08:20, the last 01-22 15:30.'
+      alt: 'A booking page on a phone, its list enlarged on the right. The lines show dates and times: the first is 2027-01-14 08:20, the last 2027-01-22 15:30.'
     answers:
       - text: I choose the area next to mine and search again.
         right: true

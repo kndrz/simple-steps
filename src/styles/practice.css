@@ -1190,6 +1190,21 @@
   border-top: var(--bw) solid var(--line);
   border-bottom: 0;
 }
+/* The row of buttons at the bottom of Chrome, Firefox or Edge on an iPhone: only the square is pressed
+   here, the others are drawn to show where it sits. */
+.try-tab-page .try-toolbar {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink-soft);
+}
+.try-toolbar > .icon {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.try-toolbar .try-tabs-key {
+  color: var(--ink);
+}
 /* A phone's tabs key: a square with rounded corners (the number of tabs is left out: it read as a
    second number beside a marker in lesson 0's drawings). */
 .try-tabs-square {
@@ -1199,7 +1214,7 @@
   border: 0.17rem solid currentColor;
   border-radius: 0.3rem;
 }
-.try-tabs-menu {
+.try-state.try-tabs-menu {
   display: grid;
   justify-items: end;
   padding: var(--s-6) var(--s-2) var(--s-3);
