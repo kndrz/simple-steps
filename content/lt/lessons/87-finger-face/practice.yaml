@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 87 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame telefone.
 check:
-  - question: Perkrovėte telefoną, ir jis prašo kodo, nors pirštą pridėjote. Ką darote?
+  - question: Paleidote telefoną iš naujo, ir jis prašo kodo, nors pirštą pridėjote. Ką darote?
     image:
       src: media/shared/lock/code-after-restart.svg
       alt: Telefono ekranas. Viršuje spynelė, po ja šeši tušti apskritimai, apačioje skaičių mygtukai.

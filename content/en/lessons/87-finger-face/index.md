@@ -22,7 +22,7 @@
 # blue button and a face in a circle of short strokes; a dark iPhone and a lock screen with the bar at the bottom.
 id: 87-finger-face
 status: published
-translatedFrom: {lang: lt, source: "b51fff585755", practice: "8fae70e27a5b"}
+translatedFrom: {lang: lt, source: "747c4c0b9965", practice: "4a57f3bef1ff"}
 order: 315
 group: device
 reviewed: 2026-12-25
@@ -58,15 +58,16 @@ steps:
     only: [android]
     away: true
     sensitive: true
-    text: Type your PIN and press “I agree” or “Continue” until a fingerprint sign appears. Put your finger on it (1) and lift it each time the phone vibrates, until it's done (2).
+    text: Type your PIN and press “I agree” or “Continue” until a fingerprint sign appears. Put your finger on it (1). Lift it when it vibrates and put it back, until the ring is full (2).
     image:
       src: media/shared/lock/finger-add-android.svg
       alt: 'Two phones. 1: at the bottom of the screen, a grey fingerprint sign, circled. 2: on the next screen, the same sign with a full green ring around it, circled.'
-    tip: No sign on the screen? The sensor is in the side button or on the back, so touch it there. No code yet? The phone asks you to make one first.
+    tip: No sign on the screen? The sensor is in the side button or on the back, so touch it there. No code yet? The phone asks you to make one first. A finger is already listed? Go to the next step.
   - title: Lock and unlock
     kind: do
     only: [android]
     away: true
+    sensitive: true
     text: Press the side button, and the screen goes dark (1). Press it again and put your finger on the sign (2). The phone opens without the code.
     image:
       src: media/shared/lock/finger-try-android.svg
@@ -83,7 +84,7 @@ steps:
       alt: 'Two iPhone screens. 1: in the Settings list, the line with a face sign, circled. 2: on the next screen, below grey switches, the blue line, circled.'
       marked: [Face ID & Passcode, Set Up Face ID]
       unmarked: {Settings: earlier}
-    tip: A round button at the bottom of the screen? Press **Touch ID & Passcode**, then **Add a Fingerprint**, and touch the button a few times.
+    tip: A round button at the bottom of the screen? Press **Touch ID & Passcode**, then **Add a Fingerprint**, and touch the button a few times. See “Set Up an Alternate Appearance”? Face ID is already on, so go to the last step.
   - title: Show your face
     kind: do
     only: [iphone]
@@ -94,15 +95,16 @@ steps:
       src: media/shared/lock/faceid-scan-iphone.svg
       alt: 'Two iPhone screens. 1: at the bottom, the blue button, circled. 2: on the next screen, a face in a circle with short strokes around it, most of them green, circled.'
       marked: [Get Started]
-    tip: Asked about a mask? Either answer works. At the end, press the button at the bottom of the screen.
+    tip: Asked about a mask? Either answer works. At the end, press the button at the bottom of the screen. Added a finger with Touch ID? Skip this step.
   - title: Lock and unlock
     kind: do
     only: [iphone]
     away: true
+    sensitive: true
     text: Press the side button, and the screen goes dark (1). Press it again and look at the screen. When the lock opens, swipe up from the bottom of the screen (2).
     image:
       src: media/shared/lock/faceid-try-iphone.svg
       alt: 'Two iPhone screens. 1: on the side of a dark phone, the button, circled. 2: on the lock screen, an open lock at the top and the bar at the bottom, circled.'
-    tip: Not recognised? Swipe up and type the code; that works too.
+    tip: Not recognised? Swipe up and type the code; that works too. With Touch ID, press the round button and leave your finger on it.
 ---
 After a restart the phone asks for the code first; then your finger or face works again. Keep the code written down at home, not with the phone.
