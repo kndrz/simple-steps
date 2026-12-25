@@ -1,7 +1,7 @@
 ---
 id: 04-scams
 status: published
-translatedFrom: {lang: lt, source: "42ef37e9baa3", practice: "dc62b33cd2f4"}
+translatedFrom: {lang: lt, source: "abcd8e065431", practice: "dc62b33cd2f4"}
 countryChecked: [short 5, step 4 tip]
 order: 33
 group: safe
@@ -90,12 +90,12 @@ steps:
     text: |
       In the Phone app, dial the number from your bank card. Press **Create new contact** (1) (iPhone: **Add Number**, then **Create New Contact**). Type the name “My bank” and press **Save** (iPhone: **Done**).
 
-      Already pressed a link or paid? Call your bank and the police right away.
+      When in doubt, call this number yourself: even a call showing “My bank” can be a scammer.
     image:
       src: media/shared/safety/save-number.svg
       alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone with this number typed in. Under it, the new contact button (a person with a plus) is circled, marked 1.
       marked: [Create new contact]
       unmarked: {Add Number: device, Save: later, Done: later}
-    tip: Report a scam to the police by phone or on the police website. Many countries also have an office that takes reports about fake messages and websites.
+    tip: Already pressed a link or paid? Call your bank and the police right away. Report a scam to the police by phone or on the police website. Many countries also have an office that takes reports about fake messages and websites.
 ---
 Anybody can be tricked. This lesson shows three common scams and what to do then.

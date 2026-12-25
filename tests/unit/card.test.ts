@@ -295,8 +295,9 @@ describe('cards keep the ticks (v3)', () => {
     const v2 = decodeProgress('v2~5=1-7!~7=1-3!', site, now, tasks)!.lessons;
     // Lesson 5 was rewritten whole since (row 2026-12-rework-05, its 5 old steps out, 4 new in): of
     // this made-up 7-step history only 6 and 7 stay, behind the new steps (and one more behind the
-    // computer's step 3, row 2026-12-computer-05); the end stays.
-    expect(v2['05-first-ai-question']).toEqual({ seenSteps: [6, 7], finishedAt: now, updatedAt: now });
+    // computer's step 3, row 2026-12-computer-05, and two more behind the computer's steps 5 and 7, row
+    // 2026-12-devices-05); the end stays.
+    expect(v2['05-first-ai-question']).toEqual({ seenSteps: [8, 9], finishedAt: now, updatedAt: now });
     expect(state(v2['05-first-ai-question'], '05-first-ai-question').state).toBe('end'); // its ticks were never printed
     expect(state(v2['07-family-message'], '07-family-message').state).toBe('finished'); // no tasks: the end is enough
     // A long v2 card's "f=" meant "end reached": no ticks come from it.

@@ -21,12 +21,14 @@ interface Props {
   t: ReturnType<typeof makeT>;
   w: (text: string) => string;
   labelLang?: string;
+  /** The lesson is only for computers: a window, not a phone. */
+  computer?: boolean;
 }
-const { tryIt, t, w, labelLang } = Astro.props;
+const { tryIt, t, w, labelLang, computer = false } = Astro.props;
 const box = t('practice.parts.searchBox');
 const words = tryIt.words;
 ---
-<PhoneFrame>
+<PhoneFrame computer={computer}>
   <p class="try-store-name">{w(words.store)}</p>
   <div class="try-state" data-try-state="home">
     <SearchBox label={box} labelLang={labelLang} placeholder={w(words.placeholder)} />

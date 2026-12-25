@@ -1,0 +1,30 @@
+# Check yourself for lesson 81 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real phone.
+check:
+  - question: A friend is in a meeting and can't talk. You want to say you'll be late. What do you do?
+    answers:
+      - text: I keep calling until they answer.
+        why: They won't answer in a meeting. Write a message; they read it when they can.
+      - text: I write a short message.
+        right: true
+        why: A message disturbs no one, and they find out when they look at their phone.
+      - text: I do nothing.
+        why: They'll wait and worry. Write a short message.
+  - question: You wrote a message, but it's still in the box. What's missing?
+    answers:
+      - text: Pressing the arrow beside the box.
+        right: true
+        why: Only pressing the arrow sends the message.
+      - text: Waiting for it to send itself.
+        why: It won't send itself. Press the arrow.
+      - text: Turning the phone off and on.
+        why: No need. Press the arrow beside the box.
+  - question: An unknown number writes “Your parcel is held, pay here” with a link. What do you do?
+    answers:
+      - text: I press the link and pay.
+        why: That's a common scam message. Don't press the link.
+      - text: I answer that I'm expecting nothing.
+        why: An answer shows the number is real. Better to do nothing.
+      - text: I don't press it, and I don't answer.
+        right: true
+        why: Check a parcel only in the delivery company's own app or website.
