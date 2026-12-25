@@ -492,6 +492,49 @@ test('home: the featured lesson (site.config.yaml › featured:) is a short link
   await expect(page).toHaveURL(new RegExp(`lessons/${config.featured}/$`));
 });
 
+/**
+ * "Which device do you have?" on a step's address (src/components/DeviceQuestion.astro): Back never
+ * cuts a device's key in two (fold sweep 2026-12-25: "Windows computer" at 360 × 640, "iPhone or
+ * iPad" at 320 × 568). One page per language is enough: it is one component, and its list is the
+ * same on every page of a lesson with the same devices; the longest list (five devices) is checked.
+ */
+for (const size of [
+  { width: 320, height: 568 },
+  { width: 360, height: 640 },
+])
+  test(`phone ${size.width}x${size.height}: the device question's keys are never cut in two by Back`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'phone', 'phone sizes');
+    await page.setViewportSize(size);
+    const misses: string[] = [];
+    for (const l of locales) {
+      const questions = pages
+        .filter((p) => /lessons\/[^/]+\/\d+\/$/.test(p))
+        .filter(inLocale(l))
+        .filter((p) => readFileSync(html(p), 'utf8').includes('class="player device-question"'));
+      const longest = questions.sort(
+        (a, b) =>
+          readFileSync(html(b), 'utf8').split('device-choice"').length - readFileSync(html(a), 'utf8').split('device-choice"').length,
+      )[0];
+      if (!longest) continue;
+      await page.goto(longest);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      const { top, boxes } = await page.evaluate(() => ({
+        top: document.querySelector('.player-nav')!.getBoundingClientRect().top,
+        boxes: [...document.querySelectorAll('.device-choice')].map((a) => {
+          const r = a.getBoundingClientRect();
+          return { name: a.textContent?.trim() ?? '', top: r.top, bottom: r.bottom };
+        }),
+      }));
+      for (const b of boxes)
+        if (b.top < top - 0.5 && b.bottom > top + 0.5)
+          misses.push(`${longest}: "${b.name}" cut in two at ${b.top}-${b.bottom}, Back at ${top}`);
+    }
+    expect(misses).toEqual([]);
+  });
+
 for (const size of [
   { width: 768, height: 1024 },
   { width: 1280, height: 800 },
