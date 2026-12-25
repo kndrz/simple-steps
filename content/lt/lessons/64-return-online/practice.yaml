@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 64 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys grąžina savo tikrą pirkinį (2–4 žingsniai).
+check:
+  - question: Striukė atkeliavo prieš penkias dienas ir yra per maža. Užsakymuose grąžinimo mygtuko nėra. Ką darote?
+    answers:
+      - text: Išsiunčiu striukę atgal ir parduotuvei nieko nerašau.
+        why: Parduotuvė gali nežinoti, kad atsisakote. Pirma praneškite raštu.
+      - text: Pasilieku ją. Be mygtuko grąžinti negalima.
+        why: Mygtukas – tik patogumas. Parduotuvei galite parašyti laišką.
+      - text: Randu grąžinimo taisykles ir parašau parduotuvei.
+        right: true
+        why: Taisyklėse parašyta, kam ir kaip pranešti. Laiškas tinka kaip pranešimas.
+  - question: Formoje klausiama, kodėl grąžinate. Tiesiog persigalvojote. Ką darote?
+    image:
+      src: media/shared/return/return-form.svg
+      alt: 'Grąžinimo forma telefone: prekė, trys pasirinkimai ir mėlynas mygtukas apačioje.'
+    answers:
+      - text: Pasirenku „Persigalvojau“ ar artimiausią priežastį.
+        right: true
+        why: Persigalvoti galima. Užtenka pasirinkti artimiausią priežastį.
+      - text: Parašau, kad prekė sugedusi, nors ji gera.
+        why: Meluoti nereikia. Parduotuvė gali patikrinti prekę ir atsakyti kitaip.
+      - text: Formos nepildau, nes rimtos priežasties neturiu.
+        why: Priežastis gali būti paprasta. Persigalvoti galima.
+  - question: Prekę išsiuntėte atgal. Ką pasiliekate, kol grįš pinigai?
+    answers:
+      - text: Nieko. Parduotuvė ir taip viską žino.
+        why: Siunta gali pasimesti. Tada kvitas parodys, kad prekę išsiuntėte.
+      - text: Patvirtinimo laišką ir siuntimo kvitą.
+        right: true
+        why: Jei pinigai negrįžta, jais įrodysite, kad pranešėte ir išsiuntėte.
+      - text: Tik tuščią prekės dėžutę nuo pirkinio.
+        why: Dėžutė nieko neįrodo. Svarbūs laiškas ir kvitas.

@@ -149,11 +149,12 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    [LEGAL-CHECKLIST.md](LEGAL-CHECKLIST.md), then set `status: published` on each.
 3. **Lessons:** translate one, `npm run lessons:check -- --lang es`, set `status: published`
    ([LESSONS.md](LESSONS.md)). Rewrite, don't just translate, the country-specific parts: every
-   place a lesson lists under **`country:`** (lessons 4, 9, 11, 12, 15, 21, 29, 30, 32, 38 and 65: whose
-   name scammers use, where to report a scam, who answers questions about invoices, free legal
+   place a lesson lists under **`country:`** (lessons 4, 9, 11, 12, 15, 21, 29, 30, 32, 38, 64 and 65:
+   whose name scammers use, where to report a scam, who answers questions about invoices, free legal
    advice, which sign-in codes never go into a chat, the app people log in to
    their bank with and its two codes, the financial supervisor's list of warnings, the website that books
-   doctors' visits, from what age each AI app may be used, where train and bus tickets are sold online; the
+   doctors' visits, from what age each AI app may be used, the rules for returning something bought
+   online, where train and bus tickets are sold online; the
    English template says it in general words, and `lessons:check` stops a published translation
    that keeps them word for word, or does not list each under `countryChecked:` once rewritten), the
    examples in lessons 8 to 12 a tradesperson in your country would recognise, the button names
@@ -182,7 +183,7 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    ([LESSONS.md](LESSONS.md#levels-tracks-and-skills)).
 5. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
    other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
-   Lessons 1, 3, 16, 17, 18, 19, 20, 21 and 39 carry `unverified:`: their button names come from help pages,
+   Lessons 1, 3, 16, 17, 18, 19, 20, 21, 39 and 53 carry `unverified:`: their button names come from help pages,
    nobody signed up to write them. Check them on the real screen in your language and drop the line, or
    set `allowUnverified:` in `site.config.yaml` to your site's url (or `true`) to publish their
    steps with a note (`npm run setup` sets it to `false` for a new site; while it is, they show only
@@ -198,7 +199,8 @@ Home offers one lesson above its title, a short link for visitors who came for i
 `site.config.yaml` (upstream: lesson 5, a first question to AI; the link shows the lesson's
 title). Name another lesson, or leave the line out for none.
 
-Your own look, if you want one: the logo is `public/favicon.svg`, the colours are the role names in
+Your own look, if you want one: the logo is `public/favicon.svg` (the build draws the Home screen
+icons from it, and their name is `siteName`), the colours are the role names in
 `src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](DESIGN.md)). The drawings in
 `public/media/shared/` (this website's screen, passwords and scams, a generic AI app, a generic
 sign-up page, a generic browser, a messaging app on a phone, the screens of ChatGPT, Gemini, Claude

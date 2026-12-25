@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 43 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# example and asks to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner blocks a number on their own phone (steps 2–5).
+check:
+  - question: Every week the same number calls and offers a “profitable investment”. What do you do?
+    answers:
+      - text: I hang up and block the number.
+        right: true
+        why: That way it stops bothering you. Real banks and advisers do not call like this.
+      - text: Next time I listen to the end.
+        why: The longer you talk, the more they learn. Block it.
+      - text: I ask them to stop calling.
+        why: Scammers ignore requests. Block the number yourself.
+  - question: You blocked a number. A day later the same voice calls from another number. What do you do?
+    answers:
+      - text: I answer. It must be important.
+        why: It is the same person. Important matters do not come like this.
+      - text: I hang up and block this number too.
+        right: true
+        why: Scammers change numbers. You can block each new one the same way.
+      - text: I change my own number.
+        why: No need. Blocking the new number is enough.
+  - question: You blocked your neighbour's number by mistake. Will they find out?
+    answers:
+      - text: Yes, they get a message.
+        why: No message comes. But they can no longer get through to you.
+      - text: No, no message comes, but they can no longer get through.
+        right: true
+        why: Made a mistake? You unblock the number in the same place where you blocked it.
+      - text: Their phone stops working.
+        why: Their phone works. Only your phone does not take their calls.

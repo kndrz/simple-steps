@@ -40,12 +40,18 @@ const level = pages.find((p) => /^levels\/[^/]+\/$/.test(p));
 const wayBack = pages.find(
   (p) => /^lessons\/[^/]+\/\d+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('data-way-back="site"'),
 );
-/** A step with words to send to an AI app (`prompt:`, src/components/PromptCopy.astro): the box in the step's words, not the one in "Stuck?". */
-const promptStep = pages.find(
-  (p) =>
-    /^lessons\/[^/]+\/\d+\/$/.test(p) &&
-    /class="player-say"[\s\S]*data-prompt-copy[\s\S]*class="player-body"/.test(readFileSync(`dist/${p}index.html`, 'utf8')),
-);
+/**
+ * A step with words to send to an AI app (`prompt:`, src/components/PromptCopy.astro): the box in the
+ * step's words, not the one in "Stuck?". Not a phone task's: its Copy key stays hidden on a computer
+ * (PromptCopy.astro › phonesOnly; lesson 6 step 2 since lessons 6 and 8 are for phones only).
+ */
+const promptStep = pages.find((p) => {
+  if (!/^lessons\/[^/]+\/\d+\/$/.test(p)) return false;
+  const html = readFileSync(`dist/${p}index.html`, 'utf8');
+  return (
+    /class="player-say"[\s\S]*data-prompt-copy[\s\S]*class="player-body"/.test(html) && !/data-prompt-copy[^>]*data-phones-only/.test(html)
+  );
+});
 
 /**
  * The screens a learner really uses; the long tail of pages shares their templates. A set, because
@@ -83,6 +89,13 @@ const mainScreens = [
   ]),
 ];
 
+/**
+ * A check that walks every page runs once, in the desktop run: the phone project leaves out tests with
+ * this tag (tests/config/playwright.config.ts), so the phone run checks the main screens only. Left out
+ * rather than skipped: a skipped test still opens a page first, and there was one for every page.
+ */
+const everyPage = { tag: '@every-page' };
+
 async function axe(page: Page) {
   // Let opening motion end first: a sheet still sliding up (`sheet-up`) can put its text over the
   // dimmed page for an instant, and axe then reads a contrast nobody sees (a flaky help-sheet run).
@@ -103,9 +116,8 @@ async function axe(page: Page) {
 
 test.describe('axe', () => {
   for (const path of pages) {
-    test(`no serious issues: /${path}`, async ({ page }, info) => {
-      // Phone run: the main screens are enough (the layout is the same template).
-      test.skip(info.project.name === 'phone' && !mainScreens.includes(path));
+    // Phone run: the main screens are enough (the layout is the same template).
+    test(`no serious issues: /${path}`, mainScreens.includes(path) ? {} : everyPage, async ({ page }) => {
       await page.goto(path);
       expect(await axe(page)).toEqual([]);
       // One page, one main heading: a screen reader's "jump to the heading" lands on the right one.
@@ -380,26 +392,28 @@ test.describe('small screen (320px wide, the WCAG reflow size)', () => {
     );
     // In parts of 50 pages: each part has its own time, and the two workers share them.
     const parts = Array.from({ length: Math.ceil(ofLocale.length / 50) }, (_, i) => ofLocale.slice(i * 50, (i + 1) * 50));
+    // The desktop run only (everyPage): the screen size is the same in both runs.
     for (const [i, part] of parts.entries()) {
-      test(`nothing on any page scrolls sideways, not even a part of it (${l}, pages ${i * 50 + 1} to ${i * 50 + part.length})`, async ({
-        page,
-      }, info) => {
-        test.skip(info.project.name === 'phone', 'the same screen size in both runs');
-        test.setTimeout(300_000);
-        const wrong: string[] = [];
-        for (const path of part) {
-          await page.goto(path);
-          if (await scrollsSideways(page)) wrong.push(`/${path}: the page`);
-          // A part that scrolls sideways on its own (a table in a box with overflow: auto).
-          const boxes = await page.evaluate(() =>
-            [...document.querySelectorAll<HTMLElement>('main *, header *, footer *')]
-              .filter((el) => ['auto', 'scroll'].includes(getComputedStyle(el).overflowX) && el.scrollWidth > el.clientWidth + 1)
-              .map((el) => el.tagName.toLowerCase() + (el.className ? `.${String(el.className).split(' ')[0]}` : '')),
-          );
-          wrong.push(...boxes.map((box) => `/${path}: ${box}`));
-        }
-        expect(wrong).toEqual([]);
-      });
+      test(
+        `nothing on any page scrolls sideways, not even a part of it (${l}, pages ${i * 50 + 1} to ${i * 50 + part.length})`,
+        everyPage,
+        async ({ page }) => {
+          test.setTimeout(300_000);
+          const wrong: string[] = [];
+          for (const path of part) {
+            await page.goto(path);
+            if (await scrollsSideways(page)) wrong.push(`/${path}: the page`);
+            // A part that scrolls sideways on its own (a table in a box with overflow: auto).
+            const boxes = await page.evaluate(() =>
+              [...document.querySelectorAll<HTMLElement>('main *, header *, footer *')]
+                .filter((el) => ['auto', 'scroll'].includes(getComputedStyle(el).overflowX) && el.scrollWidth > el.clientWidth + 1)
+                .map((el) => el.tagName.toLowerCase() + (el.className ? `.${String(el.className).split(' ')[0]}` : '')),
+            );
+            wrong.push(...boxes.map((box) => `/${path}: ${box}`));
+          }
+          expect(wrong).toEqual([]);
+        },
+      );
     }
   }
 
