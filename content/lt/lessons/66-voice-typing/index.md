@@ -4,18 +4,19 @@
 # - „Android“ („Gboard“): „Open any app that you can type with, like Gmail or Keep. Tap an area where you can enter
 #   text. At the top of your keyboard, tap Microphone. When you see 'Speak now,' say what you want written.“
 #   „Talk-to-text doesn't work with all languages.“ (https://support.google.com/gboard/answer/2781851). „Google“
-#   balso rinkimas lietuviškai veikia (lt-LT tarp „Google“ balso kalbų). „Samsung“ klaviatūroje mikrofonas gali būti
+#   balso atpažinimas lietuviškai veikia (lt-LT, https://cloud.google.com/speech-to-text/docs/speech-to-text-supported-languages). „Samsung“ klaviatūroje mikrofonas gali būti
 #   įrankių juostoje arba po kitu klavišu (tip).
 # - „iPhone“: „Tap in a text field to place the insertion point. Then tap the Dictate button on the onscreen
 #   keyboard … then speak.“ Baigti: „Tap the Dictate button.“ Įjungti: „Settings › General › Keyboard › Enable
 #   Dictation“ (https://support.apple.com/guide/iphone/dictate-text-iph2c0651d2/ios). Diktavimo kalbų sąraše
 #   lietuvių kalbos nėra (https://www.apple.com/ios/feature-availability/#dictation, skaityta 2026-12-25), todėl
 #   „iPhone“ žingsnis sako tai iš karto ir siūlo DI programėlės mikrofoną (16 pamoka), kuris lietuviškai supranta.
-# - Lietuviški „Gboard“ ir „iPhone“ meniu žodžiai paimti ne nuo tikro ekrano: todėl unverified.
+# - „iPhone“ lietuviški žodžiai „Nustatymai“ › „Bendrieji“ › „Klaviatūra“ › „Įjungti diktavimą“ – iš iOS 26.7.1 eilučių
+#   (applelocalization.com; docs/ui-labels.md). Mikrofono vieta ir „Samsung“ balso įvestis – unverified.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/voicetype/*.svg, basics/note-fix.svg).
 id: 66-voice-typing
 status: published
-unverified: mikrofono vieta ir lietuviški meniu žodžiai paimti iš „Google“ ir „Apple“ pagalbos puslapių, ne nuo tikro ekrano
+unverified: mikrofono vieta paimta iš „Google“, „Samsung“ ir „Apple“ pagalbos puslapių, ne nuo tikro ekrano; ar „Samsung“ balso įvestis supranta lietuviškai, nepatikrinta
 order: 34
 group: device
 reviewed: 2026-12-25
@@ -30,7 +31,7 @@ platforms: [android, iphone]
 short:
   - Paspauskite laukelį, kuriame rašote, kad atsirastų klaviatūra.
   - „Android“ telefone klaviatūros viršuje paspauskite mikrofoną ir kalbėkite. Žodžiai atsiras laukelyje.
-  - „iPhone“ klaviatūra lietuviškai balsu nerašo. Lietuviškai kalbėkite DI programėlei, pavyzdžiui, „ChatGPT“.
+  - „iPhone“ klaviatūra lietuviškai balsu nerašo. Kalbėkite „ChatGPT“ programėlei ir tekstą nukopijuokite į žinutę.
   - Prieš siųsdami perskaitykite ir pataisykite neteisingą žodį.
 steps:
   - title: Kada to reikia
@@ -56,14 +57,14 @@ steps:
     only: [iphone]
     away: true
     text: |
-      „iPhone“ klaviatūra lietuviškai balsu nerašo. Lietuviškai kalbėkite DI programėlei: „ChatGPT“ laukelyje spauskite mikrofoną (16 pamoka).
+      „iPhone“ klaviatūra lietuviškai balsu nerašo. Lietuviškai kalbėkite „ChatGPT“ programėlei, tada tekstą nukopijuokite į žinutę.
 
-      Kita kalba? Paspauskite laukelį, tada mikrofoną apačioje dešinėje (1) ir kalbėkite. Žodžiai atsiras laukelyje (2).
+      Kita kalba? Paspauskite laukelį, tada mikrofoną apačioje dešinėje (1). Žodžiai atsiras laukelyje (2).
     image:
       src: media/shared/voicetype/voice-iphone.svg
       alt: 'Telefonas su žinučių laukeliu ir klaviatūra. Šalia padidinta juosta po klaviatūra: 1 – apibrėžtas mikrofonas dešinėje. Žemiau – laukelis, 2 – apibrėžti jame atsiradę žodžiai.'
       marked: [mikrofoną, laukelyje]
-    tip: 'Mikrofono nėra? Atverkite **Nustatymai** › **Bendra** › **Klaviatūra** ir įjunkite **Diktavimas**. Baigę kalbėti, paspauskite mikrofoną dar kartą.'
+    tip: 'Mikrofono nėra? Atidarykite **Nustatymai** › **Bendrieji** › **Klaviatūra** ir įjunkite jungiklį **Įjungti diktavimą**. Apačioje apvalus mygtukas? Mikrofonas – šalia tarpo klavišo. Baigę kalbėti, paspauskite mikrofoną dar kartą. Kaip kalbėti „ChatGPT“ ir kopijuoti – pamokose „„ChatGPT“ paskyra ir klausimas balsu“ ir „Nukopijuokite ir įklijuokite“.'
   - title: Patikrinkite prieš siųsdami
     kind: do
     away: true
