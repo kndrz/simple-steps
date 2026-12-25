@@ -3,7 +3,7 @@
 check:
   - question: Kas savaitę ateina laiškai iš parduotuvės, kurioje kartą pirkote. Ką darote?
     answers:
-      - text: Paspaudžiu „Atsisakyti prenumeratos“ prie siuntėjo.
+      - text: Paspaudžiu „Atšaukti prenumeratą“ prie siuntėjo.
         right: true
         why: Parduotuvė nustos siųsti naujienlaiškius. Užsakymų laiškai vis tiek ateis.
       - text: Kas savaitę ištrinu ranka.
