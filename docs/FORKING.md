@@ -183,7 +183,7 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    ([LESSONS.md](LESSONS.md#levels-tracks-and-skills)).
 5. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
    other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
-   Lessons 1, 3, 16, 17, 18, 19, 20, 21, 39, 52, 53, 57, 58, 60, 63 and 67 carry `unverified:`: their button names come from help pages,
+   Lessons 1, 3, 16, 17, 18, 19, 20, 21, 39, 52, 53, 57, 58, 60, 63, 66, 67 and 72 carry `unverified:`: their button names come from help pages,
    nobody signed up to write them. Check them on the real screen in your language and drop the line, or
    set `allowUnverified:` in `site.config.yaml` to your site's url (or `true`) to publish their
    steps with a note (`npm run setup` sets it to `false` for a new site; while it is, they show only

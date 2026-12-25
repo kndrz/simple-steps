@@ -15,7 +15,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/new-phone/*.svg).
 id: 63-new-phone
 status: published
-unverified: lietuviški telefonų žodžiai paimti iš pagalbos puslapių, ne nuo tikro ekrano
+unverified: "„Android“ žodžiai („Pradėti“, „Nėra laido“, „Kitas“, „Kopijuoti“) ir „iPhone“ programų vardai – iš oficialių „Google“ ir „Apple“ pagalbos puslapių lietuviškai (2026-12-25); niekas neperkėlė tikrų telefonų"
 order: 290
 group: device
 reviewed: 2026-12-25
@@ -46,6 +46,7 @@ steps:
   - title: Pasiruoškite
     kind: do
     away: none
+    sensitive: false
     text: Įkraukite abu telefonus – senąjį (1) ir naująjį (2). Senajame įjunkite „Wi-Fi“ ir „Bluetooth“. Prisiminkite senojo kodą ir „Google“ ar „Apple“ paskyros slaptažodį. Turite kompiuterį ar planšetę? Šią pamoką atidarykite ten – telefonai bus užimti.
     image:
       src: media/shared/new-phone/charge.svg
@@ -92,6 +93,7 @@ steps:
   - title: Patikrinkite
     kind: do
     away: none
+    sensitive: false
     text: Naujajame atidarykite nuotraukas ir adresatus (1). Viskas yra? Perkėlėte.
     image:
       src: media/shared/new-phone/new-home-check.svg
