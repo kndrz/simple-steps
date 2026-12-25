@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 55 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys išjungia savo trukdančios programėlės pranešimus (2–5 žingsniai).
+check:
+  - question: Drabužių parduotuvės programėlė kasdien praneša apie nuolaidas. Ką darote?
+    answers:
+      - text: Išjungiu tos programėlės pranešimus.
+        right: true
+        why: Programėlė lieka, o pranešimai nustoja zyzti.
+      - text: Išjungiu visus telefono pranešimus.
+        why: Tada nepamatysite ir žinučių. Užtenka vienos programėlės.
+      - text: Kenčiu, nieko nepadarysi.
+        why: Galima. Vienas jungiklis nustatymuose, ir tylu.
+  - question: Išjungėte žaidimo pranešimus. Kas nutiks pačiam žaidimui?
+    answers:
+      - text: Jis išsitrins iš telefono.
+        why: Ne. Žaidimas lieka, tik nebesiunčia pranešimų.
+      - text: Jis liks, tik nebezyzs.
+        right: true
+        why: Atidaryti ir žaisti galite kaip anksčiau.
+      - text: Jis nustos veikti.
+        why: Ne. Išsijungia tik pranešimai.
+  - question: Kurios programėlės pranešimus geriau palikti įjungtus?
+    answers:
+      - text: Žaidimo.
+        why: Žaidimo pranešimų galite drąsiai atsisakyti.
+      - text: Internetinės parduotuvės.
+        why: Be jų apsieisite. Nuolaidas rasite atidarę programėlę.
+      - text: Banko arba „Smart-ID“.
+        right: true
+        why: Jais patvirtinate prisijungimą ir mokėjimus.
