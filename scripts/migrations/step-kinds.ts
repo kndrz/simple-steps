@@ -55,7 +55,7 @@ export const UPSTREAM: Record<string, { recipe: Recipe; kinds: string }> = {
   '22-find-a-recipe': { recipe: 'how-to', kinds: 'do read read read spot spot read do' },
   '23-type-text': { recipe: 'how-to', kinds: 'do read read do do do do do do do do' },
   '24-take-photo': { recipe: 'how-to', kinds: 'read do do do' },
-  '25-copy-paste': { recipe: 'how-to', kinds: 'read read do do do do' },
+  '25-copy-paste': { recipe: 'how-to', kinds: 'read read read do do do do' },
   '26-buy-cinema-ticket': { recipe: 'how-to', kinds: 'read do do do do do do' },
   '27-bigger-text': { recipe: 'how-to', kinds: 'do do do do do' },
   '28-ask-ai-screen': { recipe: 'how-to', kinds: 'read do do do do do do do' },
@@ -71,6 +71,7 @@ export const UPSTREAM: Record<string, { recipe: Recipe; kinds: string }> = {
   '38-check-shop': { recipe: 'stay-safe', kinds: 'read do do do do do do' },
   '39-find-way': { recipe: 'how-to', kinds: 'read do do do do do do' },
   '40-translate-photo': { recipe: 'how-to', kinds: 'read do do do do' },
+  '42-save-contact': { recipe: 'how-to', kinds: 'read do do do do' },
 };
 
 /** The kinds of a lesson's steps from the table, or undefined when the lesson is not in it or its steps changed. */
