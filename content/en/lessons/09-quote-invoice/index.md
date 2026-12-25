@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-translatedFrom: {lang: lt, source: "50f3897aa2d4", practice: "cd33acf36af6"}
+translatedFrom: {lang: lt, source: "db49cf574fc4", practice: "cd33acf36af6"}
 countryChecked: [step 3 tip]
 order: 9
 group: work
@@ -74,7 +74,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      ChatGPT writes a quote from the same notes. Then compare it with the notes: did it add anything?
+      Compare ChatGPT's quote with the notes: did it add anything?
     prompt: |
       Bathroom tiles, 12 sq m. Work 960, 4 days. Client buys the tiles. Start on 3 March.
       Write a short, clear price quote for a client.

@@ -1,0 +1,20 @@
+# The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
+check:
+  - question: Nusiuntėte sąskaitos nuotrauką, bet buhalterė atrašo, kad laiške jos nėra. Kas greičiausiai nutiko?
+    answers:
+      - text: Paspaudėte „Siųsti“ per anksti.
+        right: true
+        why: Prieš siųsdami pažiūrėkite, ar nuotrauka matyti laiške. Jei nematyti, pridėkite ją ir siųskite dar kartą.
+      - text: Buhalterės el. paštas sugedo.
+        why: Kartais taip būna, bet dažniausiai priedas tiesiog nebuvo pridėtas. Pirmiausia patikrinkite savo išsiųstą laišką.
+      - text: Nuotraukų el. paštu siųsti negalima.
+        why: Galima – sąvaržėle „Pridėti“. Labai didelius failus „Gmail“ pats nusiųs kaip nuorodą.
+  - question: Laiškas iš nežinomo adreso prašo atsiųsti paso nuotrauką, „kad nebūtų užblokuota sąskaita“. Ką darote?
+    answers:
+      - text: Nesiunčiu. Skambinu įstaigos oficialiu numeriu.
+        right: true
+        why: Asmens dokumento kopija – brangus grobis sukčiams. Tikra įstaiga neskubins grasindama. Numerį susiraskite patys – oficialioje svetainėje ar savo kortelėje.
+      - text: Nusiunčiu, bet tik paso nuotrauką, be kitų dokumentų.
+        why: Ir vienos paso nuotraukos užtenka, kad kas nors bandytų apsimesti jumis.
+      - text: Atsakau į laišką ir paklausiu, ar tai tikrai jie.
+        why: Atsakys tas pats sukčius. Skambinkite numeriu, kurį randate patys.

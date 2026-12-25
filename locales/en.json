@@ -10,6 +10,7 @@
     "addressWords": "address bar, web address, website address",
     "typeWords": "type, enter, press, tap, write",
     "appWords": "text message, sms, notification*",
+    "handWords": "pack, packing, packed, stick on, post office, by hand, the lid",
     "goWords": "open, go to, visit",
     "sameWords": "sms",
     "computerWords": "computer, computers, mouse, ctrl",
@@ -131,7 +132,14 @@
     "hint": "The steps differ a little from one device to another.",
     "stepsFor": "Steps for: {device}",
     "other": "Not your device? Choose another",
-    "here": "You were here last time"
+    "here": "You were here last time",
+    "remember": "We'll remember your answer on this device, so the next lessons won't ask again. You can change it on any lesson.",
+    "seems": "It looks like you're reading this on: {device}.",
+    "howTo": {
+      "title": "Not sure which one you have?",
+      "phones": "An iPhone or iPad has an apple on its back. Every other phone or tablet (Samsung, Xiaomi, Motorola, Pixel and many more) is Android.",
+      "computers": "A Mac has an apple at the top left of the screen. A Chromebook usually says Chromebook on its lid or under the screen. Most other computers are Windows: at the bottom of the screen there is a key with four squares."
+    }
   },
   "player": {
     "practiceCode": {
@@ -152,6 +160,7 @@
     "stepOf": "Step\u00a0{n} of\u00a0{total}",
     "back": "Back",
     "next": "Continue",
+    "moreBelow": "More below: scroll down",
     "finish": "Finish",
     "replay": "Show me again",
     "tip": "Tip",
@@ -208,23 +217,23 @@
     "tab": {
       "label": "Back to this lesson:",
       "any": "switch to its tab.",
-      "android": "press {icon} and choose this lesson.",
+      "android": "press the tabs key {icon} and choose this lesson.",
       "iphone": "press {icon}, then “All Tabs” (or two squares), then this lesson.",
-      "iphoneOther": "press {icon} at the bottom, then choose this lesson.",
+      "iphoneOther": "press the tabs key {icon} at the bottom, then choose this lesson.",
       "computer": "press its tab at the top of the window."
     },
     "site": {
       "label": "Switch to the {site} tab:",
       "any": "choose it among the browser's tabs. Come back the same way: choose this lesson.",
-      "android": "press {icon} and choose it. Come back the same way: choose this lesson.",
+      "android": "press the tabs key {icon} and choose it. Come back the same way: choose this lesson.",
       "iphone": "press {icon} (or two squares), then “All Tabs” if you see it, and choose it. With the phone sideways, the tabs are at the top. Come back the same way: choose this lesson.",
-      "iphoneOther": "press {icon} at the bottom (phone sideways: at the top) and choose it. Come back the same way: choose this lesson.",
+      "iphoneOther": "press the tabs key {icon} at the bottom (phone sideways: at the top) and choose it. Come back the same way: choose this lesson.",
       "computer": "press its tab at the top of the window. Come back the same way: press this lesson's tab.",
       "short": "Work in the {site} tab.",
       "go": {
-        "android": "Press {icon} and choose it.",
+        "android": "Press the tabs key {icon} and choose it.",
         "iphone": "Press {icon}, then “All Tabs” (or two squares), then choose it.",
-        "iphoneOther": "Press {icon} at the bottom, then choose it."
+        "iphoneOther": "Press the tabs key {icon} at the bottom, then choose it."
       },
       "reopen": "Tab gone? Open {site} again"
     },
@@ -305,11 +314,14 @@
     "person": "Or ask a person",
     "inStep": "In this step",
     "askAi": "Still not clear? Ask AI",
+    "askNoShot": "The screenshot will not work? AI can help without one. Copy this question.",
+    "openAiNoShot": "Open {name}, paste the question and send it. AI will ask which phone or computer you have.",
+    "askTextNoShot": "I am learning to take a screenshot, but it does not work. Ask me which phone or computer I have, then tell me one step at a time, in plain words.",
     "openKey": "Open {name}",
     "shotOn": {
       "android": "Android: press the power and volume down buttons at the same time.",
       "iphone": "iPhone: press the side and volume up buttons at the same time.",
-      "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3."
+      "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3. Chromebook: Ctrl and the show windows key."
     }
   },
   "explain": {

@@ -72,13 +72,13 @@ steps:
     kind: do
     away: true
     text: |
-      Atverkite pokalbį su tuo žmogumi programėlėje, kuria jau susirašinėjate, – „Messenger“, „Viber“, „WhatsApp“ ar kitoje. Parašykite šį klausimą ir išsiųskite. Skaitote telefone? Nukopijuokite klausimą, palaikykite pirštą laukelyje ir spauskite **Įklijuoti**.
+      Atverkite pokalbį su tuo žmogumi („Messenger“, „Viber“, „WhatsApp“ ar kitoje programėlėje). Parašykite šį klausimą ir išsiųskite.
     prompt: Ar galiu dabar paskambinti su vaizdu?
     image:
       src: media/shared/phone/paste.svg
       alt: 'Telefone pirštas laikomas tuščiame teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Namie prisijunkite prie „Wi-Fi“ – tada vaizdo skambutis nenaudos mobiliųjų duomenų. Susirašinėjate tik SMS žinutėmis? Tada reikės vienos iš šių programėlių. Ją įsidiegti moko pamoka „Įsidiekite programėlę“.
+    tip: Skaitote telefone? Nukopijuokite klausimą, palaikykite pirštą laukelyje ir spauskite **Įklijuoti**. Namie prisijunkite prie „Wi-Fi“ – tada vaizdo skambutis nenaudos mobiliųjų duomenų. Susirašinėjate tik SMS žinutėmis? Tada reikės vienos iš šių programėlių. Ją įsidiegti moko pamoka „Įsidiekite programėlę“.
   - title: Paskambinkite
     kind: do
     away: true

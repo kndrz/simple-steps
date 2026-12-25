@@ -1,0 +1,31 @@
+# Check yourself for lesson 56 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new example
+# and asks the learner to judge it. Translating: translate the words, keep the order of answers and right:.
+# No "Try it" screen: the learner restarts their own phone (steps 2 to 5).
+check:
+  - question: An app froze and doesn't react when you press it. What do you try first?
+    answers:
+      - text: I take the phone to a repair shop.
+        why: Too soon. Restart it first; that's usually enough.
+      - text: I restart the phone.
+        right: true
+        why: It's the simplest fix, and it usually works.
+      - text: I delete all my photos.
+        why: No need. Restart first; your photos stay.
+  - question: What does the phone lose when you restart it?
+    answers:
+      - text: Photos and messages.
+        why: No. They stay on the phone.
+      - text: The apps you installed.
+        why: No. The apps stay where they were.
+      - text: Nothing important.
+        right: true
+        why: Only the open apps close. After the restart you open them again.
+  - question: The phone came back on, but it won't unlock with your face. Why?
+    answers:
+      - text: The phone is broken.
+        why: No. After a restart it always asks for the code first.
+      - text: It asks for the code first.
+        right: true
+        why: Type the code, and your face works again.
+      - text: It needs another restart.
+        why: No need. Just type the code.
