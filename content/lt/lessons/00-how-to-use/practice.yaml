@@ -16,7 +16,7 @@ try:
         show: wiki
         ask: Atsivėrė Vikipedija. Paspauskite skirtukų kvadratėlį.
         feedback:
-          right: Matote visus atvertus skirtukus.
+          right: Matote visus atidarytus skirtukus.
           again: Kvadratėlis – viršuje, šalia adreso eilutės.
           hint: Tai mažas kvadratėlis dešinėje nuo adreso.
       - do: tap
@@ -53,7 +53,7 @@ try:
         show: menu
         ask: Paspauskite **Visi skirtukai**.
         feedback:
-          right: Matote visus atvertus skirtukus.
+          right: Matote visus atidarytus skirtukus.
           again: Ieškokite eilutės **Visi skirtukai** meniu.
           hint: Tai eilutė su dviem kvadratėliais.
       - do: tap
@@ -82,7 +82,7 @@ try:
         show: wiki
         ask: Atsivėrė Vikipedija. Paspauskite skirtukų kvadratėlį.
         feedback:
-          right: Matote visus atvertus skirtukus.
+          right: Matote visus atidarytus skirtukus.
           again: Kvadratėlis – apačioje, mygtukų eilėje.
           hint: Tai mažas kvadratėlis tarp pliuso ir trijų taškų.
       - do: tap
@@ -110,7 +110,7 @@ try:
         show: wiki
         ask: Atsivėrė Vikipedija. Grįžkite – paspauskite skirtuką su šios svetainės piktograma.
         wrong:
-          wiki: Šis skirtukas su gaubliu – Vikipedija, ji jau atverta. Pamokos skirtukas – su šios svetainės piktograma.
+          wiki: Šis skirtukas su gaubliu – Vikipedija, ji jau atidaryta. Pamokos skirtukas – su šios svetainės piktograma.
         feedback:
           right: Grįžote į pamoką.
           again: Skirtukai – lango viršuje. Ieškokite šios svetainės piktogramos.
@@ -118,9 +118,9 @@ try:
       - do: tap
         target: wiki
         show: lesson
-        ask: Dabar vėl atverkite Vikipediją – paspauskite jos skirtuką.
+        ask: Dabar vėl atidarykite Vikipediją – paspauskite jos skirtuką.
         wrong:
-          lesson: Šis skirtukas – pamoka, ji jau atverta. Vikipedijos skirtukas – su gaubliu.
+          lesson: Šis skirtukas – pamoka, ji jau atidaryta. Vikipedijos skirtukas – su gaubliu.
         feedback:
           right: Vėl Vikipedija. Taip pereisite tarp bet kurių skirtukų.
           again: Vikipedijos skirtukas – su gaubliu.
@@ -131,12 +131,12 @@ check:
     answers:
       - text: Liko savo skirtuke. Grįžtu į jį.
         right: true
-        why: Mygtukas atveria svetainę naujame skirtuke, o pamoka lieka savo skirtuke.
+        why: Mygtukas atidaro svetainę naujame skirtuke, o pamoka lieka savo skirtuke.
       - text: Užsidarė. Pradedu iš naujo.
-        why: Niekas neužsidarė. Pamoka tebėra atverta savo skirtuke – jį rasite paspaudę skirtukų mygtuką.
+        why: Niekas neužsidarė. Pamoka tebėra atidaryta savo skirtuke – grįžkite į jį.
       - text: Ją visam laikui pakeitė kita svetainė.
-        why: Kita svetainė atsivėrė šalia, naujame skirtuke. Pamoka liko.
-  - question: Žingsnis neaiškus, ir jūs įstrigote. Ką darote?
+        why: Kita svetainė atsidarė šalia, naujame skirtuke. Pamoka liko.
+  - question: Žingsnis neaiškus – įstrigote. Ką darote?
     image:
       src: media/shared/how-to-use/screen.svg
       alt: Pamokos ekrano piešinys. Abiejuose viršutiniuose kampuose – po mygtuką, žemiau skrituliukai, paveikslėlis ir tekstas. Apačioje – mygtukai „Atgal“ ir „Toliau“.

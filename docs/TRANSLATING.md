@@ -15,6 +15,10 @@ npm run i18n:status                    # per language: what is missing, draft or
 ([The site's own words](#the-sites-own-words)), or give them as flags
 ([FORKING.md](FORKING.md#the-10-minutes), step 2).
 
+Before the lessons go out, give the language a wording round ([WORDING.md](WORDING.md)): copy
+[`docs/style/TEMPLATE.md`](style/TEMPLATE.md) to `docs/style/<lang>.md`, fill in its glossary, and let
+a fixer and fresh reviewers read every line until one finds nothing.
+
 ## Files
 
 | File | What | Notes |

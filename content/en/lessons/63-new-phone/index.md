@@ -15,7 +15,7 @@
 id: 63-new-phone
 status: published
 countryChecked: [step 7 warning]
-translatedFrom: {lang: lt, source: "c7c51aac3582", practice: "82f612e69d62"}
+translatedFrom: {lang: lt, source: "c7967255eb3b", practice: "82f612e69d62"}
 unverified: the phone words come from help pages, not from a real screen
 order: 290
 group: device
@@ -46,8 +46,8 @@ steps:
       alt: 'Two phones with an arrow and a Wi-Fi sign between them. 1: on the left, the old one with apps. 2: on the right, the new one with a spinning circle.'
   - title: Get ready
     kind: do
-    away: none
     sensitive: false
+    away: none
     text: 'Charge both phones, old (1) and new (2). Turn on Wi-Fi and Bluetooth on the old one. Remember the old phone’s code and your Google or Apple password. Have a computer or tablet? Open this lesson there: both phones will be busy.'
     image:
       src: media/shared/new-phone/charge.svg
@@ -93,8 +93,8 @@ steps:
       alt: 'A window on the new iPhone with two choices. 1: the top one, with an arrow, circled.'
   - title: Check it
     kind: do
-    away: none
     sensitive: false
+    away: none
     text: On the new one, open your photos and contacts (1). Everything there? You have moved.
     image:
       src: media/shared/new-phone/new-home-check.svg
