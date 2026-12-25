@@ -19,12 +19,12 @@ check:
         why: The phone says the translation again.
       - text: Close the app.
         why: Then the conversation stops. Press the text to hear it again.
-  - question: A doctor abroad explains how to take your medicine. What do you rely on?
+  - question: A doctor abroad explains how to take your medicine. What do you do?
     answers:
-      - text: Only the app; it makes no mistakes.
+      - text: I trust only the app; it makes no mistakes.
         why: The app can make mistakes. For important things, ask for an interpreter.
       - text: I ask for a real interpreter.
         right: true
         why: With medicine and contracts, being exact matters most. No interpreter? Ask them to write it down and check at a pharmacy.
-      - text: I guess from the doctor's face.
-        why: That's easy to get wrong. Ask for an interpreter.
+      - text: I nod, and read up online later.
+        why: Online you won't find your own dose. Ask for an interpreter.

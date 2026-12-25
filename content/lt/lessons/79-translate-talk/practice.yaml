@@ -19,12 +19,12 @@ check:
         why: Telefonas pasakys vertimą dar kartą.
       - text: Uždarau programėlę.
         why: Tada pokalbis nutrūks. Paspauskite tekstą – išgirsite dar kartą.
-  - question: Gydytojas užsienyje aiškina, kaip vartoti vaistus. Kuo pasikliaujate?
+  - question: Gydytojas užsienyje aiškina, kaip vartoti vaistus. Ką darote?
     answers:
-      - text: Tik programėle – ji neklysta.
+      - text: Pasitikiu tik programėle – ji neklysta.
         why: Programėlė gali suklysti. Svarbiems dalykams paprašykite vertėjo.
       - text: Paprašau tikro vertėjo.
         right: true
         why: Vaistams ir sutartims tikslumas svarbiausias. Vertėjo nėra? Paprašykite užrašyti ir pasitikslinkite vaistinėje.
-      - text: Spėju iš gydytojo veido.
-        why: Taip lengva suklysti. Paprašykite vertėjo.
+      - text: Linkčioju, o vėliau paskaitysiu internete.
+        why: Internete rasite ne savo dozę. Paprašykite vertėjo.
