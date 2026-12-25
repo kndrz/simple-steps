@@ -20,7 +20,7 @@ group: device
 reviewed: 2026-12-25
 unverified: "The Gboard and iPhone words follow Google's and Apple's help pages, but no one has seen the Samsung keyboard's path or where the letters with marks sit on a real phone"
 title: Type your language's own letters on a phone
-summary: Your phone types without your language's letters? Add your language's keyboard and type them as on paper.
+summary: Your keyboard is missing your language's letters? Add your language's keyboard and type them as on paper.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -29,10 +29,10 @@ skills: {own-letters: Type your language's own letters on a phone}
 uses: [type-text]
 platforms: [android, iphone]
 short:
-  - On the keyboard, touch and hold a letter, such as e. The same letter with marks appears above it.
+  - On the keyboard, hold your finger on a letter, such as e. The same letter with marks appears above it.
   - Without letting go, slide your finger to the one you need and let go.
   - No marks? Add your language's keyboard in Settings.
-  - More than one keyboard? Switch by holding the space bar or the globe sign.
+  - More than one keyboard? Switch by holding the space bar or the globe key.
 steps:
   - title: Add your language's keyboard
     kind: do
@@ -42,7 +42,7 @@ steps:
     image:
       src: media/shared/basics/keyboard-add-android.svg
       alt: 'Two Android phones. 1, the gear above the keyboard, outlined. 2, in a list, a blue line with a plus, outlined.'
-    tip: Your language is already in the list? Skip this step. On a Samsung, the gear › “Languages and types” › “Manage input languages” › your language. Switch by swiping the space bar.
+    tip: Your language is already in the list? Skip this step. On a Samsung phone, the gear › “Languages and types” › “Manage input languages” › your language. Switch by swiping the space bar.
   - title: Add your language's keyboard
     kind: do
     only: [iphone]
@@ -52,14 +52,14 @@ steps:
       src: media/shared/basics/keyboard-add-iphone.svg
       alt: 'Two iPhones. 1, a line in a Settings list, outlined. 2, on the next page, a blue line, outlined.'
     tip: Your language's keyboard is already in the list? Skip this step.
-  - title: Touch and hold a letter
+  - title: Hold your finger on a letter
     kind: do
     away: true
-    text: In your messages, press the box at the bottom. Touch and hold a letter, such as a (1). The same letter with marks appears above it. Without letting go, slide your finger to the one you need (2) and let go.
+    text: In your messages, press the box at the bottom. Hold your finger on a letter, such as “a” (1). The same letter with marks appears above it. Without letting go, slide your finger to the one you need (2) and let go.
     image:
       src: media/shared/basics/key-hold.svg
       alt: A close-up of a keyboard. 1, the pressed letter a under a finger, outlined. 2, above it, in a row of the letter with marks, the first one, outlined.
-    tip: Your language's letters already show in a row of their own? Just press them. No marks appear? Another keyboard may be on. Hold the space bar or the globe sign and pick your language.
+    tip: Your language's letters already show in a row of their own? Just press them. No marks appear? Another keyboard may be on. Hold the space bar or the globe key and pick your language.
   - title: Type a word of your own
     kind: do
     away: true
