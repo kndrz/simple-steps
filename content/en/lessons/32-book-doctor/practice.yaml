@@ -19,7 +19,7 @@ check:
     answers:
       - text: I book it anyway.
         why: The line says this visit needs a referral. A family doctor writes it.
-      - text: I look for a line that needs no referral, or I get a referral first.
+      - text: I look for a line with no referral, or get one first.
         right: true
         why: “Referral needed” means a doctor must send you to this visit.
       - text: I close the page. It cannot be done online.

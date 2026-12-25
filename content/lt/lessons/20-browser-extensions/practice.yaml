@@ -66,7 +66,7 @@ check:
       src: media/shared/explain/toolbox.svg
       alt: Ant grindų stovi mėlyna įrankių dėžė su plaktuku ir atsuktuvu. Iš vienos pusės stovi žmogus. Iš kitos kitas žmogus tiesia dar vieną įrankį – geltoną veržliaraktį.
     answers:
-      - text: Uždarau jį. Plėtinius imu tik iš pačios naršyklės parduotuvės.
+      - text: Uždarau. Plėtinius imu tik iš naršyklės parduotuvės.
         right: true
         why: Langas, kuris skubina ką nors įsidiegti, yra įspėjamasis ženklas. Plėtiniams yra parduotuvė.
       - text: Įsidiegiu. Vaizdo įrašui jo reikia.
@@ -87,12 +87,12 @@ check:
         why: 'Pirma patikrinkite: kas jį sukūrė, ką rašo žmonės ir ko jis prašo.'
   - question: Įdiegus plėtinį, visur atsirado reklamų ir pasikeitė paieškos puslapis. Ką darote?
     answers:
-      - text: 'Pašalinu jį: mygtukas su dėlionės detale, trys taškai, tada **Pašalinti iš „Chrome“**.'
+      - text: 'Pašalinu jį: dėlionės mygtukas, trys taškai, **Pašalinti iš „Chrome“**.'
         right: true
         why: Tai blogo plėtinio ženklai. Jei per tą laiką rašėte slaptažodį, jį irgi pakeiskite.
-      - text: Įsidiegiu plėtinį, kuris blokuoja reklamas.
+      - text: Įsidiegiu plėtinį, kuris blokuoja visas reklamas.
         why: Antras plėtinys pirmojo nesutvarkys. Pašalinkite blogąjį.
-      - text: Uždarau reklamas po vieną.
-        why: Kol plėtinys yra, jos vis atsiras. Pašalinkite jį.
-      - text: Paleidžiu kompiuterį iš naujo. Praeis.
+      - text: Atidarau naršyklės skiltį **Nustatymai** ir grąžinu seną paieškos puslapį.
+        why: Plėtinys jį vėl pakeis. Pirmiausia pašalinkite plėtinį.
+      - text: Paleidžiu kompiuterį iš naujo, ir viskas praeis.
         why: Paleidus iš naujo, plėtinys niekur nedingsta. Pašalinkite jį iš sąrašo.

@@ -10,10 +10,11 @@
  * themselves still unfolds them for a finger or a mouse.
  */
 import { copyText } from './email-copy';
-import { familyOf } from './open-link';
+import { familyOf, pathOf } from './open-link';
 
 export function initPromptCopy(root: ParentNode = document, userAgent = navigator.userAgent) {
   const family = familyOf(userAgent);
+  const path = pathOf(userAgent);
   for (const words of root.querySelectorAll<HTMLElement>('[data-device-words]')) words.textContent = `${words.dataset[family] ?? ''} `;
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-prompt-copy]')) {
     const box = button.closest<HTMLElement>('[data-prompt]');
@@ -25,8 +26,8 @@ export function initPromptCopy(root: ParentNode = document, userAgent = navigato
     box.dataset.ready = '';
     // A lesson for phones only, read on a computer (review of PR 94; walkthrough round 8, lesson 35
     // step 2): the words are written on the phone, and a copy here can't reach it. No Copy key, the
-    // words stay to read; Next takes the amber.
-    if (family === 'computer' && button.dataset.phonesOnly !== undefined && button.closest('.player-say')) {
+    // words stay to read; Next takes the amber. An iPad writes them itself, as an iPhone does (pathOf).
+    if (path === 'computer' && button.dataset.phonesOnly !== undefined && button.closest('.player-say')) {
       button.hidden = true;
       const next = (root as Document | Element).querySelector<HTMLElement>('.player-nav [data-open-first]');
       if (next && !(root as Document | Element).querySelector('.player-say [data-open]')) {

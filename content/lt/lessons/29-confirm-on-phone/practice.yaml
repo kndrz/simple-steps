@@ -5,10 +5,10 @@
 check:
   - question: 'Skambina „elektros bendrovė“: „Grąžinsime permoką, tik įveskite PIN2.“ Ką darote?'
     answers:
-      - text: 'Nevedu: PIN2 patvirtina mokėjimą iš mano sąskaitos.'
+      - text: 'Nevedu: PIN2 patvirtina mokėjimą iš sąskaitos.'
         right: true
         why: Pinigams gauti kodo nereikia. Su PIN2 patvirtintumėte mokėjimą sukčiams.
-      - text: Vedu – juk grąžina pinigus.
+      - text: Vedu – juk jie grąžina man pinigus.
         why: Grąžinant pinigus jūsų kodo nereikia. PIN2 patvirtintų mokėjimą iš jūsų sąskaitos.
       - text: Vedu PIN1.
         why: 'Neveskite nė vieno: su PIN1 sukčiai patektų į jūsų banką.'
