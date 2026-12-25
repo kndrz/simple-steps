@@ -1199,7 +1199,8 @@
   color: var(--ink-soft);
 }
 .try-toolbar > .icon {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 .try-toolbar .try-tabs-key {
   color: var(--ink);
