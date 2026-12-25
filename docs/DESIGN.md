@@ -417,8 +417,9 @@ word next to them is the name.
   JavaScript (`tests/e2e/come-back.spec.ts`). Tight on every screen (round 3: 196 to 230px on a
   laptop, 160px now beside a picture); where the step's head runs across the page (no picture) on a
   laptop its keys stand right of its words, one band about 95px tall. Its keys are
-  64px like any key on a laptop, 56px in the phone's one column (like a small key, so the picture
-  keeps its room on the first screen).
+  64px like any key on a laptop, 48px in the phone's one column (the least a pressable thing may be,
+  so the step's own key stays on the first screen: fold sweep, 2026-12-25), and on a 320px phone
+  side by side in one row, with slimmer sides.
 - "Stuck?" opens a sheet over the step: send this step to a helper (the device's own share sheet,
   or the link is copied), print the whole lesson, go back to the step. Without JavaScript it is a
   plain section at the end of the page.
