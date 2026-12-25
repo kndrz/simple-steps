@@ -101,6 +101,7 @@ steps:
     tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir paspauskite „Ctrl“ ir „V“. „Mac“ kompiuteryje – „Cmd“ ir „V“.
   - title: 'Parašykite: Trumpiau'
     kind: do
+    only: [android, iphone]
     text: |
       Tame pačiame pokalbyje parašykite **Trumpiau** (1) ir spauskite rodyklę (2). Atsiras trumpesnis atsakymas.
     image:
@@ -108,15 +109,36 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą trumpą prašymą, 2 – apvalų mygtuką su rodykle.'
       marked: [Trumpiau, rodyklę]
     tip: Per sudėtinga? Parašykite „Paaiškink paprasčiau“. Klausimo kartoti nereikia – DI prisimena pokalbį.
+  - title: 'Parašykite: Trumpiau'
+    kind: do
+    only: [windows, mac, chromebook]
+    text: |
+      Tame pačiame pokalbyje parašykite „Trumpiau“ ir paspauskite „Enter“. Atsiras trumpesnis atsakymas.
+    image:
+      src: media/shared/chatgpt/send.svg
+      alt: „ChatGPT“ puslapis, teksto laukelyje parašytas trumpas prašymas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle – jį spausti galima vietoj „Enter“.
+    tip: Per sudėtinga? Parašykite „Paaiškink paprasčiau“. Klausimo kartoti nereikia – DI prisimena pokalbį.
   - title: Dabar – jūsų klausimas
     kind: do
-    open: {url: https://chatgpt.com, name: ChatGPT}
+    only: [android, iphone]
     text: |
       Paklauskite to, kas jums šiandien rūpi. Pavyzdžiui: **Ką pagaminti vakarienei iš bulvių ir kiaušinių?**
-    there: Ten parašykite klausimą ir spauskite rodyklę.
+
+      Tame pačiame pokalbyje parašykite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – parašytas klausimas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
+    tip: Nepatogu rašyti? Laukelyje spauskite mikrofoną ir pasakykite klausimą.
+  - title: Dabar – jūsų klausimas
+    kind: do
+    only: [windows, mac, chromebook]
+    text: |
+      Paklauskite to, kas jums šiandien rūpi. Pavyzdžiui: **Ką pagaminti vakarienei iš bulvių ir kiaušinių?**
+
+      Tame pačiame pokalbyje parašykite klausimą ir paspauskite „Enter“.
+    image:
+      src: media/shared/chatgpt/send.svg
+      alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
     tip: Nepatogu rašyti? Laukelyje spauskite mikrofoną ir pasakykite klausimą.
 ---
 Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais. Ji atsako per kelias sekundes. Specialių komandų nėra.

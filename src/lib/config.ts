@@ -95,6 +95,16 @@ const configSchema = z
      */
     templateLocale: localeCode.default('en'),
     siteName: z.record(z.string(), z.string().min(1)),
+    /**
+     * The picture a page shows when its link is shared (Open Graph og:image, in Messenger, Viber,
+     * Facebook …): a file in public/, as "/share.png", about 1200 × 630. Empty: the site's logo on
+     * its paper colour, drawn at build time (src/lib/site-icons.ts › drawShare), so a fork's own
+     * logo gives its own picture with nothing more to do.
+     */
+    shareImage: z
+      .string()
+      .regex(/^(\/[\w./-]+\.(png|jpe?g|webp))?$/, 'a file in public/, e.g. "/share.png", or empty')
+      .default(''),
     operator: z.object({
       name: z.string().min(1),
       address: z.string().min(1),

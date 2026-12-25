@@ -14,7 +14,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Viename ekrane – vienas žingsnis. **Toliau** veda pirmyn, **Atgal** – vienu žingsniu atgal.
   - Paveikslėlis per mažas? Paspauskite jį – atsidarys per visą ekraną.
-  - Įstrigote? Viršuje paspauskite **Įstrigote?** – rasite paruoštą klausimą DI arba nusiųsite žingsnį žmogui.
+  - Įstrigote? Viršuje paspauskite **Įstrigote?** – rasite paruoštą klausimą dirbtiniam intelektui (DI) arba nusiųsite žingsnį žmogui.
   - Svetainė prisimena, kur sustojote. Paskyros nereikia.
   - Čia nieko nesugadinsite. Spauskite drąsiai.
 explain:
