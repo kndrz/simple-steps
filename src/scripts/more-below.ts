@@ -1,19 +1,39 @@
 /**
- * "More below: scroll down" over Back / Next on a laptop, while the step's words run on under
- * them (walk round 11, P1: lesson 38 step 2 at 1366 × 768 ended at a comma, and the way back,
- * line 4, waited unseen under the keys; nothing said there was more). On a laptop the words
- * stand in a column beside the picture, so a cut line looks like the end of the step. A phone
- * fits its first screen itself (src/scripts/fit.ts) and is scrolled by habit: not there.
- *
- * The line is the keys' bar's own `::before` (`data-more` holds the words, player.css), so it adds
- * no key or row to Back / Next, and screen readers, which read the whole step, skip it.
+ * "More below: scroll down" over Back / Next, while part of the step waits unseen under them. The
+ * line is the keys' bar's own `::before` (`data-more` holds the words, player.css), so it adds no
+ * key or row to Back / Next, and screen readers, which read the whole step, skip it. The bar is
+ * stuck to the foot and grows upwards: the keys never move when it shows.
+ * - Laptop: while the step's words run on under the keys (walk round 11, P1: lesson 38 step 2 at
+ *   1366 × 768 ended at a comma, and the way back, line 4, waited unseen under the keys; nothing said
+ *   there was more). The words stand in a column beside the picture, so a cut line looks like the
+ *   end of the step.
+ * - Phone: only on a step with the Open key, while line 3, line 4, the cookie line or the step's
+ *   picture waits under the keys, wholly or cut, as the step opens (walkthrough round 19, P1: lesson
+ *   40 step 3 at 360 × 740 ended at Copy, the Open key and lines 3 and 4 unseen under the keys). Not
+ *   on every long step: a phone is scrolled by habit. Shown with the page at its top, it goes once
+ *   those parts are scrolled into sight, and comes back only at the top again. src/scripts/fit.ts
+ *   decides it and makes room for it (`data-more-first`), so it covers no key in sight; on a phone it
+ *   says the shorter words (`data-more-short`).
  */
 import { LAYOUT_CHANGED } from './come-back';
 
 /** The words' column beside the picture: the room player.css's container query gives two columns. */
 const TWO_COLUMNS_REM = 45.6;
 /** A line ending less than this under the keys' top edge is not hidden (rounding, a descender). */
-const SLACK = 4;
+export const SLACK = 4;
+/**
+ * A phone's Open step: the parts whose waiting under the keys "More below" says (line 3, line 4, the
+ * cookie line; the step's picture, wherever fit.ts placed it). Only with the Open key in the step's words.
+ */
+const PHONE_PARTS = '.player-say > .open-site > :is(.open-cookies, .open-then, .open-back), [data-fit-media]';
+
+/** Whether a phone's Open step has one of PHONE_PARTS ending under `edge` (px from the window's top). */
+export function phonePartsUnder(edge: number): boolean {
+  if (!document.querySelector('.player-say > .open-site')) return false;
+  return [...document.querySelectorAll<HTMLElement>(PHONE_PARTS)].some(
+    (part) => part.getClientRects().length > 0 && part.getBoundingClientRect().bottom > edge + SLACK,
+  );
+}
 
 /**
  * Where a part of the step ends, for the line. The cookie line that a laptop's tight Open block put
@@ -44,7 +64,13 @@ export function initMoreBelow() {
     // The keys stand at the foot of the screen (stuck there): not where they wait after the step.
     const stuck = bar.bottom >= window.innerHeight - 1;
     let under = false;
-    if (main.clientWidth >= TWO_COLUMNS_REM * rem && stuck) {
+    const twoColumns = main.clientWidth >= TWO_COLUMNS_REM * rem;
+    if (!twoColumns && nav.hasAttribute('data-more-first')) {
+      // A phone's Open step (fit.ts made room for the line): on at the page's top, then until the
+      // parts it speaks of are in sight.
+      const shown = nav.hasAttribute('data-more-below');
+      under = stuck && phonePartsUnder((keys?.top ?? bar.top) - inset) && (shown || window.scrollY < 1);
+    } else if (twoColumns && stuck) {
       // Where the keys' bar starts without the line, so the line does not keep itself on.
       const keysTop = (keys?.top ?? bar.top) - inset;
       for (const part of player.querySelectorAll<HTMLElement>(':is(.player-say, .player-body) > *')) {

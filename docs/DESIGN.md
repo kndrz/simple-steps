@@ -327,7 +327,11 @@ word next to them is the name.
   it cut by Back / Next says "there is more". Moved whole under them it left a screen that looked
   finished, and learners pressed Next past the task (live review 2026-12-24). A read line under the
   Open key (the cookie line, lines 3 and 4) may wait whole under the keys so their edge never runs
-  through its letters (round 9); after **Copy** it comes back up next to its key. A key that turns
+  through its letters (round 9); after **Copy** it comes back up next to its key. Where lines 3 and
+  4 would wait under the keys, they stand closer and the cookie line goes after them
+  (`is-open-tight`, `src/scripts/fit.ts`): on a laptop always (round 13), on a phone only where that
+  brings line 3 whole above the keys (walkthrough round 19); elsewhere on a phone "More below" says
+  the rest is there (below). A key that turns
   amber comes into sight: after **Copy** the step scrolls so the Open key, line 3 and line 4 stand
   above Back / Next (`fold.spec.ts` at 320 × 568, 360 × 640 and 412 × 760, also with the text 1.3
   times bigger). Browser Back to a step shows its tick as
@@ -472,7 +476,18 @@ word next to them is the name.
   below: scroll down" (`player.moreBelow`, `src/scripts/more-below.ts`), and goes once the end is
   in sight: in a column beside the picture a cut line looks like the end of the step (walk round
   11: lesson 38 ended at a comma at 1366 × 768, the way back unseen under the keys). Not a key, and
-  screen readers skip it; a phone fits its first screen itself and is scrolled by habit.
+  screen readers skip it. A phone fits its first screen itself and is scrolled by habit, so there
+  the line is only for a step with the Open key whose line 3, line 4, cookie line or picture waits
+  under the keys, wholly or cut, as the step opens (walkthrough round 19: at 360 × 740 lesson 40
+  step 3 ended at **Copy**, and the Open key, lines 3 and 4 and the picture they point at waited
+  unseen under the keys; so lessons 8, 11 and 22). It says the shorter "↓ More below"
+  (`player.moreBelowShort`), one row at 320px, and goes once those parts are scrolled into sight,
+  back only at the top again. The bar grows upwards by it and the keys stay where they are; the
+  step fits again for the taller bar, the head giving way and the step's words and the words to copy
+  standing a little closer when it must, and the line covers no key in sight (a key shown whole stays
+  whole; one the keys cut keeps 48px with its words, or goes under the line when it showed less). Where even that leaves no room it stays off (a step with a
+  long text). `tests/e2e/open.spec.ts` at 360 × 740, 360 × 640 and 320 × 568 in every language:
+  on every Open step line 3 stands whole above the keys, or the line is on.
 - **Back / Next never cut a control in two** (WCAG 2.5.8): a link in the step's text, the come-back
   card's keys, an Open key and way back under the title, the zoom key, help, the tick and each part
   of Try it. The Do block is the one exception: never moved, it may stand cut (see "Back / Next

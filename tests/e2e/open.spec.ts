@@ -402,3 +402,117 @@ test('on a 1366x768 laptop lines 3 and 4 under the Open key stand whole above Ba
   }
   expect(under).toEqual([]);
 });
+
+/**
+ * A phone's step with the Open key (walkthrough round 19, P1: at 360 × 740 lesson 40 step 3 ended at
+ * Copy; the Open key, the cookie line, line 3, line 4 and the picture (1) (2) waited unseen under Back /
+ * Next, and nothing said there was more; so on lessons 8, 11 and 22). As the step opens, either line 3
+ * (line 4 on a step without it) stands whole above the keys (`is-open-tight` brings it up where it
+ * can), or "More below" stands over them (src/scripts/more-below.ts). The line never moves the keys
+ * and never covers a key in sight: a key whole above the keys' edge without it keeps 48px above it,
+ * pressable with its words (src/scripts/fit.ts keeps a key shown whole whole), and the Do block's
+ * amber key keeps its top in sight, as fold.spec.ts asks; it goes once the step is scrolled to its end, and comes back at the
+ * top. Where the line would push a key in sight under the keys it stays off: a step whose text is
+ * longer than lessons:check's one short line (DO_TEXT) is noted, not held to it.
+ */
+const PHONE_SIZES = [
+  { width: 360, height: 740 },
+  { width: 360, height: 640 },
+  { width: 320, height: 568 },
+] as const;
+/** Characters of a Do step's text that leave its keys on the first screen (fold.spec.ts › DO_TEXT). */
+const DO_TEXT = 100;
+for (const size of PHONE_SIZES) {
+  for (const l of config.locales as string[]) {
+    test(`phone ${size.width}x${size.height}, ${l}: on every Open step line 3 stands whole above Back / Next, or "More below" is on`, async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== 'phone', 'phone sizes');
+      const steps = openSteps().filter((s) => s.lang === l);
+      test.skip(!steps.length, 'no step of this language opens a website');
+      test.setTimeout(60_000 + steps.length * 4_000);
+      await page.addInitScript((key) => localStorage.setItem(key, 'closed'), `${config.siteId}:come-back:v1`);
+      await page.setViewportSize(size);
+      const misses: string[] = [];
+      for (const s of steps) {
+        await page.goto(s.path);
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        });
+        const found = await page.evaluate((most) => {
+          const site = document.querySelector('.player-say > .open-site');
+          if (!site?.getClientRects().length) return null; // the key after a Try it's practice: its own test
+          const nav = document.querySelector<HTMLElement>('.player-nav')!;
+          const edge = nav.getBoundingClientRect().top;
+          const rows = (el: Element | null) => {
+            const out: DOMRect[] = [];
+            const walker = el ? document.createTreeWalker(el, NodeFilter.SHOW_TEXT) : null;
+            for (let node = walker?.nextNode(); node; node = walker!.nextNode()) {
+              if (!node.textContent?.trim()) continue;
+              const range = document.createRange();
+              range.selectNodeContents(node);
+              out.push(...[...range.getClientRects()].filter((r) => r.height > 0));
+            }
+            return out;
+          };
+          const three = site.querySelector(':scope > .open-then') ?? site.querySelector(':scope > .open-back');
+          const up = rows(three).length > 0 && rows(three).every((r) => r.top >= -0.5 && r.bottom <= edge + 0.5);
+          const more = nav.hasAttribute('data-more-below');
+          const out: string[] = [];
+          if (more) {
+            // Its words show, in one row, the keys where they stand without it, no key in sight cut.
+            const words = getComputedStyle(nav, '::before').content;
+            if (!words || words === 'none') out.push('"More below" on, but no words show');
+            const keys = [...nav.querySelectorAll('.button')].map((k) => k.getBoundingClientRect().top);
+            nav.removeAttribute('data-more-below');
+            const plain = nav.getBoundingClientRect().top;
+            const keysPlain = [...nav.querySelectorAll('.button')].map((k) => k.getBoundingClientRect().top);
+            nav.setAttribute('data-more-below', '');
+            if (keys.some((top, i) => Math.abs(top - keysPlain[i]!) > 0.5)) out.push('"More below" moved the keys');
+            if (plain - edge > 32) out.push(`"More below" takes ${Math.round(plain - edge)}px (more than one row)`);
+            const amber = document.querySelector(
+              '.player-say :is([data-prompt-copy], [data-open], [data-proof-pick]):not(.button-secondary, [hidden])',
+            );
+            for (const key of document.querySelectorAll<HTMLElement>(
+              '.player a[href], .player button, .player input, .player textarea, .player summary',
+            )) {
+              if (key.closest('.player-nav, dialog, [hidden]') || !key.getClientRects().length) continue;
+              const r = key.getBoundingClientRect();
+              const name = `${key.tagName.toLowerCase()} "${(key.textContent ?? '').trim().slice(0, 30)}"`;
+              const pressable = 2.4 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+              const covered =
+                key === amber
+                  ? r.top > edge - 12 && r.top < plain - 12
+                  : r.height > 0 && r.top >= 0 && r.bottom <= plain + 0.5 && r.bottom > edge + 0.5 && edge - r.top < pressable - 0.5;
+              if (covered) out.push(`"More below" covers ${name}`);
+            }
+          }
+          const text = [...document.querySelectorAll<HTMLElement>('.step-text')].find((t) => t.checkVisibility())?.innerText.trim() ?? '';
+          return {
+            up,
+            more,
+            out,
+            long: text.length > most,
+            edge: Math.round(edge),
+            at: rows(three)[0] ? Math.round(rows(three)[0]!.top) : null,
+          };
+        }, DO_TEXT);
+        if (!found) continue;
+        misses.push(...found.out.map((w) => `${s.path}: ${w}`));
+        if (!found.up && !found.more) {
+          const where = `${s.path}: line 3 at ${found.at} under Back / Next (at ${found.edge}) and no "More below"`;
+          if (found.long) info.annotations.push({ type: 'Do step longer than DO_TEXT', description: where });
+          else misses.push(where);
+        }
+        if (!found.more) continue;
+        // Scrolled to the step's end the line goes; back at the top it comes back.
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        await expect(page.locator('.player-nav'), `${s.path}: "More below" scrolled to the end`).not.toHaveAttribute('data-more-below');
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await expect(page.locator('.player-nav'), `${s.path}: "More below" back at the top`).toHaveAttribute('data-more-below');
+      }
+      expect(misses).toEqual([]);
+    });
+  }
+}

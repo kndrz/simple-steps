@@ -30,13 +30,19 @@
  * - When the Open key or the come-back card's keys would still wait under the keys (text twice as
  *   big on a laptop), the step's head gives way as on a short phone (`is-snug`, player.css: "Step 2
  *   of 7" left to the stones, a smaller title; one column only) and the step fits again.
- * - Laptop: the Open key's lines 3 and 4 whole above the keys; when they would wait under them,
- *   the cookie line goes after them and the lines stand closer (`is-open-tight`, player.css).
+ * - Any screen: the Open key's lines 3 and 4 whole above the keys; when they would wait under them,
+ *   the cookie line goes after them and the lines stand closer (`is-open-tight`, player.css). On a
+ *   phone only where that brings line 3 whole above the keys (walkthrough round 19).
+ * - Phone, a step with the Open key: when line 3, line 4, the cookie line or the step's picture still
+ *   waits under the keys, "More below" stands over them (src/scripts/more-below.ts) and the step
+ *   fits again for the taller bar, the head giving way as on a short phone when it must; never when
+ *   that would push a key in sight under them.
  * - Any screen: the step fits itself again when the window changes (a small change of height once
  *   it settles, with the page at its top) and when the text size changes.
  */
 import { type Crop, windowAround } from '../lib/crop';
 import { LAYOUT_CHANGED } from './come-back';
+import { phonePartsUnder } from './more-below';
 import { squeezeRows } from './squeeze';
 
 /**
@@ -50,6 +56,12 @@ const minPicture = (picture: Element, short = window.innerHeight < 700) => {
   return picture.matches('.crop') ? 140 : 120;
 };
 const AIR = 8; // px between the first line and the keys
+/** rem: the least of a key that is pressable, its words in sight (AGENTS.md: anything pressable ≥ 48px). */
+const PRESSABLE = 2.4;
+/** inSight: the key stands whole above Back / Next. */
+const WHOLE = -1;
+/** px in a rem now (the learner's text size). */
+const remPx = () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
 /** A phone, as player.css (a window around the marks instead of the whole picture): tablets and laptops keep the page's order. */
 const PHONE = '(max-width: 39.99em)';
 /** How much of its height a picture keeps to count as whole where it stands (placePicture). */
@@ -210,10 +222,12 @@ export function initFit() {
   ].filter((block) => !block.matches(DO_BLOCK));
 
   /**
-   * The Open key's numbered lines, 3 (what to do there) and 4 (the way back), on a laptop: whole
-   * above Back / Next, not waiting under them (round 13, after PR 70: at 1366 × 768 lesson 8's
-   * "4. Back to the lesson" stood wholly under the keys, lesson 11's line 3 lost its end). When
-   * they would, the cookie line goes after them and the lines stand closer (`is-open-tight`).
+   * The Open key's numbered lines, 3 (what to do there) and 4 (the way back): whole above Back /
+   * Next, not waiting under them (round 13, after PR 70: at 1366 × 768 lesson 8's "4. Back to the
+   * lesson" stood wholly under the keys, lesson 11's line 3 lost its end). When they would, the
+   * cookie line goes after them and the lines stand closer (`is-open-tight`). On a phone only where
+   * that brings line 3 whole above the keys (walkthrough round 19: at 360 × 740 the Copy key, the
+   * Open key and the cookie line pushed lines 3 and 4 under them); elsewhere "More below" says so.
    */
   const openSite = document.querySelector<HTMLElement>('.player-say > .open-site');
   const cookieLine = openSite?.querySelector<HTMLElement>(':scope > .open-cookies') ?? null;
@@ -222,6 +236,12 @@ export function initFit() {
     [...(openSite?.querySelectorAll<HTMLElement>(':scope > :is(.open-then, .open-back)') ?? [])].some((line) =>
       linesOf(line).some((box) => box.height > 0 && box.bottom + window.scrollY > keysTop() + 0.5),
     );
+  /** Line 3 (line 4 on a step without it) wholly above the keys, as the step opens. */
+  const lineThreeUp = () => {
+    const line = openSite?.querySelector<HTMLElement>(':scope > .open-then') ?? openSite?.querySelector<HTMLElement>(':scope > .open-back');
+    const shown = (line ? linesOf(line) : []).filter((box) => box.height > 0);
+    return shown.length > 0 && shown.every((box) => box.bottom + window.scrollY <= keysTop() + 0.5);
+  };
   const openTight = (on: boolean) => {
     if (!openSite) return;
     player?.classList.toggle('is-open-tight', on);
@@ -325,7 +345,9 @@ export function initFit() {
     if (line !== null && words.top >= box.bottom) after.push(line);
     const key = doKey()?.getBoundingClientRect();
     if (key && key.top >= box.bottom) after.push(key.bottom);
-    const over = Math.max(...after) + window.scrollY - keysTop() + AIR;
+    // Under "More below" (moreFirst) the line itself is the air: the key keeps room for its thick edge.
+    const air = nav?.hasAttribute('data-more-first') ? 0.25 * remPx() : AIR;
+    const over = Math.max(...after) + window.scrollY - keysTop() + air;
     return { crop: picture === crop ? crop : null, height: box.height, smallest, most: Math.floor(box.height - over) };
   };
 
@@ -396,7 +418,8 @@ export function initFit() {
    * touching each other moves just enough for the cut one).
    */
   const cutBy = (block: HTMLElement) => {
-    const edge = block.matches(DO_LINES) ? plainKeysTop() : keysTop();
+    // A phone's "More below" (moreFirst) stays while the page is at its top: its edge is the keys' edge.
+    const edge = block.matches(DO_LINES) && !nav?.hasAttribute('data-more-first') ? plainKeysTop() : keysTop();
     // The tick's row, or a block that is itself a key (the Open key), is measured whole. The picture
     // by its zoom key (and a video's keys): the picture itself may run under the keys, its top in sight.
     const card = block.matches('.compare-item');
@@ -585,9 +608,69 @@ export function initFit() {
    * scrolled: a phone's address bar sliding away; moved then, it jumped from above the words to
    * under them under the learner's finger).
    */
+  /**
+   * The keys this step shows above Back / Next, whole or cut by them, and how much of each is in
+   * sight. Under the "More below" line a key shown whole stays whole, and a key cut by the keys that
+   * showed 48px or more (pressable, its words in sight) keeps 48px: a key cut through its words looks
+   * broken (round 19's lesson 8 step 2 at 360 × 740). Less than that was no key to press: the line
+   * says there is more in its place (the amber key keeps its top 12px, tests/e2e/fold.spec.ts).
+   */
+  const inSight = () => {
+    const edge = keysTop() - window.scrollY;
+    return [...(player?.querySelectorAll<HTMLElement>(CONTROLS) ?? [])]
+      .filter((key) => !key.closest('.player-nav, dialog, [hidden]') && key.getClientRects().length)
+      .map((key) => ({ key, box: key.getBoundingClientRect() }))
+      .filter(({ box }) => box.height > 0 && box.top >= 0 && box.top < edge - 0.5)
+      .map(({ key, box }) => {
+        const shown = edge - box.top;
+        if (box.bottom <= edge + 0.5) return { key, need: WHOLE };
+        const need = shown >= PRESSABLE * remPx() ? PRESSABLE * remPx() : 0;
+        return { key, need: key.matches(AMBER) ? Math.max(need, Math.min(shown, 12)) : need };
+      });
+  };
+  const stillInSight = (before: ReturnType<typeof inSight>) => {
+    const edge = keysTop() - window.scrollY;
+    return before.every(({ key, need }) => {
+      const box = key.getBoundingClientRect();
+      // A key shown whole stays whole (the picture's key may get smaller: placePicture fits it).
+      return need === WHOLE ? box.bottom <= edge + 0.5 : Math.min(box.bottom, edge) - box.top >= need - 0.5;
+    });
+  };
+  /**
+   * A phone's step with the Open key whose line 3, line 4, cookie line or picture waits under the
+   * keys as it opens: "More below" over them (src/scripts/more-below.ts shows and hides it, the
+   * words `data-more-short`). The bar grows upwards by that line, so the step fits again for it; when
+   * that pushes a key in sight under the keys the head gives way as on a short phone and the step's
+   * words stand a little closer (`is-snug`, `is-words-close`; a short phone's head has given way
+   * already), and when even that does not do, no line.
+   */
+  const moreFirst = (keepPlace: boolean) => {
+    if (!nav || !openSite || !window.matchMedia?.(PHONE).matches) return;
+    if (!phonePartsUnder(keysTop() - window.scrollY)) return;
+    const before = inSight();
+    const snug = player?.classList.contains('is-snug') ?? true;
+    nav.setAttribute('data-more-first', '');
+    nav.setAttribute('data-more-below', '');
+    fitAll(keepPlace);
+    if (stillInSight(before)) return;
+    player?.classList.add('is-snug', 'is-words-close');
+    fitAll(keepPlace);
+    if (stillInSight(before)) return;
+    player?.classList.remove('is-words-close');
+    if (!snug) player?.classList.remove('is-snug');
+    nav.removeAttribute('data-more-first');
+    nav.removeAttribute('data-more-below');
+    fitAll(keepPlace);
+  };
+
   const refit = (keepPlace = false) => {
-    player?.classList.remove('is-snug');
+    player?.classList.remove('is-snug', 'is-words-close');
     openTight(false);
+    // The phone's "More below" (moreFirst) is decided again, the step measured without it first.
+    if (nav?.hasAttribute('data-more-first')) {
+      nav.removeAttribute('data-more-first');
+      nav.removeAttribute('data-more-below');
+    }
     squeezeRows();
     if (!stuck()) {
       placedFor = '';
@@ -608,11 +691,17 @@ export function initFit() {
       player.classList.add('is-snug');
       fitAll(keepPlace);
     }
-    // A laptop (not a phone: there the lines may wait under the keys, the picture keeps its room).
-    if (openSite && !window.matchMedia?.(PHONE).matches && numberedWaits()) {
+    // Lines 3 and 4 closer, the cookie line after them; on a phone only where line 3 then stands
+    // whole above the keys (elsewhere the cookie line keeps its place, "More below" says the rest).
+    if (openSite && numberedWaits()) {
       openTight(true);
       fitAll(keepPlace);
+      if (window.matchMedia?.(PHONE).matches && !lineThreeUp()) {
+        openTight(false);
+        fitAll(keepPlace);
+      }
     }
+    moreFirst(keepPlace);
   };
 
   refit();

@@ -154,7 +154,7 @@ html.has-bottom-keys {
   background: var(--paper);
 }
 /* "More below: scroll down" (src/scripts/more-below.ts): a laptop's words column whose words run on
-   under the keys. The bar's own first row, not a key: screen readers skip it (they read the step). */
+   under the keys, or a phone's Open step whose lines 3 and 4 or picture wait under them. The bar's own first row, not a key: screen readers skip it (they read the step). */
 .player-nav[data-more-below]::before {
   content: '↓ ' attr(data-more);
   content: '↓ ' attr(data-more) / '';
@@ -169,6 +169,11 @@ html.has-bottom-keys {
 }
 .player-nav[data-more-below] {
   padding-top: 0.1rem;
+}
+/* A phone's step with the Open key (walkthrough round 19): the short words, one row at 320px. */
+.player-nav[data-more-first][data-more-below]::before {
+  content: '↓ ' attr(data-more-short);
+  content: '↓ ' attr(data-more-short) / '';
 }
 .player-nav .button {
   min-height: 3.6rem; /* 72px */
@@ -1048,6 +1053,17 @@ html.has-bottom-keys {
     margin-bottom: var(--s-2);
     font-size: 1.3rem;
   }
+  /* A phone's Open step making room for "More below" (fit.ts › moreFirst): the step's words and
+     the words to copy a little closer too, still an easy read. */
+  .player.is-words-close .step-text {
+    line-height: 1.4;
+  }
+  .player.is-words-close :is(.step-text > :last-child, .step-text > [data-step-way] > :last-child) {
+    margin-bottom: var(--s-3);
+  }
+  .player.is-words-close .prompt-text {
+    line-height: 1.3;
+  }
   /* The question and its answers closer: a long answer keeps one row where it can. */
   .player.is-tight .try-ask {
     line-height: 1.3;
@@ -1718,8 +1734,9 @@ main:has(> .player) {
 .open-then {
   margin: var(--s-2) 0 0;
 }
-/* A laptop where lines 3 and 4 would wait under Back / Next (src/scripts/fit.ts, `is-open-tight`;
-   round 13: lessons 8 and 11 at 1366 × 768): they stand closer, the cookie line after them. */
+/* Lines 3 and 4 would wait under Back / Next (src/scripts/fit.ts, `is-open-tight`; round 13: lessons
+   8 and 11 at 1366 × 768; a phone where it brings line 3 above them, round 19): they stand closer,
+   the cookie line after them. */
 .player.is-open-tight .open-site {
   line-height: 1.4;
 }
