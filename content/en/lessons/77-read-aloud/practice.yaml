@@ -13,10 +13,10 @@ check:
   - question: The phone reads too fast, and you can't follow. What do you do?
     answers:
       - text: Listen a few times in a row.
-        why: You can, but slowing it down is easier. Drag the slider left.
-      - text: Drag the slider in the player left.
+        why: You can, but slowing it down is easier. Press the speed button in the player.
+      - text: I press the speed button.
         right: true
-        why: Left is slower. Pick the speed that suits you.
+        why: Each press changes the speed. Pick the one that suits you.
       - text: Turn reading off altogether.
         why: No need to give up. Slow it down in the player.
   - question: On a bus, you want to listen to a letter from your bank. What do you do?
