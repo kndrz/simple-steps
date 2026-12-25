@@ -143,7 +143,7 @@ steps:
     text: |
       Paspauskite **Atidaryti copilot.com** ir užduokite tą patį klausimą.
 
-      Atsakė abi? Rinkitės tą, kurios atsakymą supratote iš karto.
+      Tik „Sign into Copilot“? Nieko nespauskite. Atsakė abi? Rinkitės tą, kurios atsakymą supratote iš karto.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: Viršuje apibrėžtas tas pats klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Nė vienas nepažymėtas – renkatės jūs.

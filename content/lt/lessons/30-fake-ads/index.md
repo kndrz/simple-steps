@@ -80,9 +80,9 @@ steps:
       alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
       marked: [Įklijuoti, Ctrl, V]
     tip: |
-      Matėte panašią? Aprašykite ją DI savais žodžiais ir paklauskite: „Ar tai sukčiai?“
-
       Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
+
+      Matėte panašią? Aprašykite ją DI savais žodžiais ir paklauskite: „Ar tai sukčiai?“
 
       Reklama veda į svetainę? Patikrinkite, ar jos nėra Lietuvos banko nelegalių svetainių sąraše: [lb.lt/illegalwww](https://www.lb.lt/illegalwww).
   - title: Kas būtų, jei paliktumėte numerį
