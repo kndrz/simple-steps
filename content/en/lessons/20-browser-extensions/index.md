@@ -18,7 +18,7 @@
 # Pictures: wordless drawings of a generic browser (public/media/shared/browser/).
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: "17dfb27b81c7", practice: "2c14662a0bbf"}
+translatedFrom: {lang: lt, source: "18952081c55a", practice: "2c14662a0bbf"}
 unverified: "Edge's words (Get, Allow, Add extension, Extensions, More actions, Remove from Microsoft Edge, Remove) come from Microsoft's help page (read 2026-12-22), not a real Edge screen; Chrome's words were read on the live store, Google's help pages and Chromium's string files"
 order: 20
 group: internet
