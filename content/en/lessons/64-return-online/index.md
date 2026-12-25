@@ -12,7 +12,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/return/*.svg). No shop is named.
 id: 64-return-online
 status: published
-translatedFrom: {lang: lt, source: "c535ad793c01", practice: "0dda6baafdfd"}
+translatedFrom: {lang: lt, source: "716cc4486141", practice: "0dda6baafdfd"}
 countryChecked: [short 4, step 1 tip, step 3 tip, step 4 tip]
 order: 262
 group: life
@@ -57,7 +57,7 @@ steps:
     kind: do
     away: true
     text: |
-      Tick the item, choose a reason and how you will send it. Then press the button at the bottom, such as “Submit” (1). You get an email with a confirmation and often a label. Keep the email.
+      Tick the item and how you will send it. Asked for a reason? The closest one will do. Then press the button at the bottom, such as “Submit” (1). You get an email with a confirmation and often a label. Keep the email.
     image:
       src: media/shared/return/return-form.svg
       alt: 'Two phones. In the form, the item and the first choice are ticked. 1: the blue button at the bottom is outlined. Then an email with a green tick and a barcode.'
