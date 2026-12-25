@@ -27,14 +27,14 @@ uses: [type-text]
 platforms: [android, iphone]
 short:
   - Atidarykite programėlę „Žemėlapiai“ ir paieškoje parašykite, kur norite nueiti.
-  - Paspauskite maršruto mygtuką ir pasirinkite automobilį, autobusą ar ėjimą pėsčiomis.
-  - Paspauskite pradžios mygtuką ir sekite nurodymus.
+  - 'Paspauskite maršruto mygtuką ir pasirinkite, kaip keliausite: automobiliu, autobusu ar pėsčiomis.'
+  - 'Paspauskite **Pradėti** („iPhone“ – žalią mygtuką) ir sekite nurodymus.'
   - Pirmą kartą išbandykite su vieta, kurią žinote.
 steps:
   - title: Taip telefonas rodo kelią
     kind: read
     text: |
-      Mėlynas taškas (1) – jūs, smeigtukas (2) – kur einate. Juostoje (3) – ką daryti dabar: „Po 100 m sukite į kairę“.
+      Mėlynas taškas (1) – tai jūs, raudonas smeigtukas (2) – kur einate. Juosta viršuje (3) rodo, ką daryti dabar, pvz., „Po 100 m sukite į kairę“.
     image:
       src: media/shared/maps/route.svg
       alt: 'Žemėlapis telefone, per jį eina mėlyna maršruto linija. 1 – mėlynas taškas maršruto pradžioje. 2 – raudonas smeigtukas jo gale. 3 – žalia juosta su posūkio rodykle.'
@@ -89,20 +89,24 @@ steps:
     away: true
     text: |
       Paspauskite **Pradėti**. Juostoje – pirmas nurodymas. Vietą žinote: ar jis teisingas?
+
+      Tada paspauskite ✕ apačioje kairėje ir grįžkite čia.
     image:
       src: media/shared/maps/start-android.svg
       alt: 'Maršrutas „Android“ telefone. Apibrėžtas mėlynas mygtukas su rodykle apačioje.'
       marked: [Pradėti]
-    tip: Norite baigti anksčiau? Paspauskite **Uždaryti** apačioje kairėje. Nuklydote? Programėlė pati randa naują kelią.
+    tip: Nuklydote? Programėlė pati randa naują kelią.
   - title: Pradėkite ir patikrinkite
     kind: do
     only: [iphone]
     away: true
     text: |
       Prie maršruto paspauskite žalią mygtuką. Juostoje – pirmas nurodymas. Vietą žinote: ar jis teisingas?
+
+      Tada apačioje paspauskite kortelę, baikite maršrutą ir grįžkite čia.
     image:
       src: media/shared/maps/start-iphone.svg
       alt: 'Maršrutai „iPhone“ telefone. Apibrėžtas žalias mygtukas su rodykle prie pirmo maršruto.'
-    tip: Norite baigti? Apačioje paspauskite kortelę ir baigkite maršrutą. Nuklydote? Programėlė pati randa naują kelią.
+    tip: Nuklydote? Programėlė pati randa naują kelią.
 ---
 Taip pat rasite kelią į naują vietą: pas gydytoją, į svečius ar į stotį.
