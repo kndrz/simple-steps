@@ -375,4 +375,3 @@ test('the lesson list: nothing on top on a first visit; once begun, "Next for yo
   await jump.click();
   await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
 });
-
