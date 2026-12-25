@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 86 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame telefone.
+check:
+  - question: Rytoj ryte reikia dažyti tvorą. Ką rašote paieškoje?
+    answers:
+      - text: Orai ir savo miestą.
+        right: true
+        why: Paieška parodys prognozę jūsų vietai.
+      - text: Tik žodį „rytoj“.
+        why: Taip rasite ne orus. Parašykite „orai“ ir miestą.
+      - text: Dažų pavadinimą.
+        why: Tai orų neparodys. Parašykite „orai“ ir miestą.
+  - question: Rytojaus 9 valandą po lietaus ženklu parašyta 80. Ką tai reiškia?
+    answers:
+      - text: Bus 80 laipsnių šilumos.
+        why: Ne, tai lietaus tikimybė. Tikėtina, kad lis.
+      - text: Lietus labai tikėtinas.
+        right: true
+        why: 80 iš 100 – greičiausiai lis. Pasiimkite skėtį.
+      - text: Lis 80 minučių.
+        why: Ne, tai tikimybė, ne trukmė.
+  - question: Prognozė po dešimties dienų rodo saulę. Ar planuojate iškylą tik pagal ją?
+    answers:
+      - text: Taip, prognozė visada teisinga.
+        why: Tolima prognozė dažnai keičiasi. Pasitikrinkite dieną prieš.
+      - text: Pasitikrinu dar kartą dieną prieš.
+        right: true
+        why: Rytojaus prognozė daug tikslesnė nei po dešimties dienų.
+      - text: Ne, orų prognozėmis netikiu.
+        why: Rytojaus prognozė dažniausiai pataiko. Pasitikrinkite dieną prieš.
