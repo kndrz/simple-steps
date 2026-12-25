@@ -1,0 +1,29 @@
+# The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
+check:
+  - question: Naujas telefonas klausia kodo. Kurį įvedate?
+    answers:
+      - text: Senojo telefono atrakinimo kodą.
+        right: true
+        why: Taip naujasis įsitikina, kad senasis tikrai jūsų.
+      - text: Banko kortelės PIN kodą, nes jis slaptas.
+        why: Kortelės kodo jokiam telefonui nereikia. Įveskite senojo telefono kodą.
+      - text: Bet kokį naują – telefonas naujas.
+        why: Naują kodą sukursite vėliau. Dabar reikia senojo telefono kodo.
+  - question: Perkėlimas rodo „liko 40 min.“, o jums reikia išeiti. Ką darote?
+    answers:
+      - text: Palieku abu šalia, prie įkroviklio.
+        right: true
+        why: Telefonai baigs patys. Svarbu, kad jie būtų šalia ir neišsikrautų.
+      - text: Pasiimu senąjį su savimi, naujasis palauks.
+        why: Atskirti telefonai perkėlimą nutrauks. Palikite juos šalia.
+      - text: Išjungiu naująjį ir pradėsiu rytoj iš naujo.
+        why: Gaila darbo – geriau leiskite baigti. Palikite abu prie įkroviklio.
+  - question: Viskas persikėlė. Kada ištrinate senąjį telefoną?
+    answers:
+      - text: Po kelių savaičių, kai viskas tikrai yra.
+        right: true
+        why: Kartais kažko pasigendama vėliau. Senasis – jūsų atsarginė kopija.
+      - text: Iškart, kad niekas nepasinaudotų.
+        why: Dar palaukite – patikrinkite, ar naujajame tikrai yra viskas.
+      - text: Niekada, telefoną išmetu kaip yra.
+        why: Prieš atiduodami ar išmesdami jį išvalykite – jame jūsų duomenys.
