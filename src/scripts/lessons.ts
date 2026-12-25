@@ -96,18 +96,24 @@ function render(data: ProgressData) {
 /**
  * Opened at a card (`#lesson-<id>`, from a lesson's "Lessons" key or the "Next for you" link at the
  * top): the browser shows the card's top; on a short phone a long card's "Continue" can still be
- * under the screen's edge. Then the key's bottom comes into view instead.
+ * under the screen's edge. Then the key's bottom comes into view instead (the card's title may go
+ * above the edge: a card taller than the screen cannot show both, and the key is the way on). On
+ * opening, after the browser's own jump to the card, which would undo an earlier scroll.
  */
 function revealKey() {
   const card = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
   if (!card?.matches('.lesson-card')) return;
   const go = card.querySelector<HTMLElement>('[data-go]:not([hidden])');
-  if (go && go.getBoundingClientRect().bottom > window.innerHeight) go.scrollIntoView({ block: 'end' });
+  const below = go ? go.getBoundingClientRect().bottom - window.innerHeight : 0;
+  // A little room under it, for its shadow edge.
+  if (below > 0) window.scrollBy(0, Math.ceil(below) + 12);
 }
 
 if (list) {
   render(progressStore().get());
-  revealKey();
+  const afterJump = () => requestAnimationFrame(() => requestAnimationFrame(revealKey));
+  if (document.readyState === 'complete') afterJump();
+  else window.addEventListener('load', afterJump, { once: true });
   window.addEventListener('hashchange', revealKey);
   onProgressChange(() => render(progressStore().get()));
   syncInBackground(render);

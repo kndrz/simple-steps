@@ -355,10 +355,11 @@ test('"Lessons" on a step opens the list at that lesson\'s card, its "Continue" 
   const card = page.locator(`[data-lesson-id="${guide}"]`);
   await expect(card).toBeInViewport();
   await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
-  // The first iPhone SE: a long card's "Continue" is in view too, not under the screen's edge.
-  await page.setViewportSize({ width: 320, height: 568 });
+  // A phone lower than the card: its "Continue" is in view too, not under the screen's edge.
+  await page.setViewportSize({ width: 320, height: 400 });
   await page.goto(`${guideUrl}2/`);
   await page.locator('.player-bar a').first().click();
+  expect((await card.boundingBox())!.height, 'the card is taller than the screen').toBeGreaterThan(400);
   await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
 });
 
