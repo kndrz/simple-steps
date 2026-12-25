@@ -228,8 +228,8 @@ export const STEP_MOVES: readonly StepMove[] = [
     ],
   },
   // Batch 6, second half (2026-12-24): lessons 23 and 20 rewritten whole. Lesson 23 had 11 steps after
-  // 2026-12-devices-23; now 5 (3 on each device).
-  { id: '2026-12-rework-23', lesson: '23-type-text', removed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], inserted: [1, 2, 3, 4, 5] },
+  // 2026-12-devices-23; now 6, 4 on each device (the practice first).
+  { id: '2026-12-rework-23', lesson: '23-type-text', removed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], inserted: [1, 2, 3, 4, 5, 6] },
   { id: '2026-12-rework-20', lesson: '20-browser-extensions', removed: [1, 2, 3, 4, 5, 6, 7, 8, 9], inserted: [1, 2, 3] },
 ];
 

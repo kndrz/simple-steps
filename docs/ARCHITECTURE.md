@@ -157,8 +157,8 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
   "Where do I start?" (`whereWalk`) and the checks the build and `lessons:check` share
   (`curriculumIssues`). [CURRICULUM.md](CURRICULUM.md) explains the model.
 - **`src/lib/start.ts`** (pure) is how a newcomer starts: the lesson whose practice "Start here"
-  opens at step 1 (`firstTry`: the one `start.first` names; left out, none, and "Start here" opens
-  the start question) and the tasks of the start question (`startChoices`), each checked at build
+  opens at step 1 (`firstTry`: `start.first`, else the first lesson of the walking order that opens
+  with its practice) and the tasks of the start question (`startChoices`), each checked at build
   time with the reason when it cannot be.
 - **`src/lib/progress/devices.ts`** (pure) holds steps per device: each device's step list
   (`deviceSteps`, `variantsOf`), which device a learner is on (`deviceFor`: the address, else the

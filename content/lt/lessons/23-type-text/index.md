@@ -10,13 +10,13 @@
 #   kai kuri „Android“ klaviatūra lietuviškas raides gali rodyti ir atskiroje eilutėje viršuje.
 # - Kompiuteryje: „Backspace“ (virš „Enter“), „Mac“ – „delete“; lietuviška kompiuterio klaviatūra raides
 #   ą č ę ė į š ų ū ž turi skaičių eilutėje.
-# - 2026-12-24, perrašyta („See, Do, Your own, Test“): 9 įrašai → 3 žingsniai. 2 žingsnis: prompt: su
-#   klavišu „Kopijuoti“ ir field: be open: (įklijuojama ir taisoma pačiame puslapyje, away: none).
-#   3 žingsnis: Anos klausimas – tekste, ne example: (do žingsniui reikia paveikslėlio, o example: ir
-#   paveikslėlis kartu negalimi: taisyklės kind ir example).
-# - 2026-12-25 (sujungus su main): 2 ir 3 žingsniai – po du variantus, telefonams ir kompiuteriams (only:), kad
-#   kompiuterio klavišai nesimatytų telefone (apžvalga, 23 ratas, A8). Visi įrenginiai rašo pamokos puslapyje,
-#   tad atskiro „Mac“ ar „Chromebook“ kelio nereikia.
+# - 2026-12-24, perrašyta („See, Do, Your own, Test“). 1 žingsnis – „Išbandykite“ (practiceFirst: „Pradėkite čia“
+#   atveria jį iš karto, sprendimas 010). Taisymo žingsnis: prompt: su klavišu „Kopijuoti“ ir field: be open:
+#   (įklijuojama ir taisoma pačiame puslapyje, away: none). Atsakymo žingsnis: Anos klausimas – tekste, ne
+#   example: (do žingsniui reikia paveikslėlio, o example: ir paveikslėlis kartu negalimi: taisyklės kind ir example).
+# - 2026-12-25 (sujungus su main): taisymo ir atsakymo žingsniai – po du variantus, telefonams ir kompiuteriams
+#   (only:), kad kompiuterio klavišai nesimatytų telefone (apžvalga, 23 ratas, A8). Visi įrenginiai rašo pamokos
+#   puslapyje, tad atskiro „Mac“ ar „Chromebook“ kelio nereikia.
 # Visi paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/basics/), be žodžių.
 id: 23-type-text
 status: published
@@ -27,6 +27,7 @@ title: Rašykite ir taisykite žinutę
 summary: Pataisykite vieną klaidingą žodį neperrašydami visos žinutės ir parašykite trumpą atsakymą.
 minutes: 3
 recipe: how-to
+practiceFirst: true
 level: start
 teaches: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
@@ -44,6 +45,9 @@ explain:
     - Mirksintis brūkšnelis – rašiklio galiukas. Raidės atsiranda ten.
     - Klaidingą žodį ištrinate ir parašote iš naujo. Visa kita lieka, kaip buvo.
 steps:
+  - title: Pasipraktikuokite pavyzdinėje žinučių programėlėje
+    kind: do
+    text: Išbandykite iš karto, pavyzdinėje žinučių programėlėje.
   - title: Klaida ir pataisymas
     kind: read
     text: Klaidą taisote vietoje. Pataisomas vienas žodis, visa kita lieka.

@@ -3,8 +3,7 @@
  *
  * - **The first try.** "Start here" on home opens one lesson at its step 1, a practice to try at
  *   once (`practiceFirst: true`): a first right answer within a minute, before any reading
- *   (decision 010). `start.first` names it; left out, there is none: "Start here" opens the start
- *   question (or the first lesson), never a practice-first lesson picked from the walk.
+ *   (decision 010). `start.first` names it; left out, the first such lesson of the walking order.
  * - **The start question**, "What do you want to do?" (`/start/`): up to four tasks, each the key
  *   of its words in locales/<lang>.json and the lesson it opens (`start.choices`).
  *
@@ -37,19 +36,19 @@ function notAFirstTry(lesson: StartLesson): string | undefined {
 }
 
 /**
- * The lesson "Start here" opens at step 1 for a newcomer in one language: the one `start.first`
- * names. Undefined when the line is left out: "Start here" then opens the start question, or the
- * first lesson. No fallback to the first practice-first lesson of the walk: that could be any
- * lesson far down the path. Throws when `start.first` names a lesson that cannot be it, saying why.
+ * The lesson "Start here" opens at step 1 for a newcomer in one language: `start.first`, else the
+ * first lesson of the walking order that can be it. Undefined when none can: "Start here" then
+ * opens the start question, or the first lesson, as before. `lessons`: the walking order.
+ * Throws when `start.first` names a lesson that cannot be it, saying why.
  */
 export function firstTry<L extends StartLesson>(start: Start, lessons: readonly L[], lang: string): L | undefined {
   const named = start?.first;
-  if (!named) return undefined;
+  if (!named) return lessons.find((l) => notAFirstTry(l) === undefined);
   const lesson = lessons.find((l) => l.slug === named);
   const why = lesson ? notAFirstTry(lesson) : `there is no such lesson in content/${lang}/ (nor in a language it falls back to)`;
   if (why) {
     throw new Error(
-      `site.config.yaml: start.first is "${named}", but in ${lang} ${why}. Name a published lesson that opens with its practice, or leave start.first out: "Start here" then opens the start question (docs/FORKING.md, "The start question")`,
+      `site.config.yaml: start.first is "${named}", but in ${lang} ${why}. Name a published lesson that opens with its practice, or leave start.first out for the first one of the walking order (docs/FORKING.md, "The start question")`,
     );
   }
   return lesson;

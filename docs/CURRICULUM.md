@@ -119,15 +119,15 @@ device**, before any lesson uses them, each with a practice screen first (decisi
 
 | Lesson | Teaches | Its practice (`screen: messages`) | Then for real |
 |---|---|---|---|
-| 23 Type and fix a message | `type-text` | no practice screen: real boxes on the page (`field:`) | fix one word in a pasted sentence, then write a reply |
+| 23 Type and fix a message | `type-text` | press the box, type, fix a swapped letter, send | real boxes on the page (`field:`): fix one word in a pasted sentence, then write a reply |
 | 24 Take a photo and send it | `take-photo` | the camera key, the round button, keep it, send | the camera app, zoom in with two fingers, send from a chat |
 | 25 Copy and paste | `copy-paste` | hold a message, Copy, hold the box, Paste | a message into a note, then only a part of it |
 | 31 Take a screenshot | `screenshot` | no practice screen: the page itself is the screen to copy | the learner's own phone or computer, then the copy shown on the page (`proof: true`) |
 | 27 Make the words on your phone bigger | `text-size` | on `screen: settings`: the line about the screen, the text size, which way the slider goes | Settings on the learner's own phone: search (Android) or two lines (iPhone), then the slider |
 
-- **Where "Start here" begins.** The start question, "What do you want to do?": `site.config.yaml`
-  names no `start.first` since lesson 23 lost its practice screen (2026-12-24). A fork may name a
-  lesson that opens with its practice ([DESIGN.md](DESIGN.md#screens), "Start here: try it").
+- **Where "Start here" begins.** Lesson 23's practice is the first thing a newcomer does: the big
+  key on home opens its step 1 (`start.first` in `site.config.yaml`), a first right answer within a
+  minute, before reading anything ([DESIGN.md](DESIGN.md#screens), "Start here: try it").
 - **The order:** typing first, everything else needs it; the photo next, it needs only a press;
   copy and paste last, it needs a press and hold and a drag, the gestures beginners find hardest.
   An eye-tracking study saw people unable to tell a short press from a long one

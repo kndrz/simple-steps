@@ -5,14 +5,14 @@
 # - Letters with marks (é, ñ…) on a phone's keyboard: touch and hold the plain letter (Gboard Help, same page;
 #   iPhone: hold the letter, read 2026-12-24 on the source language's help pages). Not tried on a real phone.
 # - On a computer: Backspace (above Enter); on a Mac it is called delete.
-# - 2026-12-24, rewritten (See, Do, Your own, Test): 9 entries → 3 steps. Step 2: prompt: with its Copy key and
-#   field: without open: (pasted and fixed on the lesson's own page, away: none). Step 3: Ana's question is in the
-#   text, not in example: (a do step needs a picture, and example: and a picture cannot go together: rules kind
-#   and example).
-# - 2026-12-25 (merged with main): steps 2 and 3 have two versions each, for phones and for computers (only:), so
-#   a computer's keys never show on a phone (review round 23, A8). Every device types on the lesson's page, so
-#   a Mac or a Chromebook needs no path of its own.
-# Translating: use a word of your language with a typo the learner can see; step 3's letter is one your
+# - 2026-12-24, rewritten (See, Do, Your own, Test). Step 1 is the Try it (practiceFirst: "Start here" opens it at
+#   once, decision 010). The fix step: prompt: with its Copy key and field: without open: (pasted and fixed on the
+#   lesson's own page, away: none). The reply step: Ana's question is in the text, not in example: (a do step needs
+#   a picture, and example: and a picture cannot go together: rules kind and example).
+# - 2026-12-25 (merged with main): the fix and reply steps have two versions each, for phones and for computers
+#   (only:), so a computer's keys never show on a phone (review round 23, A8). Every device types on the lesson's
+#   page, so a Mac or a Chromebook needs no path of its own.
+# Translating: use a word of your language with a typo the learner can see; the reply step's letter is one your
 #   language's keyboard hides under a plain letter. Without such letters, drop that sentence.
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
@@ -25,6 +25,7 @@ title: Type and fix a message
 summary: Fix one wrong word without typing the whole message again, and write a short reply.
 minutes: 3
 recipe: how-to
+practiceFirst: true
 level: start
 teaches: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
@@ -42,6 +43,9 @@ explain:
     - The blinking line is the tip of your pen. Letters appear there.
     - You delete the wrong word and write it again. The rest stays as it was.
 steps:
+  - title: Practise on a sample messages app
+    kind: do
+    text: Try it right away, on a sample messages app.
   - title: A mistake and its fix
     kind: read
     text: You fix a mistake where it is. One word is fixed, the rest stays.
