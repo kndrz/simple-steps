@@ -11,7 +11,7 @@
 # The app screens are wordless drawings shared by every language (media/shared/maps/).
 id: 39-find-way
 status: published
-translatedFrom: {lang: lt, source: "553361fac0d5", practice: "420fd239a68f"}
+translatedFrom: {lang: lt, source: "47f625b08f1b", practice: "420fd239a68f"}
 order: 155
 group: life
 reviewed: 2026-12-24
