@@ -4,29 +4,31 @@
 check:
   - question: In the photo, even you cannot read the number on the label. Do you send it to AI?
     answers:
-      - text: No. I take it again, closer and in more light.
-        right: true
-        why: What you cannot read, AI often cannot read either. A sharp photo gives a more exact answer.
       - text: Yes. AI can read it.
         why: AI may guess, and a guess may be the wrong part. Take the photo again.
       - text: Yes, but I zoom in first.
         why: Zooming in only makes the blur bigger. Take it again, closer and in more light.
+      - text: No. I take it again, closer and in more light.
+        right: true
+        why: What you cannot read, AI often cannot read either. A sharp photo gives a more exact answer.
   - question: AI gave you the number of the part. What do you do before you order it?
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
     answers:
-      - text: I compare it with the number on the old part.
-        right: true
-        why: Look-alike parts often get mixed up. The number on the old part is the real one.
       - text: I order it at once.
         why: AI can be wrong. The wrong part costs money and time.
       - text: I buy the cheapest one that looks the same.
         why: Looking the same does not mean it fits. Go by the number on the old part.
+      - text: I compare it with the number on the old part.
+        right: true
+        why: Look-alike parts often get mixed up. The number on the old part is the real one.
   - question: AI suggests you unscrew the burner of a gas boiler yourself. What do you do?
     answers:
+      - text: I unscrew it. It is clearly written.
+        why: AI can be wrong, and with gas a mistake is dangerous. Call a technician.
       - text: I call a technician.
         right: true
         why: Do not repair gas or electrics yourself. A mistake here can be dangerous.
-      - text: I unscrew it. It is clearly written.
-        why: AI can be wrong, and with gas a mistake is dangerous. Call a technician.
+      - text: I ask AI how to do it safely.
+        why: With gas, a mistake is dangerous even with detailed instructions. Call a technician.
