@@ -13,6 +13,7 @@ forks should read **Changed** and **Removed** before pulling).
 ### Changed
 - Under a lesson step the footer starts further down, so its language links no longer sit right under Back / Next.
 - Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
+- Check yourself answers no longer give themselves away: in 36 questions the right answer was much longer than the wrong ones, and in 6 it was the only one naming a button. The answers are rewritten in Lithuanian and English, and `lessons:check` now hints at both (`answerTells`).
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
 - **Lesson 22** also recognises ads grouped under one label above several results (Google's "Sponsored
@@ -108,6 +109,8 @@ forks should read **Changed** and **Removed** before pulling).
 - Lessons 26, 28 and 38 on the smallest phone (320×568): the Copy key is in sight above Back / Next again. How to
   paste moved into line 3 under the Open key, and in lesson 38 the address check moved to the tip.
 - Lesson 38 step 2 on a laptop (1366×768): line 3 and the way back fit above Back / Next. The Mac's Cmd key moved to the tip.
+- Lesson 38 step 2 on a 1280×720 laptop: the way back fits above Back / Next too. The question to copy is one line
+  shorter ("Is this shop real?" in front of the shop's words).
 - On a step that asks for the device (a step's address with no device in it, such as lesson 5 step 2),
   **Stuck?** › **How do I take a screenshot?** opens the screenshot lesson for the learner's device and its
   end leads back to that step, as on any other step; it used to open the lesson's first page with no way
