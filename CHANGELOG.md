@@ -12,9 +12,6 @@ forks should read **Changed** and **Removed** before pulling).
 
 ### Changed
 - Under a lesson step the footer starts further down, so its language links no longer sit right under Back / Next.
-- Lesson 31 (take a screenshot) has a Chromebook version (Ctrl and the show windows key, then Ctrl and V), so a detour from a Chromebook
-  no longer lands on the lesson's cover. Its own "Stuck?" asks the AI in words instead of asking for a screenshot, and the
-  "Stuck?" sheet's screenshot keys name a Chromebook's too.
 - Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
