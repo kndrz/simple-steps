@@ -9,6 +9,7 @@ import {
   type LessonState,
   lessonToContinue,
   lessonView,
+  factsById,
   nextLessonId,
   progressGroups,
   underWay,
@@ -211,5 +212,18 @@ describe("next lesson passes over lessons for none of the learner's devices (jou
   it('a lesson under way is never passed over', () => {
     const p = { p: { seenSteps: [1], updatedAt: at(5) } };
     expect(nextLessonId(walk, p, finished, undefined, (id) => phoneOnly.has(id))).toBe('p');
+  });
+});
+
+describe('the lists read the devices a lesson is for (review of 224, M1)', () => {
+  it('factsById keeps platforms, so "next for you" can pass over a lesson', () => {
+    const facts = factsById(
+      JSON.stringify([
+        { id: 'p', steps: 3, ticks: [], platforms: ['android', 'iphone'] },
+        { id: 'a', steps: 2, ticks: [] },
+      ]),
+    );
+    expect(facts.get('p')?.platforms).toEqual(['android', 'iphone']);
+    expect(facts.get('a')?.platforms).toBeUndefined();
   });
 });
