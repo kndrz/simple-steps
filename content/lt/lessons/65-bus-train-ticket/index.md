@@ -24,10 +24,10 @@ recipe: how-to
 level: everyday
 teaches: [travel-ticket]
 skills: {travel-ticket: Nusipirkti autobuso ar traukinio bilietą internetu}
-platforms: [android, iphone]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Atidarykite vežėjo svetainę ar programėlę.
-  - Įrašykite, iš kur ir kur važiuojate ir kurią dieną, tada paspauskite paiešką.
+  - Atidarykite traukinių ar autobusų bendrovės svetainę ar programėlę.
+  - Įrašykite, iš kur ir į kur važiuojate ir kurią dieną, tada paspauskite paiešką.
   - Pasirinkite laiką ir, jei turite, nuolaidą. Sumokėkite.
   - Bilietas ateis laišku. Kelionėje parodykite jį telefone.
   - Traukinių bilietai – ltglink.lt ar programėlėje „LTG Link“, autobusų – autobusubilietai.lt.
@@ -38,7 +38,7 @@ country:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Bilietą galite nusipirkti telefone iš anksto, be eilės prie kasos. Kelionėje jį parodysite telefono ekrane.
+    text: Bilietą galite nusipirkti telefone ar kompiuteryje iš anksto, be eilės prie kasos. Kelionėje jį parodysite telefono ekrane.
     image:
       src: media/shared/ticket/ticket-idea.svg
       alt: 'Telefonas su bilietu: kelionės kryptis ir kvadratinis brūkšninis kodas. Rodyklė veda į autobusą.'
@@ -46,11 +46,11 @@ steps:
     kind: do
     away: true
     text: |
-      Atidarykite vežėjo svetainę ar programėlę. Įrašykite, iš kur ir kur važiuojate (1), ir dieną (2). Paspauskite mygtuką su didinamuoju stiklu (3).
+      Atidarykite traukinių ar autobusų bendrovės svetainę ar programėlę. Įrašykite, iš kur ir į kur važiuojate (1), ir dieną (2). Paspauskite mygtuką su didinamuoju stiklu (3).
     image:
       src: media/shared/ticket/ticket-search.svg
       alt: 'Du telefonai. 1 – apibrėžti du laukeliai su vietos ženklu. 2 – laukelis su kalendoriaus ženklu. 3 – mėlynas mygtukas su didinamuoju stiklu. Paskui – reisų sąrašas.'
-    tip: Traukinių bilietai parduodami ltglink.lt ir programėlėje „LTG Link“, autobusų – autobusubilietai.lt ir programėlėje „Autobusų bilietai“.
+    tip: Pirkite pačios bendrovės ar autobusų stoties svetainėje, ne per reklamą paieškoje. Traukinių bilietai – ltglink.lt ir programėlė „LTG Link“, autobusų – autobusubilietai.lt ir programėlė „Autobusų bilietai“.
   - title: Pasirinkite reisą
     kind: do
     away: true
@@ -64,10 +64,11 @@ steps:
     kind: do
     away: true
     text: |
-      Įrašykite el. paštą, pasirinkite, kaip mokėsite, ir paspauskite mokėjimo mygtuką (1). Bilietas ateis laišku. Kelionėje parodykite jo kodą (2).
+      Įrašykite el. paštą, pasirinkite, kaip mokėsite, ir paspauskite mokėjimo mygtuką (1). Gali atsiverti banko puslapis: patvirtinkite ir grįšite atgal. Bilietas ateis laišku. Kelionėje parodykite jo kodą (2).
     image:
       src: media/shared/ticket/ticket-pay.svg
       alt: 'Du telefonai. 1 – mokėjimo ekrane apibrėžtas mėlynas mygtukas apačioje. 2 – bilieto ekrane apibrėžtas kvadratinis brūkšninis kodas.'
-    tip: Bijote, kad telefonas išsikraus? Bilietą galite ir atsispausdinti.
+    tip: Pirkote kompiuteriu ar bijote, kad telefonas išsikraus? Laišką su bilietu atsidarykite telefone arba bilietą atsispausdinkite.
+    warning: Puslapio su kortelės numeriu ar banko kodais niekam nesiųskite, net DI.
 ---
-Pakeisti ar grąžinti bilietą dažniausiai galima toje pačioje svetainėje ar programėlėje, kur jį pirkote.
+Laiško su bilietu nėra? Pažiūrėkite aplanke „Šlamštas“. Pakeisti ar grąžinti bilietą dažniausiai galima ten, kur jį pirkote.

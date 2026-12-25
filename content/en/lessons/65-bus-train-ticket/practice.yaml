@@ -21,8 +21,8 @@ check:
         why: You may have to prove the discount with a document.
       - text: Only my phone. The discount is already on the ticket.
         why: The ticket says discount, but the document proves it.
-      - text: Some cash, to pay the inspector extra if needed.
-        why: Better take the document. Then you won't have to pay extra.
+      - text: Some cash, to buy a full-price ticket if needed.
+        why: That works, but costs more. Take the document.
   - question: After paying, you notice you chose the wrong day. What do you do?
     answers:
       - text: I travel the next day with the same ticket.

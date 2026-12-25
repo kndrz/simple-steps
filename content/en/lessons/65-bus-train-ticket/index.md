@@ -11,7 +11,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/ticket/*.svg).
 id: 65-bus-train-ticket
 status: published
-translatedFrom: {lang: lt, source: "eb7c4fac6e26", practice: "d38ca65ce3a4"}
+translatedFrom: {lang: lt, source: "c58351324921", practice: "4374c4c5b6a3"}
 countryChecked: [short 5, step 2 tip]
 order: 264
 group: life
@@ -23,9 +23,9 @@ recipe: how-to
 level: everyday
 teaches: [travel-ticket]
 skills: {travel-ticket: Buy a bus or train ticket online}
-platforms: [android, iphone]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Open the carrier's website or app.
+  - Open the railway's or the bus company's website or app.
   - Type where you travel from and to and on which day, then press search.
   - Choose a time and, if you have one, a discount. Pay.
   - The ticket comes by email. On the way, show it on your phone.
@@ -37,7 +37,7 @@ country:
 steps:
   - title: Why it helps
     kind: read
-    text: You can buy the ticket on your phone ahead of time, with no queue at the ticket office. On the way, you show it on the phone's screen.
+    text: You can buy the ticket on your phone or computer ahead of time, with no queue at the ticket office. On the way, you show it on the phone's screen.
     image:
       src: media/shared/ticket/ticket-idea.svg
       alt: 'A phone with a ticket: the route and a square barcode. An arrow leads to a bus.'
@@ -45,11 +45,11 @@ steps:
     kind: do
     away: true
     text: |
-      Open the carrier's website or app. Type where you travel from and to (1), and the day (2). Press the key with a magnifying glass (3).
+      Open the railway's or the bus company's website or app. Type where you travel from and to (1), and the day (2). Press the key with a magnifying glass (3).
     image:
       src: media/shared/ticket/ticket-search.svg
       alt: 'Two phones. 1: two boxes with a place sign are outlined. 2: a box with a calendar sign. 3: a blue key with a magnifying glass. Then a list of departures.'
-    tip: Buy on the railway's or the bus company's own website or app, or the bus station's. Then you know the ticket is real.
+    tip: Buy on the company's own website or app, or the bus station's, not through an ad in the search results. Then you know the ticket is real.
   - title: Choose a departure
     kind: do
     away: true
@@ -63,10 +63,11 @@ steps:
     kind: do
     away: true
     text: |
-      Type your email, choose how to pay and press the pay key (1). The ticket comes by email. On the way, show its code (2).
+      Type your email, choose how to pay and press the pay key (1). Your bank's page may open: confirm, and you come back. The ticket comes by email. On the way, show its code (2).
     image:
       src: media/shared/ticket/ticket-pay.svg
       alt: 'Two phones. 1: on the payment screen, the blue key at the bottom is outlined. 2: on the ticket screen, the square barcode is outlined.'
-    tip: Worried your phone runs out of battery? You can print the ticket too.
+    tip: Bought it on a computer, or worried your phone runs out of battery? Open the email with the ticket on your phone, or print the ticket.
+    warning: Never send anyone a page with your card number or bank codes, not even AI.
 ---
-You can usually change or refund the ticket on the same website or app where you bought it.
+No email with the ticket? Look in the Spam folder. You can usually change or refund the ticket where you bought it.

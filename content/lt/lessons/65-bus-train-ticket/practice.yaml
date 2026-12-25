@@ -21,8 +21,8 @@ check:
         why: Nuolaidą gali tekti įrodyti dokumentu.
       - text: Tik telefoną. Nuolaida jau įrašyta biliete.
         why: Biliete parašyta nuolaida, bet ją įrodo dokumentas.
-      - text: Pinigų, kad prireikus primokėčiau kontrolieriui.
-        why: Geriau pasiimkite dokumentą. Tada primokėti nereikės.
+      - text: Pinigų, kad prireikus nusipirkčiau bilietą be nuolaidos.
+        why: Galima, bet brangiau. Pasiimkite dokumentą.
   - question: Jau sumokėję pastebėjote, kad pasirinkote ne tą dieną. Ką darote?
     answers:
       - text: Važiuoju kitą dieną su tuo pačiu bilietu.
