@@ -10,7 +10,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "604200c24808", practice: "74938fa99645"}
+translatedFrom: {lang: lt, source: "560196a000b1", practice: "74938fa99645"}
 order: 23
 group: device
 title: Type in a box
@@ -100,10 +100,11 @@ steps:
     only: [chromebook]
     away: true
     text: |
-      Now for real. Open your email and press Compose (1). An empty message opens: you will type in it.
+      Now for real. In the browser, open Gmail or your own email and press Compose (1). An empty message opens: you will type in it.
     image:
       src: media/shared/basics/computer-compose-chromebook.svg
       alt: 'A computer screen with email open in the browser. At the top left, a button with a pencil, circled and marked 1. On the right, a list of emails.'
+    tip: Not Gmail? Look for a New message button or a pencil.
   - title: Type a short list
     kind: do
     only: [android, iphone]

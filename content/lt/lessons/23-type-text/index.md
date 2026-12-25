@@ -97,10 +97,11 @@ steps:
     only: [chromebook]
     away: true
     text: |
-      Dabar tikrai. Atidarykite savo el. paštą ir paspauskite „Rašyti“ (1). Atsivers tuščias laiškas: jame ir rašysite.
+      Dabar tikrai. Naršyklėje atidarykite „Gmail“ ar kitą savo el. paštą ir paspauskite „Rašyti“ (1). Atsivers tuščias laiškas: jame ir rašysite.
     image:
       src: media/shared/basics/computer-compose-chromebook.svg
       alt: 'Kompiuterio ekranas, naršyklėje atidarytas el. paštas. Kairėje viršuje apibrėžtas mygtukas su pieštuku, pažymėtas 1. Dešinėje – laiškų sąrašas.'
+    tip: Ne „Gmail“? Ieškokite mygtuko „Naujas laiškas“ arba pieštuko.
   - title: Parašykite trumpą sąrašą
     kind: do
     only: [android, iphone]
