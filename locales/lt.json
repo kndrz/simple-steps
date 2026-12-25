@@ -132,7 +132,14 @@
     "hint": "Kiekviename įrenginyje žingsniai šiek tiek skiriasi.",
     "stepsFor": "Žingsniai skirti: {device}",
     "other": "Ne jūsų įrenginys? Pasirinkite kitą",
-    "here": "Čia buvote praėjusį kartą"
+    "here": "Čia buvote praėjusį kartą",
+    "remember": "Jūsų atsakymą įsiminsime šiame įrenginyje, tad kitos pamokos to nebeklaus. Pakeisti galėsite bet kurioje pamokoje.",
+    "seems": "Panašu, kad šį puslapį skaitote įrenginyje: {device}.",
+    "howTo": {
+      "title": "Nežinote, kurį turite?",
+      "phones": "„iPhone“ ir „iPad“ ant nugarėlės turi obuolio ženklą. Visi kiti telefonai ir planšetės („Samsung“, „Xiaomi“, „Motorola“, „Pixel“ ir daugelis kitų) yra „Android“.",
+      "computers": "„Mac“ kompiuterio ekrano viršuje kairėje yra obuolio ženklas. Ant „Chromebook“ dangtelio ar po ekranu dažniausiai parašyta „Chromebook“. Dauguma kitų kompiuterių yra „Windows“: ekrano apačioje yra mygtukas su keturiais langeliais."
+    }
   },
   "player": {
     "practiceCode": {

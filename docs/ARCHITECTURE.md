@@ -160,8 +160,10 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 - **`src/lib/progress/devices.ts`** (pure) holds steps per device: each device's step list
   (`deviceSteps`, `variantsOf`), which device a learner is on (`deviceFor`: the address, else the
   steps already seen) and what they see counted over that list (`viewFor`: "Step 4 of 5", where to
-  continue, finished). Pages hand the lists to the browser scripts as `data-variants`; nothing about
-  the device is stored.
+  continue, finished). Pages hand the lists to the browser scripts as `data-variants`.
+  **`src/lib/progress/my-device.ts`** keeps the device a learner pressed on "Which device do you
+  have?" (one phone, one computer, in localStorage); **`src/scripts/my-device.ts`** sends a page that
+  would ask again straight to that device's page (decision 011).
 - **`src/lib/practice.ts`** is the model of `practice.yaml`: the look-alike screens (browser,
   search, app-store, phone-home, settings, messages) with their parts, fields and states, the tasks
   (press or hold, type, choose) and the "Check yourself" questions, whose answers it mixes by the
