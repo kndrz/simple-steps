@@ -45,7 +45,7 @@ steps:
       alt: 'Du telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su vietos ženklu.'
       marked: [didinamąjį stiklą]
       unmarked: {Nustatymai: earlier}
-    tip: Paieška nieko nerado? „Samsung“ telefone atidarykite **Nustatymai**, tada **Google** ir **Find Hub**. Kitame telefone parašykite „pamest“ arba „rasti“.
+    tip: Paieška nieko nerado? „Samsung“ telefone atidarykite **Nustatymai**, tada **Google**, **Visos paslaugos** ir **Find Hub**. Kituose telefonuose parašykite „pamest“ arba „rasti“.
   - title: Įjunkite telefono paiešką
     kind: do
     only: [android]
