@@ -20,8 +20,8 @@
  *   BASE=https://example.org npm run ux:walk              a deployed site instead of dist/
  *
  * Writes .cache/ux-walk/<profile>/ (screenshots of every flagged screen, log.json) and
- * .cache/ux-walk/summary.md. If the pinned Playwright browser is missing, set PW_CHROMIUM to a
- * Chromium binary.
+ * .cache/ux-walk/summary.md, where one problem met on many screens is one line with its places. If the
+ * pinned Playwright browser is missing (a cloud container), set PW_CHROMIUM=/opt/pw-browsers/chromium.
  */
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -57,25 +57,24 @@ const PROFILES = {
 const names = opt.profile ?? Object.keys(PROFILES);
 for (const n of names) if (!PROFILES[n]) throw new Error(`unknown profile ${n}; known: ${Object.keys(PROFILES).join(', ')}`);
 
-let server;
-let base = process.env.BASE?.replace(/\/$/, '');
-if (!base) {
-  const port = 4329;
-  server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(port), '--ignore-lock'], { stdio: 'ignore' });
-  base = `http://127.0.0.1:${port}`;
-  for (let i = 0; ; i++) {
-    try {
-      if ((await fetch(`${base}/`)).ok) break;
-    } catch {}
-    if (i > 60) throw new Error('astro preview did not start: run npm run build:test first');
-    await new Promise((r) => setTimeout(r, 500));
-  }
-}
-
 const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
+let server;
 const results = [];
 try {
-  for (const name of names) results.push(await walk(name, PROFILES[name]));
+  let base = process.env.BASE?.replace(/\/$/, '');
+  if (!base) {
+    const port = 4329;
+    server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(port), '--ignore-lock'], { stdio: 'ignore' });
+    base = `http://127.0.0.1:${port}`;
+    for (let i = 0; ; i++) {
+      try {
+        if ((await fetch(`${base}/`)).ok) break;
+      } catch {}
+      if (i > 60) throw new Error('astro preview did not start: run npm run build:test first');
+      await new Promise((r) => setTimeout(r, 500));
+    }
+  }
+  for (const name of names) results.push(await walk(name, PROFILES[name], base));
 } finally {
   await browser.close();
   server?.kill();
@@ -86,7 +85,14 @@ for (const r of results) {
   lines.push(`## ${r.name}`, '', `${r.log.length} screens, ${r.lessonsDone} lessons finished.`, '');
   const asked = r.log.filter((e) => e.kind === 'device-question');
   if (asked.length > 1) lines.push(`- **Asked the device ${asked.length} times**: ${asked.map((e) => e.path).join(', ')}`);
-  for (const e of r.log) for (const i of e.issues) lines.push(`- ${e.path}: ${i}`);
+  // One problem met on many screens is one line: its words without the measures, then its places.
+  const seen = new Map();
+  for (const e of r.log)
+    for (const i of e.issues) {
+      const key = i.replace(/\s*\([^)]*\)/g, '');
+      seen.set(key, [...(seen.get(key) ?? []), e.path]);
+    }
+  for (const [issue, at] of seen) lines.push(`- ${issue} (${at.length}×): ${[...new Set(at)].join(', ')}`);
   for (const e of r.errors) lines.push(`- script error: ${e}`);
   lines.push('');
 }
@@ -94,7 +100,7 @@ mkdirSync(opt.out, { recursive: true });
 writeFileSync(`${opt.out}/summary.md`, `${lines.join('\n')}\n`);
 console.log(lines.join('\n'));
 
-async function walk(name, p) {
+async function walk(name, p, base) {
   const dir = `${opt.out}/${name}${opt.scheme === 'light' ? '' : `-${opt.scheme}`}`;
   mkdirSync(dir, { recursive: true });
   const ctx = await browser.newContext({
@@ -245,7 +251,9 @@ async function checkZoom(page) {
     if (!z) return ['the picture key opened nothing'];
     const out = [];
     if (z.left < -2 || z.right > z.vw + 2)
-      out.push(`enlarged picture opens cut at its sides (${Math.round(z.left)} to ${Math.round(z.right)} on a ${z.vw}px screen)`);
+      out.push(
+        `enlarged picture opens wider than the screen, cut at its sides (${Math.round(z.left)} to ${Math.round(z.right)} on a ${z.vw}px screen); it should open fitted to the width`,
+      );
     if (z.bottom > z.barTop + 2 && z.height <= z.barTop - z.boxTop) out.push('enlarged picture opens under its own keys');
     return out;
   } catch (e) {

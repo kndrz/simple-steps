@@ -62,8 +62,8 @@ Nielsen's ten usability heuristics, in this site's words, then the journey check
 - [ ] **The same pattern between lessons.** A lesson that asks for the device asks at the same
       place (its first page), never between two steps; the end of every lesson looks the same; a
       "Try it" behaves the same in every lesson.
-- [ ] **Overlays and zoom.** The bigger picture opens **whole**, then grows on request; nothing is
-      cut at its sides on opening; its keys never cover the picture. Every sheet ("Stuck?",
+- [ ] **Overlays and zoom.** The bigger picture opens **fitted to the screen's width**, whole, then
+      grows on request; nothing is cut at its sides on opening; its keys never cover the picture. Every sheet ("Stuck?",
       "Explain it simply", "Show me how") closes and gives the focus back to its key. The walk flags
       a picture that opens cut.
 - [ ] **Nothing behind a fixed bar.** Scrolled to the end, nothing on the page stays under Back /
