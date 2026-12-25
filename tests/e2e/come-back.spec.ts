@@ -230,9 +230,14 @@ test('a task done on a phone, read on a computer: no come-back card and no tab h
     if (family === 'computer') {
       await expect(page.locator('.player-say > .way-back-phone')).toBeVisible();
       await expect(page.locator('[data-come-back]')).toBeHidden();
-      for (const how of await page.locator('[data-way-back-how][data-phone-task]').all()) await expect(how).toBeHidden();
+      // "Show me how to switch tabs" in Stuck? is there, and hidden (a key opening a sheet by now, or still its <details>).
+      const how = page.locator('.way-back-how[data-phone-task]');
+      await expect(how).toHaveCount(1);
+      await expect(how).toBeHidden();
     } else {
       await expect(page.locator('[data-come-back]'), family).toBeVisible();
+      await expect(page.locator('.way-back-how[data-phone-task]'), family).toHaveCount(1);
+      expect(await page.locator('.way-back-how[data-phone-task]').evaluate((el) => (el as HTMLElement).hidden), family).toBe(false);
     }
     await context.close();
   }

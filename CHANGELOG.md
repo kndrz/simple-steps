@@ -11,8 +11,8 @@ forks should read **Changed** and **Removed** before pulling).
 - Every lesson that asks the device first now says "Done" on its page once finished, above the device question, and no longer "You were here last time".
 - On a computer, a task done on a phone (lesson 4 step 4) shows no "Keep this lesson open" card and no help on switching tabs.
 - Short names and addresses joined by a hyphen or a dot ("Smart-ID", "chatgpt.com" on the Open key) move to the next line whole instead of splitting.
-- A phone lesson read on a computer: "Do this on your phone" now also opens the steps of the phone paths (`/android/`, `/iphone/`, lessons 33 and 34) and the Open key's steps of lesson 32, and the phone's way back from another app stays off a computer's screen. Lesson 35 step 2 says to write the question on the phone, and a computer shows no Copy key there.
-- English lesson 32: the steps after the Google search name the booking page's tab (`inTab:` now works for another site's tab too), and "Tab gone?" still opens Google.
+- A phone lesson read on a computer: "Do this on your phone" now also opens the steps of the phone paths (`/android/`, `/iphone/`, lessons 33 and 34), and the phone's way back from another app stays off a computer's screen. Lesson 35 step 2 says to write the question on the phone, and a computer shows no Copy key there.
+- English lesson 32: the steps after the Google search name the clinic's tab (`inTab:` now works for another site's tab too), and "Tab gone?" still opens Google.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.

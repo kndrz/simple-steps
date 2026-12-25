@@ -222,8 +222,8 @@ steps:
   When a key there opens another of the site's pages in that tab, the step after it says the
   tab's new title, `inTab: Save my progress`, so the way-back lines name the tab the learner sees
   (lesson 2 step 4). The same goes for another site's tab: an Open key to a search page from which
-  the learner opens the real page says that page's name on the first step there, `inTab: booking page`
-  (en lesson 32 step 3), not "the Google tab". Don't link to another lesson (`lesson:`) in the middle of a task: the link
+  the learner opens the real page says that page's name on the first step there, `inTab: clinic`
+  (en lesson 32 step 3), not "the Google tab"; short, like `name:`, so the line under the title fits. Don't link to another lesson (`lesson:`) in the middle of a task: the link
   replaces the lesson's tab; name the lesson in words instead, “Create an email address” (rule
   `link-mid-task`: from the first step that sends the learner out to each device's last step).
   Nothing is locked, so a step never leaves its "how" to another lesson ("open Notepad, as in the

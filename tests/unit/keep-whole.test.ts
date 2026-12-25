@@ -9,7 +9,9 @@ describe('keepWhole', () => {
   it('wraps a hyphenated name and an address, not plain words or numbers', () => {
     expect(keepWhole('Atverkite „Smart-ID“ programėlę')).toBe('Atverkite <span class="whole">„Smart-ID“</span> programėlę');
     expect(keepWhole('puslapis bankas-lt.example')).toBe('puslapis <span class="whole">bankas-lt.example</span>');
-    expect(keepWhole('Go to chatgpt.com now')).toBe('Go to <span class="whole">chatgpt.com</span> now');
+    // A line never ends after a dot inside a word: an address or a company's name stays as written.
+    expect(keepWhole('Go to chatgpt.com now')).toBe('Go to chatgpt.com now');
+    expect(keepWhole('Hosting Ejemplo S.L.')).toBe('Hosting Ejemplo S.L.');
     expect(keepWhole('Open &quot;Smart-ID&quot;.')).toBe('Open <span class="whole">&quot;Smart-ID&quot;.</span>');
     expect(keepWhole('Kaina 25.50 eurų')).toBe('Kaina 25.50 eurų');
     expect(keepWhole('Just words. Then more.')).toBe('Just words. Then more.');

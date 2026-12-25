@@ -77,8 +77,8 @@ steps:
     tip: The list of areas is long, so type the first letters of yours. Looking for a specialist, not a family doctor? You can also search in the area next to yours.
   - title: Look through the list
     kind: do
-    # The tab now shows the clinic's booking page, not Google: the way-back lines say so.
-    inTab: booking page
+    # The tab now shows the clinic's booking page, not Google: the way-back lines say so. Short, as name: (see the top).
+    inTab: clinic
     text: |
       On many pages the list is wide: slide it to the left (1). Look for the earliest time (2).
 
