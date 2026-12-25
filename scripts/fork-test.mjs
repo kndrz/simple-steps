@@ -515,7 +515,9 @@ forkGate('translated, without Lithuanian');
 build('public build (translated, on GitHub Pages)');
 publicBuild(forked);
 must(
-  readText('privacy/index.html').includes(forked.legal.hostingProvider.safeguard),
+  // Short names sit in a span (src/lib/markdown.ts › keepWhole) and short hyphenated words carry a
+  // word joiner (src/lib/hyphens.ts): "EU-US" stays on one line. Neither is in the words looked for.
+  readText('privacy/index.html').replaceAll('\u2060', '').includes(forked.legal.hostingProvider.safeguard),
   'privacy: a host outside the EEA must name its safeguard',
 );
 const levelsFile = parse(readFileSync(join(work, `content/${lang}/levels.yaml`), 'utf8')).levels;

@@ -36,7 +36,7 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: "b48d7884dcc2", practice: "b0bdc83f71a2"}
+translatedFrom: {lang: lt, source: "a12aa3e8e9fb", practice: "b0bdc83f71a2"}
 unverified: "Edge's words (Get, Allow, Add extension, Extensions, More actions, Remove from Microsoft Edge, Remove) come from Microsoft's help page (read 2026-12-22), not a real Edge screen; Chrome's words were read on the live store, Google's help pages and Chromium's string files"
 order: 20
 group: internet
@@ -165,7 +165,7 @@ steps:
       In the menu, choose **Remove from Chrome** (2), in Edge **Remove from Microsoft Edge**. Then confirm with **Remove**.
     image:
       src: media/shared/browser/extension-remove.svg
-      alt: The list of extensions. The three dots next to the first one are marked 1. In the menu that opened, the line with a bin is circled and marked 2.
+      alt: The list of extensions. The three dots next to the first one are circled and marked 1. In the menu that opened, the line with a bin is circled and marked 2.
       marked: [Remove from Chrome, Remove from Microsoft Edge]
       unmarked: {Remove: later}
     tip: Remove everything you do not use or do not remember adding. You can add it again later from the store.
