@@ -125,6 +125,16 @@ async function measure(page: Page, path: string) {
       zoom: box(document.querySelector('.player-media .zoom-hint')),
       text: firstLine(document.querySelector('.step-text')),
       textBox: box(document.querySelector('.step-text')),
+      // The foot of the step's last shown part (text, keys, card), and whether "More below" is on (src/scripts/more-below.ts).
+      lastPart: Math.round(
+        Math.max(
+          0,
+          ...[...document.querySelectorAll(':is(.player-say, .player-body) > *')]
+            .filter((el) => el.getClientRects().length && !el.closest('dialog'))
+            .map((el) => el.getBoundingClientRect().bottom),
+        ),
+      ),
+      moreBelow: document.querySelector('.player-nav')?.hasAttribute('data-more-below') ?? false,
       task: tryBlock ? firstLine(tryBlock.querySelector('[data-try-ask]')) : null,
       screen: tryBlock ? box(tryBlock.querySelector('[data-try-screen]')) : null,
       // What a learner presses after the step's text and in "Try it" (src/scripts/fit.ts moves them).
@@ -395,7 +405,8 @@ for (const { iphone, ...size } of PHONES) {
  * A laptop (1280 × 800): the picture left, the words right, Back / Next at the foot of the words
  * (docs/DESIGN.md, "Wide screens"). The title and the first line of the step's text stand above
  * Back / Next on every step, in every language; with the come-back card, its title (then the text
- * once it is closed). And on nearly every step (at least 88%) the whole text stands above them.
+ * once it is closed). And on nearly every step (at least 88%) the whole text stands above them; where
+ * it runs on under them, "More below: scroll down" stands over them (and nowhere else).
  */
 for (const l of locales) {
   test(`laptop 1280x800, ${l}: the title and the first line of the text above Back / Next`, async ({ page }, info) => {
@@ -405,6 +416,7 @@ for (const l of locales) {
     await page.setViewportSize({ width: 1280, height: 800 });
     const misses: string[] = [];
     const runsUnder: string[] = [];
+    const unsaid: string[] = [];
     for (const path of paths) {
       for (const closed of hasCard(path) ? [false, true] : [false]) {
         if (closed) await page.evaluate((key) => localStorage.setItem(key, 'closed'), cardKey);
@@ -412,6 +424,9 @@ for (const l of locales) {
         const keys = m.nav.top;
         const where = `${path}${closed ? ' [card closed]' : ''}`;
         if (!m.card && m.textBox && m.textBox.bottom > keys + 4) runsUnder.push(`${where} by ${m.textBox.bottom - keys}px`);
+        // Words under the keys say so over them, and only then (walk round 11: line 4 waited there unseen).
+        if (m.moreBelow !== m.lastPart > keys + 4)
+          unsaid.push(`${where}: "More below" ${m.moreBelow ? 'on' : 'off'}, the step ends at ${m.lastPart} (keys at ${keys})`);
         if (m.h1.top < 0 || m.h1.bottom > keys) misses.push(`${where}: title at ${m.h1.top}-${m.h1.bottom} (keys at ${keys})`);
         const first = m.card ? m.cardTitle : m.text;
         const what = m.card ? "the come-back card's title" : 'the first line of the text';
@@ -420,6 +435,7 @@ for (const l of locales) {
       }
     }
     expect(misses).toEqual([]);
+    expect(unsaid).toEqual([]);
     // The whole text above the keys on nearly every step (look round 2: 67 of 161 ran under them;
     // with the stones in the top bar 10 in Lithuanian, 2 in English). A long step may scroll; few do.
     expect(runsUnder.length, `steps whose text runs under Back / Next:\n${runsUnder.join('\n')}`).toBeLessThanOrEqual(
