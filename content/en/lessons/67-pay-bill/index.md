@@ -5,7 +5,7 @@
 # (media/shared/bill/*.svg); the bank is the sign of a building. Facts and sources: the lt lesson.
 id: 67-pay-bill
 status: published
-translatedFrom: {lang: lt, source: "c0ad75139663", practice: "1bcb3ea6a043"}
+translatedFrom: {lang: lt, source: "62a864ba8401", practice: "1bcb3ea6a043"}
 countryChecked: [short 4, step 1 tip, step 4 tip]
 order: 296
 group: services
@@ -62,7 +62,7 @@ steps:
     image:
       src: media/shared/bill/bill-confirm.svg
       alt: 'Two phones. 1: in the payment summary, the blue button at the bottom is outlined. 2: on the next screen, under a green tick, the button with a document sign is outlined.'
-    warning: 'The name doesn''t match? Don''t pay: call the company on a number you know.'
+    warning: 'The payee''s name doesn''t match? Don''t pay: call the company on a number you know.'
     tip: Confirm it the way your bank asks, with a code or in its app. Confirm only a payment you just started yourself. Need the receipt? Press it and save it. The payment also shows in your payment history.
 ---
 Pay the same bill every month? Many apps let you save who you pay, so next time you don't type it all again.
