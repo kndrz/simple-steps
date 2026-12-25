@@ -12,7 +12,7 @@
 # and an empty box. No words, every text is a bar.
 id: 81-text-message
 status: published
-translatedFrom: {lang: lt, source: "709071361983", practice: "a238165e4b68"}
+translatedFrom: {lang: lt, source: "13d42b697343", practice: "a238165e4b68"}
 order: 309
 group: talk
 reviewed: 2026-12-25
@@ -36,10 +36,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open the messages app; its sign is a speech bubble. At the bottom right, press the blue key (1).
+    text: Open the messages app; its sign is a speech bubble. At the bottom right, press the big key with a bubble (1).
     image:
       src: media/shared/sms/sms-new-android.svg
-      alt: 'A phone with a list of conversations. 1, at the bottom right, a blue key with a bubble, outlined.'
+      alt: 'A phone with a list of conversations. 1, at the bottom right, a big key with a bubble, outlined.'
   - title: Start a new message
     kind: do
     only: [iphone]
@@ -54,8 +54,8 @@ steps:
     text: At the top, type the name and choose the person (1). At the bottom, type the message (2). Press the arrow (3).
     image:
       src: media/shared/sms/sms-write.svg
-      alt: 'A phone with a new message. 1, at the top, the box for who it goes to, outlined. 2, at the bottom, the text box, outlined. 3, beside it, a blue arrow, outlined.'
-    tip: The person isn't in your contacts? Type the whole number with the country code.
+      alt: 'A phone with a new message. 1, at the top, the box for who it goes to, outlined. 2, at the bottom, the text box, outlined. 3, beside it, an arrow, outlined.'
+    tip: The person isn't in your contacts? Type their number.
   - title: Read the reply
     kind: do
     away: true

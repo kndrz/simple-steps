@@ -34,10 +34,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atverkite žinučių programėlę – jos ženklas yra burbulas. Apačioje dešinėje paspauskite mėlyną mygtuką (1).
+    text: Atverkite žinučių programėlę – jos ženklas yra burbulas. Apačioje dešinėje paspauskite didelį mygtuką su burbulu (1).
     image:
       src: media/shared/sms/sms-new-android.svg
-      alt: 'Telefonas su pokalbių sąrašu. 1 – apačioje dešinėje apibrėžtas mėlynas mygtukas su burbulu.'
+      alt: 'Telefonas su pokalbių sąrašu. 1 – apačioje dešinėje apibrėžtas didelis mygtukas su burbulu.'
   - title: Pradėkite naują žinutę
     kind: do
     only: [iphone]
@@ -52,8 +52,8 @@ steps:
     text: Viršuje parašykite vardą ir pasirinkite žmogų (1). Apačioje parašykite žinutę (2). Paspauskite rodyklę (3).
     image:
       src: media/shared/sms/sms-write.svg
-      alt: 'Telefonas su nauja žinute. 1 – viršuje apibrėžtas laukelis gavėjui. 2 – apačioje apibrėžtas teksto laukelis. 3 – šalia apibrėžta mėlyna rodyklė.'
-    tip: Žmogaus nėra adresatuose? Parašykite visą numerį su šalies kodu.
+      alt: 'Telefonas su nauja žinute. 1 – viršuje apibrėžtas laukelis gavėjui. 2 – apačioje apibrėžtas teksto laukelis. 3 – šalia apibrėžta rodyklė.'
+    tip: Žmogaus nėra adresatuose? Parašykite jo numerį.
   - title: Perskaitykite atsakymą
     kind: do
     away: true
