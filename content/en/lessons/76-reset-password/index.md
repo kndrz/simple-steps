@@ -7,7 +7,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/reset/*.svg); the code is plain digits.
 id: 76-reset-password
 status: published
-translatedFrom: {lang: lt, source: "94dc3323496e", practice: "1a1d61ed8a6c"}
+translatedFrom: {lang: lt, source: "e0ea846e16d4", practice: "1a1d61ed8a6c"}
 order: 304
 group: safe
 reviewed: 2026-12-25
@@ -28,10 +28,10 @@ short:
   - Find the code in the letter and type it on the site.
   - Think of a new password and type it twice.
 steps:
-  - title: Press “Forgot password?”
+  - title: Press the link
     kind: do
     away: true
-    text: On the sign-in page, under the password box, press the small link (1). Type the email you signed up with (2) and press the blue key.
+    text: Under the password box, press the small link (1). Type the email you signed up with (2) and press the blue key.
     image:
       src: media/shared/reset/reset-link.svg
       alt: 'Two phones. 1, on the sign-in page, under the password box, a blue link, outlined. 2, on the next page, the email box, outlined.'

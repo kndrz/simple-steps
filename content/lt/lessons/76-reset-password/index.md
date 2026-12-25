@@ -27,10 +27,10 @@ short:
   - Laiške raskite kodą ir įrašykite jį svetainėje.
   - Sugalvokite naują slaptažodį ir įrašykite jį du kartus.
 steps:
-  - title: Paspauskite „Pamiršote slaptažodį?“
+  - title: Paspauskite nuorodą
     kind: do
     away: true
-    text: Prisijungimo puslapyje po slaptažodžio laukeliu paspauskite mažą nuorodą (1). Įrašykite el. paštą, kuriuo užsiregistravote (2), ir paspauskite mėlyną mygtuką.
+    text: Po slaptažodžio laukeliu paspauskite mažą nuorodą (1). Įrašykite el. paštą, kuriuo užsiregistravote (2), ir paspauskite mėlyną mygtuką.
     image:
       src: media/shared/reset/reset-link.svg
       alt: 'Du telefonai. 1 – prisijungimo puslapyje po slaptažodžio laukeliu apibrėžta mėlyna nuoroda. 2 – kitame puslapyje apibrėžtas el. pašto laukelis.'
