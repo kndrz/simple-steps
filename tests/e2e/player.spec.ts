@@ -1,7 +1,7 @@
 /** The lesson player: one step per screen, Back / Continue (it ticks a step to do), the bigger picture, video, help. */
 import { existsSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { config, guide, guideStepWith, guideUrl, lang, storedProgress, t } from './helpers';
+import { config, guide, guideStepWith, guideUrl, lang, root, storedProgress, t } from './helpers';
 
 const back = { name: t('player.back'), exact: true };
 /** The one main key at the bottom: "Continue" (the last step: "Finish"); on a step to do it ticks the step on the way. */
@@ -352,6 +352,40 @@ test('language switch keeps you on the same page', async ({ page }) => {
   await page.locator(`.lang-switch a[hreflang="${other}"]`).click();
   await expect(page).toHaveURL(new RegExp(`/${other}/lessons/${guide}/2/$`));
   await expect(page.locator('html')).toHaveAttribute('lang', other);
+});
+
+test('"Lessons" on a step opens the list at that lesson\'s card, its "Continue" in sight', async ({ page }) => {
+  await page.goto(`${guideUrl}1/`);
+  await page.goto(`${guideUrl}2/`);
+  await page.locator('.player-bar a').first().click();
+  await expect(page).toHaveURL(new RegExp(`${root}lessons/#lesson-${guide}$`));
+  const card = page.locator(`[data-lesson-id="${guide}"]`);
+  await expect(card).toBeInViewport();
+  await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
+  // A phone lower than the card: its "Continue" is in view too, not under the screen's edge.
+  await page.setViewportSize({ width: 320, height: 400 });
+  await page.goto(`${guideUrl}2/`);
+  await page.locator('.player-bar a').first().click();
+  expect((await card.boundingBox())!.height, 'the card is taller than the screen').toBeGreaterThan(400);
+  await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
+});
+
+test('the lesson list: nothing on top on a first visit; once begun, "Next for you: …" leads down to its card', async ({ page }) => {
+  await page.goto(`lessons/`);
+  await expect(page.locator('[data-list-next]')).toBeHidden();
+  await page.goto(`${guideUrl}1/`);
+  await page.goto(`lessons/`);
+  const jump = page.locator('[data-list-next] a');
+  await expect(jump).toBeInViewport();
+  const card = page.locator('.lesson-card.is-next');
+  await expect(jump).toHaveText(t('lessons.jumpNext', { title: (await card.locator('[data-lesson-link]').textContent())!.trim() }));
+  await jump.click();
+  await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
+  // A second press, on a screen too short for the card: the hash is already there, so no hashchange.
+  await page.setViewportSize({ width: 320, height: 400 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await jump.click();
+  await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
 });
 
 test("the footer's links never stand right under Back / Next: a finger that slips off Next lands on nothing", async ({ page }) => {

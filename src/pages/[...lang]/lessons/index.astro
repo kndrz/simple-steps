@@ -10,6 +10,7 @@
 import Base from '../../../layouts/Base.astro';
 import LessonCard from '../../../components/LessonCard.astro';
 import LessonViews from '../../../components/LessonViews.astro';
+import ListNext from '../../../components/ListNext.astro';
 import { groupsFor, lessonLevelsFor, walkFor } from '../../../lib/content';
 import { makeT } from '../../../lib/i18n';
 import { localePaths } from '../../../lib/paths';
@@ -32,6 +33,7 @@ const otherLang = (l: string) => (l !== lang ? l : undefined);
 <Base lang={lang} title={t('lessons.title')} description={t('lessons.intro')}>
   <h1>{t('lessons.title')}</h1>
   <p class="lead measure">{t('lessons.intro')}</p>
+  <ListNext lang={lang} />
   <LessonViews lang={lang} current="level" />
   {
     levels.length > 1 && (

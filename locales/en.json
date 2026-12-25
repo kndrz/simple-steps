@@ -88,6 +88,7 @@
     "unverified": "Not yet checked on a real screen: a button on yours may have a different name.",
     "whatYouDo": "What you will do",
     "next": "Next for you",
+    "jumpNext": "Next for you: {title}",
     "unpublished": "Not published yet: {status}",
     "views": "Lists of lessons",
     "byLevel": "By level",
