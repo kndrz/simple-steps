@@ -42,12 +42,12 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Palaikykite šoninį mygtuką kartu su garsumo mygtuku (1), kol ekrane atsiras didelių mygtukų. Paspauskite **Paleisti iš naujo** (2). Jei telefonas klausia dar kartą, paspauskite dar kartą.
+    text: Palaikykite šoninį mygtuką kartu su garsumo mygtuku (1), kol ekrane atsiras didelių mygtukų. Paspauskite **Paleisti iš naujo** (2), jei reikia – du kartus. Po paleidimo atidarykite naršyklę – ši pamoka bus ten pat.
     image:
       src: media/shared/restart/restart-hold-android.svg
       alt: 'Du telefonai. 1 – dešiniajame šone apibrėžti mygtukai. 2 – patamsėjusiame ekrane du apvalūs mygtukai, apibrėžtas apatinis su rodykle ratu.'
       marked: [Paleisti iš naujo]
-    tip: „Samsung“ – šoninis ir garsumo mažinimo mygtukas, „Pixel“ – šoninis ir garsumo didinimo. Nieko neatsiranda? Palaikykite vien šoninį. Ekranas visai nereaguoja? Laikykite mygtukus toliau, kol ekranas užges. Tai gali užtrukti iki minutės.
+    tip: „Samsung“ – šoninis ir garsumo mažinimo mygtukas, „Pixel“ – šoninis ir garsumo didinimo. Nieko neatsiranda? Palaikykite vien šoninį. Ekranas visai nereaguoja? Laikykite mygtukus toliau, kol ekranas užges („Pixel“ – vien šoninį, apie 30 sekundžių).
   - title: Įveskite kodą
     kind: do
     only: [android]
@@ -57,17 +57,16 @@ steps:
       src: media/shared/restart/restart-code-android.svg
       alt: 'Du telefonai. Pirmasis tamsus, besisukantis ratukas. 1 – antrajame apibrėžti skaičių mygtukai kodui.'
       marked: [kodą]
-    tip: Telefonas įsijungė? Atidarykite naršyklę – ši pamoka bus ten pat.
   - title: Išjunkite telefoną
     kind: do
     only: [iphone]
     away: true
-    text: Palaikykite šoninį ir bet kurį garsumo mygtuką (1). Kai viršuje atsiras slankiklis, iškart atleiskite. Perbraukite slankiklį pirštu į dešinę (2). Telefonas išsijungs.
+    text: Palaikykite šoninį ir bet kurį garsumo mygtuką (1). Kai viršuje atsiras slankiklis, iškart atleiskite. Perbraukite slankiklį į dešinę (2). Įsijungę telefoną, atidarykite naršyklę – ši pamoka bus ten pat.
     image:
       src: media/shared/restart/restart-hold-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – apibrėžti šoninis mygtukas dešinėje ir garsumo mygtukas kairėje. 2 – viršuje apibrėžtas slankiklis su raudonu apskritimu ir rodykle į dešinę.'
       marked: [slankiklis]
-    tip: Pasigirdo signalas? Atleiskite mygtukus – skambutis neįvyks. Telefonas su apvaliu mygtuku apačioje? Palaikykite vien šoninį. Ekranas nereaguoja? Paspauskite ir atleiskite garsumo didinimo, tada mažinimo mygtuką, tada laikykite šoninį, kol ekranas užges.
+    tip: Pasigirdo signalas? Atleiskite mygtukus – skambutis neįvyks. Telefonas su apvaliu mygtuku apačioje? Palaikykite vien šoninį. Ekranas nereaguoja? Paspauskite ir atleiskite garsumo didinimo, tada mažinimo mygtuką, tada laikykite šoninį, kol atsiras logotipas.
   - title: Įjunkite ir įveskite kodą
     kind: do
     only: [iphone]
@@ -77,6 +76,5 @@ steps:
       src: media/shared/restart/restart-on-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – tamsus telefonas, apibrėžtas šoninis mygtukas. 2 – apibrėžti skaičių mygtukai kodui.'
       marked: [šoninį mygtuką, kodą]
-    tip: Telefonas įsijungė? Atidarykite naršyklę – ši pamoka bus ten pat.
 ---
 Paleisti iš naujo verta ir tada, kai niekas neužstrigo: kartą per savaitę telefonas veikia sklandžiau. Jei bėda kartojasi kasdien, pažiūrėkite, ar telefone yra [laisvos vietos](lesson:33-free-space).
