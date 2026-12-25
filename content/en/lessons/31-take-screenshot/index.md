@@ -1,7 +1,7 @@
 ---
 id: 31-take-screenshot
 status: published
-translatedFrom: {lang: lt, source: "283b4a951169", practice: "03ade3ac1b33"}
+translatedFrom: {lang: lt, source: "fc7bb71f3372", practice: "1b488dfd1c9d"}
 order: 31
 group: device
 reviewed: 2026-12-23
@@ -76,12 +76,43 @@ steps:
       alt: Part of a Mac keyboard. Four keys are circled, the number 3 at the top and Shift, Control and Cmd at the bottom.
   - title: See your screenshot
     kind: do
+    only: [android, iphone]
     away: none
     proof: true
     text: |
       Press **Choose the screenshot**. On a phone your photos open: press the newest one, the screenshot you just took.
 
       Do you see this page? It worked.
+    image:
+      src: media/shared/basics/proof-pick.svg
+      alt: 'This lesson on a phone. The big yellow button with a picture sign, choose the screenshot, is circled.'
+      marked: [Choose the screenshot]
     tip: 'An iPhone may ask where to take it from: choose the photo library. No screenshot? Go back and take it again.'
+  - title: See your screenshot
+    kind: do
+    only: [windows]
+    away: none
+    proof: true
+    text: |
+      Hold Ctrl and press V. The screenshot appears right here.
+
+      Do you see this page? It worked.
+    image:
+      src: media/shared/basics/paste-windows.svg
+      alt: A keyboard. Two keys are circled, Ctrl at the bottom left and V.
+    tip: Nothing appeared? Go back and press the Windows key, Shift and S again.
+  - title: See your screenshot
+    kind: do
+    only: [mac]
+    away: none
+    proof: true
+    text: |
+      Hold Cmd and press V. The screenshot appears right here.
+
+      Do you see this page? It worked.
+    image:
+      src: media/shared/basics/paste-mac.svg
+      alt: A Mac keyboard. Two keys are circled, Cmd at the bottom and V.
+    tip: Nothing appeared? Go back and press Control, Shift, Cmd and 3 again.
 ---
 Screenshots on a phone stay in your photos, like any other photo. You can delete one you do not need.

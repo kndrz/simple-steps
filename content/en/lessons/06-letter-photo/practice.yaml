@@ -4,20 +4,22 @@
 check:
   - question: AI says you have to pay by 25 January. The letter says by 15 January. Which date do you go by?
     answers:
-      - text: The letter's, 15 January.
-        right: true
-        why: AI can misread a number. What the sheet itself says counts.
       - text: AI's. It reads more carefully.
         why: AI reads fast and can mix up a number. Go by the letter.
       - text: The later one. That is less stressful.
         why: If you pay late, you pay late fees. The date in the letter counts.
+      - text: The letter's, 15 January.
+        right: true
+        why: AI can misread a number. What the sheet itself says counts.
   - question: The line with the amount did not fit in the photo. What do you do?
     answers:
+      - text: I send it. AI will guess.
+        why: AI cannot read what is not in the photo, and a guess is not your letter.
       - text: I take the photo again so that the whole sheet fits.
         right: true
         why: AI reads only what is in the photo. The amount is often right at the bottom.
-      - text: I send it. AI will guess.
-        why: AI cannot read what is not in the photo, and a guess is not your letter.
+      - text: I crop the photo so the page looks bigger.
+        why: Cropping will not bring the line with the amount back. Take a photo of the whole page again.
   - question: AI explained the letter, but you do not understand the word “arrears”. What do you do?
     image:
       src: media/shared/chatgpt/phone-answer.svg
