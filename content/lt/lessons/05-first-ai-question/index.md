@@ -93,7 +93,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ galima naudotis ir be paskyros. Atsakymas atsiras per kelias sekundes.
-    there: Ten spustelėkite laukelį. Laikydami „Ctrl“, paspauskite „V“, tada „Enter“.
+    there: Ten spustelėkite laukelį. Laikydami „Ctrl“ („Mac“ – „Cmd“), paspauskite „V“, tada „Enter“.
     prompt: Kaip pašalinti kalkes iš virdulio?
     image:
       src: media/shared/chatgpt/type.svg

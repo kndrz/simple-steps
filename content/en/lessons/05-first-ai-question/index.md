@@ -93,7 +93,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       You can use ChatGPT without an account. The answer comes in a few seconds.
-    there: There, click the box. Hold Ctrl and press V, then Enter.
+    there: There, click the box. Hold Ctrl (on a Mac, Cmd) and press V, then Enter.
     prompt: How do I remove limescale from a kettle?
     image:
       src: media/shared/chatgpt/type.svg
