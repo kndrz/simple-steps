@@ -70,6 +70,7 @@ steps:
     tip: Dar neturite el. pašto adreso? Jį sukurti padės pamoka „Susikurkite el. pašto dėžutę“; tada grįžkite čia.
   - title: Raskite laišką su kodu
     kind: do
+    sensitive: true
     away: true
     text: |
       Atsidarykite savo el. paštą. Raskite naujausią laišką nuo „{{site.name}}“. Nėra? Pažiūrėkite aplanke „Šlamštas“.
@@ -94,6 +95,7 @@ steps:
     warning: Kodą įrašykite tik šioje svetainėje ir niekam jo nesakykite.
   - title: Įveskite kodą
     kind: do
+    sensitive: true
     text: |
       Įrašykite 6 skaičius iš laiško į laukelį **Kodas iš laiško (6 skaičiai)** (1).
 

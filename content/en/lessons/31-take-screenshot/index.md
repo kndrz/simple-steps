@@ -1,7 +1,7 @@
 ---
 id: 31-take-screenshot
 status: published
-translatedFrom: {lang: lt, source: "04e373201947", practice: "1b488dfd1c9d"}
+translatedFrom: {lang: lt, source: "9e8d7cc12140", practice: "1b488dfd1c9d"}
 order: 31
 group: device
 reviewed: 2026-12-23
@@ -51,7 +51,7 @@ steps:
       alt: The top of an iPhone, seen from the front. Two buttons are circled, the volume up button on its left edge and the side button on its right edge.
       marked: [side button, volume up button]
       unmarked: {Save to Photos: later}
-    tip: A small screenshot in the corner of the screen saves itself. On an iPhone with a round Home button, press the Home button and the side button at the same time.
+    tip: A small screenshot in the corner of the screen saves itself. On an iPhone with a round Home button, press the Home button and the side button at the same time. On an iPad, press the top button and either volume button at the same time, or the top button and the Home button if it has one.
   - title: Take a screenshot
     kind: do
     only: [windows]

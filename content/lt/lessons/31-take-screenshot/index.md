@@ -7,7 +7,8 @@
 #   kelias sekundes ir paspausti „Screenshot“ (https://support.google.com/android/answer/9075928). Lietuviškas
 #   žodis „Ekrano kopija“ – sistemos: frameworks/base, values-lt/strings.xml, global_action_screenshot.
 # - „iPhone“: šoninis ir garsumo didinimo mygtukai vienu metu, greitai atleisti; su pradžios mygtuku – pradžios ir
-#   šoninis (https://support.apple.com/102616). „iOS 26“ kopiją rodo per visą ekraną: varnelė viršuje, tada
+#   šoninis (https://support.apple.com/102616). „iPad“ (tie patys žingsniai): viršutinis ir bet kuris garsumo mygtukas;
+#   su pradžios mygtuku – viršutinis ir pradžios (https://support.apple.com/102500, skaityta 2026-12-25). „iOS 26“ kopiją rodo per visą ekraną: varnelė viršuje, tada
 #   „Išsaugoti programoje „Nuotraukos““ („iOS 26.7.1“, applelocalization.com). Maža kopija kampe išsisaugo pati.
 # - „Windows“: „Windows logo key + Shift + S“ – pažymėta ekrano dalis patenka į iškarpinę
 #   (https://support.microsoft.com/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec).
@@ -72,7 +73,7 @@ steps:
       alt: „iPhone“ viršus iš priekio. Apibrėžti du mygtukai – garsumo didinimo mygtukas kairiajame krašte ir šoninis mygtukas dešiniajame.
       marked: [šoninį, garsumo didinimo]
       unmarked: {Išsaugoti programoje „Nuotraukos“: later}
-    tip: Maža kopija ekrano kampe išsisaugo pati. „iPhone“ su apvaliu pradžios mygtuku – vienu metu paspauskite pradžios ir šoninį mygtukus.
+    tip: Maža kopija ekrano kampe išsisaugo pati. „iPhone“ su apvaliu pradžios mygtuku – vienu metu paspauskite pradžios ir šoninį mygtukus. „iPad“ planšetėje vienu metu paspauskite viršutinį ir bet kurį garsumo mygtuką, o jei ji turi pradžios mygtuką – viršutinį ir pradžios.
   - title: Padarykite ekrano kopiją
     kind: do
     only: [windows]
