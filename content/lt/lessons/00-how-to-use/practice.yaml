@@ -24,12 +24,12 @@ try:
         show: grid
         ask: Paspauskite skirtuką su šios svetainės piktograma.
         wrong:
-          wiki: Šis, su gaubliu, – Vikipedija. Pamokos skirtukas – su šios svetainės piktograma.
+          wiki: Šis skirtukas su gaubliu – Vikipedija. Pamokos skirtukas – su šios svetainės piktograma.
         feedback:
           right: Grįžote į pamoką.
           again: Ieškokite skirtuko su šios svetainės piktograma.
           hint: Tai pirmasis skirtukas, su geltona piktograma.
-    done: { text: 'Taip grįšite visada. Dabar tikrai: paspauskite **Atidaryti lt.wikipedia.org**, tada grįžkite čia.', show: lesson }
+    done: { text: 'Taip grįšite visada. Dabar – tikroje naršyklėje: paspauskite **Atidaryti lt.wikipedia.org** ir grįžkite čia.', show: lesson }
   # iPhone (9): Safari's ⋯, All Tabs, then the open tabs side by side.
   - step: 9
     screen: tabs
@@ -61,12 +61,12 @@ try:
         show: grid
         ask: Paspauskite skirtuką su šios svetainės piktograma.
         wrong:
-          wiki: Šis, su gaubliu, – Vikipedija. Pamokos skirtukas – su šios svetainės piktograma.
+          wiki: Šis skirtukas su gaubliu – Vikipedija. Pamokos skirtukas – su šios svetainės piktograma.
         feedback:
           right: Grįžote į pamoką.
           again: Ieškokite skirtuko su šios svetainės piktograma.
           hint: Tai pirmasis skirtukas, su geltona piktograma.
-    done: { text: 'Taip grįšite visada. Dabar tikrai: paspauskite **Atidaryti lt.wikipedia.org**, tada grįžkite čia.', show: lesson }
+    done: { text: 'Taip grįšite visada. Dabar – tikroje naršyklėje: paspauskite **Atidaryti lt.wikipedia.org** ir grįžkite čia.', show: lesson }
   # iPhone with Chrome, Firefox or Edge (9, browser: iphoneOther): the tabs square in the bar at the bottom.
   - step: 9
     browser: iphoneOther
@@ -83,19 +83,19 @@ try:
         ask: Atsivėrė Vikipedija. Paspauskite skirtukų kvadratėlį.
         feedback:
           right: Matote visus atvertus skirtukus.
-          again: Kvadratėlis – apačioje, šalia adreso eilutės.
-          hint: Tai mažas kvadratėlis dešinėje nuo adreso.
+          again: Kvadratėlis – apačioje, mygtukų eilėje.
+          hint: Tai mažas kvadratėlis tarp pliuso ir trijų taškų.
       - do: tap
         target: lesson
         show: grid
         ask: Paspauskite skirtuką su šios svetainės piktograma.
         wrong:
-          wiki: Šis, su gaubliu, – Vikipedija. Pamokos skirtukas – su šios svetainės piktograma.
+          wiki: Šis skirtukas su gaubliu – Vikipedija. Pamokos skirtukas – su šios svetainės piktograma.
         feedback:
           right: Grįžote į pamoką.
           again: Ieškokite skirtuko su šios svetainės piktograma.
           hint: Tai pirmasis skirtukas, su geltona piktograma.
-    done: { text: 'Taip grįšite visada. Dabar tikrai: paspauskite **Atidaryti lt.wikipedia.org**, tada grįžkite čia.', show: lesson }
+    done: { text: 'Taip grįšite visada. Dabar – tikroje naršyklėje: paspauskite **Atidaryti lt.wikipedia.org** ir grįžkite čia.', show: lesson }
   # A computer (10): the tabs along the top of the window.
   - step: 10
     screen: tabs
@@ -110,7 +110,7 @@ try:
         show: wiki
         ask: Atsivėrė Vikipedija. Grįžkite – paspauskite skirtuką su šios svetainės piktograma.
         wrong:
-          wiki: Šis, su gaubliu, – Vikipedija, ji jau atverta. Pamokos skirtukas – su šios svetainės piktograma.
+          wiki: Šis skirtukas su gaubliu – Vikipedija, ji jau atverta. Pamokos skirtukas – su šios svetainės piktograma.
         feedback:
           right: Grįžote į pamoką.
           again: Skirtukai – lango viršuje. Ieškokite šios svetainės piktogramos.
@@ -125,7 +125,7 @@ try:
           right: Vėl Vikipedija. Taip pereisite tarp bet kurių skirtukų.
           again: Vikipedijos skirtukas – su gaubliu.
           hint: Tai antrasis skirtukas viršuje.
-    done: { text: 'Dabar tikrai: paspauskite **Atidaryti lt.wikipedia.org**, tada grįžkite čia savo skirtuku.', show: lesson }
+    done: { text: 'Dabar – tikroje naršyklėje: paspauskite **Atidaryti lt.wikipedia.org** ir grįžkite čia savo skirtuku.', show: lesson }
 check:
   - question: Paspaudėte **Atidaryti lt.wikipedia.org** ir pamokos nebematote. Kur ji?
     answers:
