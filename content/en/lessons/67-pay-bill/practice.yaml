@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 67 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
+# and asks the learner to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner pays a real bill of their own (steps 2 to 4).
+check:
+  - question: Your water bill has the payment code 482911. Where do you type it?
+    answers:
+      - text: In the reference or payment code field.
+        right: true
+        why: The code tells the company that it is you who paid.
+      - text: In the field for who to pay.
+        why: That is for the company's name. The code goes in the reference.
+      - text: Nowhere, it is only for the company.
+        why: Without the code the company may not know who paid.
+  - question: 'An email says: “Our account number has changed, pay to the new one.” What do you do?'
+    answers:
+      - text: I pay to the new number, as asked.
+        why: Scammers often do this. Check first.
+      - text: I reply and ask whether it is true.
+        why: The same scammer may answer the email.
+      - text: I call the company on a number I know.
+        right: true
+        why: Take the number from an old bill or the company's website, not from the email.
+  - question: Before you confirm, you see a summary of the payment. What must you check?
+    answers:
+      - text: Only the amount; the bank checks the number.
+        why: The bank checks the name, not the amount or your typing. Look yourself.
+      - text: The number, the amount, and if the name matches.
+        right: true
+        why: Money once sent is hard to get back. The name doesn't match? Don't pay; call the company first.
+      - text: Only the name of who I pay.
+        why: 'The name alone is not enough: check the number and the amount too.'

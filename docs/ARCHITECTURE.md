@@ -111,6 +111,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `changelog.ts` | `npm run changelog` | The changelog pieces in `changes/` ([changes/README.md](../changes/README.md)): checks them and shows Unreleased as it will read; `-- --release <x.y.z>` gathers them into `CHANGELOG.md` and deletes them |
 | `migrate.ts`, `migrations/` | `npm run migrate -- <name>` | One-time upgrades for forks and branches from before a change of the content model |
 | `lesson-sheet.mjs` | `npm run lesson:sheet -- <id>` | One lesson on one sheet (phone, light and dark), plus its review pack |
+| `wording-prompt.md` | (read by hand) | The prompt for a wording round's fixer and reviewer ([WORDING.md](WORDING.md)) |
 | `lesson-review-prompt.md` | (copied by `lesson:sheet`) | The prompt for an AI reader of the rubric, layer B of the checks |
 | `steps-overview.mjs` | `node scripts/steps-overview.mjs` | Every step picture on one sheet, for reviewers |
 | `screenshots.mjs` | `npm run shots` | The pictures in `docs/screenshots/` |
