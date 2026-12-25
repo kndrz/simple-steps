@@ -6,7 +6,7 @@
 #   (https://support.google.com/maps/answer/3273406?hl=lt&co=GENIE.Platform%3DAndroid): „palieskite „Pradėti““,
 #   sustabdyti – „Uždaryti“.
 # - „iPhone“, programa „Žemėlapiai“ (https://support.apple.com/lt-lt/guide/iphone/ipha84a94043/26/ios/26):
-#   „įveskite adresą paieškos lauke, tada bakstelėkite „Maršruto nurodymai““, „Bakstelėkite „Pradėti“ arba
+#   „įveskite adresą paieškos lauke, tada paspauskite „Maršruto nurodymai““, „Paspauskite „Pradėti“ arba
 #   „Žingsniai“ šalia norimo maršruto“. Maršruto nurodymų mygtukas rodo transporto ženklą ir kelionės laiką,
 #   todėl 3 žingsnis moko ženklo, ne žodžio (abiejų programų žodžiai skiriasi: „Nuorodos“ ir „Maršruto nurodymai“).
 # - Abiejose programose ta pati eiga: paieška, maršrutas, kaip keliausite, „Pradėti“.

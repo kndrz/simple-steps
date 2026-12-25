@@ -67,7 +67,7 @@ steps:
     text: |
       Dabar tikrai. Raskite užrašų programėlę – jos piktograma panaši į bloknotą („Keep“ – lemputė). Paspauskite ją.
 
-      Jos nėra? Atverkite bet kurį žinučių pokalbį. Paspauskite rašymo laukelį apačioje.
+      Jos nėra? Atidarykite bet kurį žinučių pokalbį. Paspauskite rašymo laukelį apačioje.
     image:
       src: media/shared/basics/home-notes.svg
       alt: Telefono pradžios ekranas su programėlių piktogramomis. Apibrėžta užrašų programėlė, panaši į bloknotą.
