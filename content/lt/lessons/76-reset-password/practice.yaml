@@ -25,6 +25,6 @@ check:
         why: Laiškas gali būti netikras. Atidarykite svetainę patys ir pasikeiskite slaptažodį.
       - text: Ištrinu ir pamirštu.
         why: Jei slaptažodį tikrai kažkas pakeitė, reikia veikti. Atidarykite svetainę patys.
-      - text: Atidarau svetainę patys ir keičiu slaptažodį.
+      - text: Svetainę atidarau ne per laišką ir keičiu slaptažodį.
         right: true
         why: Taip saugiai patikrinsite paskyrą ir apsaugosite ją nauju slaptažodžiu.
