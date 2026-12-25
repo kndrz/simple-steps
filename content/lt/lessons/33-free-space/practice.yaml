@@ -25,9 +25,9 @@ check:
         why: Jos nereikia. Įrašas tebėra jūsų telefono šiukšliadėžėje.
   - question: Vietos vis dar trūksta. Reklama siūlo programėlę, kuri „išvalys telefoną“. Ką darote?
     answers:
-      - text: Įsidiegiu. Ji viską sutvarkys.
+      - text: Įsidiegiu – ji pati viską sutvarkys ir išvalys.
         why: Jos nereikia, ji pati užima vietos. Telefonas turi savo įrankį – saugyklą nustatymuose.
-      - text: Nustatymuose atveriu saugyklą ir pašalinu programėles, kurių neatidarau.
+      - text: Nustatymuose atidarau saugyklą ir šalinu nenaudojamas programėles.
         right: true
         why: Saugykla parodo, kas užima vietą. Ką trinti, nusprendžiate patys.
       - text: Perku naują telefoną.

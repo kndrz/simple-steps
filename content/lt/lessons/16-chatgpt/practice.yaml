@@ -11,7 +11,7 @@ check:
       - text: Ne, DI supranta ir be lietuviškų raidžių.
         right: true
         why: Žodžiai teisingi, trūksta tik lietuviškų raidžių. DI supras ir taip.
-      - text: Taip, kitaip neatsakys.
+      - text: Taip, be lietuviškų raidžių DI neatsakys.
         why: Atsakys. Taisyti verta tik neteisingą žodį.
       - text: Pakartoju garsiau.
         why: Nereikia. Žodžiai teisingi, DI juos supras.
