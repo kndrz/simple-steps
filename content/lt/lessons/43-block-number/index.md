@@ -10,7 +10,7 @@
 #   (https://support.apple.com/en-gb/HT202747). Lietuviškas „iOS 26“ vadovas adresatą blokuoja žodžiu „Blokuoti
 #   adresatą“ (https://support.apple.com/lt-lt/guide/iphone/iphe4b3f7823/ios, „Blokuokite skambučius iš konkrečių
 #   žmonių ar numerių“). Nežinomo numerio kortelės žodis lietuviškai neperskaitytas (prieš „iOS 26“ – „Blokuoti šį
-#   skambintoją“), todėl 3 ir 5 žingsniai sako „raudoną užrašą **Blokuoti…**“. Patvirtinimo
+#   skambintoją“), todėl 3 ir 5 žingsniai sako „raudoną užrašą **Blokuoti adresatą**“. Patvirtinimo
 #   mygtukas greičiausiai „Blokuoti adresatą“ (en „Block Contact“), bet šaltinyje neperskaitytas, todėl neįvardytas.
 # - Užblokuotas numeris nebeprisiskambina, bet gali palikti balso žinutę (https://support.apple.com/en-gb/HT202747);
 #   sukčiai dažnai keičia numerius, todėl pabaiga primena padėti ragelį ir kitą kartą.
@@ -30,7 +30,7 @@ platforms: [android, iphone]
 short:
   - Atidarykite programėlę **Telefonas** ir skambučių sąrašą.
   - „Android“ telefone paspauskite skambutį, tada **Blokuoti / pranešti apie šlamštą**.
-  - „iPhone“ telefone paspauskite ⓘ šalia numerio arba, jei ⓘ nėra, patį numerį. Slinkite žemyn ir paspauskite raudoną užrašą **Blokuoti…**
+  - „iPhone“ telefone paspauskite ⓘ šalia numerio arba, jei ⓘ nėra, patį numerį. Slinkite žemyn ir paspauskite raudoną užrašą **Blokuoti adresatą**
   - Telefonas paklaus dar kartą. Patvirtinkite – ir šis numeris nebeprisiskambins.
 steps:
   - title: Kada to reikia
@@ -59,11 +59,11 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite ⓘ šalia to numerio (1). Nėra ⓘ? Paspauskite patį numerį, ne mėlyną ragelį. Slinkite žemyn ir paspauskite raudoną užrašą **Blokuoti…** (2).
+      Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite ⓘ šalia to numerio (1). Nėra ⓘ? Paspauskite patį numerį, ne mėlyną ragelį. Slinkite žemyn ir paspauskite raudoną užrašą **Blokuoti adresatą** (2).
     image:
       src: media/shared/basics/block-find-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – skambučių sąraše apibrėžtas raidės i ženklas apskritime šalia viršutinio numerio. 2 – atsivėrusio puslapio apačioje apibrėžta raudona eilutė.'
-      marked: [Blokuoti…]
+      marked: [Blokuoti adresatą]
       unmarked: {Telefonas: earlier}
     tip: Raudono žodžio nematote? Slinkite puslapį žemyn.
   - title: Patvirtinkite
@@ -83,12 +83,12 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Telefonas paklaus dar kartą. Paspauskite raudoną užrašą **Blokuoti…** (1). Apačioje raudona eilutė taps mėlyna.
+      Telefonas paklaus dar kartą. Paspauskite raudoną užrašą **Blokuoti adresatą** (1). Apačioje raudona eilutė taps mėlyna.
 
       Užblokavote ne tą numerį? Paspauskite tą mėlyną eilutę – ji atblokuoja.
     image:
       src: media/shared/basics/block-confirm-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje iškilusiame lange apibrėžta raudona eilutė. Paskui puslapio apačioje ta eilutė – mėlyna.'
-      marked: [Blokuoti…]
+      marked: [Blokuoti adresatą]
 ---
 Sukčiai kartais skambina iš kito numerio. Tada padėkite ragelį ir užblokuokite tą numerį taip pat.
