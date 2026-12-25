@@ -156,19 +156,24 @@ for (const path of tries) {
       expect(await page.locator('[data-try-screen] .is-hinted').count()).toBeGreaterThan(0);
     });
 
-    test('a tap beside every part says where to look, and is no miss: the task does not come back', async ({ page }) => {
+    test('a tap beside every part says where to look, and is no miss: the task does not come back', async ({ page }, info) => {
+      if (info.project.name === 'phone') await page.setViewportSize({ width: 360, height: 740 });
       await page.goto(path);
       await ready(page);
       const tasks = await tasksOf(page);
       const i = tasks.findIndex((task) => task.do === 'tap');
       test.skip(i < 0, 'no task here asks to press a part');
       await doFirst(page, tasks, i);
-      // A point of the drawn screen that no part covers (its heading, a gap, the page of a browser).
+      const task = tasks[i]!;
+      // The lowest point of the drawn screen on view that no part covers (a page under its button,
+      // a gap, the page of a browser): on a screen taller than the phone, the part to press is far
+      // above it (review of this hint, lesson 26 at 360 x 740).
       const screen = page.locator('[data-try-screen]');
-      await screen.scrollIntoViewIfNeeded();
+      await screen.evaluate((el) => el.scrollIntoView({ block: 'end' }));
       const spot = await screen.evaluate((el) => {
         const r = el.getBoundingClientRect();
-        for (let y = r.top + 4; y < r.bottom - 4; y += 8)
+        const nav = document.querySelector('.player-nav')?.getBoundingClientRect().top ?? innerHeight;
+        for (let y = Math.min(r.bottom, innerHeight, nav) - 4; y > Math.max(r.top, 0) + 4; y -= 8)
           for (let x = r.left + 4; x < r.right - 4; x += 8) {
             const hit = document.elementFromPoint(x, y);
             if (hit && el.contains(hit) && !hit.closest('[data-part], button, a, input')) return { x: x - r.left, y: y - r.top };
@@ -178,6 +183,9 @@ for (const path of tries) {
       test.skip(!spot, 'every point of this screen is a part');
       await screen.click({ position: spot! });
       expect(await feedbackText(page)).toBe(await says(page, `again-${i}`));
+      // The part the words point at is in sight, whole, under the top of the window.
+      const target = await part(page, task.target[0]!).boundingBox();
+      expect(target!.y, 'the part to press is in sight').toBeGreaterThanOrEqual(-0.5);
       await expect(page.locator('[data-try-count]')).toHaveText(t('practice.taskOf', { n: i + 1, total: tasks.length }));
       for (const task of tasks.slice(i)) await doRight(page, task);
       await expect(feedback(page)).toContainText(await says(page, 'done'));
