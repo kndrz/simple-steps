@@ -1,67 +1,7 @@
 # "Check yourself" for lesson 33 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new
 # example to judge. Translating: translate the words, keep the order of the answers and right:.
-# Try it on step 2 (Android): open the storage in a copy of Settings and find what takes the most. The copy
-# has no search, so the line Storage stands in the list. The words are the system's own (packages/apps/Settings,
-# values/strings.xml): Settings, Storage, Videos, Apps, Games; Wi-Fi, Notifications, Battery as in lesson 27.
-# The sizes are made up.
-# Translating: translate the words, keep the ids (id:, target:, show:, step:) and icon:.
-try:
-  step: 2
-  screen: settings
-  words:
-    pages:
-      - id: settings
-        title: Settings
-        rows:
-          - id: wifi
-            name: Wi-Fi
-            icon: wifi
-          - id: notifications
-            name: Notifications
-            icon: bell
-          - id: storage
-            name: Storage
-            icon: database
-          - id: battery
-            name: Battery
-            icon: battery
-      - id: storage-page
-        title: Storage
-        rows:
-          - id: videos
-            name: Videos
-            value: 14 GB
-          - id: apps
-            name: Apps
-            value: 9 GB
-          - id: games
-            name: Games
-            value: 2 GB
-  tasks:
-    - do: tap
-      target: storage
-      show: settings
-      ask: Your phone has no space left. Press **Storage**.
-      feedback:
-        right: The Storage page opens. On your own phone you find it with the search.
-        again: Look for the line with a cylinder sign, **Storage**.
-        hint: It is the third line.
-    - do: choose
-      show: storage-page
-      ask: What takes the most space?
-      options:
-        - text: Videos.
-          right: true
-        - text: Apps.
-        - text: Games.
-      feedback:
-        right: '**Videos** take 14 GB. Start with them.'
-        again: Compare the numbers on the right. Which is the biggest?
-        hint: It is the first line, 14 GB.
-  done:
-    text: 'You found what takes the most. Now do it for real, on your own phone: open **Settings** and search for **Storage**.'
-    show: storage-page
-
+# There is no Try it screen: the learner opens the storage of their own phone at once (step 2). Looking is safe,
+# nothing gets deleted.
 check:
   - question: Your phone says it has almost no space left. The storage looks like this. Where do you start?
     image:

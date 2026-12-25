@@ -87,6 +87,15 @@ export function detoursOn(list: Detour[], path: string, here: string | undefined
   return list;
 }
 
+/**
+ * Back on the step a detour left, by its key back (not the browser's Back): the step says once that the
+ * learner is back and can do here what they just learnt (beginner walk, round 2).
+ */
+export function cameBack(list: Detour[], path: string): boolean {
+  const top = list.at(-1);
+  return top?.back === true && top.to === path;
+}
+
 /** The device a browser says it runs on, as the lessons name them (src/lib/schema.ts › PLATFORMS); undefined: not known. */
 export function platformOf(userAgent: string): string | undefined {
   if (/Android/i.test(userAgent)) return 'android';
@@ -140,6 +149,7 @@ export function initDetour(root: ParentNode = document) {
   const page = document.querySelector<HTMLElement>('[data-lesson], [data-cover], [data-finished]');
   const here = page?.dataset.lesson ?? page?.dataset.cover ?? page?.dataset.finished;
   const kept = read();
+  if (cameBack(kept, location.pathname)) for (const note of root.querySelectorAll<HTMLElement>('[data-detour-home]')) note.hidden = false;
   const list = detoursOn(kept, location.pathname, here);
   if (list.length !== kept.length) write(list);
   const from = list.at(-1);

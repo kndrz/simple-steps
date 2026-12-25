@@ -107,30 +107,27 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: |
-      Matote kelias programėles? Spauskite pavadinimą „Wikipedia“. Jos puslapyje po pavadinimu turi būti kūrėjas „Wikimedia Foundation“ (1). Eilutėje po juo – milijonai atsisiuntimų. Tinka? Spauskite **Įdiegti** (2).
+    text: Spauskite pavadinimą „Wikipedia“. Jos puslapyje po pavadinimu turi būti kūrėjas „Wikimedia Foundation“ (1). Jei taip, spauskite **Įdiegti** (2).
     image:
       src: media/shared/apps/page-android.svg
       alt: 'Programėlės puslapis „Android“ parduotuvėje. Dešinėje padidinta: 1 – po pavadinimu „Wikipedia“ apibrėžtas kūrėjas „Wikimedia Foundation“, 2 – apibrėžtas platus tamsus mygtukas.'
       marked: [Įdiegti]
-    tip: Vietoje **Įdiegti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
+    tip: Tikros programėlės puslapyje – milijonai atsisiuntimų. Vietoje **Įdiegti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
   - title: Patikrinkite ir įdiekite
     kind: do
     only: [iphone]
     away: true
-    text: |
-      Sąraše spauskite pavadinimą „Wikipedia“, ne reklamą virš jo. Jos puslapyje, eilutėje su žvaigždutėmis, raskite kūrėją (1). Vardas nukirptas? Eilutę braukite į kairę. Tai turi būti „Wikimedia Foundation“. Tinka? Spauskite **Gauti** (2).
+    text: Sąraše spauskite pavadinimą „Wikipedia“, ne reklamą virš jo. Eilutėje su žvaigždutėmis raskite kūrėją (1). Jei tai „Wikimedia Foundation“, spauskite **Gauti** (2).
     image:
       src: media/shared/apps/page-iphone.svg
       alt: 'Programėlės puslapis „iPhone“ parduotuvėje. Dešinėje padidinta: 1 – eilutės su žvaigždutėmis gale apibrėžtas žmogaus ženklas su kūrėjo vardu, 2 – prie pavadinimo apibrėžtas tamsus mygtukas.'
       marked: [Gauti]
-    tip: Vietoje **Gauti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
+    tip: Kūrėjo vardas nukirptas? Eilutę su žvaigždutėmis braukite į kairę. Vietoje **Gauti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
   - title: Atverkite programėlę
     kind: do
     only: [android]
     away: true
-    text: |
-      Palaukite, kol programėlė įsidiegs. Vietoje vieno mygtuko atsiras du. Spauskite dešinįjį – programėlė atsivers.
+    text: Palaukite, kol programėlė įsidiegs. Vietoje vieno mygtuko atsiras du. Spauskite dešinįjį, ne „Pašalinti“ – programėlė atsivers.
     image:
       src: media/shared/apps/open-android.svg
       alt: 'Tas pats puslapis, kai programėlė įdiegta. Dešinėje padidinta: vietoje vieno mygtuko – du, apibrėžtas dešinysis, tamsus.'
@@ -149,8 +146,7 @@ steps:
   - title: Dabar – programėlė, kurios reikia jums
     kind: do
     away: true
-    text: |
-      Kokios programėlės jums reikia – banko, orų, autobusų bilietų? Ieškokite jos pavadinimo. Reklamą (1) praleiskite. Atverkite eilutę su tiksliu pavadinimu (2), patikrinkite kūrėją ir įdiekite.
+    text: Ieškokite programėlės, kurios reikia jums, pavyzdžiui, banko, orų ar autobusų bilietų. Reklamą (1) praleiskite. Atverkite eilutę su tiksliu pavadinimu (2), patikrinkite kūrėją ir įdiekite.
     image:
       src: media/shared/apps/results.svg
       alt: 'Paieškos rezultatai telefono parduotuvėje. Dešinėje padidinta: 1 – pirmoje eilutėje tamsi reklamos žymė, 2 – apibrėžta antroji eilutė.'

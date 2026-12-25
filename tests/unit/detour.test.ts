@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { wayBackLines } from '../../src/lib/come-back';
 import { practiceSchema, screenStates, partsInState } from '../../src/lib/practice';
-import { detoursOn, markBack, parseDetour, parseDetours, platformOf, pushDetour } from '../../src/scripts/detour';
+import { cameBack, detoursOn, markBack, parseDetour, parseDetours, platformOf, pushDetour } from '../../src/scripts/detour';
 
 describe('a detour to a lesson and back', () => {
   const from = { lesson: '28-ask-ai-screen', to: '/lessons/26-buy-cinema-ticket/5/', step: '5', title: 'Buy a ticket' };
@@ -102,5 +102,17 @@ describe('the ask-ai screen', () => {
     expect(practice({ note: undefined }).success).toBe(false);
     expect(practice({ pages: [{ ...page, answer: undefined }] }).success).toBe(false);
     expect(practice({}, { target: 'send' }).success).toBe(false); // not on view on the site's page
+  });
+});
+
+describe('back on the step a detour left', () => {
+  const left = { lesson: '31-take-screenshot', to: '/lessons/12-scam-check/android/4/', step: '3', title: 'Ar tai sukčiai?' };
+  it('says so only when the learner came by the key back', () => {
+    expect(cameBack(markBack([left]), left.to)).toBe(true);
+    expect(cameBack([left], left.to)).toBe(false);
+  });
+  it('says nothing on any other page', () => {
+    expect(cameBack(markBack([left]), '/lessons/12-scam-check/android/2/')).toBe(false);
+    expect(cameBack([], left.to)).toBe(false);
   });
 });
