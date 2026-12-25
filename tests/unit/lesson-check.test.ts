@@ -1673,7 +1673,10 @@ describe('steps done by hand (meta.handWords, rule come-back)', () => {
     ...ctx,
     openWords: () => ({ address: ['address bar'], type: ['type'], go: [], app: [], hand: ['pack', 'the lid'], button: 'Open {address}' }),
   };
-  const box = { text: 'Pack the item and stick on the label (1).', image: { src: 'media/shared/numbered.svg', alt: 'A box. 1: the label.' } };
+  const box = {
+    text: 'Pack the item and stick on the label (1).',
+    image: { src: 'media/shared/numbered.svg', alt: 'A box. 1: the label.' },
+  };
   const handHints = (step: Record<string, unknown>) =>
     checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({}, { ...box, ...step }), body: '' }, withHand).filter(
       (i) => i.rule === 'come-back' && /work done by hand/.test(i.message),
