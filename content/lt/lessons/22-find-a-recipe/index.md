@@ -10,6 +10,10 @@
 # Peržiūrėta 2026-12-20: „Prieš pereinant į „Google““, „Atmesti viską“, „Priimti viską“ – gyvas google.com (hl=lt);
 # reklamos žodžių peržiūros kompiuteris pamatyti negalėjo („Google“ atsakė patikra, „Bing“ ir „DuckDuckGo“
 # reklamų nerodė): „Remiama“ ir „Reklama“ – kaip matyta 2026-12-15.
+# Nuo 2025-10-13 „Google“ visame pasaulyje teksto reklamas grupuoja po vienu užrašu „Sponsored results“ su mygtuku
+#   jas paslėpti (https://blog.google/products/ads-commerce/google-search-sponsored-results-label/). Lietuviško
+#   užrašo dar niekas nematė (docs/ui-labels.md), todėl 4–5 ir 7 žingsniai tinka abiem atvejams: užrašas prie
+#   rezultato arba vienas virš kelių („Remiami rezultatai“ – tik pavyzdys).
 # „Edge“ adreso eilutė ieško per „Bing“ (jo reklamos žymimos kitaip), todėl 7 žingsnyje – abu žodžiai.
 # Mygtukas atgal (6 žingsnis): kompiuteryje ← viršuje kairėje; „iPhone“ „Safari“ – ‹ apačioje kairėje;
 # „Chrome“ „Android“ telefone savo rodyklės neturi – telefono grįžimas (perbraukti nuo krašto arba „Atgal“).
@@ -29,7 +33,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti google.com**. Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti viską**.
   - Paspauskite naujo skirtuko adreso eilutę. Įrašykite, ko ieškote, pavyzdžiui, **sriubos receptas**, ir paspauskite „Enter“.
-  - Rezultatai su užrašu **Remiama** arba **Reklama** yra reklamos. Kažkas sumokėjo, kad jie būtų pirmi. Praleiskite juos.
+  - Rezultatai su užrašu **Remiama** arba **Reklama**, prie rezultato ar virš kelių, yra reklamos. Kažkas sumokėjo, kad jie būtų pirmi. Praleiskite juos.
   - 'Paspauskite rezultato pavadinimą, kad jį atidarytumėte. Atgal į sąrašą: naršyklėje paspauskite ← arba ‹. „Android“ telefone perbraukite nuo kairiojo ar dešiniojo ekrano krašto.'
 open: https://www.google.com
 explain:
@@ -82,7 +86,7 @@ steps:
     text: |
       Atsiras rezultatų sąrašas. Kiekvienas rezultatas turi pavadinimą ir svetainės adresą.
 
-      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama** (1). Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau (2).
+      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama** (1). Kartais vienas užrašas būna virš kelių rezultatų, pvz., „Remiami rezultatai“. Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau (2).
     image:
       src: media/shared/search/results.svg
       alt: Paieškos rezultatų sąrašas. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
@@ -92,7 +96,7 @@ steps:
     text: |
       Atsiras rezultatų sąrašas. Kiekvienas rezultatas turi pavadinimą ir svetainės adresą.
 
-      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama** (1). Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau (2).
+      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama** (1). Kartais vienas užrašas būna virš kelių rezultatų, pvz., „Remiami rezultatai“. Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau (2).
     image:
       src: media/shared/search/results-phone.svg
       alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.

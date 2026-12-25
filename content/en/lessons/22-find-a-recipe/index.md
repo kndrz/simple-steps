@@ -16,7 +16,7 @@
 # Chrome on an Android phone has none of its own: the phone's back (swipe in from an edge, or its Back key).
 id: 22-find-a-recipe
 status: published
-translatedFrom: {lang: lt, source: "6c2bf50c1bcb", practice: "96f89766c73b"}
+translatedFrom: {lang: lt, source: "b1d733a9f88a", practice: "96f89766c73b"}
 order: 22
 group: internet
 reviewed: 2026-12-20
@@ -31,7 +31,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Press **Open google.com** below. A window about cookies opens first? Press **Reject all**.
   - Press the address bar of the new tab. Type what you want, for example **soup recipe**, and press Enter.
-  - Results that say **Sponsored** or **Ad** are ads. Someone paid to put them first. Skip them.
+  - Results marked **Sponsored** or **Ad**, on the result or above a group, are ads. Someone paid to put them first. Skip them.
   - 'Press the title of a result to open it. Back to the list: in the browser, press ← or ‹. On an Android phone, swipe in from the left or right edge of the screen.'
 open: https://www.google.com
 explain:
@@ -84,7 +84,7 @@ steps:
     text: |
       A list of results appears. Each one has a title and the address of its website.
 
-      The first results may say **Sponsored** or **Ad** (1). Someone paid to be there. Skip them and look below (2).
+      The first results may say **Sponsored** or **Ad** (1). Sometimes one label sits above several results, such as “Sponsored results”. Someone paid to be there. Skip them and look below (2).
     image:
       src: media/shared/search/results.svg
       alt: A list of search results. 1 is the dark label of the first result, which has a red cross. 2 is the second result, circled, with a green tick.
@@ -94,7 +94,7 @@ steps:
     text: |
       A list of results appears. Each one has a title and the address of its website.
 
-      The first results may say **Sponsored** or **Ad** (1). Someone paid to be there. Skip them and look below (2).
+      The first results may say **Sponsored** or **Ad** (1). Sometimes one label sits above several results, such as “Sponsored results”. Someone paid to be there. Skip them and look below (2).
     image:
       src: media/shared/search/results-phone.svg
       alt: A phone with a list of search results, its top part enlarged beside it. 1 is the dark label of the first result, which has a red cross. 2 is the second result, circled, with a green tick.
@@ -116,7 +116,7 @@ steps:
 
       - Press the address bar (1).
       - Type what you would like to cook, and press Enter. Edge may use Bing: that is fine.
-      - Skip the results that say **Sponsored** or **Ad** (2).
+      - Skip the results marked **Sponsored** or **Ad** (2).
       - Compare two recipes.
     image:
       src: media/shared/search/for-real.svg

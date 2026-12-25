@@ -10,6 +10,8 @@ forks should read **Changed** and **Removed** before pulling).
 ### Changed
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
+- **Lesson 22** also recognises ads grouped under one label above several results (Google's "Sponsored
+  results"), and **lesson 21** says where Chrome's AI settings are, so it still fits when Chrome renames them.
 - An enlarged picture opens whole, fitted to the screen, not at 1.5× cut on both sides; Bigger zooms in from there.
   The answer cards of a comparison (lesson 34 step 1) each wait whole under Back / Next instead of being cut by them.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
