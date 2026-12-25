@@ -34,7 +34,7 @@
 #   screenshot: capture/manual/ai-providers.md.
 # Translating: the price has no currency and the ad no town; add yours. Write each bold button name as
 # Microsoft's sign-in page shows it in your language.
-translatedFrom: {lang: lt, source: "584bd16f28e1", practice: "453fcc22fa3e"}
+translatedFrom: {lang: lt, source: "bf8356adafca", practice: "453fcc22fa3e"}
 id: 19-copilot
 status: published
 unverified: "copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-24); what follows Continue with Google or Next, and the chat itself, come from Microsoft's help pages; nobody signed in to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
@@ -86,11 +86,11 @@ steps:
     there: There, press the round button at the top right, then **Continue with Google**.
     image:
       src: third-party/en/19-copilot/2.webp
-      alt: Microsoft's page Sign in. The field for an email address is circled; under it, an arrow points at the link Create one! At the bottom, the button Continue with Google is circled.
-      marked: [Create one!, Continue with Google]
+      alt: Microsoft's page Sign in, with a field for an email address. An arrow points at the button Continue with Google at the bottom, which is circled.
+      marked: [Continue with Google]
       credit: Microsoft is a trademark of the Microsoft group of companies.
     tip: 'Do not press “Download the app”: you do not need the app. No Google account? Type your email and press **Next**. No account at all? Press **Create one!** and follow the steps Microsoft shows. It is free. The chat opens at once? You can ask without signing in too, but nothing is saved.'
-  - title: Ask it yourself
+  - title: Ask Copilot
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
@@ -101,7 +101,15 @@ steps:
       src: media/shared/copilot/send.svg
       alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
       marked: [arrow]
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). What AI added by itself, keep only if it is true. Selling something else? Change the item and the price, and add your town.'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). What AI added by itself, keep only if it is true.'
+  - title: Now your ad
+    kind: do
+    text: |
+      In the same chat, write what you are selling: the item, its state, the price and the town. Delete what you did not say.
+    image:
+      src: media/shared/copilot/send.svg
+      alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
+    tip: Nothing to sell? Ask for a birthday invitation or a notice about a lost cat.
 ---
 Everything here is free. Microsoft also sells paid plans: you do not need one.
 

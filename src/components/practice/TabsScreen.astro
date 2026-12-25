@@ -3,13 +3,18 @@
  * Look-alike screen "tabs": a browser with two or three tabs, each a page of its own (a state by
  * the tab's id), and the way between them in the form the learner's device has (`form:`):
  * - strip: the tabs in a row along the top of a computer's window, each a part;
- * - square-top / square-bottom: a phone's square key (part `tabs`) at the top or in the bottom bar,
- *   then the open tabs side by side (state `grid`), each a part;
+ * - square-top: Android's Chrome, the address and the square key (part `tabs`) at the top;
+ * - square-bottom: Chrome, Firefox or Edge on an iPhone, the address at the top and the square key in
+ *   the row of buttons at the bottom (back, forward, new tab, square, more: only the square is a part);
+ *   either way the open tabs then side by side (state `grid`), each a part;
  * - menu: Safari's ⋯ key (part `menu`), its menu with the row `all-tabs` (state `menu`), then the grid.
  * The first tab is this website: it carries the site's own icon (public/favicon.svg, a fork's own);
  * the others carry a globe. Every word comes from practice.yaml.
  */
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
 import Ellipsis from '@lucide/astro/icons/ellipsis';
+import Plus from '@lucide/astro/icons/plus';
 import Globe from '@lucide/astro/icons/globe';
 import Copy from '@lucide/astro/icons/copy';
 import PhoneFrame from './PhoneFrame.astro';
@@ -54,7 +59,7 @@ const Wrap = phone ? PhoneFrame : 'div';
             </button>
           </div>
         )}
-        {!phone && (
+        {(!phone || form === 'square-bottom') && (
           <div class="try-bar">
             <span class="try-field try-address">{addressPieces(w(tab.address)).map((piece, i) => (i ? [<wbr />, piece] : piece))}</span>
           </div>
@@ -68,18 +73,23 @@ const Wrap = phone ? PhoneFrame : 'div';
             <p>{w(line)}</p>
           ))}
         </div>
-        {phone && form !== 'square-top' && (
+        {phone && form === 'square-bottom' && (
+          <div class="try-bar try-bar-bottom try-toolbar">
+            <ChevronLeft class="icon" aria-hidden="true" />
+            <ChevronRight class="icon" aria-hidden="true" />
+            <Plus class="icon" aria-hidden="true" />
+            <button type="button" class="try-part try-icon-key try-tabs-key" data-part="tabs" aria-label={t('practice.parts.tabs')} lang={labelLang}>
+              <span class="try-tabs-square" aria-hidden="true" />
+            </button>
+            <Ellipsis class="icon" aria-hidden="true" />
+          </div>
+        )}
+        {phone && form === 'menu' && (
           <div class="try-bar try-bar-bottom">
             <span class="try-field try-address">{addressPieces(w(tab.address)).map((piece, i) => (i ? [<wbr />, piece] : piece))}</span>
-            {form === 'square-bottom' ? (
-              <button type="button" class="try-part try-icon-key try-tabs-key" data-part="tabs" aria-label={t('practice.parts.tabs')} lang={labelLang}>
-                <span class="try-tabs-square" aria-hidden="true" />
-              </button>
-            ) : (
-              <button type="button" class="try-part try-icon-key" data-part="menu" aria-label={t('practice.parts.menu')} lang={labelLang}>
-                <Ellipsis class="icon" />
-              </button>
-            )}
+            <button type="button" class="try-part try-icon-key" data-part="menu" aria-label={t('practice.parts.menu')} lang={labelLang}>
+              <Ellipsis class="icon" />
+            </button>
           </div>
         )}
       </div>

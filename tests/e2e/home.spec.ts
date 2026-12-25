@@ -177,6 +177,16 @@ test('home: after a started lesson the big key says "Continue" and opens the ste
   await expect(page).toHaveURL(new RegExp(`${guideUrl}2/$`));
 });
 
+test('home: "Jump straight in" (featured:) is for a first visit; once a lesson is begun only the big key leads on', async ({ page }) => {
+  test.skip(!config.featured, 'this site features no lesson');
+  await page.goto(``);
+  await expect(page.locator('[data-home-featured] a')).toBeVisible();
+  await page.goto(`${guideUrl}1/`);
+  await page.goto(``);
+  await expect(page.locator('.button-giant')).toHaveText(t('home.continue'));
+  await expect(page.locator('[data-home-featured]')).toBeHidden();
+});
+
 test('lessons list: levels from the content, every lesson open, time on every card', async ({ page }) => {
   await page.goto(`lessons/`);
   const groups = page.locator('.lesson-group');

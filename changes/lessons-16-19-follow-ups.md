@@ -1,0 +1,3 @@
+section: Changed
+
+Lessons 01 and 16 to 19 follow-ups (beginner walk and review of PR 120): lessons 17, 18 and 19 end with a "Your own" step 4 in the same chat (step moves `2026-12-step4-17/18/19`, server migration `1766801600_own_17_18_19`); lesson 01's QR-code line moves to the tip; lesson 16's last step names the pie chat, the follow-up to write and the phone's key with two lines, beside a new drawing of a computer and a phone; lesson 18's sign-up step names Verify code and the card "Get the app" not to press; lesson 19's sign-in picture marks only Continue with Google and keeps the key whole; lesson 17's picture shows the lesson's own garlic question (the capture now reads a step's copy box).

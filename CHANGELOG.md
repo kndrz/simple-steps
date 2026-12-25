@@ -25,6 +25,8 @@ forks should read **Changed** and **Removed** before pulling).
   results"), and **lesson 21** says where Chrome's AI settings are, so it still fits when Chrome renames them.
 - An enlarged picture opens whole, fitted to the screen, not at 1.5× cut on both sides; Bigger zooms in from there.
   The answer cards of a comparison (lesson 34 step 1) each wait whole under Back / Next instead of being cut by them.
+- Lesson 0's tab practice for Chrome, Firefox and Edge on an iPhone looks like the real browser: the address at the top, the
+  square in the row of buttons at the bottom. A tap on the pretend page or address says where to look; Safari's pretend phone is centred.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - Back on the step from "Stuck?" › "How do I take a screenshot?", the step now says what comes next: "You are back.
@@ -114,6 +116,7 @@ forks should read **Changed** and **Removed** before pulling).
   delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
+- Lessons 05, 06, 08 and 24, small wording fixes from the walk after #70: the computer step says the keys as hold and press (Ctrl, or Cmd on a Mac, then V) and has its own tip, plainer short lines, a check answer that makes sense, a prompt that suits everyone ("be meistro"), and how to zoom and send a photo said in full.
 - Line 3, the cookie line and line 4 under an Open key are never split between rows by Back / Next, on a laptop or
   a phone: a line that would be split waits whole under the keys (lessons 11, 12, 26, 28 and 38).
 - Lesson 25's last computer step says how to select with the mouse and copy with Ctrl and C, as steps 2 and 3 do.
