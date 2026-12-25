@@ -67,10 +67,11 @@ forks should read **Changed** and **Removed** before pulling).
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
 - A site icon added to the Home screen carries the site's name in the learner's language and the
-  site's own icon, and on Android it opens that language's home page, whichever page it was added
-  from: a web app manifest per language (`site-<lang>.webmanifest`, from `siteName` and
-  `basePath`) and an iPhone icon (`apple-touch-icon.png`), drawn at build time from
-  `public/favicon.svg`. It opens in the browser as any link does (no separate app window).
+  site's own icon, and opens the page that was added: a web app manifest per language
+  (`site-<lang>.webmanifest`, from `siteName` and `basePath`) and an iPhone icon
+  (`apple-touch-icon.png`), drawn at build time from `public/favicon.svg`. On Android it opens in
+  the browser as any link does. On an iPhone (iOS 26) it opens as a web app with storage of its
+  own unless the learner switches off "Open as Web App".
 - **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
   camera at the code, read the address in the link, and only then open it; a code on a street machine
   that asks for your card is a scam sign. Three steps, three minutes, three check questions. New skill

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from '../../src/lib/config';
-import { localeHref } from '../../src/lib/urls';
 import { GET, getStaticPaths } from '../../src/pages/[manifest].webmanifest';
 import { SITE_ICONS, drawIcon } from '../../src/lib/site-icons';
 
@@ -18,15 +17,17 @@ describe('web app manifest (a Home screen icon, lesson 52)', () => {
     expect(paths.map((p) => p.params.manifest)).toEqual(config.locales.map((l) => `site-${l}`));
   });
 
-  it.each(config.locales)('%s: the site name from site.config.yaml, opening that language’s home in the browser', async (lang) => {
+  it.each(config.locales)('%s: the site name from site.config.yaml, opening the page that was added, in the browser', async (lang) => {
     const { type, body } = await manifestOf(lang);
     expect(type).toBe('application/manifest+json');
     expect(body.name).toBe(config.siteName[lang]);
     expect(body.short_name).toBe(config.siteName[lang]);
-    expect(body.start_url).toBe(localeHref(lang));
+    // No start_url: the icon opens the page that was added (lesson 52 goes on from there).
+    expect(body.start_url).toBeUndefined();
+    expect(body.id).toBeUndefined();
     expect(body.scope).toBe(config.basePath);
     expect(body.lang).toBe(lang);
-    // No app window with storage of its own: the learner's ticked steps stay in their browser.
+    // On Android no app window with storage of its own: the learner's ticked steps stay in the browser.
     expect(body.display).toBe('browser');
     // Only this site's own files (manifest-src 'self', no third-party requests).
     for (const icon of body.icons) expect(icon.src.startsWith(config.basePath)).toBe(true);
