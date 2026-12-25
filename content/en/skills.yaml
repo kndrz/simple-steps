@@ -21,6 +21,7 @@ names:
   confirm-on-phone: Log in and confirm with the app on your phone
   copy-paste: Copy text and paste it somewhere else
   video-call: Make a video call
+  save-contact: Save a phone number with a name
   ask-ai: Ask AI a question
   ai-limits: Know where AI gets things wrong
   ai-private-data: Know what not to tell AI
