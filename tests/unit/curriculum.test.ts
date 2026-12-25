@@ -1,6 +1,9 @@
 /** The curriculum (src/lib/curriculum.ts): teachers, "good to know first", suggested order and the checks. */
 import { describe, expect, it } from 'vitest';
 import {
+  allSkillNames,
+  allSkills,
+  skillHomeIssues,
   baseOrder,
   type CurriculumInput,
   type CurriculumLesson,
@@ -373,35 +376,71 @@ describe('the lessons of this project', () => {
   const ladderOf = (lang: string) => levelsSchema.parse(parse(readFileSync(`content/${lang}/levels.yaml`, 'utf8')));
   const tracksOf = (lang: string) => groupsSchema.parse(parse(readFileSync(`content/${lang}/groups.yaml`, 'utf8'))).groups.map((g) => g.id);
   const lessonsOf = (lang: string) => lessonIds(lang).map((id) => lessonSchema.parse(readLesson(lang, id).data));
-  const skills = skillsSchema.parse(parse(readFileSync('content/skills.yaml', 'utf8'))).skills;
+  const shared = skillsSchema.parse(parse(readFileSync('content/skills.yaml', 'utf8'))).skills;
+  const skills = allSkills(shared, contentLangs().flatMap(lessonsOf));
   const short = (list: { id: string }[]) => list.map((l) => l.id.split('-')[0]); // "07-…" → "07", "120-…" → "120"
 
   it.each(contentLangs())('%s: the curriculum has nothing to report', (lang) => {
-    const names = skillNamesSchema.parse(parse(readFileSync(`content/${lang}/skills.yaml`, 'utf8'))).names;
+    const names = allSkillNames(skillNamesSchema.parse(parse(readFileSync(`content/${lang}/skills.yaml`, 'utf8'))).names, lessonsOf(lang));
     const reference = { lang: 'en', ladder: ladderOf('en'), tracks: tracksOf('en') };
-    const issues = curriculumIssues({ lessons: lessonsOf(lang), ladder: ladderOf(lang), tracks: tracksOf(lang), skills, names, reference });
+    const issues = curriculumIssues({
+      lessons: lessonsOf(lang),
+      ladder: ladderOf(lang),
+      tracks: tracksOf(lang),
+      skills,
+      shared,
+      names,
+      reference,
+    });
     expect(issues.map((i) => `${i.level} ${i.lesson ?? i.where}: ${i.message}`)).toEqual([]);
   });
 
+  // The orders are checked by what they must be, not by a hand-kept list, so a new lesson needs no
+  // edit here: every lesson of a level once, after the lessons of its level that teach what it uses,
+  // the same in every language, and the level path is the levels' orders one after another.
   it.each(contentLangs())('%s: the suggested order of each level', (lang) => {
     const lessons = lessonsOf(lang);
     const { levels } = ladderOf(lang);
-    const order = Object.fromEntries(levels.map((l) => [l.id, short(suggestedOrder(l.id, lessons, levels))]));
-    expect(order).toEqual({
-      start: ['00', '23', '24', '25', '27', '31', '04'],
-      everyday: ['01', '02', '03', '22', '29', '30', '37', '42', '35', '44', '34', '39', '33', '36'],
-      confident: ['05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '38', '32', '40'],
-      advanced: ['06', '07', '08', '09', '10', '11', '14', '21'],
+    for (const level of levels) {
+      const order = suggestedOrder(level.id, lessons, levels);
+      const own = lessons.filter((l) => l.level === level.id);
+      expect(short(order).sort(), level.id).toEqual(short(own).sort());
+      for (const [i, lesson] of order.entries()) {
+        for (const { lesson: first } of learnFirst(lesson, lessons, levels)) {
+          if (first.level === level.id) expect(order.indexOf(first), `${first.id} before ${lesson.id}`).toBeLessThan(i);
+        }
+      }
+    }
+    expect(short(suggestedOrder(levels[0]?.id ?? '', lessons, levels))[0]).toBe('00');
+  });
+
+  it('a skill a lesson brings has one home, named in every language', () => {
+    const lessons = contentLangs().flatMap((lang) =>
+      lessonIds(lang).map((id) => ({ lang, id, skills: lessonSchema.parse(readLesson(lang, id).data).skills })),
+    );
+    expect(skillHomeIssues(lessons)).toEqual([]);
+    const a = { lang: 'lt', id: '38-x', skills: { 'check-shop': 'Patikrinti' } };
+    expect(skillHomeIssues([a, { lang: 'en', id: '38-x' }]).map((i) => `${i.lang} ${i.id}`)).toEqual(['en 38-x']);
+    expect(skillHomeIssues([a, { lang: 'en', id: '39-y', skills: { 'check-shop': 'Check' } }]).map((i) => i.message)).toEqual([
+      '"check-shop" is brought by 38-x too: keep it in one lesson',
+    ]);
+  });
+
+  it('the suggested orders are the same in every language', () => {
+    const orders = contentLangs().map((lang) => {
+      const lessons = lessonsOf(lang);
+      const { levels } = ladderOf(lang);
+      return levels.map((l) => short(suggestedOrder(l.id, lessons, levels)));
     });
+    for (const order of orders.slice(1)) expect(order).toEqual(orders[0]);
   });
 
   it.each(contentLangs())('%s: the walking order of the site (the level path)', (lang) => {
+    const lessons = lessonsOf(lang);
     const { levels } = ladderOf(lang);
-    // start: 00, 23, 24, 25, 27, 31, 04 · everyday: 01, 02, 03, 22, 29, 30, 37, 42, 35, 44, 34, 39, 33, 36 · confident: 05, 12, 13, 15 … 20, 26, 28, 38, 32, 40 · advanced: 06 … 11, 14, 21
-    const start = ['00', '23', '24', '25', '27', '31', '04'];
-    const everyday = ['01', '02', '03', '22', '29', '30', '37', '42', '35', '44', '34', '39', '33', '36'];
-    const path = [...start, ...everyday, '05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '38', '32', '40'];
-    expect(short(levelPath(lessonsOf(lang), levels))).toEqual([...path, '06', '07', '08', '09', '10', '11', '14', '21']);
+    const path = levels.flatMap((l) => short(suggestedOrder(l.id, lessons, levels)));
+    expect(short(levelPath(lessons, levels))).toEqual(path);
+    expect(path.length).toBe(lessons.length);
   });
 
   it.each(contentLangs())('%s: "Where do I start?" asks one question per page and ends on a level', (lang) => {

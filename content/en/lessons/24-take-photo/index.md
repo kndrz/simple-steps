@@ -11,7 +11,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/, media/shared/ai/).
 id: 24-take-photo
 status: published
-translatedFrom: {lang: lt, source: "3175f80de6b6", practice: "70b11e4adfa1"}
+translatedFrom: {lang: lt, source: "8e892b51625d", practice: "4c24fd5fca36"}
 order: 24
 group: device
 title: Take a photo of a sheet and send it
@@ -47,7 +47,7 @@ steps:
     text: Put a bill or a manual by a window. Hold the phone straight above the sheet so all of it fits. Press the big round button.
     image:
       src: media/shared/basics/camera-shutter.svg
-      alt: A camera app on a phone, showing a flower in a pot. The big round button at the bottom is circled.
+      alt: A camera app on a phone, showing a sheet of paper with lines of text. The big round button at the bottom is circled.
     tip: The camera is on the home screen or in the list of all apps. The phone asks for permission to use the camera? Allow it.
   - title: Check that it can be read
     kind: do
