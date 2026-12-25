@@ -135,6 +135,7 @@ steps:
     tip: Later you find the app among the others. Swipe up on the home screen. No longer need it? Open its page in the store and press **Uninstall**.
   - title: Open the app
     kind: do
+    sensitive: true
     only: [iphone]
     away: true
     text: |
