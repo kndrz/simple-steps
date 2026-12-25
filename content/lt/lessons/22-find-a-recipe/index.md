@@ -86,7 +86,7 @@ steps:
     text: |
       Atsiras rezultatų sąrašas. Kiekvienas rezultatas turi pavadinimą ir svetainės adresą.
 
-      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama** (1). Kartais vienas užrašas būna virš kelių rezultatų, pvz., „Remiami rezultatai“. Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau (2).
+      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama** (1), prie rezultato ar virš kelių. Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau (2).
     image:
       src: media/shared/search/results.svg
       alt: Paieškos rezultatų sąrašas. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
@@ -96,7 +96,7 @@ steps:
     text: |
       Atsiras rezultatų sąrašas. Kiekvienas rezultatas turi pavadinimą ir svetainės adresą.
 
-      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama** (1). Kartais vienas užrašas būna virš kelių rezultatų, pvz., „Remiami rezultatai“. Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau (2).
+      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama** (1), prie rezultato ar virš kelių. Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau (2).
     image:
       src: media/shared/search/results-phone.svg
       alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
