@@ -64,6 +64,10 @@ export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay =
     const own = familyOfWay(way) === device && mine.some((v) => v.dataset.stepWay === way);
     for (const v of mine) v.hidden = v.dataset.stepWay !== (own ? way : device);
   }
+  // A task in a phone's app, read on a computer (walkthrough round 10, lesson 4 step 4): the way
+  // between a computer's tabs has nothing to do with it.
+  // Its <details> may already be a key opening a sheet (src/scripts/explain.ts), with the same class and mark.
+  for (const how of root.querySelectorAll<HTMLElement>('.way-back-how[data-phone-task]')) how.hidden = family === 'computer';
   for (const panel of root.querySelectorAll<HTMLElement>('[data-way-back-panel]')) {
     const ways = [...panel.querySelectorAll<HTMLElement>('.way-back-device[data-for]')];
     const device = (panel.dataset.family as BackFamily | undefined) ?? family;

@@ -72,7 +72,7 @@ steps:
   - title: Find the free times
     kind: do
     open: {url: https://www.google.com, name: Google, site: doctorBooking}
-    text: '{{#if countrySites.doctorBooking.url}}On {{countrySites.doctorBooking.name}}, look for a time with a family doctor. You need not sign in yet.{{else}}Press **Open google.com**, search for your clinic and open its page for booking a visit. Often you need not sign in yet.{{/if}}'
+    text: '{{#if countrySites.doctorBooking.url}}On {{countrySites.doctorBooking.name}}, look for a time with a family doctor. You need not sign in yet.{{else}}Press **Open google.com**, search for your clinic and open its booking page. Often you need not sign in yet.{{/if}}'
     there: There, choose your area (1) and the kind of doctor (2), then press the search button (3).
     image:
       src: media/shared/services/doctor-search.svg
@@ -80,6 +80,8 @@ steps:
     tip: The list of areas is long, so type the first letters of yours. Looking for a specialist, not a family doctor? You can also search in the area next to yours.
   - title: Look through the list
     kind: do
+    # The tab now shows the clinic's booking page, not Google: the way-back lines say so. Short, as name: (see the top).
+    inTab: clinic
     text: |
       On many pages the list is wide: slide it to the left (1). Look for the earliest time (2).
 
