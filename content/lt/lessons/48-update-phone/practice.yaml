@@ -9,7 +9,7 @@ check:
         why: Diegimas užtrunka. Su krovikliu telefonas neišsijungs pusiaukelėje.
       - text: Atidedu visam laikui.
         why: Be naujinių telefone lieka spragos, pro kurias lenda sukčiai.
-      - text: Atnaujinu iškart.
+      - text: Atnaujinu iškart, kol dar veikia.
         why: Pritrūkus baterijos diegimas nutrūks. Pirma prijunkite kroviklį.
   - question: 'Žinutė: „Jūsų telefonas užkrėstas! Spauskite nuorodą ir atnaujinkite.“ Ką darote?'
     image:

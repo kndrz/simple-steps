@@ -7,12 +7,12 @@ check:
       src: media/shared/qr/too-close.svg
       alt: 'A phone camera very close to a QR code: only part of it shows on the screen, its edges cut off.'
     answers:
-      - text: I move the phone back so the whole code fits on the screen.
+      - text: I move the phone back to fit the whole code.
         right: true
         why: The camera reads the code when it sees all of it.
       - text: I take a photo of the code and send it to myself.
         why: No photo needed. The camera can’t see the whole code, so move the phone back.
-      - text: I download a special app.
+      - text: I download a special QR code app.
         why: On most phones the camera reads codes by itself. Just move the phone back.
   - question: The camera shows a link, but the address is long, strange and nothing like the café's. What do you do?
     answers:

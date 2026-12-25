@@ -15,7 +15,7 @@ check:
     answers:
       - text: I answer. It must be important.
         why: It is the same person. Important matters do not come like this.
-      - text: I hang up and block this number too.
+      - text: I block this number too.
         right: true
         why: Scammers change numbers. You can block each new one the same way.
       - text: I change my own number.
@@ -24,7 +24,7 @@ check:
     answers:
       - text: Yes, they get a message.
         why: No message comes. But they can no longer get through to you.
-      - text: No, no message comes, but they can no longer get through.
+      - text: No, but they can't get through.
         right: true
         why: Made a mistake? You unblock the number in the same place where you blocked it.
       - text: Their phone stops working.
