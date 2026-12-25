@@ -1735,6 +1735,9 @@ main:has(> .player) {
     display: none;
   }
 }
+.player-figure-example {
+  margin-top: var(--s-3);
+}
 
 /*
  * A printed step (lesson 57 has the learner print one): the step's words and picture on paper,

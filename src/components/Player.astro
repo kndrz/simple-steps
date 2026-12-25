@@ -106,8 +106,9 @@ const wayAttrs = (way?: BackWay) => (way ? { 'data-step-way': way, 'data-family'
 /**
  * The picture before the words, unless the worked example already stands there: a step for one
  * device keeps both (lesson 25: the message to copy, and how this device copies it), and two blocks
- * above the words would push the step's order off a phone's first screen. Its picture then follows
- * the words, as a Try it step's does.
+ * above the words would push the step's order off a phone's first screen. Its picture then stands
+ * under the example, after the words on a phone and in the example's column beside them on a wide
+ * screen.
  */
 const figureFirst = shown && !practice && !example;
 /**
@@ -313,6 +314,15 @@ const extra: ('tabs' | 'tip')[] = [
       example && !practice && (
         <div class="player-media">
           <ExampleChat example={example} contentLang={lesson.lang} source={src} lang={lang} />
+          {/* The picture under the example, in the same column: beside the words on a wide screen it was
+               under Back / Next, off the first screen (lesson 25 step 2 on a computer, walkthrough round 12). */}
+          {
+            shown && (
+              <div class="player-figure player-figure-example">
+                <StepMedia step={step} lesson={lesson} lang={lang} />
+              </div>
+            )
+          }
         </div>
       )
     }
@@ -339,7 +349,7 @@ const extra: ('tabs' | 'tip')[] = [
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
       {figureFirst && step.image?.credit && <p class="figure-credit" lang={lesson.lang}>{f(step.image.credit)}</p>}
       {
-        shown && !figureFirst && (
+        shown && !figureFirst && !(example && !practice) && (
           <div class="player-figure">
             {versionsOf('image').map((v) =>
               v.way ? (
