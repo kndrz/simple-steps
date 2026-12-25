@@ -1,0 +1,11 @@
+---
+/**
+ * Right before a page's "Which device do you have?": public/device-wait.js, run before the question
+ * is drawn, keeps it out of sight when a device is kept, while src/scripts/my-device.ts sends the
+ * learner on to that device's page (decision 011). Without it the question flashed for a moment.
+ */
+import { loadConfig } from '../lib/config';
+import { myDeviceKey } from '../lib/progress/my-device';
+import { asset } from '../lib/urls';
+---
+<script is:inline src={asset('device-wait.js')} data-key={myDeviceKey(loadConfig().siteId)}></script>

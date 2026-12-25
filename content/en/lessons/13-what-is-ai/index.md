@@ -35,7 +35,7 @@
 #   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "545db656bd57", practice: "a7c9698eb8cd"}
+translatedFrom: {lang: lt, source: "b9e0cfb09466", practice: "a7c9698eb8cd"}
 order: 13
 group: ai
 title: How far you can trust AI
@@ -73,14 +73,14 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      You know your town better than AI does. Are all five things right? If so, ask about your work or a hobby.
+      You know your town better than AI does. Are all five things right?
     prompt: 'What is my town known for? Name five things. My town:'
     there: There, paste the text, add your town, then press the arrow.
     image:
       src: media/shared/chatgpt/paste-devices.svg
       alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
       marked: [Paste, Ctrl, V]
-    tip: 'On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).'
+    tip: 'On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V). All five right? Ask about your work or a hobby.'
   - title: When to trust it, when to check
     kind: read
     text: 'Not every mistake costs the same. Also: what you write to AI goes to the company and is kept there. So do not type passwords, PINs or your ID number.'

@@ -552,7 +552,12 @@ test('a finished lesson that asks the device first says "Done" above the questio
     },
     { k: key, id: id!, own, ticks },
   );
+  // The steps seen tell the device (decision 011): the lesson's page goes on to that device's, which says Done.
   await page.goto(`lessons/${id}/`);
+  await expect(page).toHaveURL(new RegExp(`lessons/${id}/${device}/$`));
+  await expect(page.locator('[data-cover-done]')).toBeVisible();
+  // Asked on purpose ("Not your device? Choose another"): Done above the question too.
+  await page.goto(`lessons/${id}/#choose`);
   await expect(page.locator('[data-cover-done]')).toHaveText(t('lessons.done'));
   await expect(page.locator('[data-cover-done]')).toBeVisible();
   await expect(page.locator('[data-device-choices]')).toBeVisible();
