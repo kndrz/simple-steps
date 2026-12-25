@@ -1,0 +1,30 @@
+# Check yourself for lesson 82 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real phone.
+check:
+  - question: The phone rings and the screen is locked. Pressing the key doesn't work. What do you do?
+    answers:
+      - text: Swipe the green handset with my finger.
+        right: true
+        why: On a locked screen, the handset often needs a swipe.
+      - text: Wait until it stops ringing.
+        why: Then you miss the call. Swipe the green handset.
+      - text: Press the button on the side.
+        why: It often only silences the ringing. Swipe the green handset.
+  - question: You come home and see a red entry with your sister's name. What does it mean?
+    answers:
+      - text: She called, but you didn't answer.
+        right: true
+        why: Missed calls show in red. Press it to call back.
+      - text: Her number is blocked.
+        why: No, a red entry is a missed call.
+      - text: Her message didn't get through.
+        why: No, this is the list of calls. She called.
+  - question: At night, you missed a call from a strange foreign number. What do you do?
+    answers:
+      - text: Call back; it may be important.
+        why: Such a call can cost a lot. Someone important will call again or write.
+      - text: Don't call back.
+        right: true
+        why: Scammers hope you call back a premium number.
+      - text: Call back, but only briefly.
+        why: It's costly from the first minute. Don't call back.

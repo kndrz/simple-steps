@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 82 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame telefone.
+check:
+  - question: Telefonas skamba, o ekranas užrakintas. Mygtuko paspausti nepavyksta. Ką darote?
+    answers:
+      - text: Nubraukiu žalią ragelį pirštu.
+        right: true
+        why: Užrakintame ekrane ragelį dažnai reikia nubraukti.
+      - text: Laukiu, kol nustos skambėti.
+        why: Tada praleisite skambutį. Nubraukite žalią ragelį.
+      - text: Spaudžiu šoninį mygtuką.
+        why: Jis dažnai tik nutildo skambutį. Nubraukite žalią ragelį.
+  - question: Grįžote namo ir matote raudoną įrašą su sesers vardu. Ką tai reiškia?
+    answers:
+      - text: Ji skambino, bet neatsiliepėte.
+        right: true
+        why: Raudonai rodomi praleisti skambučiai. Paspauskite – perskambinsite.
+      - text: Jos numeris užblokuotas.
+        why: Ne, raudonas įrašas – praleistas skambutis.
+      - text: Jai nepavyko išsiųsti žinutės.
+        why: Ne, tai skambučių sąrašas. Ji skambino.
+  - question: Naktį buvo praleistas skambutis iš keisto užsienio numerio. Ką darote?
+    answers:
+      - text: Perskambinu – gal kas svarbaus.
+        why: Toks skambutis gali kainuoti brangiai. Svarbus žmogus paskambins dar kartą ar parašys.
+      - text: Neperskambinu.
+        right: true
+        why: Sukčiai tikisi, kad perskambinsite brangiu numeriu.
+      - text: Perskambinu, bet tik trumpai.
+        why: Brangu nuo pirmos minutės. Neperskambinkite.
