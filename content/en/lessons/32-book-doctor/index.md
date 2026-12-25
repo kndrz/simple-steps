@@ -15,7 +15,7 @@
 id: 32-book-doctor
 status: published
 countryChecked: [short 1, short 5, step 2 open, step 3 tip, step 4 tip, step 5 tip]
-translatedFrom: {lang: lt, source: "c2e4fb64abd0", practice: "6351a6893a04"}
+translatedFrom: {lang: lt, source: "1d891d9a5b55", practice: "6351a6893a04"}
 order: 250
 group: services
 reviewed: 2026-12-24
