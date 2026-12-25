@@ -13,7 +13,7 @@ check:
         why: No need. Fix only the wrong word.
   - question: You press the microphone for the first time, and the phone asks whether to allow the microphone. What do you do?
     answers:
-      - text: I allow it.
+      - text: I press “Allow”.
         right: true
         why: Without the microphone the phone can't hear you. You can take it back in Settings.
       - text: I say no and speak louder.
