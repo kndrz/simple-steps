@@ -46,7 +46,7 @@ steps:
     only: [android]
     away: none
     text: |
-      Pabandykite su šiuo puslapiu.
+      Išbandykite čia pat: padarykite šio puslapio kopiją.
 
       Vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus ir atleiskite. Ekranas mirkteli: kopija jau jūsų nuotraukose.
     image:
@@ -58,7 +58,7 @@ steps:
     only: [iphone]
     away: none
     text: |
-      Pabandykite su šiuo puslapiu.
+      Išbandykite čia pat: padarykite šio puslapio kopiją.
 
       Vienu metu paspauskite šoninį ir garsumo didinimo mygtukus ir iškart atleiskite. Kopija užėmė visą ekraną? Viršuje paspauskite varnelę, tada **Išsaugoti programoje „Nuotraukos“**.
     image:
@@ -72,7 +72,7 @@ steps:
     only: [windows]
     away: none
     text: |
-      Pabandykite su šiuo puslapiu.
+      Išbandykite čia pat: padarykite šio puslapio kopiją.
 
       Laikykite „Windows“ klavišą ir Shift ir paspauskite S (1). Ekranas pritemsta. Laikydami pelės mygtuką, apveskite puslapį (2) ir atleiskite. Kopiją kompiuteris įsimena pats.
     image:
@@ -83,7 +83,7 @@ steps:
     only: [mac]
     away: none
     text: |
-      Pabandykite su šiuo puslapiu.
+      Išbandykite čia pat: padarykite šio puslapio kopiją.
 
       Laikykite Control, Shift ir Cmd ir paspauskite 3. Ekrane niekas nepasikeičia, bet „Mac“ įsimena viso ekrano kopiją.
     image:
@@ -91,12 +91,43 @@ steps:
       alt: „Mac“ klaviatūros dalis. Apibrėžti keturi klavišai – skaičius 3 viršuje ir Shift, Control bei Cmd apačioje.
   - title: Pažiūrėkite savo kopiją
     kind: do
+    only: [android, iphone]
     away: none
     proof: true
     text: |
       Paspauskite **Pasirinkti ekrano kopiją**. Telefone atsivers nuotraukos: paspauskite naujausią, ką tik padarytą kopiją.
 
       Matote šį puslapį? Pavyko.
+    image:
+      src: media/shared/basics/proof-pick.svg
+      alt: 'Ši pamoka telefone. Apibrėžtas didelis geltonas mygtukas su paveikslėlio ženklu – pasirinkti ekrano kopiją.'
+      marked: [Pasirinkti ekrano kopiją]
     tip: '„iPhone“ gali paklausti, iš kur imti: pasirinkite nuotraukų biblioteką. Kopijos nėra? Grįžkite atgal ir padarykite ją dar kartą.'
+  - title: Pažiūrėkite savo kopiją
+    kind: do
+    only: [windows]
+    away: none
+    proof: true
+    text: |
+      Laikykite Ctrl ir paspauskite V. Kopija atsiras čia pat.
+
+      Matote šį puslapį? Pavyko.
+    image:
+      src: media/shared/basics/paste-windows.svg
+      alt: Klaviatūra. Apibrėžti du klavišai – Ctrl apačioje kairėje ir V.
+    tip: Nieko neatsirado? Grįžkite atgal ir dar kartą paspauskite „Windows“ klavišą, Shift ir S.
+  - title: Pažiūrėkite savo kopiją
+    kind: do
+    only: [mac]
+    away: none
+    proof: true
+    text: |
+      Laikykite Cmd ir paspauskite V. Kopija atsiras čia pat.
+
+      Matote šį puslapį? Pavyko.
+    image:
+      src: media/shared/basics/paste-mac.svg
+      alt: „Mac“ klaviatūra. Apibrėžti du klavišai – Cmd apačioje ir V.
+    tip: Nieko neatsirado? Grįžkite atgal ir dar kartą paspauskite Control, Shift, Cmd ir 3.
 ---
 Telefono kopijos lieka nuotraukose, kaip ir kitos nuotraukos. Nereikalingą galite ištrinti.

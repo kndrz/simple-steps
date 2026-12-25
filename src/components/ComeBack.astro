@@ -1,8 +1,9 @@
 ---
 /**
  * The come-back card (src/lib/come-back.ts, src/scripts/come-back.ts): "Keep this lesson open, then
- * come back here", on the first step that sends the learner to another website or app. Hidden until
- * the script shows it; "Got it" closes it on this device for good, on every lesson.
+ * come back here", on the first step that sends the learner to another website or app. With JavaScript
+ * on it stands in the page from the first paint (src/styles/player.css, public/frame-guard.js) and the
+ * script then decides; "Got it" closes it on this device for good, on every lesson. Without it, hidden.
  *
  * Slim (polish board, 2026-12-24: at 360 × 640 it took the whole first screen and pushed the step's
  * first order under Back / Next): one short line and, under it, its small keys side by side. No
