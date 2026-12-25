@@ -17,7 +17,7 @@ status: published
 order: 129
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "6f4a547fdd6a", practice: "004d464bbdfa"}
+translatedFrom: {lang: lt, source: "f8aa1771d0fd", practice: "116b9918c3d6"}
 title: Phone stuck? Restart it
 summary: An app froze, the phone is slow or acting oddly? A restart usually clears it. Nothing gets deleted.
 minutes: 3
@@ -29,7 +29,7 @@ platforms: [android, iphone]
 short:
   - A restart clears a lot of trouble. Your photos, messages and apps stay.
   - On Android, hold the side button (often with a volume button) and press **Restart**.
-  - On an iPhone, hold the side and a volume button, let go as soon as the slider appears and drag it. Half a minute later, hold the side button.
+  - On an iPhone, hold the side and a volume button, let go at the slider and drag it. Half a minute later, hold the side button.
   - After the restart the phone asks for your code, so have it ready.
 steps:
   - title: Why bother
@@ -42,12 +42,12 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Hold the side button together with a volume button (1) until big buttons appear on the screen. Press **Restart** (2), twice if it asks. After the restart, open the browser. This lesson will be right there.
+    text: Hold the side button together with a volume button (1) until big buttons appear on the screen. Press **Restart** (2), twice if it asks. After the restart, type your code and open the browser. This lesson will be right there.
     image:
       src: media/shared/restart/restart-hold-android.svg
       alt: 'Two phones. 1: the buttons on the right side are ringed. 2: on the darkened screen, two round buttons; the lower one, with a round arrow, is ringed.'
       marked: [Restart]
-    tip: Samsung uses the side and volume down buttons, Pixel the side and volume up. Nothing shows up? Hold the side button alone. The screen doesn't react at all? Keep holding until it goes dark (on a Pixel, the side button alone, for about 30 seconds).
+    tip: Samsung uses the side and volume down buttons, Pixel the side and volume up. Nothing shows up? Hold the side button alone. The screen doesn't react at all? Keep holding until it goes dark (on a Pixel, the side button alone, up to a minute, until the G appears).
   - title: Type your code
     kind: do
     only: [android]
@@ -61,12 +61,12 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Hold the side button and either volume button (1). As soon as a slider appears at the top, let go. Drag the slider to the right (2). Once the phone is back on, open the browser. This lesson will be right there.
+    text: Hold the side button and either volume button (1). When a slider appears at the top, let go and drag it right (2). Half a minute later, hold the side button until the screen lights up, then open the browser. This lesson will be right there.
     image:
       src: media/shared/restart/restart-hold-iphone.svg
       alt: 'Two iPhone screens. 1: the side button on the right and a volume button on the left are ringed. 2: at the top, a slider with a red circle and an arrow to the right is ringed.'
       marked: [slider]
-    tip: Heard a signal? Let go of the buttons, and no call is made. Your phone has a round button at the bottom? Hold the side button alone. The screen doesn't react? Press and let go of volume up, then volume down, then hold the side button until a logo appears.
+    tip: Heard a signal? Let go of the buttons, and no call is made. A call started anyway? Stay on the line and say it was a mistake. Your phone has a round button at the bottom? Hold the side button alone. The screen doesn't react? Quickly press and let go of volume up, then volume down, then hold the side button until the Apple logo appears.
   - title: Turn it on and type your code
     kind: do
     only: [iphone]

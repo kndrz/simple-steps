@@ -10,7 +10,7 @@ check:
         right: true
         why: It's the simplest fix, and it usually works.
       - text: I delete all my photos.
-        why: No need. Photos don't make an app freeze.
+        why: No need. Restart first; your photos stay.
   - question: What does the phone lose when you restart it?
     answers:
       - text: Photos and messages.
