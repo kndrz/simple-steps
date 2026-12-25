@@ -62,7 +62,7 @@ steps:
     image:
       src: media/shared/bill/bill-confirm.svg
       alt: 'Two phones. 1: in the payment summary, the blue button at the bottom is outlined. 2: on the next screen, under a green tick, the button with a document sign is outlined.'
-    warning: 'The name of who you pay doesn''t match? Don''t pay: call the company on a number you know.'
+    warning: 'The bank says the name doesn''t match? Don''t pay: call the company on a number you know.'
     tip: Confirm it the way your bank asks, with a code or in its app. Confirm only a payment you just started yourself. Need the receipt? Press it and save it. The payment also shows in your payment history.
 ---
 Pay the same bill every month? Many apps let you save who you pay, so next time you don't type it all again.
