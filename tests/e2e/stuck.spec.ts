@@ -235,10 +235,14 @@ test('lesson 29 (a bank\'s confirmation): "Stuck?" is titled "ask a person", say
  */
 test('a step in another app: "Stuck?" shows how to come back from an app, not how to switch tabs', async ({ page }, info) => {
   const lang = config.defaultLocale;
+  const desktop = info.project.name === 'desktop';
   const app = steps.find(({ p, id, n }) => {
     if (langOf(p) !== lang) return false;
     const s = lessonOf(lang, id)?.steps?.[n - 1];
-    return s?.away === true && s.open === undefined && html(p).includes('data-way-back-how') && !html(p).includes('data-way-back="site"');
+    if (s?.away !== true || s.open !== undefined || !html(p).includes('data-way-back-how') || html(p).includes('data-way-back="site"'))
+      return false;
+    // A phone's task read on a computer has no way back to show at all (walkthrough round 10, lesson 4 step 4).
+    return !(desktop && html(p).includes('data-way-back-how data-phone-task'));
   });
   test.skip(!app, 'no step in another app');
   await page.goto(app!.p);
@@ -251,6 +255,6 @@ test('a step in another app: "Stuck?" shows how to come back from an app, not ho
   const panel = page.getByRole('dialog', { name: t('wayBack.how.titleApp') });
   await expect(panel).toBeVisible();
   await expect(panel.locator('img')).toHaveCount(0);
-  const family = info.project.name === 'desktop' ? 'computer' : 'android';
+  const family = desktop ? 'computer' : 'android';
   await expect(panel.getByText(t(`wayBack.how.away.${family}.1`))).toBeVisible();
 });
