@@ -17,14 +17,14 @@ check:
         why: No. They stay on the phone.
       - text: The apps you installed.
         why: No. The apps stay where they were.
-      - text: Nothing; only open apps close.
+      - text: Nothing important.
         right: true
-        why: After the restart you open them again.
+        why: Only the open apps close. After the restart you open them again.
   - question: The phone came back on, but it won't unlock with your face. Why?
     answers:
       - text: The phone is broken.
         why: No. After a restart it always asks for the code first.
-      - text: After a restart, the code is needed the first time.
+      - text: It asks for the code first.
         right: true
         why: Type the code, and your face works again.
       - text: It needs another restart.
