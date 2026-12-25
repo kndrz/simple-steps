@@ -22,7 +22,7 @@ import { makeT } from '../lib/i18n';
 import { mixedAnswers, type Question } from '../lib/practice';
 import { isStaySafe } from '../lib/progress/look-back';
 import { jsonForScript } from '../lib/safe-json';
-import { localeHref } from '../lib/urls';
+import { lessonsAt, localeHref } from '../lib/urls';
 
 interface Props {
   lesson: LocalizedLesson;
@@ -96,7 +96,7 @@ const wayBack = lookBack
           </li>
         ))
       }
-      <li><a href={localeHref(lang, 'lessons')}>{t('player.backToLessons')}</a></li>
+      <li><a href={lessonsAt(lang, lesson.slug)}>{t('player.backToLessons')}</a></li>
     </ul>
   </div>
   {

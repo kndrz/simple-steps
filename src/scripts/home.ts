@@ -62,6 +62,9 @@ if (root) {
     }));
     const walk = shown.filter((l) => !l.draft);
     const byId = new Map(walk.map((l) => [l.id, l]));
+    // "Jump straight in" is for the visitor who came for that one lesson. Once any lesson is begun the
+    // giant key says where to go on, and a second way above the title would pull the other way.
+    if (featured) featured.hidden = walk.some((l) => begun(progress[l.id]));
     // "What you can learn here": a finished lesson says so, as on its card in the lists.
     for (const link of root.querySelectorAll<HTMLElement>('[data-home-lesson]')) {
       const tick = link.parentElement?.querySelector<HTMLElement>('[data-home-done]');
