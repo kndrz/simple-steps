@@ -7,7 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, source: "e54a2bb01ce6", practice: "772ddd2c4e73"}
+translatedFrom: {lang: lt, source: "c10defe4ee37", practice: "772ddd2c4e73"}
 order: 2
 group: internet
 title: How to continue on another phone or computer
@@ -62,7 +62,7 @@ steps:
     kind: do
     inTab: Save my progress
     text: |
-      In the field **Your email address** (1), type your address. Check every letter.
+      In the **Your email address** field (1), type your address. Check every letter.
 
       Press **Send me the code**.
     image:

@@ -142,7 +142,7 @@ steps:
     text: |
       Pasipraktikuokite taisyti: spustelėkite iškart už vieno žodžio, kad brūkšnelis mirksėtų ten (1).
 
-      Spauskite „Backspace“ (2), kol žodis išnyks. Tada parašykite jį iš naujo. „Mac“ šis klavišas vadinasi „delete“.
+      Spauskite „Backspace“ (2), kol žodis išnyks. Tada parašykite jį iš naujo. „Mac“ kompiuteryje šis klavišas vadinasi „delete“.
     image:
       src: media/shared/basics/computer-fix.svg
       alt: 'Kairėje – eilutės kompiuteryje, 1 – apibrėžtas mirksintis brūkšnelis už pabraukto žodžio. Dešinėje – klaviatūros kampas, 2 – apibrėžtas ilgas klavišas su rodykle į kairę.'

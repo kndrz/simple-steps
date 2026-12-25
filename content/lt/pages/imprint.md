@@ -2,7 +2,7 @@
 title: Kas valdo svetainę
 description: Kas valdo šią svetainę ir kaip su mumis susisiekti.
 ---
-{{#if site.testSite}}**Tai bandomoji svetainė.** Ji dar neatverta visiems, todėl duomenys apie tai, kas ją valdo, dar neįrašyti. Jie atsiras čia prieš atveriant svetainę.
+{{#if site.testSite}}**Tai bandomoji svetainė.** Ji dar neatidaryta visiems, todėl duomenys apie tai, kas ją valdo, dar neįrašyti. Jie atsiras čia prieš atidarant svetainę.
 {{else}}Šią svetainę valdo:
 
 - **{{operator.name}}**
