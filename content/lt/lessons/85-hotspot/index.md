@@ -52,7 +52,7 @@ steps:
     image:
       src: media/shared/hotspot/hotspot-on-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta žalia eilutė su grandinės ženklu. 2 – kitame puslapyje apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžtos dvi eilutės.'
-    tip: Eilutė vadinasi „Asmeninis interneto prieigos taškas“. Nėra? Ieškokite skiltyje „Mobilusis ryšys“. Telefonas anglų kalba? „Personal Hotspot“.
+    tip: Eilutė vadinasi „Asmeninis interneto prieigos taškas“. Nėra? Ieškokite skiltyje „Mobilusis ryšys“. Telefonas anglų kalba? „Personal Hotspot“. „iPad“ planšetė be SIM kortelės interneto dalinti negali.
   - title: Prijunkite kompiuterį
     kind: do
     away: true

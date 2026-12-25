@@ -14,7 +14,7 @@
 # words, every text is a bar.
 id: 85-hotspot
 status: published
-translatedFrom: {lang: lt, source: "a7558acb85be", practice: "b30d944ff165"}
+translatedFrom: {lang: lt, source: "5aafe3560bbb", practice: "b30d944ff165"}
 order: 313
 group: device
 reviewed: 2026-12-25
@@ -52,7 +52,7 @@ steps:
     image:
       src: media/shared/hotspot/hotspot-on-iphone.svg
       alt: 'Two iPhones. 1, in Settings, a green line with a chain sign, outlined. 2, on the next page, a green switch turned on, outlined. 3, under it, two lines, outlined.'
-    tip: The line is called “Personal Hotspot”. Not there? Look under “Cellular” or “Mobile Data”.
+    tip: The line is called “Personal Hotspot”. Not there? Look under “Cellular” or “Mobile Data”. An iPad without a SIM card can't share internet.
   - title: Connect the computer
     kind: do
     away: true
