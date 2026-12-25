@@ -15,8 +15,8 @@ check:
       - text: Kišu telefoną dar arčiau prie teksto.
         why: Iš per arti kamera nesufokusuoja. Atitraukite telefoną šiek tiek toliau.
       - text: Nustatymuose pašviesinu ekraną iki galo.
-        why: Ekrano šviesumas vaizdo nepaaštrina. Atitraukite telefoną ir paspauskite ekraną ant teksto.
-      - text: Atitraukiu telefoną ir paliečiu tekstą.
+        why: Ekrano šviesumas vaizdo neparyškina. Atitraukite telefoną ir paspauskite ekraną ant teksto.
+      - text: Atitraukiu telefoną ir paspaudžiu ekraną ant teksto.
         right: true
         why: Taip kamera sufokusuoja tekstą, ir jis tampa ryškus.
   - question: Rankos dreba, ir padidintas tekstas šokinėja. Ką darote?
