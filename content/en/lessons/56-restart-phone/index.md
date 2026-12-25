@@ -1,0 +1,82 @@
+---
+# A first-steps lesson: restart a phone that's stuck. Not learner text.
+# Facts checked 2026-12-25:
+# - Samsung ("How to reboot a frozen Galaxy device", samsung.com support): press and hold the volume down and side
+#   keys together.
+# - Pixel (https://support.google.com/pixelphone/answer/7374159): Pixel 6 and later, hold Power and Volume up, then
+#   tap Restart; earlier models, hold Power. Frozen: hold Power for up to 60 seconds.
+# - iPhone (https://support.apple.com/118259): with Face ID, hold either volume button and the side button until the
+#   power-off slider appears, drag it, wait 30 seconds, then hold the side button until the Apple logo appears.
+#   With a Home button, the side button alone.
+# - After a restart the phone asks for the code, not the face or finger: so the lesson reminds the learner of it.
+# Translating: take the words from the same help pages in your language (?hl=<code> for Google,
+# support.apple.com/<lang>-<country>/ for Apple).
+# All pictures are wordless drawings shared by every language (media/shared/restart/*.svg).
+id: 56-restart-phone
+status: published
+order: 129
+group: device
+reviewed: 2026-12-25
+translatedFrom: {lang: lt, source: "d8e57f6a0140", practice: "004d464bbdfa"}
+title: Phone stuck? Restart it
+summary: An app froze, the phone is slow or acting oddly? A restart usually clears it. Nothing gets deleted.
+minutes: 3
+recipe: how-to
+level: everyday
+teaches: [restart-phone]
+skills: {restart-phone: Restart your phone}
+platforms: [android, iphone]
+short:
+  - A restart clears a lot of trouble. Your photos, messages and apps stay.
+  - On Android, hold the side button (often with a volume button) and press **Restart**.
+  - On an iPhone, hold the side and a volume button, and drag the slider. Half a minute later, hold the side button again.
+  - After the restart the phone asks for your code, so have it ready.
+steps:
+  - title: Why bother
+    kind: read
+    text: A phone sometimes gets stuck, just like a computer. A restart gives it a clean start. Your photos, messages and apps stay. Before you begin, remember your phone's code. You'll need it.
+    image:
+      src: media/shared/restart/restart-idea.svg
+      alt: 'A stuck phone showing an hourglass, a round arrow, and the same phone with a clean Home screen.'
+  - title: Restart
+    kind: do
+    only: [android]
+    away: true
+    text: Hold the side button together with a volume button (1) until big buttons appear on the screen. Press **Restart** (2). If the phone asks again, press it again.
+    image:
+      src: media/shared/restart/restart-hold-android.svg
+      alt: 'Two phones. 1: the buttons on the right side are ringed. 2: on the darkened screen, two round buttons; the lower one, with a round arrow, is ringed.'
+      marked: [Restart]
+    tip: Samsung uses the side and volume down buttons. Pixel uses the side and volume up buttons. Nothing shows up? Hold the side button alone.
+  - title: Type your code
+    kind: do
+    only: [android]
+    away: true
+    text: The screen goes dark and comes back on. That takes up to a minute. When the phone asks, type your code (1). Right after a restart, your face or finger doesn't work the first time.
+    image:
+      src: media/shared/restart/restart-code-android.svg
+      alt: 'Two phones. The first is dark with a spinning circle. 1: on the second, the number keys for the code are ringed.'
+      marked: [code]
+    tip: The screen doesn't react at all? Hold the side button (on a Samsung, with volume down) until the screen goes dark. That can take up to a minute.
+  - title: Turn the phone off
+    kind: do
+    only: [iphone]
+    away: true
+    text: Hold the side button and either volume button (1) until a slider appears at the top. Drag it to the right with your finger (2). The phone turns off.
+    image:
+      src: media/shared/restart/restart-hold-iphone.svg
+      alt: 'Two iPhone screens. 1: the side button on the right and a volume button on the left are ringed. 2: at the top, a slider with a red circle and an arrow to the right is ringed.'
+      marked: [slider]
+    tip: Your phone has a round button at the bottom? Hold the side button alone.
+  - title: Turn it on and type your code
+    kind: do
+    only: [iphone]
+    away: true
+    text: Wait half a minute. Then hold the side button (1) until a logo appears. The phone asks for your code, so type it (2). Right after a restart, your face or finger doesn't work the first time.
+    image:
+      src: media/shared/restart/restart-on-iphone.svg
+      alt: 'Two iPhone screens. 1: a dark phone, its side button ringed. 2: the number keys for the code are ringed.'
+      marked: [side button, code]
+    tip: The screen doesn't react at all? Press and let go of volume up, then volume down, then hold the side button until a logo appears.
+---
+A restart helps even when nothing is stuck: once a week keeps the phone running smoothly. If the trouble comes back every day, check whether the phone has [free space](lesson:33-free-space).
