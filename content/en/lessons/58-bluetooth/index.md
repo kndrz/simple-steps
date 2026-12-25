@@ -11,7 +11,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/bluetooth/*.svg).
 id: 58-bluetooth
 status: published
-translatedFrom: {lang: lt, source: "0915fbdaa320", practice: "87272c45c454"}
+translatedFrom: {lang: lt, source: "9dc0a4a0bf1f", practice: "87272c45c454"}
 unverified: the phone menu names come from help pages, not from a real screen
 order: 280
 group: device
@@ -25,25 +25,26 @@ teaches: [pair-bluetooth]
 skills: {pair-bluetooth: Connect wireless headphones to a phone}
 platforms: [android, iphone]
 short:
-  - Open the headphones' case and hold its button until the light blinks.
+  - Open the headphones' case next to the phone. A window with the headphones popped up? Press its button, and that is it.
+  - No window? Hold the case's button until the light blinks.
   - On an Android phone, swipe down from the top, hold the Bluetooth icon and press **Pair new device**.
-  - On an iPhone, open **Settings** and press “Bluetooth”.
+  - On an iPhone, open **Settings** and press **Bluetooth**.
   - In the list, press your headphones' name.
 steps:
   - title: How it works
     kind: read
-    text: The first time, you pair the headphones with your phone. For that they must be “looking for a friend”. Most often you hold the case’s button (1) until the light (2) starts to blink.
+    text: You pair the headphones with your phone once; later they connect by themselves. While pairing, the headphones look for the phone and their light (2) blinks. Most often you hold the case’s button (1) for that.
     image:
       src: media/shared/bluetooth/earbuds-case.svg
       alt: 'An open headphone case with two earbuds. 1: the button at the bottom, circled. 2: the blinking light at the front, circled.'
   - title: Turn on pairing on the headphones
     kind: do
-    away: true
-    text: Put the headphones in the case and open the lid. Hold the case’s button (1) until the light (2) starts to blink.
+    away: none
+    text: Put the headphones in the case and open the lid next to the phone. A window with the headphones popped up? Press its button and go to the last step. If not, hold the case’s button (1) until the light (2) blinks.
     image:
       src: media/shared/bluetooth/earbuds-case.svg
       alt: 'An open headphone case with two earbuds. 1: the button at the bottom, circled. 2: the blinking light at the front, circled.'
-    tip: No button? Look at the headphones’ manual. Sometimes you hold a finger on the earbuds themselves.
+    tip: 'Over-ear headphones without a case? Hold their power button until the light blinks. No button on the case? Look at the manual: sometimes you tap the case twice.'
   - title: Open Bluetooth
     kind: do
     only: [android]
@@ -53,7 +54,7 @@ steps:
       src: media/shared/bluetooth/bt-android.svg
       alt: 'Two Android phones. 1: the quick settings tile with the Bluetooth icon, circled. 2: in the next screen, the line with a plus, circled.'
       marked: [Pair new device]
-    tip: No such line? On a Samsung phone the headphones show straight away under “Available devices”.
+    tip: No such line? On a Samsung phone the headphones show straight away under “Available devices”. Switch at the top off? Turn it on.
   - title: Open Bluetooth
     kind: do
     only: [iphone]
@@ -68,7 +69,7 @@ steps:
   - title: Choose the headphones
     kind: do
     away: true
-    text: In a few seconds your headphones’ name shows in the list (1). Press it and, if the phone asks, confirm.
+    text: In a few seconds your headphones’ name shows in the list (1). Press it. If the phone asks, press “Pair”.
     image:
       src: media/shared/bluetooth/bt-list-phone.svg
       alt: 'A list of devices on a phone. 1: the line with a headphones icon, circled. On the right it is shown bigger.'
@@ -76,10 +77,10 @@ steps:
   - title: Listen
     kind: do
     away: true
-    text: 'Put the headphones in and play a song or a video. The sound goes to the headphones (1). Next time, opening the case is enough: they connect by themselves.'
+    text: 'A tick by the headphones’ name (1): connected. Play a song: the sound goes to them. Next time, just open the case, with Bluetooth on. Back in the case, the sound returns to the phone.'
     image:
-      src: media/shared/bluetooth/bt-list-phone.svg
-      alt: 'A list of devices on a phone. 1: the line with a headphones icon, circled. On the right it is shown bigger.'
+      src: media/shared/bluetooth/bt-connected-phone.svg
+      alt: 'A list of devices on a phone. 1: the first line, with a headphones icon and a tick, circled. On the right it is shown bigger.'
     tip: Sound still on the phone? Open Bluetooth again and press your headphones’ name in the list.
 ---
 You can pair headphones with a computer too. The idea is the same: pairing mode, then their name in the Bluetooth list.
