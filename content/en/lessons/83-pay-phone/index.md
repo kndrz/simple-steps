@@ -16,7 +16,7 @@
 # is a bar.
 id: 83-pay-phone
 status: published
-translatedFrom: {lang: lt, source: "9d4b34091742", practice: "e963a86bc1e2"}
+translatedFrom: {lang: lt, source: "6b766af7e44a", practice: "e963a86bc1e2"}
 order: 311
 group: services
 reviewed: 2026-12-25
@@ -41,10 +41,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open Google Wallet. At the bottom, press the blue key with a plus (1) and choose a card. Point the camera at your card (2) and confirm with the code from your bank.
+    text: Open Google Wallet. At the bottom, press the key with a plus (1) and choose a card. Point the camera at your card (2) and confirm with the code from your bank.
     image:
       src: media/shared/pay/pay-add-android.svg
-      alt: 'Two phones. 1, at the bottom, a blue key with a plus, outlined. 2, in the camera view, a bank card, outlined.'
+      alt: 'Two phones. 1, at the bottom, a key with a plus, outlined. 2, in the camera view, a bank card, outlined.'
     tip: No app? Install it from the Play Store. Your bank won't let you add the card? Ask them; not every bank supports it.
   - title: Add your card
     kind: do
@@ -53,7 +53,7 @@ steps:
     text: Open Wallet. At the top right, press the plus (1) and choose a bank card. Point the camera at your card (2) and confirm with the code from your bank.
     image:
       src: media/shared/pay/pay-add-iphone.svg
-      alt: 'Two phones. 1, at the top right, a blue plus, outlined. 2, in the camera view, a bank card, outlined.'
+      alt: 'Two phones. 1, at the top right, a plus, outlined. 2, in the camera view, a bank card, outlined.'
     tip: Your bank won't let you add the card? Ask them; not every bank supports it.
   - title: Pay
     kind: do
@@ -72,7 +72,7 @@ steps:
     image:
       src: media/shared/pay/pay-tap-iphone.svg
       alt: 'Two phones. 1, on the right, the side button, outlined. 2, on the other phone, under the card, the contactless waves, outlined.'
-    warning: Never tell anyone your card number or the bank's code, even if they write or call as your bank.
+    tip: An iPhone with a round button at the bottom? Press that button twice.
   - title: Check the payment
     kind: do
     away: true
@@ -80,6 +80,7 @@ steps:
     image:
       src: media/shared/pay/pay-check.svg
       alt: 'A phone with a card and a list of payments under it. 1, the top payment, outlined.'
-    tip: You see a payment you didn't make? Call your bank at once.
+    tip: No list of payments? Check in your bank's app. You see a payment you didn't make? Call your bank at once.
+    warning: Never tell anyone your card number or the bank's code, even if they write or call as your bank.
 ---
-Paying by phone is safe. The seller doesn't see your card number, and without your face, finger or code the phone won't pay.
+The seller doesn't see your card number, and without your face, finger or code the phone won't pay.

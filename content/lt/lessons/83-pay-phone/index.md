@@ -40,10 +40,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Google Wallet“. Apačioje paspauskite mėlyną mygtuką su pliusu (1) ir pasirinkite kortelę. Nukreipkite kamerą į kortelę (2) ir patvirtinkite kodu iš banko.
+    text: Atidarykite „Google Wallet“. Apačioje paspauskite mygtuką su pliusu (1) ir pasirinkite kortelę. Nukreipkite kamerą į kortelę (2) ir patvirtinkite kodu iš banko.
     image:
       src: media/shared/pay/pay-add-android.svg
-      alt: 'Du telefonai. 1 – apačioje apibrėžtas mėlynas mygtukas su pliusu. 2 – kameros vaizde apibrėžta banko kortelė.'
+      alt: 'Du telefonai. 1 – apačioje apibrėžtas mygtukas su pliusu. 2 – kameros vaizde apibrėžta banko kortelė.'
     tip: Programėlės nėra? Įsidiekite ją iš „Play“ parduotuvės. Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visi bankai tai palaiko.
   - title: Pridėkite kortelę
     kind: do
@@ -52,7 +52,7 @@ steps:
     text: Atidarykite „Wallet“. Viršuje dešinėje paspauskite pliusą (1) ir pasirinkite banko kortelę. Nukreipkite kamerą į kortelę (2) ir patvirtinkite kodu iš banko.
     image:
       src: media/shared/pay/pay-add-iphone.svg
-      alt: 'Du telefonai. 1 – viršuje dešinėje apibrėžtas mėlynas pliusas. 2 – kameros vaizde apibrėžta banko kortelė.'
+      alt: 'Du telefonai. 1 – viršuje dešinėje apibrėžtas pliusas. 2 – kameros vaizde apibrėžta banko kortelė.'
     tip: Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visi bankai tai palaiko.
   - title: Sumokėkite
     kind: do
@@ -71,7 +71,7 @@ steps:
     image:
       src: media/shared/pay/pay-tap-iphone.svg
       alt: 'Du telefonai. 1 – dešinėje apibrėžtas šoninis mygtukas. 2 – kitame telefone po kortele apibrėžtos bekontakčio mokėjimo bangelės.'
-    warning: Kortelės numerio ir banko kodo niekam nesakykite – net jei rašo ar skambina neva iš banko.
+    tip: „iPhone“ su apvaliu mygtuku apačioje? Du kartus paspauskite tą mygtuką.
   - title: Patikrinkite mokėjimą
     kind: do
     away: true
@@ -79,6 +79,7 @@ steps:
     image:
       src: media/shared/pay/pay-check.svg
       alt: 'Telefonas su kortele ir mokėjimų sąrašu po ja. 1 – apibrėžtas viršutinis mokėjimas.'
-    tip: Matote mokėjimą, kurio nedarėte? Iškart paskambinkite į banką.
+    tip: Mokėjimų sąrašo nėra? Patikrinkite banko programėlėje. Matote mokėjimą, kurio nedarėte? Iškart paskambinkite į banką.
+    warning: Kortelės numerio ir banko kodo niekam nesakykite – net jei rašo ar skambina neva iš banko.
 ---
-Telefono mokėjimas saugus: pardavėjas nemato kortelės numerio, o be jūsų veido, piršto ar kodo telefonas nemoka.
+Pardavėjas nemato kortelės numerio, o be jūsų veido, piršto ar kodo telefonas nemoka.
