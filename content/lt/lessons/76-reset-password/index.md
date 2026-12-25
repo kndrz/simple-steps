@@ -34,11 +34,11 @@ steps:
     image:
       src: media/shared/reset/reset-link.svg
       alt: 'Du telefonai. 1 – prisijungimo puslapyje po slaptažodžio laukeliu apibrėžta mėlyna nuoroda. 2 – kitame puslapyje apibrėžtas el. pašto laukelis.'
-    tip: Nuoroda dažnai vadinasi „Pamiršote slaptažodį?“ arba „Neprisimenu slaptažodžio“. Prie to el. pašto nebeprieinate? Daug svetainių siūlo kodą žinute į telefoną.
+    tip: Nuoroda dažnai vadinasi „Pamiršote slaptažodį?“ arba „Neprisimenu slaptažodžio“. Nebegalite prisijungti prie to el. pašto? Daug svetainių siūlo kodą žinute į telefoną.
   - title: Raskite kodą laiške
     kind: do
     away: true
-    text: Atverkite el. paštą. Svetainė atsiuntė laišką su kodu (1). Grįžkite į svetainę ir įrašykite kodą (2).
+    text: Atidarykite el. paštą. Svetainė atsiuntė laišką su kodu (1). Grįžkite į svetainę ir įrašykite kodą (2).
     image:
       src: media/shared/reset/reset-code.svg
       alt: 'Du telefonai. 1 – laiške apibrėžtas šešių skaitmenų kodas 482 913. 2 – svetainėje apibrėžti šeši langeliai su tais pačiais skaitmenimis.'
@@ -53,4 +53,4 @@ steps:
       alt: 'Telefonas. 1 – apibrėžti du slaptažodžio laukeliai su akies ženklu. 2 – po jais apibrėžtas mėlynas mygtukas.'
     tip: Naujas slaptažodis – ilgas ir kitoks nei kitur, kaip pamokoje „Saugūs slaptažodžiai“. Užsirašykite jį saugioje vietoje.
 ---
-Gavote kodą ar laišką, kurio neprašėte? Nieko nespauskite ir kodo niekam nesakykite. Laiškas sako, kad slaptažodis jau pakeistas, o jūs jo nekeitėte? Atsiverkite svetainę patys, ne per laiško nuorodą, ir pasikeiskite slaptažodį.
+Gavote kodą ar laišką, kurio neprašėte? Nieko nespauskite ir kodo niekam nesakykite. Laiškas sako, kad slaptažodis jau pakeistas, o jūs jo nekeitėte? Atidarykite svetainę patys, ne per laiško nuorodą, ir pasikeiskite slaptažodį.

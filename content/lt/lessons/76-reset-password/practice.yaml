@@ -9,7 +9,7 @@ check:
       - text: Kuriu naują paskyrą su kitu el. paštu.
         why: Taip prarasite viską, kas buvo senoje. Pirma pažiūrėkite „Šlamšto“ aplanke.
       - text: Spaudžiu nuorodą dešimt kartų iš eilės.
-        why: Ateis dešimt kodų, ir galiojančiu bus tik paskutinis. Pirma pažiūrėkite „Šlamšte“.
+        why: Ateis dešimt kodų, ir galios tik paskutinis. Pirma pažiūrėkite „Šlamšte“.
   - question: Skambina „banko darbuotojas“ ir prašo ką tik gauto kodo. Ką darote?
     answers:
       - text: Pasakau – jis iš banko.
@@ -22,9 +22,9 @@ check:
   - question: Atėjo laiškas „Jūsų slaptažodis pakeistas“, bet jūs jo nekeitėte. Ką darote?
     answers:
       - text: Spaudžiu nuorodą laiške ir viską tikrinu.
-        why: Laiškas gali būti netikras. Atverkite svetainę patys ir pasikeiskite slaptažodį.
+        why: Laiškas gali būti netikras. Atidarykite svetainę patys ir pasikeiskite slaptažodį.
       - text: Ištrinu ir pamirštu.
-        why: Jei slaptažodį tikrai kažkas pakeitė, reikia veikti. Atverkite svetainę patys.
-      - text: Atsiveriu svetainę ir keičiu slaptažodį.
+        why: Jei slaptažodį tikrai kažkas pakeitė, reikia veikti. Atidarykite svetainę patys.
+      - text: Atidarau svetainę patys ir keičiu slaptažodį.
         right: true
         why: Taip saugiai patikrinsite paskyrą ir apsaugosite ją nauju slaptažodžiu.
