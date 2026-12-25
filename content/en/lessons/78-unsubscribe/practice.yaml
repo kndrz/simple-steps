@@ -16,7 +16,7 @@ check:
         why: That tells scammers your address is real. Mark the letter as spam.
       - text: Reply and ask them to stop.
         why: A reply also shows your address is real. Mark it as spam.
-      - text: Press nothing in it, and mark it as spam.
+      - text: Don't press anything in it; mark it as spam.
         right: true
         why: Your mail sends such letters to spam from now on.
   - question: You unsubscribed, but another letter came the next day. What do you do?
