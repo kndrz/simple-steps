@@ -175,6 +175,7 @@ recipe: how-to             # a label: how-to, stay-safe, understand or app-tour 
 level: everyday            # how far along: an id from content/<lang>/levels.yaml
 ai-stage: ask              # optional, lessons that use AI: understand, ask, check, create or delegate
 teaches: [send-photo]      # skills a learner has afterwards (ids from content/skills.yaml)
+# skills: {send-photo: Send a photo}  # only a skill no lesson teaches yet: its name in this language
 uses: [email-address]      # optional: skills it builds on ("Good to know first")
 platforms: [android, iphone] # optional: only for these devices; left out = any device
 short:                     # the short version, 3 to 5 lines, useful on its own
@@ -438,6 +439,10 @@ open with the Open button; addresses are practised in Try it.**
   to `away: true`. Read on a computer, the step opens with "Do this on your phone." (the come-back
   card says to leave the lesson open) and no line about a computer's programs follows. A lesson for phones only
   (`platforms`) needs none: every step is on the phone.
+- **A code to scan, read on a computer** (lesson 44, scan a QR code): `practiceCode: true` on a step
+  done on a phone. On a computer, after the step's words, the player shows a real QR code that opens
+  the lesson's next step on this site (`url` of `site.config.yaml`), with "Or practise here: point
+  your phone's camera at this code." A phone never sees it. A fork gets a code for its own domain.
 - **On paper or by hand** (make up a password, cover a line of a letter, clean a label, write
   notes, check a number in a catalogue): `away: none`. The learner stays with the lesson, so no
   card and no line about tabs or apps, whatever the step's drawing shows; after an Open key the

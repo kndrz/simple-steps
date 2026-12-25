@@ -51,9 +51,19 @@ const textOf = (fragment: string) =>
 /** Words of a page's <main>. */
 const mainText = (page: string) => textOf(page.split('<main')[1]?.split('</main>')[0] ?? '');
 
-/** The name of a skill in a language, else in the default one (src/lib/content.ts › skillNamesFor). */
-function skillName(lang: string, id: string): string | undefined {
+/** The name of a skill in a language, else in the default one (src/lib/content.ts › skillNamesFor):
+ *  from content/<lang>/skills.yaml, or from the `skills:` of the lesson that brings it. */
+function skillName(lang: string, id: string, lesson?: string): string | undefined {
   for (const l of [lang, config.defaultLocale]) {
+    if (lesson) {
+      try {
+        const front = readFileSync(`content/${l}/lessons/${lesson}/index.md`, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+        const own = parse(front)?.skills?.[id];
+        if (own) return own;
+      } catch {
+        /* not in this language */
+      }
+    }
     try {
       const name = parse(readFileSync(`content/${l}/skills.yaml`, 'utf8'))?.names?.[id];
       if (name) return name;
@@ -85,7 +95,7 @@ test('every end page says "You can now:" with the skills of its lesson, and link
         .replace(/\s+/g, ' ')
         .trim();
     const shown = [...block.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => plain(m[1]!));
-    const want = teaches(lang, id).map((s) => skillName(lang, s) ?? s);
+    const want = teaches(lang, id).map((s) => skillName(lang, s, id) ?? s);
     if (shown.join(' | ') !== want.join(' | '))
       misses.push(`${p}: says ${JSON.stringify(shown)}, the lesson teaches ${JSON.stringify(want)}`);
     const after = page.split('data-can-now')[1] ?? '';
