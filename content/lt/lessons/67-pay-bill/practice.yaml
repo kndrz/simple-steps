@@ -22,10 +22,10 @@ check:
         why: Numerį imkite iš senos sąskaitos ar įmonės svetainės, ne iš laiško.
   - question: Prieš patvirtindami matote mokėjimo santrauką. Ką būtina patikrinti?
     answers:
-      - text: Ar gražiai įrašėte gavėją.
-        why: Svarbiausia ne gavėjo pavadinimas, o numeris ir suma.
-      - text: Sąskaitos numerį ir sumą.
+      - text: Tik sumą – numerį tikrins bankas.
+        why: Bankas tikrina vardą, bet ne sumą ir ne jūsų klaidas. Pažiūrėkite patys.
+      - text: Numerį, sumą ir ar vardas sutampa.
         right: true
-        why: Išsiųstus pinigus atgauti sunku. Patikrinkite prieš patvirtindami.
-      - text: Kiek pinigų liko sąskaitoje.
-        why: Tai galite pažiūrėti ir vėliau. Pirma – numeris ir suma.
+        why: Išsiųstus pinigus atgauti sunku. Vardas nesutampa? Nemokėkite, pirma paskambinkite įmonei.
+      - text: Tik gavėjo pavadinimą.
+        why: 'Vien pavadinimo neužtenka: patikrinkite ir numerį, ir sumą.'

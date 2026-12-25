@@ -22,10 +22,10 @@ check:
         why: Take the number from an old bill or the company's website, not from the email.
   - question: Before you confirm, you see a summary of the payment. What must you check?
     answers:
-      - text: That the name of who I pay looks nice.
-        why: What matters is not the name but the number and the amount.
-      - text: The account number and the amount.
+      - text: Only the amount; the bank checks the number.
+        why: The bank checks the name, not the amount or your typing. Look yourself.
+      - text: The number, the amount, and if the name matches.
         right: true
-        why: Money once sent is hard to get back. Check before you confirm.
-      - text: How much money is left in my account.
-        why: You can look at that later. First the number and the amount.
+        why: Money once sent is hard to get back. The name doesn't match? Don't pay; call the company first.
+      - text: Only the name of who I pay.
+        why: 'The name alone is not enough: check the number and the amount too.'

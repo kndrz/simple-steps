@@ -4,7 +4,11 @@
 # mobiliąja bankininkyste; sąskaitos apmokėjimas – kasdienis to atvejis.
 # Faktai (2026-12-25; prisijungusio banko ekrano niekas nematė, todėl unverified:):
 # - Lietuvos IBAN – „LT“ ir 18 skaitmenų, iš viso 20 ženklų (Lietuvos bankas, https://www.lb.lt/lt/iban-ir-finansu-istaigu-kodai;
-#   SEB, https://www.seb.lt/en/private/daily-banking/payments/what-iban; paieškos rezultatai, puslapiai neatidaryti).
+#   „Lietuvos bankuose IBAN sąskaitos numerį sudaro 20 simbolių“, skaityta 2026-12-25).
+# - Gavėjo patikra (Verification of Payee): nuo 2025 m. spalio euro zonos bankai, ir Lietuvos, palygina įrašytą
+#   gavėjo vardą su sąskaitos savininku ir parodo „sutampa, beveik sutampa, nepavyko patikrinti, nesutampa“;
+#   „nesutampa“ – galimas sukčiavimas (LRT, 2025-10-03, https://www.lrt.lt/en/news-in-english/19/2700749/;
+#   Artea, https://www.artea.lt/en/private/daily-banking/payments/transfers-in-euro/verification-of-payee).
 # - Įmokos kodas komunalinių paslaugų sąskaitose – bendrai žinoma praktika, ne konkretaus banko puslapis.
 # - Mokėjimą patvirtinate „Smart-ID“ PIN2 ar banko programėlės kodu (29 pamokos šaltiniai).
 # - QR kodo nuskaitymas mokėjimo formoje – ne kiekviename banke, todėl patarimas sąlyginis („yra kameros ženklas?“).
@@ -16,7 +20,7 @@ status: published
 order: 296
 group: services
 reviewed: 2026-12-25
-unverified: "Prisijungusio banko programėlės ekrano niekas nematė: mokėjimų ženklas ir naujo mokėjimo mygtukas nubraižyti bendrai, ne pagal vieną banką, todėl žingsniai rodo vietą ir išvaizdą, ne mygtuko žodį"
+unverified: "Prisijungusio banko programėlės niekas nematė: visa eiga (mokėjimų ženklas, naujas mokėjimas, forma, QR ženklas, santrauka, gavėjo patikra, varnelė ir kvitas) nubraižyta bendrai, ne pagal vieną banką, todėl žingsniai rodo vietą ir išvaizdą, ne mygtuko žodį"
 title: Sumokėkite sąskaitą banko programėle
 summary: Sąskaita už elektrą ar internetą? Sumokėkite ją telefonu per kelias minutes, neidami į banką.
 minutes: 4
@@ -51,7 +55,7 @@ steps:
     image:
       src: media/shared/bill/bill-new.svg
       alt: 'Du telefonai banko programėlėje. 1 – apatinėje juostoje apibrėžtas ženklas su dviem rodyklėmis. 2 – kitame ekrane viršuje apibrėžtas mėlynas mygtukas su pliusu.'
-    tip: Kiekvieno banko programėlė atrodo šiek tiek kitaip. Ieškokite žodžių „Mokėjimai“, „Pervesti“ ar „Naujas mokėjimas“.
+    tip: Kiekvieno banko programėlė atrodo šiek tiek kitaip. Ieškokite žodžių „Mokėjimai“, „Pervesti“ ar „Naujas mokėjimas“. Sąskaita atėjo žinute ar laišku su nuoroda „sumokėti“? Nuorodos nespauskite – mokėkite per savo banko programėlę.
   - title: Užpildykite
     kind: do
     away: true
@@ -59,8 +63,7 @@ steps:
     image:
       src: media/shared/bill/bill-form.svg
       alt: 'Telefone mokėjimo forma su keturiais laukeliais, apibrėžti visi: 1 – gavėjas, 2 – sąskaitos numeris, 3 – suma, 4 – kodas. Apačioje mėlynas mygtukas.'
-    tip: Prie laukelių yra kameros ženklas? Juo nuskaitykite sąskaitos QR kodą – laukeliai užsipildys patys.
-    warning: Laiškas ar žinutė sako, kad sąskaitos numeris pasikeitė? Pirma paskambinkite įmonei jums žinomu numeriu.
+    tip: Prie laukelių yra kameros ženklas? Juo nuskaitykite sąskaitos QR kodą – laukeliai užsipildys patys. Laiškas ar žinutė sako, kad sąskaitos numeris pasikeitė? Pirma paskambinkite įmonei jums žinomu numeriu.
   - title: Patikrinkite ir patvirtinkite
     kind: do
     away: true
@@ -68,6 +71,7 @@ steps:
     image:
       src: media/shared/bill/bill-confirm.svg
       alt: 'Du telefonai. 1 – mokėjimo santraukoje apibrėžtas mėlynas mygtukas apačioje. 2 – kitame ekrane po žalia varnele apibrėžtas mygtukas su dokumento ženklu.'
-    tip: Patvirtinkite „Smart-ID“ PIN2 ar banko programėlės kodu. Kvito reikia? Paspauskite jį ir išsaugokite. Mokėjimą rasite ir mokėjimų istorijoje.
+    warning: Programėlė rašo, kad gavėjo vardas nesutampa su sąskaita? Nemokėkite – pirma paskambinkite įmonei jums žinomu numeriu.
+    tip: Patvirtinkite „Smart-ID“ PIN2 ar banko programėlės kodu. Tvirtinkite tik mokėjimą, kurį ką tik pradėjote patys. Kvito reikia? Paspauskite jį ir išsaugokite. Mokėjimą rasite ir mokėjimų istorijoje.
 ---
 Tą pačią sąskaitą mokate kas mėnesį? Daugelis programėlių leidžia išsaugoti gavėją, kad kitą kartą nereikėtų visko rašyti iš naujo.

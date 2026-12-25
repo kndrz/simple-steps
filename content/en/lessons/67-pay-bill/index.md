@@ -5,12 +5,12 @@
 # (media/shared/bill/*.svg); the bank is the sign of a building. Facts and sources: the lt lesson.
 id: 67-pay-bill
 status: published
-translatedFrom: {lang: lt, source: "4c6064cbb241", practice: "e739941293b4"}
+translatedFrom: {lang: lt, source: "14e43770b772", practice: "1bcb3ea6a043"}
 countryChecked: [short 4, step 1 tip, step 4 tip]
 order: 296
 group: services
 reviewed: 2026-12-25
-unverified: "Nobody saw a signed-in bank app's screen: the payments sign and the new-payment button are drawn in general, after no one bank, so the steps show where things are and what they look like, not a button's word"
+unverified: "Nobody saw a signed-in bank app: the whole flow (the payments sign, the new payment, the form, the QR sign, the summary, the name check, the tick and the receipt) is drawn in general, after no one bank, so the steps show where things are and what they look like, not a button's word"
 title: Pay a bill in your bank's app
 summary: An electricity or internet bill? Pay it on your phone in a few minutes, without going to the bank.
 minutes: 4
@@ -45,7 +45,7 @@ steps:
     image:
       src: media/shared/bill/bill-new.svg
       alt: 'Two phones in a bank app. 1: in the bottom bar, the sign with two arrows is outlined. 2: on the next screen, the blue button with a plus at the top is outlined.'
-    tip: Every bank's app looks a little different. Look for words like “Payments”, “Transfer” or “New payment”.
+    tip: 'Every bank''s app looks a little different. Look for words like “Payments”, “Transfer” or “New payment”. A bill came by text or email with a “pay” link? Don''t press it: pay in your own bank''s app.'
   - title: Fill it in
     kind: do
     away: true
@@ -53,8 +53,7 @@ steps:
     image:
       src: media/shared/bill/bill-form.svg
       alt: 'A payment form on a phone with four fields, all outlined: 1 who to pay, 2 the account number, 3 the amount, 4 the code. A blue button at the bottom.'
-    tip: A camera sign by the fields? Use it to scan the bill's QR code, and the fields fill in by themselves.
-    warning: An email or message says the account number has changed? First call the company on a number you already know.
+    tip: A camera sign by the fields? Use it to scan the bill's QR code, and the fields fill in by themselves. An email or message says the account number has changed? First call the company on a number you already know.
   - title: Check and confirm
     kind: do
     away: true
@@ -62,6 +61,7 @@ steps:
     image:
       src: media/shared/bill/bill-confirm.svg
       alt: 'Two phones. 1: in the payment summary, the blue button at the bottom is outlined. 2: on the next screen, under a green tick, the button with a document sign is outlined.'
-    tip: Confirm it the way your bank asks, with a code or in its app. Need the receipt? Press it and save it. The payment also shows in your payment history.
+    warning: 'The app says the name doesn''t match the account? Don''t pay: first call the company on a number you know.'
+    tip: Confirm it the way your bank asks, with a code or in its app. Confirm only a payment you just started yourself. Need the receipt? Press it and save it. The payment also shows in your payment history.
 ---
 Pay the same bill every month? Many apps let you save who you pay, so next time you don't type it all again.
