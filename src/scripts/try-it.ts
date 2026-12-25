@@ -71,7 +71,19 @@ export function initTryIt() {
   const way = wayOf(navigator.userAgent);
   for (const tpl of document.querySelectorAll<HTMLTemplateElement>('template[data-try-way]')) {
     const own = tpl.parentElement?.querySelector(':scope > [data-try]');
-    if (tpl.dataset.tryWay === way && own) own.replaceWith(tpl.content.cloneNode(true));
+    if (tpl.dataset.tryWay === way && own) {
+      const copy = tpl.content.cloneNode(true) as DocumentFragment;
+      // A script put in by script breaks Trusted Types (`require-trusted-types-for 'script'`, a
+      // console error on every iPhone Chrome visit): its data goes in a hidden element instead.
+      for (const script of copy.querySelectorAll('script[data-try-data]')) {
+        const data = document.createElement('div');
+        data.hidden = true;
+        data.setAttribute('data-try-data', '');
+        data.textContent = script.textContent;
+        script.replaceWith(data);
+      }
+      own.replaceWith(copy);
+    }
     tpl.remove();
   }
   for (const root of document.querySelectorAll<HTMLElement>('[data-try]')) setUp(root);
@@ -579,7 +591,13 @@ function setUp(root: HTMLElement) {
 
   screen.addEventListener('click', (event) => {
     const part = (event.target as Element).closest<HTMLElement>('[data-part]');
-    if (!part) return;
+    if (!part) {
+      // A browser's page or address is not a part, yet it is where a beginner taps first (round 10,
+      // lesson 0): say where to look rather than nothing. Not a miss: the task does not come back.
+      const current = now();
+      if (current?.do === 'tap' && screen!.matches('.try-screen-tabs')) sayWhy(`again-${key()}`, targetOf(current));
+      return;
+    }
     // A finger on a part to hold was answered by the pointer events below; the click a browser may
     // send after it (a phone sends none after a long press) lands on what the next state shows.
     const answered = fingerDown || (swallowClick && Date.now() - liftedAt < TOUCH_CLICK_MS);
