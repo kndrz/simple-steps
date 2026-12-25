@@ -26,6 +26,7 @@ summary: Sąskaita už elektrą ar internetą? Sumokėkite ją telefonu per keli
 minutes: 4
 recipe: how-to
 level: everyday
+sensitive: true
 teaches: [pay-bill]
 skills: {pay-bill: Sumokėti sąskaitą banko programėle}
 uses: [confirm-on-phone]
@@ -43,7 +44,7 @@ country:
 steps:
   - title: Ko reikės
     kind: read
-    text: 'Pasiimkite sąskaitą – popierinę ar laiške. Jums reikės keturių dalykų: gavėjo (1), jo sąskaitos numerio (2), sumos (3) ir to, ką įrašyti į paskirtį (4).'
+    text: 'Turėkite po ranka sąskaitą – popierinę ar atsiųstą el. paštu. Jums reikės keturių dalykų: gavėjo (1), jo sąskaitos numerio (2), sumos (3) ir to, ką įrašyti į paskirtį (4).'
     image:
       src: media/shared/bill/bill-parts.svg
       alt: 'Popierinė sąskaita. 1 – gavėjo pavadinimas, 2 – ilgas sąskaitos numeris, 3 – suma, 4 – kodas 123456. Apačioje – QR kodas.'
@@ -71,7 +72,7 @@ steps:
     image:
       src: media/shared/bill/bill-confirm.svg
       alt: 'Du telefonai. 1 – mokėjimo santraukoje apibrėžtas mėlynas mygtukas apačioje. 2 – kitame ekrane po žalia varnele apibrėžtas mygtukas su dokumento ženklu.'
-    warning: Programėlė rašo, kad gavėjo vardas nesutampa su sąskaita? Nemokėkite – pirma paskambinkite įmonei jums žinomu numeriu.
+    warning: Rašo, kad vardas nesutampa? Nemokėkite – paskambinkite įmonei jums žinomu numeriu.
     tip: Patvirtinkite „Smart-ID“ PIN2 ar banko programėlės kodu. Tvirtinkite tik mokėjimą, kurį ką tik pradėjote patys. Kvito reikia? Paspauskite jį ir išsaugokite. Mokėjimą rasite ir mokėjimų istorijoje.
 ---
 Tą pačią sąskaitą mokate kas mėnesį? Daugelis programėlių leidžia išsaugoti gavėją, kad kitą kartą nereikėtų visko rašyti iš naujo.
