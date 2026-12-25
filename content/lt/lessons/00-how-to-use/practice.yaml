@@ -129,7 +129,7 @@ try:
 check:
   - question: Paspaudėte **Atidaryti lt.wikipedia.org** ir pamokos nebematote. Kur ji?
     answers:
-      - text: Liko atverta savo skirtuke. Grįžtu į tą skirtuką.
+      - text: Liko savo skirtuke. Grįžtu į jį.
         right: true
         why: Mygtukas atveria svetainę naujame skirtuke, o pamoka lieka savo skirtuke.
       - text: Užsidarė. Pradedu iš naujo.
@@ -144,8 +144,8 @@ check:
       - text: Ekrano viršuje paspaudžiu mygtuką **Įstrigote?**
         right: true
         why: Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir būdą nusiųsti žingsnį žmogui.
-      - text: Uždarau svetainę. Turbūt kažkas sugedo.
-        why: Čia nieko nesugadinsite. Pagalbą rasite viršuje, paspaudę **Įstrigote?**
+      - text: Spaudžiu **Pamokos** ir renkuosi kitą pamoką.
+        why: Galite, bet šio žingsnio taip neišmoksite. Viršuje spauskite **Įstrigote?**
       - text: Laukiu. Po kurio laiko pagalba pasirodys pati.
         why: Čia niekas neiššoka savaime ir niekas neskaičiuoja laiko. Viršuje spauskite **Įstrigote?**
   - question: Vakar sustojote pusiaukelėje. Šiandien tame pačiame telefone ar kompiuteryje vėl atsidarote svetainę. Kaip tęsite pamoką?
@@ -153,7 +153,7 @@ check:
       - text: Pradžios puslapyje paspaudžiu mygtuką **Tęsti nuo ten, kur sustojote**.
         right: true
         why: Tame pačiame įrenginyje svetainė prisimena, kuriuos žingsnius jau matėte. Nieko papildomai daryti nereikia.
-      - text: Pirmiausia susikuriu paskyrą.
+      - text: Atidarau puslapį **Mano pažanga** ir susikuriu paskyrą.
         why: Paskyros nereikia. Tame pačiame įrenginyje svetainė viską prisimena pati.
       - text: Pradedu pamoką iš naujo. Svetainė viską pamiršo.
         why: Nepamiršo. Tame pačiame įrenginyje ji prisimena, kuriuos žingsnius jau matėte.
