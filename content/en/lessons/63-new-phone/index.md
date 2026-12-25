@@ -15,7 +15,7 @@
 id: 63-new-phone
 status: published
 countryChecked: [step 7 warning]
-translatedFrom: {lang: lt, source: "f633e2dfc56c", practice: "82f612e69d62"}
+translatedFrom: {lang: lt, source: "c7c51aac3582", practice: "82f612e69d62"}
 unverified: the phone words come from help pages, not from a real screen
 order: 290
 group: device
@@ -47,6 +47,7 @@ steps:
   - title: Get ready
     kind: do
     away: none
+    sensitive: false
     text: 'Charge both phones, old (1) and new (2). Turn on Wi-Fi and Bluetooth on the old one. Remember the old phone’s code and your Google or Apple password. Have a computer or tablet? Open this lesson there: both phones will be busy.'
     image:
       src: media/shared/new-phone/charge.svg
@@ -93,6 +94,7 @@ steps:
   - title: Check it
     kind: do
     away: none
+    sensitive: false
     text: On the new one, open your photos and contacts (1). Everything there? You have moved.
     image:
       src: media/shared/new-phone/new-home-check.svg
