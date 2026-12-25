@@ -17,7 +17,7 @@ status: published
 order: 114
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "2531197ed776", practice: "ba6622c7bd05"}
+translatedFrom: {lang: lt, source: "07fd51e25daa", practice: "ba6622c7bd05"}
 title: Set an alarm on your phone
 summary: Your phone can remind you to get up, take your pills or leave on time. You set an alarm in a minute.
 minutes: 3
