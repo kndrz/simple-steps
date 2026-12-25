@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "b7dedbea64b4", practice: "975870c97b0e"}
+translatedFrom: {lang: lt, source: "2ca9f1ac08a3", practice: "975870c97b0e"}
 countryChecked: [step 3 tip]
 order: 11
 group: work
@@ -106,7 +106,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a photo of the page of the contract you are unsure about. Then find each clause AI names on the paper.
+      Take a photo of every page of the contract. Then find each clause AI names on the paper.
       For a loan or a home contract, ask a lawyer too.
     prompt: What should I look out for before I sign? Give the numbers of the clauses.
     there: There, press **+** (1), then **Photos** (2), or on an iPhone **Photo Library** (3). Paste the question and press the arrow.
