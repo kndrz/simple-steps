@@ -9,6 +9,29 @@
 .try {
   margin: var(--s-6) 0 var(--s-5);
 }
+/* With JavaScript on, the practice stands in the page from the first paint as src/scripts/try-it.ts
+   opens it (TryIt.astro draws the first task), so the step's words no longer jump down when it
+   appears. Once the script runs (data-try-ready on <html>) the hidden attribute alone decides. */
+@media (scripting: enabled) {
+  html:not([data-try-ready]) .try[hidden] {
+    display: block !important; /* over base.css's [hidden] rule, which is !important too */
+  }
+}
+/* A question first, in one column: try-it.ts › arrange puts its answers above the screen when they
+   would not be on view under it, as on most phones. Drawn there from the start (order only until
+   the script runs; it then moves the panel itself), the screen does not jump down. */
+@media (scripting: enabled) and (max-width: 61.99em) {
+  html:not([data-try-ready]) .try[data-try-first='choose'] {
+    display: flex !important;
+    flex-direction: column;
+  }
+  html:not([data-try-ready]) .try[data-try-first='choose'] > .try-panel {
+    order: 1;
+  }
+  html:not([data-try-ready]) .try[data-try-first='choose'] > :is(.try-screen, .try-intro) {
+    order: 2;
+  }
+}
 /* "Try it here" and "Task 1 of 3" share a row while they fit: the task comes right after. */
 .try-head {
   display: flex;

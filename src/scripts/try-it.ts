@@ -65,6 +65,10 @@ interface Scene {
 }
 
 export function initTryIt() {
+  // From here on this script alone decides whether a practice shows: practice.css stops showing it
+  // before it runs, so one setUp leaves hidden (its data missing) stays hidden. Set in the same task
+  // as root.hidden = false below: no paint between.
+  document.documentElement.dataset.tryReady = '';
   for (const root of document.querySelectorAll<HTMLElement>('[data-try]')) setUp(root);
 }
 
@@ -91,21 +95,6 @@ function setUp(root: HTMLElement) {
    */
   const openSite = document.querySelector<HTMLElement>('.player-say [data-open-site]');
   const openSpot = root.querySelector<HTMLElement>('[data-try-open]');
-  /**
-   * A Try it on a later step of an app tour or a stay-safe lesson (decision 009) goes on in the tab
-   * an earlier key opened: "Do this step in the ChatGPT tab." stands under the title
-   * (src/components/WayBack.astro). Read there, it sends the learner away before the practice; it
-   * belongs to the real task, so it moves to the top of the step's words (`.player-say`), after the
-   * practice. It keeps its "Tab gone? Open … again", so the copy after the text for the shortest
-   * phones (`.reopen-after`, player.css) goes: one of the two, never both. Without JavaScript the
-   * practice is hidden and the line stays under the title.
-   */
-  const siteLine = document.querySelector<HTMLElement>('.player-head > [data-way-back="site"]');
-  const stepWords = document.querySelector<HTMLElement>('.player-say');
-  if (siteLine && stepWords) {
-    stepWords.prepend(siteLine);
-    document.querySelector('.player-body > .reopen-after')?.remove();
-  }
   const openHome = document.createComment('open key');
   openSite?.before(openHome);
   const openKey = openSite?.querySelector<HTMLElement>('[data-open][data-after-practice]');

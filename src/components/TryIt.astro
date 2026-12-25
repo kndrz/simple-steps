@@ -11,6 +11,11 @@
  * to type stand right over the field, and each new task is scrolled into view with it. Built in full here: every state of the screen, every task's words and feedback (in a <template>).
  * src/scripts/try-it.ts only shows and hides them, so no HTML is ever made from a string. Without
  * JavaScript the block stays hidden and a short note says the steps work without it.
+ *
+ * With JavaScript it is drawn from the first paint as the script opens it (practice.css): the first
+ * task's words, its answers or field, and on a phone a question's answers above the screen (as
+ * try-it.ts › arrange puts them when they would not be on view under it). Drawn only once the
+ * script ran, it pushed the step's words down: a layout shift of up to 0.65 on a phone.
  */
 import Check from '@lucide/astro/icons/check';
 import CircleCheck from '@lucide/astro/icons/circle-check';
@@ -34,6 +39,8 @@ const labelLang = lesson.fallback ? lang : undefined;
 const w = (s: string) => fill(s, lesson.lang, lesson.source);
 const md = (s: string) => renderInline(s, lesson.lang, lesson.source);
 const total = tryIt.tasks.length;
+/** The task asked first (src/lib/practice-run.ts › startRun: task 1, its first go). */
+const first = tryIt.tasks[0];
 
 /** What the script needs of a task besides its words: its kind, right parts or answers, and the state to show. */
 const dataOf = (task: Task) => ({
@@ -68,7 +75,7 @@ const data = {
   done: { show: tryIt.done.show },
 };
 ---
-<section class="try" data-try hidden aria-labelledby="try-title">
+<section class="try" data-try data-try-turn="0" data-try-first={first?.do} hidden aria-labelledby="try-title">
   <!-- Right under the step's title: what this is and the one task to do now, then the screen. -->
   <div class="try-head">
     <h2 class="try-title" id="try-title" lang={labelLang}><Pointer class="icon" />{t('practice.title')}</h2>
@@ -83,7 +90,7 @@ const data = {
     </p>
   </div>
   <div class="try-task">
-    <div class="try-ask" id="try-ask" tabindex="-1" data-try-ask lang={lesson.lang}></div>
+    <div class="try-ask" id="try-ask" tabindex="-1" data-try-ask lang={lesson.lang}>{first && <p lang={lesson.lang} set:html={md(first.ask)} />}</div>
   </div>
 
   <div
@@ -113,8 +120,14 @@ const data = {
     {/* When the practice is finished, the step's "Open …" key moves in here, under "Practice finished.",
          in sight above Back / Next: the real thing is the next thing to press (src/scripts/try-it.ts). */}
     <div class="try-open" data-try-open hidden></div>
-    <form class="try-type" data-try-type hidden>
-      <label class="try-type-ask" for="try-input" lang={labelLang} data-try-type-ask>{t('practice.typeHere')}</label>
+    <form class="try-type" data-try-type hidden={first?.do !== 'type'}>
+      {
+        first?.do === 'type' ? (
+          <label class="try-type-ask" for="try-input" lang={lesson.lang} data-try-type-ask set:html={md(first.ask)} />
+        ) : (
+          <label class="try-type-ask" for="try-input" lang={labelLang} data-try-type-ask>{t('practice.typeHere')}</label>
+        )
+      }
       <input
         class="try-input"
         id="try-input"
@@ -124,13 +137,14 @@ const data = {
         spellcheck="false"
         enterkeyhint="go"
         lang={lesson.lang}
+        value={first?.do === 'type' && first.start !== undefined ? w(first.start) : undefined}
       />
       <button type="submit" class="button button-secondary" lang={labelLang}>{t('practice.enter')}</button>
     </form>
     {
       asked.map(({ key, task }) =>
         task.do === 'choose' ? (
-          <ul class="try-options" data-try-options={key} hidden lang={lesson.lang}>
+          <ul class="try-options" data-try-options={key} hidden={key !== '0'} lang={lesson.lang}>
             {task.options.map((o, j) => (
               <li>
                 <button type="button" class="button button-secondary try-option" data-option={j} data-right={o.right ? '' : undefined}>
