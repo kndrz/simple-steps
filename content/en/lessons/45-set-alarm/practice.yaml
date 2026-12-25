@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 45 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# example and asks to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner sets an alarm on their own phone (steps 2–5).
+check:
+  - question: You need to take your pills at 8 in the evening, but you keep forgetting. What helps?
+    answers:
+      - text: An alarm for 8 in the evening.
+        right: true
+        why: The phone rings on time, even when you are busy.
+      - text: A note on a piece of paper.
+        why: A note does not ring by itself. An alarm reminds you on time.
+      - text: I will try to remember.
+        why: When you are busy, it is easy to forget. Let the phone remind you.
+  - question: You set an alarm, but the phone did not ring. What do you check first?
+    answers:
+      - text: Whether the phone has internet.
+        why: An alarm does not need the internet.
+      - text: Whether the alarm's switch in the list is on.
+        right: true
+        why: An alarm that is off does not ring. Switch it on.
+      - text: Whether the phone is new.
+        why: Every phone has an alarm. Check the switch.
+  - question: Tomorrow you must get up at 6 and leave at 6:30. What do you do?
+    answers:
+      - text: I set one alarm for 6:30.
+        why: Then you only wake up when you already need to leave.
+      - text: I ask a neighbour to knock.
+        why: The phone does this by itself. Set the alarms.
+      - text: I set two alarms, 6:00 and 6:20.
+        right: true
+        why: The first wakes you, the second reminds you it is time to get ready to leave.
