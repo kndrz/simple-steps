@@ -22,12 +22,14 @@
 #   lines, „Atidaryti šoninę juostą“ (step 4), at the top right the dark „Prisijungti“, whose window has
 #   „Tęsti su „Google““ first (step 2); in the box „Klauskite „ChatGPT““, the plus, the microphone
 #   („Diktavimo pradžia“) and „Pradėti pokalbį balsu“.
-# - Not on a help page, not seen: the side menu's chat list once signed in, where step 4 picks the chat
-#   (the 2026-12-18 notes: in a phone's browser the side menu is closed and opens with the key with two
-#   lines at the top left); what Google's account chooser shows. Nobody signed in.
+# - The side menu (sidebar) holds the chats once signed in; read 2026-12-24, "Finding your chats, projects,
+#   and files in ChatGPT" ("Open Search from the ChatGPT sidebar"; archived chats "do not appear in your
+#   regular chat history"): https://help.openai.com/en/articles/10056348. Not seen: the list itself, where
+#   step 4 picks the chat (the 2026-12-18 notes: in a phone's browser the side menu is closed and opens
+#   with the key with two lines at the top left); what Google's account chooser shows. Nobody signed in.
 # - chatgpt.com answers a script with a check for robots, and nobody signed up: every picture is a
 #   drawing of ChatGPT's own layout without its words (public/media/shared/chatgpt/). Step 4 shows a
-#   chat going on in the box (phone-shorter.svg): no drawing shows the side menu's chat list. A person
+#   computer with the side menu's chat list and a phone's key with two lines (history.svg). A person
 #   may replace them with real screenshots: capture/manual/ai-providers.md.
 id: 16-chatgpt
 status: published
@@ -95,13 +97,13 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Šį pokalbį rasite sąraše ir rytoj. Pabandykite dabar.
-    there: Ten kairėje atverkite sąrašą ir pokalbį, parašykite naują klausimą (1), tada rodyklę (2).
+      Rytoj šį pokalbį rasite sąraše. Pabandykite dabar. Telefone sąrašą ten atveria dvi linijos viršuje kairėje (1).
+    there: Ten atverkite pyrago pokalbį (2), parašykite „O be kiaušinių?“ (3), spauskite rodyklę (4).
     image:
-      src: media/shared/chatgpt/phone-shorter.svg
-      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta – po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.
-      marked: [rodyklę]
-    tip: Telefone sąrašą atveria dvi linijos viršuje kairėje. Kompiuteryje jis matyti kairėje iš karto. Klausimo kartoti nereikia – DI prisimena pokalbį.
+      src: media/shared/chatgpt/history.svg
+      alt: Kairėje kompiuteris su chatgpt.com. 2 žymi pokalbį sąraše kairėje, 3 – laukelyje įrašytą, dar neišsiųstą tęsinį, 4 – apvalų mygtuką su rodykle. Dešinėje telefonas, 1 žymi dvi linijas viršuje kairėje.
+      marked: [dvi linijas, rodyklę]
+    tip: Kompiuteryje sąrašas matyti kairėje iš karto. Klausimo kartoti nereikia – DI prisimena pokalbį.
 ---
 Viskas, kas čia aprašyta, nemokama. „ChatGPT“ turi ir mokamų planų – jų nereikia.
 

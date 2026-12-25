@@ -1,0 +1,19 @@
+---
+/**
+ * At the top of a list of lessons, once the learner has begun: one plain link down to the lesson
+ * that is next for them, "Next for you: Type in a box" (src/scripts/lessons.ts fills it from the one
+ * "next lesson" rule). On a phone the list is many screens long, and the card with its "Continue"
+ * may be far down (journey audit 2026-12-24: four screens at 320px). The card keeps the amber key;
+ * this only leads to it. Hidden on a first visit and without JavaScript.
+ */
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  lang: string;
+}
+const t = makeT(Astro.props.lang);
+---
+<p class="list-next" data-list-next data-text={t('lessons.jumpNext', { title: '{title}' })} hidden>
+  <a class="icon-link" href="#"><ArrowDown class="icon" /><span data-list-next-words></span></a>
+</p>
