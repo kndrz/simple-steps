@@ -441,7 +441,12 @@ word next to them is the name.
   page title's 48px: on a 1280 × 800 laptop every step's title and the first line of its text
   stand above Back / Next, in every language, and on at least 88% of the steps the whole text does
   (`tests/e2e/fold.spec.ts`; round 2: 67 of 161 steps ran under the keys, now 10 in Lithuanian, 2
-  in English, the come-back card closed); tips and the tick may follow under them.
+  in English, the come-back card closed); tips and the tick may follow under them. While the
+  step's words, keys, card or picture run on under Back / Next, a quiet line stands over them, "↓ More
+  below: scroll down" (`player.moreBelow`, `src/scripts/more-below.ts`), and goes once the end is
+  in sight: in a column beside the picture a cut line looks like the end of the step (walk round
+  11: lesson 38 ended at a comma at 1366 × 768, the way back unseen under the keys). Not a key, and
+  screen readers skip it; a phone fits its first screen itself and is scrolled by habit.
 - **Back / Next never cut a control in two** (WCAG 2.5.8): a link in the step's text, the come-back
   card's keys, the Open key and the way back, the zoom key, help, the tick and each part of Try it.
   The picture above the text gives way when it may; otherwise the block moves down whole, just below
