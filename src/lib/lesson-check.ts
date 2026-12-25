@@ -114,8 +114,8 @@ export interface OpenWords {
    */
   app: string[];
   /**
-   * Words for work done by hand, away from any screen (meta.handWords: "pack", "parcel locker",
-   * "on paper"; may be empty or missing): a step to do whose text names one, with a drawing not marked
+   * Words for work done by hand, away from any screen (meta.handWords: "pack", "the lid"; may be
+   * empty or missing): a step to do whose text names one, with a drawing not marked
    * data-screen="none", gets a hint (rule `come-back`): left at away: true, the player shows it the
    * come-back card or a line about switching apps.
    */
@@ -911,7 +911,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       );
     }
     const byHand = handWordIn(step, ctx.openWords?.(lang)?.hand);
-    if (byHand && step.kind === 'do' && step.away !== 'none' && step.away !== 'notice' && !(drawing && NO_SCREEN.test(drawing))) {
+    if (byHand && step.kind === 'do' && step.away !== 'none' && !(drawing && NO_SCREEN.test(drawing))) {
       add(
         'warning',
         'come-back',
@@ -1470,12 +1470,6 @@ export function checkPageText(where: string, text: string, words: OpenWords | un
  * hand) and `away: browser` (in the browser's own settings) go to no website: no web address and
  * no key in their text.
  */
-/** The first of meta.handWords that a step's own words (text, there:) use, or undefined. */
-export function handWordIn(step: Pick<Step, 'text' | 'there'>, hand: readonly string[] | undefined): string | undefined {
-  const said = [step.text, step.there ?? ''].join(' ');
-  return hand?.find((w) => wordPattern(w).test(said));
-}
-
 function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Add) {
   if (step.away && step.kind !== 'do') {
     add(
@@ -1516,6 +1510,12 @@ function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Ad
       `write the web address ${written} in small letters, as the address bar shows it: the come-back card is found from it (docs/LESSONS.md#doing-it-on-the-same-device)`,
     );
   }
+}
+
+/** The first of meta.handWords that a step's own words (text, there:) use, or undefined. */
+export function handWordIn(step: Pick<Step, 'text' | 'there'>, hand: readonly string[] | undefined): string | undefined {
+  const said = [step.text, step.there ?? ''].join(' ');
+  return hand?.find((w) => wordPattern(w).test(said));
 }
 
 /**

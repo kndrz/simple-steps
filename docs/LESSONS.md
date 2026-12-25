@@ -555,6 +555,7 @@ screen (`data-screen="none"`) has it (rule `come-back`); so does `away: browser`
 drawing rule. A `do` step whose text names work done by hand (`meta.handWords`: "pack", "the lid")
 while its drawing is not marked `data-screen="none"` and it is not `away: none` gets a hint: mark
 the drawing and say `away: none`, or the player shows the come-back card on a step with no screen.
+The list can't know every task: a step at a machine (a parcel locker, a ticket machine) is checked by eye.
 
 Write web addresses in small letters, as the address bar shows them (rule `come-back`).
 `away: true` marks a step done in another app, also one that shows a capture of this site (the
