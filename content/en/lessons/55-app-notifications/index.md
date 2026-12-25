@@ -15,7 +15,7 @@ status: published
 order: 128
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "5acc9976db80", practice: "1e6f49f5c3c0"}
+translatedFrom: {lang: lt, source: "b147614aefbc", practice: "1e6f49f5c3c0"}
 title: Turn off an app's pushy notifications
 summary: A shop or a game keeps buzzing? Turn off that one app's notifications, and calls and messages still come as before.
 minutes: 3
@@ -50,6 +50,7 @@ steps:
     kind: do
     only: [android]
     away: true
+    sensitive: false
     text: Find the app that bothers you. Apps that sent notifications lately are usually near the top. Press the switch beside it (1) so that it turns grey. Leave your bank's switches alone.
     image:
       src: media/shared/notifications/notifications-off-android.svg
@@ -68,6 +69,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
+    sensitive: false
     text: At the top, turn off **Allow Notifications** (1). The switch turns grey and the settings below it disappear. Leave your bank's notifications on.
     image:
       src: media/shared/notifications/notifications-off-iphone.svg

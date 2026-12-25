@@ -134,6 +134,7 @@ steps:
     tip: Vėliau programėlę rasite tarp kitų – pradžios ekraną braukite aukštyn. Nebereikia? Parduotuvėje atverkite jos puslapį ir spauskite **Pašalinti**.
   - title: Atverkite programėlę
     kind: do
+    sensitive: true
     only: [iphone]
     away: true
     text: |
