@@ -380,7 +380,15 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
 
     <!-- Back and Next side by side in a bar no taller than 80px on a phone. When the words do not fit,
          Back keeps only its arrow, then Next drops its arrow (src/scripts/squeeze.ts). -->
-    <nav class="player-nav" aria-label={t('player.stepOf', { n: position, total })} lang={labelLang} data-squeeze-row>
+    <!-- data-more: "More below: scroll down", shown over the keys on a laptop while the step's words
+         run on under them (src/scripts/more-below.ts). -->
+    <nav
+      class="player-nav"
+      aria-label={t('player.stepOf', { n: position, total })}
+      lang={labelLang}
+      data-squeeze-row
+      data-more={t('player.moreBelow')}
+    >
       <a class="button button-secondary" href={back} rel="prev" data-squeeze-label="1">
         <ArrowLeft class="icon icon-dir" /><span class="key-label">{t('player.back')}</span>
       </a>
