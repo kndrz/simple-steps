@@ -40,7 +40,7 @@ steps:
     text: |
       Paspauskite garsumo mygtuką (1), tada varpelį virš juostos (2). Pasirinkite vibraciją (pajusite skambutį) arba perbrauktą varpelį (visiška tyla) (3).
 
-      Garsas grįš tuo pačiu keliu, su paprastu varpeliu. „Samsung“ varpelis gali keistis kas paspaudimą.
+      Garsą grąžinsite taip pat: pasirinkite paprastą varpelį. „Samsung“ varpelis gali keistis kas paspaudimą.
     image:
       src: media/shared/basics/silent-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžtas mygtukas dešiniajame šone. 2 – garsumo juostos viršuje apibrėžtas varpelis. 3 – apibrėžti vibruojančio telefono ir perbraukto varpelio ženklai.'
@@ -56,6 +56,6 @@ steps:
     image:
       src: media/shared/basics/silent-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – kairiajame šone apibrėžtas jungiklis su oranžine juostele. 2 – kitame telefone kairėje apibrėžtas viršutinis mygtukas. Abiejų ekrane – perbrauktas varpelis.'
-    tip: Ekrane trumpai pasirodys perbrauktas varpelis. Taip žinosite, kad telefonas nutildytas.
+    tip: Ekrane trumpai pasirodys perbrauktas varpelis. Laikant mygtuką įvyksta kas kita? Perbraukite žemyn nuo viršaus dešinėje ir paspauskite varpelį.
 ---
 Nutildykite telefoną iš anksto, prieš susitikimą ar spektaklį, ne tada, kai jis jau skamba.
