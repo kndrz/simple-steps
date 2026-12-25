@@ -68,9 +68,9 @@ describe('step moves on a device saved before them', () => {
     const storage = oldDevice({ a: oldLessons() });
     const lessons = new LocalProgressStore('site', storage).get().lessons;
     // Lessons 6 and 11 lose step 1: the later steps move one down. Lesson 11's step 1 later gets a
-    // computer's version (2), which gets its tick too.
+    // computer's version (2), which gets its tick too; rewritten, its step 2 gets a computer's version (3).
     expect(lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 2], doneSteps: [1] });
-    expect(lessons['11-explain-document']).toMatchObject({ seenSteps: [1, 2], doneSteps: [1, 2] });
+    expect(lessons['11-explain-document']).toMatchObject({ seenSteps: [1, 2, 3], doneSteps: [1, 2, 3] });
     // Lessons 10 and 12 got a step and lost it again: back on the numbers the device had.
     expect(lessons['10-client-reply']).toMatchObject({ seenSteps: [1, 2, 3, 4], doneSteps: [1, 2, 3] });
     expect(lessons['12-scam-check']).toMatchObject({ seenSteps: [1, 2, 3, 4], doneSteps: [3, 4] });
@@ -172,6 +172,25 @@ describe('step moves on a device saved before them', () => {
     });
   });
 
+  it('lesson 33: the trash goes to the end and loses its tick, the app steps move up with theirs; lesson 35: step 4 is to read now (round 8)', () => {
+    const before = STEP_MOVES.map((m) => m.id).filter((id) => id !== '2026-12-walk-33' && id !== '2026-12-walk-35');
+    const android = progress({ '33-free-space': lesson([1, 2, 4, 6, 8], [2, 4, 6, 8]), '35-video-call': lesson([1, 2, 3, 4], [2, 3, 4]) });
+    const moved = applyMoves(android, before).lessons;
+    expect(moved['33-free-space']).toMatchObject({ seenSteps: [1, 2, 4, 6], doneSteps: [2, 4, 6] });
+    expect(moved['35-video-call']).toMatchObject({ seenSteps: [1, 2, 3], doneSteps: [2, 3] });
+    const iphone = progress({ '33-free-space': lesson([1, 3, 5, 7, 9], [3, 5, 9]) });
+    expect(applyMoves(iphone, before).lessons['33-free-space']).toMatchObject({ seenSteps: [1, 3, 5, 7], doneSteps: [3, 5, 7] });
+  });
+
+  it("lesson 25: a computer's copy step after the phones' (3); the later steps move one on, ticks with them", () => {
+    const before = STEP_MOVES.map((m) => m.id).filter((id) => id !== '2026-12-devices-25');
+    const data = progress({ '25-copy-paste': lesson([1, 2, 3, 4, 5, 6], [3, 5]) });
+    expect(applyMoves(data, before).lessons['25-copy-paste']).toMatchObject({
+      seenSteps: [1, 2, 4, 5, 6, 7],
+      doneSteps: [4, 6],
+    });
+  });
+
   it('never move twice: a second read changes nothing', () => {
     const storage = oldDevice({ a: oldLessons() });
     new LocalProgressStore('site', storage).get();
@@ -201,8 +220,9 @@ describe('step moves on a device saved before them', () => {
     const store = new LocalProgressStore('site', storage);
     expect(store.get('a').lessons['06-letter-photo']?.doneSteps).toEqual([1]);
     expect(store.get('b').lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 5], doneSteps: [5] });
-    // Lesson 11 lost its step 1 (simple-11), then got a computer's step 2 (clear-11): 7 → 6 → 7.
-    expect(store.get('c').lessons['11-explain-document']).toMatchObject({ seenSteps: [7], doneSteps: [7] });
+    // Lesson 11 lost its step 1 (simple-11), then got a computer's step 2 (clear-11): 7 → 6 → 7; its
+    // computer's steps 3 and 5 (computer-11) put it at 9.
+    expect(store.get('c').lessons['11-explain-document']).toMatchObject({ seenSteps: [9], doneSteps: [9] });
   });
 
   it('keep a lesson without ticks without ticks, and its finish and dates', () => {
@@ -345,6 +365,8 @@ describe('the table of step moves', () => {
     const numberAfter = (n: number | null, m: StepMove) =>
       n === null ? null : (moveLesson(lesson([n]), { ...m, copied: undefined }).seenSteps[0] ?? null);
     for (const [i, row] of STEP_MOVES.entries()) {
+      // As many steps out as in: steps that moved or changed their kind, not another device's version.
+      if (row.removed?.length === row.inserted.length) continue;
       const later = STEP_MOVES.slice(i + 1).filter((m) => m.lesson === row.lesson);
       for (const p of row.inserted) {
         // Came in next to another new step (a lesson rewritten whole): there was no old tick to copy.

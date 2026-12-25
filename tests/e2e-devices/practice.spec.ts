@@ -1,5 +1,5 @@
 /**
- * "Try it" on the look-alike screens no real lesson uses yet: app-store, phone-home, settings
+ * "Try it" on the look-alike screens no real lesson uses yet: app-store, phone-home, settings, browser
  * (test lessons in tests/fixtures/practice/, added to the scratch copy by scripts/devices-e2e.mjs).
  * What each screen shows in each state, switches, wrong parts, a choice; axe in both themes; 320px
  * and text twice as big. The engine itself (hint, keyboard, nothing stored) is in tests/e2e/practice.spec.ts.
@@ -26,6 +26,7 @@ import {
 const store = 'lessons/950-practice-store/1/';
 const home = 'lessons/951-practice-home/1/';
 const settings = 'lessons/952-practice-settings/1/';
+const browser = 'lessons/953-practice-browser/1/';
 const state = (page: Page, name: string) => page.locator(`[data-try-screen] [data-try-state="${name}"]`);
 
 test('app-store: search, results with an ad, installing, Open, the app opened', async ({ page }) => {
@@ -145,7 +146,22 @@ test('settings: a page per state, Back, switches, a tick box and a key; Practise
   await expect(part(page, 'clock').locator('[data-tick="true"]')).toBeVisible();
 });
 
-for (const path of [store, home, settings]) {
+test('browser: the address bar shows the page; a wrong link says why; the next page opens', async ({ page }) => {
+  await page.goto(browser);
+  await ready(page);
+  const tasks = await tasksOf(page);
+  await expect(state(page, 'sign-in')).toBeVisible();
+  await part(page, 'next').click();
+  expect(await feedbackText(page)).toBe(await says(page, 'wrong-0-next'));
+  await doRight(page, tasks[0]!);
+  await expect(state(page, 'who')).toBeVisible();
+  await doRight(page, tasks[1]!);
+  // Missed first: the task comes back once on the sign-in page, then the end.
+  expect(await doReturns(page)).toBe(1);
+  await expect(state(page, 'name')).toBeVisible();
+});
+
+for (const path of [store, home, settings, browser]) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${path} (${colorScheme}): axe in every state`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });

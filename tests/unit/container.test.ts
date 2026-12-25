@@ -64,13 +64,22 @@ describe('dev/CI image', () => {
     // Every part of the browser tests has a job, and the check a pull request needs waits for all jobs.
     const { browser, gate } = ci.jobs;
     // refit.spec.ts has parts of its own, the others leave exactly that file out: no test falls between.
-    const { tests, part } = browser.strategy.matrix;
+    // Each group's jobs are parts 1 to n of n (refit fewer than the others: its parts are short).
+    const jobs: { tests: string; part: number; of: number }[] = browser.strategy.matrix.include;
     const step = browser.steps.find((s: Step) => s.run?.includes('npm run a11y'));
-    expect(step.run).toBe(`scripts/in-container.sh npm run a11y -- "$TESTS" 'refit\\.spec' "--shard=$PART/${part.length}"`);
+    expect(step.run).toBe(`scripts/in-container.sh npm run a11y -- "$TESTS" 'refit\\.spec' "--shard=$PART/$OF"`);
     expect(step.env.TESTS).toContain("matrix.tests == 'refit' && '--grep' || '--grep-invert'");
-    expect(tests).toEqual(['refit', 'others']);
+    expect(step.env.OF).toContain('matrix.of');
+    expect([...new Set(jobs.map((j) => j.tests))]).toEqual(['refit', 'others']);
     expect(existsSync('tests/e2e/refit.spec.ts')).toBe(true);
-    expect(part).toEqual(part.map((_: number, i: number) => i + 1));
+    for (const group of ['refit', 'others']) {
+      const own = jobs.filter((j) => j.tests === group);
+      expect(
+        own.map((j) => j.part),
+        group,
+      ).toEqual(own.map((_, i) => i + 1));
+      for (const j of own) expect(j.of, group).toBe(own.length);
+    }
     expect(gate.needs).toEqual(['rest', 'browser']);
     expect(gate.if).toBe('always()');
     expect(ci.jobs.deploy.needs).toBe('gate');

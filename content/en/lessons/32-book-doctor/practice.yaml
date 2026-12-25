@@ -18,7 +18,7 @@ check:
   - question: The line for a skin doctor says a referral is needed. You have none. What do you do?
     answers:
       - text: I book it anyway.
-        why: The line says this visit needs a referral. Get one first.
+        why: The line says this visit needs a referral. A family doctor writes it.
       - text: I look for a line that needs no referral, or I get a referral first.
         right: true
         why: “Referral needed” means a doctor must send you to this visit.

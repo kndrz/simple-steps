@@ -22,6 +22,7 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [battery-saver]
+skills: {battery-saver: Make the battery last longer}
 platforms: [android, iphone]
 short:
   - On Android, open **Settings**, press the magnifying glass and type “saver” (“power” on Samsung). Open the line it finds and turn on the switch.

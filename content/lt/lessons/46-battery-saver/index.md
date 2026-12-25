@@ -24,6 +24,7 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [battery-saver]
+skills: {battery-saver: Pataupyti telefono akumuliatorių}
 platforms: [android, iphone]
 short:
   - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite didinamąjį stiklą ir parašykite „tausojimo“ („Samsung“ telefone – „energijos“). Atidarykite rastą eilutę ir įjunkite jungiklį.

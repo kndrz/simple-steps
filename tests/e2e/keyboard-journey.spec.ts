@@ -21,13 +21,19 @@ import { builtPages, config, langOf, standIn, tIn } from './helpers';
 const pages = builtPages();
 /** The lessons the 2026-12-24 brief names, where this site builds them. */
 const WALKED = ['12-scam-check', '25-copy-paste', '05-first-ai-question', '26-buy-cinema-ticket'];
+/** More lessons to walk, for a review of new ones: KEYBOARD_LESSONS=44-scan-qr,45-set-alarm. A lesson
+ *  with no words to copy walks too; only the brief's lessons must have a Do block. */
+const EXTRA = (process.env.KEYBOARD_LESSONS ?? '').split(',').filter(Boolean);
 const prefixOf = (code: string) => (code === config.defaultLocale ? '' : `${code}/`);
 const walks = config.locales.flatMap((code) =>
-  WALKED.filter((id) => existsSync(`dist/${prefixOf(code)}lessons/${id}/1/index.html`)).map((id) => ({
-    code,
-    id,
-    start: `${prefixOf(code)}lessons/${id}/`,
-  })),
+  [...WALKED, ...EXTRA.filter((id) => !WALKED.includes(id))]
+    .filter((id) => existsSync(`dist/${prefixOf(code)}lessons/${id}/1/index.html`))
+    .map((id) => ({
+      code,
+      id,
+      needsDo: WALKED.includes(id),
+      start: `${prefixOf(code)}lessons/${id}/`,
+    })),
 );
 /** The first step with words to copy before an Open key (the Do block), in the default language. */
 const doStep = pages.find(
@@ -169,7 +175,10 @@ test.describe('keyboard only', () => {
           await expect(box.locator('[data-prompt-status]')).toHaveText(t('prompt.say'));
           await expect(copy).toBeFocused();
           await expect(copy).toHaveAccessibleName(new RegExp(`^(\\d\\. )?${t('prompt.copied')}$`));
-          expect(await page.evaluate(() => navigator.clipboard.readText())).toBe((await words.textContent())?.trim());
+          // The Copy key leaves out the word joiner that keeps "Wi-Fi" whole (src/lib/hyphens.ts).
+          expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+            (await words.textContent())?.replaceAll('\u2060', '').trim(),
+          );
           const open = page.locator('.player-say [data-open]');
           await page.keyboard.press('Tab');
           if (await open.count()) await expect(open).toBeFocused();
@@ -179,7 +188,7 @@ test.describe('keyboard only', () => {
         await page.keyboard.press('Enter');
         await page.waitForURL((u) => u.href !== before);
       }
-      expect(doBlockSeen, 'the lesson has a Do block').toBe(true);
+      if (w.needsDo) expect(doBlockSeen, 'the lesson has a Do block').toBe(true);
 
       // The test: each answer opens its why with Enter, then the one key ends the lesson.
       if (/\/check\/$/.test(new URL(page.url()).pathname)) {

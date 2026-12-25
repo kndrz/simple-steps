@@ -145,8 +145,8 @@ test('every step after an Open key that goes on in the site\'s tab names that ta
   }
   expect(misses).toEqual([]);
   expect(checked.length, 'lessons 1 and 5 go on in the tabs their keys open').toBeGreaterThan(0);
-  // The review's steps: lesson 1, steps 2 to 8 (the new email address), when the site has that lesson.
-  const email = steps().filter((p) => p.startsWith('lessons/01-email/') && !/\/1\/$/.test(p));
+  // Lesson 1 after its Open key (step 3, Gmail): steps 4 and 5 go on in that tab, when the site has that lesson.
+  const email = steps().filter((p) => /^lessons\/01-email\/(?:[^/]+\/)?[45]\/$/.test(p));
   for (const p of email) expect(checked, p).toContain(p);
 });
 
@@ -447,11 +447,20 @@ test("a step written for a browser too (lesson 0's iPhone step): Chrome, Firefox
       if (way !== family) {
         // Chrome, Firefox or Edge: no ⋯, no All Tabs, no Safari; its own drawing.
         for (const w of ['⋯', allTabs, 'Safari']) expect(words, `${who} on ${path}`).not.toContain(w);
-        await expect(page.locator('.player-media img:visible, .player-media svg.crop:visible').first(), who).toBeVisible();
-        expect(await page.locator('.player-media [data-step-way]:not([hidden]) a[data-zoom]').getAttribute('href'), who).toContain(
-          'new-tab-iphone-other',
-        );
-      } else expect(words, `${who} on ${path}`).toContain(allTabs);
+        await expect(page.locator(':is(.player-media, .player-figure) :is(img, svg.crop):visible').first(), who).toBeVisible();
+        expect(
+          await page.locator(':is(.player-media, .player-figure) [data-step-way]:not([hidden]) a[data-zoom]').getAttribute('href'),
+          who,
+        ).toContain('new-tab-iphone-other');
+        // Its own Try it too (practice.yaml `browser:`): the tabs square at the bottom, no ⋯.
+        if (html(path).includes(`data-try-way="${way}"`)) {
+          await expect(page.locator('[data-try] [data-part="menu"]'), who).toHaveCount(0);
+          await expect(page.locator('[data-try] [data-part="tabs"]').first(), who).toBeAttached();
+        }
+      } else {
+        expect(words, `${who} on ${path}`).toContain(allTabs);
+        if (html(path).includes('data-try-way=')) await expect(page.locator('[data-try] [data-part="menu"]').first(), who).toBeAttached();
+      }
       await context.close();
     }
   }

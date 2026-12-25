@@ -5,10 +5,11 @@
  * went out), so the device's saved numbers move along with their steps, once.
  *
  * When to add a row: a step is inserted into, removed from or moved within a lesson that is live
- * (published on `main`). Add a row at the END with a new id (date + what + lesson). Never edit,
- * reorder or reuse a row once it has shipped: devices remember the ids they applied, and a changed
- * row would never run again on them, or run twice under a new id. A lesson that was never live
- * needs no row. A move is a removal plus an insertion: the moved step's tick is lost, nothing is
+ * (published on `main`). Add a row at the END with a new id (date + what + lesson), and its line at
+ * the end of SHIPPED in tests/unit/step-moves-shipped.test.ts, which fails when a listed row moves.
+ * Never edit, reorder or reuse a row once it has shipped: devices remember the ids they applied, and
+ * a changed row would never run again on them, or run twice under a new id. A lesson that was never
+ * live needs no row. A move is a removal plus an insertion: the moved step's tick is lost, nothing is
  * ticked wrongly. A step that becomes a task (its kind turns `do`) or stops being one is taken out
  * and put back in by its row (`removed: [n], inserted: [n]`): a tick made before on that number is
  * lost, and a card printed before it does not count it among the tasks done (card.ts › tasksThen).
@@ -16,7 +17,8 @@
  * step kept its number, so its tick stayed with ONE device's version) gets a row that copies the
  * old tick and visit to the new version too (`copied`): a learner who finished the lesson on a
  * computer before it had a computer's own step still finds it finished there. A fork that keeps its
- * own version of such a lesson (without the change) deletes the row before its first deploy.
+ * own version of such a lesson (without the change) deletes the row, and its line in SHIPPED, before
+ * its first deploy.
  *
  * Where it runs: the device store (local.ts) applies the rows a device has not applied yet when it
  * reads the storage (steps seen, ticks and the times of the ticks), and a device that starts today
@@ -29,7 +31,7 @@
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
  * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
  * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows); lesson 28's row (both at once)
- * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; lessons 12 and 26 per device, 1766801200_devices_12_26; lesson 28 per phone, 1766801300_devices_28; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4.
+ * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; lessons 12 and 26 per device, 1766801200_devices_12_26; lesson 28 per phone, 1766801300_devices_28; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; lessons 33 and 35, 1766801500_walk_33_35; lesson 25's copy step per device, 1766801700_devices_25; the computer steps of lessons 5, 11 and 31, 1766801400_computer_steps; batch 5's 1766800500_rework_batch5.
  *
  * Pure: no storage, no clock.
  */
@@ -169,6 +171,43 @@ export const STEP_MOVES: readonly StepMove[] = [
   { id: '2026-12-rework-04', lesson: '04-scams', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3, 4] },
   { id: '2026-12-rework-30', lesson: '30-fake-ads', removed: [1, 2, 3, 4, 5], inserted: [1, 2, 3] },
   { id: '2026-12-rework-29', lesson: '29-confirm-on-phone', removed: [1, 2, 3, 4, 5, 6], inserted: [1, 2, 3] },
+  // Lesson 33 (beginner walk round 8, 2026-12-24): emptying the trash (6, 7) goes to the end (8, 9), so removing an app
+  // moves up (6, 7) with its tick. Lesson 35: step 4, for the next call, is a step to read now.
+  { id: '2026-12-walk-33', lesson: '33-free-space', removed: [6, 7], inserted: [8, 9] },
+  { id: '2026-12-walk-35', lesson: '35-video-call', removed: [4], inserted: [4] },
+  // Lesson 25's copy step per device (review of the device question, 2026-12-24): step 2 becomes the phones' (each
+  // device's way to copy, drawn, the message to copy on the page), and a computer's version comes right after it (3).
+  // A step to read: no tick to copy.
+  { id: '2026-12-devices-25', lesson: '25-copy-paste', inserted: [3] },
+  // A computer's own steps (beginner walk 2026-12-24: a computer learner got phone steps): lesson 5's
+  // paste, lesson 11's paste and own contract, lesson 31's "see your screenshot" for Windows and Mac.
+  // Each comes right after the phone's version and gets its tick.
+  { id: '2026-12-computer-05', lesson: '05-first-ai-question', inserted: [3], copied: [[2, 3]] },
+  {
+    id: '2026-12-computer-11',
+    lesson: '11-explain-document',
+    inserted: [3, 5],
+    copied: [
+      [2, 3],
+      [4, 5],
+    ],
+  },
+  {
+    id: '2026-12-computer-31',
+    lesson: '31-take-screenshot',
+    inserted: [6, 7],
+    copied: [
+      [5, 6],
+      [5, 7],
+    ],
+  },
+  // Batch 5 (2026-12-24): lessons 01, 03, 16, 17, 18 and 19 rewritten whole.
+  { id: '2026-12-rework-01', lesson: '01-email', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3, 4, 5] },
+  { id: '2026-12-rework-03', lesson: '03-passwords', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [1, 2, 3] },
+  { id: '2026-12-rework-16', lesson: '16-chatgpt', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3, 4] },
+  { id: '2026-12-rework-17', lesson: '17-gemini', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3] },
+  { id: '2026-12-rework-18', lesson: '18-claude', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3] },
+  { id: '2026-12-rework-19', lesson: '19-copilot', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3] },
 ];
 
 /** One step number after a move, or null when its step went out. */
