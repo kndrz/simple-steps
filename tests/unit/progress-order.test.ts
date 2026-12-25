@@ -186,3 +186,30 @@ describe('the one next lesson', () => {
     expect(nextLessonId(walk, p, done('a'), 'a')).toBe('b');
   });
 });
+
+describe("next lesson passes over lessons for none of the learner's devices (journey audit, finding 4)", () => {
+  const walk = ['w', 'p', 'q', 'x'].map((id) => ({ id }));
+  const phoneOnly = new Set(['p', 'q']);
+  const done = new Set(['w']);
+  const finished = (id: string) => done.has(id);
+  it('after a laptop lesson, the next one for a laptop, not the phone-only ones', () => {
+    expect(nextLessonId(walk, {}, finished, 'w')).toBe('p');
+    expect(nextLessonId(walk, {}, finished, 'w', (id) => phoneOnly.has(id))).toBe('x');
+  });
+  it('when only such lessons are left, one of them rather than none', () => {
+    const allBut = new Set(['w', 'x']);
+    expect(
+      nextLessonId(
+        walk,
+        {},
+        (id) => allBut.has(id),
+        'x',
+        (id) => phoneOnly.has(id),
+      ),
+    ).toBe('p');
+  });
+  it('a lesson under way is never passed over', () => {
+    const p = { p: { seenSteps: [1], updatedAt: at(5) } };
+    expect(nextLessonId(walk, p, finished, undefined, (id) => phoneOnly.has(id))).toBe('p');
+  });
+});

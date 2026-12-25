@@ -289,3 +289,32 @@ test('without JavaScript the end page says the end is reached, with no tick; the
     expect(html(p), p).not.toContain(words.allDone);
   }
 });
+
+test('"Next lesson" passes over a lesson for none of the learner\'s devices (journey audit, finding 4)', async ({ page }) => {
+  const done = 'lessons/23-type-text/windows/done/';
+  test.skip(!builtPages().some((p) => p.endsWith(done)), 'lessons 23 to 25 are not in this build');
+  // A laptop learner: the computer kept, no phone. Lesson 24 is for phones only, so 25 comes next.
+  await page.goto('');
+  await page.evaluate(
+    ([key, progressKey]) => {
+      const state = {
+        version: 1,
+        activeProfileId: 'me',
+        profiles: [{ id: 'me', label: 'smile', createdAt: '2026-12-24T10:00:00Z' }],
+        progress: {},
+      };
+      localStorage.setItem(progressKey, JSON.stringify(state));
+      localStorage.setItem(key, JSON.stringify({ me: { computer: 'windows', last: 'computer' } }));
+    },
+    [`${config.siteId}:device:v1`, `${config.siteId}:progress:v1`],
+  );
+  await page.goto(done);
+  await expect(page.locator('[data-next-lesson]')).toHaveAttribute('data-next-lesson', '25-copy-paste');
+  // With a phone kept too, lesson 24 is theirs again.
+  await page.evaluate(
+    (key) => localStorage.setItem(key, JSON.stringify({ me: { computer: 'windows', phone: 'android', last: 'computer' } })),
+    `${config.siteId}:device:v1`,
+  );
+  await page.goto(done);
+  await expect(page.locator('[data-next-lesson]')).toHaveAttribute('data-next-lesson', '24-take-photo');
+});

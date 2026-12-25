@@ -14,8 +14,9 @@
  * Logged in with the optional backend: drawn again once progress from other devices arrives.
  */
 import { $ } from '../lib/client/ui';
-import { onProgressChange, progressStore, syncInBackground, type ProgressData } from '../lib/progress';
+import { myDevices, onProgressChange, progressStore, syncInBackground, type ProgressData } from '../lib/progress';
 import { parseVariants } from '../lib/progress/devices';
+import { notForMine } from '../lib/progress/my-device';
 import { continueHref, type LessonFacts, factsById, lessonView, nextLessonId, underWay } from '../lib/progress/state';
 
 const list = document.querySelector<HTMLElement>('[data-lesson-list]');
@@ -37,7 +38,9 @@ function render(data: ProgressData) {
     const f = facts.get(id);
     return !!f && lessonView(at(id), f).status.state === 'finished';
   };
-  const next = nextLessonId(walk, progress, finished);
+  // Not for the learner's devices (a phone-only lesson on a laptop): passed over (my-device.ts).
+  const mine = myDevices().get(progressStore().activeProfile().id);
+  const next = nextLessonId(walk, progress, finished, undefined, (id) => notForMine(facts.get(id)?.platforms, mine));
   // At the top: a link down to that lesson's card, when this list holds it (src/components/ListNext.astro).
   const jump = document.querySelector<HTMLElement>('[data-list-next]');
   const target = next === undefined ? null : list.querySelector<HTMLElement>(`[data-lesson-id="${next}"]`);

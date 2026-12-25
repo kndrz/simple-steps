@@ -49,6 +49,8 @@ export interface LessonFacts {
   ticks: readonly number[];
   /** Questions at the end (practice.yaml `check:`): after the last step comes the questions page. */
   check?: boolean;
+  /** The devices it is for, when not every device (`platforms:`): "next lesson" passes over one for none of the learner's (my-device.ts › notForMine). */
+  platforms?: readonly string[];
 }
 
 /** A lesson as one learner sees it: their device's steps, its state, and where "Continue" leads. */
@@ -189,6 +191,9 @@ export function continueHref(lessonHref: string, { status, view }: LessonView): 
  * start of the order at its end. With `from` (the end of a lesson): the first not finished from
  * there. None while nothing is begun (a first-time visitor picks themselves) and none when
  * everything is finished.
+ * `skip`: lessons not for the learner's devices (a phone-only lesson for someone on a laptop,
+ * my-device.ts › notForMine) are passed over when it looks for the next one, never one under way;
+ * when every lesson left is such a lesson, they count again (better one for another device than none).
  */
 export function nextLessonId(
   walk: readonly { id: string }[],
@@ -196,6 +201,7 @@ export function nextLessonId(
   finished: (id: string) => boolean,
   /** The lesson to go on from when it is known (the end of a lesson: that lesson). */
   from?: string,
+  skip?: (id: string) => boolean,
 ): string | undefined {
   const changed = (id: string) => progress[id]?.updatedAt ?? '';
   if (from === undefined) {
@@ -210,9 +216,12 @@ export function nextLessonId(
       if (begun(progress[l.id]) && (at < 0 || changed(l.id) > changed(walk[at]!.id))) at = i;
     });
   if (at < 0) return undefined;
-  for (let k = 0; k < walk.length; k++) {
-    const l = walk[(at + k) % walk.length]!;
-    if (!finished(l.id)) return l.id;
-  }
-  return undefined;
+  const first = (pass: (id: string) => boolean) => {
+    for (let k = 0; k < walk.length; k++) {
+      const l = walk[(at + k) % walk.length]!;
+      if (!finished(l.id) && !pass(l.id)) return l.id;
+    }
+    return undefined;
+  };
+  return (skip && first(skip)) ?? first(() => false);
 }

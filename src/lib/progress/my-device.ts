@@ -79,6 +79,16 @@ export function fromProgress(
   return { ...(phone && { phone: phone.device }), ...(computer && { computer: computer.device }), ...(last && { last }) };
 }
 
+/**
+ * A lesson for none of the learner's devices: its `platforms:` names devices, the learner said
+ * which they have (or the page's address does, `also`), and none of those is among them. A laptop
+ * learner is then not sent on to "Bigger text on the phone". Nothing known: every lesson is theirs.
+ */
+export function notForMine(platforms: readonly string[] | undefined, mine: MyDevices, also?: string): boolean {
+  const have = [mine.phone, mine.computer, also].filter((d): d is string => !!d);
+  return !!platforms?.length && have.length > 0 && !platforms.some((p) => have.includes(p));
+}
+
 /** The storage key (one per site, so two forks on one domain don't mix). */
 export const myDeviceKey = (siteId: string) => `${siteId}:device:v1`;
 

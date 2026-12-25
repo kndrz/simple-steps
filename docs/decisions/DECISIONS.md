@@ -314,6 +314,10 @@ key (`<siteId>:device:v1`, [SECURITY-MODEL.md](../SECURITY-MODEL.md)), written w
 presses a device or their steps seen tell it; it is never synced, printed or under a word code, and it goes with the learner or
 their progress. The privacy notice and [ROPA.md](../ROPA.md) name it.
 
+**Next lesson.** The one "next lesson" rule passes over a lesson for none of the devices the learner
+has (`notForMine`): after lesson 23 on a laptop, 25 comes next, not the phone-only 24. A lesson
+under way is never passed over, and when only such lessons are left, one of them still comes.
+
 **Left out.** Asking on home or before "Start here": the first thing a newcomer does stays a
 practice, not a question ([010](#010-the-teaching-loop-not-the-retention-game)). Picking from the
 browser alone: someone may read about their phone on a computer, so the browser's guess is only a

@@ -4,7 +4,7 @@
  * opens the one it has steps for.
  */
 import { describe, expect, it } from 'vitest';
-import { browserDevice, fromProgress, kindOf, MyDeviceStore, myDeviceKey, remembered } from '../../src/lib/progress/my-device';
+import { browserDevice, fromProgress, kindOf, MyDeviceStore, myDeviceKey, notForMine, remembered } from '../../src/lib/progress/my-device';
 
 class Memory {
   data = new Map<string, string>();
@@ -109,5 +109,15 @@ describe('fromProgress (progress from before the device was kept)', () => {
     expect(store.fill('a', { phone: 'iphone', computer: 'mac', last: 'computer' })).toBe(true);
     expect(store.get('a')).toEqual({ phone: 'android', computer: 'mac', last: 'phone' });
     expect(store.fill('a', { phone: 'iphone' })).toBe(false);
+  });
+});
+
+describe('notForMine', () => {
+  it('a lesson for none of the devices the learner has, once one is known', () => {
+    expect(notForMine(['android', 'iphone'], { computer: 'windows' })).toBe(true);
+    expect(notForMine(['android', 'iphone'], { computer: 'windows', phone: 'iphone' })).toBe(false);
+    expect(notForMine(['android', 'iphone'], {})).toBe(false);
+    expect(notForMine(['android', 'iphone'], {}, 'mac')).toBe(true);
+    expect(notForMine(undefined, { computer: 'windows' })).toBe(false);
   });
 });
