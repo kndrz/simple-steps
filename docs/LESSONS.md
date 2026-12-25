@@ -67,7 +67,9 @@ too), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-l
 3. **Your own** case: one case, one short preparation line, then the Do block. No second or third
    case ("no message? call?"): the rest waits in **Stuck?**.
 4. **Test**: `check:` in practice.yaml, 2 or 3 questions that each give a new example to judge, never
-   "which button did the lesson name". Every answer has its why. The last step's key opens the test;
+   "which button did the lesson name". Every answer has its why. No answer gives itself away: the
+   right one is not much longer than the wrong ones, nor the only one with a key in **bold** (a hint
+   of `lessons:check`); the page mixes the order itself. The last step's key opens the test;
    the test's one key, **Finish the lesson**, ends it. No `own:` on the done page.
 
 One key on every step: **Continue** (the last: **Finish**). The amber walks the Do block: Copy,

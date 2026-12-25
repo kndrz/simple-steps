@@ -9,6 +9,7 @@ forks should read **Changed** and **Removed** before pulling).
 
 ### Changed
 - Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
+- Check yourself answers no longer give themselves away: in 36 questions the right answer was much longer than the wrong ones, and in 6 it was the only one naming a button. The answers are rewritten in Lithuanian and English, and `lessons:check` now hints at both (`answerTells`).
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
 - An enlarged picture opens whole, fitted to the screen, not at 1.5× cut on both sides; Bigger zooms in from there.
