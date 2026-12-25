@@ -5,7 +5,7 @@
 check:
   - question: 'You get a text: “Tax office: you are owed a refund of 126.40. Enter your card details by 6 pm: tax-refund.example” What is it?'
     answers:
-      - text: 'A scam: it hurries you, tempts you with money and asks for card details.'
+      - text: 'A scam: it rushes you, offers money and wants your card.'
         right: true
         why: Three signs at once. A real office does not ask for card details in a text message.
       - text: 'A real message: the tax office does pay refunds.'
