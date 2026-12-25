@@ -104,10 +104,10 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Raskite laišką su adresu ar telefono numeriu. Pažymėkite tą tekstą pele (1) ir nukopijuokite. Įklijuokite jį į laišką artimam žmogui ir išsiųskite.
+    text: Raskite laišką su adresu ar telefono numeriu. Spustelėkite prieš pirmą žodį ir, laikydami pelės mygtuką, patempkite iki galo – tekstas pasidarys mėlynas (1). Laikykite „Ctrl“ ir paspauskite „C“ („Mac“ – „Cmd“). Įklijuokite jį į laišką artimam žmogui ir išsiųskite.
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės rodyklė.'
-    tip: 'Pažymėti: spustelėkite prieš pirmą žodį ir, laikydami pelės mygtuką, patempkite iki galo. Nukopijuoti: laikykite „Ctrl“ ir paspauskite „C“. Įklijuoti: laikykite „Ctrl“ ir paspauskite „V“ („Mac“ – „Cmd“).'
+    tip: 'Įklijuoti: spustelėkite laiško laukelį, laikykite „Ctrl“ ir paspauskite „V“ („Mac“ – „Cmd“). Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.'
 ---
 Šito prireiks DI pamokose: ten kopijuosite tekstą į DI programėlę, o jos atsakymą – atgal.
