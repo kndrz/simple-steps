@@ -1,166 +1,34 @@
-# „Išbandykite čia“ 19-ajai pamokai (docs/LESSONS.md, "Try it"): 6 žingsnis, atmintis ir reklama.
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Ekrano užrašai angliški,
-# kaip 6 žingsnyje (Settings, Personalization, Saved memories, Allow ads personalization): jūsų kalba
-# juos rašykite taip, kaip juos vadina jūsų pamoka. Ekranas prasideda šoniniu meniu, jūsų vardas
-# paskutinėje jo eilutėje. Jūsų vardas ir pokalbių pavadinimai – jūsų kalba. Kitos eilutės panašios į
-# tikras, bet tikslių jų užrašų niekas nepatikrino.
-try:
-  step: 6
-  screen: settings
-  words:
-    pages:
-      - id: menu
-        title: Menu
-        rows:
-          - id: new-chat
-            name: New chat
-            icon: message-circle
-          - id: chat-potatoes
-            name: Ką pagaminti iš bulvių?
-          - id: chat-plant
-            name: Koks čia augalas?
-          - id: name
-            name: Jūsų vardas
-            icon: user
-      - id: profile
-        title: Jūsų vardas
-        rows:
-          - id: settings
-            name: Settings
-            icon: settings
-          - id: feedback
-            name: Give feedback
-            icon: message-circle
-          - id: sign-out
-            name: Sign out
-            icon: log-out
-      - id: settings-page
-        title: Settings
-        rows:
-          - id: account
-            name: Account
-            icon: lock
-          - id: personalization
-            name: Personalization
-            icon: user
-          - id: voice
-            name: Voice
-            icon: volume-2
-          - id: appearance
-            name: Appearance
-            icon: sun
-          - id: language
-            name: Language
-            icon: languages
-      - id: personalization-page
-        title: Personalization
-        rows:
-          - id: memories
-            name: Saved memories
-            switch: true
-          - id: shared
-            name: One shared experience
-            switch: true
-          - id: web
-            name: Web search
-            switch: true
-          - id: ads
-            name: Allow ads personalization
-            switch: true
-  tasks:
-    - do: tap
-      target: name
-      show: menu
-      ask: Paspauskite savo vardą.
-      wrong:
-        new-chat: Taip pradedamas naujas pokalbis. Nustatymai – po jūsų vardu, paskutinėje eilutėje.
-      feedback:
-        right: Atsidaro mažas meniu.
-        again: Jūsų vardas – paskutinė meniu eilutė, su žmogaus ženklu.
-        hint: Paspauskite paskutinę eilutę, **Jūsų vardas**.
-    - do: tap
-      target: settings
-      show: profile
-      ask: Paspauskite nustatymus (**Settings**).
-      wrong:
-        sign-out: Taip atsijungtumėte. Ieškokite eilutės su krumpliaračiu, **Settings**.
-      feedback:
-        right: Atsidaro nustatymai.
-        again: Ieškokite eilutės su krumpliaračiu, **Settings**.
-        hint: Tai pirmoji eilutė, su krumpliaračiu.
-    - do: tap
-      target: personalization
-      show: settings-page
-      ask: Paspauskite suasmeninimą (**Personalization**).
-      wrong:
-        account: Čia – jūsų paskyra ir prisijungimas. Ieškokite eilutės su žmogaus ženklu, **Personalization**.
-      feedback:
-        right: Atsidaro suasmeninimas. Išjungsite pirmąjį ir paskutinį jungiklį.
-        again: Ieškokite eilutės su žmogaus ženklu, **Personalization**.
-        hint: Tai antroji eilutė, su žmogaus ženklu.
-    - do: tap
-      target: memories
-      show: personalization-page
-      ask: Išjunkite prisiminimus (**Saved memories**).
-      wrong:
-        ads: Šis jungiklis – apie reklamą. Jį išjungsite po to. Pirmiausia – **Saved memories**.
-        shared: Šį palikite įjungtą. Pirmiausia – **Saved memories**, pirmoji eilutė.
-        web: Šį palikite įjungtą. Pirmiausia – **Saved memories**, pirmoji eilutė.
-      feedback:
-        right: Išjungta. „Copilot“ nebekaups žinių apie jus.
-        again: Prisiminimų jungiklis – pirmojoje eilutėje.
-        hint: Paspauskite pirmąją eilutę, **Saved memories**.
-    - do: tap
-      target: ads
-      ask: Išjunkite reklamos suasmeninimą (**Allow ads personalization**).
-      wrong:
-        shared: Šį palikite įjungtą. **Allow ads personalization** – paskutinė eilutė.
-        web: Šį palikite įjungtą. **Allow ads personalization** – paskutinė eilutė.
-      feedback:
-        right: Išjungta. Reklama nebesirems jūsų pokalbiais.
-        again: Reklamos jungiklis – paskutinėje eilutėje.
-        hint: Paspauskite paskutinę eilutę, **Allow ads personalization**.
-  done:
-    text: 'Pratime abu jungikliai išjungti. Dabar tikrai, „Copilot“ skirtuke: paspauskite savo vardą, nustatymus (**Settings**), suasmeninimą (**Personalization**). Tada išjunkite pirmąjį ir paskutinį jungiklį.'
-
-# „Pasitikrinkite“ (docs/LESSONS.md, "Try it and Check yourself"): apie mintis, ne apie tikslius užrašus,
-# kurių prisijungus niekas nepatikrino. Verčiant: atsakymų tvarka, right: ir paveikslėliai lieka.
+# „Pasitikrinkite“ 19-ajai pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda
+# naują atvejį. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys iškart klausia tikro „Copilot“.
 check:
-  - question: Neprisijungę prie „Copilot“ norite su juo kalbėtis balsu. Ką darote pirmiausia?
-    image:
-      src: media/shared/copilot/voice.svg
-      alt: „Copilot“ puslapis. Teksto laukelio dešinėje apibrėžtas mikrofono mygtukas.
+  - question: Puslapis siūlo „Upgrade“ už pinigus. Norite tik paklausti recepto. Ką darote?
     answers:
-      - text: Prisijungiu su nemokama „Microsoft“ paskyra.
+      - text: Uždarau pasiūlymą ir klausiu.
         right: true
-        why: Balsas veikia tik prisijungus. Paskyra nemokama.
-      - text: Sumoku už didesnį planą.
-        why: Nereikia. Balsas yra ir su nemokama paskyra.
-      - text: Atsisiunčiu programėlę.
-        why: Nereikia. Prisijungus balsu galima kalbėtis ir svetainėje.
-  - question: Papasakojote „Copilot“ apie savo kelio operaciją. Nenorite, kad jis tokius dalykus apie jus kauptų. Ką darote?
-    image:
-      src: media/shared/copilot/settings.svg
-      alt: '„Copilot“ nustatymai. 1 – skyrius su žmogaus ženklu. Jame keturi jungikliai, visi įjungti: 2 – pirmasis, 3 – paskutinis.'
+        why: Klausti nemokama. Mokamo plano nereikia.
+      - text: Sumoku, kitaip neatsakys.
+        why: Atsakys ir nemokamai. Pasiūlymą tiesiog uždarykite.
+      - text: Uždarau „Copilot“.
+        why: Nereikia. Uždarykite tik pasiūlymą ir klauskite.
+  - question: Darbo kompiuteryje „Copilot“ prijungtas prie įmonės paskyros. Ar čia klausti apie savo sveikatą?
     answers:
-      - text: Nustatymuose išjungiu jo atmintį.
+      - text: Ne, darbo paskyra priklauso darbdaviui.
         right: true
-        why: Atmintis – tai, ką „Copilot“ kaupia apie jus. Galite ištrinti ir tai, kas jau išsaugota.
-      - text: Išjungiu asmeninę reklamą.
-        why: Tas jungiklis skirtas reklamai pagal jūsų pokalbius. Atmintis – kitas jungiklis.
-      - text: Ieškau DI mokymo jungiklio.
-        why: 'Naujasis „Copilot“ jo neturi: „Microsoft“ teigia, kad pokalbiai DI mokyti nenaudojami. Jums reikia atminties jungiklio.'
-      - text: Atsijungiu nuo „Copilot“.
-        why: Tai, kas išsaugota, lieka su jūsų paskyra. Geriau išjunkite atmintį.
-  - question: Laikino pokalbio „Copilot“ neturi. Paklausėte asmeniško dalyko ir gavote atsakymą. Ką toliau?
+        why: Įmonė gali peržiūrėti, ko klausiate. Asmeniškus dalykus klauskite savo telefone.
+      - text: Taip, niekas nemato.
+        why: Darbo paskyros pokalbius įmonė gali peržiūrėti. Klauskite savo telefone.
+      - text: Taip, jei paskui ištrinsiu.
+        why: Įmonė gali pasilikti kopiją. Asmeniškus dalykus klauskite savo telefone.
+  - question: DI skelbime parašė „dviratis kaip naujas“. Jūsų dviratis subraižytas. Ką darote?
     image:
       src: media/shared/copilot/send.svg
-      alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
+      alt: „Copilot“ puslapis, teksto laukelyje parašytas prašymas. Laukelio dešinėje apvalus mygtukas su rodykle.
     answers:
-      - text: Ištrinu tą pokalbį.
+      - text: Tuos žodžius ištrinu ir tik tada skelbiu.
         right: true
-        why: Tada jo nebelieka jūsų sąraše. Tai „Copilot“ būdas asmeniškiems dalykams.
-      - text: Nieko. „Copilot“ jį pamirš pats.
-        why: Pokalbis lieka sąraše, kol jo neištrinate.
-      - text: Pradedu naują pokalbį, kad senasis pasislėptų.
-        why: Senasis lieka sąraše. Geriau jį ištrinkite.
+        why: Skelbime turi būti tiesa. Ką DI pridėjo pats, perskaitykite ir pataisykite.
+      - text: Skelbiu, taip greičiau parduosiu.
+        why: Pirkėjas pamatys įbrėžimus ir nusivils. Ištrinkite, kas netiesa.
+      - text: Prašau DI parašyti dar gražiau.
+        why: Gražiau – nebūtinai teisingiau. Ištrinkite, kas netiesa.
