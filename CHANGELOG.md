@@ -8,6 +8,8 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- "If you opened another app: …" stands in sight on the first step of a lesson that involves another app; on the
+  later ones it waits in "Stuck?" (it repeated word for word on every step and pushed the picture down).
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.

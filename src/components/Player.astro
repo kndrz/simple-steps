@@ -149,13 +149,22 @@ const family = backFamily(device);
 const phonesOnly =
   step.onPhone === true || (Boolean(lesson.data.platforms?.length) && lesson.data.platforms!.every((p) => backFamily(p) !== 'computer'));
 const usual = family ?? (lesson.data.platforms?.length && lesson.data.platforms.every((p) => backFamily(p) === 'computer') ? 'computer' : undefined);
-const wayBack = wayBackLines(learnerSteps, isHome, lesson.data.steps)[position - 1];
+const wayBacks = wayBackLines(learnerSteps, isHome, lesson.data.steps);
+const wayBack = wayBacks[position - 1];
+/**
+ * "If you opened another app: …" stands in sight on the first step of the lesson that involves
+ * another app; on the later ones it waits in "Stuck?" with this step's help. Word for word on every
+ * step it was read once and then only pushed the picture down (journey audit 2026-12-24, lesson 34
+ * on an iPhone: the same box on steps 2 to 5).
+ */
+const appInSight = Boolean(wayBack?.app) && wayBacks.findIndex((w) => w?.app) === position - 1;
 const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
 /** The tab's name, so the lesson's tab is found in a list of tabs: "Simple Steps · 3/8 Create an email address". */
 const tabTitle = stepTabTitle(lang, { n: position, total }, f(lesson.data.title));
 /** What the "Help" fold holds, named on its key: "Help: tabs and tip". */
-const extra: ('tabs' | 'tip')[] = [
+const extra: ('tabs' | 'app' | 'tip')[] = [
   ...(wayBack?.site !== undefined || wayBackHow ? (['tabs'] as const) : []),
+  ...(wayBack?.app && !appInSight ? (['app'] as const) : []),
   ...(step.tip ? (['tip'] as const) : []),
 ];
 ---
@@ -287,7 +296,7 @@ const extra: ('tabs' | 'tip')[] = [
 
     <div class="player-body">
       {/* Another app (the email app, a texted code): the way back from it right after the step's words, in sight (look round 5, the outside review of clarity round 4: folded, a learner in the mail app had no way back on view). */}
-      {wayBack?.app && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} phonesOnly={phonesOnly} class="way-back-app" />}
+      {appInSight && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} phonesOnly={phonesOnly} class="way-back-app" />}
       {/* "Tab gone? Open … again" after the text: only on the shortest phones (player.css), where its row in the line under the title would shrink the picture's marks. */}
       {
         wayBack?.site !== undefined && wayBack.url && (
@@ -336,6 +345,8 @@ const extra: ('tabs' | 'tip')[] = [
   {
     extra.length > 0 && (
       <Fragment>
+        {/* Another app's way back, on the lesson's later steps in another app (the first shows it in sight). */}
+        {wayBack?.app && !appInSight && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} phonesOnly={phonesOnly} class="way-back-app" />}
         {/* Both ways between the tabs, for the steps that go on in the site's tab. */}
         {wayBack?.site !== undefined && <WayBack kind="site" site={wayBack.site} lang={lang} labelLang={labelLang} family={family} usual={usual} />}
         {/* The way back on this device, drawn: opens over the step, the lesson's address stays. */}
