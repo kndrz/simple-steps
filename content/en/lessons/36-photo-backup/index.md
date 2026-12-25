@@ -12,12 +12,13 @@
 #   (https://support.apple.com/108782, https://support.apple.com/guide/icloud/mm7e90c1ba48). "When you delete photos
 #   and videos on one device, they're deleted everywhere"; Recently Deleted keeps them 30 days.
 # - The amount of free space and paid plans are left out on purpose.
-# Translating: take the words of Google Photos and of the iPhone in your language from the same help pages
+# Translating: name the Google Photos app as its label reads under the icon on a phone in your language (in
+# English: Photos, not "Google Photos"); keep the pinwheel tip. Take the words of Google Photos and of the iPhone in your language from the same help pages
 # (?hl=<code> for Google, support.apple.com/<lang>-<country>/ for Apple).
 # All pictures are wordless drawings shared by every language (media/shared/backup/).
 id: 36-photo-backup
 status: published
-translatedFrom: {lang: lt, source: "48e5345f141a", practice: "1b2dc226fcb0"}
+translatedFrom: {lang: lt, source: "3c00e941563a", practice: "fc375c5d4d2c"}
 order: 255
 group: device
 reviewed: 2026-12-24
@@ -25,34 +26,35 @@ title: Keep your photos if the phone breaks
 summary: The phone breaks or goes missing, and your photos stay. Check the backup, switch it on and see that it works.
 minutes: 5
 recipe: how-to
-level: confident
+level: everyday
 teaches: [photo-backup]
 uses: [email-address]
 platforms: [android, iphone]
 short:
-  - On an Android phone, open Google Photos, press your profile picture, **Photos settings**, **Backup** and switch it on.
+  - On Android, open the **Photos** app, press your profile picture or letter, **Photos settings**, **Backup** and switch it on.
   - On an iPhone, open **Settings**, press your name, **iCloud**, **Photos** and switch on **Sync this iPhone**.
   - The first time, the photos take a few hours to upload. Leave the phone on Wi-Fi and on the charger.
-  - On a new phone, sign in to the same account, and the photos are there again.
+  - On a new phone, sign in to the same account, and the photos come back.
   - A photo deleted on the phone also goes from the backup.
 steps:
   - title: How a backup works
     kind: read
-    text: The phone sends copies of your photos to your account by itself. On a new phone, they are there again.
+    text: When the backup is on, the phone sends copies of your photos to your account by itself. On a new phone, you see them again.
     image:
       src: media/shared/backup/idea.svg
       alt: 'From left to right: a broken phone with photos, a cloud with photos, and a new phone with the same photos.'
-  - title: Find the backup
+  - title: Find the backup setting
     kind: do
     only: [android]
     away: true
-    text: Open Google Photos. Press your profile picture (1), **Photos settings** (2) and **Backup** (3).
+    text: Open the **Photos** app. Press your profile picture or letter at the top right (1), then **Photos settings** (2) and **Backup** (3).
     image:
       src: media/shared/backup/android-open.svg
       alt: 'Three phones with Google Photos. 1: the profile picture at the top right, circled. 2: in the window, the line with a gear, circled. 3: in the list, the line with a cloud, circled.'
       marked: [Photos settings, Backup]
-    tip: You find the app among all your apps. Asked to sign in? Use the Google account you use on the phone.
-  - title: Find the backup
+      unmarked: {Photos: earlier}
+    tip: Google's **Photos** app has a coloured pinwheel. You find it among all your apps. Asked to sign in? Use the Google account you use on the phone.
+  - title: Find the backup setting
     kind: do
     only: [iphone]
     away: true
@@ -67,7 +69,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Switch on **Backup**. Already on? Good, the copies are being made.
+    text: Switch on **Backup**. Already on? The copies are being made.
     image:
       src: media/shared/backup/android-switch.svg
       alt: The backup page on a phone. The switch on the first line is circled, still off. On the right, the same line enlarged.
@@ -77,7 +79,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Switch on **Sync this iPhone**. Already on? Good, the copies are being made.
+    text: Switch on **Sync this iPhone**. On an iPad it says iPad instead of iPhone. Already on? The copies are being made.
     image:
       src: media/shared/backup/iphone-switch.svg
       alt: The iPhone's photo settings. The switch on the first line is circled, still off. On the right, the same line enlarged.
@@ -87,22 +89,22 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Press your profile picture (1). Next to the cloud with a tick (2), it says done? It worked.
+    text: Press the back arrow until you see your photos. Press your profile picture or letter (1). Next to the cloud (2), it says done, or how many are left? The backup works.
     image:
       src: media/shared/backup/android-done.svg
       alt: 'Two phones with Google Photos. 1: the profile picture at the top right, circled. 2: in the window that opens, the line with a cloud and a tick, circled.'
-    tip: It says how many are left? The copies are still uploading. Look again later.
+    tip: 'The first time, all the photos take a few hours to upload. Look again later: it will say done.'
   - title: See that it worked
     kind: do
     only: [iphone]
     away: true
-    text: Open **Photos**, press **Collections** (1), then your picture (2). The status is under your name.
+    text: 'Open **Photos**, press **Collections** (1), then the circle with your picture or initials at the top right (2). Under your name it says done, or how many are left? Either way it worked: the backup is on.'
     image:
       src: media/shared/backup/iphone-done.svg
       alt: 'Two iPhone screens with photos. 1: at the bottom, the second tab, circled. 2: on the next screen, your picture at the top right, circled.'
       marked: [Collections]
       unmarked: {Photos: earlier}
-    tip: The copies upload while the phone is on Wi-Fi. Photos still left? Look again later.
+    tip: 'The copies upload while the phone is on Wi-Fi. Look again in a few hours: it will say done.'
 ---
 A photo deleted on the phone also goes from the backup. One deleted by mistake can still be brought back for 30 days.
 

@@ -24,7 +24,7 @@ import {
   type CheckContext,
   unverifiedAllowed,
 } from './lesson-check';
-import { asShown, pickVersions, shownAs, switchedOff } from './lesson-versions';
+import { asShown, pickVersions, shownAs, switchedOff, withCountrySites } from './lesson-versions';
 import { resolveContentLinks } from './links';
 import type { StartLesson } from './start';
 import { emailWords } from './email-copy';
@@ -142,7 +142,10 @@ async function localized<T>(collection: 'lessons' | 'pages', lang: string): Prom
     const target = shortOnly ? inReview : byLang;
     const own = target.get(l) ?? new Map<string, Localized<T>>();
     target.set(l, own);
-    const data = collection === 'lessons' ? asShown(entry.data as Lesson, config.features, shortOnly) : entry.data;
+    const data =
+      collection === 'lessons'
+        ? withCountrySites(asShown(entry.data as Lesson, config.features, shortOnly), config.countrySites)
+        : entry.data;
     own.set(slug, {
       slug,
       data: data as T,
