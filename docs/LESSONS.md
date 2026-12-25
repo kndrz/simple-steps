@@ -404,6 +404,11 @@ open with the Open button; addresses are practised in Try it.**
 
   `open: {url: https://lt.wikipedia.org, label: wikipedia.org}` shows another address on the key;
   `name: Google` is the site's name as its tab shows it, for the steps after the key (below).
+  `site: doctorBooking` names one of the country's own websites (`countrySites:` in
+  `site.config.yaml`): where the site has it, the build opens that website, with its address and
+  name, in place of `url` (the general one, a search engine), and the text says its name with
+  `{{countrySites.doctorBooking.name}}` inside `{{#if countrySites.doctorBooking.url}}…{{else}}…{{/if}}`
+  (lesson 32). The lesson file and `lessons:check` keep the general site.
   The key's words are a UI string with the address in it (`open.button` in `locales/<lang>.json`,
   "Open {address}"), so a fork's language gets them without touching a lesson; the step's text
   names the key in bold, as the screen shows it, and says the site opens in a new tab. Under the
@@ -569,7 +574,10 @@ Rule `away`: a `do` step whose text names a text message, a notification or anot
 (`meta.appWords` in `locales/<lang>.json`, `*` ends a word stem) needs `away: true`. `away: none`
 stands only on a `do` step, without `open:` or a web address, and a step whose drawing shows no
 screen (`data-screen="none"`) has it (rule `come-back`); so does `away: browser`, without the
-drawing rule.
+drawing rule. A `do` step whose text names work done by hand (`meta.handWords`: "pack", "the lid")
+while its drawing is not marked `data-screen="none"` and it is not `away: none` gets a hint: mark
+the drawing and say `away: none`, or the player shows the come-back card on a step with no screen.
+The list can't know every task: a step at a machine (a parcel locker, a ticket machine) is checked by eye.
 
 Write web addresses in small letters, as the address bar shows them (rule `come-back`).
 `away: true` marks a step done in another app, also one that shows a capture of this site (the
@@ -956,7 +964,7 @@ The screens, their parts (what a task may name besides the ids in `words:`) and 
 | `settings` | back, row ids (a row with `switch:` or `tick:` flips when it is the right answer; `key: true` draws a row as a key, "Turn off") | none | the page ids | `pages:` id, title, rows (icon, value, a switch or a tick box; or `key: true` alone) |
 | `messages` | box, send, message ids; copy, paste (with their words) | box | chat, menu, paste, pasted, sent | title, placeholder, messages (1 to 4: id, text, `mine:`), copy, paste |
 | `ask-ai` | shot, send, site, ids of times and seats | none | each page id; for a page with `ask:` also `<id>-ask` and `<id>-answer` | site, address (….example), shot, back, chat, note (says the answer was written in advance), pages (id, title, lines, films: title, line, icon, times; hall: front, rows with seats, a seat without an id is taken; ask + answer) |
-| `tabs` | tab ids; tabs (the phone's square), menu (Safari's ⋯), all-tabs (its row) | none | each tab's id; grid (the open tabs side by side), menu (form `menu` only) | form (`strip`: a computer's row of tabs; `square-top`, `square-bottom`: a phone's square key; `menu`: Safari's ⋯ and **All Tabs**), allTabs (form menu), tabs (2 or 3: id, title, address, lines; the first carries the site's own icon, the others a globe) |
+| `tabs` | tab ids; tabs (the phone's square), menu (Safari's ⋯), all-tabs (its row) | none | each tab's id; grid (the open tabs side by side), menu (form `menu` only) | form (`strip`: a computer's row of tabs; `square-top`: the address and a phone's square key at the top; `square-bottom`: the address at the top, the square in the row of buttons at the bottom; `menu`: Safari's ⋯ and **All Tabs**), allTabs (form menu), tabs (2 or 3: id, title, address, lines; the first carries the site's own icon, the others a globe) |
 
 A lesson with steps per device may give each device's own step a screen of its own: `try:` is
 then a list, one block per step (lesson 0 practises the way between tabs on a computer, on Android
@@ -1026,10 +1034,10 @@ fix (`I am comign`).
   or `options`), `show`, `wrong` and `feedback`, checked by the same rules; `words:` changes words
   of the screen while it is asked (the ad in another place: `results:`), each key given replacing
   the screen's own. Every language has the same variants with the same ids. Not required anywhere:
-  it doubles the words to translate. Lessons 4 and 22 have one.
+  it doubles the words to translate. The search practice (test lesson 954-practice-search) has one.
 - **Recognise or press first, type later.** The first task of a practice is not typing (a hint):
   pressing the field or picking an answer is the easier first win. After that the real screen's
-  order wins (lesson 22: press, type, press).
+  order wins (the search practice: press, type, press).
 - **No links** in a practice text (it never leads anywhere), plain short sentences like the steps.
 - **Check yourself on every lesson.** Two or three questions on the lesson's main point (its
   `teaches:` skills), in the steps' own words; at least one is a situation ("A message says your
@@ -1225,7 +1233,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | more than one `warning:` a learner meets in a lesson outside the Stay-safe lessons (rule `one-warning`, [simple first](#simple-first)) | |
 | | a drawing of a `read` step that marks nothing: no ring, arrow, number, tick or cross, and no `data-mark="none"` ([CAPTURE.md](CAPTURE.md#drawings-without-words)) |
 | | `reviewed:` is over 6 months old, or a day that has not come yet; a lesson that shows or presses another company's app (a screenshot with `credit:`, a drawing in `media/shared/<app>/`, a control of the site an Open key opens named in bold) without `reviewed:` ([keeping facts fresh](#keeping-facts-fresh)) |
-| a file over the size budget | |
+| a file over the size budget | a `do` step whose text names work done by hand (`meta.handWords`) while its drawing is not marked `data-screen="none"` and it is not `away: none` (rule `come-back`) |
 | a third-party screenshot without `credit:` | |
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | `{{country}}` (or "Adapt for your country") left anywhere; a link to a site of one country (a national domain, a government site) outside a place listed under `country:`; a translation that has not checked a `country:` place of its source (`countryChecked:`), or keeps it word for word ([country facts](#country-facts)) | |

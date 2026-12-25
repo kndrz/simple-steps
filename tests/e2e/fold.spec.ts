@@ -52,8 +52,18 @@ const forPhones = (p: string) => {
   const platforms = readFileSync(`content/${lang}/lessons/${id}/index.md`, 'utf8').match(/^platforms:\s*\[([^\]]*)\]/m)?.[1];
   return platforms === undefined || /\b(android|iphone)\b/.test(platforms);
 };
-/** True when the step's page has the come-back card (it shows until the learner closes it). */
-const hasCard = (p: string) => readFileSync(html(p), 'utf8').includes('data-come-back');
+/** The step's come-back card, as built (src/components/ComeBack.astro), if it has one. */
+const cardOf = (p: string) => readFileSync(html(p), 'utf8').match(/<div class="come-back"[^>]*>/)?.[0];
+/**
+ * True when the step's page has the come-back card and a browser that follows the `own` device's
+ * steps shows it (it shows until the learner closes it): not on another device's own steps
+ * (ComeBack.astro › path, data-path), nor a phone task on a computer (data-phone-task).
+ */
+const hasCard = (p: string, own: 'android' | 'iphone' | 'computer') => {
+  const card = cardOf(p);
+  const path = card?.match(/data-path="([a-z]+)"/)?.[1];
+  return card !== undefined && (path === undefined || path === own) && !(own === 'computer' && card.includes('data-phone-task'));
+};
 /** localStorage: the come-back card was closed with "Got it" (src/scripts/come-back.ts). */
 const cardKey = `${config.siteId}:come-back:v1`;
 /** Time for a test that opens `n` pages: 3s a page (a busy machine), at least a minute. */
@@ -126,6 +136,16 @@ async function measure(page: Page, path: string) {
       zoom: box(document.querySelector('.player-media .zoom-hint')),
       text: firstLine(document.querySelector('.step-text')),
       textBox: box(document.querySelector('.step-text')),
+      // The foot of the step's last shown part (text, keys, card), and whether "More below" is on (src/scripts/more-below.ts).
+      lastPart: Math.round(
+        Math.max(
+          0,
+          ...[...document.querySelectorAll(':is(.player-say, .player-body) > *')]
+            .filter((el) => el.getClientRects().length && !el.closest('dialog'))
+            .map((el) => el.getBoundingClientRect().bottom),
+        ),
+      ),
+      moreBelow: document.querySelector('.player-nav')?.hasAttribute('data-more-below') ?? false,
       task: tryBlock ? firstLine(tryBlock.querySelector('[data-try-ask]')) : null,
       screen: tryBlock ? box(tryBlock.querySelector('[data-try-screen]')) : null,
       // What a learner presses after the step's text and in "Try it" (src/scripts/fit.ts moves them).
@@ -371,13 +391,14 @@ async function practiceWalk(page: Page, path: string, card: boolean): Promise<st
  * first (the card on the first screen; on a "Try it" step after the practice) and after "Got it"
  * (the step's own first screen). A "Try it" step is then done task by task (practiceWalk), from either.
  */
-async function firstScreens(page: Page, paths: string[]): Promise<string[]> {
+async function firstScreens(page: Page, paths: string[], own: 'android' | 'iphone'): Promise<string[]> {
   const misses: string[] = [];
   for (const path of paths) {
+    const card = hasCard(path, own);
     misses.push(...(await firstScreen(page, path)));
-    if (hasCard(path) && !(await page.locator('[data-come-back]').isVisible())) misses.push(`${path}: the come-back card does not show`);
-    if (hasTry(path)) misses.push(...(await practiceWalk(page, path, hasCard(path))));
-    if (!hasCard(path)) continue;
+    if (card && !(await page.locator('[data-come-back]').isVisible())) misses.push(`${path}: the come-back card does not show`);
+    if (hasTry(path)) misses.push(...(await practiceWalk(page, path, card)));
+    if (!card) continue;
     await page.evaluate((key) => localStorage.setItem(key, 'closed'), cardKey);
     misses.push(...(await firstScreen(page, path)).map((m) => `${m} [card closed]`));
     if (hasTry(path)) misses.push(...(await practiceWalk(page, path, false)).map((m) => `${m} [card closed]`));
@@ -395,9 +416,10 @@ for (const { iphone, ...size } of PHONES) {
       }, info) => {
         test.skip(info.project.name !== 'phone', 'phone sizes');
         const paths = stepsOf(l);
-        test.setTimeout(timeFor(paths.length + paths.filter(hasCard).length + 5 * paths.filter(hasTry).length));
+        const own = iphone ? 'iphone' : 'android';
+        test.setTimeout(timeFor(paths.length + paths.filter((p) => hasCard(p, own)).length + 5 * paths.filter(hasTry).length));
         await page.setViewportSize(size);
-        expect(await firstScreens(page, paths)).toEqual([]);
+        expect(await firstScreens(page, paths, own)).toEqual([]);
       });
     }
   });
@@ -407,23 +429,28 @@ for (const { iphone, ...size } of PHONES) {
  * A laptop (1280 × 800): the picture left, the words right, Back / Next at the foot of the words
  * (docs/DESIGN.md, "Wide screens"). The title and the first line of the step's text stand above
  * Back / Next on every step, in every language; with the come-back card, its title (then the text
- * once it is closed). And on nearly every step (at least 88%) the whole text stands above them.
+ * once it is closed). And on nearly every step (at least 88%) the whole text stands above them; where
+ * it runs on under them, "More below: scroll down" stands over them (and nowhere else).
  */
 for (const l of locales) {
   test(`laptop 1280x800, ${l}: the title and the first line of the text above Back / Next`, async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'a laptop size');
     const paths = stepsOf(l);
-    test.setTimeout(timeFor(paths.length + paths.filter(hasCard).length));
+    test.setTimeout(timeFor(paths.length + paths.filter((p) => hasCard(p, 'computer')).length));
     await page.setViewportSize({ width: 1280, height: 800 });
     const misses: string[] = [];
     const runsUnder: string[] = [];
+    const unsaid: string[] = [];
     for (const path of paths) {
-      for (const closed of hasCard(path) ? [false, true] : [false]) {
+      for (const closed of hasCard(path, 'computer') ? [false, true] : [false]) {
         if (closed) await page.evaluate((key) => localStorage.setItem(key, 'closed'), cardKey);
         const m = await measure(page, path);
         const keys = m.nav.top;
         const where = `${path}${closed ? ' [card closed]' : ''}`;
         if (!m.card && m.textBox && m.textBox.bottom > keys + 4) runsUnder.push(`${where} by ${m.textBox.bottom - keys}px`);
+        // Words under the keys say so over them, and only then (walk round 11: line 4 waited there unseen).
+        if (m.moreBelow !== m.lastPart > keys + 4)
+          unsaid.push(`${where}: "More below" ${m.moreBelow ? 'on' : 'off'}, the step ends at ${m.lastPart} (keys at ${keys})`);
         if (m.h1.top < 0 || m.h1.bottom > keys) misses.push(`${where}: title at ${m.h1.top}-${m.h1.bottom} (keys at ${keys})`);
         const first = m.card ? m.cardTitle : m.text;
         const what = m.card ? "the come-back card's title" : 'the first line of the text';
@@ -432,6 +459,7 @@ for (const l of locales) {
       }
     }
     expect(misses).toEqual([]);
+    expect(unsaid).toEqual([]);
     // The whole text above the keys on nearly every step (look round 2: 67 of 161 ran under them;
     // with the stones in the top bar 10 in Lithuanian, 2 in English). A long step may scroll; few do.
     expect(runsUnder.length, `steps whose text runs under Back / Next:\n${runsUnder.join('\n')}`).toBeLessThanOrEqual(
@@ -453,7 +481,7 @@ for (const iphone of [false, true])
       page,
     }, info) => {
       test.skip(info.project.name !== 'phone', 'phone sizes');
-      const paths = locales.flatMap((l) => stepsOf(l)).filter((p) => hasCard(p) && !hasTry(p));
+      const paths = locales.flatMap((l) => stepsOf(l)).filter((p) => hasCard(p, iphone ? 'iphone' : 'android') && !hasTry(p));
       test.skip(!paths.length, 'no step has the come-back card');
       test.setTimeout(timeFor(paths.length));
       await page.setViewportSize({ width: 320, height: 568 });
@@ -508,7 +536,9 @@ test('a language with 40% longer words (360x740): the same first screen, the key
 }, info) => {
   test.skip(info.project.name !== 'phone', 'phone size');
   test.skip(!locales.includes('en'), 'the made-up language is made from English');
-  test.setTimeout(timeFor(stepsOf('en').length + stepsOf('en').filter(hasCard).length + 2 * stepsOf('en').filter(hasTry).length));
+  test.setTimeout(
+    timeFor(stepsOf('en').length + stepsOf('en').filter((p) => hasCard(p, 'android')).length + 2 * stepsOf('en').filter(hasTry).length),
+  );
   const stretch = stretcher('locales/en.json');
   await page.route('**/*', async (route) => {
     if (route.request().resourceType() !== 'document') return route.continue();
@@ -520,7 +550,7 @@ test('a language with 40% longer words (360x740): the same first screen, the key
   // The texts did change: the key for the lessons list says its longer word.
   await page.goto(paths[0]!);
   await expect(page.locator('.player-bar .key-label').first()).toHaveText(stretched(say('en', 'nav.lessons')));
-  expect(await firstScreens(page, paths)).toEqual([]);
+  expect(await firstScreens(page, paths, 'android')).toEqual([]);
 });
 
 /**

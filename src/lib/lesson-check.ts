@@ -113,6 +113,13 @@ export interface OpenWords {
    * and gets the way back from an app (rule `come-back`).
    */
   app: string[];
+  /**
+   * Words for work done by hand, away from any screen (meta.handWords: "pack", "the lid"; may be
+   * empty or missing): a step to do whose text names one, with a drawing not marked
+   * data-screen="none", gets a hint (rule `come-back`): left at away: true, the player shows it the
+   * come-back card or a line about switching apps.
+   */
+  hand?: string[];
   /** The key's words with {address} in them: "Open {address}". */
   button: string;
 }
@@ -124,9 +131,10 @@ export function openWordsOf(locale: { meta?: Record<string, unknown>; open?: { b
   const type = list(locale?.meta?.typeWords);
   const go = list(locale?.meta?.goWords);
   const app = list(locale?.meta?.appWords);
+  const hand = list(locale?.meta?.handWords);
   const button = locale?.open?.button;
   return address.length && type.length && typeof button === 'string' && button.includes('{address}')
-    ? { address, type, go, app, button }
+    ? { address, type, go, app, hand, button }
     : undefined;
 }
 
@@ -204,7 +212,7 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
  * Same format as the other lists: comma-separated, small letters, a * ends a stem.
  */
 /** The keys of the optional lists in locales/<lang>.json › meta (HintWords): new-locale leaves them empty. */
-export const HINT_WORDS = ['computerWords', 'hardWords', 'cookieWindows', 'offWords', 'phoneWords', 'countryWords'] as const;
+export const HINT_WORDS = ['computerWords', 'hardWords', 'cookieWindows', 'offWords', 'phoneWords', 'countryWords', 'handWords'] as const;
 
 export interface HintWords {
   computer: string[];
@@ -947,6 +955,15 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
         `public/${step.image!.src} shows no screen (${NO_SCREEN_MARK}): the step is done on paper or by hand, so it says away: none; without it the player shows it the come-back card ("do it in a new tab or in the app") or a line about switching tabs (docs/LESSONS.md#doing-it-on-the-same-device)`,
       );
     }
+    const byHand = handWordIn(step, ctx.openWords?.(lang)?.hand);
+    if (byHand && step.kind === 'do' && step.away !== 'none' && !(drawing && NO_SCREEN.test(drawing))) {
+      add(
+        'warning',
+        'come-back',
+        at,
+        `"${byHand}" reads as work done by hand (meta.handWords): if nothing on a screen is pressed in this step, mark its drawing ${NO_SCREEN_MARK} and say away: none; otherwise the player shows it the come-back card or a line about switching apps (docs/LESSONS.md#doing-it-on-the-same-device)`,
+      );
+    }
     checkOpen(step, { at, tryHere, words: ctx.openWords?.(lang), lang }, add);
     // The key opens a site of one country (a cinema chain): a fork rewrites it, as a link to one.
     const opened = openLink(step.open)?.url;
@@ -1538,6 +1555,12 @@ function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Ad
       `write the web address ${written} in small letters, as the address bar shows it: the come-back card is found from it (docs/LESSONS.md#doing-it-on-the-same-device)`,
     );
   }
+}
+
+/** The first of meta.handWords that a step's own words (text, there:) use, or undefined. */
+export function handWordIn(step: Pick<Step, 'text' | 'there'>, hand: readonly string[] | undefined): string | undefined {
+  const said = [step.text, step.there ?? ''].join(' ');
+  return hand?.find((w) => wordPattern(w).test(said));
 }
 
 /**

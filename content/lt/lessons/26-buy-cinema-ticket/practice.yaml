@@ -123,8 +123,8 @@ check:
         why: DI mato tą patį ekraną kaip jūs ir įvardija vieną mygtuką.
       - text: Spaudžiu visus mygtukus iš eilės.
         why: Taip galite nueiti ne ten ar net sumokėti. Geriau paklausti DI su ekrano kopija.
-      - text: Uždarau puslapį. Matyt, man tai per sunku.
-        why: Svetainės būna painios visiems. Užtenka ekrano kopijos ir vieno klausimo.
+      - text: Uždarau puslapį ir pabandysiu kitą kartą, kai turėsiu laiko.
+        why: Kitą kartą bus ta pati painiava. Dabar užtenka ekrano kopijos ir vieno klausimo.
   - question: Atsivėrė mokėjimo puslapis, jame matyti jūsų kortelės numeris. Nežinote, ką spausti. Ką darote?
     image:
       src: media/shared/tickets/pay.svg
