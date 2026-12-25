@@ -19,9 +19,9 @@ check:
         why: A wrong password does not become right that way. Type it again.
   - question: Yesterday you joined your home Wi-Fi. Today you come home. What do you need to do?
     answers:
-      - text: I type the password again.
+      - text: Type the password again.
         why: No need. The phone remembers the password.
-      - text: I call the internet provider.
+      - text: Call the internet provider.
         why: No need. Everything is already set up.
       - text: Nothing, the phone connects by itself.
         right: true

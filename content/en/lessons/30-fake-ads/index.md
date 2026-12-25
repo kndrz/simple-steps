@@ -91,7 +91,7 @@ steps:
   - title: What if you left your number
     kind: read
     text: |
-      Leave your number and an “adviser” calls and pushes you to send money. End the call. They call again? End it again.
+      A “consultant” calls and pushes you to send money. End the call. They call again? End it again.
     example:
       call:
         - them: This is your investment consultant. 250 is enough to start, just read me your card number.
