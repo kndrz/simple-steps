@@ -424,7 +424,10 @@ word next to them is the name.
   empty top of the practice showed above Back / Next). The practice comes first, as after "Start
   here"; the card is read on the way to the real task (`src/components/ComeBack.astro`, fold and
   come-back tests at 320 to 412px with the card open). Never in lesson 0; hidden without
-  JavaScript (`tests/e2e/come-back.spec.ts`). Tight on every screen (round 3: 196 to 230px on a
+  JavaScript (`tests/e2e/come-back.spec.ts`). Never on a computer for a step done on a phone: a
+  lesson or step for phones only, or a phone's own steps of a lesson for every device (`/android/…`,
+  picked at the device question); the lesson stays open on the computer by itself (lesson 65 walk,
+  2026-12-25; a test at 1366 × 768). Tight on every screen (round 3: 196 to 230px on a
   laptop, 160px now beside a picture); where the step's head runs across the page (no picture) on a
   laptop its keys stand right of its words, one band about 95px tall. Its keys are
   64px like any key on a laptop, 56px in the phone's one column (like a small key, so the picture

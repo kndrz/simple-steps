@@ -81,16 +81,17 @@ export function comeBackPages(): string[] {
 }
 export const comeBackPage = (): string | null => comeBackPages()[0] ?? null;
 
-/** Steps whose come-back card is for a task done on a phone (lesson 4 step 4): a computer shows no card there. */
+/** Steps whose come-back card is for a task done on a phone (lesson 4 step 4, a phone's steps of lesson 23): a computer shows no card there. */
 export function phoneTaskComeBackPages(): string[] {
   if (!existsSync('dist/lessons')) return [];
   return readdirSync('dist/lessons')
     .sort()
     .flatMap((id) => {
       const out: string[] = [];
-      for (let n = 1; existsSync(`dist/lessons/${id}/${n}/index.html`); n++)
-        if (readFileSync(`dist/lessons/${id}/${n}/index.html`, 'utf8').includes('data-come-back data-phone-task'))
-          out.push(`lessons/${id}/${n}/`);
+      // The lesson's own steps, then a phone's own steps of a lesson for every device (/android/…, /iphone/…).
+      for (const dir of [`lessons/${id}`, `lessons/${id}/android`, `lessons/${id}/iphone`])
+        for (let n = 1; existsSync(`dist/${dir}/${n}/index.html`); n++)
+          if (readFileSync(`dist/${dir}/${n}/index.html`, 'utf8').includes('data-come-back data-phone-task')) out.push(`${dir}/${n}/`);
       return out;
     });
 }

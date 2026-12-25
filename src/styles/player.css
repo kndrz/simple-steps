@@ -901,8 +901,18 @@ html.has-bottom-keys {
     padding: 0.1rem var(--s-1);
     gap: 0.35em;
   }
+  /* Less air around its words and keys (fold sweep, 2026-12-25: at 360 × 640 the card left lesson
+     35's Copy key under Back / Next). `.come-back p` outweighs `.come-back-keys`: the keys' own
+     margin is set here with both. */
   .come-back {
-    margin-bottom: var(--s-3);
+    margin-bottom: var(--s-2);
+    padding-block: var(--s-1);
+  }
+  .come-back-title {
+    line-height: 1.25;
+  }
+  .come-back p.come-back-keys {
+    margin: var(--s-1) 0 0;
   }
   .come-back-keys .button {
     min-height: 2.8rem;

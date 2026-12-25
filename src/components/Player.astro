@@ -177,6 +177,13 @@ const wayBack = wayBackLines(learnerSteps, isHome, lesson.data.steps)[position -
  */
 // Also a step that opens a website (lessons 6 and 8: ChatGPT is opened on the phone, round 13): the tab's way back under the Open key then says the phone's ways only.
 const phoneFirst = phonesOnly && (Boolean(wayBack?.app) || Boolean(open));
+/**
+ * The come-back card's step is done on a phone: a lesson or step for phones only, or a phone's own
+ * steps of a lesson for every device (`/android/…`, `/iphone/…`: picked at the device question).
+ * Read on a computer the lesson stays open there by itself, so the card stays hidden
+ * (src/scripts/come-back.ts; lesson 65 walk, 2026-12-25: "keep this lesson open" over a phone's step).
+ */
+const comeBackPhoneTask = phonesOnly || (family !== undefined && family !== 'computer');
 const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
 /** The tab's name, so the lesson's tab is found in a list of tabs: "Simple Steps · 3/8 Create an email address". */
 const tabTitle = stepTabTitle(lang, { n: position, total }, f(lesson.data.title));
@@ -231,7 +238,7 @@ const extra: ('tabs' | 'tip')[] = [
         {/* Right under the title, before the picture and the text: read before the step says "type
              gmail.com in the address bar", so nobody types it into this lesson's own address bar.
              On a Try it step it waits after the practice, before the step's words (below). */}
-        {comeBack && !practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} phoneTask={phonesOnly} />}
+        {comeBack && !practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} phoneTask={comeBackPhoneTask} />}
         {/* Which tab, under the title: read before the learner goes to the site's tab (both ways in full: the "Help" fold). */}
         {
           wayBack?.site !== undefined && !step.prompt && (
@@ -262,7 +269,7 @@ const extra: ('tabs' | 'tip')[] = [
          the site stand with them, in the order the learner uses them: read, copy, open. */}
     <div class="player-say">
       {/* A Try it step: the practice first, it never leaves the page; the card goes with the real task, read before the step's words. */}
-      {comeBack && practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} phoneTask={phonesOnly} />}
+      {comeBack && practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} phoneTask={comeBackPhoneTask} />}
       {/* A step done on a phone, read on a computer: "Do this on your phone" opens the step's words (walkthrough round 7a: after them, the learner read "hold the phone over the sheet" before being told to pick it up). */}
       {phoneFirst && <WayBack kind="app" lang={lang} labelLang={labelLang} family={appFamily} usual={appUsual} phonesOnly phoneFirst class="way-back-phone" />}
       {

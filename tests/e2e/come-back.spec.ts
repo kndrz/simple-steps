@@ -242,3 +242,28 @@ test('a task done on a phone, read on a computer: no come-back card and no tab h
     await context.close();
   }
 });
+
+test('a phone-only step on a computer at 1366 × 768: no come-back card, on a lesson for phones and on the phone steps of a lesson for every device (lesson 65 walk)', async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'one run: the window and the device are set here');
+  const steps = phoneTaskComeBackPages();
+  // Both kinds: a lesson (or step) for phones only, and a phone's own steps (/android/…, /iphone/…) of a lesson for every device.
+  const devicePages = steps.filter((p) => /\/(android|iphone)\/\d+\/$/.test(p));
+  expect(devicePages.length, 'a phone step of a lesson for every device carries data-phone-task').toBeGreaterThan(0);
+  expect(steps.length - devicePages.length, 'a lesson for phones only carries data-phone-task').toBeGreaterThan(0);
+  const context = await browser.newContext({ userAgent: agents.computer, viewport: { width: 1366, height: 768 } });
+  const page = await context.newPage();
+  for (const step of [steps.find((p) => !devicePages.includes(p))!, ...devicePages]) {
+    await page.goto(step);
+    await page.waitForFunction(() => document.documentElement.dataset.comeBackReady !== undefined);
+    await expect(page.locator('[data-come-back]'), step).toBeHidden();
+  }
+  // A phone reading the same phone step still gets the card.
+  const phone = await browser.newContext({ userAgent: agents.android, viewport: { width: 412, height: 915 } });
+  const onPhone = await phone.newPage();
+  await onPhone.goto(devicePages[0]!);
+  await expect(onPhone.locator('[data-come-back]')).toBeVisible();
+  await phone.close();
+  await context.close();
+});
