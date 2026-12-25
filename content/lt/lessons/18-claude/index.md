@@ -70,6 +70,7 @@ steps:
   - title: Prisijunkite prie „Claude“
     kind: do
     open: {url: https://claude.ai, name: Claude}
+    sensitive: true
     text: |
       Mygtukai angliški. Kodui reikės mobiliojo telefono. Telefone kortelės „Get the app“ nespauskite.
     there: Ten spauskite **Continue with Google**, įrašykite numerį ir SMS kodą, tada **Verify code**.
