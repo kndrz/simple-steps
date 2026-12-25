@@ -107,36 +107,36 @@ check:
       src: media/shared/browser/ai-sees.svg
       alt: 'Three things in a row, with arrows from one to the next: 1, a web page with its text marked in blue; 2, the AI panel with an eye; 3, a cloud and the computers of the company.'
     answers:
-      - text: Close the bank's tab. Then ask on a public page.
+      - text: I close the bank's tab. Then I ask on a public page.
         right: true
         why: The AI reads the page you have open. Its company would get your bank page too.
-      - text: Ask. The AI reads only your question.
+      - text: I ask. The AI reads only my question.
         why: It also reads the page you have open, and sends it to its company.
-      - text: Ask, but do not type your password into the panel.
+      - text: I ask, but do not type my password into the panel.
         why: The page itself goes to the company, your balance too. Close the bank's tab first.
   - question: You want an agent to compare three washing machines for you. What do you do before it starts?
     image:
       src: media/shared/explain/errand.svg
       alt: In a shop, a helper carries a full basket with a shopping list on it past the shelves. A person stands apart and keeps a payment card in their own hand.
     answers:
-      - text: Close the tabs of your bank and your email.
+      - text: I close the tabs of my bank and my email.
         right: true
         why: Where you are signed in, the agent is signed in too. Keep it away from your money and documents.
-      - text: Sign in to your bank, so it can pay at the end.
+      - text: I sign in to my bank, so it can pay at the end.
         why: You do the buying yourself. Keep the agent away from your bank.
-      - text: Give it your card number to save time.
+      - text: I give it my card number to save time.
         why: Type passwords, codes and card numbers yourself, when the time comes.
-      - text: Nothing. Start it and come back later.
+      - text: Nothing. I start it and come back later.
         why: Close the bank and email tabs first. Then watch it while it works.
   - question: You want the browser's AI to stop reading your pages. What do you do?
     image:
       src: media/shared/browser/ai-panel.svg
       alt: A browser window with an article. At the top right, a button with a coloured star is circled and marked 1. On the right of the article there is a panel with a chat, marked 2.
     answers:
-      - text: Switch it off in the browser's settings.
+      - text: I switch it off in the browser's settings.
         right: true
         why: Three dots, then **Settings**. Look for the line with the word AI, or with the name of the AI.
-      - text: Add an extension that blocks AI.
+      - text: I add an extension that blocks AI.
         why: No extension is needed, and many fake “AI” extensions exist. The switch is in the settings.
       - text: Nothing. It cannot be turned off.
         why: 'It can. You do not have to use any of it: a switch in the settings turns it off.'
