@@ -13,7 +13,7 @@ check:
         why: Nereikia. Pataisykite tik neteisingą žodį.
   - question: Paspaudėte mikrofoną pirmą kartą, ir telefonas klausia, ar leisti naudotis mikrofonu. Ką darote?
     answers:
-      - text: Paspaudžiu „Leisti“.
+      - text: Leidžiu naudotis mikrofonu.
         right: true
         why: Be mikrofono telefonas negirdi, ką sakote. Leidimą galima atšaukti nustatymuose.
       - text: Neleidžiu ir kalbu garsiau.
