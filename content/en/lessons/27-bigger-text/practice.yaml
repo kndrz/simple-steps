@@ -23,14 +23,14 @@ check:
         right: true
         why: The search finds the line, however the phone maker arranged the settings.
       - text: I press one line after another until I find it.
-        why: That takes long and it is easy to get lost. The search finds the line at once.
+        why: That takes a long time, and it is easy to get lost. The search finds the line at once.
       - text: I can't. Every phone needs a lesson of its own.
         why: It doesn't. The search in Settings works on almost every phone.
   - question: The words got bigger in your messages, but one app kept them small. What does that mean?
     answers:
       - text: That app picks the size of its words itself.
         right: true
-        why: That happens. Most apps follow the setting, a few don't.
+        why: That happens. Most apps follow the setting, but a few don't.
       - text: The setting was not saved. I have to do it all again.
         why: 'It was saved: the words in your messages are already bigger. No need to repeat it.'
       - text: The phone is too old for big words.

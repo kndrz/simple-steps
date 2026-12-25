@@ -18,7 +18,7 @@ check:
         why: That way you cannot get a single character wrong.
       - text: I retype it one character at a time.
         why: It is easy to make a mistake. Copy it and paste it.
-      - text: I ask her for a shorter one.
+      - text: I ask them for a shorter one.
         why: No need. You copy and paste a long password in a few seconds.
   - question: You copied Ana's message. Will Ana see that?
     image:

@@ -149,12 +149,12 @@ steps:
     text: |
       Press **Open copilot.com** and ask exactly the same question.
 
-      Only “Sign into Copilot”? Press nothing there. Both answered? Choose the app whose answer you understood at once.
+      Only “Sign into Copilot”? Do not press anything there. Both answered? Choose the app whose answer you understood at once.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: The same question, ringed at the top, with arrows to two phones. Each shows a different answer. Neither one is marked. You choose.
       marked: [same question]
-    tip: 'Copilot shows only “Sign into Copilot”? Press nothing there: choose ChatGPT. You do not need an account.'
+    tip: 'Copilot shows only “Sign into Copilot”? Do not press anything there: choose ChatGPT. You do not need an account.'
 ---
 Nobody pays to be named in this lesson, and this website earns nothing from your choice.
 
