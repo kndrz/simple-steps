@@ -70,9 +70,12 @@ test('every step: the tip and the ways back wait first in "Stuck?" (In this step
     // step in another app; on the later ones in "Stuck?" (Player.astro › appInSight). Once, never both.
     // ("Do this on your phone", before the words of a step done on a phone, is not this line: src/components/WayBack.astro, phoneFirst.)
     const app = /class="way-back way-back-app"[^>]*data-way-back="app"/;
-    const folded = /data-way-back="app"/.test(inStep ?? '');
+    // In "Stuck?" the key "How to come back to this lesson" stands for it alone (round 23, A7: shown twice).
+    const folded = /data-way-back="app"|data-way-back-how/.test(inStep ?? '');
     const at = shown.search(app);
-    if (folded && at >= 0) misses.push(`${p}: "If you opened another app" both in the step and in "Stuck?"`);
+    if (/data-way-back="app"/.test(inStep ?? '') && /data-way-back-how/.test(inStep ?? ''))
+      misses.push(`${p}: "If you opened another app" and "How to come back to this lesson" both in "Stuck?"`);
+    if (/data-way-back="app"/.test(inStep ?? '') && at >= 0) misses.push(`${p}: "If you opened another app" both in the step and in "Stuck?"`);
     if (folded) {
       // in "Stuck?": nothing more to check of the line
     } else if (at >= 0) {

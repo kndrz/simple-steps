@@ -195,7 +195,7 @@ const tabTitle = stepTabTitle(lang, { n: position, total }, f(lesson.data.title)
 /** What the "Help" fold holds, named on its key: "Help: tabs and tip". */
 const extra: ('tabs' | 'app' | 'tip')[] = [
   ...(wayBack?.site !== undefined || wayBackHow ? (['tabs'] as const) : []),
-  ...(wayBack?.app && !appInSight ? (['app'] as const) : []),
+  ...(wayBack?.app && !appInSight && !wayBackHow ? (['app'] as const) : []),
   ...(step.tip ? (['tip'] as const) : []),
 ];
 ---
@@ -426,8 +426,9 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
   {
     extra.length > 0 && (
       <Fragment>
-        {/* Another app's way back, on the lesson's later steps in another app (the first shows it in sight). */}
-        {wayBack?.app && !appInSight && <WayBack kind="app" lang={lang} labelLang={labelLang} family={appFamily} usual={appUsual} phonesOnly={phonesOnly} class="way-back-app" />}
+        {/* Another app's way back, on the lesson's later steps in another app (the first shows it in sight);
+             not beside "How to come back to this lesson", whose panel has the same way (round 23, A7: shown twice). */}
+        {wayBack?.app && !appInSight && !wayBackHow && <WayBack kind="app" lang={lang} labelLang={labelLang} family={appFamily} usual={appUsual} phonesOnly={phonesOnly} class="way-back-app" />}
         {/* Both ways between the tabs, for the steps that go on in the site's tab. */}
         {wayBack?.site !== undefined && <WayBack kind="site" site={wayBack.site} lang={lang} labelLang={labelLang} family={family} usual={usual} />}
         {/* The way back on this device, drawn: opens over the step, the lesson's address stays. */}

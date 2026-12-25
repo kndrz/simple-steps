@@ -250,7 +250,9 @@ test('a step that involves another app says what to do first, then, in sight aft
   });
   for (const p of later) {
     expect(stepOf(html(p)), `${p}: a later step in another app, in sight`).not.toMatch(lineOf('app'));
-    expect(inStep(html(p)) ?? '', `${p}: in "Stuck?"`).toMatch(lineOf('app'));
+    // In "Stuck?": the line, or "How to come back to this lesson" alone, whose panel has the same way (round 23, A7).
+    expect(inStep(html(p)) ?? '', `${p}: in "Stuck?"`).toMatch(new RegExp(`${lineOf('app').source}|data-way-back-how`));
+    expect(inStep(html(p)) ?? '', `${p}: in "Stuck?" once`).not.toMatch(new RegExp(`${lineOf('app').source}[\\s\\S]*data-way-back-how`));
   }
   // On the first such step: in sight after the step's text, never in the head, never only in "Stuck?"; its first words are the condition.
   for (const p of all.filter((x) => !later.includes(x))) {
