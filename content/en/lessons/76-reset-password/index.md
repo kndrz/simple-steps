@@ -7,7 +7,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/reset/*.svg); the code is plain digits.
 id: 76-reset-password
 status: published
-translatedFrom: {lang: lt, source: "ae06fe7189ee", practice: "1a1d61ed8a6c"}
+translatedFrom: {lang: lt, source: "94dc3323496e", practice: "1a1d61ed8a6c"}
 order: 304
 group: safe
 reviewed: 2026-12-25
@@ -35,7 +35,7 @@ steps:
     image:
       src: media/shared/reset/reset-link.svg
       alt: 'Two phones. 1, on the sign-in page, under the password box, a blue link, outlined. 2, on the next page, the email box, outlined.'
-    tip: The link is often called “Forgot password?” or “Can't sign in?”.
+    tip: The link is often called “Forgot password?” or “Can't sign in?”. Can't get into that email? Many sites offer a code by text message instead.
   - title: Find the code in the letter
     kind: do
     away: true
@@ -43,7 +43,7 @@ steps:
     image:
       src: media/shared/reset/reset-code.svg
       alt: 'Two phones. 1, in a letter, the six-digit code 482 913, outlined. 2, on the site, six boxes with the same digits, outlined.'
-    tip: No letter? Wait a minute and look in the Spam folder. Instead of a code, the letter may have a key; press it.
+    tip: No letter? Wait a minute and look in the Spam folder. Instead of a code, the letter may have a key. Press it only if you just asked for a new password yourself.
     warning: Tell the code to no one, not on the phone, not in a message. Only scammers ask for it.
   - title: Make a new password
     kind: do
@@ -54,4 +54,4 @@ steps:
       alt: 'A phone. 1, two password boxes with an eye sign, outlined. 2, under them, a blue key, outlined.'
     tip: The new password is long and different from your others, as in the lesson “Safe passwords”. Write it down somewhere safe.
 ---
-Got a letter about a password change you didn't start? Press nothing; just delete it.
+Got a code or a letter you didn't ask for? Press nothing and tell no one the code. A letter says your password was changed, and you didn't change it? Open the site yourself, not through the letter's link, and change it.
