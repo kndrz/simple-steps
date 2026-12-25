@@ -51,7 +51,10 @@ they lose trust in a tick that means nothing.
    changes. A FAIL on the tick means the step's kind is wrong.
 4. Put the table (or its FAIL lines) in the pull request, next to the sheet. It is advice: the
    maintainer decides, and an AI reviewer sometimes flags a step that is fine. Say why you keep it.
-5. The same mistake found twice becomes a rule: a check in `lessons:check` (layer A) when a machine
+5. Before the pull request merges (or auto-merge goes on): `npm run lessons:orders`. Its checks see
+   only this branch on top of main, so a lesson number another open pull request also takes passes
+   here and breaks main later; the command names the clash and the free numbers near it.
+6. The same mistake found twice becomes a rule: a check in `lessons:check` (layer A) when a machine
    can see it, otherwise a line in this rubric. That is how one lesson's mistake is fixed for all
    lessons after it ([USER-TESTING.md](../USER-TESTING.md) feeds this list too).
 
