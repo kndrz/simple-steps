@@ -15,7 +15,7 @@ status: published
 order: 109
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "c0e2eba7fb23", practice: "a82889fcd58b"}
+translatedFrom: {lang: lt, source: "89ddcc65bcd6", practice: "a82889fcd58b"}
 title: Can't hear the other person? Turn it up
 summary: The other person is too quiet? The volume button during a call makes their voice louder, and the speaker lets you talk without holding the phone to your ear.
 minutes: 2
