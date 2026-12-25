@@ -522,7 +522,9 @@ never stored, so a shared link or a bookmark opens the same steps for anyone.
   question on a page of its own ("Which device do you have?", the lesson's name above it), whose
   links open that step on the chosen device: the step itself, the device's own version of it (lesson
   0's new tab: step 8 on Android, 9 on an iPhone), else the nearest earlier one. Plain links: it works
-  without JavaScript.
+  without JavaScript. On a step's address it is a step of the lesson, in the player's frame (stones,
+  Back, **Stuck?**), and **Stuck?** works as on any step: its screenshot line is the learner's device's,
+  and "How do I take a screenshot?" ends back on this question.
 - **Lists, home, "My progress", the progress card:** "Continue from step n", "n of total" and Done
   count the learner's device. When the steps seen and ticked cannot tell which device (only common steps
   so far, or steps that two devices share), the link opens the question instead of guessing.
