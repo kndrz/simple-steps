@@ -15,7 +15,7 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "1ef960541515", practice: "0f3a536881c1"}
+translatedFrom: {lang: lt, source: "ade8be15f4da", practice: "0f3a536881c1"}
 title: Silence your phone
 summary: At the doctor's, in a meeting or at the cinema, your phone should not ring. You silence it in a few seconds.
 minutes: 2
@@ -33,14 +33,16 @@ steps:
     text: A silenced phone does not ring, but calls and messages still come in. You see them later.
     example:
       call:
-        - them: Please turn off the sound on your phones, the play is about to start.
-        - me: Fine, I'm silencing mine.
+        - them: We're going to the theatre tomorrow. Don't forget to silence your phone.
+        - me: Fine, I'll silence it before the play.
   - title: Silence it
     kind: do
     only: [android]
     away: none
     text: |
-      Press the volume button on the side (1). Above the slider that appears, press the bell (2). Choose the vibrating phone sign or the crossed-out bell (3).
+      Press the volume button (1), then the bell above the slider (2). Choose vibrate (you feel calls) or the crossed-out bell (full silence) (3).
+
+      The sound comes back the same way, with the plain bell. On Samsung, the bell may change with each press.
     image:
       src: media/shared/basics/silent-android.svg
       alt: 'Two Android phones. 1: the button on the right side is outlined. 2: at the top of the volume slider, the bell is outlined. 3: the vibrating phone and crossed-out bell signs are outlined.'
@@ -51,6 +53,8 @@ steps:
     away: none
     text: |
       Is there a switch on the left side of your phone? Push it so that orange shows (1). A newer iPhone has no switch: press and hold the top button on the left (2).
+
+      To bring the sound back, push the switch back or press and hold the button again.
     image:
       src: media/shared/basics/silent-iphone.svg
       alt: 'Two iPhones. 1: on the left side, a switch with an orange stripe is outlined. 2: on the other phone, the top button on the left is outlined. Both screens show a crossed-out bell.'

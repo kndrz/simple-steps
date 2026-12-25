@@ -31,14 +31,16 @@ steps:
     text: Nutildytas telefonas neskamba, bet skambučiai ir žinutės vis tiek ateina. Pamatysite juos vėliau.
     example:
       call:
-        - them: Prašome išjungti telefonų garsą, spektaklis tuoj prasidės.
-        - me: Gerai, nutildau.
+        - them: Rytoj einame į teatrą. Nepamiršk nutildyti telefono.
+        - me: Gerai, nutildysiu prieš spektaklį.
   - title: Nutildykite
     kind: do
     only: [android]
     away: none
     text: |
-      Paspauskite garsumo mygtuką šone (1). Virš atsiradusios garsumo juostos paspauskite varpelį (2). Pasirinkite vibruojančio telefono ženklą arba perbrauktą varpelį (3).
+      Paspauskite garsumo mygtuką (1), tada varpelį virš juostos (2). Pasirinkite vibraciją (pajusite skambutį) arba perbrauktą varpelį (visiška tyla) (3).
+
+      Garsas grįš tuo pačiu keliu, su paprastu varpeliu. „Samsung“ varpelis gali keistis kas paspaudimą.
     image:
       src: media/shared/basics/silent-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžtas mygtukas dešiniajame šone. 2 – garsumo juostos viršuje apibrėžtas varpelis. 3 – apibrėžti vibruojančio telefono ir perbraukto varpelio ženklai.'
@@ -49,6 +51,8 @@ steps:
     away: none
     text: |
       Telefono kairiajame šone yra jungiklis? Pastumkite jį, kad matytųsi oranžinė spalva (1). Naujesniame „iPhone“ jungiklio nėra: palaikykite viršutinį mygtuką kairėje (2).
+
+      Garsą grąžinsite tuo pačiu: pastumkite jungiklį atgal arba vėl palaikykite mygtuką.
     image:
       src: media/shared/basics/silent-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – kairiajame šone apibrėžtas jungiklis su oranžine juostele. 2 – kitame telefone kairėje apibrėžtas viršutinis mygtukas. Abiejų ekrane – perbrauktas varpelis.'
