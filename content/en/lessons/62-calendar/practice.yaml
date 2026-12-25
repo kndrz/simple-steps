@@ -19,7 +19,7 @@ check:
         why: You won't. The trip takes longer.
       - text: I set the reminder earlier.
         right: true
-        why: For example, 2 hours before.
+        why: For example, 2 hours before, so you make it in time.
   - question: Your dentist appointment is cancelled. What happens in the calendar?
     answers:
       - text: It deletes itself.
@@ -27,5 +27,5 @@ check:
       - text: It stays until you delete it.
         right: true
         why: Open it and delete it, so the phone doesn't remind you for nothing.
-      - text: It turns into another appointment.
-        why: No. The entry stays as it is.
+      - text: The phone asks if it should delete it.
+        why: It won't. The phone doesn't know it was cancelled.
