@@ -7,9 +7,9 @@ check:
         why: Dozės spėti negalima. Padidinkite tekstą kamera ir perskaitykite.
       - text: Atidarau kamerą ir pirštais padidinu tekstą.
         right: true
-        why: Kamera padidina raides, ir dozę perskaitote patys.
+        why: Kamera padidina raides, ir dozę perskaitote patys. Vis tiek neaišku? Paklauskite vaistininko.
       - text: Laukiu, kol kas nors ateis ir perskaitys.
-        why: Laukti nereikia – telefono kamera padidins tekstą dabar.
+        why: Laukti nereikia – kamera padidins tekstą dabar. O jei vis tiek neaišku, paklauskite vaistininko.
   - question: Priartinus raidės susilieja. Ką darote?
     answers:
       - text: Kišu telefoną dar arčiau prie teksto.

@@ -9,7 +9,7 @@
 # media/shared/basics/photo-zoom.svg).
 id: 68-magnifier
 status: published
-translatedFrom: {lang: lt, source: "f1ef611cf0b7", practice: "2ffde8b35487"}
+translatedFrom: {lang: lt, source: "f1ef611cf0b7", practice: "ef8c2873c245"}
 order: 297
 group: device
 reviewed: 2026-12-25

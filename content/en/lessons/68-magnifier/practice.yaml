@@ -7,9 +7,9 @@ check:
         why: Never guess a dose. Make the text bigger with the camera and read it.
       - text: Open the camera and zoom in with my fingers.
         right: true
-        why: The camera makes the letters big, and you read the dose yourself.
+        why: The camera makes the letters big, and you read the dose yourself. Still unsure? Ask the pharmacist.
       - text: Wait for someone to come and read it.
-        why: No need to wait. The phone's camera makes the text bigger right now.
+        why: 'No need to wait: the camera makes the text bigger now. Still unsure? Ask the pharmacist.'
   - question: When you zoom in, the letters go blurry. What do you do?
     answers:
       - text: Hold the phone even closer to the text.
