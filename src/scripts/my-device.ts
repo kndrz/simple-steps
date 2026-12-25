@@ -12,6 +12,7 @@ import { pageData } from '../lib/client/ui';
 import { myDevices, progressStore } from '../lib/progress';
 import type { Variants } from '../lib/progress/devices';
 import { browserDevice, fromProgress, remembered } from '../lib/progress/my-device';
+import { cameBackHere } from './detour';
 
 const list = document.querySelector<HTMLElement>('[data-device-choices]');
 if (list) {
@@ -26,7 +27,9 @@ if (list) {
   const choices = items.map((li) => li.dataset.device ?? '');
   const mine = remembered(store.get(learner), choices, reading);
   const to = mine ? list.querySelector<HTMLAnchorElement>(`li[data-device="${mine}"] a`) : null;
-  if (to && location.hash !== '#choose') {
+  // Back here by a detour's key back ("Stuck?" → the screenshot lesson → back): the learner stays
+  // on the step they left, which says they are back; they pick there.
+  if (to && location.hash !== '#choose' && !cameBackHere()) {
     location.replace(to.href);
   } else {
     document.documentElement.classList.remove('device-wait');
