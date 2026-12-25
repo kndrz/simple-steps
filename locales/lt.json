@@ -151,7 +151,7 @@
       "pick": "Pasirinkti ekrano kopiją",
       "pickFile": "Arba pasirinkite failą",
       "again": "Pasirinkti kitą",
-      "paste": "Kompiuteryje laikykite nuspaudę Ctrl ir paspauskite V („Mac“ kompiuteryje – Cmd ir V).",
+      "paste": "Kompiuteryje laikykite nuspaudę „Ctrl“ ir paspauskite „V“ („Mac“ kompiuteryje – „Cmd“ ir „V“).",
       "done": "Štai jūsų ekrano kopija. Pavyko!",
       "alt": "Jūsų ekrano kopija",
       "wrong": "Tai ne paveikslėlis. Pirmiausia padarykite ekrano kopiją, tada bandykite dar kartą.",
@@ -269,7 +269,7 @@
           "3": "Naršyklėje kitas puslapis? Paspauskite skirtukų mygtuką ir pasirinkite šią pamoką."
         },
         "computer": {
-          "1": "Paspauskite naršyklės ženkliuką ekrano apačioje.",
+          "1": "Ekrano apačioje paspauskite naršyklės piktogramą.",
           "2": "Naršyklėje kitas puslapis? Viršuje paspauskite šios pamokos skirtuką."
         }
       },
@@ -357,7 +357,7 @@
   "explain": {
     "open": "Paaiškinti paprastai",
     "title": "Paprastai tariant",
-    "close": "Užverti paaiškinimą"
+    "close": "Uždaryti paaiškinimą"
   },
   "practice": {
     "title": "Išbandykite čia",
@@ -588,7 +588,7 @@
       "send": "Nepavyko išsiųsti laiško. Patikrinkite adresą ir bandykite dar kartą.",
       "network": "Nėra ryšio. Patikrinkite internetą ir bandykite dar kartą.",
       "rate": "Per daug bandymų. Palaukite kelias minutes.",
-      "auth": "Esate atjungti. Prisijunkite iš naujo.",
+      "auth": "Jūs atsijungėte. Prisijunkite iš naujo.",
       "server": "Mūsų pusėje kažkas nepavyko. Pabandykite vėliau."
     }
   },
@@ -598,13 +598,13 @@
     "printButton": "Spausdinti šį puslapį",
     "learner": "Kas mokosi: {name}",
     "date": "Atspausdinta: {date}",
-    "purpose": "Kortelė saugo, kurias pamokas jau baigėte. Laikykite ją saugioje vietoje. Pradėję kitame telefone ar kompiuteryje, nuskenuokite kodą – pažanga persikels. Paskyros nereikia.",
+    "purpose": "Kortelė saugo, kurias pamokas jau baigėte. Laikykite ją saugioje vietoje. Pradėję kitame telefone ar kompiuteryje, nuskaitykite kodą – pažanga persikels. Paskyros nereikia.",
     "lessons": "Mano pamokos",
     "empty": "Dar nepradėjote nė vienos pamokos. Pradėkite, tada atsispausdinkite kortelę.",
     "notStarted": "Dar nepradėtos pamokos: {n}",
     "leftOut": "Į kodą netilpusios pamokos: {n}. Jų pažangą matysite tik šiame įrenginyje.",
     "qrTitle": "Tęsti kitame įrenginyje",
-    "qrHint": "Nukreipkite telefono kamerą į šį kvadratą. Tada atidarykite rodomą nuorodą.",
+    "qrHint": "Nukreipkite telefono kamerą į šį kvadratinį kodą ir paspauskite atsiradusią nuorodą.",
     "qrLabel": "Kvadratinis kodas, kuris atidaro jūsų pažangą kitame įrenginyje",
     "wordTitle": "Arba įrašykite šiuos žodžius",
     "wordHint": "Kitame įrenginyje atsidarykite {url} ir įrašykite šiuos žodžius.",
