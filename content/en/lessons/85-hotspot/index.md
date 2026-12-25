@@ -14,7 +14,7 @@
 # words, every text is a bar.
 id: 85-hotspot
 status: published
-translatedFrom: {lang: lt, source: "5aafe3560bbb", practice: "223396a30745"}
+translatedFrom: {lang: lt, source: "e9601b819f21", practice: "223396a30745"}
 order: 313
 group: device
 reviewed: 2026-12-25
@@ -55,12 +55,11 @@ steps:
     tip: The line is called “Personal Hotspot”. Not there? Look under “Cellular” or “Mobile Data”. An iPad without a SIM card can't share internet.
   - title: Connect the computer
     kind: do
-    away: true
-    text: On the computer, at the bottom right, press the Wi-Fi sign (1). Choose the phone's network (2) and type the password from the phone (3).
+    text: On the computer, at the bottom right, press the Wi-Fi sign (1), then the › arrow beside Wi-Fi. Choose the phone's network (2), press “Connect” and type the password from the phone (3).
     image:
       src: media/shared/hotspot/hotspot-laptop.svg
       alt: 'A laptop. 1, at the bottom right, the Wi-Fi sign, outlined. 2, in the list, the first network, outlined. 3, at the bottom, the password box, outlined.'
-    tip: On a Mac, the Wi-Fi sign is at the top right.
+    tip: On a Mac, the Wi-Fi sign is at the top right. On an iPhone, keep the hotspot page open until the computer connects.
   - title: Turn it off when done
     kind: do
     away: true
