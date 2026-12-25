@@ -175,6 +175,7 @@ recipe: how-to             # a label: how-to, stay-safe, understand or app-tour 
 level: everyday            # how far along: an id from content/<lang>/levels.yaml
 ai-stage: ask              # optional, lessons that use AI: understand, ask, check, create or delegate
 teaches: [send-photo]      # skills a learner has afterwards (ids from content/skills.yaml)
+# skills: {send-photo: Send a photo}  # only a skill no lesson teaches yet: its name in this language
 uses: [email-address]      # optional: skills it builds on ("Good to know first")
 platforms: [android, iphone] # optional: only for these devices; left out = any device
 short:                     # the short version, 3 to 5 lines, useful on its own
