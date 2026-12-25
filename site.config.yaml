@@ -21,6 +21,10 @@ siteName:
   lt: Ir aš moku
   en: Simple Steps
 
+# The picture shown when someone shares a link to the site (a file in public/, about 1200 x 630,
+# e.g. "/share.png"). Empty: the logo (public/favicon.svg) on the page colour, drawn at build time.
+shareImage: ""
+
 # Who runs this site. Shown on the imprint, privacy and terms pages.
 # Replace the placeholders before going live: a public build (without NOINDEX=true) stops while
 # any "Your …" / "@example.org" value is left; a hidden test build shows "test site" instead.

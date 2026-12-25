@@ -45,3 +45,25 @@ export async function drawIcon(name: SiteIcon): Promise<ArrayBuffer> {
   const png = await picture.png().toBuffer();
   return png.buffer.slice(png.byteOffset, png.byteOffset + png.byteLength) as ArrayBuffer;
 }
+
+/** The size of the drawn share picture (Open Graph's usual 1.91 : 1). */
+export const SHARE_SIZE = { width: 1200, height: 630 } as const;
+
+/**
+ * The picture a shared link shows (src/pages/share.png.ts), when site.config.yaml names none of its
+ * own (`shareImage`): the logo, 400 px, in the middle of the page's paper colour (--paper, light).
+ */
+export async function drawShare(): Promise<ArrayBuffer> {
+  const sharp = loadSharp();
+  if (!sharp) throw new Error('sharp is not installed');
+  const logoSize = 400;
+  const logo = await sharp(readFileSync(join(process.cwd(), 'public', 'favicon.svg')), { density: Math.ceil((72 * logoSize) / 64) * 2 })
+    .resize(logoSize, logoSize)
+    .png()
+    .toBuffer();
+  const png = await sharp({ create: { ...SHARE_SIZE, channels: 3, background: '#f9f9f8' } })
+    .composite([{ input: logo, gravity: 'centre' }])
+    .png()
+    .toBuffer();
+  return png.buffer.slice(png.byteOffset, png.byteOffset + png.byteLength) as ArrayBuffer;
+}
