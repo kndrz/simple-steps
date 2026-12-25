@@ -1,0 +1,91 @@
+# Test practice: the search screen, the address bar, a search and a result with an ad (lesson 22's "Try it" until 2026-12).
+try:
+  step: 1
+  screen: search
+  words:
+    address: search.example
+    placeholder: Search
+    button: Search
+    results:
+      - id: pots
+        ad: Sponsored
+        title: Soup pots at half price
+        address: shop.example
+        line: Free delivery, today only.
+      - id: vegetable
+        title: Easy vegetable soup
+        address: recipes.example/vegetable-soup
+        line: Ready in 30 minutes, 6 steps.
+        page:
+          title: Easy vegetable soup
+          lines:
+            - 1. Cut 2 carrots, 2 potatoes and an onion into pieces.
+            - 2. Cover them with water and boil for 20 minutes.
+            - 3. Add salt and pepper, then serve.
+      - id: chicken
+        title: Chicken soup for a cold day
+        address: kitchen.example/chicken-soup
+        line: Ready in 1 hour, 8 steps.
+        page:
+          title: Chicken soup for a cold day
+          lines:
+            - 1. Put the chicken in a pot of cold water.
+            - 2. Boil it slowly for 40 minutes.
+            - 3. Add carrots and noodles for the last 15 minutes.
+  tasks:
+    - do: tap
+      target: address
+      show: home
+      ask: Press the address bar in the picture below.
+      wrong:
+        search-box: That box works too. Here, use the address bar at the very top. Every browser has one.
+      feedback:
+        right: The address bar is ready. Now you can type.
+        again: On this screen, the address bar is the long bar at the very top, next to the arrow.
+        hint: It is the bar at the top that shows search.example.
+    - do: type
+      target: address
+      ask: Type **soup recipe**, then press Enter.
+      accept: [soup recipe, soup recipes, recipe soup, recipe for soup, recipes for soup]
+      feedback:
+        right: The results appear.
+        again: Type the two words **soup recipe** in the field under the screen, then press Enter.
+        hint: Type soup recipe. Small typing mistakes are fine.
+    - do: tap
+      target: [vegetable, chicken]
+      show: results
+      ask: Open a recipe. Skip the ad.
+      wrong:
+        pots: That one says **Sponsored**. Someone paid to put it at the top. Pick a result below it.
+      feedback:
+        right: The recipe opens.
+        again: Press the title of a recipe in the list of results.
+        hint: The first result says Sponsored. Press one of the two below it.
+      # Asked instead when this task comes back after a miss: the same skill, the ad in another place.
+      variant:
+        target: [chicken, vegetable]
+        ask: Open a recipe. Skip the ad.
+        wrong:
+          bowls: That one says **Sponsored**. An ad can stand anywhere in the list, not only first. Pick a recipe.
+        feedback:
+          right: The recipe opens.
+          again: Press the title of a recipe in the list of results.
+          hint: The second result says Sponsored. Press the first or the last one.
+        words:
+          results:
+            - id: chicken
+              title: Chicken soup for a cold day
+              address: kitchen.example/chicken-soup
+              line: Ready in 1 hour, 8 steps.
+            - id: bowls
+              ad: Sponsored
+              title: Soup bowls, 3 for the price of 2
+              address: shop.example
+              line: Order today, at your door tomorrow.
+            - id: vegetable
+              title: Easy vegetable soup
+              address: recipes.example/vegetable-soup
+              line: Ready in 30 minutes, 6 steps.
+  done:
+    text: You found a recipe and skipped the ad.
+    show: page

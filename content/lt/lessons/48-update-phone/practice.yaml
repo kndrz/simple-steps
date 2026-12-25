@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 48 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys naujinį randa savo telefone (2–4 žingsniai).
+check:
+  - question: 'Telefonas rašo: „Yra naujinys“. Baterija beveik tuščia. Ką darote?'
+    answers:
+      - text: Prijungiu kroviklį ir tada atnaujinu.
+        right: true
+        why: Diegimas užtrunka. Su krovikliu telefonas neišsijungs pusiaukelėje.
+      - text: Atidedu visam laikui.
+        why: Be naujinių telefone lieka spragos, pro kurias lenda sukčiai.
+      - text: Atnaujinu iškart.
+        why: Pritrūkus baterijos diegimas nutrūks. Pirma prijunkite kroviklį.
+  - question: 'Žinutė: „Jūsų telefonas užkrėstas! Spauskite nuorodą ir atnaujinkite.“ Ką darote?'
+    image:
+      src: media/shared/update/update-fake.svg
+      alt: 'Telefone – žinutė su geltonu įspėjimo trikampiu ir nuoroda apačioje.'
+    answers:
+      - text: Spaudžiu nuorodą, kad greičiau sutvarkyčiau.
+        why: Taip sukčiai įkiša kenkėjišką programą. Nuorodos nespauskite.
+      - text: Nuorodos nespaudžiu. Naujinį tikrinu „Nustatymuose“.
+        right: true
+        why: Tikri naujiniai ateina per „Nustatymus“, ne per nuorodas žinutėse.
+      - text: Atsakau ir klausiu, kas rašo.
+        why: Atsakymas parodo, kad numeris veikia. Žinutę ištrinkite.
+  - question: Diegiant naujinį ekranas užgeso, telefonas išsijungia ir vėl įsijungia. Ką darote?
+    answers:
+      - text: Palaukiu, kol baigs.
+        right: true
+        why: Išsijungti ir vėl įsijungti – įprasta diegimo dalis. Telefonas įsijungs pats.
+      - text: Laikau išjungimo mygtuką, kol užges.
+        why: Nutrauktas diegimas gali sugadinti telefoną. Palaukite.
+      - text: Nešu telefoną taisyti.
+        why: Nieko negedo. Diegimas gali užtrukti iki valandos.
