@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 41 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# example and asks the learner to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No Try it screen: the learner turns finding on on their own phone (steps 2 to 5).
+check:
+  - question: When is the best time to turn on finding?
+    answers:
+      - text: Now, while the phone is in my hand.
+        right: true
+        why: On a lost phone, you can't turn it on any more.
+      - text: When I lose the phone.
+        why: Then the phone won't be in your hand. Turn it on beforehand.
+      - text: When I buy a new phone.
+        why: You can lose this one too. Turn it on now.
+  - question: Your phone is somewhere at home, but you don't know where. What do you do?
+    answers:
+      - text: On another phone, I open the phone-finding website and make it ring.
+        right: true
+        why: The phone rings even if its sound is off.
+      - text: I buy a new phone.
+        why: Try to find it first. It's often close by.
+      - text: I wait for someone to call me.
+        why: That can take a long time. Make it ring yourself.
+  - question: The phone-finding website asks you to sign in. With which account?
+    answers:
+      - text: Any email account.
+        why: Only the one the lost phone is signed in to works.
+      - text: The same account that is on the lost phone.
+        right: true
+        why: Only that account sees your phone on the map.
+      - text: None, the website finds it by itself.
+        why: Without signing in, nobody sees your phone. That's how it should be.
