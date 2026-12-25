@@ -4,10 +4,10 @@
 check:
   - question: You get a letter in a language you don't read, from a company abroad. What do you do?
     answers:
-      - text: I take a photo of the whole page and ask AI to translate and explain it.
+      - text: I photograph the page and ask AI to translate and explain.
         right: true
         why: In a minute you know what they want from you, in your own language.
-      - text: I throw it away. It is probably an ad.
+      - text: I throw it away. It is probably just an ad.
         why: Maybe an ad, maybe an important letter. First find out what it says.
       - text: I wait until someone translates it.
         why: No need to wait. AI translates it right now.

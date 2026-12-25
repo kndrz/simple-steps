@@ -5,19 +5,19 @@
 check:
   - question: Which ad is suspicious?
     answers:
-      - text: “Winter tyres 20% off until Sunday.”
+      - text: “Winter tyres 20% off until Sunday at all our garages.”
         why: 'An ordinary sale: no famous face, no promise of profit.'
-      - text: '“A famous doctor: these drops cure your joints in a week. Leave your number.”'
+      - text: '“A famous doctor: drops cure joints in a week. Leave your number.”'
         right: true
         why: A famous face, a miracle and a request for your number are the signs of a fake ad.
       - text: “A cafe in town is looking for a cook.”
         why: 'An ordinary job ad: it promises no profit and asks for no number.'
   - question: 'A friend says: “But she speaks in the video herself!” What do you answer?'
     answers:
-      - text: AI can make the face and the voice. Look on her official page or website.
+      - text: AI can fake a face and a voice. Check her official page.
         right: true
         why: Scammers make such a video out of real recordings. Her own page says nothing about it.
-      - text: Then it must be true.
+      - text: Then it must be true. You can't fake a video.
         why: 'Today a face and a voice prove nothing: AI can make both.'
       - text: Put in a little and see.
         why: Even a little would go to the scammers, and then they would ask for more.
