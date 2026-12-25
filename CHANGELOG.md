@@ -13,6 +13,7 @@ forks should read **Changed** and **Removed** before pulling).
 - Short names and addresses joined by a hyphen or a dot ("Smart-ID", "chatgpt.com" on the Open key) move to the next line whole instead of splitting.
 - A phone lesson read on a computer: "Do this on your phone" now also opens the steps of the phone paths (`/android/`, `/iphone/`, lessons 33 and 34), and the phone's way back from another app stays off a computer's screen. Lesson 35 step 2 says to write the question on the phone, and a computer shows no Copy key there.
 - English lesson 32: the steps after the Google search name the clinic's tab (`inTab:` now works for another site's tab too), and "Tab gone?" still opens Google.
+- Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
 - An enlarged picture opens whole, fitted to the screen, not at 1.5× cut on both sides; Bigger zooms in from there.
@@ -96,6 +97,9 @@ forks should read **Changed** and **Removed** before pulling).
   delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
+- Lessons 26, 28 and 38 on the smallest phone (320×568): the Copy key is in sight above Back / Next again. How to
+  paste moved into line 3 under the Open key, and in lesson 38 the address check moved to the tip.
+- Lesson 38 step 2 on a laptop (1366×768): line 3 and the way back fit above Back / Next. The Mac's Cmd key moved to the tip.
 - **Lesson 37's Android drawings show an Android phone**: the two Wi-Fi pictures for Android had the
   iPhone's pill-shaped camera; they now have the round camera hole and the Android corners.
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
