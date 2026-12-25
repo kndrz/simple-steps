@@ -2,7 +2,7 @@
 check:
   - question: A bill has three pages and you need only the second. What do you do?
     answers:
-      - text: In the print window, I type 2 in the “Pages” box.
+      - text: In the print window, next to “Pages”, I type 2.
         right: true
         why: Then only the page you need comes out.
       - text: I print it all and throw two pages away.

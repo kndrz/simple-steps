@@ -2,7 +2,7 @@
 check:
   - question: Sąskaita turi tris puslapius, o jums reikia tik antrojo. Ką darote?
     answers:
-      - text: Spausdinimo lange, laukelyje „Puslapiai“, nurodau 2.
+      - text: Spausdinimo lange prie „Puslapiai“ įrašau 2.
         right: true
         why: Taip išlįs tik tas lapas, kurio reikia.
       - text: Atsispausdinu viską ir du lapus išmetu.
