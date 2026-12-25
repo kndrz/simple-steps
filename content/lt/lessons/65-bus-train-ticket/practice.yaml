@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 65 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys perka tikrą bilietą (2–4 žingsniai).
+check:
+  - question: Vairuotojas prašo parodyti bilietą. Ką rodote telefone?
+    answers:
+      - text: Banko žinutę, kad už bilietą sumokėjau.
+        why: Mokėjimas neįrodo, kuriam reisui bilietas. Rodykite patį bilietą.
+      - text: Bilietą su kodu iš laiško ar programėlės.
+        right: true
+        why: Vairuotojas ar kontrolierius patikrins būtent bilietą.
+      - text: Tvarkaraščio ekrano kopiją su reiso laiku.
+        why: Tvarkaraštis – ne bilietas. Rodykite bilietą su kodu.
+  - question: Nusipirkote bilietą su nuolaida. Ką pasiimate į kelionę?
+    image:
+      src: media/shared/ticket/ticket-idea.svg
+      alt: 'Telefonas su bilietu: kelionės kryptis ir kvadratinis brūkšninis kodas, šalia autobusas.'
+    answers:
+      - text: Telefoną su bilietu ir nuolaidos pažymėjimą.
+        right: true
+        why: Nuolaidą gali tekti įrodyti dokumentu.
+      - text: Tik telefoną. Nuolaida jau įrašyta biliete.
+        why: Biliete parašyta nuolaida, bet ją įrodo dokumentas.
+      - text: Pinigų, kad prireikus primokėčiau kontrolieriui.
+        why: Geriau pasiimkite dokumentą. Tada primokėti nereikės.
+  - question: Jau sumokėję pastebėjote, kad pasirinkote ne tą dieną. Ką darote?
+    answers:
+      - text: Važiuoju kitą dieną su tuo pačiu bilietu.
+        why: Bilietas galioja tik tam reisui. Jį reikia pakeisti.
+      - text: Perku naują bilietą, o senasis dings pats.
+        why: Senasis nedings ir pinigai negrįš. Pirma pabandykite jį pakeisti.
+      - text: Atidarau bilietą svetainėje ir ieškau, kaip jį pakeisti.
+        right: true
+        why: Dažnai bilietą galima pakeisti ar grąžinti ten, kur pirkote.

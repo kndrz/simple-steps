@@ -1,0 +1,34 @@
+# "Check yourself" for lesson 65 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
+# and asks the learner to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner buys a real ticket (steps 2 to 4).
+check:
+  - question: The driver asks to see your ticket. What do you show on your phone?
+    answers:
+      - text: The bank's message saying I paid for the ticket.
+        why: A payment doesn't show which journey it is for. Show the ticket itself.
+      - text: The ticket with its code, from the email or the app.
+        right: true
+        why: The driver or the inspector checks exactly that.
+      - text: A screenshot of the timetable with the departure time.
+        why: A timetable isn't a ticket. Show the ticket with its code.
+  - question: You bought a ticket with a discount. What do you take on the journey?
+    image:
+      src: media/shared/ticket/ticket-idea.svg
+      alt: 'A phone with a ticket: the route and a square barcode, and a bus beside it.'
+    answers:
+      - text: My phone with the ticket, and the card that proves the discount.
+        right: true
+        why: You may have to prove the discount with a document.
+      - text: Only my phone. The discount is already on the ticket.
+        why: The ticket says discount, but the document proves it.
+      - text: Some cash, to pay the inspector extra if needed.
+        why: Better take the document. Then you won't have to pay extra.
+  - question: After paying, you notice you chose the wrong day. What do you do?
+    answers:
+      - text: I travel the next day with the same ticket.
+        why: The ticket is only for that departure. It has to be changed.
+      - text: I buy a new ticket, and the old one disappears by itself.
+        why: The old one stays and the money doesn't come back. Try changing it first.
+      - text: I open the ticket on the website and look for how to change it.
+        right: true
+        why: You can often change or refund a ticket where you bought it.
