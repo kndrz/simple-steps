@@ -7,7 +7,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/topup/*.svg); amounts are plain numbers. Pages without a device frame, so they fit a phone and a computer.
 id: 74-top-up
 status: published
-translatedFrom: {lang: lt, source: "4945cffea992", practice: "fd53342988f7"}
+translatedFrom: {lang: lt, source: "672b62afd9df", practice: "fd53342988f7"}
 order: 303
 group: services
 reviewed: 2026-12-25
