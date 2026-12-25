@@ -12,6 +12,11 @@ html.has-bottom-keys {
   min-height: 100vh;
   min-height: 100dvh;
 }
+/* The footer's first links (the language) never stand right under Back / Next: a finger that slips
+   off Next lands on nothing (journey audit 2026-12-24: "English" stood 31px under "Next"). */
+.kind-player .site-footer {
+  margin-top: var(--s-8);
+}
 .kind-player main {
   display: flex;
   flex-direction: column;

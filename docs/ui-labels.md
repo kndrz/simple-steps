@@ -1,6 +1,6 @@
-# On-screen words: the phone glossary
+# On-screen words: the glossary
 
-The words a phone or one of its built-in apps shows, as a lesson names them in **bold**. Each row
+The words a phone, one of its built-in apps or a website shows, as a lesson names them in **bold**. Each row
 has the Lithuanian and English label, where it appears, the system version, a source and a
 confidence level. Lesson builders and reviewers check here first. If a label is missing, look it
 up with the sources below, add a row, and cite it in the lesson's front-matter comment.
@@ -139,6 +139,62 @@ differ.
 | Adresatai › Daugiau › Blokuoti adresatą | Contacts › More › Block contact | Samsung Contacts | same page | medium (old page) |
 | Nustatymai › Programos · Pašalinti · Gerai | Settings › Apps · Uninstall · OK | Settings | [Samsung lt, 2021-12-16](https://www.samsung.com/lt/support/mobile-devices/kaip-tvarkyti-programas-jusu-galaxy-ismaniajame-telefone/) | medium (old page) |
 
+## Websites (Lithuanian)
+
+The services' own pages, as lessons name them. A website changes without warning and often shows
+different words signed in, so **high** here means read live on the page (signed out, lt-LT browser,
+date given) or in the browser's own string files. Words that only a help page gives are **medium**.
+Signed-in screens of the AI services haven't been seen. See [Still to check](#still-to-check).
+
+### Google account and Google's cookie window
+
+| lt | en | Where | Source | Confidence |
+|---|---|---|---|---|
+| Sukurti paskyrą › Asmeniniais tikslais | Create account › For my personal use | accounts.google.com sign-up | read live 2026-12-24 (lesson 01, PR 120) | high |
+| Vardas · Pavardė (nebūtina) · Kitas | First name · Last name (optional) · Next | sign-up | read live 2026-12-24 | high |
+| Metai · Mėnuo · Diena · Lytis | Year · Month · Day · Gender | sign-up | read live 2026-12-24 | high |
+| Sukurti savo „Gmail“ adresą | Create your own Gmail address | sign-up | read live 2026-12-24 | high |
+| Slaptažodis · Patvirtinti · Rodyti slaptažodį | Password · Confirm · Show password | sign-up | read live 2026-12-24 | high |
+| Praleisti · Sutinku | Skip · I agree | after the password | Google help ([114129](https://support.google.com/accounts/answer/114129?hl=lt)); not reachable without making an account | medium |
+| Prieš pereinant į „Google“ · Atmesti viską · Priimti viską | Before you continue to Google · Reject all · Accept all | cookie window, signed out (EU) | read live 2026-12-20 on google.com and chromewebstore.google.com (lessons 20, 22) | high |
+| Skaityti daugiau · Daugiau parinkčių | Read more · More options | the same window on a phone, first screen | read live 2026-12-24 on gemini.google.com (lesson 17) | high |
+
+### AI services
+
+| lt | en | Where | Source | Confidence |
+|---|---|---|---|---|
+| Prisijungti · Registruotis nemokamai | Log in · Sign up for free | chatgpt.com, top right (a phone shows only Prisijungti) | read live 2026-12-20 and 2026-12-24 (lesson 16) | high |
+| Tęsti su „Google“ · Tęsti su „Apple“ · Tęsti su telefonu · Tęsti | Continue with Google · Apple · phone · Continue | chatgpt.com sign-in window | read live 2026-12-24 | high |
+| Naudojame slapukus · Atmesti nebūtinus · Priimti visus | cookie window · Reject non-essential · Accept all | chatgpt.com | read live 2026-12-24 | high |
+| Klauskite „ChatGPT“ · Diktavimo pradžia · Pradėti pokalbį balsu | Ask ChatGPT · Dictate · Start voice mode | chatgpt.com message box | read live 2026-12-24 | high |
+| Stabdyti įrašymą · Pateikti padiktuotą tekstą | Stop recording · Submit dictation | chatgpt.com dictation bar | read live 2026-12-20 | high |
+| Prisijungti · Klauskite „Gemini“ · Diktuoti · Siųsti pranešimą | Sign in · Ask Gemini · Dictate · Send message | gemini.google.com, signed out | read live 2026-12-24 (lesson 17) | high |
+| Continue with Google · Continue with Apple · Continue with email | the same | claude.ai/login (Claude has no Lithuanian menus, so lessons use the English words) | read live 2026-12-24 (lesson 18); [languages](https://support.claude.com/en/articles/10769299-what-languages-does-claude-support) | high |
+| Customize · Reject · Accept | the same | claude.ai cookie window | read live 2026-12-24 | high |
+| Verify code | the same | claude.ai, after the phone number | [Anthropic help 8287232](https://support.claude.com/en/articles/8287232) | medium |
+| Sign in · Download the app · Accept · Reject · Manage cookies | the same | copilot.com: English even in a Lithuanian browser | read live 2026-12-19 and 2026-12-24 (lesson 19) | high |
+| Prisijungti · Neturite paskyros? Susikurkite! · Tolyn · Tęsti naudojant Google · Tęsti naudojant Apple | Sign in · No account? Create one! · Next · Continue with Google · Apple | login.microsoftonline.com, opened from copilot.com | read live 2026-12-24 | high |
+
+### Browsers and the Chrome Web Store
+
+| lt | en | Where | Source | Confidence |
+|---|---|---|---|---|
+| Prid. į „Chrome“ | Add to Chrome | Chrome Web Store, extension page, in Chrome | read live 2026-12-18 and 2026-12-20 (lesson 20); the help page says „Pridėti prie „Chrome““. Another browser shows a different key | high |
+| Rūšiuoti pagal · Nuo mažiausio iki didžiausio įvertinimo | Sort by · Lowest to highest rating | Chrome Web Store reviews | read live 2026-12-20 | high |
+| Pridėti plėtinį · Plėtiniai · Pašalinti iš „Chrome“ · Pašalinti | Add extension · Extensions · Remove from Chrome · Remove | Chrome | [CWS help 2664769](https://support.google.com/chrome_webstore/answer/2664769?hl=lt) | medium |
+| Atšaukti · Skaityti ir keisti visus jūsų duomenis visose svetainėse | Cancel · Read and change all your data on all websites | Chrome's add-extension window | Chromium `generated_resources_lt.xtb`, `ui_strings_lt.xtb` | high |
+| DI naujovės · „Gemini“ narš. „Chrome“ | AI innovations · Gemini in Chrome | Chrome 159 Settings | Chromium `generated_resources_lt.xtb` (checked 2026-12-20, lesson 21) | high |
+| Gauti · Gauti plėtinį · Leisti · Leisti plėtinius iš kitų parduotuvių · Pridėti plėtinį | Get · Get extension · Allow · Allow extensions from other stores · Add extension | Edge in the Chrome Web Store | [Microsoft lt help](https://support.microsoft.com/lt-lt/microsoft-edge/add-turn-off-or-remove-extensions-in-microsoft-edge-9c0ec68c-2fbc-2f2c-9ff0-bdc76f46b026) (machine-translated; read 2026-12-25) | medium |
+| Plėtiniai · Valdyti plėtinius · Daugiau veiksmų · Pašalinti iš „Microsoft Edge“ | Extensions · Manage extensions · More actions · Remove from Microsoft Edge | Edge | the same page | medium |
+
+### Ads on search pages and in stores
+
+| lt | en | Where | Source | Confidence |
+|---|---|---|---|---|
+| Remiama | Sponsored | Google Search, on a paid result | seen live 2026-12-15 (lesson 22); since October 2025 Google is moving text ads under one heading, "Sponsored results", with a key to hide them ([Google, 2025-10-13](https://blog.google/products/ads-commerce/google-search-sponsored-results-label/)) | medium |
+| Reklama | Ad | Bing and other search pages | lesson 22 (2026-12-15) | medium |
+| Skelbimai · Remiama | Ads · Sponsored | Google Play | [Play help 11906913](https://support.google.com/googleplay/answer/11906913?hl=lt) | medium |
+
 ## Still to check
 
 Not found in any official source yet. A step that needs one of these teaches the place or the icon
@@ -153,3 +209,9 @@ row.
 | Flashlight tile on a Pixel ("Žibintuvėlis"?) | Pixel | Not looked up in AOSP SystemUI yet. Samsung's word is checked. |
 | iPhone Maps start-route button ("Pradėti" or "Pirmyn") | iPhone | Apple's lt guide text says "Pradėti", and its picture description says "Pirmyn". |
 | Password dialog's join key when joining Wi-Fi | iPhone | Not found in lt (en: Join). |
+| Google Search's heading over ads ("Remiami rezultatai"?) and its hide key | web | Google's "Sponsored results" heading (October 2025) not yet seen in Lithuanian; google.com answers a script with a check. |
+| Everything after signing in to ChatGPT, Gemini, Claude and Copilot (settings, chat list, delete) | web | Nobody signed in to write the lessons; only help pages. |
+| Edge's own Lithuanian words on screen | Edge | Only Microsoft's machine-translated help page. |
+| Chrome 161 renames "DI naujovės" to „DI naršyklėje „Chrome““ | Chrome | Due as stable on 2027-01-19 (Chromium dashboard). Update lesson 21 then. |
+| Google Photos: the tab that holds the bin ("Kolekcijos" or "Rinkiniai"?) | Android | Google's lt help says "Kolekcijos"; a reviewer recalls "Rinkiniai" (low). Lesson 54 teaches the place and names it in a tip. |
+| Samsung: searching "Find Hub" in Settings finds the lost-phone switch | Samsung | Samsung keeps its own "SmartThings Find"; not seen on a Lithuanian Samsung (lesson 41). |

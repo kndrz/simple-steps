@@ -18,7 +18,7 @@ check:
         why: Not every message is a scam. This one asks nothing of you.
   - question: AI says an email “from your bank” looks real. The email asks you to sign in through a link. What do you do?
     answers:
-      - text: I do not press the link. I call the bank on the number from my card.
+      - text: I don't press it. I call the bank on the number on my card.
         right: true
         why: AI can be wrong. The bank will tell you whether it sent the email.
       - text: I press the link. AI said the email is real.

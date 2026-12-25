@@ -4,12 +4,12 @@
 check:
   - question: Kurį klausimą DI supras geriausiai?
     answers:
-      - text: Ką pagaminti keturiems iš bulvių, svogūnų ir kiaušinių?
+      - text: Ką išvirti keturiems iš bulvių ir kiaušinių?
         right: true
         why: Aišku, ko klausiate, kiek bus žmonių ir ką turite. Taip klaustumėte ir žmogaus.
-      - text: Vakarienė
-        why: Iš vieno žodžio DI nesupras, ko norite. Parašykite visą klausimą.
-      - text: Padėk
+      - text: Ką pagaminti vakarienei?
+        why: DI nežino, kiek jūsų ir ką turite. Parašykite tai klausime.
+      - text: Padėk man paruošti vakarienę, prašau.
         why: DI nežino, kuo padėti. Parašykite, ko reikia.
   - question: Atsakymas ilgas ir painus. Ką darote?
     image:
@@ -21,7 +21,7 @@ check:
       - text: Ten pat parašau „Paaiškink paprasčiau“.
         right: true
         why: DI prisimena pokalbį. Paprašykite, ir jis paaiškins kitaip.
-      - text: Ieškau specialios komandos.
+      - text: Ieškau specialios komandos, kad būtų paprasčiau.
         why: Specialių komandų nėra. Rašykite paprastais žodžiais.
   - question: Klausiate DI, kiek tablečių išgerti. DI atsako labai užtikrintai. Ką darote?
     answers:

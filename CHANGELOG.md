@@ -7,16 +7,22 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
+### Added
+- Lesson 44 (scan a QR code) read on a computer shows a real QR code to practise on (`practiceCode: true` of a step, `player.practiceCode`): it opens the lesson's next step on the site's own address, so a fork's code points at its own domain. A phone doesn't see it.
+
 ### Changed
 - Every lesson that asks the device first now says "Done" on its page once finished, above the device question, and no longer "You were here last time".
 - On a computer, a task done on a phone (lesson 4 step 4) shows no "Keep this lesson open" card and no help on switching tabs.
-- Lessons 23 and 25 show the "Keep this lesson open" card only on the device whose steps are open: no longer to a phone on the Windows, Mac or Chromebook steps, or to a computer on the Android or iPhone steps. An iPad gets it on the iPhone steps ("iPhone or iPad").
 - Short names and addresses joined by a hyphen or a dot ("Smart-ID", "chatgpt.com" on the Open key) move to the next line whole instead of splitting.
 - A phone lesson read on a computer: "Do this on your phone" now also opens the steps of the phone paths (`/android/`, `/iphone/`, lessons 33 and 34), and the phone's way back from another app stays off a computer's screen. Lesson 35 step 2 says to write the question on the phone, and a computer shows no Copy key there.
 - English lesson 32: the steps after the Google search name the clinic's tab (`inTab:` now works for another site's tab too), and "Tab gone?" still opens Google.
+- Under a lesson step the footer starts further down, so its language links no longer sit right under Back / Next.
 - Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
+- Check yourself answers no longer give themselves away: in 36 questions the right answer was much longer than the wrong ones, and in 6 it was the only one naming a button. The answers are rewritten in Lithuanian and English, and `lessons:check` now hints at both (`answerTells`).
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
+- **Lesson 22** also recognises ads grouped under one label above several results (Google's "Sponsored
+  results"), and **lesson 21** says where Chrome's AI settings are, so it still fits when Chrome renames them.
 - An enlarged picture opens whole, fitted to the screen, not at 1.5× cut on both sides; Bigger zooms in from there.
   The answer cards of a comparison (lesson 34 step 1) each wait whole under Back / Next instead of being cut by them.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
@@ -24,6 +30,9 @@ forks should read **Changed** and **Removed** before pulling).
 - Back on the step from "Stuck?" › "How do I take a screenshot?", the step now says what comes next: "You are back.
   Take a screenshot where you got stuck, then press “Stuck?” at the top again." (new `player.detourHomeHelp`, with
   `{stuck}` for the key's name). "Use what you just learned" stays for a step's own detour key (beginner walk on main).
+- **Lesson 40 after a beginner's walk:** step 2 is "Try the same" and says to compare with step 1; the photo
+  step's line 3 reads as whole sentences (**+**, **Photos**, the photo); step 4 has examples that fit a label;
+  Lithuanian skill name „Išversti užrašą iš svetimos kalbos su DI".
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
 - Lessons 12 and 26 read more plainly (beginner walk, round 8). Lesson 12: the sample step says what to do
   first, the own-message step says to skip it when there is no strange message, "call the bank, then the police"
@@ -69,6 +78,7 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- A new lesson brings its new skill itself: `skills: {set-alarm: Set an alarm on the phone}` under `teaches:` in its front matter, in every language. A lesson pull request no longer edits `content/skills.yaml`, the `skills.yaml` name files, the upgrade tables in `scripts/migrations/`, the curriculum test or the README, which no longer counts the lessons.
 - **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
   camera at the code, read the address in the link, and only then open it; a code on a street machine
   that asks for your card is a scam sign. Three steps, three minutes, three check questions. New skill
@@ -98,9 +108,18 @@ forks should read **Changed** and **Removed** before pulling).
   delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
+- Line 3, the cookie line and line 4 under an Open key are never split between rows by Back / Next, on a laptop or
+  a phone: a line that would be split waits whole under the keys (lessons 11, 12, 26, 28 and 38).
+- Lesson 25's last computer step says how to select with the mouse and copy with Ctrl and C, as steps 2 and 3 do.
 - Lessons 26, 28 and 38 on the smallest phone (320×568): the Copy key is in sight above Back / Next again. How to
   paste moved into line 3 under the Open key, and in lesson 38 the address check moved to the tip.
 - Lesson 38 step 2 on a laptop (1366×768): line 3 and the way back fit above Back / Next. The Mac's Cmd key moved to the tip.
+- Lesson 38 step 2 on a 1280×720 laptop: the way back fits above Back / Next too. The question to copy is one line
+  shorter ("Is this shop real?" in front of the shop's words).
+- On a step that asks for the device (a step's address with no device in it, such as lesson 5 step 2),
+  **Stuck?** › **How do I take a screenshot?** opens the screenshot lesson for the learner's device and its
+  end leads back to that step, as on any other step; it used to open the lesson's first page with no way
+  back. The line above that key names the keys of the learner's device there, not always Android's.
 - **Lesson 37's Android drawings show an Android phone**: the two Wi-Fi pictures for Android had the
   iPhone's pill-shaped camera; they now have the round camera hole and the Android corners.
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
