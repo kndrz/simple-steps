@@ -15,7 +15,7 @@ check:
     answers:
       - text: Nespaudžiu nuorodos ir žinutę ištrinu.
         right: true
-        why: Tokias žinutes siunčia sukčiai. Tikrą siuntą matysite parduotuvės laiške.
+        why: Tokias žinutes siunčia sukčiai. Tikrą siuntą matysite parduotuvės laiške ar siuntų tarnybos programėlėje.
       - text: Sumoku. Tai tik 1,99 €.
         why: Nuoroda gali pavogti kortelės duomenis. Tada prarasite daug daugiau.
       - text: Paspaudžiu nuorodą ir pažiūriu, kas ten parašyta.

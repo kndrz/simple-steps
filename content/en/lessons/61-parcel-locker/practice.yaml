@@ -15,7 +15,7 @@ check:
     answers:
       - text: I do not press the link, and I delete the message.
         right: true
-        why: Scammers send messages like this. You see a real parcel in the shop's email.
+        why: Scammers send messages like this. You see a real parcel in the shop's email or the delivery company's own app.
       - text: I pay. It is only a small fee.
         why: The link can steal your card details. Then you lose much more.
       - text: I press the link to see what it says.

@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/parcel/*.svg).
 id: 61-parcel-locker
 status: published
-translatedFrom: {lang: lt, source: "9003e8815be9", practice: "9d40be0885b6"}
+translatedFrom: {lang: lt, source: "bca6707f7f35", practice: "8eb9bcb84bf4"}
 order: 160
 group: life
 reviewed: 2026-12-25
@@ -30,7 +30,7 @@ short:
   - Where is the parcel? Open the shop's email about your order and press the tracking link.
   - Parcel in the locker? You get a message with the locker's address and a code.
   - At the locker, press the key to collect a parcel and type the code. The door opens.
-  - A message with a link asks you to pay for a parcel? Do not press it. Check the parcel in the shop's email.
+  - A message with a link asks you to pay for a parcel? Do not press it. Check the parcel in the shop's email or the delivery company's own app.
 steps:
   - title: Why it helps
     kind: read
@@ -56,7 +56,8 @@ steps:
       src: media/shared/parcel/parcel-code.svg
       marked: [code]
       alt: 'A phone with messages. The bottom message holds a six-character code. On the right, that message is enlarged and the code is outlined (1).'
-    warning: 'A message with a link asks you to pay or enter a card? Do not press it. Check the parcel in the shop''s email.'
+    tip: A parcel waits in the locker for a few days only. The message says how many.
+    warning: 'A message with a link asks you to pay or enter a card? Do not press it. Check the parcel in the shop''s email or the delivery company''s own app.'
   - title: Open the door
     kind: do
     away: none

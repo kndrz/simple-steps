@@ -31,7 +31,7 @@ short:
   - Kur siunta? Atidarykite parduotuvės laišką apie užsakymą ir paspauskite siuntos sekimo nuorodą.
   - Siunta paštomate? Gausite žinutę su paštomato adresu ir kodu.
   - Prie paštomato paspauskite mygtuką siuntai atsiimti ir įveskite kodą. Durelės atsidarys.
-  - Žinutė su nuoroda prašo sumokėti už siuntą? Nespauskite. Siuntą tikrinkite parduotuvės laiške.
+  - Žinutė su nuoroda prašo sumokėti už siuntą? Nespauskite. Siuntą tikrinkite parduotuvės laiške ar siuntų tarnybos programėlėje.
 steps:
   - title: Kam to reikia
     kind: read
@@ -57,7 +57,8 @@ steps:
       src: media/shared/parcel/parcel-code.svg
       marked: [kodą]
       alt: 'Telefonas su žinutėmis. Apatinėje žinutėje – šešių ženklų kodas. Dešinėje ta žinutė padidinta, kodas apibrėžtas (1).'
-    warning: 'Žinutė su nuoroda prašo sumokėti ar įvesti kortelę? Nespauskite. Siuntą patikrinkite parduotuvės laiške.'
+    tip: Siunta paštomate laukia tik kelias dienas. Kiek, parašyta žinutėje.
+    warning: 'Žinutė su nuoroda prašo sumokėti ar įvesti kortelę? Nespauskite. Siuntą patikrinkite parduotuvės laiške arba siuntų tarnybos programėlėje.'
   - title: Atidarykite dureles
     kind: do
     away: none
