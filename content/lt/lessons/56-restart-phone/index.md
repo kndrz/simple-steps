@@ -52,7 +52,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Ekranas užges ir vėl įsijungs. Tai trunka iki minutės. Kai telefonas paprašys, įveskite savo kodą (1). Po paleidimo veidas ar pirštas pirmą kartą netinka.
+    text: 'Ekranas užgeso ir vėl įsijungė. Telefonas paprašė kodo (1)? Taip ir turi būti: po paleidimo veidas ar pirštas pirmą kartą netinka. Matote šią pamoką vėl? Telefonas paleistas iš naujo.'
     image:
       src: media/shared/restart/restart-code-android.svg
       alt: 'Du telefonai. Pirmasis tamsus, besisukantis ratukas. 1 – antrajame apibrėžti skaičių mygtukai kodui.'
@@ -71,7 +71,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Palaukite pusę minutės. Palaikykite šoninį mygtuką (1), kol ekranas nušvis. Įveskite kodą (2). Po paleidimo veidas ar pirštas pirmą kartą netinka.
+    text: 'Ekranas nušvito, kai palaikėte šoninį mygtuką (1). Telefonas paprašė kodo (2)? Taip ir turi būti: po paleidimo veidas ar pirštas pirmą kartą netinka. Matote šią pamoką vėl? Telefonas paleistas iš naujo.'
     image:
       src: media/shared/restart/restart-on-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – tamsus telefonas, apibrėžtas šoninis mygtukas. 2 – apibrėžti skaičių mygtukai kodui.'
