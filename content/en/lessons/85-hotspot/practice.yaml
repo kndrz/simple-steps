@@ -1,0 +1,30 @@
+# Check yourself for lesson 85 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real phone.
+check:
+  - question: At a cottage, you need to send a document from your laptop, and there's no Wi-Fi. What do you do?
+    answers:
+      - text: I turn on the phone's hotspot.
+        right: true
+        why: The laptop then uses the phone's internet.
+      - text: I wait until I'm back in town.
+        why: No need. The phone can share its internet.
+      - text: I plug the laptop into the mains.
+        why: Power doesn't bring internet. Turn on the hotspot.
+  - question: The computer asks for a password for the phone's network. Where do you find it?
+    answers:
+      - text: On the hotspot page on the phone.
+        right: true
+        why: Both the network name and the password show there.
+      - text: On the bottom of the computer.
+        why: That's something else. The phone shows the password.
+      - text: On the provider's bill.
+        why: No. The phone shows the password, on the hotspot page.
+  - question: You've finished working on the computer. What do you do with the hotspot?
+    answers:
+      - text: I leave it on, just in case.
+        why: The computer may keep using your plan's data. Turn it off.
+      - text: I turn off the switch on the phone.
+        right: true
+        why: Then the computer no longer uses the phone's internet.
+      - text: I only turn off the computer.
+        why: The phone's hotspot stays on and drains the battery. Turn off the switch.

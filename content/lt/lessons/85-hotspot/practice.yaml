@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 85 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame telefone.
+check:
+  - question: Sodyboje reikia nusiųsti dokumentą iš nešiojamojo kompiuterio, o „Wi-Fi“ nėra. Ką darote?
+    answers:
+      - text: Įjungiu telefono saitavietę.
+        right: true
+        why: Kompiuteris naudosis telefono internetu.
+      - text: Laukiu, kol grįšiu į miestą.
+        why: Nebūtina. Telefonas gali pasidalyti internetu.
+      - text: Kompiuterį prijungiu prie elektros lizdo.
+        why: Elektra interneto neduoda. Įjunkite saitavietę.
+  - question: Kompiuteris prašo slaptažodžio telefono tinklui. Kur jį rasti?
+    answers:
+      - text: Saitavietės puslapyje telefone.
+        right: true
+        why: Ten matyti ir tinklo pavadinimas, ir slaptažodis.
+      - text: Ant kompiuterio dugno.
+        why: Ten – kitas dalykas. Slaptažodis rodomas telefone.
+      - text: Operatoriaus sąskaitoje.
+        why: Ne. Slaptažodį rodo telefonas, saitavietės puslapyje.
+  - question: Baigėte dirbti kompiuteriu. Ką darote su saitaviete?
+    answers:
+      - text: Palieku įjungtą – gal prireiks.
+        why: Kompiuteris gali toliau naudoti plano duomenis. Išjunkite.
+      - text: Išjungiu jungiklį telefone.
+        right: true
+        why: Taip kompiuteris nebenaudos telefono interneto.
+      - text: Išjungiu tik kompiuterį.
+        why: Telefono taškas lieka įjungtas ir eikvoja bateriją. Išjunkite jungiklį.
