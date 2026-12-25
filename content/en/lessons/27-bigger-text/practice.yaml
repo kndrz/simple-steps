@@ -10,12 +10,12 @@ check:
       src: media/shared/basics/text-size-slider.svg
       alt: 'Two phones with a slider between a small and a big letter A. Left: small words, the knob of the slider circled. Right: the knob dragged to the right, the words big.'
     answers:
-      - text: Drag the same slider to the left.
+      - text: I drag the same slider to the left.
         right: true
         why: The slider works both ways. Stop where reading is comfortable.
       - text: Nothing. Bigger words cannot be made smaller again.
         why: They can. The same slider goes both ways.
-      - text: Turn the phone off and on again.
+      - text: I turn the phone off and on again.
         why: That changes nothing. The slider in Settings sets the size of the words.
   - question: The settings on your neighbour's phone look quite different. How do you find the size of the words?
     answers:
