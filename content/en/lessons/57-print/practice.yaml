@@ -11,19 +11,19 @@ check:
         why: No need. The same print window can do it.
   - question: You cannot find your printer in the list in the print window. What most likely helps?
     answers:
-      - text: I check that the printer is on and on the same Wi-Fi as the computer.
+      - text: I check the printer is on and on the same Wi-Fi.
         right: true
         why: A computer cannot see a printer that is off or on another network.
-      - text: I press “Print” anyway.
+      - text: I press “Print” anyway; it may find the printer.
         why: With no printer chosen, the page comes out nowhere.
-      - text: I buy a new printer.
+      - text: I buy a new printer, as this one must be broken.
         why: Most often the old one is just off or on another network. Check that first.
   - question: Where do the keys Ctrl and P work?
     answers:
-      - text: Almost everywhere, in a browser, in email, in documents.
+      - text: Almost everywhere you can print.
         right: true
-        why: It is the common key pair for printing. On a Mac, Command and P.
-      - text: Only in a documents app.
+        why: It works in a browser, in email and in documents. On a Mac, Command and P.
+      - text: Only in documents and spreadsheets.
         why: They work in a browser and in email too.
-      - text: Only in a browser.
+      - text: Only in a browser, on a web page.
         why: They work in documents and in email too.

@@ -11,19 +11,19 @@ check:
         why: Nereikia – tai moka tas pats spausdinimo langas.
   - question: Spausdinimo lange savo spausdintuvo sąraše nerandate. Kas greičiausiai padės?
     answers:
-      - text: Patikrinu, ar spausdintuvas įjungtas ir prijungtas prie to paties „Wi-Fi“ kaip kompiuteris.
+      - text: Patikrinu, ar spausdintuvas įjungtas ir tame pačiame „Wi-Fi“.
         right: true
         why: Išjungto ar prie kito tinklo prijungto spausdintuvo kompiuteris nemato.
-      - text: Vis tiek spaudžiu „Spausdinti“.
+      - text: Vis tiek spaudžiu „Spausdinti“ – gal atsiras pats.
         why: Be pasirinkto spausdintuvo lapas niekur neišlįs.
-      - text: Perku naują spausdintuvą.
+      - text: Perku naują spausdintuvą, nes šis turbūt sugedo.
         why: Dažniausiai senasis tiesiog išjungtas arba kitame tinkle. Pirmiausia patikrinkite tai.
   - question: Kur veikia klavišai Ctrl ir P?
     answers:
-      - text: Beveik visur – naršyklėje, el. pašte, dokumentuose.
+      - text: Beveik visur, kur galima spausdinti.
         right: true
-        why: Tai bendras spausdinimo klavišų derinys. „Mac“ kompiuteryje – Command ir P.
-      - text: Tik dokumentų programoje.
+        why: Jie veikia naršyklėje, el. pašte ir dokumentuose. „Mac“ kompiuteryje – Command ir P.
+      - text: Tik dokumentų ir lentelių programose.
         why: Jie veikia ir naršyklėje, ir el. pašte.
-      - text: Tik naršyklėje.
+      - text: Tik naršyklėje, kai atvertas puslapis.
         why: Jie veikia ir dokumentuose, ir el. pašte.
