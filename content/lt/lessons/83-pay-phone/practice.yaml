@@ -7,7 +7,7 @@ check:
         right: true
         why: Užrakintas telefonas nemoka. Atrakinkite ir priglauskite vėl.
       - text: Paduodu telefoną kasininkui.
-        why: Telefono atiduoti nereikia. Atrakinkite ir priglauskite pats.
+        why: Telefono atiduoti nereikia. Atrakinkite ir priglauskite patys.
       - text: Paspaudžiu telefoną stipriau prie terminalo.
         why: Stiprumas nesvarbu. Atrakinkite telefoną ir bandykite vėl.
   - question: Skambina „banko darbuotojas“ ir prašo kodo, kad „pridėtų kortelę į telefoną“. Ką darote?
