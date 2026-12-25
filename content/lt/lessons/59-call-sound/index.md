@@ -49,11 +49,11 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Paskambinkite pažįstamam žmogui. Pokalbio metu kelis kartus paspauskite viršutinį mygtuką kairiajame šone (1) – balsas taps garsesnis. Vis tiek tylu? Ekrane paspauskite garsiakalbio ženklą (2).
+    text: Paskambinkite pažįstamam žmogui. Pokalbio metu kelis kartus paspauskite garsumo didinimo mygtuką kairiajame šone (1) – balsas taps garsesnis. Vis tiek tylu? Ekrane paspauskite garsiakalbio ženklą (2).
     image:
       src: media/shared/callsound/callsound-iphone.svg
-      alt: 'Du „iPhone“ ekranai su pokalbiu. 1 – apibrėžtas viršutinis mygtukas kairiajame šone, ekrane garsumo juosta. 2 – apibrėžtas apvalus mygtukas su garsiakalbio ženklu.'
+      alt: 'Du „iPhone“ ekranai su pokalbiu. 1 – apibrėžtas garsumo didinimo mygtukas kairiajame šone, ekrane garsumo juosta. 2 – apibrėžtas apvalus mygtukas su garsiakalbio ženklu.'
       marked: [garsiakalbio ženklą]
-    tip: Atsirado sąrašas? Pasirinkite eilutę su garsiakalbio ženklu. Paspaudus dar kartą, garsas grįžta į ausinę.
+    tip: Kairėje yra du garsumo mygtukai – reikia viršutinio iš jų. Atsirado sąrašas? Pasirinkite eilutę su garsiakalbio ženklu. Paspaudus dar kartą, garsas grįžta į ausinę.
 ---
 Pokalbis su gydytoju ar banku? Kalbėkite be garsiakalbio, kad negirdėtų aplinkiniai.
