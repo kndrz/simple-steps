@@ -25,10 +25,10 @@ check:
         why: Naujame telefone ji jūsų dar nežino. Baigtas pamokas parodys tik tas pats adresas.
   - question: Paspaudėte **Atsiųsti man kodą**, bet laiško nėra. Ką darote?
     answers:
-      - text: Pažiūriu aplanke „Šlamštas“ arba paspaudžiu **Atsiųsti naują kodą**.
+      - text: Žiūriu aplanke „Šlamštas“ arba spaudžiu **Atsiųsti naują kodą**.
         right: true
         why: Toks laiškas kartais patenka į šlamštą. Jei ne, naujas kodas – vienu paspaudimu.
-      - text: Įrašau kodą iš senesnio laiško.
+      - text: Įrašau kodą iš senesnio laiško, jis dar tiks.
         why: Kodas galioja tik kelias minutes ir tik vieną kartą. Paprašykite naujo.
-      - text: Susikuriu naują el. pašto adresą.
-        why: Nereikia. Pirmiausia pažiūrėkite aplanke „Šlamštas“ arba paspauskite **Atsiųsti naują kodą**.
+      - text: Dar dešimt kartų iš eilės spaudžiu **Atsiųsti man kodą**.
+        why: 'Nereikia. Pirmiausia pažiūrėkite aplanke „Šlamštas“: laiškas dažnai būna ten.'
