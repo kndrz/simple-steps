@@ -636,6 +636,19 @@
   box-shadow: 0 var(--edge) 0 var(--key-line);
   background: var(--card);
 }
+/* A list of lessons is long (about 30,000 px on a phone): the cards out of sight are laid out and
+   painted only when they come near, so the first screen shows sooner on a slow phone. The
+   estimated height is near a card's usual one, and `auto` keeps the real one once seen, so the
+   scrollbar barely moves; jumping to a card (#lesson-…) and find in page work as before. */
+.lesson-list .lesson-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 18rem;
+}
+@media (min-width: 48rem) {
+  .lesson-list .lesson-card {
+    contain-intrinsic-size: auto 12rem;
+  }
+}
 .lesson-card:hover {
   background: var(--sunken);
 }
