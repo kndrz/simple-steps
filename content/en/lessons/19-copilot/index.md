@@ -34,7 +34,7 @@
 #   screenshot: capture/manual/ai-providers.md.
 # Translating: the price has no currency and the ad no town; add yours. Write each bold button name as
 # Microsoft's sign-in page shows it in your language.
-translatedFrom: {lang: lt, source: "35eb1ef72b35", practice: "453fcc22fa3e"}
+translatedFrom: {lang: lt, source: "ab2fb7e8f17e", practice: "453fcc22fa3e"}
 id: 19-copilot
 status: published
 unverified: "copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-24); what follows Continue with Google or Next, and the chat itself, come from Microsoft's help pages; nobody signed in to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
@@ -79,9 +79,9 @@ steps:
 
             If interested, send a private message!
   - title: Sign in to Copilot
-    sensitive: true
     kind: do
     open: {url: https://copilot.com, name: Copilot}
+    sensitive: true
     text: |
       A page “Sign into Copilot” opens. No need to pay: a Google or a Microsoft account works.
     there: There, press the round button at the top right, then **Continue with Google**.

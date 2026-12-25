@@ -63,9 +63,9 @@ steps:
       alt: 'Du telefonai. Formoje pažymėta prekė ir pirmas pasirinkimas, 1 – apibrėžtas mėlynas mygtukas apačioje. Paskui – laiškas su žaliu varnele ir brūkšniniu kodu.'
     tip: Parduotuvei reikia pranešti raštu, vien išsiųsti prekę neužtenka. Formos nėra? Parašykite el. laišką, kad atsisakote pirkinio.
   - title: Išsiųskite prekę
-    sensitive: true
     kind: do
     away: none
+    sensitive: true
     text: |
       Supakuokite prekę. Lipduką atsispausdinkite ir priklijuokite (1). Spausdintuvo nėra? Dažnai užtenka kodo iš laiško. Nuneškite siuntą į paštomatą ar paštą – kodą įveskite paštomato ekrane arba parodykite darbuotojui. Pasilikite kvitą.
     image:

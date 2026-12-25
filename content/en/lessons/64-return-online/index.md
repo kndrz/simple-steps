@@ -12,7 +12,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/return/*.svg). No shop is named.
 id: 64-return-online
 status: published
-translatedFrom: {lang: lt, source: "04d75c5b3e57", practice: "0dda6baafdfd"}
+translatedFrom: {lang: lt, source: "0ccb03f61f7d", practice: "0dda6baafdfd"}
 countryChecked: [short 4, step 1 tip, step 3 tip, step 4 tip]
 order: 262
 group: life
@@ -63,9 +63,9 @@ steps:
       alt: 'Two phones. In the form, the item and the first choice are ticked. 1: the blue button at the bottom is outlined. Then an email with a green tick and a barcode.'
     tip: Tell the shop in writing; sending the item back alone may not be enough. No form? Send an email saying you are returning it.
   - title: Send the item
-    sensitive: true
     kind: do
     away: none
+    sensitive: true
     text: |
       Pack the item. Print the label and stick it on (1). No printer? The code in the email is often enough. Take the parcel to a parcel locker or the post office. Type the code on the locker's screen or show it at the counter. Keep the receipt.
     image:

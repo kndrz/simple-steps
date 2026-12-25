@@ -33,7 +33,7 @@
 id: 01-email
 status: published
 unverified: steps 3 and 4 were read live off Google's sign-up pages at phone size (2026-12-24, up to the password page); step 1 (the address in the Gmail app) and step 5 (phone number, SMS code, Skip, I agree) come from Google's help pages, because nobody may make an account to write this lesson (capture/manual/01-email.md)
-translatedFrom: {lang: lt, source: "aa30c97a3254", practice: "f8c20f1de8c1"}
+translatedFrom: {lang: lt, source: "2e12a4dcf50e", practice: "f8c20f1de8c1"}
 order: 1
 reviewed: 2026-12-24
 group: talk
@@ -79,9 +79,9 @@ steps:
         why: Works. Taken? Add a number.
         good: true
   - title: Start your account
-    sensitive: true
     kind: do
     open: {url: https://gmail.com, name: Gmail}
+    sensitive: true
     text: |
       You make your new address on the Gmail page. Google asks for your name, birthday and gender.
     there: There, press **Create account** (1), **For my personal use**, then **Next** after each page.

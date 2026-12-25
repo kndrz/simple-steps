@@ -77,9 +77,9 @@ steps:
 
             Susidomėjus kreiptis asmenine žinute!
   - title: Prisijunkite prie „Copilot“
-    sensitive: true
     kind: do
     open: {url: https://copilot.com, name: Copilot}
+    sensitive: true
     text: |
       Atsivers puslapis „Sign into Copilot“. Mokėti nereikia, tinka „Google“ ar „Microsoft“ paskyra.
     there: Ten spauskite apvalų mygtuką viršuje dešinėje, tada **Tęsti naudojant Google**.

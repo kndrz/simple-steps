@@ -71,9 +71,9 @@ steps:
       alt: 'Du telefonai. 1 – mokėjimo ekrane apibrėžtas mėlynas mygtukas apačioje. Paskui – bilietas su kvadratiniu brūkšniniu kodu.'
     warning: Kortelės numerio ir banko kodų niekam nesiųskite – nei žinute, nei ekrano kopija, nei DI.
   - title: Parodykite bilietą
-    sensitive: true
     kind: do
     away: true
+    sensitive: true
     text: |
       Kelionėje atidarykite laišką ar programėlę ir parodykite bilieto kodą (1).
     image:

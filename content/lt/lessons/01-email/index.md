@@ -78,9 +78,9 @@ steps:
         why: Tinka. Užimtas? Pridėkite skaičių.
         good: true
   - title: Pradėkite kurti paskyrą
-    sensitive: true
     kind: do
     open: {url: https://gmail.com, name: Gmail}
+    sensitive: true
     text: |
       Naują adresą sukursite „Gmail“ puslapyje. „Google“ paklaus vardo, gimimo datos ir lyties.
     there: Ten spauskite **Sukurti paskyrą** (1), **Asmeniniais tikslais**, o po kiekvieno puslapio – **Kitas**.

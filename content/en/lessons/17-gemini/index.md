@@ -19,7 +19,7 @@
 # - Pictures: the real page of gemini.google.com before signing in, made by capture/17-gemini.ts in each
 #   language. Step 3's picture still shows the capture's older example question (potatoes, eggs and an
 #   onion) typed in the box: the ring is on the send key.
-translatedFrom: {lang: lt, source: "26f2aa58b0f1", practice: "0e0864404cee"}
+translatedFrom: {lang: lt, source: "f34a253f6628", practice: "0e0864404cee"}
 id: 17-gemini
 status: published
 unverified: "the first page, the sign-in key and a question signed out were read live (2026-12-24); what Google's account chooser shows after Sign in comes from Google's help pages; nobody signed in to write this lesson"
@@ -61,9 +61,9 @@ steps:
             - **Autumn planting:** mid-October to mid-November, roughly 3 to 4 weeks before the ground freezes solid.
             - **Spring planting:** early spring, as soon as the soil can be worked, usually late February to March or April.
   - title: Sign in to Gemini
-    sensitive: true
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
+    sensitive: true
     text: |
       Have Gmail? The same Google account works.
     there: There, press **Sign in** and choose your Google account.
