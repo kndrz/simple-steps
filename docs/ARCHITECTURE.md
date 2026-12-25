@@ -82,7 +82,7 @@ site.config.yaml  the one file a fork edits first
 | `src/lib/` | Config, schema, content loading, lesson and curriculum rules, i18n, URLs, templates, progress store | developers |
 | `src/pages/` | Routes ([Pages](#pages)); `[legacy]/[...rest]` forwards old addresses | developers |
 | `src/components/`, `src/layouts/`, `src/styles/` | The look ([DESIGN.md](DESIGN.md)) | developers |
-| `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help, "Explain it simply", "Try it", the device a learner was on). Everything works without them | developers |
+| `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help, "Explain it simply", "Try it", the device a learner was on, the lessons list's search box). Everything works without them | developers |
 | `scripts/` | Command-line tools: [the list](#command-line-tools-scripts) | developers |
 | `capture/` | Makes lesson pictures and clips from the real pages ([CAPTURE.md](CAPTURE.md)) | authors |
 | `server/`, `deploy/` | The optional progress backend: PocketBase hooks and migrations, its image, and the Docker Compose file + `.env.example` to run it ([FORKING.md](FORKING.md#optional-turn-on-saving-progress)) | operators who turn saving on |
