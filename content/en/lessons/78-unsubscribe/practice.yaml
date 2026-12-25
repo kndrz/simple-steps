@@ -27,4 +27,4 @@ check:
       - text: Press “Unsubscribe” ten times.
         why: No need to repeat it. Wait a few days.
       - text: Complain to the police.
-        why: It isn't a crime. Wait a few days or mark it as spam.
+        why: That's not a police matter. Wait a few days or mark it as spam.

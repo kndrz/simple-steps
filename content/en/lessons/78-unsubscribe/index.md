@@ -8,7 +8,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/mail/unsub-*.svg).
 id: 78-unsubscribe
 status: published
-translatedFrom: {lang: lt, source: "c4d07e99fe9c", practice: "10acf3fccb92"}
+translatedFrom: {lang: lt, source: "eed9a82f9235", practice: "cd3fbaa99907"}
 order: 306
 group: safe
 reviewed: 2026-12-25
@@ -34,7 +34,7 @@ steps:
     image:
       src: media/shared/mail/unsub-link.svg
       alt: 'Two phones with a letter. 1, next to the sender''s name, a blue link, outlined. 2, in the window that opens, a blue key, outlined.'
-    tip: The link is often called “Unsubscribe”. Not at the top? Look for a small “Unsubscribe” at the bottom of the letter.
+    tip: The link is often called “Unsubscribe”. Not at the top? Look for a small “Unsubscribe” at the bottom of the letter. The page asks for a password or a card? Close it; unsubscribing never needs them.
   - title: A sender you don't know goes to spam
     kind: do
     away: true
@@ -42,6 +42,7 @@ steps:
     image:
       src: media/shared/mail/unsub-spam.svg
       alt: 'Two phones with a letter from a grey sender. 1, on the right, three dots, outlined. 2, in the menu, the line with a red triangle, outlined.'
+    tip: Not Gmail? Elsewhere look for the word “Spam”.
     warning: Don't press “Unsubscribe” in a stranger's letter; it tells scammers your address is real.
   - title: On a computer, all of them in a row
     kind: do

@@ -33,7 +33,7 @@ steps:
     image:
       src: media/shared/mail/unsub-link.svg
       alt: 'Du telefonai su laišku. 1 – šalia siuntėjo vardo apibrėžta mėlyna nuoroda. 2 – atsivėrusiame langelyje apibrėžtas mėlynas mygtukas.'
-    tip: Nuoroda dažnai vadinasi „Atsisakyti prenumeratos“. Viršuje jos nėra? Laiško apačioje ieškokite smulkaus užrašo „Atsisakyti“.
+    tip: Nuoroda dažnai vadinasi „Atsisakyti prenumeratos“. Viršuje jos nėra? Laiško apačioje ieškokite smulkaus užrašo „Atsisakyti“. Atsivėrusi svetainė prašo slaptažodžio ar kortelės? Uždarykite – atsisakyti prenumeratos jų nereikia.
   - title: Nepažįstamas siuntėjas – į šlamštą
     kind: do
     away: true
@@ -41,6 +41,7 @@ steps:
     image:
       src: media/shared/mail/unsub-spam.svg
       alt: 'Du telefonai su laišku nuo pilko siuntėjo. 1 – dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su raudonu trikampiu.'
+    tip: Ne „Gmail“? Kitur ieškokite žodžio „Šlamštas“.
     warning: Nepažįstamo laiško nuorodos „atsisakyti“ nespauskite – sukčiai taip sužino, kad adresas tikras.
   - title: Kompiuteryje – visos iš eilės
     kind: do

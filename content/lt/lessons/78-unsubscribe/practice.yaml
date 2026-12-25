@@ -27,4 +27,4 @@ check:
       - text: Spaudžiu „Atsisakyti“ dešimt kartų.
         why: Pakartoti nereikia. Palaukite kelias dienas.
       - text: Skundžiuosi policijai.
-        why: Tai ne nusikaltimas. Palaukite kelias dienas arba pažymėkite kaip šlamštą.
+        why: Policija tuo neužsiima. Palaukite kelias dienas arba pažymėkite kaip šlamštą.
