@@ -7,6 +7,7 @@ import { resolve } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'astro/zod';
 import { localeCodeProblem } from './locale-code.ts';
+import { openProblems } from './open-link.ts';
 
 /** A language code (src/lib/locale-code.ts: "lt", "pt-BR", "es-419", "zh-Hant"). */
 const localeCode = z.string().superRefine((code, ctx) => {
@@ -35,6 +36,21 @@ function goneKeys(raw: unknown): string[] {
   const found = GONE_START_KEYS.filter((key) => key in start);
   return found.length ? [`  - start.${found.join(', start.')}: ${GONE_START}`] : [];
 }
+
+/**
+ * The websites of this site's country that a lesson may open in place of its general one
+ * (site.config.yaml › countrySites; a lesson's `open: {url, site: doctorBooking}`, src/lib/schema.ts).
+ */
+export const COUNTRY_SITES = ['doctorBooking'] as const;
+export type CountrySiteKey = (typeof COUNTRY_SITES)[number];
+
+/** One such website: where its Open key goes, the address on the key (label) and its own name. */
+const countrySite = z
+  .object({ url: z.url({ protocol: /^https$/ }), label: z.string().min(1).optional(), name: z.string().min(1) })
+  .strict()
+  .superRefine((site, ctx) => {
+    for (const m of openProblems(site)) ctx.addIssue({ code: 'custom', message: `countrySites: ${m}` });
+  });
 
 /** https in production; plain http only for local tests (localhost / 127.0.0.1). */
 const BACKEND_URL = /^(https:\/\/[a-z0-9.-]+(:\d+)?|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)(\/[\w.-]+)*$/i;
@@ -148,6 +164,16 @@ const configSchema = z
      * question. `lesson`: the one that teaches taking the picture. Left out = no AI help there.
      */
     askAi: z.object({ url: z.url({ protocol: /^https$/ }), name: z.string().min(1), lesson: lessonId.optional() }).optional(),
+    /**
+     * This country's own websites for a task a lesson teaches: `doctorBooking`, the site that books
+     * doctors' visits (lesson 32). Each lesson in every language opens it in place of its general
+     * site (a search engine), and its text names it ({{countrySites.doctorBooking.name}}). Left
+     * out = the lessons stay general. A new site starts without them (npm run setup).
+     */
+    countrySites: z
+      .object({ doctorBooking: countrySite.optional() } satisfies Record<CountrySiteKey, unknown>)
+      .strict()
+      .default({}),
     /** One lesson offered on home above the title, for those who came for it (lesson 5, a first AI question). Left out = none. */
     featured: lessonId.optional(),
   })
