@@ -5,6 +5,7 @@
  * tab closes (docs/SECURITY-MODEL.md, "What the browser stores"); nothing is sent.
  */
 import { clientSettings } from '../lib/progress';
+import { browserDevice } from '../lib/progress/my-device';
 
 /**
  * Where the learner left: the lesson they were sent to, the step's page, its number and its lesson's
@@ -103,15 +104,17 @@ export function cameBack(list: Detour[], path: string): 'step' | 'help' | undefi
   return top.help ? 'help' : 'step';
 }
 
-/** The device a browser says it runs on, as the lessons name them (src/lib/schema.ts › PLATFORMS); undefined: not known. */
-export function platformOf(userAgent: string): string | undefined {
-  if (/Android/i.test(userAgent)) return 'android';
-  if (/iPhone|iPod/.test(userAgent)) return 'iphone';
-  if (/CrOS/.test(userAgent)) return 'chromebook';
-  if (/Windows/.test(userAgent)) return 'windows';
-  // An iPad calls itself a Mac: it keeps the question, which the learner answers.
-  if (/Macintosh/.test(userAgent) && !(typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1)) return 'mac';
-  return undefined;
+/**
+ * The device a browser says it runs on, as the lessons name them (src/lib/schema.ts › PLATFORMS);
+ * undefined: not known. A tablet asking for the desktop site is the tablet, by its touch screen
+ * (browserDevice, src/lib/progress/my-device.ts: an iPad follows the iPhone's steps, as the question
+ * calls it "iPhone or iPad").
+ */
+export function platformOf(
+  userAgent: string,
+  touchPoints = typeof navigator === 'undefined' ? 0 : navigator.maxTouchPoints,
+): string | undefined {
+  return browserDevice(userAgent, touchPoints);
 }
 
 function read(): Detour[] {

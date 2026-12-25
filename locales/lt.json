@@ -133,7 +133,7 @@
     "stepsFor": "Žingsniai šiam įrenginiui: {device}",
     "other": "Ne jūsų įrenginys? Pasirinkite kitą",
     "here": "Čia buvote praėjusį kartą",
-    "remember": "Jūsų atsakymą įsiminsime šiame įrenginyje, tad kitos pamokos to nebeklaus. Pakeisti galėsite bet kurioje pamokoje.",
+    "remember": "Jūsų atsakymą įsiminsime šiame įrenginyje, tad kitos pamokos to nebeklaus. Pakeisti galėsite paspaudę „Ne jūsų įrenginys? Pasirinkite kitą“ pamokos, kuri to klausia, pradžioje.",
     "seems": "Panašu, kad šį puslapį skaitote įrenginyje: {device}.",
     "howTo": {
       "title": "Nežinote, kurį turite?",
@@ -154,7 +154,7 @@
       "done": "Štai jūsų ekrano kopija.",
       "alt": "Jūsų ekrano kopija",
       "wrong": "Tai ne paveikslėlis. Pirmiausia padarykite ekrano kopiją, tada bandykite dar kartą.",
-      "note": "Ekrano kopija rodoma tik čia. Ji niekur nesiunčiama ir neišsaugoma."
+      "note": "Kopiją matote tik jūs – ši svetainė jos niekur nesiunčia."
     },
     "tabTitle": "{site} · {n}/{total} {lesson}",
     "stepOf": "Žingsnis\u00a0{n} iš\u00a0{total}",

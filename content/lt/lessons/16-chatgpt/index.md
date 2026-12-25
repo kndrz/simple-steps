@@ -97,8 +97,8 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Rytoj šį pokalbį rasite sąraše. Pabandykite dabar. Telefone sąrašą ten atveria dvi linijos viršuje kairėje (1).
-    there: Ten atverkite pyrago pokalbį (2), parašykite „O be kiaušinių?“ (3), spauskite rodyklę (4).
+      Rytoj šį pokalbį rasite sąraše. Pabandykite dabar. Telefone sąrašą ten atidaro dvi linijos viršuje kairėje (1).
+    there: Ten atidarykite pyrago pokalbį (2), parašykite „O be kiaušinių?“ (3), spauskite rodyklę (4).
     image:
       src: media/shared/chatgpt/history.svg
       alt: Kairėje kompiuteris su chatgpt.com. 2 žymi pokalbį sąraše kairėje, 3 – laukelyje įrašytą, dar neišsiųstą tęsinį, 4 – apvalų mygtuką su rodykle. Dešinėje telefonas, 1 žymi dvi linijas viršuje kairėje.

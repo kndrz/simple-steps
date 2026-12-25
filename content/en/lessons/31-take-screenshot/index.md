@@ -1,7 +1,7 @@
 ---
 id: 31-take-screenshot
 status: published
-translatedFrom: {lang: lt, source: "e1b2ff18302b", practice: "1b488dfd1c9d"}
+translatedFrom: {lang: lt, source: "d1f808134d23", practice: "1b488dfd1c9d"}
 order: 31
 group: device
 reviewed: 2026-12-23
@@ -15,7 +15,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - On an Android phone, press the power and volume down buttons at the same time.
   - On an iPhone, press the side and volume up buttons at the same time.
-  - On a Windows computer, hold the Windows key and Shift and press S, then drag across the screen.
+  - On a Windows computer, hold down the Windows key and Shift, press S, then drag across part of the screen.
   - On a Mac, hold Control, Shift and Cmd and press 3. On a Chromebook, hold Ctrl and press the show windows key.
   - On a phone the screenshot is in your photos. On a computer, paste it with Ctrl and V (on a Mac, Cmd and V).
 explain:
@@ -59,10 +59,11 @@ steps:
     text: |
       Try it with this page.
 
-      Hold the Windows key and Shift, and press S (1). The screen goes darker. Hold the mouse button, drag across the page (2) and let go. The computer keeps the screenshot.
+      Hold down the Windows key and Shift, and press S (1). The screen goes darker. Press the mouse button at one corner of the page and, without letting go, drag to the opposite corner (2). The computer keeps the screenshot.
     image:
       src: media/shared/basics/screenshot-windows.svg
       alt: 'A keyboard and a screen. 1: the keys S, Shift and the Windows key with four squares, circled. 2: on the darker screen, an area dragged with the mouse, the pointer at its corner circled.'
+    tip: Nothing happened? Press the Print Screen key (PrtSc).
   - title: Take a screenshot
     kind: do
     only: [mac]

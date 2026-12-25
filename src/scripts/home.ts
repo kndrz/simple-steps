@@ -4,8 +4,9 @@
  * progress, by the one "next lesson" rule (src/lib/progress/state.ts › nextLessonId).
  */
 import { $, must, promoteHeading } from '../lib/client/ui';
-import { onProgressChange, progressStore } from '../lib/progress';
+import { myDevices, onProgressChange, progressStore } from '../lib/progress';
 import type { Variants } from '../lib/progress/devices';
+import { notForMine } from '../lib/progress/my-device';
 import { begun, continueHref, lessonView, nextLessonId, underWay } from '../lib/progress/state';
 import { nameOf, renderTiles, showPicture, wasAsked } from './learner';
 import { initLookBack } from './look-back';
@@ -16,6 +17,8 @@ interface LessonInfo {
   steps: number;
   /** A lesson with steps per device: each device's steps (src/lib/progress/devices.ts). */
   variants?: Variants;
+  /** The devices it is for, when not every device. */
+  platforms?: string[];
   /** Its tasks: the steps with the tick (src/lib/progress/state.ts counts them). */
   ticks: number[];
   /** Questions at the end (practice.yaml `check:`): "Continue" opens them once every step is done. */
@@ -71,7 +74,10 @@ if (root) {
       if (tick) tick.hidden = byId.get(link.dataset.homeLesson ?? '')?.status.state !== 'finished';
     }
     // The one "next lesson" rule, the same as the lesson lists' marker and the end of a lesson.
-    const nextId = nextLessonId(walk, progress, (id) => byId.get(id)?.status.state === 'finished');
+    // Not for the learner's devices (a phone-only lesson on a laptop): passed over (my-device.ts).
+    const mine = myDevices().get(store.activeProfile().id);
+    const skip = (id: string) => notForMine(byId.get(id)?.platforms, mine);
+    const nextId = nextLessonId(walk, progress, (id) => byId.get(id)?.status.state === 'finished', undefined, skip);
     const next = nextId === undefined ? undefined : byId.get(nextId);
     if (next && underWay(next.status.state)) {
       // Counted over the learner's device; not known from the steps seen: the lesson asks for it.
