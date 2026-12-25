@@ -15,10 +15,13 @@ export function initDeviceFit() {
   if (!nav || !list) return;
 
   const place = () => {
+    // Scrolled down (turning the phone does it): the list stays put rather than jumping under a finger.
+    if (window.scrollY > 1) return;
     list.style.removeProperty('margin-top');
-    // Back not stuck to the foot (a short screen, very big text): it waits at the end, nothing to fit.
-    if (getComputedStyle(nav).position !== 'sticky' || window.scrollY > 1) return;
-    const edge = nav.getBoundingClientRect().top;
+    const bar = nav.getBoundingClientRect();
+    // Back not at the foot of the screen (very big text): it waits after the list, nothing to fit.
+    if (bar.bottom < window.innerHeight - 1) return;
+    const edge = bar.top;
     for (const key of list.querySelectorAll<HTMLElement>('.device-choice')) {
       const box = key.getBoundingClientRect();
       if (box.top >= edge - 0.5 || box.bottom <= edge + 0.5) continue;
@@ -33,10 +36,7 @@ export function initDeviceFit() {
 
   place();
   void document.fonts?.ready.then(place);
-  let width = window.innerWidth;
-  window.addEventListener('resize', () => {
-    if (Math.abs(window.innerWidth - width) < 1 && window.scrollY > 1) return;
-    width = window.innerWidth;
-    place();
-  });
+  window.addEventListener('resize', place);
+  // Bigger text or a late font changes the keys' height without a resize; margins don't, so no loop.
+  new ResizeObserver(() => place()).observe(list);
 }
