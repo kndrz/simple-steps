@@ -735,7 +735,7 @@ export function taskStates(t: TryIt): string[] {
  * Items on view while a `tap` task is asked that a beginner presses by mistake, found by the
  * screen's structure alone (never by a list of words): one marked as an ad (`ad:`), and one that
  * looks like the target (the same icon). Not the targets themselves. Each needs `wrong:` words of
- * its own (lessons:check, rule practice): "Not there yet." alone does not say what gave it away.
+ * its own (lessons:check, rule practice): "Not there. Try again." alone does not say what gave it away.
  */
 export function traps(t: TryIt, task: number): { id: string; why: 'ad' | 'look-alike' }[] {
   const asked = t.tasks[task];
