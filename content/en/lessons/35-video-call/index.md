@@ -31,7 +31,7 @@
 # The pictures are drawings without words, shared by all languages (media/shared/calls/, media/shared/phone/).
 id: 35-video-call
 status: published
-translatedFrom: {lang: lt, source: "a216436cd33f", practice: "7867e1910378"}
+translatedFrom: {lang: lt, source: "9c3baf2406e8", practice: "7867e1910378"}
 order: 115
 group: talk
 reviewed: 2026-12-24
@@ -69,11 +69,12 @@ steps:
     image:
       src: media/shared/calls/in-call.svg
       alt: 'A video call on a phone, a small picture of you in the corner. Enlarged on the right, the bottom row: 1 a video camera, 2 a microphone, 3 two arrows in a circle, 4 a red button with a handset.'
-    tip: Cannot see the signs? Press the screen and they come back. In your app they may stand in another place, but the small drawings are the same.
+    tip: Cannot see the signs? Tap the screen and they come back. In your app they may stand in another place, but the small drawings are the same.
   - title: Write first
     kind: do
     away: true
-    text: Copy the question. Open your chat with the person in the app you already use to write to them (Messenger, WhatsApp or another). Hold a finger in the box, press **Paste** and send it.
+    text: |
+      Open your chat with the person in the app you already use to write to them (Messenger, WhatsApp or another). Write this question and send it. Reading on your phone? Copy the question, hold a finger in the box and press **Paste**.
     prompt: Can I video call you now?
     image:
       src: media/shared/phone/paste.svg
