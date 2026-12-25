@@ -17,9 +17,9 @@ check:
         why: Nereikia. Užtenka pakeisti priminimo laiką.
       - text: Nieko, kaip nors suspėsiu.
         why: Nesuspėsite – kelionė ilgesnė.
-      - text: Pakeičiu priminimą į anksčiau.
+      - text: Nustatau priminimą anksčiau.
         right: true
-        why: Pavyzdžiui, prieš 2 valandas.
+        why: Pavyzdžiui, prieš 2 valandas, kad suspėtumėte.
   - question: Vizitas pas odontologą atšauktas. Kas lieka kalendoriuje?
     answers:
       - text: Jis išsitrina pats.
@@ -27,5 +27,5 @@ check:
       - text: Įrašas lieka, kol jo neištrinsite.
         right: true
         why: Atidarykite jį ir ištrinkite, kad telefonas veltui nepriminėtų.
-      - text: Įrašas virsta kitu vizitu.
-        why: Ne. Įrašas niekur nedingsta ir nesikeičia.
+      - text: Telefonas pats paklaus, ar jį ištrinti.
+        why: Neklaus. Telefonas nežino, kad vizitas atšauktas.
