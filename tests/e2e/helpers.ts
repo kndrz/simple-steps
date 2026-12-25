@@ -96,6 +96,34 @@ export function phoneTaskComeBackPages(): string[] {
     });
 }
 
+/**
+ * The steps of a device's own path (`lessons/<id>/<device>/<n>/`) with the come-back card, each with
+ * the path its card names (ComeBack.astro › path): `android`, `iphone` or `computer`.
+ */
+export function devicePathComeBackPages(): { page: string; path: string }[] {
+  const folders = (dir: string) =>
+    readdirSync(dir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+      .sort();
+  if (!existsSync('dist/lessons')) return [];
+  return folders('dist/lessons').flatMap((id) =>
+    folders(`dist/lessons/${id}`)
+      .filter((device) => !/^\d+$/.test(device))
+      .flatMap((device) =>
+        // A device's steps keep the lesson's numbers, so some are missing (lesson 23 on Windows: 1, 2, 3, 5, …).
+        folders(`dist/lessons/${id}/${device}`)
+          .filter((n) => /^\d+$/.test(n))
+          .sort((a, b) => Number(a) - Number(b))
+          .flatMap((n) => {
+            const card = readFileSync(`dist/lessons/${id}/${device}/${n}/index.html`, 'utf8').match(/<div class="come-back"[^>]*>/)?.[0];
+            const path = card?.match(/data-path="([a-z]+)"/)?.[1];
+            return path ? [{ page: `lessons/${id}/${device}/${n}/`, path }] : [];
+          }),
+      ),
+  );
+}
+
 /** Number of the first step of the guide lesson that has the wanted part (found in the built pages). */
 export function guideStepWith(marker: string): number {
   for (let n = 1; ; n++) {

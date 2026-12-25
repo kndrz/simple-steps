@@ -38,7 +38,7 @@ import { variantsOf } from '../lib/progress/devices';
 import { isStaySafe } from '../lib/progress/look-back';
 import { jsonForScript } from '../lib/safe-json';
 import { ticksOf } from '../lib/schema';
-import { localeHref } from '../lib/urls';
+import { lessonsAt, localeHref } from '../lib/urls';
 
 interface Props {
   lesson: LocalizedLesson;
@@ -76,7 +76,7 @@ const backOn = variants ? Object.fromEntries(walks.map((w) => [w.device, lastSte
 ---
 <Base lang={lang} title={`${t('check.title')}: ${f(lesson.data.title)}`} contentLang={lesson.lang} kind="player" status={lesson.data.status}>
   <header slot="header" class="player-bar" data-squeeze-row>
-    <a class="button button-secondary button-small" href={localeHref(lang, 'lessons')} data-squeeze-label="1">
+    <a class="button button-secondary button-small" href={lessonsAt(lang, lesson.slug)} data-squeeze-label="1">
       <BookOpen class="icon" /><span class="key-label">{t('nav.lessons')}</span>
     </a>
     <div class="player-bar-stones" data-squeeze-skip>

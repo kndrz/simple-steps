@@ -13,10 +13,12 @@
 # - Both phones join a known network by themselves (the same pages).
 # Translating: take the words in your language from the same help pages (?hl=<code> for Google,
 # support.apple.com/<lang>-<country>/ for Apple).
+# Step 1: keep "SSID", "WLAN", "Password" and "Key" as stickers print them (usually in English); if your language
+# is not English, add that they are often written in English.
 # All pictures are wordless drawings shared by every language (media/shared/wifi/).
 id: 37-connect-wifi
 status: published
-translatedFrom: {lang: lt, source: "f271c50ac8d9", practice: "e5915f743982"}
+translatedFrom: {lang: lt, source: "027092557e9f", practice: "5827a242a5c3"}
 order: 105
 group: device
 reviewed: 2026-12-24
@@ -28,29 +30,30 @@ level: everyday
 teaches: [connect-wifi]
 platforms: [android, iphone]
 short:
-  - At home, the network's name and password are often on a sticker on the internet box. As a guest, ask your hosts.
-  - On an Android phone, open **Settings**, press the magnifier, type Wi-Fi and open the line **Wi-Fi**.
+  - At home, the network's name and password are often on a sticker on the router (the internet box). As a guest, ask your hosts.
+  - On an Android phone, open **Settings**, press the magnifier, type Wi-Fi and press the first line **Wi-Fi**.
   - On an iPhone, open **Settings** and press **Wi-Fi**.
   - Press the network's name and type the password.
-  - A fan sign in the corner of the screen? You are connected. Next time, the phone connects by itself.
+  - A Wi-Fi sign, a few curved lines, at the top of the screen? Then you are connected. Next time, the phone connects by itself.
 steps:
   - title: Find the name and password
     kind: read
-    text: They are often on the internet box's sticker, by a fan (1) and a key (2). As a guest, ask your hosts.
+    text: Look on the sticker on your router (the internet box). The name (1) is often marked “SSID” or “WLAN”, the password (2) “Password” or “Key”. As a guest, ask your hosts.
     image:
       src: media/shared/wifi/router-label.svg
-      alt: 'An internet box with two aerials, and its sticker enlarged. 1: the line with a fan sign, the network name. 2: the line with a key sign, the password.'
+      alt: 'A router with two aerials, and its sticker enlarged. 1: the line with the Wi-Fi sign, the network name. 2: the line with a key sign, the password.'
+    tip: 'Some stickers show signs instead of words: the Wi-Fi curves by the name and a key by the password.'
   - title: Open the Wi-Fi list
     kind: do
     only: [android]
     away: true
-    text: Open **Settings** and press the magnifier (1). Type Wi-Fi and open **Wi-Fi** (2).
+    text: Open **Settings** and press the magnifier (1). Type Wi-Fi and press the first line **Wi-Fi** (2).
     image:
       src: media/shared/wifi/android-open.svg
-      alt: 'Two phones. 1: at the top of Settings, the search box with a magnifier, circled. 2: in the search results, the line with a fan sign, circled.'
+      alt: 'Two phones. 1: at the top of Settings, the search box with a magnifier, circled. 2: in the search results, the line with the Wi-Fi sign, circled.'
       marked: [magnifier, Wi-Fi]
       unmarked: {Settings: earlier}
-    tip: Wi-Fi is off? Switch on the switch at the top of the list.
+    tip: Wi-Fi is off? Turn on the switch at the top of the list.
   - title: Open the Wi-Fi list
     kind: do
     only: [iphone]
@@ -58,15 +61,15 @@ steps:
     text: Open **Settings** and press **Wi-Fi** (1).
     image:
       src: media/shared/wifi/iphone-open.svg
-      alt: 'The iPhone''s Settings. 1: the line with a fan sign, circled. On the right, the same line enlarged.'
+      alt: 'The iPhone''s Settings. 1: the line with the Wi-Fi sign, circled. On the right, the same line enlarged.'
       marked: [Wi-Fi]
       unmarked: {Settings: earlier}
-    tip: Wi-Fi is off? Switch on the switch at the top of the list.
+    tip: Wi-Fi is off? Turn on the switch at the top of the list.
   - title: Join the network
     kind: do
     only: [android]
     away: true
-    text: Press your network (1), type the password (2) and press **Connect** (3).
+    text: Press your network (1), the same name as on the sticker. A lock next to it means it needs a password. Type it (2) and press **Connect** (3).
     image:
       src: media/shared/wifi/android-join.svg
       alt: 'Two phones. 1: in the list of networks, the first network with a lock sign, circled. 2: in the window that opens, the password box, circled. 3: the dark button under it, circled.'
@@ -76,7 +79,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Press your network (1), type the password (2) and press the word at the top right (3).
+    text: Press your network (1), the same name as on the sticker. A lock next to it means it needs a password. Type it (2) and press Join at the top right (3).
     image:
       src: media/shared/wifi/iphone-join.svg
       alt: 'Two iPhone screens. 1: in the list of networks, the first network with a lock sign, circled. 2: the password box, circled. 3: the word at the top right, circled.'
@@ -84,10 +87,10 @@ steps:
   - title: Look for the sign
     kind: do
     away: true
-    text: A fan sign in the corner of the screen? You are connected. Next time, the phone connects by itself.
+    text: A Wi-Fi sign, a few curved lines, at the top of the screen? Then you are connected. Next time, the phone connects by itself.
     image:
       src: media/shared/wifi/done.svg
-      alt: A list of networks on a phone, a blue tick next to the first one. The fan sign in the corner of the screen is circled. On the right, it is enlarged.
+      alt: A list of networks on a phone, a blue tick next to the first one. The Wi-Fi sign at the top of the screen is circled. On the right, it is enlarged.
     tip: No sign, but a tick next to the name in the list? Then you are connected. On some phones the sign is small.
 ---
 At a friend's or in a hotel it works the same: ask for the network's name and password.

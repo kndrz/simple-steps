@@ -1,3 +1,3 @@
-section: Fixed
+section: Changed
 
-**No "keep this lesson open" card over a phone's step on a computer.** The phone steps of a lesson for every device (picked at the device question) no longer show the come-back card when read on a computer, as lessons for phones only already did.
+**The come-back card is tighter on a 360px phone**: less padding and a closer title, and its keys keep their own margin.

@@ -238,7 +238,10 @@ word next to them is the name.
 ## Screens
 
 **Player** (`/lessons/<id>/<n>/`), the core:
-- Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). No site menu here. On a
+- Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). "Lessons", like "Back to all
+  lessons" at the end of a lesson and on its questions, opens the list at this lesson's card, its
+  "Continue" in sight (`lessonsAt`; journey audit 2026-12-24: the list is 26 phone screens long);
+  a card taller than the screen scrolls on to its key, its title above the edge. No site menu here. On a
   laptop (from 992px) the stones stand between the two keys, like an app's progress bar, and the
   words' column starts with the lesson's name and "Step 3 of 8" (`tests/e2e/look.spec.ts`). The
   laptop layout follows the step's room in rem (45.6rem, a container query), not the screen's width:
@@ -273,7 +276,9 @@ word next to them is the name.
   language's own way), and stays down while open. Inside: both ways between the tabs in full,
   "Show me how to switch tabs" and the tip. "If you opened another app: …" stands in sight after
   the step's words and its warning (look round 5, the outside review of clarity round 4: folded, a
-  learner already in the mail app had no way back on view; decision 008's "watch" item). One level only: "Show
+  learner already in the mail app had no way back on view; decision 008's "watch" item), on the
+  first step of the lesson that involves another app; on its later ones it waits in "Stuck?" (journey
+  audit 2026-12-24: word for word on lesson 34's steps 2 to 5, it only pushed the picture down). One level only: "Show
   me how" opens a sheet over the step, never a second fold. It opens without JavaScript and by
   keyboard, and nothing leaves the page (`tests/e2e/step-extra.spec.ts`). About half of a step's
   words were lines the site adds: lesson 1 step 7 on a 390px phone went from 115 visible words
@@ -320,9 +325,9 @@ word next to them is the name.
   **Not the Do block** (the step's own action: the way to a skill, Copy, Open with lines 3 and 4,
   the box to paste into, the screenshot to pick): it stays where the words leave it, and a key of
   it cut by Back / Next says "there is more". Moved whole under them it left a screen that looked
-  finished, and learners pressed Next past the task (live review 2026-12-24). On a laptop only, a
-  read line under the Open key (the cookie line, lines 3 and 4) may wait whole under the keys so
-  their edge never runs through its letters; on a phone those lines never move. A key that turns
+  finished, and learners pressed Next past the task (live review 2026-12-24). A read line under the
+  Open key (the cookie line, lines 3 and 4) may wait whole under the keys so their edge never runs
+  through its letters (round 9); after **Copy** it comes back up next to its key. A key that turns
   amber comes into sight: after **Copy** the step scrolls so the Open key, line 3 and line 4 stand
   above Back / Next (`fold.spec.ts` at 320 × 568, 360 × 640 and 412 × 760, also with the text 1.3
   times bigger). Browser Back to a step shows its tick as
@@ -436,10 +441,12 @@ word next to them is the name.
   empty top of the practice showed above Back / Next). The practice comes first, as after "Start
   here"; the card is read on the way to the real task (`src/components/ComeBack.astro`, fold and
   come-back tests at 320 to 412px with the card open). Never in lesson 0; hidden without
-  JavaScript (`tests/e2e/come-back.spec.ts`). Never on a computer for a step done on a phone: a
-  lesson or step for phones only, or a phone's own steps of a lesson for every device (`/android/…`,
-  picked at the device question); the lesson stays open on the computer by itself (lesson 65 walk,
-  2026-12-25; a test at 1366 × 768). Tight on every screen (round 3: 196 to 230px on a
+  JavaScript (`tests/e2e/come-back.spec.ts`). Only on the device the task is done on: on a
+  computer, a phone task shows none; on a device's own steps (`/android/…`, `/windows/…`), only that
+  device shows it, an iPad on the iPhone's ("iPhone or iPad"). Read on another device, the lesson
+  stays open where it is (2026-12-25 walk of main: lessons 23 and 25 showed it to a phone on their
+  Windows steps).
+  Tight on every screen (round 3: 196 to 230px on a
   laptop, 160px now beside a picture); where the step's head runs across the page (no picture) on a
   laptop its keys stand right of its words, one band about 95px tall. Its keys are
   64px like any key on a laptop, 56px in the phone's one column (like a small key, so the picture
@@ -460,7 +467,12 @@ word next to them is the name.
   page title's 48px: on a 1280 × 800 laptop every step's title and the first line of its text
   stand above Back / Next, in every language, and on at least 88% of the steps the whole text does
   (`tests/e2e/fold.spec.ts`; round 2: 67 of 161 steps ran under the keys, now 10 in Lithuanian, 2
-  in English, the come-back card closed); tips and the tick may follow under them.
+  in English, the come-back card closed); tips and the tick may follow under them. While the
+  step's words, keys, card or picture run on under Back / Next, a quiet line stands over them, "↓ More
+  below: scroll down" (`player.moreBelow`, `src/scripts/more-below.ts`), and goes once the end is
+  in sight: in a column beside the picture a cut line looks like the end of the step (walk round
+  11: lesson 38 ended at a comma at 1366 × 768, the way back unseen under the keys). Not a key, and
+  screen readers skip it; a phone fits its first screen itself and is scrolled by habit.
 - **Back / Next never cut a control in two** (WCAG 2.5.8): a link in the step's text, the come-back
   card's keys, an Open key and way back under the title, the zoom key, help, the tick and each part
   of Try it. The Do block is the one exception: never moved, it may stand cut (see "Back / Next
@@ -801,7 +813,7 @@ only the tasks that come back, and the task's words follow one plain line in the
 count: "This task comes back once, so it sticks." (with a `variant:`, "This task comes back once,
 with another example."). No blame and no number of mistakes. The screen is as it was when the task
 was first asked (the switch off again, the search box empty), or the variant's own screen when it
-changes the screen's words (lesson 22: the ad second in the list); the hint is one press away and
+changes the screen's words (the search practice: the ad second in the list); the hint is one press away and
 rings nothing by itself. Missed again, it does not come back a third time. What the task done again
 changed stays at the end (the recipe opened the second time). Kept in memory only.
 

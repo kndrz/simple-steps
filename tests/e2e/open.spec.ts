@@ -30,6 +30,15 @@ interface OpenStep {
   order?: number;
 }
 
+/**
+ * An `open:` as the build shows it: one with `site:` opens the country's own website where
+ * site.config.yaml › countrySites has it (src/lib/lesson-versions.ts › withCountrySites).
+ */
+function asBuilt(open: any): any {
+  const own = typeof open === 'object' && open?.site ? config.countrySites?.[open.site as 'doctorBooking'] : undefined;
+  return own ? { url: own.url, label: own.label, name: own.name } : open;
+}
+
 /** Every built step page whose step has `open:`, with what the lesson says it opens. */
 function openSteps(): OpenStep[] {
   const found: OpenStep[] = [];
@@ -47,6 +56,7 @@ function openSteps(): OpenStep[] {
     }
     const step = parse(source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '')?.steps?.[Number(m[2]) - 1];
     if (!step?.open) continue;
+    step.open = asBuilt(step.open);
     const url: string = typeof step.open === 'string' ? step.open : step.open.url;
     const address: string = (typeof step.open === 'string' ? undefined : step.open.label) ?? new URL(url).hostname.replace(/^www\./, '');
     const name: string | undefined = typeof step.open === 'string' ? undefined : step.open.name;
@@ -105,13 +115,11 @@ test("every step with open: has its key: the step's url in a new tab, its words 
     const moved = await key.evaluate((a, doBlock) => {
       const block = a.closest<HTMLElement>(doBlock);
       if (!block) return null;
-      // The block or any part of it (review of the player round); a laptop's read lines under the
+      // The block or any part of it (review of the player round); the read lines under the
       // key may wait whole under the keys (src/scripts/fit.ts › DO_LINES).
       return (
         [block, ...block.querySelectorAll<HTMLElement>('*')].find(
-          (b) =>
-            b.style.marginTop &&
-            !(!matchMedia('(max-width: 39.99em)').matches && b.matches('.open-site > :is(.open-cookies, .open-then, .open-back)')),
+          (b) => b.style.marginTop && !b.matches('.open-site > :is(.open-cookies, .open-then, .open-back)'),
         )?.style.marginTop || 'no'
       );
     }, DO_BLOCK);
@@ -225,7 +233,7 @@ function openCovers(): OpenStep[] {
     } catch {
       continue;
     }
-    const open = parse(source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '')?.open;
+    const open = asBuilt(parse(source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '')?.open);
     if (!open) continue;
     const url: string = typeof open === 'string' ? open : open.url;
     const address: string = (typeof open === 'string' ? undefined : open.label) ?? new URL(url).hostname.replace(/^www\./, '');

@@ -1,0 +1,20 @@
+# The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
+check:
+  - question: 'Žinutė iš nežinomo numerio: „Jūsų banko programėlė pasikeitė. Atidarykite nuorodą ir pridėkite ją prie pradžios ekrano.“ Ką darote?'
+    answers:
+      - text: Nuorodos neatidarau. Banką atsidarau tik jo programėle arba adresu, kurį įrašau pats.
+        right: true
+        why: Taip sukčiai bando, kad jų netikra svetainė atrodytų kaip banko programėlė jūsų telefone.
+      - text: Atidarau ir pridedu – ženklas tik nuoroda, nieko blogo.
+        why: Ženklas vestų į sukčių svetainę, ir kiekvieną kartą jūs ten įrašytumėte savo duomenis.
+      - text: Pridedu, bet prisijungdamas patikrinu, ar puslapis panašus į banko.
+        why: Netikras puslapis dažnai atrodo lygiai taip pat. Nuorodos iš žinutės bankui nenaudokite.
+  - question: Pridėjote ženklą, bet pradžios ekrane jo nematote. Kur jis greičiausiai yra?
+    answers:
+      - text: Paskutiniame pradžios ekrano puslapyje – reikia perbraukti į kairę.
+        right: true
+        why: Telefonas naują ženklą deda į pirmą laisvą vietą, dažnai paskutiniame puslapyje.
+      - text: Niekur – reikia įsidiegti programėlę iš parduotuvės.
+        why: Ne, ženklas atsiranda be parduotuvės. Jis tik atveria svetainę.
+      - text: Naršyklės skirtukų sąraše.
+        why: Ten – atverti puslapiai, ne ženklai. Ženklas yra pradžios ekrane.

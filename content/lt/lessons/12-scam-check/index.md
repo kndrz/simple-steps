@@ -96,10 +96,7 @@ steps:
     kind: do
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      Raskite keistą žinutę ir padarykite ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
-
-      Tokios žinutės dabar neturite? Praleiskite šį žingsnį.
+    text: Padarykite keistos žinutės ekrano kopiją, be kodų ir slaptažodžių. Tokios neturite? Praleiskite šį žingsnį.
     prompt: Ar tai sukčiai? Kas čia įtartina ir ką man daryti?
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ir kopiją. Įklijuokite klausimą, tada rodyklę.
     image:
@@ -112,10 +109,7 @@ steps:
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      Raskite keistą žinutę ir padarykite ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
-
-      Tokios žinutės dabar neturite? Praleiskite šį žingsnį.
+    text: Padarykite keistos žinutės ekrano kopiją, be kodų ir slaptažodžių. Tokios neturite? Praleiskite šį žingsnį.
     prompt: Ar tai sukčiai? Kas čia įtartina ir ką man daryti?
     there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), kopiją. Įklijuokite klausimą, tada rodyklę.
     image:

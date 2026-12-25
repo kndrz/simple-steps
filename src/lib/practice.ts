@@ -206,7 +206,7 @@ const phoneHomeWords = z.object({
  * tabs: a browser with two or three tabs, each a page of its own, and the way between them in one
  * of four forms (`form:`): `strip`, the tabs in a row along the top of a computer's window (a tab
  * is pressed there); `square-top` and `square-bottom`, a phone's square key at the top (Android's
- * Chrome) or in the bar at the bottom (Chrome, Firefox and Edge on an iPhone) that shows the open
+ * Chrome) or in the row of buttons at the bottom (Chrome, Firefox and Edge on an iPhone; the address stays at the top) that shows the open
  * tabs side by side (state `grid`); `menu`, Safari's ⋯ key at the bottom, its menu (state `menu`)
  * with the row `all-tabs` (its words: `allTabs`), then the grid. The first tab is this website: it
  * carries the site's own icon; the others carry a globe. No logos, no real page.

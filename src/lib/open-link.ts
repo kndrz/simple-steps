@@ -8,6 +8,8 @@
  *   open: https://gmail.com                                  the key says "Open gmail.com"
  *   open: {url: https://lt.wikipedia.org, label: wikipedia.org}   another address on the key
  *   open: {url: https://gmail.com, name: Gmail}              the site's name in the way back
+ *   open: {url: https://www.google.com, name: Google, site: doctorBooking}
+ *                     the country's own site when site.config.yaml › countrySites has it (src/lib/schema.ts)
  *
  * The site's name (`name:`, else the address on the key) is how the steps after the key call the
  * tab the key opened: "Switch to the Gmail tab: press ② and choose it" (src/lib/come-back.ts ›
@@ -17,7 +19,7 @@
  */
 
 /** `open:` as a lesson writes it. */
-export type OpenField = string | { url: string; label?: string; name?: string };
+export type OpenField = string | { url: string; label?: string; name?: string; site?: string };
 
 /** What the player needs: where the key goes and the address it shows. */
 export interface OpenLink {

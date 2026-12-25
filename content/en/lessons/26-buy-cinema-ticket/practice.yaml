@@ -123,8 +123,8 @@ check:
         why: AI sees the same screen as you and names one button.
       - text: I press every button in turn.
         why: That can take you the wrong way, or even pay. Better ask AI with a screenshot.
-      - text: I close the page. It must be too hard for me.
-        why: Websites are confusing for everybody. A screenshot and one question are enough.
+      - text: I close the page and try again later, when I have more time.
+        why: Next time the page is just as confusing. Right now, a screenshot and one question are enough.
   - question: The payment page opened, and it shows your card number. You do not know what to press. What do you do?
     image:
       src: media/shared/tickets/pay.svg

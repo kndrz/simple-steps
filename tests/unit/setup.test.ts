@@ -89,6 +89,17 @@ describe('setup', () => {
     expect(parseConfig(applySetup(parseDocument(shipped), spain).toString()).allowUnverified).toBe(false);
   });
 
+  it("a new site keeps none of the old site's country websites (countrySites)", () => {
+    const withSites = `${shipped.replace(/^countrySites:[\s\S]*?(?=^\S|(?![\s\S]))/m, '')}\ncountrySites:\n  doctorBooking: {url: https://booking.example, name: Booking}\n`;
+    expect(parseConfig(withSites).countrySites.doctorBooking?.name).toBe('Booking');
+    const fresh = applySetup(parseDocument(withSites), spain).toString();
+    expect(fresh).not.toContain('booking.example');
+    expect(parseConfig(fresh).countrySites).toEqual({});
+    // The same site again (a new domain, say) keeps them.
+    const again = applySetup(parseDocument(withSites.replace(/^siteId: .*$/m, `siteId: ${spain.siteId}`)), spain).toString();
+    expect(parseConfig(again).countrySites.doctorBooking?.url).toBe('https://booking.example');
+  });
+
   it('a new site keeps none of the old names: its other languages start from its own name', () => {
     const fixture = 'tests/fixtures/config/upstream.site.config.yaml';
     const setup = (...args: string[]) =>
