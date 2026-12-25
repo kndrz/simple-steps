@@ -33,7 +33,7 @@ steps:
   - title: Atverkite papildymą
     kind: do
     away: true
-    text: Atverkite savo telefono operatoriaus svetainę ar programėlę. Paspauskite didelį papildymo mygtuką su telefono ženklu (1).
+    text: Atverkite savo telefono operatoriaus svetainę ar programėlę. Paspauskite didelį mygtuką „Papildyti“ (1).
     image:
       src: media/shared/topup/topup-open.svg
       alt: Operatoriaus svetainė telefone. 1 – apibrėžtas mėlynas mygtukas su telefono ir pliuso ženklais.
@@ -45,7 +45,7 @@ steps:
     image:
       src: media/shared/topup/topup-form.svg
       alt: 'Papildymo forma telefone. 1 – apibrėžtas numerio laukelis su telefono ženklu. 2 – trijose sumose 5, 10 ir 20 apibrėžta mėlyna 10. 3 – apačioje apibrėžtas žalias mygtukas.'
-    tip: Pildote kito žmogaus telefoną? Numerį nusikopijuokite iš jo žinutės, ne iš atminties. Pinigų, nusiųstų kitu numeriu, atgauti nepavyks.
+    tip: Pildote kito žmogaus telefoną? Numerį nusikopijuokite iš jo žinutės, ne iš atminties. Pinigų, nusiųstų kitu numeriu, atgauti gali nepavykti.
   - title: Sumokėkite
     kind: do
     sensitive: true
@@ -54,6 +54,6 @@ steps:
     image:
       src: media/shared/topup/topup-pay.svg
       alt: 'Du telefonai. 1 – tarp keturių bankų ženklų apibrėžtas pirmasis. 2 – kitame ekrane apibrėžta didelė žalia varnelė.'
-    warning: Nepažįstamas žmogus žinute prašo skubiai papildyti jo telefoną? Tai sukčiai – nemokėkite.
+    warning: Žinutė iš nežinomo numerio prašo skubiai papildyti telefoną, net jei rašo „vaikas“? Nemokėkite – paskambinkite tikru numeriu.
 ---
 Kai kuriuos papildymus galite atlikti ir savo banko programėlėje – ieškokite mokėjimų skiltyje.

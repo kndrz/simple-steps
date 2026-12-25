@@ -7,7 +7,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/topup/*.svg); amounts are plain numbers.
 id: 74-top-up
 status: published
-translatedFrom: {lang: lt, source: "813a6d2daed8", practice: "fd53342988f7"}
+translatedFrom: {lang: lt, source: "96dc89240737", practice: "fd53342988f7"}
 order: 303
 group: services
 reviewed: 2026-12-25
@@ -34,7 +34,7 @@ steps:
   - title: Open the top-up
     kind: do
     away: true
-    text: Open your phone provider's website or app. Press the big top-up key with a phone sign (1).
+    text: Open your phone provider's website or app. Press the big “Top up” key (1).
     image:
       src: media/shared/topup/topup-open.svg
       alt: A provider's website on a phone. 1, a blue key with a phone and a plus sign, outlined.
@@ -46,7 +46,7 @@ steps:
     image:
       src: media/shared/topup/topup-form.svg
       alt: 'A top-up form on a phone. 1, the number box with a phone sign, outlined. 2, of three amounts, 5, 10 and 20, the blue 10, outlined. 3, at the bottom, a green key, outlined.'
-    tip: Topping up someone else's phone? Copy the number from their message, not from memory. Money sent to the wrong number doesn't come back.
+    tip: Topping up someone else's phone? Copy the number from their message, not from memory. Money sent to the wrong number may not come back.
   - title: Pay
     kind: do
     sensitive: true
@@ -55,6 +55,6 @@ steps:
     image:
       src: media/shared/topup/topup-pay.svg
       alt: 'Two phones. 1, of four bank signs, the first one, outlined. 2, on the next screen, a big green tick, outlined.'
-    warning: A stranger texts you to top up their phone, quickly? It's a scam; don't pay.
+    warning: An unknown number asks you to top up a phone fast, even if it says it's your child? Don't pay; call their real number.
 ---
 Some top-ups also work in your bank's app; look in its payments.
