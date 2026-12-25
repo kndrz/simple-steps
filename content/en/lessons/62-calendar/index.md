@@ -17,7 +17,7 @@ status: published
 order: 113
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "62bf6f20f6e5", practice: "ef07cef2c167"}
+translatedFrom: {lang: lt, source: "207c03b04803", practice: "2589e239cbad"}
 title: Put an appointment in your phone's calendar
 summary: A doctor's appointment, or a tradesperson coming round? Put it in the calendar, and the phone reminds you in good time.
 minutes: 4
@@ -57,7 +57,7 @@ steps:
       src: media/shared/calendar/calendar-save-android.svg
       alt: 'Two phones showing the event form. 1: the title field is ringed. 2: the day and time lines are ringed. 3: the blue button in the top right is ringed.'
       marked: [Save]
-    tip: The phone reminds you 30 minutes before, unless you change it. Want it earlier? Press the line with the bell and choose another time.
+    tip: Google Calendar reminds you 30 minutes before, unless you change it. Want it earlier? Press the line with the bell and choose another time. Saved a test appointment? Open it and delete it.
   - title: Create an event
     kind: do
     only: [iphone]
@@ -71,11 +71,11 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Press the start and end lines and set the day and the time (1). In the top right, press the tick (2).
+    text: Press the start and end lines and set the day and the time (1). Press the line with the bell, “Alert”, and choose, for example, 1 hour before. Then, in the top right, press the tick (2).
     image:
       src: media/shared/calendar/calendar-save-iphone.svg
       alt: 'An iPhone screen showing the event form. 1: the day and time lines are ringed. 2: the blue tick in the top right is ringed.'
       marked: [tick]
-    tip: Want a reminder? Before you save, press “Alert” and choose, for example, 1 hour before.
+    tip: You see the word “Add” instead of a tick? Press it. Saved a test appointment? Open it and delete it.
 ---
 Appointment cancelled? Open it in the calendar and delete it. Got a text with the appointment time? Often you can press the date in the message, and the phone offers to add it to the calendar.
