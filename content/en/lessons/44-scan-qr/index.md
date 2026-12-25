@@ -15,7 +15,7 @@
 # example.com is an example address.
 id: 44-scan-qr
 status: published
-translatedFrom: {lang: lt, source: "4567036c590b", practice: "c6fe9eb162ba"}
+translatedFrom: {lang: lt, source: "2d4a261476eb", practice: "c6fe9eb162ba"}
 order: 120
 group: device
 reviewed: 2026-12-24
@@ -42,6 +42,7 @@ steps:
   - title: Aim the camera
     kind: do
     away: true
+    practiceCode: true
     text: |
       Open the app with the camera sign (“Camera”). Find a QR code on a package, a receipt or a poster. Aim the phone at it so the whole code shows on the screen (1). No need to take a photo.
 
