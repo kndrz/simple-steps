@@ -9,13 +9,13 @@ The rule this serves: "Button names in the text are what that language's screen 
 ([LESSONS.md](LESSONS.md), translator checklist). A fork adds its own language's column and
 sources. The method stays the same.
 
-Last checked: 2026-12-24.
+Last checked: 2026-12-25.
 
 ## Confidence
 
 | Level | Meaning |
 |---|---|
-| **high** | Read from the system's own string files for that version (iOS: [applelocalization.com](https://applelocalization.com), which lists every string of an iOS build; AOSP: `values-lt/strings.xml` on android.googlesource.com). Or the maker's help page in that language names it for current devices. |
+| **high** | Read from the system's own string files for that version (iOS: [applelocalization.com](https://applelocalization.com), a third-party index, but what it shows is the iOS build's own strings, by bundle and key, so anyone can look a row up again; AOSP: `values-lt/strings.xml` on android.googlesource.com). Or the maker's help page in that language names it for current devices. |
 | **medium** | The maker's help page names it, but the page is older or gives no system version, or the label can change from one maker to another. Fine to use. Keep the step teaching the place as well as the word. |
 | **low** | Only a reviewer's memory or a third-party site. Never use it alone in a step: teach the place or the icon instead, and list it under [Still to check](#still-to-check). |
 
