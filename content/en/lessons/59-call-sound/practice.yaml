@@ -4,17 +4,17 @@
 check:
   - question: You're on the phone in a noisy street and can barely hear the other person. What do you do first?
     answers:
-      - text: I press the volume up button during the call.
+      - text: I press volume up during the call.
         right: true
         why: Their voice gets louder at once.
-      - text: I hang up and call back later.
+      - text: I hang up and call back from somewhere quieter.
         why: You can, but try turning it up first.
       - text: I ask them to shout.
         why: Pressing the volume button is easier.
   - question: You're fixing a bike and want to talk with your hands free. What do you switch on?
     answers:
       - text: Silent mode.
-        why: Then you hear nothing.
+        why: It only silences rings and alerts. You'd still have to hold the phone to your ear.
       - text: The speaker.
         right: true
         why: You can put the phone down beside you and talk.
