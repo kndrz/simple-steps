@@ -12,7 +12,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/speak-*.svg, settings-search.svg).
 id: 77-read-aloud
 status: published
-translatedFrom: {lang: lt, source: "9485656bbe18", practice: "33d5f4c419a4"}
+translatedFrom: {lang: lt, source: "f8d32f9fce1a", practice: "33d5f4c419a4"}
 order: 305
 group: device
 reviewed: 2026-12-25

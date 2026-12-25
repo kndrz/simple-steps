@@ -80,4 +80,4 @@ steps:
       alt: Telefonas su tekstu, apačioje tamsus grotuvas. 1 – apibrėžtas baltas slankiklio rutuliukas tarp lėto ir greito ženklų.
     tip: Slankiklio nematote? Grotuve paspauskite greičio ženklą ar „1x“.
 ---
-Telefonas skaito tai, kas jūsų ekrane. Prieš skaitydami slaptažodžius ar kodus, pagalvokite, ar šalia nėra kitų žmonių.
+Telefonas skaito tai, kas jūsų ekrane. Prieš leisdami perskaityti slaptažodžius ar kodus, pagalvokite, ar šalia nėra kitų žmonių.
