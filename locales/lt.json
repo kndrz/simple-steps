@@ -588,7 +588,7 @@
       "send": "Nepavyko išsiųsti laiško. Patikrinkite adresą ir bandykite dar kartą.",
       "network": "Nėra ryšio. Patikrinkite internetą ir bandykite dar kartą.",
       "rate": "Per daug bandymų. Palaukite kelias minutes.",
-      "auth": "Jūs atsijungėte. Prisijunkite iš naujo.",
+      "auth": "Jūsų prisijungimas baigėsi. Prisijunkite iš naujo.",
       "server": "Mūsų pusėje kažkas nepavyko. Pabandykite vėliau."
     }
   },
