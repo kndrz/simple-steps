@@ -2,7 +2,7 @@
 check:
   - question: You opened Bluetooth, but your headphones are not in the list. What do you do?
     answers:
-      - text: I hold the case’s button until the light blinks, and wait a few seconds.
+      - text: I hold the case’s button until the light blinks.
         right: true
         why: Headphones show in the list only while they are looking for a phone, with the light blinking.
       - text: I take them back to the shop. They are broken.
@@ -11,7 +11,7 @@ check:
         why: The phone is fine. The headphones have to start looking. Hold the case’s button.
   - question: You paired your headphones yesterday. Today you want to listen again. What do you do?
     answers:
-      - text: I open the case and put them in. They connect by themselves.
+      - text: I open the case. They connect by themselves.
         right: true
         why: You pair them only once. After that the phone knows them.
       - text: I pair them again every time.

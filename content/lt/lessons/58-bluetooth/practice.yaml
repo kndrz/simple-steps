@@ -2,7 +2,7 @@
 check:
   - question: Atvėrėte „Bluetooth“, bet ausinių sąraše nėra. Ką darote?
     answers:
-      - text: Palaikau dėklo mygtuką, kol lemputė ima mirksėti, ir palaukiu kelias sekundes.
+      - text: Palaikau dėklo mygtuką, kol lemputė ims mirksėti.
         right: true
         why: Ausinės rodomos sąraše tik tada, kai jos ieško telefono – mirksi lemputė.
       - text: Grąžinu ausines į parduotuvę – jos sugedusios.
@@ -11,7 +11,7 @@ check:
         why: Telefonas tvarkingas – ausinės turi pačios pradėti ieškoti. Palaikykite dėklo mygtuką.
   - question: Vakar ausines susiejote. Šiandien norite vėl jų klausytis. Ką darote?
     answers:
-      - text: Atidarau dėklą ir įsidedu ausines – jos prisijungia pačios.
+      - text: Atidarau dėklą – jos prisijungia pačios.
         right: true
         why: Susieti reikia tik kartą. Vėliau telefonas jas atpažįsta pats.
       - text: Kiekvieną kartą susieju iš naujo.
