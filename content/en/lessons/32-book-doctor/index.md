@@ -18,7 +18,7 @@
 id: 32-book-doctor
 status: published
 countryChecked: [short 1, short 5, step 2 open, step 3 tip, step 4 tip, step 5 tip]
-translatedFrom: {lang: lt, source: "5ee35b8c14ea", practice: "0010feff01ef"}
+translatedFrom: {lang: lt, source: "cc2123bd41bf", practice: "0010feff01ef"}
 order: 250
 group: services
 reviewed: 2026-12-24
@@ -98,6 +98,7 @@ steps:
       alt: 'A phone: 1 is the chosen day in the calendar, 2 a finger sliding the list of times to the left. On the right, the list after that, enlarged: 3 is the dark button at the end of the second line.'
     tip: No visit needed yet? Do not book, just come back here. The page lists your visits, and you can cancel one there.
   - title: Then you sign in
+    sensitive: true
     kind: read
     text: |
       The page asks you to sign in. Many pages let you do it through your bank: choose the phone (1) and compare the code (2).

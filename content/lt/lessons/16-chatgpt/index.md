@@ -72,6 +72,7 @@ steps:
         why: Pokalbiai lieka, galite tęsti.
         good: true
   - title: Prisijunkite su „Google“
+    sensitive: true
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |

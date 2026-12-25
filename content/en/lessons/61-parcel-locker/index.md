@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/parcel/*.svg).
 id: 61-parcel-locker
 status: published
-translatedFrom: {lang: lt, source: "acd1af8938e2", practice: "bd998181f532"}
+translatedFrom: {lang: lt, source: "c5df1e66d87f", practice: "bd998181f532"}
 order: 160
 group: life
 reviewed: 2026-12-25
@@ -48,6 +48,7 @@ steps:
       alt: 'Two phones. 1: in the order email, the blue button is outlined. Then a page with the parcel''s route: three green dots and one empty one.'
     tip: No email? Open your orders on the shop's website. No parcel yet? Come back to this lesson when it arrives.
   - title: Find the code
+    sensitive: true
     kind: do
     away: true
     text: |
@@ -59,6 +60,7 @@ steps:
     tip: A parcel waits in the locker for a few days only. The message says how many.
     warning: 'A message with a link asks you to pay or enter a card? Do not press it: it is a scam.'
   - title: Open the door
+    sensitive: true
     kind: do
     away: none
     text: |

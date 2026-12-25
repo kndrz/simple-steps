@@ -49,6 +49,7 @@ steps:
       alt: 'Du telefonai. 1 – laiške apie užsakymą apibrėžtas mėlynas mygtukas. Paskui puslapis su siuntos keliu: trys žali taškai ir vienas tuščias.'
     tip: Laiško neradote? Parduotuvės svetainėje atidarykite savo užsakymus. Siuntos dar nėra? Grįžkite prie šios pamokos, kai ji atkeliaus.
   - title: Raskite kodą
+    sensitive: true
     kind: do
     away: true
     text: |
@@ -60,6 +61,7 @@ steps:
     tip: Siunta paštomate laukia tik kelias dienas. Kiek, parašyta žinutėje.
     warning: 'Žinutė su nuoroda prašo sumokėti ar įvesti kortelę? Nespauskite – tai sukčiai.'
   - title: Atidarykite dureles
+    sensitive: true
     kind: do
     away: none
     text: |

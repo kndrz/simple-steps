@@ -31,7 +31,7 @@
 # Translators: write each bold button name as the app shows it in your language (the menus exist in
 # many languages: Settings > General > App language). Where you cannot see the screen, say what the
 # button does and keep the English name next to it.
-translatedFrom: {lang: lt, source: "1d5388a46b99", practice: "6a01d5f3ed10"}
+translatedFrom: {lang: lt, source: "23db66d3cfa4", practice: "6a01d5f3ed10"}
 id: 16-chatgpt
 status: published
 unverified: the first page, the sign-in window and the dictation keys were read live, signed out (2026-12-20 and 2026-12-24); signing in with Google and the side menu's list of chats (step 4) come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
@@ -73,6 +73,7 @@ steps:
         why: Your chats stay, you can go on.
         good: true
   - title: Log in with Google
+    sensitive: true
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
