@@ -137,10 +137,11 @@ export function initFit() {
   // Open key and the way back under it each on its own (text twice as big on a laptop, look round
   // 3): the way back may wait under the keys while the Open key stays in sight. The picture under
   // the step's words (2026-12-23: the words come first) by its zoom key: at 768 × 1000 the keys ran
-  // through "Make the picture bigger".
+  // through "Make the picture bigger". The answer cards of a comparison each on its own, whole (owner on
+  // an iPhone, lesson 34: the second card cut by Back / Next).
   const blocks = [
     ...document.querySelectorAll<HTMLElement>(
-      '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), :is(.player-say, .player-body) > .open-site > :is(.open-cookies, .open-then, .open-back), [data-fit-media], .player-try [data-try]:not([hidden]) > :not(template, script)',
+      '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), :is(.player-say, .player-body) > .open-site > :is(.open-cookies, .open-then, .open-back), [data-fit-media], .player-try [data-try]:not([hidden]) > :not(template, script), .player-media > .compare > .compare-item',
     ),
   ];
 
@@ -203,7 +204,8 @@ export function initFit() {
     const edge = keysTop();
     // The tick's row, or a block that is itself a key (the Open key), is measured whole. The picture
     // by its zoom key (and a video's keys): the picture itself may run under the keys, its top in sight.
-    const controls = block.matches(`[data-did-it], ${CONTROLS}`)
+    const card = block.matches('.compare-item');
+    const controls = block.matches(`[data-did-it], .compare-item, ${CONTROLS}`)
       ? [block]
       : block.matches('[data-fit-media]')
         ? [...block.querySelectorAll<HTMLElement>(`.zoom-hint, ${CONTROLS}`)].filter((control) => !control.matches('.zoom-link'))
@@ -222,7 +224,8 @@ export function initFit() {
       // A block wholly under the keys that runs out of the window is half hidden too (axe
       // target-size): it waits whole under the window's bottom edge instead.
       const top = block.getBoundingClientRect().top + window.scrollY;
-      const out = spans.some(([, bottom]) => bottom > window.innerHeight + 0.5);
+      // A card is read, not pressed: under the keys it simply waits for the scroll.
+      const out = !card && spans.some(([, bottom]) => bottom > window.innerHeight + 0.5);
       return top >= edge - 0.5 && out ? Math.max(0, window.innerHeight - top) : 0;
     }
     // Where the edge may fall instead: on the top of a control above it (the block moves edge - top).

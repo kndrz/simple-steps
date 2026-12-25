@@ -22,6 +22,7 @@ minutes: 2
 recipe: how-to
 level: start
 teaches: [flashlight]
+skills: {flashlight: Turn on the phone’s flashlight}
 platforms: [android, iphone]
 short:
   - On Android, swipe down from the top of the screen and press the flashlight sign.

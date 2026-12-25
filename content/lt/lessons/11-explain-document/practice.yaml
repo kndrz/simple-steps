@@ -7,17 +7,28 @@ check:
       src: media/shared/chatgpt/phone-answer.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
     answers:
-      - text: Paklausiu, kuriame punkte tai parašyta, ir tą punktą susirandu sutartyje.
-        right: true
-        why: Žinodami punkto numerį, jį rasite per minutę ir perskaitysite patys.
       - text: 'Paklausiu: „Ar tikrai?“'
         why: DI gali tiesiog sutikti su jumis. Galioja tai, kas parašyta pačioje sutartyje.
       - text: Patikiu.
         why: DI gali suklysti arba ką nors praleisti. Susiraskite tą punktą sutartyje.
+      - text: Paklausiu, kuriame punkte tai parašyta, ir tą punktą susirandu sutartyje.
+        right: true
+        why: Žinodami punkto numerį, jį rasite per minutę ir perskaitysite patys.
   - question: Ketinate pasirašyti būsto paskolos sutartį. DI joje nieko blogo nerado. Ką darote?
     answers:
+      - text: Pasirašau.
+        why: DI gali praleisti svarbią eilutę. Dėl tokios sutarties pirma pasitarkite su teisininku.
+      - text: Paprašau DI patikrinti dar kartą ir pasirašau.
+        why: Antras patikrinimas – vis tiek DI. Dėl paskolos ar būsto pirma pasitarkite su teisininku.
       - text: Vis tiek parodau sutartį teisininkui.
         right: true
         why: Dėl paskolos ar būsto DI teisininko neatstoja, tik padeda paruošti jam klausimus.
-      - text: Pasirašau.
-        why: DI gali praleisti svarbią eilutę. Dėl tokios sutarties pirma pasitarkite su teisininku.
+  - question: DI paaiškino punktą, bet jūs vis tiek nesuprantate. Ką darote?
+    answers:
+      - text: Paprašau paprasčiau, su pavyzdžiu.
+        right: true
+        why: DI paaiškins kitaip tiek kartų, kiek reikia. Pavyzdys su skaičiais dažnai padeda geriausiai.
+      - text: Pasirašau, nes DI juk viską paaiškino.
+        why: Pasirašote jūs, ne DI. Pasirašykite tik tai, ką supratote.
+      - text: Daugiau nebeklausiu – DI kalba per sudėtingai.
+        why: Parašykite „paprasčiau“ arba „su pavyzdžiu“, ir DI pritaikys atsakymą jums.

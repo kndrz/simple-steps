@@ -6,17 +6,26 @@ check:
     answers:
       - text: Visą katilą iš toli.
         why: Iš toli lentelės skaičiai per maži. Fotografuokite pačią lentelę iš arti.
+      - text: Lentelę su blykstės atspindžiu ant skaičių.
+        why: Atspindys uždengia skaičius. Fotografuokite dar kartą, šiek tiek pakreipę telefoną.
       - text: Lentelę iš arti, visi skaičiai ryškūs.
         right: true
         why: Meistras perskaitys modelį ir numerį ir žinos, ko atsivežti.
-      - text: Lentelę su blykstės atspindžiu ant skaičių.
-        why: Atspindys uždengia skaičius. Fotografuokite dar kartą, šiek tiek pakreipę telefoną.
   - question: Ant sąskaitos sumos krito jūsų rankos šešėlis. Ką darote?
     answers:
+      - text: Siunčiu – gal pavyks perskaityti.
+        why: Šešėlyje skaičių lengva perskaityti neteisingai. Geriau nufotografuoti dar kartą.
       - text: Fotografuoju dar kartą, arčiau lango.
         right: true
         why: Šviesoje šešėlio neliks ir suma bus įskaitoma.
-      - text: Siunčiu – gal pavyks perskaityti.
-        why: Šešėlyje skaičių lengva perskaityti neteisingai. Geriau nufotografuoti dar kartą.
       - text: Pašviesinu ekraną.
         why: Ekrano šviesumas nuotraukos nepataiso. Fotografuokite dar kartą, šviesesnėje vietoje.
+  - question: Nuotraukoje nukirptas lapo kraštas su paskutine eilute. Ką darote?
+    answers:
+      - text: Fotografuoju iš naujo, kad tilptų visas lapas.
+        right: true
+        why: Atsitraukite, kol visi keturi lapo kampai tilps ekrane. Tada nufotografuokite.
+      - text: Siunčiu taip – paskutinė eilutė gal nesvarbi.
+        why: Paskutinėje eilutėje dažnai būna suma ar parašas. Nufotografuokite, kad tilptų visas lapas.
+      - text: Perrašau tą eilutę žinutėje atskirai.
+        why: Taip lengva suklysti. Greičiau nufotografuoti dar kartą, kad tilptų visas lapas.

@@ -21,6 +21,7 @@ minutes: 2
 recipe: how-to
 level: start
 teaches: [flashlight]
+skills: {flashlight: Įjungti žibintuvėlį telefone}
 platforms: [android, iphone]
 short:
   - „Android“ telefone braukite nuo ekrano viršaus žemyn ir paspauskite žibintuvėlio ženklą.

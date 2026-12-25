@@ -33,7 +33,7 @@ describe('learner pictures saved as emoji', () => {
           { id: 'b', label: 'Ona', emoji: '\u{1F337}', createdAt: at },
           { id: 'c', label: '\u{1F408}', emoji: '\u{1F408}', createdAt: at }, // no name: the picture stood in
         ],
-        progress: { a: { version: 1, lessons: { '01-email': { seenSteps: [1], updatedAt: at } }, updatedAt: at } },
+        progress: { a: { version: 1, lessons: { '02-save-progress': { seenSteps: [1], updatedAt: at } }, updatedAt: at } },
       }),
     );
     const store = new LocalProgressStore('site', storage);
@@ -45,7 +45,7 @@ describe('learner pictures saved as emoji', () => {
     const saved = storage.getItem(KEY) ?? '';
     expect(saved).not.toMatch(EMOJI);
     // Progress stays where it was.
-    expect(JSON.parse(saved).progress.a.lessons['01-email'].seenSteps).toEqual([1]);
+    expect(JSON.parse(saved).progress.a.lessons['02-save-progress'].seenSteps).toEqual([1]);
   });
 
   it('a new device stores no emoji either', () => {

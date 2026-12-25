@@ -9,7 +9,9 @@ import { clientSettings } from '../lib/progress';
 /**
  * Where the learner left: the lesson they were sent to, the step's page, its number and its lesson's
  * title. `back`: they pressed a key back to that step, so arriving there ends this detour (the
- * browser's own Back and Forward do not: the key back is still there after Forward).
+ * browser's own Back and Forward do not: the key back is still there after Forward). `help`: they
+ * left from "Stuck?" (its "How do I take a screenshot?" key, src/components/HelpPanel.astro), not
+ * from the step's own key.
  */
 export interface Detour {
   lesson: string;
@@ -17,6 +19,7 @@ export interface Detour {
   step: string;
   title: string;
   back?: true;
+  help?: true;
 }
 
 const key = () => `${clientSettings().siteId}:detour`;
@@ -37,7 +40,7 @@ function whole(value: unknown): Detour | undefined {
   const d = value as Partial<Detour> | null;
   if (!d || typeof d !== 'object' || Array.isArray(d) || !ownPath(d.to) || [d.lesson, d.step, d.title].some((v) => typeof v !== 'string'))
     return undefined;
-  if (d.back !== undefined && d.back !== true) return undefined;
+  if ((d.back !== undefined && d.back !== true) || (d.help !== undefined && d.help !== true)) return undefined;
   // A step number and a lesson's title, never a sentence of somebody else's: they become the key's words.
   if (!/^\d{1,3}$/.test(d.step ?? '') || (d.title ?? '').length > 120) return undefined;
   return d as Detour;
@@ -89,11 +92,15 @@ export function detoursOn(list: Detour[], path: string, here: string | undefined
 
 /**
  * Back on the step a detour left, by its key back (not the browser's Back): the step says once that the
- * learner is back and can do here what they just learnt (beginner walk, round 2).
+ * learner is back (beginner walk, round 2) and what to do now. `step`: they left by the step's own
+ * key, so they do here what they just learnt. `help`: they left from "Stuck?", so they take the
+ * screenshot and press "Stuck?" again ("use what you learnt" left them guessing: beginner walk on
+ * main, 2026-12-24). Undefined: not back by the key, the step says nothing.
  */
-export function cameBack(list: Detour[], path: string): boolean {
+export function cameBack(list: Detour[], path: string): 'step' | 'help' | undefined {
   const top = list.at(-1);
-  return top?.back === true && top.to === path;
+  if (top?.back !== true || top.to !== path) return undefined;
+  return top.help ? 'help' : 'step';
 }
 
 /** The device a browser says it runs on, as the lessons name them (src/lib/schema.ts › PLATFORMS); undefined: not known. */
@@ -140,6 +147,8 @@ export function initDetour(root: ParentNode = document) {
         to: location.pathname,
         step: a.dataset.detourStep ?? '',
         title: a.dataset.detourTitle ?? '',
+        // The key in "Stuck?": back on the step, the line says to take the screenshot and ask again.
+        ...(a.closest('[data-help]') ? { help: true as const } : {}),
       };
       // Read again: the list may have changed in this tab since the page opened (bfcache, Back).
       write(pushDetour(read(), from));
@@ -149,7 +158,10 @@ export function initDetour(root: ParentNode = document) {
   const page = document.querySelector<HTMLElement>('[data-lesson], [data-cover], [data-finished]');
   const here = page?.dataset.lesson ?? page?.dataset.cover ?? page?.dataset.finished;
   const kept = read();
-  if (cameBack(kept, location.pathname)) for (const note of root.querySelectorAll<HTMLElement>('[data-detour-home]')) note.hidden = false;
+  const home = cameBack(kept, location.pathname);
+  // The line for how they left: `data-detour-home` alone is the step's own key's, "help" the one of "Stuck?".
+  if (home)
+    for (const note of root.querySelectorAll<HTMLElement>('[data-detour-home]')) note.hidden = (note.dataset.detourHome || 'step') !== home;
   const list = detoursOn(kept, location.pathname, here);
   if (list.length !== kept.length) write(list);
   const from = list.at(-1);
