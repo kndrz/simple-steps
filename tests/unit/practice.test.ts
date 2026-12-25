@@ -1184,3 +1184,18 @@ describe('practice.yaml files', () => {
     });
   });
 });
+
+describe('typed answers and the word joiner (src/lib/hyphens.ts)', () => {
+  // Answers pass through fill(), which keeps "Wi-Fi" whole with an invisible U+2060: it is never part of the answer.
+  const joined = (text: string) => text.replaceAll('-', '-\u2060');
+  it('judges a hyphenated word as if the joiner were not there', () => {
+    expect(normalise(joined('Wi-Fi'))).toBe(normalise('Wi-Fi'));
+    expect(judge('Wi-Fi', [joined('Wi-Fi')], { typos: true })).toBe('right');
+    expect(judge('Wi-Fo', [joined('Wi-Fi')], { typos: false })).not.toBe('right');
+  });
+  it('keeps the exact-site rule for a hyphenated address', () => {
+    expect(siteOf(joined('siuntos-lt.example'))).toBe('siuntos-lt.example');
+    expect(judge('siuntos-lt.example', [joined('siuntos-lt.example')])).toBe('right');
+    expect(judge('siuntos-lt.exampel', [joined('siuntos-lt.example')], { typos: true })).not.toBe('right');
+  });
+});

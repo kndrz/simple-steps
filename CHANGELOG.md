@@ -10,8 +10,13 @@ forks should read **Changed** and **Removed** before pulling).
 ### Changed
 - Lessons 01 and 16 to 19 follow-ups (beginner walk and review of PR 120): lessons 17, 18 and 19 end with a "Your own" step 4 in the same chat (step moves `2026-12-own-17/18/19`, server migration `1766801600_own_17_18_19`); lesson 01's QR-code line moves to the tip; lesson 16's last step names the pie chat, the follow-up to write and the phone's key with two lines, beside a new drawing of a computer and a phone; lesson 18's sign-up step names Verify code and the card "Get the app" not to press; lesson 19's sign-in picture marks only Continue with Google and keeps the key whole; lesson 17's picture shows the lesson's own garlic question (the capture now reads a step's copy box).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
+- An enlarged picture opens whole, fitted to the screen, not at 1.5× cut on both sides; Bigger zooms in from there.
+  The answer cards of a comparison (lesson 34 step 1) each wait whole under Back / Next instead of being cut by them.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
+- Back on the step from "Stuck?" › "How do I take a screenshot?", the step now says what comes next: "You are back.
+  Take a screenshot where you got stuck, then press “Stuck?” at the top again." (new `player.detourHomeHelp`, with
+  `{stuck}` for the key's name). "Use what you just learned" stays for a step's own detour key (beginner walk on main).
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
 - Lessons 12 and 26 read more plainly (beginner walk, round 8). Lesson 12: the sample step says what to do
   first, the own-message step says to skip it when there is no strange message, "call the bank, then the police"
@@ -78,8 +83,19 @@ forks should read **Changed** and **Removed** before pulling).
   strings (docs/TRANSLATING.md, "Numbers and plural forms").
 - docs/TRANSLATING.md: how prompts speak to AI (informal, no gender), keyboard key names, language
   editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
+- A unit test pins the order of the step moves (`tests/unit/step-moves-shipped.test.ts`): it fails when a row that
+  shipped moves or changes, for example when a merge puts a branch's new rows in front of them. A new row's line
+  goes at the end of its list (a row without one still passes, so pull requests that add rows
+  can merge in either order); when a merge conflicts there, main's lines stay first. On a pull request, CI also
+  checks that main's own rows come first, unchanged (`npm run step-moves:order -- --base HEAD^1`). Forks: a row you
+  delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
+- Lessons 26, 28 and 38 on the smallest phone (320×568): the Copy key is in sight above Back / Next again. How to
+  paste moved into line 3 under the Open key, and in lesson 38 the address check moved to the tip.
+- Lesson 38 step 2 on a laptop (1366×768): line 3 and the way back fit above Back / Next. The Mac's Cmd key moved to the tip.
+- **Lesson 37's Android drawings show an Android phone**: the two Wi-Fi pictures for Android had the
+  iPhone's pill-shaped camera; they now have the round camera hole and the Android corners.
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
   **Continue**; the text now names that key. The test of the keys' words knows that a lesson with
   questions ends its last step with Continue.
@@ -186,6 +202,9 @@ forks should read **Changed** and **Removed** before pulling).
   on the very step the learner left; opened on its own, lesson 31 ends as usual. A detour taken
   while on another keeps the first way back. Forks: `player.detourDone` now takes `{n}`, and point
   your `askAi.lesson` to the lesson that teaches the screenshot.
+
+### Fixed
+- Short words with a hyphen ("Wi-Fi", "e-mail") no longer break at the hyphen on a phone: an invisible word joiner keeps them whole in titles and text; Copy keys leave it out of the clipboard. Titles and alt text also keep names in quotes („Smart-ID“) and addresses (bankas-lt.example) whole.
 
 ### Added
 - **Lesson 40: words in another language? Take a photo and ask AI** (level Confident, topic Everyday
@@ -1001,7 +1020,7 @@ forks should read **Changed** and **Removed** before pulling).
   screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or
   computer?", which named a computer in lessons for phones only. Forks: `comeBack.title` is gone,
   `comeBack.text` is that one line, and your privacy page names the card by it.
-- **The checks on GitHub run side by side.** Eight jobs share the browser tests (four of them
+- **The checks on GitHub run side by side.** Six jobs share the browser tests (two of them
   the longest file, `refit.spec.ts`) and one runs the rest (`npm run gate:rest`), so a pull request waits about 15 minutes, not 40. The same checks as
   `npm run gate`, and the same **Gate** check at the end. Forks: nothing to do.
 - **Look and feel, round 6.** Round 5's outside review was checked again on the built site: Try it
