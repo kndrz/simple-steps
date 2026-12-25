@@ -215,7 +215,7 @@
     border-width: 0.2rem;
     border-radius: 1rem;
   }
-  .try-screen .try-phone {
+  .try-screen :is(.try-phone, .try-window-app) {
     padding-inline: var(--s-1);
   }
   .try-screen .try-settings-head {
