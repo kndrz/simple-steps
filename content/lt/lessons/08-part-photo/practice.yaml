@@ -18,7 +18,7 @@ check:
     answers:
       - text: Užsakau iš karto.
         why: DI gali klysti. Netinkama detalė kainuoja pinigus ir laiką.
-      - text: Perku pigiausią panašią.
+      - text: Perku pigiausią, kuri atrodo panašiai.
         why: Atrodyti taip pat – dar ne tikti. Vadovaukitės numeriu ant senosios detalės.
       - text: Palyginu jį su numeriu ant senosios detalės.
         right: true

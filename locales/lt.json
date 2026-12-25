@@ -133,6 +133,10 @@
     "here": "Čia buvote praėjusį kartą"
   },
   "player": {
+    "practiceCode": {
+      "label": "QR kodas praktikai. Jis atidaro kitą šios pamokos žingsnį.",
+      "say": "Arba pabandykite čia: nukreipkite telefono kamerą į šį kodą. Atsiras nuoroda į {host} – tai ši svetainė."
+    },
     "proof": {
       "pick": "Pasirinkti ekrano kopiją",
       "pickFile": "Arba pasirinkite failą",
