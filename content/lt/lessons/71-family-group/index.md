@@ -1,9 +1,11 @@
 ---
 # Įrenginio pamoka: šeimos grupės pokalbis „Viber“ programėlėje. Ne mokinio tekstas.
 # Kodėl ši pamoka: daug šeimų Lietuvoje bendrauja „Viber“ grupėse; viena žinutė pasiekia visus iš karto.
-# Faktai („Viber“ pagalba, https://help.viber.com/hc/hu/articles/9303357265949, skaityta 2026-12-25):
+# Faktai („Viber“ pagalba, https://help.viber.com/hc/en/articles/9303357265949, skaityta 2026-12-25):
 # - Sukurti: „Chats“ › „Compose“ › „New group or community“ › pažymėti kontaktus › varnelė („Android“) ar „Next“
 #   („iPhone“) › „Name your group“ › „Create Group“ („Android“) ar „Done“ („iPhone“).
+# - Grupės nariai mato vienas kito numerius: „Everyone can see the phone numbers of other group members“
+#   (https://help.viber.com/hc/en-us/articles/9412733574173, skaityta 2026-12-25).
 # - Nutildyti: grupėje „Info“ („Android“) ar grupės pavadinimas („iPhone“) › „Mute chat“.
 # Lietuviškų „Viber“ žodžių ir pieštuko vietos tikrame telefone niekas nematė, todėl žingsniai rodo ženklus,
 # o unverified: tai pasako. Forkas: jūsų šalyje populiaresnė kita programėlė? Perrašykite pamoką jai.
@@ -39,13 +41,15 @@ steps:
     tip: „iPhone“ pieštuko ženklas gali būti viršuje. Ieškokite žodžių „Nauja grupė“.
   - title: Pažymėkite artimuosius
     kind: do
+    away: true
     text: Sąraše paspauskite kiekvieną žmogų, kurį norite pakviesti, – šalia atsiras varnelė (1). Tada viršuje paspauskite varnelę ar „Toliau“ (2).
     image:
       src: media/shared/basics/group-pick.svg
       alt: 'Du telefonai su kontaktų sąrašu. 1 – apibrėžti du pažymėti apskritimai su varnelėmis. 2 – viršuje dešinėje apibrėžta violetinė varnelė.'
-    tip: Žmogaus sąraše nėra? Pirma išsaugokite jo numerį telefone, kaip pamokoje „Išsaugokite numerį su vardu“.
+    tip: Grupės nariai mato vienas kito telefono numerius – kvieskite tik tuos, kuriems numerį duotumėte. Žmogaus sąraše nėra? Pirma išsaugokite jo numerį telefone, kaip pamokoje „Išsaugokite numerį su vardu“.
   - title: Pavadinkite ir sukurkite
     kind: do
+    away: true
     text: Paspauskite laukelį ir įrašykite grupės pavadinimą, pavyzdžiui, „Šeima“ (1). Tada viršuje paspauskite mygtuką, kuris sukuria grupę (2).
     image:
       src: media/shared/basics/group-name.svg
