@@ -23,7 +23,7 @@ teaches: [silent-mode]
 skills: {silent-mode: Nutildyti telefoną}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone paspauskite garsumo mygtuką šone, tada varpelį virš garsumo juostos. Pasirinkite vibraciją arba perbrauktą varpelį.
+  - „Android“ telefone paspauskite garsumo mygtuką šone, tada varpelį virš garsumo juostos. Pasirinkite vibruojantį telefoną arba perbrauktą varpelį.
   - „iPhone“ telefone pastumkite jungiklį kairiajame šone, kad matytųsi oranžinė spalva. Naujesniame „iPhone“ palaikykite viršutinį mygtuką kairėje.
   - Garsą grąžinsite tuo pačiu keliu.
 steps:

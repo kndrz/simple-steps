@@ -15,7 +15,7 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "504086e16c56", practice: "2030fe43cb8b"}
+translatedFrom: {lang: lt, source: "f50b9918706b", practice: "2030fe43cb8b"}
 title: Silence your phone
 summary: At the doctor's, in a meeting or at the cinema, your phone should not ring. You silence it in a few seconds.
 minutes: 2
@@ -25,7 +25,7 @@ teaches: [silent-mode]
 skills: {silent-mode: Silence the phone}
 platforms: [android, iphone]
 short:
-  - On Android, press the volume button on the side, then the bell above the slider. Choose vibrate or the crossed-out bell.
+  - On Android, press the volume button on the side, then the bell above the slider. Choose the vibrating phone or the crossed-out bell.
   - On iPhone, push the switch on the left side so that orange shows. On a newer iPhone, press and hold the top button on the left.
   - You bring the sound back the same way.
 steps:
@@ -59,6 +59,6 @@ steps:
     image:
       src: media/shared/basics/silent-iphone.svg
       alt: 'Two iPhones. 1: on the left side, a switch with an orange stripe is outlined. 2: on the other phone, the top button on the left is outlined. Both screens show a crossed-out bell.'
-    tip: A crossed-out bell shows on the screen for a moment. Holding it does something else? Swipe down from the top right and press the bell.
+    tip: A crossed-out bell shows on the screen for a moment. Holding the button does something else? Swipe down from the top right and press the bell.
 ---
 Silence your phone ahead of time, before the meeting or the show, not once it is already ringing.
