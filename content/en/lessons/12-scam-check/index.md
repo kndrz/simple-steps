@@ -90,11 +90,8 @@ steps:
     kind: do
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      Find a strange message and take a screenshot. Do not send codes or passwords.
-
-      No such message right now? Skip this step.
-    prompt: Is this a scam? What looks suspicious here, and what should I do?
+    text: Take a screenshot of a strange message, with no codes or passwords. No such message? Skip this step.
+    prompt: Is this a scam? What looks off, and what should I do?
     there: There, press **+** (1), **Photos** (2) and the screenshot. Paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
@@ -106,11 +103,8 @@ steps:
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      Find a strange message and take a screenshot. Do not send codes or passwords.
-
-      No such message right now? Skip this step.
-    prompt: Is this a scam? What looks suspicious here, and what should I do?
+    text: Take a screenshot of a strange message, with no codes or passwords. No such message? Skip this step.
+    prompt: Is this a scam? What looks off, and what should I do?
     there: There, press **+** (1), **Photo Library** (2), the screenshot. Paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
