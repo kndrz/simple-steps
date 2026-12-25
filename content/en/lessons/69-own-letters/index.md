@@ -14,11 +14,11 @@
 # keyboard-add-*.svg). The letters are drawn as shapes.
 id: 69-own-letters
 status: published
-translatedFrom: {lang: lt, source: "13509203d752", practice: "f6565a221f3d"}
+translatedFrom: {lang: lt, source: "957e05ba535b", practice: "f6565a221f3d"}
 order: 298
 group: device
 reviewed: 2026-12-25
-unverified: "No one has seen the menu words or the Samsung keyboard's path on a real phone; they follow Google's and Apple's English pages"
+unverified: "The Gboard and iPhone words follow Google's and Apple's help pages, but no one has seen the Samsung keyboard's path or where the letters with marks sit on a real phone"
 title: Type your language's own letters on a phone
 summary: Your phone types without your language's letters? Add your language's keyboard and type them as on paper.
 minutes: 4
@@ -59,7 +59,7 @@ steps:
     image:
       src: media/shared/basics/key-hold.svg
       alt: A close-up of a keyboard. 1, the pressed letter a under a finger, outlined. 2, above it, in a row of the letter with marks, the first one, outlined.
-    tip: No marks appear? Another keyboard may be on. Hold the space bar or the globe sign and pick your language.
+    tip: Your language's letters already show in a row of their own? Just press them. No marks appear? Another keyboard may be on. Hold the space bar or the globe sign and pick your language.
   - title: Type a word of your own
     kind: do
     away: true

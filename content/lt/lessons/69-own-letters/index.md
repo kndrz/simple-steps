@@ -10,7 +10,10 @@
 #   gaublio klavišą (https://support.apple.com/guide/iphone/iph73b71eb/ios).
 # - Lietuviškoje „iPhone“ klaviatūroje ų, ą ir kitos gaunamos palaikius pagrindinę raidę (Apple bendruomenė,
 #   https://discussions.apple.com/thread/250746067).
-# Lietuviškų meniu žodžių ir „Samsung“ klaviatūros kelio tikrame telefone niekas nematė, todėl unverified:.
+# Lietuviški žodžiai patikrinti 2026-12-25: „Gboard“ – https://support.google.com/gboard/answer/2842292?hl=lt
+# („Kalbos“, „Pridėti klaviatūrą“, „Atlikta“); „iPhone“ – Apple vadovas lt-lt (iph73b71eb): „Nustatymai“, „Bendrieji“,
+# „Klaviatūra“, „Klaviatūros“, „Įtraukti naują klaviatūrą“. Tikrame telefone nematyti tik „Samsung“ klaviatūros kelias
+# ir klaviatūros išdėstymas, todėl unverified:.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/key-hold.svg,
 # keyboard-add-*.svg). Raidės nupieštos figūromis.
 id: 69-own-letters
@@ -18,7 +21,7 @@ status: published
 order: 298
 group: device
 reviewed: 2026-12-25
-unverified: "Lietuviškų „Gboard“ ir „iPhone“ meniu žodžių bei „Samsung“ klaviatūros kelio tikrame telefone niekas nematė; žodžiai išversti pagal angliškus Google ir Apple puslapius"
+unverified: "„Gboard“ ir „iPhone“ žodžiai patikrinti pagal lietuviškus Google ir Apple puslapius, bet tikrame telefone niekas nematė „Samsung“ klaviatūros kelio ir to, kur išdėstytos raidės su ženklais"
 title: Rašykite raidėmis ą, č, š telefone
 summary: Telefonas rašo be lietuviškų raidžių? Pridėkite lietuvių klaviatūrą ir rašykite ą, č, š kaip ant popieriaus.
 minutes: 4
@@ -47,7 +50,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atverkite „Nustatymai“, spauskite „Bendrieji“, tada „Klaviatūra“ (1). Spauskite „Klaviatūros“, tada „Pridėti naują klaviatūrą“ (2). Pasirinkite lietuvių kalbą.
+    text: Atverkite „Nustatymai“, spauskite „Bendrieji“, tada „Klaviatūra“ (1). Spauskite „Klaviatūros“, tada „Įtraukti naują klaviatūrą“ (2). Pasirinkite lietuvių kalbą.
     image:
       src: media/shared/basics/keyboard-add-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų sąraše apibrėžta eilutė. 2 – kitame puslapyje apibrėžta mėlyna eilutė.'
@@ -59,7 +62,7 @@ steps:
     image:
       src: media/shared/basics/key-hold.svg
       alt: Klaviatūra iš arti. 1 – apibrėžta paspausta raidė a su pirštu. 2 – virš jos eilutėje raidžių su ženklais apibrėžta pirmoji, ą.
-    tip: Ženklų neatsiranda? Gal įjungta kita klaviatūra. Palaikykite tarpo klavišą ar gaublio ženklą ir pasirinkite lietuvių.
+    tip: Raidės ą–ž jau matomos viršutinėje eilutėje? Tiesiog paspauskite jas. Ženklų neatsiranda? Gal įjungta kita klaviatūra. Palaikykite tarpo klavišą ar gaublio ženklą ir pasirinkite lietuvių.
   - title: Parašykite savo žodį
     kind: do
     away: true
