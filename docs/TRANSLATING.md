@@ -343,6 +343,9 @@ translation has drifted from the original):
       published lesson that still has one.
 - [ ] Button names in **bold** are the words **your** screen shows. Look at the re-made picture, or
       at the app in your language; for this website's own buttons, copy them from `locales/<lang>.json`.
+      Copy a phone's or a website's label, never translate it ("Directions" is „Nuorodos“ in Lithuanian
+      Google Maps). Sources and the words already checked: [ui-labels.md](ui-labels.md). Can't see the real
+      screen? Say so in the lesson's `unverified:`.
 - [ ] Never put words into a picture: rings, arrows and numbers only. The words are in your text.
 - [ ] Every `explain:` block of the original is in your file, with the same `image:` (or the same
       `diagram:` and parts); its `alt` and `lines` are in your language.
