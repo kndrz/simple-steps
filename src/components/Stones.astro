@@ -2,7 +2,9 @@
 /**
  * The path of steps: one stone per step. Decoration only (the words "Step 3 of 8" sit next to it).
  * - done: green with a tick: a step to do left with "Continue", or a step to read that was opened
- *   (reading it is all it asks);
+ *   (reading it is all it asks). The tick is drawn on small and medium paths (up to 14 steps), so
+ *   done and passed differ by more than their colour (WCAG 1.4.1); a long path's stones are too
+ *   small for one, and "Step n of m" stands next to it;
  * - passed (a step to do that was seen, but left without "Continue"): a full grey stone;
  * - not seen yet: an empty stone;
  * - now: bigger, in the marker colour, with its number.
@@ -34,10 +36,17 @@ const stones = Array.from({ length: total }, (_, i) => {
       <>
         {s.n > 1 && <span class="path" />}
         <span class:list={['stone', { 'is-passed': s.passed, 'is-now': s.now }]} data-stone>
-          {size === 's' && !s.now && <Check class="icon" stroke-width="3.5" />}
+          {size !== 'l' && !s.now && <Check class="icon" stroke-width="3.5" />}
           {size === 's' && s.now && s.n}
         </span>
       </>
     ))
   }
 </div>
+<style is:global>
+  /* A medium path's stone is smaller than the tick's own size: the tick shrinks with it. */
+  .stones-m .stone .icon {
+    width: calc(var(--stone) * 0.7);
+    height: calc(var(--stone) * 0.7);
+  }
+</style>

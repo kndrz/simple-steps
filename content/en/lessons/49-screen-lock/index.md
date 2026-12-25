@@ -18,7 +18,7 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "07a706152412", practice: "84c191072595"}
+translatedFrom: {lang: lt, source: "246ad2ffcfdc", practice: "84c191072595"}
 title: Lock your phone with a PIN
 summary: Lost your phone? If it is locked with a code, nobody can open your phone, your messages or your banking app.
 minutes: 3
@@ -79,7 +79,7 @@ steps:
       alt: 'Two iPhone screens. 1: in the Settings list, the line with a face sign, circled. 2: on the next screen, the blue line, circled.'
       marked: [Face ID & Passcode, Turn Passcode On]
       unmarked: {Settings: earlier}
-    tip: A round button at the bottom of your phone? Look for the line **Touch ID & Passcode**.
+    tip: A round button at the bottom of the screen, or an iPad whose top button reads your finger? Look for the line **Touch ID & Passcode**.
   - title: Type the code
     kind: do
     only: [iphone]

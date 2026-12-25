@@ -8,11 +8,15 @@
 # - Susiejimo režimas: daugumoje ausinių – atidaryti dėklą ir palaikyti mygtuką, kol mirksi lemputė; tiksliai –
 #   ausinių instrukcijoje (tip).
 # - Lietuviški „Google“, „Samsung“ ir „Apple“ žodžiai („Susieti naują įrenginį“, „Nustatymai“) paimti ne nuo tikro
-#   ekrano: todėl unverified.
+#   ekrano: todėl unverified. 2026-12-25 sutikrinta lietuviškai: „Susieti naują įrenginį“ – „Google“ pagalba
+#   (https://support.google.com/android/answer/9075925?hl=lt; ten sąrašas – „Pasiekiami įrenginiai“). „Samsung“
+#   puslapis (https://www.samsung.com/lt/support/mobile-devices/how-to-pair-galaxy-buds-using-bluetooth-in-samsung-one-ui-8/)
+#   rašo „Nustatymai“ › „Ryšiai“ › „Bluetooth“, o „Galaxy Buds“ jungia langas „QuickPair“ su „Jungtis“; žodžio
+#   „Galimi įrenginiai“ nepatvirtina.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/bluetooth/*.svg).
 id: 58-bluetooth
 status: published
-unverified: lietuviški telefonų meniu žodžiai paimti ne nuo tikro ekrano
+unverified: "„Susieti naują įrenginį“ sutikrintas su „Google“ pagalba lietuviškai (2026-12-25); „Samsung“ sąrašo pavadinimas „Galimi įrenginiai“ dar nepatvirtintas; nuo tikro ekrano niekas neperskaitė"
 order: 280
 group: device
 reviewed: 2026-12-25
@@ -77,10 +81,10 @@ steps:
   - title: Pasiklausykite
     kind: do
     away: true
-    text: 'Prie ausinių pavadinimo – varnelė (1): prijungta. Įsidėkite ausines ir paleiskite dainą – garsas eis į jas. Kitą kartą užteks atidaryti dėklą, jei telefone įjungtas „Bluetooth“. Grąžinsite ausines į dėklą – garsas grįš į telefoną.'
+    text: 'Prie ausinių pavadinimo dabar parašyta, kad jos prijungtos (1). Įsidėkite ausines ir paleiskite dainą – garsas eis į jas. Kitą kartą užteks atidaryti dėklą, jei telefone įjungtas „Bluetooth“. Grąžinsite ausines į dėklą – garsas grįš į telefoną.'
     image:
       src: media/shared/bluetooth/bt-connected-phone.svg
-      alt: 'Telefone įrenginių sąrašas. 1 – apibrėžta pirmoji eilutė su ausinių ženklu ir varnele. Dešinėje ji padidinta.'
+      alt: 'Telefone įrenginių sąrašas. 1 – apibrėžta pirmoji eilutė su ausinių ženklu ir trumpu žodžiu gale. Dešinėje ji padidinta.'
     tip: Garsas vis tiek telefone? Vėl atverkite „Bluetooth“ ir sąraše paspauskite ausinių pavadinimą.
 ---
 Ausines galite susieti ir su kompiuteriu – principas tas pats: susiejimo režimas, tada „Bluetooth“ sąraše jų pavadinimas.
