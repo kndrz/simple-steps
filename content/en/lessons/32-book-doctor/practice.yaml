@@ -17,7 +17,7 @@ check:
         why: You will most likely see the same. Change the area, and there are more times.
   - question: The line for a skin doctor says a referral is needed. You have none. What do you do?
     answers:
-      - text: I book it anyway, they may take me.
+      - text: I book it anyway; they may take me.
         why: The line says this visit needs a referral. A family doctor writes it.
       - text: I look for a line with no referral, or get one first.
         right: true

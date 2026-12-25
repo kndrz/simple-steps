@@ -23,7 +23,7 @@ check:
   # Translating: “Mum” stands for how a grown child calls a parent in your language.
   - question: 'A message from an unknown number: “Mum, this is my new number. Save it.” What do you do?'
     answers:
-      - text: I save it at once, it is my child writing.
+      - text: 'I save it at once: it is my child writing.'
         why: Scams often start like this. Check first.
       - text: I call my child on the old number and ask.
         right: true

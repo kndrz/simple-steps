@@ -29,4 +29,4 @@ check:
       - text: I press the link and pay, it is only a small fee.
         why: This is how scammers get card details. Check on the company's website first.
       - text: I reply and ask why the parcel is held.
-        why: That tells scammers your number works. Check the parcel on the company's website.
+        why: That tells scammers your address is real. Check the parcel on the company's website.

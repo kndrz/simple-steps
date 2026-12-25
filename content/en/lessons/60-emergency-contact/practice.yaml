@@ -7,7 +7,7 @@ check:
         why: If the owner added a close person, they show without the code. That is the fastest way back.
       - text: I try to guess the code and unlock the phone.
         why: You won’t guess it, and the phone may lock for even longer. “Emergency” works without the code.
-      - text: I leave it where I found it, the owner will come back.
+      - text: I leave it where I found it; the owner will come back.
         why: 'The owner may never find it. Press “Emergency”: their close person may be there.'
   - question: Who can see the close person’s number on your locked screen?
     answers:

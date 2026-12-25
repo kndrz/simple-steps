@@ -31,6 +31,6 @@ check:
         right: true
         why: Whoever gets into your email can reset the passwords of your other accounts.
       - text: The bank's, that is where my money is.
-        why: The bank also asks for a code from your phone. Through email, all the others can be changed.
+        why: The bank also asks for a code from your phone. Through your email you can change all your other passwords.
       - text: None, someone will bring the notebook back.
         why: Do not take the risk. Change your email password first.

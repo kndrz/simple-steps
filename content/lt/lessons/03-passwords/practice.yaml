@@ -30,6 +30,6 @@ check:
         right: true
         why: Kas pateks į jūsų paštą, galės atkurti ir kitų paskyrų slaptažodžius.
       - text: Banko – ten mano pinigai.
-        why: Bankas dar prašo kodo iš telefono. Per el. paštą galima pakeisti visus kitus.
+        why: Bankas dar prašo kodo iš telefono. Per el. paštą galima pakeisti visus kitus slaptažodžius.
       - text: Jokio, sąsiuvinį kas nors grąžins.
         why: Nerizikuokite. Pirmiausia pakeiskite el. pašto slaptažodį.

@@ -70,7 +70,7 @@ check:
       - text: Close it. Take extensions only from the browser's own store.
         right: true
         why: A window that hurries you to install something is a warning sign. The store is the place for extensions.
-      - text: Install it. The video will not play without it.
+      - text: I install it. The video will not play without it.
         why: That is one of the signs of a bad extension. Close the window.
       - text: Install it, and remove it after the video.
         why: While it is there, it can read every page you open. Do not add it at all.
