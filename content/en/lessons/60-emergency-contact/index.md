@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/emergency/*.svg).
 id: 60-emergency-contact
 status: published
-translatedFrom: {lang: lt, source: "d99071f1bab6", practice: "a594407b0ce0"}
+translatedFrom: {lang: lt, source: "764abdb293bc", practice: "a594407b0ce0"}
 unverified: the phone menu names come from help pages, not from a real screen
 order: 285
 group: safe
@@ -30,7 +30,7 @@ platforms: [android, iphone]
 short:
   - Your phone can show a close person’s number even when it is locked. Your code stays secret.
   - On an iPhone, open **Health**, press your picture and **Medical ID**.
-  - On a Samsung phone, open **Settings** and **Safety and emergency**.
+  - On a Samsung phone, open **Settings** and **Safety and emergency**; on others, the Safety app.
   - Add the person and turn on showing them on the locked screen.
   - Check it on the locked screen with “Emergency”.
 steps:
@@ -39,7 +39,7 @@ steps:
     text: The locked screen has an “Emergency” button (1). Anyone who presses it sees your close person (2) and can call them, without your code. The code stays secret.
     image:
       src: media/shared/emergency/lock-emergency.svg
-      alt: 'Two phones. Left, the locked screen with a keypad for the code; 1: the red button at the bottom, circled. Right, the emergency screen; 2: the line at the top with a person sign and a heart, circled.'
+      alt: 'Two phones. Left, the locked screen with a keypad for the code; 1: the button at the bottom, circled. Right, the emergency information; 2: the line at the top with a person sign and a heart, circled.'
   - title: Open the safety settings
     kind: do
     only: [android]
@@ -83,7 +83,7 @@ steps:
       alt: 'An edit page on a phone. 1: the line with a green plus, circled.'
       marked: [Add Emergency Contact]
       unmarked: {Edit: earlier}
-    tip: The phone asks who the person is to you. Choose, for example, “Spouse” or “Friend”.
+    tip: The phone asks who the person is to you. Choose, for example, “Spouse” or “Friend”. The other fields are optional.
   - title: Show it on the locked screen
     kind: do
     only: [android]
@@ -106,11 +106,23 @@ steps:
       unmarked: {Done: later}
   - title: Check it
     kind: do
+    only: [android]
     away: true
-    text: Lock the phone and swipe up. Press “Emergency” (1), on a Samsung phone “Emergency call”. You see your close person (2)? Done.
+    text: Lock the phone and swipe up. Press “Emergency call” (1), then the green phone sign. You see your close person (2)? That’s it.
     image:
       src: media/shared/emergency/lock-emergency.svg
-      alt: 'Two phones. Left, the locked screen with a keypad for the code; 1: the red button at the bottom, circled. Right, the emergency screen; 2: the line at the top with a person sign and a heart, circled.'
-    warning: Don’t press the red call button or type a number, or you will call the emergency services. Go back.
+      alt: 'Two phones. Left, the locked screen with a keypad for the code; 1: the button at the bottom, circled. Right, the emergency information; 2: the line at the top with a person sign and a heart, circled.'
+    warning: Don’t dial anything. Called by mistake? Say it was a mistake.
+    tip: 'On other phones: “Emergency”, then “View emergency info”.'
+  - title: Check it
+    kind: do
+    only: [iphone]
+    away: true
+    text: Lock the phone and swipe up. At the bottom, press “Emergency” (1), then “Medical ID”. You see your close person (2)? That’s it.
+    image:
+      src: media/shared/emergency/lock-emergency.svg
+      alt: 'Two phones. Left, the locked screen with a keypad for the code; 1: the button at the bottom, circled. Right, the emergency information; 2: the line at the top with a person sign and a heart, circled.'
+    warning: Don’t dial anything. Called by mistake? Say it was a mistake.
+    tip: A phone with a button at the bottom? Press it instead of swiping.
 ---
-In the same place you can add allergies or medicines; medics will see them too.
+In the same place you can add allergies or medicines. Anyone who presses “Emergency” sees them, medics too.

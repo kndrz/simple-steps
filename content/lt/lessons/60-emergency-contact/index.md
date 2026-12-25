@@ -32,8 +32,8 @@ skills: {emergency-contact: Įrašyti artimąjį užrakintame ekrane}
 platforms: [android, iphone]
 short:
   - Telefonas gali rodyti artimojo numerį net užrakintas. Kodo jis neatskleidžia.
-  - „iPhone“ telefone atverkite **Sveikata**, paspauskite savo nuotrauką ir **Medicininė kortelė**.
-  - „Samsung“ telefone atverkite **Nustatymai** ir **Saugumas ir pavojus**.
+  - „iPhone“ telefone atidarykite **Sveikata**, paspauskite savo nuotrauką ir **Medicininė kortelė**.
+  - „Samsung“ telefone atidarykite **Nustatymai** ir **Saugumas ir pavojus**, kituose – programėlę „Saugumas“.
   - Įtraukite artimąjį ir įjunkite rodymą užrakintame ekrane.
   - Pasitikrinkite – užrakintame ekrane paspauskite „Pagalba“.
 steps:
@@ -42,40 +42,40 @@ steps:
     text: Užrakintame ekrane yra mygtukas „Pagalba“ (1). Jį paspaudęs bet kas pamatys jūsų artimąjį (2) ir galės jam paskambinti – be jūsų kodo. Kodas lieka paslaptis.
     image:
       src: media/shared/emergency/lock-emergency.svg
-      alt: 'Du telefonai. Kairėje užrakintas ekranas su klaviatūra kodui, 1 – apačioje apibrėžtas raudonas mygtukas. Dešinėje pagalbos ekranas, 2 – viršuje apibrėžta eilutė su žmogaus ženklu ir širdele.'
-  - title: Atverkite saugumo nustatymus
+      alt: 'Du telefonai. Kairėje užrakintas ekranas su klaviatūra kodui, 1 – apačioje apibrėžtas mygtukas. Dešinėje pagalbos informacija, 2 – viršuje apibrėžta eilutė su žmogaus ženklu ir širdele.'
+  - title: Atidarykite saugumo nustatymus
     kind: do
     only: [android]
     away: true
-    text: Atverkite **Nustatymai** ir paspauskite **Saugumas ir pavojus** (1) – eilutę su raudonu skydo ženklu.
+    text: Atidarykite **Nustatymai** ir paspauskite **Saugumas ir pavojus** (1) – eilutę su raudonu skydo ženklu.
     image:
       src: media/shared/emergency/android-safety.svg
       alt: 'Telefone nustatymų sąrašas. 1 – apibrėžta eilutė su raudonu skydo ženklu.'
       marked: [Saugumas ir pavojus]
       unmarked: {Nustatymai: earlier}
-    tip: 'Tokios eilutės nėra? Kituose telefonuose atverkite programą „Saugumas“, tada „Jūsų informacija“.'
-  - title: Atverkite medicininę kortelę
+    tip: 'Tokios eilutės nėra? Kituose telefonuose atidarykite programėlę „Saugumas“, tada „Jūsų informacija“.'
+  - title: Atidarykite medicininę kortelę
     kind: do
     only: [iphone]
     away: true
-    text: Atverkite programą **Sveikata**. Viršuje paspauskite savo nuotrauką (1), tada **Medicininė kortelė** (2).
+    text: Atidarykite programėlę **Sveikata**. Viršuje paspauskite savo nuotrauką (1), tada **Medicininė kortelė** (2).
     image:
       src: media/shared/emergency/iphone-health.svg
       alt: 'Du „iPhone“ telefonai. 1 – programos viršuje dešinėje apibrėžta apvali nuotrauka. 2 – kitame lange apibrėžta eilutė su raudona žvaigždute.'
       marked: [Medicininė kortelė]
       unmarked: {Sveikata: earlier}
-    tip: '„Sveikata“ – balta programa su raudona širdele. Matote mygtuką „Pradėti“? Paspauskite jį.'
+    tip: '„Sveikata“ – balta programėlė su raudona širdele. Matote mygtuką „Pradėti“? Paspauskite jį.'
   - title: Įtraukite artimąjį
     kind: do
     only: [android]
     away: true
-    text: Paspauskite avarinių kontaktų eilutę. Tada **Pridėti narį** (1), pasirinkite artimąjį ir paspauskite **Atlikta**.
+    text: Paspauskite „Avariniai kontaktai“. Tada **Pridėti narį** (1), pasirinkite artimąjį ir paspauskite **Atlikta**.
     image:
       src: media/shared/emergency/android-add.svg
       alt: 'Telefone kontaktų puslapis. 1 – apibrėžta eilutė su pliusu.'
       marked: [Pridėti narį]
       unmarked: {Atlikta: later}
-    tip: Programoje „Saugumas“ – „Kritinės padėties kontaktai“, tada „Pridėti kontaktą“.
+    tip: Programėlėje „Saugumas“ – „Kritinės padėties kontaktai“, tada „Pridėti kontaktą“.
   - title: Įtraukite artimąjį
     kind: do
     only: [iphone]
@@ -86,7 +86,7 @@ steps:
       alt: 'Telefone redagavimo puslapis. 1 – apibrėžta eilutė su žaliu pliusu.'
       marked: [Įtraukti adresatą nelaimės atveju]
       unmarked: {Redaguoti: earlier}
-    tip: Telefonas paklaus, kas jums tas žmogus. Pasirinkite, pavyzdžiui, „Sutuoktinis“ ar „Draugas“.
+    tip: Telefonas paklaus, kas jums tas žmogus. Pasirinkite, pavyzdžiui, „Sutuoktinis“ ar „Draugas“. Kitų laukelių pildyti nebūtina.
   - title: Rodykite užrakintame ekrane
     kind: do
     only: [android]
@@ -96,7 +96,7 @@ steps:
       src: media/shared/emergency/android-show-locked.svg
       alt: 'Telefone kontaktų puslapis. 1 – viršuje apibrėžtas jungiklis.'
       marked: [Rodyti užrakintame ekrane]
-    tip: Programoje „Saugumas“ – „Kritinės padėties informacijos prieiga“, tada „Rodyti, kai užrakinta“.
+    tip: Programėlėje „Saugumas“ – „Kritinės padėties informacijos prieiga“, tada „Rodyti, kai užrakinta“.
   - title: Rodykite užrakintame ekrane
     kind: do
     only: [iphone]
@@ -109,11 +109,23 @@ steps:
       unmarked: {Atlikta: later}
   - title: Pasitikrinkite
     kind: do
+    only: [android]
     away: true
-    text: Užrakinkite telefoną ir perbraukite aukštyn. Paspauskite „Pagalba“ (1) – „Samsung“ telefone „Pagalbos skambutis“. Matote artimąjį (2)? Paruošta.
+    text: Užrakinkite telefoną ir perbraukite aukštyn. Paspauskite „Pagalbos skambutis“ (1), tada žalią ragelio ženklą. Matote artimąjį (2)? Viskas.
     image:
       src: media/shared/emergency/lock-emergency.svg
-      alt: 'Du telefonai. Kairėje užrakintas ekranas su klaviatūra kodui, 1 – apačioje apibrėžtas raudonas mygtukas. Dešinėje pagalbos ekranas, 2 – viršuje apibrėžta eilutė su žmogaus ženklu ir širdele.'
-    warning: Nespauskite raudono skambinimo mygtuko ir nerinkite numerio – paskambinsite pagalbos tarnybai. Grįžkite atgal.
+      alt: 'Du telefonai. Kairėje užrakintas ekranas su klaviatūra kodui, 1 – apačioje apibrėžtas mygtukas. Dešinėje pagalbos informacija, 2 – viršuje apibrėžta eilutė su žmogaus ženklu ir širdele.'
+    warning: Nieko nerinkite. Netyčia paskambinote? Pasakykite, kad suklydote.
+    tip: Kituose telefonuose – „Kritinė padėtis“, tada „Peržiūrėti kritinės padėties informaciją“.
+  - title: Pasitikrinkite
+    kind: do
+    only: [iphone]
+    away: true
+    text: Užrakinkite telefoną ir perbraukite aukštyn. Apačioje paspauskite „Pagalba“ (1), tada „Medicininė kortelė“. Matote artimąjį (2)? Viskas.
+    image:
+      src: media/shared/emergency/lock-emergency.svg
+      alt: 'Du telefonai. Kairėje užrakintas ekranas su klaviatūra kodui, 1 – apačioje apibrėžtas mygtukas. Dešinėje pagalbos informacija, 2 – viršuje apibrėžta eilutė su žmogaus ženklu ir širdele.'
+    warning: Nieko nerinkite. Netyčia paskambinote? Pasakykite, kad suklydote.
+    tip: Telefonas su mygtuku apačioje? Užuot braukę, paspauskite jį.
 ---
-Ten pat galite įrašyti alergijas ar vaistus – juos pamatys ir medikai.
+Ten pat galite įrašyti alergijas ar vaistus. Juos matys kiekvienas, paspaudęs „Pagalba“, – ir medikai.
