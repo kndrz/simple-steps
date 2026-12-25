@@ -44,7 +44,7 @@ steps:
       src: media/shared/notifications/notifications-open-android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – kitame ekrane apibrėžta pirmoji eilutė.'
       marked: [Pranešimai, Programų pranešimai]
-    tip: „Samsung“ telefone ši eilutė vadinasi „Programos pranešimai“. Sąraše nematote reikiamos programėlės? Viršuje vietoj „Naujausios“ pasirinkite „Visos programos“.
+    tip: Krumpliaračio pradžios ekrane nėra? Perbraukite aukštyn – jis bus visų programėlių sąraše. „Samsung“ telefone ši eilutė vadinasi „Programos pranešimai“. Sąraše nematote reikiamos programėlės? Viršuje vietoj „Naujausios“ pasirinkite „Visos programos“.
   - title: Išjunkite vieną programėlę
     kind: do
     only: [android]

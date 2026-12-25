@@ -15,7 +15,7 @@ status: published
 order: 128
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "97718bf4cd51", practice: "1e6f49f5c3c0"}
+translatedFrom: {lang: lt, source: "5acc9976db80", practice: "1e6f49f5c3c0"}
 title: Turn off an app's pushy notifications
 summary: A shop or a game keeps buzzing? Turn off that one app's notifications, and calls and messages still come as before.
 minutes: 3
@@ -45,7 +45,7 @@ steps:
       src: media/shared/notifications/notifications-open-android.svg
       alt: 'Two phones. 1: in the settings list, the line with a bell is ringed. 2: on the next screen, the first line is ringed.'
       marked: [Notifications, App notifications]
-    tip: Can't see the app you want in the list? At the top, change “Most recent” to “All apps”.
+    tip: No gear on the Home screen? Swipe up; it's in the list of all apps. Can't see the app you want in the list? At the top, change “Most recent” to “All apps”.
   - title: Turn off one app
     kind: do
     only: [android]
