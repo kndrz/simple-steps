@@ -20,7 +20,7 @@ unverified: where the microphone sits comes from Google's, Samsung's and Apple's
 order: 34
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "d84df155ee8a", practice: "7fe6c33a2669"}
+translatedFrom: {lang: lt, source: "2565cce6b7ed", practice: "7fe6c33a2669"}
 title: Type by speaking
 summary: 'Small letters, a long message? Press the microphone on the keyboard and say it: the phone writes it down.'
 minutes: 3
@@ -52,7 +52,7 @@ steps:
       src: media/shared/voicetype/voice-android.svg
       alt: 'A phone with a message field and the keyboard. Beside it, the top strip of the keyboard enlarged: 1 marks the microphone on the right. Below, the field; 2 marks the words that appeared in it.'
       marked: [microphone, field]
-    tip: When you finish, press the microphone again. No microphone? On a Samsung keyboard it may be in the toolbar or under the comma key; hold that key. The first time, allow the use of the microphone.
+    tip: When you finish, press the microphone again. No microphone? On a Samsung keyboard it may be in the toolbar or under the comma key; hold that key. The first time, allow the use of the microphone. Words come out in the wrong language? In the keyboard settings, under voice input, choose Google voice typing.
   - title: Speak to the keyboard
     kind: do
     only: [iphone]
