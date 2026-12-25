@@ -64,10 +64,11 @@ steps:
   - title: Pridėkite nuotrauką
     kind: do
     only: [android]
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nufotografuokite visą užrašą. Asmens kodą uždenkite pirštu.
 
-      Nukopijuokite klausimą žemiau. „ChatGPT“ skirtuke jį įklijuokite, spauskite **+** (1), **Nuotraukos** (2), nuotrauką ir rodyklę.
+      Nukopijuokite klausimą žemiau ir atidarykite „ChatGPT“. Ten jį įklijuokite, spauskite **+** (1), **Nuotraukos** (2), nuotrauką ir rodyklę.
     prompt: Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
@@ -77,10 +78,11 @@ steps:
   - title: Pridėkite nuotrauką
     kind: do
     only: [iphone]
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nufotografuokite visą užrašą. Asmens kodą uždenkite pirštu.
 
-      Nukopijuokite klausimą žemiau. „ChatGPT“ skirtuke jį įklijuokite, spauskite **+** (1), **Nuotraukų biblioteka** (2), nuotrauką ir rodyklę.
+      Nukopijuokite klausimą žemiau ir atidarykite „ChatGPT“. Ten jį įklijuokite, spauskite **+** (1), **Nuotraukų biblioteka** (2), nuotrauką ir rodyklę.
     prompt: Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg

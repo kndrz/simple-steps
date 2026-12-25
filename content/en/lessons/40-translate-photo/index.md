@@ -11,7 +11,7 @@
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 id: 40-translate-photo
 status: published
-translatedFrom: {lang: lt, source: "23b64181b735", practice: "43271f2fa93f"}
+translatedFrom: {lang: lt, source: "0e2be8fa55cc", practice: "43271f2fa93f"}
 order: 275
 group: life
 reviewed: 2026-12-24
@@ -66,10 +66,11 @@ steps:
   - title: Add your photo
     kind: do
     only: [android]
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Photograph the whole text. Cover ID numbers with a finger.
 
-      Copy the question below. In the ChatGPT tab, paste it, press **+** (1), **Photos** (2), the photo and the arrow.
+      Copy the question below and open ChatGPT. There, paste it, press **+** (1), **Photos** (2), the photo and the arrow.
     prompt: Translate this into English and explain in plain words what it means.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
@@ -79,10 +80,11 @@ steps:
   - title: Add your photo
     kind: do
     only: [iphone]
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Photograph the whole text. Cover ID numbers with a finger.
 
-      Copy the question below. In the ChatGPT tab, paste it, press **+** (1), **Photo Library** (2), the photo and the arrow.
+      Copy the question below and open ChatGPT. There, paste it, press **+** (1), **Photo Library** (2), the photo and the arrow.
     prompt: Translate this into English and explain in plain words what it means.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
