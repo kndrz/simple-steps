@@ -7,17 +7,28 @@ check:
       src: media/shared/chatgpt/phone-answer.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
     answers:
-      - text: I ask which clause says so, and find that clause in the contract.
-        right: true
-        why: With the number of the clause, you find it in a minute and read it yourself.
       - text: 'I ask: “Are you sure?”'
         why: AI may simply agree with you. What the contract itself says counts.
       - text: I believe it.
         why: AI can be wrong or miss something. Find that clause in the contract.
+      - text: I ask which clause says so, and find that clause in the contract.
+        right: true
+        why: With the number of the clause, you find it in a minute and read it yourself.
   - question: You are about to sign a home loan. AI found nothing wrong in the contract. What do you do?
     answers:
+      - text: I sign it.
+        why: AI can miss an important line. For a contract like this, ask a lawyer first.
+      - text: I ask AI to check it again, then sign.
+        why: A second check is still AI. For a loan or a home, talk to a lawyer first.
       - text: I still show the contract to a lawyer.
         right: true
         why: For a loan or a home, AI does not replace a lawyer, but it can help you prepare your questions.
-      - text: I sign it.
-        why: AI can miss an important line. For a contract like this, ask a lawyer first.
+  - question: AI explained the clause, but you still do not understand it. What do you do?
+    answers:
+      - text: I ask for it more simply, with an example.
+        right: true
+        why: AI explains it another way as many times as you need. An example with numbers often helps most.
+      - text: I sign, since AI explained it all.
+        why: You sign, not AI. Only sign what you understand.
+      - text: I stop asking. AI is too hard to follow.
+        why: Write “simpler” or “with an example”, and AI adjusts the answer to you.

@@ -79,6 +79,7 @@
     "offNote": "Šioje svetainėje tai neįjungta, todėl žingsnių čia nėra.",
     "start": "Pradėti pamoką",
     "continue": "Tęsti nuo {n}\u00a0žingsnio",
+    "startAt": "Pradėti nuo {n}\u00a0žingsnio",
     "toCheck": "Atsakyti į klausimus",
     "again": "Peržiūrėti dar kartą",
     "done": "Baigta",
@@ -321,12 +322,14 @@
       "phone-home": "telefono pradžios ekranas",
       "settings": "nustatymai",
       "messages": "žinučių programėlė",
-      "ask-ai": "kino svetainė ir pokalbis su DI"
+      "ask-ai": "kino svetainė ir pokalbis su DI",
+      "tabs": "naršyklė su dviem skirtukais"
     },
     "parts": {
       "back": "Atgal",
       "reload": "Įkelti iš naujo",
       "menu": "Meniu",
+      "tabs": "Skirtukai",
       "address": "Adreso eilutė",
       "searchBox": "Paieškos laukelis",
       "on": "Įjungta",

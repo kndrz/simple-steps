@@ -414,6 +414,21 @@ html.has-bottom-keys {
   background: var(--card);
   line-height: 1.4;
 }
+/* With JavaScript on, the card stands in the page from the first paint unless this device closed it
+   (public/frame-guard.js marks <html> before the page is drawn). Shown later by come-back.ts, it
+   pushed the step down: a layout shift of 0.2 on a phone. Without JavaScript it stays hidden.
+   Once come-back.ts runs (data-come-back-ready) the hidden attribute alone decides. */
+@media (scripting: enabled) {
+  html:not([data-come-back-closed], [data-come-back-ready]) .come-back[hidden] {
+    display: block !important; /* over base.css's [hidden] rule, which is !important too */
+  }
+  /* A task done on a phone, read on a computer: no flash before come-back.ts leaves its card hidden.
+     Matches once the card carries data-phone-task (ComeBack.astro › phoneTask, coming with the lesson
+     32 to 35 work); until then a computer shows the card, as main does. */
+  html[data-computer] .come-back[data-phone-task][hidden] {
+    display: none !important;
+  }
+}
 .come-back p {
   margin: 0 0 var(--s-1);
 }

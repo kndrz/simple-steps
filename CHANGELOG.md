@@ -8,6 +8,7 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
@@ -55,6 +56,18 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
+  camera at the code, read the address in the link, and only then open it; a code on a street machine
+  that asks for your card is a scam sign. Three steps, three minutes, three check questions. New skill
+  `scan-qr`, three wordless drawings in `media/shared/qr/`.
+- **Lesson 42: save a phone number with a name** (level Everyday, topic Your device, Android and
+  iPhone). From the calls list: the call (Android) or ⓘ (iPhone), a new contact, a name you will search by,
+  save. Four steps, three minutes, with three check questions (one on a "new number" scam). New skill
+  `save-contact`.
+- **A glossary of phone words** (`docs/ui-labels.md`): the Lithuanian and English labels of iPhone,
+  Google Android and Samsung screens that lessons name, each with its system version, source and
+  confidence, the look-alike traps (taupymo or tausojimo, adresatas or kontaktas), and the words
+  still to check. A fork adds its own language's column.
 - **Plural forms in UI strings**, for any language: `{n, plural, one {# person} other {# people}}`
   (the plural part of ICU MessageFormat), picked with `Intl.PluralRules` on the pages and in their
   scripts (`src/lib/strings.ts` › `formatMessage`). Five strings use it (`who.full`, `who.nameHint`,
@@ -69,9 +82,13 @@ forks should read **Changed** and **Removed** before pulling).
 - Lessons 26, 28 and 38 on the smallest phone (320×568): the Copy key is in sight above Back / Next again. How to
   paste moved into line 3 under the Open key, and in lesson 38 the address check moved to the tip.
 - Lesson 38 step 2 on a laptop (1366×768): line 3 and the way back fit above Back / Next. The Mac's Cmd key moved to the tip.
+- **Lesson 37's Android drawings show an Android phone**: the two Wi-Fi pictures for Android had the
+  iPhone's pill-shaped camera; they now have the round camera hole and the Android corners.
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
   **Continue**; the text now names that key. The test of the keys' words knows that a lesson with
   questions ends its last step with Continue.
+- The card "Keep this lesson open, then come back here." is in place from the first paint, so the step no
+  longer jumps down when it appears (a layout shift of about 0.2 on a phone).
 - On a laptop the words to copy fold to three lines, as on a phone, and Back / Next never cut a
   line of "3. There…" or the cookie line (lesson 11 at 1366×768).
 - A step written for computers only that shows your screenshot (`proof: true`) keeps the file key
@@ -104,6 +121,11 @@ forks should read **Changed** and **Removed** before pulling).
   shape has no Try it, so it fired on every new lesson (36, 37 and the rewrites).
 
 ### Changed
+- **Lesson 25: the copy step has a phone's and a computer's version**, each with its own picture and
+  the message to copy on the page; the computer's says to hold the mouse button and select it all.
+  On a step with both an example and a picture, the picture follows the words, so the step's order
+  stays on a phone's first screen. Step moves `2026-12-devices-25`, server migration
+  `1766801700_devices_25`.
 - **Lessons 4, 7, 9, 10, 13, 29 and 30: what a beginner's walk found before they went live.** The
   paste steps (7, 9, 10, 13, 30) show a computer's way beside the phone's, in a new wordless drawing
   `media/shared/chatgpt/paste-devices.svg` (the phone's paste menu, Ctrl and V on a keyboard).
@@ -140,6 +162,15 @@ forks should read **Changed** and **Removed** before pulling).
   above and below.
 - Lesson 0 step 3: "Done with a step? Press Continue" for every step, its circle turns green; the
   progress card says to keep it somewhere safe.
+- **Try it on a browser's tabs** (new screen `tabs`): lesson 0's tab step lets the learner press the
+  tabs on a look-alike browser before doing it for real, in the form of their device (a computer's
+  row of tabs, Android's square, Safari's ⋯ and All Tabs). `try:` in practice.yaml may now be a list,
+  one block per device's step. Forks: new `practice.parts.tabs` and `practice.screens.tabs` words. On an iPhone, Chrome, Firefox and Edge get their own (the square at the bottom):
+  a Try it may name its `browser:` like a step's `browsers:` version.
+- Lesson 0's tab drawings on phones show the site's icon and the globe twice as big; the come-back
+  line names "the lesson's tab", and Safari's says where ⋯ is. Forks: FORKING.md says those drawings
+  carry the logo. Lithuanian: the site's icon is „svetainės piktograma" everywhere. Step 3: grey circles are
+  "not done yet" (steps ahead are grey too, so not "skipped").
 - **Lesson 0, the tab step:** says what a tab is, and the drawings show which tab is which: this
   lesson's tab carries the site's own icon, the other website's a globe; the tabs square carries
   no number (it read as "2 1" beside marker 1). Check question 1 fits computers too.
@@ -189,6 +220,12 @@ forks should read **Changed** and **Removed** before pulling).
   unchanged): on a phone, lesson 0's pictures drop from about 70 KB to about 30 to 45 KB each, and look the same.
 - Every page preloads the font files its own text needs, so on slow mobile data the text no
   longer jumps when the font arrives (build step, no change to the look).
+- A computer's own steps where a phone's did not fit: lesson 5's paste and lesson 11's paste and own
+  contract (click the box, Ctrl and V), lesson 31's "see your screenshot" for Windows and Mac (Ctrl or
+  Cmd and V, with the keys drawn). Lessons 6 and 8 (photograph a letter, a broken thing) are for phones.
+- Every check of lessons 5, 6, 8, 11, 24 and 31 has 3 questions of 3 answers, and the right answer
+  stands in a different place in each question (lessons 25 too).
+- Lesson 24's pictures show a sheet of paper in the camera, the zoom and the photo list (not a flower).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
   backup works, find it (Google Photos or iCloud), switch it on, see that it worked; one calm line that a
   photo deleted on the phone also goes from the backup. **Lesson 37: connect to Wi-Fi** (level Everyday,
