@@ -106,6 +106,11 @@ function render(data: ProgressData) {
 function revealKey() {
   const card = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
   if (!card?.matches('.lesson-card')) return;
+  // Out of sight, cards are laid out at an estimated height (content-visibility, pages.css); once
+  // drawn, the ones above this card take their real height and would move it off the screen. Opened
+  // at a card, the list lays out every card at its real height, then goes back to the card's top.
+  list?.classList.add('is-whole');
+  card.scrollIntoView({ block: 'start' });
   const go = card.querySelector<HTMLElement>('[data-go]:not([hidden])');
   const below = go ? go.getBoundingClientRect().bottom - window.innerHeight : 0;
   // A little room under it, for its shadow edge.
@@ -113,6 +118,8 @@ function revealKey() {
 }
 
 if (list) {
+  // Opened at a card: every card at its real height from the start, so the browser's own jump lands.
+  if (location.hash.startsWith('#lesson-')) list.classList.add('is-whole');
   render(progressStore().get());
   const afterJump = () => requestAnimationFrame(() => requestAnimationFrame(revealKey));
   if (document.readyState === 'complete') afterJump();

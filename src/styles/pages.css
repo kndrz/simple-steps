@@ -649,6 +649,11 @@
     contain-intrinsic-size: auto 12rem;
   }
 }
+/* Opened at a card (#lesson-…, src/scripts/lessons.ts): every card at its real height, so the ones
+   above it do not move it once drawn. */
+.is-whole .lesson-list .lesson-card {
+  content-visibility: visible;
+}
 .lesson-card:hover {
   background: var(--sunken);
 }
@@ -678,6 +683,16 @@
 .lesson-card h3 a:focus-visible::after {
   outline: 0.2rem solid var(--focus);
   outline-offset: 0.4rem;
+}
+/* A list's card skips its painting while out of sight (content-visibility, above), and that clips
+   whatever its children draw outside it: the ring around the card would vanish. In a list the card
+   draws the ring itself; an element's own outline is not clipped by its own containment. */
+.lesson-list .lesson-card:has(> :is(h2, h3) a:focus-visible) {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.4rem;
+}
+.lesson-list .lesson-card :is(h2, h3) a:focus-visible::after {
+  outline: none;
 }
 .lesson-card p {
   margin: 0 0 var(--s-2);
