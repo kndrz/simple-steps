@@ -50,7 +50,7 @@ steps:
     image:
       src: media/shared/ticket/ticket-search.svg
       alt: 'Du telefonai. 1 – apibrėžti du laukeliai su vietos ženklu. 2 – laukelis su kalendoriaus ženklu. 3 – mėlynas mygtukas su didinamuoju stiklu. Paskui – reisų sąrašas.'
-    tip: Pirkite pačios bendrovės ar autobusų stoties svetainėje, ne per reklamą paieškoje. Traukinių bilietai – ltglink.lt ir programėlė „LTG Link“, autobusų – autobusubilietai.lt ir programėlė „Autobusų bilietai“.
+    tip: Pirkite bendrovės, stoties ar jų oficialioje bilietų svetainėje, ne per reklamą paieškoje. Traukinių bilietai – ltglink.lt ir programėlė „LTG Link“, autobusų – autobusubilietai.lt ir programėlė „Autobusų bilietai“.
   - title: Pasirinkite reisą
     kind: do
     away: true
@@ -60,15 +60,24 @@ steps:
       src: media/shared/ticket/ticket-pick.svg
       alt: 'Du telefonai. 1 – reisų sąraše apibrėžta antra eilutė. 2 – kitame ekrane apibrėžta pažymėta eilutė su varnele.'
     tip: Su nuolaidos bilietu kelionėje turėkite dokumentą, kuris ją įrodo. Kontrolierius gali jo paprašyti.
-  - title: Sumokėkite ir parodykite
+  - title: Sumokėkite
+    kind: do
+    sensitive: true
+    away: true
+    text: |
+      Įrašykite el. paštą, pasirinkite, kaip mokėsite, ir paspauskite mokėjimo mygtuką (1). Gali atsiverti banko puslapis: patvirtinkite ir grįšite atgal. Bilietas ateis laišku.
+    image:
+      src: media/shared/ticket/ticket-pay.svg
+      alt: 'Du telefonai. 1 – mokėjimo ekrane apibrėžtas mėlynas mygtukas apačioje. Paskui – bilietas su kvadratiniu brūkšniniu kodu.'
+    warning: Kortelės numerio ir banko kodų niekam nesiųskite – nei žinute, nei ekrano kopija, nei DI.
+  - title: Parodykite bilietą
     kind: do
     away: true
     text: |
-      Įrašykite el. paštą, pasirinkite, kaip mokėsite, ir paspauskite mokėjimo mygtuką (1). Gali atsiverti banko puslapis: patvirtinkite ir grįšite atgal. Bilietas ateis laišku. Kelionėje parodykite jo kodą (2).
+      Kelionėje atidarykite laišką ar programėlę ir parodykite bilieto kodą (1).
     image:
-      src: media/shared/ticket/ticket-pay.svg
-      alt: 'Du telefonai. 1 – mokėjimo ekrane apibrėžtas mėlynas mygtukas apačioje. 2 – bilieto ekrane apibrėžtas kvadratinis brūkšninis kodas.'
+      src: media/shared/ticket/ticket-show.svg
+      alt: 'Telefonas su bilietu. 1 – apibrėžtas kvadratinis brūkšninis kodas.'
     tip: Pirkote kompiuteriu ar bijote, kad telefonas išsikraus? Laišką su bilietu atsidarykite telefone arba bilietą atsispausdinkite.
-    warning: Puslapio su kortelės numeriu ar banko kodais niekam nesiųskite, net DI.
 ---
 Laiško su bilietu nėra? Pažiūrėkite aplanke „Šlamštas“. Pakeisti ar grąžinti bilietą dažniausiai galima ten, kur jį pirkote.

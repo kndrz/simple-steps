@@ -11,7 +11,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/ticket/*.svg).
 id: 65-bus-train-ticket
 status: published
-translatedFrom: {lang: lt, source: "c58351324921", practice: "4374c4c5b6a3"}
+translatedFrom: {lang: lt, source: "cfa57f11e517", practice: "a927e35cb2f3"}
 countryChecked: [short 5, step 2 tip]
 order: 264
 group: life
@@ -49,7 +49,7 @@ steps:
     image:
       src: media/shared/ticket/ticket-search.svg
       alt: 'Two phones. 1: two boxes with a place sign are outlined. 2: a box with a calendar sign. 3: a blue key with a magnifying glass. Then a list of departures.'
-    tip: Buy on the company's own website or app, or the bus station's, not through an ad in the search results. Then you know the ticket is real.
+    tip: Buy on the company's or the station's website or app, or their official ticket site. Don't buy through an ad in the search results.
   - title: Choose a departure
     kind: do
     away: true
@@ -59,15 +59,24 @@ steps:
       src: media/shared/ticket/ticket-pick.svg
       alt: 'Two phones. 1: in the list of departures, the second line is outlined. 2: on the next screen, a ticked line is outlined.'
     tip: With a discount ticket, carry the document that proves it. An inspector may ask for it.
-  - title: Pay and show it
+  - title: Pay
+    kind: do
+    sensitive: true
+    away: true
+    text: |
+      Type your email, choose how to pay and press the pay key (1). A bank page may open: confirm, and you come back. The ticket comes by email.
+    image:
+      src: media/shared/ticket/ticket-pay.svg
+      alt: 'Two phones. 1: on the payment screen, the blue key at the bottom is outlined. Then the ticket with a square barcode.'
+    warning: 'Never send your card number or bank codes to anyone: not by message, not as a screenshot, not to AI.'
+  - title: Show the ticket
     kind: do
     away: true
     text: |
-      Type your email, choose how to pay and press the pay key (1). Your bank's page may open: confirm, and you come back. The ticket comes by email. On the way, show its code (2).
+      On the way, open the email or app and show the ticket's code (1).
     image:
-      src: media/shared/ticket/ticket-pay.svg
-      alt: 'Two phones. 1: on the payment screen, the blue key at the bottom is outlined. 2: on the ticket screen, the square barcode is outlined.'
+      src: media/shared/ticket/ticket-show.svg
+      alt: 'A phone with a ticket. 1: the square barcode is outlined.'
     tip: Bought it on a computer, or worried your phone runs out of battery? Open the email with the ticket on your phone, or print the ticket.
-    warning: Never send anyone a page with your card number or bank codes, not even AI.
 ---
 No email with the ticket? Look in the Spam folder. You can usually change or refund the ticket where you bought it.

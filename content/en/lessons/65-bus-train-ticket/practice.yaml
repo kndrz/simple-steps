@@ -1,6 +1,6 @@
 # "Check yourself" for lesson 65 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
 # and asks the learner to judge it. Translating: translate the words, keep the order of the answers and right:.
-# No "Try it" screen: the learner buys a real ticket (steps 2 to 4).
+# No "Try it" screen: the learner buys a real ticket (steps 2 to 5).
 check:
   - question: The driver asks to see your ticket. What do you show on your phone?
     answers:
