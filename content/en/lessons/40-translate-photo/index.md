@@ -54,7 +54,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Send the label to ChatGPT. Compare with step 1.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    there: There, hold your finger on the box, press **Paste**, then press the arrow.
     prompt: |
       Translate this into English and explain in plain words what it means.
       “Nach dem Öffnen im Kühlschrank aufbewahren und innerhalb von 3 Tagen verbrauchen. Mindestens haltbar bis 30.04.2027.”
