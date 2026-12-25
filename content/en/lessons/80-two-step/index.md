@@ -16,7 +16,7 @@
 # box for the device and place and two keys (the right one blue). No words, every text is a bar.
 id: 80-two-step
 status: published
-translatedFrom: {lang: lt, source: "674a016f7156", practice: "713d54f0787d"}
+translatedFrom: {lang: lt, source: "750b1e8cc5e9", practice: "713d54f0787d"}
 order: 308
 group: safe
 reviewed: 2026-12-25
@@ -40,7 +40,7 @@ steps:
   - title: Open security
     kind: do
     away: true
-    text: Open your Google Account. On Android, it's the “Google” line in Settings. On an iPhone, tap your picture in the Gmail app, then “Manage your Google Account”. Press “Security & sign-in” (1).
+    text: Open your Google Account. On Android, it's the “Google” line in Settings. On an iPhone, press your picture in the Gmail app, then “Manage your Google Account”. Press “Security & sign-in” (1).
     image:
       src: media/shared/twostep/twostep-open.svg
       alt: 'A phone with an account page. 1, the line with a shield sign, outlined.'
@@ -60,7 +60,7 @@ steps:
     image:
       src: media/shared/twostep/twostep-prompt.svg
       alt: 'A phone with a question. 1, a box with the device and the place, outlined. 2, at the bottom right, a blue key, outlined.'
-    tip: The phone shows a number? Tap the same number the other screen shows.
+    tip: The phone shows a number? Press the same number the other screen shows.
     warning: The question came, but you aren't signing in? Press “No” and change your password. Never tell anyone the code.
 ---
 A password can be stolen; your phone is much harder to take. The second step uses that.

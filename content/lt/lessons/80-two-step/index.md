@@ -30,15 +30,15 @@ uses: [email-address, strong-password]
 skills: {two-step: Įjungti patvirtinimą dviem veiksmais}
 platforms: [android, iphone]
 short:
-  - Atverkite „Google“ paskyrą ir „Sauga ir prisijungimas“.
+  - Atidarykite „Google“ paskyrą ir „Sauga ir prisijungimas“.
   - Pasirinkite „Patvirtinimas dviem veiksmais“ ir paspauskite „Įjungti“.
   - Toliau telefonas klaus, ar tai jūs prisijungiate.
   - Ne jūs? Spauskite „Ne“ ir pasikeiskite slaptažodį.
 steps:
-  - title: Atverkite saugą
+  - title: Atidarykite saugos nustatymus
     kind: do
     away: true
-    text: Atverkite „Google“ paskyrą. „Android“ telefone – nustatymuose eilutė „Google“. „iPhone“ – „Gmail“ programėlėje paspauskite savo nuotrauką, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
+    text: Atidarykite „Google“ paskyrą. „Android“ telefone – nustatymuose eilutė „Google“. „iPhone“ – „Gmail“ programėlėje paspauskite savo nuotrauką, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
     image:
       src: media/shared/twostep/twostep-open.svg
       alt: 'Telefonas su paskyros puslapiu. 1 – apibrėžta eilutė su skydo ženklu.'
@@ -54,7 +54,7 @@ steps:
   - title: Patvirtinkite, kad tai jūs
     kind: do
     away: true
-    text: Kitą kartą jungiantis naujame įrenginyje telefonas paklaus, ar tai jūs. Perskaitykite, koks įrenginys ir kur (1). Tai jūs? Paspauskite „Taip“ (2).
+    text: Kitą kartą, kai jungsitės naujame įrenginyje, telefonas paklaus, ar tai jūs. Perskaitykite, koks įrenginys ir kur (1). Tai jūs? Paspauskite „Taip“ (2).
     image:
       src: media/shared/twostep/twostep-prompt.svg
       alt: 'Telefonas su klausimu. 1 – apibrėžtas langelis su įrenginiu ir vieta. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
