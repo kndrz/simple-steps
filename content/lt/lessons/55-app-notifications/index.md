@@ -34,7 +34,7 @@ steps:
     text: Parduotuvės ir žaidimai siunčia pranešimus kelis kartus per dieną. Išjunkite tik trukdančios programėlės pranešimus. Pati programėlė lieka telefone, o skambučiai ir žinutės ateina kaip ateidavo.
     image:
       src: media/shared/notifications/notifications-idea.svg
-      alt: 'Telefono ekranas, pilnas pranešimų. Šalia – perbrauktas varpelis.'
+      alt: 'Telefono ekranas, pilnas parduotuvės pranešimų su pirkinių krepšelio ženklu. Šalia – perbrauktas krepšelis.'
   - title: Atidarykite pranešimų sąrašą
     kind: do
     only: [android]
@@ -45,17 +45,17 @@ steps:
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – kitame ekrane apibrėžta pirmoji eilutė.'
       marked: [Pranešimai, Programų pranešimai]
       unmarked: {Nustatymai: device}
-    tip: „Samsung“ telefone ši eilutė vadinasi „Programos pranešimai“. Sąraše nematote reikiamos programėlės? Paspauskite „Dar“ arba „Visi“.
+    tip: „Samsung“ telefone ši eilutė vadinasi „Programos pranešimai“. Sąraše nematote reikiamos programėlės? Viršuje vietoj „Naujausios“ pasirinkite „Visos programos“.
   - title: Išjunkite vieną programėlę
     kind: do
     only: [android]
     away: true
-    text: Raskite programėlę, kuri jums trukdo. Neseniai rašiusios būna viršuje. Paspauskite jungiklį šalia jos (1), kad jis taptų pilkas. Banko ir „Smart-ID“ jungiklių nelieskite.
+    text: Raskite programėlę, kuri jums trukdo. Neseniai pranešimų siuntusios programėlės būna viršuje. Paspauskite jungiklį šalia jos (1), kad jis taptų pilkas. Banko ir „Smart-ID“ jungiklių nelieskite.
     image:
       src: media/shared/notifications/notifications-off-android.svg
       alt: 'Programėlių sąrašas su jungikliais. 1 – apibrėžtas antros eilutės jungiklis, jis išjungtas, pilkas.'
       marked: [jungiklį]
-  - title: Atidarykite programėlės pranešimus
+  - title: Atidarykite pranešimų sąrašą
     kind: do
     only: [iphone]
     away: true
@@ -75,4 +75,4 @@ steps:
       alt: '„iPhone“ ekranas. 1 – viršuje apibrėžtas išjungtas, pilkas jungiklis, žemiau tuščia.'
       marked: [Leisti pranešimus]
 ---
-Banko ir „Smart-ID“ pranešimais patvirtinate prisijungimą ir mokėjimus, todėl jų neišjunkite. Pasigedote kitų pranešimų? Grįžkite ten pat ir įjunkite jungiklį vėl. Norite tylos visam telefonui, pavyzdžiui, per susirinkimą? Tam yra telefono tylos režimas.
+Banko ir „Smart-ID“ pranešimais patvirtinate prisijungimą ir mokėjimus, todėl jų neišjunkite. Pasigedote tos programėlės pranešimų? Įjunkite jos jungiklį vėl. Norite tylos visam telefonui, pavyzdžiui, per susirinkimą? Tam yra telefono tylos režimas.

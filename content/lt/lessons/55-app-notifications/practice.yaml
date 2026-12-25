@@ -10,7 +10,7 @@ check:
       - text: Išjungiu visus telefono pranešimus.
         why: Tada nepamatysite ir žinučių. Užtenka vienos programėlės.
       - text: Kenčiu, nieko nepadarysi.
-        why: Galima. Vienas jungiklis nustatymuose, ir tylu.
+        why: Yra ką padaryti. Vienas jungiklis nustatymuose, ir tylu.
   - question: Išjungėte žaidimo pranešimus. Kas nutiks pačiam žaidimui?
     answers:
       - text: Jis išsitrins iš telefono.
