@@ -23,6 +23,7 @@
     "check:licenses": "node scripts/python-tool.mjs reuse lint",
     "check:workflows": "node scripts/python-tool.mjs zizmor --offline --min-severity medium .github/workflows/",
     "lessons:check": "node scripts/lessons-check.ts",
+    "lessons:list": "node scripts/lessons-list.ts",
     "lessons:orders": "node scripts/lessons-orders.ts",
     "i18n:status": "node scripts/i18n-status.ts",
     "step-moves:order": "node scripts/step-moves-order.ts",
