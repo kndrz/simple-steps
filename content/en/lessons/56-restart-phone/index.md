@@ -17,7 +17,7 @@ status: published
 order: 129
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "a71f02cc0164", practice: "004d464bbdfa"}
+translatedFrom: {lang: lt, source: "6f4a547fdd6a", practice: "004d464bbdfa"}
 title: Phone stuck? Restart it
 summary: An app froze, the phone is slow or acting oddly? A restart usually clears it. Nothing gets deleted.
 minutes: 3
@@ -42,12 +42,12 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Hold the side button together with a volume button (1) until big buttons appear on the screen. Press **Restart** (2). If the phone asks again, press it again.
+    text: Hold the side button together with a volume button (1) until big buttons appear on the screen. Press **Restart** (2), twice if it asks. After the restart, open the browser. This lesson will be right there.
     image:
       src: media/shared/restart/restart-hold-android.svg
       alt: 'Two phones. 1: the buttons on the right side are ringed. 2: on the darkened screen, two round buttons; the lower one, with a round arrow, is ringed.'
       marked: [Restart]
-    tip: Samsung uses the side and volume down buttons, Pixel the side and volume up. Nothing shows up? Hold the side button alone. The screen doesn't react at all? Keep holding until it goes dark. That can take up to a minute.
+    tip: Samsung uses the side and volume down buttons, Pixel the side and volume up. Nothing shows up? Hold the side button alone. The screen doesn't react at all? Keep holding until it goes dark (on a Pixel, the side button alone, for about 30 seconds).
   - title: Type your code
     kind: do
     only: [android]
@@ -57,17 +57,16 @@ steps:
       src: media/shared/restart/restart-code-android.svg
       alt: 'Two phones. The first is dark with a spinning circle. 1: on the second, the number keys for the code are ringed.'
       marked: [code]
-    tip: Phone back on? Open the browser, and this lesson is right there.
   - title: Turn the phone off
     kind: do
     only: [iphone]
     away: true
-    text: Hold the side button and either volume button (1). As soon as a slider appears at the top, let go. Drag the slider to the right with your finger (2). The phone turns off.
+    text: Hold the side button and either volume button (1). As soon as a slider appears at the top, let go. Drag the slider to the right (2). Once the phone is back on, open the browser. This lesson will be right there.
     image:
       src: media/shared/restart/restart-hold-iphone.svg
       alt: 'Two iPhone screens. 1: the side button on the right and a volume button on the left are ringed. 2: at the top, a slider with a red circle and an arrow to the right is ringed.'
       marked: [slider]
-    tip: Heard a signal? Let go of the buttons, and no call is made. Your phone has a round button at the bottom? Hold the side button alone. The screen doesn't react? Press and let go of volume up, then volume down, then hold the side button until the screen goes dark.
+    tip: Heard a signal? Let go of the buttons, and no call is made. Your phone has a round button at the bottom? Hold the side button alone. The screen doesn't react? Press and let go of volume up, then volume down, then hold the side button until a logo appears.
   - title: Turn it on and type your code
     kind: do
     only: [iphone]
@@ -77,6 +76,5 @@ steps:
       src: media/shared/restart/restart-on-iphone.svg
       alt: 'Two iPhone screens. 1: a dark phone, its side button ringed. 2: the number keys for the code are ringed.'
       marked: [side button, code]
-    tip: Phone back on? Open the browser, and this lesson is right there.
 ---
 A restart helps even when nothing is stuck: once a week keeps the phone running smoothly. If the trouble comes back every day, check whether the phone has [free space](lesson:33-free-space).
