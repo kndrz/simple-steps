@@ -1,70 +1,8 @@
-# „Išbandykite čia“ 1-ajai pamokai (docs/LESSONS.md, "Try it").
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Adresas
-# accounts.google.com lieka toks pat. Puslapio žodžiai – kaip juos rodo „Google“ prisijungimo
-# puslapis jūsų kalba (?hl=<kodas>).
-try:
-  step: 1
-  screen: browser
-  words:
-    pages:
-      - id: sign-in
-        address: accounts.google.com
-        title: Prisijungti
-        lines: [Naudoti „Gmail“, El. pašto adresas arba telefono nr.]
-        links:
-          - { id: forgot, text: Pamiršote el. pašto adresą? }
-          - { id: create, text: Sukurti paskyrą }
-          - { id: next, text: Kitas }
-      - id: who
-        address: accounts.google.com
-        title: Sukurti paskyrą
-        links:
-          - { id: personal, text: Asmeniniams tikslams }
-          - { id: child, text: Vaikui }
-          - { id: work, text: Darbui ar verslui }
-      - id: name
-        address: accounts.google.com
-        title: Įveskite vardą
-        lines: [Vardas, Pavardė]
-  tasks:
-    - do: tap
-      target: create
-      ask: Tai „Google“ prisijungimo puslapis. Paspauskite **Sukurti paskyrą**.
-      wrong:
-        next: 'Mygtukas **Kitas** skirtas jau turimam adresui. O jūs kuriate naują.'
-        forgot: Tai skirta pamirštam adresui atgauti. O jūs kuriate naują.
-      feedback:
-        right: Atsiveria trumpas sąrašas. Klausiama, kam skirta paskyra.
-        again: Pažiūrėkite į tris mėlynas eilutes po puslapio tekstu. Viena jų – **Sukurti paskyrą**.
-        hint: Tai vidurinė iš trijų, tarp „Pamiršote el. pašto adresą?“ ir „Kitas“.
-    - do: tap
-      target: personal
-      show: who
-      ask: Kam skirta paskyra? Pasirinkite **Asmeniniams tikslams**.
-      wrong:
-        work: Ši skirta įmonei. O jūs kuriate paskyrą sau.
-        child: Ši skirta vaiko paskyrai. O jūs kuriate paskyrą sau.
-      feedback:
-        right: Atsiveria puslapis jūsų vardui.
-        again: Pažiūrėkite į sąrašą po „Sukurti paskyrą“. Paspauskite **Asmeniniams tikslams**.
-        hint: Tai pirmoji sąrašo eilutė.
-  done:
-    text: 'Taip pradedama. Dabar tikrai: paspauskite **Atidaryti gmail.com**, tada **Sukurti paskyrą**.'
-    show: name
-
-# „Pasitikrinkite“ (tas pats docs/LESSONS.md skyrius). Verčiant: atsakymų tvarka, right: ir paveikslėlio
-# failas lieka. 2 klausimo varde yra jūsų kalbos raidė, kurios nėra tarp a–z; atsakymuose jis parašytas
-# paprastomis raidėmis, su tarpu ir su brūkšneliu.
+# „Pasitikrinkite“ 1-ajai pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda
+# naują atvejį. Verčiant: verskite žodžius, palikite atsakymų tvarką, right: ir paveikslėlio failą. 1 klausimo varde yra jūsų
+# kalbos raidės, kurių nėra tarp a–z; atsakymuose vardas parašytas paprastomis raidėmis ir su tarpu.
+# „Try it“ ekrano nėra: tikras „Google“ puslapis atsidaro vienu paspaudimu.
 check:
-  - question: „Google“ prašo jau turimo el. pašto adreso ar telefono numerio. Norite naujo „Gmail“ adreso. Ką darote?
-    answers:
-      - text: Nieko nerašau. Po laukeliu paspaudžiu **Neturite el. pašto adreso ar telefono numerio?**
-        right: true
-        why: Taip gausite naują „Gmail“ adresą.
-      - text: Įrašau jau turimą el. pašto adresą.
-        why: Taip naujo „Gmail“ adreso negausite. Laukelį palikite tuščią ir spauskite nuorodą po juo.
-      - text: Įrašau savo telefono numerį.
-        why: Ir taip naujo „Gmail“ adreso negausite. Spauskite nuorodą po laukeliu.
   - question: Jūsų vardas – Rūta Žemaitė. Apibrėžtame laukelyje sugalvojate savo adresą. Kuris tinka?
     image:
       src: third-party/lt/01-email/5.webp
@@ -73,23 +11,26 @@ check:
     answers:
       - text: ruta.zemaite
         right: true
-        why: Paprastos raidės ir taškas tinka. Jei adresas užimtas, pridėkite skaičių.
+        why: Paprastos raidės ir taškas tinka. Užimtas? Pridėkite skaičių.
       - text: rūta.žemaitė
-        why: Rašykite be lietuviškų raidžių – u vietoj ū, z vietoj ž.
+        why: Lietuviškos raidės netinka. Rašykite u vietoj ū, z vietoj ž.
       - text: ruta zemaite
         why: Tarpų adrese nebūna. Tarp vardo ir pavardės dėkite tašką.
-      - text: ruta-zemaite
-        why: Tinka tik raidės, skaičiai ir taškai. Vietoj brūkšnelio dėkite tašką.
-  - question: „Google“ atsiuntė jums SMS kodą. Ką su juo darote?
+  - question: Kaimynė nori atsiųsti jums nuotraukų el. paštu. Ką jai pasakote?
     answers:
-      - text: Įrašau jį į laukelį „Google“ puslapyje ir paspaudžiu **Kitas**.
+      - text: Savo el. pašto adresą.
         right: true
-        why: Kodas patikrina, kad tai jūs. Jis įrašomas tik „Google“ puslapyje.
-      - text: Atsakau į SMS žinutę ir joje parašau kodą.
-        why: Kodas įrašomas „Google“ puslapio laukelyje, o ne siunčiamas atgal žinute.
-      - text: Persiunčiu jį draugui, kuris man padeda.
-        why: Kodo niekam nesakykite ir nepersiųskite. Įrašykite jį patys.
-
-# „Pabandykite patys“ (docs/LESSONS.md, „Try it“): tokia pati užduotis su kitu pavyzdžiu, be žingsnių.
-# Rodoma pamokos pabaigoje ir spausdintoje pamokoje; nieko nepažymima ir neišsaugoma.
-own: 'Prisijunkite prie naujojo el. pašto kitame įrenginyje: telefone, planšetėje ar kompiuteryje.'
+        why: Laiškui atsiųsti užtenka adreso. Jį galite sakyti visiems, kurie jums rašys.
+      - text: Adresą ir slaptažodį.
+        why: Slaptažodžio niekam nesakykite. Laiškui atsiųsti užtenka adreso.
+      - text: Kodą iš SMS.
+        why: Kodo niekam nesakykite. Laiškui atsiųsti užtenka adreso.
+  - question: Nusipirkote naują telefoną. Kaip jame matysite senus laiškus?
+    answers:
+      - text: Įrašau tą patį adresą ir slaptažodį.
+        right: true
+        why: Laiškai laikomi internete, ne telefone. Prisijungę matysite visus.
+      - text: Susikuriu naują adresą.
+        why: Naujame adrese senų laiškų nebus. Prisijunkite senuoju adresu.
+      - text: Niekaip, jie liko sename telefone.
+        why: Laiškai laikomi internete. Juos matysite bet kuriame telefone, prisijungę tuo pačiu adresu.

@@ -253,10 +253,9 @@ describe('the real lessons', () => {
       // Owner's real-user feedback (review round 5): after a few pages in the new tab, Back stays
       // there. Review round 6: the learner reads the step here, so the line says how to get there too.
       // Back may close that tab on a phone: each line carries the key's address, for "Tab gone? Open … again".
-      const google = { site: lines('01-email')?.[1]?.site, url: lines('01-email')?.[1]?.url };
-      expect(lines('01-email') ?? []).toEqual(
-        lines('01-email') ? [undefined, ...Array(5).fill(google), { ...google, app: true }, google] : [],
-      );
+      // Lesson 1 rewritten 2026-12-24: read, read, the Open key, the tab, the text message (an app).
+      const google = { site: lines('01-email')?.[3]?.site, url: lines('01-email')?.[3]?.url };
+      expect(lines('01-email') ?? []).toEqual(lines('01-email') ? [undefined, undefined, undefined, google, { ...google, app: true }] : []);
       // Rewritten 2026-12-24: see, ask (a phone's, then a computer's), shorter, your own.
       const chat = { site: lines('05-first-ai-question')?.[3]?.site, url: lines('05-first-ai-question')?.[3]?.url };
       expect(lines('05-first-ai-question') ?? []).toEqual(
@@ -267,7 +266,7 @@ describe('the real lessons', () => {
         expect([google, chat]).toEqual(
           lines('01-email')
             ? [
-                { site: 'Google', url: 'https://gmail.com' },
+                { site: 'Gmail', url: 'https://gmail.com' },
                 { site: 'ChatGPT', url: 'https://chatgpt.com' },
               ]
             : [
