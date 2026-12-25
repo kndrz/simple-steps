@@ -592,8 +592,10 @@ for (const code of config.locales.filter((l) => l !== config.defaultLocale)) {
       const asks = page.locator('[data-device-question] a');
       const finish = page.getByRole('link', { name: tl('check.finish'), exact: true });
       if (await finish.count()) await Promise.all([page.waitForURL(/\/done\/$/), finish.click()]);
-      else if (await asks.count()) await Promise.all([page.waitForLoadState(), asks.first().click()]);
-      else await goOnFrom(page);
+      else if (await asks.count()) {
+        const from = page.url();
+        await Promise.all([page.waitForURL((u) => u.href !== from), asks.first().click()]);
+      } else await goOnFrom(page);
     }
     await expect(page).toHaveURL(new RegExp(`${root}${pre}${lesson}(?:[^/]+/)?done/$`));
 
