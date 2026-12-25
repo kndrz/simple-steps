@@ -73,6 +73,7 @@ const named = order && open.name ? t('open.named', { name: open.name }) : undefi
     aria-describedby="open-back"
     data-open
     data-after-practice={afterPractice ? '' : undefined}
+    data-phones-only={phonesOnly ? '' : undefined}
   >
     {order && <span class="open-n">{order}.</span>}<span>{named ?? (rest.length ? [lead, pieces.map((piece, i) => (i ? [<wbr />, piece] : piece)), rest.join(open.address)] : lead)}</span>
     <ExternalLink class="icon" />
