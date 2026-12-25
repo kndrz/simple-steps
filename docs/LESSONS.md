@@ -1255,8 +1255,10 @@ and the build itself refuses to publish them (so no host can serve a broken less
 (`tests/unit/content.test.ts`), but a pull request's checks see only that branch on top of main: two
 new lessons on one number each pass, and main fails once both are merged (2026-12-25: lessons 49
 and 50 both at 118). `npm run lessons:orders` reads the open pull requests (GitHub CLI, signed in)
-and names each clash with the nearest free numbers. Run it before a lesson pull request merges, and
-give the newer lesson a free number, in every language.
+and names each clash with the nearest free numbers (exit 1; exit 2 when it could not read them, a
+rate limit or gh signed out: nothing was checked). Your own branch's pull request is read from your
+working tree, so renumber and run it again. Run it before a lesson pull request merges, and give the
+newer lesson a free number, in every language.
 
 ## 4. Review: pull request
 

@@ -3,7 +3,7 @@
  * network. The command itself reads the open pull requests with the GitHub CLI.
  */
 import { describe, expect, it } from 'vitest';
-import { clashes, freeNear, merged, type OrderEntry, orderInPatch } from '../../scripts/lessons-orders';
+import { clashes, freeNear, isThisBranch, merged, type OrderEntry, orderInPatch, withoutUserinfo } from '../../scripts/lessons-orders';
 
 const e = (lesson: string, order: number, where = 'here', lang = 'lt'): OrderEntry => ({ lang, lesson, order, where });
 
@@ -44,5 +44,31 @@ describe('lessons:orders', () => {
     const all = [e('a', 110), e('b', 112), e('c', 113), e('d', 114), e('x', 111, 'here', 'en')];
     expect(freeNear(all, 'lt', 112)).toEqual([111, 109, 115]);
     expect(freeNear(all, 'lt', 1, 2)).toEqual([2, 3]);
+  });
+
+  it('a lesson a pull request removes or renames frees its number', () => {
+    const here = [e('49-screen-lock', 118), e('70-old', 119)];
+    expect(clashes(merged(here, [e('71-new', 119, '#5')], ['lt/70-old']))).toEqual([]);
+    expect(clashes(merged(here, [e('71-new', 119, '#5')]))).toHaveLength(1);
+  });
+
+  it("this branch's own pull request is left out: the tree here is newer (renumber, run again)", () => {
+    const pr = (ref: string, repo: string | null) => ({ head: { ref, repo: repo === null ? null : { full_name: repo } } });
+    expect(isThisBranch(pr('claude/lesson-70', 'kndrz/simple-steps'), 'claude/lesson-70', 'kndrz/simple-steps')).toBe(true);
+    expect(isThisBranch(pr('claude/lesson-70', 'Kndrz/Simple-Steps'), 'claude/lesson-70', 'kndrz/simple-steps')).toBe(true);
+    // A fork's branch of the same name, a deleted fork, another branch, no GitHub origin: kept.
+    expect(isThisBranch(pr('claude/lesson-70', 'someone/simple-steps'), 'claude/lesson-70', 'kndrz/simple-steps')).toBe(false);
+    expect(isThisBranch(pr('claude/lesson-70', null), 'claude/lesson-70', 'kndrz/simple-steps')).toBe(false);
+    expect(isThisBranch(pr('main', 'kndrz/simple-steps'), 'claude/lesson-70', 'kndrz/simple-steps')).toBe(false);
+    expect(isThisBranch(pr('claude/lesson-70', 'kndrz/simple-steps'), 'claude/lesson-70', undefined)).toBe(false);
+  });
+
+  it('never prints a token from the remote address', () => {
+    expect(withoutUserinfo('https://oauth2:FAKE-TOKEN-0000@gitlab.example.com/me/simple-steps.git')).toBe(
+      'https://gitlab.example.com/me/simple-steps.git',
+    );
+    expect(withoutUserinfo('https://x-access-token:FAKE@github.example.com/a/b')).toBe('https://github.example.com/a/b');
+    expect(withoutUserinfo('git@gitlab.example.com:me/simple-steps.git')).toBe('git@gitlab.example.com:me/simple-steps.git');
+    expect(withoutUserinfo('https://github.com/kndrz/simple-steps')).toBe('https://github.com/kndrz/simple-steps');
   });
 });
