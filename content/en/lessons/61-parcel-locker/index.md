@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/parcel/*.svg).
 id: 61-parcel-locker
 status: published
-translatedFrom: {lang: lt, source: "9e4cc72ad9c1", practice: "9d40be0885b6"}
+translatedFrom: {lang: lt, source: "9003e8815be9", practice: "9d40be0885b6"}
 order: 160
 group: life
 reviewed: 2026-12-25
@@ -59,7 +59,7 @@ steps:
     warning: 'A message with a link asks you to pay or enter a card? Do not press it. Check the parcel in the shop''s email.'
   - title: Open the door
     kind: do
-    away: true
+    away: none
     text: |
       At the locker, press the key to collect a parcel (1). Type the code from the message (2). A door opens: take the parcel and close the door.
     image:

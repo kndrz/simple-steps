@@ -60,7 +60,7 @@ steps:
     warning: 'Žinutė su nuoroda prašo sumokėti ar įvesti kortelę? Nespauskite. Siuntą patikrinkite parduotuvės laiške.'
   - title: Atidarykite dureles
     kind: do
-    away: true
+    away: none
     text: |
       Prie paštomato paspauskite mygtuką siuntai atsiimti (1). Įveskite kodą iš žinutės (2). Atsidarys durelės: paimkite siuntą ir jas uždarykite.
     image:
