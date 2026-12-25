@@ -67,10 +67,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Įjunkite jungiklį viršuje (1). Telefonas taupys energiją, kol šį jungiklį vėl išjungsite.
+    text: Įjunkite jungiklį viršuje (1). Telefonas taupys energiją, kol šis jungiklis įjungtas.
     image:
       src: media/shared/basics/battery-on-android.svg
-      alt: 'Du „Android“ telefonai. 1 – puslapio viršuje apibrėžtas išjungtas jungiklis. Paskui jungiklis žalias, įjungtas.'
+      alt: '„Android“ telefonas ir padidinta jo viršutinė eilutė. 1 – apibrėžtas išjungtas jungiklis. Žemiau – tas pats jungiklis žalias, įjungtas.'
   - title: Įjunkite
     kind: do
     only: [iphone]
@@ -78,7 +78,7 @@ steps:
     text: Įjunkite jungiklį **Energijos taupymo režimas** (1). Akumuliatoriaus ženklas viršuje taps geltonas.
     image:
       src: media/shared/basics/battery-on-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – apibrėžtas išjungtas jungiklis. Paskui jungiklis žalias, o akumuliatoriaus ženklas viršuje dešinėje – geltonas.'
+      alt: '„iPhone“ ir padidinta jo viršutinė eilutė. 1 – apibrėžtas išjungtas jungiklis. Žemiau – jungiklis žalias, o akumuliatoriaus ženklas geltonas.'
       marked: [Energijos taupymo režimas]
 ---
 Tausojimo režimas nieko neištrina. Įkrovę telefoną, jį išjungsite tuo pačiu jungikliu.

@@ -15,7 +15,7 @@ status: published
 order: 116
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "727ea6af3c87", practice: "fafc2c6bc2ca"}
+translatedFrom: {lang: lt, source: "2161509f5659", practice: "fafc2c6bc2ca"}
 title: Make your battery last longer
 summary: Your phone is running low and home is far away? Turn on power saving mode, and the battery lasts longer.
 minutes: 3
@@ -65,10 +65,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Turn on the switch at the top (1). The phone saves power until you turn this switch off again.
+    text: Turn on the switch at the top (1). The phone saves power while this switch is on.
     image:
       src: media/shared/basics/battery-on-android.svg
-      alt: 'Two Android phones. 1: at the top of the page, a switch that is off is outlined. Then the switch is green, on.'
+      alt: 'An Android phone and its top line, enlarged. 1: a switch that is off is outlined. Below, the same switch is green, on.'
   - title: Turn it on
     kind: do
     only: [iphone]
@@ -76,7 +76,7 @@ steps:
     text: Turn on **Low Power Mode** (1). The battery sign at the top turns yellow.
     image:
       src: media/shared/basics/battery-on-iphone.svg
-      alt: 'Two iPhones. 1: a switch that is off is outlined. Then the switch is green, and the battery sign at the top right is yellow.'
+      alt: 'An iPhone and its top line, enlarged. 1: a switch that is off is outlined. Below, the switch is green and the battery sign is yellow.'
       marked: [Low Power Mode]
 ---
 Power saving mode deletes nothing. Once the phone is charged, you turn it off with the same switch.
