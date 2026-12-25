@@ -1,0 +1,31 @@
+# Check yourself for lesson 55 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new example
+# and asks the learner to judge it. Translating: translate the words, keep the order of answers and right:.
+# No "Try it" screen: the learner turns off the notifications of an app that bothers them (steps 2 to 5).
+check:
+  - question: A clothes shop's app tells you about sales every day. What do you do?
+    answers:
+      - text: I turn off that app's notifications.
+        right: true
+        why: The app stays, and the buzzing stops.
+      - text: I turn off all the phone's notifications.
+        why: Then you miss your messages too. One app is enough.
+      - text: I put up with it, nothing to be done.
+        why: There is. One switch in Settings, and it's quiet.
+  - question: You turned off a game's notifications. What happens to the game?
+    answers:
+      - text: It is deleted from the phone.
+        why: No. The game stays, it just stops sending notifications.
+      - text: It stays, it just stops buzzing.
+        right: true
+        why: You open it and play as before.
+      - text: It stops working.
+        why: No. Only the notifications go off.
+  - question: Which app's notifications are better left on?
+    answers:
+      - text: A game's.
+        why: You can safely do without a game's notifications.
+      - text: An online shop's.
+        why: You'll manage without them. You find the sales when you open the app.
+      - text: Your bank's, or the app you sign in to the bank with.
+        right: true
+        why: You use them to confirm sign-ins and payments.
