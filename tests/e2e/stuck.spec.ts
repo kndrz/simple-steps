@@ -316,28 +316,39 @@ test('a task done on a phone, read on a computer: "Stuck?" asks the AI in words,
 /** A Mac's name for itself. An iPad says the same: its touch screen tells it apart (src/scripts/open-link.ts › pathOf). */
 const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15';
 
-test('a task done on a phone, on an iPad: "Stuck?" keeps the screenshot, as on an iPhone, since the iPad does the task itself; a Mac asks in words', async ({
+test("an iPad does a phone's task itself: \"Stuck?\" keeps the screenshot there, as on an iPhone, and a Mac asks in words; on any step an iPad gets an iPhone's buttons, not a computer's keys", async ({
   browser,
 }, info) => {
   test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
   test.skip(!config.askAi, 'the site names no AI app');
-  const one = steps.find(({ p }) => langOf(p) === config.defaultLocale && html(p).includes('data-help-way="words"'));
-  test.skip(!one, 'no step done on a phone');
-  for (const { name, userAgent, touchPoints, words } of [
-    { name: 'Mac', userAgent: mac, touchPoints: 0, words: true },
-    { name: 'iPad', userAgent: mac, touchPoints: 5, words: false },
-    { name: 'iPhone', userAgent: agents.iphone, touchPoints: 0, words: false },
+  const inLang = steps.filter(({ p }) => langOf(p) === config.defaultLocale);
+  // A phone's task (its "Stuck?" asks in words on a computer), and a step any device does itself.
+  const phoneTask = inLang.find(({ p }) => html(p).includes('data-help-way="words"'));
+  const own = inLang.find(({ p }) => html(p).includes('class="help-shot-how"') && !html(p).includes('data-help-way'));
+  test.skip(!phoneTask || !own, 'no step done on a phone, or none any device does itself');
+  for (const { name, userAgent, touchPoints, words, buttons } of [
+    { name: 'Mac', userAgent: mac, touchPoints: 0, words: true, buttons: 'computer' },
+    { name: 'iPad', userAgent: mac, touchPoints: 5, words: false, buttons: 'iphone' },
+    { name: 'iPhone', userAgent: agents.iphone, touchPoints: 0, words: false, buttons: 'iphone' },
   ]) {
     const context = await browser.newContext({ userAgent });
     if (touchPoints)
       await context.addInitScript((n) => Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => n }), touchPoints);
     const page = await context.newPage();
-    await page.goto(one!.p);
+    await page.goto(phoneTask!.p);
     await openStuck(page);
-    const sheet = page.locator('[data-help]');
-    const on = `${one!.p} read on ${name}`;
+    let sheet = page.locator('[data-help]');
+    let on = `${phoneTask!.p} read on ${name}`;
     await expect(sheet.locator('[data-help-way="words"]'), on).toBeVisible({ visible: words });
     await expect(sheet.locator('[data-help-way="shot"]'), on).toBeVisible({ visible: !words });
+    // The buttons to take the screenshot and the way to add it are the device in hand's: an iPad's
+    // are an iPhone's, not the keyboard keys of the computer its tabs look like.
+    await page.goto(own!.p);
+    await openStuck(page);
+    sheet = page.locator('[data-help]');
+    on = `${own!.p} read on ${name}`;
+    await expect(sheet.locator('.help-shot-how [data-for]:visible'), on).toHaveText([t(`help.shotOn.${buttons}`)]);
+    await expect(sheet.locator('.help-add-how [data-for]:visible'), on).toHaveText([t(`help.addOn.${buttons}`)]);
     await context.close();
   }
 });

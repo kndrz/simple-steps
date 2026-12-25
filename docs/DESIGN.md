@@ -436,7 +436,9 @@ word next to them is the name.
   person's keys. On a step in another app its way back is "How to come back to this lesson", not tabs.
   On a phone's task read on a computer it asks the AI in words (a ready question that says the task
   is on a phone), not with the computer's screenshot keys; an iPad, which does the task itself,
-  keeps the screenshot. "In this step" with nothing left to show there goes out of sight.
+  keeps the screenshot. How to take the screenshot and add it are the device in hand's: an iPad
+  gets an iPhone's buttons, not a computer's keys. "In this step" with nothing left to show there
+  goes out of sight.
 - A step whose idea needs a comparison (`explain:` on the step) has a plain key under its text,
   "Explain it simply". It opens the same sheet as on the lesson's first page (below).
 - Wide screens: picture left, words and keys right (1 : 1.15: the words a little wider, about 60

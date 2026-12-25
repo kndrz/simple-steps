@@ -65,7 +65,11 @@ function pick(items: HTMLElement[], device: BackFamily, way: BackWay): string {
 export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay = family, path: BackFamily = family) {
   for (const line of root.querySelectorAll<HTMLElement>('[data-way-back]')) {
     const words = [...line.querySelectorAll<HTMLElement>(':scope > [data-for]')];
-    const device = (line.dataset.family as BackFamily | undefined) ?? (line.dataset.phoneTask === undefined ? family : path);
+    // A phone task's line, and the buttons of the device in hand in "Stuck?" (`data-in-hand`: how to
+    // take the screenshot and add it to the AI app), go by whose steps the browser follows (`path`):
+    // an iPad's are an iPhone's, not the keyboard keys of a computer, whose tabs it shares.
+    const byPath = line.dataset.phoneTask !== undefined || line.dataset.inHand !== undefined;
+    const device = (line.dataset.family as BackFamily | undefined) ?? (byPath ? path : family);
     const shown = pick(words, device, way);
     for (const w of words) w.hidden = w.dataset.for !== shown;
     // The short line under a step's title names the tab on every device (a phone's key to it only
