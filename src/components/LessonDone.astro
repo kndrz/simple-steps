@@ -39,7 +39,7 @@ import { fill, lessonFacts, nextCardsFor, practiceFor, renderInline, skillNamesF
 import { makeT } from '../lib/i18n';
 import { deviceForNext, variantsOf } from '../lib/progress/devices';
 import { ticksOf } from '../lib/schema';
-import { localeHref } from '../lib/urls';
+import { lessonsAt, localeHref } from '../lib/urls';
 
 interface Props {
   lesson: LocalizedLesson;
@@ -156,7 +156,7 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
       </p>
       <ul class="link-list">
         <li>
-          <a class="icon-link" href={localeHref(lang, 'lessons')}><BookOpen class="icon" />{t('player.backToLessons')}</a>
+          <a class="icon-link" href={lessonsAt(lang, lesson.slug)}><BookOpen class="icon" />{t('player.backToLessons')}</a>
         </li>
         <li>
           <a class="icon-link" href={localeHref(lang, 'lessons', lesson.slug, ...(device ? [device] : []))}>

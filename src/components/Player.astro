@@ -37,7 +37,7 @@ import { fill, isDetourTarget, practiceFor, renderInline, renderMarkdown, type L
 import { makeT, stepTabTitle } from '../lib/i18n';
 import { hasTick, ticksOf } from '../lib/schema';
 import { COMPUTERS } from '../lib/progress/devices';
-import { localeHref } from '../lib/urls';
+import { lessonsAt, localeHref } from '../lib/urls';
 
 interface Props {
   lesson: LocalizedLesson;
@@ -171,7 +171,7 @@ const extra: ('tabs' | 'tip')[] = [
   <!-- One row at any size and in any language: when the words do not fit, "Lessons", then "Stuck?"
        keep only their icon (their words stay for screen readers; src/scripts/squeeze.ts). -->
   <header slot="header" class="player-bar" data-squeeze-row>
-    <a class="button button-secondary button-small" href={localeHref(lang, 'lessons')} data-squeeze-label="1">
+    <a class="button button-secondary button-small" href={lessonsAt(lang, lesson.slug)} data-squeeze-label="1">
       <BookOpen class="icon" /><span class="key-label">{t('nav.lessons')}</span>
     </a>
     {/* A laptop: the stones in the bar's empty middle, so the step's words get their row

@@ -238,7 +238,9 @@ word next to them is the name.
 ## Screens
 
 **Player** (`/lessons/<id>/<n>/`), the core:
-- Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). No site menu here. On a
+- Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). "Lessons", like "Back to all
+  lessons" at the end of a lesson and on its questions, opens the list at this lesson's card, its
+  "Continue" in sight (`lessonsAt`; journey audit 2026-12-24: the list is 26 phone screens long). No site menu here. On a
   laptop (from 992px) the stones stand between the two keys, like an app's progress bar, and the
   words' column starts with the lesson's name and "Step 3 of 8" (`tests/e2e/look.spec.ts`). The
   laptop layout follows the step's room in rem (45.6rem, a container query), not the screen's width:
