@@ -79,7 +79,7 @@ steps:
       - text: „Wikipedia“ · kūrėjas – „Wikimedia Foundation“
         why: Pavadinimas tikslus, kūrėjas tikras. Šią ir diekite.
         good: true
-  - title: Atidarykite parduotuvę ir ieškokite
+  - title: Ieškokite parduotuvėje
     kind: do
     only: [android]
     away: true
@@ -91,7 +91,7 @@ steps:
       marked: [„Play“ parduotuvė, didinamąjį stiklą]
       unmarked: {Wikipedia: later}
     tip: Ženklo nerandate? Pradžios ekraną braukite aukštyn – atsivers visos programėlės. Didinamasis stiklas kartais būna ekrano apačioje. Parduotuvė prašo prisijungti? Jai reikia „Google“ paskyros.
-  - title: Atidarykite parduotuvę ir ieškokite
+  - title: Ieškokite parduotuvėje
     kind: do
     only: [iphone]
     away: true

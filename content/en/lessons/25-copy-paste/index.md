@@ -15,7 +15,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "7fdf08e13c32", practice: "6db97f275db4"}
+translatedFrom: {lang: lt, source: "dec61118e292", practice: "6db97f275db4"}
 order: 25
 group: device
 title: Copy and paste
