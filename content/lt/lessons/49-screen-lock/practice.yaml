@@ -11,9 +11,9 @@ check:
         why: Tokias eiles bandys tarp pirmųjų. Rinkitės skaičius, kurių kitas neatspės.
       - text: Jūsų buto numeris ir gimimo diena.
         why: Kaimynai ir draugai juos žino. Rinkitės skaičius, kurie nesusiję su jumis viešai.
-      - text: Šeši atsitiktiniai skaitmenys, užsirašyti ant lapelio namuose.
+      - text: Šeši atsitiktiniai skaitmenys.
         right: true
-        why: Taip. Lengva jums, sunku kitiems.
+        why: Taip. Užsirašykite juos ant lapelio ir laikykite namuose. Lengva jums, sunku kitiems.
   - question: Kur geriausia laikyti užrašytą kodą?
     answers:
       - text: Ant lapelio telefono dėkle.
