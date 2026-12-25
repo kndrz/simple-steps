@@ -108,6 +108,8 @@ forks should read **Changed** and **Removed** before pulling).
 - Lessons 26, 28 and 38 on the smallest phone (320×568): the Copy key is in sight above Back / Next again. How to
   paste moved into line 3 under the Open key, and in lesson 38 the address check moved to the tip.
 - Lesson 38 step 2 on a laptop (1366×768): line 3 and the way back fit above Back / Next. The Mac's Cmd key moved to the tip.
+- Lesson 38 step 2 on a 1280×720 laptop: the way back fits above Back / Next too. The question to copy is one line
+  shorter ("Is this shop real?" in front of the shop's words).
 - On a step that asks for the device (a step's address with no device in it, such as lesson 5 step 2),
   **Stuck?** › **How do I take a screenshot?** opens the screenshot lesson for the learner's device and its
   end leads back to that step, as on any other step; it used to open the lesson's first page with no way
