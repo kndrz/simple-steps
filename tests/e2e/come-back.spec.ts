@@ -8,7 +8,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { agents, builtPages, comeBackPages, guide, guideUrl, t } from './helpers';
+import { agents, builtPages, comeBackPages, guide, guideUrl, phoneTaskComeBackPages, t } from './helpers';
 
 /** A built page's HTML, by its path. */
 const html = (path: string) => readFileSync(`dist/${path}index.html`, 'utf8');
@@ -244,5 +244,32 @@ test('lesson 0, a lesson for every device: its first page asks; an old link to i
     await expect(page.locator('.step-count')).toHaveText(t('player.stepOf', { n: asked, total }));
     await page.locator('.player-nav a[rel="prev"]').click();
     await expect(page).toHaveURL(new RegExp(`${guideUrl}${device}/${n}/$`));
+  }
+});
+
+test('a task done on a phone, read on a computer: no come-back card and no tab help, "Do this on your phone" instead (walkthrough round 10, lesson 4 step 4)', async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
+  const step = phoneTaskComeBackPages()[0];
+  test.skip(!step, 'no phone task with a come-back card');
+  for (const family of ['computer', 'android'] as const) {
+    const userAgent = agents[family];
+    const context = await browser.newContext({ userAgent });
+    const page = await context.newPage();
+    await page.goto(step!);
+    if (family === 'computer') {
+      await expect(page.locator('.player-say > .way-back-phone')).toBeVisible();
+      await expect(page.locator('[data-come-back]')).toBeHidden();
+      // "Show me how to switch tabs" in Stuck? is there, and hidden (a key opening a sheet by now, or still its <details>).
+      const how = page.locator('.way-back-how[data-phone-task]');
+      await expect(how).toHaveCount(1);
+      await expect(how).toBeHidden();
+    } else {
+      await expect(page.locator('[data-come-back]'), family).toBeVisible();
+      await expect(page.locator('.way-back-how[data-phone-task]'), family).toHaveCount(1);
+      expect(await page.locator('.way-back-how[data-phone-task]').evaluate((el) => (el as HTMLElement).hidden), family).toBe(false);
+    }
+    await context.close();
   }
 });

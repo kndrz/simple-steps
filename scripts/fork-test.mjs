@@ -230,6 +230,8 @@ const problems = [];
 const must = (ok, msg) => ok || problems.push(msg);
 const dist = join(work, 'dist');
 const read = (p) => (existsSync(join(dist, p)) ? readFileSync(join(dist, p), 'utf8') : '');
+/** A page's words without its tags: a filled-in name may sit in a span that keeps it on one line ("EU-US", src/lib/markdown.ts › keepWhole). */
+const readText = (p) => read(p).replace(/<[^>]+>/g, '');
 const lessonIdsOf = (l) => (existsSync(join(work, 'content', l, 'lessons')) ? readdirSync(join(work, 'content', l, 'lessons')) : []);
 /** Lessons of the English template marked unverified: (lessons 16, 18 and 19). */
 const unverifiedIds = lessonIdsOf('en').filter((id) =>
@@ -291,16 +293,16 @@ function publicBuild(config) {
     read(`${lang}/lessons/index.html`).includes(`url=${base}lessons/`),
     `old ${base}${lang}/lessons/ does not forward to ${base}lessons/`,
   );
-  must(read('imprint/index.html').includes(config.operator.name), "imprint does not show the fork's operator");
+  must(readText('imprint/index.html').includes(config.operator.name), "imprint does not show the fork's operator");
   must(read('privacy/index.html').includes(config.legal.dataProtectionAuthority.url), "privacy notice lacks the fork's authority");
-  must(read('privacy/index.html').includes(config.legal.hostingProvider.name), "privacy notice lacks the fork's host");
+  must(readText('privacy/index.html').includes(config.legal.hostingProvider.name), "privacy notice lacks the fork's host");
   // How long the fork's host keeps its logs: its days, or its own words (never another host's criteria).
   const host = config.legal.hostingProvider;
   const said = Object.values(host.logRetention ?? {}).map((t) => t.trim().replace(/\.$/, ''));
   must(
     host.logRetentionDays
       ? new RegExp(`\\b${host.logRetentionDays}\\b`).test(read('privacy/index.html'))
-      : said.length > 0 && said.some((t) => read('privacy/index.html').includes(t)),
+      : said.length > 0 && said.some((t) => readText('privacy/index.html').includes(t)),
     `privacy notice does not say how long ${host.name} keeps its logs as site.config.yaml says (logRetentionDays / logRetention)`,
   );
   must(
@@ -405,7 +407,7 @@ for (const id of lessonIdsOf(lang).filter((x) => !switchedOff(tenMinutes).includ
   must(/<main id="main" lang="en"/.test(read(`lessons/${id}/index.html`)), `lessons/${id}: not the English lesson, marked as English text`);
 }
 must(
-  read('privacy/index.html').includes('We do not transfer data outside the European Economic Area'),
+  readText('privacy/index.html').includes('We do not transfer data outside the European Economic Area'),
   'privacy: an EU host must say "no transfer outside the EEA"',
 );
 const terms = noLeaks(tenMinutes);
@@ -513,8 +515,9 @@ forkGate('translated, without Lithuanian');
 build('public build (translated, on GitHub Pages)');
 publicBuild(forked);
 must(
-  // Short hyphenated words carry a word joiner (src/lib/hyphens.ts): "EU-US" stays on one line.
-  read('privacy/index.html').replaceAll('\u2060', '').includes(forked.legal.hostingProvider.safeguard),
+  // Short names sit in a span (src/lib/markdown.ts › keepWhole) and short hyphenated words carry a
+  // word joiner (src/lib/hyphens.ts): "EU-US" stays on one line. Neither is in the words looked for.
+  readText('privacy/index.html').replaceAll('\u2060', '').includes(forked.legal.hostingProvider.safeguard),
   'privacy: a host outside the EEA must name its safeguard',
 );
 const levelsFile = parse(readFileSync(join(work, `content/${lang}/levels.yaml`), 'utf8')).levels;
