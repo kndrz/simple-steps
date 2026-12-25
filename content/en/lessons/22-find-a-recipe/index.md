@@ -1,5 +1,8 @@
 ---
 # Facts (not learner text):
+# - Since 2025-10-13 Google groups text ads under one label ("Sponsored results", with a key to hide them;
+#   https://blog.google/products/ads-commerce/google-search-sponsored-results-label/), so the steps fit both: a label
+#   on the result, or one above a group.
 # - Search pages mark paid results with a word of their own: Google "Sponsored" (seen 2026-12-15; on 2026-12-20
 #   and 2026-12-24 the review machine could not see it: Google answered with a captcha or a JavaScript page).
 # - The cookie window: Google shows it to a browser not signed in to Google (in the EU): "Before you continue
@@ -34,7 +37,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Press **Open google.com** below. A window about cookies opens first? Press **Reject all**.
   - 'In the field in the middle, type what you are looking for, for example: **apple pie without eggs**. Press the search key.'
-  - Results that say **Sponsored** are ads. Skip them and open a result below.
+  - Results marked **Sponsored**, on the result or above a group, are ads. Skip them and open a result below.
   - Not the right one? Go back and open another.
 open: https://www.google.com
 explain:

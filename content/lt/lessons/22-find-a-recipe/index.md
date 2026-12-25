@@ -1,5 +1,8 @@
 ---
 # Faktai (ne mokinio tekstas):
+# - Nuo 2025-10-13 „Google“ teksto reklamas grupuoja po vienu užrašu („Sponsored results“, su mygtuku jas paslėpti;
+#   https://blog.google/products/ads-commerce/google-search-sponsored-results-label/). Lietuviško užrašo dar niekas
+#   nematė (docs/ui-labels.md), todėl žingsniai tinka abiem atvejams: užrašas prie rezultato arba vienas virš kelių.
 # - Paieškos puslapiai apmokamus rezultatus žymi savo žodžiu: „Google“ – „Remiama“ (matyta 2026-12-15; 2026-12-20
 #   ir 2026-12-24 kompiuteris to pamatyti negalėjo: „Google“ atsakė patikra arba „JavaScript“ puslapiu).
 # - Slapukų langas: „Google“ jį rodo naršyklei, neprisijungusiai prie „Google“ (ES): „Prieš pereinant į „Google““,
@@ -31,7 +34,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti google.com**. Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti viską**.
   - 'Į laukelį viduryje parašykite, ko ieškote, pavyzdžiui: **obuolių pyragas be kiaušinių**. Paspauskite paieškos mygtuką.'
-  - Rezultatai su užrašu **Remiama** yra reklamos. Praleiskite juos ir atverkite rezultatą žemiau.
+  - Rezultatai su užrašu **Remiama**, prie rezultato ar virš kelių, yra reklamos. Praleiskite juos ir atverkite rezultatą žemiau.
   - Ne tas? Grįžkite atgal ir atverkite kitą.
 open: https://www.google.com
 explain:
