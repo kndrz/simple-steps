@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 56 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys paleidžia savo telefoną iš naujo (2–5 žingsniai).
+check:
+  - question: Programėlė sustingo ir nereaguoja į paspaudimus. Ką bandote pirmiausia?
+    answers:
+      - text: Nešu telefoną į taisyklą.
+        why: Per anksti. Pirma paleiskite iš naujo, dažniausiai to užtenka.
+      - text: Paleidžiu telefoną iš naujo.
+        right: true
+        why: Tai paprasčiausias ir dažniausiai veikiantis būdas.
+      - text: Ištrinu visas nuotraukas.
+        why: Nereikia. Pirma paleiskite iš naujo – nuotraukos lieka.
+  - question: Ką praras telefonas, kai jį paleisite iš naujo?
+    answers:
+      - text: Nuotraukas ir žinutes.
+        why: Ne. Jos lieka telefone.
+      - text: Įdiegtas programėles.
+        why: Ne. Programėlės lieka savo vietose.
+      - text: Nieko svarbaus.
+        right: true
+        why: Užsidarys tik atvertos programėlės. Po paleidimo jas atidarysite iš naujo.
+  - question: Telefonas įsijungė, bet neatsirakina veidu. Kodėl?
+    answers:
+      - text: Telefonas sugedo.
+        why: Ne. Po paleidimo jis visada pirmą kartą prašo kodo.
+      - text: Po paleidimo pirmą kartą reikia įvesti kodą.
+        right: true
+        why: Įveskite kodą, ir veidas vėl veiks.
+      - text: Reikia paleisti iš naujo dar kartą.
+        why: Nereikia. Užtenka įvesti kodą.

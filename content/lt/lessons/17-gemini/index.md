@@ -74,7 +74,7 @@ steps:
       credit: Gemini yra Google LLC prekių ženklas.
       marked: [Prisijungti]
     tip: Klausti galima ir neprisijungus, bet tada pokalbiai neišsaugomi. Prašo slaptažodžio? Įrašykite tą patį, kaip „Gmail“. Siūlo mokamą planą? Jo nereikia.
-  - title: Paklauskite patys
+  - title: Paklauskite „Gemini“
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
     text: |
@@ -86,7 +86,16 @@ steps:
       alt: „Gemini“ puslapis, apačioje laukelyje įrašytas klausimas. Rodyklė rodo į apibrėžtą apvalų mygtuką su rodykle laukelio dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
       marked: [rodyklę]
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Atsakymas per ilgas? Parašykite „Trumpiau“. Svarbią datą pasitikrinkite ir kitur. Paskui paklauskite apie savo darželį ar daržovę.'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Atsakymas per ilgas? Parašykite „Trumpiau“. Svarbią datą pasitikrinkite ir kitur.'
+  - title: Dabar – jūsų klausimas
+    kind: do
+    text: |
+      Tame pačiame pokalbyje paklauskite to, kas rūpi jums. Pavyzdžiui: **Kaip išvalyti orkaitę be chemijos?**
+    image:
+      src: third-party/lt/17-gemini/4.webp
+      alt: „Gemini“ puslapis, apačioje laukelyje įrašytas klausimas. Rodyklė rodo į apibrėžtą apvalų mygtuką su rodykle laukelio dešinėje.
+      credit: Gemini yra Google LLC prekių ženklas.
+    tip: Nepatogu rašyti? Laukelyje spauskite mikrofoną ir pasakykite klausimą.
 ---
 Viskas, kas čia aprašyta, nemokama. „Google“ turi ir mokamų planų – jų nereikia.
 
