@@ -15,7 +15,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "c192d86f1201", practice: "6db97f275db4"}
+translatedFrom: {lang: lt, source: "d7f07f9d31e2", practice: "6db97f275db4"}
 order: 25
 group: device
 title: Copy and paste
@@ -80,7 +80,7 @@ steps:
       src: media/shared/phone/paste.svg
       alt: 'A finger is held in an empty text box on a phone. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
       marked: [Paste]
-    tip: No menu? Tap the box once, then hold your finger on it again.
+    tip: No menu? Press the box once, then hold your finger on it again.
   - title: Paste the message
     kind: do
     only: [windows, mac, chromebook]

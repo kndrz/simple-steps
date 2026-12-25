@@ -7,23 +7,23 @@ check:
       src: media/shared/ai-basics/choose-alike.svg
       alt: 'Four phones side by side. Each shows the same kind of AI app; only the name at the top differs: ChatGPT, Gemini, Claude, Copilot.'
     answers:
-      - text: Pick one and start. You can change at any time.
+      - text: I pick one and start. I can change at any time.
         right: true
         why: For a beginner they do the same job. If you change, you lose only your old chats.
-      - text: Read about all four for a week first.
+      - text: I read about all four for a week first.
         why: No need. They are more alike than different. Pick one, or ask two of them the same question.
-      - text: Pay for the plan of the best one.
+      - text: I pay for the plan of the best one.
         why: The free version is enough to learn and for everyday questions.
-      - text: Wait until one of them is clearly the best.
+      - text: I wait until one of them is clearly the best.
         why: You can start today. Any of them will do, and you can change later.
   - question: An AI app offers a paid plan and asks for your bank card. You only want to learn. What do you do?
     answers:
-      - text: Close the offer with the small cross or “Not now”.
+      - text: I close the offer with the small cross or “Not now”.
         right: true
         why: The free version is enough to learn. It never needs your bank card.
-      - text: Type in your card. You can cancel later.
+      - text: I type in my card. I can cancel later.
         why: No need to give it. The free version never needs your card.
-      - text: Pay for one month to get better answers.
+      - text: I pay for one month to get better answers.
         why: For learning and everyday questions, the free version is enough.
   - question: You already have a Google account for Gmail. Why can Gemini be an easy start for you?
     image:
