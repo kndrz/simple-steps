@@ -361,6 +361,7 @@ export class Capture {
       scroll = 'center',
       browser,
       unmarked = false,
+      area,
     }: {
       thirdParty?: ThirdParty;
       /** Default: the first mark in the middle. false: leave the page as it is. */
@@ -368,6 +369,8 @@ export class Capture {
       /** Show the page under a plain browser bar with this address. */
       browser?: BrowserBar;
       unmarked?: boolean;
+      /** Only this part of the screen, in CSS pixels: a phone shows a narrow picture whole, bigger. */
+      area?: { x: number; y: number; width: number; height: number };
     } = {},
   ): Promise<string> {
     if (!marks.length && !browser?.mark && !unmarked)
@@ -387,7 +390,7 @@ export class Capture {
     await page.evaluate(() => document.fonts.ready);
     const siteWords = thirdParty ? [] : await this.siteWordsOnScreen(page);
     await drawMarks(page, marks, this.colors, FONT, zoom);
-    let png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
+    let png = await page.screenshot({ animations: 'disabled', caret: 'hide', clip: area });
     await clearMarks(page);
     if (resize && before) await page.setViewportSize(before);
     if (browser) png = await this.underBrowserBar(png, browser);

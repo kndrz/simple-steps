@@ -89,6 +89,6 @@ steps:
     image:
       src: media/shared/lock/lock-pin-iphone.svg
       alt: '„iPhone“ ekranas su skaičių klaviatūra apačioje. 1 – apibrėžti šeši apskritimai, du jau užpildyti.'
-    tip: Lapelį su kodu laikykite namuose, ne prie telefono.
+    tip: Lapelį su kodu laikykite namuose, ne prie telefono. „Apple“ paskyros slaptažodžio nežinote? Spauskite „Atšaukti“ – kodą jau įrašėte.
 ---
 Užrakintas telefonas prašo kodo kiekvieną kartą, kai jį įjungiate ar pažadinate. Kodo niekam nesakykite.
