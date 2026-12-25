@@ -6,12 +6,13 @@
  * whose switch, `needs:`, is off keeps its page, but no list names it; finding 17 of the 2026-12-20
  * review: "23 lessons", 22 listed). Both, whatever the config's switches: a site that turns saving
  * progress on keeps the same README, and its gate must pass too.
- * The lesson lists of docs/FORKING.md (unverified:, screenshots, country places) too, and what
+ * The lesson list of docs/FORKING.md (screenshots) and the command it names for the others too, and what
  * docs/CURRICULUM.md calls planned.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
+import { listLessons } from '../../scripts/lessons-list';
 import { lessonIds, practiceFile, readLesson } from '../../scripts/lib/lessons';
 
 const config = parse(readFileSync('site.config.yaml', 'utf8')) as {
@@ -142,16 +143,18 @@ describe('docs/FORKING.md lesson lists', () => {
     expect(numberList('4, 6, 15 to 19 and 21')).toEqual([4, 6, 15, 16, 17, 18, 19, 21]);
   });
 
-  it.skipIf(!en.length)('the lessons that carry unverified:', () => {
-    expect(listed('Lessons LIST carry `unverified:`')).toEqual(numbers((_, d) => Boolean(d.unverified)));
+  // unverified: and country: are no lists in the document any more: every lesson pull request edited
+  // them, and ten in a row conflicted (2026-12-25). The document names the command that prints them.
+  it.skipIf(!en.length)('the lessons that carry unverified: and country: come from npm run lessons:list', () => {
+    expect(forking).toContain('`npm run lessons:list -- unverified` prints carry `unverified:`');
+    expect(forking).toContain('`country:`** (`npm run lessons:list -- country`');
+    const ids = (lines: string[]) => lines.filter((l) => !l.startsWith(' ')).map((l) => Number(l.split(/[-:]/)[0]));
+    expect(ids(listLessons('unverified', 'en'))).toEqual(numbers((_, d) => Boolean(d.unverified)));
+    expect(ids(listLessons('country', 'en'))).toEqual(numbers((_, d) => Boolean(d.country)));
   });
 
   it.skipIf(!en.length)('the lessons with screenshots', () => {
     expect(listed('Lessons LIST have screenshots')).toEqual(numbers(ownPictures));
-  });
-
-  it.skipIf(!en.length)('the lessons with country places', () => {
-    expect(listed('under \\*\\*`country:`\\*\\* \\(lessons LIST:')).toEqual(numbers((_, d) => Boolean(d.country)));
   });
 });
 

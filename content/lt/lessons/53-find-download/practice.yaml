@@ -11,11 +11,11 @@ check:
         why: Spaudžiant daug kartų atsiranda daug vienodų failų. Pirmiausia pažiūrėkite į „Atsisiuntimai“.
   - question: Aplanke „Atsisiuntimai“ matote failą, kurio nesisiuntėte ir nežinote, kas tai. Ką darote?
     answers:
-      - text: Neatveriu ir ištrinu.
+      - text: Neatidarau ir ištrinu.
         right: true
-        why: Nežinomas failas gali būti kenkėjiška programa. Atverti jo neverta.
-      - text: Atveriu – gal tai tikra sąskaita.
-        why: Tikrą sąskaitą žinotumėte, nes ją atsisiuntėte patys. Nežinomo failo neatverkite.
+        why: Nežinomas failas gali būti kenkėjiška programa. Atidaryti jo neverta.
+      - text: Atidarau – gal tai tikra sąskaita.
+        why: Tikrą sąskaitą žinotumėte, nes ją atsisiuntėte patys. Nežinomo failo neatidarykite.
       - text: Nusiunčiu draugui, kad jis patikrintų.
         why: Taip pavojų perduosite draugui. Tiesiog ištrinkite.
   - question: Atvėrėte failų programėlę ar langą. Kur ieškosite ką tik atsisiųsto prašymo?
