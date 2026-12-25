@@ -7,14 +7,17 @@
 # - „iPhone“, „Find My“: „People“ › pliusas › „Share My Location“, žmogus, „Send“, kiek laiko (valanda, iki dienos
 #   pabaigos, neribotai); sustabdyti: „People“ › žmogus › „Stop Sharing My Location“; žmogui apie tai nepranešama
 #   (https://support.apple.com/105104).
-# Lietuviškų žodžių tikrame telefone niekas nematė, todėl žingsniai rodo ženklus ir vietą, o unverified: tai sako.
+# Lietuviški žodžiai (2026-12-25): „Google Žemėlapiai“ – „Vietovės bendrinimas“, „Naujas bendrinimas“, „Bendrinti“,
+#   „Sustabdyti“ (https://support.google.com/maps/answer/15437054?hl=lt); „Lokatorius“ – „Žmonės“, „Bendrinti mano vietą“,
+#   „Siųsti“, „Stabdyti mano vietos bendrinimą“ (https://support.apple.com/lt-lt/guide/iphone/iph01954dc44/ios).
+# Mygtukų vietų tikrame telefone niekas nematė, todėl unverified: tai sako.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/loc-*.svg).
 id: 72-share-location
 status: published
 order: 301
 group: device
 reviewed: 2026-12-25
-unverified: "Eiga paimta iš angliškų Google ir Apple pagalbos puslapių; lietuviškų žodžių ir mygtukų vietos tikrame telefone niekas nematė"
+unverified: "Žodžiai paimti iš lietuviškų Google ir Apple pagalbos puslapių; mygtukų vietos tikrame telefone niekas nematė"
 title: Parodykite artimajam, kur esate
 summary: Einate pasivaikščioti ar į ligoninę? Telefonas parodys artimam žmogui jūsų vietą žemėlapyje tiek laiko, kiek pasirinksite.
 minutes: 4
@@ -24,8 +27,9 @@ teaches: [share-location]
 skills: {share-location: Parodyti savo vietą artimam žmogui}
 uses: [find-way]
 platforms: [android, iphone]
+sensitive: true
 short:
-  - „Android“ telefone atidarykite „Google Maps“, „iPhone“ – „Find My“.
+  - „Android“ telefone atidarykite programėlę „Google Žemėlapiai“, „iPhone“ – „Lokatorius“.
   - Pradėkite vietos bendrinimą ir pasirinkite artimą žmogų.
   - Pasirinkite, kiek laiko rodyti, pavyzdžiui, valandą.
   - Vietą rodykite tik tiems, kuriais pasitikite. Nebereikia? Sustabdykite.
@@ -34,35 +38,52 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Google Maps“. Viršuje dešinėje paspauskite savo apvalią nuotrauką ar raidę (1). Tada paspauskite eilutę su vietos smeigtuku (2) ir naujo bendrinimo mygtuką.
+    text: Atidarykite programėlę „Google Žemėlapiai“. Viršuje dešinėje paspauskite savo apvalią nuotrauką ar raidę (1). Tada paspauskite **Vietovės bendrinimas** (2) ir **Naujas bendrinimas**.
     image:
       src: media/shared/basics/loc-open-android.svg
       alt: 'Du „Android“ telefonai. 1 – žemėlapio viršuje dešinėje apibrėžta apvali nuotrauka. 2 – atsidariusiame sąraše apibrėžta eilutė su vietos smeigtuku.'
-    tip: Ieškokite žodžių „Vietos bendrinimas“ ir „Naujas bendrinimas“.
+      marked: [Vietovės bendrinimas]
+      unmarked: {Naujas bendrinimas: later}
+    tip: Programėlė vadinasi „Maps“? Tai ta pati – žemėlapis su spalvotu smeigtuku.
   - title: Pradėkite bendrinti vietą
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite programėlę „Find My“ – žalią apskritimą su tašku. Apačioje kairėje paspauskite žmonių skiltį (1). Paspauskite pliusą ir eilutę su vietos smeigtuku (2). Įrašykite žmogaus vardą ir išsiųskite.
+    text: Atidarykite programėlę „Lokatorius“ – žalią apskritimą su tašku. Apačioje paspauskite **Žmonės** (1). Paspauskite pliusą ir **Bendrinti mano vietą** (2). Įrašykite žmogaus vardą ir paspauskite **Siųsti**.
     image:
       src: media/shared/basics/loc-open-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje kairėje apibrėžta pirmoji skiltis. 2 – paspaudus pliusą, apibrėžta eilutė su vietos smeigtuku.'
-    tip: „Find My“ rasite pradžios ekrane ar paieškoje.
-  - title: Pasirinkite, kiek laiko
+      marked: [Žmonės, Bendrinti mano vietą]
+      unmarked: {Siųsti: later}
+    tip: Pradžios ekrane jos nėra? Perbraukite per ekrano vidurį žemyn ir parašykite „Lokatorius“.
+  - title: Pasirinkite, kiek laiko ir kam
     kind: do
+    only: [android]
     away: true
-    text: Telefonas klausia, kiek laiko rodyti vietą. Pasirinkite, pavyzdžiui, valandą (1). Tada paspauskite mėlyną mygtuką (2).
+    text: Pasirinkite, kiek laiko rodyti vietą, pavyzdžiui, valandą (1). Paspauskite artimo žmogaus nuotrauką ar vardą, tada **Bendrinti** (2).
     image:
       src: media/shared/basics/loc-time.svg
       alt: 'Telefonas su pasirinkimais. 1 – apibrėžtas pirmasis pasirinkimas su laikrodžiu. 2 – apačioje apibrėžtas mėlynas mygtukas.'
-    tip: Rinkitės trumpiausią laiką, kurio užtenka. „Android“ telefone prieš mėlyną mygtuką pasirinkite žmogų.
+      marked: [Bendrinti]
+    tip: Rinkitės trumpiausią laiką, kurio užtenka. Žmogaus sąraše nėra? Paspauskite paiešką ir įrašykite jo vardą.
+  - title: Pasirinkite, kiek laiko
+    kind: do
+    only: [iphone]
+    away: true
+    text: Telefonas klausia, kiek laiko rodyti vietą. Pasirinkite, pavyzdžiui, valandą (1). Atsirado mėlynas mygtukas? Paspauskite ir jį (2).
+    image:
+      src: media/shared/basics/loc-time.svg
+      alt: 'Telefonas su pasirinkimais. 1 – apibrėžtas pirmasis pasirinkimas su laikrodžiu. 2 – apačioje apibrėžtas mėlynas mygtukas.'
+    tip: Rinkitės trumpiausią laiką, kurio užtenka.
   - title: Sustabdykite, kai nebereikia
     kind: do
     away: true
-    text: Grįžkite ten, kur pradėjote, ir paspauskite žmogų. Apačioje paspauskite mygtuką „Sustabdyti“ (1). Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jį ir taip pat sustabdykite.
+    text: Grįžkite ten, kur pradėjote, ir paspauskite žmogų. Apačioje paspauskite **Sustabdyti** (1) („iPhone“ – **Stabdyti mano vietos bendrinimą** ir patvirtinkite).
     image:
       src: media/shared/basics/loc-stop.svg
       alt: Žmogaus puslapis telefone. 1 – apačioje apibrėžtas sustabdymo mygtukas.
+      marked: [Sustabdyti, Stabdyti mano vietos bendrinimą]
+    tip: Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jį ir sustabdykite taip pat.
     warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamasis prašo parodyti, kur esate? Neleiskite.
 ---
 Žmogus mato jūsų vietą tik tol, kol jūs leidžiate.

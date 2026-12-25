@@ -201,7 +201,8 @@ Home offers one lesson above its title, a short link for visitors who came for i
 title). Name another lesson, or leave the line out for none.
 
 Your own look, if you want one: the logo is `public/favicon.svg` (the build draws the Home screen
-icons from it, and their name is `siteName`), the colours are the role names in
+icons from it, and their name is `siteName`; a shared link shows it too, on the page colour, unless
+`shareImage` in `site.config.yaml` names a picture of your own), the colours are the role names in
 `src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](DESIGN.md)). The drawings in
 `public/media/shared/` (this website's screen, passwords and scams, a generic AI app, a generic
 sign-up page, a generic browser, a messaging app on a phone, the screens of ChatGPT, Gemini, Claude

@@ -1,0 +1,72 @@
+---
+# Įrenginio pamoka: telefono interneto dalijimasis su nešiojamuoju kompiuteriu (saitavietė). Ne mokinio tekstas.
+# Kodėl ši pamoka: sodyboje, kelionėje ar dingus namų internetui kompiuteris gali naudotis telefono internetu.
+# Faktai (2026-12-25):
+# - „Samsung“: „Nustatymai“ › „Ryšiai“ › „Mobilioji saitvietė ir siejimas“ › „Mobilioji saitavietė“ – įjungti; ten pat
+#   matyti tinklo pavadinimas ir slaptažodis (https://www.samsung.com/lt/support/mobile-devices/mobilioji-saitaviete/).
+#   Kiti „Android“ telefonai – panašiai, todėl žingsnis moko ieškoti nustatymuose.
+# - „iPhone“: „Settings“ › „Personal Hotspot“ › „Allow Others to Join“; slaptažodis – „Wi-Fi Password“
+#   (https://support.apple.com/111785). Lietuviškame „iOS“ eilutė – „Mobilusis ryšys“ › „Asmeninis interneto prieigos taškas“
+#   (applelocalization.com, iOS 26.7.1, CELLULAR_SETTINGS_PERSONAL_HOTSPOT_PATH).
+# - Kompiuteris jungiasi kaip prie bet kurio „Wi-Fi“; naudojami plano duomenys.
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/hotspot/): paieška ir eilutė su grandinės
+# ženklu („Android“) ar žalia eilutė su grandinės ženklu („iPhone“), tada jungiklis, tinklo pavadinimas ir slaptažodis;
+# nešiojamasis kompiuteris su „Wi-Fi“ ženklu apačioje dešinėje, tinklų sąrašu ir slaptažodžio laukeliu; išjungtas
+# jungiklis. Jokių žodžių, tekstas – juostos.
+id: 85-hotspot
+status: published
+order: 313
+group: device
+reviewed: 2026-12-25
+sensitive: true
+unverified: "„Samsung“ žodžiai – iš lietuviško „Samsung“ pagalbos puslapio; „iPhone“ lietuviško nustatymo vardo ir kitų „Android“ telefonų žodžių niekas nepatikrino"
+title: Pasidalykite telefono internetu su kompiuteriu
+summary: Nėra „Wi-Fi“? Telefonas gali tapti „Wi-Fi“ tašku, ir nešiojamasis kompiuteris naudosis jo internetu.
+minutes: 4
+recipe: how-to
+level: confident
+teaches: [hotspot]
+uses: [connect-wifi]
+skills: {hotspot: Pasidalyti telefono internetu}
+platforms: [android, iphone]
+short:
+  - „Android“ nustatymuose ieškokite „prieigos taškas“ („Samsung“ – „saitvietė“), „iPhone“ – atidarykite „Asmeninis interneto prieigos taškas“.
+  - Įjunkite jungiklį ir įsidėmėkite tinklo pavadinimą ir slaptažodį.
+  - Kompiuteryje pasirinkite tą tinklą ir įrašykite slaptažodį.
+  - Baigę išjunkite – kitaip naudojami plano duomenys.
+steps:
+  - title: Įjunkite saitavietę
+    kind: do
+    only: [android]
+    away: true
+    text: Nustatymuose ieškokite „prieigos taškas“ („Samsung“ telefone – „saitvietė“) ir atidarykite eilutę (1). Įjunkite jungiklį (2). Žemiau matysite tinklo pavadinimą ir slaptažodį (3).
+    image:
+      src: media/shared/hotspot/hotspot-on-android.svg
+      alt: 'Du telefonai. 1 – po paieška apibrėžta eilutė su grandinės ženklu. 2 – kitame puslapyje apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžtos dvi eilutės: tinklo pavadinimas ir slaptažodis.'
+    tip: Daugelyje telefonų eilutė vadinasi „„Wi-Fi“ viešosios interneto prieigos taškas“. „Samsung“ telefone kelias – „Ryšiai“ › „Mobilioji saitvietė ir siejimas“ › „Mobilioji saitavietė“.
+  - title: Įjunkite saitavietę
+    kind: do
+    only: [iphone]
+    away: true
+    text: Nustatymuose paspauskite žalią eilutę su grandinės ženklu (1). Įjunkite jungiklį (2). Žemiau matysite slaptažodį (3), o tinklo pavadinimas – telefono vardas.
+    image:
+      src: media/shared/hotspot/hotspot-on-iphone.svg
+      alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta žalia eilutė su grandinės ženklu. 2 – kitame puslapyje apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžtos dvi eilutės.'
+    tip: Eilutė vadinasi „Asmeninis interneto prieigos taškas“. Nėra? Ieškokite skiltyje „Mobilusis ryšys“. Telefonas anglų kalba? „Personal Hotspot“. „iPad“ planšetė be SIM kortelės interneto dalinti negali.
+  - title: Prijunkite kompiuterį
+    kind: do
+    text: Kompiuteryje apačioje dešinėje paspauskite „Wi-Fi“ ženklą (1), tada rodyklę › šalia „Wi-Fi“. Pasirinkite telefono tinklą (2), paspauskite „Prisijungti“ ir įrašykite slaptažodį iš telefono (3).
+    image:
+      src: media/shared/hotspot/hotspot-laptop.svg
+      alt: 'Nešiojamasis kompiuteris. 1 – apačioje dešinėje apibrėžtas „Wi-Fi“ ženklas. 2 – sąraše apibrėžtas pirmasis tinklas. 3 – apačioje apibrėžtas slaptažodžio laukelis.'
+    tip: „Mac“ kompiuteryje „Wi-Fi“ ženklas yra viršuje dešinėje. „iPhone“ telefone, kol kompiuteris prisijungs, laikykite atidarytą saitavietės puslapį.
+  - title: Išjunkite baigę
+    kind: do
+    away: true
+    text: Baigę telefone išjunkite tą patį jungiklį (1).
+    image:
+      src: media/shared/hotspot/hotspot-off.svg
+      alt: 'Telefonas. 1 – apibrėžtas išjungtas pilkas jungiklis.'
+    warning: Kompiuteris per valandą gali suvartoti daug duomenų – vaizdo įrašai ir atnaujinimai greitai išnaudoja planą.
+---
+Telefonas tampa mažu „Wi-Fi“ tašku. Kompiuteris prie jo prisijungia taip pat, kaip prie namų „Wi-Fi“.

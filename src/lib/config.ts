@@ -41,7 +41,7 @@ function goneKeys(raw: unknown): string[] {
  * The websites of this site's country that a lesson may open in place of its general one
  * (site.config.yaml › countrySites; a lesson's `open: {url, site: doctorBooking}`, src/lib/schema.ts).
  */
-export const COUNTRY_SITES = ['doctorBooking'] as const;
+export const COUNTRY_SITES = ['doctorBooking', 'publicTv'] as const;
 export type CountrySiteKey = (typeof COUNTRY_SITES)[number];
 
 /** One such website: where its Open key goes, the address on the key (label) and its own name. */
@@ -95,6 +95,16 @@ const configSchema = z
      */
     templateLocale: localeCode.default('en'),
     siteName: z.record(z.string(), z.string().min(1)),
+    /**
+     * The picture a page shows when its link is shared (Open Graph og:image, in Messenger, Viber,
+     * Facebook …): a file in public/, as "/share.png", about 1200 × 630. Empty: the site's logo on
+     * its paper colour, drawn at build time (src/lib/site-icons.ts › drawShare), so a fork's own
+     * logo gives its own picture with nothing more to do.
+     */
+    shareImage: z
+      .string()
+      .regex(/^(\/[\w./-]+\.(png|jpe?g|webp))?$/, 'a file in public/, e.g. "/share.png", or empty')
+      .default(''),
     operator: z.object({
       name: z.string().min(1),
       address: z.string().min(1),
@@ -166,12 +176,12 @@ const configSchema = z
     askAi: z.object({ url: z.url({ protocol: /^https$/ }), name: z.string().min(1), lesson: lessonId.optional() }).optional(),
     /**
      * This country's own websites for a task a lesson teaches: `doctorBooking`, the site that books
-     * doctors' visits (lesson 32). Each lesson in every language opens it in place of its general
+     * doctors' visits (lesson 32); `publicTv`, the public broadcaster's free video site (lesson 73). Each lesson in every language opens it in place of its general
      * site (a search engine), and its text names it ({{countrySites.doctorBooking.name}}). Left
      * out = the lessons stay general. A new site starts without them (npm run setup).
      */
     countrySites: z
-      .object({ doctorBooking: countrySite.optional() } satisfies Record<CountrySiteKey, unknown>)
+      .object({ doctorBooking: countrySite.optional(), publicTv: countrySite.optional() } satisfies Record<CountrySiteKey, unknown>)
       .strict()
       .default({}),
     /** One lesson offered on home above the title, for those who came for it (lesson 5, a first AI question). Left out = none. */
