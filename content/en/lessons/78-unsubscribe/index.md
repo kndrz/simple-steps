@@ -8,7 +8,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/mail/unsub-*.svg).
 id: 78-unsubscribe
 status: published
-translatedFrom: {lang: lt, source: "7b3d36bd4291", practice: "0529957a37de"}
+translatedFrom: {lang: lt, source: "a9af37444951", practice: "0529957a37de"}
 order: 306
 group: safe
 reviewed: 2026-12-25
@@ -29,40 +29,40 @@ short:
 
 steps:
   - title: Stop a shop's emails
-    sensitive: true
     kind: do
     only: [android, iphone]
     away: true
+    sensitive: true
     text: Open a letter from a shop you know. At the top, next to the sender, press “Unsubscribe” (1). In the small window, confirm (2).
     image:
       src: media/shared/mail/unsub-link.svg
       alt: 'Two phones with a letter. 1, next to the sender''s name, a link, outlined. 2, in the window that opens, a key, outlined.'
     tip: Not at the top? Look for a small “Unsubscribe” at the bottom of the letter. The page asks for a password or a card? Close it; you don't need them.
   - title: Stop a shop's emails
-    sensitive: true
     kind: do
     only: [windows, mac, chromebook]
     away: true
+    sensitive: true
     text: Open a letter from a shop you know. At the top, next to the sender, press “Unsubscribe” (1). In the small window, confirm (2).
     image:
       src: media/shared/mail/unsub-link-computer.svg
       alt: 'A computer screen with a letter. 1, next to the sender''s name, a link, outlined. 2, in the window on the right, a key, outlined.'
     tip: Not at the top? Look for a small “Unsubscribe” at the bottom of the letter. The page asks for a password or a card? Close it; you don't need them.
   - title: A sender you don't know goes to spam
-    sensitive: true
     kind: do
     only: [android, iphone]
     away: true
+    sensitive: true
     text: A letter from an unknown sender, or a suspicious one? Do not press anything in it. At the top, press the three dots (1), then “Report spam” (2).
     image:
       src: media/shared/mail/unsub-spam.svg
       alt: 'Two phones with a letter from a grey sender. 1, on the right, three dots, outlined. 2, in the menu, a line, outlined.'
     tip: Don't press “Unsubscribe” in such a letter; it would tell scammers your address is real.
   - title: A sender you don't know goes to spam
-    sensitive: true
     kind: do
     only: [windows, mac, chromebook]
     away: true
+    sensitive: true
     text: A letter from an unknown sender, or a suspicious one? Do not press anything in it. Above the letter, press the sign with an exclamation mark (1), “Report spam”.
     image:
       src: media/shared/mail/unsub-spam-computer.svg
