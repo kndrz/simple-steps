@@ -20,22 +20,22 @@ check:
       src: media/shared/ai-basics/agent-allow.svg
       alt: A window with a question from the agent and two buttons, one with a cross and one with a tick. 1 marks the text of the question, 2 marks the buttons.
     answers:
-      - text: Read the whole question, then choose “only this time”.
+      - text: I read the whole question, then choose “only this time”.
         right: true
         why: Then it asks again next time, and each step stays your choice.
-      - text: Choose “always”, so it stops asking.
+      - text: I choose “always”, so it stops asking.
         why: Then it acts without asking you. Choose “only this time”.
-      - text: Press yes quickly, so the agent can go on.
+      - text: I press yes quickly, so the agent can go on.
         why: Read the whole question first. Only then answer yes or no.
   - question: The agent opens a page you did not ask for. What do you do?
     image:
       src: media/shared/ai-basics/agent-trick.svg
       alt: A web page with one hidden line marked in red. A dotted red arrow leads from it to the agent's pointer. Next to it is a warning triangle.
     answers:
-      - text: Press stop, the square, then check what it did.
+      - text: I press stop, the square, then check what it did.
         right: true
         why: What it has done stays done. So stop it first, then look.
-      - text: Let it finish. It knows the way.
+      - text: I let it finish. It knows the way.
         why: A web page can trick an agent. Stop it when something looks strange.
-      - text: Let it finish, then undo whatever it did.
+      - text: I let it finish, then undo whatever it did.
         why: A purchase or a sent form may not be easy to undo. Press the square now.
