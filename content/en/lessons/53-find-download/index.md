@@ -12,7 +12,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/files/*.svg).
 id: 53-find-download
 status: published
-translatedFrom: {lang: lt, source: "5a0e8a6c5f2b", practice: "663b458acb7c"}
+translatedFrom: {lang: lt, source: "a96cd590b137", practice: "c74ba4dd2c6b"}
 unverified: the app and folder names come from help pages, not from a real screen
 order: 278
 group: device
@@ -28,7 +28,7 @@ platforms: [windows, mac, chromebook, android, iphone]
 short:
   - Downloaded files go to the “Downloads” folder.
   - On a computer, open the files window and click **Downloads** on the left.
-  - On a phone, open the **Files** app and find **Downloads**.
+  - On a phone, open the **Files** app (on Samsung, **My Files**) and find **Downloads**.
   - The newest files are most often at the top.
 steps:
   - title: Where the file goes
@@ -71,12 +71,12 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: On the Home screen, press the app with a folder, **Files** (1).
+    text: On the Home screen, press the app with a folder, **Files** (1). On a Samsung phone it is called **My Files**.
     image:
       src: media/shared/files/files-icon-phone.svg
       alt: 'A phone Home screen. 1: the icon with a folder at the bottom, circled. On the right it is shown bigger.'
-      marked: [Files]
-    tip: Cannot find it? On a Samsung phone it is called “My Files”. Or swipe the screen up and type “Files” in the search.
+      marked: [Files, My Files]
+    tip: Cannot find it? Swipe up on an Android phone, or down in the middle of an iPhone screen, and type “Files”.
   - title: Open “Downloads”
     kind: do
     only: [windows, mac, chromebook]
@@ -116,7 +116,7 @@ steps:
       src: media/shared/files/open-file-computer.svg
       alt: 'A file window on a computer. 1: on the right, the first line of the list, circled.'
     tip: Lots of files? In the search box at the top right, type part of the name.
-    warning: 'A file you did not ask for, and its name ends in .exe? Do not open it: delete it.'
+    warning: 'A file you did not ask for and do not know? Do not open it: delete it, most of all if its name ends in .exe.'
   - title: Open the file
     kind: do
     only: [android, iphone]
@@ -126,6 +126,6 @@ steps:
       src: media/shared/files/open-file-phone.svg
       alt: 'A list of files on a phone. 1: the first line, circled. On the right it is shown bigger.'
     tip: Lots of files? At the top, press the magnifying glass and type part of the name.
-    warning: 'A file you did not ask for, and its name ends in .apk? Do not open it: delete it.'
+    warning: 'A file you did not ask for and do not know? Do not open it: delete it.'
 ---
 The folder is empty? Then nothing has been downloaded on this device yet. Next time you download a file, look for it here.

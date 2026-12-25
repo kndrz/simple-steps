@@ -28,7 +28,7 @@ platforms: [windows, mac, chromebook, android, iphone]
 short:
   - Atsisiųsti failai patenka į aplanką „Atsisiuntimai“.
   - Kompiuteryje atverkite failų langą ir kairėje spustelėkite **Atsisiuntimai**.
-  - Telefone atverkite programėlę **Failai** ir raskite **Atsisiuntimai**.
+  - Telefone atverkite programėlę **Failai** („Samsung“ telefone – **Mano failai**) ir raskite **Atsisiuntimai**.
   - Naujausi failai dažniausiai būna viršuje.
 steps:
   - title: Kur dingsta failas
@@ -71,12 +71,12 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Pradžios ekrane paspauskite programėlę su aplanku – **Failai** (1).
+    text: Pradžios ekrane paspauskite programėlę su aplanku – **Failai** (1). „Samsung“ telefone ji vadinasi **Mano failai**.
     image:
       src: media/shared/files/files-icon-phone.svg
       alt: 'Telefono pradžios ekranas. 1 – apačioje apibrėžtas ženklas su aplanku. Dešinėje jis padidintas.'
-      marked: [Failai]
-    tip: Nerandate? „Samsung“ telefone ji vadinasi „Mano failai“. Arba perbraukite ekraną aukštyn ir paieškoje parašykite „Failai“.
+      marked: [Failai, Mano failai]
+    tip: Nerandate? „Android“ telefone perbraukite ekraną aukštyn, „iPhone“ – ekrano viduryje žemyn, ir parašykite „Failai“.
   - title: Atverkite „Atsisiuntimai“
     kind: do
     only: [windows, mac, chromebook]
@@ -116,7 +116,7 @@ steps:
       src: media/shared/files/open-file-computer.svg
       alt: 'Kompiuterio failų langas. 1 – dešinėje apibrėžta pirmoji sąrašo eilutė.'
     tip: Failų daug? Viršuje dešinėje paieškos laukelyje parašykite dalį pavadinimo.
-    warning: Failo neprašėte, o jo pavadinimas baigiasi .exe? Neatverkite – ištrinkite.
+    warning: Failo neprašėte ir nežinote, kas tai? Neatverkite – ištrinkite, ypač jei pavadinimas baigiasi .exe.
   - title: Atverkite failą
     kind: do
     only: [android, iphone]
@@ -126,6 +126,6 @@ steps:
       src: media/shared/files/open-file-phone.svg
       alt: 'Telefone failų sąrašas. 1 – apibrėžta pirmoji eilutė. Dešinėje ji padidinta.'
     tip: Failų daug? Viršuje paspauskite didinamąjį stiklą ir parašykite dalį pavadinimo.
-    warning: Failo neprašėte, o jo pavadinimas baigiasi .apk? Neatverkite – ištrinkite.
+    warning: Failo neprašėte ir nežinote, kas tai? Neatverkite – ištrinkite.
 ---
 Aplankas tuščias? Vadinasi, šiame įrenginyje dar nieko neatsisiuntėte. Kitą kartą atsisiuntę failą ieškokite jo čia.
