@@ -15,7 +15,7 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "ade8be15f4da", practice: "0f3a536881c1"}
+translatedFrom: {lang: lt, source: "f92f5db06a2f", practice: "2030fe43cb8b"}
 title: Silence your phone
 summary: At the doctor's, in a meeting or at the cinema, your phone should not ring. You silence it in a few seconds.
 minutes: 2
@@ -54,7 +54,7 @@ steps:
     text: |
       Is there a switch on the left side of your phone? Push it so that orange shows (1). A newer iPhone has no switch: press and hold the top button on the left (2).
 
-      To bring the sound back, push the switch back or press and hold the button again.
+      The sound comes back the same way.
     image:
       src: media/shared/basics/silent-iphone.svg
       alt: 'Two iPhones. 1: on the left side, a switch with an orange stripe is outlined. 2: on the other phone, the top button on the left is outlined. Both screens show a crossed-out bell.'

@@ -52,7 +52,7 @@ steps:
     text: |
       Telefono kairiajame šone yra jungiklis? Pastumkite jį, kad matytųsi oranžinė spalva (1). Naujesniame „iPhone“ jungiklio nėra: palaikykite viršutinį mygtuką kairėje (2).
 
-      Garsą grąžinsite tuo pačiu: pastumkite jungiklį atgal arba vėl palaikykite mygtuką.
+      Garsas grįš tuo pačiu keliu.
     image:
       src: media/shared/basics/silent-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – kairiajame šone apibrėžtas jungiklis su oranžine juostele. 2 – kitame telefone kairėje apibrėžtas viršutinis mygtukas. Abiejų ekrane – perbrauktas varpelis.'

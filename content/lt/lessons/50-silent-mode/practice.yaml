@@ -24,8 +24,8 @@ check:
     answers:
       - text: Telefonas pats įjungs garsą rytoj.
         why: Pats jis garso negrąžins. Padarykite tai patys.
-      - text: Nieko, garsas grįš po valandos.
-        why: Garsas negrįš pats. Grąžinkite jį tuo pačiu keliu.
+      - text: Skambučiai nebeateis.
+        why: Ateis, tik be garso. Praleistus pamatysite sąraše.
       - text: Kol negrąžinsite garso, skambučių negirdėsite.
         right: true
         why: Grąžinkite garsą tuo pačiu keliu, kaip nutildėte.
