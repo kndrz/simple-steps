@@ -1111,7 +1111,8 @@ describe('"Check yourself": the answers in a mixed order', () => {
     expect(orders).toEqual(new Set(['0,1', '1,0']));
     // And on this site's own two-answer questions (each language publishes the same ones).
     const two = langs.flatMap(published).filter((q) => q.answers.length === 2);
-    if (two.length >= 6) expect(new Set(two.map((q) => answerOrder(q.id, q.n, 2).join())).size).toBe(2);
+    // Counted per question, not per language copy: four questions say little about a spread.
+    if (new Set(two.map((q) => `${q.id} ${q.n}`)).size >= 6) expect(new Set(two.map((q) => answerOrder(q.id, q.n, 2).join())).size).toBe(2);
   });
 });
 
