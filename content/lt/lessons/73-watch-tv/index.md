@@ -22,7 +22,7 @@ teaches: [watch-tv-online]
 skills: {watch-tv-online: Pažiūrėti laidą transliuotojo svetainėje}
 platforms: [android, iphone]
 short:
-  - '{{#if countrySites.publicTv.url}}Atidarykite {{countrySites.publicTv.name}} – visuomeninio transliuotojo vaizdo svetainę.{{else}}Atverkite visuomeninio transliuotojo vaizdo svetainę.{{/if}}'
+  - '{{#if countrySites.publicTv.url}}Atidarykite {{countrySites.publicTv.name}} – visuomeninio transliuotojo vaizdo svetainę.{{else}}Atidarykite visuomeninio transliuotojo vaizdo svetainę.{{/if}}'
   - Paspauskite didinamąjį stiklą ir įrašykite laidos pavadinimą.
   - Paspauskite trikampį, tada keturis kampus – vaizdas užpildys ekraną.
   - Svetainė nemokama – kortelės joje neprašo.
@@ -34,7 +34,7 @@ steps:
     kind: do
     away: true
     open: {url: https://www.google.com, name: Google, site: publicTv}
-    text: '{{#if countrySites.publicTv.url}}Atidarykite {{countrySites.publicTv.name}}.{{else}}Atidarykite Google ir susiraskite visuomeninio transliuotojo vaizdo svetainę.{{/if}} Viršuje paspauskite didinamąjį stiklą (1). Įrašykite laidos pavadinimą ir paspauskite ją sąraše (2).'
+    text: '{{#if countrySites.publicTv.url}}Atidarykite {{countrySites.publicTv.name}}.{{else}}Atidarykite „Google“ ir susiraskite visuomeninio transliuotojo vaizdo svetainę.{{/if}} Viršuje paspauskite didinamąjį stiklą (1). Įrašykite laidos pavadinimą ir paspauskite ją sąraše (2).'
     image:
       src: media/shared/tv/tv-search.svg
       alt: 'Du telefonai su vaizdo svetaine. 1 – viršuje dešinėje apibrėžtas didinamasis stiklas. 2 – po paieškos laukeliu apibrėžta pirmoji laida su trikampiu.'
@@ -50,7 +50,7 @@ steps:
   - title: Praleidote? Ieškokite pagal dieną
     kind: do
     away: true
-    text: Neprisimenate pavadinimo? Atverkite programą, pasirinkite dieną (1) ir paspauskite laidą jos laiku (2).
+    text: Neprisimenate pavadinimo? Atidarykite laidų programą, pasirinkite dieną (1) ir paspauskite laidą (2).
     image:
       src: media/shared/tv/tv-schedule.svg
       alt: 'Telefonas su programa. 1 – dienų eilutėje apibrėžta antroji, mėlyna diena. 2 – sąraše apibrėžta laida su trikampiu.'

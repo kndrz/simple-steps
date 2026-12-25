@@ -23,7 +23,7 @@ check:
     answers:
       - text: Įvedu – laida to verta, kitaip nepažiūrėsiu.
         why: Visuomeninio transliuotojo laidos nemokamos. Tai ne jo svetainė.
-      - text: Uždarau ir atsiveriu tikrą svetainę.
+      - text: Uždarau ir atidarau tikrą svetainę.
         right: true
         why: Įrašykite adresą patys. Tikroje svetainėje kortelės neprašo.
       - text: Įvedu, bet tik seną kortelę.

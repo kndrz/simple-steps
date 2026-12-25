@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/tv/*.svg).
 id: 73-watch-tv
 status: published
-translatedFrom: {lang: lt, source: "016bdda625ee", practice: "f46ee3f23302"}
+translatedFrom: {lang: lt, source: "5e6c6e853418", practice: "0a0d309713b0"}
 order: 302
 group: services
 reviewed: 2026-12-25
