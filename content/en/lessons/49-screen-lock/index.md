@@ -18,13 +18,14 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "525f8ff12263", practice: "36f188ba6e5c"}
+translatedFrom: {lang: lt, source: "2167c11d0704", practice: "c80f1f2fefc8"}
 title: Lock your phone with a PIN
 summary: Lost your phone? If it is locked with a code, nobody can open your phone, your messages or your banking app.
 minutes: 3
 recipe: how-to
 level: everyday
 teaches: [screen-lock]
+skills: {screen-lock: Lock your phone with a PIN}
 platforms: [android, iphone]
 short:
   - On Android, open **Settings**, search for “screen lock” and choose **PIN**.
@@ -49,7 +50,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open **Settings** and press the magnifying glass (1). Type “screen lock” and press the first line (2). The phone asks for your current code? A lock is already set, so skip the next step.
+    text: Open **Settings** and press the magnifying glass (1). Type “screen lock” and press the first line (2). The phone asks for your current code or pattern? A lock is already set, so you don't need a new one. Press “Continue” twice.
     image:
       src: media/shared/lock/lock-find-android.svg
       alt: 'Two phones. 1: at the top of Settings, the search box with a magnifying glass, circled. 2: in the search results, the first line with a lock sign, circled.'
@@ -72,7 +73,7 @@ steps:
     only: [iphone]
     away: true
     sensitive: false
-    text: Open **Settings**. Press **Face ID & Passcode** (1), then **Turn Passcode On** (2). The phone asks for your current code? A lock is already set, so skip the next step.
+    text: Open **Settings**. Press **Face ID & Passcode** (1), then **Turn Passcode On** (2). The phone asks for your current code? A lock is already set, so you don't need a new one. Press “Continue” twice.
     image:
       src: media/shared/lock/lock-open-iphone.svg
       alt: 'Two iPhone screens. 1: in the Settings list, the line with a face sign, circled. 2: on the next screen, the blue line, circled.'
