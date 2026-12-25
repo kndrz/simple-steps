@@ -88,12 +88,12 @@ check:
         why: 'Check first: who made it, what people write and what it asks for.'
   - question: Since you added an extension, adverts appear everywhere and your search page has changed. What do you do?
     answers:
-      - text: 'I remove it: the button with a puzzle piece, the three dots, then **Remove from Chrome**.'
+      - text: 'I remove it: puzzle button, three dots, **Remove from Chrome**.'
         right: true
         why: These are signs of a bad extension. If you typed a password since, change it too.
-      - text: I add an extension that blocks adverts.
+      - text: I add another extension that blocks the adverts.
         why: A second extension does not fix the first one. Remove the bad one.
-      - text: I close the adverts one by one.
-        why: They keep coming while the extension is there. Remove it.
+      - text: I open **Settings** and set the old search page back.
+        why: The extension will change it back again. Remove the extension first.
       - text: I restart the computer. It will go away.
         why: A restart does not remove an extension. Remove it from the list.

@@ -12,7 +12,7 @@ check:
       - text: No, AI understands it without capitals too.
         right: true
         why: The words are right, only the capitals are missing. AI understands it as it is.
-      - text: Yes, or it will not answer.
+      - text: Yes, without capitals AI will not answer.
         why: It will answer. Only a wrong word is worth fixing.
       - text: I say it again, louder.
         why: No need. The words are right, AI understands them.

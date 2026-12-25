@@ -1,9 +1,9 @@
 check:
   - question: Your phone fell into a lake. The backup was on. What about the photos?
     answers:
-      - text: They are gone with the phone.
+      - text: They are gone, along with the phone's memory.
         why: They are not. The copies were in your account, not only on the phone.
-      - text: On a new phone I sign in to the same account, and they come back.
+      - text: I sign in to the same account on a new phone.
         right: true
         why: That is what the backup is for. The photos come back by themselves.
       - text: They stayed on the SIM card.
@@ -12,10 +12,10 @@ check:
     answers:
       - text: It stays in the backup for good.
         why: No. The backup shows the same as the phone, so a deleted photo goes from it too.
-      - text: It goes from the backup too, but it can be brought back for 30 days.
+      - text: It goes from the backup too, but can be restored for 30 days.
         right: true
         why: Yes. A photo deleted by mistake can be brought back within 30 days.
-      - text: The phone will not let you delete it.
+      - text: The phone will not let you delete it while backing up.
         why: It will. So delete only what you really do not need.
   - question: You just switched the backup on, and the phone has 3000 photos. What next?
     answers:
@@ -23,6 +23,6 @@ check:
         why: No need. The backup uploads all the photos by itself.
       - text: I switch the backup on again every day.
         why: No need. Once on, it works by itself until you switch it off.
-      - text: I leave the phone on Wi-Fi and on the charger, and look later whether it is done.
+      - text: I leave it on Wi-Fi and charging, and check later.
         right: true
         why: The first time, the copies take a few hours. After that, new photos upload by themselves.
