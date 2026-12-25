@@ -58,19 +58,19 @@ steps:
     only: [android]
     away: true
     text: |
-      Atverkite **Nustatymai**. Viršuje spauskite didinamąjį stiklą (1), parašykite **Šrifto dydis** ir atverkite tą eilutę (2). Slankiklį patraukite į dešinę.
+      Atverkite **Nustatymai** – programėlę su krumpliaračiu. Viršuje spauskite didinamąjį stiklą (1), parašykite **Šrifto dydis** ir atverkite tą eilutę (2). Slankiklį patraukite į dešinę.
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodžius, apibrėžta pirmoji rasta eilutė.'
       marked: [Šrifto dydis]
       unmarked: {Nustatymai: earlier}
-    tip: Nustatymus rasite pradžios ekrane arba visų programėlių sąraše – tai krumpliaratis. Paieškos nėra? Atverkite eilutę **Ekranas**, šrifto dydis dažnai būna joje.
+    tip: Pradžios ekrane krumpliaračio nėra? Perbraukite nuo apačios aukštyn – atsivers visos programėlės. Paieškos nėra? Atverkite eilutę **Ekranas**, šrifto dydis dažnai būna joje.
   - title: Padidinkite savo raides
     kind: do
     only: [iphone]
     away: true
     text: |
-      Atverkite **Nustatymai**. Spauskite **Ekranas ir šviesumas** (1), tada **Teksto dydis** (2). Slankiklį patraukite į dešinę.
+      Atverkite **Nustatymai** – programėlę su krumpliaračiu. Spauskite **Ekranas ir šviesumas** (1), tada **Teksto dydis** (2). Slankiklį patraukite į dešinę.
     image:
       src: media/shared/basics/settings-text-size.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su saule. 2 – atsivėrusiame puslapyje apibrėžta eilutė po dviem mažais telefonais.'

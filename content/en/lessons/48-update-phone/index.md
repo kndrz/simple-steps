@@ -48,7 +48,7 @@ steps:
       alt: 'Two Android phones with the settings list. 1: a ringed line near the bottom of the list. 2: on the next page, the ringed first line with a round arrow sign.'
       marked: [System, Software updates]
       unmarked: {Settings: earlier}
-    tip: Press the first line that appears.
+    tip: In the search, the first letters are enough. Press the first line that appears. Another list opened? Press **System update**.
   - title: Find the updates
     kind: do
     only: [iphone]

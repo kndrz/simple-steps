@@ -69,12 +69,10 @@ steps:
     away: true
     text: |
       Now on your own phone. Find the notes app: its icon looks like a notepad (Keep: a light bulb). Press it.
-
-      No notes app? Open any chat in your messages. Press the box at the bottom where you type.
     image:
       src: media/shared/basics/home-notes.svg
       alt: A phone's home screen with app icons. The notes app, which looks like a notepad, is circled.
-    tip: On an iPhone it is called Notes; on an Android phone, Keep or Samsung Notes.
+    tip: 'On an iPhone it is called Notes; on an Android phone, Keep or Samsung Notes. Not on the home screen? On Android, swipe up from the bottom; on an iPhone, swipe left a few times: all your apps open.'
   - title: Open Notepad
     kind: do
     only: [windows]
@@ -110,9 +108,9 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      In the notes app, start a new note: press the plus sign **+** or the pencil (1). In a chat, skip this: just type.
+      In the notes app, start a new note: press the plus sign **+** or the pencil (1).
 
-      Type a short list (2), for example: bread, milk, apples. In a chat, do not send it.
+      Type a short list (2), for example: bread, milk, apples.
     image:
       src: media/shared/basics/note-type.svg
       alt: 'Two phones with a notes app. 1: the round plus sign in the list of notes, circled. 2: a new note with three typed lines, circled.'
