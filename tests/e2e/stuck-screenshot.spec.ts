@@ -50,6 +50,11 @@ for (const lang of langs) {
     await expect(next).toHaveText(tIn(lang)('player.detourDone', { n: 2 }));
     await next.click();
     await expect(page).toHaveURL(new RegExp(`${step}$`));
+    // Back from "Stuck?": the step says what comes next, the screenshot and "Stuck?" again, not
+    // "use what you learnt" (beginner walk on main, 2026-12-24).
+    const t = tIn(lang);
+    await expect(page.locator('[data-detour-home="help"]')).toHaveText(t('player.detourHomeHelp', { stuck: t('help.open') }));
+    await expect(page.locator('[data-detour-home=""]')).toBeHidden();
     await expect.poll(() => page.evaluate(kept)).toEqual([]);
   });
 

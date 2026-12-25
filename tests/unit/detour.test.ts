@@ -37,6 +37,9 @@ describe('a detour to a lesson and back', () => {
     expect(detoursOn([first], first.to, '12-ask-ai')).toEqual([first]);
     expect(parseDetours(JSON.stringify(markBack([first])))).toEqual([{ ...first, back: true }]);
     expect(parseDetours(JSON.stringify([{ ...first, back: 'yes' }]))).toEqual([]);
+    // Left from "Stuck?": kept as such, and only as true.
+    expect(parseDetours(JSON.stringify([{ ...first, help: true }]))).toEqual([{ ...first, help: true }]);
+    expect(parseDetours(JSON.stringify([{ ...first, help: 'yes' }]))).toEqual([]);
     // Carried on in the lesson the step is in (its next step): that detour is over.
     expect(detoursOn([first], first.to.replace(/\d+\/$/, '9/'), '12-ask-ai')).toEqual([]);
     // Only a step number and a short title become the key's words.
@@ -108,11 +111,15 @@ describe('the ask-ai screen', () => {
 describe('back on the step a detour left', () => {
   const left = { lesson: '31-take-screenshot', to: '/lessons/12-scam-check/android/4/', step: '3', title: 'Ar tai sukčiai?' };
   it('says so only when the learner came by the key back', () => {
-    expect(cameBack(markBack([left]), left.to)).toBe(true);
-    expect(cameBack([left], left.to)).toBe(false);
+    expect(cameBack(markBack([left]), left.to)).toBe('step');
+    expect(cameBack([left], left.to)).toBeUndefined();
+  });
+  it('back from "Stuck?", says to take the screenshot and ask again, not "use what you learnt"', () => {
+    expect(cameBack(markBack([{ ...left, help: true }]), left.to)).toBe('help');
+    expect(cameBack([{ ...left, help: true }], left.to)).toBeUndefined();
   });
   it('says nothing on any other page', () => {
-    expect(cameBack(markBack([left]), '/lessons/12-scam-check/android/2/')).toBe(false);
-    expect(cameBack([], left.to)).toBe(false);
+    expect(cameBack(markBack([left]), '/lessons/12-scam-check/android/2/')).toBeUndefined();
+    expect(cameBack([], left.to)).toBeUndefined();
   });
 });
