@@ -46,6 +46,7 @@ steps:
   - title: Pasiruoškite
     kind: do
     away: none
+    sensitive: false
     text: Įkraukite abu telefonus – senąjį (1) ir naująjį (2). Senajame įjunkite „Wi-Fi“ ir „Bluetooth“. Prisiminkite senojo kodą ir „Google“ ar „Apple“ paskyros slaptažodį. Turite kompiuterį ar planšetę? Šią pamoką atidarykite ten – telefonai bus užimti.
     image:
       src: media/shared/new-phone/charge.svg
@@ -92,6 +93,7 @@ steps:
   - title: Patikrinkite
     kind: do
     away: none
+    sensitive: false
     text: Naujajame atidarykite nuotraukas ir adresatus (1). Viskas yra? Perkėlėte.
     image:
       src: media/shared/new-phone/new-home-check.svg

@@ -57,7 +57,7 @@ steps:
     kind: do
     away: true
     text: |
-      Pažymėkite prekę, pasirinkite priežastį ir siuntimo būdą. Tada apačioje paspauskite formos mygtuką, pavyzdžiui, „Pateikti“ (1). Gausite laišką su patvirtinimu ir dažnai su lipduku. Laišką pasilikite.
+      Pažymėkite prekę ir siuntimo būdą. Klausia priežasties? Tiks artimiausia. Tada apačioje paspauskite formos mygtuką, pavyzdžiui, „Pateikti“ (1). Gausite laišką su patvirtinimu ir dažnai su lipduku. Laišką pasilikite.
     image:
       src: media/shared/return/return-form.svg
       alt: 'Du telefonai. Formoje pažymėta prekė ir pirmas pasirinkimas, 1 – apibrėžtas mėlynas mygtukas apačioje. Paskui – laiškas su žaliu varnele ir brūkšniniu kodu.'

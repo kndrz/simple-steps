@@ -17,7 +17,7 @@ status: published
 order: 129
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "1ecfcea81239", practice: "2a3de8714a82"}
+translatedFrom: {lang: lt, source: "ca9aa74ec621", practice: "2a3de8714a82"}
 title: Phone stuck? Restart it
 summary: An app froze, the phone is slow or acting oddly? A restart usually clears it. Nothing gets deleted.
 minutes: 3
@@ -52,7 +52,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: The screen goes dark and comes back on. That takes up to a minute. When the phone asks, type your code (1). Right after a restart, your face or finger doesn't work the first time.
+    text: 'The screen went dark and came back on. Did the phone ask for your code (1)? That is how it should be: right after a restart, your face or finger doesn''t work the first time. See this lesson again? The phone has restarted.'
     image:
       src: media/shared/restart/restart-code-android.svg
       alt: 'Two phones. The first is dark with a spinning circle. 1: on the second, the number keys for the code are ringed.'
@@ -71,7 +71,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Wait half a minute. Hold the side button (1) until the screen lights up. Type your code (2). Right after a restart, your face or finger doesn't work the first time.
+    text: 'The screen lit up when you held the side button (1). Did it ask for your code (2)? That is how it should be: right after a restart, your face or finger doesn''t work the first time. See this lesson again? The phone has restarted.'
     image:
       src: media/shared/restart/restart-on-iphone.svg
       alt: 'Two iPhone screens. 1: a dark phone, its side button ringed. 2: the number keys for the code are ringed.'
