@@ -19,7 +19,9 @@ import { jsonForScript } from '../lib/safe-json';
 import { walkFor } from '../lib/content';
 import { isNoindexBuild } from '../lib/context';
 import { absolute, asset, localeHref } from '../lib/urls';
-import { canDrawIcons } from '../lib/site-icons';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { SHARE_SIZE, canDrawIcons } from '../lib/site-icons';
 import Footer from '../components/Footer.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 
@@ -81,6 +83,11 @@ const alternates = config.locales.map((l) => ({
 // What search engines are told: the canonical page and its versions in the other languages.
 const canonicalRest = restOf(canonical);
 const headAlternates = alternates.map((a) => ({ ...a, path: localeHref(a.lang) + canonicalRest }));
+// The picture a shared link shows: the config's own file, else the one drawn from the logo (share.png.ts).
+if (config.shareImage && !existsSync(join(process.cwd(), 'public', config.shareImage))) {
+  throw new Error(`site.config.yaml › shareImage: public${config.shareImage} does not exist`);
+}
+const shareImage = config.shareImage || (canDrawIcons() ? '/share.png' : '');
 const settings = jsonForScript({
   siteId: config.siteId,
   defaultLocale: config.defaultLocale,
@@ -115,11 +122,27 @@ const settings = jsonForScript({
     <link rel="manifest" href={asset(`site-${lang}.webmanifest`)} />
     {canDrawIcons() && <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />}
     <meta name="apple-mobile-web-app-title" content={siteName} />
-    <link rel="canonical" href={absolute(canonical)} />
-    {headAlternates.map((a) => <link rel="alternate" hreflang={a.lang} href={absolute(a.path)} />)}
     {
-      headAlternates.length > 1 && (
-        <link rel="alternate" hreflang="x-default" href={absolute(headAlternates.find((a) => a.lang === config.defaultLocale)!.path)} />
+      /* The 404 page stands for every wrong address: it has no address of its own, nor versions in other languages. */
+      !outsideLocales && (
+        <>
+          <link rel="canonical" href={absolute(canonical)} />
+          {headAlternates.map((a) => <link rel="alternate" hreflang={a.lang} href={absolute(a.path)} />)}
+          {headAlternates.length > 1 && (
+            <link rel="alternate" hreflang="x-default" href={absolute(headAlternates.find((a) => a.lang === config.defaultLocale)!.path)} />
+          )}
+          {/* What a shared link shows (Open Graph): this page's title and description, the site's picture. */}
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={siteName} />
+          <meta property="og:title" content={title} />
+          {description && <meta property="og:description" content={description} />}
+          <meta property="og:url" content={absolute(canonical)} />
+          {shareImage && <meta property="og:image" content={absolute(asset(shareImage))} />}
+          {shareImage && !config.shareImage && <meta property="og:image:width" content={String(SHARE_SIZE.width)} />}
+          {shareImage && !config.shareImage && <meta property="og:image:height" content={String(SHARE_SIZE.height)} />}
+          {shareImage && <meta property="og:image:alt" content={siteName} />}
+          <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
+        </>
       )
     }
   </head>
