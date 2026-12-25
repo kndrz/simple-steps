@@ -25,5 +25,5 @@ check:
         why: Jie veikia naršyklėje, el. pašte ir dokumentuose. „Mac“ kompiuteryje – Command ir P.
       - text: Tik dokumentų ir lentelių programose.
         why: Jie veikia ir naršyklėje, ir el. pašte.
-      - text: Tik naršyklėje, kai atvertas puslapis.
+      - text: Tik naršyklėje, kai atidarytas puslapis.
         why: Jie veikia ir dokumentuose, ir el. pašte.
