@@ -6,7 +6,8 @@
 #   matyti tinklo pavadinimas ir slaptažodis (https://www.samsung.com/lt/support/mobile-devices/mobilioji-saitaviete/).
 #   Kiti „Android“ telefonai – panašiai, todėl žingsnis moko ieškoti nustatymuose.
 # - „iPhone“: „Settings“ › „Personal Hotspot“ › „Allow Others to Join“; slaptažodis – „Wi-Fi Password“
-#   (https://support.apple.com/111785). „Apple“ lietuviški puslapiai vadina funkciją „Personal Hotspot“.
+#   (https://support.apple.com/111785). Lietuviškame „iOS“ eilutė – „Mobilusis ryšys“ › „Asmeninis interneto prieigos taškas“
+#   (applelocalization.com, iOS 26.7.1, CELLULAR_SETTINGS_PERSONAL_HOTSPOT_PATH).
 # - Kompiuteris jungiasi kaip prie bet kurio „Wi-Fi“; naudojami plano duomenys.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/hotspot/): paieška ir eilutė su grandinės
 # ženklu („Android“) ar žalia eilutė su grandinės ženklu („iPhone“), tada jungiklis, tinklo pavadinimas ir slaptažodis;
@@ -29,7 +30,7 @@ uses: [connect-wifi]
 skills: {hotspot: Pasidalyti telefono internetu}
 platforms: [android, iphone]
 short:
-  - „Android“ nustatymuose ieškokite „saitavietė“, „iPhone“ – atidarykite „Personal Hotspot“.
+  - „Android“ nustatymuose ieškokite „saitavietė“, „iPhone“ – atidarykite „Asmeninis interneto prieigos taškas“.
   - Įjunkite jungiklį ir įsidėmėkite tinklo pavadinimą ir slaptažodį.
   - Kompiuteryje pasirinkite tą tinklą ir įrašykite slaptažodį.
   - Baigę išjunkite – kitaip naudojami plano duomenys.
@@ -51,7 +52,7 @@ steps:
     image:
       src: media/shared/hotspot/hotspot-on-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta žalia eilutė su grandinės ženklu. 2 – kitame puslapyje apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžtos dvi eilutės.'
-    tip: Eilutė vadinasi „Personal Hotspot“. Nėra? Ieškokite skiltyje „Mobilusis ryšys“.
+    tip: Eilutė vadinasi „Asmeninis interneto prieigos taškas“. Nėra? Ieškokite skiltyje „Mobilusis ryšys“. Telefonas anglų kalba? „Personal Hotspot“.
   - title: Prijunkite kompiuterį
     kind: do
     away: true
