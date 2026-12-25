@@ -1,0 +1,20 @@
+# The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
+check:
+  - question: You sent a photo of the bill, but the accountant writes back that it is not in the email. What most likely happened?
+    answers:
+      - text: I pressed “Send” before the photo was attached.
+        right: true
+        why: Before you send, look that the photo shows in the email. If it does not, attach it and send again.
+      - text: The accountant’s email is broken.
+        why: It happens, but most often the attachment just was not added. First look at the email you sent.
+      - text: You cannot send photos by email.
+        why: You can, with the paper clip, Attach. A personal Gmail account takes up to 25 MB in one email.
+  - question: An email from an unknown address asks for a photo of your passport, “so your account is not blocked”. What do you do?
+    answers:
+      - text: I do not send it. I call the organisation on the number from its website or card and ask.
+        right: true
+        why: A copy of an ID is a prize for scammers. A real organisation does not rush you with threats.
+      - text: I send it, but only the passport photo, nothing else.
+        why: One passport photo is enough for somebody to try to pass as you.
+      - text: I reply to the email and ask if it is really them.
+        why: The same scammer will answer. Call a number you find yourself.

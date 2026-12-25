@@ -1,0 +1,138 @@
+---
+# Kasdienė pamoka: dokumento ar nuotraukos siuntimas el. laišku („Gmail“). Ne mokinio tekstas.
+# Faktai patikrinti 2026-12-25 („Gmail“ pagalba lietuviškai, „Siųskite priedus su „Gmail“ pranešimu“,
+# https://support.google.com/mail/answer/6584?hl=lt):
+# - „Android“ ir „iPhone“: „Apatiniame dešiniajame kampe palieskite Sukurti“, „Viršuje dešinėje palieskite
+#   „Pridėti““, meniu – „Nuotraukos“, „Fotoaparatas“, „Failai“ („iPhone“ dar „„Google“ nuotraukos“, „„Google“ diskas“).
+# - Kompiuteryje: „Spustelėkite Sukurti“, „Apačioje spustelėkite „Pridėti““, pasirinkite failus, „Spustelėkite Atidaryti“.
+# - Siuntimo mygtukas „Siųsti“ – „Gmail“ pagalba lietuviškai, „Atsakymas į el. laišką“
+#   (https://support.google.com/mail/answer/9259856?hl=lt: „Spustelėkite Siųsti“). Telefone tai rodyklė viršuje.
+# - Laukelių „Kam“ ir „Tema“ pavadinimai šaltinyje neperskaityti: tekstas sako „pirmoje eilutėje“, ne žodį.
+# - Asmeninėje „Gmail“ paskyroje priedai kartu – iki 25 MB; didesnius „Gmail“ prideda kaip „Google“ disko nuorodą.
+# - 1 žingsnio žinutė išgalvota; adresas – .example (niekam nepriklauso).
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/email/email-*.svg).
+id: 51-send-attachment
+status: published
+order: 276
+group: internet
+reviewed: 2026-12-25
+title: Nusiųskite dokumentą el. paštu
+summary: Reikia nusiųsti sąskaitą, prašymą ar nuotrauką? Pridėkite ją prie el. laiško. Pirmą kartą išbandysite sau.
+minutes: 5
+recipe: how-to
+level: everyday
+teaches: [send-attachment]
+skills: {send-attachment: Nusiųsti dokumentą ar nuotrauką el. paštu}
+uses: [email-address, take-photo]
+platforms: [android, iphone, windows, mac, chromebook]
+short:
+  - Atidarykite „Gmail“ ir paspauskite **Sukurti**.
+  - Pirmoje eilutėje įrašykite gavėjo adresą.
+  - Paspauskite sąvaržėlę **Pridėti** ir pasirinkite nuotrauką ar failą.
+  - Patikrinkite, ar priedas matyti laiške, ir paspauskite **Siųsti**.
+steps:
+  - title: Kam to reikia
+    kind: read
+    text: Tokį prašymą įvykdysite per kelias minutes. Pirmą laišką išbandysite sau, tada nusiųsite tikrą.
+    example:
+      got:
+        from: Buhalterė Rasa
+        text: 'Atsiųskite sąskaitos nuotrauką el. paštu: buhalterija@imone.example. Ačiū!'
+  - title: Pradėkite laišką sau
+    kind: do
+    only: [android, iphone]
+    away: true
+    text: |
+      Atidarykite programėlę „Gmail“ ir paspauskite **Sukurti** (1) apačioje dešinėje.
+
+      Pirmoje eilutėje įrašykite savo el. pašto adresą: pirmą laišką siųsite sau.
+    image:
+      src: media/shared/email/email-compose-phone.svg
+      alt: 'Telefone el. laiškų sąrašas. 1 – apačioje dešinėje apibrėžtas mygtukas su pieštuku. Dešinėje jis padidintas.'
+      marked: [Sukurti]
+    tip: Kitas el. paštas? Ieškokite pieštuko arba mygtuko „Naujas laiškas“.
+  - title: Pradėkite laišką sau
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://mail.google.com, name: Gmail}
+    text: Pirmą laišką siųsite sau.
+    there: Ten spustelėkite **Sukurti** (1) ir pirmoje eilutėje įrašykite savo el. pašto adresą.
+    image:
+      src: media/shared/email/email-compose-computer.svg
+      alt: 'El. paštas kompiuterio naršyklėje. 1 – viršuje kairėje apibrėžtas mygtukas su pieštuku.'
+      marked: [Sukurti]
+    tip: Kitas el. paštas? Ieškokite pieštuko arba mygtuko „Naujas laiškas“.
+  - title: Pridėkite nuotrauką
+    kind: do
+    only: [android, iphone]
+    away: true
+    text: Paspauskite sąvaržėlę **Pridėti** (1) viršuje, tada **Nuotraukos** (2) ir pasirinkite bet kurią nuotrauką.
+    image:
+      src: media/shared/email/email-attach-phone.svg
+      alt: 'Du telefonai su nauju laišku. 1 – viršuje apibrėžta sąvaržėlė. 2 – apačioje atsivėrusiame meniu apibrėžta pirmoji eilutė su paveikslėliu.'
+      marked: [Pridėti, Nuotraukos]
+    tip: Dokumentas – ne nuotrauka? Vietoj **Nuotraukos** pasirinkite **Failai**.
+  - title: Pridėkite nuotrauką
+    kind: do
+    only: [windows, mac, chromebook]
+    away: none
+    text: Laiško apačioje spustelėkite sąvaržėlę **Pridėti** (1). Pasirinkite bet kurią nuotrauką ar failą ir spustelėkite **Atidaryti**.
+    image:
+      src: media/shared/email/email-attach-computer.svg
+      alt: 'Naujo laiško langas kompiuteryje. 1 – lango apačioje apibrėžta sąvaržėlė.'
+      marked: [Pridėti]
+      unmarked: {Atidaryti: later}
+  - title: Išsiųskite ir patikrinkite
+    kind: do
+    only: [android, iphone]
+    away: true
+    text: |
+      Pažiūrėkite, ar nuotrauka matyti laiške, ir paspauskite rodyklę **Siųsti** (1) viršuje dešinėje.
+
+      Po minutės laiškas su nuotrauka atsiras tarp jūsų gautų laiškų. Atsirado? Pavyko.
+    image:
+      src: media/shared/email/email-send-phone.svg
+      alt: 'Telefone naujas laiškas, jame – pridėta nuotrauka. 1 – viršuje dešinėje apibrėžta rodyklė. Dešinėje ji padidinta.'
+      marked: [Siųsti]
+    tip: Laiško nėra? Palaukite dar minutę ir patikrinkite, ar adresas pirmoje eilutėje įrašytas be klaidų.
+  - title: Išsiųskite ir patikrinkite
+    kind: do
+    only: [windows, mac, chromebook]
+    away: none
+    text: |
+      Pažiūrėkite, ar nuotrauka matyti laiške, ir spustelėkite **Siųsti** (1).
+
+      Po minutės laiškas su nuotrauka atsiras tarp jūsų gautų laiškų. Atsirado? Pavyko.
+    image:
+      src: media/shared/email/email-send-computer.svg
+      alt: 'Naujo laiško langas, jame – pridėtas failas. 1 – apačioje kairėje apibrėžtas tamsus mygtukas.'
+      marked: [Siųsti]
+    tip: Laiško nėra? Palaukite dar minutę ir patikrinkite, ar adresas pirmoje eilutėje įrašytas be klaidų.
+  - title: Dabar – tikras dokumentas
+    kind: do
+    only: [android, iphone]
+    away: true
+    text: |
+      Ką reikia nusiųsti: sąskaitą, prašymą, nuotrauką? Darykite tą patį, tik pirmoje eilutėje įrašykite gavėjo adresą.
+
+      Prieš spausdami **Siųsti** (1), patikrinkite, ar priedas matyti laiške.
+    image:
+      src: media/shared/email/email-send-phone.svg
+      alt: 'Telefone naujas laiškas, jame – pridėta nuotrauka. 1 – viršuje dešinėje apibrėžta rodyklė. Dešinėje ji padidinta.'
+      marked: [Siųsti]
+    tip: Adresą atsiuntė žinute? Nukopijuokite jį ir įklijuokite – nesuklysite nė raide.
+  - title: Dabar – tikras dokumentas
+    kind: do
+    only: [windows, mac, chromebook]
+    away: none
+    text: |
+      Ką reikia nusiųsti: sąskaitą, prašymą, nuotrauką? Darykite tą patį, tik pirmoje eilutėje įrašykite gavėjo adresą.
+
+      Prieš spustelėdami **Siųsti** (1), patikrinkite, ar priedas matyti laiške.
+    image:
+      src: media/shared/email/email-send-computer.svg
+      alt: 'Naujo laiško langas, jame – pridėtas failas. 1 – apačioje kairėje apibrėžtas tamsus mygtukas.'
+      marked: [Siųsti]
+    tip: Adresą atsiuntė žinute? Nukopijuokite jį ir įklijuokite – nesuklysite nė raide.
+---
+Tinka bet kuriam el. paštui: mygtukai panašūs ir beveik tose pačiose vietose.
