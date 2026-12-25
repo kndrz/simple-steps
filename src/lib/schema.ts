@@ -606,6 +606,12 @@ export const lessonSchema = z
      */
     uses: z.array(slug).default([]).refine(unique, 'a skill is listed twice'),
     /**
+     * A new skill this lesson teaches, with its name in this language: `skills: {set-alarm: Set an
+     * alarm on the phone}`. It counts as a skill of content/skills.yaml, so a new lesson does not edit
+     * the shared skill files. Each id is in `teaches:`, and lives here or in content/skills.yaml, not both.
+     */
+    skills: z.record(slug, z.string().min(1)).optional(),
+    /**
      * The devices the lesson is written for. Left out: any device (the lesson happens in a web
      * page). The same in every language.
      */
@@ -663,6 +669,11 @@ export const lessonSchema = z
     steps: z.array(stepSchema).default([]),
   })
   .superRefine((l, ctx) => {
+    for (const id of Object.keys(l.skills ?? {})) {
+      if (!l.teaches.includes(id)) {
+        ctx.addIssue({ code: 'custom', path: ['skills', id], message: `skills: names "${id}", which is not in teaches:` });
+      }
+    }
     for (const place of Object.keys(l.country ?? {})) {
       if (COUNTRY_PLACE.test(place) && !countryPlaceText(l, place)) {
         ctx.addIssue({ code: 'custom', path: ['country', place], message: `country: names "${place}", but the lesson has no text there` });
