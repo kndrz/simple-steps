@@ -15,7 +15,7 @@ status: published
 order: 116
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "2161509f5659", practice: "fafc2c6bc2ca"}
+translatedFrom: {lang: lt, source: "518440ace686", practice: "d4234784e797"}
 title: Make your battery last longer
 summary: Your phone is running low and home is far away? Turn on power saving mode, and the battery lasts longer.
 minutes: 3
@@ -24,8 +24,8 @@ level: everyday
 teaches: [battery-saver]
 platforms: [android, iphone]
 short:
-  - On Android, open **Settings**, press the magnifying glass and type “saver”. Open **Battery Saver** and turn on the switch.
-  - On iPhone, open **Settings** › **Battery**. Turn on **Low Power Mode**.
+  - On Android, open **Settings**, press the magnifying glass and type “saver” (“power” on Samsung). Open the line it finds and turn on the switch.
+  - On iPhone, open **Settings** › **Battery** (and **Power Mode**, if you see it). Turn on **Low Power Mode**.
   - Once the phone is charged, you can turn the same switch off.
 steps:
   - title: When it helps

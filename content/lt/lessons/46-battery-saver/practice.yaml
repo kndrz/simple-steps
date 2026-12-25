@@ -17,7 +17,7 @@ check:
         why: Niekas nesugedo. Taip telefonas taupo energiją.
       - text: Ne, taip telefonas taupo energiją.
         right: true
-        why: Teisingai, niekas nesugedo. Įkrovę telefoną, režimą galite išjungti.
+        why: Niekas nesugedo, taip telefonas taupo energiją. Įkrovę telefoną, režimą galite išjungti.
       - text: Taip, reikia ištrinti programėles.
         why: Ištrinti nereikia. Tai tausojimo režimo darbas.
   - question: Telefonas jau įkrautas iki galo. Ką daryti su tausojimo režimu?
