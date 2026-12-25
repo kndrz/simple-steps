@@ -16,7 +16,7 @@ group: talk
 reviewed: 2026-12-25
 unverified: "Telefono programėlių ekranai nubraižyti bendrai; mygtukų vietų tikrame telefone niekas nepatikrino"
 title: Paskambinkite, atsiliepkite ir perskambinkite
-summary: Skambutis – trys mygtukai. Žalias – kalbėti, raudonas – baigti, o praleistą skambutį rasite sąraše.
+summary: Skambutis – trys mygtukai. Žalias ragelis – kalbėti, raudonas nuleistas – baigti, o praleistą skambutį rasite sąraše.
 minutes: 3
 recipe: how-to
 level: start
@@ -24,34 +24,34 @@ teaches: [phone-call]
 skills: {phone-call: "Paskambinti, atsiliepti ir perskambinti"}
 platforms: [android, iphone]
 short:
-  - Paskambinti – atidarykite programėlę „Telefonas“, raskite žmogų ir paspauskite žalią ragelį.
+  - Paskambinti – atidarykite programėlę „Telefonas“, raskite žmogų ir paspauskite ragelį.
   - Skambina jums? Paspauskite ar nubraukite žalią ragelį.
-  - Baigti pokalbį – raudonas ragelis.
-  - Praleistas skambutis sąraše būna raudonas – paspauskite jį ir perskambinkite.
+  - Baigti pokalbį – raudonas, žemyn nuleistas ragelis.
+  - Praleistas skambutis – sąrašo viršuje. Paspauskite jį ir perskambinkite.
 steps:
   - title: Paskambinkite
     kind: do
     away: true
-    text: Atidarykite programėlę „Telefonas“ (ragelio ženklas) ir adresatus. Paspauskite žmogų (1), tada žalią ragelį (2).
+    text: Atidarykite programėlę „Telefonas“ (ragelio ženklas) ir adresatus. Paspauskite žmogų (1), tada ragelį (2).
     image:
       src: media/shared/call/call-dial.svg
-      alt: 'Du telefonai. 1 – adresatų sąraše apibrėžtas vienas žmogus. 2 – jo puslapyje apibrėžtas žalias apvalus ragelis.'
-    tip: Baigę paspauskite raudoną ragelį.
+      alt: 'Du telefonai. 1 – adresatų sąraše apibrėžtas vienas žmogus. 2 – jo puslapyje apibrėžtas apvalus ragelis.'
+    tip: Baigę paspauskite raudoną, žemyn nuleistą ragelį. „iPad“ planšetėje programos „Telefonas“ nėra – skambinkite telefonu.
   - title: Atsiliepkite
     kind: do
     away: true
-    text: Kai skambina jums, paspauskite arba nubraukite žalią ragelį (1). Negalite kalbėti – raudoną (2).
+    text: Kai skambina jums, paspauskite arba nubraukite žalią ragelį (1). Negalite kalbėti – raudoną, nuleistą (2).
     image:
       src: media/shared/call/call-answer.svg
       alt: 'Telefonas su gaunamu skambučiu. 1 – dešinėje apibrėžtas žalias ragelis. 2 – kairėje apibrėžtas raudonas ragelis.'
-    tip: Paspausti nepavyksta? Nubraukite ragelį aukštyn ar į šoną.
+    tip: Skambutis rodomas juostele viršuje? Paspauskite žalią mygtuką joje. Nepavyksta? Nubraukite ragelį aukštyn ar į šoną.
   - title: Perskambinkite
     kind: do
     away: true
-    text: Atidarykite programėlę „Telefonas“ ir apačioje – naujausius skambučius (1). Praleistas skambutis raudonas (2). Paspauskite jį arba ragelį šalia (3).
+    text: Atidarykite „Telefonas“, apačioje – skambučių sąrašą (1). Praleistas skambutis – viršuje, raudonas (2). Paspauskite jį ar ragelį šalia (3).
     image:
       src: media/shared/call/call-missed.svg
-      alt: 'Telefonas su skambučių sąrašu. 1 – apačioje apibrėžta skiltis su naujausiais skambučiais. 2 – apibrėžtas raudonas įrašas. 3 – šalia jo apibrėžtas mažas ragelis.'
+      alt: 'Telefonas su skambučių sąrašu. 1 – apačioje apibrėžta skiltis su skambučių sąrašu. 2 – apibrėžtas raudonas įrašas. 3 – šalia jo apibrėžtas mažas ragelis.'
     warning: Praleistas skambutis iš nežinomo užsienio numerio? Neperskambinkite – tai gali būti brangus sukčių triukas.
 ---
-Raudonas ragelis visada baigia pokalbį. Paspaudėte ne tą? Paskambinkite dar kartą.
+Raudonas nuleistas ragelis visada baigia pokalbį. Paspaudėte ne tą? Paskambinkite dar kartą.

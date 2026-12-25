@@ -11,13 +11,13 @@
 # handset beside it and the tab at the bottom. No words, every text is a bar.
 id: 82-phone-calls
 status: published
-translatedFrom: {lang: lt, source: "f24004a145fe", practice: "569a1b591ba0"}
+translatedFrom: {lang: lt, source: "2b55a3b5ed0b", practice: "569a1b591ba0"}
 order: 310
 group: talk
 reviewed: 2026-12-25
 unverified: "The phone apps' screens are drawn in general; nobody checked where their buttons sit on a real phone"
 title: Call, answer, and call back
-summary: A call is three keys. Green to talk, red to end, and a missed call waits in the list.
+summary: A call is three keys. The green handset to talk, the red one turned down to end, and a missed call waits in the list.
 minutes: 3
 recipe: how-to
 level: start
@@ -25,34 +25,34 @@ teaches: [phone-call]
 skills: {phone-call: "Make, answer and return a call"}
 platforms: [android, iphone]
 short:
-  - To call, open the Phone app, find the person and press the green handset.
+  - To call, open the Phone app, find the person and press the handset.
   - Someone's calling you? Press or swipe the green handset.
-  - To end the call, the red handset.
-  - A missed call shows in red in the list; press it to call back.
+  - To end the call, the red handset turned down.
+  - A missed call is at the top of the list; press it to call back.
 steps:
   - title: Make a call
     kind: do
     away: true
-    text: Open the Phone app (a handset sign) and the contacts. Press the person (1), then the green handset (2).
+    text: Open the Phone app (a handset sign) and the contacts. Press the person (1), then the handset (2).
     image:
       src: media/shared/call/call-dial.svg
-      alt: 'Two phones. 1, in the contacts list, one person, outlined. 2, on their page, a round green handset, outlined.'
-    tip: When you're done, press the red handset.
+      alt: 'Two phones. 1, in the contacts list, one person, outlined. 2, on their page, a round handset, outlined.'
+    tip: When you're done, press the red handset turned down. An iPad has no Phone app; call from your phone.
   - title: Answer
     kind: do
     away: true
-    text: When someone calls you, press or swipe the green handset (1). Can't talk? Press the red one (2).
+    text: When someone calls you, press or swipe the green handset (1). Can't talk? Press the red one, turned down (2).
     image:
       src: media/shared/call/call-answer.svg
       alt: 'A phone with an incoming call. 1, on the right, a green handset, outlined. 2, on the left, a red handset, outlined.'
-    tip: Pressing doesn't work? Swipe the handset up or sideways.
+    tip: The call shows as a strip at the top? Press the green key in it. Doesn't work? Swipe the handset up or sideways.
   - title: Call back
     kind: do
     away: true
-    text: Open the Phone app and, at the bottom, recent calls (1). A missed call is red (2). Press it or the handset beside it (3).
+    text: Open the Phone app and, at the bottom, the list of calls (1). A missed call is at the top, in red (2). Press it or the handset beside it (3).
     image:
       src: media/shared/call/call-missed.svg
-      alt: 'A phone with a list of calls. 1, at the bottom, the tab with recent calls, outlined. 2, a red entry, outlined. 3, beside it, a small handset, outlined.'
+      alt: 'A phone with a list of calls. 1, at the bottom, the tab with the list of calls, outlined. 2, a red entry, outlined. 3, beside it, a small handset, outlined.'
     warning: A missed call from an unknown foreign number? Don't call back; it can be a costly scam.
 ---
-The red handset always ends the call. Pressed the wrong one? Just call again.
+The red handset turned down always ends the call. Pressed the wrong one? Just call again.
