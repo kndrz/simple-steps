@@ -1341,7 +1341,16 @@ other device finds it unfinished there. A unit test asks for that row. Another o
 end of its list (a row without one still passes, as two pull requests that add
 rows may merge in either order). It fails when a listed row moves or changes; when a merge conflicts there,
 main's lines stay first. On a pull request, CI also checks that main's own rows come first,
-unchanged (`npm run step-moves:order`).
+unchanged (`npm run step-moves:order`), and that every live lesson whose steps changed places has its rows and its migration
+(`npm run step-moves:needed`). Steps only added at the end move no number and need neither, unless a step
+before them now serves other devices (a new one may be its other version, which gets its tick). The rows
+must put each step of `main` where it is now (a step is known by its title and devices), and the new
+migrations, run on an in-memory copy of the server's progress table, must leave the ticks where the rows
+leave a device's. Before the pull request:
+
+```bash
+npm run step-moves:needed -- --base "$(git merge-base origin/main HEAD)"
+```
 
 ## Keeping facts fresh
 
