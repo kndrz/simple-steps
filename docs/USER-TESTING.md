@@ -4,6 +4,9 @@ Checks and reviewers catch a lot. Only a real beginner shows where a lesson real
 button they cannot find, the word they read three times, the tick they press without doing
 anything. This is **layer D** of the four layers a lesson passes ([LESSONS.md](LESSONS.md#the-four-layers)).
 It works in any country and any language; nothing here needs a tool, an account or a budget.
+Before a round with people, walk the whole journey yourself against the
+[UX audit checklist](ux-audit-checklist.md): it catches the problems between lessons that no
+single-page check sees.
 
 ## Who and how many
 

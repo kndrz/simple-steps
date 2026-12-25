@@ -124,6 +124,8 @@ export interface StepWayBack {
   site?: string;
   /** With `site`: the address the "Open …" key opened, for "Tab gone? Open Google again". */
   url?: string;
+  /** With `url`, when the tab shows another page now (`inTab:`): the key's own site, named in "Open Google again". */
+  opened?: string;
   app?: true;
 }
 
@@ -159,15 +161,23 @@ export interface StepWayBack {
 export function wayBackLines(steps: readonly AwayStep[], isHome = false, all: readonly AwayStep[] = steps): (StepWayBack | undefined)[] {
   let site: string | undefined;
   let url: string | undefined;
+  /** The name of the key's site, for "Tab gone? Open … again" once the tab shows another page (inTab:). */
+  let opened: string | undefined;
   /** In the tab of one of this website's own screens (a `tab:` link), not another site's. */
   let own = false;
   /** The site's line: its name, and the key's address when there is one. */
-  const siteLine = (more: { app?: true } = {}): StepWayBack => ({ site, ...(url ? { url } : {}), ...more });
+  const siteLine = (more: { app?: true } = {}): StepWayBack => ({
+    site,
+    ...(url ? { url } : {}),
+    ...(url && opened !== undefined && opened !== site ? { opened } : {}),
+    ...more,
+  });
   return steps.map((s) => {
     if (isHome) return undefined;
     if (s.open !== undefined) {
       site = siteNameOf(s.open) ?? '';
       url = openedUrl(s.open);
+      opened = site;
       own = false;
       // The key's own step may go through another app too (lesson 11 step 1 on a phone: copy from
       // the document's app, paste in the site's tab): the app's way back after its text.
@@ -177,6 +187,7 @@ export function wayBackLines(steps: readonly AwayStep[], isHome = false, all: re
     if (earlier !== undefined) {
       site = siteNameOf(earlier) ?? '';
       url = openedUrl(earlier);
+      opened = site;
       own = false;
     }
     const screen = s.kind === 'do' ? ownTabName(s.text) : undefined;
@@ -189,9 +200,11 @@ export function wayBackLines(steps: readonly AwayStep[], isHome = false, all: re
     if (s.kind !== 'do' || s.away === 'none') return undefined;
     if (s.away === true) return { app: true };
     if (s.away === 'notice') return site === undefined ? { app: true } : siteLine({ app: true });
+    // A key of the page opened another page in that tab, so the tab has a new title from here on:
+    // a key of one of this website's own screens, or a search page that led to a booking page
+    // (lesson 32 in a language whose key opens a search, not the booking page itself).
+    if (s.inTab && site !== undefined) site = s.inTab;
     if (own) {
-      // A key of the screen opened another of the site's pages in that tab: its tab has a new title.
-      if (s.inTab) site = s.inTab;
       if (s.away !== 'browser' && !goesAway(s)) return siteLine();
       own = false;
       site = undefined;
