@@ -89,14 +89,14 @@ steps:
     away: true
     onPhone: true
     text: |
-      Programėlėje „Telefonas“ surinkite numerį nuo banko kortelės. Spauskite **Kurti naują kontaktą** (1) („iPhone“ – **Įtraukti numerį**, tada **Sukurti naują adresatą**). Įrašykite vardą „Mano bankas“ ir spauskite **Išsaugoti** („iPhone“ – **Atlikta**).
+      Telefone surinkite numerį nuo banko kortelės. Spauskite **Kurti naują kontaktą** (1) („iPhone“ – **Įtraukti numerį**, tada **Sukurti naują adresatą**). Įrašykite vardą „Mano bankas“ ir spauskite **Išsaugoti** („iPhone“ – **Atlikta**).
 
-      Jau paspaudėte ar sumokėjote? Iškart skambinkite bankui ir policijai.
+      Abejodami skambinkite patys: net „Mano bankas“ ekrane gali būti sukčiai.
     image:
       src: media/shared/safety/save-number.svg
       alt: Kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris įvestas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogus su pliusu), pažymėtas 1.
       marked: [Kurti naują kontaktą]
       unmarked: {Įtraukti numerį: device, Sukurti naują adresatą: device, Išsaugoti: later, Atlikta: later}
-    tip: 'Lietuvoje apie sukčius praneškite policijai: 112 arba [epolicija.lt](https://www.epolicija.lt). Apie netikrą žinutę ar svetainę galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.'
+    tip: 'Jau paspaudėte ar sumokėjote? Iškart skambinkite bankui ir policijai. Lietuvoje apie sukčius praneškite policijai: 112 arba [epolicija.lt](https://www.epolicija.lt). Apie netikrą žinutę ar svetainę galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.'
 ---
 Apgauti galima bet ką. Ši pamoka parodo tris dažnus sukčių būdus ir ką tada daryti.
