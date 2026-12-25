@@ -5,7 +5,8 @@
 #   „Blokuoti / pranešti apie šlamštą“ (https://support.google.com/phoneapp/answer/6325463?hl=lt, skaityta
 #   2026-12-24; en: „Tap a call from the number you want to block. Tap Block / report spam“). Patvirtinimo lango
 #   mygtukas – „Blokuoti“ (en „Block“, šalia varnelės „Report call as spam“; peržiūros patikrinta, aukštas patikimumas).
-#   „Samsung“ žodžiai netikrinti: 2 žingsnio tip moko ieškoti perbraukto apskritimo.
+#   „Samsung“: „Telefonas › Naujausi › Informacija › Blokuoti“ (docs/ui-labels.md, vidutinis patikimumas, 2022 m.
+#   „Samsung“ puslapis), todėl žingsnyje – ⓘ ir „Blokuoti“ kabutėse. „Skambučių istorija“ – „Google“ skirtukas apačioje.
 # - „iPhone“ („iOS 26“): skambučių sąraše paspauskite numerį arba ⓘ, slinkite žemyn ir „Block Caller“
 #   (https://support.apple.com/en-gb/HT202747). Lietuviškas „iOS 26“ vadovas adresatą blokuoja žodžiu „Blokuoti
 #   adresatą“ (https://support.apple.com/lt-lt/guide/iphone/iphe4b3f7823/ios, „Blokuokite skambučius iš konkrečių
@@ -47,13 +48,13 @@ steps:
     text: |
       Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite to numerio skambutį (1), tada **Blokuoti / pranešti apie šlamštą** (2).
 
-      „Samsung“ telefone paspauskite skambutį, tada ⓘ, ir apačioje ieškokite žodžio „Blokuoti“.
+      „Samsung“ telefone paspauskite skambutį, tada ⓘ („Informacija“) ir apačioje – „Blokuoti“.
     image:
       src: media/shared/basics/block-find-android.svg
       alt: 'Du „Android“ telefonai. 1 – skambučių sąraše apibrėžtas viršutinis skambutis. 2 – po juo atsivėrusiame meniu apibrėžta eilutė su perbrauktu apskritimu.'
       marked: [Blokuoti / pranešti apie šlamštą]
       unmarked: {Telefonas: earlier}
-    tip: Skambučių sąrašo nematote? Paspauskite **Daugiau**, tada **Skambučių istorija**. Užrašas kitas? Ieškokite perbraukto apskritimo.
+    tip: Skambučių sąrašo nematote? Apačioje paspauskite **Skambučių istorija**. Užrašas kitas? Ieškokite perbraukto apskritimo.
   - title: Raskite skambutį
     kind: do
     only: [iphone]
@@ -65,7 +66,7 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – skambučių sąraše apibrėžtas raidės i ženklas apskritime šalia viršutinio numerio. 2 – atsivėrusio puslapio apačioje apibrėžta raudona eilutė.'
       marked: [Blokuoti adresatą]
       unmarked: {Telefonas: earlier}
-    tip: Raudono žodžio nematote? Slinkite puslapį žemyn.
+    tip: Raudonos eilutės nematote? Slinkite puslapį žemyn.
   - title: Patvirtinkite
     kind: do
     only: [android]

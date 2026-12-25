@@ -3,8 +3,8 @@
 # Facts checked 2026-12-24:
 # - Android (Phone app by Google): "Tap a call from the number you want to block. Tap Block / report spam"
 #   (https://support.google.com/phoneapp/answer/6325463). The confirm box has "Block" next to a "Report call as spam"
-#   tick (checked in review, high confidence). Samsung's words were not checked: the step 2
-#   tip teaches to look for a crossed-out circle.
+#   tick (checked in review, high confidence). Samsung: "Phone › Recents › Details › Block"
+#   (docs/ui-labels.md, medium, a 2022 Samsung page). Call history is a Google Phone tab at the bottom.
 # - iPhone (iOS 26): in the calls list, tap the number or ⓘ, scroll down, tap "Block Caller"
 #   (https://support.apple.com/en-gb/HT202747); the iOS 26 guide blocks a contact with "Block Contact"
 #   (https://support.apple.com/guide/iphone/iphe4b3f7823/ios). The confirm key is the red "Block Contact".
@@ -18,7 +18,7 @@ status: published
 order: 112
 group: safe
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "cbc405f7017d", practice: "3f47fb325a25"}
+translatedFrom: {lang: lt, source: "3abe4831fffd", practice: "3f47fb325a25"}
 title: Block an unwanted number
 summary: The same unknown number keeps calling? Block it in a minute, and it can no longer get through.
 minutes: 3
@@ -46,13 +46,13 @@ steps:
     text: |
       Open the **Phone** app and its calls list. Press the call from that number (1), then **Block / report spam** (2).
 
-      On a Samsung phone, press the call, then ⓘ, and look for “Block” at the bottom.
+      On a Samsung phone, press the call, then ⓘ (“Details”) and “Block” at the bottom.
     image:
       src: media/shared/basics/block-find-android.svg
       alt: 'Two Android phones. 1: in the calls list, the top call is outlined. 2: in the menu that opened under it, the line with a crossed-out circle is outlined.'
       marked: [Block / report spam]
       unmarked: {Phone: earlier}
-    tip: No calls list? Press **More**, then **Call history**. Different words? Look for a crossed-out circle.
+    tip: No calls list? Press **Call history** at the bottom. Different words? Look for a crossed-out circle.
   - title: Find the call
     kind: do
     only: [iphone]
@@ -64,7 +64,7 @@ steps:
       alt: 'Two iPhones. 1: in the calls list, the letter i in a circle next to the top number is outlined. 2: at the bottom of the page that opened, a red line is outlined.'
       marked: [Block Caller]
       unmarked: {Phone: earlier}
-    tip: No red word? Scroll the page down.
+    tip: No red line? Scroll the page down.
   - title: Confirm
     kind: do
     only: [android]
