@@ -227,7 +227,7 @@ const extra: ('tabs' | 'tip')[] = [
         {/* Right under the title, before the picture and the text: read before the step says "type
              gmail.com in the address bar", so nobody types it into this lesson's own address bar.
              On a Try it step it waits after the practice, before the step's words (below). */}
-        {comeBack && !practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} phoneTask={phonesOnly} />}
+        {comeBack && !practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} phoneTask={phonesOnly} path={family} />}
         {/* Which tab, under the title: read before the learner goes to the site's tab (both ways in full: the "Help" fold). */}
         {
           wayBack?.site !== undefined && !step.prompt && (
@@ -258,7 +258,7 @@ const extra: ('tabs' | 'tip')[] = [
          the site stand with them, in the order the learner uses them: read, copy, open. */}
     <div class="player-say">
       {/* A Try it step: the practice first, it never leaves the page; the card goes with the real task, read before the step's words. */}
-      {comeBack && practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} phoneTask={phonesOnly} />}
+      {comeBack && practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} phoneTask={phonesOnly} path={family} />}
       {/* A step done on a phone, read on a computer: "Do this on your phone" opens the step's words (walkthrough round 7a: after them, the learner read "hold the phone over the sheet" before being told to pick it up). */}
       {phoneFirst && <WayBack kind="app" lang={lang} labelLang={labelLang} family={appFamily} usual={appUsual} phonesOnly phoneFirst class="way-back-phone" />}
       {
