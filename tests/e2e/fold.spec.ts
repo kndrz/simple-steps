@@ -1052,6 +1052,8 @@ test('phone 360x640: after Copy on lesson 40 step 3, line 3 and the picture it p
  * A laptop, 1366 × 768 (round 17 walk: lesson 25 step 2's (1), lesson 21 step 10's (1) to (5) under
  * Back / Next): a picture under the step's words (beside a worked example or a Try it) gives way
  * so its zoom key stands above the keys, when it keeps 160px; else it waits whole under them.
+ * Lesson 25's picture now stands under its worked example, in the picture's column (#157), so the
+ * walk's lesson 21 step 10 is the one held here.
  */
 test('laptop 1366x768: a picture under the words has its zoom key above Back / Next, or waits whole under them when it would get under 160px', async ({
   browser,
@@ -1060,7 +1062,7 @@ test('laptop 1366x768: a picture under the words has its zoom key above Back / N
   const paths = stepsOf(config.defaultLocale).filter((p) =>
     /class="player-body"[\s\S]*class="player-figure"/.test(readFileSync(html(p), 'utf8')),
   );
-  expect(paths).toContain('lessons/25-copy-paste/windows/3/');
+  expect(paths).toContain('lessons/21-ai-in-browser/10/');
   test.setTimeout(timeFor(paths.length));
   const context = await browser.newContext({ userAgent: agents.computer, viewport: { width: 1366, height: 768 } });
   const page = await context.newPage();
