@@ -3,7 +3,7 @@
 # Kodėl ši pamoka: gydytojas, meistras, kaimynas ar kelionėje sutiktas žmogus kalba kita kalba – telefonas gali
 # versti garsiai, abiem pakaitomis kalbant.
 # Faktai (2026-12-25):
-# - „Google Translate“ („Google vertėjas“) „Android“ telefone: apačioje „live translate“, režimas „Conversation“ ir
+# - „Google Translate“ („Google vertėjas“) „Android“ telefone: klasikinis pokalbio ekranas (du mikrofonai, po vieną kalbai); „live translate“ Lietuvoje dar nesiūlomas (2026-12-25), ir
 #   kalbos; vertimas skamba garsiai, kalbama pakaitomis; paspaudus tekstą – išgirsti dar kartą; „Speak“ – pauzė,
 #   viršuje „Back“ – išeiti (https://support.google.com/translate/answer/6142474). Lietuvių kalba yra gyvo vertimo
 #   kalbų sąraše; be interneto – tik kai kurios poros su anglų kalba, lietuvių tarp jų nėra.
@@ -28,7 +28,7 @@ platforms: [android, iphone]
 short:
   - Įsidiekite nemokamą programėlę „Google vertėjas“ („Google Translate“).
   - Viršuje pasirinkite savo ir pašnekovo kalbas.
-  - Apačioje paspauskite mygtuką su dviem žmonėmis ir pasirinkite pokalbį.
+  - Apačioje paspauskite mygtuką su dviem žmonėmis. Siūlo kelis būdus? Pasirinkite pokalbį.
   - Kalbėkite pakaitomis – telefonas verčia garsiai. Reikia interneto.
 country:
   step 1 tip: what mobile internet costs abroad, by the country's roaming rules
@@ -36,11 +36,11 @@ steps:
   - title: Pasirinkite kalbas
     kind: do
     away: true
-    text: Įsidiekite ir atidarykite programėlę „Google vertėjas“. Viršuje paspauskite kalbas (1) ir pasirinkite savo bei pašnekovo kalbą. Tada apačioje dešinėje paspauskite mygtuką su dviem žmonėmis (2) ir pasirinkite pokalbį.
+    text: Įsidiekite ir atidarykite programėlę „Google vertėjas“. Viršuje paspauskite kalbas (1) ir pasirinkite savo bei pašnekovo kalbą. Tada apačioje dešinėje paspauskite mygtuką su dviem žmonėmis (2). Siūlo kelis būdus? Pasirinkite pokalbį.
     image:
       src: media/shared/translate/translate-open.svg
       alt: 'Telefonas su vertimo programėle. 1 – viršuje apibrėžti du kalbų mygtukai su rodyklėmis tarp jų. 2 – apačioje dešinėje apibrėžtas apvalus mygtukas su dviem žmonėmis.'
-    tip: Programėlė angliška? Mygtukas vadinasi „Live translate“, o pokalbis – „Conversation“. Užsienyje, ypač už ES ribų, mobilusis internetas gali brangiai kainuoti – junkitės prie „Wi-Fi“ arba pasitikrinkite savo planą.
+    tip: Klausia, ar leisti naudoti mikrofoną? Paspauskite „Leisti“. Užsienyje, ypač už ES ribų, mobilusis internetas gali brangiai kainuoti – junkitės prie „Wi-Fi“ arba pasitikrinkite savo planą.
   - title: Kalbėkite pakaitomis
     kind: do
     away: true
@@ -48,7 +48,7 @@ steps:
     image:
       src: media/shared/translate/translate-talk.svg
       alt: 'Du telefonai su pokalbiu. 1 – apačioje apibrėžtas mėlynas mikrofonas su bangomis aplink. 2 – kitame telefone apibrėžtas teksto langelis su garsiakalbiu.'
-    tip: Telefoną laikykite tarp savęs ir pašnekovo. Triukšminga aplink? Prisitraukite telefoną arčiau burnos.
+    tip: Matote du mikrofonus? Prieš kalbėdami paspauskite mikrofoną su savo kalba, o pašnekovas – su savąja. Telefoną laikykite tarp savęs ir pašnekovo.
     warning: Pas gydytoją ar pasirašant sutartį programėlė gali suklysti. Svarbiems dalykams paprašykite tikro vertėjo.
   - title: Sustabdykite ir užbaikite
     kind: do
