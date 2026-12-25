@@ -79,13 +79,13 @@ steps:
     text: |
       Nufotografuokite lapą, kurio nesuprantate. „ChatGPT“ paskyros nereikia.
     prompt: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite lapo nuotrauką, įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite lapo nuotrauką, įklijuokite klausimą ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
     tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj **Nuotraukos** spauskite **Kamera** („iPhone“ – **Fotografuoti**).
-  - title: Paklauskite dar
+  - title: Paklauskite apie neaiškų žodį
     kind: do
     text: |
       Tame pačiame pokalbyje paklauskite apie neaiškų žodį. Pavyzdžiui: **Kas yra delspinigiai?**
