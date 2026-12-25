@@ -268,7 +268,9 @@ word next to them is the name.
   language's own way), and stays down while open. Inside: both ways between the tabs in full,
   "Show me how to switch tabs" and the tip. "If you opened another app: …" stands in sight after
   the step's words and its warning (look round 5, the outside review of clarity round 4: folded, a
-  learner already in the mail app had no way back on view; decision 008's "watch" item). One level only: "Show
+  learner already in the mail app had no way back on view; decision 008's "watch" item), on the
+  first step of the lesson that involves another app; on its later ones it waits in "Stuck?" (journey
+  audit 2026-12-24: word for word on lesson 34's steps 2 to 5, it only pushed the picture down). One level only: "Show
   me how" opens a sheet over the step, never a second fold. It opens without JavaScript and by
   keyboard, and nothing leaves the page (`tests/e2e/step-extra.spec.ts`). About half of a step's
   words were lines the site adds: lesson 1 step 7 on a 390px phone went from 115 visible words
