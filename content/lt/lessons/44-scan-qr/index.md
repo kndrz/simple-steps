@@ -44,23 +44,22 @@ steps:
     kind: do
     away: true
     text: |
-      Atidarykite programėlę su fotoaparato ženklu („Kamera“ arba „Fotoaparatas“). Nukreipkite telefoną į QR kodą, kad visas kodas matytųsi ekrane (1). Fotografuoti nereikia.
+      Atidarykite programėlę su fotoaparato ženklu („Kamera“ arba „Fotoaparatas“). Raskite QR kodą ant pakuotės, kvito ar plakato. Nukreipkite telefoną į jį, kad visas kodas matytųsi ekrane (1). Fotografuoti nereikia.
 
-      Atsiras nuoroda su adresu. Jos dar nespauskite: pirma perskaitykite adresą ir grįžkite čia.
+      Atsiras nuoroda. Jos dar nespauskite: pirma perskaitykite adresą ir grįžkite čia.
     image:
       src: media/shared/qr/qr-point.svg
       marked: [kodą]
       alt: 'Telefonas su atidaryta kamera. Ekrane matyti lapas su QR kodu – jis apibrėžtas (1). Dešinėje – tas pats lapas, į kurį nukreiptas telefonas.'
-    tip: Nieko neatsiranda? Laikykite telefoną ramiai, šiek tiek arčiau arba toliau. Senesniame „Android“ telefone „Google“ paieškos juostoje paspauskite kameros ženklą („Google Lens“).
+    tip: Nieko neatsiranda? Laikykite telefoną ramiai, šiek tiek arčiau arba toliau. Senesniame „Android“ telefone „Google“ paieškos juostoje paspauskite fotoaparato ženklą („Google Lens“).
   - title: Perskaitykite adresą
     kind: do
     away: true
     text: |
-      Ar adresas nuorodoje (1) panašus į vietos ar įmonės pavadinimą? Tada paspauskite nuorodą.
+      Vėl nukreipkite kamerą į kodą. Adresas nuorodoje (1) panašus į vietos pavadinimą? Paspauskite nuorodą. Ilgas ar keistas? Nespauskite.
     image:
       src: media/shared/qr/qr-link.svg
       alt: 'Telefono kamera rodo QR kodą, po juo – nuoroda su gaublio ženklu ir adresu example.com. Dešinėje nuoroda padidinta ir apibrėžta (1).'
-    tip: Adresas ilgas, keistas ar visai kitoks? Nespauskite ir uždarykite kamerą.
-    warning: 'Sukčiai gali užklijuoti savo kodą ant stovėjimo automato. Puslapis prašo kortelės? Nieko neveskite: mokėkite automate arba oficialioje programėlėje.'
+    warning: 'Sukčiai gali užklijuoti savo kodą ant stovėjimo automato. Puslapis prašo kortelės? Nieko neįveskite: mokėkite automate arba oficialioje programėlėje.'
 ---
 Kitą kartą meniu, bilietą ar instrukciją atidarysite akimirksniu. Tik visada pirma perskaitykite adresą.
