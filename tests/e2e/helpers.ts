@@ -72,12 +72,56 @@ export function comeBackPages(): string[] {
   if (!existsSync('dist/lessons')) return pages;
   for (const id of readdirSync('dist/lessons').sort()) {
     for (let n = 1; existsSync(`dist/lessons/${id}/${n}/index.html`); n++) {
-      if (readFileSync(`dist/lessons/${id}/${n}/index.html`, 'utf8').includes('data-come-back')) pages.push(`lessons/${id}/${n}/`);
+      // A phone task's card (data-phone-task) stays hidden on a computer: phoneTaskComeBackPages.
+      const html = readFileSync(`dist/lessons/${id}/${n}/index.html`, 'utf8');
+      if (html.includes('data-come-back') && !html.includes('data-come-back data-phone-task')) pages.push(`lessons/${id}/${n}/`);
     }
   }
   return pages;
 }
 export const comeBackPage = (): string | null => comeBackPages()[0] ?? null;
+
+/** Steps whose come-back card is for a task done on a phone (lesson 4 step 4): a computer shows no card there. */
+export function phoneTaskComeBackPages(): string[] {
+  if (!existsSync('dist/lessons')) return [];
+  return readdirSync('dist/lessons')
+    .sort()
+    .flatMap((id) => {
+      const out: string[] = [];
+      for (let n = 1; existsSync(`dist/lessons/${id}/${n}/index.html`); n++)
+        if (readFileSync(`dist/lessons/${id}/${n}/index.html`, 'utf8').includes('data-come-back data-phone-task'))
+          out.push(`lessons/${id}/${n}/`);
+      return out;
+    });
+}
+
+/**
+ * The steps of a device's own path (`lessons/<id>/<device>/<n>/`) with the come-back card, each with
+ * the path its card names (ComeBack.astro › path): `android`, `iphone` or `computer`.
+ */
+export function devicePathComeBackPages(): { page: string; path: string }[] {
+  const folders = (dir: string) =>
+    readdirSync(dir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+      .sort();
+  if (!existsSync('dist/lessons')) return [];
+  return folders('dist/lessons').flatMap((id) =>
+    folders(`dist/lessons/${id}`)
+      .filter((device) => !/^\d+$/.test(device))
+      .flatMap((device) =>
+        // A device's steps keep the lesson's numbers, so some are missing (lesson 23 on Windows: 1, 2, 3, 5, …).
+        folders(`dist/lessons/${id}/${device}`)
+          .filter((n) => /^\d+$/.test(n))
+          .sort((a, b) => Number(a) - Number(b))
+          .flatMap((n) => {
+            const card = readFileSync(`dist/lessons/${id}/${device}/${n}/index.html`, 'utf8').match(/<div class="come-back"[^>]*>/)?.[0];
+            const path = card?.match(/data-path="([a-z]+)"/)?.[1];
+            return path ? [{ page: `lessons/${id}/${device}/${n}/`, path }] : [];
+          }),
+      ),
+  );
+}
 
 /** Number of the first step of the guide lesson that has the wanted part (found in the built pages). */
 export function guideStepWith(marker: string): number {

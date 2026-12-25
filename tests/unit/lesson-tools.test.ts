@@ -242,7 +242,7 @@ describe('new-locale', () => {
       lang: 'en',
       source: blob('content/en/lessons/60-new/index.md'),
     });
-    // A lesson with "Try it" names its practice.yaml too.
+    // A lesson with a practice.yaml (Try it, Check yourself) names it too.
     expect(readLesson('es', '22-find-a-recipe', root).data.translatedFrom).toEqual({
       lang: 'en',
       source: blob('content/en/lessons/22-find-a-recipe/index.md'),
@@ -398,7 +398,7 @@ describe('i18n:status', () => {
     edit(practice, (t) => `# A comment.\n${t}`);
     git('commit', '-qam', 'comments');
     expect(state('22-find-a-recipe')).toBe('current');
-    edit(practice, (t) => t.replace(/^(\s+)placeholder: .*$/m, '$1placeholder: Look for something'));
+    edit(practice, (t) => t.replace(/^(\s+)- question: .*$/m, '$1- question: Which words do you type?'));
     expect(state('22-find-a-recipe')).toBe('outdated');
     git('checkout', '-q', '--', practice);
     edit(lesson, (t) => t.replace(/^title: .*$/m, 'title: Find a recipe online'));
@@ -739,12 +739,12 @@ describe('migrate curriculum', () => {
     const before = new Map(ids.map((id) => [id, old(readFileSync(file('en', id), 'utf8'))]));
     for (const [id, text] of before) writeFileSync(file('en', id), text);
     // A fork's own lesson, with a comment block and an old level.
-    const own = old(readFileSync(file('en', '01-email'), 'utf8'), 'intermediate').replace('id: 01-email', 'id: 50-own');
-    cpSync(join(root, 'content/en/lessons/01-email'), join(root, 'content/en/lessons/50-own'), { recursive: true });
-    writeFileSync(file('en', '50-own'), own);
+    const own = old(readFileSync(file('en', '01-email'), 'utf8'), 'intermediate').replace('id: 01-email', 'id: 99-own');
+    cpSync(join(root, 'content/en/lessons/01-email'), join(root, 'content/en/lessons/99-own'), { recursive: true });
+    writeFileSync(file('en', '99-own'), own);
 
     const first = migrateCurriculum(root);
-    expect(first.changed).toEqual([...ids, '50-own'].map((id) => `en/${id}`));
+    expect(first.changed).toEqual([...ids, '99-own'].map((id) => `en/${id}`));
     const now = (id: string) => readFileSync(file('en', id), 'utf8');
     expect(now('00-how-to-use')).toMatch(
       /\ngroup: internet\n[\s\S]*\nlevel: start\nteaches: \[this-website\]\nplatforms: \[android, iphone, windows, mac, chromebook\]\nshort:\n/,
@@ -752,12 +752,12 @@ describe('migrate curriculum', () => {
     expect(now('21-ai-in-browser')).toContain(
       '\nlevel: advanced\nai-stage: check\nteaches: [browser-ai]\nuses: [ask-ai, ai-agent, browser-extension]\nplatforms: [windows, mac, chromebook]\nshort:\n',
     );
-    expect(now('50-own')).toMatch(/\ngroup: internet\n[\s\S]*\nlevel: confident\nteaches: \[\]\nshort:\n/);
+    expect(now('99-own')).toMatch(/\ngroup: internet\n[\s\S]*\nlevel: confident\nteaches: \[\]\nshort:\n/);
     // Only those lines changed: the comments, the text and its formatting are byte for byte the same.
-    for (const id of [...ids, '50-own']) {
+    for (const id of [...ids, '99-own']) {
       const text = now(id);
       expect(lessonSchema.safeParse(readLesson('en', id, root).data).success, id).toBe(true);
-      expect(old(text), id).toBe(id === '50-own' ? old(own) : before.get(id));
+      expect(old(text), id).toBe(id === '99-own' ? old(own) : before.get(id));
     }
     expect(migrateCurriculum(root).changed).toEqual([]);
   });
@@ -834,15 +834,15 @@ describe('migrate step-kinds', () => {
     const now = new Map(ids.map((id) => [id, readFileSync(file('en', id), 'utf8')]));
     for (const [id, text] of now) writeFileSync(file('en', id), old(text));
     // A fork's own lesson: its kinds come from confirm: (false → read, else do), and it is named.
-    cpSync(join(root, 'content/en/lessons/04-scams'), join(root, 'content/en/lessons/50-own'), { recursive: true });
-    writeFileSync(file('en', '50-own'), old(now.get('04-scams') ?? '').replace('id: 04-scams', 'id: 50-own'));
+    cpSync(join(root, 'content/en/lessons/04-scams'), join(root, 'content/en/lessons/99-own'), { recursive: true });
+    writeFileSync(file('en', '99-own'), old(now.get('04-scams') ?? '').replace('id: 04-scams', 'id: 99-own'));
 
     const first = migrateStepKinds(root);
-    expect(first.changed).toEqual([...ids, '50-own'].map((id) => `en/${id}`));
-    expect(first.guessed).toEqual(['en/50-own']);
+    expect(first.changed).toEqual([...ids, '99-own'].map((id) => `en/${id}`));
+    expect(first.guessed).toEqual(['en/99-own']);
     // This project's lessons come back byte for byte as they are in the repository.
     for (const id of ids) expect(readFileSync(file('en', id), 'utf8'), id).toBe(now.get(id));
-    const own = lessonSchema.parse(readLesson('en', '50-own', root).data);
+    const own = lessonSchema.parse(readLesson('en', '99-own', root).data);
     const scams = lessonSchema.parse(readLesson('en', '04-scams', root).data);
     expect(own.steps.map((s) => s.kind)).toEqual(scams.steps.map((s) => (s.kind === 'do' ? 'do' : 'read')));
     expect(own.recipe).toBeUndefined();

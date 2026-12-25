@@ -213,3 +213,11 @@ row.
 | Everything after signing in to ChatGPT, Gemini, Claude and Copilot (settings, chat list, delete) | web | Nobody signed in to write the lessons; only help pages. |
 | Edge's own Lithuanian words on screen | Edge | Only Microsoft's machine-translated help page. |
 | Chrome 161 renames "DI naujovės" to „DI naršyklėje „Chrome““ | Chrome | Due as stable on 2027-01-19 (Chromium dashboard). Update lesson 21 then. |
+| Phone app: the word on the speaker key during a call ("Garsiakalbis"?) | Android, iPhone | No Lithuanian help page names it. Lesson 59 teaches the speaker sign and names the word only in a tip. |
+| iPhone Calendar: where the plus sign is after iOS 27.3 (top right or bottom?) | iPhone | A walk reports iOS 27.3 moved it; not confirmed. Lesson 62 says "top right or at the bottom". |
+| iPhone Calendar: is "Įspėjimas" visible in a new event without scrolling? | iPhone | Lesson 62 step 5 sends the learner there. |
+| Google Calendar: does a new event already have a reminder in the bell line? | Android | Google's help names no default. Lesson 62 says where to set it. |
+| Android power menu: the restart key "Paleisti iš naujo" | Android | Samsung's lt page title uses the words; the key itself not seen on a Lithuanian phone. Lesson 56. |
+| Notification settings: "Programų pranešimai" (Pixel), "Programos pranešimai" (Samsung), "Naujausios" › "Visos programos" | Android | From Google's and Samsung's lt help; not seen on a phone. Lesson 55. |
+| Google Photos: the tab that holds the bin ("Kolekcijos" or "Rinkiniai"?) | Android | Google's lt help says "Kolekcijos"; a reviewer recalls "Rinkiniai" (low). Lesson 54 teaches the place and names it in a tip. |
+| Samsung: searching "Find Hub" in Settings finds the lost-phone switch | Samsung | Samsung keeps its own "SmartThings Find"; not seen on a Lithuanian Samsung (lesson 41). |

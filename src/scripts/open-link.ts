@@ -21,6 +21,18 @@ export function familyOf(userAgent: string): BackFamily {
 }
 
 /**
+ * Whose steps a browser follows in a lesson that asks the device first (src/components/DevicePicker.astro):
+ * an Android's, an iPhone's or a computer's (`/windows/`, `/mac/` …, one way back). An iPad follows
+ * the iPhone's, which the question calls "iPhone or iPad": it says it is a Mac, its touch screen tells
+ * it apart (as in src/scripts/detour.ts › platformOf). public/frame-guard.js tells the same.
+ */
+export function pathOf(userAgent: string, touchPoints = typeof navigator === 'undefined' ? 0 : navigator.maxTouchPoints): BackFamily {
+  const family = familyOf(userAgent);
+  if (family !== 'computer') return family;
+  return /iPad/.test(userAgent) || (/Macintosh/.test(userAgent) && touchPoints > 1) ? 'iphone' : 'computer';
+}
+
+/**
  * The words for this browser (src/lib/open-link.ts › BROWSER_WAYS): Chrome (CriOS), Firefox (FxiOS)
  * and Edge (EdgiOS) on an iPhone, Samsung Internet (SamsungBrowser) on Android have their own;
  * any other browser gets its device's (Safari's on an iPhone, Chrome's on Android).
@@ -64,6 +76,10 @@ export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay =
     const own = familyOfWay(way) === device && mine.some((v) => v.dataset.stepWay === way);
     for (const v of mine) v.hidden = v.dataset.stepWay !== (own ? way : device);
   }
+  // A task in a phone's app, read on a computer (walkthrough round 10, lesson 4 step 4): the way
+  // between a computer's tabs has nothing to do with it.
+  // Its <details> may already be a key opening a sheet (src/scripts/explain.ts), with the same class and mark.
+  for (const how of root.querySelectorAll<HTMLElement>('.way-back-how[data-phone-task]')) how.hidden = family === 'computer';
   for (const panel of root.querySelectorAll<HTMLElement>('[data-way-back-panel]')) {
     const ways = [...panel.querySelectorAll<HTMLElement>('.way-back-device[data-for]')];
     const device = (panel.dataset.family as BackFamily | undefined) ?? family;

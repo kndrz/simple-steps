@@ -15,7 +15,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "43d3cc80f336", practice: "6db97f275db4"}
+translatedFrom: {lang: lt, source: "9594233ac00c", practice: "6db97f275db4"}
 order: 25
 group: device
 title: Copy and paste
@@ -41,7 +41,7 @@ explain:
 steps:
   - title: Why it helps
     kind: read
-    text: You can send a message like this on to your father without retyping a word.
+    text: You can send a message like this on to someone close to you without retyping a word.
     example:
       got:
         from: Ana
@@ -70,7 +70,7 @@ steps:
       src: media/shared/basics/computer-copy.svg
       alt: 'An email open on a computer. 1: three lines of its text selected in blue, the mouse pointer at their end, circled.'
     tip: Not all of it selected? Click an empty spot and drag again. A laptop with no mouse? Press the touchpad down and, without lifting your finger, slide to the end.
-  - title: Paste it here
+  - title: Paste the message
     kind: do
     only: [android, iphone]
     away: none
@@ -81,15 +81,15 @@ steps:
       alt: 'A finger is held in an empty text box on a phone. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
       marked: [Paste]
     tip: No menu? Tap the box once, then hold your finger on it again.
-  - title: Paste it here
+  - title: Paste the message
     kind: do
     only: [windows, mac, chromebook]
     away: none
     field: Paste here
-    text: 'Click in the box. Then hold Ctrl and press V (Mac: Cmd). Did the message appear (1)? You did it.'
+    text: 'Click in the white box “Paste here” (1). Then hold Ctrl and press V (Mac: Cmd). Did Ana’s message appear? You did it.'
     image:
-      src: media/shared/basics/computer-paste.svg
-      alt: 'A window on a computer. 1: three pasted lines at the top of its white page, circled.'
+      src: media/shared/basics/computer-paste-field.svg
+      alt: 'A white box with a label above it. Inside: three pasted lines, a blinking line and the mouse pointer. The box is circled and marked 1.'
     tip: Nothing appeared? Go back and copy the message once more.
   - title: Now, a real message
     kind: do
