@@ -22,6 +22,66 @@ export interface CurriculumLesson {
   'ai-stage'?: string;
   teaches: readonly string[];
   uses: readonly string[];
+  /** New skills the lesson brings, with their names (schema: `skills:`). */
+  skills?: Readonly<Record<string, string>>;
+}
+
+/**
+ * The skills of a site: content/skills.yaml, then the new skills lessons bring in their own
+ * `skills:` (in lesson number order), so a lesson registers its skill without a shared file.
+ */
+export function allSkills(shared: readonly string[], lessons: readonly Pick<CurriculumLesson, 'id' | 'skills'>[]): string[] {
+  const out = [...shared];
+  for (const l of [...lessons].sort((a, b) => numberOf(a.id) - numberOf(b.id))) {
+    for (const id of Object.keys(l.skills ?? {})) if (!out.includes(id)) out.push(id);
+  }
+  return out;
+}
+
+/**
+ * Across languages: a lesson brings the same new skills in every language it is in (a name
+ * missing in one language is an error, not a fallback), and no two lessons bring one skill, in any
+ * language. Returns one message per problem, on the lesson it belongs to.
+ */
+export function skillHomeIssues(
+  lessons: readonly { lang: string; id: string; skills?: Readonly<Record<string, string>> }[],
+): { lang: string; id: string; message: string }[] {
+  const out: { lang: string; id: string; message: string }[] = [];
+  const keys = (l: { skills?: Readonly<Record<string, string>> }) =>
+    Object.keys(l.skills ?? {})
+      .sort()
+      .join(', ');
+  const byId = new Map<string, (typeof lessons)[number][]>();
+  for (const l of lessons) byId.set(l.id, [...(byId.get(l.id) ?? []), l]);
+  for (const [id, versions] of byId) {
+    const all = [...new Set(versions.flatMap((v) => Object.keys(v.skills ?? {})))].sort().join(', ');
+    for (const v of versions) {
+      if (keys(v) !== all)
+        out.push({
+          lang: v.lang,
+          id,
+          message: `skills: brings ${keys(v) || 'nothing'} here, but ${all} in another language: name every new skill in every language`,
+        });
+    }
+  }
+  const home = new Map<string, string>();
+  for (const l of lessons) {
+    for (const skill of Object.keys(l.skills ?? {})) {
+      const other = home.get(skill);
+      if (other && other !== l.id)
+        out.push({ lang: l.lang, id: l.id, message: `"${skill}" is brought by ${other} too: keep it in one lesson` });
+      else home.set(skill, l.id);
+    }
+  }
+  return out;
+}
+
+/** The names of one language: its content/<lang>/skills.yaml, then the names its lessons give. */
+export function allSkillNames(
+  shared: Readonly<Record<string, string>> | undefined,
+  lessons: readonly Pick<CurriculumLesson, 'skills'>[],
+): Record<string, string> {
+  return { ...Object.assign({}, ...lessons.map((l) => l.skills ?? {})), ...shared };
 }
 
 /** Rungs of a ladder in order: levels.yaml › levels, or › aiStages. */
@@ -200,8 +260,10 @@ export interface CurriculumInput {
   ladder: Ladder;
   /** Track ids of the language's groups.yaml, in order. */
   tracks: readonly string[];
-  /** content/skills.yaml */
+  /** content/skills.yaml, with the skills lessons bring (allSkills) */
   skills: readonly string[];
+  /** content/skills.yaml alone, to report a skill a lesson brings that is there already. */
+  shared?: readonly string[];
   /**
    * The language's own content/<lang>/skills.yaml. Left out when it has none: then it uses the
    * default language's names, which are checked there.
@@ -255,11 +317,23 @@ export function curriculumIssues(input: CurriculumInput): CurriculumIssue[] {
             'error',
             'skill',
             field,
-            `"${skill}" is not a skill of content/skills.yaml: fix the spelling, or add the id there and its name to ${files.names}`,
+            `"${skill}" is not a skill of content/skills.yaml: fix the spelling, or name the new skill in the lesson that teaches it (skills: {id: name}, docs/LESSONS.md)`,
             l.id,
           );
         }
       }
+    }
+  }
+
+  // A skill a lesson brings has one home: that lesson, not content/skills.yaml or another lesson.
+  const brought = new Map<string, string>();
+  for (const l of lessons) {
+    for (const id of Object.keys(l.skills ?? {})) {
+      const other = brought.get(id);
+      if (other) add('error', 'skill', 'skills', `"${id}" is brought by ${other} too: keep it in one lesson`, l.id);
+      else if (input.shared?.includes(id))
+        add('error', 'skill', 'skills', `"${id}" is in content/skills.yaml already: drop it here or there`, l.id);
+      brought.set(id, l.id);
     }
   }
 

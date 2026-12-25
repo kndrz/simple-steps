@@ -32,7 +32,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: etiketė ir vertimas'
     kind: read
-    text: "Pavyzdys: taip DI gali atsakyti apie užsienietišką etiketę."
+    text: "Pavyzdys: vokiška etiketė ir kaip DI gali ją išversti."
     example:
       app: ChatGPT
       got:
@@ -47,11 +47,11 @@ steps:
 
             - Kol neatidaryta, galima laikyti iki **2027 m. balandžio 30 d.**
             - Atidarę laikykite **šaldytuve** ir suvalgykite per **3 dienas**.
-  - title: Dabar paklauskite patys
+  - title: Pabandykite tą patį
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      DI pirmiausia parašys vertimą, paskui paaiškins.
+      Nusiųskite etiketę „ChatGPT“ ir palyginkite su 1 žingsniu.
     there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
@@ -68,12 +68,12 @@ steps:
     text: |
       Nufotografuokite visą užrašą. Asmens kodą uždenkite pirštu.
     prompt: Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
-    there: Ten spauskite **+** (1), **Nuotraukos** (2), nuotrauką. Įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir nuotrauką. Įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
-    tip: 'Fotografuokite tiesiai, ne kreivai: pasuktą tekstą DI gali perskaityti klaidingai.'
+    tip: Pasuktą ar kreivai nufotografuotą tekstą DI gali perskaityti klaidingai.
   - title: Parodykite užrašą „ChatGPT“
     kind: do
     only: [iphone]
@@ -86,11 +86,11 @@ steps:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
-    tip: 'Fotografuokite tiesiai, ne kreivai: pasuktą tekstą DI gali perskaityti klaidingai.'
+    tip: Pasuktą ar kreivai nufotografuotą tekstą DI gali perskaityti klaidingai.
   - title: Paklauskite dar
     kind: do
     text: |
-      Tame pačiame pokalbyje paklauskite, ko nesuprantate. Pavyzdžiui: **Ką turiu padaryti?**
+      Tame pačiame pokalbyje paklauskite, ko nesuprantate. Pavyzdžiui: **Ką reiškia šis žodis?** arba **Ar man reikia ką nors daryti?**
 
       Datas ir sumas palyginkite su originalu.
     image:

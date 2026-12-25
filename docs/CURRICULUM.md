@@ -167,7 +167,9 @@ the ladder with its lessons.
 
 A lesson lists the skills it **teaches** (`teaches:`, what a learner can do afterwards) and the ones
 it **uses** (`uses:`, what it builds on). Skill ids are in `content/skills.yaml`, their names per
-language in `content/<lang>/skills.yaml`. From these two lists the site works out, at build time:
+language in `content/<lang>/skills.yaml`. A new lesson brings its new skill itself, with the name in
+its own front matter (`skills: {set-alarm: Set an alarm on the phone}`), so it edits no shared
+file. From these lists the site works out, at build time:
 
 - **Who teaches a skill:** the lesson that teaches it first, on the lowest level, then by `order`.
 - **Good to know first:** on a lesson's first page, a plain link to the lesson that teaches each
