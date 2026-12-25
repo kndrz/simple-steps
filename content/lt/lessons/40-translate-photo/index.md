@@ -66,9 +66,8 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite visą užrašą. Asmens kodą uždenkite pirštu.
-
-      Nukopijuokite klausimą žemiau ir atidarykite „ChatGPT“. Ten jį įklijuokite, spauskite **+** (1), **Nuotraukos** (2), nuotrauką ir rodyklę.
+      Nufotografuokite užrašą ir nusiųskite „ChatGPT“. Asmens kodą uždenkite.
+    there: Ten įklijuokite klausimą, spauskite **+** (1), **Nuotraukos** (2), nuotrauką ir rodyklę.
     prompt: Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
@@ -80,9 +79,8 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite visą užrašą. Asmens kodą uždenkite pirštu.
-
-      Nukopijuokite klausimą žemiau ir atidarykite „ChatGPT“. Ten jį įklijuokite, spauskite **+** (1), **Nuotraukų biblioteka** (2), nuotrauką ir rodyklę.
+      Nufotografuokite užrašą ir nusiųskite „ChatGPT“. Asmens kodą uždenkite.
+    there: Ten įklijuokite klausimą, spauskite **+** (1), **Nuotraukų biblioteka** (2), nuotrauką ir rodyklę.
     prompt: Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg

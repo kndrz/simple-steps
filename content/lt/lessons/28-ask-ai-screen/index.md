@@ -94,7 +94,7 @@ steps:
     sensitive: false
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: 'Spustelėkite laukelį, įklijuokite ekrano kopiją ir parašykite: „Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.“ Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.'
+    text: 'Įklijuokite kopiją į laukelį ir parašykite: „Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.“ Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.'
     there: Paspauskite Ctrl ir V („Mac“ – Cmd ir V), parašykite klausimą (1), spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
@@ -130,7 +130,7 @@ steps:
     kind: do
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: 'Raskite ekraną, kur įstrigote, ir padarykite jo kopiją. Grįžkite į „ChatGPT“ skirtuką, įklijuokite kopiją, parašykite, ką norite padaryti, ir: „Ką spausti toliau? Sakyk po vieną žingsnį.“'
+    text: 'Raskite ekraną, kur įstrigote, ir padarykite jo kopiją. „ChatGPT“ skirtuke įklijuokite ją, parašykite, ko norite, ir: „Ką spausti toliau? Sakyk po vieną žingsnį.“'
     there: Paspauskite Ctrl ir V („Mac“ – Cmd ir V), parašykite klausimą (1), spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
