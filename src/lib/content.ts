@@ -7,6 +7,7 @@
  * its short version (not its steps) in production; so does a lesson marked `unverified:` on a
  * site that does not allow it (shownAs in lesson-versions.ts).
  */
+import { keepShortHyphens, keepWordsWhole } from './hyphens';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { getCollection } from 'astro:content';
@@ -205,7 +206,18 @@ export async function levelsFor(lang: string): Promise<LocalizedLevels> {
   const from = fallbackOrder(lang).find((l) => files.has(l)) ?? lang;
   const data = files.get(from);
   if (!data) throw new Error(`content/${lang}/levels.yaml is missing: it names the levels of the lessons`);
-  return { levels: data.levels, aiStages: data.aiStages, lang: from, source: `content/${from}/levels.yaml` };
+  return {
+    levels: data.levels.map(joinShortHyphens),
+    aiStages: data.aiStages.map(joinShortHyphens),
+    lang: from,
+    source: `content/${from}/levels.yaml`,
+  };
+}
+
+/** The words of a level or AI stage ("„Wi-Fi“" in a summary) keep short hyphens whole; the id stays as written. */
+function joinShortHyphens<T extends { id: string }>(entry: T): T {
+  const words = (v: unknown): unknown => (typeof v === 'string' ? keepWordsWhole(v) : Array.isArray(v) ? v.map(words) : v);
+  return Object.fromEntries(Object.entries(entry).map(([k, v]) => [k, k === 'id' ? v : words(v)])) as T;
 }
 
 /** The skills lessons teach and use (content/skills.yaml), as ids every language shares. Empty when a site has none. */
@@ -539,7 +551,7 @@ export async function pagesFor(lang: string): Promise<LocalizedPage[]> {
 }
 
 const prepare = (text: string, lang: string, source: string) =>
-  resolveContentLinks(renderTemplate(text, templateContext(lang), source, { escapeHtml: true }), lang, localeHref);
+  keepShortHyphens(resolveContentLinks(renderTemplate(text, templateContext(lang), source, { escapeHtml: true }), lang, localeHref));
 
 /** One Markdown renderer per language: its outside links say "(opens in a new tab)" in that language. */
 const renderers = new Map<string, ReturnType<typeof createMarkdown>>();
@@ -567,5 +579,5 @@ export function renderInline(text: string, lang: string, source: string): string
 
 /** Fill placeholders in a plain string (titles, alt text). */
 export function fill(text: string, lang: string, source: string): string {
-  return renderTemplate(text, templateContext(lang), source);
+  return keepWordsWhole(renderTemplate(text, templateContext(lang), source));
 }

@@ -213,6 +213,13 @@ test('picture: a press opens it bigger, Bigger / Smaller / Close work', async ({
   const width = async () => (await img.evaluate((el) => el.getBoundingClientRect().width)) as number;
   const opened = await width();
   expect(opened).toBeGreaterThanOrEqual(small);
+  // It opens whole: fitted to the screen, nothing cut at the sides (owner on an iPhone, lesson 33).
+  const sides = await img.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    return { left: box.left, right: box.right, width: window.innerWidth };
+  });
+  expect(sides.left).toBeGreaterThanOrEqual(-0.5);
+  expect(sides.right).toBeLessThanOrEqual(sides.width + 0.5);
 
   const bigger = dialog.getByRole('button', { name: t('player.zoomBigger') });
   const smaller = dialog.getByRole('button', { name: t('player.zoomSmaller') });

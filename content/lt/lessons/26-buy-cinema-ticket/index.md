@@ -85,9 +85,9 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nukopijuokite šį klausimą. „ChatGPT“ pridėję kopiją, palaikykite pirštą laukelyje, spauskite „Įklijuoti“ ir rodyklę.
+      Nukopijuokite šį klausimą ir atidarykite „ChatGPT“.
     prompt: Noriu nusipirkti bilietą į kiną. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir pasirinkite ekrano kopiją.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir pasirinkite kopiją. Palaikę pirštą laukelyje, įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
@@ -98,9 +98,9 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nukopijuokite šį klausimą. „ChatGPT“ pridėję kopiją, palaikykite pirštą laukelyje, spauskite „Įklijuoti“ ir rodyklę.
+      Nukopijuokite šį klausimą ir atidarykite „ChatGPT“.
     prompt: Noriu nusipirkti bilietą į kiną. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
-    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2) ir pasirinkite ekrano kopiją.
+    there: Spauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite kopiją. Palaikę pirštą laukelyje, įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'

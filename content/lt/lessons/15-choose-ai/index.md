@@ -25,6 +25,12 @@
 #   "Download the app" key on a phone ("Sign in" on a computer); a home connection may still get the chat.
 #   So step 4 says it may ask for an account first, and step 8 names that page in sight: press nothing
 #   there (in quotes, not bold), keep ChatGPT. Lesson 19 step 1 names the same page.
+# - Step 6's switches (help pages, read via a search 2026-12-24; lessons 16-19 no longer show them, so
+#   the step says where they usually are): ChatGPT Settings > Data controls > "Improve the model for
+#   everyone", https://help.openai.com/en/articles/7730893; Claude Settings > Privacy,
+#   https://privacy.claude.com/en/articles/12109829; Copilot Settings > Privacy > training on
+#   conversation activity, https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls;
+#   Gemini Settings & help > Activity > Keep Activity, https://support.google.com/gemini/answer/13278892.
 # Country (also country: below): short line 2, step 2 and step 4 say that ChatGPT works
 #   without an account: true in Lithuania; the English template says "in many countries".
 id: 15-choose-ai
@@ -117,7 +123,7 @@ steps:
   - title: Du dalykai, kai jau naudosite
     kind: read
     text: |
-      Kai pradėsite naudotis, nustatymuose išjunkite jungiklius, kurie leidžia programėlei mokytis iš jūsų pokalbių ir juos įsiminti. Kur jie, parodys tos programėlės pamoka. Dabar nieko daryti nereikia.
+      Kai pradėsite naudotis, nustatymuose išjunkite jungiklius, kurie leidžia programėlei mokytis iš jūsų pokalbių ir juos įsiminti. Dažniausiai jie būna skiltyje apie duomenis, privatumą ar veiklą. Dabar nieko daryti nereikia.
 
       Niekada nerašykite DI slaptažodžių ir kortelės PIN kodų.
     image:
