@@ -13,10 +13,10 @@ check:
   - question: Telefonas skaito per greitai, nespėjate suprasti. Ką darote?
     answers:
       - text: Klausausi kelis kartus iš eilės.
-        why: Galima, bet paprasčiau sulėtinti. Patraukite slankiklį į kairę.
-      - text: Grotuve slankiklį patraukiu į kairę.
+        why: Galima, bet paprasčiau sulėtinti. Grotuve paspauskite greičio mygtuką.
+      - text: Paspaudžiu greičio mygtuką.
         right: true
-        why: Kairėn – lėčiau. Pasirinkite greitį, kuris jums patogus.
+        why: Kiekvienas paspaudimas pakeičia greitį. Pasirinkite patogų.
       - text: Išjungiu skaitymą visai.
         why: Nereikia atsisakyti. Sulėtinkite skaitymą grotuve.
   - question: Autobuse norite paklausyti laiško iš banko. Ką darote?

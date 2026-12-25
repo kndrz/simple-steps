@@ -20,7 +20,7 @@ status: published
 order: 305
 group: device
 reviewed: 2026-12-25
-unverified: "Žodžiai paimti iš lietuviškų Google ir Apple pagalbos puslapių, bet tikrame telefone jų ir to, ar „iPhone“ turi lietuvišką balsą, niekas nepatikrino"
+unverified: "Žodžiai paimti iš lietuviškų Google ir Apple pagalbos puslapių, bet tikrame telefone jų ir to, ar „iPhone“ turi lietuvišką balsą, niekas nepatikrino; „Samsung“ telefono kelias irgi nepatikrintas"
 title: Tegul telefonas perskaito tekstą garsiai
 summary: Ilgas laiškas ar pavargo akys? Telefonas perskaitys tekstą balsu – jūs tik klausykitės.
 minutes: 4
@@ -31,7 +31,7 @@ skills: {read-aloud: Įjungti garsinį ekrano skaitymą}
 platforms: [android, iphone]
 short:
   - Nustatymuose įjunkite garsinį skaitymą („Android“ – „Teksto ištarimas“, „iPhone“ – „Ekrano skaitymas“).
-  - „Android“ telefone paspauskite mėlyną žmogaus mygtuką ir paspauskite tekstą.
+  - „Android“ telefone paspauskite apvalų žmogaus mygtuką ir paspauskite tekstą.
   - „iPhone“ telefone dviem pirštais nubraukite žemyn nuo ekrano viršaus.
   - Per greitai ar per lėtai? Grotuve pakeiskite greitį.
 steps:
@@ -43,7 +43,7 @@ steps:
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodžius, apibrėžta pirmoji rasta eilutė.'
-    tip: Telefonas klausia, ar leisti? Leiskite – kitaip jis negalės skaityti ekrano. Neradote? Atidarykite „Pritaikomumas“ ir ieškokite ten. Telefonas anglų kalba? Ieškokite „Select to Speak“.
+    tip: Telefonas klausia, kokio sparčiojo klavišo norite? Pasirinkite mygtuką ekrane. Klausia, ar leisti? Leiskite. Neradote? Ieškokite nustatymų skiltyje apie pritaikomumą, „Samsung“ – apie matymą.
   - title: Įjunkite garsinį skaitymą
     kind: do
     only: [iphone]
@@ -57,11 +57,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite laišką ar naujieną. Apačioje dešinėje paspauskite mėlyną mygtuką su žmogumi (1). Paspauskite eilutę, nuo kurios skaityti, arba trikampį „Leisti“ (2).
+    text: Atidarykite laišką ar naujieną. Apačioje dešinėje paspauskite apvalų mygtuką su žmogumi (1). Paspauskite eilutę, nuo kurios skaityti, arba trikampį „Leisti“ (2).
     image:
       src: media/shared/basics/speak-use-android.svg
-      alt: 'Du „Android“ telefonai su tekstu. 1 – apačioje dešinėje apibrėžtas mėlynas apvalus mygtukas su žmogumi. 2 – juodame grotuve apibrėžtas baltas trikampis.'
-    tip: Mygtuko nėra? Dviem pirštais nubraukite aukštyn nuo ekrano apačios.
+      alt: 'Du „Android“ telefonai su tekstu. 1 – apačioje dešinėje apibrėžtas apvalus mygtukas su žmogumi. 2 – juodame grotuve apibrėžtas baltas trikampis.'
+    tip: Mygtuko nėra? Nubraukite žemyn nuo ekrano viršaus ir paspauskite „Teksto ištarimas“.
   - title: Paklausykite teksto
     kind: do
     only: [iphone]
@@ -70,14 +70,14 @@ steps:
     image:
       src: media/shared/basics/speak-use-iphone.svg
       alt: 'Du „iPhone“ telefonai su tekstu. 1 – du pirštai braukia žemyn nuo ekrano viršaus. 2 – mažame tamsiame grotuve apibrėžtas pauzės ženklas.'
-    tip: Skaito keistu akcentu? Lietuviško balso gali nebūti. Toje pačioje nustatymų vietoje, eilutėje „Balsai“, pažiūrėkite, ar yra lietuvių.
+    tip: Skaito keistu akcentu? Lietuviško balso gali nebūti. Toje pačioje nustatymų vietoje, eilutėje „Balsai“, pažiūrėkite, ar yra lietuvių. Nėra – lietuviško teksto gerai neperskaitys.
   - title: Pasirinkite greitį
     kind: do
     away: true
-    text: Per greitai ar per lėtai? Grotuve patraukite slankiklį (1) į kairę – lėčiau, į dešinę – greičiau.
+    text: Per greitai ar per lėtai? Grotuve paspauskite greičio mygtuką (1), pavyzdžiui, „1x“. Kiekvienas paspaudimas pakeičia greitį.
     image:
       src: media/shared/basics/speak-speed.svg
-      alt: Telefonas su tekstu, apačioje tamsus grotuvas. 1 – apibrėžtas baltas slankiklio rutuliukas tarp lėto ir greito ženklų.
-    tip: Slankiklio nematote? Grotuve paspauskite greičio ženklą ar „1x“.
+      alt: Telefonas su tekstu, apačioje tamsus grotuvas. 1 – dešinėje apibrėžtas greičio mygtukas su skaičiumi 1.
+    tip: „Android“ telefone greičio mygtuko nematote? Pirma grotuve paspauskite rodyklę „<“.
 ---
 Telefonas skaito tai, kas jūsų ekrane. Prieš leisdami perskaityti slaptažodžius ar kodus, pagalvokite, ar šalia nėra kitų žmonių.
