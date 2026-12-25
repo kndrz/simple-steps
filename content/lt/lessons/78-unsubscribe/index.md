@@ -29,11 +29,11 @@ steps:
   - title: Atsisakykite parduotuvės laiškų
     kind: do
     away: true
-    text: Atverkite pažįstamos parduotuvės laišką. Viršuje, šalia siuntėjo, paspauskite mėlyną nuorodą (1). Langelyje patvirtinkite (2).
+    text: Atidarykite pažįstamos parduotuvės laišką. Viršuje, šalia siuntėjo, paspauskite mėlyną nuorodą (1). Langelyje patvirtinkite (2).
     image:
       src: media/shared/mail/unsub-link.svg
-      alt: 'Du telefonai su laišku. 1 – šalia siuntėjo vardo apibrėžta mėlyna nuoroda. 2 – atsivėrusiame langelyje apibrėžtas mėlynas mygtukas.'
-    tip: Nuoroda dažnai vadinasi „Atsisakyti prenumeratos“. Viršuje jos nėra? Laiško apačioje ieškokite smulkaus užrašo „Atsisakyti“. Atsivėrusi svetainė prašo slaptažodžio ar kortelės? Uždarykite – atsisakyti prenumeratos jų nereikia.
+      alt: 'Du telefonai su laišku. 1 – šalia siuntėjo vardo apibrėžta mėlyna nuoroda. 2 – atsidariusiame langelyje apibrėžtas mėlynas mygtukas.'
+    tip: Nuoroda dažnai vadinasi „Atsisakyti prenumeratos“. Viršuje jos nėra? Laiško apačioje ieškokite smulkaus užrašo „Atsisakyti“. Atsidariusi svetainė prašo slaptažodžio ar kortelės? Uždarykite – atsisakyti prenumeratos jų nereikia.
   - title: Nepažįstamas siuntėjas – į šlamštą
     kind: do
     away: true
@@ -46,10 +46,10 @@ steps:
   - title: Kompiuteryje – visos iš eilės
     kind: do
     away: true
-    text: Kompiuteryje atverkite paštą. Kairėje paspauskite prenumeratų eilutę (1). Šalia kiekvieno nereikalingo siuntėjo paspauskite mygtuką dešinėje (2).
+    text: Kompiuteryje atidarykite paštą. Kairėje paspauskite prenumeratų eilutę (1). Šalia kiekvieno nereikalingo siuntėjo paspauskite mygtuką dešinėje (2).
     image:
       src: media/shared/mail/unsub-manage.svg
       alt: 'Kompiuterio ekranas su siuntėjų sąrašu. 1 – kairėje apibrėžta pažymėta eilutė. 2 – dešinėje apibrėžtas pirmasis mygtukas šalia siuntėjo.'
-    tip: „Gmail“ ši eilutė vadinasi „Tvarkyti prenumeratas“, ją rasite po „Daugiau“.
+    tip: „Gmail“ pašte ši eilutė vadinasi „Tvarkyti prenumeratas“, ją rasite po „Daugiau“.
 ---
 Laiškai liaujasi ne iškart – kartais per kelias dienas.
