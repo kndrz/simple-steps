@@ -31,8 +31,8 @@ skills: {block-number: Užblokuoti įkyrų numerį}
 platforms: [android, iphone]
 short:
   - Atidarykite programėlę **Telefonas** ir skambučių sąrašą.
-  - „Android“ telefone paspauskite skambutį, tada **Blokuoti / pranešti apie šlamštą**.
-  - „iPhone“ telefone paspauskite ⓘ šalia numerio arba, jei ⓘ nėra, patį numerį. Slinkite žemyn ir paspauskite raudoną užrašą **Blokuoti adresatą**
+  - „Android“ telefone paspauskite skambutį, tada **Blokuoti / pranešti apie šlamštą** („Samsung“ telefone – ⓘ ir „Blokuoti“).
+  - „iPhone“ telefone paspauskite ⓘ šalia numerio arba, jei ⓘ nėra, patį numerį. Slinkite žemyn ir paspauskite raudoną užrašą **Blokuoti adresatą**.
   - Telefonas paklaus dar kartą. Patvirtinkite – ir šis numeris nebeprisiskambins.
 steps:
   - title: Kada to reikia

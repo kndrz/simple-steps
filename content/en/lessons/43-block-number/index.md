@@ -18,7 +18,7 @@ status: published
 order: 112
 group: safe
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "8c8a91ccae75", practice: "3f47fb325a25"}
+translatedFrom: {lang: lt, source: "092a60ba7e3f", practice: "3f47fb325a25"}
 title: Block an unwanted number
 summary: The same unknown number keeps calling? Block it in a minute, and it can no longer get through.
 minutes: 3
@@ -29,7 +29,7 @@ skills: {block-number: Block an unwanted number}
 platforms: [android, iphone]
 short:
   - Open the **Phone** app and its calls list.
-  - On Android, press the call, then **Block / report spam**.
+  - On Android, press the call, then **Block / report spam** (on Samsung, ⓘ and then “Block”).
   - On iPhone, press ⓘ next to the number, or the number itself if there is no ⓘ. Scroll down and press the red **Block Caller**.
   - The phone asks once more. Confirm, and this number can no longer get through.
 steps:
