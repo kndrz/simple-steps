@@ -20,7 +20,7 @@ order: 118
 group: device
 reviewed: 2026-12-24
 title: Užrakinkite telefoną PIN kodu
-summary: Pametėte telefoną? Jei jis užrakintas kodu, niekas neperskaitys jūsų žinučių ir neatvers jūsų banko programėlės.
+summary: Pametėte telefoną? Jei jis užrakintas kodu, niekas neatvers nei telefono, nei jūsų žinučių, nei banko programėlės.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -34,7 +34,7 @@ short:
 steps:
   - title: Koks kodas tinka
     kind: read
-    text: Kodą jums turi būti lengva atsiminti, o kitam – sunku atspėti. Gimimo metus ir 123456 svetimas žmogus bandys pirmiausia.
+    text: Kodą kitam turi būti sunku atspėti. Gimimo metus, 123456 ir kitas jums svarbias datas svetimas žmogus bandys pirmiausia.
     compare:
       - text: 123456 arba 111111
         why: Atspėjami per kelias sekundes.
@@ -42,8 +42,8 @@ steps:
       - text: Jūsų gimimo metai
         why: Juos lengva sužinoti iš dokumentų ar socialinių tinklų.
         good: false
-      - text: Šeši skaitmenys, kurie jums ką nors reiškia, bet kitiems – nieko
-        why: Lengva atsiminti, sunku atspėti.
+      - text: Šeši skaitmenys be jokio rašto ir be datos
+        why: Sunku atspėti, o išmoksite per kelias dienas.
         good: true
   - title: Raskite ekrano užraktą
     kind: do

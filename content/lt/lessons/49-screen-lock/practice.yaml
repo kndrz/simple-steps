@@ -11,7 +11,7 @@ check:
         why: Tokius raštus bandys tarp pirmųjų. Rinkitės skaičius, kurių kitas neatspės.
       - text: Jūsų buto numeris ir gimimo diena.
         why: Kaimynai ir draugai juos žino. Rinkitės skaičius, kurie nesusiję su jumis viešai.
-      - text: Skaičiai, kuriuos žinote tik jūs, pavyzdžiui, senas namų telefono numeris.
+      - text: Šeši atsitiktiniai skaitmenys, užsirašyti ant lapelio namuose.
         right: true
         why: Taip. Lengva jums, sunku kitiems.
   - question: Kur geriausia laikyti užrašytą kodą?
