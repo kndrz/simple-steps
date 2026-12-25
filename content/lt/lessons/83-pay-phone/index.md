@@ -82,4 +82,4 @@ steps:
     tip: Mokėjimų sąrašo nėra? Patikrinkite banko programėlėje. Matote mokėjimą, kurio nedarėte? Iškart paskambinkite į banką.
     warning: Kortelės numerio ir banko kodo niekam nesakykite – net jei rašo ar skambina neva iš banko.
 ---
-Pardavėjas nemato kortelės numerio, o be jūsų veido, piršto ar kodo telefonas nemoka.
+Pardavėjas nemato kortelės numerio, o parduotuvėje telefonas nemoka, kol jo neatrakinate.

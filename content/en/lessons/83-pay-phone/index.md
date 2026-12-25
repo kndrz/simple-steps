@@ -83,4 +83,4 @@ steps:
     tip: No list of payments? Check in your bank's app. You see a payment you didn't make? Call your bank at once.
     warning: Never tell anyone your card number or the bank's code, even if they write or call as your bank.
 ---
-The seller doesn't see your card number, and without your face, finger or code the phone won't pay.
+The seller doesn't see your card number, and in a shop the phone won't pay until you unlock it.
