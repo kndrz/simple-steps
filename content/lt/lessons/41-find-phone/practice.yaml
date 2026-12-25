@@ -13,18 +13,18 @@ check:
         why: Pamesti galima ir šį. Įjunkite dabar.
   - question: Telefonas dingo namuose, bet nežinote kur. Ką darote?
     answers:
-      - text: Iš kito telefono atidarau android.com/find arba icloud.com/find ir paspaudžiu suskambėti.
+      - text: Kitu telefonu atidarau telefono paieškos svetainę ir paspaudžiu suskambėti.
         right: true
         why: Telefonas suskambės, net jei garsas išjungtas.
       - text: Perku naują telefoną.
         why: Pirma pabandykite jį rasti. Dažnai jis visai šalia.
       - text: Laukiu, kol kas nors paskambins.
         why: Galima ilgai laukti. Priverskite jį suskambėti patys.
-  - question: Atidarius android.com/find, prašo prisijungti. Kokia paskyra?
+  - question: Telefono paieškos svetainė prašo prisijungti. Kokia paskyra?
     answers:
       - text: Bet kuri el. pašto paskyra.
         why: Tinka tik ta, prie kurios prijungtas pamestas telefonas.
-      - text: Ta pati „Google“ paskyra, kuri yra pamestame telefone.
+      - text: Ta pati paskyra, kuri yra pamestame telefone.
         right: true
         why: Tik ji mato jūsų telefoną žemėlapyje.
       - text: Jokios, svetainė ras pati.
