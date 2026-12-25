@@ -18,7 +18,7 @@ group: talk
 reviewed: 2026-12-25
 unverified: "The messages apps' screens are drawn in general; nobody checked where their buttons sit or what they are called on a real phone"
 title: Send a text message
-summary: Calling isn't handy? Write a short message; they read it when they can.
+summary: Can't call right now? Write a short message; they read it when they can.
 minutes: 3
 recipe: how-to
 level: start
@@ -27,8 +27,8 @@ uses: [type-text]
 skills: {text-message: Send a text message}
 platforms: [android, iphone]
 short:
-  - Open the messages app (a speech bubble sign).
-  - Press the new message key.
+  - Open the messages app (its icon is a speech bubble).
+  - Press the new message button.
   - At the top, type the name; at the bottom, the message.
   - Press the arrow; the message is sent.
 steps:
@@ -36,7 +36,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open the messages app; its sign is a speech bubble. At the bottom right, press the big key with a bubble (1).
+    text: Open the messages app; its icon is a speech bubble. At the bottom right, press the big button with a bubble (1).
     image:
       src: media/shared/sms/sms-new-android.svg
       alt: 'A phone with a list of conversations. 1, at the bottom right, a big key with a bubble, outlined.'
@@ -49,7 +49,7 @@ steps:
     image:
       src: media/shared/sms/sms-new-iphone.svg
       alt: 'A phone with a list of conversations. 1, at the top right, a pencil in a square, outlined.'
-    tip: An iPad sends no text messages; Messages on it reaches only Apple devices. Use your phone.
+    tip: An iPad can't send text messages; on it, Messages reaches only Apple devices. Use your phone.
   - title: Write and send
     kind: do
     away: true
@@ -65,6 +65,6 @@ steps:
     image:
       src: media/shared/sms/sms-reply.svg
       alt: 'A phone with a conversation. 1, on the left, a white reply bubble, outlined. 2, at the bottom, an empty box, outlined.'
-    warning: A message from an unknown number with a link or a request to pay? Don't press it, and don't answer.
+    warning: A message from an unknown number with a link or a request to pay? Don't press the link, and don't answer.
 ---
 A message arrives in a few seconds. They read it when they look at their phone.
