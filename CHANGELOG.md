@@ -8,9 +8,12 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- Under a lesson step the footer starts further down, so its language links no longer sit right under Back / Next.
 - Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
+- **Lesson 22** also recognises ads grouped under one label above several results (Google's "Sponsored
+  results"), and **lesson 21** says where Chrome's AI settings are, so it still fits when Chrome renames them.
 - An enlarged picture opens whole, fitted to the screen, not at 1.5× cut on both sides; Bigger zooms in from there.
   The answer cards of a comparison (lesson 34 step 1) each wait whole under Back / Next instead of being cut by them.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
@@ -72,6 +75,7 @@ forks should read **Changed** and **Removed** before pulling).
   (`apple-touch-icon.png`), drawn at build time from `public/favicon.svg`. On Android it opens in
   the browser as any link does. On an iPhone (iOS 26) it opens as a web app with storage of its
   own unless the learner switches off "Open as Web App".
+- A new lesson brings its new skill itself: `skills: {set-alarm: Set an alarm on the phone}` under `teaches:` in its front matter, in every language. A lesson pull request no longer edits `content/skills.yaml`, the `skills.yaml` name files, the upgrade tables in `scripts/migrations/`, the curriculum test or the README, which no longer counts the lessons.
 - **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
   camera at the code, read the address in the link, and only then open it; a code on a street machine
   that asks for your card is a scam sign. Three steps, three minutes, three check questions. New skill
