@@ -32,7 +32,7 @@ short:
   - Atidarykite ausinių dėklą prie telefono. Iššoko langas su ausinėmis? Paspauskite jame mygtuką – ir viskas.
   - Neiššoko? Palaikykite dėklo mygtuką, kol lemputė ims mirksėti.
   - „Android“ telefone perbraukite nuo viršaus, palaikykite „Bluetooth“ ženklą ir paspauskite **Susieti naują įrenginį**.
-  - „iPhone“ telefone atverkite **Nustatymai** ir paspauskite **„Bluetooth“**.
+  - „iPhone“ telefone atidarykite **Nustatymai** ir paspauskite **„Bluetooth“**.
   - Sąraše paspauskite ausinių pavadinimą.
 steps:
   - title: Kaip tai veikia
@@ -48,8 +48,8 @@ steps:
     image:
       src: media/shared/bluetooth/earbuds-case.svg
       alt: 'Atidarytas ausinių dėklas su dviem ausinėmis. 1 – apačioje apibrėžtas mygtukas. 2 – priekyje apibrėžta mirksinti lemputė.'
-    tip: Ausinės be dėklo, ant galvos? Palaikykite jų įjungimo mygtuką, kol lemputė ims mirksėti. Dėkle mygtuko nėra? Pažiūrėkite instrukciją – kartais reikia dukart bakstelėti dėklą.
-  - title: Atverkite „Bluetooth“
+    tip: Ausinės be dėklo, ant galvos? Palaikykite jų įjungimo mygtuką, kol lemputė ims mirksėti. Dėkle mygtuko nėra? Pažiūrėkite instrukciją – kartais reikia du kartus paspausti dėklą.
+  - title: Atidarykite „Bluetooth“
     kind: do
     only: [android]
     away: true
@@ -59,11 +59,11 @@ steps:
       alt: 'Du „Android“ telefonai. 1 – greitųjų nustatymų plytelė su „Bluetooth“ ženklu, apibrėžta. 2 – kitame lange apibrėžta eilutė su pliusu.'
       marked: [Susieti naują įrenginį]
     tip: 'Tokios eilutės nėra? „Samsung“ telefone ausinės iškart rodomos skiltyje „Galimi įrenginiai“. Jungiklis viršuje išjungtas? Įjunkite jį.'
-  - title: Atverkite „Bluetooth“
+  - title: Atidarykite „Bluetooth“
     kind: do
     only: [iphone]
     away: true
-    text: Atverkite **Nustatymai** ir paspauskite **„Bluetooth“** (1). Jungiklis išjungtas? Įjunkite jį (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite **„Bluetooth“** (1). Jungiklis išjungtas? Įjunkite jį (2).
     image:
       src: media/shared/bluetooth/bt-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų sąraše apibrėžta eilutė su „Bluetooth“ ženklu. 2 – kitame lange viršuje apibrėžtas jungiklis.'
@@ -85,6 +85,6 @@ steps:
     image:
       src: media/shared/bluetooth/bt-connected-phone.svg
       alt: 'Telefone įrenginių sąrašas. 1 – apibrėžta pirmoji eilutė su ausinių ženklu ir trumpu žodžiu gale. Dešinėje ji padidinta.'
-    tip: Garsas vis tiek telefone? Vėl atverkite „Bluetooth“ ir sąraše paspauskite ausinių pavadinimą.
+    tip: Garsas vis tiek telefone? Vėl atidarykite „Bluetooth“ ir sąraše paspauskite ausinių pavadinimą.
 ---
 Ausines galite susieti ir su kompiuteriu – principas tas pats: susiejimo režimas, tada „Bluetooth“ sąraše jų pavadinimas.
