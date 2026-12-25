@@ -761,7 +761,7 @@ only the tasks that come back, and the task's words follow one plain line in the
 count: "This task comes back once, so it sticks." (with a `variant:`, "This task comes back once,
 with another example."). No blame and no number of mistakes. The screen is as it was when the task
 was first asked (the switch off again, the search box empty), or the variant's own screen when it
-changes the screen's words (lesson 22: the ad second in the list); the hint is one press away and
+changes the screen's words (the search practice: the ad second in the list); the hint is one press away and
 rings nothing by itself. Missed again, it does not come back a third time. What the task done again
 changed stays at the end (the recipe opened the second time). Kept in memory only.
 

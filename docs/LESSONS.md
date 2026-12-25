@@ -1002,10 +1002,10 @@ fix (`I am comign`).
   or `options`), `show`, `wrong` and `feedback`, checked by the same rules; `words:` changes words
   of the screen while it is asked (the ad in another place: `results:`), each key given replacing
   the screen's own. Every language has the same variants with the same ids. Not required anywhere:
-  it doubles the words to translate. Lessons 4 and 22 have one.
+  it doubles the words to translate. The search practice (test lesson 954-practice-search) has one.
 - **Recognise or press first, type later.** The first task of a practice is not typing (a hint):
   pressing the field or picking an answer is the easier first win. After that the real screen's
-  order wins (lesson 22: press, type, press).
+  order wins (the search practice: press, type, press).
 - **No links** in a practice text (it never leads anywhere), plain short sentences like the steps.
 - **Check yourself on every lesson.** Two or three questions on the lesson's main point (its
   `teaches:` skills), in the steps' own words; at least one is a situation ("A message says your
