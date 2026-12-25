@@ -59,8 +59,12 @@ export function initMoreBelow() {
   update();
   void document.fonts?.ready.then(later);
   window.addEventListener('scroll', later, { passive: true });
-  window.addEventListener('resize', later);
-  document.addEventListener(LAYOUT_CHANGED, later);
+  // A new window size or text size: at once, before the step fits itself again (player.ts starts
+  // this before fit.ts, so this listener runs first). The keys' bar then has its final height when
+  // fit.ts places a key just under the keys' top edge (text twice as big at 1024px: the line went
+  // off a frame later, the bar shrank, and a key placed for the taller bar stood cut in two).
+  window.addEventListener('resize', update);
+  document.addEventListener(LAYOUT_CHANGED, update);
   // The come-back card closed, a picture loaded, a tip opened: anything that changes the step's height.
   new ResizeObserver(later).observe(player);
 }

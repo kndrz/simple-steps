@@ -39,5 +39,6 @@ initPromptCopy();
 initExplain();
 initWayBackHow();
 initTryIt();
-initFit();
+// Before initFit: its window, text size and layout listeners run first (src/scripts/more-below.ts).
 initMoreBelow();
+initFit();
