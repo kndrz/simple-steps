@@ -9,7 +9,7 @@
 # - „Mac“: „Finder“ (veidas doko kairėje) › šoninėje juostoje „Downloads“ (macOS neturi lietuviškos sąsajos, todėl
 #   tekstas sako angliškai; meniu „Go“ › „Downloads“ – tip). „Windows“ be „Atsisiuntimai“ kairėje – „Šis kompiuteris“. „Chromebook“: paleidimo priemonė › „Files“ ›
 #   „My files“ › „Downloads“.
-# - Lietuviški „Apple“, „Google“ ir „Samsung“ žodžiai („Failai“, „Naršyti“, „Kategorijos“, „Atsisiuntimai“, „Mano failai“, „Data“, „Ištrinti“)
+# - Lietuviški „Apple“, „Google“ ir „Samsung“ žodžiai („Failai“, „Naršyti“, „Kategorijos“, „Atsisiuntimai“, „Mano failai“, „Data“; „Trinti“ – „Apple“ vadovas lietuviškai)
 #   paimti ne nuo tikro ekrano: todėl unverified.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/files/*.svg).
 id: 53-find-download
@@ -195,6 +195,6 @@ steps:
       src: media/shared/files/open-file-phone.svg
       alt: 'Telefone failų sąrašas. 1 – apibrėžta pirmoji eilutė. Dešinėje ji padidinta.'
     tip: Failų daug? Viršuje dešinėje paspauskite tris taškus ir pasirinkite „Data“ – naujausi bus viršuje.
-    warning: Failo nesisiuntėte ir nežinote, kas tai? Neatverkite. Palaikykite ant jo pirštą ir pasirinkite „Ištrinti“.
+    warning: Failo nesisiuntėte ir nežinote, kas tai? Neatverkite. Palaikykite ant jo pirštą ir pasirinkite „Trinti“.
 ---
 Jei aplankas „Atsisiuntimai“ bus tuščias, šiame įrenginyje dar nieko neatsisiuntėte. Kitą kartą atsisiuntę failą ieškokite jo čia.
