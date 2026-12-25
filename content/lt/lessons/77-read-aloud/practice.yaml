@@ -22,8 +22,8 @@ check:
   - question: Autobuse norite paklausyti laiško iš banko. Ką darote?
     answers:
       - text: Paleidžiu garsiai – niekas neklauso.
-        why: Šalia sėdintys išgirs viską. Prisijunkite ausines arba palaukite namų.
-      - text: Prisijungiu ausines ir tada paleidžiu.
+        why: Šalia sėdintys išgirs viską. Prijunkite ausines arba palaukite, kol grįšite namo.
+      - text: Prijungiu ausines ir tada paleidžiu.
         right: true
         why: Ausinėse laišką girdėsite tik jūs.
       - text: Paleidžiu, bet tyliau.

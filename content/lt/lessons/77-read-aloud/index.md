@@ -39,25 +39,25 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atverkite nustatymus. Viršuje paspauskite didinamąjį stiklą (1), parašykite „Teksto ištarimas“ ir atverkite pirmąją eilutę (2). Įjunkite „Teksto ištarimo spartusis klavišas“.
+    text: Atidarykite nustatymus. Viršuje paspauskite didinamąjį stiklą (1), parašykite „Teksto ištarimas“ ir atidarykite pirmąją eilutę (2). Įjunkite „Teksto ištarimo spartusis klavišas“.
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodžius, apibrėžta pirmoji rasta eilutė.'
-    tip: Telefonas klausia, ar leisti? Leiskite – kitaip jis negalės skaityti ekrano. Nerado? Atverkite „Pritaikomumas“ ir ieškokite ten. Telefonas angliškas? Ieškokite „Select to Speak“.
+    tip: Telefonas klausia, ar leisti? Leiskite – kitaip jis negalės skaityti ekrano. Neradote? Atidarykite „Pritaikomumas“ ir ieškokite ten. Telefonas anglų kalba? Ieškokite „Select to Speak“.
   - title: Įjunkite garsinį skaitymą
     kind: do
     only: [iphone]
     away: true
-    text: Atverkite nustatymus. Viršuje paspauskite paieškos laukelį (1) ir parašykite „Ekrano skaitymas“. Atverkite rastą eilutę ir įjunkite jungiklį (2).
+    text: Atidarykite nustatymus. Viršuje paspauskite paieškos laukelį (1) ir parašykite „Ekrano skaitymas“. Atidarykite rastą eilutę ir įjunkite jungiklį (2).
     image:
       src: media/shared/basics/speak-on-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis. 2 – kitame puslapyje apibrėžtas žalias įjungtas jungiklis.'
-    tip: Paieška nieko nerado? Atverkite „Prieinamumas“, tada „Skaitymas ir ištarimas“. Telefonas angliškas? Ieškokite „Speak Screen“.
+    tip: Paieška nieko nerado? Atidarykite „Prieinamumas“, tada „Skaitymas ir ištarimas“. Telefonas anglų kalba? Ieškokite „Speak Screen“.
   - title: Paklausykite teksto
     kind: do
     only: [android]
     away: true
-    text: Atverkite laišką ar naujieną. Apačioje dešinėje paspauskite mėlyną mygtuką su žmogumi (1). Paspauskite eilutę, nuo kurios skaityti, arba trikampį „Leisti“ (2).
+    text: Atidarykite laišką ar naujieną. Apačioje dešinėje paspauskite mėlyną mygtuką su žmogumi (1). Paspauskite eilutę, nuo kurios skaityti, arba trikampį „Leisti“ (2).
     image:
       src: media/shared/basics/speak-use-android.svg
       alt: 'Du „Android“ telefonai su tekstu. 1 – apačioje dešinėje apibrėžtas mėlynas apvalus mygtukas su žmogumi. 2 – juodame grotuve apibrėžtas baltas trikampis.'
@@ -66,7 +66,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atverkite laišką ar naujieną. Dviem pirštais nubraukite žemyn nuo pat ekrano viršaus (1). Telefonas ims skaityti. Sustabdyti – mažame grotuve pauzė (2).
+    text: Atidarykite laišką ar naujieną. Dviem pirštais nubraukite žemyn nuo pat ekrano viršaus (1). Telefonas ims skaityti. Sustabdysite mažame grotuve paspaudę pauzę (2).
     image:
       src: media/shared/basics/speak-use-iphone.svg
       alt: 'Du „iPhone“ telefonai su tekstu. 1 – du pirštai braukia žemyn nuo ekrano viršaus. 2 – mažame tamsiame grotuve apibrėžtas pauzės ženklas.'

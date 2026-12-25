@@ -12,7 +12,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/speak-*.svg, settings-search.svg).
 id: 77-read-aloud
 status: published
-translatedFrom: {lang: lt, source: "f8d32f9fce1a", practice: "33d5f4c419a4"}
+translatedFrom: {lang: lt, source: "abe984d9cfcf", practice: "f7245532bb09"}
 order: 305
 group: device
 reviewed: 2026-12-25
@@ -27,7 +27,7 @@ skills: {read-aloud: Turn on reading the screen aloud}
 platforms: [android, iphone]
 short:
   - In Settings, turn on reading aloud (Android, “Select to Speak”; iPhone, “Speak Screen”).
-  - On an Android phone, press the blue person button and tap the text.
+  - On an Android phone, press the blue person button and press the text.
   - On an iPhone, swipe down with two fingers from the top of the screen.
   - Too fast or too slow? Change the speed in the player.
 steps:
@@ -53,7 +53,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open a letter or a news story. At the bottom right, press the blue button with a person (1). Tap the line to start from, or the triangle, “Play” (2).
+    text: Open a letter or a news story. At the bottom right, press the blue button with a person (1). Press the line to start from, or the triangle, “Play” (2).
     image:
       src: media/shared/basics/speak-use-android.svg
       alt: 'Two Android phones with text. 1, at the bottom right, a blue round button with a person, outlined. 2, in a black player, a white triangle, outlined.'
