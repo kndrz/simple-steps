@@ -106,11 +106,13 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `lessons-check.ts` | `npm run lessons:check` | The lesson rules, errors and hints ([LESSONS.md](LESSONS.md#3-check-npm-run-lessonscheck)) |
 | `i18n-status.ts` | `npm run i18n:status` | What is translated, missing or outdated per language ([TRANSLATING.md](TRANSLATING.md)); `--strict` (in the gate) fails on a published translation without `translatedFrom`, on a stamp that names no version of its source or cannot be checked (no whole git history; `--allow-shallow`), and on an outdated lesson of the template language. Stamps are git blob ids of the source's files (`scripts/lib/lessons.ts`), so a rebase never breaks them |
 | `step-moves-order.ts` | `npm run step-moves:order -- --base HEAD^1` | On a pull request (CI): main's step moves (`src/lib/progress/moves.ts`) come first in the merged list, each unchanged; the unit test `step-moves-shipped.test.ts` can only compare them with its own list |
+| `changelog.ts` | `npm run changelog` | The changelog pieces in `changes/` ([changes/README.md](../changes/README.md)): checks them and shows Unreleased as it will read; `-- --release <x.y.z>` gathers them into `CHANGELOG.md` and deletes them |
 | `migrate.ts`, `migrations/` | `npm run migrate -- <name>` | One-time upgrades for forks and branches from before a change of the content model |
 | `lesson-sheet.mjs` | `npm run lesson:sheet -- <id>` | One lesson on one sheet (phone, light and dark), plus its review pack |
 | `lesson-review-prompt.md` | (copied by `lesson:sheet`) | The prompt for an AI reader of the rubric, layer B of the checks |
 | `steps-overview.mjs` | `node scripts/steps-overview.mjs` | Every step picture on one sheet, for reviewers |
 | `screenshots.mjs` | `npm run shots` | The pictures in `docs/screenshots/` |
+| `ux-walk.mjs` | `npm run ux:walk` | A new learner walks several lessons in a row on phones and a laptop; flags what single-page checks miss ([ux-audit-checklist.md](ux-audit-checklist.md)) |
 | `picture-marks.mjs` | `npm run marks` | Finds the marks on step pictures for the phone's bigger window around them: `capture/picture-marks.json` ([CAPTURE.md](CAPTURE.md#run)) |
 | `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, every email address with its Copy key, sitemap and robots |
 | `check-media.mjs` | `npm run check:media` | The size budget of pictures and clips |

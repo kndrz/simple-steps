@@ -298,19 +298,26 @@ test("an outside link in a lesson's text opens in a new tab, says so, and the le
   expect(page.url()).toBe(lesson);
 });
 
-test('on a laptop the words to copy fold to three lines, and Back / Next never cut a line of lines 3 and 4 or the cookie line', async ({
+test('on a laptop the words to copy fold to three lines; Back / Next never cut lines 3 and 4 or the cookie line, nor split one between its rows, on a laptop or a phone', async ({
   page,
 }, info) => {
-  // As a laptop: its own words in the way back (line 4), which a phone's are not.
-  test.skip(info.project.name !== 'desktop', 'a laptop');
-  const steps = openSteps().filter((s) => readFileSync(`dist/${s.path}index.html`, 'utf8').includes('class="open-then"'));
-  test.skip(!steps.length, 'no step has line 3');
-  test.setTimeout(60_000 + steps.length * 6_000);
+  // A laptop has its own words in the way back (line 4); a phone moves these lines too (round 9).
+  const laptop = info.project.name === 'desktop';
+  const steps = openSteps().filter((s) => /class="open-(then|cookies|back)"/.test(readFileSync(`dist/${s.path}index.html`, 'utf8')));
+  test.skip(!steps.length, 'no step has a line under its Open key');
+  const sizes = laptop
+    ? ([
+        [1366, 768],
+        [1280, 800],
+      ] as const)
+    : ([
+        [320, 568],
+        [360, 740],
+        [412, 915],
+      ] as const);
+  test.setTimeout(60_000 + steps.length * sizes.length * 3_000);
   const cut: string[] = [];
-  for (const [width, height] of [
-    [1366, 768],
-    [1280, 800],
-  ] as const) {
+  for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height });
     for (const s of steps) {
       await page.goto(s.path);
@@ -325,17 +332,25 @@ test('on a laptop the words to copy fold to three lines, and Back / Next never c
         const lines: string[] = [];
         for (const block of document.querySelectorAll('.open-site > :is(.open-then, .open-cookies, .open-back)')) {
           const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+          const rows: DOMRect[] = [];
           for (let node = walker.nextNode(); node; node = walker.nextNode()) {
             if (!node.textContent?.trim()) continue;
             const range = document.createRange();
             range.selectNodeContents(node);
-            for (const r of range.getClientRects())
+            for (const r of range.getClientRects()) {
+              if (r.height > 0) rows.push(r);
               if (r.height > 0 && r.top < edge - 0.5 && r.bottom > edge + 0.5) lines.push(node.textContent.trim().slice(0, 30));
+            }
           }
+          // A sentence is never split between its rows by the keys either (round 9, Lithuanian line 3).
+          const top = Math.min(...rows.map((r) => r.top));
+          const bottom = Math.max(...rows.map((r) => r.bottom));
+          if (rows.length && top < edge - 0.5 && bottom > edge + 0.5)
+            lines.push(`${block.textContent?.trim().slice(0, 30)} (split between rows)`);
         }
         return { folded, lines };
       });
-      if (!found.folded) cut.push(`${s.path} ${width}x${height}: the words to copy show more than three lines`);
+      if (laptop && !found.folded) cut.push(`${s.path} ${width}x${height}: the words to copy show more than three lines`);
       for (const line of found.lines) cut.push(`${s.path} ${width}x${height}: "${line}…" cut by Back / Next`);
     }
   }

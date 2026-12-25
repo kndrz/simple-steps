@@ -251,7 +251,10 @@ word next to them is the name.
 - Lesson name, "Step 3 of 8" with the stones under it (one row: fourteen stones fit at 360px), the
   step title, then the picture or video, the text, the warning, the "Help" fold and the "I did it"
   tick. The warning comes right after the text, before "Explain it simply": on a laptop its label
-  is on the first screen (round 4: at 1366 × 768 Back / Next ran through it). On a step with a
+  is on the first screen (round 4: at 1366 × 768 Back / Next ran through it). Line 3, the cookie
+  line and line 4 under an Open key are sentences: Back / Next never split one between its rows,
+  it is in sight whole or waits whole under them (round 9: a Lithuanian line 3 stopped at
+  "…spauskite **Įklijuoti**, tada"; `src/scripts/fit.ts`, `tests/e2e/open.spec.ts`). On a step with a
   Try it screen the screen takes the picture's place, right under the title, and the step's own
   picture (if any) follows the text: on a phone the thing to act on is on the first screen.
 - **One action on top, the rest in one fold** (council 2026-12-18, [decision 008](decisions/DECISIONS.md#008-less-reading-a-clear-win)).
@@ -585,7 +588,8 @@ twice as big the page may scroll, but the task is never under Back / Next. A sit
 lesson keeps the key "Start here", to the start question or the first lesson of the level path.
 Above the headline, one lesson may wait as a short link with its track's icon, "Jump straight in:
 Your first question to AI" (`featured:` in `site.config.yaml`, so a fork picks its own): for the
-visitor who came for that one thing, on the first screen of a phone (a test at 375 × 667). It is a
+visitor who came for that one thing, on the first screen of a phone (a test at 375 × 667); once the
+learner has begun any lesson it goes, and the giant key alone leads on (journey audit 2026-12-24). It is a
 plain bordered link, not a second amber key; on a short phone (up to 640px high: the first
 iPhone SE, a 320 × 612 one) it follows "Start here", which keeps the first screen. On a laptop
 the headline takes three lines in its column (sized by the column, never under 2rem), and on a

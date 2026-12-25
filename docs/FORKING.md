@@ -182,7 +182,7 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    ([LESSONS.md](LESSONS.md#levels-tracks-and-skills)).
 5. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
    other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
-   Lessons 1, 3, 16, 17, 18, 19, 20, 21 and 39 carry `unverified:`: their button names come from help pages,
+   Lessons 1, 3, 16, 17, 18, 19, 20, 21, 39 and 53 carry `unverified:`: their button names come from help pages,
    nobody signed up to write them. Check them on the real screen in your language and drop the line, or
    set `allowUnverified:` in `site.config.yaml` to your site's url (or `true`) to publish their
    steps with a note (`npm run setup` sets it to `false` for a new site; while it is, they show only
@@ -198,7 +198,8 @@ Home offers one lesson above its title, a short link for visitors who came for i
 `site.config.yaml` (upstream: lesson 5, a first question to AI; the link shows the lesson's
 title). Name another lesson, or leave the line out for none.
 
-Your own look, if you want one: the logo is `public/favicon.svg`, the colours are the role names in
+Your own look, if you want one: the logo is `public/favicon.svg` (the build draws the Home screen
+icons from it, and their name is `siteName`), the colours are the role names in
 `src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](DESIGN.md)). The drawings in
 `public/media/shared/` (this website's screen, passwords and scams, a generic AI app, a generic
 sign-up page, a generic browser, a messaging app on a phone, the screens of ChatGPT, Gemini, Claude
@@ -254,7 +255,9 @@ features:
 Pull upstream now and then (`git pull upstream main`; `gh repo fork` added the `upstream` remote,
 otherwise `git remote add upstream https://github.com/kndrz/simple-steps.git`), run
 `scripts/in-container.sh npm run gate`, and read
-[CHANGELOG.md](../CHANGELOG.md): **Changed** and **Removed** entries say what a fork must do.
+[CHANGELOG.md](../CHANGELOG.md) and, for what is not released yet, the files in
+[changes/](../changes/README.md) (`npm run changelog` shows them as one list): **Changed** and
+**Removed** entries say what a fork must do.
 `npm run i18n:status` then shows which of your translations are outdated because the English
 lesson changed. Your files (`site.config.yaml`, `content/es/`, `locales/es.json`) rarely conflict
 with ours.

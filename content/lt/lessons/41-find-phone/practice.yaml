@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 41 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys paiešką įjungia savo telefone (2–5 žingsniai).
+check:
+  - question: Kada geriausia įjungti telefono paiešką?
+    answers:
+      - text: Dabar, kol telefonas rankoje.
+        right: true
+        why: Pamestame telefone jos įjungti jau nebeišeis.
+      - text: Kai telefoną pamesiu.
+        why: Tada telefono rankoje nebus. Įjunkite iš anksto.
+      - text: Kai pirksiu naują telefoną.
+        why: Pamesti galima ir šį. Įjunkite dabar.
+  - question: Telefonas dingo namuose, bet nežinote kur. Ką darote?
+    answers:
+      - text: Paieškos svetainėje paleidžiu garsą.
+        right: true
+        why: Telefonas suskambės, net jei garsas išjungtas.
+      - text: Iškart perku naują telefoną.
+        why: Pirma pabandykite jį rasti. Dažnai jis visai šalia.
+      - text: Laukiu, kol kas nors man paskambins.
+        why: Galima ilgai laukti. Priverskite jį suskambėti patys.
+  - question: Telefono paieškos svetainė prašo prisijungti. Kokia paskyra?
+    answers:
+      - text: Bet kuri el. pašto paskyra.
+        why: Tinka tik ta, prie kurios prijungtas pamestas telefonas.
+      - text: Ta, kuri yra pamestame telefone.
+        right: true
+        why: Tik ji mato jūsų telefoną žemėlapyje.
+      - text: Jokios, svetainė telefoną ras pati.
+        why: Be prisijungimo jūsų telefono niekas nemato. Taip ir turi būti.

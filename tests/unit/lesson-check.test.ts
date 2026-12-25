@@ -1683,3 +1683,29 @@ describe('the lesson pattern on the first screen (rules do-step, there)', () => 
     expect(spec).toContain(`const DO_TEXT = ${DO_TEXT};`);
   });
 });
+
+describe('answers that give themselves away (answerTells)', () => {
+  it('flags a right answer much longer than every wrong one, and one that alone names a key in bold', async () => {
+    const { answerTells } = await import('../../src/lib/lesson-check');
+    const long = answerTells([
+      { text: 'I ask which clause says so, and find that clause in the contract.', right: true },
+      { text: 'I ask: “Are you sure?”' },
+      { text: 'I believe it.' },
+    ]);
+    expect(long).toHaveLength(1);
+    expect(long[0]).toMatch(/^the right answer has 65 characters, the longest wrong one 22/);
+    const bold = answerTells([{ text: 'Press **Next**.', right: true }, { text: 'Wait a minute.' }, { text: 'Close it.' }]);
+    expect(bold).toEqual([expect.stringMatching(/^only the right answer names a key in \*\*bold\*\*/)]);
+  });
+
+  it('passes even answers, a wrong one with its own key, and questions with two right answers', async () => {
+    const { answerTells } = await import('../../src/lib/lesson-check');
+    expect(answerTells([{ text: 'Press **Next**.', right: true }, { text: 'Press **Back**.' }])).toEqual([]);
+    expect(
+      answerTells([{ text: 'Look in Spam, then ask for a new code.', right: true }, { text: 'Type the code from an older email.' }]),
+    ).toEqual([]);
+    expect(
+      answerTells([{ text: 'A long right answer, one of two.', right: true }, { text: 'Also right.', right: true }, { text: 'No.' }]),
+    ).toEqual([]);
+  });
+});

@@ -7,16 +7,19 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
+### Added
+- Lesson 44 (scan a QR code) read on a computer shows a real QR code to practise on (`practiceCode: true` of a step, `player.practiceCode`): it opens the lesson's next step on the site's own address, so a fork's code points at its own domain. A phone doesn't see it.
+
 ### Changed
-- **The step's picture on a phone stays put** (review of the player round): it no longer jumps while the page is scrolled (a phone's bar sliding away), the focus stays on its key when it moves, and the words and picture show only once it is placed. On a phone the Open key's lines 3 and 4 stay with their key. On a computer a phone-only step's Open key is plain and no longer describes itself with the hidden phone ways.
+- Every lesson that asks the device first now says "Done" on its page once finished, above the device question, and no longer "You were here last time".
+- On a computer, a task done on a phone (lesson 4 step 4) shows no "Keep this lesson open" card and no help on switching tabs.
+- Short names and addresses joined by a hyphen or a dot ("Smart-ID", "chatgpt.com" on the Open key) move to the next line whole instead of splitting.
+- A phone lesson read on a computer: "Do this on your phone" now also opens the steps of the phone paths (`/android/`, `/iphone/`, lessons 33 and 34), and the phone's way back from another app stays off a computer's screen. Lesson 35 step 2 says to write the question on the phone, and a computer shows no Copy key there.
+- English lesson 32: the steps after the Google search name the clinic's tab (`inTab:` now works for another site's tab too), and "Tab gone?" still opens Google.
 - Under a lesson step the footer starts further down, so its language links no longer sit right under Back / Next.
 - Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
+- Check yourself answers no longer give themselves away: in 36 questions the right answer was much longer than the wrong ones, and in 6 it was the only one naming a button. The answers are rewritten in Lithuanian and English, and `lessons:check` now hints at both (`answerTells`).
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
-- **The come-back card on a 320px phone** (review of PR 171): its icon in the words' line and its two keys in one row (a key's words may take two lines), 155px instead of 250px, so the step's first line stays above Back / Next with the card open.
-- **After Copy on a phone, the Open key, line 3 and the way back read as one** (review of PR 164): the room the first screen's fit left over their lines goes as they come into sight (`src/scripts/fit.ts` › showAboveKeys); checked at 390 × 844 too.
-- **Lines 3 and 4 under the Open key whole on a laptop** (round 13, 1366 × 768: lesson 8's "4. Back to the lesson" stood under Back / Next, lesson 11's line 3 lost its end): when they would wait under the keys, the cookie line moves after them and the lines stand closer (`src/scripts/fit.ts`, `is-open-tight`).
-- **A phone step that opens a website, read on a computer** (lessons 6 and 8, step 2: ChatGPT on the phone): it opens with "Do this on your phone", as lesson 24's steps do, and the way back under the Open key says the phone's ways only, so a computer is no longer told to press the lesson's tab at the top of the window.
-- **The step's picture on a phone's first screen** (beginner walk, round 7a): the picture the step's numbers point at moves right after the step's words (before Copy / Open), or under the title when it only fits there, and gets just small enough to stand whole above Back / Next with the first line of the words and the amber key (`src/scripts/fit.ts` › placePicture; `tests/e2e/picture.spec.ts`). Tablets, laptops and pages without JavaScript keep the order.
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
 - **Lesson 22** also recognises ads grouped under one label above several results (Google's "Sponsored
   results"), and **lesson 21** says where Chrome's AI settings are, so it still fits when Chrome renames them.
@@ -75,6 +78,13 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- A site icon added to the Home screen carries the site's name in the learner's language and the
+  site's own icon, and opens the page that was added: a web app manifest per language
+  (`site-<lang>.webmanifest`, from `siteName` and `basePath`) and an iPhone icon
+  (`apple-touch-icon.png`), drawn at build time from `public/favicon.svg`. On Android it opens in
+  the browser as any link does. On an iPhone (iOS 26) it opens as a web app with storage of its
+  own unless the learner switches off "Open as Web App".
+- A new lesson brings its new skill itself: `skills: {set-alarm: Set an alarm on the phone}` under `teaches:` in its front matter, in every language. A lesson pull request no longer edits `content/skills.yaml`, the `skills.yaml` name files, the upgrade tables in `scripts/migrations/`, the curriculum test or the README, which no longer counts the lessons.
 - **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
   camera at the code, read the address in the link, and only then open it; a code on a street machine
   that asks for your card is a scam sign. Three steps, three minutes, three check questions. New skill
@@ -104,9 +114,14 @@ forks should read **Changed** and **Removed** before pulling).
   delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
+- Line 3, the cookie line and line 4 under an Open key are never split between rows by Back / Next, on a laptop or
+  a phone: a line that would be split waits whole under the keys (lessons 11, 12, 26, 28 and 38).
+- Lesson 25's last computer step says how to select with the mouse and copy with Ctrl and C, as steps 2 and 3 do.
 - Lessons 26, 28 and 38 on the smallest phone (320×568): the Copy key is in sight above Back / Next again. How to
   paste moved into line 3 under the Open key, and in lesson 38 the address check moved to the tip.
 - Lesson 38 step 2 on a laptop (1366×768): line 3 and the way back fit above Back / Next. The Mac's Cmd key moved to the tip.
+- Lesson 38 step 2 on a 1280×720 laptop: the way back fits above Back / Next too. The question to copy is one line
+  shorter ("Is this shop real?" in front of the shop's words).
 - On a step that asks for the device (a step's address with no device in it, such as lesson 5 step 2),
   **Stuck?** › **How do I take a screenshot?** opens the screenshot lesson for the learner's device and its
   end leads back to that step, as on any other step; it used to open the lesson's first page with no way
@@ -264,10 +279,6 @@ forks should read **Changed** and **Removed** before pulling).
   Android and iPhone): where the name and password are, open the Wi-Fi list, join, see the sign. New
   skills `photo-backup` and `connect-wifi`; new wordless drawings in `media/shared/backup/` and
   `media/shared/wifi/`. Forks: translate the two lessons and the two skill names.
-- **`lessons:check` hints for a phone's first screen** (docs/LESSONS.md, "Three rules for
-  authors"): `do-step`, a Do step's text over 100 characters before Copy, the Open key or the box;
-  `there`, a line 3 over 90 characters as read. Hints, not errors, while the lessons are
-  reworked.
 - **Lesson 31: take a screenshot** (level Start, all four devices). Two steps: take one of this
   very page, then see it on the page: a new box, `proof: true`, shows the picture the learner picks
   or pastes, read in the browser only, never sent. Lessons 26 and 28 send learners there by a detour;
@@ -1481,26 +1492,6 @@ forks should read **Changed** and **Removed** before pulling).
   is deleted.") is blue, not the red that means careful.
 - A compare list with a long web address no longer scrolls sideways when the text is twice as big.
 - The screenshot in a worked example no longer loads late and pushes the words below it down.
-- **The lesson player after the live review of 2026-12-24.** After **Copy** the step scrolls so
-  the Open key, line 3 (what to do there) and line 4 (the way back) stand above Back / Next on a
-  phone: at 360 × 640 they were under them, and learners left without reading them. The step's
-  own action (the Do block: Copy, Open, the box, the screenshot to pick) is never moved down under
-  Back / Next any more: moved whole out of sight the step looked finished; cut by the keys it says
-  there is more.
-  "Stuck?" has its key back to the step, **✕ Back to the step**, at the top of the sheet, pinned
-  there while it scrolls (it was at the end, three screens down on a phone).
-  The test after a lesson's steps opens in the player's frame, as its last stone: the top bar with
-  Lessons and "Stuck?", the stones, **Back** to the last step (on the learner's device) and
-  "Press an answer." over the questions. Its key, **Finish the lesson**, turns amber only once
-  every question has an answer opened: amber from the start, it let learners skip the test.
-  Its Back and Finish, stuck to the bottom, never cut an answer in two (very big text).
-  Lessons 26 and 31 end with the test: their task on your own after it is gone.
-- A tall sheet in the middle of a tablet's screen (a home-screen web app) no longer starts under
-  the clock: it keeps the clock's room above and below it, and with it the key pinned to its top.
-- **After the beginner walkthrough of 2026-12-24 (round 3).** A lesson's first page says the cookie
-  window's key once: the Open key under the short version no longer repeats what its lines say
-  (lessons 16 and 22). The test page's stones go green on the steps to read once seen, as the
-  steps' stones do.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag
