@@ -15,7 +15,7 @@ status: published
 order: 299
 group: device
 reviewed: 2026-12-25
-unverified: "Pokalbių programėlių ekranai nubraižyti bendrai, ne pagal vieną programėlę; „WhatsApp“ ir „Messenger“ eiga nematyta tikrame telefone"
+unverified: "Pokalbių programėlių ekranai nubraižyti bendrai, ne pagal vieną programėlę; nė vienos programėlės eiga nematyta tikrame telefone – remiamasi „Viber“ ir „WhatsApp“ pagalbos puslapiais"
 title: Nusiųskite balso žinutę
 summary: Rašyti ilga? Pasakykite žinutę balsu – artimasis ją išklausys, kai jam patogu.
 minutes: 3
@@ -33,7 +33,7 @@ steps:
   - title: Raskite mikrofoną
     kind: do
     away: true
-    text: Atverkite programėlę, kurioje rašote artimiesiems, ir pokalbį su žmogumi. Laukelio gale raskite mikrofono ženklą (1).
+    text: Atverkite programėlę, kurioje rašote artimiesiems, ir pokalbį su žmogumi. Laukelio gale ar šalia jo raskite mikrofono ženklą (1).
     image:
       src: media/shared/basics/voice-mic.svg
       alt: Pokalbis telefone. 1 – apačioje, laukelio gale, apibrėžtas mėlynas mygtukas su mikrofonu.
@@ -45,7 +45,7 @@ steps:
     image:
       src: media/shared/basics/voice-hold.svg
       alt: 'Du telefonai. 1 – pirštas laiko raudoną mikrofono mygtuką, kairėje – raudonas taškas ir rodyklė į kairę. 2 – pokalbyje apibrėžta mėlyna žinutė su garso bangelėmis.'
-    tip: Persigalvojote? Nepaleisdami nuslinkite pirštu į kairę – įrašas išsitrins. „Messenger“ įrašas prasideda vos paspaudus? Kalbėkite, tada paspauskite siuntimo rodyklę.
+    tip: Persigalvojote? Nepaleisdami nuslinkite pirštu į kairę – įrašas išsitrins. „Messenger“ įrašas prasideda vos paspaudus? Kalbėkite, tada paspauskite siuntimo rodyklę. Persigalvojote – paspauskite šiukšliadėžę.
   - title: Ilga žinutė – be rankų
     kind: do
     away: true

@@ -12,11 +12,11 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/voice-*.svg).
 id: 70-voice-message
 status: published
-translatedFrom: {lang: lt, source: "b09fd65316a2", practice: "a918d2e23e50"}
+translatedFrom: {lang: lt, source: "2bda4694f1f6", practice: "a918d2e23e50"}
 order: 299
 group: device
 reviewed: 2026-12-25
-unverified: "The chat apps' screens are drawn in general, after no one app; WhatsApp's and Messenger's flow was not seen on a real phone"
+unverified: "The chat apps' screens are drawn in general, after no one app; no app's flow was seen on a real phone, the steps follow Viber's and WhatsApp's help pages"
 title: Send a voice message
 summary: Typing takes long? Say your message out loud, and the other person listens when it suits them.
 minutes: 3
@@ -34,7 +34,7 @@ steps:
   - title: Find the microphone
     kind: do
     away: true
-    text: Open the app you use to write to people close to you, and the chat with one of them. At the end of the text box, find the microphone sign (1).
+    text: Open the app you use to write to people close to you, and the chat with one of them. At the end of the text box, or next to it, find the microphone sign (1).
     image:
       src: media/shared/basics/voice-mic.svg
       alt: A chat on a phone. 1, at the bottom, at the end of the text box, a blue button with a microphone, outlined.
@@ -46,7 +46,7 @@ steps:
     image:
       src: media/shared/basics/voice-hold.svg
       alt: 'Two phones. 1, a finger holds the red microphone button; to its left, a red dot and an arrow pointing left. 2, in the chat, a blue message with sound waves, outlined.'
-    tip: Changed your mind? Without letting go, slide your finger left, and the recording is deleted. In Messenger, recording starts as soon as you press? Talk, then press the send arrow.
+    tip: Changed your mind? Without letting go, slide your finger left, and the recording is deleted. In Messenger, recording starts as soon as you press? Talk, then press the send arrow. Changed your mind? Press the bin.
   - title: A long message, hands-free
     kind: do
     away: true
