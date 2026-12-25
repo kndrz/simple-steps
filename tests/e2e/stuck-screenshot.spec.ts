@@ -4,8 +4,9 @@
  * to the very step the learner left (src/scripts/detour.ts). Opened on its own, that lesson ends as
  * usual; with storage switched off the key still opens it, without the way back.
  */
+import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
-import { config, openStuck, tIn } from './helpers';
+import { agents, builtPages, config, openStuck, tIn } from './helpers';
 
 const shot = config.askAi?.lesson;
 /** A step with no `detour:` of its own, in each language: the sheet's key is the only one (lesson 12's paste step, a phone's). */
@@ -13,6 +14,18 @@ const STEP = 'lessons/12-scam-check/android/2/';
 const prefix = (lang: string) => (lang === config.defaultLocale ? '' : `${lang}/`);
 const langs = [config.defaultLocale, ...(config.locales as string[]).filter((l) => l !== config.defaultLocale && l === 'en')];
 const kept = () => Object.keys(sessionStorage).filter((k) => k.endsWith(':detour'));
+/**
+ * A step's address with no device in it, where the lesson asks for the device
+ * (src/components/DeviceQuestion.astro): a step of its lesson, with "Stuck?" too. Walk round 14
+ * (lesson 5 step 2): its "How do I take a screenshot?" opened the screenshot lesson's first page and
+ * kept nothing, so its end had no way back, and the line above it was Android's on every device.
+ */
+const asksDevice = (lang: string) =>
+  builtPages().find((p) => {
+    if (!p.startsWith(`${prefix(lang)}lessons/`) || !/\/lessons\/[^/]+\/\d+\/$/.test(`/${p}`) || p.includes(`/${shot}/`)) return false;
+    const html = readFileSync(`dist/${p}index.html`, 'utf8');
+    return html.includes('data-device-question') && html.includes('data-detour=');
+  });
 /**
  * The screenshot lesson's steps on the test's device: Pixel 7 is Android; Desktop Chrome on Linux
  * names no device, so Windows' steps (its own "see your screenshot", step 6).
@@ -71,6 +84,49 @@ for (const lang of langs) {
     await expect.poll(() => page.evaluate(kept)).toEqual([]);
   });
 }
+
+for (const lang of langs) {
+  test(`${lang}: on a step that asks for the device, "Stuck?" opens the screenshot lesson for this device, and its last key goes back to that step`, async ({
+    page,
+  }, info) => {
+    const step = asksDevice(lang);
+    test.skip(!step, 'no lesson asks for the device on a step');
+    const { device, first, last } = deviceOf(info.project.name);
+    const lessonAt = (n: number) => `${prefix(lang)}lessons/${shot}/${device}/${n}/`;
+    await page.goto(step!);
+    const n = Number((await page.locator('.step-count').innerText()).match(/\d+/)![0]);
+    await (await shotKey(page, lang)).click();
+    await expect(page).toHaveURL(new RegExp(`/${shot}/`));
+    if (info.project.name === 'phone') await expect(page).toHaveURL(new RegExp(`${lessonAt(first)}$`));
+    else await page.goto(lessonAt(first)); // no device in the browser's name: the lesson asks, the learner picks
+    await expect(page.locator('[data-detour-back]').first()).toBeVisible();
+    await page.goto(lessonAt(last));
+    const next = page.locator('.player-nav [rel="next"]');
+    await expect(next).toHaveText(tIn(lang)('player.detourDone', { n }));
+    await next.click();
+    await expect(page).toHaveURL(new RegExp(`${step}$`));
+    const t = tIn(lang);
+    await expect(page.locator('[data-detour-home="help"]')).toHaveText(t('player.detourHomeHelp', { stuck: t('help.open') }));
+    await expect.poll(() => page.evaluate(kept)).toEqual([]);
+  });
+}
+
+test('on a step that asks for the device, the screenshot line in "Stuck?" is the browser\'s device\'s', async ({ browser, page }, info) => {
+  const step = asksDevice(config.defaultLocale);
+  test.skip(!step, 'no lesson asks for the device on a step');
+  const shown = async (p: Page) => {
+    await p.goto(step!);
+    await openStuck(p);
+    return p
+      .locator('[data-help] .help-shot-how > [data-for]:visible')
+      .evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.for));
+  };
+  // Pixel 7: Android; Desktop Chrome: a computer; and an iPhone.
+  expect(await shown(page)).toEqual([info.project.name === 'phone' ? 'android' : 'computer']);
+  const iphone = await browser.newContext({ userAgent: agents.iphone });
+  expect(await shown(await iphone.newPage())).toEqual(['iphone']);
+  await iphone.close();
+});
 
 test('the screenshot lesson opened on its own ends as usual, with no way back and no key to itself', async ({ page }, info) => {
   const { device, first, last } = deviceOf(info.project.name);
