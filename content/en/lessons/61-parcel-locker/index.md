@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/parcel/*.svg).
 id: 61-parcel-locker
 status: published
-translatedFrom: {lang: lt, source: "549424cedce2", practice: "bd998181f532"}
+translatedFrom: {lang: lt, source: "8c9592fe01f0", practice: "bd998181f532"}
 order: 160
 group: life
 reviewed: 2026-12-25
@@ -50,6 +50,7 @@ steps:
   - title: Find the code
     kind: do
     away: true
+    sensitive: true
     text: |
       Open your messages or email. The message from the delivery company has the locker's address and the code (1). Take your phone to that locker.
     image:
@@ -61,6 +62,7 @@ steps:
   - title: Open the door
     kind: do
     away: none
+    sensitive: true
     text: |
       At the locker, press the key to collect a parcel (1). Type the code from the message (2). A door opens: take the parcel and close the door.
     image:
