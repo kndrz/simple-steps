@@ -10,6 +10,7 @@ summary: Kaip sugalvoti slaptažodį, kurį sunku atspėti ir lengva prisiminti,
 minutes: 5
 recipe: stay-safe
 level: everyday
+sensitive: true
 teaches: [strong-password]
 # Facts checked 2026-12-14:
 # - Three random words, long beats complex: UK NCSC, https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words

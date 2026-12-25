@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 66 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys kalba į savo telefono klaviatūrą (2–4 žingsniai).
+check:
+  - question: Pasakėte „Būsiu namie septintą“, o telefonas užrašė „Būsiu mamai septintą“. Ką darote?
+    answers:
+      - text: Siunčiu taip. Supras.
+        why: Gali ir nesuprasti. Prieš siųsdami pataisykite žodį.
+      - text: Pataisau tą žodį ir siunčiu.
+        right: true
+        why: Telefonas kartais nugirsta ne tą žodį. Užtenka pataisyti vieną.
+      - text: Ištrinu viską ir rašau ranka.
+        why: Nereikia. Pataisykite tik neteisingą žodį.
+  - question: Paspaudėte mikrofoną pirmą kartą, ir telefonas klausia, ar leisti naudotis mikrofonu. Ką darote?
+    answers:
+      - text: Leidžiu.
+        right: true
+        why: Be mikrofono telefonas negirdi, ką sakote. Leidimą galima atšaukti nustatymuose.
+      - text: Neleidžiu ir kalbu garsiau.
+        why: Neleidus telefonas negirdi, kad ir kaip garsiai kalbėtumėte.
+      - text: Uždarau programėlę.
+        why: Nereikia. Leiskite naudotis mikrofonu ir kalbėkite.
+  - question: Kalbate, bet žodžiai laukelyje atsiranda pusiau suprasti, su klaidomis. Kas padės?
+    answers:
+      - text: Kalbu greičiau, kad spėčiau.
+        why: Greitai kalbant klaidų tik daugės.
+      - text: Kalbu ramiai ir aiškiai.
+        right: true
+        why: Telefonas geriausiai supranta ramią, aiškią kalbą, kai aplink tylu.
+      - text: Laikau telefoną kuo toliau.
+        why: Toli telefonas girdi prasčiau. Laikykite jį kaip kalbėdami telefonu.

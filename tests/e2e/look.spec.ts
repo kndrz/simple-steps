@@ -637,7 +637,10 @@ test("a laptop: a step's warning starts above Back / Next, its label whole", asy
         await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
       });
       const where = await page.evaluate(() => {
-        const label = document.querySelector(':is(.player-say, .player-body) > .note-warning .note-label')!.getBoundingClientRect();
+        // The step's own warning; "Stuck?" holds one of its own on a step with a secret (.help-secret).
+        const own = document.querySelector(':is(.player-say, .player-body) > .note-warning .note-label');
+        if (!own) return '';
+        const label = own.getBoundingClientRect();
         const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
         return label.bottom <= keys + 0.5
           ? ''
