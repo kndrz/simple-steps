@@ -1102,3 +1102,152 @@
     padding-inline: 0.5rem;
   }
 }
+
+/* ---- tabs: a browser's tabs and the way between them (src/components/practice/TabsScreen.astro) ---- */
+/* The tabs key or ⋯ stays on the address's right on every phone, as the words say ("right of the
+   address", "bottom right"): one row, the address shrinks (it wraps after a dot, the <wbr> of
+   TabsScreen.astro). */
+.try-tab-page .try-bar {
+  flex-wrap: nowrap;
+}
+.try-tab-page .try-bar .try-field {
+  order: 0;
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* Text twice as big on a small phone: the address has a row of its own, the key under it on the right. */
+@container (max-width: 10rem) {
+  .try-tab-page .try-bar {
+    flex-wrap: wrap;
+  }
+  .try-tab-page .try-bar .try-field {
+    flex-basis: 100%;
+  }
+  .try-tab-page .try-bar .try-part {
+    margin-inline-start: auto;
+  }
+}
+/* Very big text: an icon goes above its name rather than break the name (look: no short word in two). */
+.try-part.try-tab,
+.try-part.try-menu-row,
+.try-tab-card-head,
+.try-tab-body .try-page-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em;
+}
+.try-tab-strip {
+  display: flex;
+  flex-wrap: wrap; /* very big text: the tabs take two rows rather than cut a name */
+  gap: var(--s-1);
+  padding: var(--s-2) var(--s-2) 0;
+  border-bottom: var(--bw) solid var(--line-strong);
+  background: var(--sunken);
+}
+.try-part.try-tab {
+  flex: 1 1 7rem;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.35rem 0.7rem;
+  border: var(--bw) solid var(--line-strong);
+  border-bottom: 0;
+  border-radius: var(--r-2) var(--r-2) 0 0;
+  background: var(--sunken);
+  color: var(--ink-soft);
+}
+/* The tab on view looks joined to its page, as a real one does (try-it.ts sets is-open). */
+.try-part.try-tab.is-open {
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+}
+.try-tab-icon {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.try-tab-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.try-page.try-tab-page {
+  padding: 0;
+}
+.try-tab-body {
+  padding: var(--s-4);
+}
+.try-tab-body .try-page-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.try-tab-body .try-page-title .try-tab-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+.try-bar-bottom {
+  border-top: var(--bw) solid var(--line);
+  border-bottom: 0;
+}
+/* A phone's tabs key: a square with rounded corners (the number of tabs is left out: it read as a
+   second number beside a marker in lesson 0's drawings). */
+.try-tabs-square {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 0.17rem solid currentColor;
+  border-radius: 0.3rem;
+}
+.try-tabs-menu {
+  display: grid;
+  justify-items: end;
+  padding: var(--s-6) var(--s-2) var(--s-3);
+}
+.try-part.try-menu-row {
+  width: min(100%, 16rem);
+  min-height: 3rem;
+  padding: 0.4rem 0.9rem;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-2);
+  background: var(--paper);
+}
+.try-tab-cards {
+  display: grid;
+  /* Side by side as on a phone; one under the other when the text is very big. */
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  gap: var(--s-3);
+  margin: 0;
+  padding: var(--s-3) 0;
+  list-style: none;
+}
+.try-part.try-tab-card {
+  display: grid;
+  align-content: start;
+  gap: 0;
+  width: 100%;
+  min-height: 9rem;
+  padding: 0;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-2);
+  background: var(--paper);
+  overflow: hidden;
+}
+.try-tab-card-head {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.4rem 0.5rem;
+  background: var(--sunken);
+  font-weight: 700;
+}
+.try-tab-card-page {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.85em;
+}

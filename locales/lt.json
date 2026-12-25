@@ -323,12 +323,14 @@
       "phone-home": "telefono pradžios ekranas",
       "settings": "nustatymai",
       "messages": "žinučių programėlė",
-      "ask-ai": "kino svetainė ir pokalbis su DI"
+      "ask-ai": "kino svetainė ir pokalbis su DI",
+      "tabs": "naršyklė su dviem skirtukais"
     },
     "parts": {
       "back": "Atgal",
       "reload": "Įkelti iš naujo",
       "menu": "Meniu",
+      "tabs": "Skirtukai",
       "address": "Adreso eilutė",
       "searchBox": "Paieškos laukelis",
       "on": "Įjungta",
