@@ -25,8 +25,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - '{{#if countrySites.publicTv.url}}Open {{countrySites.publicTv.name}}, the public broadcaster''s video site.{{else}}Open the public broadcaster''s video site.{{/if}}'
   - Press the magnifying glass and type the show's name.
-  - Press the triangle, then the four corners, and the picture fills the screen.
-  - The site is free; it asks for no card.
+  - Press the triangle, then press the four corners, and the picture fills the screen.
+  - The site is free and doesn't ask for a card.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   step 3 tip: the name of the schedule in the broadcaster's menu
@@ -39,7 +39,7 @@ steps:
     image:
       src: media/shared/tv/tv-search.svg
       alt: 'Two screens of a video site. 1, at the top right, a magnifying glass, outlined. 2, under the search box, the first show with a triangle, outlined.'
-    tip: Most often you need not sign in. You also find the list of shows in the menu.
+    tip: Usually you don't need to sign in. The menu also lists all the shows.
   - title: Play it and make it bigger
     kind: do
     text: Press the triangle on the picture (1). To fill the screen, press the four corners at the bottom right (2).
