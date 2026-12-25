@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 81 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame telefone.
+check:
+  - question: Draugas posėdyje ir negali kalbėti. Norite pranešti, kad vėluosite. Ką darote?
+    answers:
+      - text: Skambinu tol, kol atsilieps.
+        why: Posėdyje jis neatsilieps. Parašykite žinutę – perskaitys, kai galės.
+      - text: Parašau trumpą žinutę.
+        right: true
+        why: Žinutė nieko netrukdo, o jis sužinos, kai pažiūrės į telefoną.
+      - text: Nieko nedarau.
+        why: Jis lauks ir nerims. Parašykite trumpą žinutę.
+  - question: Parašėte žinutę, bet ji vis dar laukelyje. Ko trūksta?
+    answers:
+      - text: Paspausti rodyklę šalia laukelio.
+        right: true
+        why: Tik paspaudus rodyklę žinutė išsiunčiama.
+      - text: Palaukti, kol išsiųs pati.
+        why: Pati neišsiųs. Paspauskite rodyklę.
+      - text: Išjungti ir įjungti telefoną.
+        why: Nereikia. Paspauskite rodyklę šalia laukelio.
+  - question: Nežinomas numeris rašo „Jūsų siuntinys sulaikytas, sumokėkite“ ir duoda nuorodą. Ką darote?
+    answers:
+      - text: Paspaudžiu nuorodą ir sumoku.
+        why: Tai dažna sukčių žinutė. Nespauskite nuorodos.
+      - text: Atsakau, kad nieko nelaukiu.
+        why: Atsakymas parodo, kad numeris tikras. Geriau nieko nedarykite.
+      - text: Nespaudžiu ir neatsakau.
+        right: true
+        why: Siuntinį pasitikrinkite tik per siuntų bendrovės programėlę ar svetainę.
