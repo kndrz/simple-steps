@@ -517,14 +517,16 @@ every language). On a phone a giant key's words are 27px and closer to its sides
 by step" takes two lines, not three (a test); the topic and the level above the title are 48px
 rows. Under it the minutes and the number of steps, then the small print: a lesson for
 some devices only says so ("For: Windows, Mac, or Chromebook", the names from the locale, joined the
-way the language joins "or"; "Steps for: iPhone" on a device's own page) and "Not yet checked on a
-real screen" (`unverified:`). Then the **short version**: 3 to 5 lines on a plain sheet (a thin grey
+way the language joins "or"; "Steps for: iPhone" on a device's own page). Then the **short version**: 3 to 5 lines on a plain sheet (a thin grey
 line around it, so it does not look like a key), marked with the `clipboard-list` icon and "The main
 points in half a minute" (with the lesson's own "Open chatgpt.com" key at its foot when it has
 `open:`, and "Explain it simply", one press away). Under it the intro, then **"Good to know
 first"**: the lessons that teach what this one builds on, each a plain link with the skill it is
 there for in grey under it. A suggestion, never a lock and never a warning; the giant key above
-still starts at once. Nothing to suggest: no block. Then the list of steps. On a laptop (from 992px)
+still starts at once. Nothing to suggest: no block. Then the list of steps, and under it "Not yet
+checked on a real screen" (`unverified:`), last: read first under Start (and under Done) it sounded
+like a warning about the lesson (round 17 walk, lessons 01, 03 and 39). A finished lesson hides it
+(`tests/e2e/progress.spec.ts`). On a laptop (from 992px)
 the title runs across the top and the list of steps ("What you will do") stands right of the giant
 key and the short version, with a thin line beside it, so the first screen holds the whole lesson
 and no half of it stands empty (`tests/e2e/look.spec.ts`). A lesson whose steps are not written yet

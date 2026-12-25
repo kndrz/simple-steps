@@ -80,6 +80,12 @@ const links = Object.keys(variants ?? {}).map((d) => ({ device: d, href: deviceH
 // On the question, the number of steps only when it is the same on every device.
 const counts = new Set(Object.values(variants ?? {}).map((l) => l.length));
 const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : list.length;
+/**
+ * "Not checked on a real screen yet" (`unverified:`): after the lesson's content, under "What you
+ * will do" (round 17 walk: as the first thing under Start, and under Done, it read as a warning
+ * about the lesson). Hidden once the lesson is finished (src/scripts/cover.ts).
+ */
+const unverified = Boolean(lesson.data.unverified);
 ---
 <Base
   lang={lang}
@@ -200,6 +206,8 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
           </>
         )
       }
+      {/* Without the list of steps (the device question, a draft): the note ends the page. */}
+      {unverified && (draft || picker) && <p class="note cover-unverified" lang={labelLang} data-unverified-note>{t('lessons.unverified')}</p>}
     </div>
     {
       !draft && !picker && (
@@ -208,6 +216,7 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
           <ol class="step-list">
             {list.map((n) => <li>{f(steps[n - 1]?.title ?? '')}</li>)}
           </ol>
+          {unverified && <p class="note cover-unverified" lang={labelLang} data-unverified-note>{t('lessons.unverified')}</p>}
         </section>
       )
     }
