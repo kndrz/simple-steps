@@ -6,7 +6,8 @@ import { parseConfig } from '../../src/lib/config';
 import { localeFiles, templateContext } from '../../src/lib/i18n';
 import { groupsSchema, lessonSchema, levelsSchema, pageSchema, skillNamesSchema, skillsSchema } from '../../src/lib/schema';
 import { renderTemplate } from '../../src/lib/template';
-import { lessonFile, lessonIds, practiceFile } from '../../scripts/lib/lessons';
+import { lessonFile, lessonIds, practiceFile, readLesson } from '../../scripts/lib/lessons';
+import { allSkillNames, allSkills } from '../../src/lib/curriculum';
 import { countryWordsIn, foreignFirst, isNationalHost, metaWordList, TEMPLATE_TEXT } from '../../src/lib/lesson-check';
 import { parseWords } from '../../src/lib/words';
 import { foldWord } from '../../src/lib/progress/card';
@@ -42,8 +43,13 @@ const files = (lang: string, kind: string) =>
 
 const groupsOf = (lang: string) => groupsSchema.parse(parse(readFileSync(`content/${lang}/groups.yaml`, 'utf8'))).groups;
 const levelsOf = (lang: string) => levelsSchema.parse(parse(readFileSync(`content/${lang}/levels.yaml`, 'utf8')));
-const skillNamesOf = (lang: string) => skillNamesSchema.parse(parse(readFileSync(`content/${lang}/skills.yaml`, 'utf8'))).names;
-const skills = skillsSchema.parse(parse(readFileSync('content/skills.yaml', 'utf8'))).skills;
+/** A lesson's own new skills (`skills:`), as the curriculum reads them. */
+const broughtBy = (lang: string) =>
+  lessonIds(lang).map((id) => ({ id, skills: readLesson(lang, id).data.skills as Record<string, string> | undefined }));
+/** content/<lang>/skills.yaml with the names its lessons bring. */
+const skillNamesOf = (lang: string) =>
+  allSkillNames(skillNamesSchema.parse(parse(readFileSync(`content/${lang}/skills.yaml`, 'utf8'))).names, broughtBy(lang));
+const skills = allSkills(skillsSchema.parse(parse(readFileSync('content/skills.yaml', 'utf8'))).skills, langs.flatMap(broughtBy));
 
 describe.each(langs)('content/%s', (lang) => {
   it('has a UI strings file', () => {
@@ -414,5 +420,34 @@ describe('progress card word lists', () => {
 
   it('the English list (fork template) has no accented letters', () => {
     for (const w of parseWords(readFileSync('content/en/words.txt', 'utf8'))) expect(w).toMatch(/^[a-z]+$/);
+  });
+});
+
+describe('keepShortHyphens', () => {
+  it('keeps "Wi-Fi" whole, leaves addresses and long words alone', async () => {
+    const { keepShortHyphens } = await import('../../src/lib/hyphens');
+    expect(keepShortHyphens('Prisijunkite prie „Wi-Fi“.')).toBe('Prisijunkite prie „Wi-\u2060Fi“.');
+    expect(keepShortHyphens('Wi-Fi')).toBe('Wi-\u2060Fi');
+    expect(keepShortHyphens('siuntos-lt.example')).toBe('siuntos-lt.example');
+    expect(keepShortHyphens('https://a-b.example/x-y')).toBe('https://a-b.example/x-y');
+    expect(keepShortHyphens('well-known')).toBe('well-known');
+    expect(keepShortHyphens('Turn on **Wi-Fi**.')).toBe('Turn on **Wi-\u2060Fi**.');
+    expect(keepShortHyphens('(Wi-Fi)')).toBe('(Wi-\u2060Fi)');
+    expect(keepShortHyphens('[help](ab-cd)')).toBe('[help](ab-cd)');
+  });
+});
+
+describe('keepWordsWhole (plain strings: titles, alt text)', () => {
+  it('keeps names in quotes and addresses whole at their hyphen, nothing else', async () => {
+    const { keepWordsWhole } = await import('../../src/lib/hyphens');
+    expect(keepWordsWhole('Prisijunkite prie banko su „Smart-ID“')).toBe('Prisijunkite prie banko su „Smart-\u2060ID“');
+    expect(keepWordsWhole('Sign in with "Smart-ID"')).toBe('Sign in with "Smart-\u2060ID"');
+    expect(keepWordsWhole('duomenis: mokesciai-lt.example“')).toBe('duomenis: mokesciai-\u2060lt.example“');
+    expect(keepWordsWhole('Wi-Fi')).toBe('Wi-\u2060Fi');
+    expect(keepWordsWhole('https://a-b.example/x-y')).toBe('https://a-b.example/x-y');
+    expect(keepWordsWhole('me@a-b.example')).toBe('me@a-b.example');
+    expect(keepWordsWhole('shop.example/sign-up')).toBe('shop.example/sign-up');
+    expect(keepWordsWhole('well-known words, a twenty-letter-long-name')).toBe('well-known words, a twenty-letter-long-name');
+    expect(keepWordsWhole('„Wi-Fi“')).toBe('„Wi-\u2060Fi“');
   });
 });

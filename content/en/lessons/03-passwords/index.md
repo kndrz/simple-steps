@@ -1,14 +1,14 @@
 ---
 id: 03-passwords
 status: published
-unverified: "steps 5 and 7 follow Google's help pages (answers 185839 and 41078, read 2026-12-22), not a signed-in screen. Still to see, signed in: the 2-Step Verification line of the security page (the help page now says Turn on 2-Step Verification) and the Change Password button of the password page"
-translatedFrom: {lang: lt, source: "7760ec02fc20", practice: "7d1d8a8e8a5f"}
+unverified: "step 3 follows Google's help page (answer 41078, read 2026-12-20): nobody saw the password page and its Change Password button signed in. Signed out, step 3's address opens Google's sign-in page (read 2026-12-24)"
+translatedFrom: {lang: lt, source: "f89b1b9bce77", practice: "8c25c1de7f45"}
 order: 3
 group: safe
-reviewed: 2026-12-20
+reviewed: 2026-12-24
 title: Safe passwords
 summary: How to make a password that is hard to guess and easy to remember, and where to keep it.
-minutes: 10
+minutes: 5
 recipe: stay-safe
 level: everyday
 teaches: [strong-password]
@@ -16,24 +16,21 @@ teaches: [strong-password]
 # - Three random words, long beats complex: UK NCSC, https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words
 # - Writing passwords down is fine if kept safe, out of sight, away from the computer: UK NCSC,
 #   https://www.ncsc.gov.uk/files/Using-passwords-protect-devices-data-infographic.pdf
-# - Google account, read 2026-12-18 (help pages): Security & sign-in › "How you sign in to Google" ›
-#   2-Step Verification and Password: https://support.google.com/accounts/answer/185839,
-#   https://support.google.com/accounts/answer/41078. Steps 5 and 7 name them. Translating: take the
-#   words from the same pages in your language (?hl=<code>); some are machine translated.
-# - Read 2026-12-19: opening 2-Step Verification or Password "you might need to sign in"; the same
-#   2-Step Verification page turns it off (step 5 tip) and gives backup codes for a lost phone:
-#   https://support.google.com/accounts/answer/1064203, https://support.google.com/accounts/answer/1187538
-# - Read 2026-12-20: 41078 "click Password … Enter your new password, then select Change Password"; its
-#   "Change your password" link falls back to https://myaccount.google.com/signinoptions/password (step 7's
-#   key: sign-in, then the password page). Signed out, myaccount.google.com/security shows "Security … sign in
-#   to your account" and the key "Sign in" (step 5).
-# Translating: the example password in step 2 is four everyday words (the picture shows a bucket,
-# a cloud, a wheel and a table). Write them in your language with plain letters.
+# - Google account, read 2026-12-18 and 2026-12-20 (help pages): 41078 "click Password … Enter your new
+#   password, then select Change Password"; "you might need to sign in"; its "Change your password" link
+#   falls back to https://myaccount.google.com/signinoptions/password (step 3's key):
+#   https://support.google.com/accounts/answer/41078. Translating: take the words from the same page in
+#   your language (?hl=<code>); some are machine translated.
+# - Read live 2026-12-24 (a phone-sized browser, signed out): step 3's key opens Google's sign-in page,
+#   which goes on to the password page once signed in. The password page itself was not seen:
+#   unverified: stays.
+# Translating: the example passwords in step 1 and the test are everyday words of your language, written
+# with plain letters; the first one in step 1 is a first name and a year.
 short:
   - Long is better than clever. Three or four unrelated words in a row make a strong password.
   - Your email and your bank each get their own password. Never the same one twice.
   - Writing passwords in a notebook at home is fine. A note stuck to the screen is not.
-  - Nobody honest asks for your password. Not the bank, not the police, not us.
+  - Start with your email password. Through your email, all the others can be changed.
 explain:
   image: media/shared/explain/own-keys.svg
   alt: Three doors, each with its own key that looks different. Someone copied one key and opened the third door. The other two doors stay locked and have green ticks.
@@ -43,106 +40,39 @@ explain:
     - 'A key per door: a thief with one copy gets one door.'
     - The longer the key, the harder it is to copy.
 steps:
-  - title: A strong password is a long one
+  - title: Which password is better?
     kind: read
     text: |
-      Scammers do not guess passwords by hand. Programs do it, with millions of tries every second.
-
-      Such a program finds a short password fast. It does not find a long one. So length matters most.
-
-      A name, a date of birth or “123456” are bad passwords. Programs try those first.
-    image:
-      src: media/shared/safety/password-length.svg
-      alt: Two passwords. On the left a short one of four characters and an open padlock. On the right a long one and a closed padlock.
-  - title: Build a password from words
+      A long password beats a clever one.
+    compare:
+      - text: Ruth1975
+        why: A name and a year are easy to guess.
+        good: false
+      - text: bucket-cloud-wheel-table
+        why: Four unrelated words are hard to guess and easy to remember.
+        good: true
+      - text: Bucket-cloud-wheel-table7
+        why: For a website that asks for a capital letter and a number.
+        good: true
+  - title: Make up your own
     kind: do
     away: none
     text: |
-      Choose three or four words that are not related to each other. Join them with hyphens.
-
-      For example: “bucket-cloud-wheel-table”. Do not use this example: make your own.
-
-      Write the words in plain letters, without accents.
-    image:
-      src: media/shared/safety/password-words.svg
-      alt: Four small drawings, a bucket, a cloud, a wheel and a table, joined with hyphens. An arrow points to a long password in four parts and a closed padlock.
-    tip: |
-      Letters with accents cannot be typed everywhere.
-
-      The website asks for a capital letter and a number? Make the first letter a capital and add a number at the end.
-  - title: A different password for each account
-    kind: read
-    text: |
-      An account is your place on a website or in an app that you sign in to.
-
-      One password everywhere? Thieves only need to steal it from one website, and that password opens all your accounts.
-
-      Start with two: one for your email, one for your bank or another important account.
-    image:
-      src: media/shared/safety/password-each.svg
-      alt: On the left one key opens three padlocks, which is the wrong way. On the right every padlock has its own key.
-    tip: The email password matters most. Through your email, someone can change the passwords of all your other accounts. Your bank uses no password to sign in? Then make the second one for another important account.
-  - title: Write them in a notebook
-    kind: read
-    text: |
-      Write your passwords by hand in a notebook. Next to each one, note which account it is for.
-
-      Keep the notebook at home, away from the computer.
+      Think of three or four unrelated words and join them with hyphens, without accents. Write it in a notebook you keep at home.
     image:
       src: media/shared/safety/password-notebook.svg
       alt: On the left a note with a password is stuck to the screen, which is the wrong way. On the right a notebook with passwords is kept at home.
-    tip: Your phone may offer to remember a password. On your own phone, locked with a code or a fingerprint, you can say yes. On a device that is not yours, never. Do not photograph your passwords or send them to yourself in a message or an email.
-  - title: Switch on a second lock
-    kind: do
-    open: {url: https://myaccount.google.com/security, name: Google}
-    text: |
-      Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there.
-
-      Press **2-Step Verification** (1) and do what Google asks. Already on? Press **Continue**. Another email? Switch on its second lock in its security settings.
-    image:
-      src: media/shared/safety/two-step-page.svg
-      alt: 'A computer and a phone at myaccount.google.com, its security page: a menu on the left on the computer, tabs on the phone. On both, 1 marks the first line of the card about how you sign in.'
-      marked: [2-Step Verification]
-      unmarked: {Sign in: earlier}
-    explain:
-      image: media/shared/explain/second-lock.svg
-      alt: A door with two padlocks. Someone holds a copied key, and the first padlock is open. The second padlock stays closed, because its key is in the owner's phone.
-      lines:
-        - It is a second lock on the same door.
-        - Its key is new every time and comes only to your phone.
-        - A thief with your password opens the first lock and stays outside.
-    tip: |
-      From then on, signing in from another phone or computer also needs a code from your phone. Start with your email, then your other important accounts.
-
-      You can switch 2-Step Verification off again on its page. Forgot the password? The sign-in page has a link to reset it.
-
-      Another email service? In its settings, in the part about security, it may be called “2-step verification” or “two-factor authentication”.
-    warning: Only you type the code. Never tell it to anyone.
-  - title: Nobody should ask for your password
-    kind: read
-    text: |
-      A bank, the police, a public office and this website never ask for your password.
-
-      Only you type your password, only on a website or app you opened yourself.
-
-      Somebody calls or writes and asks for a password or a code? That is a scammer. End the call or delete the message.
-    image:
-      src: media/shared/safety/call-asks-code.svg
-      alt: A phone with a call from an unknown number. The caller asks for a password and card details. The red key that ends the call is circled.
-    tip: The lesson about scams shows how to spot such calls and messages.
-  - title: Change your password
+    tip: Do not use the words of the example, make up your own. Your phone offers to remember the password? On your own phone, locked with a code or a fingerprint, you can say yes.
+  - title: Change your email password
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      Short, used elsewhere, or known to someone? Change it. Fine? Press **Continue**.
-
-      Gmail: press **Open myaccount.google.com** and sign in with your old password. Type the new one twice, then **Change Password**.
-
-      Another email? Change it in its settings, under security.
+      The key below opens the password change for Gmail. If your email is with another service, change the password in its settings.
+    there: There, sign in, type the password you made up in both boxes and press **Change Password**.
     image:
       src: media/shared/safety/password-page.svg
-      alt: 'A computer and a phone at myaccount.google.com, its password page: two fields for the new password, and under them the button, circled on both.'
+      alt: A computer and a phone at myaccount.google.com, its password page. Two fields for the new password, and under them the button, circled on both.
       marked: [Change Password]
-    tip: To sign in, use your current password. Someone knows your bank password or code? Call your bank.
+    tip: You still sign in with your old password. In another email service, the password is in the settings, under security. Someone knows your bank password or code? Call your bank.
 ---
-After this lesson you will have two strong passwords and know where to keep them.
+After this lesson you will have a strong email password and know where to keep it.
