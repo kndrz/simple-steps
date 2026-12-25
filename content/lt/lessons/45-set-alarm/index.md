@@ -4,10 +4,12 @@
 # - „Android“ („Google“ programėlė „Laikrodis“): „Palieskite Signalas“, „palieskite Pridėti“, nustatykite valandą ir
 #   minutes, „Palieskite Gerai“ (https://support.google.com/android/answer/2840926?hl=lt, skaityta 2026-12-24).
 #   „Pridėti“ ekrane – pliuso mygtukas, todėl tekstas sako **+**. „Samsung“ laikrodis rodo ratukus ir „Išsaugoti“
-#   apačioje (peržiūra, vidutinis–aukštas patikimumas, „One UI“): 4 žingsnio tip.
+#   apačioje (peržiūra, tikru telefonu dar nepatikrinta): eilutė „Android“ laiko žingsnyje, kabutėse.
 # - „iPhone“ („iOS 26“): „Open the Clock app, then tap the Alarms tab. Tap the Add button“ (pliusas), nustatykite
-#   laiką, „Tap the Done button (the checkmark icon)“ (https://support.apple.com/en-gb/118444). Lietuviškas skilties
-#   pavadinimas neperskaitytas, todėl 3 žingsnis sako „žadintuvo ženklą apačioje“, o 5 – „varnelę“.
+#   laiką, „Tap the Done button (the checkmark icon)“ (https://support.apple.com/en-gb/118444). „iOS 18“ lietuviškai:
+#   „Palieskite Žadintuvai“, „Įtraukti“, „Palieskite Išsaugoti“ (support.apple.com/lt-lt/guide/iphone/iph2909d3a74/18.0,
+#   skaityta 2026-12-25). Žodynas (docs/ui-labels.md) skirtuką vadina „Žadintuvas“, todėl skirtuko žodžio nevartojame:
+#   „iPhone“ žingsniai sako „žadintuvo ženklą apačioje“ ir „varnelę“.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/alarm-*.svg).
 id: 45-set-alarm
 status: published
@@ -68,7 +70,7 @@ steps:
       „Samsung“ telefone pirštu sukite valandas ir minutes, tada apačioje paspauskite „Išsaugoti“.
     image:
       src: media/shared/basics/alarm-time-android.svg
-      alt: 'Du „Android“ telefonai su laikrodžio langu. 1 – viršuje apibrėžti valandų ir minučių laukeliai. 2 – nustačius laiką, apačioje dešinėje apibrėžtas mygtukas.'
+      alt: 'Du „Android“ telefonai su laikrodžio langu. 1 – apibrėžtas apskritas laikrodis. 2 – nustačius laiką, apačioje dešinėje apibrėžtas mygtukas.'
       marked: [Gerai]
     tip: Žadintuvo nebereikia? Išjunkite jo jungiklį sąraše.
   - title: Nustatykite laiką
@@ -76,7 +78,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Pirštu sukite valandas ir minutes (1). Tada paspauskite varnelę viršuje dešinėje (2), senesniame „iPhone“ – žodį toje vietoje. Žadintuvas atsiras sąraše su įjungtu jungikliu.
+      Pirštu sukite valandas ir minutes (1). Tada paspauskite varnelę viršuje dešinėje (2). Senesniame „iPhone“ ten parašyta „Išsaugoti“. Žadintuvas atsiras sąraše su įjungtu jungikliu.
     image:
       src: media/shared/basics/alarm-time-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžta paryškinta valandų ir minučių eilutė. 2 – viršuje dešinėje apibrėžta varnelė mėlyname apskritime.'
