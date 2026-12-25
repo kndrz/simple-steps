@@ -20,6 +20,7 @@ import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import BookOpen from '@lucide/astro/icons/book-open';
 import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import DevicePicker from './DevicePicker.astro';
+import DeviceWait from './DeviceWait.astro';
 import HelpPanel from './HelpPanel.astro';
 import Stones from './Stones.astro';
 import Base from '../layouts/Base.astro';
@@ -60,6 +61,7 @@ const labelLang = lesson.fallback ? lang : undefined;
           <span class="key-label">{t('help.open')}</span>
         </a>
       </header>
+      <DeviceWait />
       <div class="player device-question">
         <div class="player-head">
           <p class="lesson-name" lang={lesson.fallback ? lesson.lang : undefined}>{title}</p>
@@ -92,6 +94,7 @@ const labelLang = lesson.fallback ? lang : undefined;
     </Base>
   ) : (
     <Base lang={lang} title={tabTitle} noindex status={lesson.data.status}>
+      <DeviceWait />
       <div class="device-question" data-device-question={lesson.slug}>
         <p class="lesson-name" lang={lesson.fallback ? lesson.lang : undefined}>{title}</p>
         <h1>{t('devices.title')}</h1>

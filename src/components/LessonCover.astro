@@ -30,6 +30,7 @@ import Base from '../layouts/Base.astro';
 import CoverFor from './CoverFor.astro';
 import DetourBack from './DetourBack.astro';
 import DevicePicker from './DevicePicker.astro';
+import DeviceWait from './DeviceWait.astro';
 import ExplainSimply from './ExplainSimply.astro';
 import GroupIcon from './GroupIcon.astro';
 import LearnFirst from './LearnFirst.astro';
@@ -150,6 +151,7 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
       {
         !draft && picker && (
           <>
+            <DeviceWait />
             <section class="device-pick" id="choose" aria-labelledby="device-pick-title" lang={labelLang} data-device-pick>
               <h2 id="device-pick-title">{t('devices.title')}</h2>
               <DevicePicker lang={lang} links={links} here />

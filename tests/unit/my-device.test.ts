@@ -4,7 +4,7 @@
  * opens the one it has steps for.
  */
 import { describe, expect, it } from 'vitest';
-import { browserDevice, kindOf, MyDeviceStore, myDeviceKey, remembered } from '../../src/lib/progress/my-device';
+import { browserDevice, fromProgress, kindOf, MyDeviceStore, myDeviceKey, remembered } from '../../src/lib/progress/my-device';
 
 class Memory {
   data = new Map<string, string>();
@@ -84,5 +84,30 @@ describe('MyDeviceStore', () => {
     const store = new MyDeviceStore('site', null);
     store.pick('a', 'iphone');
     expect(store.get('a')).toEqual({});
+  });
+});
+
+describe('fromProgress (progress from before the device was kept)', () => {
+  const all = {
+    'a-lesson': { android: [1, 2, 3, 5], iphone: [1, 2, 3, 4] },
+    'b-lesson': { windows: [1, 2], mac: [1, 3], chromebook: [1, 3] },
+  };
+  it('the device whose own steps were seen, the latest lesson per kind', () => {
+    const lessons = {
+      'a-lesson': { seenSteps: [1, 4], updatedAt: '2026-12-20T10:00:00Z' },
+      'b-lesson': { seenSteps: [1, 2], updatedAt: '2026-12-21T10:00:00Z' },
+    };
+    expect(fromProgress(lessons, all)).toEqual({ phone: 'iphone', computer: 'windows', last: 'computer' });
+  });
+  it('steps every device has, or two devices share, tell nothing', () => {
+    const lessons = { 'a-lesson': { seenSteps: [1, 2], updatedAt: 'x' }, 'b-lesson': { seenSteps: [3], updatedAt: 'x' } };
+    expect(fromProgress(lessons, all)).toEqual({});
+  });
+  it('fill keeps only the kinds nothing is kept for', () => {
+    const store = new MyDeviceStore('site', new Memory());
+    store.pick('a', 'android');
+    expect(store.fill('a', { phone: 'iphone', computer: 'mac', last: 'computer' })).toBe(true);
+    expect(store.get('a')).toEqual({ phone: 'android', computer: 'mac', last: 'phone' });
+    expect(store.fill('a', { phone: 'iphone' })).toBe(false);
   });
 });

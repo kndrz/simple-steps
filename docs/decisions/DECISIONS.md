@@ -303,12 +303,15 @@ each; a lesson for both (lesson 0) takes the one of the kind the page is read on
 picked. Under the devices, one line says the answer is kept and can be changed on any lesson, and
 "Not sure which one you have?" unfolds how to tell them apart, with the device the page seems to be
 read on. "Not your device? Choose another" on each device's page asks again (`#choose`), and the new
-pick replaces the old one. How it works: `src/lib/progress/my-device.ts`, `src/scripts/my-device.ts`.
+pick replaces the old one. A learner who walked a device's own steps before this was kept is not
+asked either: the steps seen tell the device, as they already did for "You were here last time"
+(`fromProgress`). A small script before the question (`public/device-wait.js`) keeps it out of
+sight while the page goes on to the kept device, so it does not flash. How it works: `src/lib/progress/my-device.ts`, `src/scripts/my-device.ts`.
 
 **What stays.** The address still names the device, so a shared link or a bookmark opens the same
 steps for anyone, and without JavaScript each lesson asks as before. The stored value is one local
-key (`<siteId>:device:v1`, [SECURITY-MODEL.md](../SECURITY-MODEL.md)), written only when the learner
-presses a device; it is never synced, printed or under a word code, and it goes with the learner or
+key (`<siteId>:device:v1`, [SECURITY-MODEL.md](../SECURITY-MODEL.md)), written when the learner
+presses a device or their steps seen tell it; it is never synced, printed or under a word code, and it goes with the learner or
 their progress. The privacy notice and [ROPA.md](../ROPA.md) name it.
 
 **Left out.** Asking on home or before "Start here": the first thing a newcomer does stays a

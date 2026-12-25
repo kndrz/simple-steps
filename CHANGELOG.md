@@ -10,7 +10,7 @@ forks should read **Changed** and **Removed** before pulling).
 ### Changed
 - "Which device do you have?" is asked once: the device a learner presses is kept on their device (one phone and one
   computer), and the next lessons open its steps without asking. "Not your device? Choose another" asks again, and a
-  fold under the devices, "Not sure which one you have?", says how to tell (`devices.remember`, `devices.seems`,
+  fold under the devices, "Not sure which one you have?", says how to tell. A learner who already followed one device's own steps is not asked again (`devices.remember`, `devices.seems`,
   `devices.howTo.*`). The privacy page names the new local value (decision 011).
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.

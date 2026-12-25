@@ -134,13 +134,17 @@ test.describe('where to continue (with JavaScript)', () => {
     const go = page.locator('[data-go]');
     await expect(go).toHaveText(t('lessons.continue', { n: 4 }));
     await expect(go).toHaveAttribute('href', `${config.basePath}${lesson}iphone/4/`);
-    // The lesson's first page: iPhone first, "You were here last time"; no jump, no marker key.
+    // The lesson's first page: the steps seen tell the device, kept from now on (decision 011),
+    // so it opens the iPhone's page instead of asking.
     await page.goto(lesson);
+    await expect(page).toHaveURL(new RegExp(`${root}${lesson}iphone/$`));
+    // Asked on purpose: iPhone first, "You were here last time"; no jump, no marker key.
+    await page.goto(`${lesson}#choose`);
     const choices = page.locator('[data-device-choices] li');
     await expect(choices.first()).toHaveAttribute('data-device', 'iphone');
     await expect(choices.first().locator('[data-here]')).toBeVisible();
     await expect(choices.last().locator('[data-here]')).toBeHidden();
-    await expect(page).toHaveURL(new RegExp(`${root}${lesson}$`));
+    await expect(page).toHaveURL(new RegExp(`${root}${lesson}#choose$`));
     // The lessons list.
     await page.goto('lessons/');
     await expect(card(page).locator('[data-go]')).toHaveText(t('lessons.continue', { n: 4 }));
@@ -240,7 +244,7 @@ test.describe('where to continue (with JavaScript)', () => {
     await expect(page.locator('[data-card-lessons] li[data-state="end"]')).toHaveCount(0);
   });
 
-  test('nothing is stored but the allow-listed keys, no cookie; no device until the learner presses one', async ({ page, context }) => {
+  test('nothing is stored but the allow-listed keys, no cookie; the progress record holds no device', async ({ page, context }) => {
     await visit(page, 'iphone', [1, 2, 3, 4]);
     await page.goto(lesson);
     await page.goto(`${lesson}iphone/`);
@@ -256,8 +260,9 @@ test.describe('where to continue (with JavaScript)', () => {
     expect(stored.local.filter((k) => !allowed.local.includes(k))).toEqual([]);
     expect(stored.session.filter((k) => !allowed.session.includes(k))).toEqual([]);
     expect(await context.cookies()).toEqual([]);
-    // The record itself: step numbers and times, no device; and no device kept, none was pressed.
-    const raw = await page.evaluate(() => JSON.stringify({ ...localStorage }));
+    // The progress record itself: step numbers and times, no device. The device the steps seen
+    // tell is kept under its own key only (decision 011), never in what sync or a card reads.
+    const raw = await page.evaluate((key) => localStorage.getItem(key) ?? '', `${config.siteId}:progress:v1`);
     expect(raw).not.toMatch(/iphone|android/i);
   });
 });
@@ -302,6 +307,36 @@ test.describe('asked once (decision 011)', () => {
     await how.locator('summary').click();
     await expect(how).toContainText(t('devices.howTo.phones'));
     await expect(how).not.toContainText(t('devices.howTo.computers'));
+  });
+
+  test('the question never shows while the page goes on to the kept device; it shows when asked again', async ({ page }) => {
+    await page.goto(lesson);
+    await page.getByRole('link', { name: t('platforms.iphone.long') }).click();
+    await expect(page).toHaveURL(new RegExp(`${root}${lesson}iphone/$`));
+    // From the next page on: when the question first enters the page, it is already out of sight.
+    await page.addInitScript(() => {
+      const w = window as unknown as { questionHidden?: boolean };
+      new MutationObserver((_, me) => {
+        if (!document.querySelector('.device-pick, .device-question')) return;
+        w.questionHidden = document.documentElement.classList.contains('device-wait');
+        localStorage.setItem('test:question-hidden', String(w.questionHidden));
+        me.disconnect();
+      }).observe(document, { subtree: true, childList: true });
+    });
+    await page.goto(nextLesson);
+    await expect(page).toHaveURL(new RegExp(`${root}${nextLesson}iphone/$`));
+    expect(await page.evaluate(() => localStorage.getItem('test:question-hidden'))).toBe('true');
+    // "Not your device?": the question shows at once.
+    await page.goto(`${nextLesson}#choose`);
+    await expect(page.locator('.device-pick')).toBeVisible();
+    await expect(page.locator('html')).not.toHaveClass(/device-wait/);
+  });
+
+  test('a learner whose progress from before tells the device is not asked', async ({ page }) => {
+    await visit(page, 'android', [1, 2, 3, 5]);
+    await page.goto(nextLesson);
+    await expect(page).toHaveURL(new RegExp(`${root}${nextLesson}android/$`));
+    expect(Object.values(await kept(page))).toEqual([expect.objectContaining({ phone: 'android' })]);
   });
 
   test('Back from the device page leads where the learner came from, not to the question', async ({ page }) => {

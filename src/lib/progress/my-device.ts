@@ -11,7 +11,7 @@
  *
  * Pure but for the storage handed in: the browser script is src/scripts/my-device.ts.
  */
-import { PHONES } from './devices';
+import { deviceFor, PHONES, type Variants } from './devices';
 import type { KeyValueStorage } from './types';
 
 export type Kind = 'phone' | 'computer';
@@ -50,6 +50,33 @@ export function remembered(mine: MyDevices, choices: readonly string[], reading?
   if (fits.length < 2) return fits[0];
   const kind = reading ? kindOf(reading) : mine.last;
   return fits.find((d) => kindOf(d) === kind) ?? fits[0];
+}
+
+/**
+ * What a learner's progress from before this question was kept already says (decision 011): for
+ * each kind, the device of the lesson they changed last whose steps tell the device (deviceFor:
+ * steps every device has tell nothing, nor do two devices that share their steps). So someone who
+ * walked the iPhone steps before is not asked again. `all`: every lesson's steps per device.
+ */
+export function fromProgress(
+  lessons: Record<string, { seenSteps?: readonly number[]; updatedAt?: string } | undefined>,
+  all: Record<string, Variants>,
+): MyDevices {
+  const latest: Partial<Record<Kind, { device: string; at: string }>> = {};
+  for (const [id, variants] of Object.entries(all)) {
+    const p = lessons[id];
+    if (!p?.seenSteps?.length) continue;
+    const guess = deviceFor(p.seenSteps, variants);
+    if (!guess.known) continue;
+    const kind = kindOf(guess.device);
+    const at = p.updatedAt ?? '';
+    const now = latest[kind];
+    if (!now || at > now.at) latest[kind] = { device: guess.device, at };
+  }
+  const { phone, computer } = latest;
+  const last: Kind | undefined =
+    phone && computer ? (phone.at >= computer.at ? 'phone' : 'computer') : phone ? 'phone' : computer ? 'computer' : undefined;
+  return { ...(phone && { phone: phone.device }), ...(computer && { computer: computer.device }), ...(last && { last }) };
 }
 
 /** The storage key (one per site, so two forks on one domain don't mix). */
@@ -104,6 +131,19 @@ export class MyDeviceStore {
     const kind = kindOf(device);
     all[profileId] = { ...this.get(profileId), [kind]: device, last: kind };
     this.write(all);
+  }
+
+  /** Keep what progress from before says (fromProgress) for the kinds nothing is kept for yet. True when something was added. */
+  fill(profileId: string, found: MyDevices): boolean {
+    const kept = this.get(profileId);
+    const phone = kept.phone ?? found.phone;
+    const computer = kept.computer ?? found.computer;
+    if (phone === kept.phone && computer === kept.computer) return false;
+    const all = this.read();
+    const last = kept.last ?? found.last;
+    all[profileId] = { ...(phone && { phone }), ...(computer && { computer }), ...(last && { last }) };
+    this.write(all);
+    return true;
   }
 
   forget(profileId: string) {

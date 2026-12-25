@@ -5,14 +5,22 @@
  * it), so the question is not asked again; Back leads where they came from. Asked on purpose
  * ("Not your device? Choose another", `#choose`), or nothing kept yet: the question stays, a
  * line says the answer will be kept, and the device they press is kept for the next lessons.
+ * Progress from before this was kept tells the device too (fromProgress). Until this runs,
+ * DeviceWait.astro (public/device-wait.js) keeps the question out of sight when a device is kept (`device-wait`).
  */
+import { pageData } from '../lib/client/ui';
 import { myDevices, progressStore } from '../lib/progress';
-import { browserDevice, remembered } from '../lib/progress/my-device';
+import type { Variants } from '../lib/progress/devices';
+import { browserDevice, fromProgress, remembered } from '../lib/progress/my-device';
 
 const list = document.querySelector<HTMLElement>('[data-device-choices]');
 if (list) {
   const store = myDevices();
-  const learner = progressStore().activeProfile().id;
+  const progress = progressStore();
+  const learner = progress.activeProfile().id;
+  // Asked before this question was kept: the device their progress tells, for a kind nothing is kept for.
+  const before = fromProgress(progress.get().lessons, pageData<Record<string, Variants>>('device-variants'));
+  if (before.phone || before.computer) store.fill(learner, before);
   const reading = browserDevice(navigator.userAgent, navigator.maxTouchPoints);
   const items = [...list.querySelectorAll<HTMLElement>('li[data-device]')];
   const choices = items.map((li) => li.dataset.device ?? '');
@@ -21,6 +29,7 @@ if (list) {
   if (to && location.hash !== '#choose') {
     location.replace(to.href);
   } else {
+    document.documentElement.classList.remove('device-wait');
     const remember = document.querySelector<HTMLElement>('[data-device-remember]');
     if (remember) remember.hidden = false;
     // "Not sure which one you have?": the device this page seems to be read on, when the lesson has it.

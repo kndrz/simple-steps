@@ -502,7 +502,9 @@ step; `docs/LESSONS.md`). The address names the device (`/lessons/<id>/iphone/`)
 or a bookmark opens the same steps for anyone. Asked once ([decision 011](decisions/DECISIONS.md#011-ask-the-device-once)):
 the device a learner presses is kept on their device (one phone and one computer per learner,
 `src/lib/progress/my-device.ts`), and a later page that would ask is replaced by that device's own,
-so Back still leads where they came from. Without JavaScript every lesson asks.
+so Back still leads where they came from, and the question waits out of sight meanwhile
+(`public/device-wait.js`), so it does not flash. Progress from before it was kept tells the device
+too: a learner who walked the iPhone's own steps is not asked again. Without JavaScript every lesson asks.
 - **The question, on the lesson's first page:** where the Start key stands, on a phone's first screen
   (the way in, as Start is elsewhere), a heading "Which device do you have?" and one plain link per
   device, stacked in one column, each a big card with the device's full name ("iPhone or iPad").
