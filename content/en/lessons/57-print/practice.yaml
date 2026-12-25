@@ -1,0 +1,29 @@
+# The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
+check:
+  - question: A bill has three pages and you need only the second. What do you do?
+    answers:
+      - text: In the print window, I type 2 in the “Pages” box.
+        right: true
+        why: Then only the page you need comes out.
+      - text: I print it all and throw two pages away.
+        why: It works, but it wastes paper and ink. Typing the page is enough.
+      - text: I look for another program that prints one page at a time.
+        why: No need. The same print window can do it.
+  - question: You cannot find your printer in the list in the print window. What most likely helps?
+    answers:
+      - text: I check that the printer is on and on the same Wi-Fi as the computer.
+        right: true
+        why: A computer cannot see a printer that is off or on another network.
+      - text: I press “Print” anyway.
+        why: With no printer chosen, the page comes out nowhere.
+      - text: I buy a new printer.
+        why: Most often the old one is just off or on another network. Check that first.
+  - question: Where do the keys Ctrl and P work?
+    answers:
+      - text: Almost everywhere, in a browser, in email, in documents.
+        right: true
+        why: It is the common key pair for printing. On a Mac, Command and P.
+      - text: Only in a documents app.
+        why: They work in a browser and in email too.
+      - text: Only in a browser.
+        why: They work in documents and in email too.
