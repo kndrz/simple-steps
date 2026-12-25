@@ -94,6 +94,26 @@ export function isTestSite(config: SiteConfig, env: Record<string, string | unde
   return isNoindexBuild(env) && (templateValues(config).some((f) => f.startsWith('operator.')) || !!otherSitesOperator(config));
 }
 
+/** config.ts › COUNTRY_SITES, written out (no relative imports here); tests/unit/config.test.ts compares them. */
+export const COUNTRY_SITE_KEYS = ['doctorBooking'] as const;
+
+/**
+ * {{countrySites.<key>.url}}, `.name` and `.address` (the words on its Open key): every known key is
+ * there, empty when site.config.yaml leaves it out, so `{{#if countrySites.doctorBooking.url}}` picks
+ * the general text and a misspelt key still stops the build.
+ */
+type CountrySiteValues = Record<(typeof COUNTRY_SITE_KEYS)[number], { url: string; name: string; address: string }>;
+
+function countrySitesOf(config: SiteConfig): CountrySiteValues {
+  return Object.fromEntries(
+    COUNTRY_SITE_KEYS.map((key) => {
+      const site = config.countrySites?.[key];
+      const address = site ? (site.label ?? new URL(site.url).hostname.replace(/^www\./, '')) : '';
+      return [key, { url: site?.url ?? '', name: site?.name ?? '', address }];
+    }),
+  ) as CountrySiteValues;
+}
+
 export function siteContext(lang: string, config: SiteConfig) {
   const sync = config.features.progressSync;
   const { hostingProvider, emailProvider } = config.legal;
@@ -119,5 +139,6 @@ export function siteContext(lang: string, config: SiteConfig) {
       outsideEEA: hostingProvider.outsideEEA || (sync && emailProvider.outsideEEA),
     },
     features: config.features,
+    countrySites: countrySitesOf(config),
   };
 }

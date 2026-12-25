@@ -238,8 +238,22 @@ test('a step that involves another app says what to do first, then, in sight aft
   const all = steps().filter((p) => lineOf('app').test(html(p)));
   expect(all, 'the steps with the line are the steps that involve another app').toEqual(expect.arrayContaining(want));
   test.skip(all.length === 0, 'no step involves another app');
-  // On every such step: in sight after the step's text, never in the head, never only in "Stuck?"; its first words are the condition.
-  for (const p of all) {
+  // In sight on the first step of a lesson's way that involves another app; on the later ones in
+  // "Stuck?" only (Player.astro › appInSight: word for word on every step it only pushed the picture
+  // down, journey audit 2026-12-24). One way: the steps of one address folder, in their order.
+  const num = (p: string) => Number(p.match(/(\d+)\/$/)![1]);
+  const ways = new Map<string, string[]>();
+  for (const p of all) ways.set(p.replace(/\d+\/$/, ''), [...(ways.get(p.replace(/\d+\/$/, '')) ?? []), p]);
+  const later = all.filter((p) => {
+    const way = ways.get(p.replace(/\d+\/$/, ''))!;
+    return num(p) !== Math.min(...way.map(num));
+  });
+  for (const p of later) {
+    expect(stepOf(html(p)), `${p}: a later step in another app, in sight`).not.toMatch(lineOf('app'));
+    expect(inStep(html(p)) ?? '', `${p}: in "Stuck?"`).toMatch(lineOf('app'));
+  }
+  // On the first such step: in sight after the step's text, never in the head, never only in "Stuck?"; its first words are the condition.
+  for (const p of all.filter((x) => !later.includes(x))) {
     const step = stepOf(html(p));
     const body = step.split('class="player-body"')[1] ?? '';
     expect(inStep(html(p)) ?? '', p).not.toMatch(lineOf('app'));
