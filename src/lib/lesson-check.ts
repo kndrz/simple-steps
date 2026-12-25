@@ -197,6 +197,9 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
  *   (meta.computerWords): with `phone` below, they mark a paragraph that gives one device's route.
  * - `hard`: words and phrases beginners of the language misread, each with a plainer way to say it
  *   after "=": "by default = unless you change it" (meta.hardWords, a hint: rule `plain`).
+ * - `avoid`: words the language's style guide (docs/style/<lang>.md) has replaced, each with the word
+ *   to write after "=": "atverk* = atidarykite", "tap = press" (meta.avoidWords, an error: rule
+ *   `glossary`). Words in bold are left out: a screen's own label stays as the screen shows it.
  * - `cookies`: websites that show a stranger a window about cookies before anything else, each with
  *   the key the learner presses there, as the window says it in this language after "=":
  *   "google.com = Reject all" (meta.cookieWindows): the Open key to such a site names the key
@@ -220,6 +223,7 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
 export const HINT_WORDS = [
   'computerWords',
   'hardWords',
+  'avoidWords',
   'cookieWindows',
   'offWords',
   'phoneWords',
@@ -231,6 +235,8 @@ export const HINT_WORDS = [
 export interface HintWords {
   computer: string[];
   hard: { word: string; plain?: string }[];
+  /** Words the style guide replaced, each with the word to write (meta.avoidWords): rule glossary. */
+  avoid?: { word: string; plain?: string }[];
   cookies: { host: string; key: string; more?: string[] }[];
   /** Words that name a phone, "phone", "telefon*" (meta.phoneWords): rule mark-on reads a phone's route by them. */
   phone?: string[];
@@ -238,14 +244,19 @@ export interface HintWords {
   secret?: string[];
 }
 
+/** A list of "word = plainer word" entries (meta.hardWords, meta.avoidWords). */
+const wordPairs = (v: unknown): { word: string; plain?: string }[] =>
+  metaWordList(v).map((entry) => {
+    const [word = '', plain] = entry.split('=').map((w) => w.trim());
+    return plain ? { word, plain } : { word };
+  });
+
 export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWords {
   const list = metaWordList;
   return {
     computer: list(meta?.computerWords),
-    hard: list(meta?.hardWords).map((entry) => {
-      const [word = '', plain] = entry.split('=').map((w) => w.trim());
-      return plain ? { word, plain } : { word };
-    }),
+    hard: wordPairs(meta?.hardWords),
+    avoid: wordPairs(meta?.avoidWords),
     cookies: (typeof meta?.cookieWindows === 'string' ? meta.cookieWindows.split(',') : [])
       .map((entry) => entry.split('=').map((w) => w.trim()))
       .filter(([host, key]) => host && key)
@@ -744,6 +755,14 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
         'plain',
         where,
         `"${h.word}" is a phrase beginners of this language often misread (meta.hardWords in locales/${lang}.json)${h.plain ? `: write "${h.plain}"` : ': say it in plainer words'}`,
+      );
+    }
+    for (const h of hardWordsIn(value, hints?.avoid ?? [])) {
+      add(
+        'error',
+        'glossary',
+        where,
+        `"${h.word}" is a word this language's style guide replaced (meta.avoidWords in locales/${lang}.json, docs/style/${lang}.md)${h.plain ? `: write "${h.plain}"` : ''}`,
       );
     }
     const quoted = quotes && quoteProblem(value, quotes);

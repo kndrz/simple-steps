@@ -54,6 +54,10 @@ Fill in the right column; keep the left one.
 those letters). If your language changes a noun's ending after a verb, write here how a step keeps the
 name unchanged: for example a plain noun before it that takes the ending (see `lt.md`).
 
+
+Put the banned words a machine can find in `locales/<lang>.json` › `meta.avoidWords` (`word = instead`,
+a `*` ends a stem): `npm run lessons:check` then fails a lesson that uses one (rule `glossary`).
+
 ## Numbers and placeholders
 
 How a number changes the noun after it, and how a template with `{n}` stays right for every number
