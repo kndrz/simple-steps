@@ -25,10 +25,10 @@ check:
         why: On a new phone it does not know you yet. Only the same address brings back your lessons.
   - question: You pressed **Send me the code**, but no email came. What do you do?
     answers:
-      - text: I look in the “Spam” folder, or press **Send a new code**.
+      - text: I look in the “Spam” folder, or ask for a new code.
         right: true
-        why: Such an email sometimes lands in Spam. If not, a new code is one press away.
+        why: Such an email sometimes lands in Spam. If not, press **Send a new code**.
       - text: I type the code from an older email; it still works.
         why: A code works for a few minutes only, and only once. Ask for a new one.
-      - text: I press **Send me the code** ten more times in a row.
-        why: 'No need. Look in the “Spam” folder first: it is often there.'
+      - text: I wait an hour for the email to come.
+        why: The code works for a few minutes only. Look in Spam, or ask for a new one.

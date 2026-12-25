@@ -134,7 +134,7 @@ check:
         why: Mygtukas atidaro svetainę naujame skirtuke, o pamoka lieka savo skirtuke.
       - text: Užsidarė. Pradedu iš naujo.
         why: Niekas neužsidarė. Pamoka tebėra atidaryta savo skirtuke – grįžkite į jį.
-      - text: Ją pakeitė kita svetainė.
+      - text: Ją visam laikui pakeitė kita svetainė.
         why: Kita svetainė atsidarė šalia, naujame skirtuke. Pamoka liko.
   - question: Žingsnis neaiškus – įstrigote. Ką darote?
     image:
