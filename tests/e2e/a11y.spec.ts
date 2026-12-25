@@ -40,12 +40,16 @@ const level = pages.find((p) => /^levels\/[^/]+\/$/.test(p));
 const wayBack = pages.find(
   (p) => /^lessons\/[^/]+\/\d+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('data-way-back="site"'),
 );
-/** A step with words to send to an AI app (`prompt:`, src/components/PromptCopy.astro): the box in the step's words, not the one in "Stuck?". */
-const promptStep = pages.find(
-  (p) =>
-    /^lessons\/[^/]+\/\d+\/$/.test(p) &&
-    /class="player-say"[\s\S]*data-prompt-copy[\s\S]*class="player-body"/.test(readFileSync(`dist/${p}index.html`, 'utf8')),
-);
+/**
+ * A step with words to send to an AI app (`prompt:`, src/components/PromptCopy.astro): the box in the
+ * step's words, not the one in "Stuck?". Not a phone task's: its Copy key stays hidden on a computer
+ * (PromptCopy.astro › phonesOnly; lesson 6 step 2 since lessons 6 and 8 are for phones only).
+ */
+const promptStep = pages.find((p) => {
+  if (!/^lessons\/[^/]+\/\d+\/$/.test(p)) return false;
+  const html = readFileSync(`dist/${p}index.html`, 'utf8');
+  return /class="player-say"[\s\S]*data-prompt-copy[\s\S]*class="player-body"/.test(html) && !/data-prompt-copy[^>]*data-phones-only/.test(html);
+});
 
 /**
  * The screens a learner really uses; the long tail of pages shares their templates. A set, because
