@@ -6,7 +6,7 @@
 check:
   - question: 'The “power company” calls: “We will pay back what you overpaid, just type your second code.” What do you do?'
     answers:
-      - text: 'I do not type it: the second code confirms a payment from my account.'
+      - text: 'I don''t: the second code confirms a payment.'
         right: true
         why: Getting money takes no code. With the second code you would confirm a payment to the scammers.
       - text: I type it. They are paying money back, after all.

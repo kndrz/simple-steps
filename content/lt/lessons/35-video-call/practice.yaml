@@ -26,10 +26,10 @@ check:
         why: Nebūtina. Virtuvę parodysite iš karto, nenutraukę pokalbio.
   - question: Skambinate broliui su vaizdu, bet jis neatsiliepia. Kas toliau?
     answers:
-      - text: Spaudžiu raudoną mygtuką ir parašau, kad paskambinsiu vėliau.
+      - text: Spaudžiu raudoną mygtuką ir rašau, kad skambinsiu vėliau.
         right: true
         why: Žmogus gali būti užsiėmęs. Žinutę jis pamatys, kai galės.
       - text: Skambinu dar penkis kartus iš eilės.
         why: Jei brolis negali atsiliepti dabar, negalės ir po minutės. Geriau parašyti.
-      - text: Ištrinu programėlę ir diegiu kitą.
+      - text: Ištrinu programėlę ir įsidiegiu kitą, geresnę.
         why: Programėlė veikia gerai. Brolis tiesiog neatsiliepė.

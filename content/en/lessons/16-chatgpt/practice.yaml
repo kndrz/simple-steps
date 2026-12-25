@@ -7,12 +7,12 @@ check:
   - question: 'You said your question, and the box shows: “how do i bake an apple pie”. Fix it?'
     image:
       src: media/shared/chatgpt/voice.svg
-      alt: Two ChatGPT pages. Left, 1 marks the microphone in the text field. Right, a wavy line fills the field as you speak; 2 marks the round button with a square at its end.
+      alt: Two ChatGPT text fields. In the top one, 1 marks the microphone. In the bottom one, a wavy line fills the field as you speak; 2 marks the round button with a square.
     answers:
       - text: No, AI understands it without capitals too.
         right: true
         why: The words are right, only the capitals are missing. AI understands it as it is.
-      - text: Yes, or it will not answer.
+      - text: Yes, without capitals AI will not answer.
         why: It will answer. Only a wrong word is worth fixing.
       - text: I say it again, louder.
         why: No need. The words are right, AI understands them.

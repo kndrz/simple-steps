@@ -9,11 +9,9 @@ if (window.top !== window.self) document.documentElement.style.display = 'none';
 // pushes the step down when src/scripts/come-back.ts shows it (a layout shift of 0.2 on a phone).
 try {
   const root = document.documentElement;
-  // A computer, as src/scripts/open-link.ts › familyOf tells: a phone task's card (data-phone-task,
-  // once lessons mark it) stays hidden there, as come-back.ts leaves it.
-  if (!/Android/i.test(navigator.userAgent) && !/iPhone|iPod/.test(navigator.userAgent)) root.dataset.computer = '';
   // Whose steps this browser follows, as src/scripts/open-link.ts › pathOf tells (an iPad: the
-  // iPhone's): a step of another device's path keeps its card hidden (data-path), as come-back.ts does.
+  // iPhone's): a step of another device's path keeps its card hidden (data-path), and so does a phone
+  // task's on a computer (data-phone-task), as come-back.ts does.
   const agent = navigator.userAgent;
   root.dataset.ownPath = /Android/i.test(agent)
     ? 'android'

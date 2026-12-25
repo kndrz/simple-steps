@@ -22,8 +22,8 @@ check:
         why: Puslapis gali atrodyti tikras ir paprašyti kortelės. Geriau nespauskite.
   - question: Prie paštomato įvedėte kodą, bet durelės neatsidarė. Ką darote?
     image:
-      src: media/shared/parcel/parcel-idea.svg
-      alt: 'Telefonas su žinute, joje – šešių ženklų kodas, o šalia – paštomatas.'
+      src: media/shared/parcel/parcel-closed.svg
+      alt: 'Telefonas su žinute, joje – šešių ženklų kodas. Šalia – paštomatas: visos durelės uždarytos, ekrane – raudonas kryželis.'
     answers:
       - text: Bandau kitus skaičius, kol atsidarys kurios nors durelės.
         why: Svetimos durelės neatsidarys. Pirma patikrinkite savo kodą ir adresą.

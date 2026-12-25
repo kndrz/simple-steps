@@ -15,7 +15,7 @@
 # Translating: write the names in bold as your language's phones and chatgpt.com show them.
 id: 28-ask-ai-screen
 status: published
-translatedFrom: {lang: lt, source: "3d1c0b38d73c", practice: "7aeb4232ff5c"}
+translatedFrom: {lang: lt, source: "b0bc3a245d14", practice: "7aeb4232ff5c"}
 order: 28
 group: ai
 reviewed: 2026-12-24
@@ -46,12 +46,9 @@ explain:
 steps:
   - title: Here is how it works
     kind: read
-    text: Here is what AI answered after seeing a screenshot.
+    text: Here is what AI answered after seeing a screenshot of a shop page.
     example:
       app: ChatGPT
-      got:
-        from: Shop page
-        text: 'Water filter, 14.90. Log in · Sign up · Buy without an account'
       turns:
         - me: I want to buy this filter. What do I press? One step at a time.
         - ai: |

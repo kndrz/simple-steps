@@ -9,8 +9,9 @@
  *
  * A computer only: a phone cannot scan its own screen. The words for "computer" are its one
  * `data-for` child, so src/scripts/open-link.ts › showWayBack hides the whole block on a phone, as it
- * hides a way back with nothing for that device. Before the script (or without it), it shows unless
- * the page's address names a phone.
+ * hides a way back with nothing for that device. A phone's task (`data-phone-task`): an iPad, which
+ * does it itself as an iPhone does (pathOf), gets none either. Before the script (or without it), it
+ * shows unless the page's address names a phone.
  */
 import type { BackFamily } from '../lib/open-link';
 import { makeT } from '../lib/i18n';
@@ -30,7 +31,7 @@ const t = makeT(lang);
 const url = absolute(href);
 const { size, d } = qrPath(url);
 ---
-<div class="practice-code" data-way-back="code" lang={labelLang} hidden={family !== undefined && family !== 'computer'}>
+<div class="practice-code" data-way-back="code" data-phone-task lang={labelLang} hidden={family !== undefined && family !== 'computer'}>
   <figure data-for="computer" hidden={family !== undefined && family !== 'computer'}>
     <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={t('player.practiceCode.label')} shape-rendering="crispEdges">
       <rect width={size} height={size} fill="#fff" />

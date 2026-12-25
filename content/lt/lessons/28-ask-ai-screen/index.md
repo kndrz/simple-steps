@@ -44,12 +44,9 @@ explain:
 steps:
   - title: Štai kaip tai veikia
     kind: read
-    text: Štai ką DI atsakė, pamatęs ekrano kopiją.
+    text: Štai ką DI atsakė, pamatęs parduotuvės puslapio ekrano kopiją.
     example:
       app: ChatGPT
-      got:
-        from: Parduotuvės puslapis
-        text: 'Vandens filtras, 14,90 €. Prisijungti · Registruotis · Pirkti be registracijos'
       turns:
         - me: Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.
         - ai: |

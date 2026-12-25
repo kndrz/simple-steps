@@ -6,9 +6,9 @@ check:
     answers:
       - text: Taip. DI įskaitys.
         why: DI gali spėti ir nurodyti ne tą detalę. Fotografuokite dar kartą.
-      - text: Taip, tik prieš tai padidinu.
+      - text: Taip, tik prieš tai ją padidinu.
         why: Padidinus neryškumas tik padidėja. Fotografuokite iš arčiau ir šviesiau.
-      - text: Ne. Fotografuoju iš arčiau ir šviesiau.
+      - text: Ne. Fotografuoju iš arčiau, šviesiau.
         right: true
         why: Ko neįskaitote jūs, dažnai neįskaitys ir DI. Ryški nuotrauka – tikslesnis atsakymas.
   - question: DI nurodė detalės numerį. Ką darote prieš užsakydami?

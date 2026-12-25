@@ -444,9 +444,10 @@ html.has-bottom-keys {
   html:not([data-come-back-closed], [data-come-back-ready]) .come-back[hidden] {
     display: block !important; /* over base.css's [hidden] rule, which is !important too */
   }
-  /* A task done on a phone, read on a computer: no flash before come-back.ts leaves its card hidden.
-     The card carries data-phone-task on such a step (ComeBack.astro › phoneTask). */
-  html[data-computer] .come-back[data-phone-task][hidden] {
+  /* A task done on a phone, read on a computer (not an iPad: it does the task itself): no flash
+     before come-back.ts leaves its card hidden. The card carries data-phone-task on such a step
+     (ComeBack.astro › phoneTask). */
+  html[data-own-path='computer'] .come-back[data-phone-task][hidden] {
     display: none !important;
   }
   /* A step of one device's own path, read on a browser that follows another's: the same. The card
