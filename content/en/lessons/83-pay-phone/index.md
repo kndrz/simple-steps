@@ -41,7 +41,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open Google Wallet. At the bottom, press the key with a plus (1) and choose a card. Point the camera at your card (2) and confirm with the code from your bank.
+    text: Open Google Wallet. At the bottom, press the button with a plus (1) and choose a card. Point the camera at your card (2) and confirm with the code from your bank.
     image:
       src: media/shared/pay/pay-add-android.svg
       alt: 'Two phones. 1, at the bottom, a key with a plus, outlined. 2, in the camera view, a bank card, outlined.'

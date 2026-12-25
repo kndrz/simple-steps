@@ -13,8 +13,8 @@ check:
   - question: A “bank employee” calls and asks for a code to “add your card to the phone”. What do you do?
     answers:
       - text: I tell them; it's the bank.
-        why: That way a scammer adds your card to their phone. Don't tell the code.
-      - text: I don't tell them, and hang up.
+        why: That way a scammer adds your card to their phone. Don't tell them the code.
+      - text: I don't tell them, and I hang up.
         right: true
         why: Only you type the code, on your own phone.
       - text: I tell them only the last digits.
