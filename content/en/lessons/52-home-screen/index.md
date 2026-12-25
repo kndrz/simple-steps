@@ -5,7 +5,8 @@
 #   straight away), "Scroll down and tap Add to Home Screen", "Tap Add"
 #   (https://support.apple.com/guide/iphone/iph42ab2f3a7/26/ios/26).
 # - Android (Chrome): the three dots at the top right › "Add to Home screen" › sometimes "Create shortcut" or
-#   "Install" › "Add". The words come from how-to pages of other sites, not from a Google source or a real
+#   "Install" › "Add". Google's Chrome help (https://support.google.com/chrome/answer/9658361, read 2026-12-25) says
+#   More › "Install and create shortcut" › "Install": that is step 2's tip. The other words come from how-to pages of other sites, not from a Google source or a real
 #   screen: hence unverified.
 # - iOS 26: the Add screen has an "Open as Web App" switch, on by default; the icon then opens without the Safari bar,
 #   with its own storage (WebKit bug 181849).
@@ -49,7 +50,7 @@ steps:
       src: media/shared/homescreen/menu-android.svg
       alt: 'Two Android phones with a website. 1: the three dots at the top right, circled. 2: in the menu that opened, the line with a phone and a plus, circled.'
       marked: [Add to Home screen]
-    tip: No three dots at the top, but three lines at the bottom right? Press them, then “Add page to” and “Home screen”.
+    tip: No such line? Press “Install and create shortcut”, then “Install”. No three dots at the top, but three lines at the bottom right? Press them, then “Add page to” and “Home screen”.
   - title: Open the menu
     kind: do
     only: [iphone]

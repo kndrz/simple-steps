@@ -14,11 +14,12 @@
 #   informacija“ › „Kritinės padėties kontaktai“ › „Pridėti kontaktą“; „Kritinės padėties informacijos prieiga“ ›
 #   „Rodyti, kai užrakinta“. Užrakintame ekrane: perbraukti aukštyn › „Kritinė padėtis“ › „Peržiūrėti kritinės
 #   padėties informaciją“.
-# - Lietuviški žodžiai paimti iš pagalbos puslapių, ne nuo tikro ekrano: todėl unverified.
+# - Visi paryškinti ir kabutėse rašomi žodžiai sutikrinti su šiais oficialiais lietuviškais puslapiais (2026-12-25);
+#   nuo tikro ekrano dar neperskaityti: todėl unverified.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/emergency/*.svg).
 id: 60-emergency-contact
 status: published
-unverified: lietuviški telefonų meniu žodžiai paimti iš pagalbos puslapių, ne nuo tikro ekrano
+unverified: "Visi lietuviški žodžiai sutikrinti su oficialiais „Apple“, „Samsung“ ir „Google“ pagalbos puslapiais lietuviškai (2026-12-25), bet nuo tikro ekrano dar neperskaityti"
 order: 285
 group: safe
 reviewed: 2026-12-25
@@ -69,7 +70,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite „Avariniai kontaktai“. Tada **Pridėti narį** (1), pasirinkite artimąjį ir paspauskite **Atlikta**.
+    text: Paspauskite avarinių kontaktų eilutę. Tada **Pridėti narį** (1), pasirinkite artimąjį ir paspauskite **Atlikta**.
     image:
       src: media/shared/emergency/android-add.svg
       alt: 'Telefone kontaktų puslapis. 1 – apibrėžta eilutė su pliusu.'
