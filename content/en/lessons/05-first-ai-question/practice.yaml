@@ -8,9 +8,9 @@ check:
         right: true
         why: It is clear what you are asking, for how many people and what you have. You would ask a person the same way.
       - text: What would be a good thing to make for dinner?
-        why: AI does not know how many you are or what you have. Put that in the question.
+        why: AI does not know how many of you there are or what you have. Put that in the question.
       - text: Help me with dinner, please.
-        why: AI only knows it is dinner. Say how many you are and what you have.
+        why: AI only knows it is dinner. Say how many of you there are and what you have.
   - question: The answer is long and confusing. What do you do?
     image:
       src: media/shared/chatgpt/phone-answer.svg

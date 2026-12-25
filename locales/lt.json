@@ -155,7 +155,7 @@
       "done": "Štai jūsų ekrano kopija. Pavyko!",
       "alt": "Jūsų ekrano kopija",
       "wrong": "Tai ne paveikslėlis. Pirmiausia padarykite ekrano kopiją, tada bandykite dar kartą.",
-      "note": "Ekrano kopija rodoma tik čia. Ji niekur nesiunčiama ir neišsaugoma."
+      "note": "Kopiją matote tik jūs – ši svetainė jos niekur nesiunčia."
     },
     "tabTitle": "{site} · {n}/{total} {lesson}",
     "stepOf": "Žingsnis\u00a0{n} iš\u00a0{total}",

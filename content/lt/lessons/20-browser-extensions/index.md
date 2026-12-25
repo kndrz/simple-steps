@@ -102,7 +102,7 @@ steps:
   - title: Pažiūrėkite, kas jį sukūrė
     kind: do
     text: |
-      Parduotuvės paieškoje parašykite „Google vertėjas“ ir jį paspauskite. Jo puslapyje po pavadinimu parašyta, kas jį siūlo.
+      Paieškoje parašykite „Google vertėjas“, paspauskite „Enter“ ir sąraše atidarykite vertėją. Po pavadinimu parašyta, kas jį siūlo.
 
       Kūrėjas turi būti įmonė, kurią žinote, o ne niekam nežinomas vardas. Ženklelis su varnele šalia kūrėjo reiškia, kad „Google“ patikrino jo tapatybę.
     image:
@@ -115,7 +115,7 @@ steps:
     text: |
       Pažiūrėkite į žvaigždutes ir naudotojų skaičių. Po jomis paspauskite mėlyną įvertinimų skaičių.
 
-      Prie **Rūšiuoti pagal** pasirinkite **Nuo mažiausio iki didžiausio įvertinimo**. Perskaitykite kelis blogiausius atsiliepimus.
+      Atsiliepimų viršuje paspauskite **Rūšiuoti pagal** ir pasirinkite **Nuo mažiausio iki didžiausio įvertinimo**. Perskaitykite kelis blogiausius atsiliepimus.
     image:
       src: third-party/lt/20-browser-extensions/5.webp
       alt: Tas pats plėtinio puslapis. Apibrėžta eilutė su žvaigždutėmis, naudotojų skaičiumi ir paskutinio atnaujinimo metais. Rodyklė rodo į nuorodą „įvertinimai“ po žvaigždutėmis.
@@ -126,7 +126,7 @@ steps:
   - title: Perskaitykite, ko jis prašo
     kind: do
     text: |
-      Paspauskite **Prid. į „Chrome“** („Edge“ – **Gauti**, paklaus – **Leisti**). Lange išvardyta, ką plėtinys galės daryti.
+      Paspauskite **Prid. į „Chrome“**. „Edge“ – **Gauti**, jei paklaus – **Leisti**. Lange išvardyta, ką plėtinys galės daryti.
 
       Plačiausias – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1): jis matys viską. Per daug ar abejojate? Spauskite **Atšaukti** (2): niekas nebus įdiegta. Sutinkate? Spauskite **Pridėti plėtinį** (3).
     image:
@@ -150,7 +150,7 @@ steps:
     text: |
       Nieko neįdiegėte? Spauskite **Toliau**.
 
-      Viršuje dešinėje paspauskite mygtuką su dėlionės detale, **Plėtiniai** (1). Sąraše šalia plėtinio pavadinimo paspauskite smeigtuką (2). „Edge“ ženklas gali atrodyti kitaip.
+      Viršuje dešinėje paspauskite mygtuką su dėlionės detale – jis vadinasi **Plėtiniai** (1). Sąraše šalia plėtinio pavadinimo paspauskite smeigtuką (2). „Edge“ ženklas gali atrodyti kitaip.
     image:
       src: media/shared/browser/extension-pin.svg
       alt: Mygtukas su dėlionės detale viršuje dešinėje apibrėžtas ir pažymėtas skaičiumi 1. Po juo atsidariusiame sąraše smeigtukas šalia pirmojo plėtinio apibrėžtas ir pažymėtas skaičiumi 2.
