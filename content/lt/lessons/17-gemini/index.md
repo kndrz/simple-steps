@@ -63,6 +63,7 @@ steps:
             - **Žieminiai česnakai** (sodinami rudenį): spalio mėnuo, dažniausiai nuo spalio vidurio iki pabaigos. Sodinkite likus maždaug 4–6 savaitėms iki nuolatinių šalčių.
             - **Vasariniai česnakai** (sodinami pavasarį): paprastai nuo kovo pabaigos iki balandžio vidurio.
   - title: Prisijunkite prie „Gemini“
+    sensitive: true
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
     text: |

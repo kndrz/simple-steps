@@ -77,6 +77,7 @@ steps:
 
             Susidomėjus kreiptis asmenine žinute!
   - title: Prisijunkite prie „Copilot“
+    sensitive: true
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |

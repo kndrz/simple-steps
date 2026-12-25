@@ -63,6 +63,7 @@ steps:
       alt: 'Du telefonai. Formoje pažymėta prekė ir pirmas pasirinkimas, 1 – apibrėžtas mėlynas mygtukas apačioje. Paskui – laiškas su žaliu varnele ir brūkšniniu kodu.'
     tip: Parduotuvei reikia pranešti raštu, vien išsiųsti prekę neužtenka. Formos nėra? Parašykite el. laišką, kad atsisakote pirkinio.
   - title: Išsiųskite prekę
+    sensitive: true
     kind: do
     away: none
     text: |

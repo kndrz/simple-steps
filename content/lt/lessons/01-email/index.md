@@ -78,6 +78,7 @@ steps:
         why: Tinka. Užimtas? Pridėkite skaičių.
         good: true
   - title: Pradėkite kurti paskyrą
+    sensitive: true
     kind: do
     open: {url: https://gmail.com, name: Gmail}
     text: |
