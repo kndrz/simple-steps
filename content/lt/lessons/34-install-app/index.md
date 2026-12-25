@@ -84,7 +84,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite programėlę **„Play“ parduotuvė** (1) – spalvotą trikampį. Spauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Po laukeliu atsiras sąrašas – spauskite jame tą pavadinimą.
+      Atidarykite programėlę **„Play“ parduotuvė** (1) – spalvotą trikampį. Spauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Sąraše spauskite tą pavadinimą.
     image:
       src: media/shared/apps/store-android.svg
       alt: 'Du „Android“ telefonai. 1 – pradžios ekrane apibrėžta parduotuvės piktograma su trikampiu. 2 – atsivėrusios parduotuvės viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu.'
@@ -96,7 +96,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Atidarykite programėlę **„App Store“** (1) – mėlyną piktogramą su balta raide A. Apačioje dešinėje spauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Atsiras sąrašas – spauskite jame tą pavadinimą.
+      Atidarykite programėlę **„App Store“** (1) – mėlyną piktogramą su balta raide A. Apačioje dešinėje spauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Sąraše spauskite tą pavadinimą.
     image:
       src: media/shared/apps/store-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – pradžios ekrane apibrėžta parduotuvės piktograma su raide A. 2 – atsivėrusios parduotuvės apačioje dešinėje apibrėžtas apskritas mygtukas su didinamuoju stiklu.'

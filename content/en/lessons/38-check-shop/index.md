@@ -11,7 +11,7 @@
 # No real shop is named as good or bad. The drawing is shared and wordless (media/shared/shop/search-reviews.svg); steps 1 and 2 use a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "4ab811858876", practice: "8dbe5089ebb0"}
+translatedFrom: {lang: lt, source: "b75cb40bdf6a", practice: "8dbe5089ebb0"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe
@@ -69,7 +69,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: No menu? Tap the box once, then hold your finger on it again.
+    tip: No menu? Press the box once, then hold your finger on it again.
   - title: Now ask it yourself
     kind: do
     only: [windows, mac, chromebook]

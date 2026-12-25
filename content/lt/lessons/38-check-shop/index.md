@@ -64,7 +64,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       DI pirmiausia pasakys, ar parduotuvė atrodo patikima, ir paaiškins kodėl.
-    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada paspauskite rodyklę.
     prompt: |
       Ar ši parduotuvė patikima? „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
     image:
@@ -78,7 +78,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       DI pasakys, ar parduotuvė atrodo patikima, ir kodėl.
-    there: Ten spustelėkite laukelį, paspauskite Ctrl ir V, tada rodyklę.
+    there: Ten spustelėkite laukelį, paspauskite Ctrl ir V, tada paspauskite rodyklę.
     prompt: |
       Ar ši parduotuvė patikima? „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
     image:
@@ -119,7 +119,7 @@ steps:
     text: |
       Patikrinkite parduotuvės adresą apačioje. Padarykite ekrano kopiją ir grįžkite.
     only: [windows, mac, chromebook]
-    there: Ten spustelėkite laukelį, Ctrl ir V, parašykite **Ar ji patikima?** (1), tada rodyklę (2).
+    there: Ten spustelėkite laukelį, Ctrl ir V, parašykite **Ar ji patikima?** (1), tada paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
