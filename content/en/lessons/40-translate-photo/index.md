@@ -11,7 +11,7 @@
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 id: 40-translate-photo
 status: published
-translatedFrom: {lang: lt, source: "d758d3d368a3", practice: "43271f2fa93f"}
+translatedFrom: {lang: lt, source: "a5732fb036e7", practice: "43271f2fa93f"}
 order: 275
 group: life
 reviewed: 2026-12-24
@@ -53,7 +53,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Send ChatGPT the same label. Compare the answer with step 1: are the date and the 3 days the same?
+      Send the label to ChatGPT. Compare with step 1.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: |
       Translate this into English and explain in plain words what it means.
@@ -68,11 +68,9 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Photograph the whole text, straight on. Cover any ID number with a finger.
-
-      In ChatGPT you attach it with **+** (1), then **Photos** (2).
+      Photograph the whole text. Cover ID numbers with a finger.
     prompt: Translate this into English and explain in plain words what it means.
-    there: There, pick the photo, paste the question and press the arrow.
+    there: There, press **+** (1), **Photos** (2) and the photo. Paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
@@ -83,11 +81,9 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Photograph the whole text, straight on. Cover any ID number with a finger.
-
-      In ChatGPT you attach it with **+** (1), then **Photo Library** (2).
+      Photograph the whole text. Cover ID numbers with a finger.
     prompt: Translate this into English and explain in plain words what it means.
-    there: There, pick the photo, paste the question and press the arrow.
+    there: There, press **+** (1), **Photo Library** (2) and the photo. Paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'

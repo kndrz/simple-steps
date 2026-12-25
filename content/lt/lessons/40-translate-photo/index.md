@@ -51,7 +51,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nusiųskite tą pačią etiketę „ChatGPT“. Palyginkite atsakymą su pirmuoju žingsniu: ar sutampa data ir 3 dienos?
+      Nusiųskite etiketę „ChatGPT“ ir palyginkite su 1 žingsniu.
     there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
@@ -66,11 +66,9 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite visą užrašą, tiesiai, ne kreivai. Asmens kodą, jei yra, uždenkite pirštu.
-
-      „ChatGPT“ nuotrauką prisegsite taip: **+** (1), tada **Nuotraukos** (2).
+      Nufotografuokite visą užrašą. Asmens kodą uždenkite pirštu.
     prompt: Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
-    there: Ten pasirinkite nuotrauką, įklijuokite klausimą ir paspauskite rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir nuotrauką. Įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
@@ -81,11 +79,9 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite visą užrašą, tiesiai, ne kreivai. Asmens kodą, jei yra, uždenkite pirštu.
-
-      „ChatGPT“ nuotrauką prisegsite taip: **+** (1), tada **Nuotraukų biblioteka** (2).
+      Nufotografuokite visą užrašą. Asmens kodą uždenkite pirštu.
     prompt: Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
-    there: Ten pasirinkite nuotrauką, įklijuokite klausimą ir paspauskite rodyklę.
+    there: Spauskite **+** (1), **Nuotraukų biblioteka** (2), nuotrauką. Įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'
