@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "75c1244ea919", practice: "710a1493ea2d"}
+translatedFrom: {lang: lt, source: "75c1244ea919", practice: "9581b134d12a"}
 order: 0
 reviewed: 2026-12-20
 group: internet

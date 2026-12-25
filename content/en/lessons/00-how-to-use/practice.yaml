@@ -129,12 +129,12 @@ try:
 check:
   - question: You pressed **Open wikipedia.org** and the lesson is gone. Where is it?
     answers:
-      - text: Still open in its own tab. I go back to that tab.
+      - text: Still open in its own tab. I go back to it.
         right: true
         why: The button opens the website in a new tab, and the lesson stays in its own tab.
       - text: It closed. I start again.
-        why: Nothing closed. The lesson is still open in its own tab. Go back to that tab.
-      - text: The other website replaced it.
+        why: Nothing closed. The lesson is still open in its own tab. Press the tabs button to find it.
+      - text: The other website replaced it for good.
         why: The other website opened next to it, in a new tab. The lesson stayed.
   - question: A step is not clear, and you are stuck. What do you do?
     image:
@@ -143,9 +143,9 @@ check:
     answers:
       - text: I press **Stuck?** at the top.
         right: true
-        why: There you find a ready question for AI and a way to send the step to someone.
-      - text: I close the website. Something must be broken.
-        why: You can't break anything here. Press **Stuck?** at the top to get help.
+        why: It offers help with this step, a ready AI question and a way to send the step to a person.
+      - text: I press **Lessons** and pick another lesson.
+        why: You can, but you won't learn this step that way. Press **Stuck?** at the top.
       - text: I wait. Help pops up after a while.
         why: Nothing here pops up by itself, and nothing has a timer. Press **Stuck?** at the top.
   - question: Yesterday you stopped halfway. Today you open the website on the same phone or computer. How do you continue the lesson?
@@ -153,7 +153,7 @@ check:
       - text: On the home page, I press **Continue where you stopped**.
         right: true
         why: On the same device the website remembers which steps you have seen. You don't need to do anything.
-      - text: I make an account first.
+      - text: I open **My progress** and make an account first.
         why: No account needed. On the same device the website remembers by itself.
       - text: I start the lesson again. The website forgot.
         why: It did not forget. On the same device it remembers which steps you have seen.

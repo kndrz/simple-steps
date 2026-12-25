@@ -30,10 +30,10 @@ check:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Three cases, each with an arrow down to the name of an app. 1: a phone with an envelope, Gemini. 2: a desktop computer, Copilot. 3: a browser window, ChatGPT.'
     answers:
-      - text: You sign in with the account you have, with no new sign-up.
+      - text: You sign in with the account you have, no new sign-up.
         right: true
         why: That is the only reason. With an account you already have, you do not need to sign up.
       - text: It is the only free one.
         why: All four are free to start with.
-      - text: Its answers are always the best.
+      - text: Its answers are always the best and most exact.
         why: For a beginner the four do much the same job.

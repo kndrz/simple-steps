@@ -73,8 +73,8 @@ scripts/in-container.sh npm run gate   # everything CI runs, in CI's image; must
 - Anything you can see: follow [DESIGN.md](../docs/DESIGN.md) (one amber key per screen, everything pressable
   looks like a key, text from 20px) and attach screenshots, phone and desktop, light and dark
   (`npm run build && npm run shots`).
-- Small pull requests, one change each, with a clear title. Add a line to `CHANGELOG.md` under
-  **Unreleased** when users or forks will notice.
+- Small pull requests, one change each, with a clear title. When users or forks will notice, add
+  one new file to `changes/` (see [changes/README.md](../changes/README.md)); never edit `CHANGELOG.md`.
 - New dependencies need a reason in the pull request; versions are exact (`npm i -E`).
 
 ## Screenshots of other apps
