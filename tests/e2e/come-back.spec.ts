@@ -233,28 +233,31 @@ test('lesson 0, a lesson for every device: its first page asks; an old link to i
   }
 });
 
-test('a task done on a phone, read on a computer: no come-back card and no tab help, "Do this on your phone" instead (walkthrough round 10, lesson 4 step 4); an iPad does it as an iPhone does', async ({
+test('a task done on a phone, read on a computer: no come-back card and no tab help, "Do this on your phone" instead (walkthrough round 10, lesson 4 step 4; a phone lesson\'s shared steps, 24 and 44 step 2); an iPad does it as an iPhone does', async ({
   browser,
 }, info) => {
   test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
-  const step = phoneTaskComeBackPages()[0];
-  test.skip(!step, 'no phone task with a come-back card');
+  const steps = phoneTaskComeBackPages();
+  test.skip(steps.length === 0, 'no phone task with a come-back card');
   for (const { name, userAgent, touchPoints, phone } of phoneTaskReaders) {
     const context = await readerOn(browser, userAgent, touchPoints);
     const page = await context.newPage();
-    await page.goto(step!);
-    // "Show me how to switch tabs" in Stuck? is there (a key opening a sheet by now, or still its <details>).
-    const how = page.locator('.way-back-how[data-phone-task]');
-    await expect(how, name).toHaveCount(1);
-    if (!phone) {
-      await expect(page.locator('.player-say > .way-back-phone'), name).toBeVisible();
-      await expect(page.locator('[data-come-back]'), name).toBeHidden();
-      await expect(how, name).toBeHidden();
-    } else {
-      // The iPad too (review of PR 161, S1): it follows the iPhone's steps, "iPhone or iPad".
-      await expect(page.locator('[data-come-back]'), name).toBeVisible();
-      await expect(page.locator('.player-say > .way-back-phone'), name).toBeHidden();
-      expect(await how.evaluate((el) => (el as HTMLElement).hidden), name).toBe(false);
+    for (const step of steps) {
+      await page.goto(step);
+      const on = `${step} read on ${name}`;
+      // "Show me how to switch tabs" in Stuck? is there (a key opening a sheet by now, or still its <details>).
+      const how = page.locator('.way-back-how[data-phone-task]');
+      await expect(how, on).toHaveCount(1);
+      if (!phone) {
+        await expect(page.locator('.player-say > .way-back-phone'), on).toBeVisible();
+        await expect(page.locator('[data-come-back]'), on).toBeHidden();
+        await expect(how, on).toBeHidden();
+      } else {
+        // The iPad too (review of PR 161, S1): it follows the iPhone's steps, "iPhone or iPad".
+        await expect(page.locator('[data-come-back]'), on).toBeVisible();
+        await expect(page.locator('.player-say > .way-back-phone'), on).toBeHidden();
+        expect(await how.evaluate((el) => (el as HTMLElement).hidden), on).toBe(false);
+      }
     }
     await context.close();
   }
