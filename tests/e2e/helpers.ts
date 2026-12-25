@@ -72,12 +72,28 @@ export function comeBackPages(): string[] {
   if (!existsSync('dist/lessons')) return pages;
   for (const id of readdirSync('dist/lessons').sort()) {
     for (let n = 1; existsSync(`dist/lessons/${id}/${n}/index.html`); n++) {
-      if (readFileSync(`dist/lessons/${id}/${n}/index.html`, 'utf8').includes('data-come-back')) pages.push(`lessons/${id}/${n}/`);
+      // A phone task's card (data-phone-task) stays hidden on a computer: phoneTaskComeBackPages.
+      const html = readFileSync(`dist/lessons/${id}/${n}/index.html`, 'utf8');
+      if (html.includes('data-come-back') && !html.includes('data-come-back data-phone-task')) pages.push(`lessons/${id}/${n}/`);
     }
   }
   return pages;
 }
 export const comeBackPage = (): string | null => comeBackPages()[0] ?? null;
+
+/** Steps whose come-back card is for a task done on a phone (lesson 4 step 4): a computer shows no card there. */
+export function phoneTaskComeBackPages(): string[] {
+  if (!existsSync('dist/lessons')) return [];
+  return readdirSync('dist/lessons')
+    .sort()
+    .flatMap((id) => {
+      const out: string[] = [];
+      for (let n = 1; existsSync(`dist/lessons/${id}/${n}/index.html`); n++)
+        if (readFileSync(`dist/lessons/${id}/${n}/index.html`, 'utf8').includes('data-come-back data-phone-task'))
+          out.push(`lessons/${id}/${n}/`);
+      return out;
+    });
+}
 
 /** Number of the first step of the guide lesson that has the wanted part (found in the built pages). */
 export function guideStepWith(marker: string): number {

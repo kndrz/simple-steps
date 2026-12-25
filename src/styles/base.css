@@ -918,3 +918,13 @@ dialog::backdrop {
     padding: 0;
   }
 }
+
+/* A short name or address joined by a hyphen or a dot ("Smart-ID", src/lib/markdown.ts › keepWhole):
+   it moves to the next line whole instead of splitting at the hyphen; one too long for the row
+   still breaks inside it. A link's underline goes on through it. */
+.whole {
+  display: inline-block;
+  max-width: 100%;
+  text-decoration: inherit;
+  text-indent: 0;
+}

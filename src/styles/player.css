@@ -428,8 +428,7 @@ html.has-bottom-keys {
     display: block !important; /* over base.css's [hidden] rule, which is !important too */
   }
   /* A task done on a phone, read on a computer: no flash before come-back.ts leaves its card hidden.
-     Matches once the card carries data-phone-task (ComeBack.astro › phoneTask, coming with the lesson
-     32 to 35 work); until then a computer shows the card, as main does. */
+     The card carries data-phone-task on such a step (ComeBack.astro › phoneTask). */
   html[data-computer] .come-back[data-phone-task][hidden] {
     display: none !important;
   }
