@@ -11,7 +11,8 @@
  *   picture waits under the keys, wholly or cut, as the step opens (walkthrough round 19, P1: lesson
  *   40 step 3 at 360 × 740 ended at Copy, the Open key and lines 3 and 4 unseen under the keys). Not
  *   on every long step: a phone is scrolled by habit. Shown with the page at its top, it goes once
- *   those parts are scrolled into sight, and comes back only at the top again. src/scripts/fit.ts
+ *   those parts are scrolled into sight, and comes back only at the top again; after Copy, which
+ *   scrolls them into sight itself (fit.ts › showAboveKeys), it stays off. src/scripts/fit.ts
  *   decides it and makes room for it (`data-more-first`), so it covers no key in sight; on a phone it
  *   says the shorter words (`data-more-short`).
  */
@@ -23,13 +24,15 @@ const TWO_COLUMNS_REM = 45.6;
 export const SLACK = 4;
 /**
  * A phone's Open step: the parts whose waiting under the keys "More below" says (line 3, line 4, the
- * cookie line; the step's picture, wherever fit.ts placed it). Only with the Open key in the step's words.
+ * cookie line; the step's picture, wherever fit.ts placed it). Only with the Open key in the step's words,
+ * not on a Try it step.
  */
 const PHONE_PARTS = '.player-say > .open-site > :is(.open-cookies, .open-then, .open-back), [data-fit-media]';
 
 /** Whether a phone's Open step has one of PHONE_PARTS ending under `edge` (px from the window's top). */
 export function phonePartsUnder(edge: number): boolean {
-  if (!document.querySelector('.player-say > .open-site')) return false;
+  // A Try it step: its Open key moves into the practice's box once the practice is done (way-back.spec.ts).
+  if (!document.querySelector('.player-say > .open-site') || document.querySelector('.player-try')) return false;
   return [...document.querySelectorAll<HTMLElement>(PHONE_PARTS)].some(
     (part) => part.getClientRects().length > 0 && part.getBoundingClientRect().bottom > edge + SLACK,
   );

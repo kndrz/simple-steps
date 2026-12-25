@@ -442,7 +442,8 @@ for (const size of PHONE_SIZES) {
         });
         const found = await page.evaluate((most) => {
           const site = document.querySelector('.player-say > .open-site');
-          if (!site?.getClientRects().length) return null; // the key after a Try it's practice: its own test
+          // A Try it step: its key moves into the practice's box once it is done (way-back.spec.ts).
+          if (!site?.getClientRects().length || document.querySelector('.player-try')) return null;
           const nav = document.querySelector<HTMLElement>('.player-nav')!;
           const edge = nav.getBoundingClientRect().top;
           const rows = (el: Element | null) => {

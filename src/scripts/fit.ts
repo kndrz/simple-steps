@@ -167,6 +167,12 @@ export function showAboveKeys(block: Element) {
   for (const line of block.querySelectorAll<HTMLElement>(':scope > :is(.open-cookies, .open-then, .open-back)'))
     line.style.removeProperty('margin-top');
   const nav = document.querySelector<HTMLElement>('.player-nav');
+  // A phone's "More below" (moreFirst) is for the step as it opens: the step now scrolls to what it
+  // spoke of itself, and the line goes for good (till the step fits again).
+  if (nav?.hasAttribute('data-more-first')) {
+    nav.removeAttribute('data-more-first');
+    nav.removeAttribute('data-more-below');
+  }
   const keys =
     nav && getComputedStyle(nav).position === 'sticky' ? Math.min(nav.getBoundingClientRect().top, window.innerHeight) : window.innerHeight;
   const box = block.getBoundingClientRect();
@@ -258,12 +264,14 @@ export function initFit() {
   // something waits under the keys. The Open key's read lines go by this one: measured with the
   // line, line 4 was moved under the keys, and so kept the line on (1366 × 768, lesson 30 step 2).
   const plainKeysTop = () => {
-    const key = nav?.hasAttribute('data-more-below') ? nav.querySelector<HTMLElement>('.button') : null;
-    if (!nav || !key) return keysTop();
-    return (
-      window.innerHeight -
-      (nav.getBoundingClientRect().bottom - key.getBoundingClientRect().top + Number.parseFloat(getComputedStyle(nav).paddingTop))
-    );
+    // Measured, not worked out from the bar's padding: with the line the bar's padding is another
+    // (player.css), and line 4 or the cookie line ended up to 13px under the plain edge, cut by it
+    // once the line went (1366 × 768, lesson 9 step 2).
+    if (!nav?.hasAttribute('data-more-below')) return keysTop();
+    nav.removeAttribute('data-more-below');
+    const top = keysTop();
+    nav.setAttribute('data-more-below', '');
+    return top;
   };
 
   /**
