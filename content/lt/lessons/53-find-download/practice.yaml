@@ -1,0 +1,29 @@
+# The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
+check:
+  - question: Banko svetainėje paspaudėte „Atsisiųsti išrašą“. Atrodo, nieko neįvyko. Kur pirmiausia ieškosite?
+    answers:
+      - text: Aplanke „Atsisiuntimai“.
+        right: true
+        why: Atsisiųsti failai patenka ten, net jei ekrane nieko nepasirodė. Naujausias bus viršuje.
+      - text: El. pašte, tarp gautų laiškų.
+        why: Atsisiųstas failas laiške neatsiranda. Jis lieka jūsų įrenginyje, aplanke „Atsisiuntimai“.
+      - text: Niekur – reikia spausti dar kartą, kol pavyks.
+        why: Spaudžiant daug kartų atsiranda daug vienodų failų. Pirmiausia pažiūrėkite į „Atsisiuntimai“.
+  - question: Aplanke „Atsisiuntimai“ matote failą, kurio nesisiuntėte ir nežinote, kas tai. Ką darote?
+    answers:
+      - text: Neatveriu ir ištrinu.
+        right: true
+        why: Nežinomas failas gali būti kenkėjiška programa. Atverti jo neverta.
+      - text: Atveriu – gal tai tikra sąskaita.
+        why: Tikrą sąskaitą žinotumėte, nes ją atsisiuntėte patys. Nežinomo failo neatverkite.
+      - text: Nusiunčiu draugui, kad jis patikrintų.
+        why: Taip pavojų perduosite draugui. Tiesiog ištrinkite.
+  - question: Atvėrėte failų programėlę ar langą. Kur ieškosite ką tik atsisiųsto prašymo?
+    answers:
+      - text: „Atsisiuntimai“.
+        right: true
+        why: Ten patenka viskas, ką atsisiunčiate. Naujausi failai dažniausiai viršuje.
+      - text: „Dokumentai“.
+        why: Į „Dokumentai“ atsisiųsti failai patys nepatenka. Ieškokite „Atsisiuntimai“.
+      - text: „Nuotraukos“.
+        why: Ten – kameros nuotraukos. Atsisiųstas prašymas guli „Atsisiuntimai“.

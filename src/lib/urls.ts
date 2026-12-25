@@ -9,6 +9,14 @@ export function localeHref(lang: string, ...parts: (string | number)[]): string 
   return localePath(loadConfig(), lang, ...parts);
 }
 
+/**
+ * The list of lessons, opened at one lesson's card (LessonCard.astro's id): a learner who leaves a
+ * lesson by "Lessons" finds the lesson they were in, with its "Continue", without a long search.
+ */
+export function lessonsAt(lang: string, slug: string): string {
+  return `${localeHref(lang, 'lessons')}#lesson-${slug}`;
+}
+
 /** The route parameter for a language: undefined for the default language (src/pages/[...lang]/). */
 export function langParam(lang: string): string | undefined {
   return localeSegment(loadConfig(), lang);
