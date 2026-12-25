@@ -218,7 +218,7 @@
       "short": "Work in the {site} tab.",
       "go": {
         "android": "Press {icon} and choose that tab.",
-        "iphone": "Press {icon}, then “All Tabs” (or two squares), then choose that tab.",
+        "iphone": "Press {icon}, then “All Tabs”, then choose that tab.",
         "iphoneOther": "Press {icon} at the bottom, then choose that tab."
       },
       "reopen": "Tab gone? Open {site} again"
