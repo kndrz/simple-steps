@@ -15,7 +15,7 @@
 # example.com is an example address.
 id: 44-scan-qr
 status: published
-translatedFrom: {lang: lt, source: "e84dde28919d", practice: "c6fe9eb162ba"}
+translatedFrom: {lang: lt, source: "4567036c590b", practice: "c6fe9eb162ba"}
 order: 120
 group: device
 reviewed: 2026-12-24
@@ -43,9 +43,9 @@ steps:
     kind: do
     away: true
     text: |
-      Open the app with the camera sign (“Camera”). Aim the phone at a QR code so the whole code shows on the screen (1). No need to take a photo.
+      Open the app with the camera sign (“Camera”). Find a QR code on a package, a receipt or a poster. Aim the phone at it so the whole code shows on the screen (1). No need to take a photo.
 
-      A link with an address will show. Don't press it yet: read the address first, then come back here.
+      A link will show. Don't press it yet: read the address first, then come back here.
     image:
       src: media/shared/qr/qr-point.svg
       marked: [code]
@@ -55,11 +55,10 @@ steps:
     kind: do
     away: true
     text: |
-      Does the address in the link (1) look like the place's or the company's name? Then press the link.
+      Aim the camera at the code again. The address in the link (1) looks like the place's name? Press the link. Long or strange? Don't press it.
     image:
       src: media/shared/qr/qr-link.svg
       alt: 'The phone camera shows a QR code with a link under it: a globe sign and the address example.com. On the right, the link enlarged and ringed (1).'
-    tip: The address is long, strange or something else entirely? Don't press it, and close the camera.
-    warning: Scammers can stick their own code on a parking meter. The page asks for your card? Don't type anything. Pay at the machine or in the official app.
+    warning: Scammers can stick their own code on a parking meter. The page asks for your card? Type nothing. Pay at the machine or in the official app.
 ---
 Next time you'll open a menu, a ticket or instructions in a moment. Just always read the address first.
