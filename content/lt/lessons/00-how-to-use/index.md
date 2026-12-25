@@ -48,9 +48,9 @@ steps:
   - title: Skrituliukai rodo, kur esate
     kind: read
     text: |
-      Viršuje esantys skrituliukai – tai pamokos žingsniai. Geltonas – žingsnis, kuriame esate. Žali – jau baigti. Pilki – dar nebaigti.
+      Viršuje esantys skrituliukai – tai pamokos žingsniai. Didelis geltonas – žingsnis, kuriame esate. Žali su varnele – jau baigti. Pilki – dar nebaigti.
 
-      Žingsnį baigėte? Spauskite **Toliau** – skrituliukas taps žalias.
+      Žingsnį baigėte? Spauskite **Toliau** – skrituliukas taps žalias, su varnele.
   - title: Padidinkite paveikslėlį
     kind: do
     text: |

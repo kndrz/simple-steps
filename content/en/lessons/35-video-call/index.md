@@ -31,7 +31,7 @@
 # The pictures are drawings without words, shared by all languages (media/shared/calls/, media/shared/phone/).
 id: 35-video-call
 status: published
-translatedFrom: {lang: lt, source: "daf1d03413ee", practice: "67b5cdb8f24a"}
+translatedFrom: {lang: lt, source: "145e8f9791e5", practice: "67b5cdb8f24a"}
 order: 115
 group: talk
 reviewed: 2026-12-24
@@ -46,8 +46,8 @@ platforms: [android, iphone]
 short:
   - First write to the person, “Can I video call you now?”
   - At the top of your chat with them, press the video camera sign and wait until they answer.
-  - During the call you see four signs, a camera, a microphone, two arrows in a circle and a red button.
-  - To end the call, press the red button.
+  - During the call you see four signs, a camera, a microphone, two arrows in a circle and a red button with a handset.
+  - To end the call, press the red button with a handset.
 explain:
   diagram: flow
   parts: [{show: you, look: blue}, {show: smartphone, look: amber}, someone]
@@ -89,11 +89,11 @@ steps:
 
       Allow the camera and the microphone. Wait until the person answers.
 
-      When you have talked, press the red button (2).
+      When you have talked, press the red button with a handset (2).
     image:
       src: media/shared/calls/start-end.svg
       alt: 'Two phones. 1, at the top of a chat, beside the name of the person, the video camera sign is ringed. 2, at the bottom of a video call, the red button with a handset is ringed.'
-    tip: Nobody answers? Press the red button and try later. The person cannot see you? Press the camera sign. The camera may be off.
+    tip: Nobody answers? Press the red button with a handset and try later. The person cannot see you? Press the camera sign. The camera may be off.
   - title: Show what you see
     kind: read
     text: |

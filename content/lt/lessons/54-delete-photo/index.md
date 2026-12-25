@@ -62,7 +62,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Pirma nufotografuokite ką nors nereikalingo, pavyzdžiui, stalą. Atidarykite **Nuotraukos**, tada tą nuotrauką. Apačioje dešinėje paspauskite šiukšliadėžės ženklą (1), tada raudoną mygtuką (2).
+    text: Pirma nufotografuokite ką nors nereikalingo, pavyzdžiui, stalą. Atidarykite **Nuotraukos**, tada tą nuotrauką. Apačioje dešinėje paspauskite šiukšliadėžės ženklą (1), tada raudoną mygtuką, kuris ją ištrina (2).
     image:
       src: media/shared/deletephoto/deletephoto-delete-iphone.svg
       alt: 'Du „iPhone“ ekranai su atidaryta nuotrauka. 1 – apačioje dešinėje apibrėžtas šiukšliadėžės ženklas. 2 – iššokusiame lange apibrėžtas mygtukas raudonais žodžiais.'

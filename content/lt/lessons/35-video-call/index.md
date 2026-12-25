@@ -44,8 +44,8 @@ platforms: [android, iphone]
 short:
   - 'Pirma parašykite žmogui: „Ar galiu dabar paskambinti su vaizdu?“'
   - Pokalbio su juo viršuje spauskite vaizdo kameros ženklą ir palaukite, kol atsilieps.
-  - Per pokalbį ekrane yra keturi ženklai – kamera, mikrofonas, dvi rodyklės ratu ir raudonas mygtukas.
-  - Baigdami spauskite raudoną mygtuką.
+  - Per pokalbį ekrane yra keturi ženklai – kamera, mikrofonas, dvi rodyklės ratu ir raudonas mygtukas su rageliu.
+  - Baigdami spauskite raudoną mygtuką su rageliu.
 explain:
   diagram: flow
   parts: [{show: you, look: blue}, {show: smartphone, look: amber}, someone]
@@ -87,11 +87,11 @@ steps:
 
       Leiskite naudoti kamerą ir mikrofoną. Palaukite, kol žmogus atsilieps.
 
-      Pasikalbėję spauskite raudoną mygtuką (2).
+      Pasikalbėję spauskite raudoną mygtuką su rageliu (2).
     image:
       src: media/shared/calls/start-end.svg
       alt: 'Du telefonai. 1 – pokalbio viršuje, šalia žmogaus vardo, apibrėžtas vaizdo kameros ženklas. 2 – vaizdo skambučio apačioje apibrėžtas raudonas mygtukas su rageliu.'
-    tip: Niekas neatsiliepia? Spauskite raudoną mygtuką ir pabandykite vėliau. Žmogus jūsų nemato? Spauskite kameros ženklą – kamera gali būti išjungta.
+    tip: Niekas neatsiliepia? Spauskite raudoną mygtuką su rageliu ir pabandykite vėliau. Žmogus jūsų nemato? Spauskite kameros ženklą – kamera gali būti išjungta.
   - title: Parodykite, ką matote
     kind: read
     text: |

@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "664d75a237a5", practice: "e93550cf47f4"}
+translatedFrom: {lang: lt, source: "c9080ef3d350", practice: "e93550cf47f4"}
 order: 0
 reviewed: 2026-12-20
 group: internet
@@ -49,9 +49,9 @@ steps:
   - title: The circles show where you are
     kind: read
     text: |
-      The circles at the top are the lesson's steps. The yellow one is the step you are on. The green ones are done. The grey ones are not done yet.
+      The circles at the top are the lesson's steps. The big yellow one is the step you are on. The green ones, with a tick, are done. The grey ones are not done yet.
 
-      Done with a step? Press **Continue**: its circle turns green.
+      Done with a step? Press **Continue**: its circle turns green and gets a tick.
   - title: Make the picture bigger
     kind: do
     text: |
