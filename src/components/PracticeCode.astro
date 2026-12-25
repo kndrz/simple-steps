@@ -1,0 +1,62 @@
+---
+/**
+ * A real QR code to practise on (`practiceCode: true` of a step, src/lib/schema.ts): lesson 44 read
+ * on a computer showed a drawn code that looks real but scans to nothing, and the learner blamed
+ * their phone (walkthrough round 13, 44-scan-qr P2-1). This one holds the address of the lesson's
+ * next step on this very site (`url` of site.config.yaml): pointed at the screen, the phone shows
+ * a link to a known page, harmless to open, and the learner carries on there. No third party, no
+ * tracking: the code is built here, at build time, as one SVG path (uqr, as the progress card).
+ *
+ * A computer only: a phone cannot scan its own screen. The words for "computer" are its one
+ * `data-for` child, so src/scripts/open-link.ts › showWayBack hides the whole block on a phone, as it
+ * hides a way back with nothing for that device. Before the script (or without it), it shows unless
+ * the page's address names a phone.
+ */
+import type { BackFamily } from '../lib/open-link';
+import { makeT } from '../lib/i18n';
+import { qrPath } from '../lib/progress/card';
+import { absolute } from '../lib/urls';
+
+interface Props {
+  lang: string;
+  labelLang?: string;
+  /** The page the code opens, as a path of this site ("/pamokos/44-scan-qr/3/"). */
+  href: string;
+  /** The device of the page's address, when it has one. */
+  family?: BackFamily;
+}
+const { lang, labelLang, href, family } = Astro.props;
+const t = makeT(lang);
+const { size, d } = qrPath(absolute(href));
+---
+<div class="practice-code" data-way-back="code" lang={labelLang} hidden={family !== undefined && family !== 'computer'}>
+  <figure data-for="computer" hidden={family !== undefined && family !== 'computer'}>
+    <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={t('player.practiceCode.label')} shape-rendering="crispEdges">
+      <rect width={size} height={size} fill="#fff" />
+      <path d={d} fill="#000" />
+    </svg>
+    <figcaption>{t('player.practiceCode.say')}</figcaption>
+  </figure>
+</div>
+
+<style>
+  .practice-code figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-4);
+    margin: var(--s-4) 0;
+  }
+  .practice-code svg {
+    /* Big enough for any phone camera at arm's length; white edge even in dark mode. */
+    inline-size: 10rem;
+    block-size: 10rem;
+    flex: none;
+    background: #fff;
+    padding: var(--s-2);
+    border-radius: var(--r-2);
+  }
+  .practice-code figcaption {
+    flex: 1 1 12rem;
+  }
+</style>
