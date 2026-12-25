@@ -72,6 +72,7 @@ forks should read **Changed** and **Removed** before pulling).
 - On a laptop, while a step's words run on under Back / Next, a line over the keys says
   "↓ More below: scroll down" (new UI text `player.moreBelow`), and it goes once the end of the
   step is in sight. A cut line no longer looks like the end of the step.
+- A new lesson brings its new skill itself: `skills: {set-alarm: Set an alarm on the phone}` under `teaches:` in its front matter, in every language. A lesson pull request no longer edits `content/skills.yaml`, the `skills.yaml` name files, the upgrade tables in `scripts/migrations/`, the curriculum test or the README, which no longer counts the lessons.
 - **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
   camera at the code, read the address in the link, and only then open it; a code on a street machine
   that asks for your card is a scam sign. Three steps, three minutes, three check questions. New skill
