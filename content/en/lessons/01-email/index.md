@@ -81,6 +81,7 @@ steps:
   - title: Start your account
     kind: do
     open: {url: https://gmail.com, name: Gmail}
+    sensitive: true
     text: |
       You make your new address on the Gmail page. Google asks for your name, birthday and gender.
     there: There, press **Create account** (1), **For my personal use**, then **Next** after each page.
