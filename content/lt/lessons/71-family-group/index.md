@@ -37,7 +37,7 @@ steps:
     text: Atidarykite „Viber“ ir pokalbių sąrašą. Paspauskite pieštuko ženklą (1). Tada paspauskite pirmąją eilutę su žmonių ženklu – naują grupę (2).
     image:
       src: media/shared/basics/group-new.svg
-      alt: 'Du telefonai. 1 – pokalbių sąraše apačioje dešinėje apibrėžtas violetinis mygtukas su pieštuku. 2 – kitame ekrane apibrėžta pirmoji eilutė su dviejų žmonių ženklu.'
+      alt: 'Du telefonai. 1 – pokalbių sąraše apačioje dešinėje apibrėžtas apvalus mygtukas su pieštuku. 2 – kitame ekrane apibrėžta pirmoji eilutė su dviejų žmonių ženklu.'
     tip: „iPhone“ pieštuko ženklas gali būti viršuje. Ieškokite žodžių „Nauja grupė“.
   - title: Pažymėkite artimuosius
     kind: do
@@ -45,7 +45,7 @@ steps:
     text: Sąraše paspauskite kiekvieną žmogų, kurį norite pakviesti, – šalia atsiras varnelė (1). Tada viršuje paspauskite varnelę ar „Toliau“ (2).
     image:
       src: media/shared/basics/group-pick.svg
-      alt: 'Du telefonai su kontaktų sąrašu. 1 – apibrėžti du pažymėti apskritimai su varnelėmis. 2 – viršuje dešinėje apibrėžta violetinė varnelė.'
+      alt: 'Du telefonai su kontaktų sąrašu. 1 – apibrėžti du pažymėti apskritimai su varnelėmis. 2 – viršuje dešinėje apibrėžta varnelė.'
     tip: Grupės nariai mato vienas kito telefono numerius – kvieskite tik tuos, kuriems numerį duotumėte. Žmogaus sąraše nėra? Pirma išsaugokite jo numerį telefone, kaip pamokoje „Išsaugokite numerį su vardu“.
   - title: Pavadinkite ir sukurkite
     kind: do
@@ -53,7 +53,7 @@ steps:
     text: Paspauskite laukelį ir įrašykite grupės pavadinimą, pavyzdžiui, „Šeima“ (1). Tada viršuje paspauskite mygtuką, kuris sukuria grupę (2).
     image:
       src: media/shared/basics/group-name.svg
-      alt: 'Du telefonai. 1 – po kameros ženklu apibrėžtas laukelis su įrašytu pavadinimu. 2 – viršuje dešinėje apibrėžtas violetinis mygtukas.'
+      alt: 'Du telefonai. 1 – po kameros ženklu apibrėžtas laukelis su įrašytu pavadinimu. 2 – viršuje dešinėje apibrėžtas mygtukas.'
     tip: Grupė per triukšminga? Grupėje paspauskite jos pavadinimą ir įjunkite „Nutildyti“.
 ---
 Viską, ką rašote grupėje, mato visi jos nariai. Asmeninius dalykus rašykite žmogui atskirai.

@@ -12,7 +12,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/group-*.svg).
 id: 71-family-group
 status: published
-translatedFrom: {lang: lt, source: "a02d2c12c066", practice: "f79ddfb447f7"}
+translatedFrom: {lang: lt, source: "d4a9da2d626f", practice: "f79ddfb447f7"}
 order: 300
 group: device
 reviewed: 2026-12-25
@@ -38,7 +38,7 @@ steps:
     text: 'Open Viber and the list of chats. Press the pencil sign (1). Then press the first line, with a sign of people: a new group (2).'
     image:
       src: media/shared/basics/group-new.svg
-      alt: 'Two phones. 1, in the list of chats, at the bottom right, a purple button with a pencil, outlined. 2, on the next screen, the first line with a sign of two people, outlined.'
+      alt: 'Two phones. 1, in the list of chats, at the bottom right, a round button with a pencil, outlined. 2, on the next screen, the first line with a sign of two people, outlined.'
     tip: On an iPhone, the pencil sign may be at the top. Look for the words “New group”.
   - title: Tick the people close to you
     kind: do
@@ -46,7 +46,7 @@ steps:
     text: In the list, press each person you want to invite, and a tick appears next to them (1). Then, at the top, press the tick or “Next” (2).
     image:
       src: media/shared/basics/group-pick.svg
-      alt: 'Two phones with a list of contacts. 1, two ticked circles, outlined. 2, at the top right, a purple tick, outlined.'
+      alt: 'Two phones with a list of contacts. 1, two ticked circles, outlined. 2, at the top right, a tick, outlined.'
     tip: Group members see each other's phone numbers, so invite only people you'd give your number to. Someone isn't in the list? First save their number on your phone, as in the lesson “Save a number with a name”.
   - title: Name it and create it
     kind: do
@@ -54,7 +54,7 @@ steps:
     text: Press the box and type the group's name, such as “Family” (1). Then, at the top, press the key that creates the group (2).
     image:
       src: media/shared/basics/group-name.svg
-      alt: 'Two phones. 1, under a camera sign, the box with a typed name, outlined. 2, at the top right, a purple key, outlined.'
+      alt: 'Two phones. 1, under a camera sign, the box with a typed name, outlined. 2, at the top right, a key, outlined.'
     tip: The group too noisy? In the group, press its name and turn on “Mute”.
 ---
 Everything you write in the group, all its members see. Write private things to the person on their own.
