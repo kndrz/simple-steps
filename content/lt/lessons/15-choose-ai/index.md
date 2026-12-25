@@ -95,7 +95,7 @@ steps:
     image:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Trys atvejai, nuo kiekvieno rodyklė veda žemyn į programėlės pavadinimą. 1: telefonas su voku – Gemini. 2: stalinis kompiuteris – Copilot. 3: naršyklės langas – ChatGPT.'
-    tip: 'Su jau turima paskyra iš naujo registruotis nereikia. Darbo paskyra priklauso darbdaviui: asmeniškiems klausimams jos nenaudokite.'
+    tip: 'Su jau turima paskyra iš naujo registruotis nereikia. Darbo paskyra priklauso darbdaviui: asmeniniams klausimams jos nenaudokite.'
   - title: Ko kiekviena prašo iš jūsų
     kind: read
     text: |
