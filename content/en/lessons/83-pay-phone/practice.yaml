@@ -1,0 +1,30 @@
+# Check yourself for lesson 83 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real phone.
+check:
+  - question: At the till, you held the phone to the terminal, but nothing happens. What do you do first?
+    answers:
+      - text: I unlock the phone and try again.
+        right: true
+        why: A locked phone doesn't pay. Unlock it and hold it there again.
+      - text: I hand the phone to the cashier.
+        why: No need to hand it over. Unlock it and hold it there yourself.
+      - text: I press the phone harder on the terminal.
+        why: Pressing harder doesn't matter. Unlock the phone and try again.
+  - question: A “bank employee” calls and asks for a code to “add your card to the phone”. What do you do?
+    answers:
+      - text: I tell them; it's the bank.
+        why: That way a scammer adds your card to their phone. Don't tell the code.
+      - text: I don't tell them, and hang up.
+        right: true
+        why: Only you type the code, on your own phone.
+      - text: I tell them only the last digits.
+        why: Even part of it helps a scammer. Tell them nothing.
+  - question: You left your wallet at home, but your card is in the phone. Can you pay?
+    answers:
+      - text: No, a plastic card is needed.
+        why: A card added to the phone pays just the same. Hold the phone to the terminal.
+      - text: Yes, I hold the phone to the terminal.
+        right: true
+        why: Most shop terminals take payment by phone.
+      - text: Only if the cashier allows it.
+        why: No permission needed; the terminal takes the phone like a card.
