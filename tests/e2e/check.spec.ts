@@ -267,7 +267,7 @@ test("the test in the player's frame: its top bar, the stones with the test last
     await page.goto(`${path}#from=lesson${device ? `&device=${device}` : ''}`);
     await expect(page.locator('.site-header'), `${path}: no site menu`).toHaveCount(0);
     await expect(page.locator('.player-bar [data-help-open]'), path).toBeVisible();
-    await expect(page.locator('.player-bar a[href$="/lessons/"]'), path).toBeVisible();
+    await expect(page.locator('.player-bar a[href*="/lessons/#lesson-"]'), path).toBeVisible();
     await expect(page.locator('.lead'), path).toHaveText(tIn(lang, 'check.intro'));
     // The stones shown: one per step of the walk, then the test, "now".
     const stones = page.locator('.player-head .stones:visible .stone');

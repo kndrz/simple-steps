@@ -234,6 +234,17 @@ export function initFit() {
   const stuck = () => !!nav && getComputedStyle(nav).position === 'sticky' && Number.parseFloat(getComputedStyle(nav).bottom) === 0;
   // Where the top of the keys stands, in page coordinates, while the page is at its top.
   const keysTop = () => window.innerHeight - (nav?.getBoundingClientRect().height ?? 0);
+  // The same without "More below" (src/scripts/more-below.ts), which grows the bar upwards while
+  // something waits under the keys. The Open key's read lines go by this one: measured with the
+  // line, line 4 was moved under the keys, and so kept the line on (1366 × 768, lesson 30 step 2).
+  const plainKeysTop = () => {
+    const key = nav?.hasAttribute('data-more-below') ? nav.querySelector<HTMLElement>('.button') : null;
+    if (!nav || !key) return keysTop();
+    return (
+      window.innerHeight -
+      (nav.getBoundingClientRect().bottom - key.getBoundingClientRect().top + Number.parseFloat(getComputedStyle(nav).paddingTop))
+    );
+  };
 
   /**
    * The picture above the text in one column, its height and the smallest it may get; null when
@@ -385,7 +396,7 @@ export function initFit() {
    * touching each other moves just enough for the cut one).
    */
   const cutBy = (block: HTMLElement) => {
-    const edge = keysTop();
+    const edge = block.matches(DO_LINES) ? plainKeysTop() : keysTop();
     // The tick's row, or a block that is itself a key (the Open key), is measured whole. The picture
     // by its zoom key (and a video's keys): the picture itself may run under the keys, its top in sight.
     const card = block.matches('.compare-item');
