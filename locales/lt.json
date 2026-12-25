@@ -15,7 +15,7 @@
     "sameWords": "sms",
     "computerWords": "kompiuter*, pele, pelės, ctrl",
     "hardWords": "jungiatės = prisijungiate, jungiasi = prisijungia",
-    "avoidWords": "atverk* = atidarykite, atveri* = atidaro / atidarau, atvert* = atidaryti / atidarytas, ženkliuk* = piktograma (programėlės) arba ženklas (mygtuko), bakstel* = paspauskite, skrinšot* = ekrano kopija, aplikacij* = programėlė, prisilogin* = prisijunkite, papildin* = plėtinys, brukal* = šlamštas",
+    "avoidWords": "atverk* = atidarykite, neatverk* = neatidarykite, neatveri* = neatidaro / neatidarau, nebakstel* = nespauskite, atveri* = atidaro / atidarau, atvert* = atidaryti / atidarytas, ženkliuk* = piktograma (programėlės) arba ženklas (mygtuko), bakstel* = paspauskite, skrinšot* = ekrano kopija, aplikacij* = programėlė, prisilogin* = prisijunkite, papildin* = plėtinys, brukal* = šlamštas",
     "cookieWindows": "chatgpt.com = Atmesti nebūtinus, forumcinemas.lt = Atmesti, google.com = Atmesti viską, gemini.google.com = Atmesti viską + Skaityti daugiau, chromewebstore.google.com = Atmesti viską, copilot.com = Reject, claude.ai = Reject",
     "offWords": "išjunk*, nuimkite varnel*, atžymėk*",
     "phoneWords": "telefon*",

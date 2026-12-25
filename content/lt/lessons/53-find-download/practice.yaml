@@ -15,7 +15,7 @@ check:
         right: true
         why: Nežinomas failas gali būti kenkėjiška programa. Atidaryti jo neverta.
       - text: Atidarau – gal tai tikra sąskaita.
-        why: Tikrą sąskaitą žinotumėte, nes ją atsisiuntėte patys. Nežinomo failo neatverkite.
+        why: Tikrą sąskaitą žinotumėte, nes ją atsisiuntėte patys. Nežinomo failo neatidarykite.
       - text: Nusiunčiu draugui, kad jis patikrintų.
         why: Taip pavojų perduosite draugui. Tiesiog ištrinkite.
   - question: Atvėrėte failų programėlę ar langą. Kur ieškosite ką tik atsisiųsto prašymo?

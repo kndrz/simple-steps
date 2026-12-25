@@ -933,6 +933,9 @@ describe('lesson checks', () => {
     // A stem catches every ending; another verb that only starts alike does not match ("atversti").
     expect(hardWordsIn('Atverkite programėlę.', words.avoid ?? [])).toEqual([words.avoid?.[0]]);
     expect(hardWordsIn('Atverskite knygą.', words.avoid ?? [])).toEqual([]);
+    // A negative form starts with "ne", so the language lists it as its own stem.
+    const negative = hintWordsOf({ avoidWords: 'atverk* = atidarykite, neatverk* = neatidarykite' }).avoid ?? [];
+    expect(hardWordsIn('Nežinomo failo neatverkite.', negative)).toEqual([negative[1]]);
     // A screen's own label in bold stays as the screen shows it.
     expect(hardWordsIn('Press **Tap to pay**.', words.avoid ?? [])).toEqual([]);
     const errors = checkLesson(
