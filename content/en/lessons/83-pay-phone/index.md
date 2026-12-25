@@ -16,7 +16,7 @@
 # is a bar.
 id: 83-pay-phone
 status: published
-translatedFrom: {lang: lt, source: "0ca16e965861", practice: "e963a86bc1e2"}
+translatedFrom: {lang: lt, source: "ec2c0eda9faa", practice: "e963a86bc1e2"}
 order: 311
 group: services
 reviewed: 2026-12-25
@@ -45,7 +45,7 @@ steps:
     image:
       src: media/shared/pay/pay-add-android.svg
       alt: 'Two phones. 1, at the bottom, a key with a plus, outlined. 2, in the camera view, a bank card, outlined.'
-    tip: No app? Install it from the Play Store. Your bank won't let you add the card? Ask them; not every bank supports it.
+    tip: No app? Install it from the Play Store. It asks whether to make it the default? Press “Yes”. Your bank won't let you add the card? Ask them; not every bank supports it.
   - title: Add your card
     kind: do
     only: [iphone]
@@ -54,7 +54,7 @@ steps:
     image:
       src: media/shared/pay/pay-add-iphone.svg
       alt: 'Two phones. 1, at the top right, a plus, outlined. 2, in the camera view, a bank card, outlined.'
-    tip: Your bank won't let you add the card? Ask them; not every bank supports it.
+    tip: Your bank won't let you add the card? Ask them; not every bank supports it. You can't pay in a shop with an iPad; use your phone.
   - title: Pay
     kind: do
     only: [android]
@@ -72,7 +72,7 @@ steps:
     image:
       src: media/shared/pay/pay-tap-iphone.svg
       alt: 'Two phones. 1, on the right, the side button, outlined. 2, on the other phone, under the card, the contactless waves, outlined.'
-    tip: An iPhone with a round button at the bottom? Press that button twice.
+    tip: An iPhone with a round button at the bottom? Rest your finger on that button while you hold the phone to the terminal.
   - title: Check the payment
     kind: do
     away: true

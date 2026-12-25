@@ -44,7 +44,7 @@ steps:
     image:
       src: media/shared/pay/pay-add-android.svg
       alt: 'Du telefonai. 1 – apačioje apibrėžtas mygtukas su pliusu. 2 – kameros vaizde apibrėžta banko kortelė.'
-    tip: Programėlės nėra? Įsidiekite ją iš „Play“ parduotuvės. Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visi bankai tai palaiko.
+    tip: Programėlės nėra? Įsidiekite ją iš „Play“ parduotuvės. Klausia, ar naudoti numatytąja? Paspauskite „Taip“. Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visi bankai tai palaiko.
   - title: Pridėkite kortelę
     kind: do
     only: [iphone]
@@ -53,7 +53,7 @@ steps:
     image:
       src: media/shared/pay/pay-add-iphone.svg
       alt: 'Du telefonai. 1 – viršuje dešinėje apibrėžtas pliusas. 2 – kameros vaizde apibrėžta banko kortelė.'
-    tip: Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visi bankai tai palaiko.
+    tip: Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visi bankai tai palaiko. Parduotuvėje su „iPad“ planšete susimokėti negalima – naudokite telefoną.
   - title: Sumokėkite
     kind: do
     only: [android]
@@ -71,7 +71,7 @@ steps:
     image:
       src: media/shared/pay/pay-tap-iphone.svg
       alt: 'Du telefonai. 1 – dešinėje apibrėžtas šoninis mygtukas. 2 – kitame telefone po kortele apibrėžtos bekontakčio mokėjimo bangelės.'
-    tip: „iPhone“ su apvaliu mygtuku apačioje? Du kartus paspauskite tą mygtuką.
+    tip: „iPhone“ su apvaliu mygtuku apačioje? Uždėkite pirštą ant to mygtuko ir laikykite, kol priglausite telefoną prie terminalo.
   - title: Patikrinkite mokėjimą
     kind: do
     away: true
