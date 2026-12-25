@@ -19,7 +19,7 @@ level: start
 teaches: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Vieną kartą paspauskite laukelį. Jame ima mirksėti brūkšnelis – ten atsiras raidės. Telefonas atidaro klaviatūrą.
+  - Vieną kartą paspauskite laukelį. Jame ima mirksėti brūkšnelis – ten atsiras raidės. Telefone dar atsiranda klaviatūra.
   - Rašykite žodžius. Tarpas – ilgiausias klavišas.
   - Suklydote? Rodyklė su kryželiu ištrina raidę prieš brūkšnelį. Kompiuteryje tai „Backspace“.
   - Parašę paspauskite siuntimo mygtuką – rodyklę šalia laukelio.
@@ -44,7 +44,7 @@ steps:
     text: |
       Laukelis, kuriame galima rašyti, yra baltas. Jame dažnai būna pilki žodžiai, kurie sako, ką rašyti.
 
-      Paspaudus jį vieną kartą, jame ima mirksėti brūkšnelis: raidės atsiras ten. Telefonas atidaro klaviatūrą.
+      Paspaudus jį vieną kartą, jame ima mirksėti brūkšnelis: raidės atsiras ten. Telefone dar atsiranda klaviatūra.
     image:
       src: media/shared/basics/type-box.svg
       alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.

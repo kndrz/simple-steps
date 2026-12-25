@@ -38,7 +38,7 @@ explain:
   parts: [you, {show: smartphone, look: amber}, helper]
   alt: 'Iš kairės į dešinę: jūs, geltonas telefonas ir pagalbininkas.'
   lines:
-    - Tai tarsi parodyti telefono ekraną žmogui, kuris nusimano.
+    - Tai tarsi parodyti savo ekraną žmogui, kuris nusimano.
     - Jis pažiūri ir pasako, ką spausti.
     - Jis mato tik tai, ką parodote. Kartais jis suklysta.
 steps:
