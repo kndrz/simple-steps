@@ -4,7 +4,7 @@
 # „Try it“ ekrano nėra: parduotuvės kopijoje telefono ekrane tilptų tik viena programėlė iš trijų, tad palyginti nebūtų ką.
 # Atskirti tikrą nuo reklamos ir panašaus vardo mokinys mokosi 1 žingsnyje, kur visos trys šalia.
 check:
-  - question: Ieškote savo banko programėlės. Pirmoje eilutėje – kita programėlė su žyme „Remiama“ arba „Reklama“ (paveikslėlyje žymė tamsi). Ką darote?
+  - question: Ieškote savo banko programėlės. Pirmoje eilutėje – kita programėlė su žyme „Remiama“ arba „Reklama“. Ką darote?
     image:
       src: media/shared/apps/results-plain.svg
       alt: 'Paieškos rezultatai telefono parduotuvėje. Dešinėje padidintos dvi pirmos eilutės: pirmoje po pavadinimu yra tamsi žymė, antroje jos nėra.'
@@ -25,7 +25,7 @@ check:
         why: Tokį pavadinimą gali duoti bet kas. Tikrąją parodo kūrėjas.
       - text: Tą, kuri sąraše aukščiau.
         why: Aukščiau dažnai stovi reklama. Žiūrėkite kūrėją, ne vietą sąraše.
-  - question: Draugas atsiuntė žinutę su nuoroda – „Parsisiųsk šitą programėlę.“ Kaip ją įsidiegsite?
+  - question: 'Draugas atsiuntė žinutę su nuoroda: „Parsisiųsk šitą programėlę.“ Kaip ją įsidiegsite?'
     answers:
       - text: Nuorodos nespaudžiu. Programėlės pavadinimą susirandu parduotuvėje.
         right: true

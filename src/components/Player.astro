@@ -145,8 +145,9 @@ const family = backFamily(device);
  * Open key opens a tab on that phone, and the phone's way back is the one that helps (look round
  * 5, the outside review: lessons 20 and 21 told a phone to press a tab at the top of the window).
  */
-/** A lesson for phones only (lesson 24, the camera): read on a computer, the step is done on the phone, not in another program. */
-const phonesOnly = Boolean(lesson.data.platforms?.length) && lesson.data.platforms!.every((p) => backFamily(p) !== 'computer');
+/** A lesson for phones only (lesson 24, the camera), or a step done on a phone (`onPhone`, lesson 04 step 4): read on a computer, the step is done on the phone, not in another program. */
+const phonesOnly =
+  step.onPhone === true || (Boolean(lesson.data.platforms?.length) && lesson.data.platforms!.every((p) => backFamily(p) !== 'computer'));
 const usual = family ?? (lesson.data.platforms?.length && lesson.data.platforms.every((p) => backFamily(p) === 'computer') ? 'computer' : undefined);
 const wayBack = wayBackLines(learnerSteps, isHome, lesson.data.steps)[position - 1];
 const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
@@ -189,6 +190,8 @@ const extra: ('tabs' | 'tip')[] = [
       <div class="player-head">
         {/* Sent here from a step of another lesson to learn this first: the way back to that step (src/scripts/detour.ts). */}
         <DetourBack lesson={lesson.slug} lang={lang} labelLang={labelLang} />
+        {/* Back here from a detour by its key back: do here what was just learnt (src/scripts/detour.ts › cameBack). */}
+        <p class="detour-home" data-detour-home lang={labelLang} hidden>{t('player.detourHome')}</p>
         <p class="lesson-name">{f(lesson.data.title)}</p>
         <!-- "Step 3 of 8" above the stones, so the stones keep one row (tests/e2e/fold.spec.ts). -->
         <div class="step-progress" lang={labelLang}>
@@ -222,6 +225,8 @@ const extra: ('tabs' | 'tip')[] = [
     <div class="player-say">
       {/* A Try it step: the practice first, it never leaves the page; the card goes with the real task, read before the step's words. */}
       {comeBack && practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} />}
+      {/* A step done on a phone, read on a computer: "Do this on your phone" opens the step's words (walkthrough round 7a: after them, the learner read "hold the phone over the sheet" before being told to pick it up). */}
+      {wayBack?.app && phonesOnly && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} phonesOnly phoneFirst class="way-back-phone" />}
       {
         versionsOf('text').length > 1 ? (
           <div class="step-text">

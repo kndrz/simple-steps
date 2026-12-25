@@ -9,6 +9,9 @@ forks should read **Changed** and **Removed** before pulling).
 
 ### Changed
 - Lessons 16 to 19 follow-ups (beginner walk of PR 120): lesson 16's last step names the pie chat, the follow-up to write and the phone's key with two lines, beside a new drawing of a computer and a phone; lesson 18's sign-up step names Verify code and the card "Get the app" not to press; lesson 19's sign-in picture marks only Continue with Google and keeps the key whole; lesson 17's picture shows the lesson's own garlic question (the capture now reads a step's copy box).
+- Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
+  (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
+- A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
 - Lessons 12 and 26 read more plainly (beginner walk, round 8). Lesson 12: the sample step says what to do
   first, the own-message step says to skip it when there is no strange message, "call the bank, then the police"
   stands as a warning in the step, and the test's message is not only from a child. Lesson 26: step 3 asks for the
@@ -64,6 +67,9 @@ forks should read **Changed** and **Removed** before pulling).
   editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
 
 ### Fixed
+- Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
+  **Continue**; the text now names that key. The test of the keys' words knows that a lesson with
+  questions ends its last step with Continue.
 - On a laptop the words to copy fold to three lines, as on a phone, and Back / Next never cut a
   line of "3. There…" or the cookie line (lesson 11 at 1366×768).
 - A step written for computers only that shows your screenshot (`proof: true`) keeps the file key
@@ -130,6 +136,11 @@ forks should read **Changed** and **Removed** before pulling).
   new. The printed progress card says what it is for (forks: new `card.purpose` in `locales/`).
 - The help, explanation and "Show me how" sheets on a wider screen stand in the middle with room
   above and below.
+- Lesson 0 step 3: "Done with a step? Press Continue" for every step, its circle turns green; the
+  progress card says to keep it somewhere safe.
+- **Lesson 0, the tab step:** says what a tab is, and the drawings show which tab is which: this
+  lesson's tab carries the site's own icon, the other website's a globe; the tabs square carries
+  no number (it read as "2 1" beside marker 1). Check question 1 fits computers too.
 - **The cookie window line under an Open key is one sentence** with the key's words in it:
   `open.cookies` now takes `{key}` ("A window about cookies? Press {key}."), so each language puts
   them where its word order needs. Forks: add `{key}` to your `open.cookies`.
@@ -208,14 +219,14 @@ forks should read **Changed** and **Removed** before pulling).
   `help.*` and `check.finish` words; nothing else is needed.
 - **Lesson 32: book a doctor's visit online** (level Confident, Android and iPhone). See
   what a search for free times shows, search for real without signing in, read the list on a phone
-  (it is wider than the screen), and book when a visit is needed. The English template names no
+  (it is wider than the screen), book when a visit is needed, and see how signing in goes. The English template names no
   country: its Open key leads to a search engine, and the booking website, the
   referral and the sign-in are `country:` places. New skill `book-doctor`.
 - **Lesson 33: free up space on your phone** (level Everyday, Android and iPhone). See what takes
-  the space (on Android first on a copy of Settings), delete long videos first and unused apps
-  second; deleted videos usually stay in the trash for 30 days and can come back, and a step of its
-  own empties the trash when the room is needed now. No paid storage, no "cleaner" apps. New skill
-  `free-space`.
+  the space, delete long videos first and unused apps second; deleted videos usually stay in the
+  trash for 30 days and can come back, and the last step empties it when the room is needed now. No
+  paid storage, no "cleaner" apps. Saved ticks of lessons 33 and 35 follow the new steps (migration
+  `1766801500_walk_33_35`). New skill `free-space`.
 - **Practise the whole loop: screenshot, ask AI, press what it says.** New practice screen `ask-ai`
   (a made-up ticket site with big keys, and a chat whose answers are written in advance and say so);
   lesson 26 starts with it instead of a page of small links.
@@ -930,6 +941,11 @@ forks should read **Changed** and **Removed** before pulling).
   `docs/review/duo-first-win-2026-12-20.webp`.
 
 ### Changed
+- **The device question comes first** on every lesson with steps per device, lessons 0 and 25 too:
+  under the title, before the short version. They asked it later, on the first step that differs,
+  which broke lesson 25's copy-then-paste in two. Asked on a step's address (an old link), the
+  question is a step of the lesson: its stones, Back and **Stuck?**. `lessons:check` lets a step
+  for some devices only (`only:`) keep its `example:` next to its own picture.
 - **`npm run new-lesson` writes the new shape: See, Do, Your own, Test** (docs/LESSONS.md). Lesson
   12's steps with a TODO in every line: an example chat, then the Do block (words to copy, the Open
   key, what to do there) twice, and three questions to write; `--steps 4` or `5` adds actions

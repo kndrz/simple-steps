@@ -64,6 +64,9 @@ const written = (key: string, device: string, site = '') =>
     .replace('{icon}', `[${device === 'any' || device === 'computer' ? '' : t(`wayBack.icon.${device}`)}]`)
     .replace(/\s+/g, ' ')
     .trim();
+/** Another app's way back as shown, its label first: a computer's names a program (wayBack.app.labelComputer; lt „programą“, a phone's „programėlę“). */
+const appWords = (way: string, device: string) =>
+  `${t(device === 'computer' ? 'wayBack.app.labelComputer' : 'wayBack.app.label')} ${written(`wayBack.app.${way}`, device)}`;
 
 /** Text as written in a built page: Astro writes ' " & < > as entities. */
 const decode = (text: string) =>
@@ -241,9 +244,9 @@ test('a step that involves another app says what to do first, then, in sight aft
     const body = step.split('class="player-body"')[1] ?? '';
     expect(inStep(html(p)) ?? '', p).not.toMatch(lineOf('app'));
     expect(body, p).toMatch(
-      // In a lesson for phones only the label stands in each device's words (the computer's say "on your phone").
+      // The label stands in each device's words (a phone's and a computer's may differ); the first are the 'any' words, or the page's device.
       new RegExp(
-        `<p class="way-back way-back-app" [^>]*data-way-back="app"[^>]*>\\s*(?:<span [^>]*>)?<strong>${t('wayBack.app.label')}</strong>`,
+        `<p class="way-back way-back-app" [^>]*data-way-back="app"[^>]*>\\s*<span [^>]*>(?:<strong>${t('wayBack.app.label')}</strong>|<strong>${t('wayBack.app.labelComputer')}</strong>)`,
       ),
     );
     expect(step.search(lineOf('app')), `${p}: after the step's words`).toBeGreaterThan(step.indexOf('class="step-text"'));
@@ -256,23 +259,38 @@ test('a step that involves another app says what to do first, then, in sight aft
     const page = await context.newPage();
     await page.goto(notice ?? all[0]!);
     const line = page.locator('.player-body .way-back-app');
-    await expect(line.locator('strong:visible'), family).toHaveText(t('wayBack.app.label'));
+    await expect(line.locator('strong:visible'), family).toHaveText(
+      t(family === 'computer' ? 'wayBack.app.labelComputer' : 'wayBack.app.label'),
+    );
     await expect(line.locator(`[data-for="${family}"]`), family).toBeVisible();
     await expect
       .poll(() => shownWays(page, '.player-body .way-back-app'), { message: family })
-      .toEqual([{ device: family, words: written(`wayBack.app.${family}`, family) }]);
+      .toEqual([{ device: family, words: appWords(family, family) }]);
     if (notice) await expect(page.locator('.player-head > h1 + [data-way-back="site"]'), family).toBeVisible();
     await context.close();
   }
-  // A lesson for phones only, read on a computer (walkthrough round 3, lesson 24): do it on the phone, not in another program.
-  const phonesOnly = all.find((p) => /data-for="computer" hidden>\s*[^<]/.test(html(p)) && html(p).includes(t('wayBack.app.phoneOnly')));
-  if (phonesOnly) {
-    const context = await browser.newContext({ userAgent: agents.computer });
+  // A step done on a phone, read on a computer (walkthrough round 3, lesson 24; round 7a, lesson 04 step 4, onPhone):
+  // "Do this on your phone" opens the step's words, and no computer words follow them.
+  const onPhone = all.filter((p) => html(p).includes('class="way-back way-back-phone"'));
+  expect(onPhone.length, 'a step done on a phone (lesson 24, or onPhone: true)').toBeGreaterThan(0);
+  for (const p of onPhone) {
+    const step = stepOf(html(p));
+    expect(step.indexOf('way-back-phone'), `${p}: before the step's words`).toBeLessThan(step.indexOf('class="step-text"'));
+    const after = (step.split('class="player-body"')[1] ?? '').split('</p>')[0] ?? '';
+    expect(after, `${p}: no computer words after them`).not.toContain('data-for="computer"');
+  }
+  for (const [family, userAgent] of Object.entries(agents)) {
+    const context = await browser.newContext({ userAgent });
     const page = await context.newPage();
-    await page.goto(phonesOnly);
-    const line = page.locator('.player-body .way-back-app');
-    await expect(line.locator('[data-for="computer"]')).toHaveText(t('wayBack.app.phoneOnly'));
-    await expect(line.locator('strong:visible')).toHaveCount(0);
+    await page.goto(onPhone[0]!);
+    const first = page.locator('.player-say > .way-back-phone');
+    if (family === 'computer') {
+      await expect(first).toHaveText(t('wayBack.app.phoneOnly'));
+      await expect(page.locator('.player-body .way-back-app')).toBeHidden();
+    } else {
+      await expect(first, family).toBeHidden();
+      await expect(page.locator('.player-body .way-back-app strong:visible'), family).toHaveText(t('wayBack.app.label'));
+    }
     await context.close();
   }
 });
@@ -380,7 +398,7 @@ test("Chrome, Firefox and Edge on an iPhone, Samsung Internet: each browser's ow
         await page.goto(app);
         await expect
           .poll(() => shownWays(page, '.player-body .way-back-app'), { message: who })
-          .toEqual([{ device: shown('app'), words: written(`wayBack.app.${shown('app')}`, family) }]);
+          .toEqual([{ device: shown('app'), words: appWords(shown('app'), family) }]);
         if (family === 'iphone') expect((await shownWays(page, '.player-body .way-back-app'))[0]?.words, who).not.toContain('Safari');
       }
       await context.close();

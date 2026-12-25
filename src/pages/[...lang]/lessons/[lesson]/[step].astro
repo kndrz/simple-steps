@@ -3,8 +3,9 @@
  * One step of a lesson (src/components/Player.astro). A lesson with steps per device has its
  * players under /lessons/<id>/<device>/<n>/; here it asks "Which device do you have?" and leads
  * to the same step on each device (its own version of the step, when it has one), so an old link
- * to a step still works. A lesson for every device plays its first steps here, without a device,
- * and asks on the first step that differs (sharedStart, src/lib/progress/devices.ts).
+ * to a step still works. A lesson for every device asks on its first page too (LessonCover), but
+ * its shared first steps still play here, without a device, for a link that leads here; it asks on
+ * the first step that differs (sharedStart, src/lib/progress/devices.ts).
  */
 import DeviceQuestion from '../../../../components/DeviceQuestion.astro';
 import Player from '../../../../components/Player.astro';
@@ -34,11 +35,15 @@ const links = Object.keys(variants ?? {}).map((device) => ({
 // lesson for every device, counted like its first device's steps (every device has as many).
 const shared = sharedStart(variants);
 const list = !variants ? lesson.data.steps.map((_, i) => i + 1) : shared.includes(n) ? Object.values(variants)[0] : undefined;
+// The question, as a step: the stones of a device that has this step, and Back to the step before
+// when it plays here, without a device (lesson 0's step 7), else to the lesson's first page.
+const steps = variants && (Object.values(variants).find((l) => l.includes(n)) ?? Object.values(variants)[0]);
+const back = shared.includes(n - 1) ? localeHref(lang, 'lessons', lesson.slug, n - 1) : localeHref(lang, 'lessons', lesson.slug);
 ---
 {
   list ? (
     <Player lesson={lesson} lang={lang} n={n} list={list} />
   ) : (
-    <DeviceQuestion lesson={lesson} lang={lang} links={links} place={questionPlace(variants!, n)} />
+    <DeviceQuestion lesson={lesson} lang={lang} links={links} place={questionPlace(variants!, n)} steps={steps} back={back} />
   )
 }

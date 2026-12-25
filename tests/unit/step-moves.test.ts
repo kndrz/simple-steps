@@ -172,6 +172,16 @@ describe('step moves on a device saved before them', () => {
     });
   });
 
+  it('lesson 33: the trash goes to the end and loses its tick, the app steps move up with theirs; lesson 35: step 4 is to read now (round 8)', () => {
+    const before = STEP_MOVES.map((m) => m.id).filter((id) => id !== '2026-12-walk-33' && id !== '2026-12-walk-35');
+    const android = progress({ '33-free-space': lesson([1, 2, 4, 6, 8], [2, 4, 6, 8]), '35-video-call': lesson([1, 2, 3, 4], [2, 3, 4]) });
+    const moved = applyMoves(android, before).lessons;
+    expect(moved['33-free-space']).toMatchObject({ seenSteps: [1, 2, 4, 6], doneSteps: [2, 4, 6] });
+    expect(moved['35-video-call']).toMatchObject({ seenSteps: [1, 2, 3], doneSteps: [2, 3] });
+    const iphone = progress({ '33-free-space': lesson([1, 3, 5, 7, 9], [3, 5, 9]) });
+    expect(applyMoves(iphone, before).lessons['33-free-space']).toMatchObject({ seenSteps: [1, 3, 5, 7], doneSteps: [3, 5, 7] });
+  });
+
   it('never move twice: a second read changes nothing', () => {
     const storage = oldDevice({ a: oldLessons() });
     new LocalProgressStore('site', storage).get();
@@ -345,6 +355,8 @@ describe('the table of step moves', () => {
     const numberAfter = (n: number | null, m: StepMove) =>
       n === null ? null : (moveLesson(lesson([n]), { ...m, copied: undefined }).seenSteps[0] ?? null);
     for (const [i, row] of STEP_MOVES.entries()) {
+      // As many steps out as in: steps that moved or changed their kind, not another device's version.
+      if (row.removed?.length === row.inserted.length) continue;
       const later = STEP_MOVES.slice(i + 1).filter((m) => m.lesson === row.lesson);
       for (const p of row.inserted) {
         // Came in next to another new step (a lesson rewritten whole): there was no old tick to copy.
