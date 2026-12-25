@@ -141,19 +141,19 @@ check:
       src: media/shared/how-to-use/screen.svg
       alt: A drawing of a lesson screen. A button at each top corner, then the circles of the steps, a picture and text. At the bottom, the Back and Continue buttons.
     answers:
-      - text: Press **Stuck?** at the top.
+      - text: I press **Stuck?** at the top.
         right: true
         why: There you find a ready question for AI and a way to send the step to someone.
-      - text: Close the website. Something must be broken.
+      - text: I close the website. Something must be broken.
         why: You can't break anything here. Press **Stuck?** at the top to get help.
-      - text: Wait. Help pops up after a while.
+      - text: I wait. Help pops up after a while.
         why: Nothing here pops up by itself, and nothing has a timer. Press **Stuck?** at the top.
   - question: Yesterday you stopped halfway. Today you open the website on the same phone or computer. How do you continue the lesson?
     answers:
-      - text: On the home page, press **Continue where you stopped**.
+      - text: On the home page, I press **Continue where you stopped**.
         right: true
         why: On the same device the website remembers which steps you have seen. You don't need to do anything.
-      - text: Make an account first.
+      - text: I make an account first.
         why: No account needed. On the same device the website remembers by itself.
-      - text: Start the lesson again. The website forgot.
+      - text: I start the lesson again. The website forgot.
         why: It did not forget. On the same device it remembers which steps you have seen.

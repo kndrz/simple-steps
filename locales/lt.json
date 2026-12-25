@@ -49,7 +49,7 @@
     "continueCheck": "{title}. Žingsniai atlikti, liko klausimai pabaigoje.",
     "nextLesson": "Pradėti kitą pamoką",
     "moreSoon": "Daugiau pamokų su žingsniais dar rašoma. Trumposios versijos jau paruoštos.",
-    "greeting": "Sveiki, {name}",
+    "greeting": "Mokosi: {name}",
     "howItWorks": "Čia pirmą kartą? Pažiūrėkite, kaip veikia ši svetainė"
   },
   "start": {
@@ -138,7 +138,7 @@
       "pickFile": "Arba pasirinkite failą",
       "again": "Pasirinkti kitą",
       "paste": "Kompiuteryje laikykite nuspaudę Ctrl ir paspauskite V („Mac“ kompiuteryje – Cmd ir V).",
-      "done": "Pavyko – štai jūsų ekrano kopija.",
+      "done": "Štai jūsų ekrano kopija.",
       "alt": "Jūsų ekrano kopija",
       "wrong": "Tai ne paveikslėlis. Pirmiausia padarykite ekrano kopiją, tada bandykite dar kartą.",
       "note": "Ekrano kopija rodoma tik čia. Ji niekur nesiunčiama ir neišsaugoma."
@@ -488,7 +488,7 @@
     "yourData": "Jūsų duomenys",
     "download": "Atsisiųsti mano duomenis",
     "downloadHint": "Failas su viskuo, ką ši svetainė apie jus saugo.",
-    "exportAbout": "Viskas, ką ši svetainė apie jus saugo. 0 žingsnis: pasiekėte pamokos pabaigą. Kiti žingsniai: užduotys, kurias pažymėjote paspaudę „Toliau“ („undone“: vėliau žymą nuėmėte).",
+    "exportAbout": "Viskas, ką ši svetainė apie jus saugo. 0 žingsnis: pasiekėte pamokos pabaigą. Kiti žingsniai: užduotys, kurias pažymėjote paspaudę „Toliau“ (žyma „undone“ reiškia, kad pažymėjimą vėliau nuėmėte).",
     "deleteDevice": "Ištrinti mano pažangą šiame įrenginyje",
     "deleteDeviceAsk": "Ar tikrai? Žingsniai, baigti šiame įrenginyje, dings.",
     "deleteDeviceYes": "Taip, ištrinti",

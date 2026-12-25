@@ -80,7 +80,7 @@ steps:
       src: media/shared/phone/paste.svg
       alt: 'A finger is held in an empty text box on a phone. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
       marked: [Paste]
-    tip: No menu? Tap the box once, then hold your finger on it again.
+    tip: No menu? Press the box once, then hold your finger on it again.
   - title: Paste it here
     kind: do
     only: [windows, mac, chromebook]

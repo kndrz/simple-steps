@@ -6,7 +6,7 @@ order: 31
 group: device
 reviewed: 2026-12-23
 title: Take a screenshot
-summary: A screenshot is a picture of your screen. You can show it to AI or to someone close. You take one in a minute.
+summary: A screenshot is a picture of your screen. You can show it to AI or to someone close to you. You take one in a minute.
 minutes: 3
 recipe: how-to
 level: start
@@ -24,7 +24,7 @@ explain:
   alt: 'From left to right: a phone, a yellow camera and a helper.'
   lines:
     - It is like taking a photo of your screen, without a camera.
-    - You can send it to AI or to someone close. They see what you see.
+    - You can send it to AI or to someone close to you. They see what you see.
 steps:
   - title: Take a screenshot
     kind: do

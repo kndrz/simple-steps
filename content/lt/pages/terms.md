@@ -35,7 +35,7 @@ Stengiamės, kad pamokos būtų teisingos ir atnaujintos, bet programos keičias
 
 ## Klausimai ir pranešimai
 
-{{#unless site.testSite}}Pastebėjote klaidą ar turite klausimą? Rašykite [{{operator.email}}](mailto:{{operator.email}}).{{/unless}}
+{{#unless site.testSite}}Pastebėjote klaidą ar turite klausimą? Rašykite el. paštu [{{operator.email}}](mailto:{{operator.email}}).{{/unless}}
 
 ## Pakeitimai
 

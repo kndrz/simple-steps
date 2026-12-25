@@ -111,20 +111,20 @@ check:
       src: media/shared/search/typed.svg
       alt: A browser window with words typed in the address bar. Under it, a keyboard with the Enter key at the right.
     answers:
-      - text: Press Enter.
+      - text: I press Enter.
         right: true
         why: On a phone it is the key with an arrow, a magnifying glass or a word.
-      - text: Wait. The results come by themselves.
+      - text: I wait. The results come by themselves.
         why: Nothing happens until you press Enter.
   - question: The recipe is not what you wanted. How do you get back to the list?
     image:
       src: media/shared/search/recipe-page.svg
       alt: A recipe page with a title, a picture of a pot and three numbered lines. Arrows at the top left, then the address bar.
     answers:
-      - text: Go back one page.
+      - text: I go back one page.
         right: true
         why: The list of results is still there. On a computer, press ←; on an iPhone, ‹ at the bottom left. On an Android phone, swipe in from the left or right edge.
-      - text: Close the browser.
+      - text: I close the browser.
         why: No need. Going back one page is enough.
 
 # "Try it on your own" (docs/LESSONS.md, "Try it"): the same kind of task with another example, done

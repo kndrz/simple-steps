@@ -71,7 +71,7 @@ steps:
     image:
       src: media/shared/basics/home-notes.svg
       alt: Telefono pradžios ekranas su programėlių piktogramomis. Apibrėžta užrašų programėlė, panaši į bloknotą.
-    tip: „iPhone“ ji vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“.
+    tip: „iPhone“ telefone ji vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“.
   - title: Atsidarykite „Užrašinę“
     kind: do
     only: [windows, mac, chromebook]
@@ -125,7 +125,7 @@ steps:
     text: |
       Sąraše spustelėkite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
 
-      Spauskite „Backspace“ (2), kol žodis išnyks. Tada parašykite jį iš naujo. „Mac“ šis klavišas vadinasi „delete“.
+      Spauskite „Backspace“ (2), kol žodis išnyks. Tada parašykite jį iš naujo. „Mac“ kompiuteryje šis klavišas vadinasi „delete“.
     image:
       src: media/shared/basics/computer-fix.svg
       alt: 'Kairėje – eilutės kompiuteryje, 1 – apibrėžtas mirksintis brūkšnelis už pabraukto žodžio. Dešinėje – klaviatūros kampas, 2 – apibrėžtas ilgas klavišas su rodykle į kairę.'

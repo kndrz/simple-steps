@@ -34,7 +34,7 @@ steps:
       Eikite savo tempu. Čia niekas neskaičiuoja laiko.
     image:
       src: media/lt/00-how-to-use/1.webp
-      alt: 'Pamokos ekrano nuotrauka. Pažymėta: 1 – žingsnio numeris ir skrituliukai, 2 – žingsnio pavadinimas, 3 – mygtukai „Atgal“ ir „Toliau“ apačioje.'
+      alt: 'Pamokos ekrano kopija. Pažymėta: 1 – žingsnio numeris ir skrituliukai, 2 – žingsnio pavadinimas, 3 – mygtukai „Atgal“ ir „Toliau“ apačioje.'
     tip: Šioje svetainėje nieko nesugadinsite. Bet kada galite grįžti atgal.
   - title: Mygtukai „Toliau“ ir „Atgal“
     kind: read
@@ -44,7 +44,7 @@ steps:
       Paspauskite **Toliau**, kai norite eiti prie kito žingsnio. Paspauskite **Atgal**, jei norite dar kartą perskaityti ankstesnį žingsnį.
     image:
       src: media/lt/00-how-to-use/2.webp
-      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į geltoną mygtuką „Toliau“ ekrano apačioje. Šalia jo apibrėžtas mygtukas „Atgal“.
+      alt: Pamokos ekrano kopija. Rodyklė rodo į geltoną mygtuką „Toliau“ ekrano apačioje. Šalia jo apibrėžtas mygtukas „Atgal“.
   - title: Skrituliukai rodo, kur esate
     kind: read
     text: |
@@ -59,7 +59,7 @@ steps:
       Mygtukai **Didesnis** ir **Mažesnis** keičia jo dydį. Kai norėsite grįžti, paspauskite **Užverti paveikslėlį**.
     image:
       src: media/lt/00-how-to-use/4.webp
-      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į juostą „Padidinti paveikslėlį“ po paveikslėliu.
+      alt: Pamokos ekrano kopija. Rodyklė rodo į juostą „Padidinti paveikslėlį“ po paveikslėliu.
       marked: [Padidinti paveikslėlį]
       unmarked: {Didesnis: later, Mažesnis: later, Užverti paveikslėlį: later}
   - title: Kaip žiūrėti vaizdo įrašą
@@ -81,7 +81,7 @@ steps:
       Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir kaip nusiųsti žingsnį žmogui.
     image:
       src: media/lt/00-how-to-use/6.webp
-      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į mygtuką „Įstrigote?“ ekrano viršuje, dešinėje.
+      alt: Pamokos ekrano kopija. Rodyklė rodo į mygtuką „Įstrigote?“ ekrano viršuje, dešinėje.
     tip: Klausti – normalu. Taip mokosi visi.
   - title: Jūsų pažanga išsaugoma
     kind: read

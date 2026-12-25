@@ -62,7 +62,7 @@ steps:
     kind: do
     inTab: Save my progress
     text: |
-      In the field **Your email address** (1), type your address. Check every letter.
+      In the **Your email address** field (1), type your address. Check every letter.
 
       Press **Send me the code**.
     image:
