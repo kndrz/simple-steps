@@ -8,15 +8,15 @@ check:
         why: Kompiuteris naudosis telefono internetu.
       - text: Laukiu, kol grįšiu į miestą.
         why: Nebūtina. Telefonas gali pasidalyti internetu.
-      - text: Kompiuterį prijungiu prie elektros lizdo.
-        why: Elektra interneto neduoda. Įjunkite saitavietę.
+      - text: Jungiuosi prie kaimyno „Wi-Fi“ be slaptažodžio.
+        why: Svetimas atviras tinklas dokumentams nesaugus. Įjunkite saitavietę.
   - question: Kompiuteris prašo slaptažodžio telefono tinklui. Kur jį rasti?
     answers:
       - text: Saitavietės puslapyje telefone.
         right: true
         why: Ten matyti ir tinklo pavadinimas, ir slaptažodis.
-      - text: Ant kompiuterio dugno.
-        why: Ten – kitas dalykas. Slaptažodis rodomas telefone.
+      - text: Ant namų interneto dėžutės.
+        why: Ten – namų „Wi-Fi“ slaptažodis. Telefono tinklo slaptažodis rodomas telefone.
       - text: Operatoriaus sąskaitoje.
         why: Ne. Slaptažodį rodo telefonas, saitavietės puslapyje.
   - question: Baigėte dirbti kompiuteriu. Ką darote su saitaviete?
@@ -27,4 +27,4 @@ check:
         right: true
         why: Taip kompiuteris nebenaudos telefono interneto.
       - text: Išjungiu tik kompiuterį.
-        why: Telefono taškas lieka įjungtas ir eikvoja bateriją. Išjunkite jungiklį.
+        why: Saitavietė lieka įjungta ir eikvoja bateriją. Išjunkite jungiklį.

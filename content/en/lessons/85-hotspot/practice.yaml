@@ -8,15 +8,15 @@ check:
         why: The laptop then uses the phone's internet.
       - text: I wait until I'm back in town.
         why: No need. The phone can share its internet.
-      - text: I plug the laptop into the mains.
-        why: Power doesn't bring internet. Turn on the hotspot.
+      - text: I join an open Wi-Fi nearby, with no password.
+        why: A stranger's open network isn't safe for documents. Turn on the hotspot.
   - question: The computer asks for a password for the phone's network. Where do you find it?
     answers:
       - text: On the hotspot page on the phone.
         right: true
         why: Both the network name and the password show there.
-      - text: On the bottom of the computer.
-        why: That's something else. The phone shows the password.
+      - text: On the home internet box.
+        why: That's the home Wi-Fi password. The phone's network password shows on the phone.
       - text: On the provider's bill.
         why: No. The phone shows the password, on the hotspot page.
   - question: You've finished working on the computer. What do you do with the hotspot?
