@@ -26,6 +26,6 @@ check:
         why: You can safely do without a game's notifications.
       - text: An online shop's.
         why: You'll manage without them. You find the sales when you open the app.
-      - text: Your bank's, or the app you sign in to the bank with.
+      - text: Your bank's.
         right: true
-        why: You use them to confirm sign-ins and payments.
+        why: You confirm sign-ins and payments with them. The same goes for the app you sign in to the bank with.
