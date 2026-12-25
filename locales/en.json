@@ -19,6 +19,7 @@
     "offWords": "switch off, switch it off, switch them off, turn off, turn it off, turn them off, untick",
     "phoneWords": "phone, phones",
     "countryWords": "",
+    "secretWords": "password*, passcode*, pin1, pin2, pin code*, your pin, puk, card number*, cvv, cvc, control code*, verification code*, one-time code*, security code*",
     "textBudget": "220",
     "textBudgetStrict": "true",
     "patternStrict": "false"
@@ -253,7 +254,25 @@
     },
     "how": {
       "open": "Show me how to switch tabs",
+      "openApp": "How to come back to this lesson",
       "title": "Switching between this lesson and the site",
+      "titleApp": "Coming back from another app",
+      "away": {
+        "android": {
+          "1": "Swipe up from the bottom edge of the screen and hold. Press the browser: this lesson waits there.",
+          "2": "Three buttons at the bottom? Press the square or the three lines, then choose the browser.",
+          "3": "Another page in the browser? Press the tabs button and choose this lesson."
+        },
+        "iphone": {
+          "1": "Swipe up from the bottom edge of the screen and hold. Press Safari or your other browser: this lesson waits there.",
+          "2": "A round button at the bottom of the phone? Press it twice, then choose the browser.",
+          "3": "Another page in the browser? Press the tabs button and choose this lesson."
+        },
+        "computer": {
+          "1": "Press the browser's icon at the bottom of the screen.",
+          "2": "Another page in the browser? At the top, press this lesson's tab."
+        }
+      },
       "close": "Back to the step",
       "android": {
         "1": "Press the square with a number at the top right (1).",
@@ -299,6 +318,7 @@
   "help": {
     "open": "Stuck?",
     "title": "Stuck? Ask AI",
+    "titleSafe": "Stuck? Ask a person",
     "share": "Send this step to someone",
     "shareHint": "A friend, a colleague or a family member gets a link and sees the same step as you.",
     "shareText": "Can you help me with this step?",
@@ -308,12 +328,17 @@
     "close": "Back to the step",
     "shot": "Take a screenshot where you got stuck.",
     "shotHow": "How do I take a screenshot?",
-    "ask": "Copy this question.",
-    "openAi": "Open {name}. Paste the question, add the picture and send.",
+    "ask": "Come back to this lesson's tab and copy this question.",
+    "openAi": "Open {name} and add the screenshot.",
+    "send": "In {name}, paste the question next to the screenshot and send it.",
     "askText": "I am doing step “{step}” of the lesson “{lesson}”. The picture shows my screen. What do I press next? Tell me one step at a time, in plain words.",
+    "askTextRead": "I am reading step “{step}” of the lesson “{lesson}”. The picture shows my screen. Explain in plain words what it says.",
     "person": "Or ask a person",
     "inStep": "In this step",
     "askAi": "Still not clear? Ask AI",
+    "askPerson": "Still not clear? Ask a person",
+    "secret": "On this step your screen may show a password, a code or bank details. Don't take a picture of the screen, and don't send it to any AI app.",
+    "secretPerson": "Ask someone you trust for help, best of all sitting next to you. Don't tell anyone your password or codes, not even them.",
     "askNoShot": "The screenshot will not work? AI can help without one. Copy this question.",
     "openAiNoShot": "Open {name}, paste the question and send it. AI will ask which phone or computer you have.",
     "askTextNoShot": "I am learning to take a screenshot, but it does not work. Ask me which phone or computer I have, then tell me one step at a time, in plain words.",
@@ -322,6 +347,11 @@
       "android": "Android: press the power and volume down buttons at the same time.",
       "iphone": "iPhone: press the side and volume up buttons at the same time.",
       "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3. Chromebook: Ctrl and the show windows key."
+    },
+    "addOn": {
+      "android": "Android: press the plus (+) next to the text box and choose the screenshot.",
+      "iphone": "iPhone: press the plus (+) next to the text box and choose the screenshot.",
+      "computer": "On a computer: click the text box and press Ctrl and V (Mac: Cmd and V)."
     }
   },
   "explain": {

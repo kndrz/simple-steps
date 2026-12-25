@@ -119,6 +119,7 @@ steps:
     tip: „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd. Prašo prisijungti? Tinka nemokama paskyra.
   - title: Darykite, ką sako DI
     kind: do
+    sensitive: true
     tabOf: 3
     text: |
       Grįžkite į kino svetainę ir paspauskite tai, ką pasakė DI: seanso laiką, vėliau laisvą vietą (1) ir pirkimo mygtuką (2).

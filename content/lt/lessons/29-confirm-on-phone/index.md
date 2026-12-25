@@ -46,6 +46,7 @@ summary: Prisijungimą ar mokėjimą banke patvirtinate „Smart-ID“. Kada ves
 minutes: 5
 recipe: how-to
 level: everyday
+sensitive: true
 teaches: [confirm-on-phone]
 short:
   - '„Smart-ID“ turi du kodus: PIN1 – prisijungti, PIN2 – patvirtinti mokėjimą ar pasirašyti dokumentą.'
