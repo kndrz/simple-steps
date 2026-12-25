@@ -44,4 +44,4 @@ CI (`ci.yml`) runs the gate, then `deploy.yml` on `main`: GitHub Pages of the re
 ## Conventions
 - Small commits and pull requests, one change each, DCO sign-off (`git commit -s`, see `.github/CONTRIBUTING.md`). Don't push to `main` directly.
 - Pinned exact npm versions. No new runtime dependency without a reason in the commit message.
-- User- or fork-visible changes get a line in `CHANGELOG.md` under **Unreleased**.
+- User- or fork-visible changes get one new file in `changes/` (see `changes/README.md`), never an edit to `CHANGELOG.md`: a release gathers them.
