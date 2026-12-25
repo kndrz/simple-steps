@@ -2,15 +2,18 @@
 # and asks to judge it. Translating: translate the words, keep the order of the answers and right:.
 # No Try it screen: the learner scans a code with their own phone (steps 2 and 3).
 check:
-  - question: A café menu has a QR code. What do you do with your phone?
+  - question: The camera is on the café menu's code, but no link shows. Only part of the code is on the screen. What do you do?
+    image:
+      src: media/shared/qr/too-close.svg
+      alt: 'A phone camera very close to a QR code: only part of it shows on the screen, its edges cut off.'
     answers:
-      - text: I open the camera and point it at the code.
+      - text: I move the phone back so the whole code fits on the screen.
         right: true
-        why: The camera reads the code by itself and shows a link.
+        why: The camera reads the code when it sees all of it.
       - text: I take a photo of the code and send it to myself.
-        why: No photo needed. Pointing the camera is enough.
+        why: No photo needed. The camera can’t see the whole code, so move the phone back.
       - text: I download a special app.
-        why: On most phones the camera reads codes by itself.
+        why: On most phones the camera reads codes by itself. Just move the phone back.
   - question: The camera shows a link, but the address is long, strange and nothing like the café's. What do you do?
     answers:
       - text: I press it. The code was on the menu, after all.

@@ -10,7 +10,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "e3ccf9d85307", practice: "74938fa99645"}
+translatedFrom: {lang: lt, source: "560196a000b1", practice: "74938fa99645"}
 order: 23
 group: device
 title: Type in a box
@@ -77,15 +77,34 @@ steps:
     tip: On an iPhone it is called Notes; on an Android phone, Keep or Samsung Notes.
   - title: Open Notepad
     kind: do
-    only: [windows, mac, chromebook]
+    only: [windows]
     away: true
     text: |
       Now for real. Press the Start button at the bottom of the screen (1). Type Notepad (2), then press Enter.
-
-      Mac: press Cmd and space, type Notes, then Enter. Cmd and N starts a new note. Chromebook: in your email, start a new message.
     image:
       src: media/shared/basics/computer-start.svg
       alt: 'A computer screen. 1: the Start button at the bottom, circled. Above it the Start menu is open; 2: its search box at the top, circled.'
+  - title: Open Notes
+    kind: do
+    only: [mac]
+    away: true
+    text: |
+      Now for real. Hold Cmd and press space: a search box appears in the middle of the screen (1). Type Notes, then press Enter.
+
+      For a new note, hold Cmd and press N.
+    image:
+      src: media/shared/basics/computer-spotlight-mac.svg
+      alt: 'A computer screen with a menu bar at the top and a row of apps at the bottom. In the middle, a search box with a blinking line, circled and marked 1.'
+  - title: Start a new email
+    kind: do
+    only: [chromebook]
+    away: true
+    text: |
+      Now for real. In the browser, open Gmail or your own email and press Compose (1). An empty message opens: you will type in it.
+    image:
+      src: media/shared/basics/computer-compose-chromebook.svg
+      alt: 'A computer screen with email open in the browser. At the top left, a button with a pencil, circled and marked 1. On the right, a list of emails.'
+    tip: Not Gmail? Look for a New message button or a pencil.
   - title: Type a short list
     kind: do
     only: [android, iphone]

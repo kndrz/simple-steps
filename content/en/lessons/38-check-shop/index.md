@@ -8,10 +8,13 @@
 # - ChatGPT takes pictures on the free plan, in a phone's browser and without an account
 #   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq); on phones step 3 is as lesson 12's step 3; on a computer the screenshot is pasted with Ctrl and V, because lesson 31's screenshot stays on the clipboard (Copy would replace it).
 # Translating: step 1's tip is the place for the body in your country that warns about fake shops (country: step 1 tip).
+#   Bold words are labels on the screen: copy them from the app in your language, don't translate them
+#   (docs/ui-labels.md). The short version's "bank transfer only" is the payment scammers ask for here;
+#   name the one that protects buyers in your country and the one scammers ask for.
 # No real shop is named as good or bad. The drawing is shared and wordless (media/shared/shop/search-reviews.svg); steps 1 and 2 use a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "b75cb40bdf6a", practice: "8dbe5089ebb0"}
+translatedFrom: {lang: lt, source: "1992edbdd3ab", practice: "8dbe5089ebb0"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe
@@ -38,7 +41,7 @@ country:
 steps:
   - title: See how AI checks a shop
     kind: read
-    text: 'An example: AI is shown the text of a made-up shop''s page. It may answer like this.'
+    text: 'An example: AI got the text of a made-up shop''s page. This is what it answered.'
     example:
       app: ChatGPT
       got:
@@ -87,7 +90,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a screenshot of the shop's page and come back.
+      Open the shop, scroll to the bottom and take a screenshot.
     only: [android]
     prompt: Is this shop real? What else should I check before I pay?
     there: There, press **+** (1), **Photos** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
@@ -96,12 +99,12 @@ steps:
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
-    tip: Before the screenshot, check the bottom of the page for the shop's address. Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
+    tip: At the bottom there should be an address, a phone number and how to return items. None of these? That is a warning sign. Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
   - title: Now check a shop you want to buy from
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a screenshot of the shop's page and come back.
+      Open the shop, scroll to the bottom and take a screenshot.
     only: [iphone]
     prompt: Is this shop real? What else should I check before I pay?
     there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
@@ -110,24 +113,24 @@ steps:
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
       marked: [+, Photo Library]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
-    tip: Before the screenshot, check the bottom of the page for the shop's address. Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
+    tip: At the bottom there should be an address, a phone number and how to return items. None of these? That is a warning sign. Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
   - title: Now check a shop you want to buy from
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Check the shop's address at the bottom. Take a screenshot, come back.
+      Open the shop, scroll to the bottom and take a screenshot.
     only: [windows, mac, chromebook]
-    there: There, click the box, Ctrl and V, type **Is this shop real?** (1), then the arrow (2).
+    there: Paste the screenshot (Ctrl and V), type **Is this shop real?** (1), press the arrow (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text field: the pasted picture, the question under it (1) and, at the right end, the round send button with the arrow (2).'
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
-    tip: On a Mac, press Cmd instead of Ctrl. Still not sure? The same item is often sold in another shop too.
+    tip: At the bottom there should be an address, a phone number and how to return items. On a Mac, press Cmd instead of Ctrl. Still not sure? The same item is often sold in another shop too.
   - title: Look for reviews
     kind: do
     open: https://www.google.com
     text: |
-      Search for the shop's name and the word “reviews” (1). Read them on other sites (2).
+      Search for the shop's name and the word “reviews” (1). Look at results from other sites (2), not the shop's own.
     image:
       src: media/shared/shop/search-reviews.svg
       alt: 'A search on a phone, google.com at the top. 1: the search box with two words. 2: the stars of the first result.'

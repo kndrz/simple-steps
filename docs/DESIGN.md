@@ -268,7 +268,9 @@ word next to them is the name.
   language's own way), and stays down while open. Inside: both ways between the tabs in full,
   "Show me how to switch tabs" and the tip. "If you opened another app: …" stands in sight after
   the step's words and its warning (look round 5, the outside review of clarity round 4: folded, a
-  learner already in the mail app had no way back on view; decision 008's "watch" item). One level only: "Show
+  learner already in the mail app had no way back on view; decision 008's "watch" item), on the
+  first step of the lesson that involves another app; on its later ones it waits in "Stuck?" (journey
+  audit 2026-12-24: word for word on lesson 34's steps 2 to 5, it only pushed the picture down). One level only: "Show
   me how" opens a sheet over the step, never a second fold. It opens without JavaScript and by
   keyboard, and nothing leaves the page (`tests/e2e/step-extra.spec.ts`). About half of a step's
   words were lines the site adds: lesson 1 step 7 on a 390px phone went from 115 visible words
@@ -281,7 +283,9 @@ word next to them is the name.
   gets just that much smaller: never under 160px, on a short phone (under 700px) a window around
   marks 140px and a whole picture or clip 120px (`src/scripts/fit.ts`). A short phone also sets the
   parts above the picture closer, the title smaller, and leaves "Step 3 of 8" to the stones (screen
-  readers still hear it). The trademark line of a step's picture stands under the step's text, so
+  readers still hear it), and a step's words, its Copy key and the Open key after them closer, the
+  two keys 56px like the come-back card's (the fold sweep of 2026-12-25: on the first SE the Open key
+  waited 0 to 10px under Back / Next on 72 pages; under 700px covers the 375 × 667 phones too). The trademark line of a step's picture stands under the step's text, so
   the text starts right under the picture. A step that shows the come-back card (below) has the
   card there instead of part of the picture, until the learner closes it.
 - **Sizes and languages it must hold** (`tests/e2e/fold.spec.ts`): every step of every lesson in
@@ -414,7 +418,12 @@ word next to them is the name.
   empty top of the practice showed above Back / Next). The practice comes first, as after "Start
   here"; the card is read on the way to the real task (`src/components/ComeBack.astro`, fold and
   come-back tests at 320 to 412px with the card open). Never in lesson 0; hidden without
-  JavaScript (`tests/e2e/come-back.spec.ts`). Tight on every screen (round 3: 196 to 230px on a
+  JavaScript (`tests/e2e/come-back.spec.ts`). Only on the device the task is done on: on a
+  computer, a phone task shows none; on a device's own steps (`/android/…`, `/windows/…`), only that
+  device shows it, an iPad on the iPhone's ("iPhone or iPad"). Read on another device, the lesson
+  stays open where it is (2026-12-25 walk of main: lessons 23 and 25 showed it to a phone on their
+  Windows steps).
+  Tight on every screen (round 3: 196 to 230px on a
   laptop, 160px now beside a picture); where the step's head runs across the page (no picture) on a
   laptop its keys stand right of its words, one band about 95px tall. Its keys are
   64px like any key on a laptop, 56px in the phone's one column (like a small key, so the picture
@@ -433,7 +442,12 @@ word next to them is the name.
   page title's 48px: on a 1280 × 800 laptop every step's title and the first line of its text
   stand above Back / Next, in every language, and on at least 88% of the steps the whole text does
   (`tests/e2e/fold.spec.ts`; round 2: 67 of 161 steps ran under the keys, now 10 in Lithuanian, 2
-  in English, the come-back card closed); tips and the tick may follow under them.
+  in English, the come-back card closed); tips and the tick may follow under them. While the
+  step's words, keys, card or picture run on under Back / Next, a quiet line stands over them, "↓ More
+  below: scroll down" (`player.moreBelow`, `src/scripts/more-below.ts`), and goes once the end is
+  in sight: in a column beside the picture a cut line looks like the end of the step (walk round
+  11: lesson 38 ended at a comma at 1366 × 768, the way back unseen under the keys). Not a key, and
+  screen readers skip it; a phone fits its first screen itself and is scrolled by habit.
 - **Back / Next never cut a control in two** (WCAG 2.5.8): a link in the step's text, the come-back
   card's keys, the Open key and the way back, the zoom key, help, the tick and each part of Try it.
   The picture above the text gives way when it may; otherwise the block moves down whole, just below
@@ -505,19 +519,28 @@ to the list and "Good to know first"; it has no player, end or print page, so no
 empty step.
 
 **One lesson, several devices** (a lesson whose steps differ a little per device, `only:` on a
-step; `docs/LESSONS.md`). The device is chosen by the address alone (`/lessons/<id>/iphone/`),
-never stored, so a shared link or a bookmark opens the same steps for anyone.
+step; `docs/LESSONS.md`). The address names the device (`/lessons/<id>/iphone/`), so a shared link
+or a bookmark opens the same steps for anyone. Asked once ([decision 011](decisions/DECISIONS.md#011-ask-the-device-once)):
+the device a learner presses is kept on their device (one phone and one computer per learner,
+`src/lib/progress/my-device.ts`), and a later page that would ask is replaced by that device's own,
+so Back still leads where they came from, and the question waits out of sight meanwhile
+(`public/device-wait.js`), so it does not flash. Progress from before it was kept tells the device
+too: a learner who walked the iPhone's own steps is not asked again. Without JavaScript every lesson asks.
 - **The question, on the lesson's first page:** where the Start key stands, on a phone's first screen
   (the way in, as Start is elsewhere), a heading "Which device do you have?" and one plain link per
   device, stacked in one column, each a big card with the device's full name ("iPhone or iPad").
-  Words only, no logos; no amber key, the learner picks. The short version follows right under it:
+  Words only, no logos; no amber key, the learner picks. Under the devices, with JavaScript, one
+  line: "We'll remember your answer on this device, so the next lessons won't ask again. You can
+  change it on any lesson." Then a fold, "Not sure which one you have?": how to tell the phones
+  apart and the computers apart, in a line each, and (with JavaScript) "It looks like you're
+  reading this on: Android phone or tablet" when the lesson has that device. The short version follows right under it:
   someone who only came for the answer reads on without choosing.
   The number of steps shows only when it is the same on every device; the list of steps waits for
   the device's page. With JavaScript, the device the learner used before (when their finished
   steps tell it) moves to the top and says "You were here last time"; nothing jumps on its own.
 - **The device's first page** (`/lessons/<id>/<device>/`): the same first page with "Steps for:
   iPhone" under the Start key and a plain link under it, "Not your device? Choose another", back to
-  the question. The giant key, the step count, "Continue from step n" and the list of steps are the
+  the question (`#choose`: it asks again even with a device kept, and the new pick replaces it). The giant key, the step count, "Continue from step n" and the list of steps are the
   device's own.
 - **Player, end, print on a device:** the same screens, counted over that device's steps only:
   "Step 4 of 5" and five stones even when the lesson has six entries. The address keeps the step's
@@ -771,7 +794,7 @@ only the tasks that come back, and the task's words follow one plain line in the
 count: "This task comes back once, so it sticks." (with a `variant:`, "This task comes back once,
 with another example."). No blame and no number of mistakes. The screen is as it was when the task
 was first asked (the switch off again, the search box empty), or the variant's own screen when it
-changes the screen's words (lesson 22: the ad second in the list); the hint is one press away and
+changes the screen's words (the search practice: the ad second in the list); the hint is one press away and
 rings nothing by itself. Missed again, it does not come back a third time. What the task done again
 changed stays at the end (the recipe opened the second time). Kept in memory only.
 

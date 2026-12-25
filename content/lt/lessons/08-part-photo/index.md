@@ -39,7 +39,7 @@ uses: [take-photo, ask-ai]
 short:
   - Nufotografuokite iš arti klaidos kodą ekranėlyje arba lipduką su modeliu ir numeriais.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** ir pasirinkite nuotrauką.
-  - 'Paklauskite: „Kas tai ir ką reiškia? Ką galiu patikrinti be meistro?“ Prirašykite gamintojo pavadinimą.'
+  - 'Paklauskite: „Kas tai ir ką tai reiškia? Ką galiu patikrinti be meistro?“ Prirašykite gamintojo pavadinimą.'
   - Prieš užsakydami detalę, jos numerį palyginkite su numeriu ant senosios.
   - Dujų ir elektros patys netaisykite. Kvieskite meistrą.
 open: https://chatgpt.com
@@ -61,7 +61,7 @@ steps:
         from: Nuotraukoje
         text: Skalbyklės „Electrolux“ ekranėlis rodo **E20**.
       turns:
-        - me: Skalbyklė „Electrolux“, rodo E20. Ką tai reiškia ir ką galiu patikrinti pats?
+        - me: Skalbyklė „Electrolux“, rodo E20. Ką tai reiškia ir ką galiu patikrinti be meistro?
         - ai: |
             „Electrolux“ skalbyklės klaida **E20** paprastai reiškia vandens išleidimo sutrikimą – skalbyklė negali tinkamai išpumpuoti vandens iš būgno.
 
@@ -72,14 +72,13 @@ steps:
             3. Patikrinkite, ar neužlenkta išleidimo žarna.
 
             Jeigu E20 išlieka, reikalingas meistras.
-  - title: Paklauskite apie savo daiktą
+  - title: Paklauskite apie daiktą
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite iš arti klaidos kodą ar lipduką su numeriais. Prie klausimo prirašykite gamintojo pavadinimą.
-      Dujų ir elektros patys netaisykite. Kvieskite meistrą.
-    prompt: Kas tai ir ką reiškia? Ką galiu patikrinti be meistro?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotrauką, įklijuokite klausimą ir išsiųskite.
+      Iš arti nufotografuokite klaidos kodą ar lentelę. Prirašykite ir gamintoją. Dujų ir elektros netaisykite patys.
+    prompt: Kas tai ir ką tai reiškia? Ką galiu patikrinti be meistro?
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotrauką, įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'

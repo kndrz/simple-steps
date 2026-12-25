@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse, stringify } from 'yaml';
-import { parseConfig } from '../../src/lib/config';
-import { isTestSite, publicBuildProblem, siteContext, templateValues } from '../../src/lib/context';
+import { COUNTRY_SITES, parseConfig } from '../../src/lib/config';
+import { COUNTRY_SITE_KEYS, isTestSite, publicBuildProblem, siteContext, templateValues } from '../../src/lib/context';
 
 /**
  * A config the rules below are tried on: fixed here, so the tests hold in any fork whatever its
@@ -49,6 +49,22 @@ describe('site config', () => {
 
   it('the deployment config has a real operator (no template values left)', () => {
     expect(templateValues(parseConfig(readFileSync('site.config.yaml', 'utf8')))).toEqual([]);
+  });
+
+  it("a country's own websites: {{countrySites.<key>.…}} is there for every key, empty when left out", () => {
+    expect([...COUNTRY_SITE_KEYS]).toEqual([...COUNTRY_SITES]);
+    const none = siteContext('lt', parseConfig(stringify(base)));
+    expect(none.countrySites).toEqual({ doctorBooking: { url: '', name: '', address: '' } });
+    const own = (site: object) =>
+      siteContext('en', parseConfig(variant((c) => (c.countrySites = { doctorBooking: site })))).countrySites.doctorBooking;
+    expect(own({ url: 'https://www.booking.example/visits', name: 'Booking' })).toEqual({
+      url: 'https://www.booking.example/visits',
+      name: 'Booking',
+      address: 'booking.example',
+    });
+    expect(own({ url: 'https://ipr.booking.example', label: 'booking.example', name: 'Booking' }).address).toBe('booking.example');
+    expect(() => parseConfig(variant((c) => (c.countrySites = { doctorBookng: { url: 'https://a.example', name: 'A' } })))).toThrow();
+    expect(() => parseConfig(variant((c) => (c.countrySites = { doctorBooking: { url: 'http://a.example', name: 'A' } })))).toThrow();
   });
 
   it('the config the rules are tried on is valid', () => {

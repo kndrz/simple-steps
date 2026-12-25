@@ -9,9 +9,11 @@
 #   button shows the way of travelling and the travel time, so step 3 teaches its look, not a word.
 # - Both apps: search, directions, the way of travelling, start.
 # The app screens are wordless drawings shared by every language (media/shared/maps/).
+# Translating: Directions and Start are the maps apps' own labels: copy them from the app in your language
+#   (docs/ui-labels.md), don't translate them. Write distances the way your maps app says them (100 m or 300 ft).
 id: 39-find-way
 status: published
-translatedFrom: {lang: lt, source: "47f625b08f1b", practice: "420fd239a68f"}
+translatedFrom: {lang: lt, source: "4c18bef33a8c", practice: "420fd239a68f"}
 order: 155
 group: life
 reviewed: 2026-12-24
@@ -44,7 +46,7 @@ steps:
     text: |
       Open Maps. In the search box at the top, type a place you know and choose it in the list.
 
-      Your phone asks for permission to use your location? Allow it, then it knows where you are.
+      Your phone asks for permission to use your location? Allow it while you use the app, then it knows where you are.
     image:
       src: media/shared/maps/search-android.svg
       alt: 'A map on an Android phone. The search box at the top is circled.'
@@ -56,7 +58,7 @@ steps:
     text: |
       Open Maps. In the search box at the bottom, type a place you know and choose it in the list.
 
-      Your phone asks for permission to use your location? Allow it, then it knows where you are.
+      Your phone asks for permission to use your location? Allow it while you use the app, then it knows where you are.
     image:
       src: media/shared/maps/search-iphone.svg
       alt: 'A map on an iPhone. The search box at the bottom is circled.'
@@ -87,9 +89,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Press **Start**. The bar at the top shows the first direction. You know the place: is it right?
-
-      Then press ✕ at the bottom left and come back here.
+      Press **Start**. The bar at the top shows the first direction. Is it right? Then, on the navigation screen, press ✕ at the bottom left and come back here.
     image:
       src: media/shared/maps/start-android.svg
       alt: 'A route on an Android phone. The blue button with an arrow at the bottom is circled.'
@@ -100,9 +100,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      By the route, press the green button. The bar at the top shows the first direction. You know the place: is it right?
-
-      Then press the card at the bottom, end the route and come back here.
+      By the route, press the green button. The bar at the top shows the first direction. Is it right? Then press the card at the bottom, end the route and come back here.
     image:
       src: media/shared/maps/start-iphone.svg
       alt: 'Routes on an iPhone. The green button with an arrow by the first route is circled.'

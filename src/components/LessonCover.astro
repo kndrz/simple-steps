@@ -16,6 +16,8 @@
  * page of its own (`device`), with the giant key for that device's steps, "Steps for: iPhone" and
  * the way back to the question. A lesson for every device (lesson 0) asks here as well, though its
  * first steps are the same everywhere: asked between two steps, the question broke a task in two.
+ * Asked once: with JavaScript, a learner who already said which device they have goes straight to
+ * its page (src/scripts/my-device.ts); "Not your device? Choose another" comes back to `#choose`.
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
@@ -28,6 +30,7 @@ import Base from '../layouts/Base.astro';
 import CoverFor from './CoverFor.astro';
 import DetourBack from './DetourBack.astro';
 import DevicePicker from './DevicePicker.astro';
+import DeviceWait from './DeviceWait.astro';
 import ExplainSimply from './ExplainSimply.astro';
 import GroupIcon from './GroupIcon.astro';
 import LearnFirst from './LearnFirst.astro';
@@ -148,7 +151,8 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
       {
         !draft && picker && (
           <>
-            <section class="device-pick" aria-labelledby="device-pick-title" lang={labelLang} data-device-pick>
+            <DeviceWait />
+            <section class="device-pick" id="choose" aria-labelledby="device-pick-title" lang={labelLang} data-device-pick>
               <h2 id="device-pick-title">{t('devices.title')}</h2>
               <DevicePicker lang={lang} links={links} here />
             </section>

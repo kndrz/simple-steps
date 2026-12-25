@@ -31,7 +31,7 @@
 # The pictures are drawings without words, shared by all languages (media/shared/calls/, media/shared/phone/).
 id: 35-video-call
 status: published
-translatedFrom: {lang: lt, source: "9c3baf2406e8", practice: "7867e1910378"}
+translatedFrom: {lang: lt, source: "daf1d03413ee", practice: "7867e1910378"}
 order: 115
 group: talk
 reviewed: 2026-12-24
@@ -74,13 +74,13 @@ steps:
     kind: do
     away: true
     text: |
-      Open your chat with the person in the app you already use to write to them (Messenger, WhatsApp or another). Write this question and send it. Reading on your phone? Copy the question, hold a finger in the box and press **Paste**.
+      Open your chat with the person in the app you already use (Messenger, WhatsApp or another). Write this question and send it.
     prompt: Can I video call you now?
     image:
       src: media/shared/phone/paste.svg
       alt: 'On a phone a finger is held in an empty text box. Enlarged on the right: in the small dark menu above the finger the first choice is ringed, paste.'
       marked: [Paste]
-    tip: At home, connect to Wi-Fi. Then the video call uses no mobile data. Do you only write text messages (SMS)? Then you need one of these apps. The lesson “Install an app” shows how to get one.
+    tip: Reading on your phone? Copy the question, hold a finger in the box and press **Paste**. At home, connect to Wi-Fi. Then the video call uses no mobile data. Do you only write text messages (SMS)? Then you need one of these apps. The lesson “Install an app” shows how to get one.
   - title: Call
     kind: do
     away: true

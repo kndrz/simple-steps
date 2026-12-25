@@ -13,6 +13,12 @@
 #   (https://support.microsoft.com/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec).
 # - „Mac“: „Shift-Command-3“ išsaugo failą; pridėjus „Control“, kopija patenka į iškarpinę
 #   (https://support.apple.com/102646). Visur ta pati „Mac“ kombinacija: 28 pamokoje ir „Įstrigote?“ lange.
+# - „Chromebook“ (patikrinta 2026-12-24): „Ctrl + Show windows“ – viso ekrano kopija; kopijos ir įrašai
+#   „are automatically copied to your clipboard“ ir išsaugomi aplanke „Downloads“
+#   (https://support.google.com/chromebook/answer/10474268). Langų rodymo klavišas – stačiakampis su dviem
+#   brūkšneliais viršutinėje eilėje. Įklijuojama Ctrl + V, kaip „Windows“ kompiuteryje.
+# - „Chromebook“ žingsniai (8, 9) eina pamokos gale: kitų žingsnių numeriai nepasikeitė, todėl STEP_MOVES
+#   eilutės ir serverio migracijos nereikia.
 # - 2 žingsnis: kopiją mokinys pamato šiame puslapyje (proof: true). Telefone – failo pasirinkimas (atsiveria
 #   nuotraukos), kompiuteryje – įklijavimas. Paveikslėlis niekur nesiunčiamas (docs/SECURITY-MODEL.md).
 id: 31-take-screenshot
@@ -26,12 +32,12 @@ minutes: 3
 recipe: how-to
 level: start
 teaches: [screenshot]
-platforms: [android, iphone, windows, mac]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - „Android“ telefone vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.
   - „iPhone“ telefone vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.
   - „Windows“ kompiuteryje laikykite „Windows“ klavišą ir Shift ir paspauskite S, tada pele apveskite ekraną.
-  - „Mac“ kompiuteryje laikykite Control, Shift ir Cmd ir paspauskite 3.
+  - „Mac“ kompiuteryje laikykite Control, Shift ir Cmd ir paspauskite 3. „Chromebook“ – laikykite Ctrl ir paspauskite langų rodymo klavišą.
   - Telefone kopija atsiranda nuotraukose. Kompiuteryje ją įklijuokite su Ctrl ir V („Mac“ – Cmd ir V).
 explain:
   diagram: flow
@@ -129,5 +135,30 @@ steps:
       src: media/shared/basics/paste-mac.svg
       alt: „Mac“ klaviatūra. Apibrėžti du klavišai – Cmd apačioje ir V.
     tip: Nieko neatsirado? Grįžkite atgal ir dar kartą paspauskite Control, Shift, Cmd ir 3.
+  - title: Padarykite ekrano kopiją
+    kind: do
+    only: [chromebook]
+    away: none
+    text: |
+      Išbandykite čia pat: padarykite šio puslapio kopiją.
+
+      Laikykite Ctrl ir paspauskite langų rodymo klavišą viršutinėje eilėje – stačiakampį su dviem brūkšneliais. Apačioje dešinėje trumpam pasirodo maža kopija: kompiuteris ją įsiminė.
+    image:
+      src: media/shared/basics/screenshot-chromebook.svg
+      alt: Kompiuterio klaviatūra. Apibrėžti du klavišai – Ctrl apačioje kairėje ir langų rodymo klavišas viršutinėje eilėje, stačiakampis su dviem brūkšneliais.
+    tip: Nieko neįvyko? Laikykite Ctrl nuspaustą ir langų rodymo klavišą paspauskite dar kartą.
+  - title: Pažiūrėkite savo kopiją
+    kind: do
+    only: [chromebook]
+    away: none
+    proof: true
+    text: |
+      Laikykite Ctrl ir paspauskite V. Kopija atsiras čia pat.
+
+      Matote šį puslapį? Pavyko.
+    image:
+      src: media/shared/basics/paste-chromebook.svg
+      alt: Kompiuterio klaviatūra. Apibrėžti du klavišai – Ctrl apačioje kairėje ir V.
+    tip: Nieko neatsirado? Grįžkite atgal ir dar kartą paspauskite Ctrl ir langų rodymo klavišą.
 ---
-Telefono kopijos lieka nuotraukose, kaip ir kitos nuotraukos. Nereikalingą galite ištrinti.
+Telefono kopijos lieka nuotraukose, kaip ir kitos nuotraukos. Nereikalingą galite ištrinti. „Chromebook“ kompiuteryje jos lieka aplanke „Atsisiuntimai“.

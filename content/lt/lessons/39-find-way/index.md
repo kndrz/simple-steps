@@ -45,7 +45,7 @@ steps:
     text: |
       Atidarykite programėlę „Žemėlapiai“. Paieškos laukelyje viršuje parašykite vietą, kurią žinote, ir pasirinkite ją sąraše.
 
-      Telefonas prašo leidimo naudoti jūsų buvimo vietą? Leiskite – tada jis žinos, kur esate.
+      Telefonas prašo leidimo naudoti jūsų buvimo vietą? Leiskite, kai naudojate programėlę: tada jis žinos, kur esate.
     image:
       src: media/shared/maps/search-android.svg
       alt: 'Žemėlapis „Android“ telefone. Apibrėžtas paieškos laukelis viršuje.'
@@ -57,7 +57,7 @@ steps:
     text: |
       Atidarykite programėlę „Žemėlapiai“. Paieškos laukelyje apačioje parašykite vietą, kurią žinote, ir pasirinkite ją sąraše.
 
-      Telefonas prašo leidimo naudoti jūsų buvimo vietą? Leiskite – tada jis žinos, kur esate.
+      Telefonas prašo leidimo naudoti jūsų buvimo vietą? Leiskite, kai naudojate programėlę: tada jis žinos, kur esate.
     image:
       src: media/shared/maps/search-iphone.svg
       alt: 'Žemėlapis „iPhone“ telefone. Apibrėžtas paieškos laukelis apačioje.'
@@ -88,9 +88,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Paspauskite **Pradėti**. Juostoje – pirmas nurodymas. Vietą žinote: ar jis teisingas?
-
-      Tada paspauskite ✕ apačioje kairėje ir grįžkite čia.
+      Paspauskite **Pradėti**. Viršuje, juostoje, matysite pirmą nurodymą. Ar jis teisingas? Tada navigacijos ekrane paspauskite ✕ apačioje kairėje ir grįžkite čia.
     image:
       src: media/shared/maps/start-android.svg
       alt: 'Maršrutas „Android“ telefone. Apibrėžtas mėlynas mygtukas su rodykle apačioje.'
@@ -101,9 +99,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Prie maršruto paspauskite žalią mygtuką. Juostoje – pirmas nurodymas. Vietą žinote: ar jis teisingas?
-
-      Tada apačioje paspauskite kortelę, baikite maršrutą ir grįžkite čia.
+      Prie maršruto paspauskite žalią mygtuką. Viršuje, juostoje, matysite pirmą nurodymą. Ar jis teisingas? Tada apačioje paspauskite kortelę, baikite maršrutą ir grįžkite čia.
     image:
       src: media/shared/maps/start-iphone.svg
       alt: 'Maršrutai „iPhone“ telefone. Apibrėžtas žalias mygtukas su rodykle prie pirmo maršruto.'

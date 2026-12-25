@@ -1,7 +1,7 @@
 ---
 id: 31-take-screenshot
 status: published
-translatedFrom: {lang: lt, source: "fc7bb71f3372", practice: "1b488dfd1c9d"}
+translatedFrom: {lang: lt, source: "e1b2ff18302b", practice: "1b488dfd1c9d"}
 order: 31
 group: device
 reviewed: 2026-12-23
@@ -11,12 +11,12 @@ minutes: 3
 recipe: how-to
 level: start
 teaches: [screenshot]
-platforms: [android, iphone, windows, mac]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - On an Android phone, press the power and volume down buttons at the same time.
   - On an iPhone, press the side and volume up buttons at the same time.
   - On a Windows computer, hold the Windows key and Shift and press S, then drag across the screen.
-  - On a Mac, hold Control, Shift and Cmd and press 3.
+  - On a Mac, hold Control, Shift and Cmd and press 3. On a Chromebook, hold Ctrl and press the show windows key.
   - On a phone the screenshot is in your photos. On a computer, paste it with Ctrl and V (on a Mac, Cmd and V).
 explain:
   diagram: flow
@@ -114,5 +114,30 @@ steps:
       src: media/shared/basics/paste-mac.svg
       alt: A Mac keyboard. Two keys are circled, Cmd at the bottom and V.
     tip: Nothing appeared? Go back and press Control, Shift, Cmd and 3 again.
+  - title: Take a screenshot
+    kind: do
+    only: [chromebook]
+    away: none
+    text: |
+      Try it right here: take a screenshot of this page.
+
+      Hold Ctrl and press the show windows key in the top row, a rectangle with two lines. A small copy shows at the bottom right: the computer has kept it.
+    image:
+      src: media/shared/basics/screenshot-chromebook.svg
+      alt: A computer keyboard. Two keys are circled, Ctrl at the bottom left and the show windows key in the top row, a rectangle with two lines.
+    tip: Nothing happened? Keep holding Ctrl and press the show windows key again.
+  - title: See your screenshot
+    kind: do
+    only: [chromebook]
+    away: none
+    proof: true
+    text: |
+      Hold Ctrl and press V. The screenshot appears right here.
+
+      Do you see this page? It worked.
+    image:
+      src: media/shared/basics/paste-chromebook.svg
+      alt: A computer keyboard. Two keys are circled, Ctrl at the bottom left and V.
+    tip: Nothing appeared? Go back and press Ctrl and the show windows key again.
 ---
-Screenshots on a phone stay in your photos, like any other photo. You can delete one you do not need.
+Screenshots on a phone stay in your photos, like any other photo. You can delete one you do not need. On a Chromebook they stay in the Downloads folder.
