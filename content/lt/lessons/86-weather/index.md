@@ -25,7 +25,7 @@ platforms: [android, iphone]
 short:
   - Paieškos laukelyje parašykite „orai“ ir miestą.
   - Po šiandienos orais paspauskite rytojaus dieną.
-  - Slinkite valandas – mėlyni skaičiai rodo lietaus tikimybę.
+  - Slinkite valandas – skaičius su % rodo lietaus tikimybę.
 steps:
   - title: Ieškokite orų
     kind: do
@@ -45,10 +45,10 @@ steps:
   - title: Pažiūrėkite valandas
     kind: do
     away: true
-    text: Valandų eilę (1) slinkite pirštu į kairę. Mėlynas skaičius po valanda – lietaus tikimybė.
+    text: Valandų eilę (1) slinkite pirštu į kairę. Skaičius su % po valanda – lietaus tikimybė.
     image:
       src: media/shared/weather/weather-hours.svg
       alt: 'Telefonas su prognoze. 1 – apibrėžta valandų eilė su lietaus ženklais ir mėlynais skaičiais po jais.'
-    tip: 70 ir daugiau – pasiimkite skėtį.
+    tip: 70 % ir daugiau – pasiimkite skėtį.
 ---
 Prognozė rytojui dažniausiai pataiko. Po savaitės – tik spėjimas.

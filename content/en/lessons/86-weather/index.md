@@ -11,7 +11,7 @@
 # rain signs and blue numbers under them, an arrow to the right. No words, every text is a bar.
 id: 86-weather
 status: published
-translatedFrom: {lang: lt, source: "67a2e9621a79", practice: "edc151d1c244"}
+translatedFrom: {lang: lt, source: "04821ba73134", practice: "f1b009357ba2"}
 order: 314
 group: life
 reviewed: 2026-12-25
@@ -27,7 +27,7 @@ platforms: [android, iphone]
 short:
   - In the search box, type “weather” and your town.
   - Under today's weather, press tomorrow.
-  - Slide the hours; the blue numbers show the chance of rain.
+  - Slide the hours; the number with % shows the chance of rain.
 steps:
   - title: Search for the weather
     kind: do
@@ -47,10 +47,10 @@ steps:
   - title: Look at the hours
     kind: do
     away: true
-    text: Slide the row of hours (1) to the left with your finger. The blue number under an hour is the chance of rain.
+    text: Slide the row of hours (1) to the left with your finger. The number with % under an hour is the chance of rain.
     image:
       src: media/shared/weather/weather-hours.svg
       alt: 'A phone with a forecast. 1, the row of hours with rain signs and blue numbers under them, outlined.'
-    tip: 70 or more? Take an umbrella.
+    tip: 70 % or more? Take an umbrella.
 ---
 Tomorrow's forecast is usually right. A week ahead, it's only a guess.

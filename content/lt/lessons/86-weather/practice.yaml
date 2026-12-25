@@ -10,13 +10,13 @@ check:
         why: Taip rasite ne orus. Parašykite „orai“ ir miestą.
       - text: Dažų pavadinimą.
         why: Tai orų neparodys. Parašykite „orai“ ir miestą.
-  - question: Rytojaus 9 valandą po lietaus ženklu parašyta 80. Ką tai reiškia?
+  - question: Rytojaus 9 valandą po lietaus ženklu parašyta 80 %. Ką tai reiškia?
     answers:
       - text: Bus 80 laipsnių šilumos.
         why: Ne, tai lietaus tikimybė. Tikėtina, kad lis.
       - text: Lietus labai tikėtinas.
         right: true
-        why: 80 iš 100 – greičiausiai lis. Pasiimkite skėtį.
+        why: 80 % – greičiausiai lis. Pasiimkite skėtį.
       - text: Lis 80 minučių.
         why: Ne, tai tikimybė, ne trukmė.
   - question: Prognozė po dešimties dienų rodo saulę. Ar planuojate iškylą tik pagal ją?

@@ -10,13 +10,13 @@ check:
         why: That won't find the weather. Type “weather” and your town.
       - text: The name of the paint.
         why: That won't show the weather. Type “weather” and your town.
-  - question: Tomorrow at 9, under a rain sign, it says 80. What does it mean?
+  - question: Tomorrow at 9, under a rain sign, it says 80 %. What does it mean?
     answers:
       - text: It will be 80 degrees warm.
         why: No, that's the chance of rain. It will likely rain.
       - text: Rain is very likely.
         right: true
-        why: 80 out of 100 means it will most likely rain. Take an umbrella.
+        why: 80 % means it will most likely rain. Take an umbrella.
       - text: It will rain for 80 minutes.
         why: No, it's a chance, not a length of time.
   - question: The forecast ten days ahead shows sun. Do you plan a trip on that alone?
