@@ -11,7 +11,7 @@
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 id: 40-translate-photo
 status: published
-translatedFrom: {lang: lt, source: "bd65bf2deb69", practice: "43271f2fa93f"}
+translatedFrom: {lang: lt, source: "a5732fb036e7", practice: "43271f2fa93f"}
 order: 275
 group: life
 reviewed: 2026-12-24
@@ -34,7 +34,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: a label and its translation'
     kind: read
-    text: 'An example: AI may answer something like this about a label from abroad.'
+    text: 'An example: a German label and how AI may translate it.'
     example:
       app: ChatGPT
       got:
@@ -49,11 +49,11 @@ steps:
 
             - Unopened, it keeps until **30 April 2027**.
             - Once opened, keep it **in the fridge** and finish it within **3 days**.
-  - title: Now ask it yourself
+  - title: Try the same
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      AI first writes the translation, then explains it.
+      Send the label to ChatGPT. Compare with step 1.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: |
       Translate this into English and explain in plain words what it means.
@@ -70,12 +70,12 @@ steps:
     text: |
       Photograph the whole text. Cover ID numbers with a finger.
     prompt: Translate this into English and explain in plain words what it means.
-    there: There, press **+** (1), **Photos** (2), the photo. Paste the question, then the arrow.
+    there: There, press **+** (1), **Photos** (2) and the photo. Paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
-    tip: 'Hold the phone straight: AI may misread text on a slant.'
+    tip: AI may misread text photographed on a slant.
   - title: Show ChatGPT your own words
     kind: do
     only: [iphone]
@@ -83,16 +83,16 @@ steps:
     text: |
       Photograph the whole text. Cover ID numbers with a finger.
     prompt: Translate this into English and explain in plain words what it means.
-    there: There, press **+** (1), **Photo Library** (2), the photo. Paste the question, then the arrow.
+    there: There, press **+** (1), **Photo Library** (2) and the photo. Paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
       marked: [+, Photo Library]
-    tip: 'Hold the phone straight: AI may misread text on a slant.'
+    tip: AI may misread text photographed on a slant.
   - title: Ask more
     kind: do
     text: |
-      In the same chat, ask about what you don't understand. For example: **What do I need to do?**
+      In the same chat, ask about what you don't understand. For example: **What does this word mean?** or **Do I need to do anything?**
 
       Check dates and sums against the original.
     image:
