@@ -107,12 +107,12 @@ steps:
     kind: do
     away: notice
     text: |
-      Jei „Google“ paprašys, įrašykite telefono numerį, tada kodą iš SMS. Kompiuteryje vietoj SMS gali būti QR kodas: nukreipkite į jį telefono kamerą. Kai paprašys atsarginio el. pašto, spauskite **Praleisti** (1). Taisyklių gale spauskite **Sutinku** (2). Atsivers jūsų pašto dėžutė.
+      Jei „Google“ paprašys, įrašykite telefono numerį, tada kodą iš SMS. Kai paprašys atsarginio el. pašto, spauskite **Praleisti** (1). Taisyklių gale spauskite **Sutinku** (2). Atsivers jūsų pašto dėžutė.
     warning: Kodo niekam nesakykite.
     image:
       src: media/shared/email/terms-agree.svg
       alt: 'Du puslapiai, tarp jų rodyklė. Pirmajame – vienas tuščias laukelis: 1 – šviesus mygtukas kairėje. Antrasis – ilgas teksto puslapis, paslinktas iki galo: 2 – tamsus mygtukas apačioje.'
       marked: [Praleisti, Sutinku]
-    tip: Telefone kodą skaitykite pranešime, žinutės neatidarę. Nukreipę kamerą į QR kodą, darykite, ką rodo telefonas. Siūlo rinktis suasmeninimą? Rinkitės bet kurį, vėliau tai pakeisite.
+    tip: 'Kompiuteryje vietoj SMS gali būti QR kodas: nukreipkite į jį telefono kamerą ir darykite, ką rodo telefonas. Telefone kodą skaitykite pranešime, žinutės neatidarę. Siūlo rinktis suasmeninimą? Rinkitės bet kurį, vėliau tai pakeisite.'
 ---
 Tiks ir telefonas, ir kompiuteris. Kitą kartą „Gmail“ atsidarysite tuo pačiu adresu ir slaptažodžiu.

@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 43 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys numerį blokuoja savo telefone (2–5 žingsniai).
+check:
+  - question: Kas savaitę skambina tas pats numeris ir siūlo „pelningą investiciją“. Ką darote?
+    answers:
+      - text: Padedu ragelį ir užblokuoju numerį.
+        right: true
+        why: Taip jis jūsų nebetrukdys. Tikri bankai ir patarėjai taip neskambina.
+      - text: Kitą kartą išklausau iki galo.
+        why: Kuo ilgiau kalbate, tuo daugiau jie sužino. Užblokuokite.
+      - text: Paprašau, kad daugiau neskambintų.
+        why: Sukčiai prašymų nepaiso. Užblokuokite numerį patys.
+  - question: Užblokavote numerį. Po dienos tas pats balsas skambina iš kito numerio. Ką darote?
+    answers:
+      - text: Atsiliepiu. Matyt, svarbu.
+        why: Tai tas pats žmogus. Svarbus reikalas neateina taip.
+      - text: Padedu ragelį ir užblokuoju ir šį numerį.
+        right: true
+        why: Sukčiai keičia numerius. Kiekvieną naują galite užblokuoti taip pat.
+      - text: Keičiu savo numerį.
+        why: To nereikia. Užtenka užblokuoti naują numerį.
+  - question: Netyčia užblokavote kaimyno numerį. Ar jis tai sužinos?
+    answers:
+      - text: Taip, jam ateis žinutė.
+        why: Žinutė neateina. Bet jis negalės jums prisiskambinti.
+      - text: Ne, žinutė neateina, bet jis nebeprisiskambins.
+        right: true
+        why: Suklydote? Numerį atblokuosite toje pačioje vietoje, kur užblokavote.
+      - text: Jo telefonas nustos veikti.
+        why: Jo telefonas veikia. Tik jūsų telefonas nepriima jo skambučių.

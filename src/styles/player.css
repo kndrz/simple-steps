@@ -1743,3 +1743,51 @@ main:has(> .player) {
     display: none;
   }
 }
+
+/*
+ * A printed step (lesson 57 has the learner print one): the step's words and picture on paper,
+ * not the screen's keys. Nothing to press on paper ("Lessons", "Stuck?", "Bigger picture",
+ * Back / Next, copy and open keys, the come-back card, the stones that lose their ticks), and no
+ * screen-high frame, so the sheet is not a third empty (walk of lesson 57, P2-1). The lesson's
+ * name, "Step 3 of 8", the title, the text and the picture stay.
+ */
+@media print {
+  .kind-player .frame {
+    min-height: 0;
+  }
+  .player-bar,
+  .player-nav,
+  .kind-player .stones,
+  .kind-player [data-come-back],
+  .kind-player .zoom-hint,
+  .kind-player :is(.player-say, .player-body, .player-media) :is(.button, button) {
+    display: none !important;
+  }
+  .player,
+  .player.has-media {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+  /* The words to copy whole: on paper there is no "Show all the text" key (R194 S1). */
+  .prompt-text {
+    display: block;
+    -webkit-line-clamp: none;
+    overflow: visible;
+  }
+  .zoom-link {
+    border: 0;
+    box-shadow: none;
+  }
+  .zoom-link img {
+    max-height: 12cm;
+  }
+  .kind-player .step-count {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
