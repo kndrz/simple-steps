@@ -10,11 +10,12 @@
 #   Where the link shows depends on the maker, so the text says "on the screen". An older phone's camera may not read
 #   codes: Google Lens does (tip).
 # - Fake QR stickers on parking meters and posters are a known scam ("quishing"): pay only in the official app or machine.
-# Translating: name the camera app as your phones do. The drawings are shared and wordless (media/shared/qr/*.svg);
+# Translating: name the camera app as your phones do. If the two names differ, give both, as Lithuanian does (“Kamera”
+# on iPhone, “Fotoaparatas” on Android): check on a Samsung and a Pixel in your language. The drawings are shared and wordless (media/shared/qr/*.svg);
 # example.com is an example address.
 id: 44-scan-qr
 status: published
-translatedFrom: {lang: lt, source: "36ae75a6981d", practice: "c6fe9eb162ba"}
+translatedFrom: {lang: lt, source: "e84dde28919d", practice: "c6fe9eb162ba"}
 order: 120
 group: device
 reviewed: 2026-12-24
@@ -28,9 +29,9 @@ uses: [take-photo]
 platforms: [android, iphone]
 short:
   - A QR code is a square of black blocks. It opens a website, so you don't type the address.
-  - Open the **Camera** app and aim it at the code. No need to take a photo.
+  - Open the app with the camera sign (“Camera”) and aim it at the code. No need to take a photo.
   - A link with an address shows on the screen. Read it, and only then press it.
-  - A code on a street machine or a sticker asks you to pay? Pay only in the official app.
+  - A code on a parking meter asks you to pay? Pay at the machine or in the official app.
 steps:
   - title: What it's for
     kind: read
@@ -42,21 +43,23 @@ steps:
     kind: do
     away: true
     text: |
-      Open the **Camera** app. Find a QR code, for example on a package or a receipt. Aim the phone at it so all of it shows on the screen (1). No need to take a photo.
+      Open the app with the camera sign (“Camera”). Aim the phone at a QR code so the whole code shows on the screen (1). No need to take a photo.
+
+      A link with an address will show. Don't press it yet: read the address first, then come back here.
     image:
       src: media/shared/qr/qr-point.svg
       marked: [code]
-      unmarked: {Camera: earlier}
       alt: 'A phone with the camera open. On the screen, a sheet with a QR code, ringed (1). On the right, the same sheet the phone is aimed at.'
-    tip: Nothing shows? Hold the phone still, a little closer or further away from it. On an older Android phone, the Google Lens app reads the code.
+    tip: Nothing shows? Hold the phone still, a little closer or further away from it. On an older Android phone, press the camera sign in the Google search bar (“Google Lens”).
   - title: Read the address
     kind: do
     away: true
     text: |
-      A link with the website's address shows on the screen (1). Read it. Is it the website you expect? Then press the link.
+      Does the address in the link (1) look like the place's or the company's name? Then press the link.
     image:
       src: media/shared/qr/qr-link.svg
       alt: 'The phone camera shows a QR code with a link under it: a globe sign and the address example.com. On the right, the link enlarged and ringed (1).'
-    warning: Scammers can stick their own code on a machine. It asks for your card? Pay only in the official app.
+    tip: The address is long, strange or something else entirely? Don't press it, and close the camera.
+    warning: Scammers can stick their own code on a parking meter. The page asks for your card? Don't type anything. Pay at the machine or in the official app.
 ---
 Next time you'll open a menu, a ticket or instructions in a moment. Just always read the address first.
