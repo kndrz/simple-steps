@@ -70,6 +70,7 @@ forks should read **Changed** and **Removed** before pulling).
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
 - Lesson 55, "Turn off an app's pushy notifications" („Išjunkite įkyrius programėlės pranešimus“): one switch in Settings silences a shop or a game on Android or an iPhone, while bank sign-in notifications stay on.
+- A new lesson brings its new skill itself: `skills: {set-alarm: Set an alarm on the phone}` under `teaches:` in its front matter, in every language. A lesson pull request no longer edits `content/skills.yaml`, the `skills.yaml` name files, the upgrade tables in `scripts/migrations/`, the curriculum test or the README, which no longer counts the lessons.
 - **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
   camera at the code, read the address in the link, and only then open it; a code on a street machine
   that asks for your card is a scam sign. Three steps, three minutes, three check questions. New skill
