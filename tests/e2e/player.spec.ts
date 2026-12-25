@@ -354,5 +354,24 @@ test('"Lessons" on a step opens the list at that lesson\'s card, its "Continue" 
   await expect(page).toHaveURL(new RegExp(`${root}lessons/#lesson-${guide}$`));
   const card = page.locator(`[data-lesson-id="${guide}"]`);
   await expect(card).toBeInViewport();
-  await expect(card.locator('[data-go]')).toBeVisible();
+  await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
+  // The first iPhone SE: a long card's "Continue" is in view too, not under the screen's edge.
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(`${guideUrl}2/`);
+  await page.locator('.player-bar a').first().click();
+  await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
 });
+
+test('the lesson list: nothing on top on a first visit; once begun, "Next for you: …" leads down to its card', async ({ page }) => {
+  await page.goto(`lessons/`);
+  await expect(page.locator('[data-list-next]')).toBeHidden();
+  await page.goto(`${guideUrl}1/`);
+  await page.goto(`lessons/`);
+  const jump = page.locator('[data-list-next] a');
+  await expect(jump).toBeInViewport();
+  const card = page.locator('.lesson-card.is-next');
+  await expect(jump).toHaveText(t('lessons.jumpNext', { title: (await card.locator('[data-lesson-link]').textContent())!.trim() }));
+  await jump.click();
+  await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
+});
+

@@ -10,6 +10,8 @@ forks should read **Changed** and **Removed** before pulling).
 ### Changed
 - "Lessons" on a step, and "Back to all lessons" at the end of a lesson and on its questions, open the list at that
   lesson's card (`#lesson-<id>`), not at the top of a list many screens long.
+- Once a lesson is begun, the lists of lessons start with "Next for you: <lesson>", a link down to its card; opened at
+  a card, the list shows its "Continue" key whole, also on a short phone. Forks: translate `lessons.jumpNext`.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.

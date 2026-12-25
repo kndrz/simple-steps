@@ -38,6 +38,19 @@ function render(data: ProgressData) {
     return !!f && lessonView(at(id), f).status.state === 'finished';
   };
   const next = nextLessonId(walk, progress, finished);
+  // At the top: a link down to that lesson's card, when this list holds it (src/components/ListNext.astro).
+  const jump = document.querySelector<HTMLElement>('[data-list-next]');
+  const target = next === undefined ? null : list.querySelector<HTMLElement>(`[data-lesson-id="${next}"]`);
+  if (jump) {
+    jump.hidden = !target;
+    if (target) {
+      $<HTMLAnchorElement>('a', jump).href = `#${target.id}`;
+      $<HTMLElement>('[data-list-next-words]', jump).textContent = (jump.dataset.text ?? '').replace(
+        '{title}',
+        $<HTMLElement>('[data-lesson-link]', target).textContent?.trim() ?? '',
+      );
+    }
+  }
   for (const card of cards) {
     const id = card.dataset.lessonId ?? '';
     const p = at(id);
@@ -80,8 +93,22 @@ function render(data: ProgressData) {
   }
 }
 
+/**
+ * Opened at a card (`#lesson-<id>`, from a lesson's "Lessons" key or the "Next for you" link at the
+ * top): the browser shows the card's top; on a short phone a long card's "Continue" can still be
+ * under the screen's edge. Then the key's bottom comes into view instead.
+ */
+function revealKey() {
+  const card = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (!card?.matches('.lesson-card')) return;
+  const go = card.querySelector<HTMLElement>('[data-go]:not([hidden])');
+  if (go && go.getBoundingClientRect().bottom > window.innerHeight) go.scrollIntoView({ block: 'end' });
+}
+
 if (list) {
   render(progressStore().get());
+  revealKey();
+  window.addEventListener('hashchange', revealKey);
   onProgressChange(() => render(progressStore().get()));
   syncInBackground(render);
 }
