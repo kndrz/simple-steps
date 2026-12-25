@@ -90,7 +90,7 @@ steps:
       Spauskite kvadratėlį (2), pataisykite neteisingą žodį, tada rodyklę.
     image:
       src: media/shared/chatgpt/voice.svg
-      alt: Du „ChatGPT“ teksto laukeliai. Viršutiniame 1 žymi mikrofoną. Apatiniame, kol kalbate, banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
+      alt: Du „ChatGPT“ puslapiai. Kairėje 1 žymi mikrofoną teksto laukelyje. Dešinėje, kol kalbate, laukelyje banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
       marked: [mikrofoną, kvadratėlį]
     tip: Pirmą kartą leiskite naudotis mikrofonu. Mėlyna rodyklė šalia kvadratėlio išsiunčia žodžius iškart, nepatikrintus. Kryželis įrašą išmeta. Mikrofono nėra? Klausimą parašykite.
   - title: Tęskite seną pokalbį
