@@ -207,7 +207,7 @@ steps:
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
-      Be paskyros spauskite **Baigti**. Telefone atverkite šoninį meniu (du brūkšniai kairėje). Kompiuteryje užveskite pelę ant pokalbio.
+      Be paskyros spauskite **Toliau**. Telefone atverkite šoninį meniu (du brūkšniai kairėje). Kompiuteryje užveskite pelę ant pokalbio.
 
       Trys taškai (1), **Ištrinti** (2). Taškų nėra? Laikykite pirštą ant pokalbio. Tada **Ištrinti pokalbį**: atkurti nebus galima.
     image:

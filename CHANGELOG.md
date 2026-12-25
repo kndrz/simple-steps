@@ -8,6 +8,8 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
+  (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
 - Lessons 12 and 26 read more plainly (beginner walk, round 8). Lesson 12: the sample step says what to do
   first, the own-message step says to skip it when there is no strange message, "call the bank, then the police"
@@ -53,6 +55,10 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- **Lesson 42: save a phone number with a name** (level Everyday, topic Your device, Android and
+  iPhone). From the calls list: the call (Android) or ⓘ (iPhone), a new contact, a name you will search by,
+  save. Four steps, three minutes, with three check questions (one on a "new number" scam). New skill
+  `save-contact`.
 - **Lesson 45: set an alarm on your phone** (level Everyday, topic Your device, Android and iPhone). In
   the Clock app: the alarms, **+**, the time, save. Four steps, three minutes, with three check questions
   (pills you forget, an alarm that did not ring, two alarms for one morning). New skill `set-alarm`.
@@ -67,6 +73,9 @@ forks should read **Changed** and **Removed** before pulling).
   editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
 
 ### Fixed
+- Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
+  **Continue**; the text now names that key. The test of the keys' words knows that a lesson with
+  questions ends its last step with Continue.
 - On a laptop the words to copy fold to three lines, as on a phone, and Back / Next never cut a
   line of "3. There…" or the cookie line (lesson 11 at 1366×768).
 - A step written for computers only that shows your screenshot (`proof: true`) keeps the file key
@@ -216,14 +225,14 @@ forks should read **Changed** and **Removed** before pulling).
   `help.*` and `check.finish` words; nothing else is needed.
 - **Lesson 32: book a doctor's visit online** (level Confident, Android and iPhone). See
   what a search for free times shows, search for real without signing in, read the list on a phone
-  (it is wider than the screen), and book when a visit is needed. The English template names no
+  (it is wider than the screen), book when a visit is needed, and see how signing in goes. The English template names no
   country: its Open key leads to a search engine, and the booking website, the
   referral and the sign-in are `country:` places. New skill `book-doctor`.
 - **Lesson 33: free up space on your phone** (level Everyday, Android and iPhone). See what takes
-  the space (on Android first on a copy of Settings), delete long videos first and unused apps
-  second; deleted videos usually stay in the trash for 30 days and can come back, and a step of its
-  own empties the trash when the room is needed now. No paid storage, no "cleaner" apps. New skill
-  `free-space`.
+  the space, delete long videos first and unused apps second; deleted videos usually stay in the
+  trash for 30 days and can come back, and the last step empties it when the room is needed now. No
+  paid storage, no "cleaner" apps. Saved ticks of lessons 33 and 35 follow the new steps (migration
+  `1766801500_walk_33_35`). New skill `free-space`.
 - **Practise the whole loop: screenshot, ask AI, press what it says.** New practice screen `ask-ai`
   (a made-up ticket site with big keys, and a chat whose answers are written in advance and say so);
   lesson 26 starts with it instead of a page of small links.
