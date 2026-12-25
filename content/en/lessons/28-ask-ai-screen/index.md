@@ -73,7 +73,7 @@ steps:
     text: |
       Do not send a screen with a password or a card number.
     prompt: I want to buy this filter. What do I press? One step at a time.
-    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Hold your finger on the box, press **Paste**, then the arrow.
+    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Hold your finger on the box, press **Paste**, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
@@ -86,7 +86,7 @@ steps:
     text: |
       Do not send a screen with a password or a card number.
     prompt: I want to buy this filter. What do I press? One step at a time.
-    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Hold your finger on the box, press **Paste**, then the arrow.
+    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Hold your finger on the box, press **Paste**, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'

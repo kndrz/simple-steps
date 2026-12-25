@@ -64,7 +64,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       First try it with the sample message. AI tells you if it is a scam, and why.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    there: There, hold your finger on the box, press **Paste**, then press the arrow.
     prompt: |
       I got this message. Is it a scam?
       “Your parcel is waiting. Pay 1.99 today or it goes back: parcels.example”
@@ -79,7 +79,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       First try it with the sample message. AI tells you if it is a scam, and why.
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then the arrow.
+    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then press the arrow.
     prompt: |
       I got this message. Is it a scam?
       “Your parcel is waiting. Pay 1.99 today or it goes back: parcels.example”
@@ -93,7 +93,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Take a screenshot of a strange message, with no codes or passwords. No such message? Skip this step.
     prompt: Is this a scam? What looks off, and what should I do?
-    there: There, press **+** (1), **Photos** (2) and the screenshot. Paste the question, then press the arrow.
+    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Paste the question, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
@@ -107,7 +107,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Take a screenshot of a strange message, with no codes or passwords. No such message? Skip this step.
     prompt: Is this a scam? What looks off, and what should I do?
-    there: There, press **+** (1), **Photo Library** (2) and the screenshot. Paste the question, then press the arrow.
+    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Paste the question, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
