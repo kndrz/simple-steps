@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/emergency/*.svg).
 id: 60-emergency-contact
 status: published
-translatedFrom: {lang: lt, source: "e88343f05d1c", practice: "a594407b0ce0"}
+translatedFrom: {lang: lt, source: "c239471955b4", practice: "a594407b0ce0"}
 unverified: the phone menu names come from help pages, not from a real screen
 order: 285
 group: safe
@@ -32,7 +32,7 @@ short:
   - On an iPhone, open **Health**, press your picture and **Medical ID**.
   - On a Samsung phone, open **Settings** and **Safety and emergency**; on others, the Safety app.
   - Add the person and turn on showing them on the locked screen.
-  - 'Check it on the locked screen: on an iPhone, “Emergency” and “Medical ID”; on a Samsung, “Emergency call” and the green phone sign.'
+  - 'Check it on the locked screen: on an iPhone, “Emergency” and “Medical ID”; on a Samsung, “Emergency call” and the green dial-pad sign.'
 steps:
   - title: How it works
     kind: read
@@ -108,21 +108,21 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Lock the phone and swipe up. Press “Emergency call” (1), then the green phone sign. You see your close person (2)? That’s it.
+    text: Don’t dial anything. Lock the phone and swipe up. Press “Emergency call” (1), then the green dial-pad sign. You see your close person (2)? That’s it.
     image:
       src: media/shared/emergency/lock-emergency.svg
       alt: 'Two phones. Left, the locked screen with a keypad for the code; 1: the button at the bottom, circled. Right, the emergency information; 2: the line at the top with a person sign and a heart, circled.'
-    warning: Don’t dial anything. Called by mistake? Say it was a mistake.
+    warning: Called by mistake? Say it was a mistake.
     tip: 'On other phones: “Emergency”, then “View emergency info”.'
   - title: Check it
     kind: do
     only: [iphone]
     away: true
-    text: Lock the phone and swipe up. At the bottom, press “Emergency” (1), then “Medical ID”. You see your close person (2)? That’s it.
+    text: Don’t dial anything. Lock the phone and swipe up. At the bottom, press “Emergency” (1), then “Medical ID”. You see your close person (2)? That’s it.
     image:
       src: media/shared/emergency/lock-emergency.svg
       alt: 'Two phones. Left, the locked screen with a keypad for the code; 1: the button at the bottom, circled. Right, the emergency information; 2: the line at the top with a person sign and a heart, circled.'
-    warning: Don’t dial anything. Called by mistake? Say it was a mistake.
+    warning: Called by mistake? Say it was a mistake.
     tip: A phone with a button at the bottom? Press it instead of swiping.
 ---
 In the same place you can add allergies or medicines. Anyone who presses “Emergency” sees them, medics too.

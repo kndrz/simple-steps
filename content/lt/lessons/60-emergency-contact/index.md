@@ -35,7 +35,7 @@ short:
   - „iPhone“ telefone atidarykite **Sveikata**, paspauskite savo nuotrauką ir **Medicininė kortelė**.
   - „Samsung“ telefone atidarykite **Nustatymai** ir **Saugumas ir pavojus**, kituose – programėlę „Saugumas“.
   - Įtraukite artimąjį ir įjunkite rodymą užrakintame ekrane.
-  - 'Pasitikrinkite užrakintame ekrane: „iPhone“ – „Pagalba“ ir „Medicininė kortelė“, „Samsung“ – „Pagalbos skambutis“ ir žalias ragelis.'
+  - 'Pasitikrinkite užrakintame ekrane: „iPhone“ – „Pagalba“ ir „Medicininė kortelė“, „Samsung“ – „Pagalbos skambutis“ ir žalias rinktuvo ženklas.'
 steps:
   - title: Kaip tai veikia
     kind: read
@@ -111,21 +111,21 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Užrakinkite telefoną ir perbraukite aukštyn. Paspauskite „Pagalbos skambutis“ (1), tada žalią ragelio ženklą. Matote artimąjį (2)? Viskas.
+    text: Nieko nerinkite. Užrakinkite telefoną ir perbraukite aukštyn. Paspauskite „Pagalbos skambutis“ (1), tada žalią rinktuvo ženklą. Matote artimąjį (2)? Viskas.
     image:
       src: media/shared/emergency/lock-emergency.svg
       alt: 'Du telefonai. Kairėje užrakintas ekranas su klaviatūra kodui, 1 – apačioje apibrėžtas mygtukas. Dešinėje pagalbos informacija, 2 – viršuje apibrėžta eilutė su žmogaus ženklu ir širdele.'
-    warning: Nieko nerinkite. Netyčia paskambinote? Pasakykite, kad suklydote.
+    warning: Netyčia paskambinote? Pasakykite, kad suklydote.
     tip: Kituose telefonuose – „Kritinė padėtis“, tada „Peržiūrėti kritinės padėties informaciją“.
   - title: Pasitikrinkite
     kind: do
     only: [iphone]
     away: true
-    text: Užrakinkite telefoną ir perbraukite aukštyn. Apačioje paspauskite „Pagalba“ (1), tada „Medicininė kortelė“. Matote artimąjį (2)? Viskas.
+    text: Nieko nerinkite. Užrakinkite telefoną ir perbraukite aukštyn. Apačioje paspauskite „Pagalba“ (1), tada „Medicininė kortelė“. Matote artimąjį (2)? Viskas.
     image:
       src: media/shared/emergency/lock-emergency.svg
       alt: 'Du telefonai. Kairėje užrakintas ekranas su klaviatūra kodui, 1 – apačioje apibrėžtas mygtukas. Dešinėje pagalbos informacija, 2 – viršuje apibrėžta eilutė su žmogaus ženklu ir širdele.'
-    warning: Nieko nerinkite. Netyčia paskambinote? Pasakykite, kad suklydote.
+    warning: Netyčia paskambinote? Pasakykite, kad suklydote.
     tip: Telefonas su mygtuku apačioje? Užuot braukę, paspauskite jį.
 ---
 Ten pat galite įrašyti alergijas ar vaistus. Juos matys kiekvienas, paspaudęs „Pagalba“, – ir medikai.
