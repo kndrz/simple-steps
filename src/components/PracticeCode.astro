@@ -27,7 +27,8 @@ interface Props {
 }
 const { lang, labelLang, href, family } = Astro.props;
 const t = makeT(lang);
-const { size, d } = qrPath(absolute(href));
+const url = absolute(href);
+const { size, d } = qrPath(url);
 ---
 <div class="practice-code" data-way-back="code" lang={labelLang} hidden={family !== undefined && family !== 'computer'}>
   <figure data-for="computer" hidden={family !== undefined && family !== 'computer'}>
@@ -35,7 +36,7 @@ const { size, d } = qrPath(absolute(href));
       <rect width={size} height={size} fill="#fff" />
       <path d={d} fill="#000" />
     </svg>
-    <figcaption>{t('player.practiceCode.say')}</figcaption>
+    <figcaption>{t('player.practiceCode.say', { host: new URL(url).host })}</figcaption>
   </figure>
 </div>
 

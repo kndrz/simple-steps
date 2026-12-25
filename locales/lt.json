@@ -135,7 +135,7 @@
   "player": {
     "practiceCode": {
       "label": "QR kodas praktikai. Jis atidaro kitą šios pamokos žingsnį.",
-      "say": "Arba pabandykite čia: nukreipkite telefono kamerą į šį kodą. Atsiras nuoroda į šią svetainę."
+      "say": "Arba pabandykite čia: nukreipkite telefono kamerą į šį kodą. Atsiras nuoroda į {host} – tai ši svetainė."
     },
     "proof": {
       "pick": "Pasirinkti ekrano kopiją",
