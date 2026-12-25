@@ -32,7 +32,7 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "ee9ac3d79425", practice: "199fdd19dd52"}
+translatedFrom: {lang: lt, source: "5a82c7d38d77", practice: "199fdd19dd52"}
 countryChecked: [short 1, step 1 tip, step 2 tip]
 order: 21
 group: safe
@@ -180,9 +180,9 @@ steps:
     kind: do
     away: browser
     text: |
-      Press the three dots (1), then **Settings** (2). On the left, open **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5). Back to this lesson: press its tab at the top of the window.
+      Press the three dots (1), then **Settings** (2). On the left, open the line with the word AI, now **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5). Back to this lesson: press its tab at the top of the window.
 
-      Not using Chrome, or no such lines? Press **Continue**.
+      Not Chrome, or no such line? Press **Continue**.
     image:
       src: media/shared/browser/ai-off-chrome.svg
       alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a star on the left. 4: a line with an arrow ›. 5: the third switch of its page, still on.'

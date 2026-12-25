@@ -172,7 +172,7 @@ steps:
     text: |
       Viršuje dešinėje paspauskite tris taškus (1), tada nustatymus su krumpliaračiu (2). Atidarykite skyrių su žodžiu „Copilot“ (3).
 
-      Išjunkite pirmąjį jungiklį (4) – jis leidžia „Copilot“ skaityti puslapius. Grįžti į pamoką: paspauskite jos skirtuką lango viršuje.
+      Išjunkite pirmąjį jungiklį (4) – jis leidžia „Copilot“ skaityti puslapius. Grįžkite į pamokos skirtuką lango viršuje.
 
       Naudojate ne „Edge“? Spauskite **Toliau**.
     image:
@@ -184,9 +184,9 @@ steps:
     kind: do
     away: browser
     text: |
-      Paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžti į pamoką: spauskite jos skirtuką viršuje.
+      Paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje atidarykite eilutę su žodžiu DI, dabar **DI naujovės** (3), ir **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžkite į pamokos skirtuką lango viršuje.
 
-      Ne „Chrome“ arba tokių eilučių nėra? Spauskite **Toliau**.
+      Tokios eilutės nėra? Spauskite **Toliau**.
     image:
       src: media/shared/browser/ai-off-chrome.svg
       alt: 'Naršyklės nustatymai. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – eilutė su žvaigžde kairėje. 4 – eilutė su rodykle ›. 5 – jos puslapio trečiasis jungiklis, įjungtas.'
