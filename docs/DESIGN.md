@@ -623,7 +623,8 @@ at 360px. **Not found:** a wrong address answers in the language of the address 
 English), its menu and footer too; under the amber "Go to home" key the two ways into the lessons,
 as on home ("See all lessons", "Where do I start?"), so nobody has to start over from the top.
 
-**Footer** (every page but the player): a band of its own in `--sunken` under a thin line, so the
+**Footer** (every page; under the player a key's height and more below Back / Next, so a finger
+that slips off Next never lands on the language): a band of its own in `--sunken` under a thin line, so the
 end of the page is seen at a glance, on a short page too (small print on it 5.3:1 light, 8.4:1
 dark). The language and the four page links (privacy, terms,
 accessibility, who runs the site) left, as wide as their words so none breaks its line, the
