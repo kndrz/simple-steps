@@ -45,7 +45,7 @@ steps:
     text: |
       Atidarykite programėlę „Gmail“ ir paspauskite **Sukurti** (1) apačioje dešinėje.
 
-      Eilutėje „Kam“ įrašykite savo el. pašto adresą: pirmą laišką siųsite sau.
+      Pirmą laišką siųsite sau. Eilutėje „Kam“ įrašykite savo el. pašto adresą, eilutėje „Tema“ – „Bandymas“.
     image:
       src: media/shared/email/email-compose-phone.svg
       alt: 'Telefone el. laiškų sąrašas. 1 – apačioje dešinėje apibrėžtas mygtukas su pieštuku. Dešinėje jis padidintas.'
@@ -56,7 +56,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://mail.google.com, name: Gmail}
     text: Pirmą laišką siųsite sau.
-    there: Ten spustelėkite **Sukurti** (1) ir eilutėje „Kam“ įrašykite savo el. pašto adresą.
+    there: Ten spustelėkite **Sukurti** (1). Eilutėje „Kam“ įrašykite savo el. pašto adresą, eilutėje „Tema“ – „Bandymas“.
     image:
       src: media/shared/email/email-compose-computer.svg
       alt: 'El. paštas kompiuterio naršyklėje. 1 – viršuje kairėje apibrėžtas mygtukas su pieštuku.'
@@ -102,7 +102,7 @@ steps:
     text: |
       Pažiūrėkite, ar laiško apačioje matyti failo pavadinimas – tai priedas. Tada spustelėkite **Siųsti** (1).
 
-      Po minutės laiškas su nuotrauka atsiras tarp jūsų gautų laiškų. Atsirado? Pavyko.
+      Po minutės laiškas atsiras tarp jūsų gautų laiškų. Atsirado? Pavyko.
     image:
       src: media/shared/email/email-send-computer.svg
       alt: 'Naujo laiško langas, jame – pridėtas failas. 1 – apačioje kairėje apibrėžtas tamsus mygtukas.'
@@ -113,7 +113,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Ką reikia nusiųsti: sąskaitą, prašymą, nuotrauką? Darykite tą patį su to žmogaus adresu eilutėje „Kam“. Eilutėje „Tema“ parašykite, kas tai, pavyzdžiui, „Sąskaita“.
+      Ką reikia nusiųsti: sąskaitą, prašymą, nuotrauką? Darykite tą patį, tik eilutėje „Kam“ įrašykite to žmogaus adresą. Eilutėje „Tema“ parašykite, kas tai, pavyzdžiui, „Sąskaita“.
 
       Prieš spausdami **Siųsti** (1), patikrinkite, ar priedas matyti laiške.
     image:
@@ -126,7 +126,7 @@ steps:
     only: [windows, mac, chromebook]
     away: none
     text: |
-      Ką reikia nusiųsti: sąskaitą, prašymą, nuotrauką? Darykite tą patį su to žmogaus adresu eilutėje „Kam“. Eilutėje „Tema“ parašykite, kas tai, pavyzdžiui, „Sąskaita“.
+      Ką reikia nusiųsti: sąskaitą, prašymą, nuotrauką? Darykite tą patį, tik eilutėje „Kam“ įrašykite to žmogaus adresą. Eilutėje „Tema“ parašykite, kas tai, pavyzdžiui, „Sąskaita“.
 
       Prieš spustelėdami **Siųsti** (1), patikrinkite, ar priedas matyti laiške.
     image:

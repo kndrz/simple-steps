@@ -2,9 +2,9 @@
 check:
   - question: You sent a photo of the bill, but the accountant writes back that it is not in the email. What most likely happened?
     answers:
-      - text: I pressed “Send” before the photo was attached.
+      - text: You pressed “Send” before the photo was attached.
         right: true
-        why: Before you send, look that the photo shows in the email. If it does not, attach it and send again.
+        why: Before you send, check that the photo is in the email. If it does not, attach it and send again.
       - text: The accountant’s email is broken.
         why: It happens, but most often the attachment just was not added. First look at the email you sent.
       - text: You cannot send photos by email.

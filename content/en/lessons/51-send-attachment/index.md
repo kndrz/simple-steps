@@ -13,7 +13,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/email/email-*.svg).
 id: 51-send-attachment
 status: published
-translatedFrom: {lang: lt, source: "ceeb5fb40173", practice: "a261f4b7c190"}
+translatedFrom: {lang: lt, source: "cb7f98f4e739", practice: "f86d15fbc9f6"}
 order: 276
 group: internet
 reviewed: 2026-12-25
@@ -46,7 +46,7 @@ steps:
     text: |
       Open the Gmail app and press **Compose** (1) at the bottom right.
 
-      In the “To” line, type your own email address: the first email goes to yourself.
+      The first email goes to yourself. In the “To” line, type your own email address; in the “Subject” line, “Test”.
     image:
       src: media/shared/email/email-compose-phone.svg
       alt: 'A list of emails on a phone. 1: the key with a pencil at the bottom right, circled. On the right it is shown bigger.'
@@ -57,7 +57,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://mail.google.com, name: Gmail}
     text: The first email goes to yourself.
-    there: There, click **Compose** (1) and type your own email address in the “To” line.
+    there: There, click **Compose** (1). In the “To” line, type your own email address; in the “Subject” line, “Test”.
     image:
       src: media/shared/email/email-compose-computer.svg
       alt: 'Email in a browser on a computer. 1: the key with a pencil at the top left, circled.'

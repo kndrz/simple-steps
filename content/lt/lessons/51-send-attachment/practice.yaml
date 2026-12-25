@@ -11,7 +11,7 @@ check:
         why: Galima – sąvaržėle „Pridėti“. Labai didelius failus „Gmail“ pats nusiųs kaip nuorodą.
   - question: Laiškas iš nežinomo adreso prašo atsiųsti paso nuotrauką, „kad nebūtų užblokuota sąskaita“. Ką darote?
     answers:
-      - text: 'Nesiunčiu. Paskambinu įstaigai numeriu, kurį randu pats: jos oficialioje svetainėje ar savo kortelėje, ir paklausiu.'
+      - text: Nesiunčiu. Paskambinu įstaigai numeriu iš jos oficialios svetainės ar savo kortelės ir paklausiu.
         right: true
         why: Asmens dokumento kopija – brangus grobis sukčiams. Tikra įstaiga neskubins grasindama.
       - text: Nusiunčiu, bet tik paso nuotrauką, be kitų dokumentų.
