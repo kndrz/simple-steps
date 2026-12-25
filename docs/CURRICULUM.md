@@ -194,7 +194,7 @@ the step numbers as before, so nothing new is saved on the device or on a server
 device only is still possible, and a lesson with `platforms:` but no `only:` keeps one list of steps
 for everyone. Details: [One lesson, several devices](LESSONS.md#one-lesson-several-devices).
 
-<img src="screenshots/device-picker-phone-light.png" alt="A test lesson's first page on a phone: its topic and level, the line For: Android or iPhone, the short version, then the question Which device do you have? with one big link per device." width="260">
+<img src="screenshots/device-picker-phone-light.png" alt="A test lesson's first page on a phone: its topic and level, then the question Which device do you have? with one big link per device, the minutes and steps, the line For: Android or iPhone, then the short version." width="260">
 
 ## "Where do I start?"
 

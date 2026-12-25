@@ -547,6 +547,38 @@ describe('lesson checks', () => {
     expect(forStatus(bare, 'draft').every((i) => i.level === 'warning')).toBe(true);
   });
 
+  it('example:, compare: and a picture: one per step, but a step with only: keeps its example next to its own picture (lesson 25)', () => {
+    const chat = { example: { got: { from: 'Anna', text: 'The new address is 12 Lime Street.' } } };
+    const screen = (src: string) => ({ image: { src, alt: 'x' } });
+    const two = (a: Record<string, unknown>, b: Record<string, unknown>) =>
+      lesson({
+        platforms: ['android', 'windows'],
+        steps: [a, b].map((s, i) => ({ title: `Copy ${i + 1}`, kind: 'read', text: 'Copy the message.', ...s })),
+      });
+    const found = (l: Lesson) => run(l).filter((i) => i.rule === 'example');
+    // Each device's way to copy, its screen drawn, the message to copy on the page.
+    const split = two(
+      { only: ['android'], ...chat, ...screen('media/shared/a.svg') },
+      { only: ['windows'], ...chat, ...screen('media/shared/marked.svg') },
+    );
+    expect(found(split)).toEqual([]);
+    // For every device: one of them.
+    const both = found(lesson({}, { ...chat, ...screen('media/shared/a.svg') }));
+    expect(both.map((i) => `${i.level} ${i.where}`)).toEqual(['error step 1']);
+    // compare: stays alone, with only: too.
+    const compare = {
+      compare: [
+        { text: 'A', why: 'B', good: true },
+        { text: 'C', why: 'D', good: false },
+      ],
+    };
+    const crowded = two(
+      { only: ['android'], ...compare, ...screen('media/shared/a.svg') },
+      { only: ['windows'], ...chat, ...screen('media/shared/marked.svg') },
+    );
+    expect(found(crowded).map((i) => `${i.level} ${i.where}`)).toEqual(['error step 1']);
+  });
+
   it('a step that teaches the tabs, Back or the address bar comes once per device, covering every device', () => {
     const own = (n: number) => ({ image: { src: `media/shared/${['a', 'marked', 'idea'][n]}.svg`, alt: 'x' } });
     const step = (s: Record<string, unknown>) => ({ title: 'Step', kind: 'do', text: 'Press **Next**.', ...own(1), ...s });
@@ -1517,7 +1549,7 @@ describe('rule pattern: See, Do, Your own, Test', () => {
 
   it('a Try it only on the ask-ai screen (the AI loop on a made-up ticket site), never practiceFirst, never own:', () => {
     const askAi = practiceSchema.parse({
-      ...quiz,
+      check: quiz.check,
       try: {
         step: 2,
         screen: 'ask-ai',
@@ -1543,7 +1575,7 @@ describe('rule pattern: See, Do, Your own, Test', () => {
       },
     });
     expect(pattern(lesson(), askAi)).toEqual([]);
-    expect(pattern(lesson(), practiceSchema.parse({ ...quiz, own: 'Ask about a film near you.' }))).toEqual([
+    expect(pattern(lesson(), practiceSchema.parse({ check: quiz.check, own: 'Ask about a film near you.' }))).toEqual([
       'warning practice › own: own: puts a task on the done page: in the pattern, Your own case is a step of the lesson, before the Test, and the done page has none',
     ]);
     expect(pattern(lesson({ practiceFirst: true }))[0]).toMatch(/^warning lesson: practiceFirst: true opens the lesson with a Try it/);

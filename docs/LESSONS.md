@@ -54,7 +54,9 @@ too), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-l
      or a phone call (`call:` lines of `them:` and `me:`);
    - or `compare:` two or three things side by side, each with `why:` and `good:` true or false
      (passwords, search results, requests).
-   One of `example:`, `compare:` or a picture per step.
+   One of `example:`, `compare:` or a picture per step. A step for some devices only (`only:`) shows
+   that device's screen in a picture of its own and may keep its `example:` next to it (lesson 25:
+   the message to copy, and how each device copies it).
 2. **Do** the same, with the Do block, the same on every Do step:
    `prompt:` (box + **1. Copy**), `open:` (**2. Open „ChatGPT“**, named by `{name:}`), `there:` (3. what
    to do there, in one line: "Hold a finger in the box, press **Paste**, then the arrow."), and the
@@ -432,6 +434,10 @@ open with the Open button; addresses are practised in Try it.**
   at the top of the screen, without opening it ("On this phone, read the code in the notice at the
   top of the screen, without opening it"): the lesson stays in front. Such a step, done on the
   site with a notice from another app, says `away: notice` (below).
+- **On a phone, in a lesson for every device** (the Phone app: save a number): `onPhone: true` next
+  to `away: true`. Read on a computer, the step opens with "Do this on your phone." (the come-back
+  card says to leave the lesson open) and no line about a computer's programs follows. A lesson for phones only
+  (`platforms`) needs none: every step is on the phone.
 - **On paper or by hand** (make up a password, cover a line of a letter, clean a label, write
   notes, check a number in a catalogue): `away: none`. The learner stays with the lesson, so no
   card and no line about tabs or apps, whatever the step's drawing shows; after an Open key the
@@ -773,7 +779,7 @@ steps:
   so capture scripts, translations and the media name check work as before
   (`cap.lessonUrl(4, 'iphone')` opens step 4 on an iPhone, [CAPTURE.md](CAPTURE.md)).
 - **What the learner sees:** the lesson's first page asks "Which device do you have?" (one link per
-  device, after the short version). Then only that device's steps: the steps without `only:` and the
+  device, under the title, before the short version: the first thing to answer). Then only that device's steps: the steps without `only:` and the
   ones whose `only:` names it, counted from 1 ("Step 4 of 5" on an iPhone above). Lists, home and
   "My progress" count the same way. Nothing about the device is stored: it is in the address.
 - **The addresses:**
@@ -797,10 +803,13 @@ steps:
   `platforms:` (it says "For: …" under its title).
 - **A lesson for every device** (`platforms:` names all five) is about something else than the
   device; only a step or two differ. Lesson 0 is one: only its new-tab step has a version for
-  Android, one for an iPhone and one for computers. It asks later: the steps every device has at
-  the start play at `/lessons/<id>/<n>/` without a device (its first page starts them, it says no
-  "For: …"), and the question comes on the first step that differs. Then the learner goes on on
-  that device's addresses. For this, every device must have as many steps.
+  Android, one for an iPhone and one for computers. It asks on its first page too, under the title
+  and before the short version, like any lesson with steps per device: asked between two steps,
+  the question broke a task in two (lesson 25 copied on step 2 and asked before the paste). The
+  steps every device has at the start still play at `/lessons/<id>/<n>/` without a device, for a
+  link or "Start here" that leads there, and such a walk asks on the first step that differs. The
+  question there is a step of the lesson: the stones, Back and **Stuck?** as on any step. For this,
+  every device must have as many steps.
 - **One device, another browser** (`browsers:`): on a phone, a browser may have its own way where
   the step's own text describes the usual one: Chrome, Firefox and Edge on an iPhone have their
   tabs key at the bottom, not Safari's ⋯ and All Tabs. The step for that device then carries the
@@ -851,7 +860,7 @@ before, so write the step text as if the screen were not there (and never "below
 ```yaml
 try:
   step: 6                       # the step whose page shows the screen
-  screen: search                # browser, search, app-store, phone-home, settings or messages
+  screen: search                # browser, search, app-store, phone-home, settings, messages, ask-ai or tabs
   words:                        # every word on the screen (the screen's own list, below)
     address: search.example     # made-up addresses: <something>.example
     placeholder: Search
@@ -922,6 +931,13 @@ The screens, their parts (what a task may name besides the ids in `words:`) and 
 | `settings` | back, row ids (a row with `switch:` or `tick:` flips when it is the right answer; `key: true` draws a row as a key, "Turn off") | none | the page ids | `pages:` id, title, rows (icon, value, a switch or a tick box; or `key: true` alone) |
 | `messages` | box, send, message ids; copy, paste (with their words) | box | chat, menu, paste, pasted, sent | title, placeholder, messages (1 to 4: id, text, `mine:`), copy, paste |
 | `ask-ai` | shot, send, site, ids of times and seats | none | each page id; for a page with `ask:` also `<id>-ask` and `<id>-answer` | site, address (….example), shot, back, chat, note (says the answer was written in advance), pages (id, title, lines, films: title, line, icon, times; hall: front, rows with seats, a seat without an id is taken; ask + answer) |
+| `tabs` | tab ids; tabs (the phone's square), menu (Safari's ⋯), all-tabs (its row) | none | each tab's id; grid (the open tabs side by side), menu (form `menu` only) | form (`strip`: a computer's row of tabs; `square-top`, `square-bottom`: a phone's square key; `menu`: Safari's ⋯ and **All Tabs**), allTabs (form menu), tabs (2 or 3: id, title, address, lines; the first carries the site's own icon, the others a globe) |
+
+A lesson with steps per device may give each device's own step a screen of its own: `try:` is
+then a list, one block per step (lesson 0 practises the way between tabs on a computer, on Android
+and on an iPhone). Each block is checked as one. A step with versions for a browser (`browsers:`)
+may have one block per browser: `browser: iphoneOther` gives Chrome, Firefox and Edge on an iPhone
+their own (lesson 0: the square at the bottom, not Safari's ⋯), put in place of the step's own.
 
 Icons are names from `src/lib/practice.ts` (`PRACTICE_ICONS`): plain shapes, never an app's logo.
 A screen shows the state of the item pressed last (the recipe opened, the app installed).
@@ -1147,7 +1163,8 @@ check what a machine can):
   text, made-up people from `capture/test-data.yaml`; the browser language and `hl=` come from
   `--lang` (a unit test checks for literal words and fixed languages).
 - [ ] **Button names in the text are what that language's screen shows**, in **bold**. The
-  translator reads them off their own screen or off the re-made pictures. This website's own
+  translator reads them off their own screen or off the re-made pictures. Phone and system words
+  are checked against [ui-labels.md](ui-labels.md) first, and a new one gets a row there. This website's own
   buttons are named as `locales/<lang>.json` names them (lessons 0 and 2; a unit test compares
   lesson 2).
 - [ ] **Plain, literal sentences** in `content/en/`: no idioms, puns, rhymes, local sayings or

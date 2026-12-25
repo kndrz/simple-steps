@@ -28,7 +28,7 @@
 #   of Claude's own layout without its words (public/media/shared/claude/). Step 2's drawing (sign-in.svg)
 #   rings the key "Continue with Google". A person may replace
 #   them with real screenshots: capture/manual/ai-providers.md.
-translatedFrom: {lang: lt, source: "f4ce6cd7e648", practice: "42c49cb0d770"}
+translatedFrom: {lang: lt, source: "64944d38ad9b", practice: "42c49cb0d770"}
 id: 18-claude
 status: published
 unverified: "the sign-in page and its cookie window were read live, signed out (2026-12-24); everything after Continue with Google (the phone number, the SMS code, Verify code) comes from Anthropic's help pages; nobody signed up to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
@@ -85,7 +85,7 @@ steps:
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      Ask it to explain the message. If the message asks you to press a link or pay, first check the parcel on the delivery company's website.
+      Ask it to explain. Don't press links in the message.
     there: There, paste the text into the box, then press the arrow.
     prompt: 'Explain simply: “Your parcel is held at customs. Please provide an invoice within 5 days.”'
     image:

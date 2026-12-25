@@ -23,7 +23,7 @@
 # Translating: translate ChatGPT's answers in step 1 as they are, or ask once in your language, signed out.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "1a6ff15d0b1a", practice: "c214ac89d5f0"}
+translatedFrom: {lang: lt, source: "1a96df092fff", practice: "6aeefac1b601"}
 order: 6
 group: life
 reviewed: 2026-12-24
@@ -34,6 +34,7 @@ recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-photo, ai-explain]
+platforms: [android, iphone]
 uses: [take-photo, ask-ai]
 short:
   - Take a photo of the sheet you do not understand.

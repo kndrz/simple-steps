@@ -6,12 +6,13 @@
 #   teksto. Kai kurios programėlės vietoj žodžio rodo du lapelius.
 # - Kompiuteryje: pažymėti pele, „Ctrl“ ir „C“, „Ctrl“ ir „V“; „Mac“ – „Cmd“.
 # - 2026-12-23, perrašyta („See, Do, Your own, Test“): 2 žingsnio žinutė kopijuojama pačiame puslapyje (example
-#   › got), 3 žingsnyje įklijuojama į puslapio laukelį (field:). Ant tikro telefono dar NEBANDYTA: ar vienas
+#   › got), 4 ir 5 žingsniuose įklijuojama į puslapio laukelį (field:). Ant tikro telefono dar NEBANDYTA: ar vienas
 #   palaikymas paima visą žinutę („Android“ / „Chrome“, „iPhone“ / „Safari“), priklauso nuo bendro darbo S2
 #   (user-select: all ant .example-got). Kol jo nėra, paimamas vienas žodis – tai sako 2 žingsnio tip.
-# - Formatas: žingsnis su example: negali turėti paveikslėlio, o do žingsnis be paveikslėlio neleidžiamas
-#   (taisyklė kind), todėl 2 žingsnis – read. 3 žingsnio away: none reiškia „lieka pamokos puslapyje“
-#   (be kortelės „grįžkite“): piešinys rodo kitą programėlę, bet įklijuojama čia.
+# - 2026-12-24: 2 žingsnis – atskirai telefonams ir kompiuteriams (3), kiekvienas su savo paveikslėliu ir ta
+#   pačia žinute (žingsnis su only: gali turėti ir example:, ir paveikslėlį). Abu – read: tik pasiruošimas.
+#   Įklijavimo žingsnių away: none reiškia „lieka pamokos puslapyje“ (be kortelės „grįžkite“): piešinys
+#   rodo kitą programėlę, bet įklijuojama čia.
 # Visi paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/phone/, media/shared/basics/), be žodžių.
 id: 25-copy-paste
 status: published
@@ -47,15 +48,28 @@ steps:
         text: Naujas poliklinikos adresas – Liepų g. 12, antras aukštas.
   - title: Nukopijuokite šią žinutę
     kind: read
-    text: |
-      Palaikykite pirštą ant žinutės, kol atsiras meniu. Spauskite **Kopijuoti**.
-
-      Kompiuteryje: spustelėkite pele prieš pirmą žodį ir, laikydami mygtuką, patempkite iki galo. Tada laikykite „Ctrl“ ir paspauskite „C“ („Mac“ – „Cmd“).
+    only: [android, iphone]
+    text: Palaikykite pirštą ant žinutės, kol atsiras meniu. Spauskite **Kopijuoti**.
     example:
       got:
         from: Ana
         text: Naujas poliklinikos adresas – Liepų g. 12, antras aukštas.
-    tip: Pažymėtas tik vienas žodis? Patempkite abu mėlynus žymeklius iki žinutės pradžios ir galo, tada spauskite **Kopijuoti**. Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.
+    image:
+      src: media/shared/phone/copy-message.svg
+      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsivėrė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
+    tip: Pažymėtas tik vienas žodis? Patempkite abu mėlynus žymeklius iki žinutės pradžios ir galo, tada spauskite **Kopijuoti**.
+  - title: Nukopijuokite šią žinutę
+    kind: read
+    only: [windows, mac, chromebook]
+    text: Spustelėkite pele prieš pirmą žodį ir, laikydami mygtuką, patempkite iki galo (1). Tada laikykite „Ctrl“ ir paspauskite „C“ („Mac“ – „Cmd“).
+    example:
+      got:
+        from: Ana
+        text: Naujas poliklinikos adresas – Liepų g. 12, antras aukštas.
+    image:
+      src: media/shared/basics/computer-copy.svg
+      alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės rodyklė.'
+    tip: Pažymėjote ne viską? Spustelėkite tuščioje vietoje ir patempkite dar kartą. Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.
   - title: Įklijuokite čia
     kind: do
     only: [android, iphone]

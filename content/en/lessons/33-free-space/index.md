@@ -27,11 +27,11 @@
 #   (applelocalization.com): "Settings", "General", "iPhone Storage" (GeneralSettingsUI), "Delete App",
 #   "Offload App" (StorageSettings.bundle), "Photos", "Collections", "Media Types", "Videos", "Recently Deleted"
 #   (PhotosUICore), "Delete Video" (PhotoLibraryServices).
-# - The trash on the Storage page (step 4, Android): storage_trash "Trash", storage_trash_dialog_title "Empty
+# - The trash on the Storage page (step 5, Android): storage_trash "Trash", storage_trash_dialog_title "Empty
 #   trash?", storage_trash_dialog_confirm "Empty trash" (the same strings.xml). Samsung: "Settings > Device care >
-#   Storage management > Recycle bin" (the same Samsung page about the bin). Makers name it differently, and on
+#   Storage management > Recycle bin" (the same Samsung page about the bin; Samsung Canada says "Trash"), so the tip names both. Makers name it differently, and on
 #   some phones the line opens a list of deleted files, not a window: the tip says both in plain words.
-# - iPhone (step 4): the Recently Deleted album is at the bottom of Collections ("Scroll down, then tap the
+# - iPhone (step 5): the Recently Deleted album is at the bottom of Collections ("Scroll down, then tap the
 #   Recently Deleted album under Utilities"), it opens with Face ID or Touch ID, and what is deleted from it does
 #   not come back (https://support.apple.com/104967). The way through Settings comes from the system's strings
 #   (iOS 26.7.1, applelocalization.com, PhotosUIPrivate): "“Recently Deleted” Album", the key "Empty", the
@@ -43,7 +43,7 @@
 # Translating: write the names in bold as your language's phones show them (the two sources above have them).
 id: 33-free-space
 status: published
-translatedFrom: {lang: lt, source: "968a92ae3fce", practice: "8049a452293c"}
+translatedFrom: {lang: lt, source: "4d7f39f6e5e6", practice: "55370650df36"}
 order: 190
 group: device
 reviewed: 2026-12-24
@@ -59,7 +59,7 @@ short:
   - On an iPhone, open **Settings**, **General**, then **iPhone Storage**.
   - First delete long videos you no longer need.
   - Then remove apps and games you have not opened for a long time.
-  - Need the room right away? Empty the trash. After that, the videos do not come back.
+  - Need the room right away? Empty the trash. After that, nothing in it comes back.
 explain:
   diagram: before-after
   before: [{show: package, many: true}, package]
@@ -68,7 +68,7 @@ explain:
   lines:
     - Your phone's storage is like a storeroom. When it is full, a new thing has no place.
     - Videos and apps are the big boxes. Carry a few out and there is room again.
-    - Photos are small things. They can stay.
+    - One photo is a small thing. Delete ten and you free almost no room.
 steps:
   - title: What to delete first?
     kind: read
@@ -120,7 +120,7 @@ steps:
       src: media/shared/basics/storage-videos-android.svg
       alt: 'Two Android phones. Left: 1 is the line with a film strip and the longest bar, circled in the storage list. Right, the videos: 2 is a finger on the video of 14:35, 3 the trash can at the top.'
       marked: [Videos]
-    tip: Lost the Storage page? Open **Settings** again and search for **Storage**.
+    tip: Deleted one by mistake? It is still in the trash, and you can get it back. Lost the Storage page? Open **Settings** again and search for **Storage**.
   - title: Delete long videos
     kind: do
     only: [iphone]
@@ -131,28 +131,7 @@ steps:
       alt: 'Two iPhones. On the left, the Photos app: 1 is the middle sign at the bottom, 2 the line with a film strip, both circled. On the right, an open video of 14:35: 3 is the trash can at the bottom.'
       marked: [Collections, Videos]
       unmarked: {Photos: earlier}
-    tip: No **Videos** line? In **Collections**, scroll down to the part **Media Types**.
-  - title: Empty the trash
-    kind: do
-    only: [android]
-    away: true
-    text: Go back to the Storage page and press **Trash** (1), then **Empty trash** (2). After that, the videos do not come back.
-    image:
-      src: media/shared/basics/storage-trash-android.svg
-      alt: 'Two Android phones. On the left, 1 is the bottom line with a trash can, circled in the storage list. On the right, a window open over the dimmed page: 2 is its right button, circled.'
-      marked: [Trash, Empty trash]
-    tip: 'Enough room already? Skip this step: the videos usually go by themselves after 30 days. A list of deleted files opened? Select them all and delete them.'
-  - title: Empty the trash
-    kind: do
-    only: [iphone]
-    away: true
-    text: Open **Settings**, **General**, **iPhone Storage** and press **Photos** (1). Next to “Recently Deleted”, press **Empty** (2) and confirm. After that, the videos do not come back.
-    image:
-      src: media/shared/basics/storage-trash-iphone.svg
-      alt: 'Two iPhones. On the left, 1 is the first app, with a picture sign, circled in the storage list. On the right, its page: 2 is the small button on the right of a card, circled.'
-      marked: [Photos, Empty]
-      unmarked: {Settings: earlier, General: earlier, iPhone Storage: earlier}
-    tip: 'Enough room already? Skip this step: the videos go by themselves after 30 days. No such line? The album **Recently Deleted** is at the bottom of **Collections** in the Photos app.'
+    tip: No **Videos** line? In **Collections**, scroll down to **Media Types**. Deleted one by mistake? You can still get it back from the album “Recently Deleted”.
   - title: Remove an app you do not use
     kind: do
     only: [android]
@@ -177,6 +156,28 @@ steps:
       marked: [Delete App]
       unmarked: {Settings: earlier, General: earlier, iPhone Storage: earlier}
     tip: You can download a deleted app again from the App Store. But anything kept only in the app is gone, such as game progress.
+  - title: Empty the trash
+    kind: do
+    only: [android]
+    away: true
+    text: Need the room right away? Open **Settings** and **Storage** again. Press **Trash** (1), then **Empty trash** (2). After that, nothing in the trash comes back.
+    image:
+      src: media/shared/basics/storage-trash-android.svg
+      alt: 'Two Android phones. On the left, 1 is the bottom line with a trash can, circled in the storage list. On the right, a window open over the dimmed page: 2 is its right button, circled.'
+      marked: [Trash, Empty trash]
+      unmarked: {Settings: earlier, Storage: earlier}
+    tip: 'Enough room already? Skip this step: the videos usually go by themselves after 30 days. A list of deleted files opened? Select them all and delete them. On a Samsung phone the line can be called “Recycle bin” or “Trash”.'
+  - title: Empty the trash
+    kind: do
+    only: [iphone]
+    away: true
+    text: Need the room right away? Open **Settings**, **General**, **iPhone Storage** and press **Photos** (1). Next to “Recently Deleted”, press **Empty** (2) and confirm. After that, nothing in that album comes back.
+    image:
+      src: media/shared/basics/storage-trash-iphone.svg
+      alt: 'Two iPhones. On the left, 1 is the first app, with a picture sign, circled in the storage list. On the right, its page: 2 is the small button on the right of a card, circled.'
+      marked: [Photos, Empty]
+      unmarked: {Settings: earlier, General: earlier, iPhone Storage: earlier}
+    tip: 'Enough room already? Skip this step: the videos go by themselves after 30 days. No such line? The album **Recently Deleted** is at the bottom of **Collections** in the Photos app.'
 ---
 You need no paid storage and no “cleaner” apps for this: the phone's own settings are enough.
 

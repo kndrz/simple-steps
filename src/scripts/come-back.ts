@@ -1,8 +1,8 @@
 /**
  * The come-back card (src/components/ComeBack.astro, src/lib/come-back.ts): "Keep this lesson open,
  * then come back here.", under the step's title (on a "Try it" step after the
- * practice, before the step's words). It waits hidden in the page and shows until the learner
- * presses "Got it"; from then on this device never shows it again. Its
+ * practice, before the step's words). player.css shows it from the first paint (no jump when it
+ * appears), then this script alone decides, and it shows until the learner presses "Got it"; from then on this device never shows it again. Its
  * "How to come back here" opens the drawing of the way back over the step, like "Not back here?
  * Show me how" under the text. Without JavaScript it stays hidden (lesson 0 teaches the same).
  */
@@ -37,6 +37,10 @@ function closed(): boolean {
 }
 
 export function initComeBack(root: ParentNode = document) {
+  // From here on this script alone decides whether the card shows: player.css stops showing it
+  // before the first paint, so a card any return below leaves hidden is hidden, out of the
+  // screen reader's tree and the tab order. Set before card.hidden = false, in the same task: no paint between.
+  document.documentElement.dataset.comeBackReady = '';
   const card = root.querySelector<HTMLElement>('[data-come-back]');
   if (!card || closed()) return;
   card.hidden = false;
@@ -67,6 +71,8 @@ export function initComeBack(root: ParentNode = document) {
     } catch {
       /* private mode: it shows again next time */
     }
+    // player.css keeps an unclosed card in the page from the first paint (public/frame-guard.js).
+    document.documentElement.dataset.comeBackClosed = '';
     card.hidden = true;
     // The picture takes back the room the card had (src/scripts/fit.ts).
     document.dispatchEvent(new Event(LAYOUT_CHANGED));
@@ -74,8 +80,11 @@ export function initComeBack(root: ParentNode = document) {
     // (or a link of the text, the tick). When its top is on the screen the page stays where it is,
     // so it does not jump past the start of the text. On a Try it step the step's words follow the
     // card: they take the focus themselves, read from their start (nothing to press there).
-    const after = card.nextElementSibling;
-    const words = after instanceof HTMLElement && after.matches('.step-text') ? after : undefined;
+    // A step done on a phone has "Do this on your phone" first (src/components/WayBack.astro,
+    // phoneFirst): shown (a computer), it takes the focus; hidden (a phone), the words do.
+    let after = card.nextElementSibling;
+    while (after instanceof HTMLElement && after.hidden) after = after.nextElementSibling;
+    const words = after instanceof HTMLElement && after.matches('.step-text, .way-back-phone') ? after : undefined;
     words?.setAttribute('tabindex', '-1');
     const next =
       words ??
