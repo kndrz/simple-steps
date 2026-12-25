@@ -31,7 +31,7 @@
 # The pictures are drawings without words, shared by all languages (media/shared/calls/, media/shared/phone/).
 id: 35-video-call
 status: published
-translatedFrom: {lang: lt, source: "145e8f9791e5", practice: "67b5cdb8f24a"}
+translatedFrom: {lang: lt, source: "d2225abfa431", practice: "67b5cdb8f24a"}
 order: 115
 group: talk
 reviewed: 2026-12-24
@@ -65,7 +65,7 @@ steps:
       1. The camera switches your picture off and on.
       2. The microphone switches your sound off and on.
       3. Two arrows in a circle show what is in front of you.
-      4. The red button ends the call.
+      4. The red button with a handset ends the call.
     image:
       src: media/shared/calls/in-call.svg
       alt: 'A video call on a phone, a small picture of you in the corner. Enlarged on the right, the bottom row: 1 a video camera, 2 a microphone, 3 two arrows in a circle, 4 a red button with a handset.'

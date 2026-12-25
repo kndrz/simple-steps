@@ -63,7 +63,7 @@ steps:
       1. Kamera – išjungia ir įjungia jūsų vaizdą.
       2. Mikrofonas – išjungia ir įjungia jūsų garsą.
       3. Dvi rodyklės ratu – perjungia kamerą: žmogus mato tai, kas priešais jus.
-      4. Raudonas mygtukas – baigia pokalbį.
+      4. Raudonas mygtukas su rageliu – baigia pokalbį.
     image:
       src: media/shared/calls/in-call.svg
       alt: 'Vaizdo skambutis telefone: ekrane kitas žmogus, kampe mažas jūsų vaizdas. Dešinėje padidinta apatinė eilutė: 1 – vaizdo kamera, 2 – mikrofonas, 3 – dvi rodyklės ratu, 4 – raudonas mygtukas su rageliu.'
