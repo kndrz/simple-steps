@@ -94,9 +94,10 @@ test('every step after an Open key that goes on in the site\'s tab names that ta
     const want = wayBackLines(all)[Number(p.match(/(\d+)\/$/)![1]) - 1];
     const page = html(p);
     const head = page.split('class="player-body"')[0] ?? '';
-    // The first line under the step's title, before the picture: the site's tab, by its name.
+    // The first line under the step's title, before the picture: the site's tab, by its name. On a
+    // Try it step it opens the step's words, after the practice (it belongs to the real task).
     const first = head.match(
-      /<\/h1>\s*<p class="way-back way-back-short" [^>]*data-way-back="site"[^>]*data-site="([^"]*)"[^>]*>([\s\S]*?)<\/p>/,
+      /(?:<\/h1>|<div class="player-say">)\s*<p class="way-back way-back-short" [^>]*data-way-back="site"[^>]*data-site="([^"]*)"[^>]*>([\s\S]*?)<\/p>/,
     );
     // Both ways in full, first in "Stuck?" (In this step).
     const full = (inStep(page) ?? '').match(
