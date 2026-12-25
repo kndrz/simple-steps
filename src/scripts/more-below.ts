@@ -15,6 +15,17 @@ const TWO_COLUMNS_REM = 45.6;
 /** A line ending less than this under the keys' top edge is not hidden (rounding, a descender). */
 const SLACK = 4;
 
+/**
+ * Where a part of the step ends, for the line. The cookie line that a laptop's tight Open block put
+ * after lines 3 and 4 (src/scripts/fit.ts, `is-open-tight`) may wait under the keys unsaid: shown
+ * for it alone, the line covered line 4, which stood above the keys (1366 × 768, lesson 30 step 2).
+ */
+function bottomOf(part: HTMLElement): number {
+  if (!part.matches('.player.is-open-tight .open-site')) return part.getBoundingClientRect().bottom;
+  const rest = [...part.children].filter((child) => !child.matches('.open-cookies') && child.getClientRects().length);
+  return Math.max(part.getBoundingClientRect().top, ...rest.map((child) => child.getBoundingClientRect().bottom));
+}
+
 export function initMoreBelow() {
   const nav = document.querySelector<HTMLElement>('.player-nav[data-more]');
   const player = nav?.closest<HTMLElement>('.player');
@@ -38,7 +49,7 @@ export function initMoreBelow() {
       const keysTop = (keys?.top ?? bar.top) - inset;
       for (const part of player.querySelectorAll<HTMLElement>(':is(.player-say, .player-body) > *')) {
         if (!part.getClientRects().length || part.closest('dialog')) continue;
-        if (part.getBoundingClientRect().bottom > keysTop + SLACK) {
+        if (bottomOf(part) > keysTop + SLACK) {
           under = true;
           break;
         }
