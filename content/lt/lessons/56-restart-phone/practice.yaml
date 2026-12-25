@@ -10,7 +10,7 @@ check:
         right: true
         why: Tai paprasčiausias ir dažniausiai veikiantis būdas.
       - text: Ištrinu visas nuotraukas.
-        why: Nereikia. Nuotraukos sustingimo nesukelia.
+        why: Nereikia. Pirma paleiskite iš naujo – nuotraukos lieka.
   - question: Ką praras telefonas, kai jį paleisite iš naujo?
     answers:
       - text: Nuotraukas ir žinutes.
