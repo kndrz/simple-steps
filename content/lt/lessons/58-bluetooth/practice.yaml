@@ -1,0 +1,29 @@
+# The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
+check:
+  - question: Atvėrėte „Bluetooth“, bet ausinių sąraše nėra. Ką darote?
+    answers:
+      - text: Palaikau dėklo mygtuką, kol lemputė ima mirksėti, ir palaukiu kelias sekundes.
+        right: true
+        why: Ausinės rodomos sąraše tik tada, kai jos ieško telefono – mirksi lemputė.
+      - text: Grąžinu ausines į parduotuvę – jos sugedusios.
+        why: Dažniausiai jos tiesiog neįjungtos susiejimui. Pirmiausia palaikykite mygtuką.
+      - text: Perkraunu telefoną ir tikiuosi, kad pavyks.
+        why: Telefonas tvarkingas – ausinės turi pačios pradėti ieškoti. Palaikykite dėklo mygtuką.
+  - question: Vakar ausines susiejote. Šiandien norite vėl jų klausytis. Ką darote?
+    answers:
+      - text: Atidarau dėklą ir įsidedu ausines – jos prisijungia pačios.
+        right: true
+        why: Susieti reikia tik kartą. Vėliau telefonas jas atpažįsta pats.
+      - text: Kiekvieną kartą susieju iš naujo.
+        why: Nereikia – susietos ausinės prisijungia pačios, kai įjungtas „Bluetooth“.
+      - text: Ištrinu jas iš sąrašo ir pridedu vėl.
+        why: Taip darykite tik tada, jei jos visai nebesijungia. Paprastai užtenka atidaryti dėklą.
+  - question: Telefonas prašo įrašyti ausinių PIN kodą, o jo nežinote. Ką bandote pirmiausia?
+    answers:
+      - text: 0000 arba 1234.
+        right: true
+        why: Daugelis ausinių naudoja vieną iš šių kodų. Jei netinka, pažiūrėkite instrukciją.
+      - text: Savo banko kortelės PIN kodą.
+        why: Ausinės jo nežino ir jo niekur kitur rašyti nereikia. Bandykite 0000 arba 1234.
+      - text: Telefono atrakinimo kodą.
+        why: Ausinės jo nežino. Bandykite 0000 arba 1234.

@@ -1,0 +1,29 @@
+# The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
+check:
+  - question: You opened Bluetooth, but your headphones are not in the list. What do you do?
+    answers:
+      - text: I hold the case’s button until the light blinks, and wait a few seconds.
+        right: true
+        why: Headphones show in the list only while they are looking for a phone, with the light blinking.
+      - text: I take them back to the shop. They are broken.
+        why: Most often they are just not in pairing mode. First hold the button.
+      - text: I restart the phone and hope it works.
+        why: The phone is fine. The headphones have to start looking. Hold the case’s button.
+  - question: You paired your headphones yesterday. Today you want to listen again. What do you do?
+    answers:
+      - text: I open the case and put them in. They connect by themselves.
+        right: true
+        why: You pair them only once. After that the phone knows them.
+      - text: I pair them again every time.
+        why: No need. Paired headphones connect by themselves when Bluetooth is on.
+      - text: I remove them from the list and add them again.
+        why: Do that only if they no longer connect at all. Usually opening the case is enough.
+  - question: The phone asks for the headphones’ PIN and you do not know it. What do you try first?
+    answers:
+      - text: 0000 or 1234.
+        right: true
+        why: Many headphones use one of these. If neither works, look at the manual.
+      - text: My bank card PIN.
+        why: The headphones do not know it, and it never goes anywhere else. Try 0000 or 1234.
+      - text: The code that unlocks my phone.
+        why: The headphones do not know it. Try 0000 or 1234.
