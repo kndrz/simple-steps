@@ -1,0 +1,30 @@
+# Check yourself for lesson 89 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:. No Try it screen: the learner tries on a real computer.
+check:
+  - question: You want to print a ticket from your email on a hotel computer. What do you do first?
+    answers:
+      - text: I open an Incognito window.
+        right: true
+        why: You sign in there, and once it's closed the computer won't remember you.
+      - text: I sign in in an ordinary window.
+        why: Then the next guest could open your email.
+      - text: I ask for the admin password.
+        why: You don't need it. An Incognito window is enough.
+  - question: You've finished in the dark window. What else do you need to do?
+    answers:
+      - text: Nothing, I just leave.
+        why: Close the window, or the account stays open.
+      - text: I close the dark window.
+        right: true
+        why: Once it's closed, the computer forgets the account and the sites.
+      - text: I pull the computer's plug.
+        why: No need. Closing the window is enough.
+  - question: You downloaded your bill in an Incognito window. What happens when you close it?
+    answers:
+      - text: The file disappears with the window.
+        why: No. Downloaded files stay on the computer.
+      - text: The file stays; delete it yourself.
+        right: true
+        why: An Incognito window forgets sites, not files.
+      - text: The file emails itself to you.
+        why: That doesn't happen. Delete it yourself.
