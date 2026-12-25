@@ -10,15 +10,15 @@ check:
         why: Kažkas žino jūsų slaptažodį, bet be telefono neprisijungė.
       - text: Palieku klausimą neatsakytą.
         why: Geriau spauskite „Ne“ ir pasikeiskite slaptažodį.
-  - question: Skambina „banko darbuotojas“ ir prašo ką tik gauto kodo. Ką darote?
+  - question: Bibliotekos kompiuteris siūlo daugiau nebeprašyti kodo šiame kompiuteryje. Ką darote?
     answers:
-      - text: Pasakau – juk iš banko.
-        why: Kodas – raktas į jūsų paskyrą. Tikras bankas jo neprašo.
-      - text: Nesakau ir padedu ragelį.
+      - text: Sutinku – kitą kartą bus greičiau.
+        why: Kitas žmogus prie to kompiuterio pateks be kodo. Nesutikite.
+      - text: Nesutinku – kompiuteris ne mano.
         right: true
-        why: Kodo niekam nesakykite, kad ir kas skambintų.
-      - text: Pasakau tik pusę kodo.
-        why: Ir dalis padeda sukčiui. Kodo nesakykite visai.
+        why: Kitaip kodo neprašytų ir tiems, kurie sės prie jo po jūsų.
+      - text: Sutinku, bet paskui atsijungsiu.
+        why: Pamiršti lengva, o sutikimas lieka. Svetimame kompiuteryje nesutikite.
   - question: Pametėte telefoną, o reikia prisijungti prie pašto. Kas padės?
     answers:
       - text: Atsarginiai kodai, laikomi namie.
@@ -26,5 +26,5 @@ check:
         why: Vienas kodas įleis vietoj telefono.
       - text: Naujas slaptažodis be telefono.
         why: Antram žingsniui reikia telefono arba atsarginio kodo.
-      - text: Paskambinti draugui ir paklausti.
-        why: Draugas jūsų kodų nežino. Padės atsarginiai kodai.
+      - text: Paprašyti kodo žinute.
+        why: Žinutė ateitų į pamestą telefoną. Padės atsarginiai kodai.

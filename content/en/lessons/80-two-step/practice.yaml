@@ -10,15 +10,15 @@ check:
         why: Someone knows your password, but without your phone they didn't get in.
       - text: Leave the question unanswered.
         why: Better to press “No” and change your password.
-  - question: A “bank employee” calls and asks for the code you just got. What do you do?
+  - question: A library computer offers to stop asking for the code on this computer. What do you do?
     answers:
-      - text: Tell them; they're from the bank.
-        why: The code is a key to your account. A real bank never asks for it.
-      - text: Don't tell them, and hang up.
+      - text: Agree; it's quicker next time.
+        why: The next person at that computer gets in without a code. Don't agree.
+      - text: Don't agree; it's not my computer.
         right: true
-        why: Never tell anyone the code, whoever calls.
-      - text: Tell them only half the code.
-        why: Even part of it helps a scammer. Don't tell it at all.
+        why: Otherwise it wouldn't ask for the code from whoever sits there after you.
+      - text: Agree, but sign out afterwards.
+        why: It's easy to forget, and the setting stays. Don't agree on someone else's computer.
   - question: You lost your phone and need to sign in to your email. What helps?
     answers:
       - text: The backup codes kept at home.
@@ -26,5 +26,5 @@ check:
         why: One code lets you in instead of the phone.
       - text: A new password, without the phone.
         why: The second step needs the phone or a backup code.
-      - text: Calling a friend to ask.
-        why: Your friend doesn't know your codes. The backup codes help.
+      - text: Asking for the code by text message.
+        why: The message would go to the lost phone. The backup codes help.
