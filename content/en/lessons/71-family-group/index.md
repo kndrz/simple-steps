@@ -51,10 +51,10 @@ steps:
   - title: Name it and create it
     kind: do
     away: true
-    text: Press the box and type the group's name, such as “Family” (1). Then, at the top, press the key that creates the group (2).
+    text: Press the box and type the group's name, such as “Family” (1). Then, at the top, press the button that creates the group (2).
     image:
       src: media/shared/basics/group-name.svg
       alt: 'Two phones. 1, under a camera sign, the box with a typed name, outlined. 2, at the top right, a key, outlined.'
-    tip: The group too noisy? In the group, press its name and turn on “Mute”.
+    tip: Group too noisy? In the group, press its name and turn on “Mute”.
 ---
 Everything you write in the group, all its members see. Write private things to the person on their own.

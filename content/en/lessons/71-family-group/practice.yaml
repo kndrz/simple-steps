@@ -10,21 +10,21 @@ check:
         why: Group members don't see a private message, so the surprise stays a surprise.
       - text: In the group, asking her not to read.
         why: Everyone in the group sees the message. Write to the others on their own.
-  - question: While making the group, your brother isn't in the list. What do you do?
+  - question: While you make the group, you can't find your brother in the list. What do you do?
     answers:
-      - text: Save his number on my phone with his name.
+      - text: I save his number on my phone with his name.
         right: true
         why: A saved contact shows up in Viber's list, and you can tick him.
-      - text: Make it without him; he can't join later.
+      - text: I make it without him; he can't join later.
         why: People can be added later too. Save his number first.
-      - text: Put his name in the group's name.
+      - text: I put his name in the group's name.
         why: A name doesn't invite anyone. Save his number and tick him.
-  - question: The group sends many messages in the evening, and your phone keeps ringing. What do you do?
+  - question: The group sends many messages in the evening, and your phone keeps beeping. What do you do?
     answers:
-      - text: Leave the group.
+      - text: I leave the group.
         why: Then you miss the news. Muting the group is enough.
-      - text: Mute the group.
+      - text: I mute the group.
         right: true
         why: The messages still come, but the phone stays quiet. Read them when it suits you.
-      - text: Turn my phone off in the evening.
+      - text: I turn my phone off in the evening.
         why: Then nobody else can call you either. Mute just the group.
