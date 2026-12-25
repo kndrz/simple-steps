@@ -63,6 +63,9 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- **Lesson 48, "Update your phone"** (everyday, Android and iPhone): why updates matter, the way to
+  the system update in Settings on each phone, and installing it on the charger; three check questions,
+  one about a fake "your phone is infected" message. Drawings without words in `media/shared/update/`.
 - **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
   camera at the code, read the address in the link, and only then open it; a code on a street machine
   that asks for your card is a scam sign. Three steps, three minutes, three check questions. New skill
