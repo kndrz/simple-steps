@@ -25,7 +25,7 @@ uses: [type-text]
 skills: {text-message: Nusiųsti SMS žinutę}
 platforms: [android, iphone]
 short:
-  - Atverkite žinučių programėlę (burbulo ženklas).
+  - Atidarykite žinučių programėlę (burbulo ženklas).
   - Paspauskite naujos žinutės mygtuką.
   - Viršuje parašykite vardą, apačioje – žinutę.
   - Paspauskite rodyklę – žinutė išsiųsta.
@@ -34,7 +34,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atverkite žinučių programėlę – jos ženklas yra burbulas. Apačioje dešinėje paspauskite didelį mygtuką su burbulu (1).
+    text: Atidarykite žinučių programėlę – jos ženklas yra burbulas. Apačioje dešinėje paspauskite didelį mygtuką su burbulu (1).
     image:
       src: media/shared/sms/sms-new-android.svg
       alt: 'Telefonas su pokalbių sąrašu. 1 – apačioje dešinėje apibrėžtas didelis mygtukas su burbulu.'
@@ -42,7 +42,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atverkite programą „Žinutės“ – žalią su baltu burbulu. Viršuje dešinėje paspauskite pieštuką (1).
+    text: Atidarykite programėlę „Žinutės“ – žalią su baltu burbulu. Viršuje dešinėje paspauskite pieštuką (1).
     image:
       src: media/shared/sms/sms-new-iphone.svg
       alt: 'Telefonas su pokalbių sąrašu. 1 – viršuje dešinėje apibrėžtas pieštukas kvadrate.'

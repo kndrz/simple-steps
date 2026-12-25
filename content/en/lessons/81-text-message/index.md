@@ -12,7 +12,7 @@
 # and an empty box. No words, every text is a bar.
 id: 81-text-message
 status: published
-translatedFrom: {lang: lt, source: "13d42b697343", practice: "a238165e4b68"}
+translatedFrom: {lang: lt, source: "4fd57aebd763", practice: "c65dee8542e5"}
 order: 309
 group: talk
 reviewed: 2026-12-25

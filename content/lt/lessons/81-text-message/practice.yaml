@@ -7,7 +7,7 @@ check:
         why: Posėdyje jis neatsilieps. Parašykite žinutę – perskaitys, kai galės.
       - text: Parašau trumpą žinutę.
         right: true
-        why: Žinutė nieko netrukdo, o jis sužinos, kai pažiūrės į telefoną.
+        why: Žinutė niekam netrukdo, o jis sužinos, kai pažiūrės į telefoną.
       - text: Nieko nedarau.
         why: Jis lauks ir nerims. Parašykite trumpą žinutę.
   - question: Parašėte žinutę, bet ji vis dar laukelyje. Ko trūksta?
