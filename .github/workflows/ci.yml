@@ -9,6 +9,9 @@
 # site) before its tests, and GitHub runs only so many jobs at a time for the whole account (20 on the Free plan), so
 # fewer, fuller jobs let more pull requests be tested at once. Until 2026-12-25 six jobs shared them by count, and their
 # tests took 1 to 15 minutes: one job held the 1,900 phone tests of every page, which only skipped.
+# Runner minutes are what the queue is short of (on 2026-12-25 jobs waited 20 to 55 minutes for a place): the browser
+# tests use the runner's four cores (PW_WORKERS), and a run that is already red in the job without browsers cancels
+# its browser jobs. Paths are not filtered: none of the last 60 merges touched only docs or changes/.
 # Every npm/node command runs inside the project's pinned image (Containerfile, through scripts/in-container.sh),
 # the same one contributors use, so CI and a laptop test with the same Node, browsers and dependencies.
 # Actions are pinned to full commit SHAs (tag in the comment).
@@ -32,6 +35,10 @@ jobs:
     name: Everything but the browser tests
     runs-on: ubuntu-latest
     timeout-minutes: 20 # a cap for a hung run; it takes about 5
+    # Only to stop this run's browser jobs once this one failed (the last step): nothing else is written.
+    permissions:
+      contents: read
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -63,6 +70,16 @@ jobs:
         run: scripts/in-container.sh npm run gate:rest
         env:
           CI: 'true'
+      # A run that fails here can't pass: its browser jobs (about 55 runner minutes) only hold places in the
+      # account's queue that other pull requests wait for. 17 of the last 25 red runs failed in this job alone.
+      # Cancelling them leaves Gate red (it runs always and needs this job green), and says nothing about them.
+      - name: Red here, so stop this run's browser jobs
+        if: failure()
+        run: gh run cancel "$RUN" --repo "$REPO"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.run_id }}
+          REPO: ${{ github.repository }}
 
   browser:
     name: Browser tests, ${{ matrix.tests }} ${{ matrix.part }} of ${{ matrix.of }}
@@ -93,6 +110,8 @@ jobs:
         run: scripts/in-container.sh npm run a11y -- "$TESTS" "$WHICH" "--shard=$PART/$OF"
         env:
           CI: 'true'
+          # The runner's cores (tests/config/playwright.config.ts): the tests took 30 % less time than with two.
+          PW_WORKERS: '4'
           TESTS: ${{ matrix.tests == 'others' && '--grep-invert' || '--grep' }}
           WHICH: ${{ matrix.tests == 'refit' && 'refit\.spec' || matrix.tests == 'pages' && '@every-page' || 'refit\.spec|@every-page' }}
           PART: ${{ matrix.part }}
