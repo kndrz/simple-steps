@@ -152,7 +152,7 @@
       "pickFile": "Or choose a file",
       "again": "Choose another",
       "paste": "On a computer, hold Ctrl and press V (on a Mac, Cmd and V).",
-      "done": "Here is your screenshot. It worked!",
+      "done": "Here is your screenshot.",
       "alt": "Your screenshot",
       "wrong": "That is not a picture. Take a screenshot first, then try again.",
       "note": "Only you see this picture: this website does not send it anywhere."
@@ -216,7 +216,7 @@
   },
   "wayBack": {
     "tab": {
-      "label": "Back to this lesson:",
+      "label": "To come back to this lesson,",
       "any": "switch to its tab.",
       "android": "press the tabs key {icon} and choose this lesson.",
       "iphone": "press {icon}, then “All Tabs” (or two squares), then this lesson.",
@@ -407,7 +407,7 @@
     "enter": "Enter",
     "hint": "Show me a hint",
     "right": "Right.",
-    "again": "Not there yet.",
+    "again": "Not there. Try again.",
     "close": "Almost.",
     "holdLonger": "Keep your finger on it a little longer, until a menu opens.",
     "hintLabel": "Hint:",
@@ -537,7 +537,7 @@
     "listNew": "Not started yet",
     "onDevice": "Your progress is saved on this device, in this browser. You don't need an account.",
     "otherDevice": "Continue on another device",
-    "otherDeviceText": "Print your progress card.",
+    "otherDeviceText": "Print your progress card: with it you can continue on another device, even without email.",
     "otherDeviceEmail": "Or save your progress with your email address.",
     "print": "Print my progress card",
     "save": "Save my progress with my email",
@@ -553,7 +553,7 @@
     "deleteDeviceYes": "Yes, delete it",
     "cancel": "No, keep it",
     "deletedDevice": "Done. Your progress on this device is deleted.",
-    "deletedDeviceAccount": "You are also logged out on this device. Your progress saved with your email stays until you delete your account on \"Save my progress\".",
+    "deletedDeviceAccount": "You are also logged out on this device. Your progress saved with your email stays until you delete your account on the “Save my progress” page.",
     "needsJs": "This page needs JavaScript in your browser. The lessons work without it."
   },
   "save": {
@@ -564,15 +564,15 @@
     "emailHint": "For example: name@example.com",
     "send": "Send me the code",
     "codeTitle": "Type the code from the email",
-    "sent": "We sent an email to {email}. Open your email and find the newest message from {site}.",
+    "sent": "We sent an email to {email}. Open your email and find the newest email from {site}.",
     "codeLabel": "The code from the email (6 numbers)",
     "check": "Check the code",
-    "notArrived": "No email after a few minutes? Look in the \"Spam\" folder too.",
+    "notArrived": "No email after a few minutes? Look in the “Spam” folder too.",
     "resend": "Send a new code",
     "resent": "We sent a new code. Use the newest email.",
     "otherEmail": "Use another email address",
     "doneTitle": "Done. Your progress is saved.",
-    "doneText": "On another device, open this website, choose \"Save my progress\" and type the same email address.",
+    "doneText": "On another device, open this website, choose “Save my progress” and type the same email address.",
     "toLessons": "Go to the lessons",
     "signedIn": "You are logged in. Your progress is saved with your email address.",
     "syncNow": "Update now",
@@ -642,7 +642,7 @@
     "find": "Find my progress",
     "found": "Done. The progress from your card is on this device now.",
     "notFound": "We could not find these words. Please check them on your card.",
-    "noWords": "This website has no word codes. Scan the square code on your card with a phone camera.",
+    "noWords": "Your card has a square code. Open your phone's camera, point it at the code and press the link that appears.",
     "toLessons": "Go to the lessons"
   },
   "prompt": {
