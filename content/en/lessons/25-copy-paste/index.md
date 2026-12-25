@@ -15,7 +15,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "81dae286f2ee", practice: "13817f8ce3fa"}
+translatedFrom: {lang: lt, source: "c20db0f6ba35", practice: "13817f8ce3fa"}
 order: 25
 group: device
 title: Copy and paste
@@ -27,7 +27,7 @@ teaches: [copy-paste]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - On a phone, hold your finger on a message until a menu opens. Press **Copy**.
-  - Hold your finger on the text box where the text should go. Press **Paste**.
+  - Then hold your finger on the text box where the text should go. Press **Paste**.
   - On a computer, select the text with the mouse and press Ctrl and C. Where it should go, press Ctrl and V. On a Mac, press Cmd instead of Ctrl.
 explain:
   diagram: flow

@@ -7,7 +7,7 @@ check:
       - text: The address.
         why: Only one copy is kept. Copying the number replaced the copy of the address.
       - text: Both the address and the number.
-        why: Only the last copy is kept, the number.
+        why: 'Only the last copy is kept: the number.'
       - text: The number.
         right: true
         why: Paste puts in what you copied last.

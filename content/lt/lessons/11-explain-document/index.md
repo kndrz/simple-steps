@@ -78,7 +78,7 @@ steps:
       Į ką atkreipti dėmesį prieš pasirašant?
       „4.2. Sutartis sudaroma 24 mėnesiams. Nutraukęs ją anksčiau, klientas sumoka likusių mėnesių mokestį.
       4.3. Terminui pasibaigus, sutartis pratęsiama 12 mėnesių, jei klientas prieš 30 dienų raštu nepraneša kitaip.“
-    there: Ten įklijuokite klausimą į laukelį, tada paspauskite rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'

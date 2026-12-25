@@ -27,7 +27,7 @@ teaches: [copy-paste]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Telefone palaikykite pirštą ant žinutės, kol atsiras meniu. Spauskite **Kopijuoti**.
-  - Palaikykite pirštą laukelyje, kur tekstas turi atsirasti. Spauskite **Įklijuoti**.
+  - Tada palaikykite pirštą laukelyje, kur tekstas turi atsirasti. Spauskite **Įklijuoti**.
   - Kompiuteryje pažymėkite tekstą pele. Laikydami nuspaustą „Ctrl“, paspauskite „C“. Ten, kur reikia, vėl laikydami „Ctrl“, paspauskite „V“. „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
 explain:
   diagram: flow

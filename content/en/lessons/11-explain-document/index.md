@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "777ac819519b", practice: "af6b32e6431a"}
+translatedFrom: {lang: lt, source: "ff5e1c71c2b3", practice: "af6b32e6431a"}
 countryChecked: [step 3 tip]
 order: 11
 group: work
@@ -80,7 +80,7 @@ steps:
       What should I look out for before I sign?
       “4.2. The contract is made for 24 months. A customer who ends it early pays the fee for the remaining months.
       4.3. When the term ends, the contract is extended for 12 months unless the customer gives written notice 30 days before.”
-    there: There, paste the question into the box, then press the arrow.
+    there: There, hold your finger on the box, press **Paste**, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
