@@ -119,13 +119,13 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
     <!-- Wide screens: the short version and the key left, the list of steps right (docs/DESIGN.md). -->
     <div class="cover-main column">
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
+      {/* Finished (src/scripts/cover.ts): said, also above "Which device do you have?"; the key goes through it again. */}
+      {!draft && <p class="lesson-state lesson-state-done" data-cover-done hidden lang={lang}><CircleCheck class="icon" />{t('lessons.done')}</p>}
       {draft && <CoverFor lesson={lesson} lang={lang} labelLang={labelLang} device={device} coverHref={coverHref} />}
       {/* Start first: the key to the steps, on a phone's first screen; the short version under it. */}
       {
         !draft && !picker && (
           <>
-            {/* Finished (src/scripts/cover.ts): said, and the key goes through it again. */}
-            <p class="lesson-state lesson-state-done" data-cover-done hidden lang={lang}><CircleCheck class="icon" />{t('lessons.done')}</p>
             <a
               class="button button-giant"
               href={device ? localeHref(lang, 'lessons', lesson.slug, device, list[0] ?? 1) : localeHref(lang, 'lessons', lesson.slug, 1)}
