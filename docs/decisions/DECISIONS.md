@@ -299,8 +299,11 @@ know that the answer never changes, and each time it stood before the steps.
 device, for this learner, and a later lesson whose devices include it opens that device's steps at
 once (the page that asks is replaced, so Back still leads where the learner came from). A phone and
 a computer are kept apart, so someone with an Android phone and a Windows laptop is asked once for
-each; a lesson for both (lesson 0) takes the one of the kind the page is read on, else the last
-picked. Under the devices, one line says the answer is kept and can be changed on any lesson, and
+each; a lesson for both (lesson 0) takes the one of the kind the page is read on (phones always say
+what they are, so a browser that does not is a computer's: Android picked on a phone-only lesson
+never takes the laptop's place in lesson 31; read on a kind nothing is kept for, a lesson with steps
+for that kind asks). An iPad or an Android tablet asking for the desktop site is the tablet, by its
+touch screen, in every place that reads the browser's device (`browserDevice`). Under the devices, one line says the answer is kept and can be changed on any lesson, and
 "Not sure which one you have?" unfolds how to tell them apart, with the device the page seems to be
 read on. "Not your device? Choose another" on each device's page asks again (`#choose`), and the new
 pick replaces the old one. A learner who walked a device's own steps before this was kept is not
@@ -313,6 +316,10 @@ steps for anyone, and without JavaScript each lesson asks as before. The stored 
 key (`<siteId>:device:v1`, [SECURITY-MODEL.md](../SECURITY-MODEL.md)), written when the learner
 presses a device or their steps seen tell it; it is never synced, printed or under a word code, and it goes with the learner or
 their progress. The privacy notice and [ROPA.md](../ROPA.md) name it.
+
+**Next lesson.** The one "next lesson" rule passes over a lesson for none of the devices the learner
+has (`notForMine`): after lesson 23 on a laptop, 25 comes next, not the phone-only 24. A lesson
+under way is never passed over, and when only such lessons are left, one of them still comes.
 
 **Left out.** Asking on home or before "Start here": the first thing a newcomer does stays a
 practice, not a question ([010](#010-the-teaching-loop-not-the-retention-game)). Picking from the

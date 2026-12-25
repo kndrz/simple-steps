@@ -28,7 +28,7 @@ import { loadConfig } from '../../lib/config';
 import { fill, groupsFor, hasCheck, lessonLevelsFor, lessonsFor, startLessonsFor, whereFor } from '../../lib/content';
 import { makeT } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
-import { variantsOf } from '../../lib/progress/devices';
+import { forEveryDevice, variantsOf } from '../../lib/progress/devices';
 import { ticksOf } from '../../lib/schema';
 import { jsonForScript } from '../../lib/safe-json';
 import { firstTry, hasStartQuestion } from '../../lib/start';
@@ -63,6 +63,7 @@ const data = jsonForScript(
     title: fill(l.data.title, l.lang, l.source),
     steps: l.data.steps.length,
     variants: variantsOf(l.data),
+    ...(l.data.platforms?.length && !forEveryDevice(l.data.platforms) ? { platforms: l.data.platforms } : {}),
     ticks: ticksOf(l.data),
     check: await hasCheck(l),
     draft: l.data.draft,

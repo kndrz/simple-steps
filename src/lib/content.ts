@@ -36,7 +36,7 @@ import { backFamily, type BackFamily } from './open-link';
 import { localeHref } from './urls';
 import type { Practice } from './practice';
 import type { LessonFacts } from './progress/state';
-import { deviceForNext, sharedStart, variantsOf } from './progress/devices';
+import { deviceForNext, forEveryDevice, sharedStart, variantsOf } from './progress/devices';
 import { ticksOf, type AiStage, type Group, type Lesson, type Level } from './schema';
 
 interface Localized<T> {
@@ -380,7 +380,13 @@ export async function startLessonsFor(lang: string): Promise<(StartLesson & { lo
 
 /** What the browser needs to tell how far a learner is in a lesson (src/lib/progress/state.ts › lessonView). */
 export function lessonFacts(lesson: LocalizedLesson, check = false): LessonFacts {
-  return { steps: variantsOf(lesson.data) ?? lesson.data.steps.length, ticks: ticksOf(lesson.data), ...(check ? { check } : {}) };
+  const { platforms } = lesson.data;
+  return {
+    steps: variantsOf(lesson.data) ?? lesson.data.steps.length,
+    ticks: ticksOf(lesson.data),
+    ...(check ? { check } : {}),
+    ...(platforms?.length && !forEveryDevice(platforms) ? { platforms } : {}),
+  };
 }
 
 /** The lesson has questions at the end (practice.yaml `check:`): its last step leads to them. */

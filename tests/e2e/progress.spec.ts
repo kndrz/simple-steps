@@ -536,7 +536,10 @@ test('a finished lesson that asks the device first says "Done" above the questio
   const variants = JSON.parse((await cover.getAttribute('data-variants')) ?? '{}') as Record<string, number[]>;
   const ticks = JSON.parse((await cover.getAttribute('data-ticks')) ?? '[]') as number[];
   // Finished on one device: its steps seen, its tasks ticked (a step opened first, so the device keeps a record).
-  const [device, own] = Object.entries(variants)[0]!;
+  // On the device the browser reads as (a computer's here; decision 011 asks when read on another kind).
+  const phones = ['android', 'iphone'];
+  const mine = test.info().project.name === 'phone' ? (d: string) => d === 'android' : (d: string) => !phones.includes(d);
+  const [device, own] = Object.entries(variants).find(([d]) => mine(d)) ?? Object.entries(variants)[0]!;
   await page.goto(`lessons/${id}/${device}/${own[0]}/`);
   await expect.poll(async () => (await deviceProgress(page))[id!]?.seenSteps).toEqual([own[0]]);
   await page.evaluate(
@@ -553,9 +556,11 @@ test('a finished lesson that asks the device first says "Done" above the questio
     },
     { k: key, id: id!, own, ticks },
   );
-  // The steps seen tell the device (decision 011): the lesson's page goes on to that device's, which says Done.
+  // When the steps seen tell the device (only it has that list; decision 011), the lesson's page goes
+  // on to that device's, which says Done; when two devices share the list (a Mac and a Chromebook), it asks.
+  const told = !Object.entries(variants).some(([d, l]) => d !== device && JSON.stringify(l) === JSON.stringify(own));
   await page.goto(`lessons/${id}/`);
-  await expect(page).toHaveURL(new RegExp(`lessons/${id}/${device}/$`));
+  await expect(page).toHaveURL(new RegExp(`lessons/${id}/${told ? `${device}/` : ''}$`));
   await expect(page.locator('[data-cover-done]')).toBeVisible();
   // Asked on purpose ("Not your device? Choose another"): Done above the question too.
   await page.goto(`lessons/${id}/#choose`);

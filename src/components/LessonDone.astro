@@ -171,10 +171,11 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
 </Base>
 <script>
   import { $, fmt, must, pageData } from '../lib/client/ui';
-  import { onProgressChange, progressStore, syncInBackground } from '../lib/progress';
+  import { myDevices, onProgressChange, progressStore, syncInBackground } from '../lib/progress';
   import type { LessonProgress } from '../lib/progress/types';
   import { viewHref } from '../lib/progress/devices';
   import type { NextCard } from '../lib/content';
+  import { notForMine } from '../lib/progress/my-device';
   import { type LessonFacts, lessonView, missedTask, nextLessonId } from '../lib/progress/state';
   import { initDetour } from '../scripts/detour';
   import { paintStones } from '../scripts/stones';
@@ -200,7 +201,10 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
         const c = cards.find((x) => x.id === id);
         return id === lesson || (!!c && lessonView(lessons[id], c).status.state === 'finished');
       };
-      const id = nextLessonId(cards, lessons, finished, lesson);
+      // Not for the learner's devices (a phone-only lesson after a laptop's steps): passed over.
+      const mine = myDevices().get(progressStore().activeProfile().id);
+      const skip = (id: string) => notForMine(cards.find((c) => c.id === id)?.platforms, mine, main.dataset.device);
+      const id = nextLessonId(cards, lessons, finished, lesson, skip);
       const key = $<HTMLAnchorElement>('[data-next-lesson]');
       if (id === key.dataset.nextLesson) return;
       const card = cards.find((c) => c.id === id);

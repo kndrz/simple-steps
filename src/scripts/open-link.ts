@@ -12,6 +12,7 @@
  * main key ("I did it, next") takes the amber back (docs/DESIGN.md, "The marker").
  */
 import { type BackFamily, type BackWay, familyOfWay } from '../lib/open-link';
+import { browserDevice } from '../lib/progress/my-device';
 
 /** The device a browser says it runs on: an iPad (tabs at the top, like a computer) counts as a computer. */
 export function familyOf(userAgent: string): BackFamily {
@@ -24,12 +25,13 @@ export function familyOf(userAgent: string): BackFamily {
  * Whose steps a browser follows in a lesson that asks the device first (src/components/DevicePicker.astro):
  * an Android's, an iPhone's or a computer's (`/windows/`, `/mac/` …, one way back). An iPad follows
  * the iPhone's, which the question calls "iPhone or iPad": it says it is a Mac, its touch screen tells
- * it apart (as in src/scripts/detour.ts › platformOf). public/frame-guard.js tells the same.
+ * it apart, as an Android tablet asking for the desktop site (it says Linux) does: browserDevice
+ * (src/lib/progress/my-device.ts), the one reading of it. public/frame-guard.js tells the same.
  */
 export function pathOf(userAgent: string, touchPoints = typeof navigator === 'undefined' ? 0 : navigator.maxTouchPoints): BackFamily {
-  const family = familyOf(userAgent);
-  if (family !== 'computer') return family;
-  return /iPad/.test(userAgent) || (/Macintosh/.test(userAgent) && touchPoints > 1) ? 'iphone' : 'computer';
+  // An Android tablet asking for the desktop site says Linux: its touch screen tells it too (browserDevice).
+  const device = browserDevice(userAgent, touchPoints);
+  return device === 'android' || device === 'iphone' ? device : 'computer';
 }
 
 /**
