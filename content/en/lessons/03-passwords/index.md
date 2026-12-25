@@ -11,6 +11,7 @@ summary: How to make a password that is hard to guess and easy to remember, and 
 minutes: 5
 recipe: stay-safe
 level: everyday
+sensitive: true
 teaches: [strong-password]
 # Facts checked 2026-12-14:
 # - Three random words, long beats complex: UK NCSC, https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words

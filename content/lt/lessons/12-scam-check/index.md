@@ -94,6 +94,7 @@ steps:
       alt: „ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas tekstas, dešiniajame jo krašte apibrėžtas apvalus mygtukas su rodykle.
   - title: Dabar – jūsų žinutė
     kind: do
+    sensitive: false
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Padarykite keistos žinutės ekrano kopiją, be kodų ir slaptažodžių. Tokios neturite? Praleiskite šį žingsnį.
@@ -107,6 +108,7 @@ steps:
     tip: Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
   - title: Dabar – jūsų žinutė
     kind: do
+    sensitive: false
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Padarykite keistos žinutės ekrano kopiją, be kodų ir slaptažodžių. Tokios neturite? Praleiskite šį žingsnį.
@@ -120,6 +122,7 @@ steps:
     tip: Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
   - title: Dabar – jūsų žinutė
     kind: do
+    sensitive: false
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
