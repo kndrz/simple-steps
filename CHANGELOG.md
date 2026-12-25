@@ -8,13 +8,9 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
-- `docs/ux-audit-checklist.md` and `npm run ux:walk`: walk several lessons in a row as a new learner on phones and a
-  laptop, and flag what no single-page check sees (a question asked twice, a next lesson that does not fit the device,
-  a picture that opens cut, anything under the bottom bar, a dead end).
+- Lesson 44 (scan a QR code) read on a computer shows a real QR code to practise on (`practiceCode: true` of a step, `player.practiceCode`): it opens the lesson's next step on the site's own address, so a fork's code points at its own domain. A phone doesn't see it.
 
 ### Changed
-- Home: the "Jump straight in" link above the title (`featured:`) shows only until the learner begins a lesson; after
-  that the big key alone says where to go on (a returning learner saw two ways forward, the top one elsewhere).
 - Under a lesson step the footer starts further down, so its language links no longer sit right under Back / Next.
 - Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
@@ -76,6 +72,7 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- A new lesson brings its new skill itself: `skills: {set-alarm: Set an alarm on the phone}` under `teaches:` in its front matter, in every language. A lesson pull request no longer edits `content/skills.yaml`, the `skills.yaml` name files, the upgrade tables in `scripts/migrations/`, the curriculum test or the README, which no longer counts the lessons.
 - **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
   camera at the code, read the address in the link, and only then open it; a code on a street machine
   that asks for your card is a scam sign. Three steps, three minutes, three check questions. New skill
@@ -105,6 +102,9 @@ forks should read **Changed** and **Removed** before pulling).
   delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
+- Line 3, the cookie line and line 4 under an Open key are never split between rows by Back / Next, on a laptop or
+  a phone: a line that would be split waits whole under the keys (lessons 11, 12, 26, 28 and 38).
+- Lesson 25's last computer step says how to select with the mouse and copy with Ctrl and C, as steps 2 and 3 do.
 - Lessons 26, 28 and 38 on the smallest phone (320×568): the Copy key is in sight above Back / Next again. How to
   paste moved into line 3 under the Open key, and in lesson 38 the address check moved to the tip.
 - Lesson 38 step 2 on a laptop (1366×768): line 3 and the way back fit above Back / Next. The Mac's Cmd key moved to the tip.
