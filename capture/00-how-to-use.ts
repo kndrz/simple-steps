@@ -69,15 +69,16 @@ export default async function capture(cap: Capture) {
 
   // 6. "Stuck?" at the top: only the screen's top right, the key and its arrow, with the step's
   // words hidden. The whole screen, cut around the marks on a phone, started mid-sentence (round 17
-  // and 18 walks). Half as tall as wide, so a phone's window around the marks stays 140px tall.
+  // and 18 walks). The arrow and the ring span nearly the whole width, so a phone shows the picture
+  // whole (no window), and the page moves down only a little: the ring is whole and stays in the
+  // top half, above Back / Next at 320 x 568 (review of #229).
   await open(6);
-  // The page moves down, so the ring around the key is whole and sits in the middle.
   const hide = await page.addStyleTag({
-    content: 'body { padding-top: 3.25rem !important; } .step-text, .player-media, .player-figure { visibility: hidden; }',
+    content: 'body { padding-top: 1rem !important; } .step-text, .player-media, .player-figure { visibility: hidden; }',
   });
   await cap.shot(page, '6', [{ target: page.locator('[data-help-open]'), arrow: 'left' }], {
     scroll: false,
-    area: { x: VIEWPORT.width / 2, y: 0, width: VIEWPORT.width / 2, height: VIEWPORT.width / 4 },
+    area: { x: 455, y: 0, width: VIEWPORT.width - 455, height: 165 },
   });
   await hide.evaluate((tag) => (tag as Element).remove());
 
