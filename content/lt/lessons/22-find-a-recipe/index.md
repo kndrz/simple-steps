@@ -25,7 +25,7 @@ order: 22
 group: internet
 reviewed: 2026-12-24
 title: Raskite receptą internete
-summary: Įrašykite kelis žodžius, praleiskite reklamą ir atverkite tinkamą receptą. Tada – savo paieška.
+summary: Įrašykite kelis žodžius, praleiskite reklamą ir atidarykite tinkamą receptą. Tada – savo paieška.
 minutes: 5
 recipe: how-to
 level: everyday
@@ -34,8 +34,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti google.com**. Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti viską**.
   - 'Į laukelį viduryje parašykite, ko ieškote, pavyzdžiui: **obuolių pyragas be kiaušinių**. Paspauskite paieškos mygtuką.'
-  - Rezultatai su užrašu **Remiama**, prie rezultato ar virš kelių, yra reklamos. Praleiskite juos ir atverkite rezultatą žemiau.
-  - Ne tas? Grįžkite atgal ir atverkite kitą.
+  - Rezultatai su užrašu **Remiama** yra reklamos. Užrašas būna prie rezultato arba virš kelių rezultatų – tada reklamos yra visi po juo. Praleiskite juos ir atidarykite rezultatą žemiau.
+  - Ne tas? Grįžkite atgal ir atidarykite kitą.
 open: https://www.google.com
 explain:
   image: media/shared/explain/market-stalls.svg
@@ -63,36 +63,36 @@ steps:
     kind: do
     open: {url: https://www.google.com, name: Google}
     text: |
-      Nukopijuokite žodžius ir atverkite „Google“.
+      Nukopijuokite žodžius ir atidarykite „Google“.
     prompt: obuolių pyragas be kiaušinių
-    there: Ten įklijuokite (1), spauskite paiešką (2), atverkite receptą be **Remiama**.
+    there: Ten įklijuokite (1), spauskite paiešką (2), atidarykite receptą be **Remiama**.
     image:
       src: media/shared/search/search-both.svg
       alt: 'Telefonas ir kompiuterio naršyklė. Abiejuose 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais. 2 – telefone klavišas su didinamuoju stiklu, kompiuteryje – „Enter“.'
     tip: 'Įklijuoti telefone: palaikykite pirštą laukelyje ir spauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.'
-  - title: Ne tas? Grįžkite ir atverkite kitą
+  - title: Ne tas? Grįžkite ir atidarykite kitą
     kind: do
     only: [android]
     text: |
-      Perbraukite nuo ekrano krašto į vidurį arba spauskite telefono mygtuką „Atgal“. Atverkite kitą receptą ir palyginkite abu.
+      Perbraukite nuo ekrano krašto į vidurį arba spauskite telefono mygtuką „Atgal“. Atidarykite kitą receptą ir palyginkite abu.
     image:
       src: media/shared/search/back-android.svg
       alt: 'Recepto puslapis „Android“ telefone. Apibrėžta rodyklė, kuri perbraukia nuo kairiojo ekrano krašto į vidurį.'
     tip: Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
-  - title: Ne tas? Grįžkite ir atverkite kitą
+  - title: Ne tas? Grįžkite ir atidarykite kitą
     kind: do
     only: [iphone]
     text: |
-      Spauskite ‹ apačioje kairėje. Atverkite kitą receptą ir palyginkite abu.
+      Spauskite ‹ apačioje kairėje. Atidarykite kitą receptą ir palyginkite abu.
     image:
       src: media/shared/search/back-iphone.svg
       alt: 'Recepto puslapis „iPhone“ telefone. Apibrėžtas mygtukas ‹ ekrano apačioje kairėje.'
     tip: Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
-  - title: Ne tas? Grįžkite ir atverkite kitą
+  - title: Ne tas? Grįžkite ir atidarykite kitą
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Spauskite ← viršuje kairėje. Atverkite kitą receptą ir palyginkite abu.
+      Spauskite ← viršuje kairėje. Atidarykite kitą receptą ir palyginkite abu.
     image:
       src: media/shared/search/back-computer.svg
       alt: 'Recepto puslapis kompiuterio naršyklėje. Apibrėžta rodyklė ← viršuje kairėje, prieš adreso eilutę.'
@@ -102,7 +102,7 @@ steps:
     open: {url: https://www.google.com, name: Google}
     text: |
       Parašykite tris dalykus: ko ieškote, kur ir ką norite sužinoti. Pavyzdžiui: „vaistinė Utena darbo laikas“.
-    there: Ten ieškokite savo žodžiais, praleiskite **Remiama** (1) ir atverkite rezultatą žemiau (2).
+    there: Ten ieškokite savo žodžiais, praleiskite **Remiama** (1) ir atidarykite rezultatą žemiau (2).
     image:
       src: media/shared/search/results-phone.svg
       alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.

@@ -37,7 +37,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Press **Open google.com** below. A window about cookies opens first? Press **Reject all**.
   - 'In the field in the middle, type what you are looking for, for example: **apple pie without eggs**. Press the search key.'
-  - Results marked **Sponsored**, on the result or above a group, are ads. Skip them and open a result below.
+  - Results marked **Sponsored** are ads. The label sits on a result or above a group of results – then every result under it is an ad. Skip them and open a result below.
   - Not the right one? Go back and open another.
 open: https://www.google.com
 explain:
