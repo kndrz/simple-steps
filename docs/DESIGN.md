@@ -462,7 +462,8 @@ each step (it reads as praise; the tick, the stones and "Good." are the step's a
 finished by the one rule (every task of the learner's device ticked, `src/lib/progress/state.ts`):
 with a task skipped the page says "You reached the end of the lesson.", without the tick, and where
 "You can now:" stands it says how many tasks are done ("Tasks done: 0 of 5") with a plain key back
-to the first task skipped ("Continue from step 2"); the next lesson stays the one amber key. The
+to the first task skipped ("Continue from step 3", or "Start from step 2" while nothing is ticked: there
+is nothing to continue yet); the next lesson stays the one amber key. The
 page is built that way (the browser's title too) and says "Lesson finished" once its script knows
 the ticks, so without JavaScript it never claims a finish. The last lesson says "This is the last
 lesson, for now.", never that every lesson is finished.

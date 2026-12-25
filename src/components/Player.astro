@@ -98,7 +98,13 @@ const versionsOf = (part: 'text' | 'image' | 'tip'): { way?: BackWay; step: type
     ? [{ way: stepFamily, step }, ...ways.map((w) => ({ way: w, step: stepForWay(step, w) }))]
     : [{ step }];
 const wayAttrs = (way?: BackWay) => (way ? { 'data-step-way': way, 'data-family': stepFamily, hidden: way !== stepFamily } : {});
-const figureFirst = shown && !practice;
+/**
+ * The picture before the words, unless the worked example already stands there: a step for one
+ * device keeps both (lesson 25: the message to copy, and how this device copies it), and two blocks
+ * above the words would push the step's order off a phone's first screen. Its picture then follows
+ * the words, as a Try it step's does.
+ */
+const figureFirst = shown && !practice && !example;
 /**
  * A step to do is ticked by its one key, "Continue", on the way (src/scripts/did-it.ts): no box,
  * no skip. Its words never match an app's own key the step names (tests/unit/nav-words.test.ts).
