@@ -167,7 +167,7 @@ Open `index.md`. The front matter holds everything (see `src/lib/schema.ts` for 
 ```yaml
 id: 13-send-a-photo        # = folder name, same in every language
 status: draft              # draft | review | published
-order: 13                  # place among lessons of the same level (ties: the id)
+order: 13                  # place among lessons of the same level; one lesson per number in a language (npm run lessons:orders)
 group: talk                # the topic: an id from content/<lang>/groups.yaml
 reviewed: 2026-12-14       # optional: the day the facts were last checked (lessons about other companies' apps)
 title: Send a photo
@@ -1250,6 +1250,13 @@ npm run lessons:check -- --lesson 13-send-a-photo
 
 For drafts the errors are listed as reminders. For `published` lessons they fail the gate,
 and the build itself refuses to publish them (so no host can serve a broken lesson).
+
+**Its number among the open pull requests.** Two lessons may not share an `order:` in one language
+(`tests/unit/content.test.ts`), but a pull request's checks see only that branch on top of main: two
+new lessons on one number each pass, and main fails once both are merged (2026-12-25: lessons 49
+and 50 both at 118). `npm run lessons:orders` reads the open pull requests (GitHub CLI, signed in)
+and names each clash with the nearest free numbers. Run it before a lesson pull request merges, and
+give the newer lesson a free number, in every language.
 
 ## 4. Review: pull request
 
