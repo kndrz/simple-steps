@@ -245,17 +245,17 @@ export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWord
  * The hard words (meta.hardWords) a text uses, in the list's order. Words in bold are left out:
  * they are what a screen shows (Chrome's **Share current tab by default**), not ours to change.
  */
+export function hardWordsIn(text: string, hard: HintWords['hard']): HintWords['hard'] {
+  const ours = text.replace(/\*\*[^*]+\*\*/g, ' ');
+  return hard.filter((h) => h.word && wordPattern(h.word).test(ours));
+}
+
 /**
  * The secret words (meta.secretWords) a text names, in the list's order. Bold counts too: **PIN1**
  * on the learner's screen is the very secret.
  */
 export function secretWordsIn(text: string, secret: readonly string[]): string[] {
   return secret.filter((w) => w && wordPattern(w).test(text));
-}
-
-export function hardWordsIn(text: string, hard: HintWords['hard']): HintWords['hard'] {
-  const ours = text.replace(/\*\*[^*]+\*\*/g, ' ');
-  return hard.filter((h) => h.word && wordPattern(h.word).test(ours));
 }
 
 const wordPattern = (w: string) => {
@@ -1613,13 +1613,6 @@ export const sameKey = (a: string, b: string) => a.trim().toLocaleLowerCase() ==
 const STAY_SAFE_TRACK = 'safe';
 
 /**
- * Rule `one-warning` (owner 2026-12-21: "easy lessons, not a hyper paranoid doomsday scenario"):
- * outside the Stay-safe lessons (track `safe`, or recipe `stay-safe`) a learner meets at most one
- * `warning:` in a lesson, counted per device (a step for one device, `only:`, counts on that one).
- * Safety where an action is truly risky is one calm line; anything else goes into the text, a tip,
- * or out (docs/LESSONS.md#simple-first). An error in a published lesson.
- */
-/**
  * Rule `sensitive`: a step to do whose text names a secret (meta.secretWords: a password, a PIN, a
  * code to confirm with, a card) says whether the learner's screen holds one there. `sensitive:
  * true` (on the step or the lesson): "Stuck?" offers a person, never a screenshot for an AI app
@@ -1644,6 +1637,13 @@ function checkSensitive(lesson: Lesson, secret: readonly string[], lang: string,
   }
 }
 
+/**
+ * Rule `one-warning` (owner 2026-12-21: "easy lessons, not a hyper paranoid doomsday scenario"):
+ * outside the Stay-safe lessons (track `safe`, or recipe `stay-safe`) a learner meets at most one
+ * `warning:` in a lesson, counted per device (a step for one device, `only:`, counts on that one).
+ * Safety where an action is truly risky is one calm line; anything else goes into the text, a tip,
+ * or out (docs/LESSONS.md#simple-first). An error in a published lesson.
+ */
 function checkOneWarning(lesson: Lesson, add: Add) {
   if (lesson.group === STAY_SAFE_TRACK || lesson.recipe === 'stay-safe') return;
   for (const device of lesson.platforms?.length ? lesson.platforms : [undefined]) {
