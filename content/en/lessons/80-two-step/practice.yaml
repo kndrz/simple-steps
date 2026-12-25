@@ -1,0 +1,30 @@
+# Check yourself for lesson 80 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real phone.
+check:
+  - question: In the evening, the phone asks whether you're signing in from another city. You aren't. What do you do?
+    answers:
+      - text: Press “Yes” so it stops asking.
+        why: That would let a stranger in. Press “No” and change your password.
+      - text: Press “No” and change my password.
+        right: true
+        why: Someone knows your password, but without your phone they didn't get in.
+      - text: Leave the question unanswered.
+        why: Better to press “No” and change your password.
+  - question: A “bank employee” calls and asks for the code you just got. What do you do?
+    answers:
+      - text: Tell them; they're from the bank.
+        why: The code is a key to your account. A real bank never asks for it.
+      - text: Don't tell them, and hang up.
+        right: true
+        why: Never tell anyone the code, whoever calls.
+      - text: Tell them only half the code.
+        why: Even part of it helps a scammer. Don't tell it at all.
+  - question: You lost your phone and need to sign in to your email. What helps?
+    answers:
+      - text: The backup codes kept at home.
+        right: true
+        why: One code lets you in instead of the phone.
+      - text: A new password, without the phone.
+        why: The second step needs the phone or a backup code.
+      - text: Calling a friend to ask.
+        why: Your friend doesn't know your codes. The backup codes help.
