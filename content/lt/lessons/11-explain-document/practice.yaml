@@ -7,11 +7,11 @@ check:
       src: media/shared/chatgpt/phone-answer.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
     answers:
-      - text: 'Paklausiu: „Ar tikrai?“'
+      - text: 'Paklausiu: „Ar tikrai?“ Jei DI patvirtins, tikiu.'
         why: DI gali tiesiog sutikti su jumis. Galioja tai, kas parašyta pačioje sutartyje.
-      - text: Patikiu.
+      - text: Patikiu. DI sutartį perskaitė visą.
         why: DI gali suklysti arba ką nors praleisti. Susiraskite tą punktą sutartyje.
-      - text: Paklausiu, kuriame punkte tai parašyta, ir tą punktą susirandu sutartyje.
+      - text: Paklausiu, kuriame punkte tai parašyta, ir randu jį sutartyje.
         right: true
         why: Žinodami punkto numerį, jį rasite per minutę ir perskaitysite patys.
   - question: Ketinate pasirašyti būsto paskolos sutartį. DI joje nieko blogo nerado. Ką darote?

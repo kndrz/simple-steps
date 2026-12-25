@@ -32,10 +32,10 @@ check:
       src: media/shared/ai-basics/agent-trick.svg
       alt: A web page with one hidden line marked in red. A dotted red arrow leads from it to the agent's pointer. Next to it is a warning triangle.
     answers:
-      - text: Press the stop button, the square. Then check what it has done.
+      - text: Press stop, the square, then check what it did.
         right: true
         why: What it has done stays done. So stop it first, then look.
       - text: Let it finish. It knows the way.
         why: A web page can trick an agent. Stop it when something looks strange.
-      - text: Let it finish, then undo what it did.
+      - text: Let it finish, then undo whatever it did.
         why: A purchase or a sent form may not be easy to undo. Press the square now.
