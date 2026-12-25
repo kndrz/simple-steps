@@ -67,7 +67,9 @@ too), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-l
 3. **Your own** case: one case, one short preparation line, then the Do block. No second or third
    case ("no message? call?"): the rest waits in **Stuck?**.
 4. **Test**: `check:` in practice.yaml, 2 or 3 questions that each give a new example to judge, never
-   "which button did the lesson name". Every answer has its why. The last step's key opens the test;
+   "which button did the lesson name". Every answer has its why. No answer gives itself away: the
+   right one is not much longer than the wrong ones, nor the only one with a key in **bold** (a hint
+   of `lessons:check`); the page mixes the order itself. The last step's key opens the test;
    the test's one key, **Finish the lesson**, ends it. No `own:` on the done page.
 
 One key on every step: **Continue** (the last: **Finish**). The amber walks the Do block: Copy,
@@ -222,7 +224,9 @@ steps:
   (`SITE_SCREENS` in src/lib/links.ts), so the lesson keeps its own tab, as with an Open key.
   When a key there opens another of the site's pages in that tab, the step after it says the
   tab's new title, `inTab: Save my progress`, so the way-back lines name the tab the learner sees
-  (lesson 2 step 4). Don't link to another lesson (`lesson:`) in the middle of a task: the link
+  (lesson 2 step 4). The same goes for another site's tab: an Open key to a search page from which
+  the learner opens the real page says that page's name on the first step there, `inTab: clinic`
+  (en lesson 32 step 3), not "the Google tab"; short, like `name:`, so the line under the title fits. Don't link to another lesson (`lesson:`) in the middle of a task: the link
   replaces the lesson's tab; name the lesson in words instead, “Create an email address” (rule
   `link-mid-task`: from the first step that sends the learner out to each device's last step).
   Nothing is locked, so a step never leaves its "how" to another lesson ("open Notepad, as in the

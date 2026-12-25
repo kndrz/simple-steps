@@ -2,8 +2,9 @@
  * Static mode (no backend): My progress, the printable card and restoring from its QR link.
  * Runs on any fork's build (texts come from the default locale's strings).
  */
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { config, finishGuide, goOnFrom, guideStepsToDo, root, t } from './helpers';
+import { builtPages, config, finishGuide, goOnFrom, guideStepsToDo, root, t } from './helpers';
 
 const lesson = `lessons/00-how-to-use/`;
 const key = `${config.siteId}:progress:v1`;
@@ -516,4 +517,45 @@ test('the card prints on A4 without header, footer or buttons', async ({ page })
   // The code comes first on paper, so a long list of lessons never pushes it off the first sheet.
   const top = async (selector: string) => (await page.locator(selector).boundingBox())!.y;
   expect(await top('[data-qr]')).toBeLessThan(await top('[data-card-lessons]'));
+});
+
+test('a finished lesson that asks the device first says "Done" above the question, and its list card agrees (walkthrough round 8, lessons 33 and 34)', async ({
+  page,
+}) => {
+  // A lesson whose own page asks the device (lesson 0, say, asks only on the step that differs).
+  const asks = (id: string) => readFileSync(`dist/lessons/${id}/index.html`, 'utf8').includes('data-device-choices');
+  const id = builtPages()
+    .map((p) => p.match(/^lessons\/([^/]+)\/$/)?.[1])
+    .find((l): l is string => !!l && asks(l));
+  test.skip(!id, 'no lesson asks the device first');
+  await page.goto(`lessons/${id}/`);
+  await expect(page.locator('[data-device-choices]')).toBeVisible();
+  await expect(page.locator('[data-cover-done]')).toBeHidden();
+  const cover = page.locator('[data-cover]');
+  const variants = JSON.parse((await cover.getAttribute('data-variants')) ?? '{}') as Record<string, number[]>;
+  const ticks = JSON.parse((await cover.getAttribute('data-ticks')) ?? '[]') as number[];
+  // Finished on one device: its steps seen, its tasks ticked (a step opened first, so the device keeps a record).
+  const [device, own] = Object.entries(variants)[0]!;
+  await page.goto(`lessons/${id}/${device}/${own[0]}/`);
+  await expect.poll(async () => (await deviceProgress(page))[id!]?.seenSteps).toEqual([own[0]]);
+  await page.evaluate(
+    ({ k, id, own, ticks }) => {
+      const state = JSON.parse(localStorage.getItem(k)!);
+      const day = '2026-12-01T10:00:00.000Z';
+      state.progress[state.activeProfileId].lessons[id] = {
+        seenSteps: own,
+        doneSteps: ticks.filter((n) => own.includes(n)),
+        finishedAt: day,
+        updatedAt: day,
+      };
+      localStorage.setItem(k, JSON.stringify(state));
+    },
+    { k: key, id: id!, own, ticks },
+  );
+  await page.goto(`lessons/${id}/`);
+  await expect(page.locator('[data-cover-done]')).toHaveText(t('lessons.done'));
+  await expect(page.locator('[data-cover-done]')).toBeVisible();
+  await expect(page.locator('[data-device-choices]')).toBeVisible();
+  await page.goto('lessons/');
+  await expect(page.locator(`[data-lesson-id="${id}"] [data-done]`)).toBeVisible();
 });
