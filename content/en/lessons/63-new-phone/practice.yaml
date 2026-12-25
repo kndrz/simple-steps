@@ -14,13 +14,13 @@ check:
       - text: I leave both side by side, charging.
         right: true
         why: The phones finish by themselves. What matters is that they stay close and don’t run flat.
-      - text: I take the old one, the new one will wait.
-        why: Parted phones stop the move. Leave them side by side.
+      - text: I take the old one. The new one will wait.
+        why: If the phones are apart, the move stops. Leave them side by side.
       - text: I switch off the new one and start again tomorrow.
         why: A waste of the work so far; let it finish. Leave both on the charger.
   - question: Everything has moved. When do you wipe the old phone?
     answers:
-      - text: In a few weeks, once all is surely there.
+      - text: In a few weeks, once I'm sure.
         right: true
         why: Sometimes you miss something later. The old phone is your backup.
       - text: At once, so nobody can use it.

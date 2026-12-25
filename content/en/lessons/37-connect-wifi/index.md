@@ -31,14 +31,14 @@ teaches: [connect-wifi]
 platforms: [android, iphone]
 short:
   - At home, the network's name and password are often on a sticker on the router (the internet box). As a guest, ask your hosts.
-  - On an Android phone, open **Settings**, press the magnifier, type Wi-Fi and press the first line **Wi-Fi**.
+  - On an Android phone, open **Settings**, press the magnifying glass, type Wi-Fi and press the first line **Wi-Fi**.
   - On an iPhone, open **Settings** and press **Wi-Fi**.
   - Press the network's name and type the password.
   - A Wi-Fi sign, a few curved lines, at the top of the screen? Then you are connected. Next time, the phone connects by itself.
 steps:
   - title: Find the name and password
     kind: read
-    text: Look on the sticker on your router (the internet box). The name (1) is often marked “SSID” or “WLAN”, the password (2) “Password” or “Key”. As a guest, ask your hosts.
+    text: Look at the sticker on your router (the internet box). The name (1) is often marked “SSID” or “WLAN”, the password (2) “Password” or “Key”. As a guest, ask your hosts.
     image:
       src: media/shared/wifi/router-label.svg
       alt: 'A router with two aerials, and its sticker enlarged. 1: the line with the Wi-Fi sign, the network name. 2: the line with a key sign, the password.'
@@ -47,11 +47,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open **Settings** and press the magnifier (1). Type Wi-Fi and press the first line **Wi-Fi** (2).
+    text: Open **Settings** and press the magnifying glass (1). Type Wi-Fi and press the first line **Wi-Fi** (2).
     image:
       src: media/shared/wifi/android-open.svg
-      alt: 'Two phones. 1: at the top of Settings, the search box with a magnifier, circled. 2: in the search results, the line with the Wi-Fi sign, circled.'
-      marked: [magnifier, Wi-Fi]
+      alt: 'Two phones. 1: at the top of Settings, the search box with a magnifying glass, circled. 2: in the search results, the line with the Wi-Fi sign, circled.'
+      marked: [magnifying glass, Wi-Fi]
       unmarked: {Settings: earlier}
     tip: Wi-Fi is off? Turn on the switch at the top of the list.
   - title: Open the Wi-Fi list
@@ -81,10 +81,11 @@ steps:
     sensitive: true
     only: [iphone]
     away: true
-    text: Press your network (1), the same name as on the sticker. A lock next to it means it needs a password. Type it (2) and press Join at the top right (3).
+    text: Press your network (1), the same name as on the sticker. A lock next to it means it needs a password. Type it (2) and press **Join** at the top right (3).
     image:
       src: media/shared/wifi/iphone-join.svg
       alt: 'Two iPhone screens. 1: in the list of networks, the first network with a lock sign, circled. 2: the password box, circled. 3: the word at the top right, circled.'
+      marked: [Join]
     tip: It does not connect? Type the password again. Capital and small letters are not the same.
   - title: Look for the sign
     kind: do

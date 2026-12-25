@@ -35,7 +35,7 @@ short:
   - On an iPhone, open **Settings**, press your name, **iCloud**, **Photos** and switch on **Sync this iPhone**.
   - The first time, the photos take a few hours to upload. Leave the phone on Wi-Fi and on the charger.
   - On a new phone, sign in to the same account, and the photos come back.
-  - A photo deleted on the phone also goes from the backup.
+  - A photo deleted on the phone also disappears from the backup.
 steps:
   - title: How a backup works
     kind: read
@@ -89,7 +89,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Press the back arrow until you see your photos. Press your profile picture or letter (1). Next to the cloud (2), it says done, or how many are left? The backup works.
+    text: Press the back arrow until you see your photos. Press your profile picture or letter (1). Does it say done next to the cloud (2), or how many are left? The backup works.
     image:
       src: media/shared/backup/android-done.svg
       alt: 'Two phones with Google Photos. 1: the profile picture at the top right, circled. 2: in the window that opens, the line with a cloud and a tick, circled.'
@@ -98,7 +98,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: 'Open **Photos**, press **Collections** (1), then the circle with your picture or initials at the top right (2). Under your name it says done, or how many are left? Either way it worked: the backup is on.'
+    text: 'Open **Photos**, press **Collections** (1), then the circle with your picture or initials at the top right (2). Does it say done under your name, or how many are left? Either way it worked: the backup is on.'
     image:
       src: media/shared/backup/iphone-done.svg
       alt: 'Two iPhone screens with photos. 1: at the bottom, the second tab, circled. 2: on the next screen, your picture at the top right, circled.'
@@ -106,6 +106,6 @@ steps:
       unmarked: {Photos: earlier}
     tip: 'The copies upload while the phone is on Wi-Fi. Look again in a few hours: it will say done.'
 ---
-A photo deleted on the phone also goes from the backup. One deleted by mistake can still be brought back for 30 days.
+A photo deleted on the phone also disappears from the backup. One deleted by mistake can still be brought back for 30 days.
 
 On a new phone, sign in to the same Google or Apple account: the photos come back by themselves.

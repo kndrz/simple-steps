@@ -62,7 +62,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: No menu? Tap the box once, then hold your finger on it again.
+    tip: No menu? Press the box once, then hold your finger on it again.
   - title: Add your photo
     kind: do
     only: [android]
@@ -70,13 +70,13 @@ steps:
     text: |
       Photograph the whole text. Cover ID numbers with a finger.
 
-      Copy the question below and open ChatGPT. There, paste it, press **+** (1), **Photos** (2), the photo and the arrow.
+      Copy the question below and open ChatGPT. There, paste it, press **+** (1), **Photos** (2), choose the photo, then press the arrow.
     prompt: Translate this into English and explain in plain words what it means.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
-    tip: AI may misread text photographed on a slant.
+    tip: AI may misread text photographed at an angle.
   - title: Add your photo
     kind: do
     only: [iphone]
@@ -84,13 +84,13 @@ steps:
     text: |
       Photograph the whole text. Cover ID numbers with a finger.
 
-      Copy the question below and open ChatGPT. There, paste it, press **+** (1), **Photo Library** (2), the photo and the arrow.
+      Copy the question below and open ChatGPT. There, paste it, press **+** (1), **Photo Library** (2), choose the photo, then press the arrow.
     prompt: Translate this into English and explain in plain words what it means.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
       marked: [+, Photo Library]
-    tip: AI may misread text photographed on a slant.
+    tip: AI may misread text photographed at an angle.
   - title: Ask more
     kind: do
     text: |

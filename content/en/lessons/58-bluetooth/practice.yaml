@@ -24,6 +24,6 @@ check:
         right: true
         why: Many headphones use one of these. If neither works, look at the manual.
       - text: My bank card PIN.
-        why: The headphones do not know it, and it never goes anywhere else. Try 0000 or 1234.
+        why: The headphones do not know it, and your card PIN is for your card only. Try 0000 or 1234.
       - text: The code that unlocks my phone.
         why: The headphones do not know it. Try 0000 or 1234.
