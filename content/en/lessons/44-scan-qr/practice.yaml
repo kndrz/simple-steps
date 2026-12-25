@@ -10,7 +10,7 @@ check:
       - text: I move the phone back so the whole code fits on the screen.
         right: true
         why: The camera reads the code when it sees all of it.
-      - text: I take a photo of the code.
+      - text: I take a photo of the code and send it to myself.
         why: No photo needed. The camera can’t see the whole code, so move the phone back.
       - text: I download a special app.
         why: On most phones the camera reads codes by itself. Just move the phone back.

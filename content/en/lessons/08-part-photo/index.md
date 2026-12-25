@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: "30dcfa6ffd07", practice: "6ea7d82eb181"}
+translatedFrom: {lang: lt, source: "cf809eb06266", practice: "6ea7d82eb181"}
 order: 8
 group: work
 reviewed: 2026-12-24
@@ -76,10 +76,9 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a close photo of the error code or the label. Add the brand to the question.
-      Do not repair gas or electrics yourself. Call a technician.
+      Take a close photo of the error code or the label. Never repair gas or electrics yourself.
     prompt: What is this and what does it mean? What can I check myself?
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo, paste the question, then press the arrow.
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo, paste the question, add the brand, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'

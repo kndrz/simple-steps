@@ -131,6 +131,15 @@ function write(list: Detour[]) {
   }
 }
 
+/**
+ * Back on this page by a detour's key back (cameBack), whichever script ran first: initDetour ends
+ * the detour and marks the page, before that the list still says so. The device question then stays
+ * where the learner came back to (src/scripts/my-device.ts), with its "You are back" line.
+ */
+export function cameBackHere(): boolean {
+  return document.documentElement.hasAttribute('data-detour-came-back') || cameBack(read(), location.pathname) !== undefined;
+}
+
 /** A key back to the step: arriving there by it ends the detour. */
 function onBack(link: HTMLAnchorElement) {
   link.addEventListener('click', () => write(markBack(read())));
@@ -161,6 +170,7 @@ export function initDetour(root: ParentNode = document) {
   const kept = read();
   const home = cameBack(kept, location.pathname);
   // The line for how they left: `data-detour-home` alone is the step's own key's, "help" the one of "Stuck?".
+  if (home) document.documentElement.setAttribute('data-detour-came-back', home);
   if (home)
     for (const note of root.querySelectorAll<HTMLElement>('[data-detour-home]')) note.hidden = (note.dataset.detourHome || 'step') !== home;
   const list = detoursOn(kept, location.pathname, here);
