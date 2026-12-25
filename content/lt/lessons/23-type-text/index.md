@@ -59,7 +59,7 @@ steps:
     image:
       src: media/shared/basics/keyboard-keys.svg
       alt: 'Telefono klaviatūra, jos apačia padidinta. 1 – rodyklė aukštyn, 2 – ilgasis tarpo klavišas, 3 – rodyklė su kryželiu.'
-    tip: Kompiuteryje rodyklė aukštyn vadinasi „Shift“. Laikykite ją nuspaudę ir paspauskite raidę. Trynimo klavišas – „Backspace“, virš „Enter“.
+    tip: Visos raidės tapo didžiosios? Rodyklę aukštyn paspaudėte du kartus – paspauskite ją dar kartą. Kompiuteryje trynimo klavišas „Backspace“ yra virš „Enter“.
   - title: Atsidarykite užrašų programėlę
     kind: do
     only: [android, iphone]

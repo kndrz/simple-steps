@@ -62,7 +62,7 @@ steps:
     image:
       src: media/shared/basics/keyboard-keys.svg
       alt: 'A phone keyboard, its lower part enlarged. 1 is the arrow pointing up, 2 the long space key, 3 the arrow with a cross.'
-    tip: On a computer, the arrow pointing up is called Shift. Hold it down and press the letter. The delete key is Backspace, above Enter.
+    tip: All letters are capitals now? You pressed the arrow pointing up twice: press it once more. On a computer, Backspace is above Enter.
   - title: Open the notes app
     kind: do
     only: [android, iphone]
