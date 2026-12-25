@@ -42,7 +42,7 @@ const how = ai?.lesson !== from.slug ? ai?.lesson : undefined;
  * screenshot first" would go round in a circle: there the AI gets a question in words, and asks
  * which phone or computer they have.
  */
-const noShot = ai !== undefined && how === undefined;
+const noShot = ai?.lesson === from.slug;
 ---
 <section id="help" class="help" aria-labelledby="help-title" data-help lang={lang}>
   <h2 id="help-title" tabindex="-1">{t('help.title')}</h2>
