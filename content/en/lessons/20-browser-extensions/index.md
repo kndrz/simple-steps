@@ -36,7 +36,7 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: "a12aa3e8e9fb", practice: "b0bdc83f71a2"}
+translatedFrom: {lang: lt, source: "d282c5342901", practice: "b0bdc83f71a2"}
 unverified: "Edge's words (Get, Allow, Add extension, Extensions, More actions, Remove from Microsoft Edge, Remove) come from Microsoft's help page (read 2026-12-22), not a real Edge screen; Chrome's words were read on the live store, Google's help pages and Chromium's string files"
 order: 20
 group: internet
@@ -89,7 +89,7 @@ steps:
     text: |
       Press **Open chromewebstore.google.com**: the Chrome Web Store opens in a new tab. A window about cookies? Press **Reject all**.
 
-      Edge uses this store too. Never add extensions from an advert or an email.
+      In Edge, you can use this store too. Never add extensions from an advert or an email.
     image:
       src: third-party/en/20-browser-extensions/3.webp
       alt: A browser bar with the address chromewebstore.google.com, circled. Under it is the front page of the Chrome Web Store.
@@ -101,7 +101,7 @@ steps:
   - title: Look at who made it
     kind: do
     text: |
-      Search the store for “translate” and press Google Translate. On its page, under the name, you see who offers it.
+      Search the store for “translate”, press Enter and open Google Translate. Under its name, you see who offers it.
 
       The maker should be a company you know, not a name nobody knows. A tick badge next to the maker means that Google has checked who the maker is.
     image:
@@ -114,7 +114,7 @@ steps:
     text: |
       Look at the stars and the number of users. Press the line under the stars that ends with **ratings**.
 
-      At **Sort by**, choose **Lowest to highest rating**. Read a few of the worst reviews.
+      Above the reviews, press **Sort by** and choose **Lowest to highest rating**. Read a few of the worst reviews.
     image:
       src: third-party/en/20-browser-extensions/5.webp
       alt: The same page of the extension. The line with the stars, the number of users and the year of the latest update is circled. An arrow points at the link “ratings” under the stars.
@@ -125,7 +125,7 @@ steps:
   - title: Read what it asks for
     kind: do
     text: |
-      Press **Add to Chrome** (in Edge: **Get**, then **Allow** if asked). A window lists what the extension can do.
+      Press **Add to Chrome**. In Edge, press **Get**, then **Allow** if it asks. A window lists what the extension can do.
 
       The biggest is **Read and change all your data on all websites** (1): it sees everything. Too much, or not sure? Press **Cancel** (2): nothing is added. Fine with it? Press **Add extension** (3).
     image:
@@ -149,7 +149,7 @@ steps:
     text: |
       You added nothing? Press **Continue**.
 
-      At the top right, press the button with a puzzle piece, **Extensions** (1). In the list, press the pin next to the extension's name (2). In Edge the sign may look different.
+      At the top right, press the button with a puzzle piece, called **Extensions** (1). In the list, press the pin next to the extension's name (2). In Edge the sign may look different.
     image:
       src: media/shared/browser/extension-pin.svg
       alt: The puzzle button at the top right, circled and marked 1. In the list under it, the pin next to the first extension is circled and marked 2.

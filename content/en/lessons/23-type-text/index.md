@@ -10,11 +10,11 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "9b5be2a0f6af", practice: "74938fa99645"}
+translatedFrom: {lang: lt, source: "aac6e39f23ed", practice: "74938fa99645"}
 order: 23
 group: device
 title: Type in a box
-summary: Press a box, type a few words, fix a mistake. Practise first on a copy of a messages app.
+summary: Press a box, type a few words, fix a mistake. Practise first on a sample messages app.
 minutes: 5
 recipe: how-to
 practiceFirst: true
@@ -36,10 +36,10 @@ explain:
     - The blinking line is the tip of your pen. Letters appear there.
     - The delete key is your eraser for a wrong letter.
 steps:
-  - title: Practise on a copy of a messages app
+  - title: Practise on a sample messages app
     kind: do
     text: |
-      Try it right away, on a copy of a messages app.
+      Try it right away, on a sample messages app.
 
       The next steps explain each part.
   - title: The box and the blinking line
@@ -68,7 +68,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Now for real. Find the notes app: its icon looks like a notepad (Keep: a light bulb). Press it.
+      Now on your own phone. Find the notes app: its icon looks like a notepad (Keep: a light bulb). Press it.
 
       No notes app? Open any chat in your messages. Press the box at the bottom where you type.
     image:
@@ -80,7 +80,7 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Now for real. Press the Start button at the bottom of the screen (1). Type Notepad (2), then press Enter.
+      Now on your own computer. Press the Start button at the bottom of the screen (1). Type Notepad (2), then press Enter.
 
       Mac: press Cmd and space, type Notes, then Enter. Cmd and N starts a new note. Chromebook: in your email, start a new message.
     image:
@@ -115,7 +115,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      In your list, press right after a word, so the line blinks there (1).
+      Practise fixing: press right after one word, so the line blinks there (1).
 
       Press the arrow with a cross (2) until the word is gone. Then type it again.
     image:
@@ -126,7 +126,7 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      In your list, click right after a word, so the line blinks there (1).
+      Practise fixing: click right after one word, so the line blinks there (1).
 
       Press Backspace (2) until the word is gone. Then type it again. On a Mac, the key is called delete.
     image:

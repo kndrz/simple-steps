@@ -30,7 +30,7 @@ platforms: [android, iphone, windows, mac]
 short:
   - „Android“ telefone vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.
   - „iPhone“ telefone vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.
-  - „Windows“ kompiuteryje laikykite „Windows“ klavišą ir Shift ir paspauskite S, tada pele apveskite ekraną.
+  - „Windows“ kompiuteryje, laikydami nuspaustus „Windows“ klavišą ir Shift, paspauskite S, tada pele pažymėkite ekrano dalį.
   - „Mac“ kompiuteryje laikykite Control, Shift ir Cmd ir paspauskite 3.
   - Telefone kopija atsiranda nuotraukose. Kompiuteryje ją įklijuokite su Ctrl ir V („Mac“ – Cmd ir V).
 explain:
@@ -74,10 +74,11 @@ steps:
     text: |
       Išbandykite čia pat: padarykite šio puslapio kopiją.
 
-      Laikykite „Windows“ klavišą ir Shift ir paspauskite S (1). Ekranas pritemsta. Laikydami pelės mygtuką, apveskite puslapį (2) ir atleiskite. Kopiją kompiuteris įsimena pats.
+      Laikydami nuspaustus „Windows“ klavišą ir Shift, paspauskite S (1). Ekranas patamsės. Nuspauskite pelės mygtuką viename puslapio kampe ir, neatleisdami, patempkite iki priešingo (2). Kopiją kompiuteris įsimena pats.
     image:
       src: media/shared/basics/screenshot-windows.svg
       alt: 'Klaviatūra ir ekranas. 1 – apibrėžti klavišai S, Shift ir „Windows“ klavišas su keturiais langeliais. 2 – pritemusiame ekrane pele apvestas plotas, jo kampe apibrėžta rodyklė.'
+    tip: Nieko neįvyko? Paspauskite klavišą „Print Screen“ (PrtSc).
   - title: Padarykite ekrano kopiją
     kind: do
     only: [mac]

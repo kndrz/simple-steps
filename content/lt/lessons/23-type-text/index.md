@@ -11,7 +11,7 @@ status: published
 order: 23
 group: device
 title: Rašykite laukelyje
-summary: Paspauskite laukelį, parašykite kelis žodžius, ištaisykite klaidą. Pirmiausia pasipraktikuokite žinučių programėlės kopijoje.
+summary: Paspauskite laukelį, parašykite kelis žodžius, ištaisykite klaidą. Pirmiausia pasipraktikuokite pavyzdinėje žinučių programėlėje.
 minutes: 5
 recipe: how-to
 practiceFirst: true
@@ -33,10 +33,10 @@ explain:
     - Mirksintis brūkšnelis – rašiklio galiukas. Raidės atsiranda ten.
     - Klaidingą raidę ištrina trynimo klavišas, tarsi trintukas.
 steps:
-  - title: Pasipraktikuokite žinučių programėlės kopijoje
+  - title: Pasipraktikuokite pavyzdinėje žinučių programėlėje
     kind: do
     text: |
-      Išbandykite iš karto, žinučių programėlės kopijoje.
+      Išbandykite iš karto, pavyzdinėje žinučių programėlėje.
 
       Kiti žingsniai paaiškins kiekvieną dalį.
   - title: Laukelis ir mirksintis brūkšnelis
@@ -65,7 +65,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Dabar tikrai. Raskite užrašų programėlę – jos piktograma panaši į bloknotą („Keep“ – lemputė). Paspauskite ją.
+      Dabar – savo telefone. Raskite užrašų programėlę – jos piktograma panaši į bloknotą („Keep“ – lemputė). Paspauskite ją.
 
       Jos nėra? Atverkite bet kurį žinučių pokalbį. Paspauskite rašymo laukelį apačioje.
     image:
@@ -77,7 +77,7 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Dabar tikrai. Paspauskite pradžios mygtuką ekrano apačioje (1). Įrašykite „Užrašinė“ arba „Notepad“ (2), tada paspauskite „Enter“.
+      Dabar – savo kompiuteryje. Paspauskite pradžios mygtuką ekrano apačioje (1). Įrašykite „Užrašinė“ arba „Notepad“ (2), tada paspauskite „Enter“.
 
       „Mac“ – paspauskite „Cmd“ ir tarpą, įrašykite „Notes“, tada „Enter“. „Cmd“ ir „N“ – naujas užrašas. „Chromebook“ – el. pašte pradėkite naują laišką.
     image:
@@ -112,7 +112,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Sąraše paspauskite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
+      Pasipraktikuokite taisyti: paspauskite iškart už vieno žodžio, kad brūkšnelis mirksėtų ten (1).
 
       Spauskite rodyklę su kryželiu (2), kol žodis išnyks. Tada parašykite jį iš naujo.
     image:
@@ -123,7 +123,7 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Sąraše spustelėkite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
+      Pasipraktikuokite taisyti: spustelėkite iškart už vieno žodžio, kad brūkšnelis mirksėtų ten (1).
 
       Spauskite „Backspace“ (2), kol žodis išnyks. Tada parašykite jį iš naujo. „Mac“ šis klavišas vadinasi „delete“.
     image:
