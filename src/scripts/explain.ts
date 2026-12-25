@@ -51,6 +51,9 @@ export function initSheets(parts: SheetParts) {
     key.append(...summary.childNodes);
     const holder = document.createElement('p');
     holder.className = details.className;
+    // What the page said of it stays: hidden, and a phone task's mark (src/scripts/open-link.ts hides it on a computer).
+    holder.hidden = details.hidden;
+    if (details.dataset.phoneTask !== undefined) holder.dataset.phoneTask = '';
     holder.append(key);
     details.replaceWith(holder);
     document.body.append(dialog);

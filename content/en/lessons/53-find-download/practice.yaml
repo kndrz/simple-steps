@@ -1,0 +1,29 @@
+# The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
+check:
+  - question: On your bank’s website you pressed “Download statement”. Nothing seemed to happen. Where do you look first?
+    answers:
+      - text: In the “Downloads” folder.
+        right: true
+        why: Downloaded files go there, even when nothing shows on the screen. The newest is at the top.
+      - text: In my email, among the emails I got.
+        why: A downloaded file does not turn up in an email. It stays on your device, in “Downloads”.
+      - text: Nowhere. I press again until it works.
+        why: Pressing many times makes many copies of the same file. First look in “Downloads”.
+  - question: In “Downloads” you see a file that you did not download and do not know. What do you do?
+    answers:
+      - text: I do not open it, and I delete it.
+        right: true
+        why: An unknown file can be a harmful program. It is not worth opening.
+      - text: I open it. Maybe it is a real bill.
+        why: You would know a real bill, because you downloaded it yourself. Do not open a file you do not know.
+      - text: I send it to a friend to check.
+        why: That passes the danger on to your friend. Just delete it.
+  - question: You opened your files app or window. Where do you look for the form you just downloaded?
+    answers:
+      - text: “Downloads”.
+        right: true
+        why: Everything you download goes there. The newest files are most often at the top.
+      - text: “Documents”.
+        why: Downloaded files do not go to Documents by themselves. Look in Downloads.
+      - text: “Photos”.
+        why: That is where your camera’s photos are. The downloaded form is in Downloads.

@@ -1,0 +1,47 @@
+/**
+ * The site's icon as PNG pictures (src/pages/[icon].png.ts), drawn at build time from the logo,
+ * public/favicon.svg, so a fork's own logo gives its own Home screen icons with nothing more to do.
+ *
+ * The drawing uses sharp, which Astro already installs for its own pictures (no new dependency,
+ * as scripts/lib/small-pictures.mjs). Where it could not be installed there are no PNG icons: the
+ * pages then name none, and phones fall back to the SVG logo or a letter tile. The site still works.
+ */
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+
+/**
+ * - apple-touch-icon: the icon an iPhone or iPad puts on its Home screen (180×180). iOS shows no
+ *   transparency (the corners would turn black), so it stands on white; iOS rounds the corners.
+ * - icon-192, icon-512: the web app manifest's icons, for Chrome on Android, which takes no SVG there.
+ */
+export const SITE_ICONS = { 'apple-touch-icon': 180, 'icon-192': 192, 'icon-512': 512 } as const;
+export type SiteIcon = keyof typeof SITE_ICONS;
+
+type Sharp = typeof import('sharp').default;
+
+function loadSharp(): Sharp | null {
+  try {
+    return createRequire(import.meta.url)('sharp') as Sharp;
+  } catch {
+    return null;
+  }
+}
+
+/** Whether this build can draw the PNG icons. */
+export const canDrawIcons = (): boolean => loadSharp() !== null;
+
+/** One icon as a PNG file. */
+export async function drawIcon(name: SiteIcon): Promise<ArrayBuffer> {
+  const sharp = loadSharp();
+  if (!sharp) throw new Error('sharp is not installed');
+  const size = SITE_ICONS[name];
+  // Rendered sharp: the SVG is 64 units wide, so draw it at a density that gives at least the size.
+  let picture = sharp(readFileSync(join(process.cwd(), 'public', 'favicon.svg')), { density: Math.ceil((72 * size) / 64) * 2 }).resize(
+    size,
+    size,
+  );
+  if (name === 'apple-touch-icon') picture = picture.flatten({ background: '#ffffff' });
+  const png = await picture.png().toBuffer();
+  return png.buffer.slice(png.byteOffset, png.byteOffset + png.byteLength) as ArrayBuffer;
+}
