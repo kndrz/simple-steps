@@ -7,14 +7,14 @@ check:
       - text: Pokalbio metu spaudžiu garsumo didinimo mygtuką.
         right: true
         why: Pašnekovo balsas iškart taps garsesnis.
-      - text: Padedu ragelį ir skambinu vėliau.
+      - text: Padedu ragelį ir perskambinu iš tylesnės vietos.
         why: Galima, bet pirma pabandykite pagarsinti.
       - text: Prašau pašnekovo rėkti.
         why: Paprasčiau paspausti garsumo mygtuką.
   - question: Taisote dviratį ir norite kalbėtis laisvomis rankomis. Ką įjungiate?
     answers:
       - text: Tylųjį režimą.
-        why: Tada nieko negirdėsite.
+        why: Jis tik nutildo skambėjimą ir pranešimus. Telefoną vis tiek reikia laikyti prie ausies.
       - text: Garsiakalbį.
         right: true
         why: Telefoną galite padėti šalia ir kalbėtis.
@@ -28,4 +28,4 @@ check:
         why: Šalia sėdintys vis tiek išgirs.
       - text: Ne, laikau telefoną prie ausies.
         right: true
-        why: Asmeninius pokalbius girdite tik jūs.
+        why: Taip pokalbį girdite tik jūs.
