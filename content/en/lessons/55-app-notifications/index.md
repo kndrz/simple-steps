@@ -15,7 +15,7 @@ status: published
 order: 128
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "950b5506e4c3", practice: "0c5b569302e7"}
+translatedFrom: {lang: lt, source: "9fadbb3893c7", practice: "1e6f49f5c3c0"}
 title: Turn off an app's pushy notifications
 summary: A shop or a game keeps buzzing? Turn off that one app's notifications, and calls and messages still come as before.
 minutes: 3
@@ -35,7 +35,7 @@ steps:
     text: Shops and games send notifications several times a day. Turn off only the app that bothers you. The app stays on the phone, and calls and messages come as before.
     image:
       src: media/shared/notifications/notifications-idea.svg
-      alt: 'A phone screen full of notifications. Beside it, a crossed-out bell.'
+      alt: 'A phone screen full of shop notifications with a shopping bag sign. Beside it, a crossed-out bag.'
   - title: Open the list of notifications
     kind: do
     only: [android]
@@ -46,17 +46,17 @@ steps:
       alt: 'Two phones. 1: in the settings list, the line with a bell is ringed. 2: on the next screen, the first line is ringed.'
       marked: [Notifications, App notifications]
       unmarked: {Settings: device}
-    tip: Can't see the app you want in the list? Press “More” or “All” on that screen.
+    tip: Can't see the app you want in the list? At the top, change “Most recent” to “All apps”.
   - title: Turn off one app
     kind: do
     only: [android]
     away: true
-    text: Find the app that bothers you. Apps that sent something lately are usually near the top. Press the switch beside it (1) so that it turns grey. Leave your bank's switches alone.
+    text: Find the app that bothers you. Apps that sent notifications lately are usually near the top. Press the switch beside it (1) so that it turns grey. Leave your bank's switches alone.
     image:
       src: media/shared/notifications/notifications-off-android.svg
       alt: 'A list of apps with switches. 1: the switch on the second line is ringed; it is off and grey.'
       marked: [switch]
-  - title: Open the app's notifications
+  - title: Open the list of notifications
     kind: do
     only: [iphone]
     away: true
@@ -76,4 +76,4 @@ steps:
       alt: 'An iPhone screen. 1: the switch at the top is ringed. It is off and grey, and nothing is below it.'
       marked: [Allow Notifications]
 ---
-Leave your bank's notifications on. You confirm sign-ins and payments with them. Missing other notifications? Go back to the same place and turn the switch on again. Want the whole phone quiet, in a meeting for example? That's what the phone's silent mode is for.
+Leave your bank's notifications on. You confirm sign-ins and payments with them. Miss that app's notifications after all? Turn its switch back on. Want the whole phone quiet, in a meeting for example? That's what the phone's silent mode is for.

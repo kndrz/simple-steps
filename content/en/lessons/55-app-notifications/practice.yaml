@@ -10,7 +10,7 @@ check:
       - text: I turn off all the phone's notifications.
         why: Then you miss your messages too. One app is enough.
       - text: I put up with it, nothing to be done.
-        why: There is. One switch in Settings, and it's quiet.
+        why: There is something. One switch in Settings, and it's quiet.
   - question: You turned off a game's notifications. What happens to the game?
     answers:
       - text: It is deleted from the phone.
