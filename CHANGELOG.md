@@ -78,9 +78,6 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
-- **Lesson 48, "Update your phone"** (everyday, Android and iPhone): why updates matter, the way to
-  the system update in Settings on each phone, and installing it on the charger; three check questions,
-  one about a fake "your phone is infected" message. Drawings without words in `media/shared/update/`.
 - A new lesson brings its new skill itself: `skills: {set-alarm: Set an alarm on the phone}` under `teaches:` in its front matter, in every language. A lesson pull request no longer edits `content/skills.yaml`, the `skills.yaml` name files, the upgrade tables in `scripts/migrations/`, the curriculum test or the README, which no longer counts the lessons.
 - **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
   camera at the code, read the address in the link, and only then open it; a code on a street machine
