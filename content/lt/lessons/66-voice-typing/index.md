@@ -73,6 +73,6 @@ steps:
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'Užrašas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
-    tip: Telefonas dažnai suklysta su vardais ir pavadinimais. Juos geriau parašykite ranka.
+    tip: Telefonas dažnai klysta rašydamas vardus ir pavadinimus. Juos geriau parašykite ranka.
 ---
 Balsu rašyti galite bet kur, kur yra klaviatūra: žinutėse, laiškuose, paieškoje.

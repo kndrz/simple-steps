@@ -41,7 +41,7 @@ steps:
     text: Atidarykite programėlę „Google Žemėlapiai“. Viršuje dešinėje paspauskite savo apvalią nuotrauką ar raidę (1). Tada paspauskite **Vietovės bendrinimas** (2) ir **Naujas bendrinimas**.
     image:
       src: media/shared/basics/loc-open-android.svg
-      alt: 'Du „Android“ telefonai. 1 – žemėlapio viršuje dešinėje apibrėžta apvali nuotrauka. 2 – atsivėrusiame sąraše apibrėžta eilutė su vietos smeigtuku.'
+      alt: 'Du „Android“ telefonai. 1 – žemėlapio viršuje dešinėje apibrėžta apvali nuotrauka. 2 – atsidariusiame sąraše apibrėžta eilutė su vietos smeigtuku.'
       marked: [Vietovės bendrinimas]
       unmarked: {Naujas bendrinimas: later}
     tip: Programėlė vadinasi „Maps“? Tai ta pati – žemėlapis su spalvotu smeigtuku.
@@ -78,12 +78,12 @@ steps:
   - title: Sustabdykite, kai nebereikia
     kind: do
     away: true
-    text: Atidarykite tą pačią vietą, kur pradėjote, ir paspauskite žmogų. Apačioje paspauskite **Sustabdyti** (1) („iPhone“ – **Stabdyti mano vietos bendrinimą** ir patvirtinkite).
+    text: Grįžkite ten, kur pradėjote, ir paspauskite žmogų. Apačioje paspauskite **Sustabdyti** (1) („iPhone“ – **Stabdyti mano vietos bendrinimą** ir patvirtinkite).
     image:
       src: media/shared/basics/loc-stop.svg
       alt: Žmogaus puslapis telefone. 1 – apačioje apibrėžtas sustabdymo mygtukas.
       marked: [Sustabdyti, Stabdyti mano vietos bendrinimą]
     tip: Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jį ir sustabdykite taip pat.
-    warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamas prašo parodyti, kur esate? Neleiskite.
+    warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamasis prašo parodyti, kur esate? Neleiskite.
 ---
 Žmogus mato jūsų vietą tik tol, kol jūs leidžiate.

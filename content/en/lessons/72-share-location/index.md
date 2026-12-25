@@ -11,7 +11,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/loc-*.svg).
 id: 72-share-location
 status: published
-translatedFrom: {lang: lt, source: "b2d2efdfca4d", practice: "b51b096158df"}
+translatedFrom: {lang: lt, source: "bdf06d4da6f6", practice: "397230c6dd5e"}
 order: 301
 group: device
 reviewed: 2026-12-25
