@@ -28,23 +28,26 @@ export const kindOf = (device: string): Kind => (PHONES.includes(device) ? 'phon
  * The device this page is read on, as far as the browser tells it; undefined when it does not.
  * Only a hint ("It looks like you're reading this on: …") and a tie-breaker between a learner's
  * phone and computer: someone may read about their phone on a computer, so it never picks alone.
- * An iPad asks for the desktop site and says "Macintosh": it has a touch screen, a Mac does not.
+ * A tablet may ask for the desktop site: an iPad then says "Macintosh", an Android tablet "Linux".
+ * Both have a touch screen, which a Mac and a Linux computer do not, so they are read as the tablet
+ * (a Windows laptop with a touch screen still says Windows, a Chromebook CrOS).
  */
 export function browserDevice(userAgent: string, touchPoints = 0): string | undefined {
   if (/iPhone|iPad|iPod/.test(userAgent)) return 'iphone';
   if (/Android/.test(userAgent)) return 'android';
   if (/CrOS/.test(userAgent)) return 'chromebook';
-  if (/Macintosh|Mac OS X/.test(userAgent)) return touchPoints > 1 ? 'iphone' : 'mac';
+  if (/Macintosh|Mac OS X/.test(userAgent)) return touchPoints > 0 ? 'iphone' : 'mac';
   if (/Windows/.test(userAgent)) return 'windows';
+  if (/Linux|X11/.test(userAgent) && touchPoints > 0) return 'android';
   return undefined;
 }
 
 /**
  * Which of `choices` (the devices a lesson has steps for) the learner said they have, or undefined
  * (then the lesson asks). When the lesson has steps for both their phone and their computer (a
- * lesson for every device, lesson 0): the one of the kind this page is read on. Phones always say
- * what they are (Android, iPhone, an iPad by its touch screen), so a browser that says nothing is
- * a computer's: a pick on a phone-only lesson (lesson 27 on a laptop) never takes the laptop's place.
+ * lesson for every device, lesson 0): the one of the kind this page is read on. Phones and tablets
+ * always tell (Android, iPhone, or a touch screen behind a desktop name: browserDevice), so a
+ * browser that tells nothing is a computer's: a pick on a phone-only lesson (lesson 27 on a laptop) never takes the laptop's place.
  */
 export function remembered(mine: MyDevices, choices: readonly string[], reading?: string): string | undefined {
   const fits = [mine.phone, mine.computer].filter((d): d is string => d !== undefined && choices.includes(d));

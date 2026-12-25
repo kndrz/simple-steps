@@ -528,8 +528,8 @@ too: a learner who walked the iPhone's own steps is not asked again. Without Jav
   (the way in, as Start is elsewhere), a heading "Which device do you have?" and one plain link per
   device, stacked in one column, each a big card with the device's full name ("iPhone or iPad").
   Words only, no logos; no amber key, the learner picks. Under the devices, with JavaScript, one
-  line: "We'll remember your answer on this device, so the next lessons won't ask again. You can
-  change it on any lesson." Then a fold, "Not sure which one you have?": how to tell the phones
+  line: "We'll remember your answer on this device, so the next lessons won't ask again. To change
+  it, open any lesson's first page and press "Not your device? Choose another"." Then a fold, "Not sure which one you have?": how to tell the phones
   apart and the computers apart, in a line each, and (with JavaScript) "It looks like you're
   reading this on: Android phone or tablet" when the lesson has that device. The short version follows right under it:
   someone who only came for the answer reads on without choosing.

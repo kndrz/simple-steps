@@ -28,8 +28,18 @@ describe('browserDevice', () => {
     expect(browserDevice('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)')).toBe('mac');
     expect(browserDevice('Mozilla/5.0 (X11; Linux x86_64)')).toBeUndefined();
   });
-  it('an iPad asking for the desktop site says Macintosh, but has a touch screen', () => {
+  it('a tablet asking for the desktop site: an iPad says Macintosh, an Android tablet Linux, both with a touch screen', () => {
     expect(browserDevice('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5)).toBe('iphone');
+    expect(browserDevice('Mozilla/5.0 (X11; Linux x86_64)', 5)).toBe('android');
+    // A touch-screen Windows laptop still says Windows; a Chromebook CrOS.
+    expect(browserDevice('Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 10)).toBe('windows');
+    expect(browserDevice('Mozilla/5.0 (X11; CrOS x86_64 16093.0.0)', 10)).toBe('chromebook');
+  });
+  it("such a tablet keeps its phone steps in a lesson for both, never the computer's", () => {
+    const mine = { phone: 'iphone', computer: 'windows' };
+    const all = ['android', 'iphone', 'windows', 'mac'];
+    expect(remembered(mine, all, browserDevice('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5))).toBe('iphone');
+    expect(remembered({ phone: 'android', computer: 'mac' }, all, browserDevice('Mozilla/5.0 (X11; Linux x86_64)', 5))).toBe('android');
   });
 });
 

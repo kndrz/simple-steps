@@ -349,3 +349,31 @@ test.describe('a laptop learner walks 23, 25, 27 and 31 (laptop journey walk)', 
     await expect(page).toHaveURL(/31-take-screenshot\/windows\/$/);
   });
 });
+
+test.describe('an iPad asking for the desktop site (it says Macintosh, with a touch screen)', () => {
+  test.use({
+    userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15',
+    hasTouch: true,
+  });
+
+  test("a lesson for phones and computers opens the iPhone/iPad steps, not the computer's", async ({ page }) => {
+    test.skip(!builtPages().some((p) => p.endsWith('lessons/31-take-screenshot/')), 'lesson 31 is not in this build');
+    await page.goto('');
+    expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0);
+    await page.evaluate(
+      ([key, progressKey]) => {
+        const state = {
+          version: 1,
+          activeProfileId: 'me',
+          profiles: [{ id: 'me', label: 'smile', createdAt: '2026-12-24T10:00:00Z' }],
+          progress: {},
+        };
+        localStorage.setItem(progressKey, JSON.stringify(state));
+        localStorage.setItem(key, JSON.stringify({ me: { phone: 'iphone', computer: 'mac' } }));
+      },
+      [`${config.siteId}:device:v1`, `${config.siteId}:progress:v1`] as const,
+    );
+    await page.goto('lessons/31-take-screenshot/');
+    await expect(page).toHaveURL(/31-take-screenshot\/iphone\/$/);
+  });
+});
