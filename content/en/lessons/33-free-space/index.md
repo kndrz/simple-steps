@@ -29,7 +29,7 @@
 #   (PhotosUICore), "Delete Video" (PhotoLibraryServices).
 # - The trash on the Storage page (step 5, Android): storage_trash "Trash", storage_trash_dialog_title "Empty
 #   trash?", storage_trash_dialog_confirm "Empty trash" (the same strings.xml). Samsung: "Settings > Device care >
-#   Storage management > Recycle bin" (the same Samsung page about the bin). Makers name it differently, and on
+#   Storage management > Recycle bin" (the same Samsung page about the bin; Samsung Canada says "Trash"), so the tip names both. Makers name it differently, and on
 #   some phones the line opens a list of deleted files, not a window: the tip says both in plain words.
 # - iPhone (step 5): the Recently Deleted album is at the bottom of Collections ("Scroll down, then tap the
 #   Recently Deleted album under Utilities"), it opens with Face ID or Touch ID, and what is deleted from it does
@@ -43,7 +43,7 @@
 # Translating: write the names in bold as your language's phones show them (the two sources above have them).
 id: 33-free-space
 status: published
-translatedFrom: {lang: lt, source: "31960b2e165c", practice: "55370650df36"}
+translatedFrom: {lang: lt, source: "4d7f39f6e5e6", practice: "55370650df36"}
 order: 190
 group: device
 reviewed: 2026-12-24
@@ -166,7 +166,7 @@ steps:
       alt: 'Two Android phones. On the left, 1 is the bottom line with a trash can, circled in the storage list. On the right, a window open over the dimmed page: 2 is its right button, circled.'
       marked: [Trash, Empty trash]
       unmarked: {Settings: earlier, Storage: earlier}
-    tip: 'Enough room already? Skip this step: the videos usually go by themselves after 30 days. A list of deleted files opened? Select them all and delete them.'
+    tip: 'Enough room already? Skip this step: the videos usually go by themselves after 30 days. A list of deleted files opened? Select them all and delete them. On a Samsung phone the line can be called “Recycle bin” or “Trash”.'
   - title: Empty the trash
     kind: do
     only: [iphone]

@@ -44,7 +44,10 @@ const SHOT = 300;
 
 const { data } = readLesson(lang, id);
 const steps = data.steps ?? [];
-const tryStep = existsSync(practiceFile(lang, id)) ? parse(readFileSync(practiceFile(lang, id), 'utf8'))?.try?.step : undefined;
+// One Try it, or a list of them (one per device's step).
+const trySteps = existsSync(practiceFile(lang, id))
+  ? [parse(readFileSync(practiceFile(lang, id), 'utf8'))?.try ?? []].flat().map((t) => t.step)
+  : [];
 
 /**
  * The address of each step. A lesson with steps per device has them under /<device>/; a step for
@@ -60,7 +63,7 @@ const stepPath = (n) => {
 const pages = [
   { label: 'first page', path: localePath(config, lang, 'lessons', id) },
   ...steps.map((s, i) => ({
-    label: `${i + 1} · ${s.kind ?? '?'}${s.kind === 'do' ? ' (tick)' : ''}${tryStep === i + 1 ? ' · Try it' : ''}${s.only ? ` · ${s.only.join(', ')}` : ''}`,
+    label: `${i + 1} · ${s.kind ?? '?'}${s.kind === 'do' ? ' (tick)' : ''}${trySteps.includes(i + 1) ? ' · Try it' : ''}${s.only ? ` · ${s.only.join(', ')}` : ''}`,
     title: s.title,
     path: stepPath(i + 1),
   })),
@@ -181,7 +184,7 @@ try {
     lines.push(
       `## Step ${n} (kind: ${s.kind ?? '?'})`,
       '',
-      `Picture: ${src ? `step-${n}.png` : tryStep === n ? 'none (a practice screen of our own stands here)' : 'none'}`,
+      `Picture: ${src ? `step-${n}.png` : trySteps.includes(n) ? 'none (a practice screen of our own stands here)' : 'none'}`,
       '',
       `**${s.title}**`,
       '',

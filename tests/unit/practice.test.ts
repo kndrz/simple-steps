@@ -1171,7 +1171,10 @@ describe('practice.yaml files', () => {
         expect(problems(data), `${lang}/${id}`).toEqual([]);
         screens.add(data.try.screen);
       }
-      const real = new Set(files.map((f) => parse(readFileSync(f.path, 'utf8')).try?.screen));
+      // A lesson may hold a list of Try its (one per device's step): every one counts.
+      const real = new Set(
+        files.flatMap((f) => [parse(readFileSync(f.path, 'utf8')).try ?? []].flat().map((t: { screen: string }) => t.screen)),
+      );
       // Every screen is tried in a browser: by a real lesson (tests/e2e/practice.spec.ts) or a test lesson.
       for (const screen of SCREENS) expect(real.has(screen) || screens.has(screen), screen).toBe(true);
     });
