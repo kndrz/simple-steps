@@ -12,7 +12,9 @@
 #   atsiras išjungimo slankiklis, jį perbraukti, palaukti 30 sekundžių, tada laikyti šoninį mygtuką, kol atsiras
 #   „Apple“ logotipas. Su pradžios mygtuku – tik šoninis mygtukas.
 # - „iPad“ (https://support.apple.com/101603, skaityta 2026-12-25): tie patys žingsniai, tik vietoj šoninio – viršutinis
-#   mygtukas (su pradžios mygtuku – vien viršutinis). „iPad“ žibintuvėlio neturi (47 pamoka).
+#   mygtukas (su pradžios mygtuku – vien viršutinis). Dauguma „iPad“ žibintuvėlio neturi, „iPad Pro“ turi
+#   (https://support.apple.com/105001; 47 pamoka). Užstrigusi „iPad“ su pradžios mygtuku: laikyti viršutinį ir pradžios
+#   mygtukus kartu, kol atsiras „Apple“ logotipas (https://support.apple.com/101603).
 # - Po paleidimo telefonas prašo kodo, o ne veido ar piršto: todėl primename kodą.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/restart/*.svg).
 id: 56-restart-phone
@@ -68,7 +70,7 @@ steps:
       src: media/shared/restart/restart-hold-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – apibrėžti šoninis mygtukas dešinėje ir garsumo mygtukas kairėje. 2 – viršuje apibrėžtas slankiklis su raudonu apskritimu ir rodykle į dešinę.'
       marked: [slankiklis]
-    tip: Pasigirdo signalas? Atleiskite mygtukus – skambutis neįvyks. Vis tiek prasidėjo? Nepadėkite, pasakykite, kad paskambinote per klaidą. Telefonas su apvaliu mygtuku apačioje? Palaikykite vien šoninį. Ekranas nereaguoja? Greitai paspauskite ir atleiskite garsumo didinimo, tada mažinimo mygtuką, tada laikykite šoninį, kol atsiras „Apple“ logotipas. „iPad“ planšetėje šoninio mygtuko darbą atlieka viršutinis.
+    tip: Pasigirdo signalas? Atleiskite mygtukus – skambutis neįvyks. Vis tiek prasidėjo? Nepadėkite, pasakykite, kad paskambinote per klaidą. Telefonas su apvaliu mygtuku apačioje? Palaikykite vien šoninį. Ekranas nereaguoja? Greitai paspauskite ir atleiskite garsumo didinimo, tada mažinimo mygtuką, tada laikykite šoninį, kol atsiras „Apple“ logotipas. „iPad“ planšetėje šoninio mygtuko darbą atlieka viršutinis; jei ji turi pradžios mygtuką ir nereaguoja – laikykite viršutinį ir pradžios mygtuką kartu, kol atsiras „Apple“ logotipas.
   - title: Įjunkite ir įveskite kodą
     kind: do
     only: [iphone]

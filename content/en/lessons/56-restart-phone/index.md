@@ -66,7 +66,7 @@ steps:
       src: media/shared/restart/restart-hold-iphone.svg
       alt: 'Two iPhone screens. 1: the side button on the right and a volume button on the left are ringed. 2: at the top, a slider with a red circle and an arrow to the right is ringed.'
       marked: [slider]
-    tip: Heard a signal? Let go of the buttons, and no call is made. A call started anyway? Stay on the line and say it was a mistake. Your phone has a round button at the bottom? Hold the side button alone. The screen doesn't react? Quickly press and let go of volume up, then volume down, then hold the side button until the Apple logo appears. On an iPad, the top button does the side button's job.
+    tip: Heard a signal? Let go of the buttons, and no call is made. A call started anyway? Stay on the line and say it was a mistake. Your phone has a round button at the bottom? Hold the side button alone. The screen doesn't react? Quickly press and let go of volume up, then volume down, then hold the side button until the Apple logo appears. On an iPad, the top button does the side button's job; if it has a Home button and doesn't react, hold the top and Home buttons together until the Apple logo appears.
   - title: Turn it on and type your code
     kind: do
     only: [iphone]

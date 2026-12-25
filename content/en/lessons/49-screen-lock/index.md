@@ -79,7 +79,7 @@ steps:
       alt: 'Two iPhone screens. 1: in the Settings list, the line with a face sign, circled. 2: on the next screen, the blue line, circled.'
       marked: [Face ID & Passcode, Turn Passcode On]
       unmarked: {Settings: earlier}
-    tip: A round button at the bottom of your phone, or an iPad whose top button reads your finger? Look for the line **Touch ID & Passcode**.
+    tip: A round button at the bottom of the screen, or an iPad whose top button reads your finger? Look for the line **Touch ID & Passcode**.
   - title: Type the code
     kind: do
     only: [iphone]

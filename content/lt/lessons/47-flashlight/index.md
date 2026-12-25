@@ -56,6 +56,6 @@ steps:
     image:
       src: media/shared/basics/torch-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžtas viršutinis dešinysis ekrano kampas ir rodyklė žemyn. 2 – skydelyje apibrėžtas apvalus mygtukas su žibintuvėlio ženklu.'
-    tip: 'Užrakintame ekrane žibintuvėlio ženklas yra apačioje kairėje: paspauskite jį ir palaikykite. „iPad“ planšetė žibintuvėlio neturi – pasinaudokite telefonu.'
+    tip: 'Užrakintame ekrane žibintuvėlio ženklas yra apačioje kairėje: paspauskite jį ir palaikykite. Dauguma „iPad“ planšečių žibintuvėlio neturi – pasinaudokite telefonu.'
 ---
 Šviesa dega, kol ją išjungsite, ir eikvoja akumuliatorių. Nebereikia? Išjunkite iš karto.

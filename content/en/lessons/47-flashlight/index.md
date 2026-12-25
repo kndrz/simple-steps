@@ -57,6 +57,6 @@ steps:
     image:
       src: media/shared/basics/torch-iphone.svg
       alt: 'Two iPhones. 1: the top right corner of the screen and an arrow down are outlined. 2: in the panel that opened, the round key with a flashlight sign is outlined.'
-    tip: 'On the locked screen, the flashlight sign is at the bottom left: press and hold it. An iPad has no flashlight: use a phone.'
+    tip: 'On the locked screen, the flashlight sign is at the bottom left: press and hold it. Most iPads have no flashlight: use a phone.'
 ---
 The light stays on until you turn it off, and it uses up the battery. Not needed? Turn it off at once.
