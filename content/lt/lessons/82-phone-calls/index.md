@@ -24,7 +24,7 @@ teaches: [phone-call]
 skills: {phone-call: "Paskambinti, atsiliepti ir perskambinti"}
 platforms: [android, iphone]
 short:
-  - Paskambinti – atverkite programėlę „Telefonas“, raskite žmogų ir paspauskite žalią ragelį.
+  - Paskambinti – atidarykite programėlę „Telefonas“, raskite žmogų ir paspauskite žalią ragelį.
   - Skambina jums? Paspauskite ar nubraukite žalią ragelį.
   - Baigti pokalbį – raudonas ragelis.
   - Praleistas skambutis sąraše būna raudonas – paspauskite jį ir perskambinkite.
@@ -32,7 +32,7 @@ steps:
   - title: Paskambinkite
     kind: do
     away: true
-    text: Atverkite programėlę „Telefonas“ (ragelio ženklas) ir adresatus. Paspauskite žmogų (1), tada žalią ragelį (2).
+    text: Atidarykite programėlę „Telefonas“ (ragelio ženklas) ir adresatus. Paspauskite žmogų (1), tada žalią ragelį (2).
     image:
       src: media/shared/call/call-dial.svg
       alt: 'Du telefonai. 1 – adresatų sąraše apibrėžtas vienas žmogus. 2 – jo puslapyje apibrėžtas žalias apvalus ragelis.'
@@ -48,7 +48,7 @@ steps:
   - title: Perskambinkite
     kind: do
     away: true
-    text: Atverkite programėlę „Telefonas“ ir apačioje – naujausius skambučius (1). Praleistas skambutis raudonas (2). Paspauskite jį arba ragelį šalia (3).
+    text: Atidarykite programėlę „Telefonas“ ir apačioje – naujausius skambučius (1). Praleistas skambutis raudonas (2). Paspauskite jį arba ragelį šalia (3).
     image:
       src: media/shared/call/call-missed.svg
       alt: 'Telefonas su skambučių sąrašu. 1 – apačioje apibrėžta skiltis su naujausiais skambučiais. 2 – apibrėžtas raudonas įrašas. 3 – šalia jo apibrėžtas mažas ragelis.'
