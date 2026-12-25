@@ -1,0 +1,30 @@
+# Check yourself for lesson 72 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries it on the real phone.
+check:
+  - question: You're going for a long walk in the woods. Your daughter wants to see where you are. For how long do you share?
+    answers:
+      - text: With no end, so I don't have to think.
+        why: No end means always, after the walk too. Choose only as long as you need.
+      - text: A few hours, for the walk.
+        right: true
+        why: As long as you need. When the time runs out, your location is no longer shown.
+      - text: I don't share; there's no need.
+        why: It's easy to get lost in the woods. Sharing for a few hours is worth it.
+  - question: On social media, a stranger asks you to share your location “for a parcel”. What do you do?
+    answers:
+      - text: Share for an hour; it ends soon.
+        why: In an hour they learn where you live. Don't show strangers your location.
+      - text: Share, but only until the end of the day.
+        why: Don't show a stranger your location at all. A parcel needs no location.
+      - text: I don't share.
+        right: true
+        why: Show your location only to people you trust.
+  - question: You're home again, and your son still sees where you are. What do you do?
+    answers:
+      - text: Delete the maps app.
+        why: Sharing may go on after you delete it. Stop it in the app.
+      - text: Open the sharing and stop it.
+        right: true
+        why: Press the person and the stop key, and your location is no longer shown.
+      - text: Turn the phone off.
+        why: When the phone is on again, your location shows again. Stop the sharing.
