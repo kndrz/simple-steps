@@ -5,7 +5,9 @@
 #   iškart bendrinimo mygtukas), „Scroll down and tap Add to Home Screen“, „Tap Add“
 #   (https://support.apple.com/guide/iphone/iph42ab2f3a7/26/ios/26). Lietuviški žodžiai „Bendrinti“,
 #   „Pridėti prie pagrindinio ekrano“, „Pridėti“ – iš svetainių aprašų (support.churchapps.org/lt, widget-club.com/lt),
-#   ne iš „Apple“ šaltinio ir ne nuo ekrano: todėl unverified.
+#   ne iš „Apple“ šaltinio ir ne nuo ekrano. 2026-12-25 sutikrinta su „Apple“ „iPhone“ vadovu lietuviškai
+#   (https://support.apple.com/lt-lt/guide/iphone/iph42ab2f3a7/ios): „Bendrinti“, „Įtraukti į pradžios ekraną“,
+#   „Redaguoti veiksmus“, „Įtraukti“ – sutampa.
 #   „Įtraukti į pradžios ekraną“, „Įtraukti“ ir „Atidaryti kaip internetinę programą“ – „Apple“ „iPhone“ vadovas lietuviškai, iOS 26 (jungiklis
 #   „Open as Web App“, įjungtas iš pradžių; ženklas tada atsiveria be „Safari“ juostos, su atskira atmintimi,
 #   todėl pažanga nesimatytų: tip liepia jį išjungti).
@@ -14,12 +16,15 @@
 #   „atsivers ši svetainė“, o grįžti – per „Pamokos“.
 # - „Android“ („Chrome“): trys taškai viršuje dešinėje › „Pridėti prie pagrindinio ekrano“ › kartais „Sukurti nuorodą“
 #   arba „Įdiegti“ › „Pridėti“ (support.churchapps.org/lt, widget-club.com/lt; vienas aprašas rašo „Įtraukti į
-#   pagrindinį ekraną“ – tai 2 žingsnio tip). „Google“ lietuviško aprašo nerasta.
+#   pagrindinį ekraną“ – tai 2 žingsnio tip). „Google“ lietuviškas „Chrome“ aprašas (https://support.google.com/chrome/answer/9658361?hl=lt,
+#   skaityta 2026-12-25) rašo „Daugiau“ › „Įdiegti ir sukurti šaukinį“ › „Įdiegti“: tai 2 žingsnio tip, o „Sukurti
+#   nuorodą“ pakeista į „Sukurti šaukinį“ („shortcut“ – „šaukinys“ „Google“ vertime). „Pridėti prie pagrindinio
+#   ekrano“ – vis dar iš svetainių aprašų, „Samsung Internet“ žodžiai spėti.
 # - Praktika – pati ši svetainė (away: none 2–3 žingsniuose), ženklas atveria ją iš pradžios ekrano.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/homescreen/*.svg).
 id: 52-home-screen
 status: published
-unverified: lietuviški meniu žodžiai paimti iš svetainių aprašų, ne nuo tikro ekrano
+unverified: "„iPhone“ žodžiai sutikrinti su „Apple“ vadovu lietuviškai (2026-12-25); „Android“ eilutė „Pridėti prie pagrindinio ekrano“ paimta iš svetainių aprašų („Google“ aprašas rašo „Įdiegti ir sukurti šaukinį“ – tai tip), „Samsung Internet“ žodžiai spėti; nuo tikro ekrano niekas neperskaitė"
 order: 277
 group: device
 reviewed: 2026-12-25
@@ -52,7 +57,7 @@ steps:
       src: media/shared/homescreen/menu-android.svg
       alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsivėrusiame meniu apibrėžta eilutė su telefonu ir pliusu.'
       marked: [Pridėti prie pagrindinio ekrano]
-    tip: Viršuje trijų taškų nėra, o apačioje dešinėje – trys brūkšniai? Paspauskite juos, tada „Pridėti puslapį prie“ ir „Pradžios ekranas“.
+    tip: Tokios eilutės nėra? Paspauskite „Įdiegti ir sukurti šaukinį“, tada „Įdiegti“. Viršuje trijų taškų nėra, o apačioje dešinėje – trys brūkšniai? Paspauskite juos, tada „Pridėti puslapį prie“ ir „Pradžios ekranas“.
   - title: Atidarykite meniu
     kind: do
     only: [iphone]
@@ -67,7 +72,7 @@ steps:
     kind: do
     only: [android]
     away: none
-    text: Jei telefonas paklaus, pasirinkite „Sukurti nuorodą“. Tada paspauskite **Pridėti** (1), o jei paklaus dar kartą – vėl „Pridėti“.
+    text: Jei telefonas paklaus, pasirinkite „Sukurti šaukinį“. Tada paspauskite **Pridėti** (1), o jei paklaus dar kartą – vėl „Pridėti“.
     image:
       src: media/shared/homescreen/add-android.svg
       alt: '„Android“ telefone langelis su svetainės ženklu ir pavadinimu. 1 – apačioje dešinėje apibrėžtas mygtukas. Dešinėje jis padidintas.'
