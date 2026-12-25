@@ -14,7 +14,7 @@ check:
     answers:
       - text: I watch videos on Wi-Fi.
         right: true
-        why: Wi-Fi doesn't use your plan, so data is left for other things.
+        why: Wi-Fi usually doesn't use your plan, so data is left for other things.
       - text: I delete all my photos.
         why: Photos on the phone don't use data. Watch videos on Wi-Fi.
       - text: I restart the phone.
@@ -25,6 +25,6 @@ check:
         why: On Wi-Fi, the phone uses it, not your plan.
       - text: No, it uses the Wi-Fi.
         right: true
-        why: The plan's data is used only without Wi-Fi.
+        why: Usually, yes. Only on very weak Wi-Fi may the phone switch to mobile data.
       - text: Only if the film is long.
-        why: Length doesn't matter; on Wi-Fi the plan isn't used.
+        why: Length doesn't matter; on Wi-Fi the plan usually isn't used.

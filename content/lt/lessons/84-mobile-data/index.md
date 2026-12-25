@@ -6,6 +6,8 @@
 #   krumpliaratis › „Nustatyti įspėjimą dėl duomenų“ / „Nustatyti duomenų limitą“
 #   (https://www.samsung.com/lt/support/mobile-devices/kaip-nustatyti-mobiliuju-duomenu-limita). Kiti „Android“
 #   telefonai – panašiai; todėl žingsnis moko ieškoti nustatymuose.
+# - „iPhone“ skaičiuoja nuo paskutinio „Reset Statistics“, ne nuo plano mėnesio; tikslus – operatoriaus skaičius.
+#   „Wi-Fi Assist“ esant labai silpnam „Wi-Fi“ gali naudoti mobiliuosius duomenis – todėl „paprastai“.
 # - „iPhone“: „Settings“ › „Cellular“ („Mobile Data“); žemiau – programėlės ir jų jungikliai, „Current period“,
 #   „Reset Statistics“ (https://support.apple.com/HT201299). Lietuviško vardo („Mobilusis ryšys“) niekas nepatikrino.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/data/ ir shared/basics/settings-search.svg):
@@ -30,7 +32,7 @@ short:
   - „Android“ nustatymuose ieškokite „Duomenų naudojimas“, „iPhone“ – atidarykite „Mobilusis ryšys“.
   - Viršuje matysite, kiek išnaudota; žemiau – kurios programėlės naudoja daugiausia.
   - „Android“ telefone nusistatykite įspėjimą, „iPhone“ – išjunkite duomenis godžiai programėlei.
-  - Namie junkitės prie „Wi-Fi“ – jis plano nenaudoja.
+  - Namie junkitės prie „Wi-Fi“ – jis paprastai plano nenaudoja.
 steps:
   - title: Atidarykite duomenų naudojimą
     kind: do
@@ -57,7 +59,7 @@ steps:
     image:
       src: media/shared/data/data-usage.svg
       alt: 'Telefonas su duomenų naudojimu. 1 – viršuje apibrėžtas skaičius su juosta. 2 – apibrėžta pirmoji programėlė sąraše.'
-    tip: Kiek duomenų turite plane, rasite operatoriaus programėlėje ar sąskaitoje.
+    tip: Kiek duomenų turite plane, rasite operatoriaus programėlėje ar sąskaitoje. „iPhone“ skaičiuoja nuo paskutinio „Nustatyti statistikos duomenis iš naujo“ sąrašo apačioje. Tikslų mėnesio skaičių rodo operatoriaus programėlė.
   - title: Nusistatykite įspėjimą
     kind: do
     only: [android]

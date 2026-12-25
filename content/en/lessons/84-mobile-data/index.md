@@ -4,6 +4,8 @@
 # Facts (2026-12-25):
 # - Samsung (Android): Settings › Connections › Data usage › Mobile data usage; the gear › Set data warning / Set data
 #   limit (Samsung support). Other Android phones are similar, so the step teaches a settings search.
+# - An iPhone counts from the last Reset Statistics, not from the plan's month; the provider's figure is the true one.
+#   Wi-Fi Assist may use mobile data on very weak Wi-Fi, hence “usually”.
 # - iPhone: Settings › Cellular (Mobile Data); below, the apps and their switches, the current period, Reset
 #   Statistics (https://support.apple.com/HT201299).
 # A fork: take the words from your country's Samsung and Apple help pages.
@@ -13,7 +15,7 @@
 # text is a bar.
 id: 84-mobile-data
 status: published
-translatedFrom: {lang: lt, source: "8bbd0ba5ecf3", practice: "8a9375384680"}
+translatedFrom: {lang: lt, source: "c652a5c7b97b", practice: "f87950636a7b"}
 order: 312
 group: device
 reviewed: 2026-12-25
@@ -30,7 +32,7 @@ short:
   - On Android, search Settings for “Data usage”; on an iPhone, open “Cellular”.
   - At the top you see how much is used; below, which apps use the most.
   - On Android, set a warning; on an iPhone, turn off data for a hungry app.
-  - At home, use Wi-Fi; it doesn't use your plan.
+  - At home, use Wi-Fi; it usually doesn't use your plan.
 steps:
   - title: Open data usage
     kind: do
@@ -57,7 +59,7 @@ steps:
     image:
       src: media/shared/data/data-usage.svg
       alt: 'A phone with data usage. 1, at the top, a number with a bar, outlined. 2, the first app in the list, outlined.'
-    tip: How much data your plan has is in your provider's app or bill.
+    tip: How much data your plan has is in your provider's app or bill. An iPhone counts from the last “Reset Statistics” at the bottom of the list. Your provider's app shows the true month.
   - title: Set a warning
     kind: do
     only: [android]
