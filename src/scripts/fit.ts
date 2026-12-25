@@ -158,7 +158,18 @@ export function showAboveKeys(block: Element) {
   const keys =
     nav && getComputedStyle(nav).position === 'sticky' ? Math.min(nav.getBoundingClientRect().top, window.innerHeight) : window.innerHeight;
   const box = block.getBoundingClientRect();
-  const by = Math.min(box.bottom + AIR - keys, box.top - AIR);
+  // The step's picture right after the block (a phone, placed after the Do block: placePicture),
+  // its marks with it when they fit too: line 3 says "press + (1)" (round 17 walk, lesson 40 step 3
+  // at 360 × 640: line 3 came up after Copy, its picture stayed under the keys). Its zoom key may
+  // stay under the keys; the page scrolls on to it.
+  const media = document.querySelector<HTMLElement>('[data-fit-media]');
+  const picture =
+    media && [...media.querySelectorAll('img, video, .crop')].find((el) => el.getClientRects().length && !el.closest('[hidden]'));
+  const shown = picture?.getBoundingClientRect();
+  const next = media?.getBoundingClientRect();
+  const follows = !!next && !!shown && next.top >= box.bottom - 0.5 && next.top - box.bottom < 48;
+  const bottom = follows && shown.bottom - box.top + 2 * AIR <= keys ? shown.bottom : box.bottom;
+  const by = Math.min(bottom + AIR - keys, box.top - AIR);
   if (by < 1) return;
   const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   window.scrollBy({ top: by, behavior: calm ? 'auto' : 'smooth' });
@@ -482,14 +493,81 @@ export function initFit() {
     blocks.some(
       (block) => block.matches(':is(.player-head, .player-say) :is(.come-back-keys, [data-open])') && block.style.marginTop !== '',
     );
-  const fitAll = (keepPlace = false) => {
+  /**
+   * A picture in the words' column under the step's words, beside a worked example or a Try it on a
+   * laptop or a tablet (Player.astro › player-figure; round 17 walk: lesson 25 step 2's (1) and
+   * lesson 21 step 10's (1) to (5) waited under Back / Next). Where it starts above the keys it
+   * gives way just enough for its zoom key to stand above them, never below its smallest (160px):
+   * smaller than that it waits whole under the keys, as clearCuts leaves it (a Try it's few lines of
+   * room under its words: the practice beside them is the step's first task, the picture is for
+   * the real one after it). A phone places its pictures itself (placePicture).
+   */
+  const figure = document.querySelector<HTMLElement>('.player-body > .player-figure');
+  const fitFigure = () => {
+    if (!figure) return;
+    figure.style.removeProperty('--fit');
+    if (window.matchMedia?.(PHONE).matches) return;
+    const picture = [...figure.querySelectorAll('img, video, .crop')].find((el) => el.getClientRects().length && !el.closest('[hidden]'));
+    if (!picture) return;
+    const box = picture.getBoundingClientRect();
+    const edge = keysTop() - window.scrollY - AIR;
+    const bottom = Math.max(
+      ...[...figure.querySelectorAll('.step-figure > *, .step-video > *')]
+        .filter((el) => el.getClientRects().length)
+        .map((el) => el.getBoundingClientRect().bottom),
+      box.bottom,
+    );
+    if (box.top >= edge || bottom <= edge) return;
+    const most = Math.floor(box.height - (bottom - edge));
+    if (most >= Math.min(minPicture(picture, false), box.height)) figure.style.setProperty('--fit', `${most}px`);
+  };
+
+  const fitOnce = (keepPlace = false) => {
     if (keepPlace) {
       unclear();
       text?.style.removeProperty('padding-top');
     } else placePicture();
     fitPicture();
+    fitFigure();
     clearLinks();
     clearCuts();
+  };
+
+  /**
+   * The step's warning on a phone (lesson 65 step 4 at 320 × 568: its box 410 to 626, the keys at
+   * 497; at that size nearly every warning waited under them, and Next is always in reach). It
+   * stands after the step's words (docs/DESIGN.md: it goes with the action, look round 4). On a
+   * phone whose keys are stuck, when it would not stand whole above them there, it goes right before
+   * the step's words, if it then stands whole above the keys with the words' first line still above
+   * them and the Do block's key not pushed under them; the picture then takes the place left
+   * (placePicture: after the words, or after the Do block). Else it stays after the words: a step's
+   * long warning goes on under the keys as its words do. Never while the page is scrolled.
+   */
+  const warning = text ? document.querySelector<HTMLElement>('.player-say > .note-warning') : null;
+  const warningHome = warning ? { parent: warning.parentElement, next: warning.nextElementSibling } : null;
+  const aboveKeys = (el: Element | null) => !el || el.getBoundingClientRect().bottom + window.scrollY <= keysTop() + 0.5;
+  const warningHomeAgain = () => {
+    if (!warning || !warningHome?.parent || warning.nextElementSibling === warningHome.next) return;
+    warningHome.parent.insertBefore(warning, warningHome.next);
+    player?.classList.remove('is-warning-first');
+    placedFor = '';
+  };
+  const fitAll = (keepPlace = false) => {
+    if (keepPlace || !warning || !text) return fitOnce(keepPlace);
+    warningHomeAgain();
+    fitOnce();
+    if (!stuck() || !window.matchMedia?.(PHONE).matches || aboveKeys(warning)) return;
+    const key = doKey();
+    const keyInSight = key !== null && aboveKeys(key);
+    text.before(warning);
+    player?.classList.add('is-warning-first');
+    placedFor = '';
+    fitOnce();
+    const line = firstLineBottom(text);
+    const fits = aboveKeys(warning) && line !== null && line + window.scrollY + AIR <= keysTop() && (!keyInSight || aboveKeys(doKey()));
+    if (fits) return;
+    warningHomeAgain();
+    fitOnce();
   };
 
   /**
@@ -503,6 +581,7 @@ export function initFit() {
     squeezeRows();
     if (!stuck()) {
       placedFor = '';
+      warningHomeAgain();
       keepingFocus(() => placeAt('late'));
       media?.style.removeProperty('--fit');
       const crop = [...(media?.querySelectorAll<SVGSVGElement>('svg.crop') ?? [])].find((el) => !el.closest('[hidden]'));

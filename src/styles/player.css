@@ -1296,8 +1296,9 @@ main:has(> .player) {
   .player-try {
     position: static;
   }
+  /* --fit: a picture under the words gives way so its zoom key stands above Back / Next (src/scripts/fit.ts › fitFigure). */
   .zoom-link img {
-    max-height: calc(100vh - 14rem);
+    max-height: min(calc(100vh - 14rem), var(--fit, 100vh));
   }
   /* A head across the page (no picture): the come-back card's keys right of its words (look round
      3: two keys half the page wide each). On a Try it step the card is in the words' column, after

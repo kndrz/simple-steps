@@ -905,3 +905,167 @@ test('wide screens show the whole picture, never the phone window', async ({ pag
     await expect(page.locator('.zoom-whole')).toBeHidden();
   }
 });
+
+/**
+ * A step's warning on a small phone (review of PR 209, lesson 65 step 4 at 320 × 568: its box 410 to
+ * 626, the keys at 497; at that size nearly every warning waited under the keys). It stands
+ * whole above Back / Next: after the step's words where it fits there, else right before them
+ * (src/scripts/fit.ts › fitAll). Only a warning too tall for that (with the words' first line under
+ * it, above the keys) stays after the words, as their long text does.
+ */
+const warningSteps = (l: string) =>
+  stepsOf(l).filter((p) => /class="player-say"[\s\S]*note-warning[\s\S]*class="player-body"/.test(readFileSync(html(p), 'utf8')));
+for (const size of [
+  { width: 320, height: 568 },
+  { width: 360, height: 640 },
+]) {
+  for (const l of locales) {
+    test(`phone ${size.width}x${size.height}, ${l}: a step's warning stands whole above Back / Next, before the words when it does not fit after them`, async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== 'phone', 'phone sizes');
+      const paths = warningSteps(l);
+      test.skip(!paths.length, 'no step of this language has a warning');
+      test.setTimeout(timeFor(paths.length));
+      await page.addInitScript((k) => localStorage.setItem(k, 'closed'), cardKey);
+      await page.setViewportSize(size);
+      const misses: string[] = [];
+      let whole = 0;
+      for (const path of paths) {
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+        const found = await page.evaluate(() => {
+          const warning = document.querySelector('.player-say > .note-warning');
+          const text = document.querySelector('.step-text');
+          if (!warning || !text) return null;
+          const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+          const note = warning.getBoundingClientRect();
+          const head = document.querySelector('.player-head')!.getBoundingClientRect().bottom;
+          const first = !!(
+            document.querySelector('.player-say > .note-warning')!.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING
+          );
+          // The words' first line: the first text's first row.
+          const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+          let node = walker.nextNode();
+          while (node && !node.textContent?.trim()) node = walker.nextNode();
+          const range = document.createRange();
+          if (node) range.selectNodeContents(node);
+          const line = node ? range.getClientRects()[0] : undefined;
+          return {
+            keys,
+            top: note.top,
+            bottom: note.bottom,
+            height: note.height,
+            head,
+            first,
+            lineBottom: line?.bottom ?? 0,
+            lineHeight: line?.height ?? 30,
+          };
+        });
+        if (!found) continue;
+        if (found.bottom <= found.keys + 0.5) {
+          whole++;
+          if (found.first && found.lineBottom > found.keys + 0.5)
+            misses.push(
+              `${path}: the warning before the words pushed their first line under the keys (${Math.round(found.lineBottom)}, keys at ${Math.round(found.keys)})`,
+            );
+          continue;
+        }
+        // Not whole: only a warning that could not stand before the words either (its margin 24px, the first line, 8px of air).
+        if (found.first)
+          misses.push(
+            `${path}: the warning before the words, yet cut by the keys (${Math.round(found.top)}-${Math.round(found.bottom)}, keys at ${Math.round(found.keys)})`,
+          );
+        else if (found.head + found.height + 24 + found.lineHeight + 8 <= found.keys)
+          misses.push(
+            `${path}: the warning at ${Math.round(found.top)}-${Math.round(found.bottom)} under the keys at ${Math.round(found.keys)}, though it fits before the words`,
+          );
+      }
+      expect(misses).toEqual([]);
+      // The rule does its work: before it, few warnings stood whole at 320 × 568; now over half (the tallest wait).
+      expect(whole).toBeGreaterThan(paths.length / 2);
+    });
+  }
+}
+
+test('phone 360x640: after Copy on lesson 40 step 3, line 3 and the picture it points at ((1), (2)) stand above Back / Next (round 17 walk)', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'a phone size');
+  const path = 'lessons/40-translate-photo/android/3/';
+  test.skip(!existsSync(html(path)), 'lesson 40 is not built');
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.resolve() } }),
+  );
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto(path);
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('.player-say [data-prompt-copy]').click();
+  await expect(page.locator('.player-say [data-prompt]')).toHaveAttribute('data-state', 'copied');
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  const at = await page.evaluate(() => {
+    const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+    const box = (s: string) => [...document.querySelectorAll(s)].find((el) => el.getClientRects().length)!.getBoundingClientRect();
+    return {
+      keys,
+      open: box('.player-say [data-open]').top,
+      line3: box('.player-say .open-then').bottom,
+      picture: box('[data-fit-media] :is(img, video, .crop)').bottom,
+    };
+  });
+  expect(at.open).toBeGreaterThanOrEqual(0);
+  expect(at.line3).toBeLessThanOrEqual(at.keys + 0.5);
+  expect(at.picture).toBeLessThanOrEqual(at.keys + 0.5);
+});
+
+/**
+ * A laptop, 1366 × 768 (round 17 walk: lesson 25 step 2's (1), lesson 21 step 10's (1) to (5) under
+ * Back / Next): a picture under the step's words (beside a worked example or a Try it) gives way
+ * so its zoom key stands above the keys, when it keeps 160px; else it waits whole under them.
+ */
+test('laptop 1366x768: a picture under the words has its zoom key above Back / Next, or waits whole under them when it would get under 160px', async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'a laptop');
+  const paths = stepsOf(config.defaultLocale).filter((p) =>
+    /class="player-body"[\s\S]*class="player-figure"/.test(readFileSync(html(p), 'utf8')),
+  );
+  expect(paths).toContain('lessons/25-copy-paste/windows/3/');
+  test.setTimeout(timeFor(paths.length));
+  const context = await browser.newContext({ userAgent: agents.computer, viewport: { width: 1366, height: 768 } });
+  const page = await context.newPage();
+  await page.addInitScript((k) => localStorage.setItem(k, 'closed'), cardKey);
+  const misses: string[] = [];
+  for (const path of paths) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    const at = await page.evaluate(() => {
+      const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+      const figure = document.querySelector('.player-body > .player-figure')!;
+      const picture = [...figure.querySelectorAll('img, video')].find((el) => el.getClientRects().length)?.getBoundingClientRect();
+      const zoom = figure.querySelector('.zoom-hint')?.getBoundingClientRect();
+      const text = document.querySelector('.step-text')!.getBoundingClientRect();
+      return {
+        keys,
+        top: picture?.top ?? 0,
+        height: picture?.height ?? 0,
+        zoom: zoom?.bottom ?? picture?.bottom ?? 0,
+        zoomH: zoom?.height ?? 0,
+        after: text.bottom,
+      };
+    });
+    if (!at.height || at.zoom <= at.keys + 0.5) continue;
+    // Under the keys: fine only when wholly under them and the room above them was under 160px of picture.
+    if (at.top < at.keys - 0.5)
+      misses.push(`${path}: the picture ${Math.round(at.top)}-${Math.round(at.zoom)} cut by the keys at ${Math.round(at.keys)}`);
+    else if (at.keys - at.after - at.zoomH - 40 >= 160)
+      misses.push(
+        `${path}: the picture waits under the keys at ${Math.round(at.keys)}, though ${Math.round(at.keys - at.after)}px stood free under the words`,
+      );
+  }
+  await context.close();
+  expect(misses).toEqual([]);
+});

@@ -251,7 +251,15 @@ word next to them is the name.
 - Lesson name, "Step 3 of 8" with the stones under it (one row: fourteen stones fit at 360px), the
   step title, then the picture or video, the text, the warning, the "Help" fold and the "I did it"
   tick. The warning comes right after the text, before "Explain it simply": on a laptop its label
-  is on the first screen (round 4: at 1366 × 768 Back / Next ran through it). Line 3, the cookie
+  is on the first screen (round 4: at 1366 × 768 Back / Next ran through it). On a phone where it
+  would not stand whole above Back / Next there, it goes right before the text, when it then
+  stands whole above them with the text's first line (and the Do block's key) still in sight; the
+  picture takes the place left (after the text, or after the Do block). Too tall even for that, it
+  stays after the text and goes on under the keys as a long text does (review of PR 209: lesson 65
+  step 4's warning at 320 × 568 sat under the keys, and Next is always in reach; `src/scripts/fit.ts`,
+  `tests/e2e/fold.spec.ts`). Of the ways tried, the cleanest: always first would push the text's
+  first line off small phones, and keeping it after the text while shrinking the picture cannot
+  make room for a 200px box at 320px. Line 3, the cookie
   line and line 4 under an Open key are sentences: Back / Next never split one between its rows,
   it is in sight whole or waits whole under them (round 9: a Lithuanian line 3 stopped at
   "…spauskite **Įklijuoti**, tada"; `src/scripts/fit.ts`, `tests/e2e/open.spec.ts`). On a step with a
@@ -280,7 +288,11 @@ word next to them is the name.
   140px), just small enough for its zoom key, the first line and the amber key to fit under it
   (`src/scripts/fit.ts` › placePicture, `tests/e2e/picture.spec.ts`). Neither: it waits after the
   Do block. Tablets, laptops and a page without JavaScript keep the words, the Do block, then the
-  picture. A short phone also sets the
+  picture. On a tablet or laptop a picture under the words (beside a worked example or a Try it)
+  gives way so its zoom key stands above Back / Next while it keeps 160px; with less room it waits
+  whole under them (round 17 walk: lesson 25 step 2; lesson 21 step 10's Try it leaves 130px, and
+  its practice is the first task there). After Copy on a phone, the page brings up the Open key's
+  lines and, when it fits too, the picture right under them (lesson 40 step 3). A short phone also sets the
   parts above the picture closer, the title smaller, and leaves "Step 3 of 8" to the stones (screen
   readers still hear it). The trademark line of a step's picture stands under the step's text, so
   the text starts right under the picture. A step that shows the come-back card (below) has the
