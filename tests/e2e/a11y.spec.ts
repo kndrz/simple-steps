@@ -48,7 +48,9 @@ const wayBack = pages.find(
 const promptStep = pages.find((p) => {
   if (!/^lessons\/[^/]+\/\d+\/$/.test(p)) return false;
   const html = readFileSync(`dist/${p}index.html`, 'utf8');
-  return /class="player-say"[\s\S]*data-prompt-copy[\s\S]*class="player-body"/.test(html) && !/data-prompt-copy[^>]*data-phones-only/.test(html);
+  return (
+    /class="player-say"[\s\S]*data-prompt-copy[\s\S]*class="player-body"/.test(html) && !/data-prompt-copy[^>]*data-phones-only/.test(html)
+  );
 });
 
 /**
