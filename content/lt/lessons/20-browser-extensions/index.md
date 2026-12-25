@@ -128,7 +128,7 @@ steps:
   - title: Perskaitykite, ko jis prašo
     kind: do
     text: |
-      Paspauskite **Prid. į „Chrome“**. „Edge“ – **Gauti**, tada **Leisti**. Lange išvardyta, ką plėtinys galės daryti.
+      Paspauskite **Prid. į „Chrome“**. „Edge“ – **Gauti**, jei paklaus – **Leisti**. Lange išvardyta, ką plėtinys galės daryti.
 
       Plačiausias – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1): jis matys viską. Per daug ar abejojate? Spauskite **Atšaukti** (2): niekas nebus įdiegta. Sutinkate? Spauskite **Pridėti plėtinį** (3).
     image:
