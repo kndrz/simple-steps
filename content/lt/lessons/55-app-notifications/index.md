@@ -39,12 +39,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Telefone atidarykite **Nustatymai**. Paspauskite **Pranešimai** (1), tada **Programų pranešimai** (2).
+    text: Atidarykite telefono nustatymus. Paspauskite **Pranešimai** (1), tada **Programų pranešimai** (2).
     image:
       src: media/shared/notifications/notifications-open-android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – kitame ekrane apibrėžta pirmoji eilutė.'
       marked: [Pranešimai, Programų pranešimai]
-      unmarked: {Nustatymai: device}
     tip: „Samsung“ telefone ši eilutė vadinasi „Programos pranešimai“. Sąraše nematote reikiamos programėlės? Viršuje vietoj „Naujausios“ pasirinkite „Visos programos“.
   - title: Išjunkite vieną programėlę
     kind: do
@@ -59,12 +58,11 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Telefone atidarykite **Nustatymai** ir paspauskite **Pranešimai** (1). Žemiau, skiltyje „Pranešimų stilius“, paspauskite programėlę, kuri jums trukdo (2).
+    text: Atidarykite telefono nustatymus ir paspauskite **Pranešimai** (1). Žemiau, skiltyje „Pranešimų stilius“, paspauskite programėlę, kuri jums trukdo (2).
     image:
       src: media/shared/notifications/notifications-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – programėlių sąraše apibrėžta antroji eilutė.'
       marked: [Pranešimai]
-      unmarked: {Nustatymai: device}
   - title: Išjunkite pranešimus
     kind: do
     only: [iphone]
