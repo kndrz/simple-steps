@@ -36,12 +36,15 @@ const walks = config.locales.flatMap((code) =>
     })),
 );
 /** The first step with words to copy before an Open key (the Do block), in the default language. */
-const doStep = pages.find(
-  (p) =>
-    langOf(p) === config.defaultLocale &&
-    /^lessons\/[^/]+\/\d+\/$/.test(p) &&
-    /class="player-say"[\s\S]*data-prompt-copy[\s\S]*data-open[\s\S]*class="player-body"/.test(readFileSync(`dist/${p}index.html`, 'utf8')),
-);
+const doStep = pages.find((p) => {
+  if (langOf(p) !== config.defaultLocale || !/^lessons\/[^/]+\/\d+\/$/.test(p)) return false;
+  const html = readFileSync(`dist/${p}index.html`, 'utf8');
+  // Not a phone task: its Copy key stays hidden on a computer (src/components/PromptCopy.astro › phonesOnly).
+  return (
+    /class="player-say"[\s\S]*data-prompt-copy[\s\S]*data-open[\s\S]*class="player-body"/.test(html) &&
+    !/data-prompt-copy[^>]*data-phones-only/.test(html)
+  );
+});
 const exampleStep = pages.find(
   (p) => /^lessons\/[^/]+\/\d+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('class="example"'),
 );

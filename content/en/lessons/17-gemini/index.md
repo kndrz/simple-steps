@@ -19,7 +19,7 @@
 # - Pictures: the real page of gemini.google.com before signing in, made by capture/17-gemini.ts in each
 #   language. Step 3's picture still shows the capture's older example question (potatoes, eggs and an
 #   onion) typed in the box: the ring is on the send key.
-translatedFrom: {lang: lt, source: "88eb931ae522", practice: "ae98a23bb65a"}
+translatedFrom: {lang: lt, source: "27ea2d8b3f1e", practice: "ae98a23bb65a"}
 id: 17-gemini
 status: published
 unverified: "the first page, the sign-in key and a question signed out were read live (2026-12-24); what Google's account chooser shows after Sign in comes from Google's help pages; nobody signed in to write this lesson"
@@ -72,7 +72,7 @@ steps:
       credit: Gemini is a trademark of Google LLC.
       marked: [Sign in]
     tip: You can ask without signing in too, but then your chats are not saved. Asked for a password? Type the same one as for Gmail. An offer to pay for a plan? You do not need it.
-  - title: Ask it yourself
+  - title: Ask Gemini
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
     text: |
@@ -84,7 +84,16 @@ steps:
       alt: The Gemini page with a question typed in the field at the bottom. An arrow points at the round button with an arrow at the right end of the field, which is circled.
       credit: Gemini is a trademark of Google LLC.
       marked: [arrow]
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). The answer is too long? Write “Shorter”. Check an important date elsewhere too. Then ask about your own garden.'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). The answer is too long? Write “Shorter”. Check an important date elsewhere too.'
+  - title: Now your question
+    kind: do
+    text: |
+      In the same chat, ask what is on your mind. For example: **How do I clean an oven without chemicals?**
+    image:
+      src: third-party/en/17-gemini/4.webp
+      alt: The Gemini page with a question typed in the field at the bottom. An arrow points at the round button with an arrow at the right end of the field, which is circled.
+      credit: Gemini is a trademark of Google LLC.
+    tip: Typing is awkward? In the box, press the microphone and say your question.
 ---
 Everything here is free. Google also sells paid plans: you do not need one.
 

@@ -23,10 +23,11 @@ export function initPromptCopy(root: ParentNode = document, userAgent = navigato
     if (!box || !words || !label || !status) continue;
     button.hidden = false;
     box.dataset.ready = '';
-    // A lesson for phones only, read on a computer (review of PR 94): the words are copied on the
-    // phone, and a copy here can't reach it. Copy stays plain, Next takes the amber.
+    // A lesson for phones only, read on a computer (review of PR 94; walkthrough round 8, lesson 35
+    // step 2): the words are written on the phone, and a copy here can't reach it. No Copy key, the
+    // words stay to read; Next takes the amber.
     if (family === 'computer' && button.dataset.phonesOnly !== undefined && button.closest('.player-say')) {
-      button.classList.add('button-secondary');
+      button.hidden = true;
       const next = (root as Document | Element).querySelector<HTMLElement>('.player-nav [data-open-first]');
       if (next && !(root as Document | Element).querySelector('.player-say [data-open]')) {
         next.classList.remove('button-secondary');

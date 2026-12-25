@@ -30,8 +30,10 @@ interface Props {
   /** The device of the page's address, when it has one. */
   family?: BackFamily;
   pictures: Partial<Record<BackFamily, WayBackPicture>>;
+  /** A task in a phone's app: read on a computer, no "Show me how" (src/scripts/open-link.ts hides it there). */
+  phoneTask?: boolean;
 }
-const { lang, labelLang, family, pictures } = Astro.props;
+const { lang, labelLang, family, pictures, phoneTask = false } = Astro.props;
 const t = makeT(lang);
 /** A line of the panel, in the page's language, else the default one (as makeT); undefined: none. */
 const line = (key: string) => {
@@ -51,7 +53,7 @@ const ways = kinds.map((w) => {
 const name = (w: BackWay) =>
   w === 'computer' ? deviceList(lang, COMPUTERS) : (line(`wayBack.how.${w}.name`) ?? t(`platforms.${w}.name`));
 ---
-<details class="way-back-how" data-way-back-how>
+<details class="way-back-how" data-way-back-how data-phone-task={phoneTask ? '' : undefined}>
   <summary class="button button-secondary" lang={labelLang}><Undo2 class="icon" />{t('wayBack.how.open')}</summary>
   <div class="way-back-panel" data-way-back-panel data-family={family} lang={labelLang}>
     <h2 class="way-back-title" id="way-back-title" tabindex="-1">{t('wayBack.how.title')}</h2>
