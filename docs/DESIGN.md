@@ -308,9 +308,9 @@ word next to them is the name.
   **Not the Do block** (the step's own action: the way to a skill, Copy, Open with lines 3 and 4,
   the box to paste into, the screenshot to pick): it stays where the words leave it, and a key of
   it cut by Back / Next says "there is more". Moved whole under them it left a screen that looked
-  finished, and learners pressed Next past the task (live review 2026-12-24). On a laptop only, a
-  read line under the Open key (the cookie line, lines 3 and 4) may wait whole under the keys so
-  their edge never runs through its letters; on a phone those lines never move. A key that turns
+  finished, and learners pressed Next past the task (live review 2026-12-24). A read line under the
+  Open key (the cookie line, lines 3 and 4) may wait whole under the keys so their edge never runs
+  through its letters (round 9); after **Copy** it comes back up next to its key. A key that turns
   amber comes into sight: after **Copy** the step scrolls so the Open key, line 3 and line 4 stand
   above Back / Next (`fold.spec.ts` at 320 × 568, 360 × 640 and 412 × 760, also with the text 1.3
   times bigger). Browser Back to a step shows its tick as

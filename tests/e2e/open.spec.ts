@@ -105,13 +105,11 @@ test("every step with open: has its key: the step's url in a new tab, its words 
     const moved = await key.evaluate((a, doBlock) => {
       const block = a.closest<HTMLElement>(doBlock);
       if (!block) return null;
-      // The block or any part of it (review of the player round); a laptop's read lines under the
+      // The block or any part of it (review of the player round); the read lines under the
       // key may wait whole under the keys (src/scripts/fit.ts › DO_LINES).
       return (
         [block, ...block.querySelectorAll<HTMLElement>('*')].find(
-          (b) =>
-            b.style.marginTop &&
-            !(!matchMedia('(max-width: 39.99em)').matches && b.matches('.open-site > :is(.open-cookies, .open-then, .open-back)')),
+          (b) => b.style.marginTop && !b.matches('.open-site > :is(.open-cookies, .open-then, .open-back)'),
         )?.style.marginTop || 'no'
       );
     }, DO_BLOCK);
