@@ -9,6 +9,7 @@ forks should read **Changed** and **Removed** before pulling).
 
 ### Changed
 - Lesson 25 on a computer: the copy step's picture stands under the message, in sight beside the words (it was under Back / Next); the paste step points at this page's own box with a new drawing, not another app's window; "artimam žmogui" / "someone close to you" instead of a father. A step with an example and a picture shows the picture under the example on every screen.
+- Lesson 20 step 8: the drawing rings the three dots it names (1).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
@@ -80,6 +81,8 @@ forks should read **Changed** and **Removed** before pulling).
   editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
 
 ### Fixed
+- **Lesson 37's Android drawings show an Android phone**: the two Wi-Fi pictures for Android had the
+  iPhone's pill-shaped camera; they now have the round camera hole and the Android corners.
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
   **Continue**; the text now names that key. The test of the keys' words knows that a lesson with
   questions ends its last step with Continue.
@@ -1001,7 +1004,7 @@ forks should read **Changed** and **Removed** before pulling).
   screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or
   computer?", which named a computer in lessons for phones only. Forks: `comeBack.title` is gone,
   `comeBack.text` is that one line, and your privacy page names the card by it.
-- **The checks on GitHub run side by side.** Eight jobs share the browser tests (four of them
+- **The checks on GitHub run side by side.** Six jobs share the browser tests (two of them
   the longest file, `refit.spec.ts`) and one runs the rest (`npm run gate:rest`), so a pull request waits about 15 minutes, not 40. The same checks as
   `npm run gate`, and the same **Gate** check at the end. Forks: nothing to do.
 - **Look and feel, round 6.** Round 5's outside review was checked again on the built site: Try it
