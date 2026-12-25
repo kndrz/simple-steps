@@ -99,7 +99,7 @@ steps:
     comeBack: true
     open: https://lt.wikipedia.org
     text: |
-      Skirtukas – vienas atvertas puslapis. Ši pamoka – savo skirtuke.
+      Skirtukas – vienas atidarytas puslapis. Ši pamoka – savo skirtuke.
 
       Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
 
@@ -108,7 +108,7 @@ steps:
       src: media/shared/how-to-use/new-tab-android.svg
       alt: 'Trys „Android“ telefonai. 1: apibrėžtas skirtukų kvadratėlis viršuje dešinėje. 2: pamokos skirtukas su šios svetainės piktograma. 3: kitos svetainės skirtukas su gaubliu. 4: programėlių sąrašas.'
     tip: |
-      Tokį mygtuką rasite daugelyje pamokų. Skirtukais grįšite, kad ir kiek puslapių svetainėje atvertumėte. Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje.
+      Tokį mygtuką rasite daugelyje pamokų. Skirtukais grįšite, kad ir kiek puslapių svetainėje atidarytumėte. Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje.
 
       Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4). Ekrano apačioje trys mygtukai? Programėlių sąrašą atidaro tas, kuris su kvadratu arba trimis brūkšniais.
   - title: Iš pamokos į kitą svetainę ir atgal
@@ -117,7 +117,7 @@ steps:
     comeBack: true
     open: https://lt.wikipedia.org
     text: |
-      Skirtukas – vienas atvertas puslapis. Ši pamoka – savo skirtuke.
+      Skirtukas – vienas atidarytas puslapis. Ši pamoka – savo skirtuke.
 
       Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
 
@@ -135,7 +135,7 @@ steps:
     browsers:
       iphoneOther:
         text: |
-          Skirtukas – vienas atvertas puslapis. Ši pamoka – savo skirtuke.
+          Skirtukas – vienas atidarytas puslapis. Ši pamoka – savo skirtuke.
 
           Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
 
