@@ -1,0 +1,30 @@
+# Check yourself for lesson 69 (docs/LESSONS.md): each question is a new situation. When translating: use your
+# language's own letters, keep the order of answers and right:. No Try it screen: the learner tries their own keyboard.
+check:
+  - question: You need a letter with a mark, like é. How do you get it?
+    answers:
+      - text: Hold e and slide to é.
+        right: true
+        why: A letter you hold shows its versions with marks.
+      - text: Type e; they'll understand.
+        why: Sometimes they will, not always. Hold e and pick é.
+      - text: Press e twice, quickly.
+        why: That types two e's. Hold the letter, don't press it twice.
+  - question: You hold a letter, but no marks appear. What do you do?
+    answers:
+      - text: Hold it longer until they appear.
+        why: If your language isn't on the keyboard, they won't appear. Add your language's keyboard.
+      - text: Add my language's keyboard.
+        right: true
+        why: On your language's keyboard, its letters are under the letter you hold.
+      - text: Install a new app.
+        why: No new app is needed. You add the keyboard in Settings.
+  - question: You have two keyboards, and it types in English again. What do you do?
+    answers:
+      - text: Delete the English keyboard.
+        why: No need. Just switch keyboards.
+      - text: Restart the phone.
+        why: No restart is needed. Hold the space bar or the globe sign.
+      - text: Hold space or the globe; pick mine.
+        right: true
+        why: That switches the keyboard, and the letters with marks come back.
