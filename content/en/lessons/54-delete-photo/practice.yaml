@@ -9,11 +9,11 @@ check:
         why: A deleted photo stays there for 30 days. Bring it back.
       - text: Nothing, it's gone for good.
         why: Not straight away. For 30 days you can still bring it back.
-      - text: I ask them to send it again.
+      - text: I ask someone to send it again.
         why: You can, but look in the trash first.
-  - question: Your phone has ten almost identical photos of a table. Which are worth deleting?
+  - question: Your phone has ten almost identical photos of a sunset. Which are worth deleting?
     answers:
-      - text: All of them, to keep things tidy.
+      - text: All of them, to clean up the phone.
         why: Then none would be left. Keep the best one.
       - text: The blurry and repeated ones.
         right: true
