@@ -25,6 +25,7 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [screen-lock]
+skills: {screen-lock: Užrakinti telefoną PIN kodu}
 platforms: [android, iphone]
 short:
   - „Android“ telefone atidarykite **Nustatymai**, paieškoje parašykite „ekrano užraktas“ ir pasirinkite **PIN kodas**.
@@ -42,14 +43,14 @@ steps:
       - text: Jūsų gimimo metai
         why: Juos lengva sužinoti iš dokumentų ar socialinių tinklų.
         good: false
-      - text: Šeši skaitmenys be jokio rašto ir be datos
+      - text: Šeši atsitiktiniai skaitmenys, ne data
         why: Sunku atspėti, o išmoksite per kelias dienas.
         good: true
   - title: Raskite ekrano užraktą
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „ekrano užraktas“ ir paspauskite pirmąją eilutę (2). Telefonas prašo dabartinio kodo? Užraktas jau yra – kitą žingsnį praleiskite.
+    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „ekrano užraktas“ ir paspauskite pirmąją eilutę (2). Telefonas prašo dabartinio kodo ar piešinio? Užraktas jau yra, naujo nereikia. Du kartus spauskite „Toliau“.
     image:
       src: media/shared/lock/lock-find-android.svg
       alt: 'Du telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su spynos ženklu.'
@@ -72,7 +73,7 @@ steps:
     only: [iphone]
     away: true
     sensitive: false
-    text: Atidarykite **Nustatymai**. Paspauskite **„Face ID“ ir prieigos kodas** (1), tada **Įjungti prieigos kodą** (2). Telefonas prašo dabartinio kodo? Užraktas jau yra – kitą žingsnį praleiskite.
+    text: Atidarykite **Nustatymai**. Paspauskite **„Face ID“ ir prieigos kodas** (1), tada **Įjungti prieigos kodą** (2). Telefonas prašo dabartinio kodo? Užraktas jau yra, naujo nereikia. Du kartus spauskite „Toliau“.
     image:
       src: media/shared/lock/lock-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su veido ženklu. 2 – kitame ekrane apibrėžta mėlyna eilutė.'

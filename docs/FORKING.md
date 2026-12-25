@@ -173,8 +173,8 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    - `groups.yaml`: the topics. Translate, rename, reorder, or add one of your own (a new id, the
      same in every language of your site; a lesson joins it with `group: <id>`). A topic without
      lessons is not shown.
-   - `skills.yaml`: the name of each skill in `content/skills.yaml`, starting with a verb. Add a
-     skill for your own lessons to `content/skills.yaml` and name it in every language.
+   - `skills.yaml`: the name of each skill in `content/skills.yaml`, starting with a verb. A skill
+     of your own lessons goes in the lesson that teaches it (`skills:`, docs/LESSONS.md).
 
    Start each lesson of your own with `npm run new-lesson`: it writes the lesson pattern, See, Do,
    Your own, Test, in lesson 12's shape ([LESSONS.md](LESSONS.md#1-start-npm-run-new-lesson)).

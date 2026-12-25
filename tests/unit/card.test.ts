@@ -67,14 +67,16 @@ describe('progress card QR payload', () => {
   });
 
   it('a card printed before lesson numbers were used still restores', () => {
-    const old = decodeProgress('v1~00-how-to-use=1-4!~01-email=1-3,5,7-8', ids)!;
+    const old = decodeProgress('v1~00-how-to-use=1-4!~01-email=1-3,5,7-8~02-empty=1-3,5,7-8', ids)!;
     expect(old.lessons['00-how-to-use']?.finishedAt).toBeTruthy();
-    expect(old.lessons['01-email']?.seenSteps).toEqual([1, 2, 3, 5, 7, 8]);
+    expect(old.lessons['02-empty']?.seenSteps).toEqual([1, 2, 3, 5, 7, 8]);
+    // Lesson 1 was rewritten whole since (row 2026-12-rework-01, its 8 old steps out): none of them stays.
+    expect(old.lessons['01-email']?.seenSteps).toEqual([]);
   });
 
   it('survives URL encoding and rejects junk', () => {
     expect(decodeProgress(encodeURIComponent('v1~x=1-2!'))!.lessons.x?.seenSteps).toEqual([1, 2]);
-    expect(decodeProgress(encodeURIComponent('v2~1=1-2!'), ids)!.lessons['01-email']?.seenSteps).toEqual([1, 2]);
+    expect(decodeProgress(encodeURIComponent('v2~2=1-2!'), ids)!.lessons['02-empty']?.seenSteps).toEqual([1, 2]);
     const junk = ['', 'v3~x=1', 'v1~X=1', 'v1~x=0', 'v1~x=3-1', 'v1~x=1-9999', 'v1~x', 'v1~x=a', 'v1~f=1-2-3'];
     const junk2 = ['v2~x=1', 'v2~0=0', 'v2~0=3-1', 'v2~0=1-9999', 'v2~0', 'v2~0=a', 'v2~12345=1', 'v2~f=a', 'v2~f=0-10000', 'v2~f=2-1'];
     for (const bad of [...junk, ...junk2]) expect(decodeProgress(bad, ids), bad).toBeNull();
@@ -292,8 +294,9 @@ describe('cards keep the ticks (v3)', () => {
   it('old cards still restore what they hold: v2 and v1 have steps and the end, no ticks', () => {
     const v2 = decodeProgress('v2~5=1-7!~7=1-3!', site, now, tasks)!.lessons;
     // Lesson 5 was rewritten whole since (row 2026-12-rework-05, its 5 old steps out, 4 new in): of
-    // this made-up 7-step history only 6 and 7 stay, behind the new steps; the end stays.
-    expect(v2['05-first-ai-question']).toEqual({ seenSteps: [5, 6], finishedAt: now, updatedAt: now });
+    // this made-up 7-step history only 6 and 7 stay, behind the new steps (and one more behind the
+    // computer's step 3, row 2026-12-computer-05); the end stays.
+    expect(v2['05-first-ai-question']).toEqual({ seenSteps: [6, 7], finishedAt: now, updatedAt: now });
     expect(state(v2['05-first-ai-question'], '05-first-ai-question').state).toBe('end'); // its ticks were never printed
     expect(state(v2['07-family-message'], '07-family-message').state).toBe('finished'); // no tasks: the end is enough
     // A long v2 card's "f=" meant "end reached": no ticks come from it.

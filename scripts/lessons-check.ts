@@ -43,7 +43,7 @@ import {
   type Issue,
 } from '../src/lib/lesson-check.ts';
 import type { z } from 'astro/zod';
-import { type CurriculumLesson, curriculumIssues, type Ladder } from '../src/lib/curriculum.ts';
+import { allSkillNames, allSkills, skillHomeIssues, type CurriculumLesson, curriculumIssues, type Ladder } from '../src/lib/curriculum.ts';
 import { offWordsOf, platformNamesOf, playerKeysOf, stepKeysOf } from '../src/lib/picture-checks.ts';
 import { pictureMarkCount, pictureNumbers } from '../src/lib/picture-numbers.ts';
 import { type Practice, practiceSchema } from '../src/lib/practice.ts';
@@ -165,7 +165,12 @@ function checkCurriculum(root: string, all: Loaded[], langs: string[]): FileIssu
 
   const skillsFile = readYaml(root, 'content/skills.yaml', skillsSchema);
   if (skillsFile.problem) fileError(def, 'content/skills.yaml', skillsFile.problem);
-  const skills = skillsFile.data?.skills ?? [];
+  const shared = skillsFile.data?.skills ?? [];
+  // With the new skills lessons bring in their own skills: (src/lib/curriculum.ts › allSkills).
+  const skills = allSkills(
+    shared,
+    all.flatMap((x) => (x.lesson ? [{ id: x.id, skills: x.lesson.skills }] : [])),
+  );
 
   const own = new Map(
     langs.map((lang) => {
@@ -192,6 +197,13 @@ function checkCurriculum(root: string, all: Loaded[], langs: string[]): FileIssu
     return from && tracks ? { tracks, from } : undefined;
   };
 
+  // One home for each skill a lesson brings, across the languages (src/lib/curriculum.ts › skillHomeIssues).
+  const homes = skillHomeIssues(all.flatMap((x) => (x.lesson ? [{ lang: x.lang, id: x.id, skills: x.lesson.skills }] : [])));
+  for (const h of homes)
+    all
+      .find((x) => x.lang === h.lang && x.id === h.id)
+      ?.issues.push({ rule: 'skill', level: 'error', where: 'skills', message: h.message });
+
   const seen = new Set<string>();
   for (const lang of langs) {
     const ladder = ladderOf(lang);
@@ -213,7 +225,12 @@ function checkCurriculum(root: string, all: Loaded[], langs: string[]): FileIssu
       ladder: ladder.ladder,
       tracks: tracks.tracks,
       skills,
-      names: own.get(lang)?.names,
+      shared,
+      names: (() => {
+        const file = own.get(lang)?.names;
+        const mine = all.filter((x) => x.lang === lang && x.lesson).map((x) => ({ skills: x.lesson?.skills }));
+        return file ? allSkillNames(file, mine) : undefined;
+      })(),
       reference: lang !== def && refLadder && refTracks ? { lang: def, ladder: refLadder.ladder, tracks: refTracks.tracks } : undefined,
       files: {
         levels: `content/${ladder.from}/levels.yaml`,

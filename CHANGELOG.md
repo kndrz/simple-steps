@@ -8,9 +8,16 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
+- Lesson 20 step 8: the drawing rings the three dots it names (1).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
+- An enlarged picture opens whole, fitted to the screen, not at 1.5× cut on both sides; Bigger zooms in from there.
+  The answer cards of a comparison (lesson 34 step 1) each wait whole under Back / Next instead of being cut by them.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
+- Back on the step from "Stuck?" › "How do I take a screenshot?", the step now says what comes next: "You are back.
+  Take a screenshot where you got stuck, then press “Stuck?” at the top again." (new `player.detourHomeHelp`, with
+  `{stuck}` for the key's name). "Use what you just learned" stays for a step's own detour key (beginner walk on main).
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
 - Lessons 12 and 26 read more plainly (beginner walk, round 8). Lesson 12: the sample step says what to do
   first, the own-message step says to skip it when there is no strange message, "call the bank, then the police"
@@ -81,8 +88,19 @@ forks should read **Changed** and **Removed** before pulling).
   strings (docs/TRANSLATING.md, "Numbers and plural forms").
 - docs/TRANSLATING.md: how prompts speak to AI (informal, no gender), keyboard key names, language
   editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
+- A unit test pins the order of the step moves (`tests/unit/step-moves-shipped.test.ts`): it fails when a row that
+  shipped moves or changes, for example when a merge puts a branch's new rows in front of them. A new row's line
+  goes at the end of its list (a row without one still passes, so pull requests that add rows
+  can merge in either order); when a merge conflicts there, main's lines stay first. On a pull request, CI also
+  checks that main's own rows come first, unchanged (`npm run step-moves:order -- --base HEAD^1`). Forks: a row you
+  delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
+- Lessons 26, 28 and 38 on the smallest phone (320×568): the Copy key is in sight above Back / Next again. How to
+  paste moved into line 3 under the Open key, and in lesson 38 the address check moved to the tip.
+- Lesson 38 step 2 on a laptop (1366×768): line 3 and the way back fit above Back / Next. The Mac's Cmd key moved to the tip.
+- **Lesson 37's Android drawings show an Android phone**: the two Wi-Fi pictures for Android had the
+  iPhone's pill-shaped camera; they now have the round camera hole and the Android corners.
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
   **Continue**; the text now names that key. The test of the keys' words knows that a lesson with
   questions ends its last step with Continue.
@@ -190,6 +208,9 @@ forks should read **Changed** and **Removed** before pulling).
   while on another keeps the first way back. Forks: `player.detourDone` now takes `{n}`, and point
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
+### Fixed
+- Short words with a hyphen ("Wi-Fi", "e-mail") no longer break at the hyphen on a phone: an invisible word joiner keeps them whole in titles and text; Copy keys leave it out of the clipboard. Titles and alt text also keep names in quotes („Smart-ID“) and addresses (bankas-lt.example) whole.
+
 ### Added
 - **Lesson 40: words in another language? Take a photo and ask AI** (level Confident, topic Everyday
   life, Android and iPhone). An example (a label from abroad, translated and explained), the learner asks
@@ -219,6 +240,12 @@ forks should read **Changed** and **Removed** before pulling).
   unchanged): on a phone, lesson 0's pictures drop from about 70 KB to about 30 to 45 KB each, and look the same.
 - Every page preloads the font files its own text needs, so on slow mobile data the text no
   longer jumps when the font arrives (build step, no change to the look).
+- A computer's own steps where a phone's did not fit: lesson 5's paste and lesson 11's paste and own
+  contract (click the box, Ctrl and V), lesson 31's "see your screenshot" for Windows and Mac (Ctrl or
+  Cmd and V, with the keys drawn). Lessons 6 and 8 (photograph a letter, a broken thing) are for phones.
+- Every check of lessons 5, 6, 8, 11, 24 and 31 has 3 questions of 3 answers, and the right answer
+  stands in a different place in each question (lessons 25 too).
+- Lesson 24's pictures show a sheet of paper in the camera, the zoom and the photo list (not a flower).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
   backup works, find it (Google Photos or iCloud), switch it on, see that it worked; one calm line that a
   photo deleted on the phone also goes from the backup. **Lesson 37: connect to Wi-Fi** (level Everyday,
@@ -998,7 +1025,7 @@ forks should read **Changed** and **Removed** before pulling).
   screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or
   computer?", which named a computer in lessons for phones only. Forks: `comeBack.title` is gone,
   `comeBack.text` is that one line, and your privacy page names the card by it.
-- **The checks on GitHub run side by side.** Eight jobs share the browser tests (four of them
+- **The checks on GitHub run side by side.** Six jobs share the browser tests (two of them
   the longest file, `refit.spec.ts`) and one runs the rest (`npm run gate:rest`), so a pull request waits about 15 minutes, not 40. The same checks as
   `npm run gate`, and the same **Gate** check at the end. Forks: nothing to do.
 - **Look and feel, round 6.** Round 5's outside review was checked again on the built site: Try it

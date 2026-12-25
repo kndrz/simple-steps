@@ -50,16 +50,12 @@ export function initZoom() {
       img.alt = small?.alt ?? '';
       scroll.setAttribute('aria-label', img.alt);
       openDialog(dialog, link);
-      // Start clearly bigger than the picture in the step: at least one and a half times as wide.
-      // A phone's window around the marks ("Show the whole picture") hides the <img>: it starts whole.
-      const want = (small?.clientWidth ?? 0) * 1.5;
-      const start = LEVELS.findIndex((l) => l * scroll.clientWidth >= want);
+      // Start whole, the picture fitted to the screen (owner on an iPhone, lesson 33: opened wider than
+      // the screen, the phones in the drawing were cut at both sides); Bigger goes on from there.
       level = 0;
       scroll.scrollLeft = 0;
       scroll.scrollTop = 0;
-      apply(start === -1 ? LEVELS.length - 1 : start);
-      scroll.scrollLeft = (scroll.scrollWidth - scroll.clientWidth) / 2;
-      scroll.scrollTop = 0;
+      apply(0);
       close.focus();
     });
   }

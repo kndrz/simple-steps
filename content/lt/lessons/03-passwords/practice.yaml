@@ -1,75 +1,35 @@
-# „Išbandykite čia“ 3-iajai pamokai (docs/LESSONS.md, "Try it").
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Adresas shop.example
-# lieka toks pat. Slaptažodžiai – išgalvoti pavyzdžiai: sudėkite juos iš įprastų jūsų kalbos žodžių,
-# o 2 užduoties trečiame atsakyme palikite raidę, kurios nėra tarp a–z.
-try:
-  step: 2
-  screen: browser
-  words:
-    pages:
-      - id: new-password
-        address: shop.example/sign-up
-        title: Sukurkite slaptažodį
-        lines: [Jo prireiks kaskart prisijungiant.]
-  tasks:
-    - do: choose
-      ask: Kuris iš šių slaptažodžių sudėtas taip, kaip patariama šiame žingsnyje?
-      options:
-        - text: Rasa1975
-        - text: lempa-medis-sriuba-batas
-          right: true
-        - text: qwerty123
-      feedback:
-        right: Keturi tarpusavyje nesusiję žodžiai. Slaptažodis ilgas, bet lengvai įsimenamas.
-        again: Vardas su metais ar greta esantys klaviatūros klavišai atspėjami per kelias sekundes. Ieškokite trijų ar keturių žodžių, sujungtų brūkšneliais.
-        hint: Tas, kuris sudėtas iš keturių žodžių su brūkšneliais tarp jų.
-    - do: choose
-      ask: Svetainė dar prašo didžiosios raidės ir skaičiaus. Kurį rašote?
-      options:
-        - text: Lempa-medis-sriuba-batas7
-          right: true
-        - text: lempa-medis-sriuba-batas
-        - text: Lempa-mėnulis-sriuba-batas7
-      feedback:
-        right: Pirma raidė didžioji, gale skaičius ir jokių lietuviškų raidžių.
-        again: Pirmą raidę parašykite didžiąją, o gale pridėkite skaičių. Rašykite be lietuviškų raidžių (ą, č, ė, š, ž).
-        hint: Ieškokite didžiosios L pradžioje, 7 gale ir jokių lietuviškų raidžių (ą, č, ė, š, ž).
-  done:
-    text: 'Dabar tikrai: sugalvokite tris ar keturis nesusijusius žodžius ir sujunkite juos brūkšneliais.'
-    show: new-password
-
-# „Pasitikrinkite“ (tas pats docs/LESSONS.md skyrius). Verčiant: atsakymų tvarka, right: ir paveikslėlio
-# failas lieka. 1 klausimo išgalvotas slaptažodis – šuns vardas ir metai jūsų kalba.
+# „Pasitikrinkite“ 3-iajai pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda
+# naują atvejį. Verčiant: verskite žodžius, palikite atsakymų tvarką, right: ir paveikslėlio failą. Slaptažodžiai – išgalvoti
+# pavyzdžiai: sudėkite juos iš įprastų jūsų kalbos žodžių, vardo ir metų, komandos ir skaičių.
+# „Try it“ ekrano nėra: slaptažodį mokinys sugalvoja iškart pats.
 check:
-  - question: El. paštui reikia naujo slaptažodžio. Sugalvojate Margis2020 – šuns vardą ir metus. Ar jis geras?
+  - question: Petras kuria slaptažodį el. paštui. Kuris geriausias?
     image:
       src: media/shared/safety/password-page.svg
       alt: 'Kompiuteris ir telefonas, juose myaccount.google.com slaptažodžio puslapis: du laukeliai naujam slaptažodžiui, po jais abiejuose apibrėžtas mygtukas.'
     answers:
-      - text: Ne. Geriau trys ar keturi nesusiję žodžiai iš eilės.
+      - text: arbata-traukinys-pienas-lova
         right: true
-        why: Trumpą slaptažodį programa atspėja greitai, ilgo – ne. Margis2020 – trumpas.
-      - text: Taip. Mano šuns vardo niekas nežino.
-        why: Programos pirmiausia bando vardus ir metus – milijonus per sekundę. Pažinti jūsų šuns joms nereikia.
-      - text: Taip, jei gale pridėsiu šauktuką.
-        why: Jis lieka trumpas, o trumpą atspėja greitai. Svarbiausia – ilgis.
-  - question: El. paštas jau turi stiprų slaptažodį. Bankas irgi prašo slaptažodžio. Kurį naudojate?
+        why: Keturi nesusiję žodžiai – ilgas, sunkiai atspėjamas ir lengvai įsimenamas.
+      - text: Petras1968
+        why: Vardas ir gimimo metai – tai pirmiausia ir bandoma. Atspėti lengva.
+      - text: Zalgiris123
+        why: Mėgstama komanda ir „123“ – atspėti lengva.
+  - question: Parduotuvės svetainė prašo susikurti slaptažodį. Jūsų pašto slaptažodis labai geras. Ką rašote?
     answers:
-      - text: Naują, iš kitų žodžių.
+      - text: Kitą, naują slaptažodį.
         right: true
-        why: Kiekvienai paskyrai – atskiras slaptažodis. Vagis su viena kopija atidarys tik vienas duris.
-      - text: El. pašto. Jis juk stiprus.
-        why: Tada viena pavogta kopija atrakins abu. Sudėkite naują iš kitų žodžių.
-      - text: El. pašto, tik su 2 gale.
-        why: Tai beveik tas pats raktas. Sudėkite naują iš kitų žodžių.
-  - question: Sugalvojote du naujus slaptažodžius. Kur juos laikote?
+        why: Jei parduotuvės slaptažodį pavogs, jūsų paštas liks saugus.
+      - text: Tą patį, juk jis geras.
+        why: Pavogę jį iš parduotuvės, sukčiai bandys ir jūsų paštą. Sugalvokite kitą.
+      - text: Tą patį su skaičiumi gale.
+        why: Toks beveik tas pats, atspėti lengva. Sugalvokite visai kitą.
+  - question: Pametėte sąsiuvinį su slaptažodžiais. Kurį keičiate pirmiausia?
     answers:
-      - text: Sąsiuvinyje namuose, toliau nuo kompiuterio.
+      - text: 'El. pašto: per jį galima pakeisti visus kitus.'
         right: true
-        why: Popieriaus jūsų namuose vagys internete nepasieks. Šalia pažymėkite, kuriai paskyrai kuris skirtas.
-      - text: Ant lapelio, priklijuoto prie ekrano.
-        why: Jį perskaitys kiekvienas praeinantis. Sąsiuvinį laikykite namuose.
-      - text: Nuotraukoje telefone.
-        why: Kas mato jūsų nuotraukas, pamatys ir slaptažodžius. Užsirašykite juos į sąsiuvinį.
-      - text: El. laiške sau.
-        why: Kas pateks į jūsų el. paštą, ras sąrašą čia pat. Geriau sąsiuvinis.
+        why: Kas pateks į jūsų paštą, galės atkurti ir kitų paskyrų slaptažodžius.
+      - text: Orų programėlės.
+        why: Ji mažai svarbi. Pirmiausia – el. paštas, per jį keičiami kiti slaptažodžiai.
+      - text: Jokio, sąsiuvinį kas nors grąžins.
+        why: Nerizikuokite. Pirmiausia pakeiskite el. pašto slaptažodį.
