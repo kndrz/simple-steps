@@ -75,7 +75,7 @@ steps:
     open: {url: https://claude.ai, name: Claude}
     text: |
       The buttons are in English. You need a mobile phone for the code. On a phone, do not press the card “Get the app”.
-    there: There, press **Continue with Google**, choose your account, add your number and the SMS code, then **Verify code**.
+    there: There, press **Continue with Google**, add your number and the SMS code, then **Verify code**.
     image:
       src: media/shared/claude/sign-in.svg
       alt: A browser window with claude.ai in the address bar. On the Claude sign-in page, the top button, for a Google account, is circled. Under it are a field for an email address and a dark button.

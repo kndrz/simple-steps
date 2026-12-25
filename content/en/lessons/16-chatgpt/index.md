@@ -99,7 +99,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Tomorrow this chat is in the list. Try it now. On a phone, the two lines at the top left open the list (1).
-    there: There, choose the pie chat in the list on the left (2), write “And without eggs?” (3) and press the arrow (4).
+    there: There, open the pie chat (2), write “And without eggs?” (3) and press the arrow (4).
     image:
       src: media/shared/chatgpt/history.svg
       alt: Left, a computer. 2 marks a chat in the list on the left, 3 a follow-up typed in the box, not sent, 4 the round button with the arrow. Right, a phone; 1 marks the two lines at the top left.
