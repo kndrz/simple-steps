@@ -6,9 +6,9 @@ check:
     answers:
       - text: Yes. AI can read it.
         why: AI may guess, and a guess may be the wrong part. Take the photo again.
-      - text: Yes, but I zoom in first.
+      - text: Yes, but I zoom in on it first.
         why: Zooming in only makes the blur bigger. Take it again, closer and in more light.
-      - text: No. I take it again, closer and in more light.
+      - text: No. I take it again, closer, in more light.
         right: true
         why: What you cannot read, AI often cannot read either. A sharp photo gives a more exact answer.
   - question: AI gave you the number of the part. What do you do before you order it?
