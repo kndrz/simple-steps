@@ -25,13 +25,14 @@ its source.
 ## Traps: words that look alike
 
 - **Battery saving.** iPhone: **Energijos taupymo režimas** ("taupymo"). Google Android:
-  **Akumuliatoriaus tausojimo priemonė** ("tausojimo"). Samsung's own help says *baterijos taupymo
-  režimas* under **Baterija**. The three words don't swap: someone who types "tausojimo" on an
-  iPhone finds nothing.
+  **Akumuliatoriaus tausojimo priemonė** ("tausojimo"). Samsung: **Energijos taupymas**. The three
+  words don't swap: someone who types "tausojimo" on an iPhone or a Samsung finds nothing.
 - **Contact.** Apple says **adresatas** (**Sukurti naują adresatą**, **Blokuoti adresatą**).
   Google says **kontaktas** (**Kurti naują kontaktą**). Samsung says **adresatas**.
 - **Alarm.** Google Clock's tab is **Signalas**. iPhone Clock's tab is **Žadintuvas**.
-- **Battery.** Google and iPhone: **Akumuliatorius**. Samsung: **Baterija**.
+- **Battery.** **Akumuliatorius** on Google, iPhone and Samsung (Samsung, 2026). An older Samsung
+  page says **Baterija**.
+- **Trash.** Google Settings: **Šiukšliadėžė**. Samsung: **Šiukšlinė**.
 - **Block on iPhone.** iOS 26 uses **Blokuoti adresatą** both for a saved contact and for an
   unknown caller. The confirm button says the same. The older "Blokuoti šį skambintoją" is gone.
 - **Brand names in Lithuanian labels keep their quotes.** iOS writes **„Face ID“ ir prieigos kodas**
@@ -120,14 +121,17 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 ## Samsung (One UI, Lithuanian)
 
 Samsung's Lithuanian help pages (samsung.com/lt/support). They rarely give the One UI version, so
-every row is **medium** at best. Samsung's apps aren't Google's: the Phone, Contacts and Clock words
+a row is **medium** unless the page gives its One UI version. Samsung's apps aren't Google's: the Phone, Contacts and Clock words
 differ.
 
 | lt | en | Where | Source | Confidence |
 |---|---|---|---|---|
 | Nustatymai › Įrenginio priežiūra › Saugykla | Settings › Device care › Storage | Settings | [Samsung lt, 2024-10-01](https://www.samsung.com/lt/support/mobile-devices/why-is-my-phone-slowing-down-and-how-can-i-speed-it-up/) | medium |
-| Nustatymai › Baterija | Settings › Battery | Settings | [Samsung lt, 2025-11-26](https://www.samsung.com/lt/support/mobile-devices/kaip-pailginti-baterijos-veikimo-laika-su-energijos-taupymo-rezimu/) | medium |
-| baterijos taupymo režimas (quick panel tile) | Power saving | quick panel | same page | medium (the tile's exact word isn't quoted) |
+| Nustatymai › Įrenginio priežiūra › Akumuliatorius › Energijos taupymas (switch) | Settings › Device care › Battery › Power saving | Settings | [Samsung lt, 2026-06-15](https://www.samsung.com/lt/support/mobile-devices/patarimai-kaip-maksimaliai-isnaudoti-samsung-galaxy-telefono-akumuliatoriu/) | medium |
+| Nustatymai › Baterija | Settings › Battery | Settings (older wording) | [Samsung lt, 2025-11-26](https://www.samsung.com/lt/support/mobile-devices/kaip-pailginti-baterijos-veikimo-laika-su-energijos-taupymo-rezimu/) | medium (the 2026 page says Akumuliatorius) |
+| Greitasis skydelis: swipe down from the top-right corner · Redaguoti · Atlikta | Quick panel · Edit · Done | One UI 8.5 | [Samsung lt, 2026-03-13](https://www.samsung.com/lt/support/mobile-devices/how-to-customize-the-quick-panel-on-the-samsung-galaxy-s26-series/) | high (version given) |
+| Žibintuvėlis | Flashlight | side-button option (the same word as the tile) | [Samsung lt, 2025-09-01](https://www.samsung.com/lt/support/mobile-devices/how-to-customize-the-side-button-with-new-features-on-your-galaxy-phone-and-tablet/) | medium |
+| Šiukšlinė · Atkurti · Trinti · Išvalyti | Recycle bin · Restore · Delete · Empty | My Files, Gallery; Nustatymai › Įrenginio priežiūra › Saugykla › Šiukšlinė | [Samsung lt, One UI 6, 2024-01-22](https://www.samsung.com/lt/support/apps-services/atnaujinta-mano-failu-siukslines-funkcija-galaxy-irenginiuose-kuriuose-idiegta-one-ui-6) | high (version given) |
 | Telefonas › Naujausi › Informacija › Blokuoti | Phone › Recents › Details › Block | Samsung Phone | [Samsung lt, 2022-12-14](https://www.samsung.com/lt/support/mobile-devices/kaip-uzblokuoti-ir-atblokuoti-adresatus-samsung-ismaniajame-telefone/) | medium (old page) |
 | Adresatai › Daugiau › Blokuoti adresatą | Contacts › More › Block contact | Samsung Contacts | same page | medium (old page) |
 | Nustatymai › Programos · Pašalinti · Gerai | Settings › Apps · Uninstall · OK | Settings | [Samsung lt, 2021-12-16](https://www.samsung.com/lt/support/mobile-devices/kaip-tvarkyti-programas-jusu-galaxy-ismaniajame-telefone/) | medium (old page) |
@@ -140,10 +144,9 @@ row.
 
 | Label | Phone | Why it's open |
 |---|---|---|
-| Samsung Clock: the save key after setting an alarm ("Išsaugoti"?) | Samsung | No Lithuanian Samsung help page for the phone's Clock. |
-| Samsung Contacts: the save key ("Įrašyti" or "Išsaugoti"?) | Samsung | No page found. A reviewer recalls "Įrašyti" (low). |
-| Samsung's quick-panel tile for power saving ("Energijos taupymas"?) | Samsung | Samsung's page describes the tile without quoting its word. |
-| Samsung's recycle bin in Storage | Samsung | Only the English page (Settings › Device care › Storage › Recycle bin). |
-| Flashlight tile on Android ("Žibintuvėlis"?) | Pixel, Samsung | Not looked up in AOSP SystemUI or Samsung help yet. |
+| Samsung Clock: the save key after setting an alarm ("Išsaugoti"?) | Samsung | No Lithuanian Samsung help page for the phone's Clock (searched 2026-12-25). |
+| Samsung Contacts: the save key ("Įrašyti" or "Išsaugoti"?) | Samsung | No Lithuanian Samsung page shows adding a contact (searched 2026-12-25). A reviewer recalls "Įrašyti" (low). |
+| Samsung's quick-panel tile for power saving | Samsung | The setting is "Energijos taupymas"; no page names the tile itself. |
+| Flashlight tile on a Pixel ("Žibintuvėlis"?) | Pixel | Not looked up in AOSP SystemUI yet. Samsung's word is checked. |
 | iPhone Maps start-route button ("Pradėti" or "Pirmyn") | iPhone | Apple's lt guide text says "Pradėti", and its picture description says "Pirmyn". |
 | Password dialog's join key when joining Wi-Fi | iPhone | Not found in lt (en: Join). |
