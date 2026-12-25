@@ -29,7 +29,7 @@
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
  * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
  * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows); lesson 28's row (both at once)
- * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; lessons 12 and 26 per device, 1766801200_devices_12_26; lesson 28 per phone, 1766801300_devices_28; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; lessons 33 and 35, 1766801500_walk_33_35; batch 5's 1766800500_rework_batch5.
+ * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; lessons 12 and 26 per device, 1766801200_devices_12_26; lesson 28 per phone, 1766801300_devices_28; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; lessons 33 and 35, 1766801500_walk_33_35; lesson 25's copy step per device, 1766801700_devices_25; batch 5's 1766800500_rework_batch5.
  *
  * Pure: no storage, no clock.
  */
@@ -173,6 +173,10 @@ export const STEP_MOVES: readonly StepMove[] = [
   // moves up (6, 7) with its tick. Lesson 35: step 4, for the next call, is a step to read now.
   { id: '2026-12-walk-33', lesson: '33-free-space', removed: [6, 7], inserted: [8, 9] },
   { id: '2026-12-walk-35', lesson: '35-video-call', removed: [4], inserted: [4] },
+  // Lesson 25's copy step per device (review of the device question, 2026-12-24): step 2 becomes the phones' (each
+  // device's way to copy, drawn, the message to copy on the page), and a computer's version comes right after it (3).
+  // A step to read: no tick to copy.
+  { id: '2026-12-devices-25', lesson: '25-copy-paste', inserted: [3] },
   // Batch 5 (2026-12-24): lessons 01, 03, 16, 17, 18 and 19 rewritten whole.
   { id: '2026-12-rework-01', lesson: '01-email', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3, 4, 5] },
   { id: '2026-12-rework-03', lesson: '03-passwords', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [1, 2, 3] },

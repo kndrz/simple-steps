@@ -55,6 +55,10 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- **Lesson 42: save a phone number with a name** (level Everyday, topic Your device, Android and
+  iPhone). From the calls list: the call (Android) or ⓘ (iPhone), a new contact, a name you will search by,
+  save. Four steps, three minutes, with three check questions (one on a "new number" scam). New skill
+  `save-contact`.
 - **Plural forms in UI strings**, for any language: `{n, plural, one {# person} other {# people}}`
   (the plural part of ICU MessageFormat), picked with `Intl.PluralRules` on the pages and in their
   scripts (`src/lib/strings.ts` › `formatMessage`). Five strings use it (`who.full`, `who.nameHint`,
@@ -101,6 +105,11 @@ forks should read **Changed** and **Removed** before pulling).
   shape has no Try it, so it fired on every new lesson (36, 37 and the rewrites).
 
 ### Changed
+- **Lesson 25: the copy step has a phone's and a computer's version**, each with its own picture and
+  the message to copy on the page; the computer's says to hold the mouse button and select it all.
+  On a step with both an example and a picture, the picture follows the words, so the step's order
+  stays on a phone's first screen. Step moves `2026-12-devices-25`, server migration
+  `1766801700_devices_25`.
 - **Lessons 4, 7, 9, 10, 13, 29 and 30: what a beginner's walk found before they went live.** The
   paste steps (7, 9, 10, 13, 30) show a computer's way beside the phone's, in a new wordless drawing
   `media/shared/chatgpt/paste-devices.svg` (the phone's paste menu, Ctrl and V on a keyboard).
