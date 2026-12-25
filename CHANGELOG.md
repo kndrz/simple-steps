@@ -79,6 +79,8 @@ forks should read **Changed** and **Removed** before pulling).
   editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
 
 ### Fixed
+- **Lesson 37's Android drawings show an Android phone**: the two Wi-Fi pictures for Android had the
+  iPhone's pill-shaped camera; they now have the round camera hole and the Android corners.
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
   **Continue**; the text now names that key. The test of the keys' words knows that a lesson with
   questions ends its last step with Continue.
