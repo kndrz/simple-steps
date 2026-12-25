@@ -28,5 +28,5 @@ check:
         why: Scammers often send messages like this. The company's website or app tells you if a parcel really waits.
       - text: I press the link and pay, it is only a small fee.
         why: This is how scammers get card details. Check on the company's website first.
-      - text: I delete the message without reading it.
-        why: The parcel may be real. Check it on the company's website.
+      - text: I reply and ask why the parcel is held.
+        why: That tells scammers your number works. Check the parcel on the company's website.

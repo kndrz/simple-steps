@@ -16,9 +16,9 @@ check:
       - text: No, the work account belongs to my employer.
         right: true
         why: The company can look at what you ask. Ask personal things on your own phone.
-      - text: Yes, nobody sees it.
+      - text: Yes, nobody else sees the chats.
         why: The company can look at chats in a work account. Ask on your own phone.
-      - text: Yes, if I delete it afterwards.
+      - text: Yes, if I delete the chat afterwards.
         why: The company can keep a copy. Ask personal things on your own phone.
   - question: In the ad, AI wrote “bike like new”. Your bike is scratched. What do you do?
     image:

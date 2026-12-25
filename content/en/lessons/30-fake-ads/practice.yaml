@@ -14,12 +14,12 @@ check:
         why: 'An ordinary job ad: it promises no profit and asks for no number.'
   - question: 'A friend says: “But she speaks in the video herself!” What do you answer?'
     answers:
-      - text: AI can fake a face and a voice. Check her official page.
+      - text: AI can fake a face and a voice. Check her own page.
         right: true
         why: Scammers make such a video out of real recordings. Her own page says nothing about it.
       - text: Then it must be true. You can't fake a video.
         why: 'Today a face and a voice prove nothing: AI can make both.'
-      - text: Put in a little and see.
+      - text: Put in a little and see if it pays.
         why: Even a little would go to the scammers, and then they would ask for more.
   - question: 'The “consultant” says you get your profit once you send a fee of 500. What do you do?'
     answers:

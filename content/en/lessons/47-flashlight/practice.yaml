@@ -13,7 +13,7 @@ check:
         why: No need to wait. Turn on the flashlight on your phone.
   - question: You turned on the flashlight and no longer need it. How do you turn it off?
     answers:
-      - text: I switch the whole phone off.
+      - text: I switch the whole phone off and on again.
         why: No need. Pressing the same sign is enough.
       - text: I press the flashlight sign again.
         right: true

@@ -27,5 +27,5 @@ check:
         why: Tokius laiškus dažnai siunčia sukčiai. Vežėjo svetainė ar programėlė pasakys, ar siunta tikrai laukia.
       - text: Spaudžiu nuorodą ir moku, juk tik 2 €.
         why: Taip sukčiai gauna kortelės duomenis. Pirma patikrinkite vežėjo svetainėje.
-      - text: Ištrinu laišką neperskaitęs.
-        why: Siunta gali būti tikra. Patikrinkite ją vežėjo svetainėje.
+      - text: Atsakau ir klausiu, kodėl siunta sulaikyta.
+        why: Taip sukčiai sužino, kad numeris veikia. Siuntą patikrinkite vežėjo svetainėje.

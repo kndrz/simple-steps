@@ -69,7 +69,7 @@ check:
       - text: Uždarau. Plėtinius imu tik iš naršyklės parduotuvės.
         right: true
         why: Langas, kuris skubina ką nors įsidiegti, yra įspėjamasis ženklas. Plėtiniams yra parduotuvė.
-      - text: Įsidiegiu. Vaizdo įrašui jo reikia.
+      - text: Įsidiegiu. Be jo vaizdo įrašas nesirodys.
         why: Tai vienas iš blogo plėtinio ženklų. Uždarykite langą.
       - text: Įsidiegiu, o po vaizdo įrašo pašalinu.
         why: Kol jis įdiegtas, gali skaityti kiekvieną jūsų atidarytą puslapį. Nediekite jo visai.

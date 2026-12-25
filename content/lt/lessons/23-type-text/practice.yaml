@@ -62,6 +62,8 @@ check:
         why: Kita raidė visada atsiranda ties brūkšneliu.
       - text: Bet kur ekrane.
         why: Raidės atsiranda ten, kur mirksi brūkšnelis, ne kitur.
+      - text: Ekrano viršuje, virš laukelio.
+        why: Ne ten. Raidės atsiranda ties mirksinčiu brūkšneliu.
   - question: Parašėte ne tą raidę. Kuris telefono klavišas ją ištrina?
     image:
       src: media/shared/basics/keyboard-keys.svg

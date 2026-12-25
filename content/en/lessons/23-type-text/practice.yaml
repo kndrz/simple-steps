@@ -62,6 +62,8 @@ check:
         why: The next letter always appears at the blinking line.
       - text: Anywhere on the screen.
         why: Letters appear where the line blinks, nowhere else.
+      - text: At the top of the screen, above the box.
+        why: Not there. Letters appear at the blinking line.
   - question: You typed a wrong letter. Which phone key deletes it?
     image:
       src: media/shared/basics/keyboard-keys.svg
