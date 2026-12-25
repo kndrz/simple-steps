@@ -5,12 +5,12 @@
 check:
   - question: 'In the list: Google Translate (you use it daily) and “Super Coupons Plus” (you don’t know it). Which do you remove?'
     answers:
-      - text: “Super Coupons Plus”.
+      - text: I remove “Super Coupons Plus”.
         right: true
         why: You don’t remember adding it. Ones like this often show the ads.
-      - text: Both.
+      - text: I remove both, just in case.
         why: You use the translator. Keep it.
-      - text: Neither.
+      - text: I keep both. They do no harm.
         why: An extension you don’t know is worth removing. Need it? Add it again.
   - question: 'A website says: “To watch the film, add this extension.” What do you do?'
     answers:
@@ -23,10 +23,10 @@ check:
         why: While it is installed, it sees your pages. Better not to add it at all.
   - question: Your search page suddenly changed and shows lots of ads. What do you do?
     answers:
-      - text: I remove the extension I don't know.
+      - text: I remove the extension I don’t know.
         right: true
-        why: Such a change often comes with an unknown extension. Remove it, and the ads drop.
+        why: Such a change often comes with an unknown extension. Remove it, and you see fewer ads.
       - text: I set the old search page back in Settings.
         why: The extension will change it back again. Remove the extension first.
       - text: I add another extension to block ads.
-        why: Another unknown extension can make it worse. First remove the one you don't know.
+        why: Another unknown extension can make it worse. First remove the one you don’t know.

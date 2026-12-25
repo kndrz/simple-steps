@@ -19,7 +19,7 @@
 id: 20-browser-extensions
 status: published
 translatedFrom: {lang: lt, source: "18952081c55a", practice: "2c14662a0bbf"}
-unverified: "Edge's words (Get, Allow, Add extension, Extensions, More actions, Remove from Microsoft Edge, Remove) come from Microsoft's help page (read 2026-12-22), not a real Edge screen; Chrome's words were read on the live store, Google's help pages and Chromium's string files"
+unverified: "Edge's menu line (Remove from Microsoft Edge) comes from Microsoft's help page (read 2026-12-22), not a real Edge screen; Chrome's words were read in Chrome's string files and on Google's help page"
 order: 20
 group: internet
 reviewed: 2026-12-24
@@ -75,6 +75,6 @@ steps:
       unmarked: {Remove: later}
     tip: Removed the wrong one? Add it again from the Chrome Web Store. Edge can use the same store.
 ---
-An extension is a small extra program for your browser. Removing one you don’t know takes a minute, and the ads drop.
+An extension is a small extra program for your browser. Removing one you don’t know takes a minute, and you see fewer ads.
 
 You need a computer with the Chrome browser.

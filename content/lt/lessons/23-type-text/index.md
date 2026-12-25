@@ -30,6 +30,7 @@ recipe: how-to
 practiceFirst: true
 level: start
 teaches: [type-text]
+uses: [copy-paste]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Vieną kartą paspauskite laukelį. Telefone atsiras klaviatūra.
@@ -64,18 +65,18 @@ steps:
     away: none
     prompt: Atvažiuosim penktadeni.
     field: Įklijuokite ir pataisykite čia
-    text: Įklijuokite sakinį laukelyje ir pataisykite „penktadeni“ (1, 2).
+    text: Nukopijuokite sakinį, įklijuokite jį į laukelį žemiau ir pataisykite „penktadeni“ (1, 2).
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'Tekstas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
-    tip: Įklijuoti – palaikykite pirštą laukelyje ir paspauskite **Įklijuoti**. Rodyklė su kryželiu ištrina raidę prieš brūkšnelį.
+    tip: Įklijuoti – palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Rodyklė su kryželiu ištrina raidę prieš brūkšnelį.
   - title: Pataisykite vieną žodį
     kind: do
     only: [windows, mac, chromebook]
     away: none
     prompt: Atvažiuosim penktadeni.
     field: Įklijuokite ir pataisykite čia
-    text: Įklijuokite sakinį laukelyje ir pataisykite „penktadeni“ (1, 2).
+    text: Nukopijuokite sakinį, įklijuokite jį į laukelį žemiau ir pataisykite „penktadeni“ (1, 2).
     image:
       src: media/shared/basics/computer-fix.svg
       alt: 'Kairėje – eilutės kompiuteryje, 1 – apibrėžtas mirksintis brūkšnelis už pabraukto žodžio. Dešinėje – klaviatūros kampas, 2 – apibrėžtas ilgas klavišas su rodykle į kairę.'

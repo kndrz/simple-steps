@@ -28,6 +28,7 @@ recipe: how-to
 practiceFirst: true
 level: start
 teaches: [type-text]
+uses: [copy-paste]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Press the box once. On a phone, the keyboard appears.
@@ -62,18 +63,18 @@ steps:
     away: none
     prompt: We'll come on Fridya.
     field: Paste and fix it here
-    text: Paste the sentence in the box and fix “Fridya” (1, 2).
+    text: Copy the sentence, paste it in the box below and fix “Fridya” (1, 2).
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'Text and the keyboard on a phone. 1: the blinking line right after an underlined word. 2: the arrow with a cross, circled.'
-    tip: To paste, hold your finger in the box and press **Paste**. The arrow with a cross deletes the letter before the blinking line.
+    tip: To paste, hold your finger on the box and press **Paste**. The arrow with a cross deletes the letter before the blinking line.
   - title: Fix one word
     kind: do
     only: [windows, mac, chromebook]
     away: none
     prompt: We'll come on Fridya.
     field: Paste and fix it here
-    text: Paste the sentence in the box and fix “Fridya” (1, 2).
+    text: Copy the sentence, paste it in the box below and fix “Fridya” (1, 2).
     image:
       src: media/shared/basics/computer-fix.svg
       alt: 'Left, lines on a computer; 1: the blinking line after an underlined word, circled. Right, a corner of the keyboard; 2: a long key with an arrow to the left, circled.'

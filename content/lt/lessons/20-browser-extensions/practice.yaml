@@ -5,12 +5,12 @@
 check:
   - question: 'Sąraše du plėtiniai: „Google“ vertėjas (naudojate kasdien) ir „Super Kuponai Plus“ (neprisimenate, iš kur). Kurį šalinate?'
     answers:
-      - text: „Super Kuponai Plus“.
+      - text: Šalinu „Super Kuponai Plus“.
         right: true
         why: Jo neprisimenate įsidiegę. Toks plėtinys dažnai ir rodo reklamas.
-      - text: Abu.
+      - text: Šalinu abu, dėl viso pikto.
         why: Vertėją naudojate. Jį palikite.
-      - text: Nė vieno.
+      - text: Palieku abu, jie netrukdo.
         why: Nepažįstamą plėtinį verta pašalinti. Prireiks – vėl įsidiegsite.
   - question: 'Svetainė rašo: „Norėdami žiūrėti filmą, įsidiekite plėtinį.“ Ką darote?'
     answers:
