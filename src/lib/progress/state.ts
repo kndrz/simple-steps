@@ -96,7 +96,9 @@ export function factsById(text: string | undefined): Map<string, LessonFacts> {
       if (!l || typeof l.id !== 'string') continue;
       const steps = typeof l.steps === 'number' ? l.steps : parseVariants(JSON.stringify(l.steps));
       const ticks = Array.isArray(l.ticks) ? l.ticks.filter((n: unknown): n is number => Number.isInteger(n)) : [];
-      if (steps !== undefined) out.set(l.id, { steps, ticks, check: l.check === true });
+      // The devices it is for, when not every device: "next lesson" passes over one for none of the learner's.
+      const platforms = Array.isArray(l.platforms) ? l.platforms.filter((p: unknown): p is string => typeof p === 'string') : [];
+      if (steps !== undefined) out.set(l.id, { steps, ticks, check: l.check === true, ...(platforms.length ? { platforms } : {}) });
     }
   } catch {
     /* not valid: no lessons */

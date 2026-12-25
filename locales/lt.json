@@ -133,7 +133,7 @@
     "stepsFor": "Žingsniai skirti: {device}",
     "other": "Ne jūsų įrenginys? Pasirinkite kitą",
     "here": "Čia buvote praėjusį kartą",
-    "remember": "Jūsų atsakymą įsiminsime šiame įrenginyje, tad kitos pamokos to nebeklaus. Pakeisti galėsite bet kurios pamokos pirmame puslapyje, paspaudę „Ne jūsų įrenginys? Pasirinkite kitą“.",
+    "remember": "Jūsų atsakymą įsiminsime šiame įrenginyje, tad kitos pamokos to nebeklaus. Pakeisti galėsite paspaudę „Ne jūsų įrenginys? Pasirinkite kitą“ pamokos, kuri to klausia, pradžioje.",
     "seems": "Panašu, kad šį puslapį skaitote įrenginyje: {device}.",
     "howTo": {
       "title": "Nežinote, kurį turite?",

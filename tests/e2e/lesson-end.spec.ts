@@ -358,8 +358,10 @@ test.describe('an iPad asking for the desktop site (it says Macintosh, with a to
 
   test("a lesson for phones and computers opens the iPhone/iPad steps, not the computer's", async ({ page }) => {
     test.skip(!builtPages().some((p) => p.endsWith('lessons/31-take-screenshot/')), 'lesson 31 is not in this build');
+    // An iPad's touch screen takes five points at once.
+    await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => 5 }));
     await page.goto('');
-    expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0);
+    expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(1);
     await page.evaluate(
       ([key, progressKey]) => {
         const state = {
@@ -375,5 +377,19 @@ test.describe('an iPad asking for the desktop site (it says Macintosh, with a to
     );
     await page.goto('lessons/31-take-screenshot/');
     await expect(page).toHaveURL(/31-take-screenshot\/iphone\/$/);
+  });
+});
+
+test.describe('only a phone kept, read on a laptop (review of 224)', () => {
+  test.use({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' });
+
+  test("a lesson for phones and computers asks, instead of opening the phone's steps", async ({ page }) => {
+    test.skip(!builtPages().some((p) => p.endsWith('lessons/27-bigger-text/')), 'lesson 27 is not in this build');
+    await page.goto('lessons/27-bigger-text/');
+    await page.getByRole('link', { name: t('platforms.android.long') }).click();
+    await expect(page).toHaveURL(/27-bigger-text\/android\/$/);
+    await page.goto('lessons/31-take-screenshot/');
+    await expect(page.locator('[data-device-choices]')).toBeVisible();
+    await expect(page).toHaveURL(/31-take-screenshot\/$/);
   });
 });

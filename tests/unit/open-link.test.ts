@@ -110,6 +110,9 @@ describe('the key', () => {
     );
     // An iPad says it is a Mac; its touch screen tells it apart. An older one, or asked for the phone pages, says iPad.
     expect(pathOf(mac, 5)).toBe('iphone');
+    // An Android tablet asking for the desktop site says Linux; its touch screen tells it.
+    expect(pathOf('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36', 5)).toBe('android');
+    expect(pathOf('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36', 0)).toBe('computer');
     expect(pathOf('Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1', 5)).toBe('iphone');
     expect(pathOf(mac, 0)).toBe('computer');
     expect(pathOf('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36', 10)).toBe('computer');

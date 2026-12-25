@@ -31,6 +31,8 @@ describe('browserDevice', () => {
   it('a tablet asking for the desktop site: an iPad says Macintosh, an Android tablet Linux, both with a touch screen', () => {
     expect(browserDevice('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5)).toBe('iphone');
     expect(browserDevice('Mozilla/5.0 (X11; Linux x86_64)', 5)).toBe('android');
+    // A Linux computer without a touch screen (or with one point, a touch pad): a computer.
+    expect(browserDevice('Mozilla/5.0 (X11; Linux x86_64)', 1)).toBeUndefined();
     // A touch-screen Windows laptop still says Windows; a Chromebook CrOS.
     expect(browserDevice('Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 10)).toBe('windows');
     expect(browserDevice('Mozilla/5.0 (X11; CrOS x86_64 16093.0.0)', 10)).toBe('chromebook');
@@ -56,6 +58,16 @@ describe('remembered', () => {
     expect(remembered(mine, all, 'iphone')).toBe('android');
     // A browser that does not say what it is: a computer's (phones always say).
     expect(remembered(mine, all)).toBe('windows');
+  });
+});
+
+describe('remembered, read on a kind nothing is kept for', () => {
+  it('a lesson with steps for that kind asks; one without them opens the kept device', () => {
+    // Only Android kept (picked on a phone-only lesson), read on a Windows laptop.
+    expect(remembered({ phone: 'android' }, ['android', 'iphone', 'windows', 'mac'], 'windows')).toBeUndefined();
+    expect(remembered({ phone: 'android' }, ['android', 'iphone'], 'windows')).toBe('android');
+    // Read on the phone itself: its steps.
+    expect(remembered({ phone: 'android' }, ['android', 'iphone', 'windows', 'mac'], 'android')).toBe('android');
   });
 });
 

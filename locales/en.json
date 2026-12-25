@@ -133,7 +133,7 @@
     "stepsFor": "Steps for: {device}",
     "other": "Not your device? Choose another",
     "here": "You were here last time",
-    "remember": "We'll remember your answer on this device, so the next lessons won't ask again. To change it, open any lesson's first page and press \"Not your device? Choose another\".",
+    "remember": "We'll remember your answer on this device, so the next lessons won't ask again. To change it, press \"Not your device? Choose another\" at the start of a lesson that asks this.",
     "seems": "It looks like you're reading this on: {device}.",
     "howTo": {
       "title": "Not sure which one you have?",

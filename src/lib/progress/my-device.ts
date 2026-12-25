@@ -30,15 +30,17 @@ export const kindOf = (device: string): Kind => (PHONES.includes(device) ? 'phon
  * phone and computer: someone may read about their phone on a computer, so it never picks alone.
  * A tablet may ask for the desktop site: an iPad then says "Macintosh", an Android tablet "Linux".
  * Both have a touch screen, which a Mac and a Linux computer do not, so they are read as the tablet
- * (a Windows laptop with a touch screen still says Windows, a Chromebook CrOS).
+ * (a Windows laptop with a touch screen still says Windows, a Chromebook CrOS). The one reading of
+ * a browser's device: src/scripts/open-link.ts › pathOf and src/scripts/detour.ts › platformOf use it,
+ * and public/frame-guard.js, which runs before any module, tells the same.
  */
 export function browserDevice(userAgent: string, touchPoints = 0): string | undefined {
   if (/iPhone|iPad|iPod/.test(userAgent)) return 'iphone';
   if (/Android/.test(userAgent)) return 'android';
   if (/CrOS/.test(userAgent)) return 'chromebook';
-  if (/Macintosh|Mac OS X/.test(userAgent)) return touchPoints > 0 ? 'iphone' : 'mac';
+  if (/Macintosh|Mac OS X/.test(userAgent)) return touchPoints > 1 ? 'iphone' : 'mac';
   if (/Windows/.test(userAgent)) return 'windows';
-  if (/Linux|X11/.test(userAgent) && touchPoints > 0) return 'android';
+  if (/Linux|X11/.test(userAgent) && touchPoints > 1) return 'android';
   return undefined;
 }
 
@@ -47,13 +49,19 @@ export function browserDevice(userAgent: string, touchPoints = 0): string | unde
  * (then the lesson asks). When the lesson has steps for both their phone and their computer (a
  * lesson for every device, lesson 0): the one of the kind this page is read on. Phones and tablets
  * always tell (Android, iPhone, or a touch screen behind a desktop name: browserDevice), so a
- * browser that tells nothing is a computer's: a pick on a phone-only lesson (lesson 27 on a laptop) never takes the laptop's place.
+ * browser that tells nothing is a computer's: a pick on a phone-only lesson (lesson 27 on a laptop)
+ * never takes the laptop's place. Read on a kind nothing is kept for, a lesson that has steps for
+ * that kind asks (and keeps the answer); one without them opens the kept device's.
  */
 export function remembered(mine: MyDevices, choices: readonly string[], reading?: string): string | undefined {
   const fits = [mine.phone, mine.computer].filter((d): d is string => d !== undefined && choices.includes(d));
-  if (fits.length < 2) return fits[0];
   const kind = reading ? kindOf(reading) : 'computer';
-  return fits.find((d) => kindOf(d) === kind) ?? fits[0];
+  const own = fits.find((d) => kindOf(d) === kind);
+  if (own) return own;
+  // Read on the other kind, and the lesson has steps for that kind too (lesson 31 on a laptop when
+  // only Android is kept, from a phone-only lesson): asked, so the phone's steps are not forced on it.
+  if (choices.some((c) => kindOf(c) === kind)) return undefined;
+  return fits[0];
 }
 
 /**

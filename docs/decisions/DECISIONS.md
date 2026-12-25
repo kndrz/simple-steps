@@ -301,7 +301,9 @@ once (the page that asks is replaced, so Back still leads where the learner came
 a computer are kept apart, so someone with an Android phone and a Windows laptop is asked once for
 each; a lesson for both (lesson 0) takes the one of the kind the page is read on (phones always say
 what they are, so a browser that does not is a computer's: Android picked on a phone-only lesson
-never takes the laptop's place in lesson 31). Under the devices, one line says the answer is kept and can be changed on any lesson, and
+never takes the laptop's place in lesson 31; read on a kind nothing is kept for, a lesson with steps
+for that kind asks). An iPad or an Android tablet asking for the desktop site is the tablet, by its
+touch screen, in every place that reads the browser's device (`browserDevice`). Under the devices, one line says the answer is kept and can be changed on any lesson, and
 "Not sure which one you have?" unfolds how to tell them apart, with the device the page seems to be
 read on. "Not your device? Choose another" on each device's page asks again (`#choose`), and the new
 pick replaces the old one. A learner who walked a device's own steps before this was kept is not
