@@ -6,10 +6,10 @@
 # shows earlier days was not seen, hence unverified:. The lt file names the site and its words.
 # The Open key opens site.config.yaml › countrySites › publicTv; a fork names its own broadcaster there, and
 # its menu word for the schedule in step 3's tip (country:).
-# Pictures: drawings without words, shared by every language (media/shared/tv/*.svg).
+# Pictures: drawings without words, shared by every language (media/shared/tv/*.svg); pages without a device frame, so they fit a phone and a computer.
 id: 73-watch-tv
 status: published
-translatedFrom: {lang: lt, source: "5e6c6e853418", practice: "0a0d309713b0"}
+translatedFrom: {lang: lt, source: "1d83d3001d8a", practice: "0a0d309713b0"}
 order: 302
 group: services
 reviewed: 2026-12-25
@@ -21,7 +21,7 @@ recipe: how-to
 level: everyday
 teaches: [watch-tv-online]
 skills: {watch-tv-online: Watch a show on the broadcaster's site}
-platforms: [android, iphone]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - '{{#if countrySites.publicTv.url}}Open {{countrySites.publicTv.name}}, the public broadcaster''s video site.{{else}}Open the public broadcaster''s video site.{{/if}}'
   - Press the magnifying glass and type the show's name.
@@ -34,28 +34,25 @@ countryChecked: [step 3 tip]
 steps:
   - title: Find the show
     kind: do
-    away: true
     open: {url: https://www.google.com, name: Google, site: publicTv}
     text: '{{#if countrySites.publicTv.url}}Open {{countrySites.publicTv.name}}.{{else}}Open Google and find your public broadcaster''s video site.{{/if}} At the top, press the magnifying glass (1). Type the show''s name and press it in the list (2).'
     image:
       src: media/shared/tv/tv-search.svg
-      alt: 'Two phones with a video site. 1, at the top right, a magnifying glass, outlined. 2, under the search box, the first show with a triangle, outlined.'
+      alt: 'Two screens of a video site. 1, at the top right, a magnifying glass, outlined. 2, under the search box, the first show with a triangle, outlined.'
     tip: Most often you need not sign in. You also find the list of shows in the menu.
   - title: Play it and make it bigger
     kind: do
-    away: true
     text: Press the triangle on the picture (1). To fill the screen, press the four corners at the bottom right (2).
     image:
       src: media/shared/tv/tv-play.svg
-      alt: 'Two phones. 1, on a dark picture, a white circle with a triangle, outlined. 2, under the picture on the right, a sign of four corners, outlined.'
-    tip: Turn the phone on its side, and the picture gets bigger. The same corners take you back.
+      alt: 'Two screens of the site. 1, on a dark picture, a white circle with a triangle, outlined. 2, under the picture on the right, a sign of four corners, outlined.'
+    tip: The same corners take you back. On a phone, turn it on its side for an even bigger picture.
   - title: Missed it? Look by day
     kind: do
-    away: true
-    text: Don't remember the name? Open the schedule, choose the day (1) and press the show at its time (2).
+    text: Don't remember the name? At the top, press the menu (1) and open the schedule. Choose the day (2) and press the show at its time (3).
     image:
       src: media/shared/tv/tv-schedule.svg
-      alt: 'A phone with a schedule. 1, in the row of days, the second one, blue, outlined. 2, in the list, a show with a triangle, outlined.'
+      alt: 'The site''s schedule. 1, at the top, the menu sign, three lines, outlined. 2, in the row of days, the second one, blue, outlined. 3, in the list, a show with a triangle, outlined.'
     tip: The schedule is in the site's menu. Not every show stays on the site; some can only be watched live.
 ---
 The site is free. If someone asks for a card “to watch a show”, it isn't the broadcaster.
