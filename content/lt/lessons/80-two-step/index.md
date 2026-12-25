@@ -20,8 +20,8 @@ group: safe
 reviewed: 2026-12-25
 sensitive: true
 unverified: "Žodžiai paimti iš lietuviško „Google“ pagalbos puslapio; paskyros ekranų tikrame telefone niekas nematė"
-title: Apsaugokite el. paštą antru žingsniu
-summary: Kas nors sužinojo slaptažodį? Su antru žingsniu jis vis tiek neprisijungs – reikės ir jūsų telefono.
+title: Apsaugokite el. paštą telefonu
+summary: Kas nors sužinojo slaptažodį? Įjungus patvirtinimą dviem veiksmais, jis vis tiek neprisijungs – reikės ir jūsų telefono.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -38,15 +38,15 @@ steps:
   - title: Atidarykite saugos nustatymus
     kind: do
     away: true
-    text: Atidarykite „Google“ paskyrą. „Android“ telefone – nustatymuose eilutė „Google“. „iPhone“ – „Gmail“ programėlėje paspauskite savo nuotrauką, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
+    text: Atidarykite „Google“ paskyrą. „Android“ telefone – nustatymuose paspauskite „Google“, tada „Tvarkyti „Google“ paskyrą“. „iPhone“ – „Gmail“ programėlėje paspauskite savo nuotrauką, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
     image:
       src: media/shared/twostep/twostep-open.svg
       alt: 'Telefonas su paskyros puslapiu. 1 – apibrėžta eilutė su skydo ženklu.'
-    tip: Kompiuteryje paskyra atsidaro adresu myaccount.google.com.
-  - title: Įjunkite antrą žingsnį
+    tip: Kompiuteryje ar telefono naršyklėje paskyra atsidaro adresu myaccount.google.com. Eilutės nematote? Viršutinę juostą perbraukite į kairę.
+  - title: Įjunkite patvirtinimą dviem veiksmais
     kind: do
     away: true
-    text: Skiltyje apie prisijungimą prie „Google“ paspauskite „Patvirtinimas dviem veiksmais“ (1). Paspauskite „Įjungti“ (2) ir atlikite, ką rodo ekranas.
+    text: Skiltyje „Kaip prisijungiate prie „Google““ paspauskite „Patvirtinimas dviem veiksmais“ (1). Paspauskite „Įjungti“ (2) ir atlikite, ką rodo ekranas.
     image:
       src: media/shared/twostep/twostep-on.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su telefono ženklu. 2 – kitame puslapyje apačioje apibrėžtas mėlynas mygtukas.'
@@ -58,7 +58,7 @@ steps:
     image:
       src: media/shared/twostep/twostep-prompt.svg
       alt: 'Telefonas su klausimu. 1 – apibrėžtas langelis su įrenginiu ir vieta. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
-    tip: Telefonas rodo skaičių? Paspauskite tą patį skaičių, kurį mato kitas ekranas.
+    tip: Telefonas rodo kelis skaičius? Paspauskite tą, kuris parašytas ekrane, kur prisijungiate.
     warning: Klausimas atėjo, o jūs nesijungiate? Spauskite „Ne“ ir pasikeiskite slaptažodį. Kodo niekam nesakykite.
 ---
 Slaptažodį galima išvogti, o jūsų telefoną – daug sunkiau. Antras žingsnis tai ir naudoja.
