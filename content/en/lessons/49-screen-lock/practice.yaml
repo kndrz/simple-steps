@@ -11,9 +11,9 @@ check:
         why: Patterns like this are among the first people try. Choose digits nobody else would guess.
       - text: Your flat number and your birthday.
         why: Neighbours and friends know them. Choose digits with no public link to you.
-      - text: Six random digits, written on a slip of paper at home.
+      - text: Six random digits.
         right: true
-        why: Yes. Easy for you, hard for others.
+        why: Yes. Write them on a slip of paper and keep it at home. Easy for you, hard for others.
   - question: Where is the best place to keep the code you wrote down?
     answers:
       - text: On a slip of paper in the phone case.

@@ -18,7 +18,7 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "2167c11d0704", practice: "c80f1f2fefc8"}
+translatedFrom: {lang: lt, source: "2167c11d0704", practice: "84c191072595"}
 title: Lock your phone with a PIN
 summary: Lost your phone? If it is locked with a code, nobody can open your phone, your messages or your banking app.
 minutes: 3
