@@ -20,7 +20,7 @@ check:
         why: Neleidus telefonas negirdi, kad ir kaip garsiai kalbėtumėte.
       - text: Uždarau programėlę.
         why: Nereikia. Leiskite naudotis mikrofonu ir kalbėkite.
-  - question: Kalbate, bet žodžiai laukelyje atsiranda pusiau suprasti, su klaidomis. Kas padės?
+  - question: Kalbate, bet laukelyje atsiranda daug klaidų. Kas padės?
     answers:
       - text: Kalbu greičiau, kad spėčiau.
         why: Greitai kalbant klaidų tik daugės.
