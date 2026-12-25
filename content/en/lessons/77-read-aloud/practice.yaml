@@ -14,7 +14,7 @@ check:
     answers:
       - text: Listen a few times in a row.
         why: You can, but slowing it down is easier. Press the speed button in the player.
-      - text: I press the speed button.
+      - text: Press the speed button in the player.
         right: true
         why: Each press changes the speed. Pick the one that suits you.
       - text: Turn reading off altogether.
