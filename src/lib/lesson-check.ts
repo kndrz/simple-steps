@@ -113,6 +113,13 @@ export interface OpenWords {
    * and gets the way back from an app (rule `come-back`).
    */
   app: string[];
+  /**
+   * Words for work done by hand, away from any screen (meta.handWords: "pack", "the lid"; may be
+   * empty or missing): a step to do whose text names one, with a drawing not marked
+   * data-screen="none", gets a hint (rule `come-back`): left at away: true, the player shows it the
+   * come-back card or a line about switching apps.
+   */
+  hand?: string[];
   /** The key's words with {address} in them: "Open {address}". */
   button: string;
 }
@@ -124,9 +131,10 @@ export function openWordsOf(locale: { meta?: Record<string, unknown>; open?: { b
   const type = list(locale?.meta?.typeWords);
   const go = list(locale?.meta?.goWords);
   const app = list(locale?.meta?.appWords);
+  const hand = list(locale?.meta?.handWords);
   const button = locale?.open?.button;
   return address.length && type.length && typeof button === 'string' && button.includes('{address}')
-    ? { address, type, go, app, button }
+    ? { address, type, go, app, hand, button }
     : undefined;
 }
 
@@ -204,7 +212,7 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
  * Same format as the other lists: comma-separated, small letters, a * ends a stem.
  */
 /** The keys of the optional lists in locales/<lang>.json › meta (HintWords): new-locale leaves them empty. */
-export const HINT_WORDS = ['computerWords', 'hardWords', 'cookieWindows', 'offWords', 'phoneWords', 'countryWords'] as const;
+export const HINT_WORDS = ['computerWords', 'hardWords', 'cookieWindows', 'offWords', 'phoneWords', 'countryWords', 'handWords'] as const;
 
 export interface HintWords {
   computer: string[];
@@ -902,6 +910,15 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
         `public/${step.image!.src} shows no screen (${NO_SCREEN_MARK}): the step is done on paper or by hand, so it says away: none; without it the player shows it the come-back card ("do it in a new tab or in the app") or a line about switching tabs (docs/LESSONS.md#doing-it-on-the-same-device)`,
       );
     }
+    const byHand = handWordIn(step, ctx.openWords?.(lang)?.hand);
+    if (byHand && step.kind === 'do' && step.away !== 'none' && !(drawing && NO_SCREEN.test(drawing))) {
+      add(
+        'warning',
+        'come-back',
+        at,
+        `"${byHand}" reads as work done by hand (meta.handWords): if nothing on a screen is pressed in this step, mark its drawing ${NO_SCREEN_MARK} and say away: none; otherwise the player shows it the come-back card or a line about switching apps (docs/LESSONS.md#doing-it-on-the-same-device)`,
+      );
+    }
     checkOpen(step, { at, tryHere, words: ctx.openWords?.(lang), lang }, add);
     // The key opens a site of one country (a cinema chain): a fork rewrites it, as a link to one.
     const opened = openLink(step.open)?.url;
@@ -1495,6 +1512,12 @@ function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Ad
   }
 }
 
+/** The first of meta.handWords that a step's own words (text, there:) use, or undefined. */
+export function handWordIn(step: Pick<Step, 'text' | 'there'>, hand: readonly string[] | undefined): string | undefined {
+  const said = [step.text, step.there ?? ''].join(' ');
+  return hand?.find((w) => wordPattern(w).test(said));
+}
+
 /**
  * The one way back (src/lib/come-back.ts › wayBackLines): after an "Open …" key, each step to do
  * says how to switch to the site's tab and back, how to come back from another app, or nothing
@@ -1803,6 +1826,7 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
       goesOut(`${at} › answer`, a.text);
       goesOut(`${at} › why`, a.why);
     }
+    for (const tell of answerTells(q.answers)) add('warning', 'practice', at, tell);
     // A question may go without a picture (none fits, or every one would answer it); a lesson
     // whose questions all do is a hint, once.
     if (!q.image) continue;
@@ -1826,6 +1850,37 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
     }
   }
   if (practice.own) checkOwn(practice.own, { text, goesOut, budget, add });
+}
+
+/** The right answer is "much longer" than the longest wrong one: both this many times and this many letters longer. */
+export const ANSWER_TELL = { times: 1.5, letters: 15 };
+
+/**
+ * What gives a question's right answer away before the learner thinks (rule practice): it is much
+ * longer than every wrong one (careful, full, explained, while the wrong ones are a word or two), or
+ * it is the only one that names a key in bold. Measured without the ** marks, on questions with one
+ * right answer. Fix it in the words, not the order: the page mixes the order itself (answerOrder).
+ */
+export function answerTells(answers: readonly { text: string; right?: boolean }[]): string[] {
+  const right = answers.filter((a) => a.right);
+  const wrong = answers.filter((a) => !a.right);
+  if (right.length !== 1 || !wrong.length) return [];
+  const plainLength = (t: string) => t.replace(/\*\*/g, '').trim().length;
+  const tells: string[] = [];
+  const r = plainLength(right[0]!.text);
+  const w = Math.max(...wrong.map((a) => plainLength(a.text)));
+  if (r >= ANSWER_TELL.times * w && r - w >= ANSWER_TELL.letters) {
+    tells.push(
+      `the right answer has ${r} characters, the longest wrong one ${w}: the longest answer gives itself away. Shorten the right one or give a wrong one a reason of its own (docs/LESSONS.md#see-do-your-own-test)`,
+    );
+  }
+  const bold = (t: string) => /\*\*[^*]+\*\*/.test(t);
+  if (bold(right[0]!.text) && !wrong.some((a) => bold(a.text))) {
+    tells.push(
+      'only the right answer names a key in **bold**: a wrong one should press a real key too, the wrong one (docs/LESSONS.md#see-do-your-own-test)',
+    );
+  }
+  return tells;
 }
 
 /** Sentences a task on your own (`own:`) may have. */

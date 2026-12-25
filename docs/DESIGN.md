@@ -238,7 +238,10 @@ word next to them is the name.
 ## Screens
 
 **Player** (`/lessons/<id>/<n>/`), the core:
-- Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). No site menu here. On a
+- Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). "Lessons", like "Back to all
+  lessons" at the end of a lesson and on its questions, opens the list at this lesson's card, its
+  "Continue" in sight (`lessonsAt`; journey audit 2026-12-24: the list is 26 phone screens long);
+  a card taller than the screen scrolls on to its key, its title above the edge. No site menu here. On a
   laptop (from 992px) the stones stand between the two keys, like an app's progress bar, and the
   words' column starts with the lesson's name and "Step 3 of 8" (`tests/e2e/look.spec.ts`). The
   laptop layout follows the step's room in rem (45.6rem, a container query), not the screen's width:
@@ -581,7 +584,8 @@ twice as big the page may scroll, but the task is never under Back / Next. A sit
 lesson keeps the key "Start here", to the start question or the first lesson of the level path.
 Above the headline, one lesson may wait as a short link with its track's icon, "Jump straight in:
 Your first question to AI" (`featured:` in `site.config.yaml`, so a fork picks its own): for the
-visitor who came for that one thing, on the first screen of a phone (a test at 375 × 667). It is a
+visitor who came for that one thing, on the first screen of a phone (a test at 375 × 667); once the
+learner has begun any lesson it goes, and the giant key alone leads on (journey audit 2026-12-24). It is a
 plain bordered link, not a second amber key; on a short phone (up to 640px high: the first
 iPhone SE, a 320 × 612 one) it follows "Start here", which keeps the first screen. On a laptop
 the headline takes three lines in its column (sized by the column, never under 2rem), and on a

@@ -1641,3 +1641,55 @@ describe('the test lessons of npm run devices-e2e', () => {
     expect(errors.map((i) => `${i.where}: ${i.message} [${i.rule}]`)).toEqual([]);
   });
 });
+
+describe('answers that give themselves away (answerTells)', () => {
+  it('flags a right answer much longer than every wrong one, and one that alone names a key in bold', async () => {
+    const { answerTells } = await import('../../src/lib/lesson-check');
+    const long = answerTells([
+      { text: 'I ask which clause says so, and find that clause in the contract.', right: true },
+      { text: 'I ask: “Are you sure?”' },
+      { text: 'I believe it.' },
+    ]);
+    expect(long).toHaveLength(1);
+    expect(long[0]).toMatch(/^the right answer has 65 characters, the longest wrong one 22/);
+    const bold = answerTells([{ text: 'Press **Next**.', right: true }, { text: 'Wait a minute.' }, { text: 'Close it.' }]);
+    expect(bold).toEqual([expect.stringMatching(/^only the right answer names a key in \*\*bold\*\*/)]);
+  });
+
+  it('passes even answers, a wrong one with its own key, and questions with two right answers', async () => {
+    const { answerTells } = await import('../../src/lib/lesson-check');
+    expect(answerTells([{ text: 'Press **Next**.', right: true }, { text: 'Press **Back**.' }])).toEqual([]);
+    expect(
+      answerTells([{ text: 'Look in Spam, then ask for a new code.', right: true }, { text: 'Type the code from an older email.' }]),
+    ).toEqual([]);
+    expect(
+      answerTells([{ text: 'A long right answer, one of two.', right: true }, { text: 'Also right.', right: true }, { text: 'No.' }]),
+    ).toEqual([]);
+  });
+});
+
+describe('steps done by hand (meta.handWords, rule come-back)', () => {
+  const withHand: CheckContext = {
+    ...ctx,
+    openWords: () => ({ address: ['address bar'], type: ['type'], go: [], app: [], hand: ['pack', 'the lid'], button: 'Open {address}' }),
+  };
+  const box = {
+    text: 'Pack the item and stick on the label (1).',
+    image: { src: 'media/shared/numbered.svg', alt: 'A box. 1: the label.' },
+  };
+  const handHints = (step: Record<string, unknown>) =>
+    checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({}, { ...box, ...step }), body: '' }, withHand).filter(
+      (i) => i.rule === 'come-back' && /work done by hand/.test(i.message),
+    );
+
+  it('hints at a step to do that names work by hand while its drawing is not marked and it is not away: none', () => {
+    expect(handHints({ away: true }).map((i) => `${i.level} ${i.where}`)).toEqual(['warning step 1']);
+    expect(handHints({})).toHaveLength(1);
+  });
+
+  it('is quiet once the step says away: none, on a step to read, and on a step without such a word', () => {
+    expect(handHints({ away: 'none' })).toEqual([]);
+    expect(handHints({ kind: 'read' })).toEqual([]);
+    expect(handHints({ away: true, text: 'Press **Send** (1).' })).toEqual([]);
+  });
+});

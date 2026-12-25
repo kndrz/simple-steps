@@ -38,6 +38,19 @@ function render(data: ProgressData) {
     return !!f && lessonView(at(id), f).status.state === 'finished';
   };
   const next = nextLessonId(walk, progress, finished);
+  // At the top: a link down to that lesson's card, when this list holds it (src/components/ListNext.astro).
+  const jump = document.querySelector<HTMLElement>('[data-list-next]');
+  const target = next === undefined ? null : list.querySelector<HTMLElement>(`[data-lesson-id="${next}"]`);
+  if (jump) {
+    jump.hidden = !target;
+    if (target) {
+      $<HTMLAnchorElement>('a', jump).href = `#${target.id}`;
+      $<HTMLElement>('[data-list-next-words]', jump).textContent = (jump.dataset.text ?? '').replace(
+        '{title}',
+        $<HTMLElement>('[data-lesson-link]', target).textContent?.trim() ?? '',
+      );
+    }
+  }
   for (const card of cards) {
     const id = card.dataset.lessonId ?? '';
     const p = at(id);
@@ -80,8 +93,30 @@ function render(data: ProgressData) {
   }
 }
 
+/**
+ * Opened at a card (`#lesson-<id>`, from a lesson's "Lessons" key or the "Next for you" link at the
+ * top): the browser shows the card's top; on a short phone a long card's "Continue" can still be
+ * under the screen's edge. Then the key's bottom comes into view instead (the card's title may go
+ * above the edge: a card taller than the screen cannot show both, and the key is the way on). On
+ * opening, after the browser's own jump to the card, which would undo an earlier scroll.
+ */
+function revealKey() {
+  const card = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (!card?.matches('.lesson-card')) return;
+  const go = card.querySelector<HTMLElement>('[data-go]:not([hidden])');
+  const below = go ? go.getBoundingClientRect().bottom - window.innerHeight : 0;
+  // A little room under it, for its shadow edge.
+  if (below > 0) window.scrollBy(0, Math.ceil(below) + 12);
+}
+
 if (list) {
   render(progressStore().get());
+  const afterJump = () => requestAnimationFrame(() => requestAnimationFrame(revealKey));
+  if (document.readyState === 'complete') afterJump();
+  else window.addEventListener('load', afterJump, { once: true });
+  window.addEventListener('hashchange', revealKey);
+  // "Next for you" pointing at the hash already in the address fires no hashchange: reveal on its press too.
+  document.querySelector('[data-list-next] a')?.addEventListener('click', afterJump);
   onProgressChange(() => render(progressStore().get()));
   syncInBackground(render);
 }

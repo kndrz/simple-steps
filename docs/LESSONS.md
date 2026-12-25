@@ -67,7 +67,9 @@ too), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-l
 3. **Your own** case: one case, one short preparation line, then the Do block. No second or third
    case ("no message? call?"): the rest waits in **Stuck?**.
 4. **Test**: `check:` in practice.yaml, 2 or 3 questions that each give a new example to judge, never
-   "which button did the lesson name". Every answer has its why. The last step's key opens the test;
+   "which button did the lesson name". Every answer has its why. No answer gives itself away: the
+   right one is not much longer than the wrong ones, nor the only one with a key in **bold** (a hint
+   of `lessons:check`); the page mixes the order itself. The last step's key opens the test;
    the test's one key, **Finish the lesson**, ends it. No `own:` on the done page.
 
 One key on every step: **Continue** (the last: **Finish**). The amber walks the Do block: Copy,
@@ -222,7 +224,9 @@ steps:
   (`SITE_SCREENS` in src/lib/links.ts), so the lesson keeps its own tab, as with an Open key.
   When a key there opens another of the site's pages in that tab, the step after it says the
   tab's new title, `inTab: Save my progress`, so the way-back lines name the tab the learner sees
-  (lesson 2 step 4). Don't link to another lesson (`lesson:`) in the middle of a task: the link
+  (lesson 2 step 4). The same goes for another site's tab: an Open key to a search page from which
+  the learner opens the real page says that page's name on the first step there, `inTab: clinic`
+  (en lesson 32 step 3), not "the Google tab"; short, like `name:`, so the line under the title fits. Don't link to another lesson (`lesson:`) in the middle of a task: the link
   replaces the lesson's tab; name the lesson in words instead, “Create an email address” (rule
   `link-mid-task`: from the first step that sends the learner out to each device's last step).
   Nothing is locked, so a step never leaves its "how" to another lesson ("open Notepad, as in the
@@ -550,7 +554,10 @@ Rule `away`: a `do` step whose text names a text message, a notification or anot
 (`meta.appWords` in `locales/<lang>.json`, `*` ends a word stem) needs `away: true`. `away: none`
 stands only on a `do` step, without `open:` or a web address, and a step whose drawing shows no
 screen (`data-screen="none"`) has it (rule `come-back`); so does `away: browser`, without the
-drawing rule.
+drawing rule. A `do` step whose text names work done by hand (`meta.handWords`: "pack", "the lid")
+while its drawing is not marked `data-screen="none"` and it is not `away: none` gets a hint: mark
+the drawing and say `away: none`, or the player shows the come-back card on a step with no screen.
+The list can't know every task: a step at a machine (a parcel locker, a ticket machine) is checked by eye.
 
 Write web addresses in small letters, as the address bar shows them (rule `come-back`).
 `away: true` marks a step done in another app, also one that shows a capture of this site (the
@@ -937,7 +944,7 @@ The screens, their parts (what a task may name besides the ids in `words:`) and 
 | `settings` | back, row ids (a row with `switch:` or `tick:` flips when it is the right answer; `key: true` draws a row as a key, "Turn off") | none | the page ids | `pages:` id, title, rows (icon, value, a switch or a tick box; or `key: true` alone) |
 | `messages` | box, send, message ids; copy, paste (with their words) | box | chat, menu, paste, pasted, sent | title, placeholder, messages (1 to 4: id, text, `mine:`), copy, paste |
 | `ask-ai` | shot, send, site, ids of times and seats | none | each page id; for a page with `ask:` also `<id>-ask` and `<id>-answer` | site, address (….example), shot, back, chat, note (says the answer was written in advance), pages (id, title, lines, films: title, line, icon, times; hall: front, rows with seats, a seat without an id is taken; ask + answer) |
-| `tabs` | tab ids; tabs (the phone's square), menu (Safari's ⋯), all-tabs (its row) | none | each tab's id; grid (the open tabs side by side), menu (form `menu` only) | form (`strip`: a computer's row of tabs; `square-top`, `square-bottom`: a phone's square key; `menu`: Safari's ⋯ and **All Tabs**), allTabs (form menu), tabs (2 or 3: id, title, address, lines; the first carries the site's own icon, the others a globe) |
+| `tabs` | tab ids; tabs (the phone's square), menu (Safari's ⋯), all-tabs (its row) | none | each tab's id; grid (the open tabs side by side), menu (form `menu` only) | form (`strip`: a computer's row of tabs; `square-top`: the address and a phone's square key at the top; `square-bottom`: the address at the top, the square in the row of buttons at the bottom; `menu`: Safari's ⋯ and **All Tabs**), allTabs (form menu), tabs (2 or 3: id, title, address, lines; the first carries the site's own icon, the others a globe) |
 
 A lesson with steps per device may give each device's own step a screen of its own: `try:` is
 then a list, one block per step (lesson 0 practises the way between tabs on a computer, on Android
@@ -1206,7 +1213,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | more than one `warning:` a learner meets in a lesson outside the Stay-safe lessons (rule `one-warning`, [simple first](#simple-first)) | |
 | | a drawing of a `read` step that marks nothing: no ring, arrow, number, tick or cross, and no `data-mark="none"` ([CAPTURE.md](CAPTURE.md#drawings-without-words)) |
 | | `reviewed:` is over 6 months old, or a day that has not come yet; a lesson that shows or presses another company's app (a screenshot with `credit:`, a drawing in `media/shared/<app>/`, a control of the site an Open key opens named in bold) without `reviewed:` ([keeping facts fresh](#keeping-facts-fresh)) |
-| a file over the size budget | |
+| a file over the size budget | a `do` step whose text names work done by hand (`meta.handWords`) while its drawing is not marked `data-screen="none"` and it is not `away: none` (rule `come-back`) |
 | a third-party screenshot without `credit:` | |
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | `{{country}}` (or "Adapt for your country") left anywhere; a link to a site of one country (a national domain, a government site) outside a place listed under `country:`; a translation that has not checked a `country:` place of its source (`countryChecked:`), or keeps it word for word ([country facts](#country-facts)) | |
