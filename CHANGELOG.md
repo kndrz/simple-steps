@@ -66,6 +66,7 @@ forks should read **Changed** and **Removed** before pulling).
   editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
 
 ### Fixed
+- **"Try it" is in place from the first paint**: the first task, its answers or field, and the "work in the … tab" line after the practice are drawn before the script runs, so the step's words no longer jump down when the practice appears (a layout shift of up to 0.65 on a phone; every "Try it" step now scores 100 in Lighthouse mobile).
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
   **Continue**; the text now names that key. The test of the keys' words knows that a lesson with
   questions ends its last step with Continue.
