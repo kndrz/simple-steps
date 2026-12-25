@@ -64,6 +64,15 @@ export function initCheckFit() {
   };
   watch(probe, () => probe.getBoundingClientRect().width);
   watch(nav, () => nav.getBoundingClientRect().height);
+  // An answer opened pushes the ones under it down, with the page at its top a later one may stand
+  // cut (review of the player round). `toggle` does not bubble: caught on its way down.
+  document.addEventListener(
+    'toggle',
+    (event) => {
+      if (window.scrollY < 1 && event.target instanceof HTMLDetailsElement && event.target.closest('.check-answers')) makeRoom();
+    },
+    true,
+  );
   let width = window.innerWidth;
   window.addEventListener('resize', () => {
     // With the page scrolled (a phone's address bar sliding away) nothing moves under the finger.
