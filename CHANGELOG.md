@@ -65,6 +65,10 @@ forks should read **Changed** and **Removed** before pulling).
   iPhone). From the calls list: the call (Android) or ⓘ (iPhone), a new contact, a name you will search by,
   save. Four steps, three minutes, with three check questions (one on a "new number" scam). New skill
   `save-contact`.
+- **A glossary of phone words** (`docs/ui-labels.md`): the Lithuanian and English labels of iPhone,
+  Google Android and Samsung screens that lessons name, each with its system version, source and
+  confidence, the look-alike traps (taupymo or tausojimo, adresatas or kontaktas), and the words
+  still to check. A fork adds its own language's column.
 - **Plural forms in UI strings**, for any language: `{n, plural, one {# person} other {# people}}`
   (the plural part of ICU MessageFormat), picked with `Intl.PluralRules` on the pages and in their
   scripts (`src/lib/strings.ts` › `formatMessage`). Five strings use it (`who.full`, `who.nameHint`,
@@ -79,6 +83,8 @@ forks should read **Changed** and **Removed** before pulling).
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
   **Continue**; the text now names that key. The test of the keys' words knows that a lesson with
   questions ends its last step with Continue.
+- The card "Keep this lesson open, then come back here." is in place from the first paint, so the step no
+  longer jumps down when it appears (a layout shift of about 0.2 on a phone).
 - On a laptop the words to copy fold to three lines, as on a phone, and Back / Next never cut a
   line of "3. There…" or the cookie line (lesson 11 at 1366×768).
 - A step written for computers only that shows your screenshot (`proof: true`) keeps the file key
@@ -152,6 +158,15 @@ forks should read **Changed** and **Removed** before pulling).
   above and below.
 - Lesson 0 step 3: "Done with a step? Press Continue" for every step, its circle turns green; the
   progress card says to keep it somewhere safe.
+- **Try it on a browser's tabs** (new screen `tabs`): lesson 0's tab step lets the learner press the
+  tabs on a look-alike browser before doing it for real, in the form of their device (a computer's
+  row of tabs, Android's square, Safari's ⋯ and All Tabs). `try:` in practice.yaml may now be a list,
+  one block per device's step. Forks: new `practice.parts.tabs` and `practice.screens.tabs` words. On an iPhone, Chrome, Firefox and Edge get their own (the square at the bottom):
+  a Try it may name its `browser:` like a step's `browsers:` version.
+- Lesson 0's tab drawings on phones show the site's icon and the globe twice as big; the come-back
+  line names "the lesson's tab", and Safari's says where ⋯ is. Forks: FORKING.md says those drawings
+  carry the logo. Lithuanian: the site's icon is „svetainės piktograma" everywhere. Step 3: grey circles are
+  "not done yet" (steps ahead are grey too, so not "skipped").
 - **Lesson 0, the tab step:** says what a tab is, and the drawings show which tab is which: this
   lesson's tab carries the site's own icon, the other website's a globe; the tabs square carries
   no number (it read as "2 1" beside marker 1). Check question 1 fits computers too.

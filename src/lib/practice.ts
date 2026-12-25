@@ -13,6 +13,7 @@
  * Ids (screens, parts, states, items) are the same in every language; words are translated.
  */
 import { z } from 'astro/zod';
+import { BROWSER_WAYS, type BrowserWay } from './open-link.ts';
 
 const slug = z.string().regex(/^[a-z0-9-]+$/, 'lowercase letters, numbers and "-" only');
 const text = z.string().min(1);
@@ -73,7 +74,7 @@ export const PRACTICE_ICONS = [
 const icon = z.enum(PRACTICE_ICONS);
 
 /** The look-alike screens, their parts a task can name and the states a task can show. */
-export const SCREENS = ['browser', 'search', 'app-store', 'phone-home', 'settings', 'messages', 'ask-ai'] as const;
+export const SCREENS = ['browser', 'search', 'app-store', 'phone-home', 'settings', 'messages', 'ask-ai', 'tabs'] as const;
 export type Screen = (typeof SCREENS)[number];
 
 /**
@@ -88,6 +89,7 @@ export const SCREEN_PARTS: Record<Screen, { parts: readonly string[]; fields: re
   settings: { parts: ['back'], fields: [] },
   messages: { parts: ['box', 'send', 'copy', 'paste'], fields: ['box'] },
   'ask-ai': { parts: ['shot', 'send', 'site'], fields: [] },
+  tabs: { parts: ['tabs', 'menu', 'all-tabs'], fields: [] },
 };
 
 /** States with fixed names (the others are page ids written in `words:`). */
@@ -102,6 +104,8 @@ export const SCREEN_STATES: Record<Screen, readonly string[]> = {
   messages: ['chat', 'menu', 'paste', 'pasted', 'sent'],
   // ask-ai: each page; one with a question has two more, <id>-ask and <id>-answer (screenStates).
   'ask-ai': [],
+  // tabs: each tab's page by its id, then grid (the open tabs side by side) and, in the menu form, menu.
+  tabs: ['grid', 'menu'],
 };
 
 const page = z.object({ title: text.optional(), lines: words.default([]) });
@@ -197,6 +201,46 @@ const phoneHomeWords = z.object({
     .min(2)
     .max(16),
 });
+
+/**
+ * tabs: a browser with two or three tabs, each a page of its own, and the way between them in one
+ * of four forms (`form:`): `strip`, the tabs in a row along the top of a computer's window (a tab
+ * is pressed there); `square-top` and `square-bottom`, a phone's square key at the top (Android's
+ * Chrome) or in the bar at the bottom (Chrome, Firefox and Edge on an iPhone) that shows the open
+ * tabs side by side (state `grid`); `menu`, Safari's ⋯ key at the bottom, its menu (state `menu`)
+ * with the row `all-tabs` (its words: `allTabs`), then the grid. The first tab is this website: it
+ * carries the site's own icon; the others carry a globe. No logos, no real page.
+ */
+const tabsWords = z
+  .object({
+    form: z.enum(['strip', 'square-top', 'square-bottom', 'menu']),
+    /** The menu's row that shows every tab (form menu only), as the real menu says it. */
+    allTabs: text.optional(),
+    tabs: z
+      .array(
+        z
+          .object({
+            id: slug,
+            /** The tab's name, as its page's title. */
+            title: text,
+            address: z.string().default(''),
+            lines: words.default([]),
+          })
+          .strict(),
+      )
+      .min(2)
+      .max(3),
+  })
+  .superRefine((w, ctx) => {
+    if (w.form === 'menu' && !w.allTabs)
+      ctx.addIssue({ code: 'custom', path: ['allTabs'], message: 'form: menu needs allTabs:, the row of its menu' });
+    if (w.form !== 'menu' && w.allTabs)
+      ctx.addIssue({ code: 'custom', path: ['allTabs'], message: 'allTabs: is the row of form menu only' });
+    const ids = w.tabs.map((x) => x.id);
+    for (const id of ids)
+      if (['grid', 'menu', 'tabs', 'all-tabs'].includes(id))
+        ctx.addIssue({ code: 'custom', path: ['tabs'], message: `${id}: a name of the screen itself, pick another id` });
+  });
 
 /**
  * settings: lists of rows, a page per state (a row that opens another list shows an arrow; the task
@@ -433,6 +477,12 @@ export const taskSchema = z.discriminatedUnion('do', [
 const tryCommon = {
   /** The step (its number in the lesson) whose page shows the screen. */
   step: z.number().int().min(1),
+  /**
+   * Only for the learner on this browser (a step with `browsers:`, lesson 0's iPhone step for
+   * Chrome, Firefox and Edge): its own Try it, shown like that version of the step's words. Left
+   * out on a step that has one: the Try it of the device's usual browser.
+   */
+  browser: z.enum(Object.keys(BROWSER_WAYS) as [BrowserWay, ...BrowserWay[]]).optional(),
   /** One or two lines above the screen (left out: the site's own line from locales/<lang>.json). */
   intro: text.optional(),
   tasks: z.array(taskSchema).min(1).max(8),
@@ -448,6 +498,7 @@ const tryItShape = z.discriminatedUnion('screen', [
   z.object({ screen: z.literal('settings'), words: settingsWords, ...tryCommon }),
   z.object({ screen: z.literal('messages'), words: messagesWords, ...tryCommon }),
   z.object({ screen: z.literal('ask-ai'), words: askAiWords, ...tryCommon }),
+  z.object({ screen: z.literal('tabs'), words: tabsWords, ...tryCommon }),
 ]);
 export type TryIt = z.infer<typeof tryItShape>;
 
@@ -460,7 +511,8 @@ const SCREEN_WORDS = {
   settings: settingsWords,
   messages: messagesWords,
   'ask-ai': askAiWords,
-} as const satisfies Record<Screen, z.ZodObject>;
+  tabs: tabsWords,
+} as const satisfies Record<Screen, z.ZodType>;
 
 export const tryItSchema = tryItShape.superRefine((t, ctx) => {
   checkTasks(t, ctx, (i) => ['tasks', i], ['words']);
@@ -616,6 +668,8 @@ export function screenItems(t: TryIt): string[] {
       return t.words.messages.map((m) => m.id);
     case 'ask-ai':
       return t.words.pages.flatMap(askAiItems);
+    case 'tabs':
+      return t.words.tabs.map((x) => x.id);
   }
 }
 
@@ -659,6 +713,14 @@ export function partsInState(t: TryIt, state: string): string[] {
       if (t.words.pages.some((p) => `${p.id}-answer` === state)) return ['site'];
       const now = t.words.pages.find((p) => p.id === state);
       return now ? [...askAiItems(now), ...(now.ask ? ['shot'] : [])] : [];
+    }
+    case 'tabs': {
+      const ids = t.words.tabs.map((x) => x.id);
+      // A computer's tabs are always on view; a phone shows them only side by side, after its key.
+      if (t.words.form === 'strip') return ids.includes(state) ? ids : [];
+      if (state === 'grid') return ids;
+      if (state === 'menu') return ['all-tabs'];
+      return ids.includes(state) ? [t.words.form === 'menu' ? 'menu' : 'tabs'] : [];
     }
   }
 }
@@ -706,6 +768,11 @@ export function screenStates(t: TryIt): string[] {
     const w = t.words;
     const off = new Set([...(w.copy ? [] : ['menu']), ...(w.paste ? [] : ['paste', 'pasted'])]);
     return SCREEN_STATES.messages.filter((s) => !off.has(s));
+  }
+  if (t.screen === 'tabs') {
+    const ids = t.words.tabs.map((x) => x.id);
+    if (t.words.form === 'strip') return ids;
+    return [...ids, 'grid', ...(t.words.form === 'menu' ? ['menu'] : [])];
   }
   if (t.screen === 'app-store' && !t.words.details) return SCREEN_STATES[t.screen].filter((s) => s !== 'details');
   return [...SCREEN_STATES[t.screen]];
@@ -772,7 +839,12 @@ export const questionSchema = z
 
 export const practiceSchema = z
   .object({
-    try: tryItSchema.optional(),
+    /**
+     * One Try it, or a list of them on different steps: a lesson with steps per device may give
+     * each device's own step its own screen (lesson 0: the tabs of a computer, of Android, of an
+     * iPhone). `try` is then the first; `tries` holds them all (one or more) in every case.
+     */
+    try: z.union([tryItSchema, z.array(tryItSchema).min(2).max(4)]).optional(),
     check: z.array(questionSchema).min(1).max(5).optional(),
     /**
      * "Try it on your own" (decision 010): one task of the same kind with another example, done
@@ -782,8 +854,24 @@ export const practiceSchema = z
     own: text.optional(),
   })
   .strict()
-  .refine((p) => p.try || p.check || p.own, 'practice.yaml has none of try:, check: or own:');
+  .refine((p) => p.try || p.check || p.own, 'practice.yaml has none of try:, check: or own:')
+  .superRefine((p, ctx) => {
+    const steps = [p.try ?? []].flat().map((t) => `${t.step} ${t.browser ?? ''}`);
+    if (new Set(steps).size < steps.length)
+      ctx.addIssue({ code: 'custom', path: ['try'], message: 'two Try its on one step: one screen per step (and browser)' });
+  })
+  .transform(({ try: tries, ...rest }) => {
+    const all = [tries ?? []].flat();
+    return { ...rest, ...(all[0] ? { try: all[0] } : {}), tries: all };
+  });
 
 export type Practice = z.infer<typeof practiceSchema>;
+
+/**
+ * Every Try it of a practice, in order: `tries` as the schema makes it, or `try` when the data came
+ * another way (one block, or the list as written).
+ */
+export const triesOf = (p: (Partial<Pick<Practice, 'tries'>> & { try?: TryIt | TryIt[] }) | undefined): TryIt[] =>
+  p?.tries ?? [p?.try ?? []].flat();
 export type Task = z.infer<typeof taskSchema>;
 export type Question = z.infer<typeof questionSchema>;

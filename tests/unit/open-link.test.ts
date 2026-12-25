@@ -276,10 +276,8 @@ describe('rule open beyond the steps: every text a learner reads', () => {
     if (!q) throw new Error('the fixture has Check yourself');
     const wrong = { ...practice, check: [{ ...q, answers: q.answers.map((a, i) => (i ? a : { ...a, why: 'Then open chatgpt.com.' })) }] };
     expect(at(wrong)).toEqual(['practice › check › question 1 › why']);
-    const done = {
-      ...practice,
-      try: practice.try && { ...practice.try, done: { ...practice.try.done, text: 'Now type **chatgpt.com** in your browser.' } },
-    };
+    const changed = practice.try && { ...practice.try, done: { ...practice.try.done, text: 'Now type **chatgpt.com** in your browser.' } };
+    const done = { ...practice, try: changed, tries: changed ? [changed] : [] };
     expect(at(done)).toContain('practice › try › done');
   });
 

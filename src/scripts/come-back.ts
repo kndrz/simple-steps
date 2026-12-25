@@ -1,8 +1,8 @@
 /**
  * The come-back card (src/components/ComeBack.astro, src/lib/come-back.ts): "Keep this lesson open,
  * then come back here.", under the step's title (on a "Try it" step after the
- * practice, before the step's words). It waits hidden in the page and shows until the learner
- * presses "Got it"; from then on this device never shows it again. Its
+ * practice, before the step's words). player.css shows it from the first paint (no jump when it
+ * appears), then this script alone decides, and it shows until the learner presses "Got it"; from then on this device never shows it again. Its
  * "How to come back here" opens the drawing of the way back over the step, like "Not back here?
  * Show me how" under the text. Without JavaScript it stays hidden (lesson 0 teaches the same).
  */
@@ -38,6 +38,10 @@ function closed(): boolean {
 }
 
 export function initComeBack(root: ParentNode = document, userAgent = navigator.userAgent) {
+  // From here on this script alone decides whether the card shows: player.css stops showing it
+  // before the first paint, so a card any return below leaves hidden is hidden, out of the
+  // screen reader's tree and the tab order. Set before card.hidden = false, in the same task: no paint between.
+  document.documentElement.dataset.comeBackReady = '';
   const card = root.querySelector<HTMLElement>('[data-come-back]');
   if (!card || closed()) return;
   // A task done on a phone, read on a computer (walkthrough round 10, lesson 4 step 4): the lesson
@@ -71,6 +75,8 @@ export function initComeBack(root: ParentNode = document, userAgent = navigator.
     } catch {
       /* private mode: it shows again next time */
     }
+    // player.css keeps an unclosed card in the page from the first paint (public/frame-guard.js).
+    document.documentElement.dataset.comeBackClosed = '';
     card.hidden = true;
     // The picture takes back the room the card had (src/scripts/fit.ts).
     document.dispatchEvent(new Event(LAYOUT_CHANGED));
