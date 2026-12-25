@@ -59,7 +59,9 @@ async function copyAddress(button: HTMLButtonElement) {
 }
 
 /** Put text on the clipboard: the clipboard API, else the old select-and-copy. False when neither worked. */
-export async function copyText(text: string, link: HTMLElement): Promise<boolean> {
+export async function copyText(raw: string, link: HTMLElement): Promise<boolean> {
+  // The word joiner that keeps "Wi-Fi" on one line (src/lib/content.ts › keepShortHyphens) stays out of the clipboard.
+  const text = raw.replaceAll('\u2060', '');
   try {
     if (window.isSecureContext && navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);

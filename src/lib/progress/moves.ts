@@ -5,10 +5,11 @@
  * went out), so the device's saved numbers move along with their steps, once.
  *
  * When to add a row: a step is inserted into, removed from or moved within a lesson that is live
- * (published on `main`). Add a row at the END with a new id (date + what + lesson). Never edit,
- * reorder or reuse a row once it has shipped: devices remember the ids they applied, and a changed
- * row would never run again on them, or run twice under a new id. A lesson that was never live
- * needs no row. A move is a removal plus an insertion: the moved step's tick is lost, nothing is
+ * (published on `main`). Add a row at the END with a new id (date + what + lesson), and its line at
+ * the end of SHIPPED in tests/unit/step-moves-shipped.test.ts, which fails when a listed row moves.
+ * Never edit, reorder or reuse a row once it has shipped: devices remember the ids they applied, and
+ * a changed row would never run again on them, or run twice under a new id. A lesson that was never
+ * live needs no row. A move is a removal plus an insertion: the moved step's tick is lost, nothing is
  * ticked wrongly. A step that becomes a task (its kind turns `do`) or stops being one is taken out
  * and put back in by its row (`removed: [n], inserted: [n]`): a tick made before on that number is
  * lost, and a card printed before it does not count it among the tasks done (card.ts › tasksThen).
@@ -16,7 +17,8 @@
  * step kept its number, so its tick stayed with ONE device's version) gets a row that copies the
  * old tick and visit to the new version too (`copied`): a learner who finished the lesson on a
  * computer before it had a computer's own step still finds it finished there. A fork that keeps its
- * own version of such a lesson (without the change) deletes the row before its first deploy.
+ * own version of such a lesson (without the change) deletes the row, and its line in SHIPPED, before
+ * its first deploy.
  *
  * Where it runs: the device store (local.ts) applies the rows a device has not applied yet when it
  * reads the storage (steps seen, ticks and the times of the ticks), and a device that starts today
