@@ -20,15 +20,15 @@ uses: [email-address]
 needs: emailCodeLogin
 short:
   - Your progress is already saved on this device, by itself. You need no account for that.
-  - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}Logging in is not available on this website yet. For now, print a progress card: [**My progress**](tab:progress) › **Print my progress card**. With it, you continue on another device.{{/if}}"
-  - "{{#if features.emailCodeLogin}}There is no password. You type your email address and get a 6-digit code by email.{{else}}For now, your progress is sent nowhere.{{/if}}"
+  - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}Logging in is not available on this website yet. For now, print a progress card: [**My progress**](tab:progress) › **Print my progress card**. On another device, scan the square code on the card with its camera: your progress moves over.{{/if}}"
+  - "{{#if features.emailCodeLogin}}There is no password. You type your email address and get a 6-digit code by email.{{else}}Your progress is sent nowhere: it stays on this device and on your card.{{/if}}"
 explain:
   image: media/shared/explain/same-bookmark.svg
   alt: Two open books on two stands. Both have the same yellow bookmark in the same place, joined by a dotted line. Between them, a person holds an envelope.
   lines:
     - Your progress is a bookmark in the book you read here.
-    - '{{#if features.emailCodeLogin}}Log in on another phone or computer: the same bookmark is there.{{else}}Once logging in is available, the same bookmark is on your other phone or computer too.{{/if}}'
-    - "{{#if features.emailCodeLogin}}The website finds it by your email address. No password needed.{{else}}Then the website will find it by your email address, with no password.{{/if}}"
+    - '{{#if features.emailCodeLogin}}Log in on another phone or computer: the same bookmark is there.{{else}}A printed progress card takes the same bookmark to your other phone or computer.{{/if}}'
+    - "{{#if features.emailCodeLogin}}The website finds it by your email address. No password needed.{{else}}On the other device, scan the square code on the card. No account needed.{{/if}}"
 steps:
   - title: Your progress is already saved on this device
     kind: read

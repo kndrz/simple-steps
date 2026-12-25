@@ -33,10 +33,10 @@ steps:
     text: |
       Try it with this page.
 
-      Press the power button and the volume down button at the same time, then let go. The screen blinks: the screenshot is in your photos.
+      Press the volume down button (1) and the power button (2) at the same time, then let go. The screen blinks: the screenshot is in your photos.
     image:
       src: media/shared/basics/screenshot-android.svg
-      alt: The top of an Android phone, seen from the front. Two buttons on its right edge are circled, the lower end of the long volume button and the short power button under it.
+      alt: 'The top of an Android phone, seen from the front. Two buttons on its right edge are circled: 1, the lower end of the long volume button; 2, the short power button under it.'
     tip: Nothing happens? Hold the power button for a few seconds, then press **Screenshot**.
   - title: Take a screenshot
     kind: do
