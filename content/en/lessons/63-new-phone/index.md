@@ -15,7 +15,7 @@
 id: 63-new-phone
 status: published
 countryChecked: [step 7 warning]
-translatedFrom: {lang: lt, source: "395dcd9e9fed", practice: "82f612e69d62"}
+translatedFrom: {lang: lt, source: "c919a4fa89bf", practice: "82f612e69d62"}
 unverified: the phone words come from help pages, not from a real screen
 order: 290
 group: device
@@ -56,7 +56,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Turn on the new one, press “Start” and join Wi-Fi. Asked for a cable? Press **No cable?** (1), then “Next”, and type the old code. A Samsung shows a QR code? Scan it with the old one.
+    text: Turn on the new one, press “Start” and join Wi-Fi. Asked for a cable? Press **No cable?** (1), then “Next”, and type the old phone’s code. A Samsung shows a QR code? Scan it with the old one.
     image:
       src: media/shared/new-phone/android-no-cable.svg
       alt: 'A new phone’s setup window with a picture of a plug. 1: the button without a frame at the bottom left, circled.'
@@ -66,7 +66,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: 'Unlock the old phone and turn on the new one beside it. On the old one, press the blue button (1). Its camera opens: hold the old phone over the blue pattern on the new one. Then type the old code there.'
+    text: 'Unlock the old phone and turn on the new one beside it. On the old one, press the blue button (1). Its camera opens: hold the old phone over the blue swirl on the new one. Then type the old code there.'
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'The old iPhone with a window popped up at the bottom. 1: the blue button at the bottom of the window, circled.'

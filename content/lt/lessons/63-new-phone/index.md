@@ -65,7 +65,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atrakinkite senąjį ir šalia įjunkite naująjį. Senajame paspauskite iššokusio lango mygtuką (1). Laikykite senąjį virš mėlyno debesėlio naujajame, tada ten įveskite senojo kodą.
+    text: Atrakinkite senąjį ir šalia įjunkite naująjį. Senajame paspauskite iššokusio lango mygtuką (1). Senojo kamerą laikykite virš mėlyno debesėlio naujajame, tada ten įveskite senojo kodą.
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'Senasis „iPhone“, apačioje iššokęs langas. 1 – apibrėžtas mėlynas mygtukas lango apačioje.'
