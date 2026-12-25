@@ -51,10 +51,13 @@ const diagramLesson = ['07-family-message']
 const levelPage = ['everyday', 'start'].map((id) => `levels/${id}/`).find((path) => existsSync(`dist/${path}index.html`));
 // "Where do I start?" exists when levels.yaml has questions.
 const wherePage = existsSync('dist/where/index.html') ? 'where/' : null;
-// "Try it" (practice.yaml): the step with the search page, and its lesson's "Check yourself" page.
+// "Try it" (practice.yaml): the step with the search page. Since lesson 22's rewrite (2026-12-24) no
+// lesson of the site has one (its old practice is the test lesson 954-practice-search of the
+// devices-e2e copy), so these shots wait for a lesson that does. "Check yourself": lesson 22's test.
 const tryLesson = 'lessons/22-find-a-recipe/';
 const tryStep =
   existsSync(`dist/${tryLesson}1/index.html`) && readFileSync(`dist/${tryLesson}1/index.html`, 'utf8').includes('data-try-data');
+const checkPage = existsSync(`dist/${tryLesson}check/index.html`) ? `${tryLesson}check/` : null;
 /** Type the search, then press the ad: the results with the ad's own answer under the screen. */
 async function tryAd(page) {
   await page.locator('[data-try-screen] [data-part="address"]:visible').click();
@@ -100,9 +103,9 @@ const shots = [
     ? [
         ['try-it', `${tryLesson}1/`, tryAd, false, 'both'],
         ['try-it-hint', `${tryLesson}1/`, tryHint, false, 'light'],
-        ['try-it-check', `${tryLesson}check/`, checkOpen, false, 'light'],
       ]
     : []),
+  ...(checkPage ? [['try-it-check', checkPage, checkOpen, false, 'light']] : []),
   ['lessons', 'lessons/', null, true, 'both'],
   ['lessons-topics', 'lessons/topics/', null, true, 'none'],
   ['levels', 'levels/', null, true, 'light'],

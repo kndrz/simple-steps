@@ -136,6 +136,23 @@ html.has-bottom-keys {
   border-top: var(--bw) solid var(--line);
   background: var(--paper);
 }
+/* "More below: scroll down" (src/scripts/more-below.ts): a laptop's words column whose words run on
+   under the keys. The bar's own first row, not a key: screen readers skip it (they read the step). */
+.player-nav[data-more-below]::before {
+  content: '↓ ' attr(data-more);
+  content: '↓ ' attr(data-more) / '';
+  flex: 1 0 100%;
+  order: -1;
+  margin-bottom: calc(-1 * var(--s-3) + 0.15rem);
+  line-height: 1.2;
+  color: var(--ink-soft);
+  font-size: var(--t-body);
+  font-weight: 700;
+  text-align: center;
+}
+.player-nav[data-more-below] {
+  padding-top: 0.1rem;
+}
 .player-nav .button {
   min-height: 3.6rem; /* 72px */
   padding: var(--s-1) var(--s-3);
@@ -430,6 +447,13 @@ html.has-bottom-keys {
   /* A task done on a phone, read on a computer: no flash before come-back.ts leaves its card hidden.
      The card carries data-phone-task on such a step (ComeBack.astro › phoneTask). */
   html[data-computer] .come-back[data-phone-task][hidden] {
+    display: none !important;
+  }
+  /* A step of one device's own path, read on a browser that follows another's: the same. The card
+     carries its path (ComeBack.astro › path), <html> the browser's (data-own-path). */
+  html[data-own-path='android'] .come-back[data-path]:not([data-path='android'])[hidden],
+  html[data-own-path='iphone'] .come-back[data-path]:not([data-path='iphone'])[hidden],
+  html[data-own-path='computer'] .come-back[data-path]:not([data-path='computer'])[hidden] {
     display: none !important;
   }
 }
@@ -1734,6 +1758,9 @@ main:has(> .player) {
   .proof-paste {
     display: none;
   }
+}
+.player-figure-example {
+  margin-top: var(--s-3);
 }
 
 /*

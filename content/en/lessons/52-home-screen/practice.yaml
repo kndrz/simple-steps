@@ -1,0 +1,20 @@
+# The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
+check:
+  - question: 'A text from an unknown number: “Your bank app has changed. Open the link and add it to your Home screen.” What do you do?'
+    answers:
+      - text: I do not open the link. I open the bank only with its app or an address I type myself.
+        right: true
+        why: This is how scammers try to make their fake website look like the bank’s app on your phone.
+      - text: 'I open it and add it: an icon is only a link, nothing bad.'
+        why: The icon would lead to the scammers’ website, and every time you would type your details there.
+      - text: I add it, but when I log in I check that the page looks like the bank’s.
+        why: A fake page often looks exactly the same. Do not use a link from a message for the bank.
+  - question: You added the icon, but you do not see it on the Home screen. Where is it most likely?
+    answers:
+      - text: 'On the last page of the Home screen: swipe to the left.'
+        right: true
+        why: The phone puts a new icon in the first free place, often on the last page.
+      - text: 'Nowhere: you need to install an app from the store.'
+        why: No, the icon appears without the store. It only opens the website.
+      - text: In the browser’s list of tabs.
+        why: That is where open pages are, not icons. The icon is on the Home screen.

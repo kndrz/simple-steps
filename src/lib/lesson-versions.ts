@@ -2,6 +2,7 @@
  * Which version of a lesson a build shows, and whether with its steps. Pure functions (no Astro),
  * used by src/lib/content.ts and unit-tested.
  */
+import type { SiteConfig } from './config';
 import type { Lesson } from './schema';
 
 /**
@@ -29,6 +30,25 @@ export function shownAs(
 export function asShown(lesson: Lesson, features: Record<string, boolean>, shortOnly = false): Lesson {
   if (shortOnly) return { ...lesson, draft: true, status: 'published' };
   return switchedOff(lesson, features) ? { ...lesson, draft: true } : lesson;
+}
+
+type Open = Lesson['open'];
+
+/**
+ * The lesson with every `open:` that names one of this country's websites (`site: doctorBooking`)
+ * opening that website, with its address and name, where site.config.yaml › countrySites has it.
+ * Without it the general site stays (a search engine). The text names the site through
+ * {{countrySites.<key>.name}} and picks its words with {{#if countrySites.<key>.url}}.
+ */
+export function withCountrySites(lesson: Lesson, sites: SiteConfig['countrySites']): Lesson {
+  const swap = <O extends Open>(open: O): O => {
+    if (!open || typeof open === 'string' || !open.site) return open;
+    const own = sites[open.site];
+    return (own ? { url: own.url, ...(own.label ? { label: own.label } : {}), name: own.name } : open) as O;
+  };
+  const uses = [lesson.open, ...lesson.steps.map((s) => s.open)].some((o) => o && typeof o !== 'string' && o.site && sites[o.site]);
+  if (!uses) return lesson;
+  return { ...lesson, open: swap(lesson.open), steps: lesson.steps.map((s) => (s.open === undefined ? s : { ...s, open: swap(s.open) })) };
 }
 
 /**

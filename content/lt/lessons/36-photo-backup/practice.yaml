@@ -6,7 +6,7 @@ check:
     answers:
       - text: Jos dingo kartu su telefonu.
         why: Nedingo. Kopijos buvo jūsų paskyroje, ne tik telefone.
-      - text: Naujame telefone prisijungiu prie tos pačios paskyros, ir jos ten.
+      - text: Naujame telefone prisijungiu prie tos pačios paskyros – ir jos vėl atsiranda.
         right: true
         why: Būtent tam kopija ir yra. Nuotraukos atsiranda pačios.
       - text: Jos liko SIM kortelėje.
@@ -26,6 +26,6 @@ check:
         why: Nereikia. Kopija visas nuotraukas įkels pati.
       - text: Kasdien kopiją įjungiu iš naujo.
         why: Nereikia. Įjungta kopija veikia pati, kol jos neišjungiate.
-      - text: Palieku telefoną prie „Wi-Fi“ ir kroviklio, vėliau pažiūriu, ar baigta.
+      - text: Palieku telefoną prijungtą prie „Wi-Fi“ ir įkroviklio, o vėliau pažiūriu, ar baigta.
         right: true
-        why: Pirmą kartą kopijos keliasi kelias valandas. Paskui naujos nuotraukos keliasi pačios.
+        why: Pirmą kartą kopijos įkeliamos kelias valandas. Paskui naujos nuotraukos įkeliamos pačios.
