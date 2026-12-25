@@ -7,11 +7,28 @@
  * words (src/components/ComeBack.astro): the practice never leaves the page, the real task does.
  */
 import { readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { type Browser, expect, test } from '@playwright/test';
 import { agents, builtPages, comeBackPages, devicePathComeBackPages, guide, guideUrl, phoneTaskComeBackPages, t } from './helpers';
 
 /** A built page's HTML, by its path. */
 const html = (path: string) => readFileSync(`dist/${path}index.html`, 'utf8');
+/** A Mac's name for itself. An iPad says the same: its touch screen tells it apart (src/scripts/open-link.ts › pathOf). */
+const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15';
+/** A browser that names itself `userAgent`, with `touchPoints` on its screen (an iPad: 5). */
+async function readerOn(browser: Browser, userAgent: string, touchPoints?: number) {
+  const context = await browser.newContext({ userAgent });
+  if (touchPoints)
+    await context.addInitScript((n) => Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => n }), touchPoints);
+  return context;
+}
+/** Who does a phone's task on the device in hand: a phone and an iPad ("iPhone or iPad"), not a computer. */
+const phoneTaskReaders = [
+  { name: 'Windows', userAgent: agents.computer, phone: false },
+  { name: 'Mac', userAgent: mac, phone: false },
+  { name: 'Android', userAgent: agents.android, phone: true },
+  { name: 'iPhone', userAgent: agents.iphone, phone: true },
+  { name: 'iPad', userAgent: mac, touchPoints: 5, phone: true },
+];
 
 test('come-back card: once on the step that sends the learner away, closed for good with "Got it"', async ({ page }, info) => {
   // The steps every device shares, then those of the browser's own path (Pixel 7: Android; Desktop
@@ -225,29 +242,58 @@ test('lesson 0, a lesson for every device: its first page asks; an old link to i
   }
 });
 
-test('a task done on a phone, read on a computer: no come-back card and no tab help, "Do this on your phone" instead (walkthrough round 10, lesson 4 step 4)', async ({
+test('a task done on a phone, read on a computer: no come-back card and no tab help, "Do this on your phone" instead (walkthrough round 10, lesson 4 step 4; a phone lesson\'s shared steps, 24 and 44 step 2); an iPad does it as an iPhone does', async ({
   browser,
 }, info) => {
   test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
-  const step = phoneTaskComeBackPages()[0];
-  test.skip(!step, 'no phone task with a come-back card');
-  for (const family of ['computer', 'android'] as const) {
-    const userAgent = agents[family];
-    const context = await browser.newContext({ userAgent });
+  const steps = phoneTaskComeBackPages();
+  test.skip(steps.length === 0, 'no phone task with a come-back card');
+  for (const { name, userAgent, touchPoints, phone } of phoneTaskReaders) {
+    const context = await readerOn(browser, userAgent, touchPoints);
+    const page = await context.newPage();
+    for (const step of steps) {
+      await page.goto(step);
+      const on = `${step} read on ${name}`;
+      // "Show me how to switch tabs" in Stuck? is there (a key opening a sheet by now, or still its <details>).
+      const how = page.locator('.way-back-how[data-phone-task]');
+      await expect(how, on).toHaveCount(1);
+      if (!phone) {
+        await expect(page.locator('.player-say > .way-back-phone'), on).toBeVisible();
+        await expect(page.locator('[data-come-back]'), on).toBeHidden();
+        await expect(how, on).toBeHidden();
+      } else {
+        // The iPad too (review of PR 161, S1): it follows the iPhone's steps, "iPhone or iPad".
+        await expect(page.locator('[data-come-back]'), on).toBeVisible();
+        await expect(page.locator('.player-say > .way-back-phone'), on).toBeHidden();
+        expect(await how.evaluate((el) => (el as HTMLElement).hidden), on).toBe(false);
+      }
+      // Lesson 44's code to practise on (`practiceCode`): on a computer, for the phone in hand; a phone
+      // or an iPad does the task with its own camera, which cannot read its own screen.
+      const code = page.locator('.practice-code');
+      if ((await code.count()) > 0) {
+        if (phone) await expect(code, on).toBeHidden();
+        else await expect(code, on).toBeVisible();
+      }
+    }
+    await context.close();
+  }
+});
+
+test("a phone lesson's words to copy: the Copy key on a phone and an iPad, none on a computer, where a copy can't reach the phone (walkthrough round 8, lesson 35 step 2)", async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
+  const step = builtPages().find(
+    (p) => /^lessons\/[^/]+\/(?:[a-z]+\/)?\d+\/$/.test(p) && /class="player-say"[\s\S]*data-prompt-copy[^>]*data-phones-only/.test(html(p)),
+  );
+  test.skip(!step, 'no phone lesson has words to copy');
+  for (const { name, userAgent, touchPoints, phone } of phoneTaskReaders) {
+    const context = await readerOn(browser, userAgent, touchPoints);
     const page = await context.newPage();
     await page.goto(step!);
-    if (family === 'computer') {
-      await expect(page.locator('.player-say > .way-back-phone')).toBeVisible();
-      await expect(page.locator('[data-come-back]')).toBeHidden();
-      // "Show me how to switch tabs" in Stuck? is there, and hidden (a key opening a sheet by now, or still its <details>).
-      const how = page.locator('.way-back-how[data-phone-task]');
-      await expect(how).toHaveCount(1);
-      await expect(how).toBeHidden();
-    } else {
-      await expect(page.locator('[data-come-back]'), family).toBeVisible();
-      await expect(page.locator('.way-back-how[data-phone-task]'), family).toHaveCount(1);
-      expect(await page.locator('.way-back-how[data-phone-task]').evaluate((el) => (el as HTMLElement).hidden), family).toBe(false);
-    }
+    const copy = page.locator('.player-say [data-prompt-copy]');
+    if (phone) await expect(copy, `${step} read on ${name}`).toBeVisible();
+    else await expect(copy, `${step} read on ${name}`).toBeHidden();
     await context.close();
   }
 });
@@ -263,7 +309,6 @@ test("a step of one device's own path: the come-back card on that device only, a
     'no lesson with a come-back card on the steps of each device',
   );
   // An iPad says it is a Mac: its touch screen tells it apart, and it follows the iPhone's steps ("iPhone or iPad").
-  const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15';
   const readers = [
     { name: 'Android', userAgent: agents.android, own: 'android' },
     { name: 'iPhone', userAgent: agents.iphone, own: 'iphone' },
@@ -272,9 +317,7 @@ test("a step of one device's own path: the come-back card on that device only, a
     { name: 'Windows', userAgent: agents.computer, own: 'computer' },
   ];
   for (const { name, userAgent, own, touchPoints } of readers) {
-    const context = await browser.newContext({ userAgent });
-    if (touchPoints)
-      await context.addInitScript((n) => Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => n }), touchPoints);
+    const context = await readerOn(browser, userAgent, touchPoints);
     const page = await context.newPage();
     for (const { path, page: step } of steps) {
       await page.goto(step!);
