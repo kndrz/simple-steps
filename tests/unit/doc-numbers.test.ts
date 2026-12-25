@@ -66,13 +66,17 @@ describe('README numbers', () => {
     expect(readmeNumber('no count here', 'topics')).toBeUndefined();
   });
 
-  it('the lessons written, and the lessons on the site with saving progress off and on', () => {
-    expect(readmeNumber(readme, 'lessons written'), 'README: "<n> lessons written"').toBe(written.length);
-    expect(readmeNumber(readme, 'lessons are on the site'), 'README: "<n> lessons are on the site" (every switch off)').toBe(off.length);
-    if (on.length !== off.length) {
-      const m = readme.match(/\b(\d+) where saving progress is switched on\b/);
-      expect(Number(m?.[1]), 'README: "<n> where saving progress is switched on" (every switch on)').toBe(on.length);
-    }
+  // The README need not count the lessons (then a lesson pull request never edits it); a count it
+  // gives must be right.
+  it('the lessons written, and the lessons on the site with saving progress off and on, where the README counts them', () => {
+    const says = (noun: string, n: number, what: string) => {
+      const given = readmeNumber(readme, noun);
+      if (given !== undefined) expect(given, `README: "<n> ${noun}" (${what})`).toBe(n);
+    };
+    says('lessons written', written.length, 'published in a language of the site');
+    says('lessons are on the site', off.length, 'every switch off');
+    const m = readme.match(/\b(\d+) where saving progress is switched on\b/);
+    if (m && on.length !== off.length) expect(Number(m[1]), 'README: "<n> where saving progress is switched on"').toBe(on.length);
     // Each lesson left out is named with the switch that brings it.
     for (const data of written.filter((d) => !off.includes(d))) {
       expect(readme, `README: the switch of a lesson that is not on the site (features.${data.needs})`).toContain(`features.${data.needs}`);

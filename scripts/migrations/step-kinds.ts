@@ -28,6 +28,7 @@ import { contentLangs, lessonFile, lessonIds, setFrontMatter, splitFrontMatter }
  * language). Chosen by hand on 2026-12-16 from what each step asks of the learner: do = they act
  * on their device or on paper now; read = an idea, a fact or advice for later; spot = an example
  * to recognise, its signs marked in the picture.
+ * Frozen: a lesson written after this upgrade carries its own tags, so new lessons are not added here.
  */
 export const UPSTREAM: Record<string, { recipe: Recipe; kinds: string }> = {
   '00-how-to-use': { recipe: 'app-tour', kinds: 'read read read do do read read do do do' },
