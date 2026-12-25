@@ -8,6 +8,7 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
 - An enlarged picture opens whole, fitted to the screen, not at 1.5× cut on both sides; Bigger zooms in from there.
@@ -96,6 +97,10 @@ forks should read **Changed** and **Removed** before pulling).
 - Lesson 38 step 2 on a laptop (1366×768): line 3 and the way back fit above Back / Next. The Mac's Cmd key moved to the tip.
 - Lesson 38 step 2 on a 1280×720 laptop: the way back fits above Back / Next too. The question to copy is one line
   shorter ("Is this shop real?" in front of the shop's words).
+- On a step that asks for the device (a step's address with no device in it, such as lesson 5 step 2),
+  **Stuck?** › **How do I take a screenshot?** opens the screenshot lesson for the learner's device and its
+  end leads back to that step, as on any other step; it used to open the lesson's first page with no way
+  back. The line above that key names the keys of the learner's device there, not always Android's.
 - **Lesson 37's Android drawings show an Android phone**: the two Wi-Fi pictures for Android had the
   iPhone's pill-shaped camera; they now have the round camera hole and the Android corners.
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says

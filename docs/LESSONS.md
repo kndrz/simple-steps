@@ -627,11 +627,11 @@ explain:                                     # optional
     - It answers from what it remembers. Now and then an answer is wrong, and it sounds just as sure.
     - So check anything that matters in a second place.
 steps:
-  - title: Switch on a second lock
+  - title: Make your own password
     text: |
       …
     explain:                                 # the same three lines on a step: the key sits under its text
-      image: media/shared/explain/second-lock.svg
+      image: media/shared/explain/own-keys.svg
       alt: …
       lines:
         - …
@@ -726,6 +726,7 @@ uses. The whole model, with a diagram: [CURRICULUM.md](CURRICULUM.md).
 | `group: talk` | yes | The topic: an id from `content/<lang>/groups.yaml` (`device`, `internet`, `talk`, `ai`, `life`, `work`, `services`, `safe`). The field keeps its old name. |
 | `ai-stage: ask` | lessons that use AI | Its rung on the AI ladder (`aiStages` in `levels.yaml`): `understand`, `ask`, `check`, `create`, `delegate`. |
 | `teaches: [email-address]` | yes, at least one | What a learner can do after it: ids from `content/skills.yaml`. Only what its steps really do. Its end page says "You can now:" with their names (`content/<lang>/skills.yaml`), so it is never empty (`lessons:check` rule `teaches`). |
+| `skills: {set-alarm: Set an alarm on the phone}` | a lesson with a new skill | The new skill it teaches, named in this language (each id is in `teaches:`). It counts as a skill of `content/skills.yaml`, so a lesson pull request touches no shared skill file. An id lives here or in `content/skills.yaml`, never both, in one lesson only, and that lesson names it in every language it is in (`lessons:check` errors otherwise). |
 | `uses: [email-address]` | no | What it builds on. A skill it also teaches itself does not count. |
 | `platforms: [windows, mac]` | no | The devices it is for; left out, it works on any device (it happens in a web page). Ids: `android`, `iphone`, `windows`, `mac`, `chromebook`. |
 | `only: [iphone]` on a step | no | The step is for these devices only ([below](#one-lesson-several-devices)). |

@@ -1,75 +1,36 @@
-# "Try it" for lesson 3 (docs/LESSONS.md, "Try it").
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The address
-# shop.example stays as it is. The passwords are made-up examples: build them from usual words of
-# your language, and give the third answer of task 2 a letter your language has beyond a to z.
-try:
-  step: 2
-  screen: browser
-  words:
-    pages:
-      - id: new-password
-        address: shop.example/sign-up
-        title: Create a password
-        lines: [You will need it each time you sign in.]
-  tasks:
-    - do: choose
-      ask: Which of these passwords is built the way this step says?
-      options:
-        - text: Sam1975
-        - text: lamp-river-sock-cherry
-          right: true
-        - text: qwerty123
-      feedback:
-        right: Four words that have nothing to do with each other. Long, and easy for you to remember.
-        again: A name with a year, or keys next to each other on the keyboard, are guessed in seconds. Look for three or four words joined with hyphens.
-        hint: The one made of four words with hyphens between them.
-    - do: choose
-      ask: The website also wants a capital letter and a number. Which one do you type?
-      options:
-        - text: Lamp-river-sock-cherry7
-          right: true
-        - text: lamp-river-sock-cherry
-        - text: Lamp-river-sock-café7
-      feedback:
-        right: A capital first letter, a number at the end, and plain letters from a to z.
-        again: Make the first letter a capital and add a number at the end. Use plain letters from a to z, without accents.
-        hint: Look for a capital L at the start, a 7 at the end and no letter with an accent.
-  done:
-    text: 'Now do it for real: think of three or four unrelated words and join them with hyphens.'
-    show: new-password
-
-# "Check yourself" (same page of docs/LESSONS.md). Translating: keep the order of the answers, right:
-# and the picture file. The made-up password of question 1 is a dog's name and a year in your language.
+# "Check yourself" for lesson 3 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# case. Translating: translate the words, keep the order of the answers, right: and the picture's file.
+# The passwords are made-up examples: build them from usual words of your language, a name and a year,
+# a team and numbers.
+# No "Try it" screen: the learner makes up a password straight away.
 check:
-  - question: Your email needs a new password. You think of Rex2020, your dog's name and a year. Is it a good one?
+  - question: Peter is making a password for his email. Which one is best?
     image:
       src: media/shared/safety/password-page.svg
-      alt: 'A computer and a phone at myaccount.google.com, its password page: two fields for the new password, and under them the button, circled on both.'
+      alt: A computer and a phone at myaccount.google.com, its password page. Two fields for the new password, and under them the button, circled on both.
     answers:
-      - text: No. Three or four unrelated words in a row are better.
+      - text: tea-train-milk-bed
         right: true
-        why: A program finds a short password fast, a long one it does not. Rex2020 is short.
-      - text: Yes. Nobody knows my dog's name.
-        why: Programs try names and years first, millions a second. They do not need to know your dog.
-      - text: Yes, if I add ! at the end.
-        why: It stays short, and a short one is found fast. Length matters most.
-  - question: Your email has a strong password now. Your bank wants one too. Which do you use?
+        why: Four unrelated words make it long, hard to guess and easy to remember.
+      - text: Peter1968
+        why: A name and a year of birth are what gets tried first. Easy to guess.
+      - text: Arsenal123
+        why: A favourite team and “123” are easy to guess.
+  - question: A shop's website asks you to make a password. Your email password is a very good one. What do you type?
     answers:
-      - text: A new one, made of other words.
+      - text: Another, new password.
         right: true
-        why: Each account gets its own password. A thief with one copy then opens one door only.
-      - text: The email one. It is strong already.
-        why: Then one stolen copy opens both. Build a new one from other words.
-      - text: The email one with a 2 at the end.
-        why: That is nearly the same key. Build a new one from other words.
-  - question: You made two new passwords. Where do you keep them?
+        why: If the shop's password is stolen, your email stays safe.
+      - text: The same one, it is good.
+        why: Stolen from the shop, it is the first thing tried on your email. Make up another.
+      - text: The same one with a number at the end.
+        why: That is nearly the same one, easy to guess. Make up a different one.
+  - question: You lost the notebook with your passwords. Which one do you change first?
     answers:
-      - text: In a notebook at home, away from the computer.
+      - text: 'The email one: through it, all the others can be changed.'
         right: true
-        why: Thieves online cannot reach paper in your home. Note which account each one is for.
-      - text: On a note stuck to the screen.
-        why: Anyone who walks past can read it. Keep a notebook at home instead.
-      - text: In a photo on my phone.
-        why: Whoever sees your photos sees the passwords too. Write them in the notebook.
-      - text: In an email to myself.
-        why: Whoever gets into your email finds the list right there. Use the notebook.
+        why: Whoever gets into your email can reset the passwords of your other accounts.
+      - text: The weather app's.
+        why: That one matters little. Email first, since the other passwords are changed through it.
+      - text: None, someone will bring the notebook back.
+        why: Do not take the risk. Change your email password first.
