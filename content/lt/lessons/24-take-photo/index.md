@@ -36,7 +36,7 @@ explain:
 steps:
   - title: Kurią nuotrauką galima perskaityti?
     kind: read
-    text: Kairėje nuotrauka kreiva ir neryški – jos neperskaitys nei žmogus, nei DI. Dešinėje – nufotografuota tiesiai iš viršaus, šviesoje, matyti visa lentelė.
+    text: Kairėje nuotrauka kreiva ir neryški – jos neperskaitys nei žmogus, nei DI. Dešinėje nuotrauka daryta tiesiai iš viršaus, šviesoje, joje matyti visa lentelė.
     image:
       src: media/shared/ai/sharp-photo.svg
       alt: Du telefonai su tos pačios lentelės nuotrauka. Kairėje, su raudonu kryžiumi, – kreiva ir susiliejusi. Dešinėje, su žalia varnele, – tiesi, ryški ir visa telpa į kadrą, šalia – saulė.
@@ -54,12 +54,12 @@ steps:
     text: Paspauskite mažą paveikslėlį šalia apvalaus mygtuko (1). Ant nuotraukos išskėskite du pirštus (2) ir perskaitykite smulkiausią eilutę. Neįskaitoma? Fotografuokite dar kartą.
     image:
       src: media/shared/basics/photo-zoom.svg
-      alt: 'Du telefonai. 1 – kameroje apibrėžtas mažas paveikslėlis šalia apvalaus mygtuko. 2 – atverta nuotrauka ir du pirštai, kurie skleidžiasi į šonus.'
+      alt: 'Du telefonai. 1 – kameroje apibrėžtas mažas paveikslėlis šalia apvalaus mygtuko. 2 – atidaryta nuotrauka ir du pirštai, kurie skleidžiasi į šonus.'
     tip: Suglauskite pirštus – nuotrauka vėl sumažės.
   - title: Nusiųskite artimam žmogui
     kind: do
     away: true
-    text: Atverkite pokalbį su artimu žmogumi. Paspauskite paveikslėlio ženklą prie laukelio (1), pasirinkite nuotrauką (2) ir išsiųskite.
+    text: Atidarykite pokalbį su artimu žmogumi. Paspauskite paveikslėlio ženklą prie laukelio (1), pasirinkite nuotrauką (2) ir išsiųskite.
     image:
       src: media/shared/basics/photo-send.svg
       alt: 'Du telefonai. 1 – žinučių programėlėje apibrėžtas nuotraukos ženklas laukelio gale. 2 – nuotraukų sąraše apibrėžta pirmoji nuotrauka.'

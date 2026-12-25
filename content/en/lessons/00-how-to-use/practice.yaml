@@ -129,11 +129,11 @@ try:
 check:
   - question: You pressed **Open wikipedia.org** and the lesson is gone. Where is it?
     answers:
-      - text: Still open, in its own tab. I go back to that tab.
+      - text: Still open in its own tab. I go back to that tab.
         right: true
         why: The button opens the website in a new tab, and the lesson stays in its own tab.
       - text: It closed. I start again.
-        why: Nothing closed. The lesson is still open in its own tab. Press the tabs button to find it.
+        why: Nothing closed. The lesson is still open in its own tab. Go back to that tab.
       - text: The other website replaced it.
         why: The other website opened next to it, in a new tab. The lesson stayed.
   - question: A step is not clear, and you are stuck. What do you do?
@@ -143,7 +143,7 @@ check:
     answers:
       - text: Press **Stuck?** at the top.
         right: true
-        why: It offers help with this step, a ready AI question and a way to send the step to a person.
+        why: There you find a ready question for AI and a way to send the step to someone.
       - text: Close the website. Something must be broken.
         why: You can't break anything here. Press **Stuck?** at the top to get help.
       - text: Wait. Help pops up after a while.

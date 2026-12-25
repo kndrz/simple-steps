@@ -37,9 +37,9 @@ uses: [take-photo, ask-ai]
 #   is taken first, lesson 24). "Add the maker" does not fit in there: (140 letters): it is in the text.
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 short:
-  - Nufotografuokite iš arti klaidos kodą ekranėlyje arba lentelę su skaičiais.
+  - Nufotografuokite iš arti klaidos kodą ekranėlyje arba lipduką su modeliu ir numeriais.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** ir pasirinkite nuotrauką.
-  - 'Paklauskite: „Kas tai ir ką tai reiškia? Ką galiu patikrinti pats?“ Prirašykite gamintojo pavadinimą.'
+  - 'Paklauskite: „Kas tai ir ką reiškia? Ką galiu patikrinti be meistro?“ Prirašykite gamintojo pavadinimą.'
   - Prieš užsakydami detalę, jos numerį palyginkite su numeriu ant senosios.
   - Dujų ir elektros patys netaisykite. Kvieskite meistrą.
 open: https://chatgpt.com
@@ -76,10 +76,10 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite iš arti klaidos kodą ar lentelę. Prie klausimo prirašykite gamintojo pavadinimą.
+      Nufotografuokite iš arti klaidos kodą ar lipduką su numeriais. Prie klausimo prirašykite gamintojo pavadinimą.
       Dujų ir elektros patys netaisykite. Kvieskite meistrą.
-    prompt: Kas tai ir ką tai reiškia? Ką galiu patikrinti pats?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotrauką, įklijuokite klausimą, tada rodyklę.
+    prompt: Kas tai ir ką reiškia? Ką galiu patikrinti be meistro?
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotrauką, įklijuokite klausimą ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
