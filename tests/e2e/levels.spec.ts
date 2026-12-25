@@ -383,6 +383,7 @@ test('find a lesson: the search box keeps the cards that match, says how many, a
   await box.fill('qqqqzzzz');
   await expect(cards.locator('visible=true')).toHaveCount(0);
   await expect(page.locator('.lesson-group').locator('visible=true')).toHaveCount(0);
+  await expect(page.getByRole('status').filter({ hasText: t('lessons.searchNone') })).toBeVisible();
   await expect(page.getByRole('link', { name: t('lessons.byTopicTitle') }).last()).toBeVisible();
   // Emptied again: the whole list is back.
   await box.fill('');

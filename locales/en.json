@@ -98,7 +98,7 @@
     "search": "Find a lesson",
     "searchHint": "Type what you want to do, for example “block a number”.",
     "searchFound": "Lessons found: {n}",
-    "searchNone": "No lesson found. Try another word, or pick a topic:",
+    "searchNone": "No lesson found. Try another word, or pick a topic.",
     "levelJump": "Levels",
     "level": "Level: {level}",
     "devices": "For: {devices}",

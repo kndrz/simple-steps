@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fold, haystack, matching, searchWords } from '../../src/lib/search';
+import { fold, haystack, holds, matching, searchWords } from '../../src/lib/search';
 
 describe('lesson search (src/lib/search.ts)', () => {
   it('drops accents and case, so a keyboard without ą, č, š still finds a word', () => {
@@ -10,6 +10,13 @@ describe('lesson search (src/lib/search.ts)', () => {
     expect(searchWords('passwords Užblokuoti')).toEqual(['passwor', 'uzblokuo']);
     expect(matching([haystack('Safe passwords')], 'password')).toEqual([0]);
     expect(matching([haystack('Užblokuokite įkyrų numerį')], 'užblokuoti numerį')).toEqual([0]);
+  });
+  it('a short word must start a word; a longer one may sit inside one', () => {
+    expect(holds(haystack('Start here'), 'art')).toBe(false);
+    expect(holds(haystack('A happy app'), 'app')).toBe(true);
+    expect(matching([haystack('Start here'), haystack('Art online')], 'art')).toEqual([1]);
+    expect(matching([haystack('During a call'), haystack('Ring tones')], 'ring')).toEqual([1]);
+    expect(holds(haystack('Užblokuokite numerį'), searchWords('blokuoti')[0]!)).toBe(true);
   });
   it('finds a word written together or apart ("wifi", "Wi-Fi")', () => {
     expect(matching([haystack('Prisijunkite prie „Wi-\u2060Fi“')], 'wifi')).toEqual([0]);

@@ -3,8 +3,15 @@
  * string matching in the browser over the cards already on the page: nothing is sent anywhere, and
  * nothing is stored. Written for any language, not one: accents are dropped (a phone keyboard
  * without ą, č, š still finds „žadintuvą“), and a long word loses its last two letters, so another
- * ending of it still matches („žadintuvas“ finds „žadintuvą“, "passwords" finds "password").
+ * ending of it still matches („žadintuvas“ finds „žadintuvą“, "passwords" finds "password"). A short
+ * word (under 5 letters) must start a word on the card, so "art" does not find "start"; a longer one
+ * may sit inside a word, so „blokuoti“ still finds „užblokuokite“.
  */
+
+/** Whether a card (a haystack) holds a search word, by the rule above. */
+export function holds(card: string, word: string): boolean {
+  return word.length < 5 ? card.includes(` ${word}`) : card.includes(word);
+}
 
 /** Lower case, accents and marks off ("Žadintuvą" → "zadintuva"). */
 export function fold(text: string): string {
@@ -46,10 +53,10 @@ export function matching(cards: readonly string[], query: string): number[] {
   const words = new Set(long.length > 0 ? long : typed);
   const weight = new Map<string, number>();
   for (const w of words) {
-    const on = all.filter((i) => cards[i]!.includes(w)).length;
+    const on = all.filter((i) => holds(cards[i]!, w)).length;
     if (on > 0) weight.set(w, Math.log((cards.length + 1) / on));
   }
-  const score = all.map((i) => [...weight].reduce((sum, [w, v]) => sum + (cards[i]!.includes(w) ? v : 0), 0));
+  const score = all.map((i) => [...weight].reduce((sum, [w, v]) => sum + (holds(cards[i]!, w) ? v : 0), 0));
   const best = Math.max(0, ...score);
   return best === 0 ? [] : all.filter((i) => score[i]! >= best * 0.75);
 }

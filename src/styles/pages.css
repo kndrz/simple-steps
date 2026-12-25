@@ -617,8 +617,10 @@
   /* The browser's own small clear cross is under the 48px rule; Delete or Esc empties the box. */
   appearance: none;
 }
-.lesson-search [role='status']:empty {
-  display: none;
+.lesson-search [role='status'] {
+  /* Always in the page (a live region that appears late is often not read out); empty, it takes no room. */
+  min-height: 0;
+  margin: var(--s-2) 0 0;
 }
 .lesson-search [data-search-none] {
   margin: var(--s-3) 0 0;

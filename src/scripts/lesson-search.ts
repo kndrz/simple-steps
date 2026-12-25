@@ -28,7 +28,12 @@ if (box && list) {
     });
     for (const s of sections) s.hidden = !s.querySelector('[data-lesson-id]:not([hidden])');
     if (jump) jump.hidden = query !== '';
-    status.textContent = query && shown.size ? formatMessage(lang, box.dataset.found ?? '', { n: shown.size }) : '';
+    // One live line says what happened, the count or "nothing found", so a screen reader hears both.
+    status.textContent = !query
+      ? ''
+      : shown.size
+        ? formatMessage(lang, box.dataset.found ?? '', { n: shown.size })
+        : (box.dataset.none ?? '');
     none.hidden = !query || shown.size > 0;
   };
 

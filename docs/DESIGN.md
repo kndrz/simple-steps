@@ -713,8 +713,9 @@ one, marked as current) · "By topic" · "Where do I start?" (`signpost`) · "Pr
 Practise page below). Under it "Find a lesson" (`search`): a box, with one line of example
 under its label, that keeps only the cards whose title, summary or short version hold the words
 typed, accents and word endings aside (`src/lib/search.ts`; a word on many cards, "how", weighs
-little), hides a level left empty and the jump keys, and says "Lessons found: n" (a status line,
-read out). Nothing found: one line and a link to the lessons by topic. The words never leave the
+little; a word under 5 letters must start a word, so "art" never finds "start"), hides a level left
+empty and the jump keys, and says "Lessons found: n" or that nothing was found (one status line,
+always in the page, read out). Nothing found: also a link to the lessons by topic. The words never leave the
 page; without JavaScript the box is not shown and the list is whole. Small keys jump to a
 level. Each level is a heading that links to its page, with one line on who it is for, then its
 cards. Big cards, the whole card is a link, nothing is locked and nothing is numbered (a number

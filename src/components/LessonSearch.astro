@@ -14,13 +14,13 @@ interface Props {
 const { lang } = Astro.props;
 const t = makeT(lang);
 ---
-<div class="lesson-search field" role="search" data-lesson-search data-found={t('lessons.searchFound', { n: '{n}' })} hidden>
+<div class="lesson-search field" role="search" data-lesson-search data-found={t('lessons.searchFound', { n: '{n}' })} data-none={t('lessons.searchNone')} hidden>
   <label for="lesson-search"><Search class="icon" />{t('lessons.search')}</label>
   <p class="hint" id="lesson-search-hint">{t('lessons.searchHint')}</p>
   <input type="search" id="lesson-search" aria-describedby="lesson-search-hint" autocomplete="off" spellcheck="false" enterkeyhint="search" />
   <p class="hint" role="status" data-search-status></p>
   <p data-search-none hidden>
-    {t('lessons.searchNone')} <a href={localeHref(lang, 'lessons', 'topics')}>{t('lessons.byTopicTitle')}</a>
+    <a href={localeHref(lang, 'lessons', 'topics')}>{t('lessons.byTopicTitle')}</a>
   </p>
 </div>
 <script>
