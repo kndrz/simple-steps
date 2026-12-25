@@ -382,3 +382,11 @@ test('the lesson list: nothing on top on a first visit; once begun, "Next for yo
   await jump.click();
   await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
 });
+
+test("the footer's links never stand right under Back / Next: a finger that slips off Next lands on nothing", async ({ page }) => {
+  await page.goto(`${guideUrl}1/`);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const nav = (await page.locator('.player-nav').boundingBox())!;
+  const first = (await page.locator('.site-footer a').first().boundingBox())!;
+  expect(first.y - (nav.y + nav.height)).toBeGreaterThanOrEqual(64);
+});
