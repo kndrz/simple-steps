@@ -154,7 +154,7 @@ describe('new-locale', () => {
     const r = newLocale('es', 'en', root);
     expect(r.lessons).toEqual(lessonIds('en', root));
     const ui = readFileSync(join(root, 'locales/es.json'), 'utf8');
-    expect(JSON.parse(ui).meta).toMatchObject({ langName: 'Español', dir: 'ltr' });
+    expect(JSON.parse(ui).meta).toMatchObject({ langName: 'Español', dir: 'ltr', ogLocale: 'es_ES' });
     expect(ui).toContain('\\u00a0'); // escapes kept as written
     // Quotation marks, alphabet and the words the lesson rules look for are the translator's to
     // write: copied, the quote and bracket rules would hold Spanish to English marks or skip it, and

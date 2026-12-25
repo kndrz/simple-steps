@@ -290,6 +290,9 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
   still word for word its source's. A fact you cannot write yet: put `{{country}}` there (a draft
   shows it; a published lesson may not keep it). A link to a site of one country (a national
   domain, a government site) goes only in such a place.
+- Language of shared links: `meta.ogLocale` in `locales/<lang>.json` (`og:locale`, which
+  Facebook, Messenger and Viber read). `new-locale` fills in the language's likeliest country
+  (`es_ES` for `es`): change the country part if your site is for another one (`es_MX`).
 - Quotation marks of your language: set `meta.quotes` in `locales/<lang>.json`, the opening mark
   then the closing one (“” in English, „“ in Lithuanian, «» in Spanish or French). `new-locale`
   leaves it empty, and `npm run lessons:check` fails until you fill it (with the source's marks the
