@@ -156,6 +156,34 @@ for (const path of tries) {
       expect(await page.locator('[data-try-screen] .is-hinted').count()).toBeGreaterThan(0);
     });
 
+    test('a tap beside every part says where to look, and is no miss: the task does not come back', async ({ page }) => {
+      await page.goto(path);
+      await ready(page);
+      const tasks = await tasksOf(page);
+      const i = tasks.findIndex((task) => task.do === 'tap');
+      test.skip(i < 0, 'no task here asks to press a part');
+      await doFirst(page, tasks, i);
+      // A point of the drawn screen that no part covers (its heading, a gap, the page of a browser).
+      const screen = page.locator('[data-try-screen]');
+      await screen.scrollIntoViewIfNeeded();
+      const spot = await screen.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        for (let y = r.top + 4; y < r.bottom - 4; y += 8)
+          for (let x = r.left + 4; x < r.right - 4; x += 8) {
+            const hit = document.elementFromPoint(x, y);
+            if (hit && el.contains(hit) && !hit.closest('[data-part], button, a, input')) return { x: x - r.left, y: y - r.top };
+          }
+        return null;
+      });
+      test.skip(!spot, 'every point of this screen is a part');
+      await screen.click({ position: spot! });
+      expect(await feedbackText(page)).toBe(await says(page, `again-${i}`));
+      await expect(page.locator('[data-try-count]')).toHaveText(t('practice.taskOf', { n: i + 1, total: tasks.length }));
+      for (const task of tasks.slice(i)) await doRight(page, task);
+      await expect(feedback(page)).toContainText(await says(page, 'done'));
+      expect(await taskNow(page), 'no task comes back').toBeUndefined();
+    });
+
     test('a part named for its own words (an ad) gets those words', async ({ page }) => {
       await page.goto(path);
       await ready(page);
