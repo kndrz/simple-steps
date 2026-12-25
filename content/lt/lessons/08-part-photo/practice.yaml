@@ -4,29 +4,31 @@
 check:
   - question: Nuotraukoje lentelės numerio neįskaitote net jūs. Siųsti ją DI?
     answers:
-      - text: Ne. Fotografuoju iš arčiau ir šviesiau.
-        right: true
-        why: Ko neįskaitote jūs, dažnai neįskaitys ir DI. Ryški nuotrauka – tikslesnis atsakymas.
       - text: Taip. DI įskaitys.
         why: DI gali spėti ir nurodyti ne tą detalę. Fotografuokite dar kartą.
       - text: Taip, tik prieš tai padidinu.
         why: Padidinus neryškumas tik padidėja. Fotografuokite iš arčiau ir šviesiau.
+      - text: Ne. Fotografuoju iš arčiau ir šviesiau.
+        right: true
+        why: Ko neįskaitote jūs, dažnai neįskaitys ir DI. Ryški nuotrauka – tikslesnis atsakymas.
   - question: DI nurodė detalės numerį. Ką darote prieš užsakydami?
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
     answers:
-      - text: Palyginu jį su numeriu ant senosios detalės.
-        right: true
-        why: Panašios detalės dažnai supainiojamos. Numeris ant senosios detalės – tikras.
       - text: Užsakau iš karto.
         why: DI gali klysti. Netinkama detalė kainuoja pinigus ir laiką.
       - text: Perku pigiausią panašią.
         why: Atrodyti taip pat – dar ne tikti. Vadovaukitės numeriu ant senosios detalės.
+      - text: Palyginu jį su numeriu ant senosios detalės.
+        right: true
+        why: Panašios detalės dažnai supainiojamos. Numeris ant senosios detalės – tikras.
   - question: DI siūlo patiems atsukti dujinio katilo degiklį. Ką darote?
     answers:
+      - text: Atsuku. Juk aiškiai parašyta.
+        why: DI gali klysti, o su dujomis klaida pavojinga. Kvieskite meistrą.
       - text: Kviečiu meistrą.
         right: true
         why: Dujų ir elektros patys netaisykite. Klaida čia gali būti pavojinga.
-      - text: Atsuku. Juk aiškiai parašyta.
-        why: DI gali klysti, o su dujomis klaida pavojinga. Kvieskite meistrą.
+      - text: Paklausiu DI, kaip tai padaryti saugiai.
+        why: Su dujomis klaida pavojinga net su išsamiu aprašymu. Kvieskite meistrą.

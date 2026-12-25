@@ -6,17 +6,26 @@ check:
     answers:
       - text: The whole boiler, from far away.
         why: From far away the numbers on the label are too small. Photograph the label itself, up close.
+      - text: The label with the flash shining on the numbers.
+        why: The glare hides the numbers. Take it again with the phone tilted a little.
       - text: The label up close, every number sharp.
         right: true
         why: The technician can read the model and the number, and knows what to bring.
-      - text: The label with the flash shining on the numbers.
-        why: The glare hides the numbers. Take it again with the phone tilted a little.
   - question: The shadow of your hand falls on the amount on a bill. What do you do?
     answers:
+      - text: I send it. Maybe it can be read.
+        why: In a shadow, numbers are easy to misread. Better to take it again.
       - text: I take the photo again, closer to the window.
         right: true
         why: In good light the shadow goes, and the amount can be read.
-      - text: I send it. Maybe it can be read.
-        why: In a shadow, numbers are easy to misread. Better to take it again.
       - text: I make the screen brighter.
         why: A brighter screen does not fix the photo. Take it again in a brighter place.
+  - question: The photo cut off the edge of the page with its last line. What do you do?
+    answers:
+      - text: I take it again so the whole page fits.
+        right: true
+        why: Step back until all four corners of the page fit on the screen. Then take the photo.
+      - text: I send it as it is. The last line may not matter.
+        why: The last line often holds the total or a signature. Take it again so the whole page fits.
+      - text: I type that line in a separate message.
+        why: That is easy to get wrong. It is quicker to take the photo again so the whole page fits.

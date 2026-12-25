@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: "872f6765a22e", practice: "88990d3cb132"}
+translatedFrom: {lang: lt, source: "890e1b30d083", practice: "0aedf0b994c4"}
 order: 8
 group: work
 reviewed: 2026-12-24
@@ -12,6 +12,7 @@ recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-photo]
+platforms: [android, iphone]
 uses: [take-photo, ask-ai]
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field; free accounts have a daily limit on uploads:
