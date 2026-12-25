@@ -19,9 +19,9 @@ check:
         why: The lock holds the recording for you. When you finish, press the send arrow.
       - text: Hold the microphone with my other hand.
         why: No need. Slide up to the lock and talk without holding.
-  - question: Your son sent a message with sound waves. How do you listen to it?
+  - question: Your child sent a message with sound waves. How do you listen to it?
     answers:
-      - text: Call him and ask him to read it.
+      - text: Call them and ask them to read it.
         why: No need to call. Press the triangle on the message.
       - text: Hold the microphone.
         why: The microphone records your message. To listen, press the triangle on the one you got.

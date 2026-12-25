@@ -45,8 +45,8 @@ steps:
     image:
       src: media/shared/basics/voice-hold.svg
       alt: 'Du telefonai. 1 – pirštas laiko raudoną mikrofono mygtuką, kairėje – raudonas taškas ir rodyklė į kairę. 2 – pokalbyje apibrėžta mėlyna žinutė su garso bangelėmis.'
-    tip: Persigalvojote? Nepaleisdami nuslinkite pirštu į kairę – įrašas išsitrins. „Messenger“ įrašas prasideda vos paspaudus? Kalbėkite, tada paspauskite siuntimo rodyklę. Persigalvojote? Paspauskite šiukšliadėžę.
-  - title: Ilga žinutė – be rankų
+    tip: Telefonas klausia, ar leisti įrašyti garsą? Spauskite „Leisti“ ir palaikykite mikrofoną iš naujo. Persigalvojote? Nepaleisdami nuslinkite pirštu į kairę. „Messenger“ įrašas prasideda vos paspaudus? Kalbėkite, tada paspauskite siuntimo rodyklę. Norite ištrinti? Paspauskite šiukšliadėžę.
+  - title: Ilga žinutė – nelaikant mygtuko
     kind: do
     away: true
     text: Palaikykite mikrofoną ir nuslinkite pirštu aukštyn iki spynos (1). Dabar kalbėkite nelaikydami. Baigę paspauskite siuntimo rodyklę (2).

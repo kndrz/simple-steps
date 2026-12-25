@@ -12,7 +12,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/voice-*.svg).
 id: 70-voice-message
 status: published
-translatedFrom: {lang: lt, source: "fe50578d8319", practice: "78c78ad3cbe7"}
+translatedFrom: {lang: lt, source: "101232f9099f", practice: "78c78ad3cbe7"}
 order: 299
 group: device
 reviewed: 2026-12-25
@@ -46,8 +46,8 @@ steps:
     image:
       src: media/shared/basics/voice-hold.svg
       alt: 'Two phones. 1, a finger holds the red microphone button; to its left, a red dot and an arrow pointing left. 2, in the chat, a blue message with sound waves, outlined.'
-    tip: Changed your mind? Without letting go, slide your finger left, and the recording is deleted. In Messenger, recording starts as soon as you press? Talk, then press the send arrow. Changed your mind? Press the bin.
-  - title: A long message, hands-free
+    tip: The phone asks whether to allow recording? Press “Allow” and hold the microphone again. Changed your mind? Without letting go, slide your finger left. In Messenger, recording starts as soon as you press? Talk, then press the send arrow. Want to delete it? Press the bin.
+  - title: A long message, without holding
     kind: do
     away: true
     text: Hold the microphone and slide your finger up to the lock (1). Now talk without holding. When you finish, press the send arrow (2).
