@@ -1580,13 +1580,13 @@ main:has(> .player) {
   /* The step's words, the Copy key and the Open key closer together: one group, one action. */
   .step-text:has(+ :is(.prompt, .open-site)) > :last-child,
   .step-text:has(+ :is(.prompt, .open-site)) > [data-step-way] > :last-child {
-    margin-bottom: var(--s-2);
+    margin-bottom: var(--s-1);
   }
   .prompt:has(+ .open-site) {
     margin-bottom: var(--s-1);
   }
   .prompt {
-    padding-block: var(--s-1);
+    padding-block: 0.125rem;
   }
   .prompt-text {
     margin-bottom: var(--s-1);
