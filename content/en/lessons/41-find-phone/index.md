@@ -16,7 +16,7 @@ status: published
 order: 119
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "88d01b5fd22e", practice: "8333f00a3d02"}
+translatedFrom: {lang: lt, source: "02dc2b592147", practice: "7c7e3ca2956b"}
 title: Get ready to find a lost phone
 summary: A lost phone can show up on a map and ring on command. But only if phone finding was turned on beforehand.
 minutes: 3
@@ -47,7 +47,7 @@ steps:
       alt: 'Two phones. 1, the search field at the top of Settings, ringed. 2, the first search result with a location sign, ringed.'
       marked: [magnifying glass]
       unmarked: {Settings: earlier}
-    tip: The search found nothing? On a Samsung, open **Settings**, then **Google** and **Find Hub**. On other phones, type “lost” or “find”.
+    tip: The search found nothing? On a Samsung, open **Settings**, then **Google**, **All services** and **Find Hub**. On other phones, type “lost” or “find”.
   - title: Turn on phone finding
     kind: do
     only: [android]

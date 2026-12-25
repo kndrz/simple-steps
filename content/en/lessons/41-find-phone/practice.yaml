@@ -13,19 +13,19 @@ check:
         why: You can lose this one too. Turn it on now.
   - question: Your phone is somewhere at home, but you don't know where. What do you do?
     answers:
-      - text: On another phone, I open the phone-finding website and make it ring.
+      - text: I make it ring from the finding website.
         right: true
         why: The phone rings even if its sound is off.
-      - text: I buy a new phone.
+      - text: I buy a new phone right away.
         why: Try to find it first. It's often close by.
-      - text: I wait for someone to call me.
+      - text: I wait until someone happens to call me.
         why: That can take a long time. Make it ring yourself.
   - question: The phone-finding website asks you to sign in. With which account?
     answers:
       - text: Any email account.
         why: Only the one the lost phone is signed in to works.
-      - text: The same account that is on the lost phone.
+      - text: The one that is on the lost phone.
         right: true
         why: Only that account sees your phone on the map.
-      - text: None, the website finds it by itself.
+      - text: None, the website finds the phone by itself.
         why: Without signing in, nobody sees your phone. That's how it should be.

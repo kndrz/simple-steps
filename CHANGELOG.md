@@ -7,9 +7,6 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
-### Added
-- Lesson 41, "Get ready to find a lost phone" („Pasiruoškite rasti pamestą telefoną“): turn on Find Hub on Android or Find My on an iPhone, and where to look when the phone is gone.
-
 ### Changed
 - Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
@@ -66,6 +63,7 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- Lesson 41, "Get ready to find a lost phone" („Pasiruoškite rasti pamestą telefoną“): turn on Find Hub on Android or Find My on an iPhone, and where to look when the phone is gone.
 - **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
   camera at the code, read the address in the link, and only then open it; a code on a street machine
   that asks for your card is a scam sign. Three steps, three minutes, three check questions. New skill
