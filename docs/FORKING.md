@@ -187,7 +187,7 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    set `allowUnverified:` in `site.config.yaml` to your site's url (or `true`) to publish their
    steps with a note (`npm run setup` sets it to `false` for a new site; while it is, they show only
    their short version, and `lessons:check` lists them as hints).
-   Lessons 0, 1, 2, 17, 19 and 20 have screenshots. The others show drawings that every language
+   Lessons 0, 1, 2, 17 and 19 have screenshots. The others show drawings that every language
    shares: nothing to make, only their `alt:` text to translate. `new-locale` puts the English
    screenshots in your folders as stand-ins; `npm run lessons:check` stops a published lesson that
    still has one byte for byte, so keep such a lesson in `status: review` until its pictures are yours.

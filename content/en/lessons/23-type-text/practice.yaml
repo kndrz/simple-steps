@@ -1,76 +1,31 @@
-# "Try it" and "Check yourself" for lesson 23 (docs/LESSONS.md, "Try it").
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The name Ana is made up.
-# accept: what counts as typed right. start: what the box already shows, with a mistake to fix.
-try:
-  step: 1
-  screen: messages
-  words:
-    title: Ana
-    placeholder: Message
-    messages:
-      - id: question
-        text: Hi! Are you coming on Saturday?
-  tasks:
-    - do: tap
-      target: box
-      show: chat
-      ask: Press the box under Ana's message.
-      wrong:
-        question: That is Ana's message. Your words go in the box under it.
-      feedback:
-        right: The box is ready. The line shows where the letters will go.
-        again: The box is the long white field under the messages.
-        hint: Press the field with the grey word Message.
-    - do: type
-      target: box
-      ask: Type **I am coming**, then press Enter.
-      accept: [I am coming, I'm coming, I will come, yes I am coming]
-      feedback:
-        right: Your words are in the box.
-        again: In the field under the screen, type the words **I am coming**, then press Enter.
-        hint: Type I am coming. A small typing mistake is fine.
-    - do: type
-      target: box
-      start: I am comign
-      typos: false
-      ask: 'The last two letters are swapped: **comign**. Delete them with the arrow with a cross (on a computer: Backspace), then type **ng**.'
-      accept: [I am coming]
-      feedback:
-        right: Fixed. The arrow with a cross deletes, then you type again.
-        again: The field under the screen should say **I am coming**. Delete the last letters and type them again.
-        close: One letter is still out of place. Delete the end of the word and type **ng**.
-        hint: Press the arrow with a cross twice, then type n and g.
-    - do: tap
-      target: send
-      ask: Send the message. Press the round arrow next to the box.
-      feedback:
-        right: Sent. In a real chat, Ana would see your answer now.
-        again: The send key is the dark circle with an arrow, next to the box.
-        hint: Press the dark circle to the right of the box.
-  done:
-    text: You typed, fixed a mistake and sent it. Next, each part on its own, then for real, on your phone or computer.
-    show: sent
-
+# "Check yourself" for lesson 23 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
+# to judge. Translating: translate the words, keep the order of the answers and right:.
+# No Try it screen: the learner fixes and types in real boxes on the lesson's page (steps 2 and 3).
 check:
-  - question: You pressed the box. Where will the letters appear?
-    image:
-      src: media/shared/basics/type-box.svg
-      alt: A messages app on a phone. The box under the messages, with a blinking line in it, is circled. Under it, the keyboard is open.
+  - question: You wrote a long message, and the mistake is right at the start. What do you do?
     answers:
-      - text: Where the line is blinking.
+      - text: I press right after the wrong word and fix only that word.
         right: true
-        why: The next letter always appears at the blinking line.
-      - text: Anywhere on the screen.
-        why: Letters appear where the line blinks, nowhere else.
-  - question: You typed a wrong letter. Which phone key deletes it?
-    image:
-      src: media/shared/basics/keyboard-keys.svg
-      alt: 'A phone keyboard, its lower part enlarged. 1 is the arrow pointing up, 2 the long space key, 3 the arrow with a cross.'
+        why: That way you fix one word, and the rest stays.
+      - text: I delete everything from the end back to the mistake.
+        why: No need. Press right after the wrong word and fix only that one.
+      - text: I write the whole message again.
+        why: That wastes your work. Fixing one word is enough.
+  - question: On your phone, you want to reply to a message, but there is no keyboard on the screen. What do you do?
     answers:
-      - text: The arrow with a cross.
+      - text: I press the box once.
         right: true
-        why: It deletes the letter before the line. On a computer it is Backspace.
-      - text: The arrow pointing up.
-        why: It makes the next letter a capital.
-      - text: The longest key.
-        why: It makes a space between words.
+        why: Press the box and the keyboard appears by itself.
+      - text: I look for the keyboard among my apps.
+        why: The keyboard is not an app. It appears when you press the box.
+      - text: I switch the phone off and on again.
+        why: No need. Pressing the box once is enough.
+  - question: You are writing “Café at six”, but you can't find “é”. What do you do?
+    answers:
+      - text: On a phone I hold my finger on “e”; on a computer I look on my language's keyboard.
+        right: true
+        why: The letter is there. On a phone it hides under “e”; on a computer, the keyboard of your language has it.
+      - text: I type “e”. They will understand.
+        why: They will, but you can write it right. Your keyboard has “é”.
+      - text: I look for another keyboard app.
+        why: 'No need. On a phone “é” is under “e”; on a computer, the keyboard of your language has it.'

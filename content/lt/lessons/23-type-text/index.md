@@ -1,28 +1,36 @@
 ---
-# Pirmųjų žingsnių pamoka (review 2026-12-20, finding 10): rašyti laukelyje, kol dar nereikia DI.
-# Ne mokinio tekstas. Klaviatūra (3 žingsnis): didžiosios raidės klavišas – rodyklė aukštyn (⇧), tarpas –
-# ilgiausias klavišas, trynimo klavišas – rodyklė su kryželiu (⌫), kaip „Android“ ir „iPhone“ klaviatūrose.
-# Kompiuteryje: „Shift“, tarpo klavišas, „Backspace“ (virš „Enter“). Užrašų programėlė (4 žingsnis):
-# „iPhone“ – „Užrašai“ (iOS 26, applelocalization.com, MobileNotes.app), „Android“ – „Keep“ arba „Samsung Notes“.
-# „Mac“ – „Notes“: „macOS“ 26 lietuviškai nebūna (applelocalization.com, Notes.app), tad rašome angliškai; „Cmd“ ir tarpas – paieška.
+# Ne mokinio tekstas. Facts checked:
+# - Laukelis atveria klaviatūrą, kai jį vieną kartą paspaudžiate: „Gboard“ pagalba lietuviškai
+#   (https://support.google.com/gboard/answer/2842292?hl=lt, perskaityta 2026-12-24): „Palieskite, kur norite
+#   įvesti teksto. Klaviatūra bus rodoma ekrano apačioje.“
+# - Lietuviškos raidės (š, ą, ė…) ekrano klaviatūroje – palaikius pamatinę raidę. „Gboard“: „palieskite ir
+#   palaikykite klavišą“ (tas pats puslapis); „iPhone“: „pasiekiamos tik ilgai palaikius pamatinę raidę“
+#   (https://lietuvybė.lt/naudotojams/ios-lietuvinimas/) ir „nuspaudę mygtuką, jį šiek tiek palaikykite“
+#   (https://www.bite.lt/profai/lietuviu-kalba-iphone), abu perskaityti 2026-12-24. Ant tikro telefono NEBANDYTA;
+#   kai kuri „Android“ klaviatūra lietuviškas raides gali rodyti ir atskiroje eilutėje viršuje.
+# - Kompiuteryje: „Backspace“ (virš „Enter“), „Mac“ – „delete“; lietuviška kompiuterio klaviatūra raides
+#   ą č ę ė į š ų ū ž turi skaičių eilutėje.
+# - 2026-12-24, perrašyta („See, Do, Your own, Test“): 9 įrašai → 3 žingsniai. 2 žingsnis: prompt: su
+#   klavišu „Kopijuoti“ ir field: be open: (įklijuojama ir taisoma pačiame puslapyje, away: none).
+#   3 žingsnis: Anos klausimas – tekste, ne example: (do žingsniui reikia paveikslėlio, o example: ir
+#   paveikslėlis kartu negalimi: taisyklės kind ir example).
 # Visi paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/basics/), be žodžių.
 id: 23-type-text
 status: published
 order: 23
 group: device
-title: Rašykite laukelyje
-summary: Paspauskite laukelį, parašykite kelis žodžius, ištaisykite klaidą. Pirmiausia pasipraktikuokite žinučių programėlės kopijoje.
-minutes: 5
+reviewed: 2026-12-24
+title: Rašykite ir taisykite žinutę
+summary: Pataisykite vieną klaidingą žodį neperrašydami visos žinutės ir parašykite trumpą atsakymą.
+minutes: 3
 recipe: how-to
-practiceFirst: true
 level: start
 teaches: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Vieną kartą paspauskite laukelį. Jame ima mirksėti brūkšnelis – ten atsiras raidės. Telefonas atveria klaviatūrą.
-  - Rašykite žodžius. Tarpas – ilgiausias klavišas.
-  - Suklydote? Rodyklė su kryželiu ištrina raidę prieš brūkšnelį. Kompiuteryje tai „Backspace“.
-  - Parašę paspauskite siuntimo mygtuką – rodyklę šalia laukelio.
+  - Vieną kartą paspauskite laukelį. Telefone atsiras klaviatūra.
+  - Klaida? Paspauskite iškart už klaidingo žodžio, ištrinkite jį ir parašykite iš naujo. Telefone trina rodyklė su kryželiu, kompiuteryje – „Backspace“.
+  - Telefone nerandate „š“? Palaikykite pirštą ant „s“.
 explain:
   diagram: flow
   parts: [you, {show: pen-line, look: amber}, file-pen-line]
@@ -31,104 +39,37 @@ explain:
     - Rašyti laukelyje – tarsi pildyti popierinę formą.
     - Pirmiausia rašiklį dedate ant reikiamos eilutės – paspaudžiate laukelį.
     - Mirksintis brūkšnelis – rašiklio galiukas. Raidės atsiranda ten.
-    - Klaidingą raidę ištrina trynimo klavišas, tarsi trintukas.
+    - Klaidingą žodį ištrinate ir parašote iš naujo. Visa kita lieka, kaip buvo.
 steps:
-  - title: Pasipraktikuokite žinučių programėlės kopijoje
-    kind: do
-    text: |
-      Išbandykite iš karto, žinučių programėlės kopijoje.
-
-      Kiti žingsniai paaiškins kiekvieną dalį.
-  - title: Laukelis ir mirksintis brūkšnelis
+  - title: Klaida ir pataisymas
     kind: read
-    text: |
-      Laukelis, kuriame galima rašyti, yra baltas. Jame dažnai būna pilki žodžiai, kurie sako, ką rašyti.
-
-      Paspaudus jį vieną kartą, jame ima mirksėti brūkšnelis: raidės atsiras ten. Telefonas atveria klaviatūrą.
-    image:
-      src: media/shared/basics/type-box.svg
-      alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
-  - title: Trys klavišai, kurių prireiks
-    kind: read
-    text: |
-      1. Didžioji raidė: pirmiausia paspauskite rodyklę aukštyn, tada raidę.
-      2. Tarpas: ilgiausias klavišas.
-      3. Klaida: rodyklė su kryželiu ištrina raidę prieš brūkšnelį.
-
-      Kompiuteryje: laikykite „Shift“ ir paspauskite raidę, klaidai – „Backspace“.
-    image:
-      src: media/shared/basics/keyboard-keys.svg
-      alt: 'Telefono klaviatūra, jos apačia padidinta. 1 – rodyklė aukštyn, 2 – ilgasis tarpo klavišas, 3 – rodyklė su kryželiu.'
-    tip: Kompiuteryje rodyklė aukštyn vadinasi „Shift“. Laikykite ją nuspaudę ir paspauskite raidę. Trynimo klavišas – „Backspace“, virš „Enter“.
-  - title: Atsidarykite užrašų programėlę
+    text: Klaidą taisote vietoje. Pataisomas vienas žodis, visa kita lieka.
+    compare:
+      - text: Atvažiuosim penktadeni.
+        why: Žodyje „penktadeni“ – klaida.
+        good: false
+      - text: Atvažiuosim penktadienį.
+        why: Pataisytas vienas žodis, visa kita liko.
+        good: true
+  - title: Pataisykite vieną žodį
     kind: do
-    only: [android, iphone]
-    away: true
-    text: |
-      Dabar tikrai. Raskite užrašų programėlę – jos piktograma panaši į bloknotą („Keep“ – lemputė). Paspauskite ją.
-
-      Jos nėra? Atverkite bet kurį žinučių pokalbį. Paspauskite rašymo laukelį apačioje.
+    away: none
+    prompt: Atvažiuosim penktadeni.
+    field: Įklijuokite ir pataisykite čia
+    text: Įklijuokite sakinį laukelyje ir pataisykite „penktadeni“ (1, 2).
     image:
-      src: media/shared/basics/home-notes.svg
-      alt: Telefono pradžios ekranas su programėlių piktogramomis. Apibrėžta užrašų programėlė, panaši į bloknotą.
-    tip: „iPhone“ ji vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“.
-  - title: Atsidarykite „Užrašinę“
+      src: media/shared/basics/fix-both.svg
+      alt: 'Kairėje telefonas, dešinėje kompiuteris. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – trynimo klavišas: telefone rodyklė su kryželiu, kompiuteryje „Backspace“.'
+    tip: 'Telefone: įklijuoja palaikytas pirštas laukelyje ir **Įklijuoti**, trina rodyklė su kryželiu. Kompiuteryje: įklijuoja „Ctrl“ ir „V“, trina „Backspace“ („Mac“ – „Cmd“ ir „V“, „delete“).'
+  - title: Parašykite atsakymą
     kind: do
-    only: [windows, mac, chromebook]
-    away: true
+    away: none
+    field: Jūsų atsakymas
     text: |
-      Dabar tikrai. Paspauskite pradžios mygtuką ekrano apačioje (1). Įrašykite „Užrašinė“ arba „Notepad“ (2), tada paspauskite „Enter“.
-
-      „Mac“ – paspauskite „Cmd“ ir tarpą, įrašykite „Notes“, tada „Enter“. „Cmd“ ir „N“ – naujas užrašas. „Chromebook“ – el. pašte pradėkite naują laišką.
+      Ana klausia: „Ar atvažiuosite šeštadienį?“ Parašykite jai atsakymą laukelyje žemiau.
     image:
-      src: media/shared/basics/computer-start.svg
-      alt: 'Kompiuterio ekranas. 1 – apibrėžtas pradžios mygtukas apačioje. Virš jo atvertas pradžios meniu; 2 – apibrėžtas jo paieškos laukelis viršuje.'
-  - title: Parašykite trumpą sąrašą
-    kind: do
-    only: [android, iphone]
-    away: true
-    text: |
-      Užrašų programėlėje pradėkite naują užrašą: paspauskite pliuso ženklą **+** arba pieštuką (1). Pokalbyje to nereikia: rašykite iš karto.
-
-      Parašykite trumpą sąrašą (2), pavyzdžiui: duona, pienas, obuoliai. Pokalbio nesiųskite.
-    image:
-      src: media/shared/basics/note-type.svg
-      alt: 'Du telefonai su užrašų programėle. 1 – apibrėžtas apvalus pliuso ženklas užrašų sąraše. 2 – naujas užrašas su trimis parašytomis eilutėmis, jos apibrėžtos.'
-      marked: [+]
-    tip: Parašyti užrašai išsisaugo patys.
-  - title: Parašykite trumpą sąrašą
-    kind: do
-    only: [windows, mac, chromebook]
-    away: true
-    text: |
-      Spustelėkite baltą lapą. Parašykite trumpą sąrašą (1), pavyzdžiui: duona, pienas, obuoliai. Nauja eilutė – „Enter“.
-
-      Rašote el. laiške? Jo nesiųskite.
-    image:
-      src: media/shared/basics/computer-type.svg
-      alt: '„Užrašinės“ langas kompiuteryje. 1 – apibrėžtos trys trumpos parašytos eilutės balto lapo viršuje.'
-  - title: Ištaisykite žodį
-    kind: do
-    only: [android, iphone]
-    away: true
-    text: |
-      Sąraše paspauskite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
-
-      Spauskite rodyklę su kryželiu (2), kol žodis išnyks. Tada parašykite jį iš naujo.
-    image:
-      src: media/shared/basics/note-fix.svg
-      alt: 'Užrašas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
-  - title: Ištaisykite žodį
-    kind: do
-    only: [windows, mac, chromebook]
-    away: true
-    text: |
-      Sąraše spustelėkite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
-
-      Spauskite „Backspace“ (2), kol žodis išnyks. Tada parašykite jį iš naujo. „Mac“ šis klavišas vadinasi „delete“.
-    image:
-      src: media/shared/basics/computer-fix.svg
-      alt: 'Kairėje – eilutės kompiuteryje, 1 – apibrėžtas mirksintis brūkšnelis už pabraukto žodžio. Dešinėje – klaviatūros kampas, 2 – apibrėžtas ilgas klavišas su rodykle į kairę.'
-    tip: Brūkšnelį į kitą vietą galima nukelti ir rodyklių klavišais.
+      src: media/shared/basics/type-both.svg
+      alt: 'Kairėje telefono laukelis su mirksinčiu brūkšneliu ir klaviatūra po juo, dešinėje kompiuterio lange parašytos eilutės. Abu apibrėžti.'
+    tip: Nerandate „š“? Palaikykite pirštą ant „s“. Klaviatūros nėra? Vieną kartą paspauskite laukelį. Kompiuterio lietuviškoje klaviatūroje „š“ ir kitos lietuviškos raidės yra skaičių eilutėje.
 ---
-Ko išmokote čia, prireiks beveik kiekvienoje kitoje pamokoje: el. laiške, paieškoje ir rašant DI.
+Ištaisyti vieną žodį ir parašyti atsakymą prireiks kasdien: žinutėse, el. laiškuose ir rašant DI.

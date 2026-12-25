@@ -408,20 +408,19 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
 });
 
 /**
- * Clarity round 7 wrote each task of lesson 23 once for phones (the old step: its number and tick)
- * and once for computers (step moves 2026-12-clear-23), so a lesson finished on a computer before
- * that showed "Reached the end" on the computer's pages. Row 2026-12-twins-23 copies the old ticks
- * to the computer's versions (src/lib/progress/moves.ts).
+ * Lesson 23 rewritten whole (step move 2026-12-rework-23, after the rows of clarity round 7): a card
+ * printed before restores the lesson as reached to its end, its old ticks gone with its old steps
+ * (src/lib/progress/moves.ts). The rows before it are tested in tests/unit/step-moves.test.ts.
  */
-test('a lesson finished on a computer before it had a computer’s own steps is finished on the computer’s end page', async ({ page }) => {
+test('a card printed before a lesson was rewritten restores it as reached to the end, its old ticks gone', async ({ page }) => {
   // A card printed with round 7's rows (m15): steps 1-4, 6 and 8 seen, tasks 1, 4, 6 and 8 ticked, finished.
   await page.goto('restore/#p=v4~m15~23=1-4,6,8.1,4,6,8!');
   await page.getByRole('button', { name: t('restore.askYes') }).click();
   await expect(page.getByRole('status')).toHaveText(t('restore.fromQr'));
-  const response = await page.goto('lessons/23-type-text/windows/done/');
-  test.skip(response?.status() !== 200, 'this site has no lesson 23 with steps of its own for a computer');
-  await expect(page.locator('main[data-finished]')).toHaveAttribute('data-state', 'finished');
-  expect((await deviceProgress(page))['23-type-text'].doneSteps).toEqual([1, 4, 5, 6, 7, 8, 9]);
+  const response = await page.goto('lessons/23-type-text/done/');
+  test.skip(response?.status() !== 200, 'this site has no lesson 23 with one list of steps for every device');
+  await expect(page.locator('main')).toHaveAttribute('data-state', 'end');
+  expect((await deviceProgress(page))['23-type-text'].doneSteps ?? []).toEqual([]);
 });
 
 // The 2026-12-21 recheck: a card left open in another tab printed 0 of 5 after a tick.

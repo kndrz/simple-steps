@@ -1,5 +1,5 @@
 /**
- * "Try it" on the look-alike screens no real lesson uses yet: app-store, phone-home, settings, browser, search
+ * "Try it" on the look-alike screens no real lesson uses yet: app-store, phone-home, settings, browser, search, messages
  * (test lessons in tests/fixtures/practice/, added to the scratch copy by scripts/devices-e2e.mjs).
  * What each screen shows in each state, switches, wrong parts, a choice; axe in both themes; 320px
  * and text twice as big. The engine itself (hint, keyboard, nothing stored) is in tests/e2e/practice.spec.ts.
@@ -28,6 +28,7 @@ const home = 'lessons/951-practice-home/1/';
 const settings = 'lessons/952-practice-settings/1/';
 const browser = 'lessons/953-practice-browser/1/';
 const search = 'lessons/954-practice-search/1/';
+const messages = 'lessons/955-practice-messages/1/';
 const state = (page: Page, name: string) => page.locator(`[data-try-screen] [data-try-state="${name}"]`);
 
 test('app-store: search, results with an ad, installing, Open, the app opened', async ({ page }) => {
@@ -162,6 +163,17 @@ test('browser: the address bar shows the page; a wrong link says why; the next p
   await expect(state(page, 'name')).toBeVisible();
 });
 
+test('messages: press the box, type, fix the mistake already in it, send', async ({ page }) => {
+  await page.goto(messages);
+  await ready(page);
+  const tasks = await tasksOf(page);
+  await expect(state(page, 'chat')).toBeVisible();
+  // The third task starts with a mistake in the box: the learner fixes it, here the right words go in.
+  for (const task of tasks) await doRight(page, task);
+  await expect(state(page, 'sent')).toBeVisible();
+  await expect(feedback(page)).toContainText(await says(page, 'done'));
+});
+
 test('search: the address bar, the typed words, results with an ad; a wrong part says why; a recipe opens', async ({ page }) => {
   await page.goto(search);
   await ready(page);
@@ -182,7 +194,7 @@ test('search: the address bar, the typed words, results with an ad; a wrong part
   await expect(shown('page')).toBeVisible();
 });
 
-for (const path of [store, home, settings, browser, search]) {
+for (const path of [store, home, settings, browser, search, messages]) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${path} (${colorScheme}): axe in every state`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });

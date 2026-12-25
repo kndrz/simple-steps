@@ -972,8 +972,8 @@ fix (`I am comign`).
   and a step "do it for real" follows. In an `app-tour` or a `stay-safe` lesson it may be any `do`
   step, and that same step is then done for real: lesson 16 practises its step 6, the switch that
   stops AI training, on a `settings` screen (find the row among look-alikes, open it, switch it
-  off); lesson 20 practises its step 4, who made the extension (open it from the list, read its
-  maker: the store's `details: true`), and never presses **Add to Chrome**, which step 6 teaches.
+  off); a practice on the store screen can open an extension from the list and read its maker (the
+  store's `details: true`) without ever pressing **Add to Chrome**.
   A label in bold is the step's own word: where a step keeps the English screen label (**Settings**),
   the practice's rows and asks use it too, whole (the step searches **Google vertėjas**: the practice
   types that, not **vertėjas**), and the tasks press the parts in the order the step's text names

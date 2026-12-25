@@ -1,98 +1,32 @@
-# „Išbandykite čia“ 20-ajai pamokai (docs/LESSONS.md, "Try it").
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Mygtukai – kaip juos
-# rodo parduotuvė jūsų kalba (pamokos žodžiai). Du panašūs plėtiniai išgalvoti; jų kūrėjai irgi.
-try:
-  step: 4
-  screen: app-store
-  words:
-    details: true
-    store: Internetinė parduotuvė
-    placeholder: Ieškoti plėtinių
-    install: Prid. į „Chrome“
-    open: Pašalinti iš „Chrome“
-    installing: Pridedama
-    apps:
-      - id: copy
-        name: Vertėjas „Google“
-        maker: fasttools-dev
-        line: ★ 5,0 · 40 naudotojų
-        icon: languages
-      - id: real
-        name: „Google“ vertėjas
-        maker: Google ✓
-        line: ★ 4,4 · 10 000 000 naudotojų
-        icon: languages
-      - id: plus
-        name: „Google“ vertėjas Plus
-        maker: Translate Plus Team
-        line: ★ 4,9 · 2 000 naudotojų
-        icon: languages
-  tasks:
-    - do: tap
-      target: search-box
-      ask: Paspauskite parduotuvės paieškos laukelį.
-      feedback:
-        right: Paieškos laukelis paruoštas. Dabar galite rašyti.
-        again: Paieškos laukelis – ilgas laukelis viršuje, po parduotuvės pavadinimu.
-        hint: Tai laukelis su didinamuoju stiklu.
-    - do: type
-      target: search-box
-      ask: Parašykite **Google vertėjas**, tada paspauskite „Enter“.
-      accept: [google vertėjas, vertėjas, vertimas, vertėjai, translate]
-      feedback:
-        right: Atsiranda trys vertėjai. Jie panašūs.
-        again: Laukelyje po ekranu parašykite **Google vertėjas**, tada paspauskite „Enter“.
-        hint: Parašykite Google vertėjas. Smulkios rašybos klaidos nesvarbu.
-    - do: tap
-      target: real
-      show: results
-      ask: Kurį siūlo „Google“? Pažiūrėkite po kiekvienu pavadinimu, tada paspauskite tą plėtinį.
-      wrong:
-        copy: Pažiūrėkite po pavadinimu. Šį sukūrė niekam nežinomas **fasttools-dev**. „Google“ yra tik pavadinime.
-        plus: Pažiūrėkite po pavadinimu. Šį sukūrė **Translate Plus Team**, ne „Google“.
-      feedback:
-        right: Atsidaro jo puslapis. Jį siūlo „Google“. Varnelė reiškia, kad „Google“ patikrino, kas tas kūrėjas.
-        again: Pirmoji maža eilutė po kiekvienu pavadinimu sako, kas jį siūlo.
-        hint: Tai antrasis. Po jo pavadinimu parašyta Google su varnele.
-  done:
-    text: 'Atidarėte tikrąjį ir pamatėte jo kūrėją. Niekas neįdiegta – tai buvo pratimas. Dabar tikrai: parduotuvėje paspauskite „Google“ vertėją. Jo puslapyje po pavadinimu pažiūrėkite, kas jį siūlo.'
-    show: details
-
-# „Pasitikrinkite“ (docs/LESSONS.md, „Try it and Check yourself“). Verčiant: atsakymų tvarka, right: ir
-# paveikslėlis lieka; paryškinti mygtukai – pamokos žodžiai.
+# „Pasitikrinkite“ 20 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): klausimai duoda naują pavyzdį ir
+# prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. Plėtinių pavadinimai,
+# išskyrus „Google“ vertėją, išgalvoti.
+# „Try it“ ekrano nėra: sąrašas atveriamas tikroje naršyklėje.
 check:
-  - question: Svetainės langas sako, kad vaizdo įrašui pažiūrėti turite įsidiegti plėtinį. Ką darote?
-    image:
-      src: media/shared/explain/toolbox.svg
-      alt: Ant grindų stovi mėlyna įrankių dėžė su plaktuku ir atsuktuvu. Iš vienos pusės stovi žmogus. Iš kitos kitas žmogus tiesia dar vieną įrankį – geltoną veržliaraktį.
+  - question: 'Sąraše du plėtiniai: „Google“ vertėjas (naudojate kasdien) ir „Super Kuponai Plus“ (neprisimenate, iš kur). Kurį šalinate?'
     answers:
-      - text: Uždarau jį. Plėtinius imu tik iš pačios naršyklės parduotuvės.
+      - text: „Super Kuponai Plus“.
         right: true
-        why: Langas, kuris skubina ką nors įsidiegti, yra įspėjamasis ženklas. Plėtiniams yra parduotuvė.
-      - text: Įsidiegiu. Vaizdo įrašui jo reikia.
-        why: Tai vienas iš blogo plėtinio ženklų. Uždarykite langą.
-      - text: Įsidiegiu, o po vaizdo įrašo pašalinu.
-        why: Kol jis įdiegtas, gali skaityti kiekvieną jūsų atidarytą puslapį. Nediekite jo visai.
-  - question: Paspaudžiate **Prid. į „Chrome“**. Lange parašyta **Skaityti ir keisti visus jūsų duomenis visose svetainėse**. Nesuprantate, kam plėtiniui to reikia. Ką darote?
-    image:
-      src: media/shared/browser/extension-sees.svg
-      alt: Interneto puslapis su banko kortele ir slaptažodžio laukeliu. Šalia – didelė dėlionės detalė su akimi. Punktyrinės linijos nuo akies veda į kortelę ir į slaptažodį.
+        why: Jo neprisimenate įsidiegę. Toks plėtinys dažnai ir rodo reklamas.
+      - text: Abu.
+        why: Vertėją naudojate. Jį palikite.
+      - text: Nė vieno.
+        why: Nepažįstamą plėtinį verta pašalinti. Prireiks – vėl įsidiegsite.
+  - question: 'Svetainė rašo: „Norėdami žiūrėti filmą, įsidiekite plėtinį.“ Ką darote?'
     answers:
-      - text: Spaudžiu **Atšaukti**. Niekas neįdiegiama.
+      - text: Uždarau puslapį.
         right: true
-        why: Su tokiu leidimu plėtinys mato viską. Kai kuriems sąžiningiems įrankiams jo reikia, bet jūs nesuprantate, kam šiam.
-      - text: Spaudžiu **Pridėti plėtinį**. Visi to prašo.
-        why: Ne visi. Skaičiuotuvui tokio leidimo nereikia. Nesuprantate, kam? Spauskite **Atšaukti**.
-      - text: Įdiegiu dabar, atsiliepimus paskaitysiu vėliau.
-        why: 'Pirma patikrinkite: kas jį sukūrė, ką rašo žmonės ir ko jis prašo.'
-  - question: Įdiegus plėtinį, visur atsirado reklamų ir pasikeitė paieškos puslapis. Ką darote?
+        why: Puslapis, kuris verčia ką nors įsidiegti, – įspėjamasis ženklas.
+      - text: Įsidiegiu. Filmui jo reikia.
+        why: Taip dažnai ir atsiranda plėtiniai, rodantys reklamas. Uždarykite puslapį.
+      - text: Įsidiegiu, o po filmo pašalinsiu.
+        why: Kol plėtinys įdiegtas, jis mato jūsų puslapius. Geriau nediekite visai.
+  - question: Paieškos puslapis staiga pasikeitė ir rodo daug reklamų. Ką darote?
     answers:
-      - text: 'Pašalinu jį: mygtukas su dėlionės detale, trys taškai, tada **Pašalinti iš „Chrome“**.'
+      - text: Atsiveriu plėtinių sąrašą ir pašalinu tą, kurio neprisimenu.
         right: true
-        why: Tai blogo plėtinio ženklai. Jei per tą laiką rašėte slaptažodį, jį irgi pakeiskite.
-      - text: Įsidiegiu plėtinį, kuris blokuoja reklamas.
-        why: Antras plėtinys pirmojo nesutvarkys. Pašalinkite blogąjį.
-      - text: Uždarau reklamas po vieną.
-        why: Kol plėtinys yra, jos vis atsiras. Pašalinkite jį.
-      - text: Paleidžiu kompiuterį iš naujo. Praeis.
-        why: Paleidus iš naujo, plėtinys niekur nedingsta. Pašalinkite jį iš sąrašo.
+        why: Toks pokytis dažnai atsiranda su nepažįstamu plėtiniu. Pašalinus jį, reklamų sumažėja.
+      - text: Pakenčiu, taip turi būti.
+        why: Nereikia kentėti. Pažiūrėkite plėtinių sąrašą.
+      - text: Įsidiegiu dar vieną plėtinį reklamoms blokuoti.
+        why: Dar vienas nepažįstamas plėtinys gali tik pabloginti. Pirma pašalinkite tą, kurio nepažįstate.

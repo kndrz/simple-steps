@@ -302,29 +302,6 @@
         [28,680,120,64]
       ]
     },
-    "4f51f51379ebfb86": {
-      "file": "third-party/en/20-browser-extensions/3.webp",
-      "size": [1200,900],
-      "marks": [
-        [184,4,1004,96]
-      ]
-    },
-    "74a82288d38a60fc": {
-      "file": "third-party/en/20-browser-extensions/4.webp",
-      "size": [1200,900],
-      "marks": [
-        [4,416,172,84],
-        [56,516,64,188]
-      ]
-    },
-    "72e3773d35ba946f": {
-      "file": "third-party/en/20-browser-extensions/5.webp",
-      "size": [1200,900],
-      "marks": [
-        [180,400,584,120],
-        [284,528,68,188]
-      ]
-    },
     "fd83fc9dea57218d": {
       "file": "third-party/lt/01-email/2.webp",
       "size": [1200,900],
@@ -404,29 +381,6 @@
       "marks": [
         [164,644,872,140],
         [28,680,120,64]
-      ]
-    },
-    "e2a18fcfe0432e2c": {
-      "file": "third-party/lt/20-browser-extensions/3.webp",
-      "size": [1200,900],
-      "marks": [
-        [184,4,1004,96]
-      ]
-    },
-    "eb2ed9fb30c03ae6": {
-      "file": "third-party/lt/20-browser-extensions/4.webp",
-      "size": [1200,900],
-      "marks": [
-        [4,416,172,84],
-        [56,516,64,188]
-      ]
-    },
-    "8991e3e615e43dff": {
-      "file": "third-party/lt/20-browser-extensions/5.webp",
-      "size": [1200,900],
-      "marks": [
-        [180,400,680,120],
-        [316,528,64,188]
       ]
     }
   }

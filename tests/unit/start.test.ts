@@ -30,17 +30,14 @@ const walk = [
 ];
 
 describe('the first try ("Start here")', () => {
-  it('left out: the first lesson of the walking order that opens with its practice, at once', () => {
-    expect(firstTry(undefined, walk, 'en')?.slug).toBe('23-type');
-    expect(firstTry({ choices: [{ words: 'email', lesson: '01-email' }] }, walk, 'en')?.slug).toBe('23-type');
+  it('left out: none, though lessons open with their practice ("Start here" opens the question or the first lesson)', () => {
+    expect(firstTry(undefined, walk, 'en')).toBeUndefined();
+    expect(firstTry({}, walk, 'en')).toBeUndefined();
+    expect(firstTry({ choices: [{ words: 'email', lesson: '01-email' }] }, walk, 'en')).toBeUndefined();
   });
 
   it('named: that lesson, also when it is not the first such one', () => {
     expect(firstTry({ first: '24-copy' }, walk, 'en')?.slug).toBe('24-copy');
-  });
-
-  it('none at all: undefined ("Start here" opens the question or the first lesson, as before)', () => {
-    expect(firstTry(undefined, [lesson('00-guide'), lesson('01-email')], 'en')).toBeUndefined();
   });
 
   it.each([
