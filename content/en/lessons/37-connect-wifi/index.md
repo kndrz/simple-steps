@@ -67,6 +67,7 @@ steps:
     tip: Wi-Fi is off? Turn on the switch at the top of the list.
   - title: Join the network
     kind: do
+    sensitive: true
     only: [android]
     away: true
     text: Press your network (1), the same name as on the sticker. A lock next to it means it needs a password. Type it (2) and press **Connect** (3).
@@ -77,6 +78,7 @@ steps:
     tip: It does not connect? Type the password again. Capital and small letters are not the same.
   - title: Join the network
     kind: do
+    sensitive: true
     only: [iphone]
     away: true
     text: Press your network (1), the same name as on the sticker. A lock next to it means it needs a password. Type it (2) and press Join at the top right (3).

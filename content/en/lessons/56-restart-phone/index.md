@@ -17,7 +17,7 @@ status: published
 order: 129
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "d11c2b91250f", practice: "2a3de8714a82"}
+translatedFrom: {lang: lt, source: "ca9aa74ec621", practice: "2a3de8714a82"}
 title: Phone stuck? Restart it
 summary: An app froze, the phone is slow or acting oddly? A restart usually clears it. Nothing gets deleted.
 minutes: 3
@@ -52,7 +52,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: The screen goes dark and comes back on. That takes up to a minute. When the phone asks, type your code (1). Right after a restart, your face or finger doesn't work the first time.
+    text: 'The screen went dark and came back on. Did the phone ask for your code (1)? That is how it should be: right after a restart, your face or finger doesn''t work the first time. See this lesson again? The phone has restarted.'
     image:
       src: media/shared/restart/restart-code-android.svg
       alt: 'Two phones. The first is dark with a spinning circle. 1: on the second, the number keys for the code are ringed.'
@@ -66,12 +66,12 @@ steps:
       src: media/shared/restart/restart-hold-iphone.svg
       alt: 'Two iPhone screens. 1: the side button on the right and a volume button on the left are ringed. 2: at the top, a slider with a red circle and an arrow to the right is ringed.'
       marked: [slider]
-    tip: Heard a signal? Let go of the buttons, and no call is made. A call started anyway? Stay on the line and say it was a mistake. Your phone has a round button at the bottom? Hold the side button alone. The screen doesn't react? Quickly press and let go of volume up, then volume down, then hold the side button until the Apple logo appears. On an iPad, the top button does the side button's job; if it has a Home button and doesn't react, hold the top and Home buttons together until the Apple logo appears.
+    tip: Heard a signal? Let go of the buttons, and no call is made. A call started anyway? Stay on the line and say it was a mistake. Your phone has a round button at the bottom? Hold the side button alone. The screen doesn't react? Quickly press and let go of volume up, then volume down, then hold the side button until the Apple logo appears.
   - title: Turn it on and type your code
     kind: do
     only: [iphone]
     away: true
-    text: Wait half a minute. Hold the side button (1) until the screen lights up. Type your code (2). Right after a restart, your face or finger doesn't work the first time.
+    text: 'The screen lit up when you held the side button (1). Did it ask for your code (2)? That is how it should be: right after a restart, your face or finger doesn''t work the first time. See this lesson again? The phone has restarted.'
     image:
       src: media/shared/restart/restart-on-iphone.svg
       alt: 'Two iPhone screens. 1: a dark phone, its side button ringed. 2: the number keys for the code are ringed.'
