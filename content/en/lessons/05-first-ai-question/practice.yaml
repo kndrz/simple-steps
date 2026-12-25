@@ -8,9 +8,9 @@ check:
         right: true
         why: It is clear what you are asking, for how many people and what you have. You would ask a person the same way.
       - text: What would be a good thing to make for dinner?
-        why: AI does not know how many you are or what you have. Put that in the question.
+        why: AI does not know how many of you there are or what you have. Put that in the question.
       - text: Help me with dinner, please.
-        why: AI does not know what to help with. Write what you need.
+        why: AI only knows it is dinner. Say how many of you there are and what you have.
   - question: The answer is long and confusing. What do you do?
     image:
       src: media/shared/chatgpt/phone-answer.svg
@@ -18,7 +18,7 @@ check:
     answers:
       - text: I close it. AI is not for me.
         why: The first answer is not the last. Ask for a simpler one.
-      - text: 'In the same chat: “Explain it more simply”.'
+      - text: In the same chat, I write “Explain it more simply”.
         right: true
         why: AI remembers the chat. Ask, and it explains it another way.
       - text: I look for a special command to make it simpler.

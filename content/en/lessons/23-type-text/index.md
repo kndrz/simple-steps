@@ -9,6 +9,9 @@
 #   field: without open: (pasted and fixed on the lesson's own page, away: none). Step 3: Ana's question is in the
 #   text, not in example: (a do step needs a picture, and example: and a picture cannot go together: rules kind
 #   and example).
+# - 2026-12-25 (merged with main): steps 2 and 3 have two versions each, for phones and for computers (only:), so
+#   a computer's keys never show on a phone (review round 23, A8). Every device types on the lesson's page, so
+#   a Mac or a Chromebook needs no path of its own.
 # Translating: use a word of your language with a typo the learner can see; step 3's letter is one your
 #   language's keyboard hides under a plain letter. Without such letters, drop that sentence.
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
@@ -51,23 +54,47 @@ steps:
         good: true
   - title: Fix one word
     kind: do
+    only: [android, iphone]
     away: none
     prompt: We'll come on Fridya.
     field: Paste and fix it here
     text: Paste the sentence in the box and fix “Fridya” (1, 2).
     image:
-      src: media/shared/basics/fix-both.svg
-      alt: 'A phone on the left, a computer on the right. 1: the blinking line right after an underlined word. 2: the delete key: the arrow with a cross on the phone, Backspace on the computer.'
-    tip: 'On a phone: hold your finger in the box and press **Paste**; the arrow with a cross deletes. On a computer: Ctrl and V pastes, Backspace deletes (on a Mac: Cmd and V, delete).'
+      src: media/shared/basics/note-fix.svg
+      alt: 'Text and the keyboard on a phone. 1: the blinking line right after an underlined word. 2: the arrow with a cross, circled.'
+    tip: To paste, hold your finger in the box and press **Paste**. The arrow with a cross deletes the letter before the blinking line.
+  - title: Fix one word
+    kind: do
+    only: [windows, mac, chromebook]
+    away: none
+    prompt: We'll come on Fridya.
+    field: Paste and fix it here
+    text: Paste the sentence in the box and fix “Fridya” (1, 2).
+    image:
+      src: media/shared/basics/computer-fix.svg
+      alt: 'Left, lines on a computer; 1: the blinking line after an underlined word, circled. Right, a corner of the keyboard; 2: a long key with an arrow to the left, circled.'
+    tip: Ctrl and V pastes, Backspace deletes. On a Mac, Cmd and V pastes, delete deletes.
   - title: Write a reply
     kind: do
+    only: [android, iphone]
     away: none
     field: Your reply
     text: |
       Ana asks: “Are you coming on Saturday?” Write her a reply in the box below.
     image:
-      src: media/shared/basics/type-both.svg
-      alt: 'Left, a box on a phone with a blinking line and the keyboard under it; right, lines typed in a window on a computer. Both circled.'
-    tip: Can't find “é”? Hold your finger on “e”. No keyboard? Press the box once. On a computer keyboard, letters with marks depend on the keyboard's language.
+      src: media/shared/basics/type-box.svg
+      alt: A messages app on a phone. The box with a blinking line is circled. The keyboard is open under it.
+    tip: The up arrow is for a capital letter; the delete key, with a cross, is on the right. Can't find “é”? Hold your finger on “e”.
+  - title: Write a reply
+    kind: do
+    only: [windows, mac, chromebook]
+    away: none
+    field: Your reply
+    text: |
+      Ana asks: “Are you coming on Saturday?” Write her a reply in the box below.
+    image:
+      src: media/shared/basics/computer-type.svg
+      alt: A window on a computer. Three typed lines with a blinking line are circled.
+    tip: For a capital letter, hold Shift and press the letter. Letters with marks depend on your keyboard's language.
 ---
 You will fix words and write replies every day: in messages, emails and questions to AI.

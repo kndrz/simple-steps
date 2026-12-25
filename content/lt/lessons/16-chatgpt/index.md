@@ -87,18 +87,18 @@ steps:
     text: |
       Laukelyje spauskite mikrofoną (1) ir pasakykite klausimą. Pavyzdžiui: „Kaip iškepti obuolių pyragą be cukraus?“
 
-      Spauskite kvadratėlį (2), pataisykite neteisingą žodį, tada rodyklę.
+      Spauskite kvadratėlį (2), pataisykite neteisingą žodį, tada siuntimo rodyklę.
     image:
       src: media/shared/chatgpt/voice.svg
-      alt: Du „ChatGPT“ puslapiai. Kairėje 1 žymi mikrofoną teksto laukelyje. Dešinėje, kol kalbate, laukelyje banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
+      alt: Du „ChatGPT“ teksto laukeliai. Viršutiniame 1 žymi mikrofoną. Apatiniame, kol kalbate, banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
       marked: [mikrofoną, kvadratėlį]
     tip: Pirmą kartą leiskite naudotis mikrofonu. Mėlyna rodyklė šalia kvadratėlio išsiunčia žodžius iškart, nepatikrintus. Kryželis įrašą išmeta. Mikrofono nėra? Klausimą parašykite.
   - title: Tęskite seną pokalbį
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Rytoj šį pokalbį rasite sąraše. Pabandykite dabar. Telefone sąrašą ten atveria dvi linijos viršuje kairėje (1).
-    there: Ten atverkite pyrago pokalbį (2), parašykite „O be kiaušinių?“ (3), spauskite rodyklę (4).
+      Rytoj šį pokalbį rasite sąraše. Pabandykite dabar. Telefone sąrašą ten atidaro dvi linijos viršuje kairėje (1).
+    there: Ten atidarykite pyrago pokalbį (2), parašykite „O be kiaušinių?“ (3), spauskite rodyklę (4).
     image:
       src: media/shared/chatgpt/history.svg
       alt: Kairėje kompiuteris su chatgpt.com. 2 žymi pokalbį sąraše kairėje, 3 – laukelyje įrašytą, dar neišsiųstą tęsinį, 4 – apvalų mygtuką su rodykle. Dešinėje telefonas, 1 žymi dvi linijas viršuje kairėje.

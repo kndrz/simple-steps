@@ -4,7 +4,7 @@
 check:
   - question: Parašėte ilgą žinutę, o klaida – pačioje pradžioje. Ką darote?
     answers:
-      - text: Paspaudžiu iškart už klaidingo žodžio ir pataisau tik jį.
+      - text: Pataisau tik klaidingą žodį.
         right: true
         why: Taip pataisote vieną žodį, o visa kita lieka.
       - text: Trinu viską nuo galo iki klaidos.
@@ -20,12 +20,12 @@ check:
         why: Klaviatūra – ne programėlė. Ji atsiranda, kai paspaudžiate laukelį.
       - text: Išjungiu ir vėl įjungiu telefoną.
         why: Nereikia. Užtenka vieną kartą paspausti laukelį.
-  - question: Rašote „Ačiū, iki rytojaus“, bet nerandate raidės „ū“. Ką darote?
+  - question: Telefone rašote „Ačiū, iki rytojaus“, bet nerandate raidės „ū“. Ką darote?
     answers:
-      - text: Telefone palaikau pirštą ant „u“, kompiuteryje ieškau skaičių eilutėje.
+      - text: Palaikau pirštą ant „u“.
         right: true
-        why: Raidė „ū“ yra visada – telefone po „u“, lietuviškoje kompiuterio klaviatūroje skaičių eilutėje.
+        why: Raidė „ū“ slepiasi po „u“. Palaikius pirštą, ji atsiranda.
       - text: Rašau „u“, vis tiek supras.
         why: Supras, bet galite parašyti teisingai. Raidė „ū“ jūsų klaviatūroje yra.
       - text: Ieškau kitos klaviatūros programėlės.
-        why: Nereikia. Telefone „ū“ yra po „u“, kompiuteryje – skaičių eilutėje.
+        why: Nereikia. Palaikykite pirštą ant „u“, ir „ū“ atsiras.

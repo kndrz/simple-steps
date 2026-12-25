@@ -215,7 +215,11 @@ export function initFit() {
     // for nothing, an empty band under its task).
     const keys = nav?.getBoundingClientRect();
     const under = (box: DOMRect) => !keys || (box.right > keys.left + 0.5 && box.left < keys.right - 0.5);
-    const spans = [...controls.map((control) => control.getBoundingClientRect()), ...linesOf(block)]
+    // The way back after the step's text ("If you opened another app: …") is one sentence: it
+    // moves whole, never its first line above the keys and the rest under them (walkthrough round
+    // 1, lesson 29 on a laptop: "… press the browser in the bar" ended at the keys' edge).
+    const whole = block.matches('.player-body > .way-back') ? [block.getBoundingClientRect()] : [];
+    const spans = [...controls.map((control) => control.getBoundingClientRect()), ...linesOf(block), ...whole]
       .filter((box) => box.height > 0 && under(box))
       .map((box) => [box.top + window.scrollY, box.bottom + window.scrollY] as const);
     // Half a pixel either way: a control that only touches the edge is not cut.

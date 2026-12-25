@@ -36,7 +36,7 @@ A developer in Spain forks the project, adapts it to Spanish, buys a domain and 
 - Third-party screenshots only in `public/third-party/<lang>/`, each with a `.license` sidecar.
 
 ## Accessibility
-WCAG 2.2 AA target: all text ≥ 20px, keys ≥ 64px and anything pressable ≥ 48px, no hover-only UI, no timeouts/auto-advance, captions on by default, works without JS (Back/Next are links). Big and clear helps everyone (dirty hands on a phone included); the copy never points at it. The gate fails on: axe serious/critical (light, dark, dialogs open), sideways scroll at 320px, anything cut off with text twice as big.
+WCAG 2.2 AA target: all text ≥ 20px, keys ≥ 64px (56px for a small key: Copy, the come-back card's keys, a step's Open key on a phone under 700px tall) and anything pressable ≥ 48px, no hover-only UI, no timeouts/auto-advance, captions on by default, works without JS (Back/Next are links). Big and clear helps everyone (dirty hands on a phone included); the copy never points at it. The gate fails on: axe serious/critical (light, dark, dialogs open), sideways scroll at 320px, anything cut off with text twice as big.
 
 ## Deploy
 CI (`ci.yml`) runs the gate, then `deploy.yml` on `main`: GitHub Pages of the repo, or `PAGES_REPO` + secret `PAGES_DEPLOY_KEY` (+ `NOINDEX`). Never create or print secrets; see `docs/DEPLOY.md`.

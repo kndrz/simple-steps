@@ -413,6 +413,15 @@ export const stepSchema = z.object({
    */
   away: z.union([z.literal(true), z.literal('notice'), z.literal('none'), z.literal('browser')]).optional(),
   /**
+   * The learner's screen holds a secret on this step: a password, a PIN, a code to confirm with,
+   * a bank or a card. "Stuck?" then never says to photograph the screen and send it to an AI app;
+   * it says to ask a person they trust instead (src/components/HelpPanel.astro). Left out: the
+   * lesson's `sensitive:`. `false` on a step of a sensitive lesson: this step shows no secret.
+   * `lessons:check` (rule `sensitive`) stops a step to do that names a secret (meta.secretWords)
+   * without it. The same in every language.
+   */
+  sensitive: z.boolean().optional(),
+  /**
    * The step is done on a phone, whatever device reads the lesson (a phone's own app: lesson 04
    * step 4, "In the Phone app"): read on a computer, it opens with "Do this on your phone", and no
    * line about a computer's programs follows (src/components/WayBack.astro). A lesson for phones
@@ -658,6 +667,12 @@ export const lessonSchema = z
      * Not the same as `status: draft`, which keeps the whole lesson out of production builds.
      */
     draft: z.boolean().default(false),
+    /**
+     * Every step of the lesson shows a secret on the learner's screen (passwords, a bank's
+     * confirmation): "Stuck?" offers a person, never a screenshot for an AI app. A step may say
+     * `sensitive: false`. The same in every language.
+     */
+    sensitive: z.boolean().optional(),
     /**
      * A switch from site.config.yaml > features the steps cannot be followed without, e.g.
      * `needs: emailCodeLogin` for the lesson about logging in on this website. While the switch is

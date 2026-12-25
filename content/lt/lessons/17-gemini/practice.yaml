@@ -21,7 +21,7 @@ check:
       - text: Pasitikrinu ant pakuotės ar pas sodininką.
         right: true
         why: Gali būti teisingi abu – žieminis česnakas sodinamas rudenį, vasarinis pavasarį. Pakuotė ar sodininkas pasakys, kurį turite.
-      - text: Tikiu ilgesniu atsakymu.
+      - text: Tikiu tuo, kurio atsakymas ilgesnis.
         why: Ilgesnis nebūtinai teisingesnis. Pasitikrinkite ant pakuotės ar pas sodininką.
       - text: Metu monetą.
         why: Geriau pasitikrinti ant pakuotės ar pas sodininką. Tai užtruks minutę.

@@ -36,7 +36,7 @@
 # pages here. The amounts are made up: add your currency.
 id: 29-confirm-on-phone
 status: published
-translatedFrom: {lang: lt, source: "3f9966a04a2e", practice: "c9318db604e1"}
+translatedFrom: {lang: lt, source: "3f9966a04a2e", practice: "65c46b3a9119"}
 countryChecked: [title, summary, short 1, short 4, step 3 tip]
 order: 29
 group: services
@@ -46,6 +46,7 @@ summary: You confirm a login or a payment in an app on your phone. When to type 
 minutes: 5
 recipe: how-to
 level: everyday
+sensitive: true
 teaches: [confirm-on-phone]
 short:
   - 'Your sign-in app has two codes: the first logs you in, the second confirms a payment or signs a document.'

@@ -4,7 +4,7 @@
 check:
   - question: You wrote a long message, and the mistake is right at the start. What do you do?
     answers:
-      - text: I press right after the wrong word and fix only that word.
+      - text: I fix only the wrong word.
         right: true
         why: That way you fix one word, and the rest stays.
       - text: I delete everything from the end back to the mistake.
@@ -20,12 +20,12 @@ check:
         why: The keyboard is not an app. It appears when you press the box.
       - text: I switch the phone off and on again.
         why: No need. Pressing the box once is enough.
-  - question: You are writing “Café at six”, but you can't find “é”. What do you do?
+  - question: On your phone, you are writing “Café at six”, but you can't find “é”. What do you do?
     answers:
-      - text: On a phone I hold my finger on “e”; on a computer I look on my language's keyboard.
+      - text: I hold my finger on “e”.
         right: true
-        why: The letter is there. On a phone it hides under “e”; on a computer, the keyboard of your language has it.
+        why: The letter “é” hides under “e”. Hold your finger on it, and “é” appears.
       - text: I type “e”. They will understand.
         why: They will, but you can write it right. Your keyboard has “é”.
       - text: I look for another keyboard app.
-        why: 'No need. On a phone “é” is under “e”; on a computer, the keyboard of your language has it.'
+        why: No need. Hold your finger on “e”, and “é” appears.

@@ -134,6 +134,10 @@ test('the screenshot lesson opened on its own ends as usual, with no way back an
   await expect(page.locator('[data-detour-back]')).toBeHidden();
   await openStuck(page);
   await expect(page.locator('[data-help] [data-detour]')).toHaveCount(0);
+  // Stuck because the screenshot will not work: the AI gets a question in words, not "take a screenshot first".
+  const t = tIn(config.defaultLocale);
+  await expect(page.locator('[data-help]').getByText(t('help.askNoShot'))).toBeVisible();
+  await expect(page.locator('[data-help]').getByText(t('help.shot'))).toHaveCount(0);
   await page.goto(`lessons/${shot}/${device}/${last}/`);
   await expect(page.locator('.player-nav [rel="next"]')).toHaveAttribute('href', new RegExp(`${shot}/check/`));
 });

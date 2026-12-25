@@ -69,7 +69,7 @@ steps:
       alt: Plėtinių sąrašas. Trys taškai šalia pirmojo plėtinio apibrėžti ir pažymėti skaičiumi 1. Atsidariusiame meniu eilutė su šiukšliadėže apibrėžta ir pažymėta skaičiumi 2.
       marked: [Pašalinti iš „Chrome“]
       unmarked: {Pašalinti: later}
-    tip: Suklydote? Pašalintą plėtinį vėl įsidiegsite iš „Chrome“ internetinės parduotuvės.
+    tip: Suklydote? Pašalintą plėtinį vėl įsidiegsite iš „Chrome“ internetinės parduotuvės. „Edge“ naršyklėje galite naudotis ta pačia parduotuve.
 ---
 Plėtinys – maža papildoma programa naršyklei. Nepažįstamą pašalinti užtrunka minutę, o reklamų sumažėja.
 

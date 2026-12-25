@@ -107,6 +107,7 @@ const words = (f: 'any' | BackWay) => {
   data-way-back={kind}
   data-site={kind === 'site' ? site : undefined}
   data-family={family}
+  data-phone-task={kind === 'app' && phonesOnly ? '' : undefined}
   data-short={short ? '' : undefined}
   hidden={phoneFirst && !shown.includes(family ?? usual ?? 'any')}
 >

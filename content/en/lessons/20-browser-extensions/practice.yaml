@@ -23,10 +23,10 @@ check:
         why: While it is installed, it sees your pages. Better not to add it at all.
   - question: Your search page suddenly changed and shows lots of ads. What do you do?
     answers:
-      - text: I open my list of extensions and remove the one I don't remember adding.
+      - text: I remove the extension I don't know.
         right: true
         why: Such a change often comes with an unknown extension. Remove it, and the ads drop.
-      - text: I put up with it. That is how it is.
-        why: No need. Look at your list of extensions.
+      - text: I set the old search page back in Settings.
+        why: The extension will change it back again. Remove the extension first.
       - text: I add another extension to block ads.
         why: Another unknown extension can make it worse. First remove the one you don't know.

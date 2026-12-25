@@ -522,6 +522,51 @@ test('home: the featured lesson (site.config.yaml › featured:) is a short link
   await expect(page).toHaveURL(new RegExp(`lessons/${config.featured}/$`));
 });
 
+/**
+ * "Which device do you have?" on a step's address (src/components/DeviceQuestion.astro,
+ * src/scripts/device-fit.ts): no sliver of a device's key above Back. A key that shows 48px or more
+ * stays: it can be pressed, and a key half in sight tells that more devices follow. One component,
+ * so the page with the longest device list in each language is enough.
+ */
+for (const size of [
+  { width: 320, height: 568 },
+  { width: 360, height: 640 },
+  { width: 412, height: 915 },
+])
+  test(`phone ${size.width}x${size.height}: the device question leaves no sliver of a key above Back`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'phone', 'phone sizes');
+    await page.setViewportSize(size);
+    const misses: string[] = [];
+    for (const l of locales) {
+      const keysOf = (p: string) => readFileSync(html(p), 'utf8').split('device-choice"').length - 1;
+      const questions = pages
+        .filter((p) => /lessons\/[^/]+\/\d+\/$/.test(p))
+        .filter(inLocale(l))
+        .filter(
+          (p) => readFileSync(html(p), 'utf8').includes('data-device-choices') && readFileSync(html(p), 'utf8').includes('player-nav'),
+        );
+      expect(questions.length, `${l}: no device question on a step's address found`).toBeGreaterThan(0);
+      const longest = questions.sort((a, b) => keysOf(b) - keysOf(a))[0] as string;
+      await page.goto(longest);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      const { top, boxes } = await page.evaluate(() => ({
+        top: document.querySelector('.player-nav')!.getBoundingClientRect().top,
+        boxes: [...document.querySelectorAll('.device-choice')].map((a) => {
+          const r = a.getBoundingClientRect();
+          return { name: a.textContent?.trim() ?? '', top: r.top, bottom: r.bottom };
+        }),
+      }));
+      expect(boxes[0]!.bottom, `${longest}: the first device's key whole above Back`).toBeLessThanOrEqual(top + 0.5);
+      for (const b of boxes)
+        if (b.top < top - 0.5 && b.bottom > top + 0.5 && top - b.top < 48)
+          misses.push(`${longest}: only ${Math.round(top - b.top)}px of "${b.name}" above Back (at ${top})`);
+    }
+    expect(misses).toEqual([]);
+  });
+
 for (const size of [
   { width: 768, height: 1024 },
   { width: 1280, height: 800 },

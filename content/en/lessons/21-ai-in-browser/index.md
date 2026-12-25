@@ -32,7 +32,7 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "ee9ac3d79425", practice: "199fdd19dd52"}
+translatedFrom: {lang: lt, source: "110e9ac47daa", practice: "199fdd19dd52"}
 countryChecked: [short 1, step 1 tip, step 2 tip]
 order: 21
 group: safe
@@ -79,21 +79,17 @@ steps:
       src: media/shared/browser/ai-panel.svg
       alt: A browser window with an article. At the top right, a button with a coloured star is circled and marked 1. On the right of the article there is a panel with a chat, marked 2.
     tip: "You talk to it as in [the lesson about your first question](lesson:05-first-ai-question). No such button? It is not offered in your country or for your account yet. The other browser's AI may work for you."
-  - title: Open it and ask about the page
+  - title: Ask about the page
     kind: do
     open: {url: https://en.wikipedia.org, name: Wikipedia}
     text: |
       Bank or email open in another tab? Close it first.
 
-      Press **Open en.wikipedia.org**, open a Wikipedia article and press the AI button (1).
-
-      In the field (2), write **What is this page about? Answer in five sentences.** Press the arrow (3).
-
-      No AI button, or it asks to sign in or agree? Press **Continue**.
+      On Wikipedia, open an article and press the AI button (1). In the field (2), write **What is this page about?** and press the arrow (3). No AI button? Press **Continue**.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'The browser with an article and the AI panel. 1: the star button at the top right, circled. 2: the field at the bottom of the panel, with a question. 3: the round arrow button next to it, circled.'
-    tip: 'Some countries do not have the AI button yet. Copilot works only in an Edge signed in to a Microsoft account. Gemini works only in a Chrome signed in to Google. You need no account for the rest of this lesson. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it.'
+    tip: 'Some countries do not have the AI button yet. It asks you to sign in? Press **Continue**. Copilot works only in an Edge signed in to a Microsoft account. Gemini works only in a Chrome signed in to Google. You need no account for the rest of this lesson. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it.'
   - title: What it can see
     kind: read
     text: |
@@ -180,9 +176,9 @@ steps:
     kind: do
     away: browser
     text: |
-      Press the three dots (1), then **Settings** (2). On the left, open **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5). Back to this lesson: press its tab at the top of the window.
+      Press the three dots (1), then **Settings** (2). On the left, open the line with the word AI, now **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5). Back to this lesson: press its tab at the top of the window.
 
-      Not using Chrome, or no such lines? Press **Continue**.
+      Not Chrome, or no such line? Press **Continue**.
     image:
       src: media/shared/browser/ai-off-chrome.svg
       alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a star on the left. 4: a line with an arrow ›. 5: the third switch of its page, still on.'

@@ -81,21 +81,17 @@ steps:
       src: media/shared/browser/ai-panel.svg
       alt: Naršyklės langas su straipsniu. Viršuje dešinėje apibrėžtas ir skaičiumi 1 pažymėtas mygtukas su spalvota žvaigždute. Straipsnio dešinėje – skydelis su pokalbiu, pažymėtas skaičiumi 2.
     tip: Su juo kalbate taip pat, kaip [pamokoje apie pirmąjį klausimą](lesson:05-first-ai-question). Tokio mygtuko nėra? Vadinasi, jūsų šalyje ar jūsų paskyrai jis dar neveikia. Lietuvoje 2026 m. gruodį „Copilot“ naršyklėje „Edge“ veikia, o „Gemini“ naršyklėje „Chrome“ – dar ne.
-  - title: Atidarykite ir paklauskite apie puslapį
+  - title: Paklauskite apie puslapį
     kind: do
     open: {url: https://lt.wikipedia.org, name: Vikipedija}
     text: |
       Bankas ar el. paštas kitame skirtuke? Uždarykite jį.
 
-      Paspauskite **Atidaryti lt.wikipedia.org**, atverkite straipsnį, spauskite DI mygtuką (1).
-
-      Laukelyje (2) parašykite **Apie ką šis puslapis? Atsakyk 5 sakiniais.** Spauskite rodyklę (3).
-
-      Nėra DI mygtuko arba jis prašo prisijungti ar sutikti? Spauskite **Toliau**.
+      Vikipedijoje atverkite straipsnį, spauskite DI mygtuką (1), laukelyje (2) parašykite **Apie ką šis puslapis?** ir spauskite rodyklę (3). Nėra DI mygtuko? Spauskite **Toliau**.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'Naršyklė su straipsniu ir DI skydeliu. 1 – apibrėžtas žvaigždutės mygtukas viršuje dešinėje. 2 – laukelis skydelio apačioje su klausimu. 3 – apibrėžtas apvalus mygtukas su rodykle.'
-    tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. „Copilot“ veikia tik tada, kai „Edge“ prisijungta „Microsoft“ paskyra, o „Gemini“ – kai „Chrome“ prisijungta prie „Google“. Likusiai pamokai paskyros nereikia. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį.'
+    tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. Mygtukas prašo prisijungti? Spauskite **Toliau**. „Copilot“ veikia tik tada, kai „Edge“ prisijungta „Microsoft“ paskyra, o „Gemini“ – kai „Chrome“ prisijungta prie „Google“. Likusiai pamokai paskyros nereikia. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį.'
   - title: Ką jis mato
     kind: read
     text: |
@@ -172,7 +168,7 @@ steps:
     text: |
       Viršuje dešinėje paspauskite tris taškus (1), tada nustatymus su krumpliaračiu (2). Atidarykite skyrių su žodžiu „Copilot“ (3).
 
-      Išjunkite pirmąjį jungiklį (4) – jis leidžia „Copilot“ skaityti puslapius. Grįžti į pamoką: paspauskite jos skirtuką lango viršuje.
+      Išjunkite pirmąjį jungiklį (4) – jis leidžia „Copilot“ skaityti puslapius. Grįžkite į pamokos skirtuką lango viršuje.
 
       Naudojate ne „Edge“? Spauskite **Toliau**.
     image:
@@ -184,9 +180,9 @@ steps:
     kind: do
     away: browser
     text: |
-      Paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžti į pamoką: spauskite jos skirtuką viršuje.
+      Paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje atidarykite eilutę su DI, dabar **DI naujovės** (3), ir **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžkite į pamokos skirtuką lango viršuje.
 
-      Ne „Chrome“ arba tokių eilučių nėra? Spauskite **Toliau**.
+      Ne „Chrome“ ar eilutės nėra? Spauskite **Toliau**.
     image:
       src: media/shared/browser/ai-off-chrome.svg
       alt: 'Naršyklės nustatymai. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – eilutė su žvaigžde kairėje. 4 – eilutė su rodykle ›. 5 – jos puslapio trečiasis jungiklis, įjungtas.'

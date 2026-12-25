@@ -19,6 +19,7 @@
     "offWords": "išjunk*, nuimkite varnel*, atžymėk*",
     "phoneWords": "telefon*",
     "countryWords": "lietuv*, lithuan*, vilni*, kaun*, klaipėd*, šiauli*, panevėž*, alyt*, marijampol*, utena, utenos, palang*, trakai, trakų, druskinink*, nering*, birštona*, dusetos, dusetose, kėdaini*, telši*, tauragė*, ukmerg*, jonav*, visagin*, anykšči*, molėt*, zarasai, zarasų, mažeiki*, žemaiti*, aukštaiti*, dzūkij*, suvalkij*, kuršių nerij*, gedimin*, cepelin*, šaltibarš*, kibin*, kugeli*, skiland*, vėdar*, balandėli*, šakoti*, šimtalap*, kastinys, koldūn*, varškėči*, maximos, rimi, norfa, senukai, senukų, varle, pigu, barbora, topocentr*, eurovaistin*, swedbank*, luminor, citadele, paysera, telia, smart-id, epaslaug*, regitr*, sodra, sodros, vdai, registrų centr*, esveikat*, ignitis, lrt, delfi, omniva, litai, litų, litas, joninės, joninių, užgavėn*, vėlinės, vėlinių, kūčios, kūčių, kaziuk*, jonas, jono, jonui, petras, antanas, kazys, juozas, vytautas, algirdas, mindaugas, rimantas, saulius, arūnas, giedrius, žygimantas, andrius, tadas, aurimas, kęstutis, vaidas, vidmantas, rokas, dovydas, ignas, domantas, nojus, marius, ona, onutė, aldona, rasa, rūta, asta, birutė, danutė, aušra, eglė, giedrė, jūratė, gintarė, agnė, indrė, gabija, austėja, ugnė, kotryna, milda, vida, laima, genovaitė, stasė, daiva, jurgita, živilė, aistė, sigita, vilija, ieva, *auskas, *auskienė, *auskaitė, *evičius, *avičius, *aitienė, *iūtė, *aitė, plungė, plungės, plungėje, plungiškiai, labas, labą, ačiū, sveiki, paulius, matas, justas, karolis, laurynas, povilas, valdas, ramūnas, nerijus, evaldas, audrius, egidijus, remigijus, donatas, stasys, kazimieras, jokūbas, augustas, kajus, herkus, pijus, vilius, algis, edvinas, deividas, domas, gediminas, nijolė, danguolė, janina, ramunė, vilma, saulė, urtė, kamilė, smiltė, viltė, elzė, gabrielė, jolanta, vaida, marytė, jadvyga, kretinga*, radvilišk*, biržai, biržų, rokišk*, kelmė*, šilut*, prienai, raseini*, kupišk*, pasval*, jonišk*, kaišiador*, elektrėn*, gargžd*, šalčinink*, švenčion*, ignalin*, varėn*, lazdij*, vilkavišk*, šakiai, jurbark*, skuod*, širvint*, pakruoj*, nida, nidoje, kernav*, rumšišk*, nemun*, antakalni*, žirmūn*, fabijonišk*, pašilaiči*, šeškin*, karolinišk*, žvėryn*, užupi*, žaliakalni*, šilaini*, aleksot*, iki, aibė, gintarinė vaistinė, benu, pildyk, ežys, tele2, venipak, lp express, trafi, vmi, užimtumo tarnyb*, 15min, lrytas, tiketa, forum cinemas, skelbiu, autoplius, aruodas, kūčiuk*, šaltien*, *aitis, *inskas, *aitytė, *evičiūtė",
+    "secretWords": "slaptažod*, pin, pin1, pin2, puk, smart-id, kortelės numer*, cvv, cvc, kontrolin*, vienkartin*, patvirtinimo kod*",
     "textBudget": "240",
     "textBudgetStrict": "true",
     "patternStrict": "false"
@@ -133,7 +134,7 @@
     "stepsFor": "Žingsniai skirti: {device}",
     "other": "Ne jūsų įrenginys? Pasirinkite kitą",
     "here": "Čia buvote praėjusį kartą",
-    "remember": "Jūsų atsakymą įsiminsime šiame įrenginyje, tad kitos pamokos to nebeklaus. Pakeisti galėsite bet kurioje pamokoje.",
+    "remember": "Jūsų atsakymą įsiminsime šiame įrenginyje, tad kitos pamokos to nebeklaus. Pakeisti galėsite paspaudę „Ne jūsų įrenginys? Pasirinkite kitą“ pamokos, kuri to klausia, pradžioje.",
     "seems": "Panašu, kad šį puslapį skaitote įrenginyje: {device}.",
     "howTo": {
       "title": "Nežinote, kurį turite?",
@@ -154,7 +155,7 @@
       "done": "Štai jūsų ekrano kopija. Pavyko!",
       "alt": "Jūsų ekrano kopija",
       "wrong": "Tai ne paveikslėlis. Pirmiausia padarykite ekrano kopiją, tada bandykite dar kartą.",
-      "note": "Ekrano kopija rodoma tik čia. Ji niekur nesiunčiama ir neišsaugoma."
+      "note": "Kopiją matote tik jūs – ši svetainė jos niekur nesiunčia."
     },
     "tabTitle": "{site} · {n}/{total} {lesson}",
     "stepOf": "Žingsnis\u00a0{n} iš\u00a0{total}",
@@ -253,7 +254,25 @@
     },
     "how": {
       "open": "Parodyti, kaip perjungti skirtukus",
+      "openApp": "Kaip grįžti į šią pamoką",
       "title": "Kaip pereiti tarp šios pamokos ir svetainės",
+      "titleApp": "Kaip grįžti čia iš kitos programėlės",
+      "away": {
+        "android": {
+          "1": "Perbraukite nuo apatinio ekrano krašto į viršų ir palaikykite pirštą. Paspauskite naršyklę: joje laukia ši pamoka.",
+          "2": "Apačioje trys mygtukai? Paspauskite kvadratėlį arba tris brūkšnelius ir pasirinkite naršyklę.",
+          "3": "Naršyklėje kitas puslapis? Paspauskite skirtukų mygtuką ir pasirinkite šią pamoką."
+        },
+        "iphone": {
+          "1": "Perbraukite nuo apatinio ekrano krašto į viršų ir palaikykite pirštą. Paspauskite „Safari“ ar kitą naršyklę: joje laukia ši pamoka.",
+          "2": "Telefono apačioje – apvalus mygtukas? Paspauskite jį du kartus ir pasirinkite naršyklę.",
+          "3": "Naršyklėje kitas puslapis? Paspauskite skirtukų mygtuką ir pasirinkite šią pamoką."
+        },
+        "computer": {
+          "1": "Paspauskite naršyklės ženkliuką ekrano apačioje.",
+          "2": "Naršyklėje kitas puslapis? Viršuje paspauskite šios pamokos skirtuką."
+        }
+      },
       "close": "Grįžti prie žingsnio",
       "android": {
         "1": "Paspauskite kvadratėlį su skaičiumi viršuje dešinėje (1).",
@@ -299,6 +318,7 @@
   "help": {
     "open": "Įstrigote?",
     "title": "Įstrigote? Paklauskite DI",
+    "titleSafe": "Įstrigote? Paklauskite žmogaus",
     "share": "Nusiųsti šį žingsnį kam nors",
     "shareHint": "Draugas, kolega ar šeimos narys gaus nuorodą ir matys tą patį žingsnį kaip ir jūs.",
     "shareText": "Ar galite man padėti atlikti šį žingsnį?",
@@ -308,17 +328,30 @@
     "close": "Grįžti prie žingsnio",
     "shot": "Padarykite ekrano kopiją ten, kur įstrigote.",
     "shotHow": "Kaip padaryti ekrano kopiją?",
-    "ask": "Nukopijuokite šį klausimą.",
-    "openAi": "Atidarykite „{name}“. Įklijuokite klausimą, pridėkite nuotrauką ir išsiųskite.",
+    "ask": "Grįžkite į šios pamokos skirtuką ir nukopijuokite šį klausimą.",
+    "openAi": "Atidarykite „{name}“ ir pridėkite ekrano kopiją.",
+    "send": "„{name}“ laukelyje įklijuokite klausimą po ekrano kopija ir išsiųskite.",
     "askText": "Darau pamoką „{lesson}“, esu žingsnyje „{step}“. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.",
+    "askTextRead": "Skaitau pamoką „{lesson}“, esu žingsnyje „{step}“. Ekrano kopijoje – mano ekranas. Paaiškink paprastais žodžiais, ką čia parašyta.",
     "person": "Arba paprašykite žmogaus pagalbos",
     "inStep": "Šiame žingsnyje",
     "askAi": "Vis dar neaišku? Paklauskite DI",
+    "askPerson": "Vis dar neaišku? Paklauskite žmogaus",
+    "secret": "Šiame žingsnyje ekrane gali būti slaptažodis, kodas ar banko duomenys. Ekrano nefotografuokite ir nesiųskite jokiai DI programėlei.",
+    "secretPerson": "Paprašykite pagalbos žmogaus, kuriuo pasitikite – geriausia, kad jis būtų šalia jūsų. Slaptažodžio ir kodų nesakykite niekam, net jam.",
+    "askNoShot": "Ekrano kopija nepavyksta? DI padės ir be jos. Nukopijuokite šį klausimą.",
+    "openAiNoShot": "Atidarykite „{name}“, įklijuokite klausimą ir išsiųskite. DI paklaus, kokį telefoną ar kompiuterį turite.",
+    "askTextNoShot": "Mokausi padaryti ekrano kopiją, bet nepavyksta. Paklausk, kokį telefoną ar kompiuterį turiu, tada sakyk po vieną žingsnį, paprastais žodžiais.",
     "openKey": "Atidaryti „{name}“",
     "shotOn": {
       "android": "„Android“: vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.",
       "iphone": "„iPhone“: vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.",
-      "computer": "Kompiuteryje vienu metu paspauskite klavišus. „Windows“: „Windows“ klavišą, „Shift“ ir „S“. „Mac“: „Control“, „Shift“, „Cmd“ ir „3“."
+      "computer": "Kompiuteryje vienu metu paspauskite klavišus. „Windows“: „Windows“ klavišą, „Shift“ ir „S“. „Mac“: „Control“, „Shift“, „Cmd“ ir „3“. „Chromebook“: „Ctrl“ ir langų rodymo klavišą."
+    },
+    "addOn": {
+      "android": "„Android“: paspauskite pliusą (+) šalia teksto laukelio ir pasirinkite ekrano kopiją.",
+      "iphone": "„iPhone“: paspauskite pliusą (+) šalia teksto laukelio ir pasirinkite ekrano kopiją.",
+      "computer": "Kompiuteryje: spustelėkite teksto laukelį ir paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“)."
     }
   },
   "explain": {

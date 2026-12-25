@@ -10,11 +10,15 @@
 #   tekstas sako angliškai; meniu „Go“ › „Downloads“ – tip). „Windows“ be „Atsisiuntimai“ kairėje – „Šis kompiuteris“. „Chromebook“: paleidimo priemonė › „Files“ ›
 #   „My files“ › „Downloads“.
 # - Lietuviški „Apple“, „Google“ ir „Samsung“ žodžiai („Failai“, „Naršyti“, „Kategorijos“, „Atsisiuntimai“, „Mano failai“, „Data“; „Trinti“ – „Apple“ vadovas lietuviškai)
-#   paimti ne nuo tikro ekrano: todėl unverified.
+#   paimti ne nuo tikro ekrano: todėl unverified. 2026-12-25 sutikrinta lietuviškai: „iPhone“ – „Failai“, „Naršyti“,
+#   „Atsisiuntimai“, „iCloud Drive“ (https://support.apple.com/lt-lt/guide/iphone/iphc9cd7266c/ios); „Samsung“ – „Mano
+#   failai“, „Atsisiuntimai“ (https://www.samsung.com/lt/support/mobile-devices/how-to-find-and-manage-files-on-your-samsung-galaxy-device/);
+#   „Files by Google“ – „Kategorijos“ (https://support.google.com/files/answer/9765314?hl=lt), bet kategorijos
+#   „Atsisiuntimai“ ir programėlės vardo „Failai“ šis puslapis nemini.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/files/*.svg).
 id: 53-find-download
 status: published
-unverified: lietuviški „Apple“, „Google“ ir „Samsung“ programėlių žodžiai paimti ne nuo tikro ekrano
+unverified: "„iPhone“ ir „Samsung“ žodžiai sutikrinti su jų pagalbos puslapiais lietuviškai (2026-12-25); „Files by Google“ – tik „Kategorijos“, o „Failai“ ir „Atsisiuntimai“ dar nepatvirtinti; nuo tikro ekrano niekas neperskaitė"
 order: 278
 group: device
 reviewed: 2026-12-25

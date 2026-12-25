@@ -289,3 +289,107 @@ test('without JavaScript the end page says the end is reached, with no tick; the
     expect(html(p), p).not.toContain(words.allDone);
   }
 });
+
+test('"Next lesson" passes over a lesson for none of the learner\'s devices (journey audit, finding 4)', async ({ page }) => {
+  const done = 'lessons/23-type-text/windows/done/';
+  test.skip(!builtPages().some((p) => p.endsWith(done)), 'lessons 23 to 25 are not in this build');
+  // A laptop learner: the computer kept, no phone. Lesson 24 is for phones only, so 25 comes next.
+  await page.goto('');
+  await page.evaluate(
+    ([key, progressKey]) => {
+      const state = {
+        version: 1,
+        activeProfileId: 'me',
+        profiles: [{ id: 'me', label: 'smile', createdAt: '2026-12-24T10:00:00Z' }],
+        progress: {},
+      };
+      localStorage.setItem(progressKey, JSON.stringify(state));
+      localStorage.setItem(key, JSON.stringify({ me: { computer: 'windows' } }));
+    },
+    [`${config.siteId}:device:v1`, `${config.siteId}:progress:v1`] as const,
+  );
+  await page.goto(done);
+  await expect(page.locator('[data-next-lesson]')).toHaveAttribute('data-next-lesson', '25-copy-paste');
+  // With a phone kept too, lesson 24 is theirs again.
+  await page.evaluate(
+    (key) => localStorage.setItem(key, JSON.stringify({ me: { computer: 'windows', phone: 'android' } })),
+    `${config.siteId}:device:v1`,
+  );
+  await page.goto(done);
+  await expect(page.locator('[data-next-lesson]')).toHaveAttribute('data-next-lesson', '24-take-photo');
+});
+
+test.describe('a laptop learner walks 23, 25, 27 and 31 (laptop journey walk)', () => {
+  test.use({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' });
+
+  test('"Next lesson" never offers a phone-only lesson, and Android picked for lesson 27 does not take the laptop\'s place', async ({
+    page,
+  }) => {
+    const lessons = ['23-type-text', '25-copy-paste', '27-bigger-text', '31-take-screenshot'];
+    test.skip(!lessons.every((l) => builtPages().some((p) => p.endsWith(`lessons/${l}/`))), 'these lessons are not in this build');
+    const phoneOnly = ['24-take-photo', '27-bigger-text'];
+    // 23: asked once, Windows picked.
+    await page.goto('lessons/23-type-text/');
+    await page.getByRole('link', { name: t('platforms.windows.long') }).click();
+    await expect(page).toHaveURL(/23-type-text\/windows\/$/);
+    await page.goto('lessons/23-type-text/windows/done/');
+    expect(phoneOnly).not.toContain(await page.locator('[data-next-lesson]').getAttribute('data-next-lesson'));
+    // 25: not asked again; its end does not send the laptop to 27.
+    await page.goto('lessons/25-copy-paste/');
+    await expect(page).toHaveURL(/25-copy-paste\/windows\/$/);
+    await page.goto('lessons/25-copy-paste/windows/done/');
+    await expect(page.locator('[data-next-lesson]')).not.toHaveAttribute('data-next-lesson', '');
+    expect(phoneOnly).not.toContain(await page.locator('[data-next-lesson]').getAttribute('data-next-lesson'));
+    // 27 (phones only), opened by hand: asked, Android picked.
+    await page.goto('lessons/27-bigger-text/');
+    await page.getByRole('link', { name: t('platforms.android.long') }).click();
+    await expect(page).toHaveURL(/27-bigger-text\/android\/$/);
+    // 31 (phones and computers), read on the laptop: the laptop's steps, not Android's.
+    await page.goto('lessons/31-take-screenshot/');
+    await expect(page).toHaveURL(/31-take-screenshot\/windows\/$/);
+  });
+});
+
+test.describe('an iPad asking for the desktop site (it says Macintosh, with a touch screen)', () => {
+  test.use({
+    userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15',
+    hasTouch: true,
+  });
+
+  test("a lesson for phones and computers opens the iPhone/iPad steps, not the computer's", async ({ page }) => {
+    test.skip(!builtPages().some((p) => p.endsWith('lessons/31-take-screenshot/')), 'lesson 31 is not in this build');
+    // An iPad's touch screen takes five points at once.
+    await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => 5 }));
+    await page.goto('');
+    expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(1);
+    await page.evaluate(
+      ([key, progressKey]) => {
+        const state = {
+          version: 1,
+          activeProfileId: 'me',
+          profiles: [{ id: 'me', label: 'smile', createdAt: '2026-12-24T10:00:00Z' }],
+          progress: {},
+        };
+        localStorage.setItem(progressKey, JSON.stringify(state));
+        localStorage.setItem(key, JSON.stringify({ me: { phone: 'iphone', computer: 'mac' } }));
+      },
+      [`${config.siteId}:device:v1`, `${config.siteId}:progress:v1`] as const,
+    );
+    await page.goto('lessons/31-take-screenshot/');
+    await expect(page).toHaveURL(/31-take-screenshot\/iphone\/$/);
+  });
+});
+
+test.describe('only a phone kept, read on a laptop (review of 224)', () => {
+  test.use({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' });
+
+  test("a lesson for phones and computers asks, instead of opening the phone's steps", async ({ page }) => {
+    test.skip(!builtPages().some((p) => p.endsWith('lessons/27-bigger-text/')), 'lesson 27 is not in this build');
+    await page.goto('lessons/27-bigger-text/');
+    await page.getByRole('link', { name: t('platforms.android.long') }).click();
+    await expect(page).toHaveURL(/27-bigger-text\/android\/$/);
+    await page.goto('lessons/31-take-screenshot/');
+    await expect(page.locator('[data-device-choices]')).toBeVisible();
+    await expect(page).toHaveURL(/31-take-screenshot\/$/);
+  });
+});

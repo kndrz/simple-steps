@@ -73,7 +73,7 @@ steps:
       alt: The list of extensions. The three dots next to the first one are circled and marked 1. In the menu that opened, the line with a bin is circled and marked 2.
       marked: [Remove from Chrome]
       unmarked: {Remove: later}
-    tip: Removed the wrong one? Add it again from the Chrome Web Store.
+    tip: Removed the wrong one? Add it again from the Chrome Web Store. Edge can use the same store.
 ---
 An extension is a small extra program for your browser. Removing one you don’t know takes a minute, and the ads drop.
 

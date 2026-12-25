@@ -14,6 +14,9 @@
 #   klavišu „Kopijuoti“ ir field: be open: (įklijuojama ir taisoma pačiame puslapyje, away: none).
 #   3 žingsnis: Anos klausimas – tekste, ne example: (do žingsniui reikia paveikslėlio, o example: ir
 #   paveikslėlis kartu negalimi: taisyklės kind ir example).
+# - 2026-12-25 (sujungus su main): 2 ir 3 žingsniai – po du variantus, telefonams ir kompiuteriams (only:), kad
+#   kompiuterio klavišai nesimatytų telefone (apžvalga, 23 ratas, A8). Visi įrenginiai rašo pamokos puslapyje,
+#   tad atskiro „Mac“ ar „Chromebook“ kelio nereikia.
 # Visi paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/basics/), be žodžių.
 id: 23-type-text
 status: published
@@ -53,23 +56,47 @@ steps:
         good: true
   - title: Pataisykite vieną žodį
     kind: do
+    only: [android, iphone]
     away: none
     prompt: Atvažiuosim penktadeni.
     field: Įklijuokite ir pataisykite čia
     text: Įklijuokite sakinį laukelyje ir pataisykite „penktadeni“ (1, 2).
     image:
-      src: media/shared/basics/fix-both.svg
-      alt: 'Kairėje telefonas, dešinėje kompiuteris. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – trynimo klavišas: telefone rodyklė su kryželiu, kompiuteryje „Backspace“.'
-    tip: 'Telefone: įklijuoja palaikytas pirštas laukelyje ir **Įklijuoti**, trina rodyklė su kryželiu. Kompiuteryje: įklijuoja „Ctrl“ ir „V“, trina „Backspace“ („Mac“ – „Cmd“ ir „V“, „delete“).'
+      src: media/shared/basics/note-fix.svg
+      alt: 'Tekstas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
+    tip: Įklijuoti – palaikykite pirštą laukelyje ir paspauskite **Įklijuoti**. Rodyklė su kryželiu ištrina raidę prieš brūkšnelį.
+  - title: Pataisykite vieną žodį
+    kind: do
+    only: [windows, mac, chromebook]
+    away: none
+    prompt: Atvažiuosim penktadeni.
+    field: Įklijuokite ir pataisykite čia
+    text: Įklijuokite sakinį laukelyje ir pataisykite „penktadeni“ (1, 2).
+    image:
+      src: media/shared/basics/computer-fix.svg
+      alt: 'Kairėje – eilutės kompiuteryje, 1 – apibrėžtas mirksintis brūkšnelis už pabraukto žodžio. Dešinėje – klaviatūros kampas, 2 – apibrėžtas ilgas klavišas su rodykle į kairę.'
+    tip: Įklijuoja „Ctrl“ ir „V“, trina „Backspace“. „Mac“ – „Cmd“ ir „V“, trina „delete“.
   - title: Parašykite atsakymą
     kind: do
+    only: [android, iphone]
     away: none
     field: Jūsų atsakymas
     text: |
       Ana klausia: „Ar atvažiuosite šeštadienį?“ Parašykite jai atsakymą laukelyje žemiau.
     image:
-      src: media/shared/basics/type-both.svg
-      alt: 'Kairėje telefono laukelis su mirksinčiu brūkšneliu ir klaviatūra po juo, dešinėje kompiuterio lange parašytos eilutės. Abu apibrėžti.'
-    tip: Nerandate „š“? Palaikykite pirštą ant „s“. Klaviatūros nėra? Vieną kartą paspauskite laukelį. Kompiuterio lietuviškoje klaviatūroje „š“ ir kitos lietuviškos raidės yra skaičių eilutėje.
+      src: media/shared/basics/type-box.svg
+      alt: Žinučių programėlė telefone. Laukelis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
+    tip: Rodyklė aukštyn – didžiajai raidei, ištrynimo mygtukas – su kryželiu, dešinėje. Nerandate „š“? Palaikykite pirštą ant „s“.
+  - title: Parašykite atsakymą
+    kind: do
+    only: [windows, mac, chromebook]
+    away: none
+    field: Jūsų atsakymas
+    text: |
+      Ana klausia: „Ar atvažiuosite šeštadienį?“ Parašykite jai atsakymą laukelyje žemiau.
+    image:
+      src: media/shared/basics/computer-type.svg
+      alt: Kompiuterio langas. Apibrėžtos trys parašytos eilutės su mirksinčiu brūkšneliu.
+    tip: Didžioji raidė – laikykite „Shift“ ir paspauskite raidę. Lietuviškoje klaviatūroje „š“ ir kitos lietuviškos raidės yra skaičių eilutėje.
 ---
 Ištaisyti vieną žodį ir parašyti atsakymą prireiks kasdien: žinutėse, el. laiškuose ir rašant DI.

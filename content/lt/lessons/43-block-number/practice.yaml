@@ -15,7 +15,7 @@ check:
     answers:
       - text: Atsiliepiu. Matyt, svarbu.
         why: Tai tas pats žmogus. Svarbus reikalas neateina taip.
-      - text: Padedu ragelį ir užblokuoju ir šį numerį.
+      - text: Užblokuoju ir šį numerį.
         right: true
         why: Sukčiai keičia numerius. Kiekvieną naują galite užblokuoti taip pat.
       - text: Keičiu savo numerį.
@@ -24,7 +24,7 @@ check:
     answers:
       - text: Taip, jam ateis žinutė.
         why: Žinutė neateina. Bet jis negalės jums prisiskambinti.
-      - text: Ne, žinutė neateina, bet jis nebeprisiskambins.
+      - text: Ne, bet jis nebeprisiskambins.
         right: true
         why: Suklydote? Numerį atblokuosite toje pačioje vietoje, kur užblokavote.
       - text: Jo telefonas nustos veikti.

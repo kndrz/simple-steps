@@ -12,6 +12,7 @@
  * main key ("I did it, next") takes the amber back (docs/DESIGN.md, "The marker").
  */
 import { type BackFamily, type BackWay, familyOfWay } from '../lib/open-link';
+import { browserDevice } from '../lib/progress/my-device';
 
 /** The device a browser says it runs on: an iPad (tabs at the top, like a computer) counts as a computer. */
 export function familyOf(userAgent: string): BackFamily {
@@ -24,12 +25,13 @@ export function familyOf(userAgent: string): BackFamily {
  * Whose steps a browser follows in a lesson that asks the device first (src/components/DevicePicker.astro):
  * an Android's, an iPhone's or a computer's (`/windows/`, `/mac/` …, one way back). An iPad follows
  * the iPhone's, which the question calls "iPhone or iPad": it says it is a Mac, its touch screen tells
- * it apart (as in src/scripts/detour.ts › platformOf). public/frame-guard.js tells the same.
+ * it apart, as an Android tablet asking for the desktop site (it says Linux) does: browserDevice
+ * (src/lib/progress/my-device.ts), the one reading of it. public/frame-guard.js tells the same.
  */
 export function pathOf(userAgent: string, touchPoints = typeof navigator === 'undefined' ? 0 : navigator.maxTouchPoints): BackFamily {
-  const family = familyOf(userAgent);
-  if (family !== 'computer') return family;
-  return /iPad/.test(userAgent) || (/Macintosh/.test(userAgent) && touchPoints > 1) ? 'iphone' : 'computer';
+  // An Android tablet asking for the desktop site says Linux: its touch screen tells it too (browserDevice).
+  const device = browserDevice(userAgent, touchPoints);
+  return device === 'android' || device === 'iphone' ? device : 'computer';
 }
 
 /**
@@ -56,12 +58,14 @@ function pick(items: HTMLElement[], device: BackFamily, way: BackWay): string {
 /**
  * Show the words of the browser's way (`way`, on a device `family`) in every way back: a line or a
  * panel that does not know its device yet takes `family`'s; one written for a device (its page's
- * address has it) keeps it. Either way, a browser with words of its own gets them.
+ * address has it) keeps it. Either way, a browser with words of its own gets them. A task done on a
+ * phone (`data-phone-task`) goes by whose steps the browser follows (`path`, pathOf): an iPad does it
+ * itself, as an iPhone does, where its tabs (at the top) are a computer's.
  */
-export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay = family) {
+export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay = family, path: BackFamily = family) {
   for (const line of root.querySelectorAll<HTMLElement>('[data-way-back]')) {
     const words = [...line.querySelectorAll<HTMLElement>(':scope > [data-for]')];
-    const device = (line.dataset.family as BackFamily | undefined) ?? family;
+    const device = (line.dataset.family as BackFamily | undefined) ?? (line.dataset.phoneTask === undefined ? family : path);
     const shown = pick(words, device, way);
     for (const w of words) w.hidden = w.dataset.for !== shown;
     // The short line under a step's title names the tab on every device (a phone's key to it only
@@ -79,7 +83,7 @@ export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay =
   // A task in a phone's app, read on a computer (walkthrough round 10, lesson 4 step 4): the way
   // between a computer's tabs has nothing to do with it.
   // Its <details> may already be a key opening a sheet (src/scripts/explain.ts), with the same class and mark.
-  for (const how of root.querySelectorAll<HTMLElement>('.way-back-how[data-phone-task]')) how.hidden = family === 'computer';
+  for (const how of root.querySelectorAll<HTMLElement>('.way-back-how[data-phone-task]')) how.hidden = path === 'computer';
   for (const panel of root.querySelectorAll<HTMLElement>('[data-way-back-panel]')) {
     const ways = [...panel.querySelectorAll<HTMLElement>('.way-back-device[data-for]')];
     const device = (panel.dataset.family as BackFamily | undefined) ?? family;
@@ -95,7 +99,7 @@ export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay =
 }
 
 export function initOpenLink(root: ParentNode = document, userAgent = navigator.userAgent) {
-  showWayBack(root, familyOf(userAgent), wayOf(userAgent));
+  showWayBack(root, familyOf(userAgent), wayOf(userAgent), pathOf(userAgent));
   // The Open key leads until it is pressed; then "I did it, next" is the key to press.
   const key = root.querySelector<HTMLElement>('[data-open]');
   const next = root.querySelector<HTMLElement>('.player-nav [data-open-first]');

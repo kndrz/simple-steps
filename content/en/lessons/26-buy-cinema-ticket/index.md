@@ -112,6 +112,7 @@ steps:
     tip: On a Mac, press Cmd instead of Ctrl. Asked to sign in? A free account will do.
   - title: Do what AI says
     kind: do
+    sensitive: true
     tabOf: 3
     text: |
       Return to the cinema's website and press what AI said. First the time of the film, then a free seat (1) and the buy button (2).

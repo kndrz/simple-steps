@@ -15,7 +15,7 @@
 # Translating: write the names in bold as your language's phones and chatgpt.com show them.
 id: 28-ask-ai-screen
 status: published
-translatedFrom: {lang: lt, source: "3d1c0b38d73c", practice: "7aeb4232ff5c"}
+translatedFrom: {lang: lt, source: "b0bc3a245d14", practice: "7aeb4232ff5c"}
 order: 28
 group: ai
 reviewed: 2026-12-24
@@ -46,12 +46,9 @@ explain:
 steps:
   - title: Here is how it works
     kind: read
-    text: Here is what AI answered after seeing a screenshot.
+    text: Here is what AI answered after seeing a screenshot of a shop page.
     example:
       app: ChatGPT
-      got:
-        from: Shop page
-        text: 'Water filter, 14.90. Log in · Sign up · Buy without an account'
       turns:
         - me: I want to buy this filter. What do I press? One step at a time.
         - ai: |
@@ -70,6 +67,7 @@ steps:
     tip: On a phone, the screenshot goes to your photos. A computer keeps it until you copy something else.
   - title: Show it to AI
     kind: do
+    sensitive: false
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -82,6 +80,7 @@ steps:
       marked: [+, Photos]
   - title: Show it to AI
     kind: do
+    sensitive: false
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -94,6 +93,7 @@ steps:
       marked: [+, Photo Library]
   - title: Show it to AI
     kind: do
+    sensitive: false
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: 'Click the box, paste the screenshot and type: “I want to buy this filter. What do I press? One step at a time.” Do not send a screen with a password or a card number.'
