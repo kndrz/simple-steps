@@ -1,12 +1,12 @@
 /**
  * The end of a lesson (docs/DESIGN.md, "End of lesson"): a clear win, never a score. "You can now:"
- * lists the names of the skills the lesson teaches (`teaches:`, content/<lang>/skills.yaml), the
- * next lesson as the one amber key right under it (on a phone's first screen), then "Print my
- * progress card". No points, no streak, no badge, no percentage, no praise. A lesson whose
+ * lists the names of the skills the lesson teaches (`teaches:`; each named in content/<lang>/skills.yaml
+ * or in the `skills:` of the lesson that brings it), the next lesson as the one amber key right under it
+ * (on a phone's first screen), then "Print my progress card". No points, no streak, no badge, no percentage, no praise. A lesson whose
  * practice.yaml has `own:` names that task on your own after the next lesson's key: a plain line,
  * nothing to press or tick, nothing stored; its printed lesson ends with it too.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
 import { builtPages, config, finishGuide, guideStepsToDo, guideUrl, storedProgress, t, tIn } from './helpers';
@@ -51,15 +51,35 @@ const textOf = (fragment: string) =>
 /** Words of a page's <main>. */
 const mainText = (page: string) => textOf(page.split('<main')[1]?.split('</main>')[0] ?? '');
 
-/** The name of a skill in a language, else in the default one (src/lib/content.ts › skillNamesFor). */
+/** Every lesson's `skills:` names in a language (src/lib/curriculum.ts › allSkillNames), read once. */
+const lessonNames = new Map<string, Record<string, string>>();
+function lessonSkillNames(l: string): Record<string, string> {
+  let names = lessonNames.get(l);
+  if (!names) {
+    names = {};
+    const dir = `content/${l}/lessons`;
+    for (const d of existsSync(dir) ? readdirSync(dir) : []) {
+      const file = `${dir}/${d}/index.md`;
+      if (!existsSync(file)) continue;
+      const front = readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+      Object.assign(names, parse(front)?.skills ?? {});
+    }
+    lessonNames.set(l, names);
+  }
+  return names;
+}
+/** The name of a skill in a language, else in the others, in the site's order (src/lib/content.ts ›
+ *  skillNamesFor, fallbackOrder): from content/<lang>/skills.yaml, or from the `skills:` of any lesson. */
 function skillName(lang: string, id: string): string | undefined {
-  for (const l of [lang, config.defaultLocale]) {
+  for (const l of new Set([lang, config.defaultLocale, ...(config.locales as string[])])) {
     try {
       const name = parse(readFileSync(`content/${l}/skills.yaml`, 'utf8'))?.names?.[id];
       if (name) return name;
     } catch {
       /* no names in this language */
     }
+    const own = lessonSkillNames(l)[id];
+    if (own) return own;
   }
   return undefined;
 }

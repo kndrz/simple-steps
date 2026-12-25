@@ -133,6 +133,10 @@
     "here": "You were here last time"
   },
   "player": {
+    "practiceCode": {
+      "label": "A QR code to practise on. It opens the next step of this lesson.",
+      "say": "Or practise here: point your phone’s camera at this code. A link to {host} will show: that’s this site."
+    },
     "proof": {
       "pick": "Choose the screenshot",
       "pickFile": "Or choose a file",

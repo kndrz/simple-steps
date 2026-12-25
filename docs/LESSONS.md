@@ -67,7 +67,9 @@ too), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-l
 3. **Your own** case: one case, one short preparation line, then the Do block. No second or third
    case ("no message? call?"): the rest waits in **Stuck?**.
 4. **Test**: `check:` in practice.yaml, 2 or 3 questions that each give a new example to judge, never
-   "which button did the lesson name". Every answer has its why. The last step's key opens the test;
+   "which button did the lesson name". Every answer has its why. No answer gives itself away: the
+   right one is not much longer than the wrong ones, nor the only one with a key in **bold** (a hint
+   of `lessons:check`); the page mixes the order itself. The last step's key opens the test;
    the test's one key, **Finish the lesson**, ends it. No `own:` on the done page.
 
 One key on every step: **Continue** (the last: **Finish**). The amber walks the Do block: Copy,
@@ -175,6 +177,7 @@ recipe: how-to             # a label: how-to, stay-safe, understand or app-tour 
 level: everyday            # how far along: an id from content/<lang>/levels.yaml
 ai-stage: ask              # optional, lessons that use AI: understand, ask, check, create or delegate
 teaches: [send-photo]      # skills a learner has afterwards (ids from content/skills.yaml)
+# skills: {send-photo: Send a photo}  # only a skill no lesson teaches yet: its name in this language
 uses: [email-address]      # optional: skills it builds on ("Good to know first")
 platforms: [android, iphone] # optional: only for these devices; left out = any device
 short:                     # the short version, 3 to 5 lines, useful on its own
@@ -221,7 +224,9 @@ steps:
   (`SITE_SCREENS` in src/lib/links.ts), so the lesson keeps its own tab, as with an Open key.
   When a key there opens another of the site's pages in that tab, the step after it says the
   tab's new title, `inTab: Save my progress`, so the way-back lines name the tab the learner sees
-  (lesson 2 step 4). Don't link to another lesson (`lesson:`) in the middle of a task: the link
+  (lesson 2 step 4). The same goes for another site's tab: an Open key to a search page from which
+  the learner opens the real page says that page's name on the first step there, `inTab: clinic`
+  (en lesson 32 step 3), not "the Google tab"; short, like `name:`, so the line under the title fits. Don't link to another lesson (`lesson:`) in the middle of a task: the link
   replaces the lesson's tab; name the lesson in words instead, “Create an email address” (rule
   `link-mid-task`: from the first step that sends the learner out to each device's last step).
   Nothing is locked, so a step never leaves its "how" to another lesson ("open Notepad, as in the
@@ -438,6 +443,10 @@ open with the Open button; addresses are practised in Try it.**
   to `away: true`. Read on a computer, the step opens with "Do this on your phone." (the come-back
   card says to leave the lesson open) and no line about a computer's programs follows. A lesson for phones only
   (`platforms`) needs none: every step is on the phone.
+- **A code to scan, read on a computer** (lesson 44, scan a QR code): `practiceCode: true` on a step
+  done on a phone. On a computer, after the step's words, the player shows a real QR code that opens
+  the lesson's next step on this site (`url` of `site.config.yaml`), with "Or practise here: point
+  your phone's camera at this code." A phone never sees it. A fork gets a code for its own domain.
 - **On paper or by hand** (make up a password, cover a line of a letter, clean a label, write
   notes, check a number in a catalogue): `away: none`. The learner stays with the lesson, so no
   card and no line about tabs or apps, whatever the step's drawing shows; after an Open key the
