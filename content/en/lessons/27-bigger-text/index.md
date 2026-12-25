@@ -82,8 +82,8 @@ steps:
     text: |
       Open your messages and read a little. Too big? Drag the same slider (1) to the left.
     image:
-      src: media/shared/basics/text-size-slider.svg
-      alt: 'Two phones. Left: small words, and the knob of the slider circled (1), between a small and a big letter A. Right: the knob dragged to the right, the words big.'
+      src: media/shared/basics/text-size-slider-smaller.svg
+      alt: 'Two phones. Left: big words, and the knob of the slider circled (1), near the big letter A. Right: the knob dragged to the left, the words smaller.'
     tip: A few apps choose the size of their words themselves. There it stays as it was. You can change the size whenever you like.
 ---
 The new size holds in messages, in Settings and in most apps.

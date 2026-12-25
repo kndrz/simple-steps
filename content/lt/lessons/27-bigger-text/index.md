@@ -83,8 +83,8 @@ steps:
     text: |
       Atverkite žinutes ir paskaitykite. Per didelės? Tą patį slankiklį (1) patraukite į kairę.
     image:
-      src: media/shared/basics/text-size-slider.svg
-      alt: 'Du telefonai. Kairėje raidės mažos, apibrėžtas slankiklio rutuliukas (1) tarp mažos ir didelės raidės A. Dešinėje rutuliukas nutemptas į dešinę, raidės didelės.'
+      src: media/shared/basics/text-size-slider-smaller.svg
+      alt: 'Du telefonai. Kairėje raidės didelės, apibrėžtas slankiklio rutuliukas (1) arti didelės raidės A. Dešinėje rutuliukas patrauktas į kairę, raidės mažesnės.'
     tip: Kelios programėlės raidžių dydį pasirenka pačios – jose jis nepasikeis. Dydį galite keisti kada panorėję.
 ---
 Naujas dydis galioja žinutėse, nustatymuose ir daugumoje programėlių.
