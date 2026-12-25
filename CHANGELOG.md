@@ -102,8 +102,6 @@ forks should read **Changed** and **Removed** before pulling).
   delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
-- **Lesson 36's Android drawings show an Android phone**: the three backup pictures for Android had the
-  iPhone's pill-shaped camera; they now have the round camera hole and the Android corners.
 - Line 3, the cookie line and line 4 under an Open key are never split between rows by Back / Next, on a laptop or
   a phone: a line that would be split waits whole under the keys (lessons 11, 12, 26, 28 and 38).
 - Lesson 25's last computer step says how to select with the mouse and copy with Ctrl and C, as steps 2 and 3 do.
