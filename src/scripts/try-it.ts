@@ -35,6 +35,7 @@ import { addressPieces } from '../lib/address-breaks';
 import { judge } from '../lib/practice-match';
 import { countNow, missTurn, passTurn, type Run, startRun, turnNow } from '../lib/practice-run';
 import { LAYOUT_CHANGED } from './come-back';
+import { wayOf } from './open-link';
 
 interface TaskData {
   do: 'tap' | 'type' | 'choose';
@@ -65,6 +66,14 @@ interface Scene {
 }
 
 export function initTryIt() {
+  // A step with a Try it of its own for this browser (practice.yaml `browser:`, lesson 0's iPhone
+  // step for Chrome, Firefox and Edge): it takes the place of the step's own, as the step's words do.
+  const way = wayOf(navigator.userAgent);
+  for (const tpl of document.querySelectorAll<HTMLTemplateElement>('template[data-try-way]')) {
+    const own = tpl.parentElement?.querySelector(':scope > [data-try]');
+    if (tpl.dataset.tryWay === way && own) own.replaceWith(tpl.content.cloneNode(true));
+    tpl.remove();
+  }
   for (const root of document.querySelectorAll<HTMLElement>('[data-try]')) setUp(root);
 }
 
@@ -201,6 +210,8 @@ function setUp(root: HTMLElement) {
   function draw() {
     const current = now();
     for (const el of screen!.querySelectorAll<HTMLElement>('[data-try-state]')) el.hidden = el.dataset.tryState !== state;
+    // A computer's tabs (the tabs screen): the tab of the page on view looks open.
+    for (const tab of screen!.querySelectorAll<HTMLElement>('[data-tab]')) tab.classList.toggle('is-open', tab.dataset.tab === state);
     for (const el of screen!.querySelectorAll<HTMLElement>('[data-try-item]')) {
       const items = [...(el.parentElement?.querySelectorAll<HTMLElement>(':scope > [data-try-item]') ?? [])];
       const chosen = items.find((x) => x.dataset.tryItem === picked) ?? items[0];

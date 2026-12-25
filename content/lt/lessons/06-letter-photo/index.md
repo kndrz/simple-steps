@@ -33,6 +33,7 @@ recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-photo, ai-explain]
+platforms: [android, iphone]
 uses: [take-photo, ask-ai]
 short:
   - Nufotografuokite lapą, kurio nesuprantate.
