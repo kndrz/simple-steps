@@ -50,6 +50,19 @@ export async function drawIcon(name: SiteIcon): Promise<ArrayBuffer> {
 export const SHARE_SIZE = { width: 1200, height: 630 } as const;
 
 /**
+ * The page's paper colour in light mode, as the stylesheets give it: the first (light) value of
+ * --paper, following var() through src/styles/tokens.css and radix.css, so a fork that changes its
+ * colours gets its share picture on its own paper. White when it can't be read.
+ */
+export function lightPaper(): string {
+  const css = ['tokens.css', 'radix.css'].map((f) => readFileSync(join(process.cwd(), 'src', 'styles', f), 'utf8')).join('\n');
+  const first = (name: string) => css.match(new RegExp(`${name}\\s*:\\s*([^;]+);`))?.[1].trim();
+  let value = first('--paper');
+  for (let hops = 0; value?.startsWith('var(') && hops < 5; hops++) value = first(value.slice(4, -1).trim());
+  return value && /^#[0-9a-f]{3,8}$/i.test(value) ? value : '#ffffff';
+}
+
+/**
  * The picture a shared link shows (src/pages/share.png.ts), when site.config.yaml names none of its
  * own (`shareImage`): the logo, 400 px, in the middle of the page's paper colour (--paper, light).
  */
@@ -61,7 +74,7 @@ export async function drawShare(): Promise<ArrayBuffer> {
     .resize(logoSize, logoSize)
     .png()
     .toBuffer();
-  const png = await sharp({ create: { ...SHARE_SIZE, channels: 3, background: '#f9f9f8' } })
+  const png = await sharp({ create: { ...SHARE_SIZE, channels: 3, background: lightPaper() } })
     .composite([{ input: logo, gravity: 'centre' }])
     .png()
     .toBuffer();
