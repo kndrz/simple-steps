@@ -15,7 +15,7 @@ status: published
 order: 116
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "be87f6eeba40", practice: "fafc2c6bc2ca"}
+translatedFrom: {lang: lt, source: "727ea6af3c87", practice: "fafc2c6bc2ca"}
 title: Make your battery last longer
 summary: Your phone is running low and home is far away? Turn on power saving mode, and the battery lasts longer.
 minutes: 3

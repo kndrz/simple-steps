@@ -10,6 +10,8 @@
 #   (https://support.apple.com/101604; lietuviški žodžiai – https://support.apple.com/lt-lt/guide/iphone/iphcab9aecd1/26/ios/26:
 #   „Akumuliatorius“, „Energijos režimas“, „Energijos tausojimo režimas sumažina jūsų „iPhone“ naudojamos energijos
 #   kiekį“; support.apple.com/lt-lt/101604 rodo angliškus žodžius, todėl remiamasi vadovu). Įjungus akumuliatoriaus ženklas viršuje „turns yellow“ (https://support.apple.com/101604).
+# - Jungiklio pavadinimas „Energijos taupymo režimas“ – iš projekto žodyno (PR 147); vadovo tekstas vadina jį
+#   „Energijos tausojimo režimas“.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/battery-*.svg).
 id: 46-battery-saver
 status: published
@@ -25,7 +27,7 @@ teaches: [battery-saver]
 platforms: [android, iphone]
 short:
   - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite didinamąjį stiklą ir parašykite „tausojimo“. Atidarykite eilutę **Akumuliatoriaus tausojimo priemonė** ir įjunkite jungiklį.
-  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, tada eilutę **Akumuliatorius**. Įjunkite jungiklį **Energijos tausojimo režimas**.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, tada eilutę **Akumuliatorius**. Įjunkite jungiklį **Energijos taupymo režimas**.
   - Įkrovę telefoną, tą patį jungiklį galite išjungti.
 steps:
   - title: Kada to reikia
@@ -73,10 +75,10 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Įjunkite jungiklį **Energijos tausojimo režimas** (1). Akumuliatoriaus ženklas viršuje taps geltonas.
+    text: Įjunkite jungiklį **Energijos taupymo režimas** (1). Akumuliatoriaus ženklas viršuje taps geltonas.
     image:
       src: media/shared/basics/battery-on-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžtas išjungtas jungiklis. Paskui jungiklis žalias, o akumuliatoriaus ženklas viršuje dešinėje – geltonas.'
-      marked: [Energijos tausojimo režimas]
+      marked: [Energijos taupymo režimas]
 ---
 Tausojimo režimas nieko neištrina. Įkrovę telefoną, jį išjungsite tuo pačiu jungikliu.
