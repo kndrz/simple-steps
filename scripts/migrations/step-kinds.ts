@@ -54,7 +54,7 @@ export const UPSTREAM: Record<string, { recipe: Recipe; kinds: string }> = {
   '20-browser-extensions': { recipe: 'stay-safe', kinds: 'read read do do do do do do spot' },
   '21-ai-in-browser': { recipe: 'stay-safe', kinds: 'read do read read read read read read do do read' },
   '22-find-a-recipe': { recipe: 'how-to', kinds: 'do read read read spot spot read do' },
-  '23-type-text': { recipe: 'how-to', kinds: 'do read read do do do do do do do do' },
+  '23-type-text': { recipe: 'how-to', kinds: 'do read read do do do do do do' },
   '24-take-photo': { recipe: 'how-to', kinds: 'read do do do' },
   '25-copy-paste': { recipe: 'how-to', kinds: 'read read read do do do do' },
   '26-buy-cinema-ticket': { recipe: 'how-to', kinds: 'read do do do do do do' },
