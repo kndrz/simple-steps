@@ -15,7 +15,7 @@
 # text is a bar.
 id: 84-mobile-data
 status: published
-translatedFrom: {lang: lt, source: "c652a5c7b97b", practice: "f87950636a7b"}
+translatedFrom: {lang: lt, source: "486de6e3fd20", practice: "f87950636a7b"}
 order: 312
 group: device
 reviewed: 2026-12-25
@@ -51,7 +51,7 @@ steps:
     image:
       src: media/shared/data/data-open-iphone.svg
       alt: 'iPhone Settings. 1, the line with a green square and an antenna sign, outlined.'
-    tip: The line is called “Cellular” or “Mobile Data”. No such line on your iPad? It has no SIM card: nothing to count.
+    tip: The line is called “Cellular” or “Mobile Data”. No such line on your iPad? It has no SIM card, so there is nothing to count.
   - title: See how much is used
     kind: do
     away: true
