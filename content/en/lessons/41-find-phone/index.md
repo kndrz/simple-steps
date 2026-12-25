@@ -16,9 +16,9 @@ status: published
 order: 119
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "f75f3ab02a88", practice: "8333f00a3d02"}
+translatedFrom: {lang: lt, source: "88d01b5fd22e", practice: "8333f00a3d02"}
 title: Get ready to find a lost phone
-summary: A lost phone can show up on a map and ring on command. But only if that was turned on beforehand.
+summary: A lost phone can show up on a map and ring on command. But only if phone finding was turned on beforehand.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -26,18 +26,18 @@ teaches: [find-phone]
 skills: {find-phone: Get ready to find a lost phone}
 platforms: [android, iphone]
 short:
-  - You can only find a lost phone if finding was turned on beforehand.
-  - On an Android phone, open **Settings**, search for “Find Hub” and turn on “Allow device to be located”.
+  - You can only find a lost phone if phone finding was turned on beforehand.
+  - On an Android phone, open **Settings**, press the magnifying glass, type “Find Hub” and turn on “Allow device to be located”.
   - On an iPhone, open **Settings**, your name, **Find My**, then turn on **Find My iPhone**.
   - Lost it? On another phone or a computer, open [android.com/find](https://www.android.com/find) or [icloud.com/find](https://www.icloud.com/find).
 steps:
   - title: What it's for
     kind: read
-    text: Another phone or a computer can show your lost phone on a map and make it ring. But only if finding was turned on beforehand. Check it now.
+    text: Another phone or a computer can show your lost phone on a map and make it ring. But only if phone finding was turned on beforehand. Check it now.
     image:
       src: media/shared/findphone/findphone-idea.svg
       alt: 'A laptop shows a map with a blue location sign. Next to it, a phone with the same sign.'
-  - title: Find “Find Hub”
+  - title: Search for “Find Hub”
     kind: do
     only: [android]
     away: true
@@ -47,8 +47,8 @@ steps:
       alt: 'Two phones. 1, the search field at the top of Settings, ringed. 2, the first search result with a location sign, ringed.'
       marked: [magnifying glass]
       unmarked: {Settings: earlier}
-    tip: Nothing found? Type “find device” or “lost”.
-  - title: Turn finding on
+    tip: The search found nothing? On a Samsung, open **Settings**, then **Google** and **Find Hub**. On other phones, type “lost” or “find”.
+  - title: Turn on phone finding
     kind: do
     only: [android]
     away: true
@@ -56,7 +56,7 @@ steps:
     image:
       src: media/shared/findphone/findphone-on-android.svg
       alt: 'A phone with a big location sign at the top. 1, under it, a green switch that is on, ringed.'
-    tip: The phone asks you to sign in to a Google account? Sign in. Without an account, the phone can't be found.
+    tip: The phone asks you to sign in to a Google account? Sign in. Without an account, the phone can't be found. Also check that **Location** is on.
   - title: Open Find My
     kind: do
     only: [iphone]
@@ -67,16 +67,30 @@ steps:
       alt: 'Two iPhone screens. 1, the line at the top of Settings with a round photo and a name, ringed. 2, on the next screen, a line with a radar sign, ringed.'
       marked: [Find My]
       unmarked: {Settings: earlier}
-    tip: No name at the top, only “Sign in”? The phone has no Apple account. Sign in. Without one, the phone can't be found.
-  - title: Turn finding on
+    tip: No name at the top, only “Sign in”? The phone isn't signed in to an Apple Account. Sign in. Without one, the phone can't be found.
+  - title: Turn on phone finding
     kind: do
     only: [iphone]
     away: true
-    text: Press **Find My iPhone** (1). The switch at the top (2) must be on. Off? Press it.
+    text: Press **Find My iPhone** (1); on an iPad, the line says iPad. The switch at the top (2) must be on. Off? Press it.
     image:
       src: media/shared/findphone/findphone-on-iphone.svg
       alt: 'Two iPhone screens. 1, a line with a phone sign, ringed. 2, on the next screen, the green switch at the top, ringed.'
       marked: [Find My iPhone]
-    tip: The other two switches help find the phone even when its battery is flat. Leave them on.
+    tip: Find My network and Send Last Location help find the phone even when its battery is flat. Leave them on.
+  - title: How to find it later
+    kind: read
+    only: [android]
+    text: Lost your phone? On another phone or a computer, open [android.com/find](https://www.android.com/find). Sign in to the same Google account that is on the phone. You'll see the phone on a map and can make it ring. Write the address down.
+    image:
+      src: media/shared/findphone/findphone-later-android.svg
+      alt: 'A laptop shows a map with a blue location sign. Next to it, an Android phone with the same sign.'
+  - title: How to find it later
+    kind: read
+    only: [iphone]
+    text: Lost your phone? On another phone or a computer, open [icloud.com/find](https://www.icloud.com/find). Sign in to the same Apple Account that is on the phone. You'll see the phone on a map and can make it ring. Write the address down.
+    image:
+      src: media/shared/findphone/findphone-later-iphone.svg
+      alt: 'A laptop shows a map with a blue location sign. Next to it, an iPhone with the same sign.'
 ---
-Lost it? On another phone or a computer, open [android.com/find](https://www.android.com/find) (Android) or [icloud.com/find](https://www.icloud.com/find) (iPhone) and sign in with your account. You'll see the phone on a map and can make it ring.
+The phone rings at full volume, even when its sound is off.
