@@ -78,9 +78,6 @@ forks should read **Changed** and **Removed** before pulling).
   iPhone). From the calls list: the call (Android) or ⓘ (iPhone), a new contact, a name you will search by,
   save. Four steps, three minutes, with three check questions (one on a "new number" scam). New skill
   `save-contact`.
-- **Lesson 45: set an alarm on your phone** (level Everyday, topic Your device, Android and iPhone). In
-  the Clock app: the alarms, **+**, the time, save. Three steps on each phone, three minutes, with three check questions
-  (pills you forget, an alarm that did not ring, two alarms for one morning). New skill `set-alarm`.
 - **A glossary of phone words** (`docs/ui-labels.md`): the Lithuanian and English labels of iPhone,
   Google Android and Samsung screens that lessons name, each with its system version, source and
   confidence, the look-alike traps (taupymo or tausojimo, adresatas or kontaktas), and the words
