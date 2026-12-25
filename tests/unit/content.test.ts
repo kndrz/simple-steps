@@ -6,7 +6,8 @@ import { parseConfig } from '../../src/lib/config';
 import { localeFiles, templateContext } from '../../src/lib/i18n';
 import { groupsSchema, lessonSchema, levelsSchema, pageSchema, skillNamesSchema, skillsSchema } from '../../src/lib/schema';
 import { renderTemplate } from '../../src/lib/template';
-import { lessonFile, lessonIds, practiceFile } from '../../scripts/lib/lessons';
+import { lessonFile, lessonIds, practiceFile, readLesson } from '../../scripts/lib/lessons';
+import { allSkillNames, allSkills } from '../../src/lib/curriculum';
 import { countryWordsIn, foreignFirst, isNationalHost, metaWordList, TEMPLATE_TEXT } from '../../src/lib/lesson-check';
 import { parseWords } from '../../src/lib/words';
 import { foldWord } from '../../src/lib/progress/card';
@@ -42,8 +43,13 @@ const files = (lang: string, kind: string) =>
 
 const groupsOf = (lang: string) => groupsSchema.parse(parse(readFileSync(`content/${lang}/groups.yaml`, 'utf8'))).groups;
 const levelsOf = (lang: string) => levelsSchema.parse(parse(readFileSync(`content/${lang}/levels.yaml`, 'utf8')));
-const skillNamesOf = (lang: string) => skillNamesSchema.parse(parse(readFileSync(`content/${lang}/skills.yaml`, 'utf8'))).names;
-const skills = skillsSchema.parse(parse(readFileSync('content/skills.yaml', 'utf8'))).skills;
+/** A lesson's own new skills (`skills:`), as the curriculum reads them. */
+const broughtBy = (lang: string) =>
+  lessonIds(lang).map((id) => ({ id, skills: readLesson(lang, id).data.skills as Record<string, string> | undefined }));
+/** content/<lang>/skills.yaml with the names its lessons bring. */
+const skillNamesOf = (lang: string) =>
+  allSkillNames(skillNamesSchema.parse(parse(readFileSync(`content/${lang}/skills.yaml`, 'utf8'))).names, broughtBy(lang));
+const skills = allSkills(skillsSchema.parse(parse(readFileSync('content/skills.yaml', 'utf8'))).skills, langs.flatMap(broughtBy));
 
 describe.each(langs)('content/%s', (lang) => {
   it('has a UI strings file', () => {

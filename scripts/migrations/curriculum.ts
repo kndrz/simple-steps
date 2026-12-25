@@ -37,7 +37,10 @@ const computer = ['windows', 'mac', 'chromebook'];
 /** Lesson 0 (where the tabs are) and lessons with a step per device (9, 10, 11, 22): the rest the same everywhere. */
 const everyDevice = ['android', 'iphone', ...computer];
 
-/** The lessons of this project: their place in the curriculum (the same in every language). */
+/**
+ * The lessons of this project: their place in the curriculum (the same in every language).
+ * Frozen: a lesson written after this upgrade carries its own tags, so new lessons are not added here.
+ */
 export const UPSTREAM: Record<string, Tags> = {
   '00-how-to-use': { level: 'start', group: 'internet', teaches: ['this-website'], platforms: everyDevice },
   '01-email': { level: 'everyday', group: 'talk', teaches: ['email-address'] },
