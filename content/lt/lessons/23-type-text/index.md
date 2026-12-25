@@ -75,7 +75,7 @@ steps:
     image:
       src: media/shared/basics/computer-fix.svg
       alt: 'Kairėje – eilutės kompiuteryje, 1 – apibrėžtas mirksintis brūkšnelis už pabraukto žodžio. Dešinėje – klaviatūros kampas, 2 – apibrėžtas ilgas klavišas su rodykle į kairę.'
-    tip: Įklijuoja „Ctrl“ ir „V“, trina „Backspace“. „Mac“ – „Cmd“ ir „V“, trina „delete“.
+    tip: Įklijuoja „Ctrl“ ir „V“, trina „Backspace“. „Mac“ kompiuteryje – „Cmd“ ir „V“, trina „delete“.
   - title: Parašykite atsakymą
     kind: do
     only: [android, iphone]

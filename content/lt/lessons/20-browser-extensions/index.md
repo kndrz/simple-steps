@@ -20,7 +20,7 @@ order: 20
 group: internet
 reviewed: 2026-12-24
 title: 'Lenda reklamos? Pašalinkite plėtinį'
-summary: Reklamos atsiranda visur? Dažnai kaltas plėtinys. Atverkite sąrašą ir pašalinkite, ko nepažįstate.
+summary: Reklamos atsiranda visur? Dažnai kaltas plėtinys. Atidarykite sąrašą ir pašalinkite, ko nepažįstate.
 minutes: 3
 recipe: stay-safe
 level: confident
@@ -52,7 +52,7 @@ steps:
       - text: Greita paieška Pro
         why: Neprisimenate, iš kur jis. Toks plėtinys dažnai ir rodo reklamas.
         good: false
-  - title: Atverkite savo sąrašą
+  - title: Atidarykite savo sąrašą
     kind: do
     away: browser
     text: Naršyklės „Chrome“ viršuje, dešinėje, spauskite dėlionės detalę. Atsivers jūsų plėtinių sąrašas.
