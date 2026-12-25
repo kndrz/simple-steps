@@ -41,7 +41,7 @@ group: safe
 reviewed: 2026-12-20
 unverified: "9 ir 10 žingsniai remiasi „Microsoft“ ir „Google“ pagalbos puslapiais bei „Chrome“ eilučių failais (skaityta 2026-12-20), ne tikru ekranu. Lietuviškų „Edge“ žodžių neturime, todėl 9 žingsnis vietas aprašo. Dar pamatyti: „Edge“ skyrių su „Copilot“ ir jo pirmąjį jungiklį, „Chrome“ DI puslapį ir „Gemini in Chrome“ jungiklį"
 title: "DI naršyklėje: ką jis mato ir kaip jį sustabdyti"
-summary: DI mygtukas naršyklėse „Chrome“ bei „Edge“ ir DI, kuris spaudo už jus. Ką jis skaito, kur jam ne vieta ir kaip jį išjungti.
+summary: DI mygtukas naršyklėse „Chrome“ bei „Edge“ ir DI, kuris spaudžia už jus. Ką jis skaito, kur jam ne vieta ir kaip jį išjungti.
 minutes: 20
 recipe: stay-safe
 level: advanced
@@ -117,10 +117,10 @@ steps:
       alt: Du naršyklės langai, abiejuose atidarytas DI skydelis. Kairėje – banko puslapis su kortele ir slaptažodžiu, pažymėtas raudonu kryžiuku. Dešinėje – straipsnis, pažymėtas žalia varnele.
     tip: Skydelį uždaro kryžiukas jo viršuje.
     warning: Niekada nerašykite į skydelį slaptažodžių, kortelės numerių ar PIN kodų.
-  - title: 'DI, kuris spaudo už jus: agentas'
+  - title: 'DI, kuris spaudžia už jus: agentas'
     kind: read
     text: |
-      Kai kurie DI naršyklėje ne tik atsako. Jie atidaro puslapius, spaudo mygtukus, pildo formas ir deda prekes į krepšelį. Tai vadinama agentu.
+      Kai kurie DI naršyklėje ne tik atsako. Jie atidaro puslapius, spaudžia mygtukus, pildo formas ir deda prekes į krepšelį. Tai vadinama agentu.
 
       Agentas dirba jūsų naršyklėje, jūsų vardu. Kur esate prisijungę jūs, ten prisijungęs ir agentas.
     image:

@@ -133,10 +133,10 @@ check:
         right: true
         why: Mygtukas atidaro svetainę naujame skirtuke, o pamoka lieka savo skirtuke.
       - text: Užsidarė. Pradedu iš naujo.
-        why: Niekas neužsidarė. Pamoka tebėra atidaryta savo skirtuke – jį rasite paspaudę skirtukų mygtuką.
+        why: Niekas neužsidarė. Pamoka tebėra atidaryta savo skirtuke – grįžkite į jį.
       - text: Ją pakeitė kita svetainė.
-        why: Kita svetainė atsivėrė šalia, naujame skirtuke. Pamoka liko.
-  - question: Žingsnis neaiškus, ir jūs įstrigote. Ką darote?
+        why: Kita svetainė atsidarė šalia, naujame skirtuke. Pamoka liko.
+  - question: Žingsnis neaiškus – įstrigote. Ką darote?
     image:
       src: media/shared/how-to-use/screen.svg
       alt: Pamokos ekrano piešinys. Abiejuose viršutiniuose kampuose – po mygtuką, žemiau skrituliukai, paveikslėlis ir tekstas. Apačioje – mygtukai „Atgal“ ir „Toliau“.

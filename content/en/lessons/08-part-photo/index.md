@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: "cf809eb06266", practice: "e017166f8daf"}
+translatedFrom: {lang: lt, source: "0f722aabbcb0", practice: "e017166f8daf"}
 order: 8
 group: work
 reviewed: 2026-12-24
