@@ -108,6 +108,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `step-moves-order.ts` | `npm run step-moves:order -- --base HEAD^1` | On a pull request (CI): main's step moves (`src/lib/progress/moves.ts`) come first in the merged list, each unchanged; the unit test `step-moves-shipped.test.ts` can only compare them with its own list |
 | `migrate.ts`, `migrations/` | `npm run migrate -- <name>` | One-time upgrades for forks and branches from before a change of the content model |
 | `lesson-sheet.mjs` | `npm run lesson:sheet -- <id>` | One lesson on one sheet (phone, light and dark), plus its review pack |
+| `wording-prompt.md` | (read by hand) | The prompt for a wording round's fixer and reviewer ([WORDING.md](WORDING.md)) |
 | `lesson-review-prompt.md` | (copied by `lesson:sheet`) | The prompt for an AI reader of the rubric, layer B of the checks |
 | `steps-overview.mjs` | `node scripts/steps-overview.mjs` | Every step picture on one sheet, for reviewers |
 | `screenshots.mjs` | `npm run shots` | The pictures in `docs/screenshots/` |
