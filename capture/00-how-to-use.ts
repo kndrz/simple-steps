@@ -76,7 +76,7 @@ export default async function capture(cap: Capture) {
     scroll: false,
     area: { x: VIEWPORT.width / 2, y: 0, width: VIEWPORT.width / 2, height: VIEWPORT.width / 4 },
   });
-  await hide.evaluate((tag) => tag.remove());
+  await hide.evaluate((tag) => (tag as Element).remove());
 
   // 7. Progress is kept: home now offers "Continue".
   await page.goto(cap.pageUrl());
