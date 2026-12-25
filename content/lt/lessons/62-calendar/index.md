@@ -61,7 +61,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite programėlę „Kalendorius“. Viršuje dešinėje paspauskite pliuso ženklą (1). Įrašykite, kas tai, pavyzdžiui, „Gydytojas“ (2).
+    text: Atidarykite programėlę „Kalendorius“. Paspauskite pliuso ženklą (1) – jis viršuje dešinėje arba ekrano apačioje. Įrašykite, kas tai, pavyzdžiui, „Gydytojas“ (2).
     image:
       src: media/shared/calendar/calendar-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – dienos kalendoriuje viršuje dešinėje apibrėžtas raudonas pliuso ženklas. 2 – naujo įvykio formoje apibrėžtas pavadinimo laukelis.'
