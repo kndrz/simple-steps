@@ -63,6 +63,10 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- **A country's own websites** (`countrySites:` in `site.config.yaml`): an Open key with `site: doctorBooking`
+  opens the site's booking website for doctors' visits in place of a search engine, and the text names it. English
+  lesson 32 on irasmoku.lt now opens esveikata.lt, as the Lithuanian one does. `npm run setup` takes them out for a
+  new site; forks add their own (docs/FORKING.md).
 - **Lesson 44: scan a QR code** (lt „Nuskaitykite QR kodą“) (level Everyday, topic Your device, Android and iPhone). Point the
   camera at the code, read the address in the link, and only then open it; a code on a street machine
   that asks for your card is a scam sign. Three steps, three minutes, three check questions. New skill
@@ -92,6 +96,8 @@ forks should read **Changed** and **Removed** before pulling).
   delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
+- Lesson 32's drawings write each day as year, month and day (2026-12-17 07:00), so no language reads it the wrong
+  way round.
 - Lessons 26, 28 and 38 on the smallest phone (320×568): the Copy key is in sight above Back / Next again. How to
   paste moved into line 3 under the Open key, and in lesson 38 the address check moved to the tip.
 - Lesson 38 step 2 on a laptop (1366×768): line 3 and the way back fit above Back / Next. The Mac's Cmd key moved to the tip.

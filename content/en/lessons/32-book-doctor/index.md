@@ -5,6 +5,9 @@
 # free visits that is wider than a phone's screen (one line for each clinic, with its earliest time and the
 # number of free times), then a calendar with the first free day chosen and the times of that day, each with
 # its own button at the end of its line; booking asks to sign in. Nobody signed in and nothing was booked.
+# A site whose country has one booking website for doctors names it in site.config.yaml (countrySites ›
+# doctorBooking): then both Open keys open it (site: doctorBooking) and short 1 and step 2 say its name
+# (countrySites.doctorBooking.name); without it they open a search engine and say to look for the clinic.
 # Translating: step 2's Open key is the place for your country's or your clinic's booking page (country: step 2
 # open). Give it its own name (name:), say that name in step 2's text, write the buttons' real words in bold,
 # and add its cookie window to meta.cookieWindows if it shows one. Keep name: short, about twelve letters (the
@@ -15,7 +18,7 @@
 id: 32-book-doctor
 status: published
 countryChecked: [short 1, short 5, step 2 open, step 3 tip, step 4 tip, step 5 tip]
-translatedFrom: {lang: lt, source: "c2e4fb64abd0", practice: "6351a6893a04"}
+translatedFrom: {lang: lt, source: "88b0945c619e", practice: "fe5e39030b22"}
 order: 250
 group: services
 reviewed: 2026-12-24
@@ -35,12 +38,12 @@ country:
   step 4 tip: where the booking page lists a booked visit
   step 5 tip: in what ways people sign in to the booking page
 short:
-  - 'Press **Open google.com**, search for your clinic and open its page for booking a visit.'
+  - '{{#if countrySites.doctorBooking.url}}Press **Open {{countrySites.doctorBooking.address}}**. You do not need to sign in yet.{{else}}Press **Open google.com**, search for your clinic and open its page for booking a visit.{{/if}}'
   - Choose your area and the kind of doctor, then press the search button.
   - The list may be wider than the screen. Slide it to the left to see the times.
   - Choose a day and a time, press the button that books the time, and sign in.
   - Later you find the visit on the same page, in the list of your visits.
-open: https://www.google.com
+open: {url: https://www.google.com, site: doctorBooking}
 explain:
   diagram: flow
   parts:
@@ -68,8 +71,8 @@ steps:
         good: false
   - title: Find the free times
     kind: do
-    open: {url: https://www.google.com, name: Google}
-    text: Press **Open google.com**, search for your clinic and open its page for booking a visit. Often you need not sign in yet.
+    open: {url: https://www.google.com, name: Google, site: doctorBooking}
+    text: '{{#if countrySites.doctorBooking.url}}On {{countrySites.doctorBooking.name}}, look for a time with a family doctor. You need not sign in yet.{{else}}Press **Open google.com**, search for your clinic and open its page for booking a visit. Often you need not sign in yet.{{/if}}'
     there: There, choose your area (1) and the kind of doctor (2), then press the search button (3).
     image:
       src: media/shared/services/doctor-search.svg
@@ -83,7 +86,7 @@ steps:
       In the line of the clinic where you are registered, open its free times (3).
     image:
       src: media/shared/services/doctor-list.svg
-      alt: 'A phone: 1 is a finger sliding the list of clinics to the left. On the right, the list after that, enlarged: 2 is the day and time in the first line, 12-17 07:00, 3 the blue number 12 at its end.'
+      alt: 'A phone: 1 is a finger sliding the list of clinics to the left. On the right, the list after that, enlarged: 2 is the day and time in the first line, 2026-12-17 07:00, 3 the blue number 12 at its end.'
     tip: The list also says whether a visit needs a referral. Not registered at a clinic yet, or the list is empty? Phone the front desk.
   - title: Need a visit? Book it
     kind: do

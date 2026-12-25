@@ -1,5 +1,6 @@
 import { z } from 'astro/zod';
 import { isLocaleCode, LOCALE_EXAMPLES } from './locale-code.ts';
+import { COUNTRY_SITES } from './config.ts';
 import { BROWSER_WAYS, type OpenField, openLink, openProblems } from './open-link.ts';
 
 /** A file under public/, written without a leading slash, e.g. "media/lt/01-email/step-1.webp". */
@@ -283,9 +284,19 @@ export const ticksOf = (lesson: { steps: readonly { kind: StepKind }[] }): numbe
 
 const KIND_HELP = 'docs/LESSONS.md#step-kinds';
 
-/** `open:` of a step or of the short version: a web address, or `{url, label, name}` (src/lib/open-link.ts). */
+/**
+ * `open:` of a step or of the short version: a web address, or `{url, label, name, site}` (src/lib/open-link.ts).
+ * `site:` names one of this country's websites (site.config.yaml › countrySites): where the site sets it,
+ * the build opens that website in place of `url` (src/lib/lesson-versions.ts › withCountrySites); the
+ * lesson file and `lessons:check` keep the general one.
+ */
 const openField = z
-  .union([z.string(), z.object({ url: z.string(), label: z.string().optional(), name: z.string().optional() }).strict()])
+  .union([
+    z.string(),
+    z
+      .object({ url: z.string(), label: z.string().optional(), name: z.string().optional(), site: z.enum(COUNTRY_SITES).optional() })
+      .strict(),
+  ])
   .superRefine((open, ctx) => {
     for (const message of openProblems(open)) ctx.addIssue({ code: 'custom', message });
   });
