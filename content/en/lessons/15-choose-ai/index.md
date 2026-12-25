@@ -26,12 +26,18 @@
 #   with a black "Download the app" key on a phone ("Sign in" on a computer); a home connection may still
 #   get the chat. So step 4 says it may ask for an account first, and step 8 names that page in sight:
 #   press nothing there (in quotes, not bold), keep ChatGPT. Lesson 19 step 1 names the same page.
+# - Step 6's switches (help pages, read via a search 2026-12-24; lessons 16-19 no longer show them, so
+#   the step says where they usually are): ChatGPT Settings > Data controls > "Improve the model for
+#   everyone", https://help.openai.com/en/articles/7730893; Claude Settings > Privacy,
+#   https://privacy.claude.com/en/articles/12109829; Copilot Settings > Privacy > training on
+#   conversation activity, https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls;
+#   Gemini Settings & help > Activity > Keep Activity, https://support.google.com/gemini/answer/13278892.
 # Translating: the first sentence of the introduction ("Nobody pays to be named ..., and this website
 # earns nothing ...") must be true for your site. If it is not, remove it. The link texts
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "9a827db136fb", practice: "60a48f408d7b"}
+translatedFrom: {lang: lt, source: "0f7e8ec6f25d", practice: "60a48f408d7b"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -123,7 +129,7 @@ steps:
   - title: Two things for when you use it
     kind: read
     text: |
-      Once you start using an app, turn off the switches in its settings that let it learn from your chats and remember them. That app's lesson shows where. Nothing to do now.
+      Once you start using an app, turn off the switches in its settings that let it learn from your chats and remember them. They are usually in the part about data, privacy or activity. Nothing to do now.
 
       Never type your passwords or card PINs into an AI app.
     image:

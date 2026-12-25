@@ -11,6 +11,7 @@ forks should read **Changed** and **Removed** before pulling).
 - Lesson 31 (take a screenshot) has a Chromebook version (Ctrl and the show windows key, then Ctrl and V), so a detour from a Chromebook
   no longer lands on the lesson's cover. Its own "Stuck?" asks the AI in words instead of asking for a screenshot, and the
   "Stuck?" sheet's screenshot keys name a Chromebook's too.
+- Lesson 44 (scan a QR code): step 2 says, before the learner leaves for the camera, that a link will show and not to press it yet; the camera app is named by its sign and both its names (Lithuanian „Kamera“ or „Fotoaparatas“), step 3 says what a right address looks like, and the scam warning allows paying at the parking meter, as the check does.
 - Lesson 20 step 8: the drawing rings the three dots it names (1).
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
 - An enlarged picture opens whole, fitted to the screen, not at 1.5× cut on both sides; Bigger zooms in from there.
@@ -94,6 +95,9 @@ forks should read **Changed** and **Removed** before pulling).
   delete before your first deploy (`moves.ts`) loses its line there too.
 
 ### Fixed
+- Lessons 26, 28 and 38 on the smallest phone (320×568): the Copy key is in sight above Back / Next again. How to
+  paste moved into line 3 under the Open key, and in lesson 38 the address check moved to the tip.
+- Lesson 38 step 2 on a laptop (1366×768): line 3 and the way back fit above Back / Next. The Mac's Cmd key moved to the tip.
 - **Lesson 37's Android drawings show an Android phone**: the two Wi-Fi pictures for Android had the
   iPhone's pill-shaped camera; they now have the round camera hole and the Android corners.
 - Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
