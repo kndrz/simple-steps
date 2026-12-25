@@ -10,7 +10,7 @@ check:
       - text: Ką pagaminti vakarienei?
         why: DI nežino, kiek jūsų ir ką turite. Parašykite tai klausime.
       - text: Padėk man paruošti vakarienę, prašau.
-        why: DI nežino, kuo padėti. Parašykite, ko reikia.
+        why: DI žino tik, kad reikia vakarienės. Parašykite, kiek jūsų ir ką turite.
   - question: Atsakymas ilgas ir painus. Ką darote?
     image:
       src: media/shared/chatgpt/phone-answer.svg
