@@ -19,6 +19,7 @@ import { jsonForScript } from '../lib/safe-json';
 import { walkFor } from '../lib/content';
 import { isNoindexBuild } from '../lib/context';
 import { absolute, asset, localeHref } from '../lib/urls';
+import { canDrawIcons } from '../lib/site-icons';
 import Footer from '../components/Footer.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 
@@ -109,6 +110,11 @@ const settings = jsonForScript({
     <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
     {(noindex || isNoindexBuild() || (status && status !== 'published')) && <meta name="robots" content="noindex" />}
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <!-- An icon on the Home screen (lesson 52): the site's name and icon, opening this language's home
+         page (src/pages/[manifest].webmanifest.ts, src/lib/site-icons.ts). -->
+    <link rel="manifest" href={asset(`site-${lang}.webmanifest`)} />
+    {canDrawIcons() && <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />}
+    <meta name="apple-mobile-web-app-title" content={siteName} />
     <link rel="canonical" href={absolute(canonical)} />
     {headAlternates.map((a) => <link rel="alternate" hreflang={a.lang} href={absolute(a.path)} />)}
     {
