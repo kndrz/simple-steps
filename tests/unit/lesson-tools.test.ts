@@ -242,7 +242,7 @@ describe('new-locale', () => {
       lang: 'en',
       source: blob('content/en/lessons/60-new/index.md'),
     });
-    // A lesson with "Try it" names its practice.yaml too.
+    // A lesson with a practice.yaml (Try it, Check yourself) names it too.
     expect(readLesson('es', '22-find-a-recipe', root).data.translatedFrom).toEqual({
       lang: 'en',
       source: blob('content/en/lessons/22-find-a-recipe/index.md'),
@@ -398,7 +398,7 @@ describe('i18n:status', () => {
     edit(practice, (t) => `# A comment.\n${t}`);
     git('commit', '-qam', 'comments');
     expect(state('22-find-a-recipe')).toBe('current');
-    edit(practice, (t) => t.replace(/^(\s+)placeholder: .*$/m, '$1placeholder: Look for something'));
+    edit(practice, (t) => t.replace(/^(\s+)- question: .*$/m, '$1- question: Which words do you type?'));
     expect(state('22-find-a-recipe')).toBe('outdated');
     git('checkout', '-q', '--', practice);
     edit(lesson, (t) => t.replace(/^title: .*$/m, 'title: Find a recipe online'));
