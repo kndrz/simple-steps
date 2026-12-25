@@ -48,8 +48,7 @@ steps:
         text: 'Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.'
       turns:
         - me: |
-            Noriu pirkti šioje parduotuvėje. Ar ji patikima?
-            „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
+            Ar ši parduotuvė patikima? „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
         - ai: |
             **Labai panašu į netikrą parduotuvę.**
 
@@ -67,8 +66,7 @@ steps:
       DI pirmiausia pasakys, ar parduotuvė atrodo patikima, ir paaiškins kodėl.
     there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
-      Noriu pirkti šioje parduotuvėje. Ar ji patikima?
-      „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
+      Ar ši parduotuvė patikima? „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -82,8 +80,7 @@ steps:
       DI pasakys, ar parduotuvė atrodo patikima, ir kodėl.
     there: Ten spustelėkite laukelį, paspauskite Ctrl ir V, tada rodyklę.
     prompt: |
-      Noriu pirkti šioje parduotuvėje. Ar ji patikima?
-      „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
+      Ar ši parduotuvė patikima? „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas tekstas, dešiniajame jo krašte apibrėžtas apvalus mygtukas su rodykle.
