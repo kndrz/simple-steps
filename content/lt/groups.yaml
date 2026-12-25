@@ -21,7 +21,7 @@ groups:
     summary: Kas yra DI, kurį pasirinkti ir kaip pradėti.
     icon: lightbulb
   - id: life
-    title: Kasdieniai reikalai
+    title: Buitis ir laisvalaikis
     summary: Laiškai, sąskaitos ir visa kita, ką atneša diena.
     icon: house
   - id: work

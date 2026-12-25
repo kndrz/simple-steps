@@ -100,7 +100,7 @@ steps:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsivėrė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
     tip: Programėlė vietoj žodžio **Kopijuoti** rodo du lapelius? Spauskite juos. Jie gali būti ir ekrano viršuje.
-  - title: Dabar – tikra žinutė
+  - title: Dabar – tikras laiškas
     kind: do
     only: [windows, mac, chromebook]
     away: true

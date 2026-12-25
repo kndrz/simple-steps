@@ -221,3 +221,5 @@ row.
 | Notification settings: "Programų pranešimai" (Pixel), "Programos pranešimai" (Samsung), "Naujausios" › "Visos programos" | Android | From Google's and Samsung's lt help; not seen on a phone. Lesson 55. |
 | Google Photos: the tab that holds the bin ("Kolekcijos" or "Rinkiniai"?) | Android | Google's lt help says "Kolekcijos"; a reviewer recalls "Rinkiniai" (low). Lesson 54 teaches the place and names it in a tip. |
 | Samsung: searching "Find Hub" in Settings finds the lost-phone switch | Samsung | Samsung keeps its own "SmartThings Find"; not seen on a Lithuanian Samsung (lesson 41). |
+| Pixel: side + volume up opens the power menu, side + volume down takes a screenshot | Pixel | Google's help says power + volume up for the menu (Pixel 6 and later); the screenshot combo is from memory. Lesson 56 step 2 names both phones. |
+| iPhone: after a new passcode, "Atšaukti" on the Apple Account password request keeps the code | iPhone | Apple's guide says the password may be asked; what Cancel leaves on is not seen on a phone. Lesson 49 step 3. |
