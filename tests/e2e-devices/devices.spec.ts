@@ -277,7 +277,7 @@ test.describe('asked once (decision 011)', () => {
     await expect(pick.getByText(t('devices.remember'))).toBeVisible();
     await pick.getByRole('link', { name: t('platforms.iphone.long') }).click();
     await expect(page).toHaveURL(new RegExp(`${root}${lesson}iphone/$`));
-    expect(Object.values(await kept(page))).toEqual([{ phone: 'iphone', last: 'phone' }]);
+    expect(Object.values(await kept(page))).toEqual([{ phone: 'iphone' }]);
     await page.goto(nextLesson);
     await expect(page).toHaveURL(new RegExp(`${root}${nextLesson}iphone/$`));
     await page.goto(lesson);
@@ -298,7 +298,7 @@ test.describe('asked once (decision 011)', () => {
     await expect(page).toHaveURL(new RegExp(`${root}${lesson}android/$`));
     await page.goto(nextLesson);
     await expect(page).toHaveURL(new RegExp(`${root}${nextLesson}android/$`));
-    expect(Object.values(await kept(page))).toEqual([{ phone: 'android', last: 'phone' }]);
+    expect(Object.values(await kept(page))).toEqual([{ phone: 'android' }]);
   });
 
   test('"Not sure which one you have?" says how to tell, and which device the page seems to be read on', async ({ page }) => {

@@ -16,11 +16,10 @@ import type { KeyValueStorage } from './types';
 
 export type Kind = 'phone' | 'computer';
 
-/** What is kept for one learner: their phone, their computer, and which of the two was picked last. */
+/** What is kept for one learner: their phone and their computer. */
 export interface MyDevices {
   phone?: string;
   computer?: string;
-  last?: Kind;
 }
 
 export const kindOf = (device: string): Kind => (PHONES.includes(device) ? 'phone' : 'computer');
@@ -29,7 +28,11 @@ export const kindOf = (device: string): Kind => (PHONES.includes(device) ? 'phon
  * The device this page is read on, as far as the browser tells it; undefined when it does not.
  * Only a hint ("It looks like you're reading this on: …") and a tie-breaker between a learner's
  * phone and computer: someone may read about their phone on a computer, so it never picks alone.
- * An iPad asks for the desktop site and says "Macintosh": it has a touch screen, a Mac does not.
+ * A tablet may ask for the desktop site: an iPad then says "Macintosh", an Android tablet "Linux".
+ * Both have a touch screen, which a Mac and a Linux computer do not, so they are read as the tablet
+ * (a Windows laptop with a touch screen still says Windows, a Chromebook CrOS). The one reading of
+ * a browser's device: src/scripts/open-link.ts › pathOf and src/scripts/detour.ts › platformOf use it,
+ * and public/frame-guard.js, which runs before any module, tells the same.
  */
 export function browserDevice(userAgent: string, touchPoints = 0): string | undefined {
   if (/iPhone|iPad|iPod/.test(userAgent)) return 'iphone';
@@ -37,19 +40,28 @@ export function browserDevice(userAgent: string, touchPoints = 0): string | unde
   if (/CrOS/.test(userAgent)) return 'chromebook';
   if (/Macintosh|Mac OS X/.test(userAgent)) return touchPoints > 1 ? 'iphone' : 'mac';
   if (/Windows/.test(userAgent)) return 'windows';
+  if (/Linux|X11/.test(userAgent) && touchPoints > 1) return 'android';
   return undefined;
 }
 
 /**
  * Which of `choices` (the devices a lesson has steps for) the learner said they have, or undefined
  * (then the lesson asks). When the lesson has steps for both their phone and their computer (a
- * lesson for every device, lesson 0): the one of the kind this page is read on, else the last picked.
+ * lesson for every device, lesson 0): the one of the kind this page is read on. Phones and tablets
+ * always tell (Android, iPhone, or a touch screen behind a desktop name: browserDevice), so a
+ * browser that tells nothing is a computer's: a pick on a phone-only lesson (lesson 27 on a laptop)
+ * never takes the laptop's place. Read on a kind nothing is kept for, a lesson that has steps for
+ * that kind asks (and keeps the answer); one without them opens the kept device's.
  */
 export function remembered(mine: MyDevices, choices: readonly string[], reading?: string): string | undefined {
   const fits = [mine.phone, mine.computer].filter((d): d is string => d !== undefined && choices.includes(d));
-  if (fits.length < 2) return fits[0];
-  const kind = reading ? kindOf(reading) : mine.last;
-  return fits.find((d) => kindOf(d) === kind) ?? fits[0];
+  const kind = reading ? kindOf(reading) : 'computer';
+  const own = fits.find((d) => kindOf(d) === kind);
+  if (own) return own;
+  // Read on the other kind, and the lesson has steps for that kind too (lesson 31 on a laptop when
+  // only Android is kept, from a phone-only lesson): asked, so the phone's steps are not forced on it.
+  if (choices.some((c) => kindOf(c) === kind)) return undefined;
+  return fits[0];
 }
 
 /**
@@ -74,9 +86,17 @@ export function fromProgress(
     if (!now || at > now.at) latest[kind] = { device: guess.device, at };
   }
   const { phone, computer } = latest;
-  const last: Kind | undefined =
-    phone && computer ? (phone.at >= computer.at ? 'phone' : 'computer') : phone ? 'phone' : computer ? 'computer' : undefined;
-  return { ...(phone && { phone: phone.device }), ...(computer && { computer: computer.device }), ...(last && { last }) };
+  return { ...(phone && { phone: phone.device }), ...(computer && { computer: computer.device }) };
+}
+
+/**
+ * A lesson for none of the learner's devices: its `platforms:` names devices, the learner said
+ * which they have (or the page's address does, `also`), and none of those is among them. A laptop
+ * learner is then not sent on to "Bigger text on the phone". Nothing known: every lesson is theirs.
+ */
+export function notForMine(platforms: readonly string[] | undefined, mine: MyDevices, also?: string): boolean {
+  const have = [mine.phone, mine.computer, also].filter((d): d is string => !!d);
+  return !!platforms?.length && have.length > 0 && !platforms.some((p) => have.includes(p));
 }
 
 /** The storage key (one per site, so two forks on one domain don't mix). */
@@ -120,8 +140,7 @@ export class MyDeviceStore {
     const ok = (d: unknown, kind: Kind) => (typeof d === 'string' && KNOWN.has(d) && kindOf(d) === kind ? d : undefined);
     const phone = ok(mine.phone, 'phone');
     const computer = ok(mine.computer, 'computer');
-    const last = mine.last === 'phone' || mine.last === 'computer' ? mine.last : undefined;
-    return { ...(phone && { phone }), ...(computer && { computer }), ...(last && { last }) };
+    return { ...(phone && { phone }), ...(computer && { computer }) };
   }
 
   /** The learner picked `device`: it replaces the one of its kind. */
@@ -129,7 +148,7 @@ export class MyDeviceStore {
     if (!KNOWN.has(device)) return;
     const all = this.read();
     const kind = kindOf(device);
-    all[profileId] = { ...this.get(profileId), [kind]: device, last: kind };
+    all[profileId] = { ...this.get(profileId), [kind]: device };
     this.write(all);
   }
 
@@ -140,8 +159,7 @@ export class MyDeviceStore {
     const computer = kept.computer ?? found.computer;
     if (phone === kept.phone && computer === kept.computer) return false;
     const all = this.read();
-    const last = kept.last ?? found.last;
-    all[profileId] = { ...(phone && { phone }), ...(computer && { computer }), ...(last && { last }) };
+    all[profileId] = { ...(phone && { phone }), ...(computer && { computer }) };
     this.write(all);
     return true;
   }

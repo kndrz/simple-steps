@@ -134,12 +134,12 @@
     "stepsFor": "Steps for: {device}",
     "other": "Not your device? Choose another",
     "here": "You were here last time",
-    "remember": "We'll remember your answer on this device, so the next lessons won't ask again. You can change it on any lesson.",
+    "remember": "We'll remember your answer on this device, so the next lessons won't ask again. To change it, press \"Not your device? Choose another\" at the start of a lesson that asks this.",
     "seems": "It looks like you're reading this on: {device}.",
     "howTo": {
       "title": "Not sure which one you have?",
       "phones": "An iPhone or iPad has an apple on its back. Every other phone or tablet (Samsung, Xiaomi, Motorola, Pixel and many more) is Android.",
-      "computers": "A Mac has an apple at the top left of the screen. A Chromebook usually says Chromebook on its lid or under the screen. Most other computers are Windows: at the bottom of the screen there is a key with four squares."
+      "computers": "A Mac has an apple at the top left of the screen. A Chromebook usually says Chromebook on its lid or under the screen. Most other computers are Windows: at the bottom of the screen there is a button with four squares."
     }
   },
   "player": {

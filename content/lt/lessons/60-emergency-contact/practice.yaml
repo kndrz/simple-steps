@@ -1,0 +1,29 @@
+# The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
+check:
+  - question: Gatvėje radote užrakintą telefoną. Kaip pranešti savininkui?
+    answers:
+      - text: Paspaudžiu „Pagalba“ ir skambinu jo artimajam.
+        right: true
+        why: Jei savininkas įrašė artimąjį, jis matomas be kodo. Taip telefonas greičiausiai grįš.
+      - text: Bandau atspėti telefono kodą.
+        why: Kodo atspėti nepavyks, o telefonas gali užsirakinti dar ilgiau. Mygtukas „Pagalba“ veikia be kodo.
+      - text: Palieku telefoną ten, kur radau.
+        why: Savininkas jo gali ir nerasti. Paspauskite „Pagalba“ – galbūt ten įrašytas jo artimasis.
+  - question: Kas gali pamatyti artimojo numerį jūsų užrakintame ekrane?
+    answers:
+      - text: Bet kas, laikantis jūsų telefoną.
+        right: true
+        why: Todėl ten įrašykite tik žmogų, kurio numerį nebaisu parodyti svetimam.
+      - text: Tik greitosios pagalbos medikai.
+        why: Mygtuką „Pagalba“ gali paspausti bet kas – ir praeivis, radęs telefoną.
+      - text: Tik jūs, įvedę telefono kodą.
+        why: Visa esmė – kad jį matytų kiti be jūsų kodo. Kodas lieka paslaptis.
+  - question: Ką geriausia įrašyti artimuoju?
+    answers:
+      - text: Artimą žmogų, kuris atsilieptų.
+        right: true
+        why: Pavyzdžiui, sutuoktinį, vaiką ar kaimyną. Svarbu, kad jis atsilieptų.
+      - text: Savo banko pagalbos linijos numerį.
+        why: Bankas jums nepadės nelaimės atveju. Įrašykite artimą žmogų.
+      - text: Pagalbos tarnybos trumpąjį numerį.
+        why: Telefonas ir taip moka jį surinkti. Čia reikia žmogaus, kuris jus pažįsta.

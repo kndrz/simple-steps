@@ -4,7 +4,7 @@
  * opens the one it has steps for.
  */
 import { describe, expect, it } from 'vitest';
-import { browserDevice, fromProgress, kindOf, MyDeviceStore, myDeviceKey, remembered } from '../../src/lib/progress/my-device';
+import { browserDevice, fromProgress, kindOf, MyDeviceStore, myDeviceKey, notForMine, remembered } from '../../src/lib/progress/my-device';
 
 class Memory {
   data = new Map<string, string>();
@@ -28,8 +28,20 @@ describe('browserDevice', () => {
     expect(browserDevice('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)')).toBe('mac');
     expect(browserDevice('Mozilla/5.0 (X11; Linux x86_64)')).toBeUndefined();
   });
-  it('an iPad asking for the desktop site says Macintosh, but has a touch screen', () => {
+  it('a tablet asking for the desktop site: an iPad says Macintosh, an Android tablet Linux, both with a touch screen', () => {
     expect(browserDevice('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5)).toBe('iphone');
+    expect(browserDevice('Mozilla/5.0 (X11; Linux x86_64)', 5)).toBe('android');
+    // A Linux computer without a touch screen (or with one point, a touch pad): a computer.
+    expect(browserDevice('Mozilla/5.0 (X11; Linux x86_64)', 1)).toBeUndefined();
+    // A touch-screen Windows laptop still says Windows; a Chromebook CrOS.
+    expect(browserDevice('Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 10)).toBe('windows');
+    expect(browserDevice('Mozilla/5.0 (X11; CrOS x86_64 16093.0.0)', 10)).toBe('chromebook');
+  });
+  it("such a tablet keeps its phone steps in a lesson for both, never the computer's", () => {
+    const mine = { phone: 'iphone', computer: 'windows' };
+    const all = ['android', 'iphone', 'windows', 'mac'];
+    expect(remembered(mine, all, browserDevice('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5))).toBe('iphone');
+    expect(remembered({ phone: 'android', computer: 'mac' }, all, browserDevice('Mozilla/5.0 (X11; Linux x86_64)', 5))).toBe('android');
   });
 });
 
@@ -39,13 +51,23 @@ describe('remembered', () => {
     expect(remembered({ phone: 'iphone' }, ['windows', 'mac'])).toBeUndefined();
     expect(remembered({}, ['android', 'iphone'])).toBeUndefined();
   });
-  it('a lesson for phones and computers: the kind the page is read on, else the last picked', () => {
-    const mine = { phone: 'android', computer: 'windows', last: 'phone' as const };
+  it('a lesson for phones and computers: the kind the page is read on', () => {
+    const mine = { phone: 'android', computer: 'windows' };
     const all = ['android', 'iphone', 'windows', 'mac', 'chromebook'];
     expect(remembered(mine, all, 'mac')).toBe('windows');
     expect(remembered(mine, all, 'iphone')).toBe('android');
-    expect(remembered(mine, all)).toBe('android');
-    expect(remembered({ ...mine, last: 'computer' }, all)).toBe('windows');
+    // A browser that does not say what it is: a computer's (phones always say).
+    expect(remembered(mine, all)).toBe('windows');
+  });
+});
+
+describe('remembered, read on a kind nothing is kept for', () => {
+  it('a lesson with steps for that kind asks; one without them opens the kept device', () => {
+    // Only Android kept (picked on a phone-only lesson), read on a Windows laptop.
+    expect(remembered({ phone: 'android' }, ['android', 'iphone', 'windows', 'mac'], 'windows')).toBeUndefined();
+    expect(remembered({ phone: 'android' }, ['android', 'iphone'], 'windows')).toBe('android');
+    // Read on the phone itself: its steps.
+    expect(remembered({ phone: 'android' }, ['android', 'iphone', 'windows', 'mac'], 'android')).toBe('android');
   });
 });
 
@@ -56,10 +78,10 @@ describe('MyDeviceStore', () => {
     store.pick('a', 'iphone');
     store.pick('a', 'windows');
     store.pick('b', 'android');
-    expect(store.get('a')).toEqual({ phone: 'iphone', computer: 'windows', last: 'computer' });
+    expect(store.get('a')).toEqual({ phone: 'iphone', computer: 'windows' });
     store.pick('a', 'android');
-    expect(store.get('a')).toEqual({ phone: 'android', computer: 'windows', last: 'phone' });
-    expect(store.get('b')).toEqual({ phone: 'android', last: 'phone' });
+    expect(store.get('a')).toEqual({ phone: 'android', computer: 'windows' });
+    expect(store.get('b')).toEqual({ phone: 'android' });
     expect(kindOf('chromebook')).toBe('computer');
   });
   it('forgets a learner, and the key goes with the last one', () => {
@@ -97,7 +119,7 @@ describe('fromProgress (progress from before the device was kept)', () => {
       'a-lesson': { seenSteps: [1, 4], updatedAt: '2026-12-20T10:00:00Z' },
       'b-lesson': { seenSteps: [1, 2], updatedAt: '2026-12-21T10:00:00Z' },
     };
-    expect(fromProgress(lessons, all)).toEqual({ phone: 'iphone', computer: 'windows', last: 'computer' });
+    expect(fromProgress(lessons, all)).toEqual({ phone: 'iphone', computer: 'windows' });
   });
   it('steps every device has, or two devices share, tell nothing', () => {
     const lessons = { 'a-lesson': { seenSteps: [1, 2], updatedAt: 'x' }, 'b-lesson': { seenSteps: [3], updatedAt: 'x' } };
@@ -106,8 +128,18 @@ describe('fromProgress (progress from before the device was kept)', () => {
   it('fill keeps only the kinds nothing is kept for', () => {
     const store = new MyDeviceStore('site', new Memory());
     store.pick('a', 'android');
-    expect(store.fill('a', { phone: 'iphone', computer: 'mac', last: 'computer' })).toBe(true);
-    expect(store.get('a')).toEqual({ phone: 'android', computer: 'mac', last: 'phone' });
+    expect(store.fill('a', { phone: 'iphone', computer: 'mac' })).toBe(true);
+    expect(store.get('a')).toEqual({ phone: 'android', computer: 'mac' });
     expect(store.fill('a', { phone: 'iphone' })).toBe(false);
+  });
+});
+
+describe('notForMine', () => {
+  it('a lesson for none of the devices the learner has, once one is known', () => {
+    expect(notForMine(['android', 'iphone'], { computer: 'windows' })).toBe(true);
+    expect(notForMine(['android', 'iphone'], { computer: 'windows', phone: 'iphone' })).toBe(false);
+    expect(notForMine(['android', 'iphone'], {})).toBe(false);
+    expect(notForMine(['android', 'iphone'], {}, 'mac')).toBe(true);
+    expect(notForMine(undefined, { computer: 'windows' })).toBe(false);
   });
 });

@@ -1,0 +1,29 @@
+# The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
+check:
+  - question: You find a locked phone in the street. How do you reach the owner?
+    answers:
+      - text: I press “Emergency” and call their close person.
+        right: true
+        why: If the owner added a close person, they show without the code. That is the fastest way back.
+      - text: I try to guess the phone’s code.
+        why: You won’t guess it, and the phone may lock for even longer. “Emergency” works without the code.
+      - text: I leave the phone where I found it.
+        why: 'The owner may never find it. Press “Emergency”: their close person may be there.'
+  - question: Who can see the close person’s number on your locked screen?
+    answers:
+      - text: Anyone holding your phone.
+        right: true
+        why: So add only someone whose number you don’t mind a stranger seeing.
+      - text: Only ambulance medics.
+        why: Anyone can press “Emergency”, a passer-by who found the phone too.
+      - text: Only you, after typing your code.
+        why: The point is that others see it without your code. The code stays secret.
+  - question: Whom is it best to add as your close person?
+    answers:
+      - text: Someone close who would answer.
+        right: true
+        why: For example, your spouse, your child or a neighbour. What matters is that they answer.
+      - text: Your bank’s helpline number.
+        why: Your bank won’t help in an accident. Add a person close to you.
+      - text: The emergency services’ short number.
+        why: The phone can already call it. Here you need a person who knows you.
