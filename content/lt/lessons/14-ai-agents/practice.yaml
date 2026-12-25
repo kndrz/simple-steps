@@ -32,7 +32,7 @@ check:
       src: media/shared/ai-basics/agent-trick.svg
       alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento žymeklį. Šalia – įspėjamasis trikampis.
     answers:
-      - text: Spaudžiu sustabdymo mygtuką – kvadratą. Tada patikrinu, ką jis padarė.
+      - text: Spaudžiu kvadratėlį, kuris sustabdo, tada tikrinu, ką jis padarė.
         right: true
         why: Kas jau padaryta, liks. Todėl pirma sustabdykite, tada žiūrėkite.
       - text: Leidžiu baigti. Jis žino kelią.
