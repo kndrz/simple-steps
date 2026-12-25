@@ -4,11 +4,11 @@
 check:
   - question: Kurį klausimą DI supras geriausiai?
     answers:
-      - text: Vakarienė
-        why: Iš vieno žodžio DI nesupras, ko norite. Parašykite visą klausimą.
       - text: Ką pagaminti keturiems iš bulvių, svogūnų ir kiaušinių?
         right: true
         why: Aišku, ko klausiate, kiek bus žmonių ir ką turite. Taip klaustumėte ir žmogaus.
+      - text: Vakarienė
+        why: Iš vieno žodžio DI nesupras, ko norite. Parašykite visą klausimą.
       - text: Padėk
         why: DI nežino, kuo padėti. Parašykite, ko reikia.
   - question: Atsakymas ilgas ir painus. Ką darote?
@@ -16,17 +16,19 @@ check:
       src: media/shared/chatgpt/phone-answer.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
     answers:
+      - text: Uždarau. DI ne man.
+        why: Pirmas atsakymas – dar ne paskutinis. Paprašykite paaiškinti paprasčiau.
       - text: Ten pat parašau „Paaiškink paprasčiau“.
         right: true
         why: DI prisimena pokalbį. Paprašykite, ir jis paaiškins kitaip.
-      - text: Uždarau. DI ne man.
-        why: Pirmas atsakymas – dar ne paskutinis. Paprašykite paaiškinti paprasčiau.
       - text: Ieškau specialios komandos.
         why: Specialių komandų nėra. Rašykite paprastais žodžiais.
   - question: Klausiate DI, kiek tablečių išgerti. DI atsako labai užtikrintai. Ką darote?
     answers:
+      - text: Geriu tiek, kiek parašyta.
+        why: Užtikrintas tonas dar nereiškia, kad atsakymas teisingas.
       - text: Pasitikslinu vaistinėje.
         right: true
         why: DI kartais klysta, nors kalba užtikrintai. Apie vaistus klauskite vaistininko ar gydytojo.
-      - text: Geriu tiek, kiek parašyta.
-        why: Užtikrintas tonas dar nereiškia, kad atsakymas teisingas.
+      - text: 'Paklausiu DI dar kartą: „Ar tikrai?“'
+        why: DI gali tiesiog sutikti su jumis. Apie vaistus klauskite vaistininko ar gydytojo.

@@ -32,8 +32,9 @@
 # - Šiukšliadėžė saugyklos puslapyje (5 žingsnis, „Android“): storage_trash „Šiukšliadėžė“,
 #   storage_trash_dialog_title „Išvalyti šiukšliadėžę?“, storage_trash_dialog_confirm „Išvalyti šiukšliadėžę“
 #   (tas pats values-lt/strings.xml). „Samsung“: „Settings > Device care > Storage management > Recycle bin“
-#   (tas pats „Samsung“ puslapis apie šiukšliadėžę); lietuviškas „Samsung“ žodis nepatikrintas, todėl patarimas
-#   tokį telefoną mini paprastais žodžiais. Kai kuriuose telefonuose eilutė atveria ne langą, o ištrintų failų
+#   (tas pats „Samsung“ puslapis apie šiukšliadėžę); lietuviškai – „Šiukšlinė“
+#   (https://www.samsung.com/lt/support/apps-services/atnaujinta-mano-failu-siukslines-funkcija-galaxy-irenginiuose-kuriuose-idiegta-one-ui-6,
+#   „One UI 6“, 2024-01-22; docs/ui-labels.md), todėl patarimas jį įvardija. Kai kuriuose telefonuose eilutė atveria ne langą, o ištrintų failų
 #   sąrašą: ir tai sako patarimas.
 # - „iPhone“ (5 žingsnis): albumas „Recently Deleted“ yra „Collections“ apačioje („Scroll down, then tap the
 #   Recently Deleted album under Utilities“), atrakinamas „Face ID“ arba „Touch ID“; iš jo ištrinti įrašai
@@ -167,7 +168,7 @@ steps:
       alt: 'Du „Android“ telefonai. Kairėje 1 – saugyklos sąraše apibrėžta apatinė eilutė su šiukšliadėže. Dešinėje virš pritemusio puslapio atsivėręs langas: 2 – apibrėžtas dešinysis jo mygtukas.'
       marked: [Šiukšliadėžė, Išvalyti šiukšliadėžę]
       unmarked: {Nustatymai: earlier, Saugykla: earlier}
-    tip: 'Vietos jau užtenka? Šį žingsnį praleiskite: įrašai paprastai dings patys po 30 dienų. Atsivėrė ištrintų failų sąrašas? Pažymėkite visus ir ištrinkite.'
+    tip: 'Vietos jau užtenka? Šį žingsnį praleiskite: įrašai paprastai dings patys po 30 dienų. Atsivėrė ištrintų failų sąrašas? Pažymėkite visus ir ištrinkite. „Samsung“ telefone ši eilutė vadinasi „Šiukšlinė“.'
   - title: Ištuštinkite šiukšliadėžę
     kind: do
     only: [iphone]
