@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 79 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame telefone.
+check:
+  - question: Meistras kalba tik kita kalba, kurios nemokate. Ką darote?
+    answers:
+      - text: Kalbu garsiau ir lėčiau lietuviškai.
+        why: Garsiau nepadės, jei kalbos nemoka. Atidarykite vertimo programėlę.
+      - text: Atidarau pokalbį vertimo programėlėje.
+        right: true
+        why: Pasirinkite abi kalbas ir kalbėkite pakaitomis.
+      - text: Rodau rankomis ir tikiuosi, kad supras.
+        why: Rankomis galima, bet lengva nesusikalbėti. Telefonas išvers.
+  - question: Telefonas išvertė, bet pašnekovas neišgirdo. Ką darote?
+    answers:
+      - text: Pasakau viską iš naujo.
+        why: Galima, bet greičiau paspausti tekstą – telefonas pakartos.
+      - text: Paspaudžiu išverstą tekstą.
+        right: true
+        why: Telefonas pasakys vertimą dar kartą.
+      - text: Uždarau programėlę.
+        why: Tada pokalbis nutrūks. Paspauskite tekstą – išgirsite dar kartą.
+  - question: Gydytojas užsienyje aiškina, kaip vartoti vaistus. Ką darote?
+    answers:
+      - text: Pasitikiu tik programėle – ji neklysta.
+        why: Programėlė gali suklysti. Svarbiems dalykams paprašykite vertėjo.
+      - text: Paprašau tikro vertėjo.
+        right: true
+        why: Vaistams ir sutartims tikslumas svarbiausias. Vertėjo nėra? Paprašykite užrašyti ir pasitikslinkite vaistinėje.
+      - text: Linkčioju, o vėliau paskaitysiu internete.
+        why: Internete rasite ne savo dozę. Paprašykite vertėjo.
