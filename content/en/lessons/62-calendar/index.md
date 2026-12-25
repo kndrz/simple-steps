@@ -18,7 +18,7 @@ status: published
 order: 113
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "3b707508cb6d", practice: "c3237b186a24"}
+translatedFrom: {lang: lt, source: "8bea26d0eefe", practice: "c3237b186a24"}
 title: Put an appointment in your phone's calendar
 summary: A doctor's appointment, or a tradesperson coming round? Put it in the calendar, and the phone reminds you in good time.
 minutes: 4
@@ -63,7 +63,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Open the Calendar app. In the top right, press the plus sign (1). Type what it is, for example “Doctor” (2).
+    text: Open the Calendar app. Press the plus sign (1). It's in the top right or at the bottom of the screen. Type what it is, for example “Doctor” (2).
     image:
       src: media/shared/calendar/calendar-open-iphone.svg
       alt: 'Two iPhone screens. 1: in the day calendar, the red plus sign in the top right is ringed. 2: in the new event form, the title field is ringed.'
