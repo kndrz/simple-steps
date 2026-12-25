@@ -60,6 +60,21 @@ html.has-bottom-keys {
 .player.is-picture-up {
   grid-template-areas: 'head' 'media' 'say' 'body' 'nav';
 }
+/* A phone: the picture and the step's words wait unseen until src/scripts/fit.ts has placed the
+   picture (is-fitted), so neither jumps after the learner has started reading (review of the player
+   round). Only with JavaScript on (data-js, public/frame-guard.js); shown anyway after 1.5 s should
+   the script never run. */
+@media (max-width: 39.99em) {
+  html[data-js] .player.has-media:not(.is-fitted) :is(.player-say, [data-fit-media]) {
+    opacity: 0;
+    animation: fit-late 0s 1.5s forwards;
+  }
+}
+@keyframes fit-late {
+  to {
+    opacity: 1;
+  }
+}
 /* A wrapper for reading order only: its parts are the grid's own (wide screens: picture left, title right). */
 .player-top {
   display: contents;

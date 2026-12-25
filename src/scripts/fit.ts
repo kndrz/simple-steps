@@ -519,6 +519,7 @@ export function initFit() {
   };
 
   refit();
+  player?.classList.add('is-fitted');
   void document.fonts?.ready.then(() => refit());
   // The text made bigger or smaller while the step is open (the browser's text size, a reader's
   // own style sheet): the step may change its columns, and no resize comes. A probe 1rem wide,

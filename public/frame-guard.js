@@ -7,6 +7,8 @@ if (window.top !== window.self) document.documentElement.style.display = 'none';
 // Before the first paint: was the come-back card ("Keep this lesson open, then come back here.")
 // closed on this device? player.css shows the card from the start unless it was, so it no longer
 // pushes the step down when src/scripts/come-back.ts shows it (a layout shift of 0.2 on a phone).
+// The step's picture waits unseen on a phone until src/scripts/fit.ts has placed it (player.css).
+document.documentElement.dataset.js = '';
 try {
   const root = document.documentElement;
   // A computer, as src/scripts/open-link.ts › familyOf tells: a phone task's card (data-phone-task,
