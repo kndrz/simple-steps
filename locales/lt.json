@@ -348,7 +348,7 @@
     "openKey": "Atidaryti „{name}“",
     "shotOn": {
       "android": "„Android“: vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.",
-      "iphone": "„iPhone“: vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.",
+      "iphone": "„iPhone“: vienu metu paspauskite šoninį ir garsumo didinimo mygtukus. „iPad“: viršutinį ir bet kurį garsumo mygtuką.",
       "computer": "Kompiuteryje vienu metu paspauskite klavišus. „Windows“: „Windows“ klavišą, „Shift“ ir „S“. „Mac“: „Control“, „Shift“, „Cmd“ ir „3“. „Chromebook“: „Ctrl“ ir langų rodymo klavišą."
     },
     "addOn": {

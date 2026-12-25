@@ -348,7 +348,7 @@
     "openKey": "Open {name}",
     "shotOn": {
       "android": "Android: press the power and volume down buttons at the same time.",
-      "iphone": "iPhone: press the side and volume up buttons at the same time.",
+      "iphone": "iPhone: press the side and volume up buttons at the same time. iPad: the top button and either volume button.",
       "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3. Chromebook: Ctrl and the show windows key."
     },
     "addOn": {
