@@ -170,7 +170,9 @@ test.describe('keyboard only', () => {
           await expect(copy).toBeFocused();
           await expect(copy).toHaveAccessibleName(new RegExp(`^(\\d\\. )?${t('prompt.copied')}$`));
           // The Copy key leaves out the word joiner that keeps "Wi-Fi" whole (src/lib/hyphens.ts).
-          expect(await page.evaluate(() => navigator.clipboard.readText())).toBe((await words.textContent())?.replaceAll('\u2060', '').trim());
+          expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+            (await words.textContent())?.replaceAll('\u2060', '').trim(),
+          );
           const open = page.locator('.player-say [data-open]');
           await page.keyboard.press('Tab');
           if (await open.count()) await expect(open).toBeFocused();
