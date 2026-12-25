@@ -29,7 +29,7 @@ uses: [find-way]
 platforms: [android, iphone]
 sensitive: true
 short:
-  - „Android“ telefone atidarykite „Google Žemėlapiai“, „iPhone“ – „Lokatorius“.
+  - „Android“ telefone atidarykite programėlę „Google Žemėlapiai“, „iPhone“ – „Lokatorius“.
   - Pradėkite vietos bendrinimą ir pasirinkite artimą žmogų.
   - Pasirinkite, kiek laiko rodyti, pavyzdžiui, valandą.
   - Vietą rodykite tik tiems, kuriais pasitikite. Nebereikia? Sustabdykite.
@@ -38,7 +38,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Google Žemėlapiai“. Viršuje dešinėje paspauskite savo apvalią nuotrauką ar raidę (1). Tada paspauskite **Vietovės bendrinimas** (2) ir **Naujas bendrinimas**.
+    text: Atidarykite programėlę „Google Žemėlapiai“. Viršuje dešinėje paspauskite savo apvalią nuotrauką ar raidę (1). Tada paspauskite **Vietovės bendrinimas** (2) ir **Naujas bendrinimas**.
     image:
       src: media/shared/basics/loc-open-android.svg
       alt: 'Du „Android“ telefonai. 1 – žemėlapio viršuje dešinėje apibrėžta apvali nuotrauka. 2 – atsivėrusiame sąraše apibrėžta eilutė su vietos smeigtuku.'
