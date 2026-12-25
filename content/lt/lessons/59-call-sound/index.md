@@ -13,7 +13,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/callsound/*.svg).
 id: 59-call-sound
 status: published
-order: 112
+order: 109
 group: device
 reviewed: 2026-12-25
 title: Prastai girdite pašnekovą? Pagarsinkite

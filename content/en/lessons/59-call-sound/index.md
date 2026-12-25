@@ -12,7 +12,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/callsound/*.svg).
 id: 59-call-sound
 status: published
-order: 112
+order: 109
 group: device
 reviewed: 2026-12-25
 translatedFrom: {lang: lt, source: "c0e2eba7fb23", practice: "a82889fcd58b"}
