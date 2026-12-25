@@ -162,6 +162,7 @@
     "detourDone": "Back to step {n}",
     "detourBackShort": "Back to your lesson",
     "detourHome": "You are back. Now, in this step, use what you just learned.",
+    "detourHomeHelp": "You are back. Take a screenshot where you got stuck, then press “{stuck}” at the top again.",
     "detourBack": "Back to step {n}: {title}",
     "nextLesson": "Next lesson: {title}",
     "backToLessons": "Back to all lessons",
