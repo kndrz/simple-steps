@@ -12,7 +12,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/return/*.svg). No shop is named.
 id: 64-return-online
 status: published
-translatedFrom: {lang: lt, source: "05984100fc9e", practice: "0dda6baafdfd"}
+translatedFrom: {lang: lt, source: "c535ad793c01", practice: "0dda6baafdfd"}
 countryChecked: [short 4, step 1 tip, step 3 tip, step 4 tip]
 order: 262
 group: life
@@ -26,7 +26,7 @@ teaches: [return-online]
 skills: {return-online: Return something bought online}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - On the shop's website, open your orders and press the return key next to the item.
+  - On the shop's website, open your orders and press the return button next to the item.
   - Fill in the return form and keep the confirmation email.
   - Pack the item, stick on the return label and send it. Keep the receipt.
   - In many countries you can return something bought online within a set number of days, without a reason. The shop's returns page says how many.
@@ -39,7 +39,7 @@ country:
 steps:
   - title: Why it helps
     kind: read
-    text: Wrong size, or you changed your mind? Something bought online can often be sent back for your money. It takes a few minutes and one parcel.
+    text: Wrong size, or you changed your mind? Something bought online can often be sent back for your money. It takes a few minutes and one parcel. Nothing to return right now? Read the steps through; come back when you need it.
     image:
       src: media/shared/return/return-idea.svg
       alt: 'A box with a label goes back to a shop, and money comes back from the shop.'
@@ -48,25 +48,25 @@ steps:
     kind: do
     away: true
     text: |
-      On the shop's website, open your orders. Next to the item, press the return key (1). The return form opens.
+      On the shop's website, open your orders. Next to the item, press the return button (1). The return form opens.
     image:
       src: media/shared/return/return-order.svg
-      alt: 'Two phones. 1: in the list of orders, the key under the first item is outlined. Then a return form with three choices.'
-    tip: No key? At the bottom of the shop's page, open the returns policy. It says who to tell and how.
+      alt: 'Two phones. 1: in the list of orders, the button under the first item is outlined. Then a return form with three choices.'
+    tip: No button? At the bottom of the shop's page, open the returns policy. It says who to tell and how.
   - title: Fill in the form
     kind: do
     away: true
     text: |
-      Tick the item, choose a reason and how you will send it. Press the send key (1). You get an email with a confirmation and often a label: keep it.
+      Tick the item, choose a reason and how you will send it. Then press the button at the bottom, such as “Submit” (1). You get an email with a confirmation and often a label. Keep the email.
     image:
       src: media/shared/return/return-form.svg
-      alt: 'Two phones. In the form, the item and the first choice are ticked. 1: the blue key at the bottom is outlined. Then an email with a green tick and a barcode.'
+      alt: 'Two phones. In the form, the item and the first choice are ticked. 1: the blue button at the bottom is outlined. Then an email with a green tick and a barcode.'
     tip: Tell the shop in writing; sending the item back alone may not be enough. No form? Send an email saying you are returning it.
   - title: Send the item
     kind: do
     away: none
     text: |
-      Pack the item. Stick on the return label (1) or write the code from the email. Take it to a parcel locker or the post office, and keep the receipt.
+      Pack the item. Print the label and stick it on (1). No printer? The code in the email is often enough. Take the parcel to a parcel locker or the post office. Type the code on the locker's screen or show it at the counter. Keep the receipt.
     image:
       src: media/shared/return/return-send.svg
       alt: 'A box with an outlined barcode label (1) and a receipt beside it. An arrow leads to a parcel locker with an open door.'
