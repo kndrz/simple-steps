@@ -38,11 +38,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite nustatymus. Viršuje paspauskite didinamąjį stiklą (1), parašykite „Duomenų naudojimas“ ir atidarykite pirmąją eilutę (2).
+    text: Atidarykite nustatymus. Viršuje paspauskite didinamąjį stiklą (1), parašykite „Duomenų naudojimas“ ir atidarykite pirmąją eilutę (2). „Samsung“ telefone dar paspauskite „Mobiliųjų duomenų naudojimas“.
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodžius, apibrėžta pirmoji rasta eilutė.'
-    tip: Neradote? Ieškokite skiltyje „Ryšiai“. Telefonas anglų kalba? Ieškokite „Data usage“.
+    tip: „Samsung“ telefone – „Ryšiai“ › „Duomenų naudojimas“ › „Mobiliųjų duomenų naudojimas“. Kituose telefonuose – „Tinklas ir internetas“. Telefonas anglų kalba? Ieškokite „Data usage“.
   - title: Atidarykite duomenų naudojimą
     kind: do
     only: [iphone]
@@ -59,16 +59,16 @@ steps:
     image:
       src: media/shared/data/data-usage.svg
       alt: 'Telefonas su duomenų naudojimu. 1 – viršuje apibrėžtas skaičius su juosta. 2 – apibrėžta pirmoji programėlė sąraše.'
-    tip: Kiek duomenų turite plane, rasite operatoriaus programėlėje ar sąskaitoje. „iPhone“ skaičiuoja nuo paskutinio „Nustatyti statistikos duomenis iš naujo“ sąrašo apačioje. Tikslų mėnesio skaičių rodo operatoriaus programėlė.
+    tip: Kiek duomenų turite plane, rasite operatoriaus programėlėje ar sąskaitoje. „iPhone“ skaičiuoja nuo tada, kai paskutinį kartą paspaudėte „Nustatyti statistikos duomenis iš naujo“ (sąrašo apačioje). Tikslų mėnesio skaičių rodo operatoriaus programėlė.
   - title: Nusistatykite įspėjimą
     kind: do
     only: [android]
     away: true
-    text: Paspauskite krumpliaratį (1). Įjunkite „Nustatyti įspėjimą dėl duomenų“ (2) ir įrašykite kiek mažiau, nei turite plane.
+    text: Paspauskite krumpliaratį (1); jo nėra – eilutę „Įspėjimas dėl duomenų ir riba“. Įjunkite įspėjimą (2), paspauskite eilutę su skaičiumi ir įrašykite kiek mažiau, nei turite plane.
     image:
       src: media/shared/data/data-warn-android.svg
       alt: 'Du telefonai. 1 – viršuje dešinėje apibrėžtas krumpliaratis. 2 – kitame puslapyje apibrėžta eilutė su įjungtu žaliu jungikliu.'
-    warning: „Nustatyti duomenų limitą“ pasiekus ribą išjungia mobilųjį internetą visai – žinutės programėlėse nebeateis, kol neprisijungsite prie „Wi-Fi“.
+    warning: „Nustatyti duomenų limitą“ pasiekus ribą išjungia internetą visai, kol neprisijungsite prie „Wi-Fi“.
   - title: Išjunkite godžią programėlę
     kind: do
     only: [iphone]

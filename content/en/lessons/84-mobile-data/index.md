@@ -15,7 +15,7 @@
 # text is a bar.
 id: 84-mobile-data
 status: published
-translatedFrom: {lang: lt, source: "486de6e3fd20", practice: "02c0e0da5421"}
+translatedFrom: {lang: lt, source: "f4317a64907c", practice: "02c0e0da5421"}
 order: 312
 group: device
 reviewed: 2026-12-25
@@ -38,11 +38,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open Settings. At the top, press the magnifying glass (1), type “Data usage” and open the first line (2).
+    text: Open Settings. At the top, press the magnifying glass (1), type “Data usage” and open the first line (2). On a Samsung, then press “Mobile data usage”.
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Two Android phones. 1, at the top of Settings, the search box with a magnifying glass, outlined. 2, after typing, the first line found, outlined.'
-    tip: Nothing found? Look under “Connections” or “Network & internet”.
+    tip: On a Samsung, Connections › Data usage › Mobile data usage. On other phones, Network & internet.
   - title: Open data usage
     kind: do
     only: [iphone]
@@ -59,16 +59,16 @@ steps:
     image:
       src: media/shared/data/data-usage.svg
       alt: 'A phone with data usage. 1, at the top, a number with a bar, outlined. 2, the first app in the list, outlined.'
-    tip: How much data your plan has is in your provider's app or bill. An iPhone counts from the last “Reset Statistics” at the bottom of the list. Your provider's app shows the true month.
+    tip: How much data your plan has is in your provider's app or bill. An iPhone counts from the last time you pressed “Reset Statistics” (at the bottom of the list). Your provider's app shows the true month.
   - title: Set a warning
     kind: do
     only: [android]
     away: true
-    text: Press the gear (1). Turn on “Set data warning” (2) and type a little less than your plan has.
+    text: Press the gear (1); no gear? Press “Data warning & limit”. Turn on the warning (2), press the line with the number and type a little less than your plan has.
     image:
       src: media/shared/data/data-warn-android.svg
       alt: 'Two phones. 1, at the top right, the gear, outlined. 2, on the next page, a line with a green switch turned on, outlined.'
-    warning: “Set data limit” turns mobile internet off completely at the limit; chat messages stop coming until you join Wi-Fi.
+    warning: “Set data limit” turns the internet off completely at the limit, until you join Wi-Fi.
   - title: Turn off a hungry app
     kind: do
     only: [iphone]
