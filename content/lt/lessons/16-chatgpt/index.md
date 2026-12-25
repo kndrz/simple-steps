@@ -87,7 +87,7 @@ steps:
     text: |
       Laukelyje spauskite mikrofoną (1) ir pasakykite klausimą. Pavyzdžiui: „Kaip iškepti obuolių pyragą be cukraus?“
 
-      Spauskite kvadratėlį (2), pataisykite neteisingą žodį, tada rodyklę.
+      Spauskite kvadratėlį (2), pataisykite neteisingą žodį, tada siuntimo rodyklę.
     image:
       src: media/shared/chatgpt/voice.svg
       alt: Du „ChatGPT“ teksto laukeliai. Viršutiniame 1 žymi mikrofoną. Apatiniame, kol kalbate, banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
