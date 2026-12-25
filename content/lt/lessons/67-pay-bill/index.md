@@ -39,7 +39,7 @@ short:
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   short 4: 'how a payment is confirmed: Smart-ID PIN2 or the bank app''s code'
-  step 1 tip: 'what an account number looks like here (LT and 20 characters) and the payment code on household bills'
+  step 1 tip: what an account number looks like here and the payment code on household bills
   step 4 tip: 'how a payment is confirmed: Smart-ID PIN2 or the bank app''s code'
 steps:
   - title: Ko reikės
