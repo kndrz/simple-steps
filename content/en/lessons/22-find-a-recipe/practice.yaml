@@ -27,10 +27,10 @@ check:
         why: Search helps. Skip the label “Sponsored”, and the second result is the clinic’s own website.
   - question: You opened a recipe, but it has eggs in it. What do you do?
     answers:
-      - text: Go back and open another result.
+      - text: I go back and open another result.
         right: true
         why: The list of results stays. The next recipe is one press away.
-      - text: Type the whole search again.
+      - text: I type the whole search again.
         why: 'No need. The list is still there: just go back.'
-      - text: Close the browser. There are no recipes without eggs.
+      - text: I close the browser. There are no recipes without eggs.
         why: 'There are. This one just did not fit: go back and open another.'
