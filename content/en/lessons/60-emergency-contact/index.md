@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/emergency/*.svg).
 id: 60-emergency-contact
 status: published
-translatedFrom: {lang: lt, source: "c239471955b4", practice: "a594407b0ce0"}
+translatedFrom: {lang: lt, source: "9ee1913339b2", practice: "a594407b0ce0"}
 unverified: the phone menu names come from help pages, not from a real screen
 order: 285
 group: safe
@@ -108,21 +108,21 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Don’t dial anything. Lock the phone and swipe up. Press “Emergency call” (1), then the green dial-pad sign. You see your close person (2)? That’s it.
+    text: Don’t dial anything. On the locked screen, swipe up. Press “Emergency call” (1), then the green dial-pad sign. You see your close person (2)?
     image:
       src: media/shared/emergency/lock-emergency.svg
       alt: 'Two phones. Left, the locked screen with a keypad for the code; 1: the button at the bottom, circled. Right, the emergency information; 2: the line at the top with a person sign and a heart, circled.'
-    warning: Called by mistake? Say it was a mistake.
+    warning: Called? Say it was a mistake.
     tip: 'On other phones: “Emergency”, then “View emergency info”.'
   - title: Check it
     kind: do
     only: [iphone]
     away: true
-    text: Don’t dial anything. Lock the phone and swipe up. At the bottom, press “Emergency” (1), then “Medical ID”. You see your close person (2)? That’s it.
+    text: Don’t dial anything. On the locked screen, swipe up. At the bottom, press “Emergency” (1), then “Medical ID”. You see your close person (2)?
     image:
       src: media/shared/emergency/lock-emergency.svg
       alt: 'Two phones. Left, the locked screen with a keypad for the code; 1: the button at the bottom, circled. Right, the emergency information; 2: the line at the top with a person sign and a heart, circled.'
-    warning: Called by mistake? Say it was a mistake.
+    warning: Called? Say it was a mistake.
     tip: A phone with a button at the bottom? Press it instead of swiping.
 ---
 In the same place you can add allergies or medicines. Anyone who presses “Emergency” sees them, medics too.
