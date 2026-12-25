@@ -12,6 +12,7 @@ forks should read **Changed** and **Removed** before pulling).
   lesson's card (`#lesson-<id>`), not at the top of a list many screens long.
 - Once a lesson is begun, the lists of lessons start with "Next for you: <lesson>", a link down to its card; opened at
   a card, the list shows its "Continue" key whole, also on a short phone. Forks: translate `lessons.jumpNext`.
+- The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
@@ -109,6 +110,11 @@ forks should read **Changed** and **Removed** before pulling).
   shape has no Try it, so it fired on every new lesson (36, 37 and the rewrites).
 
 ### Changed
+- **Lesson 25: the copy step has a phone's and a computer's version**, each with its own picture and
+  the message to copy on the page; the computer's says to hold the mouse button and select it all.
+  On a step with both an example and a picture, the picture follows the words, so the step's order
+  stays on a phone's first screen. Step moves `2026-12-devices-25`, server migration
+  `1766801700_devices_25`.
 - **Lessons 4, 7, 9, 10, 13, 29 and 30: what a beginner's walk found before they went live.** The
   paste steps (7, 9, 10, 13, 30) show a computer's way beside the phone's, in a new wordless drawing
   `media/shared/chatgpt/paste-devices.svg` (the phone's paste menu, Ctrl and V on a keyboard).

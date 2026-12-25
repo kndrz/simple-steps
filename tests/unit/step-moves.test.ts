@@ -182,6 +182,15 @@ describe('step moves on a device saved before them', () => {
     expect(applyMoves(iphone, before).lessons['33-free-space']).toMatchObject({ seenSteps: [1, 3, 5, 7], doneSteps: [3, 5, 7] });
   });
 
+  it("lesson 25: a computer's copy step after the phones' (3); the later steps move one on, ticks with them", () => {
+    const before = STEP_MOVES.map((m) => m.id).filter((id) => id !== '2026-12-devices-25');
+    const data = progress({ '25-copy-paste': lesson([1, 2, 3, 4, 5, 6], [3, 5]) });
+    expect(applyMoves(data, before).lessons['25-copy-paste']).toMatchObject({
+      seenSteps: [1, 2, 4, 5, 6, 7],
+      doneSteps: [4, 6],
+    });
+  });
+
   it('never move twice: a second read changes nothing', () => {
     const storage = oldDevice({ a: oldLessons() });
     new LocalProgressStore('site', storage).get();
