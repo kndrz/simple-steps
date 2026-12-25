@@ -4,12 +4,12 @@
 check:
   - question: Gavote laišką angliškai iš užsienio įmonės. Nieko nesuprantate. Ką darote?
     answers:
-      - text: Nufotografuoju visą lapą ir paprašau DI išversti ir paaiškinti.
+      - text: Nufotografuoju lapą ir prašau DI išversti bei paaiškinti.
         right: true
         why: Per minutę lietuviškai sužinosite, ko iš jūsų nori įmonė.
-      - text: Išmetu. Tikriausiai reklama.
+      - text: Išmetu. Tikriausiai tai kokia nors reklama.
         why: Gal ir reklama, o gal svarbus laiškas. Pirma sužinokite, kas parašyta.
-      - text: Laukiu, kol kas nors išvers.
+      - text: Laukiu, kol kas nors iš artimųjų išvers.
         why: Nereikia laukti. DI išvers dabar pat.
   - question: Vertime parašyta „5 dienas“, o ant pakuotės matote skaičių 3. Kuo pasitikite?
     answers:

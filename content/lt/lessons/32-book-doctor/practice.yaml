@@ -19,7 +19,7 @@ check:
     answers:
       - text: Registruojuosi vis tiek.
         why: Eilutė sako, kad šiam vizitui reikia siuntimo. Jį išrašo šeimos gydytojas.
-      - text: Ieškau eilutės „Be siuntimo“ arba pirmiausia gaunu siuntimą.
+      - text: Ieškau eilutės „Be siuntimo“ arba gaunu siuntimą.
         right: true
         why: „Su siuntimu“ reiškia, kad šiam vizitui reikia gydytojo siuntimo.
       - text: Uždarau svetainę. Internetu neišeis.

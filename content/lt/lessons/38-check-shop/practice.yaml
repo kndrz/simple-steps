@@ -24,7 +24,7 @@ check:
     answers:
       - text: Perku. Atsiliepimai puikūs.
         why: Savo puslapyje parduotuvė gali parašyti ką nori. Žiūrėkite kitas svetaines.
-      - text: Paklausiu DI, o jei abejosiu – pirksiu kitur.
+      - text: Paklausiu DI. Jei abejoju – perku kitur.
         right: true
         why: Nieko nerasti kitur – taip pat ženklas. Tą pačią prekę dažnai rasite kitoje parduotuvėje.
       - text: Sumoku pavedimu, taip saugiau.

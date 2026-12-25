@@ -411,7 +411,8 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
  * Clarity round 7 wrote each task of lesson 23 once for phones (the old step: its number and tick)
  * and once for computers (step moves 2026-12-clear-23), so a lesson finished on a computer before
  * that showed "Reached the end" on the computer's pages. Row 2026-12-twins-23 copies the old ticks
- * to the computer's versions (src/lib/progress/moves.ts).
+ * to the computer's versions (src/lib/progress/moves.ts). Row 2026-12-devices-23 then gives a Mac
+ * and a Chromebook their own "open a place to type" steps (6, 7), each with the old tick of step 5.
  */
 test('a lesson finished on a computer before it had a computer’s own steps is finished on the computer’s end page', async ({ page }) => {
   // A card printed with round 7's rows (m15): steps 1-4, 6 and 8 seen, tasks 1, 4, 6 and 8 ticked, finished.
@@ -421,7 +422,7 @@ test('a lesson finished on a computer before it had a computer’s own steps is 
   const response = await page.goto('lessons/23-type-text/windows/done/');
   test.skip(response?.status() !== 200, 'this site has no lesson 23 with steps of its own for a computer');
   await expect(page.locator('main[data-finished]')).toHaveAttribute('data-state', 'finished');
-  expect((await deviceProgress(page))['23-type-text'].doneSteps).toEqual([1, 4, 5, 6, 7, 8, 9]);
+  expect((await deviceProgress(page))['23-type-text'].doneSteps).toEqual([1, 4, 5, 6, 7, 8, 9, 10, 11]);
 });
 
 // The 2026-12-21 recheck: a card left open in another tab printed 0 of 5 after a tick.

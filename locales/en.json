@@ -314,11 +314,14 @@
     "person": "Or ask a person",
     "inStep": "In this step",
     "askAi": "Still not clear? Ask AI",
+    "askNoShot": "The screenshot will not work? AI can help without one. Copy this question.",
+    "openAiNoShot": "Open {name}, paste the question and send it. AI will ask which phone or computer you have.",
+    "askTextNoShot": "I am learning to take a screenshot, but it does not work. Ask me which phone or computer I have, then tell me one step at a time, in plain words.",
     "openKey": "Open {name}",
     "shotOn": {
       "android": "Android: press the power and volume down buttons at the same time.",
       "iphone": "iPhone: press the side and volume up buttons at the same time.",
-      "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3."
+      "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3. Chromebook: Ctrl and the show windows key."
     }
   },
   "explain": {
