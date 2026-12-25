@@ -113,6 +113,7 @@ the windows say them in your language:
 |---|---|---|---|
 | `computerWords` | what names a computer or what is done on one, so a paragraph that gives a computer's own route reads as one (rule `mark-on`, `unmarked: device`) | computer, mouse, ctrl | kompiuter\*, pele, ctrl … |
 | `hardWords` | phrases beginners of your language misread, each with plainer words after `=` | by default = unless you change it, above all = most important … | jungiatės = prisijungiate |
+| `avoidWords` | words your style guide (`docs/style/<lang>.md`) replaced, each with the word to write after `=`: a lesson that uses one fails (rule `glossary`); a label in bold is left alone | tap = press, toggle = switch … | atverk\* = atidarykite, ženkliuk\* = piktograma … |
 | `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language; a key pressed on the way to it in the same window follows after `+` (the line under the Open key then names it too: `open.cookiesVia`) | google.com = Reject all, gemini.google.com = Reject all + Read more … | google.com = Atmesti viską … |
 | `offWords` | what tells to switch something off or untick it | switch off, turn off, untick … | išjunk\*, nuimkite varnel\* … |
 | `phoneWords` | what names a phone, so a paragraph that gives a phone's own route reads as one (rule `mark-on`, `unmarked: device`; computer words and the device names count too) | phone, phones … | telefon\* |

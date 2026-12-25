@@ -149,13 +149,9 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    [LEGAL-CHECKLIST.md](LEGAL-CHECKLIST.md), then set `status: published` on each.
 3. **Lessons:** translate one, `npm run lessons:check -- --lang es`, set `status: published`
    ([LESSONS.md](LESSONS.md)). Rewrite, don't just translate, the country-specific parts: every
-   place a lesson lists under **`country:`** (lessons 4, 9, 11, 12, 15, 21, 29, 30, 32, 38, 63, 64, 65, 67 and 74:
-   whose name scammers use, where to report a scam, who answers questions about invoices, free legal
-   advice, which sign-in codes never go into a chat, the app people log in to
-   their bank with and its two codes, the financial supervisor's list of warnings, the website that books
-   doctors' visits, from what age each AI app may be used, the apps to set up again on a new phone, the rules
-   for returning something bought online, where train and bus tickets are sold online; the
-   English template says it in general words, and `lessons:check` stops a published translation
+   place a lesson lists under **`country:`** (`npm run lessons:list -- country` prints each lesson, its places
+   and what each holds: whose name scammers use, where to report a scam, the website that books doctors'
+   visits and the like; the English template says it in general words, and `lessons:check` stops a published translation
    that keeps them word for word, or does not list each under `countryChecked:` once rewritten), the
    examples in lessons 8 to 12 a tradesperson in your country would recognise, the button names
    in lessons 16 to 19 (as the AI apps show them in your language), the cinema website of lesson 26
@@ -183,7 +179,7 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    ([LESSONS.md](LESSONS.md#levels-tracks-and-skills)).
 5. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
    other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
-   Lessons 1, 3, 16, 17, 18, 19, 20, 21, 39, 52, 53, 57, 58, 60, 63, 66, 67, 72, 74 and 76 carry `unverified:`: their button names come from help pages,
+   The lessons that `npm run lessons:list -- unverified` prints carry `unverified:`: their button names come from help pages,
    nobody signed up to write them. Check them on the real screen in your language and drop the line, or
    set `allowUnverified:` in `site.config.yaml` to your site's url (or `true`) to publish their
    steps with a note (`npm run setup` sets it to `false` for a new site; while it is, they show only
