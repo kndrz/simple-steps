@@ -95,7 +95,7 @@
     "levelJump": "Lygiai",
     "level": "Lygis: {level}",
     "devices": "Skirta: {devices}",
-    "learnFirst": "Prieš tai pravartu mokėti"
+    "learnFirst": "Pravartu jau mokėti"
   },
   "levels": {
     "title": "Pamokos pagal lygį",
@@ -346,9 +346,9 @@
     "comesBackOther": "Šią užduotį gausite dar kartą, tik su kitu pavyzdžiu.",
     "typeHere": "Rašykite čia",
     "enter": "Enter",
-    "hint": "Rodyti užuominą",
+    "hint": "Parodyti užuominą",
     "right": "Teisingai.",
-    "again": "Dar ne.",
+    "again": "Ne čia. Pabandykite dar kartą.",
     "close": "Beveik.",
     "holdLonger": "Palaikykite pirštą šiek tiek ilgiau, kol atsiras meniu.",
     "hintLabel": "Užuomina:",
