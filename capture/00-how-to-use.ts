@@ -71,7 +71,10 @@ export default async function capture(cap: Capture) {
   // words hidden. The whole screen, cut around the marks on a phone, started mid-sentence (round 17
   // and 18 walks). Half as tall as wide, so a phone's window around the marks stays 140px tall.
   await open(6);
-  const hide = await page.addStyleTag({ content: '.step-text, .player-media, .player-figure { visibility: hidden; }' });
+  // The page moves down, so the ring around the key is whole and sits in the middle.
+  const hide = await page.addStyleTag({
+    content: 'body { padding-top: 3.25rem !important; } .step-text, .player-media, .player-figure { visibility: hidden; }',
+  });
   await cap.shot(page, '6', [{ target: page.locator('[data-help-open]'), arrow: 'left' }], {
     scroll: false,
     area: { x: VIEWPORT.width / 2, y: 0, width: VIEWPORT.width / 2, height: VIEWPORT.width / 4 },
