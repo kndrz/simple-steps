@@ -12,7 +12,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/voice-*.svg).
 id: 70-voice-message
 status: published
-translatedFrom: {lang: lt, source: "2bda4694f1f6", practice: "a918d2e23e50"}
+translatedFrom: {lang: lt, source: "fe50578d8319", practice: "78c78ad3cbe7"}
 order: 299
 group: device
 reviewed: 2026-12-25

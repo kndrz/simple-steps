@@ -3,13 +3,13 @@
 check:
   - question: Įrašinėdami suklydote ir nenorite to siųsti. Ką darote?
     answers:
-      - text: Nepaleisdamas nuslenku pirštu į kairę.
+      - text: Neatleidžiu piršto ir nuslenku į kairę.
         right: true
         why: Taip įrašas išsitrina ir niekur neiškeliauja.
       - text: Atleidžiu ir tikiuosi, kad neišsiųs.
         why: Atleidus žinutė išsiunčiama. Pirma nuslinkite pirštu į kairę.
       - text: Išjungiu telefono ekraną mygtuku.
-        why: Taip žinutė gali išsiųsti. Nuslinkite pirštu į kairę, kol laikote.
+        why: Taip žinutė gali išsisiųsti. Nuslinkite pirštu į kairę, kol laikote.
   - question: Norite papasakoti ilgą istoriją, o pirštas pavargsta laikyti. Ką darote?
     answers:
       - text: Įrašau kelias trumpas žinutes iš eilės.
@@ -18,7 +18,7 @@ check:
         right: true
         why: Spyna laiko įrašą už jus. Baigę paspauskite siuntimo rodyklę.
       - text: Laikau mikrofoną kita ranka.
-        why: Nereikia. Nuslinkite aukštyn iki spynos ir kalbėkite nelaikę.
+        why: Nereikia. Nuslinkite aukštyn iki spynos ir kalbėkite nelaikydami.
   - question: Vaikas atsiuntė žinutę su garso bangelėmis. Kaip ją išklausyti?
     answers:
       - text: Paskambinu ir paprašau perskaityti.

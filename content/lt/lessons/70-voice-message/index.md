@@ -17,7 +17,7 @@ group: device
 reviewed: 2026-12-25
 unverified: "Pokalbių programėlių ekranai nubraižyti bendrai, ne pagal vieną programėlę; nė vienos programėlės eiga nematyta tikrame telefone – remiamasi „Viber“ ir „WhatsApp“ pagalbos puslapiais"
 title: Nusiųskite balso žinutę
-summary: Rašyti ilga? Pasakykite žinutę balsu – artimasis ją išklausys, kai jam patogu.
+summary: Rašyti ilgai? Pasakykite žinutę balsu – artimasis ją išklausys, kai jam patogu.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -25,15 +25,15 @@ teaches: [voice-message]
 skills: {voice-message: Nusiųsti balso žinutę pokalbių programėlėje}
 platforms: [android, iphone]
 short:
-  - Atverkite pokalbį „Viber“, „WhatsApp“ ar „Messenger“ programėlėje.
+  - Atidarykite pokalbį „Viber“, „WhatsApp“ ar „Messenger“ programėlėje.
   - Palaikykite mikrofoną laukelio gale ir kalbėkite.
   - Atleiskite – žinutė išsiųsta. Persigalvojote? Nepaleisdami nuslinkite pirštu į kairę.
-  - Ilga žinutė? Nuslinkite pirštu aukštyn iki spynos ir kalbėkite nelaikę.
+  - Ilga žinutė? Nuslinkite pirštu aukštyn iki spynos ir kalbėkite nelaikydami.
 steps:
   - title: Raskite mikrofoną
     kind: do
     away: true
-    text: Atverkite programėlę, kurioje rašote artimiesiems, ir pokalbį su žmogumi. Laukelio gale ar šalia jo raskite mikrofono ženklą (1).
+    text: Atidarykite programėlę, kurioje rašote artimiesiems, ir pokalbį su žmogumi. Laukelio gale ar šalia jo raskite mikrofono ženklą (1).
     image:
       src: media/shared/basics/voice-mic.svg
       alt: Pokalbis telefone. 1 – apačioje, laukelio gale, apibrėžtas mėlynas mygtukas su mikrofonu.
@@ -45,7 +45,7 @@ steps:
     image:
       src: media/shared/basics/voice-hold.svg
       alt: 'Du telefonai. 1 – pirštas laiko raudoną mikrofono mygtuką, kairėje – raudonas taškas ir rodyklė į kairę. 2 – pokalbyje apibrėžta mėlyna žinutė su garso bangelėmis.'
-    tip: Persigalvojote? Nepaleisdami nuslinkite pirštu į kairę – įrašas išsitrins. „Messenger“ įrašas prasideda vos paspaudus? Kalbėkite, tada paspauskite siuntimo rodyklę. Persigalvojote – paspauskite šiukšliadėžę.
+    tip: Persigalvojote? Nepaleisdami nuslinkite pirštu į kairę – įrašas išsitrins. „Messenger“ įrašas prasideda vos paspaudus? Kalbėkite, tada paspauskite siuntimo rodyklę. Persigalvojote? Paspauskite šiukšliadėžę.
   - title: Ilga žinutė – be rankų
     kind: do
     away: true
