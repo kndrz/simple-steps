@@ -28,7 +28,7 @@
 #   of Claude's own layout without its words (public/media/shared/claude/). Step 2's drawing (sign-in.svg)
 #   rings the key "Continue with Google". A person may replace
 #   them with real screenshots: capture/manual/ai-providers.md.
-translatedFrom: {lang: lt, source: "64944d38ad9b", practice: "42c49cb0d770"}
+translatedFrom: {lang: lt, source: "a95a7a10fc10", practice: "42c49cb0d770"}
 id: 18-claude
 status: published
 unverified: "the sign-in page and its cookie window were read live, signed out (2026-12-24); everything after Continue with Google (the phone number, the SMS code, Verify code) comes from Anthropic's help pages; nobody signed up to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
@@ -74,14 +74,14 @@ steps:
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      The buttons are in English. You need a mobile phone to get the code.
-    there: There, press **Continue with Google**, choose your account, add your number and the SMS code.
+      The buttons are in English. You need a mobile phone for the code. On a phone, do not press the card “Get the app”.
+    there: There, press **Continue with Google**, add your number and the SMS code, then **Verify code**.
     image:
       src: media/shared/claude/sign-in.svg
       alt: A browser window with claude.ai in the address bar. On the Claude sign-in page, the top button, for a Google account, is circled. Under it are a field for an email address and a dark button.
       marked: [Continue with Google]
-    tip: 'After typing the code, press **Verify code**. On an Android phone, a card “Get the app” sits above the form: do not press it. The phone number cannot be changed later. Read the code in the notification, without opening the message. No Google account? Type your email and press **Continue with email**.'
-  - title: Ask it yourself
+    tip: 'The phone number cannot be changed later. Read the code in the notification, without opening the message. No Google account? Type your email and press **Continue with email**.'
+  - title: Ask Claude
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
@@ -92,7 +92,15 @@ steps:
       src: media/shared/claude/send.svg
       alt: The Claude page with a question typed in the text field. In the lower right corner of the field, the button with an arrow is circled.
       marked: [arrow]
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). Have a real message in a language you do not read? Paste it instead of this one.'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
+  - title: Now your message
+    kind: do
+    text: |
+      Have a message you do not understand? Paste it into the same chat and ask AI to explain it. Share only the lines you need, without names, addresses or account numbers.
+    image:
+      src: media/shared/claude/send.svg
+      alt: The Claude page with a question typed in the text field. In the lower right corner of the field, the button with an arrow is circled.
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
 ---
 Everything here is free. Anthropic also sells paid plans: you do not need one.
 

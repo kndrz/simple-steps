@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 46 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys režimą įjungia savo telefone (2–5 žingsniai).
+check:
+  - question: Esate kelionėje, telefone liko 15 %, o vakare reikės paskambinti. Ką darote?
+    answers:
+      - text: Įjungiu tausojimo režimą.
+        right: true
+        why: Telefonas taupys energiją, ir jos užteks skambučiui.
+      - text: Žiūriu vaizdo įrašus, kol dar galiu.
+        why: Vaizdo įrašai ypač greitai iškrauna akumuliatorių. Pataupykite jį skambučiui.
+      - text: Išjungiu telefoną iki vakaro.
+        why: Tada niekas negalės jums prisiskambinti. Užtenka tausojimo režimo.
+  - question: Įjungus tausojimo režimą, kai kurios programėlės atsinaujina lėčiau. Ar kažkas sugedo?
+    answers:
+      - text: Taip, reikia nešti taisyti.
+        why: Niekas nesugedo. Taip telefonas taupo energiją.
+      - text: Ne, taip telefonas taupo energiją.
+        right: true
+        why: Niekas nesugedo, taip telefonas taupo energiją. Įkrovę telefoną, režimą galite išjungti.
+      - text: Taip, reikia ištrinti programėles.
+        why: Ištrinti nereikia. Tai tausojimo režimo darbas.
+  - question: Telefonas jau įkrautas iki galo. Ką daryti su tausojimo režimu?
+    answers:
+      - text: Nieko, jo išjungti negalima.
+        why: Galima. Išjunkite tą patį jungiklį.
+      - text: Ištrinu nustatymus.
+        why: To nereikia. Užtenka išjungti jungiklį.
+      - text: Išjungiu jį tuo pačiu jungikliu.
+        right: true
+        why: Telefonas vėl veiks visu pajėgumu.

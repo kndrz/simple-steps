@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "a4ffc63622c9", practice: "af6b32e6431a"}
+translatedFrom: {lang: lt, source: "2ca9f1ac08a3", practice: "af6b32e6431a"}
 countryChecked: [step 3 tip]
 order: 11
 group: work
@@ -60,7 +60,9 @@ steps:
       app: ChatGPT
       got:
         from: Contract
-        text: 4.2. The contract is made for 24 months. A customer who ends it early pays the fee for the remaining months. 4.3. When the term ends, the contract is extended for 12 months unless the customer gives written notice 30 days before.
+        text: |
+          4.2. The contract is made for 24 months. A customer who ends it early pays the fee for the remaining months.\
+          4.3. When the term ends, the contract is extended for 12 months unless the customer gives written notice 30 days before.
       turns:
         - me: What should I look out for before I sign?
         - ai: |
@@ -104,7 +106,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a photo of each page of the contract. Find each clause AI names on the paper.
+      Take a photo of every page of the contract. Then find each clause AI names on the paper.
       For a loan or a home contract, ask a lawyer too.
     prompt: What should I look out for before I sign? Give the numbers of the clauses.
     there: There, press **+** (1), then **Photos** (2), or on an iPhone **Photo Library** (3). Paste the question and press the arrow.

@@ -18,7 +18,7 @@ status: published
 order: 110
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "8e5920be0a4d", practice: "64d2d710fd57"}
+translatedFrom: {lang: lt, source: "cad9abbbdd00", practice: "64d2d710fd57"}
 title: Save a number with a name
 summary: Did the electrician or the clinic call? Save the number with a name, and next time you see who is calling.
 minutes: 3
@@ -90,4 +90,4 @@ steps:
       marked: [Done]
     tip: Write it the way you will search. Add the person's job to the name, and you find it faster.
 ---
-Next time this person calls, you see their name. You find the number in the calls list and in your contacts.
+A saved number shows a name when it calls, not digits. You also find it in your contacts.
