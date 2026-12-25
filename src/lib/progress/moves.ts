@@ -31,7 +31,7 @@
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
  * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
  * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows); lesson 28's row (both at once)
- * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; lessons 12 and 26 per device, 1766801200_devices_12_26; lesson 28 per phone, 1766801300_devices_28; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; lessons 33 and 35, 1766801500_walk_33_35; lesson 25's copy step per device, 1766801700_devices_25; lesson 23 per computer, the computer steps of lessons 5, 11 and 31, 1766801400_computer_steps; lesson 23 per computer, 1766801800_devices_23.
+ * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; lessons 12 and 26 per device, 1766801200_devices_12_26; lesson 28 per phone, 1766801300_devices_28; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; lessons 33 and 35, 1766801500_walk_33_35; lesson 25's copy step per device, 1766801700_devices_25; the computer steps of lessons 5, 11 and 31, 1766801400_computer_steps; batch 5's 1766800500_rework_batch5; lesson 23 per computer, 1766801800_devices_23.
  *
  * Pure: no storage, no clock.
  */
@@ -201,6 +201,13 @@ export const STEP_MOVES: readonly StepMove[] = [
       [5, 7],
     ],
   },
+  // Batch 5 (2026-12-24): lessons 01, 03, 16, 17, 18 and 19 rewritten whole.
+  { id: '2026-12-rework-01', lesson: '01-email', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3, 4, 5] },
+  { id: '2026-12-rework-03', lesson: '03-passwords', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [1, 2, 3] },
+  { id: '2026-12-rework-16', lesson: '16-chatgpt', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3, 4] },
+  { id: '2026-12-rework-17', lesson: '17-gemini', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3] },
+  { id: '2026-12-rework-18', lesson: '18-claude', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3] },
+  { id: '2026-12-rework-19', lesson: '19-copilot', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3] },
   // Lesson 23: the computer's "open a place to type" step was one for Windows, Mac and Chromebook, with
   // Windows' Start button first and the others in one line after it (computer walk, 2026-12-24). Windows keeps
   // the step (5); a Mac's (6) and a Chromebook's (7) come in after it, each with its own drawing. The old tick goes to both.
