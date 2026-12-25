@@ -12,7 +12,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/basics/silent-*.svg).
 id: 50-silent-mode
 status: published
-order: 118
+order: 113
 group: device
 reviewed: 2026-12-24
 translatedFrom: {lang: lt, source: "f50b9918706b", practice: "2030fe43cb8b"}
