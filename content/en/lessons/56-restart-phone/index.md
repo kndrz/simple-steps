@@ -76,6 +76,5 @@ steps:
       src: media/shared/restart/restart-on-iphone.svg
       alt: 'Two iPhone screens. 1: a dark phone, its side button ringed. 2: the number keys for the code are ringed.'
       marked: [side button, code]
-    tip: On an iPad, hold the top button.
 ---
 A restart helps even when nothing is stuck: once a week keeps the phone running smoothly. If the trouble comes back every day, check whether the phone has [free space](lesson:33-free-space).

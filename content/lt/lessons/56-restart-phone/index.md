@@ -78,6 +78,5 @@ steps:
       src: media/shared/restart/restart-on-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – tamsus telefonas, apibrėžtas šoninis mygtukas. 2 – apibrėžti skaičių mygtukai kodui.'
       marked: [šoninį mygtuką, kodą]
-    tip: „iPad“ planšetėje palaikykite viršutinį mygtuką.
 ---
 Verta paleisti iš naujo kartą per savaitę, net kai niekas neužstrigo: telefonas veiks sklandžiau. Jei bėda kartojasi kasdien, pažiūrėkite, ar telefone yra [laisvos vietos](lesson:33-free-space).
