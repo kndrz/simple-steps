@@ -57,12 +57,14 @@ steps:
     only: [iphone]
     away: true
     text: |
-      „iPhone“ klaviatūra lietuviškai balsu nerašo, todėl kalbėkite „ChatGPT“. Jo laukelyje paspauskite mikrofoną (1) ir pasakykite žinutę. Tada paspauskite kvadratėlį (2): žodžiai atsiras laukelyje. Nukopijuokite juos ir įklijuokite į žinutę.
+      „iPhone“ klaviatūra lietuviškai balsu nerašo – kalbėkite „ChatGPT“: jo laukelyje paspauskite mikrofoną, pasakykite žinutę, paspauskite kvadratėlį. Tekstą nukopijuokite į žinutę.
+
+      Kita kalba? Žinučių laukelyje paspauskite mikrofoną apačioje dešinėje (1). Žodžiai atsiras laukelyje (2).
     image:
-      src: media/lt/66-voice-typing/voice-iphone.svg
-      alt: Du „ChatGPT“ teksto laukeliai. Viršutiniame 1 žymi mikrofoną. Apatiniame, kol kalbate, banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
-      marked: [mikrofoną, kvadratėlį]
-    tip: 'Pirmą kartą reikės „ChatGPT“ paskyros – žr. pamoką „„ChatGPT“ paskyra ir klausimas balsu“. Kaip kopijuoti – pamokoje „Nukopijuokite ir įklijuokite“. Rašote kita kalba, ne lietuviškai? Žinučių laukelyje paspauskite mikrofoną apačioje dešinėje. Jo nėra? **Nustatymai** › **Bendrieji** › **Klaviatūra** › **Įjungti diktavimą**.'
+      src: media/shared/voicetype/voice-iphone.svg
+      alt: 'Telefonas su žinučių laukeliu ir klaviatūra. Šalia padidinta juosta po klaviatūra: 1 – apibrėžtas mikrofonas dešinėje. Žemiau – laukelis, 2 – apibrėžti jame atsiradę žodžiai.'
+      marked: [mikrofoną, laukelyje]
+    tip: 'Kaip kalbėti „ChatGPT“ (reikės paskyros) – pamokoje „„ChatGPT“ paskyra ir klausimas balsu“, kaip kopijuoti – „Nukopijuokite ir įklijuokite“. Mikrofono klaviatūroje nėra? **Nustatymai** › **Bendrieji** › **Klaviatūra** › **Įjungti diktavimą**.'
   - title: Patikrinkite prieš siųsdami
     kind: do
     away: true

@@ -191,6 +191,15 @@ describe('step moves on a device saved before them', () => {
     });
   });
 
+  it("lesson 05: a computer's \"Shorter\" (5) and \"Your own\" (7) after the phone's; old ticks go to both", () => {
+    const before = STEP_MOVES.map((m) => m.id).filter((id) => id !== '2026-12-devices-05');
+    const data = progress({ '05-first-ai-question': lesson([1, 2, 3, 4, 5], [2, 4, 5]) });
+    expect(applyMoves(data, before).lessons['05-first-ai-question']).toMatchObject({
+      seenSteps: [1, 2, 3, 4, 5, 6, 7],
+      doneSteps: [2, 4, 5, 6, 7],
+    });
+  });
+
   it('never move twice: a second read changes nothing', () => {
     const storage = oldDevice({ a: oldLessons() });
     new LocalProgressStore('site', storage).get();

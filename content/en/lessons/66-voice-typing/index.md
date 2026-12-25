@@ -20,7 +20,7 @@ unverified: where the microphone sits comes from Google's, Samsung's and Apple's
 order: 34
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "2565cce6b7ed", practice: "7fe6c33a2669"}
+translatedFrom: {lang: lt, source: "df88730cd231", practice: "7fe6c33a2669"}
 title: Type by speaking
 summary: 'Small letters, a long message? Press the microphone on the keyboard and say it: the phone writes it down.'
 minutes: 3
