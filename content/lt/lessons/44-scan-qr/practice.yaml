@@ -10,7 +10,7 @@ check:
       - text: Atitraukiu telefoną, kad visas kodas tilptų ekrane.
         right: true
         why: Kamera kodą perskaito, kai mato jį visą.
-      - text: Nufotografuoju kodą.
+      - text: Nufotografuoju kodą ir nusiunčiu sau.
         why: Fotografuoti nereikia. Kamera nemato viso kodo – atitraukite telefoną.
       - text: Atsisiunčiu specialią programėlę.
         why: Daugumoje telefonų kamera kodą skaito pati. Tik atitraukite telefoną.

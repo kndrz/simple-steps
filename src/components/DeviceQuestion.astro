@@ -5,7 +5,8 @@
  * gets steps per device; this page asks for the device and leads to the same place on it (step
  * `n` when the device has it, else the device's own version of it, else the nearest step before
  * it: stepOn in src/lib/progress/devices.ts).
- * Plain links, no script needed, nothing stored, and not for search engines.
+ * Plain links, no script needed, and not for search engines. With a device kept from an earlier
+ * lesson (src/scripts/my-device.ts), the page is replaced by that step on it.
  *
  * On a step's address (`place`) it is a step of the lesson, in the player's frame (walk of lessons
  * 02 and 25, 2026-12-24: it opened as a page of the site, with no stones, no Back and no "Stuck?"):
@@ -19,6 +20,7 @@ import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import BookOpen from '@lucide/astro/icons/book-open';
 import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import DevicePicker from './DevicePicker.astro';
+import DeviceWait from './DeviceWait.astro';
 import HelpPanel from './HelpPanel.astro';
 import Stones from './Stones.astro';
 import Base from '../layouts/Base.astro';
@@ -59,6 +61,7 @@ const labelLang = lesson.fallback ? lang : undefined;
           <span class="key-label">{t('help.open')}</span>
         </a>
       </header>
+      <DeviceWait />
       <div class="player device-question">
         <div class="player-head">
           {/* Back from "Stuck?" › "How do I take a screenshot?": now the screenshot, then "Stuck?" again (src/scripts/detour.ts › cameBack). */}
@@ -93,6 +96,7 @@ const labelLang = lesson.fallback ? lang : undefined;
     </Base>
   ) : (
     <Base lang={lang} title={tabTitle} noindex status={lesson.data.status}>
+      <DeviceWait />
       <div class="device-question" data-device-question={lesson.slug}>
         <p class="lesson-name" lang={lesson.fallback ? lesson.lang : undefined}>{title}</p>
         <h1>{t('devices.title')}</h1>

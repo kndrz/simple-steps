@@ -1,13 +1,25 @@
 ---
 /**
  * "Which device do you have?": one big plain link per device a lesson has steps for, each with
- * the device's long name ("iPhone or iPad"). The learner picks; nothing is stored, the device is
- * part of the address it leads to. Equal choices, so no marker key.
+ * the device's long name ("iPhone or iPad"). Equal choices, so no marker key. Under them, "Not sure
+ * which one you have?" unfolds how to tell (works without JavaScript).
+ *
+ * Asked once (docs/decisions/DECISIONS.md, 011; src/scripts/my-device.ts): with JavaScript the pick
+ * is kept on this device, and a lesson whose devices include the one kept opens its steps at once
+ * instead of asking; "Not your device? Choose another" (address `#choose`) asks again. A line under
+ * the links says the answer is kept, and the fold says which device the page seems to be read on.
+ * A learner whose progress from before tells the device is not asked either (fromProgress, from
+ * every lesson's steps per device, `#device-variants`). DeviceWait.astro, before the question,
+ * keeps it out of sight while the page goes on to the kept device, so it does not flash.
+ * Without JavaScript nothing is kept: the device is part of the address each link leads to.
  *
  * With JavaScript, the lesson's first page may put the device the learner used before first and
  * show "You were here last time" on it (src/scripts/cover.ts reads data-device and [data-here]).
  */
+import PageData from './PageData.astro';
+import { lessonsFor } from '../lib/content';
 import { makeT } from '../lib/i18n';
+import { PHONES, variantsOf } from '../lib/progress/devices';
 
 interface Props {
   lang: string;
@@ -20,7 +32,15 @@ interface Props {
 }
 const { lang, links, labelLang, here = false } = Astro.props;
 const t = makeT(lang);
+const phones = links.some((l) => PHONES.includes(l.device));
+const computers = links.some((l) => !PHONES.includes(l.device));
+// Every lesson's steps per device: progress from before this question was kept tells the device (fromProgress).
+const all = Object.fromEntries((await lessonsFor(lang)).flatMap((l) => {
+  const v = variantsOf(l.data);
+  return v ? [[l.slug, v]] : [];
+}));
 ---
+<PageData id="device-variants" data={all} />
 <ul class="choices device-choices" data-device-choices lang={labelLang}>
   {
     links.map((l) => (
@@ -37,3 +57,13 @@ const t = makeT(lang);
     ))
   }
 </ul>
+<p class="device-remember measure" lang={labelLang} data-device-remember hidden>{t('devices.remember')}</p>
+<details class="device-how measure" lang={labelLang} data-device-how>
+  <summary>{t('devices.howTo.title')}</summary>
+  <p class="device-seems" data-device-seems data-text={t('devices.seems', { device: '{device}' })} hidden></p>
+  {phones && <p>{t('devices.howTo.phones')}</p>}
+  {computers && <p>{t('devices.howTo.computers')}</p>}
+</details>
+<script>
+  import '../scripts/my-device';
+</script>
