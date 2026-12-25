@@ -59,10 +59,10 @@ steps:
   - title: Sustabdykite, kai nebereikia
     kind: do
     away: true
-    text: Atverkite tą pačią vietą, kur pradėjote, ir paspauskite žmogų. Apačioje paspauskite raudoną sustabdymo mygtuką (1).
+    text: Atverkite tą pačią vietą, kur pradėjote, ir paspauskite žmogų. Apačioje paspauskite mygtuką „Sustabdyti“ (1). Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jį ir sustabdykite taip pat.
     image:
       src: media/shared/basics/loc-stop.svg
-      alt: Žmogaus puslapis telefone. 1 – apačioje apibrėžtas raudonas mygtukas.
+      alt: Žmogaus puslapis telefone. 1 – apačioje apibrėžtas sustabdymo mygtukas.
     warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamas prašo parodyti, kur esate? Neleiskite.
 ---
 Žmogus mato jūsų vietą tik tol, kol jūs leidžiate.

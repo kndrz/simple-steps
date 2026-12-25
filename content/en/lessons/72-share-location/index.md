@@ -11,7 +11,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/loc-*.svg).
 id: 72-share-location
 status: published
-translatedFrom: {lang: lt, source: "d0a5e0f15e4b", practice: "5f56ce238002"}
+translatedFrom: {lang: lt, source: "ac61ace7b50e", practice: "b51b096158df"}
 order: 301
 group: device
 reviewed: 2026-12-25
@@ -60,10 +60,10 @@ steps:
   - title: Stop when you no longer need it
     kind: do
     away: true
-    text: Open the same place where you started and press the person. At the bottom, press the red stop key (1).
+    text: Open the same place where you started and press the person. At the bottom, press the stop key (1). Someone in the list you didn't expect? Press them and stop that too.
     image:
       src: media/shared/basics/loc-stop.svg
-      alt: A person's page on a phone. 1, at the bottom, a red key, outlined.
+      alt: A person's page on a phone. 1, at the bottom, the stop key, outlined.
     warning: Show your location only to people you trust. A stranger asks where you are? Say no.
 ---
 The person sees your location only for as long as you allow.

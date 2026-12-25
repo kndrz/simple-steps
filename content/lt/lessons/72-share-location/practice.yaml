@@ -25,6 +25,6 @@ check:
         why: Ištrynus bendrinimas gali likti. Sustabdykite jį programėlėje.
       - text: Atveriu bendrinimą ir sustabdau.
         right: true
-        why: Paspaudę žmogų ir raudoną mygtuką, vietą rodyti nustosite.
+        why: Paspaudę žmogų ir mygtuką „Sustabdyti“, vietą rodyti nustosite.
       - text: Išjungiu telefoną.
         why: Įjungus telefoną vieta vėl bus rodoma. Sustabdykite bendrinimą.

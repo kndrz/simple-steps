@@ -25,6 +25,6 @@ check:
         why: Sharing may go on after you delete it. Stop it in the app.
       - text: Open the sharing and stop it.
         right: true
-        why: Press the person and the red key, and your location is no longer shown.
+        why: Press the person and the stop key, and your location is no longer shown.
       - text: Turn the phone off.
         why: When the phone is on again, your location shows again. Stop the sharing.
