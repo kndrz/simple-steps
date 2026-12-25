@@ -60,6 +60,9 @@
   background: var(--card);
   color: var(--ink);
 }
+.try-window-app {
+  padding: var(--s-3) var(--s-4) var(--s-4);
+}
 .try-phone {
   max-width: 24rem;
   margin-inline: auto;
@@ -212,7 +215,7 @@
     border-width: 0.2rem;
     border-radius: 1rem;
   }
-  .try-screen .try-phone {
+  .try-screen :is(.try-phone, .try-window-app) {
     padding-inline: var(--s-1);
   }
   .try-screen .try-settings-head {

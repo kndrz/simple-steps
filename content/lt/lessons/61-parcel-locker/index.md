@@ -51,6 +51,7 @@ steps:
   - title: Raskite kodą
     kind: do
     away: true
+    sensitive: true
     text: |
       Atidarykite žinutes arba el. paštą. Žinutėje iš siuntų tarnybos rasite paštomato adresą ir kodą (1). Su telefonu eikite prie to paštomato.
     image:
@@ -62,6 +63,7 @@ steps:
   - title: Atidarykite dureles
     kind: do
     away: none
+    sensitive: true
     text: |
       Prie paštomato paspauskite mygtuką siuntai atsiimti (1). Įveskite kodą iš žinutės (2). Atsidarys durelės: paimkite siuntą ir jas uždarykite.
     image:

@@ -20,14 +20,16 @@ interface Props {
   t: ReturnType<typeof makeT>;
   w: (text: string) => string;
   labelLang?: string;
+  /** The lesson is only for computers (`platforms:`): its store and settings screens are a window, not a phone. */
+  computer?: boolean;
 }
-const { tryIt, t, w, labelLang } = Astro.props;
+const { tryIt, t, w, labelLang, computer = false } = Astro.props;
 ---
 {tryIt.screen === 'browser' && <BrowserScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
 {tryIt.screen === 'search' && <SearchScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
-{tryIt.screen === 'app-store' && <AppStoreScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
+{tryIt.screen === 'app-store' && <AppStoreScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} computer={computer} />}
 {tryIt.screen === 'phone-home' && <PhoneHomeScreen tryIt={tryIt} w={w} />}
-{tryIt.screen === 'settings' && <SettingsScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
+{tryIt.screen === 'settings' && <SettingsScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} computer={computer} />}
 {tryIt.screen === 'messages' && <MessagesScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
 {tryIt.screen === 'ask-ai' && <AskAiScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
 {tryIt.screen === 'tabs' && <TabsScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}

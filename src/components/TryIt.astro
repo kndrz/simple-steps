@@ -23,6 +23,8 @@ import { makeT } from '../lib/i18n';
 import { screenStates, type Task, type TryIt, variantTry } from '../lib/practice';
 import { jsonForScript } from '../lib/safe-json';
 
+const COMPUTERS = new Set(['windows', 'mac', 'chromebook']);
+
 interface Props {
   tryIt: TryIt;
   lesson: LocalizedLesson;
@@ -34,6 +36,8 @@ const labelLang = lesson.fallback ? lang : undefined;
 const w = (s: string) => fill(s, lesson.lang, lesson.source);
 const md = (s: string) => renderInline(s, lesson.lang, lesson.source);
 const total = tryIt.tasks.length;
+/** A lesson only for computers draws its store or settings in a window, not a phone (PhoneFrame). */
+const computer = Boolean(lesson.data.platforms?.length && lesson.data.platforms.every((p) => COMPUTERS.has(p)));
 
 /** What the script needs of a task besides its words: its kind, right parts or answers, and the state to show. */
 const dataOf = (task: Task) => ({
@@ -93,7 +97,7 @@ const data = {
     data-try-screen
     lang={lesson.lang}
   >
-    <Screen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />
+    <Screen tryIt={tryIt} t={t} w={w} labelLang={labelLang} computer={computer} />
     {
       /* A variant that changes the screen's words (the ad in another place): its own screen, shown
          instead of the first one while it is asked. */
@@ -101,7 +105,7 @@ const data = {
         const other = others[i];
         return task.variant?.words && other ? (
           <div class="try-variant" data-try-variant={i} hidden>
-            <Screen tryIt={other} t={t} w={w} labelLang={labelLang} />
+            <Screen tryIt={other} t={t} w={w} labelLang={labelLang} computer={computer} />
           </div>
         ) : null;
       })
