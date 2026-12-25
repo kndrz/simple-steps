@@ -9,9 +9,10 @@
  *   - its new rows, applied to the base's steps, don't give the steps here: their count; each step a row
  *     keeps, at the place it has here (a step is known by its title and devices where no other step has
  *     both); a step that turns into a task or stops being one, taken out and put back in;
- *   - the rows move, drop or copy ticks and no new migration names the lesson, or the new migrations, run on
- *     a copy of the server's progress table (node:sqlite, in memory), leave its ticks elsewhere than a
- *     device's rows leave them.
+ *   - the rows move, drop or copy ticks and no new migration names the lesson (its id in quotes, written out),
+ *     or the new migrations, run on a copy of the server's progress table (node:sqlite, in memory), leave its
+ *     ticks elsewhere than a device's rows leave them.
+ * Rows are a lesson's, not a language's: with new rows, every language it is live in must show their change.
  * A new row for a lesson whose steps did not change here (a row for a change already on main), or for a lesson
  * that is not live there, is only reported: its numbers can't be checked against main.
  *
@@ -95,6 +96,11 @@ export function changedPlaces(then: readonly StepMark[], now: readonly StepMark[
     if (other >= 0) {
       const devices = (d: string | undefined) => d || 'every device';
       return `${then.length} steps there, ${now.length} here, and step ${other + 1} changed (${devices(then[other]?.devices)} → ${devices(now[other]?.devices)}${then[other]?.task === now[other]?.task ? '' : ', task or not'}): if a new step is another device's version of it, its row copies the tick (copied)`;
+    }
+    // A rework that gives the steps new titles could hide a step that came in before the end.
+    const inPlace = then.filter((s, i) => s.title === now[i]?.title).length;
+    if (inPlace * 2 < then.length) {
+      return `${then.length} steps there, ${now.length} here, with most titles new (${inPlace} of ${then.length} in place), so where the new steps came in can't be told: a row says it (inserted: […]), even when they are at the end`;
     }
   }
   const flipped = then.findIndex((s, i) => s.task !== now[i]?.task);
@@ -293,6 +299,57 @@ export function migrationProblems(
   ];
 }
 
+/** One language's version of a lesson that is live on the base: its steps there and here. */
+export interface Version {
+  lang: string;
+  before: StepMark[];
+  now: StepMark[];
+}
+
+/**
+ * What is wrong with one lesson against the base, and what is only worth a note. Its rows and the server's rows
+ * are the lesson's, not a language's: when it has new rows, every live language has to show the change they
+ * describe, and the migration is checked once.
+ */
+export function lessonProblems(
+  id: string,
+  versions: readonly Version[],
+  rows: readonly StepMove[],
+  added: readonly { name: string; source: string }[],
+  base: string,
+): { problems: string[]; notes: string[] } {
+  const problems: string[] = [];
+  const looks = versions.map((v) => {
+    const change = changedPlaces(v.before, v.now);
+    // Steps only added at the end need no row; a row that names them is checked all the same.
+    return { ...v, change, same: !change && v.before.length === v.now.length };
+  });
+  if (rows.length === 0) {
+    for (const v of looks.filter((v) => v.change)) {
+      problems.push(
+        `${v.lang}/${id}: against ${base}, ${v.change}. No new row in STEP_MOVES names it: add one at the end (${MOVES}, "When to add a row") and its server migration.`,
+      );
+    }
+    return { problems, notes: [] };
+  }
+  const ids = rows.map((r) => r.id).join(', ');
+  const moved = looks.filter((v) => !v.same);
+  const first = moved[0];
+  if (first === undefined)
+    return { problems, notes: [`${id}: new rows (${ids}) but its steps are ${base}'s: not checked (a change already there?)`] };
+  for (const v of looks) {
+    if (v.same) {
+      problems.push(
+        `${v.lang}/${id}: its steps are ${base}'s, but the new rows (${ids}) move them, as ${first.lang}'s changed: every language of a lesson keeps the same steps`,
+      );
+    } else {
+      for (const p of rowProblems(v.before, v.now, rows)) problems.push(`${v.lang}/${id}: ${p}`);
+    }
+  }
+  for (const p of migrationProblems(id, first.before.length, rows, added)) problems.push(`${id}: ${p}`);
+  return { problems, notes: [] };
+}
+
 /** The lesson folders of a language at `rev`. */
 function lessonIdsAt(rev: string, lang: string): string[] {
   return gitLines(['ls-tree', '--name-only', `${rev}:content/${lang}/lessons`]);
@@ -332,11 +389,8 @@ function main() {
     .map((name) => ({ name, source: readFileSync(join(MIGRATIONS, name), 'utf8') }));
   const site = siteAt(base);
 
-  const problems: string[] = [];
-  const notes: string[] = [];
-  const checked = new Set<string>();
-  const liveIds = new Set<string>();
-  let live = 0;
+  // Rows and the server's rows are per lesson, so every language of a lesson is looked at together.
+  const versions = new Map<string, Version[]>();
   for (const lang of contentLangs()) {
     const here = new Set(lessonIds(lang));
     for (const id of lessonIdsAt(base, lang).filter((id) => here.has(id))) {
@@ -344,34 +398,24 @@ function main() {
       const before = readSteps(fileAt(base, path), site);
       const now = readSteps(readFileSync(path, 'utf8'), site);
       if (!before?.live || !now) continue;
-      live++;
-      liveIds.add(id);
-      const rows = fresh.filter((row) => row.lesson === id);
-      const change = changedPlaces(before.steps, now.steps);
-      // Steps only added at the end need no row; one that names them is checked all the same.
-      const same = !change && before.steps.length === now.steps.length;
-      if (same || (!change && rows.length === 0)) {
-        if (same && rows.length && !checked.has(id)) {
-          notes.push(
-            `${id}: new rows (${rows.map((r) => r.id).join(', ')}) but its steps are ${base}'s: not checked (a change already there?)`,
-          );
-        }
-        checked.add(id);
-        continue;
-      }
-      if (rows.length === 0) {
-        problems.push(
-          `${lang}/${id}: against ${base}, ${change}. No new row in STEP_MOVES names it: add one at the end (${MOVES}, "When to add a row") and its server migration.`,
-        );
-        continue;
-      }
-      for (const p of rowProblems(before.steps, now.steps, rows)) problems.push(`${lang}/${id}: ${p}`);
-      if (!checked.has(id)) {
-        for (const p of migrationProblems(id, before.steps.length, rows, added)) problems.push(`${lang}/${id}: ${p}`);
-      }
-      checked.add(id);
+      versions.set(id, [...(versions.get(id) ?? []), { lang, before: before.steps, now: now.steps }]);
     }
   }
+  const problems: string[] = [];
+  const notes: string[] = [];
+  for (const [id, list] of versions) {
+    const found = lessonProblems(
+      id,
+      list,
+      fresh.filter((row) => row.lesson === id),
+      added,
+      base,
+    );
+    problems.push(...found.problems);
+    notes.push(...found.notes);
+  }
+  const live = [...versions.values()].reduce((n, list) => n + list.length, 0);
+  const liveIds = new Set(versions.keys());
   for (const row of fresh.filter((r) => !liveIds.has(r.lesson))) {
     notes.push(`${row.lesson}: new row ${row.id}, but the lesson is not live on ${base} (a lesson that never was needs no row)`);
   }

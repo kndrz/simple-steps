@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import {
   changedPlaces,
   deviceTicks,
+  lessonProblems,
   migrationProblems,
   readSteps,
   rowProblems,
@@ -74,6 +75,15 @@ describe('which lessons count, and when their steps changed places', () => {
     );
   });
 
+  it('a rework with new titles and more steps can hide one that came in before the end', () => {
+    const then = [mark('A'), mark('B'), mark('C'), mark('D')];
+    expect(changedPlaces(then, [mark('A2'), mark('New'), mark('B2'), mark('C2'), mark('D2')])).toContain(
+      "with most titles new (0 of 4 in place), so where the new steps came in can't be told",
+    );
+    // Half of them in place, and the new one at the end: steps added at the end.
+    expect(changedPlaces(then, [mark('A'), mark('B'), mark('C2'), mark('D2'), mark('E')])).toBeUndefined();
+  });
+
   it('a new title or other devices for a step in its place keep the numbers', () => {
     expect(changedPlaces(before, before)).toBeUndefined();
     expect(changedPlaces(before, [...before.slice(0, 3), mark('Stop when you are done')])).toBeUndefined();
@@ -124,6 +134,49 @@ describe("a lesson's new rows, against its steps on main and here", () => {
       { id: 't2', lesson: 'l72', removed: [5], inserted: [5] },
     ];
     expect(rowProblems(before, after, rows)).toEqual([]);
+  });
+});
+
+describe('a lesson in every language it is live in', () => {
+  const done = migration('l72', [[4, 5]], [[3, 4]]);
+
+  it('passes when each language shows the change its rows describe, and checks the migration once', () => {
+    const versions = [
+      { lang: 'en', before, now: after },
+      { lang: 'lt', before, now: after },
+    ];
+    expect(lessonProblems('l72', versions, [split], [done], 'main')).toEqual({ problems: [], notes: [] });
+    expect(lessonProblems('l72', versions, [split], [], 'main').problems).toEqual([
+      expect.stringMatching(/^l72: its rows move, drop or copy ticks, and no new migration/),
+    ]);
+  });
+
+  it("names a language whose steps didn't change when the rows move them, and still checks the migration", () => {
+    const versions = [
+      { lang: 'en', before, now: before },
+      { lang: 'lt', before, now: after },
+    ];
+    expect(lessonProblems('l72', versions, [split], [], 'main').problems).toEqual([
+      "en/l72: its steps are main's, but the new rows (t-72) move them, as lt's changed: every language of a lesson keeps the same steps",
+      expect.stringMatching(/^l72: its rows move, drop or copy ticks, and no new migration/),
+    ]);
+  });
+
+  it('without rows, names each language whose steps changed places', () => {
+    const versions = [
+      { lang: 'en', before, now: before },
+      { lang: 'lt', before, now: after },
+    ];
+    expect(lessonProblems('l72', versions, [], [], 'main').problems).toEqual([
+      expect.stringMatching(/^lt\/l72: against main, 4 steps there, 5 here, and step 3 changed .* No new row in STEP_MOVES names it/),
+    ]);
+  });
+
+  it("a row for steps that are already the base's gets a note, not a check", () => {
+    expect(lessonProblems('l72', [{ lang: 'lt', before: after, now: after }], [split], [], 'main')).toEqual({
+      problems: [],
+      notes: ["l72: new rows (t-72) but its steps are main's: not checked (a change already there?)"],
+    });
   });
 });
 
