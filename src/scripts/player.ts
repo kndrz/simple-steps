@@ -7,6 +7,7 @@ import { initDidIt } from './did-it';
 import { initExplain, initWayBackHow } from './explain';
 import { initFit } from './fit';
 import { initHelp } from './help';
+import { initMoreBelow } from './more-below';
 import { initOpenLink } from './open-link';
 import { initPromptCopy } from './prompt-copy';
 import { initProof } from './proof';
@@ -38,4 +39,6 @@ initPromptCopy();
 initExplain();
 initWayBackHow();
 initTryIt();
+// Before initFit: its window, text size and layout listeners run first (src/scripts/more-below.ts).
+initMoreBelow();
 initFit();
