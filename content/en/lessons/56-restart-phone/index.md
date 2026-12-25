@@ -17,7 +17,7 @@ status: published
 order: 129
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "f8aa1771d0fd", practice: "2a3de8714a82"}
+translatedFrom: {lang: lt, source: "1ecfcea81239", practice: "2a3de8714a82"}
 title: Phone stuck? Restart it
 summary: An app froze, the phone is slow or acting oddly? A restart usually clears it. Nothing gets deleted.
 minutes: 3
@@ -42,12 +42,12 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Hold the side button together with a volume button (1) until big buttons appear on the screen. Press **Restart** (2), twice if it asks. After the restart, type your code and open the browser. This lesson will be right there.
+    text: Hold the side button together with a volume button (1). On a Samsung, volume down; on a Pixel, volume up. When big buttons appear on the screen, press **Restart** (2), twice if it asks. After the restart, type your code and open the browser. This lesson will be right there.
     image:
       src: media/shared/restart/restart-hold-android.svg
       alt: 'Two phones. 1: the buttons on the right side are ringed. 2: on the darkened screen, two round buttons; the lower one, with a round arrow, is ringed.'
       marked: [Restart]
-    tip: Samsung uses the side and volume down buttons, Pixel the side and volume up. Nothing shows up? Hold the side button alone. The screen doesn't react at all? Keep holding until it goes dark (on a Pixel, the side button alone, up to a minute, until the G appears).
+    tip: Another phone? Try one volume button, then the other. Nothing shows up? Hold the side button alone. The screen doesn't react at all? Keep holding until it goes dark (on a Pixel, the side button alone, up to a minute, until the G appears).
   - title: Type your code
     kind: do
     only: [android]

@@ -5,6 +5,7 @@
  */
 import type { Page } from '@playwright/test';
 import type { Capture } from './lib/session.ts';
+import { VIEWPORT } from './lib/encode.ts';
 
 /** Inside a screenshot of a lesson-0 step, the step's own picture is its wordless drawing. */
 const drawings: Record<string, string> = { 1: 'screen', 2: 'next-back', 4: 'bigger', 6: 'stuck', 7: 'screen' };
@@ -66,11 +67,16 @@ export default async function capture(cap: Capture) {
   await nav('next').click();
   await page.waitForLoadState('networkidle');
 
-  // 6. "Stuck?" at the top.
+  // 6. "Stuck?" at the top: only the screen's top right, the key and its arrow, with the step's
+  // words hidden. The whole screen, cut around the marks on a phone, started mid-sentence (round 17
+  // and 18 walks). Half as tall as wide, so a phone's window around the marks stays 140px tall.
   await open(6);
+  const hide = await page.addStyleTag({ content: '.step-text, .player-media, .player-figure { visibility: hidden; }' });
   await cap.shot(page, '6', [{ target: page.locator('[data-help-open]'), arrow: 'left' }], {
     scroll: false,
+    area: { x: VIEWPORT.width / 2, y: 0, width: VIEWPORT.width / 2, height: VIEWPORT.width / 4 },
   });
+  await hide.evaluate((tag) => (tag as Element).remove());
 
   // 7. Progress is kept: home now offers "Continue".
   await page.goto(cap.pageUrl());
