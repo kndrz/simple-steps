@@ -44,7 +44,7 @@ steps:
     image:
       src: media/shared/pay/pay-add-android.svg
       alt: 'Du telefonai. 1 – apačioje apibrėžtas mygtukas su pliusu. 2 – kameros vaizde apibrėžta banko kortelė.'
-    tip: Programėlės nėra? Įsidiekite ją iš „Play“ parduotuvės. Klausia, ar naudoti numatytąja? Paspauskite „Taip“. Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visi bankai tai palaiko.
+    tip: Programėlės nėra? Įsidiekite ją iš „Play“ parduotuvės. Klausia, ar naudoti kaip numatytąją? Paspauskite „Taip“. Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visi bankai tai palaiko.
   - title: Pridėkite kortelę
     kind: do
     only: [iphone]
