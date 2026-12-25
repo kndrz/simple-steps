@@ -62,15 +62,16 @@ export const UPSTREAM: Record<string, { recipe: Recipe; kinds: string }> = {
   '29-confirm-on-phone': { recipe: 'how-to', kinds: 'read read do' },
   '30-fake-ads': { recipe: 'stay-safe', kinds: 'read do read' },
   '31-take-screenshot': { recipe: 'how-to', kinds: 'do do do do do' },
-  '32-book-doctor': { recipe: 'how-to', kinds: 'read do do do' },
+  '32-book-doctor': { recipe: 'how-to', kinds: 'read do do do read' },
   '33-free-space': { recipe: 'how-to', kinds: 'read do do do do do do do do' },
   '34-install-app': { recipe: 'how-to', kinds: 'read do do do do do do do' },
-  '35-video-call': { recipe: 'how-to', kinds: 'read do do do' },
+  '35-video-call': { recipe: 'how-to', kinds: 'read do do read' },
   '36-photo-backup': { recipe: 'how-to', kinds: 'read do do do do do do' },
   '37-connect-wifi': { recipe: 'how-to', kinds: 'read do do do do do' },
   '38-check-shop': { recipe: 'stay-safe', kinds: 'read do do do do do do' },
   '39-find-way': { recipe: 'how-to', kinds: 'read do do do do do do' },
   '40-translate-photo': { recipe: 'how-to', kinds: 'read do do do do' },
+  '42-save-contact': { recipe: 'how-to', kinds: 'read do do do do' },
   '44-scan-qr': { recipe: 'how-to', kinds: 'read do do' },
 };
 

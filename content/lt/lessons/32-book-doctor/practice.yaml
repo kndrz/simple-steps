@@ -15,10 +15,10 @@ check:
         why: Tai kitas gydytojas, akių jis netikrins. Geriau paieškokite gretimoje savivaldybėje.
       - text: Vakare ieškau dar kartą lygiai taip pat.
         why: Greičiausiai matysite tą patį. Pakeiskite savivaldybę, ir laikų bus daugiau.
-  - question: Eilutėje pas odos gydytoją parašyta „Su siuntimu“. Siuntimo neturite. Ką darote?
+  - question: Odos gydytojo eilutėje parašyta „Su siuntimu“. Siuntimo neturite. Ką darote?
     answers:
       - text: Registruojuosi vis tiek.
-        why: Eilutė sako, kad šiam vizitui reikia siuntimo. Pirmiausia jį gaukite.
+        why: Eilutė sako, kad šiam vizitui reikia siuntimo. Jį išrašo šeimos gydytojas.
       - text: Ieškau eilutės „Be siuntimo“ arba pirmiausia gaunu siuntimą.
         right: true
         why: „Su siuntimu“ reiškia, kad šiam vizitui reikia gydytojo siuntimo.

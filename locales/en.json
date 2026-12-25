@@ -159,6 +159,7 @@
     "ownTitle": "Try it on your own",
     "detourDone": "Back to step {n}",
     "detourBackShort": "Back to your lesson",
+    "detourHome": "You are back. Now, in this step, use what you just learned.",
     "detourBack": "Back to step {n}: {title}",
     "nextLesson": "Next lesson: {title}",
     "backToLessons": "Back to all lessons",
