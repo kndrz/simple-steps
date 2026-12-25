@@ -78,7 +78,7 @@ steps:
     text: |
       Take a close photo of the error code or the label. Never repair gas or electrics yourself.
     prompt: What is this and what does it mean? What can I check myself?
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo, paste the question, add the brand, then the arrow.
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo, paste the question, add the brand, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
