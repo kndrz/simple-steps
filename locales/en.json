@@ -359,6 +359,11 @@
       "android": "Android: press the plus (+) next to the text box and choose the screenshot.",
       "iphone": "iPhone: press the plus (+) next to the text box and choose the screenshot.",
       "computer": "On a computer: click the text box and press Ctrl and V (Mac: Cmd and V)."
+    },
+    "pasteOn": {
+      "android": "Android: hold your finger on the text box and press Paste.",
+      "iphone": "iPhone: hold your finger on the text box and press Paste.",
+      "computer": "On a computer: click the text box and press Ctrl and V (Mac: Cmd and V)."
     }
   },
   "explain": {

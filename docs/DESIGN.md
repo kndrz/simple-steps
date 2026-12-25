@@ -435,8 +435,8 @@ word next to them is the name.
   titled "Stuck? Ask a person": a warning not to photograph the screen for an AI app, then the
   person's keys. The title names the way, so after the step's own help ("In this step") the way's
   heading is a plain "Still not clear?". In a lesson the walking order puts before the screenshot
-  lesson (`askAi › lesson`) it asks the AI in words: the ready question, then the AI app, which asks
-  what the screen shows, and nothing about a screenshot yet (walkthrough round 23, lesson 23).
+  lesson (`askAi › lesson`) it asks the AI in words: the ready question, then the AI app with how to
+  paste on the device in hand, and nothing about a screenshot yet (walkthrough round 23, lesson 23).
   On a step in another app its way back is "How to come back to this lesson", not tabs.
   On a phone's task read on a computer it asks the AI in words (a ready question that says the task
   is on a phone), not with the computer's screenshot keys; an iPad, which does the task itself,

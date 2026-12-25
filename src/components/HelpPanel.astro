@@ -125,6 +125,10 @@ const words = noShot ? undefined : wordsAsk;
         </li>
         <li>
           <p>{t('help.openAiWords', { name: ai.name })}</p>
+          {/* How to paste, on the device in hand: these lessons come before the one that teaches it (review of PR 272). */}
+          <p class="help-paste-how" data-way-back data-short data-in-hand>
+            {devices.map((d) => <span data-for={d} hidden={d !== 'android'}>{t(`help.pasteOn.${d}`)}</span>)}
+          </p>
           <a class="button button-secondary" href={ai.url} target="_blank" rel="noopener">
             {t('help.openKey', { name: ai.name })}<ExternalLink class="icon" /><span class="visually-hidden"> {t('open.newTab')}</span>
           </a>

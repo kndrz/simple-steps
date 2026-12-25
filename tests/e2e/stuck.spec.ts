@@ -377,6 +377,9 @@ test('a lesson before the screenshot lesson: "Stuck?" asks the AI in words, with
       items.map((li) => (li.querySelector('a[target="_blank"]') ? 'open' : li.querySelector('[data-prompt-copy]') ? 'copy' : 'other')),
     );
   expect(order, 'the question first, then the AI app').toEqual(['copy', 'open']);
+  // How to paste it, on this device: these lessons come before the one that teaches it.
+  const family = desktop ? 'computer' : 'android';
+  await expect(route.locator('.help-paste-how [data-for]:visible')).toHaveText([t(`help.pasteOn.${family}`)]);
   await expect(route.getByRole('link', { name: t('help.openKey', { name: ai!.name }) })).toHaveAttribute('href', ai!.url);
   // A phone's task among them (lesson 24, the camera): a computer asks in words about the phone, a phone in its own words.
   const phoneTask = withAi.find(({ p }) => html(p).includes('data-help-words') && html(p).includes('data-help-way="words"'));

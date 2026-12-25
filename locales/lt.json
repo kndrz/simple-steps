@@ -359,6 +359,11 @@
       "android": "„Android“: paspauskite pliusą (+) šalia teksto laukelio ir pasirinkite ekrano kopiją.",
       "iphone": "„iPhone“: paspauskite pliusą (+) šalia teksto laukelio ir pasirinkite ekrano kopiją.",
       "computer": "Kompiuteryje: spustelėkite teksto laukelį ir paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“)."
+    },
+    "pasteOn": {
+      "android": "„Android“: palaikykite pirštą teksto laukelyje ir paspauskite „Įklijuoti“.",
+      "iphone": "„iPhone“: palaikykite pirštą teksto laukelyje ir paspauskite „Įklijuoti“.",
+      "computer": "Kompiuteryje: spustelėkite teksto laukelį ir paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“)."
     }
   },
   "explain": {

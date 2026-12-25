@@ -88,7 +88,8 @@ iPad too) copies the question first, before the AI app opens, so the learner nee
 from the app for it; without JavaScript the sheet shows the computer's order, which works on either.
 In a lesson the walking order puts before the screenshot lesson (`askAi › lesson`) the learner may
 not know screenshots yet, so the move is in words: the ready question (`help.askTextWords`;
-`help.askTextWordsRead` on a step to read), then the AI app, which asks what the screen shows.
+`help.askTextWordsRead` on a step to read), then the AI app, with how to paste on the device in hand
+(`help.pasteOn`: these lessons may come before the one that teaches it), which asks what the screen shows.
 
 A step whose screen holds a secret (a password, a PIN, a code to confirm with, a bank, a card) says
 `sensitive: true` (or the whole lesson does; a step of such a lesson may say `false`). "Stuck?"
