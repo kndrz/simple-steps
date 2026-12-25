@@ -21,7 +21,7 @@ reviewed: 2026-12-25
 sensitive: true
 unverified: "Samsung's words come from its help page; nobody checked the iPhone setting's name in your language or other Android phones' words"
 title: Share your phone's internet with a computer
-summary: No Wi-Fi? The phone can become a Wi-Fi point, and your laptop uses its internet.
+summary: No Wi-Fi? The phone can share its internet over Wi-Fi, and your laptop uses it.
 minutes: 4
 recipe: how-to
 level: confident
@@ -70,4 +70,4 @@ steps:
       alt: 'A phone. 1, a grey switch turned off, outlined.'
     warning: A computer can use a lot of data in an hour; videos and updates quickly use up the plan.
 ---
-The phone becomes a small Wi-Fi point. The computer joins it just like the Wi-Fi at home.
+The phone becomes a small Wi-Fi network. The computer joins it just like the Wi-Fi at home.
