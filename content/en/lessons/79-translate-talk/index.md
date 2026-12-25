@@ -1,0 +1,60 @@
+---
+# Device lesson: talking with someone who speaks another language, through a translation app. Not learner text.
+# Why: a doctor, a tradesperson, a neighbour or someone met on a trip speaks another language; the phone can
+# translate out loud while both take turns.
+# Facts (2026-12-25):
+# - Google Translate on Android: at the bottom, “live translate”, the “Conversation” mode and the languages;
+#   translations play out loud, people take turns; tap the text to hear it again; “Speak” pauses, “Back” at the
+#   top exits (https://support.google.com/translate/answer/6142474). About 80 languages; offline only for a few
+#   pairs with English on some phones.
+# - iPhone: the same app from the App Store. Apple's own Translate has fewer languages, so the lesson uses Google's.
+# A fork: check that your language is in the live translate list, and use the app's words in your language.
+# Pictures: drawings without words, shared by every language (media/shared/translate/translate-*.svg).
+id: 79-translate-talk
+status: published
+translatedFrom: {lang: lt, source: "584de8fd33f7", practice: "6d7e658bd34e"}
+order: 307
+group: talk
+reviewed: 2026-12-25
+unverified: "The steps follow Google Translate's English help page; nobody checked the app's words or where its buttons sit on a real phone"
+title: Talk with someone in another language
+summary: They speak a language you don't know? The phone translates your words out loud, and theirs for you.
+minutes: 4
+recipe: how-to
+level: everyday
+teaches: [translate-talk]
+uses: [install-app]
+skills: {translate-talk: Talk in another language through a translation app}
+platforms: [android, iphone]
+short:
+  - Install the free Google Translate app.
+  - At the top, choose your language and theirs.
+  - At the bottom, tap the button with two people and choose a conversation.
+  - Take turns speaking; the phone translates out loud. It needs the internet.
+steps:
+  - title: Choose the languages
+    kind: do
+    away: true
+    text: Install and open Google Translate. At the top, tap the languages (1) and choose yours and the other person's. Then, at the bottom right, tap the button with two people (2) and choose a conversation.
+    image:
+      src: media/shared/translate/translate-open.svg
+      alt: 'A phone with a translation app. 1, at the top, two language buttons with arrows between them, outlined. 2, at the bottom right, a round button with two people, outlined.'
+    tip: The button is called “Live translate”, and the conversation is “Conversation”.
+  - title: Take turns speaking
+    kind: do
+    away: true
+    text: Speak in short sentences (1). The phone translates and says it out loud, then the other person speaks. Didn't hear it? Tap the text (2) to hear it again.
+    image:
+      src: media/shared/translate/translate-talk.svg
+      alt: 'Two phones with a conversation. 1, at the bottom, a blue microphone with waves around it, outlined. 2, on the other phone, a text box with a speaker, outlined.'
+    tip: Hold the phone between the two of you. Noisy around you? Bring the phone closer to your mouth.
+    warning: At the doctor's or when signing a contract, the app can make mistakes. For important things, ask for a real interpreter.
+  - title: Pause and finish
+    kind: do
+    away: true
+    text: Need a pause? Tap the microphone (1); translating stops, and tapping again resumes it. When you're done, tap the back arrow at the top left (2).
+    image:
+      src: media/shared/translate/translate-stop.svg
+      alt: 'A phone with a conversation. 1, at the bottom, a white microphone with a blue edge, outlined. 2, at the top left, the back arrow, outlined.'
+---
+The phone translates only what it hears. Speak clearly and take your time.

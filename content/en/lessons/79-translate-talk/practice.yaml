@@ -1,0 +1,30 @@
+# Check yourself for lesson 79 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real app.
+check:
+  - question: A tradesperson speaks only a language you don't know. What do you do?
+    answers:
+      - text: Speak louder and slower in my language.
+        why: Louder doesn't help if they don't know the language. Open the translation app.
+      - text: Open a conversation in the translation app.
+        right: true
+        why: Choose both languages and take turns speaking.
+      - text: Point with my hands and hope they get it.
+        why: Hands can help, but it's easy to misunderstand. The phone translates.
+  - question: The phone translated, but the other person didn't hear it. What do you do?
+    answers:
+      - text: Say everything again.
+        why: You can, but tapping the text is faster; the phone repeats it.
+      - text: Tap the translated text.
+        right: true
+        why: The phone says the translation again.
+      - text: Close the app.
+        why: Then the conversation stops. Tap the text to hear it again.
+  - question: A doctor abroad explains how to take your medicine. What do you rely on?
+    answers:
+      - text: Only the app; it makes no mistakes.
+        why: The app can make mistakes. For important things, ask for an interpreter.
+      - text: I ask for a real interpreter.
+        right: true
+        why: With medicine and contracts, being exact matters most.
+      - text: I guess from the doctor's face.
+        why: That's easy to get wrong. Ask for an interpreter.
