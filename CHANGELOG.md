@@ -243,6 +243,10 @@ forks should read **Changed** and **Removed** before pulling).
   first line. New wordless drawings in `public/media/shared/maps/` and `public/media/shared/shop/`.
 - Phones get 800 and 1000 px copies of each big step picture (made at build time, `public/`
   unchanged): on a phone, lesson 0's pictures drop from about 70 KB to about 30 to 45 KB each, and look the same.
+- **Wording rounds for any language** ([docs/WORDING.md](docs/WORDING.md)): a fixer, then fresh reviewers
+  until one finds nothing, then a native speaker's polish. Each language keeps its voice, past mistakes,
+  calques to avoid and a glossary in `docs/style/<lang>.md` (Lithuanian and English filled in,
+  `TEMPLATE.md` for a new one); `scripts/wording-prompt.md` is the prompt for both roles.
 - Every page preloads the font files its own text needs, so on slow mobile data the text no
   longer jumps when the font arrives (build step, no change to the look).
 - A computer's own steps where a phone's did not fit: lesson 5's paste and lesson 11's paste and own
