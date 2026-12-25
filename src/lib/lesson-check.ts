@@ -8,7 +8,7 @@ import { SITE_SCREENS } from './links.ts';
 import { forwardKeys, PHONES } from './progress/devices.ts';
 import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLabel, openLink, openProblems, stepForWay } from './open-link.ts';
 import { aboutOtherApps, checkPicture, verdictMarks } from './picture-checks.ts';
-import { type Practice, type Screen, type Task, taskStates, traps, variantTry } from './practice.ts';
+import { type Practice, type Screen, type Task, taskStates, traps, triesOf, variantTry } from './practice.ts';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
 export type Level = 'error' | 'warning';
@@ -890,7 +890,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       );
     }
 
-    const tryHere = practice?.try?.step === i + 1;
+    const tryHere = Boolean(triesOf(practice).some((t) => t.step === i + 1));
     const drawing = step.image?.src.endsWith('.svg') ? ctx.read(step.image.src) : undefined;
     checkKind(step, { at, tryHere, drawing, cookieKeys: [...cookieKeys, ...siteKeys] }, add);
     checkAway(step, at, ctx.openWords?.(lang), add);
@@ -1206,11 +1206,11 @@ function checkPattern(lesson: Lesson, practice: Practice | undefined, strict: bo
       'practiceFirst: true opens the lesson with a Try it: the pattern opens with See, the whole thing done once with real words (example: or compare:)',
     );
   }
-  const t = practice?.try;
-  if (t && !PATTERN.screens.includes(t.screen)) {
+  const lookAlike = [...new Set(triesOf(practice).map((t) => t.screen))].filter((s) => !PATTERN.screens.includes(s));
+  if (lookAlike.length) {
     off(
       'practice › try',
-      `a Try it on the look-alike ${t.screen} screen: in the pattern the learner does it for real, with the Do block (prompt:, open:, there:), or on the page itself (field:, proof:). Only the ${PATTERN.screens.join(', ')} practice stays`,
+      `a Try it on the look-alike ${lookAlike.join(', ')} screen: in the pattern the learner does it for real, with the Do block (prompt:, open:, there:), or on the page itself (field:, proof:). Only the ${PATTERN.screens.join(', ')} practice stays`,
     );
   }
   if (practice?.own) {
@@ -1696,8 +1696,7 @@ export const CHECK_QUESTIONS = { min: 2, max: 3 };
  * anywhere), and the pictures of the questions follow the rules of step pictures.
  */
 function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOut, read, budget, go, add }: Checks) {
-  const t = practice.try;
-  if (t) {
+  for (const t of triesOf(practice)) {
     const host = lesson.steps[t.step - 1];
     if (lesson.draft) add('warning', 'practice', 'practice › try', 'the lesson has draft: true, so no step shows the screen yet');
     else if (!host) {
@@ -2143,6 +2142,13 @@ function screenWords(t: NonNullable<Practice['try']>): [string, string | undefin
         out.push([`${p.id} › ask`, p.ask], [`${p.id} › answer`, p.answer]);
       }
       break;
+    case 'tabs':
+      out.push(['allTabs', t.words.allTabs]);
+      for (const x of t.words.tabs) {
+        out.push([`${x.id} › address`, x.address || undefined]);
+        page(x.id, x);
+      }
+      break;
   }
   return out;
 }
@@ -2155,8 +2161,7 @@ function screenWords(t: NonNullable<Practice['try']>): [string, string | undefin
 export function practiceShape(practice: Practice | undefined): string {
   if (!practice) return 'no practice.yaml';
   const parts: string[] = [];
-  const t = practice.try;
-  if (t) {
+  for (const t of triesOf(practice)) {
     const details = t.screen === 'app-store' && t.words.details ? ' details' : '';
     parts.push(`try: step ${t.step}, screen ${t.screen}${details} [${screenShape(t).join(', ')}]`);
     for (const [i, task] of t.tasks.entries()) {
@@ -2212,6 +2217,8 @@ function screenShape(t: NonNullable<Practice['try']>): string[] {
         const rows = p.hall?.rows.map((row) => row.seats.map((s) => s.id ?? 'taken').join(' ')) ?? [];
         return `${p.id}(${[...films, ...rows].join('; ')})${p.ask ? ':ask' : ''}`;
       });
+    case 'tabs':
+      return [`form:${t.words.form}`, ...t.words.tabs.map((x) => x.id)];
   }
 }
 
@@ -2289,7 +2296,7 @@ function checkPositions(lesson: Lesson, practice: Practice | undefined, words: P
     if (step.only) continue;
     for (const key of ['title', 'text', 'tip', 'warning'] as const) hint(`step ${i + 1} › ${key}`, step[key]);
   }
-  for (const [i, task] of (practice?.try?.tasks ?? []).entries()) hint(`practice › try › task ${i + 1} › ask`, task.ask);
+  for (const t of triesOf(practice)) for (const [i, task] of t.tasks.entries()) hint(`practice › try › task ${i + 1} › ask`, task.ask);
 }
 
 /** What a step teaches that sits in another place on each device: its `control:`; a `comeBack:` step teaches the tabs. */
