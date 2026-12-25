@@ -19,7 +19,7 @@ order: 120
 group: device
 reviewed: 2026-12-24
 title: Nuskaitykite QR kodą
-summary: Kvadratėlis iš taškų ant meniu, plakato ar sąskaitos? Nukreipkite kamerą, perskaitykite adresą ir tik tada atidarykite.
+summary: Juodų langelių kvadratėlis ant meniu, plakato ar sąskaitos? Nukreipkite kamerą, perskaitykite adresą ir tik tada atidarykite.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -27,14 +27,14 @@ teaches: [scan-qr]
 uses: [take-photo]
 platforms: [android, iphone]
 short:
-  - QR kodas – kvadratėlis iš taškų. Jis atidaro svetainę, adreso rašyti nereikia.
+  - QR kodas – juodų langelių kvadratėlis. Jis atidaro svetainę, adreso rašyti nereikia.
   - Atidarykite programėlę **Kamera** ir nukreipkite ją į kodą. Fotografuoti nereikia.
   - Ekrane atsiras nuoroda su adresu. Perskaitykite jį ir tik tada paspauskite.
   - Kodas ant automato ar lipdukas prašo sumokėti? Mokėkite tik oficialioje programėlėje.
 steps:
   - title: Kam to reikia
     kind: read
-    text: QR kodas – kvadratėlis iš taškų ant meniu, plakato, bilieto ar sąskaitos. Telefono kamera jį perskaito ir atidaro svetainę. Adreso rašyti nereikia.
+    text: QR kodas – juodų langelių kvadratėlis ant meniu, plakato, bilieto ar sąskaitos. Telefono kamera jį perskaito ir atidaro svetainę. Adreso rašyti nereikia.
     image:
       src: media/shared/qr/qr-idea.svg
       alt: 'Kairėje – popieriaus lapas su QR kodu. Rodyklė veda į telefoną dešinėje, kuriame atidaryta svetainė, viršuje – adresas example.com.'

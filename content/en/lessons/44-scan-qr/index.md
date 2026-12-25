@@ -14,12 +14,12 @@
 # example.com is an example address.
 id: 44-scan-qr
 status: published
-translatedFrom: {lang: lt, source: "588004f1ff2a", practice: "c6fe9eb162ba"}
+translatedFrom: {lang: lt, source: "36ae75a6981d", practice: "c6fe9eb162ba"}
 order: 120
 group: device
 reviewed: 2026-12-24
 title: Scan a QR code
-summary: A square of dots on a menu, a poster or a bill? Point the camera, read the address, and only then open it.
+summary: A square of black blocks on a menu, a poster or a bill? Aim the camera, read the address, and only then open it.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -27,27 +27,27 @@ teaches: [scan-qr]
 uses: [take-photo]
 platforms: [android, iphone]
 short:
-  - A QR code is a square of dots. It opens a website, so you don't type the address.
-  - Open the **Camera** app and point it at the code. No need to take a photo.
+  - A QR code is a square of black blocks. It opens a website, so you don't type the address.
+  - Open the **Camera** app and aim it at the code. No need to take a photo.
   - A link with an address shows on the screen. Read it, and only then press it.
   - A code on a street machine or a sticker asks you to pay? Pay only in the official app.
 steps:
   - title: What it's for
     kind: read
-    text: A QR code is a square of dots on a menu, a poster, a ticket or a bill. The phone camera reads it and opens a website. You don't type the address.
+    text: A QR code is a square of black blocks on a menu, a poster, a ticket or a bill. The phone camera reads it and opens a website. You don't type the address.
     image:
       src: media/shared/qr/qr-idea.svg
       alt: 'On the left, a sheet of paper with a QR code. An arrow leads to a phone on the right with a website open, example.com at the top.'
-  - title: Point the camera
+  - title: Aim the camera
     kind: do
     away: true
     text: |
-      Open the **Camera** app. Find a QR code, for example on a package or a receipt. Point the phone at it so all of it shows on the screen (1). No need to take a photo.
+      Open the **Camera** app. Find a QR code, for example on a package or a receipt. Aim the phone at it so all of it shows on the screen (1). No need to take a photo.
     image:
       src: media/shared/qr/qr-point.svg
       marked: [code]
       unmarked: {Camera: earlier}
-      alt: 'A phone with the camera open. On the screen, a sheet with a QR code, ringed (1). On the right, the same sheet the phone points at.'
+      alt: 'A phone with the camera open. On the screen, a sheet with a QR code, ringed (1). On the right, the same sheet the phone is aimed at.'
     tip: Nothing shows? Hold the phone still, a little closer or further away from it. On an older Android phone, the Google Lens app reads the code.
   - title: Read the address
     kind: do
