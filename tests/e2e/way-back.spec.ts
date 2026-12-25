@@ -236,7 +236,9 @@ test('a step that involves another app says what to do first, then, in sight aft
   test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
   const want = appSteps();
   const all = steps().filter((p) => lineOf('app').test(html(p)));
-  expect(all, 'the steps with the line are the steps that involve another app').toEqual(expect.arrayContaining(want));
+  // A later step in another app with "How to come back to this lesson" in "Stuck?" has that alone (round 23, A7).
+  const told = steps().filter((p) => lineOf('app').test(html(p)) || /data-way-back-how/.test(inStep(html(p)) ?? ''));
+  expect(told, 'the steps with the line are the steps that involve another app').toEqual(expect.arrayContaining(want));
   test.skip(all.length === 0, 'no step involves another app');
   // In sight on the first step of a lesson's way that involves another app; on the later ones in
   // "Stuck?" only (Player.astro › appInSight: word for word on every step it only pushed the picture
