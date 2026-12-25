@@ -33,7 +33,7 @@
 id: 01-email
 status: published
 unverified: steps 3 and 4 were read live off Google's sign-up pages at phone size (2026-12-24, up to the password page); step 1 (the address in the Gmail app) and step 5 (phone number, SMS code, Skip, I agree) come from Google's help pages, because nobody may make an account to write this lesson (capture/manual/01-email.md)
-translatedFrom: {lang: lt, source: "6608791d65a7", practice: "f8c20f1de8c1"}
+translatedFrom: {lang: lt, source: "6dcad3b50bd3", practice: "f8c20f1de8c1"}
 order: 1
 reviewed: 2026-12-24
 group: talk
@@ -107,12 +107,12 @@ steps:
     kind: do
     away: notice
     text: |
-      If Google asks, type your phone number, then the code from the SMS. On a computer you may see a QR code instead: point your phone's camera at it. When asked for a backup email, press **Skip** (1). At the end of the terms, press **I agree** (2). Your mailbox opens.
+      If Google asks, type your phone number, then the code from the SMS. When asked for a backup email, press **Skip** (1). At the end of the terms, press **I agree** (2). Your mailbox opens.
     warning: Never tell this code to anyone.
     image:
       src: media/shared/email/terms-agree.svg
       alt: Two pages with an arrow between them. First, a page with one empty field. 1 is the light button on the left. Then a long page of text, scrolled to its end. 2 is the dark button at the bottom.
       marked: [Skip, I agree]
-    tip: On a phone, read the code in the notification, without opening the message. After pointing the camera at a QR code, do what the phone shows. Asked to choose personalisation? Either is fine, you can change it later.
+    tip: 'On a computer you may see a QR code instead: point your phone''s camera at it and do what the phone shows. On a phone, read the code in the notification, without opening the message. Asked to choose personalisation? Either is fine, you can change it later.'
 ---
 A phone or a computer both work. Next time, you open Gmail with the same address and password.
