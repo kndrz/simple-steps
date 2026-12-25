@@ -254,7 +254,9 @@ features:
 Pull upstream now and then (`git pull upstream main`; `gh repo fork` added the `upstream` remote,
 otherwise `git remote add upstream https://github.com/kndrz/simple-steps.git`), run
 `scripts/in-container.sh npm run gate`, and read
-[CHANGELOG.md](../CHANGELOG.md): **Changed** and **Removed** entries say what a fork must do.
+[CHANGELOG.md](../CHANGELOG.md) and, for what is not released yet, the files in
+[changes/](../changes/README.md) (`npm run changelog` shows them as one list): **Changed** and
+**Removed** entries say what a fork must do.
 `npm run i18n:status` then shows which of your translations are outdated because the English
 lesson changed. Your files (`site.config.yaml`, `content/es/`, `locales/es.json`) rarely conflict
 with ours.

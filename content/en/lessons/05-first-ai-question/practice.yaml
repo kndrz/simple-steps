@@ -4,12 +4,12 @@
 check:
   - question: Which question will AI understand best?
     answers:
-      - text: What can I cook for four from potatoes, onions and eggs?
+      - text: What can I cook for four with potatoes and eggs?
         right: true
         why: It is clear what you are asking, for how many people and what you have. You would ask a person the same way.
-      - text: Dinner
-        why: From one word, AI cannot tell what you want. Write the whole question.
-      - text: Help
+      - text: What would be a good thing to make for dinner?
+        why: AI does not know how many you are or what you have. Put that in the question.
+      - text: Help me with dinner, please.
         why: AI does not know what to help with. Write what you need.
   - question: The answer is long and confusing. What do you do?
     image:
@@ -18,10 +18,10 @@ check:
     answers:
       - text: I close it. AI is not for me.
         why: The first answer is not the last. Ask for a simpler one.
-      - text: In the same chat, I write “Explain it more simply”.
+      - text: 'In the same chat: “Explain it more simply”.'
         right: true
         why: AI remembers the chat. Ask, and it explains it another way.
-      - text: I look for a special command.
+      - text: I look for a special command to make it simpler.
         why: There are no special commands. Write in plain words.
   - question: You ask AI how many pills to take. It answers with great confidence. What do you do?
     answers:
