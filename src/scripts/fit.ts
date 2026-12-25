@@ -69,6 +69,14 @@ const MARK = 24;
  * tests/e2e/helpers.ts › DO_BLOCK).
  */
 const DO_BLOCK = '.player-say > :is(.detour, [data-prompt], [data-open-site], [data-proof], .practice-field)';
+/**
+ * The Do block's lines that are read, not pressed: the cookie line, line 3 and line 4 under the Open
+ * key. On a laptop the keys' edge never runs through their letters (prewalk of PR 70), so one may
+ * move down whole (`is-open-tight` first keeps them above the keys). On a phone they never move
+ * (review of the player round: line 3 pushed down stood apart from its Open key, and while the page
+ * was scrolled a refit put the gap back): there they may stand cut, as the Do block's keys may.
+ */
+const DO_LINES = '.player-say > .open-site > :is(.open-cookies, .open-then, .open-back)';
 /** The key of the Do block that is amber as the step opens (tests/e2e/fold.spec.ts holds it in sight). */
 const AMBER = ':is([data-prompt-copy], [data-open], [data-proof-pick]):not(.button-secondary, [hidden])';
 
@@ -141,9 +149,9 @@ function linesOf(block: Element): DOMRect[] {
  * screen. Smooth, unless the learner asked for less motion.
  */
 export function showAboveKeys(block: Element) {
-  // The room initFit made over its lines for the first screen (clearCuts: a line waits whole under
-  // the keys) is only a gap once the block comes up: after Copy the Open key, line 3 and the way
-  // back read as one (review of PR 164: at 360 × 640 lesson 6's line 3 stood 50px lower for it).
+  // The room initFit made over its lines for a laptop's first screen (clearCuts: a line waits whole
+  // under the keys) is only a gap once the block comes up: after Copy the Open key, line 3 and the
+  // way back read as one (review of PR 164: lesson 6's line 3 stood 50px lower for it).
   for (const line of block.querySelectorAll<HTMLElement>(':scope > :is(.open-cookies, .open-then, .open-back)'))
     line.style.removeProperty('margin-top');
   const nav = document.querySelector<HTMLElement>('.player-nav');
@@ -181,11 +189,12 @@ export function initFit() {
   // 3): the way back may wait under the keys while the Open key stays in sight. The picture under
   // the step's words (2026-12-23: the words come first) by its zoom key: at 768 × 1000 the keys ran
   // through "Make the picture bigger". The answer cards of a comparison each on its own, whole (owner on
-  // an iPhone, lesson 34: the second card cut by Back / Next). Not the Do block (DO_BLOCK): it stays where the
-  // step's words leave it, cut by the keys or not.
+  // an iPhone, lesson 34: the second card cut by Back / Next). Not the Do block (DO_BLOCK): it stays
+  // where the step's words leave it, cut by the keys or not. Its read lines (DO_LINES) only on a
+  // laptop (clearCuts).
   const blocks = [
     ...document.querySelectorAll<HTMLElement>(
-      '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), :is(.player-say, .player-body) > .open-site > :is(.open-cookies, .open-then, .open-back), [data-fit-media], .player-try [data-try]:not([hidden]) > :not(template, script), .player-media > .compare > .compare-item',
+      `.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), ${DO_LINES}, [data-fit-media], .player-try [data-try]:not([hidden]) > :not(template, script), .player-media > .compare > .compare-item`,
     ),
   ].filter((block) => !block.matches(DO_BLOCK));
 
@@ -377,8 +386,9 @@ export function initFit() {
     // One by one, top to bottom: a block that moves takes the ones under it along. In the page's
     // order, as the picture may have moved (placePicture).
     const order = [...blocks].sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    const phone = window.matchMedia?.(PHONE).matches;
     for (const block of order) {
-      if (block.matches('.is-placed')) continue;
+      if (block.matches('.is-placed') || (phone && block.matches(DO_LINES))) continue;
       // A top margin that collapses with the one above it moves the block only past the larger of
       // the two: grow the room the block has now (the gap to the block above), not the margin.
       for (let tries = 0, by = cutBy(block); by > 0 && tries < 3; tries++, by = cutBy(block)) {

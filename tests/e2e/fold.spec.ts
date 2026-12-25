@@ -144,7 +144,16 @@ async function measure(page: Page, path: string) {
         .filter((k) => k.box && k.box.height > 0),
       card: box(document.querySelector('[data-come-back]:not([hidden])')),
       // The Do block, never moved down under the keys (live review 2026-12-24, F2).
-      moved: [...document.querySelectorAll<HTMLElement>(doBlock)].filter((b) => b.style.marginTop).map((b) => `.${b.classList[0]}`),
+      // Nor any part of it (review of the player round); a laptop's read lines under the Open key
+      // may wait whole under the keys (src/scripts/fit.ts › DO_LINES).
+      moved: [...document.querySelectorAll<HTMLElement>(doBlock)]
+        .flatMap((b) => [b, ...b.querySelectorAll<HTMLElement>('*')])
+        .filter(
+          (b) =>
+            b.style.marginTop &&
+            !(!matchMedia('(max-width: 39.99em)').matches && b.matches('.open-site > :is(.open-cookies, .open-then, .open-back)')),
+        )
+        .map((b) => `.${b.classList[0]}`),
       // "Back to this lesson: …" under the title of a step that goes on in the opened tab or an app.
       line: firstLine(document.querySelector('.player-head > [data-way-back]:not([hidden])')),
       // The rows of words in "Work in the Google tab. Press ⋯ …" under the title (wayBack.site.short + go).
@@ -666,7 +675,10 @@ for (const { iphone, big, ...size } of [...DO_PHONES, { width: 360, height: 640,
             ({ doBlock, most }) => {
               const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
               const out: string[] = [];
-              for (const block of document.querySelectorAll<HTMLElement>(doBlock))
+              for (const block of [...document.querySelectorAll<HTMLElement>(doBlock)].flatMap((b) => [
+                b,
+                ...b.querySelectorAll<HTMLElement>('*'),
+              ]))
                 if (block.style.marginTop) out.push(`.${block.classList[0]} moved down (margin-top: ${block.style.marginTop})`);
               const words =
                 [...document.querySelectorAll<HTMLElement>('.step-text')].find((t) => t.checkVisibility())?.innerText.trim() ?? '';

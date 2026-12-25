@@ -374,7 +374,16 @@ test("text twice as big on a laptop: the Open key and the way back under the tit
       }, size.tryIt);
       wrong.push(...found.map((w) => `/${path} at ${size.width} × ${size.height}: ${w}`));
       const moved = await page.evaluate(
-        (doBlock) => [...document.querySelectorAll<HTMLElement>(doBlock)].filter((b) => b.style.marginTop).map((b) => b.classList[0]),
+        (doBlock) =>
+          [...document.querySelectorAll<HTMLElement>(doBlock)]
+            .flatMap((b) => [b, ...b.querySelectorAll<HTMLElement>('*')])
+            // A laptop's read lines under the Open key may wait whole under the keys (src/scripts/fit.ts › DO_LINES).
+            .filter(
+              (b) =>
+                b.style.marginTop &&
+                !(!matchMedia('(max-width: 39.99em)').matches && b.matches('.open-site > :is(.open-cookies, .open-then, .open-back)')),
+            )
+            .map((b) => b.classList[0]),
         DO_BLOCK,
       );
       wrong.push(...moved.map((b) => `/${path} at ${size.width} × ${size.height}: the Do block's .${b} moved down`));
