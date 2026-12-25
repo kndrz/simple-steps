@@ -39,7 +39,7 @@ country:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Netiko dydis ar persigalvojote? Internetu pirktą prekę dažnai galima grąžinti ir atgauti pinigus. Užtenka kelių minučių ir vienos siuntos.
+    text: Netiko dydis ar persigalvojote? Internetu pirktą prekę dažnai galima grąžinti ir atgauti pinigus. Užtenka kelių minučių ir vienos siuntos. Dabar nieko grąžinti nereikia? Perskaitykite žingsnius – prireiks, grįšite.
     image:
       src: media/shared/return/return-idea.svg
       alt: 'Dėžė su lipduku keliauja atgal į parduotuvę, o iš parduotuvės atgal grįžta pinigai.'
@@ -49,8 +49,6 @@ steps:
     away: true
     text: |
       Parduotuvės svetainėje atidarykite savo užsakymus. Prie prekės paspauskite grąžinimo mygtuką (1). Atsivers grąžinimo forma.
-
-      Dabar nieko grąžinti nereikia? Perskaitykite žingsnius ir spauskite **Toliau** – prireiks, grįšite.
     image:
       src: media/shared/return/return-order.svg
       alt: 'Du telefonai. 1 – užsakymų sąraše po pirmąja preke apibrėžtas mygtukas. Paskui – grąžinimo forma su trimis pasirinkimais.'
@@ -68,7 +66,7 @@ steps:
     kind: do
     away: none
     text: |
-      Supakuokite prekę. Lipduką atsispausdinkite ir priklijuokite (1). Spausdintuvo nėra? Dažnai užtenka kodo iš laiško: jį įvesite paštomato ekrane arba parodysite pašte. Nuneškite į paštomatą ar paštą ir pasilikite kvitą.
+      Supakuokite prekę. Lipduką atsispausdinkite ir priklijuokite (1). Spausdintuvo nėra? Dažnai užtenka kodo iš laiško. Nuneškite siuntą į paštomatą ar paštą – kodą įveskite paštomato ekrane arba parodykite darbuotojui. Pasilikite kvitą.
     image:
       src: media/shared/return/return-send.svg
       alt: 'Dėžė, ant jos apibrėžtas lipdukas su brūkšniniu kodu (1), šalia – kvitas. Rodyklė veda į paštomatą su atidarytomis durelėmis.'

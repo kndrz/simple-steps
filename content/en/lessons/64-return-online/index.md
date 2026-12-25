@@ -12,7 +12,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/return/*.svg). No shop is named.
 id: 64-return-online
 status: published
-translatedFrom: {lang: lt, source: "0be4ab4d3081", practice: "0dda6baafdfd"}
+translatedFrom: {lang: lt, source: "c535ad793c01", practice: "0dda6baafdfd"}
 countryChecked: [short 4, step 1 tip, step 3 tip, step 4 tip]
 order: 262
 group: life
@@ -39,7 +39,7 @@ country:
 steps:
   - title: Why it helps
     kind: read
-    text: Wrong size, or you changed your mind? Something bought online can often be sent back for your money. It takes a few minutes and one parcel.
+    text: Wrong size, or you changed your mind? Something bought online can often be sent back for your money. It takes a few minutes and one parcel. Nothing to return right now? Read the steps through; come back when you need it.
     image:
       src: media/shared/return/return-idea.svg
       alt: 'A box with a label goes back to a shop, and money comes back from the shop.'
@@ -49,8 +49,6 @@ steps:
     away: true
     text: |
       On the shop's website, open your orders. Next to the item, press the return button (1). The return form opens.
-
-      Nothing to return right now? Read the steps and press **Continue**; come back when you need it.
     image:
       src: media/shared/return/return-order.svg
       alt: 'Two phones. 1: in the list of orders, the button under the first item is outlined. Then a return form with three choices.'
@@ -68,7 +66,7 @@ steps:
     kind: do
     away: none
     text: |
-      Pack the item. Print the label and stick it on (1). No printer? The code in the email is often enough. Type it at the parcel locker or show it at the post office. Take it to a parcel locker or the post office, and keep the receipt.
+      Pack the item. Print the label and stick it on (1). No printer? The code in the email is often enough. Take the parcel to a parcel locker or the post office. Type the code on the locker's screen or show it at the counter. Keep the receipt.
     image:
       src: media/shared/return/return-send.svg
       alt: 'A box with an outlined barcode label (1) and a receipt beside it. An arrow leads to a parcel locker with an open door.'
