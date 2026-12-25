@@ -4,11 +4,12 @@
 # Facts (the Lithuanian broadcaster's video site, read 2026-12-25 as text, not opened in a browser): its menu has
 # search, live, schedule, a list of shows, films and series; no sign-in asked; there is an app. How the schedule
 # shows earlier days was not seen, hence unverified:. The lt file names the site and its words.
-# A fork: your country's public broadcaster goes in the country: places.
+# The Open key opens site.config.yaml › countrySites › publicTv; a fork names its own broadcaster there, and
+# its menu word for the schedule in step 3's tip (country:).
 # Pictures: drawings without words, shared by every language (media/shared/tv/*.svg).
 id: 73-watch-tv
 status: published
-translatedFrom: {lang: lt, source: "f73c7981669f", practice: "bf078b5b0e16"}
+translatedFrom: {lang: lt, source: "016bdda625ee", practice: "f46ee3f23302"}
 order: 302
 group: services
 reviewed: 2026-12-25
@@ -20,27 +21,26 @@ recipe: how-to
 level: everyday
 teaches: [watch-tv-online]
 skills: {watch-tv-online: Watch a show on the broadcaster's site}
-platforms: [android, iphone, windows, mac, chromebook]
+platforms: [android, iphone]
 short:
-  - Open the public broadcaster's video site.
+  - '{{#if countrySites.publicTv.url}}Open {{countrySites.publicTv.name}}, the public broadcaster''s video site.{{else}}Open the public broadcaster''s video site.{{/if}}'
   - Press the magnifying glass and type the show's name.
   - Press the triangle, then the four corners, and the picture fills the screen.
-  - Your public broadcaster's video site, often free with no sign-in.
+  - The site is free; it asks for no card.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  short 4: the public broadcaster's free video site
-  step 1 tip: the public broadcaster's free video site and its menu words
   step 3 tip: the name of the schedule in the broadcaster's menu
-countryChecked: [short 4, step 1 tip, step 3 tip]
+countryChecked: [step 3 tip]
 steps:
   - title: Find the show
     kind: do
     away: true
-    text: Open the public broadcaster's video site. At the top, press the magnifying glass (1). Type the show's name and press it in the list (2).
+    open: {url: https://www.google.com, name: Google, site: publicTv}
+    text: '{{#if countrySites.publicTv.url}}Open {{countrySites.publicTv.name}}.{{else}}Open Google and find your public broadcaster''s video site.{{/if}} At the top, press the magnifying glass (1). Type the show''s name and press it in the list (2).'
     image:
       src: media/shared/tv/tv-search.svg
       alt: 'Two phones with a video site. 1, at the top right, a magnifying glass, outlined. 2, under the search box, the first show with a triangle, outlined.'
-    tip: Look for your public broadcaster's video site; it often needs no sign-in. You also find the list of shows in its menu.
+    tip: Most often you need not sign in. You also find the list of shows in the menu.
   - title: Play it and make it bigger
     kind: do
     away: true

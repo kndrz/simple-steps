@@ -195,7 +195,8 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
 6. **Your country's own websites:** `countrySites:` in `site.config.yaml` names them, and the
    English lessons open them in place of a general site. `doctorBooking` is the site that books
    doctors' visits (lesson 32: without it, its key opens a search engine and the text says to look
-   for your clinic). `npm run setup` takes upstream's out for a new site; add yours, with the address
+   for your clinic). `publicTv` is the public broadcaster's free video site (lesson 73: without it, its
+   key opens a search engine and the text says to look for it). `npm run setup` takes upstream's out for a new site; add yours, with the address
    on its key (`label:`) and the word on its tab (`name:`, about twelve letters).
 7. **Progress:** `npm run i18n:status` shows what is still missing, draft or outdated.
 8. **Tell us:** open a "New country" issue upstream so we can link to you.

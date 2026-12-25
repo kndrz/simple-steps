@@ -4,7 +4,8 @@
 # Faktai (https://www.lrt.lt/mediateka, skaityta 2026-12-25 per paiešką, puslapis neatidarytas naršykle):
 # meniu „Paieška“, „Tiesiogiai“, „Programa“, „TV laidų sąrašas“, „Filmai“, „Serialai“; prisijungti
 # neprašoma; yra programėlė („Parsisiųsti programėlę“). Kaip „Programa“ rodo ankstesnes dienas, nematyta,
-# todėl unverified:. Forkas: jūsų šalies visuomeninis transliuotojas – country: vietose.
+# todėl unverified:. Svetainę atveria site.config.yaml › countrySites › publicTv; forkas įrašo savo šalies
+# transliuotoją ten, o meniu žodį – 3 žingsnio tip (country:).
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/tv/*.svg).
 id: 73-watch-tv
 status: published
@@ -19,26 +20,25 @@ recipe: how-to
 level: everyday
 teaches: [watch-tv-online]
 skills: {watch-tv-online: Pažiūrėti laidą transliuotojo svetainėje}
-platforms: [android, iphone, windows, mac, chromebook]
+platforms: [android, iphone]
 short:
-  - Atverkite visuomeninio transliuotojo vaizdo svetainę.
+  - '{{#if countrySites.publicTv.url}}Atidarykite {{countrySites.publicTv.name}} – visuomeninio transliuotojo vaizdo svetainę.{{else}}Atverkite visuomeninio transliuotojo vaizdo svetainę.{{/if}}'
   - Paspauskite didinamąjį stiklą ir įrašykite laidos pavadinimą.
   - Paspauskite trikampį, tada keturis kampus – vaizdas užpildys ekraną.
-  - Lietuvoje – lrt.lt/mediateka, nemokamai ir be prisijungimo.
+  - Svetainė nemokama – kortelės joje neprašo.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  short 4: the public broadcaster's free video site
-  step 1 tip: the public broadcaster's free video site and its menu words
   step 3 tip: the name of the schedule in the broadcaster's menu
 steps:
   - title: Raskite laidą
     kind: do
     away: true
-    text: Atverkite visuomeninio transliuotojo vaizdo svetainę. Viršuje paspauskite didinamąjį stiklą (1). Įrašykite laidos pavadinimą ir paspauskite ją sąraše (2).
+    open: {url: https://www.google.com, name: Google, site: publicTv}
+    text: '{{#if countrySites.publicTv.url}}Atidarykite {{countrySites.publicTv.name}}.{{else}}Atidarykite Google ir susiraskite visuomeninio transliuotojo vaizdo svetainę.{{/if}} Viršuje paspauskite didinamąjį stiklą (1). Įrašykite laidos pavadinimą ir paspauskite ją sąraše (2).'
     image:
       src: media/shared/tv/tv-search.svg
       alt: 'Du telefonai su vaizdo svetaine. 1 – viršuje dešinėje apibrėžtas didinamasis stiklas. 2 – po paieškos laukeliu apibrėžta pirmoji laida su trikampiu.'
-    tip: Lietuvoje tai LRT mediateka – lrt.lt/mediateka. Prisijungti nereikia. Laidų sąrašą rasite ir meniu, eilutėje „TV laidų sąrašas“.
+    tip: Prisijungti dažniausiai nereikia. Laidų sąrašą rasite ir meniu.
   - title: Paleiskite ir padidinkite
     kind: do
     away: true
