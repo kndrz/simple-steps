@@ -10,8 +10,8 @@
 #   (https://support.apple.com/en-gb/HT202747). Lietuviškas „iOS 26“ vadovas adresatą blokuoja žodžiu „Blokuoti
 #   adresatą“ (https://support.apple.com/lt-lt/guide/iphone/iphe4b3f7823/ios, „Blokuokite skambučius iš konkrečių
 #   žmonių ar numerių“). Nežinomo numerio kortelės žodis lietuviškai neperskaitytas (prieš „iOS 26“ – „Blokuoti šį
-#   skambintoją“), todėl 3 ir 5 žingsniai sako „raudoną užrašą **Blokuoti adresatą**“. Patvirtinimo
-#   mygtukas greičiausiai „Blokuoti adresatą“ (en „Block Contact“), bet šaltinyje neperskaitytas, todėl neįvardytas.
+#   skambintoją“), todėl 3 ir 5 žingsniai naudoja projekto
+#   žodyno (PR 147) žodį „Blokuoti adresatą“ (en „Block Contact“).
 # - Užblokuotas numeris nebeprisiskambina, bet gali palikti balso žinutę (https://support.apple.com/en-gb/HT202747);
 #   sukčiai dažnai keičia numerius, todėl pabaiga primena padėti ragelį ir kitą kartą.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/block-*.svg).
