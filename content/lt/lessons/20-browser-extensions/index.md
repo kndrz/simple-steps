@@ -29,7 +29,7 @@ teaches: [browser-extension]
 platforms: [windows, mac, chromebook]
 short:
   - Plėtinys – maža papildoma programa kompiuterio naršyklėje. Nepažįstamas plėtinys dažnai ir rodo reklamas.
-  - Naršyklės „Chrome“ viršuje, dešinėje, spauskite dėlionės detalę – atsivers plėtinių sąrašas.
+  - Naršyklės „Chrome“ viršuje, dešinėje, spauskite dėlionės detalę – atsidarys plėtinių sąrašas.
   - 'Šalia plėtinio, kurio nepažįstate, spauskite tris taškus, **Pašalinti iš „Chrome“**, tada **Pašalinti**.'
 explain:
   image: media/shared/explain/toolbox.svg
@@ -56,7 +56,7 @@ steps:
   - title: Atidarykite savo sąrašą
     kind: do
     away: browser
-    text: Naršyklės „Chrome“ viršuje, dešinėje, spauskite dėlionės detalę. Atsivers jūsų plėtinių sąrašas.
+    text: Naršyklės „Chrome“ viršuje, dešinėje, spauskite dėlionės detalę. Atsidarys jūsų plėtinių sąrašas.
     image:
       src: media/shared/browser/extension.svg
       alt: Naršyklės langas. Puslapyje – didelė dėlionės detalė. Rodyklė nuo jos veda į mygtuką su dėlionės detale viršuje dešinėje, jis apibrėžtas.
