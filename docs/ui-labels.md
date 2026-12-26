@@ -82,6 +82,7 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Prenumeratos | Subscriptions | Settings › your name (lesson 90) | AppleAccountIntents.appex · Subscriptions (an App Intents name; the Settings row itself not looked up) | medium |
 | Sinchronizuoti šį „iPhone“ | Sync this iPhone | Settings › your name › iCloud › Photos | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iph961b96c4d/ios) | high |
 | Wi-Fi | Wi-Fi | Settings | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iphd1cf4268/ios) | high |
+| Slaptažodžiai › Wi-Fi › Rodyti tinklo QR kodą · Bendrinti slaptažodį | Passwords › Wi-Fi › Show Network QR Code · Share Password | Passwords app (lesson 109) | [Apple lt guide iph96e6aa9bb](https://support.apple.com/lt-lt/guide/iphone/iph96e6aa9bb/ios), read 2026-12-26 | medium |
 | Gauti | Get | App Store, free app | AppStoreKit | high |
 | Atidaryti | Open | App Store, installed app | AppStoreKit | high |
 | Reklama | Ad | App Store, paid placement | AppStoreKit | high |
