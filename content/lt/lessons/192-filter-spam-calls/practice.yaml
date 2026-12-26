@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 192 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys filtrą įjungia savo telefone (2–5 žingsniai).
+check:
+  - question: Rytoj laukiate skambučio iš poliklinikos, o „iPhone“ telefone įjungta „Nutildyti“. Ką darote?
+    answers:
+      - text: Išjungiu telefoną iki rytojaus.
+        why: Tada neprisiskambins visai niekas. Užtenka išsaugoti numerį.
+      - text: Išsaugau poliklinikos numerį.
+        right: true
+        why: Išsaugotų numerių filtras neliečia, todėl registratūra prisiskambins.
+      - text: Nieko nedarau, filtras pats supras, kad tai svarbus skambutis.
+        why: Filtras nežino, kas jums svarbu. Nežinomą numerį jis nutildys.
+  - question: Kasdien skambina „banko darbuotojai“, ir kaskart iš kito numerio. Kas padės labiausiai?
+    answers:
+      - text: Kiekvieną numerį užblokuoti atskirai, kai tik paskambina.
+        why: Galima, bet rytoj bus naujas numeris. Filtras sugaus daugumą iš karto.
+      - text: Pasikeisti savo telefono numerį.
+        why: Daug vargo, o sukčiai ilgainiui ras ir naują numerį.
+      - text: Įjungti telefono šlamšto filtrą.
+        right: true
+        why: Telefonas pats atsijos žinomus sukčių numerius, net jei jie nauji jums.
+  - question: Kurjeris sako, kad skambino, bet jokio praleisto skambučio nematėte. Kur ieškoti?
+    answers:
+      - text: Skambučių sąraše ir balso pašte.
+        right: true
+        why: Atsijoti skambučiai nepraneša, bet lieka sąraše. Išsaugokite kurjerio numerį.
+      - text: Niekur, toks skambutis visam laikui dingsta iš telefono.
+        why: Jis nedingsta. Atsijoti skambučiai matomi skambučių sąraše.
+      - text: Žinutėse.
+        why: Skambučiai žinutėse nerodomi. Žiūrėkite skambučių sąrašą.

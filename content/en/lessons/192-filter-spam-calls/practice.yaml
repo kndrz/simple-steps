@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 192 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# example and asks to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner turns the filter on on their own phone (steps 2–5).
+check:
+  - question: Tomorrow you expect a call from the clinic, and your iPhone is set to “Silence”. What do you do?
+    answers:
+      - text: I switch the phone off until tomorrow.
+        why: Then nobody gets through at all. Saving the number is enough.
+      - text: I save the clinic's number.
+        right: true
+        why: The filter leaves saved numbers alone, so the clinic gets through.
+      - text: Nothing, the filter will work out by itself that the call matters.
+        why: The filter doesn't know what matters to you. It silences an unknown number.
+  - question: “Bank staff” call every day, each time from a different number. What helps most?
+    answers:
+      - text: Block each number separately as soon as it calls.
+        why: You can, but tomorrow brings a new number. The filter catches most of them at once.
+      - text: Change your own phone number.
+        why: A lot of hassle, and scammers find the new number sooner or later.
+      - text: Turn on the phone's spam filter.
+        right: true
+        why: The phone filters out known scam numbers by itself, even ones new to you.
+  - question: A courier says they called, but you saw no missed call. Where do you look?
+    answers:
+      - text: In the calls list and voicemail.
+        right: true
+        why: Filtered calls give no notice, but stay in the list. Save the courier's number.
+      - text: Nowhere, such a call disappears from the phone for good.
+        why: It doesn't disappear. Filtered calls show in the calls list.
+      - text: In my messages.
+        why: Calls don't show in messages. Look at the calls list.
