@@ -960,6 +960,32 @@ describe('lesson checks', () => {
     expect(() => lesson({}, { away: 'paper' })).toThrow();
   });
 
+  it('away: none after an Open key that leaves the learner in the site (there:) is an error', () => {
+    const shot = { src: 'media/shared/marked.svg', alt: 'The site' };
+    const open = {
+      title: 'Open the site',
+      kind: 'do',
+      text: 'Open it.',
+      open: { url: 'https://mail.google.com', name: 'Gmail' },
+      there: 'There, press **Compose**.',
+      image: shot,
+    };
+    const after = { title: 'Send it', kind: 'do', text: 'Press **Send**.', image: shot, away: 'none' };
+    const read = { title: 'Why', kind: 'read', text: 'A photo.' };
+    const steps = (...s: Record<string, unknown>[]) => [read, ...s, { ...after, away: undefined }, { ...after, away: undefined }];
+    const comeBack = (s: Record<string, unknown>[]) =>
+      run(lesson({ steps: s, platforms: ['android', 'windows', 'mac'] }))
+        .filter((i) => i.rule === 'come-back')
+        .map((i) => `${i.level} ${i.where}`);
+    expect(comeBack(steps(open, after))).toEqual(['error step 3']);
+    // Not without there: (lesson 103 closes the site and comes back), nor on other devices.
+    expect(comeBack(steps({ ...open, there: undefined }, after))).toEqual([]);
+    expect(comeBack(steps({ ...open, only: ['windows'] }, { ...after, only: ['android'] }))).toEqual([]);
+    expect(comeBack(steps({ ...open, only: ['windows'] }, { ...after, only: ['windows', 'mac'] }))).toEqual(['error step 3']);
+    // Nor on paper.
+    expect(comeBack(steps(open, { ...after, image: { src: 'media/shared/paper.svg', alt: 'A sheet of paper' } }))).toEqual([]);
+  });
+
   it('raw HTML in a lesson is an error (the site would show it as text)', () => {
     expect(rules(lesson({}, { text: 'Press <a href="https://scam.example">Bank</a>.' }))).toContain('html');
     expect(rules(lesson({}, { tip: '<meta http-equiv="refresh" content="0;url=/x">' }))).toContain('html');

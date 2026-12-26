@@ -946,6 +946,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     const drawing = step.image?.src.endsWith('.svg') ? ctx.read(step.image.src) : undefined;
     checkKind(step, { at, tryHere, drawing, cookieKeys: [...cookieKeys, ...siteKeys] }, add);
     checkAway(step, at, ctx.openWords?.(lang), add);
+    if (own) checkAfterOpen(lesson.steps, i, { at, tryHere, drawing }, add);
     if (step.kind === 'do' && drawing !== undefined && NO_SCREEN.test(drawing) && step.away !== 'none') {
       add(
         'error',
@@ -1555,6 +1556,36 @@ function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Ad
       `write the web address ${written} in small letters, as the address bar shows it: the come-back card is found from it (docs/LESSONS.md#doing-it-on-the-same-device)`,
     );
   }
+}
+
+/**
+ * A step whose Open key sends the learner to a site with something to do there (`there:`) leaves
+ * them in that site's tab, and the steps to do after it on the same devices happen there too
+ * (lesson 51 attaches and sends in Gmail, lesson 114 searches it). Such a step says no `away: none`:
+ * that line means paper or this page, so the player would give it no way back to the site's tab
+ * (PRs 327 and 329). A drawing that shows no screen, a step on its own example, a field or Try it on
+ * this page, and an Open key with no `there:` (lesson 103 closes the site and comes back) keep it.
+ */
+function checkAfterOpen(
+  steps: readonly Step[],
+  i: number,
+  { at, tryHere, drawing }: { at: string; tryHere: boolean; drawing: string | undefined },
+  add: Add,
+) {
+  const step = steps[i];
+  if (step?.kind !== 'do' || step.away !== 'none' || tryHere || step.example || step.field || step.proof) return;
+  if (drawing !== undefined && NO_SCREEN.test(drawing)) return;
+  const meets = (a?: readonly string[], b?: readonly string[]) => !a || !b || a.some((p) => b.includes(p));
+  let k = i - 1;
+  const opens = (s: Step | undefined) => s?.open !== undefined && Boolean(s.there) && meets(s.only, step.only);
+  while (k >= 0 && !opens(steps[k])) k--;
+  if (k < 0) return;
+  add(
+    'error',
+    'come-back',
+    at,
+    `away: none, but step ${k + 1}'s Open key left the learner in a site to work in (there:): this step is done in that tab, so drop away: none and the player gives it the way back (a key to open the site again); away: none is for paper, this page or its example (docs/LESSONS.md#doing-it-on-the-same-device)`,
+  );
 }
 
 /** The first of meta.handWords that a step's own words (text, there:) use, or undefined. */
