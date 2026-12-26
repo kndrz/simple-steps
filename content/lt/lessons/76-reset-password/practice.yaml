@@ -7,9 +7,9 @@ check:
         right: true
         why: Tokie laiškai kartais patenka ten. Nėra ir ten? Paprašykite kodo dar kartą.
       - text: Kuriu naują paskyrą su kitu el. paštu.
-        why: Taip prarasite viską, kas buvo senoje. Pirma pažiūrėkite „Šlamšto“ aplanke.
+        why: Taip prarasite viską, kas buvo senoje. Pirma pažiūrėkite aplanke „Šlamštas“.
       - text: Spaudžiu nuorodą dešimt kartų iš eilės.
-        why: Ateis dešimt kodų, ir galios tik paskutinis. Pirma pažiūrėkite „Šlamšte“.
+        why: Ateis dešimt kodų, o galios tik paskutinis. Pirma pažiūrėkite aplanke „Šlamštas“.
   - question: Skambina „banko darbuotojas“ ir prašo ką tik gauto kodo. Ką darote?
     answers:
       - text: Pasakau – jis iš banko.
@@ -18,7 +18,7 @@ check:
         right: true
         why: Kodo prašo tik sukčiai. Neramu? Paskambinkite bankui jo numeriu.
       - text: Pasakau tik pusę kodo.
-        why: Ir pusė kodo padeda sukčiui. Nesakykite visai.
+        why: Ir pusė kodo padeda sukčiui. Nesakykite nė dalies.
   - question: Atėjo laiškas „Jūsų slaptažodis pakeistas“, bet jūs jo nekeitėte. Ką darote?
     answers:
       - text: Spaudžiu nuorodą laiške ir viską tikrinu.

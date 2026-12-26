@@ -1,0 +1,30 @@
+# Check yourself for lesson 101 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: The doctor's reception sent a message with their number. What's the quickest way to call?
+    answers:
+      - text: I press the number in the message.
+        right: true
+        why: The phone types the number in itself, with no mistakes.
+      - text: I write it down and dial it by hand.
+        why: You can, but it's slower, and easy to get wrong.
+      - text: I look for the number online.
+        why: No need. The number is already in the message.
+  - question: You pressed a number. On an Android phone the dialler opened, on an iPhone a bar at the bottom. Are you calling yet?
+    answers:
+      - text: Yes, the call has started.
+        why: Not yet. The call starts only when you press the handset or the bar.
+      - text: No, not until I press to call.
+        right: true
+        why: You can check the number first, then call.
+      - text: No, I have to dial it again.
+        why: No need. It's already typed in.
+  - question: An unknown sender writes “Your account is blocked, call this number”. What do you do?
+    answers:
+      - text: I press the number and call.
+        why: It may be scammers. Don't press a number from a message like that.
+      - text: I reply and ask who's writing.
+        why: Scammers answer convincingly. Contact the bank yourself.
+      - text: I call the number on my bank card.
+        right: true
+        why: The bank's real number is on your card or the bank's website.

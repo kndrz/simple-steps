@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 103 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. Klausimai bendri visiems kompiuteriams, todėl teisingo atsakymo
+# paaiškinime – ir „Mac“ klavišai.
+check:
+  - question: Skaitėte straipsnį ir netyčia uždarėte jo skirtuką. Ką darote?
+    answers:
+      - text: Paspaudžiu „Ctrl“, „Shift“ ir „T“.
+        right: true
+        why: Straipsnis grįš savo skirtuke. „Mac“ kompiuteryje – „Cmd“, „Shift“ ir „T“.
+      - text: Spaudžiu rodyklę „Atgal“, kol jis grįš.
+        why: Ji grąžina ankstesnį puslapį tame skirtuke, o uždarytas negrįš.
+      - text: Uždarau ir vėl atidarau naršyklę.
+        why: Nepadės – uždarytas skirtukas taip negrįš. Paspauskite „Ctrl“, „Shift“ ir „T“.
+  - question: Uždarėte tris skirtukus iš eilės, o reikia pirmojo. Ką darote?
+    answers:
+      - text: Paspaudžiu klavišus vieną kartą.
+        why: Grįš tik paskutinis uždarytas. Paspauskite dar du kartus.
+      - text: Paspaudžiu klavišus tris kartus.
+        right: true
+        why: Kiekvienas paspaudimas grąžina dar vieną – pirmiausia paskutinį uždarytą.
+      - text: Jo grąžinti nebegalima.
+        why: Galima. Kiekvienas paspaudimas grąžina dar vieną skirtuką.
+  - question: Vakar uždarėte puslapį su receptu. Ar dar jį rasite?
+    answers:
+      - text: Ne, jis dingo visam laikui.
+        why: Ne. Aplankyti puslapiai lieka naršyklės istorijoje.
+      - text: Tik jei buvau jį išsaugojęs.
+        why: Nebūtina. Aplankytus puslapius naršyklė prisimena pati.
+      - text: Taip, naršyklės istorijoje.
+        right: true
+        why: Ten – neseniai aplankyti puslapiai. „Chrome“ – trys taškai, tada „Istorija“.

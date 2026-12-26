@@ -1,5 +1,5 @@
 /** The lesson player: one step per screen, Back / Continue (it ticks a step to do), the bigger picture, video, help. */
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { config, guide, guideStepWith, guideUrl, lang, root, storedProgress, t } from './helpers';
 
@@ -18,6 +18,8 @@ async function goOn(page: import('@playwright/test').Page) {
 }
 /** The guide lesson has questions (practice.yaml › check): its last step's key opens them. */
 const guideHasCheck = existsSync(`dist/${guideUrl}check/index.html`);
+/** Its print sheet asks for the device first when its steps differ per device (lesson 0's new tab). */
+const printAsksDevice = readFileSync(`dist/${guideUrl}print/index.html`, 'utf8').includes('data-device-question');
 
 test('player: step x of n, Continue, Back, the last step to the test, its key to the end, progress saved', async ({ page }) => {
   await page.goto(guideUrl);
@@ -258,12 +260,14 @@ test('"Stuck?" opens help over the step: print the lesson, or go back to the ste
   await opener.click();
   await sheet.getByRole('link', { name: t('help.print') }).click();
   await expect(page).toHaveURL(new RegExp(`${guideUrl}print/$`));
-  // A lesson with a step per device (lesson 0's new tab): the sheet asks for the device first.
-  const device = page.locator('[data-device-question] a');
-  if (await device.count()) await device.first().click();
-  await expect(page).toHaveURL(new RegExp(`${guideUrl}([a-z]+/)?print/$`));
-  const steps = await page.locator('.print-step').count();
-  expect(steps).toBeGreaterThan(2);
+  // A lesson with a step per device (lesson 0's new tab): the sheet asks for the device first. Known from the
+  // built page, not counted on the screen: a click returns as soon as the next page starts, before it is
+  // drawn (the question even waits behind public/device-wait.js), and a busy machine counted nothing there.
+  if (printAsksDevice) {
+    await page.locator('[data-device-question] a').first().click();
+    await expect(page).toHaveURL(new RegExp(`${guideUrl}[a-z]+/print/$`));
+  }
+  await expect.poll(() => page.locator('.print-step').count()).toBeGreaterThan(2);
   await expect(page.getByRole('button', { name: t('print.button') })).toBeVisible();
   await page.getByRole('link', { name: t('print.back') }).click();
   await expect(page).toHaveURL(new RegExp(`${guideUrl}([a-z]+/)?$`));
@@ -366,6 +370,9 @@ test('"Lessons" on a step opens the list at that lesson\'s card, its "Continue" 
   await page.setViewportSize({ width: 320, height: 400 });
   await page.goto(`${guideUrl}2/`);
   await page.locator('.player-bar a').first().click();
+  // Measured once the list's script shows the card's "Next for you" and "Continue" (src/scripts/lessons.ts):
+  // a busy machine measured the card before it, without them (386px, not 521px).
+  await expect(card.locator('[data-go]')).toBeVisible();
   expect((await card.boundingBox())!.height, 'the card is taller than the screen').toBeGreaterThan(400);
   await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
 });

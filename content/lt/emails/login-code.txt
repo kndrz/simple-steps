@@ -6,13 +6,13 @@ Sveiki,
 
     {CODE_SPACED}
 
-Įveskite šiuos 6 skaičius svetainėje. Kodas galioja {MINUTES} minučių, jį galima panaudoti tik vieną kartą.
+Įrašykite šiuos 6 skaičius svetainėje. Kodas galioja {MINUTES} minučių, jį galima panaudoti tik vieną kartą.
 
 Kodo neprašėte? Tada tiesiog nekreipkite dėmesio į šį laišką. Be kodo niekas negali prisijungti.
 
 Niekam nesakykite šio kodo, net telefonu. Mes niekada neskambinsime ir jo neklausime.
 
-Norite prisijungti kitame telefone ar kompiuteryje? Atidarykite šį laišką ten, paspauskite nuorodą ir įveskite savo el. pašto adresą:
+Norite prisijungti kitame telefone ar kompiuteryje? Atidarykite šį laišką ten, paspauskite nuorodą ir įrašykite savo el. pašto adresą:
 {{site.home}}save/
 
 {{site.name}}

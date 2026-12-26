@@ -1,7 +1,7 @@
 {
   "about": "Marks on step pictures: x, y, width, height in pixels of the file. Written by scripts/picture-marks.mjs; fix by hand if a find is wrong.",
   "pictures": {
-    "95652dbeade2c134": {
+    "7558f8495eae6e71": {
       "file": "media/en/00-how-to-use/1.webp",
       "size": [1200,900],
       "marks": [
@@ -10,7 +10,7 @@
         [32,756,1104,144]
       ]
     },
-    "7e64ec1748f3739d": {
+    "960b02458217f012": {
       "file": "media/en/00-how-to-use/2.webp",
       "size": [1200,900],
       "marks": [
@@ -18,7 +18,7 @@
         [64,564,1072,336]
       ]
     },
-    "4c69146b950b20e2": {
+    "5c257d77bc931ba7": {
       "file": "media/en/00-how-to-use/4.webp",
       "size": [1200,900],
       "marks": [
@@ -26,7 +26,7 @@
         [64,284,1072,120]
       ]
     },
-    "ec343523bc2892e8": {
+    "c0a49f2fc2b29ce5": {
       "file": "media/en/00-how-to-use/5-poster.webp",
       "size": [1200,900],
       "marks": [
@@ -35,15 +35,15 @@
         [292,492,188,64]
       ]
     },
-    "0b9ad0414b028dc4": {
+    "c2ff102a94303df8": {
       "file": "media/en/00-how-to-use/6.webp",
       "size": [518,248],
       "marks": [
-        [252,8,244,128],
-        [52,40,188,64]
+        [256,8,240,128],
+        [52,44,192,60]
       ]
     },
-    "e74cba4c798a9022": {
+    "4e40791a11467f66": {
       "file": "media/en/00-how-to-use/7.webp",
       "size": [1200,900],
       "marks": [
@@ -51,24 +51,24 @@
         [860,596,188,64]
       ]
     },
-    "d0a6c7f4f275aecf": {
+    "a1cbd3e502733a85": {
       "file": "media/en/02-save-progress/1.webp",
       "size": [1200,900],
       "marks": [
         [76,408,164,84],
-        [252,420,192,60]
+        [252,416,188,68]
       ]
     },
-    "954c003342e53f71": {
+    "57e1c6ed96d18390": {
       "file": "media/en/02-save-progress/2.webp",
       "size": [1200,900],
       "marks": [
-        [176,132,48,44],
-        [156,224,292,100],
-        [268,336,68,188]
+        [176,96,48,44],
+        [156,188,292,100],
+        [460,204,188,64]
       ]
     },
-    "556bb68af4e3fc4c": {
+    "eab9dfbea00d9c1b": {
       "file": "media/en/02-save-progress/3.webp",
       "size": [1200,900],
       "marks": [
@@ -76,16 +76,16 @@
         [916,416,188,68]
       ]
     },
-    "6d5ddd7e537d514e": {
+    "cb196ab69a6f619d": {
       "file": "media/en/02-save-progress/4.webp",
       "size": [1200,900],
       "marks": [
         [8,424,52,52],
         [20,516,520,152],
-        [552,560,192,64]
+        [552,560,188,64]
       ]
     },
-    "16faa8af0e660c09": {
+    "2a5c52e01dfa515a": {
       "file": "media/en/02-save-progress/5.webp",
       "size": [1200,900],
       "marks": [
@@ -93,7 +93,7 @@
         [448,316,188,64]
       ]
     },
-    "f8a1b964cae6d87a": {
+    "ff43048b9da640f7": {
       "file": "media/en/02-save-progress/6.webp",
       "size": [1200,900],
       "marks": [
@@ -102,7 +102,7 @@
         [508,560,188,64]
       ]
     },
-    "11eede80e53c8c5f": {
+    "5d39123caa0131c4": {
       "file": "media/en/02-save-progress/7.webp",
       "size": [1200,900],
       "marks": [
@@ -110,7 +110,7 @@
         [432,724,188,64]
       ]
     },
-    "84a03dcc3ff2e5c3": {
+    "2db4a92defe82843": {
       "file": "media/lt/00-how-to-use/1.webp",
       "size": [1200,900],
       "marks": [
@@ -119,7 +119,7 @@
         [32,756,1104,144]
       ]
     },
-    "e6df8c986111fdd3": {
+    "01cc75ae0c7fb94d": {
       "file": "media/lt/00-how-to-use/2.webp",
       "size": [1200,900],
       "marks": [
@@ -127,7 +127,7 @@
         [64,564,1072,336]
       ]
     },
-    "d547d32addf075a8": {
+    "c35c001e61cd0b09": {
       "file": "media/lt/00-how-to-use/4.webp",
       "size": [1200,900],
       "marks": [
@@ -135,7 +135,7 @@
         [64,284,1072,120]
       ]
     },
-    "09126c796c31895d": {
+    "3dc7ced0563a0b67": {
       "file": "media/lt/00-how-to-use/5-poster.webp",
       "size": [1200,900],
       "marks": [
@@ -144,7 +144,7 @@
         [292,492,188,64]
       ]
     },
-    "d99edc32d9dd595c": {
+    "1d99f938c46e852e": {
       "file": "media/lt/00-how-to-use/6.webp",
       "size": [518,248],
       "marks": [
@@ -152,7 +152,7 @@
         [8,40,188,64]
       ]
     },
-    "bcbfad1e0424847b": {
+    "f11640b47a8a50bb": {
       "file": "media/lt/00-how-to-use/7.webp",
       "size": [1200,900],
       "marks": [
@@ -160,7 +160,7 @@
         [860,632,188,64]
       ]
     },
-    "fd5661f71b6fd38c": {
+    "cd713d535cb127cd": {
       "file": "media/lt/02-save-progress/1.webp",
       "size": [1200,900],
       "marks": [
@@ -168,16 +168,16 @@
         [272,416,188,68]
       ]
     },
-    "945d607536384d73": {
+    "4e5282ae0fbfda45": {
       "file": "media/lt/02-save-progress/2.webp",
       "size": [1200,900],
       "marks": [
-        [176,132,48,44],
-        [256,224,324,100],
-        [384,336,64,188]
+        [176,96,48,44],
+        [252,188,328,100],
+        [592,204,188,64]
       ]
     },
-    "24dd1dc92bc474c9": {
+    "a2b61bbea743182f": {
       "file": "media/lt/02-save-progress/3.webp",
       "size": [1200,900],
       "marks": [
@@ -185,16 +185,16 @@
         [916,416,188,68]
       ]
     },
-    "3e54a0127cb79fe2": {
+    "7c8eace254894a30": {
       "file": "media/lt/02-save-progress/4.webp",
       "size": [1200,900],
       "marks": [
         [8,424,52,52],
-        [20,516,516,152],
-        [548,560,192,64]
+        [20,516,520,152],
+        [552,560,192,64]
       ]
     },
-    "6e428c1c119e6770": {
+    "f03c3857c80284bc": {
       "file": "media/lt/02-save-progress/5.webp",
       "size": [1200,900],
       "marks": [
@@ -202,16 +202,16 @@
         [448,316,188,64]
       ]
     },
-    "a5c3233b3a699e30": {
+    "5898743f98562509": {
       "file": "media/lt/02-save-progress/6.webp",
       "size": [1200,900],
       "marks": [
         [8,424,52,52],
         [20,516,428,152],
-        [460,560,188,64]
+        [464,560,188,64]
       ]
     },
-    "18590875643abdb3": {
+    "02fe37608cc9536b": {
       "file": "media/lt/02-save-progress/7.webp",
       "size": [1200,900],
       "marks": [
@@ -300,29 +300,6 @@
         [28,680,120,64]
       ]
     },
-    "4f51f51379ebfb86": {
-      "file": "third-party/en/20-browser-extensions/3.webp",
-      "size": [1200,900],
-      "marks": [
-        [184,4,1004,96]
-      ]
-    },
-    "74a82288d38a60fc": {
-      "file": "third-party/en/20-browser-extensions/4.webp",
-      "size": [1200,900],
-      "marks": [
-        [4,416,172,84],
-        [56,516,64,188]
-      ]
-    },
-    "72e3773d35ba946f": {
-      "file": "third-party/en/20-browser-extensions/5.webp",
-      "size": [1200,900],
-      "marks": [
-        [180,400,584,120],
-        [284,528,68,188]
-      ]
-    },
     "fd83fc9dea57218d": {
       "file": "third-party/lt/01-email/2.webp",
       "size": [1200,900],
@@ -402,29 +379,6 @@
       "marks": [
         [164,644,872,140],
         [28,680,120,64]
-      ]
-    },
-    "e2a18fcfe0432e2c": {
-      "file": "third-party/lt/20-browser-extensions/3.webp",
-      "size": [1200,900],
-      "marks": [
-        [184,4,1004,96]
-      ]
-    },
-    "eb2ed9fb30c03ae6": {
-      "file": "third-party/lt/20-browser-extensions/4.webp",
-      "size": [1200,900],
-      "marks": [
-        [4,416,172,84],
-        [56,516,64,188]
-      ]
-    },
-    "8991e3e615e43dff": {
-      "file": "third-party/lt/20-browser-extensions/5.webp",
-      "size": [1200,900],
-      "marks": [
-        [180,400,680,120],
-        [316,528,64,188]
       ]
     }
   }

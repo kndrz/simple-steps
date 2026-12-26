@@ -29,7 +29,7 @@ platforms: [android, iphone]
 short:
   - Where is the parcel? Open the shop's email about your order and press the tracking link.
   - Parcel in the locker? You get a message with the locker's address and a code.
-  - At the locker, press the key to collect a parcel and type the code. The door opens.
+  - At the locker, press the button to collect a parcel and type the code. The door opens.
   - A message with a link asks you to pay for a parcel? Do not press it. Check the parcel in the shop's email or the delivery company's own app.
 steps:
   - title: Why it helps
@@ -58,13 +58,13 @@ steps:
       marked: [code]
       alt: 'A phone with messages. The bottom message holds a six-character code. On the right, that message is enlarged and the code is outlined (1).'
     tip: A parcel waits in the locker for a few days only. The message says how many.
-    warning: 'A message with a link asks you to pay or enter a card? Do not press it: it is a scam.'
+    warning: 'A message with a link asks you to pay or type your card details? Do not press it: it is a scam.'
   - title: Open the door
     kind: do
     away: none
     sensitive: true
     text: |
-      At the locker, press the key to collect a parcel (1). Type the code from the message (2). A door opens: take the parcel and close the door.
+      At the locker, press the button to collect a parcel (1). Type the code from the message (2). A door opens: take the parcel and close the door.
     image:
       src: media/shared/parcel/parcel-open.svg
       alt: 'A locker screen. 1: the top blue key is outlined. 2: on the next screen, the six-character code box above the number keys is outlined. On the right, an open door with a box inside.'
