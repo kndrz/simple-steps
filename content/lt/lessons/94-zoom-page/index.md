@@ -77,4 +77,4 @@ steps:
       alt: 'Naršyklės langas su didelėmis raidėmis. 1 – adreso eilutės dešinėje apibrėžtas didinamasis stiklas su pliusu.'
     tip: Naršyklė įsimins šios svetainės dydį. Įprastas dydis grįš, kai paspausite „Ctrl“ ir „0“ („Mac“ – „Cmd“ ir „0“).
 ---
-Norite, kad visos svetainės būtų didesnės? „Chrome“ nustatymuose atidarykite „Išvaizda“ ir prie „Puslapio mastelio keitimas“ pasirinkite didesnį skaičių.
+Norite, kad visos svetainės būtų didesnės? „Chrome“ nustatymuose atidarykite „Išvaizda“ ir prie „Puslapio mastelio keitimas“ pasirinkite didesnį skaičių. Telefone visas raides padidinsite nustatymuose (27 pamoka).

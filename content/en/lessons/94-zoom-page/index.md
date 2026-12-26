@@ -19,7 +19,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/zoom/).
 id: 94-zoom-page
 status: published
-translatedFrom: {lang: lt, source: "1ac10e2588d8", practice: "8ead7f037309"}
+translatedFrom: {lang: lt, source: "bfe58b339c2b", practice: "8ead7f037309"}
 order: 326
 group: internet
 reviewed: 2026-12-26
@@ -78,4 +78,4 @@ steps:
       alt: 'A browser window with big words. 1: at the right of the address bar, a magnifying glass with a plus, outlined.'
     tip: The browser remembers this website's size. Press Ctrl and 0 (on a Mac, Cmd and 0) to bring back the usual size.
 ---
-Want every website bigger? In Chrome's settings, open “Appearance” and choose a bigger number for “Page zoom”.
+Want every website bigger? In Chrome's settings, open “Appearance” and choose a bigger number for “Page zoom”. On a phone, you make all the letters bigger in the settings (lesson 27).
