@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 147 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Nusipirkote traukinio bilietą, bet laiško su juo nėra gautuosiuose. Ką darote pirmiausia?
+    answers:
+      - text: Perku bilietą dar kartą.
+        why: Gali būti, kad sumokėsite dukart. Pirmiausia pažiūrėkite šlamšte.
+      - text: Pažiūriu aplanke „Šlamštas“.
+        right: true
+        why: Bilietai ir kodai dažnai patenka ten.
+      - text: Rašau skundą vežėjui, kad bilieto neatsiuntė.
+        why: Per anksti. Laiškas gal guli šlamšte.
+  - question: Šlamšte radote laišką „Laimėjote telefoną – spauskite čia“. Ką darote?
+    answers:
+      - text: Spaudžiu nuorodą – gal tikrai laimėjau.
+        why: Tai sukčiai. Tokių nuorodų nespauskite.
+      - text: Žymiu „Ne šlamštas“, kad nepasimestų.
+        why: Ne. Tai tikras šlamštas – palikite jį ten.
+      - text: Palieku jį šlamšte, nieko nespaudžiu.
+        right: true
+        why: Šlamštas ten ir turi būti. Jis išsitrins pats.
+  - question: Poliklinikos priminimai apie vizitą vis patenka į šlamštą. Ką padarote, kai radote vieną?
+    answers:
+      - text: Pažymiu „Ne šlamštas“.
+        right: true
+        why: Kiti to siuntėjo laiškai ateis į gautuosius.
+      - text: Kas savaitę peržiūriu šlamštą ir nieko nekeičiu.
+        why: Galite. Bet pažymėjus „Ne šlamštas“ to nereikės.
+      - text: Keičiu pašto dėžutę.
+        why: Nereikia. Užtenka pažymėti „Ne šlamštas“.
