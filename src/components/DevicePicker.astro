@@ -13,7 +13,8 @@
  * keeps it out of sight while the page goes on to the kept device, so it does not flash.
  * Without JavaScript nothing is kept: the device is part of the address each link leads to.
  *
- * A lesson for computers only, read on a phone or tablet: a note before the links says it is done on
+ * A lesson for computers only, read on a phone or tablet: a note under the links (the first device
+ * stays on a phone's first screen) says it is done on
  * a computer, with a link to the lessons and, when the lesson names one (`phone:`), to its lesson for
  * a phone (the 320 × 568 walk: lessons 57, 89, 103 and 105 showed three computers, no word why).
  *
@@ -53,20 +54,6 @@ const twinId = !phones ? lessons.find((l) => l.slug === lesson)?.data.phone : un
 const twin = twinId ? lessons.find((l) => l.slug === twinId) : undefined;
 ---
 <PageData id="device-variants" data={all} />
-{
-  !phones && (
-    <div class="note computer-only" role="note" lang={labelLang} data-computer-only hidden>
-      <Monitor class="icon" />
-      <div>
-        <p>{t('devices.computerOnly')}</p>
-        <p class="computer-only-links">
-          {twin && <a href={localeHref(lang, 'lessons', twin.slug)} data-computer-only-twin>{t('devices.phoneTwin', { title: fill(twin.data.title, twin.lang, twin.source) })}</a>}
-          <a href={localeHref(lang, 'lessons')}>{t('devices.toLessons')}</a>
-        </p>
-      </div>
-    </div>
-  )
-}
 <ul class="choices device-choices" data-device-choices lang={labelLang}>
   {
     links.map((l) => (
@@ -83,6 +70,20 @@ const twin = twinId ? lessons.find((l) => l.slug === twinId) : undefined;
     ))
   }
 </ul>
+{
+  !phones && (
+    <div class="note computer-only" role="note" lang={labelLang} data-computer-only hidden>
+      <Monitor class="icon" />
+      <div>
+        <p>{t('devices.computerOnly')}</p>
+        <p class="computer-only-links">
+          {twin && <a href={localeHref(lang, 'lessons', twin.slug)} data-computer-only-twin>{t('devices.phoneTwin', { title: fill(twin.data.title, twin.lang, twin.source) })}</a>}
+          <a href={localeHref(lang, 'lessons')}>{t('devices.toLessons')}</a>
+        </p>
+      </div>
+    </div>
+  )
+}
 <p class="device-remember measure" lang={labelLang} data-device-remember hidden>{t('devices.remember')}</p>
 <details class="device-how measure" lang={labelLang} data-device-how>
   <summary>{t('devices.howTo.title')}</summary>
