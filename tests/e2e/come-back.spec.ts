@@ -364,15 +364,20 @@ test("a step of one device's own path: the come-back card on that device only, a
 
 /**
  * The first step done away from the lesson, on a 360 × 640 phone (PR 292 follow-up): the come-back
- * card over the step's words never leaves their first line under Back / Next. fit.ts makes the card
- * tight first (`is-card-tight`, as on a 320px phone); still under them, "More below" is on. Every
- * built step with a card, in every language and on each device's path, read on that device (a
- * computer's path on a phone shows its card too, a phone's path on another phone does not).
+ * card over the step's words never leaves their first sentence (the instruction, not its first
+ * words) under Back / Next. fit.ts makes the card tight first (`is-card-tight`, as on a 320px phone),
+ * then shrinks the picture down to its smallest; still under them, "More below" is on. Every built
+ * step with a card, in every language and on each device's path, read on that device (a computer's
+ * path on a phone shows its card too, a phone's path on another phone does not); lessons 34 and 45
+ * step 2 on Android among them.
  */
-test("360 × 640: the come-back card never leaves the step's first line under Back / Next", async ({ browser }, info) => {
+test("360 × 640: the come-back card never leaves the step's first sentence under Back / Next", async ({ browser }, info) => {
   test.skip(info.project.name !== 'phone', 'a phone size');
   const steps = builtPages().filter((p) => /lessons\/[^/]+\/(?:[a-z]+\/)?\d+\/$/.test(p) && html(p).includes('data-come-back'));
   test.skip(!steps.length, 'no step has a come-back card');
+  expect(steps).toEqual(
+    expect.arrayContaining([expect.stringMatching(/45-set-alarm\/android\/2\/$/), expect.stringMatching(/34-install-app\/android\/2\/$/)]),
+  );
   test.setTimeout(60_000 + steps.length * 3_000);
   const misses: string[] = [];
   for (const [family, userAgent] of [
@@ -399,18 +404,37 @@ test("360 × 640: the come-back card never leaves the step's first line under Ba
         const edge = nav.getBoundingClientRect().top;
         const text = [...document.querySelectorAll<HTMLElement>('.step-text')].find((el) => el.checkVisibility());
         if (!text) return null;
-        let first: DOMRect | undefined;
+        // The first sentence's end: its first . ! ? … or : before a space or the end of a text.
+        let end: number | null = null;
         const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
-        for (let node = walker.nextNode(); node && !first; node = walker.nextNode()) {
-          if (!node.textContent?.trim() || !node.parentElement?.checkVisibility()) continue;
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const words = node.textContent ?? '';
+          if (!words.trim() || !node.parentElement?.checkVisibility()) continue;
           const range = document.createRange();
           range.selectNodeContents(node);
-          first = [...range.getClientRects()].find((r) => r.height > 0);
+          const rects = [...range.getClientRects()].filter((r) => r.height > 0);
+          if (!rects.length) continue;
+          end = rects[rects.length - 1]!.bottom;
+          const mark = /[.!?…:](?=\s|$)/.exec(words);
+          if (!mark) continue;
+          range.setStart(node, mark.index);
+          range.setEnd(node, mark.index + 1);
+          const dot = [...range.getClientRects()].filter((r) => r.height > 0);
+          if (dot.length) end = dot[dot.length - 1]!.bottom;
+          break;
         }
-        return { first: first ? Math.round(first.bottom) : null, edge: Math.round(edge), more: nav.hasAttribute('data-more-below') };
+        const pictures = [...document.querySelectorAll<HTMLElement>('[data-fit-media]')].filter((el) => el.checkVisibility());
+        return {
+          end: end === null ? null : Math.round(end),
+          edge: Math.round(edge),
+          more: nav.hasAttribute('data-more-below'),
+          smallest: pictures.every((el) => el.hasAttribute('data-fit-smallest')),
+        };
       });
-      if (found?.first && found.first > found.edge + 0.5 && !found.more)
-        misses.push(`${family} ${p}: the first line ends at ${found.first} (keys at ${found.edge}), no "More below"`);
+      if (found?.end && found.end > found.edge + 0.5 && !(found.smallest && found.more))
+        misses.push(
+          `${family} ${p}: the first sentence ends at ${found.end} (keys at ${found.edge}), picture ${found.smallest ? 'smallest' : 'not at its smallest'}, "More below" ${found.more ? 'on' : 'off'}`,
+        );
     }
     await context.close();
   }

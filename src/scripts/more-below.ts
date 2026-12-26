@@ -55,19 +55,26 @@ const COMPARE = '.player-media > .compare > .compare-item';
 export function phonePartsUnder(edge: number): boolean {
   // A Try it step: its Open key moves into the practice's box once the practice is done (way-back.spec.ts).
   if (document.querySelector('.player-try')) return false;
-  // The step's first line under the keys, the come-back card in sight over it (360 × 640, PR 292
-  // follow-up): the line says the step goes on (fit.ts made the card tight first).
+  // The step's first sentence under the keys, the come-back card in sight over it (360 × 640, PR 292
+  // follow-up): the line says the step goes on (fit.ts made the card tight and the picture smaller first).
   const card = [...document.querySelectorAll<HTMLElement>('.come-back')].some((el) => el.checkVisibility());
   const text = [...document.querySelectorAll<HTMLElement>('.player-say > .step-text')].find((el) => el.checkVisibility());
   if (card && text) {
     const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      if (!node.textContent?.trim()) continue;
+      const words = node.textContent ?? '';
+      if (!words.trim() || !node.parentElement?.checkVisibility()) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
-      const line = range.getClientRects()[0];
-      if (!line) continue;
-      if (line.bottom > edge + SLACK) return true;
+      const rects = [...range.getClientRects()].filter((r) => r.height > 0);
+      if (!rects.length) continue;
+      if (rects[rects.length - 1]!.bottom > edge + SLACK && !/[.!?…:](?=\s|$)/.test(words)) return true;
+      const end = /[.!?…:](?=\s|$)/.exec(words);
+      if (!end) continue;
+      range.setStart(node, end.index);
+      range.setEnd(node, end.index + 1);
+      const mark = [...range.getClientRects()].filter((r) => r.height > 0);
+      if (mark.length && mark[mark.length - 1]!.bottom > edge + SLACK) return true;
       break;
     }
   }

@@ -205,6 +205,33 @@ function firstLineBottom(text: Element): number | null {
   return null;
 }
 
+/**
+ * Where the step's first sentence ends (px from the window's top): its first full stop, question or
+ * exclamation mark, or colon before a space or the end, in the words in sight (a version for
+ * another device is hidden); no such mark: the end of the words. The come-back card's steps keep it
+ * whole above the keys (initFit › sentenceFirst).
+ */
+function firstSentenceBottom(text: Element): number | null {
+  const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+  let last: number | null = null;
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const words = node.textContent ?? '';
+    if (!words.trim() || !node.parentElement?.checkVisibility()) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const rects = [...range.getClientRects()].filter((r) => r.height > 0);
+    if (!rects.length) continue;
+    last = rects[rects.length - 1]!.bottom;
+    const end = /[.!?…:](?=\s|$)/.exec(words);
+    if (!end) continue;
+    range.setStart(node, end.index);
+    range.setEnd(node, end.index + 1);
+    const mark = [...range.getClientRects()].filter((r) => r.height > 0);
+    return mark.length ? mark[mark.length - 1]!.bottom : last;
+  }
+  return last;
+}
+
 export function initFit() {
   const nav = document.querySelector<HTMLElement>('.player-nav');
   const text = document.querySelector<HTMLElement>('.step-text');
@@ -300,6 +327,8 @@ export function initFit() {
    * (one column, the keys stuck): 'mid', right after the step's words and before its Do block, or
    * 'up', right under the title (and the come-back card), before the words.
    */
+  /** The picture over the words keeps the first sentence in sight, not only the first line (cardSentenceUnder). */
+  let sentenceFirst = false;
   type Place = 'late' | 'mid' | 'up';
   const home = media ? { parent: media.parentElement, next: media.nextElementSibling } : null;
   const say = text?.parentElement ?? null;
@@ -351,7 +380,8 @@ export function initFit() {
     const smallest = Math.max(Math.min(minPicture(picture, true), box.height), floor);
     // Its zoom key: the bottom of what the picture's box holds (not its margin under it).
     const after = [...media.children].filter((el) => el.getClientRects().length).map((el) => el.getBoundingClientRect().bottom);
-    const line = firstLineBottom(text);
+    // The first line in sight; on an away step with the come-back card, the first sentence (sentenceFirst).
+    const line = sentenceFirst ? firstSentenceBottom(text) : firstLineBottom(text);
     if (line !== null && words.top >= box.bottom) after.push(line);
     const key = doKey()?.getBoundingClientRect();
     if (key && key.top >= box.bottom) after.push(key.bottom);
@@ -417,6 +447,8 @@ export function initFit() {
     const it = room();
     if (!media || !it || placed === 'late') return;
     const fitted = Math.max(it.smallest, Math.min(Math.floor(it.height), it.most));
+    // At its smallest it gives no more room (tests/e2e/come-back.spec.ts reads it).
+    media.toggleAttribute('data-fit-smallest', fitted <= it.smallest);
     if (fitted !== Math.floor(it.height)) media.style.setProperty('--fit', `${fitted}px`);
     if (it.crop) shapeWindow(it.crop, fitted);
   };
@@ -536,12 +568,15 @@ export function initFit() {
   };
 
   // The Open key or the come-back card's keys under the title, moved to wait under the keys.
-  /** A phone's come-back card in sight, the step's first line under the keys. */
-  const cardFirstLineUnder = () => {
+  /**
+   * A phone's come-back card in sight, the step's first sentence under the keys (lessons 34 and 45
+   * step 2 at 360 × 640: "Atidarykite programėlę" over "More below", what to open under it).
+   */
+  const cardSentenceUnder = () => {
     if (!text || !window.matchMedia?.(PHONE).matches) return false;
     if (![...document.querySelectorAll<HTMLElement>('.come-back')].some((card) => card.checkVisibility())) return false;
-    const line = firstLineBottom(text);
-    return line !== null && line > keysTop() - window.scrollY + 0.5;
+    const end = firstSentenceBottom(text);
+    return end !== null && end > keysTop() - window.scrollY + 0.5;
   };
   const headWaits = () =>
     blocks.some(
@@ -750,6 +785,7 @@ export function initFit() {
 
   const refit = (keepPlace = false) => {
     player?.classList.remove('is-snug', 'is-words-close', 'is-card-tight');
+    sentenceFirst = false;
     openTight(false);
     // The phone's "More below" (moreFirst) is decided again, the step measured without it first.
     if (nav?.hasAttribute('data-more-first')) {
@@ -777,11 +813,14 @@ export function initFit() {
       player.classList.add('is-snug');
       fitAll(keepPlace);
     }
-    // The come-back card pushed the step's first line under the keys (360 × 640, PR 292 follow-up):
-    // the card tight as on a 320px phone first; still under them, "More below" says so (moreFirst).
-    if (player && cardFirstLineUnder()) {
+    // The come-back card pushed the step's first sentence under the keys (360 × 640, PR 292
+    // follow-up): the card tight as on a 320px phone first, then the picture over the words gives way
+    // in its place, down to its smallest, for the whole sentence; still under them, "More below"
+    // says so (moreFirst).
+    if (player && cardSentenceUnder()) {
       player.classList.add('is-card-tight');
-      fitAll(keepPlace);
+      sentenceFirst = true;
+      fitAll(true);
     }
     // Lines 3 and 4 closer, the cookie line after them; on a phone only where line 3 then stands
     // whole above the keys (elsewhere the cookie line keeps its place, "More below" says the rest).
