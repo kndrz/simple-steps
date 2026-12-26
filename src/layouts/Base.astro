@@ -19,9 +19,7 @@ import { jsonForScript } from '../lib/safe-json';
 import { walkFor } from '../lib/content';
 import { isNoindexBuild } from '../lib/context';
 import { absolute, asset, localeHref } from '../lib/urls';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { SHARE_SIZE, canDrawIcons } from '../lib/site-icons';
+import { SHARE_SIZE, canDrawIcons, shareImageOf } from '../lib/site-icons';
 import Footer from '../components/Footer.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 
@@ -83,11 +81,7 @@ const alternates = config.locales.map((l) => ({
 // What search engines are told: the canonical page and its versions in the other languages.
 const canonicalRest = restOf(canonical);
 const headAlternates = alternates.map((a) => ({ ...a, path: localeHref(a.lang) + canonicalRest }));
-// The picture a shared link shows: the config's own file, else the one drawn from the logo (share.png.ts).
-if (config.shareImage && !existsSync(join(process.cwd(), 'public', config.shareImage))) {
-  throw new Error(`site.config.yaml › shareImage: public${config.shareImage} does not exist`);
-}
-const shareImage = config.shareImage || (canDrawIcons() ? '/share.png' : '');
+const shareImage = shareImageOf(config.shareImage);
 const settings = jsonForScript({
   siteId: config.siteId,
   defaultLocale: config.defaultLocale,
@@ -134,6 +128,7 @@ const settings = jsonForScript({
           {/* What a shared link shows (Open Graph): this page's title and description, the site's picture. */}
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content={siteName} />
+          <meta property="og:locale" content={t('meta.ogLocale')} />
           <meta property="og:title" content={title} />
           {description && <meta property="og:description" content={description} />}
           <meta property="og:url" content={absolute(canonical)} />
