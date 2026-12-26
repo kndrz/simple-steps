@@ -153,6 +153,14 @@ html.has-bottom-keys {
   border-top: var(--bw) solid var(--line);
   background: var(--paper);
 }
+/* A phone: the bar's paper runs to the screen's edges, a solid band over what waits under it (the
+   320 × 568 walk: a picture under the keys showed its frame beside them). */
+@media (max-width: 39.99em) {
+  .player-nav {
+    box-shadow: 0 0 0 100vmax var(--paper);
+    clip-path: inset(calc(-1 * var(--bw)) -100vmax 0);
+  }
+}
 /* "More below: scroll down" (src/scripts/more-below.ts): a laptop's words column whose words run on
    under the keys, or a phone's Open step whose lines 3 and 4 or picture wait under them. The bar's own first row, not a key: screen readers skip it (they read the step). */
 .player-nav[data-more-below]::before {
@@ -263,6 +271,18 @@ html.has-bottom-keys {
   max-height: min(46vh, var(--fit, 46vh));
   object-fit: contain;
   background: var(--sunken);
+}
+/* A short screen (under 600px, a phone held upright: the first iPhone SE): the picture takes at most
+   30% of it, so the step's words keep the first screen (the 320 × 568 walk: 260px of picture left one
+   line of words). A tall drawing keeps a width to read (src/scripts/fit.ts › portraitFloor). */
+@media (max-height: 37.49em) {
+  .zoom-link img,
+  .zoom-link .crop {
+    max-height: min(30vh, var(--fit, 30vh));
+  }
+  .zoom-link img[data-portrait] {
+    max-height: max(min(30vh, var(--fit, 30vh)), var(--portrait-floor, 0px));
+  }
 }
 /* --crop-h: the box a phone gives the window; its viewBox takes the same shape (src/scripts/fit.ts). */
 .zoom-link .crop {
@@ -540,6 +560,13 @@ html.has-bottom-keys {
 }
 .button-open .icon {
   flex: none;
+}
+/* A long address on a 320px phone ("Open myaccount.google.com", lesson 3 step 3; the 320 × 568
+   walk): the key's words at the body's size, two rows broken between the address's pieces. */
+@container player-page (max-width: 15rem) {
+  .button-open.is-long {
+    font-size: var(--t-body);
+  }
 }
 .open-back {
   margin: var(--s-2) 0 0;
@@ -1394,6 +1421,54 @@ main:has(> .player) {
     min-width: min-content;
     padding-inline: var(--s-2);
     overflow-wrap: normal;
+  }
+}
+/* The come-back card on a phone (the 320 × 568 walk: 150 to 170px over every first away step, the
+   step's words under the fold, "Kaip grįžti čia" on two lines): one plain sentence with its icon,
+   then one row, "How to come back" as an underlined link beside the one key, "Got it". About 125px
+   at 320px. Only at the usual text size or a little bigger (12rem or less keeps the keys, below). */
+@container player-page (min-width: 12.01rem) and (max-width: 45.59rem) {
+  .come-back {
+    padding-inline: var(--s-2);
+  }
+  .come-back-title {
+    display: block;
+    font-weight: 600;
+  }
+  .come-back-title .icon {
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    margin: 0 0.3em 0 0;
+    vertical-align: -0.25em;
+  }
+  .come-back p.come-back-keys {
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+  .come-back-keys .button[data-come-back-how] {
+    flex: 0 1 auto;
+    min-height: 3rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    color: var(--link, var(--ink));
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    white-space: nowrap;
+  }
+  .come-back-keys .button[data-come-back-how]:active {
+    transform: none;
+    box-shadow: none;
+  }
+  .come-back-keys .button[data-come-back-close] {
+    flex: none;
+    white-space: nowrap;
   }
 }
 /* The come-back card on a 320px phone at the usual text size (14rem of page; review of PR 171: three

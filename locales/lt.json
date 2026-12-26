@@ -140,7 +140,10 @@
     "stepsFor": "Žingsniai šiam įrenginiui: {device}",
     "other": "Ne jūsų įrenginys? Pasirinkite kitą",
     "here": "Čia buvote praėjusį kartą",
-    "remember": "Jūsų atsakymą įsiminsime šiame įrenginyje, tad kitos pamokos to nebeklaus. Pakeisti galėsite paspaudę „Ne jūsų įrenginys? Pasirinkite kitą“ pamokos, kuri to klausia, pradžioje.",
+    "remember": "Atsakymą įsiminsime šiame įrenginyje, ir kitos pamokos to nebeklaus. Norėsite pakeisti – pamokos pradžioje paspauskite „Ne jūsų įrenginys? Pasirinkite kitą“.",
+    "computerOnly": "Ši pamoka – kompiuteriui. Atlikite ją kompiuteryje, o čia galite tik paskaityti žingsnius.",
+    "phoneTwin": "Telefonui: {title}",
+    "toLessons": "Į pamokų sąrašą",
     "seems": "Panašu, kad šį puslapį skaitote įrenginyje: {device}.",
     "howTo": {
       "title": "Nežinote, kurį turite?",
@@ -210,7 +213,7 @@
   },
   "comeBack": {
     "text": "Palikite šią pamoką atidarytą, tada grįžkite čia.",
-    "how": "Kaip grįžti čia",
+    "how": "Kaip grįžti?",
     "close": "Supratau"
   },
   "open": {
