@@ -7,9 +7,12 @@
 #   valdžios vartus“, vėliau – keturių skaitmenų PIN („esveikata“ mobiliosios programėlės naudotojo vadovas v1.1,
 #   https://esveikata.lt/bylos/failai/Mobilioji%20program%C4%97l%C4%97/Esveikatos%20naudojo%20vadovas-v1.1.pdf, 1 sk.).
 # - Receptai – pradžios ekrano parinktis „Elektroniniai receptai“ (vadovo 5 sk. „Elektroninių receptų“): sąraše trys
-#   naujausi galiojantys, „Daugiau įrašų“ rodo kitus; filtrai „galiojantys“, „įsigyti“, „kiti“; kortelėje – veiklioji
-#   medžiaga, forma, galiojimo laikas, „Visa informacija“.
-# - Vaistinėje receptą randa vaistininkas pagal asmens dokumentą (tai sako ir vadovo įžanga apie el. receptus).
+#   naujausi galiojantys (skiltis išsiskleidžia vietoje), „Daugiau įrašų“ rodo visus; tik ten filtrai „galiojantys“,
+#   „įsigyti“, „kiti“; kortelėje – veiklioji medžiaga, forma, galiojimo laikas, „Visa informacija“. Pirmą kartą –
+#   „Sutinku“ ir keturių skaitmenų PIN kodas (1 sk.).
+# - Vaistinėje receptą randa vaistininkas pagal asmens dokumentą: „tereikia turėti asmens tapatybę liudijantį dokumentą“
+#   (vaistininkė, paninfo.lt, 2017-09-07).
+# - Išskleistoje skiltyje rodomi tik galiojantys receptai: vaisto ten nėra – galiojančio recepto jam nėra.
 # Prisijungus ekranų niekas nematė (reikia tikro asmens), todėl žingsniai remiasi vadovu, o piešiniai – bendri.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/health/, prisijungimas –
 # media/shared/services/login-choose.svg iš 32 pamokos).
@@ -35,12 +38,12 @@ country:
   step 1 tip: ką vaistinėje parodyti, kad receptą rastų
   step 2 tip: šalies sveikatos programėlė ir prisijungimo būdai
   step 3 tip: kaip programėlėje vadinasi receptų skiltis
-  step 4 tip: kaip programėlėje vadinasi sąrašo filtrai
+  step 4 tip: kaip programėlėje vadinasi visų receptų mygtukas ir filtrai
 short:
   - Įdiekite programėlę „esveikata“.
   - Prisijunkite per „Elektroninius valdžios vartus“ – kaip į banką.
   - Pradžios ekrane paspauskite „Elektroniniai receptai“.
-  - Sąraše matysite vaisto pavadinimą ir iki kada receptas galioja.
+  - Skiltyje matysite vaisto veikliąją medžiagą ir iki kada receptas galioja.
 steps:
   - title: Receptas – ne lapelyje, o sistemoje
     kind: read
@@ -62,25 +65,24 @@ steps:
     image:
       src: media/shared/services/login-choose.svg
       alt: 'Du puslapiai. Kairiajame – trys prisijungimo būdai; vidurinis, su telefonu, apibrėžtas ir pažymėtas 1. Dešiniajame apibrėžtas kodas 4827, pažymėtas 2.'
-    tip: Programėlė vadinasi „esveikata“ – rasite ją „Google Play“ ar „App Store“ (34 pamoka). Jungiamasi per „Elektroninius valdžios vartus“ arba „iPasas.lt“, kaip į banką (29 pamoka).
+    tip: Programėlė vadinasi „esveikata“ („Google Play“, „App Store“, 34 pamoka). Jungiamasi per „Elektroninius valdžios vartus“ (29 pamoka). Pirmą kartą paspauskite „Sutinku“ ir sugalvokite keturių skaitmenų PIN kodą.
   - title: Raskite receptus
     kind: do
     away: true
     sensitive: true
-    text: Pradžios ekrane paspauskite langelį su tabletės ženklu (1).
+    text: Pradžios ekrane paspauskite receptų skiltį (1) – ji išsiskleis.
     image:
       src: media/shared/health/rx-home.svg
-      alt: 'Telefone sveikatos programėlės pradžios ekranas su šešiais langeliais. 1 – apibrėžtas langelis su tabletės ženklu.'
-      marked: [tabletės ženklu]
+      alt: 'Telefone sveikatos programėlės pradžios ekranas – skilčių sąrašas. 1 – apibrėžta penktoji eilutė.'
     tip: Programėlėje „esveikata“ ji vadinasi „Elektroniniai receptai“.
   - title: Pažiūrėkite, kas galioja
     kind: do
     away: true
     sensitive: true
-    text: Viršuje pasirinkite galiojančius receptus (1). Kiekviename matysite vaisto pavadinimą ir iki kada galioja (2).
+    text: Skiltyje matysite naujausius galiojančius receptus. Kiekviename – vaisto veiklioji medžiaga ir iki kada galioja (1). Visus receptus parodo mygtukas apačioje (2).
     image:
       src: media/shared/health/rx-list.svg
-      alt: 'Receptų sąrašas telefone. 1 – viršuje apibrėžtas pirmasis iš trijų mygtukų. 2 – pirmame recepte apibrėžta eilutė su kalendoriaus ženklu.'
-    tip: „esveikata“ filtrai – „Galiojantys“, „Įsigyti“ ir „Kiti“. Visų receptų nematote? Apačioje paspauskite „Daugiau įrašų“.
+      alt: 'Telefone išskleista receptų skiltis su trimis receptais. 1 – pirmame recepte apibrėžta eilutė su kalendoriaus ženklu. 2 – apačioje apibrėžtas mygtukas.'
+    tip: „esveikata“ mygtukas vadinasi „Daugiau įrašų“. Ten receptus galite atsirinkti – galiojantys, įsigyti, kiti. Veiklioji medžiaga parašyta ir ant vaisto dėžutės.
 ---
 Receptas baigia galioti, o vaisto dar reikia? Kreipkitės į savo gydytoją. Prisijungimo kodų niekam nesakykite, net jei skambina „iš sveikatos sistemos“.

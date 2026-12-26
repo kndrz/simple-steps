@@ -12,9 +12,9 @@ check:
         why: Receptinio vaisto taip neparduos. Parodykite asmens dokumentą – receptas sistemoje.
   - question: Sąraše vaistas, kurį geriate kasdien, rodo praėjusią datą. Ką tai reiškia?
     answers:
-      - text: Receptas nebegalioja – reikia naujo iš gydytojo.
+      - text: Receptas nebegalioja.
         right: true
-        why: Taip. Kreipkitės į gydytoją, kad išrašytų naują.
+        why: Taip. Kreipkitės į gydytoją, kad išrašytų naują receptą.
       - text: Programėlė sugedo, reikia ją ištrinti.
         why: Ne. Data rodo, iki kada receptas galiojo.
       - text: Vaistą galima pirkti dar mėnesį.
@@ -22,7 +22,7 @@ check:
   - question: Skambina „iš sveikatos sistemos“ ir prašo kodo iš telefono, kad „atnaujintų receptus“. Ką darote?
     image:
       src: media/shared/health/rx-call.svg
-      alt: 'Telefonas su skambučiu iš nežinomo numerio, šalia – kalbos debesėlis su keturiais skaitmenimis ir klaustuku.'
+      alt: 'Telefonas su skambučiu iš nežinomo numerio, šalia – kalbos debesėlis su keturiais taškais ir klaustuku.'
     answers:
       - text: Pasakau kodą – receptai svarbūs.
         why: Niekada. Su kodu svetimas žmogus prisijungtų jūsų vardu.
@@ -30,4 +30,4 @@ check:
         why: Kodo nesakykite niekam. Sukčiai prisistato bet kuo.
       - text: Kodo nesakau ir padedu ragelį.
         right: true
-        why: Taip. Receptai atsinaujina be jokių kodų telefonu.
+        why: Taip. Receptus išrašo gydytojas, o kodas skirtas tik jums prisijungti.
