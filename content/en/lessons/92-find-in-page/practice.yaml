@@ -1,0 +1,33 @@
+# Check for lesson 92 (docs/LESSONS.md): each question is a new situation. Translating: translate the words, keep
+# the order of the answers and right:. The picture is Android's find bar with 0/0.
+check:
+  - question: You're looking for the “Market Square” stop in a long bus timetable. The search found 3 places, but the first isn't the one. What do you do?
+    answers:
+      - text: I press the down arrow.
+        right: true
+        why: It takes you to the next match, so you can go through all three.
+      - text: I close the search and read it all.
+        why: Slow. The search has already found the places; just go to the next one.
+      - text: I type the same word again.
+        why: The same word finds the same match. The down arrow takes you further.
+  - question: You search a recipe for “carrots” and it says 0/0, though you know there are carrots in it. Why?
+    image:
+      src: media/shared/findpage/find-none-android.svg
+      alt: 'An Android phone with a page. At the top, the search bar with a typed word and 0/0; nothing in the text is highlighted.'
+    answers:
+      - text: The recipe writes the word another way.
+        right: true
+        why: It may say “carrot”. Type just the start of the word and you find every form.
+      - text: The phone is broken.
+        why: The phone works. 0/0 only means that this exact word isn't on the page.
+      - text: The search hasn't started yet.
+        why: It works, and the numbers show how many it found.
+  - question: On a shop's long terms page, you want to know how many days you have to return something. Where do you type “return”?
+    answers:
+      - text: Into the find-in-page box.
+        right: true
+        why: It searches only this page and takes you to the word.
+      - text: Into the address bar at the top.
+        why: That searches the whole internet, and you leave the terms page.
+      - text: Into the shop's own search box.
+        why: It searches the shop's products, not the words of its terms.

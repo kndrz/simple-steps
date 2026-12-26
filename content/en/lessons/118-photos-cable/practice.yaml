@@ -1,0 +1,30 @@
+# Check yourself for lesson 118 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You connected the phone with a cable, but the computer doesn't see it and the phone only charges. What do you do?
+    answers:
+      - text: I try another cable.
+        right: true
+        why: Some cables only charge. With another, the phone asks what to allow.
+      - text: I restart the computer several times in a row.
+        why: Rarely helps. Try another cable first.
+      - text: I decide this phone can't do it.
+        why: It can. The cable is usually to blame.
+  - question: The iPhone asks whether to trust this computer. It's your home computer. What do you do?
+    answers:
+      - text: I press trust.
+        right: true
+        why: You can trust your own computer. Then type your passcode.
+      - text: I press don't trust, to be safer.
+        why: Then the computer can't see the photos. Your own computer is fine to trust.
+      - text: I unplug the cable and start all over.
+        why: The question comes back. Press trust.
+  - question: The photos are copied to the computer. What's left on the phone?
+    answers:
+      - text: All the same photos.
+        right: true
+        why: Copying doesn't delete them.
+      - text: Nothing, they moved to the computer.
+        why: No. It's a copy; they stay on the phone.
+      - text: Only the ones I didn't select.
+        why: No. They all stay.

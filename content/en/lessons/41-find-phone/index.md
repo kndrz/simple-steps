@@ -47,7 +47,7 @@ steps:
       alt: 'Two phones. 1, the search field at the top of Settings, ringed. 2, the first search result with a location sign, ringed.'
       marked: [magnifying glass]
       unmarked: {Settings: earlier}
-    tip: The search found nothing? On a Samsung, open **Settings**, then **Google**, **All services** and **Find Hub**. On other phones, type “lost” or “find”.
+    tip: The search found nothing? On a Samsung phone, open **Settings**, then **Google**, **All services** and **Find Hub**. On other phones, type “lost” or “find”.
   - title: Turn on phone finding
     kind: do
     only: [android]
