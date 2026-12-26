@@ -28,8 +28,8 @@ check:
     answers:
       - text: I install it. It will sort everything out.
         why: You do not need it, and it takes space itself. The phone has its own tool, the storage in Settings.
-      - text: I open Storage in Settings and remove unused apps.
+      - text: I open Storage in Settings and remove what I don't need.
         right: true
         why: The storage shows what takes the space. You decide yourself what to delete.
-      - text: I buy a new phone.
+      - text: I buy a new phone with more storage.
         why: Too early. A few long videos and unused apps free a lot of space.

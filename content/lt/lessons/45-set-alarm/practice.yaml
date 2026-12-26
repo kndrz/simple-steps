@@ -18,8 +18,8 @@ check:
       - text: Ar žadintuvo jungiklis sąraše įjungtas.
         right: true
         why: Išjungtas žadintuvas neskamba. Įjunkite jungiklį.
-      - text: Ar telefonas naujas.
-        why: Žadintuvą turi bet kuris telefonas. Patikrinkite jungiklį.
+      - text: Ar telefonas nebuvo nutildytas.
+        why: Žadintuvas skamba ir nutildytame telefone. Patikrinkite jungiklį.
   - question: Rytoj reikia keltis 6 valandą, o 6.30 jau išeiti. Ką darote?
     answers:
       - text: Nustatau vieną žadintuvą 6.30.

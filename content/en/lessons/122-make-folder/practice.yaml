@@ -1,0 +1,30 @@
+# Check yourself for lesson 122 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You downloaded an electricity bill. Where do you put it so you can find it in a year?
+    answers:
+      - text: In a folder called “Bills”.
+        right: true
+        why: All the bills are in one place.
+      - text: I leave it in Downloads with the rest.
+        why: In a year it's lost among hundreds of files.
+      - text: On the desktop, where I can see it.
+        why: The desktop fills up fast. A folder is better.
+  - question: You dragged a file into the wrong folder. What do you do?
+    answers:
+      - text: I open the folder and drag it back out.
+        right: true
+        why: You can drag it back out the same way you dragged it in.
+      - text: I delete the file and download it again.
+        why: No need. Drag it to the other folder.
+      - text: I leave it, it's somewhere on the computer anyway.
+        why: Then you won't find it. Move it where it belongs.
+  - question: You moved a photo into a folder. Where is it now?
+    answers:
+      - text: Only in that folder.
+        right: true
+        why: Moving takes the file out of its old place.
+      - text: In both places.
+        why: No. Dragging within the computer moves it; it doesn't copy.
+      - text: It's deleted.
+        why: No. Open the folder and it's there.

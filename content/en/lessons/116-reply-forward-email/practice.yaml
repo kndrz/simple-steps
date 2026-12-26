@@ -1,0 +1,33 @@
+# Check yourself for lesson 116 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:.
+check:
+  - question: 'The class teacher emailed all the parents: “Will your child go on the school trip?” How do you answer?'
+    image:
+      src: media/shared/email/email-reply-many.svg
+      alt: 'An email open on a phone. Under the sender, a row of little faces: the email went to many people. Three keys at the bottom.'
+    answers:
+      - text: I press “Reply”.
+        right: true
+        why: Yes. Only the teacher gets your answer.
+      - text: I press “Reply all”.
+        why: No. All the parents would get your answer, and only the teacher needs it.
+      - text: I write a new email to all the parents.
+        why: No. Replying to the teacher's email is enough.
+  - question: 'A friend asks: “Send me the ticket you got by email.” What do you do?'
+    answers:
+      - text: I press “Reply”.
+        why: No. The reply goes to the ticket seller, not to your friend.
+      - text: I copy out the ticket number.
+        why: You might make a mistake, and you can't copy out the ticket's code. Forward the whole email.
+      - text: I press “Forward”.
+        right: true
+        why: Yes. Type your friend's address, and they get the same email.
+  - question: "Your sister emailed the whole family: “Who's coming on Sunday? We all need to know how many we'll be.” How do you answer?"
+    answers:
+      - text: I press “Reply” to my sister.
+        why: Then only your sister knows, and she asked for everyone to know.
+      - text: I press “Reply all”.
+        right: true
+        why: Yes. Everyone the email went to sees your answer.
+      - text: I forward the email to Mum.
+        why: No. Mum gets the email, and your sister gets no answer.

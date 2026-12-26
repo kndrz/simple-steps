@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 94 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. Paveikslėlis – per daug padidintas puslapis, nebetelpantis lange.
+# Klausimai bendri visiems įrenginiams, todėl teisingų atsakymų paaiškinimuose – ir „Mac“ klavišai.
+check:
+  - question: Naujienų svetainėje raidės per mažos. Ką darote?
+    answers:
+      - text: Paspaudžiu „Ctrl“ ir „+“.
+        right: true
+        why: Puslapis padidės, o naršyklė įsimins jo dydį. „Mac“ kompiuteryje – „Cmd“ ir „+“.
+      - text: Paspaudžiu „Ctrl“ ir „−“.
+        why: Taip puslapis sumažės. Reikia pliuso.
+      - text: Prisikišu arčiau ekrano.
+        why: Pavargs akys, o raidės liks mažos.
+  - question: Padidinote puslapį per daug – jis nebetelpa lange. Ką darote?
+    image:
+      src: media/shared/zoom/zoom-too-big.svg
+      alt: 'Naršyklės langas su labai didelėmis raidėmis. Eilutės nukirstos dešiniajame krašte, apačioje – slinkties juosta.'
+    answers:
+      - text: Paspaudžiu „Ctrl“ ir „0“.
+        right: true
+        why: Grįš įprastas dydis („Mac“ – „Cmd“ ir „0“). Tada didinkite po truputį.
+      - text: Paspaudžiu „Ctrl“ ir „+“ dar kartą.
+        why: Puslapis tik dar padidės.
+      - text: Uždarau naršyklę ir atidarau iš naujo.
+        why: Naršyklė įsimena dydį – puslapis atsidarys vėl per didelis.
+  - question: Vienoje svetainėje padidinote raides, o kitoje jos vėl mažos. Kodėl?
+    answers:
+      - text: Kiekviena svetainė turi savo dydį.
+        right: true
+        why: Naršyklė įsimena dydį kiekvienai svetainei. Padidinkite ir šią – kitą kartą ji atsidarys didelė.
+      - text: Padidinimas kažkodėl neišsisaugojo.
+        why: Išsisaugojo, bet tik toje svetainėje.
+      - text: Kita svetainė veikia netvarkingai.
+        why: Ji veikia. Tiesiog padidinkite ir ją.

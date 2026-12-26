@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 137 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Vaizdo pokalbyje kolega kalba, o jūs nieko negirdite. Kur žiūrite pirmiausia?
+    answers:
+      - text: Į garso nustatymus prie laikrodžio.
+        right: true
+        why: Ten matysite, ar garsas nenutildytas.
+      - text: Skambinu meistrui, kad pataisytų kompiuterį.
+        why: Per anksti. Pirmiausia patikrinkite garsą prie laikrodžio.
+      - text: Perkraunu kompiuterį.
+        why: Dažniausiai nereikia. Pažiūrėkite ženklą prie laikrodžio.
+  - question: Garsiakalbio ženklas perbrauktas kryželiu. Ką tai reiškia?
+    answers:
+      - text: Garsas nutildytas.
+        right: true
+        why: Atidarykite garso langą ir patraukite slankiklį dešinėn – garsas įsijungs.
+      - text: Garsiakalbiai sugedo ir juos reikia keisti.
+        why: Ne. Garsas tik nutildytas – patraukite slankiklį.
+      - text: Kompiuteris užkrėstas virusu.
+        why: Ne. Tai tik nutildytas garsas.
+  - question: Įsijungėte ausines, bet muzika vis tiek groja per garsiakalbius. Ką darote?
+    answers:
+      - text: Rodyklė prie slankiklio, tada ausinės.
+        right: true
+        why: Taip garsą nukreipsite į ausines.
+      - text: Patraukiu slankiklį iki galo kairėn.
+        why: Taip garsas tik dings. Pasirinkite ausines sąraše.
+      - text: Ištraukiu ir vėl įkišu ausines dešimt kartų.
+        why: Nebūtina. Pasirinkite ausines prie slankiklio.
