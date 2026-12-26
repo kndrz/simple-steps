@@ -157,7 +157,15 @@ const backOn = variants ? Object.fromEntries(walks.map((w) => [w.device, lastSte
       }
     </div>
     {/* The test stands between the last step and the end page: Back to the last step, one key on, on the learner's device (`#from=lesson&device=`). */}
-    <nav class="player-nav" aria-label={t('check.title')} lang={labelLang} data-squeeze-row>
+    {/* data-more / data-more-short: "More below" over the keys while answers wait under them (src/scripts/check-fit.ts). */}
+    <nav
+      class="player-nav"
+      aria-label={t('check.title')}
+      lang={labelLang}
+      data-squeeze-row
+      data-more={t('player.moreBelow')}
+      data-more-short={t('player.moreBelowShort')}
+    >
       <a class="button button-secondary" href={back} rel="prev" data-check-back data-check-back-on={backOn && JSON.stringify(backOn)} data-squeeze-label="1">
         <ArrowLeft class="icon icon-dir" /><span class="key-label">{t('player.back')}</span>
       </a>

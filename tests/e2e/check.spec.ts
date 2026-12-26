@@ -294,3 +294,67 @@ test("the test in the player's frame: its top bar, the stones with the test last
     }
   }
 });
+
+/**
+ * The first screen of the test, with the page at its top (PR 292 review: at 320 × 568 lessons 12,
+ * 26 and 38 moved their first answer under Back / Finish and left the question over an empty band,
+ * a page that looked finished; at 1366 × 768 the bar ran through question 2's words): the question
+ * and its first answer whole above the keys (a first question with a picture: or "More below"); no
+ * answer and no question's words cut in two by the keys' bar; "More below" on while an answer waits
+ * under it, gone once the page is scrolled, back at the top (src/scripts/check-fit.ts).
+ */
+for (const [width, height] of [
+  [320, 568],
+  [1366, 768],
+] as const)
+  test(`${width} × ${height}: the first screen shows the question and its first answer, nothing cut, "More below" while answers wait`, async ({
+    browser,
+  }) => {
+    test.setTimeout(60_000 + pages.length * 2_000);
+    const phone = width < 600;
+    const context = await browser.newContext({
+      baseURL: test.info().project.use.baseURL,
+      viewport: { width, height },
+      ...(phone ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {}),
+    });
+    await context.addInitScript((key) => localStorage.setItem(key, 'closed'), `${config.siteId}:come-back:v1`);
+    const page = await context.newPage();
+    const misses: string[] = [];
+    for (const { path } of pages) {
+      await page.goto(path);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      const found = await page.evaluate(() => {
+        const nav = document.querySelector<HTMLElement>('.player-nav')!;
+        const edge = nav.getBoundingClientRect().top;
+        const out: string[] = [];
+        const name = (el: Element) => `${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 30)}"`;
+        const cut = (r: DOMRect) => r.height > 0 && r.top < edge - 0.5 && r.bottom > edge + 0.5;
+        const summaries = [...document.querySelectorAll<HTMLElement>('.check-answer > summary')];
+        for (const el of [...summaries, ...document.querySelectorAll<HTMLElement>('.check-question > :is(.check-count, h2)')])
+          if (cut(el.getBoundingClientRect())) out.push(`the keys cut ${name(el)} in two`);
+        const more = nav.hasAttribute('data-more-below');
+        const waits = summaries.some((el) => el.getBoundingClientRect().bottom > edge + 0.5);
+        if (waits && !more) out.push('answers wait under the keys, no "More below"');
+        if (more) {
+          const words = getComputedStyle(nav, '::before').content;
+          if (!words || words === 'none') out.push('"More below" on, but no words show');
+        }
+        const first = summaries[0]?.getBoundingClientRect();
+        const picture = !!document.querySelector('.check-question:first-child > .step-figure');
+        if (first && first.bottom > edge + 0.5 && !(picture && more))
+          out.push(`the first answer at ${Math.round(first.top)}-${Math.round(first.bottom)}, the keys at ${Math.round(edge)}`);
+        return { out, more };
+      });
+      misses.push(...found.out.map((w) => `${path}: ${w}`));
+      if (!found.more) continue;
+      await page.evaluate(() => window.scrollTo(0, 200));
+      await expect(page.locator('.player-nav'), `${path}: "More below" scrolled`).not.toHaveAttribute('data-more-below');
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await expect(page.locator('.player-nav'), `${path}: "More below" back at the top`).toHaveAttribute('data-more-below');
+    }
+    await context.close();
+    expect(misses).toEqual([]);
+  });
