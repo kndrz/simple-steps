@@ -16,23 +16,24 @@ order: 407
 group: safe
 reviewed: 2026-12-26
 title: Puslapis liepia spausti klavišus, kad įrodytumėte, jog nesate robotas? Tai apgaulė
-summary: Tikras „Aš ne robotas“ tik paprašo pažymėti langelį ar išsirinkti paveikslėlius. Liepia spausti klavišus ar ką nors įklijuoti? Uždarykite puslapį.
+summary: Tikras „Aš ne robotas“ viską atlieka pačiame puslapyje. Liepia paspausti klavišų derinį ar ką nors įklijuoti? Uždarykite puslapį.
 minutes: 3
 recipe: stay-safe
 level: everyday
 teaches: [fake-captcha]
 skills: {fake-captcha: Atpažinti netikrą „Aš ne robotas“ patikrinimą}
 platforms: [windows, mac]
+sensitive: true
 short:
-  - Tikras patikrinimas prašo tik pažymėti langelį ar išsirinkti paveikslėlius.
-  - Liepia paspausti klavišus, įklijuoti tekstą ar atidaryti „Terminal“? Tai apgaulė.
+  - Tikras patikrinimas prašo pažymėti langelį, išsirinkti paveikslėlius ar sudėti dėlionę – visa tai pačiame puslapyje.
+  - Liepia paspausti klavišų derinį (pavyzdžiui, „Windows“ ir „R“), ką nors įklijuoti ar atidaryti „Terminal“? Tai apgaulė.
   - Nieko nespauskite – uždarykite skirtuką.
-  - Jau paspaudėte? Atjunkite internetą ir skambinkite į banką.
+  - Jau paspaudėte? Atjunkite internetą ir tame kompiuteryje nebeveskite slaptažodžių. Skambinkite į banką.
 steps:
   - title: Kaip atrodo apgaulė
     kind: read
     text: |
-      Langelis „Aš ne robotas“ jau pažymėtas, bet puslapis prašo dar „patvirtinti“ – paspausti kelis klavišus ir „Enter“ (1). Taip jūs patys paleidžiate sukčių komandą.
+      Langelis „Aš ne robotas“ jau pažymėtas, bet puslapis prašo dar „patvirtinti“ – paspausti kelis klavišus ir „Enter“ (1). Puslapis jau slapta nukopijavo sukčių komandą – įklijavę ją paleistumėte patys.
     image:
       src: media/shared/fake-captcha/fake-check.svg
       alt: 'Naršyklės langas. Kortelėje – pažymėtas langelis, po juo – trys eilutės klavišų. 1 – apibrėžtos klavišų eilutės.'
@@ -45,19 +46,18 @@ steps:
         why: Kompiuteryje įsidiegs programa, kuri vagia slaptažodžius ir banko duomenis.
         good: false
       - text: Nieko nespausti ir uždaryti skirtuką
-        why: Tinka. Tikras patikrinimas klavišų ir įklijavimo niekada neprašo.
+        why: Tinka. Tikras patikrinimas klavišų derinių ir įklijavimo niekada neprašo.
         good: true
-  - title: Uždarykite skirtuką
-    kind: do
-    away: true
-    text: Spustelėkite kryžiuką skirtuko viršuje (1). Neužsidaro? Uždarykite visą naršyklę.
+  - title: Pamatėte tokį puslapį? Uždarykite skirtuką
+    kind: read
+    text: |
+      Spustelėkite kryžiuką ant to skirtuko (1). Neužsidaro? Uždarykite visą naršyklę.
     image:
       src: media/shared/fake-captcha/close-tab.svg
       alt: 'Naršyklės langas su išblukusia kortele. 1 – apibrėžtas kryžiukas ant skirtuko viršuje.'
-    tip: Klaviatūra greičiau – kartu „Ctrl“ ir „W“ („Mac“ – „Command“ ir „W“).
   - title: Jau paspaudėte?
     kind: read
     text: |
-      Atjunkite internetą. Paskambinkite į banką. Telefonu pasikeiskite el. pašto ir banko slaptažodžius. Kompiuterį duokite patikrinti kompiuterių servisui.
+      Atjunkite internetą: ištraukite laidą arba išjunkite „Wi‑Fi“. Tame kompiuteryje nebeveskite slaptažodžių. Paskambinkite į banką. Telefonu pasikeiskite el. pašto ir banko slaptažodžius. Kompiuterį duokite patikrinti servisui.
 ---
-Tikras patikrinimas prašo tik pažymėti langelį arba išsirinkti paveikslėlius. Kaip atpažinti kitus sukčius, rodo 4 pamoka.
+Tikras patikrinimas viską atlieka pačiame puslapyje ir klavišų derinių neprašo. Kaip atpažinti kitus sukčius, rodo 4 pamoka.

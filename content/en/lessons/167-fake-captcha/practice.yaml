@@ -7,7 +7,7 @@ check:
         why: That would run the scammers' command.
       - text: I close the tab and press nothing.
         right: true
-        why: A real check doesn't ask for keys.
+        why: A real check doesn't ask for key combinations.
       - text: I press them, but only once.
         why: Once is enough for them. Close the page.
   - question: Which check is real?

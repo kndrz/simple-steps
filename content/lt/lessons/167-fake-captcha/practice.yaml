@@ -7,7 +7,7 @@ check:
         why: Taip paleistumėte sukčių komandą.
       - text: Uždarau skirtuką ir nieko nespaudžiu.
         right: true
-        why: Tikras patikrinimas klavišų neprašo.
+        why: Tikras patikrinimas klavišų derinių neprašo.
       - text: Paspaudžiu, bet tik vieną kartą.
         why: Užtenka ir vieno karto. Uždarykite puslapį.
   - question: Kuris patikrinimas tikras?
