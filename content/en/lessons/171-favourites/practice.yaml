@@ -9,16 +9,16 @@ check:
       - text: Dial the number by hand each time.
         why: Slower, and easy to get wrong.
       - text: Write her number down on a slip of paper.
-        why: Paper gets lost. The star is quicker.
-  - question: You starred a neighbour but don't want to any more. What do you do?
+        why: The slip may get lost. The star is quicker.
+  - question: You added a neighbour to your favourites but changed your mind. What do you do?
     answers:
       - text: I delete their contact.
         why: No need; the number may still be useful.
-      - text: I take the star off the same way.
+      - text: I remove them from favourites.
         right: true
         why: The contact stays, just not first.
-      - text: Nothing; the star can't be taken off.
-        why: It can. Press the star again.
+      - text: Nothing; it can't be undone now.
+        why: It can, and the contact stays.
   - question: Where do you find the people you starred?
     answers:
       - text: In the Phone app, right at the top.

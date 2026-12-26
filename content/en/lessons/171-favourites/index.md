@@ -1,10 +1,11 @@
 ---
+unverified: "Nobody has seen the iPhone button or Samsung's star on a real phone in this language"
 id: 171-favourites
 status: published
 order: 411
 group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "d6d445b3f23a", practice: "dcb5db8795a2"}
+translatedFrom: {lang: lt, source: "ed2f9767d4b3", practice: "f89ffebd46e5"}
 title: Call the people closest to you with one press
 summary: You call the same people every day? Mark them with a star; they'll come first, with no searching through the list.
 minutes: 2
@@ -45,20 +46,19 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open the Phone app. At the bottom, press **Home** (1); starred people are at the top. On a Samsung phone they are at the top of **Contacts**. Press the person (2), and the phone calls.
+    text: Open the Phone app. The people you starred are at the top of the list. Press the person (1). Their page opened? Press the handset.
     image:
       src: media/shared/favourites/fav-call-android.svg
-      alt: 'Two phones. 1: the first tab at the bottom, with a house sign, outlined. 2: the first person at the top, outlined.'
-      marked: [Home]
-      unmarked: {Contacts: device}
-    tip: A tab with a star at the bottom? Press it; that's an older version of the app.
+      alt: 'A phone. At the top, three people in a row. 1: the first one, outlined.'
+    tip: Not at the top? At the bottom, press “Home” (on Samsung, “Contacts”) or the tab with the star.
   - title: Call with one press
     kind: do
     only: [iphone]
     away: true
-    text: Open the Phone app and press “Calls” at the bottom. Favorites are at the top (1). No Calls tab? Press “Favorites”. Press the person, and the phone calls.
+    text: Open the Phone app and press the **Calls** tab at the bottom (1). No Calls tab? Press the tab with the star. Press the person at the top (2), and the phone calls.
     image:
       src: media/shared/favourites/fav-call-iphone.svg
-      alt: 'A phone. At the top, three people in a row. 1: the first one, outlined.'
+      alt: 'Two phones. 1: the first tab at the bottom, outlined. 2: the first of three people in a row at the top, outlined.'
+      marked: [Calls]
 ---
-Mark other close people too: family, your doctor, a neighbour. You can take the star off any time the same way.
+Mark other close people too: family, your doctor, a neighbour. Changed your mind? You can take them off favourites any time; the contact stays.

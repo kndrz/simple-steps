@@ -5,8 +5,8 @@
 # Faktai (skaityta 2026-12-26):
 # - „Android“ („Google“ programa „Telefonas“): kontaktas › žvaigždutė viršuje; nuo 2025 m. pertvarkos žmonės su žvaigždute –
 #   skirtuko „Pagrindinis“ (Home) viršuje, skirtuko su žvaigždute nebėra (9to5google 2025-08-21, 2026-12-16; žr. ir 82 pamoką).
-#   „Samsung“ – mygtukas su žvaigždute kontakto puslapio apačioje, mėgstami – skirtuko „Kontaktai“ viršuje (Samsung AU
-#   „Set favourite contacts“).
+#   Taip pat kontaktų sąrašo viršuje (Google lt 2811745). „Samsung“ – žvaigždutė kontakto puslapio apačioje, mėgstami –
+#   skirtuko „Adresatai“ viršuje; paspaudus žmogų atsidaro jo puslapis (Samsung US ANS00080368, ANS10007259).
 # - Apple lt „Skambinkite“ (iOS 26, iph3c993cbc): „mėgstami“, skirtukas „Mėgstama“ (Klasikinis), „Skambučiai“ (Sujungtas).
 # - „iPhone“: adresato kortelės apačioje „Add to Favorites“, tada pasirinkti skambutį. iOS 26 „Unified“ išdėstyme
 #   mėgstamiausi – skambučių sąrašo viršuje, „Classic“ – skirtuke „Favorites“ (Apple 126076, „Use Unified layout in the
@@ -58,20 +58,19 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite programėlę „Telefonas“. Apačioje paspauskite **Pagrindinis** (1) – žmonės su žvaigždute viršuje. „Samsung“ telefone jie – skirtuko **Kontaktai** viršuje. Paspauskite žmogų (2) – telefonas skambins.
+    text: Atidarykite programėlę „Telefonas“. Pažymėti žmonės – sąrašo viršuje. Paspauskite žmogų (1). Atsidarė jo puslapis? Paspauskite ragelį.
     image:
       src: media/shared/favourites/fav-call-android.svg
-      alt: 'Du telefonai. 1 – apačioje apibrėžtas pirmasis skirtukas su namelio ženklu. 2 – viršuje apibrėžtas pirmasis žmogus.'
-      marked: [Pagrindinis]
-      unmarked: {Kontaktai: device}
-    tip: Apačioje yra skirtukas su žvaigždute? Paspauskite jį – tai senesnė programėlės versija.
+      alt: 'Telefonas. Viršuje – trys žmonės eilėje. 1 – apibrėžtas pirmasis.'
+    tip: Viršuje jų nėra? Apačioje paspauskite „Pagrindinis“ („Samsung“ – „Adresatai“) arba skirtuką su žvaigždute.
   - title: Paskambinkite vienu paspaudimu
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite programėlę „Telefonas“ ir apačioje paspauskite „Skambučiai“. Mėgstami žmonės – viršuje (1). Tokio skirtuko nėra? Paspauskite „Mėgstama“. Paspauskite žmogų – telefonas skambins.
+    text: Atidarykite programėlę „Telefonas“ ir apačioje paspauskite skirtuką **Skambučiai** (1). Tokio nėra? Paspauskite skirtuką su žvaigždute. Paspauskite žmogų viršuje (2) – telefonas skambins.
     image:
       src: media/shared/favourites/fav-call-iphone.svg
-      alt: 'Telefonas. Viršuje – trys žmonės eilėje. 1 – apibrėžtas pirmasis.'
+      alt: 'Du telefonai. 1 – apačioje apibrėžtas pirmasis skirtukas. 2 – viršuje apibrėžtas pirmasis žmogus iš trijų eilėje.'
+      marked: [Skambučiai]
 ---
-Pažymėkite ir kitus artimus žmones – šeimą, gydytoją, kaimyną. Žvaigždutę bet kada galite nuimti tuo pačiu keliu.
+Pažymėkite ir kitus artimus žmones – šeimą, gydytoją, kaimyną. Persigalvojote? Iš mėgstamiausių juos galite bet kada pašalinti, kontaktas liks.

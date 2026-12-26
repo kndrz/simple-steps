@@ -7,24 +7,24 @@ check:
         right: true
         why: Ji bus pirma, viršuje.
       - text: Kas kartą rinkti numerį ranka.
-        why: Ilgiau, ir lengva suklysti.
+        why: Ilgiau užtrunka, ir lengva suklysti.
       - text: Užsirašyti jos numerį ant popieriaus lapelio.
-        why: Popierius pasimes. Žvaigždutė greičiau.
-  - question: Pažymėjote kaimyną žvaigždute, bet nebenorite. Ką darote?
+        why: Lapelis gali pasimesti. Su žvaigždute greičiau.
+  - question: Kaimyną įtraukėte į mėgstamiausius, bet persigalvojote. Ką darote?
     answers:
       - text: Ištrinu jo kontaktą.
         why: Nereikia – numeris dar pravers.
-      - text: Tuo pačiu keliu nuimu žvaigždutę.
+      - text: Pašalinu jį iš mėgstamiausių.
         right: true
         why: Kontaktas lieka, tik nebe pirmas.
-      - text: Nieko – žvaigždutės nuimti negalima.
-        why: Galima. Paspauskite žvaigždutę dar kartą.
+      - text: Nieko – to atšaukti jau nebegalima.
+        why: Galima, ir kontaktas niekur nedings.
   - question: Kur rasti žmones, pažymėtus žvaigždute?
     answers:
-      - text: Programoje „Telefonas“, pačiame viršuje.
+      - text: Programėlėje „Telefonas“, pačiame viršuje.
         right: true
         why: Ten jie visada pirmi.
       - text: Nuotraukose.
-        why: Ne. Jie programoje „Telefonas“.
-      - text: Tik telefono nustatymuose, gilių meniu viduje.
-        why: Ne. Jie programoje „Telefonas“, iš karto matomi.
+        why: Ne. Jie programėlėje „Telefonas“.
+      - text: Tik telefono nustatymuose, giliai meniu.
+        why: Ne. Jie programėlėje „Telefonas“, iš karto matomi.
