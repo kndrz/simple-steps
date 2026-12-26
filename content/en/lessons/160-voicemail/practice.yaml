@@ -1,0 +1,30 @@
+# Check yourself for lesson 160 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A sign with two little wheels appeared at the top of the screen. What does it mean?
+    answers:
+      - text: The phone has a virus.
+        why: No. It's the voice message sign.
+      - text: Someone left a voice message.
+        right: true
+        why: Hold 1 and you'll hear it.
+      - text: The phone's storage is running out; I need to delete things.
+        why: No. It's the voice message sign.
+  - question: You pressed 1 briefly on the keypad, but nothing happens. Why?
+    answers:
+      - text: Voicemail doesn't work.
+        why: It does. You just need to hold 1 longer.
+      - text: You needed to hold 1, not press it.
+        right: true
+        why: Held down, it calls your voicemail.
+      - text: You need to install a separate app for voicemail first.
+        why: No need. Holding 1 is enough.
+  - question: A voice message says “Call this number urgently, or we'll block your account”. What do you do?
+    answers:
+      - text: I call that number right away.
+        why: That's how scammers work. Call your bank on a number you know.
+      - text: I don't call; I check with my bank myself.
+        right: true
+        why: A real bank doesn't scare you like this. Call it yourself.
+      - text: I listen a few more times and then call.
+        why: That's how scammers work. Don't call the number given.
