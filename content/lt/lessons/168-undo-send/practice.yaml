@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 168 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite žodžius,
+# palikite atsakymų tvarką ir right:. Be „Pabandykite“ ekrano: mokinys daro tikrame telefone ar kompiuteryje.
+check:
+  - question: Ką tik išsiuntėte sąskaitą be priedo. Apačioje matote „Anuliuoti“. Ką darote?
+    answers:
+      - text: Paspaudžiu „Anuliuoti“.
+        right: true
+        why: Laiškas grįš į rašymą – pridėkite priedą ir siųskite iš naujo.
+      - text: Laukiu, kol juosta dings.
+        why: Tada laiškas išeis be priedo. Spauskite „Anuliuoti“.
+      - text: Ištrinu laišką iš „Išsiųstų“.
+        why: Gavėjas jį vis tiek gaus. Spauskite „Anuliuoti“.
+  - question: Laiškas išsiųstas prieš valandą su klaida. Ar „Anuliuoti“ dar padės?
+    answers:
+      - text: Taip, jei rasiu jį „Išsiųstuose“.
+        why: Ne, „Anuliuoti“ veikia vos kelias sekundes.
+      - text: Ne, parašysiu trumpą pataisymą.
+        right: true
+        why: Laikas praėjo. Antras laiškas su pataisymu – geriausia išeitis.
+      - text: Taip, jei paskambinsiu „Google“.
+        why: Ne. „Google“ išsiųsto laiško nesugrąžina.
+  - question: Dažnai susizgrimbate per vėlu. Ką galite padaryti kompiuteryje?
+    answers:
+      - text: Nustatyti „Anuliuoti siuntimą“ – 30.
+        right: true
+        why: Turėsite 30 sekundžių vietoj kelių.
+      - text: Siųsti laiškus tik iš telefono.
+        why: Tai nieko nepakeis. Pailginkite laiką nustatymuose.
+      - text: Kaskart prieš siunčiant išjungti internetą.
+        why: Nereikia. Pailginkite laiką nustatymuose.
