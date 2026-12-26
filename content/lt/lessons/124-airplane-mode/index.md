@@ -66,7 +66,7 @@ steps:
     text: |
       Perbraukite iš ekrano viršaus žemyn (1) ir paspauskite **Lėktuvo režimas** (2) – viršuje atsiras lėktuvas (3). Paspauskite mygtuką dar kartą ir perbraukite aukštyn – mygtukai pasislėps. Kai vėl matysite ryšio stulpelius, spauskite „Toliau“.
 
-      „Samsung“ telefone braukite nuo viršutinio dešiniojo kampo.
+      „Samsung“ – braukite žemyn nuo viršutinio dešiniojo kampo.
     image:
       src: media/shared/airplane/airplane-android.svg
       alt: 'Telefonas su greitųjų nustatymų mygtukais. 1 – rodyklė žemyn nuo ekrano viršaus. 2 – apibrėžtas mėlynas mygtukas su lėktuvu. Dešinėje padidintas ekrano viršus; 3 – apibrėžtas lėktuvas šalia baterijos.'
