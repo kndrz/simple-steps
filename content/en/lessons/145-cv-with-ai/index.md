@@ -1,7 +1,7 @@
 ---
 id: 145-cv-with-ai
 status: published
-translatedFrom: {lang: lt, source: "267f2d2d0800", practice: "426a5d423be9"}
+translatedFrom: {lang: lt, source: "41cfebb3b6a6", practice: "e582758592d6"}
 order: 385
 group: work
 reviewed: 2026-12-26
@@ -18,26 +18,27 @@ platforms: [android, iphone, windows, mac, chromebook]
 # Facts checked (not learner text), read 2026-12-26:
 # - Why this lesson: changing jobs at any age means a first CV in years, and a list of jobs in plain words is enough
 #   for AI to lay it out. The model is lesson 09 (a price quote from notes): See, Do in a new chat, Your own in the
-#   same chat.
+#   same chat; then lesson 07's last step, copy it out and finish it there (walk round 24: "delete it" said where, and
+#   the copy step is an action, so it is a step's text, not a tip).
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/ (as lessons 09 and 10).
 # - Chats may be used to improve the model unless the setting is switched off, so the name, phone, address, date of
-#   birth and ID number stay out of the chat: old CVs and many CV forms carry them (short 3, step 3, check question 2): https://help.openai.com/en/articles/7730893-data-controls-faq
+#   birth and ID number stay out of the chat: old CVs and many CV forms carry them (short 3, step 3 and its title, check question 2): https://help.openai.com/en/articles/7730893-data-controls-faq
 # - The EU's youth portal, here in Lithuanian (https://youth.europa.eu/sites/default/files/making_your_cv_standout_lt_2.pdf):
-#   a CV fits on "no more than two pages"; "make a separate CV for each job you apply for" (step 3's tip, question 3).
+#   a CV fits on "no more than two pages"; "make a separate CV for each job you apply for" (step 4's tip, question 3).
 # - chatgpt.com, signed out, from the EU (lessons 09 and 10, read live 2026-12-19): a cookie window first; no account
 #   needed.
 # - Step 1's answer is made up to show an added line, so it stands under "AI app", never under a product's name
 #   (builder rule 6). Step 2's prompt has not been asked live yet: a walker asks it once on chatgpt.com and notes
 #   what ChatGPT adds.
-# Pictures: lesson 09's drawings (public/media/shared/explain/clean-copy.svg, public/media/shared/chatgpt/), shared by
-#   every language.
+# Pictures: lesson 09's drawings (public/media/shared/explain/clean-copy.svg, public/media/shared/chatgpt/) and lesson 07's
+#   copy drawing (chatgpt/phone-copy.svg), shared by every language.
 # Translating: the notes name a driving licence "for cars and lorries"; use your country's words or categories.
 short:
   - Press **Open chatgpt.com** below. No account needed.
   - 'In your own words, write where and when you worked, what you did and what you can do. Add: “Write a short CV. Add nothing.”'
-  - Leave out your name, phone, address, date of birth and ID number. Add what's needed yourself afterwards.
-  - Read every line. Delete anything you did not do.
-  - Looks right? Under the answer, press the two sheets and paste the text into a document or an email.
+  - Leave out your name, phone, address, date of birth and ID number.
+  - Under the answer, press the two sheets and paste the text into a document or an email.
+  - There, read every line and delete anything you did not do. Then add your name and phone number.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/clean-copy.svg
@@ -50,7 +51,7 @@ explain:
 steps:
   - title: 'See it: from notes to a CV'
     kind: read
-    text: 'The line in bold was not in the notes: AI added it, although you asked for nothing extra. Delete anything like that.'
+    text: 'The line in bold was not in the notes: AI added it, although you asked for nothing extra. Anything like that has to go.'
     example:
       app: AI app
       turns:
@@ -80,17 +81,24 @@ steps:
       alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
       marked: [Paste, Ctrl, V]
     tip: 'On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).'
-  - title: Now, a CV of yours
+  - title: Your CV, without your ID number or address
     kind: do
     text: |
       In the same chat, in the box (1), write your jobs, years and skills. Leave out your name, phone, address, date of birth and ID number. Add: “Write a short CV. Add nothing.” Press the arrow (2).
-
-      Read every line.
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first answer, 1 marks a request typed in the box and not sent yet, 2 the round button with the arrow.'
       marked: [arrow]
-    tip: Looks right? Under the answer, press the two sheets and paste the text into a document or an email. Add your name and phone number. Applying for another job? Paste the job ad and ask AI to fit the CV to it, adding nothing.
+    tip: A few lines are enough, as in the example – the years, the place and what you did.
+  - title: Copy it and finish it
+    kind: do
+    away: true
+    text: |
+      Under the answer, press the two sheets and paste the text into a document or an email. There, read every line and delete anything you did not do. Then add your name and phone number.
+    image:
+      src: media/shared/chatgpt/phone-copy.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: a row of small signs under the answer. The first one, two sheets, is ringed.'
+    tip: Rather fix it in the chat? Tell AI what to delete, for example “Delete the line about the team”. Then copy the new answer. Applying for another job? Paste the job ad and ask AI to fit the CV to it, adding nothing.
 ---
 You know what work you did. AI turns your notes into a clear text.
 

@@ -28,4 +28,4 @@ check:
         right: true
         why: Yes. Paste the ad and ask AI to bring forward what fits it, adding nothing.
       - text: I send the same one, unchanged.
-        why: You can, but a CV fitted to the ad stands out more.
+        why: You can, but a CV fitted to the ad stands out more, and it takes a minute.
