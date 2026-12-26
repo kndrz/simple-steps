@@ -16,7 +16,7 @@
 # Pictures: drawings without words (media/shared/chat/wadl-*.svg).
 id: 170-whatsapp-autodownload
 status: published
-translatedFrom: {lang: lt, source: "d6c3db9d328b", practice: "36ce40b99a09"}
+translatedFrom: {lang: lt, source: "92f15dedf09a", practice: "36ce40b99a09"}
 order: 410
 group: device
 reviewed: 2026-12-26
@@ -78,7 +78,7 @@ steps:
     text: Press the second line, with “Wi-Fi” (1). Untick **Videos**, the third line (2), and press **OK** (3). A tick there in the other lines? Untick it too.
     image:
       src: media/shared/chat/wadl-android.svg
-      alt: 'Two phones. 1, in a list, the second of three lines is outlined. 2, in a window of four lines, the third, with no tick, is outlined. 3, at the bottom, the green word on the right is outlined.'
+      alt: 'Two phones. 1, in a list, the second of three lines is outlined. 2, in a window of four ticked lines, the third is outlined. 3, at the bottom, the green word on the right is outlined.'
       marked: [Videos, OK]
     tip: Too many photos as well? Untick “Photos” too.
   - title: Turn videos off

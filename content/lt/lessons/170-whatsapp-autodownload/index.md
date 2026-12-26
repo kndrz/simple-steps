@@ -79,7 +79,7 @@ steps:
     text: Paspauskite antrą eilutę, su „Wi-Fi“ (1). Nuimkite varnelę prie **Vaizdo įrašai**, trečioje eilutėje (2), ir paspauskite **Gerai** (3). Kitose eilutėse ten varnelė? Nuimkite ir ją.
     image:
       src: media/shared/chat/wadl-android.svg
-      alt: 'Du telefonai. 1 – sąraše apibrėžta antroji iš trijų eilučių. 2 – lange iš keturių eilučių apibrėžta trečioji, be varnelės. 3 – apačioje apibrėžtas žalias žodis dešinėje.'
+      alt: 'Du telefonai. 1 – sąraše apibrėžta antroji iš trijų eilučių. 2 – lange iš keturių pažymėtų eilučių apibrėžta trečioji. 3 – apačioje apibrėžtas žalias žodis dešinėje.'
       marked: [Vaizdo įrašai, Gerai]
     tip: Ir nuotraukų per daug? Nuimkite varnelę ir prie „Nuotraukos“.
   - title: Išjunkite vaizdo įrašus
