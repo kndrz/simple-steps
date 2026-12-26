@@ -8,6 +8,7 @@
  *  - every link to another website opens in a new tab (target=_blank rel=noopener): the learner
  *    never leaves the lesson's own tab
  *  - every email address comes with its "Copy" key (no bare mailto: link, no address as plain text)
+ *  - no lookbehind in a script the browser gets (Safari and iOS before 16.4 drop the whole file)
  */
 import { existsSync } from 'node:fs';
 import { loadConfigFile } from './lib/config.mjs';
@@ -15,7 +16,9 @@ import {
   cspProblems,
   externalRequestsInHtml,
   externalUrlsInAsset,
+  inlineScripts,
   linksLeavingTheTab,
+  lookbehindsInScript,
   mailtoWithoutCopyKey,
   plainEmailAddresses,
   scanDist,
@@ -29,6 +32,8 @@ if (!existsSync(dist)) {
 }
 const { url } = loadConfigFile();
 const own = new URL(url).origin;
+const oldSafari = (found) =>
+  `lookbehind ${found} in a script the browser gets: Safari and iOS before 16.4 cannot read it and drop the whole script (write the expression without it)`;
 
 const problems = [
   ...scanDist(dist, ['.html'], (html) => {
@@ -50,6 +55,8 @@ const problems = [
         (a) => `email address as plain text, without its Copy key (use src/components/EmailAddress.astro or a Markdown mailto: link): ${a}`,
       ),
     );
+    // "(?<" is rare in a page: only then are its inline scripts taken out and read.
+    if (html.includes('(?<')) p.push(...inlineScripts(html).flatMap(lookbehindsInScript).map(oldSafari));
     if (/\{\{[^}]*\}\}/.test(html)) p.push(`unfilled placeholder ${html.match(/\{\{[^}]*\}\}/)[0]}`);
     if (!/<html[^>]*\slang="[^"]+"/.test(html)) p.push('missing <html lang>');
     if (/<iframe\b/i.test(html)) p.push('<iframe> found');
@@ -57,6 +64,7 @@ const problems = [
     return p;
   }),
   ...scanDist(dist, ['.js', '.css', '.mjs'], (text) => externalUrlsInAsset(text).map((u) => `external URL in asset ${u}`)),
+  ...scanDist(dist, ['.js', '.mjs'], (text) => lookbehindsInScript(text).map(oldSafari)),
   // Only the media a page shows goes live (astro.config.ts › dropDisabledLocaleMedia).
   ...unlinkedMedia(dist).map((f) => `${dist}/${f}: published, but no page shows it (it may show another site's name)`),
 ];
@@ -66,5 +74,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  'check-dist: OK (no third-party requests, strict CSP, outside links in a new tab, emails with a Copy key, placeholders filled, lang + alt present, only media a page shows)',
+  'check-dist: OK (no third-party requests, strict CSP, outside links in a new tab, emails with a Copy key, placeholders filled, lang + alt present, only media a page shows, no lookbehind in a script)',
 );

@@ -199,6 +199,26 @@ export function scanDist(dist, exts, check) {
 /** Script types the browser does not run (data blocks); CSP does not apply to them. */
 const DATA_SCRIPT = /^(application\/(ld\+)?json|text\/plain)$/i;
 
+/** The inline scripts of a page that the browser runs: not a file (src), not a data block. */
+export function inlineScripts(html) {
+  const out = [];
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const type = m[1].match(/\stype="([^"]*)"/i)?.[1] ?? '';
+    if (!/\ssrc=/.test(m[1]) && !DATA_SCRIPT.test(type) && m[2].trim()) out.push(m[2]);
+  }
+  return out;
+}
+
+/**
+ * Lookbehinds ("(?<=…)", "(?<!…)") in a script the browser gets. Safari and iOS before 16.4 cannot
+ * read one: a regular expression written with it is a syntax error, and the browser drops the whole
+ * file (until 2026-12-26 one in src/lib/address-breaks.ts took the scripts of every step from those
+ * phones); one built from a string throws when it runs. Code that only the build runs may use them.
+ */
+export function lookbehindsInScript(text) {
+  return [...text.matchAll(/\(\?<[=!][^)\n]{0,40}\)?/g)].map((m) => m[0]);
+}
+
 /**
  * Content-Security-Policy problems in a built page: the policy must be there, must not allow
  * inline or eval'd code, and the page must not rely on things the policy blocks silently

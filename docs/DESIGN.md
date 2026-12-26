@@ -314,7 +314,11 @@ word next to them is the name.
   screen readers. With very big text the keys get their words back and take two rows instead.
 - **Back / Next always in the same place**: stuck to the bottom of the screen on a phone, at the
   bottom of the text column on a wide screen. Next is amber and wider. They are plain links, so
-  they work without JavaScript and with the browser's own Back button. On a step to do
+  they work without JavaScript and with the browser's own Back button. **A step that has just
+  opened takes no press on them for half a second** (a clear sheet over the bar, `nav-arm` in
+  `player.css`; the same on the test's page and on the device question): the second press of a
+  double click lands on the next step's keys, in the same place, and it skipped that step unread
+  and ticked it. The keyboard and screen readers are not held (`tests/e2e/player.spec.ts`). On a step to do
   (`kind: do`) the amber key says **"I did it, next"** (last step: "I did it, finish"): it ticks
   the step and goes on. **"Skip this step"** under the tick goes on without ticking (screen readers
   hear "Goes on without ticking this step."). It is not called "Next": lessons ask to press an
@@ -1207,6 +1211,9 @@ page and the picture link opens the file. `min()` and `dvh` have plain fallbacks
 
 **Oldest browsers we support:** the scripts need Safari and iOS 15.4, Chrome and Edge 98, Samsung
 Internet 18, Firefox 94 (`structuredClone`, `Object.hasOwn`, `.at()`; Astro ships them as written).
+No script the browser gets holds a regular expression lookbehind (`(?<=…)`, `(?<!…)`; Safari and iOS
+read one only from 16.4): an older iPhone drops the whole script file that has one, and `check-dist`
+fails on it.
 The layout also uses `:has()` and container queries (Safari and iOS 16, Chrome and Edge 105, Firefox
 121); older browsers skip those rules (not tested). Checked automatically: only today's Chromium, as
 a desktop and an emulated Pixel 7 (`tests/config/playwright.config.ts`), and lesson 12 without

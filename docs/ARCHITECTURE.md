@@ -118,7 +118,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `screenshots.mjs` | `npm run shots` | The pictures in `docs/screenshots/` |
 | `ux-walk.mjs` | `npm run ux:walk` | A new learner walks several lessons in a row on phones and a laptop; flags what single-page checks miss ([ux-audit-checklist.md](ux-audit-checklist.md)) |
 | `picture-marks.mjs` | `npm run marks` | Finds the marks on step pictures for the phone's bigger window around them: `capture/picture-marks.json` ([CAPTURE.md](CAPTURE.md#run)) |
-| `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, every email address with its Copy key, sitemap and robots |
+| `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, every email address with its Copy key, no lookbehind in a script (old iPhones drop the file), sitemap and robots |
 | `check-media.mjs` | `npm run check:media` | The size budget of pictures and clips |
 | `check-doc-links.mjs` | `npm run check:docs` | Relative links and anchors in every Markdown file; full addresses only in the pull request and issue templates |
 | `python-tool.mjs`, `python/` | `npm run check:licenses`, `npm run check:workflows` | The gate's two Python tools, installed in the image from `python/requirements.txt` (versions and hashes pinned): `reuse lint` (every file licensed, `REUSE.toml`) and `zizmor` (the workflows' security). On a bare machine without them they say they skipped |

@@ -26,9 +26,13 @@
 #   after it: "They match: the first code. They differ, or you started nothing: Cancel" (smart-id.com: cancel the
 #   request, above). The text says to type what the bank asks for; the tip, that a user ID or an ID number may be
 #   typed only on the bank's real page or app (a bank's login asks for them before the code: the walk's finding).
+# - 2026-12-26, after the whole-project review: "open the bank yourself". The control code also matches on a fake
+#   page that passes everything on between the person and the real bank, so comparing the codes is not enough. The
+#   rule is line 2 of the short version, step 1 (three things, a third card: a link opened the page) and the first
+#   sentence of step 3; the third Check yourself question is a page from a search that shows the same code.
 # The screen is drawn after the picture on smart-id.com: the service's name on top, a line that says what you
-# confirm, the circles of the code, round keys, the key that cancels at the bottom left. The codes 4827 and 7391 are
-# made up. The drawing has no words, shared by all languages (media/shared/services/).
+# confirm, the circles of the code, round keys, the key that cancels at the bottom left. The codes 4827, 7391 and 5512
+# are made up. The drawing has no words, shared by all languages (media/shared/services/).
 # Translating: the title, the summary, lines 1 and 4 of the short version and the tip of step 3 are the places for
 # your country's app (country: below). The source language also names its app and its two codes in the steps
 # themselves, where people know them by name: you may do the same in steps 1 to 3. Write the names of the codes and
@@ -36,7 +40,7 @@
 # pages here. The amounts are made up: add your currency.
 id: 29-confirm-on-phone
 status: published
-translatedFrom: {lang: lt, source: "664b8d286a3f", practice: "48aad5d13d94"}
+translatedFrom: {lang: lt, source: "b66dafb88b49", practice: "e9e922602fee"}
 countryChecked: [title, summary, short 1, short 4, step 3 tip]
 order: 29
 group: services
@@ -50,7 +54,7 @@ sensitive: true
 teaches: [confirm-on-phone]
 short:
   - 'Your sign-in app has two codes: the first logs you in, the second confirms a payment or signs a document.'
-  - Always start the login yourself, in your bank's app or on its page.
+  - 'Always open the bank yourself: its app or an address you know. Not through a link in a message or an ad in the search results.'
   - Before you type a code, check that the control code on the phone matches the bank's page.
   - Before the second code, read what you confirm and the amount.
   - A request arrives and you started nothing? Press **Cancel**.
@@ -72,16 +76,19 @@ country:
   short 4: the name of the code that confirms a payment
   step 3 tip: 'what the app shows: one code or three to choose from; how many wrong tries lock the code; what a bank login asks for'
 steps:
-  - title: 'See it: two requests'
+  - title: 'See it: three requests'
     kind: read
     text: |
-      Before you type a code, compare: did you start it yourself, and do the control codes match?
+      Before you type a code, check three things. You opened the bank yourself. You started the login yourself. The control codes match.
     compare:
-      - text: You pressed “Log in”. The bank's page and your phone show the same control code, 4827.
-        why: You started it and the codes match, so you type the first code.
+      - text: You opened your bank's page yourself and pressed “Log in”. The page and your phone show the same control code, 4827.
+        why: You opened the bank and started the login yourself, and the codes match, so you type the first code.
         good: true
       - text: Evening, the TV is on. Your phone suddenly shows a request with the control code 7391.
         why: You started nothing, so press **Cancel**.
+        good: false
+      - text: A message says “Your account is blocked” and gives a link. A page like your bank's opens. It and your phone show the same code, 5512.
+        why: The link opened the page, not you. A fake page shows the same code too. Press **Cancel**.
         good: false
   - title: The first code or the second?
     kind: read
@@ -95,7 +102,7 @@ steps:
     kind: do
     away: true
     text: |
-      Open your bank's app or page, choose your sign-in app and type what the bank asks for. Compare the control codes. They match: type the first code (1). They differ, or you started nothing: press **Cancel** (2).
+      Open the bank yourself, not through a link or an ad. Choose your sign-in app and type what the bank asks for. The codes match: type the first code (1). They differ, or you started nothing: press **Cancel** (2).
 
       Logging in on the same phone? The sign-in app opens by itself: check who is asking.
     image:

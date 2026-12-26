@@ -190,6 +190,26 @@ html.has-bottom-keys {
 .player-nav .button[rel='next'] {
   flex-grow: 1.5;
 }
+/* A step that has just opened takes no press on Back / Next for half a second: a clear sheet lies
+   over the bar, then is gone. A second quick press (a double click by habit, or one more because
+   nothing seemed to happen) lands on the next step's keys, which stand in the same place: it
+   skipped that step unread and ticked it as done. The style alone does it, so it works without
+   JavaScript too. The keyboard and a screen reader are not held: they press the key itself, not a
+   place on the screen. A sheet with `visibility`, not `pointer-events` on the keys: every browser
+   can step `visibility` in an animation. */
+.player-nav::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  visibility: hidden;
+  animation: nav-arm 0.5s step-end;
+}
+@keyframes nav-arm {
+  from {
+    visibility: visible;
+  }
+}
 /* Very big text (the keys measured in text size are narrow): the arrow goes under the words, so
    "I did it, next" in a long language still fits the screen. */
 .player-nav {

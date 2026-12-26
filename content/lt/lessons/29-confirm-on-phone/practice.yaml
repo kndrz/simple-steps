@@ -21,12 +21,12 @@ check:
         why: 'Su PIN2 patvirtinate tai, kas parašyta telefone: 250 €.'
       - text: Vedu PIN1.
         why: 'PIN1 skirtas prisijungti. Čia mokėjimas su neteisinga suma: atšaukite jį.'
-  - question: Prisijungiate prie draudimo bendrovės puslapio. Telefone – jos pavadinimas ir toks pat kontrolinis kodas kaip puslapyje. Ką darote?
+  - question: Paieškoje paspaudėte pirmą eilutę su banko vardu. Puslapis atrodo kaip banko, kodas jame ir telefone sutampa. Tik adresas – ne banko. Ką darote?
     answers:
-      - text: Vedu PIN1.
+      - text: Atšaukiu. Banką atidarau per jo programėlę.
         right: true
-        why: Pradėjote patys, pavadinimas ir kodas sutampa. Prisijungti skirtas PIN1.
-      - text: Atšaukiu – tai įtartina.
-        why: Viskas sutampa, ir pradėjote patys. Taip ir turi būti.
+        why: Netikras puslapis rodo tą patį kodą. Su PIN1 įleistumėte sukčius į savo banką.
+      - text: Vedu PIN1 – juk kodai sutampa, o puslapis kaip banko.
+        why: Kodai sutampa ir netikrame puslapyje. Svarbu, ar banką atidarėte patys.
       - text: Vedu PIN2.
-        why: PIN2 skirtas mokėjimams ir parašams. Prisijungti reikia PIN1.
+        why: PIN2 patvirtintų mokėjimą. Čia neveskite nė vieno kodo – atšaukite.

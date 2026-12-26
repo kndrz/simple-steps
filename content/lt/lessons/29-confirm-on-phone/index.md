@@ -33,9 +33,13 @@
 #   puslapyje ar programėlėje (bankų prisijungimo forma jų prašo prieš kodą: peržiūros radinys, ne skaityta čia).
 # - „Smart-ID“, PIN1 ir PIN2 – programėlės žodžiai, kuriuos žmonės žino. Jie yra ir žingsnių tekste, kortelėse bei
 #   pavyzdyje, kurių country: išvardyti negali; angliška pamoka (šablonas) ten rašo bendrais žodžiais.
+# - 2026-12-26, po viso projekto peržiūros: „banką atidarykite patys“. Kontrolinis kodas sutampa ir netikrame
+#   puslapyje, kuris tarpininkauja tarp žmogaus ir tikro banko, todėl vien palyginti kodus neužtenka. Taisyklė –
+#   santraukos 2 eilutėje, 1 žingsnyje (trys dalykai, trečia kortelė: puslapį atidarė nuoroda) ir 3 žingsnio pirmame
+#   sakinyje; trečias „Pasitikrinkite“ klausimas – puslapis iš paieškos su tuo pačiu kodu.
 # Ekranas nupieštas pagal smart-id.com paveikslėlį: paslaugos pavadinimas viršuje, eilutė „ką tvirtinate“, kodo
 # apskritimai, apvalūs klavišai, „Atšaukti“ apačioje kairėje. Banko mygtukų žodžių pamoka nemini: kiekvienas
-# bankas juos rašo savaip. Kodai 4827 ir 7391 išgalvoti. Piešinys be žodžių (media/shared/services/).
+# bankas juos rašo savaip. Kodai 4827, 7391 ir 5512 išgalvoti. Piešinys be žodžių (media/shared/services/).
 id: 29-confirm-on-phone
 status: published
 order: 29
@@ -50,7 +54,7 @@ sensitive: true
 teaches: [confirm-on-phone]
 short:
   - '„Smart-ID“ turi du kodus: PIN1 – prisijungti, PIN2 – patvirtinti mokėjimą ar pasirašyti dokumentą.'
-  - Prisijungti visada pradėkite patys, banko programėlėje ar puslapyje.
+  - Banką visada atidarykite patys – jo programėlę ar adresą, kurį žinote. Ne per nuorodą žinutėje ir ne per reklamą paieškoje.
   - Prieš vesdami PIN1 palyginkite, ar kontrolinis kodas telefone toks pat kaip banko puslapyje.
   - Prieš PIN2 perskaitykite, ką tvirtinate, ir sumą.
   - Prašymas atėjo, nors nieko nepradėjote? Spauskite **Atšaukti**.
@@ -72,16 +76,19 @@ country:
   short 4: PIN2, the code that confirms a payment
   step 3 tip: 'Smart-ID: three codes to choose from, a PIN locked after three wrong tries; a bank login asks for a user ID or personal code'
 steps:
-  - title: 'Pažiūrėkite: du prašymai'
+  - title: 'Pažiūrėkite: trys prašymai'
     kind: read
     text: |
-      Prieš vesdami PIN, palyginkite: ar pradėjote patys, ar kontroliniai kodai sutampa?
+      Prieš vesdami PIN, patikrinkite tris dalykus: banką atidarėte patys, prisijungti pradėjote patys, kontroliniai kodai sutampa.
     compare:
-      - text: Paspaudėte „Prisijungti“. Banko puslapyje ir telefone – tas pats kontrolinis kodas 4827.
-        why: Pradėjote patys, kodai sutampa – vedate PIN1.
+      - text: Patys atidarėte banko puslapį ir paspaudėte „Prisijungti“. Puslapyje ir telefone – tas pats kontrolinis kodas 4827.
+        why: Banką atidarėte ir pradėjote patys, kodai sutampa – vedate PIN1.
         good: true
       - text: Vakaras, žiūrite televizorių. Telefonas staiga parodo prašymą su kontroliniu kodu 7391.
         why: Nieko nepradėjote – spauskite **Atšaukti**.
+        good: false
+      - text: 'Žinutė: „Jūsų sąskaita užblokuota“, ir nuoroda. Atsidaro puslapis kaip banko. Jame ir telefone – tas pats kodas 5512.'
+        why: Puslapį atidarė nuoroda, ne jūs. Netikras puslapis irgi rodo tą patį kodą. Spauskite **Atšaukti**.
         good: false
   - title: PIN1 ar PIN2?
     kind: read
@@ -95,7 +102,7 @@ steps:
     kind: do
     away: true
     text: |
-      Atidarykite banko programėlę ar puslapį, pasirinkite „Smart-ID“ ir įrašykite, ko prašo bankas. Palyginkite kontrolinius kodus. Sutampa – įveskite PIN1 (1). Nesutampa ar nieko nepradėjote – spauskite **Atšaukti** (2).
+      Banką atidarykite patys, ne per nuorodą ar reklamą. Pasirinkite „Smart-ID“ ir įrašykite, ko prašo bankas. Kodai sutampa – įveskite PIN1 (1). Nesutampa ar nieko nepradėjote – spauskite **Atšaukti** (2).
 
       Prisijungiate tame pačiame telefone? „Smart-ID“ atsidarys pati: patikrinkite, kas prašo.
     image:
