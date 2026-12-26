@@ -51,7 +51,7 @@ steps:
       src: media/shared/email/email-compose-phone.svg
       alt: 'A list of emails on a phone. 1: the key with a pencil at the bottom right, circled. On the right it is shown bigger.'
       marked: [Compose]
-    tip: Another email app? Look for a pencil or a “New message” key.
+    tip: Another email app? Look for a pencil or a “New message” button.
   - title: Start an email to yourself
     kind: do
     only: [windows, mac, chromebook]
@@ -62,7 +62,7 @@ steps:
       src: media/shared/email/email-compose-computer.svg
       alt: 'Email in a browser on a computer. 1: the key with a pencil at the top left, circled.'
       marked: [Compose]
-    tip: Another email app? Look for a pencil or a “New message” key.
+    tip: Another email app? Look for a pencil or a “New message” button.
   - title: Attach a photo
     kind: do
     only: [android, iphone]

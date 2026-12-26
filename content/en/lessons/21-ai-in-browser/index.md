@@ -89,7 +89,7 @@ steps:
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'The browser with an article and the AI panel. 1: the star button at the top right, circled. 2: the field at the bottom of the panel, with a question. 3: the round arrow button next to it, circled.'
-    tip: 'Some countries do not have the AI button yet. It asks you to sign in? Press **Continue**. Copilot works only in an Edge signed in to a Microsoft account. Gemini works only in a Chrome signed in to Google. You need no account for the rest of this lesson. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it.'
+    tip: 'Some countries do not have the AI button yet. It asks you to sign in? Press **Continue**. Copilot works only in an Edge signed in to a Microsoft account. Gemini works only in a Chrome signed in to Google. You don''t need an account for the rest of this lesson. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it.'
   - title: What it can see
     kind: read
     text: |
@@ -164,7 +164,7 @@ steps:
     kind: do
     away: browser
     text: |
-      In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). Switch off **Allow Copilot to read context clues on the web** (4). Back to this lesson: press its tab at the top of the window.
+      In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). Switch off **Allow Copilot to read context clues on the web** (4). To come back to this lesson, press its tab at the top.
 
       Not using Edge? Press **Continue**.
     image:
@@ -176,7 +176,7 @@ steps:
     kind: do
     away: browser
     text: |
-      Press the three dots (1), then **Settings** (2). On the left, open the line with the word AI, now **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5). Back to this lesson: press its tab at the top of the window.
+      Press the three dots (1), then **Settings** (2). On the left, open the line with the word AI, now **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5). To come back to this lesson, press its tab at the top.
 
       Not Chrome, or no such line? Press **Continue**.
     image:

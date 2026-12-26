@@ -35,7 +35,7 @@ steps:
   - title: This is how your phone shows the way
     kind: read
     text: |
-      The blue dot (1) is you, the pin (2) is where you go. The bar at the top (3) says what to do now: “In 100 m, turn left”.
+      The blue dot (1) is you, and the pin (2) is where you are going. The bar at the top (3) says what to do now: “In 100 m, turn left”.
     image:
       src: media/shared/maps/route.svg
       alt: 'A map on a phone with a blue route line across it. 1: a blue dot at the start of the route. 2: a red pin at its end. 3: a green bar with a turn arrow.'
@@ -46,7 +46,7 @@ steps:
     text: |
       Open Maps. In the search box at the top, type a place you know and choose it in the list.
 
-      Your phone asks for permission to use your location? Allow it while you use the app, then it knows where you are.
+      Your phone asks for permission to use your location? Allow it while you use the app: then it knows where you are.
     image:
       src: media/shared/maps/search-android.svg
       alt: 'A map on an Android phone. The search box at the top is circled.'
@@ -58,7 +58,7 @@ steps:
     text: |
       Open Maps. In the search box at the bottom, type a place you know and choose it in the list.
 
-      Your phone asks for permission to use your location? Allow it while you use the app, then it knows where you are.
+      Your phone asks for permission to use your location? Allow it while you use the app: then it knows where you are.
     image:
       src: media/shared/maps/search-iphone.svg
       alt: 'A map on an iPhone. The search box at the bottom is circled.'
@@ -106,4 +106,4 @@ steps:
       alt: 'Routes on an iPhone. The green button with an arrow by the first route is circled.'
     tip: Went the wrong way? The app finds a new way by itself.
 ---
-The same way you find a new place too: the doctor's, a friend's home or the station.
+You find a new place the same way: the doctor's, a friend's home or the station.

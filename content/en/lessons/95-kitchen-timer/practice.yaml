@@ -1,0 +1,30 @@
+# Check yourself for lesson 95 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A cake needs 40 minutes in the oven. What do you set on your phone?
+    answers:
+      - text: An alarm for 5:40 pm.
+        why: You could, but you'd have to work out when 40 minutes are up. A timer does it for you.
+      - text: A timer for 40 minutes.
+        right: true
+        why: After 40 minutes the phone rings, even if you're in another room.
+      - text: Nothing, I'll watch the clock.
+        why: It's easy to forget when you're busy. Let the phone remind you.
+  - question: On an Android phone you typed 1 and 0, pressed the key, and the timer rang a moment later. Why?
+    answers:
+      - text: The phone is broken.
+        why: The phone works. 1 and 0 means 10 seconds.
+      - text: The timer only works with the internet.
+        why: It needs no internet. The time you typed is the problem.
+      - text: I set 10 seconds, not 10 minutes.
+        right: true
+        why: The digits fill from the right. 10 minutes is 1, 0, 0, 0.
+  - question: The timer is ringing. What do you do?
+    answers:
+      - text: I press “Stop”.
+        right: true
+        why: The ringing stops. Set a new timer if you need one.
+      - text: I turn the phone off.
+        why: No need. Pressing “Stop” is enough.
+      - text: I wait for it to stop by itself.
+        why: It can ring for a long time. Press “Stop”.
