@@ -28,7 +28,7 @@ group: device
 reviewed: 2026-12-25
 unverified: "The words come from Google's, Samsung's and Apple's help pages; nobody checked them, or where the sensor is, on a real phone in your language"
 title: Unlock your phone with your finger or face
-summary: Tired of typing the code every time? The phone opens with a touch of your finger or a look, and the code stays as a backup.
+summary: Tired of typing the code every time? The phone unlocks with a touch of your finger or a glance, and the code stays as a backup.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -38,9 +38,9 @@ skills: {finger-face-unlock: Unlock your phone with a finger or face}
 platforms: [android, iphone]
 short:
   - On Android, open **Settings**, search for “fingerprint” and press the fingerprint line.
-  - On an iPhone, open **Settings**, **Face ID & Passcode**, then **Set Up Face ID**.
+  - On an iPhone, open **Settings**, press **Face ID & Passcode**, then **Set Up Face ID**.
   - Type your code, then touch the sensor a few times or turn your head slowly in a circle.
-  - After a restart the phone asks for the code again. Keep it written down at home, not with the phone.
+  - After a restart the phone asks for the code again. Keep the code written down at home, not with the phone.
 steps:
   - title: Find the fingerprint setting
     kind: do
@@ -52,13 +52,13 @@ steps:
       alt: 'Two Android phones. 1: at the top of Settings, the search box with a magnifying glass, circled. 2: in the search results, the first line with a fingerprint sign, circled.'
       marked: [magnifying glass]
       unmarked: {Settings: earlier}
-    tip: On a Samsung the line is called “Fingerprints”; on other phones, “Fingerprint Unlock” or “Fingerprint”.
+    tip: On a Samsung phone the line is called “Fingerprints”; on other phones, “Fingerprint Unlock” or “Fingerprint”.
   - title: Add your finger
     kind: do
     only: [android]
     away: true
     sensitive: true
-    text: Type your PIN and press “I agree” or “Continue” until a fingerprint sign appears. Put your finger on it (1). Lift it when it vibrates and put it back, until the ring is full (2).
+    text: Type your code and press “I agree” or “Continue” until a fingerprint sign appears. Put your finger on it (1). Lift it when it vibrates and put it back, until the ring is full (2).
     image:
       src: media/shared/lock/finger-add-android.svg
       alt: 'Two phones. 1: at the bottom of the screen, a grey fingerprint sign, circled. 2: on the next screen, the same sign with a full green ring around it, circled.'
@@ -68,7 +68,7 @@ steps:
     only: [android]
     away: true
     sensitive: true
-    text: Press the side button, and the screen goes dark (1). Press it again and put your finger on the sign (2). The phone opens without the code.
+    text: Press the side button, and the screen goes dark (1). Press it again and put your finger on the sign (2). The phone unlocks without the code.
     image:
       src: media/shared/lock/finger-try-android.svg
       alt: 'Two phones. 1: on the side of a dark phone, the button, circled. 2: on the lock screen, at the bottom, the fingerprint sign, circled.'
@@ -84,7 +84,7 @@ steps:
       alt: 'Two iPhone screens. 1: in the Settings list, the line with a face sign, circled. 2: on the next screen, below grey switches, the blue line, circled.'
       marked: [Face ID & Passcode, Set Up Face ID]
       unmarked: {Settings: earlier}
-    tip: A round button at the bottom of the screen? Press **Touch ID & Passcode**, then **Add a Fingerprint**, and touch the button a few times. See “Set Up an Alternate Appearance”? Face ID is already on, so go to the last step.
+    tip: A round button below the screen? Press **Touch ID & Passcode**, then **Add a Fingerprint**, and touch the button a few times. See “Set Up an Alternate Appearance”? Face ID is already on, so go to the last step.
   - title: Show your face
     kind: do
     only: [iphone]
