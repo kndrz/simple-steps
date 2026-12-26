@@ -9,12 +9,12 @@ check:
       - text: Į telefono žinutes.
         why: Ten jo paprastai nėra. Pažiūrėkite į modemo lipduką.
       - text: Į interneto sąskaitą paštu.
-        why: Sąskaitoje slaptažodžio nebūna. Pažiūrėkite į lipduką.
+        why: Paprastai jo ten nėra. Pažiūrėkite į lipduką.
   - question: Lipduko slaptažodis netinka, bet jūsų telefonas prie tinklo jau prijungtas. Ką darote?
     answers:
       - text: Paspaudžiu „Reset“ ant modemo.
         why: Ne. Tai ištrins visus modemo nustatymus.
-      - text: Atskleidžiu slaptažodį telefone.
+      - text: Žiūriu telefone.
         right: true
         why: Taip. Prisijungęs telefonas jį parodys.
       - text: Perku naują modemą.

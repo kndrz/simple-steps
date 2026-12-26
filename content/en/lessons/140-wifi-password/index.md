@@ -4,7 +4,8 @@
 # sticker; lesson 109 (a code for a guest) is the neighbour.
 # Sources (read 2026-12-26): iPhone, iOS 16 or later, Settings › Wi-Fi › the Info button by the network › Password,
 # unlocked with the passcode, Face ID or Touch ID (Apple 104961); Pixel, Android 10 or later, the network › Share with
-# a code sign, the password under the code (xda-developers, Pixel 7); Samsung shows only the code (samsung.com).
+# a code sign, the password under the code (xda-developers, Pixel 7); Samsung, the gear by the network › QR code
+# (samsung.com), and since One UI 7 (2025) an eye sign there shows the password (SamMobile).
 # Nobody saw the screens on a real phone, so the lesson is unverified. Drawings without words (media/shared/wifi/).
 id: 140-wifi-password
 status: published
@@ -12,7 +13,7 @@ order: 380
 group: device
 reviewed: 2026-12-26
 unverified: "The steps come from Apple's and Google's phone help; nobody saw the screens on a real phone"
-translatedFrom: {lang: lt, source: "967194b69a15", practice: "1e4152d6b128"}
+translatedFrom: {lang: lt, source: "53efbddbb92b", practice: "8f7b12ab6693"}
 title: Find your Wi-Fi password
 summary: A new phone or a guest needs the password and nobody remembers it? It's on the router, or on a phone that's already connected.
 minutes: 3
@@ -55,6 +56,6 @@ steps:
     image:
       src: media/shared/wifi/wifi-share-android.svg
       alt: 'Two phones. On the left, the network details; 1: a button with a code sign is outlined. On the right, a big code; 2: the line under it is outlined.'
-    tip: On a Samsung, press the gear by the network, then “QR code”. It shows only the code, which a guest can scan (lesson 109).
+    tip: On a Samsung, press the gear by the network. An eye sign shows the password, and “QR code” shows a code for a guest (lesson 109).
 ---
 Can't find it anywhere? Call your internet provider. Don't press the “Reset” button on the router; it erases all its settings.

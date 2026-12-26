@@ -7,7 +7,8 @@
 #   kodu, „Face ID“ ar „Touch ID“ („Apple“ 104961). „iOS“ 18 – dar ir programėlė „Slaptažodžiai“ › „Wi-Fi“.
 # - „Android“ („Pixel“, „Android“ 10 ir naujesnė): Nustatymai › Tinklas ir internetas › Internetas › tinklas ›
 #   „Bendrinti“ su kodo ženklu; gali paprašyti piršto ar kodo; po kodu parašytas slaptažodis (xda-developers, Pixel 7).
-#   „Samsung“: Ryšiai › „Wi-Fi“ › krumpliaratis prie tinklo › „QR kodas“ – rodomas tik kodas (samsung.com).
+#   „Samsung“: Ryšiai › „Wi-Fi“ › krumpliaratis prie tinklo › „QR kodas“ (samsung.com); nuo „One UI“ 7 (2025) ten pat,
+#   „Peržiūrėti daugiau“, slaptažodį atskleidžia akies ženklas (SamMobile, One UI 7.0 saved Wi-Fi passwords).
 # - Lipduke slaptažodis pažymėtas „Password“, „Key“, „WPA key“ arba rakto ženklu (37 pamoka).
 # Ekranų tikrame telefone lietuviškai niekas nematė, todėl unverified. Piešiniai be žodžių (media/shared/wifi/; lipdukas –
 # 37 pamokos router-label.svg).
@@ -59,6 +60,6 @@ steps:
     image:
       src: media/shared/wifi/wifi-share-android.svg
       alt: 'Du telefonai. Kairiajame tinklo duomenys, 1 – apibrėžtas mygtukas su kodo ženklu. Dešiniajame – didelis kodas, 2 – po juo apibrėžta eilutė.'
-    tip: „Samsung“ telefone paspauskite krumpliaratį prie tinklo, tada „QR kodas“. Ten rodomas tik kodas – svečias jį nuskaito (109 pamoka).
+    tip: „Samsung“ telefone paspauskite krumpliaratį prie tinklo. Slaptažodį atskleis akies ženklas, o „QR kodas“ parodys kodą svečiui (109 pamoka).
 ---
 Niekur nerandate? Paskambinkite interneto tiekėjui. Mygtuko „Reset“ ant modemo nespauskite – jis ištrins visus nustatymus.

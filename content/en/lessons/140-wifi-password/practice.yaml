@@ -9,12 +9,12 @@ check:
       - text: In the messages on my phone.
         why: It's usually not there. Look at the router's sticker.
       - text: On the internet bill.
-        why: Bills don't show it. Look at the sticker.
+        why: It's usually not there. Look at the sticker.
   - question: The sticker's password doesn't work, but your phone is already connected. What do you do?
     answers:
       - text: I press “Reset” on the router.
         why: No. That erases all the router's settings.
-      - text: I show the password on my phone.
+      - text: I look on my phone.
         right: true
         why: Yes. A connected phone shows it.
       - text: I buy a new router.
