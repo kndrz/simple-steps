@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 101 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Gydytojo registratūra atsiuntė žinutę su savo numeriu. Kaip greičiausiai paskambinti?
+    answers:
+      - text: Paspaudžiu numerį žinutėje.
+        right: true
+        why: Telefonas numerį įrašys pats, be klaidų.
+      - text: Užsirašau numerį ir surenku ranka.
+        why: Galima, bet lėčiau, ir lengva suklysti.
+      - text: Ieškau numerio internete.
+        why: Nereikia – numeris jau žinutėje.
+  - question: Paspaudėte numerį. „Android“ telefone atsidarė skambinimas, „iPhone“ – juosta apačioje. Ar jau skambinate?
+    answers:
+      - text: Taip, skambutis jau vyksta.
+        why: Dar ne. Skambutis prasidės tik paspaudus ragelį ar juostą.
+      - text: Ne, kol pats nepaspaudžiu skambinti.
+        right: true
+        why: Galite patikrinti numerį ir tik tada skambinti.
+      - text: Ne, numerį reikia surinkti iš naujo.
+        why: Nereikia – jis jau įrašytas.
+  - question: Nežinomas siuntėjas rašo „Jūsų sąskaita užblokuota, skambinkite šiuo numeriu“. Ką darote?
+    answers:
+      - text: Paspaudžiu numerį ir skambinu.
+        why: Tai gali būti sukčiai. Numerio iš tokios žinutės nespauskite.
+      - text: Atsakau žinute ir paklausiu, kas rašo.
+        why: Sukčiai atsakys įtikinamai. Geriau patys susisiekite su banku.
+      - text: Skambinu banko numeriu nuo kortelės.
+        right: true
+        why: Tikras banko numeris – ant kortelės ar banko svetainėje.

@@ -1,22 +1,20 @@
 /**
  * The first screen of a step (docs/DESIGN.md, "Lesson player"; tests/e2e/fold.spec.ts).
  * - Any screen, any language: the top keys and Back / Next keep one row each (src/scripts/squeeze.ts).
- * - Phone: the title, the picture and the first line of the text, all above the Back / Next keys.
- *   On a step with the come-back card (under the title), the card takes the place of part of the
- *   picture: the picture shrinks as far as it may, and gets its room back when the card closes.
- *   The picture gives way: when the first line would be under the keys, the picture gets just that
- *   much smaller (never below 160px; less on a short phone, see minPicture). Only while the keys
- *   are stuck to the bottom of a one-column screen; the CSS cap (player.css) is what a browser
- *   without JavaScript gets.
- * - Phone, a step with the "Open gmail.com" key or the one way back under its title
- *   (src/components/OpenKey.astro, WayBack.astro): the key and the way back come first. When the first line cannot come up even with the picture at
- *   its smallest, the picture and its zoom key stand whole above the keys instead (the text follows
- *   them); on a phone too short for that, the picture reaches down to the keys and its zoom key
- *   waits whole under them, never cut in two.
+ * - Phone: the title, the first line of the step's words and the picture the step's numbers point
+ *   at, all above the Back / Next keys, without pushing the Do block's amber key under them (beginner
+ *   walk, round 7a: the picture stood after all of the step's lines, under the keys). The picture
+ *   moves (placePicture): right after the step's words, before the Do block, when it fits there
+ *   (nearly) whole; else right under the title (and the come-back card, which takes the place of
+ *   part of it until it closes), before the words, when it fits there; else the first of the two
+ *   where it keeps 120px (a window around marks 140px; the zoom key shows it whole). Its height
+ *   gives way just enough for its zoom key, the first line of the words and the amber key under it.
+ *   Neither: it stays where the page puts it, after the Do block. Only while the keys are stuck to
+ *   the bottom of a phone's one column; tablets, laptops and a browser without JavaScript keep the
+ *   page's order (the CSS cap in player.css).
  * - Phone, a picture with marks: its window (src/lib/crop.ts) takes the shape of the box it gets, so
  *   a lower box shows a wider strip around the same marks instead of a small picture with grey bars.
- *   Never so low that its smallest mark shows under 24px (windowFloor); it may reach down to the
- *   keys instead, the text then follows.
+ *   Never so low that its smallest mark shows under 24px (windowFloor).
  * - Any screen: the keys never cut a control in two (WCAG 2.5.8: a key half under them is too small
  *   to press). What comes after the step's text (help, the "I did it" tick, "Skip this step") and
  *   each part of "Try it" (the task, the look-alike screen with its drawn keys, our panel): one that
@@ -25,33 +23,74 @@
  *   out of it, whole. A link inside the text that the keys would cut: the picture above the text
  *   gives way when it may, else the text moves down until that line waits whole under them.
  *   Only what stands under the keys counts: on a laptop they are under the words' column, and Try
- *   it's screen beside them never moves for them.
+ *   it's screen beside them never moves for them. Never the step's own action, the Do block
+ *   (DO_BLOCK): it stays where the words leave it, a key of it cut by the keys says there is more.
  *   On a phone the look-alike screen places its own parts instead (src/scripts/try-it.ts, `is-placed`):
  *   what the task asks to press in view, the parts under the keys unseen until the page moves.
  * - When the Open key or the come-back card's keys would still wait under the keys (text twice as
  *   big on a laptop), the step's head gives way as on a short phone (`is-snug`, player.css: "Step 2
  *   of 7" left to the stones, a smaller title; one column only) and the step fits again.
+ * - Any screen: the Open key's lines 3 and 4 whole above the keys; when they would wait under them,
+ *   the cookie line goes after them and the lines stand closer (`is-open-tight`, player.css). On a
+ *   phone only where that brings line 3 whole above the keys (walkthrough round 19).
+ * - Phone, a step with the Open key: when line 3, line 4, the cookie line or the step's picture still
+ *   waits under the keys, "More below" stands over them (src/scripts/more-below.ts) and the step
+ *   fits again for the taller bar, the head giving way as on a short phone when it must; never when
+ *   that would push a key in sight under them.
  * - Any screen: the step fits itself again when the window changes (a small change of height once
  *   it settles, with the page at its top) and when the text size changes.
  */
 import { type Crop, windowAround } from '../lib/crop';
 import { LAYOUT_CHANGED } from './come-back';
+import { phonePartsUnder } from './more-below';
 import { squeezeRows } from './squeeze';
 
 /**
  * px: the smallest a picture gets, so its marks stay big enough to see; the zoom shows it whole.
  * A short phone (as player.css's short-phone rules) has less: a window around marks keeps 140px,
- * a whole picture or a clip 120px (a long lesson name and a long title on the first SE).
+ * a whole picture or a clip 120px (a long lesson name and a long title on the first SE). So has a
+ * picture that otherwise would not be on the first screen at all (placePicture, `short`).
  */
-const minPicture = (picture: Element) => {
-  if (window.innerHeight >= 700) return 160;
+const minPicture = (picture: Element, short = window.innerHeight < 700) => {
+  if (!short) return 160;
   return picture.matches('.crop') ? 140 : 120;
 };
 const AIR = 8; // px between the first line and the keys
+/** rem: the least of a key that is pressable, its words in sight (AGENTS.md: anything pressable ≥ 48px). */
+const PRESSABLE = 2.4;
+/** inSight: the key stands whole above Back / Next. */
+const WHOLE = -1;
+/** px in a rem now (the learner's text size). */
+const remPx = () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+/** A phone, as player.css (a window around the marks instead of the whole picture): tablets and laptops keep the page's order. */
+const PHONE = '(max-width: 39.99em)';
+/** How much of its height a picture keeps to count as whole where it stands (placePicture). */
+const NEARLY = 0.85;
 /** What a learner presses: the keys must never cut one in two. */
 const CONTROLS = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
 /** px: the smallest a mark may show in a window around the marks (tests/e2e/fold.spec.ts). */
 const MARK = 24;
+/**
+ * The step's own action, the Do block (docs/LESSONS.md, "See, Do, Your own, Test"): the way to a
+ * skill it needs, the words to copy with their Copy key, the Open key with lines 3 and 4, the box
+ * to paste into, the screenshot to pick. Never moved down under Back / Next (live review
+ * 2026-12-24, F2): moved whole out of sight it left a screen that looked finished (at 320px no amber
+ * key was in sight after Copy, with the text 1.3 times bigger not even Copy), and learners pressed
+ * Continue past the task. Cut by the keys it shows there is more; a key that turns amber scrolls
+ * into sight (showAboveKeys). tests/e2e/fold.spec.ts holds it to that (the same selector:
+ * tests/e2e/helpers.ts › DO_BLOCK).
+ */
+const DO_BLOCK = '.player-say > :is(.detour, [data-prompt], [data-open-site], [data-proof], .practice-field)';
+/**
+ * The Do block's lines that are read, not pressed: the cookie line, line 3 and line 4 under the Open
+ * key. The keys' edge never runs through their letters nor splits one between its rows (prewalk of
+ * PR 70, round 9 on a phone too), so one may move down whole (`is-open-tight` first keeps them above
+ * the keys on a laptop). showAboveKeys takes that room away again once the block comes up, and a
+ * refit while scrolled leaves the page alone (review of the player round).
+ */
+const DO_LINES = '.player-say > .open-site > :is(.open-cookies, .open-then, .open-back)';
+/** The key of the Do block that is amber as the step opens (tests/e2e/fold.spec.ts holds it in sight). */
+const AMBER = ':is([data-prompt-copy], [data-open], [data-proof-pick]):not(.button-secondary, [hidden])';
 
 /** Four numbers from a data attribute ("x y width height"), or null. */
 function numbers(text: string | undefined): number[] | null {
@@ -114,6 +153,46 @@ function linesOf(block: Element): DOMRect[] {
   return lines;
 }
 
+/**
+ * Brings a block whole into sight above Back / Next (live review 2026-12-24, F1): after Copy, the
+ * Open key that turns amber, line 3 (what to do there) and line 4 (the way back), which stood under
+ * the keys at 360 × 640, so learners left for ChatGPT without reading them. Scrolls as little as
+ * that takes and never past the block's top: a block taller than the room starts at the top of the
+ * screen. Smooth, unless the learner asked for less motion.
+ */
+export function showAboveKeys(block: Element) {
+  // The room initFit made over its lines for the first screen (clearCuts: a line waits whole
+  // under the keys) is only a gap once the block comes up: after Copy the Open key, line 3 and the
+  // way back read as one (review of PR 164: lesson 6's line 3 stood 50px lower for it).
+  for (const line of block.querySelectorAll<HTMLElement>(':scope > :is(.open-cookies, .open-then, .open-back)'))
+    line.style.removeProperty('margin-top');
+  const nav = document.querySelector<HTMLElement>('.player-nav');
+  // A phone's "More below" (moreFirst) is for the step as it opens: the step now scrolls to what it
+  // spoke of itself, and the line goes for good (till the step fits again).
+  if (nav?.hasAttribute('data-more-first')) {
+    nav.removeAttribute('data-more-first');
+    nav.removeAttribute('data-more-below');
+  }
+  const keys =
+    nav && getComputedStyle(nav).position === 'sticky' ? Math.min(nav.getBoundingClientRect().top, window.innerHeight) : window.innerHeight;
+  const box = block.getBoundingClientRect();
+  // The step's picture right after the block (a phone, placed after the Do block: placePicture),
+  // its marks with it when they fit too: line 3 says "press + (1)" (round 17 walk, lesson 40 step 3
+  // at 360 × 640: line 3 came up after Copy, its picture stayed under the keys). Its zoom key may
+  // stay under the keys; the page scrolls on to it.
+  const media = document.querySelector<HTMLElement>('[data-fit-media]');
+  const picture =
+    media && [...media.querySelectorAll('img, video, .crop')].find((el) => el.getClientRects().length && !el.closest('[hidden]'));
+  const shown = picture?.getBoundingClientRect();
+  const next = media?.getBoundingClientRect();
+  const follows = !!next && !!shown && next.top >= box.bottom - 0.5 && next.top - box.bottom < 48;
+  const bottom = follows && shown.bottom - box.top + 2 * AIR <= keys ? shown.bottom : box.bottom;
+  const by = Math.min(bottom + AIR - keys, box.top - AIR);
+  if (by < 1) return;
+  const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  window.scrollBy({ top: by, behavior: calm ? 'auto' : 'smooth' });
+}
+
 function firstLineBottom(text: Element): number | null {
   const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -130,7 +209,8 @@ export function initFit() {
   const nav = document.querySelector<HTMLElement>('.player-nav');
   const text = document.querySelector<HTMLElement>('.step-text');
   const media = document.querySelector<HTMLElement>('[data-fit-media]');
-  // The Open key or the one way back under the title: read first, before the text (see above).
+  const player = document.querySelector<HTMLElement>('.player');
+  // The Open key or the one way back (under the title or with the step's words): clearLinks leaves the picture's size to placePicture then.
   const openKey = document.querySelector(':is(.player-head, .player-say) :is([data-open], [data-way-back])');
   // What the keys must never cut in two, top to bottom (see above); a block moves whole. The
   // come-back card's keys too: on the first iPhone SE its text leaves them at the keys' edge. The
@@ -138,17 +218,63 @@ export function initFit() {
   // 3): the way back may wait under the keys while the Open key stays in sight. The picture under
   // the step's words (2026-12-23: the words come first) by its zoom key: at 768 × 1000 the keys ran
   // through "Make the picture bigger". The answer cards of a comparison each on its own, whole (owner on
-  // an iPhone, lesson 34: the second card cut by Back / Next).
+  // an iPhone, lesson 34: the second card cut by Back / Next). Not the Do block (DO_BLOCK): it stays
+  // where the step's words leave it, cut by the keys or not. The picture under a step's example chat
+  // (`.player-figure-example`, no data-fit-media: fit does not place it) by its zoom key as well
+  // (lesson 92 at 412 × 915: Back / Next cut "Make the picture bigger" in half). Its read lines (DO_LINES) may wait
+  // whole under the keys (clearCuts).
   const blocks = [
     ...document.querySelectorAll<HTMLElement>(
-      '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), :is(.player-say, .player-body) > .open-site > :is(.open-cookies, .open-then, .open-back), [data-fit-media], .player-try [data-try]:not([hidden]) > :not(template, script), .player-media > .compare > .compare-item',
+      `.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), ${DO_LINES}, [data-fit-media], .player-figure-example, .player-try [data-try]:not([hidden]) > :not(template, script), .player-media > .compare > .compare-item`,
     ),
-  ];
+  ].filter((block) => !block.matches(DO_BLOCK));
+
+  /**
+   * The Open key's numbered lines, 3 (what to do there) and 4 (the way back): whole above Back /
+   * Next, not waiting under them (round 13, after PR 70: at 1366 × 768 lesson 8's "4. Back to the
+   * lesson" stood wholly under the keys, lesson 11's line 3 lost its end). When they would, the
+   * cookie line goes after them and the lines stand closer (`is-open-tight`). On a phone only where
+   * that brings line 3 whole above the keys (walkthrough round 19: at 360 × 740 the Copy key, the
+   * Open key and the cookie line pushed lines 3 and 4 under them); elsewhere "More below" says so.
+   */
+  const openSite = document.querySelector<HTMLElement>('.player-say > .open-site');
+  const cookieLine = openSite?.querySelector<HTMLElement>(':scope > .open-cookies') ?? null;
+  const cookieNext = cookieLine?.nextElementSibling ?? null;
+  const numberedWaits = () =>
+    [...(openSite?.querySelectorAll<HTMLElement>(':scope > :is(.open-then, .open-back)') ?? [])].some((line) =>
+      linesOf(line).some((box) => box.height > 0 && box.bottom + window.scrollY > keysTop() + 0.5),
+    );
+  /** Line 3 (line 4 on a step without it) wholly above the keys, as the step opens. */
+  const lineThreeUp = () => {
+    const line = openSite?.querySelector<HTMLElement>(':scope > .open-then') ?? openSite?.querySelector<HTMLElement>(':scope > .open-back');
+    const shown = (line ? linesOf(line) : []).filter((box) => box.height > 0);
+    return shown.length > 0 && shown.every((box) => box.bottom + window.scrollY <= keysTop() + 0.5);
+  };
+  const openTight = (on: boolean) => {
+    if (!openSite) return;
+    player?.classList.toggle('is-open-tight', on);
+    if (!cookieLine) return;
+    if (on) openSite.append(cookieLine);
+    else if (cookieLine.nextElementSibling !== cookieNext) openSite.insertBefore(cookieLine, cookieNext);
+  };
 
   // Keys not stuck (a short screen, very big text): they wait at the end, nothing to make room for.
   const stuck = () => !!nav && getComputedStyle(nav).position === 'sticky' && Number.parseFloat(getComputedStyle(nav).bottom) === 0;
   // Where the top of the keys stands, in page coordinates, while the page is at its top.
   const keysTop = () => window.innerHeight - (nav?.getBoundingClientRect().height ?? 0);
+  // The same without "More below" (src/scripts/more-below.ts), which grows the bar upwards while
+  // something waits under the keys. The Open key's read lines go by this one: measured with the
+  // line, line 4 was moved under the keys, and so kept the line on (1366 × 768, lesson 30 step 2).
+  const plainKeysTop = () => {
+    // Measured, not worked out from the bar's padding: with the line the bar's padding is another
+    // (player.css), and line 4 or the cookie line ended up to 13px under the plain edge, cut by it
+    // once the line went (1366 × 768, lesson 9 step 2).
+    if (!nav?.hasAttribute('data-more-below')) return keysTop();
+    nav.removeAttribute('data-more-below');
+    const top = keysTop();
+    nav.setAttribute('data-more-below', '');
+    return top;
+  };
 
   /**
    * The picture above the text in one column, its height and the smallest it may get; null when
@@ -167,31 +293,132 @@ export function initFit() {
     return { picture, crop: picture === crop ? crop : null, height, smallest: Math.max(Math.min(minPicture(picture), height), floor) };
   };
 
-  const fitPicture = () => {
-    if (!media || !text) return;
+  /**
+   * Where the picture stands (beginner walk, round 7a: on a phone the picture the step's numbers
+   * point at stood under Back / Next, under all of the step's lines). 'late': where the page puts
+   * it, after the step's words and its Do block (a laptop, a page without JavaScript). On a phone
+   * (one column, the keys stuck): 'mid', right after the step's words and before its Do block, or
+   * 'up', right under the title (and the come-back card), before the words.
+   */
+  type Place = 'late' | 'mid' | 'up';
+  const home = media ? { parent: media.parentElement, next: media.nextElementSibling } : null;
+  const say = text?.parentElement ?? null;
+  let placed: Place = 'late';
+  const placeAt = (where: Place) => {
+    if (!media || !home?.parent || !text || !say) return;
+    placed = where;
+    player?.classList.toggle('is-picture-up', where === 'up');
+    // Moved, not only drawn elsewhere: Tab reaches the zoom key where it is seen.
+    if (where === 'mid' && text.nextElementSibling !== media) text.after(media);
+    else if (where === 'up' && say.previousElementSibling !== media) say.before(media);
+    else if (where === 'late' && (media.parentElement !== home.parent || media.nextElementSibling !== home.next))
+      home.parent.insertBefore(media, home.next);
+  };
+
+  /**
+   * The Do block's amber key (its first key when none is amber): the picture never pushes it under
+   * the keys (live review 2026-12-24, F2: without it in sight the step looked finished).
+   */
+  const doKey = () => {
+    const keys = [...document.querySelectorAll<HTMLElement>(DO_BLOCK)]
+      .flatMap((block) => [...block.querySelectorAll<HTMLElement>(CONTROLS)])
+      .filter((key) => key.getClientRects().length && !key.closest('[hidden]'));
+    return keys.find((key) => key.matches(AMBER)) ?? keys[0] ?? null;
+  };
+
+  /**
+   * The picture where it stands now, unfitted: its height, the smallest it may get, and the most it
+   * may take so that what follows it on the first screen stays whole above the keys: its own zoom
+   * key, the first line of the step's words (when they follow it) and the Do block's key (when it
+   * follows it). null: no picture shown, or it stands beside the words (two columns).
+   */
+  const room = () => {
+    if (!media || !text) return null;
     media.style.removeProperty('--fit');
     // The window shown: a step with a version for the learner's browser has one per version (Player.astro, data-step-way).
     const crop = [...media.querySelectorAll<SVGSVGElement>('svg.crop')].find((el) => !el.closest('[hidden]')) ?? null;
     if (crop) shapeWindow(crop, null);
-    const above = pictureAbove();
-    if (!above) return;
-    const { picture, height, smallest } = above;
+    // The picture shown: the file, its window around the marks (a phone, src/lib/crop.ts), or a video.
+    const picture = [...media.querySelectorAll('img, video, .crop')].find((el) => el.getClientRects().length);
+    if (!picture) return null;
+    const box = picture.getBoundingClientRect();
+    const words = text.getBoundingClientRect();
+    if (box.left >= words.right || box.right <= words.left) return null;
+    // A window around the marks takes any height (its shape follows the box), never one that makes its marks too small.
+    const floor = picture === crop ? windowFloor(crop, box.width) : 0;
+    // On the first screen it may get as small as on a short phone (minPicture): smaller there beats
+    // bigger under the keys, and its zoom key shows it whole.
+    const smallest = Math.max(Math.min(minPicture(picture, true), box.height), floor);
+    // Its zoom key: the bottom of what the picture's box holds (not its margin under it).
+    const after = [...media.children].filter((el) => el.getClientRects().length).map((el) => el.getBoundingClientRect().bottom);
     const line = firstLineBottom(text);
-    const over = line === null ? 0 : line + window.scrollY - keysTop() + AIR;
-    let fitted = over > 0 ? Math.max(smallest, Math.floor(height - over)) : Math.floor(height);
-    const top = picture.getBoundingClientRect().top + window.scrollY;
-    const below = media.getBoundingClientRect().bottom - picture.getBoundingClientRect().bottom; // the zoom key
-    const toKeys = Math.ceil(keysTop() - top);
-    if (openKey && over > height - smallest) {
-      const whole = Math.floor(keysTop() - AIR - below - top);
-      fitted = whole >= smallest ? Math.min(height, whole) : toKeys <= height || picture === crop ? Math.max(smallest, toKeys) : whole;
-    } else if (below > 0 && top + fitted < keysTop() && top + fitted + below > keysTop() + 0.5 && (toKeys <= height || picture === crop)) {
-      // The zoom key under the smallest picture would be cut in two (text twice as big, look
-      // round 3): the picture reaches down to the keys instead, its zoom key waits whole under them.
-      fitted = Math.max(smallest, toKeys);
+    if (line !== null && words.top >= box.bottom) after.push(line);
+    const key = doKey()?.getBoundingClientRect();
+    if (key && key.top >= box.bottom) after.push(key.bottom);
+    // Under "More below" (moreFirst) the line itself is the air: the key keeps room for its thick edge.
+    const air = nav?.hasAttribute('data-more-first') ? 0.25 * remPx() : AIR;
+    const over = Math.max(...after) + window.scrollY - keysTop() + air;
+    return { crop: picture === crop ? crop : null, height: box.height, smallest, most: Math.floor(box.height - over) };
+  };
+
+  /**
+   * On a phone: right after the words when the picture fits there whole, else under the title when
+   * it fits there whole, else the first of the two where it keeps at least its smallest size. Where
+   * the page put it when neither leaves it that much: the words and the Do block keep the first
+   * screen.
+   */
+  /**
+   * Moves the picture (`move`) and gives the focus back to the key of it that had it: a node moved
+   * in the page loses the focus to <body>, and a screen reader's cursor starts over (review of the
+   * player round: text size, rotation, a late font and the come-back card closing each moved it).
+   */
+  const keepingFocus = (move: () => void) => {
+    const had = media?.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
+    move();
+    if (had && document.activeElement !== had) had.focus({ preventScroll: true });
+  };
+  /**
+   * What the place depends on: the window, the text size, the fonts in, the come-back card shown.
+   * The same as at the last placement: the picture stays where it is, no moves to try places.
+   */
+  const placeFor = () =>
+    [
+      window.innerWidth,
+      window.innerHeight,
+      getComputedStyle(document.documentElement).fontSize,
+      [...(document.fonts ?? [])].filter((font) => font.status === 'loaded').length,
+      document.querySelector('[data-come-back]:not([hidden])') ? 1 : 0,
+      player?.classList.contains('is-snug') ? 1 : 0,
+    ].join(' ');
+  let placedFor = '';
+  const placePicture = () => {
+    if (!media || !text) return;
+    unclear();
+    text.style.removeProperty('padding-top');
+    if (!stuck() || !window.matchMedia?.(PHONE).matches) {
+      placedFor = '';
+      return keepingFocus(() => placeAt('late'));
     }
-    if (over > 0 || fitted !== Math.floor(height)) media.style.setProperty('--fit', `${fitted}px`);
-    if (picture === crop) shapeWindow(crop, fitted);
+    const now = placeFor();
+    if (now === placedFor) return;
+    placedFor = now;
+    keepingFocus(() => {
+      const tries = (['mid', 'up'] as const).flatMap((where) => {
+        placeAt(where);
+        const it = room();
+        return it ? [{ where, ...it }] : [];
+      });
+      const pick = tries.find((it) => it.most >= Math.max(it.smallest, NEARLY * it.height)) ?? tries.find((it) => it.most >= it.smallest);
+      placeAt(pick?.where ?? 'late');
+    });
+  };
+
+  const fitPicture = () => {
+    const it = room();
+    if (!media || !it || placed === 'late') return;
+    const fitted = Math.max(it.smallest, Math.min(Math.floor(it.height), it.most));
+    if (fitted !== Math.floor(it.height)) media.style.setProperty('--fit', `${fitted}px`);
+    if (it.crop) shapeWindow(it.crop, fitted);
   };
 
   /**
@@ -201,13 +428,14 @@ export function initFit() {
    * touching each other moves just enough for the cut one).
    */
   const cutBy = (block: HTMLElement) => {
-    const edge = keysTop();
+    // A phone's "More below" (moreFirst) stays while the page is at its top: its edge is the keys' edge.
+    const edge = block.matches(DO_LINES) && !nav?.hasAttribute('data-more-first') ? plainKeysTop() : keysTop();
     // The tick's row, or a block that is itself a key (the Open key), is measured whole. The picture
     // by its zoom key (and a video's keys): the picture itself may run under the keys, its top in sight.
     const card = block.matches('.compare-item');
     const controls = block.matches(`[data-did-it], .compare-item, ${CONTROLS}`)
       ? [block]
-      : block.matches('[data-fit-media]')
+      : block.matches('[data-fit-media], .player-figure-example')
         ? [...block.querySelectorAll<HTMLElement>(`.zoom-hint, ${CONTROLS}`)].filter((control) => !control.matches('.zoom-link'))
         : [...block.querySelectorAll<HTMLElement>(CONTROLS)];
     // Only what stands under the keys: on a laptop they stand under the words' column, and the
@@ -254,8 +482,10 @@ export function initFit() {
   };
   const clearCuts = () => {
     unclear();
-    // One by one, top to bottom: a block that moves takes the ones under it along.
-    for (const block of blocks) {
+    // One by one, top to bottom: a block that moves takes the ones under it along. In the page's
+    // order, as the picture may have moved (placePicture).
+    const order = [...blocks].sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    for (const block of order) {
       if (block.matches('.is-placed')) continue;
       // A top margin that collapses with the one above it moves the block only past the larger of
       // the two: grow the room the block has now (the gap to the block above), not the margin.
@@ -305,22 +535,202 @@ export function initFit() {
     }
   };
 
-  const player = document.querySelector<HTMLElement>('.player');
   // The Open key or the come-back card's keys under the title, moved to wait under the keys.
   const headWaits = () =>
     blocks.some(
       (block) => block.matches(':is(.player-head, .player-say) :is(.come-back-keys, [data-open])') && block.style.marginTop !== '',
     );
-  const fitAll = () => {
+  /**
+   * A picture in the words' column under the step's words, beside a worked example or a Try it on a
+   * laptop or a tablet (Player.astro › player-figure; round 17 walk: lesson 25 step 2's (1) and
+   * lesson 21 step 10's (1) to (5) waited under Back / Next). Where it starts above the keys it
+   * gives way just enough for its zoom key to stand above them, never below its smallest (160px):
+   * smaller than that it waits whole under the keys, as clearCuts leaves it (a Try it's few lines of
+   * room under its words: the practice beside them is the step's first task, the picture is for
+   * the real one after it). A phone places its pictures itself (placePicture).
+   */
+  const figure = document.querySelector<HTMLElement>('.player-body > .player-figure');
+  const fitFigure = () => {
+    if (!figure) return;
+    figure.style.removeProperty('--fit');
+    if (window.matchMedia?.(PHONE).matches) return;
+    const picture = [...figure.querySelectorAll('img, video, .crop')].find((el) => el.getClientRects().length && !el.closest('[hidden]'));
+    if (!picture) return;
+    const box = picture.getBoundingClientRect();
+    const edge = keysTop() - window.scrollY - AIR;
+    const bottom = Math.max(
+      ...[...figure.querySelectorAll('.step-figure > *, .step-video > *')]
+        .filter((el) => el.getClientRects().length)
+        .map((el) => el.getBoundingClientRect().bottom),
+      box.bottom,
+    );
+    if (box.top >= edge || bottom <= edge) return;
+    const most = Math.floor(box.height - (bottom - edge));
+    if (most >= Math.min(minPicture(picture, false), box.height)) figure.style.setProperty('--fit', `${most}px`);
+  };
+
+  const fitOnce = (keepPlace = false) => {
+    if (keepPlace) {
+      unclear();
+      text?.style.removeProperty('padding-top');
+    } else placePicture();
     fitPicture();
+    fitFigure();
     clearLinks();
     clearCuts();
   };
 
-  const refit = () => {
-    player?.classList.remove('is-snug');
+  /**
+   * The step's warning on a phone (lesson 65 step 4 at 320 × 568: its box 410 to 626, the keys at
+   * 497; at that size nearly every warning waited under them, and Next is always in reach). It
+   * stands after the step's words (docs/DESIGN.md: it goes with the action, look round 4). On a
+   * phone whose keys are stuck, when it would not stand whole above them there, it goes right before
+   * the step's words, if it then stands whole above the keys with the words' first line still above
+   * them and the Do block's key not pushed under them; the picture then takes the place left
+   * (placePicture: after the words, or after the Do block). Else it stays after the words: a step's
+   * long warning goes on under the keys as its words do. Never while the page is scrolled.
+   */
+  const warning = text ? document.querySelector<HTMLElement>('.player-say > .note-warning') : null;
+  const warningHome = warning ? { parent: warning.parentElement, next: warning.nextElementSibling } : null;
+  const aboveKeys = (el: Element | null) => !el || el.getBoundingClientRect().bottom + window.scrollY <= keysTop() + 0.5;
+  const warningHomeAgain = () => {
+    if (!warning || !warningHome?.parent || warning.nextElementSibling === warningHome.next) return;
+    warningHome.parent.insertBefore(warning, warningHome.next);
+    player?.classList.remove('is-warning-first');
+    placedFor = '';
+  };
+  const fitAll = (keepPlace = false) => {
+    if (keepPlace || !warning || !text) return fitOnce(keepPlace);
+    warningHomeAgain();
+    fitOnce();
+    if (!stuck() || !window.matchMedia?.(PHONE).matches || aboveKeys(warning)) return;
+    const key = doKey();
+    const keyInSight = key !== null && aboveKeys(key);
+    text.before(warning);
+    player?.classList.add('is-warning-first');
+    placedFor = '';
+    fitOnce();
+    const line = firstLineBottom(text);
+    const fits = aboveKeys(warning) && line !== null && line + window.scrollY + AIR <= keysTop() && (!keyInSight || aboveKeys(doKey()));
+    if (fits) return;
+    warningHomeAgain();
+    fitOnce();
+  };
+
+  /**
+   * `keepPlace`: the picture stays where it stands (the window got taller or lower while the page is
+   * scrolled: a phone's address bar sliding away; moved then, it jumped from above the words to
+   * under them under the learner's finger).
+   */
+  /**
+   * The keys this step shows above Back / Next, whole or cut by them, and how much of each is in
+   * sight. Under the "More below" line a key shown whole stays whole, and a key cut by the keys that
+   * showed 48px or more (pressable, its words in sight) keeps 48px: a key cut through its words looks
+   * broken (round 19's lesson 8 step 2 at 360 × 740). Less than that was no key to press: the line
+   * says there is more in its place (the amber key keeps its top 12px, tests/e2e/fold.spec.ts).
+   */
+  const inSight = () => {
+    const edge = keysTop() - window.scrollY;
+    return [...(player?.querySelectorAll<HTMLElement>(CONTROLS) ?? [])]
+      .filter((key) => !key.closest('.player-nav, dialog, [hidden]') && key.getClientRects().length)
+      .map((key) => ({ key, box: key.getBoundingClientRect() }))
+      .filter(({ box }) => box.height > 0 && box.top >= 0 && box.top < edge - 0.5)
+      .map(({ key, box }) => {
+        const shown = edge - box.top;
+        if (box.bottom <= edge + 0.5) return { key, need: WHOLE };
+        const need = shown >= PRESSABLE * remPx() ? PRESSABLE * remPx() : 0;
+        return { key, need: key.matches(AMBER) ? Math.max(need, Math.min(shown, 12)) : need };
+      });
+  };
+  const stillInSight = (before: ReturnType<typeof inSight>) => {
+    const edge = keysTop() - window.scrollY;
+    return before.every(({ key, need }) => {
+      const box = key.getBoundingClientRect();
+      // A key shown whole stays whole (the picture's key may get smaller: placePicture fits it).
+      return need === WHOLE ? box.bottom <= edge + 0.5 : Math.min(box.bottom, edge) - box.top >= need - 0.5;
+    });
+  };
+  /**
+   * With "More below" on, a key the line's edge runs through that shows less than its words (its
+   * top only, the Open key at 320 × 568: lessons 6 step 2, 11 step 4; PR 292 review) waits wholly
+   * under the line: the bar grows upwards over it (`--more-cover`, player.css), a key in sight
+   * stands whole or with its words, never cut through them. Not the amber key: its top 12px say
+   * there is a key to press next (tests/e2e/fold.spec.ts).
+   */
+  const coverCut = () => {
+    if (!nav) return;
+    const edge = keysTop() - window.scrollY;
+    let cover = 0;
+    for (const key of player?.querySelectorAll<HTMLElement>(CONTROLS) ?? []) {
+      if (key.closest('.player-nav, dialog, [hidden]') || !key.getClientRects().length || key.matches(AMBER)) continue;
+      const box = key.getBoundingClientRect();
+      if (!(box.top < edge - 0.5 && box.bottom > edge + 0.5)) continue;
+      const words = document.createRange();
+      words.selectNodeContents(key);
+      const lines = [...words.getClientRects()].filter((r) => r.height > 0);
+      // A box to type in has no words of its own; a key showing 48px or more keeps its place (inSight).
+      if (!lines.length || Math.max(...lines.map((r) => r.bottom)) <= edge + 0.5) continue;
+      if (edge - box.top >= PRESSABLE * remPx()) continue;
+      cover = Math.max(cover, Math.ceil(edge - box.top) + 1);
+    }
+    if (cover) nav.style.setProperty('--more-cover', `${cover}px`);
+  };
+  /**
+   * A phone's step with the Open key whose line 3, line 4, cookie line or picture waits under the
+   * keys as it opens: "More below" over them (src/scripts/more-below.ts shows and hides it, the
+   * words `data-more-short`). The bar grows upwards by that line, so the step fits again for it, the
+   * picture keeping its place and giving way first; when that pushes a key in sight under the keys
+   * the head gives way as on a short phone and the step's words stand a little closer (`is-snug`,
+   * `is-words-close`; a short phone's head has given way already), and when even that does not do,
+   * no line.
+   */
+  const moreFirst = (keepPlace: boolean) => {
+    // An Open step, or a step whose picture stands over its words (more-below.ts › phonePartsUnder).
+    if (!nav || !window.matchMedia?.(PHONE).matches) return;
+    if (!phonePartsUnder(keysTop() - window.scrollY)) return;
+    nav.style.removeProperty('--more-cover');
+    const before = inSight();
+    // The step's first line stays in sight when it was (fold.spec.ts): a picture over the words gives way for it.
+    const lineUp = () => {
+      const line = text ? firstLineBottom(text) : null;
+      return line === null || line <= keysTop() - window.scrollY + 0.5;
+    };
+    const wasUp = lineUp();
+    // So does a step's warning shown whole (fold.spec.ts: lesson 30 step 3 at 360 × 640, cut by 2px).
+    const warningUp = () => !warning?.getClientRects().length || warning.getBoundingClientRect().bottom <= keysTop() - window.scrollY + 0.5;
+    const warningWas = warningUp();
+    const fits = () => stillInSight(before) && (!wasUp || lineUp()) && (!warningWas || warningUp());
+    const snug = player?.classList.contains('is-snug') ?? true;
+    nav.setAttribute('data-more-first', '');
+    nav.setAttribute('data-more-below', '');
+    // The picture keeps its place and gives way first, down to its smallest (fitPicture): placed
+    // again for the taller bar it went under the Do block, out of sight (lesson 6 step 2 at 360 × 640).
+    fitAll(true);
+    if (fits()) return coverCut();
+    player?.classList.add('is-snug', 'is-words-close');
+    fitAll(true);
+    if (fits()) return coverCut();
+    player?.classList.remove('is-words-close');
+    if (!snug) player?.classList.remove('is-snug');
+    nav.removeAttribute('data-more-first');
+    nav.removeAttribute('data-more-below');
+    fitAll(keepPlace);
+  };
+
+  const refit = (keepPlace = false) => {
+    player?.classList.remove('is-snug', 'is-words-close');
+    openTight(false);
+    // The phone's "More below" (moreFirst) is decided again, the step measured without it first.
+    if (nav?.hasAttribute('data-more-first')) {
+      nav.removeAttribute('data-more-first');
+      nav.removeAttribute('data-more-below');
+    }
+    nav?.style.removeProperty('--more-cover');
     squeezeRows();
     if (!stuck()) {
+      placedFor = '';
+      warningHomeAgain();
+      keepingFocus(() => placeAt('late'));
       media?.style.removeProperty('--fit');
       const crop = [...(media?.querySelectorAll<SVGSVGElement>('svg.crop') ?? [])].find((el) => !el.closest('[hidden]'));
       if (crop) shapeWindow(crop, null);
@@ -328,18 +738,30 @@ export function initFit() {
       unclear();
       return;
     }
-    fitAll();
+    fitAll(keepPlace);
     // Still waiting under the keys: the step's head gives way as on a short phone ("Step 2 of 7"
     // left to the stones, a smaller title; player.css, one column only), then the step fits again
     // (look round 4: with the text twice as big a laptop showed the title and Back / Next only).
     if (player && headWaits()) {
       player.classList.add('is-snug');
-      fitAll();
+      fitAll(keepPlace);
     }
+    // Lines 3 and 4 closer, the cookie line after them; on a phone only where line 3 then stands
+    // whole above the keys (elsewhere the cookie line keeps its place, "More below" says the rest).
+    if (openSite && numberedWaits()) {
+      openTight(true);
+      fitAll(keepPlace);
+      if (window.matchMedia?.(PHONE).matches && !lineThreeUp()) {
+        openTight(false);
+        fitAll(keepPlace);
+      }
+    }
+    moreFirst(keepPlace);
   };
 
   refit();
-  void document.fonts?.ready.then(refit);
+  player?.classList.add('is-fitted');
+  void document.fonts?.ready.then(() => refit());
   // The text made bigger or smaller while the step is open (the browser's text size, a reader's
   // own style sheet): the step may change its columns, and no resize comes. A probe 1rem wide,
   // unseen, says so. Told as a change of the layout: Try it places its screen again too (its page
@@ -364,18 +786,22 @@ export function initFit() {
     if (window.scrollY < 1) document.dispatchEvent(new Event(LAYOUT_CHANGED));
   });
   // The come-back card above the picture closed: the picture takes its room back.
-  document.addEventListener(LAYOUT_CHANGED, refit);
+  document.addEventListener(LAYOUT_CHANGED, () => refit());
   let width = window.innerWidth;
   let height = window.innerHeight;
   let settle = 0;
-  const again = () => {
+  const again = (keepPlace = false) => {
     width = window.innerWidth;
     height = window.innerHeight;
-    refit();
+    refit(keepPlace);
   };
   window.addEventListener('resize', () => {
     window.clearTimeout(settle);
-    if (Math.abs(window.innerWidth - width) >= 1 || Math.abs(window.innerHeight - height) >= 60) return again();
+    if (Math.abs(window.innerWidth - width) >= 1) return again();
+    // A big change of height (an iPhone's bar collapsing is about 80px): fitted again, but while the
+    // page is scrolled the picture keeps its place (review of the player round: a taller window made
+    // 'mid' fit where 'up' was picked, and the picture jumped under the learner's finger).
+    if (Math.abs(window.innerHeight - height) >= 60) return again(window.scrollY >= 1);
     if (Math.abs(window.innerHeight - height) < 1) return;
     // A small change of height (a window made a little lower, a browser's bar shown or hidden; the
     // outside review of look round 3: 800 → 844px left half the Open key under the keys): once it

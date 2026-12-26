@@ -30,7 +30,7 @@ steps:
   - title: Paspauskite nuorodą
     kind: do
     away: true
-    text: Atidarykite svetainės prisijungimo puslapį. Po slaptažodžio laukeliu paspauskite nuorodą, pvz., „Pamiršote slaptažodį?“ (1). Įrašykite el. paštą, kuriuo užsiregistravote (2), ir paspauskite didelį mygtuką.
+    text: Atidarykite svetainės prisijungimo puslapį. Po slaptažodžio laukeliu paspauskite nuorodą, pavyzdžiui, „Pamiršote slaptažodį?“ (1). Įrašykite el. paštą, kuriuo užsiregistravote (2), ir paspauskite didelį mygtuką.
     image:
       src: media/shared/reset/reset-link.svg
       alt: 'Du svetainės ekranai. 1 – prisijungimo puslapyje po slaptažodžio laukeliu apibrėžta nuoroda. 2 – kitame puslapyje apibrėžtas el. pašto laukelis.'

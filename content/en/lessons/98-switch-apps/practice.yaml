@@ -1,0 +1,30 @@
+# Check yourself for lesson 98 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You were writing a message, then opened your photos. How do you get back to the message?
+    answers:
+      - text: I go back through the list of apps.
+        right: true
+        why: The message is where you left off.
+      - text: I write the message again.
+        why: No need. The app isn't closed; go back through the list.
+      - text: I turn the phone off and on.
+        why: Then you may lose what you wrote. The list is enough.
+  - question: The map froze and doesn't react to your finger. What do you do?
+    answers:
+      - text: I wait an hour.
+        why: It may not pass. Close it and open it again.
+      - text: I delete the maps app.
+        why: Too much. Closing it and opening it again is enough.
+      - text: I swipe its card up in the list.
+        right: true
+        why: The app closes. Open it again.
+  - question: Do you need to close all your apps every day?
+    answers:
+      - text: Yes, or the phone breaks.
+        why: No. The phone looks after open apps itself.
+      - text: No, only one that's stuck.
+        right: true
+        why: Open apps do no harm. Close only one that doesn't respond.
+      - text: Yes, or they use up my mobile data.
+        why: No. The phone stops the apps you aren't using by itself.

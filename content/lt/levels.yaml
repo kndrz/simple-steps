@@ -21,7 +21,7 @@ levels:
       - Ar mokate savo įrenginyje parašyti kelis žodžius, pavyzdžiui, vardą paieškos laukelyje?
   - id: confident
     title: Drąsesni žingsniai
-    summary: Pirmieji klausimai DI ir kiek juo pasitikėti, saugūs naršyklės plėtiniai ir pirkimas internetu.
+    summary: Pirmieji klausimai DI ir kiek juo pasitikėti, nepažįstamų naršyklės plėtinių šalinimas ir pirkimas internetu.
     canAlready: Jau mokate perskaityti savo el. laiškus ir prisijungti svetainėje.
     ladder: Naršote laisvai, DI – dar naujiena
     questions:
