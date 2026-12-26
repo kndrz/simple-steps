@@ -57,6 +57,16 @@ export function direction(lang: string): 'ltr' | 'rtl' {
   }
 }
 
+/** Open Graph locale of a language ("es" → "es_ES"): its likeliest country; a fork in another country edits it. */
+export function ogLocaleOf(lang: string): string {
+  try {
+    const m = new Intl.Locale(lang).maximize();
+    return m.region ? `${m.language}_${m.region}` : m.language;
+  } catch {
+    return lang.replace('-', '_');
+  }
+}
+
 /** Set a "meta" string in a locale file's text, keeping its formatting (and   escapes) as written. */
 export function setMetaString(json: string, key: string, value: string): string {
   const re = new RegExp(`("meta"\\s*:\\s*\\{[^}]*?"${key}"\\s*:\\s*)"(?:[^"\\\\]|\\\\.)*"`);
@@ -122,6 +132,8 @@ export function newLocale(lang: string, from = 'en', root = '.', meta: LocaleMet
   let ui = readFileSync(at('locales', `${from}.json`), 'utf8');
   ui = setMetaString(ui, 'langName', nativeName(lang));
   ui = setMetaString(ui, 'dir', direction(lang));
+  // Shared links name the page's language (og:locale), never the source's.
+  ui = setMetaString(ui, 'ogLocale', ogLocaleOf(lang));
   // Quotation marks and alphabet: the translator's, never the source's (see the top).
   ui = setMetaString(ui, 'quotes', meta.quotes ?? '');
   ui = setMetaString(ui, 'letters', meta.letters ?? '');

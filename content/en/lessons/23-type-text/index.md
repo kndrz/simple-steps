@@ -100,6 +100,6 @@ steps:
     image:
       src: media/shared/basics/computer-type.svg
       alt: A window on a computer. Three typed lines with a blinking line are circled.
-    tip: For a capital letter, hold Shift and press the letter. Letters with marks depend on your keyboard's language.
+    tip: For a capital letter, press Shift and the letter. Letters with marks depend on your keyboard's language.
 ---
 You will fix words and write replies every day: in messages, emails and questions to AI.

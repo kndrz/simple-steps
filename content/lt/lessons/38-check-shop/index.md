@@ -95,7 +95,7 @@ steps:
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ir pasirinkite kopiją. Palaikę pirštą laukelyje, įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
-      alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
+      alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: Apačioje turi būti adresas, telefonas ir kaip grąžinti prekę. Nieko iš to nėra? Tai įspėjamasis ženklas. Abejojate ir po to? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje. Galima mokėti atsiimant prekę? Rinkitės tai.
@@ -109,7 +109,7 @@ steps:
     there: Spauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite kopiją. Palaikę pirštą laukelyje, įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
-      alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'
+      alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: Apačioje turi būti adresas, telefonas ir kaip grąžinti prekę. Nieko iš to nėra? Tai įspėjamasis ženklas. Abejojate ir po to? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje. Galima mokėti atsiimant prekę? Rinkitės tai.

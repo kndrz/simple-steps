@@ -105,7 +105,11 @@ describe('a fork in Greek, and in Latin American Spanish', () => {
   it('new-locale el: the copy passes the lesson checks with Greek marks and words', () => {
     const made = newLocale('el', 'en', root, greek);
     expect(made.lessons).toEqual(lessonIds('en', root));
-    expect(JSON.parse(readFileSync(join(root, 'locales/el.json'), 'utf8')).meta).toMatchObject({ langName: 'Ελληνικά', dir: 'ltr' });
+    expect(JSON.parse(readFileSync(join(root, 'locales/el.json'), 'utf8')).meta).toMatchObject({
+      langName: 'Ελληνικά',
+      dir: 'ltr',
+      ogLocale: 'el_GR',
+    });
     const errors = checkContent(root).files.filter((f) => f.lang === 'el' && f.issue.level === 'error');
     expect(errors.map((f) => `${f.issue.where}: ${f.issue.message}`)).toEqual([]);
     expect(readLesson('el', lessonIds('el', root)[0] ?? '', root).data.translatedFrom).toMatchObject({ lang: 'en' });

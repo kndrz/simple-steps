@@ -90,7 +90,7 @@ steps:
       Ana klausia: „Ar atvažiuosite šeštadienį?“ Parašykite jai atsakymą laukelyje žemiau.
     image:
       src: media/shared/basics/type-box.svg
-      alt: Žinučių programėlė telefone. Laukelis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
+      alt: Žinučių programėlė telefone. Laukelis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsidariusi klaviatūra.
     tip: Rodyklė aukštyn – didžiajai raidei, ištrynimo mygtukas – su kryželiu, dešinėje. Nerandate „š“? Palaikykite pirštą ant „s“.
   - title: Parašykite atsakymą
     kind: do
@@ -102,6 +102,6 @@ steps:
     image:
       src: media/shared/basics/computer-type.svg
       alt: Kompiuterio langas. Apibrėžtos trys parašytos eilutės su mirksinčiu brūkšneliu.
-    tip: Didžioji raidė – laikykite „Shift“ ir paspauskite raidę. Lietuviškoje klaviatūroje „š“ ir kitos lietuviškos raidės yra skaičių eilutėje.
+    tip: Didžioji raidė – paspauskite „Shift“ ir raidę. Lietuviškoje klaviatūroje „š“ ir kitos lietuviškos raidės yra skaičių eilutėje.
 ---
 Ištaisyti vieną žodį ir parašyti atsakymą prireiks kasdien: žinutėse, el. laiškuose ir rašant DI.

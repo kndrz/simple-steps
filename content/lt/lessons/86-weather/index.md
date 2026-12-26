@@ -31,7 +31,7 @@ steps:
   - title: Ieškokite orų
     kind: do
     open: {url: https://www.google.com, name: Google}
-    text: Paspauskite **Atidaryti google.com** – paieška atsivers naujame skirtuke. Ten parašykite „orai“ ir miestą (1), pavyzdžiui, „orai Kaunas“, ir paspauskite paieškos mygtuką (2).
+    text: Paspauskite **Atidaryti google.com** – paieška atsidarys naujame skirtuke. Ten parašykite „orai“ ir miestą (1), pavyzdžiui, „orai Kaunas“, ir paspauskite paieškos mygtuką (2).
     image:
       src: media/shared/weather/weather-search.svg
       alt: 'Telefonas su paieška. 1 – viršuje apibrėžtas paieškos laukelis. 2 – klaviatūros apačioje dešinėje apibrėžtas mėlynas paieškos mygtukas.'
