@@ -19,12 +19,12 @@ check:
         why: The photo turns a quarter round.
       - text: I ask the person to tilt their head.
         why: Funny, but no. Turn the photo while editing.
-  - question: You want to crop but keep the whole photo too. What do you choose on Android?
+  - question: You crop a photo of an invoice. What do you keep in it?
     answers:
-      - text: “Save as copy”.
+      - text: The whole invoice.
         right: true
-        why: Both stay, the original and the cropped one.
-      - text: “Save”, then undo it later.
-        why: The original gets replaced. Choose the copy.
-      - text: A screenshot of the cropped one.
-        why: Lower quality. Choose “Save as copy”.
+        why: The person needs the date, the total and the name.
+      - text: Only the total at the bottom.
+        why: Without the date and the name, they won’t know what it is for.
+      - text: Some of the table around it.
+        why: No need; the table only gets in the way.

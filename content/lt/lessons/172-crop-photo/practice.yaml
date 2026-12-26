@@ -19,12 +19,12 @@ check:
         why: Nuotrauka pasisuks ketvirtį rato.
       - text: Paprašau gavėjo pasukti galvą.
         why: Juokinga, bet ne. Pasukite nuotrauką redaguodami.
-  - question: Norite apkirpti, bet palikti ir visą nuotrauką. Ką renkatės „Android“?
+  - question: Apkerpate sąskaitos nuotrauką. Ką joje paliekate?
     answers:
-      - text: „Išsaugoti kaip kopiją“.
+      - text: Visą sąskaitą.
         right: true
-        why: Liks abi – pradinė ir apkirpta.
-      - text: „Išsaugoti“, o paskui atšaukti.
-        why: Pradinė bus pakeista. Rinkitės kopiją.
-      - text: Padarau ekrano kopiją apkirptos.
-        why: Prastesnė kokybė. Rinkitės „Išsaugoti kaip kopiją“.
+        why: Gavėjui reikia ir datos, ir sumos, ir pavadinimo.
+      - text: Tik sumą apačioje.
+        why: Be datos ir pavadinimo jis nesupras, už ką ji.
+      - text: Ir dalį stalo aplink.
+        why: Nereikia – stalas tik trukdo skaityti.
