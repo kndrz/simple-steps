@@ -490,7 +490,8 @@ word next to them is the name.
   step 3 ended at **Copy**, and the Open key, lines 3 and 4 and the picture they point at waited
   unseen under the keys; so lessons 8, 11 and 22), and for a step whose picture stands under the
   title, before the words, while the words run on under the keys (PR 292 review: lesson 40 step 4 at
-  320 × 568 showed one line of its action over the keys, the picture looking like the step's end).
+  320 × 568 showed one line of its action over the keys, the picture looking like the step's end;
+  where the line would push the words' first line under the keys it stays off).
   It says the shorter "↓ More below"
   (`player.moreBelowShort`), one row at 320px, and goes once those parts are scrolled into sight,
   back only at the top again (after **Copy**, which scrolls to them itself, it stays off). The bar grows upwards by it and the keys stay where they are; the
@@ -503,7 +504,8 @@ word next to them is the name.
   long text). `tests/e2e/open.spec.ts` at 360 × 740, 360 × 640 and 320 × 568 in every language:
   on every Open step line 3 stands whole above the keys, or the line is on.
 - **Back / Next never cut a control in two** (WCAG 2.5.8): a link in the step's text, the come-back
-  card's keys, an Open key and way back under the title, the zoom key, help, the tick and each part
+  card's keys, an Open key and way back under the title, the zoom key (the picture under an example
+  chat's too, `.player-figure-example`: lesson 92 at 412 × 915), help, the tick and each part
   of Try it. The Do block is the one exception: never moved, it may stand cut (see "Back / Next
   always in the same place" above).
   The picture above the text gives way when it may; otherwise the block moves down whole, just below
