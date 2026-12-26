@@ -28,7 +28,6 @@ recipe: how-to
 practiceFirst: true
 level: start
 teaches: [type-text]
-uses: [copy-paste]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Press the box once. On a phone, the keyboard appears.
