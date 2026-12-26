@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 140 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Svečias klausia „Wi-Fi“ slaptažodžio. Kur pirmiausia pažiūrite?
+    answers:
+      - text: Į lipduką ant modemo.
+        right: true
+        why: Taip. Ten prie „Password“ ar „Key“ dažniausiai jis ir yra.
+      - text: Į telefono žinutes.
+        why: Ten jo paprastai nėra. Pažiūrėkite į modemo lipduką.
+      - text: Į interneto sąskaitą paštu.
+        why: Paprastai jo ten nėra. Pažiūrėkite į lipduką.
+  - question: Lipduko slaptažodis netinka, bet jūsų telefonas prie tinklo jau prijungtas. Ką darote?
+    answers:
+      - text: Paspaudžiu „Reset“ ant modemo.
+        why: Ne. Tai ištrins visus modemo nustatymus.
+      - text: Žiūriu telefone.
+        right: true
+        why: Taip. Prisijungęs telefonas jį parodys.
+      - text: Perku naują modemą.
+        why: Nereikia. Slaptažodį parodys prisijungęs telefonas.
+  - question: Lipduke parašyta „Hg0kLm2“. Ką įrašote?
+    answers:
+      - text: hg0klm2 – mažosiomis, taip greičiau.
+        why: Neveiks. Didžiosios ir mažosios raidės skiriasi.
+      - text: Hg0kLm2 – tiksliai kaip lipduke.
+        right: true
+        why: Taip. Kiekviena raidė ir skaičius – kaip parašyta.
+      - text: HgOkLm2 – su raide O.
+        why: Lipduke nulis, ne raidė. Rašykite tiksliai.

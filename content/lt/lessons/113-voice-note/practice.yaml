@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 113 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kaimynė diktuoja savo pyrago receptą. Norite jį įrašyti. Ką darote pirmiausia?
+    answers:
+      - text: Paklausiu, ar galiu įrašyti.
+        right: true
+        why: Taip mandagu, ir ji žinos, kad įrašote.
+      - text: Įrašau tyliai, kad netrukdyčiau.
+        why: Geriau paklausti. Įrašyti kitą be leidimo negražu.
+      - text: Išjungiu telefono garsą ir rašau ranka.
+        why: Nereikia. Paklauskite ir įrašykite.
+  - question: Kalbate jau minutę, o laikas ekrane nejuda. Kas negerai?
+    answers:
+      - text: Dar nepaspaudžiau raudono mygtuko.
+        right: true
+        why: Įrašas prasideda tik jį paspaudus.
+      - text: Telefono atmintis jau visiškai pilna.
+        why: Gal ir taip, bet pirmiausia paspauskite raudoną mygtuką.
+      - text: Kalbu per tyliai, telefonas negirdi.
+        why: Tylų balsą telefonas irgi įrašo. Paspauskite raudoną mygtuką.
+  - question: Kur ieškosiu vakar įrašyto patarimo?
+    answers:
+      - text: Įrašų programos sąraše.
+        right: true
+        why: Ten saugomi visi įrašai.
+      - text: Nuotraukų galerijoje, prie vaizdo įrašų.
+        why: Ne. Balso įrašai lieka įrašų programoje.
+      - text: Žinučių programoje.
+        why: Ne, nebent jį kam nors nusiuntėte.

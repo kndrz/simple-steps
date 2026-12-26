@@ -5,8 +5,10 @@
  * went out), so the device's saved numbers move along with their steps, once.
  *
  * When to add a row: a step is inserted into, removed from or moved within a lesson that is live
- * (published on `main`). Add a row at the END with a new id (date + what + lesson), and its line at
- * the end of SHIPPED in tests/unit/step-moves-shipped.test.ts, which fails when a listed row moves.
+ * (published on `main`); CI fails a pull request that does so without one, or with rows or a migration
+ * that don't match the change (scripts/step-moves-needed.ts). Add a row at the END with a new id (date
+ * + what + lesson), and its line at the end of SHIPPED in tests/unit/step-moves-shipped.test.ts, which
+ * fails when a listed row moves.
  * Never edit, reorder or reuse a row once it has shipped: devices remember the ids they applied, and
  * a changed row would never run again on them, or run twice under a new id. A lesson that was never
  * live needs no row. A move is a removal plus an insertion: the moved step's tick is lost, nothing is

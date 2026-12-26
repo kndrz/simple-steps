@@ -1,0 +1,30 @@
+# Check yourself for lesson 106 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You want to compare prices in two shops. What's easiest?
+    answers:
+      - text: I put both websites side by side.
+        right: true
+        why: You see both prices at once.
+      - text: I write the prices on a piece of paper.
+        why: You can, but it's slower. Side by side you see them at once.
+      - text: I keep switching windows.
+        why: It's easy to forget what was where.
+  - question: The email is on the left, the form on the right. You clicked the form. Where does your typing go?
+    answers:
+      - text: Into the form, on the right.
+        right: true
+        why: Typing goes into the window you clicked last.
+      - text: Into the email, on the left.
+        why: No. You clicked the form last.
+      - text: Into both windows.
+        why: No. It goes into only one, the one you clicked.
+  - question: You've finished and want the window back at its usual size. What do you do?
+    answers:
+      - text: I drag it to the middle of the screen.
+        right: true
+        why: Dragged by its top bar, the window goes back to its usual size.
+      - text: I turn the computer off and on again.
+        why: No need. Just drag the window.
+      - text: Nothing, it stays like this for good.
+        why: No. Drag the window and it goes back to its usual size.

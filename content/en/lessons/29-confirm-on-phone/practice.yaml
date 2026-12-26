@@ -8,7 +8,7 @@ check:
     answers:
       - text: 'I don''t: the second code confirms a payment.'
         right: true
-        why: Getting money takes no code. With the second code you would confirm a payment to the scammers.
+        why: You don't need a code to get money. With the second code you would confirm a payment to the scammers.
       - text: I type it. They are paying money back, after all.
         why: Paying money back takes no code of yours. The second code would confirm a payment from your account.
       - text: 'I type only the first code: it confirms no payments.'

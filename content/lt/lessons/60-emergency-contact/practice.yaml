@@ -16,7 +16,7 @@ check:
         why: Todėl ten įrašykite tik žmogų, kurio numerį nebaisu parodyti svetimam.
       - text: Tik greitosios pagalbos medikai.
         why: Mygtuką „Pagalba“ gali paspausti bet kas – ir praeivis, radęs telefoną.
-      - text: Tik jūs, įvedę telefono kodą.
+      - text: Tik jūs, atrakinę telefoną.
         why: Visa esmė – kad jį matytų kiti be jūsų kodo. Kodas lieka paslaptis.
   - question: Ką geriausia įrašyti artimuoju?
     answers:

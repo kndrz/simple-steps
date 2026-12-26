@@ -72,7 +72,7 @@ steps:
   - title: Find the free times
     kind: do
     open: {url: https://www.google.com, name: Google, site: doctorBooking}
-    text: '{{#if countrySites.doctorBooking.url}}On {{countrySites.doctorBooking.name}}, look for a time with a family doctor. You need not sign in yet.{{else}}Press **Open google.com**, search for your clinic and open its booking page. Often you need not sign in yet.{{/if}}'
+    text: '{{#if countrySites.doctorBooking.url}}On {{countrySites.doctorBooking.name}}, look for a time with a family doctor. No need to sign in yet.{{else}}Press **Open google.com**, search for your clinic and open its booking page. Often you don''t need to sign in yet.{{/if}}'
     there: There, choose your area (1) and the kind of doctor (2), then press the search button (3).
     image:
       src: media/shared/services/doctor-search.svg
@@ -96,7 +96,7 @@ steps:
     image:
       src: media/shared/services/doctor-time.svg
       alt: 'A phone: 1 is the chosen day in the calendar, 2 a finger sliding the list of times to the left. On the right, the list after that, enlarged: 3 is the dark button at the end of the second line.'
-    tip: No visit needed yet? Do not book, just come back here. The page lists your visits, and you can cancel one there.
+    tip: No visit needed yet? Don't book it. Just come back here. The page lists your visits, and you can cancel one there.
   - title: Then you sign in
     kind: read
     sensitive: true

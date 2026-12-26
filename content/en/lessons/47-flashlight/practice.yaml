@@ -28,4 +28,4 @@ check:
         why: No need. The flashlight is already on the phone; the sign is just not showing yet.
       - text: I swipe down once more.
         right: true
-        why: The whole panel opens. On Android, more keys appear when you swipe a second time.
+        why: The whole panel opens. On Android, more buttons appear when you swipe a second time.
