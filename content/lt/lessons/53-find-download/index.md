@@ -54,7 +54,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Ekrano apačioje spustelėkite geltoną aplanką (1). Atsivers **Failų naršyklė**.
+    text: Ekrano apačioje spustelėkite geltoną aplanką (1). Atsidarys **Failų naršyklė**.
     image:
       src: media/shared/files/open-files-windows.svg
       alt: 'Kompiuterio ekranas. 1 – apačioje juostoje apibrėžtas geltonas aplankas. Viršuje jis padidintas.'
@@ -64,7 +64,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Ekrano apačioje spustelėkite dviejų spalvų veidą (1). Atsivers **Finder**.
+    text: Ekrano apačioje spustelėkite dviejų spalvų veidą (1). Atsidarys **Finder**.
     image:
       src: media/shared/files/open-files-mac.svg
       alt: 'Kompiuterio ekranas. 1 – apačioje, juostos kairėje, apibrėžtas dviejų spalvų veidas. Viršuje jis padidintas.'
@@ -77,7 +77,7 @@ steps:
     text: Apačioje kairėje spustelėkite apskritimą (1), tada programą su aplanku – **Failai** (2).
     image:
       src: media/shared/files/open-files-chromebook.svg
-      alt: 'Kompiuterio ekranas. 1 – apačioje kairėje apibrėžtas apskritimas. 2 – atsivėrusiame programų sąraše apibrėžtas ženklas su aplanku.'
+      alt: 'Kompiuterio ekranas. 1 – apačioje kairėje apibrėžtas apskritimas. 2 – atsidariusiame programų sąraše apibrėžtas ženklas su aplanku.'
       marked: [Failai]
     tip: Nerandate? Viršuje esančiame paieškos laukelyje parašykite „Failai“.
   - title: Atidarykite programėlę „Failai“
@@ -154,7 +154,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Naujausi failai dažniausiai viršuje. Dukart spustelėkite failą (1) – jis atsivers.
+    text: Naujausi failai dažniausiai viršuje. Dukart spustelėkite failą (1) – jis atsidarys.
     image:
       src: media/shared/files/open-file-computer.svg
       alt: 'Kompiuterio failų langas. 1 – dešinėje apibrėžta pirmoji sąrašo eilutė.'
@@ -164,7 +164,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Naujausi failai dažniausiai viršuje. Dukart spustelėkite failą (1) – jis atsivers.
+    text: Naujausi failai dažniausiai viršuje. Dukart spustelėkite failą (1) – jis atsidarys.
     image:
       src: media/shared/files/open-file-computer.svg
       alt: 'Kompiuterio failų langas. 1 – dešinėje apibrėžta pirmoji sąrašo eilutė.'
@@ -174,7 +174,7 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Naujausi failai dažniausiai viršuje. Dukart spustelėkite failą (1) – jis atsivers.
+    text: Naujausi failai dažniausiai viršuje. Dukart spustelėkite failą (1) – jis atsidarys.
     image:
       src: media/shared/files/open-file-computer.svg
       alt: 'Kompiuterio failų langas. 1 – dešinėje apibrėžta pirmoji sąrašo eilutė.'
@@ -184,7 +184,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Naujausi failai dažniausiai viršuje. Paspauskite failą (1) – jis atsivers.
+    text: Naujausi failai dažniausiai viršuje. Paspauskite failą (1) – jis atsidarys.
     image:
       src: media/shared/files/open-file-phone.svg
       alt: 'Telefone failų sąrašas. 1 – apibrėžta pirmoji eilutė. Dešinėje ji padidinta.'
@@ -194,7 +194,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Raskite failą pagal pavadinimą ir paspauskite jį (1) – jis atsivers.
+    text: Raskite failą pagal pavadinimą ir paspauskite jį (1) – jis atsidarys.
     image:
       src: media/shared/files/open-file-phone.svg
       alt: 'Telefone failų sąrašas. 1 – apibrėžta pirmoji eilutė. Dešinėje ji padidinta.'
