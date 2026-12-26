@@ -12,7 +12,7 @@ check:
         why: No. Everything you managed to type is still there.
   - question: An office asks you to send the application as a file. Which do you pick?
     answers:
-      - text: A screen photo.
+      - text: A screenshot.
         why: Harder to read. Download a PDF.
       - text: A downloaded PDF document.
         right: true

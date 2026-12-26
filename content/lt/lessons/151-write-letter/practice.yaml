@@ -12,7 +12,7 @@ check:
         why: Ne. Išliko viskas, ką spėjote parašyti.
   - question: Įstaiga prašo atsiųsti prašymą failu. Kurį pasirinksite?
     answers:
-      - text: Ekrano nuotrauką.
+      - text: Ekrano kopiją.
         why: Sunkiau perskaityti. Atsisiųskite PDF.
       - text: Atsisiųstą PDF dokumentą.
         right: true
