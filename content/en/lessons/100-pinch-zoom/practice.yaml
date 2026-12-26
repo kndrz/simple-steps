@@ -1,0 +1,33 @@
+# Check yourself for lesson 100 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:.
+check:
+  - question: The street names on a map are too small. What do you do?
+    image:
+      src: media/shared/pinch/pinch-map.svg
+      alt: 'A phone with a map; the street names are very small.'
+    answers:
+      - text: I spread two fingers.
+        right: true
+        why: The map gets bigger, and the names become readable.
+      - text: I close one eye.
+        why: That won't make the letters bigger. Spread two fingers.
+      - text: I look for a paper map.
+        why: No need. You can make the phone's map bigger.
+  - question: You made a photo bigger, but the part you need is off the edge of the screen. What do you do?
+    answers:
+      - text: I move the photo with one finger.
+        right: true
+        why: You can move a bigger picture in any direction.
+      - text: I wait for the photo to move by itself.
+        why: It won't move by itself. Move it with one finger.
+      - text: I turn the phone.
+        why: The picture turns, but that part won't appear. Move it with your finger.
+  - question: The photo is far too big now. How do you get it back?
+    answers:
+      - text: I delete the photo.
+        why: No! The photo would be gone. Just pinch your fingers together.
+      - text: I pinch two fingers together.
+        right: true
+        why: The photo gets smaller, back to its usual size.
+      - text: I restart the phone.
+        why: No need. Pinch your fingers together.

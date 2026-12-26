@@ -67,7 +67,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: 'Unlock the old phone and turn on the new one beside it. On the old one, press the blue button (1). Its camera opens: hold the old phone over the blue swirl on the new one. Then type the old code there.'
+    text: 'Unlock the old phone and turn on the new one beside it. On the old one, press the button in the window that pops up (1). Its camera opens: hold the old phone over the blue swirl on the new one. Then type the old code there.'
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'The old iPhone with a window popped up at the bottom. 1: the blue button at the bottom of the window, circled.'
@@ -76,7 +76,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: A window pops up on the old one. Press **Next** and check that the codes on both match. Then **Copy** (1). Asked what to copy? Leave everything ticked and go on. Wait until it is done, the phones side by side, on the charger.
+    text: A window pops up on the old one. Press **Next** and check that the codes on both match. Then press **Copy** (1). Asked what to copy? Leave everything ticked and go on. Wait until it is done, with the phones side by side on the charger.
     image:
       src: media/shared/new-phone/android-copy.svg
       alt: 'The old phone with a window popped up at the bottom. 1: the yellow button at the bottom right, circled.'
@@ -87,7 +87,7 @@ steps:
     kind: do
     only: [iphone]
     away: none
-    text: On the new one, choose to move straight from the old iPhone (1). Wait until it is done, the phones side by side, on the charger.
+    text: On the new one, choose to move straight from the old iPhone (1). Wait until it is done, with the phones side by side on the charger.
     image:
       src: media/shared/new-phone/iphone-choose.svg
       alt: 'A window on the new iPhone with two choices. 1: the top one, with an arrow, circled.'

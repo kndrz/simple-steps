@@ -34,7 +34,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite žinučių programėlę – jos ženklas yra burbulas. Apačioje dešinėje paspauskite didelį mygtuką su burbulu (1).
+    text: Atidarykite žinučių programėlę – jos piktograma yra burbulas. Apačioje dešinėje paspauskite didelį mygtuką su burbulu (1).
     image:
       src: media/shared/sms/sms-new-android.svg
       alt: 'Telefonas su pokalbių sąrašu. 1 – apačioje dešinėje apibrėžtas didelis mygtukas su burbulu.'

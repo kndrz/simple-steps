@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 140 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of answers and right:.
+check:
+  - question: A guest asks for the Wi-Fi password. Where do you look first?
+    answers:
+      - text: At the sticker on the router.
+        right: true
+        why: Yes. It's usually there, next to “Password” or “Key”.
+      - text: In the messages on my phone.
+        why: It's usually not there. Look at the router's sticker.
+      - text: On the internet bill.
+        why: It's usually not there. Look at the sticker.
+  - question: The sticker's password doesn't work, but your phone is already connected. What do you do?
+    answers:
+      - text: I press “Reset” on the router.
+        why: No. That erases all the router's settings.
+      - text: I look on my phone.
+        right: true
+        why: Yes. A connected phone shows it.
+      - text: I buy a new router.
+        why: No need. A connected phone shows the password.
+  - question: The sticker says “Hg0kLm2”. What do you type?
+    answers:
+      - text: hg0klm2, in small letters, it's faster.
+        why: It won't work. Capital and small letters differ.
+      - text: Hg0kLm2, exactly as on the sticker.
+        right: true
+        why: Yes. Every letter and digit as written.
+      - text: HgOkLm2, with the letter O.
+        why: The sticker has a zero, not the letter. Type it exactly.

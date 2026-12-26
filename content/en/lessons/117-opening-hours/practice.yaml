@@ -1,0 +1,33 @@
+# Check yourself for lesson 117 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:.
+check:
+  - question: On a place card, there's a red word under the name. What does it mean?
+    image:
+      src: media/shared/hours/hours-closed.svg
+      alt: 'A phone with a place card. Under the name, a red word with the time beside it.'
+    answers:
+      - text: It has closed for good.
+        why: No. Red means it isn't open now. Closed for good? It would say so.
+      - text: It isn't open now.
+        right: true
+        why: Yes. Next to it, you can see when it opens again.
+      - text: My phone has no internet.
+        why: No. The red word is about the place, not your phone.
+  - question: Tomorrow is a holiday, and the map says the post office opens as usual. What do you do?
+    answers:
+      - text: I go; the map is always right.
+        why: Hours on the map sometimes aren't changed for holidays. Better to call.
+      - text: I stay home; nothing opens on holidays.
+        why: Not always. Some places open. Call and find out.
+      - text: I call and ask if it's open.
+        right: true
+        why: Yes. The handset button is on the same card.
+  - question: You need to send a parcel. What do you type in the map's search?
+    answers:
+      - text: The words “post office”.
+        right: true
+        why: Yes. The map shows the nearest post offices and their hours.
+      - text: My home address and town.
+        why: That finds your home, not a post office. Type “post office”.
+      - text: The question “where can I send a parcel?”
+        why: Search understands a place's name better, so type “post office”.

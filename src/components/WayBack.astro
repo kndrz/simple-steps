@@ -59,7 +59,8 @@ interface Props {
   /**
    * For `app`: the step is done on a phone (a lesson for phones only, or the step's `onPhone`), so a
    * computer's reader gets no way back from another program after the text: the line before the
-   * text (`phoneFirst`) tells them to pick up the phone (wayBack.app.phoneOnly).
+   * text (`phoneFirst`) tells them to pick up the phone (wayBack.app.phoneOnly). For `tab` (under
+   * an Open key on such a step): the phone's ways only, none for a computer.
    */
   phonesOnly?: boolean;
   /** For `app` with `phonesOnly`: the line before the step's text, on a computer only, "Do this on your phone." */
@@ -89,7 +90,7 @@ const onComputer = (f: 'any' | BackWay) => f !== 'any' && familyOfWay(f) === 'co
 /** A step done on a phone: the computer's words stand before the text (`phoneFirst`, those only), none after it. */
 const shown = (family ? waysOf(family) : ['any' as const, ...BACK_FAMILIES.flatMap(waysOf)])
   .filter((f) => own(f) !== undefined)
-  .filter((f) => !(kind === 'app' && phonesOnly) || (phoneFirst ? onComputer(f) : !onComputer(f)));
+  .filter((f) => !((kind === 'app' || kind === 'tab') && phonesOnly) || (phoneFirst ? onComputer(f) : !onComputer(f)));
 const words = (f: 'any' | BackWay) => {
   const [before = '', ...after] = own(f)!.split('{icon}');
   // The tabs key: Safari's ⋯ on an iPhone; a square with a number in every other phone browser.

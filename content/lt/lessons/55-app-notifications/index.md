@@ -50,7 +50,7 @@ steps:
     only: [android]
     away: true
     sensitive: false
-    text: Raskite programėlę, kuri jums trukdo. Neseniai pranešimų siuntusios programėlės būna viršuje. Paspauskite jungiklį šalia jos (1), kad jis taptų pilkas. Banko ir „Smart-ID“ jungiklių nelieskite.
+    text: Raskite programėlę, kuri jums trukdo. Neseniai pranešimų siuntusios programėlės būna viršuje. Paspauskite jungiklį šalia jos (1), kad jis pasislinktų į kairę ir taptų pilkas. Banko ir „Smart-ID“ jungiklių nelieskite.
     image:
       src: media/shared/notifications/notifications-off-android.svg
       alt: 'Programėlių sąrašas su jungikliais. 1 – apibrėžtas antros eilutės jungiklis, jis išjungtas, pilkas.'
@@ -69,7 +69,7 @@ steps:
     only: [iphone]
     away: true
     sensitive: false
-    text: Viršuje išjunkite **Leisti pranešimus** (1). Jungiklis taps pilkas, o žemiau esantys nustatymai dings. Banko ir „Smart-ID“ pranešimų neišjunkite.
+    text: Viršuje išjunkite **Leisti pranešimus** (1). Jungiklis pasislinks į kairę ir taps pilkas, o žemiau esantys nustatymai dings. Banko ir „Smart-ID“ pranešimų neišjunkite.
     image:
       src: media/shared/notifications/notifications-off-iphone.svg
       alt: '„iPhone“ ekranas. 1 – viršuje apibrėžtas išjungtas, pilkas jungiklis, žemiau tuščia.'
