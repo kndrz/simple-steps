@@ -3,7 +3,7 @@
 check:
   - question: Naršyklė staiga sustingo. Ką darote pirmiausia?
     answers:
-      - text: Palaukiu minutę.
+      - text: Palaukiu minutę, gal atsigaus.
         right: true
         why: Kartais programa tik užsigalvoja. Nepadėjo – uždarykite ją.
       - text: Iškart ištraukiu kompiuterio laidą.

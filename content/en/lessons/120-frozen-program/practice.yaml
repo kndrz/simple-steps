@@ -3,7 +3,7 @@
 check:
   - question: The browser suddenly froze. What do you do first?
     answers:
-      - text: I wait a minute.
+      - text: I wait a minute, it may recover.
         right: true
         why: Sometimes a program is only thinking. Didn't help? Close it.
       - text: I pull the computer's plug right away.

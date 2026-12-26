@@ -3,7 +3,7 @@
 # Kodėl ši pamoka: 56 pamokos (telefono perkrovimas) dvynė kompiuteriui; langas nebereaguoja ir neužsidaro –
 # dažna baimė, o išjungus kompiuterį mygtuku dingsta ir kitų programų neišsaugotas darbas.
 # Faktai (skaityta 2026-12-26, vidutinis tikrumas):
-# - „Windows“: Ctrl + Shift + Esc atidaro užduočių tvarkytuvą; programa › „End task“ (Microsoft „Keyboard shortcuts
+# - „Windows“: Ctrl + Shift + Esc atidaro užduočių tvarkytuvą; dešiniuoju pelės klavišu ant programos › „End task“ (tinka ir Windows 10, ir 11) (Microsoft „Keyboard shortcuts
 #   in Windows“, support.microsoft.com/help/12445).
 # - „Mac“: Option + Command + Esc atidaro „Force Quit“ langą; programa › Force Quit (Apple HT201236 ir „If an app
 #   freezes or quits unexpectedly on Mac“).
@@ -50,16 +50,16 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Kartu paspauskite „Ctrl“, „Shift“ ir „Esc“ (1) – atsidarys užduočių tvarkytuvas. Užstrigusią programą pasirinktumėte sąraše (2) ir paspaustumėte užduoties baigimo mygtuką (3). Dabar nieko neuždarykite – tiesiog užverkite šį langą.
+    text: Kartu paspauskite „Ctrl“, „Shift“ ir „Esc“ (1) – atsidarys užduočių tvarkytuvas. Kai programa užstrigs, dešiniuoju pelės klavišu paspausite ją sąraše (2) ir pasirinksite užduoties baigimą (3). Dabar nieko neuždarykite – užverkite šį langą.
     image:
       src: media/shared/frozen/frozen-windows.svg
-      alt: 'Klaviatūra ir programų sąrašo langas. 1 – apibrėžti trys klavišai: viršuje kairėje ir du apačioje kairėje. 2 – sąraše apibrėžta pažymėta eilutė. 3 – apačioje dešinėje apibrėžtas mygtukas.'
+      alt: 'Klaviatūra ir programų sąrašas. 1 – apibrėžti trys klavišai: viršuje kairėje, apačioje kairėje ir virš jo. 2 – sąraše apibrėžta pažymėta eilutė. 3 – šalia atsidariusiame meniu apibrėžta pirmoji eilutė.'
     tip: Programa užstrigo visai ir neišsaugojo laiško? Tos programos neišsaugotas darbas dings – kitų ne.
   - title: Atidarykite programų sąrašą
     kind: do
     only: [mac]
     away: true
-    text: Kartu paspauskite „Option“, „Command“ ir „Esc“ (1). Užstrigusią programą pasirinktumėte sąraše (2) ir paspaustumėte **Force Quit** (3). Dabar nieko neuždarykite – tiesiog užverkite šį langą.
+    text: Kartu paspauskite „Option“, „Command“ ir „Esc“ (1). Kai programa užstrigs, ją pasirinksite sąraše (2) ir paspausite **Force Quit** (3). Dabar nieko neuždarykite – užverkite šį langą.
     image:
       src: media/shared/frozen/frozen-mac.svg
       alt: 'Klaviatūra ir programų sąrašo langas. 1 – apibrėžti trys klavišai: viršuje kairėje ir du apačioje kairėje. 2 – sąraše apibrėžta pažymėta eilutė. 3 – apačioje dešinėje apibrėžtas mygtukas.'
@@ -69,7 +69,7 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Kartu paspauskite paieškos klavišą ir „Esc“ (1) – atsidarys užduočių tvarkyklė. Užstrigusią programą pasirinktumėte sąraše (2) ir paspaustumėte proceso baigimo mygtuką (3). Dabar nieko neuždarykite – tiesiog užverkite šį langą.
+    text: Kartu paspauskite paieškos klavišą ir „Esc“ (1) – atsidarys užduočių tvarkyklė. Kai programa užstrigs, ją pasirinksite sąraše (2) ir paspausite proceso baigimo mygtuką (3). Dabar nieko neuždarykite – užverkite šį langą.
     image:
       src: media/shared/frozen/frozen-chromebook.svg
       alt: 'Klaviatūra ir programų sąrašo langas. 1 – apibrėžti du klavišai: viršuje kairėje ir paieškos klavišas kairėje. 2 – sąraše apibrėžta pažymėta eilutė. 3 – apačioje dešinėje apibrėžtas mygtukas.'
