@@ -19,7 +19,8 @@ check:
         why: No, the list is sorted, and the first one is often the current language. Look for your language's own name.
       - text: It has a little flag.
         why: Usually there are no flags. Look for your language's own name.
-  - question: You changed the language, but one app is still in English. What does that mean?
+  # lt names English here; a fork may name the most likely other language.
+  - question: You changed the language, but one app is still in another language. What does that mean?
     answers:
       - text: It doesn't have my language.
         right: true
@@ -27,4 +28,4 @@ check:
       - text: The change didn't work.
         why: It did, the other menus have changed. That app just doesn't have your language.
       - text: I have to delete the app.
-        why: No need. It works as before, just in English.
+        why: No need. It works as before, just in its own language.
