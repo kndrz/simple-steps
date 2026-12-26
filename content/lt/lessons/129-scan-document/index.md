@@ -15,7 +15,7 @@ status: published
 order: 369
 group: life
 reviewed: 2026-12-26
-unverified: "„iPhone“ žodžiai sutikrinti su „Apple“ lietuvišku vadovu (2026-12-26); „Google Drive“ lietuviškų žodžių („Atlikta“, „Išsaugoti“, pliusas kitam puslapiui) niekas nematė"
+unverified: "„iPhone“ žodžiai sutikrinti su „Apple“ lietuvišku vadovu (2026-12-26); „Google“ disko lietuviškų žodžių („Atlikta“, „Išsaugoti“, pliusas kitam puslapiui) niekas nematė"
 title: Nuskenuokite dokumentą telefonu
 summary: Įstaiga prašo dokumento PDF formatu? Telefonas jį nuskenuos – tiesiai, be šešėlių, per minutę.
 minutes: 4
@@ -27,7 +27,7 @@ platforms: [android, iphone]
 short:
   - Telefonas turi skenerį – jis ištiesina lapą ir išsaugo PDF.
   - „iPhone“ – „Užrašai“, naujas užrašas, sąvaržėlė, tada **Nuskaityti dokumentą**.
-  - „Android“ – „Google Drive“, apačioje dešinėje fotoaparato ženklas.
+  - „Android“ – „Google“ diskas, apačioje dešinėje fotoaparato ženklas.
   - Laikykite telefoną virš lapo, kol mėlynas rėmelis apibrėš puslapį. Baigę spauskite **Atlikta**, „Android“ – dar ir „Išsaugoti“.
   - Išsiųsti padės 51 pamoka.
 steps:
@@ -56,7 +56,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite programėlę „Google Drive“. Apačioje dešinėje paspauskite fotoaparato ženklą (1).
+    text: Atidarykite „Google“ disko programėlę. Apačioje dešinėje paspauskite fotoaparato ženklą (1).
     image:
       src: media/shared/scan/scan-android.svg
       alt: 'Telefone failų sąrašas. 1 – apačioje dešinėje apibrėžtas mygtukas su fotoaparato ženklu.'
@@ -87,7 +87,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Įrašykite pavadinimą, pasirinkite .pdf ir paspauskite **Išsaugoti** (1). Failas liks „Google Drive“.
+    text: Įrašykite pavadinimą, pasirinkite .pdf ir paspauskite **Išsaugoti** (1). Failas liks „Google“ diske.
     image:
       src: media/shared/scan/scan-save.svg
       alt: 'Telefone išsaugojimo langas: pavadinimo laukelis, du pasirinkimai, iš kurių pirmasis pažymėtas. 1 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'

@@ -4,7 +4,7 @@ status: published
 order: 358
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "b16e9d019f21", practice: "c9171bc2ac3b"}
+translatedFrom: {lang: lt, source: "4ac9679d9114", practice: "c9171bc2ac3b"}
 unverified: "The phone's questions and the Windows Photos buttons are described from the English help; no one has seen the Lithuanian words on a real screen"
 title: Photos from your phone to a computer with a cable
 summary: Want to print your photos or look at them on a big screen? Copy them to the computer with a cable.
@@ -38,7 +38,7 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Connect the phone to the computer with its charging cable and unlock the phone. A question shows on the phone (1). On Android, choose file transfer (photo transfer for a Mac); on an iPhone, press trust and type the phone's unlock code.
+    text: Connect the phone to the computer with its charging cable and unlock it. When the phone asks (1), press “Allow” or pick “File transfer” on Android (photo transfer for a Mac). On an iPhone, press “Trust” and type the unlock code.
     image:
       src: media/shared/photocable/cable-connect.svg
       alt: 'A laptop connected to a phone with a cable. 1: in the window that popped up on the phone, the first option outlined.'

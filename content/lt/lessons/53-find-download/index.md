@@ -39,7 +39,7 @@ steps:
   - title: Kur dingsta failas
     kind: read
     only: [windows, mac, chromebook]
-    text: Atsisiųsti failai – sąskaita, prašymas ar nuotrauka – niekur nedingsta. Jie patenka į aplanką „Atsisiuntimai“ (1).
+    text: Atsisiųsti failai – sąskaita, prašymas ar nuotrauka – niekur nedingsta. Jie patenka į aplanką „Atsisiuntimai“ (1), „Mac“ kompiuteryje – „Downloads“.
     image:
       src: media/shared/files/files-downloads-computer.svg
       alt: 'Kompiuterio failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. Dešinėje failų sąrašas.'
@@ -110,7 +110,7 @@ steps:
       alt: 'Kompiuterio failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. Dešinėje failų sąrašas.'
       marked: [Atsisiuntimai]
     tip: Eilutės nėra? Kairėje spustelėkite „Šis kompiuteris“ – „Atsisiuntimai“ bus ten.
-  - title: Atidarykite „Atsisiuntimai“
+  - title: Atidarykite „Downloads“
     kind: do
     only: [mac]
     away: true
