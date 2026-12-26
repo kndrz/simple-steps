@@ -12,7 +12,7 @@
 #   mėgstamiausi – skambučių sąrašo viršuje, „Classic“ – skirtuke „Favorites“ (Apple 126076, „Use Unified layout in the
 #   Phone app on iPhone“; „Classic“ įjungiamas per filtro mygtuką).
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/favourites/).
-unverified: "Lietuviško „iPhone“ adresato kortelės mygtuko „Įtraukti į mėgstamus“ niekas nematė tikrame telefone (spėta pagal Apple lt žodžius „mėgstami“, „Įtraukti mėgstamą“)"
+unverified: "Lietuviško „iPhone“ adresato kortelės mygtuko „Įtraukti į sritį „Mėgstamiausieji““ niekas nematė tikrame telefone (Apple lt „Adresatai“ pagalba; „Telefono“ pagalba sako „Mėgstama“)"
 id: 171-favourites
 status: published
 order: 411
@@ -29,7 +29,7 @@ skills: {favourites: Pažymėti mėgstamiausius kontaktus}
 platforms: [android, iphone]
 short:
   - Atidarykite žmogaus kontaktą.
-  - „Android“ – paspauskite žvaigždutę viršuje („Samsung“ – apačioje); „iPhone“ – apačioje **Įtraukti į mėgstamus**, tada skambutį.
+  - „Android“ – paspauskite žvaigždutę viršuje („Samsung“ – apačioje); „iPhone“ – apačioje **Įtraukti į sritį „Mėgstamiausieji“**, tada skambutį.
   - Programėlėje „Telefonas“ šie žmonės dabar pirmi. Paspauskite žmogų – telefonas skambins.
 steps:
   - title: Kam to reikia
@@ -48,12 +48,12 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite programėlę „Telefonas“ ir adresatus. Paspauskite žmogaus vardą. Apačioje paspauskite **Įtraukti į mėgstamus** (1), tada skambutį (2).
+    text: Atidarykite programėlę „Telefonas“ ir adresatus. Paspauskite žmogaus vardą. Apačioje paspauskite **Įtraukti į sritį „Mėgstamiausieji“** (1), tada skambutį (2).
     image:
       src: media/shared/favourites/fav-add-iphone.svg
       alt: 'Du telefonai. 1 – adresato kortelėje apibrėžta mėlyna eilutė apačioje. 2 – atsidariusiame sąraše apibrėžta antroji eilutė.'
-      marked: [Įtraukti į mėgstamus]
-    tip: Tokios eilutės nėra? Skirtuke **Skambučiai** paspauskite **Redaguoti**, tada **Įtraukti mėgstamą**.
+      marked: ['Įtraukti į sritį „Mėgstamiausieji“']
+    tip: Tokios eilutės nėra? Skirtuke **Skambučiai** paspauskite **Redaguoti**, tada **Įtraukti mėgstamą** (jei mėgstamų jau yra – **Redaguoti mėgstamus** ir pliusą).
   - title: Paskambinkite vienu paspaudimu
     kind: do
     only: [android]

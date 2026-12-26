@@ -5,7 +5,7 @@ status: published
 order: 411
 group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "ed2f9767d4b3", practice: "f89ffebd46e5"}
+translatedFrom: {lang: lt, source: "8b840de44dcf", practice: "f89ffebd46e5"}
 title: Call the people closest to you with one press
 summary: You call the same people every day? Mark them with a star; they'll come first, with no searching through the list.
 minutes: 2
@@ -41,7 +41,7 @@ steps:
       src: media/shared/favourites/fav-add-iphone.svg
       alt: 'Two phones. 1: on the contact card, the blue line at the bottom, outlined. 2: in the list that opens, the second line, outlined.'
       marked: [Add to Favorites]
-    tip: No such line? In the **Calls** tab, press **Edit**, then **Add Favorite**.
+    tip: No such line? In the **Calls** tab, press **Edit**, then **Add Favorite** (if you already have favorites, **Edit Favorites** and the plus).
   - title: Call with one press
     kind: do
     only: [android]
