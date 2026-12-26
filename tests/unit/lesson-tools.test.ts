@@ -1,6 +1,6 @@
 /** new-lesson, new-locale, i18n:status and lessons:check on a scratch repository. */
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -100,6 +100,12 @@ describe('new-lesson', () => {
   });
 
   it('after lesson 99 the number gets a third digit, and the older ids stay as they are', () => {
+    // From a site whose lessons stop at 98: the site's own lessons 99 and up (if any) are taken out first.
+    for (const lang of readdirSync(join(root, 'content')).filter((d) => existsSync(join(root, 'content', d, 'lessons')))) {
+      for (const id of lessonIds(lang, root).filter((i) => Number.parseInt(i, 10) >= 99)) {
+        rmSync(join(root, 'content', lang, 'lessons', id), { recursive: true, force: true });
+      }
+    }
     newLesson({ lang: 'en', slug: 'last-of-two-digits', id: '99-last-of-two-digits', root });
     expect(nextNumber(root)).toBe('100');
     const { id } = newLesson({ lang: 'en', slug: 'first-photo', root });
@@ -108,11 +114,7 @@ describe('new-lesson', () => {
     expect(nextNumber(root)).toBe('101');
     expect(lessonIds('en', root)).toContain('00-how-to-use');
     // The tools list lessons by number: 99 and 100 come last, not 100 between 10 and 11.
-    // (The site may have a lesson 99 of its own, so the two-digit ones are counted, not named.)
-    const ids = lessonIds('en', root);
-    const nineties = ids.filter((i) => i.startsWith('99-'));
-    expect(nineties).toContain('99-last-of-two-digits');
-    expect(ids.slice(-1 - nineties.length)).toEqual([...nineties, '100-first-photo']);
+    expect(lessonIds('en', root).slice(-2)).toEqual(['99-last-of-two-digits', '100-first-photo']);
     expect(() => newLesson({ lang: 'en', slug: 'x', id: '12345-x', root })).toThrow(/not a lesson id/);
   });
 
