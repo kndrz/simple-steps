@@ -4,7 +4,8 @@
 # though the browser finds the word itself.
 # Facts (2026-12-26):
 # - Android (Chrome): More (three dots) › Find in page, type the word; matches are highlighted
-#   (https://support.google.com/chrome/answer/95440, Android tab).
+#   (https://support.google.com/chrome/answer/95440, Android tab). With the address bar moved to the bottom, the
+#   three dots move with it (9to5google.com, 2025-06-24): that is step 2's tip.
 # - Computer (Chrome): More › Find and edit › Find..., or Ctrl and F (Windows, Linux, ChromeOS), Cmd and F (Mac);
 #   matches are highlighted in yellow (same page). Keys are written as docs/TRANSLATING.md asks: press "Ctrl"
 #   and "F".
@@ -22,7 +23,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/findpage/).
 id: 92-find-in-page
 status: published
-translatedFrom: {lang: lt, source: "61459f9b674b", practice: "0ed31bfce0b4"}
+translatedFrom: {lang: lt, source: "8f7cc1e97fbf", practice: "0ed31bfce0b4"}
 order: 324
 group: internet
 reviewed: 2026-12-26
@@ -69,7 +70,7 @@ steps:
       src: media/shared/findpage/find-open-android.svg
       alt: 'An Android phone with a website. 1: the three dots at the top right, outlined. 2: in the menu that opens, the line with a page and a magnifying glass, outlined.'
       marked: [Find in page]
-    tip: No three dots at the top? Scroll the page down a little, then up, and the bar comes back.
+    tip: No three dots at the top? Scroll the page up a little and the bar comes back. Address bar at the bottom? Then the three dots are there too.
   - title: Find a word on this page
     kind: do
     only: [iphone]

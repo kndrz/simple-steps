@@ -4,7 +4,8 @@
 # viską, nors naršyklė suranda žodį pati.
 # Faktai (2026-12-26):
 # - „Android“ („Chrome“): „Daugiau“ (trys taškai) › „Rasti puslapyje“, įveskite žodį; „Atitiktys yra
-#   paryškinamos“ (https://support.google.com/chrome/answer/95440?hl=lt, „Android“ skirtukas).
+#   paryškinamos“ (https://support.google.com/chrome/answer/95440?hl=lt, „Android“ skirtukas). Kai adreso eilutė
+#   perkelta į apačią, kartu nusileidžia ir trys taškai (9to5google.com, 2025-06-24): tai 2 žingsnio tip.
 # - Kompiuteris („Chrome“): „Daugiau“ › „Rasti ir redaguoti“ › „Rasti...“ arba „Ctrl“ ir „F“ („Windows“,
 #   „Linux“, „ChromeOS“), „Cmd“ ir „F“ („Mac“); atitiktys paryškinamos geltonai (tas pats puslapis).
 #   Klavišai rašomi kaip docs/TRANSLATING.md: „paspauskite „Ctrl“ ir „F““.
@@ -69,7 +70,7 @@ steps:
       src: media/shared/findpage/find-open-android.svg
       alt: '„Android“ telefonas su svetaine. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė su lapu ir didinamuoju stiklu.'
       marked: [Rasti puslapyje]
-    tip: Trijų taškų viršuje nematote? Truputį paslinkite puslapį žemyn, tada aukštyn – juosta vėl atsiras.
+    tip: Trijų taškų viršuje nematote? Paslinkite puslapį truputį aukštyn – juosta atsiras. Adreso eilutė apačioje? Tada ir trys taškai ten.
   - title: Raskite žodį šiame puslapyje
     kind: do
     only: [iphone]
