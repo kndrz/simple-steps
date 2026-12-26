@@ -16,7 +16,7 @@ check:
         why: Taip sukčius pridės jūsų kortelę į savo telefoną. Kodo nesakykite.
       - text: Nesakau ir padedu ragelį.
         right: true
-        why: Kodą įvedate tik jūs patys savo telefone.
+        why: Kodą įrašote tik jūs patys savo telefone.
       - text: Pasakau tik paskutinius skaičius.
         why: Ir dalis padeda sukčiui. Nesakykite nieko.
   - question: Pamiršote piniginę namie, o telefone yra kortelė. Ar galite sumokėti?

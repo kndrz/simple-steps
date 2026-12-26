@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 102 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Sesuo atsiuntė šeimos šventės nuotrauką. Norite ją turėti ir po metų. Ką darote?
+    answers:
+      - text: Išsaugau ją galerijoje.
+        right: true
+        why: Ji liks telefone, net jei pokalbis bus ištrintas.
+      - text: Nieko, ji liks pokalbyje.
+        why: Pokalbyje ją sunku rasti, o ištrynus – dingsta.
+      - text: Nufotografuoju ekraną kitu telefonu.
+        why: Nereikia. Išsaugojus nuotrauka liks tokios pat kokybės.
+  - question: Atidarėte nuotrauką, bet rodyklės žemyn nematote. Ką bandote?
+    answers:
+      - text: Paspaudžiu tris taškus ar dalijimosi ženklą.
+        right: true
+        why: Ten rasite išsaugojimą.
+      - text: Prašau atsiųsti dar kartą.
+        why: Nereikia. Išsaugojimas yra po trimis taškais ar dalijimosi ženklu.
+      - text: Ištrinu programėlę ir įdiegiu iš naujo.
+        why: Per daug. Pabandykite tris taškus ar dalijimosi ženklą.
+  - question: Išsaugojote nuotrauką. Kur ją rasite?
+    answers:
+      - text: Telefono nuotraukų programėlėje.
+        right: true
+        why: Ji bus tarp naujausių nuotraukų.
+      - text: Tik tame pokalbyje.
+        why: Išsaugota ji yra ir galerijoje.
+      - text: El. pašte.
+        why: Ne. Išsaugota nuotrauka lieka telefone.

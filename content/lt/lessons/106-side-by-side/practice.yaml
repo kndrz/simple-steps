@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 106 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Norite palyginti dviejų parduotuvių kainas. Kaip patogiausia?
+    answers:
+      - text: Padedu abi svetaines greta.
+        right: true
+        why: Matysite abi kainas iš karto.
+      - text: Užsirašau kainas ant lapelio.
+        why: Galima, bet ilgiau. Greta matysite iš karto.
+      - text: Perjunginėju langus.
+        why: Lengva pamiršti, kas kur buvo.
+  - question: Laiškas kairėje, forma dešinėje. Spustelėjote formą. Kur atsiras tai, ką rašote?
+    answers:
+      - text: Formoje, dešinėje.
+        right: true
+        why: Rašoma tame lange, kurį spustelėjote paskutinį.
+      - text: Laiške, kairėje.
+        why: Ne. Paskutinį spustelėjote formą.
+      - text: Abiejuose languose.
+        why: Ne. Rašoma tik viename – tame, kurį spustelėjote.
+  - question: Baigėte darbą ir norite grąžinti langą į įprastą dydį. Ką darote?
+    answers:
+      - text: Patempiu langą į ekrano vidurį.
+        right: true
+        why: Patempus už viršutinės juostos, langas grįš į įprastą dydį.
+      - text: Išjungiu ir vėl įjungiu kompiuterį.
+        why: Nereikia. Užtenka patempti langą.
+      - text: Nieko, jis taip liks visada.
+        why: Ne. Patempę langą grąžinsite įprastą dydį.

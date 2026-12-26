@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 111 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Darbe einate pas kolegą į kitą kabinetą. Kompiuteryje atidaryta banko svetainė. Ką darote?
+    answers:
+      - text: Užrakinu kompiuterį.
+        right: true
+        why: Niekas nematys banko svetainės, o grįžę tęsite ten pat.
+      - text: Uždengiu ekraną popieriumi.
+        why: Popierių lengva nukelti. Užrakinkite kompiuterį.
+      - text: Paprašau kolegos pažiūrėti.
+        why: Nereikia. Užrakinkite – užtruks sekundę.
+  - question: Užrakinote kompiuterį ir grįžote. Kas nutiko atidarytiems langams?
+    answers:
+      - text: Jie liko, kaip buvo.
+        right: true
+        why: Užrakinimas tik paslepia ekraną.
+      - text: Jie užsidarė.
+        why: Ne. Užsidaro tik išjungus kompiuterį.
+      - text: Neišsaugotas tekstas dingo.
+        why: Ne. Viskas lieka, kaip palikote.
+  - question: Paspaudėte „Windows“ klavišą, paleidote ir tada „L“. Niekas neįvyko. Kodėl?
+    answers:
+      - text: Spausti reikia kartu.
+        right: true
+        why: Laikykite „Windows“ klavišą nuspaudę ir tik tada paspauskite „L“.
+      - text: Šis kompiuteris neužsirakina.
+        why: Užsirakina. Klavišai buvo paspausti ne kartu.
+      - text: Reikia perkrauti kompiuterį.
+        why: Nereikia. Paspauskite klavišus kartu.

@@ -1,0 +1,28 @@
+---
+/**
+ * "Find a lesson": a search box over the cards of the list it stands above ([data-lesson-list]).
+ * Hidden until src/scripts/lesson-search.ts shows it, so without JavaScript nobody sees a box that
+ * does nothing; the whole list is there either way. The words never leave the page.
+ */
+import Search from '@lucide/astro/icons/search';
+import { makeT } from '../lib/i18n';
+import { localeHref } from '../lib/urls';
+
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+const t = makeT(lang);
+---
+<div class="lesson-search field" role="search" data-lesson-search data-found={t('lessons.searchFound', { n: '{n}' })} data-none={t('lessons.searchNone')} hidden>
+  <label for="lesson-search"><Search class="icon" />{t('lessons.search')}</label>
+  <p class="hint" id="lesson-search-hint">{t('lessons.searchHint')}</p>
+  <input type="search" id="lesson-search" aria-describedby="lesson-search-hint" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+  <p class="hint" role="status" data-search-status></p>
+  <p data-search-none hidden>
+    <a href={localeHref(lang, 'lessons', 'topics')}>{t('lessons.byTopicTitle')}</a>
+  </p>
+</div>
+<script>
+  import '../scripts/lesson-search';
+</script>

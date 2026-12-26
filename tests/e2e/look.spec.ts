@@ -239,7 +239,9 @@ test('a Try it step on a laptop: the lesson\'s name and "Step 1 of n" share a ro
   const name = await box(page, '.player-head .lesson-name');
   const count = await box(page, '.player-head .step-count');
   const screen = await box(page, '.player-try');
-  expect(Math.abs(name.y + name.height - (count.y + count.height)), 'on one row').toBeLessThan(8);
+  // A long name wraps in its column (lesson 21's, since lesson 20 lost its practice): the row is its first line.
+  const firstLine = Math.min(name.height, count.height);
+  expect(Math.abs(name.y + firstLine - (count.y + count.height)), 'on one row').toBeLessThan(8);
   expect(count.x + count.width, 'the count ends where the practice ends').toBeLessThanOrEqual(screen.x + screen.width + 2);
 });
 

@@ -2,12 +2,12 @@
 # and asks the learner to judge it. Translating: translate the words, keep the order of the answers and right:.
 # No "Try it" screen: the learner returns a real purchase of their own (steps 2 to 4).
 check:
-  - question: A jacket arrived five days ago and it is too small. Your orders have no return key. What do you do?
+  - question: A jacket arrived five days ago and it is too small. Your orders have no return button. What do you do?
     answers:
       - text: I send the jacket back and write nothing to the shop.
         why: The shop may not know you are returning it. Tell them in writing first.
-      - text: I keep it. Without the key there is no return.
-        why: The key only makes it easier. You can write an email to the shop.
+      - text: I keep it. Without the button there is no return.
+        why: The button only makes it easier. You can write an email to the shop.
       - text: I find the returns policy and write to the shop.
         right: true
         why: The policy says who to tell and how. An email works as the notice.
