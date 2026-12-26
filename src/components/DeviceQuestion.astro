@@ -76,7 +76,7 @@ const labelLang = lesson.fallback ? lang : undefined;
         </div>
         <div class="player-say column" lang={labelLang} data-device-question={lesson.slug}>
           <p class="lead measure">{t('devices.hint')}</p>
-          <DevicePicker lang={lang} links={links} />
+          <DevicePicker lang={lang} links={links} lesson={lesson.slug} />
         </div>
         <nav class="player-nav" aria-label={t('player.stepOf', place)} lang={labelLang} data-squeeze-row>
           <a class="button button-secondary" href={back ?? localeHref(lang, 'lessons', lesson.slug)} rel="prev" data-squeeze-label="1">
@@ -102,7 +102,7 @@ const labelLang = lesson.fallback ? lang : undefined;
         <p class="lesson-name" lang={lesson.fallback ? lesson.lang : undefined}>{title}</p>
         <h1>{t('devices.title')}</h1>
         <p class="lead measure">{t('devices.hint')}</p>
-        <DevicePicker lang={lang} links={links} />
+        <DevicePicker lang={lang} links={links} lesson={lesson.slug} />
       </div>
     </Base>
   )

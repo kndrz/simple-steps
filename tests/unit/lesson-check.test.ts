@@ -398,6 +398,17 @@ describe('lesson checks', () => {
     expect(without[0]!.level).toBe('error');
   });
 
+  it('phone: names another lesson, on a lesson for computers only', () => {
+    const phone = (patch: Record<string, unknown>) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson(patch), body: '' }, ctx)
+        .filter((i) => i.rule === 'phone' || (i.rule === 'link' && i.where === 'lesson › phone'))
+        .map((i) => i.rule);
+    expect(phone({ platforms: ['windows', 'mac'], phone: '02-y' })).toEqual([]);
+    expect(phone({ platforms: ['windows', 'mac'], phone: '09-none' })).toEqual(['link']);
+    expect(phone({ platforms: ['windows', 'android'], phone: '02-y' })).toEqual(['phone']);
+    expect(phone({ phone: '02-y' })).toEqual(['phone']);
+  });
+
   it('a video with captions, poster and files is fine', () => {
     const video = {
       mp4: 'media/en/01-x/clip.mp4',

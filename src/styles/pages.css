@@ -366,6 +366,27 @@
   margin-top: var(--s-5);
 }
 /* "Which device do you have?": one key per device, one under the other, the long name in words. */
+/* A lesson for computers only, read on a phone (DevicePicker.astro): its note before the devices,
+   its links one under the other, each 48px tall to press. */
+.computer-only .computer-only-links {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--s-2);
+}
+.computer-only-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  font-weight: 750;
+}
+.computer-only[hidden] {
+  display: none;
+}
+/* Shown, it says why the devices are computers only: the line "the steps differ a little on each device" gives way to it. */
+.device-question:has([data-computer-only]:not([hidden])) > .player-say > .lead,
+.device-question:has([data-computer-only]:not([hidden])) > .lead {
+  display: none;
+}
 .device-choices {
   grid-template-columns: minmax(0, 1fr);
   max-width: 36rem;

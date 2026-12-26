@@ -140,7 +140,10 @@
     "stepsFor": "Steps for: {device}",
     "other": "Not your device? Choose another",
     "here": "You were here last time",
-    "remember": "We'll remember your answer on this device, so the next lessons won't ask again. To change it, press \"Not your device? Choose another\" at the start of a lesson that asks this.",
+    "remember": "We'll remember your answer on this device, so the next lessons won't ask again. To change it, press \"Not your device? Choose another\" at the start of a lesson.",
+    "computerOnly": "This lesson is done on a computer. Open it on a computer; here you can only read the steps.",
+    "phoneTwin": "For a phone: {title}",
+    "toLessons": "All lessons",
     "seems": "It looks like you're reading this on: {device}.",
     "howTo": {
       "title": "Not sure which one you have?",

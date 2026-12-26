@@ -731,6 +731,14 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     );
   }
 
+  // `phone:`: a lesson for computers only names the lesson that does it on a phone (DevicePicker.astro).
+  if (lesson.phone) {
+    if (lesson.platforms?.some((p) => PHONES.includes(p)) ?? true)
+      add('error', 'phone', 'lesson', 'phone: is for a lesson for computers only: list only computers in platforms:');
+    if (lesson.phone === id || !ctx.lessonExists(lang, lesson.phone))
+      add('error', 'link', 'lesson › phone', `there is no other lesson "${lesson.phone}"`);
+  }
+
   // A hint, never an error: a day passing must not break a build that was green the day before.
   const stale = reviewProblem(lesson.reviewed, ctx.today);
   if (stale) add('warning', 'reviewed', 'lesson', stale);
