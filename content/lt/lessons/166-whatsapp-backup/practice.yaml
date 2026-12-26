@@ -25,6 +25,6 @@ check:
         why: Nereikia. Kopija jau yra jūsų paskyroje.
       - text: Įdiegti „WhatsApp“ ir paspausti atkurti.
         right: true
-        why: Prisijungus tuo pačiu numeriu, „WhatsApp“ pats pasiūlys.
+        why: Prisijungus tuo pačiu numeriu ir ta pačia paskyra, „WhatsApp“ pats pasiūlys.
       - text: Nieko – pokalbiai atsiras patys.
         why: Ne patys – reikia paspausti atkurti, kai pasiūlys.

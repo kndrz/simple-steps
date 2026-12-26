@@ -25,6 +25,6 @@ check:
         why: No need. The copy is already in your account.
       - text: Install WhatsApp and press restore.
         right: true
-        why: Signed in with the same number, WhatsApp offers it by itself.
+        why: Signed in with the same number and account, WhatsApp offers it by itself.
       - text: Nothing; the chats come back by themselves.
         why: Not by themselves; press restore when it offers.
