@@ -34,7 +34,7 @@
 # outlines, its signs numbered 1 to 4, for the test (group-signs).
 id: 185-group-call
 status: published
-translatedFrom: {lang: lt, source: "8e89f5fead57", practice: "105eac9cdebe"}
+translatedFrom: {lang: lt, source: "ede1b6e9aeb8", practice: "105eac9cdebe"}
 order: 425
 group: talk
 reviewed: 2026-12-26
@@ -79,7 +79,7 @@ steps:
     tip: The others can't see you? Press the video camera sign. Your camera may be off.
   - title: When someone else calls
     kind: read
-    text: When someone else calls the group, your phone rings and shows the group's name. Answer it like any call, with the green button (1). Lost the call? While it's going, press the group in the list of chats (2).
+    text: When someone else calls the group, you see the group's name. Answer with the green button (1). Lost the call? While it's going, press the group in the list of chats (2).
     image:
       src: media/shared/calls/group-join.svg
       alt: 'Two phones. 1, on the screen of an incoming call with the group’s sign, the green button, outlined. 2, in the list of chats, the group’s line with a sign of two people, outlined.'

@@ -78,7 +78,7 @@ steps:
     tip: Kiti jūsų nemato? Paspauskite vaizdo kameros ženklą – kamera gali būti išjungta.
   - title: Kai skambina kitas
     kind: read
-    text: Kai grupei skambina kas nors kitas, jūsų telefonas suskamba, o ekrane – grupės pavadinimas. Atsiliepkite kaip į bet kurį skambutį – žaliu mygtuku (1). Skambutis nutrūko? Kol jis vyksta, pokalbių sąraše paspauskite grupę (2).
+    text: Kai grupei skambina kitas, ekrane matysite grupės pavadinimą. Atsiliepkite žaliu mygtuku (1). Skambutis nutrūko? Kol jis vyksta, pokalbių sąraše paspauskite grupę (2).
     image:
       src: media/shared/calls/group-join.svg
       alt: 'Du telefonai. 1 – gaunamo skambučio ekrane su grupės ženklu apibrėžtas žalias mygtukas. 2 – pokalbių sąraše apibrėžta grupės eilutė su dviejų žmonių ženklu.'

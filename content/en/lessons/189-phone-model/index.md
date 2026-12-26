@@ -27,7 +27,7 @@ status: published
 order: 429
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "faabf4f486a0", practice: "d43fac370286"}
+translatedFrom: {lang: lt, source: "edb00e6f77f2", practice: "d43fac370286"}
 unverified: "Nobody has read the Android model line's name in this language: the step shows its place, at the top, where the phone's name is"
 title: Find your phone's model name
 summary: Buying a case or a charger, or taking your phone in for repair? The first question is which model it is. It's in your phone's settings.
@@ -61,6 +61,7 @@ steps:
     kind: do
     only: [android]
     away: true
+    sensitive: true
     text: Open the **Settings** app. Scroll to the bottom of the list and press **About phone** (1). The model is near the top (2), for example “Galaxy A16”.
     image:
       src: media/shared/phonemodel/model-android.svg
@@ -72,6 +73,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
+    sensitive: true
     text: Open the **Settings** app. Press **General** (1), then **About** (2). The model is on the line “Model Name” (3).
     image:
       src: media/shared/phonemodel/model-iphone.svg
@@ -83,22 +85,26 @@ steps:
     kind: do
     only: [android]
     away: true
+    sensitive: true
     text: While you can see the model, press the volume down (1) and power (2) buttons at the same time. The screenshot is saved in your photos. In a shop, just show it.
     image:
       src: media/shared/phonemodel/shot-android.svg
       alt: 'An Android phone from the front, the phone information on its screen. Two buttons on its right edge, outlined: 1, the lower end of the long volume button; 2, the short power button under it.'
+    warning: 'Show it to the seller, but don''t post it online: it may show your phone number and IMEI.'
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
     tip: Nothing happened? Hold the power button for a few seconds, then press **Screenshot**.
   - title: Take a screenshot
     kind: do
     only: [iphone]
     away: true
+    sensitive: true
     text: While you can see the model, press the side (1) and volume up (2) buttons at the same time. Let go at once. The screenshot fills the screen? Press the tick at the top, then **Save to Photos**.
     image:
       src: media/shared/phonemodel/shot-iphone.svg
       alt: 'An iPhone from the front, the About page on its screen. 1: the side button on its right edge, outlined. 2: the volume up button on its left edge, outlined.'
       marked: [side, volume up]
       unmarked: {Save to Photos: later}
+    warning: 'Show it to the seller, but don''t post it online: it shows the serial number.'
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
     tip: An iPhone with a round Home button? Press the Home button and the side button at the same time.
   - title: Search by the model

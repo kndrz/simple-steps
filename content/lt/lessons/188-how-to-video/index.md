@@ -54,7 +54,6 @@ short:
   - 'Ieškokite darbo ir modelio, pavyzdžiui: „kaip pakeisti valytuvus Toyota Corolla“.'
   - Žiūrėkite po dalį. Telefone sustabdysite vieną kartą paspaudę vaizdą, tada pauzę, kompiuteryje – tarpo klavišu.
   - Nespėjote pamatyti? Telefone du kartus paspauskite kairę vaizdo pusę, kompiuteryje – J. Vaizdas grįš 10 sekundžių.
-  - Dujų ir elektros patys netaisykite. Kvieskite meistrą.
 open: https://www.youtube.com
 steps:
   - title: Kuri paieška ras tinkamą vaizdo įrašą?
@@ -75,14 +74,15 @@ steps:
     open: {url: https://www.youtube.com, name: YouTube}
     text: Nukopijuokite žodžius ir atidarykite „YouTube“. Langas apie slapukus? Paspauskite **Atmesti viską**.
     prompt: kaip pakeisti valytuvus Toyota Corolla
-    there: Ten paspauskite paiešką (1), įklijuokite, ieškokite ir atidarykite vaizdo įrašą (2).
+    there: Ten ar programėlėje paspauskite paiešką (1), įklijuokite, ieškokite ir rinkitės įrašą (2).
     image:
       src: media/shared/howtovideo/search.svg
       alt: '„YouTube“ telefone ir naršyklėje (youtube.com). 1 – telefone apibrėžtas didinamasis stiklas viršuje, kompiuteryje – paieškos laukelis. 2 – abiejuose apibrėžtas pirmasis vaizdo įrašas.'
-    tip: Atsidarė programėlė „YouTube“? Darykite tą patį joje. Pirmiausia rodoma reklama? Palaukite – vaizdo įrašas prasidės po jos.
+    tip: Pirmiausia rodoma reklama? Palaukite – vaizdo įrašas prasidės po jos.
   - title: Sustabdykite ir padarykite tą dalį
     kind: do
     only: [android, iphone]
+    away: true
     text: Kai vaizdo įrašas parodo dalį darbo, vieną kartą paspauskite vaizdą, tada – pauzę (1). Padarę tą dalį, paspauskite trikampį toje pačioje vietoje.
     image:
       src: media/shared/howtovideo/pause-phone.svg
@@ -98,6 +98,7 @@ steps:
   - title: Grįžkite 10 sekundžių
     kind: do
     only: [android, iphone]
+    away: true
     text: Nespėjote pamatyti judesio? Du kartus greitai paspauskite kairę vaizdo pusę (1) – vaizdas grįš 10 sekundžių.
     image:
       src: media/shared/howtovideo/back-phone.svg

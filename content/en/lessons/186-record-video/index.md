@@ -32,7 +32,7 @@ status: published
 order: 426
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "695d8f974fcc", practice: "66aa8eb16cc5"}
+translatedFrom: {lang: lt, source: "135f3e46dc51", practice: "66aa8eb16cc5"}
 unverified: "Where the video mode sits differs between Android makers, and nobody has seen the iPhone's Video mode, the red button or its square while recording on a real phone in this language"
 title: Record a short video and send it
 summary: A strange noise from the washing machine or the car? Record it on your phone and send it to the repair person, who can hear it for themselves.
@@ -46,7 +46,7 @@ platforms: [android, iphone]
 short:
   - Open the camera and switch it to video mode. The round button turns red.
   - Press the red button. After 20 to 30 seconds, press it again to stop.
-  - In a chat, press the photo sign by the text box, choose the video and send it.
+  - In a chat, press the photo sign, plus or paperclip by the text box, choose the video and send it.
 steps:
   - title: Why it helps
     kind: read
@@ -80,7 +80,7 @@ steps:
   - title: Record, then stop
     kind: do
     away: true
-    text: Point the phone at what you want to show and press the red button (1). The time starts running at the top. After 20 to 30 seconds, press the same button again (2). It now shows a square.
+    text: 'Press the red button (1): the time starts running at the top. After 20 to 30 seconds, press the button with a square (2).'
     image:
       src: media/shared/video/record.svg
       alt: 'Two phones showing a washing machine. 1: the round button with a red circle, outlined. 2: while recording, the red time 0:12 at the top and the button with a red square, outlined.'
@@ -88,10 +88,10 @@ steps:
   - title: Send the video
     kind: do
     away: true
-    text: In the app you text in, open the chat with the person you are sending it to. By the text box, press the photo sign (1). Choose the video you just recorded (2) and press the send arrow.
+    text: Open the chat. By the text box, press the photo sign, the plus or the paperclip (1). Choose the video (2) and send it.
     image:
       src: media/shared/video/send.svg
       alt: 'Two phones. 1: in a messages app, the photo sign at the end of the box, outlined. 2: in the list of photos, the first video, a washing machine with the length 0:20, outlined.'
-    tip: No photo sign? Press the plus sign or the paperclip next to the text box.
+    tip: In WhatsApp, the camera sign films a new video. Press the paperclip or the plus instead, then choose the gallery.
 ---
 The video is saved with your photos, so you can also send it later. Long videos take up a lot of room, so delete the ones you no longer need.

@@ -39,7 +39,7 @@ status: published
 order: 428
 group: life
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "cb1775ccb4d7", practice: "1e187cd2ee08"}
+translatedFrom: {lang: lt, source: "60a258ef5d8d", practice: "1e187cd2ee08"}
 unverified: "Nobody has seen YouTube's cookie window in this language; where pause and search sit on a phone is drawn after the app's look"
 title: Follow a how-to video step by step
 summary: Wiper blades, a kettle or a bike chain? Find a video for your model and do the job a part at a time.
@@ -55,7 +55,6 @@ short:
   - 'Search for the job and the model, for example: “how to change wiper blades Toyota Corolla”.'
   - Watch a part at a time. On a phone, press the video once, then pause; on a computer, press the space bar.
   - Missed a move? On a phone, quickly press the left side of the video twice; on a computer, press J. It goes back 10 seconds.
-  - Do not repair gas or electrics yourself. Call a technician.
 open: https://www.youtube.com
 steps:
   - title: Which search finds the right video?
@@ -76,14 +75,15 @@ steps:
     open: {url: https://www.youtube.com, name: YouTube}
     text: Copy the words and open YouTube. A window about cookies? Press **Reject all**.
     prompt: how to change wiper blades Toyota Corolla
-    there: There, press search (1), paste and search, then open a video (2).
+    there: There or in the app, press search (1), paste and search, then open a video (2).
     image:
       src: media/shared/howtovideo/search.svg
       alt: 'YouTube on a phone and in a browser (youtube.com). 1: on the phone the magnifying glass at the top is circled, on the computer the search box. 2: the first video is circled on both.'
-    tip: 'Did the YouTube app open? Do the same there. An ad plays first? Wait: the video starts after it.'
+    tip: 'An ad plays first? Wait: the video starts after it.'
   - title: Pause and do that part
     kind: do
     only: [android, iphone]
+    away: true
     text: When the video has shown a part of the job, press the video once, then press pause (1). When that part is done, press the triangle in the same place.
     image:
       src: media/shared/howtovideo/pause-phone.svg
@@ -99,6 +99,7 @@ steps:
   - title: Go back 10 seconds
     kind: do
     only: [android, iphone]
+    away: true
     text: 'Missed a move? Quickly press the left side of the video twice (1): it goes back 10 seconds.'
     image:
       src: media/shared/howtovideo/back-phone.svg

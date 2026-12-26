@@ -44,7 +44,7 @@ platforms: [android, iphone]
 short:
   - Atidarykite kamerą ir perjunkite ją į vaizdo įrašo režimą. Apvalus mygtukas taps raudonas.
   - Paspauskite raudoną mygtuką. Po 20–30 sekundžių paspauskite jį dar kartą – įrašas sustos.
-  - Pokalbyje paspauskite paveikslėlio ženklą prie laukelio, pasirinkite vaizdo įrašą ir jį išsiųskite.
+  - Pokalbyje paspauskite paveikslėlio ženklą, pliusą ar sąvaržėlę prie laukelio, pasirinkite vaizdo įrašą ir jį išsiųskite.
 steps:
   - title: Kam to reikia
     kind: read
@@ -78,7 +78,7 @@ steps:
   - title: Nufilmuokite ir sustabdykite
     kind: do
     away: true
-    text: Nukreipkite telefoną į tai, ką norite parodyti, ir paspauskite raudoną mygtuką (1). Viršuje ims bėgti laikas. Po 20–30 sekundžių vėl paspauskite tą patį mygtuką (2) – dabar jame kvadratas.
+    text: Paspauskite raudoną mygtuką (1) – viršuje ims bėgti laikas. Po 20–30 sekundžių paspauskite mygtuką su kvadratu (2).
     image:
       src: media/shared/video/record.svg
       alt: 'Du telefonai, ekrane skalbimo mašina. 1 – apibrėžtas apvalus mygtukas su raudonu skrituliu. 2 – įrašant viršuje raudonas laikas 0:12, apibrėžtas mygtukas su raudonu kvadratu.'
@@ -86,10 +86,10 @@ steps:
   - title: Nusiųskite vaizdo įrašą
     kind: do
     away: true
-    text: Programėlėje, kurioje rašote žinutes, atidarykite pokalbį su žmogumi, kuriam siųsite. Prie laukelio paspauskite paveikslėlio ženklą (1). Pasirinkite ką tik nufilmuotą vaizdo įrašą (2) ir paspauskite siuntimo rodyklę.
+    text: Atidarykite pokalbį. Prie laukelio paspauskite paveikslėlio ženklą, pliusą ar sąvaržėlę (1). Pasirinkite vaizdo įrašą (2) ir jį išsiųskite.
     image:
       src: media/shared/video/send.svg
       alt: 'Du telefonai. 1 – žinučių programėlėje apibrėžtas nuotraukos ženklas laukelio gale. 2 – nuotraukų sąraše apibrėžtas pirmasis vaizdo įrašas su skalbimo mašina ir trukme 0:20.'
-    tip: Paveikslėlio ženklo nėra? Paspauskite pliuso ženklą ar sąvaržėlę prie laukelio.
+    tip: „WhatsApp“ kameros ženklas filmuoja iš naujo. Vietoj jo paspauskite sąvaržėlę ar pliusą ir pasirinkite galeriją.
 ---
 Vaizdo įrašas išsaugomas tarp nuotraukų, todėl jį galite nusiųsti ir vėliau. Ilgi įrašai užima daug vietos – nereikalingus ištrinkite.

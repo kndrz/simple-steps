@@ -67,6 +67,7 @@ steps:
     kind: do
     only: [android]
     away: true
+    sensitive: true
     text: Atidarykite programėlę **Nustatymai**. Nuslinkite į sąrašo apačią ir paspauskite **Apie telefoną** (1). Modelis parašytas viršuje (2), pavyzdžiui, „Galaxy A16“.
     image:
       src: media/shared/phonemodel/model-android.svg
@@ -78,6 +79,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
+    sensitive: true
     text: Atidarykite programėlę **Nustatymai**. Paspauskite **Bendrieji** (1), tada **Apie** (2). Modelis – eilutėje „Modelio pavadinimas“ (3).
     image:
       src: media/shared/phonemodel/model-iphone.svg
@@ -89,22 +91,26 @@ steps:
     kind: do
     only: [android]
     away: true
+    sensitive: true
     text: Kol matote modelį, vienu metu paspauskite garsumo mažinimo (1) ir maitinimo (2) mygtukus. Kopija išsisaugos nuotraukose – parduotuvėje tereikės ją parodyti.
     image:
       src: media/shared/phonemodel/shot-android.svg
       alt: '„Android“ telefonas iš priekio, ekrane – telefono informacija. Dešiniajame krašte apibrėžti du mygtukai: 1 – ilgo garsumo mygtuko apatinis galas, 2 – po juo trumpas maitinimo mygtukas.'
+    warning: 'Kopiją rodykite pardavėjui, bet nekelkite į internetą: joje gali matytis telefono numeris ir IMEI.'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: Nieko neįvyko? Palaikykite maitinimo mygtuką kelias sekundes ir paspauskite **Ekrano kopija**.
   - title: Padarykite ekrano kopiją
     kind: do
     only: [iphone]
     away: true
+    sensitive: true
     text: Kol matote modelį, vienu metu paspauskite šoninį (1) ir garsumo didinimo (2) mygtukus ir iškart atleiskite. Kopija užėmė visą ekraną? Viršuje paspauskite varnelę, tada **Išsaugoti programoje „Nuotraukos“**.
     image:
       src: media/shared/phonemodel/shot-iphone.svg
       alt: '„iPhone“ iš priekio, ekrane – skiltis „Apie“. 1 – dešiniajame krašte apibrėžtas šoninis mygtukas. 2 – kairiajame krašte apibrėžtas garsumo didinimo mygtukas.'
       marked: [šoninį, garsumo didinimo]
       unmarked: {Išsaugoti programoje „Nuotraukos“: later}
+    warning: 'Kopiją rodykite pardavėjui, bet nekelkite į internetą: joje matyti serijos numeris.'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: „iPhone“ su apvaliu pradžios mygtuku – vienu metu paspauskite pradžios ir šoninį mygtukus.
   - title: Ieškokite pagal modelį
