@@ -12,7 +12,7 @@ check:
         why: That may take a long time. The side buttons call at once.
   - question: You called the emergency number by accident and an operator answered. What do you do?
     answers:
-      - text: I say it was a mistake.
+      - text: I tell the operator I called by mistake.
         right: true
         why: The operator will know you don't need help.
       - text: I hang up quickly and turn the phone off.

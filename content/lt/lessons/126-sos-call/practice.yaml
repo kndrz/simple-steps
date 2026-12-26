@@ -12,7 +12,7 @@ check:
         why: Gali tekti ilgai laukti. Šoniniai mygtukai paskambins iškart.
   - question: Netyčia paskambinote 112 ir atsiliepė operatorius. Ką darote?
     answers:
-      - text: Sakau, kad suklydau.
+      - text: Sakau operatoriui, kad paskambinau per klaidą.
         right: true
         why: Operatorius žinos, kad pagalbos nereikia.
       - text: Greitai padedu ragelį ir išjungiu telefoną.

@@ -4,7 +4,7 @@ status: published
 order: 366
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "3205a69002b9", practice: "1ac539ce4b13"}
+translatedFrom: {lang: lt, source: "4bb0dd7bc28a", practice: "586c8b9f8f73"}
 unverified: "The Apple and Google words are checked against the help pages (2026-12-26); the Samsung SOS row is not; none were read from a real screen"
 title: Call for help fast with the side buttons
 summary: An emergency and no time to unlock the phone? The side buttons call the emergency number for you.
@@ -25,7 +25,8 @@ steps:
     kind: read
     only: [iphone]
     text: |
-      Hold a volume button (1) and the side button (2) together. Sliders appear, a countdown starts, then the phone calls the emergency number.
+      In an emergency, hold a volume button (1) and the side button (2) together. Sliders appear, a countdown starts, then the phone calls the emergency number.
+    warning: "Don't try it now: the phone really calls the emergency number."
     image:
       src: media/shared/sos/sos-iphone.svg
       alt: 'A phone with sliders on the screen. 1: the volume buttons on the left outlined. 2: the side button on the right outlined.'
@@ -33,7 +34,8 @@ steps:
     kind: read
     only: [android]
     text: |
-      Quickly press the side button that turns the screen off (1) 5 times. A big red circle appears; after 5 seconds the phone calls the emergency number.
+      In an emergency, quickly press the side button that turns the screen off (1) 5 times. A big red circle appears: hold it, or wait 5 seconds, and the phone calls the emergency number.
+    warning: "Don't try it now: the phone really calls the emergency number."
     image:
       src: media/shared/sos/sos-android.svg
       alt: 'A phone with a big red circle on the screen. 1: the side button on the right outlined, with five dots next to it.'
@@ -52,18 +54,18 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Don't press the buttons. Open **Settings** and press **Emergency SOS** (1), the row with a red sign. See whether “Call with 5 Button Presses” is on.
+    text: 'Don''t press the buttons. Open **Settings** and press **Emergency SOS** (1), the row with a red sign. See whether “Call with 5 Button Presses” is on: then five presses of the side button call for help too.'
     image:
       src: media/shared/sos/sos-settings-iphone.svg
       alt: 'A list of settings on the phone. 1: the row with a red sign outlined.'
       marked: [Emergency SOS]
       unmarked: {Settings: earlier}
-    tip: When it's on, five presses of the side button also call for help. Buttons often get pressed in your pocket? Leave it off.
+    tip: Buttons often get pressed in your pocket? Then leave this one off.
   - title: Check the setting
     kind: do
     only: [android]
     away: true
-    text: Don't press the buttons. Open **Settings**, then **Safety & emergency** and **Emergency SOS** (1). Check that it calls your emergency number.
+    text: Don't press the buttons. Open **Settings**, then **Safety & emergency** and **Emergency SOS** (1). Check that it calls your emergency number. See “Start setup”? Press it and follow the steps.
     image:
       src: media/shared/sos/sos-settings-android.svg
       alt: 'A list of settings on the phone. 1: the row with a red sign outlined.'
@@ -71,4 +73,4 @@ steps:
       unmarked: {Settings: earlier, Safety & emergency: earlier}
     tip: On a Samsung phone, “Safety and emergency”, then the SOS row. You can also set the countdown time there.
 ---
-Phone in airplane mode or saving battery? Then the Android five presses may not work: call the emergency number the usual way. Lesson 60 shows how others can see whom to call from your phone.
+Phone in airplane mode or saving battery? Then the Android five presses don't work: call the emergency number the usual way. After the call, an iPhone also texts your close people; lesson 60 shows how to set them.
