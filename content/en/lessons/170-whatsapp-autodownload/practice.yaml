@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 170 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner does it on the real phone.
+check:
+  - question: A work group sends dozens of videos a day, and the phone is full. What do you do?
+    answers:
+      - text: I leave the group.
+        why: No need. It’s enough that the videos don’t download by themselves.
+      - text: I turn their auto-download off.
+        right: true
+        why: They download only when you press them.
+      - text: Every week, I delete all the photos on the phone.
+        why: That deletes your own too. Better turn the download off.
+  - question: You turned the download off, and a friend sends an important video. How do you see it?
+    answers:
+      - text: I ask them to send it again.
+        why: No need. It’s already in the chat, just not downloaded.
+      - text: I turn the download back on.
+        why: No need. Press that one video.
+      - text: I press it in the chat.
+        right: true
+        why: Only that one video downloads.
+  - question: Why are videos the first to turn off?
+    answers:
+      - text: They take up the most space.
+        right: true
+        why: One video can take as much as a hundred photos.
+      - text: They can give the phone a virus.
+        why: That’s not why. They’re simply big.
+      - text: Otherwise friends see what you watch.
+        why: No. The download is only on your phone.

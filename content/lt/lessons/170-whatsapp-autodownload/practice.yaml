@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 170 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite žodžius,
+# palikite atsakymų tvarką ir right:. Be „Pabandykite“ ekrano: mokinys daro tikrame telefone.
+check:
+  - question: Darbo grupė kasdien siunčia dešimtis vaizdo įrašų, ir telefonas pilnas. Ką darote?
+    answers:
+      - text: Išeinu iš grupės.
+        why: Nebūtina. Užtenka, kad vaizdo įrašai nesisiųstų patys.
+      - text: Išjungiu jų automatinį atsisiuntimą.
+        right: true
+        why: Jie atsisiųs tik tada, kai paspausite.
+      - text: Kas savaitę ištrinu visas nuotraukas telefone.
+        why: Taip ištrinsite ir savas. Geriau išjunkite atsisiuntimą.
+  - question: Išjungėte atsisiuntimą, o draugas atsiuntė svarbų vaizdo įrašą. Kaip jį pamatyti?
+    answers:
+      - text: Paprašau atsiųsti jį dar kartą.
+        why: Nereikia. Jis jau pokalbyje – tik dar neatsisiųstas.
+      - text: Įjungiu atsisiuntimą atgal.
+        why: Nebūtina. Paspauskite tą vieną įrašą.
+      - text: Paspaudžiu jį pokalbyje.
+        right: true
+        why: Atsisiųs tik tas vienas vaizdo įrašas.
+  - question: Kodėl vaizdo įrašai – pirmi, kuriuos verta išjungti?
+    answers:
+      - text: Jie užima daugiausia vietos.
+        right: true
+        why: Vienas vaizdo įrašas gali užimti tiek, kiek šimtas nuotraukų.
+      - text: Jie gali užkrėsti telefoną virusu.
+        why: Ne dėl to. Jie tiesiog dideli.
+      - text: Kitaip draugai matys, ką žiūrite.
+        why: Ne. Atsisiuntimas – tik jūsų telefone.
