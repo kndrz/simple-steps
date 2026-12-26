@@ -12,7 +12,7 @@ order: 383
 group: device
 reviewed: 2026-12-26
 unverified: "The words come from Microsoft's, Apple's and Google's help; nobody saw the screens"
-translatedFrom: {lang: lt, source: "ccf0fdc93abb", practice: "e15a473aa333"}
+translatedFrom: {lang: lt, source: "11e624486634", practice: "e15a473aa333"}
 title: Copy a file to a USB stick
 summary: A print shop or an office wants the file on a stick? Drag it onto the stick, and eject it before you pull it out.
 minutes: 4
@@ -38,20 +38,21 @@ steps:
       - text: Eject first, then pull it out
         why: Good. The computer finishes writing and tells you when it's safe.
         good: true
+    tip: The stick doesn't fit? Plugs are wide rectangles (USB-A) or small ovals (USB-C). If your computer has only small sockets, you need an adapter or a stick with both plugs.
   - title: Drag the file
     kind: do
     only: [windows]
     away: true
-    text: Put the stick in. Press the Windows key and “E” together; the stick appears on the left (1). Drag the file (2) onto it.
+    text: Put the stick in. Press the Windows key and “E” together; the stick appears on the left (1). Open the folder with the file (often Downloads) and drag the file (2) onto the stick.
     image:
       src: media/shared/usb/usb-copy-windows.svg
       alt: 'A files window. 1: on the left, the line with a stick sign is outlined. 2: on the right, a file is outlined, with a line from it to the stick.'
-    tip: Don't see the stick on the left? Click “This PC”; it's there. Lesson 122 shows how to drag.
+    tip: Don't see the stick on the left? Click “This PC”. Hard to drag? Right-click the file, “Copy”, then the stick, “Paste”.
   - title: Drag the file
     kind: do
     only: [mac]
     away: true
-    text: Put the stick in and open Finder; the stick appears on the left (1). Drag the file (2) onto it.
+    text: Put the stick in and open Finder; the stick appears on the left (1). Open the folder with the file (often Downloads) and drag the file (2) onto the stick.
     image:
       src: media/shared/usb/usb-copy-mac.svg
       alt: 'A files window. 1: on the left, the line with a stick sign is outlined. 2: on the right, a file is outlined, with a line from it to the stick.'
@@ -60,7 +61,7 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Put the stick in and open the Files app; the stick appears on the left (1). Drag the file (2) onto it.
+    text: Put the stick in and open the Files app; the stick appears on the left (1). Open the folder with the file (often Downloads) and drag the file (2) onto the stick.
     image:
       src: media/shared/usb/usb-copy-chromebook.svg
       alt: 'A files window. 1: on the left, the line with a stick sign is outlined. 2: on the right, a file is outlined, with a line from it to the stick.'
@@ -72,9 +73,9 @@ steps:
     text: Right-click the stick's line on the left (1) and choose **Eject** (2). When the stick disappears from the list, pull it out.
     image:
       src: media/shared/usb/usb-eject-windows.svg
-      alt: 'A files window. 1: on the left, the stick line is outlined. 2: in the menu that pops up, the second line is outlined.'
+      alt: 'A files window. 1: on the left, the stick line is outlined. 2: in the menu that pops up, the Eject line is outlined.'
       marked: [Eject]
-    tip: It says the device is in use? Close any file opened from the stick and try again.
+    tip: Don't click “Format”; it would wipe the stick. It says the device is in use? Close any file opened from the stick and try again.
   - title: Eject and pull it out
     kind: do
     only: [mac]

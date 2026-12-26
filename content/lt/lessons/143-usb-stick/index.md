@@ -40,20 +40,21 @@ steps:
       - text: Pirma išstumti, tada ištraukti
         why: Tinka. Kompiuteris baigia rašyti ir praneša, kad galima.
         good: true
+    tip: Atmintinė netelpa? Kištukai būna platūs stačiakampiai (USB-A) ir maži ovalūs (USB-C). Jei kompiuteryje tik maži lizdai, reikės perėjimo arba atmintinės su abiem kištukais.
   - title: Nutempkite failą
     kind: do
     only: [windows]
     away: true
-    text: Įkiškite atmintinę. Kartu paspauskite „Windows“ klavišą ir „E“ – kairėje atsiras atmintinė (1). Nutempkite failą (2) ant jos.
+    text: Įkiškite atmintinę. Kartu paspauskite „Windows“ klavišą ir „E“ – kairėje atsiras atmintinė (1). Atidarykite aplanką su failu (dažnai „Atsisiuntimai“) ir nutempkite failą (2) ant atmintinės.
     image:
       src: media/shared/usb/usb-copy-windows.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su atmintinės ženklu. 2 – dešinėje apibrėžtas failas, nuo jo linija iki atmintinės.'
-    tip: Atmintinės kairėje nematote? Spustelėkite „Šis kompiuteris“ – ji ten. Kaip tempti, rodo 122 pamoka.
+    tip: Atmintinės kairėje nematote? Spustelėkite „Šis kompiuteris“. Sunku tempti? Dešiniuoju mygtuku spustelėkite failą, „Kopijuoti“, tada atmintinę, „Įklijuoti“.
   - title: Nutempkite failą
     kind: do
     only: [mac]
     away: true
-    text: Įkiškite atmintinę ir atidarykite „Finder“ – kairėje atsiras atmintinė (1). Nutempkite failą (2) ant jos.
+    text: Įkiškite atmintinę ir atidarykite „Finder“ – kairėje atsiras atmintinė (1). Atidarykite aplanką su failu (dažnai „Atsisiuntimai“) ir nutempkite failą (2) ant atmintinės.
     image:
       src: media/shared/usb/usb-copy-mac.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su atmintinės ženklu. 2 – dešinėje apibrėžtas failas, nuo jo linija iki atmintinės.'
@@ -62,7 +63,7 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Įkiškite atmintinę ir atidarykite programą „Failai“ – kairėje atsiras atmintinė (1). Nutempkite failą (2) ant jos.
+    text: Įkiškite atmintinę ir atidarykite programą „Failai“ – kairėje atsiras atmintinė (1). Atidarykite aplanką su failu (dažnai „Atsisiuntimai“) ir nutempkite failą (2) ant atmintinės.
     image:
       src: media/shared/usb/usb-copy-chromebook.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su atmintinės ženklu. 2 – dešinėje apibrėžtas failas, nuo jo linija iki atmintinės.'
@@ -74,9 +75,9 @@ steps:
     text: Dešiniuoju pelės mygtuku spustelėkite atmintinę kairėje (1) ir pasirinkite **Išstumti** (2). Kai atmintinė dings iš sąrašo, ištraukite ją.
     image:
       src: media/shared/usb/usb-eject-windows.svg
-      alt: 'Failų langas. 1 – kairėje apibrėžta atmintinės eilutė. 2 – iššokusiame meniu apibrėžta antroji eilutė.'
+      alt: 'Failų langas. 1 – kairėje apibrėžta atmintinės eilutė. 2 – iššokusiame meniu apibrėžta eilutė „Išstumti“.'
       marked: [Išstumti]
-    tip: Rašo, kad įrenginys naudojamas? Uždarykite failą, kuris atidarytas iš atmintinės, ir bandykite dar kartą.
+    tip: Nespauskite „Formatuoti“ – tai ištrintų viską atmintinėje. Rašo, kad įrenginys naudojamas? Uždarykite iš atmintinės atidarytą failą ir bandykite dar kartą.
   - title: Išstumkite ir ištraukite
     kind: do
     only: [mac]
