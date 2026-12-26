@@ -1,0 +1,31 @@
+# Check yourself for lesson 178 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:. The mistake in question 1 is two
+# swapped letters: make one like it in your language.
+check:
+  - question: 'AI drew a lovely cake, but the writing on it says “Happy Brithday”. What do you do?'
+    answers:
+      - text: Send it as it is. Nobody will notice the mistake.
+        why: A mistake in a greeting stands out. Asking for another picture takes one sentence.
+      - text: Ask for the cake without words and write the greeting myself.
+        right: true
+        why: Words in AI pictures sometimes come out wrong. Yours will be right, and warmer.
+      - text: Keep asking again and again until AI spells it without mistakes.
+        why: That may take many tries, and free pictures are limited. No words is simpler.
+  - question: A colleague loves fishing. Which request gives the best picture for their birthday?
+    answers:
+      - text: Create the most beautiful and impressive picture for a colleague.
+        why: AI doesn't know what your colleague likes. Say what should be in the picture.
+      - text: Draw something about a birthday.
+        why: You will probably get balloons or a cake. AI doesn't know about the fishing until you say so.
+      - text: Draw a boat on a lake at dawn, no words.
+        right: true
+        why: It is clear what to draw, and it suits someone who fishes. The birthday goes in your greeting.
+  - question: You ask for a third picture. ChatGPT says you reached the limit and offers a paid plan. What do you do?
+    answers:
+      - text: Send one of those I have, or wait.
+        right: true
+        why: ChatGPT says when you can make pictures for free again. And one picture is enough for a card.
+      - text: Buy the plan, or there will be no more pictures.
+        why: You don't need to pay. The limit is temporary, and the same message says when it ends.
+      - text: Delete the chat and start a new one.
+        why: That won't lift the limit. The message says when you can go on; until then, use a picture you have.
