@@ -19,6 +19,14 @@
 #   „Skambučio melodija“: „Reguliuokite skambėjimo garsumą: vilkite garsumo slankiklį.“ ir „Valdykite skambėjimo
 #   garsumą mygtukais: įjunkite arba išjunkite funkciją „Keisti mygtukais““
 #   (https://support.apple.com/lt-lt/guide/iphone/iph07c867f28/ios).
+# - „Pixel“ skydelyje po „Daugiau“ juostos gulsčios (traukiama į dešinę), „Samsung“ – stačios (aukštyn); kompaktiškame
+#   „Pixel“ skydelyje varpelis yra ir virš medijos juostos (skambėjimo režimo mygtukas, 50 pamoka). Todėl tekstas sako
+#   „Atsiras kelios juostos. Tą, prie kurios varpelis (3), patraukite iki galo“ – kryptis neminima (peržiūra round24, S1–S2).
+#   Senesniame „Samsung“ vietoj trijų taškų – rodyklė žemyn (patarimas).
+# - „iPhone“ vadovas lietuviškai, „Nutildykite „iPhone““ (https://support.apple.com/lt-lt/guide/iphone/iph81c7fd7d1/ios):
+#   režimas „Tylusis“; „bakstelėti „Garsai ir haptika“, o tada įjungti arba išjungti tylųjį režimą“. Jungiklio užrašo
+#   vadovas nerodo, todėl tekstas jį aprašo („tylusis režimas“, mažąja raide). Susitelkimas: „Įjunkite arba suplanuokite
+#   „Susitelkimo“ režimą“ (ten pat); „Android“ – „Netrukdyti“. Abu nutildo skambučius esant ir pilnai juostai.
 # - Nutildytas telefonas neskamba, kad ir koks garsumas: tai 50 pamoka (uses: silent-mode; trumposios versijos 4
 #   eilutė, klausimas 2).
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/ringer/), 50 pamokos piešinių stiliumi.
@@ -39,7 +47,7 @@ platforms: [android, iphone]
 unverified: "„Samsung“ garsumo skydelio trys taškai ir kelias „Garsai ir vibracija“ › „Garsumas“ – iš „Google“ ir „Samsung“ pagalbos; tikrame „Samsung“ ekrane jų niekas nematė"
 short:
   - Garsumo mygtukas šone keičia to, kas groja, garsą. Kai niekas negroja, „Android“ telefone jis keičia muzikos ir vaizdo įrašų garsą, ne skambučio.
-  - „Android“ telefone paspauskite garsumo mygtuką, tada tris taškus prie juostos. Juostą su varpeliu patraukite aukštyn.
+  - „Android“ telefone paspauskite garsumo mygtuką, tada tris taškus prie juostos. Juostą su varpeliu patraukite iki galo.
   - „iPhone“ telefone atidarykite „Nustatymai“ › „Garsai ir haptika“ ir garsumo juostą patraukite į dešinę.
   - Telefonas visai neskamba? Patikrinkite, ar jis nenutildytas.
 steps:
@@ -54,21 +62,21 @@ steps:
     kind: do
     only: [android]
     away: none
-    text: Paspauskite garsumo mygtuką (1), tada tris taškus prie juostos (2). Atsiras visos garsumo juostos. Juostą su varpeliu (3) patraukite aukštyn.
+    text: Paspauskite garsumo mygtuką (1), tada tris taškus (2). Atsiras kelios juostos. Tą, prie kurios varpelis (3), patraukite iki galo.
     image:
       src: media/shared/ringer/ringer-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžtas mygtukas šone. 2 – po juosta apibrėžtas mygtukas su trimis taškais. Kitame – keturios juostos; 3 – apibrėžta juosta su varpeliu ir rodykle aukštyn.'
-    tip: Juosta dingo, kol skaitėte? Paspauskite mygtuką dar kartą. Arba atidarykite „Nustatymai“ › „Garsas ir vibravimas“ („Samsung“ – „Garsai ir vibracija“ › „Garsumas“).
+    tip: Vietoj trijų taškų – rodyklė žemyn? Spauskite ją. Juosta su varpeliu pilka ir nejuda? Gal telefonas nutildytas – pirmiau grąžinkite garsą. Juosta dingo, kol skaitėte? Paspauskite mygtuką dar kartą arba atidarykite „Nustatymai“ › „Garsas ir vibravimas“ („Samsung“ – „Garsai ir vibracija“ › „Garsumas“).
   - title: Pagarsinkite skambėjimą
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite **Garsai ir haptika** – eilutę su garsiakalbio ženklu (1). Garsumo juostą (2) patraukite į dešinę.
+    text: Atidarykite **Nustatymai**, tada **Garsai ir haptika** (1). Įjungtas tylusis režimas? Išjunkite jį. Juostą (2) patraukite į dešinę.
     image:
       src: media/shared/ringer/ringer-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su garsiakalbio ženklu. 2 – kitame puslapyje apibrėžta garsumo juosta tarp mažo ir didelio garsiakalbio; po ja – įjungtas jungiklis.'
+      alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su garsiakalbio ženklu. 2 – kitame puslapyje apibrėžta garsumo juosta; virš jos – pilkas, išjungtas jungiklis, po ja – įjungtas.'
       marked: [Garsai ir haptika]
       unmarked: {Nustatymai: earlier}
     tip: Norite, kad skambėjimą keistų ir mygtukai šone? Ten pat, po juosta, įjunkite „Keisti mygtukais“.
 ---
-Kaip garsiai skamba, išgirsite, kai kas nors paskambins. Telefonas visai neskamba, nors juosta pilna? Gal jis nutildytas – grąžinkite garsą.
+Kaip garsiai skamba, išgirsite, kai kas nors paskambins. Telefonas visai neskamba, nors juosta pilna? Gal jis nutildytas – grąžinkite garsą. Arba įjungtas „Netrukdyti“ („iPhone“ – „Susitelkimas“): išjunkite jį.

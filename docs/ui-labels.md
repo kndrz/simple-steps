@@ -64,6 +64,7 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Energijos taupymo režimas | Low Power Mode | Settings › Battery (switch) | BatteryUsageUI.bundle · LOW_POWER_MODE, BATTERY_SAVER_MODE | high |
 | Energijos taupymas | Low Power Mode | Control Center tile | LowPowerModule.bundle · CONTROL_CENTER_TITLE | high |
 | Garsai ir haptika · Keisti mygtukais | Sounds & Haptics · Change with Buttons | Settings; the switch under the ringtone volume slider (lesson 154) | [Apple lt guide iph07c867f28](https://support.apple.com/lt-lt/guide/iphone/iph07c867f28/ios) (iOS 27) | medium |
+| režimas „Tylusis“ (tylusis režimas) | Silent Mode | Settings › Sounds & Haptics, the switch on top; Control Center (lessons 50, 154) | [Apple lt guide iph81c7fd7d1](https://support.apple.com/lt-lt/guide/iphone/iph81c7fd7d1/ios) (iOS 27) names the mode, not the switch's own label: lessons describe it in small letters | medium |
 | „Face ID“ ir prieigos kodas | Face ID & Passcode | Settings | Preferences.app | high |
 | „Touch ID“ ir prieigos kodas | Touch ID & Passcode | Settings (Home button models) | Preferences.app | high |
 | Įjungti prieigos kodą | Turn Passcode On | Face ID & Passcode | PasscodeAndBiometricsSettings.framework · PASSCODE_ON | high |
