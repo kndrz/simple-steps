@@ -15,7 +15,7 @@ status: published
 order: 372
 group: life
 reviewed: 2026-12-26
-unverified: "„Edge“ mygtuko „Įrašyti kaip“ ir „Chromebook“ programos „Galerija“ išsaugojimo mygtuko, taip pat „Adobe Acrobat Reader“ „Meniu“ ir „Įrašyti kaip“ lietuviškai niekas nematė"
+unverified: "„Edge“ mygtuko „Įrašyti kaip“ ir „Chromebook“ programos „Galerija“ mygtuko „Išsaugoti“ lietuviškai tikrame ekrane niekas nematė"
 title: Užpildykite PDF formą kompiuteryje
 summary: Gavote formą PDF? Užpildykite ją tiesiai kompiuteryje ir išsaugokite – spausdinti nereikia.
 minutes: 3
@@ -50,7 +50,7 @@ steps:
     image:
       src: media/shared/pdf/pdf-fill.svg
       alt: 'Atidarytas dokumentas su keturiais melsvais laukeliais. 1 – apibrėžtas pirmasis laukelis su tekstu ir mirksinčiu brūkšneliu.'
-    tip: Atsiųstą PDF rasite aplanke „Atsisiuntimai“ – 53 pamoka parodo, kaip. Įdiegta „Adobe Acrobat Reader“? Tada PDF atsidarys joje – pildoma taip pat.
+    tip: Atsiųstą PDF rasite aplanke „Atsisiuntimai“ („Mac“ – „Downloads“) – 53 pamoka parodo, kaip. Įdiegta „Adobe Acrobat Reader“? Tada PDF atsidarys joje – pildoma taip pat.
   - title: Išsaugokite
     kind: do
     only: [windows]
@@ -61,7 +61,7 @@ steps:
       src: media/shared/pdf/pdf-save-windows.svg
       alt: 'Atidarytas dokumentas. Viršuje dešinėje du diskelio ženklai, 1 – apibrėžtas antrasis, su pieštuku.'
       marked: [Įrašyti kaip]
-    tip: Atsidarė „Adobe Acrobat Reader“? Viršuje kairėje spustelėkite „Meniu“, tada „Įrašyti kaip“.
+    tip: Atsidarė „Adobe Acrobat Reader“? Viršuje kairėje spustelėkite „Menu“, tada „Save as“ – ši programa lietuviškai nekalba.
   - title: Išsaugokite
     kind: do
     only: [mac]
@@ -78,7 +78,7 @@ steps:
     only: [chromebook]
     away: true
     sensitive: true
-    text: Viršuje dešinėje spustelėkite rodyklę šalia mėlyno išsaugojimo mygtuko (1). Išsaugokite nauju vardu – prie jo pridėkite pavardę.
+    text: Viršuje dešinėje spustelėkite rodyklę šalia mėlyno mygtuko „Išsaugoti“ (1). Išsaugokite nauju vardu – prie jo pridėkite pavardę.
     image:
       src: media/shared/pdf/pdf-save-chromebook.svg
       alt: 'Atidarytas dokumentas. Viršuje dešinėje mėlynas mygtukas, 1 – apibrėžta rodyklė jo dešinėje pusėje.'
