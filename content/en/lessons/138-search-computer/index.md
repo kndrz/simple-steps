@@ -4,7 +4,7 @@ status: published
 order: 378
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "664aec9830d3", practice: "19055f1a089a"}
+translatedFrom: {lang: lt, source: "7f73616422b8", practice: "19055f1a089a"}
 title: Find a file or a program by searching
 summary: Can't find a file or a program? One word from its name is enough; the computer finds it for you.
 minutes: 3
@@ -16,7 +16,7 @@ uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
   - "Windows: press the Windows key and type."
-  - "Mac: press Command and the space bar, then type."
+  - "Mac: hold down Command and press the space bar, then type."
   - "Chromebook: the search key on the left, where Caps Lock usually is."
   - One word from the name is enough. What you pick in the list opens.
 steps:
@@ -44,7 +44,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Press Command and the space bar. A search appears in the middle of the screen; type a word from the name (1). In the list, click what you're looking for (2).
+    text: Hold down Command and press the space bar. A search appears in the middle of the screen; type a word from the name (1). In the list, click what you're looking for (2).
     image:
       src: media/shared/search/search-mac.svg
       alt: 'A search window in the middle of the screen. 1: the search box with a word outlined. 2: the first line found below it outlined.'
