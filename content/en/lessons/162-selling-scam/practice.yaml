@@ -1,0 +1,30 @@
+# Check yourself for lesson 162 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're selling a bike. The buyer writes “I've paid, type in your card to get the money”. What do you do?
+    answers:
+      - text: I type in my card; they did pay.
+        why: It's scammers. You don't need a card to get paid.
+      - text: I type in nothing and end the chat.
+        right: true
+        why: A real payment shows up on the site itself.
+      - text: I type only the card number, without the code on the back.
+        why: Type nothing. Even part of it is enough for scammers.
+  - question: The buyer asks to continue in another app because it's “easier”. What do you do?
+    answers:
+      - text: I agree; what's the difference.
+        why: Outside the site, scams are easier. Chat on the site.
+      - text: I stay in the site's chat.
+        right: true
+        why: The site sees the chat and can help if something goes wrong.
+      - text: I agree, but only if the buyer sends a photo of themselves.
+        why: A photo proves nothing. Chat on the site.
+  - question: You've already typed your card details on a fake page. What do you do first?
+    answers:
+      - text: I call my bank on the number on my card.
+        right: true
+        why: The bank can block the card and stop payments.
+      - text: I write to the buyer and ask for it back.
+        why: Scammers won't answer. Call your bank.
+      - text: I wait to see if money really disappears.
+        why: It may be too late. Call your bank right away.
