@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 107 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Dideliame ekrane vis pametate pelės žymiklį. Ką darote?
+    answers:
+      - text: Padidinu žymiklį nustatymuose.
+        right: true
+        why: Jį matysite iš karto.
+      - text: Perku didesnę pelę.
+        why: Žymiklis nuo to nepadidės.
+      - text: Prisėdu arčiau ekrano.
+        why: Pavargs akys ir nugara. Geriau padidinti žymiklį.
+  - question: Patempėte slankiklį, bet žymiklis vis dar per mažas. Ką darote?
+    answers:
+      - text: Patempiu jį dar toliau.
+        right: true
+        why: Kuo toliau dešinėn, tuo didesnis žymiklis.
+      - text: Perkraunu kompiuterį.
+        why: Nereikia. Žymiklis keičiasi iš karto.
+      - text: Ieškau kitos programos.
+        why: Nereikia. Užtenka patempti tą patį slankiklį.
+  - question: Žymiklis padidėjo. Ar reikia ką nors išsaugoti?
+    answers:
+      - text: Ne, jis liks didelis.
+        right: true
+        why: Nustatymas išsaugomas iš karto.
+      - text: Taip, reikia perkrauti kompiuterį.
+        why: Nereikia. Pakeitimas jau veikia.
+      - text: Taip, kitaip rytoj vėl bus mažas.
+        why: Ne. Nustatymas liks, kol jo nepakeisite.

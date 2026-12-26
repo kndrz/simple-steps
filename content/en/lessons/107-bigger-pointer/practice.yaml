@@ -1,0 +1,30 @@
+# Check yourself for lesson 107 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You keep losing the mouse pointer on a big screen. What do you do?
+    answers:
+      - text: I make it bigger in settings.
+        right: true
+        why: You'll see it at once.
+      - text: I buy a bigger mouse.
+        why: That won't make the pointer bigger.
+      - text: I sit closer to the screen.
+        why: Your eyes and back get tired. Better to make the pointer bigger.
+  - question: You dragged the slider, but the pointer is still too small. What do you do?
+    answers:
+      - text: I drag it further right.
+        right: true
+        why: The further right, the bigger the pointer.
+      - text: I restart the computer.
+        why: No need. The pointer changes at once.
+      - text: I look for another program.
+        why: No need. Just drag the same slider.
+  - question: The pointer is bigger now. Do you need to save anything?
+    answers:
+      - text: No, it stays big.
+        right: true
+        why: The setting is saved at once.
+      - text: Yes, I need to restart the computer.
+        why: No need. The change already works.
+      - text: Yes, or it'll be small again tomorrow.
+        why: No. The setting stays until you change it.
