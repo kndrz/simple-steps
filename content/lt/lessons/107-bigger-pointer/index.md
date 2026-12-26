@@ -27,7 +27,7 @@ skills: {bigger-pointer: Padidinti pelės žymiklį}
 platforms: [windows, mac]
 short:
   - „Windows“ – kartu paspauskite „Windows“ klavišą ir „U“, pasirinkite eilutę apie pelės žymiklį.
-  - „Mac“ – atidarykite nustatymus, tada Accessibility › Display.
+  - „Mac“ – atidarykite nustatymus (**System Settings**), tada **Accessibility** › **Display**.
   - Patempkite žymiklio dydžio slankiklį į dešinę.
   - Žymiklis padidės iš karto, nieko išsaugoti nereikia.
 steps:

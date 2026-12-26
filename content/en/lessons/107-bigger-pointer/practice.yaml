@@ -24,7 +24,7 @@ check:
       - text: No, it stays big.
         right: true
         why: The setting is saved at once.
-      - text: Yes, I need to restart the computer.
-        why: No need. The change already works.
+      - text: Yes, I need to press a Save button.
+        why: There's no such button. The change already works.
       - text: Yes, or it'll be small again tomorrow.
         why: No. The setting stays until you change it.

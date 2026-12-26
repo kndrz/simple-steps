@@ -4,7 +4,7 @@ status: published
 order: 347
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "d47a9f141da7", practice: "3fc7725b9391"}
+translatedFrom: {lang: lt, source: "acfa2e836866", practice: "9bb36979fe08"}
 unverified: "Nobody has checked the Windows and Mac settings rows on a real computer"
 title: Make the mouse pointer bigger on a computer
 summary: Losing the small pointer on the screen? One setting makes it bigger.
@@ -16,7 +16,7 @@ skills: {bigger-pointer: Make the mouse pointer bigger}
 platforms: [windows, mac]
 short:
   - "Windows: press the Windows key and U together, then choose the line about the mouse pointer."
-  - "Mac: open System Settings, then Accessibility › Display."
+  - "Mac: open **System Settings**, then **Accessibility** › **Display**."
   - Drag the pointer size slider to the right.
   - The pointer gets bigger at once. There's nothing to save.
 steps:
