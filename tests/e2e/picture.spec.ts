@@ -7,8 +7,9 @@
  * zoom key, the first line of the step's words and the Do block's amber key whole above them too.
  * As a learner first sees the step (the come-back card open) and once the card is closed.
  */
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { config } from './helpers';
+import { builtPages, config } from './helpers';
 
 const STEPS = ['lessons/00-how-to-use/1/', 'lessons/24-take-photo/2/', 'lessons/06-letter-photo/2/'];
 const PHONES = [
@@ -160,4 +161,49 @@ test('phone, laptop, phone again: the picture goes back where the page puts it o
     await page.evaluate(() => !!document.activeElement?.closest('[data-fit-media]')),
     'the focus stays after the text size changed',
   ).toBe(true);
+});
+
+/**
+ * The picture under a step's example chat (`.player-figure-example`, lesson 25; lesson 92 at 412 ×
+ * 915 in the PR 292 round: Back / Next cut its "Make the picture bigger" key in half): on a phone,
+ * as the step opens and with the come-back card closed, its zoom key stands whole above the keys or
+ * waits whole under them, never cut (src/scripts/fit.ts › blocks).
+ */
+test('phones: the zoom key of the picture under an example chat is never cut by Back / Next', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'phone sizes');
+  const steps = builtPages().filter((p) => /lessons\/[^/]+\/(?:[a-z]+\/)?\d+\/$/.test(p) && /player-figure-example/.test(readFileSync(`dist/${p}index.html`, 'utf8')));
+  test.skip(!steps.length, 'no step has a picture under its example');
+  test.setTimeout(60_000 + steps.length * 4 * 5_000);
+  const misses: string[] = [];
+  for (const size of [
+    { width: 360, height: 740 },
+    { width: 390, height: 844 },
+    { width: 412, height: 915 },
+    { width: 320, height: 568 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const closed of [false, true]) {
+      await page.goto(steps[0]!);
+      await page.evaluate(({ key, closed }) => (closed ? localStorage.setItem(key, 'closed') : localStorage.removeItem(key)), {
+        key: cardKey,
+        closed,
+      });
+      for (const path of steps) {
+        await page.goto(path);
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        });
+        const cut = await page.evaluate(() => {
+          const edge = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+          const key = document.querySelector('.player-figure-example .zoom-hint')?.getBoundingClientRect();
+          return key && key.height > 0 && key.top < edge - 0.5 && key.bottom > edge + 0.5
+            ? `zoom key at ${Math.round(key.top)}-${Math.round(key.bottom)}, keys at ${Math.round(edge)}`
+            : '';
+        });
+        if (cut) misses.push(`${size.width}x${size.height}${closed ? ' [card closed]' : ''} ${path}: ${cut}`);
+      }
+    }
+  }
+  expect(misses).toEqual([]);
 });
