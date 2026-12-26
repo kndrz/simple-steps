@@ -11,7 +11,7 @@ status: published
 order: 306
 group: safe
 reviewed: 2026-12-25
-unverified: "Pašto programų ekranai nubraižyti bendrai, ne pagal vieną programą; lietuviškų žodžių tikrame telefone niekas nematė"
+unverified: "Žodžiai sutikrinti su „Gmail“ ir „Outlook“ pagalba lietuviškai (2026-12-26); pašto programų ekranai nubraižyti bendrai, tikrame ekrane niekas nematė"
 title: Atsikratykite nereikalingų laiškų
 summary: Pašte – vien reklamos? Atsisakykite parduotuvių laiškų vienu paspaudimu, o įtartinus pažymėkite kaip šlamštą.
 minutes: 4
@@ -56,7 +56,7 @@ steps:
     image:
       src: media/shared/mail/unsub-spam.svg
       alt: 'Du telefonai su laišku nuo pilko siuntėjo. 1 – dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė.'
-    tip: Nuorodos „Atsisakyti“ tokiame laiške nespauskite – sukčiai sužinotų, kad adresas tikras.
+    tip: Nuorodos „Atšaukti prenumeratą“ tokiame laiške nespauskite – sukčiai sužinotų, kad adresas tikras.
   - title: Nepažįstamas siuntėjas – į šlamštą
     kind: do
     only: [windows, mac, chromebook]
@@ -66,7 +66,7 @@ steps:
     image:
       src: media/shared/mail/unsub-spam-computer.svg
       alt: 'Kompiuterio ekranas su laišku nuo pilko siuntėjo. 1 – mygtukų eilėje virš laiško apibrėžtas ženklas su šauktuku.'
-    tip: Nuorodos „Atsisakyti“ tokiame laiške nespauskite – sukčiai sužinotų, kad adresas tikras.
+    tip: Nuorodos „Atšaukti prenumeratą“ tokiame laiške nespauskite – sukčiai sužinotų, kad adresas tikras.
   - title: Visos prenumeratos vienoje vietoje
     kind: do
     only: [android, iphone]

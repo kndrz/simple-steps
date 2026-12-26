@@ -8,11 +8,11 @@
 # Pictures: drawings without words, shared by every language (media/shared/mail/unsub-*.svg).
 id: 78-unsubscribe
 status: published
-translatedFrom: {lang: lt, source: "a9af37444951", practice: "0529957a37de"}
+translatedFrom: {lang: lt, source: "075aa518b98e", practice: "0529957a37de"}
 order: 306
 group: safe
 reviewed: 2026-12-25
-unverified: "The mail apps' screens are drawn in general, after no one app; no one has seen the words on a real phone"
+unverified: "Words checked against Gmail and Outlook help (2026-12-26); the mail apps' screens are drawn in general, and no one has seen them on a real screen"
 title: Get rid of emails you don't want
 summary: Nothing but ads in your mail? Stop shops' emails with one press, and mark suspicious ones as spam.
 minutes: 4
