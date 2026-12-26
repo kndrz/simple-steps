@@ -62,7 +62,7 @@ describe('gate-scope.sh', () => {
     expect(scope({ 'docs/NOTE.md': 'x\n' }).lessons).toBe('none');
   });
 
-  it('any other file, or main, walks every lesson in six jobs', () => {
+  it('any other file, or main, walks every lesson in eight jobs', () => {
     // capture/: its marks and numbers feed every lesson's screenshots.
     for (const out of [
       scope({ 'src/a.ts': 'x' }),
@@ -71,7 +71,7 @@ describe('gate-scope.sh', () => {
       scope({ 'changes/x.md': 'x' }, 'push'),
     ]) {
       expect(out.lessons).toBe('');
-      expect(JSON.parse(out.matrix ?? '').length).toBe(6);
+      expect(JSON.parse(out.matrix ?? '').length).toBe(8);
     }
   });
 });
