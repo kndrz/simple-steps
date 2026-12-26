@@ -3,7 +3,7 @@
  * inside it. A Dependabot bump of only one side fails here instead of drifting quietly.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
@@ -90,6 +90,26 @@ describe('dev/CI image', () => {
     expect(gate.if).toBe('always()');
     expect(ci.jobs.deploy.needs).toBe('gate');
     expect(build.some((s) => s.run === 'scripts/in-container.sh npm run build')).toBe(true);
+  });
+
+  // 2026-12-26: 147 lessons took the one pages job past its 30-minute cap and main went red after a merge whose
+  // pull request had just passed. The per-page checks and the others grow with every lesson, so a pull request that
+  // adds lessons fails here first, before any job hits the cap: add a part to that group in ci.yml.
+  it('each browser part of the per-lesson groups holds few enough lessons to finish well inside the cap', () => {
+    const ci = parse(read('.github/workflows/ci.yml'));
+    const jobs: { tests: string; of: number }[] = ci.jobs.browser.strategy.matrix.include;
+    const lessons = Math.max(
+      ...readdirSync('content', { withFileTypes: true })
+        .filter((d) => d.isDirectory() && existsSync(join('content', d.name, 'lessons')))
+        .map((d) => readdirSync(join('content', d.name, 'lessons'), { withFileTypes: true }).filter((l) => l.isDirectory()).length),
+    );
+    // Measured on main: pages about 0.2 min a lesson, others about 0.33 min a lesson per part, plus about 2 min setup.
+    const perPart = { pages: 80, others: 60 };
+    for (const [group, max] of Object.entries(perPart)) {
+      const parts = jobs.filter((j) => j.tests === group).length;
+      expect(lessons / parts, `${lessons} lessons in ${parts} ${group} parts: add a ${group} part in ci.yml`).toBeLessThanOrEqual(max);
+    }
+    expect(ci.jobs.browser['timeout-minutes']).toBeGreaterThanOrEqual(30);
   });
 
   // Finding 18 of the 2026-12-20 review: REUSE and zizmor ran on the bare runner through pipx.
