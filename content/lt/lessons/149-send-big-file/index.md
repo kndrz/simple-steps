@@ -41,7 +41,7 @@ steps:
   - title: Įkelkite failą
     kind: do
     away: true
-    text: Atidarykite programėlę „Google“ diskas („iPhone“ jos nėra? Įdiekite – 34 pamoka parodo, kaip). Apačioje dešinėje paspauskite pliusą (1), tada **Įkelti** (2). Pasirinkite vaizdo įrašą ir palaukite, kol jis atsiras sąraše.
+    text: Atidarykite programėlę „Google“ diskas („iPhone“ telefone jos nėra? Įdiekite – 34 pamoka parodo, kaip). Apačioje dešinėje paspauskite pliusą (1), tada **Įkelti** (2). Pasirinkite vaizdo įrašą ir palaukite, kol jis atsiras sąraše.
     image:
       src: media/shared/drive-link/drive-upload.svg
       alt: 'Du telefonai. 1 – apačioje dešinėje apibrėžtas mygtukas su pliusu. 2 – iššokusiame lange apibrėžtas ženklas su rodykle aukštyn.'
@@ -58,11 +58,11 @@ steps:
   - title: Pasirinkite, kas mato
     kind: do
     away: true
-    text: Paspauskite eilutę su spynele **Apribota** arba „Keisti“ (1) ir pasirinkite **Bet kuris, turintis nuorodą** (2). Įrašą pamatys kiekvienas, kas gaus nuorodą – asmens dokumentų taip nesiųskite.
+    text: Paspauskite eilutę su spynele **Apribota** arba mygtuką **Keisti** (1) ir pasirinkite **Bet kuris, turintis nuorodą** (2). Įrašą pamatys kiekvienas, kas gaus nuorodą – asmens dokumentų taip nesiųskite.
     image:
       src: media/shared/drive-link/drive-anyone.svg
       alt: 'Du telefonai. 1 – apibrėžta eilutė su spynele. 2 – atsidariusiame sąraše apibrėžta eilutė su gaublio ženklu.'
-      marked: [Apribota, 'Bet kuris, turintis nuorodą']
+      marked: [Apribota, Keisti, 'Bet kuris, turintis nuorodą']
   - title: Nukopijuokite ir nusiųskite nuorodą
     kind: do
     away: true

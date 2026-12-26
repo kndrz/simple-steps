@@ -4,7 +4,7 @@ status: published
 order: 389
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "9350c000a95c", practice: "65a98664cbad"}
+translatedFrom: {lang: lt, source: "e0fea91c5aaf", practice: "65a98664cbad"}
 unverified: "No one has seen the Google Drive app's “Upload”, “Manage access”, “Restricted”, “Anyone with the link” and “Copy link” in this language on a real screen"
 title: Send a big video with a link
 summary: An email won't take a big file? Put it in Google Drive and send a link; it works in an email and in a chat.
@@ -51,11 +51,11 @@ steps:
   - title: Choose who can see it
     kind: do
     away: true
-    text: Press the padlock line, **Restricted**, or Change (1), and pick **Anyone with the link** (2). Anyone who gets the link can see the video, so don't send ID documents this way.
+    text: Press the padlock line, **Restricted**, or the **Change** key (1), and pick **Anyone with the link** (2). Anyone who gets the link can see the video, so don't send ID documents this way.
     image:
       src: media/shared/drive-link/drive-anyone.svg
       alt: 'Two phones. 1: the line with a padlock outlined. 2: the line with a globe sign in the list that opened, outlined.'
-      marked: [Restricted, Anyone with the link]
+      marked: [Restricted, Change, Anyone with the link]
   - title: Copy and send the link
     kind: do
     away: true
