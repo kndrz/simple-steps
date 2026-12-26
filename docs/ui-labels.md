@@ -71,6 +71,7 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Blokuoti adresatą | Block Contact / Block Caller | Phone › ⓘ, and its confirm | ContactsUI.framework · BLOCK_CALLER, BLOCK_THIS_CALLER, CARD_ACTION_BLOCK_CONTACT | high |
 | Kopijuoti · Įklijuoti | Copy · Paste | text menu (hold a finger on text) | UIKitCore.framework (see lesson 25); UIKit.axbundle · paste.keyboard.key | high |
 | Visi skirtukai | Tabs | Safari toolbar, the two-squares key | MobileSafari.framework · Tabs | high |
+| Ieškoti puslapyje | Find on Page | Safari, Share sheet (the older way; iOS 26 also has a page-and-magnifier button in the Page menu, which [Apple's lt guide](https://support.apple.com/lt-lt/guide/iphone/iph6297b394b/ios) names only by its picture, so lesson 92 names it by look) | SafariServices.framework · Find on Page | high |
 | Nuotraukos | Photos | app name | PhotosUICore | high |
 | Kolekcijos | Collections | Photos, bottom | PhotosUICore | high |
 | Medijos tipai | Media Types | Photos › Collections | PhotosUICore | high |
@@ -188,6 +189,8 @@ Signed-in screens of the AI services haven't been seen. See [Still to check](#st
 | Pridėti plėtinį · Plėtiniai · Pašalinti iš „Chrome“ · Pašalinti | Add extension · Extensions · Remove from Chrome · Remove | Chrome | [CWS help 2664769](https://support.google.com/chrome_webstore/answer/2664769?hl=lt) | medium |
 | Atšaukti · Skaityti ir keisti visus jūsų duomenis visose svetainėse | Cancel · Read and change all your data on all websites | Chrome's add-extension window | Chromium `generated_resources_lt.xtb`, `ui_strings_lt.xtb` | high |
 | DI naujovės · „Gemini“ narš. „Chrome“ | AI innovations · Gemini in Chrome | Chrome 159 Settings | Chromium `generated_resources_lt.xtb` (checked 2026-12-20, lesson 21) | high |
+| Rasti puslapyje | Find in page | Chrome on Android, the three-dot menu | [Chrome help 95440](https://support.google.com/chrome/answer/95440?hl=lt), Android tab (lesson 92, read 2026-12-26) | high |
+| Rasti ir redaguoti › Rasti... | Find and edit › Find... | Chrome on a computer, the three-dot menu (the keys: Ctrl and F, on a Mac Cmd and F) | the same page, computer tab | high |
 | Gauti · Gauti plėtinį · Leisti · Leisti plėtinius iš kitų parduotuvių · Pridėti plėtinį | Get · Get extension · Allow · Allow extensions from other stores · Add extension | Edge in the Chrome Web Store | [Microsoft lt help](https://support.microsoft.com/lt-lt/microsoft-edge/add-turn-off-or-remove-extensions-in-microsoft-edge-9c0ec68c-2fbc-2f2c-9ff0-bdc76f46b026) (machine-translated; read 2026-12-25) | medium |
 | Plėtiniai · Valdyti plėtinius · Daugiau veiksmų · Pašalinti iš „Microsoft Edge“ | Extensions · Manage extensions · More actions · Remove from Microsoft Edge | Edge | the same page | medium |
 
