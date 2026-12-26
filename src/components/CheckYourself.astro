@@ -175,7 +175,7 @@ const backOn = variants ? Object.fromEntries(walks.map((w) => [w.device, lastSte
       </a>
     </nav>
   </div>
-  {/* "Stuck?" as on a step: its screenshot lesson comes back here, the test named by its stone ("Back to step 6"; the script below sets the learner's device's). */}
+  {/* "Stuck?" as on a step (a lesson that is `sensitive:` as a whole gets the safe sheet here too): its screenshot lesson comes back here, the test named by its stone ("Back to step 6"; the script below sets the learner's device's). */}
   <HelpPanel
     lang={lang}
     printHref={localeHref(lang, 'lessons', lesson.slug, 'print')}
@@ -183,6 +183,7 @@ const backOn = variants ? Object.fromEntries(walks.map((w) => [w.device, lastSte
     position={walks[0]!.list.length + 1}
     title={t('check.title')}
     ask={t('help.askText', { lesson: f(lesson.data.title), step: t('check.title') })}
+    sensitive={lesson.data.sensitive ?? false}
     labelLang={labelLang}
   />
   {

@@ -75,7 +75,11 @@ function describe(root: ParentNode, id: string, on: boolean) {
 export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay = family, path: BackFamily = family) {
   for (const line of root.querySelectorAll<HTMLElement>('[data-way-back]')) {
     const words = [...line.querySelectorAll<HTMLElement>(':scope > [data-for]')];
-    const device = (line.dataset.family as BackFamily | undefined) ?? (line.dataset.phoneTask === undefined ? family : path);
+    // A phone task's line, and the buttons of the device in hand in "Stuck?" (`data-in-hand`: how to
+    // take the screenshot and add it to the AI app), go by whose steps the browser follows (`path`):
+    // an iPad's are an iPhone's, not the keyboard keys of a computer, whose tabs it shares.
+    const byPath = line.dataset.phoneTask !== undefined || line.dataset.inHand !== undefined;
+    const device = (line.dataset.family as BackFamily | undefined) ?? (byPath ? path : family);
     const shown = pick(words, device, way);
     for (const w of words) w.hidden = w.dataset.for !== shown;
     // The short line under a step's title names the tab on every device (a phone's key to it only
@@ -98,6 +102,26 @@ export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay =
   // between a computer's tabs has nothing to do with it.
   // Its <details> may already be a key opening a sheet (src/scripts/explain.ts), with the same class and mark.
   for (const how of root.querySelectorAll<HTMLElement>('.way-back-how[data-phone-task]')) how.hidden = path === 'computer';
+  // "Stuck?" on such a task (walkthrough round 17, lesson 24): the screen to show the AI is the
+  // phone's, which a computer cannot photograph, so a computer asks the AI in words; a phone keeps
+  // the screenshot, and so does an iPad, which does the task itself (`path`) (src/components/HelpPanel.astro).
+  for (const route of root.querySelectorAll<HTMLElement>('[data-help-way]')) {
+    route.hidden = (route.dataset.helpWay === 'words') !== (path === 'computer');
+  }
+  // Its screenshot route: a phone (an iPad too) copies the ready question before the AI app opens, so
+  // the learner need not come back from the app for it; a computer copies it after adding the
+  // screenshot from the clipboard, which copying would replace (walkthrough round 21).
+  for (const item of root.querySelectorAll<HTMLElement>('[data-help-order]')) {
+    item.hidden = (item.dataset.helpOrder === 'phone') !== (path !== 'computer');
+  }
+  // Its "In this step" with nothing left in sight (no tip, the way back a phone's): out of sight,
+  // with the "Still not clear?" after it, which would follow nothing (review of PR 210).
+  for (const step of root.querySelectorAll<HTMLElement>('.help-step')) {
+    const empty = [...step.children].every((part) => part.tagName === 'H3' || (part as HTMLElement).hidden);
+    step.hidden = empty;
+    const next = step.nextElementSibling as HTMLElement | null;
+    if (next?.matches('h3.help-or')) next.hidden = empty;
+  }
   for (const panel of root.querySelectorAll<HTMLElement>('[data-way-back-panel]')) {
     const ways = [...panel.querySelectorAll<HTMLElement>('.way-back-device[data-for]')];
     const device = (panel.dataset.family as BackFamily | undefined) ?? family;

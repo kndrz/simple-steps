@@ -32,9 +32,20 @@ its source.
 - **Alarm.** Google Clock's tab is **Signalas**. iPhone Clock's tab is **Žadintuvas**.
 - **Battery.** **Akumuliatorius** on Google, iPhone and Samsung (Samsung, 2026). An older Samsung
   page says **Baterija**.
+- **Brightness.** Google and iPhone: **šviesumas** (**Šviesumo lygis**, **Ekranas ir šviesumas**).
+  Samsung: **ryškumas** (**Prisitaikantis ryškumas**). A search for one word doesn't find the
+  other (lesson 134).
 - **Trash.** Google Settings: **Šiukšliadėžė**. Samsung: **Šiukšlinė**.
 - **Block on iPhone.** iOS 26 uses **Blokuoti adresatą** both for a saved contact and for an
   unknown caller. The confirm button says the same. The older "Blokuoti šį skambintoją" is gone.
+- **Fingerprint on Android.** Google's Lithuanian calls the setting **Piršto atspaudas**, but other screens of
+  the same setup say **kontrolinis kodas** ("Pridėti kontrolinį kodą" is Add fingerprint:
+  [Motorola lt help](https://help.motorola.com/hc/3516/15/global/lt-lt/CGT1602100803.html); Google's Pixel page
+  uses both words). Samsung says **Pirštų atspaudai**. Lesson 87 searches Settings for „piršt“, which finds
+  both setting names, and its tip says that „kontrolinis kodas“ is the fingerprint.
+- **Data roaming.** Google Android: **Tarptinklinis duomenų ryšys**. iPhone: **Duomenų tarptinklinis
+  ryšys** (the same words, the other way round). Samsung: **Tarptinklinis duomenų siuntimas**. On
+  Android, a search for "tarptinkl" fits both makers (lesson 139).
 - **Brand names in Lithuanian labels keep their quotes.** iOS writes **„Face ID“ ir prieigos kodas**
   and **„iPhone“ saugykla**, not "Face ID ir prieigos kodas".
 
@@ -65,6 +76,9 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | „Face ID“ ir prieigos kodas | Face ID & Passcode | Settings | Preferences.app | high |
 | „Touch ID“ ir prieigos kodas | Touch ID & Passcode | Settings (Home button models) | Preferences.app | high |
 | Įjungti prieigos kodą | Turn Passcode On | Face ID & Passcode | PasscodeAndBiometricsSettings.framework · PASSCODE_ON | high |
+| Nustatyti „Face ID“ | Set Up Face ID | Settings › Face ID & Passcode (lesson 87) | PasscodeAndBiometricsSettings.framework · SET_UP_FACE_ID | high |
+| Įtraukti piršto atspaudą… | Add a Fingerprint… | Settings › Touch ID & Passcode (lesson 87) | PasscodeAndBiometricsSettings.framework · ADD_FINGERPRINT | high |
+| Pradėti | Get Started | Face ID setup, first screen (lesson 87) | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iph6d162927a/ios) (its picture description) | medium |
 | Žibintuvėlis | Flashlight | Control Center, Lock Screen | ControlCenterUIKit.axbundle, FlashlightModule.axbundle | high |
 | Laikrodis | Clock | app name | MobileTimer.app · CFBundleDisplayName | high |
 | Žadintuvas | Alarm | Clock tab | MobileTimer.axbundle · alarm.selected | high |
@@ -83,12 +97,15 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Sinchronizuoti šį „iPhone“ | Sync this iPhone | Settings › your name › iCloud › Photos | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iph961b96c4d/ios) | high |
 | Wi-Fi | Wi-Fi | Settings | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iphd1cf4268/ios) | high |
 | Slaptažodžiai › Wi-Fi › Rodyti tinklo QR kodą · Bendrinti slaptažodį | Passwords › Wi-Fi › Show Network QR Code · Share Password | Passwords app (lesson 109) | [Apple lt guide iph96e6aa9bb](https://support.apple.com/lt-lt/guide/iphone/iph96e6aa9bb/ios), read 2026-12-26 | medium |
+| paieškos laukas (no word: a magnifier) | search field | Settings: at the bottom on iOS 27, at the top on iOS 26 (lesson 134) | [Apple lt guide iph079e1fe9d](https://support.apple.com/lt-lt/guide/iphone/iph079e1fe9d/ios) | medium |
 | Gauti | Get | App Store, free app | AppStoreKit | high |
 | Atidaryti | Open | App Store, installed app | AppStoreKit | high |
 | Reklama | Ad | App Store, paid placement | AppStoreKit | high |
 | Maršruto nurodymai | Directions | Maps | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/ipha84a94043/26/ios/26) | medium |
 | Asmeninis interneto prieigos taškas | Personal Hotspot | Settings › Cellular (Mobilusis ryšys) | SettingsCellularAppIntentsExtension · CELLULAR_SETTINGS_PERSONAL_HOTSPOT_PATH | high |
+| Mobilusis ryšys › Mobiliojo ryšio duomenų parinktys › Duomenų tarptinklinis ryšys | Cellular › Cellular Data Options › Data Roaming | Settings (lesson 139) | [Apple lt guide iph3dd5f213](https://support.apple.com/lt-lt/guide/iphone/iph3dd5f213/ios) | medium |
 | Valdymo centras · Fiksuoti orientaciją (red when locked) | Control Center · Portrait Orientation Lock | swipe down from the top-right corner (lesson 93) | [Apple lt guide iph3badf94ec](https://support.apple.com/lt-lt/guide/iphone/iph3badf94ec/ios) | medium |
+| Valdymo centras · Lėktuvo režimas (no word on the button: a plane) | Control Center · Airplane Mode | swipe down from the top-right corner, top-left group (lesson 124) | [Apple lt guide iph59095ec58](https://support.apple.com/lt-lt/guide/iphone/iph59095ec58/ios) | medium |
 | „Wi-Fi“ viešosios interneto prieigos taškas · Mobilioji saitvietė ir siejimas › Mobilioji saitavietė | Hotspot & tethering · Mobile Hotspot and Tethering › Mobile Hotspot | Android settings; Samsung (lesson 85) | [Android help 9059108](https://support.google.com/android/answer/9059108?hl=lt) · [samsung.com/lt](https://www.samsung.com/lt/support/mobile-devices/mobilioji-saitaviete/) | medium |
 
 ## Android: Google's apps and AOSP (Lithuanian)
@@ -104,6 +121,7 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Ekranas ir palietimas › Ekrano skirtasis laikas | Display & touch › Screen timeout | Pixel settings (lesson 91) | [Pixel help 2818748](https://support.google.com/pixelphone/answer/2818748?hl=lt) (the same page also says „Ekranas ir palietimo funkcija“, so lesson 91 searches for „skirtasis“) | medium |
 | Žiūrėjimas į ekraną | Screen attention | Pixel › Screen timeout (lesson 91 tip) | [Pixel help 2818748](https://support.google.com/pixelphone/answer/2818748?hl=lt) | high |
 | Šrifto dydis | Font size | Settings › Display | AOSP `title_font_size`; [help 11183305](https://support.google.com/accessibility/android/answer/11183305?hl=lt) | high |
+| Šviesumo lygis · Prisitaikantis šviesumas | Brightness level · Adaptive brightness | Pixel, Settings › Ekranas ir palietimo funkcija (the same help page also says Ekranas ir lietimas; lesson 134) | [Pixel help 6111557](https://support.google.com/pixelphone/answer/6111557?hl=lt) | medium |
 | Saugykla | Storage | Settings | AOSP `storage_settings`; [help 7431795](https://support.google.com/android/answer/7431795?hl=lt) | high |
 | Vaizdo įrašai | Videos | Settings › Storage | AOSP `storage_videos` | high |
 | Šiukšliadėžė | Trash | Settings › Storage | AOSP `storage_trash` | high |
@@ -133,8 +151,12 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Pradėti · Uždaryti | Start · Exit | Google Maps navigation | [Maps help 3273406](https://support.google.com/maps/answer/3273406?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
 | Tinklas ir internetas › Internetas · Prisijungti | Network & internet › Internet · Connect | Settings, Wi-Fi | [help 9075847](https://support.google.com/android/answer/9075847?hl=lt) | medium |
 | Įspėjimas dėl duomenų ir riba | Data warning & limit | Pixel, Settings › SIM cards (lesson 84) | [Pixel help 2819524](https://support.google.com/pixelphone/answer/2819524?hl=lt) | medium |
+| Tinklas ir internetas › SIM kortelės › (jūsų SIM) › Tarptinklinis duomenų ryšys | Network & internet › SIMs › (your SIM) › Roaming | Pixel settings (lesson 139) | [Pixel help 2926415](https://support.google.com/pixelphone/answer/2926415?hl=lt) | medium |
 | Ryšiai › Duomenų naudojimas › Mobiliųjų duomenų naudojimas | Connections › Data usage › Mobile data usage | Samsung settings (lesson 84) | [samsung.com/lt, mobile data limit](https://www.samsung.com/lt/support/mobile-devices/kaip-nustatyti-mobiliuju-duomenu-limita/) | medium |
 | Ieškoti pašte | Search in mail | Gmail app, the box at the top (Android and iPhone; lesson 114) | [Gmail help 6593](https://support.google.com/mail/answer/6593?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
+| Sauga ir privatumas › Įrenginio atrakinimas › Piršto atspaudas | Security & privacy › Device unlock › Fingerprint Unlock | Pixel settings (lesson 87) | [Pixel help 6285273](https://support.google.com/pixelphone/answer/6285273?hl=lt) | medium |
+| Atsakyti · Atsakyti visiems · Persiųsti | Reply · Reply all · Forward | Gmail, under an open email (Android, iPhone and the web; lesson 116) | [Gmail help 6585](https://support.google.com/mail/answer/6585?hl=lt&co=GENIE.Platform%3DAndroid), [help 15162918](https://support.google.com/mail/answer/15162918?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
+| Lėktuvo režimas | Airplane mode | Quick Settings; Settings › Tinklas ir internetas (lesson 124) | [Pixel help 2819583](https://support.google.com/pixelphone/answer/2819583?hl=lt) · [Android help 2651367](https://support.google.com/android/answer/2651367?hl=lt) | medium |
 
 ## Samsung (One UI, Lithuanian)
 
@@ -147,13 +169,17 @@ differ.
 | Nustatymai › Įrenginio priežiūra › Saugykla | Settings › Device care › Storage | Settings | [Samsung lt, 2024-10-01](https://www.samsung.com/lt/support/mobile-devices/why-is-my-phone-slowing-down-and-how-can-i-speed-it-up/) | medium |
 | Nustatymai › Įrenginio priežiūra › Akumuliatorius › Energijos taupymas (switch) | Settings › Device care › Battery › Power saving | Settings | [Samsung lt, 2026-06-15](https://www.samsung.com/lt/support/mobile-devices/patarimai-kaip-maksimaliai-isnaudoti-samsung-galaxy-telefono-akumuliatoriu/) | medium |
 | Nustatymai › Baterija | Settings › Battery | Settings (older wording) | [Samsung lt, 2025-11-26](https://www.samsung.com/lt/support/mobile-devices/kaip-pailginti-baterijos-veikimo-laika-su-energijos-taupymo-rezimu/) | medium (the 2026 page says Akumuliatorius) |
+| Nustatymai › Ekranas › Prisitaikantis ryškumas (ryškumas, not šviesumas) | Settings › Display › Adaptive brightness | Settings (lesson 134) | [Samsung lt, 2022-06-13](https://www.samsung.com/lt/support/mobile-devices/kaip-padidinti-ekrano-ryskuma-s22-serijos-telefone/) | medium (old page) |
 | Greitasis skydelis: swipe down from the top-right corner · Redaguoti · Atlikta | Quick panel · Edit · Done | One UI 8.5 | [Samsung lt, 2026-03-13](https://www.samsung.com/lt/support/mobile-devices/how-to-customize-the-quick-panel-on-the-samsung-galaxy-s26-series/) | high (version given) |
 | Žibintuvėlis | Flashlight | side-button option (the same word as the tile) | [Samsung lt, 2025-09-01](https://www.samsung.com/lt/support/mobile-devices/how-to-customize-the-side-button-with-new-features-on-your-galaxy-phone-and-tablet/) | medium |
+| Biometriniai duomenys ir sauga › Pirštų atspaudai · Tęsti | Biometrics and security › Fingerprints · Continue | Settings, Galaxy S22 (lesson 87) | [Samsung lt, Galaxy S22](https://www.samsung.com/lt/support/mobile-devices/how-to-use-and-set-up-fingerprint-recognition-to-unlock-the-galaxy-s22-series/) | medium |
 | Šiukšlinė · Atkurti · Trinti · Išvalyti | Recycle bin · Restore · Delete · Empty | My Files, Gallery; Nustatymai › Įrenginio priežiūra › Saugykla › Šiukšlinė | [Samsung lt, One UI 6, 2024-01-22](https://www.samsung.com/lt/support/apps-services/atnaujinta-mano-failu-siukslines-funkcija-galaxy-irenginiuose-kuriuose-idiegta-one-ui-6) | high (version given) |
 | Telefonas › Naujausi › Informacija › Blokuoti | Phone › Recents › Details › Block | Samsung Phone | [Samsung lt, 2022-12-14](https://www.samsung.com/lt/support/mobile-devices/kaip-uzblokuoti-ir-atblokuoti-adresatus-samsung-ismaniajame-telefone/) | medium (old page) |
 | Adresatai › Daugiau › Blokuoti adresatą | Contacts › More › Block contact | Samsung Contacts | same page | medium (old page) |
 | Nustatymai › Programos · Pašalinti · Gerai | Settings › Apps · Uninstall · OK | Settings | [Samsung lt, 2021-12-16](https://www.samsung.com/lt/support/mobile-devices/kaip-tvarkyti-programas-jusu-galaxy-ismaniajame-telefone/) | medium (old page) |
+| Nustatymai › Ryšiai › Mobilieji tinklai › Tarptinklinis duomenų siuntimas | Settings › Connections › Mobile networks › Data roaming | Settings (lesson 139) | [Samsung lt, 2023-08-10](https://www.samsung.com/lt/support/mobile-devices/kaip-ijungti-tarptinklini-duomenu-rysi-samsung-telefone/) | medium (old page) |
 | Automatinis pasukimas (blue when on) · Portreto režimas · Gulsčiasis režimas (when off) | Auto rotate · Portrait · Landscape | Quick panel tile (lesson 93) | [Samsung lt](https://www.samsung.com/lt/support/mobile-devices/ka-daryti-jei-nepasisuka-telefono-ekranas/) | medium |
+| Lėktuvo režimas įjungtas (status bar icon) · Nustatymai › Ryšiai › Lėktuvo režimas | Airplane mode on · Settings › Connections › Airplane mode | status bar; Settings (lesson 124) | [Samsung lt icons, 2026-05-19](https://www.samsung.com/lt/support/mobile-devices/ka-reiskia-skirtingos-samsung-telefono-indikatoriu-piktogramos/) · [Android help 2651367](https://support.google.com/android/answer/2651367?hl=lt) | medium |
 
 ## Websites (Lithuanian)
 
@@ -205,6 +231,7 @@ Signed-in screens of the AI services haven't been seen. See [Still to check](#st
 | DI naujovės · „Gemini“ narš. „Chrome“ | AI innovations · Gemini in Chrome | Chrome 159 Settings | Chromium `generated_resources_lt.xtb` (checked 2026-12-20, lesson 21) | high |
 | Rasti puslapyje | Find in page | Chrome on Android, the three-dot menu | [Chrome help 95440](https://support.google.com/chrome/answer/95440?hl=lt), Android tab (lesson 92, read 2026-12-26) | high |
 | Rasti ir redaguoti › Rasti... | Find and edit › Find... | Chrome on a computer, the three-dot menu (the keys: Ctrl and F, on a Mac Cmd and F) | the same page, computer tab | high |
+| Išvaizda › Puslapio mastelio keitimas | Appearance › Page zoom | Chrome Settings on a computer | [Chrome help 96810](https://support.google.com/chrome/answer/96810?hl=lt) | high |
 | Gauti · Gauti plėtinį · Leisti · Leisti plėtinius iš kitų parduotuvių · Pridėti plėtinį | Get · Get extension · Allow · Allow extensions from other stores · Add extension | Edge in the Chrome Web Store | [Microsoft lt help](https://support.microsoft.com/lt-lt/microsoft-edge/add-turn-off-or-remove-extensions-in-microsoft-edge-9c0ec68c-2fbc-2f2c-9ff0-bdc76f46b026) (machine-translated; read 2026-12-25) | medium |
 | Plėtiniai · Valdyti plėtinius · Daugiau veiksmų · Pašalinti iš „Microsoft Edge“ | Extensions · Manage extensions · More actions · Remove from Microsoft Edge | Edge | the same page | medium |
 | Daugiau › Istorija › Istorija | More › History › History | Chrome's menu on a computer (lesson 103) | [Chrome help 95589](https://support.google.com/chrome/answer/95589?hl=lt) | medium |
@@ -216,6 +243,7 @@ Signed-in screens of the AI services haven't been seen. See [Still to check](#st
 | Remiama | Sponsored | Google Search, on a paid result | seen live 2026-12-15 (lesson 22); since October 2025 Google is moving text ads under one heading, "Sponsored results", with a key to hide them ([Google, 2025-10-13](https://blog.google/products/ads-commerce/google-search-sponsored-results-label/)) | medium |
 | Reklama | Ad | Bing and other search pages | lesson 22 (2026-12-15) | medium |
 | Skelbimai · Remiama | Ads · Sponsored | Google Play | [Play help 11906913](https://support.google.com/googleplay/answer/11906913?hl=lt) | medium |
+| Vykdyti | Run | Windows: the box that Windows key + R opens (lesson 167) | [Microsoft lt keyboard shortcuts](https://support.microsoft.com/lt-lt/windows/spartieji-klavi%C5%A1ai-sistemoje-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec): „Windows“ + R – „Atidaryti dialogo langą Vykdyti“ | high |
 
 ## Still to check
 
@@ -228,12 +256,15 @@ row.
 | Samsung Clock: the save key after setting an alarm ("Išsaugoti"?) | Samsung | No Lithuanian Samsung help page for the phone's Clock (searched 2026-12-25). |
 | Samsung Contacts: the save key ("Įrašyti" or "Išsaugoti"?) | Samsung | No Lithuanian Samsung page shows adding a contact (searched 2026-12-25). A reviewer recalls "Įrašyti" (low). |
 | Samsung's quick-panel tile for power saving | Samsung | The setting is "Energijos taupymas"; no page names the tile itself. |
+| Samsung's quick-panel tile for airplane mode ("Lėktuvo režimas"?) | Samsung | The status icon is "Lėktuvo režimas įjungtas"; no page names the tile. Lesson 124 names it from Google's help. |
 | Flashlight tile on a Pixel ("Žibintuvėlis"?) | Pixel | Not looked up in AOSP SystemUI yet. Samsung's word is checked. |
 | Samsung: the screen timeout line („Ekrano skirtasis laikas“?) | Samsung | No Lithuanian Samsung page on it (searched 2026-12-26). Lesson 91 finds it with the Settings search for „skirtasis“. |
+| Settings search finds a row from the start of a word ("šviesum" → Šviesumo lygis, Ekranas ir šviesumas) | Android, iPhone | Lesson 134 teaches it; nobody tried it on a phone. |
 | iPhone Maps start-route button ("Pradėti" or "Pirmyn") | iPhone | Apple's lt guide text says "Pradėti", and its picture description says "Pirmyn". |
 | Password dialog's join key when joining Wi-Fi | iPhone | Not found in lt (en: Join). |
 | Play Store: the subscriptions line after „Mokėjimai ir prenumeratos“ („Prenumeratos“?) | Android | Google's lt help names only the menu line before it (searched 2026-12-25). Lesson 90 names it in quotes. |
 | iPhone: the cancel key on a subscription's page („Atšaukti prenumeratą“?) | iPhone | Apple's lt help page shows it in English, "Cancel Subscription"; the page comes from Apple's server, so it is not in iOS's strings. Lesson 90 names it in quotes. |
+| Settings search for the roaming switch ("tarptinkl") | Pixel, Samsung | The switch names come from help pages (lesson 139); nobody has typed the search on a real phone. |
 | Google Search's heading over ads ("Remiami rezultatai"?) and its hide key | web | Google's "Sponsored results" heading (October 2025) not yet seen in Lithuanian; google.com answers a script with a check. |
 | Everything after signing in to ChatGPT, Gemini, Claude and Copilot (settings, chat list, delete) | web | Nobody signed in to write the lessons; only help pages. |
 | Edge's own Lithuanian words on screen | Edge | Only Microsoft's machine-translated help page. |
