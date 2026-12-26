@@ -5,8 +5,10 @@
  * went out), so the device's saved numbers move along with their steps, once.
  *
  * When to add a row: a step is inserted into, removed from or moved within a lesson that is live
- * (published on `main`). Add a row at the END with a new id (date + what + lesson), and its line at
- * the end of SHIPPED in tests/unit/step-moves-shipped.test.ts, which fails when a listed row moves.
+ * (published on `main`); CI fails a pull request that does so without one, or with rows or a migration
+ * that don't match the change (scripts/step-moves-needed.ts). Add a row at the END with a new id (date
+ * + what + lesson), and its line at the end of SHIPPED in tests/unit/step-moves-shipped.test.ts, which
+ * fails when a listed row moves.
  * Never edit, reorder or reuse a row once it has shipped: devices remember the ids they applied, and
  * a changed row would never run again on them, or run twice under a new id. A lesson that was never
  * live needs no row. A move is a removal plus an insertion: the moved step's tick is lost, nothing is
@@ -31,7 +33,7 @@
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
  * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
  * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows); lesson 28's row (both at once)
- * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; lessons 12 and 26 per device, 1766801200_devices_12_26; lesson 28 per phone, 1766801300_devices_28; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; lessons 33 and 35, 1766801500_walk_33_35; lesson 25's copy step per device, 1766801700_devices_25; the computer steps of lessons 5, 11 and 31, 1766801400_computer_steps; batch 5's 1766800500_rework_batch5; lessons 17, 18 and 19's own step, 1766801600_own_17_18_19; batch 6a's 1766800600_rework_batch6a; lesson 23 per computer, 1766801800_devices_23; lesson 05 per device, 1766802000_devices_05; lesson 72's walk, 1766802100_walk_72.
+ * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; lessons 12 and 26 per device, 1766801200_devices_12_26; lesson 28 per phone, 1766801300_devices_28; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; lessons 33 and 35, 1766801500_walk_33_35; lesson 25's copy step per device, 1766801700_devices_25; the computer steps of lessons 5, 11 and 31, 1766801400_computer_steps; batch 5's 1766800500_rework_batch5; lessons 17, 18 and 19's own step, 1766801600_own_17_18_19; batch 6a's 1766800600_rework_batch6a; lesson 23 per computer, 1766801800_devices_23; lesson 05 per device, 1766802000_devices_05; lesson 72's walk, 1766802100_walk_72; batch 6b's 1766800700_rework_batch6b.
  *
  * Pure: no storage, no clock.
  */
@@ -241,6 +243,10 @@ export const STEP_MOVES: readonly StepMove[] = [
   // Lesson 72 (independent walk, 2026-12-25): "how long" (3) splits per phone: Android's keeps 3 and adds the
   // person, an iPhone's comes in as 4, so "stop" goes from 4 to 5. The old tick of 3 goes to both.
   { id: '2026-12-walk-72', lesson: '72-share-location', inserted: [4], copied: [[3, 4]] },
+  // Batch 6, second half (2026-12-24): lessons 23 and 20 rewritten whole. Lesson 23 had 11 steps after
+  // 2026-12-devices-23; now 6, 4 on each device (the practice first).
+  { id: '2026-12-rework-23', lesson: '23-type-text', removed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], inserted: [1, 2, 3, 4, 5, 6] },
+  { id: '2026-12-rework-20', lesson: '20-browser-extensions', removed: [1, 2, 3, 4, 5, 6, 7, 8, 9], inserted: [1, 2, 3] },
 ];
 
 /** One step number after a move, or null when its step went out. */

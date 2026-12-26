@@ -5,7 +5,7 @@
 # (media/shared/bill/*.svg); the bank is the sign of a building. Facts and sources: the lt lesson.
 id: 67-pay-bill
 status: published
-translatedFrom: {lang: lt, source: "e0138ec6db42", practice: "1bcb3ea6a043"}
+translatedFrom: {lang: lt, source: "388afdec6c06", practice: "33b407cf66c6"}
 countryChecked: [short 4, step 1 tip, step 4 tip]
 order: 296
 group: services
@@ -38,11 +38,11 @@ steps:
     image:
       src: media/shared/bill/bill-parts.svg
       alt: 'A paper bill. 1: the name of who to pay, 2: a long account number, 3: the amount, 4: the code 123456. At the bottom, a QR code.'
-    tip: Account numbers are long; copy them exactly. Electricity, water and heating bills often have a payment code of their own; it goes in place 4.
+    tip: Account numbers are long; copy them exactly. Electricity, water and heating bills often have a payment code of their own; you type it as the reference (4).
   - title: Start a payment
     kind: do
     away: true
-    text: Open your bank's app and log in. At the bottom, press the payments sign, for example two arrows (1). Then press the new-payment button (2).
+    text: Open your bank's app and sign in. At the bottom, press the payments sign, for example two arrows (1). Then press the new-payment button (2).
     image:
       src: media/shared/bill/bill-new.svg
       alt: 'Two phones in a bank app. 1: in the bottom bar, the sign with two arrows is outlined. 2: on the next screen, the blue button with a plus at the top is outlined.'
@@ -50,7 +50,7 @@ steps:
   - title: Fill it in
     kind: do
     away: true
-    text: Type who to pay (1) and their account number (2), exactly as on the bill. Then the amount (3) and the reference or payment code (4).
+    text: Type who to pay (1) and their account number (2), exactly as on the bill. Then type the amount (3) and the reference or payment code (4).
     image:
       src: media/shared/bill/bill-form.svg
       alt: 'A payment form on a phone with four fields, all outlined: 1 who to pay, 2 the account number, 3 the amount, 4 the code. A blue button at the bottom.'
@@ -62,7 +62,7 @@ steps:
     image:
       src: media/shared/bill/bill-confirm.svg
       alt: 'Two phones. 1: in the payment summary, the blue button at the bottom is outlined. 2: on the next screen, under a green tick, the button with a document sign is outlined.'
-    warning: 'The payee''s name doesn''t match? Don''t pay: call the company on a number you know.'
+    warning: 'The bank says the name doesn''t match? Don''t pay: call the company on a number you know.'
     tip: Confirm it the way your bank asks, with a code or in its app. Confirm only a payment you just started yourself. Need the receipt? Press it and save it. The payment also shows in your payment history.
 ---
 Pay the same bill every month? Many apps let you save who you pay, so next time you don't type it all again.

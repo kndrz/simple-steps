@@ -26,7 +26,7 @@ skills: {battery-saver: Make the battery last longer}
 platforms: [android, iphone]
 short:
   - On Android, open **Settings**, press the magnifying glass and type “saver” (“power” on Samsung). Open the line it finds and turn on the switch.
-  - On iPhone, open **Settings** › **Battery** (and **Power Mode**, if you see it). Turn on **Low Power Mode**.
+  - On iPhone, open **Settings**, then **Battery** (and **Power Mode**, if you see it). Turn on **Low Power Mode**.
   - Once the phone is charged, you can turn the same switch off.
 steps:
   - title: When it helps

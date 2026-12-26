@@ -1,0 +1,32 @@
+# "Check yourself" for lesson 75 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
+# to judge. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner checks the numbers and sends the message on their own phone (steps 2 and 3).
+# The calls, the people and the amounts are made up.
+check:
+  - question: 'A call in your brother''s voice: “My wallet was stolen, send 500 to my friend now.” What do you do?'
+    answers:
+      - text: I hang up and call my brother on the number in my contacts.
+        right: true
+        why: Your real brother answers on his own number. A scammer does not.
+      - text: I send it. It is his voice, after all.
+        why: A voice can be copied. The money would go to scammers.
+      - text: I ask him to call back later from the same number.
+        why: The scammer will call back. Call yourself, on a number you already have.
+  - question: Which family secret word works best?
+    answers:
+      - text: The dog's name, which everyone knows.
+        why: A scammer can find a pet's name on social media.
+      - text: Mum's birthday, the day and month.
+        why: A birth date is easy to find online.
+      - text: A word you never posted anywhere.
+        right: true
+        why: It is not online. Only your family knows it.
+  - question: 'A call in your daughter''s voice asks for money. You ask for the family word. “I have no time for games!”, and the call ends. Who called?'
+    answers:
+      - text: Scammers. They did not know the word.
+        right: true
+        why: Your real daughter knows the word. Dodging and hurrying are signs of a scam.
+      - text: My daughter. She was just in a hurry.
+        why: Even in a hurry your daughter would know the word. Call her yourself.
+      - text: I cannot tell, so I send part of it.
+        why: Send nothing. Call your daughter on her own number.

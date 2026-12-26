@@ -199,7 +199,7 @@ steps:
     image:
       src: media/shared/browser/store-maker.svg
       alt: Vieno plėtinio puslapis parduotuvėje. Po pavadinimu apibrėžta eilutė su kūrėju ir mažu ženkleliu su varnele.
-    tip: Plėtinį tikrinkite kaip [pamokoje apie plėtinius](lesson:20-browser-extensions). Pradėkite nuo įmonės svetainės ir perskaitykite, ko plėtinys prašo. Nebenaudojate DI plėtinio? Pašalinkite jį. Kaip tai padaryti, parodo [plėtinių pamokos 8 žingsnis](lesson:20-browser-extensions/8).
+    tip: Diekite tik iš įmonės svetainės arba „Chrome“ internetinės parduotuvės. Jei plėtinys prašo matyti ir keisti viską visose svetainėse, o jums neaišku kodėl, spauskite **Atšaukti**. Nebenaudojate DI plėtinio? Pašalinkite jį, kaip parodo [plėtinių pamokos 3 žingsnis](lesson:20-browser-extensions/3).
 ---
 Naršyklėse „Chrome“, „Edge“ ir kitose dabar yra DI. Jis gali paaiškinti puslapį, kurį skaitote. Kai kurie netgi gali spausti mygtukus už jus.
 
