@@ -4,7 +4,7 @@ status: published
 order: 389
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "fd0bff028cbe", practice: "7f0c7dce5f0f"}
+translatedFrom: {lang: lt, source: "fd0bff028cbe", practice: "e45e6d3ad513"}
 unverified: "No one has seen the Google Drive app's “Upload”, “Manage access”, “Restricted”, “Anyone with the link” and “Copy link” in this language on a real screen"
 title: Send a big video with a link
 summary: An email won't take a big file? Put it in Google Drive and send a link; it works in an email and in a chat.
