@@ -112,6 +112,7 @@ steps:
     tip: Vizito dar nereikia? Nesiregistruokite ir grįžkite čia. Užregistruotą vizitą rasite ir atšauksite skiltyje „Planuojami vizitai“.
   - title: Tada – prisijungimas
     kind: read
+    sensitive: true
     text: |
       Paspaudus **Registruotis**, svetainė paprašo prisijungti. Pasirinkite telefoną (1) ir sutikrinkite kodą (2).
 
@@ -122,6 +123,6 @@ steps:
       unmarked: {Registruotis: earlier}
     tip: Lietuvoje spauskite **Prisijungti per valdžios vartus** ir pasirinkite savo banką. Kaip patvirtinti telefonu, rodo [prisijungimo prie banko pamoka](lesson:29-confirm-on-phone).
 ---
-Pamokoje ieškosite laiko pas šeimos gydytoją. Pas kitus gydytojus ieškoma lygiai taip pat.
+Pamokoje ieškojote laiko pas šeimos gydytoją. Pas kitus gydytojus ieškoma lygiai taip pat.
 
 Paveikslėliuose – bendri piešiniai be užrašų. Tikra svetainė atrodys kiek kitaip, o eiga bus ta pati.

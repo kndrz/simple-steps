@@ -22,13 +22,15 @@ interface Props {
   t: ReturnType<typeof makeT>;
   w: (text: string) => string;
   labelLang?: string;
+  /** The lesson is only for computers: a window, not a phone. */
+  computer?: boolean;
 }
-const { tryIt, t, w, labelLang } = Astro.props;
+const { tryIt, t, w, labelLang, computer = false } = Astro.props;
 /** The words for a switch or a tick box, on and off. */
 const stateWords = (tick: boolean) =>
   tick ? { on: t('practice.parts.ticked'), off: t('practice.parts.unticked') } : { on: t('practice.parts.on'), off: t('practice.parts.off') };
 ---
-<PhoneFrame>
+<PhoneFrame computer={computer}>
   {
     tryIt.words.pages.map((page, i) => (
       <div class="try-state" data-try-state={page.id} hidden={i > 0}>

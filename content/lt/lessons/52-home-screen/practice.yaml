@@ -15,6 +15,6 @@ check:
         right: true
         why: Telefonas naują ženklą deda į pirmą laisvą vietą, dažnai paskutiniame puslapyje.
       - text: Niekur – reikia įsidiegti programėlę iš parduotuvės.
-        why: Ne, ženklas atsiranda be parduotuvės. Jis tik atveria svetainę.
+        why: Ne, ženklas atsiranda be parduotuvės. Jis tik atidaro svetainę.
       - text: Naršyklės skirtukų sąraše.
-        why: Ten – atverti puslapiai, ne ženklai. Ženklas yra pradžios ekrane.
+        why: Ten – atidaryti puslapiai, ne ženklai. Ženklas yra pradžios ekrane.

@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 83 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame telefone.
+check:
+  - question: Prie kasos priglaudėte telefoną, bet terminalas tyli. Ką darote pirmiausia?
+    answers:
+      - text: Atrakinu telefoną ir bandau dar kartą.
+        right: true
+        why: Užrakintas telefonas nemoka. Atrakinkite ir priglauskite vėl.
+      - text: Paduodu telefoną kasininkui.
+        why: Telefono atiduoti nereikia. Atrakinkite ir priglauskite patys.
+      - text: Paspaudžiu telefoną stipriau prie terminalo.
+        why: Stiprumas nesvarbu. Atrakinkite telefoną ir bandykite vėl.
+  - question: Skambina „banko darbuotojas“ ir prašo kodo, kad „pridėtų kortelę į telefoną“. Ką darote?
+    answers:
+      - text: Pasakau – juk bankas.
+        why: Taip sukčius pridės jūsų kortelę į savo telefoną. Kodo nesakykite.
+      - text: Nesakau ir padedu ragelį.
+        right: true
+        why: Kodą įvedate tik jūs patys savo telefone.
+      - text: Pasakau tik paskutinius skaičius.
+        why: Ir dalis padeda sukčiui. Nesakykite nieko.
+  - question: Pamiršote piniginę namie, o telefone yra kortelė. Ar galite sumokėti?
+    answers:
+      - text: Ne, reikia plastikinės kortelės.
+        why: Telefone pridėta kortelė moka taip pat. Priglauskite telefoną.
+      - text: Taip, priglaudžiu telefoną.
+        right: true
+        why: Daugelis parduotuvių terminalų priima mokėjimą telefonu.
+      - text: Tik jei kasininkas leis.
+        why: Leidimo nereikia – terminalas priima telefoną kaip kortelę.

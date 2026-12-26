@@ -74,6 +74,7 @@ steps:
   - title: Prisijunkite su „Google“
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
+    sensitive: true
     text: |
       Prie „ChatGPT“ prisijunkite ta pačia „Google“ paskyra, kaip prie „Gmail“.
     there: Ten spauskite **Prisijungti** (1), **Tęsti su „Google“** (2) ir pasirinkite savo paskyrą.

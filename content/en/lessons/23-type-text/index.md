@@ -10,7 +10,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "daf9a4f74d41", practice: "74938fa99645"}
+translatedFrom: {lang: lt, source: "13f3e5560053", practice: "13001865f404"}
 order: 23
 group: device
 title: Type in a box
@@ -22,7 +22,7 @@ level: start
 teaches: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Press the box once. A line starts blinking in it, and the letters appear there. A phone opens its keyboard.
+  - Press the box once. A line starts blinking in it, and the letters appear there. On a phone, the keyboard opens too.
   - Type the words. The space is the longest key.
   - A mistake? The arrow with a cross deletes the letter before the line. On a computer it is Backspace.
   - Done? Press the send key, the arrow next to the box.
@@ -47,7 +47,7 @@ steps:
     text: |
       A box you can type in is white. Grey words in it often say what goes there.
 
-      Press it once and a line starts blinking in it: the letters appear there. A phone opens its keyboard.
+      Press it once and a line starts blinking in it: the letters appear there. On a phone, the keyboard opens too.
     image:
       src: media/shared/basics/type-box.svg
       alt: A messages app on a phone. The box under the messages, with a blinking line in it, is circled. Under it, the keyboard is open.
@@ -69,12 +69,10 @@ steps:
     away: true
     text: |
       Now on your own phone. Find the notes app: its icon looks like a notepad (Keep: a light bulb). Press it.
-
-      No notes app? Open any chat in your messages. Press the box at the bottom where you type.
     image:
       src: media/shared/basics/home-notes.svg
       alt: A phone's home screen with app icons. The notes app, which looks like a notepad, is circled.
-    tip: On an iPhone it is called Notes; on an Android phone, Keep or Samsung Notes.
+    tip: 'On an iPhone it is called Notes; on an Android phone, Keep or Samsung Notes. Not on the home screen? On Android, swipe up from the bottom; on an iPhone, swipe left a few times: all your apps open.'
   - title: Open Notepad
     kind: do
     only: [windows]
@@ -110,9 +108,9 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      In the notes app, start a new note: press the plus sign **+** or the pencil (1). In a chat, skip this: just type.
+      In the notes app, start a new note: press the plus sign **+** or the pencil (1).
 
-      Type a short list (2), for example: bread, milk, apples. In a chat, do not send it.
+      Type a short list (2), for example: bread, milk, apples.
     image:
       src: media/shared/basics/note-type.svg
       alt: 'Two phones with a notes app. 1: the round plus sign in the list of notes, circled. 2: a new note with three typed lines, circled.'

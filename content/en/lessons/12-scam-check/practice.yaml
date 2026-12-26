@@ -13,7 +13,7 @@ check:
     answers:
       - text: It looks like a real reminder.
         right: true
-        why: You expected the visit, and the message asks for no money, no codes and no press.
+        why: You expected the visit, and the message asks for no money, no codes and nothing to press.
       - text: A scam. All such messages are fake.
         why: Not every message is a scam. This one asks nothing of you.
   - question: AI says an email “from your bank” looks real. The email asks you to sign in through a link. What do you do?

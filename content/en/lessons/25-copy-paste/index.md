@@ -15,19 +15,19 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "c192d86f1201", practice: "6db97f275db4"}
+translatedFrom: {lang: lt, source: "c20db0f6ba35", practice: "13817f8ce3fa"}
 order: 25
 group: device
 title: Copy and paste
-summary: Pass on an address or a number without retyping a word. Hold your finger on the message, press Copy, then press Paste somewhere else.
+summary: Pass on an address or a number without retyping a word. Copy the message, then paste it somewhere else, on a phone or a computer.
 minutes: 4
 recipe: how-to
 level: start
 teaches: [copy-paste]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Hold your finger on a message until a menu opens. Press **Copy**.
-  - Hold your finger on the text box where the text should go. Press **Paste**.
+  - On a phone, hold your finger on a message until a menu opens. Press **Copy**.
+  - Then hold your finger on the text box where the text should go. Press **Paste**.
   - On a computer, select the text with the mouse and press Ctrl and C. Where it should go, press Ctrl and V. On a Mac, press Cmd instead of Ctrl.
 explain:
   diagram: flow
@@ -35,9 +35,9 @@ explain:
   alt: 'From left to right: a message, a yellow stack of copies, and a note.'
   lines:
     - Copying works like a photocopier.
-    - The message stays where it is. The phone keeps a copy of it.
-    - Paste puts that copy where you hold your finger.
-    - The phone keeps one copy. Copy something new and the old one is gone.
+    - The message stays where it is. Your phone or computer keeps a copy of it.
+    - Paste puts that copy where you want it.
+    - Only one copy is kept. Copy something new and the old one is gone.
 steps:
   - title: Why it helps
     kind: read
@@ -80,7 +80,7 @@ steps:
       src: media/shared/phone/paste.svg
       alt: 'A finger is held in an empty text box on a phone. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
       marked: [Paste]
-    tip: No menu? Tap the box once, then hold your finger on it again.
+    tip: No menu? Press the box once, then hold your finger on it again.
   - title: Paste the message
     kind: do
     only: [windows, mac, chromebook]

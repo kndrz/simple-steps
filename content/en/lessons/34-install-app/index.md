@@ -40,7 +40,7 @@
 # signs (a triangle, a letter A), not as logos.
 id: 34-install-app
 status: published
-translatedFrom: {lang: lt, source: "737cc94be4f4", practice: "b28f52192a2e"}
+translatedFrom: {lang: lt, source: "b600169548f5", practice: "b28f52192a2e"}
 order: 125
 group: device
 reviewed: 2026-12-24

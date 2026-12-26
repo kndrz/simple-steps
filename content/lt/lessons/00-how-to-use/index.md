@@ -14,7 +14,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Viename ekrane – vienas žingsnis. **Toliau** veda pirmyn, **Atgal** – vienu žingsniu atgal.
   - Paveikslėlis per mažas? Paspauskite jį – atsivers per visą ekraną.
-  - Įstrigote? Viršuje paspauskite **Įstrigote?** – rasite paruoštą klausimą DI arba nusiųsite žingsnį žmogui.
+  - Įstrigote? Viršuje paspauskite **Įstrigote?** – rasite paruoštą klausimą dirbtiniam intelektui (DI) arba nusiųsite žingsnį žmogui.
   - Svetainė prisimena, kur sustojote. Paskyros nereikia.
   - Čia nieko nesugadinsite. Spauskite drąsiai.
 explain:
@@ -34,7 +34,7 @@ steps:
       Eikite savo tempu. Čia niekas neskaičiuoja laiko.
     image:
       src: media/lt/00-how-to-use/1.webp
-      alt: 'Pamokos ekrano nuotrauka. Pažymėta: 1 – žingsnio numeris ir skrituliukai, 2 – žingsnio pavadinimas, 3 – mygtukai „Atgal“ ir „Toliau“ apačioje.'
+      alt: 'Pamokos ekrano kopija. Pažymėta: 1 – žingsnio numeris ir skrituliukai, 2 – žingsnio pavadinimas, 3 – mygtukai „Atgal“ ir „Toliau“ apačioje.'
     tip: Šioje svetainėje nieko nesugadinsite. Bet kada galite grįžti atgal.
   - title: Mygtukai „Toliau“ ir „Atgal“
     kind: read
@@ -44,7 +44,7 @@ steps:
       Paspauskite **Toliau**, kai norite eiti prie kito žingsnio. Paspauskite **Atgal**, jei norite dar kartą perskaityti ankstesnį žingsnį.
     image:
       src: media/lt/00-how-to-use/2.webp
-      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į geltoną mygtuką „Toliau“ ekrano apačioje. Šalia jo apibrėžtas mygtukas „Atgal“.
+      alt: Pamokos ekrano kopija. Rodyklė rodo į geltoną mygtuką „Toliau“ ekrano apačioje. Šalia jo apibrėžtas mygtukas „Atgal“.
   - title: Skrituliukai rodo, kur esate
     kind: read
     text: |
@@ -56,12 +56,12 @@ steps:
     text: |
       Jei paveikslėlis per mažas, paspauskite jį arba juostą **Padidinti paveikslėlį** po juo. Jis atsivers per visą ekraną.
 
-      Mygtukai **Didesnis** ir **Mažesnis** keičia jo dydį. Kai norėsite grįžti, paspauskite **Užverti paveikslėlį**.
+      Mygtukai **Didesnis** ir **Mažesnis** keičia jo dydį. Kai norėsite grįžti, paspauskite **Uždaryti paveikslėlį**.
     image:
       src: media/lt/00-how-to-use/4.webp
-      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į juostą „Padidinti paveikslėlį“ po paveikslėliu.
+      alt: Pamokos ekrano kopija. Rodyklė rodo į juostą „Padidinti paveikslėlį“ po paveikslėliu.
       marked: [Padidinti paveikslėlį]
-      unmarked: {Didesnis: later, Mažesnis: later, Užverti paveikslėlį: later}
+      unmarked: {Didesnis: later, Mažesnis: later, Uždaryti paveikslėlį: later}
   - title: Kaip žiūrėti vaizdo įrašą
     kind: do
     text: |
@@ -81,7 +81,7 @@ steps:
       Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir kaip nusiųsti žingsnį žmogui.
     image:
       src: media/lt/00-how-to-use/6.webp
-      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į mygtuką „Įstrigote?“ ekrano viršuje, dešinėje.
+      alt: Pamokos ekrano kopija. Rodyklė rodo į mygtuką „Įstrigote?“ ekrano viršuje, dešinėje.
     tip: Klausti – normalu. Taip mokosi visi.
   - title: Jūsų pažanga išsaugoma
     kind: read
@@ -99,27 +99,27 @@ steps:
     comeBack: true
     open: https://lt.wikipedia.org
     text: |
-      Skirtukas – vienas atvertas puslapis. Ši pamoka – savo skirtuke.
+      Skirtukas – vienas atidarytas puslapis. Ši pamoka – savo skirtuke.
 
-      Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
+      Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsidarys naujame skirtuke.
 
       Grįžkite: paspauskite kvadratėlį viršuje (1), tada pamokos skirtuką su šios svetainės piktograma (2). Vikipedija – šalia (3).
     image:
       src: media/shared/how-to-use/new-tab-android.svg
       alt: 'Trys „Android“ telefonai. 1: apibrėžtas skirtukų kvadratėlis viršuje dešinėje. 2: pamokos skirtukas su šios svetainės piktograma. 3: kitos svetainės skirtukas su gaubliu. 4: programėlių sąrašas.'
     tip: |
-      Tokį mygtuką rasite daugelyje pamokų. Skirtukais grįšite, kad ir kiek puslapių svetainėje atvertumėte. Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje.
+      Tokį mygtuką rasite daugelyje pamokų. Skirtukais grįšite, kad ir kiek puslapių svetainėje atidarytumėte. Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje.
 
-      Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4). Ekrano apačioje trys mygtukai? Programėlių sąrašą atveria tas, kuris su kvadratu arba trimis brūkšniais.
+      Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4). Ekrano apačioje trys mygtukai? Programėlių sąrašą atidaro tas, kuris su kvadratu arba trimis brūkšniais.
   - title: Iš pamokos į kitą svetainę ir atgal
     kind: do
     only: [iphone]
     comeBack: true
     open: https://lt.wikipedia.org
     text: |
-      Skirtukas – vienas atvertas puslapis. Ši pamoka – savo skirtuke.
+      Skirtukas – vienas atidarytas puslapis. Ši pamoka – savo skirtuke.
 
-      Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
+      Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsidarys naujame skirtuke.
 
       Grįžkite: paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir pamokos skirtuką su šios svetainės piktograma (3). Vikipedija – šalia (4).
     image:
@@ -135,9 +135,9 @@ steps:
     browsers:
       iphoneOther:
         text: |
-          Skirtukas – vienas atvertas puslapis. Ši pamoka – savo skirtuke.
+          Skirtukas – vienas atidarytas puslapis. Ši pamoka – savo skirtuke.
 
-          Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
+          Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsidarys naujame skirtuke.
 
           Grįžkite: paspauskite kvadratėlį apačioje (1), tada pamokos skirtuką su šios svetainės piktograma (2). Vikipedija – šalia (3).
         image:
@@ -155,12 +155,12 @@ steps:
     text: |
       Skirtukai – lapeliai lango viršuje, kiekviename – kitas puslapis.
 
-      Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
+      Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsidarys naujame skirtuke.
 
       Grįžkite: paspauskite pamokos skirtuką su šios svetainės piktograma (1). Vikipedija – savo skirtuke (2).
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
-      alt: 'Du naršyklės langai su dviem skirtukais. 1: atverta kita svetainė, apibrėžtas pamokos skirtukas su svetainės piktograma. Rodyklė į antrą langą: vėl pamoka. 2: apibrėžtas skirtukas su gaubliu.'
-    tip: Tokį mygtuką rasite daugelyje pamokų. Užduotį darote kitoje programoje, ne naršyklėje? Paspauskite naršyklės piktogramą ekrano apačioje.
+      alt: 'Du naršyklės langai su dviem skirtukais. 1: atidaryta kita svetainė, apibrėžtas pamokos skirtukas su svetainės piktograma. Rodyklė į antrą langą: vėl pamoka. 2: apibrėžtas skirtukas su gaubliu.'
+    tip: Tokį mygtuką rasite daugelyje pamokų. Užduotį darote kitoje programoje, ne naršyklėje? Ekrano apačioje paspauskite naršyklės piktogramą.
 ---
 Ši pamoka trumpa. Visos kitos pamokos veikia taip pat.

@@ -44,7 +44,7 @@ try:
       show: films
       ask: You want to go to the cinema, but what do you press? Show the screen to AI. Press “Screenshot”.
       feedback:
-        right: You have a picture of your screen. On a real phone you take it with the side buttons.
+        right: You have a picture of your screen. On a phone you take it with the side buttons, on a computer with keys.
         again: First show the screen to AI. The button is above the cinema's page.
         hint: It is the wide dark button at the top, “Screenshot”.
     - do: tap

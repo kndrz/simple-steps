@@ -19,25 +19,25 @@ status: published
 order: 25
 group: device
 title: Nukopijuokite ir įklijuokite
-summary: Persiųskite adresą ar numerį neperrašę nė žodžio. Palaikykite pirštą ant žinutės, paspauskite „Kopijuoti“, o kitoje vietoje – „Įklijuoti“.
+summary: Persiųskite adresą ar numerį neperrašę nė žodžio. Nukopijuokite žinutę, o kitoje vietoje ją įklijuokite – telefone ar kompiuteryje.
 minutes: 4
 recipe: how-to
 level: start
 teaches: [copy-paste]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Palaikykite pirštą ant žinutės, kol atsiras meniu. Spauskite **Kopijuoti**.
-  - Palaikykite pirštą laukelyje, kur tekstas turi atsirasti. Spauskite **Įklijuoti**.
-  - Kompiuteryje pažymėkite tekstą pele, spauskite „Ctrl“ ir „C“, tada ten, kur reikia, – „Ctrl“ ir „V“. „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
+  - Telefone palaikykite pirštą ant žinutės, kol atsiras meniu. Spauskite **Kopijuoti**.
+  - Tada palaikykite pirštą laukelyje, kur tekstas turi atsirasti. Spauskite **Įklijuoti**.
+  - Kompiuteryje pažymėkite tekstą pele. Laikydami nuspaustą „Ctrl“, paspauskite „C“. Ten, kur reikia, vėl laikydami „Ctrl“, paspauskite „V“. „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
 explain:
   diagram: flow
   parts: [message-square, {show: files, look: amber}, sticky-note]
   alt: 'Iš kairės į dešinę: žinutė, geltona kopijų krūvelė ir užrašų lapelis.'
   lines:
     - Kopijuoti – tarsi padaryti kopiją kopijavimo aparatu.
-    - Žinutė lieka savo vietoje, o telefonas pasilieka jos kopiją.
-    - Įklijuoti – padėti tą kopiją ten, kur palaikėte pirštą.
-    - Telefonas laiko vieną kopiją. Nukopijavus ką nors naujo, senoji dingsta.
+    - Žinutė lieka savo vietoje, o telefonas ar kompiuteris pasilieka jos kopiją.
+    - Įklijuoti – padėti tą kopiją ten, kur reikia.
+    - Laikoma tik viena kopija. Nukopijavus ką nors naujo, senoji dingsta.
 steps:
   - title: Kam to reikia
     kind: read
@@ -80,7 +80,7 @@ steps:
       src: media/shared/phone/paste.svg
       alt: 'Telefone pirštas laikomas tuščiame teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Meniu neatsirado? Bakstelėkite laukelį vieną kartą, tada vėl palaikykite pirštą.
+    tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą.
   - title: Įklijuokite žinutę
     kind: do
     only: [windows, mac, chromebook]

@@ -267,10 +267,12 @@ describe('the real lessons', () => {
       // Lesson 1 rewritten 2026-12-24: read, read, the Open key, the tab, the text message (an app).
       const google = { site: lines('01-email')?.[3]?.site, url: lines('01-email')?.[3]?.url };
       expect(lines('01-email') ?? []).toEqual(lines('01-email') ? [undefined, undefined, undefined, google, { ...google, app: true }] : []);
-      // Rewritten 2026-12-24: see, ask (a phone's, then a computer's), shorter, your own.
+      // Rewritten 2026-12-24: see, ask (a phone's, then a computer's), shorter, your own. Beginner walk
+      // round 20: "shorter" and "your own" also come as a phone's and a computer's, and "your own" asks in
+      // the same chat (no second Open key), so it gets the way back to the ChatGPT tab too.
       const chat = { site: lines('05-first-ai-question')?.[3]?.site, url: lines('05-first-ai-question')?.[3]?.url };
       expect(lines('05-first-ai-question') ?? []).toEqual(
-        lines('05-first-ai-question') ? [undefined, undefined, undefined, chat, undefined] : [],
+        lines('05-first-ai-question') ? [undefined, undefined, undefined, chat, chat, chat, chat] : [],
       );
       // The names the learner sees on the tabs (a fork's copy may name them otherwise).
       if (lang === 'lt' || lang === 'en') {
