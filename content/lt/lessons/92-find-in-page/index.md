@@ -91,28 +91,28 @@ steps:
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Paspauskite „Ctrl“ ir „F“ (1). Atsidarys paieškos langelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
+    text: Paspauskite „Ctrl“ ir „F“ (1). Atsidarys paieškos laukelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
     example:
       got:
         from: Ana
         text: Į kiaušinius suberkite stiklinę cukraus ir plakite, kol cukrus ištirps.
     image:
       src: media/shared/findpage/find-keys-windows.svg
-      alt: 'Klaviatūra ir naršyklės langas. 1 – apibrėžti du klavišai: kairėje apačioje ir F. 2 – lango viršuje dešinėje apibrėžtas paieškos langelis.'
-    tip: Langelis neatsidarė? Paspauskite tris taškus naršyklės viršuje dešinėje, tada „Rasti ir redaguoti“ ir „Rasti…“.
+      alt: 'Klaviatūra ir naršyklės langas. 1 – apibrėžti du klavišai: kairėje apačioje ir F. 2 – lango viršuje dešinėje apibrėžtas paieškos laukelis.'
+    tip: Laukelis neatsidarė? Paspauskite tris taškus naršyklės viršuje dešinėje, tada „Rasti ir redaguoti“ ir „Rasti…“.
   - title: Raskite žodį čia pat
     kind: do
     only: [mac]
     away: none
-    text: Paspauskite „Cmd“ ir „F“ (1). Atsidarys paieškos langelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
+    text: Paspauskite „Cmd“ ir „F“ (1). Atsidarys paieškos laukelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
     example:
       got:
         from: Ana
         text: Į kiaušinius suberkite stiklinę cukraus ir plakite, kol cukrus ištirps.
     image:
       src: media/shared/findpage/find-keys-mac.svg
-      alt: 'Klaviatūra ir naršyklės langas. 1 – apibrėžti du klavišai: apačioje su keturlapiu ženklu ir F. 2 – lango viršuje dešinėje apibrėžtas paieškos langelis.'
-    tip: Langelis neatsidarė? Spustelėkite pele bet kur puslapyje ir paspauskite klavišus dar kartą.
+      alt: 'Klaviatūra ir naršyklės langas. 1 – apibrėžti du klavišai: apačioje su keturlapiu ženklu ir F. 2 – lango viršuje dešinėje apibrėžtas paieškos laukelis.'
+    tip: Laukelis neatsidarė? Spustelėkite pele bet kur puslapyje ir paspauskite klavišus dar kartą.
   - title: Dabar – jūsų puslapis
     kind: do
     only: [android]
@@ -138,7 +138,7 @@ steps:
     text: Naujame skirtuke atidarykite ilgą puslapį, kurio jums reikia – receptą, tvarkaraštį ar taisykles. Atidarykite paiešką ir parašykite žodį. Rodyklė žemyn (1) nuves prie kito radinio, kryželis (2) uždarys paiešką.
     image:
       src: media/shared/findpage/find-next-computer.svg
-      alt: 'Naršyklės langas su puslapiu, trys žodžiai tekste paryškinti, viršuje dešinėje – paieškos langelis su 1/3. 1 – apibrėžta rodyklė žemyn. 2 – apibrėžtas kryželis.'
+      alt: 'Naršyklės langas su puslapiu, trys žodžiai tekste paryškinti, viršuje dešinėje – paieškos laukelis su 1/3. 1 – apibrėžta rodyklė žemyn. 2 – apibrėžtas kryželis.'
     tip: Rodo 0/0? Tokio žodžio puslapyje nėra – patikrinkite raides arba parašykite tik žodžio pradžią. Klavišas „Enter“ irgi nuves prie kito radinio.
 ---
 Ieškote kelių žodžių? Parašykite retesnį – pavyzdžiui, stotelės pavadinimą, ne žodį „autobusas“.

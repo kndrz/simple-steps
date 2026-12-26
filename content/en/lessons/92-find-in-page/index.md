@@ -26,7 +26,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/findpage/).
 id: 92-find-in-page
 status: published
-translatedFrom: {lang: lt, source: "bcdc93edc5a1", practice: "7017d79517ed"}
+translatedFrom: {lang: lt, source: "888aac3775b9", practice: "7017d79517ed"}
 order: 324
 group: internet
 reviewed: 2026-12-26
