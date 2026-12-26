@@ -1,5 +1,5 @@
 # “Check yourself” for lesson 148 (docs/LESSONS.md): each question is a new situation. When translating: translate
-# the words, keep the order of the answers and right:. No “Try it” screen: the learner doesn't lock a card for nothing.
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner locks and unlocks the real card in the steps.
 check:
   - question: At the till you can’t find your card. Maybe it’s at home, maybe it’s lost. What do you do?
     answers:

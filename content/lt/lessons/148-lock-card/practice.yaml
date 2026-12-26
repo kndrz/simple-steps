@@ -1,5 +1,5 @@
 # „Pasitikrinkite“ 148 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
-# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys kortelės be reikalo nerakina.
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys užrakina ir atrakina tikrą kortelę pamokos žingsniuose.
 check:
   - question: Parduotuvėje nerandate kortelės. Gal ji namie, gal pamesta. Ką darote?
     answers:
