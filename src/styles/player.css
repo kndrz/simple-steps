@@ -276,8 +276,8 @@ html.has-bottom-keys {
    30% of it, so the step's words keep the first screen (the 320 × 568 walk: 260px of picture left one
    line of words). A tall drawing keeps a width to read (src/scripts/fit.ts › portraitFloor). */
 @media (max-height: 37.49em) {
-  .zoom-link img,
-  .zoom-link .crop {
+  /* Not a window around marks: src/scripts/fit.ts gives it its own height (--crop-h), its marks 24px or more. */
+  .zoom-link img {
     max-height: min(30vh, var(--fit, 30vh));
   }
   .zoom-link img[data-portrait] {

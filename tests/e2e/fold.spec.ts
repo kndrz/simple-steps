@@ -1276,7 +1276,9 @@ test('320 × 568, lt: a step whose parts wait under Back / Next says "More below
             lines.push(...[...range.getClientRects()].filter((r) => r.height > 0));
           }
         }
-        const firstUp = !lines[0] || lines[0].bottom <= edge + 0.5;
+        // The guard: the line's own row (about 1.5rem) would push a first line closer than that under the keys.
+        const row = 1.5 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const firstUp = !lines[0] || lines[0].bottom <= edge - row;
         const halfLine = nav.hasAttribute('data-more-below') && lines.some((r) => r.top < edge - 0.5 && r.bottom > edge + 0.5);
         return { waits, firstUp, more: nav.hasAttribute('data-more-below'), halfLine, edge: Math.round(edge) };
       });
