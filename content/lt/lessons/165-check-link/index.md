@@ -6,13 +6,14 @@
 # (https://michigan.it.umich.edu/news/2018/11/27/check-links-on-your-smartphone-before-tapping); kompiuteryje – užvesti
 # pelę, adresas apačioje kairėje; praleidus „https://“, svarbi vardo pabaiga iki kito „/“
 # (https://www.malwarebytes.com/cybersecurity/basics/how-to-check-if-a-link-is-safe).
+# „Mac“ meniu angliški: „View“ › „Show Status Bar“ (https://support.apple.com/lt-lt/guide/safari/ibrw1012/mac).
 # Adresai pavyzdyje sugalvoti. Paveikslėliai – piešiniai be žodžių (media/shared/safety/link-*.svg).
 id: 165-check-link
 status: published
 order: 405
 group: safe
 reviewed: 2026-12-26
-unverified: "Lango išvaizda priklauso nuo programėlės; eiga paimta iš universitetų ir „Malwarebytes“ patarimų. „Slėpti peržiūrą“ („iPhone“) ir meniu „Rodinys“ („Mac“) dar nepatikrinti lietuviškame ekrane"
+unverified: "Lango išvaizda priklauso nuo programėlės; eiga paimta iš universitetų ir „Malwarebytes“ patarimų. „Slėpti peržiūrą“ („iPhone“) ir „View“ › „Show Status Bar“ („Mac“) dar nepatikrinti tikrame ekrane"
 title: Pažiūrėkite, kur veda nuoroda, prieš paspausdami
 summary: Žinutėje parašyta „Jūsų bankas“, o nuoroda veda visai kitur? Adresą galite perskaityti jos nepaspaudę.
 minutes: 3
@@ -62,7 +63,7 @@ steps:
     away: true
     only: [windows, mac, chromebook]
     text: Užveskite pelę ant nuorodos, bet nespauskite (1). Apačioje kairėje perskaitykite adresą (2).
-    tip: Pašto programoje adresas gali iššokti šalia pelės. „Mac“ „Safari“ apačioje nieko nerodo? Meniu „Rodinys“ pasirinkite būsenos juostą.
+    tip: Pašto programoje adresas gali iššokti šalia pelės. „Mac“ „Safari“ apačioje nieko nerodo? Meniu „View“ pasirinkite „Show Status Bar“.
     image:
       src: media/shared/safety/link-computer.svg
       alt: 'Kompiuterio ekranas su laišku. 1 – apibrėžta mėlyna nuoroda su pelės rodykle ant jos. 2 – apačioje kairėje apibrėžtas langelis su adresu.'

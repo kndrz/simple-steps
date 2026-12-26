@@ -9,11 +9,11 @@
 # The example addresses are made up. Pictures: drawings without words (media/shared/safety/link-*.svg).
 id: 165-check-link
 status: published
-translatedFrom: {lang: lt, source: "6d0dfc2db392", practice: "24849d251e16"}
+translatedFrom: {lang: lt, source: "01b1b559dc20", practice: "24849d251e16"}
 order: 405
 group: safe
 reviewed: 2026-12-26
-unverified: "The window looks different in each app; the steps follow university and Malwarebytes advice. “Hide Preview” (iPhone) and the “View” menu (Mac) are not yet checked on a translated screen"
+unverified: "The window looks different in each app; the steps follow university and Malwarebytes advice. “Hide Preview” (iPhone) and View › “Show Status Bar” (Mac) are not yet checked on a real screen"
 title: See where a link goes before you press it
 summary: A message says “Your bank”, but the link goes somewhere else? You can read the address without pressing it.
 minutes: 3
@@ -63,7 +63,7 @@ steps:
     away: true
     only: [windows, mac, chromebook]
     text: Point the mouse at the link, but don’t click (1). Read the address at the bottom left (2).
-    tip: In a mail program, the address may pop up next to the pointer. Safari on a Mac shows nothing at the bottom? In the View menu, choose the status bar.
+    tip: In a mail program, the address may pop up next to the pointer. Safari on a Mac shows nothing at the bottom? In the View menu, choose “Show Status Bar”.
     image:
       src: media/shared/safety/link-computer.svg
       alt: 'A computer screen with an email. 1, a blue link with the mouse pointer on it is outlined. 2, at the bottom left, the box with the address is outlined.'
