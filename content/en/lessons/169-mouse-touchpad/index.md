@@ -55,10 +55,10 @@ steps:
       - text: With the right button
         why: A menu with more actions opens, not the page.
         good: false
-  - title: Double-click a word
+  - title: Click a word twice
     kind: do
     away: none
-    text: Move the pointer with the mouse, or a finger on the touchpad. Put it on any word here, such as **mouse** (1). Quickly click the left button twice (2), or press the touchpad twice, and the word is selected.
+    text: Move the pointer with the mouse, or a finger on the touchpad. Put it on any word here, such as **mouse** (1). Quickly click the left button twice (2), or press the touchpad twice. That's a double-click, and the word is selected.
     image:
       src: media/shared/mouse/mouse-double.svg
       alt: 'A window with lines of text, and a mouse. 1, a word selected in blue is outlined, the pointer on it. 2, the left mouse button is outlined, with two short arcs beside it.'
