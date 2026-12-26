@@ -78,7 +78,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-compare.svg
       alt: Three shop pages with the same box at different prices. Arrows lead to one list, where the lowest price has a green tick.
-  - title: Agent errors are actions
+  - title: An agent's mistakes are actions
     kind: read
     text: |
       A chat's mistake is a wrong sentence. An agent's mistake is an action: it buys two tickets instead of one.
