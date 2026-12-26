@@ -33,7 +33,7 @@ skills: {screen-timeout: Make the screen stay on longer}
 platforms: [android, iphone]
 short:
   - On an Android phone, open **Settings**, type “timeout” in the search and press “Screen timeout”.
-  - On an iPhone, open **Settings**, **Display & Brightness**, then **Auto-Lock**.
+  - On an iPhone, open **Settings**, press **Display & Brightness**, then **Auto-Lock**.
   - Choose 5 minutes. That is enough time to read, and the phone still locks by itself.
   - While Low Power Mode is on, an iPhone's screen goes dark after 30 seconds.
 steps:
@@ -51,7 +51,7 @@ steps:
       - text: Never (iPhone only)
         why: The battery runs down fast, and anyone can use a phone left lying about.
         good: false
-  - title: Find the screen time
+  - title: Find the screen timeout
     kind: do
     only: [android]
     away: true
@@ -70,7 +70,7 @@ steps:
     image:
       src: media/shared/screen/timeout-pick-android.svg
       alt: 'A phone with a list of times: 15, 30, 1, 2, 5, 10, 30. 1: the line with the number 5 and a filled circle is outlined.'
-    tip: A Pixel also has “Screen attention”. The screen stays on while you look at it.
+    tip: A Pixel phone also has “Screen attention”. The screen stays on while you look at it.
   - title: Open Auto-Lock
     kind: do
     only: [iphone]
@@ -90,6 +90,6 @@ steps:
     image:
       src: media/shared/screen/autolock-pick-iphone.svg
       alt: 'An iPhone screen with a list of times: 30, 1, 2, 3, 4, 5, and a last line without a number. 1: the line with the number 5 and a blue tick is outlined.'
-    tip: The screen still goes dark after 30 seconds? Low Power Mode is on. While it is, you can't choose more.
+    tip: The screen still goes dark after 30 seconds? Low Power Mode is on. While it is on, you can't choose more.
 ---
 Reading for a long time? Touch the screen now and then: the time starts again. When you're done, lock the phone with the side button.

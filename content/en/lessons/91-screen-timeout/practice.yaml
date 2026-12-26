@@ -3,7 +3,7 @@
 check:
   - question: You're cooking from a recipe on your phone, and the screen keeps going dark. What do you do?
     answers:
-      - text: I make the screen time longer.
+      - text: I make the screen timeout longer.
         right: true
         why: Choose 5 minutes, for example. That is enough time to read.
       - text: I make the screen brighter.
@@ -22,7 +22,7 @@ check:
         why: It was saved. Low Power Mode just limits it to 30 seconds.
       - text: The screen is broken.
         why: It isn't. The yellow battery shows that Low Power Mode is on.
-  - question: A neighbour says to set the screen to never go dark. What do you say?
+  - question: A neighbour suggests setting the screen never to go dark. What do you say?
     answers:
       - text: A few minutes is better.
         right: true
