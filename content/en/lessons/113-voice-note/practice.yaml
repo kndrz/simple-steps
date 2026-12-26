@@ -1,0 +1,30 @@
+# Check yourself for lesson 113 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A neighbour is dictating her cake recipe. You want to record it. What do you do first?
+    answers:
+      - text: I ask if I can record.
+        right: true
+        why: It's polite, and she knows you're recording.
+      - text: I record quietly so I don't interrupt.
+        why: Better to ask. Recording someone without asking isn't nice.
+      - text: I mute the phone and write by hand.
+        why: No need. Ask, then record.
+  - question: You've been talking for a minute, but the time on the screen isn't moving. What's wrong?
+    answers:
+      - text: I haven't pressed the red button.
+        right: true
+        why: Recording only starts once you press it.
+      - text: The phone's storage is full.
+        why: Maybe, but press the red button first.
+      - text: I'm talking too quietly.
+        why: The phone records quiet voices too. Press the red button.
+  - question: Where do you find the advice you recorded yesterday?
+    answers:
+      - text: In the recorder app's list.
+        right: true
+        why: All recordings are kept there.
+      - text: In the photo gallery.
+        why: No. Voice recordings stay in the recorder app.
+      - text: In the messages app.
+        why: No, unless you sent it to someone.
