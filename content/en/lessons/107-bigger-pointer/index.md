@@ -4,7 +4,7 @@ status: published
 order: 347
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "acfa2e836866", practice: "9bb36979fe08"}
+translatedFrom: {lang: lt, source: "19d6b96496da", practice: "9bb36979fe08"}
 unverified: "Nobody has checked the Windows and Mac settings rows on a real computer"
 title: Make the mouse pointer bigger on a computer
 summary: Losing the small pointer on the screen? One setting makes it bigger.
@@ -13,10 +13,11 @@ recipe: how-to
 level: start
 teaches: [bigger-pointer]
 skills: {bigger-pointer: Make the mouse pointer bigger}
-platforms: [windows, mac]
+platforms: [windows, mac, chromebook]
 short:
   - "Windows: press the Windows key and U together, then choose the line about the mouse pointer."
   - "Mac: open **System Settings**, then **Accessibility** › **Display**."
+  - "Chromebook: in Settings, open accessibility and turn on the large cursor."
   - Drag the pointer size slider to the right.
   - The pointer gets bigger at once. There's nothing to save.
 steps:
@@ -41,7 +42,7 @@ steps:
     text: Press the Windows key and U together. Choose the line about the mouse pointer (1). Drag the size slider to the right (2).
     image:
       src: media/shared/pointer/pointer-windows.svg
-      alt: 'A settings window. 1: one row on the right, outlined. 2: the slider, outlined, with a small and a big pointer next to it.'
+      alt: 'Two settings windows. 1: one row in the left one, outlined. 2: the slider in the right one, outlined, with a small and a big pointer next to it.'
     tip: You can choose a brighter pointer colour there too.
   - title: Make the pointer bigger
     kind: do
@@ -50,9 +51,17 @@ steps:
     text: Open **System Settings**, then **Accessibility**. On the right, choose **Display** (1). Drag the **Pointer size** slider to the right (2).
     image:
       src: media/shared/pointer/pointer-mac.svg
-      alt: 'A settings window. 1: one row on the right, outlined. 2: the slider, outlined, with a small and a big pointer next to it.'
+      alt: 'Two settings windows. 1: one row in the left one, outlined. 2: the slider in the right one, outlined, with a small and a big pointer next to it.'
       marked: [Display, Pointer size]
       unmarked: {System Settings: earlier, Accessibility: earlier}
     tip: You'll find System Settings under the apple at the top left of the screen.
+  - title: Make the pointer bigger
+    kind: do
+    only: [chromebook]
+    away: true
+    text: At the bottom right, press the clock, then the cogwheel. Open the accessibility section and the row about the cursor (1). Turn on the large cursor and drag the size slider to the right (2).
+    image:
+      src: media/shared/pointer/pointer-chromebook.svg
+      alt: 'Two settings windows. 1: one row in the left one, outlined. 2: the switch and the slider in the right one, outlined, with a small and a big pointer next to them.'
 ---
 Lost the pointer on a Mac? Move the mouse quickly and it grows for a moment.
