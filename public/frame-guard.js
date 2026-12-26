@@ -4,11 +4,11 @@
 // tricked into pressing "Delete" through an invisible frame. Without JavaScript nothing changes.
 if (window.top !== window.self) document.documentElement.style.display = 'none';
 
+// JavaScript runs: the step's picture waits unseen on a phone until src/scripts/fit.ts has placed it (player.css).
+document.documentElement.dataset.js = '';
 // Before the first paint: was the come-back card ("Keep this lesson open, then come back here.")
 // closed on this device? player.css shows the card from the start unless it was, so it no longer
 // pushes the step down when src/scripts/come-back.ts shows it (a layout shift of 0.2 on a phone).
-// The step's picture waits unseen on a phone until src/scripts/fit.ts has placed it (player.css).
-document.documentElement.dataset.js = '';
 try {
   const root = document.documentElement;
   // Whose steps this browser follows, as src/scripts/open-link.ts › pathOf tells (src/lib/progress/

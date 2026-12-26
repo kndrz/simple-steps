@@ -481,18 +481,25 @@ word next to them is the name.
   step's words, keys, card or picture run on under Back / Next, a quiet line stands over them, "↓ More
   below: scroll down" (`player.moreBelow`, `src/scripts/more-below.ts`), and goes once the end is
   in sight: in a column beside the picture a cut line looks like the end of the step (walk round
-  11: lesson 38 ended at a comma at 1366 × 768, the way back unseen under the keys). Not a key, and
+  11: lesson 38 ended at a comma at 1366 × 768, the way back unseen under the keys). The same while
+  the column beside the words (an example chat, a practice box) runs on past the screen's foot
+  (PR 292 review: lesson 6 step 1 at 1366 × 768, its example chat cut mid-list). Not a key, and
   screen readers skip it. A phone fits its first screen itself and is scrolled by habit, so there
   the line is only for a step with the Open key whose line 3, line 4, cookie line or picture waits
   under the keys, wholly or cut, as the step opens (walkthrough round 19: at 360 × 740 lesson 40
   step 3 ended at **Copy**, and the Open key, lines 3 and 4 and the picture they point at waited
-  unseen under the keys; so lessons 8, 11 and 22). It says the shorter "↓ More below"
+  unseen under the keys; so lessons 8, 11 and 22), and for a step whose picture stands under the
+  title, before the words, while the words run on under the keys (PR 292 review: lesson 40 step 4 at
+  320 × 568 showed one line of its action over the keys, the picture looking like the step's end).
+  It says the shorter "↓ More below"
   (`player.moreBelowShort`), one row at 320px, and goes once those parts are scrolled into sight,
   back only at the top again (after **Copy**, which scrolls to them itself, it stays off). The bar grows upwards by it and the keys stay where they are; the
   step fits again for the taller bar, the picture above the words giving way first (down to its
   smallest, in its place), then the head giving way and the step's words and the words to copy
   standing a little closer when it must, and the line covers no key in sight (a key shown whole stays
-  whole; one the keys cut keeps 48px with its words, or goes under the line when it showed less). Where even that leaves no room it stays off (a step with a
+  whole; one the keys cut keeps 48px with its words, or goes wholly under the line when it showed
+  less: the bar grows upwards over it, `--more-cover`, never slicing a key through its words; PR 292
+  review: the Open key's label at 320 × 568; the amber key keeps its top 12px). Where even that leaves no room it stays off (a step with a
   long text). `tests/e2e/open.spec.ts` at 360 × 740, 360 × 640 and 320 × 568 in every language:
   on every Open step line 3 stands whole above the keys, or the line is on.
 - **Back / Next never cut a control in two** (WCAG 2.5.8): a link in the step's text, the come-back
@@ -911,7 +918,13 @@ then amber (amber from the start, following amber skipped the test). Back and Fi
 to the bottom as on a step, and with the page at its top their edge never cuts an answer or a
 zoom key in two: that one waits whole under them (`src/scripts/check-fit.ts`, as `fit.ts` does for
 a step's blocks; text twice as big at 768 and 1024px cut "Liko atverta…" in two, review
-2026-12-24). On a laptop (from 992px) each question stands like a step, its picture left,
+2026-12-24), nor a question's words (its count goes with it; 1366 × 768, PR 292 review). The first
+screen shows the question and at least its first answer: on a phone where they do not fit the gaps
+close first, then the question and the answers take the body's size, 20px (320 × 568, PR 292
+review: lessons 12, 26 and 38 moved the first answer under the keys and left an empty band, a page
+that looked finished). While answers wait under the keys "↓ More below" stands over them as on a
+step (the short words on a phone), and goes once the page is scrolled (`tests/e2e/check.spec.ts`
+at 320 × 568 and 1366 × 768). On a laptop (from 992px) each question stands like a step, its picture left,
 the question and its answers right, with a thin line between questions (without `:has()`, in old
 browsers, one column; `tests/e2e/look.spec.ts`).
 
