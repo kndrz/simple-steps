@@ -37,10 +37,10 @@ uses: [install-app]
 skills: {cancel-subscription: Cancel an app's subscription}
 platforms: [android, iphone]
 short:
-  - On an Android phone, open Play Store, press your picture at the top right, then **Payments & subscriptions**.
+  - On an Android phone, open the Play Store, press your picture at the top right, then **Payments & subscriptions**.
   - On an iPhone, open **Settings**, press your name at the top, then **Subscriptions**.
   - Press the subscription you no longer need, then “Cancel subscription”.
-  - Deleting the app does not cancel it. What you have paid for keeps working until the period ends.
+  - Deleting the app does not cancel the subscription. What you have paid for keeps working until the period ends.
 steps:
   - title: What stops the payments?
     kind: read
@@ -60,10 +60,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open Play Store. At the top right, press your picture (1), then **Payments & subscriptions** (2) and “Subscriptions”.
+    text: Open the Play Store. At the top right, press your picture (1), then **Payments & subscriptions** (2) and “Subscriptions”.
     image:
       src: media/shared/subscriptions/subs-open-android.svg
-      alt: 'Two Android phones. 1: at the top right of Play Store, the round profile picture is outlined. 2: in the menu that opens, the line with a card sign is outlined.'
+      alt: 'Two Android phones. 1: at the top right of the Play Store, the round profile picture is outlined. 2: in the menu that opens, the line with a card sign is outlined.'
       marked: [your picture, Payments & subscriptions]
     tip: A letter instead of a picture? That is your initial. Press it.
   - title: Cancel the subscription
@@ -75,7 +75,7 @@ steps:
       src: media/shared/subscriptions/subs-cancel-android.svg
       alt: 'Two phones. 1: in the list of subscriptions, the first one, with a blue app icon, is outlined. 2: at the bottom of the subscription page, a button is outlined.'
       marked: [Cancel subscription]
-    tip: You see “Resubscribe”? It is already cancelled. Not in the list? You may pay the company directly. Its name is on your bank statement.
+    tip: You see “Resubscribe”? It is already cancelled. Not in the list? You may be paying the company directly; its name is on your bank statement.
   - title: Open your subscriptions
     kind: do
     only: [iphone]
@@ -95,6 +95,6 @@ steps:
     image:
       src: media/shared/subscriptions/subs-cancel-iphone.svg
       alt: 'Two iPhone screens. 1: in the list of subscriptions, the first one, with a blue app icon, is outlined. 2: at the bottom of the subscription page, a red line is outlined.'
-    tip: No such button, and a date in red at the bottom? It is already cancelled. Not in the list? You may pay the company directly.
+    tip: No such button, and a date in red at the bottom? It is already cancelled. Not in the list? You may be paying the company directly.
 ---
 Cancel a free trial at least a day before it ends, or the subscription starts charging by itself.

@@ -17,7 +17,7 @@ check:
     answers:
       - text: I cancel before the 7 days are up.
         right: true
-        why: Cancel in time and you pay nothing. Best at least a day before the end.
+        why: Cancel in time and you pay nothing. It is best to do it at least a day before the end.
       - text: Nothing, it was free.
         why: After 7 days the subscription starts charging by itself. Cancel it in time.
       - text: I delete the app. That is enough.
@@ -30,4 +30,4 @@ check:
       - text: It stops that very minute.
         why: No. You can use the paid period until it ends.
       - text: The money comes back by itself.
-        why: Cancelling does not refund you by itself, but no new charge is taken.
+        why: Cancelling does not refund you, but no new charge is taken.
