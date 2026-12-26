@@ -1,0 +1,30 @@
+# Check yourself for lesson 171 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You call your daughter every day and spend ages finding her in the list. What helps?
+    answers:
+      - text: Mark her with a star in your contacts.
+        right: true
+        why: She'll be first, at the top.
+      - text: Dial the number by hand each time.
+        why: Slower, and easy to get wrong.
+      - text: Write her number down on a slip of paper.
+        why: Paper gets lost. The star is quicker.
+  - question: You starred a neighbour but don't want to any more. What do you do?
+    answers:
+      - text: I delete their contact.
+        why: No need; the number may still be useful.
+      - text: I take the star off the same way.
+        right: true
+        why: The contact stays, just not first.
+      - text: Nothing; the star can't be taken off.
+        why: It can. Press the star again.
+  - question: Where do you find the people you starred?
+    answers:
+      - text: In the Phone app, right at the top.
+        right: true
+        why: They always come first there.
+      - text: In Photos.
+        why: No. They're in the Phone app.
+      - text: Only in the phone's settings, deep in a menu.
+        why: No. They're in the Phone app, in plain sight.
