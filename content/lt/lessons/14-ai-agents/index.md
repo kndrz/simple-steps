@@ -11,7 +11,7 @@
 #   there is nothing to capture.
 id: 14-ai-agents
 status: published
-order: 246
+order: 351
 group: ai
 title: DI agentai – DI, kuris atlieka užduotis už jus
 summary: Kas yra DI agentas, kam jis praverčia ir trys taisyklės, kurios apsaugo jūsų pinigus ir duomenis.

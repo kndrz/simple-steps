@@ -20,7 +20,7 @@
 id: 88-site-notifications
 status: published
 translatedFrom: {lang: lt, source: "bc26114c766f", practice: "586734fc898b"}
-order: 156
+order: 231
 group: safe
 reviewed: 2026-12-25
 unverified: "The Android words come from Chromium's strings and the switches in the list from a review; the computer's Block menu from the pop-ups help; nobody checked them on a real screen"

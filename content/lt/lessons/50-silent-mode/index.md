@@ -11,7 +11,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/silent-*.svg).
 id: 50-silent-mode
 status: published
-order: 42
+order: 63
 group: device
 reviewed: 2026-12-24
 title: Nutildykite telefoną

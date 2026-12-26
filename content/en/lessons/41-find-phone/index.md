@@ -13,7 +13,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/findphone/*.svg).
 id: 41-find-phone
 status: published
-order: 120
+order: 174
 group: device
 reviewed: 2026-12-25
 translatedFrom: {lang: lt, source: "02dc2b592147", practice: "7c7e3ca2956b"}
@@ -47,7 +47,7 @@ steps:
       alt: 'Two phones. 1, the search field at the top of Settings, ringed. 2, the first search result with a location sign, ringed.'
       marked: [magnifying glass]
       unmarked: {Settings: earlier}
-    tip: The search found nothing? On a Samsung, open **Settings**, then **Google**, **All services** and **Find Hub**. On other phones, type “lost” or “find”.
+    tip: The search found nothing? On a Samsung phone, open **Settings**, then **Google**, **All services** and **Find Hub**. On other phones, type “lost” or “find”.
   - title: Turn on phone finding
     kind: do
     only: [android]

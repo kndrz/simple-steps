@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-order: 261
+order: 366
 group: work
 reviewed: 2026-12-24
 title: Mandagus ir greitas atsakymas klientui

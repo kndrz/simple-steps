@@ -22,7 +22,7 @@
 # text-size-before-after.svg: ta pati žinutė mažomis ir didelėmis raidėmis (raidės – juostelės).
 id: 27-bigger-text
 status: published
-order: 33
+order: 48
 group: device
 reviewed: 2026-12-24
 title: Padidinkite raides telefone

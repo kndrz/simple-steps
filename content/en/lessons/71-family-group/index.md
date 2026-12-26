@@ -12,8 +12,8 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/group-*.svg).
 id: 71-family-group
 status: published
-translatedFrom: {lang: lt, source: "d4a9da2d626f", practice: "f79ddfb447f7"}
-order: 84
+translatedFrom: {lang: lt, source: "e5e2e4ff9ad6", practice: "cd2400c446ad"}
+order: 120
 group: device
 reviewed: 2026-12-25
 unverified: "Viber's flow comes from its English help page; no one has seen the words or where the buttons sit on a real phone"

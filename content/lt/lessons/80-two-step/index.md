@@ -15,7 +15,7 @@
 # langeliu, dviem mygtukais (dešinysis mėlynas). Jokių žodžių, tekstas – juostos.
 id: 80-two-step
 status: published
-order: 66
+order: 90
 group: safe
 reviewed: 2026-12-25
 sensitive: true
@@ -33,7 +33,7 @@ short:
   - Atidarykite „Google“ paskyrą ir „Sauga ir prisijungimas“.
   - Pasirinkite „Patvirtinimas dviem veiksmais“ ir paspauskite „Įjungti“.
   - Toliau telefonas klaus, ar tai jūs prisijungiate.
-  - Ne jūs? Spauskite „Ne“ ir pasikeiskite slaptažodį.
+  - Ne jūs? Paspauskite „Ne“ ir pasikeiskite slaptažodį.
 steps:
   - title: Atidarykite saugos nustatymus
     kind: do
@@ -54,11 +54,11 @@ steps:
   - title: Patvirtinkite, kad tai jūs
     kind: do
     away: true
-    text: Kitą kartą, kai jungsitės naujame įrenginyje, telefonas paklaus, ar tai jūs. Perskaitykite, koks įrenginys ir kur (1). Tai jūs? Paspauskite „Taip“ (2).
+    text: Kitą kartą, kai prisijungsite naujame įrenginyje, telefonas paklaus, ar tai jūs. Perskaitykite, koks įrenginys ir kur (1). Tai jūs? Paspauskite „Taip“ (2).
     image:
       src: media/shared/twostep/twostep-prompt.svg
       alt: 'Telefonas su klausimu. 1 – apibrėžtas langelis su įrenginiu ir vieta. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
     tip: Telefonas rodo kelis skaičius? Paspauskite tą, kuris parašytas ekrane, kur prisijungiate.
-    warning: Klausimas atėjo, o jūs nesijungiate? Spauskite „Ne“ ir pasikeiskite slaptažodį. Kodo niekam nesakykite.
+    warning: Klausimas atėjo, o jūs neprisijungiate? Paspauskite „Ne“ ir pasikeiskite slaptažodį. Kodo niekam nesakykite.
 ---
 Slaptažodį galima išvogti, o jūsų telefoną – daug sunkiau. Antras žingsnis tai ir naudoja.

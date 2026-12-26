@@ -16,7 +16,7 @@
 id: 44-scan-qr
 status: published
 translatedFrom: {lang: lt, source: "ad49771b6ca8", practice: "2f9d6adc60b1"}
-order: 141
+order: 201
 group: device
 reviewed: 2026-12-24
 title: Scan a QR code
@@ -29,7 +29,7 @@ uses: [take-photo]
 platforms: [android, iphone]
 short:
   - A QR code is a square of black blocks. It opens a website, so you don't type the address.
-  - Open the app with the camera sign (“Camera”) and aim it at the code. No need to take a photo.
+  - Open the app with the camera icon (“Camera”) and aim it at the code. No need to take a photo.
   - A link with an address shows on the screen. Read it, and only then press it.
   - A code on a parking meter asks you to pay? Pay at the machine or in the official app.
 steps:
@@ -46,7 +46,7 @@ steps:
     text: |
       When a link shows, don't press it yet: read the address first, then come back here.
 
-      Open the app with the camera sign (“Camera”). Find a QR code on a package, a receipt or a poster. Aim the phone at it so the whole code shows on the screen (1). No need to take a photo.
+      Open the app with the camera icon (“Camera”). Find a QR code on a package, a receipt or a poster. Aim the phone at it so the whole code shows on the screen (1). No need to take a photo.
     image:
       src: media/shared/qr/qr-point.svg
       marked: [code]
@@ -60,6 +60,6 @@ steps:
     image:
       src: media/shared/qr/qr-link.svg
       alt: 'The phone camera shows a QR code with a link under it: a globe sign and the address example.com. On the right, the link enlarged and ringed (1).'
-    warning: Scammers can stick their own code on a parking meter. The page asks for your card? Type nothing. Pay at the machine or in the official app.
+    warning: Scammers can stick their own code on a parking meter. The page asks for your card? Don't type anything. Pay at the machine or in the official app.
 ---
 Next time you'll open a menu, a ticket or instructions in a moment. Just always read the address first.

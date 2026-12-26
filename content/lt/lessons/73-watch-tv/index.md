@@ -9,7 +9,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/tv/*.svg); puslapiai be įrenginio rėmo, kad tiktų telefonui ir kompiuteriui.
 id: 73-watch-tv
 status: published
-order: 189
+order: 291
 group: services
 reviewed: 2026-12-25
 unverified: "Svetainė skaityta tik kaip tekstas: kaip atrodo paieška, grotuvas ir ankstesnių dienų programa, tikrame ekrane niekas nematė"
@@ -44,13 +44,13 @@ steps:
     image:
       src: media/shared/tv/tv-play.svg
       alt: 'Du svetainės ekranai. 1 – ant tamsaus paveikslėlio apibrėžtas baltas apskritimas su trikampiu. 2 – po vaizdu dešinėje apibrėžtas keturių kampų ženklas.'
-    tip: Grįžti atgal padės tie patys kampai. Telefone vaizdas dar didesnis, jį pasukus gulsčiai.
+    tip: Grįžti atgal padės tie patys kampai. Pasukite telefoną gulsčiai – vaizdas bus dar didesnis.
   - title: Praleidote? Ieškokite pagal dieną
     kind: do
     text: Neprisimenate pavadinimo? Viršuje paspauskite meniu (1) ir atidarykite laidų programą. Pasirinkite dieną (2) ir paspauskite laidą jos laiku (3).
     image:
       src: media/shared/tv/tv-schedule.svg
       alt: 'Svetainės programa. 1 – viršuje apibrėžtas meniu ženklas, trys brūkšneliai. 2 – dienų eilutėje apibrėžta antroji, mėlyna diena. 3 – sąraše apibrėžta laida su trikampiu.'
-    tip: LRT svetainėje programa meniu vadinasi „Programa“. Ne kiekviena laida lieka svetainėje – kai kurias galima žiūrėti tik tiesiogiai.
+    tip: LRT svetainės meniu ji vadinasi „Programa“. Ne kiekviena laida lieka svetainėje – kai kurias galima žiūrėti tik tiesiogiai.
 ---
 Svetainė nemokama. Jei kas nors prašo kortelės „laidai pažiūrėti“, tai ne transliuotojas.

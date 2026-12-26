@@ -14,7 +14,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/restart/*.svg).
 id: 56-restart-phone
 status: published
-order: 105
+order: 153
 group: device
 reviewed: 2026-12-25
 translatedFrom: {lang: lt, source: "3cc077b03826", practice: "b994f2625031"}
@@ -29,7 +29,7 @@ platforms: [android, iphone]
 short:
   - A restart clears a lot of trouble. Your photos, messages and apps stay.
   - On Android, hold the side button (often with a volume button) and press **Restart**.
-  - On an iPhone, hold the side and a volume button, let go at the slider and drag it. Half a minute later, hold the side button.
+  - On an iPhone, hold the side button and a volume button. When the slider appears, let go of the buttons and drag the slider. Half a minute later, hold the side button.
   - After the restart the phone asks for your code, so have it ready.
 steps:
   - title: Why bother

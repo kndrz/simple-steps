@@ -23,7 +23,7 @@
 id: 07-family-message
 status: published
 translatedFrom: {lang: lt, source: "609482de9dbf", practice: "e9e117697d12"}
-order: 252
+order: 357
 group: talk
 reviewed: 2026-12-24
 title: A message to family, with AI's help
@@ -78,7 +78,7 @@ steps:
       src: media/shared/chatgpt/paste-devices.svg
       alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
       marked: [Paste, Ctrl, V]
-    tip: 'On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).'
+    tip: 'On a phone, hold your finger on the box: a small menu appears; press **Paste** there. On a computer, click the box, then press Ctrl and V (on a Mac, Cmd and V).'
   - title: Now, a message of yours
     kind: do
     text: |
@@ -96,7 +96,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: a row of small signs under the answer. The first one, two sheets, is ringed.'
-    tip: 'If the answer is in a frame, the frame has two sheets at its top too: either works. To paste on a phone, hold your finger in the message box and press **Paste**. On a computer, click the box, then Ctrl and V.'
+    tip: 'If the answer is in a frame, the frame has two sheets at its top too: either works. To paste on a phone, hold your finger on the message box and press **Paste**. On a computer, click the box, then press Ctrl and V.'
 ---
 A greeting, a thank-you or a message of sympathy. AI writes the first version, and you add your own words.
 

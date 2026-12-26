@@ -3,7 +3,7 @@ id: 03-passwords
 status: published
 unverified: "step 3 follows Google's help page (answer 41078, read 2026-12-20): nobody saw the password page and its Change Password button signed in. Signed out, step 3's address opens Google's sign-in page (read 2026-12-24)"
 translatedFrom: {lang: lt, source: "c3e1aa6540f0", practice: "f09fa310e568"}
-order: 60
+order: 84
 group: safe
 reviewed: 2026-12-24
 title: Safe passwords
@@ -63,17 +63,17 @@ steps:
     image:
       src: media/shared/safety/password-notebook.svg
       alt: On the left a note with a password is stuck to the screen, which is the wrong way. On the right a notebook with passwords is kept at home.
-    tip: Do not use the words of the example, make up your own. Your phone offers to remember the password? On your own phone, locked with a code or a fingerprint, you can say yes.
+    tip: 'Do not use the words of the example: make up your own. Your phone offers to remember the password? On your own phone, locked with a code or a fingerprint, you can say yes.'
   - title: Change your email password
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      The key below opens the password change for Gmail. If your email is with another service, change the password in its settings.
+      The button below opens the Gmail password page. If your email is with another service, change the password in its settings.
     there: There, sign in, type the password you made up in both boxes and press **Change Password**.
     image:
       src: media/shared/safety/password-page.svg
       alt: A computer and a phone at myaccount.google.com, its password page. Two fields for the new password, and under them the button, circled on both.
       marked: [Change Password]
-    tip: You still sign in with your old password. In another email service, the password is in the settings, under security. Someone knows your bank password or code? Call your bank.
+    tip: 'That page asks you to sign in first: use your current password. In another email service, the password is in the settings, under security. Someone knows your bank password or code? Call your bank.'
 ---
 After this lesson you will have a strong email password and know where to keep it.

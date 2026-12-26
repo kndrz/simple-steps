@@ -15,7 +15,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/lock/).
 id: 49-screen-lock
 status: published
-order: 90
+order: 129
 group: device
 reviewed: 2026-12-24
 translatedFrom: {lang: lt, source: "246ad2ffcfdc", practice: "84c191072595"}
@@ -35,7 +35,7 @@ short:
 steps:
   - title: Which code works
     kind: read
-    text: The code should be hard for anyone else to guess. A birth year, 123456 and other dates that matter to you are the first codes anyone tries.
+    text: The code should be hard for anyone else to guess. A birth year, other dates that matter to you and 123456 are the first codes anyone tries.
     compare:
       - text: 123456 or 111111
         why: Guessed in a few seconds.
@@ -62,7 +62,7 @@ steps:
     only: [android]
     away: true
     sensitive: true
-    text: First write the code down on a slip of paper. If you forget it, the phone would have to be erased with all your photos. Press **PIN** (1). Type 6 digits (2) and press the button at the bottom right (3). Type them again and press it again.
+    text: First write the code down on a slip of paper. If you forget it, the phone has to be erased, with all your photos. Press **PIN** (1). Type 6 digits (2) and press the button at the bottom right (3). Type them again and press it again.
     image:
       src: media/shared/lock/lock-pin-android.svg
       alt: 'Two phones. 1: in the list of lock types, the line with the numbers 123, circled. 2: on the next screen, six dots above the number keys, circled. 3: the blue button at the bottom right, circled.'
@@ -85,7 +85,7 @@ steps:
     only: [iphone]
     away: true
     sensitive: true
-    text: First write the code down. If you forget it, the phone would have to be erased with all your photos. Type 6 digits (1), and type them again when the phone asks. Asked for your Apple Account password? Type it in; that's normal.
+    text: First write the code down. If you forget it, the phone has to be erased, with all your photos. Type 6 digits (1), and type them again when the phone asks. Asked for your Apple Account password? Type it in; that's normal.
     image:
       src: media/shared/lock/lock-pin-iphone.svg
       alt: 'An iPhone screen with the number keypad at the bottom. 1: six circles, two already filled, circled.'

@@ -13,7 +13,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/email/email-*.svg).
 id: 51-send-attachment
 status: published
-order: 69
+order: 93
 group: internet
 reviewed: 2026-12-25
 title: Nusiųskite dokumentą el. paštu
@@ -55,7 +55,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://mail.google.com, name: Gmail}
-    text: Pirmą laišką siųsite sau.
+    text: Pirmą laišką iš „Gmail“ siųsite sau.
     there: Ten spustelėkite **Sukurti** (1). Eilutėje „Kam“ įrašykite savo el. pašto adresą, eilutėje „Tema“ – „Bandymas“.
     image:
       src: media/shared/email/email-compose-computer.svg
@@ -75,7 +75,6 @@ steps:
   - title: Pridėkite nuotrauką
     kind: do
     only: [windows, mac, chromebook]
-    away: none
     text: Laiško apačioje spustelėkite sąvaržėlę **Pridėti** (1). Dukart spustelėkite bet kurią nuotrauką ar failą.
     image:
       src: media/shared/email/email-attach-computer.svg
@@ -98,7 +97,6 @@ steps:
   - title: Išsiųskite ir patikrinkite
     kind: do
     only: [windows, mac, chromebook]
-    away: none
     text: |
       Pažiūrėkite, ar laiško apačioje matyti failo pavadinimas – tai priedas. Tada spustelėkite **Siųsti** (1).
 
@@ -124,7 +122,6 @@ steps:
   - title: Dabar – tikras dokumentas
     kind: do
     only: [windows, mac, chromebook]
-    away: none
     text: |
       Ką reikia nusiųsti: sąskaitą, prašymą, nuotrauką? Darykite tą patį, tik eilutėje „Kam“ įrašykite to žmogaus adresą. Eilutėje „Tema“ parašykite, kas tai, pavyzdžiui, „Sąskaita“.
 

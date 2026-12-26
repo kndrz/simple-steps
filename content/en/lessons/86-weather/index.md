@@ -11,8 +11,8 @@
 # rain signs and blue numbers under them, an arrow to the right. No words, every text is a bar.
 id: 86-weather
 status: published
-translatedFrom: {lang: lt, source: "e9d9a1f50c12", practice: "4c713ca97424"}
-order: 51
+translatedFrom: {lang: lt, source: "f98870dd7c3f", practice: "4c713ca97424"}
+order: 72
 group: life
 reviewed: 2026-12-25
 unverified: "The search's forecast card is drawn in general; nobody checked its layout on a real phone"

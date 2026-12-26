@@ -2,7 +2,7 @@
 id: 10-client-reply
 status: published
 translatedFrom: {lang: lt, source: "cf2996d09c7d", practice: "c22416c7a554"}
-order: 261
+order: 366
 group: work
 reviewed: 2026-12-24
 title: Reply to a client politely and fast

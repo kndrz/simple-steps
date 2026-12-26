@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-order: 225
+order: 327
 group: safe
 reviewed: 2026-12-23
 title: 'Ar tai sukčiai? Paklauskite DI'

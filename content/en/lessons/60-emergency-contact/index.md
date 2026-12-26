@@ -14,9 +14,9 @@
 # Pictures: wordless drawings shared by every language (media/shared/emergency/*.svg).
 id: 60-emergency-contact
 status: published
-translatedFrom: {lang: lt, source: "d6f184206c7d", practice: "a594407b0ce0"}
+translatedFrom: {lang: lt, source: "d6f184206c7d", practice: "de18b62d0929"}
 unverified: the phone menu names come from help pages, not from a real screen
-order: 117
+order: 168
 group: safe
 reviewed: 2026-12-25
 title: A close person’s number on the locked screen

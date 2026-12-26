@@ -14,7 +14,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/loc-*.svg).
 id: 72-share-location
 status: published
-order: 87
+order: 126
 group: device
 reviewed: 2026-12-25
 unverified: "Žodžiai paimti iš lietuviškų Google ir Apple pagalbos puslapių; mygtukų vietos tikrame telefone niekas nematė"

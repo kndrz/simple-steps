@@ -17,7 +17,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/qr/*.svg); adresas example.com – pavyzdys.
 id: 44-scan-qr
 status: published
-order: 141
+order: 201
 group: device
 reviewed: 2026-12-24
 title: Nuskaitykite QR kodą

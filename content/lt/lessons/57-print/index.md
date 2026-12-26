@@ -13,7 +13,7 @@
 id: 57-print
 status: published
 unverified: "„Spausdinti“, „Išsaugoti“ ir „Išsaugoti kaip PDF“ sutikrinti su „Chrome“ pagalba lietuviškai (2026-12-25); „Puslapiai“, „Visi“ ir „Atšaukti“ dar nepatvirtinti; nuo tikro ekrano niekas neperskaitė"
-order: 162
+order: 258
 group: device
 reviewed: 2026-12-25
 title: Atsispausdinkite dokumentą

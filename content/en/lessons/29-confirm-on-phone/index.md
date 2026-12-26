@@ -24,7 +24,7 @@
 #   its 2 (the second code) unsaid, and it does not mark the key that cancels.
 # - 2026-12-24, after the pre-merge walk: step 3 has no warning; Cancel is in its text, before the first code, not
 #   after it: "They match: the first code. They differ, or you started nothing: Cancel" (smart-id.com: cancel the
-#   request, above). The text says to type what the bank asks for; the tip, that a user ID or personal number may be
+#   request, above). The text says to type what the bank asks for; the tip, that a user ID or an ID number may be
 #   typed only on the bank's real page or app (a bank's login asks for them before the code: the walk's finding).
 # The screen is drawn after the picture on smart-id.com: the service's name on top, a line that says what you
 # confirm, the circles of the code, round keys, the key that cancels at the bottom left. The codes 4827 and 7391 are
@@ -38,7 +38,7 @@ id: 29-confirm-on-phone
 status: published
 translatedFrom: {lang: lt, source: "664b8d286a3f", practice: "65c46b3a9119"}
 countryChecked: [title, summary, short 1, short 4, step 3 tip]
-order: 168
+order: 267
 group: services
 reviewed: 2026-12-24
 title: Log in to your bank with your sign-in app
@@ -102,6 +102,6 @@ steps:
       src: media/shared/services/code-first.svg
       alt: A phone with the screen for a code, its lower part enlarged. At the top, four circles for the code are circled and marked 1. At the bottom left, the key that cancels is circled and marked 2.
       marked: [Cancel]
-    tip: Some services show three codes. Press the one you see on the bank's page. A code typed wrong several times is locked for a while. The bank asks for a user ID or personal number? You may type it, but only on the bank's real page or app.
+    tip: Some services show three codes. Press the one you see on the bank's page. A code typed wrong several times is locked for a while. The bank asks for a user ID or an ID number? You may type it, but only on the bank's real page or app.
 ---
 This lesson needs the app you confirm a login with on your phone. No such app yet? Your bank helps you set it up.

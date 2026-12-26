@@ -38,7 +38,7 @@
 # bankas juos rašo savaip. Kodai 4827 ir 7391 išgalvoti. Piešinys be žodžių (media/shared/services/).
 id: 29-confirm-on-phone
 status: published
-order: 168
+order: 267
 group: services
 reviewed: 2026-12-24
 title: 'Prisijunkite prie banko su „Smart-ID“'

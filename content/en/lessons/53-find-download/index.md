@@ -14,7 +14,7 @@ id: 53-find-download
 status: published
 translatedFrom: {lang: lt, source: "217d148f8c22", practice: "572cfc5ad3e9"}
 unverified: the app and folder names come from help pages, not from a real screen
-order: 150
+order: 222
 group: device
 reviewed: 2026-12-25
 title: Find a downloaded file
@@ -54,7 +54,7 @@ steps:
       src: media/shared/files/open-files-windows.svg
       alt: 'A computer screen. 1: in the bar at the bottom, the yellow folder, circled. Above, it is shown bigger.'
       marked: [File Explorer]
-    tip: No folder? Press the key with the Windows logo and the letter E together.
+    tip: No folder? Press the Windows key and E together.
   - title: Open the file window
     kind: do
     only: [mac]
@@ -164,7 +164,7 @@ steps:
       src: media/shared/files/open-file-computer.svg
       alt: 'A file window on a computer. 1: on the right, the first line of the list, circled.'
     tip: Lots of files? In the search box at the top right, type part of the name.
-    warning: A file you did not download and do not know? Do not open it. Click it and press the Command and Delete keys together.
+    warning: A file you did not download and do not know? Do not open it. Click it and press Command and Delete together.
   - title: Open the file
     kind: do
     only: [chromebook]
@@ -174,7 +174,7 @@ steps:
       src: media/shared/files/open-file-computer.svg
       alt: 'A file window on a computer. 1: on the right, the first line of the list, circled.'
     tip: Lots of files? In the search box at the top right, type part of the name.
-    warning: A file you did not download and do not know? Do not open it. Click it, then the bin at the top.
+    warning: A file you did not download and do not know? Do not open it. Click it, then click the bin at the top.
   - title: Open the file
     kind: do
     only: [android]

@@ -7,8 +7,8 @@
 # Pictures: drawings without words, shared by every language (media/shared/topup/*.svg); amounts are plain numbers. Pages without a device frame, so they fit a phone and a computer.
 id: 74-top-up
 status: published
-translatedFrom: {lang: lt, source: "672b62afd9df", practice: "fd53342988f7"}
-order: 177
+translatedFrom: {lang: lt, source: "6ef58f46ab08", practice: "3ff3acd83cf4"}
+order: 276
 group: services
 reviewed: 2026-12-25
 unverified: "No one has seen a provider's top-up page on a real screen: the key, the form and the choice of bank are drawn in general"

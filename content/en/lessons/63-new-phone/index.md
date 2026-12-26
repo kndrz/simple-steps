@@ -17,7 +17,7 @@ status: published
 countryChecked: [step 7 warning]
 translatedFrom: {lang: lt, source: "c7967255eb3b", practice: "82f612e69d62"}
 unverified: the phone words come from help pages, not from a real screen
-order: 126
+order: 180
 group: device
 reviewed: 2026-12-25
 title: Move to a new phone
@@ -76,7 +76,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: A window pops up on the old one. Press **Next** and check that the codes on both match. Then **Copy** (1). Asked what to copy? Leave everything ticked and go on. Wait until it is done, the phones side by side, on the charger.
+    text: A window pops up on the old one. Press **Next** and check that the codes on both match. Then press **Copy** (1). Asked what to copy? Leave everything ticked and go on. Wait until it is done, with the phones side by side on the charger.
     image:
       src: media/shared/new-phone/android-copy.svg
       alt: 'The old phone with a window popped up at the bottom. 1: the yellow button at the bottom right, circled.'
@@ -87,7 +87,7 @@ steps:
     kind: do
     only: [iphone]
     away: none
-    text: On the new one, choose to move straight from the old iPhone (1). Wait until it is done, the phones side by side, on the charger.
+    text: On the new one, choose to move straight from the old iPhone (1). Wait until it is done, with the phones side by side on the charger.
     image:
       src: media/shared/new-phone/iphone-choose.svg
       alt: 'A window on the new iPhone with two choices. 1: the top one, with an arrow, circled.'

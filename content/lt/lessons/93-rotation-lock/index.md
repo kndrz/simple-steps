@@ -16,7 +16,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/rotate/).
 id: 93-rotation-lock
 status: published
-order: 36
+order: 54
 group: device
 reviewed: 2026-12-26
 unverified: "„Android“ mygtuko vardas – iš „Samsung“ pagalbos; kituose telefonuose jo niekas nepatikrino"

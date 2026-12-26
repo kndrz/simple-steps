@@ -2,7 +2,7 @@
 id: 08-part-photo
 status: published
 translatedFrom: {lang: lt, source: "18689650684b", practice: "7a3703efae2f"}
-order: 255
+order: 360
 group: work
 reviewed: 2026-12-24
 title: Broken? Show AI a photo

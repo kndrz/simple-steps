@@ -13,7 +13,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/alarm-*.svg).
 id: 45-set-alarm
 status: published
-order: 93
+order: 132
 group: device
 reviewed: 2026-12-24
 title: Nustatykite žadintuvą telefone

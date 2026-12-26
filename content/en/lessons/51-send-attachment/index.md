@@ -13,8 +13,8 @@
 # Pictures: wordless drawings shared by every language (media/shared/email/email-*.svg).
 id: 51-send-attachment
 status: published
-translatedFrom: {lang: lt, source: "408fec30ca79", practice: "cc42c42d6e6e"}
-order: 69
+translatedFrom: {lang: lt, source: "8e0ac3b9fa7f", practice: "cc42c42d6e6e"}
+order: 93
 group: internet
 reviewed: 2026-12-25
 title: Send a document by email
@@ -51,18 +51,18 @@ steps:
       src: media/shared/email/email-compose-phone.svg
       alt: 'A list of emails on a phone. 1: the key with a pencil at the bottom right, circled. On the right it is shown bigger.'
       marked: [Compose]
-    tip: Another email app? Look for a pencil or a “New message” key.
+    tip: Another email app? Look for a pencil or a “New message” button.
   - title: Start an email to yourself
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://mail.google.com, name: Gmail}
-    text: The first email goes to yourself.
+    text: You'll send the first email from Gmail to yourself.
     there: There, click **Compose** (1). In the “To” line, type your own email address; in the “Subject” line, “Test”.
     image:
       src: media/shared/email/email-compose-computer.svg
       alt: 'Email in a browser on a computer. 1: the key with a pencil at the top left, circled.'
       marked: [Compose]
-    tip: Another email app? Look for a pencil or a “New message” key.
+    tip: Another email app? Look for a pencil or a “New message” button.
   - title: Attach a photo
     kind: do
     only: [android, iphone]
@@ -76,7 +76,6 @@ steps:
   - title: Attach a photo
     kind: do
     only: [windows, mac, chromebook]
-    away: none
     text: At the bottom of the email, click the paper clip, **Attach** (1). Double-click any photo or file.
     image:
       src: media/shared/email/email-attach-computer.svg
@@ -99,7 +98,6 @@ steps:
   - title: Send it and check
     kind: do
     only: [windows, mac, chromebook]
-    away: none
     text: |
       Check that the file name shows at the bottom of the email: that is the attachment. Then click **Send** (1).
 
@@ -125,7 +123,6 @@ steps:
   - title: Now a real document
     kind: do
     only: [windows, mac, chromebook]
-    away: none
     text: |
       Send your bill, form or photo the same way, with their address in the “To” line. In the “Subject” line, say what it is, for example “Bill”.
 

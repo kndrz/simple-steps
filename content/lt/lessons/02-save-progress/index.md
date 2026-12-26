@@ -6,7 +6,7 @@
 # While it is off, the site shows the short version only.
 id: 02-save-progress
 status: published
-order: 57
+order: 81
 group: internet
 title: Kaip tęsti kitame telefone ar kompiuteryje
 summary: Prisijungsite 6 skaitmenų kodu iš el. laiško – be slaptažodžio. Baigtos pamokos atsiras ir ten.
@@ -93,7 +93,7 @@ steps:
         - Atrakinti ją galite tik jūs, todėl bilietas įrodo, kad tai jūs.
         - Jis galioja kelias minutes. Kas jį turi, tas įeina jūsų vardu.
     warning: Kodą įrašykite tik šioje svetainėje ir niekam jo nesakykite.
-  - title: Įveskite kodą
+  - title: Įrašykite kodą
     kind: do
     sensitive: true
     text: |
@@ -102,7 +102,7 @@ steps:
       Paspauskite **Tikrinti kodą**. Pamatysite užrašą „Atlikta. Jūsų pažanga išsaugota.“
     image:
       src: media/lt/02-save-progress/6.webp
-      alt: Puslapis „Įveskite kodą iš laiško“. Laukelyje įrašyti 6 skaičiai. Rodyklė rodo į mygtuką „Tikrinti kodą“.
+      alt: Puslapis „Įrašykite kodą iš laiško“. Laukelyje įrašyti 6 skaičiai. Rodyklė rodo į mygtuką „Tikrinti kodą“.
       marked: [Kodas iš laiško (6 skaičiai), Tikrinti kodą]
     tip: Laiško vis nėra? Paspauskite **Atsiųsti naują kodą**.
   - title: Tęskite kitame įrenginyje

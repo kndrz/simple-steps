@@ -9,8 +9,8 @@
 # media/shared/basics/photo-zoom.svg).
 id: 68-magnifier
 status: published
-translatedFrom: {lang: lt, source: "ef19f74421cd", practice: "bd1246f2232f"}
-order: 114
+translatedFrom: {lang: lt, source: "1f8ab2a48a0f", practice: "f705fb80e5e8"}
+order: 162
 group: device
 reviewed: 2026-12-25
 title: Read small print with your phone
@@ -30,7 +30,7 @@ short:
 steps:
   - title: Your phone is a magnifying glass
     kind: read
-    text: Small print on a medicine box, a receipt or an appliance label? Your phone's camera makes it bigger. You need no new app.
+    text: Small print on a medicine box, a receipt or an appliance label? Your phone's camera makes it bigger. You don't need a new app.
     image:
       src: media/shared/magnify/magnify-idea.svg
       alt: On the left, a box with small lines, one spot outlined. An arrow leads to a phone showing the same lines big.

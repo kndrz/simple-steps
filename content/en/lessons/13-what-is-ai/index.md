@@ -36,7 +36,7 @@
 id: 13-what-is-ai
 status: published
 translatedFrom: {lang: lt, source: "b9e0cfb09466", practice: "a7c9698eb8cd"}
-order: 201
+order: 303
 group: ai
 title: How far you can trust AI
 summary: AI sounds sure even when it is wrong. When you can trust it, and what to check.

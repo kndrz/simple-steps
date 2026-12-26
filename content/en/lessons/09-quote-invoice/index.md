@@ -3,7 +3,7 @@ id: 09-quote-invoice
 status: published
 translatedFrom: {lang: lt, source: "db49cf574fc4", practice: "cd33acf36af6"}
 countryChecked: [step 3 tip]
-order: 258
+order: 363
 group: work
 reviewed: 2026-12-24
 title: A price quote from your notes
@@ -83,7 +83,7 @@ steps:
       src: media/shared/chatgpt/paste-devices.svg
       alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
       marked: [Paste, Ctrl, V]
-    tip: 'On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).'
+    tip: 'On a phone, hold your finger on the box: a small menu appears; press **Paste** there. On a computer, click the box, then press Ctrl and V (on a Mac, Cmd and V).'
   - title: Now, a quote of yours
     kind: do
     text: |

@@ -2,7 +2,7 @@
 id: 31-take-screenshot
 status: published
 translatedFrom: {lang: lt, source: "1365dcf51c5e", practice: "6f1d72f60513"}
-order: 27
+order: 39
 group: device
 reviewed: 2026-12-23
 title: Take a screenshot

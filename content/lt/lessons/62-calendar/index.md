@@ -14,7 +14,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/calendar/*.svg).
 id: 62-calendar
 status: published
-order: 96
+order: 138
 group: device
 reviewed: 2026-12-25
 title: Įrašykite vizitą į telefono kalendorių

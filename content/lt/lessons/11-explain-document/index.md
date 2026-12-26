@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-order: 264
+order: 369
 group: work
 reviewed: 2026-12-24
 title: Prieš pasirašydami sutartį paklauskite DI

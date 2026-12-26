@@ -32,9 +32,9 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "daab2ea6a609", practice: "30b21a9ca9ec"}
+translatedFrom: {lang: lt, source: "134c35c03c2a", practice: "30b21a9ca9ec"}
 countryChecked: [short 1, step 1 tip, step 2 tip]
-order: 267
+order: 372
 group: safe
 reviewed: 2026-12-20
 unverified: "steps 9 and 10 follow Microsoft's and Google's help pages and Chrome's string files (read 2026-12-20), not a real screen. Still to see: Edge's Copilot and AI section and its first switch, Chrome's AI innovations page and the Gemini in Chrome switch"
@@ -89,7 +89,7 @@ steps:
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'The browser with an article and the AI panel. 1: the star button at the top right, circled. 2: the field at the bottom of the panel, with a question. 3: the round arrow button next to it, circled.'
-    tip: 'Some countries do not have the AI button yet. It asks you to sign in? Press **Continue**. Copilot works only in an Edge signed in to a Microsoft account. Gemini works only in a Chrome signed in to Google. You need no account for the rest of this lesson. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it.'
+    tip: 'Some countries do not have the AI button yet. It asks you to sign in? Press **Continue**. Copilot works only in an Edge signed in to a Microsoft account. Gemini works only in a Chrome signed in to Google. You don''t need an account for the rest of this lesson. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it.'
   - title: What it can see
     kind: read
     text: |
@@ -164,7 +164,7 @@ steps:
     kind: do
     away: browser
     text: |
-      In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). Switch off **Allow Copilot to read context clues on the web** (4). Back to this lesson: press its tab at the top of the window.
+      In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). Switch off **Allow Copilot to read context clues on the web** (4). To come back to this lesson, press its tab at the top.
 
       Not using Edge? Press **Continue**.
     image:
@@ -176,7 +176,7 @@ steps:
     kind: do
     away: browser
     text: |
-      Press the three dots (1), then **Settings** (2). On the left, open the line with the word AI, now **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5). Back to this lesson: press its tab at the top of the window.
+      Press the three dots (1), then **Settings** (2). On the left, open the line with the word AI, now **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5). To come back to this lesson, press its tab at the top.
 
       Not Chrome, or no such line? Press **Continue**.
     image:
@@ -195,7 +195,7 @@ steps:
     image:
       src: media/shared/browser/store-maker.svg
       alt: The page of one extension in the store. Under its name, the line with the maker and a small tick badge is circled.
-    tip: Check an extension as in [the lesson about extensions](lesson:20-browser-extensions). Start from the website of the company and read what it asks for. You have stopped using an AI extension? Remove it. [Step 8 of the extensions lesson](lesson:20-browser-extensions/8) shows how.
+    tip: 'Install only from the company''s website or the Chrome Web Store. If it asks to read and change all your data on all websites and you don''t see why, press **Cancel**. You have stopped using an AI extension? Remove it: [step 3 of the extensions lesson](lesson:20-browser-extensions/3) shows how.'
 ---
 Chrome, Edge and other browsers now come with AI. It can explain the page you are reading. Some of it can even click for you.
 

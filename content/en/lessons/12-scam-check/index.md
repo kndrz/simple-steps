@@ -3,7 +3,7 @@ id: 12-scam-check
 status: published
 translatedFrom: {lang: lt, source: "723bc7877247", practice: "0e321cbe32b9"}
 countryChecked: [step 7 warning, step 7 tip]
-order: 225
+order: 327
 group: safe
 reviewed: 2026-12-23
 title: 'Is it a scam? Ask AI'
@@ -23,7 +23,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 #   clipboard, so the question is typed, not copied: copying it would replace the screenshot.
 # Pictures of the AI app are drawings of ChatGPT in a phone's and a computer's browser (public/media/shared/chatgpt/).
 short:
-  - Got a strange message? Press nothing in it.
+  - Got a strange message? Do not press anything in it.
   - 'Press **Open chatgpt.com** below. Paste the message or a screenshot of it and ask: “Is this a scam?”'
   - 'Does it ask for money? Call your bank or the company yourself before you pay.'
 open: https://chatgpt.com
@@ -64,7 +64,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       First try it with the sample message. AI tells you if it is a scam, and why.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    there: There, hold your finger on the box, press **Paste**, then press the arrow.
     prompt: |
       I got this message. Is it a scam?
       “Your parcel is waiting. Pay 1.99 today or it goes back: parcels.example”
@@ -79,7 +79,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       First try it with the sample message. AI tells you if it is a scam, and why.
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then the arrow.
+    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then press the arrow.
     prompt: |
       I got this message. Is it a scam?
       “Your parcel is waiting. Pay 1.99 today or it goes back: parcels.example”
@@ -93,7 +93,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Take a screenshot of a strange message, with no codes or passwords. No such message? Skip this step.
     prompt: Is this a scam? What looks off, and what should I do?
-    there: There, press **+** (1), **Photos** (2) and the screenshot. Paste the question, then the arrow.
+    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Paste the question, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
@@ -107,7 +107,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Take a screenshot of a strange message, with no codes or passwords. No such message? Skip this step.
     prompt: Is this a scam? What looks off, and what should I do?
-    there: There, press **+** (1), **Photo Library** (2), the screenshot. Paste the question, then the arrow.
+    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Paste the question, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
@@ -123,7 +123,7 @@ steps:
       Find a strange email or message and take a screenshot. Do not send codes or passwords.
 
       No such message right now? Skip this step.
-    there: There, paste the screenshot, type **Is this a scam?** (1), then the arrow (2).
+    there: There, paste the screenshot, type **Is this a scam?** (1), then press the arrow (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send key with an arrow (2).'

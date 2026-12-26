@@ -7,8 +7,8 @@
 # Pictures: drawings without words, shared by every language (media/shared/reset/*.svg); the code is plain digits. Pages without a device frame, so they fit a phone and a computer.
 id: 76-reset-password
 status: published
-translatedFrom: {lang: lt, source: "a0fa0cef446c", practice: "3eac2eeb0bd2"}
-order: 63
+translatedFrom: {lang: lt, source: "81ef854b832b", practice: "a9cebe033b32"}
+order: 87
 group: safe
 reviewed: 2026-12-25
 sensitive: true
@@ -54,4 +54,4 @@ steps:
       alt: 'A page of the site. 1, two password boxes with an eye sign, outlined. 2, under them, a key, outlined.'
     tip: The new password is long and different from your others, as in the lesson “Safe passwords”. Write it down somewhere safe.
 ---
-Got a code or a letter you didn't ask for? Press nothing and tell no one the code. A letter says your password was changed, and you didn't change it? Open the site yourself, not through the letter's link, and change it.
+Got a code or a letter you didn't ask for? Don't press anything in it, and tell no one the code. A letter says your password was changed, and you didn't change it? Open the site yourself, not through the letter's link, and change it.

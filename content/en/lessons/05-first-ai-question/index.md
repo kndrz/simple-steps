@@ -18,7 +18,7 @@
 id: 05-first-ai-question
 status: published
 translatedFrom: {lang: lt, source: "550ce06837e4", practice: "ddef0bff3353"}
-order: 204
+order: 306
 group: ai
 reviewed: 2026-12-23
 title: Your first question to AI
@@ -80,7 +80,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       You can use ChatGPT without an account. The answer comes in a few seconds.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    there: There, hold your finger on the box, press **Paste**, then press the arrow.
     prompt: How do I remove limescale from a kettle?
     image:
       src: media/shared/chatgpt/phone-paste.svg

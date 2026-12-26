@@ -12,7 +12,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/notifications/*.svg).
 id: 55-app-notifications
 status: published
-order: 102
+order: 144
 group: device
 reviewed: 2026-12-25
 translatedFrom: {lang: lt, source: "9db8bd231424", practice: "1e6f49f5c3c0"}

@@ -28,7 +28,7 @@
 #   side (public/media/shared/chatgpt/paste-devices.svg).
 id: 13-what-is-ai
 status: published
-order: 201
+order: 303
 group: ai
 title: Kiek galima tikėti DI
 summary: DI atsako užtikrintai, net kai klysta. Kada jam galima tikėti, o ką geriau pasitikrinti.

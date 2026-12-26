@@ -12,7 +12,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/voice-*.svg).
 id: 70-voice-message
 status: published
-order: 75
+order: 102
 group: device
 reviewed: 2026-12-25
 unverified: "Pokalbių programėlių ekranai nubraižyti bendrai, ne pagal vieną programėlę; nė vienos programėlės eiga nematyta tikrame telefone – remiamasi „Viber“ ir „WhatsApp“ pagalbos puslapiais"

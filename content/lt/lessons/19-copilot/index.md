@@ -34,7 +34,7 @@
 id: 19-copilot
 status: published
 unverified: "copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-24); what follows Tęsti naudojant Google or Tolyn, and the chat itself, come from Microsoft's help pages; nobody signed in to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
-order: 219
+order: 321
 group: ai
 title: 'Išbandykite „Copilot“'
 summary: „Copilot“ – bendrovės „Microsoft“ DI programėlė. Prisijunkite su „Google“ ar „Microsoft“ paskyra ir paprašykite parašyti skelbimą.

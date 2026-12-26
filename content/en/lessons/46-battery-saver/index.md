@@ -12,7 +12,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/basics/battery-*.svg).
 id: 46-battery-saver
 status: published
-order: 99
+order: 141
 group: device
 reviewed: 2026-12-24
 translatedFrom: {lang: lt, source: "70293d38d93b", practice: "d4234784e797"}
@@ -26,7 +26,7 @@ skills: {battery-saver: Make the battery last longer}
 platforms: [android, iphone]
 short:
   - On Android, open **Settings**, press the magnifying glass and type “saver” (“power” on Samsung). Open the line it finds and turn on the switch.
-  - On iPhone, open **Settings** › **Battery** (and **Power Mode**, if you see it). Turn on **Low Power Mode**.
+  - On iPhone, open **Settings**, then **Battery** (and **Power Mode**, if you see it). Turn on **Low Power Mode**.
   - Once the phone is charged, you can turn the same switch off.
 steps:
   - title: When it helps

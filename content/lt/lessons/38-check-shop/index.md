@@ -15,7 +15,7 @@
 # 1 ir 2 žingsnių pavyzdys – išgalvota parduotuvė shop.example.
 id: 38-check-shop
 status: published
-order: 234
+order: 336
 group: safe
 reviewed: 2026-12-24
 title: Ar ši internetinė parduotuvė tikra?

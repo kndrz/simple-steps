@@ -7,7 +7,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/reset/*.svg); kodas – tik skaičiai. Puslapiai be įrenginio rėmo, kad tiktų telefonui ir kompiuteriui.
 id: 76-reset-password
 status: published
-order: 63
+order: 87
 group: safe
 reviewed: 2026-12-25
 sensitive: true
@@ -30,7 +30,7 @@ steps:
   - title: Paspauskite nuorodą
     kind: do
     away: true
-    text: Atidarykite svetainės prisijungimo puslapį. Po slaptažodžio laukeliu paspauskite nuorodą, pvz., „Pamiršote slaptažodį?“ (1). Įrašykite el. paštą, kuriuo užsiregistravote (2), ir paspauskite didelį mygtuką.
+    text: Atidarykite svetainės prisijungimo puslapį. Po slaptažodžio laukeliu paspauskite nuorodą, pavyzdžiui, „Pamiršote slaptažodį?“ (1). Įrašykite el. paštą, kuriuo užsiregistravote (2), ir paspauskite didelį mygtuką.
     image:
       src: media/shared/reset/reset-link.svg
       alt: 'Du svetainės ekranai. 1 – prisijungimo puslapyje po slaptažodžio laukeliu apibrėžta nuoroda. 2 – kitame puslapyje apibrėžtas el. pašto laukelis.'

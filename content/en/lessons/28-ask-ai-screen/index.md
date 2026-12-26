@@ -16,7 +16,7 @@
 id: 28-ask-ai-screen
 status: published
 translatedFrom: {lang: lt, source: "d257511364d9", practice: "7aeb4232ff5c"}
-order: 222
+order: 324
 group: ai
 reviewed: 2026-12-24
 title: Stuck on a screen? Show it to AI
@@ -73,7 +73,7 @@ steps:
     text: |
       Do not send a screen with a password or a card number.
     prompt: I want to buy this filter. What do I press? One step at a time.
-    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
+    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Hold your finger on the box, press **Paste**, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
@@ -86,7 +86,7 @@ steps:
     text: |
       Do not send a screen with a password or a card number.
     prompt: I want to buy this filter. What do I press? One step at a time.
-    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
+    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Hold your finger on the box, press **Paste**, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
@@ -97,7 +97,7 @@ steps:
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: 'Click the box, paste the screenshot and type: “I want to buy this filter. What do I press? One step at a time.” Do not send a screen with a password or a card number.'
-    there: 'There, press Ctrl and V (Mac: Cmd and V), type the question (1), press the arrow (2).'
+    there: 'There, press Ctrl and V (Mac: Cmd and V), type the question (1), then press the arrow (2).'
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send button with an arrow (2).'
@@ -133,7 +133,7 @@ steps:
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: 'Find a screen where you''re stuck and take a screenshot. Go back to the ChatGPT tab, paste the screenshot, write what you want to do, and: “What do I press next? Tell me one step at a time.”'
-    there: 'There, press Ctrl and V (Mac: Cmd and V), type the question (1), press the arrow (2).'
+    there: 'There, press Ctrl and V (Mac: Cmd and V), type the question (1), then press the arrow (2).'
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send button with an arrow (2).'

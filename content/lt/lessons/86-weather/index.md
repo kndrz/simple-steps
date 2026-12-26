@@ -10,7 +10,7 @@
 # ženklais ir mėlynais skaičiais po jais, rodyklė į dešinę. Jokių žodžių, tekstas – juostos.
 id: 86-weather
 status: published
-order: 51
+order: 72
 group: life
 reviewed: 2026-12-25
 unverified: "Paieškos prognozės kortelė nubraižyta bendrai; jos išdėstymo tikrame telefone niekas nepatikrino"
@@ -23,7 +23,7 @@ teaches: [weather]
 skills: {weather: Pažiūrėti orų prognozę}
 platforms: [android, iphone]
 short:
-  - Žemiau paspauskite **Atidaryti google.com** ir parašykite „orai“ ir miestą.
+  - Žemiau paspauskite **Atidaryti google.com**, tada parašykite „orai“ ir miestą.
   - Po šiandienos orais paspauskite rytojaus dieną.
   - Slinkite valandas – skaičius su % rodo lietaus tikimybę.
 open: https://www.google.com
@@ -41,7 +41,7 @@ steps:
     image:
       src: media/shared/weather/weather-days.svg
       alt: 'Telefonas su prognoze. 1 – dienų eilėje apibrėžta antroji diena.'
-    tip: „iPhone“ turi ir programą „Orai“ – ten dienos išrikiuotos viena po kitos.
+    tip: „iPhone“ telefone yra ir programėlė „Orai“ – joje dienos išrikiuotos viena po kitos.
   - title: Pažiūrėkite valandas
     kind: do
     text: Valandų eilę (1) slinkite pirštu į kairę. Skaičius su % po valanda – lietaus tikimybė.

@@ -15,7 +15,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/contact-*.svg).
 id: 42-save-contact
 status: published
-order: 15
+order: 18
 group: device
 reviewed: 2026-12-24
 title: Išsaugokite numerį su vardu

@@ -12,7 +12,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/translate/translate-*.svg).
 id: 79-translate-talk
 status: published
-order: 198
+order: 300
 group: talk
 reviewed: 2026-12-25
 unverified: "Žingsniai paimti iš anglų kalbos „Google Translate“ pagalbos puslapio; programėlės lietuviškų žodžių ir jos mygtukų vietos tikrame telefone niekas nepatikrino"
@@ -40,7 +40,7 @@ steps:
     image:
       src: media/shared/translate/translate-open.svg
       alt: 'Telefonas su vertimo programėle. 1 – viršuje apibrėžti du kalbų mygtukai su rodyklėmis tarp jų. 2 – apačioje dešinėje apibrėžtas apvalus mygtukas su dviem žmonėmis.'
-    tip: Klausia, ar leisti naudoti mikrofoną? Paspauskite „Leisti“. Užsienyje, ypač už ES ribų, mobilusis internetas gali brangiai kainuoti – junkitės prie „Wi-Fi“ arba pasitikrinkite savo planą.
+    tip: Klausia, ar leisti naudoti mikrofoną? Paspauskite „Leisti“. Užsienyje, ypač už ES ribų, mobilusis internetas gali brangiai kainuoti – prisijunkite prie „Wi-Fi“ arba pasitikrinkite savo planą.
   - title: Kalbėkite pakaitomis
     kind: do
     away: true
@@ -53,7 +53,7 @@ steps:
   - title: Sustabdykite ir užbaikite
     kind: do
     away: true
-    text: Reikia pauzės? Paspauskite mikrofoną (1) – vertimas sustos, paspaudus dar kartą – tęsis. Baigę viršuje kairėje paspauskite rodyklę atgal (2).
+    text: Reikia pauzės? Paspauskite mikrofoną (1) – vertimas sustos. Paspauskite dar kartą – vertimas tęsis. Baigę viršuje kairėje paspauskite rodyklę atgal (2).
     image:
       src: media/shared/translate/translate-stop.svg
       alt: 'Telefonas su pokalbiu. 1 – apačioje apibrėžtas baltas mikrofonas mėlynu kraštu. 2 – viršuje kairėje apibrėžta rodyklė atgal.'

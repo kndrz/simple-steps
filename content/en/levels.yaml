@@ -21,7 +21,7 @@ levels:
       - Can you type a few words on your device, for example a name into a search box?
   - id: confident
     title: Confident steps
-    summary: Your first questions to AI and how far to trust it, safe browser extensions and buying online.
+    summary: Your first questions to AI and how far to trust it, removing unknown browser extensions and buying online.
     canAlready: You can already read your email and log in to a website.
     ladder: Confident online, new to AI
     questions:

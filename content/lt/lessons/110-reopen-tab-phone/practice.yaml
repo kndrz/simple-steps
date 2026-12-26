@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 110 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Telefone pildėte užsakymą ir netyčia uždarėte skirtuką. Ką darote pirmiausia?
+    answers:
+      - text: Grąžinu uždarytą skirtuką.
+        right: true
+        why: Naršyklė jį prisimena, ir nereikės ieškoti iš naujo.
+      - text: Ieškau parduotuvės iš naujo.
+        why: Galima, bet ilgiau. Pirma bandykite grąžinti skirtuką.
+      - text: Uždarau visą naršyklę.
+        why: Tada dings ir kiti skirtukai. Grąžinkite tik tą vieną.
+  - question: „Chrome“ telefone paspaudėte tris taškus. Kur ieškote uždarytos svetainės?
+    answers:
+      - text: Istorijoje.
+        right: true
+        why: Ten yra visos neseniai atidarytos svetainės.
+      - text: Atsisiuntimuose.
+        why: Ne. Ten – atsisiųsti failai.
+      - text: Nustatymuose.
+        why: Ne. Uždarytos svetainės – istorijoje.
+  - question: Grąžinote skirtuką, bet forma tuščia. Kodėl?
+    answers:
+      - text: Svetainė neįsiminė įrašo.
+        right: true
+        why: Puslapis grįžo, bet įrašytą tekstą kartais tenka parašyti iš naujo.
+      - text: Grąžinote ne tą svetainę.
+        why: Ne. Svetainė ta pati, tik be įrašyto teksto.
+      - text: Telefonas sugedo.
+        why: Ne. Taip būna, kai svetainė neišsaugo formos.

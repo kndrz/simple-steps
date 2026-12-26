@@ -34,7 +34,7 @@
 id: 16-chatgpt
 status: published
 unverified: the first page, the sign-in window and the dictation keys were read live, signed out (2026-12-20 and 2026-12-24); signing in with Google and the side menu's list of chats (step 4) come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
-order: 210
+order: 312
 group: ai
 title: '„ChatGPT“ paskyra ir klausimas balsu'
 summary: Susikurkite nemokamą „ChatGPT“ paskyrą su „Google“, paklauskite balsu ir grįžkite prie pokalbio vėliau.

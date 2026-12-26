@@ -8,7 +8,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/topup/*.svg); sumos – tik skaičiai. Puslapiai be įrenginio rėmo, kad tiktų ir telefonui, ir kompiuteriui.
 id: 74-top-up
 status: published
-order: 177
+order: 276
 group: services
 reviewed: 2026-12-25
 unverified: "Operatorių papildymo puslapių tikrame ekrane niekas nematė: mygtukas, forma ir banko pasirinkimas nubraižyti bendrai"
@@ -45,7 +45,7 @@ steps:
     image:
       src: media/shared/topup/topup-form.svg
       alt: 'Papildymo forma. 1 – apibrėžtas numerio laukelis su telefono ženklu. 2 – trijose sumose 5, 10 ir 20 apibrėžta mėlyna 10. 3 – apačioje apibrėžtas žalias mygtukas.'
-    tip: Pildote kito žmogaus telefoną? Numerį nusikopijuokite iš jo žinutės, ne iš atminties. Pinigus, išsiųstus ne tuo numeriu, atgauti gali nepavykti.
+    tip: Pildote kito žmogaus telefoną? Numerį nusikopijuokite iš jo žinutės, ne iš atminties. Papildžius ne tą numerį, pinigus atgauti gali nepavykti.
   - title: Sumokėkite
     kind: do
     sensitive: true

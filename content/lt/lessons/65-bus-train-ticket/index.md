@@ -14,7 +14,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/ticket/*.svg).
 id: 65-bus-train-ticket
 status: published
-order: 180
+order: 282
 group: life
 reviewed: 2026-12-25
 title: Nusipirkite autobuso ar traukinio bilietą internetu

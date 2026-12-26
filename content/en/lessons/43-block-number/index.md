@@ -15,7 +15,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/basics/block-*.svg).
 id: 43-block-number
 status: published
-order: 81
+order: 114
 group: safe
 reviewed: 2026-12-24
 translatedFrom: {lang: lt, source: "6f838c0d80b3", practice: "5e214e851e55"}
@@ -71,7 +71,7 @@ steps:
     only: [android]
     away: true
     text: |
-      The phone asks once more. Press the **Block** key (1). In the list, a crossed-out circle appears next to the number.
+      The phone asks once more. Press **Block** (1). In the list, a crossed-out circle appears next to the number.
 
       Blocked the wrong number? You can unblock it in the same place.
     image:
@@ -85,7 +85,7 @@ steps:
     text: |
       The phone asks once more. Press the red **Block Contact** (1). The red line at the bottom turns blue and now offers to unblock.
 
-      Blocked the wrong number? Press that blue line: it unblocks.
+      Blocked the wrong number? Press that blue line to unblock the number.
     image:
       src: media/shared/basics/block-confirm-iphone.svg
       alt: 'Two iPhones. 1: in the box that came up at the bottom, the red line is outlined. Then, at the bottom of the page, that line is blue.'

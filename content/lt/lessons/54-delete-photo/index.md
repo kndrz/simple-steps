@@ -14,7 +14,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/deletephoto/*.svg).
 id: 54-delete-photo
 status: published
-order: 123
+order: 177
 group: device
 reviewed: 2026-12-25
 title: Ištrinkite nuotrauką ir ją susigrąžinkite

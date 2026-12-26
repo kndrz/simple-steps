@@ -15,8 +15,8 @@
 # text is a bar.
 id: 84-mobile-data
 status: published
-translatedFrom: {lang: lt, source: "f4317a64907c", practice: "02c0e0da5421"}
-order: 132
+translatedFrom: {lang: lt, source: "b082f66a6d0d", practice: "1f001e1fd82e"}
+order: 192
 group: device
 reviewed: 2026-12-25
 unverified: "Samsung's words come from its help page; nobody checked the iPhone setting's name in your language or other Android phones' words"
@@ -68,7 +68,7 @@ steps:
     image:
       src: media/shared/data/data-warn-android.svg
       alt: 'Two phones. 1, at the top right, the gear, outlined. 2, on the next page, a line with a green switch turned on, outlined.'
-    warning: “Set data limit” turns the internet off completely at the limit, until you join Wi-Fi.
+    warning: “Set data limit” turns mobile data off at the limit; only Wi-Fi works then.
   - title: Turn off a hungry app
     kind: do
     only: [iphone]

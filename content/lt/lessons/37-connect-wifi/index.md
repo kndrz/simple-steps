@@ -16,7 +16,7 @@
 # Visi paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/wifi/).
 id: 37-connect-wifi
 status: published
-order: 129
+order: 183
 group: device
 reviewed: 2026-12-24
 title: Prisijunkite prie „Wi-Fi“

@@ -16,8 +16,8 @@
 # box for the device and place and two keys (the right one blue). No words, every text is a bar.
 id: 80-two-step
 status: published
-translatedFrom: {lang: lt, source: "d3281a606d03", practice: "62274a726b07"}
-order: 66
+translatedFrom: {lang: lt, source: "9b230f77e4f0", practice: "b01ed1e3854e"}
+order: 90
 group: safe
 reviewed: 2026-12-25
 sensitive: true

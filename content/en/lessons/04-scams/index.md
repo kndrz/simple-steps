@@ -3,7 +3,7 @@ id: 04-scams
 status: published
 translatedFrom: {lang: lt, source: "abcd8e065431", practice: "dc62b33cd2f4"}
 countryChecked: [short 5, step 4 tip]
-order: 48
+order: 69
 group: safe
 reviewed: 2026-12-24
 title: 'Scams: how to spot them'

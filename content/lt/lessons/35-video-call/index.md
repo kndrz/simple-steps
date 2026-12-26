@@ -30,7 +30,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/calls/, media/shared/phone/).
 id: 35-video-call
 status: published
-order: 78
+order: 108
 group: talk
 reviewed: 2026-12-24
 title: Paskambinkite su vaizdu

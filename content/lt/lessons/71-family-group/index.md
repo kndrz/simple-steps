@@ -12,12 +12,12 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/group-*.svg).
 id: 71-family-group
 status: published
-order: 84
+order: 120
 group: device
 reviewed: 2026-12-25
 unverified: "„Viber“ eiga paimta iš jo pagalbos puslapio anglų kalba; lietuviškų žodžių ir mygtukų vietos tikrame telefone niekas nematė"
 title: Sukurkite šeimos grupę „Viber“ programėlėje
-summary: Viena žinutė – visai šeimai. Sukurkite grupę, ir visi matys naujienas ir nuotraukas vienoje vietoje.
+summary: Viena žinutė – visai šeimai. Sukurkite grupę – visi matys naujienas ir nuotraukas vienoje vietoje.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -38,7 +38,7 @@ steps:
     image:
       src: media/shared/basics/group-new.svg
       alt: 'Du telefonai. 1 – pokalbių sąraše apačioje dešinėje apibrėžtas apvalus mygtukas su pieštuku. 2 – kitame ekrane apibrėžta pirmoji eilutė su dviejų žmonių ženklu.'
-    tip: „iPhone“ pieštuko ženklas gali būti viršuje. Ieškokite žodžių „Nauja grupė“.
+    tip: „iPhone“ telefone pieštuko ženklas gali būti viršuje. Ieškokite žodžių „Nauja grupė“.
   - title: Pažymėkite artimuosius
     kind: do
     away: true

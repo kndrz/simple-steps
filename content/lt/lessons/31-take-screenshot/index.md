@@ -24,7 +24,7 @@
 #   nuotraukos), kompiuteryje – įklijavimas. Paveikslėlis niekur nesiunčiamas (docs/SECURITY-MODEL.md).
 id: 31-take-screenshot
 status: published
-order: 27
+order: 39
 group: device
 reviewed: 2026-12-23
 title: Padarykite ekrano kopiją

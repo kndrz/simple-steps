@@ -14,9 +14,9 @@ check:
     answers:
       - text: I share for an hour; it ends soon.
         why: In an hour they learn where you live. Don't show strangers your location.
-      - text: I share, but only until the end of the day.
-        why: Don't show a stranger your location at all. A parcel needs no location.
-      - text: I don't share.
+      - text: I reply and ask which parcel.
+        why: Then they know you answer, and they'll push on. Don't show your location.
+      - text: I don't share; a parcel doesn't need my location.
         right: true
         why: Show your location only to people you trust.
   - question: You're home again, and your son still sees where you are. What do you do?
@@ -25,6 +25,6 @@ check:
         why: Sharing may go on after you delete it. Stop it in the app.
       - text: I open the sharing and stop it.
         right: true
-        why: Press the person and the stop key, and your location is no longer shown.
+        why: Press the person, then “Stop”, and your location is no longer shown.
       - text: I turn the phone off.
         why: When the phone is on again, your location shows again. Stop the sharing.

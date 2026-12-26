@@ -35,7 +35,7 @@
 #   without an account: true in Lithuania; the English template says "in many countries".
 id: 15-choose-ai
 status: published
-order: 207
+order: 309
 group: ai
 title: Kurį DI pasirinkti
 summary: „ChatGPT“, „Gemini“, „Claude“ ar „Copilot“? Trumpas ir sąžiningas patarimas. Pradėkite nuo vieno, nemokamai, ir keiskite kada norite.
