@@ -1,0 +1,33 @@
+# Check yourself for lesson 204 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:.
+check:
+  - question: A neighbour wants a photo of their bank card on the locked screen, to have the number at hand. What do you suggest?
+    answers:
+      - text: Good idea, the phone is locked after all.
+        why: The lock doesn't hide the picture. Anyone who picks up the phone would see the card number.
+      - text: A photo of the cat is a better choice.
+        right: true
+        why: Anyone may see that one. A card number doesn't belong on a locked screen.
+      - text: That's fine if the card is small and a bit blurry.
+        why: It is still a needless risk. Put there only what you would show a stranger.
+  - question: You see your dog on the locked phone, but the old picture once you unlock it. Why?
+    image:
+      src: media/shared/wallpaper/lock-only.svg
+      alt: 'Two views of the same phone. On the left, the locked screen with a drawn dog; on the right, the screen with apps on a sand-coloured background.'
+    answers:
+      - text: The photo was set only for the locked screen.
+        right: true
+        why: These are two separate screens. Want the dog on both? Repeat the steps and choose both.
+      - text: The photo wasn't saved, so I have to take it again.
+        why: It was saved. You see it on the locked screen. The Home screen's picture is chosen separately.
+      - text: The phone is broken.
+        why: It isn't. The locked screen and the Home screen can have different pictures.
+  - question: A month later you are tired of the photo on your screen. What do you do?
+    answers:
+      - text: Reset the phone to its factory settings.
+        why: That would clear everything from the phone, photos and apps too. A new picture doesn't need it.
+      - text: Delete that photo from the phone.
+        why: You would lose the photo itself. You can change the wallpaper without deleting it.
+      - text: Choose another one the same way.
+        right: true
+        why: You can change it as often as you like, and the old photo stays among your other photos.
