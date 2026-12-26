@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 163 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner does it on the real phone.
+check:
+  - question: Tomorrow you drive to the mountains, where there’s hardly any signal. When do you download the map?
+    answers:
+      - text: Today, at home, on Wi-Fi.
+        right: true
+        why: The map is big; download it ahead, while the internet is free.
+      - text: There, once I’m lost.
+        why: Without signal, you can’t download it. Do it ahead.
+      - text: On the way, on mobile data abroad.
+        why: That can cost a lot. Better at home, on Wi-Fi.
+  - question: Offline, you want to walk to a museum. Will the map help?
+    answers:
+      - text: Yes, it gives walking directions turn by turn.
+        why: Offline, there are no walking directions. You’ll see the map and the blue dot.
+      - text: Yes, I’ll see the map and where I am.
+        right: true
+        why: You see where you are and find the way yourself. Walking directions need internet.
+      - text: No, offline the map is empty.
+        why: A downloaded map shows without internet.
+  - question: Only half the city fits in the blue frame. What do you do?
+    answers:
+      - text: I download it as it is.
+        why: The other half would be empty offline. Shrink the map.
+      - text: I shrink the map with two fingers.
+        right: true
+        why: Then the whole city fits in the frame.
+      - text: I download twice, one half each time.
+        why: That works too, but shrinking the map is simpler.
