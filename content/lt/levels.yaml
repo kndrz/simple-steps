@@ -8,7 +8,7 @@
 levels:
   - id: start
     title: Pirmieji žingsniai
-    summary: Patys pirmieji dalykai – ši svetainė, jūsų įrenginys ir kaip atpažinti sukčius.
+    summary: Patys pirmieji dalykai – ši svetainė, jūsų įrenginys, žinutės ir skambučiai, ir kaip atpažinti sukčius.
     canAlready: Jau mokate įjungti savo įrenginį. To užtenka.
     ladder: Visiškas naujokas
   - id: everyday

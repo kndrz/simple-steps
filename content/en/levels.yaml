@@ -8,7 +8,7 @@
 levels:
   - id: start
     title: First steps
-    summary: 'The very first things: this website, your device, and how to spot a scam.'
+    summary: 'The very first things: this website, your device, messages and calls, and how to spot a scam.'
     canAlready: You can already switch your device on. That is enough.
     ladder: Complete beginner
   - id: everyday
