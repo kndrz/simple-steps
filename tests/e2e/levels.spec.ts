@@ -363,3 +363,45 @@ test('a lesson for some devices only says which, on its cover and its card', asy
   await page.goto(`lessons/`);
   await expect(page.locator(`[data-lesson-id="${id}"] .meta`)).toContainText(before!);
 });
+
+test('lessons list: a card reached with Tab shows its ring, also a card drawn only near the screen (content-visibility)', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'the pixel check reads a Chromium screenshot');
+  await page.goto('lessons/');
+  const cards = page.locator('[data-lesson-list] .lesson-card');
+  // A card far down the list: drawn only once it comes near.
+  const card = cards.nth(Math.floor((await cards.count()) * 0.6));
+  const link = card.locator('h3 a');
+  await link.focus();
+  await expect(link).toBeFocused();
+  await card.scrollIntoViewIfNeeded();
+  // The ring is the card's own outline, outside its border: not clipped by the card's containment.
+  const ring = await card.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { style: s.outlineStyle, width: Number.parseFloat(s.outlineWidth) };
+  });
+  expect(ring.style, 'the card draws the ring').toBe('solid');
+  expect(ring.width).toBeGreaterThan(0);
+  // And it is painted: the band just outside the card differs with the focus moved away.
+  const box = (await card.boundingBox())!;
+  const band = { x: Math.max(0, box.x - 8), y: Math.max(0, box.y - 8), width: box.width + 16, height: 6 };
+  const focused = await page.screenshot({ clip: band });
+  await page.locator('h1').first().click();
+  const unfocused = await page.screenshot({ clip: band });
+  expect(focused.equals(unfocused), 'the ring shows above the card').toBe(false);
+});
+
+test('lessons list: opened at a card far down the list, the card is at the top of the screen', async ({ page }) => {
+  await page.goto('lessons/');
+  const cards = page.locator('[data-lesson-list] .lesson-card');
+  const id = await cards.nth(Math.floor((await cards.count()) * 0.8)).getAttribute('id');
+  // Opened afresh at the card, as from a lesson's Lessons key.
+  await page.goto('about:blank');
+  await page.goto(`lessons/#${id}`);
+  await page.waitForTimeout(500);
+  const top = await page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top);
+  expect(top, 'the card starts near the top').toBeGreaterThanOrEqual(-1);
+  expect(top).toBeLessThan(200);
+});
