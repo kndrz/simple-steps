@@ -4,7 +4,8 @@
 # be programos ir be paskyros, o mikrofoną ir kamerą galima išjungti dar prieš prisijungiant.
 # Ne 35 pamoka: ta skambina vaizdu pažįstamam per pokalbių programą, ši – į kieno nors surengtą susitikimą.
 # Faktai (skaityta 2026-12-26, vidutinis tikrumas):
-# - „Zoom“: nuorodos puslapis siūlo programą, apačioje – prisijungti iš naršyklės („Join from your browser“).
+# - „Zoom“: puslapyje „Launch Meeting“; paspaudus ir atšaukus naršyklės klausimą atidaryti programą, atsiranda
+#   „Join from your browser“ (Zoom Community, 2026-09-29). Organizatorius gali šią nuorodą išjungti.
 # - „Teams“: „Continue on this browser“, vardas, mikrofono ir kameros jungikliai, „Join now“.
 # - „Google Meet“: be paskyros – vardas ir „Ask to join“; organizatorius įleidžia.
 # - Naršyklė paklausia leidimo mikrofonui ir kamerai.
@@ -17,7 +18,7 @@ group: talk
 reviewed: 2026-12-26
 unverified: "Zoom, Teams ir Google Meet mygtukai aprašyti iš angliškos pagalbos; lietuviškų žodžių tikrame ekrane niekas nematė"
 title: Prisijunkite prie susitikimo iš nuorodos
-summary: Gavote nuorodą į susirinkimą ar konsultaciją internetu? Ji atsidaro naršyklėje – programos ir paskyros nereikia.
+summary: Gavote nuorodą į susirinkimą ar konsultaciją internetu? Dažniausiai ji atsidaro naršyklėje – programos ir paskyros nereikia.
 minutes: 3
 recipe: understand
 level: everyday
@@ -46,24 +47,26 @@ steps:
         good: true
   - title: Rinkitės naršyklę
     kind: read
-    text: Atidarykite nuorodą. Puslapis gali siūlyti atsisiųsti programą – didelis mygtukas. Žemiau rasite nuorodą prisijungti naršyklėje (1) – rinkitės ją.
+    text: Kai atidarysite nuorodą, puslapis gali siūlyti programą – didelis mygtukas. Ieškokite nuorodos prisijungti naršyklėje (1). „Zoom“ ją parodo tik paspaudus didelį mygtuką. Naršyklė klausia, ar atidaryti programą? Spauskite „Atšaukti“.
     image:
       src: media/shared/meeting/meet-link.svg
       alt: 'Naršyklės langas. Viduryje didelis mėlynas mygtukas, po juo mažesnė mėlyna nuoroda. 1 – apibrėžta ta mažesnė nuoroda.'
     tip: „Google Meet“ programos nesiūlo – iš karto atsidaro susitikimo puslapis.
   - title: Leiskite mikrofoną ir kamerą
     kind: read
-    text: Naršyklė paklaus, ar svetainė gali naudoti mikrofoną ir kamerą. Paspauskite leidimo mygtuką (1) – kitaip jūsų nei girdės, nei matys.
+    text: Kai naršyklė paklaus, ar svetainė gali naudoti mikrofoną ir kamerą, paspauskite leidimo mygtuką (1) – kitaip jūsų nei girdės, nei matys.
     image:
       src: media/shared/meeting/meet-allow.svg
       alt: 'Naršyklės langas su iššokusiu klausimu: mikrofono ir kameros ženklai. 1 – apibrėžtas mėlynas leidimo mygtukas.'
-    tip: Leidimas nereiškia, kad kamera iškart įsijungs – kitame žingsnyje ją galėsite išjungti.
+    tip: Kol neprisijungėte, savo vaizdą matote tik jūs. Kitame žingsnyje kamerą galėsite išjungti. Du leidimo mygtukai? Tinka bet kuris.
   - title: Vardas, mikrofonas, prisijungti
     kind: read
-    text: Įrašykite savo vardą (1). Apačioje po savo vaizdu išjunkite mikrofoną ar kamerą (2), jei nenorite, kad jus iškart girdėtų ar matytų. Paspauskite prisijungimo mygtuką (3).
+    text: Įrašykite savo vardą (1), jei jo prašo. Apačioje po savo vaizdu išjunkite mikrofoną ar kamerą (2), jei nenorite, kad jus iškart girdėtų ar matytų. Paspauskite prisijungimo mygtuką (3).
     image:
       src: media/shared/meeting/meet-join.svg
       alt: 'Naršyklės langas su jūsų vaizdu. 1 – dešinėje apibrėžtas vardo laukelis. 2 – apibrėžti mikrofono (perbrauktas) ir kameros mygtukai. 3 – apibrėžtas mėlynas prisijungimo mygtukas.'
     tip: Norėsite kalbėti? Tame pačiame mygtuke vėl įjunkite mikrofoną – perbraukimas dings.
 ---
+Nuorodos naršyklei nėra? Įsidiekite programą, kurią siūlo puslapis. Ji nemokama, o prisijungti galima ir be paskyros.
+
 Prisijunkite kelias minutes anksčiau – liks laiko, jei naršyklė ko nors paklaus. Telefone šios svetainės dažniausiai prašo įsidiegti programą, todėl paprasčiau kompiuteryje.

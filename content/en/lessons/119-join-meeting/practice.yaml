@@ -5,7 +5,7 @@ check:
     answers:
       - text: I look for the way to join in the browser.
         right: true
-        why: Under the big button there's usually a link for the browser.
+        why: It's under the big button, or shows up once you press it.
       - text: I close the page because I don't have the app.
         why: You don't need the app. Look for the browser link.
       - text: I make an account, or they won't let me in.
