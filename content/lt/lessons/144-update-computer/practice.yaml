@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 144 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Svetainėje mirksi langas „Jūsų naršyklė pasenusi – atsisiųskite naujinį“. Ką darote?
+  - question: Svetainėje mirksi langas „Jūsų kompiuteris pasenęs – atsisiųskite naujinį“. Ką darote?
     answers:
       - text: Atsisiunčiu – pasenusi naršyklė pavojinga.
         why: Tikri naujiniai ateina ne iš svetainių. Taip dažnai atsisiunčiamas virusas.
