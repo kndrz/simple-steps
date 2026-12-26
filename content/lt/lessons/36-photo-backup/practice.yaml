@@ -18,7 +18,7 @@ check:
       - text: Dingsta ir iš kopijos, bet 30 dienų ją galima susigrąžinti.
         right: true
         why: Taip. Per klaidą ištrintą nuotrauką galima grąžinti per 30 dienų.
-      - text: Telefonas jos ištrinti neleis.
+      - text: Telefonas neleis jos ištrinti, kol kuriama kopija.
         why: Leis. Todėl ištrinkite tik tai, ko tikrai nereikia.
   - question: Ką tik įjungėte atsarginę kopiją, o telefone 3000 nuotraukų. Ką darote toliau?
     answers:
