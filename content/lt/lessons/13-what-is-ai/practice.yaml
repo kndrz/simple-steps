@@ -4,12 +4,12 @@
 check:
   - question: Kurį DI atsakymą būtinai pasitikrinsite?
     answers:
-      - text: „Vakarienei tiktų bulviniai blynai.“
+      - text: „Vakarienei tiktų bulviniai blynai su grietine.“
         why: Klaida nieko nekainuoja. Blogiausiu atveju vakarienė bus kitokia.
       - text: „Gerkite po dvi tabletes tris kartus per dieną.“
         right: true
         why: Dozė turi būti tiksli. Pasitikrinkite vaistinėje ar pas gydytoją.
-      - text: „Sesei palinkėkite žydinčio sodo.“
+      - text: „Gimtadienio proga sesei palinkėkite žydinčio sodo.“
         why: Sveikinimą perskaitote ir pataisote patys. Tikrinti nėra ko.
   - question: DI parašė jūsų banko telefono numerį. Ką darysite?
     answers:

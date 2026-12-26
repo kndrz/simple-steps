@@ -29,7 +29,7 @@ check:
       - text: 'El. pašto: per jį galima pakeisti visus kitus.'
         right: true
         why: Kas pateks į jūsų paštą, galės atkurti ir kitų paskyrų slaptažodžius.
-      - text: Orų programėlės.
-        why: Ji mažai svarbi. Pirmiausia – el. paštas, per jį keičiami kiti slaptažodžiai.
+      - text: Banko – ten mano pinigai.
+        why: Bankas dar prašo kodo iš telefono. Per el. paštą galima pakeisti visus kitus slaptažodžius.
       - text: Jokio, sąsiuvinį kas nors grąžins.
         why: Nerizikuokite. Pirmiausia pakeiskite el. pašto slaptažodį.
