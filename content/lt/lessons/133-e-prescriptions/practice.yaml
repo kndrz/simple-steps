@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 133 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: prisijungti galima tik savo vardu.
+check:
+  - question: Vaistinėje paklausė recepto, o popierinio lapelio neturite. Ką darote?
+    answers:
+      - text: Grįžtu pas gydytoją lapelio.
+        why: Nereikia. Receptas jau sistemoje – vaistininkas jį ras pagal jūsų dokumentą.
+      - text: Parodau asmens dokumentą.
+        right: true
+        why: Taip. Pagal jį vaistininkas pats ras jūsų receptą.
+      - text: Prašau vaisto be recepto, sakau, kad pamiršau.
+        why: Receptinio vaisto taip neparduos. Parodykite asmens dokumentą – receptas sistemoje.
+  - question: Sąraše vaistas, kurį geriate kasdien, rodo praėjusią datą. Ką tai reiškia?
+    answers:
+      - text: Receptas nebegalioja – reikia naujo iš gydytojo.
+        right: true
+        why: Taip. Kreipkitės į gydytoją, kad išrašytų naują.
+      - text: Programėlė sugedo, reikia ją ištrinti.
+        why: Ne. Data rodo, iki kada receptas galiojo.
+      - text: Vaistą galima pirkti dar mėnesį.
+        why: Ne. Pasibaigus datai, pagal tą receptą vaisto nebeparduos.
+  - question: Skambina „iš sveikatos sistemos“ ir prašo kodo iš telefono, kad „atnaujintų receptus“. Ką darote?
+    image:
+      src: media/shared/health/rx-call.svg
+      alt: 'Telefonas su skambučiu iš nežinomo numerio, šalia – kalbos debesėlis su keturiais skaitmenimis ir klaustuku.'
+    answers:
+      - text: Pasakau kodą – receptai svarbūs.
+        why: Niekada. Su kodu svetimas žmogus prisijungtų jūsų vardu.
+      - text: Paklausiu, kas skambina, ir tada pasakau.
+        why: Kodo nesakykite niekam. Sukčiai prisistato bet kuo.
+      - text: Kodo nesakau ir padedu ragelį.
+        right: true
+        why: Taip. Receptai atsinaujina be jokių kodų telefonu.
