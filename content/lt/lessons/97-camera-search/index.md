@@ -34,10 +34,10 @@ steps:
   - title: Atidarykite paiešką fotoaparatu
     kind: do
     away: true
-    text: Atidarykite „Chrome“ ir naują skirtuką. Paieškos laukelio dešinėje paspauskite spalvotą fotoaparato ženklą (1). Pirmą kartą telefonas paklaus, ar leisti naudoti fotoaparatą – leiskite (2).
+    text: Atidarykite „Chrome“ ir naują skirtuką. Paieškos laukelio dešinėje paspauskite spalvotą fotoaparato ženklą (1). Pirmą kartą telefonas paklaus apie fotoaparatą (2). „Android“ telefone paspauskite „Kol naudojama programa“, „iPhone“ – „Leisti“.
     image:
       src: media/shared/lens/lens-open.svg
-      alt: 'Du telefonai. 1 – paieškos laukelio dešinėje apibrėžtas spalvotas fotoaparato ženklas. 2 – lange su fotoaparatu apibrėžtas mėlynas mygtukas.'
+      alt: 'Du telefonai. 1 – paieškos laukelio dešinėje apibrėžtas spalvotas fotoaparato ženklas. 2 – apibrėžtas langas su fotoaparatu ir dviem mygtukais.'
     tip: „Android“ telefone gali reikėti dar paspausti mygtuką su fotoaparatu – tada pamatysite vaizdą.
   - title: Nufotografuokite
     kind: do
@@ -46,10 +46,11 @@ steps:
     image:
       src: media/shared/lens/lens-shoot.svg
       alt: 'Du telefonai. 1 – apačioje apibrėžtas didelis apvalus mygtukas, viršuje – augalas rėmelyje. 2 – kitame ekrane apibrėžtas atsakymų sąrašas su paveikslėliais.'
-    tip: Atsakymai netinka? Priartėkite, nufotografuokite kitu kampu arba ten, kur šviesiau.
+    tip: Braukite atsakymus aukštyn – pamatysite daugiau. Netinka? Priartėkite arba fotografuokite ten, kur šviesiau.
   - title: Patikrinkite atsakymą
     kind: read
     text: „Google“ spėja pagal vaizdą ir kartais klysta. Tinka augalo ar detalės pavadinimui sužinoti. Prieš valgydami ar gerdami pasitarkite su žmogumi, kuris tikrai žino.
     warning: Grybų, uogų ar vaistų niekada nevartokite vien pagal telefono atsakymą.
+    tip: Jau suvalgėte ir negera? Skambinkite 112.
 ---
 Ta pati paieška veikia ir su ekrano kopija ar nuotrauka – pavyzdžiui, kai detalę nufotografavote anksčiau.

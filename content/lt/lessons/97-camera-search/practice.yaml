@@ -8,8 +8,8 @@ check:
         why: „Google“ parodys panašius augalus ir jų pavadinimus.
       - text: Bandau aprašyti jį paieškoje žodžiais.
         why: Galima, bet sunku. Nuotrauka pasako daugiau.
-      - text: Nieko, vis tiek nesužinosiu.
-        why: Sužinosite – užtenka nuotraukos.
+      - text: Nuskinu ir nešu į parduotuvę paklausti.
+        why: Galima, bet ilgai. Nuotrauka atsakys iš karto.
   - question: Miške radote grybą. Paieška fotoaparatu sako, kad jis valgomas. Ką darote?
     answers:
       - text: Kepu vakarienei.

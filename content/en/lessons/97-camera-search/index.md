@@ -12,7 +12,7 @@ status: published
 order: 332
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "ad00e3e3d8db", practice: "cb67d4c81339"}
+translatedFrom: {lang: lt, source: "8ff484c0c15d", practice: "a60b3e55ba9b"}
 unverified: "Nobody has seen the Lens sign and its screens in this language's Chrome on a real phone"
 title: Find out what something is with your phone's camera
 summary: A plant, a bug or a part with no label? Take a photo in Chrome's search and Google shows what it might be.
@@ -35,10 +35,10 @@ steps:
   - title: Open the camera search
     kind: do
     away: true
-    text: Open Chrome and a new tab. At the right of the search box, press the coloured camera sign (1). The first time, the phone asks whether to allow the camera; allow it (2).
+    text: In Chrome, open a new tab. At the right of the search box, press the coloured camera sign (1). The first time, it asks about the camera (2). On Android, press “While using the app”; on an iPhone, “Allow”.
     image:
       src: media/shared/lens/lens-open.svg
-      alt: 'Two phones. 1: the coloured camera sign at the right of the search box, outlined. 2: in the box with a camera, the blue key, outlined.'
+      alt: 'Two phones. 1: the coloured camera sign at the right of the search box, outlined. 2: the box with a camera and two keys, outlined.'
     tip: On an Android phone, you may need to press a key with a camera too. Then you see the picture.
   - title: Take the photo
     kind: do
@@ -47,10 +47,11 @@ steps:
     image:
       src: media/shared/lens/lens-shoot.svg
       alt: 'Two phones. 1: the big round key at the bottom, outlined, with a plant in the frame above. 2: on the next screen, the list of answers with pictures, outlined.'
-    tip: The answers don't fit? Get closer, try another angle, or find more light.
+    tip: Swipe the answers up to see more. They don't fit? Get closer, or find more light.
   - title: Check the answer
     kind: read
     text: Google guesses from the picture and sometimes gets it wrong. It's good for learning a plant's or a part's name. Before you eat or drink anything, ask someone who really knows.
     warning: Never eat mushrooms or berries, or take medicine, on the phone's answer alone.
+    tip: Already ate it and feel unwell? Call the emergency number.
 ---
 The same search works with a screenshot or an older photo, such as a picture of the part.

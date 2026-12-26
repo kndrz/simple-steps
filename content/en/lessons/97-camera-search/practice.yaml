@@ -8,8 +8,8 @@ check:
         why: Google shows similar plants and their names.
       - text: I try to describe it in words in the search.
         why: You can, but it's hard. A photo says more.
-      - text: Nothing, I'll never find out.
-        why: You will. A photo is enough.
+      - text: I pick it and take it to a shop to ask.
+        why: You can, but it's slow. A photo answers at once.
   - question: In the woods you find a mushroom. The camera search says it's edible. What do you do?
     answers:
       - text: I cook it for dinner.
