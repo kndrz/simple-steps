@@ -1,0 +1,34 @@
+# Check yourself for lesson 217 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new example to
+# judge. Translating: translate the words, keep the order of the answers and right:.
+# No Try it screen: the learner opens the camera and takes a photo on their own phone (steps 2 to 4).
+check:
+  - question: Your phone is locked, and a rare bird lands on a branch outside the window. What is the fastest way to take its photo?
+    image:
+      src: media/shared/quickcam/locked-bird.svg
+      alt: 'A locked phone: a padlock at the top and a big clock showing 7:45. Next to it, a bird on a branch.'
+    answers:
+      - text: I unlock the phone and look for the camera among the apps.
+        why: That takes a few seconds, and the bird may fly off. The camera opens without unlocking.
+      - text: I open the camera straight from the locked screen.
+        right: true
+        why: The camera opens in a second, and the phone stays locked.
+      - text: I press the side button several times in a row.
+        why: On an Android phone, two presses open the camera, and five can call for help.
+  - question: A colleague picks up your locked phone and opens the camera. What can they see?
+    answers:
+      - text: All your photos.
+        why: While the phone is locked, it shows only the photos taken just now.
+      - text: Only the photos they have just taken.
+        right: true
+        why: Your other photos, messages and apps stay locked.
+      - text: Your messages and contacts.
+        why: The camera opens no other apps. They stay locked.
+  - question: You took a photo of a rainbow on your locked phone. Where is the photo when you unlock the phone?
+    answers:
+      - text: With your other photos, as usual.
+        right: true
+        why: The photo is saved as usual. Once you unlock the phone, you can send it.
+      - text: It is gone once the phone locks again.
+        why: The photo is not gone. It is saved with your other photos.
+      - text: It stays on the locked screen only.
+        why: The locked screen does not show it. It is with your other photos.
