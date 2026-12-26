@@ -74,7 +74,7 @@ steps:
   - title: Atidarykite failą iš naujo aplanko
     kind: do
     away: true
-    text: Atidarykite naują aplanką (1) – „Windows“ jį atidaro pati. Dukart spustelėkite failą jame. Jį galite pildyti ir išsaugoti.
+    text: Naujas aplankas dar neatidarytas? Dukart jį spustelėkite (1). Tada dukart spustelėkite failą jame. Jį galite pildyti ir išsaugoti.
     image:
       src: media/shared/zip/zip-open.svg
       alt: 'Failų langas. 1 – apibrėžtas paprastas geltonas aplankas.'

@@ -4,7 +4,7 @@ status: published
 order: 371
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "19dcd025b584", practice: "03908ce90e63"}
+translatedFrom: {lang: lt, source: "280f2460bebc", practice: "03908ce90e63"}
 title: Open a ZIP file on a computer
 summary: Downloaded a ZIP file? Extract it into a folder, and then you can open, fill in and save the files.
 minutes: 3
@@ -63,7 +63,7 @@ steps:
   - title: Open a file from the new folder
     kind: do
     away: true
-    text: Open the new folder (1); Windows opens it for you. Double-click a file in it. You can fill it in and save it.
+    text: New folder not open yet? Double-click it (1). Then double-click a file in it. You can fill it in and save it.
     image:
       src: media/shared/zip/zip-open.svg
       alt: 'A file window. 1: a plain yellow folder outlined.'
