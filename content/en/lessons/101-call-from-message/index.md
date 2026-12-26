@@ -2,7 +2,7 @@
 # Device lesson: call a number straight from a message or a website. Not learner text.
 # Why: people copy numbers by hand and mistype them; pressing an underlined number opens the dialler with it filled
 # in. Facts (2026-12-26): Android – pressing a number opens the Phone app with it typed in; the call starts only
-# when you press the green handset. iPhone – a box with the number and a handset sign appears at the bottom; the
+# when you press the green handset. iPhone – a bar with the number and a handset sign appears at the bottom; the
 # call starts when you press it. The text names no key's words.
 # Safety: never press a number from a suspicious message; take the bank's number from your card or its website
 # (lesson 04).
@@ -26,7 +26,7 @@ platforms: [android, iphone]
 short:
   - In a message or on a website, press the underlined phone number.
   - On an Android phone, the dialler opens with the number in it. Press the green handset.
-  - On an iPhone, press the box with the number at the bottom.
+  - On an iPhone, press the bar with the number at the bottom.
   - Don't press a number from a suspicious message.
 steps:
   - title: Why it helps
@@ -49,11 +49,11 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: In a message or on a website, press the underlined number (1). A box with the number and a handset sign appears at the bottom. Press it (2).
+    text: In a message or on a website, press the underlined number (1). A bar with the number and a handset sign appears at the bottom. Press it (2).
     image:
       src: media/shared/callnumber/call-iphone.svg
-      alt: 'Two iPhones. 1: the blue underlined number in a message, outlined. 2: in the box at the bottom, the line with a handset sign and the number, outlined.'
-    tip: Changed your mind? Press the key under the box, or anywhere above it.
+      alt: 'Two iPhones. 1: the blue underlined number in a message, outlined. 2: in the bar at the bottom, the line with a handset sign and the number, outlined.'
+    tip: Changed your mind? Press the key under the bar, or anywhere above it.
   - title: Number not underlined?
     kind: read
     text: Sometimes a number is plain text. Press and hold it. In the menu that appears, choose to call or to copy (1).

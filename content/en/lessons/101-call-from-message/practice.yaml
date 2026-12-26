@@ -10,10 +10,10 @@ check:
         why: You can, but it's slower, and easy to get wrong.
       - text: I look for the number online.
         why: No need. The number is already in the message.
-  - question: You pressed a number. On an Android phone the dialler opened, on an iPhone a box at the bottom. Are you calling yet?
+  - question: You pressed a number. On an Android phone the dialler opened, on an iPhone a bar at the bottom. Are you calling yet?
     answers:
       - text: Yes, the call has started.
-        why: Not yet. The call starts only when you press the handset or the box.
+        why: Not yet. The call starts only when you press the handset or the bar.
       - text: No, not until I press to call.
         right: true
         why: You can check the number first, then call.
