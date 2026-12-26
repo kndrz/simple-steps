@@ -1,0 +1,77 @@
+---
+# Kasdienė pamoka: prieš eidami pažiūrėkite vietos darbo laiką žemėlapyje ir, jei abejojate, paskambinkite. Ne mokinio tekstas.
+# Kodėl ši pamoka: kelionė iki uždarytos vaistinės ar pašto – sugaištas laikas; žemėlapio programa rodo, ar dabar
+# atidaryta, visos savaitės laiką ir skambinimo mygtuką, prisijungti nereikia. 39 pamoka (kelias) ir 101 (skambinti
+# iš puslapio) – kaimynės.
+# Faktai (2026-12-26):
+# - „iPhone“, „Žemėlapiai“: „Bakstelėkite paieškos lauką“, tada įveskite žodį, pvz., „žaidimų aikštelės“, ir
+#   pasirinkite „Ieškoti netoliese“ („Apple“ lt vadovas, https://support.apple.com/lt-lt/guide/iphone/iphbaf51b2c0/ios);
+#   vietos kortelėje „slinkite žemyn“ – adresas, telefono numeris, svetainė, atsiliepimai
+#   (https://support.apple.com/lt-lt/guide/iphone/iph8c9c2528b/ios).
+# - „Android“, „Google Žemėlapiai“: paieška viršuje, kaip 39 pamokoje (support.google.com/maps/answer/144339?hl=lt).
+#   Darbo laiką vietos kortelėje įrašo savininkas („Google“ verslo profilio pagalba lt, answer/2721884: klientai
+#   mato „jūsų darbo valandas“, paieška rodo „dabar dirbančius“).
+# - Būsenos žodžių („Atidaryta“, „Uždaryta“) ir skambinimo mygtuko užrašo lietuviškose pagalbos puslapiuose nėra,
+#   todėl tekstas moko spalvos (žalia – dirba, raudona – ne) ir ragelio ženklo, o ne žodžių.
+# - Praktika be skambučio: mokinys tik randa ragelio mygtuką, kad niekam be reikalo neskambintų.
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/hours/).
+id: 117-opening-hours
+status: published
+order: 357
+group: life
+reviewed: 2026-12-26
+unverified: "Būsenos eilutė ir skambinimo mygtukas aprašyti pagal spalvą ir ženklą; abiejų programų lietuviškų užrašų tikrame ekrane niekas nematė"
+title: Pažiūrėkite darbo laiką prieš eidami
+summary: Ar vaistinė dar dirba? Žemėlapis telefone parodys darbo laiką, o vienu mygtuku galėsite ten paskambinti.
+minutes: 3
+recipe: how-to
+level: everyday
+teaches: [opening-hours]
+uses: [type-text]
+skills: {opening-hours: Pažiūrėti vietos darbo laiką}
+platforms: [android, iphone]
+short:
+  - Atidarykite žemėlapių programėlę ir paieškoje parašykite, ko ieškote, pavyzdžiui, „vaistinė“.
+  - Sąraše paspauskite vietą, kuri jums tinka.
+  - Po pavadinimu žalia spalva reiškia, kad dabar dirba, raudona – kad ne.
+  - Paspauskite tą eilutę – pamatysite visą savaitę. Abejojate? Paspauskite ragelį ir paskambinkite.
+steps:
+  - title: Sekmadienį prireikė vaistinės
+    kind: read
+    text: Šalia namų jų kelios, bet kuri dirba sekmadienį?
+    compare:
+      - text: Eiti ir pažiūrėti
+        why: Galite rasti uždarytas duris ir eiti toliau.
+        good: false
+      - text: Paklausti kaimyno
+        why: Jis gali nežinoti arba atsiminti seną laiką.
+        good: false
+      - text: Pažiūrėti žemėlapyje telefone
+        why: Tinka. Matysite, kuri dirba dabar, ir galėsite paskambinti.
+        good: true
+  - title: Raskite vietą
+    kind: do
+    away: true
+    text: Atidarykite žemėlapių programėlę („Android“ – „Google Žemėlapiai“, „iPhone“ – „Žemėlapiai“). Paspauskite paieškos laukelį viršuje (1) ir parašykite „vaistinė“. Sąraše paspauskite artimiausią (2).
+    image:
+      src: media/shared/hours/hours-search.svg
+      alt: 'Du telefonai. 1 – žemėlapio viršuje apibrėžtas paieškos laukelis. 2 – rezultatų sąraše apibrėžta pirma vieta su raudonu smeigtuku.'
+    tip: „iPhone“ paieškos laukelis – ekrano apačioje. Vaistinių nerado? Parašykite kitą vietą, pavyzdžiui, „paštas“.
+  - title: Pažiūrėkite darbo laiką
+    kind: do
+    away: true
+    text: Po vietos pavadinimu žalias žodis reiškia, kad dabar dirba, raudonas – kad ne (1). Paspauskite tą eilutę – atsiras visos savaitės laikas (2).
+    image:
+      src: media/shared/hours/hours-card.svg
+      alt: 'Du telefonai. 1 – vietos kortelėje po pavadinimu apibrėžta eilutė su žaliu žodžiu. 2 – atsidariusiame sąraše apibrėžtos septynios eilutės, šiandienos eilutė ryškesnė.'
+    tip: Eilutė neatsidaro? Kortelę patraukite aukštyn ir ieškokite laikrodžio ženklo.
+  - title: Raskite skambinimo mygtuką
+    kind: do
+    away: true
+    text: Toje pačioje kortelėje raskite mygtuką su rageliu (1). Dabar spausti nereikia – prireikus juo paskambinsite į tą vietą.
+    image:
+      src: media/shared/hours/hours-call.svg
+      alt: 'Telefonas su vietos kortele. 1 – šalia mėlyno maršruto mygtuko apibrėžtas apskritas mygtukas su rageliu.'
+    tip: Ragelio nėra? Kortelėje slinkite žemyn – telefono numeris būna tarp adreso ir svetainės.
+---
+Darbo laiką žemėlapyje įrašo pati vieta, ir per šventes jis kartais nepakeičiamas. Švenčių dieną ar prieš tolimą kelionę geriau paskambinkite.
