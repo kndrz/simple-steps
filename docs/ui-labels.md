@@ -35,6 +35,11 @@ its source.
 - **Trash.** Google Settings: **Šiukšliadėžė**. Samsung: **Šiukšlinė**.
 - **Block on iPhone.** iOS 26 uses **Blokuoti adresatą** both for a saved contact and for an
   unknown caller. The confirm button says the same. The older "Blokuoti šį skambintoją" is gone.
+- **Fingerprint on Android.** Google's Lithuanian calls the setting **Piršto atspaudas**, but other screens of
+  the same setup say **kontrolinis kodas** ("Pridėti kontrolinį kodą" is Add fingerprint:
+  [Motorola lt help](https://help.motorola.com/hc/3516/15/global/lt-lt/CGT1602100803.html); Google's Pixel page
+  uses both words). Samsung says **Pirštų atspaudai**. Lesson 87 searches Settings for „piršt“, which finds
+  both setting names, and its tip says that „kontrolinis kodas“ is the fingerprint.
 - **Brand names in Lithuanian labels keep their quotes.** iOS writes **„Face ID“ ir prieigos kodas**
   and **„iPhone“ saugykla**, not "Face ID ir prieigos kodas".
 
@@ -65,6 +70,9 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | „Face ID“ ir prieigos kodas | Face ID & Passcode | Settings | Preferences.app | high |
 | „Touch ID“ ir prieigos kodas | Touch ID & Passcode | Settings (Home button models) | Preferences.app | high |
 | Įjungti prieigos kodą | Turn Passcode On | Face ID & Passcode | PasscodeAndBiometricsSettings.framework · PASSCODE_ON | high |
+| Nustatyti „Face ID“ | Set Up Face ID | Settings › Face ID & Passcode (lesson 87) | PasscodeAndBiometricsSettings.framework · SET_UP_FACE_ID | high |
+| Įtraukti piršto atspaudą… | Add a Fingerprint… | Settings › Touch ID & Passcode (lesson 87) | PasscodeAndBiometricsSettings.framework · ADD_FINGERPRINT | high |
+| Pradėti | Get Started | Face ID setup, first screen (lesson 87) | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iph6d162927a/ios) (its picture description) | medium |
 | Žibintuvėlis | Flashlight | Control Center, Lock Screen | ControlCenterUIKit.axbundle, FlashlightModule.axbundle | high |
 | Laikrodis | Clock | app name | MobileTimer.app · CFBundleDisplayName | high |
 | Žadintuvas | Alarm | Clock tab | MobileTimer.axbundle · alarm.selected | high |
@@ -135,6 +143,7 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Įspėjimas dėl duomenų ir riba | Data warning & limit | Pixel, Settings › SIM cards (lesson 84) | [Pixel help 2819524](https://support.google.com/pixelphone/answer/2819524?hl=lt) | medium |
 | Ryšiai › Duomenų naudojimas › Mobiliųjų duomenų naudojimas | Connections › Data usage › Mobile data usage | Samsung settings (lesson 84) | [samsung.com/lt, mobile data limit](https://www.samsung.com/lt/support/mobile-devices/kaip-nustatyti-mobiliuju-duomenu-limita/) | medium |
 | Ieškoti pašte | Search in mail | Gmail app, the box at the top (Android and iPhone; lesson 114) | [Gmail help 6593](https://support.google.com/mail/answer/6593?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
+| Sauga ir privatumas › Įrenginio atrakinimas › Piršto atspaudas | Security & privacy › Device unlock › Fingerprint Unlock | Pixel settings (lesson 87) | [Pixel help 6285273](https://support.google.com/pixelphone/answer/6285273?hl=lt) | medium |
 
 ## Samsung (One UI, Lithuanian)
 
@@ -149,6 +158,7 @@ differ.
 | Nustatymai › Baterija | Settings › Battery | Settings (older wording) | [Samsung lt, 2025-11-26](https://www.samsung.com/lt/support/mobile-devices/kaip-pailginti-baterijos-veikimo-laika-su-energijos-taupymo-rezimu/) | medium (the 2026 page says Akumuliatorius) |
 | Greitasis skydelis: swipe down from the top-right corner · Redaguoti · Atlikta | Quick panel · Edit · Done | One UI 8.5 | [Samsung lt, 2026-03-13](https://www.samsung.com/lt/support/mobile-devices/how-to-customize-the-quick-panel-on-the-samsung-galaxy-s26-series/) | high (version given) |
 | Žibintuvėlis | Flashlight | side-button option (the same word as the tile) | [Samsung lt, 2025-09-01](https://www.samsung.com/lt/support/mobile-devices/how-to-customize-the-side-button-with-new-features-on-your-galaxy-phone-and-tablet/) | medium |
+| Biometriniai duomenys ir sauga › Pirštų atspaudai · Tęsti | Biometrics and security › Fingerprints · Continue | Settings, Galaxy S22 (lesson 87) | [Samsung lt, Galaxy S22](https://www.samsung.com/lt/support/mobile-devices/how-to-use-and-set-up-fingerprint-recognition-to-unlock-the-galaxy-s22-series/) | medium |
 | Šiukšlinė · Atkurti · Trinti · Išvalyti | Recycle bin · Restore · Delete · Empty | My Files, Gallery; Nustatymai › Įrenginio priežiūra › Saugykla › Šiukšlinė | [Samsung lt, One UI 6, 2024-01-22](https://www.samsung.com/lt/support/apps-services/atnaujinta-mano-failu-siukslines-funkcija-galaxy-irenginiuose-kuriuose-idiegta-one-ui-6) | high (version given) |
 | Telefonas › Naujausi › Informacija › Blokuoti | Phone › Recents › Details › Block | Samsung Phone | [Samsung lt, 2022-12-14](https://www.samsung.com/lt/support/mobile-devices/kaip-uzblokuoti-ir-atblokuoti-adresatus-samsung-ismaniajame-telefone/) | medium (old page) |
 | Adresatai › Daugiau › Blokuoti adresatą | Contacts › More › Block contact | Samsung Contacts | same page | medium (old page) |
