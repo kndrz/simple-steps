@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { practiceSchema } from '../../src/lib/practice';
-import { lessonSchema } from '../../src/lib/schema';
+import { lessonNumber, lessonSchema } from '../../src/lib/schema';
 import {
   badStamps,
   i18nStatus,
@@ -100,6 +100,8 @@ describe('new-lesson', () => {
   });
 
   it('after lesson 99 the number gets a third digit, and the older ids stay as they are', () => {
+    // The site's own lessons from 99 on would move the numbers, so this test starts below them.
+    for (const id of lessonIds('en', root)) if (lessonNumber(id) >= 99) rmSync(join(root, 'content/en/lessons', id), { recursive: true });
     newLesson({ lang: 'en', slug: 'last-of-two-digits', id: '99-last-of-two-digits', root });
     expect(nextNumber(root)).toBe('100');
     const { id } = newLesson({ lang: 'en', slug: 'first-photo', root });

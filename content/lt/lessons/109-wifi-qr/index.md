@@ -1,0 +1,77 @@
+---
+# Telefono pamoka: parodyti savo „Wi-Fi“ kaip kodą, kad svečias prisijungtų neįvesdamas slaptažodžio. Ne mokinio tekstas.
+# Kodėl ši pamoka: svečiai prašo ilgo „Wi-Fi“ slaptažodžio ir jį perrašo su klaidomis; telefonas parodo jį kaip
+# kodą, kurį svečias nuskaito fotoaparatu (44 pamoka – nuskaityti kodą, 37 – prisijungti prie „Wi-Fi“).
+# Faktai (skaityta 2026-12-26):
+# - „Android“ („Pixel“): „Wi-Fi“ sąraše krumpliaratis prie tinklo › „Bendrinti“ (kodo ženklas), telefonas prašo
+#   atrakinti ir parodo kodą (Google „Pixel“ pagalba, support.google.com/pixelphone/answer/2819583).
+#   „Samsung“: krumpliaratis › „QR kodas“ apačioje (tip'as).
+# - „iPhone“: slaptažodžių programėlė (en „Passwords“, iOS 18 ir naujesnė) › „Wi-Fi“ › tinklas › „Show Network QR Code“
+#   (MacRumors „iOS 18: How to Share Wi-Fi Passwords With a QR Code“). Lietuviškų programėlės ir mygtuko žodžių
+#   „Apple“ lt vadove neradau, todėl tekstas juos aprašo (programėlė su raktu, eilutė apie kodą).
+# - Kodas leidžia tik prisijungti prie „Wi-Fi“; slaptažodį kodas turi savyje, todėl rodykite jį tik svečiams.
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/wifiqr/); kodai piešti, netikri.
+id: 109-wifi-qr
+status: published
+order: 349
+group: device
+reviewed: 2026-12-26
+sensitive: true
+unverified: "„Android“ ir „iPhone“ mygtukų vietų niekas nepatikrino tikrame telefone"
+title: Prijunkite svečią prie „Wi-Fi“ be slaptažodžio
+summary: Svečias klausia „Wi-Fi“ slaptažodžio? Parodykite kodą telefone – jis nuskaitys ir prisijungs.
+minutes: 3
+recipe: how-to
+level: everyday
+teaches: [wifi-qr]
+uses: [scan-qr, connect-wifi]
+skills: {wifi-qr: Parodyti „Wi-Fi“ kaip kodą svečiui}
+platforms: [android, iphone]
+short:
+  - Telefone atidarykite savo „Wi-Fi“ tinklą ir paspauskite kodo ženklą.
+  - „iPhone“ – slaptažodžių programėlėje pasirinkite tinklą ir parodykite kodą.
+  - Svečias nukreipia fotoaparatą į kodą ir prisijungia.
+  - Slaptažodžio sakyti ar rašyti nereikia.
+steps:
+  - title: Kaip pasidalyti „Wi-Fi“?
+    kind: read
+    text: |
+      Svečias klausia „Wi-Fi“ slaptažodžio, o jis ilgas ir painus.
+    compare:
+      - text: Padiktuoti slaptažodį
+        why: Lengva suklysti, ir išgirs visi aplink.
+        good: false
+      - text: Užrašyti ant lapelio
+        why: Lapelis liks gulėti, o perrašant – klaidos.
+        good: false
+      - text: Parodyti kodą telefone
+        why: Tinka. Svečias nuskaitys jį ir prisijungs iš karto.
+        good: true
+  - title: Parodykite kodą
+    kind: do
+    only: [android]
+    away: true
+    text: Atidarykite nustatymus ir „Wi-Fi“ sąrašą. Prie savo tinklo paspauskite krumpliaratį (1). Paspauskite kodo ženklą (2) ir atrakinkite telefoną. Atsiras kodas.
+    image:
+      src: media/shared/wifiqr/wifiqr-android.svg
+      alt: 'Du telefonai. 1 – „Wi-Fi“ sąraše prie pirmo tinklo apibrėžtas krumpliaratis. 2 – tinklo puslapyje apibrėžtas mygtukas su kodo ženklu.'
+    tip: „Samsung“ telefone kodo mygtukas – puslapio apačioje.
+  - title: Parodykite kodą
+    kind: do
+    only: [iphone]
+    away: true
+    text: Atidarykite slaptažodžių programėlę (piktograma su raktu), tada skiltį „Wi-Fi“. Pasirinkite savo tinklą (1). Paspauskite mėlyną eilutę apie tinklo kodą (2).
+    image:
+      src: media/shared/wifiqr/wifiqr-iphone.svg
+      alt: 'Du telefonai. 1 – sąraše apibrėžtas pirmas tinklas. 2 – tinklo puslapyje apibrėžta mėlyna eilutė.'
+    tip: Slaptažodžių programėlės nėra? Senesniame „iPhone“ atidarykite nustatymus, tada „Wi-Fi“, paspauskite raidę „i“ prie tinklo ir slaptažodį nukopijuokite.
+  - title: Svečias nuskaito kodą
+    kind: do
+    away: true
+    text: Svečias nukreipia savo telefono fotoaparatą į kodą. Viršuje atsiras pasiūlymas prisijungti (1) – jį paspaudus, „Wi-Fi“ veiks.
+    image:
+      src: media/shared/wifiqr/wifiqr-guest.svg
+      alt: 'Du telefonai. Kairėje – kodas ekrane. Dešinėje – fotoaparatas su tuo kodu, viršuje apibrėžta juosta su „Wi-Fi“ ženklu.'
+    tip: Kode yra jūsų slaptažodis, todėl rodykite jį tik tiems, kam patys norite.
+---
+Svečias jau prisijungęs? Kitą kartą jo telefonas prie jūsų „Wi-Fi“ prisijungs pats.
