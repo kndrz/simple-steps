@@ -1,24 +1,24 @@
 # „Pasitikrinkite“ 165 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite žodžius,
 # palikite atsakymų tvarką ir right:. Adresai sugalvoti.
 check:
-  - question: SMS rašo „Siunta sulaikyta“ su nuoroda. Palaikius matote „siuntos-lt.top/mokestis“. Ką darote?
+  - question: SMS rašo „Siunta sulaikyta“ su nuoroda. Palaikius matote „siuntos-lt.example/mokestis“. Ką darote?
     answers:
       - text: Paspaudžiu ir sumoku mokestį.
         why: Tai ne kurjerio svetainė. Taip sukčiai gauna kortelės duomenis.
       - text: Nespaudžiu ir ištrinu žinutę.
         right: true
-        why: Vardas baigiasi „siuntos-lt.top“ – tai ne tikras kurjeris.
+        why: Vardas baigiasi „siuntos-lt.example“ – tai ne tikras kurjeris.
       - text: Atsakau ir paklausiu, ar tai tiesa.
         why: Sukčiai patvirtins. Nespauskite ir neatsakinėkite.
-  - question: Kurio adreso vardas baigiasi „siuntu-tarnyba.com“?
+  - question: Kurio adreso vardas baigiasi „siuntu-tarnyba.example“?
     answers:
-      - text: '`https://siuntu-tarnyba.com.siuntos-info.net/sekti`'
-        why: Šis baigiasi „siuntos-info.net“.
-      - text: '`https://siuntu-tarnyba-com.net/sekti`'
-        why: Šis baigiasi „siuntu-tarnyba-com.net“ – kita svetainė.
-      - text: '`https://siuntu-tarnyba.com/sekti`'
+      - text: '`https://siuntu-tarnyba.example.siuntos-info.example/sekti`'
+        why: Šis baigiasi „siuntos-info.example“.
+      - text: '`https://siuntu-tarnyba-example.example/sekti`'
+        why: Šis baigiasi „siuntu-tarnyba-example.example“ – kita svetainė.
+      - text: '`https://siuntu-tarnyba.example/sekti`'
         right: true
-        why: Praleidus „https://“, iki kito „/“ – „siuntu-tarnyba.com“.
+        why: Praleidus „https://“, iki kito „/“ – „siuntu-tarnyba.example“.
   - question: Kompiuteryje laiške yra mygtukas „Prisijungti“. Kaip sužinoti, kur jis veda?
     answers:
       - text: Paspausti ir pažiūrėti, kas atsidarys.

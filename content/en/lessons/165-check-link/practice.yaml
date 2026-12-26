@@ -1,24 +1,24 @@
 # “Check yourself” for lesson 165 (docs/LESSONS.md): each question is a new situation. When translating: translate
 # the words, keep the order of the answers and right:. The addresses are made up.
 check:
-  - question: A text says “Parcel held” with a link. Holding it, you see “parcel-help.top/fee”. What do you do?
+  - question: A text says “Parcel held” with a link. Holding it, you see “parcel-help.example/fee”. What do you do?
     answers:
       - text: I press it and pay the fee.
         why: That isn’t the courier’s site. That’s how scammers get card details.
       - text: I don’t press it; I delete it.
         right: true
-        why: The name ends in “parcel-help.top”; that isn’t a real courier.
+        why: The name ends in “parcel-help.example”; that isn’t a real courier.
       - text: I reply and ask whether it’s true.
         why: Scammers will say yes. Don’t press and don’t reply.
-  - question: Which address has a name ending in “parcel-service.com”?
+  - question: Which address has a name ending in “parcel-service.example”?
     answers:
-      - text: '`https://parcel-service.com.track-info.net/track`'
-        why: This one ends in “track-info.net”.
-      - text: '`https://parcel-service-com.net/track`'
-        why: This one ends in “parcel-service-com.net”, another site.
-      - text: '`https://parcel-service.com/track`'
+      - text: '`https://parcel-service.example.track-info.example/track`'
+        why: This one ends in “track-info.example”.
+      - text: '`https://parcel-service-example.example/track`'
+        why: This one ends in “parcel-service-example.example”, another site.
+      - text: '`https://parcel-service.example/track`'
         right: true
-        why: Skipping “https://”, up to the next “/”, it’s “parcel-service.com”.
+        why: Skipping “https://”, up to the next “/”, it’s “parcel-service.example”.
   - question: On a computer, an email has a “Sign in” button. How do you find out where it goes?
     answers:
       - text: Click it and see what opens.

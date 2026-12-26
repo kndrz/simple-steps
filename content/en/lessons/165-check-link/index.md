@@ -9,7 +9,7 @@
 # The example addresses are made up. Pictures: drawings without words (media/shared/safety/link-*.svg).
 id: 165-check-link
 status: published
-translatedFrom: {lang: lt, source: "6c291ebf6f06", practice: "761b9e3c3bcf"}
+translatedFrom: {lang: lt, source: "669b2d766fe7", practice: "91d3ad491fc0"}
 order: 405
 group: safe
 reviewed: 2026-12-26
@@ -31,29 +31,39 @@ steps:
   - title: How to read an address
     kind: read
     text: |
-      A link can show one thing and go somewhere else. What matters most is the end of the name: skip “https://” and look up to the next “/”. Which link goes to the bank “yourbank.com”?
+      Skip “https://” and look at the end of the name, up to the next “/”. Which goes to “bank.example”?
     compare:
-      - text: '`https://yourbank.com/sign-in`'
-        why: Fine. The name ends in “yourbank.com”.
+      - text: '`https://bank.example/`'
+        why: Fine.
         good: true
-      - text: '`https://yourbank.com.safe-gate.net/sign-in`'
-        why: No. The name ends in “safe-gate.net”; that’s another site.
+      - text: '`https://bank.example.gate.example/`'
+        why: No; it ends in “gate.example”.
         good: false
   - title: On a phone, hold it
     kind: do
     away: true
-    only: [android, iphone]
+    only: [android]
     text: Hold your finger on the link (1) until a window appears. Read the address at the top (2). Don’t press it; press beside the window to close it.
     image:
       src: media/shared/safety/link-phone.svg
       alt: 'Two phones. 1, in a message, a blue underlined link is outlined. 2, at the top of the window that pops up, the line with a globe sign is outlined.'
-    tip: The iPhone shows a preview of the page instead? The address is written above it.
+    tip: The messages app shows no window? Don’t press the link; if in doubt, delete the message.
+  - title: On a phone, hold it
+    kind: do
+    away: true
+    only: [iphone]
+    text: Hold your finger on the link (1). A picture of the page appears? Don’t press it; at the top right, press **Hide Preview** (2). Then the address is above the menu.
+    image:
+      src: media/shared/safety/link-iphone.svg
+      alt: 'Two phones. 1, in a message, a blue underlined link is outlined. 2, at the top right of the page picture that pops up, a blue word is outlined.'
+      marked: [Hide Preview]
+    tip: The page picture already loads the site, so hide the preview at once. Press beside the window to close it.
   - title: On a computer, point at it
     kind: do
     away: true
     only: [windows, mac, chromebook]
     text: Point the mouse at the link, but don’t click (1). Read the address at the bottom left (2).
-    tip: In a mail program, the address may pop up next to the pointer.
+    tip: In a mail program, the address may pop up next to the pointer. Safari on a Mac shows nothing at the bottom? In the View menu, choose the status bar.
     image:
       src: media/shared/safety/link-computer.svg
       alt: 'A computer screen with an email. 1, a blue link with the mouse pointer on it is outlined. 2, at the bottom left, the box with the address is outlined.'
