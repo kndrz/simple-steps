@@ -22,10 +22,10 @@ check:
         why: Be vardo numeris – tik skaičiai. Vardas padeda jį rasti.
   - question: 'Iš nežinomo numerio žinutė: „Mama, čia mano naujas numeris. Išsisaugok.“ Ką darote?'
     answers:
-      - text: Iškart išsaugau.
+      - text: Iškart išsaugau – juk rašo vaikas.
         why: Taip dažnai prasideda sukčiai. Pirma patikrinkite.
       - text: Paskambinu vaikui senuoju numeriu ir paklausiu.
         right: true
         why: Taip sužinosite, ar žinutę tikrai parašė jis. Išsaugokite tik patikrinę.
-      - text: Atsakau ir paprašau paskambinti.
+      - text: Atsakau ir paprašau paskambinti iš naujo numerio.
         why: Sukčiai gali paskambinti. Skambinkite patys senuoju numeriu.

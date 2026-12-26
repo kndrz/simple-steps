@@ -1,0 +1,30 @@
+# Check yourself for lesson 138 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're looking for the photo “Holiday by the sea”. What do you type into the search?
+    answers:
+      - text: One word from the name, like “sea”.
+        right: true
+        why: One word from the name is enough.
+      - text: The whole path to the folder it might be in.
+        why: No need. One word from the name is enough.
+      - text: The photo's date and time.
+        why: The search looks at the name. Type a word from it.
+  - question: You want to open the calculator but can't find its icon. What do you do?
+    answers:
+      - text: I search for “calculator”.
+        right: true
+        why: The search finds programs too.
+      - text: I look for it online and download it again.
+        why: No need. It's already on the computer; find it with the search.
+      - text: I restart the computer.
+        why: That won't help. Type the name into the search.
+  - question: The search didn't find the file “contract”. What do you try next?
+    answers:
+      - text: Another word, like the company's name.
+        right: true
+        why: Maybe the file has a different name, such as the company's.
+      - text: I assume the file is gone.
+        why: Too soon. Try another word.
+      - text: I type the same word a few more times.
+        why: The result will be the same. Try another word.

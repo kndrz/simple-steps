@@ -17,7 +17,7 @@ check:
         why: Greičiausiai matysite tą patį. Pakeiskite savivaldybę, ir laikų bus daugiau.
   - question: Odos gydytojo eilutėje parašyta „Su siuntimu“. Siuntimo neturite. Ką darote?
     answers:
-      - text: Registruojuosi vis tiek.
+      - text: Registruojuosi vis tiek, gal priims.
         why: Eilutė sako, kad šiam vizitui reikia siuntimo. Jį išrašo šeimos gydytojas.
       - text: Ieškau eilutės „Be siuntimo“ arba gaunu siuntimą.
         right: true
