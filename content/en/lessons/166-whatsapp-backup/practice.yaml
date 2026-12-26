@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 166 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner does it on the real phone.
+check:
+  - question: When is the best time for the first copy?
+    answers:
+      - text: At home, on Wi-Fi.
+        right: true
+        why: The copy can be big; Wi-Fi costs nothing.
+      - text: Once the phone has broken.
+        why: Then it’s too late. Make one now.
+      - text: On the way, on mobile data abroad.
+        why: That can cost a lot. Better at home, on Wi-Fi.
+  - question: Why set how often to “Daily”?
+    answers:
+      - text: So the phone runs faster.
+        why: It doesn’t change speed. The copy is simply always new.
+      - text: So the copy is fresh.
+        right: true
+        why: If the phone breaks, you lose at most one day of messages.
+      - text: So friends can see your messages.
+        why: No, the copy is only for you, in your account.
+  - question: You bought a new phone. How do you get your chats back?
+    answers:
+      - text: Ask friends to send the messages again.
+        why: No need. The copy is already in your account.
+      - text: Install WhatsApp and press restore.
+        right: true
+        why: Signed in with the same number, WhatsApp offers it by itself.
+      - text: Nothing; the chats come back by themselves.
+        why: Not by themselves; press restore when it offers.
