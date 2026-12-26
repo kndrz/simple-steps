@@ -23,7 +23,7 @@ check:
     answers:
       - text: Atjungiu internetą ir skambinu į banką.
         right: true
-        why: Bankas gali sustabdyti mokėjimus ir užblokuoti kortelę.
+        why: Skambinkite numeriu ant kortelės. Bankas gali sustabdyti mokėjimus.
       - text: Laukiu, ar kas nors nutiks.
         why: Gali būti per vėlu. Skambinkite į banką iškart.
       - text: Rašau sukčiui ir prašau grąžinti pinigus.

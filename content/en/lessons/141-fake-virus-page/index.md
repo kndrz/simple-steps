@@ -4,7 +4,7 @@ status: published
 order: 381
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "29f9614a0252", practice: "733a04cdec7f"}
+translatedFrom: {lang: lt, source: "949f6a0da03c", practice: "63598f2787e4"}
 title: A page says your computer has a virus? Close it
 summary: A red screen, a siren and a phone number are a scam. Don't call; just close the browser.
 minutes: 3
@@ -17,7 +17,7 @@ short:
   - A page shouts that your computer has a virus and shows a phone number? It's a scam.
   - Real warnings never show a phone number. Don't call.
   - "Close the browser: Alt and F4 on Windows, Command and Q on a Mac, Ctrl, Shift, W on a Chromebook."
-  - Already called or installed something? Turn off the internet and call your bank.
+  - Already called or installed something? Turn off the internet and call your bank on the number on your card.
 steps:
   - title: What the scam looks like
     kind: read
@@ -37,6 +37,7 @@ steps:
       - text: Close the browser
         why: That works. The siren goes with the page.
         good: true
+    tip: The browser asks if you want to leave? Click “Leave”.
   - title: Close the browser
     kind: do
     only: [windows]
@@ -62,4 +63,6 @@ steps:
       alt: 'A keyboard. 1: the first key on the left of the bottom row outlined. 2: the key with an arrow pointing up above it outlined. 3: the second key of the letter row outlined.'
     tip: Won't close? Restart the computer; lesson 125 shows how.
 ---
-Already called, let someone into your computer or paid? Turn off the internet, call your bank and tell them what happened; lesson 04 shows how to deal with scammers.
+Already called, let someone into your computer or paid? Turn off the internet (the Wi-Fi sign by the clock, or pull out the cable). Call your bank on the number on your card or in the bank app. Tell them what happened; lesson 04 shows how to deal with scammers.
+
+When you open the browser again, don't press “Restore”: the page would come back.

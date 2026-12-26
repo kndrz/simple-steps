@@ -23,7 +23,7 @@ check:
     answers:
       - text: I turn off the internet and call my bank.
         right: true
-        why: The bank can stop payments and block the card.
+        why: Use the number on your card. The bank can stop payments.
       - text: I wait to see if anything happens.
         why: It may be too late. Call the bank right away.
       - text: I write to the scammer and ask for the money back.

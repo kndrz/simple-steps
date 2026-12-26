@@ -28,7 +28,7 @@ short:
   - Puslapis rėkia, kad kompiuteryje virusas, ir rodo telefono numerį? Tai apgaulė.
   - Tikri įspėjimai telefono numerio niekada nerodo. Neskambinkite.
   - Uždarykite naršyklę – „Windows“ – „Alt“ ir F4, „Mac“ – „Command“ ir Q, „Chromebook“ – „Ctrl“, „Shift“ ir W.
-  - Jau paskambinote ar ką nors įdiegėte? Atjunkite internetą ir skambinkite į banką.
+  - Jau paskambinote ar ką nors įdiegėte? Atjunkite internetą ir skambinkite į banką numeriu ant kortelės.
 steps:
   - title: Kaip atrodo apgaulė
     kind: read
@@ -48,6 +48,7 @@ steps:
       - text: Uždaryti naršyklę
         why: Tinka. Su uždarytu puslapiu dings ir sirena.
         good: true
+    tip: Naršyklė klausia, ar išeiti? Spustelėkite „Išeiti“.
   - title: Uždarykite naršyklę
     kind: do
     only: [windows]
@@ -73,4 +74,6 @@ steps:
       alt: 'Klaviatūra. 1 – apatinėje eilėje kairėje apibrėžtas pirmasis klavišas. 2 – virš jo apibrėžtas klavišas su rodykle aukštyn. 3 – raidžių eilėje apibrėžtas antrasis klavišas.'
     tip: Neužsidaro? Perkraukite kompiuterį – 125 pamoka parodo, kaip.
 ---
-Jau paskambinote, leidote prisijungti prie kompiuterio ar sumokėjote? Atjunkite internetą, paskambinkite į banką ir pasakykite, kas nutiko – 04 pamoka parodo, kaip elgtis su sukčiais.
+Jau paskambinote, leidote prisijungti prie kompiuterio ar sumokėjote? Atjunkite internetą („Wi-Fi“ ženklas prie laikrodžio arba ištraukite laidą). Paskambinkite į banką numeriu ant kortelės ar banko programėlėje ir pasakykite, kas nutiko – 04 pamoka parodo, kaip elgtis su sukčiais.
+
+Vėl atidarius naršyklę, nespauskite „Atkurti“ – puslapis grįžtų.
