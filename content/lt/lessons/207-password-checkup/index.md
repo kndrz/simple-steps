@@ -34,7 +34,7 @@ skills: {password-checkup: Patikrinti išsaugotus slaptažodžius}
 uses: [email-address, reset-password]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Atidarykite [passwords.google.com](https://passwords.google.com/checkup/start) ir prisijunkite su „Google“ paskyra.
+  - Atidarykite „Google“ [slaptažodžių patikrą](https://passwords.google.com/checkup/start) ir prisijunkite su „Google“ paskyra.
   - Paspauskite „Tikrinti slaptažodžius“.
   - Pirmiausia pakeiskite pažeistus (nutekėjusius) slaptažodžius.
   - Paskui – tuos, kuriuos naudojate keliose paskyrose, ir silpnus.

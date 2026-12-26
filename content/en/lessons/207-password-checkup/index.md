@@ -16,7 +16,7 @@
 # frame, passwords.google.com at the top, enlarged on the right: a shield with a tick and a blue key; three lines (a
 # red triangle, two squares, low bars), numbered 1 to 3; a list of sites with a key on the right.
 id: 207-password-checkup
-translatedFrom: {lang: lt, source: "fd817f94642b", practice: "1d9186e465e8"}
+translatedFrom: {lang: lt, source: "650ad78fa5fe", practice: "1d9186e465e8"}
 status: published
 order: 477
 group: safe
@@ -33,7 +33,7 @@ skills: {password-checkup: Check your saved passwords}
 uses: [email-address, reset-password]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Open [passwords.google.com](https://passwords.google.com/checkup/start) and sign in with your Google Account.
+  - Open Google’s [Password Checkup](https://passwords.google.com/checkup/start) and sign in with your Google Account.
   - Press “Check passwords”.
   - Change compromised (leaked) passwords first.
   - Then the ones you use in several accounts, and the weak ones.
