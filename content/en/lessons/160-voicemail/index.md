@@ -4,7 +4,7 @@ status: published
 order: 400
 group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "76fec5bdd83d", practice: "4009e25f8590"}
+translatedFrom: {lang: lt, source: "588cf30c63d3", practice: "ba8d5be91714"}
 countryChecked: [short 5, step 2 tip]
 title: Listen to a voicemail
 summary: A missed call left a message? On the phone's keypad, hold 1 and you'll hear what they said.
@@ -25,14 +25,14 @@ steps:
   - title: What this sign means
     kind: read
     text: |
-      A sign with two little wheels (1) means someone called and left a voice message.
+      A sign with two little wheels (1) means someone called and left a voice message. For some people the message comes by MMS or email with a recording; then open it and press the recording.
     image:
       src: media/shared/voicemail/vm-sign.svg
       alt: 'A phone notification. 1: the notification with a sign of two wheels joined by a line outlined.'
   - title: Call your voicemail
     kind: do
     away: true
-    text: Open the Phone app, then the number keypad. Hold 1 (1) until the call starts. The phone says there's no number? The message may come by MMS or email; open it and press the recording.
+    text: Open the Phone app, then the number keypad. Hold 1 (1) until the call starts. The phone says there's no number? The message may come by MMS or email; open it. If not, press **Stuck?** for your operator's number.
     image:
       src: media/shared/voicemail/vm-keypad.svg
       alt: 'A phone keypad. 1: the first key, with a two-wheel sign, outlined.'
@@ -40,7 +40,7 @@ steps:
   - title: Listen to the message
     kind: do
     away: true
-    text: A voice tells you how many messages there are and which number to press. To press numbers, press the keypad sign (1).
+    text: A voice tells you how many messages there are and which number to press. To press numbers, press Keypad (1).
     image:
       src: media/shared/voicemail/vm-call.svg
       alt: 'A call screen. 1: the button with nine dots outlined.'

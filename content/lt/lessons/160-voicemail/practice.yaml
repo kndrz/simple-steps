@@ -10,7 +10,7 @@ check:
         why: Palaikykite 1 ir ją išklausysite.
       - text: Baigiasi vieta telefono atmintyje, reikia trinti.
         why: Ne. Tai balso žinutės ženklas.
-  - question: Klaviatūroje trumpai paspaudėte 1, bet niekas nevyksta. Kodėl?
+  - question: Klaviatūroje trumpai paspaudėte 1 – atsirado tik skaičius 1. Kodėl neskambina?
     answers:
       - text: Balso paštas neveikia.
         why: Gal ir veikia – 1 reikia palaikyti, ne paspausti.

@@ -29,7 +29,7 @@ short:
   - Atidarykite „Telefonas“, tada klaviatūrą su skaičiais.
   - Palaikykite 1 – telefonas paskambins į balso paštą.
   - Klausykite. Balsas pasakys, kurį skaičių spausti.
-  - „Telia“ žinutę atsiunčia MMS ar el. laišku – atidarykite ir paspauskite įrašą. „Bitė“ – 1511, „Tele2“ – 1522.
+  - „Telia“ žinutę atsiunčia MMS ar el. laišku – atidarykite ir paspauskite įrašą. Arba paskambinkite – „Bitė“ 1511, „Tele2“ 1522.
 country:
   short 5: how this country's operators deliver voicemail, and their voicemail numbers
   step 2 tip: where this country's operators give the voicemail number, or that the message comes by MMS or email
@@ -37,22 +37,22 @@ steps:
   - title: Ką reiškia šis ženklas
     kind: read
     text: |
-      Ženklas su dviem ratukais (1) reiškia, kad kažkas paskambino ir paliko balso žinutę.
+      Ženklas su dviem ratukais (1) reiškia, kad kažkas paskambino ir paliko balso žinutę. Kai kuriems žinutė ateina MMS ar el. laišku su įrašu – tada atidarykite ją ir paspauskite įrašą.
     image:
       src: media/shared/voicemail/vm-sign.svg
       alt: 'Telefono pranešimas. 1 – apibrėžtas pranešimas su dviejų ratukų, sujungtų brūkšniu, ženklu.'
   - title: Paskambinkite į balso paštą
     kind: do
     away: true
-    text: Atidarykite „Telefonas“, tada klaviatūrą su skaičiais. Palaikykite 1 (1), kol prasidės skambutis. Telefonas sako, kad numerio nėra? Žinutė gali ateiti MMS ar el. laišku – atidarykite ją ir paspauskite įrašą.
+    text: Atidarykite „Telefonas“, tada klaviatūrą su skaičiais. Palaikykite 1 (1), kol prasidės skambutis. Telefonas sako, kad numerio nėra? Žinutė gali ateiti MMS ar el. laišku – atidarykite ją. Jei ne, operatoriaus numerį rasite paspaudę **Įstrigote?**
     image:
       src: media/shared/voicemail/vm-keypad.svg
       alt: 'Telefono klaviatūra. 1 – apibrėžtas pirmasis klavišas su dviejų ratukų ženklu.'
-    tip: „Telia“ žinutę atsiunčia MMS ar el. laišku. „Bitė“ paslaugą reikia užsisakyti numeriu 1501, žinutės – 1511. „Tele2“ – 1522.
+    tip: „Telia“ žinutę atsiunčia MMS ar el. laišku su garso įrašu – nieko įjungti nereikia, tai nemokama. „Bitė“ paslaugą reikia užsisakyti numeriu 1501, žinutės – 1511. „Tele2“ – 1522.
   - title: Klausykite žinutės
     kind: do
     away: true
-    text: Balsas pasakys, kiek žinučių ir kurį skaičių spausti. Prireikus skaičių, paspauskite klaviatūros ženklą (1).
+    text: Balsas pasakys, kiek žinučių ir kurį skaičių spausti. Prireikus skaičių, paspauskite „Klaviatūra“ (1).
     image:
       src: media/shared/voicemail/vm-call.svg
       alt: 'Skambučio ekranas. 1 – apibrėžtas mygtukas su devyniais taškais.'

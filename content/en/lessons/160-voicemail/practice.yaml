@@ -10,7 +10,7 @@ check:
         why: Hold 1 and you'll hear it.
       - text: The phone's storage is running out; I need to delete things.
         why: No. It's the voice message sign.
-  - question: You pressed 1 briefly on the keypad, but nothing happens. Why?
+  - question: You pressed 1 briefly and only a 1 appeared. Why doesn't it call?
     answers:
       - text: Voicemail doesn't work.
         why: It may well work; you need to hold 1, not press it.
