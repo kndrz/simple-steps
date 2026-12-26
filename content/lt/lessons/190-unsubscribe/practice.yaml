@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 190 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Batų parduotuvė, kurioje kartą pirkote, rašo kas antrą dieną. Ką darote?
+    answers:
+      - text: Jos laiške paspaudžiu „Atšaukti prenumeratą“.
+        right: true
+        why: Vienas paspaudimas, ir jos laiškai nebeateis.
+      - text: Kas vakarą po vieną ištrinu visus jos laiškus.
+        why: Galite. Bet atsisakius to daryti nebereikės.
+      - text: Kuriu naują pašto dėžutę.
+        why: Nereikia. Užtenka atsisakyti tos parduotuvės laiškų.
+  - question: Laiškas iš nepažįstamo siuntėjo siūlo „laimėti prizą“. Apačioje yra nuoroda „Atsisakyti“. Ką darote?
+    answers:
+      - text: Spaudžiu „Atsisakyti“, kad daugiau nerašytų.
+        why: Ne. Sukčiai taip sužino, kad adresas tikras.
+      - text: Nieko jame nespaudžiu.
+        right: true
+        why: Teisingai. Nepažįstamų laiškų nuorodos gali būti sukčių.
+      - text: Atsakau ir paprašau daugiau nerašyti.
+        why: Ne. Atsakymas irgi parodo, kad adresas tikras.
+  - question: Vakar atsisakėte naujienlaiškio, o šiandien jis vėl atėjo. Ką darote?
+    answers:
+      - text: Spaudžiu „Atšaukti prenumeratą“ dar dešimt kartų.
+        why: Nereikia. Siuntėjui reikia kelių dienų.
+      - text: Palaukiu kelias dienas.
+        right: true
+        why: Teisingai. Laiškai gali ateiti dar kelias dienas.
+      - text: Skambinu į paštą.
+        why: Nereikia. Užtenka palaukti kelias dienas.

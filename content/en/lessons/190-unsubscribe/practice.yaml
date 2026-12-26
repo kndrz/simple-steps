@@ -1,0 +1,28 @@
+check:
+  - question: A shoe shop you bought from once writes every other day. What do you do?
+    answers:
+      - text: In its email, I press “Unsubscribe”.
+        right: true
+        why: One press, and its emails stop coming.
+      - text: Every evening I delete all its emails one by one.
+        why: You can. But after unsubscribing you won't have to.
+      - text: I make a new mailbox.
+        why: No need. Unsubscribing from that shop is enough.
+  - question: An email from a stranger offers to “win a prize”. At the bottom there's an “Unsubscribe” link. What do you do?
+    answers:
+      - text: I press “Unsubscribe” so they stop writing.
+        why: No. That tells scammers the address is real.
+      - text: I press nothing in it.
+        right: true
+        why: Right. Links in emails from strangers may be from scammers.
+      - text: I reply and ask them to stop writing.
+        why: No. A reply also shows the address is real.
+  - question: Yesterday you unsubscribed from a newsletter, and today it came again. What do you do?
+    answers:
+      - text: I press “Unsubscribe” ten more times.
+        why: No need. The sender needs a few days.
+      - text: I wait a few days.
+        right: true
+        why: Right. Emails may keep coming for a few days.
+      - text: I call the post office.
+        why: No need. Just wait a few days.
