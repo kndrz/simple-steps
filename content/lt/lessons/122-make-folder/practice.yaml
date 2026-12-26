@@ -12,7 +12,7 @@ check:
         why: Darbalaukis greitai prisipildo. Geriau aplankas.
   - question: Nutempėte failą ne į tą aplanką. Ką darote?
     answers:
-      - text: Atidarau tą aplanką ir nutempiu failą, kur reikia.
+      - text: Atidarau aplanką ir nutempiu failą atgal.
         right: true
         why: Tempti galima ir atgal – taip pat, kaip įmetėte.
       - text: Ištrinu failą ir atsisiunčiu iš naujo.

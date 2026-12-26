@@ -12,7 +12,7 @@ check:
         why: The desktop fills up fast. A folder is better.
   - question: You dragged a file into the wrong folder. What do you do?
     answers:
-      - text: I open that folder and drag the file where it belongs.
+      - text: I open the folder and drag it back out.
         right: true
         why: You can drag it back out the same way you dragged it in.
       - text: I delete the file and download it again.
