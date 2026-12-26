@@ -7,18 +7,18 @@ check:
         why: It's scammers. You don't need a card to get paid.
       - text: I type in nothing and end the chat.
         right: true
-        why: A real payment shows up on the site itself.
+        why: A real buyer pays on the site, in cash or by transfer.
       - text: I type only the card number, without the code on the back.
-        why: Type nothing. Even part of it is enough for scammers.
-  - question: The buyer asks to continue in another app because it's “easier”. What do you do?
+        why: Type nothing. A real buyer doesn't need your card.
+  - question: The buyer says they can't pay by transfer and sends a link. What do you do?
     answers:
-      - text: I agree; what's the difference.
-        why: Outside the site, scams are easier. Chat on the site.
-      - text: I stay in the site's chat.
+      - text: I open the link and have a look.
+        why: It will ask for your card or bank login. It's scammers.
+      - text: I suggest cash or a bank transfer.
         right: true
-        why: The site sees the chat and can help if something goes wrong.
-      - text: I agree, but only if the buyer sends a photo of themselves.
-        why: A photo proves nothing. Chat on the site.
+        why: A transfer needs only your account number.
+      - text: I type in my bank login to make it quicker.
+        why: Never. Scammers would get into your bank.
   - question: You've already typed your card details on a fake page. What do you do first?
     answers:
       - text: I call my bank on the number on my card.

@@ -7,18 +7,18 @@ check:
         why: Tai sukčiai. Pinigams gauti kortelės nereikia.
       - text: Nieko neįvedu ir nutraukiu pokalbį.
         right: true
-        why: Tikras mokėjimas atsiranda pačioje svetainėje.
+        why: Tikras pirkėjas moka svetainėje, grynais ar pavedimu.
       - text: Įvedu tik kortelės numerį, be kodo iš nugarėlės.
-        why: Neįveskite nieko. Sukčiams užtenka ir dalies.
-  - question: Pirkėjas prašo tęsti pokalbį kitoje programėlėje, nes „taip patogiau“. Ką darote?
+        why: Neįveskite nieko. Tikram pirkėjui jūsų kortelės nereikia.
+  - question: Pirkėjas sako, kad pavedimu sumokėti negali, ir siunčia nuorodą. Ką darote?
     answers:
-      - text: Sutinku – koks skirtumas.
-        why: Už svetainės ribų sukčiams lengviau. Kalbėkitės svetainėje.
-      - text: Lieku svetainės pokalbyje.
+      - text: Atidarau nuorodą ir pažiūriu.
+        why: Ten paprašys kortelės ar banko prisijungimo. Tai sukčiai.
+      - text: Siūlau grynus pinigus arba pavedimą.
         right: true
-        why: Svetainė mato pokalbį ir gali padėti, jei kas nors nutiks.
-      - text: Sutinku, bet tik jei pirkėjas atsiųs savo nuotrauką.
-        why: Nuotrauka nieko neįrodo. Kalbėkitės svetainėje.
+        why: Pavedimui užtenka jūsų sąskaitos numerio.
+      - text: Įvedu banko prisijungimą, kad būtų greičiau.
+        why: Niekada. Sukčiai pateks į jūsų banką.
   - question: Jau įvedėte kortelės duomenis netikrame puslapyje. Ką darote pirmiausia?
     answers:
       - text: Skambinu į banką numeriu ant kortelės.

@@ -25,8 +25,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 sensitive: true
 short:
   - Pinigams gauti kortelės numerio ir kodų įvesti nereikia – niekada.
-  - „Pirkėjas“ siūlo kalbėtis kitur ar siunčia kurjerio nuorodą? Tai sukčiai.
-  - Kalbėkitės ir priimkite mokėjimą tik pačioje svetainėje.
+  - „Pirkėjas“ siunčia nuorodą pinigams gauti ar kurjerio puslapį? Tai sukčiai.
+  - Svetainė turi savo mokėjimą? Priimkite jį tik ten. Kitaip – grynais arba pavedimu. Pavedimui užtenka jūsų sąskaitos numerio.
   - Jau įvedėte kortelę? Skambinkite į banką numeriu ant kortelės.
 steps:
   - title: Kaip atrodo apgaulė
@@ -44,12 +44,20 @@ steps:
       - text: Įvesti kortelės duomenis, kad gautumėte pinigus
         why: Sukčiai nuskaitys pinigus iš jūsų sąskaitos.
         good: false
-      - text: Nespausti ir kalbėtis tik svetainėje
-        why: Tinka. Tikras mokėjimas atsiranda pačioje svetainėje.
+      - text: Nespausti ir nieko neįvesti
+        why: Tinka. Tikras pirkėjas moka svetainėje, grynais arba pavedimu į jūsų sąskaitą.
         good: true
+  - title: Turėkite banko numerį po ranka
+    kind: do
+    away: true
+    text: Apverskite kortelę – banko numeris dažniausiai nugarėlėje (1). Išsaugokite jį telefono kontaktuose.
+    image:
+      src: media/shared/sell-scam/card-back.svg
+      alt: 'Kortelės nugarėlė. 1 – apibrėžta eilutė su telefono ženklu ir numeriu.'
+    tip: Numerio ant kortelės nėra? Jis yra banko svetainėje ir programėlėje.
   - title: Jau įvedėte kortelės duomenis?
     kind: read
     text: |
-      Iškart skambinkite į banką numeriu ant kortelės ar banko programėlėje. Paprašykite kortelę užblokuoti. Tada praneškite policijai.
+      Iškart skambinkite į banką numeriu, kurį ką tik išsaugojote. Paprašykite kortelę užblokuoti. Tada praneškite policijai.
 ---
-Tikras pirkėjas moka pačioje svetainėje, o pinigai atsiranda jūsų paskyroje ten pat. Kaip atpažinti kitus sukčius, rodo 4 pamoka.
+Tikras pirkėjas moka svetainėje, jei ji turi mokėjimą, arba grynais ar pavedimu. Pavedimui užtenka sąskaitos numerio. Kaip atpažinti kitus sukčius, rodo 4 pamoka.
