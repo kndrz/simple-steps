@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/emergency/*.svg).
 id: 60-emergency-contact
 status: published
-translatedFrom: {lang: lt, source: "0ce0498fc42e", practice: "de18b62d0929"}
+translatedFrom: {lang: lt, source: "0ce0498fc42e", practice: "2c6c2ba7ab42"}
 unverified: the phone menu names come from help pages, not from a real screen
 order: 285
 group: safe
