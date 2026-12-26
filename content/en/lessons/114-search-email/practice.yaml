@@ -24,7 +24,7 @@ check:
         why: No. You could pay twice. Look in the spam folder first.
   - question: You're looking for an email the tax office sent last spring. What do you type in the search?
     answers:
-      - text: The word “spring”.
+      - text: The word “spring” and the year.
         why: No. Search looks at the email's words, not at when it came.
       - text: My first name and surname.
         why: No. Your name is in lots of emails, so you'd find too many.

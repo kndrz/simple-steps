@@ -13,7 +13,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/email/email-search-*.svg).
 id: 114-search-email
 status: published
-translatedFrom: {lang: lt, source: "f75998650d42", practice: "1cbeb35ded0a"}
+translatedFrom: {lang: lt, source: "933e7158b057", practice: "7687dda61536"}
 order: 354
 group: internet
 reviewed: 2026-12-26
@@ -62,7 +62,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://mail.google.com, name: Gmail}
-    text: "You'll try it with the word “Google”: nearly everyone has emails like that."
+    text: "You'll try Gmail's search with the word “Google”: nearly everyone has emails like that."
     there: There, click the search box (1) below the address bar. Type “Google” and press Enter. Only emails with “Google” left? It worked.
     image:
       src: media/shared/email/email-search-computer.svg
@@ -80,7 +80,6 @@ steps:
   - title: Now a real email
     kind: do
     only: [windows, mac, chromebook]
-    away: none
     text: 'Which email are you looking for? In the search box (1), type who sent it instead of “Google”: a company, an office or a person. Press Enter.'
     image:
       src: media/shared/email/email-search-computer.svg

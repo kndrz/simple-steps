@@ -24,7 +24,7 @@ check:
         why: Ne. Galite sumokėti du kartus. Pirma pažiūrėkite šlamšto aplanke.
   - question: Ieškote laiško, kurį pernai pavasarį atsiuntė mokesčių inspekcija. Ką įrašote paieškoje?
     answers:
-      - text: Žodį „pavasaris“.
+      - text: Žodį „pavasaris“ ir metus.
         why: Ne. Paieška ieško laiško žodžių, o ne to, kada jis atėjo.
       - text: Savo vardą ir pavardę.
         why: Ne. Jūsų vardas yra daugelyje laiškų – rasite per daug.

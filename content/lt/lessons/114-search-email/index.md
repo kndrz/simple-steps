@@ -60,7 +60,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://mail.google.com, name: Gmail}
-    text: Išbandysite su žodžiu „Google“ – tokių laiškų turi beveik kiekvienas.
+    text: Išbandysite „Gmail“ paiešką su žodžiu „Google“ – tokių laiškų turi beveik kiekvienas.
     there: Ten spustelėkite paieškos laukelį (1) po adreso juosta. Įrašykite „Google“ ir paspauskite „Enter“. Liko tik laiškai su „Google“? Pavyko.
     image:
       src: media/shared/email/email-search-computer.svg
@@ -78,7 +78,6 @@ steps:
   - title: Dabar – tikras laiškas
     kind: do
     only: [windows, mac, chromebook]
-    away: none
     text: 'Kokio laiško ieškote? Paieškos laukelyje (1) vietoj „Google“ įrašykite, kas jį atsiuntė: įmonės, įstaigos ar žmogaus vardą. Paspauskite „Enter“.'
     image:
       src: media/shared/email/email-search-computer.svg
