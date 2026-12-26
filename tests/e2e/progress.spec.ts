@@ -571,6 +571,53 @@ test('a finished lesson that asks the device first says "Done" above the questio
   await expect(page.locator(`[data-lesson-id="${id}"] [data-done]`)).toBeVisible();
 });
 
+test('"Not checked on a real screen yet" waits after the lesson\'s content, never under Start or Done (round 17 walk, lessons 01, 03, 39)', async ({
+  page,
+}) => {
+  // A lesson marked `unverified:` with the Start key on its own first page.
+  const id = builtPages()
+    .map((p) => p.match(/^lessons\/([^/]+)\/$/)?.[1])
+    .find((l): l is string => {
+      const h = l ? readFileSync(`dist/lessons/${l}/index.html`, 'utf8') : '';
+      return h.includes('data-unverified-note') && h.includes('data-go');
+    });
+  test.skip(!id, 'no lesson carries unverified:');
+  await page.goto(`lessons/${id}/`);
+  const note = page.locator('[data-unverified-note]');
+  await expect(note).toHaveCount(1);
+  await expect(note).toBeVisible();
+  // After the list of steps ("What you will do"), and below the Start key and the short version.
+  expect(await note.evaluate((el) => !!el.previousElementSibling?.matches('.step-list'))).toBe(true);
+  const start = (await page.locator('[data-go]').boundingBox())!;
+  const short = (await page.locator('.short').boundingBox())!;
+  const at = (await note.boundingBox())!;
+  expect(at.y).toBeGreaterThan(start.y + start.height);
+  if ((page.viewportSize()?.width ?? 0) < 700) expect(at.y).toBeGreaterThan(short.y + short.height);
+  // Finished (every step seen, every task ticked): "Done" above the key, and no note any more.
+  const cover = page.locator('[data-cover]');
+  const steps = Number(await cover.getAttribute('data-steps'));
+  const ticks = JSON.parse((await cover.getAttribute('data-ticks')) ?? '[]') as number[];
+  await page.goto(`lessons/${id}/1/`);
+  await expect.poll(async () => (await deviceProgress(page))[id!]?.seenSteps).toEqual([1]);
+  await page.evaluate(
+    ({ k, id, steps, ticks }) => {
+      const state = JSON.parse(localStorage.getItem(k)!);
+      const day = '2026-12-01T10:00:00.000Z';
+      state.progress[state.activeProfileId].lessons[id] = {
+        seenSteps: Array.from({ length: steps }, (_, i) => i + 1),
+        doneSteps: ticks,
+        finishedAt: day,
+        updatedAt: day,
+      };
+      localStorage.setItem(k, JSON.stringify(state));
+    },
+    { k: key, id: id!, steps, ticks },
+  );
+  await page.goto(`lessons/${id}/`);
+  await expect(page.locator('[data-cover-done]')).toBeVisible();
+  await expect(note).toBeHidden();
+});
+
 /**
  * Every other language end to end, the way a learner goes (the tests above use the default's strings
  * only): the guide lesson through the device question, each step with its main key, its questions,

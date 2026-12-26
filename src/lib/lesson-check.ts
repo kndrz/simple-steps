@@ -337,6 +337,31 @@ export const REVIEW_MONTHS = 6;
 export const READABILITY = { sentenceWords: 20, stepWords: 80, altChars: 200, readWords: 100 };
 
 /**
+ * The lesson pattern on a phone's first screen (docs/LESSONS.md, "See, Do, Your own, Test"), as
+ * characters a learner reads (shownLength); hints while the batches rework the lessons.
+ * DO_TEXT: a step with a Do block (`prompt:`, `open:`, `field:`, `proof:`) says it in one short line,
+ * so Copy, the Open key and the box stand on the first screen (live review 2026-12-24: under Back /
+ * Next learners pressed Next past the task; rule `do-step`).
+ * tests/e2e/fold.spec.ts holds the player to it for the steps within it.
+ */
+export const DO_TEXT = 100;
+/**
+ * Line 3 under the Open key (`there:`) in at most three lines on a 360px phone (live review
+ * 2026-12-24: 127 characters took four, under Back / Next; rule `there`). A device whose way
+ * differs gets its own step (`only:`), as lessons 12 and 26 do.
+ */
+export const THERE_MAX = 90;
+
+/** The characters a learner reads of a text: no bold or code marks, a link by its words, spaces as one. */
+export function shownLength(text: string | undefined): number {
+  return (text ?? '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim().length;
+}
+
+/**
  * What marks the spot in a drawing: the marker colour (ring, arrow, number), the tick and the
  * cross (docs/DESIGN.md, "Pointing in screenshots"). Screenshots get their marks from the capture tool,
  * which refuses a picture without one.
@@ -943,6 +968,26 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     }
 
     const tryHere = Boolean(triesOf(practice).some((t) => t.step === i + 1));
+    // The lesson pattern on a phone's first screen (DO_TEXT, THERE_MAX): hints.
+    const shown = shownLength(step.text);
+    const acts = step.prompt !== undefined || step.open !== undefined || step.field !== undefined || Boolean(step.proof);
+    if (acts && !tryHere && shown > DO_TEXT) {
+      add(
+        'warning',
+        'do-step',
+        at,
+        `${shown} characters of text before its Do block (aim for ≤ ${DO_TEXT}, one short line): on a phone Copy, the Open key or the box stand under Back / Next, and learners press Next past the task`,
+      );
+    }
+    const there = shownLength(step.there);
+    if (there > THERE_MAX) {
+      add(
+        'warning',
+        'there',
+        `${at} › there`,
+        `line 3 has ${there} characters (aim for ≤ ${THERE_MAX}, three lines on a phone): say the one action; a device whose way differs gets its own step (only:)`,
+      );
+    }
     const drawing = step.image?.src.endsWith('.svg') ? ctx.read(step.image.src) : undefined;
     checkKind(step, { at, tryHere, drawing, cookieKeys: [...cookieKeys, ...siteKeys] }, add);
     checkAway(step, at, ctx.openWords?.(lang), add);

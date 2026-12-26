@@ -34,6 +34,7 @@ const open = withKey ? openLink(lesson.data.open) : undefined;
   <ul class="short-list">
     {lesson.data.short.map((line) => <li set:html={renderInline(line, lesson.lang, lesson.source)} />)}
   </ul>
-  {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} />}
+  {/* Its lines may name the cookie window's key already: then the Open key does not say it again (walkthrough round 3: twice on lessons 16 and 22). */}
+  {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} said={lesson.data.short.join(' ')} />}
   <slot />
 </section>

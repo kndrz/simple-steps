@@ -1,0 +1,3 @@
+section: Fixed
+
+**On a phone, an Open step says when its lines wait under Back / Next** (walkthrough round 19): where the Copy key, the Open key and the cookie line pushed line 3, line 4 and the step's picture under the keys (lessons 8, 11, 22 and 40 at 360 × 740), lines 3 and 4 stand closer with the cookie line after them when that brings line 3 into sight (`is-open-tight`, as on a laptop); otherwise "↓ More below" (`player.moreBelowShort`, a new string for forks to translate) stands over the keys until those parts are scrolled into sight. The keys never move and the line covers no key in sight (`src/scripts/fit.ts`, `src/scripts/more-below.ts`).
