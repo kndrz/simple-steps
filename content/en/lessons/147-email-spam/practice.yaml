@@ -1,0 +1,30 @@
+# Check yourself for lesson 147 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You bought a train ticket, but the email with it isn't in your inbox. What do you do first?
+    answers:
+      - text: I buy the ticket again.
+        why: You may pay twice. Look in Spam first.
+      - text: I look in the Spam folder.
+        right: true
+        why: Tickets and codes often land there.
+      - text: I write a complaint that the ticket never came.
+        why: Too soon. The email may be in Spam.
+  - question: In Spam you find an email “You've won a phone, click here”. What do you do?
+    answers:
+      - text: I press the link; maybe I really won.
+        why: It's a scam. Don't press links like that.
+      - text: I mark it “Not spam” so it doesn't get lost.
+        why: No. It's real spam; leave it there.
+      - text: I leave it there and press nothing.
+        right: true
+        why: Spam belongs there. It deletes itself.
+  - question: Your clinic's appointment reminders keep landing in Spam. What do you do when you find one?
+    answers:
+      - text: I mark it “Not spam”.
+        right: true
+        why: The sender's other emails will go to the inbox.
+      - text: I check Spam every week and change nothing.
+        why: You can. But after “Not spam” you won't need to.
+      - text: I change my mailbox.
+        why: No need. Marking it “Not spam” is enough.

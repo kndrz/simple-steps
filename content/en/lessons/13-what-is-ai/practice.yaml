@@ -4,12 +4,12 @@
 check:
   - question: Which AI answer do you make sure to check?
     answers:
-      - text: “Potato pancakes would be good for dinner.”
+      - text: “Potato pancakes with sour cream would be good for dinner.”
         why: A mistake costs nothing. At worst, dinner turns out different.
       - text: “Take two tablets three times a day.”
         right: true
         why: A dose must be exact. Check with a pharmacist or a doctor.
-      - text: “Wish your sister a garden in full bloom.”
+      - text: “For her birthday, wish your sister a garden in full bloom.”
         why: You read the greeting and change it yourself. There is nothing to check.
   - question: AI wrote down your bank's phone number. What do you do?
     answers:

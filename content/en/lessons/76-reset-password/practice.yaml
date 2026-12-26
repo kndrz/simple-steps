@@ -3,28 +3,28 @@
 check:
   - question: You pressed the link, but the letter with the code hasn't come for two minutes. What do you do?
     answers:
-      - text: Look in the Spam folder.
+      - text: I look in the Spam folder.
         right: true
         why: Such letters sometimes land there. Not there either? Ask for the code again.
-      - text: Make a new account with another email.
+      - text: I make a new account with another email.
         why: Then you lose everything in the old one. Look in the Spam folder first.
-      - text: Press the link ten times in a row.
+      - text: I press the link ten times in a row.
         why: Ten codes come, and only the last one works. Look in Spam first.
   - question: A “bank worker” calls and asks for the code you just got. What do you do?
     answers:
-      - text: Tell it; he's from the bank.
+      - text: I tell it; he's from the bank.
         why: A bank never asks for the code. It's a scammer.
-      - text: Hang up and don't tell it.
+      - text: I hang up and don't tell it.
         right: true
         why: Only scammers ask for the code. Worried? Call your bank on its own number.
-      - text: Tell only half the code.
+      - text: I tell only half the code.
         why: Half a code helps a scammer too. Don't tell any of it.
   - question: A letter says “Your password was changed”, but you didn't change it. What do you do?
     answers:
-      - text: Press the link in the letter and check everything.
+      - text: I press the link in the letter and check everything.
         why: The letter may be fake. Open the site yourself and change your password.
-      - text: Delete it and forget it.
+      - text: I delete it and forget it.
         why: If someone really changed it, you need to act. Open the site yourself.
-      - text: Open the site myself and change the password.
+      - text: I open the site myself and change the password.
         right: true
         why: That way you check the account safely and protect it with a new password.

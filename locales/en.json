@@ -335,11 +335,15 @@
     "close": "Back to the step",
     "shot": "Take a screenshot where you got stuck.",
     "shotHow": "How do I take a screenshot?",
+    "askFirst": "Come back to this lesson and copy this question.",
     "ask": "Come back to this lesson's tab and copy this question.",
     "openAi": "Open {name} and add the screenshot.",
     "send": "In {name}, paste the question next to the screenshot and send it.",
     "askText": "I am doing step “{step}” of the lesson “{lesson}”. The picture shows my screen. What do I press next? Tell me one step at a time, in plain words.",
     "askTextRead": "I am reading step “{step}” of the lesson “{lesson}”. The picture shows my screen. Explain in plain words what it says.",
+    "askOnPhone": "This step is done on your phone, so a screenshot of this computer won't help. Ask AI in words: copy this question.",
+    "openAiOnPhone": "Open {name}, click the text box, press Ctrl and V (Mac: Cmd and V) and send the question. AI will ask what your phone shows.",
+    "askTextOnPhone": "I am doing step “{step}” of the lesson “{lesson}” on my phone. Ask me what my phone's screen shows, then tell me what to press, one step at a time, in plain words.",
     "person": "Or ask a person",
     "inStep": "In this step",
     "askAi": "Still not clear? Ask AI",
@@ -352,7 +356,7 @@
     "openKey": "Open {name}",
     "shotOn": {
       "android": "Android: press the power and volume down buttons at the same time.",
-      "iphone": "iPhone: press the side and volume up buttons at the same time.",
+      "iphone": "iPhone: press the side and volume up buttons at the same time. iPad: the top button and either volume button.",
       "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3. Chromebook: Ctrl and the show windows key."
     },
     "addOn": {
