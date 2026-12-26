@@ -36,7 +36,7 @@ steps:
     text: Atidarykite programėlę, kurioje rašote artimiesiems, ir pokalbį su žmogumi. Laukelio gale ar šalia jo raskite mikrofono ženklą (1).
     image:
       src: media/shared/basics/voice-mic.svg
-      alt: Pokalbis telefone. 1 – apačioje, laukelio gale, apibrėžtas mėlynas mygtukas su mikrofonu.
+      alt: 'Pokalbis telefone, šalia padidinta ekrano apačia. 1 – laukelio gale apibrėžtas mėlynas mygtukas su mikrofonu.'
     tip: Vietoj mikrofono matote kamerą? Vieną kartą paspauskite ją – ženklas pasikeis į mikrofoną.
   - title: Palaikykite ir kalbėkite
     kind: do
@@ -44,7 +44,7 @@ steps:
     text: Palaikykite mikrofoną (1) ir kalbėkite kaip telefonu. Baigę atleiskite – žinutė išsiųsta (2).
     image:
       src: media/shared/basics/voice-hold.svg
-      alt: 'Du telefonai. 1 – pirštas laiko raudoną mikrofono mygtuką, kairėje – raudonas taškas ir rodyklė į kairę. 2 – pokalbyje apibrėžta mėlyna žinutė su garso bangelėmis.'
+      alt: 'Telefonas, šalia padidinta ekrano apačia. 1 – pirštas laiko raudoną mikrofono mygtuką, kairėje – raudonas taškas ir rodyklė į kairę. Toliau pokalbis: 2 – apibrėžta mėlyna žinutė su garso bangelėmis.'
     tip: Telefonas klausia, ar leisti įrašyti garsą? Spauskite „Leisti“ ir palaikykite mikrofoną iš naujo. Persigalvojote? Nepaleisdami nuslinkite pirštu į kairę. „Messenger“ įrašas prasideda vos paspaudus? Kalbėkite, tada paspauskite siuntimo rodyklę. Norite ištrinti? Paspauskite šiukšliadėžę.
   - title: Ilga žinutė – nelaikant mygtuko
     kind: do
@@ -52,7 +52,7 @@ steps:
     text: Palaikykite mikrofoną ir nuslinkite pirštu aukštyn iki spynos (1). Dabar kalbėkite nelaikydami. Baigę paspauskite siuntimo rodyklę (2).
     image:
       src: media/shared/basics/voice-lock.svg
-      alt: 'Du telefonai. 1 – virš raudono mikrofono apibrėžta spyna, rodyklė aukštyn. 2 – vietoj mikrofono apibrėžta mėlyna siuntimo rodyklė.'
+      alt: 'Telefonas, šalia padidinta vieta virš mikrofono. 1 – virš raudono mikrofono apibrėžta spyna, rodyklė aukštyn. Toliau ekrano apačia: 2 – apibrėžta mėlyna siuntimo rodyklė, kairėje – šiukšliadėžė.'
     tip: Gavote balso žinutę? Paspauskite trikampį ant jos – ją išgirsite.
 ---
 Balso žinutė nėra skambutis: artimasis ją išklausys, kai turės laiko.

@@ -14,7 +14,7 @@
 # keyboard-add-*.svg). The letters are drawn as shapes.
 id: 69-own-letters
 status: published
-translatedFrom: {lang: lt, source: "8bee00fa8e9d", practice: "d064a5e457f4"}
+translatedFrom: {lang: lt, source: "e68874358e28", practice: "d064a5e457f4"}
 order: 298
 group: device
 reviewed: 2026-12-25
@@ -41,7 +41,7 @@ steps:
     text: Open your messages and press the box at the bottom; the keyboard appears. Above it, press the gear (1). Press “Languages”, then the plus “Add keyboard” (2). Pick your language and press “Done”.
     image:
       src: media/shared/basics/keyboard-add-android.svg
-      alt: 'Two Android phones. 1, the gear above the keyboard, outlined. 2, in a list, a blue line with a plus, outlined.'
+      alt: 'Three Android phone screens in a row. 1, the gear above the keyboard, outlined. Next, the settings list, its first line with a globe sign pressed. On the last screen, 2, under the language line, a blue line with a plus, outlined.'
     tip: Your language is already in the list? Skip this step. On a Samsung phone, the gear › “Languages and types” › “Manage input languages” › your language. Switch by swiping the space bar.
   - title: Add your language's keyboard
     kind: do

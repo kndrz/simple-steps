@@ -18,7 +18,7 @@ status: published
 order: 113
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "8bea26d0eefe", practice: "c3237b186a24"}
+translatedFrom: {lang: lt, source: "09b3f200b15d", practice: "c3237b186a24"}
 title: Put an appointment in your phone's calendar
 summary: A doctor's appointment, or a tradesperson coming round? Put it in the calendar, and the phone reminds you in good time.
 minutes: 4
@@ -46,7 +46,7 @@ steps:
     text: Open the Google Calendar app. At the bottom right, press **Create**, the plus sign (1). Then press **Event** (2).
     image:
       src: media/shared/calendar/calendar-open-android.svg
-      alt: 'Two phones showing a month calendar. 1: in the bottom right, the button with a plus sign is ringed. 2: in the menu that opens, the line with a calendar sign is ringed.'
+      alt: 'A phone with a month calendar; beside it, the bottom right corner enlarged. 1: the button with a plus sign is ringed. The same corner with the menu open. 2: the line with a calendar sign is ringed.'
       marked: [Create, Event]
     tip: On a Samsung phone you can also use its own Calendar app. Its plus sign is at the bottom right too.
   - title: Type it in and save
@@ -56,7 +56,7 @@ steps:
     text: Type what it is, for example “Doctor” (1). Set the day and the time (2). At the top right, press **Save** (3).
     image:
       src: media/shared/calendar/calendar-save-android.svg
-      alt: 'Two phones showing the event form. 1: the title field is ringed. 2: the day and time lines are ringed. 3: the blue button in the top right is ringed.'
+      alt: 'A phone with the event form; beside it, its top part enlarged. 1: the title field is ringed. 2: the day and time lines are ringed. 3: the blue button in the top right is ringed.'
       marked: [Save]
     tip: You set when it reminds you in the line with the bell. Press it and choose, for example, 1 hour before. Saved a test appointment? Open it and delete it.
   - title: Create an event
@@ -66,7 +66,7 @@ steps:
     text: Open the Calendar app. Press the plus sign (1). It's in the top right or at the bottom of the screen. Type what it is, for example “Doctor” (2).
     image:
       src: media/shared/calendar/calendar-open-iphone.svg
-      alt: 'Two iPhone screens. 1: in the day calendar, the red plus sign in the top right is ringed. 2: in the new event form, the title field is ringed.'
+      alt: 'An iPhone with the day calendar; beside it, the top right corner enlarged. 1: the red plus sign is ringed. An arrow leads to the new event form. 2: the title field is ringed.'
       marked: [plus sign]
   - title: Set the time and save
     kind: do
@@ -75,7 +75,7 @@ steps:
     text: Press the start and end lines and set the day and the time (1). Press **Alert** and choose when to be reminded, for example 1 hour before (2). At the top right, press the tick (3).
     image:
       src: media/shared/calendar/calendar-save-iphone.svg
-      alt: 'An iPhone screen showing the event form. 1: the day and time lines are ringed. 2: the line with a bell is ringed. 3: the blue tick in the top right is ringed.'
+      alt: 'An iPhone with the event form; beside it, its top part enlarged. 1: the day and time lines are ringed. 2: the line with a bell is ringed. 3: the blue tick in the top right is ringed.'
       marked: [Alert, tick]
     tip: You see the word “Done” or “Add” instead of a tick? Press it. Saved a test appointment? Open it and delete it.
 ---
