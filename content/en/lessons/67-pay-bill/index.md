@@ -5,7 +5,7 @@
 # (media/shared/bill/*.svg); the bank is the sign of a building. Facts and sources: the lt lesson.
 id: 67-pay-bill
 status: published
-translatedFrom: {lang: lt, source: "e0138ec6db42", practice: "1bcb3ea6a043"}
+translatedFrom: {lang: lt, source: "388afdec6c06", practice: "33b407cf66c6"}
 countryChecked: [short 4, step 1 tip, step 4 tip]
 order: 296
 group: services

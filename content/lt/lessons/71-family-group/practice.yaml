@@ -7,19 +7,19 @@ check:
         why: Grupėje tai pamatys ir sesuo. Rašykite kitiems atskirai.
       - text: Kiekvienam kitam atskirai.
         right: true
-        why: Asmeninės žinutės grupės nariai nemato, ir staigmena lieka staigmena.
+        why: Asmeninės žinutės grupės nariai nemato, tad staigmena lieka staigmena.
       - text: Grupėje, bet paprašysiu neskaityti.
         why: Grupėje žinutę mato visi. Rašykite kitiems atskirai.
   - question: Kuriant grupę, brolio sąraše nėra. Ką darote?
     answers:
       - text: Išsaugau jo numerį telefone su vardu.
         right: true
-        why: Išsaugotas kontaktas atsiras „Viber“ sąraše, ir jį pažymėsite.
+        why: Išsaugotas kontaktas atsiras „Viber“ sąraše – tada jį pažymėsite.
       - text: Kuriu grupę be jo – vėliau pridėti neįmanoma.
         why: Žmonių galima pridėti ir vėliau. Pirma išsaugokite numerį.
       - text: Įrašau jo vardą grupės pavadinime.
         why: Pavadinimas žmogaus nepakviečia. Išsaugokite numerį ir pažymėkite brolį.
-  - question: Grupė vakarais siunčia daug žinučių, telefonas vis skamba. Ką darote?
+  - question: Grupėje vakarais daug žinučių, telefonas vis skamba. Ką darote?
     answers:
       - text: Išeinu iš grupės.
         why: Taip neteksite naujienų. Užtenka grupę nutildyti.

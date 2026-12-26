@@ -26,5 +26,5 @@ check:
       - text: Operatoriaus adresą įrašau ranka.
         right: true
         why: Taip pateksite į tikrą operatoriaus svetainę.
-      - text: Spaudžiu, bet kortelės neįvedu.
-        why: Ir neįvedus kortelės, svetainė gali būti netikra. Įrašykite adresą patys.
+      - text: Spaudžiu, bet kortelės duomenų neįrašau.
+        why: Ir neįrašius kortelės duomenų, svetainė gali būti netikra. Įrašykite adresą patys.
