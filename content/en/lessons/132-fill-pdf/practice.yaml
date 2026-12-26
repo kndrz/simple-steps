@@ -1,0 +1,30 @@
+# Check yourself for lesson 132 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: An employer sent a questionnaire as a PDF. What's the fastest way to fill it in?
+    answers:
+      - text: I type straight into the boxes.
+        right: true
+        why: No printing needed. Just don't forget to save.
+      - text: I print it, fill it in by hand and scan it.
+        why: That's only for a scanned page. Fill in a form on the computer.
+      - text: I copy the whole questionnaire into an email.
+        why: Slow, and the order of the boxes may get mixed up. Fill in the PDF.
+  - question: You filled in the form, closed it, and it opens empty. What happened?
+    answers:
+      - text: The form wasn't saved before closing.
+        right: true
+        why: When you're done, press Ctrl and S (Command and S on a Mac).
+      - text: The computer deleted what you typed by itself.
+        why: No. Your entries stay only once you save.
+      - text: PDF files are always read-only and can't be filled in.
+        why: Forms can be filled in. You just need to save.
+  - question: You click an empty spot, but nothing gets typed. Why?
+    answers:
+      - text: It's a scanned page, not a form.
+        right: true
+        why: Then print it, fill it in by hand and scan it.
+      - text: The keyboard is broken and needs replacing.
+        why: No. It's a scanned page, not a form.
+      - text: You need an expensive PDF program.
+        why: Not necessarily. It's a page without boxes, so print it and fill it in by hand.

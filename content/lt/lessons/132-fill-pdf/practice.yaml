@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 132 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Darbdavys atsiuntė anketą PDF formatu. Kaip ją užpildote greičiausiai?
+    answers:
+      - text: Rašau tiesiai į langelius.
+        right: true
+        why: Spausdinti nereikia. Tik nepamirškite išsaugoti.
+      - text: Išspausdinu, užpildau ranka ir nuskenuoju.
+        why: Tinka tik nuskenuotam lapui. Formą pildykite kompiuteryje.
+      - text: Perrašau visą anketą į laiško tekstą.
+        why: Ilgai, o laukelių tvarka gali susimaišyti. Pildykite PDF.
+  - question: Užpildėte formą, uždarėte, o atidarius ji tuščia. Kas nutiko?
+    answers:
+      - text: Forma nebuvo išsaugota prieš uždarant.
+        right: true
+        why: Baigę paspauskite „Ctrl“ ir S („Mac“ – „Command“ ir S).
+      - text: Kompiuteris pats ištrynė, ką parašėte.
+        why: Ne. Įrašai lieka tik išsaugojus.
+      - text: PDF failai visada būna tik skaitomi, jų pildyti negalima.
+        why: Formas galima pildyti. Tik reikia išsaugoti.
+  - question: Spustelite į tuščią vietą, bet niekas nesirašo. Kodėl?
+    answers:
+      - text: Tai nuskenuotas lapas, o ne forma.
+        right: true
+        why: Tada spausdinkite, pildykite ranka ir nuskenuokite.
+      - text: Klaviatūra sugedo ir ją reikia keisti.
+        why: Ne. Tai nuskenuotas lapas, o ne forma.
+      - text: Reikia brangios PDF programos.
+        why: Nebūtina. Tai lapas be laukelių – spausdinkite ir pildykite ranka.
