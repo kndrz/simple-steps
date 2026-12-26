@@ -19,7 +19,7 @@
 set -euo pipefail
 
 out="${GITHUB_OUTPUT:-/dev/stdout}"
-full='[{"tests":"refit","part":1,"of":1},{"tests":"pages","part":1,"of":1},{"tests":"others","part":1,"of":2},{"tests":"others","part":2,"of":2}]'
+full='[{"tests":"refit","part":1,"of":1},{"tests":"pages","part":1,"of":2},{"tests":"pages","part":2,"of":2},{"tests":"others","part":1,"of":2},{"tests":"others","part":2,"of":2}]'
 one='[{"tests":"all","part":1,"of":2},{"tests":"all","part":2,"of":2}]'
 
 whole() {

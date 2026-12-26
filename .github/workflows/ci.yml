@@ -118,7 +118,7 @@ jobs:
     timeout-minutes: 30 # a cap for a hung run; the longest part takes about 23
     strategy:
       fail-fast: false # one run names every failing test
-      # Every lesson: refit, pages and others in two parts. A lesson's pull request: all of them in two parts.
+      # Every lesson: refit, then pages and others in two parts each. A lesson's pull request: all of them in two parts.
       matrix:
         include: ${{ fromJSON(needs.scope.outputs.matrix) }}
     steps:

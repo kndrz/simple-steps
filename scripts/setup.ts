@@ -137,7 +137,8 @@ export function applySetup(doc: Document, a: SetupAnswers): Document {
   doc.set('locales', locales);
   doc.set('siteName', doc.createNode(a.siteName));
   // The old address in other languages is not the new address's (operator.addressIn).
-  if (doc.getIn(['operator', 'address']) !== a.operator.address && doc.hasIn(['operator', 'addressIn'])) doc.deleteIn(['operator', 'addressIn']);
+  if (doc.getIn(['operator', 'address']) !== a.operator.address && doc.hasIn(['operator', 'addressIn']))
+    doc.deleteIn(['operator', 'addressIn']);
   for (const [key, value] of Object.entries(a.operator)) doc.setIn(['operator', key], value);
   // The details are this site's: a public build stops if the address changes by hand without them.
   doc.setIn(['operator', 'forUrl'], a.url);

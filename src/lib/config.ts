@@ -188,7 +188,11 @@ const configSchema = z
      * out = the lessons stay general. A new site starts without them (npm run setup).
      */
     countrySites: z
-      .object({ doctorBooking: countrySite.optional(), publicTv: countrySite.optional(), taxFiling: countrySite.optional() } satisfies Record<CountrySiteKey, unknown>)
+      .object({
+        doctorBooking: countrySite.optional(),
+        publicTv: countrySite.optional(),
+        taxFiling: countrySite.optional(),
+      } satisfies Record<CountrySiteKey, unknown>)
       .strict()
       .default({}),
     /** One lesson offered on home above the title, for those who came for it (lesson 5, a first AI question). Left out = none. */

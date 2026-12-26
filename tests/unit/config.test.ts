@@ -54,7 +54,11 @@ describe('site config', () => {
   it("a country's own websites: {{countrySites.<key>.…}} is there for every key, empty when left out", () => {
     expect([...COUNTRY_SITE_KEYS]).toEqual([...COUNTRY_SITES]);
     const none = siteContext('lt', parseConfig(stringify(base)));
-    expect(none.countrySites).toEqual({ doctorBooking: { url: '', name: '', address: '' }, publicTv: { url: '', name: '', address: '' }, taxFiling: { url: '', name: '', address: '' } });
+    expect(none.countrySites).toEqual({
+      doctorBooking: { url: '', name: '', address: '' },
+      publicTv: { url: '', name: '', address: '' },
+      taxFiling: { url: '', name: '', address: '' },
+    });
     const own = (site: object) =>
       siteContext('en', parseConfig(variant((c) => (c.countrySites = { doctorBooking: site })))).countrySites.doctorBooking;
     expect(own({ url: 'https://www.booking.example/visits', name: 'Booking' })).toEqual({
