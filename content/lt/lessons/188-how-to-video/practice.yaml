@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 188 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Reikia išvalyti „Bosch“ indaplovės filtrą. Ką rašote „YouTube“ paieškoje?
+    image:
+      src: media/shared/howtovideo/search-type.svg
+      alt: '„YouTube“ paieška telefone ir naršyklėje (youtube.com): tuščias paieškos laukelis su žymekliu, telefone apačioje – klaviatūra.'
+    answers:
+      - text: Bosch indaplovės apžvalga
+        why: Apžvalga pasakys, ar verta pirkti, bet ne kaip išvalyti filtrą.
+      - text: kaip išvalyti indaplovės filtrą Bosch
+        right: true
+        why: Darbas ir modelis – rasite vaizdo įrašų būtent apie jūsų indaplovę.
+      - text: kaip išvalyti filtrą namuose
+        why: Kokį filtrą? Rasite visko – nuo dulkių siurblio iki akvariumo.
+  - question: Vaizdo įrašas jau rodo kitą dalį, o jūs dar atsukinėjate varžtą. Ką darote?
+    answers:
+      - text: Žiūriu toliau, padarysiu vėliau iš atminties.
+        why: Lengva pamiršti. Sustabdykite ir darykite po dalį.
+      - text: Sustabdau vaizdo įrašą ir baigiu savo dalį.
+        right: true
+        why: Vaizdas palauks. Baigę paleiskite jį toliau.
+      - text: Skubu, kad spėčiau kartu.
+        why: Skubant lengva suklysti. Sustabdykite vaizdo įrašą.
+  - question: Vaizdo įrašas judesį parodė per greitai, ir nespėjote pamatyti. Kas greičiausia?
+    answers:
+      - text: Paleisti vaizdo įrašą iš pradžių.
+        why: Galima, bet ilgai. Užtenka grįžti 10 sekundžių.
+      - text: Ieškoti kito, lėtesnio vaizdo įrašo.
+        why: Nebūtina. Grįžkite 10 sekundžių ir pažiūrėkite dar kartą.
+      - text: Grįžti 10 sekundžių ir pažiūrėti dar kartą.
+        right: true
+        why: Telefone du kartus paspauskite kairę vaizdo pusę, kompiuteryje – J.
