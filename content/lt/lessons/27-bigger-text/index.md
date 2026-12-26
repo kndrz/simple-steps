@@ -58,22 +58,22 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite programėlę **Nustatymai**. Viršuje spauskite didinamąjį stiklą (1), parašykite **Šrifto dydis** ir atidarykite tą eilutę (2). Slankiklį patraukite į dešinę.
+      Atidarykite **Nustatymai** – programėlę su krumpliaračiu. Viršuje spauskite didinamąjį stiklą (1), parašykite **Šrifto dydis** ir atidarykite tą eilutę (2). Slankiklį patraukite į dešinę.
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodžius, apibrėžta pirmoji rasta eilutė.'
       marked: [Šrifto dydis]
       unmarked: {Nustatymai: earlier}
-    tip: Nustatymus rasite pradžios ekrane arba visų programėlių sąraše – tai krumpliaratis. Paieškos nėra? Atidarykite eilutę **Ekranas**, šrifto dydis dažnai būna joje.
+    tip: Pradžios ekrane krumpliaračio nėra? Perbraukite nuo apačios aukštyn – atsidarys visos programėlės. Paieškos nėra? Atidarykite eilutę **Ekranas**, šrifto dydis dažnai būna joje.
   - title: Padidinkite savo raides
     kind: do
     only: [iphone]
     away: true
     text: |
-      Atidarykite programėlę **Nustatymai**. Spauskite **Ekranas ir šviesumas** (1), tada **Teksto dydis** (2). Slankiklį patraukite į dešinę.
+      Atidarykite **Nustatymai** – programėlę su krumpliaračiu. Spauskite **Ekranas ir šviesumas** (1), tada **Teksto dydis** (2). Slankiklį patraukite į dešinę.
     image:
       src: media/shared/basics/settings-text-size.svg
-      alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su saule. 2 – atsivėrusiame puslapyje apibrėžta eilutė po dviem mažais telefonais.'
+      alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su saule. 2 – atsidariusiame puslapyje apibrėžta eilutė po dviem mažais telefonais.'
       marked: [Ekranas ir šviesumas, Teksto dydis]
       unmarked: {Nustatymai: earlier}
     tip: Slankiklis jau gale, o raidės vis dar per mažos? Nustatymuose spauskite **Prieinamumas**, **Ekranas ir teksto dydis**, **Padidintas tekstas** ir įjunkite **Didesni prieinamumo dydžiai**. Tada tame puslapyje patraukite slankiklį į dešinę.

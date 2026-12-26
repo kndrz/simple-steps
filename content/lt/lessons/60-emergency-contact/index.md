@@ -28,6 +28,7 @@ summary: Nutiko nelaimė arba pametėte telefoną? Kitas žmogus užrakintame ek
 minutes: 4
 recipe: how-to
 level: everyday
+sensitive: true
 teaches: [emergency-contact]
 skills: {emergency-contact: Įrašyti artimąjį užrakintame ekrane}
 platforms: [android, iphone]
