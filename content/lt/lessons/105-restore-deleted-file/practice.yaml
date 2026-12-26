@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 105 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Prieš penkias savaites „Chromebook“ kompiuteryje ištrynėte failą. Ar jis dar šiukšliadėžėje?
+    answers:
+      - text: Taip, jis ten lieka visada.
+        why: Ne. „Chromebook“ šiukšliadėžę ištuština pats, po 30 dienų.
+      - text: Ne, jo ten jau nebėra.
+        right: true
+        why: Po 30 dienų „Chromebook“ ištrina failą visam laikui. Grąžinkite neatidėlioję.
+      - text: Taip, jei jo per tą laiką neatidarinėjau.
+        why: Ne. Svarbu tik laikas – po 30 dienų failas ištrinamas.
+  - question: Šiukšlinė atrodo pilna. Ar ją reikia ištuštinti?
+    image:
+      src: media/shared/restore/restore-full.svg
+      alt: 'Kompiuterio darbalaukis. Didelė šiukšlinė, iš kurios kyšo popieriai.'
+    answers:
+      - text: Tik kai tų failų nereikės.
+        right: true
+        why: Ištuštinus failų grąžinti nebepavyks.
+      - text: Taip, kasdien, kad būtų tvarka.
+        why: Nebūtina. Taip prarasite galimybę grąžinti netyčia ištrintą failą.
+      - text: Taip, kitaip kompiuteris suges.
+        why: Ne. Pilna šiukšlinė kompiuteriui nekenkia.
+  - question: Vakar ištuštinote šiukšlinę, o šiandien prireikė ten buvusio failo. Ar grąžinsite jį iš šiukšlinės?
+    answers:
+      - text: Taip, ištuštinti failai ten lieka savaitę.
+        why: Ne. Ištuštinus šiukšlinę, failų joje nebelieka.
+      - text: Taip, jei perkrausiu kompiuterį.
+        why: Ne. Perkrovimas failo nesugrąžins.
+      - text: Ne, jo ten nebėra.
+        right: true
+        why: Ištuštinus šiukšlinę, failo iš jos nebegrąžinsite. Gal kas nors turi jo kopiją?

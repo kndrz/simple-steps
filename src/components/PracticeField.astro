@@ -1,16 +1,19 @@
 ---
 /**
- * A box to type or paste into (`field:` on a step): practising paste on a real field. Nothing is
+ * A box to type or paste into (`field:` on a step): practising paste on a real field, or fixing
+ * the words already in it (`fieldText:`). Nothing is
  * sent or saved (docs/PRIVACY: no tracking).
  */
 interface Props {
   label: string;
   textLang: string;
   id: string;
+  /** Words already in the box (`fieldText:`), for the learner to fix. */
+  text?: string;
 }
-const { label, textLang, id } = Astro.props;
+const { label, textLang, id, text } = Astro.props;
 ---
 <div class="practice-field">
   <label for={id} lang={textLang}>{label}</label>
-  <textarea id={id} rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+  <textarea id={id} rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false">{text}</textarea>
 </div>

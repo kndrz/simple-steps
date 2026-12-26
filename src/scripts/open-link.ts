@@ -55,6 +55,16 @@ function pick(items: HTMLElement[], device: BackFamily, way: BackWay): string {
   return own ? way : device;
 }
 
+/** Add the line `id` to the description of the keys described by it (`on`), or take it out. */
+function describe(root: ParentNode, id: string, on: boolean) {
+  for (const key of root.querySelectorAll<HTMLElement>(`[aria-describedby~="${id}"], [data-described-by~="${id}"]`)) {
+    key.dataset.describedBy ??= key.getAttribute('aria-describedby') ?? '';
+    const ids = key.dataset.describedBy.split(' ').filter((one) => one && (on || one !== id));
+    if (ids.length) key.setAttribute('aria-describedby', ids.join(' '));
+    else key.removeAttribute('aria-describedby');
+  }
+}
+
 /**
  * Show the words of the browser's way (`way`, on a device `family`) in every way back: a line or a
  * panel that does not know its device yet takes `family`'s; one written for a device (its page's
@@ -71,6 +81,10 @@ export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay =
     // The short line under a step's title names the tab on every device (a phone's key to it only
     // on a phone); any other line with nothing for this device stays out of sight.
     if (!line.hasAttribute('data-short')) line.hidden = !line.querySelector(':scope > [data-for]:not([hidden])');
+    // A line out of sight describes nothing: referred to by its id, a screen reader would still read
+    // it (review of the player round: on a computer the Open key of a phone-only step read every
+    // phone's way to its tabs).
+    if (line.id) describe(root, line.id, !line.hidden);
   }
   // A step written for a browser too (`browsers:`, src/components/Player.astro): its text, picture
   // and tip for the browser shown, the step's own (its device's usual browser) for any other.
@@ -104,6 +118,14 @@ export function initOpenLink(root: ParentNode = document, userAgent = navigator.
   const key = root.querySelector<HTMLElement>('[data-open]');
   const next = root.querySelector<HTMLElement>('.player-nav [data-open-first]');
   if (!key || !next) return;
+  // A step done on a phone, read on a computer (as Copy, src/scripts/prompt-copy.ts): the site is
+  // opened on the phone, so the Open key here stays plain and the step's main key takes the amber.
+  if (familyOf(userAgent) === 'computer' && key.dataset.phonesOnly !== undefined && key.closest('.player-say')) {
+    key.classList.add('button-secondary');
+    next.classList.remove('button-secondary');
+    delete next.dataset.openFirst;
+    return;
+  }
   key.addEventListener('click', () => {
     next.classList.remove('button-secondary');
     key.classList.add('button-secondary');

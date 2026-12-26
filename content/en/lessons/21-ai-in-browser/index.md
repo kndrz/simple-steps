@@ -32,7 +32,7 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "daab2ea6a609", practice: "30b21a9ca9ec"}
+translatedFrom: {lang: lt, source: "134c35c03c2a", practice: "30b21a9ca9ec"}
 countryChecked: [short 1, step 1 tip, step 2 tip]
 order: 21
 group: safe
@@ -195,7 +195,7 @@ steps:
     image:
       src: media/shared/browser/store-maker.svg
       alt: The page of one extension in the store. Under its name, the line with the maker and a small tick badge is circled.
-    tip: Check an extension as in [the lesson about extensions](lesson:20-browser-extensions). Start from the website of the company and read what it asks for. You have stopped using an AI extension? Remove it. [Step 8 of the extensions lesson](lesson:20-browser-extensions/8) shows how.
+    tip: 'Install only from the company''s website or the Chrome Web Store. If it asks to read and change all your data on all websites and you don''t see why, press **Cancel**. You have stopped using an AI extension? Remove it: [step 3 of the extensions lesson](lesson:20-browser-extensions/3) shows how.'
 ---
 Chrome, Edge and other browsers now come with AI. It can explain the page you are reading. Some of it can even click for you.
 

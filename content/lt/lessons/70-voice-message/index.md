@@ -1,0 +1,58 @@
+---
+# Įrenginio pamoka: balso žinutė pokalbių programėlėje. Ne mokinio tekstas.
+# Kodėl ši pamoka: kalbėti greičiau nei rašyti, ypač kai pirštai nelankstūs ar raidės per smulkios; artimieji
+# dažnai bendrauja „Viber“, „WhatsApp“ ar „Messenger“.
+# Faktai (2026-12-25):
+# - „Viber“: „tap and hold the microphone button“, „Release the button to Send“, nuslinkus – atšaukti, nuslinkus
+#   aukštyn – užrakinti ir kalbėti nelaikant, tada „Send“ (https://help.viber.com/hc/en/articles/9423180947869).
+# - „WhatsApp“: palaikytas mikrofonas įrašo, atleistas siunčia, nuslinkus aukštyn – užraktas (WhatsApp DUK,
+#   https://faq.whatsapp.com/657157755756612; puslapis automatiškai neatsidarė, remiamasi paieškos santrauka).
+# - „Messenger“: įrašas gali prasidėti vos paspaudus mikrofoną, tada siunčiama rodykle – todėl patarimas.
+# Programėlių ekranai nubraižyti bendrai, ne pagal vieną programėlę, todėl unverified:.
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/voice-*.svg).
+id: 70-voice-message
+status: published
+order: 299
+group: device
+reviewed: 2026-12-25
+unverified: "Pokalbių programėlių ekranai nubraižyti bendrai, ne pagal vieną programėlę; nė vienos programėlės eiga nematyta tikrame telefone – remiamasi „Viber“ ir „WhatsApp“ pagalbos puslapiais"
+title: Nusiųskite balso žinutę
+summary: Rašyti ilgai? Pasakykite žinutę balsu – artimasis ją išklausys, kai jam patogu.
+minutes: 3
+recipe: how-to
+level: everyday
+teaches: [voice-message]
+skills: {voice-message: Nusiųsti balso žinutę pokalbių programėlėje}
+platforms: [android, iphone]
+short:
+  - Atidarykite pokalbį „Viber“, „WhatsApp“ ar „Messenger“ programėlėje.
+  - Palaikykite mikrofoną laukelio gale ir kalbėkite.
+  - Atleiskite – žinutė išsiųsta. Persigalvojote? Nepaleisdami nuslinkite pirštu į kairę.
+  - Ilga žinutė? Nuslinkite pirštu aukštyn iki spynos ir kalbėkite nelaikydami.
+steps:
+  - title: Raskite mikrofoną
+    kind: do
+    away: true
+    text: Atidarykite programėlę, kurioje rašote artimiesiems, ir pokalbį su žmogumi. Laukelio gale ar šalia jo raskite mikrofono ženklą (1).
+    image:
+      src: media/shared/basics/voice-mic.svg
+      alt: Pokalbis telefone. 1 – apačioje, laukelio gale, apibrėžtas mėlynas mygtukas su mikrofonu.
+    tip: Vietoj mikrofono matote kamerą? Vieną kartą paspauskite ją – ženklas pasikeis į mikrofoną.
+  - title: Palaikykite ir kalbėkite
+    kind: do
+    away: true
+    text: Palaikykite mikrofoną (1) ir kalbėkite kaip telefonu. Baigę atleiskite – žinutė išsiųsta (2).
+    image:
+      src: media/shared/basics/voice-hold.svg
+      alt: 'Du telefonai. 1 – pirštas laiko raudoną mikrofono mygtuką, kairėje – raudonas taškas ir rodyklė į kairę. 2 – pokalbyje apibrėžta mėlyna žinutė su garso bangelėmis.'
+    tip: Telefonas klausia, ar leisti įrašyti garsą? Spauskite „Leisti“ ir palaikykite mikrofoną iš naujo. Persigalvojote? Nepaleisdami nuslinkite pirštu į kairę. „Messenger“ įrašas prasideda vos paspaudus? Kalbėkite, tada paspauskite siuntimo rodyklę. Norite ištrinti? Paspauskite šiukšliadėžę.
+  - title: Ilga žinutė – nelaikant mygtuko
+    kind: do
+    away: true
+    text: Palaikykite mikrofoną ir nuslinkite pirštu aukštyn iki spynos (1). Dabar kalbėkite nelaikydami. Baigę paspauskite siuntimo rodyklę (2).
+    image:
+      src: media/shared/basics/voice-lock.svg
+      alt: 'Du telefonai. 1 – virš raudono mikrofono apibrėžta spyna, rodyklė aukštyn. 2 – vietoj mikrofono apibrėžta mėlyna siuntimo rodyklė.'
+    tip: Gavote balso žinutę? Paspauskite trikampį ant jos – ją išgirsite.
+---
+Balso žinutė nėra skambutis: artimasis ją išklausys, kai turės laiko.
