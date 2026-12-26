@@ -23,7 +23,7 @@ teaches: [checklist-note]
 skills: {checklist-note: Rašyti sąrašą telefono užrašuose}
 platforms: [android, iphone]
 short:
-  - Atidarykite užrašų programą – „Google Keep“ („Android“), „Samsung Notes“ („Samsung“) ar **Užrašai** („iPhone“).
+  - Atidarykite užrašų programą – „Google Keep“ („Android“), „Samsung Notes“ („Samsung“) ar „Užrašai“ („iPhone“).
   - Sukurkite naują užrašą, parašykite pavadinimą ir pasirinkite sąrašą su langeliais.
   - Kiekvieną pirkinį rašykite naujoje eilutėje.
   - Parduotuvėje paspauskite langelį prie to, ką įsidėjote į krepšelį.
@@ -56,12 +56,12 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Užrašai**. Apačioje dešinėje paspauskite **Naujas užrašas** (pieštukas kvadrate) (1). Parašykite „Pirkiniai“ ir pradėkite naują eilutę. Virš klaviatūros paspauskite **Kontrolinis sąrašas** (apskritimas su varnele) (2) ir įrašykite tris pirkinius.
+    sensitive: false
+    text: Atidarykite „Užrašai“. Apačioje dešinėje paspauskite **Naujas užrašas** (pieštukas kvadrate) (1). Parašykite „Pirkiniai“ ir pradėkite naują eilutę. Virš klaviatūros paspauskite **Kontrolinis sąrašas** (apskritimas su varnele) (2) ir įrašykite tris pirkinius.
     image:
       src: media/shared/shoplist/list-iphone.svg
       alt: 'Du telefono ekranai. 1 – kairiajame apačioje dešinėje apibrėžtas pieštuko kvadrate ženklas. 2 – dešiniajame, virš klaviatūros, apibrėžtas apskritimas su varnele.'
       marked: [Naujas užrašas, Kontrolinis sąrašas]
-      unmarked: {Užrašai: device}
     tip: Pirma eilutė tampa užrašo pavadinimu – todėl pirmiausia „Pirkiniai“. Baigę paspauskite **Atlikta**.
   - title: Pažymėkite nupirktą
     kind: do

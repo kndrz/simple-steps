@@ -4,7 +4,7 @@ status: published
 order: 355
 group: life
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "e0bb2b483a31", practice: "ab3aa5b244fa"}
+translatedFrom: {lang: lt, source: "69d07ec36cdd", practice: "ab3aa5b244fa"}
 unverified: "Samsung Notes is only described; the Google Keep words need checking on a real screen"
 title: A shopping list on your phone
 summary: Left the paper list on the table again? Write your shopping on your phone and tick off what you've bought in the shop.
@@ -15,7 +15,7 @@ teaches: [checklist-note]
 skills: {checklist-note: Write a list in the phone's notes}
 platforms: [android, iphone]
 short:
-  - "Open the notes app: Google Keep (Android), Samsung Notes (Samsung) or **Notes** (iPhone)."
+  - "Open the notes app: Google Keep (Android), Samsung Notes (Samsung) or Notes (iPhone)."
   - Make a new note, write a title and choose a list with boxes.
   - Write each item on a new line.
   - In the shop, press the box next to what's in your basket.
@@ -38,7 +38,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open Google Keep. Press the plus (**Create**) (1), then **List** (2). At the top, write the title “Shopping”, and below it three items, each on a new line.
+    text: Open Google Keep. Press the plus, **Create** (1), then **List** (2). At the top, write the title “Shopping”, and below it three items, each on a new line.
     image:
       src: media/shared/shoplist/list-android.svg
       alt: 'Two phone screens. 1: on the left, in the list of notes, the plus button at the bottom outlined. 2: on the right, in the menu that opened, the row with a box sign outlined.'
@@ -48,12 +48,12 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Open **Notes**. At the bottom right, press **New Note** (a pencil in a square) (1). Type “Shopping” and start a new line. Above the keyboard, press **Checklist** (a circle with a tick) (2) and type three items.
+    sensitive: false
+    text: Open Notes. At the bottom right, press the pencil in a square, **New Note** (1). Type “Shopping” and start a new line. Above the keyboard, press the circle with a tick, **Checklist** (2), and type three items.
     image:
       src: media/shared/shoplist/list-iphone.svg
       alt: 'Two phone screens. 1: on the left, the pencil-in-a-square sign at the bottom right outlined. 2: on the right, above the keyboard, the circle with a tick outlined.'
       marked: [New Note, Checklist]
-      unmarked: {Notes: device}
     tip: The first line becomes the note's title, so write “Shopping” first. When you're done, press **Done**.
   - title: Tick off what you've bought
     kind: do
