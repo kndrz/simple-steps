@@ -7,6 +7,7 @@
 # (https://support.google.com/photos/answer/6131416). „iPhone“ Nuotraukos – „Collections“ › „Shared Albums“ › pliusas,
 # pavadinimas, nuotraukos; „Manage Shared Album“ › „Invite Participants“ arba „Copy Album Link“; reikia įjungti
 # „Shared Albums“ „iCloud“ nustatymuose (https://support.apple.com/108314).
+# Lietuviškai „Apple“ jungiklį ir skiltį vadina „Bendrinami albumai“ (https://support.apple.com/lt-lt/guide/iphone/iph3d2676c9/ios).
 # Lietuviškų užrašų tikrame ekrane niekas nematė, todėl žingsniai rodo ženklus.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/album/album-*.svg).
 id: 150-shared-album
@@ -63,7 +64,7 @@ steps:
     image:
       src: media/shared/album/album-i-make.svg
       alt: 'Du telefonai. 1 – apatinėje juostoje apibrėžtas antrasis ženklas. 2 – kitame ekrane prie eilutės apibrėžtas mėlynas pliusas.'
-    tip: Bendrų albumų nėra? Įjunkite juos – Nustatymai, jūsų vardas, „iCloud“, Nuotraukos, „Bendri albumai“.
+    tip: Bendrų albumų nėra? Įjunkite juos – Nustatymai, jūsų vardas, „iCloud“, Nuotraukos, „Bendrinami albumai“.
   - title: Pavadinkite ir pažymėkite
     kind: do
     only: [iphone]
