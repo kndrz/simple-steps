@@ -5,3 +5,5 @@ section: Fixed
 **"Do this on your phone" on a phone's quick-settings step** (lessons 47, 50 and 93): a phone-only step to do that leaves no app (`away: none`) said nothing about the phone when read on a computer; it now opens with the line, as any step done on a phone (`src/components/Player.astro`).
 
 **"More below" for a phone's answer cards and a tight come-back card**: a read step's compare cards waiting under Back / Next now turn the phone's "More below" on (lesson 1 step 2 at 360 × 740), with the same first-line guard; where the come-back card would leave a step's first line under the keys, the card first goes tight as on a 320px phone, then "More below" says the step goes on (`src/scripts/more-below.ts`, `src/scripts/fit.ts`).
+
+**Nothing goes to the clipboard on a step whose screen holds something private** (`sensitive:`): the footer's email Copy key stays hidden and "Send this step" offers no copy-the-link fallback, as filling the clipboard is how a fake check robs people. The "Stuck?" safety note no longer names passwords and codes only: it speaks of anything private (lt and en) (`src/scripts/help.ts`, `src/scripts/email-copy.ts`).

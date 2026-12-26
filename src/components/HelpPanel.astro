@@ -58,7 +58,7 @@ const how = ai?.lesson !== from.slug ? ai?.lesson : undefined;
  */
 const noShot = ai?.lesson === from.slug;
 ---
-<section id="help" class="help" aria-labelledby="help-title" data-help lang={lang}>
+<section id="help" class="help" aria-labelledby="help-title" data-help data-sensitive={sensitive ? '' : undefined} lang={lang}>
   <p class="help-close" data-help-close-row hidden>
     <button type="button" class="button button-secondary" data-help-close><X class="icon" />{t('help.close')}</button>
   </p>
