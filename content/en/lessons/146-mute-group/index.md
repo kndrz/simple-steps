@@ -4,14 +4,15 @@
 # Muting one chat keeps the messages coming; only the phone stays quiet. Lessons 60 (pushy notifications) and 71 (family group) are next door.
 # Sources (read 2026-12-26): WhatsApp, chat info › Mute, for 8 hours, 1 week or Always
 # (https://faq.whatsapp.com/694350718331007); Viber, in the group Info (Android) or the group's name (iPhone) › Mute chat
-# (lesson 71's source); Messenger, turning group chat notifications on or off
+# (lesson 71's source; it now offers a time too); Google Messages, Group details › Notifications ›
+# Silent (https://support.google.com/messages/answer/6080337); Messenger, turning group chat notifications on or off
 # (https://www.messenger.com/help/messenger-app/276605209445733). The path is the same in all three: the name at the
 # top, then the bell. Nobody saw the screens on a real phone, so the steps show signs.
 # WhatsApp: in a muted group, mentions (@) and replies to your message still notify (https://www.gsmarena.com/whatsapp_clarifies_how_muting_group_chats_works-news-65308.php).
 # Pictures: drawings without words, shared by every language (media/shared/chat/mute-*.svg).
 id: 146-mute-group
 status: published
-translatedFrom: {lang: lt, source: "b80a6d40e6ac", practice: "281dd1365233"}
+translatedFrom: {lang: lt, source: "e8d492c91674", practice: "281dd1365233"}
 order: 386
 group: device
 reviewed: 2026-12-26
@@ -40,18 +41,18 @@ steps:
   - title: Find the bell
     kind: do
     away: true
-    text: Press the round button with a bell (1). In some apps it’s a line with a bell and a switch (2); press the switch.
+    text: Press the round button with a bell (1). In other apps it’s a line with a bell, often with the word “Mute” (2); press it.
     image:
       src: media/shared/chat/mute-bell.svg
       alt: 'Two phones with the group’s info. 1, a round button with a bell under the group’s name is outlined. 2, a line with a bell and a switch is outlined.'
-    tip: No bell? Press the three dots at the top right and look for the word “Mute”.
+    tip: Group in the phone’s own Messages app? iPhone, press the group at the top and turn on “Hide Alerts”. Android, three dots, Group details, Notifications, Silent.
   - title: Choose the longest time
     kind: do
     away: true
-    text: If it asks for how long, choose the last line, the longest time (1), and confirm. A crossed-out bell appears by the group in the list (2).
+    text: If it asks for how long, choose the longest, “Always” or “Until I turn it back on” (1). If there’s an OK button, press it. A crossed-out bell appears by the group in the list (2).
     image:
       src: media/shared/chat/mute-always.svg
-      alt: 'Two phones. 1, in a box with three choices, the last line is outlined. 2, in the list of chats, a crossed-out bell by the group is outlined.'
+      alt: 'Two phones. 1, in a box with three choices, the longest time is outlined. 2, in the list of chats, a crossed-out bell by the group is outlined.'
     tip: Want to hear the group again? In the same menu, press the bell once more.
 ---
 A muted group doesn’t disappear: read the messages when it suits you. WhatsApp still lets you know when someone mentions you (@name) or replies to your message.
