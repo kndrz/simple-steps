@@ -254,7 +254,15 @@ word next to them is the name.
 - Lesson name, "Step 3 of 8" with the stones under it (one row: fourteen stones fit at 360px), the
   step title, then the picture or video, the text, the warning, the "Help" fold and the "I did it"
   tick. The warning comes right after the text, before "Explain it simply": on a laptop its label
-  is on the first screen (round 4: at 1366 × 768 Back / Next ran through it). Line 3, the cookie
+  is on the first screen (round 4: at 1366 × 768 Back / Next ran through it). On a phone where it
+  would not stand whole above Back / Next there, it goes right before the text, when it then
+  stands whole above them with the text's first line (and the Do block's key) still in sight; the
+  picture takes the place left (after the text, or after the Do block). Too tall even for that, it
+  stays after the text and goes on under the keys as a long text does (review of PR 209: lesson 65
+  step 4's warning at 320 × 568 sat under the keys, and Next is always in reach; `src/scripts/fit.ts`,
+  `tests/e2e/fold.spec.ts`). Of the ways tried, the cleanest: always first would push the text's
+  first line off small phones, and keeping it after the text while shrinking the picture cannot
+  make room for a 200px box at 320px. Line 3, the cookie
   line and line 4 under an Open key are sentences: Back / Next never split one between its rows,
   it is in sight whole or waits whole under them (round 9: a Lithuanian line 3 stopped at
   "…spauskite **Įklijuoti**, tada"; `src/scripts/fit.ts`, `tests/e2e/open.spec.ts`). On a step with a
@@ -277,11 +285,19 @@ word next to them is the name.
   to 95; all 164 steps: LT 85 → 72 on average, EN 113 → 95 (the step texts themselves are the
   Clarity loop's, held to a [budget in letters](LESSONS.md#less-to-read)).
 - **The first screen of a phone** (from the first iPhone SE, 320 × 568, up) shows, without
-  scrolling, the title, the picture (or the Try it task and what it asks to press, see "Try it")
-  and the first line of the text, all above Back / Next. When the text would fall under the keys,
-  the picture
-  gets just that much smaller: never under 160px, on a short phone (under 700px) a window around
-  marks 140px and a whole picture or clip 120px (`src/scripts/fit.ts`). A short phone also sets the
+  scrolling, the title, the first line of the text and the picture (or the Try it task and what it
+  asks to press, see "Try it"), all above Back / Next, the Do block's amber key too. The picture
+  moves to where it fits (beginner walk, round 7a: it stood under all of the step's lines): right
+  after the step's words, before Copy / Open, when it fits there whole; else right under the title
+  (and the come-back card); else the first of the two where it keeps 120px (a window around marks
+  140px), just small enough for its zoom key, the first line and the amber key to fit under it
+  (`src/scripts/fit.ts` › placePicture, `tests/e2e/picture.spec.ts`). Neither: it waits after the
+  Do block. Tablets, laptops and a page without JavaScript keep the words, the Do block, then the
+  picture. On a tablet or laptop a picture under the words (beside a worked example or a Try it)
+  gives way so its zoom key stands above Back / Next while it keeps 160px; with less room it waits
+  whole under them (round 17 walk: lesson 25 step 2; lesson 21 step 10's Try it leaves 130px, and
+  its practice is the first task there). After Copy on a phone, the page brings up the Open key's
+  lines and, when it fits too, the picture right under them (lesson 40 step 3). A short phone also sets the
   parts above the picture closer, the title smaller, and leaves "Step 3 of 8" to the stones (screen
   readers still hear it), and a step's words, its Copy key and the Open key after them closer, the
   two keys 56px like the come-back card's (the fold sweep of 2026-12-25: on the first SE the Open key
@@ -307,7 +323,20 @@ word next to them is the name.
   Steps to read or to spot keep "Next". The keys never cut a key in two (WCAG 2.5.8: half a key is
   too small to press): the tick, "Skip this step", help after the text and each part of Try it
   (the practice's drawn keys too). A block whose key would peek out from under them moves down just
-  enough for their top edge to fall between two keys (`src/scripts/fit.ts`, `tests/e2e/fold.spec.ts`). Browser Back to a step shows its tick as
+  enough for their top edge to fall between two keys (`src/scripts/fit.ts`, `tests/e2e/fold.spec.ts`).
+  **Not the Do block** (the step's own action: the way to a skill, Copy, Open with lines 3 and 4,
+  the box to paste into, the screenshot to pick): it stays where the words leave it, and a key of
+  it cut by Back / Next says "there is more". Moved whole under them it left a screen that looked
+  finished, and learners pressed Next past the task (live review 2026-12-24). A read line under the
+  Open key (the cookie line, lines 3 and 4) may wait whole under the keys so their edge never runs
+  through its letters (round 9); after **Copy** it comes back up next to its key. Where lines 3 and
+  4 would wait under the keys, they stand closer and the cookie line goes after them
+  (`is-open-tight`, `src/scripts/fit.ts`): on a laptop always (round 13), on a phone only where that
+  brings line 3 whole above the keys (walkthrough round 19); elsewhere on a phone "More below" says
+  the rest is there (below). A key that turns
+  amber comes into sight: after **Copy** the step scrolls so the Open key, line 3 and line 4 stand
+  above Back / Next (`fold.spec.ts` at 320 × 568, 360 × 640 and 412 × 760, also with the text 1.3
+  times bigger). Browser Back to a step shows its tick as
   saved (the page is read again when the browser shows it from its memory).
 - Picture: the whole picture is a key with the words "Make the picture bigger". It opens full
   screen with Smaller / Bigger / Close keys (no pinching needed) and scrolls with one finger.
@@ -430,10 +459,13 @@ word next to them is the name.
   64px like any key on a laptop, 56px in the phone's one column (like a small key, so the picture
   keeps its room on the first screen).
 - "Stuck?" opens a sheet over the step: send this step to a helper (the device's own share sheet,
-  or the link is copied), print the whole lesson, go back to the step. Without JavaScript it is a
-  plain section at the end of the page. On a step whose screen holds a secret (`sensitive:`) it is
-  titled "Stuck? Ask a person": a warning not to photograph the screen for an AI app, then the
-  person's keys. On a step in another app its way back is "How to come back to this lesson", not tabs.
+  or the link is copied), print the whole lesson, go back to the step. Its key back, **✕ Back to
+  the step**, stands first, pinned to the top of the sheet while it scrolls (live review
+  2026-12-24: at the end it was three screens down on a phone); on a phone held sideways it
+  scrolls away with the rest. Without JavaScript it is a plain section at the end of the page.
+  On a step whose screen holds a secret (`sensitive:`) it is titled "Stuck? Ask a person": a
+  warning not to photograph the screen for an AI app, then the person's keys. On a step in another
+  app its way back is "How to come back to this lesson", not tabs.
   On a phone's task read on a computer it asks the AI in words (a ready question that says the task
   is on a phone), not with the computer's screenshot keys; an iPad, which does the task itself,
   keeps the screenshot. How to take the screenshot and add it are the device in hand's: an iPad
@@ -454,13 +486,37 @@ word next to them is the name.
   step's words, keys, card or picture run on under Back / Next, a quiet line stands over them, "↓ More
   below: scroll down" (`player.moreBelow`, `src/scripts/more-below.ts`), and goes once the end is
   in sight: in a column beside the picture a cut line looks like the end of the step (walk round
-  11: lesson 38 ended at a comma at 1366 × 768, the way back unseen under the keys). Not a key, and
-  screen readers skip it; a phone fits its first screen itself and is scrolled by habit.
+  11: lesson 38 ended at a comma at 1366 × 768, the way back unseen under the keys). The same while
+  the column beside the words (an example chat, a practice box) runs on past the screen's foot
+  (PR 292 review: lesson 6 step 1 at 1366 × 768, its example chat cut mid-list). Not a key, and
+  screen readers skip it. A phone fits its first screen itself and is scrolled by habit, so there
+  the line is only for a step with the Open key whose line 3, line 4, cookie line or picture waits
+  under the keys, wholly or cut, as the step opens (walkthrough round 19: at 360 × 740 lesson 40
+  step 3 ended at **Copy**, and the Open key, lines 3 and 4 and the picture they point at waited
+  unseen under the keys; so lessons 8, 11 and 22), and for a step whose picture stands under the
+  title, before the words, while the words run on under the keys (PR 292 review: lesson 40 step 4 at
+  320 × 568 showed one line of its action over the keys, the picture looking like the step's end;
+  where the line would push the words' first line under the keys it stays off), and for a step whose
+  example chat runs on under the keys (PR 292 re-walk: lesson 5 step 1 at 320 × 568, its chat
+  ~900px under them, the answer unseen; `tests/e2e/fold.spec.ts` at 320 × 568 and 360 × 740).
+  It says the shorter "↓ More below"
+  (`player.moreBelowShort`), one row at 320px, and goes once those parts are scrolled into sight,
+  back only at the top again (after **Copy**, which scrolls to them itself, it stays off). The bar grows upwards by it and the keys stay where they are; the
+  step fits again for the taller bar, the picture above the words giving way first (down to its
+  smallest, in its place), then the head giving way and the step's words and the words to copy
+  standing a little closer when it must, and the line covers no key in sight (a key shown whole stays
+  whole; one the keys cut keeps 48px with its words, or goes wholly under the line when it showed
+  less: the bar grows upwards over it, `--more-cover`, never slicing a key through its words; PR 292
+  review: the Open key's label at 320 × 568; the amber key keeps its top 12px). Where even that leaves no room it stays off (a step with a
+  long text). `tests/e2e/open.spec.ts` at 360 × 740, 360 × 640 and 320 × 568 in every language:
+  on every Open step line 3 stands whole above the keys, or the line is on.
 - **Back / Next never cut a control in two** (WCAG 2.5.8): a link in the step's text, the come-back
-  card's keys, the Open key and the way back, the zoom key, help, the tick and each part of Try it.
+  card's keys, an Open key and way back under the title, the zoom key (the picture under an example
+  chat's too, `.player-figure-example`: lesson 92 at 412 × 915), help, the tick and each part
+  of Try it. The Do block is the one exception: never moved, it may stand cut (see "Back / Next
+  always in the same place" above).
   The picture above the text gives way when it may; otherwise the block moves down whole, just below
-  the keys' top edge (with the text twice as big a 1280 × 800 laptop may show the Open key only
-  after scrolling) (`src/scripts/fit.ts`; `tests/e2e/fold.spec.ts` at 320 × 568, 768 × 1024 and
+  the keys' top edge (`src/scripts/fit.ts`; `tests/e2e/fold.spec.ts` at 320 × 568, 768 × 1024 and
   1280 × 800, `tests/e2e/a11y.spec.ts` with the text twice as big). The step fits itself again when
   the text size changes while it is open, and when the window changes: at once for a new width or
   60px of height, and after a smaller change of height once it settles with the page at its top (a
@@ -511,14 +567,16 @@ every language). On a phone a giant key's words are 27px and closer to its sides
 by step" takes two lines, not three (a test); the topic and the level above the title are 48px
 rows. Under it the minutes and the number of steps, then the small print: a lesson for
 some devices only says so ("For: Windows, Mac, or Chromebook", the names from the locale, joined the
-way the language joins "or"; "Steps for: iPhone" on a device's own page) and "Not yet checked on a
-real screen" (`unverified:`). Then the **short version**: 3 to 5 lines on a plain sheet (a thin grey
+way the language joins "or"; "Steps for: iPhone" on a device's own page). Then the **short version**: 3 to 5 lines on a plain sheet (a thin grey
 line around it, so it does not look like a key), marked with the `clipboard-list` icon and "The main
 points in half a minute" (with the lesson's own "Open chatgpt.com" key at its foot when it has
 `open:`, and "Explain it simply", one press away). Under it the intro, then **"Good to know
 first"**: the lessons that teach what this one builds on, each a plain link with the skill it is
 there for in grey under it. A suggestion, never a lock and never a warning; the giant key above
-still starts at once. Nothing to suggest: no block. Then the list of steps. On a laptop (from 992px)
+still starts at once. Nothing to suggest: no block. Then the list of steps, and under it "Not yet
+checked on a real screen" (`unverified:`), last: read first under Start (and under Done) it sounded
+like a warning about the lesson (round 17 walk, lessons 01, 03 and 39). A finished lesson hides it
+(`tests/e2e/progress.spec.ts`). On a laptop (from 992px)
 the title runs across the top and the list of steps ("What you will do") stands right of the giant
 key and the short version, with a thin line beside it, so the first screen holds the whole lesson
 and no half of it stands empty (`tests/e2e/look.spec.ts`). A lesson whose steps are not written yet
@@ -854,13 +912,28 @@ A field being typed into shows a still caret; nothing blinks or slides. On a nar
 or with big text the address bar moves under the browser's keys. No amber key in the block: Next
 stays the one amber key of the step.
 
-**Check yourself** (`/lessons/<id>/check/`, a plain key on every lesson's end page): two or three
-questions, each with "Question 1 of 3", most with a picture, and the answers as full-width plain
-keys in a mixed order (the same in every language, so the right one is not always first). A key
-opens its verdict under it: a tick and "Right." in green, or a cross and "Not this one." in grey,
-with one line why. The tick or the cross shows only once the key is open, and the picture never
-carries one. The learner may open every answer; no score, nothing remembered. The amber key
-is the next lesson. On a laptop (from 992px) each question stands like a step, its picture left,
+**Check yourself** (`/lessons/<id>/check/`, the lesson's last stone: its last step's key opens it):
+two or three questions, each with "Question 1 of 3", most with a picture, and the answers as
+full-width plain keys in a mixed order (the same in every language, so the right one is not
+always first). It stands in the player's frame: the top bar (Lessons, "Stuck?", no site menu),
+the lesson's name, its stones with one more for the test, last and "now", the intro "Press an
+answer." and **Back** to the lesson's last step, on the learner's device (live review 2026-12-24:
+as a page of the site it lost the stones and Back, and its first answer stood under the fold). A
+key opens its verdict under it: a tick and "Right." in green, or a cross and "Not this one." in
+grey, with one line why. The tick or the cross shows only once the key is open, and the picture
+never carries one. The learner may open every answer; no score, nothing remembered. Its one key,
+**Finish the lesson**, leads to the end page: plain until every question has an answer opened,
+then amber (amber from the start, following amber skipped the test). Back and Finish stay stuck
+to the bottom as on a step, and with the page at its top their edge never cuts an answer or a
+zoom key in two: that one waits whole under them (`src/scripts/check-fit.ts`, as `fit.ts` does for
+a step's blocks; text twice as big at 768 and 1024px cut "Liko atverta…" in two, review
+2026-12-24), nor a question's words (its count goes with it; 1366 × 768, PR 292 review). The first
+screen shows the question and at least its first answer: on a phone where they do not fit the gaps
+close first, then the question and the answers take the body's size, 20px (320 × 568, PR 292
+review: lessons 12, 26 and 38 moved the first answer under the keys and left an empty band, a page
+that looked finished). While answers wait under the keys "↓ More below" stands over them as on a
+step (the short words on a phone), and goes once the page is scrolled (`tests/e2e/check.spec.ts`
+at 320 × 568 and 1366 × 768). On a laptop (from 992px) each question stands like a step, its picture left,
 the question and its answers right, with a thin line between questions (without `:has()`, in old
 browsers, one column; `tests/e2e/look.spec.ts`).
 
@@ -1152,7 +1225,9 @@ runs in the gate.
 - **Top:** in a Safari tab the top inset is 0 (the page starts under the browser's own bar and
   slides under the clock only while scrolling, as every page does): no gap there. A home-screen web
   app gets the clock's height above the header, the player's top row, the bigger picture, a
-  tall help sheet, a sticky picture (wide screens) and the skip link.
+  tall help sheet (in the middle of a wider screen, that room above and below it, so the key
+  pinned to its top stays out from under the clock), a sticky picture (wide screens) and the
+  skip link.
 - **Sides:** gutters are `max(gutter, inset)` (`--gutter-left`, `--gutter-right`): held sideways,
   no words sit under the notch. `--gutter` is `clamp(min(1rem, 20px), 4vw, 2rem)`: at least 20px,
   not a whole 1rem, so the text twice as big on a 320px phone keeps 280px of its width, not 256
@@ -1161,7 +1236,8 @@ runs in the gate.
   add `--safe-bottom`, so the last words clear the home bar and the iOS 26 floating address bar
   over it; the scroll padding under the sticky keys too.
 - Checks: `tests/unit/safe-area.test.ts` (every `position: fixed | sticky` rule keeps the
-  matching `--safe-*`; dialogs and gutters too) and `tests/e2e/safe-area.spec.ts` (fakes 47px of
+  matching `--safe-*`, except a key pinned to the top of a sheet, which the sheet's own room
+  keeps under the clock; dialogs and gutters too) and `tests/e2e/safe-area.spec.ts` (fakes 47px of
   clock, 34px of home bar, 47px of notch sideways; measures every kind of page in every language,
   the help sheet and the bigger picture). A real iPhone stays the proof: USER-TESTING.md asks.
 

@@ -34,6 +34,9 @@ if (cover) {
     // steps again from the start.
     const done = cover.querySelector<HTMLElement>('[data-cover-done]');
     if (done) done.hidden = false;
+    // "Not checked on a real screen yet" is for who has the steps ahead: done, they saw the screen.
+    const unverified = cover.querySelector<HTMLElement>('[data-unverified-note]');
+    if (unverified) unverified.hidden = true;
     if (go) go.textContent = go.dataset.again ?? go.textContent;
   } else if (go && status.state === 'questions') {
     // Every step done, the questions left: they are what is still to do.
