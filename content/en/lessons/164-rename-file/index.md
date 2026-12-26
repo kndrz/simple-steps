@@ -4,7 +4,7 @@ status: published
 order: 404
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "939e8b72ab1b", practice: "e8b139154c64"}
+translatedFrom: {lang: lt, source: "a5ac557c58c5", practice: "e8b139154c64"}
 title: Rename a file
 summary: Your file is called “IMG_2034”, and an office asks you to name it after yourself? Rename it; it takes a few seconds.
 minutes: 2

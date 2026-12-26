@@ -60,7 +60,7 @@ steps:
     image:
       src: media/shared/rename/rename-mac.svg
       alt: 'Failų langas. Vienas failas pažymėtas, po juo – laukelis su pažymėtu pavadinimu. 1 – apibrėžtas tas laukelis.'
-    tip: Spustelėjote dukart ir failas atsidarė? Uždarykite jį ir spustelėkite tik kartą. „Mac“ klausia, ar keisti raides po taško? Spauskite „Keep .pdf“.
+    tip: Spustelėjote dukart ir failas atsidarė? Uždarykite jį ir spustelėkite tik kartą. „Mac“ klausia, ar keisti raides po taško? Spauskite mygtuką, kuris palieka .pdf (**Keep .pdf**).
   - title: Pervadinkite failą
     kind: do
     only: [chromebook]
