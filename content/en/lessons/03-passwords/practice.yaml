@@ -21,7 +21,7 @@ check:
       - text: Another, new password.
         right: true
         why: If the shop's password is stolen, your email stays safe.
-      - text: The same one, it is good.
+      - text: The same one. It is good.
         why: Stolen from the shop, it is the first thing tried on your email. Make up another.
       - text: The same one with a number at the end.
         why: That is nearly the same one, easy to guess. Make up a different one.

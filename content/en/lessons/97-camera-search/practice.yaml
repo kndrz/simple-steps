@@ -1,0 +1,30 @@
+# Check yourself for lesson 97 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You find a plant in the garden and don't know its name. What do you do?
+    answers:
+      - text: I take a photo of it with the camera search.
+        right: true
+        why: Google shows similar plants and their names.
+      - text: I try to describe it in words in the search.
+        why: You can, but it's hard. A photo says more.
+      - text: I pick it and take it to a shop to ask.
+        why: You can, but it's slow. A photo answers at once.
+  - question: In the woods you find a mushroom. The camera search says it's edible. What do you do?
+    answers:
+      - text: I cook it for dinner.
+        why: The search guesses and can be wrong. Mushrooms can be poisonous.
+      - text: I show it to a mushroom expert.
+        right: true
+        why: The phone's answer is only a guess. Eat only what an expert has confirmed.
+      - text: I take one more photo, then eat it.
+        why: A second photo doesn't make a guess reliable. Ask an expert.
+  - question: You took a photo of a part, but the answers are about something else. What do you try?
+    answers:
+      - text: I buy the first thing it shows.
+        why: If the answers don't fit, the purchase may not fit either.
+      - text: I take it closer and in better light.
+        right: true
+        why: When the part is big and clear, the search recognises it better.
+      - text: I delete Chrome.
+        why: No need. A better photo is enough.
