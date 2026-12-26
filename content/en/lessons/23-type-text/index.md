@@ -10,7 +10,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "f6ebc657f57b", practice: "2d16d78fbc95"}
+translatedFrom: {lang: lt, source: "75aa7993cf83", practice: "2d16d78fbc95"}
 order: 23
 group: device
 title: Type in a box
@@ -45,7 +45,7 @@ steps:
   - title: The box and the blinking line
     kind: read
     text: |
-      A box you can type in is white. Grey words in it often say what goes there.
+      A box you can type in is a long field. Pale words in it often say what goes there.
 
       Press it once and a line starts blinking in it: the letters appear there. On a phone, the keyboard opens too.
     image:
