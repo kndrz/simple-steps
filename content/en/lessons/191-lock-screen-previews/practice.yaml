@@ -1,0 +1,31 @@
+# Check yourself for lesson 191 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new example
+# and asks the learner to judge it. Translating: translate the words, keep the order of answers and right:.
+# No "Try it" screen: the learner hides the text on their own phone (steps 2 to 5).
+check:
+  - question: You hid the text on the lock screen. The phone lies on your workbench and a bank code arrives. What does a colleague next to you see?
+    answers:
+      - text: Only that a message came.
+        right: true
+        why: The text and the code stay hidden until you unlock the phone.
+      - text: The whole code, just like before.
+        why: No. Only an unlocked phone shows the code.
+      - text: Nothing. The message never comes.
+        why: The message comes, just without text on the lock screen.
+  - question: Your phone unlocks with one swipe, no PIN. Does hiding the text help?
+    answers:
+      - text: Yes, the text is safe.
+        why: No. Whoever swipes the screen reads everything.
+      - text: Yes, if the phone lies face down.
+        why: That helps only until someone picks it up.
+      - text: No, it needs a screen lock first.
+        right: true
+        why: Without a PIN or a fingerprint, anyone can unlock the phone.
+  - question: You hid the text. A message comes, and you want to read it. What do you do?
+    answers:
+      - text: I turn the text back on in Settings.
+        why: No need. Unlocking the phone is enough.
+      - text: I unlock the phone.
+        right: true
+        why: Once it's unlocked, the text appears.
+      - text: I wait for the text to show by itself.
+        why: It won't show on the lock screen. Unlock the phone.
