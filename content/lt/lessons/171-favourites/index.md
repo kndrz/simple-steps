@@ -3,13 +3,16 @@
 # Kodėl ši pamoka: kasdien skambinama tiems patiems keliems žmonėms; ieškoti kontaktų sąraše šlapiomis ar pirštinėtomis
 # rankomis lėta. 42 pamoka (išsaugoti numerį) ir 82 (skambinti) – greta.
 # Faktai (skaityta 2026-12-26):
-# - „Android“ („Google“ programa „Telefonas“): kontaktas › žvaigždutė viršuje; žmonės su žvaigždute – skirtuke su
-#   žvaigždute apačioje. „Samsung“ – žvaigždutė kontakto puslapyje, mėgstamiausi – kontaktų sąrašo viršuje.
+# - „Android“ („Google“ programa „Telefonas“): kontaktas › žvaigždutė viršuje; nuo 2025 m. pertvarkos žmonės su žvaigždute –
+#   skirtuko „Pagrindinis“ (Home) viršuje, skirtuko su žvaigždute nebėra (9to5google 2025-08-21, 2026-12-16; žr. ir 82 pamoką).
+#   „Samsung“ – mygtukas su žvaigždute kontakto puslapio apačioje, mėgstami – skirtuko „Kontaktai“ viršuje (Samsung AU
+#   „Set favourite contacts“).
+# - Apple lt „Skambinkite“ (iOS 26, iph3c993cbc): „mėgstami“, skirtukas „Mėgstama“ (Klasikinis), „Skambučiai“ (Sujungtas).
 # - „iPhone“: adresato kortelės apačioje „Add to Favorites“, tada pasirinkti skambutį. iOS 26 „Unified“ išdėstyme
 #   mėgstamiausi – skambučių sąrašo viršuje, „Classic“ – skirtuke „Favorites“ (Apple 126076, „Use Unified layout in the
 #   Phone app on iPhone“; „Classic“ įjungiamas per filtro mygtuką).
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/favourites/).
-unverified: "Lietuviško „iPhone“ mygtuko „Įtraukti į mėgstamiausius“ ir „Samsung“ žvaigždutės vietos niekas nematė tikrame telefone"
+unverified: "Lietuviško „iPhone“ adresato kortelės mygtuko „Įtraukti į mėgstamus“ niekas nematė tikrame telefone (spėta pagal Apple lt žodžius „mėgstami“, „Įtraukti mėgstamą“)"
 id: 171-favourites
 status: published
 order: 411
@@ -21,53 +24,53 @@ minutes: 2
 recipe: how-to
 level: everyday
 teaches: [favourites]
-uses: [phone-call]
+uses: [phone-call, save-contact]
 skills: {favourites: Pažymėti mėgstamiausius kontaktus}
 platforms: [android, iphone]
 short:
   - Atidarykite žmogaus kontaktą.
-  - „Android“ – paspauskite žvaigždutę viršuje; „iPhone“ – apačioje **Įtraukti į mėgstamiausius**, tada skambutį.
-  - Programoje „Telefonas“ šie žmonės dabar pirmi. Paspauskite – skambins.
+  - „Android“ – paspauskite žvaigždutę viršuje („Samsung“ – apačioje); „iPhone“ – apačioje **Įtraukti į mėgstamus**, tada skambutį.
+  - Programėlėje „Telefonas“ šie žmonės dabar pirmi. Paspauskite žmogų – telefonas skambins.
 steps:
   - title: Kam to reikia
     kind: read
     text: |
-      Rytą skambinate mamai, vakare – sutuoktiniui, kartais – gydytojui. Pažymėti žvaigždute, jie bus pirmi, ir ieškoti sąraše nebereikės.
+      Rytą skambinate mamai, vakare – sutuoktiniui, kartais – gydytojui. Pažymėkite juos žvaigždute – jie bus pirmi, ir sąraše ieškoti nebereikės.
   - title: Pažymėkite žvaigždute
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Telefonas“ ir kontaktus. Paspauskite žmogaus vardą, tada žvaigždutę viršuje (1). Ji pageltonuos.
+    text: Atidarykite programėlę „Telefonas“ ir kontaktus. Paspauskite žmogaus vardą, tada žvaigždutę viršuje (1) („Samsung“ – apačioje). Ji taps nuspalvinta.
     image:
       src: media/shared/favourites/fav-star-android.svg
       alt: 'Du telefonai su kontakto puslapiu. 1 – apibrėžta tuščia žvaigždutė viršuje dešinėje. Kitame telefone ji geltona.'
-    tip: Žvaigždutės viršuje nėra? „Samsung“ telefone ji gali būti kontakto puslapio apačioje.
-  - title: Įtraukite į mėgstamiausius
+  - title: Įtraukite į mėgstamus
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite „Telefonas“ ir adresatus. Paspauskite žmogaus vardą. Apačioje paspauskite **Įtraukti į mėgstamiausius** (1), tada skambutį (2).
+    text: Atidarykite programėlę „Telefonas“ ir adresatus. Paspauskite žmogaus vardą. Apačioje paspauskite **Įtraukti į mėgstamus** (1), tada skambutį (2).
     image:
       src: media/shared/favourites/fav-add-iphone.svg
       alt: 'Du telefonai. 1 – adresato kortelėje apibrėžta mėlyna eilutė apačioje. 2 – atsidariusiame sąraše apibrėžta antroji eilutė.'
-      marked: [Įtraukti į mėgstamiausius]
+      marked: [Įtraukti į mėgstamus]
+    tip: Tokios eilutės nėra? Skirtuke **Skambučiai** paspauskite **Redaguoti**, tada **Įtraukti mėgstamą**.
   - title: Paskambinkite vienu paspaudimu
     kind: do
     only: [android]
     away: true
-    text: Programoje „Telefonas“ paspauskite skirtuką su žvaigždute apačioje (1). Paspauskite žmogų (2) – telefonas skambins.
+    text: Atidarykite programėlę „Telefonas“. Apačioje paspauskite **Pagrindinis** (1) – žmonės su žvaigždute viršuje. „Samsung“ telefone jie – skirtuko **Kontaktai** viršuje. Paspauskite žmogų (2) – telefonas skambins.
     image:
       src: media/shared/favourites/fav-call-android.svg
-      alt: 'Du telefonai. 1 – apačioje apibrėžtas skirtukas su žvaigždute. 2 – viršuje apibrėžtas pirmasis žmogus.'
-    tip: „Samsung“ telefone mėgstamiausi – kontaktų sąrašo viršuje.
+      alt: 'Du telefonai. 1 – apačioje apibrėžtas pirmasis skirtukas su namelio ženklu. 2 – viršuje apibrėžtas pirmasis žmogus.'
+      marked: [Pagrindinis, Kontaktai]
+    tip: Apačioje yra skirtukas su žvaigždute? Paspauskite jį – tai senesnė programėlės versija.
   - title: Paskambinkite vienu paspaudimu
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite „Telefonas“. Mėgstamiausi žmonės – sąrašo viršuje (1). Paspauskite žmogų – telefonas skambins.
+    text: Atidarykite programėlę „Telefonas“ ir apačioje paspauskite „Skambučiai“. Mėgstami žmonės – viršuje (1). Tokio skirtuko nėra? Paspauskite „Mėgstama“. Paspauskite žmogų – telefonas skambins.
     image:
       src: media/shared/favourites/fav-call-iphone.svg
       alt: 'Telefonas. Viršuje – trys žmonės eilėje. 1 – apibrėžtas pirmasis.'
-    tip: Viršuje jų nėra? Apačioje paspauskite skirtuką su žvaigždute.
 ---
 Pažymėkite ir kitus artimus žmones – šeimą, gydytoją, kaimyną. Žvaigždutę bet kada galite nuimti tuo pačiu keliu.
