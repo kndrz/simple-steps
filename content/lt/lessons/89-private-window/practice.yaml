@@ -1,0 +1,36 @@
+# „Pasitikrinkite“ 89 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame kompiuteryje.
+check:
+  - question: Viešbučio kompiuteryje norite atsispausdinti bilietą iš el. pašto. Ką darote pirmiausia?
+    image:
+      src: media/shared/private/private-idea.svg
+      alt: 'Šviesus naršyklės langas su žaliu žmogaus ženklu viršuje, rodyklė, šalia tamsus langas su kepurės ir akinių ženklu.'
+    answers:
+      - text: Atidarau inkognito langą.
+        right: true
+        why: Jame prisijungsite, o jį uždarius kompiuteris jūsų neprisimins.
+      - text: Prisijungiu įprastame lange.
+        why: Tada kitas svečias gali atidaryti jūsų el. paštą.
+      - text: Paprašau administratoriaus slaptažodžio.
+        why: Jo nereikia. Užtenka inkognito lango.
+  - question: Baigėte darbą tamsiame lange. Ką dar reikia padaryti?
+    image:
+      src: media/shared/private/private-window.svg
+      alt: 'Tamsus naršyklės langas su kepurės ir akinių ženklu viršuje dešinėje.'
+    answers:
+      - text: Nieko, galima tiesiog eiti.
+        why: Langą reikia uždaryti, kitaip paskyra liks atidaryta.
+      - text: Uždaryti tamsų langą.
+        right: true
+        why: Uždarius kompiuteris pamirš paskyrą ir svetaines.
+      - text: Ištraukti kompiuterio laidą iš lizdo.
+        why: Nereikia. Užtenka uždaryti langą.
+  - question: Inkognito lange atsisiuntėte savo sąskaitą. Kas nutiks uždarius langą?
+    answers:
+      - text: Failas dings kartu su langu.
+        why: Ne. Atsisiųsti failai lieka kompiuteryje.
+      - text: Failas liks – jį reikia ištrinti patiems.
+        right: true
+        why: Inkognito langas pamiršta svetaines, bet ne failus.
+      - text: Failas liks, bet kiti jo neatidarys.
+        why: Atidarys bet kas, kas sės prie kompiuterio. Ištrinkite jį patys.

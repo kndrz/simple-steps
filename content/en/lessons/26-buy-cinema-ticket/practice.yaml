@@ -146,6 +146,3 @@ check:
         why: You could pay twice. First look in the spam folder.
       - text: I wait until the film starts.
         why: Look now, while there is time to write to the cinema.
-
-# "Try it on your own" (docs/LESSONS.md, "Try it"): the same kind of task with another example, without the steps.
-own: Find a concert or a play in your town and go as far as choosing the seats. You do not have to buy.

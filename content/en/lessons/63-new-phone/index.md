@@ -67,7 +67,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: 'Unlock the old phone and turn on the new one beside it. On the old one, press the blue button (1). Its camera opens: hold the old phone over the blue swirl on the new one. Then type the old code there.'
+    text: 'Unlock the old phone and turn on the new one beside it. On the old one, press the button in the window that pops up (1). Its camera opens: hold the old phone over the blue swirl on the new one. Then type the old code there.'
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'The old iPhone with a window popped up at the bottom. 1: the blue button at the bottom of the window, circled.'
