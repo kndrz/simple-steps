@@ -41,7 +41,7 @@ steps:
   - title: Prisijunkite prie tinklo
     kind: do
     away: true
-    text: Atidarykite „Wi-Fi“ sąrašą, kaip mokėtės 37 pamokoje. Paspauskite tinklą, kurį pasakė darbuotojai (1).
+    text: „Wi-Fi“ sąraše paspauskite tinklą, kurį pasakė darbuotojai (1).
     image:
       src: media/shared/public-wifi/public-list.svg
       alt: 'Telefono „Wi-Fi“ sąrašas: keturi tinklai, trys su spynele. 1 – apibrėžtas tinklas be spynelės.'
@@ -49,21 +49,22 @@ steps:
   - title: Sutikite su taisyklėmis
     kind: do
     away: true
-    text: Atsidarys tinklo puslapis. Pažymėkite langelį (1), kad sutinkate, ir paspauskite mygtuką (2). Kartais prašo telefono numerio – tada atsiųs kodą SMS žinute.
+    sensitive: true
+    text: Atsidarys tinklo puslapis. Pažymėkite langelį (1) ir paspauskite mygtuką (2). Neatsidarė? „Android“ – nubraukite nuo viršaus ir paspauskite pranešimą apie tinklą. „iPhone“ – paspauskite ⓘ prie tinklo ir prisijungimo eilutę.
     image:
       src: media/shared/public-wifi/public-portal.svg
       alt: 'Telefone – tinklo puslapis su „Wi-Fi“ ženklu. 1 – apibrėžtas tuščias langelis. 2 – apibrėžtas mėlynas mygtukas po juo.'
-    tip: Puslapis neatsidarė? „Android“ – nubraukite nuo ekrano viršaus ir paspauskite pranešimą apie tinklą. „iPhone“ – paspauskite ⓘ prie tinklo, tada prisijungimo eilutę.
+    tip: Prašo telefono numerio? Įveskite – atsiųs kodą SMS žinute.
   - title: Puslapis prašo kortelės?
     kind: read
     text: |
-      Nemokamo tinklo puslapis prašo kortelės duomenų „patvirtinti“.
+      Tinklo puslapis prašo kortelės duomenų „patvirtinti“.
     compare:
       - text: Įvesti kortelę – juk tik patvirtinimas
-        why: Nemokamam tinklui kortelės nereikia. Taip renka duomenis sukčiai.
+        why: Kortelės nereikia. Taip duomenis renka sukčiai.
         good: false
       - text: Uždaryti puslapį ir paklausti darbuotojų
         why: Tinka. Jie pasakys, ar tinklas tikras.
         good: true
 ---
-Prisijungę naudokitės, kaip įprastai: beveik visos svetainės ir programėlės duomenis šifruoja, todėl toks tinklas paprastai saugus. Kitą kartą telefonas prisijungs pats.
+Prisijungę naudokitės, kaip įprastai: beveik visos svetainės ir programėlės duomenis šifruoja, todėl toks tinklas paprastai saugus. Išeidami galite tinklą pamiršti – telefonas neprisijungs prie jo pats.
