@@ -1,0 +1,28 @@
+check:
+  - question: 'You get a text: “Delivery failed, confirm your address and pay 0.99”, with a link. You aren''t expecting anything. What do you do?'
+    answers:
+      - text: I pay; it's a small amount.
+        why: No. Scammers want your card details, not 0.99.
+      - text: I delete the message and press nothing.
+        right: true
+        why: Right. You ordered nothing, so there's no parcel.
+      - text: I reply and ask where the parcel is from.
+        why: No need. A reply shows scammers the number is real.
+  - question: You're waiting for shoes from an online shop. A text comes with a link to “pay for delivery”. What do you do?
+    answers:
+      - text: I check the parcel in the shop's order email.
+        right: true
+        why: Right. There you'll see where the parcel really is.
+      - text: I press the link, because I really am waiting for shoes.
+        why: Scammers write to everyone. Check it yourself.
+      - text: I forward the message to friends so they pay too.
+        why: No. Warn them that it's a scam.
+  - question: Yesterday you entered your card details on a “courier” page. What do you do now?
+    answers:
+      - text: I wait; maybe nothing will happen.
+        why: No. The sooner you call the bank, the better.
+      - text: I call the bank on the number on my card.
+        right: true
+        why: Right. The bank will block the card.
+      - text: I write to the “courier” and ask for my money back.
+        why: No. They're scammers; they won't give anything back.
