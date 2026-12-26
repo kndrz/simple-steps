@@ -11,11 +11,13 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
-import { builtPages, config } from './helpers';
+import { builtPages, config, inScope } from './helpers';
 
 /** Every built check page, with the language its words are in (the default one lives at the root). */
 const pages = builtPages()
   .filter((p) => /(^|\/)lessons\/[^/]+\/check\/$/.test(p))
+  // A lesson's pull request walks its own questions (helpers.ts, inScope).
+  .filter(inScope)
   .map((path) => {
     const prefix = path.split('/')[0] ?? '';
     return { path, lang: config.locales.includes(prefix) ? prefix : (config.defaultLocale as string) };

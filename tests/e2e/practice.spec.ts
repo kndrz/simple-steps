@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { isAddress } from '../../src/lib/practice-match';
-import { langOf, scrollsSideways, t as tDefault, tIn } from './helpers';
+import { inScope, langOf, scrollsSideways, t as tDefault, tIn } from './helpers';
 import {
   cutOff,
   doFirst,
@@ -71,7 +71,8 @@ async function variantsOf(page: Page): Promise<(TaskData | null)[]> {
 /** UI strings of the default language: the tests outside the walk of every Try it page. */
 const t = tDefault;
 
-for (const path of tries) {
+// A lesson's pull request walks its own Try it pages (helpers.ts, inScope).
+for (const path of tries.filter(inScope)) {
   // Every language's pages: the page's own UI strings.
   const t = tIn(langOf(path));
   test.describe(`/${path}`, () => {
