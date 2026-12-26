@@ -30,7 +30,7 @@ short:
   - A deleted photo stays in the trash for 30 days. During that time you can bring it back.
   - On an Android phone, in Google Photos, hold your finger on the photo and press **Trash** at the bottom.
   - On an iPhone, open the photo in the **Photos** app and press the trash sign.
-  - 'To bring it back: **Collections**, the trash (on an iPhone, **Recently Deleted**), the photo, then **Restore** (**Recover** on an iPhone).'
+  - 'Bring it back: press **Collections**, the trash (on an iPhone, **Recently Deleted**), the photo, then **Restore** (**Recover** on an iPhone).'
 steps:
   - title: What it's for
     kind: read
