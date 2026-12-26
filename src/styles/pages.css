@@ -212,10 +212,17 @@
     margin: var(--s-4) 0 0;
   }
 }
+/* On a wide screen each level is one sheet across the page, its lessons in two columns read down
+   (walk 2026-12-26: with 16 lessons beside 58, two sheets side by side left one of them ~2,000px of
+   empty sheet on a laptop). A row never breaks across the columns. */
 @media (min-width: 48em) {
-  .topics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-4);
+  .topic .link-list {
+    display: block;
+    columns: 2;
+    column-gap: var(--s-6);
+  }
+  .topic .link-list li {
+    break-inside: avoid;
   }
 }
 @media (min-width: 62em) {
@@ -1308,10 +1315,19 @@ main[data-state="end"] .done-badge {
    half the screen empty; on a phone a name and its links stood as far apart as the next name). */
 .practice-levels {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
-  align-items: start;
   gap: var(--s-4);
   margin-top: var(--s-5);
+}
+/* As on home: one sheet per level across the page, its lessons in two columns read down where two
+   fit (walk 2026-12-26: two sheets side by side left one column ~5,000px longer than the other). */
+@media (min-width: 52em) {
+  .practice-rows {
+    columns: 2;
+    column-gap: var(--s-6);
+  }
+  .practice-rows > li {
+    break-inside: avoid;
+  }
 }
 .practice-level {
   min-width: 0;

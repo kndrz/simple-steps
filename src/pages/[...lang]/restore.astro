@@ -4,6 +4,7 @@
  * no server) or, with the backend on, the word code (the server keeps the same text). Both ask
  * before anything is added; progress is added (union), never replaced.
  */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import Search from '@lucide/astro/icons/search';
 import Base from '../../layouts/Base.astro';
@@ -58,6 +59,8 @@ const tasks = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, ti
       <p class="note measure" data-no-words>{t('restore.noWords')}</p>
     )
   }
+  {/* A way back for someone who came here by mistake or has no card at hand (walk 2026-12-26: a dead end on a laptop). */}
+  <p data-restore-back><a class="icon-link" href={localeHref(lang, 'progress')}><ArrowLeft class="icon icon-dir" />{t('restore.back')}</a></p>
   <PageData id="page-strings" data={stringsFor(lang, ['restore', 'save', 'who'])} />
   <PageData id="known-lessons" data={known} />
   <PageData id="lesson-tasks" data={tasks} />
