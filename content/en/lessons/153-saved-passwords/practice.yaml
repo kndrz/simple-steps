@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 153 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner finds a password on the real phone.
+check:
+  - question: A new computer asks for your email password, which your phone fills in by itself. What do you do?
+    answers:
+      - text: I find it on the phone.
+        right: true
+        why: The phone saved it; look at it and type it on the computer.
+      - text: I make a new account, since I can’t get the old one back.
+        why: No need for a new account. The password is on the phone.
+      - text: I guess until the computer locks me out.
+        why: That can lock your account. Look on the phone.
+  - question: A caller from “the bank” asks you to read your bank password from your phone. What do you do?
+    answers:
+      - text: I read it; he’s from the bank.
+        why: A real bank never asks for a password. It’s a scam.
+      - text: I read only the first half, to be safe.
+        why: Even half helps the scammers. Say nothing.
+      - text: I hang up.
+        right: true
+        why: It’s a scam. If you’re worried, call the bank yourself.
+  - question: The phone asks you to unlock it before showing a password. Why?
+    answers:
+      - text: So nobody else sees them.
+        right: true
+        why: Only you can unlock it, so only you see the passwords.
+      - text: Because the password has expired.
+        why: No. The phone is only checking that it’s you.
+      - text: Because the phone is broken.
+        why: No. It’s the usual protection.
