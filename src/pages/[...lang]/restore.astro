@@ -60,7 +60,7 @@ const tasks = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, ti
     )
   }
   {/* A way back for someone who came here by mistake or has no card at hand (walk 2026-12-26: a dead end on a laptop). */}
-  <p data-restore-back><a class="icon-link" href={localeHref(lang, 'progress')}><ArrowLeft class="icon icon-dir" />{t('restore.back')}</a></p>
+  <ul class="link-list" data-restore-back><li><a class="icon-link" href={localeHref(lang, 'progress')}><ArrowLeft class="icon icon-dir" />{t('restore.back')}</a></li></ul>
   <PageData id="page-strings" data={stringsFor(lang, ['restore', 'save', 'who'])} />
   <PageData id="known-lessons" data={known} />
   <PageData id="lesson-tasks" data={tasks} />

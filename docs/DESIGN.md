@@ -634,7 +634,7 @@ on a plain sheet (no account, progress is not sent anywhere, no ads). Under them
 level by level in the walking order (each level's name links to its page), as plain links:
 someone who came for one answer is one press away from it. Each level is a plain sheet (thin line,
 no edge: read, not pressed) with a thin line between its lessons, and the whole row is the
-lesson's link; from 768px each level is one sheet across the page with its lessons in two columns
+lesson's link; each level is one sheet across the page with its lessons in two columns where two of 14rem fit (one with text twice as big)
 read down (two sheets side by side left 16 lessons beside 58, ~2,000px of empty sheet on a laptop;
 walk 2026-12-26, `tests/e2e/look.spec.ts`). Then the ways into
 the lessons in one row: a plain "See all lessons" key and, beside it on its middle, two links with
