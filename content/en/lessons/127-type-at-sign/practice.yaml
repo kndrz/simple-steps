@@ -23,7 +23,7 @@ check:
     answers:
       - text: I hold Shift and press 3.
         right: true
-        why: Just like @, the top sign comes with Shift.
+        why: Just like @, the top sign comes with Shift (on your language's layout, the right Alt too).
       - text: I press 3 twice in a row.
         why: You'd get 33. Hold Shift and press 3.
       - text: I press 3 and hold until the sign appears.

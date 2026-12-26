@@ -8,7 +8,9 @@
 #   (https://ftp.riken.jp/NetBSD/NetBSD-current/xsrc/external/mit/xkeyboard-config/dist/symbols/lt; tą patį išdėstymą
 #   naudoja „Chromebook“). „Windows“ išdėstymas „Lithuanian“ – tikėtina tas pats, bet „Microsoft“ puslapyje nematyta;
 #   „Mac“ lietuviško išdėstymo nepatikrinome: todėl unverified.
-# - Klaviatūros perjungimas: „Windows“ – „Windows“ klavišas ir tarpas; „Mac“ ir „Chromebook“ – „Control“/„Ctrl“ ir tarpas.
+# - „Mac“ – vietoj dešiniojo „Alt“ – „Option“; „macOS“ iki 26 versijos lietuviškame išdėstyme skaičiai ir ženklai buvo
+#   už „mirusio“ klavišo, todėl ten gali skirtis.
+# - Klaviatūros perjungimas: „Windows“ – „Windows“ klavišas ir tarpas; „Mac“ – „Control“ ir tarpas; „Chromebook“ – „Ctrl“ ir tarpas.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/keyboard/at-*.svg).
 id: 127-type-at-sign
 status: published
@@ -28,32 +30,37 @@ platforms: [windows, mac, chromebook]
 short:
   - Ženklas @ nupieštas ant klavišo 2, viršuje.
   - Laikykite „Shift“ ir paspauskite 2.
-  - Vietoj @ atsirado Č? Tai lietuviška klaviatūra – laikykite dar ir dešinįjį „Alt“.
-  - Ženklą viršuje kairėje rašo „Shift“, kitą to paties klavišo ženklą – dešinysis „Alt“.
+  - Vietoj @ atsirado Č? Tai lietuviška klaviatūra – laikykite dar ir dešinįjį „Alt“ („Mac“ – „Option“).
+  - Lietuviškoje klaviatūroje skaičiai ir ženklai virš jų rašomi laikant dešinįjį „Alt“.
+country:
+  short 1: where this country's keyboards print @ (on the 2 key in Lithuania)
+  short 2: the keys that type @ on this country's keyboards
+  short 3: what appears instead of @ on this country's own layout, and the extra key
+  step 2 tip: the extra key's name on this country's keyboards and how to switch to another layout
 steps:
   - title: Kur yra @
     kind: read
     text: |
-      Klavišas 2 (2) turi du ženklus: apačioje 2, viršuje @. Viršutinį ženklą rašo „Shift“ (1): laikykite jį ir paspauskite 2.
+      Ant klavišo apačioje – 2, viršuje – @. Viršutinį ženklą rašo „Shift“ (1): laikykite jį ir paspauskite klavišą su @ ir 2 (2).
     image:
       src: media/shared/keyboard/at-shift.svg
       alt: 'Klaviatūra. 1 – kairėje apibrėžtas klavišas su rodykle aukštyn. 2 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
   - title: Atsirado Č, o ne @
     kind: read
     text: |
-      Tada kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikykite dešinįjį „Alt“ (1) ir „Shift“ (2), tada paspauskite 2 (3).
+      Tada kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikykite dešinįjį „Alt“ (1) („Mac“ – „Option“) ir „Shift“ (2), tada paspauskite 2 (3).
     image:
       src: media/shared/keyboard/at-altgr.svg
       alt: 'Klaviatūra. 1 – dešinėje nuo tarpo apibrėžtas klavišas. 2 – kairėje apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
-    tip: Dešinysis „Alt“ kai kur vadinasi „Alt Gr“. Nepavyksta? Perjunkite į anglišką klaviatūrą – „Windows“ klavišas ir tarpas, „Mac“ ir „Chromebook“ – „Ctrl“ ir tarpas.
+    tip: Dešinysis „Alt“ kai kur vadinasi „Alt Gr“. Nepavyksta? Perjunkite į anglišką klaviatūrą – „Windows“ klavišas ir tarpas, „Mac“ – „Control“ ir tarpas, „Chromebook“ – „Ctrl“ ir tarpas.
   - title: Parašykite savo adresą
     kind: do
     away: true
     text: |
-      Atsidarykite užrašus kompiuteryje ir parašykite savo el. pašto adresą su @ – „Shift“ (1) ir 2 (2). Pasitikrinkite, ar ženklas – tas.
+      Atsidarykite „Užrašinę“ („Windows“), „Notes“ („Mac“) arba naują el. laišką („Chromebook“). Parašykite savo el. pašto adresą su @ – „Shift“ (1) ir 2 (2), lietuviškoje klaviatūroje – dar ir dešinysis „Alt“.
     image:
       src: media/shared/keyboard/at-shift.svg
       alt: 'Klaviatūra. 1 – kairėje apibrėžtas klavišas su rodykle aukštyn. 2 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
-    tip: Užrašų programos neradote? 23 pamoka parodo, kur ji.
+    tip: Nerandate, kur rašyti? 23 pamoka parodo, kaip atsidaryti.
 ---
 Taip pat rašomi ir kiti ženklai virš skaičių: ! virš 1, # virš 3, ? dažnai šalia dešiniojo „Shift“.

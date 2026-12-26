@@ -23,7 +23,7 @@ check:
     answers:
       - text: Laikau „Shift“ ir spaudžiu 3.
         right: true
-        why: Taip pat kaip @ – viršutinis ženklas rašomas su „Shift“.
+        why: Taip pat kaip @ – viršutinis ženklas rašomas su „Shift“ (lietuviškoje klaviatūroje – dar ir dešinysis „Alt“).
       - text: Spaudžiu 3 du kartus iš eilės.
         why: Atsiras 33. Laikykite „Shift“ ir paspauskite 3.
       - text: Spaudžiu 3 ir laikau, kol atsiras ženklas.
