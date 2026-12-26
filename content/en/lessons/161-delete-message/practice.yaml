@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 161 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner does it on the real phone.
+check:
+  - question: An hour ago, you sent a message about your pay to the family group, not to your partner. What do you do?
+    answers:
+      - text: I delete it for everyone.
+        right: true
+        why: You still can; WhatsApp gives you two days.
+      - text: I leave the group.
+        why: The message would stay in the group. Delete it for everyone.
+      - text: I delete it only for me, so I don’t see it.
+        why: The others would still see it. Choose “Delete for everyone”.
+  - question: You sent a message a week ago, and you only see “Delete for me”. Why?
+    answers:
+      - text: The phone is broken.
+        why: No, too much time has simply passed.
+      - text: Too much time has passed.
+        right: true
+        why: After two days, you can’t delete it for everyone. Write that it wasn’t meant for them.
+      - text: The person blocked you.
+        why: No. You can delete for everyone only for a while after sending.
+  - question: You deleted a message for everyone. Has your friend surely not seen it?
+    answers:
+      - text: Yes, it vanished before they read it.
+        why: Not necessarily. If they read it already, deleting doesn’t undo that.
+      - text: Can’t tell; they may have read it.
+        right: true
+        why: Deleting removes the message, not what the person already saw.
+      - text: Yes, because WhatsApp tells you so.
+        why: No. The app doesn’t say whether they read it in time.
