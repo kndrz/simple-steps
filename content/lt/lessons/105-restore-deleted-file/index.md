@@ -11,7 +11,7 @@
 #   57 pamokos; „Apple“ „Mac User Guide“, mchlp2919: „Retrieve useful files: Drag them out of the Trash“).
 # - „Chromebook“ („Google“ pagalba lietuviškai, https://support.google.com/chromebook/answer/1700055?hl=lt):
 #   „dauguma failų siunčiami tiesiai į šiukšliadėžę“, „Failai iš šiukšliadėžės visam laikui ištrinami po trisdešimt
-#   dienų“, failas › „Atkurti iš šiukšliadėžės“, ištrinti – „Perkelti į šiukšliadėžę“. Programėlė „Files“ (53 pamoka).
+#   dienų“, failas › „Atkurti iš šiukšliadėžės“, ištrinti – „Perkelti į šiukšliadėžę“. Programėlė „Failai“ (pagalba: „Atidarykite Failų programą“; 53 pamoka; docs/ui-labels.md).
 # - Mokinys pirma ištrina nereikalingą failą iš atsisiuntimų (kaip 54 pamoka – nereikalingą nuotrauką), kad šiukšlinėje
 #   tikrai būtų ką grąžinti. Aplankų pavadinimai – kaip 53 pamokoje. „Windows“ meniu ištrinti – šiukšliadėžės ženklas.
 # - Šiukšlinė gali išsituštinti pati ir „Windows“ („Storage Sense“) bei „Mac“ („Remove items from the Trash after
@@ -34,9 +34,9 @@ skills: {restore-file: Grąžinti ištrintą failą}
 platforms: [windows, mac, chromebook]
 short:
   - Ištrintas failas pirmiausia patenka į šiukšlinę.
-  - „Windows“ kompiuteryje darbalaukyje atidarykite **Šiukšlinė**. Dešiniuoju pelės mygtuku spustelėkite failą ir pasirinkite **Atkurti**.
+  - „Windows“ kompiuteryje darbalaukyje atidarykite aplanką **Šiukšlinė**. Dešiniuoju pelės mygtuku spustelėkite failą ir pasirinkite **Atkurti**.
   - „Mac“ kompiuteryje šiukšlinė (**Trash**) – doko gale. Dešiniuoju pelės mygtuku spustelėkite failą ir pasirinkite Grąžinti (**Put Back**).
-  - „Chromebook“ kompiuteryje – programėlė „Files“, kairėje **Šiukšliadėžė**, tada **Atkurti iš šiukšliadėžės**.
+  - „Chromebook“ kompiuteryje – programėlė **Failai**, kairėje skiltis **Šiukšliadėžė**, tada **Atkurti iš šiukšliadėžės**.
   - Failas grįš į tą aplanką, iš kurio jį ištrynėte.
 steps:
   - title: Kur dingsta ištrintas failas
@@ -78,18 +78,18 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Pirma ištrinkite failą, kurio nereikia, – tada turėsite ką grąžinti. Programėlėje „Files“ atidarykite **Atsisiuntimai**. Dešiniuoju pelės mygtuku spustelėkite seną failą (1) ir pasirinkite **Perkelti į šiukšliadėžę** (2).
+    text: Pirma ištrinkite failą, kurio nereikia, – tada turėsite ką grąžinti. Programėlėje **Failai** atidarykite aplanką **Atsisiuntimai**. Dešiniuoju pelės mygtuku spustelėkite seną failą (1) ir pasirinkite **Perkelti į šiukšliadėžę** (2).
     image:
       src: media/shared/restore/restore-delete-chromebook.svg
       alt: 'Failų langas. 1 – sąraše apibrėžtas failas. 2 – atsidariusiame meniu apibrėžta raudona eilutė su šiukšliadėžės ženklu.'
       marked: [Perkelti į šiukšliadėžę]
-      unmarked: {Atsisiuntimai: earlier}
+      unmarked: {Failai: earlier, Atsisiuntimai: earlier}
     tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais. Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
   - title: Grąžinkite failą
     kind: do
     only: [windows]
     away: true
-    text: Darbalaukyje du kartus spustelėkite **Šiukšlinė** (1). Dešiniuoju pelės mygtuku spustelėkite ką tik ištrintą failą (2) ir pasirinkite **Atkurti** (3).
+    text: Darbalaukyje du kartus spustelėkite piktogramą **Šiukšlinė** (1). Dešiniuoju pelės mygtuku spustelėkite ką tik ištrintą failą (2) ir pasirinkite **Atkurti** (3).
     image:
       src: media/shared/restore/restore-windows.svg
       alt: 'Kompiuterio darbalaukis. 1 – viršuje kairėje apibrėžtas šiukšlinės ženklas. 2 – lange apibrėžtas failas. 3 – šalia atsidariusio meniu apibrėžta pirmoji eilutė.'
@@ -109,11 +109,12 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Atidarykite programėlę „Files“. Kairėje spustelėkite **Šiukšliadėžė** (1). Dešiniuoju pelės mygtuku spustelėkite ką tik ištrintą failą (2) ir pasirinkite **Atkurti iš šiukšliadėžės** (3).
+    text: Atidarykite programėlę **Failai**. Kairėje spustelėkite skiltį **Šiukšliadėžė** (1). Dešiniuoju pelės mygtuku spustelėkite ką tik ištrintą failą (2) ir pasirinkite **Atkurti iš šiukšliadėžės** (3).
     image:
       src: media/shared/restore/restore-chromebook.svg
       alt: 'Failų langas. 1 – kairėje apačioje apibrėžta eilutė su šiukšliadėžės ženklu. 2 – apibrėžtas failas. 3 – atsidariusiame meniu apibrėžta pirmoji eilutė.'
       marked: [Šiukšliadėžė, Atkurti iš šiukšliadėžės]
+      unmarked: {Failai: earlier}
   - title: Raskite grąžintą failą
     kind: do
     away: true

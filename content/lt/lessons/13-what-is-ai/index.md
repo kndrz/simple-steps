@@ -82,7 +82,7 @@ steps:
     text: |
       Apie savo miestelį žinote daugiau nei DI. Ar visi penki dalykai teisingi?
     prompt: 'Kuo garsus mano miestelis? Išvardyk penkis dalykus. Miestelis:'
-    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“, prirašykite miestelį ir spauskite rodyklę.
+    there: Ten spustelėkite laukelį, laikydami Ctrl („Mac“ – ⌘ Cmd) paspauskite V, prirašykite miestelį ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-computer.svg
       alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'

@@ -5,7 +5,7 @@ order: 351
 group: safe
 reviewed: 2026-12-26
 sensitive: true
-translatedFrom: {lang: lt, source: "ce9ee395cd98", practice: "977a50fb4398"}
+translatedFrom: {lang: lt, source: "fc80c3915d57", practice: "511b1ea56ada"}
 title: Lock the computer when you step away
 summary: Getting up from a computer at work or in a library? Lock it, and nobody else can see your emails.
 minutes: 2
@@ -62,6 +62,6 @@ steps:
       alt: 'A keyboard and a locked screen. 1: two keys outlined, the search key on the left and one with the letter L. 2: the password box on the locked screen, outlined.'
     tip: The search key is where other keyboards have Caps Lock.
 ---
-Does the computer start without a password? Then the lock protects nothing. Turn on a sign-in password or PIN in its settings. Lesson 3 shows how to choose a good password.
+Does the computer start without a password? Then the lock protects nothing. Turn on a sign-in password or PIN in its settings. Lesson 112 shows how to turn it on, and lesson 3 how to choose a good password.
 
 A phone locks with its side button, and lesson 49 sets a PIN for it.

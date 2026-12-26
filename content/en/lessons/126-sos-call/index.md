@@ -4,7 +4,7 @@ status: published
 order: 366
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "b98529102a98", practice: "586c8b9f8f73"}
+translatedFrom: {lang: lt, source: "fa9599a8ebab", practice: "586c8b9f8f73"}
 unverified: "The Apple and Google words are checked against the help pages (2026-12-26); the Samsung SOS row is not; none were read from a real screen"
 title: Call for help fast with the side buttons
 summary: An emergency and no time to unlock the phone? The side buttons call the emergency number for you.
@@ -29,7 +29,7 @@ steps:
       Just read this; don't press now. In an emergency, hold a volume button (1) and the side button (2) together. Sliders appear, a countdown starts, then the phone calls the emergency number.
     image:
       src: media/shared/sos/sos-iphone.svg
-      alt: 'A phone with sliders on the screen. 1: the volume buttons on the left outlined. 2: the side button on the right outlined.'
+      alt: 'A phone with sliders on the screen, both its sides shown again, enlarged. 1: the volume buttons on the left outlined. 2: the side button on the right outlined.'
   - title: "On an Android phone: five presses"
     kind: read
     only: [android]
@@ -37,7 +37,7 @@ steps:
       Just read this; don't press now. In an emergency, quickly press the side button that turns the screen off (1) 5 times. A big red circle appears: hold it with your finger until the phone calls the emergency number. On some phones it calls by itself after 5 seconds.
     image:
       src: media/shared/sos/sos-android.svg
-      alt: 'A phone with a big red circle on the screen. 1: the side button on the right outlined, with five dots next to it.'
+      alt: 'A phone with a big red circle on the screen, its right side shown again, enlarged. 1: the upper side button outlined, with five dots next to it.'
   - title: The phone called by itself in your pocket
     kind: read
     text: |

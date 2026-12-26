@@ -65,7 +65,7 @@ steps:
     text: „Safari“ apačioje paspauskite tris taškus (1), tada **Bendrinti** (2).
     image:
       src: media/shared/homescreen/share-iphone.svg
-      alt: '„iPhone“ telefonas su svetaine ir atsidariusiu meniu. Dešinėje padidinta: 2 – meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn, 1 – apačioje dešinėje apibrėžti trys taškai.'
+      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje dešinėje trys taškai, šalia padidinti ir apibrėžti. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
       marked: [Bendrinti]
     tip: Trijų taškų nėra? Paspauskite kvadratą su rodykle aukštyn – tai bendrinimo mygtukas. „iPad“ planšetėje jis viršuje dešinėje.
   - title: Pridėkite ženklą
@@ -118,7 +118,7 @@ steps:
     text: 'Atidarykite svetainę, kurią lankote dažnai, pavyzdžiui, registracijos pas gydytoją svetainę. Darykite tą patį: trys taškai (1), **Bendrinti** (2), tada **Įtraukti į pradžios ekraną**.'
     image:
       src: media/shared/homescreen/share-iphone.svg
-      alt: '„iPhone“ telefonas su svetaine ir atsidariusiu meniu. Dešinėje padidinta: 2 – meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn, 1 – apačioje dešinėje apibrėžti trys taškai.'
+      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje dešinėje trys taškai, šalia padidinti ir apibrėžti. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
       marked: [Bendrinti]
       unmarked: {Įtraukti į pradžios ekraną: later}
     warning: Banko svetainės ženklo nekurkite iš nuorodos žinutėje. Bankui naudokite jo programėlę.

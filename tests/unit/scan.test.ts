@@ -8,7 +8,10 @@ import {
   externalRequestsInHtml,
   externalUrlsInAsset,
   findLeaks,
+  iconSpriteProblems,
+  inlineScripts,
   linksLeavingTheTab,
+  lookbehindsInScript,
   mailtoWithoutCopyKey,
   plainEmailAddresses,
   unlinkedMedia,
@@ -161,6 +164,27 @@ describe('cspProblems', () => {
   });
 });
 
+describe('no lookbehind in a script the browser gets (Safari and iOS before 16.4 drop the file)', () => {
+  it('finds a lookbehind written out and one built from a string', () => {
+    expect(lookbehindsInScript('const p=a.split(/(?<=[./])(?=.)/u);')).toEqual(['(?<=[./])']);
+    expect(lookbehindsInScript('new RegExp("(?<![\\\\p{L}])"+word,"u")')).toEqual(['(?<![\\\\p{L}])']);
+    expect(lookbehindsInScript('x.match(/(?<=^|\\s)a/g);y.match(/(?<!b)c/)')).toHaveLength(2);
+  });
+
+  it('lets through what those browsers read: lookahead, named groups, a plain "<"', () => {
+    expect(lookbehindsInScript('a.match(/[^./]*[./]|[^./]+$/gu)')).toEqual([]);
+    expect(lookbehindsInScript('/x(?=y)/.test(a)&&/x(?!y)/.test(b)&&/(?<year>\\d{4})/.test(c)&&(d?e<=f:g<!h)')).toEqual([]);
+  });
+
+  it('reads the inline scripts a page runs, not its data blocks or script files', () => {
+    const page =
+      '<script type="application/json">{"hint":"(?<=a)"}</script><script type="module" src="/_astro/a.js"></script>' +
+      '<p>(?<=text)</p><script>document.title.split(/(?<=-)/)</script><script type="module">go()</script>';
+    expect(inlineScripts(page)).toEqual(['document.title.split(/(?<=-)/)', 'go()']);
+    expect(inlineScripts(page).flatMap(lookbehindsInScript)).toEqual(['(?<=-)']);
+  });
+});
+
 describe('media no page shows (finding 13 of the 2026-12-20 review)', () => {
   it('lists the pictures, clips and captions no built file names, with their .license sidecars', () => {
     const dist = mkdtempSync(join(tmpdir(), 'unlinked-'));
@@ -210,5 +234,20 @@ describe('media no page shows (finding 13 of the 2026-12-20 review)', () => {
     const astro = readFileSync('astro.config.ts', 'utf8');
     expect(astro).toMatch(/for \(const file of unlinkedMedia\(out\)\) rmSync\(join\(out, file\)\)/);
     expect(readFileSync('scripts/check-dist.mjs', 'utf8')).toMatch(/\.\.\.unlinkedMedia\(dist\)\.map/);
+  });
+});
+
+describe('icon sprite check', () => {
+  it('passes a page whose icons all have their symbol, once', () => {
+    const html =
+      '<svg class="icon-sprite"><symbol id="icon-clock" viewBox="0 0 24 24"></symbol></svg><svg><use href="#icon-clock"/></svg><svg><use href="#icon-clock"></use></svg>';
+    expect(iconSpriteProblems(html)).toEqual([]);
+  });
+  it('flags an icon without its symbol, and a symbol printed twice', () => {
+    const html = '<symbol id="icon-a"></symbol><symbol id="icon-a"></symbol><svg><use href="#icon-b"/></svg>';
+    expect(iconSpriteProblems(html)).toEqual([
+      '<symbol id="icon-a"> twice on the page',
+      '<use href="#icon-b"> without its <symbol> on the page (name the icon in <Base icons>)',
+    ]);
   });
 });

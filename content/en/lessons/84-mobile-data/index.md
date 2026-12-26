@@ -11,11 +11,11 @@
 # A fork: take the words from your country's Samsung and Apple help pages.
 # Pictures: drawings without words, shared by every language (media/shared/data/ and shared/basics/settings-search.svg):
 # iPhone Settings with a green line and an antenna sign; the amount of data used with a bar and the list of apps; the
-# Android gear and a warning switch turned on; the iPhone list of apps with switches, one turned off. No words, every
-# text is a bar.
+# Android gear and a warning switch turned on; the iPhone list of apps with switches, one outlined. Small parts are shown
+# again, enlarged, beside the phone. No words, every text is a bar.
 id: 84-mobile-data
 status: published
-translatedFrom: {lang: lt, source: "915a577788ba", practice: "1f001e1fd82e"}
+translatedFrom: {lang: lt, source: "62de6226338b", practice: "1f001e1fd82e"}
 order: 312
 group: device
 reviewed: 2026-12-25
@@ -58,7 +58,7 @@ steps:
     text: At the top you see how much data is used this period (1). Below are the apps; the one that ate the most is often first (2).
     image:
       src: media/shared/data/data-usage.svg
-      alt: 'A phone with data usage. 1, at the top, a number with a bar, outlined. 2, the first app in the list, outlined.'
+      alt: 'A phone with data usage and, beside it, its top part enlarged. 1, at the top, a number with a bar, outlined. 2, the first app in the list, outlined.'
     tip: Your provider's app or bill shows how much data your plan has. An iPhone counts from the last time you pressed “Reset Statistics” (at the bottom of the list). Your provider's app shows the true month.
   - title: Set a warning
     kind: do
@@ -67,7 +67,7 @@ steps:
     text: Press the gear (1). No gear? Press “Data warning & limit”. Turn on the warning (2), press the line with the number and type a little less than your plan has.
     image:
       src: media/shared/data/data-warn-android.svg
-      alt: 'Two phones. 1, at the top right, the gear, outlined. 2, on the next page, a line with a green switch turned on, outlined.'
+      alt: 'A phone, its top corner enlarged beside it, and below that the next page, enlarged. 1, at the top right, the gear, outlined. 2, on the next page, a line with a green switch turned on, outlined.'
     warning: “Set data limit” turns mobile data off at the limit; only Wi-Fi works then.
   - title: Turn off a hungry app
     kind: do
@@ -76,6 +76,6 @@ steps:
     text: In the list, find the app that uses a lot and turn off the switch beside it (1). It then works only on Wi-Fi.
     image:
       src: media/shared/data/data-app-iphone.svg
-      alt: 'A phone with a list of apps. 1, one grey switch turned off, outlined.'
+      alt: 'A phone with a list of apps and, beside it, the top three lines enlarged, each with a green switch. 1, the switch on the second line, turned on, outlined.'
 ---
 Videos and video calls use the most data. At home, use Wi-Fi.

@@ -10,7 +10,7 @@
 id: 26-buy-cinema-ticket
 status: published
 countryChecked: [step 3 open]
-translatedFrom: {lang: lt, source: "7e2128fcf810", practice: "075c490e206c"}
+translatedFrom: {lang: lt, source: "5d7142f916d2", practice: "075c490e206c"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -70,7 +70,7 @@ steps:
       Take a screenshot of this page and come back here.
     image:
       src: media/shared/tickets/film-time.svg
-      alt: 'A cinema website on a phone, enlarged on the right. 1 is a day in the row of days, 2 a film poster, 3 the time 18:30.'
+      alt: 'A cinema website, drawn on a phone (wider on a computer), enlarged on the right. 1 is a day in the row of days, 2 a film poster, 3 the time 18:30.'
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
     tip: 'Any cinema works: the order is the same.'
   - title: Ask AI what to press
@@ -105,11 +105,11 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Your computer already holds the screenshot. Paste it and type: **What do I press next? Tell me one step at a time.**
-    there: There, paste the screenshot, type the question (1), then press the arrow (2).
+    there: 'There, click the box, hold down Ctrl (on a Mac, Cmd) and press V, type the question (1), then press the arrow (2).'
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send key with an arrow (2).'
-    tip: On a Mac, press Cmd instead of Ctrl. Asked to sign in? A free account will do.
+    tip: Asked to sign in? A free account will do.
   - title: Do what AI says
     kind: do
     sensitive: true
@@ -120,7 +120,7 @@ steps:
       Unclear again? Take a new screenshot and ask again in the same chat.
     image:
       src: media/shared/tickets/seats.svg
-      alt: 'The plan of the hall on a phone, enlarged on the right. At the top the screen, under it rows of seats, the taken ones grey. 1 two free seats side by side, 2 the dark buy button.'
+      alt: 'The plan of the hall, drawn on a phone (wider on a computer), enlarged on the right. The screen at the top, rows of seats, taken ones grey. 1 two free seats side by side, 2 the dark buy button.'
     warning: Never send AI a page with your card number or bank codes. There, ask in words.
     tip: You don't have to buy today. Bought it? The ticket comes by email; show it on your phone at the cinema. No email? Look in the spam folder.
 ---

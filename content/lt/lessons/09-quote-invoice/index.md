@@ -34,7 +34,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 # - 2026-12-26, 320 px check: step 2 is split by device. Phones get phone-paste.svg (the paste menu enlarged), computers
 #   paste-computer.svg (the computer half of paste-devices.svg, Ctrl and V ringed).
 # Pictures: drawings of ChatGPT in a phone's browser, and on step 2 beside a computer's (public/media/shared/chatgpt/),
-#   shared by every language.
+#   shared by every language; step 3 draws the phone beside a computer's window (shorter-devices.svg).
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros nereikia.
   - 'Parašykite užrašus: koks darbas, kokio dydžio, kada ir už kiek. Pridėkite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“'
@@ -77,7 +77,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Palyginkite „ChatGPT“ pasiūlymą su užrašais: ar ko nors nepridėjo?
+      Gavę „ChatGPT“ atsakymą, palyginkite jį su užrašais: ar ko nors nepridėjo?
     prompt: |
       Vonios plytelės, 12 kv. m. Darbas 960 €, 4 dienos. Plyteles perka klientas. Pradžia kovo 3 d.
       Parašyk trumpą ir aiškų kainos pasiūlymą klientui.
@@ -96,12 +96,12 @@ steps:
     prompt: |
       Vonios plytelės, 12 kv. m. Darbas 960 €, 4 dienos. Plyteles perka klientas. Pradžia kovo 3 d.
       Parašyk trumpą ir aiškų kainos pasiūlymą klientui.
-    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada rodyklę.
+    there: Ten spustelėkite laukelį, laikydami Ctrl („Mac“ – ⌘ Cmd) paspauskite V, tada rodyklę.
     image:
       src: media/shared/chatgpt/paste-computer.svg
       alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
       marked: [Ctrl, V]
-    tip: 'Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir paspauskite „Ctrl“ ir „V“.'
+    tip: 'Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V.'
   - title: Dabar – jūsų pasiūlymas
     kind: do
     text: |
@@ -109,8 +109,8 @@ steps:
 
       Skaičius palyginkite su užrašais. Tinka? Po atsakymu spauskite du lapelius ir įklijuokite laiške klientui.
     image:
-      src: media/shared/chatgpt/phone-shorter.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'
+      src: media/shared/chatgpt/shorter-devices.svg
+      alt: '„ChatGPT“ telefone ir kompiuteryje, viršuje – chatgpt.com. Abiejuose po atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'
       marked: [rodyklę]
     tip: Rašysite ir sąskaitą? Kas joje privaloma, pasakys buhalteris arba Valstybinė mokesčių inspekcija (VMI), tel. +370 5 260 5060.
 ---

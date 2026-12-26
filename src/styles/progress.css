@@ -158,6 +158,15 @@
 .progress-continue .button {
   max-width: 100%;
 }
+/* With JavaScript on, the list stands in the page from the first paint as a fresh device sees it
+   (every lesson under "Not started yet"); the script then sorts it. Drawn only once the script ran,
+   it pushed the footer down the screen: a layout shift of 0.5 on a phone. Once the script runs
+   (data-progress-ready on <html>) the hidden attribute alone decides. */
+@media (scripting: enabled) {
+  html:not([data-progress-ready]) [data-progress-page][hidden] {
+    display: block !important; /* over base.css's [hidden] rule, which is !important too */
+  }
+}
 .progress-summary {
   font-size: var(--t-lead);
   font-weight: 750;

@@ -9,12 +9,7 @@
  * is "Reached the end" (src/lib/progress/state.ts).
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
-import Flag from '@lucide/astro/icons/flag';
-import CircleCheck from '@lucide/astro/icons/circle-check';
-import CircleDashed from '@lucide/astro/icons/circle-dashed';
-import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import Download from '@lucide/astro/icons/download';
-import Footprints from '@lucide/astro/icons/footprints';
 import Mail from '@lucide/astro/icons/mail';
 import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
 import Pointer from '@lucide/astro/icons/pointer';
@@ -22,10 +17,12 @@ import Printer from '@lucide/astro/icons/printer';
 import QrCode from '@lucide/astro/icons/qr-code';
 import ShieldCheck from '@lucide/astro/icons/shield-check';
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import ConfirmDelete from '../../components/ConfirmDelete.astro';
 import LookBack from '../../components/LookBack.astro';
 import PageData from '../../components/PageData.astro';
 import { loadConfig } from '../../lib/config';
+import { PROGRESS_ICONS } from '../../lib/icons';
 import { fill, hasCheck, lessonsFor } from '../../lib/content';
 import { makeT, stringsFor } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
@@ -52,16 +49,16 @@ const lists = [
   { group: 'new', title: t('progress.listNew') },
 ];
 ---
-<Base lang={lang} title={t('progress.title')} description={t('progress.intro')}>
+<Base lang={lang} title={t('progress.title')} description={t('progress.intro')} icons={PROGRESS_ICONS}>
   <h1>{t('progress.title')}</h1>
   <!-- The first thing under the title: back to the lesson under way (tests/e2e/progress.spec.ts). -->
   <div class="progress-continue" data-continue hidden>
     <p>
       <a class="button" href={localeHref(lang, 'lessons')} data-continue-link aria-describedby="continue-hint">
-        <span data-continue-words data-text={t('home.continue')} data-check-text={t('lessons.toCheck')}>{t('home.continue')}</span><ArrowRight class="icon icon-dir" />
+        <span data-continue-words data-text={t('lessons.continue', { n: '{n}' })} data-check-text={t('lessons.toCheck')}></span><ArrowRight class="icon icon-dir" />
       </a>
     </p>
-    <p class="hint" id="continue-hint" data-continue-hint data-text={t('home.continueHint', { title: '{title}', n: '{n}', total: '{total}' })} data-check-text={t('home.continueCheck', { title: '{title}' })}></p>
+    <p class="hint" id="continue-hint" data-continue-hint data-text="{title}" data-check-text={t('home.continueCheck', { title: '{title}' })}></p>
   </div>
   <!-- The quick look back, when one is due: under "Continue", a plain link (src/components/LookBack.astro). -->
   <LookBack lang={lang} from="progress" />
@@ -89,11 +86,11 @@ const lists = [
                 >
                   <a href={localeHref(lang, 'lessons', l.slug)}>{fill(l.data.title, l.lang, l.source)}</a>
                   <span class="progress-state" lang={lang}>
-                    <CircleCheck class="icon" data-icon="done" />
-                    <Flag class="icon" data-icon="end" />
-                    <Footprints class="icon" data-icon="started" />
-                    <CircleQuestionMark class="icon" data-icon="questions" />
-                    <CircleDashed class="icon" data-icon="new" />
+                    <Icon name="circle-check" class="icon" data-icon="done" />
+                    <Icon name="flag" class="icon" data-icon="end" />
+                    <Icon name="footprints" class="icon" data-icon="started" />
+                    <Icon name="circle-question-mark" class="icon" data-icon="questions" />
+                    <Icon name="circle-dashed" class="icon" data-icon="new" />
                     <span>
                       <span data-state-text>{t('progress.notStarted')}</span>
                       <span class="progress-count" data-count-text hidden />
@@ -166,6 +163,8 @@ const lists = [
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const s = pageData<Record<string, any>>('page-strings');
+  // From here on this script alone decides what shows (progress.css drew the list before it ran).
+  document.documentElement.dataset.progressReady = '';
   const page = $('[data-progress-page]');
   const status = $('[data-status]');
   page.hidden = false;
@@ -193,7 +192,7 @@ const lists = [
     $<HTMLAnchorElement>('[data-continue-link]', box).href = continueHref(link.getAttribute('href') ?? '', lv);
     // Only the questions left: the key says so ("Answer the questions"), as the cover and the lists do.
     const words = $('[data-continue-words]', box);
-    words.textContent = (lv.status.state === 'questions' ? words.dataset.checkText : words.dataset.text) ?? '';
+    words.textContent = fmt((lv.status.state === 'questions' ? words.dataset.checkText : words.dataset.text) ?? '', { n: view.position });
     const hint = $('[data-continue-hint]', box);
     const text = lv.status.state === 'questions' ? hint.dataset.checkText : hint.dataset.text;
     hint.textContent = fmt(text ?? '', { title: link.textContent?.trim() ?? '', n: view.position, total: view.total });
@@ -234,10 +233,11 @@ const lists = [
       section.hidden = list.length === 0;
     }
     offerContinue(rows, progress.lessons);
-    // Nothing begun yet: nothing to practise again or to print; "I have a card" stays (a new device).
+    // Nothing begun yet: nothing to print; "I have a card" stays (a new device). Nothing finished yet:
+    // nothing to practise again (walk 2026-12-26: "Practise what you learned" with nothing learned).
     const begunAny = rows.some((r) => r.state !== 'new');
     const practice = page.querySelector<HTMLElement>('[data-practice-link]');
-    if (practice) practice.closest('p')!.hidden = !begunAny;
+    if (practice) practice.closest('p')!.hidden = !rows.some((r) => r.state === 'finished');
     $('[data-print-link]', page).hidden = !begunAny;
     if (!page.querySelector('[data-save-link]')) $('[data-other-device-text]', page).hidden = !begunAny;
   }

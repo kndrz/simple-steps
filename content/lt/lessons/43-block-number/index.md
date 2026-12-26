@@ -61,13 +61,13 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite ⓘ šalia to numerio (1). Nėra ⓘ? Paspauskite patį numerį, ne mėlyną ragelį. Slinkite žemyn ir paspauskite raudoną užrašą **Blokuoti adresatą** (2).
+      Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite ⓘ šalia to numerio (1). Slinkite žemyn ir paspauskite raudoną užrašą **Blokuoti adresatą** (2).
     image:
       src: media/shared/basics/block-find-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – skambučių sąraše apibrėžtas raidės i ženklas apskritime šalia viršutinio numerio. 2 – atsidariusio puslapio apačioje apibrėžta raudona eilutė.'
       marked: [Blokuoti adresatą]
       unmarked: {Telefonas: earlier}
-    tip: Raudonos eilutės nematote? Slinkite puslapį žemyn.
+    tip: Nėra ⓘ? Paspauskite patį numerį, ne mėlyną ragelį. Raudonos eilutės nematote? Slinkite puslapį žemyn.
   - title: Patvirtinkite
     kind: do
     only: [android]

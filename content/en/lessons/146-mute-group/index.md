@@ -12,7 +12,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/chat/mute-*.svg).
 id: 146-mute-group
 status: published
-translatedFrom: {lang: lt, source: "e8d492c91674", practice: "281dd1365233"}
+translatedFrom: {lang: lt, source: "3119c83fd91d", practice: "281dd1365233"}
 order: 386
 group: device
 reviewed: 2026-12-26
@@ -44,7 +44,7 @@ steps:
     text: Press the round button with a bell (1). In other apps it’s a line with a bell, often with the word “Mute” (2); press it.
     image:
       src: media/shared/chat/mute-bell.svg
-      alt: 'Two phones with the group’s info. 1, a round button with a bell under the group’s name is outlined. 2, a line with a bell and a switch is outlined.'
+      alt: 'Two phones with the group’s info. On the left, the round buttons under the group’s name are shown again, enlarged; 1, the one with a bell is outlined. On the right, 2, a line with a bell and a switch is outlined.'
     tip: Group in the phone’s own Messages app? iPhone, press the group at the top and turn on “Hide Alerts”. Android, three dots, Group details, Notifications, Silent.
   - title: Choose the longest time
     kind: do
@@ -52,7 +52,7 @@ steps:
     text: If it asks for how long, choose the longest, “Always” or “Until I turn it back on” (1). If there’s an OK button, press it. A crossed-out bell appears by the group in the list (2).
     image:
       src: media/shared/chat/mute-always.svg
-      alt: 'Two phones. 1, in a box with three choices, the longest time is outlined. 2, in the list of chats, a crossed-out bell by the group is outlined.'
+      alt: 'Two phones. 1, in a box with three choices, the longest time is outlined. 2, in the list of chats, the group’s line is shown again, enlarged, and the crossed-out bell in it is outlined.'
     tip: Want to hear the group again? In the same menu, press the bell once more.
 ---
 A muted group doesn’t disappear: read the messages when it suits you. WhatsApp still lets you know when someone mentions you (@name) or replies to your message.

@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "a4791e607d28", practice: "c22416c7a554"}
+translatedFrom: {lang: lt, source: "c408b00542d8", practice: "c22416c7a554"}
 order: 10
 group: work
 reviewed: 2026-12-24
@@ -85,12 +85,12 @@ steps:
     prompt: |
       A client wrote: “The heating is broken again! I paid 200, and for what? Be here tomorrow!”
       Tell him I can come on Thursday at 10, and there is nothing to pay for the check. Write a polite, short reply.
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then press the arrow.
+    there: There, click the box, hold down Ctrl (on a Mac, ⌘ Cmd) and press V, then press the arrow.
     image:
       src: media/shared/chatgpt/paste-computer.svg
       alt: 'ChatGPT on a computer, chatgpt.com in the address bar. The pointer in the text box; on the keyboard below, the keys Ctrl and V ringed.'
       marked: [Ctrl, V]
-    tip: 'Nothing appeared? First press **1. Copy**, then click the box again and press Ctrl and V.'
+    tip: 'Nothing appeared? First press **1. Copy**, then click the box again, hold down Ctrl (on a Mac, ⌘ Cmd) and press V.'
   - title: Now, a client of yours
     kind: do
     only: [android, iphone]
@@ -113,12 +113,12 @@ steps:
       Open the client's message or email and copy it. After pasting, delete the surname and address.
 
       Promises right? Under the answer, press the two sheets and paste it into your chat with the client.
-    there: There, click the box, press Ctrl and V, add what to answer, then press the arrow.
+    there: There, click the box, hold down Ctrl (on a Mac, ⌘ Cmd) and press V, add what to answer, then press the arrow.
     image:
       src: media/shared/chatgpt/paste-computer.svg
       alt: 'ChatGPT on a computer, chatgpt.com in the address bar. The pointer in the text box; on the keyboard below, the keys Ctrl and V ringed.'
       marked: [Ctrl, V]
-    tip: 'Too soft? Write **Firmer**. Wrong promises? Tell ChatGPT what to fix. Copy a message: select it, then press Ctrl and C. On a Mac, Cmd instead of Ctrl. No such message right now? Make one up.'
+    tip: 'Too soft? Write **Firmer**. Wrong promises? Tell ChatGPT what to fix. Copy a message: select it, then hold down Ctrl (on a Mac, ⌘ Cmd) and press C. No such message right now? Make one up.'
 ---
 You decide what to answer. AI helps you say it politely and briefly.
 

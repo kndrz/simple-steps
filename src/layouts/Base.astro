@@ -21,6 +21,7 @@ import { isNoindexBuild } from '../lib/context';
 import { absolute, asset, localeHref } from '../lib/urls';
 import { SHARE_SIZE, canDrawIcons, shareImageOf } from '../lib/site-icons';
 import Footer from '../components/Footer.astro';
+import IconSprite from '../components/IconSprite.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 
 interface Props {
@@ -46,6 +47,8 @@ interface Props {
    * a lesson's first page for the first page of one device. The language switch stays on this page.
    */
   canonical?: string;
+  /** The Lucide icons the page draws with `<Icon>` (src/lib/icons.ts), each printed once. */
+  icons?: readonly string[];
 }
 
 const {
@@ -60,6 +63,7 @@ const {
   outsideLocales = false,
   canonical = Astro.url.pathname,
   bareTitle = false,
+  icons = [],
 } = Astro.props;
 const config = loadConfig();
 const t = makeT(lang);
@@ -151,6 +155,7 @@ const settings = jsonForScript({
       </main>
     </div>
     <Footer lang={lang} alternates={alternates} />
+    <IconSprite names={icons} />
     <script type="application/json" id="site-settings" is:inline set:html={settings} />
   </body>
 </html>

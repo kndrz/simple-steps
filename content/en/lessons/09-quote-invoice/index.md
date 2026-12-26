@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-translatedFrom: {lang: lt, source: "aa43f5ba686d", practice: "cd33acf36af6"}
+translatedFrom: {lang: lt, source: "70fc43db13b4", practice: "cd33acf36af6"}
 countryChecked: [step 3 tip]
 order: 9
 group: work
@@ -96,12 +96,12 @@ steps:
     prompt: |
       Bathroom tiles, 12 sq m. Work 960, 4 days. Client buys the tiles. Start on 3 March.
       Write a short, clear price quote for a client.
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then press the arrow.
+    there: There, click the box, hold down Ctrl (on a Mac, ⌘ Cmd) and press V, then press the arrow.
     image:
       src: media/shared/chatgpt/paste-computer.svg
       alt: 'ChatGPT on a computer, chatgpt.com in the address bar. The pointer in the text box; on the keyboard below, the keys Ctrl and V ringed.'
       marked: [Ctrl, V]
-    tip: 'Nothing appeared? First press **1. Copy**, then click the box again and press Ctrl and V.'
+    tip: 'Nothing appeared? First press **1. Copy**, then click the box again, hold down Ctrl (on a Mac, ⌘ Cmd) and press V.'
   - title: Now, a quote of yours
     kind: do
     text: |
@@ -109,8 +109,8 @@ steps:
 
       Compare the numbers with your notes. Looks right? Under the answer, press the two sheets and paste it into a letter to the client.
     image:
-      src: media/shared/chatgpt/phone-shorter.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first answer, 1 marks a request typed in the box and not sent yet, 2 the round button with the arrow.'
+      src: media/shared/chatgpt/shorter-devices.svg
+      alt: 'ChatGPT on a phone and a computer, chatgpt.com at the top. On both, under the answer, 1 marks a request typed in the box and not sent yet, 2 the round button with the arrow.'
       marked: [arrow]
     tip: Writing an invoice too? Your accountant or the tax office can tell you what it must contain.
 ---

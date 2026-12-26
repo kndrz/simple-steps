@@ -7,8 +7,8 @@
 #   androidauthority.com); „Samsung“: „My Files“ › „Categories“ › „Downloads“ (samsung.com/ie/support).
 # - „Windows“: „Failų naršyklė“ (geltonas aplankas užduočių juostoje, Windows + E) › kairėje „Atsisiuntimai“.
 # - „Mac“: „Finder“ (veidas doko kairėje) › šoninėje juostoje „Downloads“ (macOS neturi lietuviškos sąsajos, todėl
-#   tekstas sako angliškai; meniu „Go“ › „Downloads“ – tip). „Windows“ be „Atsisiuntimai“ kairėje – „Šis kompiuteris“. „Chromebook“: paleidimo priemonė › „Files“ ›
-#   „My files“ › „Downloads“.
+#   tekstas sako angliškai; meniu „Go“ › „Downloads“ – tip). „Windows“ be „Atsisiuntimai“ kairėje – „Šis kompiuteris“. „Chromebook“: paleidimo priemonė › „Failai“ ›
+#   „Mano failai“ › „Atsisiuntimai“ (https://support.google.com/chromebook/answer/1700055?hl=lt: „Failų programa“; docs/ui-labels.md).
 # - Lietuviški „Apple“, „Google“ ir „Samsung“ žodžiai („Failai“, „Naršyti“, „Kategorijos“, „Atsisiuntimai“, „Mano failai“, „Data“; „Trinti“ – „Apple“ vadovas lietuviškai)
 #   paimti ne nuo tikro ekrano: todėl unverified. 2026-12-25 sutikrinta lietuviškai: „iPhone“ – „Failai“, „Naršyti“,
 #   „Atsisiuntimai“, „iCloud Drive“ (https://support.apple.com/lt-lt/guide/iphone/iphc9cd7266c/ios); „Samsung“ – „Mano
@@ -39,7 +39,7 @@ steps:
   - title: Kur dingsta failas
     kind: read
     only: [windows, mac, chromebook]
-    text: Atsisiųsti failai – sąskaita, prašymas ar nuotrauka – niekur nedingsta. Jie patenka į aplanką „Atsisiuntimai“ (1).
+    text: Atsisiųsti failai – sąskaita, prašymas ar nuotrauka – niekur nedingsta. Jie patenka į aplanką „Atsisiuntimai“ (1), „Mac“ kompiuteryje – „Downloads“.
     image:
       src: media/shared/files/files-downloads-computer.svg
       alt: 'Kompiuterio failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. Dešinėje failų sąrašas.'
@@ -117,7 +117,7 @@ steps:
       alt: 'Kompiuterio failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. Dešinėje failų sąrašas.'
       marked: [Atsisiuntimai]
     tip: Eilutės nėra? Kairėje spustelėkite „Šis kompiuteris“ – „Atsisiuntimai“ bus ten.
-  - title: Atidarykite „Atsisiuntimai“
+  - title: Atidarykite „Downloads“
     kind: do
     only: [mac]
     away: true

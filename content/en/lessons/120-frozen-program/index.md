@@ -4,7 +4,7 @@ status: published
 order: 360
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "6bb02ef537a0", practice: "70d1d0db4b50"}
+translatedFrom: {lang: lt, source: "808884fa6587", practice: "70d1d0db4b50"}
 unverified: "The Windows and Chromebook Task Manager buttons are described from the English help; no one has seen the Lithuanian words on a real screen"
 title: A program froze? Close it
 summary: A window stopped responding and won't close? Close just that program. No need to turn the computer off.
@@ -39,16 +39,16 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Press Ctrl, Shift and Esc together (1). Task Manager opens. When a program freezes, you right-click it in the list (2) and choose end task (3). Don't close anything now. Just close this window.
+    text: Press Ctrl, Shift and Esc together (1). Task Manager opens. When a program freezes, you right-click it in the list (2) and choose end task (3). Don't end anything now; just close Task Manager.
     image:
       src: media/shared/frozen/frozen-windows.svg
-      alt: 'A keyboard and programs. 1: three keys outlined, top left, bottom left and above it. 2: the chosen line in the list outlined. 3: the first line of the menu beside it outlined.'
+      alt: 'A keyboard and programs. 1: three keys outlined, top left, bottom left and above it. 2: the chosen line in the list outlined. 3: the third line of the menu beside it outlined.'
     tip: Did the frozen program not save your email? Its unsaved work is lost, but not the others'.
   - title: Open the list of programs
     kind: do
     only: [mac]
     away: true
-    text: Press Option, Command and Esc together (1). When a program freezes, you choose it in the list (2) and press **Force Quit** (3). Don't close anything now. Just close this window.
+    text: Press Option, Command and Esc together (1). When a program freezes, you choose it in the list (2) and press **Force Quit** (3). Don't end anything now; just close this list.
     image:
       src: media/shared/frozen/frozen-mac.svg
       alt: 'A keyboard and a list of programs. 1: three keys outlined, one at the top left and two at the bottom left. 2: the chosen line in the list outlined. 3: the button at the bottom right outlined.'
@@ -58,7 +58,7 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Press the search key and Esc together (1). Task Manager opens. When a program freezes, you choose it in the list (2) and press the end process button (3). Don't close anything now. Just close this window.
+    text: Press the search key and Esc together (1). Task Manager opens. When a program freezes, you choose it in the list (2) and press the end process button (3). Don't end anything now; just close Task Manager.
     image:
       src: media/shared/frozen/frozen-chromebook.svg
       alt: 'A keyboard and a list of programs. 1: two keys outlined, one at the top left and the search key on the left. 2: the chosen line in the list outlined. 3: the button at the bottom right outlined.'

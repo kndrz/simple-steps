@@ -82,7 +82,7 @@ steps:
     image:
       src: media/shared/search/search-computer.svg
       alt: 'Kompiuterio naršyklė ir klaviatūra. 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais, 2 – apibrėžtas klavišas „Enter“.'
-    tip: 'Įklijuoti: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+    tip: 'Įklijuoti: spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd) paspauskite V.'
   - title: Ne tas? Grįžkite ir atidarykite kitą
     kind: do
     only: [android]
@@ -119,5 +119,5 @@ steps:
     image:
       src: media/shared/search/results-phone.svg
       alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
-    tip: Rašybos klaidos nesvarbu – paieška dažniausiai supranta.
+    tip: Rašybos klaidos nesvarbios – paieška dažniausiai supranta.
 ---

@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 163 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite žodžius,
+# palikite atsakymų tvarką ir right:. Be „Pabandykite“ ekrano: mokinys daro tikrame telefone.
+check:
+  - question: Rytoj važiuojate į kalnus, kur ryšio beveik nėra. Kada atsisiunčiate žemėlapį?
+    answers:
+      - text: Šiandien, namie, per „Wi-Fi“.
+        right: true
+        why: Žemėlapis didelis – siųskitės iš anksto, kai internetas nemokamas.
+      - text: Ten, kai pasimesiu.
+        why: Be ryšio jo nebeatsisiųsite. Darykite tai iš anksto.
+      - text: Kelyje, per mobilųjį internetą užsienyje.
+        why: Gali kainuoti brangiai. Geriau namie, per „Wi-Fi“.
+  - question: Be interneto norite nueiti pėsčiomis iki muziejaus. Ar žemėlapis padės?
+    answers:
+      - text: Taip, nurodys kelią pėsčiomis žingsnis po žingsnio.
+        why: Be interneto ėjimo nuorodų nėra. Žemėlapį ir mėlyną tašką matysite.
+      - text: Taip, žemėlapį ir savo vietą matysite.
+        right: true
+        why: Matysite, kur esate, ir kelią rasite patys. Ėjimo nuorodų be interneto nėra.
+      - text: Ne, be interneto žemėlapis tuščias.
+        why: Atsisiųstas žemėlapis rodomas ir be interneto.
+  - question: Mėlyname rėmelyje matosi tik pusė miesto. Ką darote?
+    answers:
+      - text: Atsisiunčiu taip, kaip yra.
+        why: Kita pusė be interneto liktų tuščia. Sumažinkite žemėlapį.
+      - text: Sumažinu žemėlapį dviem pirštais.
+        right: true
+        why: Tada visas miestas tilps į rėmelį.
+      - text: Atsisiunčiu dar kartą, kitą kartą kitą pusę.
+        why: Galima, bet du kartus ilgiau. Paprasčiau sumažinti žemėlapį.

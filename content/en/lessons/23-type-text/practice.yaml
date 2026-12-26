@@ -35,13 +35,13 @@ try:
       target: box
       start: I am comign
       typos: false
-      ask: 'The last two letters are swapped: **comign**. Delete them with the arrow with a cross (on a computer: Backspace), then type **ng**.'
+      ask: 'The last two letters are swapped: **comign**. Delete them with the arrow with a cross (on a computer: Backspace, on a Mac: delete), then type **ng**.'
       accept: [I am coming]
       feedback:
-        right: Fixed. The arrow with a cross deletes, then you type again.
+        right: Fixed. You deleted and typed again.
         again: The field under the screen should say **I am coming**. Delete the last letters and type them again.
         close: One letter is still out of place. Delete the end of the word and type **ng**.
-        hint: Press the arrow with a cross twice, then type n and g.
+        hint: Delete two letters. On a phone, press the arrow with a cross twice; on a computer, Backspace (on a Mac, delete). Then type n and g.
     - do: tap
       target: send
       ask: Send the message. Press the round arrow next to the box.
@@ -63,15 +63,15 @@ check:
         why: No need. Press right after the wrong word and fix only that one.
       - text: I write the whole message again.
         why: That wastes your work. Fixing one word is enough.
-  - question: On your phone, you want to reply to a message, but there is no keyboard on the screen. What do you do?
+  - question: On a computer, you typed “Fridya”. How do you fix it?
     answers:
-      - text: I press the box once.
+      - text: I delete everything and type it again.
+        why: No need. Fixing one word is enough.
+      - text: I click after the word and delete.
         right: true
-        why: Press the box and the keyboard appears by itself.
-      - text: I look for the keyboard among my apps.
-        why: The keyboard is not an app. It appears when you press the box.
-      - text: I switch the phone off and on again.
-        why: No need. Pressing the box once is enough.
+        why: Backspace (on a Mac, delete) deletes the letter before the blinking line. Then you type the word again.
+      - text: I press Enter and send it as it is.
+        why: Then the message goes out with the mistake. Click after the word and fix it.
   - question: On your phone, you are writing “Café at six”, but you can't find “é”. What do you do?
     answers:
       - text: I hold my finger on “e”.

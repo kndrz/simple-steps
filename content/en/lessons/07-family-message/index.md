@@ -24,7 +24,7 @@
 #   out, and use that answer. Anna and Maria are made-up names: use names common in your language.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: "6e5edb1dbb28", practice: "e9e117697d12"}
+translatedFrom: {lang: lt, source: "f5ffe679dab0", practice: "e9e117697d12"}
 order: 7
 group: talk
 reviewed: 2026-12-24
@@ -90,12 +90,12 @@ steps:
     text: |
       ChatGPT writes the greeting in a few seconds.
     prompt: Write a short, warm greeting for my sister Anna's 50th birthday. She loves her garden.
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then press the arrow.
+    there: There, click the box, hold down Ctrl (on a Mac, ⌘ Cmd) and press V, then press the arrow.
     image:
       src: media/shared/chatgpt/paste-computer.svg
       alt: 'ChatGPT on a computer, chatgpt.com in the address bar. The pointer in the text box; on the keyboard below, the keys Ctrl and V ringed.'
       marked: [Ctrl, V]
-    tip: 'Nothing appeared? First press **1. Copy**, then click the box again and press Ctrl and V.'
+    tip: 'Nothing appeared? First press **1. Copy**, then click the box again, hold down Ctrl (on a Mac, ⌘ Cmd) and press V.'
   - title: Now, a message of yours
     kind: do
     text: |
@@ -113,7 +113,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: a row of small signs under the answer. The first one, two sheets, is ringed.'
-    tip: 'If the answer is in a frame, the frame has two sheets at its top too: either works. To paste on a phone, hold your finger on the message box and press **Paste**. On a computer, click the box, then press Ctrl and V.'
+    tip: 'If the answer is in a frame, the frame has two sheets at its top too: either works. To paste on a phone, hold your finger on the message box and press **Paste**. On a computer, click the box, hold down Ctrl (on a Mac, ⌘ Cmd) and press V.'
 ---
 A greeting, a thank-you or a message of sympathy. AI writes the first version, and you add your own words.
 

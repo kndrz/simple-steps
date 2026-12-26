@@ -82,7 +82,7 @@ steps:
     text: Skiltyje matysite naujausius galiojančius receptus. Kiekviename – vaisto veiklioji medžiaga ir iki kada galioja (1). Visus receptus parodo mygtukas apačioje (2).
     image:
       src: media/shared/health/rx-list.svg
-      alt: 'Telefone išskleista receptų skiltis su trimis receptais. 1 – pirmame recepte apibrėžta eilutė su kalendoriaus ženklu. 2 – apačioje apibrėžtas mygtukas.'
+      alt: 'Telefone išskleista receptų skiltis su trimis receptais; pirmasis receptas šalia parodytas padidintas. 1 – jame apibrėžta eilutė su kalendoriaus ženklu. 2 – telefone apačioje apibrėžtas mygtukas.'
     tip: Programėlėje „esveikata“ šis mygtukas vadinasi „Daugiau įrašų“. Ten galite rinktis, kuriuos receptus rodyti – galiojančius, įsigytus ar kitus. Veiklioji medžiaga parašyta ir ant vaisto dėžutės.
 ---
 Receptas baigia galioti, o vaisto dar reikia? Kreipkitės į savo gydytoją. Prisijungimo kodų niekam nesakykite, net jei skambina „iš sveikatos sistemos“.

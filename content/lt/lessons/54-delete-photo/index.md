@@ -42,7 +42,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Pirma nufotografuokite ką nors nereikalingo, pavyzdžiui, stalą. Atidarykite programėlę „Google“ nuotraukos. Palaikykite pirštą ant tos nuotraukos (1), tada apačioje paspauskite **Šiukšliadėžė** (2).
+    text: Pirma nufotografuokite ką nors nereikalingo, pavyzdžiui, stalą. Atidarykite „Google“ programėlę „Nuotraukos“. Palaikykite pirštą ant tos nuotraukos (1), tada apačioje paspauskite **Šiukšliadėžė** (2).
     image:
       src: media/shared/deletephoto/deletephoto-delete-android.svg
       alt: 'Du telefonai su nuotraukų tinkleliu. 1 – apibrėžta pirmoji nuotrauka. 2 – ji pažymėta varnele, apačioje dešinėje apibrėžtas šiukšliadėžės ženklas.'

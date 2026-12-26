@@ -50,7 +50,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite programėlę **Nuotraukos**. Paspauskite profilio nuotrauką ar raidę viršuje dešinėje (1), tada **Nuotraukų nustatymai** (2) ir **Atsarginė kopija** (3).
+    text: Atidarykite programėlę **Nuotraukos**. Paspauskite profilio nuotrauką ar raidę viršuje dešinėje (1), tada **Nuotraukų nustatymai** (2) ir **Atsarginė kopija** (3). Matote ne savo vardą? Kopijos neįjunkite – nuotraukos keliautų į to žmogaus paskyrą.
     image:
       src: media/shared/backup/android-open.svg
       alt: 'Trys padidintos „Google“ nuotraukų ekranų dalys. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – lange apibrėžta eilutė su krumpliaračiu. 3 – sąraše apibrėžta eilutė su debesėliu.'
@@ -61,7 +61,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite programėlę **Nustatymai**. Paspauskite savo vardą (1), **„iCloud“** (2), tada **Nuotraukos** (3).
+    text: Atidarykite programėlę **Nustatymai**. Paspauskite savo vardą (1), **„iCloud“** (2), tada **Nuotraukos** (3). Viršuje – ne jūsų vardas? Kopijos neįjunkite – nuotraukos keliautų į to žmogaus paskyrą.
     image:
       src: media/shared/backup/iphone-open.svg
       alt: 'Trys padidintos „iPhone“ ekranų dalys. 1 – nustatymų viršuje apibrėžta eilutė su jūsų vardu. 2 – paskyros puslapyje apibrėžta eilutė su debesėliu. 3 – apibrėžta eilutė su nuotraukos ženklu.'
@@ -97,6 +97,7 @@ steps:
       src: media/shared/backup/android-done.svg
       alt: 'Dvi padidintos „Google“ nuotraukų ekranų dalys. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – atsidariusiame lange apibrėžta eilutė su debesėliu ir varnele.'
     tip: 'Pirmą kartą visos nuotraukos įkeliamos per kelias valandas. Pažiūrėkite vėliau: bus parašyta, kad baigta.'
+    warning: Rašo, kad paskyroje trūksta vietos? Tada naujos nuotraukos nebekopijuojamos.
   - title: Pažiūrėkite, ar pavyko
     kind: do
     only: [iphone]
@@ -108,7 +109,12 @@ steps:
       marked: [Kolekcijos]
       unmarked: {Nuotraukos: earlier}
     tip: 'Kopijos įkeliamos, kai telefonas prijungtas prie „Wi-Fi“. Po kelių valandų pažiūrėkite: bus parašyta, kad baigta.'
+    warning: Rašo, kad paskyroje trūksta vietos? Tada naujos nuotraukos nebekopijuojamos.
 ---
 Telefone ištrinta nuotrauka dingsta ir iš atsarginės kopijos. Per klaidą ištrintą dar 30 dienų galima susigrąžinti.
 
 Naujame telefone prisijunkite prie tos pačios „Google“ ar „Apple“ paskyros: nuotraukos atsiras pačios.
+
+Nemokama vieta paskyroje ribota, o „Google“ paskyroje ją dalijasi ir laiškai. Kai ji baigiasi, kopijos sustoja, o laiškai gali nebeateiti. Daugiau vietos – mokama.
+
+Paskyros el. pašto adresą ir slaptažodį užsirašykite į sąsiuvinį namie. Be jų naujame telefone nuotraukų galite nebeatgauti.

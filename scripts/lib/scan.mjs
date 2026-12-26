@@ -199,6 +199,26 @@ export function scanDist(dist, exts, check) {
 /** Script types the browser does not run (data blocks); CSP does not apply to them. */
 const DATA_SCRIPT = /^(application\/(ld\+)?json|text\/plain)$/i;
 
+/** The inline scripts of a page that the browser runs: not a file (src), not a data block. */
+export function inlineScripts(html) {
+  const out = [];
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const type = m[1].match(/\stype="([^"]*)"/i)?.[1] ?? '';
+    if (!/\ssrc=/.test(m[1]) && !DATA_SCRIPT.test(type) && m[2].trim()) out.push(m[2]);
+  }
+  return out;
+}
+
+/**
+ * Lookbehinds ("(?<=…)", "(?<!…)") in a script the browser gets. Safari and iOS before 16.4 cannot
+ * read one: a regular expression written with it is a syntax error, and the browser drops the whole
+ * file (until 2026-12-26 one in src/lib/address-breaks.ts took the scripts of every step from those
+ * phones); one built from a string throws when it runs. Code that only the build runs may use them.
+ */
+export function lookbehindsInScript(text) {
+  return [...text.matchAll(/\(\?<[=!][^)\n]{0,40}\)?/g)].map((m) => m[0]);
+}
+
 /**
  * Content-Security-Policy problems in a built page: the policy must be there, must not allow
  * inline or eval'd code, and the page must not rely on things the policy blocks silently
@@ -230,5 +250,25 @@ export function cspProblems(html) {
   if (handler) problems.push(`inline event handler ${handler[1]}=""`);
   if (/<[a-z][^>]*\sstyle\s*=/i.test(html)) problems.push('style="" attribute (blocked by the CSP; use a class)');
   if (/\shref\s*=\s*["']?\s*javascript:/i.test(html)) problems.push('javascript: link');
+  return problems;
+}
+
+/**
+ * Icons drawn from the page's sprite (src/lib/icons.ts): every `<use href="#…">` needs its
+ * `<symbol id="…">` on the same page, and each symbol is there once. A page that forgets to name an
+ * icon in `<Base icons>` would otherwise show an empty space where the icon was.
+ */
+export function iconSpriteProblems(html) {
+  const problems = [];
+  const symbols = [...html.matchAll(/<symbol\b[^>]*\sid="([^"]+)"/gi)].map((m) => m[1]);
+  const seen = new Set();
+  for (const id of symbols) {
+    if (seen.has(id)) problems.push(`<symbol id="${id}"> twice on the page`);
+    seen.add(id);
+  }
+  const used = new Set([...html.matchAll(/<use\b[^>]*\shref="#([^"]+)"/gi)].map((m) => m[1]));
+  for (const id of used) {
+    if (!seen.has(id)) problems.push(`<use href="#${id}"> without its <symbol> on the page (name the icon in <Base icons>)`);
+  }
   return problems;
 }

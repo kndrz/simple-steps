@@ -16,7 +16,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/homescreen/*.svg).
 id: 52-home-screen
 status: published
-translatedFrom: {lang: lt, source: "556e132d3f0a", practice: "ad79173899fc"}
+translatedFrom: {lang: lt, source: "1432de6a48ff", practice: "ad79173899fc"}
 unverified: the Android menu words come from how-to pages, not from a real screen
 order: 277
 group: device
@@ -58,7 +58,7 @@ steps:
     text: At the bottom of Safari, press the three dots (1), then **Share** (2).
     image:
       src: media/shared/homescreen/share-iphone.svg
-      alt: 'An iPhone with a website and a menu open. Shown bigger on the right: 2, in the menu, the line with a square and an arrow up, circled; 1, the three dots at the bottom right, circled.'
+      alt: 'Two iPhones with a website. 1: the three dots at the bottom right, enlarged beside it and circled. 2: in the menu that opened, the line with a square and an arrow up, circled.'
       marked: [Share]
     tip: 'No three dots? Press the square with the arrow up: it is the Share button. On an iPad it is at the top right.'
   - title: Add the icon
@@ -111,7 +111,7 @@ steps:
     text: 'Open a website you use often, for example the one to book a doctor. Do the same: the three dots (1), **Share** (2), then **Add to Home Screen**.'
     image:
       src: media/shared/homescreen/share-iphone.svg
-      alt: 'An iPhone with a website and a menu open. Shown bigger on the right: 2, in the menu, the line with a square and an arrow up, circled; 1, the three dots at the bottom right, circled.'
+      alt: 'Two iPhones with a website. 1: the three dots at the bottom right, enlarged beside it and circled. 2: in the menu that opened, the line with a square and an arrow up, circled.'
       marked: [Share]
       unmarked: {Add to Home Screen: later}
     warning: Never make an icon for your bank from a link in a message. For the bank, use its app.

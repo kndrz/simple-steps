@@ -22,7 +22,7 @@
 # and search-computer.svg (step 2 per device: the field in the middle, on the phone the search key enlarged, on the computer Enter; both cut from the old search-both.svg), back-*.svg (each device's way back, cut from the old recipe.svg),
 # results-phone.svg (the ad's label and the result below it).
 id: 22-find-a-recipe
-translatedFrom: {lang: lt, source: "168f54e7cfd2", practice: "16b44b4f7877"}
+translatedFrom: {lang: lt, source: "16e2c052609b", practice: "f447b02107c8"}
 status: published
 order: 22
 group: internet
@@ -85,7 +85,7 @@ steps:
     image:
       src: media/shared/search/search-computer.svg
       alt: 'A computer browser and keyboard. 1: the field in the middle of the page, circled, with the pasted words; 2: the Enter key, circled.'
-    tip: 'To paste, click the field, then press Ctrl and V (on a Mac, Cmd and V).'
+    tip: 'To paste, click the field, hold down Ctrl (on a Mac, ⌘ Cmd) and press V.'
   - title: Not the one? Go back and open another
     kind: do
     only: [android]

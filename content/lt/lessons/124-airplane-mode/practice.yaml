@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 124 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Nusileidote prieš valandą. Draugas sako, kad negali prisiskambinti, o telefono viršuje matote tokį ženklą. Ką darote?
+    image:
+      src: media/shared/airplane/airplane-on.svg
+      alt: 'Padidintas telefono ekrano viršus: kairėje laikas, dešinėje lėktuvas ir baterija, ryšio stulpelių nėra.'
+    answers:
+      - text: Laukiu, kol ryšys grįš pats.
+        why: Negrįš, kol lėktuvo režimas įjungtas. Paspauskite mygtuką su lėktuvu.
+      - text: Išjungiu lėktuvo režimą.
+        right: true
+        why: Taip. Kol jis įjungtas, skambučiai neateina.
+      - text: Nešu telefoną į taisyklą – sugedo ryšys.
+        why: Telefonas nesugedęs, tik įjungtas lėktuvo režimas. Išjunkite jį.
+  - question: Skrendate, lėktuvo režimas įjungtas. Įgula sako, kad galima jungtis prie lėktuvo „Wi-Fi“. Ką darote?
+    answers:
+      - text: Išjungiu lėktuvo režimą – kitaip „Wi-Fi“ neveiks.
+        why: Nereikia. „Wi-Fi“ galima įjungti ir lėktuvo režimu.
+      - text: Nieko – lėktuve internetas neveikia.
+        why: Veikia, jei lėktuve yra „Wi-Fi“. Jį galima įjungti ir lėktuvo režimu.
+      - text: Palieku lėktuvo režimą ir įjungiu „Wi-Fi“.
+        right: true
+        why: Taip. Mobilusis ryšys liks išjungtas, o internetas veiks per lėktuvo „Wi-Fi“.
+  - question: Telefone staiga neveikia internetas – neatsidaro nei puslapiai, nei pokalbių programėlės. Ką bandote pirmiausia?
+    answers:
+      - text: Įjungiu lėktuvo režimą ir po 10 sekundžių išjungiu.
+        right: true
+        why: Taip. Telefonas iš naujo prisijungs prie tinklo – dažnai to užtenka.
+      - text: Ištrinu naršyklę.
+        why: Neveikia ir kitos programėlės, vadinasi, kalta ne naršyklė. Pirmiausia prisijunkite iš naujo.
+      - text: Skambinu operatoriui ir prašau brangesnio plano su daugiau interneto.
+        why: Per anksti. Pirmiausia pabandykite greitą būdą – jis dažnai padeda.

@@ -1,0 +1,36 @@
+# „Pasitikrinkite“ 200 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys tvarko savo seną telefoną.
+# 1 klausimas: rankiniu būdu ištrinti elementai dingsta iš „iCloud“ ir visų įrenginių
+# (https://support.apple.com/lt-lt/109511); tą patį apie atsarginę kopiją sako 36 pamoka. 3 klausimas: prie telefono pridėta
+# paskyra jį vėl apsaugo (https://support.google.com/android/answer/9459346?hl=en).
+check:
+  - question: Rasa nori parduoti telefoną ir senajame po vieną trina nuotraukas. Ką jai patartumėte?
+    image:
+      src: media/shared/erase/photos-by-hand.svg
+      alt: 'Telefonas su nuotraukomis. Dalies jų vietoje – tušti punktyriniai langeliai, apačioje raudona šiukšlinė.'
+    answers:
+      - text: Trinti toliau, kol neliks nė vienos.
+        why: Pavojinga. Kai nuotraukos saugomos paskyroje, taip jos gali dingti ir iš naujojo telefono.
+      - text: Ištrinti visą telefoną iš karto.
+        right: true
+        why: Taip telefonas ištuštės, o paskyroje išsaugotos nuotraukos liks. Tik pirma reikia patikrinti naująjį.
+      - text: Ištrinti nuotraukas, o žinutes palikti.
+        why: Žinutes perskaitytų naujas savininkas. Ištrinti reikia viską.
+  - question: Pirkėjas atvyks po valandos, o naujajame telefone nerandate senų žinučių. Ką darote?
+    answers:
+      - text: Ištrinu, žinutės vėliau atsiras pačios.
+        why: Neatsiras. Jei jų nėra naujajame, ištrynę senąjį jas prarasite.
+      - text: Atiduodu neištrintą, o ištrinti paprašau pirkėjo.
+        why: Tada svetimas žmogus gautų visas jūsų nuotraukas, žinutes ir paskyras.
+      - text: Paprašau pirkėjo atvykti kitą dieną.
+        right: true
+        why: Telefoną parduosite ir rytoj, o ištrintų žinučių nebegrąžinsite.
+  - question: Telefoną ištrynėte. Pirkėjas prašo, kad prisijungtumėte prie savo paskyros ir parodytumėte, kaip jis veikia. Ką darote?
+    answers:
+      - text: Paduodu telefoną, tegu prisijungia pats.
+        right: true
+        why: Teisingai. Telefonas dabar jo, tad ir paskyra turi būti jo.
+      - text: Prisijungiu trumpam, juk telefonas tuščias.
+        why: Nereikia. Telefonas vėl būtų susietas su jumis, ir trinti tektų iš naujo.
+      - text: Pasakau jam savo slaptažodį.
+        why: Niekada. Su slaptažodžiu jis atidarytų jūsų laiškus ir nuotraukas.

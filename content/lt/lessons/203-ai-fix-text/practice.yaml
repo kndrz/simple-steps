@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 203 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį. DI atsakymai čia sugalvoti.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. 3 klausimo sakinys parašytas šnekamai, bet be klaidų:
+# parašykite tokį pat savo kalba.
+check:
+  - question: Parašėte laišką mokyklai ir norite, kad DI pataisytų tik rašybą. Ko prašote?
+    answers:
+      - text: Parašyk šį laišką daug gražiau ir įspūdingiau.
+        why: DI gali pakeisti ir žodžius, ir mintį. Laiškas bus nebe jūsų.
+      - text: Ištaisyk klaidas, kitko nekeisk. Surašyk pataisymus.
+        right: true
+        why: DI žino, ką daryti ir ko neliesti. O iš sąrašo matysite, kas pakeista.
+      - text: Ar šis laiškas geras?
+        why: Taip sužinosite tik DI nuomonę. Klaidos gali likti neištaisytos.
+  - question: 'Rašėte: „Atvyksiu birželio 3 dieną.“ DI tekste – birželio 13 diena, nors sąraše apie datą nieko nėra. Ką darote?'
+    image:
+      src: media/shared/chatgpt/fix-check-phone.svg
+      alt: '„ChatGPT“ telefone. Dešinėje atsakymas padidintas: 1 – pataisytas tekstas, 2 – pakeitimų sąrašas po juo.'
+    answers:
+      - text: Įrašau 3 dieną ir peržiūriu kitus skaičius.
+        right: true
+        why: Tikrąją datą žinote tik jūs. Jei DI pakeitė vieną skaičių, galėjo pakeisti ir kitą.
+      - text: Palieku. Jei sąraše to nėra, vadinasi, nieko nepakeista.
+        why: Sąrašą rašo tas pats DI, jis irgi gali būti su klaida. Lyginkite su savo tekstu.
+      - text: Klausiu DI, kurią dieną iš tikrųjų atvyksiu.
+        why: DI jūsų planų nežino. Datą įrašykite patys.
+  - question: 'Kaimynei parašėte: „Ačiū, labai mane išgelbėjote!“ DI siūlo: „Nuoširdžiai dėkoju už suteiktą pagalbą.“ Ką siunčiate?'
+    answers:
+      - text: DI sakinį. Jis rašo taisyklingiau.
+        why: Jūsų sakinyje klaidų nebuvo. DI pakeitė ne klaidą, o jūsų toną.
+      - text: Abu sakinius, vieną po kito.
+        why: Vienos padėkos užtenka. Jūsų sakinyje klaidų nėra, tad oficialaus nereikia.
+      - text: Savo sakinį.
+        right: true
+        why: Jame nėra ką taisyti, ir kaimynė atpažins jus. DI tik siūlo, o renkatės jūs.

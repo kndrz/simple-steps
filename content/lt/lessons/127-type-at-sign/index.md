@@ -49,7 +49,7 @@ steps:
   - title: Atsirado Č, o ne @
     kind: read
     text: |
-      Č vietoj @ reiškia, kad kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikykite dešinįjį „Alt“ (1) („Mac“ – „Option“) ir „Shift“ (2), tada paspauskite 2 (3).
+      Č vietoj @ reiškia, kad kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikykite dešinįjį „Alt“ (1) ir „Shift“ (2), tada paspauskite 2 (3). „Mac“ – vietoj „Alt“ antras klavišas į dešinę nuo tarpo, „Option“.
     image:
       src: media/shared/keyboard/at-altgr.svg
       alt: 'Klaviatūra. 1 – dešinėje nuo tarpo apibrėžtas klavišas. 2 – kairėje apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
@@ -58,10 +58,10 @@ steps:
     kind: do
     away: true
     text: |
-      Atsidarykite „Užrašinę“ („Windows“), „Notes“ („Mac“) arba naują el. laišką („Chromebook“). Parašykite savo el. pašto adresą su @ – „Shift“ (2) ir 2 (3), lietuviškoje klaviatūroje – ir dešinysis „Alt“ (1).
+      Atidarykite „Užrašinę“ („Windows“), „Notes“ („Mac“) arba naują el. laišką („Chromebook“). Parašykite savo el. pašto adresą su @ – „Shift“ (2) ir 2 (3), lietuviškoje klaviatūroje – ir dešinysis „Alt“ (1) („Mac“ – „Option“).
     image:
       src: media/shared/keyboard/at-altgr.svg
       alt: 'Klaviatūra. 1 – dešinėje nuo tarpo apibrėžtas klavišas. 2 – kairėje apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
-    tip: Nerandate, kur rašyti? 23 pamoka parodo, kaip atsidaryti.
+    tip: Nerandate, kur rašyti? 23 pamoka parodo, kaip atidaryti.
 ---
 Taip pat rašomi ir kiti ženklai virš skaičių: ! virš 1, # virš 3, ? dažnai šalia dešiniojo „Shift“.

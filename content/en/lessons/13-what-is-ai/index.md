@@ -35,7 +35,7 @@
 #   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "27c7aed6208b", practice: "a7c9698eb8cd"}
+translatedFrom: {lang: lt, source: "2c05c1a66ff8", practice: "12010a70fe91"}
 order: 13
 group: ai
 title: How far you can trust AI
@@ -90,7 +90,7 @@ steps:
     text: |
       You know your town better than AI does. Are all five things right?
     prompt: 'What is my town known for? Name five things. My town:'
-    there: There, click the box, press Ctrl and V, add your town, then press the arrow.
+    there: There, click the box, hold down Ctrl (on a Mac, ⌘ Cmd) and press V, add your town, then press the arrow.
     image:
       src: media/shared/chatgpt/paste-computer.svg
       alt: 'ChatGPT on a computer, chatgpt.com in the address bar. The pointer in the text box; on the keyboard below, the keys Ctrl and V ringed.'

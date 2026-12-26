@@ -88,7 +88,7 @@ steps:
   - title: Kas būtų, jei paliktumėte numerį
     kind: read
     text: |
-      Palikus numerį, paskambina „konsultantas“ ir ragina pervesti pinigų. Padėkite ragelį. Skambina dar? Vėl padėkite.
+      Palikus numerį, paskambina „konsultantas“. Jis ragina pervesti pinigų ar įdiegti programėlę, kad „padėtų“. Padėkite ragelį. Skambina dar? Vėl padėkite.
     example:
       call:
         - them: Čia jūsų investicijų konsultantė. Pradžiai užtenka 250 €, padiktuokite kortelės numerį.

@@ -38,7 +38,7 @@
     "title": "Computers, phones and AI, in plain words",
     "lead": "Free lessons for anyone who is just starting. Age and job don't matter: everyone starts somewhere.",
     "start": "Start here",
-    "featured": "Jump straight in: {title}",
+    "featured": "Or go straight to: {title}",
     "startHint": "First, choose what you want to do.",
     "startTry": "Start here: try it",
     "tryHint": "Your first task: {title}.",
@@ -48,8 +48,6 @@
     "privateSync": "Your progress is not sent anywhere: it stays on this device, unless you choose to save it with your email address.",
     "noAds": "Free. No ads, no tracking.",
     "topics": "What you can learn here",
-    "continue": "Continue where you stopped",
-    "continueHint": "{title}. You stopped at step\u00a0{n} of\u00a0{total}.",
     "continueCheck": "{title}. Steps done, the questions at the end are left.",
     "nextLesson": "Start the next lesson",
     "moreSoon": "More step-by-step lessons are being written. The short versions are ready now.",
@@ -335,11 +333,15 @@
     "close": "Back to the step",
     "shot": "Take a screenshot where you got stuck.",
     "shotHow": "How do I take a screenshot?",
+    "askFirst": "Come back to this lesson and copy this question.",
     "ask": "Come back to this lesson's tab and copy this question.",
     "openAi": "Open {name} and add the screenshot.",
     "send": "In {name}, paste the question next to the screenshot and send it.",
     "askText": "I am doing step “{step}” of the lesson “{lesson}”. The picture shows my screen. What do I press next? Tell me one step at a time, in plain words.",
     "askTextRead": "I am reading step “{step}” of the lesson “{lesson}”. The picture shows my screen. Explain in plain words what it says.",
+    "askOnPhone": "This step is done on your phone, so a screenshot of this computer won't help. Ask AI in words: copy this question.",
+    "openAiOnPhone": "Open {name}, click the text box, press Ctrl and V (Mac: Cmd and V) and send the question. AI will ask what your phone shows.",
+    "askTextOnPhone": "I am doing step “{step}” of the lesson “{lesson}” on my phone. Ask me what my phone's screen shows, then tell me what to press, one step at a time, in plain words.",
     "person": "Or ask a person",
     "inStep": "In this step",
     "askAi": "Still not clear? Ask AI",
@@ -352,7 +354,7 @@
     "openKey": "Open {name}",
     "shotOn": {
       "android": "Android: press the power and volume down buttons at the same time.",
-      "iphone": "iPhone: press the side and volume up buttons at the same time.",
+      "iphone": "iPhone: press the side and volume up buttons at the same time. iPad: the top button and either volume button.",
       "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3. Chromebook: Ctrl and the show windows key."
     },
     "addOn": {
@@ -621,6 +623,7 @@
     "wordFailed": "The words could not be made right now. The square code works anyway."
   },
   "restore": {
+    "back": "Back to My progress",
     "title": "Continue with my progress card",
     "intro": "Here you add the progress from your printed card to this device.",
     "fromQr": "Done. The progress from your card is on this device now.",

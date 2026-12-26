@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { builtPages, config } from './helpers';
 
-const STEPS = ['lessons/00-how-to-use/1/', 'lessons/24-take-photo/2/', 'lessons/06-letter-photo/2/'];
+const STEPS = ['lessons/00-how-to-use/1/', 'lessons/24-take-photo/2/', 'lessons/06-letter-photo/android/2/'];
 const PHONES = [
   { width: 360, height: 740 },
   { width: 390, height: 844 },

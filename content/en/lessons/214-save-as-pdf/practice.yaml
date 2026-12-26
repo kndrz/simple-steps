@@ -1,0 +1,33 @@
+# Check yourself for lesson 214 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:.
+check:
+  - question: Your concert ticket says “Show it in our app at the door”. You have already saved a PDF. What do you do before the concert?
+    answers:
+      - text: Nothing, as the PDF opens without the internet.
+        why: It opens, but it may be refused at the door. Do what the ticket says.
+      - text: I open the ticket in the app.
+        right: true
+        why: Yes. The ticket says where to show it. Check it at home, ahead of time.
+      - text: I print the PDF file I saved.
+        why: No. Paper is the same copy, and the ticket asks for the app.
+  - question: You saved a train ticket and opened the file. The place for the code is empty. What do you do?
+    image:
+      src: media/shared/savepdf/ticket-plain.svg
+      alt: 'A ticket open on a phone: a train, a time and a seat. At the bottom, an empty dashed square.'
+    answers:
+      - text: I leave it, as the time and the seat are there.
+        why: No. The ticket has a code for a reason, and it is missing from the file.
+      - text: I rename the file “Train ticket”.
+        why: That makes the file easier to find, but it won't bring the code back.
+      - text: I open the ticket on the website and save it again.
+        right: true
+        why: Yes. Wait until the code shows first, then check the file. Still no code? Ask the seller.
+  - question: Tomorrow, at a cottage with no signal, you will bake a cake from a recipe on a website. What do you do today?
+    answers:
+      - text: I save the recipe as a PDF.
+        right: true
+        why: Yes. The file is on your phone, so you won't need a signal.
+      - text: I bookmark the website with a star.
+        why: A bookmark only remembers the address. Without a signal the website may not open.
+      - text: I send myself a link to the website.
+        why: A link only opens the website, and that needs a signal.

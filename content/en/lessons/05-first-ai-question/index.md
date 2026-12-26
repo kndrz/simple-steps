@@ -17,7 +17,7 @@
 #   language, signed out, and use that answer, shortened.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: "550ce06837e4", practice: "ddef0bff3353"}
+translatedFrom: {lang: lt, source: "7f0cfc72a0d6", practice: "ddef0bff3353"}
 order: 5
 group: ai
 reviewed: 2026-12-23
@@ -93,12 +93,12 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       You can use ChatGPT without an account. The answer comes in a few seconds.
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then Enter.
+    there: There, click the box, hold down Ctrl (on a Mac, Cmd) and press V, then press Enter.
     prompt: How do I remove limescale from a kettle?
     image:
       src: media/shared/chatgpt/type.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. Several lines of notes in the grown text field, which is circled. The microphone sign is at its bottom right, next to the round send button.'
-    tip: Nothing appeared? First press **1. Copy**, then click the box again and press Ctrl and V. On a Mac, Cmd and V.
+    tip: Nothing appeared? First press **1. Copy**, then click the box again, hold down Ctrl (on a Mac, Cmd) and press V.
   - title: 'Write: Shorter'
     kind: do
     only: [android, iphone]

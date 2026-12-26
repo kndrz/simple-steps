@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 143 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of answers and right:.
+check:
+  - question: You copied a file to a stick. What do you do before pulling it out?
+    answers:
+      - text: I eject it on the computer.
+        right: true
+        why: Yes. The computer finishes writing and the file stays whole.
+      - text: I switch the whole computer off.
+        why: No need. Ejecting the stick is enough.
+      - text: Nothing; I pull it out at once.
+        why: The file may be spoiled. Eject first.
+  - question: You find a USB stick in a car park. What do you do?
+    answers:
+      - text: I plug it in to see whose it is.
+        why: No. A found stick can carry a virus.
+      - text: I don't put it in my computer.
+        right: true
+        why: Yes. You can hand it to the car park's or shop's staff.
+      - text: I plug it into my work computer; it has antivirus.
+        why: No. You'd risk the whole work network.
+  - question: After clicking “Eject”, it says the device is in use. What do you do?
+    answers:
+      - text: I pull it out anyway and hope for the best.
+        why: The file may be spoiled. Close what's open first.
+      - text: I close the file and try again.
+        right: true
+        why: Yes. When nothing uses it, ejecting works.
+      - text: I restart the router.
+        why: The router has nothing to do with it. Close the file from the stick.

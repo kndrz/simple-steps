@@ -45,7 +45,7 @@ steps:
       Tik perskaitykite – dabar nespauskite. Nelaimės atveju kartu laikykite garsumo mygtuką (1) ir šoninį mygtuką (2). Atsiras slankikliai, prasidės atgalinis skaičiavimas, tada telefonas paskambins 112.
     image:
       src: media/shared/sos/sos-iphone.svg
-      alt: 'Telefonas su slankikliais ekrane. 1 – kairėje apibrėžti garsumo mygtukai. 2 – dešinėje apibrėžtas šoninis mygtukas.'
+      alt: 'Telefonas su slankikliais ekrane, abu jo šonai parodyti dar kartą, padidinti. 1 – kairėje apibrėžti garsumo mygtukai. 2 – dešinėje apibrėžtas šoninis mygtukas.'
   - title: „Android“ telefone – penki paspaudimai
     kind: read
     only: [android]
@@ -53,7 +53,7 @@ steps:
       Tik perskaitykite – dabar nespauskite. Nelaimės atveju greitai 5 kartus paspauskite šoninį mygtuką (1), kuriuo išjungiate ekraną. Atsiras raudonas apskritimas: palaikykite jį pirštu, kol telefonas paskambins 112. Kai kuriuose telefonuose jis paskambina pats po 5 sekundžių.
     image:
       src: media/shared/sos/sos-android.svg
-      alt: 'Telefonas su dideliu raudonu apskritimu ekrane. 1 – dešinėje apibrėžtas šoninis mygtukas, šalia penki taškai.'
+      alt: 'Telefonas su dideliu raudonu apskritimu ekrane, dešinysis jo šonas parodytas dar kartą, padidintas. 1 – apibrėžtas viršutinis šoninis mygtukas, šalia penki taškai.'
   - title: Telefonas kišenėje paskambino pats
     kind: read
     text: |

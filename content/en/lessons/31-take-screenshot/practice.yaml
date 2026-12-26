@@ -1,13 +1,4 @@
 check:
-  - question: You want to show AI or someone close what you see on your phone or computer. What is quickest?
-    answers:
-      - text: Take a photo of the screen with another phone or a camera.
-        why: That works too, but it takes longer and the photo is often blurry. A screenshot is clear and simple.
-      - text: Take a screenshot and send it.
-        right: true
-        why: The screenshot shows what you see. Nothing to describe.
-      - text: Copy out everything written on the screen.
-        why: That takes a long time and is easy to get wrong. A screenshot shows it all at once.
   - question: You took a screenshot on your phone. Where do you find it?
     answers:
       - text: Nowhere. It is gone.
@@ -15,8 +6,17 @@ check:
       - text: In your photos, with the others.
         right: true
         why: The phone saves it as a photo. The newest comes first.
-      - text: In your email.
-        why: It is not sent by email on its own. It waits in your photos.
+      - text: In the Downloads folder, with the files.
+        why: Files from the internet go there. A screenshot waits in your photos.
+  - question: You took a screenshot on a computer. How do you put it into a chat with AI?
+    answers:
+      - text: I look for it among my photos and attach it from there.
+        why: No need to look for it. The computer already holds it. Click the box and paste it.
+      - text: I click the box and paste it (Ctrl and V; on a Mac, Cmd and V).
+        right: true
+        why: The computer keeps the screenshot until you copy something else. Pasting puts it in the box.
+      - text: I describe it in words, because a chat takes only text.
+        why: A chat with AI takes pictures too. Paste the screenshot, and AI sees what you see.
   - question: You pressed the keys or buttons, but nothing happened. What do you do?
     answers:
       - text: I decide my device cannot do it.

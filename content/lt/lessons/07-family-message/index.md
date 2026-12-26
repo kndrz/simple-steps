@@ -89,12 +89,12 @@ steps:
     text: |
       „ChatGPT“ parašys sveikinimą per kelias sekundes.
     prompt: Parašyk trumpą, šiltą sveikinimą sesei Rasai 50 metų jubiliejaus proga. Ji mėgsta sodą.
-    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada rodyklę.
+    there: Ten spustelėkite laukelį, laikydami Ctrl („Mac“ – ⌘ Cmd) paspauskite V, tada rodyklę.
     image:
       src: media/shared/chatgpt/paste-computer.svg
       alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
       marked: [Ctrl, V]
-    tip: 'Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir paspauskite „Ctrl“ ir „V“.'
+    tip: 'Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V.'
   - title: Dabar – jūsų žinutė
     kind: do
     text: |
@@ -112,7 +112,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
-    tip: 'Jei atsakymas rėmelyje, du lapeliai yra ir jo viršuje – tinka bet kurie. Kaip įklijuoti: telefone palaikykite pirštą rašymo laukelyje ir paspauskite **Įklijuoti**, kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“.'
+    tip: 'Jei atsakymas rėmelyje, du lapeliai yra ir jo viršuje – tinka bet kurie. Kaip įklijuoti: telefone palaikykite pirštą rašymo laukelyje ir paspauskite **Įklijuoti**, kompiuteryje spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V.'
 ---
 Sveikinimas, padėka ar užuojauta. DI parašo pirmą variantą, o jūs pridedate savo žodžių.
 

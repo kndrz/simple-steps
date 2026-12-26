@@ -43,7 +43,7 @@ steps:
     example:
       got:
         from: Chrome
-        text: '**pigus-prizas.example** · Jūsų telefonas užkrėstas! **Spauskite čia** ir išvalykite.'
+        text: '**pigus-prizas.example** · Jūsų įrenginys užkrėstas! **Spauskite čia** ir išvalykite.'
     tip: Tokio pranešimo nespauskite. Jis veda į reklamą arba apgaulę.
   - title: Atidarykite svetainių nustatymus
     kind: do

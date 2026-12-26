@@ -1,0 +1,36 @@
+# Check yourself for lesson 200 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:.
+# Question 1: items deleted by hand disappear from iCloud and every device (https://support.apple.com/en-us/109511); lesson 36
+# says the same of a backup. Question 3: an account added to a phone protects it again
+# (https://support.google.com/android/answer/9459346?hl=en).
+check:
+  - question: Rose wants to sell her phone and is deleting the photos on it one by one. What would you tell her?
+    image:
+      src: media/shared/erase/photos-by-hand.svg
+      alt: 'A phone full of photos. Some of their places are empty dashed boxes, and there is a red bin at the bottom.'
+    answers:
+      - text: Go on until there are none left.
+        why: That's risky. When photos are kept in an account, they can disappear from the new phone too.
+      - text: Erase the whole phone at once.
+        right: true
+        why: That empties the phone, and photos saved in the account stay. She only has to check the new phone first.
+      - text: Delete the photos and leave the messages.
+        why: The new owner could read the messages. Everything has to be erased.
+  - question: The buyer comes in an hour, and you can't find your old messages on the new phone. What do you do?
+    answers:
+      - text: Erase it, the messages will turn up later.
+        why: They won't. If they aren't on the new phone, erasing the old one loses them.
+      - text: Hand it over and ask the buyer to erase it.
+        why: Then a stranger would get all your photos, messages and accounts.
+      - text: Ask the buyer to come another day.
+        right: true
+        why: You can sell the phone tomorrow, but erased messages don't come back.
+  - question: You have erased the phone. The buyer asks you to sign in to your account and show how it works. What do you do?
+    answers:
+      - text: Hand over the phone so they sign in.
+        right: true
+        why: That's right. The phone is theirs now, so the account should be theirs too.
+      - text: Sign in for a moment, as the phone is empty.
+        why: No need. The phone would be tied to you again, and you'd have to erase it once more.
+      - text: Tell them my password.
+        why: Never. With your password they could open your email and photos.

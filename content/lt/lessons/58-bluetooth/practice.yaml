@@ -1,6 +1,6 @@
 # The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
 check:
-  - question: Atvėrėte „Bluetooth“, bet ausinių sąraše nėra. Ką darote?
+  - question: Atidarėte „Bluetooth“, bet ausinių sąraše nėra. Ką darote?
     answers:
       - text: Palaikau dėklo mygtuką, kol lemputė ims mirksėti.
         right: true
