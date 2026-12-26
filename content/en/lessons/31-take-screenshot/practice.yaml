@@ -7,10 +7,10 @@ check:
         right: true
         why: The screenshot shows what you see. Nothing to describe.
       - text: Copy out everything written on the screen.
-        why: That takes long and is easy to get wrong. A screenshot shows it all at once.
+        why: That takes a long time and is easy to get wrong. A screenshot shows it all at once.
   - question: You took a screenshot on your phone. Where do you find it?
     answers:
-      - text: Nowhere, it is gone.
+      - text: Nowhere. It is gone.
         why: It is not gone. The phone saves it in your photos.
       - text: In your photos, with the others.
         right: true
@@ -26,5 +26,3 @@ check:
       - text: I press them again, all together.
         right: true
         why: They have to be pressed at the same time. It often works on the second or third try.
-
-own: Next time you want to show something on your screen, take a screenshot.

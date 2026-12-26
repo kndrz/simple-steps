@@ -24,9 +24,9 @@ check:
         why: No. The return has a deadline. Ask, then come back.
   - question: You pressed the button that submits the return. How do you know it was accepted?
     answers:
-      - text: A paper letter will come.
+      - text: A paper letter comes a few weeks later.
         why: No. The site shows the answer at once.
-      - text: The site shows a green tick.
+      - text: The site shows that it was filed.
         right: true
         why: Yes. Filed returns stay on the site too.
       - text: I need to call the tax office.

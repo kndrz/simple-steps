@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 131 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Fotografas atsiuntė vestuvių nuotraukas viename ZIP faile. Ką darote pirmiausia?
+    answers:
+      - text: Išskleidžiu jį į aplanką.
+        right: true
+        why: Tada visas nuotraukas rasite paprastame aplanke.
+      - text: Prašau atsiųsti kiekvieną nuotrauką atskirai.
+        why: Nereikia. Išskleiskite ZIP – visos nuotraukos bus aplanke.
+      - text: Ištrinu – atrodo kaip keistas failas.
+        why: Nuotraukos dingtų. Išskleiskite ZIP į aplanką.
+  - question: Išskleidėte ZIP. Kur yra failai?
+    answers:
+      - text: Naujame aplanke šalia.
+        right: true
+        why: Aplankas atsiranda ten pat, tuo pačiu vardu.
+      - text: Jie dingo, liko tik ZIP failas.
+        why: Ne. Ieškokite naujo aplanko šalia ZIP.
+      - text: Kompiuterio darbalaukyje, apačioje.
+        why: Ne, aplankas atsiranda ten, kur ZIP failas.
+  - question: Gavote laišką iš nepažįstamo siuntėjo su ZIP „Sąskaita“, kurio nelaukėte. Ką darote?
+    answers:
+      - text: Atidarau – gal tikrai esu skolingas.
+        why: Taip dažnai atkeliauja virusai. Neatidarykite.
+      - text: Neatidarau ir ištrinu laišką.
+        right: true
+        why: Nelauktas ZIP iš nepažįstamo – dažnas sukčių būdas.
+      - text: Išskleidžiu ir pažiūriu, kas viduje, tada nuspręsiu.
+        why: Išskleidus virusas gali pasileisti. Ištrinkite laišką.

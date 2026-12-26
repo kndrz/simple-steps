@@ -7,7 +7,7 @@
 #   deklaruoti ir sumokėti – iki gegužės pradžios; laiku deklaravusiems permoka grąžinama iki liepos 31 d.
 #   (VMI, https://www.vmi.lt/evmi/deklaracia-pro-dohodi).
 # - Deklaruojama EDS, https://deklaravimas.vmi.lt; meniu „Deklaravimas“ › „Pildyti formą“; vedlys tikrina klaidas;
-#   „Peržiūrėti deklaraciją“, „Pateikti deklaraciją“, po to „Atsisiųsti PDF“; pateiktos – „Deklaravimas“ ›
+#   „Peržiūrėti prieš pateikiant“ (VMI GPM311 DUK), „Pateikti deklaraciją“, po to „Atsisiųsti PDF“; pateiktos – „Deklaravimas“ ›
 #   „Pateikti dokumentai ir formos“; nebaigta forma lieka juodraštis („Tęsti pildymą“)
 #   (EDS pagalba „Deklaracijos pildymas, tikslinimas, teikimas“, deklaravimas.vmi.lt).
 # Prisijungus ekranų niekas nematė, deklaracijos niekas nepateikė, todėl piešiniai bendri.
@@ -18,7 +18,7 @@ status: published
 order: 375
 group: services
 reviewed: 2026-12-26
-unverified: "Žodžiai – iš VMI ir EDS pagalbos puslapių; prisijungus ekranų niekas nematė"
+unverified: "„Deklaravimas“ › „Pildyti formą“, „Peržiūrėti prieš pateikiant“ ir „Pateikti dokumentai ir formos“ – iš EDS pagalbos ir VMI DUK; pateikimo mygtuko pavadinimas nepatikrintas, prisijungus ekranų niekas nematė"
 title: Patikrinkite ir pateikite pajamų deklaraciją
 summary: Mokesčių inspekcija deklaraciją dažnai užpildo pati. Jums lieka patikrinti skaičius ir paspausti vieną mygtuką.
 minutes: 6
@@ -54,7 +54,7 @@ steps:
       src: media/shared/services/login-choose.svg
       alt: 'Du puslapiai. Kairiajame – trys prisijungimo būdai; vidurinis, su telefonu, apibrėžtas ir pažymėtas 1. Dešiniajame apibrėžtas kodas 4827, pažymėtas 2.'
       unmarked: {Atidaryti deklaravimas.vmi.lt: earlier}
-    tip: Prisijungiama per elektroninius valdžios vartus, banką ar mobiliuoju parašu (29 pamoka). Pirmą kartą svetainė paprašys sutikti su taisyklėmis – sutikite.
+    tip: Prisijungiama per elektroninius valdžios vartus, banką ar mobiliuoju parašu (29 pamoka). Pirmą kartą svetainė gali paprašyti sutikti su taisyklėmis – sutikite.
   - title: Atidarykite deklaraciją
     kind: do
     away: true
@@ -68,10 +68,10 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Langeliuose jau įrašytos jūsų pajamos (1). Palyginkite jas su savo lapeliais. Ko trūksta, įrašykite arba paklauskite mokesčių inspekcijos. Patikrinkite ir banko sąskaitą – į ją grąžinama permoka.
+    text: Laukeliuose jau įrašytos jūsų pajamos (1). Palyginkite jas su savo lapeliais. Ko trūksta, įrašykite arba paklauskite mokesčių inspekcijos. Patikrinkite ir banko sąskaitą – į ją grąžinama permoka.
     image:
       src: media/shared/tax/tax-check.svg
-      alt: 'Forma naršyklėje su trimis langeliais, juose skaičiai. 1 – apibrėžtas pirmasis langelis su 8 400,00. Šalia – popieriaus lapas su tuo pačiu skaičiumi.'
+      alt: 'Forma naršyklėje su trimis laukeliais, juose skaičiai. 1 – apibrėžtas pirmasis laukelis su 8 400,00. Šalia – popieriaus lapas su tuo pačiu skaičiumi.'
     tip: Skaičius nesuprantate? Prieš pateikdami paklauskite VMI – telefonas ir klausimų forma yra VMI svetainėje.
   - title: Pažiūrėkite, kiek mokėti ar gauti
     kind: do
@@ -81,12 +81,12 @@ steps:
     image:
       src: media/shared/tax/tax-result.svg
       alt: 'Santrauka naršyklėje. 1 – apibrėžta didelė suma 145,00. Dešinėje – rodyklė žemyn, apačioje – tamsus ir šviesus mygtukai.'
-    tip: VMI vedlyje – „Peržiūrėti deklaraciją“. Primokėti reikia iki gegužės pradžios (tiksli data – VMI svetainėje). Laiku deklaravusiems permoka grąžinama iki liepos 31 d.
+    tip: VMI vedlyje – „Peržiūrėti prieš pateikiant“. Primokėti reikia iki gegužės pradžios (tiksli data – VMI svetainėje). Laiku deklaravusiems permoka grąžinama iki liepos 31 d.
   - title: Pateikite
     kind: do
     away: true
     sensitive: true
-    text: Kai viskas teisinga, paspauskite pateikimo mygtuką (1). Žalia varnelė (2) reiškia, kad deklaraciją priėmė.
+    text: Kai viskas teisinga, paspauskite pateikimo mygtuką (1). Svetainė parodo pranešimą, kad deklaracija pateikta (2).
     image:
       src: media/shared/tax/tax-submit.svg
       alt: 'Du puslapiai. Kairiajame apačioje apibrėžtas tamsus mygtukas, pažymėtas 1. Dešiniajame – žalia varnelė, pažymėta 2, po ja mygtukas su rodykle žemyn.'

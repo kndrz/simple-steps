@@ -48,7 +48,7 @@ steps:
     image:
       src: media/shared/bill/bill-parts.svg
       alt: 'Popierinė sąskaita. 1 – gavėjo pavadinimas, 2 – ilgas sąskaitos numeris, 3 – suma, 4 – kodas 123456. Apačioje – QR kodas.'
-    tip: Lietuvoje sąskaitos numeris prasideda LT ir turi 20 ženklų. Sąskaitoje už elektrą, vandenį ar šildymą dažnai yra įmokos kodas – jį įrašysite 4 vietoje.
+    tip: Lietuvoje sąskaitos numeris prasideda LT ir turi 20 ženklų. Sąskaitoje už elektrą, vandenį ar šildymą dažnai yra įmokos kodas – jį įrašysite į paskirtį (4).
   - title: Pradėkite mokėjimą
     kind: do
     away: true
@@ -60,7 +60,7 @@ steps:
   - title: Užpildykite
     kind: do
     away: true
-    text: Įrašykite gavėją (1) ir jo sąskaitos numerį (2) – tiksliai kaip sąskaitoje. Tada sumą (3) ir paskirtį ar įmokos kodą (4).
+    text: Įrašykite gavėją (1) ir jo sąskaitos numerį (2) – tiksliai kaip sąskaitoje. Tada įrašykite sumą (3) ir paskirtį ar įmokos kodą (4).
     image:
       src: media/shared/bill/bill-form.svg
       alt: 'Telefone mokėjimo forma su keturiais laukeliais, apibrėžti visi: 1 – gavėjas, 2 – sąskaitos numeris, 3 – suma, 4 – kodas. Apačioje mėlynas mygtukas.'
@@ -72,7 +72,7 @@ steps:
     image:
       src: media/shared/bill/bill-confirm.svg
       alt: 'Du telefonai. 1 – mokėjimo santraukoje apibrėžtas mėlynas mygtukas apačioje. 2 – kitame ekrane po žalia varnele apibrėžtas mygtukas su dokumento ženklu.'
-    warning: Gavėjo vardas nesutampa? Nemokėkite – paskambinkite įmonei jums žinomu numeriu.
+    warning: Bankas rašo, kad gavėjo vardas nesutampa? Nemokėkite – paskambinkite įmonei jums žinomu numeriu.
     tip: Patvirtinkite „Smart-ID“ PIN2 ar banko programėlės kodu. Tvirtinkite tik mokėjimą, kurį ką tik pradėjote patys. Kvito reikia? Paspauskite jį ir išsaugokite. Mokėjimą rasite ir mokėjimų istorijoje.
 ---
 Tą pačią sąskaitą mokate kas mėnesį? Daugelis programėlių leidžia išsaugoti gavėją, kad kitą kartą nereikėtų visko rašyti iš naujo.

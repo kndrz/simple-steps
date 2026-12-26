@@ -1,0 +1,30 @@
+# Check yourself for lesson 109 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Your son came over with a friend, and the friend asks for the Wi-Fi. What do you do?
+    answers:
+      - text: I show the code on my phone.
+        right: true
+        why: They scan it and join with no mistakes.
+      - text: I read out the password.
+        why: You can, but a long password is easy to copy wrongly.
+      - text: I hand them my phone.
+        why: No need. Just show the code.
+  - question: The guest pointed their camera at the code. What next?
+    answers:
+      - text: They press the offer to join.
+        right: true
+        why: Then the Wi-Fi works on their phone.
+      - text: They copy the code by hand.
+        why: No. The phone reads the code itself.
+      - text: They take a photo of the code.
+        why: No need. Pointing the camera is enough.
+  - question: A stranger asks to take a photo of your Wi-Fi code. What do you do?
+    answers:
+      - text: I don't show the code.
+        right: true
+        why: The code contains the password. Only show it to people you choose.
+      - text: I show it, there's nothing important in it.
+        why: The code contains your Wi-Fi password.
+      - text: I show it, but only for a moment.
+        why: A moment is all it takes to scan.

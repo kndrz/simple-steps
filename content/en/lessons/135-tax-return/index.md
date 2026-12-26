@@ -12,7 +12,7 @@ group: services
 reviewed: 2026-12-26
 unverified: "The words come from the tax office’s help pages; nobody saw the screens after sign-in"
 countryChecked: [short 1, step 1 open, short 2, short 4, step 1 tip, step 2 tip, step 3 tip, step 4 tip, step 5 tip]
-translatedFrom: {lang: lt, source: "068fbfb16014", practice: "61faddae1820"}
+translatedFrom: {lang: lt, source: "f36c959158d3", practice: "6d62f5837864"}
 title: Check and file your tax return
 summary: The tax office often fills in your return for you. You check the numbers and press one button.
 minutes: 6
@@ -43,7 +43,7 @@ steps:
     kind: do
     open: {url: https://www.google.com, name: Google, site: taxFiling}
     sensitive: true
-    text: '{{#if countrySites.taxFiling.url}}On {{countrySites.taxFiling.name}}, press Sign in.{{else}}Press **Open google.com** and find your tax office’s filing site.{{/if}} Choose to sign in with your phone (1). Check the code (2) and confirm.'
+    text: '{{#if countrySites.taxFiling.url}}Press the key Open {{countrySites.taxFiling.address}}, then Sign in.{{else}}Press **Open google.com** and find your tax office’s filing site.{{/if}} Choose to sign in with your phone (1). Check the code (2) and confirm.'
     image:
       src: media/shared/services/login-choose.svg
       alt: 'Two pages. On the left, three ways to sign in; the middle one, with a phone, is outlined and marked 1. On the right, the code 4827 is outlined, marked 2.'
@@ -79,7 +79,7 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: When everything is correct, press the submit button (1). A green tick (2) means the return was accepted.
+    text: When everything is correct, press the submit button (1). The site shows a message that the return was filed (2).
     image:
       src: media/shared/tax/tax-submit.svg
       alt: 'Two pages. On the left, at the bottom, a dark button is outlined, marked 1. On the right, a green tick, marked 2, with a button with a down arrow below it.'

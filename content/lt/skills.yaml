@@ -13,6 +13,7 @@ names:
   find-way: Rasti kelią su telefono žemėlapiu
   book-doctor: Rasti laisvą laiką pas gydytoją ir užsiregistruoti internetu
   tax-return: Patikrinti ir pateikti pajamų deklaraciją
+  e-prescriptions: Pasižiūrėti savo elektroninius receptus ir iki kada jie galioja
   email-address: Turėti savo el. pašto adresą
   login-code: Prisijungti su el. paštu atsiųstu kodu
   strong-password: Susikurti sunkiai atspėjamą slaptažodį
@@ -39,5 +40,5 @@ names:
   ai-explain: Paprašyti DI paaiškinti tekstą paprastais žodžiais
   ai-draft: Parašyti žinutę ar laišką padedant DI
   ai-agent: Žinoti, kas yra DI agentas ir kada leisti jam veikti
-  browser-extension: Įsidiegti ir pašalinti naršyklės plėtinį
+  browser-extension: Pašalinti nepažįstamą naršyklės plėtinį
   browser-ai: Pamatyti, ką naršyklės DI gali perskaityti, ir jį sustabdyti

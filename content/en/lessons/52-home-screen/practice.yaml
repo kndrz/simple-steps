@@ -6,7 +6,7 @@ check:
         right: true
         why: This is how scammers try to make their fake website look like the bank’s app on your phone.
       - text: 'I open it and add it: an icon is only a link, nothing bad.'
-        why: The icon would lead to the scammers’ website, and every time you would type your details there.
+        why: The icon would lead to the scammers' website, and you would type your details there every time.
       - text: I add it, but when I log in I check that the page looks like the bank’s.
         why: A fake page often looks exactly the same. Do not use a link from a message for the bank.
   - question: You added the icon, but you do not see it on the Home screen. Where is it most likely?

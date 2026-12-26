@@ -13,7 +13,7 @@ check:
         why: Taip. Permoką matysite deklaravimo svetainėje, o pinigai ateina į deklaracijoje įrašytą banko sąskaitą – be jokių nuorodų.
       - text: Atsakau, ar tai tiesa.
         why: Neatsakykite. Patys atsidarykite deklaravimo svetainę ir pažiūrėkite.
-  - question: Langelyje įrašyta pensija mažesnė, nei gaunate iš tikrųjų. Ką darote?
+  - question: Laukelyje įrašyta pensija mažesnė, nei gaunate iš tikrųjų. Ką darote?
     answers:
       - text: Pateikiu – inspekcija geriau žino.
         why: Ne. Už deklaraciją atsakote jūs. Pirma išsiaiškinkite skirtumą.
@@ -24,10 +24,10 @@ check:
         why: Ne. Deklaruoti reikia iki termino – paklauskite ir grįžkite.
   - question: Paspaudėte „Pateikti deklaraciją“. Kaip žinoti, kad ją priėmė?
     answers:
-      - text: Ateis popierinis laiškas.
+      - text: Po kelių savaičių ateis laiškas paštu.
         why: Ne. Atsakymas rodomas iš karto svetainėje.
-      - text: Svetainė parodo žalią varnelę.
+      - text: Svetainė parodo, kad pateikta.
         right: true
-        why: Taip. Pateiktas deklaracijas matysite ir meniu „Deklaravimas“.
+        why: Taip. Pateiktas deklaracijas matysite ir meniu „Deklaravimas“ › „Pateikti dokumentai ir formos“.
       - text: Reikia paskambinti į VMI.
         why: Nereikia. Svetainė iš karto parodo, kad deklaraciją priėmė.
