@@ -43,7 +43,7 @@
 # Translating: write the names in bold as your language's phones show them (the two sources above have them).
 id: 33-free-space
 status: published
-translatedFrom: {lang: lt, source: "ef56ca54fa26", practice: "92ab88716d47"}
+translatedFrom: {lang: lt, source: "12e1307ab71f", practice: "92ab88716d47"}
 order: 190
 group: device
 reviewed: 2026-12-24
@@ -144,6 +144,8 @@ steps:
       marked: [Apps, Uninstall]
       unmarked: {Settings: earlier}
     tip: 'No **Uninstall** button? It is the phone''s own app: leave it. You can download the others again, but anything kept only in the app is gone, such as game progress.'
+    warning: Keep your bank's app and the app you confirm sign-ins with. Without them you can't get into your bank.
+    sensitive: false
   - title: Remove an app you do not use
     kind: do
     only: [iphone]
@@ -156,6 +158,8 @@ steps:
       marked: [Delete App]
       unmarked: {Settings: earlier, General: earlier, iPhone Storage: earlier}
     tip: You can download a deleted app again from the App Store. But anything kept only in the app is gone, such as game progress.
+    warning: Keep your bank's app and the app you confirm sign-ins with. Without them you can't get into your bank.
+    sensitive: false
   - title: Empty the trash
     kind: do
     only: [android]

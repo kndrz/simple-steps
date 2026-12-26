@@ -146,6 +146,8 @@ steps:
       marked: [Programos, Pašalinti]
       unmarked: {Nustatymai: earlier}
     tip: Mygtuko **Pašalinti** nėra? Tai paties telefono programėlė, palikite ją. Kitas atsisiųsite vėl, bet dings tai, kas laikoma tik programėlėje, pavyzdžiui, žaidimo pasiekimai.
+    warning: Banko ir „Smart-ID“ programėlių nešalinkite. Be jų neprisijungsite prie banko.
+    sensitive: false
   - title: Pašalinkite nenaudojamą programėlę
     kind: do
     only: [iphone]
@@ -158,6 +160,8 @@ steps:
       marked: [Trinti programą]
       unmarked: {Nustatymai: earlier, Bendrieji: earlier, „iPhone“ saugykla: earlier}
     tip: Ištrintą programėlę vėl atsisiųsite iš „App Store“. Bet dings tai, kas laikoma tik joje, pavyzdžiui, žaidimo pasiekimai.
+    warning: Banko ir „Smart-ID“ programėlių nešalinkite. Be jų neprisijungsite prie banko.
+    sensitive: false
   - title: Ištuštinkite šiukšliadėžę
     kind: do
     only: [android]

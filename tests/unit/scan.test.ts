@@ -8,7 +8,9 @@ import {
   externalRequestsInHtml,
   externalUrlsInAsset,
   findLeaks,
+  inlineScripts,
   linksLeavingTheTab,
+  lookbehindsInScript,
   mailtoWithoutCopyKey,
   plainEmailAddresses,
   unlinkedMedia,
@@ -158,6 +160,27 @@ describe('cspProblems', () => {
     ['javascript: link', csp(strict, '<a href="javascript:void(0)">a</a>'), /javascript:/],
   ])('rejects %s', (_, html, problem) => {
     expect(cspProblems(html).join('\n')).toMatch(problem);
+  });
+});
+
+describe('no lookbehind in a script the browser gets (Safari and iOS before 16.4 drop the file)', () => {
+  it('finds a lookbehind written out and one built from a string', () => {
+    expect(lookbehindsInScript('const p=a.split(/(?<=[./])(?=.)/u);')).toEqual(['(?<=[./])']);
+    expect(lookbehindsInScript('new RegExp("(?<![\\\\p{L}])"+word,"u")')).toEqual(['(?<![\\\\p{L}])']);
+    expect(lookbehindsInScript('x.match(/(?<=^|\\s)a/g);y.match(/(?<!b)c/)')).toHaveLength(2);
+  });
+
+  it('lets through what those browsers read: lookahead, named groups, a plain "<"', () => {
+    expect(lookbehindsInScript('a.match(/[^./]*[./]|[^./]+$/gu)')).toEqual([]);
+    expect(lookbehindsInScript('/x(?=y)/.test(a)&&/x(?!y)/.test(b)&&/(?<year>\\d{4})/.test(c)&&(d?e<=f:g<!h)')).toEqual([]);
+  });
+
+  it('reads the inline scripts a page runs, not its data blocks or script files', () => {
+    const page =
+      '<script type="application/json">{"hint":"(?<=a)"}</script><script type="module" src="/_astro/a.js"></script>' +
+      '<p>(?<=text)</p><script>document.title.split(/(?<=-)/)</script><script type="module">go()</script>';
+    expect(inlineScripts(page)).toEqual(['document.title.split(/(?<=-)/)', 'go()']);
+    expect(inlineScripts(page).flatMap(lookbehindsInScript)).toEqual(['(?<=-)']);
   });
 });
 

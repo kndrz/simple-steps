@@ -104,6 +104,69 @@ test('a step to do: its one key, "Continue", saves the tick on the way; no tick 
   expect((await storedProgress(page)).lessons[guide].doneSteps).toEqual([n]);
 });
 
+test('a second quick press on "Continue" skips no step: a step that has just opened takes no press on its keys yet', async ({ page }) => {
+  // A double click by habit, or one more press because nothing seemed to happen: the second press
+  // lands on the next step's keys, which stand in the same place. It skipped that step unread and
+  // ticked it as done. Now a clear sheet lies over Back / Next for a step's first half second
+  // (player.css › nav-arm). Here every step is held in its first moment, so the test does not
+  // race the clock: the half second ends when the test says so.
+  await page.addInitScript(() => {
+    document.addEventListener(
+      'animationstart',
+      (event) => {
+        if (event.animationName !== 'nav-arm') return;
+        for (const animation of document.getAnimations()) {
+          if ((animation as CSSAnimation).animationName !== 'nav-arm') continue;
+          animation.pause();
+          animation.currentTime = 0;
+        }
+      },
+      true,
+    );
+  });
+  /** The half second is over: the learner has read the step. */
+  const halfSecondOver = () =>
+    page.evaluate(() => {
+      for (const animation of document.getAnimations()) if ((animation as CSSAnimation).animationName === 'nav-arm') animation.finish();
+    });
+  const sheet = () => page.locator('.player-nav').evaluate((nav) => getComputedStyle(nav, '::after').visibility);
+  const ticks = async () => (await storedProgress(page)).lessons[guide]?.doneSteps ?? [];
+
+  const n = guideStepWith('data-did-it-next');
+  await page.goto(`${guideUrl}${n}/`);
+  await expect.poll(sheet).toBe('visible');
+  const box = (await mainKey(page).boundingBox())!;
+  const at = [box.x + box.width / 2, box.y + box.height / 2] as const;
+  // What a finger at the key's place presses (a press by place, as a finger's: not Playwright's click, which waits for the key).
+  const under = () => page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('a, nav')?.tagName, at);
+
+  // The step's first moment: the press meets the sheet, not the key. Nothing is ticked, the step stays.
+  expect(await under()).toBe('NAV');
+  await page.mouse.click(...at);
+  expect(await ticks()).toEqual([]);
+  await expect(page.locator('main')).toHaveAttribute('data-step', String(n));
+
+  // Half a second on, the same press works as ever: the tick, then the next step.
+  await halfSecondOver();
+  await expect.poll(sheet).toBe('hidden');
+  expect(await under()).toBe('A');
+  await page.mouse.click(...at);
+  await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
+  expect(await ticks()).toEqual([n]);
+
+  // The second press of the pair, at the same place on the step that has just opened: the learner
+  // stays on it, and it is not ticked.
+  await expect.poll(sheet).toBe('visible');
+  await page.mouse.click(...at);
+  expect(await ticks()).toEqual([n]);
+  await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
+  // The keyboard is not held: Enter on the key goes on at once.
+  const held = page.url();
+  await mainKey(page).focus();
+  await page.keyboard.press('Enter');
+  await expect(page).not.toHaveURL(held);
+});
+
 test('after "Continue" on a step to do, its stone shows the tick, also on a page the browser kept in memory', async ({ page }) => {
   const n = guideStepWith('data-did-it-next');
   // The stones shown: under "Step 3 of 8", or in the top bar on a laptop.

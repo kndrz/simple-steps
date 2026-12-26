@@ -34,6 +34,7 @@ short:
   - Pasirinkite „Patvirtinimas dviem veiksmais“ ir paspauskite „Įjungti“.
   - Toliau telefonas klaus, ar tai jūs prisijungiate.
   - Ne jūs? Paspauskite „Ne“ ir pasikeiskite slaptažodį.
+  - Iškart pasidarykite atsarginius kodus ir laikykite namie – jų reikės, jei pamesite telefoną.
 steps:
   - title: Atidarykite saugos nustatymus
     kind: do
@@ -46,11 +47,11 @@ steps:
   - title: Įjunkite patvirtinimą dviem veiksmais
     kind: do
     away: true
-    text: Skiltyje „Kaip prisijungiate prie „Google““ paspauskite „Patvirtinimas dviem veiksmais“ (1). Paspauskite „Įjungti“ (2) ir atlikite, ką rodo ekranas.
+    text: Skiltyje „Kaip prisijungiate prie „Google““ paspauskite „Patvirtinimas dviem veiksmais“ (1). Paspauskite „Įjungti“ (2) ir atlikite, ką rodo ekranas. Įjungę ten pat paspauskite „Atsarginiai kodai“ ir užsirašykite juos. Laikykite namie – jų reikės, jei pamesite telefoną.
     image:
       src: media/shared/twostep/twostep-on.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su telefono ženklu. 2 – kitame puslapyje apačioje apibrėžtas mėlynas mygtukas.'
-    tip: Įjungę tame pačiame puslapyje paspauskite „Atsarginiai kodai“, tada „Gauti atsarginių kodų“. Atsispausdinkite ar užsirašykite ir laikykite namie – jie padės, jei pamesite telefoną.
+    tip: Kodus gausite paspaudę „Gauti atsarginių kodų“. Galima juos ir atsispausdinti. Be kodų ir be telefono prie pašto galite nebeprisijungti.
   - title: Patvirtinkite, kad tai jūs
     kind: do
     away: true
