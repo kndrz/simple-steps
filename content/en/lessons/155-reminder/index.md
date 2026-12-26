@@ -8,7 +8,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/reminder/rem-*.svg).
 id: 155-reminder
 status: published
-translatedFrom: {lang: lt, source: "9c9fa0e94c1c", practice: "0c41517d1e3c"}
+translatedFrom: {lang: lt, source: "52490b3c8192", practice: "06d16c2871ae"}
 order: 395
 group: device
 reviewed: 2026-12-26
@@ -78,4 +78,4 @@ steps:
       src: media/shared/reminder/rem-iphone-repeat.svg
       alt: 'Two phones. 1, the line with two arrows going round is outlined. 2, in the window that pops up, the second line is outlined.'
 ---
-When the reminder rings, do what it says and mark it done. A repeating reminder comes back the next day.
+When the reminder rings, do what it says and mark it done. A repeating reminder comes back the next day. On a silent phone a reminder doesn’t ring, so for something vital, set an alarm.

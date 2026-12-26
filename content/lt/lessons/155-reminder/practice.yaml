@@ -5,20 +5,20 @@ check:
     answers:
       - text: Užsirašau ant lapelio prie šaldytuvo.
         why: Lapelio nepamatysite, jei būsite ne namie. Priminimas skambės visur.
-      - text: Nustatau kasdienį priminimą 8 valandai.
+      - text: Nustatau kasdienį priminimą.
         right: true
         why: Telefonas kasdien primins žodžiais, ką padaryti.
       - text: Prašau kaimyno kasdien paskambinti.
         why: Galima, bet telefonas primins pats, ir kaimyno vargint nereikės.
-  - question: Kuo priminimas skiriasi nuo žadintuvo?
+  - question: Telefonas nutildytas, o vaistus būtina išgerti laiku. Ką nustatote?
     answers:
-      - text: Parodo jūsų žodžius.
+      - text: Žadintuvą.
         right: true
-        why: Matote, ką reikia padaryti, ne tik girdite skambutį.
-      - text: Priminimas skamba tik naktį.
-        why: Ne. Jis suskamba tą valandą, kurią nustatėte.
-      - text: Žadintuvas negali kartotis.
-        why: Gali ir žadintuvas. Skirtumas – priminimas parodo žodžius.
+        why: Žadintuvas skamba ir nutildytame telefone. Priminimas tada tik parodo pranešimą be garso.
+      - text: Priminimą – jis visada garsus.
+        why: Nutildytame telefone priminimas neskamba. Kai labai svarbu, nustatykite žadintuvą.
+      - text: Nieko – tikrai prisiminsiu.
+        why: Lengva pamiršti. Žadintuvas skambės net nutildytame telefone.
   - question: Sąskaitą reikia sumokėti kartą, kitą pirmadienį. Ar reikia pasikartojimo?
     answers:
       - text: Taip, visada kasdien.

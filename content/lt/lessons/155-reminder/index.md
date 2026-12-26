@@ -77,4 +77,4 @@ steps:
       src: media/shared/reminder/rem-iphone-repeat.svg
       alt: 'Du telefonai. 1 – apibrėžta eilutė su dviem ratu einančiomis rodyklėmis. 2 – iššokusiame lange apibrėžta antroji eilutė.'
 ---
-Kai priminimas suskambės, padarykite, kas parašyta, ir pažymėkite jį atliktu. Pasikartojantis priminimas sugrįš kitą dieną.
+Kai priminimas suskambės, padarykite, kas parašyta, ir pažymėkite jį atliktu. Pasikartojantis priminimas sugrįš kitą dieną. Nutildytame telefone priminimas neskamba, todėl kai labai svarbu, nustatykite žadintuvą.
