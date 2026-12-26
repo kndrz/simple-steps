@@ -330,6 +330,7 @@
     "close": "Grįžti prie žingsnio",
     "shot": "Padarykite ekrano kopiją ten, kur įstrigote.",
     "shotHow": "Kaip padaryti ekrano kopiją?",
+    "askFirst": "Grįžkite į šią pamoką ir nukopijuokite šį klausimą.",
     "ask": "Grįžkite į šios pamokos skirtuką ir nukopijuokite šį klausimą.",
     "openAi": "Atidarykite „{name}“ ir pridėkite ekrano kopiją.",
     "send": "„{name}“ laukelyje įklijuokite klausimą po ekrano kopija ir išsiųskite.",

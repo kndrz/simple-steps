@@ -83,7 +83,9 @@ keys) go in "Stuck?", never in the step's text. The cookie window of a site in
 holds the step's tip first, then the same move: a screenshot, the AI app of `site.config.yaml ›
 askAi` with the screenshot added, then a ready question that names the lesson and the step
 (`help.askText`; `help.askTextRead` on a step to read), pasted and sent. The picture goes in before
-the question is copied: on a computer the screenshot keys put it on the clipboard.
+the question is copied on a computer, whose screenshot keys put it on the clipboard. A phone (an
+iPad too) copies the question first, before the AI app opens, so the learner need not come back
+from the app for it; without JavaScript the sheet shows the computer's order, which works on either.
 
 A step whose screen holds a secret (a password, a PIN, a code to confirm with, a bank, a card) says
 `sensitive: true` (or the whole lesson does; a step of such a lesson may say `false`). "Stuck?"
