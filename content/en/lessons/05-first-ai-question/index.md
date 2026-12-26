@@ -80,7 +80,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       You can use ChatGPT without an account. The answer comes in a few seconds.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    there: There, hold your finger on the box, press **Paste**, then press the arrow.
     prompt: How do I remove limescale from a kettle?
     image:
       src: media/shared/chatgpt/phone-paste.svg

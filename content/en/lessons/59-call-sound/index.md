@@ -54,6 +54,6 @@ steps:
       src: media/shared/callsound/callsound-iphone.svg
       alt: 'Two iPhone screens showing a call. 1: the volume up button on the left side is ringed, and a volume bar shows on the screen. 2: a round button with a speaker sign is ringed.'
       marked: [speaker sign]
-    tip: At the top left there's a small button or switch, so leave it alone. Below it are two volume buttons, and you want the upper one. The button on the right ends the call. A list appeared? Choose the line with the speaker sign. Press it again, and the sound goes back to the earpiece. Nobody to call? Try it the next time someone calls you.
+    tip: 'At the top left there''s a small button or switch: leave it alone. Below it are two volume buttons, and you want the upper one. The button on the right ends the call. A list appeared? Choose the line with the speaker sign. Press it again, and the sound goes back to the earpiece. Nobody to call? Try it the next time someone calls you.'
 ---
 A call with your doctor or your bank? Talk without the speaker, so the people around you don't hear.

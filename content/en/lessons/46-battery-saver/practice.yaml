@@ -22,7 +22,7 @@ check:
         why: No need to delete anything. It is power saving mode at work.
   - question: The phone is fully charged. What do you do about power saving mode?
     answers:
-      - text: Nothing, it cannot be turned off.
+      - text: Nothing. It cannot be turned off.
         why: It can. Turn off the same switch.
       - text: I reset the settings.
         why: No need. Turning off the switch is enough.
