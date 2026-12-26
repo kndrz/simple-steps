@@ -19,8 +19,9 @@ platforms: [android, iphone, windows, mac, chromebook]
 #   for AI to lay it out. The model is lesson 09 (a price quote from notes): See, Do in a new chat, Your own in the
 #   same chat.
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/ (as lessons 09 and 10).
-# - Chats may be used to improve the model unless the setting is switched off, so the name, phone and address stay
-#   out of the chat (short 3, step 3, check question 2): https://help.openai.com/en/articles/7730893-data-controls-faq
+# - Chats may be used to improve the model unless the setting is switched off, so the name, phone, address, date of
+#   birth and personal code (asmens kodas) stay out of the chat: old CVs and Europass-style forms carry them (short 3,
+#   step 3, check question 2): https://help.openai.com/en/articles/7730893-data-controls-faq
 # - The EU's youth portal, in Lithuanian („Išskirtinį gyvenimo aprašymą padėsiantis parengti kontrolinis sąrašas“,
 #   https://youth.europa.eu/sites/default/files/making_your_cv_standout_lt_2.pdf): a CV fits „į ne daugiau kaip du
 #   puslapius“; „Kiekvienam darbui, dėl kurio teikiate paraišką, susikurkite atskirą CV“ (step 3's tip, question 3).
@@ -34,7 +35,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros nereikia.
   - 'Savais žodžiais parašykite, kur ir kada dirbote, ką darėte ir ką mokate. Pridėkite: „Parašyk trumpą gyvenimo aprašymą. Nieko nepridėk.“'
-  - Vardo, telefono ir adreso DI nerašykite – juos įrašysite patys.
+  - Vardo, telefono, adreso, gimimo datos ir asmens kodo DI nerašykite – ko reikia, įrašysite patys.
   - Perskaitykite kiekvieną eilutę. Ko nedarėte, ištrinkite.
   - Tinka? Po atsakymu spauskite du lapelius ir įklijuokite tekstą į dokumentą ar laišką.
 open: https://chatgpt.com
@@ -82,7 +83,7 @@ steps:
   - title: Dabar – jūsų gyvenimo aprašymas
     kind: do
     text: |
-      Tame pačiame pokalbyje, laukelyje (1), parašykite savo darbus su metais ir ką mokate – be vardo, telefono ir adreso. Pridėkite: „Parašyk trumpą gyvenimo aprašymą. Nieko nepridėk.“ Spauskite rodyklę (2).
+      Tame pačiame pokalbyje, laukelyje (1), parašykite savo darbus su metais ir ką mokate. Vardo, telefono, adreso, gimimo datos ir asmens kodo nerašykite. Pridėkite: „Parašyk trumpą gyvenimo aprašymą. Nieko nepridėk.“ Spauskite rodyklę (2).
 
       Atsakymą perskaitykite eilutę po eilutės.
     image:
