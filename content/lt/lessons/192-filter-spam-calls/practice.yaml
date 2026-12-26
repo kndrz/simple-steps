@@ -24,7 +24,7 @@ check:
     answers:
       - text: Skambučių sąraše ir balso pašte.
         right: true
-        why: Atsijoti skambučiai nepraneša, bet lieka sąraše. Išsaugokite kurjerio numerį.
+        why: Atsijoti skambučiai gali nepranešti, bet lieka sąraše. Išsaugokite kurjerio numerį.
       - text: Niekur, toks skambutis visam laikui dingsta iš telefono.
         why: Jis nedingsta. Atsijoti skambučiai matomi skambučių sąraše.
       - text: Žinutėse.

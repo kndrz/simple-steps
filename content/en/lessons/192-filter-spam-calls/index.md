@@ -23,7 +23,7 @@ status: published
 order: 443
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "4fdd45b6339c", practice: "e7fbcee03710"}
+translatedFrom: {lang: lt, source: "4c19fce97625", practice: "8b3de27a6204"}
 title: Let the phone filter spam calls for you
 summary: Scammers call from a new number every day? One switch lets the phone filter them out for you.
 minutes: 4
@@ -37,11 +37,11 @@ short:
   - "First save the numbers that matter: the clinic, the courier, your employer. The filter leaves them alone."
   - On Android, open **Phone** › ⋮ › **Settings** › **Caller ID and spam** and turn on **Filter spam calls**.
   - On an iPhone, open **Settings** › **Apps** › **Phone** › **Screen Unknown Callers** and choose **Silence**.
-  - Filtered calls don't ring or notify you. Look at your calls list now and then.
+  - Filtered calls may not ring or notify you. Look at your calls list now and then.
 steps:
   - title: When it helps
     kind: read
-    text: Scammers call from new numbers every day, so blocking them one by one doesn't help. The phone can filter them itself. But the filter also silences the clinic or courier, so first [save the numbers that matter](lesson:42-save-contact).
+    text: Scammers call from new numbers every day, so blocking them one by one doesn't help. The phone can filter them itself. An iPhone silences every unknown number, even the clinic or courier. So first [save the numbers that matter](lesson:42-save-contact).
     image:
       src: media/shared/spamcalls/filter-idea.svg
       alt: 'A phone calls list. Saved people are black, with a phone sign. Two calls with a shield are grey, with a crossed-out bell.'
@@ -64,14 +64,13 @@ steps:
     only: [android]
     away: true
     text: |
-      Turn on **Filter spam calls** (1). Suspected spam no longer rings, but stays in your call history.
+      Turn on **Filter spam calls** (1). Suspected spam stays only in your call history.
 
-      On a Samsung phone, press “Block spam and scam calls”.
+      On a Samsung: turn on the switch at the top and agree. Then turn on “Block spam and scam calls” and choose the gentler option, high-risk scams only.
     image:
       src: media/shared/spamcalls/filter-on-android.svg
       alt: 'One Android phone. On a page with a shield, two lines with switches. 1: the second line is outlined; its switch is on and blue.'
       marked: [Filter spam calls]
-    tip: Samsung offers two choices. The gentler one blocks only high-risk scam calls; start with that.
   - title: Open the settings
     kind: do
     only: [iphone]
@@ -87,11 +86,11 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Choose **Silence** (1). Unknown numbers no longer ring and go to voicemail instead. Changed your mind? Choose the top line, “Never”.
+    text: Choose **Silence** (1). Unknown numbers no longer ring and go to voicemail instead. Waiting for an important call (clinic, courier) or changed your mind? For now, choose the top line, “Never”.
     image:
       src: media/shared/spamcalls/filter-on-iphone.svg
       alt: 'One iPhone. Three choices, one under the other. 1: the third is outlined, with a blue tick beside it.'
       marked: [Silence]
     tip: The middle choice asks the caller why they are calling before the phone rings. It may not speak your callers' language, so try it first.
 ---
-Filtered calls don't ring or notify you. Once a week, look at your calls list and voicemail. See the clinic's number? Save it. To spot spam, Google and Samsung check numbers that aren't in your contacts. Your contacts stay on the phone. A scammer still got through? Hang up and block that number.
+Filtered calls may not ring or notify you. Look at your calls list and voicemail often. On an iPhone, not in the list? At the top right, press the filter sign › Unknown Callers. See the clinic's number? Save it. To spot spam, Google and Samsung check numbers that aren't in your contacts. Your contacts stay on the phone. A scammer still got through? Hang up and block that number.

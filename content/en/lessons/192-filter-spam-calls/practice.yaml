@@ -24,7 +24,7 @@ check:
     answers:
       - text: In the calls list and voicemail.
         right: true
-        why: Filtered calls give no notice, but stay in the list. Save the courier's number.
+        why: Filtered calls may give no notice, but stay in the list. Save the courier's number.
       - text: Nowhere, such a call disappears from the phone for good.
         why: It doesn't disappear. Filtered calls show in the calls list.
       - text: In my messages.

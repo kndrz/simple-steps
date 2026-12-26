@@ -17,7 +17,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/flashalert/*.svg).
 id: 194-flash-alerts
 status: published
-translatedFrom: {lang: lt, source: "58b12481b3bb", practice: "ddeebbf4ef67"}
+translatedFrom: {lang: lt, source: "639061902676", practice: "ddeebbf4ef67"}
 order: 449
 group: device
 reviewed: 2026-12-26
@@ -79,15 +79,18 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Press **Flash for Alerts** (1) and turn on the switch (2). Below, choose **LED Flash** (3); the lamp on the back will flash. You can also pick “Screen” or “Both”.
+    text: |
+      Press **Flash for Alerts** (1) and turn on the switch (2). Below, choose **LED Flash** (3); the lamp on the back will flash.
+
+      See just one switch, “LED Flash for Alerts”? Turn it on; that's all.
     image:
       src: media/shared/flashalert/flash-on-iphone.svg
       alt: 'Two iPhone screens. 1: in the list, the line with a lightning sign is ringed. 2: on the next screen, the green switch, on. 3: below it, the first choice with a tick.'
       marked: [Flash for Alerts, switch, LED Flash]
-    tip: Instead of the line you see one switch, “LED Flash for Alerts”? That's an older iOS; just turn it on. Want the light in silent mode too? Turn on “Flash in Silent Mode”.
+    tip: You can also pick “Screen” or “Both”. Want the light in silent mode too? Turn on “Flash in Silent Mode”.
   - title: Try it
     kind: read
-    text: Put the phone face down and ask someone to call you. The lamp on the back should flash. In a pocket you won't see the light; there the buzz still does the job.
+    text: Lock the phone with the side button, put it face down and ask someone to call you. The lamp on the back should flash. In a pocket you won't see the light; there the buzz still does the job.
     image:
       src: media/shared/flashalert/flash-test.svg
       alt: 'On the left, a phone screen with a call, a red and a green button. An arrow. On the right, the back of a phone with its light shining.'

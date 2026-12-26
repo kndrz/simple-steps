@@ -48,12 +48,15 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite telefono nustatymus – pradžios ekrane paspauskite krumpliaratį. Paspauskite **Pranešimai** (1). Slinkite žemyn ir paspauskite **Pranešimai užrakinimo ekrane** (2).
+    text: |
+      Atidarykite nustatymus – paspauskite krumpliaratį. Paspauskite **Pranešimai** (1). Slinkite žemyn ir paspauskite **Pranešimai užrakinimo ekrane** (2).
+
+      „Samsung“ telefone ši eilutė vadinasi „Užrakinimo ekrano pranešimai“.
     image:
       src: media/shared/lockprev/lockprev-open-android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – kitame ekrane, žemesnėje skiltyje, apibrėžta pirmoji eilutė.'
       marked: [Pranešimai, Pranešimai užrakinimo ekrane]
-    tip: Krumpliaračio pradžios ekrane nėra? Perbraukite aukštyn – jis bus visų programėlių sąraše. „Samsung“ telefone eilutė vadinasi „Užrakinimo ekrano pranešimai“. Neradote? Nustatymų paieškoje įrašykite „užrakinimo“.
+    tip: Krumpliaračio pradžios ekrane nėra? Perbraukite aukštyn – jis bus visų programėlių sąraše. Neradote? Nustatymų paieškoje įrašykite „užrakinimo“.
   - title: Paslėpkite tekstą
     kind: do
     only: [android]
@@ -79,7 +82,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Paspauskite **Kai atrakinta** (1). Varnelė persikels į šią eilutę. Užrakintame ekrane liks tik programėlės pavadinimas, be žinutės teksto.
+    text: Paspauskite **Kai atrakinta** (1) – varnelė persikels čia. „iPhone“ su Face ID ji dažnai jau ten – tada nieko keisti nereikia. Užrakintame ekrane liks tik programėlės pavadinimas, be teksto.
     image:
       src: media/shared/lockprev/lockprev-pick-iphone.svg
       alt: '„iPhone“ ekranas su trimis pasirinkimais. Varnelė prie pirmojo. 1 – apibrėžtas antrasis.'

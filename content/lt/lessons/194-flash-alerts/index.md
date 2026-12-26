@@ -22,7 +22,7 @@ status: published
 order: 449
 group: device
 reviewed: 2026-12-26
-unverified: "„Android“ ir „Samsung“ žodžiai („Blykstės pranešimai“, „Fotoaparato blykstė“, „Ekrano blykstė“, „Peržiūra“, „Pranešimas blykste“) išversti iš anglų kalbos; „iPhone“ žodžiai iš „Apple“ lietuviško vadovo, o senesnės „iOS“ jungiklio žodžio niekas nematė tikrame telefone"
+unverified: "„Android“ ir „Samsung“ žodžiai („Blykstės pranešimai“, „Fotoaparato blykstė“, „Ekrano blykstė“, „Peržiūra“, „Pranešimas blykste“) išversti iš anglų kalbos; „iPhone“ žodžiai iš „Apple“ lietuviško vadovo, senesnės „iOS“ jungiklis „LED blykstės naudojimas įspėjimams“ – iš „iOS 18“ vadovo; tikrame telefone jų niekas nematė"
 title: Tegul telefonas skambant sumirksi šviesa
 summary: Dirbtuvėse, statybose ar prie garsaus televizoriaus skambučio negirdite? Tegul telefonas sumirksi lempute, ir skambutį pamatysite.
 minutes: 3
@@ -80,15 +80,18 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Paspauskite **Blykstės naudojimas įspėjimams** (1) ir įjunkite jungiklį (2). Žemiau pasirinkite **LED blykstė** (3) – mirksės nugarėlės lemputė. Galima rinktis ir „Ekranas“ arba „Abu“.
+    text: |
+      Paspauskite **Blykstės naudojimas įspėjimams** (1) ir įjunkite jungiklį (2). Žemiau pasirinkite **LED blykstė** (3) – mirksės nugarėlės lemputė.
+
+      Matote tik jungiklį „LED blykstės naudojimas įspėjimams“? Įjunkite jį – to užtenka.
     image:
       src: media/shared/flashalert/flash-on-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – sąraše apibrėžta eilutė su žaibo ženklu. 2 – kitame ekrane apibrėžtas įjungtas žalias jungiklis. 3 – po juo pirmas pasirinkimas su varnele.'
       marked: [Blykstės naudojimas įspėjimams, jungiklį, LED blykstė]
-    tip: Vietoj eilutės matote vieną jungiklį „LED blykstė įspėjimams“? Tai senesnė „iOS“ – tiesiog įjunkite jį. Norite šviesos ir tyliuoju režimu? Įjunkite „Blykstė veikiant tyliuoju režimu“.
+    tip: Galima rinktis ir „Ekranas“ arba „Abu“. Norite šviesos ir tyliuoju režimu? Įjunkite „Blykstė veikiant tyliuoju režimu“.
   - title: Išbandykite
     kind: read
-    text: Padėkite telefoną ekranu žemyn ir paprašykite ko nors paskambinti. Nugarėlėje turi sumirksėti lemputė. Kišenėje šviesos nepamatysite – ten lieka vibracija.
+    text: Užrakinkite telefoną šoniniu mygtuku, padėkite jį ekranu žemyn ir paprašykite ko nors paskambinti. Nugarėlėje turi sumirksėti lemputė. Kišenėje šviesos nepamatysite – ten lieka vibracija.
     image:
       src: media/shared/flashalert/flash-test.svg
       alt: 'Kairėje – telefono ekranas su skambučiu, raudonu ir žaliu mygtukais. Rodyklė. Dešinėje – telefono nugarėlė su šviečiančia lempute.'

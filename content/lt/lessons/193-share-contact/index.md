@@ -10,7 +10,8 @@
 #   programa „Žinutės“ (https://support.apple.com/lt-lt/guide/iphone/iph3d039b67/ios).
 # - „Android“ („Google“ kontaktai): kontaktas › trys taškai › „Share“ („Google Contacts“ pagalba
 #   https://support.google.com/contacts/answer/17214226; https://androidauthority.com/how-to-share-google-contacts-3307349).
-#   Lietuviškai „Bendrinti“ – kaip kitose „Google“ programėlėse (109 pamoka), šiame meniu nematytas.
+#   Lietuviškai „Bendrinti kontaktą“ (https://support.google.com/contacts/answer/30970?hl=lt&co=GENIE.Platform%3DAndroid),
+#   tikrame ekrane nematytas.
 # - „Samsung“ (https://www.samsung.com/us/support/answer/ANS00080368): kontaktas › „Share“ (apačioje) ›
 #   „vCard file (VCF)“ arba „Text“ › „Done“. „Text“ (tekstas) atsidaro ir sename telefone; lietuviški žodžiai nematyti.
 # - Mandagumas: svetimą numerį perduoti tik paklausus to žmogaus; kortelėje gali būti adresas ir gimtadienis,
@@ -21,7 +22,7 @@ status: published
 order: 446
 group: talk
 reviewed: 2026-12-26
-unverified: "„Bendrinti adresatą“ („iPhone“), „Bendrinti“ „Google“ kontaktų meniu ir „Samsung“ „Tekstas“ lietuviškai niekas nematė tikrame telefone"
+unverified: "„Bendrinti adresatą“ („iPhone“) ir „Bendrinti kontaktą“ („Google“ kontaktai) – iš pagalbos lietuviškai, tikrame telefone nematyti; „Samsung“ „Bendrinti“ ir „Tekstas“ lietuviškai niekas nematė"
 title: Nusiųskite numerį iš savo kontaktų
 summary: Prašo meistro ar gydytojo numerio? Nusiųskite jį kaip kontaktą – be skaičių diktavimo ir be klaidų.
 minutes: 3
@@ -33,13 +34,13 @@ skills: {share-contact: Nusiųsti telefono numerį iš kontaktų}
 platforms: [android, iphone]
 short:
   - Numerį siųskite kaip kontaktą. Gavėjas jį išsaugos vienu paspaudimu, be klaidų.
-  - „Android“ telefone kontaktuose atidarykite žmogų, paspauskite tris taškus ir **Bendrinti**.
+  - „Android“ telefone kontaktuose atidarykite žmogų, paspauskite tris taškus ir **Bendrinti kontaktą**.
   - „iPhone“ telefone atidarykite žmogų, paspauskite **Bendrinti adresatą**, palikite tik numerį ir **Atlikta**.
   - Pasirinkite programėlę ir gavėją. Svetimą numerį siųskite tik paklausę to žmogaus.
 steps:
   - title: Kam to reikia
     kind: read
-    text: Diktuojant skaičius lengva suklysti. Nusiųskite numerį kaip kontaktą – gavėjas jį išsaugos vienu paspaudimu. Tik pirma paklauskite meistro, ar jis neprieštarauja.
+    text: Diktuojant skaičius lengva suklysti. Nusiųskite numerį kaip kontaktą – gavėjas jį išsaugos vienu paspaudimu. Privatų numerį siųskite tik paklausę jo savininko.
     example:
       got:
         from: Brolis
@@ -48,29 +49,35 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite programėlę „Kontaktai“ arba „Telefonas“ ir jos kontaktų sąrašą. Paspauskite žmogų, kurio numerį siųsite (1), tada tris taškus viršuje dešinėje (2).
+    sensitive: true
+    text: |
+      Atidarykite programėlę „Kontaktai“ arba „Telefonas“ ir jos kontaktų sąrašą. Paspauskite žmogų, kurio numerį siųsite (1), tada tris taškus viršuje dešinėje (2).
+
+      „Samsung“ telefone trijų taškų nereikia – „Bendrinti“ yra ekrano apačioje.
     image:
       src: media/shared/contacts/share-open-android.svg
       alt: 'Du „Android“ telefonai. 1 – kontaktų sąraše apibrėžta pirmoji eilutė. 2 – atsidariusio kontakto viršuje dešinėje apibrėžti trys taškai.'
       marked: [tris taškus]
-    tip: „Samsung“ telefone trijų taškų nereikia – mygtukas „Bendrinti“ yra ekrano apačioje. Žmogaus nerandate? Viršuje paieškoje parašykite vardą.
+    tip: Žmogaus nerandate? Viršuje paieškoje parašykite vardą.
   - title: Nusiųskite
     kind: do
     only: [android]
     away: true
+    sensitive: true
     text: |
-      Paspauskite **Bendrinti** (1). Pasirinkite, kuo siųsti, pavyzdžiui, žinutes (2), tada gavėją, ir išsiųskite.
+      Paspauskite **Bendrinti kontaktą** (1). Pasirinkite, kuo siųsti, pavyzdžiui, žinutes (2), tada gavėją, ir išsiųskite.
 
-      „Samsung“: rinkitės „Tekstas“, ne failą – jį atidarys ir senas telefonas.
+      „Samsung“: rinkitės „Tekstas“, ne failą – jį atidarys ir senas telefonas. Pažymėkite numerį ir „Atlikta“.
     image:
       src: media/shared/contacts/share-send-android.svg
       alt: 'Du „Android“ telefonai. 1 – meniu apibrėžta antroji eilutė. 2 – apačioje iškilusiame lange apibrėžtas žalias žinučių ženklas.'
-      marked: [Bendrinti]
+      marked: [Bendrinti kontaktą]
     tip: Reikiamos programėlės nematote? Perbraukite programėlių eilę į kairę.
   - title: Atidarykite kontaktą
     kind: do
     only: [iphone]
     away: true
+    sensitive: true
     text: Programėlėje **Telefonas** atidarykite adresatų sąrašą. Paspauskite žmogų, kurio numerį siųsite (1). Slinkite žemyn ir paspauskite mėlyną užrašą **Bendrinti adresatą** (2).
     image:
       src: media/shared/contacts/share-open-iphone.svg
@@ -82,6 +89,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
+    sensitive: true
     text: Palikite pažymėtą tik telefono numerį (1) – adresas ar gimtadienis gavėjui nereikalingi. Paspauskite **Atlikta** (2), tada **Žinutės** (3), pasirinkite gavėją ir išsiųskite.
     image:
       src: media/shared/contacts/share-send-iphone.svg
@@ -89,4 +97,4 @@ steps:
       marked: [Atlikta, Žinutės]
     tip: Laukelių pasirinkimo nebuvo? Telefonas parodė iškart programėles – tada siųsite visą kortelę, tai irgi tinka.
 ---
-Gavėjas paspaus atsiųstą kontaktą ir jį išsaugos – kaip 42 pamokoje. Svetimą numerį perduokite tik paklausę to žmogaus: ne kiekvienas nori, kad jam skambintų nepažįstami.
+Gavėjas paspaus atsiųstą kontaktą ir jį [išsaugos](lesson:42-save-contact). Svetimą numerį perduokite tik paklausę to žmogaus: ne kiekvienas nori, kad jam skambintų nepažįstami.

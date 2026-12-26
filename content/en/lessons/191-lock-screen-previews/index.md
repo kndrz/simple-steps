@@ -21,7 +21,7 @@ status: published
 order: 440
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "fc2818ce864b", practice: "9c58e746ca37"}
+translatedFrom: {lang: lt, source: "9128a2d723d5", practice: "9c58e746ca37"}
 unverified: "Samsung's words Lock screen notifications and Hide content come from a help page and community threads; nobody saw them on a real screen"
 title: Hide your messages and codes on the lock screen
 summary: A bank code or a doctor's message shows on your locked phone? One setting hides the text until you unlock it.
@@ -48,12 +48,15 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open your phone’s settings. On the Home screen, press the gear. Press **Notifications** (1). Scroll down and press **Notifications on lock screen** (2).
+    text: |
+      Open Settings; press the gear. Press **Notifications** (1). Scroll down and press **Notifications on lock screen** (2).
+
+      On a Samsung, this line is called “Lock screen notifications”.
     image:
       src: media/shared/lockprev/lockprev-open-android.svg
       alt: 'Two phones. 1: in the settings list, the line with a bell is ringed. 2: on the next screen, the first line of the lower section is ringed.'
       marked: [Notifications, Notifications on lock screen]
-    tip: No gear on the Home screen? Swipe up; it's in the list of all apps. On a Samsung, the line is called “Lock screen notifications”. Can't find it? Type “lock screen” in the search box of Settings.
+    tip: No gear on the Home screen? Swipe up; it's in the list of all apps. Can't find it? Type “lock screen” in the search box of Settings.
   - title: Hide the text
     kind: do
     only: [android]
@@ -79,7 +82,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Press **When Unlocked** (1). The tick moves to that line. The lock screen now shows only the app's name, without the message text.
+    text: Press **When Unlocked** (1); the tick moves there. On an iPhone with Face ID it's often already there; then you're done. The lock screen now shows only the app's name, without the text.
     image:
       src: media/shared/lockprev/lockprev-pick-iphone.svg
       alt: 'An iPhone screen with three choices. The tick is by the first. 1: the second is ringed.'

@@ -19,8 +19,8 @@ status: published
 order: 446
 group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "1abdd386edea", practice: "ad35f14015d4"}
-unverified: "Nobody has seen Share Contact (iPhone), Share in the Google Contacts menu or Samsung's Text in this language on a real phone"
+translatedFrom: {lang: lt, source: "c0bdae3c8849", practice: "ad35f14015d4"}
+unverified: "Share Contact (iPhone) and Share contact (Google Contacts) come from help pages, not a real screen; nobody has seen Samsung's Share and Text in this language"
 title: Send a number from your contacts
 summary: Someone needs the electrician's or the doctor's number? Send it as a contact, with no reading out digits and no mistakes.
 minutes: 3
@@ -32,13 +32,13 @@ skills: {share-contact: Send a phone number from your contacts}
 platforms: [android, iphone]
 short:
   - Send the number as a contact. The other person saves it with one press, with no mistakes.
-  - On Android, open the person in your contacts, press the three dots, then **Share**.
+  - On Android, open the person in your contacts, press the three dots, then **Share contact**.
   - On an iPhone, open the person, press **Share Contact**, leave only the number ticked, then **Done**.
   - Pick the app and who gets it. Pass on someone's number only after asking them.
 steps:
   - title: Why bother
     kind: read
-    text: Reading out digits is where mistakes happen. Send the number as a contact, and the other person saves it with one press. Just ask the plumber first if that's fine.
+    text: Reading out digits is where mistakes happen. Send the number as a contact, and the other person saves it with one press. A private number? Ask its owner first.
     example:
       got:
         from: Your brother
@@ -47,29 +47,35 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open the Contacts app, or the Phone app and its list of contacts. Press the person whose number you're sending (1), then the three dots at the top right (2).
+    sensitive: true
+    text: |
+      Open the list of contacts in the Contacts or Phone app. Press the person whose number you're sending (1), then the three dots at the top right (2).
+
+      On a Samsung there are no three dots; Share is at the bottom of the screen.
     image:
       src: media/shared/contacts/share-open-android.svg
       alt: 'Two Android phones. 1: in the contacts list, the first line is ringed. 2: at the top right of the open contact, the three dots are ringed.'
       marked: [three dots]
-    tip: On a Samsung there are no three dots to press; the Share button is at the bottom of the screen. Can't find the person? Type the name in the search at the top.
+    tip: Can't find the person? Type the name in the search at the top.
   - title: Send it
     kind: do
     only: [android]
     away: true
+    sensitive: true
     text: |
-      Press **Share** (1). Choose how to send it, messages for example (2), then who gets it, and send.
+      Press **Share contact** (1). Choose how to send it, messages for example (2), then who gets it, and send.
 
-      On a Samsung: choose “Text”, not the file. Even an old phone opens it.
+      On a Samsung: choose “Text”, not the file. Even an old phone opens it. Tick the number and press Done.
     image:
       src: media/shared/contacts/share-send-android.svg
       alt: 'Two Android phones. 1: in the menu, the second line is ringed. 2: in the panel that slid up from the bottom, the green messages sign is ringed.'
-      marked: [Share]
+      marked: [Share contact]
     tip: Can't see the app you want? Swipe the row of apps to the left.
   - title: Open the contact
     kind: do
     only: [iphone]
     away: true
+    sensitive: true
     text: In the **Phone** app, open your list of contacts. Press the person whose number you're sending (1). Scroll down and press the blue **Share Contact** (2).
     image:
       src: media/shared/contacts/share-open-iphone.svg
@@ -81,6 +87,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
+    sensitive: true
     text: Leave only the phone number ticked (1); they don't need the address or birthday. Press **Done** (2), then **Messages** (3), choose who gets it, and send.
     image:
       src: media/shared/contacts/share-send-iphone.svg
@@ -88,4 +95,4 @@ steps:
       marked: [Done, Messages]
     tip: No choice of fields? If the phone went straight to the apps, you'll send the whole card; that works too.
 ---
-The other person presses the contact you sent and saves it, as in lesson 42. Pass on someone's number only after asking them: not everyone wants calls from strangers.
+The other person presses the contact you sent and [saves it](lesson:42-save-contact). Pass on someone's number only after asking them: not everyone wants calls from strangers.
