@@ -50,8 +50,12 @@ function fail(message) {
   console.error(`fork-test: ${message}`);
   process.exit(1);
 }
+// A build lists every page it writes: with drafts shown that passed Node's 1 MiB default on 2026-12-26 and killed it
+// without a word of its own, so room to spare, and the reason (e.message) always at the end.
+const BUFFER = 64 * 1024 * 1024;
 /** The end of what a failed command printed. */
-const tail = (e, lines = 40) => `${e.stdout ?? ''}${e.stderr ?? ''}`.trim().split('\n').slice(-lines).join('\n') || String(e.message ?? e);
+const tail = (e, lines = 40) =>
+  `${`${e.stdout ?? ''}${e.stderr ?? ''}`.trim().split('\n').slice(-lines).join('\n')}\n${e.message ?? e}`.trim();
 
 let blocks;
 try {
@@ -140,7 +144,7 @@ const configNow = () => parse(readFileSync(join(work, 'site.config.yaml'), 'utf8
 function runBlock(block) {
   const first = block.code.split('\n')[0] + (block.code.includes('\n') ? ' …' : '');
   try {
-    execFileSync('bash', ['-euo', 'pipefail', '-c', block.code], { cwd: work, env, stdio: ['ignore', 'pipe', 'pipe'] });
+    execFileSync('bash', ['-euo', 'pipefail', '-c', block.code], { cwd: work, env, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: BUFFER });
   } catch (e) {
     fail(`docs/FORKING.md:${block.line} fails in a fresh copy:\n$ ${block.code}\n${tail(e)}`);
   }
@@ -155,6 +159,7 @@ function check(name, args, extraEnv = {}) {
       env: { ...env, ...extraEnv },
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
+      maxBuffer: BUFFER,
     });
     console.log(`fork-test:   ${name}  ok`);
     return out;
@@ -197,6 +202,7 @@ function build(name, extraEnv = {}) {
       cwd: work,
       env: { ...env, ...extraEnv },
       stdio: ['ignore', 'pipe', 'pipe'],
+      maxBuffer: BUFFER,
     });
   } catch (e) {
     fail(`${name} fails in the fork:\n${tail(e)}`);
@@ -218,7 +224,7 @@ function layout(when) {
     execFileSync(
       process.execPath,
       [join(root, 'node_modules/@playwright/test/cli.js'), 'test', '--config', 'tests/config/playwright.config.ts', '--grep', grep],
-      { cwd: work, env: { ...env, PW_PORT: '' }, stdio: ['ignore', 'pipe', 'pipe'] },
+      { cwd: work, env: { ...env, PW_PORT: '' }, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: BUFFER },
     );
   } catch (e) {
     fail(`layout (${when}) fails in the fork (browser tests "${grep}"; they need Playwright's browsers):\n${tail(e, 60)}`);
@@ -378,6 +384,7 @@ function handEditedOperatorStops() {
       cwd: work,
       env: { ...env, SITE_CONFIG: file, ASTRO_OUT_DIR: 'dist-hand-edited' },
       stdio: ['ignore', 'pipe', 'pipe'],
+      maxBuffer: BUFFER,
     });
   } catch (e) {
     if (tail(e, 80).includes(`the operator (${name}, ${email}) is the one of ${forUrl} (operator.forUrl)`)) {
