@@ -1,0 +1,30 @@
+# Check yourself for lesson 110 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You were filling in an order on your phone and closed the tab by mistake. What do you do first?
+    answers:
+      - text: I reopen the closed tab.
+        right: true
+        why: The browser remembers it, so you don't have to search again.
+      - text: I search for the shop again.
+        why: You can, but it's slower. Try reopening the tab first.
+      - text: I restart the phone.
+        why: No need. Just reopen the tab.
+  - question: In Chrome on your phone, you pressed the three dots. Where do you look for the closed website?
+    answers:
+      - text: In History.
+        right: true
+        why: All recently opened websites are there.
+      - text: In Downloads.
+        why: No. That's where downloaded files are.
+      - text: In Settings.
+        why: No. Closed websites are in History.
+  - question: You reopened the tab, but the form is empty. Why?
+    answers:
+      - text: The website didn't keep it.
+        right: true
+        why: The page is back, but sometimes you have to type the text again.
+      - text: You reopened the wrong website.
+        why: No. It's the same website, just without the typed text.
+      - text: The phone is broken.
+        why: No. This happens when a website doesn't keep the form.
