@@ -35,7 +35,7 @@ steps:
       - text: '`https://jusu-bankas.com/prisijungti`'
         why: Tinka. Vardas baigiasi „jusu-bankas.com“.
         good: true
-      - text: '`jusu-bankas.com.saugus-vartai.com/prisijungti`'
+      - text: '`https://jusu-bankas.com.saugus-vartai.com/prisijungti`'
         why: Ne. Vardas baigiasi „saugus-vartai.com“ – tai kita svetainė.
         good: false
   - title: Telefone – palaikykite

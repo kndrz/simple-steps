@@ -12,9 +12,9 @@ check:
         why: Scammers will say yes. Don’t press and don’t reply.
   - question: Which address has a name ending in “parcel-service.com”?
     answers:
-      - text: '`parcel-service.com.track-info.net/track`'
+      - text: '`https://parcel-service.com.track-info.net/track`'
         why: This one ends in “track-info.net”.
-      - text: '`parcel-service-com.net/track`'
+      - text: '`https://parcel-service-com.net/track`'
         why: This one ends in “parcel-service-com.net”, another site.
       - text: '`https://parcel-service.com/track`'
         right: true

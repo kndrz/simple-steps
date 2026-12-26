@@ -9,7 +9,7 @@
 # The example addresses are made up. Pictures: drawings without words (media/shared/safety/link-*.svg).
 id: 165-check-link
 status: published
-translatedFrom: {lang: lt, source: "0ce13d17de09", practice: "113f098444c1"}
+translatedFrom: {lang: lt, source: "6c291ebf6f06", practice: "761b9e3c3bcf"}
 order: 405
 group: safe
 reviewed: 2026-12-26
@@ -36,7 +36,7 @@ steps:
       - text: '`https://yourbank.com/sign-in`'
         why: Fine. The name ends in “yourbank.com”.
         good: true
-      - text: '`yourbank.com.safe-gate.net/sign-in`'
+      - text: '`https://yourbank.com.safe-gate.net/sign-in`'
         why: No. The name ends in “safe-gate.net”; that’s another site.
         good: false
   - title: On a phone, hold it

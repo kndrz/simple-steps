@@ -12,9 +12,9 @@ check:
         why: Sukčiai patvirtins. Nespauskite ir neatsakinėkite.
   - question: Kurio adreso vardas baigiasi „siuntu-tarnyba.com“?
     answers:
-      - text: '`siuntu-tarnyba.com.siuntos-info.net/sekti`'
+      - text: '`https://siuntu-tarnyba.com.siuntos-info.net/sekti`'
         why: Šis baigiasi „siuntos-info.net“.
-      - text: '`siuntu-tarnyba-com.net/sekti`'
+      - text: '`https://siuntu-tarnyba-com.net/sekti`'
         why: Šis baigiasi „siuntu-tarnyba-com.net“ – kita svetainė.
       - text: '`https://siuntu-tarnyba.com/sekti`'
         right: true
