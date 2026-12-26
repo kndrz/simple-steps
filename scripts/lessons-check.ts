@@ -260,11 +260,6 @@ export function checkAll(root = '.', only: { lang?: string; lesson?: string } = 
   return checkContent(root, only).lessons;
 }
 
-/** meta of locales/<lang>.json (empty when the language has no UI strings: localeMetaProblems then says so). */
-function localeMeta(root: string, lang: string): Record<string, string> {
-  return localeFile(root, lang).meta ?? {};
-}
-
 /** locales/<lang>.json (empty when the language has no UI strings). */
 function localeFile(root: string, lang: string): { meta?: Record<string, string>; open?: { button?: string } } {
   const file = join(root, 'locales', `${lang}.json`);
@@ -278,6 +273,11 @@ export function checkContent(
 ): { lessons: Loaded[]; files: FileIssue[]; others: string[] } {
   const { langs, others } = siteLangs(root, only.lang);
   const all = loadAll(root, langs);
+  // Each language's UI strings, read once: the rules ask for its words at every step of every lesson.
+  const strings = new Map<string, ReturnType<typeof localeFile>>();
+  const locale = (lang: string) => strings.get(lang) ?? strings.set(lang, localeFile(root, lang)).get(lang)!;
+  /** Its meta (empty when the language has no UI strings: localeMetaProblems then says so). */
+  const meta = (lang: string) => locale(lang).meta ?? {};
   const pub = (p: string) => join(root, 'public', p);
   const pages = (lang: string) =>
     existsSync(join(root, 'content', lang, 'pages'))
@@ -289,20 +289,20 @@ export function checkContent(
     read: (p) => (existsSync(pub(p)) ? readFileSync(pub(p), 'utf8') : undefined),
     lessonExists: (_lang, id) => all.some((l) => l.id === id),
     pageExists: (lang, slug) => pages(lang).includes(slug) || langs.some((l) => pages(l).includes(slug)),
-    quotes: (lang) => localeMeta(root, lang).quotes,
+    quotes: (lang) => meta(lang).quotes,
     allowUnverified: unverifiedAllowed(siteConfig(root).allowUnverified, siteConfig(root).url),
     sameFile: (a, b) => existsSync(pub(a)) && existsSync(pub(b)) && readFileSync(pub(a)).equals(readFileSync(pub(b))),
     pictureNumbers: pictureNumbers(root),
     pictureMarks: pictureMarkCount(root),
-    positionWords: (lang) => positionWordsOf(localeMeta(root, lang)),
-    openWords: (lang) => openWordsOf(localeFile(root, lang)),
-    hintWords: (lang) => hintWordsOf(localeMeta(root, lang)),
-    textBudget: (lang) => textBudgetOf(localeMeta(root, lang)),
-    patternStrict: (lang) => patternStrictOf(localeMeta(root, lang)),
-    offWords: (lang) => offWordsOf(localeMeta(root, lang)),
-    playerKeys: (lang) => playerKeysOf(localeFile(root, lang) as { player?: Record<string, unknown> }),
-    stepKeys: (lang) => stepKeysOf(localeFile(root, lang) as { player?: Record<string, unknown> }),
-    platformNames: (lang) => platformNamesOf(localeFile(root, lang) as { platforms?: Record<string, unknown> }),
+    positionWords: (lang) => positionWordsOf(meta(lang)),
+    openWords: (lang) => openWordsOf(locale(lang)),
+    hintWords: (lang) => hintWordsOf(meta(lang)),
+    textBudget: (lang) => textBudgetOf(meta(lang)),
+    patternStrict: (lang) => patternStrictOf(meta(lang)),
+    offWords: (lang) => offWordsOf(meta(lang)),
+    playerKeys: (lang) => playerKeysOf(locale(lang) as { player?: Record<string, unknown> }),
+    stepKeys: (lang) => stepKeysOf(locale(lang) as { player?: Record<string, unknown> }),
+    platformNames: (lang) => platformNamesOf(locale(lang) as { platforms?: Record<string, unknown> }),
   };
   const budgetSeen = new Set<string>();
   for (const l of all) {
@@ -332,7 +332,7 @@ export function checkContent(
   const ids = new Set(all.map((l) => l.id));
   for (const id of ids) {
     const versions = all.filter((l) => l.id === id && l.lesson).map((l) => ({ lang: l.lang, lesson: l.lesson!, practice: l.practice }));
-    const letters = (lang: string) => localeMeta(root, lang).letters ?? '';
+    const letters = (lang: string) => meta(lang).letters ?? '';
     for (const issue of checkAcrossLanguages(versions, defaultLang(root), letters, langs)) {
       const target = all.find((l) => l.id === id && (l.lang === issue.where || issue.where === 'all languages'));
       target?.issues.push(issue);
@@ -350,8 +350,8 @@ export function checkContent(
   // skip a language without them, or hold it to another language's marks and words.
   const template = templateLang(root);
   for (const lang of langs) {
-    const copy = lang === template ? undefined : { lang, template, templateMeta: localeMeta(root, template) };
-    for (const message of localeMetaProblems(localeMeta(root, lang), copy)) {
+    const copy = lang === template ? undefined : { lang, template, templateMeta: meta(template) };
+    for (const message of localeMetaProblems(meta(lang), copy)) {
       files.push({ lang, issue: { rule: 'schema', level: 'error', where: `locales/${lang}.json`, message } });
     }
   }

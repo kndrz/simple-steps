@@ -9,6 +9,8 @@ still became a link, a tag or a script.
 - **Drawings** (`.svg`) hold shapes, words and colours only. Opened by its own address a drawing is a page without the
   site's Content-Security-Policy. A kind of file the site does not know stops the build's check too.
 - A forgotten `test.only` fails the gate instead of skipping every other test.
+- `lessons:check` takes half the time (a language's words are read once) and `i18n:status` a quarter (git is not started for
+  every lesson).
 
 A fork whose lessons or drawings fail now gets the file and the reason: name the site a link opens, export the drawing as
 plain SVG, or add the missing translation of a `warning:` (a step's warning that one language has and the other has not is
