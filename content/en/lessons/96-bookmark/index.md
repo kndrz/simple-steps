@@ -12,7 +12,7 @@ status: published
 order: 331
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "7c76cc1fa47a", practice: "636e7bdd4902"}
+translatedFrom: {lang: lt, source: "6ed6d5b13c67", practice: "636e7bdd4902"}
 unverified: "Nobody has checked the bookmark bubble's Done key in this language on a real screen"
 title: Save a website so you can find it fast
 summary: A good website, but will you find it next time? Mark it with the star and you'll find it in a new tab.
@@ -26,7 +26,7 @@ short:
   - Open the website you want to find later.
   - In Chrome, the star is at the right of the address bar. Press it, then **Done**.
   - Next time, open a new tab and press the website on the bookmarks bar.
-  - 'Faster: press Ctrl and D together (on a Mac, Cmd and D).'
+  - 'Faster: hold down Ctrl (on a Mac, Cmd) and press D.'
 steps:
   - title: Why it helps
     kind: read
@@ -39,7 +39,7 @@ steps:
       src: media/shared/bookmark/bookmark-add.svg
       alt: 'A browser window. 1: the star at the right of the address bar, outlined. 2: in the box under it, the blue key at the bottom right, outlined.'
       marked: [Done]
-    tip: 'Faster: hold down Ctrl (on a Mac, Cmd, which works in Safari too) and press D.'
+    tip: 'Faster: hold down Ctrl (on a Mac, Cmd) and press D. In Safari a box opens: press **Add**.'
   - title: Open the bookmark
     kind: do
     away: browser

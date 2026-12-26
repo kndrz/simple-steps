@@ -28,7 +28,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Telefone palaikykite pirštą ant žinutės, kol atsiras meniu. Spauskite **Kopijuoti**.
   - Tada palaikykite pirštą laukelyje, kur tekstas turi atsirasti. Spauskite **Įklijuoti**.
-  - Kompiuteryje pažymėkite tekstą pele. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite C. Ten, kur reikia, laikydami nuspaustą Ctrl, paspauskite V.
+  - Kompiuteryje pažymėkite tekstą pele. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite C. Ten, kur reikia, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.
 explain:
   diagram: flow
   parts: [message-square, {show: files, look: amber}, sticky-note]

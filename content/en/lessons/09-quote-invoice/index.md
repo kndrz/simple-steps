@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-translatedFrom: {lang: lt, source: "6d1676354eab", practice: "cd33acf36af6"}
+translatedFrom: {lang: lt, source: "1558a840cf8d", practice: "cd33acf36af6"}
 countryChecked: [step 3 tip]
 order: 9
 group: work
@@ -83,7 +83,7 @@ steps:
       src: media/shared/chatgpt/paste-devices.svg
       alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed (on a Mac, Cmd).'
       marked: [Paste, Ctrl, V]
-    tip: 'On a phone, hold your finger on the box: a small menu appears; press **Paste** there. On a computer, click the box, then press Ctrl and V (on a Mac, Cmd and V).'
+    tip: 'On a phone, hold your finger on the box: a small menu appears; press **Paste** there. On a computer, click the box, then hold down Ctrl (on a Mac, Cmd) and press V.'
   - title: Now, a quote of yours
     kind: do
     text: |

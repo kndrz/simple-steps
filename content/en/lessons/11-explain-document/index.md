@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "bfad27aebf43", practice: "af6b32e6431a"}
+translatedFrom: {lang: lt, source: "b428e0eb6f70", practice: "af6b32e6431a"}
 countryChecked: [step 3 tip]
 order: 11
 group: work
@@ -85,7 +85,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then press Ctrl and V (on a Mac, Cmd and V).'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then hold down Ctrl (on a Mac, Cmd) and press V.'
   - title: Try it yourself
     kind: do
     only: [windows, mac, chromebook]
@@ -96,11 +96,11 @@ steps:
       What should I look out for before I sign?
       “4.2. The contract is made for 24 months. A customer who ends it early pays the fee for the remaining months.
       4.3. When the term ends, the contract is extended for 12 months unless the customer gives written notice 30 days before.”
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then Enter.
+    there: There, click the box, hold down Ctrl (on a Mac, Cmd) and press V, then press Enter.
     image:
       src: media/shared/chatgpt/type.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. Several lines of notes in the grown text field, which is circled. The microphone sign is at its bottom right, next to the round send button.'
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then press Ctrl and V (on a Mac, Cmd and V).'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then hold down Ctrl (on a Mac, Cmd) and press V.'
   - title: Show your own contract
     kind: do
     only: [android, iphone]

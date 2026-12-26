@@ -24,7 +24,7 @@ short:
   - Atidarykite svetainę, kurią norite rasti vėliau.
   - „Chrome“ žvaigždutė yra adreso eilutės dešinėje. Paspauskite ją, tada **Atlikta**.
   - Kitą kartą atidarykite naują skirtuką ir paspauskite svetainę žymių juostoje.
-  - Greičiau – kartu paspauskite „Ctrl“ ir „D“ („Mac“ – „Cmd“ ir „D“).
+  - Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite D.
 steps:
   - title: Kam to reikia
     kind: read
@@ -37,7 +37,7 @@ steps:
       src: media/shared/bookmark/bookmark-add.svg
       alt: 'Naršyklės langas. 1 – adreso eilutės dešinėje apibrėžta žvaigždutė. 2 – po ja atsidariusiame lange apačioje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Atlikta]
-    tip: Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd, taip pat ir „Safari“ naršyklėje), paspauskite D.
+    tip: Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite D. „Safari“ naršyklėje atsidarys langas – paspauskite **Add**.
   - title: Atidarykite žymę
     kind: do
     away: browser

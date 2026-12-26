@@ -69,7 +69,7 @@ steps:
     image:
       src: media/shared/search/search-both.svg
       alt: 'Telefonas ir kompiuterio naršyklė. Abiejuose 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais. 2 – telefone klavišas su didinamuoju stiklu, kompiuteryje – „Enter“.'
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd) paspauskite V, tada – Enter.'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada – Enter.'
   - title: Ne tas? Grįžkite ir atidarykite kitą
     kind: do
     only: [android]

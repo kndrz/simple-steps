@@ -14,7 +14,7 @@
 # No real shop is named as good or bad. The drawing is shared and wordless (media/shared/shop/search-reviews.svg); steps 1 and 2 use a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "3f33c14f4cbd", practice: "343c98172a9c"}
+translatedFrom: {lang: lt, source: "28d77c8176e8", practice: "343c98172a9c"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe
@@ -79,7 +79,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       AI says whether the shop looks real, and why.
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then press the arrow.
+    there: There, click the box, hold down Ctrl (on a Mac, Cmd) and press V, then press the arrow.
     prompt: |
       Is this shop real? “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
     image:
@@ -119,7 +119,7 @@ steps:
     text: |
       Open the shop, scroll to the bottom and take a screenshot.
     only: [windows, mac, chromebook]
-    there: Paste the screenshot (Ctrl and V; on a Mac, Cmd and V), type **Is this shop real?** (1), then press the arrow (2).
+    there: Click the box, hold down Ctrl (on a Mac, Cmd) and press V, type **Is this shop real?** (1), then press the arrow (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text field: the pasted picture, the question under it (1) and, at the right end, the round send button with the arrow (2).'

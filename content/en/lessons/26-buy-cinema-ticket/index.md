@@ -105,7 +105,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Your computer already holds the screenshot. Paste it and type: **What do I press next? Tell me one step at a time.**
-    there: 'There, click the box and press Ctrl and V (Mac: Cmd and V), type the question (1), then press the arrow (2).'
+    there: 'There, click the box, hold down Ctrl (on a Mac, Cmd) and press V, type the question (1), then press the arrow (2).'
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send key with an arrow (2).'
