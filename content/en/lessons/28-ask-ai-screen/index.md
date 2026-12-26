@@ -15,7 +15,7 @@
 # Translating: write the names in bold as your language's phones and chatgpt.com show them.
 id: 28-ask-ai-screen
 status: published
-translatedFrom: {lang: lt, source: "c4c9253f860b", practice: "7aeb4232ff5c"}
+translatedFrom: {lang: lt, source: "d4260b6dd344", practice: "7aeb4232ff5c"}
 order: 28
 group: ai
 reviewed: 2026-12-24
@@ -40,7 +40,7 @@ explain:
   parts: [you, {show: smartphone, look: amber}, helper]
   alt: 'From left to right: you, a yellow phone, and a helper.'
   lines:
-    - It is like showing your phone's screen to someone who knows their way around.
+    - It is like showing your screen to someone who knows their way around.
     - They take a look and tell you what to press.
     - They see only what you show them. Now and then they get it wrong.
 steps:

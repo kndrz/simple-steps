@@ -112,6 +112,7 @@ steps:
     tip: Vizito dar nereikia? Nesiregistruokite ir grįžkite čia. Užregistruotą vizitą rasite ir atšauksite skiltyje „Planuojami vizitai“.
   - title: Tada – prisijungimas
     kind: read
+    sensitive: true
     text: |
       Paspaudus **Registruotis**, svetainė paprašo prisijungti. Pasirinkite telefoną (1) ir sutikrinkite kodą (2).
 

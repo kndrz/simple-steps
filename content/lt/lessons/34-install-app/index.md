@@ -71,7 +71,7 @@ steps:
     text: Ieškosite nemokamos enciklopedijos „Wikipedia“. Parduotuvė parodys kelias eilutes. Tikrą programėlę atpažinsite iš pavadinimo ir kūrėjo.
     compare:
       - text: '**Reklama** · žodžių žaidimas'
-        why: Reklama dažnai stovi pirma, nors jos neieškojote. „Android“ telefone jos žymė – **Remiama**.
+        why: Reklama dažnai stovi pirma, nors jos neieškojote. „Android“ telefone jos žymė – **Remiama**, „iPhone“ – **Reklama**.
         good: false
       - text: „Wikipidia“ · kūrėjas – nežinoma įmonė
         why: Pavadinime kita raidė, kūrėjas ne tas.

@@ -11,7 +11,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/ticket/*.svg).
 id: 65-bus-train-ticket
 status: published
-translatedFrom: {lang: lt, source: "cfa57f11e517", practice: "a927e35cb2f3"}
+translatedFrom: {lang: lt, source: "b61eb10f4912", practice: "a927e35cb2f3"}
 countryChecked: [short 5, step 2 tip]
 order: 264
 group: life
@@ -72,6 +72,7 @@ steps:
   - title: Show the ticket
     kind: do
     away: true
+    sensitive: true
     text: |
       On the way, open the email or app and show the ticket's code (1).
     image:
