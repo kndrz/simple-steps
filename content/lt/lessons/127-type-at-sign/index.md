@@ -36,6 +36,7 @@ country:
   short 1: where this country's keyboards print @ (on the 2 key in Lithuania)
   short 2: the keys that type @ on this country's keyboards
   short 3: what appears instead of @ on this country's own layout, and the extra key
+  short 4: which keys the digits and the signs above them need on this country's own layout
   step 2 tip: the extra key's name on this country's keyboards and how to switch to another layout
 steps:
   - title: Kur yra @

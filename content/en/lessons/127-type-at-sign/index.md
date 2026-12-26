@@ -4,8 +4,8 @@ status: published
 order: 367
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "fd0c86b6e076", practice: "92d8b2fc48f5"}
-countryChecked: [short 1, short 2, short 3, step 2 tip]
+translatedFrom: {lang: lt, source: "97c767a1aabc", practice: "92d8b2fc48f5"}
+countryChecked: [short 1, short 2, short 3, short 4, step 2 tip]
 unverified: "The Lithuanian layout is checked only in the Linux and Chromebook layout files; no one has seen a Windows or Mac keyboard on a real screen"
 title: Type @ on a computer
 summary: Writing an email address and can't find @? It's on the 2 key; you just hold one or two more keys.
@@ -25,6 +25,7 @@ country:
   short 1: where this country's keyboards print @
   short 2: the keys that type @ on this country's keyboards
   short 3: what appears instead of @ on this country's own layout, and the extra key
+  short 4: which keys the digits and the signs above them need on this country's own layout
   step 2 tip: the extra key's name on this country's keyboards and how to switch to another layout
 steps:
   - title: Where @ is
