@@ -26,7 +26,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Atidarykite atsisiuntimų aplanką.
   - „Windows“ – kartu paspauskite „Ctrl“, „Shift“ ir „N“; „Mac“ – „Shift“, „Command“ ir „N“; „Chromebook“ – „Ctrl“ ir „E“.
-  - Įrašykite aplanko pavadinimą ir paspauskite „Enter“.
+  - Įrašykite aplanko pavadinimą ir paspauskite „Enter“ („Mac“ – „Return“).
   - Nutempkite failą ant aplanko pele.
 steps:
   - title: Atsisiuntimuose – šimtas failų
@@ -56,7 +56,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Atidarykite „Finder“ ir kairėje pasirinkite atsisiuntimus. Kartu paspauskite „Shift“, „Command“ ir „N“ – atsiras naujas aplankas. Įrašykite pavadinimą, pavyzdžiui, „Sveikata“ (1), ir paspauskite „Enter“.
+    text: Atidarykite „Finder“ ir kairėje pasirinkite atsisiuntimus. Kartu paspauskite „Shift“, „Command“ ir „N“ – atsiras naujas aplankas. Įrašykite pavadinimą, pavyzdžiui, „Sveikata“ (1), ir paspauskite „Return“.
     image:
       src: media/shared/folder/folder-new-mac.svg
       alt: 'Failų langas, kairėje pažymėti atsisiuntimai. Tarp failų – naujas geltonas aplankas. 1 – apibrėžtas laukelis jo pavadinimui.'

@@ -4,7 +4,7 @@ status: published
 order: 362
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "8c3deffa5066", practice: "afa93b8a9bf1"}
+translatedFrom: {lang: lt, source: "6039f84ddeb2", practice: "afa93b8a9bf1"}
 title: Put your files in a folder
 summary: Downloaded documents all mixed up in one pile? Make a folder and put them in it. Next time you'll find them at once.
 minutes: 3
@@ -16,7 +16,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Open your Downloads folder.
   - "Windows: press Ctrl, Shift and N together; Mac: Shift, Command and N; Chromebook: Ctrl and E."
-  - Type the folder's name and press Enter.
+  - Type the folder's name and press Enter (Return on a Mac).
   - Drag a file onto the folder with the mouse.
 steps:
   - title: A hundred files in Downloads
@@ -46,7 +46,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Open Finder and choose Downloads on the left. Press Shift, Command and N together. A new folder appears. Type a name, for example “Health” (1), and press Enter.
+    text: Open Finder and choose Downloads on the left. Press Shift, Command and N together. A new folder appears. Type a name, for example “Health” (1), and press Return.
     image:
       src: media/shared/folder/folder-new-mac.svg
       alt: 'A files window, Downloads chosen on the left. A new yellow folder among the files. 1: the box for its name, outlined.'
