@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 225 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują atvejį. Pasiūlymai ir DI žodžiai sugalvoti.
+# Skaičiai: 2 × 5 + 10 × 15 = 160. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: 'Lyginate du vonios remonto pasiūlymus. DI rašo: „Garantija: A – 2 metai, B – nenurodyta.“ Ką darote?'
+    answers:
+      - text: B atmetu, nes jis garantijos neduoda.
+        why: „Nenurodyta“ reiškia tik tai, kad pasiūlyme apie ją neparašyta. Paklauskite.
+      - text: Paklausiu B, kokia garantija, ir paprašau atsakyti raštu.
+        right: true
+        why: DI mato tik tekstą. Atsakyti gali tik pats meistras, o raštas liks jums.
+      - text: Manau, kad garantija tokia pati, ir lyginu tik kainas.
+        why: Tai spėjimas. Garantijos gali ir nebūti, todėl pirma paklauskite.
+  - question: 'Pasiūlyme: pirmus 2 mėnesius – 5 €, vėliau – 15 € per mėnesį. DI rašo, kad per 12 mėnesių mokėsite 120 €. Ką darote?'
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidintas ir apibrėžtas ilgas atsakymas.'
+    answers:
+      - text: Tikiu. Kompiuteris skaičiuoti moka geriau.
+        why: DI gali suklysti ir skaičiuodamas. Čia turi būti 160 €, ne 120 €.
+      - text: Klausiu DI, ar jis tikras. Jei taip, gerai.
+        why: DI gali užtikrintai pakartoti klaidą. Patikimiau suskaičiuoti pačiam.
+      - text: 'Suskaičiuoju: 10 € ir 150 €, iš viso 160 €.'
+        right: true
+        why: Du mėnesiai po 5 € ir dešimt po 15 €. DI suma 40 € per maža.
+  - question: Lyginate du draudimo pasiūlymus. Viršuje – jūsų vardas, adresas ir sutarties numeris. Ką siunčiate DI?
+    answers:
+      - text: Tik kainas, sąlygas ir kas įskaičiuota.
+        right: true
+        why: Palyginti to užtenka. Vardas, adresas ir numeris lieka pas jus.
+      - text: Viską, kad palyginimas būtų tikslesnis.
+        why: Vardas ar numeris palyginti nepadeda. Tokių duomenų DI nesiųskite.
+      - text: Nieko. Pasiūlymų DI rodyti negalima.
+        why: Kainas ir sąlygas rodyti galite. Ištrinkite tik savo duomenis.

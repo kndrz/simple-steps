@@ -1,0 +1,33 @@
+# Check yourself for lesson 225 (docs/LESSONS.md): every question gives a new case. The offers and AI's words are made up.
+# Numbers: 2 × 5 + 10 × 15 = 160. Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: 'You compare two quotes for a bathroom repair. AI writes: “Guarantee: A 2 years, B not stated.” What do you do?'
+    answers:
+      - text: I drop B, because it gives no guarantee.
+        why: “Not stated” only means the offer says nothing about it. Ask.
+      - text: I ask B about the guarantee, and for the answer in writing.
+        right: true
+        why: AI sees only the text. Only the repairer can answer, and you keep the writing.
+      - text: I take it that the guarantee is the same, and compare only prices.
+        why: That is a guess. There may be no guarantee at all, so ask first.
+  - question: 'An offer says 5 a month for the first 2 months, then 15 a month. AI writes that 12 months will cost 120. What do you do?'
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: ChatGPT on a phone, chatgpt.com at the top. On the right, a long answer is enlarged and ringed.
+    answers:
+      - text: I believe it. A computer is better at sums.
+        why: AI can get sums wrong too. This should be 160, not 120.
+      - text: I ask AI if it is sure. If it says yes, fine.
+        why: AI can repeat a mistake and sound sure. Working it out yourself is safer.
+      - text: 'I work it out: 10 and 150, so 160 in all.'
+        right: true
+        why: Two months at 5 and ten months at 15. AI's total is 40 too low.
+  - question: You compare two insurance offers. Your name, address and contract number are at the top. What do you send to AI?
+    answers:
+      - text: Only the prices, the terms and what is included.
+        right: true
+        why: That is enough to compare. Your name, address and number stay with you.
+      - text: Everything, so the comparison is more exact.
+        why: A name or a number doesn't help to compare. Don't send such details to AI.
+      - text: Nothing. Offers must not be shown to AI.
+        why: Prices and terms are fine to show. Only take out your own details.

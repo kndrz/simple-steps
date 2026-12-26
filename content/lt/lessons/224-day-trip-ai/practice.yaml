@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 224 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują atvejį. DI žodžiai čia sugalvoti.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: DI pirmadieniui siūlo pilies muziejų. Žemėlapyje ir muziejaus svetainėje parašyta, kad pirmadieniais jis nedirba. Ką darote?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidintas ir apibrėžtas ilgas atsakymas.'
+    answers:
+      - text: Važiuoju. DI planą sudarė būtent pirmadieniui.
+        why: DI galėjo suklysti. Darbo laiką geriau žino pats muziejus.
+      - text: Pirmadieniui paprašau DI kitos vietos.
+        right: true
+        why: Idėjų DI turi daug. Naują vietą taip pat patikrinkite žemėlapyje.
+      - text: Dar kartą klausiu DI, ar muziejus tikrai dirba.
+        why: DI gali suklysti ir antrą kartą, net jei kalba užtikrintai. Tikėkite muziejaus svetaine.
+  - question: DI plane – pietūs „Kavinėje prie malūno“. Žemėlapis tame mieste tokios neranda. Ką darote?
+    answers:
+      - text: Žemėlapyje susirandu kitą kavinę tame mieste.
+        right: true
+        why: Kavinę žemėlapyje galėsite iškart patikrinti – ir darbo laiką, ir kelią.
+      - text: Važiuoju ir kavinės paieškau vietoje.
+        why: DI gali parašyti vietą, kurios nėra. Galite likti be pietų.
+      - text: Visą planą ištrinu, nes DI meluoja.
+        why: Viena klaida nesugadina visko. Pakeiskite tą vietą, kitas patikrinkite.
+  - question: DI rašo, kad nuo ežero iki dvaro – 15 minučių automobiliu. Žemėlapis rodo 50 minučių. Ką darote?
+    answers:
+      - text: Palieku planą, tik važiuosiu greičiau.
+        why: Skubėti pavojinga. Geriau suplanuokite mažiau.
+      - text: Imu vidurį – maždaug pusvalandį.
+        why: DI skaičius gali būti tiesiog neteisingas. Tikėkite žemėlapiu.
+      - text: Skaičiuoju 50 minučių ir vieną sustojimą išbraukiu.
+        right: true
+        why: Žemėlapis laiką skaičiuoja pagal tikrą maršrutą. Dieną planuokite pagal jį.
