@@ -19,8 +19,11 @@
 #   SafariServices · Find on Page).
 # - Kiekvienas žingsnis – atskiras puslapis, o paieškos juosta užsidaro, kai puslapis pasikeičia. Todėl
 #   2 žingsnis atidaro paiešką ir ieško tame pačiame puslapyje (Anos žinutėje „cukr“ randa „cukraus“ ir
-#   „cukrumi“), o 3 žingsnis – jau jūsų puslapis kitame skirtuke. Tip'uose žodžio „cukr“ nėra: „Chrome“
+#   „cukrus“), o 3 žingsnis – jau jūsų puslapis kitame skirtuke. Tip'uose žodžio „cukr“ nėra: „Chrome“
 #   atidarytų „Įstrigote?“ skiltį.
+# - 2 žingsnio pavadinimas („Raskite žodį čia pat“) telpa vienoje eilutėje, tekstas ir Anos žinutė trumpi, kaip
+#   anglų: su ilgesniais 412 x 915 telefone mygtukas „Padidinti paveikslėlį“ buvo perkirstas per pusę ties
+#   „Atgal“ / „Toliau“ (tests/e2e/fold.spec.ts). Juos pakeitę, patikrinkite tą testą.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/findpage/).
 id: 92-find-in-page
 status: published
@@ -57,55 +60,55 @@ steps:
       - text: Ieškoti žodžio puslapyje
         why: Tinka. Naršyklė nuves tiesiai prie jo ir paryškins.
         good: true
-  - title: Raskite žodį šiame puslapyje
+  - title: Raskite žodį čia pat
     kind: do
     only: [android]
     away: none
-    text: Viršuje dešinėje paspauskite tris taškus (1), tada **Rasti puslapyje** (2). Parašykite „cukr“ – naršyklė paryškins visus žodžius, kurie taip prasideda.
+    text: Viršuje dešinėje paspauskite tris taškus (1), tada **Rasti puslapyje** (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
     example:
       got:
         from: Ana
-        text: Pyragui reikės 3 kiaušinių, stiklinės cukraus ir 200 g sviesto. Kiaušinius išplakite su cukrumi, tada sudėkite sviestą.
+        text: Į kiaušinius suberkite stiklinę cukraus ir plakite, kol cukrus ištirps.
     image:
       src: media/shared/findpage/find-open-android.svg
       alt: '„Android“ telefonas su svetaine. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė su lapu ir didinamuoju stiklu.'
       marked: [Rasti puslapyje]
     tip: Trijų taškų viršuje nematote? Paslinkite puslapį truputį aukštyn – juosta atsiras. Adreso eilutė apačioje? Tada ir trys taškai ten.
-  - title: Raskite žodį šiame puslapyje
+  - title: Raskite žodį čia pat
     kind: do
     only: [iphone]
     away: none
-    text: Raskite mažą ženklą adreso eilutės kairėje (1). Paspauskite jį, tada lapą su didinamuoju stiklu (2). Parašykite „cukr“ – naršyklė paryškins visus žodžius, kurie taip prasideda.
+    text: Raskite mažą ženklą adreso eilutės kairėje (1). Paspauskite jį, tada lapą su didinamuoju stiklu (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
     example:
       got:
         from: Ana
-        text: Pyragui reikės 3 kiaušinių, stiklinės cukraus ir 200 g sviesto. Kiaušinius išplakite su cukrumi, tada sudėkite sviestą.
+        text: Į kiaušinius suberkite stiklinę cukraus ir plakite, kol cukrus ištirps.
     image:
       src: media/shared/findpage/find-open-iphone.svg
       alt: '„iPhone“ telefonas su svetaine. 1 – apačioje, adreso eilutės kairėje, apibrėžtas mažas ženklas. 2 – atsidariusio meniu apačioje kairėje apibrėžtas lapas su didinamuoju stiklu.'
     tip: Tokio ženklo nėra? Paspauskite tris taškus apačioje dešinėje, tada „Bendrinti“, o sąraše – „Ieškoti puslapyje“.
-  - title: Raskite žodį šiame puslapyje
+  - title: Raskite žodį čia pat
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Paspauskite „Ctrl“ ir „F“ (1). Atsidarys paieškos langelis (2). Parašykite „cukr“ – naršyklė paryškins visus žodžius, kurie taip prasideda.
+    text: Paspauskite „Ctrl“ ir „F“ (1). Atsidarys paieškos langelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
     example:
       got:
         from: Ana
-        text: Pyragui reikės 3 kiaušinių, stiklinės cukraus ir 200 g sviesto. Kiaušinius išplakite su cukrumi, tada sudėkite sviestą.
+        text: Į kiaušinius suberkite stiklinę cukraus ir plakite, kol cukrus ištirps.
     image:
       src: media/shared/findpage/find-keys-windows.svg
       alt: 'Klaviatūra ir naršyklės langas. 1 – apibrėžti du klavišai: kairėje apačioje ir F. 2 – lango viršuje dešinėje apibrėžtas paieškos langelis.'
     tip: Langelis neatsidarė? Paspauskite tris taškus naršyklės viršuje dešinėje, tada „Rasti ir redaguoti“ ir „Rasti…“.
-  - title: Raskite žodį šiame puslapyje
+  - title: Raskite žodį čia pat
     kind: do
     only: [mac]
     away: none
-    text: Paspauskite „Cmd“ ir „F“ (1). Atsidarys paieškos langelis (2). Parašykite „cukr“ – naršyklė paryškins visus žodžius, kurie taip prasideda.
+    text: Paspauskite „Cmd“ ir „F“ (1). Atsidarys paieškos langelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
     example:
       got:
         from: Ana
-        text: Pyragui reikės 3 kiaušinių, stiklinės cukraus ir 200 g sviesto. Kiaušinius išplakite su cukrumi, tada sudėkite sviestą.
+        text: Į kiaušinius suberkite stiklinę cukraus ir plakite, kol cukrus ištirps.
     image:
       src: media/shared/findpage/find-keys-mac.svg
       alt: 'Klaviatūra ir naršyklės langas. 1 – apibrėžti du klavišai: apačioje su keturlapiu ženklu ir F. 2 – lango viršuje dešinėje apibrėžtas paieškos langelis.'
