@@ -14,6 +14,13 @@
 #   Change with Buttons is turned off, the volume buttons control only media playback"
 #   (https://support.apple.com/guide/iphone/iphb71f9b54d/ios); Settings › Sounds & Haptics, Ringtone: drag the volume
 #   slider, and turn Change with Buttons on or off (https://support.apple.com/guide/iphone/iph07c867f28/ios).
+# - On a Pixel the sliders under "More" lie flat and move to the right, on a Samsung they stand and move up; the small
+#   Pixel panel also has a bell above the media slider (the ring-mode key, lesson 50). Hence "Several sliders appear.
+#   Drag the one with a bell (3) all the way", with no direction (walk round 24). An older Samsung shows an arrow down
+#   (the tip).
+# - iPhone User Guide, "Silence iPhone" (https://support.apple.com/guide/iphone/iph81c7fd7d1/ios): Silent mode can be
+#   turned on or off in Settings › Sounds & Haptics; Focus (with Do Not Disturb) silences calls too, as Android's Do Not
+#   Disturb does, whatever the slider says.
 # - A silenced phone doesn't ring at any volume: that's lesson 50 (uses: silent-mode; short line 4, question 2).
 # Translating: the steps name signs and places; take the Settings words from your language's Google, Samsung and
 #   Apple help pages.
@@ -23,7 +30,7 @@ status: published
 order: 394
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "95faf795b816", practice: "8f7f12f00b6f"}
+translatedFrom: {lang: lt, source: "532e3d3e1dec", practice: "8f7f12f00b6f"}
 title: Missing calls? Turn up the ringer
 summary: The phone rings too quietly, even after you pressed the volume button? The ringer has a volume slider of its own. You turn it up in half a minute.
 minutes: 2
@@ -36,7 +43,7 @@ platforms: [android, iphone]
 unverified: "The three dots of a Samsung's volume panel and its Sounds and vibration › Volume path come from Google's and Samsung's help; nobody has seen them on a real Samsung"
 short:
   - The volume button on the side changes the sound of what's playing. When nothing plays, on Android it changes music and video volume, not the ringer.
-  - On Android, press the volume button, then the three dots by the slider. Drag the slider with the bell up.
+  - On Android, press the volume button, then the three dots by the slider. Drag the slider with the bell all the way.
   - On iPhone, open “Settings” › “Sounds & Haptics” and drag the volume slider to the right.
   - The phone doesn't ring at all? Check that it isn't silenced.
 steps:
@@ -51,21 +58,21 @@ steps:
     kind: do
     only: [android]
     away: none
-    text: Press the volume button (1), then the three dots by the slider (2). All the volume sliders appear. Drag the slider with the bell (3) up.
+    text: Press the volume button (1), then the three dots (2). Several sliders appear. Drag the one with a bell (3) all the way.
     image:
       src: media/shared/ringer/ringer-android.svg
       alt: 'Two Android phones. 1: the button on the side, outlined. 2: under the slider, a button with three dots, outlined. On the other, four sliders; 3: the slider with the bell and an arrow up, outlined.'
-    tip: The slider disappeared while you were reading? Press the button again. Or open “Settings” › “Sound & vibration” (on a Samsung, “Sounds and vibration” › “Volume”).
+    tip: An arrow pointing down instead of three dots? Press it. The bell slider is grey and won't move? The phone may be silenced, so turn the sound back on first. The slider disappeared while you were reading? Press the button again, or open “Settings” › “Sound & vibration” (on a Samsung, “Sounds and vibration” › “Volume”).
   - title: Turn up the ringer
     kind: do
     only: [iphone]
     away: true
-    text: Open **Settings** and press **Sounds & Haptics**, the row with the speaker sign (1). Drag the volume slider (2) to the right.
+    text: Open **Settings** and press **Sounds & Haptics** (1). Silent Mode on at the top? Turn it off. Drag the volume slider (2) to the right.
     image:
       src: media/shared/ringer/ringer-iphone.svg
-      alt: 'Two iPhones. 1: in Settings, the row with a speaker sign, outlined. 2: on the next page, the volume slider between a small and a big speaker, outlined; under it, a switch that is on.'
+      alt: 'Two iPhones. 1: in Settings, the row with a speaker sign, outlined. 2: on the next page, the volume slider, outlined; above it, a grey switch that is off; under it, one that is on.'
       marked: [Sounds & Haptics]
       unmarked: {Settings: earlier}
     tip: Want the side buttons to change the ringer too? On the same page, under the slider, turn on “Change with Buttons”.
 ---
-You'll hear how loud it is the next time someone calls. The phone doesn't ring at all, even with the slider full? It may be silenced: turn the sound back on.
+You'll hear how loud it is the next time someone calls. The phone doesn't ring at all, even with the slider full? It may be silenced: turn the sound back on. Or Do Not Disturb is on (on an iPhone, Focus): turn it off.
