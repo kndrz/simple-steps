@@ -17,7 +17,7 @@ order: 334
 group: device
 reviewed: 2026-12-26
 unverified: "„Samsung“ ir „iPhone“ tvarkaraščio mygtukų žodžių lietuviškai niekas nematė tikrame telefone"
-title: Kad telefonas naktį tylėtų pats
+title: Nutildykite telefoną naktį automatiškai
 summary: Naktinės žinutės žadina, bet bijote praleisti skambutį iš artimųjų? Telefonas tylės pats, o jų skambučiai praeis.
 minutes: 4
 recipe: how-to
@@ -37,8 +37,8 @@ steps:
     text: Netrukdymo režimas naktį nutildo žinutes ir skambučius. Žmonės, kuriuos pasirinksite, vis tiek prisiskambins.
     example:
       call:
-        - them: Kodėl neatsiliepei? Skambinau vakar vėlai.
-        - me: Telefonas naktį tyli, bet tavo skambutis praeina. Gal skambinai kitu numeriu?
+        - them: Ar nepažadinau? Rašiau vakar vėlai.
+        - me: Ne. Telefonas naktį tyli pats, o tavo skambutis būtų praėjęs.
   - title: Atidarykite netrukdymo režimą
     kind: do
     only: [android]
@@ -65,7 +65,7 @@ steps:
     image:
       src: media/shared/dnd/dnd-people-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžta eilutė su žmogaus ženklu. 2 – kitame ekrane, po kontaktais su žvaigždutėmis, apibrėžtas įjungtas jungiklis.'
-    tip: Kas paskambins du kartus per 15 minučių, prisiskambins, net jei nėra sąraše.
+    tip: Žvaigždutę uždėsite „Kontaktuose“ – atidarykite žmogų ir paspauskite žvaigždutę. Kas paskambins du kartus per 15 minučių, prisiskambins ir be jos.
   - title: Atidarykite „Netrukdyti“
     kind: do
     only: [iphone]
@@ -75,14 +75,23 @@ steps:
       src: media/shared/dnd/dnd-open-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžta nustatymų eilutė su mėnulio ženklu. 2 – kitame ekrane apibrėžta pirmoji eilutė su mėnuliu.'
     tip: Nustatymuose nerandate? Viršuje paieškoje parašykite „Susitelkimas“.
-  - title: Pasirinkite žmones ir laiką
+  - title: Pasirinkite žmones
     kind: do
     only: [iphone]
     away: true
-    text: Paspauskite „Žmonės“ (1) ir pridėkite artimuosius, kurių skambučiai turi praeiti (2). Grįžkite, žemiau paspauskite pliusą prie tvarkaraščių ir nustatykite laiką, pavyzdžiui, 22:00–7:00.
+    text: Paspauskite „Žmonės“ (1) ir pridėkite artimuosius, kurių skambučiai turi praeiti (2).
     image:
       src: media/shared/dnd/dnd-people-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – apibrėžta eilutė su žmogaus ženklu. 2 – apibrėžtas kontaktų sąrašas.'
+      alt: 'Du „iPhone“ telefonai. 1 – apibrėžta eilutė su žmogaus ženklu. 2 – apibrėžtas pridėtų žmonių sąrašas.'
     tip: Kas paskambins du kartus per 3 minutes, prisiskambins, net jei nėra sąraše.
+  - title: Nustatykite laiką
+    kind: do
+    only: [iphone]
+    away: true
+    text: Grįžkite atgal. Žemiau, prie tvarkaraščių, paspauskite pliusą (1). Pasirinkite laiką ir nustatykite, pavyzdžiui, 22:00–7:00 (2).
+    image:
+      src: media/shared/dnd/dnd-time-iphone.svg
+      alt: 'Du „iPhone“ telefonai. 1 – apibrėžta eilutė su pliusu. 2 – apibrėžtas laikas 22:00 ir 7:00 su mėnuliu ir pažymėtomis dienomis.'
+    tip: Tvarkaraštis įsijungs tik tada, kai jo jungiklis įjungtas.
 ---
 Netrukdymo režimas netrukdo žadintuvui – jis suskambės kaip įprasta.

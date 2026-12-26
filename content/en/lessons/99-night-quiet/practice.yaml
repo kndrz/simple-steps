@@ -11,6 +11,9 @@ check:
       - text: I leave the sound on, even if I can't sleep.
         why: No need to put up with it. The phone can go quiet by itself.
   - question: You set Do Not Disturb from 22:00 to 7:00. Will your alarm ring in the morning?
+    image:
+      src: media/shared/dnd/dnd-time-android.svg
+      alt: 'A phone with a Do Not Disturb schedule from 22:00 to 7:00, a moon and the days ticked.'
     answers:
       - text: Yes, the alarm rings as usual.
         right: true

@@ -11,6 +11,9 @@ check:
       - text: Paliekau garsą, nors ir nemiegu.
         why: Nereikia kentėti. Telefonas gali tylėti pats.
   - question: Nustatėte netrukdymo režimą nuo 22 iki 7. Ar ryte suskambės žadintuvas?
+    image:
+      src: media/shared/dnd/dnd-time-android.svg
+      alt: 'Telefonas su netrukdymo tvarkaraščiu nuo 22:00 iki 7:00, mėnulis ir pažymėtos dienos.'
     answers:
       - text: Taip, žadintuvas skamba kaip įprasta.
         right: true

@@ -16,7 +16,7 @@ status: published
 order: 334
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "76ad9da0945d", practice: "9f9da99417bf"}
+translatedFrom: {lang: lt, source: "f59da974ca34", practice: "42b03920b7a3"}
 unverified: "Nobody has seen the Samsung and iPhone schedule keys in this language on a real phone"
 title: Let your phone go quiet at night by itself
 summary: Night-time messages wake you, but you don't want to miss a call from family? The phone goes quiet by itself, and their calls still ring.
@@ -38,8 +38,8 @@ steps:
     text: Do Not Disturb silences messages and calls at night. The people you choose can still get through.
     example:
       call:
-        - them: Why didn't you answer? I called late last night.
-        - me: My phone goes quiet at night, but your calls get through. Did you call from another number?
+        - them: Did I wake you? I texted late last night.
+        - me: No. My phone goes quiet at night by itself, but your call would have rung.
   - title: Open Do Not Disturb
     kind: do
     only: [android]
@@ -48,7 +48,7 @@ steps:
     image:
       src: media/shared/dnd/dnd-open-android.svg
       alt: 'Two Android phones. 1: the search box at the top, outlined. 2: on the next screen, the first line with a moon sign, outlined.'
-    tip: On a Google Pixel the line says “Do Not Disturb”; on a Samsung, “Do not disturb”.
+    tip: On newer Android phones it may be under “Modes”.
   - title: Set the time
     kind: do
     only: [android]
@@ -66,7 +66,7 @@ steps:
     image:
       src: media/shared/dnd/dnd-people-android.svg
       alt: 'Two Android phones. 1: the line with a person sign, outlined. 2: on the next screen, under contacts with stars, the switch turned on, outlined.'
-    tip: Anyone who calls twice within 15 minutes gets through, even if they're not on the list.
+    tip: To star someone, open them in Contacts and press the star. Anyone who calls twice within 15 minutes gets through anyway.
   - title: Open Do Not Disturb
     kind: do
     only: [iphone]
@@ -76,14 +76,23 @@ steps:
       src: media/shared/dnd/dnd-open-iphone.svg
       alt: 'Two iPhones. 1: the Settings line with a moon sign, outlined. 2: on the next screen, the first line with a moon, outlined.'
     tip: Can't find it in Settings? Type “Focus” in the search box at the top.
-  - title: Choose the people and the time
+  - title: Choose the people
     kind: do
     only: [iphone]
     away: true
-    text: Press “People” (1) and add the family whose calls should get through (2). Go back, press the plus by the schedules lower down, and set the time, for example 22:00–7:00.
+    text: Press “People” (1) and add the family whose calls should get through (2).
     image:
       src: media/shared/dnd/dnd-people-iphone.svg
-      alt: 'Two iPhones. 1: the line with a person sign, outlined. 2: the list of contacts, outlined.'
+      alt: 'Two iPhones. 1: the line with a person sign, outlined. 2: the list of people added, outlined.'
     tip: Anyone who calls twice within 3 minutes gets through, even if they're not on the list.
+  - title: Set the time
+    kind: do
+    only: [iphone]
+    away: true
+    text: Go back. Lower down, by the schedules, press the plus (1). Choose a time and set it, for example 22:00–7:00 (2).
+    image:
+      src: media/shared/dnd/dnd-time-iphone.svg
+      alt: 'Two iPhones. 1: the line with a plus, outlined. 2: the times 22:00 and 7:00 with a moon and the days ticked, outlined.'
+    tip: The schedule only works while its switch is on.
 ---
 Do Not Disturb doesn't silence your alarm: it rings as usual.
