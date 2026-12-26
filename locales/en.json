@@ -344,10 +344,13 @@
     "askOnPhone": "This step is done on your phone, so a screenshot of this computer won't help. Ask AI in words: copy this question.",
     "openAiOnPhone": "Open {name}, click the text box, press Ctrl and V (Mac: Cmd and V) and send the question. AI will ask what your phone shows.",
     "askTextOnPhone": "I am doing step “{step}” of the lesson “{lesson}” on my phone. Ask me what my phone's screen shows, then tell me what to press, one step at a time, in plain words.",
+    "askWords": "Copy this question.",
+    "openAiWords": "Open {name}, paste the question and send it. AI will ask what it needs to know.",
+    "askTextWords": "I am doing step “{step}” of the lesson “{lesson}”. Ask me what my screen shows, then tell me what to press, one step at a time, in plain words.",
+    "askTextWordsRead": "I am reading step “{step}” of the lesson “{lesson}”. Ask me what is unclear, then explain it in plain words.",
     "person": "Or ask a person",
     "inStep": "In this step",
-    "askAi": "Still not clear? Ask AI",
-    "askPerson": "Still not clear? Ask a person",
+    "notClear": "Still not clear?",
     "secret": "On this step your screen may show a password, a code or bank details. Don't take a picture of the screen, and don't send it to any AI app.",
     "secretPerson": "Ask someone you trust for help, best of all sitting next to you. Don't tell anyone your password or codes, not even them.",
     "askNoShot": "The screenshot will not work? AI can help without one. Copy this question.",
@@ -362,6 +365,11 @@
     "addOn": {
       "android": "Android: press the plus (+) next to the text box and choose the screenshot.",
       "iphone": "iPhone: press the plus (+) next to the text box and choose the screenshot.",
+      "computer": "On a computer: click the text box and press Ctrl and V (Mac: Cmd and V)."
+    },
+    "pasteOn": {
+      "android": "Android: hold your finger on the text box and press Paste.",
+      "iphone": "iPhone: hold your finger on the text box and press Paste.",
       "computer": "On a computer: click the text box and press Ctrl and V (Mac: Cmd and V)."
     }
   },

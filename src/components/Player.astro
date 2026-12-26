@@ -33,9 +33,9 @@ import WayBack from './WayBack.astro';
 import WayBackHow from './WayBackHow.astro';
 import ZoomDialog from './ZoomDialog.astro';
 import { comeBackStep, wayBackLines } from '../lib/come-back';
-import { askKey, backWay, isSensitive } from '../lib/stuck';
+import { askKey, backWay, isSensitive, wordsKey } from '../lib/stuck';
 import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLink, stepForWay } from '../lib/open-link';
-import { fill, isDetourTarget, practiceFor, renderInline, renderMarkdown, type LocalizedLesson, wayBackPictures } from '../lib/content';
+import { beforeScreenshot, fill, isDetourTarget, practiceFor, renderInline, renderMarkdown, type LocalizedLesson, wayBackPictures } from '../lib/content';
 import { makeT, stepTabTitle } from '../lib/i18n';
 import { hasTick, ticksOf } from '../lib/schema';
 import { COMPUTERS } from '../lib/progress/devices';
@@ -66,6 +66,8 @@ const before = list[position - 2];
 const after = list[position];
 /** A lesson another lesson's step or "Stuck?" sends learners to (`detour:`, askAi): on a detour its last key goes back. */
 const detourTarget = after === undefined && (await isDetourTarget(lang, lesson.slug));
+/** A lesson before the screenshot lesson: "Stuck?" asks the AI in words (src/components/HelpPanel.astro). */
+const wordsFirst = await beforeScreenshot(lang, lesson.slug);
 const back = before === undefined ? here() : here(before);
 /** After the last step: the lesson's short test, when it has one (src/components/CheckYourself.astro), then the end page. */
 const hasCheck = Boolean((await practiceFor(lesson))?.check?.length);
@@ -428,6 +430,7 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
     stepHelp={extra.length > 0}
     sensitive={isSensitive(lesson.data, step)}
     phoneAsk={phoneTask && step.kind === 'do' && !practice ? t('help.askTextOnPhone', { lesson: f(lesson.data.title), step: f(step.title) }) : undefined}
+    wordsAsk={wordsFirst ? t(wordsKey(step.kind), { lesson: f(lesson.data.title), step: f(step.title) }) : undefined}
     labelLang={labelLang}
   >
   {

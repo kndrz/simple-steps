@@ -103,8 +103,9 @@ export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay =
   // Its <details> may already be a key opening a sheet (src/scripts/explain.ts), with the same class and mark.
   for (const how of root.querySelectorAll<HTMLElement>('.way-back-how[data-phone-task]')) how.hidden = path === 'computer';
   // "Stuck?" on such a task (walkthrough round 17, lesson 24): the screen to show the AI is the
-  // phone's, which a computer cannot photograph, so a computer asks the AI in words; a phone keeps
-  // the screenshot, and so does an iPad, which does the task itself (`path`) (src/components/HelpPanel.astro).
+  // phone's, which a computer cannot photograph, so a computer asks the AI in words about the phone
+  // (`words`); a phone keeps its own route (`here`: the screenshot, or before the screenshot lesson
+  // the question in words), and so does an iPad, which does the task itself (`path`) (src/components/HelpPanel.astro).
   for (const route of root.querySelectorAll<HTMLElement>('[data-help-way]')) {
     route.hidden = (route.dataset.helpWay === 'words') !== (path === 'computer');
   }

@@ -1790,7 +1790,8 @@ main:has(> .player) {
   font-size: var(--t-read);
 }
 .help-shot-how,
-.help-add-how {
+.help-add-how,
+.help-paste-how {
   color: var(--ink);
 }
 /* No screenshot on a step whose screen holds a secret: why, then who to ask, before the person's keys. */

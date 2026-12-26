@@ -25,7 +25,7 @@ import DeviceWait from './DeviceWait.astro';
 import HelpPanel from './HelpPanel.astro';
 import Stones from './Stones.astro';
 import Base from '../layouts/Base.astro';
-import { fill, type LocalizedLesson } from '../lib/content';
+import { beforeScreenshot, fill, type LocalizedLesson } from '../lib/content';
 import { makeT, stepTabTitle } from '../lib/i18n';
 import { lessonsAt, localeHref } from '../lib/urls';
 
@@ -45,6 +45,8 @@ const t = makeT(lang);
 const title = fill(lesson.data.title, lesson.lang, lesson.source);
 const tabTitle = place ? stepTabTitle(lang, place, title) : `${t('devices.title')} (${title})`;
 const labelLang = lesson.fallback ? lang : undefined;
+/** A lesson before the screenshot lesson: "Stuck?" asks the AI in words (src/components/HelpPanel.astro). */
+const wordsFirst = place !== undefined && (await beforeScreenshot(lang, lesson.slug));
 ---
 {
   place ? (
@@ -92,6 +94,7 @@ const labelLang = lesson.fallback ? lang : undefined;
         position={place.n}
         title={t('devices.title')}
         ask={t('help.askText', { lesson: title, step: t('devices.title') })}
+        wordsAsk={wordsFirst ? t('help.askTextWords', { lesson: title, step: t('devices.title') }) : undefined}
         sensitive={lesson.data.sensitive ?? false}
         labelLang={labelLang}
       />
