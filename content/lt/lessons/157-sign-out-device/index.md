@@ -27,6 +27,7 @@ short:
   - Kitame įrenginyje atidarykite „Google“ paskyros įrenginių sąrašą ir prisijunkite.
   - Paspauskite seną ar pamestą telefoną, tada „Atsijungti“.
   - Kelios eilutės tuo pačiu vardu? Atjunkite visas.
+  - Pametėte? Pirma pabandykite jį rasti.
   - Telefoną pavogė? Pakeiskite ir slaptažodį.
 steps:
   - title: Kodėl atjungti
@@ -38,7 +39,7 @@ steps:
         why: Tinka. Naujas savininkas jūsų laiškų nematys.
         good: true
       - text: Pametu telefoną ir laukiu, gal atsiras
-        why: Rizikinga. Kol laukiate, rastojas gali skaityti jūsų paštą. Atjunkite dabar.
+        why: Rizikinga. Pirma pabandykite jį rasti, o neradę atjunkite.
         good: false
   - title: Atjunkite telefoną
     kind: do
@@ -50,6 +51,6 @@ steps:
       src: media/shared/devices/devices-signout.svg
       alt: 'Du telefonai su paskyros puslapiu. 1 – įrenginių sąraše apibrėžta eilutė su telefono ženklu. 2 – įrenginio puslapyje apibrėžtas mėlynas mygtukas.'
       marked: [Atsijungti]
-    tip: Kelios eilutės tuo pačiu telefono vardu? Atjunkite visas. Sąraše matote įrenginį, kurio nepažįstate? Atjunkite ir jį, tada pakeiskite slaptažodį.
+    tip: Prašo patvirtinti pamestame telefone? Pasirinkite kitą būdą, pavyzdžiui, SMS. Kelios eilutės tuo pačiu telefono vardu? Atjunkite visas. Sąraše matote įrenginį, kurio nepažįstate? Atjunkite ir jį, tada pakeiskite slaptažodį.
 ---
-Telefoną pavogė? Pakeiskite ir „Google“ slaptažodį, kaip pamokoje „Saugūs slaptažodžiai“. Pamestą telefoną dar galima rasti ar ištrinti – tai rodo pamoka „Pasiruoškite rasti pamestą telefoną“.
+Pamestą telefoną pirma pabandykite rasti ar ištrinti – tai rodo pamoka „Pasiruoškite rasti pamestą telefoną“. Atjunkite po to: atjungto „Android“ telefono paieška nebematys. Telefoną pavogė? Pakeiskite ir „Google“ slaptažodį – sugalvokite naują, kaip pamokoje „Saugūs slaptažodžiai“.

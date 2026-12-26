@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/devices/devices-signout.svg).
 id: 157-sign-out-device
 status: published
-translatedFrom: {lang: lt, source: "0484ed0e3941", practice: "1c682ae67dc8"}
+translatedFrom: {lang: lt, source: "30258a27bc7b", practice: "1c682ae67dc8"}
 order: 397
 group: safe
 reviewed: 2026-12-26
@@ -28,6 +28,7 @@ short:
   - On another device, open your Google account’s list of devices and sign in.
   - Press the old or lost phone, then “Sign out”.
   - Several lines with the same name? Sign out of all of them.
+  - Lost it? Try to find it first.
   - Phone stolen? Change your password too.
 steps:
   - title: Why sign it out
@@ -39,7 +40,7 @@ steps:
         why: Fine. The new owner won’t see your emails.
         good: true
       - text: I lose the phone and wait; it may turn up
-        why: Risky. While you wait, whoever found it can read your email. Sign it out now.
+        why: Risky. Try to find it first, and if you can’t, sign it out.
         good: false
   - title: Sign the phone out
     kind: do
@@ -51,6 +52,6 @@ steps:
       src: media/shared/devices/devices-signout.svg
       alt: 'Two phones with the account page. 1, in the list of devices, a line with a phone sign is outlined. 2, on the device’s page, a blue button is outlined.'
       marked: [Sign out]
-    tip: Several lines with the same phone name? Sign out of all of them. See a device you don’t know? Sign it out too, then change your password.
+    tip: Asked to confirm on the lost phone? Choose another way, for example a text message. Several lines with the same phone name? Sign out of all of them. See a device you don’t know? Sign it out too, then change your password.
 ---
-Phone stolen? Change your Google password too, as in the lesson “Safe passwords”. A lost phone can still be found or erased; the lesson “Get ready to find a lost phone” shows how.
+Try to find or erase a lost phone first; the lesson “Get ready to find a lost phone” shows how. Sign it out after that: once signed out, an Android phone can’t be found. Phone stolen? Change your Google password too; make up a new one as in the lesson “Safe passwords”.
