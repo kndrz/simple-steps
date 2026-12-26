@@ -3,7 +3,7 @@
 check:
   - question: On a bus, you want to watch a short video but have no earphones. What do you do?
     answers:
-      - text: I turn on subtitles and mute the sound.
+      - text: I turn on subtitles, sound off.
         right: true
         why: You'll understand without sound and bother no one.
       - text: I play it out loud; the trip is short.
@@ -12,7 +12,7 @@ check:
         why: No need. Subtitles work right now.
   - question: A video is in Japanese, and so are its subtitles. How do you read them?
     answers:
-      - text: The gear, **Subtitles/CC**, auto-translate.
+      - text: I turn on auto-translate.
         right: true
         why: YouTube translates the subtitles into the language you pick.
       - text: I photograph the screen and translate the photo.

@@ -4,8 +4,8 @@ status: published
 order: 376
 group: services
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "5ee778d5b0d5", practice: "2099060852e0"}
-unverified: "No one has seen YouTube's auto-translate line on a real screen in this language; the phone steps come from the English help"
+translatedFrom: {lang: lt, source: "01598b76651a", practice: "edf3d99e6827"}
+unverified: "No one has seen YouTube's auto-translate line or “Options” on a real screen in this language; the phone steps come from the English help"
 title: Turn on subtitles on a video
 summary: Noise, a quiet room or another language? Turn on subtitles; YouTube can translate them too.
 minutes: 3
@@ -50,13 +50,14 @@ steps:
       alt: 'A video in the browser. 1: a rectangle with two letters C at the bottom right of the picture outlined.'
     tip: No sign? This video has no subtitles.
   - title: Translate the subtitles
-    kind: read
+    kind: do
+    away: true
     text: |
-      Subtitles in another language? Press the gear (1), then **Subtitles/CC** (2). Choose auto-translate and your language.
+      Subtitles in another language? Press the gear (1), then **Subtitles/CC** (2), auto-translate and your language.
     image:
       src: media/shared/subtitles/cc-translate.svg
       alt: 'A video in the browser. 1: the gear at the bottom right outlined. 2: one line of the menu that opened, outlined.'
       marked: [Subtitles/CC]
-    tip: On a phone, the gear is at the top right of the picture.
+    tip: On a phone, the gear is at the top right of the picture. No such video at hand? Just see where this line is.
 ---
 Auto-translate isn't always accurate, but you'll get the gist. You change the size and colour of the subtitles in the same place: the gear, **Subtitles/CC**, then “Options”.

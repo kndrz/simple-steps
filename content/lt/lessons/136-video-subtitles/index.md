@@ -14,7 +14,7 @@ status: published
 order: 376
 group: services
 reviewed: 2026-12-26
-unverified: "„YouTube“ automatinio vertimo eilutės lietuviškai niekas nematė; telefono žingsniai – iš angliškos pagalbos"
+unverified: "„YouTube“ automatinio vertimo eilutės ir „Parinktys“ lietuviškai niekas nematė; telefono žingsniai – iš angliškos pagalbos"
 title: Įjunkite subtitrus vaizdo įraše
 summary: Triukšmas, tylus kambarys ar kita kalba? Įjunkite subtitrus – „YouTube“ juos gali ir išversti.
 minutes: 3
@@ -59,13 +59,14 @@ steps:
       alt: 'Naršyklėje vaizdo įrašas. 1 – vaizdo apačioje dešinėje apibrėžtas stačiakampis su dviem C raidėmis.'
     tip: Ženklo nėra? Šis vaizdo įrašas be subtitrų.
   - title: Išverskite subtitrus
-    kind: read
+    kind: do
+    away: true
     text: |
-      Subtitrai kita kalba? Paspauskite krumpliaratį (1), tada **Subtitrai** (2). Pasirinkite automatinį vertimą ir lietuvių kalbą.
+      Subtitrai kita kalba? Paspauskite krumpliaratį (1), tada **Subtitrai** (2), automatinį vertimą ir lietuvių kalbą.
     image:
       src: media/shared/subtitles/cc-translate.svg
       alt: 'Naršyklėje vaizdo įrašas. 1 – apačioje dešinėje apibrėžtas krumpliaratis. 2 – atsidariusiame meniu apibrėžta viena eilutė.'
       marked: [Subtitrai]
-    tip: Telefone krumpliaratis – vaizdo viršuje dešinėje.
+    tip: Telefone krumpliaratis – vaizdo viršuje dešinėje. Neturite tokio vaizdo įrašo? Tiesiog pažiūrėkite, kur ši eilutė.
 ---
 Automatinis vertimas ne visada tikslus, bet esmę suprasite. Subtitrų dydį ir spalvą pakeisite ten pat – krumpliaratis, **Subtitrai**, tada „Parinktys“.

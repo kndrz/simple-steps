@@ -3,7 +3,7 @@
 check:
   - question: Autobuse norite pažiūrėti trumpą vaizdo įrašą, bet ausinių neturite. Ką darote?
     answers:
-      - text: Įjungiu subtitrus ir išjungiu garsą.
+      - text: Įjungiu subtitrus be garso.
         right: true
         why: Suprasite be garso ir niekam netrukdysite.
       - text: Paleidžiu garsiai – kelionė trumpa.
@@ -12,7 +12,7 @@ check:
         why: Nebūtina. Subtitrai tinka ir dabar.
   - question: Vaizdo įrašas japoniškai, subtitrai irgi japoniški. Kaip juos perskaityti?
     answers:
-      - text: Krumpliaratis, **Subtitrai**, automatinis vertimas.
+      - text: Įjungiu automatinį vertimą.
         right: true
         why: „YouTube“ išvers subtitrus į pasirinktą kalbą.
       - text: Fotografuoju ekraną ir verčiu nuotrauką.
