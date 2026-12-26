@@ -1,0 +1,30 @@
+# Check yourself for lesson 112 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A colleague asks to use your computer to check the weather. It asks for the PIN. What do you do?
+    answers:
+      - text: I type the PIN and hand it over.
+        right: true
+        why: That way the PIN stays yours.
+      - text: I tell my colleague the PIN, we're friends.
+        why: Better not. Type it yourself.
+      - text: I turn the PIN off for good.
+        why: No need. Then anyone can open the computer.
+  - question: Which PIN should you choose?
+    answers:
+      - text: One that's hard to guess.
+        right: true
+        why: A birth year or 1234 is the first thing someone tries.
+      - text: 1234, so I don't forget it.
+        why: It's the first one people try. Choose another.
+      - text: My birth year.
+        why: It's easy to find out. Choose another.
+  - question: You turned on a password. When does the computer ask for it?
+    answers:
+      - text: When I turn it on or wake it.
+        right: true
+        why: And when you lock it (lesson 111).
+      - text: Only once a month, no more often.
+        why: No. Every time you open it.
+      - text: Only when I sign in to my bank's website.
+        why: No. The bank has its own sign-in.

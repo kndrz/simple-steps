@@ -7,10 +7,10 @@ check:
         why: Dozės spėti negalima. Padidinkite tekstą kamera ir perskaitykite.
       - text: Atidarau kamerą ir pirštais padidinu tekstą.
         right: true
-        why: Kamera padidina raides, ir dozę perskaitote patys. Vis tiek neaišku? Paklauskite vaistininko.
+        why: Kamera padidina raides – dozę perskaitote patys. Vis tiek neaišku? Paklauskite vaistininko.
       - text: Laukiu, kol kas nors ateis ir perskaitys.
         why: Laukti nereikia – kamera padidins tekstą dabar. O jei vis tiek neaišku, paklauskite vaistininko.
-  - question: Priartinus raidės susilieja. Ką darote?
+  - question: Priartinus tekstą, raidės susilieja. Ką darote?
     answers:
       - text: Kišu telefoną dar arčiau prie teksto.
         why: Iš per arti kamera nesufokusuoja. Atitraukite telefoną šiek tiek toliau.
@@ -18,8 +18,8 @@ check:
         why: Ekrano šviesumas vaizdo neparyškina. Atitraukite telefoną ir paspauskite ekraną ant teksto.
       - text: Atitraukiu telefoną ir paspaudžiu ekraną ant teksto.
         right: true
-        why: Taip kamera sufokusuoja tekstą, ir jis tampa ryškus.
-  - question: Rankos dreba, ir padidintas tekstas šokinėja. Ką darote?
+        why: Taip kamera sufokusuoja tekstą – jis tampa ryškus.
+  - question: Rankos dreba, todėl padidintas tekstas šokinėja. Ką darote?
     answers:
       - text: Nufotografuoju ir padidinu nuotrauką.
         right: true
