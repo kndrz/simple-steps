@@ -19,12 +19,12 @@ check:
         why: Ne. Ieškokite naujo aplanko šalia ZIP.
       - text: Kompiuterio darbalaukyje, apačioje.
         why: Ne, aplankas atsiranda ten, kur ZIP failas.
-  - question: Užpildėte formą, atidarytą tiesiai iš ZIP, o pakeitimų nėra. Kodėl?
+  - question: Gavote laišką iš nepažįstamo siuntėjo su ZIP „Sąskaita“, kurio nelaukėte. Ką darote?
     answers:
-      - text: ZIP nebuvo išskleistas.
+      - text: Atidarau – gal tikrai esu skolingas.
+        why: Taip dažnai atkeliauja virusai. Neatidarykite.
+      - text: Neatidarau ir ištrinu laišką.
         right: true
-        why: Išskleiskite ZIP ir pildykite formą iš naujo aplanko.
-      - text: Forma sugadinta ir jos niekas neužpildys.
-        why: Ne. Išskleiskite ZIP ir pildykite iš aplanko.
-      - text: Reikia brangesnės programos formoms.
-        why: Nereikia. Pirma išskleiskite ZIP.
+        why: Nelauktas ZIP iš nepažįstamo – dažnas sukčių būdas.
+      - text: Išskleidžiu ir pažiūriu, kas viduje, tada nuspręsiu.
+        why: Išskleidus virusas gali pasileisti. Ištrinkite laišką.

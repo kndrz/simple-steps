@@ -19,12 +19,12 @@ check:
         why: No. Look for a new folder next to the ZIP.
       - text: On the computer's desktop, at the bottom.
         why: No, the folder appears where the ZIP file is.
-  - question: You filled in a form opened straight from the ZIP, and the changes are gone. Why?
+  - question: An email from someone you don't know has a ZIP called “Invoice”. You weren't expecting it. What do you do?
     answers:
-      - text: The ZIP wasn't extracted.
+      - text: I open it; maybe I owe money.
+        why: This is how viruses often arrive. Don't open it.
+      - text: I don't open it; I delete the email.
         right: true
-        why: Extract the ZIP and fill in the form from the new folder.
-      - text: The form is broken and no one can fill it in.
-        why: No. Extract the ZIP and fill it in from the folder.
-      - text: Forms need a more expensive program.
-        why: No need. Extract the ZIP first.
+        why: An unexpected ZIP from a stranger is a common scam.
+      - text: I extract it and look inside, then I decide.
+        why: Extracting it can start a virus. Delete the email.

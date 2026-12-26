@@ -34,6 +34,7 @@ steps:
     kind: read
     text: |
       Įstaiga atsiuntė ZIP su dviem formomis. Reikia jas užpildyti.
+    tip: ZIP iš nepažįstamo siuntėjo ar laiško, kurio nelaukėte, neatidarykite – juose dažnai slepiasi virusai. Kaip atpažinti apgaulę, rodo 4 pamoka.
     compare:
       - text: Atidaryti formą tiesiai iš ZIP
         why: Atsidarys, bet pakeitimai gali neišsisaugoti.
@@ -48,7 +49,7 @@ steps:
     text: Raskite ZIP failą (1) – geltoną aplanką su užtrauktuku. Spustelėkite jį dešiniuoju pelės mygtuku ir pasirinkite **Išskleisti viską** (2). Lange patvirtinkite apačioje esančiu mygtuku. Naujas aplankas atsidarys pats.
     image:
       src: media/shared/zip/zip-windows.svg
-      alt: 'Failų langas. 1 – apibrėžtas geltonas aplankas su užtrauktuku. 2 – iššokusiame meniu apibrėžta viena eilutė.'
+      alt: 'Failų langas. 1 – apibrėžtas geltonas aplankas su užtrauktuku. 2 – iššokusiame meniu apibrėžta antroji eilutė.'
       marked: [Išskleisti viską]
     tip: Atsisiųstus failus rasite aplanke „Atsisiuntimai“ – 53 pamoka parodo, kaip.
   - title: Išskleiskite ZIP
@@ -73,7 +74,7 @@ steps:
   - title: Atidarykite failą iš naujo aplanko
     kind: do
     away: true
-    text: Dukart spustelėkite naują aplanką (1), tada failą jame. Jį galite pildyti ir išsaugoti.
+    text: Atidarykite naują aplanką (1) – „Windows“ jį atidaro pati. Dukart spustelėkite failą jame. Jį galite pildyti ir išsaugoti.
     image:
       src: media/shared/zip/zip-open.svg
       alt: 'Failų langas. 1 – apibrėžtas paprastas geltonas aplankas.'

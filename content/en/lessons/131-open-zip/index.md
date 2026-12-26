@@ -4,7 +4,7 @@ status: published
 order: 371
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "916737e22a87", practice: "4eff3bb0e821"}
+translatedFrom: {lang: lt, source: "19dcd025b584", practice: "03908ce90e63"}
 title: Open a ZIP file on a computer
 summary: Downloaded a ZIP file? Extract it into a folder, and then you can open, fill in and save the files.
 minutes: 3
@@ -23,6 +23,7 @@ steps:
     kind: read
     text: |
       An office sent a ZIP with two forms. You need to fill them in.
+    tip: "Don't open a ZIP from someone you don't know or an email you didn't expect: they often hide viruses. Lesson 4 shows how to spot a scam."
     compare:
       - text: Open a form straight from the ZIP
         why: It opens, but your changes may not be saved.
@@ -37,7 +38,7 @@ steps:
     text: Find the ZIP file (1), a yellow folder with a zipper. Right-click it and choose **Extract All** (2). In the window, confirm with the key at the bottom. The new folder opens by itself.
     image:
       src: media/shared/zip/zip-windows.svg
-      alt: 'A file window. 1: the yellow folder with a zipper outlined. 2: a line of the menu that popped up, outlined.'
+      alt: 'A file window. 1: the yellow folder with a zipper outlined. 2: the second line of the menu that popped up, outlined.'
       marked: [Extract All]
     tip: Your downloads are in the Downloads folder. Lesson 53 shows how to find it.
   - title: Extract the ZIP
@@ -62,7 +63,7 @@ steps:
   - title: Open a file from the new folder
     kind: do
     away: true
-    text: Double-click the new folder (1), then a file in it. You can fill it in and save it.
+    text: Open the new folder (1); Windows opens it for you. Double-click a file in it. You can fill it in and save it.
     image:
       src: media/shared/zip/zip-open.svg
       alt: 'A file window. 1: a plain yellow folder outlined.'
