@@ -21,7 +21,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/airplane/).
 id: 124-airplane-mode
 status: published
-translatedFrom: {lang: lt, source: "286bc353a82c", practice: "8a1759f7ce65"}
+translatedFrom: {lang: lt, source: "8db31d8c146c", practice: "8a1759f7ce65"}
 order: 364
 group: device
 reviewed: 2026-12-26
@@ -36,7 +36,7 @@ skills: {airplane-mode: Turn airplane mode on and off}
 platforms: [android, iphone]
 short:
   - 'Android: swipe down from the top of the screen (on a Samsung, from the top-right corner) and press **Airplane mode**.'
-  - 'iPhone: swipe down from the top-right corner and press the button with a plane.'
+  - 'iPhone: swipe down from the top-right corner and press the button with a plane. With a round button at the bottom, swipe up from the bottom.'
   - While it's on, a plane shows at the top of the screen, and calls and mobile internet don't work.
   - After landing, press the same button again, and the connection comes back.
 steps:
@@ -46,10 +46,10 @@ steps:
       The crew asks you to switch on flight mode. On a phone it's called airplane mode.
     compare:
       - text: Silence the phone
-        why: The phone goes quiet but stays connected. That's not what the crew asked for.
+        why: The phone goes quiet but stays connected.
         good: false
       - text: Switch the phone off completely
-        why: No connection, but no photos, book or downloaded film either.
+        why: No connection, but no photos or films either.
         good: false
       - text: Switch on airplane mode
         why: That works. Calls and the internet go off, and everything else keeps working.
@@ -59,7 +59,7 @@ steps:
     only: [android]
     away: none
     text: |
-      Swipe down from the top of the screen (1) and press **Airplane mode** (2). A plane appears at the top (3). Press it again: the plane goes, and you can continue.
+      Swipe down from the top (1) and press **Airplane mode** (2): a plane appears (3). Press the button again and swipe up to hide the buttons. When the signal is back, press “Continue”.
 
       On a Samsung, swipe from the top-right corner.
     image:
@@ -71,16 +71,16 @@ steps:
     kind: do
     only: [iphone]
     away: none
-    text: 'Swipe down from the top-right corner of the screen (1). Press the button with a plane (2): it lights up, and a plane appears at the top (3). Press it again: the plane goes, and you can continue.'
+    text: 'Swipe down from the top-right corner (1). Press the button with a plane (2): a plane appears (3). Press the button again and swipe up from the middle to close Control Center. When the signal is back, press “Continue”.'
     image:
       src: media/shared/airplane/airplane-iphone.svg
       alt: 'iPhone Control Center. 1: an arrow down from the top-right corner. 2: the orange button with a plane, outlined. On the right, the top of the screen enlarged; 3: the plane by the battery, outlined.'
       marked: [button with a plane]
-    tip: An iPhone with a round button at the bottom? Swipe up from the bottom of the screen. The button is called “Airplane Mode”.
+    tip: An iPhone with a round button at the bottom? Swipe up from the bottom to open Control Center, and press the round button to close it. The plane button is called “Airplane Mode”.
   - title: Check that it's off
     kind: do
     away: none
-    text: 'Look at the top of the screen (1). There should be no plane: you see the signal bars again instead. Check this after landing too.'
+    text: 'Look at the top of the screen (1). There should be no plane: you see the signal bars instead. Check this after landing too.'
     image:
       src: media/shared/airplane/airplane-check.svg
       alt: 'The top of a phone screen, enlarged. 1: the signal bars and the Wi-Fi sign, outlined; no plane. Next to it, a green tick.'
