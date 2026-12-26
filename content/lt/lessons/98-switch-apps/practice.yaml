@@ -26,5 +26,5 @@ check:
       - text: Ne, tik tą, kuri užstrigo.
         right: true
         why: Atidarytos programėlės nekenkia. Uždarykite tik nereaguojančią.
-      - text: Taip, kitaip išeis visas internetas.
-        why: Ne. Atidaryta programėlė internetu nesinaudoja be reikalo.
+      - text: Taip, kitaip jos sunaudos mobiliuosius duomenis.
+        why: Ne. Telefonas pats sustabdo programėles, kurių nenaudojate.

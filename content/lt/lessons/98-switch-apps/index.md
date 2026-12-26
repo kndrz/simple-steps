@@ -34,6 +34,7 @@ steps:
   - title: Atidarykite programėlių sąrašą
     kind: do
     only: [android]
+    away: true
     text: |
       Iš ekrano apačios braukite aukštyn, palaikykite ir atleiskite (1). Braukite į šonus ir paspauskite programėlę, į kurią norite grįžti (2).
 
@@ -45,6 +46,7 @@ steps:
   - title: Atidarykite programėlių sąrašą
     kind: do
     only: [iphone]
+    away: true
     text: |
       Iš ekrano apačios braukite aukštyn ir sustokite viduryje (1). Braukite į šonus ir paspauskite programėlę, į kurią norite grįžti (2).
 
@@ -55,6 +57,7 @@ steps:
     tip: Atsidarė pradžios ekranas? Braukėte per greitai. Bandykite dar kartą ir sustokite viduryje.
   - title: Uždarykite užstrigusią programėlę
     kind: do
+    away: true
     text: Programėlė nebereaguoja? Atidarykite sąrašą ir braukite jos kortelę aukštyn (1). Tada atidarykite ją iš naujo.
     image:
       src: media/shared/apps/apps-close.svg

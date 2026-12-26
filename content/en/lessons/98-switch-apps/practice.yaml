@@ -26,5 +26,5 @@ check:
       - text: No, only one that's stuck.
         right: true
         why: Open apps do no harm. Close only one that doesn't respond.
-      - text: Yes, or it uses up all the internet.
-        why: No. An open app doesn't use the internet for nothing.
+      - text: Yes, or they use up my mobile data.
+        why: No. The phone stops the apps you aren't using by itself.

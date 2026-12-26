@@ -15,7 +15,7 @@ status: published
 order: 333
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "1825d65de1c4", practice: "794645c9658b"}
+translatedFrom: {lang: lt, source: "1e83299003d2", practice: "eead8b484bca"}
 title: Go back to another open app
 summary: Opened your messages and the lesson's gone? It isn't closed. Find it in the list of open apps and get back with one press.
 minutes: 3
@@ -36,6 +36,7 @@ steps:
   - title: Open the list of apps
     kind: do
     only: [android]
+    away: true
     text: |
       Swipe up from the bottom of the screen, hold, then let go (1). Swipe sideways and press the app you want to go back to (2).
 
@@ -47,6 +48,7 @@ steps:
   - title: Open the list of apps
     kind: do
     only: [iphone]
+    away: true
     text: |
       Swipe up from the bottom of the screen and stop in the middle (1). Swipe sideways and press the app you want to go back to (2).
 
@@ -57,6 +59,7 @@ steps:
     tip: The Home Screen opened? You swiped too fast. Try again and stop in the middle.
   - title: Close an app that's stuck
     kind: do
+    away: true
     text: An app doesn't respond? Open the list and swipe its card up (1). Then open the app again.
     image:
       src: media/shared/apps/apps-close.svg
