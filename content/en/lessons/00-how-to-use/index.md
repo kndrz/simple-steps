@@ -49,9 +49,9 @@ steps:
   - title: The circles show where you are
     kind: read
     text: |
-      The circles at the top are the lesson's steps. The yellow one is the step you are on. The green ones are done. The grey ones are not done yet.
+      The circles at the top are the lesson's steps. The big yellow one is the step you are on. The green ones, with a tick, are done. The grey ones are not done yet.
 
-      Done with a step? Press **Continue**: its circle turns green.
+      Done with a step? Press **Continue**: its circle turns green and gets a tick.
   - title: Make the picture bigger
     kind: do
     text: |

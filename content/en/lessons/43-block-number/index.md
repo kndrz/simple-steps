@@ -83,7 +83,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      The phone asks once more. Press the red **Block Contact** (1). The red line at the bottom turns blue.
+      The phone asks once more. Press the red **Block Contact** (1). The red line at the bottom turns blue and now offers to unblock.
 
       Blocked the wrong number? Press that blue line: it unblocks.
     image:
