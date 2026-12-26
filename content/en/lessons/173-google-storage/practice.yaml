@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 173 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:.
+check:
+  - question: A friend says your email bounced back. Google says your storage is full. What’s going on?
+    answers:
+      - text: With full storage, emails don’t arrive.
+        right: true
+        why: Free up space, and mail works again.
+      - text: The friend blocked you and wants no more emails.
+        why: No. Full storage is the cause; emails go back to the sender.
+      - text: Gmail is broken for everyone in the whole world.
+        why: No. Free up space in your own account.
+  - question: The manager offers to delete 3,000 photos. You have them nowhere else. What do you do?
+    answers:
+      - text: I delete them all; I need the space.
+        why: They vanish for good, from the phone too. Download them first.
+      - text: I download them first.
+        right: true
+        why: Then you have a copy and can delete.
+      - text: Nothing; let the mail stop working.
+        why: You’d be left without emails. Start with the bin and big attachments.
+  - question: You deleted many files, but the storage still shows full. Why?
+    answers:
+      - text: The delete failed.
+        why: Most likely it worked. The space updates within two or three days.
+      - text: The space doesn’t update at once.
+        right: true
+        why: Wait a day or two; the number goes down.
+      - text: You must definitely buy more space.
+        why: Not necessarily. First wait for the space to update.

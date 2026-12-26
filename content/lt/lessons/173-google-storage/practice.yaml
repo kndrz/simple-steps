@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 173 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite žodžius,
+# palikite atsakymų tvarką ir right:.
+check:
+  - question: Draugas sako, kad jūsų laiškas jam grįžo atgal. „Google“ rašo, kad saugykla pilna. Kas vyksta?
+    answers:
+      - text: Pilnoje saugykloje laiškai nebeateina.
+        right: true
+        why: Atlaisvinkite vietos, ir paštas vėl veiks.
+      - text: Draugas jus užblokavo ir laiškų nebenori.
+        why: Ne. Kaltas pilnas paštas – laiškai grįžta siuntėjui.
+      - text: „Gmail“ sugedo visiems žmonėms pasaulyje.
+        why: Ne. Atlaisvinkite vietos savo paskyroje.
+  - question: Tvarkyklė siūlo ištrinti 3 000 nuotraukų. Kitur jų neturite. Ką darote?
+    answers:
+      - text: Ištrinu visas – vietos reikia.
+        why: Jos dings visam laikui ir iš telefono. Pirma atsisiųskite.
+      - text: Pirma jas atsisiunčiu.
+        right: true
+        why: Tada turėsite kopiją ir galėsite trinti.
+      - text: Nieko – tegul paštas neveikia.
+        why: Liksite be laiškų. Pradėkite nuo šiukšlių ir didelių priedų.
+  - question: Ištrynėte daug failų, bet saugykla vis dar rodo pilna. Kodėl?
+    answers:
+      - text: Ištrynimas nepavyko.
+        why: Greičiausiai pavyko. Vieta atsinaujina per dvi tris dienas.
+      - text: Vieta atsinaujina ne iš karto.
+        right: true
+        why: Palaukite dieną kitą – skaičius sumažės.
+      - text: Reikia būtinai pirkti daugiau vietos.
+        why: Nebūtinai. Pirmiau palaukite, kol vieta atsinaujins.
