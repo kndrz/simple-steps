@@ -70,8 +70,10 @@ too), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-l
 4. **Test**: `check:` in practice.yaml, 2 or 3 questions that each give a new example to judge, never
    "which button did the lesson name". Every answer has its why. No answer gives itself away: the
    right one is not much longer than the wrong ones, nor the only one with a key in **bold** (a hint
-   of `lessons:check`); the page mixes the order itself. The last step's key opens the test;
-   the test's one key, **Finish the lesson**, ends it. No `own:` on the done page.
+   of `lessons:check`); the page mixes the order itself. The last step's key opens the test,
+   the lesson's last stone in the player's frame ("Press an answer.", **Back** to the last step);
+   the test's one key, **Finish the lesson**, ends it, amber once every question has an answer
+   opened. No `own:` on the done page.
 
 One key on every step: **Continue** (the last: **Finish**). The amber walks the Do block: Copy,
 then Open, then Continue. The first screen of a 360 x 640 phone shows the action: the text, the
@@ -92,6 +94,19 @@ then has no screenshot and no AI app: a line says why, and it offers a person th
 `lessons:check` (rule `sensitive`) stops a step to do that names a secret (`meta.secretWords`)
 without either. On a step done in another app (`away: true`, no site's tab open) "Stuck?" shows
 "How to come back to this lesson", the way from an app, then the lesson's tab.
+
+**Three rules for authors** (live review 2026-12-24; `lessons:check` hints where a machine can tell):
+
+1. **Line 3 at most 90 characters as read** (rule `there`): three lines on a phone. Where a device's
+   way differs (a computer has no finger to hold, an iPhone's menu is not Android's), that device
+   gets its own step (`only:`), as lessons 12 and 26 do.
+2. **A Do step is a one-line title, one line of text, the question to copy and line 3.** The text
+   holds at most 100 characters before Copy, the Open key or the box (rule `do-step`), so the Do
+   block stands on the first screen of a 360 × 640 phone, and after Copy the Open key, line 3 and
+   line 4 come into sight: `tests/e2e/fold.spec.ts` proves both on every such step.
+3. **No `own:`, 3 to 5 steps on a device's way, the Test last** (rule `pattern`, below). A step that
+   needs a screenshot declares the detour to the lesson that teaches it (`detour:`): which step
+   needs one is the author's call, so no rule checks it.
 
 Words: **ekrano kopija** (screenshot) everywhere, never "ekrano nuotrauka" or "nufotografuokite
 ekraną" (Android says „Ekrano kopija“; lessons 26, 28 and 31 use it); one Mac shortcut, Control, Shift, Cmd and 3 (to the clipboard, ready to paste); name apps as people know them („Smart-ID“, not „programėlė telefone“).
@@ -1266,6 +1281,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | `level`, `ai-stage`, `teaches`, `uses`, `platforms`, `recipe`, `practiceFirst` or a step's `only` that differ from the default language; level, stage or track ids that differ from it, or a level with another number of questions | a level with lessons but none in the track `safe`; "Where do I start?" asking fewer than 5 or more than 7 questions (over the levels with lessons) |
 | a step for some devices only (`only:`) without a picture or clip of its own ([several devices](#one-lesson-several-devices)) | `only:` naming every device of the lesson; one picture shown on steps for different devices |
 | a step that teaches the tabs, the back key or the address bar (`comeBack: true`, `control:`) without a version for each device of the lesson's `platforms:` (rule `control`, [same device](#doing-it-on-the-same-device)) | |
+| | a step with a Do block whose text runs over 100 characters (rule `do-step`); a line 3 over 90 characters as read (rule `there`) ([three rules for authors](#see-do-your-own-test)) |
 
 For drafts the errors are listed as reminders. For `published` lessons they fail the gate,
 and the build itself refuses to publish them (so no host can serve a broken lesson).

@@ -779,6 +779,19 @@
 }
 
 /* ---- "Check yourself" ---- */
+/* The lesson's last stone, in the player's frame (src/components/CheckYourself.astro; live review
+   2026-12-24): its questions take the page's width on a laptop (each picture left, its answers
+   right); the head and Back / Finish keep the reading width, as on a step without a picture. */
+.player.check-player {
+  max-width: var(--page);
+}
+.check-player > :is(.player-head, .player-nav) {
+  width: 100%;
+  max-width: var(--measure);
+}
+.check-player > .player-say {
+  padding-bottom: var(--s-4);
+}
 .check-list {
   margin: 0 0 var(--s-6);
   padding: 0;
@@ -844,6 +857,31 @@
     padding-top: var(--s-6);
     border-top: 0.0625rem solid var(--line);
   }
+}
+/* The stones of the learner's device: their wrapper takes no box, so the stones fill the row as on a
+   step (with it they bunched to 111px at 360px). Hidden (another device's) it stays hidden. */
+.check-player .step-progress > [data-check-device]:not([hidden]) {
+  display: contents;
+}
+/* A phone's first screen too short for the question and its first answer (src/scripts/check-fit.ts;
+   320 × 568, PR 292 review): the gaps close first, then the question and the answers take the
+   body's size (20px, the smallest text anywhere). */
+.check-player.is-snug .lead {
+  margin-bottom: var(--s-2);
+  line-height: 1.25;
+}
+.check-player.is-snug .check-count {
+  margin-bottom: 0;
+}
+.check-player.is-snug .check-question h2 {
+  margin-bottom: var(--s-2);
+}
+.check-player.is-words-close .check-question h2 {
+  font-size: var(--t-body);
+  line-height: 1.25;
+}
+.check-player.is-words-close .check-answer > summary {
+  font-size: var(--t-body);
 }
 .check-answer > summary {
   justify-content: flex-start;
