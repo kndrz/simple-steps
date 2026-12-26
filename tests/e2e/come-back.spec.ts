@@ -379,12 +379,14 @@ test("360 × 640: the come-back card never leaves the step's first line under Ba
     ['android', agents.android],
     ['iphone', agents.iphone],
   ] as const) {
+    // A fresh profile (a new context: empty localStorage), so the card shows as before "Got it";
+    // a Pixel 5's screen at 1x (the follow-up's lessons 34 and 45 step 2 on Android).
     const context = await browser.newContext({
       userAgent,
       viewport: { width: 360, height: 640 },
       isMobile: true,
       hasTouch: true,
-      deviceScaleFactor: 2,
+      deviceScaleFactor: 1,
     });
     const page = await context.newPage();
     for (const p of steps.filter((s) => (family === 'iphone') === s.includes('/iphone/'))) {
