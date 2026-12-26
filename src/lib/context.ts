@@ -95,7 +95,7 @@ export function isTestSite(config: SiteConfig, env: Record<string, string | unde
 }
 
 /** config.ts › COUNTRY_SITES, written out (no relative imports here); tests/unit/config.test.ts compares them. */
-export const COUNTRY_SITE_KEYS = ['doctorBooking', 'publicTv'] as const;
+export const COUNTRY_SITE_KEYS = ['doctorBooking', 'publicTv', 'taxFiling'] as const;
 
 /**
  * {{countrySites.<key>.url}}, `.name` and `.address` (the words on its Open key): every known key is
