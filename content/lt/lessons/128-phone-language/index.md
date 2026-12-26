@@ -47,7 +47,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „lang“ ir paspauskite pirmą rezultatą (2). Tokių raidžių nėra ar nieko neranda? Žr. patarimą.
+    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „lang“ ir paspauskite pirmą rezultatą (2). Tokių raidžių nėra arba paieška nieko neranda? Paspauskite „Įstrigote?“ viršuje.
     image:
       src: media/shared/language/lang-find-android.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su gaublio ženklu.'
@@ -71,7 +71,7 @@ steps:
     image:
       src: media/shared/language/lang-top-android.svg
       alt: 'Du telefonai. 1 – lange su dviem mygtukais apibrėžtas dešinysis. 2 – kitame ekrane prie antros kalbos apibrėžti trys taškai, šalia atsidariusiame sąraše – pirma eilutė.'
-    tip: „Samsung“ telefone trijų taškų nėra – paspauskite „Lietuvių“ sąraše, tada mygtuką apačioje. Pasirinkote ne tą kalbą? Pakartokite tuos pačius žingsnius.
+    tip: „Samsung“ telefone trijų taškų nėra – paspauskite „Lietuvių“ sąraše, tada mygtuką apačioje. Pasirinkote ne tą kalbą? Pakartokite tuos pačius žingsnius – ženklai liko tie patys.
   - title: Atidarykite kalbas
     kind: do
     only: [iphone]
@@ -82,7 +82,7 @@ steps:
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su krumpliaračio ženklu. 2 – kitame ekrane apibrėžta eilutė su mėlynu gaublio ženklu.'
       marked: [pilku krumpliaračiu, mėlynu gaubliu]
       unmarked: {Nustatymai: earlier}
-    tip: Gaublio nematote? Senesniame „iPhone“ ženklų gali nebūti. Tada tai paskutinė ilgiausios grupės eilutė sąrašo viduryje.
+    tip: Gaublio nematote? Senesnėje „iPhone“ sistemoje ženklų gali nebūti. Tada ieškokite jos sąrašo viduryje, didžiausioje eilučių grupėje.
   - title: Pridėkite lietuvių kalbą
     kind: do
     only: [iphone]
@@ -100,6 +100,6 @@ steps:
     image:
       src: media/shared/language/lang-use-iphone.svg
       alt: '„iPhone“ ekranas, apačioje – du mygtukai vienas po kito. 1 – apibrėžtas viršutinis.'
-    tip: Paspaudėte apatinį? Lietuvių kalba liko sąraše – nutempkite ją į viršų. Pasirinkote ne tą kalbą? Pakartokite tuos pačius žingsnius.
+    tip: Paspaudėte apatinį? Lietuvių kalba liko sąraše – nutempkite ją į viršų. Pasirinkote ne tą kalbą? Pakartokite tuos pačius žingsnius – ženklai liko tie patys.
 ---
 Programėlės dažniausiai pereina į tą pačią kalbą. Kuri nepereina, ta tos kalbos neturi. Klaviatūrą su lietuviškomis raidėmis rasite 69 pamokoje.

@@ -17,7 +17,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/language/); every name is a bar.
 id: 128-phone-language
 status: published
-translatedFrom: {lang: lt, source: "d0a6a1117385", practice: "96c8e64c25d2"}
+translatedFrom: {lang: lt, source: "169a23626bce", practice: "96c8e64c25d2"}
 order: 368
 group: device
 reviewed: 2026-12-26
@@ -43,12 +43,12 @@ steps:
       alt: 'Three signs side by side: a gear, a globe and a plus.'
     text: |
       The signs are the same in every language: the gear means settings, the globe means languages, the plus means add.
-      Every language in the list is in its own words. Pressed the wrong thing? The ‹ arrow at the top left takes you back. Nothing gets deleted.
+      Every language in the list is in its own words, so you’ll find yours. Pressed the wrong thing? The ‹ arrow at the top left takes you back; nothing is deleted.
   - title: Find the languages
     kind: do
     only: [android]
     away: true
-    text: Open **Settings** and press the magnifying glass (1). Type “lang” and press the first result (2). No such letters, or nothing found? See the tip.
+    text: Open **Settings** and press the magnifying glass (1). Type “lang” and press the first result (2). No such letters, or the search finds nothing? Press “Stuck?” at the top.
     image:
       src: media/shared/language/lang-find-android.svg
       alt: 'Two Android phones. 1: at the top of Settings, the search box with a magnifying glass, circled. 2: in the search results, the first line with a globe sign, circled.'
@@ -72,7 +72,7 @@ steps:
     image:
       src: media/shared/language/lang-top-android.svg
       alt: 'Two phones. 1: in a box with two buttons, the right one, circled. 2: on the next screen, the three dots next to the second language and, in the list that opens, the first line, circled.'
-    tip: On a Samsung there are no three dots; press your language in the list, then the button at the bottom. Picked the wrong language? Repeat the same steps.
+    tip: On a Samsung there are no three dots; press your language in the list, then the button at the bottom. Picked the wrong language? Repeat the same steps; the signs stay the same.
   - title: Open the languages
     kind: do
     only: [iphone]
@@ -83,7 +83,7 @@ steps:
       alt: 'Two iPhone screens. 1: in the Settings list, the line with a gear sign, circled. 2: on the next screen, the line with a blue globe sign, circled.'
       marked: [grey gear, blue globe]
       unmarked: {Settings: earlier}
-    tip: No globe? An older iPhone may show no signs here. Then it's the last line of the longest group, halfway down.
+    tip: No globe? An older iPhone system may show no signs here. Then look in the middle of the list, in the biggest group of lines.
   - title: Add your language
     kind: do
     only: [iphone]
@@ -101,6 +101,6 @@ steps:
     image:
       src: media/shared/language/lang-use-iphone.svg
       alt: 'An iPhone screen with two buttons at the bottom, one above the other. 1: the top one, circled.'
-    tip: Pressed the bottom one? Your language stays in the list; drag it to the top. Picked the wrong language? Repeat the same steps.
+    tip: Pressed the bottom one? Your language stays in the list; drag it to the top. Picked the wrong language? Repeat the same steps; the signs stay the same.
 ---
 Apps usually switch to the same language. One that doesn't, doesn't have that language. A keyboard with your language's own letters is in lesson 69.
