@@ -1,11 +1,11 @@
 # „Pasitikrinkite“ 161 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite žodžius,
 # palikite atsakymų tvarką ir right:. Be „Pabandykite“ ekrano: mokinys daro tikrame telefone.
 check:
-  - question: Prieš valandą žinutę apie atlyginimą išsiuntėte į šeimos grupę, ne žmonai. Ką darote?
+  - question: Prieš valandą žinutę apie atlyginimą išsiuntėte į šeimos grupę, o ne į darbo pokalbį. Ką darote?
     answers:
       - text: Ištrinu ją visiems.
         right: true
-        why: Dar galite – „WhatsApp“ tam duoda dvi dienas.
+        why: Dar galite – „WhatsApp“ tam duoda maždaug dvi dienas.
       - text: Išeinu iš grupės.
         why: Žinutė liktų grupėje. Ištrinkite ją visiems.
       - text: Ištrinu tik sau, kad nematyčiau.
@@ -16,7 +16,7 @@ check:
         why: Ne, tiesiog praėjo per daug laiko.
       - text: Praėjo per daug laiko.
         right: true
-        why: Po dviejų dienų žinutės visiems nebeištrinsite. Parašykite, kad ji ne jiems.
+        why: Po maždaug dviejų dienų žinutės visiems nebeištrinsite. Parašykite, kad ji ne jiems.
       - text: Žmogus jus užblokavo.
         why: Ne. Ištrinti visiems galima tik kurį laiką po išsiuntimo.
   - question: Ištrynėte žinutę visiems. Ar draugas jos tikrai nematė?
@@ -27,4 +27,4 @@ check:
         right: true
         why: Ištrynimas nuima žinutę, bet ne tai, ką žmogus jau matė.
       - text: Taip, nes „WhatsApp“ apie tai praneša.
-        why: Ne. Programėlė nesako, ar žinutę spėjo perskaityti.
+        why: Ne. Žmogus galėjo ją perskaityti pranešime, net neatidaręs pokalbio.

@@ -15,7 +15,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "Eiga paimta iš „WhatsApp“ pagalbos puslapio anglų kalba; lietuviškų žodžių tikrame telefone niekas nematė"
 title: Išsiuntėte per klaidą? Ištrinkite žinutę visiems
-summary: Žinutė nuėjo ne tam žmogui ar su klaida? Per dvi dienas ją galite ištrinti ir iš kitų telefonų.
+summary: Žinutė nuėjo ne tam žmogui ar su klaida? Maždaug dvi dienas ją galite ištrinti ir iš kitų telefonų.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -24,8 +24,8 @@ skills: {delete-message: Ištrinti išsiųstą žinutę visiems}
 platforms: [android, iphone]
 short:
   - Pokalbyje palaikykite pirštą ant savo žinutės.
-  - Paspauskite šiukšliadėžę, tada „Ištrinti visiems“.
-  - „WhatsApp“ tam duoda dvi dienas. Kiti matys, kad žinutė ištrinta.
+  - Paspauskite šiukšliadėžę, tada **Ištrinti visiems**.
+  - „WhatsApp“ tam duoda maždaug dvi dienas. Kiti matys, kad žinutė ištrinta.
   - Gal jie ją jau perskaitė – ištrynimas to neatšaukia.
 steps:
   - title: Pažymėkite žinutę
@@ -41,18 +41,20 @@ steps:
     kind: do
     away: true
     only: [iphone]
-    text: „WhatsApp“ pokalbyje palaikykite pirštą ant savo žinutės. Meniu paspauskite raudoną eilutę „Ištrinti“ (1), tada apačioje kairėje šiukšliadėžę (2).
+    text: „WhatsApp“ pokalbyje palaikykite pirštą ant savo žinutės. Meniu paspauskite raudoną eilutę **Ištrinti** (1), tada apačioje kairėje šiukšliadėžę (2).
     image:
       src: media/shared/chat/del-iphone.svg
       alt: 'Du telefonai. 1 – meniu po žinute apibrėžta raudona eilutė su šiukšliadėže. 2 – žinutė pažymėta, apačioje kairėje apibrėžta šiukšliadėžė.'
+      marked: [Ištrinti]
     tip: „Viber“ ir „Messenger“ – taip pat palaikykite žinutę. „Messenger“ ieškokite „Atšaukti išsiuntimą“.
   - title: Ištrinkite visiems
     kind: do
     away: true
-    text: Paspauskite „Ištrinti visiems“ (1). Vietoje žinutės liks pilka eilutė „Ši žinutė ištrinta“ (2).
+    text: Paspauskite **Ištrinti visiems** (1). Vietoje žinutės liks pilka eilutė, kad žinutė ištrinta (2).
     image:
       src: media/shared/chat/del-everyone.svg
       alt: 'Du telefonai. 1 – lange apibrėžta viršutinė eilutė. 2 – pokalbyje apibrėžta pilka eilutė su perbrauktu apskritimu vietoje žinutės.'
+      marked: [Ištrinti visiems]
     tip: Matote tik „Ištrinti man“? Praėjo per daug laiko – žinutė dings tik iš jūsų telefono. Parašykite trumpai, kad ji ne jiems.
 ---
 Ištrynimas nepašalina to, ką kiti jau perskaitė ar išsisaugojo, todėl prieš siųsdami pažiūrėkite, kuriam pokalbiui rašote.
