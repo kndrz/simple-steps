@@ -34,7 +34,7 @@ short:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Neryškios ir pasikartojančios nuotraukos užima vietą. Ištrinta nuotrauka dar 30 dienų guli šiukšliadėžėje, tad klaidą galima ištaisyti. Išbandysite su nereikalinga nuotrauka.
+    text: Neryškios ir pasikartojančios nuotraukos užima vietą. Ištrinta nuotrauka dingsta ir iš atsarginės kopijos, bet dar 30 dienų guli šiukšliadėžėje, tad klaidą galima ištaisyti. Išbandysite su nereikalinga nuotrauka.
     image:
       src: media/shared/deletephoto/deletephoto-idea.svg
       alt: 'Telefonas su nuotraukų tinkleliu. Brūkšninė rodyklė veda į šiukšliadėžę, žalia rodyklė – atgal į telefoną.'
@@ -81,4 +81,4 @@ steps:
       unmarked: {Kolekcijos: earlier}
     tip: Apačioje nėra **Kolekcijos**? Slinkite nuotraukas aukštyn iki galo – ten rasite **Neseniai ištrinta**. Grąžintos nuotraukos nereikia? Galite ją vėl ištrinti.
 ---
-Po 30 dienų nuotrauka iš šiukšliadėžės dingsta visam laikui. Svarbioms nuotraukoms pasidarykite [atsarginę kopiją](lesson:36-photo-backup).
+Po 30 dienų nuotrauka iš šiukšliadėžės dingsta visam laikui. [Atsarginė kopija](lesson:36-photo-backup) nuo ištrynimo neapsaugo: nuotrauka dingsta ir iš jos, ir iš kitų jūsų įrenginių.

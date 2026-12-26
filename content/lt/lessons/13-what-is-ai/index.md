@@ -42,7 +42,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 reviewed: 2026-12-24
 short:
   - DI atsako užtikrintai, net kai klysta.
-  - 'Sveikinimas, vakarienės idėja ar laiško paaiškinimas: klaida nieko nekainuoja.'
+  - 'Sveikinimas, vakarienės idėja ar skelbimo juodraštis: klaida nieko nekainuoja.'
   - 'Vaistai, pinigai, datos, telefono numeriai: pasitikrinkite kitur.'
   - Slaptažodžių, PIN ir asmens kodo DI nerašykite.
 explain:
@@ -92,7 +92,7 @@ steps:
     kind: read
     text: 'Ne kiekviena klaida vienodai brangi. Ir dar: ką parašote DI, nukeliauja įmonei ir ten saugoma. Todėl slaptažodžių, PIN ir asmens kodo nerašykite.'
     compare:
-      - text: Sveikinimas, vakarienės idėja, laiško paaiškinimas
+      - text: Sveikinimas, vakarienės idėja, skelbimo juodraštis
         why: Klaida nieko nekainuoja.
         good: true
       - text: Vaistai, pinigai, datos, telefono numeriai

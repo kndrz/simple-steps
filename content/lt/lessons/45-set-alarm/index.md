@@ -28,7 +28,7 @@ short:
   - Atidarykite programėlę **Laikrodis**.
   - „Android“ telefone paspauskite skirtuką **Signalas**, tada **+**. Nustatykite laiką ir paspauskite **Gerai**.
   - „iPhone“ telefone paspauskite žadintuvo ženklą apačioje, tada **+**. Nustatykite laiką ir paspauskite varnelę viršuje dešinėje.
-  - Nustatytu laiku telefonas suskambės, net jei ekranas užrakintas.
+  - Nustatytu laiku telefonas suskambės vieną kartą, net jei ekranas užrakintas. Kad skambėtų kasdien, pažymėkite savaitės dienas.
 steps:
   - title: Kam to reikia
     kind: read
@@ -73,7 +73,7 @@ steps:
       src: media/shared/basics/alarm-time-android.svg
       alt: 'Du „Android“ telefonai su laikrodžio langu. 1 – apibrėžtas apskritas laikrodis. 2 – nustačius laiką, apačioje dešinėje apibrėžtas mygtukas.'
       marked: [Gerai]
-    tip: Žadintuvo nebereikia? Išjunkite jo jungiklį sąraše.
+    tip: Kad skambėtų kasdien, paspauskite žadintuvą sąraše ir pažymėkite savaitės dienas. Žadintuvo nebereikia? Išjunkite jo jungiklį sąraše.
   - title: Nustatykite laiką
     kind: do
     only: [iphone]
@@ -83,6 +83,6 @@ steps:
     image:
       src: media/shared/basics/alarm-time-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžta paryškinta valandų ir minučių eilutė. 2 – viršuje dešinėje apibrėžta varnelė mėlyname apskritime.'
-    tip: Žadintuvo nebereikia? Išjunkite jo jungiklį sąraše.
+    tip: Kad skambėtų kasdien, paspauskite žadintuvą sąraše ir pažymėkite savaitės dienas. Žadintuvo nebereikia? Išjunkite jo jungiklį sąraše.
 ---
-Žadintuvui interneto nereikia: jis suskambės ir be jo.
+Žadintuvas suskamba vieną kartą. Vaistams kasdien paspauskite jį sąraše ir pažymėkite savaitės dienas. Telefonas turi būti įjungtas, o interneto nereikia.

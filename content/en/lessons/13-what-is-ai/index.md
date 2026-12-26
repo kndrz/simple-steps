@@ -35,7 +35,7 @@
 #   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "2c05c1a66ff8", practice: "12010a70fe91"}
+translatedFrom: {lang: lt, source: "05c0ccda3f39", practice: "12010a70fe91"}
 order: 13
 group: ai
 title: How far you can trust AI
@@ -50,7 +50,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 reviewed: 2026-12-24
 short:
   - AI sounds sure, even when it is wrong.
-  - 'A greeting, an idea for dinner or a letter explained: a mistake costs nothing.'
+  - 'A greeting, an idea for dinner or a first draft of an ad: a mistake costs nothing.'
   - 'Medicines, money, dates, phone numbers: check them somewhere else.'
   - Do not type passwords, PINs or your ID number into AI.
 explain:
@@ -100,7 +100,7 @@ steps:
     kind: read
     text: 'Not every mistake costs the same. Also: what you write to AI goes to the company and is kept there. So do not type passwords, PINs or your ID number.'
     compare:
-      - text: A greeting, an idea for dinner, a letter explained
+      - text: A greeting, an idea for dinner, a first draft of an ad
         why: A mistake costs nothing.
         good: true
       - text: Medicines, money, dates, phone numbers

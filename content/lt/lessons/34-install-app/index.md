@@ -55,7 +55,7 @@ short:
   - Spauskite didinamąjį stiklą ir parašykite programėlės pavadinimą.
   - Patikrinkite pavadinimą ir kūrėją. Pirma eilutė dažnai būna reklama.
   - Spauskite **Įdiegti** („iPhone“ – **Gauti**), palaukite ir atidarykite programėlę.
-  - Programėles imkite iš parduotuvės, ne iš nuorodos žinutėje.
+  - Programėles imkite iš parduotuvės, ne iš nuorodos žinutėje. Įdiegti liepia skambinantis žmogus? Padėkite ragelį.
 explain:
   diagram: flow
   parts: [store, {show: package, look: amber}, smartphone]
@@ -63,7 +63,7 @@ explain:
   lines:
     - Programėlių parduotuvė – kaip prekybos centras, tik telefone.
     - Susirandate lentyną, pasiimate, ko reikia, ir parsinešate namo – į telefoną.
-    - Nemokamos programėlės nieko nekainuoja.
+    - Įsidiegti nemokamą programėlę nieko nekainuoja. Bet kai kurios paskui siūlo mokamą prenumeratą.
     - Nebereikia? Išmetate. Vėliau galėsite pasiimti vėl.
 steps:
   - title: Kuri iš jų tikra?
@@ -112,7 +112,7 @@ steps:
       src: media/shared/apps/page-android.svg
       alt: 'Programėlės puslapis „Android“ parduotuvėje. Dešinėje padidinta: 1 – po pavadinimu „Wikipedia“ apibrėžtas kūrėjas „Wikimedia Foundation“, 2 – apibrėžtas platus tamsus mygtukas.'
       marked: [Įdiegti]
-    tip: Tikros programėlės puslapyje – milijonai atsisiuntimų. Vietoje **Įdiegti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
+    tip: „Wikipedia“ puslapyje – milijonai atsisiuntimų. Vietoje **Įdiegti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
   - title: Patikrinkite ir įdiekite
     kind: do
     only: [iphone]
@@ -147,10 +147,11 @@ steps:
   - title: Dabar – programėlė, kurios reikia jums
     kind: do
     away: true
-    text: Ieškokite programėlės, kurios reikia jums, pavyzdžiui, banko, orų ar autobusų bilietų. Reklamą (1) praleiskite. Atidarykite eilutę su tiksliu pavadinimu (2), patikrinkite kūrėją ir įdiekite.
+    text: Ieškokite jums reikalingos programėlės, pavyzdžiui, banko. Praleiskite reklamą (1), atidarykite eilutę su tiksliu pavadinimu (2), patikrinkite kūrėją ir įdiekite.
     image:
       src: media/shared/apps/results.svg
       alt: 'Paieškos rezultatai telefono parduotuvėje. Dešinėje padidinta: 1 – pirmoje eilutėje tamsi reklamos žymė, 2 – apibrėžta antroji eilutė.'
-    tip: Kūrėjas turi būti ta įmonė ar įstaiga, kurios programėlės ieškote, – pavyzdžiui, jūsų bankas.
+    tip: Kūrėjas turi būti ta įmonė ar įstaiga, kurios programėlės ieškote, – pavyzdžiui, jūsų bankas. Programėlė siūlo „3 dienas nemokamai“ ir prašo patvirtinti? Paskui pinigus ji nuskaitys pati. Tą langą uždarykite kryžiuku.
+    warning: 'Įdiegti liepia skambinantis žmogus? Padėkite ragelį: taip sukčiai perima telefoną.'
 ---
 Banko, orų ar autobusų bilietų programėlę įsidiegsite lygiai taip pat.

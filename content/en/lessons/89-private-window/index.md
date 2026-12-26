@@ -11,7 +11,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/private/).
 id: 89-private-window
 status: published
-translatedFrom: {lang: lt, source: "651c96a2ad87", practice: "a4e78c911470"}
+translatedFrom: {lang: lt, source: "20905593e8e5", practice: "a4e78c911470"}
 order: 321
 group: internet
 reviewed: 2026-12-25
@@ -24,7 +24,7 @@ teaches: [private-window]
 skills: {private-window: Browse in an Incognito window}
 platforms: [windows, mac, chromebook]
 short:
-  - On someone else's computer, open an Incognito window. Sign in to your email or other account there.
+  - On someone else's computer, open an Incognito window. Sign in to your email there, but not to your bank.
   - In Chrome, press the three dots at the top right, then **New Incognito window**.
   - When you're done, close that window. The computer forgets the account and the sites you visited.
   - Delete downloaded files yourself; they stay on the computer.
@@ -55,12 +55,13 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: A dark window opens with a hat-and-glasses sign at the top (1). Open your email or another site there and sign in as usual.
+    text: A dark window opens with a hat-and-glasses sign at the top (1). Open your email there and sign in as usual.
     image:
       src: media/shared/private/private-window.svg
       alt: 'A dark browser window. 1: the hat-and-glasses sign at the top right, outlined.'
       marked: [hat-and-glasses sign]
     tip: The site offers to remember you on this computer? Say no.
+    warning: Don't sign in to your bank here. A strange computer can record what you type, and Incognito doesn't stop that.
   - title: Close the window when you're done
     kind: do
     only: [windows, chromebook]

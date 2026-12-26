@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "8c7652cea6db", practice: "af6b32e6431a"}
+translatedFrom: {lang: lt, source: "ca2138cab545", practice: "af6b32e6431a"}
 countryChecked: [step 3 tip]
 order: 11
 group: work
@@ -36,7 +36,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 # Translating: translate the clauses and ChatGPT's answer in step 1 as they are, and the clauses in step 2's prompt
 #   the same way. The tip of step 3 is a country fact (country: below): free legal advice.
 short:
-  - Press **Open chatgpt.com** below. There, paste the contract's text, or add photos of it with **+**.
+  - Press **Open chatgpt.com** below. There, paste the contract's text, or add photos of it with **+**, without names and ID numbers.
   - 'Ask: “What should I look out for before I sign? Give the numbers of the clauses.”'
   - Find each clause AI names in the contract, and read it yourself.
   - For a loan or a home contract, ask a lawyer too.
@@ -55,7 +55,7 @@ country:
 steps:
   - title: 'See it: two clauses of a contract'
     kind: read
-    text: AI named both clauses worth a look, with their numbers.
+    text: AI named both clauses worth a look, with their numbers. It sees only what you send.
     example:
       app: ChatGPT
       got:
@@ -106,38 +106,38 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a photo of every page of the contract. Then find each clause AI names on the paper.
+      Take photos of the parts about price, length and ending, without names or ID numbers.
     prompt: What should I look out for before I sign? Give the numbers of the clauses.
     there: There, press **+** (1), then **Photos** (2). Paste the question and press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
+    tip: Find each clause AI names on the paper, and read the other pages yourself. ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
   - title: Show your own contract
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a photo of every page of the contract. Then find each clause AI names on the paper.
+      Take photos of the parts about price, length and ending, without names or ID numbers.
     prompt: What should I look out for before I sign? Give the numbers of the clauses.
     there: There, press **+** (1), then **Photo Library** (2). Paste the question and press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
       marked: [+, Photo Library]
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
+    tip: Find each clause AI names on the paper, and read the other pages yourself. ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
   - title: Show your own contract
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Add the contract file. A paper one? Do this step on your phone.
+      Add the contract file. Does it have your ID number in it? Paste only the clauses instead.
     prompt: What should I look out for before I sign? Give the numbers of the clauses.
     there: There, press the plus and choose the file (usually in the **Downloads** folder). Paste the question and press Enter.
     image:
       src: media/shared/chatgpt/paste-picture.svg
       alt: 'ChatGPT in a browser window, chatgpt.com at the top. The text box is circled: an added file in it, the plus at the bottom left.'
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
+    tip: A paper contract? Do this step on your phone. ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
 ---
 Do not sign what you do not understand. AI helps you understand faster, but the decision is yours.

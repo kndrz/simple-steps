@@ -46,7 +46,7 @@ explain:
   alt: 'Iš kairės į dešinę: telefonas, geltonas fotoaparatas ir pagalbininkas.'
   lines:
     - Tai kaip nufotografuoti savo ekraną, tik be fotoaparato.
-    - Kopiją galite nusiųsti DI ar artimam žmogui. Jie pamatys tą patį, ką matote jūs.
+    - Kopiją galite nusiųsti DI ar artimam žmogui. Jie pamatys viską, kas ekrane, todėl pirma pažiūrėkite patys.
 steps:
   - title: Padarykite ekrano kopiją
     kind: do

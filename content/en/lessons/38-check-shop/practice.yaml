@@ -11,13 +11,13 @@ check:
         why: Scammers count on a price that is too good and on you hurrying.
       - text: Real, because the page looks nice.
         why: A nice page is easy to make. Look at the contacts and the ways to pay.
-  - question: 'A shop gives an address and a phone number and says how to return an item. On other sites its reviews are mostly good; a few complain about delays. What is it?'
+  - question: 'The web address is right, letter by letter. The shop gives a phone number and says how to return an item. On other sites its reviews are mostly good; a few complain about delays. What is it?'
     answers:
       - text: Fake, because there are complaints.
         why: Real shops get a few complaints too. Look at all the signs together.
       - text: Looks like a real shop.
         right: true
-        why: Contacts, returns and reviews elsewhere. That is what a normal shop looks like.
+        why: The right address, contacts, returns and reviews elsewhere. That is what a normal shop looks like.
       - text: "I can't tell until I buy."
         why: No need to buy to find out. What you already checked is enough.
   - question: "The shop's own page shows only five-star reviews. A search finds nothing about it. What do you do?"

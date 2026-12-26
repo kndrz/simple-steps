@@ -22,7 +22,7 @@ teaches: [private-window]
 skills: {private-window: Naršyti inkognito lange}
 platforms: [windows, mac, chromebook]
 short:
-  - Svetimame kompiuteryje atidarykite inkognito langą. Jame prisijunkite prie el. pašto ar kitos paskyros.
+  - Svetimame kompiuteryje atidarykite inkognito langą. Jame prisijunkite prie el. pašto, bet ne prie banko.
   - „Chrome“ naršyklėje paspauskite tris taškus viršuje dešinėje, tada **Naujas inkognito langas**.
   - Baigę uždarykite tą langą. Kompiuteris neprisimins nei paskyros, nei lankytų svetainių.
   - Atsisiųstus failus ištrinkite patys – jie lieka kompiuteryje.
@@ -53,12 +53,13 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Atsidarys tamsus langas, viršuje – kepurės ir akinių ženklas (1). Jame atidarykite el. paštą ar kitą svetainę ir prisijunkite kaip įprastai.
+    text: Atsidarys tamsus langas, viršuje – kepurės ir akinių ženklas (1). Jame atidarykite el. paštą ir prisijunkite kaip įprastai.
     image:
       src: media/shared/private/private-window.svg
       alt: 'Tamsus naršyklės langas. 1 – viršuje dešinėje apibrėžtas kepurės ir akinių ženklas.'
       marked: [kepurės ir akinių ženklas]
     tip: Svetainė siūlo jus įsiminti šiame kompiuteryje? Atsisakykite.
+    warning: 'Prie banko čia nesijunkite: svetimas kompiuteris gali įrašyti, ką renkate. Inkognito langas nuo to neapsaugo.'
   - title: Baigę uždarykite langą
     kind: do
     only: [windows, chromebook]
