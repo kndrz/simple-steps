@@ -3,7 +3,7 @@
 # Which lessons a Gate run walks page by page (.github/workflows/ci.yml, the scope job).
 #
 # A pull request that changes nothing but lessons' own files walks only those lessons' pages in the per-page
-# browser checks (tests/e2e/helpers.ts › inScope), in two browser jobs instead of eight. Lessons' own files: their folders
+# browser checks (tests/e2e/helpers.ts › inScope), in two browser jobs instead of eight (ten lessons at most; more walk every lesson). Lessons' own files: their folders
 # (content/<lang>/lessons/<id>/), the pictures they name (public/media/, public/third-party/, with their .license),
 # and the notes beside them (changes/, docs/, CHANGELOG.md, README.md). Any other file (capture/ too: its marks and
 # numbers feed every lesson's screenshots), or a run that is not a pull request (main, by hand), walks every lesson
@@ -63,6 +63,9 @@ for id in "${!ids[@]}"; do
     ids["${other%%/*}"]=1
   done < <(grep -rlE -- "^[^#]*\b$id\b" content/*/lessons/ 2>/dev/null || true) # not in a # comment: shown nowhere
 done
+
+# Two jobs walk a few lessons well inside the cap; 35 lessons in scope (PR 406) ran past it. More than ten: every job.
+[ "${#ids[@]}" -le 10 ] || whole "${#ids[@]} lessons in scope, more than two jobs walk inside the cap"
 
 list=""
 for id in "${!ids[@]}"; do

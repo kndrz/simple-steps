@@ -58,6 +58,13 @@ describe('gate-scope.sh', () => {
     expect(sorted(out.lessons ?? '')).toBe('01-email');
   });
 
+  it('more than ten lessons in scope walk every lesson in every job', () => {
+    const many = Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`content/en/lessons/${String(i + 10)}-new/index.md`, 'new\n']));
+    const out = scope(many);
+    expect(out.lessons).toBe('');
+    expect(JSON.parse(out.matrix ?? '').length).toBe(8);
+  });
+
   it('notes only walk no lesson', () => {
     expect(scope({ 'docs/NOTE.md': 'x\n' }).lessons).toBe('none');
   });
