@@ -4,7 +4,7 @@ status: published
 order: 367
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "97c767a1aabc", practice: "92d8b2fc48f5"}
+translatedFrom: {lang: lt, source: "e7aa3108ebd9", practice: "92d8b2fc48f5"}
 countryChecked: [short 1, short 2, short 3, short 4, step 2 tip]
 unverified: "The Lithuanian layout is checked only in the Linux and Chromebook layout files; no one has seen a Windows or Mac keyboard on a real screen"
 title: Type @ on a computer
@@ -38,7 +38,7 @@ steps:
   - title: You got a letter, not @
     kind: read
     text: |
-      Then the computer types in your language's layout, with letters on the number row. Hold the right Alt (1) (Option on a Mac) and Shift (2), then press 2 (3).
+      A letter instead of @ means the computer types in your language's layout, with letters on the number row. Hold the right Alt (1) (Option on a Mac) and Shift (2), then press 2 (3).
     image:
       src: media/shared/keyboard/at-altgr.svg
       alt: 'A keyboard. 1: the key right of the space bar outlined. 2: the key with an arrow pointing up on the left outlined. 3: the key with @ and 2 in the top row outlined.'
@@ -47,10 +47,10 @@ steps:
     kind: do
     away: true
     text: |
-      Open Notepad (Windows), Notes (Mac) or a new email (Chromebook). Type your email address with @: Shift (1) and 2 (2), and on your language's layout the right Alt too.
+      Open Notepad (Windows), Notes (Mac) or a new email (Chromebook). Type your email address with @: Shift (2) and 2 (3), and on your language's layout the right Alt (1) too.
     image:
-      src: media/shared/keyboard/at-shift.svg
-      alt: 'A keyboard. 1: the key with an arrow pointing up on the left outlined. 2: the key with @ and 2 in the top row outlined.'
+      src: media/shared/keyboard/at-altgr.svg
+      alt: 'A keyboard. 1: the key right of the space bar outlined. 2: the key with an arrow pointing up on the left outlined. 3: the key with @ and 2 in the top row outlined.'
     tip: Can't find where to type? Lesson 23 shows how to open it.
 ---
 Other signs above the numbers work the same way: ! above 1, # above 3, and ? often next to the right Shift.

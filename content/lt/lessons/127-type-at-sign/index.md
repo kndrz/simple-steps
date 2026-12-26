@@ -49,7 +49,7 @@ steps:
   - title: Atsirado Č, o ne @
     kind: read
     text: |
-      Tada kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikykite dešinįjį „Alt“ (1) („Mac“ – „Option“) ir „Shift“ (2), tada paspauskite 2 (3).
+      Č vietoj @ reiškia, kad kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikykite dešinįjį „Alt“ (1) („Mac“ – „Option“) ir „Shift“ (2), tada paspauskite 2 (3).
     image:
       src: media/shared/keyboard/at-altgr.svg
       alt: 'Klaviatūra. 1 – dešinėje nuo tarpo apibrėžtas klavišas. 2 – kairėje apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
@@ -58,10 +58,10 @@ steps:
     kind: do
     away: true
     text: |
-      Atsidarykite „Užrašinę“ („Windows“), „Notes“ („Mac“) arba naują el. laišką („Chromebook“). Parašykite savo el. pašto adresą su @ – „Shift“ (1) ir 2 (2), lietuviškoje klaviatūroje – dar ir dešinysis „Alt“.
+      Atsidarykite „Užrašinę“ („Windows“), „Notes“ („Mac“) arba naują el. laišką („Chromebook“). Parašykite savo el. pašto adresą su @ – „Shift“ (2) ir 2 (3), lietuviškoje klaviatūroje – ir dešinysis „Alt“ (1).
     image:
-      src: media/shared/keyboard/at-shift.svg
-      alt: 'Klaviatūra. 1 – kairėje apibrėžtas klavišas su rodykle aukštyn. 2 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
+      src: media/shared/keyboard/at-altgr.svg
+      alt: 'Klaviatūra. 1 – dešinėje nuo tarpo apibrėžtas klavišas. 2 – kairėje apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
     tip: Nerandate, kur rašyti? 23 pamoka parodo, kaip atsidaryti.
 ---
 Taip pat rašomi ir kiti ženklai virš skaičių: ! virš 1, # virš 3, ? dažnai šalia dešiniojo „Shift“.
