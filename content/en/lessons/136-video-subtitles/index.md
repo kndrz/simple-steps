@@ -4,7 +4,7 @@ status: published
 order: 376
 group: services
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "01598b76651a", practice: "edf3d99e6827"}
+translatedFrom: {lang: lt, source: "01598b76651a", practice: "cde0cef26e2a"}
 unverified: "No one has seen YouTube's auto-translate line or “Options” on a real screen in this language; the phone steps come from the English help"
 title: Turn on subtitles on a video
 summary: Noise, a quiet room or another language? Turn on subtitles; YouTube can translate them too.

@@ -19,12 +19,12 @@ check:
         why: Ilgai ir po kiekvieno sakinio. Įjunkite automatinį vertimą.
       - text: Ieškau kito vaizdo įrašo lietuviškai.
         why: Gal ir rasite, bet nebūtina. Įjunkite automatinį vertimą.
-  - question: Telefone paspaudėte vaizdą, o subtitrų ženklo nėra. Kodėl?
+  - question: Ieškote subtitrų ženklo, o jo nėra. Kodėl?
     answers:
       - text: Šis vaizdo įrašas be subtitrų.
         right: true
         why: Ne visi vaizdo įrašai juos turi.
-      - text: Telefonui reikia naujos programėlės.
+      - text: Reikia įsidiegti naują programėlę.
         why: Nereikia. Šis vaizdo įrašas tiesiog be subtitrų.
       - text: Reikia mokėti už „YouTube“ prenumeratą.
         why: Ne, subtitrai nemokami. Šis įrašas jų neturi.

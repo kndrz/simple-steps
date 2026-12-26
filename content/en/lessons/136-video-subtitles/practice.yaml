@@ -19,12 +19,12 @@ check:
         why: Slow, and after every sentence. Turn on auto-translate.
       - text: I look for another video in my language.
         why: You might find one, but there's no need. Turn on auto-translate.
-  - question: On a phone, you pressed the video, but there's no subtitles sign. Why?
+  - question: You look for the subtitles sign, but it isn't there. Why?
     answers:
       - text: This video has no subtitles.
         right: true
         why: Not every video has them.
-      - text: The phone needs a new app.
+      - text: You need to install a new app.
         why: No need. This video simply has no subtitles.
       - text: You must pay for a YouTube subscription.
         why: No, subtitles are free. This video doesn't have any.
