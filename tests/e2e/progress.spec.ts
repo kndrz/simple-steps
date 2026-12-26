@@ -408,21 +408,21 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
 });
 
 /**
- * Clarity round 7 wrote each task of lesson 23 once for phones (the old step: its number and tick)
- * and once for computers (step moves 2026-12-clear-23), so a lesson finished on a computer before
- * that showed "Reached the end" on the computer's pages. Row 2026-12-twins-23 copies the old ticks
- * to the computer's versions (src/lib/progress/moves.ts). Row 2026-12-devices-23 then gives a Mac
- * and a Chromebook their own "open a place to type" steps (6, 7), each with the old tick of step 5.
+ * Lesson 23 rewritten whole (step move 2026-12-rework-23, after the rows of clarity round 7 and
+ * 2026-12-devices-23): a card printed before restores the lesson as reached to its end, its old ticks
+ * gone with its old steps (src/lib/progress/moves.ts). The rows before it are tested in
+ * tests/unit/step-moves.test.ts.
  */
-test('a lesson finished on a computer before it had a computer’s own steps is finished on the computer’s end page', async ({ page }) => {
+test('a card printed before a lesson was rewritten restores it as reached to the end, its old ticks gone', async ({ page }) => {
   // A card printed with round 7's rows (m15): steps 1-4, 6 and 8 seen, tasks 1, 4, 6 and 8 ticked, finished.
   await page.goto('restore/#p=v4~m15~23=1-4,6,8.1,4,6,8!');
   await page.getByRole('button', { name: t('restore.askYes') }).click();
   await expect(page.getByRole('status')).toHaveText(t('restore.fromQr'));
+  // The new lesson has one version of steps 2 and 3 for phones and one for computers.
   const response = await page.goto('lessons/23-type-text/windows/done/');
   test.skip(response?.status() !== 200, 'this site has no lesson 23 with steps of its own for a computer');
-  await expect(page.locator('main[data-finished]')).toHaveAttribute('data-state', 'finished');
-  expect((await deviceProgress(page))['23-type-text'].doneSteps).toEqual([1, 4, 5, 6, 7, 8, 9, 10, 11]);
+  await expect(page.locator('main')).toHaveAttribute('data-state', 'end');
+  expect((await deviceProgress(page))['23-type-text'].doneSteps ?? []).toEqual([]);
 });
 
 // The 2026-12-21 recheck: a card left open in another tab printed 0 of 5 after a tick.
@@ -569,6 +569,53 @@ test('a finished lesson that asks the device first says "Done" above the questio
   await expect(page.locator('[data-device-choices]')).toBeVisible();
   await page.goto('lessons/');
   await expect(page.locator(`[data-lesson-id="${id}"] [data-done]`)).toBeVisible();
+});
+
+test('"Not checked on a real screen yet" waits after the lesson\'s content, never under Start or Done (round 17 walk, lessons 01, 03, 39)', async ({
+  page,
+}) => {
+  // A lesson marked `unverified:` with the Start key on its own first page.
+  const id = builtPages()
+    .map((p) => p.match(/^lessons\/([^/]+)\/$/)?.[1])
+    .find((l): l is string => {
+      const h = l ? readFileSync(`dist/lessons/${l}/index.html`, 'utf8') : '';
+      return h.includes('data-unverified-note') && h.includes('data-go');
+    });
+  test.skip(!id, 'no lesson carries unverified:');
+  await page.goto(`lessons/${id}/`);
+  const note = page.locator('[data-unverified-note]');
+  await expect(note).toHaveCount(1);
+  await expect(note).toBeVisible();
+  // After the list of steps ("What you will do"), and below the Start key and the short version.
+  expect(await note.evaluate((el) => !!el.previousElementSibling?.matches('.step-list'))).toBe(true);
+  const start = (await page.locator('[data-go]').boundingBox())!;
+  const short = (await page.locator('.short').boundingBox())!;
+  const at = (await note.boundingBox())!;
+  expect(at.y).toBeGreaterThan(start.y + start.height);
+  if ((page.viewportSize()?.width ?? 0) < 700) expect(at.y).toBeGreaterThan(short.y + short.height);
+  // Finished (every step seen, every task ticked): "Done" above the key, and no note any more.
+  const cover = page.locator('[data-cover]');
+  const steps = Number(await cover.getAttribute('data-steps'));
+  const ticks = JSON.parse((await cover.getAttribute('data-ticks')) ?? '[]') as number[];
+  await page.goto(`lessons/${id}/1/`);
+  await expect.poll(async () => (await deviceProgress(page))[id!]?.seenSteps).toEqual([1]);
+  await page.evaluate(
+    ({ k, id, steps, ticks }) => {
+      const state = JSON.parse(localStorage.getItem(k)!);
+      const day = '2026-12-01T10:00:00.000Z';
+      state.progress[state.activeProfileId].lessons[id] = {
+        seenSteps: Array.from({ length: steps }, (_, i) => i + 1),
+        doneSteps: ticks,
+        finishedAt: day,
+        updatedAt: day,
+      };
+      localStorage.setItem(k, JSON.stringify(state));
+    },
+    { k: key, id: id!, steps, ticks },
+  );
+  await page.goto(`lessons/${id}/`);
+  await expect(page.locator('[data-cover-done]')).toBeVisible();
+  await expect(note).toBeHidden();
 });
 
 /**

@@ -2,7 +2,8 @@
 /**
  * The small print of a lesson's first page (LessonCover.astro): the devices it is for ("Steps for:
  * iPhone" and the way back to the question on a device's own page, or "On a computer: …" when it
- * names its platforms) and "Not checked on a real screen yet" (`unverified:`). Under the Start key
+ * names its platforms). "Not checked on a real screen yet" (`unverified:`) waits after the lesson's
+ * content instead (LessonCover.astro; round 17 walk: first under Start, even under Done). Under the Start key
  * when there is one, so the key stays on a small phone's first screen
  * (tests/e2e/lesson-start.spec.ts); above the short version otherwise.
  */
@@ -50,4 +51,3 @@ const { platforms } = lesson.data;
     )
   )
 }
-{lesson.data.unverified && <p class="note" lang={labelLang} data-unverified-note>{t('lessons.unverified')}</p>}

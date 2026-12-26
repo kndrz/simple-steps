@@ -1,0 +1,32 @@
+# „Pasitikrinkite“ 75 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: numerius ir žinutę mokinys tikrina ir siunčia savo telefone (2 ir 3 žingsniai).
+# Pokalbiai, žmonės ir sumos išgalvoti.
+check:
+  - question: 'Skambina brolio balsu: „Pavogė piniginę, skubiai pervesk 500 € mano draugui.“ Ką darote?'
+    answers:
+      - text: Padedu ragelį ir skambinu broliui numeriu iš kontaktų.
+        right: true
+        why: Tikras brolis atsilieps savo numeriu. Sukčius – ne.
+      - text: Perverdu – juk tai jo balsas.
+        why: Balsą galima nukopijuoti. Pinigai atitektų sukčiams.
+      - text: Prašau perskambinti vėliau iš to paties numerio.
+        why: Sukčius ir perskambins. Skambinkite patys numeriu, kurį jau turite.
+  - question: Kuris šeimos slaptas žodis tinka geriausiai?
+    answers:
+      - text: Šuns vardas, kurį visi žino.
+        why: Augintinio vardą sukčius gali rasti socialiniuose tinkluose.
+      - text: Mamos gimimo diena ir mėnuo.
+        why: Gimimo datą lengva rasti internete.
+      - text: Žodis, kurio niekur neskelbėte.
+        right: true
+        why: Jo nėra internete, jį žino tik jūsų šeima.
+  - question: 'Skambina dukros balsu ir prašo pinigų. Paklausiate šeimos žodžio. „Neturiu laiko žaidimams!“ – ir ragelis padėtas. Kas skambino?'
+    answers:
+      - text: Sukčiai – žodžio jie nežinojo.
+        right: true
+        why: Tikra dukra žodį žino. Išsisukinėjimas ir skubėjimas – sukčių ženklai.
+      - text: Dukra, tik labai skubėjo.
+        why: Ir skubėdama dukra žodį žinotų. Paskambinkite jai patys.
+      - text: Nežinia, tad perversiu dalį.
+        why: Nieko neperveskite. Paskambinkite dukrai jos numeriu.
