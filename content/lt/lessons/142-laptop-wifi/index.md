@@ -34,7 +34,7 @@ steps:
   - title: Raskite tinklą ir slaptažodį
     kind: read
     text: |
-      Namuose jų ieškokite ant modemo (interneto dėžutės) lipduko. Pavadinimas (1) dažnai pažymėtas „SSID“ ar „WLAN“, slaptažodis (2) – „Password“ ar „Key“. Viešbutyje ar bibliotekoje paklauskite darbuotojų.
+      Namuose ieškokite modemo (interneto dėžutės) lipduko. Pavadinimas (1) dažnai pažymėtas „SSID“ ar „WLAN“, slaptažodis (2) – „Password“ ar „Key“. Viešbutyje paklauskite darbuotojų. Kompiuteris be interneto? Pamoką skaitykite telefone.
     image:
       src: media/shared/wifi/router-label.svg
       alt: 'Modemas su dviem antenomis ir jo lipdukas, padidintas. 1 – eilutė su „Wi-Fi“ ženklu, tinklo pavadinimas. 2 – eilutė su rakto ženklu, slaptažodis.'
@@ -65,7 +65,7 @@ steps:
     text: Apačioje dešinėje spustelėkite laiką (1). Spustelėkite rodyklę „Wi-Fi“ langelyje (2), tada savo tinklą (3).
     image:
       src: media/shared/laptop-wifi/wifi-chromebook.svg
-      alt: 'Ekranas. 1 – apačioje dešinėje apibrėžtas „Wi-Fi“ ženklas prie laiko. 2 – atsidariusiame lange apibrėžta rodyklė mėlyname „Wi-Fi“ langelyje. 3 – sąraše apibrėžta pirmoji tinklo eilutė.'
+      alt: 'Ekranas. 1 – apačioje dešinėje apibrėžtas laikas. 2 – atsidariusiame lange apibrėžta rodyklė mėlyname „Wi-Fi“ langelyje. 3 – sąraše apibrėžta pirmoji tinklo eilutė.'
     tip: „Wi-Fi“ langelis pilkas? Pirma spustelėkite jį – „Wi-Fi“ įsijungs.
   - title: Įrašykite slaptažodį
     kind: do
