@@ -2,12 +2,15 @@
 # words, keep the order of the answers and right:. No Try it screen: the learner tries on their own phone or computer.
 check:
   - question: A notification pops up on your phone, “Your phone is infected, press here”. What do you do?
+    image:
+      src: media/shared/sitenotify/sitenotify-idea.svg
+      alt: 'A phone full of notifications with red warning triangles. Beside it, a crossed-out bell.'
     answers:
       - text: Press it and install what it offers.
         why: It's an ad or a scam. There's nothing to install.
       - text: Don't press it; block the site.
         right: true
-        why: The phone is fine. The notifications stop once the site loses permission.
+        why: It isn't a virus. The notifications stop once the site loses permission.
       - text: Take the phone in for repair.
         why: There's nothing to repair. Blocking that site in the settings is enough.
   - question: A website you don't know asks to send you notifications. What do you press?

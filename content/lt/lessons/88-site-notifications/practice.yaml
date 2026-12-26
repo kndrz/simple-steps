@@ -2,12 +2,15 @@
 # žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando savo telefone ar kompiuteryje.
 check:
   - question: Telefone iššoka pranešimas „Jūsų telefonas užkrėstas, spauskite čia“. Ką darote?
+    image:
+      src: media/shared/sitenotify/sitenotify-idea.svg
+      alt: 'Telefonas, pilnas pranešimų su raudonais įspėjimo trikampiais. Šalia – perbrauktas varpelis.'
     answers:
       - text: Spaudžiu ir diegiu, ką siūlo.
         why: Tai reklama ar apgaulė. Diegti nieko nereikia.
       - text: Nespaudžiu ir uždraudžiu svetainę.
         right: true
-        why: Telefonas sveikas. Pranešimai liausis, kai svetainė nebeturės leidimo.
+        why: Tai ne virusas. Pranešimai liausis, kai svetainė nebeturės leidimo.
       - text: Iš karto nešu telefoną taisyti.
         why: Nėra ko taisyti. Užtenka nustatymuose uždrausti tą svetainę.
   - question: Svetainė klausia, ar leisti jai siųsti pranešimus. Jos nepažįstate. Ką spaudžiate?

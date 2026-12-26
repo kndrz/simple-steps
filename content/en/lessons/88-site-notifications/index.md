@@ -6,7 +6,8 @@
 # - Computer (Chrome Help "Use notifications to get alerts", https://support.google.com/chrome/answer/3220216):
 #   More › Settings › Privacy and security › Site settings › Notifications; sections "Allowed to send
 #   notifications" and "Not allowed to send notifications"; Block; "Use quieter messaging". Each site in the
-#   list has a three-dot menu (Block, Edit, Remove).
+#   list has a three-dot menu (Block, Edit, Remove): the same words are in the pop-ups part of that page; nobody
+#   read them in the notifications list on a real screen.
 # - Chrome on Android: three dots › Settings › Site settings › Notifications; a switch beside each site, a
 #   switched-off site moves to Blocked (digitalcitizen.life, updated 2025-10-08; Google's Android tab lists no steps).
 #   The words Settings, Site settings and Notifications are in Chromium's Android strings (read 2026-12-25).
@@ -18,11 +19,11 @@
 # settings on a computer; the list of sites with a three-dot menu.
 id: 88-site-notifications
 status: published
-translatedFrom: {lang: lt, source: "8f23c3064eb0", practice: "674d5d110277"}
+translatedFrom: {lang: lt, source: "aea4c9da96b1", practice: "2e4901f43e53"}
 order: 320
 group: safe
 reviewed: 2026-12-25
-unverified: "The Android words come from Chromium's strings and the switches in the list from a review; nobody checked them on a real Android phone"
+unverified: "The Android words come from Chromium's strings and the switches in the list from a review; the computer's Block menu from the pop-ups help; nobody checked them on a real screen"
 title: Stop a website's notifications
 summary: Pop-up “virus” alerts and ads? A website you once pressed Allow for is sending them. Block it.
 minutes: 3
@@ -39,10 +40,11 @@ short:
 steps:
   - title: Where the “viruses” come from
     kind: read
-    text: Some websites ask if they may send you notifications. Press “Allow”, and they can send ads and fake virus warnings. Your device is fine, and there's nothing to install. Just block that site.
-    image:
-      src: media/shared/sitenotify/sitenotify-idea.svg
-      alt: 'A phone full of notifications with red warning triangles. Beside it, a crossed-out bell.'
+    text: Press “Allow”, and a site can send ads and fake warnings. It isn't a virus, just a site's notifications, so there's nothing to install. The site's address is in the notification itself.
+    example:
+      got:
+        from: Chrome
+        text: '**cheap-prize.example** · Your phone is infected! **Press here** to clean it.'
     tip: Don't press such a notification. It leads to an ad or a scam.
   - title: Open the site settings
     kind: do
@@ -51,7 +53,7 @@ steps:
     text: Open Chrome. At the top right, press the three dots (1), then **Settings** (2). Further down, press **Site settings** (3), then **Notifications**.
     image:
       src: media/shared/sitenotify/sitenotify-open-android.svg
-      alt: 'Two phones. 1: the three dots at the top right, ringed. 2: in the menu, the line with a gear, ringed. 3: on the next screen, the line with a sliders sign, ringed.'
+      alt: 'Two phones. 1: the three dots at the top right, ringed. 2: in the menu, the line with a gear, ringed. 3: on the next screen, the third line, ringed.'
       marked: [three dots, Settings, Site settings]
       unmarked: {Notifications: later}
     tip: Is another browser sending them, such as Samsung Internet? Look for “Notifications” in its settings. The browser's name is in the notification itself.
@@ -72,7 +74,7 @@ steps:
     text: In Chrome, at the top right, press the three dots (1), then **Settings** (2). On the left, press **Privacy and security** (3), on the right **Site settings** (4). Further down, press **Notifications**.
     image:
       src: media/shared/sitenotify/sitenotify-open-computer.svg
-      alt: 'A browser window. 1: the three dots at the top right. 2: the line with a gear in their menu. 3: on the left, the line with a shield sign. 4: on the right, the second line with an arrow ›.'
+      alt: 'A browser window. 1: the three dots at the top right. 2: the line with a gear in their menu. 3: on the left, the line with a shield sign. 4: on the right, the last line with an arrow ›.'
       marked: [three dots, Settings, Privacy and security, Site settings]
       unmarked: {Notifications: later}
     tip: Another browser, such as Edge or Safari? Look for “Notifications” in its settings.
@@ -83,7 +85,7 @@ steps:
     text: Under “Allowed to send notifications”, find the site whose address was in the notification. Beside it, press the three dots (1), then **Block** (2). Don't remember the address? Block every site you don't know.
     image:
       src: media/shared/sitenotify/sitenotify-block-computer.svg
-      alt: 'A browser window with a list of sites. 1: the three dots beside the second site, ringed. 2: the first line of their menu, with a crossed-out circle, ringed.'
+      alt: 'A browser window with a list of sites. 1: the three dots beside the second site, ringed. 2: the first line of their menu, ringed.'
       marked: [three dots, Block]
 ---
-A site asks again to send notifications? Don't press “Allow”, and there will be no ads. On an iPhone, a website can't send notifications unless you added it to the Home Screen. Then turn them off like an app's: “Settings” › “Notifications”.
+A site asks again to send notifications? Don't press “Allow”, and no such notifications will come. On an iPhone, a website can't send notifications unless you added it to the Home Screen. Then turn them off like an app's: “Settings” › “Notifications”.

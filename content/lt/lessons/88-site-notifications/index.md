@@ -6,7 +6,8 @@
 # - Kompiuteris („Chrome“ pagalba „Pranešimų naudojimas norint gauti įspėjimus“, https://support.google.com/chrome/answer/3220216?hl=lt):
 #   Daugiau › „Nustatymai“ › „Privatumas ir sauga“ › „Svetainės nustatymai“ › „Pranešimai“; skiltys
 #   „Leidžiama siųsti pranešimus“ ir „Neleidžiama siųsti pranešimų“; „Blokuoti“; „Naudoti tylesnio susirašinėjimo funkciją“.
-#   Prie svetainės sąraše – trijų taškų meniu („Blokuoti“, „Redaguoti“, „Pašalinti“).
+#   Prie svetainės sąraše – trijų taškų meniu („Blokuoti“, „Redaguoti“, „Pašalinti“): tie patys žodžiai to paties puslapio
+#   iššokančiųjų langų dalyje; pranešimų sąraše jų niekas tikrame lietuviškame ekrane neperskaitė.
 # - „Android“ „Chrome“: trys taškai › „Nustatymai“ › „Svetainės nustatymai“ › „Pranešimai“; sąraše prie svetainės
 #   jungiklis, išjungta svetainė pereina į „Užblokuota“ (digitalcitizen.life, atnaujinta 2025-10-08; „Google“
 #   pagalbos „Android“ skirtukas žingsnių neturi). Žodžiai „Nustatymai“, „Svetainės nustatymai“, „Pranešimai“ yra
@@ -21,7 +22,7 @@ status: published
 order: 320
 group: safe
 reviewed: 2026-12-25
-unverified: "„Android“ „Chrome“ žodžiai – iš „Chromium“ vertimų, jungikliai sąraše – iš apžvalgos; tikrame „Android“ telefone niekas nepatikrino"
+unverified: "„Android“ „Chrome“ žodžiai – iš „Chromium“ vertimų, jungikliai sąraše – iš apžvalgos; kompiuterio meniu „Blokuoti“ – iš iššokančiųjų langų pagalbos; tikrame ekrane niekas nepatikrino"
 title: Sustabdykite svetainės pranešimus
 summary: Iššoka „virusų“ įspėjimai ir reklamos? Juos siunčia svetainė, kuriai kažkada paspaudėte „Leisti“. Uždrauskite jai.
 minutes: 3
@@ -38,10 +39,11 @@ short:
 steps:
   - title: Iš kur tie „virusai“
     kind: read
-    text: Kai kurios svetainės klausia, ar leisti joms siųsti pranešimus. Paspaudus „Leisti“, jos gali siųsti reklamas ir netikrus įspėjimus apie virusus. Įrenginys sveikas, nieko diegti nereikia. Tiesiog uždrauskite tai svetainei.
-    image:
-      src: media/shared/sitenotify/sitenotify-idea.svg
-      alt: 'Telefonas, pilnas pranešimų su raudonais įspėjimo trikampiais. Šalia – perbrauktas varpelis.'
+    text: Paspaudus „Leisti“, svetainė gali siųsti reklamas ir netikrus įspėjimus. Tai ne virusas, o svetainės pranešimai, nieko diegti nereikia. Svetainės adresas – pačiame pranešime.
+    example:
+      got:
+        from: Chrome
+        text: '**pigus-prizas.example** · Jūsų telefonas užkrėstas! **Spauskite čia** ir išvalykite.'
     tip: Ant tokio pranešimo nespauskite. Jis veda į reklamą arba apgaulę.
   - title: Atidarykite svetainių nustatymus
     kind: do
@@ -50,7 +52,7 @@ steps:
     text: Atidarykite „Chrome“. Viršuje dešinėje paspauskite tris taškus (1), tada **Nustatymai** (2). Žemiau paspauskite **Svetainės nustatymai** (3), tada **Pranešimai**.
     image:
       src: media/shared/sitenotify/sitenotify-open-android.svg
-      alt: 'Du telefonai. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su krumpliaračiu. 3 – kitame ekrane apibrėžta eilutė su slankiklių ženklu.'
+      alt: 'Du telefonai. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su krumpliaračiu. 3 – kitame ekrane apibrėžta trečioji eilutė.'
       marked: [tris taškus, Nustatymai, Svetainės nustatymai]
       unmarked: {Pranešimai: later}
     tip: Pranešimą siunčia kita naršyklė, pavyzdžiui, „Samsung Internet“? Jos nustatymuose ieškokite žodžio „Pranešimai“. Naršyklės vardas parašytas pačiame pranešime.
@@ -71,7 +73,7 @@ steps:
     text: „Chrome“ viršuje dešinėje paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje paspauskite **Privatumas ir sauga** (3), dešinėje **Svetainės nustatymai** (4). Žemiau paspauskite **Pranešimai**.
     image:
       src: media/shared/sitenotify/sitenotify-open-computer.svg
-      alt: 'Naršyklės langas. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – kairėje eilutė su skydo ženklu. 4 – dešinėje antroji eilutė su rodykle ›.'
+      alt: 'Naršyklės langas. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – kairėje eilutė su skydo ženklu. 4 – dešinėje paskutinė eilutė su rodykle ›.'
       marked: [tris taškus, Nustatymai, Privatumas ir sauga, Svetainės nustatymai]
       unmarked: {Pranešimai: later}
     tip: Kita naršyklė, pavyzdžiui, „Edge“ ar „Safari“? Jos nustatymuose ieškokite žodžio „Pranešimai“.
@@ -82,7 +84,7 @@ steps:
     text: Skiltyje „Leidžiama siųsti pranešimus“ raskite svetainę, kurios adresas buvo pranešime. Šalia jos paspauskite tris taškus (1), tada **Blokuoti** (2). Neprisimenate adreso? Užblokuokite visas nepažįstamas.
     image:
       src: media/shared/sitenotify/sitenotify-block-computer.svg
-      alt: 'Naršyklės langas su svetainių sąrašu. 1 – prie antrosios svetainės apibrėžti trys taškai. 2 – jų meniu apibrėžta pirmoji eilutė su perbraukto apskritimo ženklu.'
+      alt: 'Naršyklės langas su svetainių sąrašu. 1 – prie antrosios svetainės apibrėžti trys taškai. 2 – jų meniu apibrėžta pirmoji eilutė.'
       marked: [tris taškus, Blokuoti]
 ---
-Svetainė vėl klausia, ar leisti pranešimus? Nespauskite „Leisti“, ir reklamų nebus. „iPhone“ telefone svetainė pranešimų siųsti negali, nebent ją įsidėjote į pradžios ekraną. Tada jos pranešimus išjungsite kaip programėlės: „Nustatymai“ › „Pranešimai“.
+Svetainė vėl klausia, ar leisti pranešimus? Nespauskite „Leisti“, ir tokių pranešimų nebus. „iPhone“ telefone svetainė pranešimų siųsti negali, nebent ją įsidėjote į pradžios ekraną. Tada jos pranešimus išjungsite kaip programėlės: „Nustatymai“ › „Pranešimai“.
