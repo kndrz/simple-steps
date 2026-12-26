@@ -1,0 +1,78 @@
+---
+# Naršyklės pamoka: padidinti svetainės puslapį kompiuteryje (mastelis). Ne mokinio tekstas.
+# Kodėl ši pamoka: nešiojamojo kompiuterio ekrane svetainių raidės dažnai per mažos, o žmonės prisikiša prie ekrano
+# ar kopijuoja tekstą kitur. Naršyklė padidina visą puslapį dviem klavišais ir įsimena dydį kiekvienai svetainei.
+# Faktai (2026-12-26):
+# - „Chrome“: „Ctrl“ ir + padidina, „Ctrl“ ir – sumažina, „Ctrl“ + 0 grąžina numatytąjį dydį („Mac“ – ⌘);
+#   „Ctrl“ + pelės ratukas aukštyn padidina (https://support.google.com/chrome/answer/157179?hl=lt).
+# - „Chrome“ meniu: „Daugiau“ › „Keisti mastelį“ – „Artinti“ (+), „Tolinti“ (–). Mastelis išsaugomas kiekvienai
+#   svetainei („Svetainės nustatymai“ › „Mastelio keitimo lygiai“), visiems puslapiams – „Nustatymai“ › „Išvaizda“ ›
+#   „Puslapio mastelio keitimas“ (https://support.google.com/chrome/answer/96810?hl=lt). Tai – kūno tekste.
+# - Tie patys klavišai veikia „Edge“, „Firefox“ ir „Safari“. Klavišai rašomi kaip docs/TRANSLATING.md („paspauskite
+#   „Ctrl“ ir „+““), „Mac“ – „Cmd“, kaip 25 ir 31 pamokose. Pliusas – ant to paties klavišo kaip =, „Shift“ spausti
+#   nereikia: tai – „Mac“ tip'e, kartu su dažniausia klaida (klavišai spaudžiami ne kartu). „Windows“ tip'e – skaičių
+#   klaviatūros pliusas ir pelės ratukas (157179). „Safari“ neturi trijų taškų, todėl „Mac“ tip'e jų nėra.
+# - Pakeitus mastelį, „Chrome“ adreso eilutėje rodo didinamąjį stiklą: 3 žingsnio paveikslėlis.
+# - Mokinys bando šiame puslapyje (away: none): svetainė tikrinama ir su dvigubai didesniu tekstu.
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/zoom/).
+id: 94-zoom-page
+status: published
+order: 326
+group: internet
+reviewed: 2026-12-26
+title: Padidinkite svetainę kompiuteryje
+summary: Raidės svetainėje per mažos? Dviem klavišais padidinsite visą puslapį, o naršyklė tai įsimins.
+minutes: 2
+recipe: how-to
+level: start
+teaches: [zoom-page]
+skills: {zoom-page: Padidinti puslapį naršyklėje}
+platforms: [windows, mac, chromebook]
+short:
+  - Paspauskite „Ctrl“ ir „+“ – puslapis padidės. Paspauskite kelis kartus, kol skaityti bus patogu.
+  - Per didelis? „Ctrl“ ir „−“ sumažins, o „Ctrl“ ir „0“ grąžins įprastą dydį.
+  - „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
+  - Naršyklė įsimins dydį – kitą kartą ši svetainė atsidarys tokio pat dydžio.
+steps:
+  - title: Kaip skaityti smulkias raides?
+    kind: read
+    text: |
+      Raidės svetainėje per mažos, o skaityti reikia.
+    compare:
+      - text: Prisikišti arčiau ekrano
+        why: Pavargs akys ir nugara, o raidės liks mažos.
+        good: false
+      - text: Nukopijuoti tekstą ir padidinti jį dokumente
+        why: Ilgai, o paveikslėliai ir mygtukai liks maži.
+        good: false
+      - text: Padidinti puslapį naršyklėje
+        why: Tinka. Padidės ir raidės, ir paveikslėliai, o naršyklė tai įsimins.
+        good: true
+  - title: Padidinkite šį puslapį
+    kind: do
+    only: [windows, chromebook]
+    away: none
+    text: Paspauskite „Ctrl“ ir „+“ (1) – šis puslapis padidės. Paspauskite dar kartą, kol skaityti bus patogu. Per didelis? „Ctrl“ ir „−“ (2) sumažins.
+    image:
+      src: media/shared/zoom/zoom-keys-windows.svg
+      alt: 'Klaviatūra ir naršyklės langas su didelėmis raidėmis. 1 – apibrėžti du klavišai: kairėje apačioje ir su pliusu viršutinės eilės gale. 2 – apibrėžtas klavišas su minusu šalia pliuso.'
+    tip: Neveikia? Paspauskite „Ctrl“ ir pliusą skaičių klaviatūroje dešinėje. Arba laikykite „Ctrl“ ir pasukite pelės ratuką aukštyn.
+  - title: Padidinkite šį puslapį
+    kind: do
+    only: [mac]
+    away: none
+    text: Paspauskite „Cmd“ ir „+“ (1) – šis puslapis padidės. Paspauskite dar kartą, kol skaityti bus patogu. Per didelis? „Cmd“ ir „−“ (2) sumažins.
+    image:
+      src: media/shared/zoom/zoom-keys-mac.svg
+      alt: 'Klaviatūra ir naršyklės langas su didelėmis raidėmis. 1 – apibrėžti du klavišai: apačioje su keturlapiu ženklu ir su pliusu viršutinės eilės gale. 2 – apibrėžtas klavišas su minusu šalia pliuso.'
+    tip: Neveikia? Paspauskite abu klavišus kartu. Pliusas – ant to paties klavišo kaip „=“.
+  - title: Dabar – jūsų svetainė
+    kind: do
+    away: true
+    text: Naujame skirtuke atidarykite svetainę, kurią skaitote dažnai – naujienas ar parduotuvę. Padidinkite ją taip pat. Didinamasis stiklas adreso eilutėje (1) rodo, kad dydis pakeistas.
+    image:
+      src: media/shared/zoom/zoom-site.svg
+      alt: 'Naršyklės langas su didelėmis raidėmis. 1 – adreso eilutės dešinėje apibrėžtas didinamasis stiklas su pliusu.'
+    tip: Naršyklė įsimins šios svetainės dydį. Įprastas dydis grįš, kai paspausite „Ctrl“ ir „0“ („Mac“ – „Cmd“ ir „0“).
+---
+Norite, kad visos svetainės būtų didesnės? „Chrome“ nustatymuose atidarykite „Išvaizda“ ir prie „Puslapio mastelio keitimas“ pasirinkite didesnį skaičių.
