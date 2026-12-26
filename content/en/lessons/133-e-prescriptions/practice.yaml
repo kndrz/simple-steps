@@ -5,7 +5,7 @@ check:
     answers:
       - text: I go back to the doctor for a slip.
         why: No need. The prescription is already in the system, and the pharmacist finds it with your ID.
-      - text: I show my ID card or passport.
+      - text: I show my ID.
         right: true
         why: Yes. With it, the pharmacist finds your prescription.
       - text: I ask for the medicine without a prescription and say I forgot.

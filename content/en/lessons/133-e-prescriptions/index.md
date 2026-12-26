@@ -12,7 +12,7 @@ group: services
 reviewed: 2026-12-26
 unverified: "The words come from the health app's user guide; nobody saw the screens after sign-in"
 countryChecked: [short 1, short 2, short 3, step 1 tip, step 2 tip, step 3 tip, step 4 tip]
-translatedFrom: {lang: lt, source: "6039c77ec16e", practice: "001c0a1d4db1"}
+translatedFrom: {lang: lt, source: "c89dd41faf47", practice: "001c0a1d4db1"}
 title: See your e-prescriptions
 summary: Which prescriptions are still valid, and until when? The health app shows it once you sign in.
 minutes: 4
@@ -64,7 +64,7 @@ steps:
     text: On the home screen, press the prescriptions section (1). It opens.
     image:
       src: media/shared/health/rx-home.svg
-      alt: 'A health app’s home screen on a phone: a list of sections. 1: the fifth line is outlined.'
+      alt: 'A health app’s home screen on a phone: a list of sections. 1: the prescriptions line is outlined.'
     tip: It may be called “Prescriptions” or “E-prescriptions”.
   - title: See what is valid
     kind: do
@@ -74,6 +74,6 @@ steps:
     image:
       src: media/shared/health/rx-list.svg
       alt: 'The prescriptions section opened on a phone, with three prescriptions. 1: in the first prescription, the line with a calendar sign is outlined. 2: at the bottom, a button is outlined.'
-    tip: There you may sort them by valid, bought and other. The active ingredient is printed on the medicine’s box too.
+    tip: On the page with all of them, you can choose which ones to see – valid, bought or other. The active ingredient is printed on the medicine’s box too.
 ---
 A prescription runs out and you still need the medicine? Ask your doctor. Never tell anyone your sign-in codes, even if they call “from the health system”.

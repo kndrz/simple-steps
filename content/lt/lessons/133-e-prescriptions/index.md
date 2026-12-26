@@ -73,7 +73,7 @@ steps:
     text: Pradžios ekrane paspauskite receptų skiltį (1) – ji išsiskleis.
     image:
       src: media/shared/health/rx-home.svg
-      alt: 'Telefone sveikatos programėlės pradžios ekranas – skilčių sąrašas. 1 – apibrėžta penktoji eilutė.'
+      alt: 'Telefone sveikatos programėlės pradžios ekranas – skilčių sąrašas. 1 – apibrėžta receptų eilutė.'
     tip: Programėlėje „esveikata“ ji vadinasi „Elektroniniai receptai“.
   - title: Pažiūrėkite, kas galioja
     kind: do
@@ -83,6 +83,6 @@ steps:
     image:
       src: media/shared/health/rx-list.svg
       alt: 'Telefone išskleista receptų skiltis su trimis receptais. 1 – pirmame recepte apibrėžta eilutė su kalendoriaus ženklu. 2 – apačioje apibrėžtas mygtukas.'
-    tip: „esveikata“ mygtukas vadinasi „Daugiau įrašų“. Ten receptus galite atsirinkti – galiojantys, įsigyti, kiti. Veiklioji medžiaga parašyta ir ant vaisto dėžutės.
+    tip: Programėlėje „esveikata“ šis mygtukas vadinasi „Daugiau įrašų“. Ten galite rinktis, kuriuos receptus rodyti – galiojančius, įsigytus ar kitus. Veiklioji medžiaga parašyta ir ant vaisto dėžutės.
 ---
 Receptas baigia galioti, o vaisto dar reikia? Kreipkitės į savo gydytoją. Prisijungimo kodų niekam nesakykite, net jei skambina „iš sveikatos sistemos“.
