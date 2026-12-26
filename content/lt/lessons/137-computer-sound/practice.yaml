@@ -3,7 +3,7 @@
 check:
   - question: Vaizdo pokalbyje kolega kalba, o jūs nieko negirdite. Kur žiūrite pirmiausia?
     answers:
-      - text: Į garsiakalbio ženklą prie laikrodžio.
+      - text: Į garso nustatymus prie laikrodžio.
         right: true
         why: Ten matysite, ar garsas nenutildytas.
       - text: Skambinu meistrui, kad pataisytų kompiuterį.
@@ -14,9 +14,9 @@ check:
     answers:
       - text: Garsas nutildytas.
         right: true
-        why: Spustelėkite ženklą – garsas įsijungs.
+        why: Atidarykite garso langą ir patraukite slankiklį dešinėn – garsas įsijungs.
       - text: Garsiakalbiai sugedo ir juos reikia keisti.
-        why: Ne. Garsas tik nutildytas – spustelėkite ženklą.
+        why: Ne. Garsas tik nutildytas – patraukite slankiklį.
       - text: Kompiuteris užkrėstas virusu.
         why: Ne. Tai tik nutildytas garsas.
   - question: Įsijungėte ausines, bet muzika vis tiek groja per garsiakalbius. Ką darote?

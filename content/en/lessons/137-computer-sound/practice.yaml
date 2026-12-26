@@ -3,7 +3,7 @@
 check:
   - question: On a video call, the other person is talking but you hear nothing. Where do you look first?
     answers:
-      - text: At the speaker sign by the clock.
+      - text: At the sound settings by the clock.
         right: true
         why: It shows whether the sound is muted.
       - text: I call a technician to fix the computer.
@@ -14,9 +14,9 @@ check:
     answers:
       - text: The sound is muted.
         right: true
-        why: Click the sign and the sound comes back.
+        why: Open the sound panel and drag the slider to the right; the sound comes back.
       - text: The speakers are broken and need replacing.
-        why: No. The sound is just muted; click the sign.
+        why: No. The sound is just muted; drag the slider.
       - text: The computer has a virus.
         why: No. It's just muted sound.
   - question: You put on headphones, but music still plays from the speakers. What do you do?

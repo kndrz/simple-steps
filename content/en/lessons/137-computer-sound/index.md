@@ -4,7 +4,7 @@ status: published
 order: 377
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "c34d37773af5", practice: "25c836df7798"}
+translatedFrom: {lang: lt, source: "37175d9f3283", practice: "c8ec2488fb97"}
 title: Set the sound on a computer
 summary: A video is silent, or plays outside your headphones? It's all in one sign by the clock.
 minutes: 3
@@ -16,7 +16,7 @@ platforms: [windows, mac, chromebook]
 short:
   - The sound is in the sign by the clock. On a Mac, it's two switches at the top right.
   - Slider to the right is louder, to the left quieter.
-  - The speaker is crossed out? Click it and the sound comes back.
+  - The speaker by the slider is crossed out? Click it or drag the slider, and the sound comes back.
   - The arrow next to the slider lets you pick your headphones.
 steps:
   - title: A video with no sound
@@ -38,7 +38,7 @@ steps:
     image:
       src: media/shared/sound/sound-windows.svg
       alt: 'A screen. 1: the speaker sign at the bottom right outlined. 2: the volume slider in the panel that popped up, outlined.'
-    tip: A speaker with a cross? Click it and the sound comes back.
+    tip: A cross on the speaker left of the slider? Click it and the sound comes back.
   - title: Turn it up
     kind: do
     only: [mac]
@@ -60,10 +60,10 @@ steps:
   - title: Sound into the headphones
     kind: do
     away: true
-    text: Headphones on, but the sound comes from the speakers? Click the arrow next to the slider (1) and pick the line with a headphones sign (2).
+    text: Headphones on, but the sound comes from the speakers? Open the sound panel again as in the last step. Click the arrow next to the slider (1) and pick the line with a headphones sign (2).
     image:
       src: media/shared/sound/sound-output.svg
       alt: 'A sound panel. 1: the arrow right of the slider outlined. 2: the line with a headphones sign in the list outlined.'
-    tip: On a Mac, click the sound box itself, not an arrow.
+    tip: No arrow (Mac)? Click the sound box itself.
 ---
-Silent everywhere, even with the slider to the right? Check that the video itself isn't muted: there's a speaker sign under it too. Wireless headphones? Connect them first; lesson 58 shows how.
+Silent everywhere, even with the slider to the right? Check that the video itself isn't muted: there's a speaker sign under it too. Wireless headphones? Connect them to the computer by Bluetooth first.

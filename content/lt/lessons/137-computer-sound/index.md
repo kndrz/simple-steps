@@ -27,7 +27,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Garsas – ženkle prie laikrodžio. „Mac“ – du jungikliai viršuje dešinėje.
   - Slankiklį dešinėn – garsiau, kairėn – tyliau.
-  - Garsiakalbis perbrauktas? Spustelėkite jį – garsas įsijungs.
+  - Prie slankiklio garsiakalbis perbrauktas? Spustelėkite jį arba patraukite slankiklį – garsas įsijungs.
   - Rodyklė šalia slankiklio leidžia pasirinkti ausines.
 steps:
   - title: Vaizdo įrašas be garso
@@ -49,7 +49,7 @@ steps:
     image:
       src: media/shared/sound/sound-windows.svg
       alt: 'Ekranas. 1 – apačioje dešinėje apibrėžtas garsiakalbio ženklas. 2 – iššokusiame lange apibrėžtas garsumo slankiklis.'
-    tip: Garsiakalbis su kryželiu? Spustelėkite jį – garsas įsijungs.
+    tip: Garsiakalbis slankiklio kairėje su kryželiu? Spustelėkite jį – garsas įsijungs.
   - title: Pagarsinkite
     kind: do
     only: [mac]
@@ -71,10 +71,10 @@ steps:
   - title: Garsas – į ausines
     kind: do
     away: true
-    text: Ausinės įjungtos, o garsas – iš garsiakalbių? Spustelėkite rodyklę šalia slankiklio (1) ir pasirinkite eilutę su ausinių ženklu (2).
+    text: Ausinės įjungtos, o garsas – iš garsiakalbių? Vėl atidarykite garso langą kaip ankstesniame žingsnyje. Spustelėkite rodyklę šalia slankiklio (1) ir pasirinkite eilutę su ausinių ženklu (2).
     image:
       src: media/shared/sound/sound-output.svg
       alt: 'Garso langas. 1 – dešinėje nuo slankiklio apibrėžta rodyklė. 2 – sąraše apibrėžta eilutė su ausinių ženklu.'
-    tip: '„Mac“ – spustelėkite ne rodyklę, o patį garso langelį.'
+    tip: Rodyklės nematote („Mac“)? Spustelėkite patį garso langelį.
 ---
-Visur tylu, net slankiklis dešinėje? Patikrinkite, ar nenutildytas pats vaizdo įrašas – jo apačioje irgi yra garsiakalbio ženklas. Belaidės ausinės? Pirmiausia jas prijunkite – kaip, rodo 58 pamoka.
+Visur tylu, net slankiklis dešinėje? Patikrinkite, ar nenutildytas pats vaizdo įrašas – jo apačioje irgi yra garsiakalbio ženklas. Belaidės ausinės? Pirmiausia prijunkite jas prie kompiuterio per „Bluetooth“.
