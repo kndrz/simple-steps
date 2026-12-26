@@ -5,7 +5,7 @@
 # (media/shared/bill/*.svg); the bank is the sign of a building. Facts and sources: the lt lesson.
 id: 67-pay-bill
 status: published
-translatedFrom: {lang: lt, source: "ff2e7618c22b", practice: "1bcb3ea6a043"}
+translatedFrom: {lang: lt, source: "0f38fbf2758f", practice: "1bcb3ea6a043"}
 countryChecked: [short 4, step 1 tip, step 4 tip]
 order: 296
 group: services
@@ -58,7 +58,7 @@ steps:
   - title: Check and confirm
     kind: do
     away: true
-    text: Press the blue button at the bottom. Check the account number and amount, then press the button again (1) and confirm. Confirm only a payment you just started. A green tick and the receipt appear (2).
+    text: Confirm only a payment you just started. Press the blue button at the bottom. Check the account number and amount, then press the button again (1) and confirm. A green tick and the receipt appear (2).
     image:
       src: media/shared/bill/bill-confirm.svg
       alt: 'Two phones. 1: in the payment summary, the blue button at the bottom is outlined. 2: on the next screen, under a green tick, the button with a document sign is outlined.'
