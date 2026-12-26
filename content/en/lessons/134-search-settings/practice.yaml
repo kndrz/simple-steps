@@ -1,0 +1,33 @@
+# Check yourself for lesson 134 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:.
+check:
+  - question: A friend suggests switching on dark mode, but you don't know where it is. What do you do?
+    answers:
+      - text: I download a separate app for dark mode.
+        why: No need. It's already in Settings, and a stranger's app doesn't need your permissions.
+      - text: I type dark in the Settings search box.
+        right: true
+        why: Yes. The search shows the rows with that word.
+      - text: I open every row in Settings in turn.
+        why: It takes long. The search finds it in seconds.
+  - question: You typed “screen brightness” in the search box, and the phone shows this. What do you do?
+    image:
+      src: media/shared/settings/search-nothing.svg
+      alt: 'The search in Settings on a phone: a typed word in the box, and below it, instead of results, a big crossed-out magnifier.'
+    answers:
+      - text: I decide my phone doesn't have it.
+        why: Too soon. Every phone has it, just under a different name.
+      - text: I restart the phone and type the same words.
+        why: The same words find nothing again. Try others.
+      - text: I type a shorter word, such as bright.
+        right: true
+        why: Yes. Makers name the same thing differently, so a shorter or another word often finds it.
+  - question: A lesson says “Settings › Accessibility › Display & Text Size”, and your phone has no such rows. What do you type in the search box?
+    answers:
+      - text: text
+        right: true
+        why: Yes. The last row of the way is the setting itself, so search for its word.
+      - text: access
+        why: You'd find only the start of the way, and you'd have to search again.
+      - text: settings
+        why: That's the whole app. You'd get lots of rows, not the one you need.

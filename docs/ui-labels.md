@@ -32,6 +32,9 @@ its source.
 - **Alarm.** Google Clock's tab is **Signalas**. iPhone Clock's tab is **Žadintuvas**.
 - **Battery.** **Akumuliatorius** on Google, iPhone and Samsung (Samsung, 2026). An older Samsung
   page says **Baterija**.
+- **Brightness.** Google and iPhone: **šviesumas** (**Šviesumo lygis**, **Ekranas ir šviesumas**).
+  Samsung: **ryškumas** (**Prisitaikantis ryškumas**). A search for one word doesn't find the
+  other (lesson 134).
 - **Trash.** Google Settings: **Šiukšliadėžė**. Samsung: **Šiukšlinė**.
 - **Block on iPhone.** iOS 26 uses **Blokuoti adresatą** both for a saved contact and for an
   unknown caller. The confirm button says the same. The older "Blokuoti šį skambintoją" is gone.
@@ -79,6 +82,7 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Išsaugoti programoje „Nuotraukos“ | Save to Photos | full-screen screenshot | (see lesson 31) | high |
 | Sinchronizuoti šį „iPhone“ | Sync this iPhone | Settings › your name › iCloud › Photos | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iph961b96c4d/ios) | high |
 | Wi-Fi | Wi-Fi | Settings | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iphd1cf4268/ios) | high |
+| paieškos laukas (no word: a magnifier) | search field | Settings: at the bottom on iOS 27, at the top on iOS 26 (lesson 134) | [Apple lt guide iph079e1fe9d](https://support.apple.com/lt-lt/guide/iphone/iph079e1fe9d/ios) | medium |
 | Gauti | Get | App Store, free app | AppStoreKit | high |
 | Atidaryti | Open | App Store, installed app | AppStoreKit | high |
 | Reklama | Ad | App Store, paid placement | AppStoreKit | high |
@@ -98,6 +102,7 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Nustatymai | Settings | app name | AOSP `settings_label` | high |
 | Ekranas | Display | Settings | AOSP `display_settings` | high |
 | Šrifto dydis | Font size | Settings › Display | AOSP `title_font_size`; [help 11183305](https://support.google.com/accessibility/android/answer/11183305?hl=lt) | high |
+| Šviesumo lygis · Prisitaikantis šviesumas | Brightness level · Adaptive brightness | Pixel, Settings › Ekranas ir palietimo funkcija (the same help page also says Ekranas ir lietimas; lesson 134) | [Pixel help 6111557](https://support.google.com/pixelphone/answer/6111557?hl=lt) | medium |
 | Saugykla | Storage | Settings | AOSP `storage_settings`; [help 7431795](https://support.google.com/android/answer/7431795?hl=lt) | high |
 | Vaizdo įrašai | Videos | Settings › Storage | AOSP `storage_videos` | high |
 | Šiukšliadėžė | Trash | Settings › Storage | AOSP `storage_trash` | high |
@@ -137,6 +142,7 @@ differ.
 | Nustatymai › Įrenginio priežiūra › Saugykla | Settings › Device care › Storage | Settings | [Samsung lt, 2024-10-01](https://www.samsung.com/lt/support/mobile-devices/why-is-my-phone-slowing-down-and-how-can-i-speed-it-up/) | medium |
 | Nustatymai › Įrenginio priežiūra › Akumuliatorius › Energijos taupymas (switch) | Settings › Device care › Battery › Power saving | Settings | [Samsung lt, 2026-06-15](https://www.samsung.com/lt/support/mobile-devices/patarimai-kaip-maksimaliai-isnaudoti-samsung-galaxy-telefono-akumuliatoriu/) | medium |
 | Nustatymai › Baterija | Settings › Battery | Settings (older wording) | [Samsung lt, 2025-11-26](https://www.samsung.com/lt/support/mobile-devices/kaip-pailginti-baterijos-veikimo-laika-su-energijos-taupymo-rezimu/) | medium (the 2026 page says Akumuliatorius) |
+| Nustatymai › Ekranas › Prisitaikantis ryškumas (ryškumas, not šviesumas) | Settings › Display › Adaptive brightness | Settings (lesson 134) | [Samsung lt, 2022-06-13](https://www.samsung.com/lt/support/mobile-devices/kaip-padidinti-ekrano-ryskuma-s22-serijos-telefone/) | medium (old page) |
 | Greitasis skydelis: swipe down from the top-right corner · Redaguoti · Atlikta | Quick panel · Edit · Done | One UI 8.5 | [Samsung lt, 2026-03-13](https://www.samsung.com/lt/support/mobile-devices/how-to-customize-the-quick-panel-on-the-samsung-galaxy-s26-series/) | high (version given) |
 | Žibintuvėlis | Flashlight | side-button option (the same word as the tile) | [Samsung lt, 2025-09-01](https://www.samsung.com/lt/support/mobile-devices/how-to-customize-the-side-button-with-new-features-on-your-galaxy-phone-and-tablet/) | medium |
 | Šiukšlinė · Atkurti · Trinti · Išvalyti | Recycle bin · Restore · Delete · Empty | My Files, Gallery; Nustatymai › Įrenginio priežiūra › Saugykla › Šiukšlinė | [Samsung lt, One UI 6, 2024-01-22](https://www.samsung.com/lt/support/apps-services/atnaujinta-mano-failu-siukslines-funkcija-galaxy-irenginiuose-kuriuose-idiegta-one-ui-6) | high (version given) |
@@ -216,6 +222,7 @@ row.
 | Samsung Contacts: the save key ("Įrašyti" or "Išsaugoti"?) | Samsung | No Lithuanian Samsung page shows adding a contact (searched 2026-12-25). A reviewer recalls "Įrašyti" (low). |
 | Samsung's quick-panel tile for power saving | Samsung | The setting is "Energijos taupymas"; no page names the tile itself. |
 | Flashlight tile on a Pixel ("Žibintuvėlis"?) | Pixel | Not looked up in AOSP SystemUI yet. Samsung's word is checked. |
+| Settings search finds a row from the start of a word ("šviesum" → Šviesumo lygis, Ekranas ir šviesumas) | Android, iPhone | Lesson 134 teaches it; nobody tried it on a phone. |
 | iPhone Maps start-route button ("Pradėti" or "Pirmyn") | iPhone | Apple's lt guide text says "Pradėti", and its picture description says "Pirmyn". |
 | Password dialog's join key when joining Wi-Fi | iPhone | Not found in lt (en: Join). |
 | Google Search's heading over ads ("Remiami rezultatai"?) and its hide key | web | Google's "Sponsored results" heading (October 2025) not yet seen in Lithuanian; google.com answers a script with a check. |
