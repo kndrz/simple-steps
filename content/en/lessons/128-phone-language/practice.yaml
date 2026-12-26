@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 128 (docs/LESSONS.md): every question is a new situation. When translating:
+# translate the words, keep the order of answers and right:. No "Try it" screen: the learner tries on a real phone.
+check:
+  - question: You got a phone that speaks a language you don't know. How do you find the settings?
+    answers:
+      - text: I look for the gear sign.
+        right: true
+        why: A gear means settings on every phone, whatever the language.
+      - text: I press everything in turn.
+        why: You might change something by mistake. Look for the gear; that's the settings.
+      - text: I take the phone to a shop.
+        why: No need. The gear and the globe lead you to the languages, even if you can't read the words.
+  - question: The list of languages is long and in a foreign language. How do you spot yours?
+    answers:
+      - text: It's written in my own language.
+        right: true
+        why: Every language in the list is written in its own words, so you will find it.
+      - text: It's always first in the list.
+        why: No, the list is sorted, and the first one is often the current language. Look for your language's own name.
+      - text: It has a little flag.
+        why: Usually there are no flags. Look for your language's own name.
+  - question: You changed the language, but one app is still in English. What does that mean?
+    answers:
+      - text: It doesn't have my language.
+        right: true
+        why: An app shows only the languages it has. Your phone is set up right.
+      - text: The change didn't work.
+        why: It did, the other menus have changed. That app just doesn't have your language.
+      - text: I have to delete the app.
+        why: No need. It works as before, just in English.
