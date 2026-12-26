@@ -30,7 +30,7 @@ group: device
 reviewed: 2026-12-25
 unverified: "Žodžiai – iš „Google“, „Samsung“ ir „Apple“ lietuviškų pagalbos puslapių; tikrame telefone jų ir jutiklio vietos niekas nepatikrino"
 title: Atrakinkite telefoną pirštu ar veidu
-summary: Nusibodo kaskart rinkti kodą? Telefonas atsirakins palietus pirštu ar į jį pažiūrėjus, o kodas liks atsargai.
+summary: Nusibodo kaskart rinkti kodą? Telefonas atsirakins, kai jį paliesite pirštu ar į jį pažiūrėsite, o kodas liks atsargai.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -42,7 +42,7 @@ short:
   - „Android“ telefone atidarykite **Nustatymai**, paieškoje parašykite „piršt“ ir paspauskite piršto atspaudo eilutę.
   - „iPhone“ telefone atidarykite **Nustatymai**, **„Face ID“ ir prieigos kodas**, tada **Nustatyti „Face ID“**.
   - Įrašykite savo kodą, tada kelis kartus palieskite jutiklį pirštu arba lėtai pasukite galvą ratu.
-  - Paleistas iš naujo telefonas vėl paprašys kodo. Laikykite jį užsirašę namuose, ne prie telefono.
+  - Paleistas iš naujo telefonas vėl paprašys kodo. Kodą laikykite užsirašę namuose, ne prie telefono.
 steps:
   - title: Raskite piršto atspaudą
     kind: do
@@ -60,7 +60,7 @@ steps:
     only: [android]
     away: true
     sensitive: true
-    text: Įrašykite PIN kodą ir spauskite „Sutinku“ arba „Tęsti“, kol pasirodys piršto atspaudo ženklas. Dėkite ant jo pirštą (1), suvibravus patraukite ir vėl dėkite, kol ratas užsipildys (2).
+    text: Įrašykite PIN kodą ir paspauskite „Sutinku“ arba „Tęsti“, kol pasirodys piršto atspaudo ženklas. Uždėkite ant jo pirštą (1). Kai telefonas suvibruos, patraukite ir vėl uždėkite, kol ratas užsipildys (2).
     image:
       src: media/shared/lock/finger-add-android.svg
       alt: 'Du telefonai. 1 – ekrano apačioje apibrėžtas pilkas piršto atspaudo ženklas. 2 – kitame ekrane apibrėžtas tas pats ženklas, aplink jį – pilnas žalias ratas.'

@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 87 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame telefone.
 check:
-  - question: Paleidote telefoną iš naujo, ir jis prašo kodo, nors pirštą pridėjote. Ką darote?
+  - question: Paleidote telefoną iš naujo, o jis prašo kodo, nors pirštą pridėjote. Ką darote?
     image:
       src: media/shared/lock/code-after-restart.svg
       alt: Telefono ekranas. Viršuje spynelė, po ja šeši tušti apskritimai, apačioje skaičių mygtukai.
@@ -13,7 +13,7 @@ check:
         why: Pirštas niekur nedingo. Įrašykite kodą – paskui jis vėl veiks.
       - text: Nešu telefoną taisyti.
         why: Telefonas nesugedo – taip jis saugo jūsų duomenis. Įrašykite kodą.
-  - question: Draugas siūlo pridėti ir jo pirštą, kad galėtų jums padėti. Ką darote?
+  - question: Draugas siūlo pridėti ir savo pirštą, kad galėtų jums padėti. Ką darote?
     answers:
       - text: Pridedu tik savo pirštus.
         right: true
@@ -22,7 +22,7 @@ check:
         why: Jo pirštas atrakintų viską, kas telefone. Pridėkite tik savo pirštus.
       - text: Pridedu, bet tik vieną jo pirštą.
         why: Ir vienas pirštas atrakina visą telefoną. Pridėkite tik savo pirštus.
-  - question: Rankos šlapios ar purvinos, ir telefonas piršto neatpažįsta. Ką darote?
+  - question: Rankos šlapios ar purvinos, todėl telefonas piršto neatpažįsta. Ką darote?
     answers:
       - text: Nusišluostau pirštą arba įrašau kodą.
         right: true
