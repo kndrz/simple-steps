@@ -77,6 +77,7 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Vaizdo įrašai | Videos | Media Types | PhotosUICore | high |
 | Neseniai ištrinta | Recently Deleted | Collections › Utilities | PhotosUICore | high |
 | Išsaugoti programoje „Nuotraukos“ | Save to Photos | full-screen screenshot | (see lesson 31) | high |
+| Prenumeratos | Subscriptions | Settings › your name (lesson 90) | AppleAccountIntents.appex · Subscriptions (an App Intents name; the Settings row itself not looked up) | medium |
 | Sinchronizuoti šį „iPhone“ | Sync this iPhone | Settings › your name › iCloud › Photos | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iph961b96c4d/ios) | high |
 | Wi-Fi | Wi-Fi | Settings | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iphd1cf4268/ios) | high |
 | Gauti | Get | App Store, free app | AppStoreKit | high |
@@ -110,6 +111,9 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Ekrano kopija | Screenshot | power-button menu | AOSP frameworks/base `global_action_screenshot` | high |
 | „Play“ parduotuvė | Play Store | app name | [Play help 190860](https://support.google.com/googleplay/answer/190860?hl=lt) | high |
 | Įdiegti | Install | Play Store app page | [Play help 113409](https://support.google.com/googleplay/answer/113409?hl=lt) | high |
+| Mokėjimai ir prenumeratos | Payments & subscriptions | Play Store › your picture (lesson 90) | [Play help 9281767](https://support.google.com/googleplay/answer/9281767?hl=lt) | high |
+| Atšaukti prenumeratą | Cancel subscription | Play Store › a subscription (lesson 90) | [Play help 7018481](https://support.google.com/googleplay/answer/7018481?hl=lt) | high |
+| Prenumeruoti iš naujo | Resubscribe | Play Store › a cancelled subscription (lesson 90 tip) | [Play help 7018481](https://support.google.com/googleplay/answer/7018481?hl=lt) | high |
 | Telefonas | Phone | Google Phone app | [Phone help 6325463](https://support.google.com/phoneapp/answer/6325463?hl=lt) ("Telefono programą") | high |
 | Skambučių istorija | Call history | Google Phone tab (icon alt "Naujausi") | [Phone help 6325463](https://support.google.com/phoneapp/answer/6325463?hl=lt) | high |
 | Blokuoti / pranešti apie šlamštą | Block / report spam | Google Phone › a call | [Phone help 6325463](https://support.google.com/phoneapp/answer/6325463?hl=lt) | high |
@@ -220,6 +224,8 @@ row.
 | Flashlight tile on a Pixel ("Žibintuvėlis"?) | Pixel | Not looked up in AOSP SystemUI yet. Samsung's word is checked. |
 | iPhone Maps start-route button ("Pradėti" or "Pirmyn") | iPhone | Apple's lt guide text says "Pradėti", and its picture description says "Pirmyn". |
 | Password dialog's join key when joining Wi-Fi | iPhone | Not found in lt (en: Join). |
+| Play Store: the subscriptions line after „Mokėjimai ir prenumeratos“ („Prenumeratos“?) | Android | Google's lt help names only the menu line before it (searched 2026-12-25). Lesson 90 names it in quotes. |
+| iPhone: the cancel key on a subscription's page („Atšaukti prenumeratą“?) | iPhone | Apple's lt help page shows it in English, "Cancel Subscription"; the page comes from Apple's server, so it is not in iOS's strings. Lesson 90 names it in quotes. |
 | Google Search's heading over ads ("Remiami rezultatai"?) and its hide key | web | Google's "Sponsored results" heading (October 2025) not yet seen in Lithuanian; google.com answers a script with a check. |
 | Everything after signing in to ChatGPT, Gemini, Claude and Copilot (settings, chat list, delete) | web | Nobody signed in to write the lessons; only help pages. |
 | Edge's own Lithuanian words on screen | Edge | Only Microsoft's machine-translated help page. |
