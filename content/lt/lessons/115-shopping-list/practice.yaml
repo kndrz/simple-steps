@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 115 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Rašote sąrašą. Visi pirkiniai susiliejo į vieną ilgą eilutę. Ką darote?
+    answers:
+      - text: Po kiekvieno spaudžiu naują eilutę.
+        right: true
+        why: Tada kiekvienas pirkinys gaus savo langelį.
+      - text: Rašau kablelius tarp pirkinių ir taip palieku.
+        why: Tada liks vienas langelis visiems. Spauskite naują eilutę.
+      - text: Ištrinu sąrašą ir rašau ant popieriaus.
+        why: Nereikia. Užtenka naujų eilučių.
+  - question: Parduotuvėje pažymėjote kiaušinius, bet jų neradote. Ką darote?
+    answers:
+      - text: Paspaudžiu langelį dar kartą.
+        right: true
+        why: Žymė dings, ir kiaušiniai vėl lauks sąraše.
+      - text: Ištrinu visą sąrašą ir rašau iš naujo.
+        why: Nereikia. Užtenka nuimti vieną žymę.
+      - text: Palieku – kitą kartą atsiminsiu.
+        why: Nepasikliaukite atmintimi. Nuimkite žymę.
+  - question: Kitą savaitę vėl einate apsipirkti. Kur rasite praeitą sąrašą?
+    answers:
+      - text: Užrašų programoje.
+        right: true
+        why: Ten lieka visi užrašai, kol jų neištrinate.
+      - text: Nuotraukų galerijoje, prie kitų.
+        why: Ne. Sąrašas – užraše, ne nuotraukoje.
+      - text: Jis dingo, kai užrakinau telefoną.
+        why: Ne. Užrašai išsisaugo patys.
