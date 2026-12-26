@@ -76,7 +76,7 @@ steps:
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodį, apibrėžta pirmoji rasta eilutė.'
       marked: [didinamąjį stiklą]
       unmarked: {Nustatymai: earlier}
-    tip: Eilutė vadinasi „Tarptinklinis duomenų ryšys“, „Samsung“ – „Tarptinklinis duomenų siuntimas“. Nieko nerado? „Tinklas ir internetas“ › „SIM kortelės“ („Samsung“ – „Ryšiai“ › „Mobilieji tinklai“).
+    tip: Eilutė vadinasi „Tarptinklinis duomenų ryšys“, „Samsung“ – „Tarptinklinis duomenų siuntimas“. Nieko nerado? „Tinklas ir internetas“ › „SIM kortelės“ › jūsų SIM („Samsung“ – „Ryšiai“ › „Mobilieji tinklai“).
   - title: Raskite jungiklį
     kind: do
     only: [iphone]
@@ -91,10 +91,10 @@ steps:
   - title: Išjunkite jungiklį
     kind: do
     away: true
-    text: Jungiklis spalvotas, rutuliukas dešinėje? Paspauskite jį (1) – jis taps pilkas, o rutuliukas nuslinks į kairę. Telefono internetas užsienyje išsijungs, o „Wi-Fi“ veiks.
+    text: Eilutėje „Tarptinklinis duomenų ryšys“ („iPhone“ – „Duomenų tarptinklinis ryšys“, „Samsung“ – „Tarptinklinis duomenų siuntimas“) jungiklis spalvotas, rutuliukas dešinėje? Paspauskite jį (1) – jis taps pilkas, o rutuliukas nuslinks į kairę.
     image:
       src: media/shared/roaming/roaming-switch.svg
       alt: 'Padidinta eilutė su jungikliu. 1 – apibrėžtas žalias įjungtas jungiklis. Rodyklė žemyn į tą pačią eilutę, kurioje jungiklis pilkas, rutuliukas kairėje; šalia – žalia varnelė.'
-    tip: Jungiklis jau pilkas? Tarptinklinis ryšys jau išjungtas – nieko daryti nereikia. Nenorite ir skambučių? Įjunkite lėktuvo režimą.
+    tip: Jungiklis jau pilkas? Tarptinklinis ryšys jau išjungtas – nieko daryti nereikia. Išjungus telefono internetas užsienyje neveiks, o „Wi-Fi“ veiks. Nenorite ir skambučių? Įjunkite lėktuvo režimą.
 ---
 Grįžę ar atvykę ten, kur telefono internetas kainuoja kaip namie, jungiklį vėl įjunkite – kitaip telefono internetas ten neveiks. Lėktuvo režimas išjungia ir skambučius; „Wi-Fi“ jame galima įjungti atskirai.
