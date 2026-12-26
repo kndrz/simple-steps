@@ -9,7 +9,7 @@ check:
         right: true
         why: One link, and your friend sees the whole video.
       - text: I give up; nothing can be done.
-        why: It can. Drive holds 15 GB free, enough for hours of video.
+        why: It can. A Google account holds 15 GB free; that's room for several long videos.
   - question: You sent a link, and your friend writes “Need access”. What happened?
     answers:
       - text: Your friend's phone is broken.

@@ -9,7 +9,7 @@ check:
         right: true
         why: Viena nuoroda – ir draugas mato visą įrašą.
       - text: Atsisakau – nieko nepadarysi.
-        why: Galima. Nemokamai diske telpa 15 GB – užtenka daug valandų vaizdo įrašų.
+        why: Galima. Nemokamai „Google“ paskyroje telpa 15 GB – užtenka ne vienam ilgam įrašui.
   - question: Nusiuntėte nuorodą, o draugas rašo „Reikia prieigos“. Kas nutiko?
     answers:
       - text: Draugo telefonas sugedo.
