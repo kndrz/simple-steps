@@ -18,7 +18,7 @@ status: published
 order: 112
 group: safe
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "2a64bfa2398d", practice: "5e214e851e55"}
+translatedFrom: {lang: lt, source: "51e428bb3783", practice: "5e214e851e55"}
 title: Block an unwanted number
 summary: The same unknown number keeps calling? Block it in a minute, and it can no longer get through.
 minutes: 3
@@ -83,7 +83,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      The phone asks once more. Press the red **Block Contact** (1). The red line at the bottom turns blue and now offers to unblock.
+      The phone asks once more. Press the red **Block Contact** (1). The red line at the bottom turns blue.
 
       Blocked the wrong number? Press that blue line: it unblocks.
     image:

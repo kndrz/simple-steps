@@ -18,7 +18,7 @@
 id: 32-book-doctor
 status: published
 countryChecked: [short 1, short 5, step 2 open, step 3 tip, step 4 tip, step 5 tip]
-translatedFrom: {lang: lt, source: "88b0945c619e", practice: "0010feff01ef"}
+translatedFrom: {lang: lt, source: "a8f7f7842d81", practice: "0010feff01ef"}
 order: 250
 group: services
 reviewed: 2026-12-24
@@ -99,6 +99,7 @@ steps:
     tip: No visit needed yet? Do not book, just come back here. The page lists your visits, and you can cancel one there.
   - title: Then you sign in
     kind: read
+    sensitive: true
     text: |
       The page asks you to sign in. Many pages let you do it through your bank: choose the phone (1) and compare the code (2).
 

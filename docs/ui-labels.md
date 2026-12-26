@@ -83,6 +83,9 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Atidaryti | Open | App Store, installed app | AppStoreKit | high |
 | Reklama | Ad | App Store, paid placement | AppStoreKit | high |
 | Maršruto nurodymai | Directions | Maps | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/ipha84a94043/26/ios/26) | medium |
+| Asmeninis interneto prieigos taškas | Personal Hotspot | Settings › Cellular (Mobilusis ryšys) | SettingsCellularAppIntentsExtension · CELLULAR_SETTINGS_PERSONAL_HOTSPOT_PATH | high |
+| Valdymo centras · Fiksuoti orientaciją (red when locked) | Control Center · Portrait Orientation Lock | swipe down from the top-right corner (lesson 93) | [Apple lt guide iph3badf94ec](https://support.apple.com/lt-lt/guide/iphone/iph3badf94ec/ios) | medium |
+| „Wi-Fi“ viešosios interneto prieigos taškas · Mobilioji saitvietė ir siejimas › Mobilioji saitavietė | Hotspot & tethering · Mobile Hotspot and Tethering › Mobile Hotspot | Android settings; Samsung (lesson 85) | [Android help 9059108](https://support.google.com/android/answer/9059108?hl=lt) · [samsung.com/lt](https://www.samsung.com/lt/support/mobile-devices/mobilioji-saitaviete/) | medium |
 
 ## Android: Google's apps and AOSP (Lithuanian)
 
@@ -120,6 +123,8 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Nuorodos | Directions | Google Maps, place card | [Maps help 144339](https://support.google.com/maps/answer/144339?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
 | Pradėti · Uždaryti | Start · Exit | Google Maps navigation | [Maps help 3273406](https://support.google.com/maps/answer/3273406?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
 | Tinklas ir internetas › Internetas · Prisijungti | Network & internet › Internet · Connect | Settings, Wi-Fi | [help 9075847](https://support.google.com/android/answer/9075847?hl=lt) | medium |
+| Įspėjimas dėl duomenų ir riba | Data warning & limit | Pixel, Settings › SIM cards (lesson 84) | [Pixel help 2819524](https://support.google.com/pixelphone/answer/2819524?hl=lt) | medium |
+| Ryšiai › Duomenų naudojimas › Mobiliųjų duomenų naudojimas | Connections › Data usage › Mobile data usage | Samsung settings (lesson 84) | [samsung.com/lt, mobile data limit](https://www.samsung.com/lt/support/mobile-devices/kaip-nustatyti-mobiliuju-duomenu-limita/) | medium |
 
 ## Samsung (One UI, Lithuanian)
 
@@ -138,6 +143,7 @@ differ.
 | Telefonas › Naujausi › Informacija › Blokuoti | Phone › Recents › Details › Block | Samsung Phone | [Samsung lt, 2022-12-14](https://www.samsung.com/lt/support/mobile-devices/kaip-uzblokuoti-ir-atblokuoti-adresatus-samsung-ismaniajame-telefone/) | medium (old page) |
 | Adresatai › Daugiau › Blokuoti adresatą | Contacts › More › Block contact | Samsung Contacts | same page | medium (old page) |
 | Nustatymai › Programos · Pašalinti · Gerai | Settings › Apps · Uninstall · OK | Settings | [Samsung lt, 2021-12-16](https://www.samsung.com/lt/support/mobile-devices/kaip-tvarkyti-programas-jusu-galaxy-ismaniajame-telefone/) | medium (old page) |
+| Automatinis pasukimas (blue when on) · Portreto režimas · Gulsčiasis režimas (when off) | Auto rotate · Portrait · Landscape | Quick panel tile (lesson 93) | [Samsung lt](https://www.samsung.com/lt/support/mobile-devices/ka-daryti-jei-nepasisuka-telefono-ekranas/) | medium |
 
 ## Websites (Lithuanian)
 
@@ -183,6 +189,9 @@ Signed-in screens of the AI services haven't been seen. See [Still to check](#st
 | Rūšiuoti pagal · Nuo mažiausio iki didžiausio įvertinimo | Sort by · Lowest to highest rating | Chrome Web Store reviews | read live 2026-12-20 | high |
 | Pridėti plėtinį · Plėtiniai · Pašalinti iš „Chrome“ · Pašalinti | Add extension · Extensions · Remove from Chrome · Remove | Chrome | [CWS help 2664769](https://support.google.com/chrome_webstore/answer/2664769?hl=lt) | medium |
 | Atšaukti · Skaityti ir keisti visus jūsų duomenis visose svetainėse | Cancel · Read and change all your data on all websites | Chrome's add-extension window | Chromium `generated_resources_lt.xtb`, `ui_strings_lt.xtb` | high |
+| Privatumas ir sauga › Svetainės nustatymai › Pranešimai · Leidžiama siųsti pranešimus · Blokuoti | Privacy and security › Site settings › Notifications · Allowed to send notifications · Block | Chrome Settings on a computer (lesson 88) | [Chrome help 3220216](https://support.google.com/chrome/answer/3220216?hl=lt) | medium |
+| Nustatymai › Svetainės nustatymai › Pranešimai | Settings › Site settings › Notifications | Chrome on Android (lesson 88) | Chromium `browser_ui_strings_lt.xtb`, `android_chrome_strings_lt.xtb` (read 2026-12-25); the switches in the list from a review, not a real phone | medium |
+| Naujas inkognito langas | New Incognito window | Chrome's menu on a computer (lesson 89) | [Chrome help 95464](https://support.google.com/chrome/answer/95464?hl=lt) | medium |
 | DI naujovės · „Gemini“ narš. „Chrome“ | AI innovations · Gemini in Chrome | Chrome 159 Settings | Chromium `generated_resources_lt.xtb` (checked 2026-12-20, lesson 21) | high |
 | Gauti · Gauti plėtinį · Leisti · Leisti plėtinius iš kitų parduotuvių · Pridėti plėtinį | Get · Get extension · Allow · Allow extensions from other stores · Add extension | Edge in the Chrome Web Store | [Microsoft lt help](https://support.microsoft.com/lt-lt/microsoft-edge/add-turn-off-or-remove-extensions-in-microsoft-edge-9c0ec68c-2fbc-2f2c-9ff0-bdc76f46b026) (machine-translated; read 2026-12-25) | medium |
 | Plėtiniai · Valdyti plėtinius · Daugiau veiksmų · Pašalinti iš „Microsoft Edge“ | Extensions · Manage extensions · More actions · Remove from Microsoft Edge | Edge | the same page | medium |

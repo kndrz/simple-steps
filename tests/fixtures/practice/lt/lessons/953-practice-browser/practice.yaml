@@ -31,7 +31,7 @@ try:
         next: 'Mygtukas **Kitas** skirtas jau turimam adresui. O jūs kuriate naują.'
         forgot: Tai skirta pamirštam adresui atgauti. O jūs kuriate naują.
       feedback:
-        right: Atsiveria trumpas sąrašas. Klausiama, kam skirta paskyra.
+        right: Atsidaro trumpas sąrašas. Klausiama, kam skirta paskyra.
         again: Pažiūrėkite į tris mėlynas eilutes po puslapio tekstu. Viena jų – **Sukurti paskyrą**.
         hint: Tai vidurinė iš trijų, tarp „Pamiršote el. pašto adresą?“ ir „Kitas“.
     - do: tap
@@ -42,7 +42,7 @@ try:
         work: Ši skirta įmonei. O jūs kuriate paskyrą sau.
         child: Ši skirta vaiko paskyrai. O jūs kuriate paskyrą sau.
       feedback:
-        right: Atsiveria puslapis jūsų vardui.
+        right: Atsidaro puslapis jūsų vardui.
         again: Pažiūrėkite į sąrašą po „Sukurti paskyrą“. Paspauskite **Asmeniniams tikslams**.
         hint: Tai pirmoji sąrašo eilutė.
   done:

@@ -65,6 +65,7 @@ steps:
   - title: Prisijunkite prie „Gemini“
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
+    sensitive: true
     text: |
       Turite „Gmail“? Tinka ta pati „Google“ paskyra.
     there: Ten spauskite **Prisijungti** ir pasirinkite savo „Google“ paskyrą.

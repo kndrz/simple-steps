@@ -1,0 +1,30 @@
+# Check yourself for lesson 73 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real site.
+check:
+  - question: You missed a show yesterday, but you know its name. What do you do?
+    answers:
+      - text: I press the magnifying glass and type the name.
+        right: true
+        why: The search finds the show, and you can play it.
+      - text: I wait for a repeat on TV.
+        why: Maybe there will be one, but on the site you can watch it now.
+      - text: I look for it on free film sites.
+        why: Such sites are often full of tricky ads. Watch it on the broadcaster's site.
+  - question: The picture is small in the middle of your phone. How do you make it bigger?
+    answers:
+      - text: I spread two fingers on the screen.
+        why: That makes the whole page bigger, not the picture. Press the four corners.
+      - text: I press the four corners under the picture.
+        right: true
+        why: The picture fills the whole screen. Turn the phone on its side.
+      - text: I make the phone's letters bigger.
+        why: Letters don't make the picture bigger. Press the four corners under it.
+  - question: A site asks for your card number “to watch the show”. What do you do?
+    answers:
+      - text: I type it in; the show is worth it.
+        why: The public broadcaster's shows are free. This isn't its site.
+      - text: I close it and open the broadcaster's site myself.
+        right: true
+        why: Type the address yourself. The real site asks for no card.
+      - text: I type it in, but only an old card.
+        why: An old card may still work. No card is needed here at all.

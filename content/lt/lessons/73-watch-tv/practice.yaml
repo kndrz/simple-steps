@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 73 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikroje svetainėje.
+check:
+  - question: Vakar praleidote laidą, bet pavadinimą žinote. Ką darote?
+    answers:
+      - text: Paspaudžiu didinamąjį stiklą ir įrašau pavadinimą.
+        right: true
+        why: Paieška ras laidą, ir galėsite ją paleisti.
+      - text: Laukiu, kol laidą pakartos per televizorių.
+        why: Gal ir pakartos, bet svetainėje ją pažiūrėsite dabar.
+      - text: Ieškau laidos nemokamų filmų svetainėse.
+        why: Tokios svetainės dažnai pilnos apgaulingų reklamų. Žiūrėkite transliuotojo svetainėje.
+  - question: Vaizdas mažas telefono viduryje. Kaip jį padidinti?
+    answers:
+      - text: Priartinu ekraną dviem pirštais.
+        why: Taip padidinsite visą puslapį, ne vaizdą. Paspauskite keturis kampus.
+      - text: Paspaudžiu keturis kampus po vaizdu.
+        right: true
+        why: Vaizdas užpildys visą ekraną. Pasukite telefoną gulsčiai.
+      - text: Padidinu telefono raides.
+        why: Raidės vaizdo nepadidina. Paspauskite keturis kampus po vaizdu.
+  - question: Svetainė prašo kortelės numerio „laidai pažiūrėti“. Ką darote?
+    answers:
+      - text: Įvedu – laida to verta, kitaip nepažiūrėsiu.
+        why: Visuomeninio transliuotojo laidos nemokamos. Tai ne jo svetainė.
+      - text: Uždarau ir atidarau tikrą svetainę.
+        right: true
+        why: Įrašykite adresą patys. Tikroje svetainėje kortelės neprašo.
+      - text: Įvedu, bet tik seną kortelę.
+        why: Ir sena kortelė gali veikti. Kortelės čia nereikia visai.

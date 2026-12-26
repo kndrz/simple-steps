@@ -17,7 +17,7 @@
 #   language, signed out, and use that answer, shortened.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: "7cd6d804f0a8", practice: "ddef0bff3353"}
+translatedFrom: {lang: lt, source: "550ce06837e4", practice: "ddef0bff3353"}
 order: 5
 group: ai
 reviewed: 2026-12-23
@@ -86,21 +86,22 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: No menu? Tap the box once, then hold your finger on it again.
+    tip: No menu? Press the box once, then hold your finger on it again.
   - title: Ask the same thing
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       You can use ChatGPT without an account. The answer comes in a few seconds.
-    there: There, click the box. Hold Ctrl (on a Mac, Cmd) and press V, then Enter.
+    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then Enter.
     prompt: How do I remove limescale from a kettle?
     image:
       src: media/shared/chatgpt/type.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. Several lines of notes in the grown text field, which is circled. The microphone sign is at its bottom right, next to the round send button.'
-    tip: Nothing appeared? First press **1. Copy**, then click the box again, hold Ctrl and press V. On a Mac, press Cmd instead of Ctrl.
+    tip: Nothing appeared? First press **1. Copy**, then click the box again and press Ctrl and V. On a Mac, Cmd and V.
   - title: 'Write: Shorter'
     kind: do
+    only: [android, iphone]
     text: |
       In the same chat, write **Shorter** (1) and press the arrow (2). A shorter answer appears.
     image:
@@ -108,15 +109,36 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first answer, 1 marks a short request typed in the field, not sent yet, and 2 the round button with the arrow.'
       marked: [Shorter, arrow]
     tip: Too hard to follow? Write “Explain it more simply”. No need to ask again. AI remembers the chat.
+  - title: 'Write: Shorter'
+    kind: do
+    only: [windows, mac, chromebook]
+    text: |
+      In the same chat, write “Shorter” and press Enter. A shorter answer appears.
+    image:
+      src: media/shared/chatgpt/send.svg
+      alt: The ChatGPT page with a short request typed in the text field. At the right of the field, the round button with the arrow is circled. You can press it instead of Enter.
+    tip: Too hard to follow? Write “Explain it more simply”. No need to ask again. AI remembers the chat.
   - title: Now, your own question
     kind: do
-    open: {url: https://chatgpt.com, name: ChatGPT}
+    only: [android, iphone]
     text: |
       Ask about something on your mind today. For example: **What can I make for dinner with potatoes and eggs?**
-    there: There, write your question and press the arrow.
+
+      In the same chat, write your question and press the arrow.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top, with a question typed in the text field. Enlarged on the right: the round send button with the arrow is circled.'
+    tip: Hard to type? Press the microphone in the box and say your question.
+  - title: Now, your own question
+    kind: do
+    only: [windows, mac, chromebook]
+    text: |
+      Ask about something on your mind today. For example: **What can I make for dinner with potatoes and eggs?**
+
+      In the same chat, write your question and press Enter.
+    image:
+      src: media/shared/chatgpt/send.svg
+      alt: The ChatGPT page with a question typed in the text field. At the right of the field, the round button with the arrow is circled.
     tip: Hard to type? Press the microphone in the box and say your question.
 ---
 AI (artificial intelligence) is a program you talk to in plain words. It answers in a few seconds. There are no special commands.

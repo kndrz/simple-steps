@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 100 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Žemėlapyje gatvių pavadinimai per smulkūs. Ką darote?
+    image:
+      src: media/shared/pinch/pinch-map.svg
+      alt: 'Telefonas su žemėlapiu, gatvių pavadinimai labai smulkūs.'
+    answers:
+      - text: Praskečiu du pirštus.
+        right: true
+        why: Žemėlapis padidės, ir pavadinimai taps įskaitomi.
+      - text: Užmerkiu vieną akį.
+        why: Raidės nuo to nepadidės. Praskėskite du pirštus.
+      - text: Ieškau popierinio žemėlapio.
+        why: Nereikia. Telefono žemėlapį galima padidinti.
+  - question: Padidinote nuotrauką, bet reikiama vieta liko už ekrano krašto. Ką darote?
+    answers:
+      - text: Stumiu nuotrauką vienu pirštu.
+        right: true
+        why: Padidintą vaizdą galima stumti į bet kurią pusę.
+      - text: Laukiu, kol nuotrauka pasislinks pati.
+        why: Pati nepasislinks. Pastumkite ją vienu pirštu.
+      - text: Pasuku telefoną.
+        why: Vaizdas pasisuks, bet ta vieta neatsiras. Pastumkite pirštu.
+  - question: Nuotrauka padidinta per daug. Kaip grąžinti?
+    answers:
+      - text: Ištrinu nuotrauką.
+        why: Ne! Nuotrauka dings. Užtenka suglausti pirštus.
+      - text: Suglaudžiu du pirštus.
+        right: true
+        why: Nuotrauka sumažės iki įprasto dydžio.
+      - text: Perkraunu telefoną.
+        why: Nereikia. Suglauskite pirštus.

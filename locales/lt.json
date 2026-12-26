@@ -2,6 +2,7 @@
   "meta": {
     "langName": "Lietuvių",
     "dir": "ltr",
+    "ogLocale": "lt_LT",
     "quotes": "„“",
     "letters": "aąbcčdeęėfghiįyjklmnoprsštuųūvzž",
     "tagline": "Kompiuteris, telefonas ir dirbtinis intelektas – paprastais žodžiais",
@@ -15,6 +16,7 @@
     "sameWords": "sms",
     "computerWords": "kompiuter*, pele, pelės, ctrl",
     "hardWords": "jungiatės = prisijungiate, jungiasi = prisijungia",
+    "avoidWords": "atverk* = atidarykite, atsiver* = atsidaro / atsidarys, atsivėr* = atsidarė, neatverk* = neatidarykite, neatveri* = neatidaro / neatidarau, nebakstel* = nespauskite, atveri* = atidaro / atidarau, atvert* = atidaryti / atidarytas, ženkliuk* = piktograma (programėlės) arba ženklas (mygtuko), bakstel* = paspauskite, skrinšot* = ekrano kopija, aplikacij* = programėlė, prisilogin* = prisijunkite, papildin* = plėtinys, brukal* = šlamštas",
     "cookieWindows": "chatgpt.com = Atmesti nebūtinus, forumcinemas.lt = Atmesti, google.com = Atmesti viską, gemini.google.com = Atmesti viską + Skaityti daugiau, chromewebstore.google.com = Atmesti viską, copilot.com = Reject, claude.ai = Reject",
     "offWords": "išjunk*, nuimkite varnel*, atžymėk*",
     "phoneWords": "telefon*",
@@ -51,7 +53,7 @@
     "continueCheck": "{title}. Žingsniai atlikti, liko klausimai pabaigoje.",
     "nextLesson": "Pradėti kitą pamoką",
     "moreSoon": "Daugiau pamokų su žingsniais dar rašoma. Trumposios versijos jau paruoštos.",
-    "greeting": "Sveiki, {name}",
+    "greeting": "Mokosi: {name}",
     "howItWorks": "Čia pirmą kartą? Pažiūrėkite, kaip veikia ši svetainė"
   },
   "start": {
@@ -98,7 +100,7 @@
     "levelJump": "Lygiai",
     "level": "Lygis: {level}",
     "devices": "Skirta: {devices}",
-    "learnFirst": "Prieš tai pravartu mokėti"
+    "learnFirst": "Pravartu jau mokėti"
   },
   "levels": {
     "title": "Pamokos pagal lygį",
@@ -117,7 +119,7 @@
     "yes": "Taip",
     "no": "Ne arba nežinau",
     "yesNext": "Toliau – kitas klausimas",
-    "noHint": "Tada pradėkite nuo: {level}",
+    "noHint": "Tada pradėkite nuo lygio: {level}",
     "lastYesHint": "Tada jums tinka: {level}",
     "skip": "Praleisti klausimus ir pamatyti visus lygius"
   },
@@ -131,7 +133,7 @@
   "devices": {
     "title": "Kokį įrenginį turite?",
     "hint": "Kiekviename įrenginyje žingsniai šiek tiek skiriasi.",
-    "stepsFor": "Žingsniai skirti: {device}",
+    "stepsFor": "Žingsniai šiam įrenginiui: {device}",
     "other": "Ne jūsų įrenginys? Pasirinkite kitą",
     "here": "Čia buvote praėjusį kartą",
     "remember": "Jūsų atsakymą įsiminsime šiame įrenginyje, tad kitos pamokos to nebeklaus. Pakeisti galėsite paspaudę „Ne jūsų įrenginys? Pasirinkite kitą“ pamokos, kuri to klausia, pradžioje.",
@@ -151,8 +153,8 @@
       "pick": "Pasirinkti ekrano kopiją",
       "pickFile": "Arba pasirinkite failą",
       "again": "Pasirinkti kitą",
-      "paste": "Kompiuteryje laikykite nuspaudę Ctrl ir paspauskite V („Mac“ kompiuteryje – Cmd ir V).",
-      "done": "Štai jūsų ekrano kopija. Pavyko!",
+      "paste": "Kompiuteryje paspauskite „Ctrl“ ir „V“ („Mac“ kompiuteryje – „Cmd“ ir „V“).",
+      "done": "Štai jūsų ekrano kopija.",
       "alt": "Jūsų ekrano kopija",
       "wrong": "Tai ne paveikslėlis. Pirmiausia padarykite ekrano kopiją, tada bandykite dar kartą.",
       "note": "Kopiją matote tik jūs – ši svetainė jos niekur nesiunčia."
@@ -193,7 +195,7 @@
     "zoomTitle": "Padidintas paveikslėlis",
     "zoomBigger": "Didesnis",
     "zoomSmaller": "Mažesnis",
-    "zoomClose": "Užverti paveikslėlį",
+    "zoomClose": "Uždaryti paveikslėlį",
     "extra": {
       "summary": "Pagalba: {parts}",
       "tabs": "skirtukai",
@@ -202,21 +204,21 @@
     }
   },
   "comeBack": {
-    "text": "Palikite šią pamoką atvertą, tada grįžkite čia.",
+    "text": "Palikite šią pamoką atidarytą, tada grįžkite čia.",
     "how": "Kaip grįžti čia",
     "close": "Supratau"
   },
   "open": {
-    "newTab": "(atsivers naujame skirtuke)",
+    "newTab": "(atsidarys naujame skirtuke)",
     "button": "Atidaryti {address}",
-    "opens": "Atsivers naujame skirtuke.",
+    "opens": "Atsidarys naujame skirtuke.",
     "cookies": "Langas apie slapukus? Paspauskite {key}.",
     "cookiesVia": "Langas apie slapukus? Paspauskite {key}. Tokio mygtuko dar nėra? Pirma paspauskite {via}.",
     "named": "Atidaryti „{name}“"
   },
   "wayBack": {
     "tab": {
-      "label": "Grįžti į pamoką:",
+      "label": "Norėdami grįžti į pamoką,",
       "any": "perjunkite į jos skirtuką.",
       "android": "paspauskite skirtukų mygtuką {icon} ir pasirinkite šią pamoką.",
       "iphone": "paspauskite {icon}, tada „Visi skirtukai“ (arba du kvadratėlius) ir šią pamoką.",
@@ -269,7 +271,7 @@
           "3": "Naršyklėje kitas puslapis? Paspauskite skirtukų mygtuką ir pasirinkite šią pamoką."
         },
         "computer": {
-          "1": "Paspauskite naršyklės ženkliuką ekrano apačioje.",
+          "1": "Ekrano apačioje paspauskite naršyklės piktogramą.",
           "2": "Naršyklėje kitas puslapis? Viršuje paspauskite šios pamokos skirtuką."
         }
       },
@@ -357,11 +359,11 @@
   "explain": {
     "open": "Paaiškinti paprastai",
     "title": "Paprastai tariant",
-    "close": "Užverti paaiškinimą"
+    "close": "Uždaryti paaiškinimą"
   },
   "practice": {
     "title": "Išbandykite čia",
-    "intro": "Ekranas, panašus į tikrą, – čia galite pasipraktikuoti. Viskas, ką darote, lieka šiame puslapyje, ir niekas neskaičiuojama.",
+    "intro": "Čia galite pasipraktikuoti ekrane, panašiame į tikrą. Viskas, ką darote, lieka šiame puslapyje. Niekas neskaičiuojama.",
     "screen": "Praktikos ekranas: {name}",
     "screens": {
       "browser": "naršyklė",
@@ -393,9 +395,9 @@
     "comesBackOther": "Šią užduotį gausite dar kartą, tik su kitu pavyzdžiu.",
     "typeHere": "Rašykite čia",
     "enter": "Enter",
-    "hint": "Rodyti užuominą",
+    "hint": "Parodyti užuominą",
     "right": "Teisingai.",
-    "again": "Dar ne.",
+    "again": "Ne čia. Pabandykite dar kartą.",
     "close": "Beveik.",
     "holdLonger": "Palaikykite pirštą šiek tiek ilgiau, kol atsiras meniu.",
     "hintLabel": "Užuomina:",
@@ -470,13 +472,13 @@
     "manage": "Pakeisti ar pašalinti vardą",
     "edit": "Pakeisti: {name}",
     "remove": "Pašalinti: {name}",
-    "removeConfirm": "Pašalinti iš šio įrenginio žmogų „{name}“ ir išsaugotą pažangą?",
+    "removeConfirm": "Pašalinti iš šio įrenginio vardą „{name}“ ir su juo išsaugotą pažangą?",
     "removeYes": "Taip, pašalinti",
     "removeNo": "Ne, palikti",
     "noScript": "Ši naršyklė negali čia parodyti vardų. Visos pamokos vis tiek veikia."
   },
   "footer": {
-    "notAffiliated": "Ši svetainė nesusijusi su joje minimomis bendrovėmis ir jų neatstovauja. Gmail ir Gemini yra Google LLC prekių ženklai, ChatGPT – OpenAI, Claude – Anthropic, Copilot – Microsoft bendrovių grupės, Smart-ID – SK ID Solutions AS.",
+    "notAffiliated": "Ši svetainė nesusijusi su joje minimomis bendrovėmis ir jų neatstovauja. Gmail, Gemini, Chrome, Android, Google Maps ir Google Play yra Google LLC prekių ženklai; iPhone, Mac, Safari, App Store ir iCloud – Apple Inc.; Copilot, Windows ir Edge – Microsoft bendrovių grupės; WhatsApp ir Messenger – Meta Platforms, Inc.; ChatGPT – OpenAI; Claude – Anthropic; Viber – Rakuten Viber; Firefox – Mozilla Foundation; Samsung – Samsung Electronics Co., Ltd.; Smart-ID – SK ID Solutions AS. Kiti produktų pavadinimai priklauso jų savininkams.",
     "licenses": "Svetainės kodas – MIT licencija. Pamokų tekstai – CC BY 4.0. Kitų bendrovių programų ekrano kopijos rodomos mokymo tikslais (citavimo išimtis) ir šioms licencijoms nepriklauso.",
     "thirdParty": "Šrifto, piktogramų ir spalvų licencijos",
     "contact": "Kontaktai:",
@@ -525,7 +527,7 @@
     "listNew": "Dar nepradėtos",
     "onDevice": "Jūsų pažanga išsaugota šiame įrenginyje, šioje naršyklėje. Paskyros nereikia.",
     "otherDevice": "Tęsti kitame įrenginyje",
-    "otherDeviceText": "Atsispausdinkite pažangos kortelę.",
+    "otherDeviceText": "Atsispausdinkite pažangos kortelę: su ja galėsite mokytis toliau kitame įrenginyje, net be el. pašto.",
     "otherDeviceEmail": "Arba išsaugokite pažangą su savo el. pašto adresu.",
     "print": "Spausdinti pažangos kortelę",
     "save": "Išsaugoti pažangą su el. paštu",
@@ -535,7 +537,7 @@
     "yourData": "Jūsų duomenys",
     "download": "Atsisiųsti mano duomenis",
     "downloadHint": "Failas su viskuo, ką ši svetainė apie jus saugo.",
-    "exportAbout": "Viskas, ką ši svetainė apie jus saugo. 0 žingsnis: pasiekėte pamokos pabaigą. Kiti žingsniai: užduotys, kurias pažymėjote paspaudę „Toliau“ („undone“: vėliau žymą nuėmėte).",
+    "exportAbout": "Viskas, ką ši svetainė apie jus saugo. 0 žingsnis: pasiekėte pamokos pabaigą. Kiti žingsniai: užduotys, kurias pažymėjote paspaudę „Toliau“ (žyma „undone“ reiškia, kad pažymėjimą vėliau nuėmėte).",
     "deleteDevice": "Ištrinti mano pažangą šiame įrenginyje",
     "deleteDeviceAsk": "Ar tikrai? Žingsniai, baigti šiame įrenginyje, dings.",
     "deleteDeviceYes": "Taip, ištrinti",
@@ -562,7 +564,7 @@
     "doneTitle": "Atlikta. Jūsų pažanga išsaugota.",
     "doneText": "Kitame įrenginyje atsidarykite šią svetainę, pasirinkite „Išsaugoti mano pažangą“ ir įrašykite tą patį el. pašto adresą.",
     "toLessons": "Eiti į pamokas",
-    "signedIn": "Esate prisijungę. Jūsų pažanga išsaugota su jūsų el. pašto adresu.",
+    "signedIn": "Esate prisijungę. Pažanga išsaugota su jūsų el. pašto adresu.",
     "syncNow": "Atnaujinti dabar",
     "synced": "Viskas atnaujinta. Jūsų pažanga išsaugota.",
     "signOut": "Atsijungti šiame įrenginyje",
@@ -588,23 +590,23 @@
       "send": "Nepavyko išsiųsti laiško. Patikrinkite adresą ir bandykite dar kartą.",
       "network": "Nėra ryšio. Patikrinkite internetą ir bandykite dar kartą.",
       "rate": "Per daug bandymų. Palaukite kelias minutes.",
-      "auth": "Esate atjungti. Prisijunkite iš naujo.",
+      "auth": "Jūsų prisijungimas baigėsi. Prisijunkite iš naujo.",
       "server": "Mūsų pusėje kažkas nepavyko. Pabandykite vėliau."
     }
   },
   "card": {
     "title": "Mano pažangos kortelė",
-    "intro": "Atsispausdinkite šį puslapį ir pasilikite. Su juo galėsite tęsti kitame įrenginyje, net be el. pašto.",
+    "intro": "Atsispausdinkite šį puslapį ir pasilikite. Su juo galėsite mokytis toliau kitame įrenginyje, net be el. pašto.",
     "printButton": "Spausdinti šį puslapį",
     "learner": "Kas mokosi: {name}",
     "date": "Atspausdinta: {date}",
-    "purpose": "Kortelė saugo, kurias pamokas jau baigėte. Laikykite ją saugioje vietoje. Pradėję kitame telefone ar kompiuteryje, nuskenuokite kodą – pažanga persikels. Paskyros nereikia.",
+    "purpose": "Kortelė saugo, kurias pamokas jau baigėte. Laikykite ją saugioje vietoje. Pradėję kitame telefone ar kompiuteryje, nuskaitykite kodą – pažanga persikels. Paskyros nereikia.",
     "lessons": "Mano pamokos",
     "empty": "Dar nepradėjote nė vienos pamokos. Pradėkite, tada atsispausdinkite kortelę.",
     "notStarted": "Dar nepradėtos pamokos: {n}",
     "leftOut": "Į kodą netilpusios pamokos: {n}. Jų pažangą matysite tik šiame įrenginyje.",
     "qrTitle": "Tęsti kitame įrenginyje",
-    "qrHint": "Nukreipkite telefono kamerą į šį kvadratą. Tada atidarykite rodomą nuorodą.",
+    "qrHint": "Nukreipkite telefono kamerą į šį kvadratinį kodą ir paspauskite atsiradusią nuorodą.",
     "qrLabel": "Kvadratinis kodas, kuris atidaro jūsų pažangą kitame įrenginyje",
     "wordTitle": "Arba įrašykite šiuos žodžius",
     "wordHint": "Kitame įrenginyje atsidarykite {url} ir įrašykite šiuos žodžius.",
@@ -630,7 +632,7 @@
     "find": "Rasti mano pažangą",
     "found": "Atlikta. Pažanga iš jūsų kortelės dabar yra šiame įrenginyje.",
     "notFound": "Šių žodžių neradome. Patikrinkite juos kortelėje.",
-    "noWords": "Ši svetainė neturi žodžių kodų. Kortelėje esantį kvadratinį kodą nuskaitykite telefono kamera.",
+    "noWords": "Kortelėje yra kvadratinis kodas. Atidarykite telefono kamerą, nukreipkite ją į kodą ir paspauskite atsiradusią nuorodą.",
     "toLessons": "Eiti į pamokas"
   },
   "prompt": {

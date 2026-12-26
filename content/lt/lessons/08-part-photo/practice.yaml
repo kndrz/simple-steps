@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys savo daikto nuotrauką iškart siunčia tikram DI (2 žingsnis).
 check:
-  - question: Nuotraukoje lentelės numerio neįskaitote net jūs. Siųsti ją DI?
+  - question: Nuotraukoje lipduko numerio neįskaitote net jūs. Siųsti ją DI?
     answers:
       - text: Taip. DI įskaitys.
         why: DI gali spėti ir nurodyti ne tą detalę. Fotografuokite dar kartą.

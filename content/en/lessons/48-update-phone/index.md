@@ -13,7 +13,7 @@ id: 48-update-phone
 status: published
 order: 130
 group: device
-translatedFrom: {lang: lt, source: "fb2b79b57f80", practice: "5eea3554fbcc"}
+translatedFrom: {lang: lt, source: "1610bc192266", practice: "5eea3554fbcc"}
 reviewed: 2026-12-24
 title: Update your phone
 summary: Updates close the gaps scammers creep through. Find the update in Settings and install it.
@@ -48,7 +48,7 @@ steps:
       alt: 'Two Android phones with the settings list. 1: a ringed line near the bottom of the list. 2: on the next page, the ringed first line with a round arrow sign.'
       marked: [System, Software updates]
       unmarked: {Settings: earlier}
-    tip: Press the first line that appears.
+    tip: In the search, the first letters are enough. Press the first line that appears. Another list opened? Press **System update**.
   - title: Find the updates
     kind: do
     only: [iphone]
