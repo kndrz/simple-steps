@@ -68,10 +68,6 @@ a:hover {
 }
 /* An outside link in a lesson's or a page's text opens in a new tab (src/lib/markdown.ts): a small
    arrow out of a box after its words says so, like on the "Open gmail.com" key. */
-/* Its last word and the arrow keep one line: the arrow never wraps alone (the 320 × 568 walk). */
-a .link-end {
-  white-space: nowrap;
-}
 a .icon-new-tab {
   width: 0.8em;
   height: 0.8em;

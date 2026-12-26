@@ -7,7 +7,7 @@
  * its short version (not its steps) in production; so does a lesson marked `unverified:` on a
  * site that does not allow it (shownAs in lesson-versions.ts).
  */
-import { keepDashOnLine, keepShortHyphens, keepWordsWhole } from './hyphens';
+import { keepShortHyphens, keepWordsWhole } from './hyphens';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { getCollection } from 'astro:content';
@@ -579,9 +579,7 @@ export async function pagesFor(lang: string): Promise<LocalizedPage[]> {
 }
 
 const prepare = (text: string, lang: string, source: string) =>
-  keepDashOnLine(
-    keepShortHyphens(resolveContentLinks(renderTemplate(text, templateContext(lang), source, { escapeHtml: true }), lang, localeHref)),
-  );
+  keepShortHyphens(resolveContentLinks(renderTemplate(text, templateContext(lang), source, { escapeHtml: true }), lang, localeHref));
 
 /** One Markdown renderer per language: its outside links say "(opens in a new tab)" in that language. */
 const renderers = new Map<string, ReturnType<typeof createMarkdown>>();

@@ -34,7 +34,6 @@ level: start
 teaches: [reopen-tab]
 skills: {reopen-tab: Grąžinti uždarytą skirtuką}
 platforms: [windows, mac, chromebook]
-phone: 110-reopen-tab-phone
 short:
   - Kartu paspauskite „Ctrl“, „Shift“ ir „T“ – ką tik uždarytas skirtukas grįš.
   - Paspauskite dar kartą – grįš ir prieš jį uždarytas.

@@ -785,16 +785,9 @@
 .player.check-player {
   max-width: var(--page);
 }
-.check-player > .player-head {
+.check-player > :is(.player-head, .player-nav) {
   width: 100%;
   max-width: var(--measure);
-}
-/* Back / Finish keep the reading width, their bar the page's (PR 292 re-walk, 1366 × 768): narrower,
-   a question beside a picture ran on beside it, its words cut by the bar's end; now what the bar
-   covers is under it all the way across, and check-fit.ts moves a cut question whole under it. */
-.check-player > .player-nav {
-  width: 100%;
-  padding-inline-end: max(0px, 100% - var(--measure));
 }
 .check-player > .player-say {
   padding-bottom: var(--s-4);

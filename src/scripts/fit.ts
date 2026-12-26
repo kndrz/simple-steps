@@ -205,54 +205,6 @@ function firstLineBottom(text: Element): number | null {
   return null;
 }
 
-/**
- * Where the step's first sentence ends (px from the window's top): its first full stop, question or
- * exclamation mark, or colon before a space or the end, in the words in sight (a version for
- * another device is hidden); no such mark: the end of the words. The come-back card's steps keep it
- * whole above the keys (initFit › sentenceFirst).
- */
-function firstSentenceBottom(text: Element): number | null {
-  const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
-  let last: number | null = null;
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    const words = node.textContent ?? '';
-    if (!words.trim() || !node.parentElement?.checkVisibility()) continue;
-    const range = document.createRange();
-    range.selectNodeContents(node);
-    const rects = [...range.getClientRects()].filter((r) => r.height > 0);
-    if (!rects.length) continue;
-    last = rects[rects.length - 1]!.bottom;
-    const end = /[.!?…:](?=\s|$)/.exec(words);
-    if (!end) continue;
-    range.setStart(node, end.index);
-    range.setEnd(node, end.index + 1);
-    const mark = [...range.getClientRects()].filter((r) => r.height > 0);
-    return mark.length ? mark[mark.length - 1]!.bottom : last;
-  }
-  return last;
-}
-
-/** px: the least width of a tall drawing on a short phone (the 320 × 568 walk: lessons 68, 73 and 74 drew a phone 70px wide). */
-const PORTRAIT_WIDTH = 120;
-/**
- * A tall picture (a drawn phone, upright) on a short screen: the height that keeps it PORTRAIT_WIDTH
- * wide, set for player.css (`data-portrait`, `--portrait-floor`) over its 30% cap; 0 for any other.
- */
-function portraitFloor(picture: Element): number {
-  if (!(picture instanceof HTMLImageElement)) return 0;
-  const wide = picture.naturalWidth || Number(picture.getAttribute('width')) || 0;
-  const high = picture.naturalHeight || Number(picture.getAttribute('height')) || 0;
-  const tall = wide > 0 && high > wide * 1.2 && window.innerHeight < 600;
-  picture.toggleAttribute('data-portrait', tall);
-  if (!tall) {
-    picture.style.removeProperty('--portrait-floor');
-    return 0;
-  }
-  const floor = Math.ceil((Math.min(PORTRAIT_WIDTH, picture.getBoundingClientRect().width) * high) / wide);
-  picture.style.setProperty('--portrait-floor', `${floor}px`);
-  return floor;
-}
-
 export function initFit() {
   const nav = document.querySelector<HTMLElement>('.player-nav');
   const text = document.querySelector<HTMLElement>('.step-text');
@@ -348,8 +300,6 @@ export function initFit() {
    * (one column, the keys stuck): 'mid', right after the step's words and before its Do block, or
    * 'up', right under the title (and the come-back card), before the words.
    */
-  /** The picture over the words keeps the first sentence in sight, not only the first line (cardSentenceUnder). */
-  let sentenceFirst = false;
   type Place = 'late' | 'mid' | 'up';
   const home = media ? { parent: media.parentElement, next: media.nextElementSibling } : null;
   const say = text?.parentElement ?? null;
@@ -391,7 +341,6 @@ export function initFit() {
     // The picture shown: the file, its window around the marks (a phone, src/lib/crop.ts), or a video.
     const picture = [...media.querySelectorAll('img, video, .crop')].find((el) => el.getClientRects().length);
     if (!picture) return null;
-    const tall = portraitFloor(picture);
     const box = picture.getBoundingClientRect();
     const words = text.getBoundingClientRect();
     if (box.left >= words.right || box.right <= words.left) return null;
@@ -399,11 +348,10 @@ export function initFit() {
     const floor = picture === crop ? windowFloor(crop, box.width) : 0;
     // On the first screen it may get as small as on a short phone (minPicture): smaller there beats
     // bigger under the keys, and its zoom key shows it whole.
-    const smallest = Math.max(Math.min(minPicture(picture, true), box.height), floor, Math.min(tall, box.height));
+    const smallest = Math.max(Math.min(minPicture(picture, true), box.height), floor);
     // Its zoom key: the bottom of what the picture's box holds (not its margin under it).
     const after = [...media.children].filter((el) => el.getClientRects().length).map((el) => el.getBoundingClientRect().bottom);
-    // The first line in sight; on an away step with the come-back card, the first sentence (sentenceFirst).
-    const line = sentenceFirst ? firstSentenceBottom(text) : firstLineBottom(text);
+    const line = firstLineBottom(text);
     if (line !== null && words.top >= box.bottom) after.push(line);
     const key = doKey()?.getBoundingClientRect();
     if (key && key.top >= box.bottom) after.push(key.bottom);
@@ -469,8 +417,6 @@ export function initFit() {
     const it = room();
     if (!media || !it || placed === 'late') return;
     const fitted = Math.max(it.smallest, Math.min(Math.floor(it.height), it.most));
-    // At its smallest it gives no more room (tests/e2e/come-back.spec.ts reads it).
-    media.toggleAttribute('data-fit-smallest', fitted <= it.smallest);
     if (fitted !== Math.floor(it.height)) media.style.setProperty('--fit', `${fitted}px`);
     if (it.crop) shapeWindow(it.crop, fitted);
   };
@@ -590,16 +536,6 @@ export function initFit() {
   };
 
   // The Open key or the come-back card's keys under the title, moved to wait under the keys.
-  /**
-   * A phone's come-back card in sight, the step's first sentence under the keys (lessons 34 and 45
-   * step 2 at 360 × 640: "Atidarykite programėlę" over "More below", what to open under it).
-   */
-  const cardSentenceUnder = () => {
-    if (!text || !window.matchMedia?.(PHONE).matches) return false;
-    if (![...document.querySelectorAll<HTMLElement>('.come-back')].some((card) => card.checkVisibility())) return false;
-    const end = firstSentenceBottom(text);
-    return end !== null && end > keysTop() - window.scrollY + 0.5;
-  };
   const headWaits = () =>
     blocks.some(
       (block) => block.matches(':is(.player-head, .player-say) :is(.come-back-keys, [data-open])') && block.style.marginTop !== '',
@@ -691,8 +627,7 @@ export function initFit() {
    * sight. Under the "More below" line a key shown whole stays whole, and a key cut by the keys that
    * showed 48px or more (pressable, its words in sight) keeps 48px: a key cut through its words looks
    * broken (round 19's lesson 8 step 2 at 360 × 740). Less than that was no key to press: the line
-   * says there is more in its place (the amber key keeps its top 12px while the step fits, then
-   * shows 48px or waits wholly under the line: coverCut).
+   * says there is more in its place (the amber key keeps its top 12px, tests/e2e/fold.spec.ts).
    */
   const inSight = () => {
     const edge = keysTop() - window.scrollY;
@@ -719,33 +654,17 @@ export function initFit() {
    * With "More below" on, a key the line's edge runs through that shows less than its words (its
    * top only, the Open key at 320 × 568: lessons 6 step 2, 11 step 4; PR 292 review) waits wholly
    * under the line: the bar grows upwards over it (`--more-cover`, player.css), a key in sight
-   * stands whole or with its words, never cut through them. The amber key too, when less than 48px
-   * of it shows (PR 292 follow-up: lesson 26 step 3 at 320 × 568 showed its top 30px): the line says
-   * there is more, a strip of amber over it read as a broken key.
+   * stands whole or with its words, never cut through them. Not the amber key: its top 12px say
+   * there is a key to press next (tests/e2e/fold.spec.ts).
    */
-  /** The amber key cut by the line's edge with less than 48px of it above (26 step 3 at 320 × 568: 30px). */
-  const stub = () => {
-    const amber = [...(player?.querySelectorAll<HTMLElement>(AMBER) ?? [])].find(
-      (key) => !key.closest('.player-nav, dialog, [hidden]') && key.getClientRects().length,
-    );
-    if (!amber) return false;
-    const edge = keysTop() - window.scrollY;
-    const box = amber.getBoundingClientRect();
-    return box.top < edge - 0.5 && box.bottom > edge + 0.5 && edge - box.top < PRESSABLE * remPx();
-  };
   const coverCut = () => {
     if (!nav) return;
     const edge = keysTop() - window.scrollY;
     let cover = 0;
     for (const key of player?.querySelectorAll<HTMLElement>(CONTROLS) ?? []) {
-      if (key.closest('.player-nav, dialog, [hidden]') || !key.getClientRects().length) continue;
+      if (key.closest('.player-nav, dialog, [hidden]') || !key.getClientRects().length || key.matches(AMBER)) continue;
       const box = key.getBoundingClientRect();
       if (!(box.top < edge - 0.5 && box.bottom > edge + 0.5)) continue;
-      // The amber key: 48px of it or none, its words read or not (`stub`).
-      if (key.matches(AMBER)) {
-        if (edge - box.top < PRESSABLE * remPx()) cover = Math.max(cover, Math.ceil(edge - box.top) + 1);
-        continue;
-      }
       const words = document.createRange();
       words.selectNodeContents(key);
       const lines = [...words.getClientRects()].filter((r) => r.height > 0);
@@ -753,27 +672,6 @@ export function initFit() {
       if (!lines.length || Math.max(...lines.map((r) => r.bottom)) <= edge + 0.5) continue;
       if (edge - box.top >= PRESSABLE * remPx()) continue;
       cover = Math.max(cover, Math.ceil(edge - box.top) + 1);
-    }
-    // A line of the step's words the line's edge runs through: the bar covers it whole, a solid band
-    // under the last whole line (the 320 × 568 walk: "↓ More below" lay over half a line of words).
-    const walker = document.createTreeWalker(
-      player?.querySelector('.player-say > .step-text') ?? document.createElement('div'),
-      NodeFilter.SHOW_TEXT,
-    );
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      if (!node.textContent?.trim() || !node.parentElement?.checkVisibility() || node.parentElement.closest('dialog, [hidden]')) continue;
-      const range = document.createRange();
-      range.selectNodeContents(node);
-      for (const line of range.getClientRects()) {
-        if (line.height > 0 && line.top < edge - 0.5 && line.bottom > edge + 0.5) cover = Math.max(cover, Math.ceil(edge - line.top) + 1);
-      }
-    }
-    // A block whose top edge only peeks over the line (a Copy box's dashed frame): under the band too.
-    for (const block of player?.querySelectorAll<HTMLElement>('.player-say > *, [data-fit-media]') ?? []) {
-      if (!block.getClientRects().length || block.querySelector(CONTROLS)) continue;
-      const box = block.getBoundingClientRect();
-      if (box.top < edge - 0.5 && box.bottom > edge + 0.5 && edge - box.top < remPx())
-        cover = Math.max(cover, Math.ceil(edge - box.top) + 1);
     }
     if (cover) nav.style.setProperty('--more-cover', `${cover}px`);
   };
@@ -808,31 +706,19 @@ export function initFit() {
     // The picture keeps its place and gives way first, down to its smallest (fitPicture): placed
     // again for the taller bar it went under the Do block, out of sight (lesson 6 step 2 at 360 × 640).
     fitAll(true);
-    if (fits() && !stub()) return coverCut();
-    // Fits, but the amber key shows less than 48px over the line: the head and the words stand
-    // closer to bring it whole; when that does not do, it waits wholly under the line (coverCut).
-    const plainFits = fits();
+    if (fits()) return coverCut();
     player?.classList.add('is-snug', 'is-words-close');
     fitAll(true);
     if (fits()) return coverCut();
     player?.classList.remove('is-words-close');
     if (!snug) player?.classList.remove('is-snug');
-    if (plainFits) {
-      fitAll(true);
-      return coverCut();
-    }
-    // Still the first line above the line: it stays, a key it would cut waiting wholly under it
-    // (coverCut; the 320 × 568 walk: any step's parts under the keys say so, the first line guarded).
-    fitAll(true);
-    if (lineUp()) return coverCut();
     nav.removeAttribute('data-more-first');
     nav.removeAttribute('data-more-below');
     fitAll(keepPlace);
   };
 
   const refit = (keepPlace = false) => {
-    player?.classList.remove('is-snug', 'is-words-close', 'is-card-tight');
-    sentenceFirst = false;
+    player?.classList.remove('is-snug', 'is-words-close');
     openTight(false);
     // The phone's "More below" (moreFirst) is decided again, the step measured without it first.
     if (nav?.hasAttribute('data-more-first')) {
@@ -859,15 +745,6 @@ export function initFit() {
     if (player && headWaits()) {
       player.classList.add('is-snug');
       fitAll(keepPlace);
-    }
-    // The come-back card pushed the step's first sentence under the keys (360 × 640, PR 292
-    // follow-up): the card tight as on a 320px phone first, then the picture over the words gives way
-    // in its place, down to its smallest, for the whole sentence; still under them, "More below"
-    // says so (moreFirst).
-    if (player && cardSentenceUnder()) {
-      player.classList.add('is-card-tight');
-      sentenceFirst = true;
-      fitAll(true);
     }
     // Lines 3 and 4 closer, the cookie line after them; on a phone only where line 3 then stands
     // whole above the keys (elsewhere the cookie line keeps its place, "More below" says the rest).

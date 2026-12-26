@@ -85,18 +85,3 @@ export function emailCopyHtml(address: string, words: EmailWords): string {
 export function emailHintHtml(words: EmailWords, tag: 'p' | 'span' = 'p'): string {
   return `<${tag} class="email-hint" data-email-hint data-js="${escapeHtml(words.hint)}">${escapeHtml(words.hintNoJs)}</${tag}>`;
 }
-
-/**
- * Rendered HTML with every address as plain words: no mailto: link, no Copy key, no line under it.
- * For a message shown as an example (an example chat, an answer card), where the address is part of
- * the picture of someone's message, not one to write to (the 320 × 568 walk: lesson 51 step 1's
- * buhalterija@imone.example opened the mail app when tapped).
- */
-export function plainEmails(html: string): string {
-  return html
-    .replace(
-      /<span class="email-copy" data-email-copy><a class="email-address" href="mailto:[^"]*">([\s\S]*?)<\/a> <button[\s\S]*?<\/button><span class="email-copy-status"[^>]*><\/span><\/span>/gu,
-      '$1',
-    )
-    .replace(/<(p|span) class="email-hint"[^>]*>[\s\S]*?<\/\1>\n?/gu, '');
-}

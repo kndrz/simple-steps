@@ -13,9 +13,6 @@ export const COPIED_MS = 2000;
 const timers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
 
 export function initEmailCopy(root: ParentNode = document) {
-  // A step whose screen holds something private (HelpPanel's data-sensitive): no Copy key, nothing
-  // written to the clipboard (the fake-captcha lesson: a page that fills it is the attack).
-  if (document.querySelector('[data-help][data-sensitive]')) return;
   for (const hint of root.querySelectorAll<HTMLElement>('[data-email-hint]')) {
     if (hint.dataset.js) hint.textContent = hint.dataset.js;
   }

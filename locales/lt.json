@@ -138,10 +138,7 @@
     "stepsFor": "Žingsniai šiam įrenginiui: {device}",
     "other": "Ne jūsų įrenginys? Pasirinkite kitą",
     "here": "Čia buvote praėjusį kartą",
-    "remember": "Atsakymą įsiminsime šiame įrenginyje, ir kitos pamokos to nebeklaus. Norėsite pakeisti – pamokos pradžioje paspauskite „Ne jūsų įrenginys? Pasirinkite kitą“.",
-    "computerOnly": "Ši pamoka – kompiuteriui. Atlikite ją kompiuteryje, o čia galite tik paskaityti žingsnius.",
-    "phoneTwin": "Telefonui: {title}",
-    "toLessons": "Į pamokų sąrašą",
+    "remember": "Jūsų atsakymą įsiminsime šiame įrenginyje, tad kitos pamokos to nebeklaus. Pakeisti galėsite paspaudę „Ne jūsų įrenginys? Pasirinkite kitą“ pamokos, kuri to klausia, pradžioje.",
     "seems": "Panašu, kad šį puslapį skaitote įrenginyje: {device}.",
     "howTo": {
       "title": "Nežinote, kurį turite?",
@@ -211,7 +208,7 @@
   },
   "comeBack": {
     "text": "Palikite šią pamoką atidarytą, tada grįžkite čia.",
-    "how": "Kaip grįžti?",
+    "how": "Kaip grįžti čia",
     "close": "Supratau"
   },
   "open": {
@@ -349,8 +346,8 @@
     "inStep": "Šiame žingsnyje",
     "askAi": "Vis dar neaišku? Paklauskite DI",
     "askPerson": "Vis dar neaišku? Paklauskite žmogaus",
-    "secret": "Šiame žingsnyje ekrane gali būti asmeninės informacijos. Ekrano nefotografuokite ir nesiųskite jokiai DI programėlei.",
-    "secretPerson": "Paprašykite pagalbos žmogaus, kuriuo pasitikite – geriausia, kad jis būtų šalia jūsų. Asmeninės informacijos nesakykite niekam, net jam.",
+    "secret": "Šiame žingsnyje ekrane gali būti slaptažodis, kodas ar banko duomenys. Ekrano nefotografuokite ir nesiųskite jokiai DI programėlei.",
+    "secretPerson": "Paprašykite pagalbos žmogaus, kuriuo pasitikite – geriausia, kad jis būtų šalia jūsų. Slaptažodžio ir kodų nesakykite niekam, net jam.",
     "askNoShot": "Ekrano kopija nepavyksta? DI padės ir be jos. Nukopijuokite šį klausimą.",
     "openAiNoShot": "Atidarykite „{name}“, įklijuokite klausimą ir išsiųskite. DI paklaus, kokį telefoną ar kompiuterį turite.",
     "askTextNoShot": "Mokausi padaryti ekrano kopiją, bet nepavyksta. Paklausk, kokį telefoną ar kompiuterį turiu, tada sakyk po vieną žingsnį, paprastais žodžiais.",

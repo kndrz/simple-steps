@@ -5,7 +5,6 @@
  */
 import CircleCheck from '@lucide/astro/icons/circle-check';
 import CircleX from '@lucide/astro/icons/circle-x';
-import { plainEmails } from '../lib/email-copy';
 import { renderInline } from '../lib/content';
 import { makeT } from '../lib/i18n';
 
@@ -25,9 +24,9 @@ const t = makeT(lang);
         <p class="compare-text">
           {c.good ? <CircleCheck class="icon" /> : <CircleX class="icon" />}
           <span class="visually-hidden" lang={lang}>{t(c.good ? 'compare.good' : 'compare.bad')}</span>
-          <span set:html={plainEmails(renderInline(c.text, contentLang, source))} />
+          <span set:html={renderInline(c.text, contentLang, source)} />
         </p>
-        <p class="compare-why" set:html={plainEmails(renderInline(c.why, contentLang, source))} />
+        <p class="compare-why" set:html={renderInline(c.why, contentLang, source)} />
       </li>
     ))
   }

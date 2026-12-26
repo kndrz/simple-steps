@@ -186,10 +186,8 @@ const appInSight = Boolean(wayBack?.app) && wayBacks.findIndex((w) => w?.app) ==
  * of PR 132: "do this on your phone" beside a key that opens it here).
  */
 // Also a step that opens a website (lessons 6 and 8: ChatGPT is opened on the phone, round 13): the tab's way back under the Open key then says the phone's ways only.
-// And a step to do that leaves no app (`away: none`: the quick settings of lessons 47, 50 and 93): it
-// has no way back from an app, and read on a computer it said nothing about the phone. Also a step
-// on this very page that says `onPhone` (lesson 214: the phone browser's own menu, walk of PR 420).
-const phoneFirst = phonesOnly && (Boolean(wayBack?.app) || Boolean(open) || step.kind === 'do' || step.onPhone === true);
+// And a step on this very page (`away: none`) that says `onPhone` (lesson 214: the phone browser's own menu, walk of PR 420).
+const phoneFirst = phonesOnly && (Boolean(wayBack?.app) || Boolean(open) || step.onPhone === true);
 const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
 /** "Stuck?" on a step done in another app shows the way back from an app, not tabs (src/lib/stuck.ts). */
 const backFromApp = backWay(step, wayBack) === 'app';

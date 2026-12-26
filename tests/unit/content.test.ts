@@ -437,16 +437,6 @@ describe('keepShortHyphens', () => {
   });
 });
 
-describe('keepDashOnLine (step words)', () => {
-  it('never starts a line with a dash between words (lesson 37 at 320px)', async () => {
-    const { keepDashOnLine } = await import('../../src/lib/hyphens');
-    expect(keepDashOnLine('Paspauskite (1) – jungiklį.')).toBe('Paspauskite (1)\u00a0– jungiklį.');
-    expect(keepDashOnLine('a — b')).toBe('a\u00a0— b');
-    expect(keepDashOnLine('2–3 min')).toBe('2–3 min');
-    expect(keepDashOnLine('- a list item')).toBe('- a list item');
-  });
-});
-
 describe('keepWordsWhole (plain strings: titles, alt text)', () => {
   it('keeps names in quotes and addresses whole at their hyphen, nothing else', async () => {
     const { keepWordsWhole } = await import('../../src/lib/hyphens');

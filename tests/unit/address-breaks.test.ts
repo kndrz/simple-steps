@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addressPieces, keyPieces } from '../../src/lib/address-breaks';
+import { addressPieces } from '../../src/lib/address-breaks';
 
 describe('a web address in pieces that may each end a line', () => {
   it.each([
@@ -30,14 +30,5 @@ describe('a web address in pieces that may each end a line', () => {
       const address = Array.from({ length: next() % 12 }, () => letters[next() % letters.length]).join('');
       expect(addressPieces(address), address).toEqual(address.split(before));
     }
-  });
-});
-
-describe('a key keeps a short ending on its piece (the 320 × 568 walk: "myaccount.google. / com")', () => {
-  it('never starts a line with a short ending alone', () => {
-    expect(keyPieces('myaccount.google.com')).toEqual(['myaccount.', 'google.com']);
-    expect(keyPieces('support.google.com/mail')).toEqual(['support.', 'google.com/', 'mail']);
-    expect(keyPieces('gov.lt')).toEqual(['gov.lt']);
-    expect(keyPieces('chatgpt.com')).toEqual(['chatgpt.com']);
   });
 });

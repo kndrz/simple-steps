@@ -17,7 +17,7 @@
  */
 import ExternalLink from '@lucide/astro/icons/external-link';
 import WayBack from './WayBack.astro';
-import { keyPieces } from '../lib/address-breaks';
+import { addressPieces } from '../lib/address-breaks';
 import { renderInline } from '../lib/content';
 import { cookieWindow, makeT } from '../lib/i18n';
 import { type BackFamily, type OpenLink, openLabel } from '../lib/open-link';
@@ -53,12 +53,10 @@ const cookieKey = cookies && !said.toLocaleLowerCase().includes(`**${cookies.key
  * The key's words, the address in pieces that may end a line after a dot or a slash (look round 4:
  * with the text twice as big on a small phone "chatgpt.co" and "m" stood on two lines). The address
  * moves to the next line whole when it fits there (`.whole`; walkthrough round 10: "chatgpt. / com"
- * at 360px). A longer one ends a line only between its pieces, its short ending kept on the piece
- * before it (keyPieces; the 320 × 568 walk: "Open myaccount.google. / com" took three rows, now
- * "Open myaccount." / "google.com").
+ * at 360px), and only an address too long for the row ends a line after a dot.
  */
 const [lead, ...rest] = openLabel(t('open.button'), '\u0000').split('\u0000');
-const pieces = keyPieces(open.address);
+const pieces = addressPieces(open.address);
 /** Numbered with a Copy key before it (1 Copy, 2 Open): the site's name is shorter than its address and reads as a name ("Open ChatGPT"). */
 /** One sentence with the key's words in it ({key}), so a language puts them where it needs (bold, as written on the key). */
 /** With keys on the way to it ("Read more" first on a phone), a second sentence names them, each in bold. */
@@ -70,7 +68,7 @@ const named = order && open.name ? t('open.named', { name: open.name }) : undefi
 ---
 <div class="open-site" lang={labelLang} data-open-site>
   <a
-    class:list={['button', 'button-open', { 'button-secondary': !first || afterPractice || order === 2, 'is-long': !named && pieces.length > 1 }]}
+    class:list={['button', 'button-open', { 'button-secondary': !first || afterPractice || order === 2 }]}
     href={open.url}
     target="_blank"
     rel="noopener"
@@ -79,7 +77,7 @@ const named = order && open.name ? t('open.named', { name: open.name }) : undefi
     data-after-practice={afterPractice ? '' : undefined}
     data-phones-only={phonesOnly ? '' : undefined}
   >
-    {order && <span class="open-n">{order}.</span>}<span>{named ?? (rest.length ? [lead, <span class:list={[{ whole: pieces.length === 1 }]}>{pieces.map((piece, i) => (i ? [<wbr />, piece] : piece))}</span>, rest.join(open.address)] : lead)}</span>
+    {order && <span class="open-n">{order}.</span>}<span>{named ?? (rest.length ? [lead, <span class="whole">{pieces.map((piece, i) => (i ? [<wbr />, piece] : piece))}</span>, rest.join(open.address)] : lead)}</span>
     <ExternalLink class="icon" />
     {/* On a step the way back under it does not say "new tab" (under the short version it starts with it): the key says so to screen readers. */}
     {first && <span class="visually-hidden"> {t('open.newTab')}</span>}

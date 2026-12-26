@@ -160,7 +160,7 @@ const unverified = Boolean(lesson.data.unverified);
             <DeviceWait />
             <section class="device-pick" id="choose" aria-labelledby="device-pick-title" lang={labelLang} data-device-pick>
               <h2 id="device-pick-title">{t('devices.title')}</h2>
-              <DevicePicker lang={lang} links={links} here lesson={lesson.slug} />
+              <DevicePicker lang={lang} links={links} here />
             </section>
             <ul class="meta" lang={labelLang}>
               <li><Clock class="icon" />{t('lessons.minutes', { n: lesson.data.minutes })}</li>

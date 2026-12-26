@@ -51,9 +51,7 @@ function initShare(section: HTMLElement) {
   const status = section.querySelector<HTMLElement>('[data-share-status]');
   if (!item || !button || !status) return;
   const canShare = typeof navigator.share === 'function';
-  // A step whose screen holds something private (`sensitive:`, data-sensitive) writes nothing to the
-  // clipboard: a page that fills it is how a fake check robs people (the fake-captcha lesson).
-  const canCopy = !!navigator.clipboard?.writeText && !section.hasAttribute('data-sensitive');
+  const canCopy = !!navigator.clipboard?.writeText;
   if (!canShare && !canCopy) return;
   item.hidden = false;
 

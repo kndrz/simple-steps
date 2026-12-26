@@ -23,10 +23,3 @@ export const keepWordsWhole = (text: string) =>
   keepShortHyphens(text)
     .replace(NAME_HYPHEN, '$1-\u2060$2')
     .replace(ADDRESS, (address) => address.replaceAll(/-(?!\u2060)/gu, '-\u2060'));
-
-/**
- * A dash between words (" – ", " — ") never starts a line: the space before it does not break (the
- * 320 × 568 walk, lesson 37: "(1)" ended a line and "– the Wi-Fi switch" began the next). Step
- * words only (src/lib/content.ts › prepare), never words to copy.
- */
-export const keepDashOnLine = (text: string) => text.replace(/ ([–—])(?= )/gu, ' $1');
