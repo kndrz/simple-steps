@@ -48,7 +48,7 @@ short:
   - Parašykite, kokiai progai paveikslėlis ir kas jame nupiešta. Pridėkite „be jokių žodžių“.
   - Telefone palaikykite pirštą ant paveikslėlio, kompiuteryje spustelėkite jį dešiniuoju pelės mygtuku. Išsaugokite.
   - Nusiųskite jį su savo sveikinimu.
-  - Nemokamų paveikslėlių skaičius ribotas. Pasiekėte ribą? „ChatGPT“ parašys, kada galėsite tęsti.
+  - Nemokamų paveikslėlių skaičius ribotas. Pasiekėte ribą? Bandykite vėliau. Mokėti nereikia.
 open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: koks prašymas tinka'
@@ -67,6 +67,7 @@ steps:
   - title: Paprašykite paveikslėlio
     kind: do
     only: [android, iphone]
+    sensitive: true
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ prašo prisijungti? Prisijunkite ir įklijuokite dar kartą. Kurti gali kelias minutes.
@@ -77,10 +78,11 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Rašo, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. „ChatGPT“ parašys, kada galėsite tęsti. Mokėti nereikia.
+    tip: Rašo, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. Bandykite vėliau – dažnai „ChatGPT“ parašo, kada. Mokėti nereikia.
   - title: Paprašykite paveikslėlio
     kind: do
     only: [windows, mac, chromebook]
+    sensitive: true
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ prašo prisijungti? Prisijunkite ir įklijuokite dar kartą. Kurti gali kelias minutes.
@@ -90,7 +92,7 @@ steps:
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas.'
-    tip: Rašo, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. „ChatGPT“ parašys, kada galėsite tęsti. Mokėti nereikia.
+    tip: Rašo, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. Bandykite vėliau – dažnai „ChatGPT“ parašo, kada. Mokėti nereikia.
   - title: Išsaugokite paveikslėlį
     kind: do
     only: [android]
@@ -111,7 +113,7 @@ steps:
   - title: Išsaugokite paveikslėlį
     kind: do
     only: [windows, chromebook]
-    text: Spustelėkite paveikslėlį dešiniuoju pelės mygtuku (1). Meniu pasirinkite **Išsaugoti vaizdą kaip** (2), o atsidariusiame lange – **Įrašyti** arba **Išsaugoti**.
+    text: Spustelėkite paveikslėlį dešiniuoju pelės mygtuku (1). Meniu pasirinkite **Išsaugoti vaizdą kaip** (2), o atsidariusiame lange – **Įrašyti** („Chromebook“ – **Išsaugoti**).
     image:
       src: media/shared/chatgpt/image-save-computer.svg
       alt: '„ChatGPT“ puslapis kompiuteryje, pokalbyje – nupieštos gėlės. 1 – pelės rodyklė ant paveikslėlio, 2 – šalia atsiradusiame meniu apibrėžta eilutė.'

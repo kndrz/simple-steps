@@ -24,8 +24,8 @@ check:
     answers:
       - text: Send one of those I have, or wait.
         right: true
-        why: ChatGPT says when you can make pictures for free again. And one picture is enough for a card.
+        why: The limit is temporary. Later you can make pictures for free again. And one picture is enough for a card.
       - text: Buy the plan, or there will be no more pictures.
-        why: You don't need to pay. The limit is temporary, and the same message says when it ends.
+        why: You don't need to pay. The limit is temporary, so try again later.
       - text: Delete the chat and start a new one.
-        why: That won't lift the limit. The message says when you can go on; until then, use a picture you have.
+        why: That won't lift the limit. Wait a while. Until then, use a picture you have.

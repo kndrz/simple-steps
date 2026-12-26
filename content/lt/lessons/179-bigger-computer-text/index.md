@@ -68,15 +68,15 @@ steps:
       src: media/shared/textsize/open-mac.svg
       alt: 'Kompiuterio ekrano viršus. 1 – kairiajame kampe apibrėžtas obuolio ženklas. 2 – atsidariusiame sąraše apibrėžta antroji eilutė.'
       marked: [System Settings]
-    tip: Senesniame „Mac“ kompiuteryje ši eilutė vadinasi „System Preferences“, o langas atrodo kitaip.
+    tip: Senesniame „Mac“ kompiuteryje matote „System Preferences“? Spustelėkite **Displays**, pasirinkite **Scaled**, tada **Larger Text**. Tolesnių žingsnių nereikės.
   - title: Atidarykite nustatymus
     kind: do
     only: [chromebook]
     away: true
-    text: Ekrano apačioje dešinėje spustelėkite laiką (1). Atsidariusiame skydelyje spustelėkite krumpliaratį (2).
+    text: Ekrano apačioje dešinėje spustelėkite laiką (1). Atsidariusio skydelio apačioje dešinėje spustelėkite krumpliaratį (2).
     image:
       src: media/shared/textsize/open-chromebook.svg
-      alt: 'Kompiuterio ekranas. 1 – apačioje dešinėje apibrėžtas laikas. 2 – virš jo atsidariusio skydelio viršuje apibrėžtas krumpliaratis.'
+      alt: 'Kompiuterio ekranas. 1 – apačioje dešinėje apibrėžtas laikas. 2 – virš jo atsidariusio skydelio apačioje dešinėje apibrėžtas krumpliaratis.'
     tip: Skydelį atidaro ir klavišai – kartu paspauskite „Alt“, „Shift“ ir S.
   - title: Raskite teksto dydį
     kind: do
@@ -111,7 +111,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Slankiklį (1) traukite į dešinę, kol pavyzdį skaityti patogu. Tada spustelėkite **Taikyti** (2).
+    text: Slankiklį (1) traukite į dešinę, kol pavyzdį bus patogu skaityti. Tada spustelėkite **Taikyti** (2).
     image:
       src: media/shared/textsize/slider-windows.svg
       alt: 'Nustatymų langas. Viršuje – teksto pavyzdys. 1 – po juo apibrėžtas slankiklio rutuliukas, rodyklė į dešinę. 2 – apibrėžtas tamsus mygtukas.'
@@ -121,17 +121,18 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Paslinkite žemyn ir spustelėkite teksto dydį (**Text size**) (1). Atsidariusiame lange slankiklį (2) patraukite į dešinę.
+    text: Paslinkite žemyn ir spustelėkite teksto dydį (**Text size**) (1). Atsidariusiame lange slankiklį (2) patraukite į dešinę. Tokios eilutės nėra? Kairėje spustelėkite **Displays** ir pasirinkite **Larger Text**.
     image:
       src: media/shared/textsize/slider-mac.svg
       alt: 'Nustatymų langas. 1 – dešinėje apibrėžta eilutė. 2 – ant jo atsidariusiame lange apibrėžtas slankiklio rutuliukas, rodyklė į dešinę.'
       marked: [Text size]
-    tip: Eilutės „Text size“ nėra arba norite, kad padidėtų viskas? Nustatymų kairėje spustelėkite „Displays“, tada „Larger Text“.
+      unmarked: {Displays: later, Larger Text: later}
+    tip: Norite, kad padidėtų viskas, ne tik raidės? Tam irgi tinka **Displays** ir **Larger Text**.
   - title: Padidinkite raides
     kind: do
     only: [chromebook]
     away: true
-    text: Raskite **Pateikties ir teksto dydis**. Ten slankiklį (1) patraukite truputį į dešinę – padidės ir raidės, ir visa kita.
+    text: Raskite skiltį **Pateikties ir teksto dydis**. Ten slankiklį (1) patraukite truputį į dešinę – padidės ir raidės, ir visa kita.
     image:
       src: media/shared/textsize/slider-chromebook.svg
       alt: 'Nustatymų langas su ekrano ženklu. 1 – apibrėžtas slankiklio rutuliukas tarp mažos ir didelės raidės A, rodyklė į dešinę.'
@@ -155,7 +156,7 @@ steps:
     image:
       src: media/shared/textsize/back-mac.svg
       alt: 'Teksto dydžio langas. 1 – apibrėžtas slankiklio rutuliukas, rodyklė į kairę. 2 – programų sąraše apibrėžtas laukelis prie pirmosios programos.'
-    tip: Ekrano viršaus meniu liko smulkus? Ten pat, kur „Text size“, prie „Menu bar size“ pasirinkite „Large“. Tada atsijunkite nuo kompiuterio ir vėl prisijunkite.
+    tip: Ekrano viršaus meniu liko smulkus? Ten pat, kur „Text size“, prie „Menu bar size“ pasirinkite „Large“. Tada perkraukite kompiuterį.
   - title: Patikrinkite, ar patogu
     kind: do
     only: [chromebook]
@@ -168,4 +169,4 @@ steps:
 ---
 Smulkus tik vienas tinklalapis? Naršyklėje kartu paspauskite „Ctrl“ ir + („Mac“ – „Cmd“ ir +). Atgal – „Ctrl“ arba „Cmd“ ir 0.
 
-Dydį galite keisti kada panorėję. Prisijungti niekur nereikia. O kaip padidinti raides telefone, rodo [27 pamoka](lesson:27-bigger-text).
+Dydį galite keisti kada panorėję. Pelės žymeklį padidina [107 pamoka](lesson:107-bigger-pointer), raides telefone – [27 pamoka](lesson:27-bigger-text).

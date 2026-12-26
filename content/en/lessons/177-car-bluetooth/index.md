@@ -19,7 +19,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/bluetooth/car-*.svg).
 id: 177-car-bluetooth
 status: published
-translatedFrom: {lang: lt, source: "e899e33a3757", practice: "841252c164b8"}
+translatedFrom: {lang: lt, source: "d421ad037337", practice: "841252c164b8"}
 unverified: "The phone's and the car's words come from Google, Apple, Kia and Tesla help pages; nobody checked the Pair button, choosing the sound source or switching on the ignition on a real phone and car"
 order: 417
 group: device
@@ -36,7 +36,7 @@ short:
   - Connect the phone only while the car is parked in a safe place. Switch on the ignition.
   - On the car's screen, open the phone menu and add a new phone.
   - On the phone, open Bluetooth and press the car's name in the list.
-  - The same code on the phone and on the car's screen? Confirm it.
+  - The same code on the phone and on the car's screen? Confirm it. Not your car? Don't let it see your contacts.
   - Play a song. It comes from the car's speakers.
 steps:
   - title: Get the car ready
@@ -51,7 +51,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Swipe down from the top of the screen. Hold your finger on the Bluetooth icon (1), then press **Pair new device** (2). A Samsung phone has no such line. The car shows in the list straight away.
+    text: Swipe down from the top of the screen (on a Samsung, from the top right corner). Hold your finger on the Bluetooth icon (1), then press **Pair new device** (2). A Samsung phone has no such line. The car shows in the list straight away.
     image:
       src: media/shared/bluetooth/car-bt-android.svg
       alt: 'Two Android phones. 1: the quick settings tile with the Bluetooth icon, circled. 2: in the next screen, the line with a plus, circled.'
@@ -79,18 +79,21 @@ steps:
   - title: Compare the code
     kind: do
     away: true
-    text: The phone and the car's screen must show the same code. Then press “Pair” on the phone (1), and confirm on the car if it asks (2). Codes differ? Cancel. Asked about contacts? Allow it only in your own car, not a rented one.
+    text: The phone and the car's screen must show the same code. If it isn't your car, on Android first switch off contacts and call history. Then press **Pair** (1), and confirm on the car if it asks (2). Codes differ? Cancel.
     image:
       src: media/shared/bluetooth/car-code.svg
       alt: "The same code, 482 913, on a phone and on a car's screen. 1: the dark confirm button on the phone, circled. 2: the same button on the car's screen, circled."
-    tip: With contacts allowed, you can call them from the car's screen. The codes differed? Start again. Asked to type a code? See if the car's screen shows one. If not, try 0000 or 1234.
+      marked: [Pair]
+    tip: An iPhone asks about contacts after pairing. For a car that isn't yours, choose **Don't Allow**. The codes differed? Start again. Asked to type a code? See if the car's screen shows one. If not, try 0000 or 1234.
   - title: Try it out
     kind: do
     away: true
-    text: While still parked, play a song on the phone (1). It comes from the car's speakers. No sound? Choose Bluetooth sound on the car's screen. While driving, answer calls with the car's button and leave the phone alone.
+    text: While still parked, play a song on the phone (1). It comes from the car's speakers. No sound? Choose Bluetooth in the car's music menu (sometimes “BT Audio”). While driving, answer calls with the car's button and leave the phone alone.
     image:
       src: media/shared/bluetooth/car-play.svg
       alt: "A phone playing a song. 1: the round play button, circled. An arrow leads to the car's screen, which shows the same song and a speaker sign."
     tip: Want the map on the car's screen too? Android Auto and CarPlay do that. The car's manual says whether your car has them.
 ---
 Next time the phone connects by itself when you switch on the ignition. Just leave the phone's Bluetooth on. [Wireless headphones](lesson:58-bluetooth) connect to a phone in much the same way.
+
+Returning a rented or borrowed car? Delete your phone in its phone menu. Your contacts and call history usually go with it.

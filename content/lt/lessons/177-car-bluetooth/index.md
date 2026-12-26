@@ -35,7 +35,7 @@ short:
   - Telefoną junkite tik tada, kai automobilis stovi saugioje vietoje. Įjunkite degimą.
   - Automobilio ekrane atidarykite telefono meniu ir pridėkite naują telefoną.
   - Telefone atidarykite „Bluetooth“ ir sąraše paspauskite automobilio pavadinimą.
-  - Telefone ir automobilio ekrane tas pats kodas? Patvirtinkite.
+  - Telefone ir automobilio ekrane tas pats kodas? Patvirtinkite. Automobilis ne jūsų? Neleiskite jam matyti kontaktų.
   - Paleiskite dainą – ji skambės per automobilio garsiakalbius.
 steps:
   - title: Paruoškite automobilį
@@ -50,7 +50,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Perbraukite nuo ekrano viršaus žemyn. Palaikykite pirštą ant „Bluetooth“ ženklo (1), tada paspauskite **Susieti naują įrenginį** (2). „Samsung“ telefone tokios eilutės nėra, automobilis atsiras sąraše iškart.
+    text: Perbraukite nuo ekrano viršaus žemyn („Samsung“ – nuo viršutinio dešiniojo kampo). Palaikykite pirštą ant „Bluetooth“ ženklo (1), tada paspauskite **Susieti naują įrenginį** (2). „Samsung“ telefone tokios eilutės nėra, automobilis atsiras sąraše iškart.
     image:
       src: media/shared/bluetooth/car-bt-android.svg
       alt: 'Du „Android“ telefonai. 1 – greitųjų nustatymų plytelė su „Bluetooth“ ženklu, apibrėžta. 2 – kitame lange apibrėžta eilutė su pliusu.'
@@ -78,18 +78,21 @@ steps:
   - title: Palyginkite kodą
     kind: do
     away: true
-    text: Kodas telefone ir automobilio ekrane turi būti vienodas. Tada telefone paspauskite „Susieti“ (1), o jei klausia ir automobilis – patvirtinkite ten (2). Kodai skiriasi? Atšaukite. Klausia dėl kontaktų? Leiskite tik savo automobilyje, ne nuomotame.
+    text: Kodas telefone ir automobilio ekrane turi būti tas pats. Jei automobilis ne jūsų, „Android“ telefone pirma išjunkite kontaktų ir skambučių istorijos jungiklį. Tada telefone paspauskite **Susieti** (1), o jei klausia ir automobilis – patvirtinkite ten (2). Kodai skiriasi? Atšaukite.
     image:
       src: media/shared/bluetooth/car-code.svg
       alt: 'Telefone ir automobilio ekrane tas pats kodas 482 913. 1 – telefone apibrėžtas tamsus patvirtinimo mygtukas. 2 – toks pat mygtukas apibrėžtas automobilio ekrane.'
-    tip: Leidę kontaktus, galėsite jiems skambinti iš automobilio ekrano. Kodai skyrėsi? Pradėkite iš naujo. Prašo kodą įrašyti? Pažiūrėkite, ar jį rodo automobilio ekranas. Jei ne, bandykite 0000 arba 1234.
+      marked: [Susieti]
+    tip: „iPhone“ apie kontaktus paklaus po susiejimo – svetimam automobiliui rinkitės **Neleisti**. Kodai skyrėsi? Pradėkite iš naujo. Prašo įrašyti kodą? Pažiūrėkite, ar jį rodo automobilio ekranas. Jei ne, bandykite 0000 arba 1234.
   - title: Išbandykite
     kind: do
     away: true
-    text: Kol automobilis dar stovi, telefone paleiskite dainą (1). Ji suskambės per automobilio garsiakalbius. Negirdite? Automobilio ekrane pasirinkite „Bluetooth“ garso šaltinį. Važiuodami atsiliepkite automobilio mygtuku, o telefono į rankas neimkite.
+    text: Kol automobilis dar stovi, telefone paleiskite dainą (1). Ji suskambės per automobilio garsiakalbius. Negirdite? Automobilio muzikos meniu pasirinkite „Bluetooth“ (kartais – „BT Audio“). Važiuodami atsiliepkite automobilio mygtuku, o telefono į rankas neimkite.
     image:
       src: media/shared/bluetooth/car-play.svg
       alt: 'Telefone groja daina. 1 – apibrėžtas apvalus leidimo mygtukas. Rodyklė veda į automobilio ekraną – jame ta pati daina ir garsiakalbio ženklas.'
     tip: Norite automobilio ekrane matyti ir žemėlapį? Tam skirti „Android Auto“ ir „CarPlay“. Ar jūsų automobilis juos turi, parašyta jo instrukcijoje.
 ---
 Kitą kartą telefonas prisijungs pats, kai įjungsite degimą – tik palikite telefone įjungtą „Bluetooth“. Panašiai prijungiamos ir [belaidės ausinės](lesson:58-bluetooth).
+
+Grąžinate nuomotą ar svetimą automobilį? Jo telefono meniu ištrinkite savo telefoną – dažniausiai kartu dings kontaktai ir skambučių istorija.

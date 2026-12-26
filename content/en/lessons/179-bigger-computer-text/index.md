@@ -25,7 +25,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/textsize/).
 id: 179-bigger-computer-text
 status: published
-translatedFrom: {lang: lt, source: "9a9972bd81a6", practice: "acfd467c0434"}
+translatedFrom: {lang: lt, source: "19d829462744", practice: "acfd467c0434"}
 order: 419
 group: device
 reviewed: 2026-12-26
@@ -68,15 +68,15 @@ steps:
       src: media/shared/textsize/open-mac.svg
       alt: 'The top of a computer screen. 1: the apple sign in the left corner, outlined. 2: the second line of the list that opened, outlined.'
       marked: [System Settings]
-    tip: On an older Mac this line is called “System Preferences”, and the window looks different.
+    tip: See “System Preferences”, on an older Mac? Click **Displays**, choose **Scaled**, then **Larger Text**. You won't need the next steps.
   - title: Open the settings
     kind: do
     only: [chromebook]
     away: true
-    text: At the bottom right of the screen, click the time (1). In the panel that opens, click the gear (2).
+    text: At the bottom right of the screen, click the time (1). At the bottom right of the panel that opens, click the gear (2).
     image:
       src: media/shared/textsize/open-chromebook.svg
-      alt: 'A computer screen. 1: the time at the bottom right, outlined. 2: the gear at the top of the panel that opened above it, outlined.'
+      alt: 'A computer screen. 1: the time at the bottom right, outlined. 2: the gear at the bottom right of the panel that opened above it, outlined.'
     tip: Keys open the panel too. Press Alt, Shift and S together.
   - title: Find the text size
     kind: do
@@ -121,12 +121,13 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Scroll down and click **Text size** (1). In the window that opens, drag the slider (2) to the right.
+    text: Scroll down and click **Text size** (1). In the window that opens, drag the slider (2) to the right. No such line? On the left, click **Displays** and choose **Larger Text**.
     image:
       src: media/shared/textsize/slider-mac.svg
       alt: 'The settings window. 1: a line on the right, outlined. 2: the knob of the slider in the window that opened over it, outlined, an arrow to the right.'
       marked: [Text size]
-    tip: No “Text size” line, or want everything bigger? On the left of the settings, click “Displays”, then “Larger Text”.
+      unmarked: {Displays: later, Larger Text: later}
+    tip: Want everything bigger, not only the words? **Displays** and **Larger Text** do that too.
   - title: Make the words bigger
     kind: do
     only: [chromebook]
@@ -155,7 +156,7 @@ steps:
     image:
       src: media/shared/textsize/back-mac.svg
       alt: 'The text size window. 1: the knob of the slider, outlined, an arrow to the left. 2: the box next to the first app in the list, outlined.'
-    tip: Is the menu at the top of the screen still small? Where you found “Text size”, choose “Large” next to “Menu bar size”. Then log out of the computer and log in again.
+    tip: Is the menu at the top of the screen still small? Where you found “Text size”, choose “Large” next to “Menu bar size”. Then restart the computer.
   - title: Check that it's comfortable
     kind: do
     only: [chromebook]
@@ -168,4 +169,4 @@ steps:
 ---
 Is only one web page small? In the browser, press Ctrl and + together (on a Mac, Cmd and +). Ctrl or Cmd and 0 brings it back.
 
-You can change the size whenever you like, and there is nothing to sign in to. For the words on your phone, see [lesson 27](lesson:27-bigger-text).
+You can change the size whenever you like. For the mouse pointer, see [lesson 107](lesson:107-bigger-pointer); for your phone, [lesson 27](lesson:27-bigger-text).

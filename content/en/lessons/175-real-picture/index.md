@@ -31,7 +31,7 @@ status: published
 order: 415
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "c7b978d78258", practice: "549da421df61"}
+translatedFrom: {lang: lt, source: "1ffe599e7974", practice: "549da421df61"}
 unverified: "Nobody has seen the picture search's menu and answers in this language on a real phone or computer; the camera sign in Safari on an iPhone is known only from Google's help"
 title: Is this picture real? See where else it appears
 summary: A shocking photo, a tempting product, a new friend's portrait? A picture search shows where that photo has been before.
@@ -44,7 +44,7 @@ skills: {picture-search: Find where else a picture appears}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - On an Android phone, in Chrome, hold a finger on the picture and choose the line with “Google Lens”.
-  - On an iPhone, save the picture. Then press the camera sign in Google's search box and choose it.
+  - On an iPhone, save the picture. Then press the camera sign in Google's search box, then the photos sign, and choose it.
   - On a computer, in Chrome, right-click the picture and choose the line with “Google Lens”.
   - The same photo in an old article or under a different name? It was taken from there.
   - Nothing found? That doesn't mean the picture is real.
@@ -86,12 +86,12 @@ steps:
     kind: do
     only: [iphone]
     open: {url: https://www.google.com, name: Google}
-    text: Press **Open google.com**. If it asks where to take it from, choose your photos.
-    there: There, press the camera sign in the box (1) and choose the saved painting (2).
+    text: Press **Open google.com**.
+    there: There, press the camera sign (1), then the photos sign and the saved painting (2).
     image:
       src: media/shared/lens/lens-pick-iphone.svg
       alt: 'Two iPhones. 1: the camera sign at the right of the Google search box, outlined. 2: the saved painting among the photos, outlined.'
-    tip: Do you have Chrome? There you can just hold a finger on the painting and choose Google's picture search.
+    tip: The camera opened? The photos sign is at the bottom. Asked about access to your photos? Allow it. Do you have Chrome? There you can just hold a finger on the painting and choose Google's picture search.
   - title: Search with the painting
     kind: do
     only: [windows, mac, chromebook]
@@ -105,7 +105,7 @@ steps:
   - title: See where else it appears
     kind: do
     only: [android]
-    text: The answers are at the bottom. Swipe them up and press the same painting on another website (1). See what is written about it, and when (2). Does it ask about cookies? Press **Reject all**.
+    text: Swipe up the answers at the bottom and press the same painting on another website (1). See what is written about it, and when (2). A window about cookies? Press **Reject all**.
     image:
       src: media/shared/lens/lens-found-android.svg
       alt: 'Two Android phones. 1: the same painting in the list of answers at the bottom, outlined. 2: on the website that opened, the date and text under the painting, outlined.'

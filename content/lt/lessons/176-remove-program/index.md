@@ -78,17 +78,19 @@ steps:
       src: media/shared/programs/list-windows.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta eilutė su keturiais kvadratėliais. 2 – dešinėje apibrėžta viršutinė eilutė su sąrašo ženklu.'
       marked: [Programėlės, Įdiegtos programėlės]
-    tip: Eilutės „Įdiegtos programėlės“ nėra? Spustelėkite „Windows“ ženklą ir sąraše raskite programą. Spustelėkite ją dešiniuoju pelės mygtuku ir pasirinkite „Pašalinti“.
+    tip: Eilutės „Įdiegtos programėlės“ nėra? Spustelėkite „Windows“ ženklą ir sąraše raskite programą. Spustelėkite ją dešiniuoju pelės mygtuku ir pasirinkite **Pašalinti**. Atsidarė sąrašas? Spustelėkite programą, tada **Pašalinti** ir dar kartą **Pašalinti**.
   - title: Pašalinkite programą
     kind: do
     only: [windows]
+    sensitive: true
     away: true
-    text: Raskite programą, kurios nereikia, o nepažįstamas palikite. Jos eilutėje spustelėkite tris taškus (1), **Pašalinti** (2) ir dar kartą **Pašalinti** (3). Jei atsidarys programos langas, vykdykite jo nurodymus.
+    text: Raskite programą, kurios nereikia, o nepažįstamas palikite. Jos eilutėje spustelėkite tris taškus (1), **Pašalinti** (2) ir dar kartą **Pašalinti** (3). Klausia, ar leisti atlikti pakeitimus? Spustelėkite **Taip**. Atsidarė programos langas? Vykdykite jo nurodymus.
     image:
       src: media/shared/programs/remove-windows.svg
       alt: 'Programų sąrašas. 1 – vienos eilutės gale apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė. 3 – mažame lange apibrėžtas mėlynas mygtukas.'
       marked: [Pašalinti]
-    tip: Pašalinti neleidžia? Tai gali būti pačios „Windows“ programa, palikite ją.
+      unmarked: {Taip: later}
+    tip: Prašo slaptažodžio ar PIN kodo? Įrašykite tą, kuriuo prisijungiate prie kompiuterio. Pašalinti neleidžia? Tai gali būti pačios „Windows“ programa, palikite ją.
   - title: Atidarykite programų aplanką
     kind: do
     only: [mac]

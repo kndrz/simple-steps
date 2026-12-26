@@ -31,7 +31,7 @@
 id: 178-ai-card
 status: published
 unverified: "nobody signed in or asked for a picture: the steps come from OpenAI's, Google's and Apple's help pages; not seen on a real screen: whether ChatGPT asks for an account, whether the text stays in the box after signing in, where the save line sits in the menu, and its words in Safari on a phone"
-translatedFrom: {lang: lt, source: "2c74c8048b95", practice: "d24134594525"}
+translatedFrom: {lang: lt, source: "051b1710e754", practice: "b8b43a2f7b72"}
 order: 418
 group: talk
 reviewed: 2026-12-26
@@ -50,7 +50,7 @@ short:
   - Write what the picture is for and what is in it. Add “no words”.
   - On a phone, hold your finger on the picture; on a computer, right-click it. Save it.
   - Send it with your own greeting.
-  - Free pictures are limited. Reached the limit? ChatGPT tells you when you can go on.
+  - Free pictures are limited. Reached the limit? Try again later. You don't need to pay.
 open: https://chatgpt.com
 steps:
   - title: 'See it: a request that works'
@@ -69,6 +69,7 @@ steps:
   - title: Ask for the picture
     kind: do
     only: [android, iphone]
+    sensitive: true
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       ChatGPT asks you to sign in? Do so and paste again. The picture can take a few minutes.
@@ -79,10 +80,11 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: It says you reached the limit? Free pictures are limited. ChatGPT tells you when you can go on. You don't need to pay.
+    tip: It says you reached the limit? Free pictures are limited. Try again later; ChatGPT often shows when. You don't need to pay.
   - title: Ask for the picture
     kind: do
     only: [windows, mac, chromebook]
+    sensitive: true
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       ChatGPT asks you to sign in? Do so and paste again. The picture can take a few minutes.
@@ -92,7 +94,7 @@ steps:
     image:
       src: media/shared/chatgpt/type.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. The text box has grown and holds a few lines of writing. The box is ringed.'
-    tip: It says you reached the limit? Free pictures are limited. ChatGPT tells you when you can go on. You don't need to pay.
+    tip: It says you reached the limit? Free pictures are limited. Try again later; ChatGPT often shows when. You don't need to pay.
   - title: Save the picture
     kind: do
     only: [android]

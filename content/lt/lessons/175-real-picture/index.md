@@ -43,7 +43,7 @@ skills: {picture-search: "Rasti, kur dar yra nuotrauka"}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - „Android“ telefone „Chrome“ naršyklėje palaikykite pirštą ant nuotraukos ir pasirinkite eilutę su „Google Lens“.
-  - „iPhone“ telefone išsaugokite nuotrauką. Tada „Google“ paieškos laukelyje paspauskite fotoaparato ženklą ir ją pasirinkite.
+  - „iPhone“ telefone išsaugokite nuotrauką. Tada „Google“ paieškos laukelyje paspauskite fotoaparato ženklą, tada nuotraukų ženklą ir ją pasirinkite.
   - Kompiuteryje, „Chrome“ naršyklėje, spustelėkite nuotrauką dešiniuoju pelės mygtuku ir pasirinkite eilutę su „Google Lens“.
   - Ta pati nuotrauka sename straipsnyje ar kitu vardu? Ji paimta iš kitur.
   - Nieko nerado? Tai dar nereiškia, kad nuotrauka tikra.
@@ -85,12 +85,12 @@ steps:
     kind: do
     only: [iphone]
     open: {url: https://www.google.com, name: Google}
-    text: Paspauskite **Atidaryti google.com**. Jei klaus, iš kur imti, rinkitės nuotraukas.
-    there: Ten laukelyje spauskite fotoaparato ženklą (1) ir pasirinkite išsaugotą paveikslą (2).
+    text: Paspauskite **Atidaryti google.com**.
+    there: Paspauskite fotoaparato ženklą (1), tada nuotraukų ženklą ir išsaugotą paveikslą (2).
     image:
       src: media/shared/lens/lens-pick-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – „Google“ paieškos laukelio dešinėje apibrėžtas fotoaparato ženklas. 2 – tarp nuotraukų apibrėžtas išsaugotas paveikslas.'
-    tip: Turite „Chrome“? Joje užtenka palaikyti pirštą ant paveikslo ir pasirinkti „Google“ vaizdo paiešką.
+    tip: Atsidarė kamera? Nuotraukų ženklas – apačioje. Klausia, ar leisti pasiekti nuotraukas? Leiskite. Turite „Chrome“? Joje užtenka palaikyti pirštą ant paveikslo ir pasirinkti „Google“ vaizdo paiešką.
   - title: Ieškokite pagal paveikslą
     kind: do
     only: [windows, mac, chromebook]
@@ -104,7 +104,7 @@ steps:
   - title: Pažiūrėkite, kur jis dar yra
     kind: do
     only: [android]
-    text: Atsakymai – ekrano apačioje. Braukite juos aukštyn ir paspauskite tą patį paveikslą kitoje svetainėje (1). Pažiūrėkite, kas ir kada apie jį parašyta (2). Klausia apie slapukus? Paspauskite **Atmesti viską**.
+    text: Braukite atsakymus ekrano apačioje aukštyn ir paspauskite tą patį paveikslą kitoje svetainėje (1). Pažiūrėkite, kas ir kada apie jį parašyta (2). Langas apie slapukus? Paspauskite **Atmesti viską**.
     image:
       src: media/shared/lens/lens-found-android.svg
       alt: 'Du „Android“ telefonai. 1 – ekrano apačioje, atsakymų sąraše, apibrėžtas tas pats paveikslas. 2 – atidarytoje svetainėje po paveikslu apibrėžta data ir tekstas.'
