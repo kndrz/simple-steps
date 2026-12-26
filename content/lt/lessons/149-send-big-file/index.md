@@ -5,14 +5,14 @@
 # https://support.google.com/mail/answer/6584); ši pamoka tinka bet kuriam paštui ir pokalbiui. Telefonams, nes vaizdo įrašai ten.
 # Faktai (skaityta 2026-12-26), „Google“ disko pagalba (https://support.google.com/drive/answer/2494822, angliškai –
 # lietuviškos versijos nėra): „Share“, „General access“, „Anyone with the link“, „Copy link“. Lietuviškų programėlės
-# žodžių („Įkelti“, „Tvarkyti prieigą“, „Apribota“, „Bet kuris, turintis nuorodą“, „Kopijuoti nuorodą“) niekas nematė – unverified.
+# žodžių („Įkelti“, „Tvarkyti prieigą“, „Apribota“, „Visi nuorodą turintys asmenys“, „Kopijuoti nuorodą“) niekas nematė – unverified.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/drive-link/).
 id: 149-send-big-file
 status: published
 order: 389
 group: internet
 reviewed: 2026-12-26
-unverified: "„Google“ disko programėlės žodžių „Įkelti“, „Tvarkyti prieigą“, „Apribota“, „Bet kuris, turintis nuorodą“ ir „Kopijuoti nuorodą“ lietuviškai niekas nematė"
+unverified: "„Google“ disko programėlės žodžių „Įkelti“, „Tvarkyti prieigą“, „Apribota“, „Keisti“, „Visi nuorodą turintys asmenys“ (paimta iš „Gmail“ pagalbos) ir „Kopijuoti nuorodą“ lietuviškai niekas nematė"
 title: Nusiųskite didelį vaizdo įrašą nuoroda
 summary: Laiškas nepriima didelio failo? Įkelkite jį į „Google“ diską ir nusiųskite nuorodą – ji tinka laiške ir pokalbyje.
 minutes: 5
@@ -24,7 +24,7 @@ platforms: [android, iphone]
 short:
   - Į laišką telpa tik nedideli failai („Gmail“ – iki 25 MB). Nuoroda telpa visada.
   - Programėlėje „Google“ diskas paspauskite pliusą, tada „Įkelti“, ir pasirinkite failą.
-  - Prie failo – trys taškai, „Tvarkyti prieigą“, tada „Bet kuris, turintis nuorodą“.
+  - Prie failo – trys taškai, „Tvarkyti prieigą“, tada „Visi nuorodą turintys asmenys“.
   - Vėl trys taškai, „Kopijuoti nuorodą“ – ir įklijuokite ją laiške ar pokalbyje.
 steps:
   - title: Vaizdo įrašas per didelis
@@ -58,11 +58,11 @@ steps:
   - title: Pasirinkite, kas mato
     kind: do
     away: true
-    text: Paspauskite eilutę su spynele **Apribota** arba mygtuką **Keisti** (1) ir pasirinkite **Bet kuris, turintis nuorodą** (2). Įrašą pamatys kiekvienas, kas gaus nuorodą – asmens dokumentų taip nesiųskite.
+    text: Paspauskite eilutę su spynele **Apribota** arba mygtuką **Keisti** (1) ir pasirinkite **Visi nuorodą turintys asmenys** (2). Įrašą pamatys kiekvienas, kas gaus nuorodą – asmens dokumentų taip nesiųskite.
     image:
       src: media/shared/drive-link/drive-anyone.svg
       alt: 'Du telefonai. 1 – apibrėžta eilutė su spynele. 2 – atsidariusiame sąraše apibrėžta eilutė su gaublio ženklu.'
-      marked: [Apribota, Keisti, 'Bet kuris, turintis nuorodą']
+      marked: [Apribota, Keisti, Visi nuorodą turintys asmenys]
   - title: Nukopijuokite ir nusiųskite nuorodą
     kind: do
     away: true
