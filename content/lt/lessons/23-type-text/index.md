@@ -42,7 +42,7 @@ steps:
   - title: Laukelis ir mirksintis brūkšnelis
     kind: read
     text: |
-      Laukelis, kuriame galima rašyti, yra baltas. Jame dažnai būna pilki žodžiai, kurie sako, ką rašyti.
+      Laukelis, kuriame galima rašyti, – pailgas langelis. Jame dažnai būna blyškūs žodžiai, kurie sako, ką rašyti.
 
       Paspaudus jį vieną kartą, jame ima mirksėti brūkšnelis: raidės atsiras ten. Telefone atsiras klaviatūra.
     image:
