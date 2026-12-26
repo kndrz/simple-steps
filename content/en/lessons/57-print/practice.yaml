@@ -6,7 +6,7 @@ check:
         right: true
         why: Then only the page you need comes out.
       - text: I print it all and throw two pages away.
-        why: It works, but it wastes paper and ink. Typing the page is enough.
+        why: It works, but it wastes paper and ink. Typing the page number is enough.
       - text: I look for another program that prints one page at a time.
         why: No need. The same print window can do it.
   - question: You cannot find your printer in the list in the print window. What most likely helps?
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Almost everywhere you can print.
         right: true
-        why: It works in a browser, in email and in documents. On a Mac, Command and P.
+        why: They work in a browser, in email and in documents. On a Mac, Command and P.
       - text: Only in documents and spreadsheets.
         why: They work in a browser and in email too.
       - text: Only in a browser, on a web page.

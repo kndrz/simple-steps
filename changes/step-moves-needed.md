@@ -1,0 +1,3 @@
+section: Added
+
+**CI checks that a live lesson's steps change places only with a step move and its server migration** (`npm run step-moves:needed`, a new step of the Gate on pull requests). A step's number is its place in the lesson, so a step inserted, removed or moved in a lesson live on `main`, or one that turns into a task, needs a new row in `src/lib/progress/moves.ts` and a migration that renumbers the server's rows, or saved ticks land on other steps. The check compares every live lesson with `main`, checks that the rows put each step where it now is, and runs the new migrations on an in-memory copy of the progress table to see that they move the server's ticks the way the rows move a device's. Forks get it with their own `main`.

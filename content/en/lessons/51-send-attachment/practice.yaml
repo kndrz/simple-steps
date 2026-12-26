@@ -15,6 +15,6 @@ check:
         right: true
         why: A copy of an ID is a prize for scammers. A real organisation does not rush you with threats. Find the number yourself, on its official website or your card.
       - text: I send it, but only the passport photo, nothing else.
-        why: One passport photo is enough for somebody to try to pass as you.
+        why: One passport photo is enough for somebody to pretend to be you.
       - text: I reply to the email and ask if it is really them.
         why: The same scammer will answer. Call a number you find yourself.

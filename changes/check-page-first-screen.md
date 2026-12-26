@@ -1,0 +1,3 @@
+section: Fixed
+
+**The test's first screen shows its first answer and says when more waits** (PR 292 review): at 320 × 568 lessons 12, 26 and 38 moved the first answer under Back / Finish and left the question over an empty band; now the gaps close and, where needed, the question and answers take the body's size, and "↓ More below" stands over the keys while answers wait (also on a laptop, where the bar no longer runs through question 2's words). On a step, "More below" also shows for a laptop's example column running past the screen and for a phone step whose picture stands over its words, and it never slices a key through its words (`src/scripts/check-fit.ts`, `src/scripts/fit.ts`, `src/scripts/more-below.ts`).

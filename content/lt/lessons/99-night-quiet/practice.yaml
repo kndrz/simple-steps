@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 99 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Grupės žinutės pypsi iki vidurnakčio, bet dukra gali paskambinti bet kada. Ką darote?
+    answers:
+      - text: Kiekvieną vakarą visai išjungiu telefoną.
+        why: Tada ir dukra neprisiskambins. Netrukdymo režimas ją praleis.
+      - text: Nustatau netrukdymo režimą, dukrai leidžiu.
+        right: true
+        why: Žinutės tylės, o dukros skambutis praeis.
+      - text: Paliekau garsą, nors ir nemiegu.
+        why: Nereikia kentėti. Telefonas gali tylėti pats.
+  - question: Nustatėte netrukdymo režimą nuo 22 iki 7. Ar ryte suskambės žadintuvas?
+    image:
+      src: media/shared/dnd/dnd-time-android.svg
+      alt: 'Telefonas su netrukdymo tvarkaraščiu nuo 22:00 iki 7:00, mėnulis ir pažymėtos dienos.'
+    answers:
+      - text: Taip, žadintuvas skamba kaip įprasta.
+        right: true
+        why: Netrukdymo režimas žadintuvo nenutildo.
+      - text: Ne, reikės jį perkelti į 7:01.
+        why: Nereikia. Žadintuvas suskambės ir režimo metu.
+      - text: Tik jei telefonas įkraunamas.
+        why: Įkrovimas čia nesvarbus. Žadintuvas skamba visada.
+  - question: Naktį kaimynas, kurio nėra sąraše, paskambino du kartus iš eilės. Kas nutiks?
+    answers:
+      - text: Telefonas tylės ir antrą kartą.
+        why: Antras skambutis per kelias minutes praeina, jei įjungėte pakartotinius skambučius.
+      - text: Telefonas išsijungs.
+        why: Ne. Telefonas tik tyli arba skamba.
+      - text: Antras skambutis greičiausiai prisiskambins.
+        right: true
+        why: Kas skambina dar kartą, gali turėti skubų reikalą – telefonas jį praleidžia.

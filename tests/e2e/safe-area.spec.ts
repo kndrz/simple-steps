@@ -136,10 +136,13 @@ test('safe areas: the help sheet and the bigger picture keep out of the clock an
     await page.evaluate(() => new Promise((r) => setTimeout(r, 400))); // the sheet slides in
     const box = await sheet.boundingBox();
     expect(box?.y ?? 0, `${at}: the help sheet's top under the clock`).toBeGreaterThanOrEqual(TOP);
-    // Scrolled to its end, its last key stays above the home bar.
+    // Scrolled to its end, its last key stays above the home bar, and the key back to the step,
+    // pinned at its top (live review 2026-12-24, F4), under the clock.
     await sheet.evaluate((d) => d.scrollTo(0, d.scrollHeight));
+    const last = await sheet.locator('.help-actions li:not([hidden])').last().locator('.button').boundingBox();
+    expect((last?.y ?? 0) + (last?.height ?? 0), `${at}: the sheet's last key over the home bar`).toBeLessThanOrEqual(size.height - BOTTOM);
     const close = await sheet.getByRole('button', { name: t('help.close') }).boundingBox();
-    expect((close?.y ?? 0) + (close?.height ?? 0), `${at}: help Close over the home bar`).toBeLessThanOrEqual(size.height - BOTTOM);
+    expect(close?.y ?? 0, `${at}: help Close under the clock`).toBeGreaterThanOrEqual(TOP);
     await sheet.getByRole('button', { name: t('help.close') }).click();
     await expect(sheet).toBeHidden();
 
@@ -153,6 +156,28 @@ test('safe areas: the help sheet and the bigger picture keep out of the clock an
     }
     await zoom.getByRole('button', { name: t('player.zoomClose') }).click();
   }
+});
+
+test('safe areas: on a tablet the help sheet, in the middle of the screen, keeps out of the clock with its pinned key', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'a touch screen');
+  // A tall sheet in the middle of an iPad held sideways (a home-screen web app): it kept the
+  // clock's room once, so half of it went under the clock, and the key back to the step with it.
+  const size = { width: 1180, height: 820 };
+  await page.setViewportSize(size);
+  await page.goto(`${guideUrl}${guideStepWith('data-zoom')}/`);
+  await fakeInsets(page, { top: TOP, bottom: BOTTOM });
+  await page.getByRole('button', { name: t('help.open') }).click();
+  const sheet = page.getByRole('dialog', { name: t('help.title') });
+  await expect(sheet).toBeVisible();
+  await page.evaluate(() => new Promise((r) => setTimeout(r, 400))); // the sheet rises in
+  const box = await sheet.boundingBox();
+  expect(box?.height ?? 0, 'a sheet taller than the room it has, so the room is what is tested').toBeGreaterThan(size.height - 2 * TOP - 1);
+  expect(box?.y ?? 0, "the help sheet's top under the clock").toBeGreaterThanOrEqual(TOP);
+  await sheet.evaluate((d) => d.scrollTo(0, d.scrollHeight));
+  const close = await sheet.getByRole('button', { name: t('help.close') }).boundingBox();
+  expect(close?.y ?? 0, 'help Close, pinned at the top, under the clock').toBeGreaterThanOrEqual(TOP);
 });
 
 for (const path of ['', `${guideUrl}${guideStepWith('data-zoom')}/`]) {
