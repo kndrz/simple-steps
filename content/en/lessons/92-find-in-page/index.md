@@ -16,7 +16,9 @@
 #   Both buttons are icons, so the step names them by look and place: Apple's picture caption reads "Back button,
 #   Page menu button, search field, Reload button, and More button" (iph1fbef4daa), and Search Document is a page
 #   with a magnifying glass (Apple Community, iOS 26). The older way is in the tip: three dots › Share › Find on
-#   Page (applelocalization.com, iOS 26.7.1, SafariServices).
+#   Page (applelocalization.com, iOS 26.7.1, SafariServices). iOS 27 moved Share into the Page Menu ("Tap [the Page
+#   Menu button], then tap Share", https://support.apple.com/guide/iphone/iph42ab2f3a7/27/ios/27, read 2026-12-26):
+#   the tip offers the Share button first (tabs at the bottom or top), and the three dots for an older iPhone.
 # - Each step is a page of its own, and the find bar closes when the page changes. So step 2 opens the search
 #   and finds on that same page (Ana's message), and step 3 is the learner's own page in another tab. The tips
 #   leave the word out: Chrome would open the "Stuck?" part to show it.
@@ -28,7 +30,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/findpage/).
 id: 92-find-in-page
 status: published
-translatedFrom: {lang: lt, source: "47c7c1d1ab67", practice: "057395fe2481"}
+translatedFrom: {lang: lt, source: "22c586a02f89", practice: "057395fe2481"}
 order: 324
 group: internet
 reviewed: 2026-12-26
@@ -88,7 +90,7 @@ steps:
     image:
       src: media/shared/findpage/find-open-iphone.svg
       alt: 'An iPhone with a website. 1: at the bottom, at the left of the address bar, a small sign, outlined. 2: at the bottom left of the menu that opens, a page with a magnifying glass, outlined.'
-    tip: No such sign? Press the three dots at the bottom right, “Share”, and in the list “Find on Page”.
+    tip: No such sign? Press the square with an arrow up, and in the list “Find on Page”. On an older iPhone, first the three dots on the right, then “Share”.
   - title: Find a word on this page
     kind: do
     only: [windows, chromebook]

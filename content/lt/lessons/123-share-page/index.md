@@ -7,9 +7,9 @@
 # - „Android“, „Chrome“: „Šalia adreso juostos palieskite „Daugiau“ … Bendrinti…“, tada „Pasirinkite programą,
 #   kurią naudodami norite bendrinti nuorodą“ („Google Chrome“ pagalba lietuviškai,
 #   https://support.google.com/chrome/answer/10051760?hl=lt&co=GENIE.Platform%3DAndroid). „Daugiau“ – trys taškai.
-# - „iPhone“, „Safari“ („iOS 26“): apačioje trys taškai › „Bendrinti“ („Apple“ „iPhone“ vadovas lietuviškai, žr. 52
-#   pamokos antraštę: https://support.apple.com/lt-lt/guide/iphone/iph42ab2f3a7/ios). Kitas išdėstymas – iškart
-#   kvadratas su rodykle aukštyn.
+# - „iPhone“, „Safari“ („iOS 27“): apačioje „Puslapio meniu“ (mažas ženklas adreso kairėje) › „Bendrinti“; „iOS 26“ –
+#   trys taškai dešinėje › „Bendrinti“ (tip). „Apple“ „iPhone“ vadovas, žr. 52 pamokos antraštę:
+#   https://support.apple.com/guide/iphone/iph42ab2f3a7/27/ios/27. Kitas išdėstymas – iškart kvadratas su rodykle aukštyn.
 # - Bendrinimo langas abiejuose telefonuose rodo žmones ir programėles; jų tvarka ir užrašai priklauso nuo telefono,
 #   todėl tekstas moko pasirinkti savo pokalbių programėlę, o ne konkretų užrašą.
 # - Praktika – pati ši pamoka: nuorodą galima nusiųsti sau ar artimam žmogui; nenorintis siųsti uždaro langą.
@@ -32,7 +32,7 @@ platforms: [android, iphone]
 short:
   - Atidarykite puslapį, kurį norite nusiųsti.
   - „Android“ telefone viršuje paspauskite tris taškus, tada **Bendrinti**.
-  - „iPhone“ telefone „Safari“ apačioje paspauskite tris taškus, tada **Bendrinti**.
+  - „iPhone“ telefone „Safari“ apačioje paspauskite mažą ženklą adreso kairėje, tada **Bendrinti**.
   - Pasirinkite programėlę, kurioje susirašinėjate, tada žmogų ir paspauskite siuntimo mygtuką.
 steps:
   - title: Draugei reikia recepto
@@ -63,12 +63,12 @@ steps:
     kind: do
     only: [iphone]
     away: none
-    text: „Safari“ apačioje paspauskite tris taškus (1), tada **Bendrinti** (2). Atsidarys langas su programėlėmis – apie jį kitame žingsnyje.
+    text: „Safari“ apačioje paspauskite mažą ženklą adreso kairėje (1), tada **Bendrinti** (2). Atsidarys langas su programėlėmis – apie jį kitame žingsnyje.
     image:
       src: media/shared/homescreen/share-iphone.svg
-      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje dešinėje trys taškai, šalia padidinti ir apibrėžti. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
+      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje, adreso kairėje, mažas ženklas, virš jo padidintas ir apibrėžtas. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
       marked: [Bendrinti]
-    tip: Trijų taškų nėra? Paspauskite kvadratą su rodykle aukštyn – tai bendrinimo mygtukas.
+    tip: Meniu be „Bendrinti“? Paspauskite tris taškus adreso dešinėje, tada „Bendrinti“. Matote kvadratą su rodykle aukštyn? Tai bendrinimo mygtukas.
   - title: Nusiųskite
     kind: do
     away: true
@@ -79,6 +79,6 @@ steps:
     image:
       src: media/shared/share/share-sheet.svg
       alt: 'Du telefonai. 1 – apačioje atsidariusiame lange apibrėžta mėlyna programėlė. 2 – pokalbyje virš laukelio laukia nuoroda, apibrėžtas siuntimo mygtukas.'
-    tip: Galite nusiųsti ir sau. Langą uždarėte? Vėl paspauskite tris taškus ir **Bendrinti**. Persigalvojote? Langą perbraukite žemyn – niekas nebus išsiųsta.
+    tip: Galite nusiųsti ir sau. Langą uždarėte? Vėl atidarykite tą patį meniu ir paspauskite **Bendrinti**. Persigalvojote? Langą perbraukite žemyn – niekas nebus išsiųsta.
 ---
 Patys gavote nuorodą? Paspauskite ją – puslapis atsidarys. Netikėtos nuorodos neatidarykite, net jei rašo pažįstamas: pirma jo paklauskite.
