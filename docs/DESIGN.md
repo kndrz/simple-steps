@@ -392,7 +392,8 @@ word next to them is the name.
   the same way: choose this lesson." (on the Open key's own step "**Back to this lesson:** …"
   stays in sight under the key: 2026-12-17 real-user feedback). The
   words name the exact key on the learner's device, with a small drawing of that key in the line
-  (`src/components/TabsIcon.astro`): Chrome on Android the square with a number (no place: Samsung
+  (`src/components/TabsIcon.astro`): Chrome on Android the square with a number, drawn as a plain
+  square (with its number it read as a picture's mark ②: the 320 × 568 walk) (no place: Samsung
   Internet has it at the bottom), Safari on an iPhone More (⋯) at the bottom right, then All Tabs,
   a computer the tabs at the top of the window; without JavaScript "choose it among the browser's
   tabs". On a phone the words also follow the browser, read from its name for itself
@@ -495,8 +496,13 @@ word next to them is the name.
   11: lesson 38 ended at a comma at 1366 × 768, the way back unseen under the keys). The same while
   the column beside the words (an example chat, a practice box) runs on past the screen's foot
   (PR 292 review: lesson 6 step 1 at 1366 × 768, its example chat cut mid-list). Not a key, and
-  screen readers skip it. A phone fits its first screen itself and is scrolled by habit, so there
-  the line is only for a step with the Open key whose line 3, line 4, cookie line or picture waits
+  screen readers skip it. On a phone it stands on any step (not a Try it step) whose words, Do block,
+  warning, picture, example chat or answer cards wait under the keys, wholly or cut, as the step
+  opens, with the same first-line guard (the 320 × 568 walk: about 60 settings steps, lessons 27, 33,
+  36, 37, 12 step 7 and 31 step 5 on Android, ran on under the keys with nothing to say so;
+  `tests/e2e/fold.spec.ts` at 320 × 568). It is a solid band: its paper runs to the screen's edges,
+  and a line of words its edge would cut, or a box's frame peeking over it, goes wholly under it.
+  It began with a step with the Open key whose line 3, line 4, cookie line or picture waits
   under the keys, wholly or cut, as the step opens (walkthrough round 19: at 360 × 740 lesson 40
   step 3 ended at **Copy**, and the Open key, lines 3 and 4 and the picture they point at waited
   unseen under the keys; so lessons 8, 11 and 22), and for a step whose picture stands under the
@@ -504,7 +510,16 @@ word next to them is the name.
   320 × 568 showed one line of its action over the keys, the picture looking like the step's end;
   where the line would push the words' first line under the keys it stays off), and for a step whose
   example chat runs on under the keys (PR 292 re-walk: lesson 5 step 1 at 320 × 568, its chat
-  ~900px under them, the answer unseen; `tests/e2e/fold.spec.ts` at 320 × 568 and 360 × 740).
+  ~900px under them, the answer unseen; `tests/e2e/fold.spec.ts` at 320 × 568 and 360 × 740), a read step's
+  answer cards (`compare:`) waiting under the keys, and a first away step whose come-back card would
+  leave the step's first sentence (the instruction, not its first words) under them (the card goes
+  tight as at 320px first, `is-card-tight`, then the picture shrinks in place down to its smallest,
+  `data-fit-smallest`; `tests/e2e/come-back.spec.ts` at 360 × 640). On every phone the card itself is
+  compact (the 320 × 568 walk: 150 to 170px over the step's words): one plain sentence with its icon,
+  then one row, "How to come back?" as an underlined link beside the one key "Got it", about 125px at
+  320px. It shows once, on a lesson's first away step, until "Got it" closes it for good, so it keeps
+  its words (a 40 to 60 year-old beginner reads a word better than an icon), only less room. Below
+  600px of height a picture takes at most 30% of the screen; a tall drawing keeps 120px of width.
   It says the shorter "↓ More below"
   (`player.moreBelowShort`), one row at 320px, and goes once those parts are scrolled into sight,
   back only at the top again (after **Copy**, which scrolls to them itself, it stays off). The bar grows upwards by it and the keys stay where they are; the
@@ -513,7 +528,9 @@ word next to them is the name.
   standing a little closer when it must, and the line covers no key in sight (a key shown whole stays
   whole; one the keys cut keeps 48px with its words, or goes wholly under the line when it showed
   less: the bar grows upwards over it, `--more-cover`, never slicing a key through its words; PR 292
-  review: the Open key's label at 320 × 568; the amber key keeps its top 12px). Where even that leaves no room it stays off (a step with a
+  review: the Open key's label at 320 × 568; the amber key alike: 48px of it, the step's head and
+  words closer first, or wholly under the line, never a 30px strip of amber, lesson 26 step 3 at
+  320 × 568, the line saying there is more in its place). Where even that leaves no room it stays off (a step with a
   long text). `tests/e2e/open.spec.ts` at 360 × 740, 360 × 640 and 320 × 568 in every language:
   on every Open step line 3 stands whole above the keys, or the line is on.
 - **Back / Next never cut a control in two** (WCAG 2.5.8): a link in the step's text, the come-back
@@ -942,7 +959,9 @@ then amber (amber from the start, following amber skipped the test). Back and Fi
 to the bottom as on a step, and with the page at its top their edge never cuts an answer or a
 zoom key in two: that one waits whole under them (`src/scripts/check-fit.ts`, as `fit.ts` does for
 a step's blocks; text twice as big at 768 and 1024px cut "Liko atverta…" in two, review
-2026-12-24), nor a question's words (its count goes with it; 1366 × 768, PR 292 review). The first
+2026-12-24), nor a question's words (its count goes with it; 1366 × 768, PR 292 review). On a laptop their bar runs
+across the questions, the keys keeping the reading width: narrower, a question beside its picture ran
+on beside it, its first words cut by the bar's end (PR 292 re-walk). The first
 screen shows the question and at least its first answer: on a phone where they do not fit the gaps
 close first, then the question and the answers take the body's size, 20px (320 × 568, PR 292
 review: lessons 12, 26 and 38 moved the first answer under the keys and left an empty band, a page

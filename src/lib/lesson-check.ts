@@ -29,6 +29,12 @@ export interface CheckContext {
   read(publicPath: string): string | undefined;
   /** Is there a lesson with this id that learners of `lang` can open? */
   lessonExists(lang: string, id: string): boolean;
+  /**
+   * How many steps the lesson has, as the player numbers them: every step of its file, a device's
+   * own (`only:`) included, so `lesson:<id>/<n>` opens /lessons/<id>/<n>/ (src/lib/links.ts); left
+   * out or undefined: not checked.
+   */
+  lessonSteps?(lang: string, id: string): number | undefined;
   /** Is there a page (privacy, terms …) with this slug for `lang`? */
   pageExists(lang: string, slug: string): boolean;
   /** The day of the check, for `reviewed:` (left out: now). */
@@ -745,6 +751,14 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     );
   }
 
+  // `phone:`: a lesson for computers only names the lesson that does it on a phone (DevicePicker.astro).
+  if (lesson.phone) {
+    if (lesson.platforms?.some((p) => PHONES.includes(p)) ?? true)
+      add('error', 'phone', 'lesson', 'phone: is for a lesson for computers only: list only computers in platforms:');
+    if (lesson.phone === id || !ctx.lessonExists(lang, lesson.phone))
+      add('error', 'link', 'lesson › phone', `there is no other lesson "${lesson.phone}"`);
+  }
+
   // A hint, never an error: a day passing must not break a build that was green the day before.
   const stale = reviewProblem(lesson.reviewed, ctx.today);
   if (stale) add('warning', 'reviewed', 'lesson', stale);
@@ -853,9 +867,17 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       return;
     }
     if (EXTERNAL.test(target) || target.startsWith('{{') || target.startsWith('#')) return;
-    const lessonId = target.match(/^lesson:([^/#]+)(?:\/(\d+))?$/)?.[1];
+    const lessonLink = target.match(/^lesson:([^/#]+)(?:\/(\d+))?$/);
+    const lessonId = lessonLink?.[1];
     if (lessonId) {
       if (!ctx.lessonExists(lang, lessonId)) add('error', 'link', where, `${target}: there is no lesson "${lessonId}"`);
+      else if (lessonLink[2] !== undefined) {
+        // Its step, numbered as the player numbers them: past the last one the link leads to no page.
+        const n = Number(lessonLink[2]);
+        const total = ctx.lessonSteps?.(lang, lessonId);
+        if (total !== undefined && (n < 1 || n > total))
+          add('error', 'link', where, `${target}: lesson "${lessonId}" has steps 1 to ${total}, so there is no step ${n}`);
+      }
       return;
     }
     const screen = target.match(/^tab:([a-z0-9-]+)$/)?.[1];
@@ -955,6 +977,15 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
         text(`${at} › compare ${n + 1} › why`, c.why);
       }
       text(`${at} › field`, step.field);
+      // The words already in the box (lesson 23: one wrong word to fix) need the box: without
+      // `field:` the page shows neither, and the step asks to fix words nobody sees.
+      if (step.fieldText !== undefined && step.field === undefined)
+        add(
+          'error',
+          'field',
+          at,
+          'fieldText: without field:: the words to fix stand in the box field: puts on the page; add field: with its label ("Fix the word here"), or drop fieldText:',
+        );
       // A step for some devices only (`only:`) shows that device's screen in a picture of its own
       // (rule devices), and may keep the example the step works on next to it: lesson 25 copies the
       // message on the page, and the phone's way and the computer's way each have their picture.

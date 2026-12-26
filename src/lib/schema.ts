@@ -651,6 +651,12 @@ export const lessonSchema = z
      */
     platforms: platformList.optional(),
     /**
+     * A lesson for computers only: the id of the lesson that does the same on a phone, linked when the
+     * lesson is opened on a phone or tablet ("This lesson is done on a computer", src/components/DevicePicker.astro).
+     * The same in every language.
+     */
+    phone: slug.optional(),
+    /**
      * The short version: the answer in half a minute, shown before the steps.
      * 3 to 5 plain sentences; **bold** for the words to press or to type.
      */

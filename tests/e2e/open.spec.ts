@@ -491,7 +491,8 @@ for (const size of PHONE_SIZES) {
               const pressable = 2.4 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
               const covered =
                 key === amber
-                  ? r.top > edge - 12 && r.top < plain - 12
+                  ? // The amber key: 48px of it over the line, or wholly under it (fit.ts › coverCut).
+                    r.height > 0 && r.top < edge - 0.5 && r.bottom > edge + 0.5 && edge - r.top < pressable - 0.5
                   : r.height > 0 && r.top >= 0 && r.bottom <= plain + 0.5 && r.bottom > edge + 0.5 && edge - r.top < pressable - 0.5;
               if (covered) out.push(`"More below" covers ${name}`);
               // A key its edge runs through shows its words whole (PR 292 review: the Open key's label
