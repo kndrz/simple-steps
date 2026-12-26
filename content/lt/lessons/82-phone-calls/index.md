@@ -36,11 +36,11 @@ steps:
     image:
       src: media/shared/call/call-dial.svg
       alt: 'Du telefonai. 1 – adresatų sąraše apibrėžtas vienas žmogus. 2 – jo puslapyje apibrėžtas apvalus ragelis.'
-    tip: Baigę paspauskite raudoną, žemyn nuleistą ragelį. „iPad“ planšetėje programos „Telefonas“ nėra – skambinkite telefonu.
+    tip: Baigę paspauskite raudoną, žemyn nuleistą ragelį. „iPad“ planšetėje programėlės „Telefonas“ nėra – skambinkite telefonu.
   - title: Atsiliepkite
     kind: do
     away: true
-    text: Kai skambina jums, paspauskite arba nubraukite žalią ragelį (1). Negalite kalbėti – raudoną, nuleistą (2).
+    text: Kai skambina jums, paspauskite arba nubraukite žalią ragelį (1). Negalite kalbėti? Paspauskite raudoną, nuleistą (2).
     image:
       src: media/shared/call/call-answer.svg
       alt: 'Telefonas su gaunamu skambučiu. 1 – dešinėje apibrėžtas žalias ragelis. 2 – kairėje apibrėžtas raudonas ragelis.'

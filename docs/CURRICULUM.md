@@ -119,7 +119,7 @@ device**, before any lesson uses them, each with a practice screen first (decisi
 
 | Lesson | Teaches | Its practice (`screen: messages`) | Then for real |
 |---|---|---|---|
-| 23 Type in a box | `type-text` | press the box, type, fix a swapped letter, send | the notes app: a short list, a word fixed |
+| 23 Type and fix a message | `type-text` | press the box, type, fix a swapped letter, send | real boxes on the page (`field:`): fix one word in a pasted sentence, then write a reply |
 | 24 Take a photo and send it | `take-photo` | the camera key, the round button, keep it, send | the camera app, zoom in with two fingers, send from a chat |
 | 25 Copy and paste | `copy-paste` | hold a message, Copy, hold the box, Paste | a message into a note, then only a part of it |
 | 31 Take a screenshot | `screenshot` | no practice screen: the page itself is the screen to copy | the learner's own phone or computer, then the copy shown on the page (`proof: true`) |

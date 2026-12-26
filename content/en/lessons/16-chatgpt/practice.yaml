@@ -15,13 +15,13 @@ check:
       - text: Yes, without capitals AI will not answer.
         why: It will answer. Only a wrong word is worth fixing.
       - text: I say it again, louder.
-        why: No need. The words are right, AI understands them.
+        why: No need. The words are right, and AI understands them.
   - question: You said “without sugar”, and the box shows “with sugar”. What do you do?
     answers:
       - text: I fix it, and only then send.
         right: true
         why: A wrong word changes the question. Fixed, you get what you asked.
-      - text: I send it, it will understand.
+      - text: I send it. It will understand.
         why: AI answers what is written. You would get a recipe with sugar.
       - text: I send it and fix it later.
         why: The answer would already be with sugar. Fix it before you send.
