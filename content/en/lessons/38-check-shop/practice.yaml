@@ -4,11 +4,11 @@
 check:
   - question: 'In a shop, everything is 70% off. No contacts, only a box for a message. You can pay only by bank transfer. What is it?'
     answers:
-      - text: Very much like a fake shop.
+      - text: It looks very much like a fake shop.
         right: true
         why: All three signs at once. Buy somewhere else.
       - text: A great deal, better hurry.
-        why: A price too good and hurry are what scammers hope for.
+        why: Scammers count on a price that is too good and on you hurrying.
       - text: Real, because the page looks nice.
         why: A nice page is easy to make. Look at the contacts and the ways to pay.
   - question: 'A shop gives an address and a phone number and says how to return an item. On other sites its reviews are mostly good; a few complain about delays. What is it?'
@@ -27,5 +27,5 @@ check:
       - text: I ask AI, and if in doubt, I buy somewhere else.
         right: true
         why: Finding nothing elsewhere is a sign too. The same item is often sold in another shop.
-      - text: I pay by bank transfer, it is safer.
+      - text: I pay by bank transfer. It is safer.
         why: A bank transfer is hard to get back. Where you can, paying on delivery is safer.

@@ -38,5 +38,5 @@ names:
   ai-explain: Ask AI to explain a text in plain words
   ai-draft: Write a message or a letter with AI
   ai-agent: Know what an AI agent is and when to let it act
-  browser-extension: Add and remove a browser extension
+  browser-extension: Remove an unknown browser extension
   browser-ai: See what AI in your browser can read, and stop it

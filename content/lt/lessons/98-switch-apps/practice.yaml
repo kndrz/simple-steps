@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 98 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Rašėte žinutę, bet atidarėte nuotraukas. Kaip grįžti prie žinutės?
+    answers:
+      - text: Grįžtu per programėlių sąrašą.
+        right: true
+        why: Žinutė lieka ten, kur baigėte rašyti.
+      - text: Rašau žinutę iš naujo.
+        why: Nereikia. Programėlė neuždaryta – grįžkite per sąrašą.
+      - text: Išjungiu ir vėl įjungiu telefoną.
+        why: Tada galite prarasti, ką parašėte. Užtenka sąrašo.
+  - question: Žemėlapis sustingo ir nereaguoja į pirštą. Ką darote?
+    answers:
+      - text: Laukiu valandą.
+        why: Gali ir nepraeiti. Uždarykite ir atidarykite iš naujo.
+      - text: Ištrinu žemėlapių programėlę.
+        why: Per daug. Užtenka ją uždaryti ir vėl atidaryti.
+      - text: Sąraše braukiu jo kortelę aukštyn.
+        right: true
+        why: Programėlė užsidarys. Atidarykite ją iš naujo.
+  - question: Ar reikia kasdien uždaryti visas programėles?
+    answers:
+      - text: Taip, kitaip telefonas suges.
+        why: Ne. Telefonas pats tvarko atidarytas programėles.
+      - text: Ne, tik tą, kuri užstrigo.
+        right: true
+        why: Atidarytos programėlės nekenkia. Uždarykite tik nereaguojančią.
+      - text: Taip, kitaip jos sunaudos mobiliuosius duomenis.
+        why: Ne. Telefonas pats sustabdo programėles, kurių nenaudojate.

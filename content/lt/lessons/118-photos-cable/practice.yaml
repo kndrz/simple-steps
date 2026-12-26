@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 118 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Prijungėte telefoną laidu, bet kompiuteris jo nemato, o telefonas tik kraunasi. Ką darote?
+    answers:
+      - text: Pabandau kitą laidą.
+        right: true
+        why: Kai kurie laidai tik krauna. Su kitu telefonas paklaus, ką leisti.
+      - text: Perkraunu kompiuterį kelis kartus iš eilės.
+        why: Retai padeda. Pirmiausia pabandykite kitą laidą.
+      - text: Nusprendžiu, kad šis telefonas to nemoka.
+        why: Moka. Dažniausiai kaltas laidas.
+  - question: „iPhone“ klausia, ar pasitikėti šiuo kompiuteriu. Tai jūsų namų kompiuteris. Ką darote?
+    answers:
+      - text: Paspaudžiu pasitikėti.
+        right: true
+        why: Savo kompiuteriu galite pasitikėti. Tada įrašykite kodą.
+      - text: Paspaudžiu nepasitikėti, kad būtų saugiau.
+        why: Tada kompiuteris nuotraukų nematys. Savam kompiuteriui galima pasitikėti.
+      - text: Atjungiu laidą ir viską pradedu iš naujo.
+        why: Klausimas atsiras vėl. Paspauskite pasitikėti.
+  - question: Nuotraukos nukopijuotos į kompiuterį. Kas liko telefone?
+    answers:
+      - text: Visos tos pačios nuotraukos.
+        right: true
+        why: Kopijuojant jos neištrinamos.
+      - text: Nieko – jos persikėlė į kompiuterį.
+        why: Ne. Tai kopija, telefone jos lieka.
+      - text: Tik tos, kurių nepažymėjau.
+        why: Ne. Lieka visos.
