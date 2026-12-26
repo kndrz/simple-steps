@@ -1829,7 +1829,8 @@ describe('rule sensitive: a step that names a secret says whether its screen hol
         'Pick up the TV remote control.',
       ],
     };
-    for (const lang of ['lt', 'en'] as const) {
+    // A fork that dropped Lithuanian (the fork test) checks the lists it still ships.
+    for (const lang of (['lt', 'en'] as const).filter((l) => existsSync(`locales/${l}.json`))) {
       for (const text of yes[lang]) expect(named(lang, text), text).toBe(true);
       for (const text of no[lang]) expect(named(lang, text), text).toBe(false);
     }
