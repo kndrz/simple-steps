@@ -40,7 +40,7 @@ steps:
 
       Apačioje yra trys mygtukai? Paspauskite kvadratėlį, o „Samsung“ telefone – tris brūkšnelius kairėje.
     image:
-      src: media/shared/apps/apps-open-android.svg
+      src: media/shared/apps/apps-open.svg
       alt: 'Du telefonai. 1 – apačioje apibrėžta rodyklė aukštyn nuo ekrano krašto. 2 – kitame ekrane apibrėžta viena iš programėlių kortelių, šalia matyti kitos.'
     tip: Sąrašas neatsidaro? Braukite lėčiau ir palaikykite pirštą ekrano viduryje.
   - title: Atidarykite programėlių sąrašą
@@ -52,7 +52,7 @@ steps:
 
       „iPhone“ su apvaliu mygtuku apačioje? Paspauskite jį du kartus greitai.
     image:
-      src: media/shared/apps/apps-open-iphone.svg
+      src: media/shared/apps/apps-open.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje apibrėžta rodyklė aukštyn nuo ekrano krašto. 2 – kitame ekrane apibrėžta viena iš programėlių kortelių, šalia matyti kitos.'
     tip: Atsidarė pradžios ekranas? Braukėte per greitai. Bandykite dar kartą ir sustokite viduryje.
   - title: Uždarykite užstrigusią programėlę

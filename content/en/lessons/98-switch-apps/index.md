@@ -15,7 +15,7 @@ status: published
 order: 333
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "1e83299003d2", practice: "eead8b484bca"}
+translatedFrom: {lang: lt, source: "4d40401a4064", practice: "eead8b484bca"}
 title: Go back to another open app
 summary: Opened your messages and the lesson's gone? It isn't closed. Find it in the list of open apps and get back with one press.
 minutes: 3
@@ -42,7 +42,7 @@ steps:
 
       Three buttons at the bottom? Press the square (Samsung: the three lines).
     image:
-      src: media/shared/apps/apps-open-android.svg
+      src: media/shared/apps/apps-open.svg
       alt: 'Two phones. 1: an arrow up from the bottom edge, outlined. 2: on the next screen, one of the app cards, outlined, with others beside it.'
     tip: The list doesn't open? Swipe more slowly and hold your finger in the middle of the screen.
   - title: Open the list of apps
@@ -54,7 +54,7 @@ steps:
 
       An iPhone with a round button at the bottom? Press it twice quickly.
     image:
-      src: media/shared/apps/apps-open-iphone.svg
+      src: media/shared/apps/apps-open.svg
       alt: 'Two iPhones. 1: an arrow up from the bottom edge, outlined. 2: on the next screen, one of the app cards, outlined, with others beside it.'
     tip: The Home Screen opened? You swiped too fast. Try again and stop in the middle.
   - title: Close an app that's stuck
