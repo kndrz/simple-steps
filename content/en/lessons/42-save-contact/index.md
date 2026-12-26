@@ -18,7 +18,7 @@ status: published
 order: 110
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "c0a138963e53", practice: "64d2d710fd57"}
+translatedFrom: {lang: lt, source: "a4ee40d30d8f", practice: "64d2d710fd57"}
 title: Save a number with a name
 summary: Did the electrician or the clinic call? Save the number with a name, and next time you see who is calling.
 minutes: 3

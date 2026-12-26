@@ -125,7 +125,7 @@ check:
         why: Taip galite nueiti ne ten ar net sumokėti. Geriau paklausti DI su ekrano kopija.
       - text: Uždarau puslapį ir pabandysiu kitą kartą, kai turėsiu laiko.
         why: Kitą kartą bus ta pati painiava. Dabar užtenka ekrano kopijos ir vieno klausimo.
-  - question: Atsivėrė mokėjimo puslapis, jame matyti jūsų kortelės numeris. Nežinote, ką spausti. Ką darote?
+  - question: Atsidarė mokėjimo puslapis, jame matyti jūsų kortelės numeris. Nežinote, ką spausti. Ką darote?
     image:
       src: media/shared/tickets/pay.svg
       alt: 'Užsakymas telefone, dešinėje padidintas. 1 – filmas, diena ir laikas, 2 – laukelis el. paštui, 3 – apmokėjimo būdai.'

@@ -1,7 +1,7 @@
 ---
 id: 31-take-screenshot
 status: published
-translatedFrom: {lang: lt, source: "9e8d7cc12140", practice: "1b488dfd1c9d"}
+translatedFrom: {lang: lt, source: "1365dcf51c5e", practice: "1b488dfd1c9d"}
 order: 31
 group: device
 reviewed: 2026-12-23
@@ -15,8 +15,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - On an Android phone, press the power and volume down buttons at the same time.
   - On an iPhone, press the side and volume up buttons at the same time.
-  - On a Windows computer, hold down the Windows key and Shift, press S, then drag across part of the screen.
-  - On a Mac, hold Control, Shift and Cmd and press 3. On a Chromebook, hold Ctrl and press the show windows key.
+  - On a Windows computer, press the Windows key, Shift and S together, then drag across part of the screen.
+  - On a Mac, press Control, Shift, Cmd and 3 together. On a Chromebook, press Ctrl and the show windows key together.
   - On a phone the screenshot is in your photos. On a computer, paste it with Ctrl and V (on a Mac, Cmd and V).
 explain:
   diagram: flow
@@ -59,7 +59,7 @@ steps:
     text: |
       Try it with this page.
 
-      Hold down the Windows key and Shift, and press S (1). The screen goes darker. Press the mouse button at one corner of the page and, without letting go, drag to the opposite corner (2). The computer keeps the screenshot.
+      Press the Windows key, Shift and S together (1). The screen goes darker. Press the mouse button at one corner of the page and, without letting go, drag to the opposite corner (2). The computer keeps the screenshot.
     image:
       src: media/shared/basics/screenshot-windows.svg
       alt: 'A keyboard and a screen. 1: the keys S, Shift and the Windows key with four squares, circled. 2: on the darker screen, an area dragged with the mouse, the pointer at its corner circled.'
@@ -71,7 +71,7 @@ steps:
     text: |
       Try it with this page.
 
-      Hold Control, Shift and Cmd, and press 3. Nothing changes on the screen, but the Mac keeps a screenshot of the whole screen.
+      Press Control, Shift, Cmd and 3 together. Nothing changes on the screen, but the Mac keeps a screenshot of the whole screen.
     image:
       src: media/shared/basics/screenshot-mac.svg
       alt: Part of a Mac keyboard. Four keys are circled, the number 3 at the top and Shift, Control and Cmd at the bottom.
@@ -95,7 +95,7 @@ steps:
     away: none
     proof: true
     text: |
-      Hold Ctrl and press V. The screenshot appears right here.
+      Press Ctrl and V. The screenshot appears right here.
 
       Do you see this page? It worked.
     image:
@@ -108,7 +108,7 @@ steps:
     away: none
     proof: true
     text: |
-      Hold Cmd and press V. The screenshot appears right here.
+      Press Cmd and V. The screenshot appears right here.
 
       Do you see this page? It worked.
     image:
@@ -122,18 +122,18 @@ steps:
     text: |
       Try it right here: take a screenshot of this page.
 
-      Hold Ctrl and press the show windows key in the top row, a rectangle with two lines. A small copy shows at the bottom right: the computer has kept it.
+      Press Ctrl and the show windows key together (top row, a rectangle with two lines). A small copy shows at the bottom right: the computer has kept it.
     image:
       src: media/shared/basics/screenshot-chromebook.svg
       alt: A computer keyboard. Two keys are circled, Ctrl at the bottom left and the show windows key in the top row, a rectangle with two lines.
-    tip: Nothing happened? Keep holding Ctrl and press the show windows key again.
+    tip: Nothing happened? Press Ctrl and the show windows key again.
   - title: See your screenshot
     kind: do
     only: [chromebook]
     away: none
     proof: true
     text: |
-      Hold Ctrl and press V. The screenshot appears right here.
+      Press Ctrl and V. The screenshot appears right here.
 
       Do you see this page? It worked.
     image:
