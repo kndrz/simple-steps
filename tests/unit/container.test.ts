@@ -103,8 +103,8 @@ describe('dev/CI image', () => {
         .filter((d) => d.isDirectory() && existsSync(join('content', d.name, 'lessons')))
         .map((d) => readdirSync(join('content', d.name, 'lessons'), { withFileTypes: true }).filter((l) => l.isDirectory()).length),
     );
-    // Measured on main: pages about 0.2 min a lesson, others about 0.33 min a lesson per part, plus about 2 min setup.
-    const perPart = { pages: 80, others: 60 };
+    // Measured on main: pages about 0.22 min a lesson, others about 0.33 min a lesson, plus about 2 min setup: about 20 min a part.
+    const perPart = { pages: 90, others: 60 };
     for (const [group, max] of Object.entries(perPart)) {
       const parts = jobs.filter((j) => j.tests === group).length;
       expect(lessons / parts, `${lessons} lessons in ${parts} ${group} parts: add a ${group} part in ci.yml`).toBeLessThanOrEqual(max);
