@@ -7,7 +7,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/reset/*.svg); the code is plain digits. Pages without a device frame, so they fit a phone and a computer.
 id: 76-reset-password
 status: published
-translatedFrom: {lang: lt, source: "a0fa0cef446c", practice: "3eac2eeb0bd2"}
+translatedFrom: {lang: lt, source: "803587a095ea", practice: "a9cebe033b32"}
 order: 304
 group: safe
 reviewed: 2026-12-25
