@@ -4,7 +4,7 @@ status: published
 order: 348
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "64a96d365bc1", practice: "9851626c9edd"}
+translatedFrom: {lang: lt, source: "41b6a0309ab9", practice: "9851626c9edd"}
 unverified: "Nobody has checked where each device keeps its night screen setting on a real device"
 title: Make your screen warmer in the evening
 summary: Screen too bright in the evening? Turn on warmer colours, and they come on by themselves at a set time.
@@ -66,19 +66,19 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Open **System Settings**, then **Displays**. Press **Night Shift** (1). Turn on the schedule and set the time (2).
+    text: Open **System Settings**, then **Displays**. At the bottom, press **Night Shift** (1). In **Schedule**, choose **Custom** and set the times (2).
     image:
       src: media/shared/warm/warm-mac.svg
-      alt: 'A settings window. 1: the row with the moon, outlined. 2: the switch and the time from 22:00 to 7:00, outlined.'
-      marked: [Night Shift]
-      unmarked: {System Settings: earlier, Displays: earlier}
+      alt: 'A settings window. 1: the button with the moon at the bottom, outlined. 2: in the window that opens, the pop-up menu and the time from 22:00 to 7:00, outlined.'
+      marked: [Night Shift, Schedule]
+      unmarked: {System Settings: earlier, Displays: earlier, Custom: later}
   - title: Turn on Night Light
     kind: do
     only: [chromebook]
     away: true
-    text: At the bottom right, press the clock, then the cogwheel. Open the device section, then the displays one. Choose the row with the moon (1). Turn on the schedule and set the time (2).
+    text: At the bottom right, press the clock, then the cogwheel. Open the device section, then the displays one. Turn on Night Light (1). Under the schedule, choose a custom time and set it (2).
     image:
-      src: media/shared/warm/warm-computer.svg
-      alt: 'A settings window. 1: the row with the moon, outlined. 2: the switch and the time from 22:00 to 7:00, outlined.'
+      src: media/shared/warm/warm-chromebook.svg
+      alt: 'A settings window. 1: the switch in the row with the moon, outlined. 2: the choice list and the time from 22:00 to 7:00, outlined.'
 ---
 Too yellow? In the same window, use the slider to choose how warm the colours get.

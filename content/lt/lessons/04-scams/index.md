@@ -40,7 +40,7 @@ teaches: [spot-scam]
 # (public/media/shared/safety/).
 short:
   - Skubina, prašo duomenų ar kodo, siunčia nuorodą? Tai sukčių ženklai.
-  - Skambina „iš banko“ ir klausia kodo? Padėkite ragelį. Tikras bankas kodų neklausia.
+  - Skambina „iš banko“ ir klausia kodo ar prašo įdiegti programėlę? Padėkite ragelį. Tikras bankas to neprašo.
   - „Vaikas“ rašo iš naujo numerio ir prašo pinigų? Paskambinkite jam senuoju numeriu.
   - Banko numerį paimkite nuo kortelės ir išsisaugokite telefone.
   - 'Jau paspaudėte ar sumokėjote? Iškart skambinkite savo bankui, tada – policijai: 112.'
@@ -69,7 +69,7 @@ steps:
   - title: Skambina „iš banko“
     kind: read
     text: |
-      Padėkite ragelį. Tikras bankas kodų neklausia.
+      Padėkite ragelį. Tikras bankas kodų neklausia ir neprašo nieko įdiegti.
     example:
       call:
         - them: Laba diena, banko saugumo skyrius. Iš jūsų sąskaitos bando nuskaityti 900 eurų. Pasakykite kodą iš SMS, ir mes tai sustabdysime.

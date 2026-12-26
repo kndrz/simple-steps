@@ -52,6 +52,17 @@ describe('setup', () => {
     expect(publicBuildProblem(c, {})).toBeNull();
   });
 
+  it("the old address and authority in other languages do not stay with a new operator's", () => {
+    const withNames = shipped
+      .replace(/^( {2}address: .*\n)/m, '$1  addressIn:\n    en: Old Town, Oldland\n')
+      .replace(/^( {4}name: .*\n)(?= {4}url:)/m, '$1    nameIn:\n      en: Old Authority\n');
+    expect(parseConfig(withNames).operator.addressIn).toEqual({ en: 'Old Town, Oldland' });
+    expect(parseConfig(withNames).legal.dataProtectionAuthority.nameIn).toEqual({ en: 'Old Authority' });
+    const text = applySetup(parseDocument(withNames), spain).toString();
+    expect(text).not.toContain('Old Town');
+    expect(text).not.toContain('Old Authority');
+  });
+
   it('an older config: the email question (start.noEmail / hasEmail) goes, nothing is guessed in its place', () => {
     // The block as upstream shipped it until 2026-12: the build stops on it (tests/unit/config.test.ts).
     const old = shipped.replace(/^start:\n(?:(?: {2}.*)?\n)*/m, 'start:\n  noEmail: 01-email\n  hasEmail: 05-first-ai-question\n\n');

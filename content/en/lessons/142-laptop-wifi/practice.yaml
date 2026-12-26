@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 142 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of answers and right:.
+check:
+  - question: In a hotel, the computer has no internet. Where do you look for Wi-Fi?
+    answers:
+      - text: In the sign by the clock.
+        right: true
+        why: Yes. The list of networks is there.
+      - text: In the browser's address bar.
+        why: No. Networks are by the clock, not in the browser.
+      - text: In the computer's box or manual.
+        why: No. Ask the staff for the network name; the list is by the clock.
+  - question: The list shows three networks with a lock. Which one do you join?
+    answers:
+      - text: The one with the strongest signal.
+        why: It may be a neighbour's. Join your own.
+      - text: The one whose name is on the sticker.
+        right: true
+        why: Yes. That's your network.
+      - text: Each in turn until one connects.
+        why: Without the password you can't connect. Look for your own.
+  - question: After connecting in a hotel, a page opens with rules and a button. What is it?
+    answers:
+      - text: The hotel network's sign-in.
+        right: true
+        why: Yes. Accept the rules and the internet works.
+      - text: A virus; I must switch the computer off.
+        why: No. Hotel networks often ask you to accept their rules this way.
+      - text: An ad to close.
+        why: Close it and the internet may not work. It's the hotel network's page.

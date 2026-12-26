@@ -100,7 +100,7 @@ steps:
 
       Sustabdymo mygtukas dažnai yra apvalus, su kvadratu. Jis būna ten, kur buvo siuntimo mygtukas.
 
-      Kas nors atrodo keistai? Spauskite kvadratą. Tai, ką jis jau spėjo padaryti, savaime neatsišauks, todėl patikrinkite.
+      Kas nors atrodo keistai? Spauskite kvadratą. Sustabdymas neatšaukia to, ką agentas jau spėjo padaryti, todėl patikrinkite.
     image:
       src: media/shared/ai-basics/agent-stop.svg
       alt: DI programėlė, kurioje agentas atlieka žingsnius iš sąrašo. Jį stebi akis. Apačioje dešinėje apibrėžtas apvalus mygtukas su kvadratu.

@@ -19,7 +19,7 @@
 # settings on a computer; the list of sites with a three-dot menu.
 id: 88-site-notifications
 status: published
-translatedFrom: {lang: lt, source: "bc26114c766f", practice: "586734fc898b"}
+translatedFrom: {lang: lt, source: "b85b7257dd07", practice: "763b0eb8dc70"}
 order: 320
 group: safe
 reviewed: 2026-12-25
@@ -44,7 +44,7 @@ steps:
     example:
       got:
         from: Chrome
-        text: '**cheap-prize.example** · Your phone is infected! **Press here** to clean it.'
+        text: '**cheap-prize.example** · Your device is infected! **Press here** to clean it.'
     tip: Don't press such a notification. It leads to an ad or a scam.
   - title: Open the site settings
     kind: do

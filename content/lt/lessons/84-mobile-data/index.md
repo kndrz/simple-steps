@@ -12,7 +12,8 @@
 #   „Reset Statistics“ (https://support.apple.com/HT201299). Lietuviško vardo („Mobilusis ryšys“) niekas nepatikrino.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/data/ ir shared/basics/settings-search.svg):
 # „iPhone“ nustatymai su žalia eilute ir antenos ženklu; suvartotų duomenų kiekis su juosta ir programėlių sąrašas;
-# „Android“ krumpliaratis ir įjungtas įspėjimo jungiklis; „iPhone“ programėlių sąrašas su jungikliais, vienas išjungtas.
+# „Android“ krumpliaratis ir įjungtas įspėjimo jungiklis; „iPhone“ programėlių sąrašas su jungikliais, vienas apibrėžtas.
+# Smulkios vietos parodytos dar kartą, padidintos šalia telefono.
 # Jokių žodžių, tekstas – juostos.
 id: 84-mobile-data
 status: published
@@ -58,7 +59,7 @@ steps:
     text: Viršuje matysite, kiek duomenų išnaudota šį laikotarpį (1). Žemiau – programėlės; ta, kuri suvalgė daugiausia, dažnai būna pirma (2).
     image:
       src: media/shared/data/data-usage.svg
-      alt: 'Telefonas su duomenų naudojimu. 1 – viršuje apibrėžtas skaičius su juosta. 2 – apibrėžta pirmoji programėlė sąraše.'
+      alt: 'Telefonas su duomenų naudojimu, šalia – padidinta jo viršutinė dalis. 1 – viršuje apibrėžtas skaičius su juosta. 2 – apibrėžta pirmoji programėlė sąraše.'
     tip: Kiek duomenų turite plane, rasite operatoriaus programėlėje ar sąskaitoje. „iPhone“ skaičiuoja nuo tada, kai paskutinį kartą paspaudėte „Nustatyti statistikos duomenis iš naujo“ (sąrašo apačioje). Tikslų mėnesio skaičių rodo operatoriaus programėlė.
   - title: Nusistatykite įspėjimą
     kind: do
@@ -67,7 +68,7 @@ steps:
     text: Paspauskite krumpliaratį (1). Jo nėra? Paspauskite eilutę „Įspėjimas dėl duomenų ir riba“. Įjunkite įspėjimą (2), paspauskite eilutę su skaičiumi ir įrašykite kiek mažiau, nei turite plane.
     image:
       src: media/shared/data/data-warn-android.svg
-      alt: 'Du telefonai. 1 – viršuje dešinėje apibrėžtas krumpliaratis. 2 – kitame puslapyje apibrėžta eilutė su įjungtu žaliu jungikliu.'
+      alt: 'Telefonas, šalia – padidintas jo viršutinis kampas, po juo – padidintas kitas puslapis. 1 – viršuje dešinėje apibrėžtas krumpliaratis. 2 – kitame puslapyje apibrėžta eilutė su įjungtu žaliu jungikliu.'
     warning: Įjungtas „Nustatyti duomenų limitą“ pasiekus ribą išjungia mobilųjį internetą – veiks tik „Wi-Fi“.
   - title: Išjunkite godžią programėlę
     kind: do
@@ -76,6 +77,6 @@ steps:
     text: Sąraše raskite programėlę, kuri naudoja daug, ir išjunkite jungiklį šalia jos (1). Ji veiks tik per „Wi-Fi“.
     image:
       src: media/shared/data/data-app-iphone.svg
-      alt: 'Telefonas su programėlių sąrašu. 1 – apibrėžtas vienas išjungtas pilkas jungiklis.'
+      alt: 'Telefonas su programėlių sąrašu, šalia – padidintos trys viršutinės eilutės su žaliais jungikliais. 1 – apibrėžtas antros eilutės įjungtas jungiklis.'
 ---
 Vaizdo įrašai ir vaizdo skambučiai naudoja daugiausia duomenų. Namie prisijunkite prie „Wi-Fi“.

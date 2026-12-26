@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 157 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys įrenginį atjungia tikroje paskyroje.
+check:
+  - question: Senąjį telefoną atidavėte sūnėnui. Ką darote su paskyra?
+    answers:
+      - text: Nieko – jis savas žmogus.
+        why: Jis vis tiek matytų jūsų laiškus. Atjunkite telefoną nuo paskyros.
+      - text: Atjungiu telefoną nuo paskyros.
+        right: true
+        why: Telefonas liks, o jūsų paštas jame nebeatsidarys.
+      - text: Paprašau jo neatidarinėti mano pašto.
+        why: Paprašyti galima, bet patikimiau atjungti.
+  - question: Įrenginių sąraše matote du telefonus tuo pačiu vardu. Ką darote?
+    answers:
+      - text: Atjungiu tik viršutinį.
+        why: Abu gali būti tas pats ar skirtingi įrenginiai. Atjunkite abu.
+      - text: Atjungiu abu.
+        right: true
+        why: Taip tikrai neliks nė vieno.
+      - text: Nieko – tai klaida.
+        why: Ne visada. Atjunkite abu, kad būtų saugu.
+  - question: Telefoną pavogė, jūs jį atjungėte. Ką dar verta padaryti?
+    answers:
+      - text: Pakeisti slaptažodį.
+        right: true
+        why: Jei vagis jį sužinojo, senas slaptažodis nebetiks.
+      - text: Ištrinti „Google“ paskyrą.
+        why: Paskyros trinti nereikia. Užtenka pakeisti slaptažodį.
+      - text: Nieko daugiau nereikia.
+        why: Saugiau dar pakeisti slaptažodį.

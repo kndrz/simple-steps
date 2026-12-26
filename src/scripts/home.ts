@@ -82,12 +82,11 @@ if (root) {
     if (next && underWay(next.status.state)) {
       // Counted over the learner's device; not known from the steps seen: the lesson asks for it.
       // Every step done: its questions; reached the end with a task skipped: that task.
-      start.textContent = (next.status.state === 'questions' ? start.dataset.toCheck : start.dataset.continue) ?? '';
+      // "Continue from step n", the one name the lists and the lesson's cover use (walk 2026-12-26: four names).
+      start.textContent =
+        next.status.state === 'questions' ? (start.dataset.toCheck ?? '') : fillText(start.dataset.continue, { n: next.view.position });
       start.href = continueHref(next.url, next);
-      hint.textContent =
-        next.status.state === 'questions'
-          ? fillText(start.dataset.continueCheck, { title: next.title })
-          : fillText(start.dataset.continueHint, { title: next.title, n: next.view.position, total: next.view.total });
+      hint.textContent = next.status.state === 'questions' ? fillText(start.dataset.continueCheck, { title: next.title }) : next.title;
       return;
     }
     if (next) {

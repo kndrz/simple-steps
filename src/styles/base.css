@@ -99,6 +99,11 @@ video {
   width: 1.25em;
   height: 1.25em;
 }
+/* The page's icons, drawn once (IconSprite.astro): out of sight, but not display: none. */
+.icon-sprite {
+  position: absolute;
+  overflow: hidden;
+}
 [dir='rtl'] .icon-dir {
   transform: scaleX(-1);
 }

@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 162 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Parduodate dviratį. Pirkėjas rašo „Sumokėjau, įveskite kortelę, kad gautumėte pinigus“. Ką darote?
+    answers:
+      - text: Įvedu kortelę – juk jis sumokėjo.
+        why: Tai sukčiai. Pinigams gauti kortelės nereikia.
+      - text: Nieko neįvedu ir nutraukiu pokalbį.
+        right: true
+        why: Tikras pirkėjas moka svetainėje, grynais ar pavedimu.
+      - text: Įvedu tik kortelės numerį, be kodo iš nugarėlės.
+        why: Neįveskite nieko. Tikram pirkėjui jūsų kortelės nereikia.
+  - question: Pirkėjas sako, kad pavedimu sumokėti negali, ir siunčia nuorodą. Ką darote?
+    answers:
+      - text: Atidarau nuorodą ir pažiūriu.
+        why: Ten paprašys kortelės ar banko prisijungimo. Tai sukčiai.
+      - text: Siūlau grynus pinigus arba pavedimą.
+        right: true
+        why: Pavedimui užtenka jūsų sąskaitos numerio.
+      - text: Įvedu banko prisijungimą, kad būtų greičiau.
+        why: Niekada. Sukčiai pateks į jūsų banką.
+  - question: Jau įvedėte kortelės duomenis netikrame puslapyje. Ką darote pirmiausia?
+    answers:
+      - text: Skambinu į banką numeriu ant kortelės.
+        right: true
+        why: Bankas gali užblokuoti kortelę ir sustabdyti mokėjimus.
+      - text: Rašau pirkėjui ir prašau grąžinti.
+        why: Sukčiai neatsakys. Skambinkite bankui.
+      - text: Laukiu, ar iš sąskaitos tikrai dings pinigai.
+        why: Gali būti per vėlu. Skambinkite bankui iškart.

@@ -35,13 +35,13 @@ try:
       target: box
       start: Atvažiuosui
       typos: false
-      ask: 'Žodžio gale sukeistos dvi raidės: **atvažiuosui**. Ištrinkite jas rodykle su kryželiu (kompiuteryje – „Backspace“) ir parašykite **iu**.'
+      ask: 'Žodžio gale sukeistos dvi raidės: **atvažiuosui**. Ištrinkite jas rodykle su kryželiu (kompiuteryje – Backspace, „Mac“ – delete) ir parašykite **iu**.'
       accept: [atvažiuosiu]
       feedback:
-        right: Ištaisyta. Rodyklė su kryželiu ištrina, tada rašote iš naujo.
+        right: Ištaisyta – ištrynėte ir parašėte iš naujo.
         again: Laukelyje po ekranu turi likti **Atvažiuosiu**. Ištrinkite paskutines raides ir parašykite jas iš naujo.
         close: Dar viena raidė ne vietoje. Ištrinkite žodžio galą ir parašykite **iu**.
-        hint: Du kartus paspauskite rodyklę su kryželiu, tada parašykite i ir u.
+        hint: Ištrinkite dvi raides – telefone du kartus paspauskite rodyklę su kryželiu, kompiuteryje – Backspace („Mac“ – delete). Tada parašykite i ir u.
     - do: tap
       target: send
       ask: Nusiųskite žinutę. Paspauskite apvalią rodyklę šalia laukelio.
@@ -63,15 +63,15 @@ check:
         why: Nereikia. Paspauskite iškart už klaidingo žodžio ir pataisykite tik jį.
       - text: Rašau visą žinutę iš naujo.
         why: Gaila darbo. Užtenka pataisyti vieną žodį.
-  - question: Telefone norite atsakyti į žinutę, bet klaviatūros ekrane nėra. Ką darote?
+  - question: Kompiuteryje parašėte „penktadeni“. Kaip ištaisote?
     answers:
-      - text: Vieną kartą paspaudžiu laukelį.
+      - text: Viską ištrinu ir rašau iš naujo.
+        why: Nereikia. Užtenka pataisyti vieną žodį.
+      - text: Spustelėju už žodžio ir trinu.
         right: true
-        why: Paspaudus laukelį, klaviatūra atsiranda pati.
-      - text: Ieškau klaviatūros tarp programėlių.
-        why: Klaviatūra – ne programėlė. Ji atsiranda, kai paspaudžiate laukelį.
-      - text: Išjungiu ir vėl įjungiu telefoną.
-        why: Nereikia. Užtenka vieną kartą paspausti laukelį.
+        why: Backspace („Mac“ – delete) ištrina raidę prieš brūkšnelį. Tada parašote žodį iš naujo.
+      - text: Paspaudžiu Enter ir siunčiu taip.
+        why: Taip žinutė išeis su klaida. Spustelėkite už žodžio ir pataisykite.
   - question: Telefone rašote „Ačiū, iki rytojaus“, bet nerandate raidės „ū“. Ką darote?
     answers:
       - text: Palaikau pirštą ant „u“.

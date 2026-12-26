@@ -118,7 +118,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `screenshots.mjs` | `npm run shots` | The pictures in `docs/screenshots/` |
 | `ux-walk.mjs` | `npm run ux:walk` | A new learner walks several lessons in a row on phones and a laptop; flags what single-page checks miss ([ux-audit-checklist.md](ux-audit-checklist.md)) |
 | `picture-marks.mjs` | `npm run marks` | Finds the marks on step pictures for the phone's bigger window around them: `capture/picture-marks.json` ([CAPTURE.md](CAPTURE.md#run)) |
-| `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, every email address with its Copy key, sitemap and robots |
+| `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, every email address with its Copy key, every sprite icon with its symbol, no lookbehind in a script (old iPhones drop the file), sitemap and robots |
 | `check-media.mjs` | `npm run check:media` | The size budget of pictures and clips |
 | `check-doc-links.mjs` | `npm run check:docs` | Relative links and anchors in every Markdown file; full addresses only in the pull request and issue templates |
 | `python-tool.mjs`, `python/` | `npm run check:licenses`, `npm run check:workflows` | The gate's two Python tools, installed in the image from `python/requirements.txt` (versions and hashes pinned): `reuse lint` (every file licensed, `REUSE.toml`) and `zizmor` (the workflows' security). On a bare machine without them they say they skipped |
@@ -131,6 +131,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `in-container.sh` | `npm run gate:container` | Runs a command in the pinned image (the reference gate) |
 | `container-link-deps.sh` | (the image's entrypoint) | Links the image's dependencies into the mounted checkout |
 | `gate.sh` | `scripts/gate.sh` | The gate on the bare machine, from a clean `npm ci` |
+| `gate-scope.sh` | CI only (the scope job of `ci.yml`) | Which lessons a run walks page by page: a pull request of lessons' own files walks only theirs, in two browser jobs (`GATE_LESSONS`, `tests/e2e/helpers.ts` › `inScope`); anything else walks every lesson |
 | `lib/` | (imported) | Shared helpers: lesson files and git, config, emails, media budget, doc links, dist scans, free ports, `--help` of every tool (`cli.ts`), the command blocks of FORKING.md (`fork-steps.mjs`) |
 | `data/` | (read by `setup`) | The data protection authorities of the EU and EEA |
 | `templates/` | (read by `new-lesson`) | The lesson in the pattern (lesson 12's shape), its extra step and its Test (`practice.yaml`) |

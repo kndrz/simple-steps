@@ -1,0 +1,33 @@
+# Check yourself for lesson 123 (docs/LESSONS.md): each question a new situation. When translating: translate the
+# words, keep the order of the answers and right:.
+check:
+  - question: You pressed Share, but your chat app isn't in this window. What do you do?
+    image:
+      src: media/shared/share/share-sheet-plain.svg
+      alt: 'A phone. A window open at the bottom: the link at the top, people under it, apps further down.'
+    answers:
+      - text: I close it and type the address by hand.
+        why: No need. The app is most likely further on.
+      - text: I swipe through the apps for more.
+        right: true
+        why: Yes. Not every app fits at once. Swipe, and you'll see the others.
+      - text: I install another app from the store.
+        why: No. The one you chat in is already on the phone, just further on.
+  - question: 'Your sister asks, “Send me that flat ad.” What do you send?'
+    answers:
+      - text: A screenshot with the price.
+        why: She sees only the price and a photo, not the whole ad with the phone number.
+      - text: The ad's address, typed into a message.
+        why: A long address is easy to get wrong. Share sends it without mistakes.
+      - text: The link, with Share.
+        right: true
+        why: Yes. She opens the whole ad.
+  - question: 'A friend unexpectedly sends “Look, this is you!” with a link on Messenger. What do you do?'
+    answers:
+      - text: I open it, I'm curious.
+        why: Scammers send links like that from friends' taken-over accounts. You could end up on a fake website.
+      - text: I don't open it and call my friend.
+        right: true
+        why: Yes. Scammers send links like that from friends' accounts too. Ask first whether they really sent it.
+      - text: I forward it to friends, maybe they know.
+        why: Then you'd pass the scammers' link on. Better ask your friend.

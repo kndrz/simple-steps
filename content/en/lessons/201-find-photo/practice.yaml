@@ -1,0 +1,33 @@
+# Check yourself for lesson 201 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:.
+check:
+  - question: A repairer asks for a photo of your old bicycle. What do you type in the search?
+    answers:
+      - text: “Photo for the repairer”
+        why: No. The photo doesn't show who needs it. Type what is in it.
+      - text: “Bicycle”
+        right: true
+        why: Yes. You can see the bicycle in the photo, so it's a good clue.
+      - text: “A very old photo”
+        why: No. Any photo could be old. Type the year or the thing instead.
+  - question: Searching for “cake” found nothing, but you remember that the birthday was in May. What do you do?
+    answers:
+      - text: I type “May”.
+        right: true
+        why: Yes. The month is another clue. If that fails too, you can scroll to May.
+      - text: I decide the photo was deleted.
+        why: Not necessarily. Search may not have understood the word. Try the month first.
+      - text: I type “cake” a few more times.
+        why: No. The same word is unlikely to help. Try another clue.
+  - question: You typed “beach” and the phone found hundreds of photos. You need the ones from Barcelona. What do you do?
+    image:
+      src: media/shared/findphoto/many.svg
+      alt: 'A phone with a search box and, below it, many similar photos of a beach with umbrellas.'
+    answers:
+      - text: I look through all of them.
+        why: You can, but it takes a while. A more exact clue leaves fewer photos.
+      - text: I delete the ones I don't need, so fewer are left.
+        why: No. Deleted photos would leave the phone, not just the search.
+      - text: I type “Barcelona” instead of “beach”.
+        right: true
+        why: Yes. That leaves the photos taken in Barcelona, without the other beaches.

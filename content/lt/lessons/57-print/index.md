@@ -9,6 +9,8 @@
 #   tikro ekrano: todėl unverified. 2026-12-25 su „Google“ „Chrome“ pagalba lietuviškai
 #   (https://support.google.com/chrome/answer/1069693?hl=lt) sutampa „Spausdinti“, „Išsaugoti“, „Išsaugoti kaip PDF“;
 #   „Puslapiai“, „Visi“, „Atšaukti“ ten neminimi.
+# - „Chrome“ lango „Pages“ variantai: „All“, „Odd pages only“, „Even pages only“, „Custom“ (Chromium printing_strings.grdp,
+#   IDS_PRINT_PREVIEW_OPTION_CUSTOM_PAGES); „Range“ – „Safari“ (macOS) žodis.
 # Paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/print/*.svg); klavišų užrašai – kaip ant klaviatūros.
 id: 57-print
 status: published
@@ -75,6 +77,6 @@ steps:
       src: media/shared/print/keys-cmd-p.svg
       alt: 'Klaviatūra. 1 – kairėje nuo tarpo klavišo apibrėžtas klavišas Command. 2 – raidžių eilėje apibrėžta raidė P.'
       marked: [Command, P]
-    tip: Reikia tik vieno puslapio? Lange prie „Pages“ pasirinkite „Range“ ir įrašykite jo numerį.
+    tip: Reikia tik vieno puslapio? Lange prie „Pages“ pasirinkite „Range“ („Chrome“ – „Custom“) ir įrašykite jo numerį.
 ---
 Ši pamoka – kompiuteriui. Telefonu spausdinti irgi galima, bet kompiuteriu, prijungtu prie to paties „Wi-Fi“ kaip spausdintuvas, paprasčiausia.

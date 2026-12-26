@@ -38,7 +38,7 @@
     "title": "Kompiuteris, telefonas ir dirbtinis intelektas – paprastais žodžiais",
     "lead": "Nemokamos pamokos visiems, kurie tik pradeda. Nesvarbu, kiek jums metų ir ką dirbate – kiekvienas kada nors pradėjo nuo nulio.",
     "start": "Pradėti čia",
-    "featured": "Pradėkite iš karto: {title}",
+    "featured": "Arba iš karto: {title}",
     "startHint": "Pirmiausia pasirinkite, ko norite išmokti.",
     "startTry": "Pradėti čia: išbandyti",
     "tryHint": "Pirmoji užduotis: {title}.",
@@ -48,8 +48,6 @@
     "privateSync": "Jūsų pažanga niekur nesiunčiama – ji lieka šiame įrenginyje, nebent patys nuspręsite ją išsaugoti su savo el. pašto adresu.",
     "noAds": "Nemokamai. Be reklamų ir sekimo.",
     "topics": "Ko čia išmoksite",
-    "continue": "Tęsti nuo ten, kur sustojote",
-    "continueHint": "{title}. Sustojote ties {n}\u00a0žingsniu iš\u00a0{total}.",
     "continueCheck": "{title}. Žingsniai atlikti, liko klausimai pabaigoje.",
     "nextLesson": "Pradėti kitą pamoką",
     "moreSoon": "Daugiau pamokų su žingsniais dar rašoma. Trumposios versijos jau paruoštos.",
@@ -335,11 +333,15 @@
     "close": "Grįžti prie žingsnio",
     "shot": "Padarykite ekrano kopiją ten, kur įstrigote.",
     "shotHow": "Kaip padaryti ekrano kopiją?",
+    "askFirst": "Grįžkite į šią pamoką ir nukopijuokite šį klausimą.",
     "ask": "Grįžkite į šios pamokos skirtuką ir nukopijuokite šį klausimą.",
     "openAi": "Atidarykite „{name}“ ir pridėkite ekrano kopiją.",
     "send": "„{name}“ laukelyje įklijuokite klausimą po ekrano kopija ir išsiųskite.",
     "askText": "Darau pamoką „{lesson}“, esu žingsnyje „{step}“. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.",
     "askTextRead": "Skaitau pamoką „{lesson}“, esu žingsnyje „{step}“. Ekrano kopijoje – mano ekranas. Paaiškink paprastais žodžiais, ką čia parašyta.",
+    "askOnPhone": "Šį žingsnį darote telefonu, tad šio kompiuterio ekrano kopija nepadės. Paklauskite DI žodžiais: nukopijuokite šį klausimą.",
+    "openAiOnPhone": "Atidarykite „{name}“, spustelėkite teksto laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“) ir išsiųskite klausimą. DI paklaus, ką rodo jūsų telefonas.",
+    "askTextOnPhone": "Darau pamokos „{lesson}“ žingsnį „{step}“ telefonu. Paklausk, ką matau telefono ekrane, tada sakyk, ką spausti, po vieną žingsnį, paprastais žodžiais.",
     "person": "Arba paprašykite žmogaus pagalbos",
     "inStep": "Šiame žingsnyje",
     "askAi": "Vis dar neaišku? Paklauskite DI",
@@ -352,7 +354,7 @@
     "openKey": "Atidaryti „{name}“",
     "shotOn": {
       "android": "„Android“: vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.",
-      "iphone": "„iPhone“: vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.",
+      "iphone": "„iPhone“: vienu metu paspauskite šoninį ir garsumo didinimo mygtukus. „iPad“: viršutinį ir bet kurį garsumo mygtuką.",
       "computer": "Kompiuteryje vienu metu paspauskite klavišus. „Windows“: „Windows“ klavišą, „Shift“ ir „S“. „Mac“: „Control“, „Shift“, „Cmd“ ir „3“. „Chromebook“: „Ctrl“ ir langų rodymo klavišą."
     },
     "addOn": {
@@ -621,6 +623,7 @@
     "wordFailed": "Žodžių dabar sukurti nepavyko. Kvadratinis kodas vis tiek veikia."
   },
   "restore": {
+    "back": "Grįžti į puslapį „Mano pažanga“",
     "title": "Tęsti su pažangos kortele",
     "intro": "Čia pažangą iš atspausdintos kortelės perkelsite į šį įrenginį.",
     "fromQr": "Atlikta. Pažanga iš jūsų kortelės dabar yra šiame įrenginyje.",

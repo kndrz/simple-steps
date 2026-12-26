@@ -1,0 +1,31 @@
+# Check yourself for lesson 194 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new example
+# and asks the learner to judge it. Translating: translate the words, keep the order of answers and right:.
+# No "Try it" screen: the learner turns the light on on their own phone (steps 2 to 5).
+check:
+  - question: You're working with a hammer drill, and the phone lies face down on the windowsill. How do you know someone is calling?
+    answers:
+      - text: I hear the ring over the noise.
+        why: Over a hammer drill you most likely won't. That's what the light is for.
+      - text: I see the lamp flashing.
+        right: true
+        why: The back faces you, so the lamp shows from across the room.
+      - text: I feel the buzz in my hand.
+        why: The phone isn't in your hand; it's on the windowsill. You won't feel it.
+  - question: You turned on the light, but the phone spends all day in your pocket. Will it help?
+    answers:
+      - text: No, you can't see the light in a pocket.
+        right: true
+        why: The light helps when you can see the phone. In a pocket, the buzz does the job.
+      - text: Yes, the light shines through the cloth.
+        why: You won't see the lamp through a pocket.
+      - text: Yes, the phone buzzes harder too.
+        why: The light switch doesn't change the buzz.
+  - question: At night the phone lies on the bedside table and flashes for every message. What do you do?
+    answers:
+      - text: I cover it with a towel.
+        why: That works, but there's an easier way. The phone can go quiet by itself.
+      - text: I take the battery out every evening.
+        why: Too much bother, and most phones' batteries don't come out.
+      - text: I turn on Do Not Disturb for the night.
+        right: true
+        why: The phone stays quiet and dark, and in the morning everything works again.

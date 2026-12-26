@@ -6,6 +6,8 @@
 # - Telefonas turi būti atrakintas. „Android“ paklausia, kam skirtas USB ryšys – pasirinkti failų perkėlimą;
 #   „iPhone“ klausia, ar pasitikėti šiuo kompiuteriu, ir prašo kodo (Microsoft „Import photos and videos from phone
 #   to PC“; Apple „Transfer photos and videos from your iPhone or iPad to your Mac or PC“, 120267).
+#   „Pixel“ ir kiti „Android“ dažnai nieko neklausia: reikia paspausti pranešimą „Charging this device via USB“ ›
+#   „Use USB for“ › „File Transfer“ (Google support.google.com/android/answer/9064445).
 # - „Windows“: programa „Nuotraukos“, importavimo mygtukas viršuje dešinėje, pasirinkti telefoną, pažymėti, pridėti.
 # - „Mac“: Photos – šoninėje juostoje telefonas, tada Import All New Items (Apple 120267). Nustatymai „Mac“ –
 #   angliški, kaip 107 pamokoje.
@@ -51,11 +53,11 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Sujunkite telefoną su kompiuteriu jo įkrovimo laidu ir atrakinkite telefoną. Telefone atsiras klausimas (1) – „Android“ pasirinkite failų perkėlimą (prie „Mac“ – nuotraukų perkėlimą), „iPhone“ paspauskite pasitikėti ir įrašykite telefono atrakinimo kodą.
+    text: Sujunkite telefoną su kompiuteriu jo įkrovimo laidu ir atrakinkite telefoną. Kai telefonas paklaus (1), „Android“ paspauskite „Leisti“ arba pasirinkite „Failų perkėlimas“ (prie „Mac“ – nuotraukų perkėlimą). „iPhone“ paspauskite „Pasitikėti“ ir įrašykite atrakinimo kodą.
     image:
       src: media/shared/photocable/cable-connect.svg
-      alt: 'Nešiojamasis kompiuteris, laidu sujungtas su telefonu. 1 – telefono ekrane iššokusiame lange apibrėžta pirmoji parinktis.'
-    tip: Telefonas tik kraunasi ir nieko neklausia? Kai kurie laidai tik krauna – pabandykite kitą.
+      alt: 'Nešiojamasis kompiuteris, laidu sujungtas su telefonu. Telefono ekrane iššokęs langas parodytas dar kartą, padidintas. 1 – jame apibrėžta pirmoji parinktis.'
+    tip: „Android“ nieko neklausia? Braukite žemyn nuo viršaus ir paspauskite pranešimą apie USB. Telefonas vis tiek tik kraunasi? Kai kurie laidai tik krauna – pabandykite kitą.
   - title: Importuokite nuotraukas
     kind: do
     only: [windows]

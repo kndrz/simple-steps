@@ -92,6 +92,7 @@ const labelLang = lesson.fallback ? lang : undefined;
         position={place.n}
         title={t('devices.title')}
         ask={t('help.askText', { lesson: title, step: t('devices.title') })}
+        sensitive={lesson.data.sensitive ?? false}
         labelLang={labelLang}
       />
     </Base>

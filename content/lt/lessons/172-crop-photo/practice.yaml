@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 172 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite žodžius,
+# palikite atsakymų tvarką ir right:. Be „Pabandykite“ ekrano: mokinys daro tikrame telefone.
+check:
+  - question: Nufotografavote sąskaitą, bet aplink matosi visas stalas. Ką darote?
+    answers:
+      - text: Apkerpu nuotrauką.
+        right: true
+        why: Liks tik sąskaita – lengviau skaityti.
+      - text: Siunčiu taip, kaip yra.
+        why: Gavėjas turės ieškoti. Apkirpkite.
+      - text: Fotografuoju iš naujo iš labai arti.
+        why: Galima, bet kraštai gali nukirsti tekstą. Apkirpti paprasčiau.
+  - question: Skaitiklio nuotrauka guli ant šono. Kaip ją ištiesinti?
+    answers:
+      - text: Pasuku telefoną siųsdamas.
+        why: Gavėjui ji vis tiek bus ant šono. Pasukite nuotrauką.
+      - text: Paspaudžiu pasukimo rodyklę.
+        right: true
+        why: Nuotrauka pasisuks ketvirtį rato.
+      - text: Paprašau gavėjo pasukti galvą.
+        why: Juokinga, bet ne. Pasukite nuotrauką redaguodami.
+  - question: Apkerpate sąskaitos nuotrauką. Ką joje paliekate?
+    answers:
+      - text: Visą sąskaitą.
+        right: true
+        why: Gavėjui reikia ir datos, ir sumos, ir pavadinimo.
+      - text: Tik sumą apačioje.
+        why: Be datos ir pavadinimo jis nesupras, už ką ji.
+      - text: Ir dalį stalo aplink.
+        why: Nereikia – stalas tik trukdo skaityti.

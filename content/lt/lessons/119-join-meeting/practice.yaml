@@ -6,7 +6,7 @@ check:
       - text: Ieškau, kur prisijungti naršyklėje.
         right: true
         why: Ji būna po dideliu mygtuku arba atsiranda jį paspaudus.
-      - text: Užveriu puslapį, nes neturiu programos.
+      - text: Uždarau puslapį, nes neturiu programos.
         why: Programos nereikia. Ieškokite nuorodos naršyklei.
       - text: Susikuriu paskyrą, nes kitaip neįleis.
         why: Nereikia. Užtenka įrašyti vardą.

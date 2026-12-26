@@ -11,13 +11,11 @@
  *   [data-lesson-link]                       the lesson's address
  *   [data-done], [data-next], [data-go]      the states it shows: done, next for you, continue
  *   data-search                              the words the search box looks in (src/scripts/lesson-search.ts)
+ *
+ * Its icons come from the page's sprite: a page with cards passes `cardIcons()` (src/lib/icons.ts)
+ * to `<Base icons>`, with `cardIcons(true)` when the cards name their track.
  */
-import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
-import CircleCheck from '@lucide/astro/icons/circle-check';
-import Clock from '@lucide/astro/icons/clock';
-import Footprints from '@lucide/astro/icons/footprints';
-import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
-import GroupIcon from './GroupIcon.astro';
+import Icon from './Icon.astro';
 import { fill, type LocalizedLesson } from '../lib/content';
 import { deviceList, makeT } from '../lib/i18n';
 import { forEveryDevice, variantsOf } from '../lib/progress/devices';
@@ -67,18 +65,18 @@ const search = [l.data.title, l.data.summary, ...l.data.short]
     {
       l.data.draft ? (
         <li>
-          <Clock class="icon" />
+          <Icon name="clock" class="icon" />
           {t('lessons.draft')}
         </li>
       ) : (
         <>
           <li>
-            <Clock class="icon" />
+            <Icon name="clock" class="icon" />
             {t('lessons.minutes', { n: l.data.minutes })}
           </li>
           {steps !== undefined && (
             <li>
-              <Footprints class="icon" />
+              <Icon name="footprints" class="icon" />
               {t('lessons.steps', { n: steps })}
             </li>
           )}
@@ -88,7 +86,7 @@ const search = [l.data.title, l.data.summary, ...l.data.short]
     {
       track && (
         <li lang={otherLang(track.lang)}>
-          <GroupIcon name={track.icon} />
+          <Icon name={track.icon ?? 'book-open'} class="icon" />
           {track.title}
         </li>
       )
@@ -96,7 +94,7 @@ const search = [l.data.title, l.data.summary, ...l.data.short]
     {
       level && (
         <li>
-          <ChartNoAxesColumnIncreasing class="icon" />
+          <Icon name="chart-no-axes-column-increasing" class="icon" />
           <span>{levelBefore}<span lang={otherLang(level.lang)}>{level.title}</span>{levelAfter}</span>
         </li>
       )
@@ -104,7 +102,7 @@ const search = [l.data.title, l.data.summary, ...l.data.short]
     {
       l.data.platforms && !forEveryDevice(l.data.platforms) && (
         <li>
-          <MonitorSmartphone class="icon" />
+          <Icon name="monitor-smartphone" class="icon" />
           {t('lessons.devices', { devices: deviceList(lang, l.data.platforms) })}
         </li>
       )
@@ -128,7 +126,7 @@ const search = [l.data.title, l.data.summary, ...l.data.short]
     !l.data.draft && (
       <>
         <p class="lesson-state lesson-state-done" data-done hidden lang={lang}>
-          <CircleCheck class="icon" />
+          <Icon name="circle-check" class="icon" />
           {t('lessons.done')}
         </p>
         <p class="lesson-state" data-next hidden lang={lang}>

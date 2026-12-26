@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 171 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kasdien skambinate dukrai ir ilgai ieškote jos sąraše. Kas padės?
+    answers:
+      - text: Pažymėti ją žvaigždute kontaktuose.
+        right: true
+        why: Ji bus pirma, viršuje.
+      - text: Kas kartą rinkti numerį ranka.
+        why: Ilgiau užtrunka, ir lengva suklysti.
+      - text: Užsirašyti jos numerį ant popieriaus lapelio.
+        why: Lapelis gali pasimesti. Su žvaigždute greičiau.
+  - question: Kaimyną įtraukėte į mėgstamiausius, bet persigalvojote. Ką darote?
+    answers:
+      - text: Ištrinu jo kontaktą.
+        why: Nereikia – numeris dar pravers.
+      - text: Pašalinu jį iš mėgstamiausių.
+        right: true
+        why: Kontaktas lieka, tik nebe pirmas.
+      - text: Nieko – to atšaukti jau nebegalima.
+        why: Galima, ir kontaktas niekur nedings.
+  - question: Kur rasti žmones, pažymėtus žvaigždute?
+    answers:
+      - text: Programėlėje „Telefonas“, pačiame viršuje.
+        right: true
+        why: Ten jie visada pirmi.
+      - text: Nuotraukose.
+        why: Ne. Jie programėlėje „Telefonas“.
+      - text: Tik telefono nustatymuose, giliai meniu.
+        why: Ne. Jie programėlėje „Telefonas“, iš karto matomi.

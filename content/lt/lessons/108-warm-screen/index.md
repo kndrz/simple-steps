@@ -12,9 +12,11 @@
 # - „Windows“: „Parametrai“ („Windows“ + I) › „Sistema“ › „Ekranas“ › naktinis apšvietimas su tvarkaraščiu
 #   (Microsoft „Set your display for night time in Windows“). Tikslūs lietuviški žodžiai nepatikrinti, todėl
 #   tekstas jų nevartoja.
-# - „Mac“: „System Settings“ › „Displays“ › „Night Shift…“ › „Schedule“ („Apple“ „Mac User Guide“, mchl97bc676d).
-# - „Chromebook“: laikrodis › krumpliaratis › „Įrenginys“ › „Ekranai“ › „Nakties šviesa“ su tvarkaraščiu (Google
-#   „Chromebook“ pagalba, support.google.com/chromebook/answer/7314478?hl=lt). Žodžiai nepatikrinti – tekstas aprašo.
+# - „Mac“: „System Settings“ › „Displays“ › mygtukas „Night Shift…“ › išskleidžiamasis meniu „Schedule“ › „Custom“
+#   („Apple“ „Mac User Guide“, mchl97bc676d). Jungiklis „Turn on until…“ įjungia iš karto, be tvarkaraščio.
+# - „Chromebook“: laikrodis › krumpliaratis › „Įrenginys“ › „Ekranai“ › jungiklis „Nakties šviesa“, po juo – tvarkaraščio
+#   pasirinkimai (savas laikas, nuo saulėlydžio iki saulėtekio, niekada) (Google „Chromebook“ pagalba,
+#   support.google.com/chromebook/answer/9145848). Žodžiai nepatikrinti – tekstas aprašo.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/warm/).
 id: 108-warm-screen
 status: published
@@ -82,19 +84,19 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Atidarykite nustatymus (**System Settings**), tada **Displays**. Paspauskite **Night Shift** (1). Įjunkite tvarkaraštį ir nustatykite laiką (2).
+    text: Atidarykite nustatymus (**System Settings**), tada ekranus (**Displays**). Apačioje paspauskite **Night Shift** (1). Tvarkaraštyje (**Schedule**) pasirinkite **Custom** ir nustatykite laiką (2).
     image:
       src: media/shared/warm/warm-mac.svg
-      alt: 'Nustatymų langas. 1 – apibrėžta eilutė su mėnuliu. 2 – apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'
-      marked: [Night Shift]
-      unmarked: {System Settings: earlier, Displays: earlier}
+      alt: 'Nustatymų langas. 1 – apačioje apibrėžtas mygtukas su mėnuliu. 2 – atsidariusiame lange apibrėžtas išskleidžiamasis meniu ir laikas nuo 22:00 iki 7:00.'
+      marked: [Night Shift, Schedule]
+      unmarked: {System Settings: earlier, Displays: earlier, Custom: later}
   - title: Įjunkite nakties šviesą
     kind: do
     only: [chromebook]
     away: true
-    text: Apačioje dešinėje paspauskite laikrodį, tada krumpliaratį. Atidarykite skiltį apie įrenginį, tada apie ekranus. Pasirinkite eilutę su mėnuliu (1). Įjunkite tvarkaraštį ir nustatykite laiką (2).
+    text: Apačioje dešinėje paspauskite laikrodį, tada krumpliaratį. Atidarykite skiltį apie įrenginį, tada apie ekranus. Įjunkite nakties šviesą (1). Tvarkaraštyje pasirinkite savo laiką ir jį nustatykite (2).
     image:
-      src: media/shared/warm/warm-computer.svg
-      alt: 'Nustatymų langas. 1 – apibrėžta eilutė su mėnuliu. 2 – apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'
+      src: media/shared/warm/warm-chromebook.svg
+      alt: 'Nustatymų langas. 1 – apibrėžtas jungiklis eilutėje su mėnuliu. 2 – apibrėžtas pasirinkimų sąrašas ir laikas nuo 22:00 iki 7:00.'
 ---
 Per geltona? Tame pačiame lange slankikliu pasirinkite, kiek šiltos bus spalvos.

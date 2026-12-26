@@ -30,7 +30,7 @@ check:
       - text: 'The email one: through it, all the others can be changed.'
         right: true
         why: Whoever gets into your email can reset the passwords of your other accounts.
-      - text: The weather app's.
-        why: That one matters little. Email first, since the other passwords are changed through it.
+      - text: The bank's, that is where my money is.
+        why: The bank also asks for a code from your phone. Through your email you can change all your other passwords.
       - text: None, someone will bring the notebook back.
         why: Do not take the risk. Change your email password first.
