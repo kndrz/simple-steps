@@ -1,0 +1,30 @@
+# Check yourself for lesson 108 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're reading the news in the evening, and the screen looks too blue. What do you do?
+    answers:
+      - text: I turn on the night light.
+        right: true
+        why: The colours get warmer, and the letters stay clear.
+      - text: I put on sunglasses.
+        why: No need. The phone can warm the colours itself.
+      - text: I keep reading and change nothing.
+        why: You can, but warm colours are easier in the evening.
+  - question: You set the night light from 22:00 to 7:00. What happens in the morning?
+    answers:
+      - text: The colours come back by themselves.
+        right: true
+        why: The schedule turns the night light off at the set time.
+      - text: I have to turn it off by hand.
+        why: No. The schedule does it for you.
+      - text: The screen stays yellow all day.
+        why: No. The colours come back in the morning.
+  - question: The colours are too yellow in the evening. What do you do?
+    answers:
+      - text: I pick softer ones with the slider.
+        right: true
+        why: You can choose how warm the colours get.
+      - text: I turn the night light off completely.
+        why: No need. Just choose softer colours.
+      - text: I buy a new phone.
+        why: No. The slider is enough.
