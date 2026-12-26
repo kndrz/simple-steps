@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 165 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. The addresses are made up.
+check:
+  - question: A text says “Parcel held” with a link. Holding it, you see “parcel-help.top/fee”. What do you do?
+    answers:
+      - text: I press it and pay the fee.
+        why: That isn’t the courier’s site. That’s how scammers get card details.
+      - text: I don’t press it; I delete it.
+        right: true
+        why: The name ends in “parcel-help.top”; that isn’t a real courier.
+      - text: I reply and ask whether it’s true.
+        why: Scammers will say yes. Don’t press and don’t reply.
+  - question: Which address has a name ending in “parcel-service.com”?
+    answers:
+      - text: parcel-service.com.track-info.net/track
+        why: This one ends in “track-info.net”.
+      - text: parcel-service-com.net/track
+        why: This one ends in “parcel-service-com.net”, another site.
+      - text: parcel-service.com/track
+        right: true
+        why: Before the first “/”, it’s “parcel-service.com”.
+  - question: On a computer, an email has a “Sign in” button. How do you find out where it goes?
+    answers:
+      - text: Click it and see what opens.
+        why: Then you’re already there. Read the address first.
+      - text: Point at it, look bottom left.
+        right: true
+        why: There you see the address without clicking.
+      - text: Trust it; the button looks real.
+        why: A look is easy to copy. Read the address.

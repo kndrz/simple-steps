@@ -1,0 +1,59 @@
+---
+# Saugumo pamoka: pažiūrėti, kur iš tikrųjų veda nuoroda, prieš ją paspaudžiant. Ne mokinio tekstas.
+# Kodėl ši pamoka: sukčių žinutės ir laiškai po draugišku žodžiu ar mygtuku slepia netikrą adresą.
+# Pamokos 04 (sukčiai) ir 12 (ar tai sukčiai? paklauskite DI) šalia; ši moko vieno veiksmo – perskaityti adresą.
+# Šaltiniai (skaityta 2026-12-26): telefone – palaikyti nuorodą, adresas rodomas lango viršuje
+# (https://michigan.it.umich.edu/news/2018/11/27/check-links-on-your-smartphone-before-tapping); kompiuteryje – užvesti
+# pelę, adresas apačioje kairėje; svarbi vardo pabaiga prieš pirmą „/“
+# (https://www.malwarebytes.com/cybersecurity/basics/how-to-check-if-a-link-is-safe).
+# Adresai pavyzdyje sugalvoti. Paveikslėliai – piešiniai be žodžių (media/shared/safety/link-*.svg).
+id: 165-check-link
+status: published
+order: 405
+group: safe
+reviewed: 2026-12-26
+unverified: "Lango išvaizda priklauso nuo programėlės; eiga paimta iš universitetų ir „Malwarebytes“ patarimų"
+title: Pažiūrėkite, kur veda nuoroda, prieš paspausdami
+summary: Žinutėje parašyta „Jūsų bankas“, o nuoroda veda visai kitur? Adresą galite perskaityti jos nepaspaudę.
+minutes: 3
+recipe: how-to
+level: everyday
+teaches: [check-link]
+skills: {check-link: Perskaityti nuorodos adresą jos nepaspaudus}
+platforms: [android, iphone, windows, mac, chromebook]
+short:
+  - Telefone palaikykite pirštą ant nuorodos – lango viršuje bus adresas.
+  - Kompiuteryje užveskite pelę ant nuorodos – adresas bus apačioje kairėje.
+  - Žiūrėkite vardo pabaigą prieš pirmą „/“ – ji turi būti tikroji svetainė.
+  - Adresas keistas? Nespauskite.
+steps:
+  - title: Kaip skaityti adresą
+    kind: read
+    text: |
+      Nuoroda gali rodyti vieną, o vesti kitur. Svarbiausia adreso vardo pabaiga, prieš pirmą „/“. Kuri nuoroda veda į banką „jusu-bankas.lt“?
+    compare:
+      - text: jusu-bankas.lt/prisijungti
+        why: Tinka. Vardas baigiasi „jusu-bankas.lt“.
+        good: true
+      - text: jusu-bankas.lt.saugus-vartai.com/prisijungti
+        why: Ne. Vardas baigiasi „saugus-vartai.com“ – tai kita svetainė.
+        good: false
+  - title: Telefone – palaikykite
+    kind: do
+    away: true
+    only: [android, iphone]
+    text: Palaikykite pirštą ant nuorodos (1), kol atsiras langas. Viršuje perskaitykite adresą (2). Nespauskite jo – paspauskite šalia, ir langas užsidarys.
+    image:
+      src: media/shared/safety/link-phone.svg
+      alt: 'Du telefonai. 1 – žinutėje apibrėžta mėlyna pabraukta nuoroda. 2 – iššokusio lango viršuje apibrėžta eilutė su gaublio ženklu.'
+    tip: „iPhone“ vietoj adreso rodo puslapio peržiūrą? Adresas parašytas virš jos.
+  - title: Kompiuteryje – užveskite pelę
+    kind: do
+    away: true
+    only: [windows, mac, chromebook]
+    text: Užveskite pelę ant nuorodos, bet nespauskite (1). Apačioje kairėje perskaitykite adresą (2).
+    image:
+      src: media/shared/safety/link-computer.svg
+      alt: 'Kompiuterio ekranas su laišku. 1 – apibrėžta mėlyna nuoroda su pelės rodykle ant jos. 2 – apačioje kairėje apibrėžtas langelis su adresu.'
+---
+Adresas keistas ar nepažįstamas? Nespauskite. Į banką ar parduotuvę eikite patys, per savo žymę ar paiešką, ne per laišką. Abejojate? Pamoka „Ar tai sukčiai? Paklauskite DI“ padės.
