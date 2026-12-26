@@ -15,7 +15,7 @@ check:
       - text: Pažymėti langelį „Aš ne robotas“.
         right: true
         why: Tikras patikrinimas toks ir būna.
-      - text: Nukopijuoti tekstą ir įklijuoti jį į langą „Paleisti“.
+      - text: Nukopijuoti tekstą ir įklijuoti jį į langą „Vykdyti“.
         why: Tai apgaulė – taip paleidžiama komanda.
       - text: Įvesti banko kortelės numerį.
         why: Robotą tikrinant kortelės nereikia.
