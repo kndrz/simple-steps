@@ -221,7 +221,7 @@ Added for this site (library candidates): `zoom-in`, `zoom-out`, `printer`, `rot
 `hourglass` (steps still being written), `info` (home: how this site works), `users` (home: a
 shared device), `shapes` ("Explain it simply": a few plain shapes, like
 its drawings), `chart-no-axes-column-increasing` (a level: bars that grow), `layout-grid` (the
-list by topic), `signpost` ("Where do I start?"), `monitor-smartphone` (the devices a lesson is
+list by topic), `signpost` ("Where do I start?"), `search` ("Find a lesson" on the lessons list), `monitor-smartphone` (the devices a lesson is
 for), and the pictures a lesson group can ask for in `groups.yaml`: `door-open` (start), `wrench`
 (work), `shield-check` (safety), `pointer` ("Try it": a hand that presses), `list-checks` ("Check
 yourself"). Inside a "Try it" look-alike screen, apps and settings rows get plain pictures from a
@@ -768,7 +768,13 @@ name the same lesson.
 
 **Lessons list** (`/lessons/`): by level. Under the title one row of plain links, "By level" (this
 one, marked as current) · "By topic" · "Where do I start?" (`signpost`) · "Practise" (`pointer`, the
-Practise page below). Small keys jump to a
+Practise page below). Under it "Find a lesson" (`search`): a box, with one line of example
+under its label, that keeps only the cards whose title, summary or short version hold the words
+typed, accents and word endings aside (`src/lib/search.ts`; a word on many cards, "how", weighs
+little; a word under 5 letters must start a word, so "art" never finds "start"), hides a level left
+empty and the jump keys, and says "Lessons found: n" or that nothing was found (one status line,
+always in the page, read out). Nothing found: also a link to the lessons by topic. The words never leave the
+page; without JavaScript the box is not shown and the list is whole. Small keys jump to a
 level. Each level is a heading that links to its page, with one line on who it is for, then its
 cards. Big cards, the whole card is a link, nothing is locked and nothing is numbered (a number
 says "do these in order"); on a laptop (from 992px) they stand two by two, row by row in the

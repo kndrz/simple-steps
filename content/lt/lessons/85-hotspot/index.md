@@ -21,7 +21,7 @@ reviewed: 2026-12-25
 sensitive: true
 unverified: "„Samsung“ žodžiai – iš lietuviško „Samsung“ pagalbos puslapio; „iPhone“ lietuviško nustatymo vardo ir kitų „Android“ telefonų žodžių niekas nepatikrino"
 title: Pasidalykite telefono internetu su kompiuteriu
-summary: Nėra „Wi-Fi“? Telefonas gali tapti „Wi-Fi“ tašku, ir nešiojamasis kompiuteris naudosis jo internetu.
+summary: Nėra „Wi-Fi“? Telefonas gali tapti „Wi-Fi“ tašku – nešiojamasis kompiuteris naudosis jo internetu.
 minutes: 4
 recipe: how-to
 level: confident
@@ -48,11 +48,11 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Nustatymuose paspauskite žalią eilutę su grandinės ženklu (1). Įjunkite jungiklį (2). Žemiau matysite slaptažodį (3), o tinklo pavadinimas – telefono vardas.
+    text: Nustatymuose paspauskite žalią eilutę su grandinės ženklu (1). Įjunkite jungiklį (2). Žemiau matysite slaptažodį (3). Tinklas vadinasi taip pat kaip telefonas.
     image:
       src: media/shared/hotspot/hotspot-on-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta žalia eilutė su grandinės ženklu. 2 – kitame puslapyje apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžtos dvi eilutės.'
-    tip: Eilutė vadinasi „Asmeninis interneto prieigos taškas“. Nėra? Ieškokite skiltyje „Mobilusis ryšys“. Telefonas anglų kalba? „Personal Hotspot“. „iPad“ planšetė be SIM kortelės interneto dalinti negali.
+    tip: Eilutė vadinasi „Asmeninis interneto prieigos taškas“. Nėra? Ieškokite skiltyje „Mobilusis ryšys“. Telefonas anglų kalba? „Personal Hotspot“. „iPad“ planšetė be SIM kortelės internetu dalytis negali.
   - title: Prijunkite kompiuterį
     kind: do
     text: Kompiuteryje apačioje dešinėje paspauskite „Wi-Fi“ ženklą (1), tada rodyklę › šalia „Wi-Fi“. Pasirinkite telefono tinklą (2), paspauskite „Prisijungti“ ir įrašykite slaptažodį iš telefono (3).

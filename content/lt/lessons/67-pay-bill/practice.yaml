@@ -23,9 +23,9 @@ check:
   - question: Prieš patvirtindami matote mokėjimo santrauką. Ką būtina patikrinti?
     answers:
       - text: Tik sumą – numerį tikrins bankas.
-        why: Bankas tikrina vardą, bet ne sumą ir ne jūsų klaidas. Pažiūrėkite patys.
+        why: Bankas tikrina vardą, bet ne sumą ir ne jūsų klaidas. Patikrinkite patys.
       - text: Numerį, sumą ir ar vardas sutampa.
         right: true
-        why: Išsiųstus pinigus atgauti sunku. Vardas nesutampa? Nemokėkite, pirma paskambinkite įmonei.
+        why: Išsiųstus pinigus atgauti sunku. Vardas nesutampa? Nemokėkite – pirma paskambinkite įmonei.
       - text: Tik gavėjo pavadinimą.
         why: 'Vien pavadinimo neužtenka: patikrinkite ir numerį, ir sumą.'

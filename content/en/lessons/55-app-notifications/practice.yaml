@@ -9,13 +9,13 @@ check:
         why: The app stays, and the buzzing stops.
       - text: I turn off all the phone's notifications.
         why: Then you miss your messages too. One app is enough.
-      - text: I put up with it, nothing to be done.
-        why: There is something. One switch in Settings, and it's quiet.
+      - text: I put up with it. Nothing can be done.
+        why: It can. One switch in Settings, and it's quiet.
   - question: You turned off a game's notifications. What happens to the game?
     answers:
       - text: It is deleted from the phone.
-        why: No. The game stays, it just stops sending notifications.
-      - text: It stays, it just stops buzzing.
+        why: No. The game stays; it just stops sending notifications.
+      - text: It stays. It just stops buzzing.
         right: true
         why: You open it and play as before.
       - text: It stops working.
