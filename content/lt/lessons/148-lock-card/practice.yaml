@@ -14,7 +14,7 @@ check:
     answers:
       - text: Užsisakau naują kortelę.
         why: Naujos nereikia. Užrakintą kortelę atrakina tas pats mygtukas.
-      - text: Paspaudžiu tą patį mygtuką su spyna.
+      - text: Atrakinu programėlėje.
         right: true
         why: Kortelė vėl veikia.
       - text: Skambinu į banką, kad ją atrakintų.

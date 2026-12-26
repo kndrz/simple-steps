@@ -45,13 +45,20 @@ steps:
       src: media/shared/card/card-lock.svg
       alt: 'Du telefonai. 1 – po kortele apibrėžtas apvalus mygtukas su spyna. 2 – kitame ekrane apibrėžta pilka kortelė su spyna.'
     tip: Bankas tai gali vadinti „Laikinai blokuoti“, „Užšaldyti“ ar „Įšaldyti“.
-  - title: Atrakinkite ar užblokuokite
+  - title: Atrakinkite
     kind: do
     away: true
-    text: Kai kortelę randate, paspauskite tą patį mygtuką (1) – ja vėl galima mokėti. Jei kortelę pavogė, paspauskite raudoną eilutę apačioje (2), ir kortelė bus užblokuota visam laikui.
+    text: Dabar paspauskite tą patį mygtuką su spyna (1). Kortelė vėl taps spalvota (2) ir veiks kaip anksčiau.
+    image:
+      src: media/shared/card/card-unlock.svg
+      alt: 'Du telefonai. 1 – po pilka kortele apibrėžtas mygtukas su spyna. 2 – kitame ekrane apibrėžta vėl mėlyna kortelė.'
+    tip: Taip darysite ir tada, kai pamestą kortelę rasite.
+  - title: Tik jei kortelę pavogė
+    kind: read
+    text: Kortelę pavogė? Tik tada paspauskite raudoną eilutę apačioje (1). Blokavimo atšaukti negalima – bankas pagamins naują kortelę. Dabar jos nespauskite.
     image:
       src: media/shared/card/card-block.svg
-      alt: 'Telefonas su pilka kortele. 1 – apibrėžtas mygtukas su spyna. 2 – apačioje apibrėžta raudona eilutė.'
-    tip: Telefonas pamestas kartu su kortele? Skambinkite į banką – numeris yra banko svetainėje.
+      alt: 'Telefonas su pilka kortele. 1 – apačioje apibrėžta raudona eilutė.'
+    tip: Telefonas pamestas kartu su kortele? Skambinkite į banką. Numeris yra kortelės gale ir banko svetainėje – adresą įrašykite patys, ne per reklamą.
 ---
 Užblokuotos kortelės nebeatrakinsite – bankas pagamins naują. Užrakinta kortele galite naudotis vėl, vos ją atrakinsite.

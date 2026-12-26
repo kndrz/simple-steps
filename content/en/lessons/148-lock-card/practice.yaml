@@ -14,7 +14,7 @@ check:
     answers:
       - text: I order a new card.
         why: No need for a new one. The same button unlocks a locked card.
-      - text: I press the same padlock button.
+      - text: I unlock it in the app.
         right: true
         why: The card works again.
       - text: I call the bank to unlock it.

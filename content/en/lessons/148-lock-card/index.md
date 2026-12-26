@@ -10,7 +10,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/card/card-*.svg).
 id: 148-lock-card
 status: published
-translatedFrom: {lang: lt, source: "9afb5a29d42c", practice: "a3d7c2c17ee7"}
+translatedFrom: {lang: lt, source: "8c8feb2d9694", practice: "27de5f228d36"}
 order: 388
 group: services
 reviewed: 2026-12-26
@@ -46,13 +46,20 @@ steps:
       src: media/shared/card/card-lock.svg
       alt: 'Two phones. 1, a round button with a padlock under the card is outlined. 2, on the next screen, a grey card with a padlock is outlined.'
     tip: Your bank may call it “Lock”, “Freeze” or “Block temporarily”.
-  - title: Unlock it, or block it
+  - title: Unlock it
     kind: do
     away: true
-    text: When you find the card, press the same button (1), and you can pay with it again. If it was stolen, press the red line at the bottom (2); the card is blocked for good.
+    text: Now press the same padlock button (1). The card gets its colour back (2) and works as before.
+    image:
+      src: media/shared/card/card-unlock.svg
+      alt: 'Two phones. 1, the padlock button under the grey card is outlined. 2, on the next screen, the card, blue again, is outlined.'
+    tip: You do the same when you find a lost card.
+  - title: Only if the card was stolen
+    kind: read
+    text: Card stolen? Only then press the red line at the bottom (1). Blocking can’t be undone; the bank makes you a new card. Don’t press it now.
     image:
       src: media/shared/card/card-block.svg
-      alt: 'A phone with a grey card. 1, the button with a padlock is outlined. 2, at the bottom, a red line is outlined.'
-    tip: Lost your phone along with the card? Call your bank; the number is on the bank’s website.
+      alt: 'A phone with a grey card. 1, a red line at the bottom is outlined.'
+    tip: Lost your phone along with the card? Call your bank. The number is on the back of the card and on the bank’s website. Type the address yourself, not through an ad.
 ---
 A blocked card can’t be unlocked again; the bank makes you a new one. A locked card works again as soon as you unlock it.
