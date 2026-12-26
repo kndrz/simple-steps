@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 209 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys įjungia adresatų kopiją savo telefone.
+check:
+  - question: Telefoną pamiršote autobuse. Adresatai buvo saugomi paskyroje. Kaip juos atgauti?
+    answers:
+      - text: Naujame telefone prisijungiu prie tos pačios paskyros.
+        right: true
+        why: Būtent. Adresatai atsiras patys.
+      - text: Paprašau operatoriaus naujos SIM kortelės su jais.
+        why: Nauja SIM kortelė tuščia. Adresatai jūsų paskyroje.
+      - text: Visų pažįstamų iš naujo paklausiu numerių.
+        why: Nereikia. Numeriai išliko jūsų paskyroje.
+  - question: Kopija įjungta. Šiandien išsaugojote naujo meistro numerį. Ką dar reikia padaryti?
+    answers:
+      - text: Įjungti kopiją iš naujo.
+        why: Nereikia. Įjungta kopija veikia pati.
+      - text: Nieko, numeris į paskyrą nukeliaus pats.
+        right: true
+        why: Taip. Nauji adresatai išsaugomi paskyroje patys.
+      - text: Užsirašyti numerį ant popieriaus.
+        why: Galima, bet nebūtina. Numeris jau paskyroje.
+  - question: Telefone ištrinate seną, nebereikalingą adresatą. Kas nutinka paskyroje?
+    answers:
+      - text: Jis lieka paskyroje visam laikui.
+        why: Ne. Paskyra rodo tą patį, ką telefonas.
+      - text: Telefonas neleis jo ištrinti.
+        why: Leis. Todėl trinkite tik tai, ko nebereikia.
+      - text: Jis dingsta ir iš paskyros.
+        right: true
+        why: Taip. Paskyroje ir telefone – tie patys adresatai.
