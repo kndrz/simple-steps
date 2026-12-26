@@ -25,9 +25,9 @@ check:
   - question: A menu you don’t need opened by mistake. How do you close it?
     answers:
       - text: I turn the computer off.
-        why: No need. “Esc” or a click next to the menu is enough.
+        why: No need. Esc or a click next to the menu is enough.
       - text: I click the menu’s first line.
         why: That chooses an action; it doesn’t close the menu.
-      - text: I press “Esc”.
+      - text: I press Esc.
         right: true
         why: The menu closes, and nothing changes.

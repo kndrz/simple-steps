@@ -23,7 +23,7 @@
 # cross and the mouse wheel; a window of folders with the pointer (for the question).
 id: 169-mouse-touchpad
 status: published
-translatedFrom: {lang: lt, source: "24ddfcfa3843", practice: "76de5ec272ca"}
+translatedFrom: {lang: lt, source: "946ceb59f180", practice: "da07c94286ba"}
 order: 409
 group: device
 reviewed: 2026-12-26
@@ -38,7 +38,7 @@ platforms: [windows, mac, chromebook]
 short:
   - To click is to press the left mouse button once. That opens links and presses buttons on websites.
   - Two quick clicks open a file or a folder, and in text they select a word.
-  - The right button opens a menu with more actions, and “Esc” closes it.
+  - The right button opens a menu with more actions, and Esc closes it.
   - The wheel between the buttons scrolls the page.
   - 'On a touchpad, a press with one finger is a click, with two the right button. Slide two fingers up or down, and the page scrolls.'
 steps:
@@ -67,7 +67,7 @@ steps:
   - title: Click with the right button
     kind: do
     away: none
-    text: Click this sentence with the right mouse button (1), or press the touchpad with two fingers at once. A menu opens (2). Don’t choose anything in it; press “Esc” (3), and the menu closes.
+    text: Click this sentence with the right mouse button (1), or press the touchpad with two fingers at once. A menu opens (2). Don’t choose anything in it; press Esc (3), and the menu closes.
     image:
       src: media/shared/mouse/mouse-right.svg
       alt: 'A mouse, a window and a keyboard. 1, the right mouse button is outlined. 2, a menu that popped up in the window is outlined, the pointer at its corner. 3, the top left key of the keyboard is outlined.'
