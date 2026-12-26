@@ -25,7 +25,7 @@ check:
         why: Kortelės duomenų niekada neveskite puslapyje iš nežinomo kodo.
   - question: Ant stovėjimo automato užklijuotas lipdukas su QR kodu ir užrašu „Mokėkite čia“. Ką darote?
     answers:
-      - text: Nuskaitau ir sumoku per atsivėrusį puslapį.
+      - text: Nuskaitau ir sumoku per atsidariusį puslapį.
         why: Tokius lipdukus klijuoja sukčiai. Puslapis gali pavogti kortelės duomenis.
       - text: Moku automate arba oficialioje programėlėje.
         right: true

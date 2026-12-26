@@ -18,15 +18,15 @@ uses: [email-address]
 needs: emailCodeLogin
 short:
   - Jūsų pažanga šiame įrenginyje išsaugoma savaime. Tam paskyros nereikia.
-  - "{{#if features.emailCodeLogin}}Prisijungti reikia tik tada, kai norite tęsti kitame telefone ar kompiuteryje.{{else}}Prisijungimas šioje svetainėje dar neįjungtas. Kol kas atsispausdinkite pažangos kortelę: [**Mano pažanga**](tab:progress) › **Spausdinti pažangos kortelę**. Su ja tęsite kitame įrenginyje.{{/if}}"
-  - "{{#if features.emailCodeLogin}}Slaptažodžio nėra. Įrašote savo el. pašto adresą ir el. paštu gaunate 6 skaitmenų kodą.{{else}}Kol kas pažanga niekur nesiunčiama.{{/if}}"
+  - "{{#if features.emailCodeLogin}}Prisijungti reikia tik tada, kai norite tęsti kitame telefone ar kompiuteryje.{{else}}Prisijungimas šioje svetainėje dar neįjungtas. Kol kas atsispausdinkite pažangos kortelę: [**Mano pažanga**](tab:progress) › **Spausdinti pažangos kortelę**. Kitame įrenginyje kamera nuskenuokite kortelės kvadratinį kodą – pažanga persikels.{{/if}}"
+  - "{{#if features.emailCodeLogin}}Slaptažodžio nėra. Įrašote savo el. pašto adresą ir el. paštu gaunate 6 skaitmenų kodą.{{else}}Pažanga niekur nesiunčiama: ji – tik šiame įrenginyje ir jūsų kortelėje.{{/if}}"
 explain:
   image: media/shared/explain/same-bookmark.svg
   alt: Dvi atverstos knygos ant dviejų stovų. Abiejose toje pačioje vietoje – toks pat geltonas skirtukas, juos jungia taškuota linija. Tarp jų žmogus laiko voką.
   lines:
     - Jūsų pažanga – tarsi skirtukas knygoje, kurią skaitote čia.
-    - "{{#if features.emailCodeLogin}}Prisijunkite kitame telefone ar kompiuteryje – ten bus tas pats skirtukas.{{else}}Kai prisijungimas bus įjungtas, tas pats skirtukas bus ir kitame telefone ar kompiuteryje.{{/if}}"
-    - "{{#if features.emailCodeLogin}}Svetainė jį suranda pagal el. pašto adresą. Slaptažodžio nereikia.{{else}}Tada svetainė jį ras pagal el. pašto adresą, be slaptažodžio.{{/if}}"
+    - "{{#if features.emailCodeLogin}}Prisijunkite kitame telefone ar kompiuteryje – ten bus tas pats skirtukas.{{else}}Atspausdinta pažangos kortelė perkelia tą patį skirtuką į kitą telefoną ar kompiuterį.{{/if}}"
+    - "{{#if features.emailCodeLogin}}Svetainė jį suranda pagal el. pašto adresą. Slaptažodžio nereikia.{{else}}Kitame įrenginyje nuskenuokite kortelės kvadratinį kodą. Paskyros nereikia.{{/if}}"
 steps:
   - title: Pažanga jau saugoma šiame įrenginyje
     kind: read
@@ -38,7 +38,7 @@ steps:
   - title: Atidarykite „Mano pažanga“
     kind: do
     text: |
-      Paspauskite [**Mano pažanga**](tab:progress). Ji atsivers naujame skirtuke, o ši pamoka liks savo skirtuke.
+      Paspauskite [**Mano pažanga**](tab:progress). Ji atsidarys naujame skirtuke, o ši pamoka liks savo skirtuke.
 
       Grįžti čia: pasirinkite šios pamokos skirtuką. Telefone pirma paspauskite kvadratėlį su skaičiumi („iPhone“ – du kvadratėlius arba ⋯ ir „Visi skirtukai“).
     image:

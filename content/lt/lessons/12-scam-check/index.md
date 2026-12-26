@@ -102,7 +102,7 @@ steps:
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ir kopiją. Įklijuokite klausimą, tada paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
-      alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
+      alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
@@ -116,7 +116,7 @@ steps:
     there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), kopiją. Įklijuokite klausimą, tada paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
-      alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'
+      alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.

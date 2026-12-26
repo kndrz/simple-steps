@@ -1,0 +1,33 @@
+# Check yourself for lesson 93 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:. No Try it screen: the learner tries on a real phone.
+check:
+  - question: You're reading the news in bed, and the screen keeps flipping sideways. What do you do?
+    image:
+      src: media/shared/rotate/rotate-idea.svg
+      alt: 'A phone on its side, its text turned sideways.'
+    answers:
+      - text: I lock the screen orientation.
+        right: true
+        why: The screen stays upright however you hold the phone.
+      - text: I sit up straight.
+        why: You could, but you don't have to. One button, and you can read lying down.
+      - text: I restart the phone.
+        why: It won't help; the phone turns the screen again. Lock the orientation.
+  - question: You locked the orientation, but now you want to watch a film full screen. What do you do?
+    answers:
+      - text: I press that button again.
+        right: true
+        why: The screen turns again, and the film fills it.
+      - text: I turn the phone again.
+        why: The screen stays upright; the lock holds it. Press the button.
+      - text: I watch it in a small box.
+        why: You don't have to. Unlock it, and lock it again when you're done.
+  - question: You pressed the button. On an Android phone it turned grey, on an iPhone red. What does it mean?
+    answers:
+      - text: The screen won't turn.
+        right: true
+        why: A grey Android button and a red iPhone button both mean the orientation is locked.
+      - text: The phone is locked.
+        why: No. You use the phone as usual; only the screen doesn't turn.
+      - text: The battery is running low.
+        why: No. The battery's colour shows elsewhere.

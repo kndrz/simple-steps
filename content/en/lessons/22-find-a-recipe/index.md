@@ -22,7 +22,7 @@
 # (the field in the middle and the search key: a phone and a computer, as step 2 is the same on every device), back-*.svg (each device's way back, cut from the old recipe.svg),
 # results-phone.svg (the ad's label and the result below it).
 id: 22-find-a-recipe
-translatedFrom: {lang: lt, source: "e03774a2b03c", practice: "79f713e3e2f9"}
+translatedFrom: {lang: lt, source: "8a96a3715bdd", practice: "16b44b4f7877"}
 status: published
 order: 22
 group: internet

@@ -671,6 +671,24 @@
   box-shadow: 0 var(--edge) 0 var(--key-line);
   background: var(--card);
 }
+/* A list of lessons is long (about 30,000 px on a phone): the cards out of sight are laid out and
+   painted only when they come near, so the first screen shows sooner on a slow phone. The
+   estimated height is near a card's usual one, and `auto` keeps the real one once seen, so the
+   scrollbar barely moves; jumping to a card (#lesson-…) and find in page work as before. */
+.lesson-list .lesson-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 18rem;
+}
+@media (min-width: 48rem) {
+  .lesson-list .lesson-card {
+    contain-intrinsic-size: auto 12rem;
+  }
+}
+/* Opened at a card (#lesson-…, src/scripts/lessons.ts): every card at its real height, so the ones
+   above it do not move it once drawn. */
+.is-whole .lesson-list .lesson-card {
+  content-visibility: visible;
+}
 .lesson-card:hover {
   background: var(--sunken);
 }
@@ -700,6 +718,17 @@
 .lesson-card h3 a:focus-visible::after {
   outline: 0.2rem solid var(--focus);
   outline-offset: 0.4rem;
+}
+/* A list's card skips its painting while out of sight (content-visibility, above), and that clips
+   whatever its children draw outside it: the ring around the card would vanish. In a list the card
+   draws the ring itself; an element's own outline is not clipped by its own containment. */
+.lesson-list .lesson-card:has(> :is(h2, h3) a:focus-visible) {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.4rem;
+}
+/* Only where the card draws it (a browser with :has()): an older one keeps the link's own ring. */
+.lesson-list .lesson-card:has(> :is(h2, h3) a:focus-visible) :is(h2, h3) a:focus-visible::after {
+  outline: none;
 }
 .lesson-card p {
   margin: 0 0 var(--s-2);

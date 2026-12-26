@@ -90,7 +90,7 @@ steps:
     kind: do
     open: {url: https://chromewebstore.google.com, name: Chrome internetinė parduotuvė}
     text: |
-      „Chrome“ internetinė parduotuvė atsivers naujame skirtuke. Ja naudojasi ir „Edge“. Nediekite plėtinių iš reklamų ar laiškų.
+      „Chrome“ internetinė parduotuvė atsidarys naujame skirtuke. Ja naudojasi ir „Edge“. Nediekite plėtinių iš reklamų ar laiškų.
     image:
       src: third-party/lt/20-browser-extensions/3.webp
       alt: Naršyklės adreso eilutė su adresu chromewebstore.google.com, ji apibrėžta. Po ja – „Chrome“ internetinės parduotuvės pradžios puslapis.
