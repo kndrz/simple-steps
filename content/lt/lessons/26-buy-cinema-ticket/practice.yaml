@@ -44,7 +44,7 @@ try:
       show: films
       ask: Norite į kiną, bet neaišku, ką spausti. Parodykite ekraną DI. Paspauskite „Ekrano kopija“.
       feedback:
-        right: Turite savo ekrano nuotrauką. Tikrame telefone ją padarysite šoniniais mygtukais.
+        right: Turite savo ekrano nuotrauką. Telefone ją padarysite šoniniais mygtukais, kompiuteryje – klavišais.
         again: Pirmiausia parodykite ekraną DI. Mygtukas – virš kino puslapio.
         hint: Tai platus tamsus mygtukas viršuje, „Ekrano kopija“.
     - do: tap
