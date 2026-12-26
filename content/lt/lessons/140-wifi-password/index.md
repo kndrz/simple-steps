@@ -49,7 +49,7 @@ steps:
     text: Lipduko slaptažodis netinka? Telefone, kuris jau prisijungęs, atidarykite „Wi-Fi“ nustatymus. Prie savo tinklo paspauskite „i“ (1), tada slaptažodžio eilutę (2).
     image:
       src: media/shared/wifi/wifi-pass-iphone.svg
-      alt: 'Du telefonai. Kairiajame „Wi-Fi“ sąrašas, 1 – prie prijungto tinklo apibrėžtas mėlynas „i“. Dešiniajame – tinklo duomenys, 2 – apibrėžta eilutė su taškeliais.'
+      alt: 'Du telefonai. Kairiajame „Wi-Fi“ sąrašas, prijungto tinklo eilutė šalia parodyta padidinta; 1 – joje apibrėžtas mėlynas „i“. Dešiniajame – tinklo duomenys, 2 – apibrėžta eilutė su taškeliais.'
     tip: Telefonas paprašys atrakinti – veidu, pirštu ar kodu. Tada vietoj taškelių atsiras slaptažodis. Reikia „iOS“ 16 ar naujesnės.
   - title: Pažiūrėkite telefone
     kind: do
@@ -59,7 +59,7 @@ steps:
     text: Lipduko slaptažodis netinka? Telefone, kuris jau prisijungęs, atidarykite „Wi-Fi“ nustatymus ir savo tinklą. Paspauskite kodo ženklą (1). Po kodu parašytas slaptažodis (2).
     image:
       src: media/shared/wifi/wifi-share-android.svg
-      alt: 'Du telefonai. Kairiajame tinklo duomenys, 1 – apibrėžtas mygtukas su kodo ženklu. Dešiniajame – didelis kodas, 2 – po juo apibrėžta eilutė.'
+      alt: 'Du telefonai. Kairiajame tinklo duomenys, jų du mygtukai šalia parodyti padidinti; 1 – apibrėžtas mygtukas su kodo ženklu. Dešiniajame – didelis kodas, 2 – po juo apibrėžta eilutė.'
     tip: „Samsung“ telefone paspauskite krumpliaratį prie tinklo. Slaptažodį atskleis akies ženklas, o „QR kodas“ parodys kodą svečiui (109 pamoka).
 ---
 Niekur nerandate? Paskambinkite interneto tiekėjui. Mygtuko „Reset“ ant modemo nespauskite – jis ištrins visus nustatymus.

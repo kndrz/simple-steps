@@ -54,7 +54,7 @@ steps:
     text: Sujunkite telefoną su kompiuteriu jo įkrovimo laidu ir atrakinkite telefoną. Telefone atsiras klausimas (1) – „Android“ pasirinkite failų perkėlimą (prie „Mac“ – nuotraukų perkėlimą), „iPhone“ paspauskite pasitikėti ir įrašykite telefono atrakinimo kodą.
     image:
       src: media/shared/photocable/cable-connect.svg
-      alt: 'Nešiojamasis kompiuteris, laidu sujungtas su telefonu. 1 – telefono ekrane iššokusiame lange apibrėžta pirmoji parinktis.'
+      alt: 'Nešiojamasis kompiuteris, laidu sujungtas su telefonu. Telefono ekrane iššokęs langas parodytas dar kartą, padidintas. 1 – jame apibrėžta pirmoji parinktis.'
     tip: Telefonas tik kraunasi ir nieko neklausia? Kai kurie laidai tik krauna – pabandykite kitą.
   - title: Importuokite nuotraukas
     kind: do

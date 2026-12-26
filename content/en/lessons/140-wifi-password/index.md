@@ -13,7 +13,7 @@ order: 380
 group: device
 reviewed: 2026-12-26
 unverified: "The steps come from Apple's and Google's phone help; nobody saw the screens on a real phone"
-translatedFrom: {lang: lt, source: "53efbddbb92b", practice: "8f7b12ab6693"}
+translatedFrom: {lang: lt, source: "9b847010e286", practice: "8f7b12ab6693"}
 title: Find your Wi-Fi password
 summary: A new phone or a guest needs the password and nobody remembers it? It's on the router, or on a phone that's already connected.
 minutes: 3
@@ -45,7 +45,7 @@ steps:
     text: The sticker's password doesn't work? On a phone that's already connected, open the Wi-Fi settings. By your network, press “i” (1), then the password line (2).
     image:
       src: media/shared/wifi/wifi-pass-iphone.svg
-      alt: 'Two phones. On the left, the Wi-Fi list; 1: by the connected network, a blue “i” is outlined. On the right, the network details; 2: the line with dots is outlined.'
+      alt: 'Two phones. On the left, the Wi-Fi list, with the connected network’s line shown again, enlarged, beside it; 1: in it, a blue “i” is outlined. On the right, the network details; 2: the line with dots is outlined.'
     tip: The phone asks you to unlock it with your face, finger or passcode. Then the password replaces the dots. This needs iOS 16 or later.
   - title: Look on a phone
     kind: do
@@ -55,7 +55,7 @@ steps:
     text: The sticker's password doesn't work? On a phone that's already connected, open the Wi-Fi settings and your network. Press the code sign (1). The password is under the code (2).
     image:
       src: media/shared/wifi/wifi-share-android.svg
-      alt: 'Two phones. On the left, the network details; 1: a button with a code sign is outlined. On the right, a big code; 2: the line under it is outlined.'
+      alt: 'Two phones. On the left, the network details, with its two buttons shown again, enlarged, beside it; 1: the button with a code sign is outlined. On the right, a big code; 2: the line under it is outlined.'
     tip: On a Samsung, press the gear by the network. An eye sign shows the password, and “QR code” shows a code for a guest (lesson 109).
 ---
 Can't find it anywhere? Call your internet provider. Don't press the “Reset” button on the router; it erases all its settings.
