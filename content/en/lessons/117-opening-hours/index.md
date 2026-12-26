@@ -17,7 +17,7 @@
 # Pictures are drawings without words, shared by every language (media/shared/hours/).
 id: 117-opening-hours
 status: published
-translatedFrom: {lang: lt, source: "9a0668755d6f", practice: "e1909171e999"}
+translatedFrom: {lang: lt, source: "5e5908a8cb55", practice: "e1909171e999"}
 order: 357
 group: life
 reviewed: 2026-12-26
