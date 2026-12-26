@@ -674,7 +674,8 @@ export function initFit() {
     player?.classList.add('is-warning-first');
     placedFor = '';
     fitOnce();
-    const line = firstLineBottom(text);
+    // With the come-back card in sight (sentenceFirst), the step's whole first sentence (lesson 197 step 3 at 360 × 640).
+    const line = sentenceFirst ? firstSentenceBottom(text) : firstLineBottom(text);
     const fits = aboveKeys(warning) && line !== null && line + window.scrollY + AIR <= keysTop() && (!keyInSight || aboveKeys(doKey()));
     if (fits) return;
     warningHomeAgain();
@@ -867,7 +868,8 @@ export function initFit() {
     if (player && cardSentenceUnder()) {
       player.classList.add('is-card-tight');
       sentenceFirst = true;
-      fitAll(true);
+      // Not keepPlace: a warning moved before the words goes back after them when the sentence then waits under the keys.
+      fitAll(keepPlace);
     }
     // Lines 3 and 4 closer, the cookie line after them; on a phone only where line 3 then stands
     // whole above the keys (elsewhere the cookie line keeps its place, "More below" says the rest).
