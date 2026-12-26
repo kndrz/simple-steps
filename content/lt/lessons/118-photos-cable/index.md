@@ -1,0 +1,78 @@
+---
+# Kompiuterio pamoka: nukopijuoti nuotraukas iš telefono į kompiuterį laidu. Ne mokinio tekstas.
+# Kodėl ši pamoka: nuotraukas norisi atsispausdinti, pasilikti ar žiūrėti dideliame ekrane; laidas ir kompiuterio
+# nuotraukų programa – be jokio prisijungimo. Debesies būdas – 36 pamoka.
+# Faktai (skaityta 2026-12-26, vidutinis tikrumas):
+# - Telefonas turi būti atrakintas. „Android“ paklausia, kam skirtas USB ryšys – pasirinkti failų perkėlimą;
+#   „iPhone“ klausia, ar pasitikėti šiuo kompiuteriu, ir prašo kodo (Microsoft „Import photos and videos from phone
+#   to PC“; Apple „Transfer photos and videos from your iPhone or iPad to your Mac or PC“, 120267).
+# - „Windows“: programa „Nuotraukos“, importavimo mygtukas viršuje dešinėje, pasirinkti telefoną, pažymėti, pridėti.
+# - „Mac“: Photos – šoninėje juostoje telefonas, tada Import All New Items (Apple 120267). Nustatymai „Mac“ –
+#   angliški, kaip 107 pamokoje.
+# - Kai kurie laidai tik krauna – tada kompiuteris telefono nemato.
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/photocable/).
+id: 118-photos-cable
+status: published
+order: 358
+group: device
+reviewed: 2026-12-26
+unverified: "Telefono klausimai ir „Windows“ nuotraukų programos mygtukai aprašyti iš angliškos pagalbos; lietuviškų žodžių tikrame ekrane niekas nematė"
+title: Nuotraukos iš telefono į kompiuterį laidu
+summary: Norite atsispausdinti ar pasižiūrėti nuotraukas dideliame ekrane? Nukopijuokite jas laidu į kompiuterį.
+minutes: 4
+recipe: how-to
+level: everyday
+teaches: [photos-cable]
+skills: {photos-cable: Kopijuoti nuotraukas laidu}
+platforms: [windows, mac]
+short:
+  - Sujunkite telefoną su kompiuteriu laidu ir atrakinkite telefoną.
+  - Telefone leiskite kompiuteriui matyti failus („Android“ – failų perkėlimas, „iPhone“ – pasitikėti).
+  - „Windows“ – programoje „Nuotraukos“ paspauskite importuoti ir pasirinkite telefoną.
+  - „Mac“ – programoje „Photos“ pasirinkite telefoną ir importuokite naujas nuotraukas.
+steps:
+  - title: Norite nuotraukų kompiuteryje
+    kind: read
+    text: |
+      Telefone – šimtas atostogų nuotraukų. Norite jas pasilikti kompiuteryje ir kelias atsispausdinti.
+    compare:
+      - text: Siųsti sau el. paštu po vieną
+        why: Ilgai, o laiškas dar ir sumažina nuotraukas.
+        good: false
+      - text: Nufotografuoti telefono ekraną
+        why: Prasta kokybė, ir vis tiek po vieną.
+        good: false
+      - text: Prijungti telefoną laidu
+        why: Tinka. Visos nuotraukos – iš karto ir pilnos kokybės.
+        good: true
+  - title: Sujunkite laidu
+    kind: do
+    away: true
+    sensitive: true
+    text: Sujunkite telefoną su kompiuteriu jo įkrovimo laidu ir atrakinkite telefoną. Telefone atsiras klausimas (1) – „Android“ pasirinkite failų perkėlimą, „iPhone“ paspauskite pasitikėti ir įrašykite kodą.
+    image:
+      src: media/shared/photocable/cable-connect.svg
+      alt: 'Nešiojamasis kompiuteris, laidu sujungtas su telefonu. 1 – telefono ekrane iššokusiame lange apibrėžta pirmoji parinktis.'
+    tip: Telefonas tik kraunasi ir nieko neklausia? Kai kurie laidai tik krauna – pabandykite kitą.
+  - title: Importuokite nuotraukas
+    kind: do
+    only: [windows]
+    away: true
+    text: Atidarykite programą „Nuotraukos“. Viršuje dešinėje paspauskite importavimo mygtuką (1) ir pasirinkite savo telefoną. Pažymėkite nuotraukas ir paspauskite pridėjimo mygtuką (2).
+    image:
+      src: media/shared/photocable/import-windows.svg
+      alt: 'Nuotraukų programos langas. 1 – viršuje dešinėje apibrėžtas mygtukas su rodykle žemyn. Trys nuotraukos pažymėtos varnele. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
+    tip: Programos nerandate? Paspauskite „Windows“ klavišą ir įrašykite „nuotraukos“.
+  - title: Importuokite nuotraukas
+    kind: do
+    only: [mac]
+    away: true
+    text: Atidarykite nuotraukų programą (**Photos**). Kairėje pasirinkite savo telefoną (1). Viršuje paspauskite **Import All New Items** (2).
+    image:
+      src: media/shared/photocable/import-mac.svg
+      alt: 'Nuotraukų programos langas. 1 – kairėje juostoje apibrėžta eilutė su telefono ženklu. 2 – viršuje dešinėje apibrėžtas mėlynas mygtukas.'
+      marked: [Import All New Items]
+      unmarked: {Photos: device}
+    tip: Norite tik kelių? Pažymėkite jas ir paspauskite **Import Selected**.
+---
+Nuotraukos telefone liks – kopijuojant jos neištrinamos. Nenorite laidų? Atsarginė kopija debesyje – 36 pamoka.
