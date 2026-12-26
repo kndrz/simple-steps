@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 175 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Skelbime – gražus butas. Paieška randa tas pačias nuotraukas kito miesto skelbime. Savininkas prašo užstato. Ką darote?
+    answers:
+      - text: Pervedu užstatą, kol buto niekas neišnuomojo.
+        why: Tos pačios nuotraukos kitame mieste – ženklas, kad buto gali ir nebūti.
+      - text: Paprašau daugiau nuotraukų ir tada pervedu.
+        why: Kitas nuotraukas irgi galima paimti iš kitur. Jos buto neįrodo.
+      - text: Nieko nemoku, kol nepamatau buto.
+        right: true
+        why: Nuotraukos paimtos iš kitur, todėl tikėti galima tik pačiu butu.
+  - question: Draugė persiuntė nuotrauką – ryklys plaukia užlieta gatve. Paieška nieko nerado. Ką tai reiškia?
+    answers:
+      - text: Dar neaišku, ar ji tikra.
+        right: true
+        why: Nuotrauka gali būti nauja arba sukurta DI. Paieškokite, ar apie tai rašo žinomos naujienų svetainės.
+      - text: Tikra, nes niekur kitur jos nėra.
+        why: Paieška rodo tik tai, ką jau matė. Naujos ar DI sukurtos nuotraukos ji gali nerasti.
+      - text: Netikra, nes tikrą paieška būtų radusi.
+        why: Ir tikra nuotrauka gali būti dar niekur nerodyta.
+  - question: Prašoma aukoti sergančiam šuniui Reksui. Paieška randa tą patį šunį dvejų metų senumo straipsnyje, kitu vardu. Ką manote?
+    answers:
+      - text: Straipsnis senas, todėl jis nesvarbus.
+        why: Kaip tik svarbus – jis rodo, kad nuotrauka buvo anksčiau už šį prašymą.
+      - text: Nuotrauka paimta iš kitur, todėl neaukoju.
+        right: true
+        why: Kitas vardas ir sena data rodo, kad pasakojimas netikras.
+      - text: Šuo tikras, vadinasi, ir prašymas tikras.
+        why: Šuo gali būti tikras, bet pasakojimas apie jį – išgalvotas.
