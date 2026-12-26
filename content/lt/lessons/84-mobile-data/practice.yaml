@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 84 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame telefone.
+check:
+  - question: Mėnesio viduryje internetas telefone tapo labai lėtas. Ką pirmiausia patikrinate?
+    answers:
+      - text: Kiek duomenų jau išnaudota.
+        right: true
+        why: Išnaudojus planą, operatorius dažnai sulėtina internetą.
+      - text: Ar telefonas neperkaito.
+        why: Tai retai lėtina internetą. Pažiūrėkite duomenų naudojimą.
+      - text: Ar baterija pilna.
+        why: Baterija interneto greičio nekeičia. Pažiūrėkite duomenų naudojimą.
+  - question: Sąraše pirma – vaizdo programėlė, suvalgiusi beveik visą planą. Ką darote?
+    answers:
+      - text: Žiūriu vaizdo įrašus per „Wi-Fi“.
+        right: true
+        why: „Wi-Fi“ paprastai plano nenaudoja, tad duomenų liks kitiems dalykams.
+      - text: Ištrinu visas nuotraukas.
+        why: Nuotraukos telefone duomenų nenaudoja. Žiūrėkite vaizdo įrašus per „Wi-Fi“.
+      - text: Perkraunu telefoną.
+        why: Tai duomenų nesugrąžins. Žiūrėkite vaizdo įrašus per „Wi-Fi“.
+  - question: Namie esate prisijungę prie „Wi-Fi“. Ar žiūrėdami filmą naudojate plano duomenis?
+    answers:
+      - text: Taip, visada.
+        why: Kai prisijungta prie „Wi-Fi“, telefonas naudoja jį, ne planą.
+      - text: Ne, naudojamas „Wi-Fi“.
+        right: true
+        why: Paprastai naudojamas „Wi-Fi“. Tik esant labai silpnam „Wi-Fi“ telefonas gali pereiti prie mobiliųjų duomenų.
+      - text: Tik jei filmas ilgas.
+        why: Ilgis nesvarbu – su „Wi-Fi“ planas paprastai nenaudojamas.

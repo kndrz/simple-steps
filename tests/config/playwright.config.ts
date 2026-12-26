@@ -14,8 +14,10 @@ export default defineConfig({
   // Configs live in tests/config/; results and the preview server stay at the project root.
   outputDir: '../../test-results',
   fullyParallel: true,
-  // The same two workers on CI and locally: one setting, so a local run behaves like the CI one.
-  workers: 2,
+  // Two workers by default, so a laptop running other things stays usable. CI sets PW_WORKERS to the runner's
+  // cores (4 on GitHub's ubuntu-latest for a public repository): the browser tests were 55 of a run's 64 runner
+  // minutes with two workers on four cores, and runner minutes are what the account's queue is short of.
+  workers: Number(process.env.PW_WORKERS) || 2,
   // A test's own time. Playwright's 30 s ran out on a busy machine (several gates at once) for tests
   // that walk lesson 0 or run axe a few times; tests that walk many pages set more (test.setTimeout).
   timeout: 90_000,

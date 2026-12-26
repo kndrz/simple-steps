@@ -24,9 +24,10 @@ Siekiame atitikti [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA lygio reikalavimu
 
 Svetainė dar kuriama, todėl šiuo metu ji WCAG 2.2 AA reikalavimus **atitinka iš dalies**:
 
-- dalis pamokų dar nebaigta, jose trūksta nuotraukų ir vaizdo įrašų;
+- kitų bendrovių programėlių ekrano kopijose tekstas toks pat smulkus kaip pačiose programėlėse: paveikslėlį galima padidinti, o jo aprašymą perskaito ekrano skaitytuvas;
+- vaizdo įrašų dar yra tik keliose pamokose;
 - svetainės dar neišbandė ekrano skaitytuvų naudotojai.
 
 ## Praneškite mums
 
-Jei kas nors buvo sunku ar nepatogu, labai norėtume apie tai sužinoti. {{#unless site.testSite}}Rašykite [{{operator.email}}](mailto:{{operator.email}}). Atsakysime per 10 darbo dienų.{{/unless}}
+Jei kas nors buvo sunku ar nepatogu, labai norėtume apie tai sužinoti. {{#unless site.testSite}}Rašykite el. paštu [{{operator.email}}](mailto:{{operator.email}}). Atsakysime per 10 darbo dienų.{{/unless}}

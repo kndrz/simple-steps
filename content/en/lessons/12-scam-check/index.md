@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "3d4484ad44be", practice: "0e321cbe32b9"}
+translatedFrom: {lang: lt, source: "723bc7877247", practice: "0e321cbe32b9"}
 countryChecked: [step 7 warning, step 7 tip]
 order: 12
 group: safe
@@ -72,7 +72,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: No menu? Tap the box once, then hold your finger on it again. The arrow on the right only shows up once there is text in the box.
+    tip: No menu? Press the box once, then hold your finger on it again. The arrow on the right only shows up once there is text in the box.
   - title: Now ask it yourself
     kind: do
     only: [windows, mac, chromebook]

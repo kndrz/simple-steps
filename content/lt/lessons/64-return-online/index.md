@@ -48,7 +48,7 @@ steps:
     kind: do
     away: true
     text: |
-      Parduotuvės svetainėje atidarykite savo užsakymus. Prie prekės paspauskite grąžinimo mygtuką (1). Atsivers grąžinimo forma.
+      Parduotuvės svetainėje atidarykite savo užsakymus. Prie prekės paspauskite grąžinimo mygtuką (1). Atsidarys grąžinimo forma.
     image:
       src: media/shared/return/return-order.svg
       alt: 'Du telefonai. 1 – užsakymų sąraše po pirmąja preke apibrėžtas mygtukas. Paskui – grąžinimo forma su trimis pasirinkimais.'
@@ -65,6 +65,7 @@ steps:
   - title: Išsiųskite prekę
     kind: do
     away: none
+    sensitive: true
     text: |
       Supakuokite prekę. Lipduką atsispausdinkite ir priklijuokite (1). Spausdintuvo nėra? Dažnai užtenka kodo iš laiško. Nuneškite siuntą į paštomatą ar paštą – kodą įveskite paštomato ekrane arba parodykite darbuotojui. Pasilikite kvitą.
     image:
