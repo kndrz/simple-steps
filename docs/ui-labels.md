@@ -144,6 +144,7 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Ryšiai › Duomenų naudojimas › Mobiliųjų duomenų naudojimas | Connections › Data usage › Mobile data usage | Samsung settings (lesson 84) | [samsung.com/lt, mobile data limit](https://www.samsung.com/lt/support/mobile-devices/kaip-nustatyti-mobiliuju-duomenu-limita/) | medium |
 | Ieškoti pašte | Search in mail | Gmail app, the box at the top (Android and iPhone; lesson 114) | [Gmail help 6593](https://support.google.com/mail/answer/6593?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
 | Sauga ir privatumas › Įrenginio atrakinimas › Piršto atspaudas | Security & privacy › Device unlock › Fingerprint Unlock | Pixel settings (lesson 87) | [Pixel help 6285273](https://support.google.com/pixelphone/answer/6285273?hl=lt) | medium |
+| Atsakyti · Atsakyti visiems · Persiųsti | Reply · Reply all · Forward | Gmail, under an open email (Android, iPhone and the web; lesson 116) | [Gmail help 6585](https://support.google.com/mail/answer/6585?hl=lt&co=GENIE.Platform%3DAndroid), [help 15162918](https://support.google.com/mail/answer/15162918?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
 
 ## Samsung (One UI, Lithuanian)
 
