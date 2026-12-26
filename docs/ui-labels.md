@@ -196,6 +196,7 @@ Signed-in screens of the AI services haven't been seen. See [Still to check](#st
 | DI naujovės · „Gemini“ narš. „Chrome“ | AI innovations · Gemini in Chrome | Chrome 159 Settings | Chromium `generated_resources_lt.xtb` (checked 2026-12-20, lesson 21) | high |
 | Gauti · Gauti plėtinį · Leisti · Leisti plėtinius iš kitų parduotuvių · Pridėti plėtinį | Get · Get extension · Allow · Allow extensions from other stores · Add extension | Edge in the Chrome Web Store | [Microsoft lt help](https://support.microsoft.com/lt-lt/microsoft-edge/add-turn-off-or-remove-extensions-in-microsoft-edge-9c0ec68c-2fbc-2f2c-9ff0-bdc76f46b026) (machine-translated; read 2026-12-25) | medium |
 | Plėtiniai · Valdyti plėtinius · Daugiau veiksmų · Pašalinti iš „Microsoft Edge“ | Extensions · Manage extensions · More actions · Remove from Microsoft Edge | Edge | the same page | medium |
+| Daugiau › Istorija › Istorija | More › History › History | Chrome's menu on a computer (lesson 103) | [Chrome help 95589](https://support.google.com/chrome/answer/95589?hl=lt) | medium |
 
 ### Ads on search pages and in stores
 
