@@ -52,11 +52,11 @@ steps:
   - title: Pradėkite mokėjimą
     kind: do
     away: true
-    text: Atidarykite banko programėlę ir prisijunkite. Apačioje paspauskite mokėjimų ženklą, pavyzdžiui, dvi rodykles (1). Tada paspauskite naujo mokėjimo mygtuką (2).
+    text: Atidarykite banko programėlę ir prisijunkite. Apačioje paspauskite mokėjimų ženklą, pavyzdžiui, dvi rodykles (1). Tada paspauskite naujo mokėjimo mygtuką (2). Sąskaitos nuorodos „sumokėti“ žinutėje ar laiške nespauskite.
     image:
       src: media/shared/bill/bill-new.svg
       alt: 'Du telefonai banko programėlėje. 1 – apatinėje juostoje apibrėžtas ženklas su dviem rodyklėmis. 2 – kitame ekrane viršuje apibrėžtas mėlynas mygtukas su pliusu.'
-    tip: Kiekvieno banko programėlė atrodo šiek tiek kitaip. Ieškokite žodžių „Mokėjimai“, „Pervesti“ ar „Naujas mokėjimas“. Sąskaita atėjo žinute ar laišku su nuoroda „sumokėti“? Nuorodos nespauskite – mokėkite per savo banko programėlę.
+    tip: Kiekvieno banko programėlė atrodo šiek tiek kitaip. Ieškokite žodžių „Mokėjimai“, „Pervesti“ ar „Naujas mokėjimas“.
   - title: Užpildykite
     kind: do
     away: true
@@ -68,11 +68,11 @@ steps:
   - title: Patikrinkite ir patvirtinkite
     kind: do
     away: true
-    text: Paspauskite mėlyną mygtuką apačioje. Patikrinkite sąskaitos numerį ir sumą, tada vėl paspauskite mygtuką (1) ir patvirtinkite. Atsiras žalia varnelė, o po ja – kvitas (2).
+    text: Paspauskite mėlyną mygtuką apačioje. Patikrinkite sąskaitos numerį ir sumą, tada vėl paspauskite mygtuką (1) ir patvirtinkite – tik savo ką tik pradėtą mokėjimą. Atsiras žalia varnelė, o po ja – kvitas (2).
     image:
       src: media/shared/bill/bill-confirm.svg
       alt: 'Du telefonai. 1 – mokėjimo santraukoje apibrėžtas mėlynas mygtukas apačioje. 2 – kitame ekrane po žalia varnele apibrėžtas mygtukas su dokumento ženklu.'
     warning: Gavėjo vardas nesutampa? Nemokėkite – paskambinkite įmonei jums žinomu numeriu.
-    tip: Patvirtinkite „Smart-ID“ PIN2 ar banko programėlės kodu. Tvirtinkite tik mokėjimą, kurį ką tik pradėjote patys. Kvito reikia? Paspauskite jį ir išsaugokite. Mokėjimą rasite ir mokėjimų istorijoje.
+    tip: Patvirtinkite „Smart-ID“ PIN2 ar banko programėlės kodu. Kvito reikia? Paspauskite jį ir išsaugokite. Mokėjimą rasite ir mokėjimų istorijoje.
 ---
 Tą pačią sąskaitą mokate kas mėnesį? Daugelis programėlių leidžia išsaugoti gavėją, kad kitą kartą nereikėtų visko rašyti iš naujo.

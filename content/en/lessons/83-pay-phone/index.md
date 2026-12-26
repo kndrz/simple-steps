@@ -16,7 +16,7 @@
 # is a bar.
 id: 83-pay-phone
 status: published
-translatedFrom: {lang: lt, source: "8414c452ae6b", practice: "87584fc57886"}
+translatedFrom: {lang: lt, source: "727150143d5b", practice: "87584fc57886"}
 order: 311
 group: services
 reviewed: 2026-12-25
@@ -41,11 +41,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open Google Wallet. At the bottom, press the button with a plus (1) and choose a card. Point the camera at your card (2) and confirm with the code from your bank.
+    text: Open Google Wallet (not there? Install it from the Play Store). At the bottom, press the button with a plus (1) and choose a card. Point the camera at your card (2) and confirm with the code from your bank.
     image:
       src: media/shared/pay/pay-add-android.svg
       alt: 'Two phones. 1, at the bottom, a key with a plus, outlined. 2, in the camera view, a bank card, outlined.'
-    tip: No app? Install it from the Play Store. It asks whether to make it the default? Press “Yes”. Your bank won't let you add the card? Ask them; not every bank supports it.
+    tip: It asks whether to make it the default? Press “Yes”. Your bank won't let you add the card? Ask them; not every bank supports it.
   - title: Add your card
     kind: do
     only: [iphone]

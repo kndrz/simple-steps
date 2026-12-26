@@ -53,12 +53,11 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Atsidarys tamsus langas, viršuje – kepurės ir akinių ženklas (1). Jame atidarykite el. paštą ar kitą svetainę ir prisijunkite kaip įprastai.
+    text: Atsidarys tamsus langas, viršuje – kepurės ir akinių ženklas (1). Jame atidarykite el. paštą ar kitą svetainę ir prisijunkite kaip įprastai. Siūlo jus įsiminti? Atsisakykite.
     image:
       src: media/shared/private/private-window.svg
       alt: 'Tamsus naršyklės langas. 1 – viršuje dešinėje apibrėžtas kepurės ir akinių ženklas.'
       marked: [kepurės ir akinių ženklas]
-    tip: Svetainė siūlo jus įsiminti šiame kompiuteryje? Atsisakykite.
   - title: Baigę uždarykite langą
     kind: do
     only: [windows, chromebook]

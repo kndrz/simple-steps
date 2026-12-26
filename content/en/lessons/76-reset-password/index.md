@@ -7,7 +7,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/reset/*.svg); the code is plain digits. Pages without a device frame, so they fit a phone and a computer.
 id: 76-reset-password
 status: published
-translatedFrom: {lang: lt, source: "a0fa0cef446c", practice: "3eac2eeb0bd2"}
+translatedFrom: {lang: lt, source: "649ca318bd4b", practice: "3eac2eeb0bd2"}
 order: 304
 group: safe
 reviewed: 2026-12-25
@@ -39,11 +39,11 @@ steps:
   - title: Find the code in the letter
     kind: do
     away: true
-    text: Open your email. The site has sent a letter with a code (1). Go back to the site and type the code (2).
+    text: Open your email. The site has sent a letter with a code (1). Go back to the site and type the code (2). A key instead of a code? Press it only if you just asked for a new password yourself.
     image:
       src: media/shared/reset/reset-code.svg
       alt: 'Two screens. 1, in a letter, the six-digit code 482 913, outlined. 2, on the site, six boxes with the same digits, outlined.'
-    tip: No letter? Wait a minute and look in the Spam folder. Instead of a code, the letter may have a key. Press it only if you just asked for a new password yourself.
+    tip: No letter? Wait a minute and look in the Spam folder.
     warning: Tell the code to no one, not on the phone, not in a message. Only scammers ask for it.
   - title: Make a new password
     kind: do

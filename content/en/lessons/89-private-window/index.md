@@ -11,7 +11,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/private/).
 id: 89-private-window
 status: published
-translatedFrom: {lang: lt, source: "651c96a2ad87", practice: "a4e78c911470"}
+translatedFrom: {lang: lt, source: "62940a15e64d", practice: "a4e78c911470"}
 order: 321
 group: internet
 reviewed: 2026-12-25
@@ -55,12 +55,11 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: A dark window opens with a hat-and-glasses sign at the top (1). Open your email or another site there and sign in as usual.
+    text: A dark window opens with a hat-and-glasses sign at the top (1). Open your email or another site there and sign in as usual. It offers to remember you? Say no.
     image:
       src: media/shared/private/private-window.svg
       alt: 'A dark browser window. 1: the hat-and-glasses sign at the top right, outlined.'
       marked: [hat-and-glasses sign]
-    tip: The site offers to remember you on this computer? Say no.
   - title: Close the window when you're done
     kind: do
     only: [windows, chromebook]

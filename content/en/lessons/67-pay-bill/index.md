@@ -5,7 +5,7 @@
 # (media/shared/bill/*.svg); the bank is the sign of a building. Facts and sources: the lt lesson.
 id: 67-pay-bill
 status: published
-translatedFrom: {lang: lt, source: "e0138ec6db42", practice: "1bcb3ea6a043"}
+translatedFrom: {lang: lt, source: "f6a776b3f213", practice: "1bcb3ea6a043"}
 countryChecked: [short 4, step 1 tip, step 4 tip]
 order: 296
 group: services
@@ -42,11 +42,11 @@ steps:
   - title: Start a payment
     kind: do
     away: true
-    text: Open your bank's app and log in. At the bottom, press the payments sign, for example two arrows (1). Then press the new-payment button (2).
+    text: Open your bank's app and log in. At the bottom, press the payments sign, for example two arrows (1). Then press the new-payment button (2). Don't press a “pay” link in a text or email.
     image:
       src: media/shared/bill/bill-new.svg
       alt: 'Two phones in a bank app. 1: in the bottom bar, the sign with two arrows is outlined. 2: on the next screen, the blue button with a plus at the top is outlined.'
-    tip: 'Every bank''s app looks a little different. Look for words like “Payments”, “Transfer” or “New payment”. A bill came by text or email with a “pay” link? Don''t press it: pay in your own bank''s app.'
+    tip: 'Every bank''s app looks a little different. Look for words like “Payments”, “Transfer” or “New payment”.'
   - title: Fill it in
     kind: do
     away: true
@@ -58,11 +58,11 @@ steps:
   - title: Check and confirm
     kind: do
     away: true
-    text: Press the blue button at the bottom. Check the account number and the amount, then press the button again (1) and confirm. A green tick appears, with the receipt under it (2).
+    text: Press the blue button below. Check the account number and the amount, then press the button again (1) and confirm only a payment you just started. A green tick appears, with the receipt under it (2).
     image:
       src: media/shared/bill/bill-confirm.svg
       alt: 'Two phones. 1: in the payment summary, the blue button at the bottom is outlined. 2: on the next screen, under a green tick, the button with a document sign is outlined.'
     warning: 'The payee''s name doesn''t match? Don''t pay: call the company on a number you know.'
-    tip: Confirm it the way your bank asks, with a code or in its app. Confirm only a payment you just started yourself. Need the receipt? Press it and save it. The payment also shows in your payment history.
+    tip: Confirm it the way your bank asks, with a code or in its app. Need the receipt? Press it and save it. The payment also shows in your payment history.
 ---
 Pay the same bill every month? Many apps let you save who you pay, so next time you don't type it all again.
