@@ -12,9 +12,9 @@ check:
         why: Ilgai, o laukelių tvarka gali susimaišyti. Pildykite PDF.
   - question: Užpildėte formą, uždarėte, o atidarius ji tuščia. Kas nutiko?
     answers:
-      - text: Forma nebuvo išsaugota prieš uždarant.
+      - text: Atidarėte senąjį failą, o ne išsaugotą.
         right: true
-        why: Baigę išsaugokite – kaip, rodo šios pamokos žingsnis jūsų kompiuteriui.
+        why: Ieškokite failo su pavarde. Jo nėra? Tada formą reikia išsaugoti.
       - text: Kompiuteris pats ištrynė, ką parašėte.
         why: Ne. Įrašai lieka tik išsaugojus.
       - text: PDF failai visada būna tik skaitomi, jų pildyti negalima.

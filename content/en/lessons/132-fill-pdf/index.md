@@ -4,7 +4,7 @@ status: published
 order: 372
 group: life
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "6de99e6a04f2", practice: "c97fd5f6cffd"}
+translatedFrom: {lang: lt, source: "c94ccc273b04", practice: "89be93f6c354"}
 unverified: "No one has seen Edge's Save as key or the Chromebook Gallery app's save key in this language on a real screen"
 title: Fill in a PDF form on a computer
 summary: Got a form as a PDF? Fill it in right on the computer and save it; no printing needed.
@@ -19,7 +19,7 @@ short:
   - Double-click the PDF and it opens.
   - Click a box and type. Tab takes you to the next box.
   - When you're done, save it under a new name, so the empty form stays separate.
-  - Open the file again and check that your entries stayed.
+  - Open the new file and check that your entries stayed.
 steps:
   - title: Someone sent a form as a PDF
     kind: read
@@ -35,6 +35,7 @@ steps:
   - title: Fill in the boxes
     kind: do
     away: true
+    sensitive: true
     text: Double-click the PDF file. Click the first box (1) and type. Tab or a click takes you to the next box.
     image:
       src: media/shared/pdf/pdf-fill.svg
@@ -44,30 +45,42 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: At the top right, click **Save as** (1), the floppy disk with a pencil. Pick a place and a new name.
+    sensitive: true
+    text: At the top right, click **Save as** (1), the floppy disk with a pencil. Keep the Downloads folder, add your surname to the name and click “Save”.
     image:
       src: media/shared/pdf/pdf-save-windows.svg
       alt: 'An open document. Two floppy disk signs at the top right, 1: the second one, with a pencil, outlined.'
       marked: [Save as]
-    tip: Add your surname to the name, for example, so the empty form stays separate.
+    tip: Opened in Adobe Acrobat Reader? At the top left, click “Menu”, then “Save as”.
   - title: Save it
     kind: do
     only: [mac]
     away: true
-    text: At the top, click **File** (1), then **Export as PDF** (2). Type a new name and click “Save”.
+    sensitive: true
+    text: At the top, click **File** (1), then **Export as PDF** (2). Add your surname to the name, keep the same folder and click “Save”.
     image:
       src: media/shared/pdf/pdf-save-mac.svg
       alt: 'The menu bar at the top, 1: its second item outlined. 2: one line of the menu that opened, outlined.'
       marked: [File, Export as PDF]
-    tip: Add your surname to the name, for example, so the empty form stays separate.
+    tip: The empty form keeps its old name. Don't send that one.
   - title: Save it
     kind: do
     only: [chromebook]
     away: true
-    text: At the top right, click the blue save key (1).
+    sensitive: true
+    text: At the top right, click the arrow next to the blue save key (1). Save it under a new name, with your surname added.
     image:
       src: media/shared/pdf/pdf-save-chromebook.svg
-      alt: 'An open document. 1: the blue key at the top right outlined.'
-    tip: To save under a new name, press the arrow next to the key, so the empty form stays separate.
+      alt: 'An open document. A blue key at the top right, 1: the arrow on its right side outlined.'
+    tip: Pressing the blue key itself writes over the empty form.
+  - title: Open the new file
+    kind: do
+    away: true
+    sensitive: true
+    text: In the folder where you saved it, double-click the new file with your surname (1). Your entries should be there.
+    image:
+      src: media/shared/pdf/pdf-reopen.svg
+      alt: 'A file window with two documents. 1: the second one, with blue lines, outlined.'
+    tip: It opens empty? You probably opened the old file from the email. Look for the one with your surname.
 ---
-You click and there's no box? Then it's a scanned page, not a form. Print it, fill it in by hand and scan it with your phone; lesson 129 shows how. Lesson 51 helps you send the filled-in form.
+You click and there's no box? Then it's a scanned page, not a form. Print it, fill it in by hand and scan it with your phone. Lesson 51 helps you send the filled-in form.

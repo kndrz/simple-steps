@@ -12,9 +12,9 @@ check:
         why: Slow, and the order of the boxes may get mixed up. Fill in the PDF.
   - question: You filled in the form, closed it, and it opens empty. What happened?
     answers:
-      - text: The form wasn't saved before closing.
+      - text: You opened the old file, not the saved one.
         right: true
-        why: When you're done, save it, as this lesson's step for your computer shows.
+        why: Look for the file with your surname. Not there? Then the form needs saving.
       - text: The computer deleted what you typed by itself.
         why: No. Your entries stay only once you save.
       - text: PDF files are always read-only and can't be filled in.

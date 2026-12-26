@@ -15,7 +15,7 @@ status: published
 order: 372
 group: life
 reviewed: 2026-12-26
-unverified: "„Edge“ mygtuko „Įrašyti kaip“ ir „Chromebook“ programos „Galerija“ išsaugojimo mygtuko lietuviškai niekas nematė"
+unverified: "„Edge“ mygtuko „Įrašyti kaip“ ir „Chromebook“ programos „Galerija“ išsaugojimo mygtuko, taip pat „Adobe Acrobat Reader“ „Meniu“ ir „Įrašyti kaip“ lietuviškai niekas nematė"
 title: Užpildykite PDF formą kompiuteryje
 summary: Gavote formą PDF? Užpildykite ją tiesiai kompiuteryje ir išsaugokite – spausdinti nereikia.
 minutes: 3
@@ -29,7 +29,7 @@ short:
   - Dukart spustelėkite PDF – jis atsidarys.
   - Spustelėkite langelį ir rašykite. Į kitą langelį pereisite su „Tab“.
   - Baigę išsaugokite nauju vardu – tuščia forma liks atskirai.
-  - Atidarykite failą dar kartą ir patikrinkite, ar įrašai liko.
+  - Atidarykite naująjį failą ir patikrinkite, ar įrašai liko.
 steps:
   - title: Atsiuntė formą PDF
     kind: read
@@ -45,6 +45,7 @@ steps:
   - title: Užpildykite langelius
     kind: do
     away: true
+    sensitive: true
     text: Dukart spustelėkite PDF failą. Spustelėkite pirmą langelį (1) ir rašykite. Į kitą langelį pereisite su „Tab“ arba spustelėję jį.
     image:
       src: media/shared/pdf/pdf-fill.svg
@@ -54,30 +55,42 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Viršuje dešinėje spustelėkite **Įrašyti kaip** (1) – diskelį su pieštuku. Pasirinkite vietą ir naują vardą.
+    sensitive: true
+    text: Viršuje dešinėje spustelėkite **Įrašyti kaip** (1) – diskelį su pieštuku. Palikite aplanką „Atsisiuntimai“, prie vardo pridėkite pavardę ir spustelėkite „Įrašyti“.
     image:
       src: media/shared/pdf/pdf-save-windows.svg
       alt: 'Atidarytas dokumentas. Viršuje dešinėje du diskelio ženklai, 1 – apibrėžtas antrasis, su pieštuku.'
       marked: [Įrašyti kaip]
-    tip: Vardui pridėkite, pavyzdžiui, savo pavardę – tuščia forma liks atskirai.
+    tip: Atsidarė „Adobe Acrobat Reader“? Viršuje kairėje spustelėkite „Meniu“, tada „Įrašyti kaip“.
   - title: Išsaugokite
     kind: do
     only: [mac]
     away: true
-    text: Viršuje spustelėkite **File** (1), tada **Export as PDF** (2). Įrašykite naują vardą ir spustelėkite „Save“.
+    sensitive: true
+    text: Viršuje spustelėkite **File** (1), tada **Export as PDF** (2). Prie vardo pridėkite pavardę, palikite tą patį aplanką ir spustelėkite „Save“.
     image:
       src: media/shared/pdf/pdf-save-mac.svg
       alt: 'Viršutinė meniu juosta, 1 – apibrėžta antra eilutės dalis. 2 – atsidariusiame meniu apibrėžta viena eilutė.'
       marked: [File, Export as PDF]
-    tip: Vardui pridėkite, pavyzdžiui, savo pavardę – tuščia forma liks atskirai.
+    tip: Tuščia forma liks su senuoju vardu – jos nesiųskite.
   - title: Išsaugokite
     kind: do
     only: [chromebook]
     away: true
-    text: Viršuje dešinėje spustelėkite mėlyną išsaugojimo mygtuką (1).
+    sensitive: true
+    text: Viršuje dešinėje spustelėkite rodyklę šalia mėlyno išsaugojimo mygtuko (1). Išsaugokite nauju vardu – prie jo pridėkite pavardę.
     image:
       src: media/shared/pdf/pdf-save-chromebook.svg
-      alt: 'Atidarytas dokumentas. 1 – viršuje dešinėje apibrėžtas mėlynas mygtukas.'
-    tip: Paspauskite rodyklę šalia mygtuko, jei norite išsaugoti nauju vardu – tuščia forma liks atskirai.
+      alt: 'Atidarytas dokumentas. Viršuje dešinėje mėlynas mygtukas, 1 – apibrėžta rodyklė jo dešinėje pusėje.'
+    tip: Paspaudus patį mėlyną mygtuką, tuščia forma bus perrašyta.
+  - title: Atidarykite naują failą
+    kind: do
+    away: true
+    sensitive: true
+    text: Aplanke, kur išsaugojote, dukart spustelėkite naują failą su pavarde (1). Įrašai turi būti.
+    image:
+      src: media/shared/pdf/pdf-reopen.svg
+      alt: 'Failų langas su dviem dokumentais. 1 – apibrėžtas antrasis, su mėlynomis eilutėmis.'
+    tip: Atsidaro tuščias? Tikriausiai atidarėte senąjį failą iš laiško. Ieškokite to su pavarde.
 ---
-Spustelite, o langelio nėra? Tai nuskenuotas lapas, ne forma. Tada išspausdinkite, užpildykite ranka ir nuskenuokite telefonu – kaip, rodo 129 pamoka. Užpildytą formą išsiųsti padės 51 pamoka.
+Spustelite, o langelio nėra? Tai nuskenuotas lapas, ne forma. Tada išspausdinkite, užpildykite ranka ir nuskenuokite telefonu. Užpildytą formą išsiųsti padės 51 pamoka.
