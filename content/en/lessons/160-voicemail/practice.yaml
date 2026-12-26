@@ -13,7 +13,7 @@ check:
   - question: You pressed 1 briefly on the keypad, but nothing happens. Why?
     answers:
       - text: Voicemail doesn't work.
-        why: It does. You just need to hold 1 longer.
+        why: It may well work; you need to hold 1, not press it.
       - text: You needed to hold 1, not press it.
         right: true
         why: Held down, it calls your voicemail.

@@ -13,7 +13,7 @@ check:
   - question: Klaviatūroje trumpai paspaudėte 1, bet niekas nevyksta. Kodėl?
     answers:
       - text: Balso paštas neveikia.
-        why: Veikia. Tik 1 reikia palaikyti ilgiau.
+        why: Gal ir veikia – 1 reikia palaikyti, ne paspausti.
       - text: Reikėjo 1 palaikyti, ne paspausti.
         right: true
         why: Palaikius telefonas paskambins į balso paštą.

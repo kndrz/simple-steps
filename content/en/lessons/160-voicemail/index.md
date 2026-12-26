@@ -4,7 +4,8 @@ status: published
 order: 400
 group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "28a88b62944f", practice: "465d9c926c7d"}
+translatedFrom: {lang: lt, source: "76fec5bdd83d", practice: "4009e25f8590"}
+countryChecked: [short 5, step 2 tip]
 title: Listen to a voicemail
 summary: A missed call left a message? On the phone's keypad, hold 1 and you'll hear what they said.
 minutes: 3
@@ -19,6 +20,7 @@ short:
   - Open the Phone app, then the number keypad.
   - Hold 1, and the phone calls your voicemail.
   - Listen. A voice tells you which number to press.
+  - Some operators send the message by MMS or email instead; open it and press the recording.
 steps:
   - title: What this sign means
     kind: read
@@ -30,11 +32,11 @@ steps:
   - title: Call your voicemail
     kind: do
     away: true
-    text: Open the Phone app, then the number keypad. Hold 1 (1) until the call starts.
+    text: Open the Phone app, then the number keypad. Hold 1 (1) until the call starts. The phone says there's no number? The message may come by MMS or email; open it and press the recording.
     image:
       src: media/shared/voicemail/vm-keypad.svg
       alt: 'A phone keypad. 1: the first key, with a two-wheel sign, outlined.'
-    tip: The phone says there's no voicemail number? Call your operator; they'll tell you the number.
+    tip: Your operator's website says how its voicemail works and gives the number to call.
   - title: Listen to the message
     kind: do
     away: true
