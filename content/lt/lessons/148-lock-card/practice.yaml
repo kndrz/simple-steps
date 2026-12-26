@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 148 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys kortelės be reikalo nerakina.
+check:
+  - question: Parduotuvėje nerandate kortelės. Gal ji namie, gal pamesta. Ką darote?
+    answers:
+      - text: Užrakinu ją programėlėje.
+        right: true
+        why: Radę namie ją atrakinsite, o pametus ja niekas nesumokės.
+      - text: Laukiu iki vakaro, gal atsiras.
+        why: Per tą laiką kortele gali kas nors mokėti. Užrakinkite dabar.
+      - text: Iš karto užblokuoju visam laikui.
+        why: Jei kortelė namie, teks laukti naujos. Pirma užrakinkite.
+  - question: Kortelę užrakinote, o vakare radote kišenėje. Ką darote?
+    answers:
+      - text: Užsisakau naują kortelę.
+        why: Naujos nereikia. Užrakintą kortelę atrakina tas pats mygtukas.
+      - text: Paspaudžiu tą patį mygtuką su spyna.
+        right: true
+        why: Kortelė vėl veikia.
+      - text: Skambinu į banką, kad ją atrakintų.
+        why: Skambinti nereikia. Atrakinsite pats programėlėje.
+  - question: Piniginę iš rankinės pavogė. Ką darote su kortele?
+    answers:
+      - text: Užrakinu ir laukiu, gal grąžins.
+        why: Pavogta kortelė negrįš. Užblokuokite ją visam laikui.
+      - text: Užblokuoju visam laikui.
+        right: true
+        why: Ja nebesumokės niekas, o bankas pagamins naują.
+      - text: Nieko – be PIN kodo ja vis tiek nemokės.
+        why: Nedidelę sumą galima sumokėti ir be PIN kodo. Užblokuokite.

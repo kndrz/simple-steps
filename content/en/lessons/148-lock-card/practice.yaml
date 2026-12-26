@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 148 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner doesn't lock a card for nothing.
+check:
+  - question: At the till you can’t find your card. Maybe it’s at home, maybe it’s lost. What do you do?
+    answers:
+      - text: I lock it in the app.
+        right: true
+        why: If it’s at home, you unlock it; if it’s lost, nobody can pay with it.
+      - text: I wait till evening; it may turn up.
+        why: Meanwhile someone could pay with it. Lock it now.
+      - text: I block it for good right away.
+        why: If it’s at home, you’ll wait for a new one. Lock it first.
+  - question: You locked the card, and in the evening you find it in a pocket. What do you do?
+    answers:
+      - text: I order a new card.
+        why: No need for a new one. The same button unlocks a locked card.
+      - text: I press the same padlock button.
+        right: true
+        why: The card works again.
+      - text: I call the bank to unlock it.
+        why: No need to call. You unlock it yourself in the app.
+  - question: Your wallet was stolen from your bag. What do you do with the card?
+    answers:
+      - text: I lock it and wait; they may give it back.
+        why: A stolen card won’t come back. Block it for good.
+      - text: I block it for good.
+        right: true
+        why: Nobody can pay with it, and the bank makes you a new one.
+      - text: Nothing; without the PIN, nobody can pay.
+        why: Small sums can be paid without a PIN. Block it.
