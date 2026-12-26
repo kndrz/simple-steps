@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 152 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner translates a real page.
+check:
+  - question: A German shop has a good price, but all its text is in German. What do you do?
+    answers:
+      - text: I look for another shop in my language.
+        why: No need. You can translate the page in one press.
+      - text: I translate the page in the browser.
+        right: true
+        why: The whole page is in your language, and it’s easier to check the shop.
+      - text: I copy each sentence into a translator one by one.
+        why: That takes long. The browser translates the whole page at once.
+  - question: You translated a page but want to see what it really said. What do you do?
+    answers:
+      - text: I press the other language.
+        right: true
+        why: The page goes back to the original.
+      - text: I close the browser and look for the page again.
+        why: No need. The other language in the box brings back the original.
+      - text: I restart the computer.
+        why: No need. Just press the other language.
+  - question: In a translated rental contract, one sentence sounds strange. What do you do?
+    answers:
+      - text: I sign; the translation is exact.
+        why: A translation isn’t always exact. Double-check.
+      - text: I check it with someone who knows the language.
+        right: true
+        why: In an important document, every word matters.
+      - text: I ignore that sentence.
+        why: It may be the most important one. Double-check.
