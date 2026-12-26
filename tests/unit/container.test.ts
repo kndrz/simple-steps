@@ -65,7 +65,7 @@ describe('dev/CI image', () => {
     const { browser, gate } = ci.jobs;
     // refit.spec.ts and the checks of every page (tag @every-page) have jobs of their own, the others leave
     // out exactly those: no test falls between. Each group's jobs are parts 1 to n of n. The jobs come from
-    // the scope job (scripts/gate-scope.sh): those four for every lesson, all tests in two parts for a
+    // the scope job (scripts/gate-scope.sh): refit, pages and others in parts for every lesson, all tests in two parts for a
     // pull request of lessons' own files.
     expect(browser.strategy.matrix.include).toBe('${{ fromJSON(needs.scope.outputs.matrix) }}');
     const scope = read('scripts/gate-scope.sh');
@@ -111,7 +111,8 @@ describe('dev/CI image', () => {
   // adds lessons fails here first, before any job hits the cap: add a part to that group in ci.yml.
   it('each browser part of the per-lesson groups holds few enough lessons to finish well inside the cap', () => {
     const ci = parse(read('.github/workflows/ci.yml'));
-    const jobs: { tests: string; of: number }[] = ci.jobs.browser.strategy.matrix.include;
+    // The jobs for every lesson are the scope job's full list (scripts/gate-scope.sh).
+    const jobs: { tests: string; of: number }[] = JSON.parse(read('scripts/gate-scope.sh').match(/^full='(.*)'$/m)?.[1] ?? '[]');
     const lessons = Math.max(
       ...readdirSync('content', { withFileTypes: true })
         .filter((d) => d.isDirectory() && existsSync(join('content', d.name, 'lessons')))

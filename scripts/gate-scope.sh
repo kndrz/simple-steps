@@ -3,11 +3,11 @@
 # Which lessons a Gate run walks page by page (.github/workflows/ci.yml, the scope job).
 #
 # A pull request that changes nothing but lessons' own files walks only those lessons' pages in the per-page
-# browser checks (tests/e2e/helpers.ts › inScope), in two browser jobs instead of four. Lessons' own files: their folders
+# browser checks (tests/e2e/helpers.ts › inScope), in two browser jobs instead of six. Lessons' own files: their folders
 # (content/<lang>/lessons/<id>/), the pictures they name (public/media/, public/third-party/, with their .license),
 # and the notes beside them (changes/, docs/, CHANGELOG.md, README.md). Any other file (capture/ too: its marks and
 # numbers feed every lesson's screenshots), or a run that is not a pull request (main, by hand), walks every lesson
-# in four jobs.
+# in six jobs.
 #
 # A lesson also shows on other lessons' pages: the ones that name it (a detour, a link) are walked with it. Its
 # title, level, order or skills reach still more pages (the lists, "learn this first", the next lesson): the lists
