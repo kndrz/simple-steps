@@ -30,7 +30,7 @@ status: published
 order: 364
 group: device
 reviewed: 2026-12-26
-unverified: "Greitųjų nustatymų mygtuko vardas „Lėktuvo režimas“ – iš „Google“ ir „Samsung“ pagalbos; „Samsung“ skydelyje ir tikrame ekrane jo niekas nematė"
+unverified: "„Lėktuvo režimas“ sutikrintas su „Google“, „Samsung“ ir „Apple“ lietuviškais pagalbos puslapiais (2026-12-26); „Samsung“ greitojo skydelio mygtuko užrašo ir tikro ekrano niekas nematė"
 title: Įjunkite ir išjunkite lėktuvo režimą
 summary: Lėktuve prašo įjungti skrydžio režimą? Vienas mygtukas išjungia skambučius ir internetą, o nusileidus tas pats mygtukas juos grąžina.
 minutes: 2
