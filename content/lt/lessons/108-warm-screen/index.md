@@ -6,8 +6,9 @@
 # - „Android“: sparčiųjų nustatymų plytelė „Nakties šviesa“ (Google „Pixel“ pagalba, support.google.com/
 #   pixelphone/answer/7169926); palaikius plytelę atsidaro jos nustatymai su tvarkaraščiu. „Samsung“ – „Akių
 #   komforto apsauga“, plytelė su akies ženklu (tip'as).
-# - „iPhone“: „Settings“ › „Display & Brightness“ › „Night Shift“ › „Scheduled“ („Apple“ HT207570).
-#   „iOS“ lietuviškai neišversta, todėl žodžiai angliški.
+# - „iPhone“: „Nustatymai“ › „Ekranas ir šviesumas“ › „Night Shift“ › „Suplanuota“; laikas iš karto – nuo saulėlydžio
+#   iki saulėtekio, savas – „Pritaikytas grafikas“ („Apple“ lt „iPhone“ vadovas, iph60ba71065; docs/ui-labels.md).
+#   „Night Shift“ lietuviškai neverčiamas.
 # - „Windows“: „Parametrai“ („Windows“ + I) › „Sistema“ › „Ekranas“ › naktinis apšvietimas su tvarkaraščiu
 #   (Microsoft „Set your display for night time in Windows“). Tikslūs lietuviški žodžiai nepatikrinti, todėl
 #   tekstas jų nevartoja.
@@ -55,17 +56,18 @@ steps:
     image:
       src: media/shared/warm/warm-android.svg
       alt: 'Du telefonai. 1 – tarp plytelių apibrėžta plytelė su mėnuliu. 2 – kitame ekrane apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'
-    tip: „Samsung“ telefone plytelė pažymėta akies ženklu. Nerandate? Paslinkite plyteles į kairę.
+    tip: „Samsung“ telefone braukite žemyn nuo viršutinio dešiniojo kampo, o plytelė pažymėta akies ženklu. Nerandate? Paslinkite plyteles į kairę.
   - title: Įjunkite nakties šviesą
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite nustatymus (**Settings**), tada **Display & Brightness**. Pasirinkite **Night Shift** (1). Įjunkite **Scheduled** ir nustatykite laiką (2).
+    text: Atidarykite **Nustatymai**, tada **Ekranas ir šviesumas**. Pasirinkite **Night Shift** (1). Įjunkite **Suplanuota** ir nustatykite laiką (2).
     image:
       src: media/shared/warm/warm-iphone.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su mėnuliu. 2 – kitame ekrane apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'
-      marked: [Night Shift, Scheduled]
-      unmarked: {Settings: earlier, Display & Brightness: earlier}
+      marked: [Night Shift, Suplanuota]
+      unmarked: {Nustatymai: earlier, Ekranas ir šviesumas: earlier}
+    tip: Norite savo laiko, ne nuo saulėlydžio? Pasirinkite pritaikytą grafiką.
   - title: Įjunkite nakties šviesą
     kind: do
     only: [windows]

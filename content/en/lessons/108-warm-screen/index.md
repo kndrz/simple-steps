@@ -4,7 +4,7 @@ status: published
 order: 348
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "af1746e6a7ff", practice: "170489683714"}
+translatedFrom: {lang: lt, source: "84a23454b429", practice: "9851626c9edd"}
 unverified: "Nobody has checked where each device keeps its night screen setting on a real device"
 title: Make your screen warmer in the evening
 summary: Screen too bright in the evening? Turn on warmer colours, and they come on by themselves at a set time.
@@ -42,7 +42,7 @@ steps:
     image:
       src: media/shared/warm/warm-android.svg
       alt: 'Two phones. 1: among the tiles, the tile with the moon, outlined. 2: on the next screen, the switch and the time from 22:00 to 7:00, outlined.'
-    tip: On a Samsung phone, the tile has an eye on it. Can't find it? Swipe the tiles to the left.
+    tip: On a Samsung, swipe down from the top-right corner; the tile has an eye on it. Can't find it? Swipe the tiles to the left.
   - title: Turn on Night Shift
     kind: do
     only: [iphone]
@@ -53,6 +53,7 @@ steps:
       alt: 'Two phones. 1: the row with the moon in a list, outlined. 2: on the next screen, the switch and the time from 22:00 to 7:00, outlined.'
       marked: [Night Shift, Scheduled]
       unmarked: {Settings: earlier, Display & Brightness: earlier}
+    tip: Want your own times, not sunset to sunrise? Choose a custom schedule.
   - title: Turn on Night light
     kind: do
     only: [windows]
