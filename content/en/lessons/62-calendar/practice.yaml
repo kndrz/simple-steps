@@ -10,12 +10,12 @@ check:
       - text: I hope I'll remember.
         why: A week is long enough to forget. The calendar reminds you.
       - text: I ask them to call before they come.
-        why: They might, but a reminder is surer.
+        why: They might, but a reminder is more reliable.
   - question: You saved an appointment, but the phone reminds you only 30 minutes before, and the trip takes an hour. What do you do?
     answers:
       - text: I delete the appointment.
         why: No need. Just change when it reminds you.
-      - text: Nothing, I'll make it somehow.
+      - text: Nothing. I'll make it somehow.
         why: You won't. The trip takes longer.
       - text: I set the reminder earlier.
         right: true

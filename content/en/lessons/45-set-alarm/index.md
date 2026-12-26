@@ -87,4 +87,4 @@ steps:
       alt: 'Two iPhones. 1: the highlighted row of hours and minutes is outlined. 2: at the top right, the checkmark in a blue circle is outlined.'
     tip: Alarm not needed any more? Switch it off in the list.
 ---
-An alarm needs no internet: it rings without it.
+An alarm doesn't need the internet: it rings without it.

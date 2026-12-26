@@ -93,7 +93,7 @@ steps:
         - Atrakinti ją galite tik jūs, todėl bilietas įrodo, kad tai jūs.
         - Jis galioja kelias minutes. Kas jį turi, tas įeina jūsų vardu.
     warning: Kodą įrašykite tik šioje svetainėje ir niekam jo nesakykite.
-  - title: Įveskite kodą
+  - title: Įrašykite kodą
     kind: do
     sensitive: true
     text: |
@@ -102,7 +102,7 @@ steps:
       Paspauskite **Tikrinti kodą**. Pamatysite užrašą „Atlikta. Jūsų pažanga išsaugota.“
     image:
       src: media/lt/02-save-progress/6.webp
-      alt: Puslapis „Įveskite kodą iš laiško“. Laukelyje įrašyti 6 skaičiai. Rodyklė rodo į mygtuką „Tikrinti kodą“.
+      alt: Puslapis „Įrašykite kodą iš laiško“. Laukelyje įrašyti 6 skaičiai. Rodyklė rodo į mygtuką „Tikrinti kodą“.
       marked: [Kodas iš laiško (6 skaičiai), Tikrinti kodą]
     tip: Laiško vis nėra? Paspauskite **Atsiųsti naują kodą**.
   - title: Tęskite kitame įrenginyje
