@@ -2,9 +2,9 @@
 # on a pull request a newer push cancels the older run. On main a running run is never cancelled (else back-to-back
 # merges cancel each other and nothing deploys); a newer merge waits, and only the newest waiting one runs, so the
 # latest main is always tested and published.
-# The browser tests take most of the time, so four jobs share them: one takes refit.spec.ts (it walks every Try it at
-# every window size), one the checks of every page (tag @every-page: axe and the 320px width on each page, desktop run
-# only), two all the others (in practice the desktop run and the phone run). One job runs the rest. The last one, Gate,
+# The browser tests take most of the time, so six jobs share them: one takes refit.spec.ts (it walks every Try it at
+# every window size), two the checks of every page (tag @every-page: axe and the 320px width on each page, desktop run
+# only), three all the others (the desktop run and the phone run). One job runs the rest. The last one, Gate,
 # is the check a pull request needs: green only when all are. Each job spends about a minute and a half on setup (image,
 # site) before its tests, and GitHub runs only so many jobs at a time for the whole account (20 on the Free plan), so
 # fewer, fuller jobs let more pull requests be tested at once. Until 2026-12-25 six jobs shared them by count, and their
@@ -89,15 +89,19 @@ jobs:
   browser:
     name: Browser tests, ${{ matrix.tests }} ${{ matrix.part }} of ${{ matrix.of }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30 # a cap for a hung run; the longest part takes about 15
+    timeout-minutes: 40 # a cap for a hung run; parts are sized to take about 20
     strategy:
       fail-fast: false # one run names every failing test
+      # pages and others grow with every lesson: on 2026-12-26, 147 lessons took pages 1 of 1 past the old 30-minute
+      # cap and main went red. tests/unit/container.test.ts fails a pull request once a part holds too many lessons.
       matrix:
         include:
           - { tests: refit, part: 1, of: 1 }
-          - { tests: pages, part: 1, of: 1 }
-          - { tests: others, part: 1, of: 2 }
-          - { tests: others, part: 2, of: 2 }
+          - { tests: pages, part: 1, of: 2 }
+          - { tests: pages, part: 2, of: 2 }
+          - { tests: others, part: 1, of: 3 }
+          - { tests: others, part: 2, of: 3 }
+          - { tests: others, part: 3, of: 3 }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
