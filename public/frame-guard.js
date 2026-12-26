@@ -28,3 +28,34 @@ try {
 } catch (_storageOff) {
   /* storage switched off: the card shows each time, as come-back.ts does */
 }
+
+// The second press of a double click does nothing: a habit from the desktop, or an unsteady hand. It
+// fell on what the first press had just brought: it shut the sheet or the answer that had opened,
+// opened a website twice, answered the next task of a practice, pressed "Yes, delete". `detail` is the
+// browser's own count of presses in a row (0: the keyboard or a screen reader, a press of its own); an
+// iPhone always says 1, so a finger's press counts by its time and place too. A key or typing in between
+// makes the next press a new one. A picture's Smaller and Bigger are there to press again and again, so
+// each press counts. The keys of a step that has just opened wait by themselves (player.css › nav-arm).
+{
+  let last = { at: -1000, x: 0, y: 0 };
+  const second = (event) =>
+    event.detail > 1 ||
+    (event.pointerType !== 'mouse' &&
+      event.timeStamp - last.at < 450 &&
+      Math.hypot(event.clientX - last.x, event.clientY - last.y) < 24);
+  let typed = false;
+  for (const type of ['keydown', 'input']) window.addEventListener(type, () => (typed = true), true);
+  window.addEventListener(
+    'click',
+    (event) => {
+      if (event.detail === 0) return;
+      const again = !typed && second(event);
+      typed = false;
+      last = { at: event.timeStamp, x: event.clientX, y: event.clientY };
+      if (!again || !(event.target instanceof Element) || event.target.closest('[data-zoom-in], [data-zoom-out], input, textarea, select, video')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    },
+    true,
+  );
+}

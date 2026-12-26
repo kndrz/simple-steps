@@ -9,7 +9,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { isCollection, isMap, isScalar, parse, parseDocument, visit } from 'yaml';
 import { isLocaleCode } from '../../src/lib/locale-code.ts';
 
@@ -240,19 +240,27 @@ export interface Stamp {
 /** Hex digits of a blob id a stamp keeps, as a short commit id does: enough to tell the versions of a file apart. */
 export const STAMP_DIGITS = 12;
 
+/** The hash a repository names its files by, asked once: sha1, unless it was made with sha256 (or git does not work here). */
+const hashNames = new Map<string, string>();
+function hashName(root: string): string {
+  const at = resolve(root);
+  if (!hashNames.has(at)) hashNames.set(at, git(['rev-parse', '--show-object-format'], root) === 'sha256' ? 'sha256' : 'sha1');
+  return hashNames.get(at)!;
+}
+
 /**
  * The git blob id of a file as it is now (what `git hash-object` says, nothing stored), or undefined
- * when the file does not exist. Git applies the checkout's line-ending settings (a Windows checkout
- * hashes as the committed file); where git does not work (a container run of a worktree), the bytes
- * are hashed the way git hashes them.
+ * when the file does not exist. The bytes are hashed here, the way git hashes them: a git process per
+ * file, two a lesson, was most of the time of `i18n:status`. Git itself is asked about a file with
+ * Windows line endings, as it applies the checkout's settings (it hashes as the committed file).
  */
 export function blobId(path: string, root = '.'): string | undefined {
   const file = join(root, path);
   if (!existsSync(file)) return undefined;
-  const id = git(['hash-object', '--', path.replace(/^\.\//, '')], root);
-  if (id && /^[0-9a-f]{40,64}$/.test(id)) return id;
   const bytes = readFileSync(file);
-  return createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
+  const id = bytes.includes('\r') ? git(['hash-object', '--', path.replace(/^\.\//, '')], root) : undefined;
+  if (id && /^[0-9a-f]{40,64}$/.test(id)) return id;
+  return createHash(hashName(root)).update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
 }
 
 /** The stamp of a translation of `lang`/`id` as its source is now (what `--mark` and `new-locale` write). */

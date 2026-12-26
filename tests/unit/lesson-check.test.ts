@@ -465,8 +465,9 @@ describe('lesson checks', () => {
     // A real screenshot in one language and a placeholder in the other keep the same file name.
     const shot = { src: 'third-party/es/01-x/1.webp', alt: 'x', credit: 'X is a trademark of Y.' };
     expect(found(es([step(1, { image: shot }), step(2, { tip: 'x' }), step(3, { kind: 'read' })]))).toEqual([]);
-    // A dropped tip is a hint; a version whose steps are not written yet is not compared.
+    // A dropped tip is a hint, a warning in one language only an error; a version whose steps are not written yet is not compared.
     expect(found(es([step(1), step(2), step(3, { kind: 'read' })]))).toMatchObject([{ level: 'warning' }]);
+    expect(found(es([step(1, { warning: 'x' }), step(2, { tip: 'x' }), step(3, { kind: 'read' })]))).toMatchObject([{ level: 'error' }]);
     expect(found(es([step(1)], { draft: true }))).toEqual([]);
     // The reference is the default language when it has the lesson.
     expect(found(es([step(1)]), 'es')[0]?.where).toBe('en');
@@ -997,6 +998,17 @@ describe('lesson checks', () => {
     expect(rules(lesson(), 'error', '01-x', 'Hello <!-- hidden -->')).toContain('html');
     expect(rules(lesson({}, { text: 'Type `<b>` and 3 < 4 > 2.' }))).not.toContain('html');
     expect(rawHtml('a <br> b')).toBe('<br>');
+    // Shapes a browser takes for a tag and a pattern for text: after a code span that is none, no space, left open.
+    for (const typed of [
+      "\\`<kbd>\\` <a/class='button'/href='//evil.example'>Press here</a/x>",
+      "a <meta/http-equiv='refresh'/content='6;url=//evil.example'>",
+      'one ` tick\n\n<b>x</b> and ` another',
+      'a <i b',
+      '    <b>x</b>',
+      '[a <b>x</b>](https://a.example)',
+    ])
+      expect(rawHtml(typed), typed).toBeTruthy();
+    for (const typed of ['1 < 2', 'a <3', '`<a href=x>` here', 'a > b', '\\<b>']) expect(rawHtml(typed), typed).toBeUndefined();
   });
 
   it('outside links: https, mailto and tel only; hosts are listed for reviewers', () => {
@@ -1006,6 +1018,39 @@ describe('lesson checks', () => {
     expect(rules(lesson({}, { text: '[x](javascript:alert(1))' }))).toContain('link');
     expect(rules(lesson({}, { text: '[a](https://a.example/x) [m](mailto:a@b.example) [t](tel:+3706)' }))).toEqual([]);
     expect(externalHosts('[a](https://A.example/x) https://b.example/y [m](mailto:x@c.example)')).toEqual(['a.example', 'b.example']);
+  });
+
+  it('a link is found in every shape the page makes one of', () => {
+    for (const typed of [
+      '**https://evil.example/a**',
+      '_https://evil.example/a_',
+      '<https://evil.example/a>',
+      '[more [here] now](https://evil.example/a)',
+      '[this one](<https://evil.example/a b>)',
+      '[this one][r]\n\n[r]: https://evil.example/a',
+      '    https://evil.example/a',
+      '![x](https://evil.example/a.png)',
+      '[x](//evil.example/a "site:new-tab")',
+      '[x]( https://evil.example/a )',
+      '(https://evil.example/a)',
+    ])
+      expect(externalHosts(typed), typed).toEqual(['evil.example']);
+    // Not one: code, an address in the learner's own words, an email address (text with a Copy key).
+    for (const typed of ['`https://evil.example/a`', 'evil.example', 'x@evil.example']) expect(linkTargets(typed), typed).toEqual([]);
+    expect(rules(lesson({}, { text: '[x](//evil.example "site:new-tab")' }))).toContain('link');
+    expect(rules(lesson({}, { text: '[x](</\t/evil.example>)' }))).toContain('link');
+    expect(rules(lesson({}, { text: '[x](https://bank.example@evil.example)' }))).toContain('link');
+    expect(rules(lesson({}, { text: '[x](https://a.example:8080)' }))).toContain('link');
+  });
+
+  it('a link never names one site and opens another', () => {
+    const link = (words: string, url: string) => rules(lesson({}, { text: `Go to [${words}](${url}) now.` }));
+    expect(link('chatgpt.com', 'https://evil.example')).toContain('link');
+    expect(link('**Open Gmail.com**', 'https://gmail.com.evil.example')).toContain('link');
+    expect(link('https://chatgpt.com/new', 'https://evil.example')).toContain('link');
+    expect(link('wikipedia.org', 'https://en.wikipedia.org/wiki/Soup')).not.toContain('link');
+    expect(link('chatgpt.com', 'https://www.chatgpt.com/')).not.toContain('link');
+    expect(link('the police', 'https://evil.example')).not.toContain('link'); // a name is for the reviewer: the list of outside sites
   });
 
   it('"Explain it simply": a shared wordless drawing, its description and 2 to 4 lines', () => {

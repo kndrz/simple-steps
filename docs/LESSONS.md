@@ -443,7 +443,9 @@ open with the Open button; addresses are practised in Try it.**
   small new-tab icon and, for screen readers, "(opens in a new tab)" (`open.newTab` in
   `locales/<lang>.json`). So a tip that sends the learner to a page links to it:
   `open [claude.ai/recents](https://claude.ai/recents)`. `check:dist` fails on any built page with
-  a link to another website that stays in the tab.
+  a link to another website that stays in the tab. **A link, or an Open key's `label:`, that names a
+  site opens that site**, whole or without its first part (wikipedia.org for lt.wikipedia.org): words
+  that name one address over a link to another are how a scam works (rules `link`, `open`).
 - **Typing an address is practised only in Try it**, on the look-alike browser
   ([Try it](#try-it-and-check-yourself)). The same step then has `open:` for the real visit, and the
   end text of the Try it hands over to the key ("Now do it for real: press **Open chatgpt.com**"):
@@ -1368,7 +1370,10 @@ rows may merge in either order). It fails when a listed row moves or changes; wh
 main's lines stay first. On a pull request, CI also checks that main's own rows come first,
 unchanged (`npm run step-moves:order`), and that every live lesson whose steps changed places has its rows and its migration
 (`npm run step-moves:needed`). Steps only added at the end move no number and need neither, unless a step
-before them now serves other devices (a new one may be its other version, which gets its tick). The rows
+before them now serves other devices (a new one may be its other version, which gets its tick). The same
+check fails when a live lesson is gone or shows no steps any more: its address and its ticks would lead
+nowhere. Meant? The pull request's note in `changes/` says so (`section: Removed`, the lesson's id in
+backticks). The rows
 must put each step of `main` where it is now (a step is known by its title and devices), and the new
 migrations, run on an in-memory copy of the server's progress table, must leave the ticks where the rows
 leave a device's. Before the pull request:

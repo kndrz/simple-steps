@@ -34,7 +34,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { HINT_WORDS, localeMetaProblems, META_WORDS, type MetaWordList, metaWordList, SAME_WORDS } from '../src/lib/lesson-check.ts';
 import { lessonIds, localeCodeProblem, NAME_FILES, readLesson, setFrontMatter, stampOf } from './lib/lessons.ts';
-import { answerHelp } from './lib/cli.ts';
+import { answerHelp, isMain } from './lib/cli.ts';
 
 /** "Español", "Português (Brasil)", "Lietuvių": the language's name in itself, first letter big. */
 export function nativeName(lang: string): string {
@@ -242,7 +242,7 @@ function main() {
   console.log(lines.join('\n'));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   try {
     main();
   } catch (e) {

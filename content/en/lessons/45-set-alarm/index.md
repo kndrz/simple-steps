@@ -17,7 +17,7 @@ status: published
 order: 114
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "299aa8561e4b", practice: "a2bf63fcc60d"}
+translatedFrom: {lang: lt, source: "256349401e6c", practice: "347872dd8eee"}
 title: Set an alarm on your phone
 summary: Your phone can remind you to get up, take your pills or leave on time. You set an alarm in a minute.
 minutes: 3
@@ -30,7 +30,7 @@ short:
   - Open the **Clock** app.
   - On Android, press **Alarm**, then **+**. Set the time and press **OK**.
   - On iPhone, press the alarm clock sign at the bottom, then **+**. Set the time and press the checkmark at the top right.
-  - At the time you set, the phone rings, even when the screen is locked.
+  - At the time you set, the phone rings once, even when the screen is locked. To make it ring every day, choose the days of the week.
 steps:
   - title: Why it helps
     kind: read
@@ -75,7 +75,7 @@ steps:
       src: media/shared/basics/alarm-time-android.svg
       alt: 'Two Android phones with a clock box. 1: the round clock is outlined. 2: with the time set, the key at the bottom right is outlined.'
       marked: [OK]
-    tip: Alarm not needed any more? Switch it off in the list.
+    tip: To make it ring every day, press the alarm in the list and choose the days of the week. Alarm not needed any more? Switch it off in the list.
   - title: Set the time
     kind: do
     only: [iphone]
@@ -85,6 +85,6 @@ steps:
     image:
       src: media/shared/basics/alarm-time-iphone.svg
       alt: 'Two iPhones. 1: the highlighted row of hours and minutes is outlined. 2: at the top right, the checkmark in a blue circle is outlined.'
-    tip: Alarm not needed any more? Switch it off in the list.
+    tip: To make it ring every day, press the alarm in the list and choose the days of the week. Alarm not needed any more? Switch it off in the list.
 ---
-An alarm doesn't need the internet: it rings without it.
+An alarm rings once. For pills every day, press it in the list and choose the days of the week. The phone must be on, but it doesn't need the internet.

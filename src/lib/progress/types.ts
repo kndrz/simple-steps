@@ -90,6 +90,8 @@ export interface ProgressStore {
    * of the device (finding 4 of the 2026-12-20 review).
    */
   exportProfile(profileId?: string): { learner: Profile | null; progress: ProgressData };
+  /** False when this browser keeps nothing (its storage switched off or full): never say "saved" then. */
+  isKept(): boolean;
   /** Another tab deleted progress, removed a learner or picked another one: this page shows an old state. */
   isStale(): boolean;
   /**

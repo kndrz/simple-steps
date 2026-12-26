@@ -19,7 +19,7 @@ check:
         why: Ne. Klaviatūra rašo lietuviškai, laikykite ir dešinįjį „Alt“.
       - text: Kompiuteriui reikia naujų atnaujinimų.
         why: Nereikia. Tai tik lietuviška klaviatūra.
-  - question: Reikia ženklo #, nupiešto ant klavišo 3 viršuje. Kaip jį parašote?
+  - question: 'Reikia ženklo #, nupiešto ant klavišo 3 viršuje. Kaip jį parašote?'
     answers:
       - text: Laikau „Shift“ ir spaudžiu 3.
         right: true

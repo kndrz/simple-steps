@@ -72,6 +72,27 @@ export async function wrongParts(page: Page, task: TaskData): Promise<string[]> 
   return [...new Set(ids)].filter((id) => !task.target.includes(id));
 }
 
+/** Where and when a finger last pressed on a page (`press`). */
+const pressed = new WeakMap<Page, { at: number; x: number; y: number }>();
+
+/**
+ * A finger presses a part or a key. Two presses on one spot within half a second are one double tap,
+ * and its second half does nothing (public/frame-guard.js). A learner reads the next task before
+ * pressing the same spot again, so the test waits there too; anywhere else it goes on at once.
+ */
+export async function press(where: Locator) {
+  const page = where.page();
+  await where.scrollIntoViewIfNeeded();
+  const box = await where.boundingBox();
+  if (!box) throw new Error('the part to press is not on view');
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  const last = pressed.get(page);
+  const since = last && Math.hypot(x - last.x, y - last.y) < 24 ? Date.now() - last.at : 500;
+  if (since < 500) await page.waitForTimeout(500 - since);
+  await where.tap();
+  pressed.set(page, { at: Date.now(), x, y });
+}
+
 /**
  * A finger held on a part (a real touch, the way a phone gets it: touch and pointer events, no
  * mouse), for `ms` before it lifts; a press and hold, or a short tap with a small `ms`.

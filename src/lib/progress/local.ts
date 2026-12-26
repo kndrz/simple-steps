@@ -53,6 +53,30 @@ export function migratePictures(profiles: Profile[]): boolean {
   return changed;
 }
 
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/**
+ * What was stored, as the pages can trust it, or null when no learner is in it. A learner or a lesson
+ * whose record is broken (a write cut off, a hand in the browser's tools) goes alone: one bad field
+ * stopped every page's script, "Delete my progress" too, and the learner had no way out of it.
+ */
+function sound(stored: unknown): DeviceState | null {
+  if (!isRecord(stored) || stored.version !== 1 || !Array.isArray(stored.profiles)) return null;
+  const profiles = stored.profiles
+    .filter((p): p is Profile => isRecord(p) && typeof p.id === 'string' && p.id !== '')
+    .map((p) => (typeof p.label === 'string' ? p : { ...p, label: DEFAULT_PICTURE }));
+  if (profiles.length === 0) return null;
+  const progress: Record<string, ProgressData> = {};
+  for (const [id, data] of Object.entries(isRecord(stored.progress) ? stored.progress : {})) {
+    if (!isRecord(data) || !isRecord(data.lessons)) continue;
+    const lessons = Object.entries(data.lessons).filter(
+      ([, l]) => isRecord(l) && Array.isArray(l.seenSteps) && Array.isArray(l.doneSteps ?? []) && typeof (l.updatedAt ?? '') === 'string',
+    );
+    progress[id] = { ...data, lessons: Object.fromEntries(lessons) } as ProgressData;
+  }
+  return { ...(stored as unknown as DeviceState), profiles, progress };
+}
+
 /** The storage key of a site's progress (one per site, so two forks on one domain don't mix). */
 export const progressKey = (siteId: string) => `${siteId}:progress:v1`;
 
@@ -109,7 +133,8 @@ const newId = () =>
  *    session storage: the generation and the learner it last worked for. A tab whose ticket is not
  *    what is stored now is `held`: the visit of a step and the end of a lesson are not written until
  *    the learner acts on the page (`adopt`, on a press or a key, index.ts; a tick does it too). A
- *    browser that brings back an old tab after a restart is held the same way;
+ *    browser that brings back an old tab after a restart is held the same way, and so is the tab that
+ *    deleted (`hold`): the browser's Back leads from there to the pages of what is gone;
  *  - each tab works for its own learner, the one its ticket names (learnerOf): a learner picked in
  *    another tab never takes over an open tab, so nothing it writes, a press included, goes to
  *    another learner (the second 2026-12-21 recheck). A new tab starts with the device's learner,
@@ -195,19 +220,28 @@ export class LocalProgressStore implements ProgressStore {
     if (this.isHeld()) this.keepTicket(this.read());
   }
 
+  /**
+   * This tab just deleted the progress of the learner it works for: held as the other tabs are. The
+   * page behind it, which the browser's Back shows next, wrote its lesson again ("Done. Your progress
+   * is deleted.", then the lesson just finished stood in the list once more). A press on a page lets
+   * it go on (adopt).
+   */
+  private hold(learner: string) {
+    try {
+      this.tab?.setItem(this.tabKey, ticketText({ generation: '', learner }));
+    } catch {
+      /* no session storage: no tab is ever held */
+    }
+  }
+
   /** What is saved now (this tab's copy without storage), or null when nothing valid is. */
   private read(): DeviceState | null {
     if (this.memory) return this.memory;
-    let state: DeviceState | null = null;
     try {
-      const raw = this.storage?.getItem(this.key);
-      if (raw) state = JSON.parse(raw) as DeviceState;
+      return sound(JSON.parse(this.storage?.getItem(this.key) ?? 'null'));
     } catch {
-      state = null;
+      return null;
     }
-    if (state?.version !== 1 || !Array.isArray(state.profiles) || state.profiles.length === 0) return null;
-    state.progress ??= {};
-    return state;
   }
 
   private load(): DeviceState {
@@ -239,6 +273,23 @@ export class LocalProgressStore implements ProgressStore {
   isStale(): boolean {
     if (!this.started) return false;
     return this.stale(this.read());
+  }
+
+  /**
+   * Does this browser keep what the learner does? Not with its storage switched off or full: a page
+   * then works with its own copy, and the next page starts without it. A full one still reads, so
+   * only a write tells.
+   */
+  isKept(): boolean {
+    if (this.memory || !this.storage) return false;
+    const probe = `${this.key}:probe`;
+    try {
+      this.storage.setItem(probe, '1');
+      this.storage.removeItem(probe);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   private write(state: DeviceState) {
@@ -308,6 +359,7 @@ export class LocalProgressStore implements ProgressStore {
   }
 
   deleteProfile(id: string) {
+    const own = this.learnerOf(this.load()) === id;
     const last = this.change(
       (state) => {
         state.profiles = state.profiles.filter((p) => p.id !== id);
@@ -319,14 +371,15 @@ export class LocalProgressStore implements ProgressStore {
       'action',
       true,
     );
+    if (last === undefined) return; // an old tab: nothing changed
     if (last) {
       // The last learner is gone: nothing of them stays in the storage.
       this.memory = null;
       this.draft = null;
       this.known = undefined;
       this.storage?.removeItem(this.key);
-      this.keepTicket(null);
     }
+    if (own) this.hold(id);
   }
 
   /** The learner of this tab (learnerOf): the device's learner, unless this tab works for another one. */
@@ -433,13 +486,10 @@ export class LocalProgressStore implements ProgressStore {
   }
 
   reset(profileId?: string) {
-    this.change(
-      (state) => {
-        delete state.progress[this.pid(state, profileId)];
-      },
-      'action',
-      true,
-    );
+    const own = this.learnerOf(this.load());
+    const id = profileId ?? own;
+    const done = this.change((state) => delete state.progress[id], 'action', true);
+    if (done && id === own) this.hold(id);
   }
 
   exportProfile(profileId?: string) {

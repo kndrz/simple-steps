@@ -7,6 +7,7 @@ Simple Steps is built on the work of others. Thank you.
 | **Lucide** icons | `@lucide/astro` (npm, pinned), inlined into the pages as SVG | ISC; icons derived from Feather: MIT | Icons: Lucide (https://lucide.dev), ISC License, Copyright (c) 2026 Lucide Icons and Contributors; icons derived from Feather, MIT License, Copyright (c) 2013-present Cole Bemis. |
 | **Radix Colors** 3.0.0 | `src/styles/radix.css` (sand, amber, green, blue, red; values unchanged) | MIT | Colours: Radix Colors, Copyright (c) 2021 Radix (https://www.radix-ui.com/colors). |
 | **Atkinson Hyperlegible Next** | `@fontsource-variable/atkinson-hyperlegible-next` (npm, pinned), font files copied into the build | SIL Open Font License 1.1 | Font: Atkinson Hyperlegible Next, Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (Braille Institute of America). |
+| **uqr** | `uqr` (npm, pinned), draws the QR codes; its code is in the progress card's script | MIT | QR codes: uqr, Copyright (c) Project Nayuki, Copyright (c) 2023 Anthony Fu (https://github.com/unjs/uqr). |
 | Motion easing values | `--ease-out`, `--ease-in` in `src/styles/tokens.css` | values after Material Design 3 motion tokens (Apache-2.0) | Easing values after Material Design 3. |
 
 The full licence texts travel with the website: the build writes them to

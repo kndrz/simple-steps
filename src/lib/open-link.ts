@@ -39,6 +39,13 @@ export function hostOf(url: string): string {
   return new URL(url).hostname.replace(/^www\./, '');
 }
 
+/** Does an address on a key or in a link's words tell the truth about its host: the host itself, or the site it belongs to (`wikipedia.org` for lt.wikipedia.org)? */
+export function showsHost(address: string, host: string): boolean {
+  const shown = address.replace(/^www\./, '');
+  const real = host.replace(/^www\./, '');
+  return real === shown || real.endsWith(`.${shown}`);
+}
+
 /** The key of a step's `open:`, or undefined when the step has none. */
 export function openLink(open: OpenField | undefined): OpenLink | undefined {
   if (open === undefined) return undefined;
@@ -71,6 +78,11 @@ export function openProblems(open: OpenField): string[] {
   }
   if (label !== undefined && !/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(label)) {
     problems.push(`open: label "${label}" is not a web address: the key shows an address as the address bar does (gmail.com), never words`);
+  }
+  if (label !== undefined && WEB.test(url) && !showsHost(label, new URL(url).hostname)) {
+    problems.push(
+      `open: the key would say ${label} but open ${hostOf(url)}: label is the site's own address, whole (${hostOf(url)}) or without its first part (wikipedia.org for lt.wikipedia.org)`,
+    );
   }
   if (name !== undefined && (!name.trim() || name.length > 40 || /[*_[\]{}<>`\n]/.test(name))) {
     problems.push(

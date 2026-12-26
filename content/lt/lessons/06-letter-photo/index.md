@@ -36,7 +36,7 @@ teaches: [ai-photo, ai-explain]
 platforms: [android, iphone]
 uses: [take-photo, ask-ai]
 short:
-  - Nufotografuokite lapą, kurio nesuprantate.
+  - Nufotografuokite neaiškią lapo dalį, be vardo, adreso ir asmens kodo.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** ir pasirinkite nuotrauką.
   - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'
   - Nesuprantate žodžio? Paklauskite tame pačiame pokalbyje.
@@ -78,7 +78,7 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite lapą, kurio nesuprantate. „ChatGPT“ paskyros nereikia.
+      Nufotografuokite neaiškią dalį, be vardo ir asmens kodo. „ChatGPT“ paskyros nereikia.
     prompt: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
     there: Ten spauskite **+** (1), **Nuotraukos** (2), pasirinkite lapo nuotrauką, įklijuokite klausimą ir išsiųskite.
     image:
@@ -91,7 +91,7 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite lapą, kurio nesuprantate. „ChatGPT“ paskyros nereikia.
+      Nufotografuokite neaiškią dalį, be vardo ir asmens kodo. „ChatGPT“ paskyros nereikia.
     prompt: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
     there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite lapo nuotrauką, įklijuokite klausimą ir išsiųskite.
     image:

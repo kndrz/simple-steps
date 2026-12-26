@@ -16,7 +16,7 @@ import {
   untrackedTranslations,
 } from '../../scripts/i18n-status';
 import { checkAll, checkContent } from '../../scripts/lessons-check';
-import { lessonIds, readLesson, setFrontMatter, translatableText, wholeHistory } from '../../scripts/lib/lessons';
+import { blobId, lessonIds, readLesson, setFrontMatter, translatableText, wholeHistory } from '../../scripts/lib/lessons';
 import { migrateStamps } from '../../scripts/migrations/stamps';
 import { newLesson, nextNumber, SCAFFOLD_STEPS, stepsProblem } from '../../scripts/new-lesson';
 import { direction, nativeName, newLocale, retargetMedia, setMetaString, WORD_FLAGS } from '../../scripts/new-locale';
@@ -645,6 +645,25 @@ describe('lessons:check: levels, tracks and skills', () => {
     writeFileSync(join(root, 'site.config.yaml'), 'defaultLocale: en\nlocales: [en, es]\n');
     expect(checkContent(root).others).toEqual([]);
     expect(i18nStatus(root).map((r) => r.lang)).toEqual(['en', 'es']);
+  });
+});
+
+describe('blobId (the stamps of translations)', () => {
+  it('names a file as git does: its bytes, a Windows checkout as the committed text, a sha256 repository its own way', () => {
+    const says = (path: string, cwd = root) => execFileSync('git', ['hash-object', '--', path], { cwd, encoding: 'utf8' }).trim();
+    writeFileSync(join(root, 'a.md'), 'Ąžuolas – „čia“\n');
+    writeFileSync(join(root, 'empty.md'), '');
+    for (const f of ['a.md', 'empty.md', 'locales/en.json', 'public/media/placeholder.svg']) expect(blobId(f, root), f).toBe(says(f));
+    expect(blobId('nowhere.md', root)).toBeUndefined();
+    const committed = blobId('a.md', root);
+    git('config', 'core.autocrlf', 'true');
+    writeFileSync(join(root, 'a.md'), 'Ąžuolas – „čia“\r\n');
+    expect(blobId('a.md', root)).toBe(committed);
+    const other = join(root, 'other');
+    gitIn(root, 'init', '-q', '--object-format=sha256', other);
+    writeFileSync(join(other, 'a.md'), 'a\n');
+    expect(blobId('a.md', other)).toMatch(/^[0-9a-f]{64}$/);
+    expect(blobId('a.md', other)).toBe(says('a.md', other));
   });
 });
 

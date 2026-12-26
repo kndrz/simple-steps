@@ -6,7 +6,7 @@ check:
     answers:
       - text: An alarm for 8 in the evening.
         right: true
-        why: The phone rings on time, even when you are busy.
+        why: The phone rings on time. To make it ring every evening, choose all the days of the week.
       - text: A note on a piece of paper.
         why: A note does not ring by itself. An alarm reminds you on time.
       - text: I will try to remember.

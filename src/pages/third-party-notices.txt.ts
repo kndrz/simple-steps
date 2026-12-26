@@ -1,8 +1,9 @@
 /**
  * /third-party-notices.txt: licence texts of the parts of this website made by others.
- * The built pages contain Lucide icons (inlined SVG), Radix colour values and the font files,
- * and their licences ask for the notice to travel with every copy. Texts are read from the
- * installed packages at build time, so they always match the versions in package.json.
+ * The built pages contain Lucide icons (inlined SVG), Radix colour values, the font files and uqr
+ * (the QR code maker, in the progress card's script), and their licences ask for the notice to
+ * travel with every copy. Texts are read from the installed packages at build time, so they always
+ * match the versions in package.json.
  */
 import { readFileSync } from 'node:fs';
 import type { APIRoute } from 'astro';
@@ -25,6 +26,11 @@ const parts = [
     name: `Atkinson Hyperlegible Next (font, @fontsource-variable/atkinson-hyperlegible-next ${version('@fontsource-variable/atkinson-hyperlegible-next')})`,
     url: 'https://www.brailleinstitute.org/freefont/',
     text: read('node_modules/@fontsource-variable/atkinson-hyperlegible-next/LICENSE'),
+  },
+  {
+    name: `uqr ${version('uqr')} (QR codes)`,
+    url: 'https://github.com/unjs/uqr',
+    text: read('node_modules/uqr/LICENSE'),
   },
 ];
 

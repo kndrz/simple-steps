@@ -40,7 +40,7 @@
 # signs (a triangle, a letter A), not as logos.
 id: 34-install-app
 status: published
-translatedFrom: {lang: lt, source: "9819de31e7c3", practice: "6708bee19145"}
+translatedFrom: {lang: lt, source: "21952a1409ed", practice: "6708bee19145"}
 order: 125
 group: device
 reviewed: 2026-12-24
@@ -56,7 +56,7 @@ short:
   - Press the magnifying glass and type the name of the app.
   - Check the name and the maker. The first line is often an ad.
   - Press **Install**, on an iPhone **Get**. Wait, then open the app.
-  - Get apps from the store, not from a link in a message.
+  - Get apps from the store, not from a link in a message. A caller tells you to install one? Hang up.
 explain:
   diagram: flow
   parts: [store, {show: package, look: amber}, smartphone]
@@ -64,7 +64,7 @@ explain:
   lines:
     - The app store is like a shopping centre, only on your phone.
     - You find the shelf, take what you need and carry it home, to your phone.
-    - Free apps cost nothing.
+    - Installing a free app costs nothing. But some then offer a paid subscription.
     - No longer need it? Throw it out. You can take it again later.
 steps:
   - title: Which one is real?
@@ -113,7 +113,7 @@ steps:
       src: media/shared/apps/page-android.svg
       alt: 'The page of an app in the store on an Android phone. Enlarged on the right: 1, under the name Wikipedia the maker, Wikimedia Foundation, is ringed. 2, the wide dark button is ringed.'
       marked: [Install]
-    tip: The page of the real app shows millions of downloads. Do you see a price in place of **Install**? The app costs money. Wikipedia is free and has no ads.
+    tip: Wikipedia's page shows millions of downloads. Do you see a price in place of **Install**? The app costs money. Wikipedia is free and has no ads.
   - title: Check it and install it
     kind: do
     only: [iphone]
@@ -148,10 +148,11 @@ steps:
   - title: Now the app you need
     kind: do
     away: true
-    text: Search for an app you need, for example your bank, the weather or bus tickets. Skip the ad (1). Open the line with the exact name (2), check the maker and install it.
+    text: Search for an app you need, for example your bank's. Skip the ad (1), open the line with the exact name (2), check the maker and install.
     image:
       src: media/shared/apps/results.svg
       alt: 'Search results in the store on a phone. Enlarged on the right: 1, a dark ad label in the first line. 2, the second line is ringed.'
-    tip: The maker must be the company or the office whose app you are looking for, your bank for example.
+    tip: The maker must be the company or the office whose app you are looking for, your bank for example. The app offers “3 days free” and asks you to confirm? Later it takes the money by itself. Close that window with the cross.
+    warning: 'A caller tells you to install an app? Hang up: that is how scammers take over a phone.'
 ---
 You install an app for your bank, the weather or bus tickets in exactly the same way.

@@ -129,6 +129,26 @@ describe('dev/CI image', () => {
   });
 
   // Finding 18 of the 2026-12-20 review: REUSE and zizmor ran on the bare runner through pipx.
+  it('the Gate job asks for every job above it, and CI looks for known vulnerabilities', () => {
+    const [gate] = steps('.github/workflows/ci.yml', 'gate');
+    const above: string[] = parse(read('.github/workflows/ci.yml')).jobs.gate.needs;
+    expect(gate?.run).toBe(above.map((job) => `test "$${job.toUpperCase()}" = success`).join(' && '));
+    for (const job of above) expect(gate?.env?.[job.toUpperCase()]?.replace(/\s/g, ''), job).toBe(`\${{needs.${job}.result}}`);
+    const runs = steps('.github/workflows/ci.yml', 'rest').map((s) => s.run ?? '');
+    expect(runs).toContain('scripts/in-container.sh npm audit --audit-level=high');
+  });
+
+  it('every dependency has an exact version, and no package runs an install script', () => {
+    const versions = Object.entries<string>({ ...pkg.dependencies, ...pkg.devDependencies });
+    expect(versions.filter(([, version]) => !/^\d/.test(version))).toEqual([]);
+    expect(read('.npmrc')).toMatch(/^ignore-scripts=true$/m);
+  });
+
+  it('a forgotten test.only stops the browser tests in CI', () => {
+    for (const file of ['playwright.config.ts', 'playwright.devices.config.ts', 'playwright.sync.config.ts'])
+      expect(read(`tests/config/${file}`), file).toMatch(/^ {2}forbidOnly: !!process\.env\.CI,$/m);
+  });
+
   it('no check runs beside the image: no pip, pipx, uv or python step on the runner', () => {
     for (const file of ['.github/workflows/ci.yml', '.github/workflows/deploy.yml']) {
       for (const job of Object.values(parse(read(file)).jobs) as { steps?: Step[] }[]) {

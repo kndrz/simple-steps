@@ -1,6 +1,8 @@
 /** Every command-line tool in scripts/ (*.ts) answers --help with how to use it, and exit code 0. */
 import { execFileSync } from 'node:child_process';
-import { readdirSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { usage } from '../../scripts/lib/cli';
@@ -18,5 +20,28 @@ describe('scripts/*.ts --help', () => {
       const out = execFileSync(process.execPath, [`scripts/${file}`, flag], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
       expect(out.trim()).toBe(expected);
     }
+  });
+});
+
+describe('isMain: a script that was started does its work', () => {
+  it('in a folder with a space and an accented letter, and through a link to it; not when it is imported', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'mano žingsniai '));
+    try {
+      const lib = JSON.stringify(pathToFileURL('scripts/lib/cli.ts').href);
+      writeFileSync(join(dir, 'tool.ts'), `import { isMain } from ${lib};\nif (isMain(import.meta.url)) console.log('ran');\n`);
+      writeFileSync(join(dir, 'other.ts'), `import './tool.ts';\nconsole.log('imported');\n`);
+      symlinkSync(join(dir, 'tool.ts'), join(dir, 'link.ts'));
+      const run = (file: string) => execFileSync(process.execPath, [join(dir, file)], { encoding: 'utf8', stdio: 'pipe' }).trim();
+      expect(run('tool.ts')).toBe('ran');
+      expect(run('link.ts')).toBe('ran');
+      expect(run('other.ts')).toBe('imported');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('every script asks it this way', () => {
+    const scripts = readdirSync('scripts', { recursive: true, encoding: 'utf8' }).filter((f) => /\.(ts|mjs)$/.test(f));
+    expect(scripts.filter((f) => /import\.meta\.url\s*===/.test(readFileSync(join('scripts', f), 'utf8')))).toEqual([]);
   });
 });

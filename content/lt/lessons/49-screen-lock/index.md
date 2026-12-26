@@ -31,6 +31,7 @@ short:
   - „Android“ telefone atidarykite **Nustatymai**, paieškoje parašykite „ekrano užraktas“ ir pasirinkite **PIN kodas**.
   - „iPhone“ telefone atidarykite **Nustatymai**, **„Face ID“ ir prieigos kodas**, tada **Įjungti prieigos kodą**.
   - Įrašykite 6 skaitmenis, kuriuos atsiminsite, ir pakartokite, kai telefonas paprašys.
+  - Paklaus, ką rodyti užrakintame ekrane? Pasirinkite slėpti pranešimų turinį.
   - Kodą užsirašykite ir laikykite namuose, ne prie telefono.
 steps:
   - title: Koks kodas tinka
@@ -67,7 +68,7 @@ steps:
       src: media/shared/lock/lock-pin-android.svg
       alt: 'Du telefonai. 1 – užrakto būdų sąraše apibrėžta eilutė su skaičiais 123. 2 – kitame ekrane apibrėžti šeši taškai virš skaičių mygtukų. 3 – apibrėžtas mėlynas mygtukas apačioje dešinėje.'
       marked: [PIN kodas]
-    tip: Paklaus, ką rodyti užrakintame ekrane? Pasirinkite bet kurį atsakymą. Lapelį su kodu laikykite namuose, ne prie telefono.
+    tip: Paklaus, ką rodyti užrakintame ekrane? Pasirinkite slėpti pranešimų turinį – kitaip radęs telefoną žmogus perskaitys ir SMS kodus. Lapelį su kodu laikykite namuose, ne prie telefono.
   - title: Įjunkite prieigos kodą
     kind: do
     only: [iphone]
@@ -92,3 +93,5 @@ steps:
     tip: Lapelį su kodu laikykite namuose, ne prie telefono. „Apple“ paskyros slaptažodžio nežinote? Spauskite „Atšaukti“ – kodą jau įrašėte.
 ---
 Užrakintas telefonas prašo kodo kiekvieną kartą, kai jį įjungiate ar pažadinate. Kodo niekam nesakykite.
+
+Žinučių tekstą užrakintame ekrane paslėpsite ir vėliau: [Paslėpkite žinutes ir kodus užrakintame ekrane](lesson:191-lock-screen-previews).

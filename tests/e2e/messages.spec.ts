@@ -8,7 +8,20 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { builtPages, scrollsSideways } from './helpers';
-import { cutOff, feedback, feedbackText, holdFinger, input, part, ready, says, type TaskData, taskNow, tasksOf } from './practice-helpers';
+import {
+  cutOff,
+  feedback,
+  feedbackText,
+  holdFinger,
+  input,
+  part,
+  press,
+  ready,
+  says,
+  type TaskData,
+  taskNow,
+  tasksOf,
+} from './practice-helpers';
 
 const pages = builtPages().filter(
   (p) => /(^|\/)lessons\/[^/]+\/\d+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('try-screen-messages'),
@@ -38,17 +51,17 @@ for (const path of pages) {
         const target = task.target[0]!;
         if (task.do === 'tap' && task.hold) {
           if (!copied) copied = await messageText(page, target).catch(() => '');
-          await part(page, target).tap();
+          await press(part(page, target));
           await expect.poll(() => feedbackText(page), `task ${i + 1}: a short tap`).toBe(await says(page, `hold-${i}`));
           await holdFinger(page, part(page, target));
         } else if (task.do === 'tap') {
           // Right after a finger held a part: this press is its own, not that finger's.
-          await part(page, target).tap();
+          await press(part(page, target));
         } else {
           await input(page).fill(task.accept[0]!);
           // The box on the screen shows the words as they are typed.
           await expect(part(page, target)).toContainText(task.accept[0]!);
-          await page.locator('form[data-try-type] button[type="submit"]').tap();
+          await press(page.locator('form[data-try-type] button[type="submit"]'));
         }
         await expect(feedback(page), `task ${i + 1}: right`).toContainText(await says(page, `right-${i}`));
         expect(await scrollsSideways(page), `task ${i + 1}`).toBe(false);

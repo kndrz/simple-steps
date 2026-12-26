@@ -147,7 +147,9 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
           </section>
         )
       }
-      <p class="lead">{t('player.lessonDoneText')}</p>
+      {/* "Saved" only where it is so: not without JavaScript (pages.css), nor in a browser that keeps nothing (the script). */}
+      <p class="lead" data-saved>{t('player.lessonDoneText')}</p>
+      <p class="lead" data-not-saved hidden>{t('progress.notKept')}</p>
       <p class="card-link">
         <a class="button button-secondary" href={localeHref(lang, 'card')} data-card-link>
           <Printer class="icon" />
@@ -186,6 +188,10 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
     const facts = pageData<LessonFacts>('lesson-facts');
     // The end reached: noted, except in a tab that loaded again by itself (src/lib/progress/local.ts › held).
     progressStore().markLessonFinished(lesson);
+    // A browser that keeps nothing: the ticks of the steps before are gone, so no count of them and no way back to one.
+    const kept = progressStore().isKept();
+    $('[data-saved]').hidden = !kept || progressStore().isHeld();
+    $('[data-not-saved]').hidden = kept;
     const title = $('[data-done-title]');
     const left = $('[data-done-left]');
     const count = $('[data-done-count]');
@@ -243,7 +249,7 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
       if (said && said !== title.textContent) document.title = document.title.replace(said, title.textContent);
       const can = document.querySelector<HTMLElement>('[data-can-now]');
       if (can) can.hidden = !finished;
-      left.hidden = finished;
+      left.hidden = finished || !kept;
       count.hidden = status.toDo === 0;
       count.textContent = fmt(count.dataset.text ?? '', { n: status.ticked, total: status.toDo });
       const missed = finished ? undefined : missedTask(p, facts, view);

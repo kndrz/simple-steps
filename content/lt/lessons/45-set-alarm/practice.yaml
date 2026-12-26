@@ -6,7 +6,7 @@ check:
     answers:
       - text: Žadintuvas 20 valandai.
         right: true
-        why: Telefonas suskambės laiku, net jei būsite užsiėmę.
+        why: Telefonas suskambės laiku. Kad skambėtų kas vakarą, pažymėkite visas savaitės dienas.
       - text: Užrašas ant lapelio.
         why: Lapelis pats nesuskamba. Žadintuvas primins laiku.
       - text: Stengsiuosi prisiminti.
