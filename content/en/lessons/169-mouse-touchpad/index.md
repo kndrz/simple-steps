@@ -23,7 +23,7 @@
 # cross and the mouse wheel; a window of folders with the pointer (for the question).
 id: 169-mouse-touchpad
 status: published
-translatedFrom: {lang: lt, source: "bc6c07a15e9e", practice: "76de5ec272ca"}
+translatedFrom: {lang: lt, source: "24ddfcfa3843", practice: "76de5ec272ca"}
 order: 409
 group: device
 reviewed: 2026-12-26
@@ -58,28 +58,30 @@ steps:
   - title: Double-click a word
     kind: do
     away: none
-    text: Put the mouse pointer on the word **mouse** (1). Quickly click the left button twice (2), and the word is selected. Click next to it, and the selection goes.
+    text: Move the pointer with the mouse, or a finger on the touchpad. Put it on any word here, such as **mouse** (1). Quickly click the left button twice (2), or press the touchpad twice, and the word is selected.
     image:
       src: media/shared/mouse/mouse-double.svg
       alt: 'A window with lines of text, and a mouse. 1, a word selected in blue is outlined, the pointer on it. 2, the left mouse button is outlined, with two short arcs beside it.'
       marked: [mouse]
-    tip: On a touchpad, press its lower part twice, quickly, with one finger. Not selected? Click faster, and keep the mouse still between the clicks.
+    tip: Not selected? Click faster, and keep the pointer still between the clicks. Click next to the word, and the selection goes.
   - title: Click with the right button
     kind: do
     away: none
-    text: Click this sentence with the right mouse button (1). A menu opens (2). Don’t choose anything in it; press “Esc” (3), and the menu closes.
+    text: Click this sentence with the right mouse button (1), or press the touchpad with two fingers at once. A menu opens (2). Don’t choose anything in it; press “Esc” (3), and the menu closes.
     image:
       src: media/shared/mouse/mouse-right.svg
       alt: 'A mouse, a window and a keyboard. 1, the right mouse button is outlined. 2, a menu that popped up in the window is outlined, the pointer at its corner. 3, the top left key of the keyboard is outlined.'
-    tip: A touchpad? Press it with two fingers at once. In a folder, the same menu lets you rename or delete a file, for example.
+    tip: No menu? Windows, press the lower-right corner of the touchpad. Mac, hold Control and click. Chromebook, hold Alt and click. In a folder, the same menu lets you rename or delete a file, for example.
   - title: Scroll a long page
     kind: do
-    text: Click the [**list of lessons**](tab:lessons); it opens in a new tab. Turn the mouse wheel (1), and the list scrolls. Then close that tab with its cross (2).
+    text: Click the [**list of lessons**](tab:lessons); it opens in a new tab. Turn the mouse wheel (1), or slide two fingers up or down the touchpad, and the list scrolls. Then close that tab with its cross (2).
     image:
       src: media/shared/mouse/mouse-scroll.svg
       alt: 'A browser window with two tabs and a long list, a mouse beside it. 1, the mouse wheel between the buttons is outlined, with arrows up and down beside it. 2, the cross on the second tab is outlined.'
       marked: [mouse wheel, cross]
       unmarked: {list of lessons: earlier}
-    tip: On a touchpad, slide two fingers up or down. A mouse with no wheel (Apple)? Slide one finger along it.
+    tip: A mouse with no wheel (Apple)? Slide one finger along it.
 ---
+Do this lesson on a computer; a phone has no mouse.
+
 One more move is dragging: press the button, keep it down and move the mouse. That’s how you select text (lesson 25) and move files.
