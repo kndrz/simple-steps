@@ -1,7 +1,7 @@
 ---
 id: 145-cv-with-ai
 status: published
-translatedFrom: {lang: lt, source: "41cfebb3b6a6", practice: "e582758592d6"}
+translatedFrom: {lang: lt, source: "bae3bdf92dd1", practice: "e582758592d6"}
 order: 385
 group: work
 reviewed: 2026-12-26
@@ -80,9 +80,10 @@ steps:
       src: media/shared/chatgpt/paste-devices.svg
       alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
       marked: [Paste, Ctrl, V]
-    tip: 'On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).'
+    tip: 'On a phone, hold your finger on the box: a small menu appears, press **Paste** there. On a computer, click the box, then hold Ctrl (on a Mac, Cmd) and press V.'
   - title: Your CV, without your ID number or address
     kind: do
+    only: [android, iphone]
     text: |
       In the same chat, in the box (1), write your jobs, years and skills. Leave out your name, phone, address, date of birth and ID number. Add: “Write a short CV. Add nothing.” Press the arrow (2).
     image:
@@ -90,14 +91,35 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first answer, 1 marks a request typed in the box and not sent yet, 2 the round button with the arrow.'
       marked: [arrow]
     tip: A few lines are enough, as in the example – the years, the place and what you did.
+  - title: Your CV, without your ID number or address
+    kind: do
+    only: [windows, mac, chromebook]
+    text: |
+      In the same chat, in the box (1), write your jobs, years and skills. Leave out your name, phone, address, date of birth and ID number. Add: “Write a short CV. Add nothing.” Press the arrow (2).
+    image:
+      src: media/shared/chatgpt/shorter.svg
+      alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. Under the first answer, 1 marks a request typed in the box and not sent yet, 2 the round button with the arrow.'
+      marked: [arrow]
+    tip: A few lines are enough, as in the example – the years, the place and what you did.
   - title: Copy it and finish it
     kind: do
+    only: [android, iphone]
     away: true
     text: |
       Under the answer, press the two sheets and paste the text into a document or an email. There, read every line and delete anything you did not do. Then add your name and phone number.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: a row of small signs under the answer. The first one, two sheets, is ringed.'
+    tip: Rather fix it in the chat? Tell AI what to delete, for example “Delete the line about the team”. Then copy the new answer. Applying for another job? Paste the job ad and ask AI to fit the CV to it, adding nothing.
+  - title: Copy it and finish it
+    kind: do
+    only: [windows, mac, chromebook]
+    away: true
+    text: |
+      Under the answer, press the two sheets and paste the text into a document or an email. There, read every line and delete anything you did not do. Then add your name and phone number.
+    image:
+      src: media/shared/chatgpt/copy.svg
+      alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. A row of small signs under the answer. The first one, two sheets, is ringed.'
     tip: Rather fix it in the chat? Tell AI what to delete, for example “Delete the line about the team”. Then copy the new answer. Applying for another job? Paste the job ad and ask AI to fit the CV to it, adding nothing.
 ---
 You know what work you did. AI turns your notes into a clear text.
