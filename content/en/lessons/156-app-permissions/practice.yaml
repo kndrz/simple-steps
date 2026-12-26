@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 156 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner checks permissions on the real phone.
+check:
+  - question: A new flashlight app asks to use the microphone. What do you do?
+    answers:
+      - text: I allow it; otherwise it won’t work.
+        why: Light needs no microphone. Don’t allow it.
+      - text: I don’t allow it.
+        right: true
+        why: The flashlight works without the microphone. If it keeps asking, delete the app.
+      - text: I allow it and will check later.
+        why: You may forget later. Better not to allow it right away.
+  - question: A maps app asks for your location. What do you choose?
+    answers:
+      - text: Only while using the app.
+        right: true
+        why: It shows the way, and when you’re not using it, it doesn’t know where you are.
+      - text: Always, even when I’m not using it.
+        why: No need. While using the app is enough.
+      - text: Never; my location is a secret.
+        why: Then the map can’t show where you are. Allow it while using the app.
+  - question: You turned a permission off, and later the app needs it. What happens?
+    answers:
+      - text: The app breaks the phone.
+        why: No. It simply can’t use what you didn’t allow.
+      - text: It asks again.
+        right: true
+        why: Then you decide again.
+      - text: The phone deletes it.
+        why: No. The app stays, just without that permission.

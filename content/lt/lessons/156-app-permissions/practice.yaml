@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 156 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys leidimus tikrina tikrame telefone.
+check:
+  - question: Nauja žibintuvėlio programėlė klausia, ar leisti naudoti mikrofoną. Ką darote?
+    answers:
+      - text: Leidžiu – kitaip neveiks.
+        why: Šviesai mikrofono nereikia. Neleiskite.
+      - text: Neleidžiu.
+        right: true
+        why: Žibintuvėlis veiks ir be mikrofono. Jei prašo vis tiek, ištrinkite programėlę.
+      - text: Leidžiu, o vėliau pažiūrėsiu.
+        why: Vėliau galite pamiršti. Geriau neleisti iš karto.
+  - question: Žemėlapių programėlė prašo jūsų vietos. Ką pasirenkate?
+    answers:
+      - text: Tik naudojant programą.
+        right: true
+        why: Kelią rodys, o kai jos nenaudojate, vietos nežinos.
+      - text: Visada, net kai jos nenaudoju.
+        why: To nereikia. Užtenka leisti naudojant programą.
+      - text: Niekada – vieta yra paslaptis.
+        why: Tada žemėlapis neparodys, kur esate. Leiskite naudojant programą.
+  - question: Išjungėte leidimą, o programėlei jo vėliau prireikė. Kas nutiks?
+    answers:
+      - text: Programėlė sugadins telefoną.
+        why: Ne. Ji tiesiog negalės naudoti to, ko neleidote.
+      - text: Ji paklaus dar kartą.
+        right: true
+        why: Tada nuspręsite iš naujo.
+      - text: Telefonas ją ištrins.
+        why: Ne. Programėlė liks, tik be to leidimo.
