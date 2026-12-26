@@ -2,7 +2,7 @@
 id: 03-passwords
 status: published
 unverified: "step 3 follows Google's help page (answer 41078, read 2026-12-20): nobody saw the password page and its Change Password button signed in. Signed out, step 3's address opens Google's sign-in page (read 2026-12-24)"
-translatedFrom: {lang: lt, source: "c3e1aa6540f0", practice: "f09fa310e568"}
+translatedFrom: {lang: lt, source: "c3e1aa6540f0", practice: "f89caa485830"}
 order: 3
 group: safe
 reviewed: 2026-12-24
