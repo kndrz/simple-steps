@@ -8,7 +8,7 @@ check:
         why: Kompiuteris naudosis telefono internetu.
       - text: Laukiu, kol grįšiu į miestą.
         why: Nebūtina. Telefonas gali pasidalyti internetu.
-      - text: Jungiuosi prie kaimyno „Wi-Fi“ be slaptažodžio.
+      - text: Prisijungiu prie kaimyno „Wi-Fi“, kuriam nereikia slaptažodžio.
         why: Svetimas atviras tinklas dokumentams nesaugus. Įjunkite saitavietę.
   - question: Kompiuteris prašo slaptažodžio telefono tinklui. Kur jį rasti?
     answers:

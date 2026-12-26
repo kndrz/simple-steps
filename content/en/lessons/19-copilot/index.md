@@ -102,11 +102,11 @@ steps:
       src: media/shared/copilot/send.svg
       alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
       marked: [arrow]
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). What AI added by itself, keep only if it is true.'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then press Ctrl and V (on a Mac, Cmd and V). What AI added by itself, keep only if it is true.'
   - title: Now your ad
     kind: do
     text: |
-      In the same chat, write what you are selling: the item, its state, the price and the town. Delete what you did not say.
+      In the same chat, write what you are selling: the item, its condition, the price and the town. Delete what you did not say.
     image:
       src: media/shared/copilot/send.svg
       alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
