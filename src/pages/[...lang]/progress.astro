@@ -9,12 +9,7 @@
  * is "Reached the end" (src/lib/progress/state.ts).
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
-import Flag from '@lucide/astro/icons/flag';
-import CircleCheck from '@lucide/astro/icons/circle-check';
-import CircleDashed from '@lucide/astro/icons/circle-dashed';
-import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import Download from '@lucide/astro/icons/download';
-import Footprints from '@lucide/astro/icons/footprints';
 import Mail from '@lucide/astro/icons/mail';
 import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
 import Pointer from '@lucide/astro/icons/pointer';
@@ -22,10 +17,12 @@ import Printer from '@lucide/astro/icons/printer';
 import QrCode from '@lucide/astro/icons/qr-code';
 import ShieldCheck from '@lucide/astro/icons/shield-check';
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import ConfirmDelete from '../../components/ConfirmDelete.astro';
 import LookBack from '../../components/LookBack.astro';
 import PageData from '../../components/PageData.astro';
 import { loadConfig } from '../../lib/config';
+import { PROGRESS_ICONS } from '../../lib/icons';
 import { fill, hasCheck, lessonsFor } from '../../lib/content';
 import { makeT, stringsFor } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
@@ -52,7 +49,7 @@ const lists = [
   { group: 'new', title: t('progress.listNew') },
 ];
 ---
-<Base lang={lang} title={t('progress.title')} description={t('progress.intro')}>
+<Base lang={lang} title={t('progress.title')} description={t('progress.intro')} icons={PROGRESS_ICONS}>
   <h1>{t('progress.title')}</h1>
   <!-- The first thing under the title: back to the lesson under way (tests/e2e/progress.spec.ts). -->
   <div class="progress-continue" data-continue hidden>
@@ -89,11 +86,11 @@ const lists = [
                 >
                   <a href={localeHref(lang, 'lessons', l.slug)}>{fill(l.data.title, l.lang, l.source)}</a>
                   <span class="progress-state" lang={lang}>
-                    <CircleCheck class="icon" data-icon="done" />
-                    <Flag class="icon" data-icon="end" />
-                    <Footprints class="icon" data-icon="started" />
-                    <CircleQuestionMark class="icon" data-icon="questions" />
-                    <CircleDashed class="icon" data-icon="new" />
+                    <Icon name="circle-check" class="icon" data-icon="done" />
+                    <Icon name="flag" class="icon" data-icon="end" />
+                    <Icon name="footprints" class="icon" data-icon="started" />
+                    <Icon name="circle-question-mark" class="icon" data-icon="questions" />
+                    <Icon name="circle-dashed" class="icon" data-icon="new" />
                     <span>
                       <span data-state-text>{t('progress.notStarted')}</span>
                       <span class="progress-count" data-count-text hidden />
