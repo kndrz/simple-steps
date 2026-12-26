@@ -24,7 +24,6 @@ platforms: [windows, mac, chromebook]
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   short 1: the address of the country's tax filing site and how to sign in
-  step 1 open: the country's tax filing site
   short 2: what the site calls filling in the form
   short 4: what the submit button is called
   step 1 tip: the country's tax filing site and its ways to sign in

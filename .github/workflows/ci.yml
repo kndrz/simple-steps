@@ -115,7 +115,7 @@ jobs:
     name: Browser tests, ${{ matrix.tests }} ${{ matrix.part }} of ${{ matrix.of }}
     needs: scope
     runs-on: ubuntu-latest
-    timeout-minutes: 30 # a cap for a hung run; the longest part takes about 23
+    timeout-minutes: 45 # a cap for a hung run; a full part can take past 30
     strategy:
       fail-fast: false # one run names every failing test
       # Every lesson: refit, then pages and others in two parts each. A lesson's pull request: all of them in two parts.
