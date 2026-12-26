@@ -17,7 +17,7 @@ status: published
 order: 129
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "3cc077b03826", practice: "b994f2625031"}
+translatedFrom: {lang: lt, source: "625dfe2636f9", practice: "b994f2625031"}
 title: Phone stuck? Restart it
 summary: An app froze, the phone is slow or acting oddly? A restart usually clears it. Nothing gets deleted.
 minutes: 3
@@ -30,11 +30,13 @@ short:
   - A restart clears a lot of trouble. Your photos, messages and apps stay.
   - On Android, hold the side button (often with a volume button) and press **Restart**.
   - On an iPhone, hold the side button and a volume button. When the slider appears, let go of the buttons and drag the slider. Half a minute later, hold the side button.
-  - After the restart the phone asks for your code, so have it ready.
+  - After the restart the phone asks for its code, and sometimes for the SIM card's PIN. These are two different codes, so have both ready.
 steps:
   - title: Why bother
     kind: read
-    text: A phone sometimes gets stuck, just like a computer. A restart gives it a clean start. Your photos, messages and apps stay. Before you begin, remember your phone's code. You'll need it.
+    text: A phone sometimes gets stuck. A restart usually clears it, and your photos and messages stay. Remember your phone's code. You'll need it.
+    sensitive: false
+    warning: Asked for the SIM PIN? That's the SIM card's code, not the phone's. Three wrong tries lock it.
     image:
       src: media/shared/restart/restart-idea.svg
       alt: 'A stuck phone showing an hourglass, a round arrow, and the same phone with a clean Home screen.'

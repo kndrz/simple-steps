@@ -54,6 +54,8 @@ test('a lesson that asks for the device asks on the first screen of a phone, bef
   test.skip(!asks.length, 'no lesson asks for the device on its first page');
   await page.setViewportSize({ width: 360, height: 640 });
   const misses: string[] = [];
+  // Pages that are walked one by one: more of them than a test's own time is meant for.
+  test.setTimeout(30_000 + asks.length * 3_000);
   for (const p of asks) {
     await page.goto(p);
     const first = (await page.locator('[data-device-pick] a').first().boundingBox())!;

@@ -3,11 +3,22 @@
  * `npm run lessons:check` (every lesson, with hints) and the build (published lessons: errors stop it).
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
+import { Lexer, marked, type Token, type Tokens } from 'marked';
 import { goesAway, ownTabName, unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
 import { SITE_SCREENS } from './links.ts';
 import { isSensitive } from './stuck.ts';
 import { forwardKeys, PHONES } from './progress/devices.ts';
-import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLabel, openLink, openProblems, stepForWay } from './open-link.ts';
+import {
+  BROWSER_WAYS,
+  type BackWay,
+  type BrowserWay,
+  backFamily,
+  openLabel,
+  openLink,
+  openProblems,
+  showsHost,
+  stepForWay,
+} from './open-link.ts';
 import { aboutOtherApps, checkPicture, verdictMarks } from './picture-checks.ts';
 import { type Practice, type Screen, type Task, taskStates, traps, triesOf, variantTry } from './practice.ts';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
@@ -257,6 +268,15 @@ const wordPairs = (v: unknown): { word: string; plain?: string }[] =>
     return plain ? { word, plain } : { word };
   });
 
+/** meta.secretWords as written: an entry in capitals counts only in capitals (`PIN*`, not "pinch" or a map's pin). */
+const secretWordList = (v: unknown): string[] =>
+  typeof v === 'string'
+    ? v
+        .split(',')
+        .map((w) => w.trim())
+        .filter(Boolean)
+    : [];
+
 export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWords {
   const list = metaWordList;
   return {
@@ -271,7 +291,7 @@ export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWord
         return { host: host.toLowerCase().replace(/^www\./, ''), key, ...(more.length ? { more } : {}) };
       }),
     phone: list(meta?.phoneWords),
-    secret: list(meta?.secretWords),
+    secret: secretWordList(meta?.secretWords),
   };
 }
 
@@ -292,11 +312,22 @@ export function secretWordsIn(text: string, secret: readonly string[]): string[]
   return secret.filter((w) => w && wordPattern(w).test(text));
 }
 
+/**
+ * An entry of a meta word list as a pattern (docs/TRANSLATING.md): whole words, any case; a word
+ * ending in `*` is a stem, inside a phrase too (`kod* iš banko`: a Lithuanian noun changes its
+ * ending, the words after it stay); `**…**` only in bold; written in capitals, only in capitals
+ * (`PIN*`: "the PIN", never "pinch"; only meta.secretWords keeps capitals, metaWordList lowers the rest).
+ */
 const wordPattern = (w: string) => {
+  const flags = w !== w.toLocaleLowerCase() && w === w.toLocaleUpperCase() ? 'u' : 'iu';
   const bold = /^\*\*(.+)\*\*$/.exec(w);
-  if (bold) return new RegExp(`\\*\\*${escapeRegExp(bold[1] ?? '')}\\*\\*`, 'iu');
-  const stem = w.endsWith('*');
-  return new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(stem ? w.slice(0, -1) : w)}${stem ? '' : '(?![\\p{L}\\p{N}])'}`, 'iu');
+  if (bold) return new RegExp(`\\*\\*${escapeRegExp(bold[1] ?? '')}\\*\\*`, flags);
+  const words = w.split(' ');
+  // A stem before the phrase's last word takes the rest of its word; the last one needs nothing.
+  const part = (word: string, i: number) =>
+    word.endsWith('*') ? `${escapeRegExp(word.slice(0, -1))}${i < words.length - 1 ? '[\\p{L}\\p{N}]*' : ''}` : escapeRegExp(word);
+  const body = words.map(part).join(' ');
+  return new RegExp(`(?<![\\p{L}\\p{N}])${body}${w.endsWith('*') ? '' : '(?![\\p{L}\\p{N}])'}`, flags);
 };
 
 /**
@@ -419,26 +450,49 @@ export function numberRefs(text: string): { pointed: number[]; listed: number[] 
   return { pointed: tidy(pointed), listed: tidy(listed) };
 }
 
-/** Links a lesson may contain: web addresses, email, phone, and the site's own lessons and pages. */
+/** A written link, for its words (`sentences`): `[words](target)`. Where links go: `linksIn`. */
 const LINK = /\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
 /** Allowed ways out of the site: https only (no plain http), email and phone. */
 const EXTERNAL = /^(https:\/\/|mailto:|tel:)/i;
-/** Bare web addresses Markdown turns into links on its own. */
-const AUTOLINK = /(?:^|[\s(])((?:https?:\/\/|www\.)[^\s<>)]+)/gi;
-/** A raw HTML tag or comment (the build shows it as text; lessons are Markdown only). */
-const RAW_HTML = /<\/?[a-z][\w-]*(?:\s[^<>]*)?\/?>|<!--|<![a-z]/i;
+/** What a browser could take for a tag or a comment (the build shows it as text; lessons are Markdown only). */
+const RAW_HTML = /<[a-z/!?][^\s<>]*(?:[^<>]*>)?/i;
 
-/** Every Markdown link target in a text (bare `https://…` / `www.…` addresses included). */
+/**
+ * The pieces of a Markdown text, read by the reader that builds the page (marked, src/lib/markdown.ts):
+ * patterns of our own missed shapes it makes links of (`**https://…**`, `<https://…>`, `[a [b]](…)`,
+ * `[x][r]`). Read as a block and as one line, since a field is rendered either way: four spaces in
+ * front are code in a block, not in a line.
+ */
+function eachPiece(markdown: string, see: (piece: Token) => void): void {
+  if (!/[<[@]|:\/\/|www\./i.test(markdown)) return; // no link and no tag starts without one of these
+  const text = markdown.replace(/\{\{\s*([^{}]*?)\s*\}\}/g, '{{$1}}'); // `[x]({{ site.url }})` is a link once filled
+  marked.walkTokens([...marked.lexer(text), ...Lexer.lexInline(text)], see);
+}
+
+/** Every link and picture of a text: where it goes and its words. A bare email address is text with a Copy key, no link. */
+function linksIn(markdown: string): { target: string; words: string }[] {
+  const found = new Map<string, { target: string; words: string }>();
+  eachPiece(markdown, (piece) => {
+    if (piece.type !== 'link' && piece.type !== 'image') return;
+    const { href: target, text: words, raw } = piece as Tokens.Link | Tokens.Image;
+    if (target && !(raw === words && /^mailto:/i.test(target))) found.set(`${target}\n${words}`, { target, words });
+  });
+  return [...found.values()];
+}
+
+/** Every link target in a Markdown text (bare `https://…` / `www.…` addresses included). */
 export function linkTargets(markdown: string): string[] {
-  const links = [...markdown.matchAll(LINK)].map((m) => m[1] ?? '');
-  const bare = [...markdown.replace(LINK, ' ').matchAll(AUTOLINK)].map((m) => m[1] ?? '');
-  return [...links, ...bare].filter(Boolean);
+  return [...new Set(linksIn(markdown).map((l) => l.target))];
 }
 
 /** The first raw HTML tag in a Markdown text (outside `code`), or undefined. */
 export function rawHtml(markdown: string): string | undefined {
-  const withoutCode = markdown.replace(/`[^`]*`/g, '');
-  return withoutCode.match(RAW_HTML)?.[0];
+  let tag: string | undefined;
+  eachPiece(markdown, (piece) => {
+    if (piece.type === 'html') tag ??= piece.raw.trim();
+    else if (piece.type === 'text' && !('tokens' in piece && piece.tokens)) tag ??= piece.raw.match(RAW_HTML)?.[0];
+  });
+  return tag;
 }
 
 /**
@@ -493,15 +547,52 @@ export function placeText(
 export function externalHosts(markdown: string): string[] {
   const hosts = new Set<string>();
   for (const target of linkTargets(markdown)) {
-    const url = target.startsWith('www.') ? `https://${target}` : target;
-    if (!/^https?:\/\//i.test(url)) continue;
-    try {
-      hosts.add(new URL(url).host.toLowerCase());
-    } catch {
-      // a broken address is reported by the link rule
-    }
+    // `//host` and `/\host` open another site too (the link rule refuses them).
+    const url = /^[/\\]{2}/.test(target) ? `https:${target}` : target;
+    if (/^https?:/i.test(url) && URL.canParse(url)) hosts.add(new URL(url).host);
   }
   return [...hosts];
+}
+
+/** What the link rule asks of the site: does the lesson, its step or the page exist? */
+type LinkContext = Pick<CheckContext, 'lessonExists' | 'lessonSteps' | 'pageExists'>;
+
+/**
+ * What is wrong with the links of a text (rule link), one line each: an outside link is whole, https,
+ * and never names one site while it opens another; the site's own lessons, pages and screens are
+ * written so the link works in every fork and language.
+ */
+export function linkProblems(markdown: string, lang: string, ctx: LinkContext): string[] {
+  return linksIn(markdown).flatMap((link) => linkProblem(link, lang, ctx) ?? []);
+}
+
+function linkProblem({ target, words }: { target: string; words: string }, lang: string, ctx: LinkContext): string | undefined {
+  // marked writes http:// before a bare www.… address.
+  if (/^http:\/\//i.test(target)) return `${target}: write outside links in full with https:// (never plain http)`;
+  if (/^https:\/\//i.test(target)) {
+    const url = URL.canParse(target) ? new URL(target) : undefined;
+    if (!url || url.username || url.password || url.port) return `${target}: not a valid web address (no user name, no port)`;
+    const other = webAddresses(words.toLowerCase()).find((address) => !showsHost(address, url.hostname));
+    return other && `${target}: the link says ${other} but opens ${url.hostname}: name the site it opens`;
+  }
+  if (EXTERNAL.test(target) || target.startsWith('{{') || target.startsWith('#')) return undefined;
+  const lesson = target.match(/^lesson:([^/#]+)(?:\/(\d+))?$/);
+  if (lesson?.[1]) {
+    const [, id, step] = lesson;
+    if (!ctx.lessonExists(lang, id)) return `${target}: there is no lesson "${id}"`;
+    // Its step, numbered as the player numbers them: past the last one the link leads to no page.
+    const total = step === undefined ? undefined : ctx.lessonSteps?.(lang, id);
+    if (total === undefined || (Number(step) >= 1 && Number(step) <= total)) return undefined;
+    return `${target}: lesson "${id}" has steps 1 to ${total}, so there is no step ${Number(step)}`;
+  }
+  const screen = target.match(/^tab:([a-z0-9-]+)$/)?.[1];
+  if (screen) {
+    if ((SITE_SCREENS as readonly string[]).includes(screen)) return undefined;
+    return `${target}: tab: opens one of the site's own screens in a new tab: ${SITE_SCREENS.join(', ')}`;
+  }
+  const pageSlug = target.match(/^page:([a-z0-9-]+)$/)?.[1];
+  if (pageSlug) return ctx.pageExists(lang, pageSlug) ? undefined : `${target}: there is no page "${pageSlug}"`;
+  return `${target}: link to the site's own lessons as lesson:<id> (or lesson:<id>/<step>), pages as page:<slug> and its screens in a new tab as tab:<screen>, so the link works in every fork and language`;
 }
 
 /** Sentences of a Markdown text (rough: split at . ! ? … followed by a space or a line end). */
@@ -826,7 +917,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     }
     const tag = rawHtml(value);
     if (tag) add('error', 'html', where, `raw HTML "${clip(tag)}": lessons are Markdown only (the site would show it as text)`);
-    for (const target of linkTargets(value)) checkLink(where, target);
+    for (const message of linkProblems(value, lang, ctx)) add('error', 'link', where, message);
     if (kind === 'block') {
       for (const s of sentences(value)) {
         const n = wordCount(s);
@@ -835,49 +926,6 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
         }
       }
     }
-  };
-
-  const checkLink = (where: string, target: string) => {
-    if (/^(http:\/\/|www\.)/i.test(target)) {
-      add('error', 'link', where, `${target}: write outside links in full with https:// (never plain http)`);
-      return;
-    }
-    if (/^https:\/\//i.test(target)) {
-      if (!URL.canParse(target)) add('error', 'link', where, `${target}: not a valid web address`);
-      return;
-    }
-    if (EXTERNAL.test(target) || target.startsWith('{{') || target.startsWith('#')) return;
-    const lessonLink = target.match(/^lesson:([^/#]+)(?:\/(\d+))?$/);
-    const lessonId = lessonLink?.[1];
-    if (lessonId) {
-      if (!ctx.lessonExists(lang, lessonId)) add('error', 'link', where, `${target}: there is no lesson "${lessonId}"`);
-      else if (lessonLink[2] !== undefined) {
-        // Its step, numbered as the player numbers them: past the last one the link leads to no page.
-        const n = Number(lessonLink[2]);
-        const total = ctx.lessonSteps?.(lang, lessonId);
-        if (total !== undefined && (n < 1 || n > total))
-          add('error', 'link', where, `${target}: lesson "${lessonId}" has steps 1 to ${total}, so there is no step ${n}`);
-      }
-      return;
-    }
-    const screen = target.match(/^tab:([a-z0-9-]+)$/)?.[1];
-    if (screen) {
-      if (!(SITE_SCREENS as readonly string[]).includes(screen)) {
-        add('error', 'link', where, `${target}: tab: opens one of the site's own screens in a new tab: ${SITE_SCREENS.join(', ')}`);
-      }
-      return;
-    }
-    const pageSlug = target.match(/^page:([a-z0-9-]+)$/)?.[1];
-    if (pageSlug) {
-      if (!ctx.pageExists(lang, pageSlug)) add('error', 'link', where, `${target}: there is no page "${pageSlug}"`);
-      return;
-    }
-    add(
-      'error',
-      'link',
-      where,
-      `${target}: link to the site's own lessons as lesson:<id> (or lesson:<id>/<step>), pages as page:<slug> and its screens in a new tab as tab:<screen>, so the link works in every fork and language`,
-    );
   };
 
   // "Explain it simply": the drawing exists (a diagram is drawn from its parts), its description and
@@ -1773,11 +1821,12 @@ const STAY_SAFE_TRACK = 'safe';
 
 /**
  * Rule `sensitive`: a step to do whose text names a secret (meta.secretWords: a password, a PIN, a
- * code to confirm with, a card) says whether the learner's screen holds one there. `sensitive:
- * true` (on the step or the lesson): "Stuck?" offers a person, never a screenshot for an AI app
- * (src/components/HelpPanel.astro). `sensitive: false` on the step: checked, its screen shows none
- * (the learner writes a password on paper). Its text, line 3, prompt and warning count (a warning
- * not to send the card's page stands on the step that shows it); a tip may name a secret freely.
+ * code to confirm with, a card or a bank, an app that lets a stranger in) says whether the
+ * learner's screen holds one there. `sensitive: true` (on the step or the lesson): "Stuck?"
+ * offers a person, never a screenshot for an AI app (src/components/HelpPanel.astro).
+ * `sensitive: false` on the step: checked, its screen shows none (the learner writes a password on
+ * paper). Its text, line 3, prompt and warning count (a warning not to send the card's page stands
+ * on the step that shows it); a tip may name a secret freely.
  */
 function checkSensitive(lesson: Lesson, secret: readonly string[], lang: string, add: Add) {
   if (!secret.length) return;
@@ -2860,8 +2909,10 @@ export function checkAcrossLanguages(
         );
       }
       if (mine.notes !== theirs.notes) {
+        // A warning stands only where a step can cost money, an account or a code (docs/LESSONS.md): one lost is an error.
+        const lost = Boolean(step.warning) !== Boolean((ref.lesson.steps[i] as Step).warning);
         add(
-          'warning',
+          lost ? 'error' : 'warning',
           `step ${i + 1} has ${mine.notes}, but ${ref.lang} has ${theirs.notes}: translate tips and warnings, do not add or drop them`,
         );
       }

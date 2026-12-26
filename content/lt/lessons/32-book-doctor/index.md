@@ -107,7 +107,7 @@ steps:
     text: Kalendoriuje pažymėta pirmoji laisva diena (1). Laikų sąrašą braukite į kairę (2) ir savo laiko eilutėje spauskite **Registruotis** (3).
     image:
       src: media/shared/services/doctor-time.svg
-      alt: 'Svetainė telefone: 1 – kalendoriuje pažymėta diena, 2 – pirštas braukia laikų sąrašą į kairę. Dešinėje padidintas pastumtas sąrašas: 3 – tamsus mygtukas antros eilutės gale.'
+      alt: 'Svetainės kalendorius ir laikų sąrašas iš arti: 1 – kalendoriuje pažymėta diena, 2 – pirštas braukia laikų sąrašą į kairę. Dešinėje – pastumtas sąrašas: 3 – tamsus mygtukas antros eilutės gale.'
       marked: [Registruotis]
     tip: Vizito dar nereikia? Nesiregistruokite ir grįžkite čia. Užregistruotą vizitą rasite ir atšauksite skiltyje „Planuojami vizitai“.
   - title: Tada – prisijungimas

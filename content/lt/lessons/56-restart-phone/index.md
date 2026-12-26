@@ -34,11 +34,13 @@ short:
   - Paleidimas iš naujo išsprendžia daugybę bėdų. Nuotraukos, žinutės ir programėlės lieka.
   - „Android“ telefone palaikykite šoninį mygtuką (dažnai kartu su garsumo mygtuku) ir paspauskite **Paleisti iš naujo**.
   - „iPhone“ telefone palaikykite šoninį ir garsumo mygtuką, o atsiradus slankikliui iškart atleiskite ir perbraukite jį. Po pusės minutės palaikykite šoninį mygtuką.
-  - Po paleidimo telefonas paprašys kodo – turėkite jį po ranka.
+  - Po paleidimo telefonas prašo savo kodo, o kartais ir SIM kortelės PIN. Tai du skirtingi kodai, tad turėkite abu.
 steps:
   - title: Kam to reikia
     kind: read
-    text: Telefonas kartais užstringa, kaip ir kompiuteris. Paleidus iš naujo jis pradeda nuo švaraus lapo. Nuotraukos, žinutės ir programėlės lieka. Prieš pradėdami prisiminkite telefono kodą – jo prireiks.
+    text: Telefonas kartais užstringa. Paleidus iš naujo dažniausiai praeina, o nuotraukos ir žinutės lieka. Prisiminkite telefono kodą – jo prireiks.
+    sensitive: false
+    warning: Prašo SIM PIN? Tai SIM kortelės kodas, ne telefono. Tris kartus suklydus, kortelė užsiblokuoja.
     image:
       src: media/shared/restart/restart-idea.svg
       alt: 'Užstrigęs telefonas su smėlio laikrodžiu, rodyklė ratu ir tas pats telefonas su švariu pagrindiniu ekranu.'

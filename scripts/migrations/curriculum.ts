@@ -21,6 +21,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { contentLangs, lessonFile, lessonIds, setFrontMatter, splitFrontMatter } from '../lib/lessons.ts';
+import { isMain } from '../lib/cli.ts';
 
 interface Tags {
   level: string;
@@ -56,7 +57,14 @@ export const UPSTREAM: Record<string, Tags> = {
     uses: ['take-photo', 'ask-ai'],
     platforms: ['android', 'iphone'],
   },
-  '07-family-message': { level: 'advanced', group: 'talk', 'ai-stage': 'create', teaches: ['ai-draft'], uses: ['copy-paste', 'ask-ai'] },
+  '07-family-message': {
+    level: 'advanced',
+    group: 'talk',
+    'ai-stage': 'create',
+    teaches: ['ai-draft'],
+    uses: ['copy-paste', 'ask-ai'],
+    platforms: everyDevice,
+  },
   '08-part-photo': {
     level: 'advanced',
     group: 'work',
@@ -97,7 +105,13 @@ export const UPSTREAM: Record<string, Tags> = {
     uses: ['copy-paste', 'ask-ai', 'spot-scam', 'screenshot'],
     platforms: everyDevice,
   },
-  '13-what-is-ai': { ...assistant, 'ai-stage': 'understand', teaches: ['ai-limits', 'ai-private-data'], uses: ['ask-ai'] },
+  '13-what-is-ai': {
+    ...assistant,
+    'ai-stage': 'understand',
+    teaches: ['ai-limits', 'ai-private-data'],
+    uses: ['ask-ai'],
+    platforms: everyDevice,
+  },
   '14-ai-agents': { level: 'advanced', group: 'ai', 'ai-stage': 'delegate', teaches: ['ai-agent'], uses: ['ask-ai', 'ai-limits'] },
   '15-choose-ai': { ...assistant, 'ai-stage': 'understand', teaches: ['choose-ai-app'] },
   '16-chatgpt': { ...assistant, teaches: appSkills, uses: ['email-address'] },
@@ -252,4 +266,4 @@ export function main() {
   console.log('Next: npm run lessons:check (fill in teaches: and uses: of your own lessons; docs/LESSONS.md)');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (isMain(import.meta.url)) main();

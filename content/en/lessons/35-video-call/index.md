@@ -31,7 +31,7 @@
 # The pictures are drawings without words, shared by all languages (media/shared/calls/, media/shared/phone/).
 id: 35-video-call
 status: published
-translatedFrom: {lang: lt, source: "b3789fdbb4c2", practice: "67b5cdb8f24a"}
+translatedFrom: {lang: lt, source: "035dd39936ba", practice: "67b5cdb8f24a"}
 order: 115
 group: talk
 reviewed: 2026-12-24
@@ -92,7 +92,7 @@ steps:
       When you have talked, press the red button with a handset (2).
     image:
       src: media/shared/calls/start-end.svg
-      alt: 'Two phones. 1, at the top of a chat, beside the name of the person, the video camera sign is ringed. 2, at the bottom of a video call, the red button with a handset is ringed.'
+      alt: 'Two phones. 1, at the top of a chat, beside the name of the person, the video camera sign, enlarged between the phones and ringed. 2, at the bottom of a video call, the red button with a handset is ringed.'
     tip: Nobody answers? Press the red button with a handset and try later. The person cannot see you? Press the camera sign. The camera may be off.
   - title: Show what you see
     kind: read

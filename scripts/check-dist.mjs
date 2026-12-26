@@ -10,11 +10,14 @@
  *  - every email address comes with its "Copy" key (no bare mailto: link, no address as plain text)
  *  - no lookbehind in a script the browser gets (Safari and iOS before 16.4 drop the whole file)
  *  - every icon drawn from the page's sprite (<use href="#…">) has its <symbol> there, once
+ *  - drawings (.svg) with shapes, words and colours only: opened by its own address, one is a document
+ *    without the pages' policy; and no file of a kind that could be one too
  */
 import { existsSync } from 'node:fs';
 import { loadConfigFile } from './lib/config.mjs';
 import {
   cspProblems,
+  drawingProblems,
   externalRequestsInHtml,
   externalUrlsInAsset,
   iconSpriteProblems,
@@ -24,6 +27,7 @@ import {
   mailtoWithoutCopyKey,
   plainEmailAddresses,
   scanDist,
+  strangeFiles,
   unlinkedMedia,
 } from './lib/scan.mjs';
 
@@ -68,6 +72,8 @@ const problems = [
   }),
   ...scanDist(dist, ['.js', '.css', '.mjs'], (text) => externalUrlsInAsset(text).map((u) => `external URL in asset ${u}`)),
   ...scanDist(dist, ['.js', '.mjs'], (text) => lookbehindsInScript(text).map(oldSafari)),
+  ...scanDist(dist, ['.svg'], drawingProblems),
+  ...strangeFiles(dist).map((f) => `${dist}/${f}: a kind of file this site does not publish (scripts/lib/scan.mjs › strangeFiles)`),
   // Only the media a page shows goes live (astro.config.ts › dropDisabledLocaleMedia).
   ...unlinkedMedia(dist).map((f) => `${dist}/${f}: published, but no page shows it (it may show another site's name)`),
 ];
@@ -77,5 +83,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  'check-dist: OK (no third-party requests, strict CSP, outside links in a new tab, emails with a Copy key, icons with their symbol, placeholders filled, lang + alt present, only media a page shows, no lookbehind in a script)',
+  'check-dist: OK (no third-party requests, strict CSP, outside links in a new tab, emails with a Copy key, icons with their symbol, placeholders filled, lang + alt present, only media a page shows, plain drawings, no lookbehind in a script)',
 );

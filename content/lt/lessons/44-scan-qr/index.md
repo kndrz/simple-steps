@@ -56,11 +56,13 @@ steps:
   - title: Perskaitykite adresą
     kind: do
     away: true
+    sensitive: false
     text: |
-      Vėl nukreipkite kamerą į kodą. Adresas nuorodoje (1) panašus į tos vietos pavadinimą? Paspauskite nuorodą. Ilgas ar keistas? Nespauskite.
+      Vėl nukreipkite kamerą į kodą. Perskaitykite adresą nuorodoje (1) raidė po raidės. Spauskite, tik jei jis tikrai tos vietos.
     image:
       src: media/shared/qr/qr-link.svg
       alt: 'Telefono kamera rodo QR kodą, po juo – nuoroda su gaublio ženklu ir adresu example.com. Dešinėje nuoroda padidinta ir apibrėžta (1).'
-    warning: 'Sukčiai gali užklijuoti savo kodą ant stovėjimo automato. Puslapis prašo kortelės? Nieko neįveskite: mokėkite automate arba oficialioje programėlėje.'
+    tip: Kodas ant stovėjimo automato? Mokėkite pačiame automate arba oficialioje programėlėje.
+    warning: Sukčiai užklijuoja ir savo kodus. Puslapis prašo kortelės duomenų ar slaptažodžio? Nieko neįveskite.
 ---
 Kitą kartą meniu, bilietą ar instrukciją atidarysite akimirksniu. Tik visada pirma perskaitykite adresą.

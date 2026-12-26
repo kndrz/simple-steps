@@ -57,6 +57,66 @@ describe('Markdown never passes raw HTML', () => {
   });
 });
 
+describe('Markdown: whatever a lesson types, only our own elements come out', () => {
+  /** The elements the renderer writes itself; a browser takes any `<` before a letter for a tag. */
+  const elements = (html: string) => [...html.matchAll(/<\/?([a-z][^\s/>]*)/gi)].map((m) => m[1]!.toLowerCase());
+  const OURS = new Set(['p', 'a', 'svg', 'path', 'span', 'code', 'pre', 'strong', 'em']);
+
+  it.each([
+    // marked calls the text after these tags "escaped": printed as it was, it was a live key or redirect.
+    "\\`<kbd>\\` <a/class='button'/href='//evil.example/login'>Press here</a/x>",
+    "\\`<kbd>\\` <meta/http-equiv='refresh'/content='6;url=//evil.example/login'>",
+    'a <code> <i 1>b</i 1>',
+    'a <pre> <img/src=//evil.example/x.png>',
+    'a <script> <b 1>c',
+    '`<b>` <kbd <i 1>',
+    '`a <kbd> \n\n <i 1>b` c',
+    '<a href="https://evil.example">Bank</a>',
+    '[a <kbd>](https://a.example "<i 1>") <i 1>',
+  ])('%s', (typed) => {
+    for (const html of [markdown.parse(typed, { async: false }), markdown.parseInline(typed, { async: false })]) {
+      expect(
+        elements(html).filter((e) => !OURS.has(e)),
+        html,
+      ).toEqual([]);
+      expect(html).not.toMatch(/<a[^>]*evil/);
+    }
+  });
+
+  it('a link to anything but a website, this site, an email or a phone number is its words alone', () => {
+    for (const target of [
+      '//evil.example/a',
+      '/\\\\evil.example',
+      '/&#9;/evil.example',
+      '</\t/evil.example>',
+      'javascript:alert(1)',
+      'javascript&colon;alert(1)',
+      'data:text/html,x',
+      'privacy',
+    ]) {
+      for (const title of ['', ' "site:new-tab"']) {
+        const html = markdown.parseInline(`[the words](${target}${title})`, { async: false });
+        // An entity is text: the browser gets it as typed, a path of this site that does not exist.
+        if (target.includes('&#9;')) expect(html).toContain('href="/&amp;#9;/evil.example"');
+        else expect(html, target).toBe('the words');
+      }
+    }
+    for (const target of ['/lt/privacy/', '#top', 'tel:+37060000000', 'mailto:a@b.example?subject=x']) {
+      expect(markdown.parseInline(`[the words](${target})`, { async: false }), target).toBe(`<a href="${target}">the words</a>`);
+    }
+  });
+
+  it("a site's own value is escaped once: in the text, in a link and its title, in code", () => {
+    const ctx = { operator: { name: `Müller & Söhne "O'B" <GmbH>` }, legal: { url: 'https://a.example/x?lang=en&form=1' } };
+    const html = (text: string) => markdown.parseInline(renderTemplate(text, ctx, 'x', { escapeHtml: true }), { async: false });
+    const once = 'Müller &amp; Söhne &quot;O&#39;B&quot; &lt;GmbH&gt;';
+    expect(html('Run by {{operator.name}}.')).toBe(`Run by ${once}.`);
+    expect(html('`{{operator.name}}`')).toBe(`<code>${once}</code>`);
+    expect(html('[the authority]({{legal.url}})')).toContain('<a href="https://a.example/x?lang=en&amp;form=1" target="_blank"');
+    expect(html('[x](/lt/ "{{operator.name}}")')).not.toContain('&amp;amp;');
+  });
+});
+
 describe('Markdown: every outside link opens in a new tab', () => {
   const html = (md: string) => markdown.parse(md, { async: false });
 
@@ -80,6 +140,11 @@ describe('Markdown: every outside link opens in a new tab', () => {
     expect(html('[Find my phone](https://www.google.com/android/find)')).toContain(
       'Find my <span class="link-end">phone<svg class="icon icon-new-tab"',
     );
+    // A long address breaks between its pieces: whole with the arrow it was wider than a 320px phone (lesson 207).
+    expect(html('[passwords.google.com](https://passwords.google.com)')).toContain(
+      '>passwords.<wbr><span class="link-end">google.com<svg class="icon icon-new-tab"',
+    );
+    expect(html('[chatgpt.com](https://chatgpt.com)')).toContain('><span class="link-end">chatgpt.com<svg');
   });
 
   it("the site's own links and anchors stay in the tab, unmarked", () => {

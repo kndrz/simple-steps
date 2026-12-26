@@ -225,6 +225,152 @@ test('delete my progress also brings the come-back card back, so the lessons sta
 });
 
 /**
+ * The whole review of 2026-12-26: a learner who opened every step and left the last task undone (went
+ * off to do it in another app) read "Continue from step 5" on home and the lists, and "Start the
+ * lesson" on the lesson's own first page, back to step 1. And after the browser's Back from step 3 that
+ * page still said "Start the lesson". It says what the lists say, and is drawn again as they are.
+ */
+test("the lesson's first page continues where the lists do: every step opened, the last task not done; and after Back", async ({
+  page,
+}) => {
+  // A lesson with one list of steps, its first page with the key, and a task to do on its last step.
+  const cover = builtPages()
+    .filter((p) => /^lessons\/[^/]+\/$/.test(p))
+    .map((p) => ({ p, html: readFileSync(`dist/${p}index.html`, 'utf8') }))
+    .map(({ p, html }) => ({
+      id: p.split('/')[1]!,
+      steps: Number(html.match(/data-cover="[^"]+"[^>]* data-steps="(\d+)"/)?.[1]),
+      ticks: JSON.parse(html.match(/data-cover="[^"]+"[^>]* data-ticks="([^"]*)"/)?.[1] || '[]') as number[],
+      go: html.includes('data-go'),
+    }))
+    .find((c) => c.go && c.steps > 1 && c.ticks.includes(c.steps));
+  test.skip(!cover, 'no lesson with one list of steps ends on a task');
+  const { id, steps, ticks } = cover!;
+  const go = page.locator('[data-go]');
+  await page.goto(`lessons/${id}/`);
+  const start = await go.innerText();
+  for (let n = 1; n <= steps; n++) await page.goto(`lessons/${id}/${n}/`);
+  expect((await deviceProgress(page))[id].seenSteps).toHaveLength(steps);
+  await page.goto('lessons/');
+  const href = await page.locator(`[data-lesson-id="${id}"] [data-go]`).getAttribute('href');
+  expect(href).toMatch(new RegExp(`/${id}/${steps}/$`));
+  await page.goto(`lessons/${id}/`);
+  await expect(go).toHaveText(t('lessons.continue', { n: steps }));
+  await expect(go).toHaveAttribute('href', href!);
+  // The same page shown again from the browser's memory, after the progress changed: drawn again, both ways.
+  const shownAgain = async (lesson: object | null) => {
+    await page.evaluate(
+      ({ k, id, lesson }) => {
+        const state = JSON.parse(localStorage.getItem(k)!);
+        const lessons = state.progress[state.activeProfileId].lessons;
+        if (lesson) lessons[id] = lesson;
+        else delete lessons[id];
+        localStorage.setItem(k, JSON.stringify(state));
+        window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+      },
+      { k: key, id, lesson },
+    );
+  };
+  const day = '2026-12-01T10:00:00.000Z';
+  const all = Array.from({ length: steps }, (_, i) => i + 1);
+  await shownAgain({ seenSteps: all, doneSteps: ticks, finishedAt: day, updatedAt: day });
+  await expect(page.locator('[data-cover-done]')).toBeVisible();
+  await expect(go).toHaveText((await go.getAttribute('data-again'))!);
+  await shownAgain(null);
+  await expect(page.locator('[data-cover-done]')).toBeHidden();
+  await expect(go).toHaveText(start);
+  await expect(go).toHaveAttribute('href', new RegExp(`/${id}/1/$`));
+});
+
+/**
+ * A browser that keeps nothing (its storage switched off for the site, or full): the lessons work, and
+ * no page says "saved" where nothing is (the whole review of 2026-12-26: the end of every lesson said
+ * "Your progress is saved on this device", and a card was "added").
+ */
+for (const [how, breakIt] of [
+  [
+    'switched off',
+    () => {
+      const refuse = {
+        get(): never {
+          throw new DOMException('denied', 'SecurityError');
+        },
+      };
+      Object.defineProperty(window, 'localStorage', refuse);
+      Object.defineProperty(window, 'sessionStorage', refuse);
+    },
+  ],
+  [
+    'full',
+    () => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException('full', 'QuotaExceededError');
+      };
+    },
+  ],
+] as const) {
+  test(`storage ${how}: the end of a lesson, My progress and a card say that nothing is saved`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    // A card from a browser that works, taken before this one's storage goes.
+    await page.goto(`${lesson}1/`);
+    await page.goto('card/');
+    const link = (await page.locator('[data-card]').getAttribute('data-restore'))!;
+    await page.evaluate(() => localStorage.clear());
+    await page.addInitScript(breakIt);
+
+    await page.goto(guideStepsToDo()[0]!);
+    await goOnFrom(page); // the steps work as before
+    await page.goto(`${lesson}done/`);
+    await expect(page.locator('[data-not-saved]')).toHaveText(t('progress.notKept'));
+    await expect(page.locator('[data-saved]')).toBeHidden();
+    await expect(page.locator('[data-done-left]')).toBeHidden(); // no "0 of 5 done": the ticks were not kept
+    await page.goto('progress/');
+    await expect(page.locator('[data-on-device]')).toHaveText(t('progress.notKept'));
+    await page.goto(link.slice(link.indexOf('restore/')));
+    await expect(page.getByRole('status')).toHaveText(t('restore.notKept'));
+    await expect(page.locator('[data-ask-qr]')).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+}
+
+test('without JavaScript the end of a lesson does not say that anything is saved; with it, it does', async ({ browser, page }) => {
+  await page.goto(`${lesson}done/`);
+  await expect(page.locator('[data-saved]')).toHaveText(t('player.lessonDoneText'));
+  await expect(page.locator('[data-saved]')).toBeVisible();
+  await expect(page.locator('[data-not-saved]')).toBeHidden();
+  const plain = await browser.newContext({ javaScriptEnabled: false, baseURL: test.info().project.use.baseURL });
+  const off = await plain.newPage();
+  await off.goto(`${lesson}done/`);
+  await expect(off.locator('h1')).toBeVisible();
+  await expect(off.getByText(t('player.lessonDoneText'))).toBeHidden();
+  await plain.close();
+});
+
+/**
+ * "Done. Your progress is deleted.", then the browser's Back: the end page behind it opened again and
+ * wrote its lesson down once more (the whole review of 2026-12-26). The page behind writes nothing by
+ * itself (src/lib/progress/local.ts › hold); the learner's next press on a page starts afresh.
+ */
+test('after "Delete my progress" the browser\'s Back brings nothing back; the next press starts afresh', async ({ page }) => {
+  await finishGuide(page);
+  await page.getByRole('link', { name: t('nav.progress') }).click();
+  await page.getByRole('button', { name: t('progress.deleteDevice') }).click();
+  await page.getByRole('button', { name: t('progress.deleteDeviceYes') }).click();
+  await expect(page.getByRole('status')).toHaveText(t('progress.deletedDevice'));
+  await page.goBack();
+  await expect(page.locator('main[data-finished]')).toBeVisible();
+  await page.waitForLoadState('load');
+  expect(await deviceProgress(page)).toEqual({});
+  await expect(page.locator('[data-saved]')).toBeHidden(); // nothing was written, so nothing says so
+  await page.goBack(); // the last step
+  await page.waitForLoadState('load');
+  expect(await deviceProgress(page)).toEqual({});
+  await goOnFrom(page); // a press: from now on it counts again
+  await expect.poll(async () => Object.keys(await deviceProgress(page))).toEqual(['00-how-to-use']);
+});
+
+/**
  * Finding 1 of the 2026-12-20 review: a tab opened earlier kept a copy of the progress and wrote
  * it back. A tick there erased what a newer tab saved, and after "Delete my progress" in another
  * tab it brought the deleted history back (src/lib/progress/local.ts).

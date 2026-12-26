@@ -44,7 +44,7 @@ steps:
       Garsą grąžinsite taip pat: pasirinkite paprastą varpelį. „Samsung“ telefone spauskite varpelį, kol atsiras reikiamas ženklas.
     image:
       src: media/shared/basics/silent-android.svg
-      alt: 'Du „Android“ telefonai. 1 – apibrėžtas mygtukas dešiniajame šone. 2 – garsumo juostos viršuje apibrėžtas varpelis. 3 – apibrėžti vibruojančio telefono ir perbraukto varpelio ženklai.'
+      alt: 'Du „Android“ telefonai, dalys padidintos. 1 – mygtukas dešiniajame šone. 2 – varpelis garsumo juostos viršuje. 3 – skydelyje vibruojantis telefonas ir perbrauktas varpelis. Visa apibrėžta.'
     tip: Juosta dingo, kol skaitėte? Paspauskite garsumo mygtuką dar kartą.
   - title: Nutildykite
     kind: do
@@ -56,7 +56,7 @@ steps:
       Nutildytas „iPhone“ vibruoja. Garsą grąžinsite taip pat: pastumkite jungiklį atgal arba vėl palaikykite mygtuką.
     image:
       src: media/shared/basics/silent-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – kairiajame šone apibrėžtas jungiklis su oranžine juostele. 2 – kitame telefone kairėje apibrėžtas viršutinis mygtukas. Abiejų ekrane – perbrauktas varpelis.'
+      alt: 'Du „iPhone“ telefonai. 1 – kairiajame šone apibrėžtas jungiklis su oranžine juostele. 2 – kito telefono kairėje apibrėžtas viršutinis mygtukas. Šonai padidinti apačioje, ekrane – perbrauktas varpelis.'
     tip: Ekrane trumpai pasirodys perbrauktas varpelis. Laikant mygtuką įvyksta kas kita? Perbraukite žemyn nuo viršaus dešinėje ir paspauskite varpelį.
 ---
 Nutildykite telefoną iš anksto, prieš susitikimą ar spektaklį, ne tada, kai jis jau skamba.

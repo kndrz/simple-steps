@@ -5,19 +5,21 @@
  *   npm run lessons:check                     all lessons
  *   npm run lessons:check -- --lang lt        one language (also one that is not in locales yet)
  *   npm run lessons:check -- --lesson 01-email
- *   npm run lessons:check -- --quiet          errors only
+ *   npm run lessons:check -- --quiet          errors only, and the outside sites on one line
  *
  * Schema, folder = id, pictures and videos exist (in this language's folders, within the size
  * budget), captions for every video, links between lessons, no TODO left, the source of a
  * translation exists, the same steps and media file names in every language, no raw HTML (lessons
- * and pages), outside links https only (every outside host is listed per lesson, so a reviewer
- * sees new ones), plus hints: plain language, and a `reviewed:` day that is over 6 months old
+ * and pages), outside links https only, plus hints: plain language, and a `reviewed:` day that is over 6 months old
  * (facts about other companies' apps go stale). Levels, tracks and skills (src/lib/curriculum.ts):
  * known ids, no cycles, one number per lesson, the same ids in every language, plus hints (a skill
  * nobody teaches, a level without a safety lesson …). Errors in a published lesson (or in
  * levels.yaml, groups.yaml, skills.yaml) fail (exit 1); in a draft or review lesson they are
  * listed as reminders. Part of `npm run gate`. Only the languages of `locales` in site.config.yaml
  * are checked; a content folder of another language (a fork keeps upstream's) gets one line.
+ *
+ * For the reviewer: every outside site a lesson leads to, its "Open …" keys included, per lesson
+ * and (with --quiet too, so in the gate's log) all together, the rare ones first: a new one shows.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -31,6 +33,7 @@ import {
   forStatus,
   formatIssue,
   allowUnverifiedProblem,
+  linkProblems,
   localeMetaProblems,
   openWordsOf,
   patternStrictOf,
@@ -50,7 +53,7 @@ import { type Practice, practiceSchema } from '../src/lib/practice.ts';
 import { groupsSchema, type Lesson, lessonSchema, levelsSchema, skillNamesSchema, skillsSchema } from '../src/lib/schema.ts';
 import { lessonIds, notInLocales, practiceFile, readLesson, readSiteConfig, siteLangs } from './lib/lessons.ts';
 import { budgetProblems } from './lib/media.mjs';
-import { answerHelp } from './lib/cli.ts';
+import { answerHelp, isMain } from './lib/cli.ts';
 
 interface Loaded {
   lang: string;
@@ -257,11 +260,6 @@ export function checkAll(root = '.', only: { lang?: string; lesson?: string } = 
   return checkContent(root, only).lessons;
 }
 
-/** meta of locales/<lang>.json (empty when the language has no UI strings: localeMetaProblems then says so). */
-function localeMeta(root: string, lang: string): Record<string, string> {
-  return localeFile(root, lang).meta ?? {};
-}
-
 /** locales/<lang>.json (empty when the language has no UI strings). */
 function localeFile(root: string, lang: string): { meta?: Record<string, string>; open?: { button?: string } } {
   const file = join(root, 'locales', `${lang}.json`);
@@ -275,6 +273,11 @@ export function checkContent(
 ): { lessons: Loaded[]; files: FileIssue[]; others: string[] } {
   const { langs, others } = siteLangs(root, only.lang);
   const all = loadAll(root, langs);
+  // Each language's UI strings, read once: the rules ask for its words at every step of every lesson.
+  const strings = new Map<string, ReturnType<typeof localeFile>>();
+  const locale = (lang: string) => strings.get(lang) ?? strings.set(lang, localeFile(root, lang)).get(lang)!;
+  /** Its meta (empty when the language has no UI strings: localeMetaProblems then says so). */
+  const meta = (lang: string) => locale(lang).meta ?? {};
   const pub = (p: string) => join(root, 'public', p);
   const pages = (lang: string) =>
     existsSync(join(root, 'content', lang, 'pages'))
@@ -288,20 +291,20 @@ export function checkContent(
     // Its steps as the player numbers them (every step of the file): the link's language first, else any.
     lessonSteps: (lang, id) => (all.find((l) => l.lang === lang && l.id === id) ?? all.find((l) => l.id === id))?.lesson?.steps.length,
     pageExists: (lang, slug) => pages(lang).includes(slug) || langs.some((l) => pages(l).includes(slug)),
-    quotes: (lang) => localeMeta(root, lang).quotes,
+    quotes: (lang) => meta(lang).quotes,
     allowUnverified: unverifiedAllowed(siteConfig(root).allowUnverified, siteConfig(root).url),
     sameFile: (a, b) => existsSync(pub(a)) && existsSync(pub(b)) && readFileSync(pub(a)).equals(readFileSync(pub(b))),
     pictureNumbers: pictureNumbers(root),
     pictureMarks: pictureMarkCount(root),
-    positionWords: (lang) => positionWordsOf(localeMeta(root, lang)),
-    openWords: (lang) => openWordsOf(localeFile(root, lang)),
-    hintWords: (lang) => hintWordsOf(localeMeta(root, lang)),
-    textBudget: (lang) => textBudgetOf(localeMeta(root, lang)),
-    patternStrict: (lang) => patternStrictOf(localeMeta(root, lang)),
-    offWords: (lang) => offWordsOf(localeMeta(root, lang)),
-    playerKeys: (lang) => playerKeysOf(localeFile(root, lang) as { player?: Record<string, unknown> }),
-    stepKeys: (lang) => stepKeysOf(localeFile(root, lang) as { player?: Record<string, unknown> }),
-    platformNames: (lang) => platformNamesOf(localeFile(root, lang) as { platforms?: Record<string, unknown> }),
+    positionWords: (lang) => positionWordsOf(meta(lang)),
+    openWords: (lang) => openWordsOf(locale(lang)),
+    hintWords: (lang) => hintWordsOf(meta(lang)),
+    textBudget: (lang) => textBudgetOf(meta(lang)),
+    patternStrict: (lang) => patternStrictOf(meta(lang)),
+    offWords: (lang) => offWordsOf(meta(lang)),
+    playerKeys: (lang) => playerKeysOf(locale(lang) as { player?: Record<string, unknown> }),
+    stepKeys: (lang) => stepKeysOf(locale(lang) as { player?: Record<string, unknown> }),
+    platformNames: (lang) => platformNamesOf(locale(lang) as { platforms?: Record<string, unknown> }),
   };
   const budgetSeen = new Set<string>();
   for (const l of all) {
@@ -331,7 +334,7 @@ export function checkContent(
   const ids = new Set(all.map((l) => l.id));
   for (const id of ids) {
     const versions = all.filter((l) => l.id === id && l.lesson).map((l) => ({ lang: l.lang, lesson: l.lesson!, practice: l.practice }));
-    const letters = (lang: string) => localeMeta(root, lang).letters ?? '';
+    const letters = (lang: string) => meta(lang).letters ?? '';
     for (const issue of checkAcrossLanguages(versions, defaultLang(root), letters, langs)) {
       const target = all.find((l) => l.id === id && (l.lang === issue.where || issue.where === 'all languages'));
       target?.issues.push(issue);
@@ -349,8 +352,8 @@ export function checkContent(
   // skip a language without them, or hold it to another language's marks and words.
   const template = templateLang(root);
   for (const lang of langs) {
-    const copy = lang === template ? undefined : { lang, template, templateMeta: localeMeta(root, template) };
-    for (const message of localeMetaProblems(localeMeta(root, lang), copy)) {
+    const copy = lang === template ? undefined : { lang, template, templateMeta: meta(template) };
+    for (const message of localeMetaProblems(meta(lang), copy)) {
       files.push({ lang, issue: { rule: 'schema', level: 'error', where: `locales/${lang}.json`, message } });
     }
   }
@@ -362,38 +365,55 @@ export function checkContent(
   };
 }
 
-/** Every text of a lesson learners read, joined (for the list of outside hosts). */
-function lessonText(l: Loaded): string {
-  if (!l.lesson) return '';
-  const { title, summary, steps, explain } = l.lesson;
-  const short = (l.lesson as { short?: string[] }).short ?? [];
-  const parts = [title, summary, ...short, ...(explain?.lines ?? []), l.body];
-  for (const s of steps) parts.push(s.title, s.text, s.tip ?? '', s.warning ?? '', s.image?.alt ?? '', ...(s.explain?.lines ?? []));
-  return parts.join('\n');
+/** Every text in a lesson's data, whatever its field: a new field is read without a line here. */
+function textsIn(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  return value && typeof value === 'object' ? Object.values(value).flatMap(textsIn) : [];
 }
 
-/** Outside hosts a lesson links to ("www.example.org"). */
-export const lessonHosts = (l: Loaded) => externalHosts(lessonText(l));
+/** Outside hosts a lesson leads to ("www.example.org"): its links and its "Open …" keys. */
+export const lessonHosts = (l: Pick<Loaded, 'lesson' | 'practice' | 'body'>) => [
+  ...new Set([...textsIn(l.lesson), ...textsIn(l.practice), l.body].flatMap(externalHosts)),
+];
+
+/** content/<lang>/pages/*.md (legal pages), as written. */
+function pageFiles(root: string, langs: string[]): { lang: string; file: string; text: string }[] {
+  return langs.flatMap((lang) => {
+    const dir = join(root, 'content', lang, 'pages');
+    const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.md')) : [];
+    return files.map((file) => ({ lang, file: `${lang}/pages/${file}`, text: readFileSync(join(dir, file), 'utf8') }));
+  });
+}
 
 /**
- * content/<lang>/pages/*.md (legal pages): raw HTML, and rule open (a page never sends the reader
- * to a web address as plain words: a link opens in a new tab). One line per problem.
+ * content/<lang>/pages/*.md: raw HTML, the links (as in a lesson), and rule open (a page never sends
+ * the reader to a web address as plain words: a link opens in a new tab). One line per problem.
  */
 export function pageProblems(root = '.', langs = siteLangs(root).langs): string[] {
-  const problems: string[] = [];
-  for (const lang of langs) {
-    const dir = join(root, 'content', lang, 'pages');
-    if (!existsSync(dir)) continue;
-    const words = openWordsOf(localeFile(root, lang));
-    for (const file of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
-      const text = readFileSync(join(dir, file), 'utf8');
-      const tag = rawHtml(text);
-      if (tag) problems.push(`error    ${lang}/pages/${file}: raw HTML "${tag.slice(0, 60)}": pages are Markdown only [html]`);
-      const body = text.replace(/^---\n[\s\S]*?\n---\n?/, '');
-      for (const i of checkPageText('text', body, words)) problems.push(`error    ${lang}/pages/${file}: ${i.message} [${i.rule}]`);
-    }
-  }
-  return problems;
+  const all = siteLangs(root).langs;
+  const ctx = {
+    lessonExists: (_lang: string, id: string) => all.some((l) => lessonIds(l, root).includes(id)),
+    pageExists: (_lang: string, slug: string) => all.some((l) => existsSync(join(root, 'content', l, 'pages', `${slug}.md`))),
+  };
+  return pageFiles(root, langs).flatMap(({ lang, file, text }) => {
+    const tag = rawHtml(text);
+    const body = text.replace(/^---\n[\s\S]*?\n---\n?/, '');
+    return [
+      ...(tag ? [`raw HTML "${tag.slice(0, 60)}": pages are Markdown only [html]`] : []),
+      ...linkProblems(body, lang, ctx).map((message) => `${message} [link]`),
+      ...checkPageText('text', body, openWordsOf(localeFile(root, lang))).map((i) => `${i.message} [${i.rule}]`),
+    ].map((message) => `error    ${file}: ${message}`);
+  });
+}
+
+/** Every outside site and where it is linked from, the rare ones first: "bank.example (en/04-scams), chatgpt.com (32 places)". */
+export function outsideSites(places: { name: string; hosts: string[] }[]): string {
+  const from = new Map<string, string[]>();
+  for (const { name, hosts } of places) for (const h of hosts) from.set(h, [...(from.get(h) ?? []), name]);
+  return [...from]
+    .sort(([a, x], [b, y]) => x.length - y.length || a.localeCompare(b))
+    .map(([host, names]) => `${host} (${names.length > 2 ? `${names.length} places` : names.join(', ')})`)
+    .join(', ');
 }
 
 function main() {
@@ -403,7 +423,8 @@ function main() {
   });
   const { lessons: results, files, others } = checkContent('.', { lang: values.lang, lesson: values.lesson });
   for (const lang of others) console.log(`skipped  ${notInLocales(lang)}`);
-  const pages = values.lesson ? [] : pageProblems('.', siteLangs('.', values.lang).langs);
+  const pageLangs = values.lesson ? [] : siteLangs('.', values.lang).langs;
+  const pages = pageProblems('.', pageLangs);
   for (const p of pages) console.log(p);
   let errors = pages.length;
   let warnings = 0;
@@ -413,10 +434,12 @@ function main() {
     if (issue.level === 'error' || !values.quiet) console.log(formatIssue(issue, lang));
   }
   const statuses: Record<string, number> = {};
+  const outside = pageFiles('.', pageLangs).map((p) => ({ name: p.file, hosts: externalHosts(p.text) }));
   for (const r of results) {
     const status = r.lesson?.status ?? 'invalid';
     statuses[status] = (statuses[status] ?? 0) + 1;
     const hosts = lessonHosts(r);
+    outside.push({ name: `${r.lang}/${r.id}`, hosts });
     if (hosts.length && !values.quiet) console.log(`links    ${r.lang}/${r.id}  outside: ${hosts.join(', ')}`);
     for (const issue of r.issues) {
       if (issue.level === 'error') errors++;
@@ -425,6 +448,8 @@ function main() {
         console.log(formatIssue(issue, `${r.lang}/${r.id}${status === 'published' ? '' : ` (${status})`}`));
     }
   }
+  const sites = outsideSites(outside);
+  if (sites && !values.lesson) console.log(`links    every outside site: ${sites}`);
   const summary = Object.entries(statuses)
     .map(([s, n]) => `${n} ${s}`)
     .join(', ');
@@ -436,4 +461,4 @@ function main() {
   console.log(`${line}: OK`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (isMain(import.meta.url)) main();

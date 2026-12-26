@@ -331,7 +331,8 @@ test('a step in another app: "Stuck?" shows how to come back from an app, not ho
   const lang = config.defaultLocale;
   const desktop = info.project.name === 'desktop';
   const app = steps.find(({ p, id, n }) => {
-    if (langOf(p) !== lang) return false;
+    // Not on a device's own path (lesson 7's /android/5/): there the panel shows that device's way, whatever reads it.
+    if (langOf(p) !== lang || /\/[a-z]+\/\d+\/$/.test(p)) return false;
     const s = lessonOf(lang, id)?.steps?.[n - 1];
     if (s?.away !== true || s.open !== undefined || !html(p).includes('data-way-back-how') || html(p).includes('data-way-back="site"'))
       return false;

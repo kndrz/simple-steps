@@ -112,7 +112,7 @@ const lists = [
         </p>
       )
     }
-    <p class="measure">{t('progress.onDevice')}</p>
+    <p class="measure" data-on-device data-not-kept={t('progress.notKept')}>{t('progress.onDevice')}</p>
 
     <section class="panel" aria-labelledby="other-device">
       <h2 id="other-device"><MonitorSmartphone class="icon" />{t('progress.otherDevice')}</h2>
@@ -243,6 +243,8 @@ const lists = [
   }
   render();
   onProgressChange(render); // another tab ticked a step or finished a lesson
+  const onDevice = $('[data-on-device]');
+  if (!progressStore().isKept()) onDevice.textContent = must(onDevice.dataset.notKept, 'data-not-kept');
   const drawLookBacks = showLookBacks();
 
   const sync = syncAdapter();

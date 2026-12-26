@@ -25,7 +25,7 @@ import { isMap, parseDocument, type Document } from 'yaml';
 import { GONE_START_KEYS, parseConfig } from '../src/lib/config.ts';
 import { missingLogRetention } from '../src/lib/context.ts';
 import { LOCALE_PATTERN } from '../src/lib/locale-code.ts';
-import { answerHelp } from './lib/cli.ts';
+import { answerHelp, isMain } from './lib/cli.ts';
 
 export interface Authority {
   country: string;
@@ -103,6 +103,25 @@ export function slugify(text: string): string {
  */
 export function newSiteId(name: string, where: { url: string; basePath: string }): string {
   return slugify(name) || slugify(`${new URL(where.url).host}${where.basePath}`) || 'site';
+}
+
+/** The site as its config names it now. */
+interface CurrentSite {
+  siteId?: string;
+  siteName?: Record<string, string>;
+  url?: string;
+  basePath?: string;
+}
+
+/**
+ * The identifier of the site after this run. The same site, by its name or its address, keeps the one
+ * it has: a learner's progress is saved in their browser under it, so with another one everybody
+ * starts from nothing. Any other site gets its own (newSiteId).
+ */
+export function siteIdFor(current: CurrentSite, name: string, where: { url: string; basePath: string }): string {
+  const sameName = Object.values(current.siteName ?? {}).includes(name);
+  const sameAddress = current.url === where.url && (current.basePath ?? '/') === where.basePath;
+  return current.siteId && (sameName || sameAddress) ? current.siteId : newSiteId(name, where);
 }
 
 /** Where the site lives: a domain, a full address, or GitHub Pages without a domain. */
@@ -279,7 +298,7 @@ async function main() {
             ? undefined
             : await ask('Domain (e.g. pasosfaciles.es)', str('domain'), current.url ? new URL(current.url).host : ''),
         });
-    const siteId = str('id') ?? newSiteId(name, where);
+    const siteId = str('id') ?? siteIdFor(current, name, where);
     // A new site keeps none of the old site's names: its other languages start from its own name.
     const oldNames: Record<string, string> = siteId === current.siteId ? (current.siteName ?? {}) : {};
     const siteName: Record<string, string> = {};
@@ -374,25 +393,32 @@ async function main() {
     const text = applySetup(doc, answers).toString({ flowCollectionPadding: false });
     parseConfig(text, file); // same checks as the build; throws with a list of problems
 
+    // With --dry-run the config alone goes to stdout, so it can be piped into a file.
+    const say = v['dry-run'] ? console.error : console.log;
     if (v['dry-run']) {
       process.stdout.write(text);
     } else {
       writeFileSync(file, text);
-      console.log(`\nsetup: wrote ${file} (${answers.siteName[defaultLocale]}, ${answers.url}${answers.basePath}, ${langs.join(' + ')})`);
+      say(`\nsetup: wrote ${file} (${answers.siteName[defaultLocale]}, ${answers.url}${answers.basePath}, ${langs.join(' + ')})`);
+    }
+    if (siteId !== current.siteId) {
+      say(`  note: a new site, siteId ${siteId}: progress learners saved on ${current.siteId ?? 'an older one'} does not show on it`);
+    } else if (where.url !== current.url) {
+      say(`  note: the same site at a new address (siteId ${siteId} stays). A site of your own: give it --name or --id`);
     }
     if (oldStart.length) {
-      console.log(
+      say(
         `  note: took out start.${oldStart.join(' and start.')} (the old question "Do you have an email address?"). For the question "What do you want to do?", list its tasks under start.choices (docs/FORKING.md, "The start question")`,
       );
     }
-    for (const line of missingLanguageFiles(langs)) console.log(`  next: ${line}`);
+    for (const line of missingLanguageFiles(langs)) say(`  next: ${line}`);
     const noRetention = missingLogRetention(parseConfig(text, file));
     if (noRetention.length) {
-      console.log(
+      say(
         `  next: how long ${hosting.name} keeps its server logs (${noRetention.join(', ')}): --host-log-days <n>, or --host-log-retention "…" as its terms say; a public build stops until then`,
       );
     }
-    console.log('  next: check the legal pages for your country (docs/LEGAL-CHECKLIST.md), then npm run gate');
+    say('  next: check the legal pages for your country (docs/LEGAL-CHECKLIST.md), then npm run gate');
   } finally {
     rl?.close();
   }
@@ -405,7 +431,7 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   main().catch((e) => {
     console.error(`setup: ${e instanceof Error ? e.message : e}`);
     process.exit(1);

@@ -60,7 +60,11 @@ export default async function capture(cap: Capture) {
   // 4. Press the picture to make it bigger. Then on with "Continue", which ticks this step to do
   // (redesign 2026-12-23), so home offers "Continue" (7).
   await open(4);
-  await cap.shot(page, '4', [{ target: page.locator('.zoom-hint'), arrow: 'top' }]);
+  // Back / Next at the bottom edge, so the picture stands above its strip: centred on the strip,
+  // the shot showed the footer instead (320 px walk, 2026-12-26).
+  await cap.shot(page, '4', [{ target: page.locator('.zoom-hint'), arrow: 'top' }], {
+    scroll: { to: page.locator('.player-nav'), block: 'end' },
+  });
   await nav('next').click();
   await page.waitForLoadState('networkidle');
   // 5, the clip's step, is a step to do too: on with "Continue", so no stone in the pictures is grey.
@@ -73,12 +77,17 @@ export default async function capture(cap: Capture) {
   // whole (no window), and the page moves down only a little: the ring is whole and stays in the
   // top half, above Back / Next at 320 x 568 (review of #229).
   await open(6);
+  // The stones are hidden too: their line's end stood under the arrow (320 px walk, 2026-12-26).
   const hide = await page.addStyleTag({
-    content: 'body { padding-top: 1rem !important; } .step-text, .player-media, .player-figure { visibility: hidden; }',
+    content:
+      'body { padding-top: 1rem !important; } .step-text, .player-media, .player-figure, .player-head .stones, .player-bar-stones { visibility: hidden; }',
   });
+  // The cut starts a fixed way left of the key, so a longer word on it (lt "Įstrigote?") keeps the arrow whole.
+  const key = await page.locator('[data-help-open]').boundingBox();
+  const left = Math.max(0, Math.round((key?.x ?? 625) - 170));
   await cap.shot(page, '6', [{ target: page.locator('[data-help-open]'), arrow: 'left' }], {
     scroll: false,
-    area: { x: 455, y: 0, width: VIEWPORT.width - 455, height: 165 },
+    area: { x: left, y: 0, width: VIEWPORT.width - left, height: 165 },
   });
   await hide.evaluate((tag) => (tag as Element).remove());
 

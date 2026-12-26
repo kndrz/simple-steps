@@ -13,7 +13,7 @@ id: 48-update-phone
 status: published
 order: 130
 group: device
-translatedFrom: {lang: lt, source: "ce35c217419b", practice: "5eea3554fbcc"}
+translatedFrom: {lang: lt, source: "ba7a0757cc50", practice: "5eea3554fbcc"}
 reviewed: 2026-12-24
 title: Update your phone
 summary: Updates close the gaps scammers creep through. Find the update in Settings and install it.
@@ -65,12 +65,12 @@ steps:
     kind: do
     away: true
     text: |
-      Installing can take up to an hour, so start when you have time. Press the button that downloads and installs the update (1). Asked for the code? Type it. When the phone is back on, open the browser and press **Continue**.
+      Installing can take up to an hour, so start when you have time. Press the button that downloads and installs the update (1). Asked for the phone's code? Type it. When the phone is back on, open the browser and press **Continue**.
     image:
       src: media/shared/update/update-install.svg
       alt: 'The update page on a phone, with a round arrow sign and a description. At the bottom, a dark button. On the right it is enlarged and ringed (1).'
       marked: [button]
-    tip: 'It says the latest version is already installed? All good: press **Continue**.'
+    tip: 'It says the latest version is already installed? All good: press **Continue**. After the restart it asks for the SIM PIN? That is the SIM card''s code, not the phone''s. Three wrong tries lock the card.'
     warning: Don't turn it off or unplug the charger while it installs.
 ---
 The phone often offers to update by itself. Say yes; the evening, on the charger, is a good time.

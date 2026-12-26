@@ -1,0 +1,30 @@
+# Check yourself for lesson 207 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real site.
+check:
+  - question: The checkup found one compromised password and five reused ones. What do you change first?
+    answers:
+      - text: The reused ones; there are more.
+        why: They matter too, but others may already know the compromised one. Change it first.
+      - text: The compromised one; it has leaked.
+        right: true
+        why: Strangers may know that password, so change it first.
+      - text: Nothing; nobody has signed in yet.
+        why: Better not to wait. Change the compromised password now.
+  - question: Your bank and email share one password, and the checkup lists it as used in several accounts. What do you do?
+    answers:
+      - text: Leave it; it's easier to remember.
+        why: If it leaks on one site, it opens the other. Give each its own.
+      - text: Add a number at the end of both.
+        why: They'd stay almost the same and easy to guess. Make a completely different one.
+      - text: Change one to something completely different.
+        right: true
+        why: Then one leaked password won't open the other account.
+  - question: An email says “Your password has leaked, click here”. How do you check?
+    answers:
+      - text: Click the link in the email.
+        why: Scammers often trick people this way. Open the checkup yourself.
+      - text: Open the checkup yourself.
+        right: true
+        why: The checkup itself shows whether a password really is compromised.
+      - text: Reply to the email and ask.
+        why: The same sender would answer. Open the checkup yourself.

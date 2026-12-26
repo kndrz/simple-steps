@@ -9,6 +9,7 @@ import {
   changedPlaces,
   deviceTicks,
   lessonProblems,
+  lossProblems,
   migrationProblems,
   readSteps,
   rowProblems,
@@ -227,5 +228,34 @@ describe("the server's migration does what the rows do", () => {
   it('names a migration that needs more of PocketBase than a step move uses', () => {
     const other = { name: 't_other.js', source: "migrate((app) => { app.findCollectionByNameOrId('progress'); /* 'l72' */ });" };
     expect(migrationProblems('l72', 4, [split], [other])[0]).toContain('t_other.js did not run on a copy of the progress table');
+  });
+});
+
+describe('what learners of a live site would lose with the next deploy', () => {
+  const site = { siteId: 'my-site', url: 'https://site.example' };
+  const gone = [
+    { lang: 'lt', id: '12-a', here: false },
+    { lang: 'en', id: '13-b', here: true },
+  ];
+  const none = new Set<string>();
+
+  it('names a lesson that is gone and one that lost its steps, and how to say it is meant', () => {
+    const problems = lossProblems(site, site, gone, none, 'main');
+    expect(problems).toEqual([
+      expect.stringMatching(/^lt\/12-a: live on main, gone here: .*section: Removed\) that names `12-a`$/),
+      expect.stringMatching(/^en\/13-b: live on main, without its steps here/),
+    ]);
+    expect(lossProblems(site, site, gone, new Set(['12-a']), 'main')).toEqual([problems[1]]);
+    expect(lossProblems(site, site, gone, new Set(['en', '12-a']), 'main')).toEqual([]);
+  });
+
+  it("another siteId: every learner's progress is out of sight", () => {
+    expect(lossProblems(site, { ...site, siteId: 'my-new-site' }, [], none, 'main')).toEqual([
+      'site.config.yaml: siteId is my-new-site here, my-site on main: every learner of this site would start from nothing',
+    ]);
+  });
+
+  it("another address is another site (a fork's first setup): nobody loses anything there", () => {
+    expect(lossProblems(site, { siteId: 'mi-sitio', url: 'https://sitio.example' }, gone, none, 'main')).toEqual([]);
   });
 });

@@ -318,7 +318,11 @@ word next to them is the name.
   opened takes no press on them for half a second** (a clear sheet over the bar, `nav-arm` in
   `player.css`; the same on the test's page and on the device question): the second press of a
   double click lands on the next step's keys, in the same place, and it skipped that step unread
-  and ticked it. The keyboard and screen readers are not held (`tests/e2e/player.spec.ts`). On a step to do
+  and ticked it. The keyboard and screen readers are not held (`tests/e2e/player.spec.ts`). **Anywhere
+  else, too, the second press of a double click does nothing** (`public/frame-guard.js`,
+  `tests/e2e/double-press.spec.ts`): it shut the sheet the first one had opened, opened a website
+  twice, answered the next practice task. Keys made to be pressed again and again (a picture's Smaller
+  and Bigger) are named there. On a step to do
   (`kind: do`) the amber key says **"I did it, next"** (last step: "I did it, finish"): it ticks
   the step and goes on. **"Skip this step"** under the tick goes on without ticking (screen readers
   hear "Goes on without ticking this step."). It is not called "Next": lessons ask to press an
@@ -741,7 +745,9 @@ its "Continue" opens the questions ("Answer the questions" on its card and cover
 the lists, the cover, home, My progress, the printed card): a lesson with a task skipped is not
 "Done" anywhere, and its "Continue" leads to the first task skipped. Every link and button is at least 44 × 44px
 (a link inside a sentence is the one exception); a test presses its way through every kind of page
-at 360px. **Not found:** a wrong address answers in the language of the address (`/en/…` in
+at 360px. **A browser that saves nothing** (storage switched off, or full): My progress, the end of
+a lesson and the page a card opens say so in one plain line (`progress.notKept`, `restore.notKept`),
+nothing there says "saved", and the lessons work all the same. **Not found:** a wrong address answers in the language of the address (`/en/…` in
 English), its menu and footer too; under the amber "Go to home" key the two ways into the lessons,
 as on home ("See all lessons", "Where do I start?"), so nobody has to start over from the top.
 

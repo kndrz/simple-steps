@@ -66,12 +66,12 @@ steps:
     kind: do
     away: true
     text: |
-      Diegimas gali užtrukti iki valandos, tad pradėkite, kai turite laiko. Spauskite mygtuką, kuris atsisiunčia ir įdiegia naujinį (1). Prašo kodo? Įveskite. Kai telefonas vėl įsijungs, atidarykite naršyklę ir spauskite **Toliau**.
+      Diegimas gali užtrukti iki valandos, tad pradėkite, kai turite laiko. Spauskite mygtuką, kuris atsisiunčia ir įdiegia naujinį (1). Prašo telefono kodo? Įveskite. Kai telefonas įsijungs, atidarykite naršyklę ir spauskite **Toliau**.
     image:
       src: media/shared/update/update-install.svg
       alt: 'Telefone – naujinio puslapis su apskritos rodyklės ženklu ir aprašymu. Apačioje – tamsus mygtukas. Dešinėje jis padidintas ir apibrėžtas (1).'
       marked: [mygtuką]
-    tip: Rašo, kad naujausia versija jau įdiegta? Viskas gerai, spauskite **Toliau**.
+    tip: Rašo, kad naujausia versija jau įdiegta? Viskas gerai, spauskite **Toliau**. Įsijungęs telefonas prašo SIM PIN? Tai SIM kortelės kodas, ne telefono. Tris kartus suklydus, kortelė užsiblokuoja.
     warning: Kol diegiama, telefono neišjunkite ir neatjunkite kroviklio.
 ---
 Telefonas dažnai pasiūlo atnaujinti pats. Sutikite – geriausia vakare, prie kroviklio.

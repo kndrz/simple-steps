@@ -23,7 +23,7 @@
 # Translating: translate ChatGPT's answers in step 1 as they are, or ask once in your language, signed out.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "cf9234bb3880", practice: "dee64259dc3a"}
+translatedFrom: {lang: lt, source: "3baaddda53ed", practice: "55bc1a4d09f5"}
 order: 6
 group: life
 reviewed: 2026-12-24
@@ -37,7 +37,7 @@ teaches: [ai-photo, ai-explain]
 platforms: [android, iphone]
 uses: [take-photo, ask-ai]
 short:
-  - Take a photo of the sheet you do not understand.
+  - Take a photo of the unclear part, without your name, address or ID number.
   - Press **Open chatgpt.com** below. There, press **+**, **Photos** and choose the photo.
   - 'Ask: “Explain this in simple words. What do I have to do, and by when?”'
   - Ask about a word you do not know in the same chat.
@@ -79,7 +79,7 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a photo of the sheet you do not understand. You don't need a ChatGPT account.
+      Photograph just the unclear part, no name or ID number. No ChatGPT account needed.
     prompt: Explain this in simple words. What do I have to do, and by when?
     there: There, press **+** (1), **Photos** (2), choose the photo of the sheet, paste the question, then press the arrow.
     image:
@@ -92,7 +92,7 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a photo of the sheet you do not understand. You don't need a ChatGPT account.
+      Photograph just the unclear part, no name or ID number. No ChatGPT account needed.
     prompt: Explain this in simple words. What do I have to do, and by when?
     there: There, press **+** (1), **Photo Library** (2), choose the photo of the sheet, paste the question, then press the arrow.
     image:

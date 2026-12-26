@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 205 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Vėlai vakare lovoje skaitote žinutes, o baltas ekranas akina. Ką darote?
+    image:
+      src: media/shared/dark/dark-glare.svg
+      alt: 'Tamsus kambarys, už lango mėnulis. Telefono ekranas baltas ir ryškiai šviečia.'
+    answers:
+      - text: Įjungiu tamsų ekraną.
+        right: true
+        why: Fonas patamsės, o raidės liks aiškios.
+      - text: Sumažinu ryškumą iki galo.
+        why: Raidės taps sunkiai įskaitomos. Geriau tamsus ekranas.
+      - text: Skaitau toliau prisimerkęs.
+        why: Nebūtina. Tamsus ekranas akims patogesnis.
+  - question: Įjungėte tamsų ekraną. Kas bus su nuotraukomis galerijoje?
+    answers:
+      - text: Jos liks tokios pačios.
+        right: true
+        why: Patamsėja fonas ir meniu, o nuotraukos nesikeičia.
+      - text: Jos taps nespalvotos.
+        why: Ne. Nuotraukų spalvos nesikeičia.
+      - text: Jos taps tamsesnės.
+        why: Ne. Patamsėja tik fonas ir meniu.
+  - question: Lauke, ryškioje saulėje, tamsų ekraną sunku įžiūrėti. Ką darote?
+    answers:
+      - text: Pasirenku šviesų ekraną.
+        right: true
+        why: Ryškioje šviesoje šviesus ekranas aiškesnis.
+      - text: Perkraunu visą telefoną.
+        why: Nereikia. Užtenka pasirinkti šviesų ekraną.
+      - text: Sumažinu ryškumą.
+        why: Bus dar sunkiau įžiūrėti. Pasirinkite šviesų ekraną.

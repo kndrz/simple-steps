@@ -16,6 +16,8 @@
 # - 2026-12-24, after the pre-merge walk: step 1 says who Aldona is first; step 2 draws pasting on a phone and on a
 #   computer side by side (paste-devices.svg), as lesson 16 does for the plus; step 4 also offers an email, which a
 #   computer has.
+# - 2026-12-26, 320 px check: step 2 is split by device. Phones get phone-paste.svg (the paste menu enlarged), computers
+#   paste-computer.svg (the computer half of paste-devices.svg, Ctrl and V ringed); lessons 7 and 13 now list all five devices.
 # Pictures: drawings of ChatGPT in a phone's browser, and on step 2 beside a computer's (public/media/shared/chatgpt/),
 #   shared by every language.
 # Translating: translate ChatGPT's greeting in step 1 as it is, or ask step 2's prompt once in your language, signed
@@ -33,6 +35,7 @@ level: advanced
 ai-stage: create
 teaches: [ai-draft]
 uses: [copy-paste, ask-ai]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros nereikia.
   - Parašykite, kam žinutė, kokia proga ir ką tas žmogus mėgsta.
@@ -68,16 +71,30 @@ steps:
             Apkabinu ir linkiu dar daug gražių, laimingų metų!
   - title: Pabandykite tą patį
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ parašys sveikinimą per kelias sekundes.
     prompt: Parašyk trumpą, šiltą sveikinimą sesei Rasai 50 metų jubiliejaus proga. Ji mėgsta sodą.
-    there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
     image:
-      src: media/shared/chatgpt/paste-devices.svg
-      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
-      marked: [Įklijuoti, Ctrl, V]
-    tip: 'Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
+    tip: 'Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą.'
+  - title: Pabandykite tą patį
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      „ChatGPT“ parašys sveikinimą per kelias sekundes.
+    prompt: Parašyk trumpą, šiltą sveikinimą sesei Rasai 50 metų jubiliejaus proga. Ji mėgsta sodą.
+    there: Ten spustelėkite laukelį, laikydami Ctrl („Mac“ – ⌘ Cmd) paspauskite V, tada rodyklę.
+    image:
+      src: media/shared/chatgpt/paste-computer.svg
+      alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
+      marked: [Ctrl, V]
+    tip: 'Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V.'
   - title: Dabar – jūsų žinutė
     kind: do
     text: |
@@ -95,7 +112,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
-    tip: 'Jei atsakymas rėmelyje, du lapeliai yra ir jo viršuje – tinka bet kurie. Kaip įklijuoti: telefone palaikykite pirštą rašymo laukelyje ir paspauskite **Įklijuoti**, kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“.'
+    tip: 'Jei atsakymas rėmelyje, du lapeliai yra ir jo viršuje – tinka bet kurie. Kaip įklijuoti: telefone palaikykite pirštą rašymo laukelyje ir paspauskite **Įklijuoti**, kompiuteryje spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V.'
 ---
 Sveikinimas, padėka ar užuojauta. DI parašo pirmą variantą, o jūs pridedate savo žodžių.
 

@@ -30,13 +30,13 @@ export function clientSettings(): ClientSettings {
   return JSON.parse(el?.textContent || '{}') as ClientSettings;
 }
 
+/**
+ * The browser's storage, or null when it is switched off for this site (asking for it throws). A full
+ * one is not null: what was saved before is read from it, only a write fails, which each store minds.
+ */
 function safeStorage(kind: 'localStorage' | 'sessionStorage'): Storage | null {
   try {
-    const s = window[kind];
-    const probe = '__probe__';
-    s.setItem(probe, probe);
-    s.removeItem(probe);
-    return s;
+    return window[kind];
   } catch {
     return null;
   }
@@ -69,7 +69,8 @@ if (typeof window !== 'undefined') {
   // The learner acts on the page: a tab that loaded again by itself records from now on, for its
   // own learner (local.ts › adopt; before it, the visit of a step and the end of a lesson are not
   // written; a learner picked in another tab never takes over this one, local.ts › learnerOf).
-  for (const type of ['pointerdown', 'keydown'] as const)
+  // A screen reader may press with a click alone.
+  for (const type of ['pointerdown', 'keydown', 'click'] as const)
     window.addEventListener(type, () => store?.adopt(), { capture: true, passive: true });
 }
 

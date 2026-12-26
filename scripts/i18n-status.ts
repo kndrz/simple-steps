@@ -57,7 +57,7 @@ import {
   type Unchecked,
   wholeHistory,
 } from './lib/lessons.ts';
-import { answerHelp } from './lib/cli.ts';
+import { answerHelp, isMain } from './lib/cli.ts';
 
 export interface LangStatus {
   lang: string;
@@ -353,7 +353,7 @@ function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   try {
     main();
   } catch (e) {

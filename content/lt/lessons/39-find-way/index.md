@@ -70,7 +70,7 @@ steps:
       Paspauskite **Nuorodos** (1), mėlyną mygtuką su rodykle. Viršuje pasirinkite, kaip keliausite (2).
     image:
       src: media/shared/maps/directions-android.svg
-      alt: 'Du „Android“ telefonai. 1 – vietos kortelėje apibrėžtas mėlynas mygtukas su rodykle rombe. 2 – maršruto ekrane apibrėžta eilutė su automobiliu, autobusu, einančiu žmogumi ir dviračiu.'
+      alt: 'Du „Android“ telefonai. 1 – vietos kortelėje apibrėžtas mėlynas mygtukas su rodykle rombe. 2 – maršruto ekrane ši eilutė su automobiliu, autobusu, einančiu žmogumi ir dviračiu padidinta ir apibrėžta.'
       marked: [Nuorodos]
     tip: Laikas ir atstumas rodomi apačioje. Pasirinkus kitą būdą, jie pasikeičia.
   - title: Pasirinkite, kaip keliausite
@@ -81,17 +81,17 @@ steps:
       Paspauskite mėlyną mygtuką su automobiliu (1). Kortelėje virš maršrutų pasirinkite, kaip keliausite (2).
     image:
       src: media/shared/maps/directions-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – vietos kortelėje apibrėžtas mėlynas mygtukas su automobiliu. 2 – maršruto kortelėje apibrėžta eilutė su automobiliu, einančiu žmogumi, autobusu ir dviračiu.'
+      alt: 'Du „iPhone“ telefonai. 1 – vietos kortelėje apibrėžtas mėlynas mygtukas su automobiliu. 2 – maršruto kortelėje ši eilutė su automobiliu, einančiu žmogumi, autobusu ir dviračiu padidinta ir apibrėžta.'
     tip: Laikas ir atstumas rodomi prie kiekvieno maršruto. Pasirinkus kitą būdą, jie pasikeičia.
   - title: Pradėkite ir patikrinkite
     kind: do
     only: [android]
     away: true
     text: |
-      Paspauskite **Pradėti**. Viršuje, juostoje, matysite pirmą nurodymą. Ar jis teisingas? Tada navigacijos ekrane paspauskite ✕ apačioje kairėje ir grįžkite čia.
+      Paspauskite **Pradėti** (1). Viršuje, juostoje, matysite pirmą nurodymą. Ar jis teisingas? Tada navigacijos ekrane paspauskite ✕ apačioje kairėje (2) ir grįžkite čia.
     image:
       src: media/shared/maps/start-android.svg
-      alt: 'Maršrutas „Android“ telefone. Apibrėžtas mėlynas mygtukas su rodykle apačioje.'
+      alt: 'Du „Android“ telefonai. 1 – maršruto ekrane apibrėžtas mėlynas mygtukas su rodykle apačioje. 2 – navigacijos ekrane padidintas ir apibrėžtas mygtukas su ✕ apačioje kairėje.'
       marked: [Pradėti]
     tip: Nuklydote? Programėlė pati randa naują kelią.
   - title: Pradėkite ir patikrinkite
@@ -102,7 +102,7 @@ steps:
       Prie maršruto paspauskite žalią mygtuką. Viršuje, juostoje, matysite pirmą nurodymą. Ar jis teisingas? Tada apačioje paspauskite kortelę, baikite maršrutą ir grįžkite čia.
     image:
       src: media/shared/maps/start-iphone.svg
-      alt: 'Maršrutai „iPhone“ telefone. Apibrėžtas žalias mygtukas su rodykle prie pirmo maršruto.'
+      alt: 'Maršrutai „iPhone“ telefone. Žalias mygtukas su rodykle prie pirmo maršruto padidintas šalia ir apibrėžtas.'
     tip: Nuklydote? Programėlė pati randa naują kelią.
 ---
 Taip pat rasite kelią į naują vietą: pas gydytoją, į svečius ar į stotį.

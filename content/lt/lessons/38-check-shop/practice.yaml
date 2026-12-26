@@ -11,13 +11,13 @@ check:
         why: Per gera kaina ir skubinimas – tai, ko tikisi sukčiai.
       - text: Tikra, nes puslapis gražus.
         why: Gražų puslapį sukurti lengva. Žiūrėkite kontaktus ir mokėjimą.
-  - question: 'Parduotuvė nurodo adresą ir telefoną, rašo, kaip grąžinti prekę. Kitose svetainėse atsiliepimai daugiausia geri, keli skundžiasi vėlavimu. Kas tai?'
+  - question: 'Svetainės adresas tikslus, raidė po raidės. Parduotuvė nurodo telefoną, rašo, kaip grąžinti prekę. Kitose svetainėse atsiliepimai daugiausia geri, keli skundžiasi vėlavimu. Kas tai?'
     answers:
       - text: Netikra, nes yra skundų.
         why: Keli skundai būna ir tikroms parduotuvėms. Žiūrėkite į visus ženklus kartu.
       - text: Panašu į tikrą parduotuvę.
         right: true
-        why: Yra kontaktai, grąžinimas ir atsiliepimų kitur. Taip atrodo įprasta parduotuvė.
+        why: Adresas tikslus, yra kontaktai, grąžinimas ir atsiliepimų kitur. Taip atrodo įprasta parduotuvė.
       - text: Nežinau, kol nenusipirksiu.
         why: Visai nebūtina pirkti, kad sužinotumėte. Užtenka to, ką jau patikrinote.
   - question: 'Pačios parduotuvės puslapyje – vien penkių žvaigždučių atsiliepimai. Paieškoje apie ją nerandate nieko. Ką darote?'

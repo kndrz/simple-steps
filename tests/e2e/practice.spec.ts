@@ -21,6 +21,7 @@ import {
   offView,
   part,
   practicePages,
+  press,
   ready,
   says,
   sharedNames,
@@ -302,32 +303,32 @@ for (const path of tries.filter(inScope)) {
         if (task.do === 'tap') {
           // Each part with words of its own (an ad, a look-alike), then one without: "where to look".
           for (const id of task.wrong) {
-            await part(page, id).tap();
+            await press(part(page, id));
             await said(`wrong-${i}-${id}`);
           }
           const plain = (await wrongParts(page, task)).find((id) => !task.wrong.includes(id));
           if (plain) {
-            await part(page, plain).tap();
+            await press(part(page, plain));
             await said(`again-${i}`);
           }
           if (task.hold) {
             // A part to press and hold: a short tap says to hold it longer; held, it counts.
-            await part(page, task.target[0]!).tap();
+            await press(part(page, task.target[0]!));
             await said(`hold-${i}`);
             await holdFinger(page, part(page, task.target[0]!));
-          } else await part(page, task.target[0]!).tap();
+          } else await press(part(page, task.target[0]!));
         } else if (task.do === 'choose') {
           for (const option of await page.locator('[data-try-options]:visible [data-option]:not([data-right])').all()) {
-            await option.tap();
+            await press(option);
             await said(`again-${i}`);
           }
-          await page.locator('[data-try-options]:visible [data-right]').first().tap();
+          await press(page.locator('[data-try-options]:visible [data-right]').first());
         } else {
           await input(page).fill('qqqq xxxx');
-          await enter.tap();
+          await press(enter);
           await said(`again-${i}`);
           await input(page).fill(task.accept[0]!);
-          await enter.tap();
+          await press(enter);
         }
         await expect(feedback(page), `task ${i + 1}: right`).toContainText(await says(page, `right-${i}`));
         expect(await scrollsSideways(page), `task ${i + 1}`).toBe(false);
@@ -478,21 +479,21 @@ async function byKeyboard(page: Page, task: TaskData, key: string) {
 /** With a finger: a wrong part or answer (one with words of its own first), then the words that say where to look. */
 async function tapWrong(page: Page, task: TaskData, key: string) {
   if (task.do === 'choose') {
-    await page.locator('[data-try-options]:visible [data-option]:not([data-right])').first().tap();
+    await press(page.locator('[data-try-options]:visible [data-option]:not([data-right])').first());
     return expect.poll(() => feedbackText(page)).toBe(await says(page, `again-${key}`));
   }
   const id = task.wrong[0] ?? (await wrongParts(page, task))[0]!;
-  await part(page, id).tap();
+  await press(part(page, id));
   await expect.poll(() => feedbackText(page)).toBe(await says(page, task.wrong.includes(id) ? `wrong-${key}-${id}` : `again-${key}`));
 }
 
 /** With a finger: the right part or answer (typing: the words, then the Enter key under the screen). */
 async function tapRight(page: Page, task: TaskData) {
-  if (task.do === 'tap') await part(page, task.target[0]!).tap();
-  else if (task.do === 'choose') await page.locator('[data-try-options]:visible [data-right]').first().tap();
+  if (task.do === 'tap') await press(part(page, task.target[0]!));
+  else if (task.do === 'choose') await press(page.locator('[data-try-options]:visible [data-right]').first());
   else {
     await input(page).fill(task.accept[0]!);
-    await page.locator('form[data-try-type] button[type="submit"]').tap();
+    await press(page.locator('form[data-try-type] button[type="submit"]'));
   }
 }
 
@@ -561,7 +562,7 @@ for (const path of withVariant) {
       await tapWrong(page, now!.task, `v${i}`);
       // Another right part than the first go's (another recipe): the end shows that one, not the first pick.
       const other = now!.task.do === 'tap' ? now!.task.target.find((id) => id !== tasks[i]!.target[0]) : undefined;
-      if (other) await part(page, other).tap();
+      if (other) await press(part(page, other));
       else await tapRight(page, now!.task);
       await expect(feedback(page)).toContainText(await says(page, 'done'));
       expect(await taskNow(page)).toBeUndefined();

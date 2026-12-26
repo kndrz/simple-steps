@@ -15,11 +15,11 @@ check:
     answers:
       - text: I send it. AI will guess.
         why: AI cannot read what is not in the photo, and a guess is not your letter.
-      - text: I take the photo again so that the whole sheet fits.
+      - text: I take the photo again so that the line with the amount fits too.
         right: true
         why: AI reads only what is in the photo. The amount is often right at the bottom.
       - text: I zoom in on the photo. Maybe the amount will show.
-        why: Zooming in will not bring the line with the amount back. Take a photo of the whole page again.
+        why: Zooming in will not bring the line with the amount back. Take a photo of that part again.
   - question: AI explained the letter, but you do not understand the word “arrears”. What do you do?
     image:
       src: media/shared/chatgpt/phone-answer.svg

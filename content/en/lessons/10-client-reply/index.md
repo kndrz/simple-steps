@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "ebd01f0706f5", practice: "c22416c7a554"}
+translatedFrom: {lang: lt, source: "c408b00542d8", practice: "c22416c7a554"}
 order: 10
 group: work
 reviewed: 2026-12-24
@@ -28,6 +28,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 # - 2026-12-24, after the pre-merge walk: step 3 says where the client's message comes from, to delete the surname
 #   and address after pasting, and how the reply goes back to the client ("Firmer" stays first in the tip, to keep
 #   the Do block high); steps 2 and 3 draw pasting on a phone and on a computer side by side (paste-devices.svg).
+# - 2026-12-26, 320 px check: steps 2 and 3 are split by device. Phones get phone-paste.svg (the paste menu enlarged), computers
+#   paste-computer.svg (the computer half of paste-devices.svg, Ctrl and V ringed).
 # Pictures: drawings of ChatGPT in a phone's browser beside a computer's (public/media/shared/chatgpt/), shared by
 #   every language.
 # Translating: the client's name, the job and the amount are made up; use a name common in your language and add your
@@ -61,31 +63,62 @@ steps:
         - ai: I am sorry for the trouble. I can come on Thursday at 10:00 and check the heating system again. There is nothing to pay for the second check. Thank you for your patience!
   - title: Try the same
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       ChatGPT writes a calm reply to the client.
     prompt: |
       A client wrote: “The heating is broken again! I paid 200, and for what? Be here tomorrow!”
       Tell him I can come on Thursday at 10, and there is nothing to pay for the check. Write a polite, short reply.
-    there: There, paste the text into the box, then press the arrow.
+    there: There, hold your finger on the box, press **Paste**, then press the arrow.
     image:
-      src: media/shared/chatgpt/paste-devices.svg
-      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed (on a Mac, Cmd).'
-      marked: [Paste, Ctrl, V]
-    tip: 'On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then hold down Ctrl (on a Mac, Cmd) and press V.'
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
+      marked: [Paste]
+    tip: 'No menu? Press the box once, then hold your finger on it again.'
+  - title: Try the same
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      ChatGPT writes a calm reply to the client.
+    prompt: |
+      A client wrote: “The heating is broken again! I paid 200, and for what? Be here tomorrow!”
+      Tell him I can come on Thursday at 10, and there is nothing to pay for the check. Write a polite, short reply.
+    there: There, click the box, hold down Ctrl (on a Mac, ⌘ Cmd) and press V, then press the arrow.
+    image:
+      src: media/shared/chatgpt/paste-computer.svg
+      alt: 'ChatGPT on a computer, chatgpt.com in the address bar. The pointer in the text box; on the keyboard below, the keys Ctrl and V ringed.'
+      marked: [Ctrl, V]
+    tip: 'Nothing appeared? First press **1. Copy**, then click the box again, hold down Ctrl (on a Mac, ⌘ Cmd) and press V.'
   - title: Now, a client of yours
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Open the client's message or email and copy it. After pasting, delete the surname and address.
 
       Promises right? Under the answer, press the two sheets and paste it into your chat with the client.
-    there: There, paste the client's message, add what to answer, then press the arrow.
+    there: There, hold your finger on the box, press **Paste**, add what to answer, then press the arrow.
     image:
-      src: media/shared/chatgpt/paste-devices.svg
-      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed (on a Mac, Cmd).'
-      marked: [Paste, Ctrl, V]
-    tip: 'Too soft? Write **Firmer**. Wrong promises? Tell ChatGPT what to fix. Copy a message on a phone: hold your finger on it and press **Copy**. On a computer: select it, then hold down Ctrl (on a Mac, Cmd) and press C. No such message right now? Make one up.'
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
+      marked: [Paste]
+    tip: 'Too soft? Write **Firmer**. Wrong promises? Tell ChatGPT what to fix. Copy a message: hold your finger on it and press **Copy**. No such message right now? Make one up.'
+  - title: Now, a client of yours
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Open the client's message or email and copy it. After pasting, delete the surname and address.
+
+      Promises right? Under the answer, press the two sheets and paste it into your chat with the client.
+    there: There, click the box, hold down Ctrl (on a Mac, ⌘ Cmd) and press V, add what to answer, then press the arrow.
+    image:
+      src: media/shared/chatgpt/paste-computer.svg
+      alt: 'ChatGPT on a computer, chatgpt.com in the address bar. The pointer in the text box; on the keyboard below, the keys Ctrl and V ringed.'
+      marked: [Ctrl, V]
+    tip: 'Too soft? Write **Firmer**. Wrong promises? Tell ChatGPT what to fix. Copy a message: select it, then hold down Ctrl (on a Mac, ⌘ Cmd) and press C. No such message right now? Make one up.'
 ---
 You decide what to answer. AI helps you say it politely and briefly.
 

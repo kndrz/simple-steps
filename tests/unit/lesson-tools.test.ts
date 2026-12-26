@@ -16,7 +16,7 @@ import {
   untrackedTranslations,
 } from '../../scripts/i18n-status';
 import { checkAll, checkContent } from '../../scripts/lessons-check';
-import { lessonIds, readLesson, setFrontMatter, translatableText, wholeHistory } from '../../scripts/lib/lessons';
+import { blobId, lessonIds, readLesson, setFrontMatter, translatableText, wholeHistory } from '../../scripts/lib/lessons';
 import { migrateStamps } from '../../scripts/migrations/stamps';
 import { newLesson, nextNumber, SCAFFOLD_STEPS, stepsProblem } from '../../scripts/new-lesson';
 import { direction, nativeName, newLocale, retargetMedia, setMetaString, WORD_FLAGS } from '../../scripts/new-locale';
@@ -648,6 +648,25 @@ describe('lessons:check: levels, tracks and skills', () => {
   });
 });
 
+describe('blobId (the stamps of translations)', () => {
+  it('names a file as git does: its bytes, a Windows checkout as the committed text, a sha256 repository its own way', () => {
+    const says = (path: string, cwd = root) => execFileSync('git', ['hash-object', '--', path], { cwd, encoding: 'utf8' }).trim();
+    writeFileSync(join(root, 'a.md'), 'Ąžuolas – „čia“\n');
+    writeFileSync(join(root, 'empty.md'), '');
+    for (const f of ['a.md', 'empty.md', 'locales/en.json', 'public/media/placeholder.svg']) expect(blobId(f, root), f).toBe(says(f));
+    expect(blobId('nowhere.md', root)).toBeUndefined();
+    const committed = blobId('a.md', root);
+    git('config', 'core.autocrlf', 'true');
+    writeFileSync(join(root, 'a.md'), 'Ąžuolas – „čia“\r\n');
+    expect(blobId('a.md', root)).toBe(committed);
+    const other = join(root, 'other');
+    gitIn(root, 'init', '-q', '--object-format=sha256', other);
+    writeFileSync(join(other, 'a.md'), 'a\n');
+    expect(blobId('a.md', other)).toMatch(/^[0-9a-f]{64}$/);
+    expect(blobId('a.md', other)).toBe(says('a.md', other));
+  });
+});
+
 describe('front matter helpers', () => {
   it('setFrontMatter keeps everything else and places new fields', () => {
     const text = '---\nid: 01-a # keep me\nstatus: published\ntitle: A\n---\nBody\n';
@@ -850,9 +869,11 @@ describe('migrate step-kinds', () => {
     expect(own.recipe).toBeUndefined();
     expect(migrateStepKinds(root).changed).toEqual([]);
     // A branch that has the kinds already only gets the recipe.
-    writeFileSync(file('en', '13-what-is-ai'), (now.get('13-what-is-ai') ?? '').replace('recipe: understand\n', ''));
-    expect(migrateStepKinds(root)).toEqual({ changed: ['en/13-what-is-ai'], guessed: [] });
-    expect(readFileSync(file('en', '13-what-is-ai'), 'utf8')).toBe(now.get('13-what-is-ai'));
+    const sample = ids[0] ?? '';
+    expect(sample).not.toBe('');
+    writeFileSync(file('en', sample), (now.get(sample) ?? '').replace(/^recipe: .*\n/m, ''));
+    expect(migrateStepKinds(root)).toEqual({ changed: [`en/${sample}`], guessed: [] });
+    expect(readFileSync(file('en', sample), 'utf8')).toBe(now.get(sample));
   });
 
   it('a lesson from before says how to upgrade it', () => {

@@ -209,9 +209,10 @@ describe('the stored value: LessonProgress.lookBack', () => {
     const session = new MemoryStorage();
     const a = store(storage, session);
     a.markLessonFinished('01-email');
-    // Another tab deleted and made progress again: this tab's ticket is old, so the tab is held.
+    // Another tab deleted, went on with a press and made progress again: this tab's ticket is old, so the tab is held.
     const other = store(storage, new MemoryStorage());
     other.reset();
+    other.adopt();
     other.markLessonFinished('01-email');
     const held = store(storage, session);
     expect(held.isHeld()).toBe(true);

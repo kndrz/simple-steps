@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 208 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija.
+# Verčiant: verskite žodžius ir vardus, palikite atsakymų tvarką ir right:.
+check:
+  - question: Rašote „Gintarė“, o telefonas iškart parašė „Gintaras“. Ką darote?
+    answers:
+      - text: Iš karto atšaukiu pakeitimą.
+        right: true
+        why: Taip grįš žodis, kurį parašėte.
+      - text: Ištrinu visą žinutę.
+        why: Nereikia. Užtenka atšaukti vieną pakeitimą.
+      - text: Siunčiu taip – supras.
+        why: Gali ir nesuprasti. Atšaukite pakeitimą ir siųskite.
+  - question: Telefonas kas kartą pakeičia jūsų gatvės pavadinimą. Kas padės visam laikui?
+    answers:
+      - text: Rašyti tik didžiosiomis raidėmis.
+        why: Telefonas taiso ir didžiąsias raides. Išjunkite automatinį taisymą.
+      - text: Išjungti automatinį taisymą.
+        right: true
+        why: Tada telefonas žodžių pats nebekeis.
+      - text: Įsigyti kitą telefoną.
+        why: Nereikia. Užtenka vieno jungiklio nustatymuose.
+  - question: Automatinį taisymą išjungėte ir parašėte „labs rytas“. Kas bus?
+    answers:
+      - text: Telefonas vis tiek pataisys.
+        why: Ne. Išjungtas jis žodžių nebekeičia.
+      - text: Žinutė neišsiųs.
+        why: Išsiųs. Tik klaidą teks pataisyti pačiam.
+      - text: Liks „labs“ – pataisote patys.
+        right: true
+        why: Telefonas rašo tiksliai taip, kaip spaudžiate.

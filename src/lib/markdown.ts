@@ -3,6 +3,9 @@
  * in a lesson is shown as plain text, never as markup (lessons come from pull requests).
  * `lessons:check` also fails on raw HTML, so a reviewer sees it before it is merged.
  *
+ * A link goes to a web address, a page or a place of this site, an email address or a phone number.
+ * Any other target (`//host`, `javascript:`) leaves its words without a link; `lessons:check` names it.
+ *
  * Every outside link (http or https) opens in a new tab, so the learner never leaves the lesson's
  * own tab (docs/LESSONS.md, "Doing it on the same device"): `target="_blank" rel="noopener"`, the
  * same as the "Open gmail.com" key, with a small icon and words for screen readers, "(opens in a
@@ -13,11 +16,14 @@
  */
 import { Marked, type Tokens } from 'marked';
 import { type EmailWords, emailCopyHtml, emailHintHtml, isEmailAddress } from './email-copy';
-import { NEW_TAB_TITLE } from './links';
-import { escapeHtml } from './template';
+import { NEW_TAB_TITLE, OWN_PATH } from './links';
+import { escapeHtml, escapeOnce, unescapeHtml } from './template';
+import { keyPieces } from './address-breaks';
 
 /** A link that leaves this website: a whole web address. The site's own links are paths (/lt/…). */
 export const OUTSIDE_LINK = /^https?:\/\//i;
+/** What else a link may open: a place on the page, an email (with more than an address), a phone number. */
+const IN_PLACE = /^(?:#|mailto:|tel:)\S*$/i;
 
 /** Lucide's external-link icon (the "Open gmail.com" key's), as plain SVG: the renderer has no components. */
 const NEW_TAB_ICON =
@@ -30,7 +36,11 @@ const NEW_TAB_ICON =
  */
 const withIcon = (text: string) => {
   const end = /^([\s\S]*\s)?([^\s<>]+)$/u.exec(text);
-  return end ? `${end[1] ?? ''}<span class="link-end">${end[2]}${NEW_TAB_ICON}</span>` : `${text}${NEW_TAB_ICON}`;
+  if (!end) return `${text}${NEW_TAB_ICON}`;
+  // A long address may break between its pieces, as on a key, or it is wider than a 320px phone with its arrow (lesson 207).
+  const pieces = keyPieces(end[2] ?? '');
+  const last = pieces.pop();
+  return `${end[1] ?? ''}${pieces.map((piece) => `${piece}<wbr>`).join('')}<span class="link-end">${last}${NEW_TAB_ICON}</span>`;
 };
 
 /** Does rendered HTML hold an address with its key but not yet the line under it? */
@@ -61,11 +71,13 @@ export function keepWhole(html: string): string {
 export function createMarkdown(newTab: string, email: EmailWords): Marked {
   return new Marked({
     renderer: {
-      html: ({ text }) => escapeHtml(text),
+      html: ({ text }) => escapeOnce(text),
       text(token: Tokens.Text | Tokens.Escape) {
         if ('tokens' in token && token.tokens) return this.parser.parseInline(token.tokens);
-        return keepWhole('escaped' in token && token.escaped ? token.text : escapeHtml(token.text));
+        // Escaped always: after a typed <kbd> or <code> marked flags the text as HTML to print the way it is.
+        return keepWhole(escapeOnce(token.text));
       },
+      codespan: ({ text }) => `<code>${escapeOnce(text)}</code>`,
       paragraph({ tokens }: Tokens.Paragraph) {
         const inner = this.parser.parseInline(tokens);
         return `<p>${inner}</p>\n${needsEmailHint(inner) ? `${emailHintHtml(email)}\n` : ''}`;
@@ -78,15 +90,18 @@ export function createMarkdown(newTab: string, email: EmailWords): Marked {
         // The address is shown whole, whatever the link's words: it is what people copy.
         const address = token.href.replace(/^mailto:/i, '');
         if (address !== token.href && isEmailAddress(address)) return emailCopyHtml(address, email);
-        const text = token.tokens ? this.parser.parseInline(token.tokens) : escapeHtml(token.text);
+        const text = token.tokens ? this.parser.parseInline(token.tokens) : escapeOnce(token.text);
         const hint = `<span class="visually-hidden"> ${escapeHtml(newTab)}</span>`;
+        const href = unescapeHtml(token.href);
         // One of the site's own screens in a new tab (`tab:progress`, src/lib/links.ts): the lesson keeps its tab.
-        if (token.title === NEW_TAB_TITLE && token.href.startsWith('/')) {
-          return `<a href="${escapeHtml(token.href)}" target="_blank" rel="noopener">${withIcon(text)}${hint}</a>`;
+        if (token.title === NEW_TAB_TITLE && OWN_PATH.test(href)) {
+          return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener">${withIcon(text)}${hint}</a>`;
         }
-        if (!OUTSIDE_LINK.test(token.href) || !URL.canParse(token.href)) return false;
-        const title = token.title ? ` title="${escapeHtml(token.title)}"` : '';
-        return `<a href="${escapeHtml(new URL(token.href).href)}"${title} target="_blank" rel="noopener">${withIcon(text)}${hint}</a>`;
+        const title = token.title ? ` title="${escapeOnce(token.title)}"` : '';
+        if (OUTSIDE_LINK.test(href) && URL.canParse(href)) {
+          return `<a href="${escapeHtml(new URL(href).href)}"${title} target="_blank" rel="noopener">${withIcon(text)}${hint}</a>`;
+        }
+        return OWN_PATH.test(href) || IN_PLACE.test(href) ? `<a href="${escapeHtml(href)}"${title}>${text}</a>` : text;
       },
       /**
        * A table whose cells know the name of their column (`data-label`): on a narrow phone the rows
@@ -94,7 +109,7 @@ export function createMarkdown(newTab: string, email: EmailWords): Marked {
        */
       table(token: Tokens.Table) {
         const align = (c: Tokens.TableCell) => (c.align ? ` align="${c.align}"` : '');
-        const labels = token.header.map((c) => escapeHtml(c.text.replace(/[*_`]/g, '')));
+        const labels = token.header.map((c) => escapeOnce(c.text.replace(/[*_`]/g, '')));
         // The roles say "table" even where the phone's layout stacks the rows (some readers drop it then).
         const head = token.header
           .map((c) => `<th role="columnheader" scope="col"${align(c)}>${this.parser.parseInline(c.tokens)}</th>`)

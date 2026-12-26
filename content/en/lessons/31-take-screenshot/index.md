@@ -1,7 +1,7 @@
 ---
 id: 31-take-screenshot
 status: published
-translatedFrom: {lang: lt, source: "1365dcf51c5e", practice: "311c1d9beca9"}
+translatedFrom: {lang: lt, source: "2d1e4d7e68b4", practice: "311c1d9beca9"}
 order: 31
 group: device
 reviewed: 2026-12-23
@@ -24,7 +24,7 @@ explain:
   alt: 'From left to right: a phone, a yellow camera and a helper.'
   lines:
     - It is like taking a photo of your screen, without a camera.
-    - You can send it to AI or to someone close to you. They see what you see.
+    - You can send it to AI or to someone close to you. They see everything on your screen, so look at it first.
 steps:
   - title: Take a screenshot
     kind: do

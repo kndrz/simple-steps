@@ -42,7 +42,7 @@ steps:
     text: Paskambinkite pažįstamam žmogui. Pokalbio metu kelis kartus paspauskite garsumo didinimo mygtuką šone (1) – balsas taps garsesnis. Vis tiek tylu? Ekrane paspauskite garsiakalbio ženklą (2).
     image:
       src: media/shared/callsound/callsound-android.svg
-      alt: 'Du telefonai su pokalbio ekranu. 1 – apibrėžtas garsumo mygtukas dešiniajame šone, ekrane garsumo juosta. 2 – apibrėžtas apvalus mygtukas su garsiakalbio ženklu.'
+      alt: 'Telefonas su pokalbio ekranu. 1 – apibrėžtas garsumo mygtukas dešiniajame šone, ekrane garsumo juosta. 2 – padidintoje mygtukų eilėje apibrėžtas apvalus mygtukas su garsiakalbio ženklu.'
       marked: [garsiakalbio ženklą]
     tip: Ne tas mygtukas? Šone paprastai yra du. Ilgesnis – garsumo, spauskite jo viršutinį galą. Trumpesnis – įjungimo. Garsiakalbio mygtukas dažnai užrašytas „Garsiakalbis“. Paspaudus dar kartą, vėl girdėsite tik prie ausies. Nėra kam paskambinti? Išbandykite, kai kas nors paskambins jums.
   - title: Pagarsinkite pokalbį
@@ -52,7 +52,7 @@ steps:
     text: Paskambinkite pažįstamam žmogui. Pokalbio metu kelis kartus paspauskite garsumo didinimo mygtuką kairiajame šone (1) – balsas taps garsesnis. Vis tiek tylu? Ekrane paspauskite garsiakalbio ženklą (2).
     image:
       src: media/shared/callsound/callsound-iphone.svg
-      alt: 'Du „iPhone“ ekranai su pokalbiu. 1 – apibrėžtas garsumo didinimo mygtukas kairiajame šone, ekrane garsumo juosta. 2 – apibrėžtas apvalus mygtukas su garsiakalbio ženklu.'
+      alt: '„iPhone“ ekranas su pokalbiu. 1 – apibrėžtas garsumo didinimo mygtukas kairiajame šone, ekrane garsumo juosta. 2 – padidintoje mygtukų eilėje apibrėžtas apvalus mygtukas su garsiakalbio ženklu.'
       marked: [garsiakalbio ženklą]
     tip: Kairėje viršuje yra mažas mygtukas ar jungiklis – jo nelieskite. Žemiau – du garsumo mygtukai, reikia viršutinio iš jų. Dešinėje esantis mygtukas pokalbį baigia. Atsirado sąrašas? Pasirinkite eilutę su garsiakalbio ženklu. Paspaudus dar kartą, vėl girdėsite tik prie ausies. Nėra kam paskambinti? Išbandykite, kai kas nors paskambins jums.
 ---

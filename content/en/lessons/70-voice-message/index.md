@@ -12,7 +12,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/voice-*.svg).
 id: 70-voice-message
 status: published
-translatedFrom: {lang: lt, source: "101232f9099f", practice: "78c78ad3cbe7"}
+translatedFrom: {lang: lt, source: "06a8ab8516d9", practice: "78c78ad3cbe7"}
 order: 299
 group: device
 reviewed: 2026-12-25
@@ -37,7 +37,7 @@ steps:
     text: Open the app you use to write to people close to you, and the chat with one of them. At the end of the text box, or next to it, find the microphone sign (1).
     image:
       src: media/shared/basics/voice-mic.svg
-      alt: A chat on a phone. 1, at the bottom, at the end of the text box, a blue button with a microphone, outlined.
+      alt: 'A chat on a phone; beside it, the bottom of the screen enlarged. 1, at the end of the text box, a blue button with a microphone, outlined.'
     tip: You see a camera instead of the microphone? Press it once, and the sign changes to a microphone.
   - title: Hold and talk
     kind: do
@@ -45,7 +45,7 @@ steps:
     text: Hold your finger on the microphone (1) and talk as you would on the phone. When you finish, let go, and the message is sent (2).
     image:
       src: media/shared/basics/voice-hold.svg
-      alt: 'Two phones. 1, a finger holds the red microphone button; to its left, a red dot and an arrow pointing left. 2, in the chat, a blue message with sound waves, outlined.'
+      alt: 'A phone; beside it, the bottom of the screen enlarged. 1, a finger holds the red microphone button; to its left, a red dot and a left arrow. Then the chat: 2, a blue voice message, outlined.'
     tip: The phone asks whether to allow recording? Press “Allow” and hold your finger on the microphone again. Changed your mind? Without letting go, slide your finger left. In Messenger, does recording start as soon as you press? Talk, then press the send arrow. Want to delete it? Press the bin.
   - title: A long message, without holding
     kind: do
@@ -53,7 +53,7 @@ steps:
     text: Hold your finger on the microphone and slide your finger up to the lock (1). Now talk without holding. When you finish, press the send arrow (2).
     image:
       src: media/shared/basics/voice-lock.svg
-      alt: 'Two phones. 1, above the red microphone, a lock, outlined, and an arrow pointing up. 2, in place of the microphone, a blue send arrow, outlined.'
+      alt: 'A phone; beside it, the part above the microphone enlarged. 1, above the red microphone, a lock, outlined, and an arrow pointing up. Then the bottom of the screen: 2, a blue send arrow, outlined.'
     tip: Got a voice message? Press the triangle on it to hear it.
 ---
 A voice message is not a call: the other person listens when they have time.

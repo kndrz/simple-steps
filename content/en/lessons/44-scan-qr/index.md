@@ -15,7 +15,7 @@
 # example.com is an example address.
 id: 44-scan-qr
 status: published
-translatedFrom: {lang: lt, source: "e39500c34779", practice: "2f9d6adc60b1"}
+translatedFrom: {lang: lt, source: "9543ca7d0c9e", practice: "2f9d6adc60b1"}
 order: 120
 group: device
 reviewed: 2026-12-24
@@ -55,11 +55,13 @@ steps:
   - title: Read the address
     kind: do
     away: true
+    sensitive: false
     text: |
-      Aim the camera at the code again. The address in the link (1) looks like the place's name? Press the link. Long or strange? Don't press it.
+      Aim the camera at the code again. Read the address in the link (1) letter by letter. Press it only if it really is that place's.
     image:
       src: media/shared/qr/qr-link.svg
       alt: 'The phone camera shows a QR code with a link under it: a globe sign and the address example.com. On the right, the link enlarged and ringed (1).'
-    warning: Scammers can stick their own code on a parking meter. The page asks for your card? Don't type anything. Pay at the machine or in the official app.
+    tip: A code on a parking meter? Pay at the machine or in the official app.
+    warning: Scammers stick on codes of their own. The page asks for your card or a password? Don't type anything.
 ---
 Next time you'll open a menu, a ticket or instructions in a moment. Just always read the address first.

@@ -1,9 +1,11 @@
 ---
 # Everyday lesson: an icon for a site you use often, on the phone's Home screen. Not learner text.
 # Facts checked 2026-12-25:
-# - iPhone (iOS 26, Safari): "Tap the More button, then tap Share" (with the Bottom or Top tabs layout, the Share button
-#   straight away), "Scroll down and tap Add to Home Screen", "Tap Add"
-#   (https://support.apple.com/guide/iphone/iph42ab2f3a7/26/ios/26).
+# - iPhone (iOS 27, Safari, read 2026-12-26): "Tap [the Page Menu button], then tap Share" (with the Bottom or Top tabs
+#   layout: "tap [the Share button]"), "Scroll down the list of options, then tap Add to Home Screen", "Tap Add"
+#   (https://support.apple.com/guide/iphone/iph42ab2f3a7/27/ios/27). The bar, left to right: Back, Page menu, search
+#   field, Reload, More. iOS 26 said "Tap the More button, then tap Share"
+#   (https://support.apple.com/guide/iphone/iph42ab2f3a7/26/ios/26): that is step 3's tip.
 # - Android (Chrome): the three dots at the top right › "Add to Home screen" › sometimes "Create shortcut" or
 #   "Install" › "Add". Google's Chrome help (https://support.google.com/chrome/answer/9658361, read 2026-12-25) says
 #   More › "Install and create shortcut" › "Install": that is step 2's tip. The other words come from how-to pages of other sites, not from a Google source or a real
@@ -16,7 +18,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/homescreen/*.svg).
 id: 52-home-screen
 status: published
-translatedFrom: {lang: lt, source: "84ee602d0c64", practice: "ad79173899fc"}
+translatedFrom: {lang: lt, source: "ed88e525d53f", practice: "ad79173899fc"}
 unverified: the Android menu words come from how-to pages, not from a real screen
 order: 277
 group: device
@@ -32,7 +34,7 @@ platforms: [android, iphone]
 short:
   - Open the website you use often.
   - On an Android phone, press the three dots at the top, then **Add to Home screen** and **Add**.
-  - On an iPhone, press the three dots at the bottom, **Share**, then **Add to Home Screen** and **Add**.
+  - On an iPhone, press the small sign left of the address, **Share**, then **Add to Home Screen** and **Add**.
   - Open the website by pressing its icon on the Home screen.
 steps:
   - title: Why it helps
@@ -48,19 +50,19 @@ steps:
     text: On this page, press the three dots at the top right (1), then **Add to Home screen** (2).
     image:
       src: media/shared/homescreen/menu-android.svg
-      alt: 'Two Android phones with a website. 1: the three dots at the top right, circled. 2: in the menu that opened, the line with a phone and a plus, circled.'
+      alt: 'An Android phone with a website and a menu open. Shown bigger on the right: 1, the three dots at the top right, circled; 2, in the menu, the line with a phone and a plus, circled.'
       marked: [Add to Home screen]
     tip: No such line? Press “Install and create shortcut”, then “Install”. No three dots at the top, but three lines at the bottom right? Press them, then “Add page to” and “Home screen”.
   - title: Open the menu
     kind: do
     only: [iphone]
     away: none
-    text: At the bottom of Safari, press the three dots (1), then **Share** (2).
+    text: At the bottom of Safari, press the small sign left of the address (1), then **Share** (2).
     image:
       src: media/shared/homescreen/share-iphone.svg
-      alt: 'Two iPhones with a website. 1: the three dots at the bottom right, enlarged beside it and circled. 2: in the menu that opened, the line with a square and an arrow up, circled.'
+      alt: 'Two iPhones with a website. 1: at the bottom, left of the address, a small sign, enlarged above it and circled. 2: in the menu that opened, the line with a square and an arrow up, circled.'
       marked: [Share]
-    tip: 'No three dots? Press the square with the arrow up: it is the Share button. On an iPad it is at the top right.'
+    tip: 'No “Share” in that menu? Press the three dots right of the address, then “Share”. See a square with an arrow up? That is the Share button (on an iPad, at the top right).'
   - title: Add the icon
     kind: do
     only: [android]
@@ -101,17 +103,17 @@ steps:
     text: 'Open a website you use often, for example the one to book a doctor. Do the same: the three dots (1), then **Add to Home screen** (2).'
     image:
       src: media/shared/homescreen/menu-android.svg
-      alt: 'Two Android phones with a website. 1: the three dots at the top right, circled. 2: in the menu that opened, the line with a phone and a plus, circled.'
+      alt: 'An Android phone with a website and a menu open. Shown bigger on the right: 1, the three dots at the top right, circled; 2, in the menu, the line with a phone and a plus, circled.'
       marked: [Add to Home screen]
     warning: Never make an icon for your bank from a link in a message. For the bank, use its app.
   - title: Now your own website
     kind: do
     only: [iphone]
     away: true
-    text: 'Open a website you use often, for example the one to book a doctor. Do the same: the three dots (1), **Share** (2), then **Add to Home Screen**.'
+    text: 'Open a website you use often, for example the one to book a doctor. Do the same: the small sign left of the address (1), **Share** (2), then **Add to Home Screen**.'
     image:
       src: media/shared/homescreen/share-iphone.svg
-      alt: 'Two iPhones with a website. 1: the three dots at the bottom right, enlarged beside it and circled. 2: in the menu that opened, the line with a square and an arrow up, circled.'
+      alt: 'Two iPhones with a website. 1: at the bottom, left of the address, a small sign, enlarged above it and circled. 2: in the menu that opened, the line with a square and an arrow up, circled.'
       marked: [Share]
       unmarked: {Add to Home Screen: later}
     warning: Never make an icon for your bank from a link in a message. For the bank, use its app.

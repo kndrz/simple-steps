@@ -720,6 +720,11 @@ function setUp(root: HTMLElement) {
     draw();
   });
 
+  // Enter held down answers once: its repeats fell on the next task's empty field, each one a miss.
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && event.repeat) event.preventDefault();
+  });
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const current = now();

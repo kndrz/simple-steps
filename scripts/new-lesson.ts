@@ -20,7 +20,7 @@ import { LESSON_ID, lessonNumber } from '../src/lib/schema.ts';
 import { contentLangs, lessonFile, lessonIds, localeCodeProblem, mediaFolder, readLesson } from './lib/lessons.ts';
 import { parse } from 'yaml';
 import { loadConfigFile } from './lib/config.mjs';
-import { answerHelp } from './lib/cli.ts';
+import { answerHelp, isMain } from './lib/cli.ts';
 
 const template = (name: string) => readFileSync(new URL(`./templates/${name}`, import.meta.url), 'utf8');
 
@@ -175,7 +175,7 @@ function main() {
   5. Set status: review and open a pull request with the sheet (docs/LESSONS.md)`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   try {
     main();
   } catch (e) {

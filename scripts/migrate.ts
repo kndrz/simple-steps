@@ -9,7 +9,7 @@
  * twice: a lesson that has what it adds is left alone.
  */
 import { readdirSync, readFileSync } from 'node:fs';
-import { answerHelp } from './lib/cli.ts';
+import { answerHelp, isMain } from './lib/cli.ts';
 
 const dir = new URL('./migrations/', import.meta.url);
 
@@ -41,4 +41,4 @@ async function main() {
   await mod.main();
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta.url)) await main();
