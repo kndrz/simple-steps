@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 104 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Rašėte prašymą ir netyčia ištrynėte visą pastraipą. Ką darote?
+    answers:
+      - text: Rašau pastraipą iš naujo.
+        why: Nereikia. Klavišai „Ctrl“ ir „Z“ grąžins ją per akimirką.
+      - text: Kartu paspaudžiu „Ctrl“ ir „Z“.
+        right: true
+        why: Pastraipa grįš. „Mac“ kompiuteryje – „Cmd“ ir „Z“.
+      - text: Uždarau dokumentą neišsaugojęs.
+        why: Taip prarasite ir tai, kas liko.
+  - question: Paspaudžiate „Ctrl“, paleidžiate ir tada paspaudžiate „Z“. Nieko neįvyksta. Kodėl?
+    answers:
+      - text: Klavišus reikia spausti kartu.
+        right: true
+        why: Laikykite nuspaudę „Ctrl“ ir tik tada paspauskite „Z“.
+      - text: Kompiuteris sugedo.
+        why: Ne. Klavišai buvo paspausti ne kartu.
+      - text: Šioje programoje atšaukti negalima.
+        why: Beveik visos programos tai leidžia. Laikykite „Ctrl“ nuspaudę.
+  - question: Laiškas jau išsiųstas su klaida. Ar „Ctrl“ ir „Z“ jį sugrąžins?
+    answers:
+      - text: Taip, laiškas grįš.
+        why: Ne. Išsiųsto laiško šie klavišai nesugrąžina.
+      - text: Ne, jie atšaukia tik veiksmus jūsų kompiuteryje.
+        right: true
+        why: Klaidą ištaisysite nauju laišku.
+      - text: Taip, jei paspausiu kelis kartus.
+        why: Ne. Išsiųstas laiškas jau pas gavėją.

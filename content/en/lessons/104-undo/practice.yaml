@@ -1,0 +1,30 @@
+# Check yourself for lesson 104 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You were writing a form and deleted a whole paragraph by accident. What do you do?
+    answers:
+      - text: I type the paragraph again.
+        why: No need. Ctrl and Z bring it back in a moment.
+      - text: I press Ctrl and Z together.
+        right: true
+        why: The paragraph comes back. On a Mac, Cmd and Z.
+      - text: I close the document without saving.
+        why: That way you lose what was left too.
+  - question: You press Ctrl, let go, then press Z. Nothing happens. Why?
+    answers:
+      - text: The keys have to be pressed together.
+        right: true
+        why: Hold down Ctrl, then press Z.
+      - text: The computer is broken.
+        why: No. The keys weren't pressed together.
+      - text: This program can't undo.
+        why: Nearly every program can. Keep Ctrl held down.
+  - question: An email with a mistake is already sent. Will Ctrl and Z bring it back?
+    answers:
+      - text: Yes, the email comes back.
+        why: No. These keys can't bring back a sent email.
+      - text: No, they only undo things on your computer.
+        right: true
+        why: Fix the mistake with a new email.
+      - text: Yes, if I press them a few times.
+        why: No. The sent email is already with the other person.
