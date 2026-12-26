@@ -1,0 +1,33 @@
+# Check yourself for lesson 91 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real phone.
+check:
+  - question: You're cooking from a recipe on your phone, and the screen keeps going dark. What do you do?
+    answers:
+      - text: I make the screen time longer.
+        right: true
+        why: Choose 5 minutes, for example. That is enough time to read.
+      - text: I make the screen brighter.
+        why: Brightness won't help here. Make the time before the screen goes dark longer.
+      - text: I take the phone in for repair.
+        why: The phone isn't broken. It saves its battery that way. Make the time longer in Settings.
+  - question: On your iPhone you chose 5 minutes, but the screen still goes dark after 30 seconds. Why?
+    image:
+      src: media/shared/screen/autolock-lowpower-iphone.svg
+      alt: 'An iPhone''s display settings: one line is grey, with 30 beside it. At the top, the battery sign; beside the phone, the same battery bigger, in yellow.'
+    answers:
+      - text: Low Power Mode is on.
+        right: true
+        why: While it is on, the screen goes dark after 30 seconds. The yellow battery shows it.
+      - text: The choice somehow wasn't saved.
+        why: It was saved. Low Power Mode just limits it to 30 seconds.
+      - text: The screen is broken.
+        why: It isn't. The yellow battery shows that Low Power Mode is on.
+  - question: A neighbour says to set the screen to never go dark. What do you say?
+    answers:
+      - text: A few minutes is better.
+        right: true
+        why: The battery lasts longer, and a phone left lying about locks by itself.
+      - text: Great idea, that's handier.
+        why: The battery runs down fast, and anyone can use a phone left lying about.
+      - text: That would ruin the screen.
+        why: It wouldn't, but the battery runs down fast and the phone stays unlocked.
