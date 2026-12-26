@@ -19,7 +19,9 @@
 #   button, search field, Reload button, and More button“ (iph1fbef4daa), o „Dokumento paieška“ – lapas su
 #   didinamuoju stiklu („Apple“ bendruomenė, iOS 26: „a little page icon with a magnifying glass“). Senesnis
 #   kelias tip'e: trys taškai › „Bendrinti“ › „Ieškoti puslapyje“ (applelocalization.com, iOS 26.7.1,
-#   SafariServices · Find on Page).
+#   SafariServices · Find on Page). „iOS 27“ „Bendrinti“ perkėlė į „Puslapio meniu“ („Tap [the Page Menu button], then
+#   tap Share“, https://support.apple.com/guide/iphone/iph42ab2f3a7/27/ios/27, skaityta 2026-12-26): tip'as pirma siūlo
+#   bendrinimo mygtuką (kortelės apačioje ar viršuje), o trys taškai – senesniam „iPhone“.
 # - Kiekvienas žingsnis – atskiras puslapis, o paieškos juosta užsidaro, kai puslapis pasikeičia. Todėl
 #   2 žingsnis atidaro paiešką ir ieško tame pačiame puslapyje (Anos žinutėje „cukr“ randa „cukraus“ ir
 #   „cukrus“), o 3 žingsnis – jau jūsų puslapis kitame skirtuke. Tip'uose žodžio „cukr“ nėra: „Chrome“
@@ -89,7 +91,7 @@ steps:
     image:
       src: media/shared/findpage/find-open-iphone.svg
       alt: '„iPhone“ telefonas su svetaine. 1 – apačioje, adreso eilutės kairėje, apibrėžtas mažas ženklas. 2 – atsidariusio meniu apačioje kairėje apibrėžtas lapas su didinamuoju stiklu.'
-    tip: Tokio ženklo nėra? Paspauskite tris taškus apačioje dešinėje, tada „Bendrinti“, o sąraše – „Ieškoti puslapyje“.
+    tip: Tokio ženklo nėra? Paspauskite kvadratą su rodykle aukštyn, o sąraše – „Ieškoti puslapyje“. Senesniame „iPhone“ – pirma trys taškai dešinėje, tada „Bendrinti“.
   - title: Raskite žodį čia pat
     kind: do
     only: [windows, chromebook]

@@ -850,9 +850,11 @@ describe('migrate step-kinds', () => {
     expect(own.recipe).toBeUndefined();
     expect(migrateStepKinds(root).changed).toEqual([]);
     // A branch that has the kinds already only gets the recipe.
-    writeFileSync(file('en', '13-what-is-ai'), (now.get('13-what-is-ai') ?? '').replace('recipe: understand\n', ''));
-    expect(migrateStepKinds(root)).toEqual({ changed: ['en/13-what-is-ai'], guessed: [] });
-    expect(readFileSync(file('en', '13-what-is-ai'), 'utf8')).toBe(now.get('13-what-is-ai'));
+    const sample = ids[0] ?? '';
+    expect(sample).not.toBe('');
+    writeFileSync(file('en', sample), (now.get(sample) ?? '').replace(/^recipe: .*\n/m, ''));
+    expect(migrateStepKinds(root)).toEqual({ changed: [`en/${sample}`], guessed: [] });
+    expect(readFileSync(file('en', sample), 'utf8')).toBe(now.get(sample));
   });
 
   it('a lesson from before says how to upgrade it', () => {

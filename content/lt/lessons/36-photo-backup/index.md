@@ -53,7 +53,7 @@ steps:
     text: Atidarykite programėlę **Nuotraukos**. Paspauskite profilio nuotrauką ar raidę viršuje dešinėje (1), tada **Nuotraukų nustatymai** (2) ir **Atsarginė kopija** (3). Matote ne savo vardą? Kopijos neįjunkite – nuotraukos keliautų į to žmogaus paskyrą.
     image:
       src: media/shared/backup/android-open.svg
-      alt: 'Trys telefonai su „Google“ nuotraukomis. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – lange apibrėžta eilutė su krumpliaračiu. 3 – sąraše apibrėžta eilutė su debesėliu.'
+      alt: 'Trys padidintos „Google“ nuotraukų ekranų dalys. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – lange apibrėžta eilutė su krumpliaračiu. 3 – sąraše apibrėžta eilutė su debesėliu.'
       marked: [Nuotraukų nustatymai, Atsarginė kopija]
       unmarked: {Nuotraukos: earlier}
     tip: „Google“ programėlė **Nuotraukos** – su spalvotu malūnėliu. Rasite ją tarp visų programėlių. Paprašė prisijungti? Prisijunkite su „Google“ paskyra, kurią naudojate telefone.
@@ -64,7 +64,7 @@ steps:
     text: Atidarykite programėlę **Nustatymai**. Paspauskite savo vardą (1), **„iCloud“** (2), tada **Nuotraukos** (3). Viršuje – ne jūsų vardas? Kopijos neįjunkite – nuotraukos keliautų į to žmogaus paskyrą.
     image:
       src: media/shared/backup/iphone-open.svg
-      alt: 'Trys „iPhone“ ekranai. 1 – nustatymų viršuje apibrėžta eilutė su jūsų vardu. 2 – paskyros puslapyje apibrėžta eilutė su debesėliu. 3 – apibrėžta eilutė su nuotraukos ženklu.'
+      alt: 'Trys padidintos „iPhone“ ekranų dalys. 1 – nustatymų viršuje apibrėžta eilutė su jūsų vardu. 2 – paskyros puslapyje apibrėžta eilutė su debesėliu. 3 – apibrėžta eilutė su nuotraukos ženklu.'
       marked: [„iCloud“, Nuotraukos]
       unmarked: {Nustatymai: earlier}
     tip: Viršuje nėra vardo, tik „Prisijunkite“? Prisijunkite su „Apple“ paskyra ir grįžkite čia.
@@ -95,7 +95,7 @@ steps:
     text: Spauskite rodyklę atgal, kol pamatysite savo nuotraukas. Paspauskite profilio nuotrauką ar raidę (1). Prie debesėlio (2) parašyta, kad baigta, ar kiek liko? Kopija veikia.
     image:
       src: media/shared/backup/android-done.svg
-      alt: 'Du telefonai su „Google“ nuotraukomis. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – atsidariusiame lange apibrėžta eilutė su debesėliu ir varnele.'
+      alt: 'Dvi padidintos „Google“ nuotraukų ekranų dalys. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – atsidariusiame lange apibrėžta eilutė su debesėliu ir varnele.'
     tip: 'Pirmą kartą visos nuotraukos įkeliamos per kelias valandas. Pažiūrėkite vėliau: bus parašyta, kad baigta.'
     warning: Rašo, kad paskyroje trūksta vietos? Tada naujos nuotraukos nebekopijuojamos.
   - title: Pažiūrėkite, ar pavyko
@@ -105,7 +105,7 @@ steps:
     text: 'Atidarykite programėlę **Nuotraukos**, paspauskite **Kolekcijos** (1), tada apskritimą su savo nuotrauka ar raidėmis viršuje dešinėje (2). Po vardu parašyta, kad baigta, ar kiek dar liko? Abiem atvejais pavyko: kopija veikia.'
     image:
       src: media/shared/backup/iphone-done.svg
-      alt: 'Du „iPhone“ ekranai su nuotraukomis. 1 – apačioje apibrėžtas antrasis skirtukas. 2 – kitame ekrane apibrėžta jūsų nuotrauka viršuje dešinėje.'
+      alt: 'Dvi padidintos „iPhone“ nuotraukų ekranų dalys. 1 – apačioje apibrėžtas antrasis skirtukas. 2 – kitame ekrane apibrėžta jūsų nuotrauka viršuje dešinėje.'
       marked: [Kolekcijos]
       unmarked: {Nuotraukos: earlier}
     tip: 'Kopijos įkeliamos, kai telefonas prijungtas prie „Wi-Fi“. Po kelių valandų pažiūrėkite: bus parašyta, kad baigta.'

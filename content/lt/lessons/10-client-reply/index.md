@@ -27,6 +27,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 # - 2026-12-24, after the pre-merge walk: step 3 says where the client's message comes from, to delete the surname
 #   and address after pasting, and how the reply goes back to the client ("Griežčiau" stays first in the tip, to keep
 #   the Do block high); steps 2 and 3 draw pasting on a phone and on a computer side by side (paste-devices.svg).
+# - 2026-12-26, 320 px check: steps 2 and 3 are split by device. Phones get phone-paste.svg (the paste menu enlarged), computers
+#   paste-computer.svg (the computer half of paste-devices.svg, Ctrl and V ringed).
 # Pictures: drawings of ChatGPT in a phone's browser beside a computer's (public/media/shared/chatgpt/), shared by
 #   every language.
 short:
@@ -58,31 +60,62 @@ steps:
         - ai: Atsiprašau už nepatogumus. Galiu atvažiuoti ketvirtadienį 10:00 val. ir dar kartą patikrinti šildymo sistemą. Už pakartotinę patikrą mokėti nereikės. Ačiū už kantrybę!
   - title: Pabandykite tą patį
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ parašys ramų atsakymą klientui.
     prompt: |
       Klientas parašė: „Šildymas vėl neveikia! Sumokėjau 200 eurų, ir už ką? Kad rytoj būtumėt!“
       Pasakyk, kad galiu atvažiuoti ketvirtadienį 10 val., už patikrą mokėti nereikės. Parašyk mandagų, trumpą atsakymą.
-    there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
     image:
-      src: media/shared/chatgpt/paste-devices.svg
-      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V („Mac“ – Cmd).'
-      marked: [Įklijuoti, Ctrl, V]
-    tip: 'Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
+    tip: 'Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą.'
+  - title: Pabandykite tą patį
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      „ChatGPT“ parašys ramų atsakymą klientui.
+    prompt: |
+      Klientas parašė: „Šildymas vėl neveikia! Sumokėjau 200 eurų, ir už ką? Kad rytoj būtumėt!“
+      Pasakyk, kad galiu atvažiuoti ketvirtadienį 10 val., už patikrą mokėti nereikės. Parašyk mandagų, trumpą atsakymą.
+    there: Ten spustelėkite laukelį, laikydami Ctrl („Mac“ – ⌘ Cmd) paspauskite V, tada rodyklę.
+    image:
+      src: media/shared/chatgpt/paste-computer.svg
+      alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
+      marked: [Ctrl, V]
+    tip: 'Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V.'
   - title: Dabar – jūsų klientas
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Atidarykite kliento žinutę ar laišką ir ją nukopijuokite. Įklijavę ištrinkite pavardę ir adresą.
 
       Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite pokalbyje su klientu.
-    there: Ten įklijuokite kliento žinutę, prirašykite, ką atsakyti, ir spauskite rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, prirašykite, ką atsakyti, ir spauskite rodyklę.
     image:
-      src: media/shared/chatgpt/paste-devices.svg
-      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V („Mac“ – Cmd).'
-      marked: [Įklijuoti, Ctrl, V]
-    tip: 'Per švelnu? Parašykite **Griežčiau**. Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Nukopijuoti žinutę telefone: palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Kompiuteryje: pažymėkite ją, tada laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite C. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
+    tip: 'Per švelnu? Parašykite **Griežčiau**. Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Nukopijuoti žinutę: palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
+  - title: Dabar – jūsų klientas
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Atidarykite kliento žinutę ar laišką ir ją nukopijuokite. Įklijavę ištrinkite pavardę ir adresą.
+
+      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite pokalbyje su klientu.
+    there: Ten spustelėkite laukelį, laikydami Ctrl („Mac“ – ⌘ Cmd) paspauskite V, prirašykite, ką atsakyti, ir spauskite rodyklę.
+    image:
+      src: media/shared/chatgpt/paste-computer.svg
+      alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
+      marked: [Ctrl, V]
+    tip: 'Per švelnu? Parašykite **Griežčiau**. Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Nukopijuoti žinutę: pažymėkite ją, tada laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd) paspauskite C. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
 ---
 Ką atsakyti, nusprendžiate jūs. DI padeda tai pasakyti mandagiai ir trumpai.
 

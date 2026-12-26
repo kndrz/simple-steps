@@ -21,7 +21,7 @@
     "offWords": "switch off, switch it off, switch them off, turn off, turn it off, turn them off, untick",
     "phoneWords": "phone, phones",
     "countryWords": "",
-    "secretWords": "password*, passcode*, pin1, pin2, pin code*, your pin, puk, card number*, cvv, cvc, control code*, verification code*, one-time code*, security code*",
+    "secretWords": "password*, passcode*, pin1, pin2, pin code*, your pin, puk, card number*, cvv, cvc, control code*, verification code*, one-time code*, security code*, PIN*, bank card*, payment card*, credit card*, debit card*, card detail*, your card*, sms code*, login code*, sign-in code*, backup code*, unlock code*, bank code*, bank's code*, code* from your bank, code* from the bank, code* from the email, code* from the message, code* from the text, code* from the sms, login detail*, sign-in detail*, banking app*, bank's app*, bank app*, online banking, internet banking, sign in to your bank, log in to your bank, remote access, remote desktop, anydesk, teamviewer, rustdesk, quick assist",
     "textBudget": "220",
     "textBudgetStrict": "true",
     "patternStrict": "false"

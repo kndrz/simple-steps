@@ -55,6 +55,7 @@ steps:
   - title: Read the address
     kind: do
     away: true
+    sensitive: false
     text: |
       Aim the camera at the code again. The address in the link (1) looks like the place's name? Press the link. Long or strange? Don't press it.
     image:

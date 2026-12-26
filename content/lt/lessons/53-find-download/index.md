@@ -45,11 +45,18 @@ steps:
       alt: 'Kompiuterio failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. Dešinėje failų sąrašas.'
   - title: Kur dingsta failas
     kind: read
-    only: [android, iphone]
+    only: [android]
     text: Atsisiųsti failai – sąskaita, prašymas ar nuotrauka – niekur nedingsta. Jie patenka į aplanką „Atsisiuntimai“ (1).
     image:
       src: media/shared/files/downloads-android.svg
       alt: 'Telefone failų programėlė. 1 – apibrėžta plytelė su rodykle žemyn. Dešinėje ji padidinta.'
+  - title: Kur dingsta failas
+    kind: read
+    only: [iphone]
+    text: Atsisiųsti failai – sąskaita, prašymas ar nuotrauka – niekur nedingsta. Jie patenka į aplanką „Atsisiuntimai“ (1).
+    image:
+      src: media/shared/files/downloads-where-iphone.svg
+      alt: '„iPhone“ failų programėlėje „iCloud Drive“ aplankai. 1 – apibrėžtas geltonas aplankas su rodykle žemyn. Dešinėje jis padidintas.'
   - title: Atidarykite failų langą
     kind: do
     only: [windows]
@@ -147,7 +154,7 @@ steps:
     text: Apačioje paspauskite **Naršyti** (1), tada **iCloud Drive** (2) ir aplanką **Atsisiuntimai** (3).
     image:
       src: media/shared/files/downloads-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – apačioje dešinėje apibrėžtas ženklas su aplanku. 2 – viršuje apibrėžta eilutė su debesiu. 3 – dešiniame telefone apibrėžtas aplankas su rodykle žemyn.'
+      alt: '„iPhone“ failų programėlė, dalys padidintos. 2 – apibrėžta eilutė su debesiu. 1 – apačioje dešinėje apibrėžtas ženklas su aplanku. Rodyklė į kitą ekraną: 3 – geltonas aplankas su rodykle žemyn.'
       marked: [Naršyti, iCloud Drive, Atsisiuntimai]
     tip: Eilutės „iCloud Drive“ nėra? Paspauskite „Mano iPhone“ – aplankas „Atsisiuntimai“ bus ten.
   - title: Atidarykite failą

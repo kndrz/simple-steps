@@ -45,7 +45,7 @@ steps:
       Atidarykite programėlę **Laikrodis**. Paspauskite skirtuką **Signalas** (1), tada **+** (2). „Samsung“ telefone **+** dažnai būna viršuje.
     image:
       src: media/shared/basics/alarm-add-android.svg
-      alt: 'Du „Android“ telefonai. 1 – apačioje apibrėžtas žadintuvo ženklas. 2 – žadintuvų sąraše apačioje apibrėžtas mygtukas su pliusu.'
+      alt: 'Du „Android“ telefonai. 1 – apatinė juosta padidinta, joje apibrėžtas žadintuvo ženklas. 2 – žadintuvų sąraše apačioje apibrėžtas mygtukas su pliusu.'
       marked: [Signalas, +]
       unmarked: {Laikrodis: earlier}
     tip: Programėlės nerandate? Pradiniame ekrane braukite aukštyn ir parašykite „Laikrodis“.
@@ -57,7 +57,7 @@ steps:
       Atidarykite programėlę **Laikrodis**. Paspauskite žadintuvo ženklą apačioje (1), tada **+** viršuje (2).
     image:
       src: media/shared/basics/alarm-add-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – apačioje apibrėžtas žadintuvo ženklas. 2 – žadintuvų puslapyje viršuje dešinėje apibrėžtas pliusas.'
+      alt: 'Du „iPhone“ telefonai. 1 – apatinė juosta padidinta, joje apibrėžtas žadintuvo ženklas. 2 – žadintuvų puslapyje pliusas viršuje dešinėje padidintas ir apibrėžtas.'
       marked: [+]
       unmarked: {Laikrodis: earlier}
     tip: Programėlės nerandate? Pradiniame ekrane braukite žemyn ir parašykite „Laikrodis“.

@@ -56,6 +56,7 @@ steps:
   - title: Perskaitykite adresą
     kind: do
     away: true
+    sensitive: false
     text: |
       Vėl nukreipkite kamerą į kodą. Adresas nuorodoje (1) panašus į tos vietos pavadinimą? Paspauskite nuorodą. Ilgas ar keistas? Nespauskite.
     image:

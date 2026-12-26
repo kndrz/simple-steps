@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/tv/*.svg); pages without a device frame, so they fit a phone and a computer.
 id: 73-watch-tv
 status: published
-translatedFrom: {lang: lt, source: "c1d2c6533009", practice: "63011f427532"}
+translatedFrom: {lang: lt, source: "6eacefa41f9f", practice: "63011f427532"}
 order: 302
 group: services
 reviewed: 2026-12-25
@@ -45,14 +45,14 @@ steps:
     text: Press the triangle on the picture (1). To fill the screen, press the four corners at the bottom right (2).
     image:
       src: media/shared/tv/tv-play.svg
-      alt: 'Two screens of the site. 1, on a dark picture, a white circle with a triangle, outlined. 2, under the picture on the right, a sign of four corners, outlined.'
+      alt: 'A page of the site with a dark picture. Beside it, the picture enlarged: 1, a white circle with a triangle, outlined. Below, the bottom of the picture while it plays, enlarged: 2, on the right, a sign of four corners, outlined.'
     tip: The same corners take you back. On a phone, turn it on its side for an even bigger picture.
   - title: Missed it? Look by day
     kind: do
     text: Don't remember the name? At the top, press the menu (1) and open the schedule. Choose the day (2) and press the show at its time (3).
     image:
       src: media/shared/tv/tv-schedule.svg
-      alt: 'The site''s schedule. 1, at the top, the menu sign, three lines, outlined. 2, in the row of days, the second one, blue, outlined. 3, in the list, a show with a triangle, outlined.'
+      alt: 'The site''s schedule. Beside it, its top part enlarged: 1, at the top, the menu sign, three lines, outlined. 2, in the row of days, the second one, blue, outlined. 3, in the list, a show with a triangle, outlined.'
     tip: The schedule is in the site's menu. Not every show stays on the site; some can only be watched live.
 ---
 The site is free. If someone asks for a card “to watch a show”, it isn't the broadcaster.

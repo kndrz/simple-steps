@@ -4,7 +4,7 @@ check:
   - question: Norite pradėti naudotis DI, bet nežinote, kurią programėlę rinktis. Ką darote?
     image:
       src: media/shared/ai-basics/choose-alike.svg
-      alt: 'Keturi telefonai greta. Kiekviename – tokia pati DI programėlė, skiriasi tik pavadinimas viršuje: ChatGPT, Gemini, Claude, Copilot.'
+      alt: 'Keturių telefonų ekranai, po du eilėje. Kiekviename – tokia pati DI programėlė, skiriasi tik pavadinimas viršuje: ChatGPT, Gemini, Claude, Copilot.'
     answers:
       - text: Pasirenku vieną ir pradedu. Pakeisti galėsiu bet kada.
         right: true

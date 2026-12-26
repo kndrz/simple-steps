@@ -44,7 +44,7 @@ steps:
     text: Atidarykite žinutes ir paspauskite laukelį apačioje – atsiras klaviatūra. Virš jos paspauskite krumpliaratį (1). Spauskite „Kalbos“, tada pliusą „Pridėti klaviatūrą“ (2). Pasirinkite lietuvių kalbą ir spauskite „Atlikta“.
     image:
       src: media/shared/basics/keyboard-add-android.svg
-      alt: 'Du „Android“ telefonai. 1 – virš klaviatūros apibrėžtas krumpliaratis. 2 – sąraše apibrėžta mėlyna eilutė su pliusu.'
+      alt: 'Trys „Android“ telefono ekranai iš eilės. 1 – virš klaviatūros apibrėžtas krumpliaratis. Toliau – nustatymų sąrašas, paspausta pirmoji eilutė su gaublio ženklu. Paskutiniame ekrane 2 – po kalbos eilute apibrėžta mėlyna eilutė su pliusu.'
     tip: Lietuvių kalba jau sąraše? Šį žingsnį praleiskite. „Samsung“ telefone – krumpliaratis › „Kalbos ir tipai“ › „Tvarkyti įvesties kalbas“ › „Lietuvių“. Kalbą perjungsite perbraukę tarpo klavišą.
   - title: Pridėkite lietuvių klaviatūrą
     kind: do

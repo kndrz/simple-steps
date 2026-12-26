@@ -1,9 +1,11 @@
 ---
 # Kasdienė pamoka: dažnai lankomos svetainės ženklas telefono pradžios ekrane. Ne mokinio tekstas.
 # Faktai patikrinti 2026-12-25:
-# - „iPhone“ („iOS 26“, „Safari“): „Tap the More button, then tap Share“ (kortelių išdėstymas apačioje ar viršuje –
-#   iškart bendrinimo mygtukas), „Scroll down and tap Add to Home Screen“, „Tap Add“
-#   (https://support.apple.com/guide/iphone/iph42ab2f3a7/26/ios/26). Lietuviški žodžiai „Bendrinti“,
+# - „iPhone“ („iOS 27“, „Safari“, skaityta 2026-12-26): „Tap [the Page Menu button], then tap Share“ (kortelių
+#   išdėstymas apačioje ar viršuje – „tap [the Share button]“), „Scroll down the list of options, then tap Add to Home
+#   Screen“, „Tap Add“ (https://support.apple.com/guide/iphone/iph42ab2f3a7/27/ios/27). Juosta iš kairės: „Atgal“,
+#   „Puslapio meniu“, paieškos laukas, „Įkelti iš naujo“, „Daugiau“. „iOS 26“ rašė „Tap the More button, then tap
+#   Share“ (https://support.apple.com/guide/iphone/iph42ab2f3a7/26/ios/26): tai 3 žingsnio tip. Lietuviški žodžiai „Bendrinti“,
 #   „Pridėti prie pagrindinio ekrano“, „Pridėti“ – iš svetainių aprašų (support.churchapps.org/lt, widget-club.com/lt),
 #   ne iš „Apple“ šaltinio ir ne nuo ekrano. 2026-12-25 sutikrinta su „Apple“ „iPhone“ vadovu lietuviškai
 #   (https://support.apple.com/lt-lt/guide/iphone/iph42ab2f3a7/ios): „Bendrinti“, „Įtraukti į pradžios ekraną“,
@@ -39,7 +41,7 @@ platforms: [android, iphone]
 short:
   - Atidarykite svetainę, kurią lankote dažnai.
   - „Android“ telefone paspauskite tris taškus viršuje, tada **Pridėti prie pagrindinio ekrano** ir **Pridėti**.
-  - „iPhone“ telefone apačioje paspauskite tris taškus, **Bendrinti**, tada **Įtraukti į pradžios ekraną** ir **Įtraukti**.
+  - „iPhone“ telefone apačioje paspauskite mažą ženklą adreso kairėje, **Bendrinti**, tada **Įtraukti į pradžios ekraną** ir **Įtraukti**.
   - Svetainę atversite paspaudę jos ženklą pradžios ekrane.
 steps:
   - title: Kam to reikia
@@ -55,19 +57,19 @@ steps:
     text: Šiame puslapyje paspauskite tris taškus viršuje dešinėje (1), tada **Pridėti prie pagrindinio ekrano** (2).
     image:
       src: media/shared/homescreen/menu-android.svg
-      alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė su telefonu ir pliusu.'
+      alt: '„Android“ telefonas su svetaine ir atsidariusiu meniu. Dešinėje padidinta: 1 – viršuje dešinėje apibrėžti trys taškai, 2 – meniu apibrėžta eilutė su telefonu ir pliusu.'
       marked: [Pridėti prie pagrindinio ekrano]
     tip: Tokios eilutės nėra? Paspauskite „Įdiegti ir sukurti šaukinį“, tada „Įdiegti“. Viršuje trijų taškų nėra, o apačioje dešinėje – trys brūkšniai? Paspauskite juos, tada „Pridėti puslapį prie“ ir „Pradžios ekranas“.
   - title: Atidarykite meniu
     kind: do
     only: [iphone]
     away: none
-    text: „Safari“ apačioje paspauskite tris taškus (1), tada **Bendrinti** (2).
+    text: „Safari“ apačioje paspauskite mažą ženklą adreso kairėje (1), tada **Bendrinti** (2).
     image:
       src: media/shared/homescreen/share-iphone.svg
-      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje dešinėje trys taškai, šalia padidinti ir apibrėžti. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
+      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje, adreso kairėje, mažas ženklas, virš jo padidintas ir apibrėžtas. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
       marked: [Bendrinti]
-    tip: Trijų taškų nėra? Paspauskite kvadratą su rodykle aukštyn – tai bendrinimo mygtukas. „iPad“ planšetėje jis viršuje dešinėje.
+    tip: Meniu be „Bendrinti“? Paspauskite tris taškus adreso dešinėje, tada „Bendrinti“. Matote kvadratą su rodykle aukštyn? Tai bendrinimo mygtukas („iPad“ – viršuje dešinėje).
   - title: Pridėkite ženklą
     kind: do
     only: [android]
@@ -108,17 +110,17 @@ steps:
     text: 'Atidarykite svetainę, kurią lankote dažnai, pavyzdžiui, registracijos pas gydytoją svetainę. Darykite tą patį: trys taškai (1), tada **Pridėti prie pagrindinio ekrano** (2).'
     image:
       src: media/shared/homescreen/menu-android.svg
-      alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė su telefonu ir pliusu.'
+      alt: '„Android“ telefonas su svetaine ir atsidariusiu meniu. Dešinėje padidinta: 1 – viršuje dešinėje apibrėžti trys taškai, 2 – meniu apibrėžta eilutė su telefonu ir pliusu.'
       marked: [Pridėti prie pagrindinio ekrano]
     warning: Banko svetainės ženklo nekurkite iš nuorodos žinutėje. Bankui naudokite jo programėlę.
   - title: Dabar – jūsų svetainė
     kind: do
     only: [iphone]
     away: true
-    text: 'Atidarykite svetainę, kurią lankote dažnai, pavyzdžiui, registracijos pas gydytoją svetainę. Darykite tą patį: trys taškai (1), **Bendrinti** (2), tada **Įtraukti į pradžios ekraną**.'
+    text: 'Atidarykite svetainę, kurią lankote dažnai, pavyzdžiui, registracijos pas gydytoją svetainę. Darykite tą patį: mažas ženklas adreso kairėje (1), **Bendrinti** (2), tada **Įtraukti į pradžios ekraną**.'
     image:
       src: media/shared/homescreen/share-iphone.svg
-      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje dešinėje trys taškai, šalia padidinti ir apibrėžti. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
+      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje, adreso kairėje, mažas ženklas, virš jo padidintas ir apibrėžtas. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
       marked: [Bendrinti]
       unmarked: {Įtraukti į pradžios ekraną: later}
     warning: Banko svetainės ženklo nekurkite iš nuorodos žinutėje. Bankui naudokite jo programėlę.
