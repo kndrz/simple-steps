@@ -63,7 +63,7 @@ steps:
     image:
       src: media/shared/virus/close-mac.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje kairėje nuo tarpo apibrėžtas klavišas su keturlapio ženklu. 2 – raidžių eilėje kairėje apibrėžtas pirmasis klavišas.'
-    tip: Neužsidaro? 120 pamoka parodo, kaip uždaryti užstrigusią programą.
+    tip: „Chrome“ prašo laikyti ilgiau? Laikykite „Command“ ir Q, kol užsidarys. Vis tiek neužsidaro? 120 pamoka parodo, kaip uždaryti užstrigusią programą.
   - title: Uždarykite naršyklę
     kind: read
     only: [chromebook]
