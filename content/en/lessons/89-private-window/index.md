@@ -12,7 +12,7 @@
 id: 89-private-window
 status: published
 translatedFrom: {lang: lt, source: "651c96a2ad87", practice: "a4e78c911470"}
-order: 321
+order: 75
 group: internet
 reviewed: 2026-12-25
 title: Use a private window on someone else's computer

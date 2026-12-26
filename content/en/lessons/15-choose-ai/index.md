@@ -39,7 +39,7 @@ id: 15-choose-ai
 status: published
 translatedFrom: {lang: lt, source: "9a2a85c90aee", practice: "63dc7a43f484"}
 countryChecked: [step 4 tip]
-order: 15
+order: 207
 group: ai
 title: Which AI to choose
 summary: ChatGPT, Gemini, Claude or Copilot? A short, fair guide. Start with one, free, and change whenever you like.

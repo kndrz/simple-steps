@@ -3,7 +3,7 @@ id: 11-explain-document
 status: published
 translatedFrom: {lang: lt, source: "ff5e1c71c2b3", practice: "af6b32e6431a"}
 countryChecked: [step 3 tip]
-order: 11
+order: 264
 group: work
 reviewed: 2026-12-24
 title: Before you sign a contract, ask AI

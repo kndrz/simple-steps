@@ -13,14 +13,14 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/callsound/*.svg).
 id: 59-call-sound
 status: published
-order: 109
+order: 39
 group: device
 reviewed: 2026-12-25
 title: Prastai girdite pašnekovą? Pagarsinkite
 summary: Pašnekovas kalba per tyliai? Garsumo mygtukas pokalbio metu pagarsina jo balsą, o garsiakalbis leidžia kalbėti nelaikant telefono prie ausies.
 minutes: 2
 recipe: how-to
-level: everyday
+level: start
 teaches: [call-sound]
 skills: {call-sound: Pagarsinti pokalbį ir įjungti garsiakalbį}
 platforms: [android, iphone]

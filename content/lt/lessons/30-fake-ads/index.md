@@ -27,7 +27,7 @@
 # Reklama, žmonės ir sumos išgalvoti: jokių tikrų vardų ar įmonių. Netikras žinutes ir skambučius moko 4 pamoka.
 id: 30-fake-ads
 status: published
-order: 30
+order: 96
 group: safe
 reviewed: 2026-12-24
 title: 'Netikra reklama: žinomas veidas žada pelną'

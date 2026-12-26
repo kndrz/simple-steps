@@ -17,7 +17,7 @@
 id: 80-two-step
 status: published
 translatedFrom: {lang: lt, source: "d3281a606d03", practice: "62274a726b07"}
-order: 308
+order: 66
 group: safe
 reviewed: 2026-12-25
 sensitive: true

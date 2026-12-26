@@ -14,7 +14,7 @@
 id: 100-pinch-zoom
 status: published
 translatedFrom: {lang: lt, source: "5317b7e103c6", practice: "a1f1329d3048"}
-order: 327
+order: 30
 group: device
 reviewed: 2026-12-26
 title: Make a photo bigger with two fingers

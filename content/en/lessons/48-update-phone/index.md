@@ -11,7 +11,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/update/*.svg).
 id: 48-update-phone
 status: published
-order: 130
+order: 117
 group: device
 translatedFrom: {lang: lt, source: "1610bc192266", practice: "5eea3554fbcc"}
 reviewed: 2026-12-24

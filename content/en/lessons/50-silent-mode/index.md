@@ -12,7 +12,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/basics/silent-*.svg).
 id: 50-silent-mode
 status: published
-order: 111
+order: 42
 group: device
 reviewed: 2026-12-24
 translatedFrom: {lang: lt, source: "4ddd97caeb75", practice: "2030fe43cb8b"}
@@ -20,7 +20,7 @@ title: Silence your phone
 summary: At the doctor's, in a meeting or at the cinema, your phone should not ring. You silence it in a few seconds.
 minutes: 2
 recipe: how-to
-level: everyday
+level: start
 teaches: [silent-mode]
 skills: {silent-mode: Silence the phone}
 platforms: [android, iphone]

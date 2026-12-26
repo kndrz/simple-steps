@@ -16,7 +16,7 @@
 # Jokių žodžių, tekstas – juostos.
 id: 84-mobile-data
 status: published
-order: 312
+order: 141
 group: device
 reviewed: 2026-12-25
 unverified: "„Samsung“ žodžiai – iš lietuviško „Samsung“ pagalbos puslapio; „iPhone“ lietuviško nustatymo vardo ir kitų „Android“ telefonų žodžių niekas nepatikrino"

@@ -12,7 +12,7 @@
 id: 72-share-location
 status: published
 translatedFrom: {lang: lt, source: "bdf06d4da6f6", practice: "397230c6dd5e"}
-order: 301
+order: 93
 group: device
 reviewed: 2026-12-25
 unverified: "The words come from Google's and Apple's help pages; no one has seen where the buttons sit on a real phone"

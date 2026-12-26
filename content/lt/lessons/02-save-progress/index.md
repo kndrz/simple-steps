@@ -6,7 +6,7 @@
 # While it is off, the site shows the short version only.
 id: 02-save-progress
 status: published
-order: 2
+order: 57
 group: internet
 title: Kaip tęsti kitame telefone ar kompiuteryje
 summary: Prisijungsite 6 skaitmenų kodu iš el. laiško – be slaptažodžio. Baigtos pamokos atsiras ir ten.

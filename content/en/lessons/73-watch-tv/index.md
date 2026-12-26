@@ -10,7 +10,7 @@
 id: 73-watch-tv
 status: published
 translatedFrom: {lang: lt, source: "1d83d3001d8a", practice: "0a0d309713b0"}
-order: 302
+order: 189
 group: services
 reviewed: 2026-12-25
 unverified: "The site was read only as text: no one has seen the search, the player or the schedule of earlier days on a real screen"

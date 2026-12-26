@@ -16,7 +16,7 @@
 id: 117-opening-hours
 status: published
 translatedFrom: {lang: lt, source: "6a4584e95c57", practice: "3eea46d88171"}
-order: 357
+order: 195
 group: life
 reviewed: 2026-12-26
 unverified: "The status line and the call button are described by colour and sign; nobody has seen their words on a real screen"

@@ -15,7 +15,7 @@
 id: 85-hotspot
 status: published
 translatedFrom: {lang: lt, source: "e9601b819f21", practice: "223396a30745"}
-order: 313
+order: 243
 group: device
 reviewed: 2026-12-25
 sensitive: true

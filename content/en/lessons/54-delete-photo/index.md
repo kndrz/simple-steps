@@ -13,7 +13,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/deletephoto/*.svg).
 id: 54-delete-photo
 status: published
-order: 117
+order: 132
 group: device
 reviewed: 2026-12-25
 translatedFrom: {lang: lt, source: "c7dee8462545", practice: "0361d4b559f4"}

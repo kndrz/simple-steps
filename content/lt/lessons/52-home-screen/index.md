@@ -25,7 +25,7 @@
 id: 52-home-screen
 status: published
 unverified: "„iPhone“ žodžiai sutikrinti su „Apple“ vadovu lietuviškai (2026-12-25); „Android“ eilutė „Pridėti prie pagrindinio ekrano“ paimta iš svetainių aprašų („Google“ aprašas rašo „Įdiegti ir sukurti šaukinį“ – tai tip), „Samsung Internet“ žodžiai spėti; nuo tikro ekrano niekas neperskaitė"
-order: 277
+order: 153
 group: device
 reviewed: 2026-12-25
 title: Svetainė pradžios ekrane

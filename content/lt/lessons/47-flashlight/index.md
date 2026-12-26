@@ -12,7 +12,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/torch-*.svg).
 id: 47-flashlight
 status: published
-order: 32
+order: 45
 group: device
 reviewed: 2026-12-24
 title: Įjunkite žibintuvėlį telefone

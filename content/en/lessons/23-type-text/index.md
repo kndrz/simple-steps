@@ -11,7 +11,7 @@
 id: 23-type-text
 status: published
 translatedFrom: {lang: lt, source: "75aa7993cf83", practice: "2d16d78fbc95"}
-order: 23
+order: 3
 group: device
 title: Type in a box
 summary: Press a box, type a few words, fix a mistake. Practise first on a sample messages app.

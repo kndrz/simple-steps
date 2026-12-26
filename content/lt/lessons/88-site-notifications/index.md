@@ -19,7 +19,7 @@
 # „Chrome“ nustatymai kompiuteryje; svetainių sąrašas su trijų taškų meniu.
 id: 88-site-notifications
 status: published
-order: 320
+order: 78
 group: safe
 reviewed: 2026-12-25
 unverified: "„Android“ „Chrome“ žodžiai – iš „Chromium“ vertimų, jungikliai sąraše – iš apžvalgos; kompiuterio meniu „Blokuoti“ – iš iššokančiųjų langų pagalbos; tikrame ekrane niekas nepatikrino"

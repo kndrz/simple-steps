@@ -3,7 +3,7 @@ id: 09-quote-invoice
 status: published
 translatedFrom: {lang: lt, source: "db49cf574fc4", practice: "cd33acf36af6"}
 countryChecked: [step 3 tip]
-order: 9
+order: 258
 group: work
 reviewed: 2026-12-24
 title: A price quote from your notes

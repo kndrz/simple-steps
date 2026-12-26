@@ -8,7 +8,7 @@
 # Visi paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/basics/), be žodžių.
 id: 23-type-text
 status: published
-order: 23
+order: 3
 group: device
 title: Rašykite laukelyje
 summary: Paspauskite laukelį, parašykite kelis žodžius, ištaisykite klaidą. Pirmiausia pasipraktikuokite pavyzdinėje žinučių programėlėje.

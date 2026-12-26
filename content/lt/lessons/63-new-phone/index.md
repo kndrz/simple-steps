@@ -16,7 +16,7 @@
 id: 63-new-phone
 status: published
 unverified: "„Android“ žodžiai („Pradėti“, „Nėra laido“, „Kitas“, „Kopijuoti“) ir „iPhone“ programų vardai – iš oficialių „Google“ ir „Apple“ pagalbos puslapių lietuviškai (2026-12-25); niekas neperkėlė tikrų telefonų"
-order: 290
+order: 135
 group: device
 reviewed: 2026-12-25
 title: Perkelkite viską į naują telefoną

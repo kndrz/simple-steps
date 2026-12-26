@@ -32,7 +32,7 @@
 id: 35-video-call
 status: published
 translatedFrom: {lang: lt, source: "bf36cee63639", practice: "67b5cdb8f24a"}
-order: 115
+order: 84
 group: talk
 reviewed: 2026-12-24
 title: Make a video call

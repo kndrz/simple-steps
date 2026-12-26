@@ -16,7 +16,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/parcel/*.svg).
 id: 61-parcel-locker
 status: published
-order: 160
+order: 183
 group: life
 reviewed: 2026-12-25
 title: Sekite siuntą ir atsiimkite ją iš paštomato

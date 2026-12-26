@@ -13,7 +13,7 @@
 id: 81-text-message
 status: published
 translatedFrom: {lang: lt, source: "484e275ab19b", practice: "c65dee8542e5"}
-order: 309
+order: 9
 group: talk
 reviewed: 2026-12-25
 unverified: "The messages apps' screens are drawn in general; nobody checked where their buttons sit or what they are called on a real phone"

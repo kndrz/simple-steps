@@ -18,7 +18,7 @@
 #   language, signed out, and use that answer, shortened.
 id: 05-first-ai-question
 status: published
-order: 5
+order: 204
 group: ai
 reviewed: 2026-12-23
 title: Pirmasis klausimas dirbtiniam intelektui

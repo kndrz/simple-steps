@@ -10,7 +10,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/private/).
 id: 89-private-window
 status: published
-order: 321
+order: 75
 group: internet
 reviewed: 2026-12-25
 title: Svetimame kompiuteryje naršykite inkognito lange

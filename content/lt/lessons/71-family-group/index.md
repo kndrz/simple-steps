@@ -12,7 +12,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/group-*.svg).
 id: 71-family-group
 status: published
-order: 300
+order: 90
 group: device
 reviewed: 2026-12-25
 unverified: "„Viber“ eiga paimta iš jo pagalbos puslapio anglų kalba; lietuviškų žodžių ir mygtukų vietos tikrame telefone niekas nematė"

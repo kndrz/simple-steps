@@ -15,7 +15,7 @@
 id: 93-rotation-lock
 status: published
 translatedFrom: {lang: lt, source: "f586788a931e", practice: "3cd199e7237d"}
-order: 325
+order: 36
 group: device
 reviewed: 2026-12-26
 unverified: "The Android button's name comes from Samsung's help; nobody checked it on other phones"

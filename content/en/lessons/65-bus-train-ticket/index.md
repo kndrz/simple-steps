@@ -13,7 +13,7 @@ id: 65-bus-train-ticket
 status: published
 translatedFrom: {lang: lt, source: "b5f9957d55f7", practice: "a927e35cb2f3"}
 countryChecked: [short 5, step 2 tip]
-order: 264
+order: 180
 group: life
 reviewed: 2026-12-25
 title: Buy a bus or train ticket online

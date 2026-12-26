@@ -7,7 +7,7 @@ id: 67-pay-bill
 status: published
 translatedFrom: {lang: lt, source: "e0138ec6db42", practice: "1bcb3ea6a043"}
 countryChecked: [short 4, step 1 tip, step 4 tip]
-order: 296
+order: 171
 group: services
 reviewed: 2026-12-25
 unverified: "Nobody saw a signed-in bank app: the whole flow (the payments sign, the new payment, the form, the QR sign, the summary, the name check, the tick and the receipt) is drawn in general, after no one bank, so the steps show where things are and what they look like, not a button's word"

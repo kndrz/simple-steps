@@ -8,7 +8,7 @@
 id: 76-reset-password
 status: published
 translatedFrom: {lang: lt, source: "a0fa0cef446c", practice: "3eac2eeb0bd2"}
-order: 304
+order: 63
 group: safe
 reviewed: 2026-12-25
 sensitive: true

@@ -17,7 +17,7 @@
 id: 58-bluetooth
 status: published
 unverified: "„Susieti naują įrenginį“ sutikrintas su „Google“ pagalba lietuviškai (2026-12-25); „Samsung“ sąrašo pavadinimas „Galimi įrenginiai“ dar nepatvirtintas; nuo tikro ekrano niekas neperskaitė"
-order: 280
+order: 165
 group: device
 reviewed: 2026-12-25
 title: Prijunkite belaides ausines

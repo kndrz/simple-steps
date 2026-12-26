@@ -13,7 +13,7 @@
 id: 79-translate-talk
 status: published
 translatedFrom: {lang: lt, source: "05679b6e0327", practice: "9ca33e1539b7"}
-order: 307
+order: 198
 group: talk
 reviewed: 2026-12-25
 unverified: "The steps follow Google Translate's English help page; nobody checked the app's words or where its buttons sit on a real phone"

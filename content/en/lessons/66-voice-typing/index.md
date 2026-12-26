@@ -17,7 +17,7 @@
 id: 66-voice-typing
 status: published
 unverified: where the microphone sits comes from Google's, Samsung's and Apple's help pages, not from a real screen; whether Samsung's own voice input knows your language is unchecked
-order: 34
+order: 18
 group: device
 reviewed: 2026-12-25
 translatedFrom: {lang: lt, source: "f345708f6112", practice: "f39d2e19fc77"}

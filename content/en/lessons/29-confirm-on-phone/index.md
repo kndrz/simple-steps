@@ -38,7 +38,7 @@ id: 29-confirm-on-phone
 status: published
 translatedFrom: {lang: lt, source: "664b8d286a3f", practice: "65c46b3a9119"}
 countryChecked: [title, summary, short 1, short 4, step 3 tip]
-order: 29
+order: 168
 group: services
 reviewed: 2026-12-24
 title: Log in to your bank with your sign-in app

@@ -22,7 +22,7 @@
 # Visi paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/backup/).
 id: 36-photo-backup
 status: published
-order: 255
+order: 72
 group: device
 reviewed: 2026-12-24
 title: Išsaugokite nuotraukas, jei telefonas suges

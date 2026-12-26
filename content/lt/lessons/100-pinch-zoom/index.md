@@ -13,7 +13,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/pinch/).
 id: 100-pinch-zoom
 status: published
-order: 327
+order: 30
 group: device
 reviewed: 2026-12-26
 title: Padidinkite nuotrauką dviem pirštais

@@ -14,7 +14,7 @@
 #   photo-question.svg (media/shared/chatgpt/).
 id: 28-ask-ai-screen
 status: published
-order: 28
+order: 222
 group: ai
 reviewed: 2026-12-24
 title: Įstrigote ekrane? Parodykite jį DI

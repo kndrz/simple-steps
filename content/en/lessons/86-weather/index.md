@@ -12,7 +12,7 @@
 id: 86-weather
 status: published
 translatedFrom: {lang: lt, source: "e9d9a1f50c12", practice: "4c713ca97424"}
-order: 314
+order: 51
 group: life
 reviewed: 2026-12-25
 unverified: "The search's forecast card is drawn in general; nobody checked its layout on a real phone"

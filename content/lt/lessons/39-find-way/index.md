@@ -13,7 +13,7 @@
 # Programų ekranai – piešiniai be žodžių, bendri visoms kalboms (media/shared/maps/).
 id: 39-find-way
 status: published
-order: 155
+order: 192
 group: life
 reviewed: 2026-12-24
 unverified: "Mygtukų žodžiai ir piešiniai paimti iš „Google“ ir „Apple“ pagalbos puslapių (skaityta 2026-12-24), ne iš tikro ekrano. Dar pamatyti: „iPhone“ maršruto pradžios mygtuką („Apple“ tekste – „Pradėti“, jo paveikslėlio aprašyme – „Pirmyn“) ir kaip baigti maršrutą, „Android“ mygtukus „Nuorodos“, „Pradėti“, „Uždaryti“ ir kelionės būdų eilutę"

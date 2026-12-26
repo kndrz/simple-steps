@@ -8,7 +8,7 @@
 id: 74-top-up
 status: published
 translatedFrom: {lang: lt, source: "672b62afd9df", practice: "fd53342988f7"}
-order: 303
+order: 177
 group: services
 reviewed: 2026-12-25
 unverified: "No one has seen a provider's top-up page on a real screen: the key, the form and the choice of bank are drawn in general"

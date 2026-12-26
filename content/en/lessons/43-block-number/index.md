@@ -15,7 +15,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/basics/block-*.svg).
 id: 43-block-number
 status: published
-order: 112
+order: 87
 group: safe
 reviewed: 2026-12-24
 translatedFrom: {lang: lt, source: "6f838c0d80b3", practice: "5e214e851e55"}

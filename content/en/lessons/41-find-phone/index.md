@@ -13,7 +13,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/findphone/*.svg).
 id: 41-find-phone
 status: published
-order: 119
+order: 129
 group: device
 reviewed: 2026-12-25
 translatedFrom: {lang: lt, source: "02dc2b592147", practice: "7c7e3ca2956b"}

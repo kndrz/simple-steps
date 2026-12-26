@@ -30,7 +30,7 @@ id: 30-fake-ads
 status: published
 translatedFrom: {lang: lt, source: "44dbb9b7a909", practice: "629784fcc4c7"}
 countryChecked: [step 2 tip]
-order: 30
+order: 96
 group: safe
 reviewed: 2026-12-24
 title: 'A fake ad: a known face promises profit'

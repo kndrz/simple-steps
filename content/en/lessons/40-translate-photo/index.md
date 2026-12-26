@@ -12,7 +12,7 @@
 id: 40-translate-photo
 status: published
 translatedFrom: {lang: lt, source: "5c516075bdc4", practice: "9b2ab11a1a95"}
-order: 275
+order: 228
 group: life
 reviewed: 2026-12-24
 title: Words in another language? Take a photo and ask AI

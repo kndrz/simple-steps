@@ -16,7 +16,7 @@
 # Jokių žodžių, tekstas – juostos.
 id: 83-pay-phone
 status: published
-order: 311
+order: 174
 group: services
 reviewed: 2026-12-25
 sensitive: true

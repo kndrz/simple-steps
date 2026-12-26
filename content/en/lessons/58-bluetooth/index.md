@@ -13,7 +13,7 @@ id: 58-bluetooth
 status: published
 translatedFrom: {lang: lt, source: "17239817acd2", practice: "a748b74773da"}
 unverified: the phone menu names come from help pages, not from a real screen
-order: 280
+order: 165
 group: device
 reviewed: 2026-12-25
 title: Connect wireless headphones

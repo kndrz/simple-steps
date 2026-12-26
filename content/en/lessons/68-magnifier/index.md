@@ -10,7 +10,7 @@
 id: 68-magnifier
 status: published
 translatedFrom: {lang: lt, source: "ef19f74421cd", practice: "bd1246f2232f"}
-order: 297
+order: 123
 group: device
 reviewed: 2026-12-25
 title: Read small print with your phone

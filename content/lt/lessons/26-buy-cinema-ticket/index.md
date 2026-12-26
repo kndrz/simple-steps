@@ -16,7 +16,7 @@
 # Kino svetainės skiriasi, todėl paveikslėliai – bendri piešiniai (media/shared/tickets/).
 id: 26-buy-cinema-ticket
 status: published
-order: 26
+order: 237
 group: life
 reviewed: 2026-12-23
 title: Nusipirkite kino bilietą internetu

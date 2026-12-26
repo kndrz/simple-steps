@@ -16,7 +16,7 @@
 id: 84-mobile-data
 status: published
 translatedFrom: {lang: lt, source: "f4317a64907c", practice: "02c0e0da5421"}
-order: 312
+order: 141
 group: device
 reviewed: 2026-12-25
 unverified: "Samsung's words come from its help page; nobody checked the iPhone setting's name in your language or other Android phones' words"

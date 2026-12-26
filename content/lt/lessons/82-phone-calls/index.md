@@ -11,7 +11,7 @@
 # įrašu, rageliu šalia jo ir skiltimi apačioje. Jokių žodžių, tekstas – juostos.
 id: 82-phone-calls
 status: published
-order: 310
+order: 12
 group: talk
 reviewed: 2026-12-25
 unverified: "Telefono programėlių ekranai nubraižyti bendrai; mygtukų vietų tikrame telefone niekas nepatikrino"

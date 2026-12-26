@@ -41,7 +41,7 @@
 id: 20-browser-extensions
 status: published
 unverified: "„Edge“ žodžiai (Gauti, Leisti, Pridėti plėtinį, Plėtiniai, Daugiau veiksmų, Pašalinti iš „Microsoft Edge“, Pašalinti) paimti iš „Microsoft“ pagalbos puslapio (skaityta 2026-12-22), ne iš tikro „Edge“ ekrano; „Chrome“ žodžiai perskaityti gyvoje parduotuvėje, „Google“ pagalbos puslapiuose ir „Chromium“ eilučių failuose"
-order: 20
+order: 231
 group: internet
 reviewed: 2026-12-20
 title: "Naršyklės plėtiniai: kaip įsidiegti saugiai"

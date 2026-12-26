@@ -32,7 +32,7 @@ translatedFrom: {lang: lt, source: "790589de964e", practice: "42c49cb0d770"}
 id: 18-claude
 status: published
 unverified: "the sign-in page and its cookie window were read live, signed out (2026-12-24); everything after Continue with Google (the phone number, the SMS code, Verify code) comes from Anthropic's help pages; nobody signed up to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
-order: 18
+order: 216
 group: ai
 title: Try Claude
 summary: Claude is an AI app from the company Anthropic. Sign in with your Google account and ask it to explain a message in plain words.

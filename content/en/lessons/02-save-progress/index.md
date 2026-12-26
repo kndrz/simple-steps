@@ -8,7 +8,7 @@
 id: 02-save-progress
 status: published
 translatedFrom: {lang: lt, source: "b61d71c575da", practice: "772ddd2c4e73"}
-order: 2
+order: 57
 group: internet
 title: How to continue on another phone or computer
 summary: You log in with a 6-digit code from an email, with no password. Your finished lessons appear there too.

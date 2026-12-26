@@ -12,7 +12,7 @@
 id: 24-take-photo
 status: published
 translatedFrom: {lang: lt, source: "45e64b5bcf55", practice: "4c24fd5fca36"}
-order: 24
+order: 21
 group: device
 title: Take a photo of a sheet and send it
 summary: A sharp photo of a sheet that a person and AI can both read. Take it, check it, send it.

@@ -13,7 +13,7 @@
 id: 71-family-group
 status: published
 translatedFrom: {lang: lt, source: "d4a9da2d626f", practice: "f79ddfb447f7"}
-order: 300
+order: 90
 group: device
 reviewed: 2026-12-25
 unverified: "Viber's flow comes from its English help page; no one has seen the words or where the buttons sit on a real phone"

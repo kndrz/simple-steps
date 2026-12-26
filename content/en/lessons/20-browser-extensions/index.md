@@ -38,7 +38,7 @@ id: 20-browser-extensions
 status: published
 translatedFrom: {lang: lt, source: "fd8068f814f5", practice: "7f2799484f84"}
 unverified: "Edge's words (Get, Allow, Add extension, Extensions, More actions, Remove from Microsoft Edge, Remove) come from Microsoft's help page (read 2026-12-22), not a real Edge screen; Chrome's words were read on the live store, Google's help pages and Chromium's string files"
-order: 20
+order: 231
 group: internet
 reviewed: 2026-12-20
 title: "Browser extensions: add one safely"

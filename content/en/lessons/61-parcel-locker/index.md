@@ -15,7 +15,7 @@
 id: 61-parcel-locker
 status: published
 translatedFrom: {lang: lt, source: "8c9592fe01f0", practice: "bd998181f532"}
-order: 160
+order: 183
 group: life
 reviewed: 2026-12-25
 title: Track a parcel and collect it from a parcel locker

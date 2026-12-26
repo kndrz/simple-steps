@@ -12,7 +12,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/callsound/*.svg).
 id: 59-call-sound
 status: published
-order: 109
+order: 39
 group: device
 reviewed: 2026-12-25
 translatedFrom: {lang: lt, source: "89ddcc65bcd6", practice: "a82889fcd58b"}
@@ -20,7 +20,7 @@ title: Can't hear the other person? Turn it up
 summary: The other person is too quiet? The volume button during a call makes their voice louder, and the speaker lets you talk without holding the phone to your ear.
 minutes: 2
 recipe: how-to
-level: everyday
+level: start
 teaches: [call-sound]
 skills: {call-sound: Turn up a call and switch on the speaker}
 platforms: [android, iphone]

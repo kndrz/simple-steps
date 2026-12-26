@@ -14,7 +14,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/restart/*.svg).
 id: 56-restart-phone
 status: published
-order: 129
+order: 114
 group: device
 reviewed: 2026-12-25
 translatedFrom: {lang: lt, source: "3cc077b03826", practice: "b994f2625031"}

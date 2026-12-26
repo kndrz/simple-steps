@@ -2,7 +2,7 @@
 id: 03-passwords
 status: published
 unverified: "3 žingsnis remiasi „Google“ pagalbos puslapiu (atsakymas 41078, skaityta 2026-12-20): slaptažodžio puslapio ir mygtuko „Keisti slaptažodį“ prisijungus niekas nematė. Neprisijungus 3 žingsnio adresas atidaro „Google“ prisijungimo puslapį (skaityta 2026-12-24)"
-order: 3
+order: 60
 group: safe
 reviewed: 2026-12-24
 title: Saugūs slaptažodžiai

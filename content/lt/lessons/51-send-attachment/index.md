@@ -13,7 +13,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/email/email-*.svg).
 id: 51-send-attachment
 status: published
-order: 276
+order: 69
 group: internet
 reviewed: 2026-12-25
 title: Nusiųskite dokumentą el. paštu

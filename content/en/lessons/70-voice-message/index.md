@@ -13,7 +13,7 @@
 id: 70-voice-message
 status: published
 translatedFrom: {lang: lt, source: "101232f9099f", practice: "78c78ad3cbe7"}
-order: 299
+order: 81
 group: device
 reviewed: 2026-12-25
 unverified: "The chat apps' screens are drawn in general, after no one app; no app's flow was seen on a real phone, the steps follow Viber's and WhatsApp's help pages"

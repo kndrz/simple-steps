@@ -31,7 +31,7 @@
 # kalboms, o tikro sąrašo su gydytojų pavardėmis į paveikslėlį dėti negalima.
 id: 32-book-doctor
 status: published
-order: 250
+order: 240
 group: services
 reviewed: 2026-12-24
 title: Registruokitės pas gydytoją internetu

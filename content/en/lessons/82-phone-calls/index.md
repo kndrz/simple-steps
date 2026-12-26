@@ -12,7 +12,7 @@
 id: 82-phone-calls
 status: published
 translatedFrom: {lang: lt, source: "252b95811049", practice: "abee8291b724"}
-order: 310
+order: 12
 group: talk
 reviewed: 2026-12-25
 unverified: "The phone apps' screens are drawn in general; nobody checked where their buttons sit on a real phone"

@@ -17,7 +17,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/bill/*.svg). Bankas – pastato ženklas.
 id: 67-pay-bill
 status: published
-order: 296
+order: 171
 group: services
 reviewed: 2026-12-25
 unverified: "Prisijungusio banko programėlės niekas nematė: visa eiga (mokėjimų ženklas, naujas mokėjimas, forma, QR ženklas, santrauka, gavėjo patikra, varnelė ir kvitas) nubraižyta bendrai, ne pagal vieną banką, todėl žingsniai rodo vietą ir išvaizdą, ne mygtuko žodį"

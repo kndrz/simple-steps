@@ -12,7 +12,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/findphone/*.svg).
 id: 41-find-phone
 status: published
-order: 119
+order: 129
 group: device
 reviewed: 2026-12-25
 title: Pasiruoškite rasti pamestą telefoną

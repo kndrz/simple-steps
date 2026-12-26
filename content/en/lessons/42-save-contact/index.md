@@ -15,7 +15,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/basics/contact-*.svg).
 id: 42-save-contact
 status: published
-order: 110
+order: 15
 group: device
 reviewed: 2026-12-24
 translatedFrom: {lang: lt, source: "a4ee40d30d8f", practice: "64d2d710fd57"}
@@ -23,7 +23,7 @@ title: Save a number with a name
 summary: Did the electrician or the clinic call? Save the number with a name, and next time you see who is calling.
 minutes: 3
 recipe: how-to
-level: everyday
+level: start
 teaches: [save-contact]
 uses: [type-text]
 platforms: [android, iphone]

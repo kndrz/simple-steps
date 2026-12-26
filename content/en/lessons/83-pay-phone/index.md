@@ -17,7 +17,7 @@
 id: 83-pay-phone
 status: published
 translatedFrom: {lang: lt, source: "8414c452ae6b", practice: "87584fc57886"}
-order: 311
+order: 174
 group: services
 reviewed: 2026-12-25
 sensitive: true
