@@ -25,16 +25,16 @@ platforms: [android, iphone]
 short:
   - „iPhone“ – programėlė „Slaptažodžiai“ (su raktu), tada svetainė ir taškeliai.
   - „Android“ – Nustatymų paieškoje įrašykite „slaptažodžiai“, tada svetainė ir akies ženklas.
-  - Telefonas pirma paprašys atrakinti – veidu, pirštu ar kodu.
+  - Telefonas pirma paprašys patvirtinti, kad tai jūs – veidu, pirštu ar kodu.
   - Slaptažodžio niekam nesakykite telefonu – bankas ir „Google“ jo niekada neklausia.
 steps:
   - title: Slaptažodis – tik jums
     kind: read
     text: |
-      Telefonas saugo slaptažodžius, kuriuos įrašėte svetainėse ir programėlėse. Pažiūrėti juos galite tik jūs, atrakinę telefoną.
+      Telefonas saugo slaptažodžius, kuriuos įrašėte svetainėse ir programėlėse. Pažiūrėti juos galite tik jūs, kai patvirtinate, kad tai jūs.
     compare:
       - text: Pažiūrėti ir įrašyti kitame kompiuteryje
-        why: Tinka. Tam slaptažodžiai ir saugomi.
+        why: Tinka. Svetimame įrenginyje paklaus „Išsaugoti slaptažodį?“ – spauskite „Ne“, o baigę atsijunkite.
         good: true
       - text: Perskaityti skambinančiam „banko darbuotojui“
         why: Ne. Tikras bankas slaptažodžio niekada neklausia – tai sukčiai.
@@ -43,17 +43,17 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite Nustatymus ir viršuje paspauskite paiešką (1). Įrašykite „slaptažodžiai“ ir paspauskite eilutę su rakto ženklu (2).
+    text: Atidarykite Nustatymus ir viršuje paspauskite paiešką (1). Įrašykite „slaptažodžiai“ ir paspauskite „„Google“ slaptažodžių tvarkyklė“ (2).
     image:
       src: media/shared/passwords/pw-android-find.svg
       alt: 'Du telefonai. 1 – Nustatymų viršuje apibrėžtas paieškos laukelis. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su rakto ženklu.'
-    tip: Eilutė vadinasi „Google“ slaptažodžių tvarkyklė. Nerandate? Naršyklėje atidarykite [passwords.google.com](https://passwords.google.com) ir prisijunkite.
+    tip: „Samsung“ telefone slaptažodžiai gali būti ir „Samsung Pass“ – įrašykite paieškoje „Samsung Pass“. Nerandate tvarkyklės? Nustatymai, „Google“, „Automatinis pildymas“. Arba naršyklėje atidarykite [passwords.google.com](https://passwords.google.com) ir prisijunkite.
   - title: Parodykite slaptažodį
     kind: do
     only: [android]
     away: true
     sensitive: true
-    text: Paspauskite svetainę ar programėlę (1) ir atrakinkite telefoną. Tada paspauskite akies ženklą (2) – vietoje taškelių atsiras slaptažodis.
+    text: Paspauskite svetainę ar programėlę (1) ir patvirtinkite, kad tai jūs. Tada paspauskite akies ženklą (2) – vietoje taškelių atsiras slaptažodis.
     image:
       src: media/shared/passwords/pw-android-show.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta antroji svetainės eilutė. 2 – kitame ekrane prie taškelių apibrėžtas akies ženklas.'
@@ -63,7 +63,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Paspauskite programėlę su raktu – „Slaptažodžiai“ (1). Atrakinkite telefoną veidu, pirštu ar kodu ir paspauskite „Visi“ (2).
+    text: Paspauskite programėlę su raktu – „Slaptažodžiai“ (1). Patvirtinkite, kad tai jūs – veidu, pirštu ar kodu – ir paspauskite „Visi“ (2).
     image:
       src: media/shared/passwords/pw-iphone-find.svg
       alt: 'Du telefonai. 1 – pagrindiniame ekrane apibrėžta tamsi programėlė su raktu. 2 – kitame ekrane apibrėžtas pirmasis langelis su raktu.'
@@ -80,4 +80,4 @@ steps:
     tip: Įrašę slaptažodį kitame įrenginyje, uždarykite programėlę.
     warning: Pirma įsitikinkite, kad niekas nemato jūsų ekrano.
 ---
-Slaptažodžio nėra sąraše? Vadinasi, telefonas jo neišsaugojo. Sukurkite naują, kaip pamokoje „Pamiršote slaptažodį? Susikurkite naują“.
+Slaptažodžio nėra sąraše? „Samsung“ telefone pažiūrėkite ir „Samsung Pass“. Nėra ir ten – sukurkite naują, kaip pamokoje „Pamiršote slaptažodį? Susikurkite naują“.

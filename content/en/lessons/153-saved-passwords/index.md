@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/passwords/pw-*.svg).
 id: 153-saved-passwords
 status: published
-translatedFrom: {lang: lt, source: "97e527487c44", practice: "821436bbaec3"}
+translatedFrom: {lang: lt, source: "04fdf9fe96a9", practice: "821436bbaec3"}
 order: 393
 group: device
 reviewed: 2026-12-26
@@ -26,16 +26,16 @@ platforms: [android, iphone]
 short:
   - iPhone, the Passwords app (with a key), then the website and the dots.
   - Android, type “passwords” in the Settings search, then the website and the eye sign.
-  - The phone first asks you to unlock it, with your face, finger or code.
-  - Never tell a password on the phone; your bank and Google never ask for it.
+  - The phone first asks you to confirm it’s you, with your face, finger or code.
+  - Never read a password out to a caller; your bank and Google never ask for it.
 steps:
   - title: A password is only for you
     kind: read
     text: |
-      Your phone keeps the passwords you typed on websites and in apps. Only you can see them, after you unlock the phone.
+      Your phone keeps the passwords you typed on websites and in apps. Only you can see them, once you confirm it’s you.
     compare:
       - text: Look at it and type it on another computer
-        why: Fine. That’s what they’re kept for.
+        why: Fine. On someone else’s device, press “No” when it offers to save the password, and sign out when you’re done.
         good: true
       - text: Read it out to a caller from “the bank”
         why: No. A real bank never asks for a password; it’s a scam.
@@ -44,17 +44,17 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open Settings and press the search at the top (1). Type “passwords” and press the line with a key sign (2).
+    text: Open Settings and press the search at the top (1). Type “passwords” and press “Google Password Manager” (2).
     image:
       src: media/shared/passwords/pw-android-find.svg
       alt: 'Two phones. 1, the search box at the top of Settings is outlined. 2, in the search results, the first line, with a key sign, is outlined.'
-    tip: The line is called Google Password Manager. Can’t find it? In a browser, open [passwords.google.com](https://passwords.google.com) and sign in.
+    tip: On a Samsung, passwords may also be in Samsung Pass; type “Samsung Pass” in the search. Can’t find the manager? Settings, Google, Autofill. Or, in a browser, open [passwords.google.com](https://passwords.google.com) and sign in.
   - title: Show the password
     kind: do
     only: [android]
     away: true
     sensitive: true
-    text: Press the website or app (1) and unlock the phone. Then press the eye sign (2), and the password appears in place of the dots.
+    text: Press the website or app (1) and confirm it’s you. Then press the eye sign (2), and the password appears in place of the dots.
     image:
       src: media/shared/passwords/pw-android-show.svg
       alt: 'Two phones. 1, the second website line in the list is outlined. 2, on the next screen, the eye sign by the dots is outlined.'
@@ -64,7 +64,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Press the app with a key, Passwords (1). Unlock the phone with your face, finger or code, and press “All” (2).
+    text: Press the app with a key, Passwords (1). Confirm it’s you with your face, finger or code, and press “All” (2).
     image:
       src: media/shared/passwords/pw-iphone-find.svg
       alt: 'Two phones. 1, on the Home screen, a dark app with a key is outlined. 2, on the next screen, the first box, with a key, is outlined.'
@@ -81,4 +81,4 @@ steps:
     tip: Once you’ve typed the password on the other device, close the app.
     warning: First make sure nobody can see your screen.
 ---
-The password isn’t in the list? Then the phone didn’t save it. Make a new one, as in the lesson “Forgot your password? Make a new one”.
+The password isn’t in the list? On a Samsung, look in Samsung Pass too. Not there either? Make a new one, as in the lesson “Forgot your password? Make a new one”.
