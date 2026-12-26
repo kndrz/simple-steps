@@ -33,7 +33,7 @@
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
  * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
  * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows); lesson 28's row (both at once)
- * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; lessons 12 and 26 per device, 1766801200_devices_12_26; lesson 28 per phone, 1766801300_devices_28; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; lessons 33 and 35, 1766801500_walk_33_35; lesson 25's copy step per device, 1766801700_devices_25; the computer steps of lessons 5, 11 and 31, 1766801400_computer_steps; batch 5's 1766800500_rework_batch5; lessons 17, 18 and 19's own step, 1766801600_own_17_18_19; batch 6a's 1766800600_rework_batch6a; lesson 23 per computer, 1766801800_devices_23; lesson 05 per device, 1766802000_devices_05; lesson 72's walk, 1766802100_walk_72; batch 6b's 1766800700_rework_batch6b.
+ * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; lessons 12 and 26 per device, 1766801200_devices_12_26; lesson 28 per phone, 1766801300_devices_28; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; lessons 33 and 35, 1766801500_walk_33_35; lesson 25's copy step per device, 1766801700_devices_25; the computer steps of lessons 5, 11 and 31, 1766801400_computer_steps; batch 5's 1766800500_rework_batch5; lessons 17, 18 and 19's own step, 1766801600_own_17_18_19; batch 6a's 1766800600_rework_batch6a; lesson 23 per computer, 1766801800_devices_23; lesson 05 per device, 1766802000_devices_05; lesson 72's walk, 1766802100_walk_72; batch 6b's 1766800700_rework_batch6b; the small-phone drawings' lessons 7, 9, 10, 13, 22 and 53, 1766802500_draw320.
  *
  * Pure: no storage, no clock.
  */
@@ -247,6 +247,23 @@ export const STEP_MOVES: readonly StepMove[] = [
   // 2026-12-devices-23; now 6, 4 on each device (the practice first).
   { id: '2026-12-rework-23', lesson: '23-type-text', removed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], inserted: [1, 2, 3, 4, 5, 6] },
   { id: '2026-12-rework-20', lesson: '20-browser-extensions', removed: [1, 2, 3, 4, 5, 6, 7, 8, 9], inserted: [1, 2, 3] },
+  // Small-phone drawings (2026-12-26): the paste step of lessons 7, 9, 10 (twice) and 13 and the search step of
+  // lesson 22 are written per device, phones first, computers right after; lesson 53's first phone step splits per
+  // phone. The new step gets the old tick too.
+  { id: '2026-12-devices-07', lesson: '07-family-message', inserted: [3], copied: [[2, 3]] },
+  { id: '2026-12-devices-09', lesson: '09-quote-invoice', inserted: [3], copied: [[2, 3]] },
+  {
+    id: '2026-12-devices-10',
+    lesson: '10-client-reply',
+    inserted: [3, 5],
+    copied: [
+      [2, 3],
+      [4, 5],
+    ],
+  },
+  { id: '2026-12-devices-13', lesson: '13-what-is-ai', inserted: [3], copied: [[2, 3]] },
+  { id: '2026-12-devices-22', lesson: '22-find-a-recipe', inserted: [3], copied: [[2, 3]] },
+  { id: '2026-12-devices-53', lesson: '53-find-download', inserted: [3], copied: [[2, 3]] },
 ];
 
 /** One step number after a move, or null when its step went out. */
