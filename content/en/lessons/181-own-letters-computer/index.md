@@ -17,7 +17,7 @@
 # Pictures: drawings without words (media/shared/keyboard/own-letters*.svg); the letters are drawn as strokes.
 id: 181-own-letters-computer
 status: published
-translatedFrom: {lang: lt, source: "21d194626859", practice: "5463e23bd2d6"}
+translatedFrom: {lang: lt, source: "4567a5d141a6", practice: "5463e23bd2d6"}
 countryChecked: [short 1, step 1 tip, step 5 tip]
 order: 452
 group: device
@@ -91,4 +91,4 @@ steps:
       alt: 'A keyboard. 1, on the left, the key with an arrow pointing up, outlined. 2, in the top row, the key with 6 and an S with a mark, outlined.'
     tip: Hold Shift and press the letter's key. Letters instead of digits? Switch back with the same keys. On some layouts, the right Alt types the digits too.
 ---
-On a phone, [lesson 69](lesson:69-own-letters) shows the same letters. Looking for @? [Lesson 127](lesson:127-type-at-sign) shows where it is.
+Typing on a phone? [The same letters on a phone](lesson:69-own-letters). Looking for @? [Type @ on a computer](lesson:127-type-at-sign).
