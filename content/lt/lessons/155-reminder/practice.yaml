@@ -14,7 +14,7 @@ check:
     answers:
       - text: Žadintuvą.
         right: true
-        why: Žadintuvas skamba ir nutildytame telefone. Priminimas tada tik parodo pranešimą be garso.
+        why: Žadintuvas skamba ir nutildytame telefone. Paprastas priminimas tada tik parodo pranešimą be garso.
       - text: Priminimą – jis visada garsus.
         why: Nutildytame telefone priminimas neskamba. Kai labai svarbu, nustatykite žadintuvą.
       - text: Nieko – tikrai prisiminsiu.

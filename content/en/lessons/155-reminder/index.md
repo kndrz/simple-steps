@@ -8,7 +8,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/reminder/rem-*.svg).
 id: 155-reminder
 status: published
-translatedFrom: {lang: lt, source: "52490b3c8192", practice: "06d16c2871ae"}
+translatedFrom: {lang: lt, source: "24972a674478", practice: "3fd1188206cf"}
 order: 395
 group: device
 reviewed: 2026-12-26
@@ -32,11 +32,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open Google Calendar. At the bottom right, press the plus (1), then the line with a tick, a task (2).
+    text: Open Google Calendar (if it isn’t there, install it from the Play Store). At the bottom right, press the plus (1), then the line with a tick, a task (2). Asked about notifications? Press “Allow”.
     image:
       src: media/shared/reminder/rem-android-new.svg
       alt: 'Two phones with a calendar. 1, the plus at the bottom right is outlined. 2, in the list that pops up, the line with a tick is outlined.'
-    tip: No calendar? Look for Google Calendar in the Play Store.
   - title: Type it and set the time
     kind: do
     only: [android]
@@ -49,7 +48,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Need it every day? Press the line with two arrows (1) and choose “Every day” (2). Then press the blue button at the top.
+    text: Need it every day? Press “Does not repeat”, the line with two arrows (1), and choose “Every day” (2). Then press “Save” at the top right.
     image:
       src: media/shared/reminder/rem-android-repeat.svg
       alt: 'Two phones. 1, the line with two arrows going round is outlined. 2, in the window that pops up, the second line is outlined.'
@@ -65,7 +64,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: By the new reminder, press the “i” (1). Turn on the date and the time (2), then set the day and the hour.
+    text: By the new reminder, press the “i” (1). Turn on the date and the time (2), then set the day and the hour. Asked about notifications? Press “Allow”.
     image:
       src: media/shared/reminder/rem-iphone-time.svg
       alt: 'Two phones. 1, a blue “i” by the reminder is outlined. 2, two lines with a calendar and a clock sign and green switches are outlined.'
@@ -73,9 +72,9 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Need it every day? Press the line with two arrows (1) and choose “Daily” (2). Then press “Done” at the top right.
+    text: Need it every day? Press the line with two arrows (1) and choose “Daily” (2). Then press the tick at the top right (on an older iPhone, “Done”).
     image:
       src: media/shared/reminder/rem-iphone-repeat.svg
-      alt: 'Two phones. 1, the line with two arrows going round is outlined. 2, in the window that pops up, the second line is outlined.'
+      alt: 'Two phones. 1, the line with two arrows going round is outlined. 2, in the window that pops up, the third line is outlined.'
 ---
-When the reminder rings, do what it says and mark it done. A repeating reminder comes back the next day. On a silent phone a reminder doesn’t ring, so for something vital, set an alarm.
+When the reminder rings, do what it says and mark it done. A repeating reminder comes back the next day. On a silent phone an ordinary reminder doesn’t ring, so for something vital, set an alarm.

@@ -31,11 +31,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Google“ kalendorių. Apačioje dešinėje paspauskite pliusą (1), tada eilutę su varnele – užduotį (2).
+    text: Atidarykite „Google“ kalendorių (jei jo nėra – įdiekite iš „Play“ parduotuvės). Apačioje dešinėje paspauskite pliusą (1), tada eilutę su varnele – užduotį (2). Klausia dėl pranešimų? Paspauskite „Leisti“.
     image:
       src: media/shared/reminder/rem-android-new.svg
       alt: 'Du telefonai su kalendoriumi. 1 – apačioje dešinėje apibrėžtas pliusas. 2 – iššokusiame sąraše apibrėžta eilutė su varnele.'
-    tip: Kalendoriaus neturite? „Play“ parduotuvėje ieškokite „Google“ kalendoriaus.
   - title: Įrašykite ir nustatykite laiką
     kind: do
     only: [android]
@@ -48,7 +47,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Reikia kasdien? Paspauskite eilutę su dviem rodyklėmis (1) ir pasirinkite „Kiekvieną dieną“ (2). Tada viršuje paspauskite mėlyną mygtuką.
+    text: Reikia kasdien? Paspauskite „Nesikartoja“ – eilutę su dviem rodyklėmis (1) – ir pasirinkite „Kasdien“ (2). Tada viršuje dešinėje paspauskite „Išsaugoti“.
     image:
       src: media/shared/reminder/rem-android-repeat.svg
       alt: 'Du telefonai. 1 – apibrėžta eilutė su dviem ratu einančiomis rodyklėmis. 2 – iššokusiame lange apibrėžta antroji eilutė.'
@@ -64,7 +63,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Prie naujo priminimo paspauskite „i“ (1). Įjunkite datą ir laiką (2), tada nustatykite dieną ir valandą.
+    text: Prie naujo priminimo paspauskite „i“ (1). Įjunkite datą ir laiką (2), tada nustatykite dieną ir valandą. Klausia dėl pranešimų? Paspauskite „Leisti“.
     image:
       src: media/shared/reminder/rem-iphone-time.svg
       alt: 'Du telefonai. 1 – prie priminimo apibrėžtas mėlynas „i“. 2 – apibrėžtos dvi eilutės su kalendoriaus ir laikrodžio ženklais ir žaliais jungikliais.'
@@ -72,9 +71,9 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Reikia kasdien? Paspauskite eilutę su dviem rodyklėmis (1) ir pasirinkite „Kasdien“ (2). Tada viršuje dešinėje paspauskite „Atlikta“.
+    text: Reikia kasdien? Paspauskite eilutę su dviem rodyklėmis (1) ir pasirinkite „Kasdien“ (2). Tada viršuje dešinėje paspauskite varnelę (senesniame „iPhone“ – „Atlikta“).
     image:
       src: media/shared/reminder/rem-iphone-repeat.svg
-      alt: 'Du telefonai. 1 – apibrėžta eilutė su dviem ratu einančiomis rodyklėmis. 2 – iššokusiame lange apibrėžta antroji eilutė.'
+      alt: 'Du telefonai. 1 – apibrėžta eilutė su dviem ratu einančiomis rodyklėmis. 2 – iššokusiame lange apibrėžta trečioji eilutė.'
 ---
-Kai priminimas suskambės, padarykite, kas parašyta, ir pažymėkite jį atliktu. Pasikartojantis priminimas sugrįš kitą dieną. Nutildytame telefone priminimas neskamba, todėl kai labai svarbu, nustatykite žadintuvą.
+Kai priminimas suskambės, padarykite, kas parašyta, ir pažymėkite jį atliktu. Pasikartojantis priminimas sugrįš kitą dieną. Nutildytame telefone paprastas priminimas neskamba, todėl kai labai svarbu, nustatykite žadintuvą.

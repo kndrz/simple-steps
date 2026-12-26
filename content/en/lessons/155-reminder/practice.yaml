@@ -14,7 +14,7 @@ check:
     answers:
       - text: An alarm.
         right: true
-        why: An alarm rings even on a silent phone. A reminder then only shows a notice without sound.
+        why: An alarm rings even on a silent phone. An ordinary reminder then only shows a notice without sound.
       - text: A reminder; it’s always loud.
         why: On a silent phone, a reminder doesn’t ring. For something vital, set an alarm.
       - text: Nothing; I’ll surely remember.
