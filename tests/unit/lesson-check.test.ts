@@ -1747,6 +1747,56 @@ describe('rule sensitive: a step that names a secret says whether its screen hol
     expect(secretWordsIn('Press the spinner.', ['pin1'])).toEqual([]);
   });
 
+  it('a stem inside a phrase lets that word change its ending; an entry in capitals counts only in capitals', () => {
+    expect(secretWordsIn('Patvirtinkite kodu iš banko.', ['kod* iš banko'])).toEqual(['kod* iš banko']);
+    expect(secretWordsIn('Kodėl bankas skambina?', ['kod* iš banko'])).toEqual([]);
+    expect(secretWordsIn('Type the PIN twice. Your PINs too.', ['PIN*'])).toEqual(['PIN*']);
+    expect(secretWordsIn('Pin the chat to the top.', ['PIN*'])).toEqual([]);
+  });
+
+  it("the shipped lists name a card's details, a code from the bank, a PIN and remote access, not a map's card or a QR code", () => {
+    const named = (lang: string, text: string) => {
+      const list: string = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8')).meta.secretWords;
+      return (
+        secretWordsIn(
+          text,
+          list.split(',').map((w) => w.trim()),
+        ).length > 0
+      );
+    };
+    const yes = {
+      lt: [
+        'Įveskite kortelės duomenis.',
+        'Patvirtinkite kodu iš banko.',
+        'Įrašykite PIN kodą.',
+        'Įsidiekite „AnyDesk“.',
+        'Leiskite nuotolinę prieigą.',
+        'Žinutė prašo kortelės?',
+      ],
+      en: ['Enter your card details.', 'Type the code from your bank.', 'Type the PIN twice.', 'Install AnyDesk.', 'Allow remote access.'],
+    };
+    const no = {
+      lt: [
+        'Toje pačioje kortelėje raskite mygtuką.',
+        'Nukreipkite kamerą į QR kodą.',
+        'Paaiškins, kodėl.',
+        'Įdėkite SIM kortelę.',
+        'Paimkite televizoriaus nuotolinio valdymo pultą.',
+      ],
+      en: [
+        'Pin the chat to the top.',
+        'On the same card, find the button.',
+        'Aim the camera at the QR code.',
+        'Put in the SIM card.',
+        'Pick up the TV remote control.',
+      ],
+    };
+    for (const lang of ['lt', 'en'] as const) {
+      for (const text of yes[lang]) expect(named(lang, text), text).toBe(true);
+      for (const text of no[lang]) expect(named(lang, text), text).toBe(false);
+    }
+  });
+
   it('a step to do that names one, unmarked: an error; marked on the step or the lesson, or false on the step: none', () => {
     const step = {
       text: 'Type your **Password** and press **Next**.',

@@ -251,6 +251,15 @@ const wordPairs = (v: unknown): { word: string; plain?: string }[] =>
     return plain ? { word, plain } : { word };
   });
 
+/** meta.secretWords as written: an entry in capitals counts only in capitals (`PIN*`, not "pinch" or a map's pin). */
+const secretWordList = (v: unknown): string[] =>
+  typeof v === 'string'
+    ? v
+        .split(',')
+        .map((w) => w.trim())
+        .filter(Boolean)
+    : [];
+
 export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWords {
   const list = metaWordList;
   return {
@@ -265,7 +274,7 @@ export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWord
         return { host: host.toLowerCase().replace(/^www\./, ''), key, ...(more.length ? { more } : {}) };
       }),
     phone: list(meta?.phoneWords),
-    secret: list(meta?.secretWords),
+    secret: secretWordList(meta?.secretWords),
   };
 }
 
@@ -286,11 +295,22 @@ export function secretWordsIn(text: string, secret: readonly string[]): string[]
   return secret.filter((w) => w && wordPattern(w).test(text));
 }
 
+/**
+ * An entry of a meta word list as a pattern (docs/TRANSLATING.md): whole words, any case; a word
+ * ending in `*` is a stem, inside a phrase too (`kod* iš banko`: a Lithuanian noun changes its
+ * ending, the words after it stay); `**…**` only in bold; written in capitals, only in capitals
+ * (`PIN*`: "the PIN", never "pinch"; only meta.secretWords keeps capitals, metaWordList lowers the rest).
+ */
 const wordPattern = (w: string) => {
+  const flags = w !== w.toLocaleLowerCase() && w === w.toLocaleUpperCase() ? 'u' : 'iu';
   const bold = /^\*\*(.+)\*\*$/.exec(w);
-  if (bold) return new RegExp(`\\*\\*${escapeRegExp(bold[1] ?? '')}\\*\\*`, 'iu');
-  const stem = w.endsWith('*');
-  return new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(stem ? w.slice(0, -1) : w)}${stem ? '' : '(?![\\p{L}\\p{N}])'}`, 'iu');
+  if (bold) return new RegExp(`\\*\\*${escapeRegExp(bold[1] ?? '')}\\*\\*`, flags);
+  const words = w.split(' ');
+  // A stem before the phrase's last word takes the rest of its word; the last one needs nothing.
+  const part = (word: string, i: number) =>
+    word.endsWith('*') ? `${escapeRegExp(word.slice(0, -1))}${i < words.length - 1 ? '[\\p{L}\\p{N}]*' : ''}` : escapeRegExp(word);
+  const body = words.map(part).join(' ');
+  return new RegExp(`(?<![\\p{L}\\p{N}])${body}${w.endsWith('*') ? '' : '(?![\\p{L}\\p{N}])'}`, flags);
 };
 
 /**
@@ -1742,11 +1762,12 @@ const STAY_SAFE_TRACK = 'safe';
 
 /**
  * Rule `sensitive`: a step to do whose text names a secret (meta.secretWords: a password, a PIN, a
- * code to confirm with, a card) says whether the learner's screen holds one there. `sensitive:
- * true` (on the step or the lesson): "Stuck?" offers a person, never a screenshot for an AI app
- * (src/components/HelpPanel.astro). `sensitive: false` on the step: checked, its screen shows none
- * (the learner writes a password on paper). Its text, line 3, prompt and warning count (a warning
- * not to send the card's page stands on the step that shows it); a tip may name a secret freely.
+ * code to confirm with, a card or a bank, an app that lets a stranger in) says whether the
+ * learner's screen holds one there. `sensitive: true` (on the step or the lesson): "Stuck?"
+ * offers a person, never a screenshot for an AI app (src/components/HelpPanel.astro).
+ * `sensitive: false` on the step: checked, its screen shows none (the learner writes a password on
+ * paper). Its text, line 3, prompt and warning count (a warning not to send the card's page stands
+ * on the step that shows it); a tip may name a secret freely.
  */
 function checkSensitive(lesson: Lesson, secret: readonly string[], lang: string, add: Add) {
   if (!secret.length) return;

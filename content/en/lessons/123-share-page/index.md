@@ -6,8 +6,9 @@
 # Facts (2026-12-26):
 # - Android, Chrome: "Next to the address bar, tap More … Share…", then "Choose the app you want to share the link
 #   with" (Google Chrome Help, https://support.google.com/chrome/answer/10051760, Android). More is the three dots.
-# - iPhone, Safari (iOS 26): the three dots at the bottom › Share (Apple's iPhone User Guide, see lesson 52's header:
-#   https://support.apple.com/guide/iphone/iph42ab2f3a7/ios). In the other layout, the square with an up arrow.
+# - iPhone, Safari (iOS 27): the Page Menu at the bottom (the small sign left of the address) › Share; iOS 26: the three
+#   dots on the right › Share (the tip). Apple's iPhone User Guide, see lesson 52's header:
+#   https://support.apple.com/guide/iphone/iph42ab2f3a7/27/ios/27. In the other layout, the square with an up arrow.
 # - The share sheet on both phones shows people and apps; their order and labels depend on the phone, so the text
 #   teaches picking your own chat app, not a label.
 # - Practice is this lesson itself: the learner can send the link to themselves or someone close; anyone who'd rather
@@ -15,7 +16,7 @@
 # Pictures are drawings without words, shared by every language (media/shared/share/; the iPhone menu is lesson 52's).
 id: 123-share-page
 status: published
-translatedFrom: {lang: lt, source: "c45dc7cdc5db", practice: "f8298a649565"}
+translatedFrom: {lang: lt, source: "55607bcc0f49", practice: "f8298a649565"}
 order: 361
 group: internet
 reviewed: 2026-12-26
@@ -32,7 +33,7 @@ platforms: [android, iphone]
 short:
   - Open the page you want to send.
   - On an Android phone, press the three dots at the top, then **Share**.
-  - On an iPhone, press the three dots at the bottom of Safari, then **Share**.
+  - On an iPhone, press the small sign left of the address in Safari, then **Share**.
   - Choose the app you chat in, then the person, and press the send button.
 steps:
   - title: A friend wants the recipe
@@ -63,12 +64,12 @@ steps:
     kind: do
     only: [iphone]
     away: none
-    text: At the bottom of Safari, press the three dots (1), then **Share** (2). A window with apps opens. The next step is about it.
+    text: At the bottom of Safari, press the small sign left of the address (1), then **Share** (2). A window with apps opens. The next step is about it.
     image:
       src: media/shared/homescreen/share-iphone.svg
-      alt: 'Two iPhones showing a website. 1: the three dots at the bottom right, enlarged beside it and outlined. 2: in the menu that opens, the line with a square and an up arrow outlined.'
+      alt: 'Two iPhones showing a website. 1: at the bottom, left of the address, a small sign, enlarged above it and outlined. 2: in the menu that opens, the line with a square and an up arrow outlined.'
       marked: [Share]
-    tip: No three dots? Press the square with an up arrow. That is the Share button.
+    tip: No “Share” in that menu? Press the three dots right of the address, then “Share”. See a square with an up arrow? That is the Share button.
   - title: Send it
     kind: do
     away: true
@@ -79,6 +80,6 @@ steps:
     image:
       src: media/shared/share/share-sheet.svg
       alt: 'Two phones. 1: in the window that opened at the bottom, a blue app outlined. 2: in a chat, the link waits above the box, and the send button is outlined.'
-    tip: You can send it to yourself too. Closed the window? Press the three dots and **Share** again. Changed your mind? Swipe the window down, and nothing is sent.
+    tip: You can send it to yourself too. Closed the window? Open the same menu again and press **Share**. Changed your mind? Swipe the window down, and nothing is sent.
 ---
 Got a link yourself? Press it and the page opens. A link you didn't expect? Don't open it, even from someone you know: ask them first.

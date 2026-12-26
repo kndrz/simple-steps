@@ -90,7 +90,8 @@ A word your language really shares with the English list ("sms") goes in `sameWo
 | `patternStrict` | `"true"`: a lesson off [See, Do, Your own, Test](LESSONS.md#see-do-your-own-test) is an error (rule `pattern`); `"false"`: hints; `new-locale` copies the template's | false | false |
 
 The lists are comma-separated, in small letters. A word ending in `*` is a stem (`skirtuk*`:
-skirtukas, skirtuke, skirtukų), so one entry covers every ending your language adds; a word in
+skirtukas, skirtuke, skirtukų), so one entry covers every ending your language adds, inside a
+phrase too (`kod* iš banko`: kodą iš banko, kodu iš banko); a word in
 `**…**` counts only when a lesson writes it in bold (the screen word **Back**, not "go back").
 Write the forms your lessons use: the polite command ("escriba", "pulse") as well as the plain one.
 The rules that read them: `position` and `control` (where a browser's control is), `open` (an
@@ -119,7 +120,7 @@ the windows say them in your language:
 | `phoneWords` | what names a phone, so a paragraph that gives a phone's own route reads as one (rule `mark-on`, `unmarked: device`; computer words and the device names count too) | phone, phones … | telefon\* |
 | `handWords` | work done by hand, away from any screen, so a step that names it is checked for `away: none` (rule `come-back`); may stay empty, which turns the hint off | pack, packing, packed, stick on, post office, by hand, the lid | supakuok\*, priklijuok\*, pašto skyri\*, ranka, dangtel\* |
 | `countryWords` | words that place a text in your country: common first names, towns, dishes, shops, banks, national apps, a surname ending after a leading `*`. No lesson rule reads it: a unit test fails when the English template (content/en, locales/en.json) uses one outside a comment, so an English lesson translated from yours keeps none of them. Leave out a word whose letters without accents spell an English word (bitė = bite). | (stays empty: the template names no country) | jonas, cepelin\*, vilni\*, \*auskas … |
-| `secretWords` | what a screen shows that nobody else may see: a step to do that names one must say `sensitive: true` or `false` (rule `sensitive`), so "Stuck?" never says to photograph a password or a bank's confirmation for an AI app | password\*, pin1, card number\*, control code\* | slaptažod\*, pin1, smart-id, kontrolin\* |
+| `secretWords` | what a screen shows that nobody else may see (a password, a PIN, a code, a card or a bank, an app that lets a stranger in): a step to do that names one must say `sensitive: true` or `false` (rule `sensitive`), so "Stuck?" never says to photograph a password or a bank's confirmation for an AI app. Where a word also means something harmless (a map's card, a QR code), write the phrase instead; an entry in capitals counts only in capitals | password\*, PIN\*, card detail\*, code\* from your bank, remote access | slaptažod\*, pin, kortelės duomen\*, kod\* iš banko, nuotolin\* prieig\* |
 
 Rule `plain` (a hint): a phrase of `hardWords` anywhere a learner reads, with the plainer words
 to write instead. Add a phrase when a reader of your language stumbled on it (review round
