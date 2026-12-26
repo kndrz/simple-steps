@@ -13,7 +13,7 @@ order: 382
 group: device
 reviewed: 2026-12-26
 unverified: "The words come from Microsoft's, Google's and Apple's help; nobody saw the screens"
-translatedFrom: {lang: lt, source: "8314c68f6e12", practice: "344f7b05504f"}
+translatedFrom: {lang: lt, source: "c0b132b9aabf", practice: "344f7b05504f"}
 title: Connect your computer to Wi-Fi
 summary: A new computer, a hotel or a library? The Wi-Fi sign is by the clock; the password is on the sticker or with your host.
 minutes: 3
@@ -40,10 +40,11 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: At the bottom right, click the network sign (1). By Wi-Fi, click the arrow (2), then your network (3).
+    text: At the bottom right, click the network sign (1). By Wi-Fi, click the arrow (2), then your network (3) and **Connect** (4).
     image:
       src: media/shared/laptop-wifi/wifi-windows.svg
-      alt: 'A screen. 1: at the bottom right, the signs by the clock are outlined. 2: in the window that opens, the arrow on the blue Wi-Fi tile is outlined. 3: in the list, the first network line is outlined.'
+      alt: 'A screen. 1: the signs by the clock. 2: the arrow on the blue Wi-Fi tile. 3: the first network line. 4: the blue button under it.'
+      marked: [Connect]
     tip: The arrow is called “Manage Wi-Fi connections”. The Wi-Fi tile is grey? Click it first to turn Wi-Fi on.
   - title: Open the list of networks
     kind: do

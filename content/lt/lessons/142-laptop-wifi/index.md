@@ -43,10 +43,11 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Apačioje dešinėje spustelėkite tinklo ženklą (1). Prie „Wi-Fi“ spustelėkite rodyklę (2), tada savo tinklą (3).
+    text: Apačioje dešinėje spustelėkite tinklo ženklą (1). Prie „Wi-Fi“ spustelėkite rodyklę (2), tada savo tinklą (3) ir **Prisijungti** (4).
     image:
       src: media/shared/laptop-wifi/wifi-windows.svg
-      alt: 'Ekranas. 1 – apačioje dešinėje apibrėžti ženklai prie laikrodžio. 2 – atsidariusiame lange apibrėžta rodyklė mėlyname „Wi-Fi“ langelyje. 3 – sąraše apibrėžta pirmoji tinklo eilutė.'
+      alt: 'Ekranas. 1 – ženklai prie laikrodžio. 2 – rodyklė mėlyname „Wi-Fi“ langelyje. 3 – pirmoji tinklo eilutė. 4 – po ja mėlynas mygtukas.'
+      marked: [Prisijungti]
     tip: Rodyklė vadinasi „Valdyti Wi-Fi ryšius“. „Wi-Fi“ langelis pilkas? Pirma spustelėkite jį – „Wi-Fi“ įsijungs.
   - title: Atidarykite tinklų sąrašą
     kind: do
