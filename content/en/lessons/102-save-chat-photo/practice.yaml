@@ -1,0 +1,30 @@
+# Check yourself for lesson 102 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Your daughter sent a photo of your grandson. You want to keep it for years. What do you do?
+    answers:
+      - text: I save it to the gallery.
+        right: true
+        why: It stays on the phone, even if the chat is deleted.
+      - text: Nothing, it stays in the chat.
+        why: It's hard to find in a chat, and it's gone if the chat is deleted.
+      - text: I take a picture of the screen with another phone.
+        why: No need. A saved photo keeps its full quality.
+  - question: You opened the photo but see no arrow pointing down. What do you try?
+    answers:
+      - text: I press and hold the photo.
+        right: true
+        why: A menu with a save option appears.
+      - text: I ask for it to be sent again.
+        why: No need. Pressing and holding the photo is enough.
+      - text: I delete the app and install it again.
+        why: Too much. Try pressing and holding the photo.
+  - question: You saved the photo. Where do you find it?
+    answers:
+      - text: In the phone's photos app.
+        right: true
+        why: It's among the newest photos.
+      - text: Only in that chat.
+        why: Once saved, it's in the gallery too.
+      - text: In my email.
+        why: No. A saved photo stays on the phone.
