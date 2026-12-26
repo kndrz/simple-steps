@@ -46,7 +46,7 @@ steps:
     image:
       src: media/shared/card/card-lock.svg
       alt: 'Du telefonai. 1 – po kortele apibrėžtas apvalus mygtukas su spyna. 2 – kitame ekrane apibrėžta pilka kortelė su spyna.'
-    tip: Bankas tai gali vadinti „Užrakinti“, „Įšaldyti“, „Laikinai blokuoti“ ar tiesiog „Blokuoti“. Prieš patvirtinant programėlė pasakys, ar galėsite atblokuoti.
+    tip: Bankas tai gali vadinti „Užrakinti“, „Įšaldyti“ ar „Laikinai blokuoti“. Jei programėlė rašo, kad to atšaukti negalima, nepatvirtinkite.
   - title: Atrakinkite
     kind: do
     away: true

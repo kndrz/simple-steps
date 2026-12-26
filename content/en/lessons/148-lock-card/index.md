@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/card/card-*.svg).
 id: 148-lock-card
 status: published
-translatedFrom: {lang: lt, source: "b443b616181f", practice: "1cc829d3fd88"}
+translatedFrom: {lang: lt, source: "cae7dd6c38c9", practice: "1cc829d3fd88"}
 order: 388
 group: services
 reviewed: 2026-12-26
@@ -44,7 +44,7 @@ steps:
     image:
       src: media/shared/card/card-lock.svg
       alt: 'Two phones. 1, a round button with a padlock under the card is outlined. 2, on the next screen, a grey card with a padlock is outlined.'
-    tip: Your bank may call it “Lock”, “Freeze”, “Block temporarily” or just “Block”. Before you confirm, the app says whether you can unblock it.
+    tip: Your bank may call it “Lock”, “Freeze” or “Block temporarily”. If the app says this can’t be undone, don’t confirm.
   - title: Unlock it
     kind: do
     away: true
