@@ -16,7 +16,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/share/, „iPhone“ meniu – iš 52 pamokos).
 id: 123-share-page
 status: published
-order: 363
+order: 361
 group: internet
 reviewed: 2026-12-26
 unverified: "„Chrome“ ir „Safari“ meniu žodžiai sutikrinti su „Google“ ir „Apple“ pagalba lietuviškai (2026-12-26); bendrinimo lango išdėstymas skiriasi pagal telefoną, tikrame ekrane niekas nematė"

@@ -16,7 +16,7 @@
 id: 123-share-page
 status: published
 translatedFrom: {lang: lt, source: "52d8b0dd3097", practice: "f8298a649565"}
-order: 363
+order: 361
 group: internet
 reviewed: 2026-12-26
 unverified: "The Chrome and Safari menu words follow Google's and Apple's help pages; the share sheet's layout differs between phones, and nobody has seen it on a real screen"
