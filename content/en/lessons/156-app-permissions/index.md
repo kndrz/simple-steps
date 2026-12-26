@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/permissions/perm-*.svg).
 id: 156-app-permissions
 status: published
-translatedFrom: {lang: lt, source: "d6f4eb041fa5", practice: "b896edb87844"}
+translatedFrom: {lang: lt, source: "909b5a247b9a", practice: "b896edb87844"}
 order: 396
 group: safe
 reviewed: 2026-12-26
@@ -54,7 +54,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Press an app that doesn’t need it (1). Choose the last line (2), **Don’t allow**; on a Samsung, it says “Deny”. A mistake? You can turn it back on in the same list.
+    text: Press an app that doesn’t need it (1). Choose the last line (2), **Don’t allow**. A mistake? You can turn it back on in the same list.
     image:
       src: media/shared/permissions/perm-android-deny.svg
       alt: 'Two phones. 1, in the list of apps, a line with a flashlight sign is outlined. 2, on the next screen, the third line, selected, is outlined.'

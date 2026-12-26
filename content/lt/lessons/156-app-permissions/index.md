@@ -23,7 +23,7 @@ skills: {app-permissions: Patikrinti programėlių leidimus}
 uses: [install-app]
 platforms: [android, iphone]
 short:
-  - „Android“ – Nustatymų paieškoje įrašykite „leidim“ ir paspauskite „Leidimų tvarkytuvė“ („Samsung“ – „Leidimų tvarkyklė“).
+  - „Android“ – Nustatymų paieškoje įrašykite „leidim“ ir paspauskite „Leidimų tvarkytuvė“.
   - „iPhone“ – Nustatymai, „Privatumas ir saugumas“.
   - Pasirinkite mikrofoną, kamerą ar vietą ir peržiūrėkite programėles.
   - Programėlei, kuriai to nereikia, leidimą išjunkite.
@@ -43,7 +43,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Nustatymų paieškoje įrašykite „leidim“ ir paspauskite **Leidimų tvarkytuvė** (1); „Samsung“ – „Leidimų tvarkyklė“. Pasirinkite, ką tikrinate, pavyzdžiui, mikrofoną (2).
+    text: Nustatymų paieškoje įrašykite „leidim“ ir paspauskite **Leidimų tvarkytuvė** (1). Pasirinkite, ką tikrinate, pavyzdžiui, mikrofoną (2).
     image:
       src: media/shared/permissions/perm-android-open.svg
       alt: 'Du telefonai. 1 – paieškos rezultatuose apibrėžta eilutė su rankos ženklu. 2 – kitame sąraše apibrėžta eilutė su mikrofono ženklu.'
@@ -53,7 +53,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite programėlę, kuriai to nereikia (1). Pasirinkite paskutinę eilutę (2) – **Neleisti**; „Samsung“ ji vadinasi „Atmesti“. Suklydote? Tame pačiame sąraše leidimą galite vėl įjungti.
+    text: Paspauskite programėlę, kuriai to nereikia (1). Pasirinkite paskutinę eilutę (2) – **Neleisti**. Suklydote? Tame pačiame sąraše leidimą galite vėl įjungti.
     image:
       src: media/shared/permissions/perm-android-deny.svg
       alt: 'Du telefonai. 1 – programėlių sąraše apibrėžta eilutė su žibintuvėlio ženklu. 2 – kitame ekrane apibrėžta trečioji, pažymėta eilutė.'
