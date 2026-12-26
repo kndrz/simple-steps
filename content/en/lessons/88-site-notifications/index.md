@@ -19,7 +19,7 @@
 # settings on a computer; the list of sites with a three-dot menu.
 id: 88-site-notifications
 status: published
-translatedFrom: {lang: lt, source: "bc26114c766f", practice: "586734fc898b"}
+translatedFrom: {lang: lt, source: "0baf70deac2e", practice: "586734fc898b"}
 order: 320
 group: safe
 reviewed: 2026-12-25
@@ -40,12 +40,11 @@ short:
 steps:
   - title: Where the “viruses” come from
     kind: read
-    text: Once you press “Allow”, a site can send ads and fake warnings. It isn't a virus, just a site's notifications, so there's nothing to install. The site's address is in the notification itself.
+    text: Once you press “Allow”, a site can send ads and fake warnings. It isn't a virus, just a site's notifications, so there's nothing to install. The site's address is in the notification itself. Don't press such a notification.
     example:
       got:
         from: Chrome
         text: '**cheap-prize.example** · Your phone is infected! **Press here** to clean it.'
-    tip: Don't press such a notification. It leads to an ad or a scam.
   - title: Open the site settings
     kind: do
     only: [android]

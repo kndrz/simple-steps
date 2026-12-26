@@ -60,21 +60,19 @@ steps:
   - title: Pažiūrėkite į šią žinutę
     kind: read
     text: |
-      Sukčių žinutę išduoda trys dalykai: skubina, prašo duomenų, siunčia nuorodą. Tokios nuorodos nespauskite.
+      Sukčių žinutę išduoda trys dalykai: skubina, prašo duomenų, siunčia nuorodą. Tokios nuorodos nespauskite. Abejojate? Banko programėlę ar svetainę atsidarykite patys.
     example:
       got:
         from: Bankas
         text: 'Jūsų kortelė užblokuota. **Per 1 valandą** **patvirtinkite duomenis**: **bankas-lt.example**'
-    tip: Abejojate? Banko programėlę ar svetainę atsidarykite patys, ne per nuorodą.
   - title: Skambina „iš banko“
     kind: read
     text: |
-      Padėkite ragelį. Tikras bankas kodų neklausia.
+      Padėkite ragelį, net jei ekrane rodomas tikras banko numeris: sukčiai moka jį suklastoti. Tikras bankas kodų neklausia. Paskambinkite bankui patys.
     example:
       call:
         - them: Laba diena, banko saugumo skyrius. Iš jūsų sąskaitos bando nuskaityti 900 eurų. Pasakykite kodą iš SMS, ir mes tai sustabdysime.
         - me: Ačiū. Bankui paskambinsiu numeriu nuo kortelės.
-    tip: 'Ekrane gali rodyti net tikrą banko numerį: sukčiai moka jį suklastoti. Vis tiek padėkite ragelį ir paskambinkite patys.'
   - title: „Tėti, pamečiau telefoną“
     kind: read
     text: |

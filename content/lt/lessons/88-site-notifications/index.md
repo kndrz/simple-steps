@@ -39,12 +39,11 @@ short:
 steps:
   - title: Iš kur tie „virusai“
     kind: read
-    text: Paspaudus „Leisti“, svetainė gali siųsti reklamas ir netikrus įspėjimus. Tai ne virusas, o svetainės pranešimai. Nieko diegti nereikia. Svetainės adresas – pačiame pranešime.
+    text: Paspaudus „Leisti“, svetainė gali siųsti reklamas ir netikrus įspėjimus. Tai ne virusas, o svetainės pranešimai. Nieko diegti nereikia. Svetainės adresas – pačiame pranešime. Tokio pranešimo nespauskite.
     example:
       got:
         from: Chrome
         text: '**pigus-prizas.example** · Jūsų telefonas užkrėstas! **Spauskite čia** ir išvalykite.'
-    tip: Tokio pranešimo nespauskite. Jis veda į reklamą arba apgaulę.
   - title: Atidarykite svetainių nustatymus
     kind: do
     only: [android]

@@ -1,7 +1,7 @@
 ---
 id: 04-scams
 status: published
-translatedFrom: {lang: lt, source: "abcd8e065431", practice: "dc62b33cd2f4"}
+translatedFrom: {lang: lt, source: "fe6339a5a640", practice: "dc62b33cd2f4"}
 countryChecked: [short 5, step 4 tip]
 order: 33
 group: safe
@@ -59,21 +59,19 @@ steps:
   - title: Look at this message
     kind: read
     text: |
-      Three things give a scam away: it hurries you, asks for your details and sends a link. Do not press such a link.
+      Three things give a scam away: it hurries you, asks for your details and sends a link. Do not press such a link. Not sure? Open your bank's app or website yourself.
     example:
       got:
         from: Bank
         text: 'Your card is blocked. **Within 1 hour** **confirm your details**: **bank-verify.example**'
-    tip: Not sure? Open your bank's app or website yourself, not through the link.
   - title: A call “from the bank”
     kind: read
     text: |
-      End the call. A real bank never asks for codes.
+      End the call, even if your screen shows the bank's real number: scammers can fake it. A real bank never asks for codes. Call the bank yourself.
     example:
       call:
         - them: Good afternoon, this is the bank's security team. Someone is trying to take a large sum from your account. Tell me the code from the text message and we will stop it.
         - me: Thank you. I will call the bank on the number from my card.
-    tip: 'Your screen may even show the bank''s real number: scammers can fake it. End the call anyway and call the bank yourself.'
   - title: “Dad, I lost my phone”
     kind: read
     text: |
