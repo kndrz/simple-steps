@@ -95,6 +95,7 @@ const wordsFirst = place !== undefined && (await beforeScreenshot(lang, lesson.s
         title={t('devices.title')}
         ask={t('help.askText', { lesson: title, step: t('devices.title') })}
         wordsAsk={wordsFirst ? t('help.askTextWords', { lesson: title, step: t('devices.title') }) : undefined}
+        sensitive={lesson.data.sensitive ?? false}
         labelLang={labelLang}
       />
     </Base>

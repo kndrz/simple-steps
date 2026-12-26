@@ -5,9 +5,9 @@ check:
       - text: Paspaudžiu „Pagalba“ ir skambinu jo artimajam.
         right: true
         why: Jei savininkas įrašė artimąjį, jis matomas be kodo. Taip telefonas greičiausiai grįš.
-      - text: Bandau atspėti telefono kodą.
+      - text: Bandau atspėti kodą ir atrakinti telefoną.
         why: Kodo atspėti nepavyks, o telefonas gali užsirakinti dar ilgiau. Mygtukas „Pagalba“ veikia be kodo.
-      - text: Palieku telefoną ten, kur radau.
+      - text: Palieku ten, kur radau, – savininkas grįš.
         why: Savininkas jo gali ir nerasti. Paspauskite „Pagalba“ – galbūt ten įrašytas jo artimasis.
   - question: Kas gali pamatyti artimojo numerį jūsų užrakintame ekrane?
     answers:
@@ -16,7 +16,7 @@ check:
         why: Todėl ten įrašykite tik žmogų, kurio numerį nebaisu parodyti svetimam.
       - text: Tik greitosios pagalbos medikai.
         why: Mygtuką „Pagalba“ gali paspausti bet kas – ir praeivis, radęs telefoną.
-      - text: Tik jūs, įvedę telefono kodą.
+      - text: Tik jūs, atrakinę telefoną.
         why: Visa esmė – kad jį matytų kiti be jūsų kodo. Kodas lieka paslaptis.
   - question: Ką geriausia įrašyti artimuoju?
     answers:

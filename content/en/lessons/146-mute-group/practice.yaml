@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 146 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner mutes a group in the real app.
+check:
+  - question: A work group writes in the evenings, and you want some peace. What do you do?
+    answers:
+      - text: I leave the group and join again later.
+        why: Once you leave, you miss the news. Muting the group is enough.
+      - text: I mute the group.
+        right: true
+        why: The messages still come; only the phone stays quiet.
+      - text: I put the whole phone on silent.
+        why: Then you miss an important call too. Mute just the group.
+  - question: You muted the family group. What happens to new messages?
+    answers:
+      - text: They come, but the phone stays quiet.
+        right: true
+        why: You find them in the group when you press it.
+      - text: They disappear.
+        why: Nothing disappears. The messages wait in the group.
+      - text: The group sees you muted it and gets upset.
+        why: The others can’t see that you muted the group.
+  - question: You see a crossed-out bell by a group in the list. What does it mean?
+    answers:
+      - text: The group was deleted.
+        why: A deleted group wouldn’t be in the list. A crossed-out bell means it’s muted.
+      - text: Someone blocked you in the group.
+        why: Blocking doesn’t look like that. It’s your own mute.
+      - text: The group is muted.
+        right: true
+        why: The phone stays quiet for it until you press the bell again.

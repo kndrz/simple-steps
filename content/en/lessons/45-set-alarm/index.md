@@ -17,7 +17,7 @@ status: published
 order: 114
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "07fd51e25daa", practice: "ba6622c7bd05"}
+translatedFrom: {lang: lt, source: "07fd51e25daa", practice: "a2bf63fcc60d"}
 title: Set an alarm on your phone
 summary: Your phone can remind you to get up, take your pills or leave on time. You set an alarm in a minute.
 minutes: 3
@@ -87,4 +87,4 @@ steps:
       alt: 'Two iPhones. 1: the highlighted row of hours and minutes is outlined. 2: at the top right, the checkmark in a blue circle is outlined.'
     tip: Alarm not needed any more? Switch it off in the list.
 ---
-An alarm needs no internet: it rings without it.
+An alarm doesn't need the internet: it rings without it.

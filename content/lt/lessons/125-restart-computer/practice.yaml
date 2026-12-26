@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 125 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Spausdintuvas nebespausdina, nors vakar veikė. Ką bandote pirmiausia?
+    answers:
+      - text: Perkraunu kompiuterį per meniu.
+        right: true
+        why: Perkrovimas išsprendžia daug tokių keistų gedimų.
+      - text: Iškart perku naują spausdintuvą.
+        why: Per anksti. Pirmiausia perkraukite kompiuterį.
+      - text: Laikau įjungimo mygtuką, kol užges.
+        why: Taip gali dingti neišsaugotas darbas. Geriau per meniu.
+  - question: Ką padaryti prieš perkraunant?
+    answers:
+      - text: Išsaugoti, ką rašau.
+        right: true
+        why: Kitaip neišsaugotas tekstas gali dingti.
+      - text: Ištraukti visus laidus iš kompiuterio.
+        why: Nereikia. Užtenka išsaugoti darbą.
+      - text: Ištrinti atsisiųstus failus.
+        why: Nereikia. Failai po perkrovimo lieka.
+  - question: Kompiuteris visai nereaguoja – nei pelė, nei klaviatūra. Ką darote?
+    answers:
+      - text: Laikau įjungimo mygtuką, kol užges.
+        right: true
+        why: Kai meniu neatsidaro, lieka tik šis būdas.
+      - text: Laukiu iki rytojaus, gal atsigaus.
+        why: Retai padeda. Laikykite įjungimo mygtuką.
+      - text: Spaudinėju visus klavišus iš eilės, kol kas nors pasikeis.
+        why: Nepadės. Laikykite įjungimo mygtuką apie 10 sekundžių.

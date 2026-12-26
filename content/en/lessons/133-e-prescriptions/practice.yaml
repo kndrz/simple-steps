@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 133 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of answers and right:. No "Try it" screen: you can only sign in as yourself.
+check:
+  - question: At the pharmacy they ask for your prescription, and you have no paper slip. What do you do?
+    answers:
+      - text: I go back to the doctor for a slip.
+        why: No need. The prescription is already in the system, and the pharmacist finds it with your ID.
+      - text: I show my ID.
+        right: true
+        why: Yes. With it, the pharmacist finds your prescription.
+      - text: I ask for the medicine without a prescription and say I forgot.
+        why: They won’t sell a prescription medicine that way. Show your ID; the prescription is in the system.
+  - question: A medicine you take every day shows a date that has passed. What does it mean?
+    answers:
+      - text: The prescription is no longer valid.
+        right: true
+        why: Yes. Ask your doctor to write a new prescription.
+      - text: The app is broken; I need to delete it.
+        why: No. The date shows until when the prescription was valid.
+      - text: I can still buy the medicine for another month.
+        why: No. After the date, nobody sells the medicine on that prescription.
+  - question: Someone calls “from the health system” and asks for the code on your phone to “update your prescriptions”. What do you do?
+    image:
+      src: media/shared/health/rx-call.svg
+      alt: 'A phone with a call from an unknown number; next to it, a speech bubble with four dots and a question mark.'
+    answers:
+      - text: I tell them the code; prescriptions matter.
+        why: Never. With the code, a stranger could sign in as you.
+      - text: I ask who is calling, then tell them.
+        why: Never tell anyone the code. Scammers say they are anyone.
+      - text: I don’t tell them the code and I hang up.
+        right: true
+        why: Yes. Your doctor writes prescriptions, and the code is only for you to sign in.

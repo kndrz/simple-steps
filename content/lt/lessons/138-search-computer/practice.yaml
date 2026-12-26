@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 138 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Ieškote nuotraukos „Atostogos prie jūros“. Ką rašote paieškoje?
+    answers:
+      - text: Vieną žodį iš pavadinimo, pvz., „jūros“.
+        right: true
+        why: Užtenka vieno žodžio iš pavadinimo.
+      - text: Visą kelią iki aplanko, kuriame ji gali būti.
+        why: Nereikia. Užtenka vieno žodžio iš pavadinimo.
+      - text: Nuotraukos datą ir valandą.
+        why: Paieška ieško pagal pavadinimą. Rašykite žodį iš jo.
+  - question: Norite atidaryti skaičiuotuvą, bet jo piktogramos nerandate. Ką darote?
+    answers:
+      - text: Ieškau „skaičiuotuvas“ paieškoje.
+        right: true
+        why: Paieška randa ir programas.
+      - text: Ieškau jo internete ir atsisiunčiu iš naujo.
+        why: Nereikia. Jis jau kompiuteryje – suraskite paieška.
+      - text: Perkraunu kompiuterį.
+        why: Nepadės. Įrašykite pavadinimą į paiešką.
+  - question: Paieška nerado failo „sutartis“. Ką bandote toliau?
+    answers:
+      - text: Kitą žodį, pvz., įmonės pavadinimą.
+        right: true
+        why: Gal failas pavadintas kitaip, pavyzdžiui, įmonės vardu.
+      - text: Laikau, kad failas dingo.
+        why: Per anksti. Pabandykite kitą žodį.
+      - text: Rašau tą patį žodį dar kelis kartus.
+        why: Rezultatas bus tas pats. Pabandykite kitą žodį.

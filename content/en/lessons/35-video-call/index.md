@@ -36,7 +36,7 @@ order: 115
 group: talk
 reviewed: 2026-12-24
 title: Make a video call
-summary: See and hear someone you know. In the app you already write messages in, one sign is enough for that, the video camera.
+summary: 'See and hear someone you know. In the app you already write messages in, one sign does it: the video camera.'
 minutes: 5
 recipe: how-to
 level: everyday
@@ -69,7 +69,7 @@ steps:
     image:
       src: media/shared/calls/in-call.svg
       alt: 'A video call on a phone, a small picture of you in the corner. Enlarged on the right, the bottom row: 1 a video camera, 2 a microphone, 3 two arrows in a circle, 4 a red button with a handset.'
-    tip: Cannot see the signs? Press the screen and they come back. In your app they may stand in another place, but the small drawings are the same.
+    tip: Cannot see the signs? Press the screen and they come back. In your app they may be in another place, but the small drawings are the same.
   - title: Write first
     kind: do
     away: true
@@ -80,7 +80,7 @@ steps:
       src: media/shared/phone/paste.svg
       alt: 'On a phone a finger is held in an empty text box. Enlarged on the right: in the small dark menu above the finger the first choice is ringed, paste.'
       marked: [Paste]
-    tip: Reading on your phone? Copy the question, hold a finger in the box and press **Paste**. At home, connect to Wi-Fi. Then the video call uses no mobile data. Do you only write text messages (SMS)? Then you need one of these apps. The lesson “Install an app” shows how to get one.
+    tip: Reading on your phone? Copy the question, hold your finger on the box and press **Paste**. At home, connect to Wi-Fi. Then the video call uses no mobile data. Do you only write text messages (SMS)? Then you need one of these apps. The lesson “Install an app” shows how to get one.
   - title: Call
     kind: do
     away: true

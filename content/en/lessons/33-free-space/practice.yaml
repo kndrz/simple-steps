@@ -17,7 +17,7 @@ check:
         why: The bar of the music is short. Deleting it frees almost no space.
   - question: Yesterday you deleted a birthday video, and today you need it. You have not emptied the trash. What do you do?
     answers:
-      - text: Nothing can be done, it is gone.
+      - text: Nothing can be done. It is gone.
         why: It is not gone. You have not emptied the trash, so the video is still in it.
       - text: I open the trash of deleted videos and get the video back.
         right: true
@@ -28,8 +28,8 @@ check:
     answers:
       - text: I install it. It will sort everything out.
         why: You do not need it, and it takes space itself. The phone has its own tool, the storage in Settings.
-      - text: I open Storage in Settings and remove unused apps.
+      - text: I open Storage in Settings and remove what I don't need.
         right: true
         why: The storage shows what takes the space. You decide yourself what to delete.
-      - text: I buy a new phone.
+      - text: I buy a new phone with more storage.
         why: Too early. A few long videos and unused apps free a lot of space.

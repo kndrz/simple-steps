@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 146 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys nutildo grupę tikroje programėlėje.
+check:
+  - question: Darbo grupė rašo vakarais, o jūs norite ramybės. Ką darote?
+    answers:
+      - text: Išeinu iš grupės ir vėliau grįšiu.
+        why: Išėjus naujienų nebematysite. Užtenka grupę nutildyti.
+      - text: Nutildau grupę.
+        right: true
+        why: Žinutės ateis, tik telefonas neskambės.
+      - text: Įjungiu tylųjį režimą visam telefonui.
+        why: Tada neišgirsite ir svarbaus skambučio. Nutildykite tik grupę.
+  - question: Nutildėte šeimos grupę. Kas nutinka naujoms žinutėms?
+    answers:
+      - text: Jos ateina, bet telefonas neskamba.
+        right: true
+        why: Žinutes rasite grupėje, kai ją paspausite.
+      - text: Jos dingsta.
+        why: Niekas nedingsta. Žinutės laukia grupėje.
+      - text: Grupė mato, kad ją nutildėte, ir supyksta.
+        why: Kiti nemato, kad grupę nutildėte.
+  - question: Prie grupės sąraše matote perbrauktą varpelį. Ką tai reiškia?
+    answers:
+      - text: Grupė ištrinta.
+        why: Ištrintos grupės sąraše nebūtų. Perbrauktas varpelis – grupė nutildyta.
+      - text: Kažkas jus užblokavo grupėje.
+        why: Užblokavimas taip neatrodo. Tai jūsų pačių nutildymas.
+      - text: Grupė nutildyta.
+        right: true
+        why: Telefonas dėl jos neskambės, kol vėl paspausite varpelį.

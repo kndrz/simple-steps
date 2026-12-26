@@ -28,7 +28,7 @@
 #   of Claude's own layout without its words (public/media/shared/claude/). Step 2's drawing (sign-in.svg)
 #   rings the key "Continue with Google". A person may replace
 #   them with real screenshots: capture/manual/ai-providers.md.
-translatedFrom: {lang: lt, source: "790589de964e", practice: "42c49cb0d770"}
+translatedFrom: {lang: lt, source: "790589de964e", practice: "0233364083e5"}
 id: 18-claude
 status: published
 unverified: "the sign-in page and its cookie window were read live, signed out (2026-12-24); everything after Continue with Google (the phone number, the SMS code, Verify code) comes from Anthropic's help pages; nobody signed up to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
@@ -55,7 +55,7 @@ explain:
   lines:
     - Claude is one of the four counters. This one is Anthropic's.
     - It serves only people signed up with an email and a mobile number.
-    - It keeps a folder of your talks, so you can continue later.
+    - It keeps a folder of your chats, so you can continue later.
 steps:
   - title: See how AI explains
     kind: read
@@ -76,7 +76,7 @@ steps:
     sensitive: true
     text: |
       The buttons are in English. You need a mobile phone for the code. On a phone, do not press the card “Get the app”.
-    there: There, press **Continue with Google**, add your number and the SMS code, then **Verify code**.
+    there: There, press **Continue with Google**, add your number and the SMS code, then press **Verify code**.
     image:
       src: media/shared/claude/sign-in.svg
       alt: A browser window with claude.ai in the address bar. On the Claude sign-in page, the top button, for a Google account, is circled. Under it are a field for an email address and a dark button.
@@ -93,7 +93,7 @@ steps:
       src: media/shared/claude/send.svg
       alt: The Claude page with a question typed in the text field. In the lower right corner of the field, the button with an arrow is circled.
       marked: [arrow]
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then press Ctrl and V (on a Mac, Cmd and V).'
   - title: Now your message
     kind: do
     text: |
@@ -101,7 +101,7 @@ steps:
     image:
       src: media/shared/claude/send.svg
       alt: The Claude page with a question typed in the text field. In the lower right corner of the field, the button with an arrow is circled.
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then press Ctrl and V (on a Mac, Cmd and V).'
 ---
 Everything here is free. Anthropic also sells paid plans: you do not need one.
 

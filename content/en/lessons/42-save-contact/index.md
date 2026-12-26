@@ -18,7 +18,7 @@ status: published
 order: 110
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "a4ee40d30d8f", practice: "64d2d710fd57"}
+translatedFrom: {lang: lt, source: "a4ee40d30d8f", practice: "ecd8f97caec1"}
 title: Save a number with a name
 summary: Did the electrician or the clinic call? Save the number with a name, and next time you see who is calling.
 minutes: 3
@@ -53,13 +53,13 @@ steps:
       alt: 'Two Android phones. 1: in the calls list, the top call is outlined. 2: in the menu that opened under it, the line with a person and a plus is outlined.'
       marked: [Create new contact]
       unmarked: {Phone: earlier}
-    tip: On a Samsung phone, **Add to contacts**, then **Create new contact**. Other words? Look for a person with a plus.
+    tip: On a Samsung phone, press **Add to contacts**, then **Create new contact**. Other words? Look for a person with a plus.
   - title: Find the call
     kind: do
     only: [iphone]
     away: true
     text: |
-      Open the **Phone** app and its calls list. Press ⓘ next to a number with no name (1). Then **Create New Contact** (2).
+      Open the **Phone** app and its calls list. Press ⓘ next to a number with no name (1). Then press **Create New Contact** (2).
 
       No such call? Come back to this lesson when an unknown number calls.
     image:
@@ -72,7 +72,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Type a name (1), for example “Electrician Tom”. Then press **Save** (2). On a Samsung phone, this key is at the bottom of the screen.
+      Type a name (1), for example “Electrician Tom”. Then press **Save** (2). On a Samsung phone, this button is at the bottom of the screen.
     image:
       src: media/shared/basics/contact-save-android.svg
       alt: 'Two Android phones with a new contact. 1: the first box, for the name, is outlined. 2: with the name typed, the key at the top right is outlined.'

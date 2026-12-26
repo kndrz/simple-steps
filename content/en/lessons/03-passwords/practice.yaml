@@ -21,7 +21,7 @@ check:
       - text: Another, new password.
         right: true
         why: If the shop's password is stolen, your email stays safe.
-      - text: The same one, it is good.
+      - text: The same one. It is good.
         why: Stolen from the shop, it is the first thing tried on your email. Make up another.
       - text: The same one with a number at the end.
         why: That is nearly the same one, easy to guess. Make up a different one.
@@ -30,7 +30,7 @@ check:
       - text: 'The email one: through it, all the others can be changed.'
         right: true
         why: Whoever gets into your email can reset the passwords of your other accounts.
-      - text: The weather app's.
-        why: That one matters little. Email first, since the other passwords are changed through it.
+      - text: The bank's, that is where my money is.
+        why: The bank also asks for a code from your phone. Through your email you can change all your other passwords.
       - text: None, someone will bring the notebook back.
         why: Do not take the risk. Change your email password first.

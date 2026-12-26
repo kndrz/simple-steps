@@ -30,7 +30,7 @@ check:
       - text: 'I write: “Shorter and simpler.”'
         right: true
         why: AI writes it again, shorter. You can ask as often as you like.
-      - text: I close it, AI is not for me.
+      - text: I close it. AI is not for me.
         why: Just ask for it shorter. AI writes it again.
       - text: I read it to the end, though I do not understand it.
         why: No need to struggle. Write “Shorter”, and AI writes it again.

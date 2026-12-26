@@ -7,16 +7,16 @@ check:
         right: true
         why: The screenshot shows what you see. Nothing to describe.
       - text: Copy out everything written on the screen.
-        why: That takes long and is easy to get wrong. A screenshot shows it all at once.
+        why: That takes a long time and is easy to get wrong. A screenshot shows it all at once.
   - question: You took a screenshot on your phone. Where do you find it?
     answers:
-      - text: Nowhere, it is gone.
+      - text: Nowhere. It is gone.
         why: It is not gone. The phone saves it in your photos.
       - text: In your photos, with the others.
         right: true
         why: The phone saves it as a photo. The newest comes first.
-      - text: In your email.
-        why: It is not sent by email on its own. It waits in your photos.
+      - text: In the Downloads folder, with the files.
+        why: Files from the internet go there. A screenshot waits in your photos.
   - question: You pressed the keys or buttons, but nothing happened. What do you do?
     answers:
       - text: I decide my device cannot do it.

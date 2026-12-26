@@ -3,12 +3,14 @@
  * All lessons as big cards, level by level (content/<lang>/levels.yaml), each level in its
  * suggested order: the walking order of the site. Every card opens its lesson; nothing is locked
  * and nothing is numbered, so nobody has to "go in order". A row on top switches to the list by
- * topic and to "Where do I start?". Each level's name leads to its own page.
+ * topic and to "Where do I start?". Each level's name leads to its own page. Under the row, a search
+ * box (src/components/LessonSearch.astro) narrows the cards to the words typed, with JavaScript only.
  * The browser adds each learner's state: done (green tick), started ("Continue from step n")
  * and, once they have begun, the one lesson that is next (the marker).
  */
 import Base from '../../../layouts/Base.astro';
 import LessonCard from '../../../components/LessonCard.astro';
+import LessonSearch from '../../../components/LessonSearch.astro';
 import LessonViews from '../../../components/LessonViews.astro';
 import ListNext from '../../../components/ListNext.astro';
 import { groupsFor, lessonLevelsFor, walkFor } from '../../../lib/content';
@@ -35,6 +37,7 @@ const otherLang = (l: string) => (l !== lang ? l : undefined);
   <p class="lead measure">{t('lessons.intro')}</p>
   <ListNext lang={lang} />
   <LessonViews lang={lang} current="level" />
+  <LessonSearch lang={lang} />
   {
     levels.length > 1 && (
       <nav class="group-jump" aria-label={t('lessons.levelJump')}>
