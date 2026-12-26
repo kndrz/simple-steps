@@ -2,18 +2,18 @@
 # Telefono pamoka: pirkinių sąrašas telefono užrašuose, su langeliais, kuriuos pažymite parduotuvėje. Ne mokinio tekstas.
 # Kodėl ši pamoka: popierinis sąrašas lieka namie, o telefonas – visada kišenėje; užrašų programa jau yra, prisijungti nereikia.
 # Faktai (skaityta 2026-12-26):
-# - „iPhone“: programa „Užrašai“ (Apple lt „iPhone“ naudotojo vadovas, iph642fbb69a); nauja pastaba – pieštuko ir
-#   kvadrato ženklas apačioje dešinėje; sąrašo su langeliais mygtukas – apskritimas su varnele virš klaviatūros.
-# - „Android“: „Google Keep“ – pliusas apačioje, tada sąrašas su langeliais (Google Keep pagalba 6395451);
+# - „iPhone“: programa „Užrašai“; mygtukai „Naujas užrašas“ (pieštukas kvadrate) ir „Kontrolinis sąrašas“ (apskritimas
+#   su varnele); pirma eilutė tampa pavadinimu (Apple lt „Pastabų kūrimas ir formatavimas“, iph1ac0b3a2).
+# - „Android“: „Google Keep“ – pliusas „Kurti“ atidaro meniu, jame „Sąrašas“ (Google Keep pagalba 6395451 hl=lt;
+#   vidutinis tikrumas);
 #   „Samsung Notes“ langelius turi įrankių juostoje. Gamintojų programos skiriasi, todėl piešinys bendras.
-# - Mygtukų lietuviškų pavadinimų niekas nematė, todėl jie aprašomi pagal ženklą.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/shoplist/).
 id: 115-shopping-list
 status: published
 order: 355
 group: life
 reviewed: 2026-12-26
-unverified: "Užrašų programų mygtukai aprašyti pagal ženklą iš pagalbos puslapių; tikrame ekrane jų niekas nematė"
+unverified: "„Samsung Notes“ tik aprašyta; „Google Keep“ žodžius tikrame ekrane reikia patikrinti"
 title: Pirkinių sąrašas telefone
 summary: Popierinis sąrašas vėl liko ant stalo? Užsirašykite pirkinius telefone ir parduotuvėje pažymėkite, ką nupirkote.
 minutes: 3
@@ -23,8 +23,8 @@ teaches: [checklist-note]
 skills: {checklist-note: Rašyti sąrašą telefono užrašuose}
 platforms: [android, iphone]
 short:
-  - Atidarykite užrašų programą („Google Keep“, „Samsung Notes“ ar „Užrašai“).
-  - Sukurkite naują užrašą ir pasirinkite sąrašą su langeliais.
+  - Atidarykite užrašų programą – „Google Keep“ („Android“), „Samsung Notes“ („Samsung“) ar **Užrašai** („iPhone“).
+  - Sukurkite naują užrašą, parašykite pavadinimą ir pasirinkite sąrašą su langeliais.
   - Kiekvieną pirkinį rašykite naujoje eilutėje.
   - Parduotuvėje paspauskite langelį prie to, ką įsidėjote į krepšelį.
 steps:
@@ -46,20 +46,23 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Google Keep“. Paspauskite pliusą (1), tada langelio ženklą (2) – bus sąrašas. Įrašykite tris pirkinius, kiekvieną naujoje eilutėje.
+    text: Atidarykite „Google Keep“. Paspauskite pliusą (**Kurti**) (1), tada **Sąrašas** (2). Viršuje parašykite pavadinimą „Pirkiniai“, o žemiau – tris pirkinius, kiekvieną naujoje eilutėje.
     image:
       src: media/shared/shoplist/list-android.svg
-      alt: 'Du telefono ekranai. 1 – kairiajame, užrašų sąraše, apačioje apibrėžtas pliuso mygtukas. 2 – dešiniajame, naujame užraše, apačioje apibrėžtas langelio ženklas.'
+      alt: 'Du telefono ekranai. 1 – kairiajame, užrašų sąraše, apačioje apibrėžtas pliuso mygtukas. 2 – dešiniajame atsidariusiame meniu apibrėžta eilutė su langelio ženklu.'
+      marked: [Kurti, Sąrašas]
     tip: „Samsung“ telefone galite atidaryti „Samsung Notes“ – langelį rasite įrankių juostoje. Neradote programos? Ieškokite „užrašai“.
   - title: Sukurkite sąrašą
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite „Užrašai“. Apačioje dešinėje paspauskite pieštuką kvadrate (1). Virš klaviatūros paspauskite apskritimą su varnele (2). Įrašykite tris pirkinius, kiekvieną naujoje eilutėje.
+    text: Atidarykite **Užrašai**. Apačioje dešinėje paspauskite **Naujas užrašas** (pieštukas kvadrate) (1). Parašykite „Pirkiniai“ ir pradėkite naują eilutę. Virš klaviatūros paspauskite **Kontrolinis sąrašas** (apskritimas su varnele) (2) ir įrašykite tris pirkinius.
     image:
       src: media/shared/shoplist/list-iphone.svg
       alt: 'Du telefono ekranai. 1 – kairiajame apačioje dešinėje apibrėžtas pieštuko kvadrate ženklas. 2 – dešiniajame, virš klaviatūros, apibrėžtas apskritimas su varnele.'
-    tip: Kitą kartą sąrašą rasite „Užrašuose“ – pirmą eilutę telefonas paverčia pavadinimu.
+      marked: [Naujas užrašas, Kontrolinis sąrašas]
+      unmarked: {Užrašai: device}
+    tip: Pirma eilutė tampa užrašo pavadinimu – todėl pirmiausia „Pirkiniai“. Baigę paspauskite **Atlikta**.
   - title: Pažymėkite nupirktą
     kind: do
     away: true
