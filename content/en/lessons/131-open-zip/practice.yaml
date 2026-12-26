@@ -1,0 +1,30 @@
+# Check yourself for lesson 131 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A photographer sent the wedding photos in one ZIP file. What do you do first?
+    answers:
+      - text: I extract it into a folder.
+        right: true
+        why: Then you find all the photos in a plain folder.
+      - text: I ask them to send each photo separately.
+        why: No need. Extract the ZIP and every photo is in the folder.
+      - text: I delete it, it looks like a strange file.
+        why: The photos would be gone. Extract the ZIP into a folder.
+  - question: You extracted a ZIP. Where are the files?
+    answers:
+      - text: In a new folder next to it.
+        right: true
+        why: The folder appears in the same place, with the same name.
+      - text: They're gone; only the ZIP file is left.
+        why: No. Look for a new folder next to the ZIP.
+      - text: On the computer's desktop, at the bottom.
+        why: No, the folder appears where the ZIP file is.
+  - question: You filled in a form opened straight from the ZIP, and the changes are gone. Why?
+    answers:
+      - text: The ZIP wasn't extracted.
+        right: true
+        why: Extract the ZIP and fill in the form from the new folder.
+      - text: The form is broken and no one can fill it in.
+        why: No. Extract the ZIP and fill it in from the folder.
+      - text: Forms need a more expensive program.
+        why: No need. Extract the ZIP first.
