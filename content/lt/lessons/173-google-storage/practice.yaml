@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 173 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite žodžius,
 # palikite atsakymų tvarką ir right:.
 check:
-  - question: Draugas sako, kad jūsų laiškas jam grįžo atgal. „Google“ rašo, kad saugykla pilna. Kas vyksta?
+  - question: Draugas sako, kad jo laiškas jums grįžo atgal. „Google“ rašo, kad saugykla pilna. Kas vyksta?
     answers:
       - text: Pilnoje saugykloje laiškai nebeateina.
         right: true
