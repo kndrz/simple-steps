@@ -52,6 +52,7 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Iškelti programą | Offload App | Storage › app page | StorageSettings.bundle | high |
 | Pašalinti programą | Remove App | Home Screen, hold an icon | SpringBoardHome | high |
 | Ekranas ir šviesumas | Display & Brightness | Settings | (see lesson 27) | high |
+| Automatinis užrakinimas | Auto-Lock | Settings › Display & Brightness (lesson 91) | DisplayAndBrightnessSettings.framework · AUTOLOCK; the last choice Niekada (Never) · NEVER | high |
 | Teksto dydis | Text Size | Display & Brightness | (see lesson 27) | high |
 | Prieinamumas | Accessibility | Settings | (see lesson 27) | high |
 | Ekranas ir teksto dydis | Display & Text Size | Accessibility | (see lesson 27) | high |
@@ -71,12 +72,14 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Blokuoti adresatą | Block Contact / Block Caller | Phone › ⓘ, and its confirm | ContactsUI.framework · BLOCK_CALLER, BLOCK_THIS_CALLER, CARD_ACTION_BLOCK_CONTACT | high |
 | Kopijuoti · Įklijuoti | Copy · Paste | text menu (hold a finger on text) | UIKitCore.framework (see lesson 25); UIKit.axbundle · paste.keyboard.key | high |
 | Visi skirtukai | Tabs | Safari toolbar, the two-squares key | MobileSafari.framework · Tabs | high |
+| Ieškoti puslapyje | Find on Page | Safari, Share sheet (the older way; iOS 26 also has a page-and-magnifier button in the Page menu, which [Apple's lt guide](https://support.apple.com/lt-lt/guide/iphone/iph6297b394b/ios) names only by its picture, so lesson 92 names it by look) | SafariServices.framework · Find on Page | high |
 | Nuotraukos | Photos | app name | PhotosUICore | high |
 | Kolekcijos | Collections | Photos, bottom | PhotosUICore | high |
 | Medijos tipai | Media Types | Photos › Collections | PhotosUICore | high |
 | Vaizdo įrašai | Videos | Media Types | PhotosUICore | high |
 | Neseniai ištrinta | Recently Deleted | Collections › Utilities | PhotosUICore | high |
 | Išsaugoti programoje „Nuotraukos“ | Save to Photos | full-screen screenshot | (see lesson 31) | high |
+| Prenumeratos | Subscriptions | Settings › your name (lesson 90) | AppleAccountIntents.appex · Subscriptions (an App Intents name; the Settings row itself not looked up) | medium |
 | Sinchronizuoti šį „iPhone“ | Sync this iPhone | Settings › your name › iCloud › Photos | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iph961b96c4d/ios) | high |
 | Wi-Fi | Wi-Fi | Settings | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iphd1cf4268/ios) | high |
 | Gauti | Get | App Store, free app | AppStoreKit | high |
@@ -97,6 +100,8 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 |---|---|---|---|---|
 | Nustatymai | Settings | app name | AOSP `settings_label` | high |
 | Ekranas | Display | Settings | AOSP `display_settings` | high |
+| Ekranas ir palietimas › Ekrano skirtasis laikas | Display & touch › Screen timeout | Pixel settings (lesson 91) | [Pixel help 2818748](https://support.google.com/pixelphone/answer/2818748?hl=lt) (the same page also says „Ekranas ir palietimo funkcija“, so lesson 91 searches for „skirtasis“) | medium |
+| Žiūrėjimas į ekraną | Screen attention | Pixel › Screen timeout (lesson 91 tip) | [Pixel help 2818748](https://support.google.com/pixelphone/answer/2818748?hl=lt) | high |
 | Šrifto dydis | Font size | Settings › Display | AOSP `title_font_size`; [help 11183305](https://support.google.com/accessibility/android/answer/11183305?hl=lt) | high |
 | Saugykla | Storage | Settings | AOSP `storage_settings`; [help 7431795](https://support.google.com/android/answer/7431795?hl=lt) | high |
 | Vaizdo įrašai | Videos | Settings › Storage | AOSP `storage_videos` | high |
@@ -110,6 +115,9 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Ekrano kopija | Screenshot | power-button menu | AOSP frameworks/base `global_action_screenshot` | high |
 | „Play“ parduotuvė | Play Store | app name | [Play help 190860](https://support.google.com/googleplay/answer/190860?hl=lt) | high |
 | Įdiegti | Install | Play Store app page | [Play help 113409](https://support.google.com/googleplay/answer/113409?hl=lt) | high |
+| Mokėjimai ir prenumeratos | Payments & subscriptions | Play Store › your picture (lesson 90) | [Play help 9281767](https://support.google.com/googleplay/answer/9281767?hl=lt) | high |
+| Atšaukti prenumeratą | Cancel subscription | Play Store › a subscription (lesson 90) | [Play help 7018481](https://support.google.com/googleplay/answer/7018481?hl=lt) | high |
+| Prenumeruoti iš naujo | Resubscribe | Play Store › a cancelled subscription (lesson 90 tip) | [Play help 7018481](https://support.google.com/googleplay/answer/7018481?hl=lt) | high |
 | Telefonas | Phone | Google Phone app | [Phone help 6325463](https://support.google.com/phoneapp/answer/6325463?hl=lt) ("Telefono programą") | high |
 | Skambučių istorija | Call history | Google Phone tab (icon alt "Naujausi") | [Phone help 6325463](https://support.google.com/phoneapp/answer/6325463?hl=lt) | high |
 | Blokuoti / pranešti apie šlamštą | Block / report spam | Google Phone › a call | [Phone help 6325463](https://support.google.com/phoneapp/answer/6325463?hl=lt) | high |
@@ -125,6 +133,7 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Tinklas ir internetas › Internetas · Prisijungti | Network & internet › Internet · Connect | Settings, Wi-Fi | [help 9075847](https://support.google.com/android/answer/9075847?hl=lt) | medium |
 | Įspėjimas dėl duomenų ir riba | Data warning & limit | Pixel, Settings › SIM cards (lesson 84) | [Pixel help 2819524](https://support.google.com/pixelphone/answer/2819524?hl=lt) | medium |
 | Ryšiai › Duomenų naudojimas › Mobiliųjų duomenų naudojimas | Connections › Data usage › Mobile data usage | Samsung settings (lesson 84) | [samsung.com/lt, mobile data limit](https://www.samsung.com/lt/support/mobile-devices/kaip-nustatyti-mobiliuju-duomenu-limita/) | medium |
+| Ieškoti pašte | Search in mail | Gmail app, the box at the top (Android and iPhone; lesson 114) | [Gmail help 6593](https://support.google.com/mail/answer/6593?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
 
 ## Samsung (One UI, Lithuanian)
 
@@ -193,8 +202,11 @@ Signed-in screens of the AI services haven't been seen. See [Still to check](#st
 | Nustatymai › Svetainės nustatymai › Pranešimai | Settings › Site settings › Notifications | Chrome on Android (lesson 88) | Chromium `browser_ui_strings_lt.xtb`, `android_chrome_strings_lt.xtb` (read 2026-12-25); the switches in the list from a review, not a real phone | medium |
 | Naujas inkognito langas | New Incognito window | Chrome's menu on a computer (lesson 89) | [Chrome help 95464](https://support.google.com/chrome/answer/95464?hl=lt) | medium |
 | DI naujovės · „Gemini“ narš. „Chrome“ | AI innovations · Gemini in Chrome | Chrome 159 Settings | Chromium `generated_resources_lt.xtb` (checked 2026-12-20, lesson 21) | high |
+| Rasti puslapyje | Find in page | Chrome on Android, the three-dot menu | [Chrome help 95440](https://support.google.com/chrome/answer/95440?hl=lt), Android tab (lesson 92, read 2026-12-26) | high |
+| Rasti ir redaguoti › Rasti... | Find and edit › Find... | Chrome on a computer, the three-dot menu (the keys: Ctrl and F, on a Mac Cmd and F) | the same page, computer tab | high |
 | Gauti · Gauti plėtinį · Leisti · Leisti plėtinius iš kitų parduotuvių · Pridėti plėtinį | Get · Get extension · Allow · Allow extensions from other stores · Add extension | Edge in the Chrome Web Store | [Microsoft lt help](https://support.microsoft.com/lt-lt/microsoft-edge/add-turn-off-or-remove-extensions-in-microsoft-edge-9c0ec68c-2fbc-2f2c-9ff0-bdc76f46b026) (machine-translated; read 2026-12-25) | medium |
 | Plėtiniai · Valdyti plėtinius · Daugiau veiksmų · Pašalinti iš „Microsoft Edge“ | Extensions · Manage extensions · More actions · Remove from Microsoft Edge | Edge | the same page | medium |
+| Daugiau › Istorija › Istorija | More › History › History | Chrome's menu on a computer (lesson 103) | [Chrome help 95589](https://support.google.com/chrome/answer/95589?hl=lt) | medium |
 
 ### Ads on search pages and in stores
 
@@ -216,8 +228,11 @@ row.
 | Samsung Contacts: the save key ("Įrašyti" or "Išsaugoti"?) | Samsung | No Lithuanian Samsung page shows adding a contact (searched 2026-12-25). A reviewer recalls "Įrašyti" (low). |
 | Samsung's quick-panel tile for power saving | Samsung | The setting is "Energijos taupymas"; no page names the tile itself. |
 | Flashlight tile on a Pixel ("Žibintuvėlis"?) | Pixel | Not looked up in AOSP SystemUI yet. Samsung's word is checked. |
+| Samsung: the screen timeout line („Ekrano skirtasis laikas“?) | Samsung | No Lithuanian Samsung page on it (searched 2026-12-26). Lesson 91 finds it with the Settings search for „skirtasis“. |
 | iPhone Maps start-route button ("Pradėti" or "Pirmyn") | iPhone | Apple's lt guide text says "Pradėti", and its picture description says "Pirmyn". |
 | Password dialog's join key when joining Wi-Fi | iPhone | Not found in lt (en: Join). |
+| Play Store: the subscriptions line after „Mokėjimai ir prenumeratos“ („Prenumeratos“?) | Android | Google's lt help names only the menu line before it (searched 2026-12-25). Lesson 90 names it in quotes. |
+| iPhone: the cancel key on a subscription's page („Atšaukti prenumeratą“?) | iPhone | Apple's lt help page shows it in English, "Cancel Subscription"; the page comes from Apple's server, so it is not in iOS's strings. Lesson 90 names it in quotes. |
 | Google Search's heading over ads ("Remiami rezultatai"?) and its hide key | web | Google's "Sponsored results" heading (October 2025) not yet seen in Lithuanian; google.com answers a script with a check. |
 | Everything after signing in to ChatGPT, Gemini, Claude and Copilot (settings, chat list, delete) | web | Nobody signed in to write the lessons; only help pages. |
 | Edge's own Lithuanian words on screen | Edge | Only Microsoft's machine-translated help page. |

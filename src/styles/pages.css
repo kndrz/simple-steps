@@ -835,6 +835,10 @@
 .cover-steps h2 {
   margin-top: var(--s-5);
 }
+/* "Not checked on a real screen yet": after the list of steps (LessonCover.astro). */
+.cover-unverified {
+  margin-top: var(--s-4);
+}
 /* Wide screens: the title across the top, the short version and the key left, the list of steps
    right, beside them, so a laptop's first screen holds the whole lesson at a glance and no half
    of it stands empty (tests/e2e/look.spec.ts). The columns follow the room in rem (a container

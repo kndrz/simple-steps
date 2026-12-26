@@ -5,6 +5,9 @@ import {
   caseQuestions,
   checkAcrossLanguages,
   checkLesson as checkLessonOf,
+  DO_TEXT,
+  shownLength,
+  THERE_MAX,
   externalHosts,
   foreignFirst,
   forStatus,
@@ -960,6 +963,34 @@ describe('lesson checks', () => {
     expect(() => lesson({}, { away: 'paper' })).toThrow();
   });
 
+  it('away: none after an Open key that leaves the learner in the site (there:) is an error', () => {
+    const shot = { src: 'media/shared/marked.svg', alt: 'The site' };
+    const open = {
+      title: 'Open the site',
+      kind: 'do',
+      text: 'Open it.',
+      open: { url: 'https://mail.google.com', name: 'Gmail' },
+      there: 'There, press **Compose**.',
+      image: shot,
+    };
+    const after = { title: 'Send it', kind: 'do', text: 'Press **Send**.', image: shot, away: 'none' };
+    const read = { title: 'Why', kind: 'read', text: 'A photo.' };
+    const steps = (...s: Record<string, unknown>[]) => [read, ...s, { ...after, away: undefined }, { ...after, away: undefined }];
+    const comeBack = (s: Record<string, unknown>[]) =>
+      run(lesson({ steps: s, platforms: ['android', 'windows', 'mac'] }))
+        .filter((i) => i.rule === 'come-back')
+        .map((i) => `${i.level} ${i.where}`);
+    expect(comeBack(steps(open, after))).toEqual(['error step 3']);
+    // Not without there: (lesson 103 closes the site and comes back), nor on other devices.
+    expect(comeBack(steps({ ...open, there: undefined }, after))).toEqual([]);
+    // The nearest Open key decides: a later one without there: may bring the learner back here.
+    expect(comeBack(steps(open, { ...open, there: undefined }, after))).toEqual([]);
+    expect(comeBack(steps({ ...open, only: ['windows'] }, { ...after, only: ['android'] }))).toEqual([]);
+    expect(comeBack(steps({ ...open, only: ['windows'] }, { ...after, only: ['windows', 'mac'] }))).toEqual(['error step 3']);
+    // Nor on paper.
+    expect(comeBack(steps(open, { ...after, image: { src: 'media/shared/paper.svg', alt: 'A sheet of paper' } }))).toEqual([]);
+  });
+
   it('raw HTML in a lesson is an error (the site would show it as text)', () => {
     expect(rules(lesson({}, { text: 'Press <a href="https://scam.example">Bank</a>.' }))).toContain('html');
     expect(rules(lesson({}, { tip: '<meta http-equiv="refresh" content="0;url=/x">' }))).toContain('html');
@@ -1662,6 +1693,45 @@ describe('the test lessons of npm run devices-e2e', () => {
     const practice = existsSync(practiceFile) ? practiceSchema.parse(parseYaml(readFileSync(practiceFile, 'utf8'))) : undefined;
     const errors = checkLessonOf({ lang, folder: id, lesson: data, body, practice }, real).filter((i) => i.level === 'error');
     expect(errors.map((i) => `${i.where}: ${i.message} [${i.rule}]`)).toEqual([]);
+  });
+});
+
+/**
+ * The lesson pattern on a phone's first screen (docs/LESSONS.md, "See, Do, Your own, Test"; the live
+ * review and the beginner walkthrough of 2026-12-24): hints, never errors, while the batches rework
+ * the lessons.
+ */
+describe('the lesson pattern on the first screen (rules do-step, there)', () => {
+  const hints = (l: Lesson, rule: string, practice?: LessonInput['practice']) =>
+    checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '', practice }, ctx)
+      .filter((i) => i.rule === rule)
+      .map((i) => `${i.level} ${i.where}`);
+  const long = 'Press **Copy** under the words, then open the site in a new tab and paste the words in its box. Then come back here.';
+
+  it('counts what a learner reads: no bold marks, a link by its words, spaces as one', () => {
+    expect(shownLength('Press **Copy**,  then [the site](https://example.org).')).toBe('Press Copy, then the site.'.length);
+    expect(shownLength(undefined)).toBe(0);
+  });
+
+  it('a Do step says it in one short line: over DO_TEXT characters before Copy, Open or the box is a hint (do-step)', () => {
+    expect(shownLength(long)).toBeGreaterThan(DO_TEXT);
+    expect(hints(lesson({}, { prompt: 'Is this message a scam?', text: long }), 'do-step')).toEqual(['warning step 1']);
+    expect(hints(lesson({}, { field: 'Paste here', text: long }), 'do-step')).toEqual(['warning step 1']);
+    expect(hints(lesson({}, { prompt: 'Is this message a scam?', text: 'Copy the question.' }), 'do-step')).toEqual([]);
+    expect(hints(lesson({}, { text: long }), 'do-step'), 'no Do block: no hint').toEqual([]);
+  });
+
+  it('line 3 holds at most THERE_MAX characters as read: three lines on a phone (there)', () => {
+    const key = { open: 'https://chatgpt.com', text: 'Press **Open chatgpt.com**.' };
+    const there = 'There, hold your finger in the box, press **Paste**, then the arrow; on a computer press Ctrl and V.';
+    expect(shownLength(there)).toBeGreaterThan(THERE_MAX);
+    expect(hints(lesson({}, { ...key, there }), 'there')).toEqual(['warning step 1 › there']);
+    expect(hints(lesson({}, { ...key, there: 'There, paste it and press the arrow.' }), 'there')).toEqual([]);
+  });
+
+  it('the first-screen tests count as lessons:check does (tests/e2e/fold.spec.ts)', () => {
+    const spec = readFileSync('tests/e2e/fold.spec.ts', 'utf8');
+    expect(spec).toContain(`const DO_TEXT = ${DO_TEXT};`);
   });
 });
 
