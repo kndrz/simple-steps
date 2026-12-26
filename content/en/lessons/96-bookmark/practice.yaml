@@ -19,12 +19,12 @@ check:
         why: The star says nothing about safety. It only shows the website is bookmarked.
       - text: The website is blocked for you.
         why: No. The star only saves the website.
-  - question: You bookmarked a website, but you see no bookmarks under the address bar. What do you do?
+  - question: You bookmarked a website. Where do you find it next time?
     answers:
-      - text: I bookmark the same website again.
-        why: The bookmark is there. The bar itself is hidden.
-      - text: I press Ctrl, Shift and B together.
+      - text: In the search, if I search again.
+        why: The search may show a different website. A bookmark is always the same.
+      - text: In a new tab, on the bookmarks bar.
         right: true
-        why: The bookmarks bar appears under the address bar.
-      - text: I turn the computer off and on again.
-        why: No need. The keys show the bar.
+        why: Open a new tab and the bookmark is on the bar under the address bar.
+      - text: On the computer's desktop.
+        why: No. The bookmark stays in the browser, not on the desktop.

@@ -19,12 +19,12 @@ check:
         why: Žvaigždutė nieko nesako apie saugumą. Ji tik rodo, kad svetainė pažymėta.
       - text: Svetainė užblokuota.
         why: Ne. Žvaigždutė tik išsaugo svetainę.
-  - question: Pažymėjote svetainę, bet po adreso eilute žymių nematote. Ką darote?
+  - question: Pažymėjote svetainę. Kur ją rasite kitą kartą?
     answers:
-      - text: Pažymiu tą pačią svetainę dar kartą.
-        why: Žymė jau yra. Tiesiog paslėpta pati juosta.
-      - text: Kartu paspaudžiu „Ctrl“, „Shift“ ir „B“.
+      - text: Paieškoje, jei ieškosiu iš naujo.
+        why: Paieška gali parodyti kitą svetainę. Žymė visada ta pati.
+      - text: Naujame skirtuke, žymių juostoje.
         right: true
-        why: Žymių juosta atsiras po adreso eilute.
-      - text: Išjungiu ir vėl įjungiu kompiuterį.
-        why: Nereikia. Juostą parodo klavišai.
+        why: Atidarykite naują skirtuką – žymė bus juostoje po adreso eilute.
+      - text: Kompiuterio darbalaukyje.
+        why: Ne. Žymė lieka naršyklėje, ne darbalaukyje.
