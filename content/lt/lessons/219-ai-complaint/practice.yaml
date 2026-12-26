@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 219 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# atvejį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: skundą mokinys iškart rašo su tikru DI (2–4 žingsniai). Skalbyklė, data ir sąskaita – sugalvotos.
+check:
+  - question: Remontas vėluoja dvi savaites. Kuris skundas greičiau sulauks atsakymo?
+    answers:
+      - text: Skalbyklę atidaviau spalio 2 d., žadėjote per savaitę. Kada ją atsiimsiu?
+        right: true
+        why: Data, pažadas ir aiškus klausimas. Į tokį laišką lengva atsakyti.
+      - text: Jau trys savaitės! Kiek galima laukti? Daugiau pas jus tikrai neateisiu!
+        why: Pyktis suprantamas, bet nėra nei datos, nei prašymo. Neaišku, ką atsakyti.
+      - text: Laba diena, jūsų darbas mane nuvylė. Prašau kuo greičiau išspręsti problemą.
+        why: Mandagu, bet miglota. Kokia problema, nuo kada ir ko norite?
+  - question: 'DI parašė skundą dėl sugedusio telefono. Jame yra sakinys: „Jau du kartus jums skambinau.“ Jūs neskambinote. Ką darote?'
+    answers:
+      - text: Ištrinu tą sakinį ir tik tada siunčiu.
+        right: true
+        why: Laiškas išeina jūsų vardu. Jame turi būti tik tiesa.
+      - text: Siunčiu, kaip yra. Taip skundas skamba rimčiau.
+        why: Įmonė gali patikrinti, ar skambinote. Radusi netiesą, mažiau patikės ir kitais jūsų žodžiais.
+      - text: Viską rašau iš naujo, be DI.
+        why: Nereikia. Užtenka ištrinti vieną sakinį, kuris netiesa.
+  - question: Rašote DI faktus apie neteisingą sąskaitą už internetą. Ko nerašote?
+    image:
+      src: media/shared/chatgpt/phone-type.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: teksto laukelyje – kelios parašyto teksto eilutės, laukelis apibrėžtas.'
+    answers:
+      - text: Banko kortelės numerio.
+        right: true
+        why: Skundui jo nereikia. Asmens kodo, kortelės numerio ir slaptažodžių DI nerašykite.
+      - text: Sąskaitos mėnesio ir sumos.
+        why: Juos parašyti reikia. Be jų neaišku, kas negerai.
+      - text: Prašymo pataisyti sąskaitą.
+        why: Būtinai parašykite. Aiškus prašymas padeda sulaukti atsakymo.

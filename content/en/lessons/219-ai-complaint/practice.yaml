@@ -1,0 +1,35 @@
+# "Check yourself" for lesson 219 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new case to
+# judge. Translating: translate the words, keep the order of the answers and right:.
+# No Try it screen: the learner writes the complaint with a real AI at once (steps 2-4). The washing machine, the date
+# and the bill are made up.
+check:
+  - question: The repair is two weeks late. Which complaint will get an answer sooner?
+    answers:
+      - text: I left the washing machine on 2 October; you promised a week. When can I collect it?
+        right: true
+        why: A date, the promise and a clear question. A letter like that is easy to answer.
+      - text: Three weeks already! How long do I have to wait? I am never coming back to you!
+        why: The anger is understandable, but there is no date and no request. They cannot tell what to answer.
+      - text: Hello, I am disappointed with your work. Please solve the problem as soon as possible.
+        why: Polite, but vague. What problem, since when, and what do you want?
+  - question: 'AI wrote a complaint about a broken phone. It has the sentence: “I have already called you twice.” You never called. What do you do?'
+    answers:
+      - text: I delete that sentence, and only then send it.
+        right: true
+        why: The letter goes out in your name. Everything in it must be true.
+      - text: I send it as it is. It makes the complaint sound more serious.
+        why: The company can check whether you called. Once it finds something untrue, it trusts the rest of your words less.
+      - text: I write the whole thing again, without AI.
+        why: No need. Deleting the one sentence that is not true is enough.
+  - question: You are giving AI the facts about a wrong internet bill. What do you leave out?
+    image:
+      src: media/shared/chatgpt/phone-type.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: a few lines of typed text in the text box, which is ringed.'
+    answers:
+      - text: Your bank card number.
+        right: true
+        why: A complaint does not need it. Do not give AI your ID number, card number or passwords.
+      - text: The month and the amount of the bill.
+        why: Write them. Without them, nobody can tell what is wrong.
+      - text: Your request to correct the bill.
+        why: Do write it. A clear request helps you get an answer.
