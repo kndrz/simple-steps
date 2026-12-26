@@ -11,12 +11,12 @@
 # Pictures: drawings without words, shared by every language (media/shared/private/).
 id: 89-private-window
 status: published
-translatedFrom: {lang: lt, source: "f5880bc14cae", practice: "66a83af1e6c1"}
+translatedFrom: {lang: lt, source: "08463bc8a918", practice: "503fb2fc0f08"}
 order: 321
 group: internet
 reviewed: 2026-12-25
 title: Use a private window on someone else's computer
-summary: A library or a friend's computer? Sign in in an Incognito window, and once it's closed the computer won't remember you.
+summary: A library or a friend's computer? Use an Incognito window to sign in, and once it's closed the computer won't remember you.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -27,11 +27,11 @@ short:
   - On someone else's computer, open an Incognito window. Sign in to your email or other account there.
   - In Chrome, press the three dots at the top right, then “New Incognito window”.
   - When you're done, close that window. The computer forgets the account and the sites you visited.
-  - Delete downloaded files yourself – they stay on the computer.
+  - Delete downloaded files yourself; they stay on the computer.
 steps:
   - title: Why it helps
     kind: read
-    text: Sign in in an ordinary window, and the computer may remember you. The next person could open your email. A dark Incognito window prevents that. Close it, and the computer forgets the account and the sites you visited.
+    text: Sign in using an ordinary window, and the computer may remember you. The next person could open your email. A dark Incognito window prevents that. Close it, and the computer forgets the account and the sites you visited.
     image:
       src: media/shared/private/private-idea.svg
       alt: 'A light browser window with a green person sign at the top, an arrow, and beside it a dark window with a hat-and-glasses sign.'
@@ -41,17 +41,17 @@ steps:
     text: In Chrome, at the top right, press the three dots (1), then **New Incognito window** (2).
     image:
       src: media/shared/private/private-open.svg
-      alt: 'A browser window. 1: the three dots at the top right, ringed. 2: in their menu, the second line with a hat-and-glasses sign, ringed.'
+      alt: 'A browser window. 1: the three dots at the top right, outlined. 2: in their menu, the second line with a hat-and-glasses sign, outlined.'
       marked: [three dots, New Incognito window]
-    tip: Faster – press Ctrl, Shift and N together (on a Mac, ⌘, Shift and N). Another browser? Look for the word “InPrivate” or “private” in its menu.
-  - title: Sign in in the dark window
+    tip: Faster? Press Ctrl, Shift and N together (on a Mac, Cmd, Shift and N). Another browser? Look for the word “InPrivate” or “private” in its menu.
+  - title: Sign in using the dark window
     kind: do
     away: true
     sensitive: true
     text: A dark window opens with a hat-and-glasses sign at the top (1). Open your email or another site there and sign in as usual.
     image:
       src: media/shared/private/private-window.svg
-      alt: 'A dark browser window. 1: the hat-and-glasses sign at the top right, ringed.'
+      alt: 'A dark browser window. 1: the hat-and-glasses sign at the top right, outlined.'
       marked: [hat-and-glasses sign]
     tip: The site offers to remember you on this computer? Say no.
   - title: Close the window when you're done
@@ -61,7 +61,7 @@ steps:
     text: When you're done, press the cross at the top right of the dark window (1). The computer forgets your account.
     image:
       src: media/shared/private/private-close.svg
-      alt: 'A dark browser window. 1: the cross at the top right, ringed.'
+      alt: 'A dark browser window. 1: the cross at the top right, outlined.'
       marked: [cross]
     tip: Opened several dark windows? Close them all.
   - title: Close the window when you're done
@@ -71,7 +71,7 @@ steps:
     text: When you're done, press the red button at the top left of the dark window (1). The computer forgets your account.
     image:
       src: media/shared/private/private-close-mac.svg
-      alt: 'A dark browser window. 1: the red button at the top left, ringed.'
+      alt: 'A dark browser window. 1: the red button at the top left, outlined.'
       marked: [red button]
     tip: Opened several dark windows? Close them all.
 ---

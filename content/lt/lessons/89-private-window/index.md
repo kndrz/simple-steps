@@ -13,8 +13,8 @@ status: published
 order: 321
 group: internet
 reviewed: 2026-12-25
-title: Svetimame kompiuteryje naršykite privačiame lange
-summary: Bibliotekos ar draugo kompiuteris? Prisijunkite inkognito lange, o uždarius kompiuteris jūsų neprisimins.
+title: Svetimame kompiuteryje naršykite inkognito lange
+summary: Bibliotekos ar draugo kompiuteris? Prisijunkite inkognito lange, o jį uždarius kompiuteris jūsų neprisimins.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -41,7 +41,7 @@ steps:
       src: media/shared/private/private-open.svg
       alt: 'Naršyklės langas. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – jų meniu apibrėžta antroji eilutė su kepurės ir akinių ženklu.'
       marked: [tris taškus, Naujas inkognito langas]
-    tip: Greičiau – klavišais „Ctrl“, „Shift“ ir „N“ kartu („Mac“ kompiuteryje – „⌘“, „Shift“ ir „N“). Kita naršyklė? Jos meniu ieškokite žodžio „InPrivate“ arba „privatus“.
+    tip: Kartu paspauskite „Ctrl“, „Shift“ ir „N“ („Mac“ kompiuteryje – „Cmd“, „Shift“ ir „N“). Kita naršyklė? Jos meniu ieškokite žodžio „InPrivate“ arba „privatus“.
   - title: Prisijunkite tamsiame lange
     kind: do
     away: true
@@ -51,7 +51,7 @@ steps:
       src: media/shared/private/private-window.svg
       alt: 'Tamsus naršyklės langas. 1 – viršuje dešinėje apibrėžtas kepurės ir akinių ženklas.'
       marked: [kepurės ir akinių ženklas]
-    tip: Svetainė siūlo įsiminti jus šiame kompiuteryje? Atsisakykite.
+    tip: Svetainė siūlo jus įsiminti šiame kompiuteryje? Atsisakykite.
   - title: Baigę uždarykite langą
     kind: do
     only: [windows, chromebook]

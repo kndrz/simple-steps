@@ -17,7 +17,7 @@ check:
       - text: I close the dark window.
         right: true
         why: Once it's closed, the computer forgets the account and the sites.
-      - text: I pull the computer's plug.
+      - text: I unplug the computer.
         why: No need. Closing the window is enough.
   - question: You downloaded your bill in an Incognito window. What happens when you close it?
     answers:
