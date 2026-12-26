@@ -36,6 +36,7 @@ short:
   - Choose “2-Step Verification” and press “Turn on”.
   - From then on, the phone asks whether it's you signing in.
   - Not you? Press “No” and change your password.
+  - Get backup codes at once and keep them at home. You need them if you lose your phone.
 steps:
   - title: Open security
     kind: do
@@ -58,11 +59,11 @@ steps:
   - title: Turn on 2-Step Verification
     kind: do
     away: true
-    text: Under “How you sign in to Google”, press “2-Step Verification” (1). Press “Turn on” (2) and do what the screen shows.
+    text: Under “How you sign in to Google”, press “2-Step Verification” (1). Press “Turn on” (2) and do what the screen shows. Then press “Backup codes” there and write them down. Keep them at home in case you lose your phone.
     image:
       src: media/shared/twostep/twostep-on.svg
       alt: 'Two phones. 1, in the list, the line with a phone sign, outlined. 2, on the next page, at the bottom, a blue key, outlined.'
-    tip: Once it's on, press “Backup codes” on the same page, then “Get backup codes”. Print them or write them down and keep them at home; they help if you lose your phone.
+    tip: You get the codes by pressing “Get backup codes”. You can print them too. Without the codes and without the phone, you may not get into your email.
   - title: Confirm it's you
     kind: do
     away: true

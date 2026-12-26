@@ -40,7 +40,7 @@ steps:
   - title: Turn on pairing on the headphones
     kind: do
     away: none
-    text: Put the headphones in the case and open the lid next to the phone. A window with the headphones popped up? Press its button and go to the last step. If not, hold the case’s button (1) until the light (2) blinks.
+    text: Put the headphones in the case and open the lid next to the phone. A window with the headphones popped up? Press its button, then press **Continue** until you reach the last step. If not, hold the case’s button (1) until the light (2) blinks.
     image:
       src: media/shared/bluetooth/earbuds-case.svg
       alt: 'An open headphone case with two earbuds. 1: the button at the bottom, circled. 2: the blinking light at the front, circled.'

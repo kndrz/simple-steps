@@ -46,7 +46,7 @@ steps:
     kind: do
     only: [android]
     away: browser
-    text: At the top right, press the three dots (1), then **History** (2). In the list, press the website you just closed.
+    text: At the top right, press the three dots (1), then **History** (2). In the list, press the website you just closed (the first line).
     image:
       src: media/shared/tabback/tabback-open-android.svg
       alt: 'Two phones, each with a part of it enlarged beside it. 1: in the enlarged top bar, the three dots on the right, outlined. 2: in the enlarged menu, the row with a clock sign, outlined.'
