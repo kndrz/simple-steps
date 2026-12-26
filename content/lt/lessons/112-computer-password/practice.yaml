@@ -3,10 +3,10 @@
 check:
   - question: Kolega paprašė jūsų kompiuterio patikrinti orus. Jis prašo PIN kodo. Ką darote?
     answers:
-      - text: Pirma įrašau PIN kodą, tada duodu.
+      - text: Įrašau PIN kodą ir duodu.
         right: true
         why: Taip PIN kodas lieka tik jums.
-      - text: Pasakau kolegai PIN kodą.
+      - text: Pasakau kolegai PIN kodą – juk jis savas.
         why: Geriau neišduoti. Įrašykite patys.
       - text: Išjungiu PIN kodą visam laikui.
         why: Nereikia. Tada kompiuterį atidarys bet kas.
@@ -21,10 +21,10 @@ check:
         why: Juos lengva sužinoti. Pasirinkite kitokį.
   - question: Įjungėte slaptažodį. Kada kompiuteris jo paprašys?
     answers:
-      - text: Kai įjungsite ar pažadinsite kompiuterį.
+      - text: Kai jį įjungsiu ar pažadinsiu.
         right: true
         why: Ir kai jį užrakinsite (111 pamoka).
-      - text: Tik kartą per mėnesį.
+      - text: Tik kartą per mėnesį, ne dažniau.
         why: Ne. Kiekvieną kartą, kai jį atidarysite.
-      - text: Tik jungiantis prie banko.
+      - text: Tik kai jungsiuosi prie banko svetainės.
         why: Ne. Bankas turi savo prisijungimą.

@@ -9,7 +9,10 @@
 #   Immediately („Apple“ Mac User Guide mchlp2270, mh11784). Nustatymai „Mac“ – angliški, kaip 107 pamokoje.
 # - „Chromebook“: laikrodis › krumpliaratis › Security and privacy › Lock screen and sign-in › įrašyti slaptažodį ›
 #   „Show lock screen when waking from sleep“ ir PIN arba slaptažodis (Google pagalba answer/2587994).
-# - „Windows“ ir „Chromebook“ lietuviškų eilučių pavadinimų niekas nematė, todėl jos aprašomos, ne cituojamos.
+# - Lietuviški pavadinimai: Microsoft lt „use a screen reader to navigate sign-in options in Windows“ (Parametrai ›
+#   Paskyros › Prisijungimo parinktys › PIN (Windows Hello)) ir Google pagalba 2587994 hl=lt (Privatumas ir sauga ›
+#   Užrakinimo ekranas ir prisijungimas, „Užrakinti, kai įjungta miego būsena arba uždarytas dangtelis“, PIN kodas
+#   arba slaptažodis › Nustatyti PIN kodą; PIN – bent 6 skaitmenys). „Windows“ nustatymo mygtuko žodžio nėra – aprašomas.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/signin/).
 id: 112-computer-password
 status: published
@@ -17,7 +20,7 @@ order: 352
 group: safe
 reviewed: 2026-12-26
 sensitive: true
-unverified: "Windows ir Chromebook eilučių lietuviški pavadinimai paimti iš angliškos pagalbos ir aprašyti; tikrame ekrane jų niekas nematė"
+unverified: "Windows PIN nustatymo mygtuko lietuviško žodžio niekas nematė, todėl jis aprašomas"
 title: Kad kompiuteris prašytų slaptažodžio
 summary: Kompiuteris atsidaro be jokio slaptažodžio? Įjunkite PIN kodą ar slaptažodį – tada užraktas tikrai saugos.
 minutes: 3
@@ -27,9 +30,9 @@ teaches: [computer-password]
 skills: {computer-password: Įjungti kompiuterio slaptažodį}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – nustatymuose atidarykite paskyras, tada prisijungimo parinktis, ir nustatykite PIN kodą.
-  - „Mac“ – nustatymuose atidarykite užrakinimo ekraną ir slaptažodžio prašykite iškart.
-  - „Chromebook“ – nustatymuose atidarykite saugą ir įjunkite užrakinimo ekraną pabudus.
+  - „Windows“ – nustatymuose atidarykite **Paskyros** › **Prisijungimo parinktys** ir nustatykite PIN kodą.
+  - „Mac“ – nustatymuose (**System Settings**) atidarykite užrakinimo ekraną (**Lock Screen**) ir pasirinkite iškart (**Immediately**).
+  - „Chromebook“ – nustatymuose atidarykite **Privatumas ir sauga** › **Užrakinimo ekranas ir prisijungimas** ir įjunkite užraktą.
   - Paskui kompiuteris kiekvieną kartą paprašys PIN kodo ar slaptažodžio.
 steps:
   - title: Ar jūsų kompiuteris prašo slaptažodžio?
@@ -50,11 +53,13 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Kartu paspauskite „Windows“ klavišą ir „I“. Kairėje pasirinkite paskyras (žmogaus ženklas), tada prisijungimo parinktis. Prie PIN kodo paspauskite nustatymo mygtuką (1). Du kartus įrašykite naują PIN kodą (2).
+    text: Kartu paspauskite „Windows“ klavišą ir „I“. Kairėje pasirinkite **Paskyros**, tada **Prisijungimo parinktys**. Paspauskite **PIN (Windows Hello)** ir nustatymo mygtuką (1). Du kartus įrašykite naują PIN kodą (2).
     image:
       src: media/shared/signin/signin-windows.svg
       alt: 'Nustatymų langas, kairėje pažymėta eilutė su žmogaus ženklu. 1 – apibrėžtas mygtukas eilutėje su spynos ženklu. 2 – apibrėžti keturi PIN kodo langeliai.'
-    tip: Kompiuteris pirma paprašys dabartinio slaptažodžio? Įrašykite jį – tai jūsų paskyros slaptažodis.
+      marked: [PIN (Windows Hello)]
+      unmarked: {Paskyros: earlier, Prisijungimo parinktys: earlier}
+    tip: Kompiuteris pirma paprašys dabartinio slaptažodžio? Įrašykite jį – tai jūsų paskyros slaptažodis (tinka ir „Microsoft“ paskyros slaptažodis).
   - title: Prašykite slaptažodžio iškart
     kind: do
     only: [mac]
@@ -70,10 +75,12 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Paspauskite laikrodį, tada krumpliaratį. Kairėje pasirinkite saugą ir privatumą (skydas), tada užrakinimo ekrano eilutę, ir įrašykite savo slaptažodį. Įjunkite užrakinimo ekraną pabudus (1). Pasirinkite PIN kodą arba slaptažodį (2).
+    text: Spustelėkite laiką, tada krumpliaratį. Kairėje – **Privatumas ir sauga**, tada **Užrakinimo ekranas ir prisijungimas**; įrašykite slaptažodį. Įjunkite **Užrakinti, kai įjungta miego būsena arba uždarytas dangtelis** (1). Pasirinkite **PIN kodas arba slaptažodis** (2).
     image:
       src: media/shared/signin/signin-chromebook.svg
       alt: 'Nustatymų langas, kairėje pažymėta eilutė su skydo ženklu. 1 – apibrėžtas jungiklis. 2 – apibrėžta viena iš dviejų parinkčių.'
-    tip: Slaptažodis čia – tas pats, kurį įrašote prisijungdami prie „Google“ paskyros.
+      marked: ["Užrakinti, kai įjungta miego būsena arba uždarytas dangtelis", PIN kodas arba slaptažodis]
+      unmarked: {Privatumas ir sauga: earlier, Užrakinimo ekranas ir prisijungimas: earlier}
+    tip: Slaptažodis čia – jūsų „Google“ paskyros. Paskui paspauskite PIN kodo nustatymo mygtuką; PIN kodas turi bent 6 skaitmenis.
 ---
 Kokį slaptažodį ar PIN kodą sugalvoti, rodo 3 pamoka. Kaip kompiuterį užrakinti, kai atsitraukiate, – 111 pamoka.

@@ -5,8 +5,8 @@ order: 352
 group: safe
 reviewed: 2026-12-26
 sensitive: true
-translatedFrom: {lang: lt, source: "ae67ed298ca9", practice: "312e47ca95d2"}
-unverified: "The Windows and Chromebook row names come from the English help pages and are described; no one has seen them on a real screen"
+translatedFrom: {lang: lt, source: "893a86b894de", practice: "e649ec7a2d42"}
+unverified: "No one has seen the Lithuanian word on the Windows PIN set-up button, so it is described"
 title: Make the computer ask for a password
 summary: Does your computer open without any password? Turn on a PIN or password, and the lock really protects it.
 minutes: 3
@@ -16,9 +16,9 @@ teaches: [computer-password]
 skills: {computer-password: Turn on a computer password}
 platforms: [windows, mac, chromebook]
 short:
-  - "Windows: in Settings, open accounts, then sign-in options, and set up a PIN."
-  - "Mac: in Settings, open the lock screen and ask for the password at once."
-  - "Chromebook: in Settings, open security and turn on the lock screen when waking."
+  - "Windows: in Settings, open **Accounts** › **Sign-in options** and set up a PIN."
+  - "Mac: in **System Settings**, open **Lock Screen** and choose **Immediately**."
+  - "Chromebook: in Settings, open **Security and privacy** › **Lock screen and sign-in** and turn on the lock."
   - From then on, the computer asks for the PIN or password every time.
 steps:
   - title: Does your computer ask for a password?
@@ -39,11 +39,13 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Press the Windows key and I together. On the left, choose accounts (the person sign), then sign-in options. Next to the PIN, press the set-up button (1). Type a new PIN twice (2).
+    text: Press the Windows key and I together. On the left, choose **Accounts**, then **Sign-in options**. Press **PIN (Windows Hello)** and the set-up button (1). Type a new PIN twice (2).
     image:
       src: media/shared/signin/signin-windows.svg
       alt: 'A settings window, the row with a person sign chosen on the left. 1: a button outlined in the row with a padlock sign. 2: four PIN boxes outlined.'
-    tip: Asked for your current password first? Type it in. It's your account's password.
+      marked: [PIN (Windows Hello)]
+      unmarked: {Accounts: earlier, Sign-in options: earlier}
+    tip: Asked for your current password first? Type it in. It's your account's password (a Microsoft account password works too).
   - title: Ask for the password at once
     kind: do
     only: [mac]
@@ -59,10 +61,12 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Press the clock, then the gear. On the left, choose security and privacy (shield sign), then the lock screen row, and type your password. Turn on the lock screen when waking (1). Choose PIN or password (2).
+    text: Press the time, then the gear. On the left, choose **Security and privacy**, then **Lock screen and sign-in**, and type your password. Turn on **Show lock screen when waking from sleep** (1). Choose **PIN or password** (2).
     image:
       src: media/shared/signin/signin-chromebook.svg
       alt: 'A settings window, the row with a shield sign chosen on the left. 1: a switch outlined. 2: one of two options outlined.'
-    tip: The password here is the one you use to sign in to your Google account.
+      marked: [Show lock screen when waking from sleep, PIN or password]
+      unmarked: {Security and privacy: earlier, Lock screen and sign-in: earlier}
+    tip: The password here is your Google account's. Then press the button to set up a PIN; a PIN has at least 6 digits.
 ---
 Lesson 3 shows how to choose a good password or PIN. Lesson 111 shows how to lock the computer when you step away.
