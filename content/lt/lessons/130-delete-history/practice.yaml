@@ -10,7 +10,7 @@ check:
         why: Ištrintumėte ir viso kito istoriją. Užtenka to, ko ieškojote.
       - text: Pastarąją valandą.
         right: true
-        why: Taip. Dings tik tai, ką ieškojote per tą valandą.
+        why: Taip. Dings tik tai, ko ieškojote per tą valandą.
       - text: Laikotarpio nereikia – istorija išsitrins pati, uždarius naršyklę.
         why: Ne. Įprastame lange istorija lieka, kol jos neištrinate.
   - question: Ištrynėte istoriją. Kas liko naršyklėje?

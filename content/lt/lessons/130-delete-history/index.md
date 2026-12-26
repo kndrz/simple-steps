@@ -24,7 +24,7 @@ group: internet
 reviewed: 2026-12-26
 unverified: "„Chrome“ žodžiai ir „iPhone“ mygtukas „Išvalyti istoriją“ sutikrinti su lietuviška pagalba (2026-12-26); „iPhone“ „Safari“ nustatymų eilutė aprašyta pagal vietą, lietuviškai tikrame ekrane niekas nematė"
 title: Ištrinkite naršymo istoriją
-summary: Ieškojote dovanos bendrame kompiuteryje? Ištrinkite naršymo istoriją – kiti nematys, ką ieškojote.
+summary: Ieškojote dovanos bendrame kompiuteryje? Ištrinkite naršymo istoriją – kiti nematys, ko ieškojote.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -49,7 +49,7 @@ steps:
         why: Per daug. Dingtų ir žymės, ir slaptažodžiai.
         good: false
       - text: Ištrinti naršymo istoriją
-        why: Tinka. Ištrinsite tik tai, ką ieškojote.
+        why: Tinka. Ištrinsite tik tai, ko ieškojote.
         good: true
   - title: Atidarykite istorijos trynimą
     kind: do
@@ -60,7 +60,7 @@ steps:
       src: media/shared/history/history-menu-computer.svg
       alt: 'Naršyklės langas. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su šiukšlinės ženklu.'
       marked: [Ištrinti naršymo duomenis]
-    tip: Greičiau – kartu paspauskite „Ctrl“, „Shift“ ir „Delete“ („Mac“ – „Command“, „Shift“ ir „Delete“). Kita naršyklė? Jos meniu ieškokite žodžio „istorija“.
+    tip: Greičiau – kartu paspauskite „Ctrl“, „Shift“ ir „Delete“ („Mac“ – „Command“, „Shift“ ir „Delete“). Kita naršyklė? Jos meniu ieškokite žodžio „istorija“. „Mac“ kompiuterio „Safari“ – **[History]**, tada **[Clear History…]**.
   - title: Ištrinkite
     kind: do
     only: [windows, mac, chromebook]
@@ -78,30 +78,38 @@ steps:
     text: „Chrome“ viršuje dešinėje paspauskite tris taškus (1), tada **Ištrinti naršymo duomenis** (2).
     image:
       src: media/shared/history/history-menu-android.svg
-      alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė su šiukšlinės ženklu.'
+      alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje trys taškai, šalia padidinti ir apibrėžti. 2 – atsidariusiame meniu apibrėžta eilutė su šiukšlinės ženklu.'
       marked: [Ištrinti naršymo duomenis]
     tip: Eilutės nematote? Meniu slinkite žemyn.
   - title: Ištrinkite
     kind: do
     only: [android]
     away: browser
-    text: Apačioje atsidarys langas. Paspauskite laikotarpį (1) ir pasirinkite, kiek ištrinti. Tada paspauskite **Ištrinti duomenis** (2).
+    text: Apačioje atsidariusiame lange pasirinkite laikotarpį (1) ir paspauskite **Ištrinti duomenis** (2).
     image:
       src: media/shared/history/history-sheet-android.svg
       alt: 'Telefonas. Apačioje atsidaręs langas. 1 – viršuje apibrėžtas laukelis. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Ištrinti duomenis]
-    warning: Kartu ištrinami ir svetainių duomenys. Svetainės jus atjungs, o ši svetainė pamirš jūsų pažangą, jei jos neišsaugojote.
+    warning: Kartu užsidarys ir atidaryti skirtukai – ir ši pamoka. Svetainės jus atjungs, o ši svetainė pamirš jūsų pažangą, jei jos neišsaugojote.
   - title: Atidarykite „Safari“ nustatymus
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite **Programos** (1), tada **Safari** (2). Nuslinkite į apačią ir paspauskite mėlyną eilutę – istorijos ir svetainių duomenų išvalymą (3).
+    text: Atidarykite **Nustatymai** ir paspauskite **Programos** (1), tada **Safari** (2).
     image:
-      src: media/shared/history/history-iphone-settings.svg
-      alt: 'Trys „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su keturių kvadratėlių ženklu. 2 – sąraše apibrėžta eilutė su kompaso ženklu. 3 – „Safari“ nustatymų apačioje apibrėžta mėlyna eilutė.'
+      src: media/shared/history/history-iphone-apps.svg
+      alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su keturių kvadratėlių ženklu. 2 – programų sąraše apibrėžta eilutė su kompaso ženklu.'
       marked: [Programos, Safari]
       unmarked: {Nustatymai: earlier}
     tip: '**Programos** nėra? Senesniame „iPhone“ **Safari** yra pačiame nustatymų sąraše.'
+  - title: Raskite istorijos išvalymą
+    kind: do
+    only: [iphone]
+    away: true
+    text: Slinkite žemyn ir paspauskite mėlyną eilutę – istorijos ir svetainių duomenų išvalymą (1).
+    image:
+      src: media/shared/history/history-iphone-safari.svg
+      alt: 'Telefonas su „Safari“ nustatymais. 1 – apačioje apibrėžta mėlyna eilutė.'
   - title: Išvalykite
     kind: do
     only: [iphone]
@@ -113,4 +121,4 @@ steps:
       marked: [Išvalyti istoriją]
     warning: Kartu ištrinami ir svetainių duomenys. Svetainės jus atjungs, o ši svetainė pamirš jūsų pažangą, jei jos neišsaugojote.
 ---
-Slaptažodžiai, žymės ir atsisiųsti failai lieka. Prisijungę prie „Google“ paskyros, paieškas ji gali saugoti atskirai – jas tvarkysite paskyroje. Kitą kartą, kai nenorite palikti pėdsakų, iškart naršykite inkognito lange (89 pamoka).
+Slaptažodžiai, žymės ir atsisiųsti failai lieka. Prisijungę prie „Google“ paskyros, paieškas ji gali saugoti atskirai – jas tvarkysite paskyroje. Kitą kartą, kai nenorite palikti pėdsakų, iškart naršykite [inkognito lange](lesson:89-private-window).

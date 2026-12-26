@@ -16,7 +16,7 @@
 # Pictures are drawings without words, shared by every language (media/shared/history/).
 id: 130-delete-history
 status: published
-translatedFrom: {lang: lt, source: "3fdea1b8826f", practice: "a389a602ef7b"}
+translatedFrom: {lang: lt, source: "d064452050c9", practice: "3b1fa3ad6a2e"}
 order: 370
 group: internet
 reviewed: 2026-12-26
@@ -58,7 +58,7 @@ steps:
       src: media/shared/history/history-menu-computer.svg
       alt: 'A browser window. 1: the three dots at the top right outlined. 2: in the menu, the line with a bin sign outlined.'
       marked: [Delete browsing data]
-    tip: Faster, press Ctrl, Shift and Delete together (on a Mac, Command, Shift and Delete). Another browser? Look for the word “history” in its menu.
+    tip: Faster, press Ctrl, Shift and Delete together (on a Mac, Command, Shift and Delete). Another browser? Look for the word “history” in its menu. In Safari on a Mac, **History**, then **Clear History…**.
   - title: Delete it
     kind: do
     only: [windows, mac, chromebook]
@@ -76,30 +76,38 @@ steps:
     text: At the top right of Chrome, press the three dots (1), then **Delete browsing data** (2).
     image:
       src: media/shared/history/history-menu-android.svg
-      alt: 'Two Android phones showing a website. 1: the three dots at the top right outlined. 2: in the menu that opens, the line with a bin sign outlined.'
+      alt: 'Two Android phones showing a website. 1: the three dots at the top right, enlarged beside it and outlined. 2: in the menu that opens, the line with a bin sign outlined.'
       marked: [Delete browsing data]
     tip: Can't see the line? Scroll down the menu.
   - title: Delete it
     kind: do
     only: [android]
     away: browser
-    text: A window opens at the bottom. Press the time range (1) and choose how much to delete. Then press **Delete data** (2).
+    text: In the window at the bottom, choose a time range (1) and press **Delete data** (2).
     image:
       src: media/shared/history/history-sheet-android.svg
       alt: 'A phone. A window open at the bottom. 1: the box at the top outlined. 2: the blue button at the bottom right outlined.'
       marked: [Delete data]
-    warning: Site data is deleted too. Sites sign you out, and this site forgets your progress if you haven't saved it.
+    warning: Open tabs close too, this lesson included. Sites sign you out, and this site forgets your progress if you haven't saved it.
   - title: Open Safari's settings
     kind: do
     only: [iphone]
     away: true
-    text: Open **Settings** and press **Apps** (1), then **Safari** (2). Scroll to the bottom and press the blue line that clears the history and website data (3).
+    text: Open **Settings** and press **Apps** (1), then **Safari** (2).
     image:
-      src: media/shared/history/history-iphone-settings.svg
-      alt: 'Three iPhones. 1: in the settings, the line with a four-squares sign outlined. 2: in the list, the line with a compass sign outlined. 3: at the bottom of Safari settings, a blue line outlined.'
+      src: media/shared/history/history-iphone-apps.svg
+      alt: 'Two iPhones. 1: in the settings, the line with a four-squares sign outlined. 2: in the list of apps, the line with a compass sign outlined.'
       marked: [Apps, Safari]
       unmarked: {Settings: earlier}
     tip: No **Apps**? On an older iPhone, **Safari** is in the settings list itself.
+  - title: Find clearing the history
+    kind: do
+    only: [iphone]
+    away: true
+    text: Scroll down and press the blue line that clears the history and website data (1).
+    image:
+      src: media/shared/history/history-iphone-safari.svg
+      alt: 'A phone with Safari settings. 1: near the bottom, a blue line outlined.'
   - title: Clear it
     kind: do
     only: [iphone]
@@ -111,4 +119,4 @@ steps:
       marked: [Clear History]
     warning: Site data is deleted too. Sites sign you out, and this site forgets your progress if you haven't saved it.
 ---
-Passwords, bookmarks and downloaded files stay. If you're signed in to a Google Account, it may keep your searches separately; you manage those in the account. Next time you'd rather leave no trace, browse in a private window from the start (lesson 89).
+Passwords, bookmarks and downloaded files stay. If you're signed in to a Google Account, it may keep your searches separately; you manage those in the account. Next time you'd rather leave no trace, browse in a [private window](lesson:89-private-window) from the start.
