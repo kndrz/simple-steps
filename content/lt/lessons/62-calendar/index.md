@@ -44,7 +44,7 @@ steps:
     text: Atidarykite programėlę „Google“ kalendorius. Apačioje dešinėje paspauskite **Sukurti** – pliuso ženklą (1). Tada paspauskite **Įvykis** (2).
     image:
       src: media/shared/calendar/calendar-open-android.svg
-      alt: 'Du telefonai su mėnesio kalendoriumi. 1 – apačioje dešinėje apibrėžtas mygtukas su pliuso ženklu. 2 – iššokusiame meniu apibrėžta eilutė su kalendoriaus ženklu.'
+      alt: 'Telefonas su mėnesio kalendoriumi, šalia padidintas apatinis dešinysis kampas. 1 – apibrėžtas mygtukas su pliuso ženklu. Tas pats kampas su meniu: 2 – apibrėžta eilutė su kalendoriaus ženklu.'
       marked: [Sukurti, Įvykis]
     tip: „Samsung“ telefone galite naudoti ir jo paties programėlę „Kalendorius“. Pliuso ženklas ten irgi apačioje dešinėje.
   - title: Įrašykite ir išsaugokite
@@ -54,7 +54,7 @@ steps:
     text: Įrašykite, kas tai, pavyzdžiui, „Gydytojas“ (1). Nustatykite dieną ir laiką (2). Viršuje dešinėje paspauskite **Išsaugoti** (3).
     image:
       src: media/shared/calendar/calendar-save-android.svg
-      alt: 'Du telefonai su įvykio forma. 1 – apibrėžtas pavadinimo laukelis. 2 – apibrėžtos dienos ir laiko eilutės. 3 – viršuje dešinėje apibrėžtas mėlynas mygtukas.'
+      alt: 'Telefonas su įvykio forma, šalia padidinta jos viršutinė dalis. 1 – apibrėžtas pavadinimo laukelis. 2 – apibrėžtos dienos ir laiko eilutės. 3 – viršuje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Išsaugoti]
     tip: Priminimo laikas – eilutėje su varpeliu. Paspauskite ją ir pasirinkite, pavyzdžiui, prieš 1 valandą. Įrašėte bandomąjį vizitą? Atidarykite jį ir ištrinkite.
   - title: Sukurkite įvykį
@@ -64,7 +64,7 @@ steps:
     text: Atidarykite programėlę „Kalendorius“. Paspauskite pliuso ženklą (1) – jis viršuje dešinėje arba ekrano apačioje. Įrašykite, kas tai, pavyzdžiui, „Gydytojas“ (2).
     image:
       src: media/shared/calendar/calendar-open-iphone.svg
-      alt: 'Du „iPhone“ ekranai. 1 – dienos kalendoriuje viršuje dešinėje apibrėžtas raudonas pliuso ženklas. 2 – naujo įvykio formoje apibrėžtas pavadinimo laukelis.'
+      alt: '„iPhone“ su dienos kalendoriumi, šalia padidintas viršutinis dešinysis kampas. 1 – apibrėžtas raudonas pliuso ženklas. Rodyklė veda į naujo įvykio formą: 2 – apibrėžtas pavadinimo laukelis.'
       marked: [pliuso ženklą]
   - title: Nustatykite laiką ir išsaugokite
     kind: do
@@ -73,7 +73,7 @@ steps:
     text: Paspauskite pradžios ir pabaigos eilutes ir nustatykite dieną bei laiką (1). Paspauskite **Įspėjimas** ir pasirinkite, kada priminti, pavyzdžiui, prieš 1 valandą (2). Viršuje dešinėje paspauskite varnelę (3).
     image:
       src: media/shared/calendar/calendar-save-iphone.svg
-      alt: '„iPhone“ ekranas su įvykio forma. 1 – apibrėžtos dienos ir laiko eilutės. 2 – apibrėžta eilutė su varpeliu. 3 – viršuje dešinėje apibrėžta mėlyna varnelė.'
+      alt: '„iPhone“ su įvykio forma, šalia padidinta jos viršutinė dalis. 1 – apibrėžtos dienos ir laiko eilutės. 2 – apibrėžta eilutė su varpeliu. 3 – viršuje dešinėje apibrėžta mėlyna varnelė.'
       marked: [Įspėjimas, varnelę]
     tip: Vietoj varnelės matote žodį „Atlikta“ ar „Pridėti“? Paspauskite jį. Įrašėte bandomąjį vizitą? Atidarykite jį ir ištrinkite.
 ---

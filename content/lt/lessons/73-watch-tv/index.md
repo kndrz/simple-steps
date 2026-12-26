@@ -43,14 +43,14 @@ steps:
     text: Paspauskite trikampį ant paveikslėlio (1). Kad vaizdas užpildytų ekraną, paspauskite keturis kampus apačioje dešinėje (2).
     image:
       src: media/shared/tv/tv-play.svg
-      alt: 'Du svetainės ekranai. 1 – ant tamsaus paveikslėlio apibrėžtas baltas apskritimas su trikampiu. 2 – po vaizdu dešinėje apibrėžtas keturių kampų ženklas.'
+      alt: 'Svetainės puslapis su tamsiu vaizdu. Šalia padidintas vaizdas: 1 – apibrėžtas baltas apskritimas su trikampiu. Žemiau – padidinta vaizdo apačia, kai jis rodomas: 2 – dešinėje apibrėžtas keturių kampų ženklas.'
     tip: Grįžti atgal padės tie patys kampai. Pasukite telefoną gulsčiai – vaizdas bus dar didesnis.
   - title: Praleidote? Ieškokite pagal dieną
     kind: do
     text: Neprisimenate pavadinimo? Viršuje paspauskite meniu (1) ir atidarykite laidų programą. Pasirinkite dieną (2) ir paspauskite laidą jos laiku (3).
     image:
       src: media/shared/tv/tv-schedule.svg
-      alt: 'Svetainės programa. 1 – viršuje apibrėžtas meniu ženklas, trys brūkšneliai. 2 – dienų eilutėje apibrėžta antroji, mėlyna diena. 3 – sąraše apibrėžta laida su trikampiu.'
+      alt: 'Svetainės programa. Šalia padidinta jos viršutinė dalis: 1 – viršuje apibrėžtas meniu ženklas, trys brūkšneliai. 2 – dienų eilutėje apibrėžta antroji, mėlyna diena. 3 – sąraše apibrėžta laida su trikampiu.'
     tip: LRT svetainės meniu ji vadinasi „Programa“. Ne kiekviena laida lieka svetainėje – kai kurias galima žiūrėti tik tiesiogiai.
 ---
 Svetainė nemokama. Jei kas nors prašo kortelės „laidai pažiūrėti“, tai ne transliuotojas.
