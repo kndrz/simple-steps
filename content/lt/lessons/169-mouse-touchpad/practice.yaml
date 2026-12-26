@@ -16,12 +16,12 @@ check:
   - question: Nešiojamasis kompiuteris be pelės. Kaip spustelėti dešiniuoju mygtuku?
     answers:
       - text: Prijungiu pelę – kitaip neišeis.
-        why: Nereikia. Užtenka kilimėlio ir dviejų pirštų.
-      - text: Paspaudžiu kilimėlį dviem pirštais.
+        why: Nereikia. Užtenka jutiklinio pulto ir dviejų pirštų.
+      - text: Paspaudžiu jutiklinį pultą dviem pirštais.
         right: true
         why: Du pirštai iškart – tas pats, kas dešinysis mygtukas.
-      - text: Laikau pirštą ant kilimėlio.
-        why: Taip meniu neatsiras. Paspauskite kilimėlį dviem pirštais.
+      - text: Laikau pirštą ant jutiklinio pulto.
+        why: Taip meniu neatsiras. Paspauskite jutiklinį pultą dviem pirštais.
   - question: Netyčia atsidarė meniu, kurio nereikia. Kaip jį uždaryti?
     answers:
       - text: Išjungiu kompiuterį.

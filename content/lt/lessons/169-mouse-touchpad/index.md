@@ -1,5 +1,5 @@
 ---
-# Kompiuterio pamoka: pelė ir jutiklinis kilimėlis – spustelėti vieną kartą, du kartus, dešiniuoju mygtuku ir slinkti.
+# Kompiuterio pamoka: pelė ir jutiklinis pultas – spustelėti vieną kartą, du kartus, dešiniuoju mygtuku ir slinkti.
 # Ne mokinio tekstas.
 # Kodėl ši pamoka: kompiuterio pamokos (105, 122, 131, 164…) sako „dešiniuoju pelės mygtuku spustelėkite“ ir „du kartus
 # spustelėkite“, bet niekur to nemoko, o pirmajame lygyje kompiuterio pamokos nebuvo. 100 pamoka (du pirštai telefone) –
@@ -12,7 +12,7 @@
 # - „Mac“ (Apple, „Use Multi-Touch gestures on Mac“, https://support.apple.com/102482): „Secondary click (right-click):
 #   Click or tap with two fingers“; „Scroll: Slide two fingers up or down“; „Magic Mouse“ – „Click the right side of the
 #   mouse“, slinkti – „Slide one finger up or down“. Bakstelėti, kad spustelėtų, „Mac“ iš pradžių išjungta, todėl
-#   pamoka sako „paspauskite“ kilimėlį.
+#   pamoka sako „paspauskite“ jutiklinį pultą.
 # - „Chromebook“ („Use your Chromebook touchpad“, https://support.google.com/chromebook/answer/1047367; lietuviškai
 #   „„Chromebook“ jutiklinės dalies naudojimas“): spustelėti – „Press or tap the lower half of the touchpad“; dešiniuoju –
 #   „Press or tap the touchpad with two fingers“ (arba „Alt“ ir spustelėti); slinkti – du pirštai aukštyn ir žemyn.
@@ -20,7 +20,8 @@
 #   atidaro naršyklės meniu (jį sulaiko tik „Pabandykite“ ekranas); „Esc“ meniu uždaro. Nuoroda „tab:lessons“ atidaro
 #   pamokų sąrašą naujame skirtuke; sąrašas ilgas (apie 15 000 taškų, 1366 × 768 ekrane), tad slinkti tikrai yra ką.
 # - Ratuko kryptis priklauso nuo nustatymų („Mac“ – „natūralus slinkimas“), todėl pamoka sako tik „pasukite ratuką“.
-# - Žodis „jutiklinis kilimėlis“ – kaip 105 pamokoje (Microsoft rašo „jutiklinis pultas“, „Google“ – „jutiklinė dalis“).
+# - Žodis „jutiklinis pultas“ – kaip „Microsoft“ ir „Apple“ lietuviškuose vadovuose („Google“ rašo „jutiklinė dalis“).
+#   Vien „pultas“ nerašoma: taip vadinamas ir televizoriaus pultas.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/mouse/): langas su pažymėtu žodžiu ir pele,
 # kurios kairysis mygtukas apibrėžtas; meniu, dešinysis mygtukas ir kairysis viršutinis klavišas; naršyklė su dviem
 # skirtukais, kryželiu ir pelės ratuku; aplankų langas su rodykle (klausimui).
@@ -29,20 +30,20 @@ status: published
 order: 409
 group: device
 reviewed: 2026-12-26
-title: Naudokitės pele ir jutikliniu kilimėliu
-summary: Kada spustelėti vieną kartą, kada du, o kada – dešiniuoju mygtuku. Ir kaip tą patį padaryti nešiojamojo kompiuterio kilimėliu.
+title: Naudokitės pele ir jutikliniu pultu
+summary: Kada spustelėti vieną kartą, kada du, o kada – dešiniuoju mygtuku. Ir kaip tą patį padaryti nešiojamojo kompiuterio jutikliniu pultu.
 minutes: 4
 recipe: how-to
 level: start
 teaches: [mouse-touchpad]
-skills: {mouse-touchpad: Naudotis pele ir jutikliniu kilimėliu}
+skills: {mouse-touchpad: Naudotis pele ir jutikliniu pultu}
 platforms: [windows, mac, chromebook]
 short:
   - Spustelėti – vieną kartą paspausti kairįjį pelės mygtuką. Taip atidaromos nuorodos ir spaudžiami mygtukai svetainėse.
   - Du greiti spustelėjimai atidaro failą ar aplanką, o tekste pažymi žodį.
   - Dešinysis mygtukas atidaro meniu su daugiau veiksmų, o „Esc“ jį uždaro.
   - Ratukas tarp mygtukų slenka puslapį.
-  - 'Jutiklinis kilimėlis: paspaudimas vienu pirštu – spustelėjimas, dviem – dešinysis mygtukas. Du pirštus stumkite aukštyn ar žemyn – puslapis slinks.'
+  - 'Jutiklinis pultas: paspaudimas vienu pirštu – spustelėjimas, dviem – dešinysis mygtukas. Du pirštus stumkite aukštyn ar žemyn – puslapis slinks.'
 steps:
   - title: Kiek kartų spustelėti?
     kind: read
@@ -65,7 +66,7 @@ steps:
       src: media/shared/mouse/mouse-double.svg
       alt: 'Kompiuterio langas su teksto eilutėmis ir pelė. 1 – eilutėje apibrėžtas mėlynai pažymėtas žodis, ant jo pelės rodyklė. 2 – apibrėžtas kairysis pelės mygtukas, šalia jo – du lankeliai.'
       marked: [pelė]
-    tip: Jutikliniu kilimėliu – du kartus greitai paspauskite apatinę jo dalį vienu pirštu. Nepažymėjo? Spauskite greičiau ir tarp spustelėjimų nejudinkite pelės.
+    tip: Jutikliniu pultu – du kartus greitai paspauskite apatinę jo dalį vienu pirštu. Nepažymėjo? Spauskite greičiau ir tarp spustelėjimų nejudinkite pelės.
   - title: Spustelėkite dešiniuoju mygtuku
     kind: do
     away: none
@@ -73,7 +74,7 @@ steps:
     image:
       src: media/shared/mouse/mouse-right.svg
       alt: 'Pelė, langas ir klaviatūra. 1 – apibrėžtas dešinysis pelės mygtukas. 2 – lange apibrėžtas iššokęs meniu, jo kampe rodyklė. 3 – apibrėžtas kairysis viršutinis klaviatūros klavišas.'
-    tip: Jutiklinis kilimėlis? Paspauskite jį dviem pirštais iškart. Aplanke tas pats meniu leidžia, pavyzdžiui, pervardyti ar ištrinti failą.
+    tip: Jutiklinis pultas? Paspauskite jį dviem pirštais iškart. Aplanke tas pats meniu leidžia, pavyzdžiui, pervardyti ar ištrinti failą.
   - title: Paslinkite ilgą puslapį
     kind: do
     text: Spustelėkite [**pamokų sąrašą**](tab:lessons) – jis atsidarys naujame skirtuke. Pasukite pelės ratuką (1) – sąrašas slinks. Tada uždarykite tą skirtuką kryželiu (2).
@@ -82,6 +83,6 @@ steps:
       alt: 'Naršyklės langas su dviem skirtukais ir ilgu sąrašu, šalia pelė. 1 – apibrėžtas pelės ratukas tarp mygtukų, šalia rodyklės aukštyn ir žemyn. 2 – apibrėžtas kryželis ant antrojo skirtuko.'
       marked: [pelės ratuką, kryželiu]
       unmarked: {pamokų sąrašą: earlier}
-    tip: Jutikliniu kilimėliu – stumkite du pirštus aukštyn ar žemyn. Pelė be ratuko („Apple“)? Braukite per ją vienu pirštu.
+    tip: Jutikliniu pultu – stumkite du pirštus aukštyn ar žemyn. Pelė be ratuko („Apple“)? Braukite per ją vienu pirštu.
 ---
 Dar vienas veiksmas – tempimas: paspauskite mygtuką, jo nepaleiskite ir veskite pelę. Taip pažymimas tekstas (25 pamoka) ir perkeliami failai.
