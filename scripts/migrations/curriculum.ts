@@ -21,6 +21,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { contentLangs, lessonFile, lessonIds, setFrontMatter, splitFrontMatter } from '../lib/lessons.ts';
+import { isMain } from '../lib/cli.ts';
 
 interface Tags {
   level: string;
@@ -265,4 +266,4 @@ export function main() {
   console.log('Next: npm run lessons:check (fill in teaches: and uses: of your own lessons; docs/LESSONS.md)');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (isMain(import.meta.url)) main();

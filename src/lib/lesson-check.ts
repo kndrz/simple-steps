@@ -3,11 +3,22 @@
  * `npm run lessons:check` (every lesson, with hints) and the build (published lessons: errors stop it).
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
+import { Lexer, marked, type Token, type Tokens } from 'marked';
 import { goesAway, ownTabName, unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
 import { SITE_SCREENS } from './links.ts';
 import { isSensitive } from './stuck.ts';
 import { forwardKeys, PHONES } from './progress/devices.ts';
-import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLabel, openLink, openProblems, stepForWay } from './open-link.ts';
+import {
+  BROWSER_WAYS,
+  type BackWay,
+  type BrowserWay,
+  backFamily,
+  openLabel,
+  openLink,
+  openProblems,
+  showsHost,
+  stepForWay,
+} from './open-link.ts';
 import { aboutOtherApps, checkPicture, verdictMarks } from './picture-checks.ts';
 import { type Practice, type Screen, type Task, taskStates, traps, triesOf, variantTry } from './practice.ts';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
@@ -433,26 +444,49 @@ export function numberRefs(text: string): { pointed: number[]; listed: number[] 
   return { pointed: tidy(pointed), listed: tidy(listed) };
 }
 
-/** Links a lesson may contain: web addresses, email, phone, and the site's own lessons and pages. */
+/** A written link, for its words (`sentences`): `[words](target)`. Where links go: `linksIn`. */
 const LINK = /\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
 /** Allowed ways out of the site: https only (no plain http), email and phone. */
 const EXTERNAL = /^(https:\/\/|mailto:|tel:)/i;
-/** Bare web addresses Markdown turns into links on its own. */
-const AUTOLINK = /(?:^|[\s(])((?:https?:\/\/|www\.)[^\s<>)]+)/gi;
-/** A raw HTML tag or comment (the build shows it as text; lessons are Markdown only). */
-const RAW_HTML = /<\/?[a-z][\w-]*(?:\s[^<>]*)?\/?>|<!--|<![a-z]/i;
+/** What a browser could take for a tag or a comment (the build shows it as text; lessons are Markdown only). */
+const RAW_HTML = /<[a-z/!?][^\s<>]*(?:[^<>]*>)?/i;
 
-/** Every Markdown link target in a text (bare `https://…` / `www.…` addresses included). */
+/**
+ * The pieces of a Markdown text, read by the reader that builds the page (marked, src/lib/markdown.ts):
+ * patterns of our own missed shapes it makes links of (`**https://…**`, `<https://…>`, `[a [b]](…)`,
+ * `[x][r]`). Read as a block and as one line, since a field is rendered either way: four spaces in
+ * front are code in a block, not in a line.
+ */
+function eachPiece(markdown: string, see: (piece: Token) => void): void {
+  if (!/[<[@]|:\/\/|www\./i.test(markdown)) return; // no link and no tag starts without one of these
+  const text = markdown.replace(/\{\{\s*([^{}]*?)\s*\}\}/g, '{{$1}}'); // `[x]({{ site.url }})` is a link once filled
+  marked.walkTokens([...marked.lexer(text), ...Lexer.lexInline(text)], see);
+}
+
+/** Every link and picture of a text: where it goes and its words. A bare email address is text with a Copy key, no link. */
+function linksIn(markdown: string): { target: string; words: string }[] {
+  const found = new Map<string, { target: string; words: string }>();
+  eachPiece(markdown, (piece) => {
+    if (piece.type !== 'link' && piece.type !== 'image') return;
+    const { href: target, text: words, raw } = piece as Tokens.Link | Tokens.Image;
+    if (target && !(raw === words && /^mailto:/i.test(target))) found.set(`${target}\n${words}`, { target, words });
+  });
+  return [...found.values()];
+}
+
+/** Every link target in a Markdown text (bare `https://…` / `www.…` addresses included). */
 export function linkTargets(markdown: string): string[] {
-  const links = [...markdown.matchAll(LINK)].map((m) => m[1] ?? '');
-  const bare = [...markdown.replace(LINK, ' ').matchAll(AUTOLINK)].map((m) => m[1] ?? '');
-  return [...links, ...bare].filter(Boolean);
+  return [...new Set(linksIn(markdown).map((l) => l.target))];
 }
 
 /** The first raw HTML tag in a Markdown text (outside `code`), or undefined. */
 export function rawHtml(markdown: string): string | undefined {
-  const withoutCode = markdown.replace(/`[^`]*`/g, '');
-  return withoutCode.match(RAW_HTML)?.[0];
+  let tag: string | undefined;
+  eachPiece(markdown, (piece) => {
+    if (piece.type === 'html') tag ??= piece.raw.trim();
+    else if (piece.type === 'text' && !('tokens' in piece && piece.tokens)) tag ??= piece.raw.match(RAW_HTML)?.[0];
+  });
+  return tag;
 }
 
 /**
@@ -507,15 +541,45 @@ export function placeText(
 export function externalHosts(markdown: string): string[] {
   const hosts = new Set<string>();
   for (const target of linkTargets(markdown)) {
-    const url = target.startsWith('www.') ? `https://${target}` : target;
-    if (!/^https?:\/\//i.test(url)) continue;
-    try {
-      hosts.add(new URL(url).host.toLowerCase());
-    } catch {
-      // a broken address is reported by the link rule
-    }
+    // `//host` and `/\host` open another site too (the link rule refuses them).
+    const url = /^[/\\]{2}/.test(target) ? `https:${target}` : target;
+    if (/^https?:/i.test(url) && URL.canParse(url)) hosts.add(new URL(url).host);
   }
   return [...hosts];
+}
+
+/** What the link rule asks of the site: does the lesson or the page exist? */
+type LinkContext = Pick<CheckContext, 'lessonExists' | 'pageExists'>;
+
+/**
+ * What is wrong with the links of a text (rule link), one line each: an outside link is whole, https,
+ * and never names one site while it opens another; the site's own lessons, pages and screens are
+ * written so the link works in every fork and language.
+ */
+export function linkProblems(markdown: string, lang: string, ctx: LinkContext): string[] {
+  return linksIn(markdown).flatMap((link) => linkProblem(link, lang, ctx) ?? []);
+}
+
+function linkProblem({ target, words }: { target: string; words: string }, lang: string, ctx: LinkContext): string | undefined {
+  // marked writes http:// before a bare www.… address.
+  if (/^http:\/\//i.test(target)) return `${target}: write outside links in full with https:// (never plain http)`;
+  if (/^https:\/\//i.test(target)) {
+    const url = URL.canParse(target) ? new URL(target) : undefined;
+    if (!url || url.username || url.password || url.port) return `${target}: not a valid web address (no user name, no port)`;
+    const other = webAddresses(words.toLowerCase()).find((address) => !showsHost(address, url.hostname));
+    return other && `${target}: the link says ${other} but opens ${url.hostname}: name the site it opens`;
+  }
+  if (EXTERNAL.test(target) || target.startsWith('{{') || target.startsWith('#')) return undefined;
+  const lessonId = target.match(/^lesson:([^/#]+)(?:\/(\d+))?$/)?.[1];
+  if (lessonId) return ctx.lessonExists(lang, lessonId) ? undefined : `${target}: there is no lesson "${lessonId}"`;
+  const screen = target.match(/^tab:([a-z0-9-]+)$/)?.[1];
+  if (screen) {
+    if ((SITE_SCREENS as readonly string[]).includes(screen)) return undefined;
+    return `${target}: tab: opens one of the site's own screens in a new tab: ${SITE_SCREENS.join(', ')}`;
+  }
+  const pageSlug = target.match(/^page:([a-z0-9-]+)$/)?.[1];
+  if (pageSlug) return ctx.pageExists(lang, pageSlug) ? undefined : `${target}: there is no page "${pageSlug}"`;
+  return `${target}: link to the site's own lessons as lesson:<id> (or lesson:<id>/<step>), pages as page:<slug> and its screens in a new tab as tab:<screen>, so the link works in every fork and language`;
 }
 
 /** Sentences of a Markdown text (rough: split at . ! ? … followed by a space or a line end). */
@@ -832,7 +896,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     }
     const tag = rawHtml(value);
     if (tag) add('error', 'html', where, `raw HTML "${clip(tag)}": lessons are Markdown only (the site would show it as text)`);
-    for (const target of linkTargets(value)) checkLink(where, target);
+    for (const message of linkProblems(value, lang, ctx)) add('error', 'link', where, message);
     if (kind === 'block') {
       for (const s of sentences(value)) {
         const n = wordCount(s);
@@ -841,41 +905,6 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
         }
       }
     }
-  };
-
-  const checkLink = (where: string, target: string) => {
-    if (/^(http:\/\/|www\.)/i.test(target)) {
-      add('error', 'link', where, `${target}: write outside links in full with https:// (never plain http)`);
-      return;
-    }
-    if (/^https:\/\//i.test(target)) {
-      if (!URL.canParse(target)) add('error', 'link', where, `${target}: not a valid web address`);
-      return;
-    }
-    if (EXTERNAL.test(target) || target.startsWith('{{') || target.startsWith('#')) return;
-    const lessonId = target.match(/^lesson:([^/#]+)(?:\/(\d+))?$/)?.[1];
-    if (lessonId) {
-      if (!ctx.lessonExists(lang, lessonId)) add('error', 'link', where, `${target}: there is no lesson "${lessonId}"`);
-      return;
-    }
-    const screen = target.match(/^tab:([a-z0-9-]+)$/)?.[1];
-    if (screen) {
-      if (!(SITE_SCREENS as readonly string[]).includes(screen)) {
-        add('error', 'link', where, `${target}: tab: opens one of the site's own screens in a new tab: ${SITE_SCREENS.join(', ')}`);
-      }
-      return;
-    }
-    const pageSlug = target.match(/^page:([a-z0-9-]+)$/)?.[1];
-    if (pageSlug) {
-      if (!ctx.pageExists(lang, pageSlug)) add('error', 'link', where, `${target}: there is no page "${pageSlug}"`);
-      return;
-    }
-    add(
-      'error',
-      'link',
-      where,
-      `${target}: link to the site's own lessons as lesson:<id> (or lesson:<id>/<step>), pages as page:<slug> and its screens in a new tab as tab:<screen>, so the link works in every fork and language`,
-    );
   };
 
   // "Explain it simply": the drawing exists (a diagram is drawn from its parts), its description and
@@ -2850,8 +2879,10 @@ export function checkAcrossLanguages(
         );
       }
       if (mine.notes !== theirs.notes) {
+        // A warning stands only where a step can cost money, an account or a code (docs/LESSONS.md): one lost is an error.
+        const lost = Boolean(step.warning) !== Boolean((ref.lesson.steps[i] as Step).warning);
         add(
-          'warning',
+          lost ? 'error' : 'warning',
           `step ${i + 1} has ${mine.notes}, but ${ref.lang} has ${theirs.notes}: translate tips and warnings, do not add or drop them`,
         );
       }
