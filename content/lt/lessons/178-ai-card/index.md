@@ -69,30 +69,26 @@ steps:
     only: [android, iphone]
     sensitive: true
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      „ChatGPT“ prašo prisijungti? Prisijunkite ir įklijuokite dar kartą. Kurti gali kelias minutes.
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
+    text: Teko prisijungti prie „ChatGPT“? Įklijuokite vėl.
+    there: Palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
     prompt: 'Sukurk paveikslėlį gimtadienio atvirukui: lauko gėlių puokštė baltame ąsotyje, akvarelė, be jokių žodžių.'
-    detour: {lesson: 16-chatgpt, label: Neturite „ChatGPT“ paskyros?}
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Rašo, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. Bandykite vėliau – dažnai „ChatGPT“ parašo, kada. Mokėti nereikia.
+    tip: Paveikslėlio gali tekti palaukti kelias minutes. Rašo, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. Bandykite vėliau – dažnai „ChatGPT“ parašo, kada. Mokėti nereikia.
   - title: Paprašykite paveikslėlio
     kind: do
     only: [windows, mac, chromebook]
     sensitive: true
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      „ChatGPT“ prašo prisijungti? Prisijunkite ir įklijuokite dar kartą. Kurti gali kelias minutes.
-    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.
+    text: Teko prisijungti prie „ChatGPT“? Įklijuokite vėl.
+    there: Spustelėkite laukelį, spauskite Ctrl ir V („Mac“ – Cmd ir V), tada Enter.
     prompt: 'Sukurk paveikslėlį gimtadienio atvirukui: lauko gėlių puokštė baltame ąsotyje, akvarelė, be jokių žodžių.'
-    detour: {lesson: 16-chatgpt, label: Neturite „ChatGPT“ paskyros?}
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas.'
-    tip: Rašo, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. Bandykite vėliau – dažnai „ChatGPT“ parašo, kada. Mokėti nereikia.
+    tip: Paveikslėlio gali tekti palaukti kelias minutes. Rašo, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. Bandykite vėliau – dažnai „ChatGPT“ parašo, kada. Mokėti nereikia.
   - title: Išsaugokite paveikslėlį
     kind: do
     only: [android]

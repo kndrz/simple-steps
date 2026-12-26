@@ -31,7 +31,7 @@
 id: 178-ai-card
 status: published
 unverified: "nobody signed in or asked for a picture: the steps come from OpenAI's, Google's and Apple's help pages; not seen on a real screen: whether ChatGPT asks for an account, whether the text stays in the box after signing in, where the save line sits in the menu, and its words in Safari on a phone"
-translatedFrom: {lang: lt, source: "051b1710e754", practice: "b8b43a2f7b72"}
+translatedFrom: {lang: lt, source: "88a5dbcf8dfa", practice: "b8b43a2f7b72"}
 order: 418
 group: talk
 reviewed: 2026-12-26
@@ -71,30 +71,26 @@ steps:
     only: [android, iphone]
     sensitive: true
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      ChatGPT asks you to sign in? Do so and paste again. The picture can take a few minutes.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    text: Had to sign in to ChatGPT? Paste again.
+    there: Hold your finger on the box, press **Paste**, then the arrow.
     prompt: 'Create a picture for a birthday card: a bunch of wild flowers in a white jug, watercolour, no words.'
-    detour: {lesson: 16-chatgpt, label: No ChatGPT account?}
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: It says you reached the limit? Free pictures are limited. Try again later; ChatGPT often shows when. You don't need to pay.
+    tip: The picture can take a few minutes. It says you reached the limit? Free pictures are limited. Try again later; ChatGPT often shows when. You don't need to pay.
   - title: Ask for the picture
     kind: do
     only: [windows, mac, chromebook]
     sensitive: true
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      ChatGPT asks you to sign in? Do so and paste again. The picture can take a few minutes.
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then Enter.
+    text: Had to sign in to ChatGPT? Paste again.
+    there: Click the box, press Ctrl and V (on a Mac, Cmd and V), then Enter.
     prompt: 'Create a picture for a birthday card: a bunch of wild flowers in a white jug, watercolour, no words.'
-    detour: {lesson: 16-chatgpt, label: No ChatGPT account?}
     image:
       src: media/shared/chatgpt/type.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. The text box has grown and holds a few lines of writing. The box is ringed.'
-    tip: It says you reached the limit? Free pictures are limited. Try again later; ChatGPT often shows when. You don't need to pay.
+    tip: The picture can take a few minutes. It says you reached the limit? Free pictures are limited. Try again later; ChatGPT often shows when. You don't need to pay.
   - title: Save the picture
     kind: do
     only: [android]
