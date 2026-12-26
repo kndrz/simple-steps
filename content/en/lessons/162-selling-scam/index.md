@@ -4,7 +4,7 @@ status: published
 order: 402
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "32da496f14af", practice: "3598fdbf9cbf"}
+translatedFrom: {lang: lt, source: "59ae5383e83e", practice: "3598fdbf9cbf"}
 title: Selling online? A “link to receive your money” is a scam
 summary: A buyer sends a link where you type your card details to get paid? It's scammers. You never need your card number to receive money.
 minutes: 3
@@ -45,7 +45,7 @@ steps:
     image:
       src: media/shared/sell-scam/card-back.svg
       alt: 'The back of a card. 1: the line with a phone sign and a number, outlined.'
-    tip: No number on the card? It's on the bank's website and in its app.
+    tip: No number on the card? It's on the bank's website and in its app. The “bank” calls and the saved name shows on the screen? Still hang up and call this number yourself.
   - title: Already typed in your card details?
     kind: read
     text: |

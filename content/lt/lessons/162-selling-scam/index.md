@@ -54,7 +54,7 @@ steps:
     image:
       src: media/shared/sell-scam/card-back.svg
       alt: 'Kortelės nugarėlė. 1 – apibrėžta eilutė su telefono ženklu ir numeriu.'
-    tip: Numerio ant kortelės nėra? Jis yra banko svetainėje ir programėlėje.
+    tip: Numerio ant kortelės nėra? Jis yra banko svetainėje ir programėlėje. Skambina „bankas“, ir ekrane rodomas išsaugotas vardas? Vis tiek padėkite ragelį ir paskambinkite šiuo numeriu patys.
   - title: Jau įvedėte kortelės duomenis?
     kind: read
     text: |
