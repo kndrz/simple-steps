@@ -4,9 +4,13 @@
  * screen, open the AI app and add the picture, then copy the ready question that names the lesson
  * and the step, paste it and send. Then a person: send this step to a family member, or print the
  * whole lesson.
- * The picture goes into the AI app before the question is copied: on a computer the screenshot
- * keys put the picture on the clipboard, and copying the question first would replace it
- * (walkthrough round 1, lessons 25, 26 and 28; lesson 28 teaches the same order).
+ * The picture goes into the AI app before the question is pasted (lesson 28 teaches the same order).
+ * On a computer it also goes in before the question is copied: the screenshot keys put the picture
+ * on the clipboard, and copying the question first would replace it (walkthrough round 1, lessons
+ * 25, 26 and 28). A phone (an iPad too) keeps its screenshot in the photos, so there the question is
+ * copied first, before the AI app opens, and the learner need not come back from the app for it
+ * (walkthrough round 21). src/scripts/open-link.ts shows the order that fits; without JavaScript,
+ * the computer's, which works on either.
  * A step whose screen holds a secret (`sensitive:`, src/lib/stuck.ts: a password, a PIN, a bank's
  * confirmation) never says to photograph it for an AI app: a line says why, and a person comes
  * first (walkthrough round 1, lessons 03 and 29).
@@ -121,6 +125,14 @@ const noShot = ai?.lesson === from.slug;
           </p>
           {how && <DetourKey detour={{ lesson: how, label: t('help.shotHow') }} from={from} position={position} title={title} lang={lang} />}
         </li>
+        {/* A phone (an iPad too) copies the question before the AI app opens, so the learner need not come
+            back from the app for it (walkthrough round 21); a computer copies it after adding the screenshot,
+            which waits on the clipboard that copying would replace. Without JavaScript: the computer's order,
+            which works on either (src/scripts/open-link.ts). */}
+        <li data-help-order="phone" hidden>
+          <p>{t('help.askFirst')}</p>
+          <PromptCopy text={ask} lang={lang} textLang={lang} id="prompt-help-first" />
+        </li>
         <li>
           <p>{t('help.openAi', { name: ai.name })}</p>
           <p class="help-add-how" data-way-back data-short data-in-hand>
@@ -130,7 +142,7 @@ const noShot = ai?.lesson === from.slug;
             {t('help.openKey', { name: ai.name })}<ExternalLink class="icon" /><span class="visually-hidden"> {t('open.newTab')}</span>
           </a>
         </li>
-        <li>
+        <li data-help-order="computer">
           <p>{t('help.ask')}</p>
           <PromptCopy text={ask} lang={lang} textLang={lang} id="prompt-help" />
         </li>

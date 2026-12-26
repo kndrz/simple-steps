@@ -331,6 +331,7 @@
     "close": "Back to the step",
     "shot": "Take a screenshot where you got stuck.",
     "shotHow": "How do I take a screenshot?",
+    "askFirst": "Come back to this lesson and copy this question.",
     "ask": "Come back to this lesson's tab and copy this question.",
     "openAi": "Open {name} and add the screenshot.",
     "send": "In {name}, paste the question next to the screenshot and send it.",

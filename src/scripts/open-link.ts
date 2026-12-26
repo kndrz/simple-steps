@@ -108,6 +108,12 @@ export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay =
   for (const route of root.querySelectorAll<HTMLElement>('[data-help-way]')) {
     route.hidden = (route.dataset.helpWay === 'words') !== (path === 'computer');
   }
+  // Its screenshot route: a phone (an iPad too) copies the ready question before the AI app opens, so
+  // the learner need not come back from the app for it; a computer copies it after adding the
+  // screenshot from the clipboard, which copying would replace (walkthrough round 21).
+  for (const item of root.querySelectorAll<HTMLElement>('[data-help-order]')) {
+    item.hidden = (item.dataset.helpOrder === 'phone') !== (path !== 'computer');
+  }
   // Its "In this step" with nothing left in sight (no tip, the way back a phone's): out of sight,
   // with the "Still not clear?" after it, which would follow nothing (review of PR 210).
   for (const step of root.querySelectorAll<HTMLElement>('.help-step')) {
