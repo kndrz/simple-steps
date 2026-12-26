@@ -59,7 +59,7 @@ steps:
     only: [windows]
     away: none
     field: Parašykite čia
-    text: Laikykite nuspaudę „Windows“ klavišą (1) ir spauskite tarpą (2), kol rasite lietuvių. Parašykite ą.
+    text: Laikykite nuspaudę „Windows“ klavišą (1) ir spauskite tarpą (2), kol rasite lietuvių. Parašykite ą – ji ant klavišo 1.
     image:
       src: media/shared/keyboard/own-letters-windows.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas su „Windows“ ženklu. 2 – apibrėžtas tarpo klavišas.'
@@ -69,7 +69,7 @@ steps:
     only: [mac]
     away: none
     field: Parašykite čia
-    text: Laikykite nuspaudę Control (1) ir paspauskite tarpą (2) – įsijungs kita klaviatūra. Parašykite ą.
+    text: Laikykite nuspaudę Control (1) ir paspauskite tarpą (2) – įsijungs kita klaviatūra. Parašykite ą – ji ant klavišo 1.
     image:
       src: media/shared/keyboard/own-letters-mac.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje, antras iš kairės, apibrėžtas klavišas su stogeliu. 2 – apibrėžtas tarpo klavišas.'
@@ -79,7 +79,7 @@ steps:
     only: [chromebook]
     away: none
     field: Parašykite čia
-    text: Laikykite nuspaudę Ctrl (1) ir paspauskite tarpą (2) – įsijungs kita klaviatūra. Parašykite ą.
+    text: Laikykite nuspaudę Ctrl (1) ir paspauskite tarpą (2) – įsijungs kita klaviatūra. Parašykite ą – ji ant klavišo 1.
     image:
       src: media/shared/keyboard/own-letters-chromebook.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje, pačioje kairėje, apibrėžtas klavišas. 2 – apibrėžtas tarpo klavišas.'

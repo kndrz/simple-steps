@@ -36,22 +36,22 @@ teaches: [hide-window]
 skills: {hide-window: Paslėpti langą ir jį susigrąžinti}
 platforms: [windows, mac, chromebook]
 short:
-  - Brūkšnelis lango viršuje dešinėje („Mac“ – vidurinis, geltonas taškas kairėje) paslepia langą. Kryželis („Mac“ – raudonas taškas) jį uždaro.
+  - "„Windows“ ir „Chromebook“ – langą paslepia brūkšnelis jo viršuje dešinėje, uždaro kryželis. Pereiti į kitą langą: laikydami nuspaustą Alt, paspauskite Tab."
+  - "„Mac“ – langą paslepia geltonas taškas jo viršuje kairėje, uždaro raudonas. Pereiti į kitą programą: laikydami nuspaustą Command, paspauskite Tab."
   - Paslėptas langas laukia apatinėje juostoje. Spustelėkite jo piktogramą, ir jis grįš.
-  - Laikydami nuspaustą Alt, paspauskite Tab („Mac“ – Command ir Tab), ir būsite kitame lange.
 steps:
-  - title: Kuris mygtukas paslepia langą?
+  - title: Paslėpti ar uždaryti?
     kind: read
-    text: Lango viršuje – trys mygtukai („Mac“ – trys taškai). Kuris paslepia langą, bet jo neuždaro?
+    text: Langas dabar trukdo, bet netrukus jo vėl reikės. Ką su juo darote?
     compare:
-      - text: Brūkšnelis („Mac“ – geltonas taškas)
-        why: Tinka. Langas pasislėps apatinėje juostoje ir ten lauks.
+      - text: Paslepiu – jis palauks apatinėje juostoje
+        why: Tinka. Paslėptas langas lieka atidarytas, tik jo nematyti.
         good: true
-      - text: Kvadratėlis („Mac“ – žalias taškas)
-        why: Jis išskleidžia langą per visą ekraną.
+      - text: Uždarau ir vėliau atidarysiu iš naujo
+        why: Galima, bet tai, ką rašėte ar skaitėte, gali dingti.
         good: false
-      - text: Kryželis („Mac“ – raudonas taškas)
-        why: Jis uždaro langą, o ne paslepia.
+      - text: Išskleidžiu per visą ekraną
+        why: Tada jis užstos dar daugiau.
         good: false
   - title: Paslėpkite šį langą ir susigrąžinkite
     kind: do
@@ -61,7 +61,7 @@ steps:
     image:
       src: media/shared/window/window-hide.svg
       alt: 'Ekranas su langu ir apatine juosta. 1 – lango viršuje dešinėje apibrėžtas brūkšnelis. 2 – apatinėje juostoje apibrėžta pirmoji piktograma, gaublys; virš jo rodyklė žemyn.'
-    tip: Mygtukų viršuje nėra? Naršyklė užima visą ekraną – paspauskite F11 („Chromebook“ – viso ekrano klavišą viršutinėje eilėje).
+    tip: Mygtukų viršuje nėra? Naršyklė užima visą ekraną – paspauskite F11 („Chromebook“ – viso ekrano klavišą viršutinėje eilėje). F11 neveikia? Laikydami nuspaustą Fn, paspauskite F11.
   - title: Paslėpkite šį langą ir susigrąžinkite
     kind: do
     only: [mac]
@@ -84,10 +84,10 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Apatinėje juostoje, pačioje kairėje, spustelėkite šypsenėlę – „Finder“ (1). Atsidarys aplankų langas. Laikydami nuspaustą Command, paspauskite Tab (2) – grįšite į pamoką. Aplankų langą vėliau uždarykite raudonu tašku.
+    text: Apatinėje juostoje, pačioje kairėje, spustelėkite šypsenėlę – „Finder“ (1). Atsidarys aplankų langas. Laikydami nuspaustą Command (2), paspauskite Tab (3) – grįšite į pamoką. Aplankų langą vėliau uždarykite raudonu tašku.
     image:
       src: media/shared/window/window-switch-mac.svg
-      alt: 'Klaviatūra ir ekranas. 1 – ekrano apatinėje juostoje apibrėžta pirmoji piktograma, šypsenėlė. 2 – apibrėžti du klavišai: su kilpų ženklu apatinėje eilėje ir su rodykle į brūkšnį antroje eilėje.'
+      alt: 'Klaviatūra ir ekranas. 1 – ekrano juostoje apibrėžta pirmoji piktograma, šypsenėlė. 2 – apibrėžtas klavišas su kilpų ženklu apatinėje eilėje. 3 – klavišas su rodykle į brūkšnį antroje eilėje.'
     tip: Programų daugiau? Laikydami nuspaustą Command, spauskite Tab, kol bus pažymėta reikiama, tada paleiskite.
 ---
 Langas vis tiek dingo? Laikydami nuspaustą Alt, spauskite Tab, kol jį rasite („Mac“ – Command ir Tab). Netyčia uždarėte naršyklės skirtuką? [Grąžinkite jį](lesson:103-reopen-tab).

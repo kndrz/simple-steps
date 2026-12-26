@@ -27,11 +27,13 @@ short:
   - Pliusas šalia skirtukų lango viršuje atidaro naują skirtuką.
   - Spustelėkite skirtuką, ir būsite tame puslapyje.
   - Kryželis ant skirtuko uždaro tik jį.
-  - Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite T, ir atsiras naujas skirtukas. W jį uždarys.
+  - Greičiau – laikydami nuspaustą Ctrl („Mac“ – Command), paspauskite T, ir atsiras naujas skirtukas. W jį uždarys.
 steps:
   - title: Kaip pažiūrėti kitą puslapį?
     kind: read
     text: |
+      Skirtukas – tai užrašas lango viršuje su puslapio pavadinimu. Kiekvienas skirtukas – atskiras puslapis.
+
       Norite pažiūrėti orus, bet neprarasti šios pamokos.
     compare:
       - text: Parašyti orų adresą šiame skirtuke
@@ -50,14 +52,14 @@ steps:
     image:
       src: media/shared/browser/tabs-new.svg
       alt: 'Naršyklės langas su dviem skirtukais. 1 – dešinėje nuo antrojo, naujo skirtuko apibrėžtas pliusas. 2 – apibrėžtas pirmasis skirtukas, su laipteliais.'
-    tip: „Safari“ pliusas – viršuje dešinėje. Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite T.
+    tip: „Safari“ pliusas – viršuje dešinėje. Greičiau – laikydami nuspaustą Ctrl („Mac“ – Command), paspauskite T.
   - title: Uždarykite skirtuką
     kind: do
     away: true
-    text: Spustelėkite orų skirtuką, tada kryželį jo dešinėje (1). Skirtukas užsidarys, o pamoka liks.
+    text: Spustelėkite orų skirtuką, tada kryželį ant jo (1). Skirtukas užsidarys, o pamoka liks.
     image:
       src: media/shared/browser/reopen-close.svg
       alt: 'Naršyklės langas su dviem skirtukais. 1 – antrojo skirtuko, su gaubliu, dešinėje apibrėžtas kryželis.'
-    tip: Kryželio nematote? Užveskite pelę ant skirtuko – jis atsiras. Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite W.
+    tip: Kryželio nematote? Užveskite rodyklę ant skirtuko – jis atsiras („Safari“ – skirtuko kairėje). Greičiau – laikydami nuspaustą Ctrl („Mac“ – Command), paspauskite W.
 ---
 Uždarėte ne tą skirtuką? [Grąžinkite jį](lesson:103-reopen-tab).

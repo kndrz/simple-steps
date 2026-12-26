@@ -35,9 +35,9 @@ skills: {pin-program: Prisegti programą prie apatinės juostos}
 uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
-  - Atidarykite programą ir jos piktogramą apatinėje juostoje spustelėkite dešiniuoju mygtuku („Mac“ – laikydami nuspaustą Control).
-  - „Windows“ pasirinkite **Prisegti prie užduočių juostos**, „Mac“ – Parinktys (**Options**) › Palikti juostoje (**Keep in Dock**).
-  - „Chromebook“ – paieškoje dešiniuoju mygtuku spustelėkite programą ir pasirinkite **Prisegti prie lentynos**.
+  - „Windows“ – atidarykite programą. Apatinėje juostoje dešiniuoju mygtuku spustelėkite jos piktogramą ir pasirinkite **Prisegti prie užduočių juostos**.
+  - „Mac“ – atidarykite programą. Laikydami nuspaustą Control, spustelėkite jos piktogramą apatinėje juostoje ir pasirinkite Parinktys (**Options**) › Palikti juostoje (**Keep in Dock**).
+  - „Chromebook“ – paspauskite klavišą kairėje, virš Shift, ir parašykite programos pavadinimą. Dešiniuoju mygtuku spustelėkite jos piktogramą ir pasirinkite **Prisegti prie lentynos**.
   - Piktograma liks juostoje ir uždarius programą. Spustelėsite ją – programa atsidarys.
 steps:
   - title: Kaip programą rasti greičiausiai?
@@ -82,7 +82,7 @@ steps:
       src: media/shared/window/pin-chromebook.svg
       alt: 'Ekranas su paieškos langeliu ir meniu. 1 – paieškos rezultatuose apibrėžta pirmoji eilutė su skaičiuotuvo piktograma. 2 – meniu apibrėžta antroji eilutė su smeigtuko ženklu.'
       marked: [Prisegti prie lentynos]
-    tip: Jutikliniu pultu dešinysis mygtukas – paspaudimas dviem pirštais. Skaičiuotuvo paieška neranda? Parašykite calculator.
+    tip: Jutikliniu pultu dešinysis mygtukas – paspaudimas dviem pirštais. Skaičiuotuvo paieška neranda? Parašykite calculator. Tokio pasirinkimo nėra? Ištrinkite, ką parašėte, ir dešiniuoju mygtuku spustelėkite skaičiuotuvą tarp visų programų.
   - title: Patikrinkite
     kind: do
     only: [windows, chromebook]
