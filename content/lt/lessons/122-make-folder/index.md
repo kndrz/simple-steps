@@ -73,7 +73,7 @@ steps:
   - title: Perkelkite failą
     kind: do
     away: true
-    text: Užveskite pelę ant failo, nuspauskite ir laikydami nutempkite jį ant aplanko (1). Paleiskite – failas bus aplanke. Be pelės? Kilimėlį nuspauskite vienu pirštu ir laikykite, o kitu pirštu tempkite.
+    text: Užveskite pelę ant failo, nuspauskite ir laikydami nutempkite jį ant aplanko (1). Paleiskite – failas bus aplanke. Be pelės? Jutiklinį pultą nuspauskite vienu pirštu ir laikykite, o kitu pirštu tempkite.
     image:
       src: media/shared/folder/folder-drag.svg
       alt: 'Failų langas. Rodyklė rodo, kaip failas tempiamas į geltoną aplanką. 1 – apibrėžtas aplankas.'
