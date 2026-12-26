@@ -4,8 +4,8 @@ status: published
 order: 353
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "7067375e1f29", practice: "f6134c9eb84a"}
-unverified: "No one has seen the Lithuanian names of the iPhone voice recorder app or Pixel's Recorder; the text shows the sign"
+translatedFrom: {lang: lt, source: "121767f78d98", practice: "69b53107294f"}
+unverified: "The record and stop buttons are described from the help pages; no one has seen them on a real screen"
 title: Record your voice on your phone
 summary: A doctor's advice, a recipe or a meeting? Record it on your phone and listen when you need it.
 minutes: 3
@@ -15,9 +15,9 @@ teaches: [voice-note]
 skills: {voice-note: Record your voice on a phone}
 platforms: [android, iphone]
 short:
-  - Open the voice recorder app. It's already on the phone.
+  - Open Voice Recorder (Samsung), Recorder (Pixel) or Voice Memos (iPhone).
   - Press the round red button and talk.
-  - When you're done, press the square. Android also asks you to save.
+  - When you're done, press the stop button. Android also asks you to save.
   - Find the recording in the list, press the triangle and listen.
 steps:
   - title: The doctor explains how to take your medicine
@@ -38,16 +38,16 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open the voice recorder (Samsung's Voice Recorder or Pixel's Recorder). Press the round red button (1) and say a few words. Press the square (2) and confirm to save.
+    text: Open Voice Recorder (Samsung) or Recorder (Pixel). Press the round red button (1) and say a few words. Press the stop button (2) and save.
     image:
       src: media/shared/recorder/rec-android.svg
       alt: 'Two phone screens. 1: the round red button outlined on the left. 2: on the right, where the time counts and a sound wave shows, the button with a red square outlined.'
-    tip: Can't find the app? In the app list, search for “recorder”.
+    tip: On a Pixel, the stop button is a pause sign (two bars). Can't find the app? In the app list, search for “recorder”.
   - title: Record a few words
     kind: do
     only: [iphone]
     away: true
-    text: Open the voice recorder app (a red sound wave on black). Press the round red button (1) and say a few words. Press the red square (2). The recording saves by itself.
+    text: Open Voice Memos (a red sound wave on black). Press the round red button (1) and say a few words. Press the red square (2). The recording saves by itself.
     image:
       src: media/shared/recorder/rec-iphone.svg
       alt: 'Two phone screens. 1: the round red button outlined on the left. 2: on the right, where the time counts and a sound wave shows, the button with a red square outlined.'
@@ -59,6 +59,6 @@ steps:
     image:
       src: media/shared/recorder/rec-listen.svg
       alt: 'A list of recordings on a phone screen, the top one chosen. 1: the button with a triangle at the bottom, outlined.'
-    tip: You can send a recording like a photo, with the share sign.
+    tip: You can send a recording to someone with the share sign, just like a photo.
 ---
 Recording someone else? Ask them first. It's polite, and in some places the law requires it.

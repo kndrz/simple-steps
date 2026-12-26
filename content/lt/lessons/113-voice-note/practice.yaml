@@ -15,16 +15,16 @@ check:
       - text: Dar nepaspaudžiau raudono mygtuko.
         right: true
         why: Įrašas prasideda tik jį paspaudus.
-      - text: Telefono atmintis pilna.
+      - text: Telefono atmintis jau visiškai pilna.
         why: Gal ir taip, bet pirmiausia paspauskite raudoną mygtuką.
-      - text: Kalbu per tyliai.
+      - text: Kalbu per tyliai, telefonas negirdi.
         why: Tylų balsą telefonas irgi įrašo. Paspauskite raudoną mygtuką.
-  - question: Kur rasite vakar įrašytą patarimą?
+  - question: Kur ieškosiu vakar įrašyto patarimo?
     answers:
-      - text: Diktofono programos sąraše.
+      - text: Įrašų programos sąraše.
         right: true
         why: Ten saugomi visi įrašai.
-      - text: Nuotraukų galerijoje.
-        why: Ne. Balso įrašai lieka diktofono programoje.
+      - text: Nuotraukų galerijoje, prie vaizdo įrašų.
+        why: Ne. Balso įrašai lieka įrašų programoje.
       - text: Žinučių programoje.
         why: Ne, nebent jį kam nors nusiuntėte.

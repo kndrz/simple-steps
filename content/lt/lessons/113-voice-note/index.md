@@ -5,17 +5,17 @@
 # Faktai (skaityta 2026-12-26):
 # - „Samsung“: programa „Diktofonas“, „Įrašyti“, „Sustabdyti“, tada „Išsaugoti“ (samsung.com/lt pagalba
 #   „Kaip įrašyti balso įrašus „Samsung“ telefone?“).
-# - „Pixel“: programa „Recorder“, raudonas mygtukas, tada išsaugoti (Google Pixel pagalba).
-# - „iPhone“: programa „Voice Memos“ (raudona garso banga juodame fone), raudonas mygtukas, raudonas kvadratėlis;
-#   įrašas išsisaugo pats (Apple iPhone naudotojo vadovas, Voice Memos). Lietuviško pavadinimo niekas nematė, todėl
-#   tekstas rodo ženklą.
+# - „Pixel“: programa „Garso įrašytuvas“, „Įrašyti“, baigus „Pristabdyti“ (pauzės ženklas), tada išsaugoti
+#   (Google Pixel pagalba 16267367 hl=lt).
+# - „iPhone“: programa „Balso pastabos“ (raudona garso banga juodame fone), raudonas mygtukas, raudonas kvadratėlis;
+#   įrašas išsisaugo pats (Apple lt „Įrašykite garsą „iPhone“ programoje „Balso pastabos““, iph4d2a39a3b).
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/recorder/).
 id: 113-voice-note
 status: published
 order: 353
 group: device
 reviewed: 2026-12-26
-unverified: "iPhone diktofono programos ir „Pixel“ „Recorder“ lietuviškų pavadinimų niekas nematė; tekstas rodo ženklą"
+unverified: "Įrašymo ir sustabdymo mygtukai aprašyti iš pagalbos puslapių, tikrame ekrane jų niekas nematė"
 title: Įrašykite balsą telefonu
 summary: Gydytojo patarimas, receptas ar susitikimas? Įrašykite telefonu ir išklausykite, kai reikės.
 minutes: 3
@@ -25,9 +25,9 @@ teaches: [voice-note]
 skills: {voice-note: Įrašyti balsą telefonu}
 platforms: [android, iphone]
 short:
-  - Atidarykite diktofono programą – ji yra telefone.
+  - Atidarykite „Diktofonas“ („Samsung“), „Garso įrašytuvas“ („Pixel“) ar „Balso pastabos“ („iPhone“).
   - Paspauskite raudoną apskritą mygtuką ir kalbėkite.
-  - Baigę paspauskite kvadratėlį. „Android“ dar paprašys išsaugoti.
+  - Baigę paspauskite sustabdymo mygtuką. „Android“ dar paprašys išsaugoti.
   - Įrašą rasite sąraše – paspauskite trikampį ir klausykitės.
 steps:
   - title: Gydytojas pasakoja, kaip gerti vaistus
@@ -48,20 +48,20 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite diktofoną („Samsung“ – „Diktofonas“, „Pixel“ – įrašymo programa „Recorder“). Paspauskite raudoną apskritą mygtuką (1) ir pasakykite kelis žodžius. Paspauskite kvadratėlį (2) ir patvirtinkite, kad išsaugotumėte.
+    text: Atidarykite „Diktofonas“ („Samsung“) arba „Garso įrašytuvas“ („Pixel“). Paspauskite raudoną apskritą mygtuką (1) ir pasakykite kelis žodžius. Paspauskite sustabdymo mygtuką (2) ir išsaugokite.
     image:
       src: media/shared/recorder/rec-android.svg
       alt: 'Du telefono ekranai. 1 – kairiajame apibrėžtas raudonas apskritas mygtukas. 2 – dešiniajame, kur skaičiuojamas laikas ir matyti garso banga, apibrėžtas mygtukas su raudonu kvadratėliu.'
-    tip: Neradote programos? Programų sąraše paieškoje įrašykite „diktofonas“ arba „recorder“.
+    tip: „Pixel“ sustabdymo mygtukas – pauzės ženklas (dvi juostelės). Neradote programos? Programų sąraše ieškokite „diktofonas“ arba „įrašytuvas“.
   - title: Įrašykite kelis žodžius
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite diktofono programą (raudona garso banga juodame fone). Paspauskite raudoną apskritą mygtuką (1) ir pasakykite kelis žodžius. Paspauskite raudoną kvadratėlį (2) – įrašas išsisaugos pats.
+    text: Atidarykite „Balso pastabos“ (raudona garso banga juodame fone). Paspauskite raudoną apskritą mygtuką (1) ir pasakykite kelis žodžius. Paspauskite raudoną kvadratėlį (2) – įrašas išsisaugos pats.
     image:
       src: media/shared/recorder/rec-iphone.svg
       alt: 'Du telefono ekranai. 1 – kairiajame apibrėžtas raudonas apskritas mygtukas. 2 – dešiniajame, kur skaičiuojamas laikas ir matyti garso banga, apibrėžtas mygtukas su raudonu kvadratėliu.'
-    tip: Neradote programos? Perbraukite pirštu žemyn per pradžios ekrano vidurį ir įrašykite „diktofonas“ arba „voice memos“.
+    tip: Neradote programos? Perbraukite pirštu žemyn per pradžios ekrano vidurį ir įrašykite „balso pastabos“.
   - title: Paklausykite, ką įrašėte
     kind: do
     away: true
@@ -69,6 +69,6 @@ steps:
     image:
       src: media/shared/recorder/rec-listen.svg
       alt: 'Telefono ekrane įrašų sąrašas, viršutinis įrašas pažymėtas. 1 – apačioje apibrėžtas mygtukas su trikampiu.'
-    tip: Įrašą galite nusiųsti kaip nuotrauką – per bendrinimo ženklą.
+    tip: Įrašą galite nusiųsti kitam per bendrinimo ženklą, kaip ir nuotrauką.
 ---
 Įrašote kitą žmogų? Pirmiausia jo paklauskite – taip mandagu, o kai kur to reikalauja ir įstatymas.

@@ -15,16 +15,16 @@ check:
       - text: I haven't pressed the red button.
         right: true
         why: Recording only starts once you press it.
-      - text: The phone's storage is full.
+      - text: The phone's storage is completely full.
         why: Maybe, but press the red button first.
-      - text: I'm talking too quietly.
+      - text: I'm talking too quietly for the phone.
         why: The phone records quiet voices too. Press the red button.
-  - question: Where do you find the advice you recorded yesterday?
+  - question: Where do I look for the advice I recorded yesterday?
     answers:
-      - text: In the recorder app's list.
+      - text: In the recording app's list.
         right: true
         why: All recordings are kept there.
-      - text: In the photo gallery.
-        why: No. Voice recordings stay in the recorder app.
+      - text: In the photo gallery, with the videos.
+        why: No. Voice recordings stay in the recording app.
       - text: In the messages app.
         why: No, unless you sent it to someone.
