@@ -29,7 +29,7 @@ short:
   - Atidarykite „Telefonas“, tada klaviatūrą su skaičiais.
   - Palaikykite 1 – telefonas paskambins į balso paštą.
   - Klausykite. Balsas pasakys, kurį skaičių spausti.
-  - „Telia“ žinutę atsiunčia MMS ar el. laišku – atidarykite ir paspauskite įrašą. Arba paskambinkite – „Bitė“ 1511, „Tele2“ 1522.
+  - „Telia“ žinutę atsiunčia MMS ar el. laišku – atidarykite ir paspauskite įrašą. „Bitė“ klientai skambina 1511, „Tele2“ – 1522.
 country:
   short 5: how this country's operators deliver voicemail, and their voicemail numbers
   step 2 tip: where this country's operators give the voicemail number, or that the message comes by MMS or email
