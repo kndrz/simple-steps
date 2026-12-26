@@ -13,11 +13,11 @@
 # A fork: take the words from your country's Google help page and iOS strings (applelocalization.com), and the word
 # to type in the Android search from your language's name of Screen timeout.
 # Pictures: drawings without words, shared by every language (media/shared/screen/): Android Settings with the
-# search outlined and a result with a timer sign; a list of times with 5 chosen; iPhone Settings with the sun line,
+# search outlined and a result with a timer sign; a list of times (0:15 … 30:00) with 5:00 chosen; iPhone Settings with the sun line,
 # and the display page with the line under the brightness slider; a list of times with a tick beside 5; for
 # question 2, the same display page with a grey line and 30, and a yellow battery.
 id: 91-screen-timeout
-translatedFrom: {lang: lt, source: "323be7fa1639", practice: "83183b9c6b4f"}
+translatedFrom: {lang: lt, source: "546b0852d1e4", practice: "83183b9c6b4f"}
 status: published
 order: 323
 group: device
@@ -69,7 +69,7 @@ steps:
     text: Choose 5 minutes (1). From now on the screen stays on for 5 minutes after your last touch.
     image:
       src: media/shared/screen/timeout-pick-android.svg
-      alt: 'A phone with a list of times: 15, 30, 1, 2, 5, 10, 30. 1: the line with the number 5 and a filled circle is outlined.'
+      alt: 'A phone with a list of times: 0:15, 0:30, 1:00, 2:00, 5:00, 10:00, 30:00, and part of the list enlarged beside it. 1: the line with 5:00 and a filled circle is outlined.'
     tip: A Pixel phone also has “Screen attention”. The screen stays on while you look at it.
   - title: Open Auto-Lock
     kind: do

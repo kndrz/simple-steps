@@ -11,8 +11,8 @@
 # - Kompiuteris jungiasi kaip prie bet kurio „Wi-Fi“; naudojami plano duomenys.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/hotspot/): paieška ir eilutė su grandinės
 # ženklu („Android“) ar žalia eilutė su grandinės ženklu („iPhone“), tada jungiklis, tinklo pavadinimas ir slaptažodis;
-# nešiojamasis kompiuteris su „Wi-Fi“ ženklu apačioje dešinėje, tinklų sąrašu ir slaptažodžio laukeliu; išjungtas
-# jungiklis. Jokių žodžių, tekstas – juostos.
+# nešiojamasis kompiuteris ir padidintas jo kampas: „Wi-Fi“ ženklas apačioje dešinėje, „Wi-Fi“ mygtukas su rodykle ›,
+# tinklų sąrašas ir slaptažodžio laukelis; jungiklis, kurį reikia išjungti. Jokių žodžių, tekstas – juostos.
 id: 85-hotspot
 status: published
 order: 313
@@ -42,7 +42,7 @@ steps:
     text: Nustatymuose ieškokite „prieigos taškas“ („Samsung“ telefone – „saitvietė“) ir atidarykite eilutę (1). Įjunkite jungiklį (2). Žemiau matysite tinklo pavadinimą ir slaptažodį (3).
     image:
       src: media/shared/hotspot/hotspot-on-android.svg
-      alt: 'Du telefonai. 1 – po paieška apibrėžta eilutė su grandinės ženklu. 2 – kitame puslapyje apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžtos dvi eilutės: tinklo pavadinimas ir slaptažodis.'
+      alt: 'Telefonas, rodyklė ir padidintas kitas puslapis. 1 – po paieška apibrėžta eilutė su grandinės ženklu. 2 – apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžti tinklo pavadinimas ir slaptažodis.'
     tip: Daugelyje telefonų eilutė vadinasi „„Wi-Fi“ viešosios interneto prieigos taškas“. „Samsung“ telefone kelias – „Ryšiai“ › „Mobilioji saitvietė ir siejimas“ › „Mobilioji saitavietė“.
   - title: Įjunkite saitavietę
     kind: do
@@ -51,14 +51,14 @@ steps:
     text: Nustatymuose paspauskite žalią eilutę su grandinės ženklu (1). Įjunkite jungiklį (2). Žemiau matysite slaptažodį (3). Tinklas vadinasi taip pat kaip telefonas.
     image:
       src: media/shared/hotspot/hotspot-on-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta žalia eilutė su grandinės ženklu. 2 – kitame puslapyje apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžtos dvi eilutės.'
+      alt: '„iPhone“, rodyklė ir padidintas kitas puslapis. 1 – nustatymuose apibrėžta žalia eilutė su grandinės ženklu. 2 – apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžtos dvi eilutės.'
     tip: Eilutė vadinasi „Asmeninis interneto prieigos taškas“. Nėra? Ieškokite skiltyje „Mobilusis ryšys“. Telefonas anglų kalba? „Personal Hotspot“. „iPad“ planšetė be SIM kortelės internetu dalytis negali.
   - title: Prijunkite kompiuterį
     kind: do
     text: Kompiuteryje apačioje dešinėje paspauskite „Wi-Fi“ ženklą (1), tada rodyklę › šalia „Wi-Fi“. Pasirinkite telefono tinklą (2), paspauskite „Prisijungti“ ir įrašykite slaptažodį iš telefono (3).
     image:
       src: media/shared/hotspot/hotspot-laptop.svg
-      alt: 'Nešiojamasis kompiuteris. 1 – apačioje dešinėje apibrėžtas „Wi-Fi“ ženklas. 2 – sąraše apibrėžtas pirmasis tinklas. 3 – apačioje apibrėžtas slaptažodžio laukelis.'
+      alt: 'Kompiuteris ir padidintas ekrano kampas. 1 – dešinėje apačioje apibrėžtas „Wi-Fi“ ženklas. Nuo mygtuko › – rodyklė į tinklus. 2 – apibrėžtas pirmas tinklas. 3 – apibrėžtas slaptažodžio laukelis.'
     tip: „Mac“ kompiuteryje „Wi-Fi“ ženklas yra viršuje dešinėje. „iPhone“ telefone, kol kompiuteris prisijungs, laikykite atidarytą saitavietės puslapį.
   - title: Išjunkite baigę
     kind: do
@@ -66,7 +66,7 @@ steps:
     text: Baigę telefone išjunkite tą patį jungiklį (1).
     image:
       src: media/shared/hotspot/hotspot-off.svg
-      alt: 'Telefonas. 1 – apibrėžtas išjungtas pilkas jungiklis.'
+      alt: 'Telefonas, šalia – padidinta jo viršutinė dalis. 1 – apibrėžtas įjungtas žalias jungiklis.'
     warning: Kompiuteris per valandą gali suvartoti daug duomenų – vaizdo įrašai ir atnaujinimai greitai išnaudoja planą.
 ---
 Telefonas tampa mažu „Wi-Fi“ tašku. Kompiuteris prie jo prisijungia taip pat, kaip prie namų „Wi-Fi“.

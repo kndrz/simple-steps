@@ -10,11 +10,12 @@
 # A fork: take the words from your country's Samsung and Apple help pages.
 # Pictures: drawings without words, shared by every language (media/shared/hotspot/): a search and a line with a chain
 # sign (Android) or a green line with a chain sign (iPhone), then the switch, the network name and the password; a
-# laptop with the Wi-Fi sign at the bottom right, the list of networks and a password box; the switch turned off. No
+# laptop and its corner enlarged: the Wi-Fi sign at the bottom right, the Wi-Fi key with its ›, the list of networks
+# and a password box; the switch to turn off. No
 # words, every text is a bar.
 id: 85-hotspot
 status: published
-translatedFrom: {lang: lt, source: "e1aec2c0a1b2", practice: "87df4e0c46bd"}
+translatedFrom: {lang: lt, source: "44ef80854599", practice: "87df4e0c46bd"}
 order: 313
 group: device
 reviewed: 2026-12-25
@@ -42,7 +43,7 @@ steps:
     text: In Settings, search for “hotspot” and open the line (1). Turn on the switch (2). Below, you see the network name and password (3).
     image:
       src: media/shared/hotspot/hotspot-on-android.svg
-      alt: 'Two phones. 1, under the search, a line with a chain sign, outlined. 2, on the next page, a green switch turned on, outlined. 3, under it, two lines, the network name and the password, outlined.'
+      alt: 'A phone, an arrow and the next page, enlarged. 1, under the search, a line with a chain sign, outlined. 2, a green switch turned on, outlined. 3, under it, the network name and the password, outlined.'
     tip: On a Samsung phone, the way is Connections › Mobile Hotspot and Tethering › Mobile Hotspot.
   - title: Turn on the hotspot
     kind: do
@@ -51,14 +52,14 @@ steps:
     text: In Settings, press the green line with a chain sign (1). Turn on the switch (2). Below, you see the password (3); the network's name is the phone's name.
     image:
       src: media/shared/hotspot/hotspot-on-iphone.svg
-      alt: 'Two iPhones. 1, in Settings, a green line with a chain sign, outlined. 2, on the next page, a green switch turned on, outlined. 3, under it, two lines, outlined.'
+      alt: 'An iPhone, an arrow and the next page, enlarged. 1, in Settings, a green line with a chain sign, outlined. 2, on the next page, a green switch turned on, outlined. 3, under it, two lines, outlined.'
     tip: The line is called “Personal Hotspot”. Not there? Look under “Cellular” or “Mobile Data”. An iPad without a SIM card can't share internet.
   - title: Connect the computer
     kind: do
     text: On the computer, at the bottom right, press the Wi-Fi sign (1), then the › arrow beside Wi-Fi. Choose the phone's network (2), press “Connect” and type the password from the phone (3).
     image:
       src: media/shared/hotspot/hotspot-laptop.svg
-      alt: 'A laptop. 1, at the bottom right, the Wi-Fi sign, outlined. 2, in the list, the first network, outlined. 3, at the bottom, the password box, outlined.'
+      alt: 'A laptop and its screen corner, enlarged. 1, lower right, the Wi-Fi sign, outlined. An arrow from the › of the Wi-Fi key to the networks. 2, the first network, outlined. 3, the password box, outlined.'
     tip: On a Mac, the Wi-Fi sign is at the top right. On an iPhone, keep the hotspot page open until the computer connects.
   - title: Turn it off when done
     kind: do
@@ -66,7 +67,7 @@ steps:
     text: When you're done, turn off the same switch on the phone (1).
     image:
       src: media/shared/hotspot/hotspot-off.svg
-      alt: 'A phone. 1, a grey switch turned off, outlined.'
+      alt: 'A phone and, beside it, its top part enlarged. 1, a green switch turned on, outlined.'
     warning: A computer can use a lot of data in an hour; videos and updates quickly use up the plan.
 ---
 The phone becomes a small Wi-Fi network. The computer joins it just like the Wi-Fi at home.

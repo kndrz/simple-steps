@@ -17,7 +17,7 @@
 # Pictures are drawings without words, shared by every language (media/shared/hours/).
 id: 117-opening-hours
 status: published
-translatedFrom: {lang: lt, source: "9a0668755d6f", practice: "e1909171e999"}
+translatedFrom: {lang: lt, source: "02b405369202", practice: "e1909171e999"}
 order: 357
 group: life
 reviewed: 2026-12-26
@@ -66,7 +66,7 @@ steps:
     text: Open Maps. At the bottom of the screen, press the search box (1) and type “pharmacy”. In the list, press one nearby (2).
     image:
       src: media/shared/hours/hours-search-iphone.svg
-      alt: 'Two phones. 1: the search box at the bottom of the map, outlined. 2: in the list of results, the first place with a red pin, outlined.'
+      alt: 'Two phones. 1: in the panel at the bottom of the map, the search box, outlined. 2: the panel pulled up over the map with the list of results; the first place with a red sign, outlined.'
     tip: No pharmacies found? Type another place, for example “shop”.
   - title: Check the opening hours
     kind: do
@@ -74,7 +74,7 @@ steps:
     text: Under the place's name, a line says whether it's open now (1). Green means open, red closed, orange closing soon. Next to it, you see when it closes or opens. Press that line to see the whole week (2).
     image:
       src: media/shared/hours/hours-card.svg
-      alt: 'Two phones. 1: on the place card, the line under the name, outlined: a green word with the time beside it. 2: in the list that opened, seven lines, outlined; today''s line is darker.'
+      alt: 'Two phones. 1: beside the first, the top of the place card enlarged; the line under the name, outlined: a green word with the time beside it. 2: on the second phone, in the list that opened, seven lines, outlined; today''s line is darker.'
     tip: The line doesn't open? Pull the card up and look for the clock sign.
   - title: Find the call button
     kind: do
