@@ -96,6 +96,10 @@ const tasks = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, ti
   const ask = $('[data-ask-qr]');
   let asked: { card: ProgressData; done: string } | null = null;
   function askFirst(card: ProgressData, done: string) {
+    if (!progressStore().isKept()) {
+      say(status, s.restore.notKept, 'error'); // added here, the next page would start without it
+      return;
+    }
     asked = { card, done };
     const store = progressStore();
     const who = store.activeProfile();

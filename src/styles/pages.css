@@ -982,6 +982,10 @@ main:has(> .cover) {
 .done-next .lead {
   font-size: var(--t-body);
 }
+/* Without JavaScript nothing is saved, so nothing says it is (data-js: public/frame-guard.js). */
+html:not([data-js]) .done-next [data-saved] {
+  display: none;
+}
 /* Phones: a smaller tick, so the win and the next lesson's key stand higher on the first screen. */
 @media (max-width: 33.99em) {
   .done {
