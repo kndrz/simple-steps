@@ -89,6 +89,15 @@ function sideValues(body: string, side: (typeof SIDES)[number], family: 'offset'
 }
 
 const stuck = rules.filter((r) => /position\s*:\s*(fixed|sticky)/.test(r.body));
+/**
+ * Parts stuck to the top of a sheet, not of the screen: the sheet itself stops under the clock (its
+ * max-height: at the bottom of a phone the clock's room, in the middle of a wider screen that room
+ * above and below; "the dialogs" below), so their top needs no room of its own. A sheet's bottom is
+ * the screen's on a phone, so a part stuck there keeps the home bar's room (.explain-close). The
+ * "Stuck?" sheet's key back to the step (live review 2026-12-24, F4): tests/e2e/safe-area.spec.ts
+ * measures it under a faked clock, on phones and on a tablet.
+ */
+const SHEET_TOP = ['.help-close'];
 
 describe('safe areas (viewport-fit=cover)', () => {
   it('the viewport asks for the whole screen, so the checks below apply', () => {
@@ -97,7 +106,7 @@ describe('safe areas (viewport-fit=cover)', () => {
   });
 
   it('the parser finds the parts stuck to the screen', () => {
-    expect(stuck.map((r) => r.selector)).toEqual(expect.arrayContaining(['.player-nav', '.player-media']));
+    expect(stuck.map((r) => r.selector)).toEqual(expect.arrayContaining(['.player-nav', '.player-media', ...SHEET_TOP]));
   });
 
   it('env(safe-area-inset-*) only in tokens.css (--safe-*), so a test can fake a notch', () => {
@@ -111,6 +120,7 @@ describe('safe areas (viewport-fit=cover)', () => {
     const sides = pinned(rule.body);
     expect(sides.length, 'a fixed or sticky part pins at least one side').toBeGreaterThan(0);
     for (const side of sides) {
+      if (side === 'top' && SHEET_TOP.includes(rule.selector)) continue;
       // The side's own room: in its offset (top: calc(1rem + var(--safe-top))) or in its padding (a bar at the bottom).
       expect(rule.body, `${rule.selector} is stuck at ${side}`).toContain(`var(--safe-${side})`);
     }
@@ -144,6 +154,11 @@ describe('safe areas (viewport-fit=cover)', () => {
     expect(body('.zoom-bar')).toContain('var(--safe-bottom)');
     expect(body('.sheet')).toContain('var(--safe-top)');
     expect(body('.sheet-inner')).toContain('var(--safe-bottom)');
+    // Every height a sheet may take keeps the clock's room (the parts pinned to its top count on it).
+    const heights = rules.filter((r) => r.selector === '.sheet' && /max-height\s*:/.test(r.body));
+    expect(heights.length).toBeGreaterThan(1);
+    for (const r of heights)
+      for (const decl of r.body.split(';').filter((d) => /^\s*max-height\s*:/.test(d))) expect(decl, r.file).toContain('var(--safe-top)');
   });
 
   it('the gutters make room for a notch held sideways', () => {

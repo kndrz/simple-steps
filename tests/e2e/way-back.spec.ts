@@ -239,7 +239,9 @@ test('a step that involves another app says what to do first, then, in sight aft
   test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
   const want = appSteps();
   const all = steps().filter((p) => lineOf('app').test(html(p)));
-  expect(all, 'the steps with the line are the steps that involve another app').toEqual(expect.arrayContaining(want));
+  // A later step in another app with "How to come back to this lesson" in "Stuck?" has that alone (round 23, A7).
+  const told = steps().filter((p) => lineOf('app').test(html(p)) || /data-way-back-how/.test(inStep(html(p)) ?? ''));
+  expect(told, 'the steps with the line are the steps that involve another app').toEqual(expect.arrayContaining(want));
   test.skip(all.length === 0, 'no step involves another app');
   // In sight on the first step of a lesson's way that involves another app; on the later ones in
   // "Stuck?" only (Player.astro › appInSight: word for word on every step it only pushed the picture
@@ -253,7 +255,9 @@ test('a step that involves another app says what to do first, then, in sight aft
   });
   for (const p of later) {
     expect(stepOf(html(p)), `${p}: a later step in another app, in sight`).not.toMatch(lineOf('app'));
-    expect(inStep(html(p)) ?? '', `${p}: in "Stuck?"`).toMatch(lineOf('app'));
+    // In "Stuck?": the line, or "How to come back to this lesson" alone, whose panel has the same way (round 23, A7).
+    expect(inStep(html(p)) ?? '', `${p}: in "Stuck?"`).toMatch(new RegExp(`${lineOf('app').source}|data-way-back-how`));
+    expect(inStep(html(p)) ?? '', `${p}: in "Stuck?" once`).not.toMatch(new RegExp(`${lineOf('app').source}[\\s\\S]*data-way-back-how`));
   }
   // On the first such step: in sight after the step's text, never in the head, never only in "Stuck?"; its first words are the condition.
   for (const p of all.filter((x) => !later.includes(x))) {
@@ -307,6 +311,32 @@ test('a step that involves another app says what to do first, then, in sight aft
     } else {
       await expect(first, family).toBeHidden();
       await expect(page.locator('.player-body .way-back-app strong:visible'), family).toHaveText(t('wayBack.app.label'));
+    }
+    await context.close();
+  }
+});
+
+test('a step done on a phone that opens a website: on a computer "Do this on your phone" first and no way back under the Open key; on a phone its way back', async ({
+  browser,
+}) => {
+  // Round 13 after PR 70: lessons 6 and 8 step 2 (ChatGPT on the phone) told a computer to press the lesson's tab at the top of the window.
+  const all = steps().filter((p) => {
+    const step = stepOf(html(p));
+    return step.includes('class="way-back way-back-phone"') && step.includes('data-open-site');
+  });
+  test.skip(!all.length, 'no step done on a phone opens a website');
+  for (const [family, userAgent] of Object.entries(agents)) {
+    const context = await browser.newContext({ userAgent });
+    const page = await context.newPage();
+    await page.goto(all[0]!);
+    const first = page.locator('.player-say > .way-back-phone');
+    const back = page.locator('.player-say .open-site .open-back');
+    if (family === 'computer') {
+      await expect(first).toHaveText(t('wayBack.app.phoneOnly'));
+      await expect(back).toBeHidden();
+    } else {
+      await expect(first, family).toBeHidden();
+      await expect(back, family).toBeVisible();
     }
     await context.close();
   }
