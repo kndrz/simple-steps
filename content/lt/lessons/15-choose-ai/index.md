@@ -73,7 +73,7 @@ steps:
       Tad pasirinkite vieną. Pakeisti galėsite bet kada, prarasite tik senus pokalbius.
     image:
       src: media/shared/ai-basics/choose-alike.svg
-      alt: 'Keturi telefonai greta. Kiekviename – tokia pati DI programėlė, skiriasi tik pavadinimas viršuje: ChatGPT, Gemini, Claude, Copilot.'
+      alt: 'Keturių telefonų ekranai, po du eilėje. Kiekviename – tokia pati DI programėlė, skiriasi tik pavadinimas viršuje: ChatGPT, Gemini, Claude, Copilot.'
     tip: DI programėlių yra ir daugiau, ne tik šios keturios, ir visos veikia taip pat. Išmokę naudotis viena, mokėsite ir kitomis.
   - title: 'Greitas atsakymas: pradėkite nuo „ChatGPT“'
     kind: read
@@ -83,7 +83,7 @@ steps:
       Kiekvieną žingsnį parodys kita pamoka, apie „ChatGPT“. Ją pasiūlysime šios pamokos pabaigoje.
     image:
       src: media/shared/ai-basics/choose-one.svg
-      alt: 'Keturi telefonai su DI programėlėmis greta: ChatGPT, Gemini, Claude, Copilot. Pirmasis, ChatGPT, apibrėžtas.'
+      alt: 'Keturių telefonų ekranai su DI programėlėmis, po du eilėje: ChatGPT, Gemini, Claude, Copilot. Pirmasis, ChatGPT, viršuje kairėje, apibrėžtas.'
   - title: Arba rinkitės pagal tai, ką jau turite
     kind: read
     text: |

@@ -78,7 +78,7 @@ steps:
       Užblokavote ne tą numerį? Toje pačioje vietoje dabar galėsite jį atblokuoti.
     image:
       src: media/shared/basics/block-confirm-android.svg
-      alt: 'Du „Android“ telefonai. 1 – lange su perbrauktu apskritimu apibrėžtas dešinysis mygtukas apačioje. Paskui skambučių sąraše prie viršutinio numerio – raudonas perbrauktas apskritimas.'
+      alt: 'Du „Android“ telefonai. 1 – lange su perbrauktu apskritimu apatiniai mygtukai padidinti šalia, apibrėžtas dešinysis. Paskui skambučių sąraše prie viršutinio numerio – raudonas perbrauktas apskritimas.'
       marked: [Blokuoti]
   - title: Patvirtinkite
     kind: do
@@ -90,7 +90,7 @@ steps:
       Užblokavote ne tą numerį? Paspauskite tą mėlyną eilutę – ji atblokuoja.
     image:
       src: media/shared/basics/block-confirm-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – apačioje iškilusiame lange apibrėžta raudona eilutė. Paskui puslapio apačioje ta eilutė – mėlyna.'
+      alt: 'Du „iPhone“ telefonai. 1 – apačioje iškilęs langas padidintas viršuje, jame apibrėžta raudona eilutė. Paskui puslapio apačioje ta eilutė – mėlyna.'
       marked: [Blokuoti adresatą]
 ---
 Sukčiai kartais skambina iš kito numerio. Tada padėkite ragelį ir užblokuokite tą numerį taip pat.

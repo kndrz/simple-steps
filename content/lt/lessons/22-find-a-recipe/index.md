@@ -16,8 +16,8 @@
 # - 2026-12-24, perrašyta („See, Do, Your own, Test“): 8 → 4 žingsniai. Be „Try it“ (jis vidurinį laukelį
 #   žymėjo kaip klaidą, o tikrame google.com rašoma būtent ten), be skaitymo žingsnių apie naršyklę, adreso
 #   eilutę ir ką rašyti, be „Edge“ ir „Bing“, be own:. Adresai ….example – išgalvoti.
-# Visi paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/search/): search-both.svg
-# (laukelis viduryje ir paieškos klavišas: telefonas ir kompiuteris, nes 2 žingsnis bendras visiems įrenginiams), back-*.svg (kelias atgal kiekvienam įrenginiui, iš buvusio recipe.svg),
+# Visi paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/search/): search-phone.svg
+# ir search-computer.svg (2 žingsnis kiekvienam įrenginiui: laukelis viduryje, telefone padidintas paieškos klavišas, kompiuteryje „Enter“; abu iškirpti iš buvusio search-both.svg), back-*.svg (kelias atgal kiekvienam įrenginiui, iš buvusio recipe.svg),
 # results-phone.svg (reklamos žyma ir rezultatas po ja).
 id: 22-find-a-recipe
 status: published
@@ -61,15 +61,28 @@ steps:
         good: false
   - title: Suraskite tą patį
     kind: do
+    only: [android, iphone]
     open: {url: https://www.google.com, name: Google}
     text: |
       Nukopijuokite žodžius ir atidarykite „Google“.
     prompt: obuolių pyragas be kiaušinių
     there: Ten įklijuokite (1), spauskite paiešką (2), atidarykite receptą be **Remiama**.
     image:
-      src: media/shared/search/search-both.svg
-      alt: 'Telefonas ir kompiuterio naršyklė. Abiejuose 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais. 2 – telefone klavišas su didinamuoju stiklu, kompiuteryje – „Enter“.'
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada – Enter.'
+      src: media/shared/search/search-phone.svg
+      alt: 'Telefonas su paieškos puslapiu. 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais. Dešinėje padidinta klaviatūros apačia: 2 – apibrėžtas klavišas su didinamuoju stiklu.'
+    tip: 'Įklijuoti: palaikykite pirštą laukelyje ir spauskite **Įklijuoti**.'
+  - title: Suraskite tą patį
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://www.google.com, name: Google}
+    text: |
+      Nukopijuokite žodžius ir atidarykite „Google“.
+    prompt: obuolių pyragas be kiaušinių
+    there: Ten įklijuokite (1), spauskite „Enter“ (2), atidarykite receptą be **Remiama**.
+    image:
+      src: media/shared/search/search-computer.svg
+      alt: 'Kompiuterio naršyklė ir klaviatūra. 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais, 2 – apibrėžtas klavišas „Enter“.'
+    tip: 'Įklijuoti: spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd) paspauskite V.'
   - title: Ne tas? Grįžkite ir atidarykite kitą
     kind: do
     only: [android]

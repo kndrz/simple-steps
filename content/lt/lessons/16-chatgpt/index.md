@@ -102,7 +102,7 @@ steps:
     there: Ten atidarykite pyrago pokalbį (2), parašykite „O be kiaušinių?“ (3), spauskite rodyklę (4).
     image:
       src: media/shared/chatgpt/history.svg
-      alt: Kairėje kompiuteris su chatgpt.com. 2 žymi pokalbį sąraše kairėje, 3 – laukelyje įrašytą, dar neišsiųstą tęsinį, 4 – apvalų mygtuką su rodykle. Dešinėje telefonas, 1 žymi dvi linijas viršuje kairėje.
+      alt: Kairėje kompiuteris su chatgpt.com. 2 žymi pokalbį sąraše kairėje, 3 – laukelyje įrašytą, dar neišsiųstą tęsinį, 4 – apvalų mygtuką su rodykle. Dešinėje padidintas telefono kampas, 1 žymi dvi linijas.
       marked: [dvi linijas, rodyklę]
     tip: Kompiuteryje sąrašas matyti kairėje iš karto. Klausimo kartoti nereikia – DI prisimena pokalbį.
 ---

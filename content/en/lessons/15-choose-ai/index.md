@@ -37,7 +37,7 @@
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "9a2a85c90aee", practice: "63dc7a43f484"}
+translatedFrom: {lang: lt, source: "9b575fcceffb", practice: "166e1e0de190"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -77,7 +77,7 @@ steps:
       So pick one. You can change at any time and lose only your old chats.
     image:
       src: media/shared/ai-basics/choose-alike.svg
-      alt: 'Four phones side by side. Each shows the same kind of AI app; only the name at the top differs: ChatGPT, Gemini, Claude, Copilot.'
+      alt: 'Four phone screens, two in a row. Each shows the same kind of AI app; only the name at the top differs: ChatGPT, Gemini, Claude, Copilot.'
     tip: There are more AI apps than these four, and they work in the same way. Once you know one, you can use any of them.
   - title: 'The quick answer: start with ChatGPT'
     kind: read
@@ -89,7 +89,7 @@ steps:
       The next lesson, about ChatGPT, shows every step. We will offer it at the end.
     image:
       src: media/shared/ai-basics/choose-one.svg
-      alt: 'Four phones with AI apps side by side: ChatGPT, Gemini, Claude, Copilot. The first one, ChatGPT, is circled.'
+      alt: 'Four phone screens with AI apps, two in a row: ChatGPT, Gemini, Claude, Copilot. The first one, ChatGPT, at the top left, is circled.'
   - title: Or choose by what you already have
     kind: read
     text: |

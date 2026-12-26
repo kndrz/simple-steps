@@ -13,7 +13,7 @@
 #   (docs/ui-labels.md), don't translate them. Write distances the way your maps app says them (100 m or 300 ft).
 id: 39-find-way
 status: published
-translatedFrom: {lang: lt, source: "c95df07901e8", practice: "420fd239a68f"}
+translatedFrom: {lang: lt, source: "cb8b4163bfd6", practice: "420fd239a68f"}
 order: 155
 group: life
 reviewed: 2026-12-24
@@ -71,7 +71,7 @@ steps:
       Press **Directions** (1), the blue button with an arrow. At the top, choose how you travel (2).
     image:
       src: media/shared/maps/directions-android.svg
-      alt: 'Two Android phones. 1: on the place card, the blue button with an arrow in a diamond is circled. 2: on the route screen, the row with a car, a bus, a walking person and a bike is circled.'
+      alt: 'Two Android phones. 1: on the place card, the blue button with an arrow in a diamond is circled. 2: on the route screen, the row with a car, a bus, a walking person and a bike is enlarged and circled.'
       marked: [Directions]
     tip: The time and the distance are at the bottom. They change when you choose another way.
   - title: Choose how you travel
@@ -82,17 +82,17 @@ steps:
       Press the blue button with a car (1). On the card, above the routes, choose how you travel (2).
     image:
       src: media/shared/maps/directions-iphone.svg
-      alt: 'Two iPhones. 1: on the place card, the blue button with a car is circled. 2: on the route card, the row with a car, a walking person, a bus and a bike is circled.'
+      alt: 'Two iPhones. 1: on the place card, the blue button with a car is circled. 2: on the route card, the row with a car, a walking person, a bus and a bike is enlarged and circled.'
     tip: The time and the distance are shown by each route. They change when you choose another way.
   - title: Start and check
     kind: do
     only: [android]
     away: true
     text: |
-      Press **Start**. The bar at the top shows the first direction. Is it right? Then, on the navigation screen, press ✕ at the bottom left and come back here.
+      Press **Start** (1). The bar at the top shows the first direction. Is it right? Then, on the navigation screen, press ✕ at the bottom left (2) and come back here.
     image:
       src: media/shared/maps/start-android.svg
-      alt: 'A route on an Android phone. The blue button with an arrow at the bottom is circled.'
+      alt: 'Two Android phones. 1: on the route screen, the blue button with an arrow at the bottom is circled. 2: on the navigation screen, the ✕ button at the bottom left is enlarged and circled.'
       marked: [Start]
     tip: Went the wrong way? The app finds a new way by itself.
   - title: Start and check
@@ -103,7 +103,7 @@ steps:
       By the route, press the green button. The bar at the top shows the first direction. Is it right? Then press the card at the bottom, end the route and come back here.
     image:
       src: media/shared/maps/start-iphone.svg
-      alt: 'Routes on an iPhone. The green button with an arrow by the first route is circled.'
+      alt: 'Routes on an iPhone. The green button with an arrow by the first route is enlarged beside the phone and circled.'
     tip: Went the wrong way? The app finds a new way by itself.
 ---
 You find a new place the same way: the doctor's, a friend's home or the station.

@@ -15,7 +15,7 @@ status: published
 order: 111
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "4ddd97caeb75", practice: "e6f072e0fe9f"}
+translatedFrom: {lang: lt, source: "0ca869f2adb9", practice: "e6f072e0fe9f"}
 title: Silence your phone
 summary: At the doctor's, in a meeting or at the cinema, your phone should not ring. You silence it in a few seconds.
 minutes: 2
@@ -46,7 +46,7 @@ steps:
       To bring the sound back, do the same and choose the plain bell. On Samsung, press the bell until the sign you want shows.
     image:
       src: media/shared/basics/silent-android.svg
-      alt: 'Two Android phones. 1: the button on the right side is outlined. 2: at the top of the volume slider, the bell is outlined. 3: the vibrating phone and crossed-out bell signs are outlined.'
+      alt: 'Two Android phones, parts enlarged. 1: the button on the right side. 2: the bell atop the volume slider. 3: in the panel, the vibrating phone and the crossed-out bell. All are outlined.'
     tip: The slider disappeared while you were reading? Press the volume button again.
   - title: Silence it
     kind: do
@@ -58,7 +58,7 @@ steps:
       A silenced iPhone vibrates. To bring the sound back, push the switch back or press and hold the button again.
     image:
       src: media/shared/basics/silent-iphone.svg
-      alt: 'Two iPhones. 1: on the left side, a switch with an orange stripe is outlined. 2: on the other phone, the top button on the left is outlined. Both screens show a crossed-out bell.'
+      alt: 'Two iPhones. 1: a switch with an orange stripe on the left side is outlined. 2: the other phone''s top left button is outlined. The sides are enlarged below; both screens show a crossed-out bell.'
     tip: A crossed-out bell shows on the screen for a moment. Holding the button does something else? Swipe down from the top right and press the bell.
 ---
 Silence your phone ahead of time, before the meeting or the show, not once it is already ringing.

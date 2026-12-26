@@ -16,7 +16,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/homescreen/*.svg).
 id: 52-home-screen
 status: published
-translatedFrom: {lang: lt, source: "84ee602d0c64", practice: "ad79173899fc"}
+translatedFrom: {lang: lt, source: "1432de6a48ff", practice: "ad79173899fc"}
 unverified: the Android menu words come from how-to pages, not from a real screen
 order: 277
 group: device
@@ -48,7 +48,7 @@ steps:
     text: On this page, press the three dots at the top right (1), then **Add to Home screen** (2).
     image:
       src: media/shared/homescreen/menu-android.svg
-      alt: 'Two Android phones with a website. 1: the three dots at the top right, circled. 2: in the menu that opened, the line with a phone and a plus, circled.'
+      alt: 'An Android phone with a website and a menu open. Shown bigger on the right: 1, the three dots at the top right, circled; 2, in the menu, the line with a phone and a plus, circled.'
       marked: [Add to Home screen]
     tip: No such line? Press “Install and create shortcut”, then “Install”. No three dots at the top, but three lines at the bottom right? Press them, then “Add page to” and “Home screen”.
   - title: Open the menu
@@ -101,7 +101,7 @@ steps:
     text: 'Open a website you use often, for example the one to book a doctor. Do the same: the three dots (1), then **Add to Home screen** (2).'
     image:
       src: media/shared/homescreen/menu-android.svg
-      alt: 'Two Android phones with a website. 1: the three dots at the top right, circled. 2: in the menu that opened, the line with a phone and a plus, circled.'
+      alt: 'An Android phone with a website and a menu open. Shown bigger on the right: 1, the three dots at the top right, circled; 2, in the menu, the line with a phone and a plus, circled.'
       marked: [Add to Home screen]
     warning: Never make an icon for your bank from a link in a message. For the bank, use its app.
   - title: Now your own website

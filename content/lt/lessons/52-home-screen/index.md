@@ -55,7 +55,7 @@ steps:
     text: Šiame puslapyje paspauskite tris taškus viršuje dešinėje (1), tada **Pridėti prie pagrindinio ekrano** (2).
     image:
       src: media/shared/homescreen/menu-android.svg
-      alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė su telefonu ir pliusu.'
+      alt: '„Android“ telefonas su svetaine ir atsidariusiu meniu. Dešinėje padidinta: 1 – viršuje dešinėje apibrėžti trys taškai, 2 – meniu apibrėžta eilutė su telefonu ir pliusu.'
       marked: [Pridėti prie pagrindinio ekrano]
     tip: Tokios eilutės nėra? Paspauskite „Įdiegti ir sukurti šaukinį“, tada „Įdiegti“. Viršuje trijų taškų nėra, o apačioje dešinėje – trys brūkšniai? Paspauskite juos, tada „Pridėti puslapį prie“ ir „Pradžios ekranas“.
   - title: Atidarykite meniu
@@ -108,7 +108,7 @@ steps:
     text: 'Atidarykite svetainę, kurią lankote dažnai, pavyzdžiui, registracijos pas gydytoją svetainę. Darykite tą patį: trys taškai (1), tada **Pridėti prie pagrindinio ekrano** (2).'
     image:
       src: media/shared/homescreen/menu-android.svg
-      alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė su telefonu ir pliusu.'
+      alt: '„Android“ telefonas su svetaine ir atsidariusiu meniu. Dešinėje padidinta: 1 – viršuje dešinėje apibrėžti trys taškai, 2 – meniu apibrėžta eilutė su telefonu ir pliusu.'
       marked: [Pridėti prie pagrindinio ekrano]
     warning: Banko svetainės ženklo nekurkite iš nuorodos žinutėje. Bankui naudokite jo programėlę.
   - title: Dabar – jūsų svetainė

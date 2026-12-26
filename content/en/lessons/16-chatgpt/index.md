@@ -31,7 +31,7 @@
 # Translators: write each bold button name as the app shows it in your language (the menus exist in
 # many languages: Settings > General > App language). Where you cannot see the screen, say what the
 # button does and keep the English name next to it.
-translatedFrom: {lang: lt, source: "9145da63c6d3", practice: "6a01d5f3ed10"}
+translatedFrom: {lang: lt, source: "989fc6ddfe62", practice: "6a01d5f3ed10"}
 id: 16-chatgpt
 status: published
 unverified: the first page, the sign-in window and the dictation keys were read live, signed out (2026-12-20 and 2026-12-24); signing in with Google and the side menu's list of chats (step 4) come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
@@ -103,7 +103,7 @@ steps:
     there: There, open the pie chat (2), write “And without eggs?” (3) and press the arrow (4).
     image:
       src: media/shared/chatgpt/history.svg
-      alt: Left, a computer. 2 marks a chat in the list on the left, 3 a follow-up typed in the box, not sent, 4 the round button with the arrow. Right, a phone; 1 marks the two lines at the top left.
+      alt: Left, a computer. 2 marks a chat in the list on the left, 3 a follow-up typed in the box, not sent, 4 the round button with the arrow. Right, a phone's corner, enlarged; 1 marks the two lines.
       marked: [two lines, arrow]
     tip: 'On a computer, the list is on the left at once. You don''t need to repeat the question: AI remembers the chat.'
 ---

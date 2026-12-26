@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "192c4fc85c9b", practice: "3892ce5c8e29"}
+translatedFrom: {lang: lt, source: "31a2d7f96545", practice: "3892ce5c8e29"}
 order: 0
 reviewed: 2026-12-20
 group: internet
@@ -107,7 +107,7 @@ steps:
       To come back, press the square at the top (1), then the lesson's tab, with this website's icon (2). Wikipedia is next to it (3).
     image:
       src: media/shared/how-to-use/new-tab-android.svg
-      alt: 'Three Android phones. 1: the tabs square at the top right ringed. 2: the lesson''s tab, with this website''s icon. 3: the other website''s tab, with a globe. 4: the list of apps.'
+      alt: 'Three Android screens, two enlarged. 1: the tabs square at the top right ringed. 2: the lesson''s tab, with this website''s icon. 3: the other website''s tab, with a globe. 4: the list of apps.'
     tip: |
       Many lessons have a button like this. The tabs bring you back, even after you open many pages on the website. In Samsung Internet, the tabs button is at the bottom.
 
@@ -125,7 +125,7 @@ steps:
       To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and the lesson's tab, with this website's icon (3). Wikipedia is next to it (4).
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
-      alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the row with two squares ringed. 3: the lesson''s tab, with this website''s icon. 4: the tab with a globe. 5: the list of apps.'
+      alt: 'Three iPhone screens, two enlarged. 1: ⋯ at the bottom, a menu above it. 2: the row with two squares. 3: the lesson''s tab, with this website''s icon. 4: the tab with a globe. 5: the list of apps.'
       marked: [⋯, All Tabs]
     tip: |
       Many lessons have a button like this. Phone on its side? The tabs are in a row at the top: press the one you need.
@@ -143,7 +143,7 @@ steps:
           To come back, press the square at the bottom (1), then the lesson's tab, with this website's icon (2). Wikipedia is next to it (3).
         image:
           src: media/shared/how-to-use/new-tab-iphone-other.svg
-          alt: 'Three iPhones. 1: the tabs square in the bar at the bottom ringed. 2: the lesson''s tab, with this website''s icon. 3: the tab with a globe. 4: the list of apps.'
+          alt: 'Three iPhone screens, two enlarged. 1: the tabs square in the bar at the bottom ringed. 2: the lesson''s tab, with this website''s icon. 3: the tab with a globe. 4: the list of apps.'
         tip: |
           Many lessons have a button like this. Phone on its side? The square with a number is in the bar at the top.
 
