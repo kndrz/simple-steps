@@ -69,7 +69,8 @@ describe('step moves on a device saved before them', () => {
     const lessons = new LocalProgressStore('site', storage).get().lessons;
     // Lessons 6 and 11 lose step 1: the later steps move one down. Lesson 11's step 1 later gets a
     // computer's version (2), which gets its tick too; rewritten, its step 2 gets a computer's version (3).
-    expect(lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 2], doneSteps: [1] });
+    // Lesson 6's photo step (2) later gets an iPhone's version (3), which counts as seen too (walk320-06).
+    expect(lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 2, 3], doneSteps: [1] });
     expect(lessons['11-explain-document']).toMatchObject({ seenSteps: [1, 2, 3], doneSteps: [1, 2, 3] });
     // Lessons 10 and 12 got a step and lost it again: back on the numbers the device had.
     expect(lessons['10-client-reply']).toMatchObject({ seenSteps: [1, 2, 3, 4], doneSteps: [1, 2, 3] });
@@ -246,10 +247,11 @@ describe('step moves on a device saved before them', () => {
     });
     const store = new LocalProgressStore('site', storage);
     expect(store.get('a').lessons['06-letter-photo']?.doneSteps).toEqual([1]);
-    expect(store.get('b').lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 5], doneSteps: [5] });
+    // Lesson 6's later steps move up one more when its photo step splits per phone (walk320-06).
+    expect(store.get('b').lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 6], doneSteps: [6] });
     // Lesson 11 lost its step 1 (simple-11), then got a computer's step 2 (clear-11): 7 → 6 → 7; its
-    // computer's steps 3 and 5 (computer-11) put it at 9.
-    expect(store.get('c').lessons['11-explain-document']).toMatchObject({ seenSteps: [9], doneSteps: [9] });
+    // computer's steps 3 and 5 (computer-11) put it at 9, and the iPhone's photo step (walk320-11) at 10.
+    expect(store.get('c').lessons['11-explain-document']).toMatchObject({ seenSteps: [10], doneSteps: [10] });
   });
 
   it('keep a lesson without ticks without ticks, and its finish and dates', () => {

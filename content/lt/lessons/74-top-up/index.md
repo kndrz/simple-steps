@@ -54,6 +54,6 @@ steps:
     image:
       src: media/shared/topup/topup-pay.svg
       alt: 'Du svetainės ekranai. 1 – tarp keturių bankų ženklų apibrėžtas pirmasis. 2 – kitame ekrane apibrėžta didelė žalia varnelė.'
-    warning: Nežinomas numeris skubiai prašo papildyti telefoną, net jei prisistato jūsų vaiku? Nemokėkite – paskambinkite vaikui jo tikru numeriu.
+    warning: Nepažįstamas numeris skubiai prašo papildyti telefoną ir rašo, kad tai jūsų vaikas? Nemokėkite – paskambinkite vaikui jo tikru numeriu.
 ---
 Kai kuriuos papildymus galite atlikti ir savo banko programėlėje – ieškokite mokėjimų skiltyje.

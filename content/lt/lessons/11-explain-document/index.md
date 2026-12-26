@@ -101,16 +101,29 @@ steps:
     tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
   - title: Parodykite savo sutartį
     kind: do
-    only: [android, iphone]
+    only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nufotografuokite visus sutarties puslapius. DI nurodytus punktus raskite popieriuje.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
-    there: Ten spauskite **+** (1), tada **Nuotraukos** (2) ar „iPhone“ – **Nuotraukų biblioteka** (3). Įklijuokite klausimą ir spauskite rodyklę.
+    there: Ten spauskite **+** (1), tada **Nuotraukos** (2). Įklijuokite klausimą ir spauskite rodyklę.
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
-      marked: [+, Nuotraukos, Nuotraukų biblioteka]
+      src: media/shared/chatgpt/phone-plus-android.svg
+      alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
+      marked: [+, Nuotraukos]
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
+  - title: Parodykite savo sutartį
+    kind: do
+    only: [iphone]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Nufotografuokite visus sutarties puslapius. DI nurodytus punktus raskite popieriuje.
+    prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
+    there: Ten spauskite **+** (1), tada **Nuotraukų biblioteka** (2). Įklijuokite klausimą ir spauskite rodyklę.
+    image:
+      src: media/shared/chatgpt/phone-plus-iphone.svg
+      alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
+      marked: [+, Nuotraukų biblioteka]
     tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
   - title: Parodykite savo sutartį
     kind: do

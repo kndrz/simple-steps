@@ -57,7 +57,7 @@ steps:
     kind: do
     only: [android]
     away: browser
-    text: Viršuje dešinėje paspauskite tris taškus (1), tada **Istorija** (2). Sąraše paspauskite ką tik uždarytą svetainę.
+    text: Viršuje dešinėje paspauskite tris taškus (1), tada **Istorija** (2). Sąraše paspauskite ką tik uždarytą svetainę (pirmoji eilutė).
     image:
       src: media/shared/tabback/tabback-open-android.svg
       alt: 'Du telefonai, šalia kiekvieno padidinta jo dalis. 1 – padidintoje viršutinėje juostoje dešinėje apibrėžti trys taškai. 2 – padidintame meniu apibrėžta eilutė su laikrodžio ženklu.'

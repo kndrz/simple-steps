@@ -55,7 +55,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Google Žemėlapiai“. Viršuje paspauskite paieškos laukelį (1) ir parašykite „vaistinė“. Sąraše paspauskite vieną netoliese (2).
+    text: Atidarykite programėlę „Google Žemėlapiai“. Viršuje paspauskite paieškos laukelį (1) ir parašykite „vaistinė“. Sąraše paspauskite vieną netoliese (2).
     image:
       src: media/shared/hours/hours-search-android.svg
       alt: 'Du telefonai. 1 – žemėlapio viršuje apibrėžtas paieškos laukelis. 2 – rezultatų sąraše apibrėžta pirma vieta su raudonu smeigtuku.'
@@ -64,7 +64,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite „Žemėlapiai“. Ekrano apačioje paspauskite paieškos laukelį (1) ir parašykite „vaistinė“. Sąraše paspauskite vieną netoliese (2).
+    text: Atidarykite programėlę „Žemėlapiai“. Ekrano apačioje paspauskite paieškos laukelį (1) ir parašykite „vaistinė“. Sąraše paspauskite vieną netoliese (2).
     image:
       src: media/shared/hours/hours-search-iphone.svg
       alt: 'Du telefonai. 1 – žemėlapio apačioje, ištraukiamoje juostoje, apibrėžtas paieškos laukelis. 2 – juostai pakilus, virš žemėlapio – rezultatų sąrašas, jame apibrėžta pirma vieta su raudonu ženklu.'

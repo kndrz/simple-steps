@@ -11,7 +11,7 @@
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 id: 40-translate-photo
 status: published
-translatedFrom: {lang: lt, source: "5c516075bdc4", practice: "9b2ab11a1a95"}
+translatedFrom: {lang: lt, source: "e06d20c16aea", practice: "9b2ab11a1a95"}
 order: 275
 group: life
 reviewed: 2026-12-24
@@ -53,7 +53,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Send the label to ChatGPT. Compare with step 1.
+      Send the label's text to ChatGPT. Compare the answer with step 1.
     there: There, hold your finger on the box, press **Paste**, then press the arrow.
     prompt: |
       Translate this into English and explain in plain words what it means.

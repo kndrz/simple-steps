@@ -2,7 +2,7 @@
 # Įrenginio pamoka: telefono interneto dalijimasis su nešiojamuoju kompiuteriu (saitavietė). Ne mokinio tekstas.
 # Kodėl ši pamoka: sodyboje, kelionėje ar dingus namų internetui kompiuteris gali naudotis telefono internetu.
 # Faktai (2026-12-25):
-# - „Samsung“: „Nustatymai“ › „Ryšiai“ › „Mobilioji saitvietė ir siejimas“ › „Mobilioji saitavietė“ – įjungti; ten pat
+# - „Samsung“: „Nustatymai“ › „Ryšiai“ › „Mobilioji saitvietė ir siejimas“ › „Mobilioji saitvietė“ – įjungti; ten pat
 #   matyti tinklo pavadinimas ir slaptažodis (https://www.samsung.com/lt/support/mobile-devices/mobilioji-saitaviete/).
 #   Kiti „Android“ telefonai – panašiai, todėl žingsnis moko ieškoti nustatymuose.
 # - „iPhone“: „Settings“ › „Personal Hotspot“ › „Allow Others to Join“; slaptažodis – „Wi-Fi Password“
@@ -35,7 +35,7 @@ short:
   - Kompiuteryje pasirinkite tą tinklą ir įrašykite slaptažodį.
   - Baigę išjunkite – kitaip naudojami plano duomenys.
 steps:
-  - title: Įjunkite saitavietę
+  - title: Įjunkite saitvietę
     kind: do
     only: [android]
     away: true
@@ -43,8 +43,8 @@ steps:
     image:
       src: media/shared/hotspot/hotspot-on-android.svg
       alt: 'Telefonas, rodyklė ir padidintas kitas puslapis. 1 – po paieška apibrėžta eilutė su grandinės ženklu. 2 – apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžti tinklo pavadinimas ir slaptažodis.'
-    tip: Daugelyje telefonų eilutė vadinasi „„Wi-Fi“ viešosios interneto prieigos taškas“. „Samsung“ telefone kelias – „Ryšiai“ › „Mobilioji saitvietė ir siejimas“ › „Mobilioji saitavietė“.
-  - title: Įjunkite saitavietę
+    tip: Daugelyje telefonų eilutė vadinasi „„Wi-Fi“ viešosios interneto prieigos taškas“. „Samsung“ telefone kelias – „Ryšiai“ › „Mobilioji saitvietė ir siejimas“ › „Mobilioji saitvietė“.
+  - title: Įjunkite saitvietę
     kind: do
     only: [iphone]
     away: true
@@ -59,7 +59,7 @@ steps:
     image:
       src: media/shared/hotspot/hotspot-laptop.svg
       alt: 'Kompiuteris ir padidintas ekrano kampas. 1 – dešinėje apačioje apibrėžtas „Wi-Fi“ ženklas. Nuo mygtuko › – rodyklė į tinklus. 2 – apibrėžtas pirmas tinklas. 3 – apibrėžtas slaptažodžio laukelis.'
-    tip: „Mac“ kompiuteryje „Wi-Fi“ ženklas yra viršuje dešinėje. „iPhone“ telefone, kol kompiuteris prisijungs, laikykite atidarytą saitavietės puslapį.
+    tip: „Mac“ kompiuteryje „Wi-Fi“ ženklas yra viršuje dešinėje. „iPhone“ telefone, kol kompiuteris prisijungs, laikykite atidarytą prieigos taško puslapį.
   - title: Išjunkite baigę
     kind: do
     away: true
