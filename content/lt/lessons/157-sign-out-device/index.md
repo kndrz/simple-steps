@@ -1,0 +1,55 @@
+---
+# Saugos pamoka: atjungti seną ar pamestą telefoną nuo „Google“ paskyros. Ne mokinio tekstas.
+# Kodėl ši pamoka: parduotas, pamestas ar pavogtas telefonas vis dar atidaro jūsų el. paštą; paskyros įrenginių sąrašas
+# atjungia jį iš kito įrenginio. Pamokos 41 (rasti pamestą telefoną) ir 80 (apsaugoti el. paštą) šalia.
+# Šaltiniai (skaityta 2026-12-26): myaccount.google.com › „Security & sign-in“ › „Your devices“ › „Manage all devices“ ›
+# įrenginys › „Sign out“; to paties pavadinimo įrenginiai gali būti keli – atjunkite visus
+# (https://support.google.com/accounts/answer/3067630). Užrakinti ar ištrinti: https://support.google.com/accounts/answer/7177579.
+# Mygtukas atidaro įrenginių puslapį tiesiai (myaccount.google.com/device-activity).
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/devices/devices-signout.svg).
+id: 157-sign-out-device
+status: published
+order: 397
+group: safe
+reviewed: 2026-12-26
+unverified: "Eiga paimta iš „Google“ pagalbos anglų kalba; lietuviškų užrašų tikrame ekrane niekas nematė"
+title: Atjunkite seną ar pamestą telefoną nuo „Google“ paskyros
+summary: Telefoną pardavėte, pametėte ar jį pavogė? Atjunkite jį nuo paskyros iš kito įrenginio, ir jūsų el. paštas jame nebeatsidarys.
+minutes: 3
+recipe: how-to
+level: everyday
+sensitive: true
+teaches: [sign-out-device]
+skills: {sign-out-device: Atjungti įrenginį nuo paskyros}
+uses: [strong-password]
+platforms: [android, iphone, windows, mac, chromebook]
+short:
+  - Kitame įrenginyje atidarykite „Google“ paskyros įrenginių sąrašą ir prisijunkite.
+  - Paspauskite seną ar pamestą telefoną, tada „Atsijungti“.
+  - Kelios eilutės tuo pačiu vardu? Atjunkite visas.
+  - Telefoną pavogė? Pakeiskite ir slaptažodį.
+steps:
+  - title: Kodėl atjungti
+    kind: read
+    text: |
+      Telefonas, kuriame esate prisijungę, atidaro jūsų el. paštą ir nuotraukas. Kai telefonas nebe jūsų, atjunkite jį.
+    compare:
+      - text: Parduodu telefoną ir atjungiu jį nuo paskyros
+        why: Tinka. Naujas savininkas jūsų laiškų nematys.
+        good: true
+      - text: Pametu telefoną ir laukiu, gal atsiras
+        why: Rizikinga. Kol laukiate, rastojas gali skaityti jūsų paštą. Atjunkite dabar.
+        good: false
+  - title: Atjunkite telefoną
+    kind: do
+    open: {url: https://myaccount.google.com/device-activity, name: Google}
+    text: |
+      Mygtukas žemiau atidaro jūsų „Google“ paskyros įrenginių sąrašą.
+    there: Ten prisijunkite, paspauskite seną ar pamestą telefoną (1), tada **Atsijungti** (2).
+    image:
+      src: media/shared/devices/devices-signout.svg
+      alt: 'Du telefonai su paskyros puslapiu. 1 – įrenginių sąraše apibrėžta eilutė su telefono ženklu. 2 – įrenginio puslapyje apibrėžtas mėlynas mygtukas.'
+      marked: [Atsijungti]
+    tip: Kelios eilutės tuo pačiu telefono vardu? Atjunkite visas. Sąraše matote įrenginį, kurio nepažįstate? Atjunkite ir jį, tada pakeiskite slaptažodį.
+---
+Telefoną pavogė? Pakeiskite ir „Google“ slaptažodį, kaip pamokoje „Saugūs slaptažodžiai“. Pamestą telefoną dar galima rasti ar ištrinti – tai rodo pamoka „Pasiruoškite rasti pamestą telefoną“.

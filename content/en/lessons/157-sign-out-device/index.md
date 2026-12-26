@@ -1,0 +1,56 @@
+---
+# Safety lesson: sign an old or lost phone out of your Google account. Not learner text.
+# Why: a sold, lost or stolen phone still opens your email; the account's device list signs it out from another device.
+# Lessons 41 (find a lost phone) and 80 (protect your email) are next door.
+# Sources (read 2026-12-26): myaccount.google.com › Security & sign-in › Your devices › Manage all devices › the device ›
+# Sign out; several entries with the same name may be one device or several, so sign out of all of them
+# (https://support.google.com/accounts/answer/3067630). Lock or erase: https://support.google.com/accounts/answer/7177579.
+# The key opens the devices page directly (myaccount.google.com/device-activity).
+# Pictures: drawings without words, shared by every language (media/shared/devices/devices-signout.svg).
+id: 157-sign-out-device
+status: published
+translatedFrom: {lang: lt, source: "0484ed0e3941", practice: "1c682ae67dc8"}
+order: 397
+group: safe
+reviewed: 2026-12-26
+unverified: "The flow comes from Google's help; nobody saw the screens"
+title: Sign an old or lost phone out of your Google account
+summary: Sold your phone, lost it, or had it stolen? Sign it out of your account from another device, and your email won’t open on it any more.
+minutes: 3
+recipe: how-to
+level: everyday
+sensitive: true
+teaches: [sign-out-device]
+skills: {sign-out-device: Sign a device out of your account}
+uses: [strong-password]
+platforms: [android, iphone, windows, mac, chromebook]
+short:
+  - On another device, open your Google account’s list of devices and sign in.
+  - Press the old or lost phone, then “Sign out”.
+  - Several lines with the same name? Sign out of all of them.
+  - Phone stolen? Change your password too.
+steps:
+  - title: Why sign it out
+    kind: read
+    text: |
+      A phone you’re signed in on opens your email and photos. When the phone isn’t yours any more, sign it out.
+    compare:
+      - text: I sell the phone and sign it out of my account
+        why: Fine. The new owner won’t see your emails.
+        good: true
+      - text: I lose the phone and wait; it may turn up
+        why: Risky. While you wait, whoever found it can read your email. Sign it out now.
+        good: false
+  - title: Sign the phone out
+    kind: do
+    open: {url: https://myaccount.google.com/device-activity, name: Google}
+    text: |
+      The key below opens your Google account’s list of devices.
+    there: There, sign in, press the old or lost phone (1), then **Sign out** (2).
+    image:
+      src: media/shared/devices/devices-signout.svg
+      alt: 'Two phones with the account page. 1, in the list of devices, a line with a phone sign is outlined. 2, on the device’s page, a blue button is outlined.'
+      marked: [Sign out]
+    tip: Several lines with the same phone name? Sign out of all of them. See a device you don’t know? Sign it out too, then change your password.
+---
+Phone stolen? Change your Google password too, as in the lesson “Safe passwords”. A lost phone can still be found or erased; the lesson “Get ready to find a lost phone” shows how.
