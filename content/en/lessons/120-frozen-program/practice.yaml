@@ -1,0 +1,30 @@
+# Check yourself for lesson 120 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: The browser suddenly froze. What do you do first?
+    answers:
+      - text: I wait a minute, it may recover.
+        right: true
+        why: Sometimes a program is only thinking. Didn't help? Close it.
+      - text: I pull the computer's plug right away.
+        why: Too soon, and the other programs' work is lost.
+      - text: I press keys until it wakes up.
+        why: It won't help. Wait, then close the program.
+  - question: You closed a frozen text editor. What happened to the other open programs?
+    answers:
+      - text: They stayed as they were.
+        right: true
+        why: Only the chosen program closes.
+      - text: They closed too.
+        why: No. Only one closes.
+      - text: They lost their unsaved work.
+        why: No. Only the closed program's work is lost.
+  - question: You see several programs in the list. Which do you close?
+    answers:
+      - text: The one that froze.
+        right: true
+        why: No need to touch the others.
+      - text: All of them, to be sure.
+        why: No need. The other programs' work would be lost too.
+      - text: The first one in the list.
+        why: It isn't necessarily the frozen one. Choose the one not responding.

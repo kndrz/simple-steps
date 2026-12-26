@@ -1,0 +1,30 @@
+# Check yourself for lesson 131 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A photographer sent the wedding photos in one ZIP file. What do you do first?
+    answers:
+      - text: I extract it into a folder.
+        right: true
+        why: Then you find all the photos in a plain folder.
+      - text: I ask them to send each photo separately.
+        why: No need. Extract the ZIP and every photo is in the folder.
+      - text: I delete it, it looks like a strange file.
+        why: The photos would be gone. Extract the ZIP into a folder.
+  - question: You extracted a ZIP. Where are the files?
+    answers:
+      - text: In a new folder next to it.
+        right: true
+        why: The folder appears in the same place, with the same name.
+      - text: They're gone; only the ZIP file is left.
+        why: No. Look for a new folder next to the ZIP.
+      - text: On the computer's desktop, at the bottom.
+        why: No, the folder appears where the ZIP file is.
+  - question: An email from someone you don't know has a ZIP called “Invoice”. You weren't expecting it. What do you do?
+    answers:
+      - text: I open it; maybe I owe money.
+        why: This is how viruses often arrive. Don't open it.
+      - text: I don't open it; I delete the email.
+        right: true
+        why: An unexpected ZIP from a stranger is a common scam.
+      - text: I extract it and look inside, then I decide.
+        why: Extracting it can start a virus. Delete the email.
