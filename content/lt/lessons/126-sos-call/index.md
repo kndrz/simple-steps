@@ -30,9 +30,10 @@ level: everyday
 teaches: [sos-call]
 skills: {sos-call: Iškviesti pagalbą šoniniais mygtukais}
 platforms: [android, iphone]
+sensitive: true
 short:
   - Telefonas paskambina 112 šoniniais mygtukais – atrakinti nereikia.
-  - Kartu laikykite šoninį ir garsumo mygtuką, kol baigsis atgalinis skaičiavimas.
+  - „iPhone“ – kartu laikykite šoninį ir garsumo mygtuką, kol baigsis atgalinis skaičiavimas.
   - „Android“ – greitai 5 kartus paspauskite šoninį mygtuką, kuriuo išjungiate ekraną.
   - Paskambinote netyčia? Nepadėkite ragelio – pasakykite, kad pagalbos nereikia.
   - Mokantis mygtukų nespauskite – užtenka patikrinti nustatymą.
@@ -49,7 +50,7 @@ steps:
     kind: read
     only: [android]
     text: |
-      Tik perskaitykite – dabar nespauskite. Nelaimės atveju greitai 5 kartus paspauskite šoninį mygtuką (1), kuriuo išjungiate ekraną. Atsiras raudonas apskritimas: palaikykite jį arba palaukite 5 sekundes, ir telefonas paskambins 112.
+      Tik perskaitykite – dabar nespauskite. Nelaimės atveju greitai 5 kartus paspauskite šoninį mygtuką (1), kuriuo išjungiate ekraną. Atsiras raudonas apskritimas: palaikykite jį pirštu, kol telefonas paskambins 112. Kai kuriuose telefonuose jis paskambina pats po 5 sekundžių.
     image:
       src: media/shared/sos/sos-android.svg
       alt: 'Telefonas su dideliu raudonu apskritimu ekrane. 1 – dešinėje apibrėžtas šoninis mygtukas, šalia penki taškai.'
@@ -68,13 +69,13 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: 'Mygtukų nespauskite. Atidarykite **Nustatymai** ir paspauskite **SOS signalas** (1) – eilutę su raudonu ženklu. Pažiūrėkite, ar įjungta „Skambinti paspaudus 5 kartus“: tada pagalbą iškvies ir penki šoninio mygtuko paspaudimai.'
+    text: 'Mygtukų nespauskite. Atidarykite **Nustatymai** ir paspauskite **SOS signalas** (1) – eilutę su raudonu ženklu. Pažiūrėkite, ar įjungta „Skambinti palaikius ir atleidus“ – tada skambins du mygtukai. „Skambinti paspaudus 5 kartus“ įjungus, pagalbą iškvies ir penki šoninio mygtuko paspaudimai.'
     image:
       src: media/shared/sos/sos-settings-iphone.svg
       alt: 'Telefone nustatymų sąrašas. 1 – apibrėžta eilutė su raudonu ženklu.'
       marked: [SOS signalas]
       unmarked: {Nustatymai: earlier}
-    tip: Mygtukai dažnai prisispaudžia kišenėje? Tada šią eilutę palikite išjungtą.
+    tip: Mygtukai dažnai prisispaudžia kišenėje? Tada penkių paspaudimų eilutę palikite išjungtą.
   - title: Patikrinkite nustatymą
     kind: do
     only: [android]
@@ -85,6 +86,6 @@ steps:
       alt: 'Telefone nustatymų sąrašas. 1 – apibrėžta eilutė su raudonu ženklu.'
       marked: [Pagalbos iškvietimas kritiniu atveju]
       unmarked: {Nustatymai: earlier, Sauga ir kritinė padėtis: earlier}
-    tip: '„Samsung“ telefone – „Saugumas ir pavojus“, tada SOS eilutė. Ten pat galite nustatyti ir atgalinio skaičiavimo laiką.'
+    tip: '„Samsung“ telefone – „Saugumas ir pavojus“, tada SOS eilutė. Ten pat patikrinkite, kokiu numeriu skambins.'
 ---
 Telefonas lėktuvo režimu ar taupo akumuliatorių? Tada „Android“ penki paspaudimai neveikia – skambinkite 112 įprastai. „iPhone“ po skambučio parašys ir jūsų artimiesiems – kaip juos nurodyti, rodo 60 pamoka.
