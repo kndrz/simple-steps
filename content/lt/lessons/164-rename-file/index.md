@@ -6,7 +6,7 @@
 # - „Windows“: pažymėti failą ir paspausti F2 (Microsoft „Keyboard shortcuts in Windows“, 12445); kai kuriuose
 #   nešiojamuosiuose F2 veikia tik laikant Fn. Pakeitus raides po taško, „Windows“ klausia, ar tikrai keisti.
 # - „Mac“: pažymėti failą ir paspausti Return (Apple „Rename files, folders and disks on Mac“, mchlp1144).
-# - „Chromebook“: programoje „Failai“ pažymėti failą ir paspausti Ctrl + Enter (Google answer/183101).
+# - „Chromebook“: programoje „Failai“ pažymėti failą ir paspausti Ctrl + Enter (Google answer/1700055, „Rename a file“).
 # - Visur pažymima tik pavadinimo dalis iki taško, todėl įrašius naują vardą raidės po taško lieka.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/rename/).
 id: 164-rename-file
@@ -20,13 +20,14 @@ minutes: 2
 recipe: how-to
 level: everyday
 teaches: [rename-file]
+uses: [find-download]
 skills: {rename-file: Pervadinti failą}
 platforms: [windows, mac, chromebook]
 short:
   - Spustelėkite failą vieną kartą.
-  - „Windows“ – paspauskite „F2“; „Mac“ – „Return“; „Chromebook“ – kartu „Ctrl“ ir „Enter“.
+  - „Windows“ – paspauskite „F2“ (nešiojamajame – „Fn“ ir „F2“); „Mac“ – „Return“; „Chromebook“ – kartu „Ctrl“ ir „Enter“.
   - Įrašykite naują pavadinimą ir paspauskite „Enter“ („Mac“ – „Return“).
-  - Raides po taško (.pdf, .jpg) palikite.
+  - Jei vardo gale matote tašką ir raides (.pdf, .jpg), jas palikite.
 steps:
   - title: Failas su keistu vardu
     kind: read
@@ -46,36 +47,36 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Atidarykite aplanką su failu ir spustelėkite failą vieną kartą. Paspauskite „F2“. Įrašykite naują pavadinimą (1) ir paspauskite „Enter“. Raides po taško palikite.
+    text: Raskite failą keistu vardu ir spustelėkite jį vieną kartą. Paspauskite „F2“ (nešiojamajame gali reikėti laikyti „Fn“). Įrašykite naują pavadinimą (1) ir paspauskite „Enter“. Jei vardo gale matote tašką ir raides (.pdf), jas palikite.
     image:
       src: media/shared/rename/rename-windows.svg
       alt: 'Failų langas. Vienas failas pažymėtas, po juo – laukelis su pažymėtu pavadinimu. 1 – apibrėžtas tas laukelis.'
-    tip: Nieko neįvyko? Kai kuriuose nešiojamuosiuose laikykite „Fn“ ir paspauskite „F2“. Kompiuteris klausia, ar tikrai keisti raides po taško? Spauskite „Ne“.
+    tip: Nepavyksta su klavišu? Spustelėkite failą dešiniuoju pelės klavišu ir meniu viršuje pasirinkite pervadinimo ženklą. Kompiuteris klausia, ar tikrai keisti raides po taško? Spauskite „Ne“.
   - title: Pervadinkite failą
     kind: do
     only: [mac]
     away: true
-    text: Atidarykite aplanką su failu ir spustelėkite failą vieną kartą. Paspauskite „Return“. Įrašykite naują pavadinimą (1) ir vėl paspauskite „Return“. Raides po taško palikite.
+    text: Raskite failą keistu vardu ir spustelėkite jį vieną kartą. Paspauskite „Return“. Įrašykite naują pavadinimą (1) ir vėl paspauskite „Return“. Jei vardo gale matote tašką ir raides (.pdf), jas palikite.
     image:
       src: media/shared/rename/rename-mac.svg
       alt: 'Failų langas. Vienas failas pažymėtas, po juo – laukelis su pažymėtu pavadinimu. 1 – apibrėžtas tas laukelis.'
-    tip: Spustelėjote dukart ir failas atsidarė? Uždarykite jį ir spustelėkite tik kartą.
+    tip: Spustelėjote dukart ir failas atsidarė? Uždarykite jį ir spustelėkite tik kartą. „Mac“ klausia, ar keisti raides po taško? Spauskite „Keep .pdf“.
   - title: Pervadinkite failą
     kind: do
     only: [chromebook]
     away: true
-    text: Programoje „Failai“ spustelėkite failą vieną kartą. Kartu paspauskite „Ctrl“ ir „Enter“. Įrašykite naują pavadinimą (1) ir paspauskite „Enter“. Raides po taško palikite.
+    text: Programoje „Failai“ spustelėkite failą keistu vardu vieną kartą. Kartu paspauskite „Ctrl“ ir „Enter“. Įrašykite naują pavadinimą (1) ir paspauskite „Enter“. Jei vardo gale matote tašką ir raides (.pdf), jas palikite.
     image:
       src: media/shared/rename/rename-chromebook.svg
       alt: 'Failų langas. Vienas failas pažymėtas, po juo – laukelis su pažymėtu pavadinimu. 1 – apibrėžtas tas laukelis.'
     tip: Programos nerandate? Paspauskite paieškos klavišą ir įrašykite „failai“.
-  - title: Dabar – jūsų failas
+  - title: Patikrinkite
     kind: do
     away: true
-    text: Raskite failą keistu vardu – nuskaitytą dokumentą ar nuotrauką. Pervadinkite jį (1) taip, kad po metų žinotumėte, kas jame.
+    text: Po failu dabar matote naują vardą (1). Atidarykite failą – jis toks pats kaip buvo.
     image:
       src: media/shared/rename/rename-done.svg
       alt: 'Failų langas. Po vienu failu – ryškus, tamsus naujas pavadinimas. 1 – jis apibrėžtas.'
-    tip: Tokio failo nėra? Pervadinkite bet kurį savo failą, o paskui, jei norite, grąžinkite seną vardą.
+    tip: Liko senas vardas? Gal paspaudėte „Esc“ – pervadinkite dar kartą.
 ---
 Raidės po taško (.pdf, .jpg) sako kompiuteriui, kuo failą atidaryti. Jas ištrynėte ir failas nebeatsidaro? Pervadinkite dar kartą ir grąžinkite jas.
