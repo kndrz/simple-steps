@@ -10,7 +10,7 @@ check:
       - text: Padedu ragelį.
         right: true
         why: Teisingai. Įmonės telefonu neprašo nieko diegti.
-  - question: Sūnus pats paprašė įsidiegti programą, kad jis iš toli sutvarkytų jūsų kompiuterį. Ar galima?
+  - question: Paprašėte sūnaus pagalbos. Jis paskambina jums įprastu savo numeriu ir sako įsidiegti programą, kad sutvarkytų kompiuterį iš toli. Ar galima?
     answers:
       - text: Galima – jūs patys paprašėte pagalbos ir žinote, kas prisijungia.
         right: true

@@ -8,7 +8,7 @@ check:
       - text: I hang up.
         right: true
         why: Right. Companies don't ask you to install anything over the phone.
-  - question: Your son himself asked you to install a program so he can fix your computer from afar. Is that OK?
+  - question: You asked your son for help. He calls from his usual number and asks you to install a program to fix your computer from afar. Is that OK?
     answers:
       - text: Yes; you asked for help yourself and know who connects.
         right: true

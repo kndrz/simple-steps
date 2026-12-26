@@ -4,7 +4,7 @@ check:
   - question: Su moterimi iš pažinčių programėlės rašotės du mėnesius. Ji prašo 300 € bilietui pas jus. Ką darote?
     answers:
       - text: Perku bilietą pats, kai susitarsime per vaizdo skambutį.
-        why: Ir šiuo atveju pinigai gali dingti. Pirma vaizdo skambutis, pinigų nesiųskite.
+        why: Ir taip pinigai gali dingti. Pinigų ir bilietų nesiųskite nematytam žmogui.
       - text: Pinigų nesiunčiu ir pasakoju artimam žmogui.
         right: true
         why: Teisingai. Prašymas pinigų iš nematyto žmogaus – sukčių ženklas.

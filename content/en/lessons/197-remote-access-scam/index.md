@@ -4,11 +4,12 @@ status: published
 order: 433
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "fbea57583c7e", practice: "90deb2e5eb80"}
-countryChecked: [step 3 warning]
+translatedFrom: {lang: lt, source: "7598a9f15565", practice: "fedb39ad1155"}
+countryChecked: [step 3 warning, step 3 tip]
 title: A caller says to install a program? Hang up
 summary: The “bank” or a “technician” asks you to install a program so they can help. Then they see your screen and can take your money.
 minutes: 3
+sensitive: true
 recipe: stay-safe
 level: everyday
 teaches: [remote-access-scam]
@@ -43,13 +44,14 @@ steps:
   - title: Call the bank yourself
     kind: do
     away: true
-    text: Take your bank card. Call the number written on its back. Tell them who called.
+    text: Call your bank on the number written on the back of your card. Tell them who called.
     image:
       src: media/shared/safety/call-back.svg
       alt: The back of a payment card, with the bank's phone number outlined. An arrow points to a phone dialling this number.
     warning: Already installed it and let them in? Switch the device off, then call the bank from another phone. Then the police.
-    tip: Before using the device again, have a technician check it. Change your passwords from another device.
+    tip: Before using the device again, remove that program and have a technician check it. Change your bank and email passwords from another device. Then report it to the police.
 country:
   step 3 warning: the police
+  step 3 tip: where to report a scam
 ---
-The caller may also be “Microsoft”, “your internet provider” or an “investment manager”. The words differ; the request is the same. Install a program a caller names only if you asked for help yourself and know who you're talking to. More signs of scams are in lesson 4.
+The caller may also be “Microsoft”, “your internet provider” or an “investment manager”. The words differ; the request is the same. Install a program a caller names only if you asked for help yourself and know who you're talking to. More signs of scams are in [lesson 4](lesson:04-scams).

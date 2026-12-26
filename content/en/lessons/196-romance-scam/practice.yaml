@@ -2,7 +2,7 @@ check:
   - question: You've been chatting with a woman from a dating app for two months. She asks for 300 for a ticket to visit you. What do you do?
     answers:
       - text: I buy the ticket myself once we agree on a video call.
-        why: Even then the money can vanish. Video call first, and send no money.
+        why: The money can still vanish. Send no money or tickets to someone you've never met.
       - text: I send no money and tell someone close.
         right: true
         why: Right. Asking for money when you've never met is a scam sign.

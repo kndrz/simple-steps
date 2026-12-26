@@ -7,7 +7,7 @@
 # - vengia vaizdo skambučio („neveikia kamera“); istorijos: karys ar gydytojas užsienyje, gydymas, kelionė, muitas,
 #   užblokuota kortelė; nesiųskite intymių nuotraukų – jomis šantažuojama;
 # - „Niekada neperveskite pinigų nepažįstamiems.“
-# Pokalbio vardas sugalvotas. Paveikslėlio nėra: pamoka – apie sprendimą, ne mygtukus.
+# Pokalbio vardas sugalvotas. Paveikslėlis – 75 pamokos įklijavimo piešinys (media/shared/phone/paste.svg).
 id: 196-romance-scam
 status: published
 order: 432
@@ -16,6 +16,7 @@ reviewed: 2026-12-26
 title: Draugas internete prašo pinigų? Sustokite
 summary: Nauja pažintis internete, ilgi pokalbiai, o paskui – skubiai reikia pinigų. Kaip atpažinti sukčių, net kai jis atrodo artimas.
 minutes: 4
+sensitive: true
 recipe: stay-safe
 level: everyday
 teaches: [romance-scam]
@@ -25,7 +26,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Pažįstate žmogų tik iš pokalbių, o jis prašo pinigų? Nesiųskite.
   - Sukčiai rašo savaites, kol jais pasitikite. Paskui atsiranda bėda, kuriai reikia pinigų.
-  - Vengia vaizdo skambučio ir vis neatvažiuoja? Tai ženklas.
+  - Vengia vaizdo skambučio ir vis neatvažiuoja? Tai ženklas. Bet ir vaizdo skambutis nieko neįrodo.
   - Pasitarkite su artimu žmogumi. Jau pervedėte? Iškart skambinkite bankui.
 steps:
   - title: Graži pažintis
@@ -44,16 +45,28 @@ steps:
       - text: Pervesti – juk jis grąžins
         why: Negrąžins. Po pirmo karto atsiras nauja bėda ir nauja suma.
         good: false
-      - text: Nesiųsti ir paprašyti vaizdo skambučio
-        why: Tinka. Tikras žmogus gali parodyti veidą. Sukčius išsisukinės.
+      - text: Nesiųsti ir pasitarti su artimu žmogumi
+        why: Tinka. Pinigų nesiųskite net po vaizdo skambučio – veidą irgi galima suklastoti.
         good: true
   - title: Pasitarkite
     kind: read
     text: |
       „Niekam nesakyk“ – sukčiaus žodžiai. Papasakokite artimam žmogui. Iš šalies apgaulę pamatyti lengviau.
     warning: Jau pervedėte? Iškart skambinkite savo bankui, tada – policijai 112. Bankas kartais dar spėja sustabdyti mokėjimą.
-    tip: Intymių nuotraukų nesiųskite – sukčiai jomis šantažuoja.
+    tip: Intymių nuotraukų nesiųskite – sukčiai jomis šantažuoja. Jau išsiuntėte ir grasina? Nemokėkite – praneškite policijai, Lietuvoje ir svetainėje epolicija.lt.
+  - title: Parašykite artimam žmogui
+    kind: do
+    away: true
+    text: |
+      Atidarykite pokalbį su artimu žmogumi. Įklijuokite šią žinutę ir išsiųskite.
+    prompt: Susipažinau internete su žmogumi. Gyvai nesame susitikę, o dabar jis prašo pinigų. Pažiūrėk, ar tai ne sukčius, prieš man ką nors siunčiant.
+    image:
+      src: media/shared/phone/paste.svg
+      alt: 'Telefone pirštas laikomas tuščiame teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
+    tip: Telefone nukopijuokite žinutę, palaikykite pirštą ant laukelio ir spauskite **Įklijuoti**. Skaitote kompiuteriu? Parašykite savais žodžiais.
 country:
   step 3 warning: the police number, 112
+  step 3 tip: 'where to report a scam in Lithuania: epolicija.lt'
 ---
-Profilio nuotraukos dažnai pavogtos iš kitų žmonių. Kas jus myli, tas neprašo pinigų iš žmogaus, kurio nėra matęs. Daugiau sukčių ženklų – 4 pamokoje.
+Profilio nuotraukos dažnai pavogtos iš kitų žmonių. Kas jus myli, tas neprašo pinigų iš žmogaus, kurio nėra matęs. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).

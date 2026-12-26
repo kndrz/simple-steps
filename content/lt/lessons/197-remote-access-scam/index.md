@@ -16,6 +16,7 @@ reviewed: 2026-12-26
 title: Skambina ir liepia įsidiegti programą? Padėkite ragelį
 summary: „Bankas“ ar „technikas“ prašo įsidiegti programą, kad padėtų. Tada jis mato jūsų ekraną ir gali išvilioti pinigus.
 minutes: 3
+sensitive: true
 recipe: stay-safe
 level: everyday
 teaches: [remote-access-scam]
@@ -50,13 +51,14 @@ steps:
   - title: Paskambinkite bankui patys
     kind: do
     away: true
-    text: Paimkite banko kortelę. Paskambinkite numeriu, kuris parašytas jos kitoje pusėje. Papasakokite, kas skambino.
+    text: Paskambinkite bankui numeriu, kuris parašytas kortelės kitoje pusėje. Papasakokite, kas skambino.
     image:
       src: media/shared/safety/call-back.svg
       alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriuo šis numeris renkamas.
     warning: Jau įsidiegėte ir leidote prisijungti? Išjunkite įrenginį, tada iš kito telefono skambinkite bankui. Paskui – policijai 112.
-    tip: Įrenginį prieš vėl naudodami duokite patikrinti meistrui. Slaptažodžius pakeiskite iš kito įrenginio.
+    tip: Prieš vėl naudodami įrenginį, ištrinkite tą programą ir duokite jį patikrinti meistrui. Banko ir el. pašto slaptažodžius pakeiskite iš kito įrenginio. Lietuvoje policijai galite pranešti ir svetainėje epolicija.lt.
 country:
   step 3 warning: the police number, 112
+  step 3 tip: 'where to report a scam in Lithuania: epolicija.lt'
 ---
-Skambinti gali ir „Microsoft“, „interneto tiekėjas“ ar „investicijų vadybininkas“ – žodžiai skiriasi, prašymas tas pats. Programą, kurią jums įvardija nepažįstamas skambinantysis, diekite tik tada, kai pats ieškojote pagalbos ir žinote, su kuo kalbate. Daugiau sukčių ženklų – 4 pamokoje.
+Skambinti gali ir „Microsoft“, „interneto tiekėjas“ ar „investicijų vadybininkas“ – žodžiai skiriasi, prašymas tas pats. Programą, kurią jums įvardija nepažįstamas skambinantysis, diekite tik tada, kai patys ieškojote pagalbos ir žinote, su kuo kalbate. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).

@@ -13,9 +13,10 @@ status: published
 order: 431
 group: safe
 reviewed: 2026-12-26
-title: SMS „sumokėkite už siuntinį“? Tai sukčiai
+title: SMS „sumokėkite už siuntinį“? Pirma patikrinkite
 summary: Žinutė sako, kad siuntinys sulaikytas, ir prašo sumokėti porą eurų. Kaip atpažinti apgaulę ir kur siuntą patikrinti patiems.
 minutes: 3
+sensitive: true
 recipe: stay-safe
 level: everyday
 teaches: [parcel-scam]
@@ -23,12 +24,14 @@ skills: {parcel-scam: Atpažinti netikrą žinutę apie siuntinį}
 uses: [spot-scam, parcel-locker]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Žinutė prašo sumokėti už siuntinį per nuorodą? Nespauskite – tai sukčiai.
-  - Kurjeriai kortelės duomenų žinutėmis neprašo.
+  - Žinutė prašo sumokėti už siuntinį per nuorodą? Nespauskite – patikrinkite patys. Dažniausiai tai sukčiai.
+  - Kurjeriai neprašo žinute sumokėti už pristatymą.
   - Siuntą patikrinkite patys – parduotuvės laiške arba kurjerio programėlėje.
   - 'Jau suvedėte kortelę? Iškart skambinkite savo bankui, tada – policijai: 112.'
 country:
   short 4: 'the number to call the police in Lithuania (112)'
+  step 4 tip: 'where to report a scam in Lithuania: epolicija.lt'
+  step 3 tip: 'where to forward a scam text in Lithuania: the cyber security centre (1843)'
 steps:
   - title: Siuntinys „sulaikytas“
     kind: read
@@ -52,15 +55,16 @@ steps:
   - title: Patikrinkite siuntą patys
     kind: do
     away: true
-    text: Atidarykite parduotuvės laišką apie užsakymą ir paspauskite jo mygtuką siuntai sekti (1). Ten matysite, kur siunta iš tikrųjų.
+    text: Parduotuvės laiške apie užsakymą paspauskite siuntos sekimo mygtuką (1). Ten matysite, kur siunta iš tikrųjų. Nieko neužsisakėte ir nieko nespaudėte? Žinutę ištrinkite.
     image:
       src: media/shared/parcel/parcel-track.svg
       alt: 'Du telefonai. 1 – laiške apie užsakymą apibrėžtas mėlynas mygtukas. Paskui puslapis su siuntos keliu: trys žali taškai ir vienas tuščias.'
-    tip: Nieko neužsisakėte? Tada ir siuntinio nėra – žinutę ištrinkite.
+    tip: Sukčių žinutę Lietuvoje galite persiųsti Nacionaliniam kibernetinio saugumo centrui – numeriu 1843.
   - title: Jau suvedėte kortelę?
     kind: read
     text: |
-      Iškart skambinkite savo bankui numeriu nuo kortelės ir paprašykite ją užblokuoti. Žinutės netrinkite – ji pravers policijai.
+      Iškart skambinkite savo bankui numeriu nuo kortelės ir paprašykite ją užblokuoti. Žinutės netrinkite. Paskui praneškite policijai.
+    tip: Lietuvoje policijai galite pranešti ir svetainėje epolicija.lt.
     warning: Skambina „bankas“ ir prašo kodo, kad „atšauktų mokėjimą“? Padėkite ragelį – tai tie patys sukčiai.
 ---
-Tikras kurjeris rašo apie siuntą, kurią laukiate, ir sekimo numerį jau turite parduotuvės laiške. Muitą kartais tenka sumokėti ir iš tikrųjų – tada patikrinkite kurjerio programėlėje ar svetainėje, kurią atsidarote patys, ne per nuorodą. Daugiau sukčių ženklų – 4 pamokoje.
+Tikras kurjeris rašo apie siuntą, kurią laukiate, ir sekimo numerį jau turite parduotuvės laiške. Muitą kartais tenka sumokėti ir iš tikrųjų – tada patikrinkite kurjerio programėlėje ar svetainėje, kurią atsidarote patys, ne per nuorodą. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).
