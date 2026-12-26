@@ -1,0 +1,33 @@
+# Check yourself for lesson 202 (docs/LESSONS.md): each question is a new situation.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You copied a customer number and want to send it. The paper says 3071 4485, your message says 3011 4485. What do you do?
+    image:
+      src: media/shared/lens/copy-differ.svg
+      alt: 'The number 3071 4485 on paper, and 3011 4485 in a box on the phone.'
+    answers:
+      - text: I send it. Only one digit is different.
+        why: One different digit makes it another number. It may belong to another customer.
+      - text: I correct the message from the paper.
+        right: true
+        why: The number on the paper is the right one. After correcting it, compare all of it once more.
+      - text: I leave it. The phone reads better than I do.
+        why: The phone can mix up characters that look alike. The right number is on the paper.
+  - question: A repairer asks you to text them the washing machine's serial number. The label has twenty letters and digits. What do you do?
+    answers:
+      - text: I copy it with the camera and compare it with the label.
+        right: true
+        why: There is nothing to type, and comparing shows you if the phone mixed something up.
+      - text: I copy it with the camera and send it to them straight away.
+        why: The phone may have mixed up 0 and O, or 1 and l. Compare first.
+      - text: I type only the first five characters.
+        why: They asked for the whole number. The camera copies all of it.
+  - question: You pasted an account number from a paper bill into a payment form and checked it once. What do you do before you pay?
+    answers:
+      - text: I paste the same number again.
+        why: It is the same copy, so a mistake in it would stay. Compare it with the paper.
+      - text: Nothing. I have already checked it once.
+        why: One mistake is easy to miss. When you pay, compare twice.
+      - text: I compare it with the paper once more.
+        right: true
+        why: With a mistake, the money can go to the wrong place. A second look takes a few seconds.
