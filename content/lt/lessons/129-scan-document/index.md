@@ -49,7 +49,7 @@ steps:
     text: Atidarykite „Užrašai“ ir sukurkite naują užrašą. Apačioje paspauskite sąvaržėlę (1), tada **Nuskaityti dokumentą** (2).
     image:
       src: media/shared/scan/scan-iphone.svg
-      alt: 'Telefone užrašas. 1 – apačioje apibrėžta sąvaržėlė. 2 – iššokusiame meniu apibrėžta eilutė su rėmelio ženklu.'
+      alt: 'Telefone užrašas, jo apačia parodyta dar kartą, padidinta. 1 – apačioje apibrėžta sąvaržėlė. 2 – iššokusiame meniu apibrėžta eilutė su rėmelio ženklu.'
       marked: [Nuskaityti dokumentą]
     tip: Sąvaržėlės nematote? Pirmiausia paspauskite užrašo tekstą. Senesnėje „iPhone“ sistemoje vietoj sąvaržėlės – fotoaparato ženklas.
   - title: Atidarykite skenerį
@@ -90,7 +90,7 @@ steps:
     text: Įrašykite pavadinimą, pasirinkite .pdf ir paspauskite **Išsaugoti** (1). Failas liks „Google“ diske.
     image:
       src: media/shared/scan/scan-save.svg
-      alt: 'Telefone išsaugojimo langas: pavadinimo laukelis, du pasirinkimai, iš kurių pirmasis pažymėtas. 1 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
+      alt: 'Telefone išsaugojimo langas: pavadinimo laukelis, du pasirinkimai, iš kurių pirmasis pažymėtas. Apačia dešinėje parodyta dar kartą, padidinta. 1 – apibrėžtas mėlynas mygtukas.'
       marked: [Išsaugoti]
 ---
 Lapą padėkite ant tamsaus stalo, šviesa tegu krenta iš viršaus – kraštai matysis geriau.

@@ -39,7 +39,7 @@ steps:
     text: Open Notes and start a new note. At the bottom, press the paperclip (1), then **Scan Documents** (2).
     image:
       src: media/shared/scan/scan-iphone.svg
-      alt: 'A note on the phone. 1: the paperclip at the bottom outlined. 2: the row with a frame sign in the menu that popped up, outlined.'
+      alt: 'A note on the phone, its bottom part shown again, enlarged. 1: the paperclip at the bottom outlined. 2: the row with a frame sign in the menu that popped up, outlined.'
       marked: [Scan Documents]
     tip: No paperclip? Press the text of the note first. On an older iPhone system, there's a camera sign instead of the paperclip.
   - title: Open the scanner
@@ -80,7 +80,7 @@ steps:
     text: Type a name, pick .pdf and press **Save** (1). The file stays in Google Drive.
     image:
       src: media/shared/scan/scan-save.svg
-      alt: 'A save window on the phone: a name box and two choices, the first one picked. 1: the blue button at the bottom right outlined.'
+      alt: 'A save window on the phone: a name box and two choices, the first one picked. The bottom right is shown again, enlarged. 1: the blue button outlined.'
       marked: [Save]
 ---
 Put the page on a dark table with the light from above, and the edges show better.

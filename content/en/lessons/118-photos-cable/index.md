@@ -41,7 +41,7 @@ steps:
     text: Connect the phone to the computer with its charging cable and unlock it. When the phone asks (1), press “Allow” or pick “File transfer” on Android (photo transfer for a Mac). On an iPhone, press “Trust” and type the unlock code.
     image:
       src: media/shared/photocable/cable-connect.svg
-      alt: 'A laptop connected to a phone with a cable. 1: in the window that popped up on the phone, the first option outlined.'
+      alt: 'A laptop connected to a phone with a cable. The window that popped up on the phone is shown again, enlarged. 1: the first option in it outlined.'
     tip: Android asks nothing? Swipe down from the top and press the USB notification. Still only charging? Some cables only charge. Try another one.
   - title: Import the photos
     kind: do

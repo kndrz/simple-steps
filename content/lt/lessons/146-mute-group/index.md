@@ -43,7 +43,7 @@ steps:
     text: Paspauskite apvalų mygtuką su varpeliu (1). Kitose programėlėse tai eilutė su varpeliu, dažnai su žodžiu „Nutildyti“ (2) – paspauskite ją.
     image:
       src: media/shared/chat/mute-bell.svg
-      alt: 'Du telefonai su grupės informacija. 1 – po grupės pavadinimu apibrėžtas apvalus mygtukas su varpeliu. 2 – sąraše apibrėžta eilutė su varpeliu ir jungikliu.'
+      alt: 'Du telefonai su grupės informacija. Kairiajame apvalūs mygtukai po grupės pavadinimu šalia parodyti padidinti; 1 – apibrėžtas mygtukas su varpeliu. Dešiniajame 2 – sąraše apibrėžta eilutė su varpeliu ir jungikliu.'
     tip: Grupė telefono žinutėse? „iPhone“ – viršuje paspauskite grupę ir įjunkite „Slėpti įspėjimus“. „Android“ – trys taškai, „Išsami grupės informacija“, „Pranešimai“, „Tylūs“.
   - title: Pasirinkite ilgiausią laiką
     kind: do
@@ -51,7 +51,7 @@ steps:
     text: Jei klausia, kiek laiko, pasirinkite ilgiausią – „Visada“ arba „Kol vėl įjungsiu“ (1). Jei yra mygtukas „Gerai“, paspauskite jį. Sąraše prie grupės atsiras perbrauktas varpelis (2).
     image:
       src: media/shared/chat/mute-always.svg
-      alt: 'Du telefonai. 1 – lange su trimis pasirinkimais apibrėžtas ilgiausias laikas. 2 – pokalbių sąraše prie grupės apibrėžtas perbrauktas varpelis.'
+      alt: 'Du telefonai. 1 – lange su trimis pasirinkimais apibrėžtas ilgiausias laikas. 2 – pokalbių sąraše grupės eilutė šalia parodyta padidinta, joje apibrėžtas perbrauktas varpelis.'
     tip: Norite vėl girdėti grupę? Tame pačiame meniu dar kartą paspauskite varpelį.
 ---
 Nutildyta grupė nedingsta: žinutes perskaitysite, kai patogu. „WhatsApp“ vis tiek praneš, jei kas nors jus paminės (@vardas) ar atsakys į jūsų žinutę.
