@@ -22,7 +22,7 @@ teaches: [translate-page]
 skills: {translate-page: Išversti tinklalapį}
 platforms: [windows, mac, chromebook, android]
 short:
-  - Kompiuteryje – dešiniuoju pelės mygtuku tuščioje puslapio vietoje, tada „Versti į …“.
+  - Kompiuteryje spustelėkite dešiniuoju pelės mygtuku tuščioje puslapio vietoje ir pasirinkite „Versti į …“.
   - Telefone – „Chrome“ trys taškai viršuje, tada „Versti“.
   - Pasirinkite savo kalbą. Kita kalba grąžina originalą.
   - Vertimas ne visada tikslus – svarbų dokumentą pasitikslinkite.
@@ -35,7 +35,7 @@ steps:
     image:
       src: media/shared/translate/translate-menu.svg
       alt: 'Naršyklės langas su tekstu svetima kalba. 1 – meniu apibrėžta eilutė su vertimo ženklu. 2 – viršuje dešinėje apibrėžtas vertimo ženklas.'
-    tip: „Mac“ kompiuteryje spustelėkite dviem pirštais.
+    tip: Nėra dešiniojo mygtuko („Mac“, „Chromebook“)? Spustelėkite jutikliniu kilimėliu dviem pirštais.
   - title: Pasirinkite savo kalbą
     kind: do
     only: [windows, mac, chromebook]
