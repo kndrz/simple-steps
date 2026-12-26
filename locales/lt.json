@@ -333,11 +333,15 @@
     "close": "Grįžti prie žingsnio",
     "shot": "Padarykite ekrano kopiją ten, kur įstrigote.",
     "shotHow": "Kaip padaryti ekrano kopiją?",
+    "askFirst": "Grįžkite į šią pamoką ir nukopijuokite šį klausimą.",
     "ask": "Grįžkite į šios pamokos skirtuką ir nukopijuokite šį klausimą.",
     "openAi": "Atidarykite „{name}“ ir pridėkite ekrano kopiją.",
     "send": "„{name}“ laukelyje įklijuokite klausimą po ekrano kopija ir išsiųskite.",
     "askText": "Darau pamoką „{lesson}“, esu žingsnyje „{step}“. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.",
     "askTextRead": "Skaitau pamoką „{lesson}“, esu žingsnyje „{step}“. Ekrano kopijoje – mano ekranas. Paaiškink paprastais žodžiais, ką čia parašyta.",
+    "askOnPhone": "Šį žingsnį darote telefonu, tad šio kompiuterio ekrano kopija nepadės. Paklauskite DI žodžiais: nukopijuokite šį klausimą.",
+    "openAiOnPhone": "Atidarykite „{name}“, spustelėkite teksto laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“) ir išsiųskite klausimą. DI paklaus, ką rodo jūsų telefonas.",
+    "askTextOnPhone": "Darau pamokos „{lesson}“ žingsnį „{step}“ telefonu. Paklausk, ką matau telefono ekrane, tada sakyk, ką spausti, po vieną žingsnį, paprastais žodžiais.",
     "person": "Arba paprašykite žmogaus pagalbos",
     "inStep": "Šiame žingsnyje",
     "askAi": "Vis dar neaišku? Paklauskite DI",
@@ -350,7 +354,7 @@
     "openKey": "Atidaryti „{name}“",
     "shotOn": {
       "android": "„Android“: vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.",
-      "iphone": "„iPhone“: vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.",
+      "iphone": "„iPhone“: vienu metu paspauskite šoninį ir garsumo didinimo mygtukus. „iPad“: viršutinį ir bet kurį garsumo mygtuką.",
       "computer": "Kompiuteryje vienu metu paspauskite klavišus. „Windows“: „Windows“ klavišą, „Shift“ ir „S“. „Mac“: „Control“, „Shift“, „Cmd“ ir „3“. „Chromebook“: „Ctrl“ ir langų rodymo klavišą."
     },
     "addOn": {
