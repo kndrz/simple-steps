@@ -49,7 +49,7 @@ steps:
   - title: Atsirado Č, o ne @
     kind: read
     text: |
-      Č vietoj @ reiškia, kad kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikykite dešinįjį „Alt“ (1) ir „Shift“ (2), tada paspauskite 2 (3). „Mac“ – vietoj „Alt“ antras klavišas nuo tarpo, „Option“.
+      Č vietoj @ reiškia, kad kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikykite dešinįjį „Alt“ (1) ir „Shift“ (2), tada paspauskite 2 (3). „Mac“ – vietoj „Alt“ antras klavišas į dešinę nuo tarpo, „Option“.
     image:
       src: media/shared/keyboard/at-altgr.svg
       alt: 'Klaviatūra. 1 – dešinėje nuo tarpo apibrėžtas klavišas. 2 – kairėje apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
