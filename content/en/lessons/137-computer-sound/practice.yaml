@@ -1,0 +1,30 @@
+# Check yourself for lesson 137 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: On a video call, the other person is talking but you hear nothing. Where do you look first?
+    answers:
+      - text: At the speaker sign by the clock.
+        right: true
+        why: It shows whether the sound is muted.
+      - text: I call a technician to fix the computer.
+        why: Too soon. Check the sound by the clock first.
+      - text: I restart the computer.
+        why: Usually not needed. Look at the sign by the clock.
+  - question: The speaker sign has a cross on it. What does it mean?
+    answers:
+      - text: The sound is muted.
+        right: true
+        why: Click the sign and the sound comes back.
+      - text: The speakers are broken and need replacing.
+        why: No. The sound is just muted; click the sign.
+      - text: The computer has a virus.
+        why: No. It's just muted sound.
+  - question: You put on headphones, but music still plays from the speakers. What do you do?
+    answers:
+      - text: The arrow by the slider, then the headphones.
+        right: true
+        why: That sends the sound to your headphones.
+      - text: I drag the slider all the way to the left.
+        why: That only turns the sound off. Pick the headphones in the list.
+      - text: I unplug and plug in the headphones ten times.
+        why: No need. Pick the headphones by the slider.
