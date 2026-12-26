@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 108 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Vakare skaitote naujienas, ir ekranas atrodo per melsvas. Ką darote?
+    answers:
+      - text: Įjungiu nakties šviesą.
+        right: true
+        why: Spalvos taps šiltesnės, o raidės liks aiškios.
+      - text: Užsidedu akinius nuo saulės.
+        why: Nereikia. Telefonas pats pašiltins spalvas.
+      - text: Skaitau toliau ir nieko nekeičiu.
+        why: Galima, bet šiltos spalvos vakare patogesnės.
+  - question: Nakties šviesą įjungėte nuo 22:00 iki 7:00. Kas bus ryte?
+    answers:
+      - text: Spalvos grįš pačios.
+        right: true
+        why: Tvarkaraštis išjungia nakties šviesą nustatytu laiku.
+      - text: Reikės išjungti ranka.
+        why: Ne. Tvarkaraštis tai padarys pats.
+      - text: Ekranas liks geltonas visą dieną.
+        why: Ne. Ryte spalvos grįš.
+  - question: Spalvos vakare per daug geltonos. Ką darote?
+    answers:
+      - text: Slankikliu pasirenku švelnesnes.
+        right: true
+        why: Galite pasirinkti, kiek šiltos bus spalvos.
+      - text: Visai išjungiu nakties šviesą.
+        why: Nebūtina. Užtenka pasirinkti švelnesnes spalvas.
+      - text: Sumažinu ryškumą iki galo.
+        why: Raidės taps sunkiai įskaitomos. Pasirinkite švelnesnes spalvas.

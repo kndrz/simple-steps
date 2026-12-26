@@ -1,99 +1,32 @@
-# "Try it" for lesson 20 (docs/LESSONS.md, "Try it").
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The keys
-# are named as the store shows them in your language (the lesson's words). The two look-alikes are
-# made up; keep their makers made up too.
-try:
-  step: 4
-  screen: app-store
-  words:
-    details: true
-    store: Web store
-    placeholder: Search extensions
-    install: Add to Chrome
-    open: Remove from Chrome
-    installing: Adding
-    apps:
-      - id: copy
-        name: Translator for Google
-        maker: fasttools-dev
-        line: ★ 5.0 · 40 users
-        icon: languages
-      - id: real
-        name: Google Translate
-        maker: Google ✓
-        line: ★ 4.4 · 10,000,000 users
-        icon: languages
-      - id: plus
-        name: Google Translate Plus
-        maker: Translate Plus Team
-        line: ★ 4.9 · 2,000 users
-        icon: languages
-  tasks:
-    - do: tap
-      target: search-box
-      ask: Press the search box of the store.
-      feedback:
-        right: The search box is ready. Now you can type.
-        again: The search box is the long field at the top, under the store's name.
-        hint: It is the field with a magnifying glass.
-    - do: type
-      target: search-box
-      ask: Type **translate**, then press Enter.
-      accept: [translate, translator, google translate, translation, translate google]
-      feedback:
-        right: Three translators appear. They look alike.
-        again: Type the word **translate** in the field under the screen, then press Enter.
-        hint: Type translate. Small typing mistakes are fine.
-    - do: tap
-      target: real
-      show: results
-      ask: Which one does Google offer? Look under each name, then press that extension.
-      wrong:
-        copy: Look under the name. A maker nobody knows, **fasttools-dev**, made this one. Google is only in its name.
-        plus: Look under the name. **Translate Plus Team** made this one, not Google.
-      feedback:
-        right: Its own page opens. Google offers it. The tick means that Google has checked who the maker is.
-        again: The first small line under each name says who offers it.
-        hint: It is the second one. Under its name it says Google, with a tick.
-  done:
-    text: 'You opened the real one and saw its maker. Nothing was added: this was practice. Now do it for real: in the store, press Google Translate. On its page, look under the name at who offers it.'
-    show: details
-
-# "Check yourself" (docs/LESSONS.md, "Try it and Check yourself"). Translating: keep the order of the
-# answers, right: and the picture; the keys in bold are the lesson's own words.
+# "Check yourself" for lesson 20 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
+# to judge. Translating: translate the words, keep the order of the answers and right:. The extension names,
+# but Google Translate, are made up.
+# No Try it screen: the list is opened in the real browser.
 check:
-  - question: A window on a website says you must install an extension to watch a video. What do you do?
-    image:
-      src: media/shared/explain/toolbox.svg
-      alt: A blue toolbox stands on the floor with a hammer and a screwdriver in it. A person stands on one side. On the other, someone else holds out one more tool, a yellow spanner.
+  - question: 'In the list: Google Translate (you use it daily) and “Super Coupons Plus” (you don’t know it). Which do you remove?'
     answers:
-      - text: I close it. I take extensions only from the browser's own store.
+      - text: I remove “Super Coupons Plus”.
         right: true
-        why: A window that hurries you to install something is a warning sign. The store is the place for extensions.
-      - text: I install it. The video needs it.
-        why: That is one of the signs of a bad extension. Close the window.
-      - text: I install it, and remove it after the video.
-        why: While it is there, it can read every page you open. Do not add it at all.
-  - question: You press **Add to Chrome**. The window lists **Read and change all your data on all websites**. You cannot see why the extension needs it. What do you do?
-    image:
-      src: media/shared/browser/extension-sees.svg
-      alt: A web page with a bank card and a password field. Next to them a large puzzle piece with an eye. Dotted lines go from the eye to the card and to the password.
+        why: You don’t remember adding it. Ones like this often show the ads.
+      - text: I remove both, just in case.
+        why: You use the translator. Keep it.
+      - text: I keep both. They do no harm.
+        why: An extension you don’t know is worth removing. Need it? Add it again.
+  - question: 'A website says: “To watch the film, add this extension.” What do you do?'
     answers:
-      - text: I press **Cancel**. Nothing is added.
+      - text: I close the page.
         right: true
-        why: With that permission it sees everything. Some honest tools need it, but you cannot see why this one does.
-      - text: I press **Add extension**. They all ask for this.
-        why: Not all of them. A calculator does not need it. If you cannot see why, press **Cancel**.
-      - text: I add it now and read the reviews later.
-        why: 'Check first: who made it, what people write and what it asks for.'
-  - question: Since you added an extension, adverts appear everywhere and your search page has changed. What do you do?
+        why: A page that pushes you to install something is a warning sign.
+      - text: I add it. The film needs it.
+        why: That is often how ad-showing extensions get in. Close the page.
+      - text: I add it and remove it after the film.
+        why: While it is installed, it sees your pages. Better not to add it at all.
+  - question: Your search page suddenly changed and shows lots of ads. What do you do?
     answers:
-      - text: 'I remove it: puzzle button, three dots, **Remove from Chrome**.'
+      - text: I remove the extension I don’t know.
         right: true
-        why: These are signs of a bad extension. If you typed a password since, change it too.
-      - text: I add another extension that blocks the adverts.
-        why: A second extension does not fix the first one. Remove the bad one.
-      - text: I open **Settings** and set the old search page back.
+        why: Such a change often comes with an unknown extension. Remove it, and you see fewer ads.
+      - text: I set the old search page back in Settings.
         why: The extension will change it back again. Remove the extension first.
-      - text: I restart the computer. It will go away.
-        why: A restart does not remove an extension. Remove it from the list.
+      - text: I add another extension to block ads.
+        why: Another unknown extension can make it worse. First remove the one you don’t know.

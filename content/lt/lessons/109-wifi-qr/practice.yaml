@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 109 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Atvažiavo sūnus su draugu, ir draugas klausia „Wi-Fi“. Ką darote?
+    answers:
+      - text: Parodau kodą savo telefone.
+        right: true
+        why: Jis nuskaitys kodą ir prisijungs be klaidų.
+      - text: Padiktuoju slaptažodį.
+        why: Galima, bet ilgą slaptažodį lengva perrašyti su klaida.
+      - text: Duodu jam savo telefoną.
+        why: Nereikia. Užtenka parodyti kodą.
+  - question: Svečias nukreipė fotoaparatą į kodą. Kas toliau?
+    answers:
+      - text: Jis paspaudžia pasiūlymą prisijungti.
+        right: true
+        why: Tada „Wi-Fi“ jo telefone veiks.
+      - text: Jis perrašo kodą ranka.
+        why: Ne. Telefonas kodą perskaito pats.
+      - text: Jis nufotografuoja kodą.
+        why: Nereikia. Užtenka nukreipti fotoaparatą.
+  - question: Nepažįstamas žmogus prašo nufotografuoti jūsų „Wi-Fi“ kodą. Ką darote?
+    answers:
+      - text: Neparodau kodo.
+        right: true
+        why: Kode yra slaptažodis. Rodykite jį tik tiems, kam patys norite.
+      - text: Parodau, kode nieko svarbaus nėra.
+        why: Kode yra jūsų „Wi-Fi“ slaptažodis.
+      - text: Parodau, bet tik trumpam.
+        why: Nuskaityti užtenka akimirkos.

@@ -53,10 +53,10 @@ Every step of every lesson on one sheet, to check that rule by eye:
 
 - Pictures: the project's container is enough (`scripts/in-container.sh npm run capture -- --lang es
   --no-video`). Without it: `npm ci` and `npx playwright install chromium` once.
-- Lesson 20 (the Chrome Web Store) also needs **Google Chrome** itself: in Chromium the store greys
-  out "Add to Chrome" and shows a "Switch to Chrome" banner. `npx playwright install chrome`, or
-  `CHROME=/path/to/chrome`; `cap.chromePage()` opens it in a fresh profile. Without it those steps
-  get "picture coming" cards, which never replace a real picture.
+- A page that looks different in Google Chrome than in Chromium (the Chrome Web Store greys out "Add
+  to Chrome" in Chromium) needs **Google Chrome** itself: `npx playwright install chrome`, or
+  `CHROME=/path/to/chrome`; `cap.chromePage()` opens it in a fresh profile. No lesson uses it today
+  (lesson 20 shows drawings since 2026-12-24).
 - Clips also need **ffmpeg** with H.264 and VP9 (`apt install ffmpeg`, `brew install ffmpeg`,
   `winget install ffmpeg`), or `FFMPEG=/path/to/ffmpeg`. The container has none, so make clips on
   your own machine, or add `--no-video` for pictures alone.
@@ -192,7 +192,7 @@ lessons share.
 | `shared/safety/`, `shared/how-to-use/` | Passwords, scams, calls; this website's own screen |
 | `shared/ai-basics/` | Lessons 13 to 15. Ideas about AI, not screens: how it picks the next word, what it is good and bad at, where your words go, what never to type; an agent at work (a pointer with a small four-point star means "AI does this by itself"), its stop key, its question before it acts; the four AI apps side by side, each with its name; an offer to pay, a setting switched off |
 | `shared/phone/` | A messaging app on a phone (lessons 7, 10 and 12): a message held and Copy in its menu (also a message from an unknown sender, the finger on its words, not on its link), Paste over the field, the send key. Drawn like `chatgpt/phone-*.svg` |
-| `shared/basics/` | The first basics (lessons 23 to 25): a phone's home screen, its keyboard, a note, the camera; and a computer's own (`computer-*.svg`): the Start button and its search box, Notepad's page with a typed list, the blinking line after a word and the Backspace key, text selected with the mouse, pasted text. A phone's settings (lesson 27): the same message in small and in big letters, the search at the top of Settings, the line about the screen, the slider between a small and a big letter A. The buttons and keys that take a picture of the screen (lesson 28, `screenshot-*.svg`), one drawing per device: the letters and signs on the keys are drawn as shapes, never typed |
+| `shared/basics/` | The first basics (lessons 23 to 25): a messages app with its box and keyboard, a note with the blinking line after a word and the delete key, the camera, a photo sent; and a computer's own (`computer-*.svg`): typed lines in a window, the blinking line after a word and the Backspace key, text selected with the mouse, pasted text. A phone's settings (lesson 27): the same message in small and in big letters, the search at the top of Settings, the line about the screen, the slider between a small and a big letter A. The buttons and keys that take a picture of the screen (lesson 28, `screenshot-*.svg`), one drawing per device: the letters and signs on the keys are drawn as shapes, never typed |
 | `shared/services/` | An app that confirms a login on the phone (lesson 29), drawn after no one bank or country: two codes and their jobs (four circles to come in, five to sign or pay), a bank's page with the way to log in by phone and the control code it then shows (a QR code beside it), the request on the phone (who asks, the same code), the code screen with its key that cancels at the bottom left, a payment to read before the second code. The bank is a sign of a building and grey lines, never a name |
 | `shared/services/doctor-*.svg` | A website that books doctors' visits, on a phone (lesson 32), drawn after no one country: the search form with its boxes, a few letters typed for the kind of doctor and the search button, numbered 1 to 3; the list of free visits, wider than the screen, with a finger that slides it, and beside the phone the end of the list enlarged: the earliest time (a day and an hour) and the number of free times; a calendar with the first free day chosen, a finger that slides the times, and enlarged the button at the end of a time's line; the end of the list without marks, its first time a month away, for the test. Grey lines stand for names: no doctor, clinic or country is drawn |
 | `shared/basics/storage-*.svg`, `shared/basics/apps-remove-*.svg` | Room on a phone (lesson 33), one drawing per device: the two lines that lead to an iPhone's storage (the Android step reuses `settings-search.svg`), the videos with a finger held on a long one and the trash can, the trash (on Android its line on the storage page and the window that empties it, on an iPhone the photos app in the storage list and the key on its page), the page of an app with the key that removes it (on an iPhone the lower of two lines), and a full storage page without marks for the test. Lengths of videos are numbers; every name is a grey line |
@@ -216,6 +216,7 @@ lessons share.
 | `shared/update/` | A phone's system update (lesson 48), drawn after no one maker: a phone with a round arrow and a shield with a tick, the two lines that lead to the update on each phone (`update-path-android.svg`, `update-path-iphone.svg`), the update page with its dark install key enlarged, and a message with a warning triangle and a link for the test. Every name is a grey line |
 | `shared/bill/` | Paying a bill in a bank's app (lesson 67), drawn after no one bank: a paper bill with its four parts numbered 1 to 4 (who to pay, the account number, the amount, the reference code) and a QR code (`bill-parts.svg`, done away from the screen); the bank app's bottom bar with the payments sign (two arrows) and the blue new-payment key with a plus; the form with its four fields numbered; the summary with its blue key, then a green tick and the receipt key with a document sign. The bank is the sign of a building; every name is a grey line |
 | `shared/drive-link/` | Sending a big file with a Drive link (lesson 149), drawn after Google Drive's help: two phones each, the plus key and the upload sign (`drive-upload.svg`), a file's three dots and the menu line with a person sign (`drive-manage.svg`), the padlock line and the globe line of its list (`drive-anyone.svg`), a file's three dots and the menu line with a chain sign (`drive-copy.svg`). Every name is a bar |
+| `shared/scan/` | Scanning a page with the phone (lesson 129), drawn after Apple's and Google's help: Notes with the paperclip and the menu line with a frame sign (`scan-iphone.svg`); Drive's list with the camera button at the bottom right (`scan-android.svg`); a page in a blue frame with the shutter and the blue tick (`scan-done.svg`, and `scan-done-android.svg` with the shutter numbered too); Drive's save window with a name box, two choices and the blue button (`scan-save.svg`). Every name is a bar |
 
 Rules for a new drawing (unit tests check the words and the mark; the rest is for the reviewer):
 - **No words of ours.** `<text>` holds only numbers, a web address, or a name listed in
@@ -298,7 +299,7 @@ words. Colours are the design tokens: the amber marker with an ink line, as on t
 ([DESIGN.md](DESIGN.md)). One ringed thing per picture where possible. A picture without a mark
 is refused (`{ unmarked: true }` for the rare one that only shows a result).
 
-**Another company's page** (see `capture/17-gemini.ts`, `capture/20-browser-extensions.ts`):
+**Another company's page** (see `capture/17-gemini.ts`):
 
 ```ts
 const page = await cap.page({ browserBar: true });           // room for the bar from the start

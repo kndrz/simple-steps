@@ -15,7 +15,7 @@ check:
       - text: I install it. The first line is always the best fit.
         why: The first line is often an ad, not what you looked for.
       - text: I close the store. Something is wrong with it.
-        why: Nothing is wrong. Ads are usual in the store. Just skip them.
+        why: Nothing is wrong. Ads are common in the store. Just skip them.
   - question: You are looking for the app of your phone company. Two apps have the same name. The maker of one is your phone company, the maker of the other a name you do not know. Which do you install?
     answers:
       - text: The one whose maker is my phone company.
@@ -24,7 +24,7 @@ check:
       - text: Either one. The name is the same.
         why: Anyone can give an app that name. The maker shows which one is real.
       - text: The one higher in the list.
-        why: An ad often stands higher up. Look at the maker, not the place in the list.
+        why: An ad is often higher up. Look at the maker, not the place in the list.
   - question: A friend sent a message with a link, “Download this app.” How will you install it?
     answers:
       - text: I do not press the link. I find the name of the app in the store.

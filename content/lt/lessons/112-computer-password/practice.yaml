@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 112 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kolega paprašė jūsų kompiuterio patikrinti orus. Jis prašo PIN kodo. Ką darote?
+    answers:
+      - text: Įrašau PIN kodą ir duodu.
+        right: true
+        why: Taip PIN kodas lieka tik jums.
+      - text: Pasakau kolegai PIN kodą – juk jis savas.
+        why: Geriau neišduoti. Įrašykite patys.
+      - text: Išjungiu PIN kodą visam laikui.
+        why: Nereikia. Tada kompiuterį atidarys bet kas.
+  - question: Kokį PIN kodą rinktis?
+    answers:
+      - text: Kurį sunku atspėti.
+        right: true
+        why: Gimimo metai ar 1234 – pirmi, kuriuos kas nors bandys.
+      - text: 1234 – kad nepamirščiau.
+        why: Jį bando pirmą. Pasirinkite kitokį.
+      - text: Savo gimimo metus.
+        why: Juos lengva sužinoti. Pasirinkite kitokį.
+  - question: Įjungėte slaptažodį. Kada kompiuteris jo paprašys?
+    answers:
+      - text: Kai jį įjungsiu ar pažadinsiu.
+        right: true
+        why: Ir kai jį užrakinsite (111 pamoka).
+      - text: Tik kartą per mėnesį, ne dažniau.
+        why: Ne. Kiekvieną kartą, kai jį atidarysite.
+      - text: Tik kai jungsiuosi prie banko svetainės.
+        why: Ne. Bankas turi savo prisijungimą.

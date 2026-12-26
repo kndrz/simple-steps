@@ -14,9 +14,9 @@ check:
     answers:
       - text: Bendrinu valandą – greitai baigsis.
         why: Per valandą jis sužinos, kur gyvenate. Nepažįstamiems vietos nerodykite.
-      - text: Bendrinu, bet tik iki dienos pabaigos.
-        why: Nepažįstamam vietos nerodykite visai. Siuntoms vietos nereikia.
-      - text: Nebendrinu.
+      - text: Atsakau ir klausiu, kokia siunta.
+        why: Taip jis sužinos, kad atsakote, ir spaus toliau. Vietos nerodykite.
+      - text: Nebendrinu – siuntai vieta nereikalinga.
         right: true
         why: Vietą rodykite tik žmonėms, kuriais pasitikite.
   - question: Grįžote namo, o sūnus vis dar mato jūsų vietą. Ką darote?
