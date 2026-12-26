@@ -6,8 +6,8 @@ check:
       - text: In your photos, with the others.
         right: true
         why: The phone saves it as a photo. The newest comes first.
-      - text: In your email.
-        why: It is not sent by email on its own. It waits in your photos.
+      - text: In the Downloads folder, with the files.
+        why: Files from the internet go there. A screenshot waits in your photos.
   - question: You took a screenshot on a computer. How do you put it into a chat with AI?
     answers:
       - text: I look for it among my photos and attach it from there.

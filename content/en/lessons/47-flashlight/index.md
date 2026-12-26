@@ -15,7 +15,7 @@ status: published
 order: 32
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "bda569f0d666", practice: "52c5fe7efb8c"}
+translatedFrom: {lang: lt, source: "bda569f0d666", practice: "3319b2363523"}
 title: Turn on the flashlight on your phone
 summary: A dark stairwell, or keys dropped under the car seat? Your phone has a flashlight, and you turn it on in two seconds.
 minutes: 2

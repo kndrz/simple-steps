@@ -9,8 +9,8 @@ check:
       - text: Nuotraukose, tarp kitų nuotraukų.
         right: true
         why: Telefonas kopiją išsaugo kaip nuotrauką. Naujausia būna pirma.
-      - text: Laiškuose.
-        why: Laiškais ji pati nesiunčiama. Ji laukia nuotraukose.
+      - text: Atsisiuntimų aplanke, tarp failų.
+        why: Ten patenka failai iš interneto. Ekrano kopija laukia nuotraukose.
   - question: Padarėte ekrano kopiją kompiuteryje. Kaip ją įdėti į pokalbį su DI?
     answers:
       - text: Ieškau jos tarp nuotraukų ir pridedu iš ten.

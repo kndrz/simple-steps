@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
 import type { Lesson } from '../../src/lib/schema';
-import { builtPages, config, guideStepWith, guideUrl, openStuck, t } from './helpers';
+import { agents, builtPages, config, guideStepWith, guideUrl, openStuck, t } from './helpers';
 
 const html = (p: string) => readFileSync(`dist/${p}index.html`, 'utf8');
 const others = (config.locales as string[]).filter((l) => l !== config.defaultLocale);
@@ -109,7 +109,9 @@ const withTip = steps.find(
     langOf(p) === config.defaultLocale &&
     /class="note note-tip"/.test(partsOf(html(p)).inStep ?? '') &&
     !html(p).includes('data-step-way') &&
-    !html(p).includes('data-help-secret'),
+    !html(p).includes('data-help-secret') &&
+    // A task done on a phone: read on a computer, "Stuck?" asks the AI in words (its own test below).
+    !html(p).includes('data-help-way'),
 );
 
 test('"Stuck?": the step\'s own help first (its tip), then ask AI (a screenshot on this device, the ready question to copy, the AI app), then a person', async ({
@@ -134,26 +136,34 @@ test('"Stuck?": the step\'s own help first (its tip), then ask AI (a screenshot 
     const family = desktop ? 'computer' : 'android';
     await expect(sheet.locator('.help-shot-how [data-for]:visible')).toHaveCount(1);
     await expect(sheet.locator(`.help-shot-how [data-for="${family}"]`)).toHaveText(t(`help.shotOn.${family}`));
-    // Then how to add it to the AI app on this device, before the question is copied (a computer's
-    // screenshot is on the clipboard: copying first would replace it).
+    // Then how to add it to the AI app on this device. A computer copies the question after that (its
+    // screenshot is on the clipboard: copying first would replace it); a phone copies it before the AI
+    // app opens, so the learner need not come back from the app for it (walkthrough round 21).
     await expect(sheet.locator('.help-add-how [data-for]:visible')).toHaveCount(1);
     await expect(sheet.locator(`.help-add-how [data-for="${family}"]`)).toHaveText(t(`help.addOn.${family}`));
     const order = await sheet
-      .locator('.help-ai > li')
+      .locator('.help-ai > li:visible')
       .evaluateAll((items) =>
         items.map((li) => (li.querySelector('a[target="_blank"]') ? 'open' : li.querySelector('[data-prompt-copy]') ? 'copy' : 'other')),
       );
-    expect(order.indexOf('open'), 'the AI app opens before the question is copied').toBeLessThan(order.indexOf('copy'));
+    expect(
+      order.filter((step) => step === 'copy'),
+      'the question is copied once',
+    ).toHaveLength(1);
+    if (desktop)
+      expect(order.indexOf('open'), 'a computer adds the screenshot before copying the question').toBeLessThan(order.indexOf('copy'));
+    else expect(order.indexOf('copy'), 'a phone copies the question before the AI app opens').toBeLessThan(order.indexOf('open'));
+    await expect(sheet.locator('[data-help-order]:visible > p')).toHaveText([t(desktop ? 'help.ask' : 'help.askFirst')]);
     // The ready question names the lesson and the step (what to press on a step to do, what it
     // means on one to read); its Copy key puts it on the clipboard.
     const kind = lessonOf(config.defaultLocale, withTip!.id)?.steps?.[withTip!.n - 1]?.kind;
     const ask = t(kind === 'do' ? 'help.askText' : 'help.askTextRead', { lesson, step: title });
-    await expect(sheet.locator('.help-ai [data-prompt-text]')).toHaveText(ask);
+    await expect(sheet.locator('.help-ai [data-prompt-text]:visible')).toHaveText(ask);
     if (desktop) {
       const next = page.locator('.player-nav a[rel="next"]');
       const before = await next.getAttribute('class');
-      await sheet.locator('.help-ai [data-prompt-copy]').click();
-      await expect(sheet.locator('.help-ai [data-prompt-copy]')).toHaveText(t('prompt.copied'));
+      await sheet.locator('.help-ai [data-prompt-copy]:visible').click();
+      await expect(sheet.locator('.help-ai [data-prompt-copy]:visible')).toHaveText(t('prompt.copied'));
       expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(ask);
       // The step's own keys stay as they were: the amber walk is the step's, not the sheet's.
       await expect(next).toHaveAttribute('class', before ?? '');
@@ -178,6 +188,8 @@ test('without JavaScript "Stuck?" is a plain section at the end of the step, its
   await page.getByRole('link', { name: t('help.open') }).click();
   await expect(page).toHaveURL(/#help$/);
   await expect(page.locator('.help-step .note-tip')).toBeVisible();
+  // The screenshot route in a computer's order, which works on either: the phone's copy step waits hidden.
+  if (config.askAi) await expect(page.locator('[data-help-order]:visible > p')).toHaveText([t('help.ask')]);
   // After the step: below its Back / Next.
   const nav = (await page.locator('.player-nav').boundingBox())!;
   const help = (await page.locator('[data-help]').boundingBox())!;
@@ -248,6 +260,25 @@ test('a step whose screen holds a secret: "Stuck?" has no screenshot and no AI a
   expect(secret, 'steps whose screen holds a secret').toBeGreaterThan(5);
 });
 
+/** A lesson that is `sensitive:` as a whole (a scam that copies a command, lesson 167) keeps "Stuck?" safe on its Check page and its "Which device?" page too. */
+test('a sensitive lesson: its Check and "Which device?" pages\' "Stuck?" has no screenshot and no AI app either', () => {
+  test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
+  const misses: string[] = [];
+  let checked = 0;
+  for (const p of builtPages()) {
+    // The Check page, and a step's address that asks "Which device?" first (src/components/DeviceQuestion.astro).
+    const m = p.match(/^(?:[a-z-]+\/)?lessons\/([^/]+)\/(check|\d+)\/$/);
+    if (!m || !lessonOf(langOf(p), m[1]!)?.sensitive) continue;
+    const page = html(p);
+    if (m[2] !== 'check' && !page.includes('data-device-question')) continue;
+    checked++;
+    const help = page.split('<section id="help"')[1] ?? '';
+    if (/data-prompt-copy|class="help-ai"|data-detour/.test(help)) misses.push(`${p}: "Stuck?" offers the AI app or a screenshot`);
+  }
+  expect(misses).toEqual([]);
+  expect(checked, 'Check and "Which device?" pages of sensitive lessons').toBeGreaterThan(0);
+});
+
 test('lesson 29 (a bank\'s confirmation): "Stuck?" is titled "ask a person", says why, and keeps sending the step and printing', async ({
   page,
 }) => {
@@ -294,4 +325,95 @@ test('a step in another app: "Stuck?" shows how to come back from an app, not ho
   await expect(panel.locator('img')).toHaveCount(0);
   const family = desktop ? 'computer' : 'android';
   await expect(panel.getByText(t(`wayBack.how.away.${family}.1`))).toBeVisible();
+});
+
+test('a task done on a phone, read on a computer: "Stuck?" asks the AI in words, never with a computer\'s screenshot; a phone keeps the screenshot', async ({
+  page,
+}, info) => {
+  const ai = config.askAi;
+  test.skip(!ai, 'the site names no AI app');
+  const desktop = info.project.name === 'desktop';
+  const tipOf = (p: string) => /class="note note-tip"/.test(partsOf(html(p)).inStep ?? '');
+  // A lesson for phones only (lesson 24, the camera): its steps done on the phone have the words.
+  const forPhones = (id: string) => {
+    const platforms = lessonOf(config.defaultLocale, id)?.platforms ?? [];
+    return platforms.length > 0 && platforms.every((x) => x === 'android' || x === 'iphone');
+  };
+  test.skip(!steps.some(({ id }) => forPhones(id)), 'no lesson for phones only');
+  const phone = steps.filter(({ p }) => langOf(p) === config.defaultLocale && html(p).includes('data-help-way="words"'));
+  expect(phone.length, 'a lesson for phones only has steps whose "Stuck?" asks in words on a computer').toBeGreaterThan(0);
+  // One with a tip (its "In this step" keeps it) and one without (on a computer it has nothing left to show).
+  const tipped = phone.find(({ p }) => tipOf(p));
+  const bare = phone.find(({ p }) => !tipOf(p));
+  for (const one of [tipped, bare]) {
+    if (!one) continue;
+    await page.goto(one.p);
+    const title = (await page.locator('.player-head h1').innerText()).trim();
+    const lesson = (await page.locator('.player-head .lesson-name').innerText()).trim();
+    await openStuck(page);
+    const sheet = page.locator('[data-help]');
+    const words = sheet.locator('[data-help-way="words"]');
+    const shot = sheet.locator('[data-help-way="shot"]');
+    if (desktop) {
+      await expect(words, one.p).toBeVisible();
+      await expect(shot, one.p).toBeHidden();
+      // The question says it is done on a phone; the AI app opens in a new tab.
+      await expect(words.locator('[data-prompt-text]')).toHaveText(t('help.askTextOnPhone', { lesson, step: title }));
+      await expect(words.getByRole('link', { name: t('help.openKey', { name: ai!.name }) })).toHaveAttribute('href', ai!.url);
+      // No computer's screenshot keys for a problem on the phone (walkthrough round 17, lesson 24).
+      await expect(sheet.getByText(t('help.shotOn.computer'))).toBeHidden();
+      // "In this step" only with something in it: the tip, else no heading over nothing (review of PR 210).
+      await expect(sheet.locator('h3:visible')).toHaveText(
+        one === tipped ? [t('help.inStep'), t('help.askAi'), t('help.person')] : [t('help.person')],
+      );
+    } else {
+      await expect(shot, one.p).toBeVisible();
+      await expect(words, one.p).toBeHidden();
+      await expect(sheet.locator('.help-shot-how [data-for="android"]')).toHaveText(t('help.shotOn.android'));
+      if (partsOf(html(one.p)).inStep !== undefined) await expect(sheet.locator('h3:visible').first()).toHaveText(t('help.inStep'));
+    }
+  }
+});
+
+/** A Mac's name for itself. An iPad says the same: its touch screen tells it apart (src/scripts/open-link.ts › pathOf). */
+const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15';
+
+test("an iPad does a phone's task itself: \"Stuck?\" keeps the screenshot there, as on an iPhone, and a Mac asks in words; on any step an iPad gets an iPhone's buttons, not a computer's keys", async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
+  test.skip(!config.askAi, 'the site names no AI app');
+  const inLang = steps.filter(({ p }) => langOf(p) === config.defaultLocale);
+  // A phone's task (its "Stuck?" asks in words on a computer), and a step any device does itself.
+  const phoneTask = inLang.find(({ p }) => html(p).includes('data-help-way="words"'));
+  const own = inLang.find(({ p }) => html(p).includes('class="help-shot-how"') && !html(p).includes('data-help-way'));
+  test.skip(!phoneTask || !own, 'no step done on a phone, or none any device does itself');
+  for (const { name, userAgent, touchPoints, words, buttons } of [
+    { name: 'Mac', userAgent: mac, touchPoints: 0, words: true, buttons: 'computer' },
+    { name: 'iPad', userAgent: mac, touchPoints: 5, words: false, buttons: 'iphone' },
+    { name: 'iPhone', userAgent: agents.iphone, touchPoints: 0, words: false, buttons: 'iphone' },
+  ]) {
+    const context = await browser.newContext({ userAgent });
+    if (touchPoints)
+      await context.addInitScript((n) => Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => n }), touchPoints);
+    const page = await context.newPage();
+    await page.goto(phoneTask!.p);
+    await openStuck(page);
+    let sheet = page.locator('[data-help]');
+    let on = `${phoneTask!.p} read on ${name}`;
+    await expect(sheet.locator('[data-help-way="words"]'), on).toBeVisible({ visible: words });
+    await expect(sheet.locator('[data-help-way="shot"]'), on).toBeVisible({ visible: !words });
+    // The buttons to take the screenshot and the way to add it are the device in hand's: an iPad's
+    // are an iPhone's, not the keyboard keys of the computer its tabs look like.
+    await page.goto(own!.p);
+    await openStuck(page);
+    sheet = page.locator('[data-help]');
+    on = `${own!.p} read on ${name}`;
+    await expect(sheet.locator('.help-shot-how [data-for]:visible'), on).toHaveText([t(`help.shotOn.${buttons}`)]);
+    await expect(sheet.locator('.help-add-how [data-for]:visible'), on).toHaveText([t(`help.addOn.${buttons}`)]);
+    // The ready question: a phone, an iPad too, copies it before the AI app opens; a computer after adding
+    // the screenshot from its clipboard (walkthrough round 21).
+    await expect(sheet.locator('[data-help-order]:visible > p'), on).toHaveText([t(buttons === 'computer' ? 'help.ask' : 'help.askFirst')]);
+    await context.close();
+  }
 });

@@ -14,12 +14,12 @@ check:
         why: 'Įprastas darbo skelbimas: pelno nežada, numerio neprašo.'
   - question: 'Draugė sako: „Bet juk ji pati kalba vaizdo įraše!“ Ką atsakote?'
     answers:
-      - text: Veidą ir balsą gali padirbti DI. Patikrink jos oficialioje paskyroje.
+      - text: DI gali padirbti ir veidą, ir balsą. Tikrink jos oficialioje paskyroje.
         right: true
         why: Sukčiai tokį įrašą sukuria iš tikrų įrašų. Jos pačios paskyroje apie tai nebus nė žodžio.
       - text: Tada, matyt, tiesa. Juk vaizdo įrašo nesuklastosi.
         why: 'Šiandien veidas ir balsas nieko neįrodo: DI moka sukurti abu.'
-      - text: Įnešk nedaug ir pažiūrėsi.
+      - text: Įnešk nedaug ir pažiūrėsi, ar išmoka.
         why: Ir nedaug atitektų sukčiams, o paskui jie prašytų daugiau.
   - question: '„Konsultantas“ sako: pelną atsiimsite, kai pervesite 500 € mokestį. Ką darote?'
     answers:

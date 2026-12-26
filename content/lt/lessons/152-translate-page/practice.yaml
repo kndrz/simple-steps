@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 152 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys verčia tikrą puslapį.
+check:
+  - question: Vokiška parduotuvė turi gerą kainą, bet visas tekstas vokiškai. Ką darote?
+    answers:
+      - text: Ieškau kitos parduotuvės lietuviškai.
+        why: Nebūtina. Puslapį išversite vienu paspaudimu.
+      - text: Išverčiu puslapį naršykle.
+        right: true
+        why: Visas puslapis bus jūsų kalba, ir lengviau patikrinsite parduotuvę.
+      - text: Kopijuoju kiekvieną sakinį į vertėją po vieną.
+        why: Taip ilgai. Naršyklė išvers visą puslapį iš karto.
+  - question: Išvertėte puslapį, bet norite pamatyti, kaip buvo parašyta iš tikrųjų. Ką darote?
+    answers:
+      - text: Paspaudžiu kitą kalbą.
+        right: true
+        why: Puslapis grįš į originalą.
+      - text: Uždarau naršyklę ir ieškau puslapio iš naujo.
+        why: Nereikia. Kita kalba langelyje grąžina originalą.
+      - text: Perkraunu kompiuterį.
+        why: Nereikia. Užtenka paspausti kitą kalbą.
+  - question: Išverstoje nuomos sutartyje vienas sakinys skamba keistai. Ką darote?
+    answers:
+      - text: Pasirašau – vertimas tikslus.
+        why: Vertimas ne visada tikslus. Pasitikslinkite.
+      - text: Pasitikslinu pas žmogų, kuris kalbą moka.
+        right: true
+        why: Svarbiame dokumente kiekvienas žodis svarbus.
+      - text: Nekreipiu dėmesio į tą sakinį.
+        why: Būtent jis gali būti svarbiausias. Pasitikslinkite.
