@@ -62,24 +62,24 @@ steps:
     kind: do
     only: [android, iphone]
     away: none
-    prompt: Atvažiuosim penktadeni.
-    field: Įklijuokite ir pataisykite čia
-    text: Nukopijuokite sakinį, įklijuokite jį į laukelį žemiau ir pataisykite „penktadeni“ (1, 2).
+    field: Pataisykite čia
+    fieldText: Atvažiuosim penktadeni.
+    text: Laukelyje žemiau – sakinys su klaida. Paspauskite iškart už „penktadeni“ (1). Spauskite rodyklę su kryželiu, kol žodis išnyks (2), ir parašykite „penktadienį“.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'Tekstas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
-    tip: Įklijuoti – palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Rodyklė su kryželiu ištrina raidę prieš brūkšnelį.
+    tip: Raidė „į“ – palaikykite pirštą ant „i“. Rodyklė su kryželiu ištrina raidę prieš brūkšnelį.
   - title: Pataisykite vieną žodį
     kind: do
     only: [windows, mac, chromebook]
     away: none
-    prompt: Atvažiuosim penktadeni.
-    field: Įklijuokite ir pataisykite čia
-    text: Nukopijuokite sakinį, įklijuokite jį į laukelį žemiau ir pataisykite „penktadeni“ (1, 2).
+    field: Pataisykite čia
+    fieldText: Atvažiuosim penktadeni.
+    text: Laukelyje žemiau – sakinys su klaida. Paspauskite iškart už „penktadeni“ (1). Spauskite „Backspace“, kol žodis išnyks (2), ir parašykite „penktadienį“.
     image:
       src: media/shared/basics/computer-fix.svg
       alt: 'Kairėje – eilutės kompiuteryje, 1 – apibrėžtas mirksintis brūkšnelis už pabraukto žodžio. Dešinėje – klaviatūros kampas, 2 – apibrėžtas ilgas klavišas su rodykle į kairę.'
-    tip: Įklijuoja „Ctrl“ ir „V“, trina „Backspace“. „Mac“ kompiuteryje – „Cmd“ ir „V“, trina „delete“.
+    tip: „Mac“ kompiuteryje trina „delete“. Lietuviškoje klaviatūroje „į“ ir kitos lietuviškos raidės yra skaičių eilutėje.
   - title: Parašykite atsakymą
     kind: do
     only: [android, iphone]
@@ -90,7 +90,7 @@ steps:
     image:
       src: media/shared/basics/type-box.svg
       alt: Žinučių programėlė telefone. Laukelis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsidariusi klaviatūra.
-    tip: Rodyklė aukštyn – didžiajai raidei, ištrynimo mygtukas – su kryželiu, dešinėje. Nerandate „š“? Palaikykite pirštą ant „s“.
+    tip: Tarpas – ilgiausias klavišas apačioje. Rodyklė aukštyn – didžiajai raidei. Nerandate „š“? Palaikykite pirštą ant „s“.
   - title: Parašykite atsakymą
     kind: do
     only: [windows, mac, chromebook]

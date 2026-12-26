@@ -61,7 +61,8 @@ too), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-l
    `prompt:` (box + **1. Copy**), `open:` (**2. Open „ChatGPT“**, named by `{name:}`), `there:` (3. what
    to do there, in one line: "Hold a finger in the box, press **Paste**, then the arrow."), and the
    player adds 4. the way back and the cookie line. The step's text is at most one short line.
-   For practising paste on the page itself, `field:` puts a real box to paste into. `proof: true`
+   For practising paste on the page itself, `field:` puts a real box to paste into; `fieldText:`
+   puts words in it already, for a step that has the learner fix them (lesson 23). `proof: true`
    puts a box that shows the learner's own screenshot (picked from the phone's photos or pasted on a
    computer): the proof that it worked, shown in the browser only, never sent (lesson 31).
 3. **Your own** case: one case, one short preparation line, then the Do block. No second or third

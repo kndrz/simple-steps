@@ -60,24 +60,24 @@ steps:
     kind: do
     only: [android, iphone]
     away: none
-    prompt: We'll come on Fridya.
-    field: Paste and fix it here
-    text: Copy the sentence, paste it in the box below and fix “Fridya” (1, 2).
+    field: Fix it here
+    fieldText: We'll come on Fridya.
+    text: The box below has a sentence with a mistake. Press right after “Fridya” (1). Press the arrow with a cross until the word is gone (2), then type “Friday”.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'Text and the keyboard on a phone. 1: the blinking line right after an underlined word. 2: the arrow with a cross, circled.'
-    tip: To paste, hold your finger on the box and press **Paste**. The arrow with a cross deletes the letter before the blinking line.
+    tip: The arrow with a cross deletes the letter before the blinking line. Pressed in the wrong place? Press again, right after the word.
   - title: Fix one word
     kind: do
     only: [windows, mac, chromebook]
     away: none
-    prompt: We'll come on Fridya.
-    field: Paste and fix it here
-    text: Copy the sentence, paste it in the box below and fix “Fridya” (1, 2).
+    field: Fix it here
+    fieldText: We'll come on Fridya.
+    text: The box below has a sentence with a mistake. Press right after “Fridya” (1). Press Backspace until the word is gone (2), then type “Friday”.
     image:
       src: media/shared/basics/computer-fix.svg
       alt: 'Left, lines on a computer; 1: the blinking line after an underlined word, circled. Right, a corner of the keyboard; 2: a long key with an arrow to the left, circled.'
-    tip: Ctrl and V pastes, Backspace deletes. On a Mac, Cmd and V pastes, delete deletes.
+    tip: On a Mac, the delete key does what Backspace does.
   - title: Write a reply
     kind: do
     only: [android, iphone]
@@ -88,7 +88,7 @@ steps:
     image:
       src: media/shared/basics/type-box.svg
       alt: A messages app on a phone. The box with a blinking line is circled. The keyboard is open under it.
-    tip: The up arrow is for a capital letter; the delete key, with a cross, is on the right. Can't find “é”? Hold your finger on “e”.
+    tip: The space is the longest key at the bottom. The up arrow is for a capital letter. Can't find “é”? Hold your finger on “e”.
   - title: Write a reply
     kind: do
     only: [windows, mac, chromebook]

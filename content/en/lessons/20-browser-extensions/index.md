@@ -45,7 +45,10 @@ explain:
 steps:
   - title: What is installed here?
     kind: read
-    text: A browser has a list like this. What you don’t remember adding, you can remove.
+    text: |
+      A browser has a list like this. What you don’t remember adding, you can remove.
+
+      Signs of a bad one: it came when a website pushed you to install something. Or your search page changed, and ads appear everywhere.
     compare:
       - text: Google Translate
         why: You added it yourself and use it.
@@ -63,7 +66,7 @@ steps:
     image:
       src: media/shared/browser/extension.svg
       alt: A browser window. On the page, a big puzzle piece. An arrow leads from it to the puzzle-piece button at the top right, which is circled.
-    tip: No puzzle piece? At the top right, press the three dots, then **Extensions** and **Manage extensions**. Using Edge? Its puzzle piece is in the same place; only the menu line says **Remove from Microsoft Edge**.
+    tip: No puzzle piece? At the top right, press the three dots, then **Extensions** and **Manage extensions**. There, under the extension you don’t know, press **Remove**, then **Remove** again. Using Edge? Its puzzle piece is in the same place; only the menu line says **Remove from Microsoft Edge**.
   - title: Remove what you don’t know
     kind: do
     away: browser
@@ -73,7 +76,7 @@ steps:
       alt: The list of extensions. The three dots next to the first one are circled and marked 1. In the menu that opened, the line with a bin is circled and marked 2.
       marked: [Remove from Chrome]
       unmarked: {Remove: later}
-    tip: Removed the wrong one? Add it again from the Chrome Web Store. Edge can use the same store.
+    tip: 'Signed in to your bank or email while an unknown extension was there? Change that password: [the lesson about passwords](lesson:03-passwords). No unknown extensions? The ads may come from [site notifications](lesson:88-site-notifications). Removed the wrong one? Add it again from the Chrome Web Store.'
 ---
 An extension is a small extra program for your browser. Removing one you don’t know takes a minute, and you see fewer ads.
 
