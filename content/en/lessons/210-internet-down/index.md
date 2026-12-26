@@ -40,7 +40,7 @@
 id: 210-internet-down
 status: published
 unverified: "nobody walked the steps on a real device; the ways come from Google, Samsung, Microsoft and Apple help pages. Not seen: exactly where the airplane and Wi-Fi buttons sit in the panel; every maker's router has its own lights and cables"
-translatedFrom: {lang: lt, source: "0dc9379ace1b", practice: "1433c9993b9a"}
+translatedFrom: {lang: lt, source: "9c6fa2468549", practice: "1433c9993b9a"}
 order: 480
 group: device
 reviewed: 2026-12-26
@@ -73,7 +73,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Open another website (1). If it works, probably only the first one has trouble, so wait. If not, try another device on the same Wi-Fi (2). On a phone, turn off mobile data for this test, then on again.
+    text: Open another website (1). If it works, probably only the first one has trouble, so wait. If not, try another device on the same Wi-Fi (2). If that is a phone, turn off its mobile data for this test, then on again.
     image:
       src: media/shared/internet/compare-computer.svg
       alt: 'A computer screen and a phone. 1: the address bar in the computer''s browser is ringed; under it a warning sign, the website didn''t open. 2: the phone is ringed; the website opened there.'
@@ -139,7 +139,7 @@ steps:
       src: media/shared/internet/router-restart.svg
       alt: 'On the left, a router with no lights; 1: its plug, out of the socket, is ringed. In the middle, a timer with the number 30. On the right, the lights are on; 2: the socket with the plug in is ringed.'
     warning: Don't press “Reset”; it erases the settings.
-    tip: Plug in the second box when the first one's lights stop blinking. Unplugged, but the lights are still on? There is a battery inside. Take it out, and put it back before you plug in.
+    tip: Plug in the second box when the first one's lights stop blinking. Unplugged, but the lights are still on? The box may have a battery. Ask your provider.
   - title: Still nothing? Call
     kind: read
     text: Call your internet provider; there may be a fault. Say that nothing works on any device, which lights are on, and that you have restarted the router. Here is a call we made up.

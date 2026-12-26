@@ -27,7 +27,7 @@ check:
       - text: I press the first one. It is probably the nearest.
         why: The place in the list doesn't tell you whose TV it is. The photo could show on the wrong screen.
       - text: I try both in turn and see where the photo appears.
-        why: Strangers could see your photo that way. Find out the name first.
+        why: The photo could show in another room or at a neighbour's. Find out the name first.
       - text: I look for the name in my TV's settings.
         right: true
         why: Once you know the real name, you don't have to guess.

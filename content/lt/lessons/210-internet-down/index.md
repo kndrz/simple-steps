@@ -73,7 +73,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Atidarykite kitą svetainę (1). Jei ji veikia, tikriausiai sutriko tik pirmoji – palaukite. Jei ne, bandykite kitame to paties „Wi-Fi“ įrenginyje (2). Telefone tam išjunkite mobiliuosius duomenis, o paskui vėl įjunkite.
+    text: Atidarykite kitą svetainę (1). Jei ji veikia, tikriausiai sutriko tik pirmoji – palaukite. Jei ne, bandykite kitame to paties „Wi-Fi“ įrenginyje (2). Jei tai telefonas, išjunkite jame mobiliuosius duomenis, o paskui vėl įjunkite.
     image:
       src: media/shared/internet/compare-computer.svg
       alt: 'Kompiuterio ekranas ir telefonas. 1 – kompiuterio naršyklėje apibrėžta adreso juosta, po ja – įspėjimo ženklas, svetainė neatsidarė. 2 – apibrėžtas telefonas, jame svetainė atsidarė.'
@@ -139,7 +139,7 @@ steps:
       src: media/shared/internet/router-restart.svg
       alt: 'Kairėje modemas nešviečia, 1 – apibrėžtas iš lizdo ištrauktas kištukas. Viduryje – laikmatis su skaičiumi 30. Dešinėje modemo lemputės šviečia, 2 – apibrėžtas lizdas su įkištu kištuku.'
     warning: Skylutės „Reset“ nelieskite – ji ištrina nustatymus.
-    tip: Antrą dėžutę įjunkite, kai pirmosios lemputės nustos mirksėti. Ištraukėte, o lemputės dar šviečia? Viduje yra baterija – išimkite ją, o prieš įjungdami įdėkite atgal.
+    tip: Antrą dėžutę įjunkite, kai pirmosios lemputės nustos mirksėti. Ištraukėte, o lemputės dar šviečia? Gal dėžutė turi bateriją – paklauskite tiekėjo.
   - title: Vis tiek neveikia – skambinkite
     kind: read
     text: Skambinkite savo interneto tiekėjui, gali būti gedimas. Pasakykite, kad neveikia visuose įrenginiuose, kokios lemputės šviečia ir kad modemą jau perkrovėte. Štai mūsų sugalvotas pokalbis.

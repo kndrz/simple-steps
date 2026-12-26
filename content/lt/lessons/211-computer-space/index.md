@@ -47,9 +47,9 @@ uses: [find-download]
 skills: {computer-space: Atlaisvinti vietos kompiuteryje}
 platforms: [windows, mac, chromebook]
 short:
-  - '„Windows“ kompiuteryje atidarykite **Parametrai**, **Sistema**, **Saugykla**, **Laikinieji failai**. Nuimkite varneles nuo „Atsisiuntimai“ ir „Šiukšlinė“, tada spustelėkite **Pašalinti failus**.'
+  - '„Windows“ kompiuteryje atidarykite programą **Parametrai**, tada **Sistema**, **Saugykla**, **Laikinieji failai**. Nuimkite varneles nuo „Atsisiuntimai“ ir „Šiukšlinė“, tada spustelėkite **Pašalinti failus**.'
   - '„Mac“ laikinus failus išvalo pats. Kas užima vietą, rodo sistemos nustatymai (**System Settings**): bendrieji (**General**), tada saugykla (**Storage**).'
-  - „Chromebook“ kompiuteryje atidarykite **Nustatymai**, **Sistemos nuostatos**, **Saugyklos tvarkymas**.
+  - „Chromebook“ kompiuteryje atidarykite programą **Nustatymai**, tada **Sistemos nuostatos**, **Saugyklos tvarkymas**.
   - Atsisiuntimų aplanke ištrinkite didelius failus, kuriuos pažįstate ir kurių nebereikia.
   - Pabaigoje peržiūrėkite šiukšlinę ir ją ištuštinkite. Tik tada ištrinti failai atlaisvins vietą.
 explain:
@@ -112,12 +112,12 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Darbalaukyje du kartus spustelėkite **Šiukšlinė** (1). Ar joje nėra nieko reikalingo? Ištuštinę nebegrąžinsite. Uždarykite langą, šiukšlinę spustelėkite dešiniuoju pelės mygtuku ir pasirinkite **Ištuštinti šiukšlinę** (2).
+    text: Darbalaukyje du kartus spustelėkite **Šiukšlinė** (1). Ar joje nėra nieko reikalingo? Ištuštinę nebegrąžinsite. Šiukšlinės ženklą spustelėkite dešiniuoju pelės mygtuku, pasirinkite **Ištuštinti šiukšlinę** (2) ir patvirtinkite.
     image:
       src: media/shared/space/bin-windows.svg
       alt: 'Kompiuterio darbalaukis. 1 – viršuje kairėje apibrėžta pilna šiukšlinė. 2 – atsidariusiame meniu apibrėžta eilutė su šiukšliadėžės ženklu.'
       marked: [Šiukšlinė, Ištuštinti šiukšlinę]
-    tip: Radote reikalingą failą? Pirma jį grąžinkite, kaip parodyta 105 pamokoje.
+    tip: Radote reikalingą failą? Pirma jį [grąžinkite](lesson:105-restore-deleted-file).
   - title: Atidarykite nustatymus
     kind: do
     only: [mac]
@@ -147,7 +147,7 @@ steps:
       src: media/shared/space/downloads-mac.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. 2 – apibrėžtas failas su kino juosta ir ilgiausiu brūkšniu. 3 – atsidariusiame meniu apibrėžta eilutė su šiukšliadėžės ženklu.'
       marked: [Downloads, Move to Trash]
-    tip: Pelė be dešiniojo mygtuko? Laikykite nuspaustą „Control“ ir spustelėkite failą.
+    tip: Pelė be dešiniojo mygtuko? Laikydami nuspaustą Control, spustelėkite failą.
   - title: Pabaigoje ištuštinkite šiukšlinę
     kind: do
     only: [mac]
@@ -157,7 +157,7 @@ steps:
       src: media/shared/space/bin-mac.svg
       alt: 'Šiukšlinės langas. 1 – doko gale apibrėžta šiukšlinė. 2 – lango viršuje dešinėje apibrėžtas mygtukas. 3 – mažame lange apibrėžtas raudonas mygtukas.'
       marked: [Empty, Empty Trash]
-    tip: Radote reikalingą failą? Pirma jį grąžinkite, kaip parodyta 105 pamokoje.
+    tip: Radote reikalingą failą? Pirma jį [grąžinkite](lesson:105-restore-deleted-file).
   - title: Atidarykite nustatymus
     kind: do
     only: [chromebook]
@@ -196,6 +196,6 @@ steps:
       src: media/shared/space/bin-chromebook.svg
       alt: 'Failų langas. 1 – kairėje apačioje apibrėžta eilutė su šiukšliadėžės ženklu. 2 – viršuje dešinėje apibrėžtas mygtukas.'
       marked: [Šiukšliadėžė, Ištuštinti šiukšliadėžę dabar]
-    tip: Radote reikalingą failą? Pirma jį grąžinkite, kaip parodyta 105 pamokoje.
+    tip: Radote reikalingą failą? Pirma jį [grąžinkite](lesson:105-restore-deleted-file).
 ---
 Vietos vis dar trūksta? Peržiūrėkite ir vaizdo įrašų bei nuotraukų aplankus. Failus, kuriuos norite pasilikti, galite perkelti į USB atmintinę.

@@ -32,7 +32,7 @@
 # a folder where one file's size bar is much longer.
 id: 211-computer-space
 status: published
-translatedFrom: {lang: lt, source: "a8822bfe3cac", practice: "765906bacee2"}
+translatedFrom: {lang: lt, source: "52c69577e85d", practice: "765906bacee2"}
 order: 481
 group: device
 reviewed: 2026-12-26
@@ -112,12 +112,12 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: On the desktop, double-click the **Recycle Bin** (1). Anything you need in it? Once emptied, it can't come back. Close the window, right-click the bin and choose **Empty Recycle Bin** (2).
+    text: On the desktop, double-click the **Recycle Bin** (1). Anything you need in it? Once emptied, it can't come back. Close the window, right-click the bin and choose **Empty Recycle Bin** (2), then confirm.
     image:
       src: media/shared/space/bin-windows.svg
       alt: 'A computer desktop. 1: the full bin at the top left, outlined. 2: in the menu that opened, the line with a bin sign, outlined.'
       marked: [Recycle Bin, Empty Recycle Bin]
-    tip: Found a file you need? Put it back first, as lesson 105 shows.
+    tip: Found a file you need? [Put it back](lesson:105-restore-deleted-file) first.
   - title: Open the settings
     kind: do
     only: [mac]
@@ -157,7 +157,7 @@ steps:
       src: media/shared/space/bin-mac.svg
       alt: 'The Trash window. 1: the bin at the end of the Dock, outlined. 2: a button at the top right of the window, outlined. 3: the red button in a small window, outlined.'
       marked: [Empty, Empty Trash]
-    tip: Found a file you need? Put it back first, as lesson 105 shows.
+    tip: Found a file you need? [Put it back](lesson:105-restore-deleted-file) first.
   - title: Open the settings
     kind: do
     only: [chromebook]
@@ -196,6 +196,6 @@ steps:
       src: media/shared/space/bin-chromebook.svg
       alt: 'A files window. 1: at the bottom left, the line with a bin sign, outlined. 2: at the top right, a button, outlined.'
       marked: [Trash, Empty trash now]
-    tip: Found a file you need? Put it back first, as lesson 105 shows.
+    tip: Found a file you need? [Put it back](lesson:105-restore-deleted-file) first.
 ---
 Still not enough space? Look through your videos and pictures folders too. Files you want to keep can go on a USB stick.

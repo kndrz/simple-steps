@@ -27,7 +27,7 @@ check:
       - text: Spaudžiu pirmą, juk jis turbūt arčiausiai.
         why: Vieta sąraše nepasako, kieno tai televizorius. Nuotrauka gali atsirasti ne tame ekrane.
       - text: Bandau abu iš eilės ir žiūriu, kuriame pasirodys nuotrauka.
-        why: Taip jūsų nuotrauką gali pamatyti svetimi žmonės. Pirmiausia sužinokite pavadinimą.
+        why: Nuotrauka gali atsirasti kitame kambaryje ar pas kaimynus. Pirmiausia sužinokite pavadinimą.
       - text: Pavadinimo ieškau savo televizoriaus nustatymuose.
         right: true
         why: Kai žinote tikrą pavadinimą, spėlioti nereikia.

@@ -31,7 +31,7 @@
 # Translating: take the button names from the same pages in your language.
 id: 212-photos-on-tv
 status: published
-translatedFrom: {lang: lt, source: "27e1de81d3b4", practice: "3c926334bc3f"}
+translatedFrom: {lang: lt, source: "a444c970b780", practice: "03d751c5f7e1"}
 unverified: "nobody went through the steps on a real phone and TV: the words come from Google's, Samsung's and Apple's help pages; not seen: where in the window the AirPlay line stands, what the code window looks like, and whether a TV's settings always show its name"
 order: 482
 group: device
@@ -76,12 +76,12 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open a photo in Google Photos. Press the three dots (1), then **Cast** (2). Are both phone and TV Samsung? Swipe down and press “Smart View”. Then everyone sees your whole screen, even messages and codes.
+    text: Open a photo in Google Photos. Press the three dots (1), then **Cast** (2). The TV will show only the photo, not the whole phone screen.
     image:
       src: media/shared/tv/cast-open-android.svg
       alt: 'Two Android phones with a drawn dog in a meadow. 1: the three dots at the top right are outlined. 2: in the menu that appeared, the line with a sign of a screen and waves is outlined.'
       marked: [three dots, Cast]
-    tip: Smart View asks before it starts. Choose the TV, then press “Start now”. Google Photos works on a Samsung phone too, if your TV has Google Cast.
+    tip: Doesn't work, and both phone and TV are Samsung? Swipe down, press “Smart View”, choose the TV and press “Start now”. But then everyone sees your whole screen, even messages and codes.
   - title: Open the photo
     kind: do
     only: [iphone]

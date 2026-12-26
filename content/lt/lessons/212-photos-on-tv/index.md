@@ -77,12 +77,12 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: „Google“ nuotraukose atidarykite nuotrauką. Paspauskite tris taškus (1), tada **Perduoti** (2). Telefonas ir televizorius – „Samsung“? Perbraukite ekraną žemyn, spauskite „Smart View“. Taip visi matys visą ekraną, net žinutes ir kodus.
+    text: „Google“ nuotraukose atidarykite nuotrauką. Paspauskite tris taškus (1), tada **Perduoti** (2). Televizorius rodys tik nuotrauką, o ne visą telefono ekraną.
     image:
       src: media/shared/tv/cast-open-android.svg
       alt: 'Du „Android“ telefonai su nupieštu šunimi pievoje. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsiradusiame meniu apibrėžta eilutė su ekrano ir bangelių ženklu.'
       marked: [tris taškus, Perduoti]
-    tip: „Smart View“ paklaus, ar pradėti. Pasirinkę televizorių, spauskite „Pradėti dabar“. „Samsung“ telefonas taip pat turi „Google“ nuotraukas, jei jūsų televizorius priima „Google Cast“.
+    tip: Neveikia, o telefonas ir televizorius – „Samsung“? Perbraukite ekraną žemyn, spauskite „Smart View“, pasirinkite televizorių ir „Pradėti dabar“. Tik taip visi matys visą ekraną, net žinutes ir kodus.
   - title: Atidarykite nuotrauką
     kind: do
     only: [iphone]
