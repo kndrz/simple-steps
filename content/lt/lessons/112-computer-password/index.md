@@ -4,11 +4,13 @@
 # 3 pamoka moko tik sugalvoti slaptažodį.
 # Faktai (skaityta 2026-12-26):
 # - „Windows“: Settings › Accounts › Sign-in options › PIN (Windows Hello) › Set up; ten pat „If you've been away…“
-#   (Microsoft „Sign-in options in Windows“, support.microsoft.com/help/4028111).
+#   (Microsoft „Sign-in options in Windows“, support.microsoft.com/help/4028111). Vietinė paskyra be slaptažodžio
+#   PIN kodo nenustato („You must add a password before you can use this sign-in option“, ASUS FAQ 1047129);
+#   slaptažodis pridedamas ten pat: Password › Add (ASUS FAQ 1044729).
 # - „Mac“: System Settings › Lock Screen › „Require password after screen saver begins or display is turned off“ ›
 #   Immediately („Apple“ Mac User Guide mchlp2270, mh11784). Nustatymai „Mac“ – angliški, kaip 107 pamokoje.
-# - „Chromebook“: laikrodis › krumpliaratis › Security and privacy › Lock screen and sign-in › įrašyti slaptažodį ›
-#   „Show lock screen when waking from sleep“ ir PIN arba slaptažodis (Google pagalba answer/2587994).
+# - „Chromebook“: laikrodis › krumpliaratis › Privacy and security › Lock screen and sign-in › įrašyti slaptažodį ›
+#   „Lock when sleeping or lid is closed“ ir PIN or password (Google pagalba answer/2587994?hl=en, skaityta 2026-12-26).
 # - Lietuviški pavadinimai: Microsoft lt „use a screen reader to navigate sign-in options in Windows“ (Parametrai ›
 #   Paskyros › Prisijungimo parinktys › PIN (Windows Hello)) ir Google pagalba 2587994 hl=lt (Privatumas ir sauga ›
 #   Užrakinimo ekranas ir prisijungimas, „Užrakinti, kai įjungta miego būsena arba uždarytas dangtelis“, PIN kodas
@@ -59,12 +61,12 @@ steps:
       alt: 'Nustatymų langas, kairėje pažymėta eilutė su žmogaus ženklu. 1 – apibrėžtas mygtukas eilutėje su spynos ženklu. 2 – apibrėžti keturi PIN kodo langeliai.'
       marked: [PIN (Windows Hello)]
       unmarked: {Paskyros: earlier, Prisijungimo parinktys: earlier}
-    tip: Kompiuteris pirma paprašys dabartinio slaptažodžio? Įrašykite jį – tai jūsų paskyros slaptažodis (tinka ir „Microsoft“ paskyros slaptažodis).
+    tip: Kompiuteris pirma paprašys dabartinio slaptažodžio? Įrašykite jį – tai jūsų paskyros slaptažodis (tinka ir „Microsoft“ paskyros slaptažodis). „Windows“ sako, kad pirma reikia slaptažodžio? Tame pačiame puslapyje, eilutėje apie slaptažodį, jį pridėkite ir grįžkite prie PIN kodo.
   - title: Prašykite slaptažodžio iškart
     kind: do
     only: [mac]
     away: true
-    text: Atidarykite nustatymus (**System Settings**), tada užrakinimo ekraną (**Lock Screen**). Eilutėje, kuri klausia, kada prašyti slaptažodžio, pasirinkite **Immediately** (1).
+    text: Viršuje kairėje paspauskite obuoliuką ir pasirinkite nustatymus (**System Settings**), tada užrakinimo ekraną (**Lock Screen**). Eilutėje, kuri klausia, kada prašyti slaptažodžio, pasirinkite **Immediately** (1).
     image:
       src: media/shared/signin/signin-mac.svg
       alt: 'Nustatymų langas, kairėje pažymėta eilutė su spynos ženklu. 1 – dešinėje apibrėžtas išskleidžiamas sąrašas.'

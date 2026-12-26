@@ -430,7 +430,8 @@ export const stepSchema = z.object({
    * The step is done on a phone, whatever device reads the lesson (a phone's own app: lesson 04
    * step 4, "In the Phone app"): read on a computer, it opens with "Do this on your phone", and no
    * line about a computer's programs follows (src/components/WayBack.astro). A lesson for phones
-   * only (`platforms`) needs none: all its steps are.
+   * only (`platforms`) needs none: all its steps are, except one on this very page (`away: none`)
+   * that a computer can't do the same way (lesson 214, the phone browser's menu).
    */
   onPhone: z.literal(true).optional(),
   /**

@@ -13,7 +13,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/email/email-search-*.svg).
 id: 114-search-email
 status: published
-translatedFrom: {lang: lt, source: "933e7158b057", practice: "7687dda61536"}
+translatedFrom: {lang: lt, source: "01cb2e68d326", practice: "810f8129bf80"}
 order: 354
 group: internet
 reviewed: 2026-12-26
@@ -72,6 +72,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
+    sensitive: true
     text: 'Which email are you looking for? In the search box (1), type who sent it instead of “Google”: a company, an office or a person. Then press the search key (2).'
     image:
       src: media/shared/email/email-search-phone.svg
@@ -80,7 +81,8 @@ steps:
   - title: Now a real email
     kind: do
     only: [windows, mac, chromebook]
-    text: 'Which email are you looking for? In the search box (1), type who sent it instead of “Google”: a company, an office or a person. Press Enter.'
+    sensitive: true
+    text: 'Go back to the Gmail tab at the top of the window. Which email are you looking for? In the search box (1), type who sent it instead of “Google”: a company, an office or a person. Press Enter.'
     image:
       src: media/shared/email/email-search-computer.svg
       alt: 'Email in a browser on a computer. 1: a long search box with a magnifying glass below the address bar, outlined.'

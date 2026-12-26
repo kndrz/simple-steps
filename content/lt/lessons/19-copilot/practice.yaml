@@ -16,9 +16,9 @@ check:
       - text: Ne, darbo paskyra priklauso darbdaviui.
         right: true
         why: Įmonė gali peržiūrėti, ko klausiate. Asmeniškus dalykus klauskite savo telefone.
-      - text: Taip, niekas nemato.
+      - text: Taip, pokalbių niekas kitas nemato.
         why: Darbo paskyros pokalbius įmonė gali peržiūrėti. Klauskite savo telefone.
-      - text: Taip, jei paskui ištrinsiu.
+      - text: Taip, jei paskui pokalbį ištrinsiu.
         why: Įmonė gali pasilikti kopiją. Asmeniškus dalykus klauskite savo telefone.
   - question: DI skelbime parašė „dviratis kaip naujas“. Jūsų dviratis subraižytas. Ką darote?
     image:

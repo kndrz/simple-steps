@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 141 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Ieškote recepto, ir staiga visas ekranas raudonas, kaukia, rodo „Microsoft“ numerį. Ką darote?
+    answers:
+      - text: Uždarau naršyklę.
+        right: true
+        why: Tai apgaulė. Uždarius dings ir puslapis, ir sirena.
+      - text: Skambinu numeriu – gal tikrai virusas.
+        why: Atsilieps sukčiai. Tikri įspėjimai numerio nerodo.
+      - text: Išjungiu garsą ir skaitau toliau, ką rašo.
+        why: Puslapis bandys jus įtikinti. Tiesiog uždarykite naršyklę.
+  - question: Paskambinote, ir „technikas“ prašo įdiegti programą, kad jis galėtų pataisyti kompiuterį. Ką darote?
+    answers:
+      - text: Padedu ragelį ir nieko nediegiu.
+        right: true
+        why: Ta programa leistų sukčiui valdyti jūsų kompiuterį.
+      - text: Įdiegiu – jis gi iš „Microsoft“.
+        why: „Microsoft“ taip neskambina. Padėkite ragelį.
+      - text: Įdiegiu, bet stebiu, ką jis daro.
+        why: Per kelias sekundes jis gali pasiekti banką. Nediekite.
+  - question: Sukčius jau buvo prisijungęs prie jūsų kompiuterio. Ką darote pirmiausia?
+    answers:
+      - text: Atjungiu internetą ir skambinu į banką.
+        right: true
+        why: Skambinkite numeriu ant kortelės. Bankas gali sustabdyti mokėjimus.
+      - text: Laukiu, ar kas nors nutiks.
+        why: Gali būti per vėlu. Skambinkite į banką iškart.
+      - text: Rašau sukčiui ir prašau grąžinti pinigus.
+        why: Neatsakys. Skambinkite į banką.

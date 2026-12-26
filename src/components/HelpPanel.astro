@@ -4,14 +4,26 @@
  * screen, open the AI app and add the picture, then copy the ready question that names the lesson
  * and the step, paste it and send. Then a person: send this step to a family member, or print the
  * whole lesson.
- * The picture goes into the AI app before the question is copied: on a computer the screenshot
- * keys put the picture on the clipboard, and copying the question first would replace it
- * (walkthrough round 1, lessons 25, 26 and 28; lesson 28 teaches the same order).
+ * The picture goes into the AI app before the question is pasted (lesson 28 teaches the same order).
+ * On a computer it also goes in before the question is copied: the screenshot keys put the picture
+ * on the clipboard, and copying the question first would replace it (walkthrough round 1, lessons
+ * 25, 26 and 28). A phone (an iPad too) keeps its screenshot in the photos, so there the question is
+ * copied first, before the AI app opens, and the learner need not come back from the app for it
+ * (walkthrough round 21). src/scripts/open-link.ts shows the order that fits; without JavaScript,
+ * the computer's, which works on either.
  * A step whose screen holds a secret (`sensitive:`, src/lib/stuck.ts: a password, a PIN, a bank's
  * confirmation) never says to photograph it for an AI app: a line says why, and a person comes
  * first (walkthrough round 1, lessons 03 and 29).
  * "How do I take a screenshot?" is a detour (DetourKey.astro): it opens the lesson that teaches it
  * (askAi › lesson) for the learner's device, and its end leads back to this very step.
+ * A task done on a phone (a lesson for phones only, `onPhone`), read on a computer: the screen the
+ * learner is stuck on is the phone's, which the computer cannot photograph, so there the AI is asked
+ * in words (`phoneAsk`: it says the task is on a phone, and the AI asks what the phone shows). On a
+ * phone the same step keeps the screenshot route; src/scripts/open-link.ts shows the one that fits
+ * (walkthrough round 17, lesson 24: a computer's screenshot keys for a problem on the phone).
+ * Without JavaScript the screenshot route shows, on a computer too: the words route waits `hidden`.
+ * "In this step" that has nothing left to show on a computer (such a task without a tip: its way
+ * back is a phone's) goes out of sight there, with the "Still not clear?" after it.
  * Plain section at the end of the step (works without JavaScript: the top "Stuck?" link jumps here).
  * With JavaScript it becomes a sheet that opens over the step and closes back to the same place; its
  * key back to the step is pinned to the top of the sheet while it scrolls (live review 2026-12-24,
@@ -42,9 +54,11 @@ interface Props {
   stepHelp?: boolean;
   /** The learner's screen holds a secret on this step: no screenshot for an AI app, a person instead. */
   sensitive?: boolean;
+  /** A task done on a phone: the question in words that a computer gives the AI instead of a screenshot. */
+  phoneAsk?: string;
   labelLang?: string;
 }
-const { lang, printHref, from, position, title, ask, stepHelp = false, sensitive = false, labelLang } = Astro.props;
+const { lang, printHref, from, position, title, ask, stepHelp = false, sensitive = false, phoneAsk, labelLang } = Astro.props;
 const t = makeT(lang);
 /** The AI route, unless the screen holds a secret. */
 const ai = sensitive ? undefined : loadConfig().askAi;
@@ -101,29 +115,55 @@ const noShot = ai?.lesson === from.slug;
   }
   {
     ai && !noShot && (
-      <ol class="help-ai">
+      <ol class="help-ai" data-help-way={phoneAsk ? 'shot' : undefined}>
         <li>
           <p>{t('help.shot')}</p>
-          <p class="help-shot-how" data-way-back data-short>
+          {/* The device in hand's buttons, by whose steps the browser follows: an iPad's are an iPhone's,
+              not the keyboard keys of the computer its tabs look like (src/scripts/open-link.ts). */}
+          <p class="help-shot-how" data-way-back data-short data-in-hand>
             {devices.map((d) => <span data-for={d} hidden={d !== 'android'}>{t(`help.shotOn.${d}`)}</span>)}
           </p>
           {how && <DetourKey detour={{ lesson: how, label: t('help.shotHow') }} from={from} position={position} title={title} lang={lang} />}
         </li>
+        {/* A phone (an iPad too) copies the question before the AI app opens, so the learner need not come
+            back from the app for it (walkthrough round 21); a computer copies it after adding the screenshot,
+            which waits on the clipboard that copying would replace. Without JavaScript: the computer's order,
+            which works on either (src/scripts/open-link.ts). */}
+        <li data-help-order="phone" hidden>
+          <p>{t('help.askFirst')}</p>
+          <PromptCopy text={ask} lang={lang} textLang={lang} id="prompt-help-first" />
+        </li>
         <li>
           <p>{t('help.openAi', { name: ai.name })}</p>
-          <p class="help-add-how" data-way-back data-short>
+          <p class="help-add-how" data-way-back data-short data-in-hand>
             {devices.map((d) => <span data-for={d} hidden={d !== 'android'}>{t(`help.addOn.${d}`)}</span>)}
           </p>
           <a class="button button-secondary" href={ai.url} target="_blank" rel="noopener">
             {t('help.openKey', { name: ai.name })}<ExternalLink class="icon" /><span class="visually-hidden"> {t('open.newTab')}</span>
           </a>
         </li>
-        <li>
+        <li data-help-order="computer">
           <p>{t('help.ask')}</p>
           <PromptCopy text={ask} lang={lang} textLang={lang} id="prompt-help" />
         </li>
         <li>
           <p>{t('help.send', { name: ai.name })}</p>
+        </li>
+      </ol>
+    )
+  }
+  {
+    ai && phoneAsk && !noShot && (
+      <ol class="help-ai" data-help-way="words" hidden>
+        <li>
+          <p>{t('help.askOnPhone')}</p>
+          <PromptCopy text={phoneAsk} lang={lang} textLang={lang} id="prompt-help-phone" />
+        </li>
+        <li>
+          <p>{t('help.openAiOnPhone', { name: ai.name })}</p>
+          <a class="button button-secondary" href={ai.url} target="_blank" rel="noopener">
+            {t('help.openKey', { name: ai.name })}<ExternalLink class="icon" /><span class="visually-hidden"> {t('open.newTab')}</span>
+          </a>
         </li>
       </ol>
     )

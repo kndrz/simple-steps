@@ -27,8 +27,8 @@ check:
     answers:
       - text: Įsidiegiu – ji pati viską sutvarkys ir išvalys.
         why: Jos nereikia, ji pati užima vietos. Telefonas turi savo įrankį – saugyklą nustatymuose.
-      - text: Nustatymuose atidarau saugyklą ir šalinu nenaudojamas programėles.
+      - text: Nustatymuose atidarau saugyklą ir šalinu, ko nereikia.
         right: true
         why: Saugykla parodo, kas užima vietą. Ką trinti, nusprendžiate patys.
-      - text: Perku naują telefoną.
+      - text: Perku naują telefoną su didesne atmintimi.
         why: Per anksti. Keli ilgi vaizdo įrašai ir nenaudojamos programėlės atlaisvina daug vietos.

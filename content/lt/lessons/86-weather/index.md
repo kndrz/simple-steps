@@ -6,7 +6,7 @@
 # eilė apačioje, valandos su kritulių tikimybe. „iPhone“ turi ir savo programą „Orai“. Kortelės išdėstymas keičiasi,
 # todėl unverified:.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/weather/): paieškos laukelis ir klaviatūros
-# paieškos mygtukas; prognozės kortelė su saule ir dienų eile, antroji diena pasirinkta; valandų eilė su lietaus
+# paieškos mygtukas (padidintas); prognozės kortelė su saule ir dienų eile (padidinta), antroji diena pasirinkta; valandų eilė su lietaus
 # ženklais ir mėlynais skaičiais po jais, rodyklė į dešinę. Jokių žodžių, tekstas – juostos.
 id: 86-weather
 status: published
@@ -34,13 +34,13 @@ steps:
     text: Paspauskite **Atidaryti google.com** – paieška atsidarys naujame skirtuke. Ten parašykite „orai“ ir miestą (1), pavyzdžiui, „orai Kaunas“, ir paspauskite paieškos mygtuką (2).
     image:
       src: media/shared/weather/weather-search.svg
-      alt: 'Telefonas su paieška. 1 – viršuje apibrėžtas paieškos laukelis. 2 – klaviatūros apačioje dešinėje apibrėžtas mėlynas paieškos mygtukas.'
+      alt: 'Telefonas su paieška. 1 – viršuje apibrėžtas paieškos laukelis. Dešinėje padidintas klaviatūros apatinis dešinysis kampas: 2 – apibrėžtas mėlynas paieškos mygtukas.'
   - title: Pasirinkite rytojų
     kind: do
     text: Viršuje matysite šiandienos orus. Apačioje yra dienų eilė – paspauskite antrąją, rytojaus (1).
     image:
       src: media/shared/weather/weather-days.svg
-      alt: 'Telefonas su prognoze. 1 – dienų eilėje apibrėžta antroji diena.'
+      alt: 'Telefonas su prognoze. Dešinėje padidinta dienų eilė: 1 – apibrėžta antroji diena.'
     tip: „iPhone“ telefone yra ir programėlė „Orai“ – joje dienos išrikiuotos viena po kitos.
   - title: Pažiūrėkite valandas
     kind: do

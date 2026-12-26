@@ -187,7 +187,7 @@ test('a lesson half done stays next after another one is finished: home, the lis
   await walkSteps(page, neighbour!);
   await page.goto(`lessons/${neighbour}/done/`);
   await page.goto('');
-  await expect(page.locator('.button-giant')).toHaveText(t('home.continue'));
+  await expect(page.locator('.button-giant')).toHaveText(t('lessons.continue', { n: 1 }));
   await expect(page.locator('.button-giant')).toHaveAttribute('href', new RegExp(`/lessons/${after}/`));
   await page.goto(`lessons/`);
   await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', after!);

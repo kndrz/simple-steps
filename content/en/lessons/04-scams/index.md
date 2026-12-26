@@ -1,7 +1,7 @@
 ---
 id: 04-scams
 status: published
-translatedFrom: {lang: lt, source: "abcd8e065431", practice: "dc62b33cd2f4"}
+translatedFrom: {lang: lt, source: "f35dc207f7d5", practice: "dc62b33cd2f4"}
 countryChecked: [short 5, step 4 tip]
 order: 33
 group: safe
@@ -39,7 +39,7 @@ teaches: [spot-scam]
 #   add your currency.
 short:
   - It hurries you, asks for your details or a code, sends a link? Those are the signs of a scam.
-  - A call “from the bank” asks for a code? End the call. A real bank never asks for codes.
+  - A call “from the bank” asks for a code or tells you to install an app? End the call. A real bank asks for neither.
   - Your “child” writes from a new number and asks for money? Call them on the old number.
   - Take your bank's number from your card and save it in your phone.
   - Already pressed a link or paid? Call your bank right away, then the police.
@@ -68,7 +68,7 @@ steps:
   - title: A call “from the bank”
     kind: read
     text: |
-      End the call. A real bank never asks for codes.
+      End the call. A real bank never asks for codes and never asks you to install anything.
     example:
       call:
         - them: Good afternoon, this is the bank's security team. Someone is trying to take a large sum from your account. Tell me the code from the text message and we will stop it.

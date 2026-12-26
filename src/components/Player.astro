@@ -187,11 +187,18 @@ const appInSight = Boolean(wayBack?.app) && wayBacks.findIndex((w) => w?.app) ==
  */
 // Also a step that opens a website (lessons 6 and 8: ChatGPT is opened on the phone, round 13): the tab's way back under the Open key then says the phone's ways only.
 // And a step to do that leaves no app (`away: none`: the quick settings of lessons 47, 50 and 93): it
-// has no way back from an app, and read on a computer it said nothing about the phone.
-const phoneFirst = phonesOnly && (Boolean(wayBack?.app) || Boolean(open) || step.kind === 'do');
+// has no way back from an app, and read on a computer it said nothing about the phone. Also a step
+// on this very page that says `onPhone` (lesson 214: the phone browser's own menu, walk of PR 420).
+const phoneFirst = phonesOnly && (Boolean(wayBack?.app) || Boolean(open) || step.kind === 'do' || step.onPhone === true);
 const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
 /** "Stuck?" on a step done in another app shows the way back from an app, not tabs (src/lib/stuck.ts). */
 const backFromApp = backWay(step, wayBack) === 'app';
+/**
+ * A task done on a phone, away from this page (not a website's step: its Open key opens the site on a
+ * computer as well): read on a computer, no way between a computer's tabs, and "Stuck?" asks the AI
+ * in words, since the computer cannot photograph the phone's screen (src/scripts/open-link.ts).
+ */
+const phoneTask = phonesOnly && wayBack?.site === undefined && !open;
 /** The tab's name, so the lesson's tab is found in a list of tabs: "Simple Steps · 3/8 Create an email address". */
 const tabTitle = stepTabTitle(lang, { n: position, total }, f(lesson.data.title));
 /** What the "Help" fold holds, named on its key: "Help: tabs and tip". */
@@ -423,6 +430,7 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
     ask={t(askKey(step.kind), { lesson: f(lesson.data.title), step: f(step.title) })}
     stepHelp={extra.length > 0}
     sensitive={isSensitive(lesson.data, step)}
+    phoneAsk={phoneTask && step.kind === 'do' && !practice ? t('help.askTextOnPhone', { lesson: f(lesson.data.title), step: f(step.title) }) : undefined}
     labelLang={labelLang}
   >
   {
@@ -435,7 +443,7 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
         {wayBack?.site !== undefined && <WayBack kind="site" site={wayBack.site} lang={lang} labelLang={labelLang} family={family} usual={usual} />}
         {/* The way back on this device, drawn: opens over the step, the lesson's address stays. */}
         {/* A task in a phone's app, read on a computer: no way between a computer's tabs (src/scripts/open-link.ts, walkthrough round 10). */}
-        {wayBackHow && <WayBackHow lang={lang} labelLang={labelLang} family={family} pictures={wayBackHow} app={backFromApp} phoneTask={phonesOnly && wayBack?.site === undefined && !open} />}
+        {wayBackHow && <WayBackHow lang={lang} labelLang={labelLang} family={family} pictures={wayBackHow} app={backFromApp} phoneTask={phoneTask} />}
         {
           step.tip &&
             versionsOf('tip').map((v) =>

@@ -605,7 +605,12 @@ const AFTER_COPY_PHONES = [...DO_PHONES, { width: 390, height: 844 }];
 const LINE_GAP = 16;
 test('the after-Copy check walks the steps of the PR 164 review (lessons 6 and 40)', () => {
   const lt = copySteps(config.defaultLocale);
-  for (const path of ['lessons/06-letter-photo/2/', 'lessons/40-translate-photo/android/2/', 'lessons/40-translate-photo/iphone/2/'])
+  for (const path of [
+    'lessons/06-letter-photo/android/2/',
+    'lessons/06-letter-photo/iphone/3/',
+    'lessons/40-translate-photo/android/2/',
+    'lessons/40-translate-photo/iphone/2/',
+  ])
     if (existsSync(html(path))) expect(lt).toContain(path);
 });
 for (const { iphone, ...size } of AFTER_COPY_PHONES) {
@@ -857,8 +862,9 @@ test('home: the featured lesson (site.config.yaml › featured:) is a short link
         .replace(/\{title\}.*/, '')
         .trim(),
     );
-    // Above the title, and "Start here" keeps its place on the first screen.
-    expect((await link.boundingBox())!.y).toBeLessThan((await page.locator('h1').boundingBox())!.y);
+    // Under "Start here" and its line, never above the title: one start, then the quieter way (walk 2026-12-26).
+    const hint = (await page.locator('[data-start-hint]').boundingBox())!;
+    expect((await link.boundingBox())!.y).toBeGreaterThanOrEqual(hint.y + hint.height);
     await expect(page.locator('[data-start]'), l).toBeInViewport({ ratio: 1 });
   }
   await page.locator('[data-home-featured] a').click();

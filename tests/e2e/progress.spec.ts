@@ -134,11 +134,11 @@ test('My progress: "Continue where you stopped" on the first screen of a phone, 
 
   await page.goto('progress/');
   const go = page.locator('[data-continue-link]');
-  await expect(go).toHaveText(t('home.continue'));
+  await expect(go).toHaveText(t('lessons.continue', { n: 2 }));
   await expect(go).toBeInViewport({ ratio: 1 });
   await expect(go).toHaveAttribute('href', new RegExp(`lessons/${started.id}/2/$`));
   const title = (await page.locator(`[data-lesson-id="${started.id}"] a`).innerText()).trim();
-  await expect(page.locator('[data-continue-hint]')).toHaveText(t('home.continueHint', { title, n: 2, total: started.steps }));
+  await expect(page.locator('[data-continue-hint]')).toHaveText(title);
   // The lists: under way, finished, not started; the lesson under way first.
   await expect(page.locator('.progress-group:not([hidden]) h2')).toHaveText([
     t('progress.listStarted'),

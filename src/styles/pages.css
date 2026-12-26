@@ -19,10 +19,9 @@
 .home .lead {
   max-width: 30rem;
 }
-/* The featured lesson (site.config.yaml › featured:): a short link above the title, not a second giant key. */
+/* The featured lesson (site.config.yaml › featured:): a short link under the giant key's line, not a second giant key. */
 .home-featured {
-  grid-column: 1 / -1;
-  margin: 0;
+  margin: var(--s-4) 0 0;
 }
 .featured-link {
   display: inline-flex;
@@ -49,18 +48,6 @@
 .featured-link span {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-/* A short phone (the first iPhone SE, and with a browser's bar hidden, 612px; look round 5, the
-   outside review: the giant key stood half off the first screen): the title and "Start here" keep
-   the first screen; the link follows them, before the promises (tests/e2e/fold.spec.ts). */
-@media (max-height: 40em) {
-  .home-featured {
-    order: 1;
-  }
-  .home > .promises,
-  .home > .home-more {
-    order: 2;
-  }
 }
 .home-greeting {
   display: flex;
@@ -212,11 +199,17 @@
     margin: var(--s-4) 0 0;
   }
 }
-@media (min-width: 48em) {
-  .topics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-4);
-  }
+/* Each level is one sheet across the page, its lessons in two columns read down where two of 14rem
+   fit (walk 2026-12-26: with 16 lessons beside 58, two sheets side by side left one of them ~2,000px
+   of empty sheet on a laptop). Sized in rem, not by a media query, so text twice as big gets one
+   column ("e-prescriptions" broke at 768px). A row never breaks across the columns. */
+.topic .link-list {
+  display: block;
+  columns: 14rem 2;
+  column-gap: var(--s-6);
+}
+.topic .link-list li {
+  break-inside: avoid;
 }
 @media (min-width: 62em) {
   .home {
@@ -1364,10 +1357,18 @@ main[data-state="end"] .done-badge {
    half the screen empty; on a phone a name and its links stood as far apart as the next name). */
 .practice-levels {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
-  align-items: start;
   gap: var(--s-4);
   margin-top: var(--s-5);
+}
+/* As on home: one sheet per level across the page, its lessons in two columns read down where two
+   of 14rem fit, in rem so text twice as big gets one (walk 2026-12-26: two sheets side by side left
+   one column ~5,000px longer than the other). */
+.practice-rows {
+  columns: 14rem 2;
+  column-gap: var(--s-6);
+}
+.practice-rows > li {
+  break-inside: avoid;
 }
 .practice-level {
   min-width: 0;

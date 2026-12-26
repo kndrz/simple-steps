@@ -11,7 +11,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/loc-*.svg).
 id: 72-share-location
 status: published
-translatedFrom: {lang: lt, source: "bdf06d4da6f6", practice: "5f36cfe869df"}
+translatedFrom: {lang: lt, source: "e1ee441bdf66", practice: "5f36cfe869df"}
 order: 301
 group: device
 reviewed: 2026-12-25
@@ -75,12 +75,24 @@ steps:
     tip: Pick the shortest time that's enough.
   - title: Stop when you no longer need it
     kind: do
+    only: [android]
     away: true
-    text: Open the same place where you started and press the person. At the bottom, press **Stop** (1). On an iPhone, press **Stop Sharing My Location**, then confirm.
+    text: Open the same place where you started and press the person. At the bottom, press **Stop** (1).
     image:
       src: media/shared/basics/loc-stop.svg
       alt: A person's page on a phone. 1, at the bottom, the Stop button, outlined.
-      marked: [Stop, Stop Sharing My Location]
+      marked: [Stop]
+    tip: Someone in the list you didn't expect? Press them and stop that too.
+    warning: Show your location only to people you trust. A stranger asks where you are? Say no.
+  - title: Stop when you no longer need it
+    kind: do
+    only: [iphone]
+    away: true
+    text: Open the same place where you started and press the person. At the bottom, press **Stop Sharing My Location** (1), then confirm.
+    image:
+      src: media/shared/basics/loc-stop.svg
+      alt: A person's page on a phone. 1, at the bottom, the Stop button, outlined.
+      marked: [Stop Sharing My Location]
     tip: Someone in the list you didn't expect? Press them and stop that too.
     warning: Show your location only to people you trust. A stranger asks where you are? Say no.
 ---

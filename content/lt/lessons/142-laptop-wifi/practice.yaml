@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 142 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Viešbutyje kompiuteris neprijungtas prie interneto. Kur ieškote „Wi-Fi“?
+    answers:
+      - text: Ženkle prie laikrodžio.
+        right: true
+        why: Taip. Ten tinklų sąrašas.
+      - text: Naršyklės adreso juostoje.
+        why: Ne. Tinklai – prie laikrodžio, ne naršyklėje.
+      - text: Kompiuterio dėžutėje ar instrukcijoje.
+        why: Ne. Tinklo pavadinimo paklauskite darbuotojų, o sąrašas – prie laikrodžio.
+  - question: Sąraše trys tinklai su spynele. Prie kurio prisijungiate?
+    answers:
+      - text: Prie to, kurio signalas stipriausias.
+        why: Gal tai kaimyno tinklas. Jungtis reikia prie savo.
+      - text: Prie to, kurio pavadinimas – ant lipduko.
+        right: true
+        why: Taip. Tai jūsų tinklas.
+      - text: Prie visų iš eilės, kol kuris prisijungs.
+        why: Be slaptažodžio neprisijungsite. Ieškokite savo tinklo.
+  - question: Prisijungus viešbutyje atsidarė puslapis su taisyklėmis ir mygtuku. Kas tai?
+    answers:
+      - text: Viešbučio tinklo prisijungimas.
+        right: true
+        why: Taip. Sutikite su taisyklėmis – tada internetas veiks.
+      - text: Virusas – reikia išjungti kompiuterį.
+        why: Ne. Viešbučių tinklai dažnai taip prašo sutikti su taisyklėmis.
+      - text: Reklama, kurią reikia uždaryti.
+        why: Uždarius internetas gali neveikti. Tai viešbučio tinklo puslapis.

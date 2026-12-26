@@ -77,12 +77,24 @@ steps:
     tip: Rinkitės trumpiausią laiką, kurio užtenka.
   - title: Sustabdykite, kai nebereikia
     kind: do
+    only: [android]
     away: true
-    text: Grįžkite ten, kur pradėjote, ir paspauskite žmogų. Apačioje paspauskite **Sustabdyti** (1) („iPhone“ – **Stabdyti mano vietos bendrinimą** ir patvirtinkite).
+    text: Grįžkite ten, kur pradėjote, ir paspauskite žmogų. Apačioje paspauskite **Sustabdyti** (1).
     image:
       src: media/shared/basics/loc-stop.svg
       alt: Žmogaus puslapis telefone. 1 – apačioje apibrėžtas sustabdymo mygtukas.
-      marked: [Sustabdyti, Stabdyti mano vietos bendrinimą]
+      marked: [Sustabdyti]
+    tip: Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jį ir sustabdykite taip pat.
+    warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamasis prašo parodyti, kur esate? Neleiskite.
+  - title: Sustabdykite, kai nebereikia
+    kind: do
+    only: [iphone]
+    away: true
+    text: Grįžkite ten, kur pradėjote, ir paspauskite žmogų. Apačioje paspauskite **Stabdyti mano vietos bendrinimą** (1) ir patvirtinkite.
+    image:
+      src: media/shared/basics/loc-stop.svg
+      alt: Žmogaus puslapis telefone. 1 – apačioje apibrėžtas sustabdymo mygtukas.
+      marked: [Stabdyti mano vietos bendrinimą]
     tip: Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jį ir sustabdykite taip pat.
     warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamasis prašo parodyti, kur esate? Neleiskite.
 ---

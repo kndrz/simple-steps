@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 196 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Su moterimi iš pažinčių programėlės rašotės du mėnesius. Ji prašo 300 € bilietui pas jus. Ką darote?
+    answers:
+      - text: Perku bilietą pats, kai susitarsime per vaizdo skambutį.
+        why: Ir taip pinigai gali dingti. Pinigų ir bilietų nesiųskite nematytam žmogui.
+      - text: Pinigų nesiunčiu ir pasakoju artimam žmogui.
+        right: true
+        why: Teisingai. Prašymas pinigų iš nematyto žmogaus – sukčių ženklas.
+      - text: Pervedu – du mėnesiai, tai jau pažįstami.
+        why: Ne. Sukčiai ir rašo mėnesiais, kad pasitikėtumėte.
+  - question: Naujas draugas sako, kad jo kamera neveikia, todėl vaizdo skambučio nebus. Ką tai rodo?
+    answers:
+      - text: Nieko ypatingo, kameros genda.
+        why: Kartą gali. Bet jei taip visada – tai ženklas.
+      - text: Gali būti sukčius, kuris slepia veidą.
+        right: true
+        why: Teisingai. Vengimas rodytis – dažnas ženklas.
+      - text: Kad jis drovus ir jam reikia daugiau laiko.
+        why: Galbūt, bet būkite atsargūs ir pinigų nesiųskite.
+  - question: Vakar pervedėte pinigų draugui iš interneto, o šiandien jis nebeatsako. Ką darote?
+    answers:
+      - text: Iškart skambinu savo bankui.
+        right: true
+        why: Teisingai. Bankas kartais dar spėja sustabdyti mokėjimą.
+      - text: Laukiu – gal jam kas nors atsitiko.
+        why: Ne. Kuo greičiau skambinsite bankui, tuo geriau.
+      - text: Siunčiu dar pinigų, kad jam padėčiau.
+        why: Ne. Pinigai pateks sukčiams.

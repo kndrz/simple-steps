@@ -101,6 +101,6 @@ steps:
     image:
       src: media/shared/basics/computer-type.svg
       alt: Kompiuterio langas. Apibrėžtos trys parašytos eilutės su mirksinčiu brūkšneliu.
-    tip: Didžioji raidė – paspauskite „Shift“ ir raidę. Lietuviškoje klaviatūroje „š“ ir kitos lietuviškos raidės yra skaičių eilutėje.
+    tip: Didžioji raidė – laikydami nuspaustą Shift, paspauskite raidę. Lietuviškoje klaviatūroje „š“ ir kitos lietuviškos raidės yra skaičių eilutėje.
 ---
 Ištaisyti vieną žodį ir parašyti atsakymą prireiks kasdien: žinutėse, el. laiškuose ir rašant DI.

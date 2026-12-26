@@ -13,6 +13,7 @@ import LessonCard from '../../../components/LessonCard.astro';
 import LessonSearch from '../../../components/LessonSearch.astro';
 import LessonViews from '../../../components/LessonViews.astro';
 import ListNext from '../../../components/ListNext.astro';
+import { cardIcons } from '../../../lib/icons';
 import { groupsFor, lessonLevelsFor, walkFor } from '../../../lib/content';
 import { makeT } from '../../../lib/i18n';
 import { localePaths } from '../../../lib/paths';
@@ -32,7 +33,7 @@ const trackOf = (id: string) => {
 };
 const otherLang = (l: string) => (l !== lang ? l : undefined);
 ---
-<Base lang={lang} title={t('lessons.title')} description={t('lessons.intro')}>
+<Base lang={lang} title={t('lessons.title')} description={t('lessons.intro')} icons={cardIcons(true)}>
   <h1>{t('lessons.title')}</h1>
   <p class="lead measure">{t('lessons.intro')}</p>
   <ListNext lang={lang} />

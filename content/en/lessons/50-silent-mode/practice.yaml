@@ -24,7 +24,7 @@ check:
     answers:
       - text: The phone turns the sound back on by itself tomorrow.
         why: It does not bring the sound back by itself. Do it yourself.
-      - text: Calls stop coming in.
+      - text: No calls come in until I bring the sound back.
         why: They come in, just without sound. You see missed ones in the list.
       - text: Until you bring the sound back, you do not hear calls.
         right: true

@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 154 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# atvejį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys skambėjimą pagarsina savo telefone (2 žingsnis).
+check:
+  - question: Paspaudėte garsumo didinimo mygtuką, kai niekas negrojo, bet skambutis vis tiek tylus. Kodėl?
+    answers:
+      - text: Mygtukas pakeitė kitą garsumą, ne skambėjimo.
+        right: true
+        why: Taip. Skambėjimas turi savo juostą – pagarsinkite ją.
+      - text: Telefono garsiakalbis sugedo ir jį reikia taisyti.
+        why: Greičiausiai ne. Pirmiau pagarsinkite skambėjimo juostą.
+      - text: Reikia garsesnės melodijos.
+        why: Melodija garsumo nepakeis. Pagarsinkite skambėjimo juostą.
+  - question: Skambėjimo juostą patraukėte iki galo, bet telefonas visai neskamba – tik užsidega ekranas. Kas greičiausiai?
+    answers:
+      - text: Telefonas sugedo.
+        why: Greičiausiai ne. Ekranas užsidega, vadinasi, skambutis ateina. Telefonas tik nutildytas.
+      - text: Telefonas nutildytas.
+        right: true
+        why: Taip. Nutildytas telefonas neskamba, kad ir koks garsumas. Grąžinkite garsą.
+      - text: Melodija per tyli – reikia kitos.
+        why: Melodija skamba ir tyliai. Visiška tyla – ženklas, kad telefonas nutildytas.
+  - question: Autobuse jūsų telefonas suskamba taip garsiai, kad visi atsigręžia. Ką darote vėliau?
+    answers:
+      - text: Patildau skambėjimo juostą.
+        right: true
+        why: Taip. Ta pati juosta tinka abiem kryptimis.
+      - text: Išjungiu telefoną.
+        why: Tada nesulauksite ir svarbių skambučių. Užtenka patildyti.
+      - text: Nieko – garsumas pasikeis pats.
+        why: Pats jis nesikeičia. Patraukite skambėjimo juostą žemyn.

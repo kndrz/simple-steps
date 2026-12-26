@@ -6,7 +6,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
-import { config, guideUrl, scrollsSideways, tIn } from './helpers';
+import { config, finishGuide, guideUrl, scrollsSideways, tIn } from './helpers';
 import { stretched, stretcher } from './long-words';
 
 const locales = config.locales as string[];
@@ -68,11 +68,17 @@ test('linked from the lists of lessons and from My progress, as a plain link and
       await link.click();
       await expect(page).toHaveURL(new RegExp(`${at(code, 'practice/')}$`));
     }
-    // On My progress once something is begun (with nothing learned there is nothing to practise again).
-    await page.goto(at(code, 'progress/'));
-    // (one browser for every language: the progress begun in the first one counts in the others)
-    if (code === locales[0]) await expect(page.locator('[data-practice-link]')).toBeHidden();
-    await page.goto(at(code, `${guideUrl}1/`));
+    // On My progress once a lesson is finished: a lesson only begun has nothing to practise again yet
+    // (walk 2026-12-26: "Practise what you learned" with nothing finished).
+    // (one browser for every language: the lesson finished in the first one counts in the others)
+    if (code === locales[0]) {
+      await page.goto(at(code, 'progress/'));
+      await expect(page.locator('[data-practice-link]')).toBeHidden();
+      await page.goto(at(code, `${guideUrl}1/`));
+      await page.goto(at(code, 'progress/'));
+      await expect(page.locator('[data-practice-link]')).toBeHidden();
+      await finishGuide(page);
+    }
     await page.goto(at(code, 'progress/'));
     const key = page.locator('[data-practice-link]');
     await expect(key).toHaveText(t('practicePage.fromProgress'));

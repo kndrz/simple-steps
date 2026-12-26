@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 159 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys skaičiuoja tikrame telefone.
+check:
+  - question: Darbas kainuoja 400 €, klientas prašo 10 % nuolaidos. Kiek bus nuolaida?
+    answers:
+      - text: 10 €.
+        why: Tai būtų tik 2,5 %. 400 × 10 % = 40.
+      - text: 40 €.
+        right: true
+        why: 400 × 10 % = 40. Kaina su nuolaida – 360 €.
+      - text: 360 €.
+        why: Tai kaina su nuolaida, ne pati nuolaida. Nuolaida – 40 €.
+  - question: Įvedėte 905 vietoje 90. Ką darote?
+    answers:
+      - text: Spaudžiu trynimo ženklą.
+        right: true
+        why: Jis ištrina paskutinį skaitmenį – liks 90.
+      - text: Uždarau skaičiuotuvą ir atidarau iš naujo.
+        why: Nereikia. Trynimo ženklas ištrina vieną skaitmenį.
+      - text: Skaičiuoju toliau – skirtumas mažas.
+        why: Atsakymas bus dešimt kartų per didelis. Ištrinkite skaitmenį.
+  - question: Penki draugai dalijasi 85 € sąskaita. Ką spaudžiate?
+    answers:
+      - text: 85 × 5 =
+        why: Tai 425 – per daug. Dalinkite – 85 ÷ 5.
+      - text: 85 − 5 =
+        why: Tai atima 5 €. Dalinkite – 85 ÷ 5.
+      - text: 85 ÷ 5 =
+        right: true
+        why: Kiekvienas moka po 17 €.

@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 164 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Įstaiga prašo failo su jūsų pavarde. Jūsų failas vadinasi „IMG_2034.pdf“. Ką darote?
+    answers:
+      - text: Pervadinu failą ir siunčiu.
+        right: true
+        why: Turinys lieka tas pats, keičiasi tik vardas.
+      - text: Nuskaitau dokumentą iš naujo kitu vardu.
+        why: Nereikia – užtenka pervadinti.
+      - text: Siunčiu, kaip yra.
+        why: Įstaiga jo gali nerasti tarp kitų.
+  - question: Pervadindami ištrynėte failo vardo galą „.pdf“. Failas nebeatsidaro. Kodėl?
+    answers:
+      - text: Pervadinus dingo raidės po taško.
+        right: true
+        why: Jos sako, kuo failą atidaryti. Grąžinkite „.pdf“.
+      - text: Failas sugedo visam laikui.
+        why: Ne. Grąžinkite „.pdf“ – vėl atsidarys.
+      - text: Reikia iš naujo paleisti kompiuterį.
+        why: Nepadės. Trūksta raidžių po taško.
+  - question: Pervadinote nuotrauką. Kas nutiko pačiai nuotraukai?
+    answers:
+      - text: Ji tokia pati, tik kitu vardu.
+        right: true
+        why: Pervadinant keičiasi tik vardas.
+      - text: Ji pasidarė mažesnė.
+        why: Ne. Vardas dydžio nekeičia.
+      - text: Dabar yra dvi – su senu ir nauju vardu.
+        why: Ne. Lieka viena, tik nauju vardu.
