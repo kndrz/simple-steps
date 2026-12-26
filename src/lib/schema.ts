@@ -370,6 +370,11 @@ export const stepSchema = z.object({
    */
   field: z.string().min(1).max(60).optional(),
   /**
+   * Words already in the `field:` box, for a step that has the learner fix them (lesson 23: one
+   * wrong word to fix), so a beginner practises fixing, not copy and paste.
+   */
+  fieldText: z.string().min(1).max(200).optional(),
+  /**
    * A box where the learner sees their own screenshot: picked from the phone's photos or pasted on a
    * computer, shown on the page, never sent (src/components/ProofBox.astro).
    */

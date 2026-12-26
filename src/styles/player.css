@@ -55,8 +55,25 @@ html.has-bottom-keys {
   grid-template-rows: auto auto auto 1fr auto;
   grid-template-areas: 'head' 'say' 'media' 'body' 'nav';
 }
-.player.has-try {
+/* is-picture-up: a phone whose picture fits only above the step's words (src/scripts/fit.ts › placePicture). */
+.player.has-try,
+.player.is-picture-up {
   grid-template-areas: 'head' 'media' 'say' 'body' 'nav';
+}
+/* A phone: the picture and the step's words wait unseen until src/scripts/fit.ts has placed the
+   picture (is-fitted), so neither jumps after the learner has started reading (review of the player
+   round). Only with JavaScript on (data-js, public/frame-guard.js); shown anyway after 1.5 s should
+   the script never run. */
+@media (max-width: 39.99em) {
+  html[data-js] .player.has-media:not(.is-fitted) :is(.player-say, [data-fit-media]) {
+    opacity: 0;
+    animation: fit-late 0s 1.5s forwards;
+  }
+}
+@keyframes fit-late {
+  to {
+    opacity: 1;
+  }
 }
 /* A wrapper for reading order only: its parts are the grid's own (wide screens: picture left, title right). */
 .player-top {
@@ -137,7 +154,7 @@ html.has-bottom-keys {
   background: var(--paper);
 }
 /* "More below: scroll down" (src/scripts/more-below.ts): a laptop's words column whose words run on
-   under the keys. The bar's own first row, not a key: screen readers skip it (they read the step). */
+   under the keys, or a phone's Open step whose lines 3 and 4 or picture wait under them. The bar's own first row, not a key: screen readers skip it (they read the step). */
 .player-nav[data-more-below]::before {
   content: '↓ ' attr(data-more);
   content: '↓ ' attr(data-more) / '';
@@ -152,6 +169,17 @@ html.has-bottom-keys {
 }
 .player-nav[data-more-below] {
   padding-top: 0.1rem;
+}
+/* A phone's step with the Open key (walkthrough round 19): the short words, one row at 320px. */
+.player-nav[data-more-first][data-more-below]::before {
+  content: '↓ ' attr(data-more-short);
+  content: '↓ ' attr(data-more-short) / '';
+  line-height: 1.1; /* its row as low as reads well: the room comes from the step above it */
+  translate: 0 -0.15rem; /* its descenders (j, g) clear of the keys' top (PR 292 review) */
+}
+.player-nav[data-more-first][data-more-below] {
+  /* A key the line's edge would cut through its words waits wholly under it (src/scripts/fit.ts › coverCut). */
+  padding-top: var(--more-cover, 0px);
 }
 .player-nav .button {
   min-height: 3.6rem; /* 72px */
@@ -681,8 +709,18 @@ html.has-bottom-keys {
 .help-status:empty {
   display: none;
 }
+/* The way back to the step, first in the sheet and pinned to its top while it scrolls (live review
+   2026-12-24, F4); on a very low screen (a phone held sideways) it scrolls away instead of taking
+   the room, as the tabs sheet's key does at its foot. */
 .help-close {
-  margin: 0;
+  position: sticky;
+  top: 0;
+  top: min(0px, calc((100vh - 24rem) * 100));
+  z-index: 1;
+  margin: 0 0 var(--s-4);
+  padding: var(--s-2) 0 var(--s-3);
+  border-bottom: var(--bw) solid var(--line);
+  background: var(--paper);
 }
 .help-close .button {
   width: 100%;
@@ -899,8 +937,18 @@ html.has-bottom-keys {
     padding: 0.1rem var(--s-1);
     gap: 0.35em;
   }
+  /* Less air around its words and keys (fold sweep, 2026-12-25: at 360 × 640 the card left lesson
+     35's Copy key under Back / Next). `.come-back p` outweighs `.come-back-keys`: the keys' own
+     margin is set here with both. */
   .come-back {
-    margin-bottom: var(--s-3);
+    margin-bottom: var(--s-2);
+    padding-block: var(--s-1);
+  }
+  .come-back-title {
+    line-height: 1.25;
+  }
+  .come-back p.come-back-keys {
+    margin: var(--s-1) 0 0;
   }
   .come-back-keys .button {
     min-height: 2.8rem;
@@ -1012,6 +1060,20 @@ html.has-bottom-keys {
     margin-bottom: var(--s-2);
     font-size: 1.3rem;
   }
+  /* A phone's Open step making room for "More below" (fit.ts › moreFirst): the step's words and
+     the words to copy a little closer too, still an easy read. */
+  .player.is-words-close .step-text {
+    line-height: 1.4;
+  }
+  /* Never more than a short phone's own (5px before Copy or the Open key): the :where keeps this
+     rule as weak as the plain one it replaces. */
+  :where(.player.is-words-close) .step-text > :last-child,
+  :where(.player.is-words-close) .step-text > [data-step-way] > :last-child {
+    margin-bottom: var(--s-3);
+  }
+  .player.is-words-close .prompt-text {
+    line-height: 1.3;
+  }
   /* The question and its answers closer: a long answer keeps one row where it can. */
   .player.is-tight .try-ask {
     line-height: 1.3;
@@ -1092,10 +1154,13 @@ html.has-bottom-keys {
     gap: 0.55em;
     font-size: var(--t-button);
   }
-  /* A card in the middle of the screen with room around it, never a strip from edge to edge. */
+  /* A card in the middle of the screen with room around it, never a strip from edge to edge. The room
+     is at least the clock's, above and below: with less, a tall sheet went under the clock of a
+     tablet's home-screen web app, and with it the key pinned to the sheet's top ("Stuck?",
+     .help-close). */
   .sheet {
-    max-height: calc(100vh - 2 * var(--s-5));
-    max-height: calc(100dvh - 2 * var(--s-5));
+    max-height: calc(100vh - 2 * max(var(--s-5), var(--safe-top)));
+    max-height: calc(100dvh - 2 * max(var(--s-5), var(--safe-top)));
     margin: auto;
     border-radius: var(--r-3);
   }
@@ -1281,8 +1346,9 @@ main:has(> .player) {
   .player-try {
     position: static;
   }
+  /* --fit: a picture under the words gives way so its zoom key stands above Back / Next (src/scripts/fit.ts › fitFigure). */
   .zoom-link img {
-    max-height: calc(100vh - 14rem);
+    max-height: min(calc(100vh - 14rem), var(--fit, 100vh));
   }
   /* A head across the page (no picture): the come-back card's keys right of its words (look round
      3: two keys half the page wide each). On a Try it step the card is in the words' column, after
@@ -1300,6 +1366,36 @@ main:has(> .player) {
     grid-column: 2;
     grid-row: 1 / span 2;
     margin: 0;
+  }
+}
+
+/* The come-back card on a 320px phone at the usual text size (14rem of page; review of PR 171: three
+   lines of words and its two keys on two rows, 250px, so a step with a two-line title had its first
+   line under Back / Next): its icon in the words' line, slim sides, its keys in one row, each one's
+   words on two lines when they must (still 56px tall). Not with bigger text (12rem or less, below):
+   there a key in half the row would break its words inside. */
+@container player-page (min-width: 12.01rem) and (max-width: 15rem) {
+  .come-back {
+    padding-inline: var(--s-2);
+  }
+  .come-back-title {
+    display: block;
+  }
+  .come-back-title .icon {
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    margin: 0 0.3em 0 0;
+    vertical-align: -0.25em;
+  }
+  .come-back-keys {
+    flex-wrap: nowrap;
+  }
+  .come-back-keys .button {
+    flex: 1 1 auto;
+    min-width: min-content; /* a key breaks between words, never inside one ("Suprata|u") */
+    padding-inline: var(--s-2);
+    overflow-wrap: normal;
   }
 }
 
@@ -1670,6 +1766,15 @@ main:has(> .player) {
 }
 .open-then {
   margin: var(--s-2) 0 0;
+}
+/* Lines 3 and 4 would wait under Back / Next (src/scripts/fit.ts, `is-open-tight`; round 13: lessons
+   8 and 11 at 1366 × 768; a phone where it brings line 3 above them, round 19): they stand closer,
+   the cookie line after them. */
+.player.is-open-tight .open-site {
+  line-height: 1.4;
+}
+.player.is-open-tight .open-site > :is(.open-then, .open-back, .open-cookies) {
+  margin-top: var(--s-1);
 }
 .open-n {
   flex: none;

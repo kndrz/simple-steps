@@ -26,5 +26,3 @@ check:
       - text: I press them again, all together.
         right: true
         why: They have to be pressed at the same time. It often works on the second or third try.
-
-own: Next time you want to show something on your screen, take a screenshot.
