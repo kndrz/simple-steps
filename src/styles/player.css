@@ -175,9 +175,11 @@ html.has-bottom-keys {
   content: '↓ ' attr(data-more-short);
   content: '↓ ' attr(data-more-short) / '';
   line-height: 1.1; /* its row as low as reads well: the room comes from the step above it */
+  translate: 0 -0.15rem; /* its descenders (j, g) clear of the keys' top (PR 292 review) */
 }
 .player-nav[data-more-first][data-more-below] {
-  padding-top: 0;
+  /* A key the line's edge would cut through its words waits wholly under it (src/scripts/fit.ts › coverCut). */
+  padding-top: var(--more-cover, 0px);
 }
 .player-nav .button {
   min-height: 3.6rem; /* 72px */

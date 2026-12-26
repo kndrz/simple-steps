@@ -6,7 +6,8 @@
  * - Laptop: while the step's words run on under the keys (walk round 11, P1: lesson 38 step 2 at
  *   1366 × 768 ended at a comma, and the way back, line 4, waited unseen under the keys; nothing said
  *   there was more). The words stand in a column beside the picture, so a cut line looks like the
- *   end of the step.
+ *   end of the step. Also while the column beside the words (an example chat, a practice box) runs on
+ *   past the screen's foot.
  * - Phone: only on a step with the Open key, while line 3, line 4, the cookie line or the step's
  *   picture waits under the keys, wholly or cut, as the step opens (walkthrough round 19, P1: lesson
  *   40 step 3 at 360 × 740 ended at Copy, the Open key and lines 3 and 4 unseen under the keys). Not
@@ -14,7 +15,8 @@
  *   those parts are scrolled into sight, and comes back only at the top again; after Copy, which
  *   scrolls them into sight itself (fit.ts › showAboveKeys), it stays off. src/scripts/fit.ts
  *   decides it and makes room for it (`data-more-first`), so it covers no key in sight; on a phone it
- *   says the shorter words (`data-more-short`).
+ *   says the shorter words (`data-more-short`). The same on a phone's step whose picture stands
+ *   under the title, before the words, while the words run on under the keys (PR 292 review).
  */
 import { LAYOUT_CHANGED } from './come-back';
 
@@ -29,11 +31,20 @@ export const SLACK = 4;
  */
 const PHONE_PARTS = '.player-say > .open-site > :is(.open-cookies, .open-then, .open-back), [data-fit-media]';
 
-/** Whether a phone's Open step has one of PHONE_PARTS ending under `edge` (px from the window's top). */
+/**
+ * A phone's step whose picture fit.ts placed under the title, before the words (`is-picture-up`):
+ * the words, when they run on under the keys. Only their first line stands above them, and the
+ * picture looks like the step's end (PR 292 review: lesson 40 step 4 at 320 × 568 showed "Tame
+ * pačiame pokalbyje" over Back / Next, what to ask unseen under them, nothing said there was more).
+ */
+const PICTURE_UP_WORDS = '.player.is-picture-up .player-say > .step-text';
+
+/** Whether a phone's step has one of the parts above (PHONE_PARTS, PICTURE_UP_WORDS) ending under `edge` (px from the window's top). */
 export function phonePartsUnder(edge: number): boolean {
   // A Try it step: its Open key moves into the practice's box once the practice is done (way-back.spec.ts).
-  if (!document.querySelector('.player-say > .open-site') || document.querySelector('.player-try')) return false;
-  return [...document.querySelectorAll<HTMLElement>(PHONE_PARTS)].some(
+  if (document.querySelector('.player-try')) return false;
+  const parts = document.querySelector('.player-say > .open-site') ? `${PHONE_PARTS}, ${PICTURE_UP_WORDS}` : PICTURE_UP_WORDS;
+  return [...document.querySelectorAll<HTMLElement>(parts)].some(
     (part) => part.getClientRects().length > 0 && part.getBoundingClientRect().bottom > edge + SLACK,
   );
 }
@@ -83,6 +94,11 @@ export function initMoreBelow() {
           break;
         }
       }
+      // The column beside the words (an example chat, a practice box) runs on past the screen's foot,
+      // beside the keys, not under them (PR 292 review: lesson 6 step 1 at 1366 × 768, its example
+      // of the very question the step asks cut mid-list, the words' column short and looking done).
+      for (const part of player.querySelectorAll<HTMLElement>('.player-media > *'))
+        if (part.getClientRects().length && part.getBoundingClientRect().bottom > window.innerHeight + SLACK) under = true;
     }
     nav.toggleAttribute('data-more-below', under);
   };

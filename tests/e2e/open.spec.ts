@@ -465,7 +465,8 @@ for (const size of PHONE_SIZES) {
           const more = nav.hasAttribute('data-more-below');
           const out: string[] = [];
           if (more) {
-            // Its words show, in one row, the keys where they stand without it, no key in sight cut.
+            // Its words show, in one row, the keys where they stand without it, no key in sight cut, a
+            // key under it never sliced through its words.
             const words = getComputedStyle(nav, '::before').content;
             if (!words || words === 'none') out.push('"More below" on, but no words show');
             const keys = [...nav.querySelectorAll('.button')].map((k) => k.getBoundingClientRect().top);
@@ -474,7 +475,9 @@ for (const size of PHONE_SIZES) {
             const keysPlain = [...nav.querySelectorAll('.button')].map((k) => k.getBoundingClientRect().top);
             nav.setAttribute('data-more-below', '');
             if (keys.some((top, i) => Math.abs(top - keysPlain[i]!) > 0.5)) out.push('"More below" moved the keys');
-            if (plain - edge > 32) out.push(`"More below" takes ${Math.round(plain - edge)}px (more than one row)`);
+            // Over a key it would cut through its words the bar grows by --more-cover (fit.ts › coverCut).
+            const cover = Number.parseFloat(nav.style.getPropertyValue('--more-cover')) || 0;
+            if (plain - edge - cover > 32) out.push(`"More below" takes ${Math.round(plain - edge - cover)}px (more than one row)`);
             const amber = document.querySelector(
               '.player-say :is([data-prompt-copy], [data-open], [data-proof-pick]):not(.button-secondary, [hidden])',
             );
@@ -490,6 +493,14 @@ for (const size of PHONE_SIZES) {
                   ? r.top > edge - 12 && r.top < plain - 12
                   : r.height > 0 && r.top >= 0 && r.bottom <= plain + 0.5 && r.bottom > edge + 0.5 && edge - r.top < pressable - 0.5;
               if (covered) out.push(`"More below" covers ${name}`);
+              // A key its edge runs through shows its words whole (PR 292 review: the Open key's label
+              // sliced at 320 × 568); the amber one may show its top only (above).
+              if (key !== amber && r.height > 0 && r.top < edge - 0.5 && r.bottom > edge + 0.5) {
+                const label = document.createRange();
+                label.selectNodeContents(key);
+                const lines = [...label.getClientRects()].filter((line) => line.height > 0);
+                if (lines.some((line) => line.bottom > edge + 0.5)) out.push(`"More below" slices ${name} through its words`);
+              }
             }
           }
           const text = [...document.querySelectorAll<HTMLElement>('.step-text')].find((t) => t.checkVisibility())?.innerText.trim() ?? '';

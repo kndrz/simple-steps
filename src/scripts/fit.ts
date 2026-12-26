@@ -649,6 +649,29 @@ export function initFit() {
     });
   };
   /**
+   * With "More below" on, a key the line's edge runs through that shows less than its words (its
+   * top only, the Open key at 320 × 568: lessons 6 step 2, 11 step 4; PR 292 review) waits wholly
+   * under the line: the bar grows upwards over it (`--more-cover`, player.css), a key in sight
+   * stands whole or with its words, never cut through them. Not the amber key: its top 12px say
+   * there is a key to press next (tests/e2e/fold.spec.ts).
+   */
+  const coverCut = () => {
+    if (!nav) return;
+    const edge = keysTop() - window.scrollY;
+    let cover = 0;
+    for (const key of player?.querySelectorAll<HTMLElement>(CONTROLS) ?? []) {
+      if (key.closest('.player-nav, dialog, [hidden]') || !key.getClientRects().length || key.matches(AMBER)) continue;
+      const box = key.getBoundingClientRect();
+      if (!(box.top < edge - 0.5 && box.bottom > edge + 0.5)) continue;
+      const words = document.createRange();
+      words.selectNodeContents(key);
+      const lines = [...words.getClientRects()].filter((r) => r.height > 0);
+      if (lines.length && Math.max(...lines.map((r) => r.bottom)) <= edge + 0.5) continue;
+      cover = Math.max(cover, Math.ceil(edge - box.top) + 1);
+    }
+    if (cover) nav.style.setProperty('--more-cover', `${cover}px`);
+  };
+  /**
    * A phone's step with the Open key whose line 3, line 4, cookie line or picture waits under the
    * keys as it opens: "More below" over them (src/scripts/more-below.ts shows and hides it, the
    * words `data-more-short`). The bar grows upwards by that line, so the step fits again for it, the
@@ -658,8 +681,10 @@ export function initFit() {
    * no line.
    */
   const moreFirst = (keepPlace: boolean) => {
-    if (!nav || !openSite || !window.matchMedia?.(PHONE).matches) return;
+    // An Open step, or a step whose picture stands over its words (more-below.ts › phonePartsUnder).
+    if (!nav || !window.matchMedia?.(PHONE).matches) return;
     if (!phonePartsUnder(keysTop() - window.scrollY)) return;
+    nav.style.removeProperty('--more-cover');
     const before = inSight();
     const snug = player?.classList.contains('is-snug') ?? true;
     nav.setAttribute('data-more-first', '');
@@ -667,10 +692,10 @@ export function initFit() {
     // The picture keeps its place and gives way first, down to its smallest (fitPicture): placed
     // again for the taller bar it went under the Do block, out of sight (lesson 6 step 2 at 360 × 640).
     fitAll(true);
-    if (stillInSight(before)) return;
+    if (stillInSight(before)) return coverCut();
     player?.classList.add('is-snug', 'is-words-close');
     fitAll(true);
-    if (stillInSight(before)) return;
+    if (stillInSight(before)) return coverCut();
     player?.classList.remove('is-words-close');
     if (!snug) player?.classList.remove('is-snug');
     nav.removeAttribute('data-more-first');
@@ -686,6 +711,7 @@ export function initFit() {
       nav.removeAttribute('data-more-first');
       nav.removeAttribute('data-more-below');
     }
+    nav?.style.removeProperty('--more-cover');
     squeezeRows();
     if (!stuck()) {
       placedFor = '';
