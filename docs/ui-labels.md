@@ -27,6 +27,12 @@ its source.
 - **Battery saving.** iPhone: **Energijos taupymo režimas** ("taupymo"). Google Android:
   **Akumuliatoriaus tausojimo priemonė** ("tausojimo"). Samsung: **Energijos taupymas**. The three
   words don't swap: someone who types "tausojimo" on an iPhone or a Samsung finds nothing.
+- **Touchpad.** Microsoft's and Apple's Lithuanian help say **jutiklinis pultas** ("Jutiklinio pulto gestai",
+  [Windows touch gestures, lt](https://support.microsoft.com/lt-lt/windows/-windows-lietimo-gestai-a9d28305-4818-a5df-4e2b-e5590f850741);
+  "Jutiklinis pultas", [MacBook Air guide, lt](https://support.apple.com/lt-lt/guide/macbook-air/apdbd44531c5/2026/mac/26)).
+  Lessons say **jutiklinis pultas** in their own words. Never write "jutiklinė planšetė" (on this site a
+  planšetė is a tablet) or "jutiklinis kilimėlis" (a shop word), except when quoting a menu: the Windows
+  settings page is **Jutiklinė dalis**, and Chromebook's is **Žymeklis ir jutiklinė planšetė** (lesson 107).
 - **Contact.** Apple says **adresatas** (**Sukurti naują adresatą**, **Blokuoti adresatą**).
   Google says **kontaktas** (**Kurti naują kontaktą**). Samsung says **adresatas**.
 - **Alarm.** Google Clock's tab is **Signalas**. iPhone Clock's tab is **Žadintuvas**.

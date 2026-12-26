@@ -62,7 +62,7 @@ steps:
       alt: 'Failų langas. 1 – sąraše apibrėžtas failas. 2 – atsidariusio meniu viršuje, ženklų eilėje, apibrėžtas raudonas šiukšliadėžės ženklas.'
       marked: [šiukšliadėžės ženklą]
       unmarked: {Atsisiuntimai: earlier}
-    tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais. Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
+    tip: Be pelės? Spustelėkite jutiklinį pultą dviem pirštais. Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
   - title: Ištrinkite nereikalingą failą
     kind: do
     only: [mac]
@@ -73,7 +73,7 @@ steps:
       alt: 'Failų langas. 1 – sąraše apibrėžtas failas. 2 – atsidariusiame meniu apibrėžta raudona eilutė su šiukšliadėžės ženklu.'
       marked: [Move to Trash]
       unmarked: {Downloads: earlier}
-    tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais. Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
+    tip: Be pelės? Spustelėkite jutiklinį pultą dviem pirštais. Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
   - title: Ištrinkite nereikalingą failą
     kind: do
     only: [chromebook]
@@ -84,7 +84,7 @@ steps:
       alt: 'Failų langas. 1 – sąraše apibrėžtas failas. 2 – atsidariusiame meniu apibrėžta raudona eilutė su šiukšliadėžės ženklu.'
       marked: [Perkelti į šiukšliadėžę]
       unmarked: {Atsisiuntimai: earlier}
-    tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais. Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
+    tip: Be pelės? Spustelėkite jutiklinį pultą dviem pirštais. Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
   - title: Grąžinkite failą
     kind: do
     only: [windows]

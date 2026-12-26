@@ -69,7 +69,7 @@ steps:
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės rodyklė.'
-    tip: Pažymėjote ne viską? Spustelėkite tuščioje vietoje ir patempkite dar kartą. Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.
+    tip: Pažymėjote ne viską? Spustelėkite tuščioje vietoje ir patempkite dar kartą. Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinį pultą ir, nepakeldami piršto, slinkite iki galo.
   - title: Įklijuokite žinutę
     kind: do
     only: [android, iphone]
@@ -108,6 +108,6 @@ steps:
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės rodyklė.'
-    tip: 'Įklijuoti: spustelėkite laiško laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.'
+    tip: 'Įklijuoti: spustelėkite laiško laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinį pultą ir, nepakeldami piršto, slinkite iki galo.'
 ---
 Šito prireiks DI pamokose: ten kopijuosite tekstą į DI programėlę, o jos atsakymą – atgal.
