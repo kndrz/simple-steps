@@ -237,6 +237,7 @@ Signed-in screens of the AI services haven't been seen. See [Still to check](#st
 | Remiama | Sponsored | Google Search, on a paid result | seen live 2026-12-15 (lesson 22); since October 2025 Google is moving text ads under one heading, "Sponsored results", with a key to hide them ([Google, 2025-10-13](https://blog.google/products/ads-commerce/google-search-sponsored-results-label/)) | medium |
 | Reklama | Ad | Bing and other search pages | lesson 22 (2026-12-15) | medium |
 | Skelbimai · Remiama | Ads · Sponsored | Google Play | [Play help 11906913](https://support.google.com/googleplay/answer/11906913?hl=lt) | medium |
+| Vykdyti | Run | Windows: the box that Windows key + R opens (lesson 167) | [Microsoft lt keyboard shortcuts](https://support.microsoft.com/lt-lt/windows/spartieji-klavi%C5%A1ai-sistemoje-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec): „Windows“ + R – „Atidaryti dialogo langą Vykdyti“ | high |
 
 ## Still to check
 
