@@ -9,11 +9,11 @@
 # Pictures: drawings without words, shared by every language (media/shared/passwords/pw-*.svg).
 id: 153-saved-passwords
 status: published
-translatedFrom: {lang: lt, source: "413d2f8f11d4", practice: "821436bbaec3"}
+translatedFrom: {lang: lt, source: "dcdea9adc8f3", practice: "821436bbaec3"}
 order: 393
 group: device
 reviewed: 2026-12-26
-unverified: "The flow comes from Apple's and Google's help; nobody saw the screens"
+unverified: "The words were checked against Apple's and Google's help (2026-12-26); nobody saw the screens"
 title: Find a password your phone saved
 summary: Your phone fills in a password by itself, and another device needs it? Find it on the phone in a minute.
 minutes: 3
@@ -35,7 +35,7 @@ steps:
       Your phone keeps the passwords you typed on websites and in apps. Only you can see them, once you confirm it’s you.
     compare:
       - text: Look at it and type it on another computer
-        why: Fine. If someone else’s device offers to save the password, say no (for example “Never”), and sign out when you’re done.
+        why: Fine. If someone else’s device offers to save the password, say no, and sign out when you’re done.
         good: true
       - text: Read it out to a caller from “the bank”
         why: No. A real bank never asks for a password; it’s a scam.
@@ -48,7 +48,7 @@ steps:
     image:
       src: media/shared/passwords/pw-android-find.svg
       alt: 'Two phones. 1, the search box at the top of Settings is outlined. 2, in the search results, the first line, with a key sign, is outlined.'
-    tip: On a Samsung, passwords may also be in Samsung Pass; type “Samsung Pass” in the search. Can’t find the manager? Settings, Google, Autofill. Or, in a browser, open [passwords.google.com](https://passwords.google.com) and sign in.
+    tip: On a Samsung, passwords may also be in Samsung Pass; type “Samsung Pass” in the search. Can’t find the manager? Settings, Google, All services, Autofill & passwords. Or, in a browser, open [passwords.google.com](https://passwords.google.com) and sign in.
   - title: Show the password
     kind: do
     only: [android]
@@ -68,7 +68,7 @@ steps:
     image:
       src: media/shared/passwords/pw-iphone-find.svg
       alt: 'Two phones. 1, on the Home screen, a dark app with a key is outlined. 2, on the next screen, the first box, with a key, is outlined.'
-    tip: Can’t find the app? Swipe down on the Home screen and type “Passwords”. On an older system, it’s Settings, Passwords.
+    tip: Can’t find the app? Swipe down on the Home screen and type “Passwords”. On an older system (iOS 17), it’s Settings, Passwords.
   - title: Show the password
     kind: do
     only: [iphone]

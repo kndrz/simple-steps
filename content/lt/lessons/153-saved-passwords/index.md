@@ -6,13 +6,15 @@
 # kodu, pasirinkti kategoriją ir svetainę; „iOS“ 17 ir senesnė – „Settings“ › „Passwords“ (https://support.apple.com/104955).
 # „Android“ – „Google Password Manager“, taip pat passwords.google.com (https://support.google.com/accounts/answer/6208650);
 # kelias nustatymuose skiriasi pagal gamintoją, todėl pamoka naudoja nustatymų paiešką (kaip 134 pamoka).
+# Lietuviškai: „Visos paslaugos“ › „Automatinis pildymas ir slaptažodžiai“ (https://support.google.com/accounts/answer/3118621?hl=lt);
+# „Apple“ „iOS“ 17 vadovas lietuviškai ekranus cituoja angliškai (https://support.apple.com/lt-lt/guide/iphone/iph3ee1dd6e7/17.0/ios/17.0).
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/passwords/pw-*.svg).
 id: 153-saved-passwords
 status: published
 order: 393
 group: device
 reviewed: 2026-12-26
-unverified: "Eiga paimta iš „Apple“ ir „Google“ pagalbos anglų kalba; lietuviškų užrašų tikrame ekrane niekas nematė"
+unverified: "Žodžiai sutikrinti su „Apple“ ir „Google“ pagalba lietuviškai (2026-12-26); tikrame ekrane niekas nematė"
 title: Raskite slaptažodį, kurį išsaugojo telefonas
 summary: Telefonas slaptažodį įrašo pats, o kitame įrenginyje jo reikia? Jį rasite telefone per minutę.
 minutes: 3
@@ -34,7 +36,7 @@ steps:
       Telefonas saugo slaptažodžius, kuriuos įrašėte svetainėse ir programėlėse. Pažiūrėti juos galite tik jūs, kai patvirtinate, kad tai jūs.
     compare:
       - text: Pažiūrėti ir įrašyti kitame kompiuteryje
-        why: Tinka. Jei svetimas įrenginys siūlo išsaugoti slaptažodį, nesutikite (pvz., „Niekada“), o baigę atsijunkite.
+        why: Tinka. Jei svetimas įrenginys siūlo išsaugoti slaptažodį, nesutikite, o baigę atsijunkite.
         good: true
       - text: Perskaityti skambinančiam „banko darbuotojui“
         why: Ne. Tikras bankas slaptažodžio niekada neklausia – tai sukčiai.
@@ -47,7 +49,7 @@ steps:
     image:
       src: media/shared/passwords/pw-android-find.svg
       alt: 'Du telefonai. 1 – Nustatymų viršuje apibrėžtas paieškos laukelis. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su rakto ženklu.'
-    tip: „Samsung“ telefone slaptažodžiai gali būti ir „Samsung Pass“ programoje – paieškoje įrašykite „Samsung Pass“. Nerandate tvarkyklės? Nustatymai, „Google“, „Automatinis pildymas“. Arba naršyklėje atidarykite [passwords.google.com](https://passwords.google.com) ir prisijunkite.
+    tip: „Samsung“ telefone slaptažodžiai gali būti ir „Samsung Pass“ programoje – paieškoje įrašykite „Samsung Pass“. Nerandate tvarkyklės? Nustatymai, „Google“, „Visos paslaugos“, „Automatinis pildymas ir slaptažodžiai“. Arba naršyklėje atidarykite [passwords.google.com](https://passwords.google.com) ir prisijunkite.
   - title: Parodykite slaptažodį
     kind: do
     only: [android]
@@ -67,7 +69,7 @@ steps:
     image:
       src: media/shared/passwords/pw-iphone-find.svg
       alt: 'Du telefonai. 1 – pagrindiniame ekrane apibrėžta tamsi programėlė su raktu. 2 – kitame ekrane apibrėžtas pirmasis langelis su raktu.'
-    tip: Programėlės nerandate? Pagrindiniame ekrane braukite žemyn ir įrašykite „Slaptažodžiai“. Senesnėje sistemoje – Nustatymai, „Slaptažodžiai“.
+    tip: Programėlės nerandate? Pagrindiniame ekrane braukite žemyn ir įrašykite „Slaptažodžiai“. Senesnėje sistemoje („iOS“ 17) – „Settings“, „Passwords“.
   - title: Parodykite slaptažodį
     kind: do
     only: [iphone]
