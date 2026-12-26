@@ -4,7 +4,7 @@ status: published
 order: 372
 group: life
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "c94ccc273b04", practice: "89be93f6c354"}
+translatedFrom: {lang: lt, source: "ea9fc9116112", practice: "1f2a37dc0a10"}
 unverified: "No one has seen Edge's Save as key or the Chromebook Gallery app's save key in this language on a real screen"
 title: Fill in a PDF form on a computer
 summary: Got a form as a PDF? Fill it in right on the computer and save it; no printing needed.
@@ -18,7 +18,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Double-click the PDF and it opens.
   - Click a box and type. Tab takes you to the next box.
-  - When you're done, save it under a new name, so the empty form stays separate.
+  - When you're done, save it under a new name, with your surname; that's the one you send.
   - Open the new file and check that your entries stayed.
 steps:
   - title: Someone sent a form as a PDF
@@ -62,7 +62,7 @@ steps:
       src: media/shared/pdf/pdf-save-mac.svg
       alt: 'The menu bar at the top, 1: its second item outlined. 2: one line of the menu that opened, outlined.'
       marked: [File, Export as PDF]
-    tip: The empty form keeps its old name. Don't send that one.
+    tip: A Mac also saves into the old file. Send the one with your surname.
   - title: Save it
     kind: do
     only: [chromebook]

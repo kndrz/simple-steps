@@ -27,8 +27,8 @@ uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
   - Dukart spustelėkite PDF – jis atsidarys.
-  - Spustelėkite langelį ir rašykite. Į kitą langelį pereisite su „Tab“.
-  - Baigę išsaugokite nauju vardu – tuščia forma liks atskirai.
+  - Spustelėkite laukelį ir rašykite. Į kitą laukelį pereisite su „Tab“.
+  - Baigę išsaugokite nauju vardu, su pavarde – tą ir siųsite.
   - Atidarykite naująjį failą ir patikrinkite, ar įrašai liko.
 steps:
   - title: Atsiuntė formą PDF
@@ -40,16 +40,16 @@ steps:
         why: Ilgai, o ranka rašytą tekstą sunkiau perskaityti.
         good: false
       - text: Užpildyti tiesiai kompiuteryje
-        why: Tinka. Spustelite langelį ir rašote.
+        why: Tinka. Spustelite laukelį ir rašote.
         good: true
-  - title: Užpildykite langelius
+  - title: Užpildykite laukelius
     kind: do
     away: true
     sensitive: true
-    text: Dukart spustelėkite PDF failą. Spustelėkite pirmą langelį (1) ir rašykite. Į kitą langelį pereisite su „Tab“ arba spustelėję jį.
+    text: Dukart spustelėkite PDF failą. Spustelėkite pirmą laukelį (1) ir rašykite. Į kitą laukelį pereisite su „Tab“ arba spustelėję jį.
     image:
       src: media/shared/pdf/pdf-fill.svg
-      alt: 'Atidarytas dokumentas su keturiais melsvais langeliais. 1 – apibrėžtas pirmasis langelis su tekstu ir mirksinčiu brūkšneliu.'
+      alt: 'Atidarytas dokumentas su keturiais melsvais laukeliais. 1 – apibrėžtas pirmasis laukelis su tekstu ir mirksinčiu brūkšneliu.'
     tip: Atsiųstą PDF rasite aplanke „Atsisiuntimai“ – 53 pamoka parodo, kaip. Įdiegta „Adobe Acrobat Reader“? Tada PDF atsidarys joje – pildoma taip pat.
   - title: Išsaugokite
     kind: do
@@ -72,7 +72,7 @@ steps:
       src: media/shared/pdf/pdf-save-mac.svg
       alt: 'Viršutinė meniu juosta, 1 – apibrėžta antra eilutės dalis. 2 – atsidariusiame meniu apibrėžta viena eilutė.'
       marked: [File, Export as PDF]
-    tip: Tuščia forma liks su senuoju vardu – jos nesiųskite.
+    tip: „Mac“ įrašo ir į senąjį failą – siųskite tą su pavarde.
   - title: Išsaugokite
     kind: do
     only: [chromebook]
@@ -93,4 +93,4 @@ steps:
       alt: 'Failų langas su dviem dokumentais. 1 – apibrėžtas antrasis, su mėlynomis eilutėmis.'
     tip: Atsidaro tuščias? Tikriausiai atidarėte senąjį failą iš laiško. Ieškokite to su pavarde.
 ---
-Spustelite, o langelio nėra? Tai nuskenuotas lapas, ne forma. Tada išspausdinkite, užpildykite ranka ir nuskenuokite telefonu. Užpildytą formą išsiųsti padės 51 pamoka.
+Spustelite, o laukelio nėra? Tai nuskenuotas lapas, ne forma. Tada išspausdinkite, užpildykite ranka ir nuskenuokite telefonu. Užpildytą formą išsiųsti padės 51 pamoka.

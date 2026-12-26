@@ -3,7 +3,7 @@
 check:
   - question: Darbdavys atsiuntė anketą PDF formatu. Kaip ją užpildote greičiausiai?
     answers:
-      - text: Rašau tiesiai į langelius.
+      - text: Rašau tiesiai į laukelius.
         right: true
         why: Spausdinti nereikia. Tik nepamirškite išsaugoti.
       - text: Išspausdinu, užpildau ranka ir nuskenuoju.
