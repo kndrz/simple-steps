@@ -75,6 +75,21 @@ const SHIPPED: readonly string[] = [
   '2026-12-rework-29 29-confirm-on-phone -1,2,3,4,5,6 +1,2,3',
   '2026-12-walk-33 33-free-space -6,7 +8,9',
   '2026-12-walk-35 35-video-call -4 +4',
+  '2026-12-devices-25 25-copy-paste - +3',
+  '2026-12-computer-05 05-first-ai-question - +3 =2>3',
+  '2026-12-computer-11 11-explain-document - +3,5 =2>3,4>5',
+  '2026-12-computer-31 31-take-screenshot - +6,7 =5>6,5>7',
+  '2026-12-rework-01 01-email -1,2,3,4,5,6,7,8 +1,2,3,4,5',
+  '2026-12-rework-03 03-passwords -1,2,3,4,5,6,7 +1,2,3',
+  '2026-12-rework-16 16-chatgpt -1,2,3,4,5,6,7,8 +1,2,3,4',
+  '2026-12-rework-17 17-gemini -1,2,3,4,5,6,7,8 +1,2,3',
+  '2026-12-rework-18 18-claude -1,2,3,4,5,6,7,8 +1,2,3',
+  '2026-12-rework-19 19-copilot -1,2,3,4,5,6,7,8 +1,2,3',
+  '2026-12-step4-17 17-gemini - +4',
+  '2026-12-step4-18 18-claude - +4',
+  '2026-12-step4-19 19-copilot - +4',
+  '2026-12-rework-27 27-bigger-text -1,2,3,4,5 +1,2,3,4',
+  '2026-12-rework-22 22-find-a-recipe -1,2,3,4,5,6,7,8 +1,2,3,4,5,6',
 ];
 
 describe('step moves keep their order', () => {

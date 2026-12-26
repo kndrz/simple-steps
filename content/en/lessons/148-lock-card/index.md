@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/card/card-*.svg).
 id: 148-lock-card
 status: published
-translatedFrom: {lang: lt, source: "69350149551c", practice: "1cc829d3fd88"}
+translatedFrom: {lang: lt, source: "84f7e91fbb3f", practice: "1cc829d3fd88"}
 order: 388
 group: services
 reviewed: 2026-12-26
@@ -59,7 +59,7 @@ steps:
     image:
       src: media/shared/card/card-block.svg
       alt: 'A phone with a grey card. 1, a red line at the bottom is outlined.'
-    tip: This line is often called “Report stolen” or “Terminate card”. Open the bank’s website in a new tab, not from an ad.
+    tip: This line may be called “Replace card” or “Block card”. Open the bank’s website in a new tab, not from an ad.
     warning: Call your bank on the number from its website; type the address yourself. Your bank never asks for your PIN on the phone.
 ---
 A card blocked for good can’t be unlocked again; the bank makes you a new one. A locked card works again as soon as you unlock it.

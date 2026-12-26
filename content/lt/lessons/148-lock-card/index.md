@@ -8,6 +8,8 @@
 # „Swedbank“ Lietuvoje kortelę „užblokuoti“ programėlėje, atblokuoti galima per 10 dienų
 # (https://swedbank.lt/private/cards/debit/debit_cards_main?language=LIT) – todėl žodis „Blokuoti“ gali reikšti laikiną.
 # SEB – kortelę blokuoti galima ir telefonu (https://seb.lt/en/private/cards/preventive-protection-payment-cards).
+# Pavogtos kortelės eilutė: „Revolut“ – „Pakeisti kortelę“ (https://help.revolut.com/lt-LT/help/cards/card-issue/issues-with-a-card/i-found-someone-elses-revolut-card/),
+# „Artea“ – „Blokuoti kortelę“ (https://www.artea.lt/lt/apie/naudinga/korteles-blokavimas).
 # Prisijungusios programėlės niekas nematė, ir kiekvienas bankas jas vadina kitaip, todėl žingsniai rodo vietą ir ženklą.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/card/card-*.svg).
 id: 148-lock-card
@@ -61,7 +63,7 @@ steps:
     image:
       src: media/shared/card/card-block.svg
       alt: 'Telefonas su pilka kortele. 1 – apačioje apibrėžta raudona eilutė.'
-    tip: Ši eilutė dažnai vadinasi „Pranešti apie vagystę“ ar „Nutraukti kortelę“. Banko svetainę atidarykite naujame skirtuke, ne paspaudę reklamą.
+    tip: Ši eilutė gali vadintis „Pakeisti kortelę“ ar „Blokuoti kortelę“. Banko svetainę atidarykite naujame skirtuke, ne paspaudę reklamą.
     warning: Skambinkite bankui numeriu iš jo svetainės – adresą įrašykite patys. Bankas niekada neklausia PIN telefonu.
 ---
 Kortelės, užblokuotos visam laikui, nebeatrakinsite – bankas pagamins naują. Užrakinta kortele galite naudotis vėl, vos ją atrakinsite.

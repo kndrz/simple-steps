@@ -7,7 +7,7 @@ check:
       - text: I look for it in the trash.
         right: true
         why: A deleted photo stays there for 30 days. Bring it back.
-      - text: Nothing, it's gone for good.
+      - text: Nothing. It's gone for good.
         why: Not straight away. For 30 days you can still bring it back.
       - text: I ask someone to send it again.
         why: You can, but look in the trash first.
@@ -17,9 +17,9 @@ check:
         why: Then none would be left. Keep the best one.
       - text: The blurry and repeated ones.
         right: true
-        why: Keep one good one, the others only take up space.
-      - text: None, I might need them.
-        why: You don't need ten the same. Keep one good one.
+        why: 'Keep one good one: the others only take up space.'
+      - text: None. I might need them.
+        why: You don't need ten of the same. Keep one good one.
   - question: You deleted a photo two months ago. Will it still be in the trash?
     answers:
       - text: Yes, the trash keeps it forever.

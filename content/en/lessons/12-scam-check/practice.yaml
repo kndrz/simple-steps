@@ -4,7 +4,7 @@
 check:
   - question: 'You get a text: “Hi, it’s me, this is my new number. Please send 300 quickly, I will explain later.” What is it?'
     answers:
-      - text: Very much like a scam.
+      - text: It looks very much like a scam.
         right: true
         why: A new number, hurry and money. Call the person they claim to be, on the old number.
       - text: Probably real. Someone close may need help.
