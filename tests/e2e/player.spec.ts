@@ -366,7 +366,9 @@ test('"Lessons" on a step opens the list at that lesson\'s card, its "Continue" 
   await page.setViewportSize({ width: 320, height: 400 });
   await page.goto(`${guideUrl}2/`);
   await page.locator('.player-bar a').first().click();
-  expect((await card.boundingBox())!.height, 'the card is taller than the screen').toBeGreaterThan(400);
+  // The list draws a card only once it is near the screen (content-visibility), so until then its box has
+  // the estimated height: wait for the real one.
+  await expect.poll(async () => (await card.boundingBox())!.height, { message: 'the card is taller than the screen' }).toBeGreaterThan(400);
   await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
 });
 
