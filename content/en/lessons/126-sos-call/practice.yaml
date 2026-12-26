@@ -1,0 +1,30 @@
+# Check yourself for lesson 126 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You fell in the street, your hand hurts, and you can't unlock the phone. What's the fastest way to get help?
+    answers:
+      - text: With the side buttons.
+        right: true
+        why: The phone calls the emergency number even without the code.
+      - text: I try to remember the code and dial by hand.
+        why: Slow. The side buttons call without the code.
+      - text: I wait until someone walks by.
+        why: That may take a long time. The side buttons call at once.
+  - question: You called the emergency number by accident and an operator answered. What do you do?
+    answers:
+      - text: I say it was a mistake.
+        right: true
+        why: The operator will know you don't need help.
+      - text: I hang up quickly and turn the phone off.
+        why: The service may call back or even send someone. Better to say so.
+      - text: I stay silent until the operator hangs up.
+        why: The operator may think you can't speak. Say it was a mistake.
+  - question: You want to try out how it works. What do you do?
+    answers:
+      - text: I just check the setting.
+        right: true
+        why: That's enough. Press the buttons only in a real emergency.
+      - text: I press the buttons and hang up when they answer.
+        why: That ties up the emergency line. Don't press the buttons.
+      - text: I ask a friend to press the buttons on their phone.
+        why: That's a real call to the service too. Checking the setting is enough.
