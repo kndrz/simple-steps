@@ -6,10 +6,10 @@
 # Sign out; several entries with the same name may be one device or several, so sign out of all of them
 # (https://support.google.com/accounts/answer/3067630). Lock or erase: https://support.google.com/accounts/answer/7177579.
 # The key opens the devices page directly (myaccount.google.com/device-activity).
-# Pictures: drawings without words, shared by every language (media/shared/devices/devices-signout.svg).
+# Pictures: drawings without words, shared by every language (media/shared/devices/devices-signout.svg, devices-signout-computer.svg).
 id: 157-sign-out-device
 status: published
-translatedFrom: {lang: lt, source: "7a860810c2cc", practice: "1c682ae67dc8"}
+translatedFrom: {lang: lt, source: "9367b2f64d88", practice: "1c682ae67dc8"}
 order: 397
 group: safe
 reviewed: 2026-12-26
@@ -44,6 +44,7 @@ steps:
         good: false
   - title: Sign the phone out
     kind: do
+    only: [android, iphone]
     open: {url: https://myaccount.google.com/device-activity, name: Google}
     text: |
       The key below opens your Google account’s list of devices.
@@ -51,6 +52,18 @@ steps:
     image:
       src: media/shared/devices/devices-signout.svg
       alt: 'Two phones with the account page. 1, in the list of devices, a line with a phone sign is outlined. 2, on the device’s page, a blue button is outlined.'
+      marked: [Sign out]
+    tip: Asked to confirm on the lost phone? Choose another way, for example a text message. Several lines with the same phone name? Sign out of all of them. See a device you don’t know? Sign it out too, then change your password.
+  - title: Sign the phone out
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://myaccount.google.com/device-activity, name: Google}
+    text: |
+      The key below opens your Google account’s list of devices.
+    there: There, sign in, press the old or lost phone (1), then **Sign out** (2).
+    image:
+      src: media/shared/devices/devices-signout-computer.svg
+      alt: 'Two browser windows with the account page. 1, in the list of devices, a line with a phone sign is outlined. 2, on the device’s page, a blue button is outlined.'
       marked: [Sign out]
     tip: Asked to confirm on the lost phone? Choose another way, for example a text message. Several lines with the same phone name? Sign out of all of them. See a device you don’t know? Sign it out too, then change your password.
 ---

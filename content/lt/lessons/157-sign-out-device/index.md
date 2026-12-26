@@ -6,7 +6,7 @@
 # įrenginys › „Sign out“; to paties pavadinimo įrenginiai gali būti keli – atjunkite visus
 # (https://support.google.com/accounts/answer/3067630). Užrakinti ar ištrinti: https://support.google.com/accounts/answer/7177579.
 # Mygtukas atidaro įrenginių puslapį tiesiai (myaccount.google.com/device-activity).
-# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/devices/devices-signout.svg).
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/devices/devices-signout.svg, devices-signout-computer.svg).
 id: 157-sign-out-device
 status: published
 order: 397
@@ -43,6 +43,7 @@ steps:
         good: false
   - title: Atjunkite telefoną
     kind: do
+    only: [android, iphone]
     open: {url: https://myaccount.google.com/device-activity, name: Google}
     text: |
       Mygtukas žemiau atidaro jūsų „Google“ paskyros įrenginių sąrašą.
@@ -50,6 +51,18 @@ steps:
     image:
       src: media/shared/devices/devices-signout.svg
       alt: 'Du telefonai su paskyros puslapiu. 1 – įrenginių sąraše apibrėžta eilutė su telefono ženklu. 2 – įrenginio puslapyje apibrėžtas mėlynas mygtukas.'
+      marked: [Atsijungti]
+    tip: Prašo patvirtinti pamestame telefone? Pasirinkite kitą būdą, pavyzdžiui, SMS. Kelios eilutės tuo pačiu telefono vardu? Atjunkite visas. Sąraše matote įrenginį, kurio nepažįstate? Atjunkite ir jį, tada pakeiskite slaptažodį.
+  - title: Atjunkite telefoną
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://myaccount.google.com/device-activity, name: Google}
+    text: |
+      Mygtukas žemiau atidaro jūsų „Google“ paskyros įrenginių sąrašą.
+    there: Ten prisijunkite, paspauskite seną ar pamestą telefoną (1), tada **Atsijungti** (2).
+    image:
+      src: media/shared/devices/devices-signout-computer.svg
+      alt: 'Du naršyklės langai su paskyros puslapiu. 1 – įrenginių sąraše apibrėžta eilutė su telefono ženklu. 2 – įrenginio puslapyje apibrėžtas mėlynas mygtukas.'
       marked: [Atsijungti]
     tip: Prašo patvirtinti pamestame telefone? Pasirinkite kitą būdą, pavyzdžiui, SMS. Kelios eilutės tuo pačiu telefono vardu? Atjunkite visas. Sąraše matote įrenginį, kurio nepažįstate? Atjunkite ir jį, tada pakeiskite slaptažodį.
 ---

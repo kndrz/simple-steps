@@ -13,12 +13,12 @@ check:
   - question: In the list of devices you see two phones with the same name. What do you do?
     answers:
       - text: I sign out only the top one.
-        why: They may be one device or two. Sign out of both.
-      - text: I sign out of both.
+        why: They may be one device or two. Sign both out.
+      - text: I sign both out.
         right: true
         why: That way neither is left.
       - text: Nothing; it’s a mistake.
-        why: Not always. Sign out of both to be safe.
+        why: Not always. Sign both out to be safe.
   - question: Your phone was stolen, and you signed it out. What else is worth doing?
     answers:
       - text: Change the password.
