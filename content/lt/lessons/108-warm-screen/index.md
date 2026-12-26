@@ -13,6 +13,8 @@
 #   (Microsoft „Set your display for night time in Windows“). Tikslūs lietuviški žodžiai nepatikrinti, todėl
 #   tekstas jų nevartoja.
 # - „Mac“: „System Settings“ › „Displays“ › „Night Shift…“ › „Schedule“ („Apple“ „Mac User Guide“, mchl97bc676d).
+# - „Chromebook“: laikrodis › krumpliaratis › „Įrenginys“ › „Ekranai“ › „Nakties šviesa“ su tvarkaraščiu (Google
+#   „Chromebook“ pagalba, support.google.com/chromebook/answer/7314478?hl=lt). Žodžiai nepatikrinti – tekstas aprašo.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/warm/).
 id: 108-warm-screen
 status: published
@@ -27,7 +29,7 @@ recipe: how-to
 level: everyday
 teaches: [warm-screen]
 skills: {warm-screen: Įjungti šiltesnes ekrano spalvas vakare}
-platforms: [android, iphone, windows, mac]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Telefone ar kompiuteryje yra nakties režimas – vakare ekranas tampa gelsvesnis.
   - Įjunkite jį ir nustatykite laiką, pavyzdžiui, nuo 22:00 iki 7:00.
@@ -74,7 +76,7 @@ steps:
     away: true
     text: Kartu paspauskite „Windows“ klavišą ir „I“. Atidarykite skiltį apie sistemą, tada apie ekraną. Pasirinkite eilutę su mėnuliu (1). Įjunkite tvarkaraštį ir nustatykite laiką (2).
     image:
-      src: media/shared/warm/warm-windows.svg
+      src: media/shared/warm/warm-computer.svg
       alt: 'Nustatymų langas. 1 – apibrėžta eilutė su mėnuliu. 2 – apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'
   - title: Įjunkite nakties šviesą
     kind: do
@@ -86,5 +88,13 @@ steps:
       alt: 'Nustatymų langas. 1 – apibrėžta eilutė su mėnuliu. 2 – apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'
       marked: [Night Shift]
       unmarked: {System Settings: earlier, Displays: earlier}
+  - title: Įjunkite nakties šviesą
+    kind: do
+    only: [chromebook]
+    away: true
+    text: Apačioje dešinėje paspauskite laikrodį, tada krumpliaratį. Atidarykite skiltį apie įrenginį, tada apie ekranus. Pasirinkite eilutę su mėnuliu (1). Įjunkite tvarkaraštį ir nustatykite laiką (2).
+    image:
+      src: media/shared/warm/warm-computer.svg
+      alt: 'Nustatymų langas. 1 – apibrėžta eilutė su mėnuliu. 2 – apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'
 ---
 Per geltona? Tame pačiame lange slankikliu pasirinkite, kiek šiltos bus spalvos.

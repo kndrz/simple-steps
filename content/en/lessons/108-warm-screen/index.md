@@ -4,7 +4,7 @@ status: published
 order: 348
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "84a23454b429", practice: "9851626c9edd"}
+translatedFrom: {lang: lt, source: "64a96d365bc1", practice: "9851626c9edd"}
 unverified: "Nobody has checked where each device keeps its night screen setting on a real device"
 title: Make your screen warmer in the evening
 summary: Screen too bright in the evening? Turn on warmer colours, and they come on by themselves at a set time.
@@ -13,7 +13,7 @@ recipe: how-to
 level: everyday
 teaches: [warm-screen]
 skills: {warm-screen: Turn on warmer screen colours in the evening}
-platforms: [android, iphone, windows, mac]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Your phone or computer has a night mode that makes the screen more yellow in the evening.
   - Turn it on and set the time, for example from 22:00 to 7:00.
@@ -60,7 +60,7 @@ steps:
     away: true
     text: Press the Windows key and I together. Open the system section, then the display one. Choose the row with the moon (1). Turn on the schedule and set the time (2).
     image:
-      src: media/shared/warm/warm-windows.svg
+      src: media/shared/warm/warm-computer.svg
       alt: 'A settings window. 1: the row with the moon, outlined. 2: the switch and the time from 22:00 to 7:00, outlined.'
   - title: Turn on Night Shift
     kind: do
@@ -72,5 +72,13 @@ steps:
       alt: 'A settings window. 1: the row with the moon, outlined. 2: the switch and the time from 22:00 to 7:00, outlined.'
       marked: [Night Shift]
       unmarked: {System Settings: earlier, Displays: earlier}
+  - title: Turn on Night Light
+    kind: do
+    only: [chromebook]
+    away: true
+    text: At the bottom right, press the clock, then the cogwheel. Open the device section, then the displays one. Choose the row with the moon (1). Turn on the schedule and set the time (2).
+    image:
+      src: media/shared/warm/warm-computer.svg
+      alt: 'A settings window. 1: the row with the moon, outlined. 2: the switch and the time from 22:00 to 7:00, outlined.'
 ---
 Too yellow? In the same window, use the slider to choose how warm the colours get.
