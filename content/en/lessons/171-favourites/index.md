@@ -4,7 +4,7 @@ status: published
 order: 411
 group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "65760e81b75e", practice: "dcb5db8795a2"}
+translatedFrom: {lang: lt, source: "d6d445b3f23a", practice: "dcb5db8795a2"}
 title: Call the people closest to you with one press
 summary: You call the same people every day? Mark them with a star; they'll come first, with no searching through the list.
 minutes: 2
@@ -49,7 +49,8 @@ steps:
     image:
       src: media/shared/favourites/fav-call-android.svg
       alt: 'Two phones. 1: the first tab at the bottom, with a house sign, outlined. 2: the first person at the top, outlined.'
-      marked: [Home, Contacts]
+      marked: [Home]
+      unmarked: {Contacts: device}
     tip: A tab with a star at the bottom? Press it; that's an older version of the app.
   - title: Call with one press
     kind: do

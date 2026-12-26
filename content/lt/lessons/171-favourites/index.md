@@ -62,7 +62,8 @@ steps:
     image:
       src: media/shared/favourites/fav-call-android.svg
       alt: 'Du telefonai. 1 – apačioje apibrėžtas pirmasis skirtukas su namelio ženklu. 2 – viršuje apibrėžtas pirmasis žmogus.'
-      marked: [Pagrindinis, Kontaktai]
+      marked: [Pagrindinis]
+      unmarked: {Kontaktai: device}
     tip: Apačioje yra skirtukas su žvaigždute? Paspauskite jį – tai senesnė programėlės versija.
   - title: Paskambinkite vienu paspaudimu
     kind: do
