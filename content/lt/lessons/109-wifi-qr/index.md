@@ -6,9 +6,9 @@
 # - „Android“ („Pixel“): „Wi-Fi“ sąraše krumpliaratis prie tinklo › „Bendrinti“ (kodo ženklas), telefonas prašo
 #   atrakinti ir parodo kodą (Google „Pixel“ pagalba, support.google.com/pixelphone/answer/2819583).
 #   „Samsung“: krumpliaratis › „QR kodas“ apačioje (tip'as).
-# - „iPhone“: slaptažodžių programėlė (en „Passwords“, iOS 18 ir naujesnė) › „Wi-Fi“ › tinklas › „Show Network QR Code“
-#   (MacRumors „iOS 18: How to Share Wi-Fi Passwords With a QR Code“). Lietuviškų programėlės ir mygtuko žodžių
-#   „Apple“ lt vadove neradau, todėl tekstas juos aprašo (programėlė su raktu, eilutė apie kodą).
+# - „iPhone“: programėlė „Slaptažodžiai“ (iOS 18 ir naujesnė) › „Wi-Fi“ › tinklas › „Rodyti tinklo QR kodą“; šalia
+#   esančiam „iPhone“ – „Bendrinti slaptažodį“ („Apple“ lt „iPhone“ vadovas „„Wi-Fi“ tinklo slaptažodžių radimas ir
+#   bendrinimas“, support.apple.com/lt-lt/guide/iphone/iph96e6aa9bb/ios, skaityta 2026-12-26; docs/ui-labels.md).
 # - Kodas leidžia tik prisijungti prie „Wi-Fi“; slaptažodį kodas turi savyje, todėl rodykite jį tik svečiams.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/wifiqr/); kodai piešti, netikri.
 id: 109-wifi-qr
@@ -29,7 +29,7 @@ skills: {wifi-qr: Parodyti „Wi-Fi“ kaip kodą svečiui}
 platforms: [android, iphone]
 short:
   - Telefone atidarykite savo „Wi-Fi“ tinklą ir paspauskite kodo ženklą.
-  - „iPhone“ – slaptažodžių programėlėje pasirinkite tinklą ir parodykite kodą.
+  - „iPhone“ – programėlėje **Slaptažodžiai** pasirinkite tinklą ir **Rodyti tinklo QR kodą**.
   - Svečias nukreipia fotoaparatą į kodą ir prisijungia.
   - Slaptažodžio sakyti ar rašyti nereikia.
 steps:
@@ -60,18 +60,20 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite slaptažodžių programėlę (piktograma su raktu), tada skiltį „Wi-Fi“. Pasirinkite savo tinklą (1). Paspauskite mėlyną eilutę apie tinklo kodą (2).
+    text: Atidarykite programėlę **Slaptažodžiai**, tada **Wi-Fi**. Pasirinkite savo tinklą (1). Paspauskite **Rodyti tinklo QR kodą** (2).
     image:
       src: media/shared/wifiqr/wifiqr-iphone.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžtas pirmas tinklas. 2 – tinklo puslapyje apibrėžta mėlyna eilutė.'
-    tip: Slaptažodžių programėlės nėra? Senesniame „iPhone“ atidarykite nustatymus, tada „Wi-Fi“, paspauskite raidę „i“ prie tinklo ir slaptažodį nukopijuokite.
+      marked: [Rodyti tinklo QR kodą]
+      unmarked: {Slaptažodžiai: earlier, Wi-Fi: earlier}
+    tip: Svečias irgi su „iPhone“? Kai jis pasirinks jūsų tinklą, jūsų telefonas pasiūlys **Bendrinti slaptažodį**. Programėlės **Slaptažodžiai** nėra? Atnaujinkite telefoną (48 pamoka).
   - title: Svečias nuskaito kodą
     kind: do
     away: true
-    text: Svečias nukreipia savo telefono fotoaparatą į kodą. Viršuje atsiras pasiūlymas prisijungti (1) – jį paspaudus, „Wi-Fi“ veiks.
+    text: Svečias nukreipia savo telefono fotoaparatą į kodą. Ekrane atsiras pasiūlymas prisijungti (1) – jį paspaudus, „Wi-Fi“ veiks.
     image:
       src: media/shared/wifiqr/wifiqr-guest.svg
-      alt: 'Du telefonai. Kairėje – kodas ekrane. Dešinėje – fotoaparatas su tuo kodu, viršuje apibrėžta juosta su „Wi-Fi“ ženklu.'
+      alt: 'Du telefonai. Kairėje – kodas ekrane. Dešinėje – fotoaparatas su tuo kodu, po juo apibrėžtas geltonas mygtukas su „Wi-Fi“ ženklu.'
     tip: Kode yra jūsų slaptažodis, todėl rodykite jį tik tiems, kam patys norite.
 ---
 Svečias jau prisijungęs? Kitą kartą jo telefonas prie jūsų „Wi-Fi“ prisijungs pats.

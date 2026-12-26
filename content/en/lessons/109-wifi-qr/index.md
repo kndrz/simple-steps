@@ -5,7 +5,7 @@ order: 349
 group: device
 reviewed: 2026-12-26
 sensitive: true
-translatedFrom: {lang: lt, source: "dd72ac67442f", practice: "6dd78f2a7aae"}
+translatedFrom: {lang: lt, source: "3f47f67be70b", practice: "6dd78f2a7aae"}
 unverified: "Nobody has checked where the Android and iPhone keys are on a real phone"
 title: Let a guest on your Wi-Fi without the password
 summary: A guest asks for your Wi-Fi password? Show a code on your phone. They scan it and they're on.
@@ -18,7 +18,7 @@ skills: {wifi-qr: Show your Wi-Fi as a code to a guest}
 platforms: [android, iphone]
 short:
   - On your phone, open your Wi-Fi network and press the code sign.
-  - "iPhone: in the Passwords app, choose the network and show its code."
+  - "iPhone: in the **Passwords** app, choose the network, then **Show Network QR Code**."
   - The guest points their camera at the code and joins.
   - No need to say or write the password.
 steps:
@@ -49,20 +49,20 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Open the **Passwords** app (the icon with a key), then **Wi-Fi**. Choose your network (1). Press **Show Network QR Code** (2).
+    text: Open the **Passwords** app, then **Wi-Fi**. Choose your network (1). Press **Show Network QR Code** (2).
     image:
       src: media/shared/wifiqr/wifiqr-iphone.svg
       alt: 'Two phones. 1: the first network in a list, outlined. 2: on the network page, a blue line, outlined.'
       marked: [Show Network QR Code]
       unmarked: {Passwords: earlier, Wi-Fi: earlier}
-    tip: No Passwords app? On an older iPhone, open Settings, then Wi-Fi, press the letter i next to the network and copy the password.
+    tip: Guest has an iPhone too? When they choose your network, your iPhone offers **Share Password**. No Passwords app? Update your phone (lesson 48).
   - title: The guest scans the code
     kind: do
     away: true
-    text: The guest points their phone's camera at the code. An offer to join appears at the top (1). Once they press it, the Wi-Fi works.
+    text: The guest points their phone's camera at the code. An offer to join appears on the screen (1). Once they press it, the Wi-Fi works.
     image:
       src: media/shared/wifiqr/wifiqr-guest.svg
-      alt: 'Two phones. On the left, the code on the screen. On the right, the camera showing that code, with a bar with a Wi-Fi sign at the top, outlined.'
+      alt: 'Two phones. On the left, the code on the screen. On the right, the camera showing that code, with a yellow button with a Wi-Fi sign under it, outlined.'
     tip: The code contains your password, so only show it to people you choose.
 ---
 Guest already joined? Next time, their phone joins your Wi-Fi by itself.
