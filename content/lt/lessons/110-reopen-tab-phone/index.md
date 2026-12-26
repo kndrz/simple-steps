@@ -4,7 +4,8 @@
 # naršyklė jį grąžina. Kompiuterio pusė – 103 pamoka.
 # Faktai (skaityta 2026-12-26):
 # - „Android“ („Chrome“): trys taškai viršuje dešinėje › „Istorija“, tada paspausti puslapį („Chrome“ pagalba 95589,
-#   lt). Telefone „Naujausių skirtukų“ nėra – tik planšetėse (pagalba 95622). Skirtukas uždaromas skirtukų rodinyje
+#   lt). Kai kuriuose telefonuose meniu yra ir „Naujausi skirtukai“ (pagalba 95622 rašo apie planšetes), bet
+#   „Istorija“ yra visur, todėl tekstas siūlo ją. Iškart po uždarymo apačioje trumpam atsiranda „Anuliuoti“. Skirtukas uždaromas skirtukų rodinyje
 #   (kvadratėlis su skaičiumi) kryžiuku.
 # - „iPhone“ („Safari“): skirtukų rodinys (du kvadratėliai; kompaktiškoje juostoje ⋯ › „Visi skirtukai“, kaip
 #   0 pamokoje), palaikyti „+“ ir sąraše pasirinkti neseniai uždarytą („Apple“ lt vadovas iph489b9313f:
@@ -27,7 +28,7 @@ platforms: [android, iphone]
 short:
   - „Android“ („Chrome“) – paspauskite tris taškus viršuje dešinėje, tada „Istorija“, ir pasirinkite svetainę.
   - „iPhone“ („Safari“) – atidarykite skirtukus, palaikykite pirštą ant pliuso ir pasirinkite svetainę.
-  - Svetainė atsidarys ten pat, kur buvo.
+  - Svetainė vėl atsidarys.
 steps:
   - title: Uždarėte ne tą skirtuką?
     kind: read
@@ -51,7 +52,7 @@ steps:
     image:
       src: media/shared/tabback/tabback-close-android.svg
       alt: 'Du telefonai. 1 – viršuje apibrėžtas kvadratėlis su skaičiumi. 2 – skirtukų sąraše apibrėžtas kryžiukas ant pirmo skirtuko.'
-    tip: Neuždarykite šios pamokos skirtuko – uždarykite tą, kurį ką tik atidarėte.
+    tip: Neuždarykite šios pamokos skirtuko – uždarykite tą, kurį ką tik atidarėte. Iškart po uždarymo apačioje trumpam atsiras mygtukas grąžinti.
   - title: Grąžinkite jį
     kind: do
     only: [android]

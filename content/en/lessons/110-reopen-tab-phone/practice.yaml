@@ -8,8 +8,8 @@ check:
         why: The browser remembers it, so you don't have to search again.
       - text: I search for the shop again.
         why: You can, but it's slower. Try reopening the tab first.
-      - text: I restart the phone.
-        why: No need. Just reopen the tab.
+      - text: I close the whole browser.
+        why: Then the other tabs go too. Reopen just that one.
   - question: In Chrome on your phone, you pressed the three dots. Where do you look for the closed website?
     answers:
       - text: In History.

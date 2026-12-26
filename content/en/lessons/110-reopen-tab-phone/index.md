@@ -4,7 +4,7 @@ status: published
 order: 350
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "2ab3656e9067", practice: "0154a8e16ca1"}
+translatedFrom: {lang: lt, source: "20838a8f4b24", practice: "2661d7a7fbf2"}
 unverified: "Nobody has checked where the keys are in Chrome and Safari on a real phone"
 title: Reopen a tab you closed on your phone
 summary: Closed a website on your phone by mistake? The browser brings it back, so there's no need to search again.
@@ -17,7 +17,7 @@ platforms: [android, iphone]
 short:
   - "Android (Chrome): press the three dots at the top right, then History, and choose the website."
   - "iPhone (Safari): open the tabs, press and hold the plus, and choose the website."
-  - The website opens where it was.
+  - The website opens again.
 steps:
   - title: Closed the wrong tab?
     kind: read
@@ -41,7 +41,7 @@ steps:
     image:
       src: media/shared/tabback/tabback-close-android.svg
       alt: 'Two phones. 1: the square with a number at the top, outlined. 2: in the list of tabs, the cross on the first tab, outlined.'
-    tip: Don't close this lesson's tab. Close the one you just opened.
+    tip: Don't close this lesson's tab. Close the one you just opened. Right after closing, an undo button shows at the bottom for a moment.
   - title: Bring it back
     kind: do
     only: [android]

@@ -8,8 +8,8 @@ check:
         why: Naršyklė jį prisimena, ir nereikės ieškoti iš naujo.
       - text: Ieškau parduotuvės iš naujo.
         why: Galima, bet ilgiau. Pirma bandykite grąžinti skirtuką.
-      - text: Perkraunu telefoną.
-        why: Nereikia. Užtenka grąžinti skirtuką.
+      - text: Uždarau visą naršyklę.
+        why: Tada dings ir kiti skirtukai. Grąžinkite tik tą vieną.
   - question: „Chrome“ telefone paspaudėte tris taškus. Kur ieškote uždarytos svetainės?
     answers:
       - text: Istorijoje.
