@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 206 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Vakar visą dieną vairavote su navigacija. Šiandien sąrašo viršuje – žemėlapiai. Ką darote?
+    image:
+      src: media/shared/batteryuse/use-maps-top.svg
+      alt: 'Telefonas su programėlių sąrašu. Viršuje – programėlė su vietos ženklu ir 46 procentais, žemiau 12, 8, 5 ir 2.'
+    answers:
+      - text: Nieko – taip ir turi būti.
+        right: true
+        why: Kelią rodant ekranas dega, o telefonas vis tikrina, kur esate. Tai normalu.
+      - text: Pašalinu žemėlapius.
+        why: Nereikia. Jais naudojotės, todėl jie ir naudojo energiją.
+      - text: Nešu telefoną taisyti.
+        why: Telefonas nesugedęs. Ilga kelionė su navigacija – įprasta priežastis.
+  - question: Sąrašo viršuje – žaidimas, kurio neatidarėte mėnesį. Ką darote?
+    answers:
+      - text: Uždarau arba pašalinu jį.
+        right: true
+        why: Matyt, jis veikia fone ir eikvoja energiją veltui. Nereikalingą galite pašalinti.
+      - text: Nieko, taip turi būti.
+        why: Nenaudojama programėlė neturėtų būti viršuje. Uždarykite arba pašalinkite ją.
+      - text: Perku naują telefoną.
+        why: Nereikia. Užtenka uždaryti arba pašalinti tą žaidimą.
+  - question: Telefonas pastaruoju metu senka greičiau, ir nežinote kodėl. Nuo ko pradedate?
+    answers:
+      - text: Pažiūriu akumuliatoriaus sąrašą nustatymuose.
+        right: true
+        why: Jis parodo, kuri programėlė sunaudojo daugiausia.
+      - text: Ištrinu visas nuotraukas.
+        why: Nuotraukos akumuliatoriaus neeikvoja. Pažiūrėkite sąrašą nustatymuose.
+      - text: Įsidiegiu akumuliatoriaus valymo programėlę.
+        why: Tokių nereikia. Telefonas pats parodo, kas naudoja energiją.

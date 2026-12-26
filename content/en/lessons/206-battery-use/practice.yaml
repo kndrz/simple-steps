@@ -1,0 +1,33 @@
+# Check yourself for lesson 206 (docs/LESSONS.md): every question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:.
+check:
+  - question: Yesterday you drove all day with navigation. Today maps are at the top of the list. What do you do?
+    image:
+      src: media/shared/batteryuse/use-maps-top.svg
+      alt: 'A phone with a list of apps. At the top, an app with a location pin and 46 percent; below it 12, 8, 5 and 2.'
+    answers:
+      - text: Nothing. That's how it should be.
+        right: true
+        why: The screen stays on while it shows the way, and the phone keeps checking where you are. That's normal.
+      - text: I remove the maps app.
+        why: No need. You used it, so it used energy.
+      - text: I take the phone in for repair.
+        why: The phone isn't broken. A long drive with navigation is a common reason.
+  - question: At the top of the list is a game you haven't opened in a month. What do you do?
+    answers:
+      - text: I close it or remove it.
+        right: true
+        why: It probably runs in the background and wastes energy. If you don't need it, remove it.
+      - text: Nothing. That's how it should be.
+        why: An app you don't use shouldn't be at the top. Close it or remove it.
+      - text: I buy a new phone.
+        why: No need. Closing or removing that game is enough.
+  - question: Lately your phone runs down faster, and you don't know why. Where do you start?
+    answers:
+      - text: I look at the battery list in Settings.
+        right: true
+        why: It shows which app used the most.
+      - text: I delete all my photos.
+        why: Photos don't drain the battery. Look at the list in Settings.
+      - text: I install a battery cleaner app.
+        why: No need for one. The phone itself shows what's using the energy.
