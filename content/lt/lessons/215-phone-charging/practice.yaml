@@ -1,0 +1,35 @@
+# „Pasitikrinkite“ 215 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# Šaltiniai – pamokos index.md komentaruose: nieko į prievadą nekišti („Google“, „Apple“), drėgmė prievadui kenkia
+# („Apple“ ir „Google“ valymo patarimai), išsipūtęs akumuliatorius – nebenaudoti („Apple“ sauga).
+check:
+  - question: Vakar telefonas krovėsi kaip visada, o šįryt prijungtas visai nesikrauna. Ką darote pirmiausia?
+    answers:
+      - text: Iškart nešu telefoną į taisyklą.
+        why: Per anksti. Pirma patikrinkite lizdą, laidą ir prievadą – gal kelionės nė nereikės.
+      - text: Bandau kitą lizdą, paskui kitą laidą.
+        right: true
+        why: Pigiausi dalykai pirmiausia. Dažnai kaltas lizdas ar laidas, o ne telefonas.
+      - text: Perku naują telefoną, šis jau senas.
+        why: Gal užtenka kito laido ar švaraus prievado. Pirma patikrinkite paprastus dalykus.
+  - question: Pašvietėte į krovimo prievadą ir matote štai ką. Ką darote?
+    image:
+      src: media/shared/charging/lint.svg
+      alt: 'Telefonas ir jo apačia iš arti: krovimo prievadas pilnas pilkų pūkų.'
+    answers:
+      - text: Iškrapštau pūkus adata ar dantų krapštuku.
+        why: Gamintojai pataria nieko į prievadą nekišti. Pūkai neiškrenta? Taisykloje prievadą išvalys.
+      - text: Praplaunu prievadą vandeniu iš čiaupo.
+        why: Drėgmė prievadui kenkia, o šlapią telefoną teks palikti džiūti ir tik tada krauti.
+      - text: Laikau prievadą žemyn ir patapšnoju telefonu per delną.
+        right: true
+        why: Taip pataria gamintojai. Pūkai iškrenta, o prievadas lieka sveikas.
+  - question: Kraunamas telefonas labai įkaito, o jo nugarėlė išsipūtė. Ką darote?
+    answers:
+      - text: Atjungiu kroviklį ir nešu telefoną į taisyklą.
+        right: true
+        why: Išsipūtusį akumuliatorių tvarko meistras. Iki tol telefono nekraukite.
+      - text: Kraunu toliau, kol bus pilnas.
+        why: Išsipūtusio ar labai karšto telefono nekraukite. Atjunkite kroviklį ir neškite telefoną į taisyklą.
+      - text: Įdedu telefoną į šaldytuvą, kad atvėstų.
+        why: Šaldytuvas išsipūtusio akumuliatoriaus nesutaisys. Atjunkite kroviklį ir neškite telefoną į taisyklą.
