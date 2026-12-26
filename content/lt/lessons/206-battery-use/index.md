@@ -55,7 +55,7 @@ steps:
       - text: Žaidimas, kurio seniai neatidarėte
         why: Keista. Matyt, jis veikia fone – pašalinkite jį.
         good: false
-  - title: Atidarykite akumuliatoriaus naudojimą
+  - title: Atidarykite akumuliatorių
     kind: do
     only: [android]
     away: true

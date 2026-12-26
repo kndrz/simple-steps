@@ -18,6 +18,7 @@ import { Marked, type Tokens } from 'marked';
 import { type EmailWords, emailCopyHtml, emailHintHtml, isEmailAddress } from './email-copy';
 import { NEW_TAB_TITLE, OWN_PATH } from './links';
 import { escapeHtml, escapeOnce, unescapeHtml } from './template';
+import { keyPieces } from './address-breaks';
 
 /** A link that leaves this website: a whole web address. The site's own links are paths (/lt/…). */
 export const OUTSIDE_LINK = /^https?:\/\//i;
@@ -27,6 +28,20 @@ const IN_PLACE = /^(?:#|mailto:|tel:)\S*$/i;
 /** Lucide's external-link icon (the "Open gmail.com" key's), as plain SVG: the renderer has no components. */
 const NEW_TAB_ICON =
   '<svg class="icon icon-new-tab" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+
+/**
+ * The link's last word and its icon on one line (the 320 × 568 walk, lesson 41 step 7 on an iPhone:
+ * the icon wrapped to a line of its own). Only when the last word is plain text; one inside markup
+ * keeps the icon after it as before.
+ */
+const withIcon = (text: string) => {
+  const end = /^([\s\S]*\s)?([^\s<>]+)$/u.exec(text);
+  if (!end) return `${text}${NEW_TAB_ICON}`;
+  // A long address may break between its pieces, as on a key, or it is wider than a 320px phone with its arrow (lesson 207).
+  const pieces = keyPieces(end[2] ?? '');
+  const last = pieces.pop();
+  return `${end[1] ?? ''}${pieces.map((piece) => `${piece}<wbr>`).join('')}<span class="link-end">${last}${NEW_TAB_ICON}</span>`;
+};
 
 /** Does rendered HTML hold an address with its key but not yet the line under it? */
 const needsEmailHint = (html: string) => html.includes('data-email-copy') && !html.includes('data-email-hint');
@@ -80,11 +95,11 @@ export function createMarkdown(newTab: string, email: EmailWords): Marked {
         const href = unescapeHtml(token.href);
         // One of the site's own screens in a new tab (`tab:progress`, src/lib/links.ts): the lesson keeps its tab.
         if (token.title === NEW_TAB_TITLE && OWN_PATH.test(href)) {
-          return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener">${text}${NEW_TAB_ICON}${hint}</a>`;
+          return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener">${withIcon(text)}${hint}</a>`;
         }
         const title = token.title ? ` title="${escapeOnce(token.title)}"` : '';
         if (OUTSIDE_LINK.test(href) && URL.canParse(href)) {
-          return `<a href="${escapeHtml(new URL(href).href)}"${title} target="_blank" rel="noopener">${text}${NEW_TAB_ICON}${hint}</a>`;
+          return `<a href="${escapeHtml(new URL(href).href)}"${title} target="_blank" rel="noopener">${withIcon(text)}${hint}</a>`;
         }
         return OWN_PATH.test(href) || IN_PLACE.test(href) ? `<a href="${escapeHtml(href)}"${title}>${text}</a>` : text;
       },

@@ -42,6 +42,11 @@ if (list) {
       seems.textContent = (seems.dataset.text ?? '').replace('{device}', name);
       seems.hidden = false;
     }
+    // A lesson for computers only, read on a phone or tablet (the 320 × 568 walk: lessons 57, 89,
+    // 103 and 105 showed the computers alone, no Next and no word why): it says so, with a way to
+    // the lessons and to the lesson that does it on a phone when there is one (DevicePicker.astro).
+    const computerOnly = document.querySelector<HTMLElement>('[data-computer-only]');
+    if (computerOnly && (reading === 'android' || reading === 'iphone')) computerOnly.hidden = false;
     // Before anything is stored the learner is only a draft, with a new id on each page: written down first.
     for (const li of items)
       li.querySelector('a')?.addEventListener('click', () => store.pick(progressStore().keepLearner(), li.dataset.device ?? ''));

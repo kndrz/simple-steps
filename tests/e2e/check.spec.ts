@@ -337,6 +337,14 @@ for (const [width, height] of [
         const summaries = [...document.querySelectorAll<HTMLElement>('.check-answer > summary')];
         for (const el of [...summaries, ...document.querySelectorAll<HTMLElement>('.check-question > :is(.check-count, h2)')])
           if (cut(el.getBoundingClientRect())) out.push(`the keys cut ${name(el)} in two`);
+        // The bar runs across the questions: narrower, a question beside a picture ran on beside it,
+        // its words cut by the bar's end (1366 × 768, PR 292 re-walk).
+        const bar = nav.getBoundingClientRect();
+        const list = document.querySelector('.check-list')!.getBoundingClientRect();
+        if (bar.left > list.left + 0.5 || bar.right < list.right - 0.5)
+          out.push(
+            `the bar ${Math.round(bar.left)}-${Math.round(bar.right)} is narrower than the questions ${Math.round(list.left)}-${Math.round(list.right)}`,
+          );
         const more = nav.hasAttribute('data-more-below');
         const waits = summaries.some((el) => el.getBoundingClientRect().bottom > edge + 0.5);
         if (waits && !more) out.push('answers wait under the keys, no "More below"');
