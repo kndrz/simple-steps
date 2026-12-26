@@ -56,13 +56,13 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Pirma ištrinkite failą, kurio nereikia, – tada turėsite ką grąžinti. Atidarykite aplanką **Atsisiuntimai**. Dešiniuoju pelės mygtuku spustelėkite seną failą (1) ir meniu pasirinkite šiukšliadėžės ženklą (2).
+    text: Pirma ištrinkite failą, kurio nereikia, – tada turėsite ką grąžinti. Atidarykite aplanką **Atsisiuntimai**. Dešiniuoju pelės mygtuku spustelėkite seną failą (1) ir meniu viršuje pasirinkite šiukšliadėžės ženklą (2).
     image:
       src: media/shared/restore/restore-delete-windows.svg
-      alt: 'Failų langas. 1 – sąraše apibrėžtas failas. 2 – atsidariusiame meniu apibrėžta raudona eilutė su šiukšliadėžės ženklu.'
+      alt: 'Failų langas. 1 – sąraše apibrėžtas failas. 2 – atsidariusio meniu viršuje, ženklų eilėje, apibrėžtas raudonas šiukšliadėžės ženklas.'
       marked: [šiukšliadėžės ženklą]
       unmarked: {Atsisiuntimai: earlier}
-    tip: Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
+    tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais. Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
   - title: Ištrinkite nereikalingą failą
     kind: do
     only: [mac]
@@ -73,7 +73,7 @@ steps:
       alt: 'Failų langas. 1 – sąraše apibrėžtas failas. 2 – atsidariusiame meniu apibrėžta raudona eilutė su šiukšliadėžės ženklu.'
       marked: [Move to Trash]
       unmarked: {Downloads: earlier}
-    tip: Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
+    tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais. Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
   - title: Ištrinkite nereikalingą failą
     kind: do
     only: [chromebook]
@@ -84,7 +84,7 @@ steps:
       alt: 'Failų langas. 1 – sąraše apibrėžtas failas. 2 – atsidariusiame meniu apibrėžta raudona eilutė su šiukšliadėžės ženklu.'
       marked: [Perkelti į šiukšliadėžę]
       unmarked: {Atsisiuntimai: earlier}
-    tip: Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
+    tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais. Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
   - title: Grąžinkite failą
     kind: do
     only: [windows]
@@ -104,7 +104,7 @@ steps:
       src: media/shared/restore/restore-mac.svg
       alt: 'Kompiuterio darbalaukis. 1 – apačioje, doko gale, apibrėžtas šiukšlinės ženklas. 2 – lange apibrėžtas failas. 3 – atsidariusiame meniu apibrėžta eilutė.'
       marked: [Put Back]
-    tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais. Pelė be dešiniojo mygtuko? Laikykite „Control“ ir spustelėkite failą.
+    tip: Pelė be dešiniojo mygtuko? Laikykite „Control“ ir spustelėkite failą.
   - title: Grąžinkite failą
     kind: do
     only: [chromebook]
@@ -114,7 +114,6 @@ steps:
       src: media/shared/restore/restore-chromebook.svg
       alt: 'Failų langas. 1 – kairėje apačioje apibrėžta eilutė su šiukšliadėžės ženklu. 2 – apibrėžtas failas. 3 – atsidariusiame meniu apibrėžta pirmoji eilutė.'
       marked: [Šiukšliadėžė, Atkurti iš šiukšliadėžės]
-    tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais – atsidarys tas pats meniu.
   - title: Raskite grąžintą failą
     kind: do
     away: true

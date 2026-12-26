@@ -13,7 +13,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/restore/).
 id: 105-restore-deleted-file
 status: published
-translatedFrom: {lang: lt, source: "69a071aa150a", practice: "51af0d1a0ddd"}
+translatedFrom: {lang: lt, source: "8aba5b62463b", practice: "51af0d1a0ddd"}
 order: 345
 group: device
 reviewed: 2026-12-26
@@ -50,13 +50,13 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: First delete a file you don't need, so you have something to get back. Open the **Downloads** folder. Right-click an old file (1) and choose the bin sign in the menu (2).
+    text: First delete a file you don't need, so you have something to get back. Open the **Downloads** folder. Right-click an old file (1) and choose the bin sign at the top of the menu (2).
     image:
       src: media/shared/restore/restore-delete-windows.svg
-      alt: 'A files window. 1: a file in the list, outlined. 2: in the menu that opened, the red line with a bin sign, outlined.'
+      alt: 'A files window. 1: a file in the list, outlined. 2: at the top of the menu that opened, in its row of signs, the red bin sign, outlined.'
       marked: [bin sign]
       unmarked: {Downloads: earlier}
-    tip: Can't find Downloads? Lesson 53 shows where it is.
+    tip: No mouse? Click the touchpad with two fingers. Can't find Downloads? Lesson 53 shows where it is.
   - title: Delete a file you don't need
     kind: do
     only: [mac]
@@ -67,7 +67,7 @@ steps:
       alt: 'A files window. 1: a file in the list, outlined. 2: in the menu that opened, the red line with a bin sign, outlined.'
       marked: [Move to Trash]
       unmarked: {Downloads: earlier}
-    tip: Can't find Downloads? Lesson 53 shows where it is.
+    tip: No mouse? Click the touchpad with two fingers. Can't find Downloads? Lesson 53 shows where it is.
   - title: Delete a file you don't need
     kind: do
     only: [chromebook]
@@ -78,7 +78,7 @@ steps:
       alt: 'A files window. 1: a file in the list, outlined. 2: in the menu that opened, the red line with a bin sign, outlined.'
       marked: [Move to trash]
       unmarked: {Downloads: earlier}
-    tip: Can't find Downloads? Lesson 53 shows where it is.
+    tip: No mouse? Click the touchpad with two fingers. Can't find Downloads? Lesson 53 shows where it is.
   - title: Get the file back
     kind: do
     only: [windows]
@@ -98,7 +98,7 @@ steps:
       src: media/shared/restore/restore-mac.svg
       alt: 'A computer desktop. 1: the bin sign at the end of the Dock at the bottom, outlined. 2: a file in the window, outlined. 3: a line in the menu that opened, outlined.'
       marked: [Put Back]
-    tip: No mouse? Click the touchpad with two fingers. A mouse with no right button? Hold Control and click the file.
+    tip: A mouse with no right button? Hold Control and click the file.
   - title: Get the file back
     kind: do
     only: [chromebook]
@@ -108,7 +108,6 @@ steps:
       src: media/shared/restore/restore-chromebook.svg
       alt: 'A files window. 1: the line with a bin sign at the bottom left, outlined. 2: a file, outlined. 3: the first line of the menu that opened, outlined.'
       marked: [Trash, Restore from trash]
-    tip: No mouse? Click the touchpad with two fingers, and the same menu opens.
   - title: Find the file you got back
     kind: do
     away: true
