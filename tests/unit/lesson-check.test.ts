@@ -1755,15 +1755,8 @@ describe('rule sensitive: a step that names a secret says whether its screen hol
   });
 
   it("the shipped lists name a card's details, a code from the bank, a PIN and remote access, not a map's card or a QR code", () => {
-    const named = (lang: string, text: string) => {
-      const list: string = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8')).meta.secretWords;
-      return (
-        secretWordsIn(
-          text,
-          list.split(',').map((w) => w.trim()),
-        ).length > 0
-      );
-    };
+    // The lists as the check reads them (hintWordsOf keeps capitals).
+    const named = (lang: string, text: string) => secretWordsIn(text, hintWordsOf(localeFiles[lang]?.meta).secret).length > 0;
     const yes = {
       lt: [
         'Įveskite kortelės duomenis.',
@@ -1791,7 +1784,8 @@ describe('rule sensitive: a step that names a secret says whether its screen hol
         'Pick up the TV remote control.',
       ],
     };
-    for (const lang of ['lt', 'en'] as const) {
+    for (const lang of (['lt', 'en'] as const).filter((l) => localeFiles[l])) {
+      // a fork may have dropped one (the fork test has no Lithuanian)
       for (const text of yes[lang]) expect(named(lang, text), text).toBe(true);
       for (const text of no[lang]) expect(named(lang, text), text).toBe(false);
     }
