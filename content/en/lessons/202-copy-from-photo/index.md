@@ -21,14 +21,14 @@
 # search box with the Lens sign, the Lens page), copy-shoot-android and copy-point-iphone (a page and the phone over it),
 # copy-select-* (the number and the menu that copies), copy-check (paste and compare), copy-differ (for the test: two numbers differ).
 id: 202-copy-from-photo
-translatedFrom: {lang: lt, source: "b5c6159c2b70", practice: "439a80d7c7be"}
+translatedFrom: {lang: lt, source: "06bc16c7c4e4", practice: "439a80d7c7be"}
 status: published
 order: 472
 group: life
 reviewed: 2026-12-26
 unverified: "Nobody has tried copying text with Google Lens or the iPhone's camera on a real phone for this lesson; the words and signs come from Google and Apple help pages"
 title: Copy a number from paper with your phone's camera
-summary: A long contract or serial number? Your phone reads it, and all you do is paste it and check it.
+summary: A long contract or product number? Your phone reads it, and all you do is paste it and check it.
 minutes: 4
 recipe: how-to
 level: everyday

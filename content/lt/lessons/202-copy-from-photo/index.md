@@ -30,7 +30,7 @@ group: life
 reviewed: 2026-12-26
 unverified: "„Google Lens“ ir „iPhone“ kameros teksto kopijavimo tikrame lietuviškame telefone niekas nebandė; žodžiai ir ženklai – iš „Google“ ir „Apple“ pagalbos puslapių"
 title: Nukopijuokite numerį nuo popieriaus telefono kamera
-summary: Ilgas sutarties ar serijos numeris? Telefonas jį nuskaitys, o jums liks tik įklijuoti ir patikrinti.
+summary: Ilgas sutarties ar gaminio numeris? Telefonas jį nuskaitys, o jums liks tik įklijuoti ir patikrinti.
 minutes: 4
 recipe: how-to
 level: everyday
