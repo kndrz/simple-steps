@@ -68,7 +68,9 @@ steps:
     text: Kartu paspauskite paieškos klavišą ir „L“ (1). Ekranas užsirakins. Įrašykite savo slaptažodį ar PIN kodą (2) – grįšite į šią pamoką.
     image:
       src: media/shared/lockpc/lock-chromebook.svg
-      alt: 'Klaviatūra ir užrakintas ekranas. 1 – apibrėžti du klavišai: su didinamuoju stiklu kairėje ir su raide L. 2 – užrakintame ekrane apibrėžtas slaptažodžio laukelis.'
+      alt: 'Klaviatūra ir užrakintas ekranas. 1 – apibrėžti du klavišai: paieškos klavišas kairėje ir su raide L. 2 – užrakintame ekrane apibrėžtas slaptažodžio laukelis.'
     tip: Paieškos klavišas – ten, kur kitose klaviatūrose didžiųjų raidžių klavišas.
 ---
-Kompiuteris be slaptažodžio? Užrakinti nėra prasmės – pirmiausia susikurkite slaptažodį (3 pamoka).
+Kompiuteris įsijungia be slaptažodžio? Tada užraktas nieko nesaugo – nustatymuose įjunkite prisijungimo slaptažodį ar PIN kodą. Kokį slaptažodį sugalvoti, rodo 3 pamoka.
+
+Telefoną užrakina šoninis mygtukas, o PIN kodą jam nustatysite 49 pamokoje.

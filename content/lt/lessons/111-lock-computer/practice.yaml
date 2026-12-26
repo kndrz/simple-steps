@@ -21,7 +21,7 @@ check:
         why: Ne. Viskas lieka, kaip palikote.
   - question: Paspaudėte „Windows“ klavišą, paleidote ir tada „L“. Niekas neįvyko. Kodėl?
     answers:
-      - text: Klavišus reikia spausti kartu.
+      - text: Spausti reikia kartu.
         right: true
         why: Laikykite „Windows“ klavišą nuspaudę ir tik tada paspauskite „L“.
       - text: Šis kompiuteris neužsirakina.
