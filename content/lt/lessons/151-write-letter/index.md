@@ -41,12 +41,11 @@ steps:
   - title: Atidarykite tuščią lapą
     kind: do
     open: https://docs.new
-    text: Paspauskite **Atidaryti docs.new** – naujame skirtuke atsidarys tuščias lapas (1). Rašykite jame.
+    text: Paspauskite **Atidaryti docs.new** – naujame skirtuke atsidarys tuščias lapas (1). Prašo prisijungti? Įveskite „Google“ paskyrą – tą pačią, kaip „Gmail“. Tada rašykite.
     image:
       src: media/shared/docs/docs-open.svg
       alt: 'Naršyklė. 1 – apibrėžtas tuščias lapas su mirksinčiu brūkšneliu.'
       marked: [Atidaryti docs.new]
-    tip: Prašo prisijungti? Įveskite „Google“ paskyrą – tą pačią, kaip „Gmail“.
   - title: Duokite vardą
     kind: do
     away: true
@@ -59,7 +58,7 @@ steps:
   - title: Atsisiųskite PDF
     kind: do
     away: true
-    text: Viršuje spustelėkite **Failas** (1), tada **Atsisiųsti** (2) ir **PDF dokumentas** (3). Failas atsiras aplanke „Atsisiuntimai“.
+    text: Viršuje spustelėkite **Failas** (1), tada **Atsisiųsti** (2) ir **PDF dokumentas** (3). Failas atsiras aplanke „Atsisiuntimai“ („Mac“ – „Downloads“).
     image:
       src: media/shared/docs/docs-pdf.svg
       alt: 'Dokumentas su atidarytu meniu. 1 – viršuje apibrėžtas pirmasis meniu žodis. 2 – sąraše apibrėžta eilutė su rodykle. 3 – šalia atsiradusiame sąraše apibrėžta eilutė.'
