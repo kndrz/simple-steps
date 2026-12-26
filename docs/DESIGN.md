@@ -493,7 +493,10 @@ word next to them is the name.
   320 × 568 showed one line of its action over the keys, the picture looking like the step's end;
   where the line would push the words' first line under the keys it stays off), and for a step whose
   example chat runs on under the keys (PR 292 re-walk: lesson 5 step 1 at 320 × 568, its chat
-  ~900px under them, the answer unseen; `tests/e2e/fold.spec.ts` at 320 × 568 and 360 × 740).
+  ~900px under them, the answer unseen; `tests/e2e/fold.spec.ts` at 320 × 568 and 360 × 740), a read step's
+  answer cards (`compare:`) waiting under the keys, and a first away step whose come-back card would
+  leave the step's first line under them (the card goes tight as at 320px first, `is-card-tight`;
+  `tests/e2e/come-back.spec.ts` at 360 × 640).
   It says the shorter "↓ More below"
   (`player.moreBelowShort`), one row at 320px, and goes once those parts are scrolled into sight,
   back only at the top again (after **Copy**, which scrolls to them itself, it stays off). The bar grows upwards by it and the keys stay where they are; the

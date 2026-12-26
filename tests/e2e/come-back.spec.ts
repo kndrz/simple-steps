@@ -361,3 +361,56 @@ test("a step of one device's own path: the come-back card on that device only, a
     await context.close();
   }
 });
+
+/**
+ * The first step done away from the lesson, on a 360 × 640 phone (PR 292 follow-up): the come-back
+ * card over the step's words never leaves their first line under Back / Next. fit.ts makes the card
+ * tight first (`is-card-tight`, as on a 320px phone); still under them, "More below" is on. Every
+ * built step with a card, in every language and on each device's path, read on that device (a
+ * computer's path on a phone shows its card too, a phone's path on another phone does not).
+ */
+test("360 × 640: the come-back card never leaves the step's first line under Back / Next", async ({ browser }, info) => {
+  test.skip(info.project.name !== 'phone', 'a phone size');
+  const steps = builtPages().filter((p) => /lessons\/[^/]+\/(?:[a-z]+\/)?\d+\/$/.test(p) && html(p).includes('data-come-back'));
+  test.skip(!steps.length, 'no step has a come-back card');
+  test.setTimeout(60_000 + steps.length * 3_000);
+  const misses: string[] = [];
+  for (const [family, userAgent] of [
+    ['android', agents.android],
+    ['iphone', agents.iphone],
+  ] as const) {
+    const context = await browser.newContext({
+      userAgent,
+      viewport: { width: 360, height: 640 },
+      isMobile: true,
+      hasTouch: true,
+      deviceScaleFactor: 2,
+    });
+    const page = await context.newPage();
+    for (const p of steps.filter((s) => (family === 'iphone') === s.includes('/iphone/'))) {
+      await page.goto(p);
+      const found = await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        if (![...document.querySelectorAll<HTMLElement>('.come-back')].some((card) => card.checkVisibility())) return null;
+        const nav = document.querySelector<HTMLElement>('.player-nav')!;
+        const edge = nav.getBoundingClientRect().top;
+        const text = [...document.querySelectorAll<HTMLElement>('.step-text')].find((el) => el.checkVisibility());
+        if (!text) return null;
+        let first: DOMRect | undefined;
+        const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node && !first; node = walker.nextNode()) {
+          if (!node.textContent?.trim() || !node.parentElement?.checkVisibility()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          first = [...range.getClientRects()].find((r) => r.height > 0);
+        }
+        return { first: first ? Math.round(first.bottom) : null, edge: Math.round(edge), more: nav.hasAttribute('data-more-below') };
+      });
+      if (found?.first && found.first > found.edge + 0.5 && !found.more)
+        misses.push(`${family} ${p}: the first line ends at ${found.first} (keys at ${found.edge}), no "More below"`);
+    }
+    await context.close();
+  }
+  expect(misses).toEqual([]);
+});

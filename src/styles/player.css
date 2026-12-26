@@ -1369,6 +1369,33 @@ main:has(> .player) {
   }
 }
 
+/* The come-back card at 360px when, as it is, it pushed the step's first line under Back / Next
+   (src/scripts/fit.ts adds `is-card-tight`; PR 292 follow-up, 360 × 640): tight as at 320px below,
+   its icon in the words' line, slim sides, its keys in one row. */
+@container player-page (min-width: 15.01rem) and (max-width: 45.59rem) {
+  .player.is-card-tight .come-back {
+    padding-inline: var(--s-2);
+  }
+  .player.is-card-tight .come-back-title {
+    display: block;
+  }
+  .player.is-card-tight .come-back-title .icon {
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    margin: 0 0.3em 0 0;
+    vertical-align: -0.25em;
+  }
+  .player.is-card-tight .come-back-keys {
+    flex-wrap: nowrap;
+  }
+  .player.is-card-tight .come-back-keys .button {
+    flex: 1 1 auto;
+    min-width: min-content;
+    padding-inline: var(--s-2);
+    overflow-wrap: normal;
+  }
+}
 /* The come-back card on a 320px phone at the usual text size (14rem of page; review of PR 171: three
    lines of words and its two keys on two rows, 250px, so a step with a two-line title had its first
    line under Back / Next): its icon in the words' line, slim sides, its keys in one row, each one's

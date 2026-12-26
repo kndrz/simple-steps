@@ -758,51 +758,68 @@ for (const { iphone, big, ...size } of [...DO_PHONES, { width: 360, height: 640,
 }
 
 /**
- * A step's example chat on a phone (PR 292 re-walk: lesson 5 step 1 at 320 × 568, its chat ~900px
- * under Back / Next with nothing to say so, the answer it shows unseen): while it runs on under the
- * keys as the step opens, "More below" is on, unless that would push the step's first line under
- * them (src/scripts/fit.ts › moreFirst, src/scripts/more-below.ts › phonePartsUnder).
+ * A step's example chat or answer cards on a phone (PR 292 re-walk: lesson 5 step 1 at 320 × 568,
+ * its chat ~900px under Back / Next with nothing to say so, the answer it shows unseen; the
+ * follow-up: a compare step's cards under the keys at 360px): while they run on under the keys as
+ * the step opens, "More below" is on, unless that would push the step's first line under them
+ * (src/scripts/fit.ts › moreFirst, src/scripts/more-below.ts › phonePartsUnder).
  */
-for (const size of [
-  { width: 320, height: 568 },
-  { width: 360, height: 740 },
-]) {
-  test(`phone ${size.width}x${size.height}: a step whose example chat runs under Back / Next says "More below"`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'phone', 'phone sizes');
-    const paths = locales.flatMap((l) => stepsOf(l)).filter((p) => /class="example"/.test(readFileSync(html(p), 'utf8')));
-    test.skip(!paths.length, 'no step has an example chat');
-    test.setTimeout(60_000 + paths.length * 3_000);
-    await page.addInitScript((key) => localStorage.setItem(key, 'closed'), cardKey);
-    await page.setViewportSize(size);
-    const misses: string[] = [];
-    for (const path of paths) {
-      await page.goto(path);
-      const found = await page.evaluate(async () => {
-        await document.fonts.ready;
-        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-        if (document.querySelector('.player-try')) return null;
-        const nav = document.querySelector<HTMLElement>('.player-nav')!;
-        const more = nav.hasAttribute('data-more-below');
-        // The keys' edge without the line (it grows the bar upwards).
-        nav.removeAttribute('data-more-below');
-        const edge = nav.getBoundingClientRect().top;
-        if (more) nav.setAttribute('data-more-below', '');
-        const example = [...document.querySelectorAll('.player-media > .example')].find((el) => el.getClientRects().length);
-        const bottom = example?.getBoundingClientRect().bottom ?? 0;
-        // The step's first line, as fit.ts keeps it: the line stays off rather than push it under the keys.
-        const text = [...document.querySelectorAll<HTMLElement>('.step-text')].find((t) => t.checkVisibility());
-        const range = document.createRange();
-        if (text) range.selectNodeContents(text);
-        const first = text ? [...range.getClientRects()].find((r) => r.height > 0) : undefined;
-        const roomy = !first || first.bottom + 30 <= edge;
-        return { more, under: bottom > edge + 4, roomy, bottom: Math.round(bottom), edge: Math.round(edge) };
-      });
-      if (found?.under && !found.more && found.roomy)
-        misses.push(`${path}: the example chat ends at ${found.bottom} (keys at ${found.edge}), no "More below"`);
-    }
-    expect(misses).toEqual([]);
-  });
-}
+for (const kind of [
+  { name: 'example chat', page: /class="example"/, part: '.player-media > .example' },
+  { name: 'answer cards', page: /class="compare"/, part: '.player-media > .compare > .compare-item' },
+])
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 360, height: 740 },
+  ]) {
+    test(`phone ${size.width}x${size.height}: a step whose ${kind.name} run under Back / Next says "More below"`, async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== 'phone', 'phone sizes');
+      const paths = locales.flatMap((l) => stepsOf(l)).filter((p) => kind.page.test(readFileSync(html(p), 'utf8')));
+      test.skip(!paths.length, `no step has ${kind.name}`);
+      test.setTimeout(60_000 + paths.length * 3_000);
+      await page.addInitScript((key) => localStorage.setItem(key, 'closed'), cardKey);
+      await page.setViewportSize(size);
+      const misses: string[] = [];
+      for (const path of paths) {
+        await page.goto(path);
+        const found = await page.evaluate(async (part) => {
+          await document.fonts.ready;
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          if (document.querySelector('.player-try')) return null;
+          const nav = document.querySelector<HTMLElement>('.player-nav')!;
+          const more = nav.hasAttribute('data-more-below');
+          // The keys' edge without the line (it grows the bar upwards).
+          nav.removeAttribute('data-more-below');
+          const edge = nav.getBoundingClientRect().top;
+          if (more) nav.setAttribute('data-more-below', '');
+          const bottom = Math.max(
+            0,
+            ...[...document.querySelectorAll(part)]
+              .filter((el) => el.getClientRects().length)
+              .map((el) => el.getBoundingClientRect().bottom),
+          );
+          // The step's first line, as fit.ts keeps it: the line stays off rather than push it under the keys.
+          const text = [...document.querySelectorAll<HTMLElement>('.step-text')].find((t) => t.checkVisibility());
+          // Its first line in sight: a version for another device (data-step-way) is hidden.
+          let first: DOMRect | undefined;
+          const walker = text ? document.createTreeWalker(text, NodeFilter.SHOW_TEXT) : null;
+          for (let node = walker?.nextNode(); node && !first; node = walker!.nextNode()) {
+            if (!node.textContent?.trim() || !node.parentElement?.checkVisibility()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            first = [...range.getClientRects()].find((r) => r.height > 0);
+          }
+          const roomy = !first || first.bottom + 30 <= edge;
+          return { more, under: bottom > edge + 4, roomy, bottom: Math.round(bottom), edge: Math.round(edge) };
+        }, kind.part);
+        if (found?.under && !found.more && found.roomy)
+          misses.push(`${path}: the ${kind.name} end at ${found.bottom} (keys at ${found.edge}), no "More below"`);
+      }
+      expect(misses).toEqual([]);
+    });
+  }
 
 test('home on every phone and in every language: the title and the main key ("Start here") on the first screen', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'phone sizes');

@@ -536,6 +536,13 @@ export function initFit() {
   };
 
   // The Open key or the come-back card's keys under the title, moved to wait under the keys.
+  /** A phone's come-back card in sight, the step's first line under the keys. */
+  const cardFirstLineUnder = () => {
+    if (!text || !window.matchMedia?.(PHONE).matches) return false;
+    if (![...document.querySelectorAll<HTMLElement>('.come-back')].some((card) => card.checkVisibility())) return false;
+    const line = firstLineBottom(text);
+    return line !== null && line > keysTop() - window.scrollY + 0.5;
+  };
   const headWaits = () =>
     blocks.some(
       (block) => block.matches(':is(.player-head, .player-say) :is(.come-back-keys, [data-open])') && block.style.marginTop !== '',
@@ -742,7 +749,7 @@ export function initFit() {
   };
 
   const refit = (keepPlace = false) => {
-    player?.classList.remove('is-snug', 'is-words-close');
+    player?.classList.remove('is-snug', 'is-words-close', 'is-card-tight');
     openTight(false);
     // The phone's "More below" (moreFirst) is decided again, the step measured without it first.
     if (nav?.hasAttribute('data-more-first')) {
@@ -768,6 +775,12 @@ export function initFit() {
     // (look round 4: with the text twice as big a laptop showed the title and Back / Next only).
     if (player && headWaits()) {
       player.classList.add('is-snug');
+      fitAll(keepPlace);
+    }
+    // The come-back card pushed the step's first line under the keys (360 × 640, PR 292 follow-up):
+    // the card tight as on a 320px phone first; still under them, "More below" says so (moreFirst).
+    if (player && cardFirstLineUnder()) {
+      player.classList.add('is-card-tight');
       fitAll(keepPlace);
     }
     // Lines 3 and 4 closer, the cookie line after them; on a phone only where line 3 then stands
