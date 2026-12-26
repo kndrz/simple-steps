@@ -131,6 +131,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `in-container.sh` | `npm run gate:container` | Runs a command in the pinned image (the reference gate) |
 | `container-link-deps.sh` | (the image's entrypoint) | Links the image's dependencies into the mounted checkout |
 | `gate.sh` | `scripts/gate.sh` | The gate on the bare machine, from a clean `npm ci` |
+| `gate-scope.sh` | CI only (the scope job of `ci.yml`) | Which lessons a run walks page by page: a pull request of lessons' own files walks only theirs, in two browser jobs (`GATE_LESSONS`, `tests/e2e/helpers.ts` › `inScope`); anything else walks every lesson |
 | `lib/` | (imported) | Shared helpers: lesson files and git, config, emails, media budget, doc links, dist scans, free ports, `--help` of every tool (`cli.ts`), the command blocks of FORKING.md (`fork-steps.mjs`) |
 | `data/` | (read by `setup`) | The data protection authorities of the EU and EEA |
 | `templates/` | (read by `new-lesson`) | The lesson in the pattern (lesson 12's shape), its extra step and its Test (`practice.yaml`) |

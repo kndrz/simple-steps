@@ -31,6 +31,9 @@ shareImage: ""
 operator:
   name: Denas Kinderis
   address: Kaunas, Lietuva
+  # Optional: the address or the authority's name as written in another language of the site.
+  addressIn:
+    en: Kaunas, Lithuania
   email: dkndriz@gmail.com
   companyCode: ""          # optional: company / organisation code
   website: ""              # optional
@@ -43,6 +46,8 @@ legal:
   # The data protection authority of the operator's country (privacy notice, right to complain).
   dataProtectionAuthority:
     name: Valstybinė duomenų apsaugos inspekcija (VDAI)
+    nameIn:
+      en: State Data Protection Inspectorate of Lithuania (VDAI)
     url: https://vdai.lrv.lt
   # Who hosts the static files (they see IP addresses in their server logs). The privacy notice
   # builds its "outside the EEA" and "how long" sentences from these fields, so keep them true.
@@ -123,9 +128,10 @@ askAi:
 
 # This country's own websites for a task a lesson teaches. Every language's lesson opens it in place of
 # its general site (a search engine) and names it in its text. doctorBooking: the site that books
-# doctors' visits (lesson 32); publicTv: the public broadcaster's free video site (lesson 73). label: the address on the key, name: the word on its tab (about twelve
+# doctors' visits (lesson 32); publicTv: the public broadcaster's free video site (lesson 73); taxFiling: the tax office's site for filing the yearly return (lesson 135). label: the address on the key, name: the word on its tab (about twelve
 # letters). Leave a site out, or the whole block, and the lessons stay general. A new site starts without
 # them (npm run setup); docs/FORKING.md.
 countrySites:
   doctorBooking: {url: https://ipr.esveikata.lt, label: esveikata.lt, name: esveikata}
   publicTv: {url: https://www.lrt.lt/mediateka, label: lrt.lt, name: LRT}
+  taxFiling: {url: https://deklaravimas.vmi.lt, label: deklaravimas.vmi.lt, name: EDS}

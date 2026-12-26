@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 154 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new case to
+# judge. Translating: translate the words, keep the order of the answers and right:.
+# No Try it screen: the learner turns up the ringer on their own phone (step 2).
+check:
+  - question: You pressed the volume up button while nothing was playing, but calls still ring quietly. Why?
+    answers:
+      - text: The button changed a different volume.
+        right: true
+        why: Yes. The ringer has a slider of its own. Turn that one up.
+      - text: The phone's speaker is broken and needs repairing.
+        why: Probably not. First turn up the ringer slider.
+      - text: I need a louder ringtone.
+        why: A ringtone won't change the volume. Turn up the ringer slider.
+  - question: You dragged the ringer slider all the way up, but the phone doesn't ring at all. Only the screen lights up. What's most likely?
+    answers:
+      - text: The phone is broken.
+        why: Probably not. The screen lights up, so the call comes in. The phone is only silenced.
+      - text: The phone is silenced.
+        right: true
+        why: Yes. A silenced phone doesn't ring at any volume. Turn the sound back on.
+      - text: The ringtone is too quiet, I need another.
+        why: A ringtone sounds even when it's quiet. Full silence means the phone is silenced.
+  - question: On the bus, your phone rings so loudly that everyone turns round. What do you do afterwards?
+    answers:
+      - text: I turn the ringer slider down.
+        right: true
+        why: Yes. The same slider works both ways.
+      - text: I turn the phone off.
+        why: Then important calls won't reach you either. Turning it down is enough.
+      - text: Nothing. The volume will change by itself.
+        why: It doesn't change by itself. Drag the ringer slider down.

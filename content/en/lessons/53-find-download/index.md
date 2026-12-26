@@ -12,7 +12,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/files/*.svg).
 id: 53-find-download
 status: published
-translatedFrom: {lang: lt, source: "c80b39ef8126", practice: "d52613c6e708"}
+translatedFrom: {lang: lt, source: "87b44b8f7e5c", practice: "d52613c6e708"}
 unverified: the app and folder names come from help pages, not from a real screen
 order: 278
 group: device

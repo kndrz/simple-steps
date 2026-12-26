@@ -53,7 +53,7 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Sujunkite telefoną su kompiuteriu jo įkrovimo laidu ir atrakinkite telefoną. Telefone atsiras klausimas (1) – „Android“ pasirinkite failų perkėlimą (prie „Mac“ – nuotraukų perkėlimą), „iPhone“ paspauskite pasitikėti ir įrašykite telefono atrakinimo kodą.
+    text: Sujunkite telefoną su kompiuteriu jo įkrovimo laidu ir atrakinkite telefoną. Kai telefonas paklaus (1), „Android“ paspauskite „Leisti“ arba pasirinkite „Failų perkėlimas“ (prie „Mac“ – nuotraukų perkėlimą). „iPhone“ paspauskite „Pasitikėti“ ir įrašykite atrakinimo kodą.
     image:
       src: media/shared/photocable/cable-connect.svg
       alt: 'Nešiojamasis kompiuteris, laidu sujungtas su telefonu. 1 – telefono ekrane iššokusiame lange apibrėžta pirmoji parinktis.'

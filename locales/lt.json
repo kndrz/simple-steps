@@ -38,7 +38,7 @@
     "title": "Kompiuteris, telefonas ir dirbtinis intelektas – paprastais žodžiais",
     "lead": "Nemokamos pamokos visiems, kurie tik pradeda. Nesvarbu, kiek jums metų ir ką dirbate – kiekvienas kada nors pradėjo nuo nulio.",
     "start": "Pradėti čia",
-    "featured": "Pradėkite iš karto: {title}",
+    "featured": "Arba iš karto: {title}",
     "startHint": "Pirmiausia pasirinkite, ko norite išmokti.",
     "startTry": "Pradėti čia: išbandyti",
     "tryHint": "Pirmoji užduotis: {title}.",
@@ -48,8 +48,6 @@
     "privateSync": "Jūsų pažanga niekur nesiunčiama – ji lieka šiame įrenginyje, nebent patys nuspręsite ją išsaugoti su savo el. pašto adresu.",
     "noAds": "Nemokamai. Be reklamų ir sekimo.",
     "topics": "Ko čia išmoksite",
-    "continue": "Tęsti nuo ten, kur sustojote",
-    "continueHint": "{title}. Sustojote ties {n}\u00a0žingsniu iš\u00a0{total}.",
     "continueCheck": "{title}. Žingsniai atlikti, liko klausimai pabaigoje.",
     "nextLesson": "Pradėti kitą pamoką",
     "moreSoon": "Daugiau pamokų su žingsniais dar rašoma. Trumposios versijos jau paruoštos.",
@@ -625,6 +623,7 @@
     "wordFailed": "Žodžių dabar sukurti nepavyko. Kvadratinis kodas vis tiek veikia."
   },
   "restore": {
+    "back": "Grįžti į puslapį „Mano pažanga“",
     "title": "Tęsti su pažangos kortele",
     "intro": "Čia pažangą iš atspausdintos kortelės perkelsite į šį įrenginį.",
     "fromQr": "Atlikta. Pažanga iš jūsų kortelės dabar yra šiame įrenginyje.",

@@ -82,12 +82,12 @@ export default async function capture(cap: Capture) {
   });
   await hide.evaluate((tag) => (tag as Element).remove());
 
-  // 7. Progress is kept: home now offers "Continue".
+  // 7. Progress is kept: home now offers "Continue from step n".
   await page.goto(cap.pageUrl());
   await page.waitForLoadState('networkidle');
   await page
     .locator('[data-start]')
-    .filter({ hasText: cap.t('home.continue') })
+    .filter({ hasText: cap.t('lessons.continue', { n: '{n}' }).split('{n}')[0]!.trim() })
     .waitFor();
   // The ring needs room the page does not keep under its key: for the picture only, the line under
   // the key moves down, so ring and line stay apart (owner and the lesson 0 walk, 2026-12-24: the

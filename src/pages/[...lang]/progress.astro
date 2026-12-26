@@ -58,10 +58,10 @@ const lists = [
   <div class="progress-continue" data-continue hidden>
     <p>
       <a class="button" href={localeHref(lang, 'lessons')} data-continue-link aria-describedby="continue-hint">
-        <span data-continue-words data-text={t('home.continue')} data-check-text={t('lessons.toCheck')}>{t('home.continue')}</span><ArrowRight class="icon icon-dir" />
+        <span data-continue-words data-text={t('lessons.continue', { n: '{n}' })} data-check-text={t('lessons.toCheck')}></span><ArrowRight class="icon icon-dir" />
       </a>
     </p>
-    <p class="hint" id="continue-hint" data-continue-hint data-text={t('home.continueHint', { title: '{title}', n: '{n}', total: '{total}' })} data-check-text={t('home.continueCheck', { title: '{title}' })}></p>
+    <p class="hint" id="continue-hint" data-continue-hint data-text="{title}" data-check-text={t('home.continueCheck', { title: '{title}' })}></p>
   </div>
   <!-- The quick look back, when one is due: under "Continue", a plain link (src/components/LookBack.astro). -->
   <LookBack lang={lang} from="progress" />
@@ -193,7 +193,7 @@ const lists = [
     $<HTMLAnchorElement>('[data-continue-link]', box).href = continueHref(link.getAttribute('href') ?? '', lv);
     // Only the questions left: the key says so ("Answer the questions"), as the cover and the lists do.
     const words = $('[data-continue-words]', box);
-    words.textContent = (lv.status.state === 'questions' ? words.dataset.checkText : words.dataset.text) ?? '';
+    words.textContent = fmt((lv.status.state === 'questions' ? words.dataset.checkText : words.dataset.text) ?? '', { n: view.position });
     const hint = $('[data-continue-hint]', box);
     const text = lv.status.state === 'questions' ? hint.dataset.checkText : hint.dataset.text;
     hint.textContent = fmt(text ?? '', { title: link.textContent?.trim() ?? '', n: view.position, total: view.total });
@@ -234,10 +234,11 @@ const lists = [
       section.hidden = list.length === 0;
     }
     offerContinue(rows, progress.lessons);
-    // Nothing begun yet: nothing to practise again or to print; "I have a card" stays (a new device).
+    // Nothing begun yet: nothing to print; "I have a card" stays (a new device). Nothing finished yet:
+    // nothing to practise again (walk 2026-12-26: "Practise what you learned" with nothing learned).
     const begunAny = rows.some((r) => r.state !== 'new');
     const practice = page.querySelector<HTMLElement>('[data-practice-link]');
-    if (practice) practice.closest('p')!.hidden = !begunAny;
+    if (practice) practice.closest('p')!.hidden = !rows.some((r) => r.state === 'finished');
     $('[data-print-link]', page).hidden = !begunAny;
     if (!page.querySelector('[data-save-link]')) $('[data-other-device-text]', page).hidden = !begunAny;
   }

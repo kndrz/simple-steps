@@ -27,6 +27,8 @@ its source.
 - **Battery saving.** iPhone: **Energijos taupymo režimas** ("taupymo"). Google Android:
   **Akumuliatoriaus tausojimo priemonė** ("tausojimo"). Samsung: **Energijos taupymas**. The three
   words don't swap: someone who types "tausojimo" on an iPhone or a Samsung finds nothing.
+- **Ring and call volume.** Google's Lithuanian help calls both the ring slider and the in-call slider
+  **Skambučio garsumas** (en: Ring volume, Call volume). Lesson 154 names the ring slider by its bell.
 - **Contact.** Apple says **adresatas** (**Sukurti naują adresatą**, **Blokuoti adresatą**).
   Google says **kontaktas** (**Kurti naują kontaktą**). Samsung says **adresatas**.
 - **Alarm.** Google Clock's tab is **Signalas**. iPhone Clock's tab is **Žadintuvas**.
@@ -73,6 +75,8 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Energijos režimas | Power Mode | Settings › Battery (newer iPhones) | BatteryUsageUI.bundle · POWER_MODE_TITLE | high |
 | Energijos taupymo režimas | Low Power Mode | Settings › Battery (switch) | BatteryUsageUI.bundle · LOW_POWER_MODE, BATTERY_SAVER_MODE | high |
 | Energijos taupymas | Low Power Mode | Control Center tile | LowPowerModule.bundle · CONTROL_CENTER_TITLE | high |
+| Garsai ir haptika · Keisti mygtukais | Sounds & Haptics · Change with Buttons | Settings; the switch under the ringtone volume slider (lesson 154) | [Apple lt guide iph07c867f28](https://support.apple.com/lt-lt/guide/iphone/iph07c867f28/ios) (iOS 27) | medium |
+| režimas „Tylusis“ (tylusis režimas) | Silent Mode | Settings › Sounds & Haptics, the switch on top; Control Center (lessons 50, 154) | [Apple lt guide iph81c7fd7d1](https://support.apple.com/lt-lt/guide/iphone/iph81c7fd7d1/ios) (iOS 27) names the mode, not the switch's own label: lessons describe it in small letters | medium |
 | „Face ID“ ir prieigos kodas | Face ID & Passcode | Settings | Preferences.app | high |
 | „Touch ID“ ir prieigos kodas | Touch ID & Passcode | Settings (Home button models) | Preferences.app | high |
 | Įjungti prieigos kodą | Turn Passcode On | Face ID & Passcode | PasscodeAndBiometricsSettings.framework · PASSCODE_ON | high |
@@ -132,6 +136,7 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Akumuliatoriaus tausojimo priemonė | Battery Saver | Settings › Battery | [help 7664692](https://support.google.com/android/answer/7664692?hl=lt) (Android 13+) | high |
 | Kopijuoti · Įklijuoti | Copy · Paste | text menu (hold a finger on text) | AOSP frameworks/base `copy`, `paste` (see lesson 25) | high |
 | Ekrano kopija | Screenshot | power-button menu | AOSP frameworks/base `global_action_screenshot` | high |
+| Garsas ir vibravimas · Daugiau (the three dots by the volume slider) | Sound & vibration · More | Settings; the volume panel (lesson 154) | [help 9082609](https://support.google.com/android/answer/9082609?hl=lt) | medium |
 | „Play“ parduotuvė | Play Store | app name | [Play help 190860](https://support.google.com/googleplay/answer/190860?hl=lt) | high |
 | Įdiegti | Install | Play Store app page | [Play help 113409](https://support.google.com/googleplay/answer/113409?hl=lt) | high |
 | Mokėjimai ir prenumeratos | Payments & subscriptions | Play Store › your picture (lesson 90) | [Play help 9281767](https://support.google.com/googleplay/answer/9281767?hl=lt) | high |
@@ -174,6 +179,7 @@ differ.
 | Žibintuvėlis | Flashlight | side-button option (the same word as the tile) | [Samsung lt, 2025-09-01](https://www.samsung.com/lt/support/mobile-devices/how-to-customize-the-side-button-with-new-features-on-your-galaxy-phone-and-tablet/) | medium |
 | Biometriniai duomenys ir sauga › Pirštų atspaudai · Tęsti | Biometrics and security › Fingerprints · Continue | Settings, Galaxy S22 (lesson 87) | [Samsung lt, Galaxy S22](https://www.samsung.com/lt/support/mobile-devices/how-to-use-and-set-up-fingerprint-recognition-to-unlock-the-galaxy-s22-series/) | medium |
 | Šiukšlinė · Atkurti · Trinti · Išvalyti | Recycle bin · Restore · Delete · Empty | My Files, Gallery; Nustatymai › Įrenginio priežiūra › Saugykla › Šiukšlinė | [Samsung lt, One UI 6, 2024-01-22](https://www.samsung.com/lt/support/apps-services/atnaujinta-mano-failu-siukslines-funkcija-galaxy-irenginiuose-kuriuose-idiegta-one-ui-6) | high (version given) |
+| Nustatymai › Garsai ir vibracija | Settings › Sounds and vibration | Settings (lesson 154) | [Samsung lt, 2022-12-14](https://www.samsung.com/lt/support/mobile-devices/kaip-nustatyti-samsung-telefone-saugoma-garso-faila-kaip-skambejimo-garsa) | medium |
 | Telefonas › Naujausi › Informacija › Blokuoti | Phone › Recents › Details › Block | Samsung Phone | [Samsung lt, 2022-12-14](https://www.samsung.com/lt/support/mobile-devices/kaip-uzblokuoti-ir-atblokuoti-adresatus-samsung-ismaniajame-telefone/) | medium (old page) |
 | Adresatai › Daugiau › Blokuoti adresatą | Contacts › More › Block contact | Samsung Contacts | same page | medium (old page) |
 | Nustatymai › Programos · Pašalinti · Gerai | Settings › Apps · Uninstall · OK | Settings | [Samsung lt, 2021-12-16](https://www.samsung.com/lt/support/mobile-devices/kaip-tvarkyti-programas-jusu-galaxy-ismaniajame-telefone/) | medium (old page) |
@@ -284,6 +290,7 @@ row.
 | iPhone Calendar: is "Įspėjimas" visible in a new event without scrolling? | iPhone | Lesson 62 step 5 sends the learner there. |
 | Google Calendar: does a new event already have a reminder in the bell line? | Android | Google's help names no default. Lesson 62 says where to set it. |
 | Android power menu: the restart key "Paleisti iš naujo" | Android | Samsung's lt page title uses the words; the key itself not seen on a Lithuanian phone. Lesson 56. |
+| Samsung: the volume panel's three dots, and "Garsumas" (Volume) under "Garsai ir vibracija" | Samsung | Samsung's page gives the volume page in English only ("Volume", 2026-08-21). Lesson 154 teaches the bell slider and names the path only in a tip. |
 | Notification settings: "Programų pranešimai" (Pixel), "Programos pranešimai" (Samsung), "Naujausios" › "Visos programos" | Android | From Google's and Samsung's lt help; not seen on a phone. Lesson 55. |
 | Google Photos: the tab that holds the bin ("Kolekcijos" or "Rinkiniai"?) | Android | Google's lt help says "Kolekcijos"; a reviewer recalls "Rinkiniai" (low). Lesson 54 teaches the place and names it in a tip. |
 | Samsung: searching "Find Hub" in Settings finds the lost-phone switch | Samsung | Samsung keeps its own "SmartThings Find"; not seen on a Lithuanian Samsung (lesson 41). |

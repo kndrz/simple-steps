@@ -2,16 +2,21 @@
 # on a pull request a newer push cancels the older run. On main a running run is never cancelled (else back-to-back
 # merges cancel each other and nothing deploys); a newer merge waits, and only the newest waiting one runs, so the
 # latest main is always tested and published.
-# The browser tests take most of the time, so four jobs share them: one takes refit.spec.ts (it walks every Try it at
-# every window size), one the checks of every page (tag @every-page: axe and the 320px width on each page, desktop run
-# only), two all the others (in practice the desktop run and the phone run). One job runs the rest. The last one, Gate,
+# The browser tests take most of the time, so six jobs share them: one takes refit.spec.ts (it walks every Try it at
+# every window size), two the checks of every page (tag @every-page: axe and the 320px width on each page, desktop run
+# only), three all the others (the desktop run and the phone run). One job runs the rest. The last one, Gate,
 # is the check a pull request needs: green only when all are. Each job spends about a minute and a half on setup (image,
 # site) before its tests, and GitHub runs only so many jobs at a time for the whole account (20 on the Free plan), so
 # fewer, fuller jobs let more pull requests be tested at once. Until 2026-12-25 six jobs shared them by count, and their
 # tests took 1 to 15 minutes: one job held the 1,900 phone tests of every page, which only skipped.
 # Runner minutes are what the queue is short of (on 2026-12-25 jobs waited 20 to 55 minutes for a place): the browser
 # tests use the runner's four cores (PW_WORKERS), and a run that is already red in the job without browsers cancels
-# its browser jobs. Paths are not filtered: none of the last 60 merges touched only docs or changes/.
+# its browser jobs. GitHub's Free plan runs 20 jobs at a time for the whole account (seen: exactly 20 on 2026-12-26),
+# five per run, so runner minutes per run decide how many pull requests are tested at once.
+# A pull request that changes nothing but lessons' own files (53 of the last 60) walks only its own lessons' pages in
+# the per-page checks (the scope job, tests/e2e/helpers.ts › inScope): about 1,100 browser tests in two jobs instead of
+# 6,500 in four. Everything else still runs whole (the job without browsers, every page that is no lesson's), and main
+# always runs everything before it deploys.
 # Every npm/node command runs inside the project's pinned image (Containerfile, through scripts/in-container.sh),
 # the same one contributors use, so CI and a laptop test with the same Node, browsers and dependencies.
 # Actions are pinned to full commit SHAs (tag in the comment).
@@ -31,6 +36,26 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  # Which lessons this run walks page by page: those a pull request of lessons' own files touches (their folders,
+  # the pictures they name, changes/ and docs/ beside them), or every lesson (main, or any other file changed).
+  # Reads the file list only: git, no project code and no image.
+  scope:
+    name: What this run walks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      lessons: ${{ steps.scope.outputs.lessons }}
+      matrix: ${{ steps.scope.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2 # the merge commit and main (HEAD^1)
+      - id: scope
+        run: scripts/gate-scope.sh
+        env:
+          EVENT: ${{ github.event_name }}
+
   rest:
     name: Everything but the browser tests
     runs-on: ubuntu-latest
@@ -88,16 +113,16 @@ jobs:
 
   browser:
     name: Browser tests, ${{ matrix.tests }} ${{ matrix.part }} of ${{ matrix.of }}
+    needs: scope
     runs-on: ubuntu-latest
-    timeout-minutes: 30 # a cap for a hung run; the longest part takes about 15
+    timeout-minutes: 40 # a cap for a hung run; parts are sized to take about 20
     strategy:
       fail-fast: false # one run names every failing test
+      # pages and others grow with every lesson: on 2026-12-26, 147 lessons took pages 1 of 1 past the old 30-minute
+      # cap and main went red. tests/unit/container.test.ts fails a pull request once a part holds too many lessons.
+      # Every lesson (scripts/gate-scope.sh › full): refit, pages in two parts, others in three. A lesson's pull request: all in two parts.
       matrix:
-        include:
-          - { tests: refit, part: 1, of: 1 }
-          - { tests: pages, part: 1, of: 1 }
-          - { tests: others, part: 1, of: 2 }
-          - { tests: others, part: 2, of: 2 }
+        include: ${{ fromJSON(needs.scope.outputs.matrix) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -114,25 +139,29 @@ jobs:
       - name: Browser tests (npm run a11y, this job's part)
         run: scripts/in-container.sh npm run a11y -- "$TESTS" "$WHICH" "--shard=$PART/$OF"
         env:
+          # The lessons whose pages the per-page checks walk (empty: every lesson; tests/e2e/helpers.ts › inScope).
+          GATE_LESSONS: ${{ needs.scope.outputs.lessons }}
           CI: 'true'
           # The runner's cores (tests/config/playwright.config.ts): the tests took 30 % less time than with two.
           PW_WORKERS: '4'
-          TESTS: ${{ matrix.tests == 'others' && '--grep-invert' || '--grep' }}
-          WHICH: ${{ matrix.tests == 'refit' && 'refit\.spec' || matrix.tests == 'pages' && '@every-page' || 'refit\.spec|@every-page' }}
+          # all: a pattern no test name has, inverted (every test).
+          TESTS: ${{ (matrix.tests == 'others' || matrix.tests == 'all') && '--grep-invert' || '--grep' }}
+          WHICH: ${{ matrix.tests == 'refit' && 'refit\.spec' || matrix.tests == 'pages' && '@every-page' || matrix.tests == 'all' && '@no-such-tag' || 'refit\.spec|@every-page' }}
           PART: ${{ matrix.part }}
           OF: ${{ matrix.of }}
 
   gate:
     name: Gate (typecheck, tests, build, a11y, fork test, backend)
-    needs: [rest, browser]
+    needs: [scope, rest, browser]
     # always(): a skipped job would count as a pass for the branch rule.
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Every job above is green
-        run: test "$REST" = success && test "$BROWSER" = success
+        run: test "$SCOPE" = success && test "$REST" = success && test "$BROWSER" = success
         env:
+          SCOPE: ${{ needs.scope.result }}
           REST: ${{ needs.rest.result }}
           BROWSER: ${{ needs.browser.result }}
 

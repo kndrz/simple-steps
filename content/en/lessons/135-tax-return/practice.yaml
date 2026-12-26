@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 135 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of answers and right:. No "Try it" screen: you can only file as yourself.
+check:
+  - question: A text message “from the tax office” says you are owed a refund and asks you to press a link. What do you do?
+    image:
+      src: media/shared/tax/tax-fake.svg
+      alt: 'A message with the sum 145,00 and a blue button for a link.'
+    answers:
+      - text: I press it; the refund is mine.
+        why: No. It’s a scam; the link leads to a fake page.
+      - text: I delete the message.
+        right: true
+        why: Yes. You see any refund on the filing site; the money goes to the bank account on your return.
+      - text: I reply and ask if it’s real.
+        why: Don’t reply. Open the filing site yourself and look.
+  - question: A box shows a smaller pension than you really get. What do you do?
+    answers:
+      - text: I submit; the tax office knows better.
+        why: No. You are responsible for your return. Find out about the difference first.
+      - text: I don’t submit, and I ask the tax office.
+        right: true
+        why: Yes. An unfinished return waits until you know.
+      - text: I close it and forget about the return.
+        why: No. The return has a deadline. Ask, then come back.
+  - question: You pressed the button that submits the return. How do you know it was accepted?
+    answers:
+      - text: A paper letter comes a few weeks later.
+        why: No. The site shows the answer at once.
+      - text: The site shows that it was filed.
+        right: true
+        why: Yes. Filed returns stay on the site too.
+      - text: I need to call the tax office.
+        why: No need. The site shows at once that the return was accepted.
