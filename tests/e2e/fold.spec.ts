@@ -1232,3 +1232,60 @@ test('laptop 1366x768: a picture under the words has its zoom key above Back / N
   await context.close();
   expect(misses).toEqual([]);
 });
+
+/**
+ * The 320 × 568 walk (lt): about 60 steps without the Open key ran on under Back / Next with nothing
+ * to say so (lessons 27, 33, 36 and 37's settings steps, 12 step 7 and 31 step 5 on Android). Now any
+ * phone step (not a Try it step) whose words, Do block, warning or picture wait under the keys as
+ * it opens says "More below", unless that would leave its first line under them; and the line is a
+ * solid band: no line of the step's words is cut by its edge.
+ */
+test('320 × 568, lt: a step whose parts wait under Back / Next says "More below", over no half line', async ({ browser }, info) => {
+  test.skip(info.project.name !== 'phone', 'phone size');
+  const steps = stepsOf(config.defaultLocale).filter((p) => forPhones(p) && !hasTry(p) && !/\/(?:windows|mac|chromebook)\//.test(p));
+  test.setTimeout(timeFor(steps.length));
+  const misses: string[] = [];
+  for (const family of ['android', 'iphone'] as const) {
+    const context = await browser.newContext({
+      userAgent: agents[family],
+      viewport: { width: 320, height: 568 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    const page = await context.newPage();
+    for (const p of steps.filter((s) => !/\/(?:android|iphone)\//.test(s) || s.includes(`/${family}/`))) {
+      await page.goto(p);
+      const found = await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        const nav = document.querySelector<HTMLElement>('.player-nav');
+        if (!nav || getComputedStyle(nav).position !== 'sticky') return null;
+        const edge = nav.getBoundingClientRect().top;
+        const shown = (el: Element) => el.getClientRects().length > 0 && el.getBoundingClientRect().height > 1;
+        const parts = [...document.querySelectorAll('.player-say > *, [data-fit-media], .player-body > .way-back')].filter(shown);
+        const waits = parts.some((el) => el.getBoundingClientRect().bottom > edge + 4);
+        // The first line of the step's words.
+        const text = [...document.querySelectorAll<HTMLElement>('.player-say > .step-text')].find((el) => el.checkVisibility());
+        const lines: DOMRect[] = [];
+        if (text) {
+          const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            if (!node.textContent?.trim() || !node.parentElement?.checkVisibility()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            lines.push(...[...range.getClientRects()].filter((r) => r.height > 0));
+          }
+        }
+        const firstUp = !lines[0] || lines[0].bottom <= edge + 0.5;
+        const halfLine = nav.hasAttribute('data-more-below') && lines.some((r) => r.top < edge - 0.5 && r.bottom > edge + 0.5);
+        return { waits, firstUp, more: nav.hasAttribute('data-more-below'), halfLine, edge: Math.round(edge) };
+      });
+      if (!found) continue;
+      if (found.waits && found.firstUp && !found.more)
+        misses.push(`${family} ${p}: parts wait under the keys (at ${found.edge}), no "More below"`);
+      if (found.halfLine) misses.push(`${family} ${p}: "More below" over half a line of the words`);
+    }
+    await context.close();
+  }
+  expect(misses).toEqual([]);
+});

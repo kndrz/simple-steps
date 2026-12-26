@@ -8,10 +8,11 @@
  *   there was more). The words stand in a column beside the picture, so a cut line looks like the
  *   end of the step. Also while the column beside the words (an example chat, a practice box) runs on
  *   past the screen's foot.
- * - Phone: only on a step with the Open key, while line 3, line 4, the cookie line or the step's
- *   picture waits under the keys, wholly or cut, as the step opens (walkthrough round 19, P1: lesson
- *   40 step 3 at 360 × 740 ended at Copy, the Open key and lines 3 and 4 unseen under the keys). Not
- *   on every long step: a phone is scrolled by habit. Shown with the page at its top, it goes once
+ * - Phone: on any step (not a Try it step) while a part of it waits under the keys, wholly or cut,
+ *   as the step opens: its words, Copy and Open with lines 3 and 4 and the cookie line, its warning,
+ *   its picture (walkthrough round 19, P1: lesson 40 step 3 at 360 × 740 ended at Copy, the Open key
+ *   and lines 3 and 4 unseen under the keys; the 320 × 568 walk: about 60 settings steps, lessons 27,
+ *   33, 36, 12 step 7, ran on under the keys with nothing to say so). Shown with the page at its top, it goes once
  *   those parts are scrolled into sight, and comes back only at the top again; after Copy, which
  *   scrolls them into sight itself (fit.ts › showAboveKeys), it stays off. src/scripts/fit.ts
  *   decides it and makes room for it (`data-more-first`), so it covers no key in sight; on a phone it
@@ -26,19 +27,16 @@ const TWO_COLUMNS_REM = 45.6;
 /** A line ending less than this under the keys' top edge is not hidden (rounding, a descender). */
 export const SLACK = 4;
 /**
- * A phone's Open step: the parts whose waiting under the keys "More below" says (line 3, line 4, the
- * cookie line; the step's picture, wherever fit.ts placed it). Only with the Open key in the step's words,
- * not on a Try it step.
+ * A phone's step: the parts whose waiting under the keys "More below" says. The step's words and
+ * what follows them (Copy, the Open key, the warning, the detour key), line 3, line 4 and the cookie
+ * line of the Open key, the step's picture wherever fit.ts placed it, and the way back from an app
+ * after the words (the 320 × 568 walk: on a step without the Open key the words ran on under the
+ * keys unsaid). Not on a Try it step.
  */
-const PHONE_PARTS = '.player-say > .open-site > :is(.open-cookies, .open-then, .open-back), [data-fit-media]';
+const PHONE_PARTS = ['.player-say > :not(.open-site)', '.player-say > .open-site > *', '[data-fit-media]', '.player-body > .way-back'].join(
+  ', ',
+);
 
-/**
- * A phone's step whose picture fit.ts placed under the title, before the words (`is-picture-up`):
- * the words, when they run on under the keys. Only their first line stands above them, and the
- * picture looks like the step's end (PR 292 review: lesson 40 step 4 at 320 × 568 showed "Tame
- * pačiame pokalbyje" over Back / Next, what to ask unseen under them, nothing said there was more).
- */
-const PICTURE_UP_WORDS = '.player.is-picture-up .player-say > .step-text';
 /**
  * A phone's step with an example chat (and the picture under it): the example, when it runs on
  * under the keys (PR 292 re-walk: lesson 5 step 1 at 320 × 568, its chat ~900px under Back / Next
@@ -51,37 +49,14 @@ const EXAMPLE = '.player-media > :is(.example, .player-figure-example)';
  */
 const COMPARE = '.player-media > .compare > .compare-item';
 
-/** Whether a phone's step has one of the parts above (PHONE_PARTS, PICTURE_UP_WORDS, EXAMPLE, COMPARE) ending under `edge` (px from the window's top). */
+/** Whether a phone's step has one of the parts above (PHONE_PARTS, EXAMPLE, COMPARE) ending under `edge` (px from the window's top). */
 export function phonePartsUnder(edge: number): boolean {
   // A Try it step: its Open key moves into the practice's box once the practice is done (way-back.spec.ts).
   if (document.querySelector('.player-try')) return false;
-  // The step's first sentence under the keys, the come-back card in sight over it (360 × 640, PR 292
-  // follow-up): the line says the step goes on (fit.ts made the card tight and the picture smaller first).
-  const card = [...document.querySelectorAll<HTMLElement>('.come-back')].some((el) => el.checkVisibility());
-  const text = [...document.querySelectorAll<HTMLElement>('.player-say > .step-text')].find((el) => el.checkVisibility());
-  if (card && text) {
-    const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      const words = node.textContent ?? '';
-      if (!words.trim() || !node.parentElement?.checkVisibility()) continue;
-      const range = document.createRange();
-      range.selectNodeContents(node);
-      const rects = [...range.getClientRects()].filter((r) => r.height > 0);
-      if (!rects.length) continue;
-      if (rects[rects.length - 1]!.bottom > edge + SLACK && !/[.!?…:](?=\s|$)/.test(words)) return true;
-      const end = /[.!?…:](?=\s|$)/.exec(words);
-      if (!end) continue;
-      range.setStart(node, end.index);
-      range.setEnd(node, end.index + 1);
-      const mark = [...range.getClientRects()].filter((r) => r.height > 0);
-      if (mark.length && mark[mark.length - 1]!.bottom > edge + SLACK) return true;
-      break;
-    }
-  }
-  const own = `${PICTURE_UP_WORDS}, ${EXAMPLE}, ${COMPARE}`;
-  const parts = document.querySelector('.player-say > .open-site') ? `${PHONE_PARTS}, ${own}` : own;
-  return [...document.querySelectorAll<HTMLElement>(parts)].some(
-    (part) => part.getClientRects().length > 0 && part.getBoundingClientRect().bottom > edge + SLACK,
+  return [...document.querySelectorAll<HTMLElement>(`${PHONE_PARTS}, ${EXAMPLE}, ${COMPARE}`)].some(
+    // A part read by screen readers only (1px, clipped) is not one in sight.
+    (part) =>
+      part.getClientRects().length > 0 && part.getBoundingClientRect().height > 1 && part.getBoundingClientRect().bottom > edge + SLACK,
   );
 }
 

@@ -232,6 +232,27 @@ function firstSentenceBottom(text: Element): number | null {
   return last;
 }
 
+/** px: the least width of a tall drawing on a short phone (the 320 × 568 walk: lessons 68, 73 and 74 drew a phone 70px wide). */
+const PORTRAIT_WIDTH = 120;
+/**
+ * A tall picture (a drawn phone, upright) on a short screen: the height that keeps it PORTRAIT_WIDTH
+ * wide, set for player.css (`data-portrait`, `--portrait-floor`) over its 30% cap; 0 for any other.
+ */
+function portraitFloor(picture: Element): number {
+  if (!(picture instanceof HTMLImageElement)) return 0;
+  const wide = picture.naturalWidth || Number(picture.getAttribute('width')) || 0;
+  const high = picture.naturalHeight || Number(picture.getAttribute('height')) || 0;
+  const tall = wide > 0 && high > wide * 1.2 && window.innerHeight < 600;
+  picture.toggleAttribute('data-portrait', tall);
+  if (!tall) {
+    picture.style.removeProperty('--portrait-floor');
+    return 0;
+  }
+  const floor = Math.ceil((Math.min(PORTRAIT_WIDTH, picture.getBoundingClientRect().width) * high) / wide);
+  picture.style.setProperty('--portrait-floor', `${floor}px`);
+  return floor;
+}
+
 export function initFit() {
   const nav = document.querySelector<HTMLElement>('.player-nav');
   const text = document.querySelector<HTMLElement>('.step-text');
@@ -370,6 +391,7 @@ export function initFit() {
     // The picture shown: the file, its window around the marks (a phone, src/lib/crop.ts), or a video.
     const picture = [...media.querySelectorAll('img, video, .crop')].find((el) => el.getClientRects().length);
     if (!picture) return null;
+    const tall = portraitFloor(picture);
     const box = picture.getBoundingClientRect();
     const words = text.getBoundingClientRect();
     if (box.left >= words.right || box.right <= words.left) return null;
@@ -377,7 +399,7 @@ export function initFit() {
     const floor = picture === crop ? windowFloor(crop, box.width) : 0;
     // On the first screen it may get as small as on a short phone (minPicture): smaller there beats
     // bigger under the keys, and its zoom key shows it whole.
-    const smallest = Math.max(Math.min(minPicture(picture, true), box.height), floor);
+    const smallest = Math.max(Math.min(minPicture(picture, true), box.height), floor, Math.min(tall, box.height));
     // Its zoom key: the bottom of what the picture's box holds (not its margin under it).
     const after = [...media.children].filter((el) => el.getClientRects().length).map((el) => el.getBoundingClientRect().bottom);
     // The first line in sight; on an away step with the come-back card, the first sentence (sentenceFirst).
@@ -732,6 +754,27 @@ export function initFit() {
       if (edge - box.top >= PRESSABLE * remPx()) continue;
       cover = Math.max(cover, Math.ceil(edge - box.top) + 1);
     }
+    // A line of the step's words the line's edge runs through: the bar covers it whole, a solid band
+    // under the last whole line (the 320 × 568 walk: "↓ More below" lay over half a line of words).
+    const walker = document.createTreeWalker(
+      player?.querySelector('.player-say > .step-text') ?? document.createElement('div'),
+      NodeFilter.SHOW_TEXT,
+    );
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent?.trim() || !node.parentElement?.checkVisibility() || node.parentElement.closest('dialog, [hidden]')) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const line of range.getClientRects()) {
+        if (line.height > 0 && line.top < edge - 0.5 && line.bottom > edge + 0.5) cover = Math.max(cover, Math.ceil(edge - line.top) + 1);
+      }
+    }
+    // A block whose top edge only peeks over the line (a Copy box's dashed frame): under the band too.
+    for (const block of player?.querySelectorAll<HTMLElement>('.player-say > *, [data-fit-media]') ?? []) {
+      if (!block.getClientRects().length || block.querySelector(CONTROLS)) continue;
+      const box = block.getBoundingClientRect();
+      if (box.top < edge - 0.5 && box.bottom > edge + 0.5 && edge - box.top < remPx())
+        cover = Math.max(cover, Math.ceil(edge - box.top) + 1);
+    }
     if (cover) nav.style.setProperty('--more-cover', `${cover}px`);
   };
   /**
@@ -778,6 +821,10 @@ export function initFit() {
       fitAll(true);
       return coverCut();
     }
+    // Still the first line above the line: it stays, a key it would cut waiting wholly under it
+    // (coverCut; the 320 × 568 walk: any step's parts under the keys say so, the first line guarded).
+    fitAll(true);
+    if (lineUp()) return coverCut();
     nav.removeAttribute('data-more-first');
     nav.removeAttribute('data-more-below');
     fitAll(keepPlace);
