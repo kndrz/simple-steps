@@ -388,7 +388,8 @@ word next to them is the name.
   the same way: choose this lesson." (on the Open key's own step "**Back to this lesson:** …"
   stays in sight under the key: 2026-12-17 real-user feedback). The
   words name the exact key on the learner's device, with a small drawing of that key in the line
-  (`src/components/TabsIcon.astro`): Chrome on Android the square with a number (no place: Samsung
+  (`src/components/TabsIcon.astro`): Chrome on Android the square with a number, drawn as a plain
+  square (with its number it read as a picture's mark ②: the 320 × 568 walk) (no place: Samsung
   Internet has it at the bottom), Safari on an iPhone More (⋯) at the bottom right, then All Tabs,
   a computer the tabs at the top of the window; without JavaScript "choose it among the browser's
   tabs". On a phone the words also follow the browser, read from its name for itself
@@ -484,8 +485,13 @@ word next to them is the name.
   11: lesson 38 ended at a comma at 1366 × 768, the way back unseen under the keys). The same while
   the column beside the words (an example chat, a practice box) runs on past the screen's foot
   (PR 292 review: lesson 6 step 1 at 1366 × 768, its example chat cut mid-list). Not a key, and
-  screen readers skip it. A phone fits its first screen itself and is scrolled by habit, so there
-  the line is only for a step with the Open key whose line 3, line 4, cookie line or picture waits
+  screen readers skip it. On a phone it stands on any step (not a Try it step) whose words, Do block,
+  warning, picture, example chat or answer cards wait under the keys, wholly or cut, as the step
+  opens, with the same first-line guard (the 320 × 568 walk: about 60 settings steps, lessons 27, 33,
+  36, 37, 12 step 7 and 31 step 5 on Android, ran on under the keys with nothing to say so;
+  `tests/e2e/fold.spec.ts` at 320 × 568). It is a solid band: its paper runs to the screen's edges,
+  and a line of words its edge would cut, or a box's frame peeking over it, goes wholly under it.
+  It began with a step with the Open key whose line 3, line 4, cookie line or picture waits
   under the keys, wholly or cut, as the step opens (walkthrough round 19: at 360 × 740 lesson 40
   step 3 ended at **Copy**, and the Open key, lines 3 and 4 and the picture they point at waited
   unseen under the keys; so lessons 8, 11 and 22), and for a step whose picture stands under the
@@ -497,7 +503,12 @@ word next to them is the name.
   answer cards (`compare:`) waiting under the keys, and a first away step whose come-back card would
   leave the step's first sentence (the instruction, not its first words) under them (the card goes
   tight as at 320px first, `is-card-tight`, then the picture shrinks in place down to its smallest,
-  `data-fit-smallest`; `tests/e2e/come-back.spec.ts` at 360 × 640).
+  `data-fit-smallest`; `tests/e2e/come-back.spec.ts` at 360 × 640). On every phone the card itself is
+  compact (the 320 × 568 walk: 150 to 170px over the step's words): one plain sentence with its icon,
+  then one row, "How to come back?" as an underlined link beside the one key "Got it", about 125px at
+  320px. It shows once, on a lesson's first away step, until "Got it" closes it for good, so it keeps
+  its words (a 40 to 60 year-old beginner reads a word better than an icon), only less room. Below
+  600px of height a picture takes at most 30% of the screen; a tall drawing keeps 120px of width.
   It says the shorter "↓ More below"
   (`player.moreBelowShort`), one row at 320px, and goes once those parts are scrolled into sight,
   back only at the top again (after **Copy**, which scrolls to them itself, it stays off). The bar grows upwards by it and the keys stay where they are; the
