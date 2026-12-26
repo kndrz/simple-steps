@@ -48,16 +48,16 @@ steps:
     image:
       src: media/shared/usb/usb-copy-windows.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su atmintinės ženklu. 2 – dešinėje apibrėžtas failas, nuo jo linija iki atmintinės.'
-    tip: Atmintinė netelpa? Kištukai būna platūs (USB-A) ar maži ovalūs (USB-C) – gali reikėti perėjimo. Sunku tempti? Dešiniuoju pelės mygtuku spustelėkite failą, „Kopijuoti“, tada atmintinę, „Įklijuoti“.
+    tip: Atmintinė netelpa? Kištukai būna platūs (USB-A) ar maži ovalūs (USB-C) – gali reikėti perėjimo. Sunku tempti? Spustelėkite failą ir, laikydami nuspaustą Ctrl, paspauskite C. Atidarykite atmintinę ir, laikydami nuspaustą Ctrl, paspauskite V.
   - title: Nutempkite failą
     kind: do
     only: [mac]
     away: true
-    text: Įkiškite atmintinę ir atidarykite „Finder“ – kairėje atsiras atmintinė (1). Atidarykite aplanką su failu (dažnai „Atsisiuntimai“) ir nutempkite failą (2) ant atmintinės.
+    text: Įkiškite atmintinę ir atidarykite „Finder“ (pirmoji piktograma apačioje, „Dock“ juostoje) – kairėje atsiras atmintinė (1). Atidarykite aplanką su failu (dažnai „Downloads“) ir nutempkite failą (2) ant atmintinės.
     image:
       src: media/shared/usb/usb-copy-mac.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su atmintinės ženklu. 2 – dešinėje apibrėžtas failas, nuo jo linija iki atmintinės.'
-    tip: Atmintinė netelpa? Kištukai būna platūs (USB-A) ar maži ovalūs (USB-C) – gali reikėti perėjimo. Sunku tempti? Dviem pirštais spustelėkite failą, „Kopijuoti“, tada atmintinę, „Įklijuoti elementą“.
+    tip: Atmintinė netelpa? Kištukai būna platūs (USB-A) ar maži ovalūs (USB-C) – gali reikėti perėjimo. Sunku tempti? Dviem pirštais spustelėkite failą, „Copy“. Atidarykite atmintinę, dviem pirštais spustelėkite tuščią vietą, „Paste Item“.
   - title: Nutempkite failą
     kind: do
     only: [chromebook]
@@ -66,7 +66,7 @@ steps:
     image:
       src: media/shared/usb/usb-copy-chromebook.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su atmintinės ženklu. 2 – dešinėje apibrėžtas failas, nuo jo linija iki atmintinės.'
-    tip: Atmintinė netelpa? Kištukai būna platūs (USB-A) ar maži ovalūs (USB-C) – gali reikėti perėjimo. Sunku tempti? Dešiniuoju pelės mygtuku ar dviem pirštais spustelėkite failą, „Kopijuoti“, tada atmintinę, „Įklijuoti“.
+    tip: Atmintinė netelpa? Kištukai būna platūs (USB-A) ar maži ovalūs (USB-C) – gali reikėti perėjimo. Sunku tempti? Dešiniuoju pelės mygtuku ar dviem pirštais spustelėkite failą, „Kopijuoti“. Atidarykite atmintinę ir taip pat spustelėkite tuščią vietą, „Įklijuoti“.
   - title: Išstumkite ir ištraukite
     kind: do
     only: [windows]

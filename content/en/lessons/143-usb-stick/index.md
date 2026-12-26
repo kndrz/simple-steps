@@ -12,7 +12,7 @@ order: 383
 group: device
 reviewed: 2026-12-26
 unverified: "The words come from Microsoft's, Apple's and Google's help; nobody saw the screens"
-translatedFrom: {lang: lt, source: "15500998aaf2", practice: "e15a473aa333"}
+translatedFrom: {lang: lt, source: "dffaacd1b116", practice: "e15a473aa333"}
 title: Copy a file to a USB stick
 summary: A print shop or an office wants the file on a stick? Drag it onto the stick, and eject it before you pull it out.
 minutes: 4
@@ -46,16 +46,16 @@ steps:
     image:
       src: media/shared/usb/usb-copy-windows.svg
       alt: 'A files window. 1: on the left, the line with a stick sign is outlined. 2: on the right, a file is outlined, with a line from it to the stick.'
-    tip: The stick doesn’t fit? Plugs are wide (USB-A) or small ovals (USB-C); you may need an adapter. Hard to drag? Right-click the file, “Copy”, then the stick, “Paste”.
+    tip: The stick doesn’t fit? Plugs are wide (USB-A) or small ovals (USB-C); you may need an adapter. Hard to drag? Click the file, then hold Ctrl and press C. Open the stick, hold Ctrl and press V.
   - title: Drag the file
     kind: do
     only: [mac]
     away: true
-    text: Put the stick in and open Finder; the stick appears on the left (1). Open the folder with the file (often Downloads) and drag the file (2) onto the stick.
+    text: Put the stick in and open Finder (the first icon in the Dock at the bottom); the stick appears on the left (1). Open the folder with the file (often Downloads) and drag the file (2) onto the stick.
     image:
       src: media/shared/usb/usb-copy-mac.svg
       alt: 'A files window. 1: on the left, the line with a stick sign is outlined. 2: on the right, a file is outlined, with a line from it to the stick.'
-    tip: The stick doesn’t fit? Plugs are wide (USB-A) or small ovals (USB-C); you may need an adapter. Hard to drag? Click the file with two fingers, “Copy”, then the stick, “Paste Item”.
+    tip: The stick doesn’t fit? Plugs are wide (USB-A) or small ovals (USB-C); you may need an adapter. Hard to drag? Click the file with two fingers, “Copy”. Open the stick, click an empty spot with two fingers, “Paste Item”.
   - title: Drag the file
     kind: do
     only: [chromebook]
@@ -64,7 +64,7 @@ steps:
     image:
       src: media/shared/usb/usb-copy-chromebook.svg
       alt: 'A files window. 1: on the left, the line with a stick sign is outlined. 2: on the right, a file is outlined, with a line from it to the stick.'
-    tip: The stick doesn’t fit? Plugs are wide (USB-A) or small ovals (USB-C); you may need an adapter. Hard to drag? Right-click or two-finger click the file, “Copy”, then the stick, “Paste”.
+    tip: The stick doesn’t fit? Plugs are wide (USB-A) or small ovals (USB-C); you may need an adapter. Hard to drag? Right-click or two-finger click the file, “Copy”. Open the stick, click an empty spot the same way, “Paste”.
   - title: Eject and pull it out
     kind: do
     only: [windows]
