@@ -64,7 +64,7 @@ check:
         why: Letters appear where the line blinks, nowhere else.
       - text: At the top of the screen, above the box.
         why: Not there. Letters appear at the blinking line.
-  - question: You typed a wrong letter. Which phone key deletes it?
+  - question: You typed a wrong letter. Which key deletes it?
     image:
       src: media/shared/basics/keyboard-keys.svg
       alt: 'A phone keyboard, its lower part enlarged. 1 is the arrow pointing up, 2 the long space key, 3 the arrow with a cross.'

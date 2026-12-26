@@ -20,7 +20,7 @@
 # Translating: write the names in bold as your language's phones show them (the two sources above have them).
 id: 27-bigger-text
 status: published
-translatedFrom: {lang: lt, source: "795b4d4700ec", practice: "88651c09e124"}
+translatedFrom: {lang: lt, source: "604f95dca21c", practice: "88651c09e124"}
 order: 27
 group: device
 reviewed: 2026-12-24
@@ -57,19 +57,19 @@ steps:
     only: [android]
     away: true
     text: |
-      Open **Settings**. At the top, press the magnifying glass (1), type **Font size** and open that line (2). Drag the slider to the right.
+      Open **Settings**, the app with a gear. At the top, press the magnifying glass (1), type **Font size** and open that line (2). Drag the slider to the right.
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Two Android phones. 1: the search field with a magnifying glass at the top of Settings, circled. 2: after typing, the first line found, circled.'
       marked: [Font size]
       unmarked: {Settings: earlier}
-    tip: Settings is on the home screen or in the list of all apps, the gear. No search? Open the line **Display**. The font size is often in there.
+    tip: No gear on the home screen? Swipe up from the bottom to see all your apps. No search? Open the line **Display**. The font size is often in there.
   - title: Make your words bigger
     kind: do
     only: [iphone]
     away: true
     text: |
-      Open **Settings**. Press **Display & Brightness** (1), then **Text Size** (2). Drag the slider to the right.
+      Open **Settings**, the app with a gear. Press **Display & Brightness** (1), then **Text Size** (2). Drag the slider to the right.
     image:
       src: media/shared/basics/settings-text-size.svg
       alt: 'Two iPhones. 1: in Settings, the line with a sun, circled. 2: on the page that opens, the line under the two small phones, circled.'

@@ -1,0 +1,33 @@
+# Check yourself for lesson 105 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:.
+check:
+  - question: Five weeks ago you deleted a file on a Chromebook. Is it still in the Trash?
+    answers:
+      - text: Yes, it stays there for good.
+        why: No. A Chromebook empties its Trash by itself after 30 days.
+      - text: No, it's gone from there.
+        right: true
+        why: After 30 days a Chromebook deletes the file for good. Get files back without waiting.
+      - text: Yes, if I haven't opened it since.
+        why: No. Only time counts; after 30 days the file is deleted.
+  - question: The Recycle Bin looks full. Do you need to empty it?
+    image:
+      src: media/shared/restore/restore-full.svg
+      alt: 'A computer desktop. A big bin with papers sticking out of it.'
+    answers:
+      - text: Only when I won't need them.
+        right: true
+        why: Once it's emptied, its files can't come back.
+      - text: Yes, every day, to keep it clean.
+        why: You don't have to. You'd lose the chance to get back a file deleted by mistake.
+      - text: Yes, or the computer breaks.
+        why: No. A full Recycle Bin does the computer no harm.
+  - question: Yesterday you emptied the Recycle Bin, and today you need a file that was in it. Can you get it back from the bin?
+    answers:
+      - text: Yes, emptied files stay there for a week.
+        why: No. Once the bin is emptied, its files are gone from it.
+      - text: Yes, if I restart the computer.
+        why: No. Restarting won't bring the file back.
+      - text: No, it isn't there any more.
+        right: true
+        why: Once the bin is emptied, you can't get the file back from it. Maybe someone has a copy?

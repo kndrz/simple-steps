@@ -67,33 +67,33 @@ check:
       src: media/shared/explain/toolbox.svg
       alt: A blue toolbox stands on the floor with a hammer and a screwdriver in it. A person stands on one side. On the other, someone else holds out one more tool, a yellow spanner.
     answers:
-      - text: Close it. Take extensions only from the browser's own store.
+      - text: I close it. I take extensions only from the browser's own store.
         right: true
         why: A window that hurries you to install something is a warning sign. The store is the place for extensions.
       - text: I install it. The video will not play without it.
         why: That is one of the signs of a bad extension. Close the window.
-      - text: Install it, and remove it after the video.
+      - text: I install it, and remove it after the video.
         why: While it is there, it can read every page you open. Do not add it at all.
   - question: You press **Add to Chrome**. The window lists **Read and change all your data on all websites**. You cannot see why the extension needs it. What do you do?
     image:
       src: media/shared/browser/extension-sees.svg
       alt: A web page with a bank card and a password field. Next to them a large puzzle piece with an eye. Dotted lines go from the eye to the card and to the password.
     answers:
-      - text: Press **Cancel**. Nothing is added.
+      - text: I press **Cancel**. Nothing is added.
         right: true
         why: With that permission it sees everything. Some honest tools need it, but you cannot see why this one does.
-      - text: Press **Add extension**. They all ask for this.
+      - text: I press **Add extension**. They all ask for this.
         why: Not all of them. A calculator does not need it. If you cannot see why, press **Cancel**.
-      - text: Add it now and read the reviews later.
+      - text: I add it now and read the reviews later.
         why: 'Check first: who made it, what people write and what it asks for.'
   - question: Since you added an extension, adverts appear everywhere and your search page has changed. What do you do?
     answers:
-      - text: 'Remove it: puzzle button, three dots, **Remove from Chrome**.'
+      - text: 'I remove it: puzzle button, three dots, **Remove from Chrome**.'
         right: true
         why: These are signs of a bad extension. If you typed a password since, change it too.
-      - text: Add another extension that blocks the adverts.
+      - text: I add another extension that blocks the adverts.
         why: A second extension does not fix the first one. Remove the bad one.
-      - text: Open **Settings** and set the old search page back.
+      - text: I open **Settings** and set the old search page back.
         why: The extension will change it back again. Remove the extension first.
-      - text: Restart the computer. It will go away.
+      - text: I restart the computer. It will go away.
         why: A restart does not remove an extension. Remove it from the list.

@@ -18,7 +18,7 @@ check:
     answers:
       - text: Nieko nebepadarysi, jis dingo.
         why: Nedingo. Šiukšliadėžės netuštinote, todėl įrašas dar joje.
-      - text: Atveriu ištrintų įrašų šiukšliadėžę ir įrašą susigrąžinu.
+      - text: Atidarau ištrintų įrašų šiukšliadėžę ir įrašą susigrąžinu.
         right: true
         why: Kol šiukšliadėžė neištuštinta, vakarykštis įrašas ten ir guli.
       - text: Diegiu programėlę, kuri žada atkurti failus.

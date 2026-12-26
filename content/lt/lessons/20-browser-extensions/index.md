@@ -90,7 +90,7 @@ steps:
     kind: do
     open: {url: https://chromewebstore.google.com, name: Chrome internetinė parduotuvė}
     text: |
-      „Chrome“ internetinė parduotuvė atsivers naujame skirtuke. Ja naudojasi ir „Edge“. Nediekite plėtinių iš reklamų ar laiškų.
+      „Chrome“ internetinė parduotuvė atsidarys naujame skirtuke. Ja naudojasi ir „Edge“. Nediekite plėtinių iš reklamų ar laiškų.
     image:
       src: third-party/lt/20-browser-extensions/3.webp
       alt: Naršyklės adreso eilutė su adresu chromewebstore.google.com, ji apibrėžta. Po ja – „Chrome“ internetinės parduotuvės pradžios puslapis.
@@ -183,7 +183,7 @@ steps:
     image:
       src: media/shared/browser/extension-flags.svg
       alt: 'Trys ženklai: 1 – du plėtiniai beveik vienodais pavadinimais, prie antrojo klaustukas; 2 – langas su įspėjimo ženklu ir atsisiuntimo mygtuku; 3 – puslapis, uždengtas mažais raudonais langais.'
-    tip: Rašėte slaptažodį, kol naršyklėje buvo blogas plėtinys? Tą slaptažodį pakeiskite. Žr. [pamoką apie slaptažodžius](lesson:03-passwords).
+    tip: Rašėte slaptažodį, kol naršyklėje buvo blogas plėtinys? Tą slaptažodį pakeiskite. Žiūrėkite [pamoką apie slaptažodžius](lesson:03-passwords).
 ---
 Plėtinys naršyklei ką nors prideda: blokuoja reklamas, tikrina rašybą, verčia. Blogas plėtinys gali skaityti viską, ką darote internete. Ši pamoka parodo, kaip juos atskirti.
 

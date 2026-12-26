@@ -14,7 +14,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/emergency/*.svg).
 id: 60-emergency-contact
 status: published
-translatedFrom: {lang: lt, source: "b859efdd5637", practice: "fc20447c1ad1"}
+translatedFrom: {lang: lt, source: "d6f184206c7d", practice: "a594407b0ce0"}
 unverified: the phone menu names come from help pages, not from a real screen
 order: 285
 group: safe
@@ -24,6 +24,7 @@ summary: An accident, or a lost phone? Someone else will see on the locked scree
 minutes: 4
 recipe: how-to
 level: everyday
+sensitive: true
 teaches: [emergency-contact]
 skills: {emergency-contact: Add a close person to the locked screen}
 platforms: [android, iphone]

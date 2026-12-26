@@ -18,7 +18,8 @@ async function addLessons(page: Page, count: number, steps: number) {
       for (let i = 0; i < count; i++) {
         // Every step seen and ticked: a word code keeps the ticks (never the steps only opened).
         const all = Array.from({ length: steps }, (_, n) => n + 1);
-        lessons[`${100 + i}-made-up-lesson`] = { seenSteps: all, doneSteps: all, updatedAt: new Date().toISOString() };
+        // Numbers from 1000 up: the card keeps lessons by number, and the site's own lessons now pass 100.
+        lessons[`${1000 + i}-made-up-lesson`] = { seenSteps: all, doneSteps: all, updatedAt: new Date().toISOString() };
       }
       localStorage.setItem(key, JSON.stringify(state));
     },

@@ -55,7 +55,7 @@ check:
   - question: Paspaudėte laukelį. Kur atsiras raidės?
     image:
       src: media/shared/basics/type-box.svg
-      alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
+      alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsidariusi klaviatūra.
     answers:
       - text: Ten, kur mirksi brūkšnelis.
         right: true
@@ -64,7 +64,7 @@ check:
         why: Raidės atsiranda ten, kur mirksi brūkšnelis, ne kitur.
       - text: Ekrano viršuje, virš laukelio.
         why: Ne ten. Raidės atsiranda ties mirksinčiu brūkšneliu.
-  - question: Parašėte ne tą raidę. Kuris telefono klavišas ją ištrina?
+  - question: Parašėte ne tą raidę. Kuris klavišas ją ištrina?
     image:
       src: media/shared/basics/keyboard-keys.svg
       alt: 'Telefono klaviatūra, jos apačia padidinta. 1 – rodyklė aukštyn, 2 – ilgasis tarpo klavišas, 3 – rodyklė su kryželiu.'

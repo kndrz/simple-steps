@@ -38,7 +38,7 @@ explain:
   parts: [you, {show: smartphone, look: amber}, helper]
   alt: 'Iš kairės į dešinę: jūs, geltonas telefonas ir pagalbininkas.'
   lines:
-    - Tai tarsi parodyti telefono ekraną žmogui, kuris nusimano.
+    - Tai tarsi parodyti savo ekraną žmogui, kuris nusimano.
     - Jis pažiūri ir pasako, ką spausti.
     - Jis mato tik tai, ką parodote. Kartais jis suklysta.
 steps:
@@ -52,7 +52,7 @@ steps:
         - ai: |
             Spauskite **Pirkti be registracijos**.
 
-            Paskyros nereikės. Atsivers langas pristatymo adresui. Kai jį pamatysite, atsiųskite naują ekrano kopiją – pasakysiu kitą žingsnį.
+            Paskyros nereikės. Atsidarys langas pristatymo adresui. Kai jį pamatysite, atsiųskite naują ekrano kopiją – pasakysiu kitą žingsnį.
   - title: Padarykite šio ekrano kopiją
     kind: do
     away: none
@@ -74,7 +74,7 @@ steps:
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ir pasirinkite kopiją. Palaikę pirštą laukelyje, įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
-      alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
+      alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
   - title: Parodykite ją DI
     kind: do
@@ -87,14 +87,14 @@ steps:
     there: Spauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite kopiją. Palaikę pirštą laukelyje, įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
-      alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'
+      alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
   - title: Parodykite ją DI
     kind: do
     sensitive: false
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: 'Spustelėkite laukelį, įklijuokite ekrano kopiją ir parašykite: „Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.“ Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.'
+    text: 'Įklijuokite ekrano kopiją į laukelį ir parašykite: „Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.“ Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.'
     there: Paspauskite Ctrl ir V („Mac“ – Cmd ir V), parašykite klausimą (1), spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
@@ -110,7 +110,7 @@ steps:
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ir pasirinkite kopiją. Parašykite, ko norite, įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
-      alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
+      alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
     tip: 'Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.**'
   - title: Dabar – jūsų ekranas
@@ -123,14 +123,14 @@ steps:
     there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite kopiją. Parašykite, ko norite, įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
-      alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'
+      alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
     tip: 'Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.**'
   - title: Dabar – jūsų ekranas
     kind: do
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: 'Raskite ekraną, kur įstrigote, ir padarykite jo kopiją. Grįžkite į „ChatGPT“ skirtuką, įklijuokite kopiją, parašykite, ką norite padaryti, ir: „Ką spausti toliau? Sakyk po vieną žingsnį.“'
+    text: 'Raskite ekraną, kur įstrigote, ir padarykite jo kopiją. „ChatGPT“ skirtuke įklijuokite ją, parašykite, ko norite, ir: „Ką spausti toliau? Sakyk po vieną žingsnį.“'
     there: Paspauskite Ctrl ir V („Mac“ – Cmd ir V), parašykite klausimą (1), spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg

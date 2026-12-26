@@ -28,7 +28,7 @@
 # currency.
 id: 30-fake-ads
 status: published
-translatedFrom: {lang: lt, source: "1bb254569a03", practice: "2252b682a975"}
+translatedFrom: {lang: lt, source: "44dbb9b7a909", practice: "629784fcc4c7"}
 countryChecked: [step 2 tip]
 order: 30
 group: safe
@@ -91,7 +91,7 @@ steps:
   - title: What if you left your number
     kind: read
     text: |
-      End the call. They call again? End it again.
+      A “consultant” calls and pushes you to send money. End the call. They call again? End it again.
     example:
       call:
         - them: This is your investment consultant. 250 is enough to start, just read me your card number.

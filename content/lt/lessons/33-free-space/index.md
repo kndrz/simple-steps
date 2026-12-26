@@ -49,7 +49,7 @@ status: published
 order: 190
 group: device
 reviewed: 2026-12-24
-title: Atlaisvinkite vietos telefone
+title: Atlaisvinkite vietos telefono atmintyje
 summary: Telefonas rašo, kad nebėra vietos? Pažiūrėkite, kas jos užima daugiausia, ir ištrinkite didžiausius dalykus.
 minutes: 5
 recipe: how-to
@@ -57,8 +57,8 @@ level: everyday
 teaches: [free-space]
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atverkite **Nustatymai** ir paieškoje parašykite **Saugykla**.
-  - „iPhone“ telefone atverkite **Nustatymai**, **Bendrieji**, tada **„iPhone“ saugykla**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai** ir paieškoje parašykite **Saugykla**.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, **Bendrieji**, tada **„iPhone“ saugykla**.
   - Pirmiausia ištrinkite ilgus, nebereikalingus vaizdo įrašus.
   - Tada pašalinkite programėles ir žaidimus, kurių seniai neatidarėte.
   - Vietos reikia iš karto? Ištuštinkite šiukšliadėžę. Po to nieko iš jos nebesusigrąžinsite.
@@ -90,7 +90,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Atverkite **Nustatymai**. Viršuje spauskite paieškos laukelį su didinamuoju stiklu (1), parašykite **Saugykla** ir spauskite rastą eilutę **Saugykla** (2).
+      Atidarykite programėlę **Nustatymai**. Viršuje spauskite paieškos laukelį su didinamuoju stiklu (1), parašykite **Saugykla** ir spauskite rastą eilutę **Saugykla** (2).
 
       Matysite, kiek vietos užima vaizdo įrašai, nuotraukos ir programėlės.
     image:
@@ -104,12 +104,12 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Atverkite **Nustatymai**. Spauskite **Bendrieji** (1), tada **„iPhone“ saugykla** (2).
+      Atidarykite programėlę **Nustatymai**. Spauskite **Bendrieji** (1), tada **„iPhone“ saugykla** (2).
 
       Matysite, kiek vietos užima kiekviena programėlė. Jūsų vaizdo įrašai ir nuotraukos – eilutėje „Nuotraukos“.
     image:
       src: media/shared/basics/storage-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su krumpliaračiu. 2 – atsivėrusiame puslapyje apibrėžta trečioji eilutė.'
+      alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su krumpliaračiu. 2 – atsidariusiame puslapyje apibrėžta trečioji eilutė.'
       marked: [Bendrieji, „iPhone“ saugykla]
       unmarked: {Nustatymai: earlier}
     tip: Sąrašas pasirodo ne iš karto – telefonas kelias sekundes skaičiuoja.
@@ -122,15 +122,15 @@ steps:
       src: media/shared/basics/storage-videos-android.svg
       alt: 'Du „Android“ telefonai. Kairėje 1 – saugyklos sąraše apibrėžta eilutė su kino juosta ir ilgiausiu brūkšniu. Dešinėje vaizdo įrašai: 2 – pirštas ant 14:35 trukmės įrašo, 3 – šiukšliadėžė viršuje.'
       marked: [Vaizdo įrašai]
-    tip: Ištrynėte per klaidą? Šiukšliadėžėje įrašas dar lieka, jį galite susigrąžinti. Saugyklos puslapio nebematote? Vėl atverkite **Nustatymai** ir paieškoje parašykite **Saugykla**.
+    tip: Ištrynėte per klaidą? Šiukšliadėžėje įrašas dar lieka, jį galite susigrąžinti. Saugyklos puslapio nebematote? Vėl atidarykite programėlę **Nustatymai** ir paieškoje parašykite **Saugykla**.
   - title: Ištrinkite ilgus vaizdo įrašus
     kind: do
     only: [iphone]
     away: true
-    text: Programėlėje **Nuotraukos** spauskite **Kolekcijos** (1), tada **Vaizdo įrašai** (2). Atverkite ilgą, nebereikalingą įrašą, spauskite šiukšliadėžę (3) ir patvirtinkite.
+    text: Programėlėje **Nuotraukos** spauskite **Kolekcijos** (1), tada **Vaizdo įrašai** (2). Atidarykite ilgą, nebereikalingą įrašą, spauskite šiukšliadėžę (3) ir patvirtinkite.
     image:
       src: media/shared/basics/storage-videos-iphone.svg
-      alt: 'Du „iPhone“ telefonai. Kairėje nuotraukų programėlė: 1 – apačioje apibrėžtas vidurinis ženklas, 2 – apibrėžta eilutė su kino juosta. Dešinėje atvertas 14:35 trukmės įrašas: 3 – šiukšliadėžė apačioje.'
+      alt: 'Du „iPhone“ telefonai. Kairėje nuotraukų programėlė: 1 – apačioje apibrėžtas vidurinis ženklas, 2 – apibrėžta eilutė su kino juosta. Dešinėje atidarytas 14:35 trukmės įrašas: 3 – šiukšliadėžė apačioje.'
       marked: [Kolekcijos, Vaizdo įrašai]
       unmarked: {Nuotraukos: earlier}
     tip: Eilutės **Vaizdo įrašai** nematote? Skiltyje **Kolekcijos** slinkite žemyn iki dalies **Medijos tipai**. Ištrynėte per klaidą? Įrašą dar galite susigrąžinti iš albumo „Neseniai ištrinta“.
@@ -139,7 +139,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Vėl atverkite **Nustatymai** ir spauskite **Programos** (1). Sąraše atverkite programėlę ar žaidimą, kurio seniai neatidarėte. Spauskite **Pašalinti** (2) ir patvirtinkite.
+      Vėl atidarykite programėlę **Nustatymai** ir spauskite **Programos** (1). Sąraše atidarykite programėlę ar žaidimą, kurio seniai neatidarėte. Spauskite **Pašalinti** (2) ir patvirtinkite.
     image:
       src: media/shared/basics/apps-remove-android.svg
       alt: 'Du „Android“ telefonai. Kairėje 1 – nustatymuose apibrėžta eilutė su keturiais kvadratėliais. Dešinėje programėlės puslapis: 2 – apibrėžtas vidurinis mygtukas su šiukšliadėže.'
@@ -151,7 +151,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Vėl atverkite **Nustatymai**, **Bendrieji**, **„iPhone“ saugykla**. Sąraše spauskite programėlę ar žaidimą, kurio seniai neatidarėte (1). Tada spauskite **Trinti programą** (2) ir patvirtinkite.
+      Vėl atidarykite programėlę **Nustatymai**, **Bendrieji**, **„iPhone“ saugykla**. Sąraše spauskite programėlę ar žaidimą, kurio seniai neatidarėte (1). Tada spauskite **Trinti programą** (2) ir patvirtinkite.
     image:
       src: media/shared/basics/apps-remove-iphone.svg
       alt: 'Du „iPhone“ telefonai. Kairėje 1 – saugyklos sąraše apibrėžta antroji programėlė. Dešinėje jos puslapis: 2 – apibrėžta apatinė iš dviejų eilučių po programėlės dydžiu.'
@@ -162,24 +162,24 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Vietos reikia iš karto? Vėl atverkite **Nustatymai** ir **Saugykla**. Spauskite **Šiukšliadėžė** (1), tada **Išvalyti šiukšliadėžę** (2). Po to nieko iš jos nebesusigrąžinsite.
+    text: Vietos reikia iš karto? Vėl atidarykite programėlę **Nustatymai** ir **Saugykla**. Spauskite **Šiukšliadėžė** (1), tada **Išvalyti šiukšliadėžę** (2). Po to nieko iš jos nebesusigrąžinsite.
     image:
       src: media/shared/basics/storage-trash-android.svg
-      alt: 'Du „Android“ telefonai. Kairėje 1 – saugyklos sąraše apibrėžta apatinė eilutė su šiukšliadėže. Dešinėje virš pritemusio puslapio atsivėręs langas: 2 – apibrėžtas dešinysis jo mygtukas.'
+      alt: 'Du „Android“ telefonai. Kairėje 1 – saugyklos sąraše apibrėžta apatinė eilutė su šiukšliadėže. Dešinėje virš pritemusio puslapio atsidaręs langas: 2 – apibrėžtas dešinysis jo mygtukas.'
       marked: [Šiukšliadėžė, Išvalyti šiukšliadėžę]
       unmarked: {Nustatymai: earlier, Saugykla: earlier}
-    tip: 'Vietos jau užtenka? Šį žingsnį praleiskite: įrašai paprastai dings patys po 30 dienų. Atsivėrė ištrintų failų sąrašas? Pažymėkite visus ir ištrinkite. „Samsung“ telefone ši eilutė vadinasi „Šiukšlinė“.'
+    tip: 'Vietos jau užtenka? Šiukšliadėžės netuštinkite: įrašai paprastai dings patys po 30 dienų. Atsidarė ištrintų failų sąrašas? Pažymėkite visus ir ištrinkite. „Samsung“ telefone ši eilutė vadinasi „Šiukšlinė“.'
   - title: Ištuštinkite šiukšliadėžę
     kind: do
     only: [iphone]
     away: true
-    text: Vietos reikia iš karto? Atverkite **Nustatymai**, **Bendrieji**, **„iPhone“ saugykla** ir spauskite **Nuotraukos** (1). Prie „Neseniai ištrinta“ spauskite **Išvalyti** (2) ir patvirtinkite. Po to nieko iš ten nebesusigrąžinsite.
+    text: Vietos reikia iš karto? Atidarykite programėlę **Nustatymai**, **Bendrieji**, **„iPhone“ saugykla** ir spauskite **Nuotraukos** (1). Prie „Neseniai ištrinta“ spauskite **Išvalyti** (2) ir patvirtinkite. Po to nieko iš ten nebesusigrąžinsite.
     image:
       src: media/shared/basics/storage-trash-iphone.svg
       alt: 'Du „iPhone“ telefonai. Kairėje 1 – saugyklos sąraše apibrėžta pirmoji programėlė, su paveikslėlio ženklu. Dešinėje jos puslapis: 2 – apibrėžtas mažas mygtukas kortelės dešinėje.'
       marked: [Nuotraukos, Išvalyti]
       unmarked: {Nustatymai: earlier, Bendrieji: earlier, „iPhone“ saugykla: earlier}
-    tip: 'Vietos jau užtenka? Šį žingsnį praleiskite: įrašai dings patys po 30 dienų. Eilutės nėra? Albumą **Neseniai ištrinta** rasite „Nuotraukų“ skilties **Kolekcijos** apačioje.'
+    tip: 'Vietos jau užtenka? Šiukšliadėžės netuštinkite: įrašai dings patys po 30 dienų. Eilutės nėra? Albumą **Neseniai ištrinta** rasite „Nuotraukų“ skilties **Kolekcijos** apačioje.'
 ---
 Mokamos saugyklos ir „valymo“ programėlių tam nereikia: užtenka paties telefono nustatymų.
 
