@@ -35,16 +35,16 @@ const cases = [
   // An Open key, the text twice as big on a laptop (the review: 15-choose-ai/7 at 1280 × 800 → 844).
   { path: steps.find((p) => p === 'lessons/15-choose-ai/7/') ?? stepWith('data-open-first'), width: 1280, height: 800, big: true },
   { path: steps.find((p) => p === 'lessons/15-choose-ai/7/') ?? stepWith('data-open-first'), width: 1280, height: 800, big: false },
-  // A step that goes on in the opened tab on the smallest phone (06-letter-photo/2 at 320 × 568 → 596).
-  { path: steps.find((p) => p === 'lessons/06-letter-photo/2/') ?? stepWith('data-way-back="site"'), width: 320, height: 568, big: false },
+  // A step that goes on in the opened tab on the smallest phone (06-letter-photo/2 at 320 × 568 → 596 in the review; 01-email/4 since lesson 6's step went per phone).
+  { path: steps.find((p) => p === 'lessons/01-email/4/') ?? stepWith('data-way-back="site"'), width: 320, height: 568, big: false },
   // A tablet (15-choose-ai/2 at 768 × 1024 → 1000).
   { path: steps.find((p) => p === 'lessons/15-choose-ai/2/') ?? stepWith('data-open-first'), width: 768, height: 1024, big: false },
   // A small laptop and the most common one, with the text as it is and twice as big (look round 5:
   // the brief's sizes, the outside review found them missing).
   { path: steps.find((p) => p === 'lessons/15-choose-ai/7/') ?? stepWith('data-open-first'), width: 1024, height: 768, big: false },
   { path: steps.find((p) => p === 'lessons/15-choose-ai/7/') ?? stepWith('data-open-first'), width: 1024, height: 768, big: true },
-  { path: steps.find((p) => p === 'lessons/06-letter-photo/2/') ?? stepWith('data-way-back="site"'), width: 1366, height: 768, big: false },
-  { path: steps.find((p) => p === 'lessons/06-letter-photo/2/') ?? stepWith('data-way-back="site"'), width: 1366, height: 768, big: true },
+  { path: steps.find((p) => p === 'lessons/01-email/4/') ?? stepWith('data-way-back="site"'), width: 1366, height: 768, big: false },
+  { path: steps.find((p) => p === 'lessons/01-email/4/') ?? stepWith('data-way-back="site"'), width: 1366, height: 768, big: true },
 ].filter((c): c is typeof c & { path: string } => c.path !== undefined);
 
 for (const { path, width, height, big } of cases)
