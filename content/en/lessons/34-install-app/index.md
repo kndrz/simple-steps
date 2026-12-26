@@ -41,7 +41,7 @@
 id: 34-install-app
 status: published
 translatedFrom: {lang: lt, source: "f97f78e0e0bf", practice: "b28f52192a2e"}
-order: 144
+order: 135
 group: device
 reviewed: 2026-12-24
 title: Install an app

@@ -17,7 +17,7 @@ status: published
 countryChecked: [step 7 warning]
 translatedFrom: {lang: lt, source: "c7967255eb3b", practice: "82f612e69d62"}
 unverified: the phone words come from help pages, not from a real screen
-order: 135
+order: 126
 group: device
 reviewed: 2026-12-25
 title: Move to a new phone

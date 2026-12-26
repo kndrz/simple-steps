@@ -9,7 +9,7 @@
 # media/shared/basics/photo-zoom.svg).
 id: 68-magnifier
 status: published
-order: 123
+order: 114
 group: device
 reviewed: 2026-12-25
 title: Perskaitykite smulkų šriftą telefonu

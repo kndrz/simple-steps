@@ -19,7 +19,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/restart/*.svg).
 id: 56-restart-phone
 status: published
-order: 114
+order: 105
 group: device
 reviewed: 2026-12-25
 title: Telefonas užstrigo? Paleiskite jį iš naujo

@@ -14,7 +14,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/basics/alarm-*.svg).
 id: 45-set-alarm
 status: published
-order: 102
+order: 93
 group: device
 reviewed: 2026-12-24
 translatedFrom: {lang: lt, source: "07fd51e25daa", practice: "ba6622c7bd05"}

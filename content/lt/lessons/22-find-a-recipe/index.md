@@ -21,7 +21,7 @@
 # results-phone.svg (reklamos žyma ir rezultatas po ja).
 id: 22-find-a-recipe
 status: published
-order: 150
+order: 144
 group: internet
 reviewed: 2026-12-24
 title: Raskite receptą internete

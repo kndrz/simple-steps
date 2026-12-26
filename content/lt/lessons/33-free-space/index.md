@@ -46,7 +46,7 @@
 # Visi paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/).
 id: 33-free-space
 status: published
-order: 120
+order: 111
 group: device
 reviewed: 2026-12-24
 title: Atlaisvinkite vietos telefono atmintyje

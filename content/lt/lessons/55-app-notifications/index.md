@@ -12,7 +12,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/notifications/*.svg).
 id: 55-app-notifications
 status: published
-order: 111
+order: 102
 group: device
 reviewed: 2026-12-25
 title: Išjunkite įkyrius programėlės pranešimus

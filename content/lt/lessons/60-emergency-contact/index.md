@@ -20,7 +20,7 @@
 id: 60-emergency-contact
 status: published
 unverified: "Visi lietuviški žodžiai sutikrinti su oficialiais „Apple“, „Samsung“ ir „Google“ pagalbos puslapiais lietuviškai (2026-12-25), bet nuo tikro ekrano dar neperskaityti"
-order: 126
+order: 117
 group: safe
 reviewed: 2026-12-25
 title: Artimojo numeris užrakintame ekrane

@@ -19,7 +19,7 @@
 id: 53-find-download
 status: published
 unverified: "„iPhone“ ir „Samsung“ žodžiai sutikrinti su jų pagalbos puslapiais lietuviškai (2026-12-25); „Files by Google“ – tik „Kategorijos“, o „Failai“ ir „Atsisiuntimai“ dar nepatvirtinti; nuo tikro ekrano niekas neperskaitė"
-order: 156
+order: 150
 group: device
 reviewed: 2026-12-25
 title: Raskite atsisiųstą failą

@@ -12,7 +12,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/basics/battery-*.svg).
 id: 46-battery-saver
 status: published
-order: 108
+order: 99
 group: device
 reviewed: 2026-12-24
 translatedFrom: {lang: lt, source: "70293d38d93b", practice: "d4234784e797"}

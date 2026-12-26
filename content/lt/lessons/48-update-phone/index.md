@@ -13,7 +13,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/update/*.svg).
 id: 48-update-phone
 status: published
-order: 117
+order: 108
 group: device
 reviewed: 2026-12-24
 title: Atnaujinkite telefoną
