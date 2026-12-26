@@ -52,6 +52,7 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Iškelti programą | Offload App | Storage › app page | StorageSettings.bundle | high |
 | Pašalinti programą | Remove App | Home Screen, hold an icon | SpringBoardHome | high |
 | Ekranas ir šviesumas | Display & Brightness | Settings | (see lesson 27) | high |
+| Automatinis užrakinimas | Auto-Lock | Settings › Display & Brightness (lesson 91) | DisplayAndBrightnessSettings.framework · AUTOLOCK; the last choice Niekada (Never) · NEVER | high |
 | Teksto dydis | Text Size | Display & Brightness | (see lesson 27) | high |
 | Prieinamumas | Accessibility | Settings | (see lesson 27) | high |
 | Ekranas ir teksto dydis | Display & Text Size | Accessibility | (see lesson 27) | high |
@@ -98,6 +99,8 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 |---|---|---|---|---|
 | Nustatymai | Settings | app name | AOSP `settings_label` | high |
 | Ekranas | Display | Settings | AOSP `display_settings` | high |
+| Ekranas ir palietimas › Ekrano skirtasis laikas | Display & touch › Screen timeout | Pixel settings (lesson 91) | [Pixel help 2818748](https://support.google.com/pixelphone/answer/2818748?hl=lt) (the same page also says „Ekranas ir palietimo funkcija“, so lesson 91 searches for „skirtasis“) | medium |
+| Žiūrėjimas į ekraną | Screen attention | Pixel › Screen timeout (lesson 91 tip) | [Pixel help 2818748](https://support.google.com/pixelphone/answer/2818748?hl=lt) | high |
 | Šrifto dydis | Font size | Settings › Display | AOSP `title_font_size`; [help 11183305](https://support.google.com/accessibility/android/answer/11183305?hl=lt) | high |
 | Saugykla | Storage | Settings | AOSP `storage_settings`; [help 7431795](https://support.google.com/android/answer/7431795?hl=lt) | high |
 | Vaizdo įrašai | Videos | Settings › Storage | AOSP `storage_videos` | high |
@@ -222,6 +225,7 @@ row.
 | Samsung Contacts: the save key ("Įrašyti" or "Išsaugoti"?) | Samsung | No Lithuanian Samsung page shows adding a contact (searched 2026-12-25). A reviewer recalls "Įrašyti" (low). |
 | Samsung's quick-panel tile for power saving | Samsung | The setting is "Energijos taupymas"; no page names the tile itself. |
 | Flashlight tile on a Pixel ("Žibintuvėlis"?) | Pixel | Not looked up in AOSP SystemUI yet. Samsung's word is checked. |
+| Samsung: the screen timeout line („Ekrano skirtasis laikas“?) | Samsung | No Lithuanian Samsung page on it (searched 2026-12-26). Lesson 91 finds it with the Settings search for „skirtasis“. |
 | iPhone Maps start-route button ("Pradėti" or "Pirmyn") | iPhone | Apple's lt guide text says "Pradėti", and its picture description says "Pirmyn". |
 | Password dialog's join key when joining Wi-Fi | iPhone | Not found in lt (en: Join). |
 | Play Store: the subscriptions line after „Mokėjimai ir prenumeratos“ („Prenumeratos“?) | Android | Google's lt help names only the menu line before it (searched 2026-12-25). Lesson 90 names it in quotes. |
