@@ -590,6 +590,41 @@
   display: inline-block;
   padding-block: 0.5rem;
 }
+/* Find a lesson: the search box above the list (src/components/LessonSearch.astro). */
+.lesson-search {
+  max-width: 34rem;
+  margin: var(--s-5) 0 0;
+}
+.lesson-search label {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.lesson-search input[type='search'] {
+  display: block;
+  width: 100%;
+  min-height: var(--target);
+  margin-top: var(--s-2);
+  padding: var(--s-2) var(--s-4);
+  border: var(--bw) solid var(--key-line);
+  border-radius: var(--r-2);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-read);
+}
+.lesson-search input[type='search']::-webkit-search-cancel-button {
+  /* The browser's own small clear cross is under the 48px rule; Delete or Esc empties the box. */
+  appearance: none;
+}
+.lesson-search [role='status'] {
+  /* Always in the page (a live region that appears late is often not read out); empty, it takes no room. */
+  min-height: 0;
+  margin: var(--s-2) 0 0;
+}
+.lesson-search [data-search-none] {
+  margin: var(--s-3) 0 0;
+}
 /* Jump to a group: small keys under the intro. */
 .group-jump ul {
   display: flex;
@@ -636,6 +671,24 @@
   box-shadow: 0 var(--edge) 0 var(--key-line);
   background: var(--card);
 }
+/* A list of lessons is long (about 30,000 px on a phone): the cards out of sight are laid out and
+   painted only when they come near, so the first screen shows sooner on a slow phone. The
+   estimated height is near a card's usual one, and `auto` keeps the real one once seen, so the
+   scrollbar barely moves; jumping to a card (#lesson-…) and find in page work as before. */
+.lesson-list .lesson-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 18rem;
+}
+@media (min-width: 48rem) {
+  .lesson-list .lesson-card {
+    contain-intrinsic-size: auto 12rem;
+  }
+}
+/* Opened at a card (#lesson-…, src/scripts/lessons.ts): every card at its real height, so the ones
+   above it do not move it once drawn. */
+.is-whole .lesson-list .lesson-card {
+  content-visibility: visible;
+}
 .lesson-card:hover {
   background: var(--sunken);
 }
@@ -665,6 +718,17 @@
 .lesson-card h3 a:focus-visible::after {
   outline: 0.2rem solid var(--focus);
   outline-offset: 0.4rem;
+}
+/* A list's card skips its painting while out of sight (content-visibility, above), and that clips
+   whatever its children draw outside it: the ring around the card would vanish. In a list the card
+   draws the ring itself; an element's own outline is not clipped by its own containment. */
+.lesson-list .lesson-card:has(> :is(h2, h3) a:focus-visible) {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.4rem;
+}
+/* Only where the card draws it (a browser with :has()): an older one keeps the link's own ring. */
+.lesson-list .lesson-card:has(> :is(h2, h3) a:focus-visible) :is(h2, h3) a:focus-visible::after {
+  outline: none;
 }
 .lesson-card p {
   margin: 0 0 var(--s-2);
@@ -805,6 +869,10 @@
 }
 .cover-steps h2 {
   margin-top: var(--s-5);
+}
+/* "Not checked on a real screen yet": after the list of steps (LessonCover.astro). */
+.cover-unverified {
+  margin-top: var(--s-4);
 }
 /* Wide screens: the title across the top, the short version and the key left, the list of steps
    right, beside them, so a laptop's first screen holds the whole lesson at a glance and no half

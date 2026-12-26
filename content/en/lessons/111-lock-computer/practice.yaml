@@ -1,0 +1,30 @@
+# Check yourself for lesson 111 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: At work, you go to a colleague's office. Your bank's website is open on the computer. What do you do?
+    answers:
+      - text: I lock the computer.
+        right: true
+        why: Nobody sees the bank's website, and you continue when you're back.
+      - text: I cover the screen with paper.
+        why: Paper is easy to lift. Lock the computer.
+      - text: I ask a colleague to keep an eye on it.
+        why: No need. Locking takes a second.
+  - question: You locked the computer and came back. What happened to the open windows?
+    answers:
+      - text: They're still there.
+        right: true
+        why: Locking only hides the screen.
+      - text: They closed.
+        why: No. They only close when you turn the computer off.
+      - text: Unsaved text is gone.
+        why: No. Everything stays as you left it.
+  - question: You pressed the Windows key, let go, then pressed L. Nothing happened. Why?
+    answers:
+      - text: The keys have to be pressed together.
+        right: true
+        why: Hold down the Windows key, then press L.
+      - text: This computer can't lock.
+        why: It can. The keys weren't pressed together.
+      - text: The computer needs a restart.
+        why: No need. Press the keys together.

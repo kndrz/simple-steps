@@ -1,0 +1,31 @@
+# Check yourself for lesson 103 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:. The questions are shared by all computers, so the right
+# answer's why also gives the Mac's keys.
+check:
+  - question: You were reading an article and closed its tab by mistake. What do you do?
+    answers:
+      - text: I press Ctrl, Shift and T.
+        right: true
+        why: The article comes back in its tab. On a Mac, Cmd, Shift and T.
+      - text: I press the Back arrow until it's back.
+        why: It goes back a page in that tab; the closed tab won't come back.
+      - text: I close the browser and open it again.
+        why: That won't bring the closed tab back. Press Ctrl, Shift and T.
+  - question: You closed three tabs one after another, and you need the first. What do you do?
+    answers:
+      - text: I press the keys once.
+        why: Only the last one you closed comes back. Press them twice more.
+      - text: I press the keys three times.
+        right: true
+        why: Each press brings back one more, starting with the last one you closed.
+      - text: It can't be brought back now.
+        why: It can. Each press brings back one more tab.
+  - question: Yesterday you closed a page with a recipe. Can you still find it?
+    answers:
+      - text: No, it's gone for good.
+        why: No. The pages you visited stay in the browser's history.
+      - text: Only if I saved it.
+        why: No need. The browser remembers the pages you visited by itself.
+      - text: Yes, in the browser's history.
+        right: true
+        why: That's where recently visited pages are. In Chrome, the three dots, then History.

@@ -1,0 +1,30 @@
+# Check yourself for lesson 127 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're writing to a friend and need @ in their address. What do you press?
+    answers:
+      - text: I hold Shift and press 2.
+        right: true
+        why: That types the top sign of the 2 key.
+      - text: I look for a separate key with only @.
+        why: There isn't one. @ is on the 2 key, at the top.
+      - text: I type the word “at” instead of the sign.
+        why: An address with the word won't work. Hold Shift and press 2.
+  - question: You pressed Shift and 2, and a letter appeared instead. Why?
+    answers:
+      - text: The keyboard is in your language.
+        right: true
+        why: Then the number row types letters. Hold the right Alt too.
+      - text: The 2 key is broken and must be replaced.
+        why: No. The keyboard types in your language; hold the right Alt too.
+      - text: The computer needs new updates.
+        why: No need. It's just your language's keyboard.
+  - question: You need the # sign, printed at the top of the 3 key. How do you type it?
+    answers:
+      - text: I hold Shift and press 3.
+        right: true
+        why: Just like @, the top sign comes with Shift (on your language's layout, the right Alt too).
+      - text: I press 3 twice in a row.
+        why: You'd get 33. Hold Shift and press 3.
+      - text: I press 3 and hold until the sign appears.
+        why: You'd get a lot of threes. Hold Shift and press 3.

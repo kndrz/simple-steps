@@ -10,6 +10,7 @@
  *                                            (src/lib/progress/devices.ts)
  *   [data-lesson-link]                       the lesson's address
  *   [data-done], [data-next], [data-go]      the states it shows: done, next for you, continue
+ *   data-search                              the words the search box looks in (src/scripts/lesson-search.ts)
  */
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
 import CircleCheck from '@lucide/astro/icons/circle-check';
@@ -41,6 +42,12 @@ const variants = variantsOf(l.data);
 // Steps on the card: the device's own when every device has the same number, else left out.
 const counts = new Set(Object.values(variants ?? {}).map((list) => list.length));
 const steps = variants ? (counts.size === 1 ? [...counts][0] : undefined) : l.data.steps.length;
+// The words the search box on the list looks in (src/scripts/lesson-search.ts): title, summary and
+// the short version, without Markdown marks.
+const search = [l.data.title, l.data.summary, ...l.data.short]
+  .map((x) => fill(x, l.lang, l.source))
+  .join(' ')
+  .replace(/[*_`]/g, '');
 ---
 <li
   class="lesson-card"
@@ -50,6 +57,7 @@ const steps = variants ? (counts.size === 1 ? [...counts][0] : undefined) : l.da
   data-steps={l.data.steps.length}
   data-draft={l.data.draft ? '' : undefined}
   data-variants={variants ? JSON.stringify(variants) : undefined}
+  data-search={search}
 >
   <h3>
     <a href={href} data-lesson-link>{fill(l.data.title, l.lang, l.source)}</a>

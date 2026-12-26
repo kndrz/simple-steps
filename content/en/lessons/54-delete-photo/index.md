@@ -16,7 +16,7 @@ status: published
 order: 117
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "a86764e9f4cb", practice: "0361d4b559f4"}
+translatedFrom: {lang: lt, source: "c7dee8462545", practice: "0361d4b559f4"}
 title: Delete a photo and get it back
 summary: You delete a photo you don't need in a few presses. Deleted the wrong one? For 30 days you can still bring it back.
 minutes: 4
@@ -30,7 +30,7 @@ short:
   - A deleted photo stays in the trash for 30 days. During that time you can bring it back.
   - On an Android phone, in Google Photos, hold your finger on the photo and press **Trash** at the bottom.
   - On an iPhone, open the photo in the **Photos** app and press the trash sign.
-  - 'To bring it back: **Collections**, the trash (on an iPhone, **Recently Deleted**), the photo, then **Restore** (**Recover** on an iPhone).'
+  - 'Bring it back: press **Collections**, the trash (on an iPhone, **Recently Deleted**), the photo, then **Restore** (**Recover** on an iPhone).'
 steps:
   - title: What it's for
     kind: read
@@ -62,7 +62,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: First take a photo of something you don't need, for example a table. Open **Photos**, then that photo. At the bottom right, press the trash sign (1), then the red button (2).
+    text: First take a photo of something you don't need, for example a table. Open **Photos**, then that photo. At the bottom right, press the trash sign (1), then the red button that deletes it (2).
     image:
       src: media/shared/deletephoto/deletephoto-delete-iphone.svg
       alt: 'Two iPhone screens with a photo open. 1, the trash sign at the bottom right, ringed. 2, in the box that pops up, the button with red words, ringed.'

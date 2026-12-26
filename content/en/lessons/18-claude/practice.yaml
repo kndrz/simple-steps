@@ -10,7 +10,7 @@ check:
         why: AI explains it in plain words.
       - text: I press it and see what happens.
         why: You might switch on or order something by accident. Ask AI first.
-      - text: I close Claude, it is too hard.
+      - text: I close Claude. It is too hard.
         why: No need. AI explains every button.
   - question: Claude asks for a phone number for a code. Whose number do you type?
     answers:
@@ -25,8 +25,8 @@ check:
     answers:
       - text: I don't press it. I check the parcel on the company's website.
         right: true
-        why: Scammers often send messages like this. The company's website or app tells you if a parcel really waits.
-      - text: I press the link and pay, it is only a small fee.
+        why: Scammers often send messages like this. The company's website or app tells you if a parcel is really waiting.
+      - text: I press the link and pay. It is only a small fee.
         why: This is how scammers get card details. Check on the company's website first.
       - text: I delete the message without reading it.
         why: The parcel may be real. Check it on the company's website.

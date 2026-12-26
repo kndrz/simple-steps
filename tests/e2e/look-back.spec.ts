@@ -85,6 +85,8 @@ test('a day, a week and a month after a lesson: one plain link on home, My progr
   const way = page.locator('[data-look-back-way]:visible');
   await expect(way).toHaveCount(1);
   await expect(way).toHaveAttribute('data-look-back-way', 'home');
+  // Back in the keys' bar goes there too, not to the lesson's last step (review of PR 292).
+  await expect(page.locator('[data-check-back]')).toHaveAttribute('href', (await way.locator('a').getAttribute('href'))!);
   expect((await storedProgress(page)).lessons[guide]?.lookBack).toEqual({ count: 1, at: expect.any(String) });
   await way.locator('a').click();
   await expect(page.locator('[data-home]')).toBeVisible();

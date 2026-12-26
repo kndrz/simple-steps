@@ -28,7 +28,7 @@ check:
       - text: I wait until it finishes.
         right: true
         why: A restart is a normal part of installing. The phone turns on by itself.
-      - text: I hold the power key until it goes off.
+      - text: I hold the power button until it goes off.
         why: Stopping an install halfway can damage the phone. Wait.
       - text: I take the phone in for repair.
         why: Nothing is broken. It can take up to an hour.
