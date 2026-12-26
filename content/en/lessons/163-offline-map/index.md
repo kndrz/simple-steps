@@ -8,7 +8,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/maps/map-*.svg).
 id: 163-offline-map
 status: published
-translatedFrom: {lang: lt, source: "d5c58ec12f5c", practice: "1642a09c7a19"}
+translatedFrom: {lang: lt, source: "3f96af9b0b43", practice: "cf2b522991b0"}
 order: 403
 group: device
 reviewed: 2026-12-26
@@ -30,25 +30,27 @@ steps:
   - title: Find offline maps
     kind: do
     away: true
-    text: Connect to Wi-Fi and open Google Maps. At the top right, press your profile picture (1), then “Offline maps” (2).
+    text: Connect to Wi-Fi and open Google Maps (on an iPhone, install it from the App Store first). At the top right, press your profile picture (1), then **Offline maps** (2).
     image:
       src: media/shared/maps/map-open.svg
       alt: 'Two phones. 1, on the map, at the end of the search bar, the round profile picture is outlined. 2, in the menu, the line with a crossed-out cloud is outlined.'
-    tip: No maps app? Install Google Maps from the Play Store or the App Store.
+      marked: [Offline maps]
   - title: Choose the area
     kind: do
     away: true
-    text: Press “Select your own map” (1). Move and shrink the map with your fingers until the whole trip fits in the blue frame (2).
+    text: Press **Select your own map** (1). Move the map and pinch it with two fingers until the whole trip fits in the blue frame (2).
     image:
       src: media/shared/maps/map-select.svg
       alt: 'Two phones. 1, at the top, the blue line with a map sign is outlined. 2, on the map, the blue frame is outlined.'
+      marked: [Select your own map]
   - title: Download it
     kind: do
     away: true
-    text: Press “Download” (1) and wait. When it’s done, the area shows in the list (2).
+    text: Press **Download** (1) and wait. When it’s done, the area shows in the list (2).
     image:
       src: media/shared/maps/map-download.svg
       alt: 'Two phones. 1, at the bottom, the blue button is outlined. 2, in the list, the new area with a green tick is outlined.'
+      marked: [Download]
     tip: Little space on the phone? Choose a smaller area, a city rather than a whole country.
 ---
 Offline, use the app as usual. Driving directions work if the whole route is in the downloaded area; walking and transit directions don’t. The map goes out of date after a while, so update it before your next trip.

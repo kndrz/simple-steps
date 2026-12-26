@@ -27,4 +27,4 @@ check:
         right: true
         why: Then the whole city fits in the frame.
       - text: I download twice, one half each time.
-        why: That works too, but shrinking the map is simpler.
+        why: Possible, but it takes twice as long. Shrinking the map is simpler.

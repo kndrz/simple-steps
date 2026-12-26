@@ -30,25 +30,27 @@ steps:
   - title: Raskite atsisiųstus žemėlapius
     kind: do
     away: true
-    text: Prisijunkite prie „Wi-Fi“ ir atidarykite „Google“ žemėlapius. Dešinėje viršuje paspauskite profilio nuotrauką (1), tada „Neprisijungus pasiekiami žemėlapiai“ (2).
+    text: Prisijunkite prie „Wi-Fi“ ir atidarykite „Google“ žemėlapius („iPhone“ – pirma įdiekite juos iš „App Store“). Dešinėje viršuje paspauskite profilio nuotrauką (1), tada **Neprisijungus pasiekiami žemėlapiai** (2).
     image:
       src: media/shared/maps/map-open.svg
       alt: 'Du telefonai. 1 – žemėlapyje, paieškos juostos gale, apibrėžta apvali profilio nuotrauka. 2 – meniu apibrėžta eilutė su perbrauktu debesėliu.'
-    tip: Žemėlapių programėlės nėra? Įdiekite „Google“ žemėlapius iš „Play“ parduotuvės ar „App Store“.
+      marked: [Neprisijungus pasiekiami žemėlapiai]
   - title: Pasirinkite sritį
     kind: do
     away: true
-    text: Paspauskite „Pasirinkite savo žemėlapį“ (1). Pirštais pastumkite ir sumažinkite žemėlapį, kad visa kelionės vieta tilptų mėlyname rėmelyje (2).
+    text: Paspauskite **Pasirinkite savo žemėlapį** (1). Pastumkite žemėlapį ir suimkite jį dviem pirštais, kad visa kelionės vieta tilptų mėlyname rėmelyje (2).
     image:
       src: media/shared/maps/map-select.svg
       alt: 'Du telefonai. 1 – viršuje apibrėžta mėlyna eilutė su žemėlapio ženklu. 2 – žemėlapyje apibrėžtas mėlynas rėmelis.'
+      marked: [Pasirinkite savo žemėlapį]
   - title: Atsisiųskite
     kind: do
     away: true
-    text: Paspauskite „Atsisiųsti“ (1) ir palaukite. Kai baigs, sritis atsiras sąraše (2).
+    text: Paspauskite **Atsisiųsti** (1) ir palaukite. Kai baigs, sritis atsiras sąraše (2).
     image:
       src: media/shared/maps/map-download.svg
       alt: 'Du telefonai. 1 – apačioje apibrėžtas mėlynas mygtukas. 2 – sąraše apibrėžta nauja sritis su žalia varnele.'
+      marked: [Atsisiųsti]
     tip: Telefone mažai vietos? Rinkitės mažesnę sritį – miestą, ne visą šalį.
 ---
 Be interneto programėlę naudokite kaip įprasta. Vairavimo nuorodos veiks, jei visas kelias yra atsisiųstoje srityje; ėjimo ir viešojo transporto nuorodos – ne. Žemėlapis po kurio laiko pasensta, tad prieš kitą kelionę jį atnaujinkite.
