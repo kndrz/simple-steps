@@ -1,0 +1,30 @@
+# Check yourself for lesson 141 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're looking for a recipe, and suddenly the whole screen is red, wailing, showing a “Microsoft” number. What do you do?
+    answers:
+      - text: I close the browser.
+        right: true
+        why: It's a scam. Closing it ends the page and the siren.
+      - text: I call the number; maybe it really is a virus.
+        why: Scammers answer. Real warnings show no number.
+      - text: I mute the sound and keep reading what it says.
+        why: The page will try to convince you. Just close the browser.
+  - question: You called, and a “technician” asks you to install a program so they can fix your computer. What do you do?
+    answers:
+      - text: I hang up and install nothing.
+        right: true
+        why: That program would let the scammer control your computer.
+      - text: I install it; they're from Microsoft.
+        why: Microsoft doesn't call like this. Hang up.
+      - text: I install it but watch what they do.
+        why: In seconds they can reach your bank. Don't install it.
+  - question: A scammer has already been connected to your computer. What do you do first?
+    answers:
+      - text: I turn off the internet and call my bank.
+        right: true
+        why: Use the number on your card. The bank can stop payments.
+      - text: I wait to see if anything happens.
+        why: It may be too late. Call the bank right away.
+      - text: I write to the scammer and ask for the money back.
+        why: They won't answer. Call your bank.

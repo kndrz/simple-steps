@@ -27,10 +27,10 @@ check:
         why: An ad is often higher up. Look at the maker, not the place in the list.
   - question: A friend sent a message with a link, “Download this app.” How will you install it?
     answers:
-      - text: I do not press the link. I find the name of the app in the store.
+      - text: I don't press it. I look for the app in the store.
         right: true
         why: In the store you see the maker and the ratings. A link may lead somewhere else.
-      - text: I press the link and install what it offers.
+      - text: 'I press the link: my friend would not send anything bad.'
         why: That way you do not see who made the app. The store shows it.
       - text: I ask my friend to send the app by email.
         why: Apps are not sent like that. They come from the store.
