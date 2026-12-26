@@ -88,6 +88,7 @@ steps:
     kind: do
     away: true
     onPhone: true
+    sensitive: false
     text: |
       Telefone surinkite numerį nuo banko kortelės. Spauskite **Kurti naują kontaktą** (1) („iPhone“ – **Įtraukti numerį**, tada **Sukurti naują adresatą**). Įrašykite vardą „Mano bankas“ ir spauskite **Išsaugoti** („iPhone“ – **Atlikta**).
 
