@@ -13,7 +13,7 @@ check:
         why: Laukti nereikia. Įsijunkite žibintuvėlį telefone.
   - question: Įjungėte žibintuvėlį, o dabar jo nebereikia. Kaip jį išjungti?
     answers:
-      - text: Išjungiu visą telefoną.
+      - text: Išjungiu ir vėl įjungiu visą telefoną.
         why: To nereikia. Užtenka paspausti tą patį ženklą.
       - text: Dar kartą paspaudžiu žibintuvėlio ženklą.
         right: true
