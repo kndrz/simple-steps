@@ -68,7 +68,7 @@ steps:
   - title: Patikrinkite ir patvirtinkite
     kind: do
     away: true
-    text: Tvirtinkite tik ką tik patys pradėtą mokėjimą. Paspauskite mėlyną mygtuką apačioje. Patikrinkite sąskaitos numerį ir sumą, tada vėl paspauskite mygtuką (1) ir patvirtinkite. Atsiras žalia varnelė ir kvitas (2).
+    text: Tvirtinkite tik ką tik patys pradėtą mokėjimą. Spauskite mėlyną mygtuką apačioje. Patikrinkite sąskaitą ir sumą, vėl spauskite mygtuką (1) ir patvirtinkite. Atsiras žalia varnelė ir kvitas (2).
     image:
       src: media/shared/bill/bill-confirm.svg
       alt: 'Du telefonai. 1 – mokėjimo santraukoje apibrėžtas mėlynas mygtukas apačioje. 2 – kitame ekrane po žalia varnele apibrėžtas mygtukas su dokumento ženklu.'
