@@ -17,7 +17,7 @@
 # and the display page with the line under the brightness slider; a list of times with a tick beside 5; for
 # question 2, the same display page with a grey line and 30, and a yellow battery.
 id: 91-screen-timeout
-translatedFrom: {lang: lt, source: "bb6b65b13a27", practice: "83183b9c6b4f"}
+translatedFrom: {lang: lt, source: "323be7fa1639", practice: "83183b9c6b4f"}
 status: published
 order: 323
 group: device
@@ -92,4 +92,4 @@ steps:
       alt: 'An iPhone screen with a list of times: 30, 1, 2, 3, 4, 5, and a last line without a number. 1: the line with the number 5 and a blue tick is outlined.'
     tip: The screen still goes dark after 30 seconds? Low Power Mode is on. While it is on, you can't choose more.
 ---
-Reading for a long time? Touch the screen now and then: the time starts again. When you're done, lock the phone with the side button.
+Reading for a long time? Touch the screen now and then: the time starts again. When you're done, lock the phone with the side button. A locked phone is only safe if unlocking it needs a PIN (lesson 49).

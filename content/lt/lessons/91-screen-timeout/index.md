@@ -23,7 +23,7 @@ order: 323
 group: device
 reviewed: 2026-12-26
 unverified: "„Android“ eilutės vardas – iš „Pixel“ pagalbos; „Samsung“ telefone jo niekas nepatikrino"
-title: Neleiskite ekranui užgesti, kol skaitote
+title: Palikite ekraną įjungtą, kol skaitote
 summary: Ekranas užgęsta, kol dar skaitote receptą ar laišką? Nustatymuose pailginkite laiką – tai užtruks minutę.
 minutes: 2
 recipe: how-to
@@ -92,4 +92,4 @@ steps:
       alt: '„iPhone“ ekranas su laikų sąrašu: 30, 1, 2, 3, 4, 5 ir paskutinė eilutė be skaičiaus. 1 – apibrėžta eilutė su skaičiumi 5 ir mėlyna varnele.'
     tip: Ekranas vis tiek užgęsta po 30 sekundžių? Įjungtas energijos taupymo režimas – kol jis veikia, ilgiau nustatyti negalima.
 ---
-Skaitote ilgai? Kartais palieskite ekraną – laikas skaičiuojamas iš naujo. Baigę telefoną užrakinkite šoniniu mygtuku.
+Skaitote ilgai? Kartais palieskite ekraną – laikas skaičiuojamas iš naujo. Baigę telefoną užrakinkite šoniniu mygtuku. Užrakintas telefonas saugus tik tada, kai atrakinti reikia PIN kodo (49 pamoka).
