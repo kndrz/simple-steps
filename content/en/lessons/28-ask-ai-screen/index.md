@@ -15,7 +15,7 @@
 # Translating: write the names in bold as your language's phones and chatgpt.com show them.
 id: 28-ask-ai-screen
 status: published
-translatedFrom: {lang: lt, source: "d4260b6dd344", practice: "7aeb4232ff5c"}
+translatedFrom: {lang: lt, source: "68b640fff9b7", practice: "7aeb4232ff5c"}
 order: 28
 group: ai
 reviewed: 2026-12-24
@@ -101,7 +101,7 @@ steps:
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send button with an arrow (2).'
-    tip: 'Asked to sign in? A free account works. The lesson “A ChatGPT account and a question by voice” shows how to make one.'
+    tip: 'Asked to sign in? A free account works. The lesson “Start with ChatGPT” shows how to make one.'
   - title: Now, a screen of yours
     kind: do
     only: [android]

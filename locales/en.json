@@ -153,7 +153,7 @@
       "pick": "Choose the screenshot",
       "pickFile": "Or choose a file",
       "again": "Choose another",
-      "paste": "On a computer, hold Ctrl and press V (on a Mac, Cmd and V).",
+      "paste": "On a computer, press Ctrl and V (on a Mac, Cmd and V).",
       "done": "Here is your screenshot.",
       "alt": "Your screenshot",
       "wrong": "That is not a picture. Take a screenshot first, then try again.",

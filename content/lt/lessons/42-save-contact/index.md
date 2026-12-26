@@ -49,7 +49,7 @@ steps:
       Tokio skambučio nėra? Grįžkite prie šios pamokos, kai paskambins nepažįstamas numeris.
     image:
       src: media/shared/basics/contact-new-android.svg
-      alt: 'Du „Android“ telefonai. 1 – skambučių sąraše apibrėžtas viršutinis skambutis. 2 – po juo atsivėrusiame meniu apibrėžta eilutė su žmogumi ir pliusu.'
+      alt: 'Du „Android“ telefonai. 1 – skambučių sąraše apibrėžtas viršutinis skambutis. 2 – po juo atsidariusiame meniu apibrėžta eilutė su žmogumi ir pliusu.'
       marked: [Kurti naują kontaktą]
       unmarked: {Telefonas: earlier}
     tip: Telefone kiti žodžiai? Ieškokite žmogaus su pliusu.
@@ -63,7 +63,7 @@ steps:
       Tokio skambučio nėra? Grįžkite prie šios pamokos, kai paskambins nepažįstamas numeris.
     image:
       src: media/shared/basics/contact-new-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – skambučių sąraše apibrėžtas raidės i ženklas apskritime šalia viršutinio numerio. 2 – atsivėrusiame puslapyje apibrėžta pirmoji eilutė.'
+      alt: 'Du „iPhone“ telefonai. 1 – skambučių sąraše apibrėžtas raidės i ženklas apskritime šalia viršutinio numerio. 2 – atsidariusiame puslapyje apibrėžta pirmoji eilutė.'
       marked: [Sukurti naują adresatą]
       unmarked: {Telefonas: earlier}
   - title: Įrašykite vardą

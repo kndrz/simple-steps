@@ -81,14 +81,14 @@ steps:
     open: {url: https://copilot.com, name: Copilot}
     sensitive: true
     text: |
-      Atsivers puslapis „Sign into Copilot“. Mokėti nereikia, tinka „Google“ ar „Microsoft“ paskyra.
+      Atsidarys puslapis „Sign into Copilot“. Mokėti nereikia, tinka „Google“ ar „Microsoft“ paskyra.
     there: Ten spauskite apvalų mygtuką viršuje dešinėje, tada **Tęsti naudojant Google**.
     image:
       src: third-party/lt/19-copilot/2.webp
       alt: „Microsoft“ puslapis „Prisijungti“ su laukeliu el. pašto adresui. Rodyklė rodo į apibrėžtą mygtuką „Tęsti naudojant Google“ apačioje.
       marked: [Tęsti naudojant Google]
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
-    tip: 'Mygtuko „Download the app“ nespauskite: programėlės nereikia. „Google“ paskyros neturite? Įrašykite el. paštą ir spauskite **Tolyn**. Jokios paskyros nėra? Spauskite **Susikurkite!** ir sekite „Microsoft“ nurodymus – tai nemokama. Pokalbis atsivėrė iš karto? Klausti galite ir neprisijungę, tik niekas neišsaugoma.'
+    tip: 'Mygtuko „Download the app“ nespauskite: programėlės nereikia. „Google“ paskyros neturite? Įrašykite el. paštą ir spauskite **Tolyn**. Jokios paskyros nėra? Spauskite **Susikurkite!** ir sekite „Microsoft“ nurodymus – tai nemokama. Pokalbis atsidarė iš karto? Klausti galite ir neprisijungę, tik niekas neišsaugoma.'
   - title: Paklauskite „Copilot“
     kind: do
     open: {url: https://copilot.com, name: Copilot}

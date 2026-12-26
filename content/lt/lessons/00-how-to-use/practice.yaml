@@ -14,7 +14,7 @@ try:
       - do: tap
         target: tabs
         show: wiki
-        ask: Atsivėrė Vikipedija. Paspauskite skirtukų kvadratėlį.
+        ask: Atsidarė Vikipedija. Paspauskite skirtukų kvadratėlį.
         feedback:
           right: Matote visus atidarytus skirtukus.
           again: Kvadratėlis – viršuje, šalia adreso eilutės.
@@ -43,9 +43,9 @@ try:
       - do: tap
         target: menu
         show: wiki
-        ask: Atsivėrė Vikipedija. Paspauskite **⋯**.
+        ask: Atsidarė Vikipedija. Paspauskite **⋯**.
         feedback:
-          right: Atsivėrė meniu.
+          right: Atsidarė meniu.
           again: '**⋯** – apačioje dešinėje.'
           hint: Tai trys taškai apatinės juostos dešinėje.
       - do: tap
@@ -80,7 +80,7 @@ try:
       - do: tap
         target: tabs
         show: wiki
-        ask: Atsivėrė Vikipedija. Paspauskite skirtukų kvadratėlį.
+        ask: Atsidarė Vikipedija. Paspauskite skirtukų kvadratėlį.
         feedback:
           right: Matote visus atidarytus skirtukus.
           again: Kvadratėlis – apačioje, mygtukų eilėje.
@@ -108,7 +108,7 @@ try:
       - do: tap
         target: lesson
         show: wiki
-        ask: Atsivėrė Vikipedija. Grįžkite – paspauskite skirtuką su šios svetainės piktograma.
+        ask: Atsidarė Vikipedija. Grįžkite – paspauskite skirtuką su šios svetainės piktograma.
         wrong:
           wiki: Šis skirtukas su gaubliu – Vikipedija, ji jau atidaryta. Pamokos skirtukas – su šios svetainės piktograma.
         feedback:
