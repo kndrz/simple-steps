@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 155 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner makes a reminder on the real phone.
+check:
+  - question: You must take pills at 8 every day, and you keep forgetting. What do you do?
+    answers:
+      - text: I write a note on the fridge.
+        why: You won’t see it when you’re out. A reminder rings anywhere.
+      - text: I set a daily reminder.
+        right: true
+        why: The phone reminds you every day, in words, what to do.
+      - text: I ask a neighbour to call me every day.
+        why: You could, but the phone reminds you by itself, and the neighbour gets a break.
+  - question: Your phone is on silent, and you must take your pills on time. What do you set?
+    answers:
+      - text: An alarm.
+        right: true
+        why: An alarm rings even on a silent phone. An ordinary reminder then only shows a notice without sound.
+      - text: A reminder; it’s always loud.
+        why: On a silent phone, a reminder doesn’t ring. For something vital, set an alarm.
+      - text: Nothing; I’ll surely remember.
+        why: It’s easy to forget. An alarm rings even on a silent phone.
+  - question: A bill must be paid once, next Monday. Do you need a repeat?
+    answers:
+      - text: Yes, always every day.
+        why: It would ring for nothing every day. Once is enough.
+      - text: No, the day and hour are enough.
+        right: true
+        why: The reminder rings once, when it’s needed.
+      - text: Yes, every hour, so I don’t forget.
+        why: That would be annoying. One reminder on the right day is enough.
