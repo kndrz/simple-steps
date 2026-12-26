@@ -4,7 +4,9 @@
 # klaviatūra vietoj 1 rašo ą. Klaviatūrą perjungia du klavišai, prisijungti nereikia. 127 pamoka (@) – greta.
 # Faktai (skaityta 2026-12-26):
 # - „Windows“ išdėstymas „Lithuanian“ (KBDLT1): klavišai 1–8 rašo ą, č, ę, ė, į, š, ų, ū, klavišas = – ž; skaičiai
-#   1–8 – su dešiniuoju Alt (https://kbdlayout.info/00010427/). „Chromebook“ (xkeyboard-config „lt“) – tas pats
+#   1–8 – su dešiniuoju Alt (https://kbdlayout.info/00010427/). Tai numatytasis lietuvių kalbos išdėstymas; jo .klc
+#   failas (https://kbdlayout.info/00010427/download/klc) rodo: be klavišų – ą…ū, su Ctrl+Alt (dešiniuoju Alt) – 1–8.
+#   „Chromebook“ (xkeyboard-config „lt“) – tas pats
 #   (https://ftp.riken.jp/NetBSD/NetBSD-current/xsrc/external/mit/xkeyboard-config/dist/symbols/lt).
 # - „Mac“ lietuviškas įvesties šaltinis raides irgi laiko viršutinėje eilėje, o skaičius iki „macOS 26“ – už
 #   „mirusio“ klavišo (https://gist.github.com/rimas-kudelis/c5d2ee25f0d9a5c6d3467d9e4ac5c247); ž vietos nematėme.
@@ -92,4 +94,4 @@ steps:
       alt: 'Klaviatūra. 1 – kairėje apibrėžtas klavišas su rodykle aukštyn. 2 – viršutinėje eilėje apibrėžtas klavišas su 6 ir Š.'
     tip: Laikykite nuspaudę Shift ir paspauskite raidės klavišą. Vietoj skaičių rašosi raidės? Perjunkite klaviatūrą atgal tais pačiais klavišais. „Windows“ ir „Chromebook“ skaičių gausite ir laikydami nuspaudę dešinįjį Alt.
 ---
-Telefone tas pačias raides rašysite pagal [69 pamoką](lesson:69-own-letters). Ženklo @ ieškote? Jį rodo [127 pamoka](lesson:127-type-at-sign).
+Rašote telefonu? [Tos pačios raidės telefone](lesson:69-own-letters). Ženklo @ ieškote? [Parašykite @ kompiuteryje](lesson:127-type-at-sign).
