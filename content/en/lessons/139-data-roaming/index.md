@@ -16,7 +16,7 @@
 id: 139-data-roaming
 status: published
 countryChecked: [short 1, short 2, short 5, step 1 tip]
-translatedFrom: {lang: lt, source: "effdaa63d522", practice: "ed9aea3cbf63"}
+translatedFrom: {lang: lt, source: "f923492dfb83", practice: "933c675a5999"}
 order: 379
 group: device
 reviewed: 2026-12-26
@@ -45,17 +45,17 @@ steps:
   - title: A trip where the internet costs extra
     kind: read
     text: |
-      You're going where your phone's internet costs extra. How do you avoid a big bill?
+      Where the phone's internet costs extra, how do you avoid a big bill?
     compare:
+      - text: Turn off data roaming
+        why: That works. The phone's internet goes off, and Wi-Fi works.
+        good: true
       - text: Just use the phone less
         why: Not enough. Apps use the internet on their own.
         good: false
       - text: Take out the SIM card
         why: No calls or text messages either.
         good: false
-      - text: Turn off data roaming
-        why: That works. The phone's internet goes off, and Wi-Fi works.
-        good: true
     tip: Your operator's website lists the countries where it costs the same as at home. Elsewhere, and on ships, ask your operator for the prices. On arrival it usually sends a text with them.
   - title: Find the switch
     kind: do
@@ -78,7 +78,7 @@ steps:
       alt: 'Two iPhones. 1: in Settings, the row with a green antenna sign, outlined. 2: on the next page, the second row with an arrow to the right, outlined.'
       marked: [Cellular, Cellular Data Options]
       unmarked: {Settings: earlier}
-    tip: Two SIM cards in the phone? First press the number you'll use on the trip. On some iPhones the row is called “Mobile Data”.
+    tip: Two SIM cards in the phone? First press the number you'll use on the trip. On some iPhones the rows are called “Mobile Data” and “Mobile Data Options”. A Wi-Fi-only iPad has no such switch, so there's nothing to do.
   - title: Turn off the switch
     kind: do
     away: true

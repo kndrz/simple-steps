@@ -25,7 +25,7 @@ check:
   - question: On arrival in another country, your operator texts you that the internet costs extra here. What do you do?
     answers:
       - text: I delete the text as a scam.
-        why: No. Operators send this to people who arrive, and there's nothing to press in it.
+        why: No. Operators send this to people who arrive. There's nothing to press in it, and if it has a link, leave it.
       - text: I turn off data roaming.
         right: true
         why: Yes. You'll use the internet over Wi-Fi, at the hotel or a café.
