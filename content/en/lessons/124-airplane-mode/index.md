@@ -21,7 +21,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/airplane/).
 id: 124-airplane-mode
 status: published
-translatedFrom: {lang: lt, source: "8db31d8c146c", practice: "8a1759f7ce65"}
+translatedFrom: {lang: lt, source: "3a64f3eeb3ed", practice: "8a1759f7ce65"}
 order: 364
 group: device
 reviewed: 2026-12-26
@@ -61,7 +61,7 @@ steps:
     text: |
       Swipe down from the top (1) and press **Airplane mode** (2): a plane appears (3). Press the button again and swipe up to hide the buttons. When the signal is back, press “Continue”.
 
-      On a Samsung, swipe from the top-right corner.
+      On a Samsung, swipe down from the top-right corner.
     image:
       src: media/shared/airplane/airplane-android.svg
       alt: 'Quick settings on a phone. 1: an arrow down from the top. 2: the blue button with a plane, outlined. On the right, the top of the screen enlarged; 3: the plane by the battery, outlined.'
