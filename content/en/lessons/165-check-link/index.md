@@ -9,7 +9,7 @@
 # The example addresses are made up. Pictures: drawings without words (media/shared/safety/link-*.svg).
 id: 165-check-link
 status: published
-translatedFrom: {lang: lt, source: "98685badc7af", practice: "8bf83c273080"}
+translatedFrom: {lang: lt, source: "0ce13d17de09", practice: "113f098444c1"}
 order: 405
 group: safe
 reviewed: 2026-12-26
@@ -25,18 +25,18 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - On a phone, hold your finger on the link; the address is at the top of the window.
   - On a computer, point the mouse at the link; the address is at the bottom left.
-  - Look at the end of the name before the first “/”; it must be the real site.
+  - Skip “https://” and look at the end of the name, up to the next “/”; it must be the real site.
   - A strange address? Don’t press it.
 steps:
   - title: How to read an address
     kind: read
     text: |
-      A link can show one thing and go somewhere else. What matters most is the end of the address’s name, before the first “/”. Which link goes to the bank “yourbank.com”?
+      A link can show one thing and go somewhere else. What matters most is the end of the name: skip “https://” and look up to the next “/”. Which link goes to the bank “yourbank.com”?
     compare:
-      - text: yourbank.com/sign-in
+      - text: '`https://yourbank.com/sign-in`'
         why: Fine. The name ends in “yourbank.com”.
         good: true
-      - text: yourbank.com.safe-gate.net/sign-in
+      - text: '`yourbank.com.safe-gate.net/sign-in`'
         why: No. The name ends in “safe-gate.net”; that’s another site.
         good: false
   - title: On a phone, hold it
@@ -53,6 +53,7 @@ steps:
     away: true
     only: [windows, mac, chromebook]
     text: Point the mouse at the link, but don’t click (1). Read the address at the bottom left (2).
+    tip: In a mail program, the address may pop up next to the pointer.
     image:
       src: media/shared/safety/link-computer.svg
       alt: 'A computer screen with an email. 1, a blue link with the mouse pointer on it is outlined. 2, at the bottom left, the box with the address is outlined.'

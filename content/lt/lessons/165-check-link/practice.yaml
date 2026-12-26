@@ -10,15 +10,15 @@ check:
         why: Vardas baigiasi „siuntos-lt.top“ – tai ne tikras kurjeris.
       - text: Atsakau ir paklausiu, ar tai tiesa.
         why: Sukčiai patvirtins. Nespauskite ir neatsakinėkite.
-  - question: Kurio adreso vardas baigiasi „siuntu-tarnyba.lt“?
+  - question: Kurio adreso vardas baigiasi „siuntu-tarnyba.com“?
     answers:
-      - text: siuntu-tarnyba.lt.siuntos-info.net/sekti
+      - text: '`siuntu-tarnyba.com.siuntos-info.net/sekti`'
         why: Šis baigiasi „siuntos-info.net“.
-      - text: siuntu-tarnyba-lt.com/sekti
-        why: Šis baigiasi „siuntu-tarnyba-lt.com“ – kita svetainė.
-      - text: siuntu-tarnyba.lt/sekti
+      - text: '`siuntu-tarnyba-com.net/sekti`'
+        why: Šis baigiasi „siuntu-tarnyba-com.net“ – kita svetainė.
+      - text: '`https://siuntu-tarnyba.com/sekti`'
         right: true
-        why: Prieš pirmą „/“ – „siuntu-tarnyba.lt“.
+        why: Praleidus „https://“, iki kito „/“ – „siuntu-tarnyba.com“.
   - question: Kompiuteryje laiške yra mygtukas „Prisijungti“. Kaip sužinoti, kur jis veda?
     answers:
       - text: Paspausti ir pažiūrėti, kas atsidarys.

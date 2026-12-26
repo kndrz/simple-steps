@@ -12,13 +12,13 @@ check:
         why: Scammers will say yes. Don’t press and don’t reply.
   - question: Which address has a name ending in “parcel-service.com”?
     answers:
-      - text: parcel-service.com.track-info.net/track
+      - text: '`parcel-service.com.track-info.net/track`'
         why: This one ends in “track-info.net”.
-      - text: parcel-service-com.net/track
+      - text: '`parcel-service-com.net/track`'
         why: This one ends in “parcel-service-com.net”, another site.
-      - text: parcel-service.com/track
+      - text: '`https://parcel-service.com/track`'
         right: true
-        why: Before the first “/”, it’s “parcel-service.com”.
+        why: Skipping “https://”, up to the next “/”, it’s “parcel-service.com”.
   - question: On a computer, an email has a “Sign in” button. How do you find out where it goes?
     answers:
       - text: Click it and see what opens.

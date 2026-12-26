@@ -24,18 +24,18 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Telefone palaikykite pirštą ant nuorodos – lango viršuje bus adresas.
   - Kompiuteryje užveskite pelę ant nuorodos – adresas bus apačioje kairėje.
-  - Žiūrėkite vardo pabaigą prieš pirmą „/“ – ji turi būti tikroji svetainė.
+  - Praleiskite „https://“ ir žiūrėkite vardo pabaigą iki kito „/“ – ji turi būti tikroji svetainė.
   - Adresas keistas? Nespauskite.
 steps:
   - title: Kaip skaityti adresą
     kind: read
     text: |
-      Nuoroda gali rodyti vieną, o vesti kitur. Svarbiausia adreso vardo pabaiga, prieš pirmą „/“. Kuri nuoroda veda į banką „jusu-bankas.lt“?
+      Nuoroda gali rodyti vieną, o vesti kitur. Svarbiausia – vardo pabaiga: praleiskite „https://“ ir žiūrėkite iki kito „/“. Kuri nuoroda veda į banką „jusu-bankas.com“?
     compare:
-      - text: jusu-bankas.lt/prisijungti
-        why: Tinka. Vardas baigiasi „jusu-bankas.lt“.
+      - text: '`https://jusu-bankas.com/prisijungti`'
+        why: Tinka. Vardas baigiasi „jusu-bankas.com“.
         good: true
-      - text: jusu-bankas.lt.saugus-vartai.com/prisijungti
+      - text: '`jusu-bankas.com.saugus-vartai.com/prisijungti`'
         why: Ne. Vardas baigiasi „saugus-vartai.com“ – tai kita svetainė.
         good: false
   - title: Telefone – palaikykite
@@ -52,6 +52,7 @@ steps:
     away: true
     only: [windows, mac, chromebook]
     text: Užveskite pelę ant nuorodos, bet nespauskite (1). Apačioje kairėje perskaitykite adresą (2).
+    tip: Pašto programoje adresas gali iššokti šalia pelės.
     image:
       src: media/shared/safety/link-computer.svg
       alt: 'Kompiuterio ekranas su laišku. 1 – apibrėžta mėlyna nuoroda su pelės rodykle ant jos. 2 – apačioje kairėje apibrėžtas langelis su adresu.'
