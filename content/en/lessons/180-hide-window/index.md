@@ -25,7 +25,7 @@
 # Dock with the smiling face; both kinds of window keys (for the check).
 id: 180-hide-window
 status: published
-translatedFrom: {lang: lt, source: "af59a6d0a542", practice: "5a2649eb835b"}
+translatedFrom: {lang: lt, source: "033de09ed767", practice: "5a2649eb835b"}
 order: 420
 group: device
 reviewed: 2026-12-26
@@ -38,22 +38,22 @@ teaches: [hide-window]
 skills: {hide-window: Hide a window and get it back}
 platforms: [windows, mac, chromebook]
 short:
-  - The line at a window's top right hides it (on a Mac, the yellow dot at the top left). The cross closes it (on a Mac, the red dot).
+  - "Windows and Chromebook: the line at a window's top right hides it, and the cross closes it. To switch windows, hold Alt and press Tab."
+  - "Mac: the yellow dot at a window's top left hides it, and the red one closes it. To switch apps, hold Command and press Tab."
   - A hidden window waits in the bar at the bottom. Click its icon and it comes back.
-  - Hold Alt and press Tab (on a Mac, Command and Tab) to move to the other window.
 steps:
-  - title: Which key hides the window?
+  - title: Hide or close?
     kind: read
-    text: A window has three keys at the top (on a Mac, three dots). Which one hides the window without closing it?
+    text: A window is in the way now, but you'll need it again soon. What do you do with it?
     compare:
-      - text: The line (on a Mac, the yellow dot)
-        why: Right. The window hides in the bar at the bottom and waits there.
+      - text: Hide it, and it waits in the bar at the bottom
+        why: Right. A hidden window stays open; you just don't see it.
         good: true
-      - text: The square (on a Mac, the green dot)
-        why: It makes the window fill the screen.
+      - text: Close it and open it again later
+        why: You can, but what you were typing or reading may be lost.
         good: false
-      - text: The cross (on a Mac, the red dot)
-        why: It closes the window instead of hiding it.
+      - text: Make it fill the screen
+        why: Then it covers even more.
         good: false
   - title: Hide this window and get it back
     kind: do
@@ -63,7 +63,7 @@ steps:
     image:
       src: media/shared/window/window-hide.svg
       alt: 'A screen with a window and a bar at the bottom. 1, the line at the top right of the window is outlined. 2, the first icon in the bar, a globe, is outlined, with an arrow down to it.'
-    tip: No keys at the top? The browser fills the screen; press F11 (on a Chromebook, the full-screen key in the top row).
+    tip: No keys at the top? The browser fills the screen; press F11 (on a Chromebook, the full-screen key in the top row). F11 does nothing? Hold Fn and press F11.
   - title: Hide this window and get it back
     kind: do
     only: [mac]
@@ -86,10 +86,10 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Click the smiling face, Finder, at the far left of the bottom bar (1); a folder window opens. Hold Command and press Tab (2) to get back to the lesson. Close the folder window later with its red dot.
+    text: Click the smiling face, Finder, at the far left of the bottom bar (1); a folder window opens. Hold Command (2) and press Tab (3) to get back to the lesson. Close the folder window later with its red dot.
     image:
       src: media/shared/window/window-switch-mac.svg
-      alt: 'A keyboard and a screen. 1, the first icon in the screen''s bar, a smiling face, is outlined. 2, two keys are outlined: a looped sign in the bottom row and an arrow in the second row.'
+      alt: 'A keyboard and a screen. 1, the first icon in the screen''s bar, a smiling face, outlined. 2, a key with a looped sign in the bottom row, outlined. 3, a key with an arrow in the second row, outlined.'
     tip: More apps? Hold Command and keep pressing Tab until the one you want is picked, then let go.
 ---
 Still can't find a window? Hold Alt and keep pressing Tab until you see it (on a Mac, Command and Tab). Closed a browser tab by mistake? [Bring it back](lesson:103-reopen-tab).

@@ -12,7 +12,7 @@
 # Pictures: drawings without words (media/shared/browser/tabs-new.svg; reopen-close.svg from lesson 103).
 id: 182-browser-tabs
 status: published
-translatedFrom: {lang: lt, source: "6683f4bded2b", practice: "19dc66702db4"}
+translatedFrom: {lang: lt, source: "2a06b27063fe", practice: "19dc66702db4"}
 order: 455
 group: internet
 reviewed: 2026-12-26
@@ -28,11 +28,13 @@ short:
   - The plus next to the tabs at the top of the window opens a new tab.
   - Click a tab to go to its page.
   - The cross on a tab closes only that tab.
-  - Quicker, hold Ctrl (on a Mac, Cmd) and press T for a new tab. W closes it.
+  - Quicker, hold Ctrl (on a Mac, Command) and press T for a new tab. W closes it.
 steps:
   - title: How do you look at another page?
     kind: read
     text: |
+      A tab is the label at the top of the window with the page's name. Each tab holds a page of its own.
+
       You want to check the weather without losing this lesson.
     compare:
       - text: Type the weather site in this tab
@@ -51,14 +53,14 @@ steps:
     image:
       src: media/shared/browser/tabs-new.svg
       alt: 'A browser window with two tabs. 1, the plus right of the second, new tab, outlined. 2, the first tab, with the steps sign, outlined.'
-    tip: In Safari, the plus is at the top right. Quicker, hold Ctrl (on a Mac, Cmd) and press T.
+    tip: In Safari, the plus is at the top right. Quicker, hold Ctrl (on a Mac, Command) and press T.
   - title: Close a tab
     kind: do
     away: true
-    text: Click the weather tab, then the cross at its right (1). The tab closes, and the lesson stays.
+    text: Click the weather tab, then the cross on it (1). The tab closes, and the lesson stays.
     image:
       src: media/shared/browser/reopen-close.svg
       alt: 'A browser window with two tabs. 1, on the right of the second tab, the one with a globe, the cross, outlined.'
-    tip: No cross? Put the pointer on the tab and it appears. Quicker, hold Ctrl (on a Mac, Cmd) and press W.
+    tip: No cross? Put the pointer on the tab and it appears (in Safari, at the tab's left). Quicker, hold Ctrl (on a Mac, Command) and press W.
 ---
 Closed the wrong tab? [Bring it back](lesson:103-reopen-tab).

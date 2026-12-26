@@ -22,7 +22,7 @@
 # A fork: the screen words as your language's Windows and Chromebook show them, and the word to search for.
 id: 183-pin-program
 status: published
-translatedFrom: {lang: lt, source: "bc5e3d0a528b", practice: "733b16b1f128"}
+translatedFrom: {lang: lt, source: "36937c387b25", practice: "733b16b1f128"}
 order: 458
 group: device
 reviewed: 2026-12-26
@@ -37,9 +37,9 @@ skills: {pin-program: Pin a program to the bar at the bottom}
 uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
-  - Open the program, then right-click its icon in the bar at the bottom (on a Mac, hold Control and click).
-  - On Windows, choose **Pin to taskbar**; on a Mac, **Options** › **Keep in Dock**.
-  - On a Chromebook, right-click the program in search and choose **Pin to shelf**.
+  - "Windows: open the program. In the bar at the bottom, right-click its icon and choose **Pin to taskbar**."
+  - "Mac: open the program. Hold Control, click its icon in the bar at the bottom, and choose **Options** › **Keep in Dock**."
+  - "Chromebook: press the key on the left, above Shift, and type the program's name. Right-click its icon and choose **Pin to shelf**."
   - The icon stays in the bar after the program closes. Click it, and the program opens.
 steps:
   - title: Where is a program quickest to find?
@@ -84,7 +84,7 @@ steps:
       src: media/shared/window/pin-chromebook.svg
       alt: 'A screen with a search box, and a menu. 1, the first line of the search results, with the calculator''s icon, is outlined. 2, the second line of the menu, with a pin sign, is outlined.'
       marked: [Pin to shelf]
-    tip: On a touchpad, a right-click is a press with two fingers.
+    tip: On a touchpad, a right-click is a press with two fingers. No such choice? Delete what you typed and right-click the calculator among all the apps.
   - title: Check it
     kind: do
     only: [windows, chromebook]
