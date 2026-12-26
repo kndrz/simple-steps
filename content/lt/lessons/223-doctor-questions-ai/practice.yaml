@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 223 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują atvejį. Užrašai ir DI žodžiai čia sugalvoti.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: 'Draugas nori „ChatGPT“ parašyti: „Esu Tomas Pavyzdys, gimiau gegužės 3 d. Nuo pirmadienio skauda petį. Geriu vaistus nuo alergijos.“ Ką ištrinti?'
+    answers:
+      - text: Kad geria vaistus nuo alergijos.
+        why: Gydytojui svarbu žinoti visus vaistus, todėl raštelyje jie reikalingi.
+      - text: Vardą, pavardę ir gimimo datą.
+        right: true
+        why: Rašteliui ir klausimams jų nereikia, o savo duomenų DI geriau nerašyti.
+      - text: Kad petį skauda nuo pirmadienio.
+        why: Kada prasidėjo, gydytojui svarbu. Be to raštelis būtų ne toks naudingas.
+  - question: 'Prašėte tik klausimų, bet DI dar parašė: „Galva svaigsta tikriausiai nuo jūsų tablečių, kelias dienas jų negerkite.“ Ką darote?'
+    answers:
+      - text: Vieną dieną tablečių negeriu ir stebiu savijautą.
+        why: Net vienos dienos pertrauka – jau vaistų keitimas. Pirma pasitarkite su gydytoju.
+      - text: Paklausiu DI, kiek tiksliai dienų jų negerti.
+        why: DI gali suklysti ir antrą kartą. Apie vaistus sprendžia gydytojas.
+      - text: Tabletes geriu kaip paskirta ir klausiu gydytojo.
+        right: true
+        why: DI ligos nenustato ir vaistų neskiria. Svaigimą įrašykite į raštelį gydytojui.
+  - question: Paprašėte klausimų dėl nugaros, o DI surašė devynis. Vizitas trumpas. Ką darote?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidintas ir apibrėžtas ilgas atsakymas.
+    answers:
+      - text: Atsirenku tris ir pradedu nuo svarbiausio.
+        right: true
+        why: Taip apie tai, kas jums rūpi labiausiai, spėsite paklausti, net jei laiko pritrūks.
+      - text: Skaitau visus devynis iš eilės, kaip surašė DI.
+        why: Laiko gali pritrūkti, o jums svarbiausias klausimas gali būti paskutinis.
+      - text: Paprašau, kad į visus devynis atsakytų DI.
+        why: DI jūsų neapžiūrėjo ir gali suklysti. Šie klausimai – gydytojui.
