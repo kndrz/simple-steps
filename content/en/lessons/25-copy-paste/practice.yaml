@@ -5,9 +5,9 @@ check:
   - question: You copied an address, then a phone number. What appears when you paste?
     answers:
       - text: The address.
-        why: The phone keeps one copy. Copying the number replaced the copy of the address.
+        why: Only one copy is kept. Copying the number replaced the copy of the address.
       - text: Both the address and the number.
-        why: The phone keeps only the last copy, the number.
+        why: 'Only the last copy is kept: the number.'
       - text: The number.
         right: true
         why: Paste puts in what you copied last.
@@ -18,7 +18,7 @@ check:
         why: That way you cannot get a single character wrong.
       - text: I retype it one character at a time.
         why: It is easy to make a mistake. Copy it and paste it.
-      - text: I ask her for a shorter one.
+      - text: I ask them for a shorter one.
         why: No need. You copy and paste a long password in a few seconds.
   - question: You copied Ana's message. Will Ana see that?
     image:
@@ -27,7 +27,7 @@ check:
     answers:
       - text: No. Her message stays as it was.
         right: true
-        why: The copy stays on your phone. Nothing is sent to Ana, and she gets no notice.
+        why: The copy stays on your phone or computer. Nothing is sent to Ana, and she gets no notice.
       - text: Yes, she gets a notice.
         why: Copying sends nothing. Ana gets nothing.
       - text: Yes, the message disappears from her chat.

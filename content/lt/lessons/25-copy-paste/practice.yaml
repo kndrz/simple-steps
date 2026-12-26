@@ -5,9 +5,9 @@ check:
   - question: Nukopijavote adresą, paskui – telefono numerį. Kas atsiras, kai įklijuosite?
     answers:
       - text: Adresas.
-        why: Telefonas laiko vieną kopiją. Nukopijavus numerį, adreso kopija dingo.
+        why: Laikoma tik viena kopija. Nukopijavus numerį, adreso kopija dingo.
       - text: Ir adresas, ir numeris.
-        why: Telefonas laiko tik paskutinę kopiją – numerį.
+        why: Laikoma tik paskutinė kopija – numeris.
       - text: Numeris.
         right: true
         why: Įklijuojama tai, ką nukopijavote paskutinį kartą.
@@ -23,11 +23,11 @@ check:
   - question: Nukopijavote Anos žinutę. Ar Ana tai pamatys?
     image:
       src: media/shared/phone/copy-message.svg
-      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsivėrė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
+      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsidarė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
     answers:
       - text: Ne. Jos žinutė lieka tokia, kokia buvo.
         right: true
-        why: Kopija lieka jūsų telefone. Anai niekas nesiunčiama ir nepranešama.
+        why: Kopija lieka jūsų telefone ar kompiuteryje. Anai niekas nesiunčiama ir nepranešama.
       - text: Taip, ji gaus pranešimą.
         why: Kopijuojant niekas nesiunčiama. Ana nieko negauna.
       - text: Taip, žinutė iš jos pokalbio dings.

@@ -27,6 +27,7 @@
     "lessons:orders": "node scripts/lessons-orders.ts",
     "i18n:status": "node scripts/i18n-status.ts",
     "step-moves:order": "node scripts/step-moves-order.ts",
+    "step-moves:needed": "node --disable-warning=ExperimentalWarning scripts/step-moves-needed.ts",
     "new-lesson": "node scripts/new-lesson.ts",
     "new-locale": "node scripts/new-locale.ts",
     "lesson:sheet": "node scripts/lesson-sheet.mjs",

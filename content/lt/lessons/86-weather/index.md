@@ -23,7 +23,7 @@ teaches: [weather]
 skills: {weather: Pažiūrėti orų prognozę}
 platforms: [android, iphone]
 short:
-  - Žemiau paspauskite **Atidaryti google.com** ir parašykite „orai“ ir miestą.
+  - Žemiau paspauskite **Atidaryti google.com**, tada parašykite „orai“ ir miestą.
   - Po šiandienos orais paspauskite rytojaus dieną.
   - Slinkite valandas – skaičius su % rodo lietaus tikimybę.
 open: https://www.google.com
@@ -31,7 +31,7 @@ steps:
   - title: Ieškokite orų
     kind: do
     open: {url: https://www.google.com, name: Google}
-    text: Paspauskite **Atidaryti google.com** – paieška atsivers naujame skirtuke. Ten parašykite „orai“ ir miestą (1), pavyzdžiui, „orai Kaunas“, ir paspauskite paieškos mygtuką (2).
+    text: Paspauskite **Atidaryti google.com** – paieška atsidarys naujame skirtuke. Ten parašykite „orai“ ir miestą (1), pavyzdžiui, „orai Kaunas“, ir paspauskite paieškos mygtuką (2).
     image:
       src: media/shared/weather/weather-search.svg
       alt: 'Telefonas su paieška. 1 – viršuje apibrėžtas paieškos laukelis. 2 – klaviatūros apačioje dešinėje apibrėžtas mėlynas paieškos mygtukas.'
@@ -41,7 +41,7 @@ steps:
     image:
       src: media/shared/weather/weather-days.svg
       alt: 'Telefonas su prognoze. 1 – dienų eilėje apibrėžta antroji diena.'
-    tip: „iPhone“ turi ir programą „Orai“ – ten dienos išrikiuotos viena po kitos.
+    tip: „iPhone“ telefone yra ir programėlė „Orai“ – joje dienos išrikiuotos viena po kitos.
   - title: Pažiūrėkite valandas
     kind: do
     text: Valandų eilę (1) slinkite pirštu į kairę. Skaičius su % po valanda – lietaus tikimybė.

@@ -16,7 +16,7 @@
 # is a bar.
 id: 83-pay-phone
 status: published
-translatedFrom: {lang: lt, source: "8414c452ae6b", practice: "87584fc57886"}
+translatedFrom: {lang: lt, source: "8414c452ae6b", practice: "1e1b690ece7d"}
 order: 311
 group: services
 reviewed: 2026-12-25

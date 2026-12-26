@@ -44,25 +44,25 @@ try:
       show: films
       ask: You want to go to the cinema, but what do you press? Show the screen to AI. Press “Screenshot”.
       feedback:
-        right: You have a picture of your screen. On a real phone you take it with the side buttons.
-        again: First show the screen to AI. The key is above the cinema's page.
-        hint: It is the wide dark key at the top, “Screenshot”.
+        right: You have a picture of your screen. On a phone you take it with the side buttons, on a computer with keys.
+        again: First show the screen to AI. The button is above the cinema's page.
+        hint: It is the wide dark button at the top, “Screenshot”.
     - do: tap
       target: send
       show: films-ask
       ask: The picture and the question are in the chat. Press **Send**.
       feedback:
         right: That is how AI would answer, seeing your screen.
-        again: The key “Send” is under the question.
-        hint: It is the key with the arrow, “Send”.
+        again: The “Send” button is under the question.
+        hint: It is the button with the arrow, “Send”.
     - do: tap
       target: site
       show: films-answer
       ask: Read what to press. Then press “Back to the cinema”.
       feedback:
         right: You are on the cinema's page again.
-        again: The key is under the answer.
-        hint: It is the wide key at the bottom, “Back to the cinema”.
+        again: The button is under the answer.
+        hint: It is the wide button at the bottom, “Back to the cinema”.
     - do: tap
       target: sea-evening
       show: films
@@ -74,31 +74,31 @@ try:
       feedback:
         right: The plan of the hall opens.
         again: AI said 18:30, next to Secret of the Sea.
-        hint: It is the second yellow key, 18:30.
+        hint: It is the second yellow button, 18:30.
     - do: tap
       target: shot
       show: seats
       ask: A new page, and it is not clear again. Do the same and take a screenshot.
       feedback:
         right: A new picture, because the screen has changed.
-        again: First show AI this new screen. The key is at the top.
-        hint: It is the wide dark key at the top, “Screenshot”.
+        again: First show AI this new screen. The button is at the top.
+        hint: It is the wide dark button at the top, “Screenshot”.
     - do: tap
       target: send
       show: seats-ask
       ask: Send it to AI.
       feedback:
         right: That is how AI would answer.
-        again: The key “Send” is under the question.
-        hint: It is the key with the arrow, “Send”.
+        again: The “Send” button is under the question.
+        hint: It is the button with the arrow, “Send”.
     - do: tap
       target: site
       show: seats-answer
       ask: Read the answer and go back to the cinema.
       feedback:
         right: You see the plan of the hall again.
-        again: The key is under the answer.
-        hint: It is the wide key at the bottom, “Back to the cinema”.
+        again: The button is under the answer.
+        hint: It is the wide button at the bottom, “Back to the cinema”.
     - do: tap
       target: [r6s2, r6s3]
       show: seats
@@ -122,7 +122,7 @@ check:
         right: true
         why: AI sees the same screen as you and names one button.
       - text: I press every button in turn.
-        why: That can take you the wrong way, or even pay. Better ask AI with a screenshot.
+        why: That can take you the wrong way, or even pay for something. Better ask AI with a screenshot.
       - text: I close the page and try again later, when I have more time.
         why: Next time the page is just as confusing. Right now, a screenshot and one question are enough.
   - question: The payment page opened, and it shows your card number. You do not know what to press. What do you do?
@@ -146,6 +146,3 @@ check:
         why: You could pay twice. First look in the spam folder.
       - text: I wait until the film starts.
         why: Look now, while there is time to write to the cinema.
-
-# "Try it on your own" (docs/LESSONS.md, "Try it"): the same kind of task with another example, without the steps.
-own: Find a concert or a play in your town and go as far as choosing the seats. You do not have to buy.

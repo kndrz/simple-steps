@@ -15,19 +15,19 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "d7f07f9d31e2", practice: "6db97f275db4"}
+translatedFrom: {lang: lt, source: "4a91e668d9e5", practice: "19721a455a7f"}
 order: 25
 group: device
 title: Copy and paste
-summary: Pass on an address or a number without retyping a word. Hold your finger on the message, press Copy, then press Paste somewhere else.
+summary: Pass on an address or a number without retyping a word. Copy the message, then paste it somewhere else, on a phone or a computer.
 minutes: 4
 recipe: how-to
 level: start
 teaches: [copy-paste]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Hold your finger on a message until a menu opens. Press **Copy**.
-  - Hold your finger on the text box where the text should go. Press **Paste**.
+  - On a phone, hold your finger on a message until a menu opens. Press **Copy**.
+  - Then hold your finger on the text box where the text should go. Press **Paste**.
   - On a computer, select the text with the mouse and press Ctrl and C. Where it should go, press Ctrl and V. On a Mac, press Cmd instead of Ctrl.
 explain:
   diagram: flow
@@ -35,9 +35,9 @@ explain:
   alt: 'From left to right: a message, a yellow stack of copies, and a note.'
   lines:
     - Copying works like a photocopier.
-    - The message stays where it is. The phone keeps a copy of it.
-    - Paste puts that copy where you hold your finger.
-    - The phone keeps one copy. Copy something new and the old one is gone.
+    - The message stays where it is. Your phone or computer keeps a copy of it.
+    - Paste puts that copy where you want it.
+    - Only one copy is kept. Copy something new and the old one is gone.
 steps:
   - title: Why it helps
     kind: read
@@ -61,7 +61,7 @@ steps:
   - title: Copy this message
     kind: read
     only: [windows, mac, chromebook]
-    text: 'Click before the first word, hold the mouse button and drag to the end (1). Then hold Ctrl and press C (Mac: Cmd).'
+    text: 'Click before the first word, hold the mouse button and drag to the end (1). Then press Ctrl and C (Mac: Cmd and C).'
     example:
       got:
         from: Ana
@@ -86,7 +86,7 @@ steps:
     only: [windows, mac, chromebook]
     away: none
     field: Paste here
-    text: 'Click in the white box “Paste here” (1). Then hold Ctrl and press V (Mac: Cmd). Did Ana’s message appear? You did it.'
+    text: 'Click in the white box “Paste here” (1). Then press Ctrl and V (Mac: Cmd and V). Did Ana’s message appear? You did it.'
     image:
       src: media/shared/basics/computer-paste-field.svg
       alt: 'A white box with a label above it. Inside: three pasted lines, a blinking line and the mouse pointer. The box is circled and marked 1.'
@@ -104,10 +104,10 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: 'Find an email with an address or phone number. Click and hold before the first word, then drag to the end: it turns blue (1). Hold Ctrl and press C (Mac: Cmd). Paste it into an email to someone close.'
+    text: 'Find an email with an address or phone number. Click before the first word and drag to the end: it turns blue (1). Press Ctrl and C (Mac: Cmd and C). Paste it into an email to someone close.'
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'An email open on a computer. 1: three lines of its text selected in blue, the mouse pointer at their end, circled.'
-    tip: 'Paste: click where you write the email, hold Ctrl and press V (Mac: Cmd). A laptop without a mouse? Press the touchpad and, without lifting your finger, slide to the end.'
+    tip: 'Paste: click where you write the email, press Ctrl and V (Mac: Cmd and V). A laptop without a mouse? Press the touchpad and, without lifting your finger, slide to the end.'
 ---
 You will need this in the AI lessons. There you copy text into the AI app and copy its answer back out.

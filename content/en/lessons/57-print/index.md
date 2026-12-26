@@ -10,7 +10,7 @@
 # Pictures: drawings shared by every language (media/shared/print/*.svg); the key labels are as on a keyboard.
 id: 57-print
 status: published
-translatedFrom: {lang: lt, source: "5ee1404acced", practice: "de7ee575ec25"}
+translatedFrom: {lang: lt, source: "90d7457f2800", practice: "de7ee575ec25"}
 unverified: the print window's names come from help pages, not from a real screen
 order: 279
 group: device
@@ -25,7 +25,7 @@ skills: {print: Print a document}
 platforms: [windows, mac, chromebook]
 short:
   - Open what you want to print.
-  - Press the keys Ctrl and P together (on a Mac, Command and P).
+  - Press Ctrl and P together (on a Mac, Command and P).
   - In the window, choose the printer, the first box.
   - Click “Print” at the bottom.
 steps:
@@ -39,7 +39,7 @@ steps:
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Press **Ctrl** (1) and **P** (2) together. In the window, check that the first box shows your printer, then click “Print” at the bottom. No printer? In the box, choose “Save as PDF”, then “Save”. Changed your mind? “Cancel”. Then you see this page again.
+    text: Press **Ctrl** (1) and **P** (2) together. In the window, check that the first box shows your printer, then click “Print” at the bottom. No printer? In the box, choose “Save as PDF”, then “Save”. Changed your mind? Click “Cancel”. Then you see this page again.
     image:
       src: media/shared/print/keys-ctrl-p.svg
       alt: 'A keyboard. 1: the Ctrl key at the left of the bottom row, circled. 2: the letter P in a row of letters, circled.'
@@ -49,7 +49,7 @@ steps:
     kind: do
     only: [mac]
     away: none
-    text: Press **Command** (1), the key with ⌘ on it, and **P** (2) together. In the window, check that the first box shows your printer, then click “Print” at the bottom. No printer? Look for “Save as PDF”. Changed your mind? “Cancel”. Then you see this page again.
+    text: Press **Command** (1), the key with ⌘ on it, and **P** (2) together. In the window, check that the first box shows your printer, then click “Print” at the bottom. No printer? Look for “Save as PDF”. Changed your mind? Click “Cancel”. Then you see this page again.
     image:
       src: media/shared/print/keys-cmd-p.svg
       alt: 'A keyboard. 1: the Command key left of the space bar, circled. 2: the letter P in a row of letters, circled.'
@@ -74,6 +74,6 @@ steps:
       src: media/shared/print/keys-cmd-p.svg
       alt: 'A keyboard. 1: the Command key left of the space bar, circled. 2: the letter P in a row of letters, circled.'
       marked: [Command, P]
-    tip: Need only one page? In the window, next to “Pages”, choose “Range” and type its number.
+    tip: Need only one page? In the window, next to “Pages”, choose “Range” and type the page number.
 ---
 This lesson is for a computer. You can print from a phone too, but a computer on the same Wi-Fi as the printer is the simplest way.

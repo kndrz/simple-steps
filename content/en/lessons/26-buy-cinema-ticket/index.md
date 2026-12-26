@@ -10,7 +10,7 @@
 id: 26-buy-cinema-ticket
 status: published
 countryChecked: [step 3 open]
-translatedFrom: {lang: lt, source: "8568d4a07ed7", practice: "1588b04b7003"}
+translatedFrom: {lang: lt, source: "7e2128fcf810", practice: "075c490e206c"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -72,7 +72,7 @@ steps:
       src: media/shared/tickets/film-time.svg
       alt: 'A cinema website on a phone, enlarged on the right. 1 is a day in the row of days, 2 a film poster, 3 the time 18:30.'
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
-    tip: Any cinema works, the order is the same.
+    tip: 'Any cinema works: the order is the same.'
   - title: Ask AI what to press
     kind: do
     only: [android]
@@ -80,7 +80,7 @@ steps:
     text: |
       Copy this question and open ChatGPT.
     prompt: I want to buy a cinema ticket. The screenshot shows my screen. What do I press next? Tell me one step at a time, in plain words.
-    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
+    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Hold your finger on the box, press **Paste**, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
@@ -93,7 +93,7 @@ steps:
     text: |
       Copy this question and open ChatGPT.
     prompt: I want to buy a cinema ticket. The screenshot shows my screen. What do I press next? Tell me one step at a time, in plain words.
-    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
+    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Hold your finger on the box, press **Paste**, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
@@ -105,7 +105,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Your computer already holds the screenshot. Paste it and type: **What do I press next? Tell me one step at a time.**
-    there: There, paste the screenshot, type the question (1), then the arrow (2).
+    there: There, paste the screenshot, type the question (1), then press the arrow (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send key with an arrow (2).'
@@ -122,7 +122,7 @@ steps:
       src: media/shared/tickets/seats.svg
       alt: 'The plan of the hall on a phone, enlarged on the right. At the top the screen, under it rows of seats, the taken ones grey. 1 two free seats side by side, 2 the dark buy button.'
     warning: Never send AI a page with your card number or bank codes. There, ask in words.
-    tip: You need not buy today. Bought it? The ticket comes by email; show it on your phone at the cinema. No email? Look in the spam folder.
+    tip: You don't have to buy today. Bought it? The ticket comes by email; show it on your phone at the cinema. No email? Look in the spam folder.
 ---
 Concert, theatre and bus tickets are bought the same way.
 

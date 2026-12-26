@@ -27,5 +27,5 @@ check:
       - text: The one that is on the lost phone.
         right: true
         why: Only that account sees your phone on the map.
-      - text: None, the website finds the phone by itself.
+      - text: None. The website finds the phone by itself.
         why: Without signing in, nobody sees your phone. That's how it should be.

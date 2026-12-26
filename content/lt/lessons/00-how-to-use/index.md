@@ -13,7 +13,7 @@ teaches: [this-website]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Viename ekrane – vienas žingsnis. **Toliau** veda pirmyn, **Atgal** – vienu žingsniu atgal.
-  - Paveikslėlis per mažas? Paspauskite jį – atsivers per visą ekraną.
+  - Paveikslėlis per mažas? Paspauskite jį – atsidarys per visą ekraną.
   - Įstrigote? Viršuje paspauskite **Įstrigote?** – rasite paruoštą klausimą dirbtiniam intelektui (DI) arba nusiųsite žingsnį žmogui.
   - Svetainė prisimena, kur sustojote. Paskyros nereikia.
   - Čia nieko nesugadinsite. Spauskite drąsiai.
@@ -48,13 +48,13 @@ steps:
   - title: Skrituliukai rodo, kur esate
     kind: read
     text: |
-      Viršuje esantys skrituliukai – tai pamokos žingsniai. Geltonas – žingsnis, kuriame esate. Žali – jau baigti. Pilki – dar nebaigti.
+      Viršuje esantys skrituliukai – tai pamokos žingsniai. Didelis geltonas – žingsnis, kuriame esate. Žali su varnele – jau baigti. Pilki – dar nebaigti.
 
-      Žingsnį baigėte? Spauskite **Toliau** – skrituliukas taps žalias.
+      Žingsnį baigėte? Spauskite **Toliau** – skrituliukas taps žalias, su varnele.
   - title: Padidinkite paveikslėlį
     kind: do
     text: |
-      Jei paveikslėlis per mažas, paspauskite jį arba juostą **Padidinti paveikslėlį** po juo. Jis atsivers per visą ekraną.
+      Jei paveikslėlis per mažas, paspauskite jį arba juostą **Padidinti paveikslėlį** po juo. Jis atsidarys per visą ekraną.
 
       Mygtukai **Didesnis** ir **Mažesnis** keičia jo dydį. Kai norėsite grįžti, paspauskite **Uždaryti paveikslėlį**.
     image:
@@ -110,7 +110,7 @@ steps:
     tip: |
       Tokį mygtuką rasite daugelyje pamokų. Skirtukais grįšite, kad ir kiek puslapių svetainėje atidarytumėte. Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje.
 
-      Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4). Ekrano apačioje trys mygtukai? Programėlių sąrašą atidaro tas, kuris su kvadratu arba trimis brūkšniais.
+      Atsidarė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4). Ekrano apačioje trys mygtukai? Programėlių sąrašą atidaro tas, kuris su kvadratu arba trimis brūkšniais.
   - title: Iš pamokos į kitą svetainę ir atgal
     kind: do
     only: [iphone]
@@ -129,7 +129,7 @@ steps:
     tip: |
       Tokį mygtuką rasite daugelyje pamokų. Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje: paspauskite reikiamą.
 
-      Atsivėrė programėlė, ne „Safari“? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (5). Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
+      Atsidarė programėlė, ne „Safari“? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (5). Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsidarys programėlių sąrašas.
     # „Chrome“, „Firefox“ ir „Edge“ „iPhone“ telefone (src/lib/open-link.ts › BROWSER_WAYS): skirtukų mygtukas,
     # kvadratėlis su skaičiumi, yra apačioje.
     browsers:
@@ -146,7 +146,7 @@ steps:
         tip: |
           Tokį mygtuką rasite daugelyje pamokų. Telefoną laikote gulsčiai? Kvadratėlis su skaičiumi yra juostoje viršuje.
 
-          Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite savo naršyklę (4). Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
+          Atsidarė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite savo naršyklę (4). Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsidarys programėlių sąrašas.
   - title: Iš pamokos į kitą svetainę ir atgal
     kind: do
     only: [windows, mac, chromebook]

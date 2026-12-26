@@ -43,7 +43,7 @@
 # Translating: write the names in bold as your language's phones show them (the two sources above have them).
 id: 33-free-space
 status: published
-translatedFrom: {lang: lt, source: "55c26a15ac36", practice: "6635ba04c8fa"}
+translatedFrom: {lang: lt, source: "ef56ca54fa26", practice: "6635ba04c8fa"}
 order: 190
 group: device
 reviewed: 2026-12-24
@@ -59,7 +59,7 @@ short:
   - On an iPhone, open **Settings**, **General**, then **iPhone Storage**.
   - First delete long videos you no longer need.
   - Then remove apps and games you have not opened for a long time.
-  - Need the room right away? Empty the trash. After that, nothing in it comes back.
+  - Need space right away? Empty the trash. After that, nothing in it comes back.
 explain:
   diagram: before-after
   before: [{show: package, many: true}, package]
@@ -96,7 +96,7 @@ steps:
       alt: Two Android phones. 1 is the search box with a magnifying glass, circled at the top of Settings. 2 is the first line found after a word is typed, circled.
       marked: [Storage]
       unmarked: {Settings: earlier}
-    tip: 'You find Settings on the home screen or in the list of all apps: its icon is a cogwheel. The search found nothing? On a Samsung phone the **Storage** line is under **Device care**.'
+    tip: 'You find Settings on the home screen or in the list of all apps: its icon is a gear. The search found nothing? On a Samsung phone the **Storage** line is under **Device care**.'
   - title: See what takes the space
     kind: do
     only: [iphone]
@@ -107,7 +107,7 @@ steps:
       You see how much space each app takes. Your videos and photos are in the line “Photos”.
     image:
       src: media/shared/basics/storage-iphone.svg
-      alt: Two iPhones. 1 is the line with a cogwheel, circled in Settings. 2 is the third line, circled on the page that opens.
+      alt: Two iPhones. 1 is the line with a gear, circled in Settings. 2 is the third line, circled on the page that opens.
       marked: [General, iPhone Storage]
       unmarked: {Settings: earlier}
     tip: 'The list does not come up at once: the phone counts for a few seconds.'
@@ -115,7 +115,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: On the Storage page, press **Videos** (1). Hold a finger on a long video you no longer need (2). Press the trash can (3) and confirm.
+    text: On the Storage page, press **Videos** (1). Hold your finger on a long video you no longer need (2). Press the trash can (3) and confirm.
     image:
       src: media/shared/basics/storage-videos-android.svg
       alt: 'Two Android phones. Left: 1 is the line with a film strip and the longest bar, circled in the storage list. Right, the videos: 2 is a finger on the video of 14:35, 3 the trash can at the top.'
@@ -143,7 +143,7 @@ steps:
       alt: 'Two Android phones. On the left, 1 is the line with four small squares, circled in Settings. On the right, the page of an app: 2 is the middle button with a trash can, circled.'
       marked: [Apps, Uninstall]
       unmarked: {Settings: earlier}
-    tip: No **Uninstall** button? It is the phone's own app, leave it. You can download the others again, but anything kept only in the app is gone, such as game progress.
+    tip: 'No **Uninstall** button? It is the phone''s own app: leave it. You can download the others again, but anything kept only in the app is gone, such as game progress.'
   - title: Remove an app you do not use
     kind: do
     only: [iphone]
@@ -160,25 +160,25 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Need the room right away? Open **Settings** and **Storage** again. Press **Trash** (1), then **Empty trash** (2). After that, nothing in the trash comes back.
+    text: Need space right away? Open **Settings** and **Storage** again. Press **Trash** (1), then **Empty trash** (2). After that, nothing in the trash comes back.
     image:
       src: media/shared/basics/storage-trash-android.svg
       alt: 'Two Android phones. On the left, 1 is the bottom line with a trash can, circled in the storage list. On the right, a window open over the dimmed page: 2 is its right button, circled.'
       marked: [Trash, Empty trash]
       unmarked: {Settings: earlier, Storage: earlier}
-    tip: 'Enough room already? Skip this step: the videos usually go by themselves after 30 days. A list of deleted files opened? Select them all and delete them. On a Samsung phone the line can be called “Recycle bin” or “Trash”.'
+    tip: 'Enough space already? Skip this step: the videos usually go by themselves after 30 days. A list of deleted files opened? Select them all and delete them. On a Samsung phone the line can be called “Recycle bin” or “Trash”.'
   - title: Empty the trash
     kind: do
     only: [iphone]
     away: true
-    text: Need the room right away? Open **Settings**, **General**, **iPhone Storage** and press **Photos** (1). Next to “Recently Deleted”, press **Empty** (2) and confirm. After that, nothing in that album comes back.
+    text: Need space right away? Open **Settings**, **General**, **iPhone Storage** and press **Photos** (1). Next to “Recently Deleted”, press **Empty** (2) and confirm. After that, nothing in that album comes back.
     image:
       src: media/shared/basics/storage-trash-iphone.svg
       alt: 'Two iPhones. On the left, 1 is the first app, with a picture sign, circled in the storage list. On the right, its page: 2 is the small button on the right of a card, circled.'
       marked: [Photos, Empty]
       unmarked: {Settings: earlier, General: earlier, iPhone Storage: earlier}
-    tip: 'Enough room already? Skip this step: the videos go by themselves after 30 days. No such line? The album **Recently Deleted** is at the bottom of **Collections** in the Photos app.'
+    tip: 'Enough space already? Skip this step: the videos go by themselves after 30 days. No such line? The album **Recently Deleted** is at the bottom of **Collections** in the Photos app.'
 ---
-You need no paid storage and no “cleaner” apps for this: the phone's own settings are enough.
+You don't need paid storage or “cleaner” apps for this: the phone's own settings are enough.
 
 When the space runs out again, do the same: videos first, then apps.

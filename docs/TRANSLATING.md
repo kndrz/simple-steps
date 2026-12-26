@@ -266,7 +266,8 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
 - **Keys on a keyboard** are written as keyboards sold in your country print them (Ctrl is "Strg"
   in German, Shift is "Maj" in French), and one way everywhere: "press Ctrl and V", never "Ctrl+V"
   in one lesson and "hold Ctrl and press V" in another. Name keys as people say them where the
-  print is a symbol ("the Windows key").
+  print is a symbol ("the Windows key"). Lesson 127's steps 1 and 2 and their two drawings show where @ is
+  printed: redraw them for your country's keyboards.
 - **A site that has an edition per language** (en.wikipedia.org, lt.wikipedia.org) gets your
   edition, in the step's `open:` and in every line that names the key ("Open lt.wikipedia.org").
   The template opens the neutral address (www.wikipedia.org) so a fork starts from no language;
@@ -290,6 +291,9 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
   still word for word its source's. A fact you cannot write yet: put `{{country}}` there (a draft
   shows it; a published lesson may not keep it). A link to a site of one country (a national
   domain, a government site) goes only in such a place.
+- Language of shared links: `meta.ogLocale` in `locales/<lang>.json` (`og:locale`, which
+  Facebook, Messenger and Viber read). `new-locale` fills in the language's likeliest country
+  (`es_ES` for `es`): change the country part if your site is for another one (`es_MX`).
 - Quotation marks of your language: set `meta.quotes` in `locales/<lang>.json`, the opening mark
   then the closing one (“” in English, „“ in Lithuanian, «» in Spanish or French). `new-locale`
   leaves it empty, and `npm run lessons:check` fails until you fill it (with the source's marks the

@@ -40,7 +40,7 @@
 # signs (a triangle, a letter A), not as logos.
 id: 34-install-app
 status: published
-translatedFrom: {lang: lt, source: "af88585bd521", practice: "b28f52192a2e"}
+translatedFrom: {lang: lt, source: "f97f78e0e0bf", practice: "b28f52192a2e"}
 order: 125
 group: device
 reviewed: 2026-12-24
@@ -72,7 +72,7 @@ steps:
     text: You will look for Wikipedia, a free encyclopedia. The store will show several lines. You tell the real app by its name and its maker.
     compare:
       - text: '**Ad** · a word game'
-        why: An ad often stands first, though you did not look for it. On an Android phone its label is **Sponsored**, on an iPhone **Ad**.
+        why: An ad often comes first, though you did not look for it. On an Android phone its label is **Sponsored**, on an iPhone **Ad**.
         good: false
       - text: “Wikipidia” · made by an unknown company
         why: One letter of the name is different, and the maker is not the right one.
@@ -88,22 +88,22 @@ steps:
       Open **Play Store** (1), the coloured triangle. Press the magnifying glass (2) and type **Wikipedia**. A list appears under the box. Press that name in it.
     image:
       src: media/shared/apps/store-android.svg
-      alt: 'Two Android phones. 1, on the home screen the sign of the store, a triangle, is ringed. 2, at the top of the opened store the search box with a magnifying glass is ringed.'
+      alt: 'Two Android phones. 1, on the home screen the icon of the store, a triangle, is ringed. 2, at the top of the opened store the search box with a magnifying glass is ringed.'
       marked: [Play Store, magnifying glass]
       unmarked: {Wikipedia: later}
-    tip: Cannot find the sign? Swipe up on the home screen and all your apps open. The magnifying glass is sometimes at the bottom of the screen. Does the store ask you to sign in? It needs a Google account.
+    tip: Cannot find the icon? Swipe up on the home screen and all your apps open. The magnifying glass is sometimes at the bottom of the screen. Does the store ask you to sign in? It needs a Google account.
   - title: Open the store and search
     kind: do
     only: [iphone]
     away: true
     text: |
-      Open **App Store** (1), the blue sign with a white letter A. At the bottom right, press the magnifying glass (2) and type **Wikipedia**. A list appears. Press that name in it.
+      Open **App Store** (1), the blue icon with a white letter A. At the bottom right, press the magnifying glass (2) and type **Wikipedia**. A list appears. Press that name in it.
     image:
       src: media/shared/apps/store-iphone.svg
-      alt: 'Two iPhones. 1, on the home screen the sign of the store, a letter A, is ringed. 2, at the bottom right of the opened store the round button with a magnifying glass is ringed.'
+      alt: 'Two iPhones. 1, on the home screen the icon of the store, a letter A, is ringed. 2, at the bottom right of the opened store the round button with a magnifying glass is ringed.'
       marked: [App Store, magnifying glass]
       unmarked: {Wikipedia: later}
-    tip: Cannot find the sign? Swipe left on the home screen to its last page. All your apps are there. Does the store ask you to sign in? It needs an Apple Account.
+    tip: Cannot find the icon? Swipe left on the home screen to its last page. All your apps are there. Does the store ask you to sign in? It needs an Apple Account.
   - title: Check it and install it
     kind: do
     only: [android]
@@ -144,7 +144,7 @@ steps:
       src: media/shared/apps/open-iphone.svg
       alt: 'The same page once the app is installed. Enlarged on the right: by the name Wikipedia the dark button that opens the app is ringed.'
       marked: [Open]
-    tip: Later you find the app on your home screen. No longer need it? Hold a finger on its sign, press **Remove App**, then **Delete App**.
+    tip: Later you find the app on your home screen. No longer need it? Hold your finger on its icon, press **Remove App**, then **Delete App**.
   - title: Now the app you need
     kind: do
     away: true

@@ -14,7 +14,7 @@
 # No real shop is named as good or bad. The drawing is shared and wordless (media/shared/shop/search-reviews.svg); steps 1 and 2 use a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "2a47dc85c7d4", practice: "343c98172a9c"}
+translatedFrom: {lang: lt, source: "98cd136633ee", practice: "343c98172a9c"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe
@@ -65,7 +65,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       AI first says whether the shop looks real, and explains why.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    there: There, hold your finger on the box, press **Paste**, then press the arrow.
     prompt: |
       Is this shop real? “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
     image:
@@ -79,7 +79,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       AI says whether the shop looks real, and why.
-    there: There, click the box, press Ctrl and V, then the arrow.
+    there: There, click the box, press Ctrl and V, then press the arrow.
     prompt: |
       Is this shop real? “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
     image:
@@ -93,7 +93,7 @@ steps:
       Open the shop, scroll to the bottom and take a screenshot.
     only: [android]
     prompt: Is this shop real? What else should I check before I pay?
-    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
+    there: There, press **+** (1), **Photos** (2) and choose the screenshot. Hold your finger on the box, press **Paste**, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
@@ -107,7 +107,7 @@ steps:
       Open the shop, scroll to the bottom and take a screenshot.
     only: [iphone]
     prompt: Is this shop real? What else should I check before I pay?
-    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Hold your finger on the box, press “Paste”, then the arrow.
+    there: There, press **+** (1), **Photo Library** (2) and choose the screenshot. Hold your finger on the box, press **Paste**, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
@@ -120,7 +120,7 @@ steps:
     text: |
       Open the shop, scroll to the bottom and take a screenshot.
     only: [windows, mac, chromebook]
-    there: Paste the screenshot (Ctrl and V), type **Is this shop real?** (1), press the arrow (2).
+    there: Paste the screenshot (Ctrl and V), type **Is this shop real?** (1), then press the arrow (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text field: the pasted picture, the question under it (1) and, at the right end, the round send button with the arrow (2).'

@@ -13,7 +13,7 @@ id: 48-update-phone
 status: published
 order: 130
 group: device
-translatedFrom: {lang: lt, source: "77935e0049b0", practice: "5eea3554fbcc"}
+translatedFrom: {lang: lt, source: "1610bc192266", practice: "5eea3554fbcc"}
 reviewed: 2026-12-24
 title: Update your phone
 summary: Updates close the gaps scammers creep through. Find the update in Settings and install it.
@@ -57,7 +57,7 @@ steps:
       Plug in the charger and connect to Wi-Fi. Open the **Settings** app. Press **General** (1), then **Software Update** (2).
     image:
       src: media/shared/update/update-path-iphone.svg
-      alt: 'Two iPhones with the settings list. 1: a ringed line with a cogwheel in the middle of the list. 2: on the next page, the ringed second line with a round arrow sign.'
+      alt: 'Two iPhones with the settings list. 1: a ringed line with a gear in the middle of the list. 2: on the next page, the ringed second line with a round arrow sign.'
       marked: [General, Software Update]
       unmarked: {Settings: earlier}
     tip: Can't find it? In Settings, press the search at the bottom of the screen (at the top on older iPhones). Type “update” and press the line that appears.
@@ -70,7 +70,7 @@ steps:
       src: media/shared/update/update-install.svg
       alt: 'The update page on a phone, with a round arrow sign and a description. At the bottom, a dark button. On the right it is enlarged and ringed (1).'
       marked: [button]
-    tip: It says the latest version is already installed? All good, press **Continue**.
+    tip: 'It says the latest version is already installed? All good: press **Continue**.'
     warning: Don't turn it off or unplug it while it installs.
 ---
 The phone often offers to update by itself. Say yes; the evening, on the charger, is a good time.

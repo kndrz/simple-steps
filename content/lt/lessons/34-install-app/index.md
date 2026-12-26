@@ -71,7 +71,7 @@ steps:
     text: Ieškosite nemokamos enciklopedijos „Wikipedia“. Parduotuvė parodys kelias eilutes. Tikrą programėlę atpažinsite iš pavadinimo ir kūrėjo.
     compare:
       - text: '**Reklama** · žodžių žaidimas'
-        why: Reklama dažnai stovi pirma, nors jos neieškojote. „Android“ telefone jos žymė – **Remiama**.
+        why: Reklama dažnai stovi pirma, nors jos neieškojote. „Android“ telefone jos žymė – **Remiama**, „iPhone“ – **Reklama**.
         good: false
       - text: „Wikipidia“ · kūrėjas – nežinoma įmonė
         why: Pavadinime kita raidė, kūrėjas ne tas.
@@ -87,10 +87,10 @@ steps:
       Atidarykite programėlę **„Play“ parduotuvė** (1) – spalvotą trikampį. Spauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Sąraše spauskite tą pavadinimą.
     image:
       src: media/shared/apps/store-android.svg
-      alt: 'Du „Android“ telefonai. 1 – pradžios ekrane apibrėžta parduotuvės piktograma su trikampiu. 2 – atsivėrusios parduotuvės viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu.'
+      alt: 'Du „Android“ telefonai. 1 – pradžios ekrane apibrėžta parduotuvės piktograma su trikampiu. 2 – atsidariusios parduotuvės viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu.'
       marked: [„Play“ parduotuvė, didinamąjį stiklą]
       unmarked: {Wikipedia: later}
-    tip: Ženklo nerandate? Pradžios ekraną braukite aukštyn – atsivers visos programėlės. Didinamasis stiklas kartais būna ekrano apačioje. Parduotuvė prašo prisijungti? Jai reikia „Google“ paskyros.
+    tip: Ženklo nerandate? Pradžios ekraną braukite aukštyn – atsidarys visos programėlės. Didinamasis stiklas kartais būna ekrano apačioje. Parduotuvė prašo prisijungti? Jai reikia „Google“ paskyros.
   - title: Ieškokite parduotuvėje
     kind: do
     only: [iphone]
@@ -99,7 +99,7 @@ steps:
       Atidarykite programėlę **„App Store“** (1) – mėlyną piktogramą su balta raide A. Apačioje dešinėje spauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Sąraše spauskite tą pavadinimą.
     image:
       src: media/shared/apps/store-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – pradžios ekrane apibrėžta parduotuvės piktograma su raide A. 2 – atsivėrusios parduotuvės apačioje dešinėje apibrėžtas apskritas mygtukas su didinamuoju stiklu.'
+      alt: 'Du „iPhone“ telefonai. 1 – pradžios ekrane apibrėžta parduotuvės piktograma su raide A. 2 – atsidariusios parduotuvės apačioje dešinėje apibrėžtas apskritas mygtukas su didinamuoju stiklu.'
       marked: [„App Store“, didinamąjį stiklą]
       unmarked: {Wikipedia: later}
     tip: Ženklo nerandate? Pradžios ekraną braukite į kairę iki paskutinio puslapio – ten visos programėlės. Parduotuvė prašo prisijungti? Jai reikia „Apple“ paskyros.
@@ -127,7 +127,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Palaukite, kol programėlė įsidiegs. Vietoje vieno mygtuko atsiras du. Spauskite dešinįjį, ne „Pašalinti“ – programėlė atsivers.
+    text: Palaukite, kol programėlė įsidiegs. Vietoje vieno mygtuko atsiras du. Spauskite dešinįjį, ne „Pašalinti“ – programėlė atsidarys.
     image:
       src: media/shared/apps/open-android.svg
       alt: 'Tas pats puslapis, kai programėlė įdiegta. Dešinėje padidinta: vietoje vieno mygtuko – du, apibrėžtas dešinysis, tamsus.'

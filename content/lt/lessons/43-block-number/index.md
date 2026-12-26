@@ -52,7 +52,7 @@ steps:
       „Samsung“ telefone paspauskite skambutį, tada ⓘ („Informacija“) ir apačioje – „Blokuoti“.
     image:
       src: media/shared/basics/block-find-android.svg
-      alt: 'Du „Android“ telefonai. 1 – skambučių sąraše apibrėžtas viršutinis skambutis. 2 – po juo atsivėrusiame meniu apibrėžta eilutė su perbrauktu apskritimu.'
+      alt: 'Du „Android“ telefonai. 1 – skambučių sąraše apibrėžtas viršutinis skambutis. 2 – po juo atsidariusiame meniu apibrėžta eilutė su perbrauktu apskritimu.'
       marked: [Blokuoti / pranešti apie šlamštą]
       unmarked: {Telefonas: earlier}
     tip: Skambučių sąrašo nematote? Apačioje paspauskite **Skambučių istorija**. Užrašas kitas? Ieškokite perbraukto apskritimo.
@@ -64,7 +64,7 @@ steps:
       Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite ⓘ šalia to numerio (1). Nėra ⓘ? Paspauskite patį numerį, ne mėlyną ragelį. Slinkite žemyn ir paspauskite raudoną užrašą **Blokuoti adresatą** (2).
     image:
       src: media/shared/basics/block-find-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – skambučių sąraše apibrėžtas raidės i ženklas apskritime šalia viršutinio numerio. 2 – atsivėrusio puslapio apačioje apibrėžta raudona eilutė.'
+      alt: 'Du „iPhone“ telefonai. 1 – skambučių sąraše apibrėžtas raidės i ženklas apskritime šalia viršutinio numerio. 2 – atsidariusio puslapio apačioje apibrėžta raudona eilutė.'
       marked: [Blokuoti adresatą]
       unmarked: {Telefonas: earlier}
     tip: Raudonos eilutės nematote? Slinkite puslapį žemyn.
@@ -85,7 +85,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Telefonas paklaus dar kartą. Paspauskite raudoną užrašą **Blokuoti adresatą** (1). Apačioje raudona eilutė taps mėlyna.
+      Telefonas paklaus dar kartą. Paspauskite raudoną užrašą **Blokuoti adresatą** (1). Apačioje raudona eilutė taps mėlyna ir siūlys atblokuoti.
 
       Užblokavote ne tą numerį? Paspauskite tą mėlyną eilutę – ji atblokuoja.
     image:

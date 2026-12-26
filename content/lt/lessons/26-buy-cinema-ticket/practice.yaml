@@ -44,7 +44,7 @@ try:
       show: films
       ask: Norite į kiną, bet neaišku, ką spausti. Parodykite ekraną DI. Paspauskite „Ekrano kopija“.
       feedback:
-        right: Turite savo ekrano nuotrauką. Tikrame telefone ją padarysite šoniniais mygtukais.
+        right: Turite savo ekrano nuotrauką. Telefone ją padarysite šoniniais mygtukais, kompiuteryje – klavišais.
         again: Pirmiausia parodykite ekraną DI. Mygtukas – virš kino puslapio.
         hint: Tai platus tamsus mygtukas viršuje, „Ekrano kopija“.
     - do: tap
@@ -125,7 +125,7 @@ check:
         why: Taip galite nueiti ne ten ar net sumokėti. Geriau paklausti DI su ekrano kopija.
       - text: Uždarau puslapį ir pabandysiu kitą kartą, kai turėsiu laiko.
         why: Kitą kartą bus ta pati painiava. Dabar užtenka ekrano kopijos ir vieno klausimo.
-  - question: Atsivėrė mokėjimo puslapis, jame matyti jūsų kortelės numeris. Nežinote, ką spausti. Ką darote?
+  - question: Atsidarė mokėjimo puslapis, jame matyti jūsų kortelės numeris. Nežinote, ką spausti. Ką darote?
     image:
       src: media/shared/tickets/pay.svg
       alt: 'Užsakymas telefone, dešinėje padidintas. 1 – filmas, diena ir laikas, 2 – laukelis el. paštui, 3 – apmokėjimo būdai.'
@@ -146,6 +146,3 @@ check:
         why: Galite sumokėti dukart. Pirmiausia pažiūrėkite aplanke „Šlamštas“.
       - text: Laukiu iki filmo pradžios.
         why: Pažiūrėkite dabar, kol yra laiko parašyti kino teatrui.
-
-# „Pabandykite patys“ (docs/LESSONS.md, „Try it“): tokia pati užduotis su kitu pavyzdžiu, be žingsnių.
-own: Susiraskite koncertą ar spektaklį savo mieste ir nueikite iki vietų pasirinkimo. Pirkti nebūtina.
