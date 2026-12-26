@@ -248,6 +248,22 @@ test('a step whose screen holds a secret: "Stuck?" has no screenshot and no AI a
   expect(secret, 'steps whose screen holds a secret').toBeGreaterThan(5);
 });
 
+/** A lesson that is `sensitive:` as a whole (a scam that copies a command, lesson 167) keeps its Check page's "Stuck?" safe too. */
+test('a sensitive lesson: its Check page\'s "Stuck?" has no screenshot and no AI app either', () => {
+  test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
+  const misses: string[] = [];
+  let checked = 0;
+  for (const p of builtPages()) {
+    const m = p.match(/^(?:[a-z-]+\/)?lessons\/([^/]+)\/check\/$/);
+    if (!m || !lessonOf(langOf(p), m[1]!)?.sensitive) continue;
+    checked++;
+    const help = html(p).split('<section id="help"')[1] ?? '';
+    if (/data-prompt-copy|class="help-ai"|data-detour/.test(help)) misses.push(`${p}: "Stuck?" offers the AI app or a screenshot`);
+  }
+  expect(misses).toEqual([]);
+  expect(checked, 'Check pages of sensitive lessons').toBeGreaterThan(0);
+});
+
 test('lesson 29 (a bank\'s confirmation): "Stuck?" is titled "ask a person", says why, and keeps sending the step and printing', async ({
   page,
 }) => {
