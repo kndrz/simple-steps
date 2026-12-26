@@ -7,9 +7,9 @@
 # Saugumas: numerio iš įtartinos žinutės nespauskite – banko numerį imkite iš kortelės ar banko svetainės (4 pamoka).
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/callnumber/); numeris +000 600 00000
 # netikras.
-id: 100-call-from-message
+id: 101-call-from-message
 status: published
-order: 335
+order: 340
 group: device
 reviewed: 2026-12-26
 title: Paskambinkite numeriu iš žinutės

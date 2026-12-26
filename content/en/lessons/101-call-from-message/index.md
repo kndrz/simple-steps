@@ -7,12 +7,12 @@
 # Safety: never press a number from a suspicious message; take the bank's number from your card or its website
 # (lesson 04).
 # All pictures are wordless drawings shared by every language (media/shared/callnumber/); +000 600 00000 is made up.
-id: 100-call-from-message
+id: 101-call-from-message
 status: published
-order: 335
+order: 340
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "af135a7669c9", practice: "3a5a0315a62a"}
+translatedFrom: {lang: lt, source: "bb78e18e98e4", practice: "7a5930d57948"}
 title: Call a number from a message
 summary: No need to copy a number from a message or a website. Press it, the phone types it in for you, and you only have to call.
 minutes: 2
