@@ -219,11 +219,13 @@ export function initFit() {
   // the step's words (2026-12-23: the words come first) by its zoom key: at 768 × 1000 the keys ran
   // through "Make the picture bigger". The answer cards of a comparison each on its own, whole (owner on
   // an iPhone, lesson 34: the second card cut by Back / Next). Not the Do block (DO_BLOCK): it stays
-  // where the step's words leave it, cut by the keys or not. Its read lines (DO_LINES) may wait
+  // where the step's words leave it, cut by the keys or not. The picture under a step's example chat
+  // (`.player-figure-example`, no data-fit-media: fit does not place it) by its zoom key as well
+  // (lesson 92 at 412 × 915: Back / Next cut "Make the picture bigger" in half). Its read lines (DO_LINES) may wait
   // whole under the keys (clearCuts).
   const blocks = [
     ...document.querySelectorAll<HTMLElement>(
-      `.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), ${DO_LINES}, [data-fit-media], .player-try [data-try]:not([hidden]) > :not(template, script), .player-media > .compare > .compare-item`,
+      `.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), ${DO_LINES}, [data-fit-media], .player-figure-example, .player-try [data-try]:not([hidden]) > :not(template, script), .player-media > .compare > .compare-item`,
     ),
   ].filter((block) => !block.matches(DO_BLOCK));
 
@@ -433,7 +435,7 @@ export function initFit() {
     const card = block.matches('.compare-item');
     const controls = block.matches(`[data-did-it], .compare-item, ${CONTROLS}`)
       ? [block]
-      : block.matches('[data-fit-media]')
+      : block.matches('[data-fit-media], .player-figure-example')
         ? [...block.querySelectorAll<HTMLElement>(`.zoom-hint, ${CONTROLS}`)].filter((control) => !control.matches('.zoom-link'))
         : [...block.querySelectorAll<HTMLElement>(CONTROLS)];
     // Only what stands under the keys: on a laptop they stand under the words' column, and the
@@ -666,7 +668,9 @@ export function initFit() {
       const words = document.createRange();
       words.selectNodeContents(key);
       const lines = [...words.getClientRects()].filter((r) => r.height > 0);
-      if (lines.length && Math.max(...lines.map((r) => r.bottom)) <= edge + 0.5) continue;
+      // A box to type in has no words of its own; a key showing 48px or more keeps its place (inSight).
+      if (!lines.length || Math.max(...lines.map((r) => r.bottom)) <= edge + 0.5) continue;
+      if (edge - box.top >= PRESSABLE * remPx()) continue;
       cover = Math.max(cover, Math.ceil(edge - box.top) + 1);
     }
     if (cover) nav.style.setProperty('--more-cover', `${cover}px`);
@@ -686,16 +690,23 @@ export function initFit() {
     if (!phonePartsUnder(keysTop() - window.scrollY)) return;
     nav.style.removeProperty('--more-cover');
     const before = inSight();
+    // The step's first line stays in sight when it was (fold.spec.ts): a picture over the words gives way for it.
+    const lineUp = () => {
+      const line = text ? firstLineBottom(text) : null;
+      return line === null || line <= keysTop() - window.scrollY + 0.5;
+    };
+    const wasUp = lineUp();
+    const fits = () => stillInSight(before) && (!wasUp || lineUp());
     const snug = player?.classList.contains('is-snug') ?? true;
     nav.setAttribute('data-more-first', '');
     nav.setAttribute('data-more-below', '');
     // The picture keeps its place and gives way first, down to its smallest (fitPicture): placed
     // again for the taller bar it went under the Do block, out of sight (lesson 6 step 2 at 360 × 640).
     fitAll(true);
-    if (stillInSight(before)) return coverCut();
+    if (fits()) return coverCut();
     player?.classList.add('is-snug', 'is-words-close');
     fitAll(true);
-    if (stillInSight(before)) return coverCut();
+    if (fits()) return coverCut();
     player?.classList.remove('is-words-close');
     if (!snug) player?.classList.remove('is-snug');
     nav.removeAttribute('data-more-first');

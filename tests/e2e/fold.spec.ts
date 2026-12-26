@@ -152,6 +152,8 @@ async function measure(page: Page, path: string) {
         ),
       ),
       moreBelow: document.querySelector('.player-nav')?.hasAttribute('data-more-below') ?? false,
+      // px the bar grows over a key it would cut through its words (src/scripts/fit.ts › coverCut).
+      cover: Number.parseFloat(document.querySelector<HTMLElement>('.player-nav')?.style.getPropertyValue('--more-cover') ?? '') || 0,
       task: tryBlock ? firstLine(tryBlock.querySelector('[data-try-ask]')) : null,
       screen: tryBlock ? box(tryBlock.querySelector('[data-try-screen]')) : null,
       // What a learner presses after the step's text and in "Try it" (src/scripts/fit.ts moves them).
@@ -233,8 +235,9 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
   if (m.scrollY !== 0) wrong(`opens scrolled to ${m.scrollY}`);
   if (!m.barOneRow) wrong('the top keys take two rows');
   if (!m.navOneRow) wrong('Back and Next take two rows');
-  // "More below" over a phone's Open step adds one row of words, 32px at most (open.spec.ts), over the keys.
-  if (m.nav.height > (m.moreBelow ? 112 : 80)) wrong(`the bar with Back / Next is ${m.nav.height}px tall`);
+  // "More below" over a phone's Open step adds one row of words, 32px at most (open.spec.ts), over the
+  // keys, and grows over a key it would slice (less than 48px of it, coverCut).
+  if (m.nav.height - (m.moreBelow ? m.cover : 0) > (m.moreBelow ? 112 : 80)) wrong(`the bar with Back / Next is ${m.nav.height}px tall`);
   if (!m.keysWhole) wrong('the words of a key spill out of it');
   for (const k of m.inText) if (cut(k.box, keys)) wrong(`${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}`);
   if (m.h1.top < 0 || m.h1.bottom > keys) wrong(`title at ${m.h1.top}-${m.h1.bottom}`);
@@ -437,7 +440,8 @@ for (const { iphone, ...size } of PHONES) {
  * (docs/DESIGN.md, "Wide screens"). The title and the first line of the step's text stand above
  * Back / Next on every step, in every language; with the come-back card, its title (then the text
  * once it is closed). And on nearly every step (at least 88%) the whole text stands above them; where
- * it runs on under them, "More below: scroll down" stands over them (and nowhere else).
+ * it runs on under them, or the column beside the words runs past the screen's foot, "More below:
+ * scroll down" stands over them (and nowhere else).
  */
 for (const l of locales) {
   test(`laptop 1280x800, ${l}: the title and the first line of the text above Back / Next`, async ({ page }, info) => {
@@ -455,8 +459,15 @@ for (const l of locales) {
         const keys = m.nav.top;
         const where = `${path}${closed ? ' [card closed]' : ''}`;
         if (!m.card && m.textBox && m.textBox.bottom > keys + 4) runsUnder.push(`${where} by ${m.textBox.bottom - keys}px`);
-        // Words under the keys say so over them, and only then (walk round 11: line 4 waited there unseen).
-        if (m.moreBelow !== m.lastPart > keys + 4)
+        // Words under the keys say so over them, and only then (walk round 11: line 4 waited there unseen);
+        // so does the column beside the words running on past the screen's foot (PR 292 review:
+        // lesson 6 step 1's example chat, src/scripts/more-below.ts).
+        const columnPast = await page.evaluate(() =>
+          [...document.querySelectorAll('.player-media > *')].some(
+            (el) => el.getClientRects().length > 0 && el.getBoundingClientRect().bottom > window.innerHeight + 4,
+          ),
+        );
+        if (m.moreBelow !== (m.lastPart > keys + 4 || columnPast))
           unsaid.push(`${where}: "More below" ${m.moreBelow ? 'on' : 'off'}, the step ends at ${m.lastPart} (keys at ${keys})`);
         if (m.h1.top < 0 || m.h1.bottom > keys) misses.push(`${where}: title at ${m.h1.top}-${m.h1.bottom} (keys at ${keys})`);
         const first = m.card ? m.cardTitle : m.text;
