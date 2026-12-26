@@ -19,7 +19,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/bluetooth/car-*.svg).
 id: 177-car-bluetooth
 status: published
-translatedFrom: {lang: lt, source: "656a98f57adc", practice: "841252c164b8"}
+translatedFrom: {lang: lt, source: "28cab6e87700", practice: "841252c164b8"}
 unverified: "The phone's and the car's words come from Google, Apple, Kia and Tesla help pages; nobody checked the Pair button, choosing the sound source or switching on the ignition on a real phone and car"
 order: 417
 group: device
@@ -79,7 +79,7 @@ steps:
   - title: Compare the code
     kind: do
     away: true
-    text: The phone and the car's screen must show the same code. Then press “Pair” on the phone (1), and confirm on the car if it asks (2). Codes differ? Cancel. Let only your own car see your contacts, not a rented one.
+    text: The phone and the car's screen must show the same code. Then press “Pair” on the phone (1), and confirm on the car if it asks (2). Codes differ? Cancel. Asked about contacts? Allow it only in your own car, not a rented one.
     image:
       src: media/shared/bluetooth/car-code.svg
       alt: "The same code, 482 913, on a phone and on a car's screen. 1: the dark confirm button on the phone, circled. 2: the same button on the car's screen, circled."

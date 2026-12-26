@@ -126,7 +126,7 @@ steps:
       src: media/shared/textsize/slider-mac.svg
       alt: 'Nustatymų langas. 1 – dešinėje apibrėžta eilutė. 2 – ant jo atsidariusiame lange apibrėžtas slankiklio rutuliukas, rodyklė į dešinę.'
       marked: [Text size]
-    tip: Teksto dydžio eilutės nėra arba norite, kad padidėtų viskas? Nustatymų kairėje spustelėkite „Displays“, tada „Larger Text“.
+    tip: Eilutės „Text size“ nėra arba norite, kad padidėtų viskas? Nustatymų kairėje spustelėkite „Displays“, tada „Larger Text“.
   - title: Padidinkite raides
     kind: do
     only: [chromebook]

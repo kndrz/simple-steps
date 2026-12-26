@@ -78,7 +78,7 @@ steps:
   - title: Palyginkite kodą
     kind: do
     away: true
-    text: Kodas telefone ir automobilio ekrane turi būti vienodas. Tada telefone paspauskite „Susieti“ (1), o jei klausia ir automobilis – patvirtinkite ten (2). Kodai skiriasi? Atšaukite. Kontaktus leiskite matyti tik savo automobiliui, ne nuomotam.
+    text: Kodas telefone ir automobilio ekrane turi būti vienodas. Tada telefone paspauskite „Susieti“ (1), o jei klausia ir automobilis – patvirtinkite ten (2). Kodai skiriasi? Atšaukite. Klausia dėl kontaktų? Leiskite tik savo automobilyje, ne nuomotame.
     image:
       src: media/shared/bluetooth/car-code.svg
       alt: 'Telefone ir automobilio ekrane tas pats kodas 482 913. 1 – telefone apibrėžtas tamsus patvirtinimo mygtukas. 2 – toks pat mygtukas apibrėžtas automobilio ekrane.'

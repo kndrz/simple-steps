@@ -106,7 +106,7 @@ steps:
     text: Click the program you don't need (1). Leave any you don't recognise. At the top of the screen, click **File** (2), then **Move to Trash** (3). If it asks for a password, type your Mac's.
     image:
       src: media/shared/programs/remove-mac.svg
-      alt: 'The programs folder. 1: one program, outlined. 2: the second menu word at the top of the screen, outlined. 3: in the menu that opened, the red line with a bin sign, outlined.'
+      alt: 'The programs folder. 1: one program, outlined. 2: the second menu word at the top of the screen, outlined. 3: in the menu that opened, the line with a bin sign, outlined.'
       marked: [File, Move to Trash]
     tip: Is there another one beside it with the word “Uninstall”? Double-click that one, and it removes everything itself.
   - title: Empty the Trash
