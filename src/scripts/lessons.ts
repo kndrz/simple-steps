@@ -120,6 +120,21 @@ function revealKey() {
 if (list) {
   // Opened at a card: every card at its real height from the start, so the browser's own jump lands.
   if (location.hash.startsWith('#lesson-')) list.classList.add('is-whole');
+  // The text made bigger or smaller with the list open (the browser's text size): out of sight, a card
+  // keeps the height it had at the old size (content-visibility, pages.css), and its words, laid out
+  // at the new one, run into the next card. A probe 1rem wide, unseen, says so (as in fit.ts); from
+  // then on every card is laid out at its real height.
+  const probe = document.createElement('span');
+  probe.setAttribute('aria-hidden', 'true');
+  Object.assign(probe.style, { position: 'absolute', top: '0', left: '0', width: '1rem', height: '0', visibility: 'hidden' });
+  document.body.append(probe);
+  const rem = probe.getBoundingClientRect().width;
+  const sizes = new ResizeObserver(() => {
+    if (Math.abs(probe.getBoundingClientRect().width - rem) < 0.5) return;
+    list.classList.add('is-whole');
+    sizes.disconnect();
+  });
+  sizes.observe(probe);
   render(progressStore().get());
   const afterJump = () => requestAnimationFrame(() => requestAnimationFrame(revealKey));
   if (document.readyState === 'complete') afterJump();
