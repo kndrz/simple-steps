@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 170 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite žodžius,
 # palikite atsakymų tvarką ir right:. Be „Pabandykite“ ekrano: mokinys daro tikrame telefone.
 check:
-  - question: Darbo grupė kasdien siunčia dešimtis vaizdo įrašų, ir telefonas pilnas. Ką darote?
+  - question: Darbo grupė kasdien siunčia dešimtis vaizdo įrašų. Kaip neleisti jiems užpildyti telefono?
     answers:
       - text: Išeinu iš grupės.
         why: Nebūtina. Užtenka, kad vaizdo įrašai nesisiųstų patys.
