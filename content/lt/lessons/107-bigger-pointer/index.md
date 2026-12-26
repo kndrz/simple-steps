@@ -10,8 +10,8 @@
 # - „Mac“: „System Settings“ › „Accessibility“ › „Display“ › slankiklis „Pointer size“; greitai pajudinus pelę,
 #   žymiklis trumpam padidėja („Apple“ „Mac User Guide“, support.apple.com/guide/mac-help/mchlp2920). „macOS“
 #   lietuviškai neišversta, todėl jos žodžiai – angliški, paryškinti skliaustuose (docs/style/lt.md).
-# - „Chromebook“: „Nustatymai“ › „Pritaikymas neįgaliesiems“ › „Žymeklis ir jutiklinė planšetė“ › didelis pelės
-#   žymeklis su dydžio slankikliu (Google „Chromebook“ pagalba, support.google.com/chromebook/answer/177893?hl=lt).
+# - „Chromebook“: „Nustatymai“ › „Pritaikomumas“ › „Žymeklis ir jutiklinė dalis“ › didelis pelės
+#   žymeklis su dydžio slankikliu (Google „Chromebook“ pagalba, support.google.com/chromebook/answer/177893?hl=lt, skaityta 2026-12-26).
 #   Tikslūs žodžiai nepatikrinti, todėl tekstas juos aprašo.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/pointer/).
 id: 107-bigger-pointer
@@ -31,7 +31,7 @@ platforms: [windows, mac, chromebook]
 short:
   - „Windows“ – kartu paspauskite „Windows“ klavišą ir „U“, pasirinkite eilutę apie pelės žymiklį.
   - „Mac“ – atidarykite nustatymus (**System Settings**), tada pritaikymą (**Accessibility**) › ekraną (**Display**).
-  - „Chromebook“ – nustatymuose atidarykite pritaikymą neįgaliesiems ir įjunkite didelį žymiklį.
+  - „Chromebook“ – nustatymuose atidarykite **Pritaikomumas** › **Žymeklis ir jutiklinė dalis** ir įjunkite didelį žymiklį.
   - Patempkite žymiklio dydžio slankiklį į dešinę.
   - Žymiklis padidės iš karto, nieko išsaugoti nereikia.
 steps:
@@ -73,9 +73,11 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Apačioje dešinėje paspauskite laikrodį, tada krumpliaratį. Atidarykite skiltį apie pritaikymą neįgaliesiems ir eilutę apie žymiklį (1). Įjunkite didelį žymiklį ir patempkite dydžio slankiklį į dešinę (2).
+    text: Apačioje dešinėje paspauskite laikrodį, tada krumpliaratį. Atidarykite skiltį **Pritaikomumas**, tada **Žymeklis ir jutiklinė dalis** (1). Įjunkite didelį žymiklį ir patempkite dydžio slankiklį į dešinę (2).
     image:
       src: media/shared/pointer/pointer-chromebook.svg
       alt: 'Du nustatymų langai. 1 – kairiajame apibrėžta viena eilutė. 2 – dešiniajame apibrėžtas jungiklis ir slankiklis, šalia – mažas ir didelis žymiklis.'
+      marked: [Žymeklis ir jutiklinė dalis]
+      unmarked: {Pritaikomumas: earlier}
 ---
 Pametėte žymiklį „Mac“ kompiuteryje? Greitai pajudinkite pelę – jis trumpam padidės.

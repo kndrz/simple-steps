@@ -150,7 +150,7 @@ check:
         why: Nothing here pops up by itself, and nothing has a timer. Press **Stuck?** at the top.
   - question: Yesterday you stopped halfway. Today you open the website on the same phone or computer. How do you continue the lesson?
     answers:
-      - text: On the home page, I press **Continue where you stopped**.
+      - text: On the home page, I press the yellow button **Continue from step …**.
         right: true
         why: On the same device the website remembers which steps you have seen. You don't need to do anything.
       - text: I open **My progress** and make an account first.

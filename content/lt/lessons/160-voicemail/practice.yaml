@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 160 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Ekrano viršuje atsirado ženklas su dviem ratukais. Ką tai reiškia?
+    answers:
+      - text: Telefone virusas.
+        why: Ne. Tai balso žinutės ženklas.
+      - text: Kažkas paliko balso žinutę.
+        right: true
+        why: Palaikykite 1 ir ją išklausysite.
+      - text: Baigiasi vieta telefono atmintyje, reikia trinti.
+        why: Ne. Tai balso žinutės ženklas.
+  - question: Klaviatūroje trumpai paspaudėte 1 – atsirado tik skaičius 1. Kodėl neskambina?
+    answers:
+      - text: Balso paštas neveikia.
+        why: Gal ir veikia – 1 reikia palaikyti, ne paspausti.
+      - text: Reikėjo 1 palaikyti, ne paspausti.
+        right: true
+        why: Palaikius telefonas paskambins į balso paštą.
+      - text: Reikia pirma įsidiegti atskirą programėlę balso paštui.
+        why: Nereikia. Užtenka palaikyti 1.
+  - question: Balso žinutė sako „Skubiai paskambinkite šiuo numeriu, kitaip užblokuosime sąskaitą“. Ką darote?
+    answers:
+      - text: Iškart skambinu tuo numeriu.
+        why: Taip veikia sukčiai. Skambinkite bankui jums žinomu numeriu.
+      - text: Neskambinu – patikrinu per savo banką.
+        right: true
+        why: Tikras bankas taip negąsdina. Paskambinkite jam patys.
+      - text: Perklausau dar kelis kartus ir tada skambinu.
+        why: Taip veikia sukčiai. Neskambinkite nurodytu numeriu.
