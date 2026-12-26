@@ -3,8 +3,8 @@
 check:
   - question: Žemėlapyje gatvių pavadinimai per smulkūs. Ką darote?
     image:
-      src: media/shared/pinch/pinch-open.svg
-      alt: 'Telefonas su puslapiu, ant jo du pirštai, rodyklės rodo juos tolstant.'
+      src: media/shared/pinch/pinch-map.svg
+      alt: 'Telefonas su žemėlapiu, gatvių pavadinimai labai smulkūs.'
     answers:
       - text: Praskečiu du pirštus.
         right: true
@@ -18,8 +18,8 @@ check:
       - text: Stumiu nuotrauką vienu pirštu.
         right: true
         why: Padidintą vaizdą galima stumti į bet kurią pusę.
-      - text: Sumažinu ir padidinu iš naujo.
-        why: Galima, bet ilgiau. Tiesiog pastumkite vienu pirštu.
+      - text: Laukiu, kol nuotrauka pasislinks pati.
+        why: Pati nepasislinks. Pastumkite ją vienu pirštu.
       - text: Pasuku telefoną.
         why: Vaizdas pasisuks, bet ta vieta neatsiras. Pastumkite pirštu.
   - question: Nuotrauka padidinta per daug. Kaip grąžinti?

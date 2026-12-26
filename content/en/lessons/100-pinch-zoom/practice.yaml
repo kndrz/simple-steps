@@ -3,8 +3,8 @@
 check:
   - question: The street names on a map are too small. What do you do?
     image:
-      src: media/shared/pinch/pinch-open.svg
-      alt: 'A phone with a page, two fingers on it, with arrows showing them moving apart.'
+      src: media/shared/pinch/pinch-map.svg
+      alt: 'A phone with a map; the street names are very small.'
     answers:
       - text: I spread two fingers.
         right: true
@@ -18,8 +18,8 @@ check:
       - text: I move the photo with one finger.
         right: true
         why: You can move a bigger picture in any direction.
-      - text: I make it small and zoom in again.
-        why: You could, but it takes longer. Just move it with one finger.
+      - text: I wait for the photo to move by itself.
+        why: It won't move by itself. Move it with one finger.
       - text: I turn the phone.
         why: The picture turns, but that part won't appear. Move it with your finger.
   - question: The photo is far too big now. How do you get it back?
