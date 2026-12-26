@@ -2,7 +2,7 @@
 # Įrenginio pamoka: pažiūrėti, kuri programėlė sunaudojo daugiausia akumuliatoriaus. Ne mokinio tekstas.
 # Kodėl ši pamoka: telefonas senka greičiau nei anksčiau, ir žmogus nežino kodėl. Nustatymuose matyti sąrašas
 # programėlių pagal sunaudotą energiją. Ekranas, žemėlapiai ir vaizdo įrašai daug naudoja – tai normalu; nenaudojama
-# programėlė sąrašo viršuje – ženklas ją uždaryti (98 pamoka) arba pašalinti (33 pamoka). Šalia – 46 pamoka.
+# programėlė sąrašo viršuje – ženklas ją pašalinti (33 pamoka). Šalia – 46 pamoka.
 # Facts checked (2026-12-26):
 # - „Android“ („Pixel“): „Palieskite Akumuliatorius ir tada Akumuliatoriaus energijos vartojimas.“ „Jei norite peržiūrėti
 #   akumuliatoriaus energijos vartojimą pagal programą, palieskite Peržiūrėti pagal programas.“
@@ -33,13 +33,13 @@ recipe: how-to
 level: everyday
 teaches: [battery-use]
 skills: {battery-use: "Pažiūrėti, kas naudoja akumuliatorių"}
-uses: [switch-apps, free-space]
+uses: [free-space]
 platforms: [android, iphone]
 short:
   - „Android“ telefone atidarykite **Nustatymai**, tada **Akumuliatorius** ir **Akumuliatoriaus energijos vartojimas**.
   - „iPhone“ telefone atidarykite **Nustatymai**, tada **Akumuliatorius** ir **Rodyti akumuliatoriaus naudojimo duomenis**.
   - Sąrašo viršuje – programėlė, kuri sunaudojo daugiausia.
-  - Ekranas, žemėlapiai ar vaizdo įrašai viršuje – normalu. Programėlės nenaudojate? Uždarykite arba pašalinkite ją.
+  - Ekranas, žemėlapiai ar vaizdo įrašai viršuje – normalu. Programėlės nenaudojate? Pašalinkite ją.
 steps:
   - title: Kas sąrašo viršuje – ir ar tai gerai?
     kind: read
@@ -53,7 +53,7 @@ steps:
         why: Normalu. Ekranas degė ilgai.
         good: true
       - text: Žaidimas, kurio seniai neatidarėte
-        why: Keista. Matyt, jis veikia fone – uždarykite arba pašalinkite jį.
+        why: Keista. Matyt, jis veikia fone – pašalinkite jį.
         good: false
   - title: Atidarykite akumuliatoriaus naudojimą
     kind: do
@@ -80,10 +80,10 @@ steps:
   - title: Pažiūrėkite, kas viršuje
     kind: do
     away: true
-    text: Sąrašo viršuje – programėlė, kuri sunaudojo daugiausia (1). Jos nenaudojate? Uždarykite ją arba pašalinkite.
+    text: Sąrašo viršuje – programėlė, kuri sunaudojo daugiausia (1). Jos nenaudojate? Pašalinkite ją.
     image:
       src: media/shared/batteryuse/use-list.svg
       alt: 'Telefonas su programėlių sąrašu: prie kiekvienos – procentai, 38, 21, 14, 9, 5. 1 – apibrėžta viršutinė eilutė su žaidimo pulteliu ir 38 procentais.'
     tip: Skaičius šalia programėlės rodo, kiek procentų energijos ji sunaudojo. Sąrašo nematote? Paslinkite žemyn.
 ---
-Kaip uždaryti programėlę, moko pamoka [„Pereikite į kitą atidarytą programėlę“](lesson:98-switch-apps), kaip pašalinti – [„Atlaisvinkite vietos telefono atmintyje“](lesson:33-free-space). Telefono reikia dar ilgai, o jis senka? Įjunkite [tausojimo režimą](lesson:46-battery-saver).
+Kaip pašalinti programėlę, moko pamoka [„Atlaisvinkite vietos telefono atmintyje“](lesson:33-free-space). Telefono reikia dar ilgai, o jis senka? Įjunkite [tausojimo režimą](lesson:46-battery-saver).

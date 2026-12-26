@@ -16,7 +16,7 @@ status: published
 order: 475
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "3d05b8db62cc", practice: "270e6ce132a4"}
+translatedFrom: {lang: lt, source: "d350bb762dce", practice: "270e6ce132a4"}
 unverified: "Button names and places come from help-page titles and earlier lessons; nobody has checked them on a real phone, and the Samsung way is only described"
 title: Turn on a dark screen
 summary: White screen glaring at night? Turn on the dark one. The letters stay clear and it's easier on the eyes.
@@ -88,4 +88,4 @@ steps:
       alt: 'iPhone display and brightness settings: two phone pictures, a light one and a dark one. 1: the dark one, outlined.'
     tip: Want it dark only at night? Turn on the switch under the pictures. For a quicker way, swipe down from the top-right corner, hold the brightness slider and press the button below it.
 ---
-Want the light screen back? Go to the same place and choose the light one. You can also make the colours warmer in the evening: that's lesson 108.
+Want the light screen back? Go to the same place and choose the light one. You can also make the colours warmer in the evening: see [Make your screen warmer in the evening](lesson:108-warm-screen).

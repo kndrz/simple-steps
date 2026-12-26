@@ -4,7 +4,7 @@ status: published
 order: 479
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "452154138bf7", practice: "3d91b147b993"}
+translatedFrom: {lang: lt, source: "114f6357c675", practice: "3d91b147b993"}
 unverified: "The Android words (All services, Google Contacts sync, View settings, the switch's name) and the iPhone ones (See All, Contacts) come from Google's and Apple's official help pages (2026-12-26); nobody has checked them on a real phone"
 title: Keep your contacts in your account
 summary: Your phone is lost or you get a new one, and every number stays. Your contacts are kept in your Google or Apple account.
@@ -68,7 +68,7 @@ steps:
       src: media/shared/contacts/iphone-switch.svg
       alt: An iPhone list of apps with switches. The switch in the row with an address book sign, still off, is outlined. On the right, the same row enlarged.
       marked: [Contacts]
-    tip: Have a Google account too? Choose where new contacts go in Settings › Apps › Contacts › Default Account.
+    tip: Have a Google account too? Choose where new contacts go in Settings › Apps › Contacts › Default Account. Want to be sure? On a computer, open [icloud.com](https://www.icloud.com) and sign in – Contacts shows the same people.
   - title: See that it worked
     kind: do
     only: [android]

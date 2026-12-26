@@ -15,11 +15,11 @@ check:
         why: The phone isn't broken. A long drive with navigation is a common reason.
   - question: At the top of the list is a game you haven't opened in a month. What do you do?
     answers:
-      - text: I close it or remove it.
+      - text: I remove it.
         right: true
         why: It probably runs in the background and wastes energy. If you don't need it, remove it.
       - text: Nothing. That's how it should be.
-        why: An app you don't use shouldn't be at the top. Close it or remove it.
+        why: An app you don't use shouldn't be at the top. Remove it.
       - text: I buy a new phone.
         why: No need. Closing or removing that game is enough.
   - question: Lately your phone runs down faster, and you don't know why. Where do you start?

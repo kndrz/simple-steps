@@ -41,14 +41,14 @@ short:
 steps:
   - title: Paleiskite patikrą
     kind: do
-    open: {url: https://passwords.google.com/checkup/start, label: passwords.google.com, name: „Google“ slaptažodžių tvarkyklė}
+    open: {url: https://passwords.google.com/checkup/start, label: passwords.google.com, name: Google slaptažodžių tvarkyklė}
     text: Atsidarys „Google“ slaptažodžių tvarkyklė. Jei paprašys, prisijunkite su „Google“ paskyra.
     there: Ten paspauskite **Tikrinti slaptažodžius** (1).
     image:
       src: media/shared/pwcheck/pw-open.svg
       alt: 'Puslapis passwords.google.com. Dešinėje padidinta: skydas su varnele, po juo apibrėžtas mėlynas mygtukas, 1.'
       marked: [Tikrinti slaptažodžius]
-    tip: Naršyklėje „Chrome“ patikrą rasite ir taip – „Daugiau“, „Slaptažodžiai ir automatinis pildymas“, „„Google“ slaptažodžių tvarkyklė“, kairėje „Patikra“.
+    tip: Naršyklėje „Chrome“ patikrą rasite ir taip – „Daugiau“, „Slaptažodžiai ir automatinis pildymas“, „„Google“ slaptažodžių tvarkyklė“, kairėje „Patikra“. „iPhone“ slaptažodžius, išsaugotus „Apple“ programoje „Slaptažodžiai“, tikrina pati ta programa.
   - title: Pažiūrėkite, kas rasta
     kind: do
     text: Patikra rodo tris grupes – pažeisti (1), naudojami keliose paskyrose (2) ir silpni (3). Pirmiausia paspauskite eilutę su raudonu trikampiu (1).
@@ -56,7 +56,7 @@ steps:
       src: media/shared/pwcheck/pw-groups.svg
       alt: 'Puslapis passwords.google.com su trimis eilutėmis. 1 – su raudonu trikampiu. 2 – su dviem kvadratais. 3 – su žemais stulpeliais.'
       marked: [raudonu trikampiu]
-    tip: Visur žalia? Puiku, keisti nieko nereikia. Grupės nėra? Vadinasi, joje nieko nerasta.
+    tip: Visur žalia? Keisti nieko nereikia. Grupės nėra? Vadinasi, joje nieko nerasta.
   - title: Pakeiskite nutekėjusį slaptažodį
     kind: do
     text: Prie svetainės paspauskite mygtuką dešinėje (1) – atsidarys ta svetainė. Ten pasikeiskite slaptažodį. Paskui taip pat pakeiskite kelių paskyrų slaptažodžius.

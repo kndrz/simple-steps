@@ -15,13 +15,13 @@ check:
         why: Telefonas nesugedęs. Ilga kelionė su navigacija – įprasta priežastis.
   - question: Sąrašo viršuje – žaidimas, kurio neatidarėte mėnesį. Ką darote?
     answers:
-      - text: Uždarau arba pašalinu jį.
+      - text: Pašalinu jį.
         right: true
         why: Matyt, jis veikia fone ir eikvoja energiją veltui. Nereikalingą galite pašalinti.
       - text: Nieko, taip turi būti.
-        why: Nenaudojama programėlė neturėtų būti viršuje. Uždarykite arba pašalinkite ją.
+        why: Nenaudojama programėlė neturėtų būti viršuje. Pašalinkite ją.
       - text: Perku naują telefoną.
-        why: Nereikia. Užtenka uždaryti arba pašalinti tą žaidimą.
+        why: Nereikia. Užtenka pašalinti tą žaidimą.
   - question: Telefonas pastaruoju metu senka greičiau, ir nežinote kodėl. Nuo ko pradedate?
     answers:
       - text: Pažiūriu akumuliatoriaus sąrašą nustatymuose.

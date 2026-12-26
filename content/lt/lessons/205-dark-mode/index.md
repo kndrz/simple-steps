@@ -98,4 +98,4 @@ steps:
       alt: '„iPhone“ ekrano ir šviesumo nustatymai: du telefono paveikslėliai, šviesus ir tamsus. 1 – apibrėžtas tamsusis.'
     tip: Norite tamsaus tik vakare? Po paveikslėliais įjunkite jungiklį. Greičiau – braukite žemyn nuo viršutinio dešiniojo kampo, palaikykite šviesumo slankiklį ir paspauskite mygtuką apačioje.
 ---
-Norite vėl šviesaus ekrano? Grįžkite į tą pačią vietą ir pasirinkite šviesų. Vakare spalvas dar galite pašiltinti – tai 108 pamoka.
+Norite vėl šviesaus ekrano? Grįžkite į tą pačią vietą ir pasirinkite šviesų. Vakare spalvas dar galite pašiltinti – tai pamoka [„Pašiltinkite ekrano spalvas vakare“](lesson:108-warm-screen).
