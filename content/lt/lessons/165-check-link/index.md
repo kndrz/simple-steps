@@ -4,7 +4,7 @@
 # Pamokos 04 (sukčiai) ir 12 (ar tai sukčiai? paklauskite DI) šalia; ši moko vieno veiksmo – perskaityti adresą.
 # Šaltiniai (skaityta 2026-12-26): telefone – palaikyti nuorodą, adresas rodomas lango viršuje
 # (https://michigan.it.umich.edu/news/2018/11/27/check-links-on-your-smartphone-before-tapping); kompiuteryje – užvesti
-# pelę, adresas apačioje kairėje; svarbi vardo pabaiga prieš pirmą „/“
+# pelę, adresas apačioje kairėje; praleidus „https://“, svarbi vardo pabaiga iki kito „/“
 # (https://www.malwarebytes.com/cybersecurity/basics/how-to-check-if-a-link-is-safe).
 # Adresai pavyzdyje sugalvoti. Paveikslėliai – piešiniai be žodžių (media/shared/safety/link-*.svg).
 id: 165-check-link
@@ -12,7 +12,7 @@ status: published
 order: 405
 group: safe
 reviewed: 2026-12-26
-unverified: "Lango išvaizda priklauso nuo programėlės; eiga paimta iš universitetų ir „Malwarebytes“ patarimų"
+unverified: "Lango išvaizda priklauso nuo programėlės; eiga paimta iš universitetų ir „Malwarebytes“ patarimų. „Slėpti peržiūrą“ („iPhone“) ir meniu „Rodinys“ („Mac“) dar nepatikrinti lietuviškame ekrane"
 title: Pažiūrėkite, kur veda nuoroda, prieš paspausdami
 summary: Žinutėje parašyta „Jūsų bankas“, o nuoroda veda visai kitur? Adresą galite perskaityti jos nepaspaudę.
 minutes: 3
@@ -30,12 +30,12 @@ steps:
   - title: Kaip skaityti adresą
     kind: read
     text: |
-      Praleiskite „https://“ ir žiūrėkite vardo pabaigą iki kito „/“. Kuri veda į „bankas.example“?
+      Praleiskite „https://“ ir žiūrėkite vardo pabaigą iki kito „/“. Kuri veda į „bank.example“?
     compare:
-      - text: '`https://bankas.example/`'
+      - text: '`https://bank.example/`'
         why: Tinka.
         good: true
-      - text: '`https://bankas.example.vartai.example/`'
+      - text: '`https://bank.example.vartai.example/`'
         why: Ne – baigiasi „vartai.example“.
         good: false
   - title: Telefone – palaikykite
