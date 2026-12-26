@@ -1,0 +1,30 @@
+# Check yourself for lesson 144 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: On a website, a window flashes “Your browser is out of date, download the update”. What do you do?
+    answers:
+      - text: I download it; an old browser is dangerous.
+        why: Real updates don't come from websites. That's how viruses often get in.
+      - text: I close the window and check in the settings.
+        right: true
+        why: The settings only show real updates.
+      - text: I call the number in the window.
+        why: Scammers answer. Close the window.
+  - question: The computer has been installing an update for 20 minutes. What do you do?
+    answers:
+      - text: I turn it off; it's taking too long.
+        why: Turned off mid-install, the computer may not start again. Wait.
+      - text: I wait, with the computer on the charger.
+        right: true
+        why: A big update can take an hour.
+      - text: I close the lid and go to bed; I'll look tomorrow.
+        why: Closing the lid can stop the install. Leave it open.
+  - question: The settings say “You're up to date”. What does it mean?
+    answers:
+      - text: The latest update is already installed.
+        right: true
+        why: Nothing to do. Check again in a month.
+      - text: Updates are turned off.
+        why: No. It means everything is installed.
+      - text: I need to look for the update on websites.
+        why: No. Real updates come only through the settings.

@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 144 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Svetainėje mirksi langas „Jūsų naršyklė pasenusi – atsisiųskite naujinį“. Ką darote?
+    answers:
+      - text: Atsisiunčiu – pasenusi naršyklė pavojinga.
+        why: Tikri naujiniai ateina ne iš svetainių. Taip dažnai atsisiunčiamas virusas.
+      - text: Uždarau langą ir tikrinu nustatymuose.
+        right: true
+        why: Nustatymai rodo tik tikrus naujinius.
+      - text: Paskambinu numeriu lange.
+        why: Atsilieps sukčiai. Uždarykite langą.
+  - question: Kompiuteris diegia naujinį jau 20 minučių. Ką darote?
+    answers:
+      - text: Išjungiu – per ilgai užtruko.
+        why: Išjungus diegimo metu kompiuteris gali nebeįsijungti. Palaukite.
+      - text: Laukiu, kompiuteris prijungtas prie kroviklio.
+        right: true
+        why: Didelis naujinys gali užtrukti ir valandą.
+      - text: Uždarau dangtį ir einu miegoti, rytoj pažiūrėsiu.
+        why: Uždarius dangtį diegimas gali sustoti. Palikite atidarytą.
+  - question: Nustatymuose parašyta „Jūsų įrenginys atnaujintas“. Ką tai reiškia?
+    answers:
+      - text: Naujausias naujinys jau įdiegtas.
+        right: true
+        why: Nieko daryti nereikia. Patikrinkite vėl po mėnesio.
+      - text: Naujiniai išjungti.
+        why: Ne. Tai reiškia, kad viskas įdiegta.
+      - text: Reikia ieškoti naujinio internete, svetainėse.
+        why: Ne. Tikri naujiniai ateina tik per nustatymus.
