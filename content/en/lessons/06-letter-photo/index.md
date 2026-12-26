@@ -23,7 +23,7 @@
 # Translating: translate ChatGPT's answers in step 1 as they are, or ask once in your language, signed out.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "6e38e9523ab6", practice: "dee64259dc3a"}
+translatedFrom: {lang: lt, source: "cf9234bb3880", practice: "dee64259dc3a"}
 order: 6
 group: life
 reviewed: 2026-12-24
@@ -86,7 +86,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (on an iPhone, **Take Photo**).
+    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos**.
   - title: Show AI your own sheet
     kind: do
     only: [iphone]
@@ -99,7 +99,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
       marked: [+, Photo Library]
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (on an iPhone, **Take Photo**).
+    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Take Photo** instead of **Photo Library**.
   - title: Ask more
     kind: do
     text: |

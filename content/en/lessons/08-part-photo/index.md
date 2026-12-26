@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: "da832efad12b", practice: "7a3703efae2f"}
+translatedFrom: {lang: lt, source: "26898b96589a", practice: "7a3703efae2f"}
 order: 8
 group: work
 reviewed: 2026-12-24
@@ -84,7 +84,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (on an iPhone, **Take Photo**).
+    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos**.
   - title: Ask about your machine
     kind: do
     only: [iphone]
@@ -97,6 +97,6 @@ steps:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
       marked: [+, Photo Library]
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (on an iPhone, **Take Photo**).
+    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Take Photo** instead of **Photo Library**.
 ---
 A photo says more than a description. AI looks at it and answers in plain words.
