@@ -1,25 +1,25 @@
 # Check yourself for lesson 106 (docs/LESSONS.md): every question gives a new example.
 # Translating: translate the words, keep the order of the answers and right:.
 check:
-  - question: You need to copy an order number from an email into a website's form. What's easiest?
+  - question: You want to compare prices in two shops. What's easiest?
     answers:
-      - text: I put the email and the website side by side.
+      - text: I put both websites side by side.
         right: true
-        why: You see both windows and won't get it wrong.
-      - text: I memorise the number and switch windows.
-        why: It's easy to mix up the digits.
-      - text: I take a photo of the screen with my phone.
-        why: No need. Putting the windows side by side is enough.
-  - question: On a Windows computer you put the email on the left. On the right you see small pictures of other windows. What do you do?
+        why: You see both prices at once.
+      - text: I write the prices on a piece of paper.
+        why: You can, but it's slower. Side by side you see them at once.
+      - text: I keep switching windows.
+        why: It's easy to forget what was where.
+  - question: The email is on the left, the form on the right. You clicked the form. Where does your typing go?
     answers:
-      - text: I click the window I need.
+      - text: Into the form, on the right.
         right: true
-        why: It takes the right half of the screen.
-      - text: I close all the other windows.
-        why: No need. Just click the one you need.
-      - text: I restart the computer.
-        why: No. The pictures suggest which window to put on the right.
-  - question: You've finished and want the window big again. What do you do?
+        why: Typing goes into the window you clicked last.
+      - text: Into the email, on the left.
+        why: No. You clicked the form last.
+      - text: Into both windows.
+        why: No. It goes into only one, the one you clicked.
+  - question: You've finished and want the window back at its usual size. What do you do?
     answers:
       - text: I drag it to the middle of the screen.
         right: true

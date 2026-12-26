@@ -1,25 +1,25 @@
 # „Pasitikrinkite“ 106 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Reikia perrašyti užsakymo numerį iš laiško į svetainės formą. Kaip patogiausia?
+  - question: Norite palyginti dviejų parduotuvių kainas. Kaip patogiausia?
     answers:
-      - text: Padedu laišką ir svetainę greta.
+      - text: Padedu abi svetaines greta.
         right: true
-        why: Matysite abu langus ir nesuklysite.
-      - text: Įsimenu numerį ir perjungiu langą.
-        why: Lengva sumaišyti skaitmenis.
-      - text: Nufotografuoju ekraną telefonu.
-        why: Nereikia. Užtenka padėti langus greta.
-  - question: „Windows“ kompiuteryje laišką padėjote kairėje. Dešinėje matote mažus kitų langų paveikslėlius. Ką darote?
+        why: Matysite abi kainas iš karto.
+      - text: Užsirašau kainas ant lapelio.
+        why: Galima, bet ilgiau. Greta matysite iš karto.
+      - text: Perjunginėju langus.
+        why: Lengva pamiršti, kas kur buvo.
+  - question: Laiškas kairėje, forma dešinėje. Spustelėjote formą. Kur atsiras tai, ką rašote?
     answers:
-      - text: Spustelėju langą, kurio reikia.
+      - text: Formoje, dešinėje.
         right: true
-        why: Jis užims dešinę ekrano pusę.
-      - text: Uždarau visus kitus langus.
-        why: Nereikia. Užtenka spustelėti reikiamą.
-      - text: Perkraunu kompiuterį.
-        why: Ne. Paveikslėliai – tai pasiūlymas, kurį langą padėti dešinėje.
-  - question: Baigėte darbą ir norite, kad langas vėl būtų didelis. Ką darote?
+        why: Rašoma tame lange, kurį spustelėjote paskutinį.
+      - text: Laiške, kairėje.
+        why: Ne. Paskutinį spustelėjote formą.
+      - text: Abiejuose languose.
+        why: Ne. Rašoma tik viename – tame, kurį spustelėjote.
+  - question: Baigėte darbą ir norite grąžinti langą į įprastą dydį. Ką darote?
     answers:
       - text: Patempiu langą į ekrano vidurį.
         right: true

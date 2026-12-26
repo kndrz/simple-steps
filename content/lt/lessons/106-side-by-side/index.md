@@ -29,7 +29,7 @@ uses: [copy-paste]
 skills: {side-by-side: Padėti du langus greta}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – laikydami nuspaustą „Windows“ klavišą, paspauskite rodyklę kairėn. Dešinėje spustelėkite kitą langą.
+  - „Windows“ – kartu paspauskite „Windows“ klavišą ir rodyklę kairėn. Dešinėje spustelėkite kitą langą.
   - „Mac“ – užveskite pelę ant žalio mygtuko lango viršuje ir pasirinkite kairę pusę.
   - „Chromebook“ – kartu paspauskite „Alt“ ir „[“, kitam langui – „Alt“ ir „]“.
   - Abu langai matysis greta, ir kopijuoti bus lengviau.
@@ -52,20 +52,20 @@ steps:
     kind: do
     only: [windows]
     away: none
-    text: Laikydami nuspaustą „Windows“ klavišą, paspauskite rodyklę kairėn (1). Šis langas užims kairę ekrano pusę. Dešinėje spustelėkite kitą langą (2).
+    text: Kartu paspauskite „Windows“ klavišą ir rodyklę kairėn (1). Šis langas užims kairę ekrano pusę. Dešinėje spustelėkite kitą langą (2).
     image:
       src: media/shared/sidebyside/sbs-windows.svg
       alt: 'Klaviatūra ir ekranas. 1 – apibrėžti du klavišai: su keturių kvadratėlių ženklu ir su rodykle kairėn. 2 – dešinėje ekrano pusėje apibrėžtas vienas iš mažų langų paveikslėlių.'
-    tip: Dešinėje tuščia? Atidarykite kitą programą ir paspauskite „Windows“ klavišą su rodykle dešinėn.
+    tip: Dešinėje tuščia? Atidarykite kitą programą ir kartu paspauskite „Windows“ klavišą ir rodyklę dešinėn.
   - title: Padėkite šį langą kairėje
     kind: do
     only: [mac]
     away: none
-    text: Užveskite pelę ant žalio mygtuko šio lango viršuje kairėje (1). Atsiradusiame meniu spustelėkite paveikslėlį su užpildyta kaire puse (2).
+    text: Užveskite pelę ant žalio mygtuko šio lango viršuje kairėje (1). Atsiradusiame meniu spustelėkite paveikslėlį su užpildyta kaire puse (2). Kitą langą padėkite dešinėje taip pat – jo meniu spustelėkite paveikslėlį su užpildyta dešine puse.
     image:
       src: media/shared/sidebyside/sbs-mac.svg
       alt: 'Langas su meniu. 1 – viršuje kairėje apibrėžtas žalias mygtukas. 2 – meniu apibrėžtas paveikslėlis su užpildyta kaire puse.'
-    tip: Meniu – žodžiai, ne paveikslėliai? Pasirinkite eilutę apie kairę ekrano pusę. Kitą langą dešinėje padėsite taip pat.
+    tip: Meniu – žodžiai, ne paveikslėliai? Pasirinkite eilutę apie kairę ekrano pusę, tada dešinėje spustelėkite kitą langą.
   - title: Padėkite šį langą kairėje
     kind: do
     only: [chromebook]
@@ -73,7 +73,7 @@ steps:
     text: Kartu paspauskite „Alt“ ir „[“ (1). Šis langas užims kairę ekrano pusę. Tada atidarykite kitą langą ir kartu paspauskite „Alt“ ir „]“ (2).
     image:
       src: media/shared/sidebyside/sbs-chromebook.svg
-      alt: 'Klaviatūra ir ekranas su dviem langais greta. 1 – apibrėžti klavišai apačioje kairėje ir su kairiuoju laužtiniu skliaustu. 2 – apibrėžtas klavišas su dešiniuoju laužtiniu skliaustu.'
+      alt: 'Klaviatūra ir ekranas su dviem langais greta. 1 – apibrėžti du klavišai: „Alt“ apačioje kairėje ir su kairiuoju laužtiniu skliaustu. 2 – apibrėžtas klavišas su dešiniuoju laužtiniu skliaustu.'
     tip: Neveikia? Laikykite nuspaudę „Alt“ ir tik tada paspauskite skliaustą.
   - title: Dabar – jūsų darbas
     kind: do
