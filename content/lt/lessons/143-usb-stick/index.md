@@ -40,7 +40,6 @@ steps:
       - text: Pirma išstumti, tada ištraukti
         why: Tinka. Kompiuteris baigia rašyti ir praneša, kad galima.
         good: true
-    tip: Atmintinė netelpa? Kištukai būna platūs stačiakampiai (USB-A) ir maži ovalūs (USB-C). Jei kompiuteryje tik maži lizdai, reikės perėjimo arba atmintinės su abiem kištukais.
   - title: Nutempkite failą
     kind: do
     only: [windows]
@@ -49,7 +48,7 @@ steps:
     image:
       src: media/shared/usb/usb-copy-windows.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su atmintinės ženklu. 2 – dešinėje apibrėžtas failas, nuo jo linija iki atmintinės.'
-    tip: Atmintinės kairėje nematote? Spustelėkite „Šis kompiuteris“. Sunku tempti? Dešiniuoju mygtuku spustelėkite failą, „Kopijuoti“, tada atmintinę, „Įklijuoti“.
+    tip: Atmintinė netelpa? Kištukai būna platūs (USB-A) ar maži ovalūs (USB-C) – gali reikėti perėjimo. Sunku tempti? Dešiniuoju pelės mygtuku spustelėkite failą, „Kopijuoti“, tada atmintinę, „Įklijuoti“.
   - title: Nutempkite failą
     kind: do
     only: [mac]
@@ -58,7 +57,7 @@ steps:
     image:
       src: media/shared/usb/usb-copy-mac.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su atmintinės ženklu. 2 – dešinėje apibrėžtas failas, nuo jo linija iki atmintinės.'
-    tip: Atmintinė – kairėje, žemiau aplankų. Kaip tempti, rodo 122 pamoka.
+    tip: Atmintinė netelpa? Kištukai būna platūs (USB-A) ar maži ovalūs (USB-C) – gali reikėti perėjimo. Sunku tempti? Dviem pirštais spustelėkite failą, „Kopijuoti“, tada atmintinę, „Įklijuoti elementą“.
   - title: Nutempkite failą
     kind: do
     only: [chromebook]
@@ -67,7 +66,7 @@ steps:
     image:
       src: media/shared/usb/usb-copy-chromebook.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su atmintinės ženklu. 2 – dešinėje apibrėžtas failas, nuo jo linija iki atmintinės.'
-    tip: Atmintinė – kairėje, žemiau aplankų. Kaip tempti, rodo 122 pamoka.
+    tip: Atmintinė netelpa? Kištukai būna platūs (USB-A) ar maži ovalūs (USB-C) – gali reikėti perėjimo. Sunku tempti? Dešiniuoju pelės mygtuku ar dviem pirštais spustelėkite failą, „Kopijuoti“, tada atmintinę, „Įklijuoti“.
   - title: Išstumkite ir ištraukite
     kind: do
     only: [windows]
