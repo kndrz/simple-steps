@@ -47,7 +47,7 @@ steps:
       Paspaudus jį vieną kartą, jame ima mirksėti brūkšnelis: raidės atsiras ten. Telefone atsiras klaviatūra.
     image:
       src: media/shared/basics/type-box.svg
-      alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
+      alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsidariusi klaviatūra.
   - title: Trys klavišai, kurių prireiks
     kind: read
     text: |
@@ -69,7 +69,7 @@ steps:
     image:
       src: media/shared/basics/home-notes.svg
       alt: Telefono pradžios ekranas su programėlių piktogramomis. Apibrėžta užrašų programėlė, panaši į bloknotą.
-    tip: '„iPhone“ ji vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“. Pradžios ekrane jos nėra? „Android“ perbraukite nuo apačios aukštyn, „iPhone“ – kelis kartus į kairę: atsivers visos programėlės.'
+    tip: '„iPhone“ ji vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“. Pradžios ekrane jos nėra? „Android“ perbraukite nuo apačios aukštyn, „iPhone“ – kelis kartus į kairę: atsidarys visos programėlės.'
   - title: Atsidarykite „Užrašinę“
     kind: do
     only: [windows]
@@ -84,9 +84,9 @@ steps:
     only: [mac]
     away: true
     text: |
-      Dabar – savo kompiuteryje. Laikykite „Cmd“ ir paspauskite tarpą: ekrano viduryje atsiras paieškos laukelis (1). Įrašykite „Notes“ ir paspauskite „Enter“.
+      Dabar – savo kompiuteryje. Paspauskite „Cmd“ ir tarpą: ekrano viduryje atsiras paieškos laukelis (1). Įrašykite „Notes“ ir paspauskite „Enter“.
 
-      Naujas užrašas – laikykite „Cmd“ ir paspauskite „N“.
+      Naujas užrašas – paspauskite „Cmd“ ir „N“.
     image:
       src: media/shared/basics/computer-spotlight-mac.svg
       alt: 'Kompiuterio ekranas su meniu juosta viršuje ir programų juosta apačioje. Ekrano viduryje – paieškos laukelis su mirksinčiu brūkšneliu, apibrėžtas ir pažymėtas 1.'

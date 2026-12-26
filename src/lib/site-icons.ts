@@ -6,7 +6,7 @@
  * as scripts/lib/small-pictures.mjs). Where it could not be installed there are no PNG icons: the
  * pages then name none, and phones fall back to the SVG logo or a letter tile. The site still works.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
@@ -79,4 +79,18 @@ export async function drawShare(): Promise<ArrayBuffer> {
     .png()
     .toBuffer();
   return png.buffer.slice(png.byteOffset, png.byteOffset + png.byteLength) as ArrayBuffer;
+}
+
+let checkedShare: string | undefined;
+/**
+ * The picture a shared link names (Base.astro, og:image): site.config.yaml's own (`shareImage`, a file in
+ * public/: the build stops when it is missing, checked once per build), else the one drawn from the logo,
+ * or none where sharp is missing.
+ */
+export function shareImageOf(own: string): string {
+  if (own && checkedShare !== own) {
+    if (!existsSync(join(process.cwd(), 'public', own))) throw new Error(`site.config.yaml › shareImage: public${own} does not exist`);
+    checkedShare = own;
+  }
+  return own || (canDrawIcons() ? '/share.png' : '');
 }

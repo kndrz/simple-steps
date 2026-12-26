@@ -37,8 +37,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - „Android“ telefone vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.
   - „iPhone“ telefone vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.
-  - „Windows“ kompiuteryje, laikydami nuspaustus „Windows“ klavišą ir Shift, paspauskite S, tada pele pažymėkite ekrano dalį.
-  - „Mac“ kompiuteryje laikykite Control, Shift ir Cmd ir paspauskite 3. „Chromebook“ – laikykite Ctrl ir paspauskite langų rodymo klavišą.
+  - „Windows“ kompiuteryje kartu paspauskite „Windows“ klavišą, Shift ir S, tada pele pažymėkite ekrano dalį.
+  - „Mac“ kompiuteryje kartu paspauskite Control, Shift, Cmd ir 3. „Chromebook“ – kartu Ctrl ir langų rodymo klavišą.
   - Telefone kopija atsiranda nuotraukose. Kompiuteryje ją įklijuokite su Ctrl ir V („Mac“ – Cmd ir V).
 explain:
   diagram: flow
@@ -81,7 +81,7 @@ steps:
     text: |
       Išbandykite čia pat: padarykite šio puslapio kopiją.
 
-      Laikydami nuspaustus „Windows“ klavišą ir Shift, paspauskite S (1). Ekranas patamsės. Nuspauskite pelės mygtuką viename puslapio kampe ir, neatleisdami, patempkite iki priešingo (2). Kopiją kompiuteris įsimena pats.
+      Kartu paspauskite „Windows“ klavišą, Shift ir S (1). Ekranas patamsės. Nuspauskite pelės mygtuką viename puslapio kampe ir, neatleisdami, patempkite iki priešingo (2). Kopiją kompiuteris įsimena pats.
     image:
       src: media/shared/basics/screenshot-windows.svg
       alt: 'Klaviatūra ir ekranas. 1 – apibrėžti klavišai S, Shift ir „Windows“ klavišas su keturiais langeliais. 2 – pritemusiame ekrane pele apvestas plotas, jo kampe apibrėžta rodyklė.'
@@ -93,7 +93,7 @@ steps:
     text: |
       Išbandykite čia pat: padarykite šio puslapio kopiją.
 
-      Laikykite Control, Shift ir Cmd ir paspauskite 3. Ekrane niekas nepasikeičia, bet „Mac“ įsimena viso ekrano kopiją.
+      Kartu paspauskite Control, Shift, Cmd ir 3. Ekrane niekas nepasikeičia, bet „Mac“ įsimena viso ekrano kopiją.
     image:
       src: media/shared/basics/screenshot-mac.svg
       alt: „Mac“ klaviatūros dalis. Apibrėžti keturi klavišai – skaičius 3 viršuje ir Shift, Control bei Cmd apačioje.
@@ -103,7 +103,7 @@ steps:
     away: none
     proof: true
     text: |
-      Paspauskite **Pasirinkti ekrano kopiją**. Telefone atsivers nuotraukos: paspauskite naujausią, ką tik padarytą kopiją.
+      Paspauskite **Pasirinkti ekrano kopiją**. Telefone atsidarys nuotraukos: paspauskite naujausią, ką tik padarytą kopiją.
 
       Matote šį puslapį? Pavyko.
     image:
@@ -117,7 +117,7 @@ steps:
     away: none
     proof: true
     text: |
-      Laikykite Ctrl ir paspauskite V. Kopija atsiras čia pat.
+      Paspauskite Ctrl ir V. Kopija atsiras čia pat.
 
       Matote šį puslapį? Pavyko.
     image:
@@ -130,7 +130,7 @@ steps:
     away: none
     proof: true
     text: |
-      Laikykite Cmd ir paspauskite V. Kopija atsiras čia pat.
+      Paspauskite Cmd ir V. Kopija atsiras čia pat.
 
       Matote šį puslapį? Pavyko.
     image:
@@ -144,18 +144,18 @@ steps:
     text: |
       Išbandykite čia pat: padarykite šio puslapio kopiją.
 
-      Laikykite Ctrl ir paspauskite langų rodymo klavišą viršutinėje eilėje – stačiakampį su dviem brūkšneliais. Apačioje dešinėje trumpam pasirodo maža kopija: kompiuteris ją įsiminė.
+      Kartu paspauskite Ctrl ir langų rodymo klavišą viršutinėje eilėje – stačiakampį su dviem brūkšneliais. Apačioje dešinėje trumpam pasirodo maža kopija: kompiuteris ją įsiminė.
     image:
       src: media/shared/basics/screenshot-chromebook.svg
       alt: Kompiuterio klaviatūra. Apibrėžti du klavišai – Ctrl apačioje kairėje ir langų rodymo klavišas viršutinėje eilėje, stačiakampis su dviem brūkšneliais.
-    tip: Nieko neįvyko? Laikykite Ctrl nuspaustą ir langų rodymo klavišą paspauskite dar kartą.
+    tip: Nieko neįvyko? Dar kartą paspauskite Ctrl ir langų rodymo klavišą.
   - title: Pažiūrėkite savo kopiją
     kind: do
     only: [chromebook]
     away: none
     proof: true
     text: |
-      Laikykite Ctrl ir paspauskite V. Kopija atsiras čia pat.
+      Paspauskite Ctrl ir V. Kopija atsiras čia pat.
 
       Matote šį puslapį? Pavyko.
     image:

@@ -10,7 +10,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "13f3e5560053", practice: "74938fa99645"}
+translatedFrom: {lang: lt, source: "f6ebc657f57b", practice: "2d16d78fbc95"}
 order: 23
 group: device
 title: Type in a box
@@ -22,7 +22,7 @@ level: start
 teaches: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Press the box once. A line starts blinking in it, and the letters appear there. A phone opens its keyboard.
+  - Press the box once. A line starts blinking in it, and the letters appear there. On a phone, the keyboard opens too.
   - Type the words. The space is the longest key.
   - A mistake? The arrow with a cross deletes the letter before the line. On a computer it is Backspace.
   - Done? Press the send key, the arrow next to the box.
@@ -47,7 +47,7 @@ steps:
     text: |
       A box you can type in is white. Grey words in it often say what goes there.
 
-      Press it once and a line starts blinking in it: the letters appear there. A phone opens its keyboard.
+      Press it once and a line starts blinking in it: the letters appear there. On a phone, the keyboard opens too.
     image:
       src: media/shared/basics/type-box.svg
       alt: A messages app on a phone. The box under the messages, with a blinking line in it, is circled. Under it, the keyboard is open.
@@ -87,9 +87,9 @@ steps:
     only: [mac]
     away: true
     text: |
-      Now on your own computer. Hold Cmd and press space: a search box appears in the middle of the screen (1). Type Notes, then press Enter.
+      Now on your own computer. Press Cmd and the space bar: a search box appears in the middle of the screen (1). Type Notes, then press Enter.
 
-      For a new note, hold Cmd and press N.
+      For a new note, press Cmd and N.
     image:
       src: media/shared/basics/computer-spotlight-mac.svg
       alt: 'A computer screen with a menu bar at the top and a row of apps at the bottom. In the middle, a search box with a blinking line, circled and marked 1.'
