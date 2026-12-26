@@ -1,12 +1,12 @@
 /** new-lesson, new-locale, i18n:status and lessons:check on a scratch repository. */
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { practiceSchema } from '../../src/lib/practice';
-import { lessonSchema } from '../../src/lib/schema';
+import { lessonNumber, lessonSchema } from '../../src/lib/schema';
 import {
   badStamps,
   i18nStatus,
@@ -100,12 +100,8 @@ describe('new-lesson', () => {
   });
 
   it('after lesson 99 the number gets a third digit, and the older ids stay as they are', () => {
-    // From a site whose lessons stop at 98: the site's own lessons 99 and up (if any) are taken out first.
-    for (const lang of readdirSync(join(root, 'content')).filter((d) => existsSync(join(root, 'content', d, 'lessons')))) {
-      for (const id of lessonIds(lang, root).filter((i) => Number.parseInt(i, 10) >= 99)) {
-        rmSync(join(root, 'content', lang, 'lessons', id), { recursive: true, force: true });
-      }
-    }
+    // The site's own lessons from 99 on would move the numbers, so this test starts below them.
+    for (const id of lessonIds('en', root)) if (lessonNumber(id) >= 99) rmSync(join(root, 'content/en/lessons', id), { recursive: true });
     newLesson({ lang: 'en', slug: 'last-of-two-digits', id: '99-last-of-two-digits', root });
     expect(nextNumber(root)).toBe('100');
     const { id } = newLesson({ lang: 'en', slug: 'first-photo', root });
