@@ -18,6 +18,7 @@ summary: Telefonas slaptažodį įrašo pats, o kitame įrenginyje jo reikia? J�
 minutes: 3
 recipe: how-to
 level: everyday
+sensitive: true
 teaches: [saved-passwords]
 skills: {saved-passwords: Rasti išsaugotą slaptažodį}
 platforms: [android, iphone]
@@ -42,7 +43,6 @@ steps:
     kind: do
     only: [android]
     away: true
-    sensitive: false
     text: Atidarykite Nustatymus ir viršuje paspauskite paiešką (1). Įrašykite „slaptažodžiai“ ir paspauskite eilutę su rakto ženklu (2).
     image:
       src: media/shared/passwords/pw-android-find.svg
@@ -58,11 +58,11 @@ steps:
       src: media/shared/passwords/pw-android-show.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta antroji svetainės eilutė. 2 – kitame ekrane prie taškelių apibrėžtas akies ženklas.'
     tip: Įrašę slaptažodį kitame įrenginyje, uždarykite tvarkyklę.
+    warning: Pirma įsitikinkite, kad niekas nemato jūsų ekrano.
   - title: Atidarykite „Slaptažodžius“
     kind: do
     only: [iphone]
     away: true
-    sensitive: false
     text: Paspauskite programėlę su raktu – „Slaptažodžiai“ (1). Atrakinkite telefoną veidu, pirštu ar kodu ir paspauskite „Visi“ (2).
     image:
       src: media/shared/passwords/pw-iphone-find.svg
@@ -78,5 +78,6 @@ steps:
       src: media/shared/passwords/pw-iphone-show.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta antroji svetainės eilutė. 2 – kitame ekrane apibrėžti slaptažodžio taškeliai.'
     tip: Įrašę slaptažodį kitame įrenginyje, uždarykite programėlę.
+    warning: Pirma įsitikinkite, kad niekas nemato jūsų ekrano.
 ---
 Slaptažodžio nėra sąraše? Vadinasi, telefonas jo neišsaugojo. Sukurkite naują, kaip pamokoje „Pamiršote slaptažodį? Susikurkite naują“.

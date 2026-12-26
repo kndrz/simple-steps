@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/passwords/pw-*.svg).
 id: 153-saved-passwords
 status: published
-translatedFrom: {lang: lt, source: "9ab4be862ca7", practice: "821436bbaec3"}
+translatedFrom: {lang: lt, source: "97e527487c44", practice: "821436bbaec3"}
 order: 393
 group: device
 reviewed: 2026-12-26
@@ -19,6 +19,7 @@ summary: Your phone fills in a password by itself, and another device needs it? 
 minutes: 3
 recipe: how-to
 level: everyday
+sensitive: true
 teaches: [saved-passwords]
 skills: {saved-passwords: Find a saved password}
 platforms: [android, iphone]
@@ -43,7 +44,6 @@ steps:
     kind: do
     only: [android]
     away: true
-    sensitive: false
     text: Open Settings and press the search at the top (1). Type “passwords” and press the line with a key sign (2).
     image:
       src: media/shared/passwords/pw-android-find.svg
@@ -59,11 +59,11 @@ steps:
       src: media/shared/passwords/pw-android-show.svg
       alt: 'Two phones. 1, the second website line in the list is outlined. 2, on the next screen, the eye sign by the dots is outlined.'
     tip: Once you’ve typed the password on the other device, close the manager.
+    warning: First make sure nobody can see your screen.
   - title: Open Passwords
     kind: do
     only: [iphone]
     away: true
-    sensitive: false
     text: Press the app with a key, Passwords (1). Unlock the phone with your face, finger or code, and press “All” (2).
     image:
       src: media/shared/passwords/pw-iphone-find.svg
@@ -79,5 +79,6 @@ steps:
       src: media/shared/passwords/pw-iphone-show.svg
       alt: 'Two phones. 1, the second website line in the list is outlined. 2, on the next screen, the password’s dots are outlined.'
     tip: Once you’ve typed the password on the other device, close the app.
+    warning: First make sure nobody can see your screen.
 ---
 The password isn’t in the list? Then the phone didn’t save it. Make a new one, as in the lesson “Forgot your password? Make a new one”.
