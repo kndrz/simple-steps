@@ -61,28 +61,30 @@ steps:
   - title: Du kartus spustelėkite žodį
     kind: do
     away: none
-    text: Užveskite pelės rodyklę ant žodžio **pelė** (1). Greitai du kartus spustelėkite kairįjį mygtuką (2) – žodis bus pažymėtas. Spustelėkite šalia, ir žymėjimas dings.
+    text: Pele arba pirštu per jutiklinį pultą nuveskite rodyklę ant bet kurio šio sakinio žodžio, pavyzdžiui, **pelė** (1). Greitai du kartus spustelėkite kairįjį mygtuką (2) arba paspauskite jutiklinį pultą – žodis bus pažymėtas.
     image:
       src: media/shared/mouse/mouse-double.svg
       alt: 'Kompiuterio langas su teksto eilutėmis ir pelė. 1 – eilutėje apibrėžtas mėlynai pažymėtas žodis, ant jo pelės rodyklė. 2 – apibrėžtas kairysis pelės mygtukas, šalia jo – du lankeliai.'
       marked: [pelė]
-    tip: Jutikliniu pultu – du kartus greitai paspauskite apatinę jo dalį vienu pirštu. Nepažymėjo? Spauskite greičiau ir tarp spustelėjimų nejudinkite pelės.
+    tip: Nepažymėjo? Spauskite greičiau ir tarp spustelėjimų nejudinkite rodyklės. Žymėjimas dings, kai spustelėsite šalia.
   - title: Spustelėkite dešiniuoju mygtuku
     kind: do
     away: none
-    text: Dešiniuoju pelės mygtuku (1) spustelėkite šį sakinį. Atsiras meniu (2). Nieko jame nerinkite – paspauskite „Esc“ (3), ir meniu užsidarys.
+    text: Dešiniuoju pelės mygtuku (1) spustelėkite šį sakinį arba paspauskite jutiklinį pultą dviem pirštais iškart. Atsiras meniu (2). Nieko jame nerinkite – paspauskite „Esc“ (3), ir meniu užsidarys.
     image:
       src: media/shared/mouse/mouse-right.svg
       alt: 'Pelė, langas ir klaviatūra. 1 – apibrėžtas dešinysis pelės mygtukas. 2 – lange apibrėžtas iššokęs meniu, jo kampe rodyklė. 3 – apibrėžtas kairysis viršutinis klaviatūros klavišas.'
-    tip: Jutiklinis pultas? Paspauskite jį dviem pirštais iškart. Aplanke tas pats meniu leidžia, pavyzdžiui, pervardyti ar ištrinti failą.
+    tip: Meniu neatsirado? „Windows“ – paspauskite apatinį dešinįjį jutiklinio pulto kampą, „Mac“ – laikykite Control ir spustelėkite, „Chromebook“ – laikykite Alt ir spustelėkite. Aplanke tas pats meniu leidžia, pavyzdžiui, pervardyti ar ištrinti failą.
   - title: Paslinkite ilgą puslapį
     kind: do
-    text: Spustelėkite [**pamokų sąrašą**](tab:lessons) – jis atsidarys naujame skirtuke. Pasukite pelės ratuką (1) – sąrašas slinks. Tada uždarykite tą skirtuką kryželiu (2).
+    text: Spustelėkite [**pamokų sąrašą**](tab:lessons) – jis atsidarys naujame skirtuke. Pasukite pelės ratuką (1) arba stumkite du pirštus per jutiklinį pultą aukštyn ar žemyn – sąrašas slinks. Tada uždarykite tą skirtuką kryželiu (2).
     image:
       src: media/shared/mouse/mouse-scroll.svg
       alt: 'Naršyklės langas su dviem skirtukais ir ilgu sąrašu, šalia pelė. 1 – apibrėžtas pelės ratukas tarp mygtukų, šalia rodyklės aukštyn ir žemyn. 2 – apibrėžtas kryželis ant antrojo skirtuko.'
       marked: [pelės ratuką, kryželiu]
       unmarked: {pamokų sąrašą: earlier}
-    tip: Jutikliniu pultu – stumkite du pirštus aukštyn ar žemyn. Pelė be ratuko („Apple“)? Braukite per ją vienu pirštu.
+    tip: Pelė be ratuko („Apple“)? Braukite per ją vienu pirštu.
 ---
+Šią pamoką darykite kompiuteryje: telefone pelės nėra.
+
 Dar vienas veiksmas – tempimas: paspauskite mygtuką, jo nepaleiskite ir veskite pelę. Taip pažymimas tekstas (25 pamoka) ir perkeliami failai.
