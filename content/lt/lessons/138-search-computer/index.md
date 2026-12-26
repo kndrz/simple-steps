@@ -69,5 +69,13 @@ steps:
       src: media/shared/search/search-chromebook.svg
       alt: 'Ekrano apačioje kairėje atidarytas langas. 1 – viršuje apibrėžtas paieškos laukelis su žodžiu. 2 – po juo apibrėžta pirmoji rasta eilutė.'
     tip: Taip atidarysite ir programą – pavyzdžiui, įrašę „Failai“.
+  - title: Dabar patys
+    kind: do
+    away: true
+    text: Atidarykite skaičiuotuvą paieška. Įrašykite „skaičiuotuvas“ (1) ir sąraše spustelėkite jį (2).
+    image:
+      src: media/shared/search/search-calculator.svg
+      alt: 'Paieškos langas. 1 – apibrėžtas laukelis su žodžiu. 2 – apibrėžta pirmoji eilutė su skaičiuotuvo ženklu.'
+    tip: Nieko neranda? „Mac“ ir „Chromebook“ įrašykite „Calculator“ – ten programa vadinasi taip.
 ---
 Nieko neranda? Pabandykite kitą žodį – pavyzdžiui, ne „sąskaita“, o įmonės pavadinimą. Atsisiųsti failai dažniausiai būna aplanke „Atsisiuntimai“ – kaip jį rasti, rodo 53 pamoka.
