@@ -16,7 +16,8 @@
  *   scrolls them into sight itself (fit.ts › showAboveKeys), it stays off. src/scripts/fit.ts
  *   decides it and makes room for it (`data-more-first`), so it covers no key in sight; on a phone it
  *   says the shorter words (`data-more-short`). The same on a phone's step whose picture stands
- *   under the title, before the words, while the words run on under the keys (PR 292 review).
+ *   under the title, before the words, while the words run on under the keys (PR 292 review), and
+ *   on a step whose example chat runs on under them (PR 292 re-walk, lesson 5 step 1).
  */
 import { LAYOUT_CHANGED } from './come-back';
 
@@ -38,12 +39,19 @@ const PHONE_PARTS = '.player-say > .open-site > :is(.open-cookies, .open-then, .
  * pačiame pokalbyje" over Back / Next, what to ask unseen under them, nothing said there was more).
  */
 const PICTURE_UP_WORDS = '.player.is-picture-up .player-say > .step-text';
+/**
+ * A phone's step with an example chat (and the picture under it): the example, when it runs on
+ * under the keys (PR 292 re-walk: lesson 5 step 1 at 320 × 568, its chat ~900px under Back / Next
+ * with nothing to say so, and the answer it shows unseen).
+ */
+const EXAMPLE = '.player-media > :is(.example, .player-figure-example)';
 
-/** Whether a phone's step has one of the parts above (PHONE_PARTS, PICTURE_UP_WORDS) ending under `edge` (px from the window's top). */
+/** Whether a phone's step has one of the parts above (PHONE_PARTS, PICTURE_UP_WORDS, EXAMPLE) ending under `edge` (px from the window's top). */
 export function phonePartsUnder(edge: number): boolean {
   // A Try it step: its Open key moves into the practice's box once the practice is done (way-back.spec.ts).
   if (document.querySelector('.player-try')) return false;
-  const parts = document.querySelector('.player-say > .open-site') ? `${PHONE_PARTS}, ${PICTURE_UP_WORDS}` : PICTURE_UP_WORDS;
+  const own = `${PICTURE_UP_WORDS}, ${EXAMPLE}`;
+  const parts = document.querySelector('.player-say > .open-site') ? `${PHONE_PARTS}, ${own}` : own;
   return [...document.querySelectorAll<HTMLElement>(parts)].some(
     (part) => part.getClientRects().length > 0 && part.getBoundingClientRect().bottom > edge + SLACK,
   );

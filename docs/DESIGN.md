@@ -491,7 +491,9 @@ word next to them is the name.
   unseen under the keys; so lessons 8, 11 and 22), and for a step whose picture stands under the
   title, before the words, while the words run on under the keys (PR 292 review: lesson 40 step 4 at
   320 × 568 showed one line of its action over the keys, the picture looking like the step's end;
-  where the line would push the words' first line under the keys it stays off).
+  where the line would push the words' first line under the keys it stays off), and for a step whose
+  example chat runs on under the keys (PR 292 re-walk: lesson 5 step 1 at 320 × 568, its chat
+  ~900px under them, the answer unseen; `tests/e2e/fold.spec.ts` at 320 × 568 and 360 × 740).
   It says the shorter "↓ More below"
   (`player.moreBelowShort`), one row at 320px, and goes once those parts are scrolled into sight,
   back only at the top again (after **Copy**, which scrolls to them itself, it stays off). The bar grows upwards by it and the keys stay where they are; the
