@@ -8,7 +8,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/bookmark/).
 id: 96-bookmark
 status: published
-order: 331
+order: 213
 group: internet
 reviewed: 2026-12-26
 unverified: "Žymės lango mygtuko „Atlikta“ niekas nematė tikrame lietuviškame „Chrome“"

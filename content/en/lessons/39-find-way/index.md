@@ -14,7 +14,7 @@
 id: 39-find-way
 status: published
 translatedFrom: {lang: lt, source: "c95df07901e8", practice: "420fd239a68f"}
-order: 155
+order: 294
 group: life
 reviewed: 2026-12-24
 unverified: "the button words and drawings follow Google's and Apple's help pages (read 2026-12-24), not a real screen. Still to see: the iPhone's start button by the route and how to end a route, Android's Directions, Start and Close, and the row of ways to travel"

@@ -40,7 +40,7 @@
 # ženklais (trikampis, raidė A), ne logotipais.
 id: 34-install-app
 status: published
-order: 125
+order: 195
 group: device
 reviewed: 2026-12-24
 title: Įsidiekite programėlę

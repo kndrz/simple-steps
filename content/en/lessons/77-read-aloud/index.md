@@ -13,7 +13,7 @@
 id: 77-read-aloud
 status: published
 translatedFrom: {lang: lt, source: "1f409148e564", practice: "1f6d1bb71f68"}
-order: 305
+order: 165
 group: device
 reviewed: 2026-12-25
 unverified: "No one has checked the settings words, or whether every language has a voice on an iPhone, on a real phone, nor the route on a Samsung phone"

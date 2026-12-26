@@ -10,7 +10,7 @@
 # ženklais ir mėlynais skaičiais po jais, rodyklė į dešinę. Jokių žodžių, tekstas – juostos.
 id: 86-weather
 status: published
-order: 314
+order: 72
 group: life
 reviewed: 2026-12-25
 unverified: "Paieškos prognozės kortelė nubraižyta bendrai; jos išdėstymo tikrame telefone niekas nepatikrino"

@@ -9,7 +9,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/bookmark/).
 id: 96-bookmark
 status: published
-order: 331
+order: 213
 group: internet
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "ab97616cc70c", practice: "636e7bdd4902"}

@@ -1,7 +1,7 @@
 ---
 id: 118-photos-cable
 status: published
-order: 358
+order: 255
 group: device
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "b16e9d019f21", practice: "c9171bc2ac3b"}

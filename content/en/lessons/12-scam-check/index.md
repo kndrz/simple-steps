@@ -3,7 +3,7 @@ id: 12-scam-check
 status: published
 translatedFrom: {lang: lt, source: "723bc7877247", practice: "0e321cbe32b9"}
 countryChecked: [step 7 warning, step 7 tip]
-order: 12
+order: 327
 group: safe
 reviewed: 2026-12-23
 title: 'Is it a scam? Ask AI'

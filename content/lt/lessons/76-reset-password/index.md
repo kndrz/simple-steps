@@ -7,7 +7,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/reset/*.svg); kodas – tik skaičiai. Puslapiai be įrenginio rėmo, kad tiktų telefonui ir kompiuteriui.
 id: 76-reset-password
 status: published
-order: 304
+order: 87
 group: safe
 reviewed: 2026-12-25
 sensitive: true

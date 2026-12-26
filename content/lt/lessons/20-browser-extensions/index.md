@@ -17,7 +17,7 @@
 id: 20-browser-extensions
 status: published
 unverified: "„Edge“ meniu eilutė (Pašalinti iš „Microsoft Edge“) paimta iš „Microsoft“ pagalbos puslapio (skaityta 2026-12-22), ne iš tikro „Edge“ ekrano; „Chrome“ žodžiai perskaityti „Chrome“ eilučių failuose ir „Google“ pagalbos puslapyje"
-order: 20
+order: 333
 group: internet
 reviewed: 2026-12-24
 title: 'Lenda reklamos? Pašalinkite plėtinį'

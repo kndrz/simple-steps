@@ -16,7 +16,7 @@ id: 38-check-shop
 status: published
 translatedFrom: {lang: lt, source: "98cd136633ee", practice: "343c98172a9c"}
 countryChecked: [step 1 tip]
-order: 245
+order: 336
 group: safe
 reviewed: 2026-12-24
 title: Is this online shop real?

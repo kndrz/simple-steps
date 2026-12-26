@@ -21,7 +21,7 @@
 # ta pati programėlė ir ta pati suma kartojasi kas mėnesį.
 id: 90-cancel-subscription
 status: published
-order: 322
+order: 279
 group: life
 reviewed: 2026-12-25
 unverified: "Žodžiai – iš „Google“ ir „Apple“ pagalbos puslapių; atšaukimo mygtukų lietuviškame ekrane niekas neperskaitė"

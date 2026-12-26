@@ -14,7 +14,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/keyboard/at-*.svg).
 id: 127-type-at-sign
 status: published
-order: 367
+order: 240
 group: device
 reviewed: 2026-12-26
 unverified: "Lietuviškas išdėstymas patikrintas tik „Linux“ ir „Chromebook“ aprašuose; „Windows“ ir „Mac“ klaviatūros tikrame ekrane niekas nematė"

@@ -16,7 +16,7 @@
 id: 25-copy-paste
 status: published
 translatedFrom: {lang: lt, source: "4a91e668d9e5", practice: "19721a455a7f"}
-order: 25
+order: 30
 group: device
 title: Copy and paste
 summary: Pass on an address or a number without retyping a word. Copy the message, then paste it somewhere else, on a phone or a computer.

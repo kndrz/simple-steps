@@ -12,7 +12,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/basics/torch-*.svg).
 id: 47-flashlight
 status: published
-order: 32
+order: 66
 group: device
 reviewed: 2026-12-24
 translatedFrom: {lang: lt, source: "bda569f0d666", practice: "52c5fe7efb8c"}

@@ -18,7 +18,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/warm/).
 id: 108-warm-screen
 status: published
-order: 348
+order: 150
 group: device
 reviewed: 2026-12-26
 unverified: "Nakties ekrano nustatymų vietos kiekviename įrenginyje niekas nepatikrino tikrame įrenginyje"

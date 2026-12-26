@@ -19,7 +19,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/restore/).
 id: 105-restore-deleted-file
 status: published
-order: 345
+order: 234
 group: device
 reviewed: 2026-12-26
 unverified: "„Windows“ meniu žodžio „Atkurti“ niekas nematė tikrame lietuviškame „Windows“"

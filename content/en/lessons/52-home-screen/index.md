@@ -18,7 +18,7 @@ id: 52-home-screen
 status: published
 translatedFrom: {lang: lt, source: "80ade533930c", practice: "ad79173899fc"}
 unverified: the Android menu words come from how-to pages, not from a real screen
-order: 277
+order: 219
 group: device
 reviewed: 2026-12-25
 title: A website on your Home screen

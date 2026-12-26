@@ -1,7 +1,7 @@
 ---
 id: 104-undo
 status: published
-order: 344
+order: 33
 group: device
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "2e9a4aa90ce7", practice: "d9d4e116199d"}

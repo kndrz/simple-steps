@@ -13,7 +13,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/zip/).
 id: 131-open-zip
 status: published
-order: 371
+order: 225
 group: device
 reviewed: 2026-12-26
 title: Atidarykite ZIP failą kompiuteryje

@@ -1,7 +1,7 @@
 ---
 id: 115-shopping-list
 status: published
-order: 355
+order: 75
 group: life
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "69d07ec36cdd", practice: "ab3aa5b244fa"}

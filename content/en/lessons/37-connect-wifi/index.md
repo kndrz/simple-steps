@@ -19,7 +19,7 @@
 id: 37-connect-wifi
 status: published
 translatedFrom: {lang: lt, source: "134a104c7419", practice: "296ac92a4ca1"}
-order: 105
+order: 183
 group: device
 reviewed: 2026-12-24
 title: Connect to Wi-Fi

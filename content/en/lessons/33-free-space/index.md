@@ -44,7 +44,7 @@
 id: 33-free-space
 status: published
 translatedFrom: {lang: lt, source: "ef56ca54fa26", practice: "6635ba04c8fa"}
-order: 190
+order: 159
 group: device
 reviewed: 2026-12-24
 title: Free up space on your phone

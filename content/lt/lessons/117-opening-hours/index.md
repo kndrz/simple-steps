@@ -19,7 +19,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/hours/).
 id: 117-opening-hours
 status: published
-order: 357
+order: 297
 group: life
 reviewed: 2026-12-26
 unverified: "Būsenos eilutė ir skambinimo mygtukas aprašyti pagal spalvą ir ženklą; abiejų programų lietuviškų užrašų tikrame ekrane niekas nematė"

@@ -12,7 +12,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/recorder/).
 id: 113-voice-note
 status: published
-order: 353
+order: 24
 group: device
 reviewed: 2026-12-26
 unverified: "Įrašymo ir sustabdymo mygtukai aprašyti iš pagalbos puslapių, tikrame ekrane jų niekas nematė"

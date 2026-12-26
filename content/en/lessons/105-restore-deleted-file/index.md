@@ -14,7 +14,7 @@
 id: 105-restore-deleted-file
 status: published
 translatedFrom: {lang: lt, source: "8aba5b62463b", practice: "51af0d1a0ddd"}
-order: 345
+order: 234
 group: device
 reviewed: 2026-12-26
 title: Get back a file you deleted on a computer

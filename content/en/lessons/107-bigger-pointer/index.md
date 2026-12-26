@@ -1,7 +1,7 @@
 ---
 id: 107-bigger-pointer
 status: published
-order: 347
+order: 51
 group: device
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "19d6b96496da", practice: "9bb36979fe08"}

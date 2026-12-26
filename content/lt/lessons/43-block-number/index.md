@@ -18,7 +18,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/block-*.svg).
 id: 43-block-number
 status: published
-order: 112
+order: 114
 group: safe
 reviewed: 2026-12-24
 title: Užblokuokite įkyrų numerį

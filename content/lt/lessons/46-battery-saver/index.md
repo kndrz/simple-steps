@@ -15,7 +15,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/battery-*.svg).
 id: 46-battery-saver
 status: published
-order: 116
+order: 141
 group: device
 reviewed: 2026-12-24
 title: Pataupykite telefono akumuliatorių

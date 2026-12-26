@@ -12,8 +12,8 @@
 # Pictures: drawings without words, shared by every language (media/shared/translate/translate-*.svg).
 id: 79-translate-talk
 status: published
-translatedFrom: {lang: lt, source: "8a8b6758714b", practice: "9ca33e1539b7"}
-order: 307
+translatedFrom: {lang: lt, source: "44dd55600214", practice: "9ca33e1539b7"}
+order: 300
 group: talk
 reviewed: 2026-12-25
 unverified: "The steps follow Google Translate's English help page; nobody checked the app's words or where its buttons sit on a real phone"

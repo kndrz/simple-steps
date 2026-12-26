@@ -11,7 +11,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/apps/).
 id: 98-switch-apps
 status: published
-order: 333
+order: 42
 group: device
 reviewed: 2026-12-26
 title: Pereikite į kitą atidarytą programėlę

@@ -7,8 +7,8 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, source: "777d598633e0", practice: "772ddd2c4e73"}
-order: 2
+translatedFrom: {lang: lt, source: "a93f8f73eeb3", practice: "772ddd2c4e73"}
+order: 81
 group: internet
 title: How to continue on another phone or computer
 summary: You log in with a 6-digit code from an email, with no password. Your finished lessons appear there too.

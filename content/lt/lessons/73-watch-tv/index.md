@@ -9,7 +9,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/tv/*.svg); puslapiai be įrenginio rėmo, kad tiktų telefonui ir kompiuteriui.
 id: 73-watch-tv
 status: published
-order: 302
+order: 291
 group: services
 reviewed: 2026-12-25
 unverified: "Svetainė skaityta tik kaip tekstas: kaip atrodo paieška, grotuvas ir ankstesnių dienų programa, tikrame ekrane niekas nematė"

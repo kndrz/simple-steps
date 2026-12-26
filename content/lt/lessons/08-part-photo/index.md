@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-order: 8
+order: 360
 group: work
 reviewed: 2026-12-24
 title: Sugedo? Parodykite DI nuotrauką

@@ -1,7 +1,7 @@
 ---
 id: 127-type-at-sign
 status: published
-order: 367
+order: 240
 group: device
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "e7aa3108ebd9", practice: "92d8b2fc48f5"}

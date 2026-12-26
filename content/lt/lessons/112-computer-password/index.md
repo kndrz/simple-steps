@@ -16,7 +16,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/signin/).
 id: 112-computer-password
 status: published
-order: 352
+order: 252
 group: safe
 reviewed: 2026-12-26
 sensitive: true

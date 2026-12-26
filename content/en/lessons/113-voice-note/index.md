@@ -1,7 +1,7 @@
 ---
 id: 113-voice-note
 status: published
-order: 353
+order: 24
 group: device
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "121767f78d98", practice: "69b53107294f"}

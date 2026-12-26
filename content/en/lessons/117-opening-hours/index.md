@@ -17,8 +17,8 @@
 # Pictures are drawings without words, shared by every language (media/shared/hours/).
 id: 117-opening-hours
 status: published
-translatedFrom: {lang: lt, source: "9a0668755d6f", practice: "e1909171e999"}
-order: 357
+translatedFrom: {lang: lt, source: "3a452bb31982", practice: "e1909171e999"}
+order: 297
 group: life
 reviewed: 2026-12-26
 unverified: "The status line and the call button are described by colour and sign; nobody has seen their words on a real screen"

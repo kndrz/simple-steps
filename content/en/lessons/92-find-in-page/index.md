@@ -27,7 +27,7 @@
 id: 92-find-in-page
 status: published
 translatedFrom: {lang: lt, source: "888aac3775b9", practice: "7017d79517ed"}
-order: 324
+order: 210
 group: internet
 reviewed: 2026-12-26
 unverified: the Chrome words come from Google's help and the iPhone buttons from Apple's guide; nobody has read them off a real screen

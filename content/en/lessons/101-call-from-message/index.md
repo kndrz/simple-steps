@@ -9,7 +9,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/callnumber/); +000 600 00000 is made up.
 id: 101-call-from-message
 status: published
-order: 340
+order: 15
 group: talk
 reviewed: 2026-12-26
 unverified: "Nobody has checked on a real phone whether Samsung and other Android phones show a menu before the dialler"

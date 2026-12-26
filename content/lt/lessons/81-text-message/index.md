@@ -11,7 +11,7 @@
 # Jokių žodžių, tekstas – juostos.
 id: 81-text-message
 status: published
-order: 309
+order: 9
 group: talk
 reviewed: 2026-12-25
 unverified: "Žinučių programėlių ekranai nubraižyti bendrai; mygtukų vietų ir lietuviškų vardų tikrame telefone niekas nepatikrino"

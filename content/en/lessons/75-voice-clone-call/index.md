@@ -16,7 +16,7 @@ id: 75-voice-clone-call
 translatedFrom: {lang: lt, source: "21aaa129cf4d", practice: "996aa55ddf28"}
 countryChecked: [step 1 warning, step 1 tip]
 status: published
-order: 35
+order: 117
 group: safe
 reviewed: 2026-12-25
 title: A “relative” calls and asks for money

@@ -38,7 +38,7 @@ translatedFrom: {lang: lt, source: "f60e07382c4f", practice: "453fcc22fa3e"}
 id: 19-copilot
 status: published
 unverified: "copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-24); what follows Continue with Google or Next, and the chat itself, come from Microsoft's help pages; nobody signed in to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
-order: 19
+order: 321
 group: ai
 title: Try Copilot
 summary: Copilot is Microsoft's AI app. Sign in with a Google or Microsoft account and ask it to write an ad.

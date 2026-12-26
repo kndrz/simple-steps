@@ -10,7 +10,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/shoplist/).
 id: 115-shopping-list
 status: published
-order: 355
+order: 75
 group: life
 reviewed: 2026-12-26
 unverified: "„Samsung Notes“ tik aprašyta; „Google Keep“ žodžius tikrame ekrane reikia patikrinti"

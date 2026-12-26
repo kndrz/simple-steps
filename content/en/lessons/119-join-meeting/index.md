@@ -1,7 +1,7 @@
 ---
 id: 119-join-meeting
 status: published
-order: 359
+order: 111
 group: talk
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "3e82d08e08cb", practice: "7647de2aa4a5"}

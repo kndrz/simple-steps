@@ -13,7 +13,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/dnd/).
 id: 99-night-quiet
 status: published
-order: 334
+order: 147
 group: device
 reviewed: 2026-12-26
 unverified: "„Samsung“ ir „iPhone“ tvarkaraščio mygtukų žodžių lietuviškai niekas nematė tikrame telefone"

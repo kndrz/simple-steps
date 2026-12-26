@@ -18,7 +18,7 @@
 # reklamose – 30.
 id: 75-voice-clone-call
 status: published
-order: 35
+order: 117
 group: safe
 reviewed: 2026-12-25
 title: Skambina „artimasis“ ir prašo pinigų

@@ -12,7 +12,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/translate/translate-*.svg).
 id: 79-translate-talk
 status: published
-order: 307
+order: 300
 group: talk
 reviewed: 2026-12-25
 unverified: "Žingsniai paimti iš anglų kalbos „Google Translate“ pagalbos puslapio; programėlės lietuviškų žodžių ir jos mygtukų vietos tikrame telefone niekas nepatikrino"

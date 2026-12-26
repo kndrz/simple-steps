@@ -16,7 +16,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/lock/).
 id: 49-screen-lock
 status: published
-order: 118
+order: 129
 group: device
 reviewed: 2026-12-24
 title: Užrakinkite telefoną PIN kodu

@@ -11,14 +11,14 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/silent-*.svg).
 id: 50-silent-mode
 status: published
-order: 111
+order: 63
 group: device
 reviewed: 2026-12-24
 title: Nutildykite telefoną
 summary: Pas gydytoją, susirinkime ar kine telefonas neturi skambėti. Nutildysite jį per kelias sekundes.
 minutes: 2
 recipe: how-to
-level: everyday
+level: start
 teaches: [silent-mode]
 skills: {silent-mode: Nutildyti telefoną}
 platforms: [android, iphone]

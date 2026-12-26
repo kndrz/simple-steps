@@ -12,7 +12,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/chat/mute-*.svg).
 id: 146-mute-group
 status: published
-order: 386
+order: 123
 group: device
 reviewed: 2026-12-26
 unverified: "Eiga paimta iš „WhatsApp“, „Viber“ ir „Messenger“ pagalbos puslapių anglų kalba; lietuviškų žodžių tikrame telefone niekas nematė"

@@ -13,8 +13,8 @@
 # Pictures: wordless drawings shared by every language (media/shared/email/email-*.svg).
 id: 51-send-attachment
 status: published
-translatedFrom: {lang: lt, source: "a9c9c2b8c21e", practice: "cc42c42d6e6e"}
-order: 276
+translatedFrom: {lang: lt, source: "8e0ac3b9fa7f", practice: "cc42c42d6e6e"}
+order: 93
 group: internet
 reviewed: 2026-12-25
 title: Send a document by email

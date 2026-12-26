@@ -15,7 +15,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/calendar/*.svg).
 id: 62-calendar
 status: published
-order: 113
+order: 138
 group: device
 reviewed: 2026-12-25
 translatedFrom: {lang: lt, source: "8bea26d0eefe", practice: "c3237b186a24"}

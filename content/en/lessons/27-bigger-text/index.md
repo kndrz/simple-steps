@@ -21,7 +21,7 @@
 id: 27-bigger-text
 status: published
 translatedFrom: {lang: lt, source: "604f95dca21c", practice: "88651c09e124"}
-order: 27
+order: 48
 group: device
 reviewed: 2026-12-24
 title: Make the words on your phone bigger

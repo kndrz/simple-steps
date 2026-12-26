@@ -23,7 +23,7 @@
 id: 07-family-message
 status: published
 translatedFrom: {lang: lt, source: "609482de9dbf", practice: "e9e117697d12"}
-order: 7
+order: 357
 group: talk
 reviewed: 2026-12-24
 title: A message to family, with AI's help

@@ -19,7 +19,7 @@
 id: 91-screen-timeout
 translatedFrom: {lang: lt, source: "323be7fa1639", practice: "83183b9c6b4f"}
 status: published
-order: 323
+order: 57
 group: device
 reviewed: 2026-12-26
 unverified: "The Android line's name comes from Google's Pixel help; nobody checked it on a Samsung phone in your language"

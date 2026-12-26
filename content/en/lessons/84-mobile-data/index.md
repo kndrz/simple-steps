@@ -15,8 +15,8 @@
 # text is a bar.
 id: 84-mobile-data
 status: published
-translatedFrom: {lang: lt, source: "915a577788ba", practice: "1f001e1fd82e"}
-order: 312
+translatedFrom: {lang: lt, source: "b082f66a6d0d", practice: "1f001e1fd82e"}
+order: 192
 group: device
 reviewed: 2026-12-25
 unverified: "Samsung's words come from its help page; nobody checked the iPhone setting's name in your language or other Android phones' words"

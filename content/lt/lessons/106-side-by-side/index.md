@@ -15,7 +15,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/sidebyside/).
 id: 106-side-by-side
 status: published
-order: 346
+order: 237
 group: device
 reviewed: 2026-12-26
 unverified: "„Mac“ meniu paveikslėlių ir „Chromebook“ klavišų niekas nepatikrino tikrame kompiuteryje"

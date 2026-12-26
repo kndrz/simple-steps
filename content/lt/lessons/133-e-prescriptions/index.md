@@ -18,7 +18,7 @@
 # media/shared/services/login-choose.svg iš 32 pamokos).
 id: 133-e-prescriptions
 status: published
-order: 373
+order: 345
 group: services
 reviewed: 2026-12-26
 unverified: "Žodžiai – iš „esveikata“ programėlės naudotojo vadovo; prisijungus ekranų niekas nematė"

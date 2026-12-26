@@ -25,7 +25,7 @@
 id: 17-gemini
 status: published
 unverified: "the first page, the sign-in key and a question signed out were read live (2026-12-24); what Google's account chooser shows after Prisijungti comes from Google's help pages; nobody signed in to write this lesson"
-order: 17
+order: 315
 group: ai
 title: 'Išbandykite „Gemini“'
 summary: „Gemini“ – „Google“ DI programėlė. Prisijunkite su savo „Google“ paskyra ir užduokite pirmą klausimą.

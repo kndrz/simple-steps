@@ -11,8 +11,8 @@
 # handset beside it and the tab at the bottom. No words, every text is a bar.
 id: 82-phone-calls
 status: published
-translatedFrom: {lang: lt, source: "40d53d9f50d0", practice: "abee8291b724"}
-order: 310
+translatedFrom: {lang: lt, source: "f23d907be7a7", practice: "abee8291b724"}
+order: 12
 group: talk
 reviewed: 2026-12-25
 unverified: "The phone apps' screens are drawn in general; nobody checked where their buttons sit on a real phone"

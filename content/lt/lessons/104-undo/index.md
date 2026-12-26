@@ -14,7 +14,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/undo/).
 id: 104-undo
 status: published
-order: 344
+order: 33
 group: device
 reviewed: 2026-12-26
 title: Atšaukite klaidą kompiuteryje

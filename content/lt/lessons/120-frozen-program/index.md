@@ -13,7 +13,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/frozen/).
 id: 120-frozen-program
 status: published
-order: 360
+order: 243
 group: device
 reviewed: 2026-12-26
 unverified: "„Windows“ ir „Chromebook“ užduočių tvarkytuvo mygtukai aprašyti iš angliškos pagalbos; lietuviškų žodžių tikrame ekrane niekas nematė"

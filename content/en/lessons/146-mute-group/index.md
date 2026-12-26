@@ -13,7 +13,7 @@
 id: 146-mute-group
 status: published
 translatedFrom: {lang: lt, source: "e8d492c91674", practice: "281dd1365233"}
-order: 386
+order: 123
 group: device
 reviewed: 2026-12-26
 unverified: "The flow comes from WhatsApp's, Viber's and Messenger's help pages; nobody saw the screens on a real phone"

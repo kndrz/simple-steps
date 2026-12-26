@@ -9,7 +9,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/lens/).
 id: 97-camera-search
 status: published
-order: 332
+order: 204
 group: internet
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "8ff484c0c15d", practice: "a60b3e55ba9b"}

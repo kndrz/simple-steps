@@ -1,7 +1,7 @@
 ---
 id: 108-warm-screen
 status: published
-order: 348
+order: 150
 group: device
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "64a96d365bc1", practice: "9851626c9edd"}

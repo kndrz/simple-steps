@@ -1,7 +1,7 @@
 ---
 id: 109-wifi-qr
 status: published
-order: 349
+order: 186
 group: device
 reviewed: 2026-12-26
 sensitive: true

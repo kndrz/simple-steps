@@ -14,7 +14,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/return/*.svg). Parduotuvė neįvardyta.
 id: 64-return-online
 status: published
-order: 262
+order: 288
 group: life
 reviewed: 2026-12-25
 title: Grąžinkite internetu pirktą prekę

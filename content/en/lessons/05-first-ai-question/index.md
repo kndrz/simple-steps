@@ -18,7 +18,7 @@
 id: 05-first-ai-question
 status: published
 translatedFrom: {lang: lt, source: "550ce06837e4", practice: "ddef0bff3353"}
-order: 5
+order: 306
 group: ai
 reviewed: 2026-12-23
 title: Your first question to AI

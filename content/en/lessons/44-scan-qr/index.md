@@ -16,7 +16,7 @@
 id: 44-scan-qr
 status: published
 translatedFrom: {lang: lt, source: "ad49771b6ca8", practice: "2f9d6adc60b1"}
-order: 120
+order: 201
 group: device
 reviewed: 2026-12-24
 title: Scan a QR code

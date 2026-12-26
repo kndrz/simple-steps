@@ -15,7 +15,7 @@
 # langeliu, dviem mygtukais (dešinysis mėlynas). Jokių žodžių, tekstas – juostos.
 id: 80-two-step
 status: published
-order: 308
+order: 90
 group: safe
 reviewed: 2026-12-25
 sensitive: true

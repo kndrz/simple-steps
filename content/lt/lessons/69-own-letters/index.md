@@ -18,7 +18,7 @@
 # keyboard-add-*.svg). Raidės nupieštos figūromis.
 id: 69-own-letters
 status: published
-order: 298
+order: 6
 group: device
 reviewed: 2026-12-25
 unverified: "„Gboard“ ir „iPhone“ žodžiai patikrinti pagal lietuviškus Google ir Apple puslapius, bet tikrame telefone niekas nematė „Samsung“ klaviatūros kelio ir to, kur išdėstytos raidės su ženklais"
@@ -26,7 +26,7 @@ title: Rašykite raidėmis ą, č, š telefone
 summary: Telefonas rašo be lietuviškų raidžių? Pridėkite lietuvių klaviatūrą ir rašykite ą, č, š kaip ant popieriaus.
 minutes: 4
 recipe: how-to
-level: everyday
+level: start
 teaches: [own-letters]
 skills: {own-letters: Rašyti lietuviškomis raidėmis telefone}
 uses: [type-text]

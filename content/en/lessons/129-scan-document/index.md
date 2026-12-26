@@ -1,7 +1,7 @@
 ---
 id: 129-scan-document
 status: published
-order: 369
+order: 261
 group: life
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "c09355786862", practice: "c855eb2a4727"}

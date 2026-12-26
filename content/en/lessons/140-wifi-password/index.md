@@ -9,7 +9,7 @@
 # Nobody saw the screens on a real phone, so the lesson is unverified. Drawings without words (media/shared/wifi/).
 id: 140-wifi-password
 status: published
-order: 380
+order: 189
 group: device
 reviewed: 2026-12-26
 unverified: "The steps come from Apple's and Google's phone help; nobody saw the screens on a real phone"

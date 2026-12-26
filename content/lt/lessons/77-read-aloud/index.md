@@ -17,7 +17,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/speak-*.svg, settings-search.svg).
 id: 77-read-aloud
 status: published
-order: 305
+order: 165
 group: device
 reviewed: 2026-12-25
 unverified: "Žodžiai paimti iš lietuviškų Google ir Apple pagalbos puslapių, bet tikrame telefone jų ir to, ar „iPhone“ turi lietuvišką balsą, niekas nepatikrino; „Samsung“ telefono kelias irgi nepatikrintas"

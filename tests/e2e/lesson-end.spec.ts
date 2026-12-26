@@ -293,7 +293,8 @@ test('without JavaScript the end page says the end is reached, with no tick; the
 test('"Next lesson" passes over a lesson for none of the learner\'s devices (journey audit, finding 4)', async ({ page }) => {
   const done = 'lessons/23-type-text/windows/done/';
   test.skip(!builtPages().some((p) => p.endsWith(done)), 'lessons 23 to 25 are not in this build');
-  // A laptop learner: the computer kept, no phone. Lesson 24 is for phones only, so 25 comes next.
+  // A laptop learner: the computer kept, no phone. The phone basics after 23 (ą č š, messages, calls, contacts,
+  // voice typing, the photo) are for phones only, so 25 comes next.
   await page.goto('');
   await page.evaluate(
     ([key, progressKey]) => {
@@ -310,13 +311,13 @@ test('"Next lesson" passes over a lesson for none of the learner\'s devices (jou
   );
   await page.goto(done);
   await expect(page.locator('[data-next-lesson]')).toHaveAttribute('data-next-lesson', '25-copy-paste');
-  // With a phone kept too, lesson 24 is theirs again.
+  // With a phone kept too, the phone lessons are theirs again: 69 (ą č š) follows 23.
   await page.evaluate(
     (key) => localStorage.setItem(key, JSON.stringify({ me: { computer: 'windows', phone: 'android' } })),
     `${config.siteId}:device:v1`,
   );
   await page.goto(done);
-  await expect(page.locator('[data-next-lesson]')).toHaveAttribute('data-next-lesson', '24-take-photo');
+  await expect(page.locator('[data-next-lesson]')).toHaveAttribute('data-next-lesson', '69-own-letters');
 });
 
 test.describe('a laptop learner walks 23, 25, 27 and 31 (laptop journey walk)', () => {

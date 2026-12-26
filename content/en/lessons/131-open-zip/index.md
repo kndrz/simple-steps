@@ -1,7 +1,7 @@
 ---
 id: 131-open-zip
 status: published
-order: 371
+order: 225
 group: device
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "280f2460bebc", practice: "03908ce90e63"}

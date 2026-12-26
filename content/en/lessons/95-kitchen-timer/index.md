@@ -13,7 +13,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/basics/timer-*.svg).
 id: 95-kitchen-timer
 status: published
-order: 330
+order: 135
 group: device
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "a644dd590794", practice: "2a720e22e028"}

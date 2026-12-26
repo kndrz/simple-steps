@@ -14,7 +14,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/timer-*.svg).
 id: 95-kitchen-timer
 status: published
-order: 330
+order: 135
 group: device
 reviewed: 2026-12-26
 unverified: "„iPhone“ laikmačio ir skambančio laikmačio mygtukų žodžių lietuviškai niekas nematė tikrame telefone"

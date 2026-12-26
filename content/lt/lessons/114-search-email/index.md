@@ -12,7 +12,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/email/email-search-*.svg).
 id: 114-search-email
 status: published
-order: 354
+order: 96
 group: internet
 reviewed: 2026-12-26
 title: Raskite seną el. laišką

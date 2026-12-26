@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-order: 9
+order: 363
 group: work
 reviewed: 2026-12-24
 title: Kainos pasiūlymas iš jūsų užrašų

@@ -11,7 +11,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/restart/).
 id: 125-restart-computer
 status: published
-order: 365
+order: 246
 group: device
 reviewed: 2026-12-26
 unverified: "„Windows“ eilutės „Paleisti iš naujo“ nėra „Microsoft“ lietuviškame puslapyje; tikrame ekrane jos niekas nematė"

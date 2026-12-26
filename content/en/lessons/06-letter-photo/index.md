@@ -24,7 +24,7 @@
 id: 06-letter-photo
 status: published
 translatedFrom: {lang: lt, source: "2819c8513b44", practice: "dee64259dc3a"}
-order: 6
+order: 354
 group: life
 reviewed: 2026-12-24
 title: "Photo of a letter: ask AI"

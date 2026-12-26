@@ -15,7 +15,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/photocable/).
 id: 118-photos-cable
 status: published
-order: 358
+order: 255
 group: device
 reviewed: 2026-12-26
 unverified: "Telefono klausimai ir „Windows“ nuotraukų programos mygtukai aprašyti iš angliškos pagalbos; lietuviškų žodžių tikrame ekrane niekas nematė"

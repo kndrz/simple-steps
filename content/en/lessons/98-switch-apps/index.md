@@ -12,7 +12,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/apps/).
 id: 98-switch-apps
 status: published
-order: 333
+order: 42
 group: device
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "4d40401a4064", practice: "eead8b484bca"}

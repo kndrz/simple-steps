@@ -12,7 +12,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/scan/).
 id: 129-scan-document
 status: published
-order: 369
+order: 261
 group: life
 reviewed: 2026-12-26
 unverified: "„iPhone“ žodžiai sutikrinti su „Apple“ lietuvišku vadovu (2026-12-26); „Google Drive“ lietuviškų žodžių („Atlikta“, „Išsaugoti“, pliusas kitam puslapiui) niekas nematė"

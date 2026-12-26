@@ -13,7 +13,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/dnd/).
 id: 99-night-quiet
 status: published
-order: 334
+order: 147
 group: device
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "f59da974ca34", practice: "42b03920b7a3"}

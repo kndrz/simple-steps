@@ -19,7 +19,7 @@ id: 32-book-doctor
 status: published
 countryChecked: [short 1, short 5, step 2 open, step 3 tip, step 4 tip, step 5 tip]
 translatedFrom: {lang: lt, source: "a8f7f7842d81", practice: "0010feff01ef"}
-order: 250
+order: 342
 group: services
 reviewed: 2026-12-24
 title: Book a doctor's visit online

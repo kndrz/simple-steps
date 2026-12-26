@@ -15,7 +15,7 @@
 id: 69-own-letters
 status: published
 translatedFrom: {lang: lt, source: "8bee00fa8e9d", practice: "d064a5e457f4"}
-order: 298
+order: 6
 group: device
 reviewed: 2026-12-25
 unverified: "The Gboard and iPhone words follow Google's and Apple's help pages, but no one has seen the Samsung keyboard's path or where the letters with marks sit on a real phone"
@@ -23,7 +23,7 @@ title: Type your language's own letters on a phone
 summary: Your keyboard is missing your language's letters? Add your language's keyboard and type them as on paper.
 minutes: 4
 recipe: how-to
-level: everyday
+level: start
 teaches: [own-letters]
 skills: {own-letters: Type your language's own letters on a phone}
 uses: [type-text]

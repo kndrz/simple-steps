@@ -7,7 +7,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/savephoto/).
 id: 102-save-chat-photo
 status: published
-order: 341
+order: 105
 group: talk
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "75b134022df9", practice: "f59578dd25a6"}

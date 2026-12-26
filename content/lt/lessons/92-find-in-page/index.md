@@ -27,7 +27,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/findpage/).
 id: 92-find-in-page
 status: published
-order: 324
+order: 210
 group: internet
 reviewed: 2026-12-26
 unverified: "„Chrome“ žodžiai – iš „Google“ pagalbos lietuviškai, „iPhone“ mygtukai – iš „Apple“ vadovo; nuo tikro ekrano niekas neperskaitė"

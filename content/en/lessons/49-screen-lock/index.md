@@ -15,7 +15,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/lock/).
 id: 49-screen-lock
 status: published
-order: 118
+order: 129
 group: device
 reviewed: 2026-12-24
 translatedFrom: {lang: lt, source: "246ad2ffcfdc", practice: "84c191072595"}

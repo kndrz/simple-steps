@@ -15,14 +15,14 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/basics/contact-*.svg).
 id: 42-save-contact
 status: published
-order: 110
+order: 18
 group: device
 reviewed: 2026-12-24
 title: Išsaugokite numerį su vardu
 summary: Paskambino meistras ar registratūra? Išsaugokite numerį su vardu ir kitą kartą matysite, kas skambina.
 minutes: 3
 recipe: how-to
-level: everyday
+level: start
 teaches: [save-contact]
 uses: [type-text]
 platforms: [android, iphone]

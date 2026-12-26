@@ -11,8 +11,8 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/loc-*.svg).
 id: 72-share-location
 status: published
-translatedFrom: {lang: lt, source: "bdf06d4da6f6", practice: "5f36cfe869df"}
-order: 301
+translatedFrom: {lang: lt, source: "fb305cffd3a4", practice: "5f36cfe869df"}
+order: 126
 group: device
 reviewed: 2026-12-25
 unverified: "The words come from Google's and Apple's help pages; no one has seen where the buttons sit on a real phone"

@@ -9,7 +9,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/lens/).
 id: 97-camera-search
 status: published
-order: 332
+order: 204
 group: internet
 reviewed: 2026-12-26
 unverified: "„Lens“ ženklo ir jo ekranų tikrame lietuviškame „Chrome“ niekas nematė"

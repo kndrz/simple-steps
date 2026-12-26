@@ -36,7 +36,7 @@
 #   dviem skirtingais vardais. Kas mato tikrą ekraną, tegu įrašo jo žodžius paryškintai.
 id: 21-ai-in-browser
 status: published
-order: 21
+order: 372
 group: safe
 reviewed: 2026-12-20
 unverified: "9 ir 10 žingsniai remiasi „Microsoft“ ir „Google“ pagalbos puslapiais bei „Chrome“ eilučių failais (skaityta 2026-12-20), ne tikru ekranu. Lietuviškų „Edge“ žodžių neturime, todėl 9 žingsnis vietas aprašo. Dar pamatyti: „Edge“ skyrių su „Copilot“ ir jo pirmąjį jungiklį, „Chrome“ DI puslapį ir „Gemini in Chrome“ jungiklį"

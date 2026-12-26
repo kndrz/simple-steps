@@ -14,7 +14,7 @@
 # 37 pamokos router-label.svg).
 id: 140-wifi-password
 status: published
-order: 380
+order: 189
 group: device
 reviewed: 2026-12-26
 unverified: "Žingsniai – iš „Apple“ ir „Google“ telefonų aprašų; lietuviškų užrašų tikrame ekrane niekas nematė"

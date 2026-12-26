@@ -17,7 +17,7 @@
 id: 66-voice-typing
 status: published
 unverified: mikrofono vieta paimta iš „Google“, „Samsung“ ir „Apple“ pagalbos puslapių, ne nuo tikro ekrano; ar „Samsung“ balso įvestis supranta lietuviškai, nepatikrinta
-order: 34
+order: 21
 group: device
 reviewed: 2026-12-25
 title: Rašykite balsu

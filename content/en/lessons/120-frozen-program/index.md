@@ -1,7 +1,7 @@
 ---
 id: 120-frozen-program
 status: published
-order: 360
+order: 243
 group: device
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "6bb02ef537a0", practice: "70d1d0db4b50"}

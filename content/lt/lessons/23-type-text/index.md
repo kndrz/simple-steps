@@ -20,7 +20,7 @@
 # Visi paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/basics/), be žodžių.
 id: 23-type-text
 status: published
-order: 23
+order: 3
 group: device
 reviewed: 2026-12-24
 title: Rašykite ir taisykite žinutę

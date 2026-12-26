@@ -11,7 +11,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/lockpc/).
 id: 111-lock-computer
 status: published
-order: 351
+order: 249
 group: safe
 reviewed: 2026-12-26
 sensitive: true

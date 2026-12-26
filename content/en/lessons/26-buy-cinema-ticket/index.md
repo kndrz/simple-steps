@@ -11,7 +11,7 @@ id: 26-buy-cinema-ticket
 status: published
 countryChecked: [step 3 open]
 translatedFrom: {lang: lt, source: "7e2128fcf810", practice: "075c490e206c"}
-order: 26
+order: 339
 group: life
 reviewed: 2026-12-23
 title: Buy a cinema ticket online

@@ -16,7 +16,7 @@
 # Visi paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/phone/, media/shared/basics/), be žodžių.
 id: 25-copy-paste
 status: published
-order: 25
+order: 30
 group: device
 title: Nukopijuokite ir įklijuokite
 summary: Persiųskite adresą ar numerį neperrašę nė žodžio. Nukopijuokite žinutę, o kitoje vietoje ją įklijuokite – telefone ar kompiuteryje.

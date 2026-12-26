@@ -13,7 +13,7 @@
 # netikras.
 id: 101-call-from-message
 status: published
-order: 340
+order: 15
 group: talk
 reviewed: 2026-12-26
 unverified: "Ar „Samsung“ ir kiti „Android“ telefonai prieš skambinimą rodo meniu, niekas nepatikrino tikrame telefone"

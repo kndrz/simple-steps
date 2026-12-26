@@ -1,7 +1,7 @@
 ---
 id: 110-reopen-tab-phone
 status: published
-order: 350
+order: 216
 group: internet
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "20838a8f4b24", practice: "2661d7a7fbf2"}

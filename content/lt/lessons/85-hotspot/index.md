@@ -15,7 +15,7 @@
 # jungiklis. Jokių žodžių, tekstas – juostos.
 id: 85-hotspot
 status: published
-order: 313
+order: 348
 group: device
 reviewed: 2026-12-25
 sensitive: true

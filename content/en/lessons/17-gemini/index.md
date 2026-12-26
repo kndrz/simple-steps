@@ -23,7 +23,7 @@ translatedFrom: {lang: lt, source: "f34a253f6628", practice: "0e0864404cee"}
 id: 17-gemini
 status: published
 unverified: "the first page, the sign-in key and a question signed out were read live (2026-12-24); what Google's account chooser shows after Sign in comes from Google's help pages; nobody signed in to write this lesson"
-order: 17
+order: 315
 group: ai
 title: Try Gemini
 summary: Gemini is Google's AI app. Sign in with your Google account and ask your first question.

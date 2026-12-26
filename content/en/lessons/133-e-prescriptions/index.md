@@ -7,7 +7,7 @@
 # The screens after sign-in were never seen (a real person is needed), so the drawings are general.
 id: 133-e-prescriptions
 status: published
-order: 373
+order: 345
 group: services
 reviewed: 2026-12-26
 unverified: "The words come from the health app's user guide; nobody saw the screens after sign-in"

@@ -11,7 +11,7 @@
 # Visi paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/basics/, media/shared/ai/), be žodžių.
 id: 24-take-photo
 status: published
-order: 24
+order: 27
 group: device
 title: Nufotografuokite lapą ir nusiųskite
 summary: Ryški lapo nuotrauka, kurią perskaitys ir žmogus, ir DI. Nufotografuokite, patikrinkite ir nusiųskite.

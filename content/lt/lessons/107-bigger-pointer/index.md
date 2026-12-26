@@ -16,7 +16,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/pointer/).
 id: 107-bigger-pointer
 status: published
-order: 347
+order: 51
 group: device
 reviewed: 2026-12-26
 unverified: "„Windows“ ir „Mac“ nustatymų eilučių niekas nepatikrino tikrame kompiuteryje"

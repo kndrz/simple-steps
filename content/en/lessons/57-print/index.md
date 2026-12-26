@@ -12,7 +12,7 @@ id: 57-print
 status: published
 translatedFrom: {lang: lt, source: "90d7457f2800", practice: "de7ee575ec25"}
 unverified: the print window's names come from help pages, not from a real screen
-order: 279
+order: 258
 group: device
 reviewed: 2026-12-25
 title: Print a document

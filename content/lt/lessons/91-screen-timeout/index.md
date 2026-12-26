@@ -19,7 +19,7 @@
 # 2 klausimui – tas pats ekrano puslapis su pilka eilute ir 30, o akumuliatorius geltonas.
 id: 91-screen-timeout
 status: published
-order: 323
+order: 57
 group: device
 reviewed: 2026-12-26
 unverified: "„Android“ eilutės vardas – iš „Pixel“ pagalbos; „Samsung“ telefone jo niekas nepatikrino"

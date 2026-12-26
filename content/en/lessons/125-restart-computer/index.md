@@ -1,7 +1,7 @@
 ---
 id: 125-restart-computer
 status: published
-order: 365
+order: 246
 group: device
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "00e656d5d92e", practice: "1f5de99ea01c"}

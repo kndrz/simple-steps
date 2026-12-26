@@ -7,7 +7,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/savephoto/).
 id: 102-save-chat-photo
 status: published
-order: 341
+order: 105
 group: talk
 reviewed: 2026-12-26
 unverified: "Išsaugojimo ženklų kiekvienoje pokalbių programėlėje niekas nepatikrino tikrame telefone"

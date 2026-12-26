@@ -10,7 +10,7 @@
 # Paveikslėliai – „ChatGPT“ telefono naršyklėje piešiniai (public/media/shared/chatgpt/), bendri visoms kalboms.
 id: 40-translate-photo
 status: published
-order: 275
+order: 330
 group: life
 reviewed: 2026-12-24
 title: Užrašas svetima kalba? Nufotografuokite ir paklauskite DI

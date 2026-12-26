@@ -13,7 +13,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/meeting/).
 id: 119-join-meeting
 status: published
-order: 359
+order: 111
 group: talk
 reviewed: 2026-12-26
 unverified: "Zoom, Teams ir Google Meet mygtukai aprašyti iš angliškos pagalbos; lietuviškų žodžių tikrame ekrane niekas nematė"

@@ -23,7 +23,7 @@
 id: 103-reopen-tab
 status: published
 translatedFrom: {lang: lt, source: "a934fcaeb12a", practice: "be03fc91fbff"}
-order: 328
+order: 36
 group: internet
 reviewed: 2026-12-26
 title: Bring back a tab you closed by mistake

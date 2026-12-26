@@ -13,7 +13,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/tabback/).
 id: 110-reopen-tab-phone
 status: published
-order: 350
+order: 216
 group: internet
 reviewed: 2026-12-26
 unverified: "Mygtukų vietų „Chrome“ ir „Safari“ telefone niekas nepatikrino tikrame telefone"

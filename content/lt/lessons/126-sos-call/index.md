@@ -18,7 +18,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/sos/).
 id: 126-sos-call
 status: published
-order: 366
+order: 171
 group: safe
 reviewed: 2026-12-26
 unverified: "„Apple“ ir „Google“ žodžiai sutikrinti su lietuviškais pagalbos puslapiais (2026-12-26), „Samsung“ SOS eilutės lietuviškai nematėme; nuo tikro ekrano dar neperskaityti"

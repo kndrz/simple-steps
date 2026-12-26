@@ -23,7 +23,7 @@
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 id: 06-letter-photo
 status: published
-order: 6
+order: 354
 group: life
 reviewed: 2026-12-24
 title: Laiško nuotrauka – paklauskite DI

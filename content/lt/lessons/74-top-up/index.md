@@ -8,7 +8,7 @@
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/topup/*.svg); sumos – tik skaičiai. Puslapiai be įrenginio rėmo, kad tiktų ir telefonui, ir kompiuteriui.
 id: 74-top-up
 status: published
-order: 303
+order: 276
 group: services
 reviewed: 2026-12-25
 unverified: "Operatorių papildymo puslapių tikrame ekrane niekas nematė: mygtukas, forma ir banko pasirinkimas nubraižyti bendrai"

@@ -1,7 +1,7 @@
 ---
 id: 106-side-by-side
 status: published
-order: 346
+order: 237
 group: device
 reviewed: 2026-12-26
 translatedFrom: {lang: lt, source: "763138788c01", practice: "89a1294063e9"}
