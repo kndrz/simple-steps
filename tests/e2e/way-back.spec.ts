@@ -20,6 +20,7 @@ import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { parse } from 'yaml';
 import { wayBackLines } from '../../src/lib/come-back';
+import { withCountrySites } from '../../src/lib/lesson-versions';
 import type { Lesson } from '../../src/lib/schema';
 import { doFirst, feedbackText, ready, says, tasksOf } from './practice-helpers';
 import { BACK_FAMILIES, type BrowserWay, familyOfWay, waysOf } from '../../src/lib/open-link';
@@ -72,12 +73,14 @@ const appWords = (way: string, device: string) =>
 const decode = (text: string) =>
   text.replace(/&(#39|#x27|quot|amp|lt|gt);/g, (_, e: string) => ({ '#39': "'", '#x27': "'", quot: '"', amp: '&', lt: '<', gt: '>' })[e]!);
 
-/** A built step page's lesson as written (content/<lang>/lessons/<id>/index.md), or undefined (another language's). */
+/** A built step page's lesson (content/<lang>/lessons/<id>/index.md) with its country sites, or undefined (another language's). */
 function lessonOf(p: string): Lesson['steps'] | undefined {
   const id = p.match(/^lessons\/([^/]+)\//)?.[1];
   try {
     const source = readFileSync(`content/${config.defaultLocale}/lessons/${id}/index.md`, 'utf8');
-    return parse(source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '')?.steps;
+    // As built: an Open key with `site:` opens the site.config.yaml › countrySites one (lesson 73's broadcaster).
+    const lesson = parse(source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') as Lesson | undefined;
+    return lesson && withCountrySites(lesson, config.countrySites ?? {}).steps;
   } catch {
     return undefined;
   }

@@ -1,0 +1,33 @@
+# Check yourself for lesson 88 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:. No Try it screen: the learner tries on their own phone or computer.
+check:
+  - question: A notification pops up on your phone, “Your phone is infected, press here”. What do you do?
+    image:
+      src: media/shared/sitenotify/sitenotify-idea.svg
+      alt: 'A phone full of notifications with red warning triangles. Beside it, a crossed-out bell.'
+    answers:
+      - text: I press it and install what it offers.
+        why: It's an ad or a scam. There's nothing to install.
+      - text: I don't press it, and I block the site.
+        right: true
+        why: It isn't a virus. The notifications stop once the site loses permission.
+      - text: I take the phone in for repair.
+        why: There's nothing to repair. Blocking that site in the settings is enough.
+  - question: A website you don't know asks to send you notifications. What do you press?
+    answers:
+      - text: “Allow”, so it goes away faster.
+        why: Then it can send ads whenever it likes.
+      - text: Not “Allow”, the other button.
+        right: true
+        why: The site gets no permission and has no way to pester you.
+      - text: It doesn't matter, both are the same.
+        why: No. “Allow” gives the site the right to send notifications.
+  - question: You blocked a website's notifications. What happens?
+    answers:
+      - text: The website won't open any more.
+        why: It opens as before; it just sends no notifications.
+      - text: All the phone's notifications stop.
+        why: No. Messages and calls arrive as before.
+      - text: Only that site's notifications stop.
+        right: true
+        why: You blocked one site; everything else works as before.

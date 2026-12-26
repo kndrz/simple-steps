@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from '../../src/lib/config';
 import { GET, getStaticPaths } from '../../src/pages/[manifest].webmanifest';
-import { SITE_ICONS, drawIcon } from '../../src/lib/site-icons';
+import { SITE_ICONS, canDrawIcons, drawIcon, lightPaper, shareImageOf } from '../../src/lib/site-icons';
 
 const config = loadConfig();
 
@@ -40,5 +41,22 @@ describe('Home screen icons drawn from the logo', () => {
     expect(png.subarray(1, 4).toString()).toBe('PNG');
     expect(png.readUInt32BE(16)).toBe(size);
     expect(png.readUInt32BE(20)).toBe(size);
+  });
+});
+
+describe('the share picture (site-icons › drawShare)', () => {
+  it("stands on the page's light paper colour, read from the stylesheets", () => {
+    const css = readFileSync('src/styles/radix.css', 'utf8');
+    const sand2 = css.match(/--sand-2:\s*(#[0-9a-f]+);/i)?.[1];
+    expect(sand2).toBeTruthy();
+    expect(lightPaper()).toBe(sand2); // tokens.css: --paper: var(--sand-2)
+  });
+});
+
+describe('the share picture named on pages (site-icons › shareImageOf)', () => {
+  it('names the drawn picture by default, a fork its own file, and stops on a missing one', () => {
+    expect(shareImageOf('')).toBe(canDrawIcons() ? '/share.png' : '');
+    expect(shareImageOf('/favicon.svg')).toBe('/favicon.svg');
+    expect(() => shareImageOf('/no-such-share.png')).toThrow(/shareImage: public\/no-such-share\.png does not exist/);
   });
 });

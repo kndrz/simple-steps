@@ -24,7 +24,8 @@ We aim to meet [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA, and in some p
 
 The website is still being built, so right now it is **partially conformant** with WCAG 2.2 AA:
 
-- some lessons are not finished yet and lack pictures and videos;
+- screenshots of other companies' apps show their text as small as the apps do: you can enlarge the picture, and a screen reader reads its description;
+- only a few lessons have videos so far;
 - the website has not yet been tested by screen reader users.
 
 ## Tell us

@@ -592,10 +592,17 @@ function setUp(root: HTMLElement) {
   screen.addEventListener('click', (event) => {
     const part = (event.target as Element).closest<HTMLElement>('[data-part]');
     if (!part) {
-      // A browser's page or address is not a part, yet it is where a beginner taps first (round 10,
-      // lesson 0): say where to look rather than nothing. Not a miss: the task does not come back.
+      // A tap beside every part (a browser's page or address, a store's heading, the gap between two
+      // keys) is where a beginner often taps first (round 10, lesson 0): say where to look rather than
+      // nothing, on every screen. Not a miss: the task does not come back.
       const current = now();
-      if (current?.do === 'tap' && screen!.matches('.try-screen-tabs')) sayWhy(`again-${key()}`, targetOf(current));
+      if (current?.do !== 'tap') return;
+      const target = targetOf(current);
+      sayWhy(`again-${key()}`, target);
+      // A screen taller than the room (lesson 26 on a phone): the words win there, and the part they
+      // point at went out of sight above them. It comes back whole, the words' first lines under it
+      // (review of the tap beside a part: "the button is above", and nothing was).
+      if (target && target.getBoundingClientRect().top < roomOnView().top - 0.5) reveal(target, feedback!);
       return;
     }
     // A finger on a part to hold was answered by the pointer events below; the click a browser may
