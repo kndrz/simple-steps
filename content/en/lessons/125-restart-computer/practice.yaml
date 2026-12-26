@@ -1,0 +1,30 @@
+# Check yourself for lesson 125 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: The printer stopped printing, though it worked yesterday. What do you try first?
+    answers:
+      - text: I restart the computer from the menu.
+        right: true
+        why: A restart fixes many strange faults like this.
+      - text: I buy a new printer right away.
+        why: Too soon. Restart the computer first.
+      - text: I hold the power button until it goes off.
+        why: Unsaved work may be lost that way. Use the menu.
+  - question: What should you do before restarting?
+    answers:
+      - text: Save what I'm writing.
+        right: true
+        why: Otherwise unsaved text may be lost.
+      - text: Unplug all the cables from the computer.
+        why: No need. Saving your work is enough.
+      - text: Delete my downloaded files.
+        why: No need. Files stay after a restart.
+  - question: The computer doesn't respond at all, neither mouse nor keyboard. What do you do?
+    answers:
+      - text: I hold the power button until it goes off.
+        right: true
+        why: When the menu won't open, this is the only way left.
+      - text: I wait until tomorrow, it may recover.
+        why: Rarely helps. Hold the power button.
+      - text: I press every key, one after another.
+        why: It won't help. Hold the power button for about 10 seconds.
