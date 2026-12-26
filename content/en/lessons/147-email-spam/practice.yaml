@@ -19,7 +19,7 @@ check:
       - text: I leave it there and press nothing.
         right: true
         why: Spam belongs there. It deletes itself.
-  - question: Your bank's emails keep landing in Spam. What do you do when you find one?
+  - question: Your clinic's appointment reminders keep landing in Spam. What do you do when you find one?
     answers:
       - text: I mark it “Not spam”.
         right: true

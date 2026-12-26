@@ -79,4 +79,4 @@ steps:
       marked: [Ne šlamštas]
     tip: Laiškas grįš į gautuosius, o kiti iš to siuntėjo ateis kaip įprasta.
 ---
-Šlamšte dažniausiai guli tikras šlamštas – reklamos ir sukčių laiškai. Jų nuorodų nespauskite ir nieko neatsisiųskite. Ne „Gmail“? Aplankas gali vadintis „Nepageidaujamas el. paštas“ arba „Junk“. Šlamšte laiškas irgi nerastas? Ieškokite paieška – 114 pamoka parodo, kaip.
+Šlamšte dažniausiai guli tikras šlamštas – reklamos ir sukčių laiškai. Jų nuorodų nespauskite ir nieko neatsisiųskite. Šlamšte radote laišką, kuris prašo prisijungti ar sumokėti, nors nieko nelaukėte? Netraukite jo iš ten – tai dažnas sukčių būdas (4 pamoka). Ne „Gmail“? Aplankas gali vadintis „Nepageidaujamas el. paštas“ arba „Junk“. Šlamšte laiškas irgi nerastas? Ieškokite paieška – 114 pamoka parodo, kaip.

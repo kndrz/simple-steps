@@ -19,7 +19,7 @@ check:
       - text: Palieku jį šlamšte, nieko nespaudžiu.
         right: true
         why: Šlamštas ten ir turi būti. Jis išsitrins pats.
-  - question: Banko laiškai vis patenka į šlamštą. Ką padarote, kai radote vieną?
+  - question: Poliklinikos priminimai apie vizitą vis patenka į šlamštą. Ką padarote, kai radote vieną?
     answers:
       - text: Pažymiu „Ne šlamštas“.
         right: true
