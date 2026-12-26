@@ -23,6 +23,8 @@
 #   Slaptažodžiai ir paskyros › paskyra › Pašalinti paskyrą (https://support.google.com/android/answer/7664951?hl=lt).
 #   „Pixel“: Sistema › Nustatymo iš naujo parinktys › Ištrinti visus duomenis
 #   (https://support.google.com/pixelphone/answer/4596836?hl=lt).
+#   Paskutinis „iPhone“ mygtukas (https://support.apple.com/lt-lt/109511): įvedus kodą – „Erase (ištrinti) [įrenginys]“; vadove tas
+#   veiksmas vadinasi „Tęsti“. „Lokatorius“ įjungtas – gali prašyti „Apple“ paskyros slaptažodžio.
 # - „Motorola“: atiduodant telefoną gali reikėti ištrinti ir eSIM; ryšio plano tai neatšaukia; laikiklis iššoka
 #   įrankiu paspaudus skylutę (https://help.motorola.com/hc/3700/16/na/en-us/CGT1507043258.html).
 # - „Apple“ (https://support.apple.com/lt-lt/guide/iphone/iph7a2a9399b/ios): Nustatymai › Bendrieji › Perkėlimas ar nustatymas
@@ -35,10 +37,10 @@
 #   Pereinant prie kito gamintojo telefono – išjungti „iMessage“ (https://support.apple.com/en-us/102455).
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/erase/): check-new (naujasis telefonas),
 # cards-android, cards-iphone (skylutė ir laikiklis su kortelėmis), photos-by-hand (1 klausimas), account-android (kelias iki paskyros šalinimo),
-# reset-android, reset-iphone (kelias iki trynimo), erase-android, erase-iphone (paskutiniai mygtukai ir pasisveikinimas).
+# reset-android, reset-iphone (kelias iki trynimo), erase-android, erase-iphone (paskutiniai mygtukai).
 id: 200-erase-phone
 status: published
-unverified: "niekas neištrynė tikro telefono: „Samsung“, „Google“ ir „Apple“ mygtukų žodžiai – iš jų pagalbos puslapių lietuviškai; ekranų išdėstymas piešiniuose, pasisveikinimo ekranas ir ar „Samsung“ klausia apie eSIM, tikrame ekrane nematyta"
+unverified: "niekas neištrynė tikro telefono: „Samsung“, „Google“ ir „Apple“ mygtukų žodžiai – iš jų pagalbos puslapių lietuviškai; ekranų išdėstymas piešiniuose, pasisveikinimo ekranas ar „Samsung“ klausia apie eSIM ir kada „iPhone“ prašo kodo („Apple“ puslapiai rašo skirtingai), tikrame ekrane nematyta"
 order: 470
 group: device
 reviewed: 2026-12-26
@@ -141,11 +143,11 @@ steps:
     away: none
     sensitive: true
     warning: Ištrynę nieko nebegrąžinsite. Rankoje tikrai senasis telefonas?
-    text: Paspauskite **Trinti visą turinį ir nustatymus** (1), įveskite kodą ar slaptažodį ir spauskite **Tęsti** (2). Pasisveikinimo ekranas reiškia, kad baigta.
+    text: Paspauskite **Trinti visą turinį ir nustatymus** (1), tada **Tęsti** (2). Įveskite kodą ir, jei prašys, „Apple“ paskyros slaptažodį – jis išjungs funkciją „Lokatorius“. Pabaigoje spauskite **Ištrinti „iPhone“** (3).
     image:
       src: media/shared/erase/erase-iphone.svg
-      alt: 'Trys „iPhone“ ekranai. 1 – apačioje apibrėžta paskutinė eilutė. 2 – kitame ekrane po sąrašu apibrėžtas mėlynas mygtukas. Trečiame – pasisveikinimas su varnele.'
-      marked: [Trinti visą turinį ir nustatymus, Tęsti]
-    tip: Klausia apie eSIM? Numeris jau veikia naujajame, tad ištrinkite ir ją. Trinkite namuose, nes kitur telefonas gali prašyti veido ar piršto. Paskyrą telefonas atsies pats. Pabaigoje neprisijunkite, tik išjunkite telefoną.
+      alt: 'Trys „iPhone“ ekranai. 1 – apačioje apibrėžta paskutinė eilutė. 2 – kitame ekrane po sąrašu apibrėžtas mėlynas mygtukas. 3 – trečiame, atsiradusiame langelyje, apibrėžtas apatinis mygtukas.'
+      marked: [Trinti visą turinį ir nustatymus, Tęsti, Ištrinti „iPhone“]
+    tip: Klausia apie eSIM? Numeris jau veikia naujajame, tad ištrinkite ir ją. Trinkite namuose, nes kitur telefonas gali prašyti veido ar piršto. Pasisveikinimo ekranas reiškia, kad baigta. Neprisijunkite, tik išjunkite telefoną.
 ---
 Telefonas tuščias ir paruoštas naujam žmogui.

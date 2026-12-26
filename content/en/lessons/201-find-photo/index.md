@@ -24,7 +24,7 @@
 # photos without marks (for a question).
 id: 201-find-photo
 status: published
-translatedFrom: {lang: lt, source: "f8dc85acf62c", practice: "14990474b150"}
+translatedFrom: {lang: lt, source: "a9aaf8a2e3b7", practice: "14990474b150"}
 unverified: "The names and places of the buttons come from Google and Apple help pages; nobody checked on a real phone how search handles words and months in each language, where the search box and the back arrow are on an Android phone, which way older photos lie, or whether there is a slider"
 order: 471
 group: device
@@ -73,13 +73,13 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Open the **Photos** app. At the bottom right, press the magnifying glass (1).
+    text: Open the **Photos** app. At the bottom right, press the magnifying glass (1). On an older iPhone system it may be at the top right.
     image:
       src: media/shared/findphoto/open-iphone.svg
       alt: 'An iPhone with a grid of photos. The bottom bar is shown bigger on the right. 1: the round button with a magnifying glass, outlined.'
       marked: [magnifying glass]
       unmarked: {Photos: earlier}
-    tip: No magnifying glass at the bottom? Close the photo you have open. On an older iPhone system it may be in another place.
+    tip: No magnifying glass at the bottom? Close the photo you have open.
   - title: Type what the photo shows
     kind: do
     only: [android]
@@ -88,7 +88,7 @@ steps:
     image:
       src: media/shared/findphoto/type-android.svg
       alt: 'Two phones. On the left, 1: the search box at the top, shown bigger and outlined; 2: the keyboard''s key with a magnifying glass, shown bigger and outlined. On the right, the photos of dogs it found.'
-    tip: Looking for a bill or a meter? Type a word written in the photo, such as the company's name.
+    tip: Looking for a person? Type their name. It works if you have already named them in your photos. Looking for a bill or a meter? Type a word written in the photo, such as the company's name.
   - title: Type what the photo shows
     kind: do
     only: [iphone]
@@ -97,7 +97,7 @@ steps:
     image:
       src: media/shared/findphoto/type-iphone.svg
       alt: 'Two iPhone screens. On the left, 1: the search box above the keyboard, shown bigger and outlined; 2: the keyboard''s blue key, shown bigger and outlined. On the right, the photos of dogs it found.'
-    tip: Looking for a bill or a meter? Type a word written in the photo, such as the company's name.
+    tip: Looking for a person? Type their name. It works if you have already named them in your photos. Looking for a bill or a meter? Type a word written in the photo, such as the company's name.
   - title: Search by time or place
     kind: do
     only: [android]

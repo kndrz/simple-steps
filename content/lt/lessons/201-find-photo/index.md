@@ -71,13 +71,13 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite programėlę **Nuotraukos**. Apačioje dešinėje paspauskite didinamąjį stiklą (1).
+    text: Atidarykite programėlę **Nuotraukos**. Apačioje dešinėje paspauskite didinamąjį stiklą (1). Senesnėje „iPhone“ sistemoje jis gali būti viršuje dešinėje.
     image:
       src: media/shared/findphoto/open-iphone.svg
       alt: '„iPhone“ su nuotraukų tinkleliu. Apatinė juosta padidinta dešinėje: 1 – apibrėžtas apvalus mygtukas su didinamuoju stiklu.'
       marked: [didinamąjį stiklą]
       unmarked: {Nuotraukos: earlier}
-    tip: Didinamojo stiklo apačioje nėra? Uždarykite atidarytą nuotrauką. Senesnėje „iPhone“ sistemoje jis gali būti kitoje vietoje.
+    tip: Didinamojo stiklo apačioje nėra? Uždarykite atidarytą nuotrauką.
   - title: Įrašykite, kas nuotraukoje
     kind: do
     only: [android]
@@ -86,7 +86,7 @@ steps:
     image:
       src: media/shared/findphoto/type-android.svg
       alt: 'Du telefonai. Kairėje 1 – padidintas ir apibrėžtas paieškos laukelis viršuje, 2 – padidintas ir apibrėžtas klaviatūros mygtukas su didinamuoju stiklu. Dešinėje – rastos šunų nuotraukos.'
-    tip: Ieškote sąskaitos ar skaitiklio? Įrašykite žodį, kuris nuotraukoje užrašytas, pavyzdžiui, įmonės pavadinimą.
+    tip: Ieškote žmogaus? Įrašykite jo vardą. Pavyks, jei nuotraukose jau esate pažymėję, kas tai. Ieškote sąskaitos ar skaitiklio? Įrašykite žodį, kuris nuotraukoje užrašytas, pavyzdžiui, įmonės pavadinimą.
   - title: Įrašykite, kas nuotraukoje
     kind: do
     only: [iphone]
@@ -95,7 +95,7 @@ steps:
     image:
       src: media/shared/findphoto/type-iphone.svg
       alt: 'Du „iPhone“ ekranai. Kairėje 1 – padidintas ir apibrėžtas paieškos laukelis virš klaviatūros, 2 – padidintas ir apibrėžtas mėlynas klaviatūros mygtukas. Dešinėje – rastos šunų nuotraukos.'
-    tip: Ieškote sąskaitos ar skaitiklio? Įrašykite žodį, kuris nuotraukoje užrašytas, pavyzdžiui, įmonės pavadinimą.
+    tip: Ieškote žmogaus? Įrašykite jo vardą. Pavyks, jei nuotraukose jau esate pažymėję, kas tai. Ieškote sąskaitos ar skaitiklio? Įrašykite žodį, kuris nuotraukoje užrašytas, pavyzdžiui, įmonės pavadinimą.
   - title: Ieškokite pagal laiką ar vietą
     kind: do
     only: [android]

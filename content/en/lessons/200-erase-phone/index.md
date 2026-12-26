@@ -18,6 +18,8 @@
 #   the owner can use the erased phone (https://support.google.com/android/answer/9459346?hl=en). Other phones: Passwords &
 #   accounts › the account › Remove account (https://support.google.com/android/answer/7664951?hl=en). Pixel: System ›
 #   Reset options › Erase all data (https://support.google.com/pixelphone/answer/4596836?hl=en).
+#   The iPhone's last button (https://support.apple.com/en-us/109511): after the passcode, "Erase [device]"; the guide calls it
+#   "Continue". With Find My on, it may ask for the Apple Account password.
 # - Motorola: you may need to erase the eSIM when you give the phone away; that does not cancel the plan; a SIM tool in the
 #   hole pops the tray out (https://help.motorola.com/hc/3700/16/na/en-us/CGT1507043258.html).
 # - Apple (https://support.apple.com/guide/iphone/erase-iphone-iph7a2a9399b/ios): Settings › General › Transfer or Reset
@@ -33,9 +35,9 @@
 # reset-iphone (the way to the erase page), erase-android and erase-iphone (the last buttons and the welcome screen).
 id: 200-erase-phone
 status: published
-unverified: "nobody erased a real phone: the button names come from Samsung's, Google's and Apple's help pages; not seen on a real screen: the layouts in the drawings, the welcome screen, and whether a Samsung asks about the eSIM"
+unverified: "nobody erased a real phone: the button names come from Samsung's, Google's and Apple's help pages; not seen on a real screen: the layouts in the drawings, the welcome screen, whether a Samsung asks about the eSIM, and when an iPhone asks for the code (Apple's pages differ)"
 countryChecked: [step 1 tip]
-translatedFrom: {lang: lt, source: "192f39355739", practice: "88bc82e0714c"}
+translatedFrom: {lang: lt, source: "5fcc7fcbd689", practice: "88bc82e0714c"}
 order: 470
 group: device
 reviewed: 2026-12-26
@@ -138,11 +140,11 @@ steps:
     away: none
     sensitive: true
     warning: Nothing comes back after this. Is it really the old phone in your hand?
-    text: Press **Erase All Content and Settings** (1), type the code or password and press **Continue** (2). A welcome screen means it is done.
+    text: Press **Erase All Content and Settings** (1), then **Continue** (2). Type the code and, if asked, your Apple Account password, which turns off Find My. Last, press **Erase iPhone** (3).
     image:
       src: media/shared/erase/erase-iphone.svg
-      alt: 'Three iPhone screens. 1: the last line at the bottom, circled. 2: on the next screen, a blue button under a list, circled. On the third, a welcome with a tick.'
-      marked: [Erase All Content and Settings, Continue]
-    tip: Asked about the eSIM? Your number already works on the new phone, so erase it too. Do it at home, as elsewhere the phone may ask for your face or finger. It unties itself from your account. At the end don't sign in, just turn the phone off.
+      alt: 'Three iPhone screens. 1: the last line at the bottom, circled. 2: on the next screen, a blue button under a list, circled. 3: on the third, in a small window that appeared, the bottom button, circled.'
+      marked: [Erase All Content and Settings, Continue, Erase iPhone]
+    tip: Asked about the eSIM? Your number already works on the new phone, so erase it too. Do it at home, as elsewhere the phone may ask for your face or finger. A welcome screen means it is done. Don't sign in, just turn the phone off.
 ---
 The phone is empty and ready for someone new.
