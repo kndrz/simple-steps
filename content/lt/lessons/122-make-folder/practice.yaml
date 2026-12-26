@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 122 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Atsisiuntėte elektros sąskaitą. Kur ją dėsite, kad rastumėte po metų?
+    answers:
+      - text: Į aplanką „Sąskaitos“.
+        right: true
+        why: Visos sąskaitos bus vienoje vietoje.
+      - text: Palieku atsisiuntimuose tarp kitų.
+        why: Po metų ji pasimes tarp šimtų failų.
+      - text: Į darbalaukį, kad būtų prieš akis.
+        why: Darbalaukis greitai prisipildo. Geriau aplankas.
+  - question: Nutempėte failą ne į tą aplanką. Ką darote?
+    answers:
+      - text: Atšaukiu ir tempiu dar kartą.
+        right: true
+        why: „Ctrl“ ir „Z“ grąžins failą atgal.
+      - text: Ištrinu failą ir atsisiunčiu iš naujo.
+        why: Nereikia. Atšaukite arba perkelkite į kitą aplanką.
+      - text: Palieku – vis tiek kažkur jis yra.
+        why: Tada jo neberasite. Perkelkite, kur reikia.
+  - question: Perkėlėte nuotrauką į aplanką. Kur ji dabar?
+    answers:
+      - text: Tik tame aplanke.
+        right: true
+        why: Perkeliant failas iš senos vietos dingsta.
+      - text: Abiejose vietose.
+        why: Ne. Tempiant aplanke jis persikelia, ne nukopijuojamas.
+      - text: Ji ištrinta.
+        why: Ne. Atidarykite aplanką – ji ten.
