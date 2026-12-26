@@ -74,7 +74,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Palyginkite „ChatGPT“ pasiūlymą su užrašais: ar ko nors nepridėjo?
+      Gavę „ChatGPT“ atsakymą, palyginkite jį su užrašais: ar ko nors nepridėjo?
     prompt: |
       Vonios plytelės, 12 kv. m. Darbas 960 €, 4 dienos. Plyteles perka klientas. Pradžia kovo 3 d.
       Parašyk trumpą ir aiškų kainos pasiūlymą klientui.

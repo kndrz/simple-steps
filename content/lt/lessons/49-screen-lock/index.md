@@ -35,7 +35,7 @@ short:
 steps:
   - title: Koks kodas tinka
     kind: read
-    text: Kodą kitam turi būti sunku atspėti. Gimimo metus, 123456 ir kitas jums svarbias datas svetimas žmogus bandys pirmiausia.
+    text: Kodą kitam žmogui turi būti sunku atspėti. Svetimas pirmiausia bandys 123456, jūsų gimimo metus ir kitas jums svarbias datas.
     compare:
       - text: 123456 arba 111111
         why: Atspėjami per kelias sekundes.
@@ -50,7 +50,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „ekrano užraktas“ ir paspauskite pirmąją eilutę (2). Telefonas prašo dabartinio kodo ar piešinio? Užraktas jau yra, naujo nereikia. Du kartus spauskite „Toliau“.
+    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „ekrano užraktas“ ir paspauskite pirmąją eilutę (2). Telefonas prašo dabartinio kodo ar piešinio? Užraktas jau yra, naujo nereikia – šioje pamokoje du kartus spauskite **Toliau**.
     image:
       src: media/shared/lock/lock-find-android.svg
       alt: 'Du telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su spynos ženklu.'
@@ -73,7 +73,7 @@ steps:
     only: [iphone]
     away: true
     sensitive: false
-    text: Atidarykite **Nustatymai**. Paspauskite **„Face ID“ ir prieigos kodas** (1), tada **Įjungti prieigos kodą** (2). Telefonas prašo dabartinio kodo? Užraktas jau yra, naujo nereikia. Du kartus spauskite „Toliau“.
+    text: Atidarykite **Nustatymai**. Paspauskite **„Face ID“ ir prieigos kodas** (1), tada **Įjungti prieigos kodą** (2). Telefonas prašo dabartinio kodo? Užraktas jau yra, naujo nereikia – šioje pamokoje du kartus spauskite **Toliau**.
     image:
       src: media/shared/lock/lock-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su veido ženklu. 2 – kitame ekrane apibrėžta mėlyna eilutė.'
