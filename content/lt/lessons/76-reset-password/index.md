@@ -38,7 +38,7 @@ steps:
   - title: Raskite kodą laiške
     kind: do
     away: true
-    text: Atidarykite el. paštą. Svetainė atsiuntė laišką su kodu (1). Grįžkite į svetainę ir įrašykite kodą (2). Vietoj kodo – mygtukas? Spauskite jį tik tada, jei naujo slaptažodžio ką tik prašėte patys.
+    text: Atidarykite el. paštą. Svetainė atsiuntė laišką su kodu (1). Grįžkite į svetainę ir įrašykite kodą (2). Vietoj kodo – mygtukas? Spauskite jį tik tada, kai ką tik patys paprašėte naujo slaptažodžio.
     image:
       src: media/shared/reset/reset-code.svg
       alt: 'Du ekranai. 1 – laiške apibrėžtas šešių skaitmenų kodas 482 913. 2 – svetainėje apibrėžti šeši langeliai su tais pačiais skaitmenimis.'

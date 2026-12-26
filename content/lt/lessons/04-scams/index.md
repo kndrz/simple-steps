@@ -68,7 +68,7 @@ steps:
   - title: Skambina „iš banko“
     kind: read
     text: |
-      Padėkite ragelį, net jei ekrane – tikras banko numeris: sukčiai moka jį suklastoti. Tikras bankas kodų neklausia. Paskambinkite bankui patys.
+      Padėkite ragelį, net jei ekrane rodomas tikras banko numeris: sukčiai moka jį suklastoti. Tikras bankas kodų neklausia. Paskambinkite bankui patys.
     example:
       call:
         - them: Laba diena, banko saugumo skyrius. Iš jūsų sąskaitos bando nuskaityti 900 eurų. Pasakykite kodą iš SMS, ir mes tai sustabdysime.

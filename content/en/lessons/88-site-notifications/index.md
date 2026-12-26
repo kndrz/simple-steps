@@ -40,7 +40,7 @@ short:
 steps:
   - title: Where the “viruses” come from
     kind: read
-    text: Once you press “Allow”, a site can send ads and fake warnings. It isn't a virus, just a site's notifications, so there's nothing to install. The site's address is in the notification itself. Don't press it.
+    text: Once you press “Allow”, a site can send ads and fake warnings. It isn't a virus, just a site's notifications, so there's nothing to install. The site's address is in the notification itself. Don't press such a notification.
     example:
       got:
         from: Chrome
