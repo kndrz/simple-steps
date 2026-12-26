@@ -4,7 +4,7 @@ status: published
 order: 369
 group: life
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "e5c74d2681ae", practice: "c855eb2a4727"}
+translatedFrom: {lang: lt, source: "c09355786862", practice: "c855eb2a4727"}
 unverified: "The iPhone words are checked against Apple's guide (2026-12-26); no one has seen the Google Drive words (Done, Save, the plus for the next page) on a real screen"
 title: Scan a document with your phone
 summary: An office wants a document as a PDF? Your phone scans it, straight and without shadows, in a minute.
@@ -41,7 +41,7 @@ steps:
       src: media/shared/scan/scan-iphone.svg
       alt: 'A note on the phone. 1: the paperclip at the bottom outlined. 2: the row with a frame sign in the menu that popped up, outlined.'
       marked: [Scan Documents]
-    tip: No paperclip? Press the text of the note first. On an older iPhone, there's a camera sign instead of the paperclip.
+    tip: No paperclip? Press the text of the note first. On an older iPhone system, there's a camera sign instead of the paperclip.
   - title: Open the scanner
     kind: do
     only: [android]
@@ -56,18 +56,19 @@ steps:
     only: [iphone]
     away: true
     sensitive: true
-    text: Put the page on a table and hold the phone over it. A blue frame outlines the page, and the iPhone takes the picture by itself. Then put down the next page. When you're done, press **Done** (1).
+    text: Hold the phone over the page; the iPhone takes the picture by itself. When you're done, press **Done** (1).
     image:
       src: media/shared/scan/scan-done.svg
       alt: 'A page on the phone screen, outlined by a blue frame. At the bottom the shutter button, 1: the blue button with a tick next to it outlined.'
       marked: [Done]
-    tip: The PDF stays in the note. An edge is crooked? Press the small picture at the bottom and fix the edges.
+    tip: For the next page, just put down the next sheet. The PDF stays in the note. An edge is crooked? Press the small picture at the bottom, then “Edit”.
   - title: Scan the page
     kind: do
     only: [android]
     away: true
     sensitive: true
-    text: Put the page on a table and hold the phone over it. A blue frame outlines the page. Press the round button (1). For the next page, press the plus and shoot again. When you're done, press **Done** (2).
+    text: Hold the phone over the page and press the round button (1). When you're done, press **Done** (2).
+    tip: For the next page, press the plus and shoot again.
     image:
       src: media/shared/scan/scan-done-android.svg
       alt: 'A page on the phone screen, outlined by a blue frame. 1: the round shutter button at the bottom outlined. 2: the blue button with a tick next to it outlined.'

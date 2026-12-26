@@ -51,7 +51,7 @@ steps:
       src: media/shared/scan/scan-iphone.svg
       alt: 'Telefone užrašas. 1 – apačioje apibrėžta sąvaržėlė. 2 – iššokusiame meniu apibrėžta eilutė su rėmelio ženklu.'
       marked: [Nuskaityti dokumentą]
-    tip: Sąvaržėlės nematote? Pirmiausia paspauskite užrašo tekstą. Senesniame „iPhone“ vietoj sąvaržėlės – fotoaparato ženklas.
+    tip: Sąvaržėlės nematote? Pirmiausia paspauskite užrašo tekstą. Senesnėje „iPhone“ sistemoje vietoj sąvaržėlės – fotoaparato ženklas.
   - title: Atidarykite skenerį
     kind: do
     only: [android]
@@ -66,18 +66,19 @@ steps:
     only: [iphone]
     away: true
     sensitive: true
-    text: Padėkite lapą ant stalo ir laikykite telefoną virš jo. Mėlynas rėmelis apibrėš puslapį, ir „iPhone“ nufotografuos pats. Tada padėkite kitą lapą. Baigę paspauskite **Atlikta** (1).
+    text: Laikykite telefoną virš lapo – „iPhone“ nufotografuos pats. Baigę paspauskite **Atlikta** (1).
     image:
       src: media/shared/scan/scan-done.svg
       alt: 'Telefono ekrane lapas, apvestas mėlynu rėmeliu. Apačioje fotografavimo mygtukas, 1 – šalia apibrėžtas mėlynas mygtukas su varnele.'
       marked: [Atlikta]
-    tip: PDF liks užraše. Kraštas kreivas? Paspauskite mažą paveikslėlį apačioje ir pataisykite kraštus.
+    tip: Kitam puslapiui tiesiog padėkite kitą lapą. PDF liks užraše. Kraštas kreivas? Paspauskite mažą paveikslėlį apačioje, tada „Koreguoti“.
   - title: Nuskenuokite lapą
     kind: do
     only: [android]
     away: true
     sensitive: true
-    text: Padėkite lapą ant stalo ir laikykite telefoną virš jo. Mėlynas rėmelis apibrėš puslapį. Paspauskite apvalų mygtuką (1). Kitam puslapiui paspauskite pliusą ir fotografuokite vėl. Baigę paspauskite **Atlikta** (2).
+    text: Laikykite telefoną virš lapo ir paspauskite apvalų mygtuką (1). Baigę paspauskite **Atlikta** (2).
+    tip: Kitam puslapiui paspauskite pliusą ir fotografuokite vėl.
     image:
       src: media/shared/scan/scan-done-android.svg
       alt: 'Telefono ekrane lapas, apvestas mėlynu rėmeliu. 1 – apačioje apibrėžtas apvalus fotografavimo mygtukas. 2 – šalia apibrėžtas mėlynas mygtukas su varnele.'
