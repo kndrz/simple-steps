@@ -106,7 +106,7 @@ steps:
       Atidarykite parduotuvę, nuslinkite į apačią ir padarykite ekrano kopiją.
     only: [iphone]
     prompt: Ar ši parduotuvė patikima? Ką tikrinti prieš mokant?
-    there: Spauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite kopiją. Palaikę pirštą laukelyje, įklijuokite klausimą ir spauskite rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2) ir kopiją. Palaikę pirštą laukelyje, įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'

@@ -57,9 +57,9 @@ steps:
     only: [iphone]
     away: true
     text: |
-      „iPhone“ klaviatūra lietuviškai balsu nerašo – kalbėkite „ChatGPT“: jo laukelyje paspauskite mikrofoną, pasakykite žinutę, paspauskite kvadratėlį. Tekstą nukopijuokite į žinutę.
+      „iPhone“ klaviatūra lietuviškai balsu nerašo. Atidarykite „ChatGPT“ ir laukelyje paspauskite mikrofoną, pasakykite žinutę, paspauskite kvadratėlį. Tekstą nukopijuokite į žinutę.
 
-      Kita kalba? Žinučių laukelyje paspauskite mikrofoną apačioje dešinėje (1). Žodžiai atsiras laukelyje (2).
+      Rašote kita kalba? Žinučių laukelyje paspauskite mikrofoną apačioje dešinėje (1). Žodžiai atsiras laukelyje (2).
     image:
       src: media/shared/voicetype/voice-iphone.svg
       alt: 'Telefonas su žinučių laukeliu ir klaviatūra. Šalia padidinta juosta po klaviatūra: 1 – apibrėžtas mikrofonas dešinėje. Žemiau – laukelis, 2 – apibrėžti jame atsiradę žodžiai.'

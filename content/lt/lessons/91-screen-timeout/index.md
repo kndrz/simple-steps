@@ -51,7 +51,7 @@ steps:
       - text: Niekada (tik „iPhone“)
         why: Akumuliatorius greit išsikraus, o paliktu telefonu galės naudotis bet kas.
         good: false
-  - title: Raskite ekrano laiką
+  - title: Raskite ekrano užgesimo laiką
     kind: do
     only: [android]
     away: true

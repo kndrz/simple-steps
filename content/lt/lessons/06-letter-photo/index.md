@@ -75,15 +75,29 @@ steps:
             Pavyzdžiui, jei pavėluotum 10 dienų, delspinigiai būtų apie **0,04 €**.
   - title: Parodykite DI savo lapą
     kind: do
+    only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nufotografuokite lapą, kurio nesuprantate. „ChatGPT“ paskyros nereikia.
     prompt: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite lapo nuotrauką, įklijuokite klausimą ir išsiųskite.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2), pasirinkite lapo nuotrauką, įklijuokite klausimą ir išsiųskite.
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
-      marked: [+, Nuotraukos, Nuotraukų biblioteka]
+      src: media/shared/chatgpt/phone-plus-android.svg
+      alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
+      marked: [+, Nuotraukos]
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj **Nuotraukos** spauskite **Kamera** („iPhone“ – **Fotografuoti**).
+  - title: Parodykite DI savo lapą
+    kind: do
+    only: [iphone]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Nufotografuokite lapą, kurio nesuprantate. „ChatGPT“ paskyros nereikia.
+    prompt: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
+    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite lapo nuotrauką, įklijuokite klausimą ir išsiųskite.
+    image:
+      src: media/shared/chatgpt/phone-plus-iphone.svg
+      alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
+      marked: [+, Nuotraukų biblioteka]
     tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj **Nuotraukos** spauskite **Kamera** („iPhone“ – **Fotografuoti**).
   - title: Paklauskite apie neaiškų žodį
     kind: do

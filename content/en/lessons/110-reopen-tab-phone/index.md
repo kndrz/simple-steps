@@ -4,7 +4,7 @@ status: published
 order: 350
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "20838a8f4b24", practice: "2661d7a7fbf2"}
+translatedFrom: {lang: lt, source: "3231e06ca25c", practice: "2661d7a7fbf2"}
 unverified: "Nobody has checked where the keys are in Chrome and Safari on a real phone"
 title: Reopen a tab you closed on your phone
 summary: Closed a website on your phone by mistake? The browser brings it back, so there's no need to search again.
@@ -46,7 +46,7 @@ steps:
     kind: do
     only: [android]
     away: browser
-    text: At the top right, press the three dots (1), then **History** (2). In the list, press the website you just closed.
+    text: At the top right, press the three dots (1), then **History** (2). In the list, press the website you just closed (the first line).
     image:
       src: media/shared/tabback/tabback-open-android.svg
       alt: 'Two phones. 1: the three dots at the top right, outlined. 2: in the menu, the row with a clock sign, outlined.'

@@ -95,7 +95,7 @@ steps:
   - title: Parodykite, ką matote
     kind: read
     text: |
-      Kitą kartą parodykite, kas priešais jus: gėlę, sodą, naują virtuvę. Per pokalbį spauskite dvi rodykles ratu. Paspauskite dar kartą – vėl matys jus.
+      Per pokalbį spauskite dvi rodykles ratu – žmogus pamatys, kas priešais jus: gėlę, sodą, naują virtuvę. Paspauskite dar kartą – vėl matys jus.
     image:
       src: media/shared/calls/turn-camera.svg
       alt: 'Du telefonai su vaizdo skambučiu. Kairėje apibrėžtas ženklas su dviem rodyklėmis ratu, mažame langelyje – jūs. Dešinėje mažame langelyje – gėlė vazonėlyje: kamera apsukta.'
