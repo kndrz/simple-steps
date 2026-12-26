@@ -1,0 +1,33 @@
+# Check yourself for lesson 139 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:. No country names here: they stand only in `country:` places.
+check:
+  - question: You've arrived where your internet costs the same as at home. It doesn't work on your phone, and there's no Wi-Fi. What do you do?
+    answers:
+      - text: I restart the phone and wait.
+        why: That won't help. The switch stays off.
+      - text: I turn on data roaming in Settings.
+        right: true
+        why: Yes. While it's off, the phone's internet doesn't work abroad.
+      - text: I buy a local SIM card at the airport.
+        why: No need. Your plan works here as at home, so just turn on the switch.
+  - question: The ferry has gone out to sea, and your phone has joined the ship's network. What do you do?
+    image:
+      src: media/shared/roaming/roaming-ship.svg
+      alt: 'A ship at sea. A dotted line goes from its mast to a satellite in the sky.'
+    answers:
+      - text: I browse as usual.
+        why: The ship's network goes through a satellite, and your normal prices don't apply on it.
+      - text: I turn on airplane mode.
+        right: true
+        why: Yes. The ship's network goes through a satellite, and airplane mode cuts off both the internet and expensive calls.
+      - text: I call my operator from the ship.
+        why: The call goes through the expensive ship's network too. Get off it first.
+  - question: On arrival in another country, your operator texts you that the internet costs extra here. What do you do?
+    answers:
+      - text: I delete the text as a scam.
+        why: No. Operators send this to people who arrive, and there's nothing to press in it.
+      - text: I turn off data roaming.
+        right: true
+        why: Yes. You'll use the internet over Wi-Fi, at the hotel or a café.
+      - text: I only use maps.
+        why: Apps use the internet on their own, so the bill grows anyway.

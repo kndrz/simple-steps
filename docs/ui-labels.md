@@ -35,6 +35,9 @@ its source.
 - **Trash.** Google Settings: **Šiukšliadėžė**. Samsung: **Šiukšlinė**.
 - **Block on iPhone.** iOS 26 uses **Blokuoti adresatą** both for a saved contact and for an
   unknown caller. The confirm button says the same. The older "Blokuoti šį skambintoją" is gone.
+- **Data roaming.** Google Android: **Tarptinklinis duomenų ryšys**. iPhone: **Duomenų tarptinklinis
+  ryšys** (the same words, the other way round). Samsung: **Tarptinklinis duomenų siuntimas**. On
+  Android, a search for "tarptinkl" fits both makers (lesson 139).
 - **Brand names in Lithuanian labels keep their quotes.** iOS writes **„Face ID“ ir prieigos kodas**
   and **„iPhone“ saugykla**, not "Face ID ir prieigos kodas".
 
@@ -84,6 +87,7 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Reklama | Ad | App Store, paid placement | AppStoreKit | high |
 | Maršruto nurodymai | Directions | Maps | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/ipha84a94043/26/ios/26) | medium |
 | Asmeninis interneto prieigos taškas | Personal Hotspot | Settings › Cellular (Mobilusis ryšys) | SettingsCellularAppIntentsExtension · CELLULAR_SETTINGS_PERSONAL_HOTSPOT_PATH | high |
+| Mobilusis ryšys › Mobiliojo ryšio duomenų parinktys › Duomenų tarptinklinis ryšys | Cellular › Cellular Data Options › Data Roaming | Settings (lesson 139) | [Apple lt guide iph3dd5f213](https://support.apple.com/lt-lt/guide/iphone/iph3dd5f213/ios) | medium |
 | Valdymo centras · Fiksuoti orientaciją (red when locked) | Control Center · Portrait Orientation Lock | swipe down from the top-right corner (lesson 93) | [Apple lt guide iph3badf94ec](https://support.apple.com/lt-lt/guide/iphone/iph3badf94ec/ios) | medium |
 | „Wi-Fi“ viešosios interneto prieigos taškas · Mobilioji saitvietė ir siejimas › Mobilioji saitavietė | Hotspot & tethering · Mobile Hotspot and Tethering › Mobile Hotspot | Android settings; Samsung (lesson 85) | [Android help 9059108](https://support.google.com/android/answer/9059108?hl=lt) · [samsung.com/lt](https://www.samsung.com/lt/support/mobile-devices/mobilioji-saitaviete/) | medium |
 
@@ -124,6 +128,7 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Pradėti · Uždaryti | Start · Exit | Google Maps navigation | [Maps help 3273406](https://support.google.com/maps/answer/3273406?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
 | Tinklas ir internetas › Internetas · Prisijungti | Network & internet › Internet · Connect | Settings, Wi-Fi | [help 9075847](https://support.google.com/android/answer/9075847?hl=lt) | medium |
 | Įspėjimas dėl duomenų ir riba | Data warning & limit | Pixel, Settings › SIM cards (lesson 84) | [Pixel help 2819524](https://support.google.com/pixelphone/answer/2819524?hl=lt) | medium |
+| Tinklas ir internetas › SIM kortelės › Tarptinklinis duomenų ryšys | Network & internet › SIMs › Roaming | Pixel settings (lesson 139) | [Pixel help 2926415](https://support.google.com/pixelphone/answer/2926415?hl=lt) | medium |
 | Ryšiai › Duomenų naudojimas › Mobiliųjų duomenų naudojimas | Connections › Data usage › Mobile data usage | Samsung settings (lesson 84) | [samsung.com/lt, mobile data limit](https://www.samsung.com/lt/support/mobile-devices/kaip-nustatyti-mobiliuju-duomenu-limita/) | medium |
 
 ## Samsung (One UI, Lithuanian)
@@ -143,6 +148,7 @@ differ.
 | Telefonas › Naujausi › Informacija › Blokuoti | Phone › Recents › Details › Block | Samsung Phone | [Samsung lt, 2022-12-14](https://www.samsung.com/lt/support/mobile-devices/kaip-uzblokuoti-ir-atblokuoti-adresatus-samsung-ismaniajame-telefone/) | medium (old page) |
 | Adresatai › Daugiau › Blokuoti adresatą | Contacts › More › Block contact | Samsung Contacts | same page | medium (old page) |
 | Nustatymai › Programos · Pašalinti · Gerai | Settings › Apps · Uninstall · OK | Settings | [Samsung lt, 2021-12-16](https://www.samsung.com/lt/support/mobile-devices/kaip-tvarkyti-programas-jusu-galaxy-ismaniajame-telefone/) | medium (old page) |
+| Nustatymai › Ryšiai › Mobilieji tinklai › Tarptinklinis duomenų siuntimas | Settings › Connections › Mobile networks › Data roaming | Settings (lesson 139) | [Samsung lt, 2023-08-10](https://www.samsung.com/lt/support/mobile-devices/kaip-ijungti-tarptinklini-duomenu-rysi-samsung-telefone/) | medium (old page) |
 | Automatinis pasukimas (blue when on) · Portreto režimas · Gulsčiasis režimas (when off) | Auto rotate · Portrait · Landscape | Quick panel tile (lesson 93) | [Samsung lt](https://www.samsung.com/lt/support/mobile-devices/ka-daryti-jei-nepasisuka-telefono-ekranas/) | medium |
 
 ## Websites (Lithuanian)
@@ -218,6 +224,7 @@ row.
 | Flashlight tile on a Pixel ("Žibintuvėlis"?) | Pixel | Not looked up in AOSP SystemUI yet. Samsung's word is checked. |
 | iPhone Maps start-route button ("Pradėti" or "Pirmyn") | iPhone | Apple's lt guide text says "Pradėti", and its picture description says "Pirmyn". |
 | Password dialog's join key when joining Wi-Fi | iPhone | Not found in lt (en: Join). |
+| Settings search for the roaming switch ("tarptinkl") | Pixel, Samsung | The switch names come from help pages (lesson 139); nobody has typed the search on a real phone. |
 | Google Search's heading over ads ("Remiami rezultatai"?) and its hide key | web | Google's "Sponsored results" heading (October 2025) not yet seen in Lithuanian; google.com answers a script with a check. |
 | Everything after signing in to ChatGPT, Gemini, Claude and Copilot (settings, chat list, delete) | web | Nobody signed in to write the lessons; only help pages. |
 | Edge's own Lithuanian words on screen | Edge | Only Microsoft's machine-translated help page. |
