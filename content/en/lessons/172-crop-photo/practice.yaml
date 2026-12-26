@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 172 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner does it on the real phone.
+check:
+  - question: You took a photo of an invoice, but the whole table shows around it. What do you do?
+    answers:
+      - text: I crop the photo.
+        right: true
+        why: Only the invoice is left; it’s easier to read.
+      - text: I send it as it is.
+        why: The person has to search for it. Crop it.
+      - text: I take it again from very close.
+        why: Possible, but the edges may cut the text. Cropping is simpler.
+  - question: A meter photo lies on its side. How do you straighten it?
+    answers:
+      - text: I turn the phone while sending.
+        why: For the person it’s still sideways. Turn the photo.
+      - text: I press the turn arrow.
+        right: true
+        why: The photo turns a quarter round.
+      - text: I ask the person to tilt their head.
+        why: Funny, but no. Turn the photo while editing.
+  - question: You want to crop but keep the whole photo too. What do you choose on Android?
+    answers:
+      - text: “Save as copy”.
+        right: true
+        why: Both stay, the original and the cropped one.
+      - text: “Save”, then undo it later.
+        why: The original gets replaced. Choose the copy.
+      - text: A screenshot of the cropped one.
+        why: Lower quality. Choose “Save as copy”.
