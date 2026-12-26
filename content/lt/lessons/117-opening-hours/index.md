@@ -27,7 +27,7 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [opening-hours]
-uses: [type-text]
+uses: [type-text, find-way]
 skills: {opening-hours: Pažiūrėti vietos darbo laiką}
 platforms: [android, iphone]
 short:
@@ -51,12 +51,22 @@ steps:
         good: true
   - title: Raskite vietą
     kind: do
+    only: [android]
     away: true
-    text: Atidarykite žemėlapių programėlę („Android“ – „Google Žemėlapiai“, „iPhone“ – „Žemėlapiai“). Paspauskite paieškos laukelį viršuje (1) ir parašykite „vaistinė“. Sąraše paspauskite artimiausią (2).
+    text: Atidarykite „Google Žemėlapiai“. Viršuje paspauskite paieškos laukelį (1) ir parašykite „vaistinė“. Sąraše paspauskite vieną netoliese (2).
     image:
-      src: media/shared/hours/hours-search.svg
+      src: media/shared/hours/hours-search-android.svg
       alt: 'Du telefonai. 1 – žemėlapio viršuje apibrėžtas paieškos laukelis. 2 – rezultatų sąraše apibrėžta pirma vieta su raudonu smeigtuku.'
-    tip: „iPhone“ paieškos laukelis – ekrano apačioje. Vaistinių nerado? Parašykite kitą vietą, pavyzdžiui, „paštas“.
+    tip: Vaistinių nerado? Parašykite kitą vietą, pavyzdžiui, „parduotuvė“.
+  - title: Raskite vietą
+    kind: do
+    only: [iphone]
+    away: true
+    text: Atidarykite „Žemėlapiai“. Ekrano apačioje paspauskite paieškos laukelį (1) ir parašykite „vaistinė“. Sąraše paspauskite vieną netoliese (2).
+    image:
+      src: media/shared/hours/hours-search-iphone.svg
+      alt: 'Du telefonai. 1 – žemėlapio apačioje apibrėžtas paieškos laukelis. 2 – rezultatų sąraše apibrėžta pirma vieta su raudonu smeigtuku.'
+    tip: Vaistinių nerado? Parašykite kitą vietą, pavyzdžiui, „parduotuvė“.
   - title: Pažiūrėkite darbo laiką
     kind: do
     away: true
@@ -72,6 +82,6 @@ steps:
     image:
       src: media/shared/hours/hours-call.svg
       alt: 'Telefonas su vietos kortele. 1 – šalia mėlyno maršruto mygtuko apibrėžtas apskritas mygtukas su rageliu.'
-    tip: Ragelio nėra? Kortelėje slinkite žemyn – telefono numeris būna tarp adreso ir svetainės.
+    tip: Ragelio nėra? Kortelėje slinkite žemyn – ten bus telefono numeris.
 ---
 Darbo laiką žemėlapyje įrašo pati vieta, ir per šventes jis kartais nepakeičiamas. Švenčių dieną ar prieš tolimą kelionę geriau paskambinkite.

@@ -7,7 +7,7 @@ check:
       alt: 'Telefonas su vietos kortele. Po pavadinimu – raudonas žodis ir pilka eilutė.'
     answers:
       - text: Ji uždaryta visam laikui.
-        why: Ne. Raudona reiškia, kad šiuo metu nedirba. Paspauskite eilutę – pamatysite, kada atsidarys.
+        why: Ne. Raudona reiškia, kad dabar nedirba. Uždaryta visam laikui? Taip ir bus parašyta.
       - text: Dabar ji nedirba.
         right: true
         why: Taip. Paspaudę eilutę pamatysite, kada ji vėl atsidarys.
@@ -19,15 +19,15 @@ check:
         why: Per šventes laikas žemėlapyje kartais nepakeičiamas. Geriau paskambinkite.
       - text: Neinu – per šventes niekas nedirba.
         why: Nebūtinai. Kai kurios vietos dirba. Paskambinkite ir sužinosite.
-      - text: Paskambinu ir paklausiu.
+      - text: Paskambinu ir paklausiu, ar dirbs.
         right: true
         why: Taip. Ragelio mygtukas – toje pačioje kortelėje.
-  - question: Ieškote vaistinės netoli namų. Ką rašote žemėlapio paieškoje?
+  - question: Reikia išsiųsti siuntinį. Ką rašote žemėlapio paieškoje?
     answers:
-      - text: Žodį „vaistinė“.
+      - text: Žodį „paštas“.
         right: true
-        why: Taip. Žemėlapis parodys artimiausias vaistines.
+        why: Taip. Žemėlapis parodys artimiausius paštus ir jų darbo laiką.
       - text: Savo namų adresą ir miestą.
-        why: Taip rasite savo namus, o ne vaistinę. Parašykite „vaistinė“.
-      - text: Klausimą „kas dabar dirba?“
-        why: Paieška supras geriau vieną žodį – „vaistinė“.
+        why: Taip rasite savo namus, o ne paštą. Parašykite „paštas“.
+      - text: Klausimą „kur išsiųsti siuntinį?“
+        why: Paieška geriau supras vieną žodį – „paštas“.

@@ -15,7 +15,7 @@
 # Pictures are drawings without words, shared by every language (media/shared/hours/).
 id: 117-opening-hours
 status: published
-translatedFrom: {lang: lt, source: "a0fef555bc95", practice: "7f68d69b5a39"}
+translatedFrom: {lang: lt, source: "6a4584e95c57", practice: "3eea46d88171"}
 order: 357
 group: life
 reviewed: 2026-12-26
@@ -26,7 +26,7 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [opening-hours]
-uses: [type-text]
+uses: [type-text, find-way]
 skills: {opening-hours: Check a place's opening hours}
 platforms: [android, iphone]
 short:
@@ -50,12 +50,22 @@ steps:
         good: true
   - title: Find the place
     kind: do
+    only: [android]
     away: true
-    text: Open the maps app (Google Maps on Android, Maps on iPhone). Press the search box at the top (1) and type “pharmacy”. In the list, press the nearest one (2).
+    text: Open Google Maps. At the top, press the search box (1) and type “pharmacy”. In the list, press one nearby (2).
     image:
-      src: media/shared/hours/hours-search.svg
+      src: media/shared/hours/hours-search-android.svg
       alt: 'Two phones. 1: the search box at the top of the map, outlined. 2: in the list of results, the first place with a red pin, outlined.'
-    tip: On iPhone the search box is at the bottom of the screen. No pharmacies found? Type another place, for example “post office”.
+    tip: No pharmacies found? Type another place, for example “shop”.
+  - title: Find the place
+    kind: do
+    only: [iphone]
+    away: true
+    text: Open Maps. At the bottom of the screen, press the search box (1) and type “pharmacy”. In the list, press one nearby (2).
+    image:
+      src: media/shared/hours/hours-search-iphone.svg
+      alt: 'Two phones. 1: the search box at the bottom of the map, outlined. 2: in the list of results, the first place with a red pin, outlined.'
+    tip: No pharmacies found? Type another place, for example “shop”.
   - title: Check the opening hours
     kind: do
     away: true
@@ -71,6 +81,6 @@ steps:
     image:
       src: media/shared/hours/hours-call.svg
       alt: 'A phone with a place card. 1: next to the blue route button, a round button with a handset, outlined.'
-    tip: No handset? Scroll down the card. The phone number is between the address and the website.
+    tip: No handset? Scroll down the card, and you'll find the phone number.
 ---
 The place itself puts its hours on the map, and it sometimes doesn't change them for holidays. On a holiday, or before a long trip, call first.

@@ -7,7 +7,7 @@ check:
       alt: 'A phone with a place card. Under the name, a red word and a grey line.'
     answers:
       - text: It has closed for good.
-        why: No. Red means it isn't open right now. Press the line to see when it opens.
+        why: No. Red means it isn't open now. Closed for good? It would say so.
       - text: It isn't open now.
         right: true
         why: Yes. Press the line to see when it opens again.
@@ -19,15 +19,15 @@ check:
         why: Hours on the map sometimes aren't changed for holidays. Better to call.
       - text: I stay home; nothing opens on holidays.
         why: Not always. Some places open. Call and find out.
-      - text: I call and ask.
+      - text: I call and ask if it's open.
         right: true
         why: Yes. The handset button is on the same card.
-  - question: You're looking for a pharmacy near home. What do you type in the map's search?
+  - question: You need to send a parcel. What do you type in the map's search?
     answers:
-      - text: The word “pharmacy”.
+      - text: The words “post office”.
         right: true
-        why: Yes. The map shows the nearest pharmacies.
+        why: Yes. The map shows the nearest post offices and their hours.
       - text: My home address and town.
-        why: That finds your home, not a pharmacy. Type “pharmacy”.
-      - text: The question “what's open now?”
-        why: Search understands one word better, so type “pharmacy”.
+        why: That finds your home, not a post office. Type “post office”.
+      - text: The question “where can I send a parcel?”
+        why: Search understands a place's name better, so type “post office”.
