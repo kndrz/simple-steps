@@ -80,7 +80,7 @@ export default async function capture(cap: Capture) {
   await page.locator('.step-figure').evaluateAll((figures) => {
     for (const figure of figures) figure.remove();
   });
-  await cap.shot(page, '2', [{ target: page.locator('.step-text a[target="_blank"]').first(), arrow: 'bottom' }]);
+  await cap.shot(page, '2', [{ target: page.locator('.step-text a[target="_blank"]').first(), arrow: 'right' }]);
 
   // 3. On "My progress": save with your email.
   await open(cap.pageUrl('progress'));
