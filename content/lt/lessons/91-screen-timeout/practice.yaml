@@ -10,7 +10,7 @@ check:
         why: Šviesumas čia nepadės. Pailginkite laiką, po kurio ekranas užgęsta.
       - text: Nešu telefoną taisyti.
         why: Telefonas nesugedęs – taip jis taupo akumuliatorių. Pailginkite laiką nustatymuose.
-  - question: „iPhone“ nustatėte 5 minutes, bet ekranas vis tiek užgęsta po 30 sekundžių. Kodėl?
+  - question: „iPhone“ telefone nustatėte 5 minutes, bet ekranas vis tiek užgęsta po 30 sekundžių. Kodėl?
     image:
       src: media/shared/screen/autolock-lowpower-iphone.svg
       alt: '„iPhone“ ekrano nustatymai: viena eilutė pilka, šalia jos – 30. Viršuje akumuliatoriaus ženklas, šalia padidintas – geltonas.'

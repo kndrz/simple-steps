@@ -23,7 +23,7 @@ order: 323
 group: device
 reviewed: 2026-12-26
 unverified: "„Android“ eilutės vardas – iš „Pixel“ pagalbos; „Samsung“ telefone jo niekas nepatikrino"
-title: Neleiskite ekranui užgesti skaitant
+title: Neleiskite ekranui užgesti, kol skaitote
 summary: Ekranas užgęsta, kol dar skaitote receptą ar laišką? Nustatymuose pailginkite laiką – tai užtruks minutę.
 minutes: 2
 recipe: how-to
@@ -33,7 +33,7 @@ skills: {screen-timeout: Pailginti ekrano degimo laiką}
 platforms: [android, iphone]
 short:
   - „Android“ telefone atidarykite **Nustatymai**, paieškoje parašykite „skirtasis“ ir paspauskite „Ekrano skirtasis laikas“.
-  - „iPhone“ telefone atidarykite **Nustatymai**, **Ekranas ir šviesumas**, tada **Automatinis užrakinimas**.
+  - „iPhone“ telefone atidarykite **Nustatymai**, paspauskite **Ekranas ir šviesumas**, tada **Automatinis užrakinimas**.
   - Pasirinkite 5 minutes – spėsite perskaityti, o telefonas vis tiek užsirakins pats.
   - Kol įjungtas energijos taupymo režimas, „iPhone“ ekranas užgęsta po 30 sekundžių.
 steps:
@@ -61,7 +61,7 @@ steps:
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su laikmačio ženklu.'
       marked: [didinamąjį stiklą]
       unmarked: {Nustatymai: earlier}
-    tip: Nieko neranda? Atidarykite „Ekranas“ ir ieškokite eilutės su laiku. Telefonas anglų kalba? Parašykite „timeout“.
+    tip: Paieška nieko nerado? Atidarykite „Ekranas“ ir ieškokite eilutės su laiku. Telefonas anglų kalba? Parašykite „timeout“.
   - title: Pasirinkite 5 minutes
     kind: do
     only: [android]
