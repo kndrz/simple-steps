@@ -67,7 +67,7 @@ steps:
     text: Atidarykite „Žemėlapiai“. Ekrano apačioje paspauskite paieškos laukelį (1) ir parašykite „vaistinė“. Sąraše paspauskite vieną netoliese (2).
     image:
       src: media/shared/hours/hours-search-iphone.svg
-      alt: 'Du telefonai. 1 – žemėlapio apačioje apibrėžtas paieškos laukelis. 2 – rezultatų sąraše apibrėžta pirma vieta su raudonu smeigtuku.'
+      alt: 'Du telefonai. 1 – žemėlapio apačioje, ištraukiamoje juostoje, apibrėžtas paieškos laukelis. 2 – juostai pakilus, virš žemėlapio – rezultatų sąrašas, jame apibrėžta pirma vieta su raudonu ženklu.'
     tip: Vaistinių nerado? Parašykite kitą vietą, pavyzdžiui, „parduotuvė“.
   - title: Pažiūrėkite darbo laiką
     kind: do
@@ -75,7 +75,7 @@ steps:
     text: Po vietos pavadinimu parašyta, ar ji dabar dirba (1). Žalias žodis – dirba, raudonas – ne, oranžinis – netrukus užsidarys. Šalia parašyta, kada užsidarys ar atsidarys. Paspauskite tą eilutę – atsiras visos savaitės laikas (2).
     image:
       src: media/shared/hours/hours-card.svg
-      alt: 'Du telefonai. 1 – vietos kortelėje po pavadinimu apibrėžta eilutė: žalias žodis, o šalia – pilkas laikas. 2 – atsidariusiame sąraše apibrėžtos septynios eilutės, šiandienos eilutė ryškesnė.'
+      alt: 'Du telefonai. 1 – šalia pirmo padidinta vietos kortelės viršus, jame po pavadinimu apibrėžta eilutė: žalias žodis, o šalia – pilkas laikas. 2 – antrame telefone atsidariusiame sąraše apibrėžtos septynios eilutės, šiandienos eilutė ryškesnė.'
     tip: Eilutė neatsidaro? Kortelę patraukite aukštyn ir ieškokite laikrodžio ženklo.
   - title: Raskite skambinimo mygtuką
     kind: do

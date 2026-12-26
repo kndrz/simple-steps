@@ -51,7 +51,7 @@ steps:
     text: Naujame skirtuke atidarykite bet kurią svetainę. Paspauskite kvadratėlį su skaičiumi (1), tada kryžiuką ant tos svetainės (2).
     image:
       src: media/shared/tabback/tabback-close-android.svg
-      alt: 'Du telefonai. 1 – viršuje apibrėžtas kvadratėlis su skaičiumi. 2 – skirtukų sąraše apibrėžtas kryžiukas ant pirmo skirtuko.'
+      alt: 'Du telefonai, šalia kiekvieno padidinta jo dalis. 1 – padidintoje viršutinėje juostoje apibrėžtas kvadratėlis su skaičiumi. 2 – padidintame pirmame skirtuke apibrėžtas kryžiukas.'
     tip: Neuždarykite šios pamokos skirtuko – uždarykite tą, kurį ką tik atidarėte. Iškart po uždarymo apačioje trumpam atsiras mygtukas grąžinti.
   - title: Grąžinkite jį
     kind: do
@@ -60,7 +60,7 @@ steps:
     text: Viršuje dešinėje paspauskite tris taškus (1), tada **Istorija** (2). Sąraše paspauskite ką tik uždarytą svetainę.
     image:
       src: media/shared/tabback/tabback-open-android.svg
-      alt: 'Du telefonai. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su laikrodžio ženklu.'
+      alt: 'Du telefonai, šalia kiekvieno padidinta jo dalis. 1 – padidintoje viršutinėje juostoje dešinėje apibrėžti trys taškai. 2 – padidintame meniu apibrėžta eilutė su laikrodžio ženklu.'
       marked: [Istorija]
   - title: Uždarykite bandomąjį skirtuką
     kind: do
@@ -69,7 +69,7 @@ steps:
     text: Naujame skirtuke atidarykite bet kurią svetainę. Apačioje dešinėje paspauskite du kvadratėlius (1), tada kryžiuką ant tos svetainės (2).
     image:
       src: media/shared/tabback/tabback-close-iphone.svg
-      alt: 'Du telefonai. 1 – apačioje dešinėje apibrėžti du kvadratėliai. 2 – skirtukų sąraše apibrėžtas kryžiukas ant pirmo skirtuko.'
+      alt: 'Du telefonai, šalia kiekvieno padidinta jo dalis. 1 – padidintoje apatinėje juostoje dešinėje apibrėžti du kvadratėliai. 2 – padidintame pirmame skirtuke apibrėžtas kryžiukas.'
     tip: Apačioje tik adreso eilutė? Paspauskite tris taškus, tada **Visi skirtukai**. Neuždarykite šios pamokos skirtuko.
   - title: Grąžinkite jį
     kind: do
@@ -78,6 +78,6 @@ steps:
     text: Skirtukų sąraše palaikykite pirštą ant pliuso apačioje (1). Atsiras neseniai uždarytų sąrašas – paspauskite ką tik uždarytą svetainę (2).
     image:
       src: media/shared/tabback/tabback-open-iphone.svg
-      alt: 'Du telefonai. 1 – apačioje apibrėžtas pliusas. 2 – neseniai uždarytų sąraše apibrėžta pirma eilutė.'
+      alt: 'Du telefonai. 1 – šalia pirmo padidinta apatinė juosta, joje apibrėžtas pliusas. 2 – neseniai uždarytų sąraše apibrėžta pirma eilutė.'
 ---
 Kita naršyklė? Ieškokite istorijos – ten yra visos neseniai atidarytos svetainės.

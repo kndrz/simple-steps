@@ -14,7 +14,7 @@
 #   AUTOLOCK_LPM_FOOTER: „Veikiant energijos taupymo režimui, automatinis užrakinimas apribojimas iki 30 sekundžių.“
 #   (applelocalization.com, iOS 26.7.1).
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/screen/): „Android“ nustatymai su
-# apibrėžta paieška ir rezultatų eilutė su laikmačio ženklu; laikų sąrašas su pažymėtu 5; „iPhone“ nustatymai su
+# apibrėžta paieška ir rezultatų eilutė su laikmačio ženklu; laikų sąrašas (0:15 … 30:00) su pažymėtu 5:00; „iPhone“ nustatymai su
 # saulės ženklo eilute ir ekrano puslapis su eilute po šviesumo slankikliu; laikų sąrašas su varnele prie 5;
 # 2 klausimui – tas pats ekrano puslapis su pilka eilute ir 30, o akumuliatorius geltonas.
 id: 91-screen-timeout
@@ -69,7 +69,7 @@ steps:
     text: Pasirinkite 5 minutes (1). Nuo šiol ekranas degs 5 minutes po paskutinio palietimo.
     image:
       src: media/shared/screen/timeout-pick-android.svg
-      alt: 'Telefonas su laikų sąrašu: 15, 30, 1, 2, 5, 10, 30. 1 – apibrėžta eilutė su skaičiumi 5 ir pažymėtu apskritimu.'
+      alt: 'Telefonas su laikų sąrašu: 0:15, 0:30, 1:00, 2:00, 5:00, 10:00, 30:00; šalia – padidinta sąrašo dalis. 1 – apibrėžta eilutė 5:00 su pažymėtu apskritimu.'
     tip: „Pixel“ telefone yra ir „Žiūrėjimas į ekraną“ – kol žiūrite, ekranas neužgęsta.
   - title: Atidarykite automatinį užrakinimą
     kind: do

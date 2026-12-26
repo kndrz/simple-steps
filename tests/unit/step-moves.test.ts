@@ -209,6 +209,15 @@ describe('step moves on a device saved before them', () => {
     });
   });
 
+  it('lesson 80: an iPhone\'s "Open security" (2) after Android\'s; the later steps move on, the old tick of 1 goes to both', () => {
+    const before = STEP_MOVES.map((m) => m.id).filter((id) => id !== '2026-12-walk-80');
+    const data = progress({ '80-two-step': lesson([1, 2, 3], [1, 3]) });
+    expect(applyMoves(data, before).lessons['80-two-step']).toMatchObject({
+      seenSteps: [1, 2, 3, 4],
+      doneSteps: [1, 2, 4],
+    });
+  });
+
   it('never move twice: a second read changes nothing', () => {
     const storage = oldDevice({ a: oldLessons() });
     new LocalProgressStore('site', storage).get();
