@@ -63,4 +63,4 @@ steps:
       alt: 'Telefonas. Viršuje juosta su vertimo ženklu ir dviem kalbomis. 1 – apibrėžta mėlyna, jūsų kalba. 2 – apibrėžta pilka, originalo kalba.'
     tip: Vertimas ne visada tikslus. Sutartį ar sąskaitą pasitikslinkite pas žmogų, kuris kalbą moka.
 ---
-Kitą kartą tokios pat kalbos puslapį „Chrome“ gali pasiūlyti išversti pati. „iPhone“ telefone „Safari“ lietuviškai neverčia – įsidiekite „Chrome“ ir darykite taip pat. Užrašą ant daikto ar popieriaus išversite nuotrauka, kaip pamokoje „Užrašas svetima kalba? Nufotografuokite ir paklauskite DI“.
+Kitą kartą tokios pat kalbos puslapį „Chrome“ gali pasiūlyti išversti pati. „iPhone“ telefone „Safari“ lietuviškai neverčia – įsidiekite „Chrome“: jis viršuje pasiūlys išversti. Užrašą ant daikto ar popieriaus išversite nuotrauka, kaip pamokoje „Užrašas svetima kalba? Nufotografuokite ir paklauskite DI“.

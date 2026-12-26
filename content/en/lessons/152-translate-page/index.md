@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/translate/translate-*.svg).
 id: 152-translate-page
 status: published
-translatedFrom: {lang: lt, source: "5ab2d0cd73c7", practice: "3267c370e0e3"}
+translatedFrom: {lang: lt, source: "df81aba04446", practice: "3267c370e0e3"}
 order: 392
 group: internet
 reviewed: 2026-12-26
@@ -64,4 +64,4 @@ steps:
       alt: 'A phone. At the top, a bar with the translate sign and two languages. 1, the blue one, your language, is outlined. 2, the grey one, the original language, is outlined.'
     tip: A translation isn’t always exact. Check a contract or a bill with someone who knows the language.
 ---
-Next time, Chrome may offer to translate a page in that language by itself. On an iPhone, Safari may not translate into your language; Chrome can. For words on a thing or on paper, use a photo, as in the lesson “Words in another language? Take a photo and ask AI”.
+Next time, Chrome may offer to translate a page in that language by itself. On an iPhone, Safari may not translate into your language; install Chrome, and it offers to translate at the top. For words on a thing or on paper, use a photo, as in the lesson “Words in another language? Take a photo and ask AI”.
