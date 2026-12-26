@@ -10,11 +10,11 @@ check:
         why: You can, but it's slower, and easy to get wrong.
       - text: I look for the number online.
         why: No need. The number is already in the message.
-  - question: You pressed a number, and the dialler opened on your Android phone. Are you calling yet?
+  - question: You pressed a number. On an Android phone the dialler opened, on an iPhone a box at the bottom. Are you calling yet?
     answers:
       - text: Yes, the call has started.
-        why: Not yet. The call starts only when you press the green handset.
-      - text: No, not until I press the green handset.
+        why: Not yet. The call starts only when you press the handset or the box.
+      - text: No, not until I press to call.
         right: true
         why: You can check the number first, then call.
       - text: No, I have to dial it again.
@@ -22,7 +22,7 @@ check:
   - question: An unknown sender writes “Your account is blocked, call this number”. What do you do?
     answers:
       - text: I press the number and call.
-        why: It may be scammers. Never press a number from a message like that.
+        why: It may be scammers. Don't press a number from a message like that.
       - text: I reply and ask who's writing.
         why: Scammers answer convincingly. Contact the bank yourself.
       - text: I call the number on my bank card.

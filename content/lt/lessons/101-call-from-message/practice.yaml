@@ -10,11 +10,11 @@ check:
         why: Galima, bet lėčiau, ir lengva suklysti.
       - text: Ieškau numerio internete.
         why: Nereikia – numeris jau žinutėje.
-  - question: Paspaudėte numerį, ir „Android“ telefone atsidarė skambinimas. Ar jau skambinate?
+  - question: Paspaudėte numerį. „Android“ telefone atsidarė skambinimas, „iPhone“ – juosta apačioje. Ar jau skambinate?
     answers:
       - text: Taip, skambutis jau vyksta.
-        why: Dar ne. Skambutis prasidės tik paspaudus žalią ragelį.
-      - text: Ne, kol nepaspaudžiu žalio ragelio.
+        why: Dar ne. Skambutis prasidės tik paspaudus ragelį ar juostą.
+      - text: Ne, kol pats nepaspaudžiu skambinti.
         right: true
         why: Galite patikrinti numerį ir tik tada skambinti.
       - text: Ne, numerį reikia surinkti iš naujo.

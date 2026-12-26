@@ -1,3 +1,3 @@
 section: Added
 
-Lesson 101: call a number straight from a message or a website by pressing it, and never from a suspicious message.
+**Lesson 101: Call a number from a message.** Press a number in a message or on a website to call it without typing it, and leave numbers from suspicious messages alone.

@@ -10,9 +10,10 @@
 id: 101-call-from-message
 status: published
 order: 340
-group: device
+group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "bb78e18e98e4", practice: "7a5930d57948"}
+unverified: "Nobody has checked on a real phone whether Samsung and other Android phones show a menu before the dialler"
+translatedFrom: {lang: lt, source: "3cd52ab99e5d", practice: "5d87a608a711"}
 title: Call a number from a message
 summary: No need to copy a number from a message or a website. Press it, the phone types it in for you, and you only have to call.
 minutes: 2
@@ -26,11 +27,15 @@ short:
   - In a message or on a website, press the underlined phone number.
   - On an Android phone, the dialler opens with the number in it. Press the green handset.
   - On an iPhone, press the box with the number at the bottom.
-  - Never press a number from a suspicious message.
+  - Don't press a number from a suspicious message.
 steps:
   - title: Why it helps
     kind: read
     text: When you copy a number by hand, it's easy to miss or swap a digit. A pressed number types itself in, with no mistakes.
+    example:
+      got:
+        from: Reception
+        text: Your appointment is tomorrow at 10:30. To change it, call **+000 600 00000**.
   - title: Press the number
     kind: do
     only: [android]
@@ -39,7 +44,7 @@ steps:
     image:
       src: media/shared/callnumber/call-android.svg
       alt: 'Two Android phones. 1: the blue underlined number in a message, outlined. 2: on the dialler, under the number, the green handset key, outlined.'
-    tip: The call doesn't start until you press the handset. Changed your mind? Just go back.
+    tip: The call doesn't start until you press the handset. A small menu came up first? Choose to call.
   - title: Press the number
     kind: do
     only: [iphone]
@@ -50,8 +55,7 @@ steps:
       alt: 'Two iPhones. 1: the blue underlined number in a message, outlined. 2: in the box at the bottom, the line with a handset sign and the number, outlined.'
     tip: Changed your mind? Press the key under the box, or anywhere above it.
   - title: Number not underlined?
-    kind: do
-    away: true
+    kind: read
     text: Sometimes a number is plain text. Press and hold it. In the menu that appears, choose to call or to copy (1).
     image:
       src: media/shared/callnumber/call-hold.svg
