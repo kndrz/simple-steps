@@ -86,7 +86,7 @@ steps:
   - title: Išbandykite
     kind: do
     away: true
-    text: Kol automobilis dar stovi, telefone paleiskite dainą (1). Ji suskambės per automobilio garsiakalbius. Negirdite? Automobilio ekrane pasirinkite „Bluetooth“ garsą. Važiuodami atsiliepkite automobilio mygtuku, o telefono į rankas neimkite.
+    text: Kol automobilis dar stovi, telefone paleiskite dainą (1). Ji suskambės per automobilio garsiakalbius. Negirdite? Automobilio ekrane pasirinkite „Bluetooth“ garso šaltinį. Važiuodami atsiliepkite automobilio mygtuku, o telefono į rankas neimkite.
     image:
       src: media/shared/bluetooth/car-play.svg
       alt: 'Telefone groja daina. 1 – apibrėžtas apvalus leidimo mygtukas. Rodyklė veda į automobilio ekraną – jame ta pati daina ir garsiakalbio ženklas.'

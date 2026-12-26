@@ -100,7 +100,7 @@ steps:
     image:
       src: media/shared/lens/lens-hold-computer.svg
       alt: 'Naršyklės langas. 1 – puslapyje apibrėžtas paveikslas. 2 – šalia atsidariusiame meniu apibrėžta eilutė su spalvotu fotoaparato ženklu.'
-    tip: Be pelės? Jutikliniu pultu spustelėkite dviem pirštais. Naršyklėje „Edge“ ta pati paieška vadinasi „Visual Search“.
+    tip: Be pelės? Jutikliniu pultu spustelėkite dviem pirštais. Naršyklėje „Edge“ ta pati paieška vadinasi „Vizualinė paieška“.
   - title: Pažiūrėkite, kur jis dar yra
     kind: do
     only: [android]

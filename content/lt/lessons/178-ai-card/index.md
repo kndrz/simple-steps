@@ -111,12 +111,12 @@ steps:
   - title: Išsaugokite paveikslėlį
     kind: do
     only: [windows, chromebook]
-    text: Spustelėkite paveikslėlį dešiniuoju pelės mygtuku (1). Meniu pasirinkite **Išsaugoti vaizdą kaip** (2), o atsidariusiame lange – **Išsaugoti**.
+    text: Spustelėkite paveikslėlį dešiniuoju pelės mygtuku (1). Meniu pasirinkite **Išsaugoti vaizdą kaip** (2), o atsidariusiame lange – **Įrašyti** arba **Išsaugoti**.
     image:
       src: media/shared/chatgpt/image-save-computer.svg
       alt: '„ChatGPT“ puslapis kompiuteryje, pokalbyje – nupieštos gėlės. 1 – pelės rodyklė ant paveikslėlio, 2 – šalia atsiradusiame meniu apibrėžta eilutė.'
       marked: [Išsaugoti vaizdą kaip]
-      unmarked: {Išsaugoti: later}
+      unmarked: {Įrašyti: later, Išsaugoti: later}
     tip: Be pelės? Jutikliniu pultu spustelėkite dviem pirštais. Norite kitokio paveikslėlio? Tame pačiame pokalbyje parašykite, ką pakeisti.
   - title: Išsaugokite paveikslėlį
     kind: do

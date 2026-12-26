@@ -31,7 +31,7 @@
 id: 178-ai-card
 status: published
 unverified: "nobody signed in or asked for a picture: the steps come from OpenAI's, Google's and Apple's help pages; not seen on a real screen: whether ChatGPT asks for an account, whether the text stays in the box after signing in, where the save line sits in the menu, and its words in Safari on a phone"
-translatedFrom: {lang: lt, source: "265fb002b13f", practice: "d24134594525"}
+translatedFrom: {lang: lt, source: "2c74c8048b95", practice: "d24134594525"}
 order: 418
 group: talk
 reviewed: 2026-12-26
