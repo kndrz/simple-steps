@@ -29,10 +29,10 @@ teaches: [mobile-data]
 skills: {mobile-data: Pažiūrėti mobiliųjų duomenų naudojimą}
 platforms: [android, iphone]
 short:
-  - „Android“ nustatymuose ieškokite „Duomenų naudojimas“, „iPhone“ – atidarykite „Mobilusis ryšys“.
+  - „Android“ telefono nustatymuose ieškokite „Duomenų naudojimas“, „iPhone“ – atidarykite „Mobilusis ryšys“.
   - Viršuje matysite, kiek išnaudota; žemiau – kurios programėlės naudoja daugiausia.
   - „Android“ telefone nusistatykite įspėjimą, „iPhone“ – išjunkite duomenis godžiai programėlei.
-  - Namie junkitės prie „Wi-Fi“ – jis paprastai plano nenaudoja.
+  - Namie prisijunkite prie „Wi-Fi“ – jis paprastai plano nenaudoja.
 steps:
   - title: Atidarykite duomenų naudojimą
     kind: do
@@ -64,11 +64,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite krumpliaratį (1); jo nėra – eilutę „Įspėjimas dėl duomenų ir riba“. Įjunkite įspėjimą (2), paspauskite eilutę su skaičiumi ir įrašykite kiek mažiau, nei turite plane.
+    text: Paspauskite krumpliaratį (1). Jo nėra? Paspauskite eilutę „Įspėjimas dėl duomenų ir riba“. Įjunkite įspėjimą (2), paspauskite eilutę su skaičiumi ir įrašykite kiek mažiau, nei turite plane.
     image:
       src: media/shared/data/data-warn-android.svg
       alt: 'Du telefonai. 1 – viršuje dešinėje apibrėžtas krumpliaratis. 2 – kitame puslapyje apibrėžta eilutė su įjungtu žaliu jungikliu.'
-    warning: „Nustatyti duomenų limitą“ pasiekus ribą išjungia internetą visai, kol neprisijungsite prie „Wi-Fi“.
+    warning: Įjungtas „Nustatyti duomenų limitą“ pasiekus ribą išjungia mobilųjį internetą – veiks tik „Wi-Fi“.
   - title: Išjunkite godžią programėlę
     kind: do
     only: [iphone]
@@ -78,4 +78,4 @@ steps:
       src: media/shared/data/data-app-iphone.svg
       alt: 'Telefonas su programėlių sąrašu. 1 – apibrėžtas vienas išjungtas pilkas jungiklis.'
 ---
-Vaizdo įrašai ir vaizdo skambučiai naudoja daugiausia duomenų. Namie junkitės prie „Wi-Fi“.
+Vaizdo įrašai ir vaizdo skambučiai naudoja daugiausia duomenų. Namie prisijunkite prie „Wi-Fi“.

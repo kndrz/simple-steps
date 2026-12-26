@@ -66,6 +66,11 @@ jobs:
       - name: Step moves after a merge
         if: github.event_name == 'pull_request'
         run: scripts/in-container.sh npm run step-moves:order -- --base HEAD^1
+      # A step's number is its place in the lesson: a lesson live on main whose steps change places needs its step move
+      # and the server migration that renumbers its rows in the same pull request (scripts/step-moves-needed.ts).
+      - name: Step moves for changed steps
+        if: github.event_name == 'pull_request'
+        run: scripts/in-container.sh npm run step-moves:needed -- --base HEAD^1
       - name: npm run gate:rest (in the dev image)
         run: scripts/in-container.sh npm run gate:rest
         env:

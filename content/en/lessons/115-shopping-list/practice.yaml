@@ -1,0 +1,30 @@
+# Check yourself for lesson 115 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're writing a list. All the items ran together on one long line. What do you do?
+    answers:
+      - text: I start a new line after each one.
+        right: true
+        why: Then every item gets its own box.
+      - text: I put commas between the items and leave it.
+        why: Then there's one box for all of them. Start new lines.
+      - text: I delete the list and write it on paper.
+        why: No need. New lines are enough.
+  - question: In the shop, you ticked eggs but couldn't find them. What do you do?
+    answers:
+      - text: I press the box again.
+        right: true
+        why: The tick goes away, and the eggs wait on the list again.
+      - text: I delete the whole list and start again.
+        why: No need. Just take off one tick.
+      - text: I leave it, I'll remember next time.
+        why: Don't count on memory. Take the tick off.
+  - question: Next week you go shopping again. Where is last week's list?
+    answers:
+      - text: In the notes app.
+        right: true
+        why: All your notes stay there until you delete them.
+      - text: In the photo gallery, with the others.
+        why: No. The list is a note, not a photo.
+      - text: I have to write it again every time.
+        why: No. You can use the same one. Just take the ticks off.
