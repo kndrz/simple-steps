@@ -108,7 +108,11 @@ describe('new-lesson', () => {
     expect(nextNumber(root)).toBe('101');
     expect(lessonIds('en', root)).toContain('00-how-to-use');
     // The tools list lessons by number: 99 and 100 come last, not 100 between 10 and 11.
-    expect(lessonIds('en', root).slice(-2)).toEqual(['99-last-of-two-digits', '100-first-photo']);
+    // (The site may have a lesson 99 of its own, so the two-digit ones are counted, not named.)
+    const ids = lessonIds('en', root);
+    const nineties = ids.filter((i) => i.startsWith('99-'));
+    expect(nineties).toContain('99-last-of-two-digits');
+    expect(ids.slice(-1 - nineties.length)).toEqual([...nineties, '100-first-photo']);
     expect(() => newLesson({ lang: 'en', slug: 'x', id: '12345-x', root })).toThrow(/not a lesson id/);
   });
 

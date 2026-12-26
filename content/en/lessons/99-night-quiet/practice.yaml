@@ -1,0 +1,30 @@
+# Check yourself for lesson 99 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Group messages ping until midnight, but your daughter might call at any time. What do you do?
+    answers:
+      - text: I switch the phone off every evening.
+        why: Then your daughter can't get through either. Do Not Disturb lets her through.
+      - text: I set Do Not Disturb and let her through.
+        right: true
+        why: The messages stay quiet, and her call gets through.
+      - text: I leave the sound on, even if I can't sleep.
+        why: No need to put up with it. The phone can go quiet by itself.
+  - question: You set Do Not Disturb from 22:00 to 7:00. Will your alarm ring in the morning?
+    answers:
+      - text: Yes, the alarm rings as usual.
+        right: true
+        why: Do Not Disturb doesn't silence the alarm.
+      - text: No, I'll have to move it to 7:01.
+        why: No need. The alarm rings even during the schedule.
+      - text: Only if the phone is charging.
+        why: Charging doesn't matter here. The alarm always rings.
+  - question: At night a neighbour who isn't on your list calls twice in a row. What happens?
+    answers:
+      - text: The phone stays quiet the second time too.
+        why: A second call within a few minutes gets through if repeat callers are on.
+      - text: The phone switches off.
+        why: No. The phone only stays quiet or rings.
+      - text: The second call will most likely ring.
+        right: true
+        why: Someone who calls again may have something urgent, so the phone lets it through.
