@@ -1,0 +1,30 @@
+# Check yourself for lesson 167 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A site shows “I'm not a robot” and tells you to press Windows and R, then Ctrl and V. What do you do?
+    answers:
+      - text: I do what it says; it's just a check.
+        why: That would run the scammers' command.
+      - text: I close the tab and press nothing.
+        right: true
+        why: A real check doesn't ask for keys.
+      - text: I press them, but only once.
+        why: Once is enough for them. Close the page.
+  - question: Which check is real?
+    answers:
+      - text: Tick the “I'm not a robot” box.
+        right: true
+        why: That's what a real check looks like.
+      - text: Copy some text and paste it into the “Run” box.
+        why: It's a scam; that runs a command.
+      - text: Type in your bank card number.
+        why: Checking for robots needs no card.
+  - question: You already pressed the keys, as the page told you. What do you do first?
+    answers:
+      - text: I disconnect the internet and call my bank.
+        right: true
+        why: The scammers stop getting your data, and the bank protects your account.
+      - text: Nothing; nothing happened.
+        why: The program can work out of sight.
+      - text: I go back to that page and try again.
+        why: No. Close it and call your bank.
