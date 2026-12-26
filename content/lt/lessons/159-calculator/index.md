@@ -22,7 +22,7 @@ skills: {calculator: Skaičiuoti procentus telefonu}
 platforms: [android, iphone]
 short:
   - Atidarykite programėlę su ženklais + − × =.
-  - 15 % nuo 200 – paspauskite 200 × 15 %. Atsakymas – 30.
+  - 15 % nuo 200 – paspauskite 200 × 15 % =. Atsakymas – 30.
   - Sąskaita trims – 90 ÷ 3 =.
   - Suklydote? Trynimo ženklas ištrina paskutinį skaitmenį.
 steps:
@@ -33,15 +33,15 @@ steps:
     image:
       src: media/shared/calculator/calc-open.svg
       alt: 'Du telefonai. 1 – pagrindiniame ekrane apibrėžta tamsi programėlė su ženklais + − × =. 2 – skaičiuotuve apibrėžtas didelis skaičius viršuje.'
-    tip: Nerandate? Pagrindiniame ekrane braukite žemyn ir įrašykite „Skaičiuotuvas“.
+    tip: Nerandate? „iPhone“ – pagrindiniame ekrane braukite žemyn, „Android“ – aukštyn, ir įrašykite „Skaičiuotuvas“.
   - title: Procentai
     kind: do
     away: true
-    text: Kiek sudaro 15 % nuo 200 €? Paspauskite 2, 0, 0, ×, 1, 5 ir % (1). Atsakymas – 30 (2).
+    text: Kiek sudaro 15 % nuo 200 €? Paspauskite 2, 0, 0, ×, 1, 5, % ir = (1). Atsakymas – 30 (2).
     image:
       src: media/shared/calculator/calc-percent.svg
-      alt: 'Skaičiuotuvas. 1 – viršuje apibrėžta eilutė 200×15%. 2 – po ja apibrėžtas atsakymas 30.'
-    tip: Kaina su 15 % nuolaida – 200 − 15 % = 170. Kai kuriuose skaičiuotuvuose dar reikia paspausti =.
+      alt: 'Skaičiuotuvas. 1 – viršuje apibrėžta eilutė 200×15%=. 2 – po ja apibrėžtas atsakymas 30.'
+    tip: Kaina su 15 % nuolaida – 200 − 15 % = 170.
   - title: Padalinkite sąskaitą
     kind: do
     away: true
@@ -49,6 +49,6 @@ steps:
     image:
       src: media/shared/calculator/calc-split.svg
       alt: 'Skaičiuotuvas su 90÷3 ir atsakymu 30. 1 – apibrėžtas oranžinis dalybos klavišas. 2 – apibrėžtas trynimo klavišas su kryželiu.'
-    tip: Viską išvalyti – rodyklės ratu ar „C“ klavišas viršuje kairėje.
+    tip: Viską išvalyti – klavišas „AC“ arba „C“ viršutinėje eilėje. „iPhone“ – dar galite palaikyti trynimo klavišą.
 ---
 Pasukite telefoną gulsčiai – atsiras daugiau klavišų, jei pasukimas neužrakintas.

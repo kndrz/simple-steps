@@ -8,7 +8,7 @@
 # Pictures: drawings without words, only numbers and signs (media/shared/calculator/calc-*.svg).
 id: 159-calculator
 status: published
-translatedFrom: {lang: lt, source: "41d9ea9ba09b", practice: "f9a16d0acb7e"}
+translatedFrom: {lang: lt, source: "43f7401a31d7", practice: "f9a16d0acb7e"}
 order: 399
 group: device
 reviewed: 2026-12-26
@@ -23,7 +23,7 @@ skills: {calculator: Work out a percentage on a phone}
 platforms: [android, iphone]
 short:
   - Open the app with the signs + − × =.
-  - 15 % of 200, press 200 × 15 %. The answer is 30.
+  - 15 % of 200, press 200 × 15 % =. The answer is 30.
   - A bill for three, 90 ÷ 3 =.
   - A mistake? The delete sign removes the last digit.
 steps:
@@ -34,15 +34,15 @@ steps:
     image:
       src: media/shared/calculator/calc-open.svg
       alt: 'Two phones. 1, on the Home screen, a dark app with the signs + − × = is outlined. 2, in the calculator, the big number at the top is outlined.'
-    tip: Can’t find it? Swipe down on the Home screen and type “Calculator”.
+    tip: Can’t find it? On the Home screen, swipe down (iPhone) or up (Android) and type “Calculator”.
   - title: A percentage
     kind: do
     away: true
-    text: How much is 15 % of 200? Press 2, 0, 0, ×, 1, 5 and % (1). The answer is 30 (2).
+    text: How much is 15 % of 200? Press 2, 0, 0, ×, 1, 5, % and = (1). The answer is 30 (2).
     image:
       src: media/shared/calculator/calc-percent.svg
-      alt: 'A calculator. 1, the line 200×15% at the top is outlined. 2, the answer 30 under it is outlined.'
-    tip: The price with 15 % off is 200 − 15 % = 170. On some calculators, press = as well.
+      alt: 'A calculator. 1, the line 200×15%= at the top is outlined. 2, the answer 30 under it is outlined.'
+    tip: The price with 15 % off is 200 − 15 % = 170.
   - title: Split a bill
     kind: do
     away: true
@@ -50,6 +50,6 @@ steps:
     image:
       src: media/shared/calculator/calc-split.svg
       alt: 'A calculator with 90÷3 and the answer 30. 1, the orange divide key is outlined. 2, the delete key with a cross is outlined.'
-    tip: To clear everything, press the round arrow or the “C” key at the top left.
+    tip: To clear everything, press “AC” or “C” in the top row. On an iPhone, you can also press and hold the delete key.
 ---
 Turn the phone sideways for more keys, if rotation isn’t locked.
