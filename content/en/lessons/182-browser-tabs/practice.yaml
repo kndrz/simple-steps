@@ -1,0 +1,30 @@
+# Check yourself for lesson 182 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're writing an email and want to look up an address online. How do you keep the email?
+    answers:
+      - text: I search for the address in the same tab.
+        why: The email goes out of sight, and you'll have to find it again.
+      - text: I open a new tab.
+        right: true
+        why: You find the address in the new tab, and the email waits in its own.
+      - text: I save the email and turn off the computer.
+        why: No need. A new tab opens in a second.
+  - question: There are three tabs at the top, and you need the first one. What do you do?
+    answers:
+      - text: I click the first tab.
+        right: true
+        why: A tab you click shows its page at once.
+      - text: I close the other two.
+        why: No need. Clicking the tab you want is enough.
+      - text: I open a new window.
+        why: The first tab is open already; it only needs a click.
+  - question: You clicked the cross on a tab. What closes?
+    answers:
+      - text: The whole browser.
+        why: No. The cross on a tab closes only that tab.
+      - text: All the tabs.
+        why: No. The other tabs stay open.
+      - text: Only that tab.
+        right: true
+        why: The other tabs and their pages stay where they are.
