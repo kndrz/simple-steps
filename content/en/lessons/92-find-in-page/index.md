@@ -20,6 +20,8 @@
 #   leave the word out: Chrome would open the "Stuck?" part to show it.
 # Translating: the word to type in step 2 must appear at least twice in Ana's message. In a language with word
 # endings, type only the start of the word, so every form is found, and say so in the step.
+# The iPhone version's message is one clause longer than the others: with the short one, a 412 x 915 phone showed
+# the picture's zoom key cut in two by Back / Next (tests/e2e/fold.spec.ts). Check that walk after a change here.
 # Pictures: drawings without words, shared by every language (media/shared/findpage/).
 id: 92-find-in-page
 status: published
@@ -65,7 +67,7 @@ steps:
     example:
       got:
         from: Ana
-        text: For the cake you need 3 eggs, a cup of sugar and 200 g of butter. Beat the eggs with the sugar, then add the butter.
+        text: For the cake you need 3 eggs, a cup of sugar and 200 g of butter. Beat the eggs with the sugar.
     image:
       src: media/shared/findpage/find-open-android.svg
       alt: 'An Android phone with a website. 1: the three dots at the top right, outlined. 2: in the menu that opens, the line with a page and a magnifying glass, outlined.'
@@ -92,7 +94,7 @@ steps:
     example:
       got:
         from: Ana
-        text: For the cake you need 3 eggs, a cup of sugar and 200 g of butter. Beat the eggs with the sugar, then add the butter.
+        text: For the cake you need 3 eggs, a cup of sugar and 200 g of butter. Beat the eggs with the sugar.
     image:
       src: media/shared/findpage/find-keys-windows.svg
       alt: 'A keyboard and a browser window. 1: two keys outlined, one at the bottom left and F. 2: at the top right of the window, the search box, outlined.'
@@ -105,7 +107,7 @@ steps:
     example:
       got:
         from: Ana
-        text: For the cake you need 3 eggs, a cup of sugar and 200 g of butter. Beat the eggs with the sugar, then add the butter.
+        text: For the cake you need 3 eggs, a cup of sugar and 200 g of butter. Beat the eggs with the sugar.
     image:
       src: media/shared/findpage/find-keys-mac.svg
       alt: 'A keyboard and a browser window. 1: two keys outlined, one at the bottom with a four-loop sign and F. 2: at the top right of the window, the search box, outlined.'
