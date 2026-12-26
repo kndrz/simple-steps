@@ -79,6 +79,7 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Išsaugoti programoje „Nuotraukos“ | Save to Photos | full-screen screenshot | (see lesson 31) | high |
 | Sinchronizuoti šį „iPhone“ | Sync this iPhone | Settings › your name › iCloud › Photos | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iph961b96c4d/ios) | high |
 | Wi-Fi | Wi-Fi | Settings | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iphd1cf4268/ios) | high |
+| Programos › Telefonas | Apps › Phone | Settings (lesson 121: your number is the top line) | [Apple lt guide iph6e5e72b79](https://support.apple.com/lt-lt/guide/iphone/iph6e5e72b79/ios) | high |
 | Gauti | Get | App Store, free app | AppStoreKit | high |
 | Atidaryti | Open | App Store, installed app | AppStoreKit | high |
 | Reklama | Ad | App Store, paid placement | AppStoreKit | high |
@@ -103,6 +104,7 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Šiukšliadėžė | Trash | Settings › Storage | AOSP `storage_trash` | high |
 | Išvalyti šiukšliadėžę | Empty trash | Trash dialog | AOSP `storage_trash_dialog_confirm` | high |
 | Programos | Apps | Settings | AOSP `apps_dashboard_title` | high |
+| Apie telefoną · SIM būsena | About phone · SIM status | Settings, at the bottom of the list (lesson 121: your number) | [Pixel help 10402530](https://support.google.com/pixelphone/answer/10402530?hl=lt) | high |
 | Pašalinti | Uninstall | app page | AOSP `uninstall_text`; [Play help 13627402](https://support.google.com/googleplay/answer/13627402?hl=lt) | high |
 | Akumuliatorius | Battery | Settings | [help 7664692](https://support.google.com/android/answer/7664692?hl=lt) | high |
 | Akumuliatoriaus tausojimo priemonė | Battery Saver | Settings › Battery | [help 7664692](https://support.google.com/android/answer/7664692?hl=lt) (Android 13+) | high |
@@ -144,6 +146,7 @@ differ.
 | Adresatai › Daugiau › Blokuoti adresatą | Contacts › More › Block contact | Samsung Contacts | same page | medium (old page) |
 | Nustatymai › Programos · Pašalinti · Gerai | Settings › Apps · Uninstall · OK | Settings | [Samsung lt, 2021-12-16](https://www.samsung.com/lt/support/mobile-devices/kaip-tvarkyti-programas-jusu-galaxy-ismaniajame-telefone/) | medium (old page) |
 | Automatinis pasukimas (blue when on) · Portreto režimas · Gulsčiasis režimas (when off) | Auto rotate · Portrait · Landscape | Quick panel tile (lesson 93) | [Samsung lt](https://www.samsung.com/lt/support/mobile-devices/ka-daryti-jei-nepasisuka-telefono-ekranas/) | medium |
+| Nustatymai › Apie telefoną | Settings › About phone | Settings (lesson 121: your number) | [Samsung lt, 2021-04-29](https://www.samsung.com/lt/support/mobile-devices/kaip-patikrinti-kokia-android-versija-veikia-mano-irenginyje/) | medium (old page) |
 
 ## Websites (Lithuanian)
 
@@ -214,6 +217,7 @@ row.
 |---|---|---|
 | Samsung Clock: the save key after setting an alarm ("Išsaugoti"?) | Samsung | No Lithuanian Samsung help page for the phone's Clock (searched 2026-12-25). |
 | Samsung Contacts: the save key ("Įrašyti" or "Išsaugoti"?) | Samsung | No Lithuanian Samsung page shows adding a contact (searched 2026-12-25). A reviewer recalls "Įrašyti" (low). |
+| iPhone Settings › Apps › Phone: the top line with your own number ("My Number" in English) | iPhone | No Lithuanian source found (searched 2026-12-26). Lesson 121 shows the place, not the word. |
 | Samsung's quick-panel tile for power saving | Samsung | The setting is "Energijos taupymas"; no page names the tile itself. |
 | Flashlight tile on a Pixel ("Žibintuvėlis"?) | Pixel | Not looked up in AOSP SystemUI yet. Samsung's word is checked. |
 | iPhone Maps start-route button ("Pradėti" or "Pirmyn") | iPhone | Apple's lt guide text says "Pradėti", and its picture description says "Pirmyn". |

@@ -1,0 +1,33 @@
+# Check yourself for lesson 121 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:.
+check:
+  - question: You're filling in a form for a parcel and can't remember your number. Where do you look?
+    answers:
+      - text: In the list of calls.
+        why: That has other people's numbers, not yours.
+      - text: In the phone's settings.
+        right: true
+        why: "Yes. Android: “About phone”. iPhone: “Apps”, then “Phone”."
+      - text: On the sticker on the phone's box.
+        why: That's the phone's own code (IMEI), not the number people call.
+  - question: In the settings, where the number should be, there's nothing, as in the picture. What do you do?
+    image:
+      src: media/shared/mynumber/number-unknown.svg
+      alt: 'A phone with the phone information. On the line with a phone sign, only a short dash instead of the number.'
+    answers:
+      - text: I buy a new SIM card, because this one is broken.
+        why: No. Some cards just don't store the number, and calls still work.
+      - text: I look for the number in the Wi-Fi settings.
+        why: It isn't there. It's easier to call someone close to you.
+      - text: I call someone close to me.
+        right: true
+        why: Yes. Your number shows on their phone, so they can read it out.
+  - question: "A stranger calls: “Tell me your number and the code you just got by text message.” What do you do?"
+    answers:
+      - text: I end the call.
+        right: true
+        why: Yes. Your number isn't a secret, but a code from a text message is for you alone.
+      - text: I tell them both. My number isn't a secret anyway.
+        why: The number isn't, but the code is. With it, someone can sign in to your accounts.
+      - text: I tell them the code, but not my number.
+        why: The other way round. The code from the message is the real secret.
