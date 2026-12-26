@@ -27,8 +27,8 @@ uses: [type-text]
 skills: {undo: Atšaukti paskutinį veiksmą}
 platforms: [windows, mac, chromebook]
 short:
-  - Kartu paspauskite „Ctrl“ ir „Z“ – paskutinis veiksmas atsišauks.
-  - Paspauskite dar kartą – atsišauks ir prieš tai buvęs.
+  - Kartu paspauskite „Ctrl“ ir „Z“ – paskutinis veiksmas bus atšauktas.
+  - Paspauskite dar kartą – bus atšauktas ir ankstesnis.
   - „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
   - Veikia rašant tekstą, laiškuose, dokumentuose ir su failais.
 steps:
@@ -74,4 +74,4 @@ steps:
       src: media/shared/undo/undo-file.svg
       alt: 'Aplanko langas su failais. 1 – apibrėžtas failas, į kurį grįžta rodyklė.'
 ---
-Atšaukėte per daug? „Windows“ kompiuteryje „Ctrl“ ir „Y“ grąžins, „Mac“ – „Cmd“, „Shift“ ir „Z“. Išsiųsto laiško šie klavišai nesugrąžins.
+Atšaukėte per daug? „Windows“ kompiuteryje „Ctrl“ ir „Y“ grąžins, „Mac“ – „Cmd“, „Shift“ ir „Z“, „Chromebook“ – „Ctrl“, „Shift“ ir „Z“. Išsiųsto laiško šie klavišai nesugrąžins.

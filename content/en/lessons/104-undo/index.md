@@ -4,7 +4,7 @@ status: published
 order: 344
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "799077c4ba30", practice: "5405bf15cb0e"}
+translatedFrom: {lang: lt, source: "2e9a4aa90ce7", practice: "d9d4e116199d"}
 title: Undo a mistake on a computer
 summary: Deleted some text or moved a file by accident? Two keys put everything back the way it was.
 minutes: 2
@@ -62,4 +62,4 @@ steps:
       src: media/shared/undo/undo-file.svg
       alt: 'A folder window with files. 1: a file with an arrow coming back to it, outlined.'
 ---
-Undid too much? On Windows, Ctrl and Y bring it back; on a Mac, Cmd, Shift and Z. These keys can't bring back an email you've already sent.
+Undid too much? On Windows, Ctrl and Y bring it back; on a Mac, Cmd, Shift and Z; on a Chromebook, Ctrl, Shift and Z. These keys can't bring back an email you've already sent.

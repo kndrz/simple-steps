@@ -23,8 +23,8 @@ check:
     answers:
       - text: Yes, the email comes back.
         why: No. These keys can't bring back a sent email.
-      - text: No, they only undo things on your computer.
+      - text: No, a sent email stays sent.
         right: true
-        why: Fix the mistake with a new email.
+        why: They only undo things on your computer. Fix the mistake with a new email.
       - text: Yes, if I press them a few times.
         why: No. The sent email is already with the other person.

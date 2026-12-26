@@ -23,8 +23,8 @@ check:
     answers:
       - text: Taip, laiškas grįš.
         why: Ne. Išsiųsto laiško šie klavišai nesugrąžina.
-      - text: Ne, jie atšaukia tik veiksmus jūsų kompiuteryje.
+      - text: Ne, išsiųsto nesugrąžins.
         right: true
-        why: Klaidą ištaisysite nauju laišku.
+        why: Jie atšaukia tik veiksmus jūsų kompiuteryje. Klaidą ištaisysite nauju laišku.
       - text: Taip, jei paspausiu kelis kartus.
         why: Ne. Išsiųstas laiškas jau pas gavėją.
