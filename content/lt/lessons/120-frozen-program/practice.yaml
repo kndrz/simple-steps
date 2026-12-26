@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 120 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Naršyklė staiga sustingo. Ką darote pirmiausia?
+    answers:
+      - text: Palaukiu minutę.
+        right: true
+        why: Kartais programa tik užsigalvoja. Nepadėjo – uždarykite ją.
+      - text: Iškart ištraukiu kompiuterio laidą.
+        why: Per anksti, ir dings kitų programų darbas.
+      - text: Spaudinėju klavišus, kol atsibus.
+        why: Nepadės. Palaukite, tada uždarykite programą.
+  - question: Uždarėte užstrigusį teksto redaktorių. Kas nutiko kitoms atidarytoms programoms?
+    answers:
+      - text: Jos liko, kaip buvo.
+        right: true
+        why: Uždaroma tik pasirinkta programa.
+      - text: Jos irgi užsidarė.
+        why: Ne. Uždaroma tik viena.
+      - text: Jos prarado neišsaugotą darbą.
+        why: Ne. Dingsta tik uždarytos programos darbas.
+  - question: Sąraše matote kelias programas. Kurią uždarysite?
+    answers:
+      - text: Tą, kuri užstrigo.
+        right: true
+        why: Kitų liesti nereikia.
+      - text: Visas iš eilės, kad būtų tikra.
+        why: Nereikia. Dingtų ir kitų programų darbas.
+      - text: Tą, kuri sąraše pirma.
+        why: Nebūtinai ji užstrigusi. Rinkitės tą, kuri neatsako.
