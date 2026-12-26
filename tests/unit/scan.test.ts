@@ -8,6 +8,7 @@ import {
   externalRequestsInHtml,
   externalUrlsInAsset,
   findLeaks,
+  iconSpriteProblems,
   inlineScripts,
   linksLeavingTheTab,
   lookbehindsInScript,
@@ -233,5 +234,20 @@ describe('media no page shows (finding 13 of the 2026-12-20 review)', () => {
     const astro = readFileSync('astro.config.ts', 'utf8');
     expect(astro).toMatch(/for \(const file of unlinkedMedia\(out\)\) rmSync\(join\(out, file\)\)/);
     expect(readFileSync('scripts/check-dist.mjs', 'utf8')).toMatch(/\.\.\.unlinkedMedia\(dist\)\.map/);
+  });
+});
+
+describe('icon sprite check', () => {
+  it('passes a page whose icons all have their symbol, once', () => {
+    const html =
+      '<svg class="icon-sprite"><symbol id="icon-clock" viewBox="0 0 24 24"></symbol></svg><svg><use href="#icon-clock"/></svg><svg><use href="#icon-clock"></use></svg>';
+    expect(iconSpriteProblems(html)).toEqual([]);
+  });
+  it('flags an icon without its symbol, and a symbol printed twice', () => {
+    const html = '<symbol id="icon-a"></symbol><symbol id="icon-a"></symbol><svg><use href="#icon-b"/></svg>';
+    expect(iconSpriteProblems(html)).toEqual([
+      '<symbol id="icon-a"> twice on the page',
+      '<use href="#icon-b"> without its <symbol> on the page (name the icon in <Base icons>)',
+    ]);
   });
 });

@@ -252,3 +252,23 @@ export function cspProblems(html) {
   if (/\shref\s*=\s*["']?\s*javascript:/i.test(html)) problems.push('javascript: link');
   return problems;
 }
+
+/**
+ * Icons drawn from the page's sprite (src/lib/icons.ts): every `<use href="#…">` needs its
+ * `<symbol id="…">` on the same page, and each symbol is there once. A page that forgets to name an
+ * icon in `<Base icons>` would otherwise show an empty space where the icon was.
+ */
+export function iconSpriteProblems(html) {
+  const problems = [];
+  const symbols = [...html.matchAll(/<symbol\b[^>]*\sid="([^"]+)"/gi)].map((m) => m[1]);
+  const seen = new Set();
+  for (const id of symbols) {
+    if (seen.has(id)) problems.push(`<symbol id="${id}"> twice on the page`);
+    seen.add(id);
+  }
+  const used = new Set([...html.matchAll(/<use\b[^>]*\shref="#([^"]+)"/gi)].map((m) => m[1]));
+  for (const id of used) {
+    if (!seen.has(id)) problems.push(`<use href="#${id}"> without its <symbol> on the page (name the icon in <Base icons>)`);
+  }
+  return problems;
+}
