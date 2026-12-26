@@ -16,7 +16,7 @@ check:
         why: Tai sukčiai. Tokių nuorodų nespauskite.
       - text: Žymiu „Ne šlamštas“, kad nepasimestų.
         why: Ne. Tai tikras šlamštas – palikite jį ten.
-      - text: Nieko nespaudžiu, laišką palieku šlamšte.
+      - text: Palieku jį šlamšte, nieko nespaudžiu.
         right: true
         why: Šlamštas ten ir turi būti. Jis išsitrins pats.
   - question: Banko laiškai vis patenka į šlamštą. Ką padarote, kai radote vieną?

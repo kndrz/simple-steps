@@ -16,7 +16,7 @@ check:
         why: It's a scam. Don't press links like that.
       - text: I mark it “Not spam” so it doesn't get lost.
         why: No. It's real spam; leave it there.
-      - text: I press nothing and leave it in Spam.
+      - text: I leave it there and press nothing.
         right: true
         why: Spam belongs there. It deletes itself.
   - question: Your bank's emails keep landing in Spam. What do you do when you find one?
