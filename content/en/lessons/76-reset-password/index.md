@@ -54,4 +54,4 @@ steps:
       alt: 'A page of the site. 1, two password boxes with an eye sign, outlined. 2, under them, a key, outlined.'
     tip: The new password is long and different from your others, as in the lesson “Safe passwords”. Write it down somewhere safe.
 ---
-Got a code or a letter you didn't ask for? Press nothing and tell no one the code. A letter says your password was changed, and you didn't change it? Open the site yourself, not through the letter's link, and change it.
+Got a code or a letter you didn't ask for? Don't press anything in it, and tell no one the code. A letter says your password was changed, and you didn't change it? Open the site yourself, not through the letter's link, and change it.
