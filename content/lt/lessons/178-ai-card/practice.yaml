@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 178 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. 1 klausimo klaida – sukeistos raidės: padarykite
+# tokią pat savo kalba.
+check:
+  - question: 'DI nupiešė gražų tortą, bet ant jo parašyta „Su gimtadeiniu“. Ką darote?'
+    answers:
+      - text: Siunčiu, kaip yra. Klaidos niekas nepastebės.
+        why: Sveikinime klaida krinta į akis. Paprašyti kito paveikslėlio – vienas sakinys.
+      - text: Prašau torto be žodžių, o sveikinimą rašau savais žodžiais.
+        right: true
+        why: Žodžiai DI paveikslėliuose kartais išeina su klaidomis. Jūsų parašyti bus teisingi ir šiltesni.
+      - text: Prašau vis iš naujo, kol DI parašys be klaidų.
+        why: Gali prireikti daug bandymų, o nemokamų paveikslėlių skaičius ribotas. Paprasčiau be žodžių.
+  - question: Kolega mėgsta žvejoti. Kuris prašymas duos tinkamiausią paveikslėlį jo gimtadieniui?
+    answers:
+      - text: Sukurk patį gražiausią ir įspūdingiausią paveikslėlį kolegai.
+        why: DI nežino, kas kolegai patinka. Parašykite, kas turi būti nupiešta.
+      - text: Nupiešk ką nors apie gimtadienį.
+        why: Greičiausiai gausite balionus ar tortą. Apie žvejybą DI nežino, kol nepasakote.
+      - text: Nupiešk valtį ežere auštant, be žodžių.
+        right: true
+        why: Aišku, kas nupiešta, ir tai tinka žvejui. „Gimtadienis“ bus jūsų sveikinime.
+  - question: Prašote trečio paveikslėlio. „ChatGPT“ rašo, kad pasiekėte ribą, ir siūlo mokamą planą. Ką darote?
+    answers:
+      - text: Siunčiu vieną iš jau sukurtų arba palaukiu.
+        right: true
+        why: „ChatGPT“ parašo, kada vėl galėsite kurti nemokamai. O atvirukui užtenka ir vieno paveikslėlio.
+      - text: Perku planą, kitaip paveikslėlių nebebus.
+        why: Mokėti nereikia. Riba laikina, o kada ji baigsis, parašyta tame pačiame pranešime.
+      - text: Ištrinu pokalbį ir pradedu naują.
+        why: Riba nuo to nedings. Pranešime parašyta, kada galėsite tęsti – iki tol tiks jau sukurtas paveikslėlis.
