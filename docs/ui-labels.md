@@ -97,6 +97,7 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Maršruto nurodymai | Directions | Maps | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/ipha84a94043/26/ios/26) | medium |
 | Asmeninis interneto prieigos taškas | Personal Hotspot | Settings › Cellular (Mobilusis ryšys) | SettingsCellularAppIntentsExtension · CELLULAR_SETTINGS_PERSONAL_HOTSPOT_PATH | high |
 | Valdymo centras · Fiksuoti orientaciją (red when locked) | Control Center · Portrait Orientation Lock | swipe down from the top-right corner (lesson 93) | [Apple lt guide iph3badf94ec](https://support.apple.com/lt-lt/guide/iphone/iph3badf94ec/ios) | medium |
+| Valdymo centras · Lėktuvo režimas (no word on the button: a plane) | Control Center · Airplane Mode | swipe down from the top-right corner, top-left group (lesson 124) | [Apple lt guide iph59095ec58](https://support.apple.com/lt-lt/guide/iphone/iph59095ec58/ios) | medium |
 | „Wi-Fi“ viešosios interneto prieigos taškas · Mobilioji saitvietė ir siejimas › Mobilioji saitavietė | Hotspot & tethering · Mobile Hotspot and Tethering › Mobile Hotspot | Android settings; Samsung (lesson 85) | [Android help 9059108](https://support.google.com/android/answer/9059108?hl=lt) · [samsung.com/lt](https://www.samsung.com/lt/support/mobile-devices/mobilioji-saitaviete/) | medium |
 
 ## Android: Google's apps and AOSP (Lithuanian)
@@ -145,6 +146,7 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Ieškoti pašte | Search in mail | Gmail app, the box at the top (Android and iPhone; lesson 114) | [Gmail help 6593](https://support.google.com/mail/answer/6593?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
 | Sauga ir privatumas › Įrenginio atrakinimas › Piršto atspaudas | Security & privacy › Device unlock › Fingerprint Unlock | Pixel settings (lesson 87) | [Pixel help 6285273](https://support.google.com/pixelphone/answer/6285273?hl=lt) | medium |
 | Atsakyti · Atsakyti visiems · Persiųsti | Reply · Reply all · Forward | Gmail, under an open email (Android, iPhone and the web; lesson 116) | [Gmail help 6585](https://support.google.com/mail/answer/6585?hl=lt&co=GENIE.Platform%3DAndroid), [help 15162918](https://support.google.com/mail/answer/15162918?hl=lt&co=GENIE.Platform%3DAndroid) | medium |
+| Lėktuvo režimas | Airplane mode | Quick Settings; Settings › Tinklas ir internetas (lesson 124) | [Pixel help 2819583](https://support.google.com/pixelphone/answer/2819583?hl=lt) · [Android help 2651367](https://support.google.com/android/answer/2651367?hl=lt) | medium |
 
 ## Samsung (One UI, Lithuanian)
 
@@ -165,6 +167,7 @@ differ.
 | Adresatai › Daugiau › Blokuoti adresatą | Contacts › More › Block contact | Samsung Contacts | same page | medium (old page) |
 | Nustatymai › Programos · Pašalinti · Gerai | Settings › Apps · Uninstall · OK | Settings | [Samsung lt, 2021-12-16](https://www.samsung.com/lt/support/mobile-devices/kaip-tvarkyti-programas-jusu-galaxy-ismaniajame-telefone/) | medium (old page) |
 | Automatinis pasukimas (blue when on) · Portreto režimas · Gulsčiasis režimas (when off) | Auto rotate · Portrait · Landscape | Quick panel tile (lesson 93) | [Samsung lt](https://www.samsung.com/lt/support/mobile-devices/ka-daryti-jei-nepasisuka-telefono-ekranas/) | medium |
+| Lėktuvo režimas įjungtas (status bar icon) · Nustatymai › Ryšiai › Lėktuvo režimas | Airplane mode on · Settings › Connections › Airplane mode | status bar; Settings (lesson 124) | [Samsung lt icons, 2026-05-19](https://www.samsung.com/lt/support/mobile-devices/ka-reiskia-skirtingos-samsung-telefono-indikatoriu-piktogramos/) · [Android help 2651367](https://support.google.com/android/answer/2651367?hl=lt) | medium |
 
 ## Websites (Lithuanian)
 
@@ -240,6 +243,7 @@ row.
 | Samsung Clock: the save key after setting an alarm ("Išsaugoti"?) | Samsung | No Lithuanian Samsung help page for the phone's Clock (searched 2026-12-25). |
 | Samsung Contacts: the save key ("Įrašyti" or "Išsaugoti"?) | Samsung | No Lithuanian Samsung page shows adding a contact (searched 2026-12-25). A reviewer recalls "Įrašyti" (low). |
 | Samsung's quick-panel tile for power saving | Samsung | The setting is "Energijos taupymas"; no page names the tile itself. |
+| Samsung's quick-panel tile for airplane mode ("Lėktuvo režimas"?) | Samsung | The status icon is "Lėktuvo režimas įjungtas"; no page names the tile. Lesson 124 names it from Google's help. |
 | Flashlight tile on a Pixel ("Žibintuvėlis"?) | Pixel | Not looked up in AOSP SystemUI yet. Samsung's word is checked. |
 | Samsung: the screen timeout line („Ekrano skirtasis laikas“?) | Samsung | No Lithuanian Samsung page on it (searched 2026-12-26). Lesson 91 finds it with the Settings search for „skirtasis“. |
 | iPhone Maps start-route button ("Pradėti" or "Pirmyn") | iPhone | Apple's lt guide text says "Pradėti", and its picture description says "Pirmyn". |
