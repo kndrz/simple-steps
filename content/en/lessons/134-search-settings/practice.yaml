@@ -5,7 +5,7 @@ check:
     answers:
       - text: I download a separate app for dark mode.
         why: No need. It's already in Settings, and a stranger's app doesn't need your permissions.
-      - text: I type dark in the Settings search box.
+      - text: I type “dark” in the Settings search box.
         right: true
         why: Yes. The search shows the rows with that word.
       - text: I open every row in Settings in turn.
@@ -19,15 +19,15 @@ check:
         why: Too soon. Every phone has it, just under a different name.
       - text: I restart the phone and type the same words.
         why: The same words find nothing again. Try others.
-      - text: I type a shorter word, such as bright.
+      - text: I type a shorter word, such as “bright”.
         right: true
         why: Yes. Makers name the same thing differently, so a shorter or another word often finds it.
   - question: A lesson says “Settings › Accessibility › Display & Text Size”, and your phone has no such rows. What do you type in the search box?
     answers:
-      - text: text
+      - text: “text”
         right: true
         why: Yes. The last row of the way is the setting itself, so search for its word.
-      - text: access
+      - text: “access”
         why: You'd find only the start of the way, and you'd have to search again.
-      - text: settings
+      - text: “settings”
         why: That's the whole app. You'd get lots of rows, not the one you need.

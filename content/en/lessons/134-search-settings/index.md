@@ -18,7 +18,7 @@
 # media/shared/basics/settings-search.svg).
 id: 134-search-settings
 status: published
-translatedFrom: {lang: lt, source: "dd32c2ea471e", practice: "b0d8510e1030"}
+translatedFrom: {lang: lt, source: "6a0c3802d016", practice: "5ac1e4ae6d7e"}
 order: 374
 group: device
 reviewed: 2026-12-26
@@ -33,14 +33,14 @@ skills: {settings-search: Find a setting with the search box}
 platforms: [android, iphone]
 short:
   - Open **Settings** and press the search box with the magnifier.
-  - On an Android phone it's at the top; on an iPhone, at the bottom or the top of the screen.
-  - Type the first letters of a word, such as bright, and press the line it finds.
+  - On an Android phone it's at the top; on an iPhone, at the bottom or the top. Can't see it? Swipe the list down.
+  - Type the first letters of a word, such as “bright”, and press the line it finds.
   - Nothing found? Try another word, because makers name the same thing differently.
 steps:
   - title: Where is that row?
     kind: read
     text: |
-      A lesson says: “Settings › Display & Brightness”. Your phone has no such row, because makers name the same thing differently.
+      A lesson says: “Settings › Display & Brightness”. Your phone may have no such row, because makers name the same thing differently.
     compare:
       - text: Open every row in turn
         why: It takes long. Settings has hundreds of rows, some hidden deeper.
@@ -55,7 +55,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open **Settings** and press the magnifier at the top (1). Type bright and press the line it finds (2).
+    text: Open **Settings** and press the magnifier at the top (1). Type “bright” and press the line it finds (2).
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Two Android phones. 1: the search field with a magnifying glass at the top of Settings, circled. 2: after typing, the first line found, circled.'
@@ -66,7 +66,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: 'Open **Settings** and press the search box (1): it''s at the bottom or the top of the screen. Type bright and press the line it finds (2).'
+    text: Open **Settings** and press the search box (1) at the bottom or the top of the screen. Can't see it? Swipe the list down. Type “bright” and press the line it finds (2).
     image:
       src: media/shared/settings/search-iphone.svg
       alt: 'Two iPhones. 1: the search box with a magnifier at the bottom of Settings, outlined. 2: after typing, the first line found above the box, outlined.'
@@ -76,11 +76,11 @@ steps:
   - title: Search for your own word
     kind: do
     away: true
-    text: Go back to the search and press the cross at the end of the box (1) to delete the word. Type what you want to find on your phone, such as font or sound.
+    text: Press the back arrow at the top left to return to the search. Press the cross at the end of the box (1) to delete the word. Type what you want to find, such as “font” or “sound”.
     image:
       src: media/shared/settings/search-clear.svg
       alt: 'A search box, enlarged: a magnifier, a typed word and 1: the cross at the end of the box, outlined. Below the box, two lines found.'
       marked: [cross]
-    tip: Type the start of a word, such as font. A setting's name may use another form of it, like “Font size”.
+    tip: Type the start of a word. A setting's name may use a longer form of it, and “bright” also finds “Brightness”.
 ---
-The search helps in other lessons too. When the way to a setting is different on your phone, search for its last word. For “Settings › Display › Font size”, type font.
+The search helps in other lessons too. When the way to a setting is different on your phone, search for its last word. For “Settings › Display › Font size”, type “font”.
