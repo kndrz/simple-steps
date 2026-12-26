@@ -32,7 +32,7 @@
 # a folder where one file's size bar is much longer.
 id: 211-computer-space
 status: published
-translatedFrom: {lang: lt, source: "52c69577e85d", practice: "765906bacee2"}
+translatedFrom: {lang: lt, source: "b273e32049c8", practice: "765906bacee2"}
 order: 481
 group: device
 reviewed: 2026-12-26
@@ -102,7 +102,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: At the bottom, click the yellow folder, then **Downloads** on the left (1). Right-click a big file you recognise and no longer need (2). Choose the **bin sign** (3).
+    text: At the bottom, click the yellow folder, then **Downloads** on the left (1). Right-click a big file you recognise and no longer need (2). Choose the **bin sign** or “Delete” (3).
     image:
       src: media/shared/space/downloads-windows.svg
       alt: 'A files window. 1: on the left, the line with an arrow down, outlined. 2: the file with a film strip and the longest bar, outlined. 3: at the top of the menu that opened, the bin sign, outlined.'
@@ -112,7 +112,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: On the desktop, double-click the **Recycle Bin** (1). Anything you need in it? Once emptied, it can't come back. Close the window, right-click the bin and choose **Empty Recycle Bin** (2), then confirm.
+    text: Press the Windows and D keys together to see the desktop. Double-click the **Recycle Bin** (1). Need anything in it? Once emptied, it can't come back. Close it, right-click the bin, choose **Empty Recycle Bin** (2) and confirm.
     image:
       src: media/shared/space/bin-windows.svg
       alt: 'A computer desktop. 1: the full bin at the top left, outlined. 2: in the menu that opened, the line with a bin sign, outlined.'

@@ -65,16 +65,18 @@ steps:
     kind: do
     only: [android]
     away: none
-    text: Paspauskite tris taškus viršuje (1), tada **Bendrinti** (2). Raskite **Spausdinti** (3), bet dar nespauskite – langą perbraukite žemyn. „Samsung Internet“ naršyklėje paspauskite tris brūkšnius ir ieškokite „Spausdinti / PDF“.
+    onPhone: true
+    text: Paspauskite tris taškus viršuje (1), tada **Bendrinti** (2). Apatinę mygtukų eilę braukite į kairę, kol pamatysite **Spausdinti** (3). Dar nespauskite – langą perbraukite žemyn.
     image:
       src: media/shared/savepdf/menu-android.svg
       alt: 'Du telefonai. 1 – naršyklės viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su rodykle aukštyn. 3 – bendrinimo lange apibrėžtas mygtukas su spausdintuvu.'
       marked: [Bendrinti, Spausdinti]
-    tip: Spausdintuvo ženklo nematote? Apatinę mygtukų eilę perbraukite į kairę. Spausdintuvo turėti nereikia.
+    tip: Naršyklė „Samsung Internet“? Paspauskite tris brūkšnius ir ieškokite „Spausdinti / PDF“. Spausdintuvo turėti nereikia.
   - title: Raskite „Žymėjimas“
     kind: do
     only: [iphone]
     away: none
+    onPhone: true
     text: „Safari“ adreso kairėje paspauskite brūkšnelius (1), tada **Bendrinti** (2). Slinkite iki **Žymėjimas** (3), bet dar nespauskite – langą perbraukite žemyn. Brūkšnelių nėra? Paspauskite tris taškus arba kvadratą su rodykle.
     image:
       src: media/shared/savepdf/menu-iphone.svg
@@ -85,6 +87,7 @@ steps:
     kind: do
     only: [android]
     away: none
+    onPhone: true
     text: Perskaitykite viską, nes langas uždengs pamoką. Vėl paspauskite tris taškus, „Bendrinti“ ir **Spausdinti**. Viršuje pasirinkite **Išsaugoti kaip PDF** (1), paspauskite apvalų PDF mygtuką (2), aplanką „Atsisiuntimai“ ir **Išsaugoti** (3).
     image:
       src: media/shared/savepdf/save-android.svg
@@ -96,6 +99,7 @@ steps:
     kind: do
     only: [iphone]
     away: none
+    onPhone: true
     text: Perskaitykite viską, nes langas uždengs pamoką. Vėl atidarykite „Bendrinti“ ir paspauskite **Žymėjimas**. Tada – varnelę (1), **Išsaugoti failą į** (2), **Mano iPhone** (3) ir **Išsaugoti** (4). Varnelės nėra? Paspauskite tris taškus ir „Atlikta“.
     image:
       src: media/shared/savepdf/save-iphone.svg
@@ -127,7 +131,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Du kartus perbraukite žemyn nuo ekrano viršaus ir paspauskite **Lėktuvo režimas** (1). „Wi-Fi“ liko įjungtas? Išjunkite ir jį. Vėl atidarykite failą – jis veikia. Tada internetą įjunkite, kad galėtumėte tęsti.
+    text: Du kartus perbraukite žemyn nuo ekrano viršaus ir paspauskite lėktuvo mygtuką (1). „Wi-Fi“ liko įjungtas? Išjunkite ir jį. Vėl atidarykite failą – jis veikia. Tada internetą įjunkite, kad galėtumėte tęsti.
     image:
       src: media/shared/savepdf/plane-android.svg
       alt: 'Du telefonai. 1 – greitųjų nustatymų lange apibrėžtas mėlynas mygtukas su lėktuvu. Kitame telefone atidarytas išsaugotas puslapis, viršuje – lėktuvo ženklas.'

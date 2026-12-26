@@ -28,7 +28,7 @@
 # ticket-plain, a ticket open with an empty place for the code, without marks (for a question).
 id: 214-save-as-pdf
 status: published
-translatedFrom: {lang: lt, source: "fbf285273a25", practice: "7105b46df6e1"}
+translatedFrom: {lang: lt, source: "9e340c28a87a", practice: "7105b46df6e1"}
 unverified: "The names of the buttons and the steps come from Google, Samsung and Apple help pages; nobody checked on a real phone how the share window is laid out, where the PDF button is, the words “Downloads” and “Save” in Android's folder window, or how this lesson's page looks once saved"
 order: 484
 group: internet
@@ -66,16 +66,18 @@ steps:
     kind: do
     only: [android]
     away: none
-    text: Press the three dots at the top (1), then **Share** (2). Find **Print** (3), but don't press it yet. Swipe the window down. In Samsung Internet, press the three lines and look for “Print/PDF”.
+    onPhone: true
+    text: Press the three dots at the top (1), then **Share** (2). Swipe the bottom row of buttons left until you see **Print** (3). Don't press it yet. Swipe the window down.
     image:
       src: media/shared/savepdf/menu-android.svg
       alt: 'Two phones. 1: the three dots at the top right of the browser, outlined. 2: the menu row with an arrow pointing up, outlined. 3: the button with a printer in the share window, outlined.'
       marked: [Share, Print]
-    tip: No printer sign? Swipe the bottom row of buttons to the left. You don't need to own a printer.
+    tip: Using Samsung Internet? Press the three lines and look for “Print/PDF”. You don't need to own a printer.
   - title: Find “Markup”
     kind: do
     only: [iphone]
     away: none
+    onPhone: true
     text: In Safari, press the lines left of the address (1), then **Share** (2). Scroll to **Markup** (3), but don't press it yet. Swipe the window down. No lines? Press the three dots or the square with an arrow.
     image:
       src: media/shared/savepdf/menu-iphone.svg
@@ -86,6 +88,7 @@ steps:
     kind: do
     only: [android]
     away: none
+    onPhone: true
     text: Read it all first, as the window will cover the lesson. Press the dots, “Share” and **Print** again. At the top, choose **Save as PDF** (1). Press the round PDF button (2), the “Downloads” folder and **Save** (3).
     image:
       src: media/shared/savepdf/save-android.svg
@@ -97,6 +100,7 @@ steps:
     kind: do
     only: [iphone]
     away: none
+    onPhone: true
     text: Read it all first, as the window will cover the lesson. Open “Share” again and press **Markup**. Then the tick (1), **Save File To** (2), **On My iPhone** (3) and **Save** (4). No tick? Press the three dots, then “Done”.
     image:
       src: media/shared/savepdf/save-iphone.svg
@@ -128,7 +132,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Swipe down twice from the top of the screen and press **Airplane mode** (1). Wi-Fi still on? Turn it off too. Open the file again. It works. Then turn the internet back on to go on.
+    text: Swipe down twice from the top of the screen and press the airplane button (1). Wi-Fi still on? Turn it off too. Open the file again. It works. Then turn the internet back on to go on.
     image:
       src: media/shared/savepdf/plane-android.svg
       alt: 'Two phones. 1: the blue button with a plane in the quick settings, outlined. On the other phone the saved page is open, with a plane sign at the top.'

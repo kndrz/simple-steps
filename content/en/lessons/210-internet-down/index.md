@@ -40,7 +40,7 @@
 id: 210-internet-down
 status: published
 unverified: "nobody walked the steps on a real device; the ways come from Google, Samsung, Microsoft and Apple help pages. Not seen: exactly where the airplane and Wi-Fi buttons sit in the panel; every maker's router has its own lights and cables"
-translatedFrom: {lang: lt, source: "9c6fa2468549", practice: "1433c9993b9a"}
+translatedFrom: {lang: lt, source: "db9760dcf88d", practice: "1433c9993b9a"}
 order: 480
 group: device
 reviewed: 2026-12-26
@@ -82,16 +82,16 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Swipe down from the top right corner, twice if needed. If the airplane button (1) is bright, press it to end airplane mode. If Wi-Fi (2) is dim, press it to turn it on. No help? Restart the phone.
+    text: Swipe down from the top right corner, twice if needed. If the airplane button (1) is bright, press it. If “Wi-Fi” or “Internet” (2) is dim, press it and turn it on. No help? Restart the phone.
     image:
       src: media/shared/internet/device-android.svg
       alt: 'A phone with an arrow down from the top right corner, and the panel of buttons enlarged. 1: the airplane button, on, is ringed. 2: the Wi-Fi button, off, is ringed.'
-    tip: The button may say “Internet” instead of Wi-Fi. Press it and choose your home network. The lesson “Phone stuck? Restart it” shows how to restart.
+    tip: A list of networks opened? Choose your home network. The lesson “Phone stuck? Restart it” shows how to restart.
   - title: Only the phone has trouble
     kind: do
     only: [iphone]
     away: true
-    text: Swipe down from the top right corner (with a round button, up from the bottom). If the airplane button (1) is bright, press it to end airplane mode. If Wi-Fi (2) is dim, press it. No help? Restart the phone.
+    text: Swipe down from the top right corner (with a Home button, swipe up from the bottom). If the airplane button (1) is bright, press it. If Wi-Fi (2) is dim, press it too. No help? Restart the phone.
     image:
       src: media/shared/internet/device-iphone.svg
       alt: 'An iPhone with an arrow down from the top right corner, and four round buttons enlarged. 1: the airplane button, on, is ringed. 2: the Wi-Fi button, off, is ringed.'
@@ -149,6 +149,6 @@ steps:
         - them: Have you tried restarting the router?
         - me: Yes, it was unplugged for half a minute. Two lights are green, one is blinking red.
         - them: Thank you, I'll check your line.
-    tip: Look for the provider's number on a bill or in your contract. Take a photo of it now, while the internet works.
+    tip: Look for the provider's number on a bill or in your contract. Take a photo of it now, while the internet works. The provider's website may show faults too. Open it on mobile data.
 ---
 When the internet stops, this website won't open either. So read the steps now, or print them. When you need the lesson, open it on a phone: turn off Wi-Fi and turn on mobile data.

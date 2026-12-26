@@ -137,7 +137,7 @@ steps:
     text: |
       Tame pačiame pokalbyje spauskite bangeles laukelio dešinėje ir kalbėkite angliškai. Leiskite naudoti mikrofoną.
 
-      Nemokamai kalbėti galima ribotą laiką, gali reikėti nemokamos paskyros. Baigę uždarykite „ChatGPT“ skirtuką.
+      Nemokamai kalbėti galima ribotą laiką, gali reikėti nemokamos paskyros. Baigę uždarykite „ChatGPT“.
     image:
       src: media/shared/chatgpt/lang-voice-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: teksto laukelis tuščias, jo dešinėje apibrėžtas apvalus mygtukas su bangelėmis. Šalia jo – mikrofonas, jis neapibrėžtas.'
@@ -148,7 +148,7 @@ steps:
     text: |
       Tame pačiame pokalbyje spauskite bangeles laukelio dešinėje ir kalbėkite angliškai. Leiskite naudoti mikrofoną.
 
-      Nemokamai kalbėti galima ribotą laiką, gali reikėti nemokamos paskyros. Baigę uždarykite „ChatGPT“ skirtuką.
+      Nemokamai kalbėti galima ribotą laiką, gali reikėti nemokamos paskyros. Baigę uždarykite „ChatGPT“.
     image:
       src: media/shared/chatgpt/lang-voice-computer.svg
       alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Teksto laukelis tuščias, jo dešinėje apibrėžtas apvalus mygtukas su bangelėmis. Šalia jo – mikrofonas, jis neapibrėžtas.'

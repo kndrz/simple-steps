@@ -82,16 +82,16 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Perbraukite žemyn nuo viršutinio dešiniojo kampo, jei reikia – du kartus. Jei lėktuvo mygtukas (1) ryškus, paspauskite, ir režimas išsijungs. Jei „Wi-Fi“ (2) blankus, paspauskite, kad įsijungtų. Nepadeda – paleiskite telefoną iš naujo.
+    text: Perbraukite žemyn nuo viršutinio dešiniojo kampo, jei reikia – du kartus. Jei lėktuvo mygtukas (1) ryškus, paspauskite, ir jis išsijungs. Jei „Wi-Fi“ arba „Internetas“ (2) blankus, paspauskite ir įjunkite. Nepadeda – paleiskite telefoną iš naujo.
     image:
       src: media/shared/internet/device-android.svg
       alt: 'Telefonas su rodykle žemyn nuo viršutinio dešiniojo kampo ir padidintas mygtukų skydelis. 1 – apibrėžtas įjungtas lėktuvo mygtukas. 2 – apibrėžtas išjungtas „Wi-Fi“ mygtukas.'
-    tip: Vietoj „Wi-Fi“ gali būti parašyta „Internetas“. Paspauskite ir pasirinkite savo namų tinklą. Kaip paleisti iš naujo, rodo pamoka „Telefonas užstrigo? Paleiskite jį iš naujo“.
+    tip: Atsidarė tinklų sąrašas? Pasirinkite savo namų tinklą. Kaip paleisti iš naujo, rodo pamoka „Telefonas užstrigo? Paleiskite jį iš naujo“.
   - title: Neveikia tik telefone
     kind: do
     only: [iphone]
     away: true
-    text: Perbraukite žemyn nuo viršutinio dešiniojo kampo (su apvaliu mygtuku – aukštyn nuo apačios). Jei lėktuvo mygtukas (1) ryškus, paspauskite, ir režimas išsijungs. Jei „Wi-Fi“ (2) blankus, paspauskite, kad įsijungtų. Nepadeda – paleiskite telefoną iš naujo.
+    text: Perbraukite žemyn nuo viršutinio dešiniojo kampo (telefone su pradžios mygtuku – aukštyn nuo apačios). Jei lėktuvo mygtukas (1) ryškus, paspauskite, ir jis išsijungs. Jei „Wi-Fi“ (2) blankus, paspauskite ir jį. Nepadeda – paleiskite telefoną iš naujo.
     image:
       src: media/shared/internet/device-iphone.svg
       alt: '„iPhone“ su rodykle žemyn nuo viršutinio dešiniojo kampo ir padidinti keturi apvalūs mygtukai. 1 – apibrėžtas įjungtas lėktuvo mygtukas. 2 – apibrėžtas išjungtas „Wi-Fi“ mygtukas.'
@@ -149,6 +149,6 @@ steps:
         - them: Ar bandėte perkrauti modemą?
         - me: Taip, buvo išjungtas pusę minutės. Dvi lemputės šviečia žaliai, viena mirksi raudonai.
         - them: Ačiū, patikrinsiu jūsų liniją.
-    tip: Tiekėjo numerio paieškokite sąskaitoje arba sutartyje. Nusifotografuokite jį dabar, kol internetas veikia.
+    tip: Tiekėjo numerio paieškokite sąskaitoje arba sutartyje. Nusifotografuokite jį dabar, kol internetas veikia. Apie gedimą gali rašyti ir tiekėjo svetainė. Atidarykite ją per mobiliuosius duomenis.
 ---
 Dingus internetui neatsidarys ir ši svetainė. Todėl perskaitykite žingsnius dabar arba juos atsispausdinkite. Prireikus pamoką atidarykite telefone: išjunkite „Wi-Fi“ ir įjunkite mobiliuosius duomenis.

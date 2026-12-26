@@ -68,7 +68,7 @@ steps:
   - title: Prijunkite prie to paties „Wi-Fi“
     kind: do
     away: true
-    text: Įjunkite televizorių. Jo nustatymuose raskite „Wi-Fi“ tinklo pavadinimą (1). Telefono „Wi-Fi“ nustatymuose prisijunkite prie to paties tinklo (2). Naudodamas mobilųjį internetą, telefonas televizoriaus neras.
+    text: Telefoną prijunkite prie to paties „Wi-Fi“ kaip televizorių. Tinklo pavadinimą rasite įjungto televizoriaus nustatymuose (1). Jį pasirinkite telefono „Wi-Fi“ nustatymuose (2). Per mobilųjį internetą telefonas televizoriaus neras.
     image:
       src: media/shared/tv/cast-wifi.svg
       alt: 'Televizorius ir telefonas. 1 – televizoriaus nustatymuose apibrėžta „Wi-Fi“ eilutė su namo ženklu. 2 – telefono tinklų sąraše apibrėžta eilutė su tokiu pat namo ženklu.'
@@ -97,6 +97,7 @@ steps:
   - title: Pasirinkite savo televizorių
     kind: do
     away: true
+    sensitive: true
     text: Sąraše paspauskite savo televizoriaus pavadinimą (1), ne kaimyno. Jei televizorius parodo kodą, įrašykite jį telefone (2). Jei televizorius klausia leidimo, pulteliu pasirinkite „Leisti“.
     image:
       src: media/shared/tv/cast-choose.svg

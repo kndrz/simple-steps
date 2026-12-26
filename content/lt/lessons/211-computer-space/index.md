@@ -102,7 +102,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Apačioje spustelėkite geltoną aplanką, kairėje – **Atsisiuntimai** (1). Dešiniuoju pelės mygtuku spustelėkite didelį failą, kurį pažįstate ir kurio nebereikia (2). Pasirinkite **šiukšliadėžės ženklą** (3).
+    text: Apačioje spustelėkite geltoną aplanką, kairėje – **Atsisiuntimai** (1). Dešiniuoju pelės mygtuku spustelėkite didelį failą, kurį pažįstate ir kurio nebereikia (2). Pasirinkite **šiukšliadėžės ženklą** arba „Naikinti“ (3).
     image:
       src: media/shared/space/downloads-windows.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. 2 – apibrėžtas failas su kino juosta ir ilgiausiu brūkšniu. 3 – atsidariusio meniu viršuje apibrėžtas šiukšliadėžės ženklas.'
@@ -112,7 +112,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Darbalaukyje du kartus spustelėkite **Šiukšlinė** (1). Ar joje nėra nieko reikalingo? Ištuštinę nebegrąžinsite. Šiukšlinės ženklą spustelėkite dešiniuoju pelės mygtuku, pasirinkite **Ištuštinti šiukšlinę** (2) ir patvirtinkite.
+    text: Kartu paspauskite „Windows“ ir D klavišus – matysite darbalaukį. Du kartus spustelėkite **Šiukšlinė** (1). Nieko reikalingo? Ištuštinę nebegrąžinsite. Uždarykite langą, ženklą spustelėkite dešiniuoju mygtuku, pasirinkite **Ištuštinti šiukšlinę** (2) ir patvirtinkite.
     image:
       src: media/shared/space/bin-windows.svg
       alt: 'Kompiuterio darbalaukis. 1 – viršuje kairėje apibrėžta pilna šiukšlinė. 2 – atsidariusiame meniu apibrėžta eilutė su šiukšliadėžės ženklu.'

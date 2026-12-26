@@ -30,7 +30,7 @@
 id: 213-ai-language
 status: published
 unverified: "nobody sent these requests to ChatGPT: not seen on a real screen: whether AI keeps to one sentence and explains mistakes in English. Voice was not tried: whether it works without an account, whether it carries on the written chat, and what its screen looks like"
-translatedFrom: {lang: lt, source: "e4d9006fdbdb", practice: "f451c5dce1fb"}
+translatedFrom: {lang: lt, source: "2707b2c9e276", practice: "f451c5dce1fb"}
 order: 483
 group: talk
 reviewed: 2026-12-26
@@ -142,7 +142,7 @@ steps:
     text: |
       In the same chat, press the sound waves at the right of the box and speak Spanish. Allow the microphone.
 
-      Free voice chats are limited, and you may need a free account. When you finish, close the ChatGPT tab.
+      Free voice chats are limited, and you may need a free account. When you finish, close ChatGPT.
     image:
       src: media/shared/chatgpt/lang-voice-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the text box is empty, and at its right the round button with sound waves is ringed. The microphone next to it is not.'
@@ -153,7 +153,7 @@ steps:
     text: |
       In the same chat, press the sound waves at the right of the box and speak Spanish. Allow the microphone.
 
-      Free voice chats are limited, and you may need a free account. When you finish, close the ChatGPT tab.
+      Free voice chats are limited, and you may need a free account. When you finish, close ChatGPT.
     image:
       src: media/shared/chatgpt/lang-voice-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. The text box is empty, and at its right the round button with sound waves is ringed. The microphone next to it is not.'

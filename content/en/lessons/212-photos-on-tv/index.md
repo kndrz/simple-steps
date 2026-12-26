@@ -31,7 +31,7 @@
 # Translating: take the button names from the same pages in your language.
 id: 212-photos-on-tv
 status: published
-translatedFrom: {lang: lt, source: "a444c970b780", practice: "03d751c5f7e1"}
+translatedFrom: {lang: lt, source: "a00b708d2c80", practice: "03d751c5f7e1"}
 unverified: "nobody went through the steps on a real phone and TV: the words come from Google's, Samsung's and Apple's help pages; not seen: where in the window the AirPlay line stands, what the code window looks like, and whether a TV's settings always show its name"
 order: 482
 group: device
@@ -67,7 +67,7 @@ steps:
   - title: Join the same Wi-Fi
     kind: do
     away: true
-    text: Turn on the TV. In its settings, find the name of the Wi-Fi network (1). In the phone's Wi-Fi settings, join the same network (2). On mobile data, the phone won't find the TV.
+    text: Put the phone on the same Wi-Fi as the TV. Turn on the TV and find the network's name in its settings (1). Choose it in the phone's Wi-Fi settings (2). On mobile data, the phone won't find the TV.
     image:
       src: media/shared/tv/cast-wifi.svg
       alt: "A TV and a phone. 1: in the TV's settings, the Wi-Fi line with a house sign is outlined. 2: in the phone's list of networks, the line with the same house sign is outlined."
@@ -96,6 +96,7 @@ steps:
   - title: Choose your TV
     kind: do
     away: true
+    sensitive: true
     text: In the list, press your own TV's name (1), not a neighbour's. If the TV shows a code, type it on the phone (2). If the TV asks for permission, choose “Allow” with the remote.
     image:
       src: media/shared/tv/cast-choose.svg
