@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 218 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys numerį pakeičia savo telefone (2–3 žingsniai).
+check:
+  - question: Kaimynas Petras pakeitė numerį. Jo senasis numeris jūsų telefone išsaugotas. Ką darote?
+    answers:
+      - text: Išsaugau naują kontaktą „Petras“.
+        why: Turėsite du „Petrus“ ir nežinosite, kuris numeris veikia. Geriau pakeiskite numerį esamame kontakte.
+      - text: Atidarau Petro kontaktą ir pakeičiu numerį.
+        right: true
+        why: Vardas liks, o skambinsite naujuoju numeriu.
+      - text: Nieko, senasis numeris dar veiks.
+        why: Senasis numeris gali išsijungti arba atitekti kitam žmogui.
+  - question: 'Iš nežinomo numerio: „Labas, čia dukra. Telefonas sudužo, rašau iš naujo numerio. Skubiai reikia pinigų.“ Ką darote?'
+    image:
+      src: media/shared/editcontact/unknown.svg
+      alt: Telefonas su žinutėmis iš numerio be vardo. Viršuje – numeris, žemiau – du pilki žinučių debesėliai.
+    answers:
+      - text: Pakeičiu dukros numerį kontakte ir pervedu pinigus.
+        why: Taip dirba sukčiai – pirma naujas numeris, paskui prašymas pinigų. Patikrinkite prieš mokėdami.
+      - text: Atsakau į žinutę ir paklausiu, ar tikrai čia ji.
+        why: Sukčius atsakys „taip“. Patikrinkite kitu keliu.
+      - text: Paskambinu dukrai senuoju numeriu.
+        right: true
+        why: Taip sužinosite, ar žinutę tikrai parašė ji. Neatsiliepia? Paklauskite artimųjų arba susitikite.
+  - question: Pakeitėte draugo numerį, paskambinote, o atsiliepė nepažįstamas žmogus. Kas greičiausiai nutiko?
+    answers:
+      - text: Telefonas sugedo.
+        why: Telefonas skambina, tik ne tuo numeriu. Patikrinkite skaitmenis.
+      - text: Draugas mane užblokavo.
+        why: Tada nebūtų atsiliepęs niekas. Atsiliepė kitas žmogus – vadinasi, numeris kitas.
+      - text: Įrašiau vieną skaitmenį neteisingai.
+        right: true
+        why: Atidarykite kontaktą, palyginkite skaitmenis su gautais ir pataisykite.
