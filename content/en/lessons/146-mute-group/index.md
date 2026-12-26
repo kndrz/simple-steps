@@ -7,10 +7,11 @@
 # (lesson 71's source); Messenger, turning group chat notifications on or off
 # (https://www.messenger.com/help/messenger-app/276605209445733). The path is the same in all three: the name at the
 # top, then the bell. Nobody saw the screens on a real phone, so the steps show signs.
+# WhatsApp: in a muted group, mentions (@) and replies to your message still notify (https://www.gsmarena.com/whatsapp_clarifies_how_muting_group_chats_works-news-65308.php).
 # Pictures: drawings without words, shared by every language (media/shared/chat/mute-*.svg).
 id: 146-mute-group
 status: published
-translatedFrom: {lang: lt, source: "3f9e88f07745", practice: "281dd1365233"}
+translatedFrom: {lang: lt, source: "b80a6d40e6ac", practice: "281dd1365233"}
 order: 386
 group: device
 reviewed: 2026-12-26
@@ -53,4 +54,4 @@ steps:
       alt: 'Two phones. 1, in a box with three choices, the last line is outlined. 2, in the list of chats, a crossed-out bell by the group is outlined.'
     tip: Want to hear the group again? In the same menu, press the bell once more.
 ---
-A muted group doesn’t disappear: read the messages when it suits you. For someone important, write to them separately too.
+A muted group doesn’t disappear: read the messages when it suits you. WhatsApp still lets you know when someone mentions you (@name) or replies to your message.

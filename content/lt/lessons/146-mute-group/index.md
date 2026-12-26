@@ -7,6 +7,7 @@
 # (71 pamokos šaltinis); „Messenger“ – grupės pranešimų įjungimas ir išjungimas
 # (https://www.messenger.com/help/messenger-app/276605209445733). Visose trijose kelias tas pats: pavadinimas viršuje,
 # tada varpelis. Lietuviškų žodžių tikrame telefone niekas nematė, todėl žingsniai rodo ženklus.
+# „WhatsApp“: nutildytoje grupėje paminėjimai (@) ir atsakymai į jūsų žinutę vis tiek praneša (https://www.gsmarena.com/whatsapp_clarifies_how_muting_group_chats_works-news-65308.php).
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/chat/mute-*.svg).
 id: 146-mute-group
 status: published
@@ -52,4 +53,4 @@ steps:
       alt: 'Du telefonai. 1 – lange su trimis pasirinkimais apibrėžta paskutinė eilutė. 2 – pokalbių sąraše prie grupės apibrėžtas perbrauktas varpelis.'
     tip: Norite vėl girdėti grupę? Tame pačiame meniu dar kartą paspauskite varpelį.
 ---
-Nutildyta grupė nedingsta: žinutes perskaitysite, kai patogu. Svarbiam žmogui grupėje parašykite ir atskirai.
+Nutildyta grupė nedingsta: žinutes perskaitysite, kai patogu. „WhatsApp“ vis tiek praneš, jei kas nors jus paminės (@vardas) ar atsakys į jūsų žinutę.
