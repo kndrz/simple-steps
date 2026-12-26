@@ -14,7 +14,7 @@ check:
     answers:
       - text: Forma nebuvo išsaugota prieš uždarant.
         right: true
-        why: Baigę paspauskite „Ctrl“ ir S („Mac“ – „Command“ ir S).
+        why: Baigę išsaugokite – kaip, rodo šios pamokos žingsnis jūsų kompiuteriui.
       - text: Kompiuteris pats ištrynė, ką parašėte.
         why: Ne. Įrašai lieka tik išsaugojus.
       - text: PDF failai visada būna tik skaitomi, jų pildyti negalima.

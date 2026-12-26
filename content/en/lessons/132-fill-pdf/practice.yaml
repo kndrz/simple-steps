@@ -14,7 +14,7 @@ check:
     answers:
       - text: The form wasn't saved before closing.
         right: true
-        why: When you're done, press Ctrl and S (Command and S on a Mac).
+        why: When you're done, save it, as this lesson's step for your computer shows.
       - text: The computer deleted what you typed by itself.
         why: No. Your entries stay only once you save.
       - text: PDF files are always read-only and can't be filled in.

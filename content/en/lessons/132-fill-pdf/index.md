@@ -4,8 +4,8 @@ status: published
 order: 372
 group: life
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "32e3b30f15dd", practice: "66b708dfb33e"}
-unverified: "No one has seen the Chromebook Gallery app's save key in this language on a real screen"
+translatedFrom: {lang: lt, source: "6de99e6a04f2", practice: "c97fd5f6cffd"}
+unverified: "No one has seen Edge's Save as key or the Chromebook Gallery app's save key in this language on a real screen"
 title: Fill in a PDF form on a computer
 summary: Got a form as a PDF? Fill it in right on the computer and save it; no printing needed.
 minutes: 3
@@ -18,7 +18,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Double-click the PDF and it opens.
   - Click a box and type. Tab takes you to the next box.
-  - "When you're done, save: Ctrl and S on Windows and Chromebook, Command and S on a Mac."
+  - When you're done, save it under a new name, so the empty form stays separate.
   - Open the file again and check that your entries stayed.
 steps:
   - title: Someone sent a form as a PDF
@@ -39,31 +39,32 @@ steps:
     image:
       src: media/shared/pdf/pdf-fill.svg
       alt: 'An open document with four light blue boxes. 1: the first box, with text and a blinking line, outlined.'
-    tip: Your downloaded PDF is in the Downloads folder. Lesson 53 shows how to find it.
+    tip: Your downloaded PDF is in the Downloads folder. Lesson 53 shows how to find it. Adobe Acrobat Reader installed? Then the PDF opens there; you fill it in the same way.
   - title: Save it
     kind: do
     only: [windows]
     away: true
-    text: At the top right, click the floppy disk sign (1) and pick a place. Or press Ctrl and S.
+    text: At the top right, click **Save as** (1), the floppy disk with a pencil. Pick a place and a new name.
     image:
       src: media/shared/pdf/pdf-save-windows.svg
-      alt: 'An open document. 1: the floppy disk sign at the top right outlined.'
-    tip: Save it under a new name, for example with your surname added, so the empty form stays separate.
+      alt: 'An open document. Two floppy disk signs at the top right, 1: the second one, with a pencil, outlined.'
+      marked: [Save as]
+    tip: Add your surname to the name, for example, so the empty form stays separate.
   - title: Save it
     kind: do
     only: [mac]
     away: true
-    text: At the top, click **File** (1), then **Save** (2). Or press Command and S.
+    text: At the top, click **File** (1), then **Export as PDF** (2). Type a new name and click “Save”.
     image:
       src: media/shared/pdf/pdf-save-mac.svg
       alt: 'The menu bar at the top, 1: its second item outlined. 2: one line of the menu that opened, outlined.'
-      marked: [File, Save]
-    tip: Save it under a new name, for example with your surname added, so the empty form stays separate.
+      marked: [File, Export as PDF]
+    tip: Add your surname to the name, for example, so the empty form stays separate.
   - title: Save it
     kind: do
     only: [chromebook]
     away: true
-    text: At the top right, click the blue save key (1). Or press Ctrl and S.
+    text: At the top right, click the blue save key (1).
     image:
       src: media/shared/pdf/pdf-save-chromebook.svg
       alt: 'An open document. 1: the blue key at the top right outlined.'

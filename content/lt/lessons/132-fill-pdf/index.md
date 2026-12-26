@@ -4,8 +4,9 @@
 # formą, o išsaugoti pamiršta. 129 pamoka (skenavimas) ir 131 pamoka (ZIP) – greta, siuntimas – 51 pamoka.
 # Faktai (skaityta 2026-12-26):
 # - „Windows“: PDF atsidaro „Microsoft Edge“; laukeliai pildomi spustelėjus, išsaugoma diskelio ženklu viršuje
-#   (https://www.microsoft.com/en-us/edge/learning-center/how-to-use-pdf-reader-in-microsoft-edge) arba „Ctrl“ ir S.
-# - „Mac“: PDF atsidaro „Preview“; File › Save (angliškai, kaip 107 pamokoje), arba „Command“ ir S.
+#   (https://www.microsoft.com/en-us/edge/learning-center/how-to-use-pdf-reader-in-microsoft-edge); jis įrašo ant viršaus,
+#   todėl mokome šalia esantį „Įrašyti kaip“ (diskelis su pieštuku).
+# - „Mac“: PDF atsidaro „Preview“; File › Save įrašo ant viršaus, todėl File › Export as PDF… (angliškai, kaip 107 pamokoje).
 # - „Chromebook“: PDF atsidaro programoje „Galerija“; „Save“ viršuje dešinėje
 #   (https://support.google.com/chromebook/answer/12453461). Lietuviško mygtuko žodžio nematėme – aprašomas.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/pdf/).
@@ -14,7 +15,7 @@ status: published
 order: 372
 group: life
 reviewed: 2026-12-26
-unverified: "„Chromebook“ programos „Galerija“ išsaugojimo mygtuko lietuviškai niekas nematė"
+unverified: "„Edge“ mygtuko „Įrašyti kaip“ ir „Chromebook“ programos „Galerija“ išsaugojimo mygtuko lietuviškai niekas nematė"
 title: Užpildykite PDF formą kompiuteryje
 summary: Gavote formą PDF? Užpildykite ją tiesiai kompiuteryje ir išsaugokite – spausdinti nereikia.
 minutes: 3
@@ -27,7 +28,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Dukart spustelėkite PDF – jis atsidarys.
   - Spustelėkite langelį ir rašykite. Į kitą langelį pereisite su „Tab“.
-  - Baigę išsaugokite – „Windows“ ir „Chromebook“ – „Ctrl“ ir S, „Mac“ – „Command“ ir S.
+  - Baigę išsaugokite nauju vardu – tuščia forma liks atskirai.
   - Atidarykite failą dar kartą ir patikrinkite, ar įrašai liko.
 steps:
   - title: Atsiuntė formą PDF
@@ -48,31 +49,32 @@ steps:
     image:
       src: media/shared/pdf/pdf-fill.svg
       alt: 'Atidarytas dokumentas su keturiais melsvais langeliais. 1 – apibrėžtas pirmasis langelis su tekstu ir mirksinčiu brūkšneliu.'
-    tip: Atsiųstą PDF rasite aplanke „Atsisiuntimai“ – 53 pamoka parodo, kaip.
+    tip: Atsiųstą PDF rasite aplanke „Atsisiuntimai“ – 53 pamoka parodo, kaip. Įdiegta „Adobe Acrobat Reader“? Tada PDF atsidarys joje – pildoma taip pat.
   - title: Išsaugokite
     kind: do
     only: [windows]
     away: true
-    text: Viršuje dešinėje spustelėkite diskelio ženklą (1) ir pasirinkite vietą. Arba paspauskite „Ctrl“ ir S.
+    text: Viršuje dešinėje spustelėkite **Įrašyti kaip** (1) – diskelį su pieštuku. Pasirinkite vietą ir naują vardą.
     image:
       src: media/shared/pdf/pdf-save-windows.svg
-      alt: 'Atidarytas dokumentas. 1 – viršuje dešinėje apibrėžtas diskelio ženklas.'
-    tip: Išsaugokite nauju vardu, pavyzdžiui, pridėję savo pavardę – tuščia forma liks atskirai.
+      alt: 'Atidarytas dokumentas. Viršuje dešinėje du diskelio ženklai, 1 – apibrėžtas antrasis, su pieštuku.'
+      marked: [Įrašyti kaip]
+    tip: Vardui pridėkite, pavyzdžiui, savo pavardę – tuščia forma liks atskirai.
   - title: Išsaugokite
     kind: do
     only: [mac]
     away: true
-    text: Viršuje spustelėkite **File** (1), tada **Save** (2). Arba paspauskite „Command“ ir S.
+    text: Viršuje spustelėkite **File** (1), tada **Export as PDF** (2). Įrašykite naują vardą ir spustelėkite „Save“.
     image:
       src: media/shared/pdf/pdf-save-mac.svg
       alt: 'Viršutinė meniu juosta, 1 – apibrėžta antra eilutės dalis. 2 – atsidariusiame meniu apibrėžta viena eilutė.'
-      marked: [File, Save]
-    tip: Išsaugokite nauju vardu, pavyzdžiui, pridėję savo pavardę – tuščia forma liks atskirai.
+      marked: [File, Export as PDF]
+    tip: Vardui pridėkite, pavyzdžiui, savo pavardę – tuščia forma liks atskirai.
   - title: Išsaugokite
     kind: do
     only: [chromebook]
     away: true
-    text: Viršuje dešinėje spustelėkite mėlyną išsaugojimo mygtuką (1). Arba paspauskite „Ctrl“ ir S.
+    text: Viršuje dešinėje spustelėkite mėlyną išsaugojimo mygtuką (1).
     image:
       src: media/shared/pdf/pdf-save-chromebook.svg
       alt: 'Atidarytas dokumentas. 1 – viršuje dešinėje apibrėžtas mėlynas mygtukas.'
