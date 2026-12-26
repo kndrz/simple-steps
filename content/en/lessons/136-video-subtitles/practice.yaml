@@ -1,0 +1,30 @@
+# Check yourself for lesson 136 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: On a bus, you want to watch a short video but have no earphones. What do you do?
+    answers:
+      - text: I turn on subtitles, sound off.
+        right: true
+        why: You'll understand without sound and bother no one.
+      - text: I play it out loud; the trip is short.
+        why: It bothers others. Turn on subtitles.
+      - text: I wait until I'm home and it's quiet.
+        why: No need. Subtitles work right now.
+  - question: A video is in Japanese, and so are its subtitles. How do you read them?
+    answers:
+      - text: I turn on auto-translate.
+        right: true
+        why: YouTube translates the subtitles into the language you pick.
+      - text: I photograph the screen and translate the photo.
+        why: Slow, and after every sentence. Turn on auto-translate.
+      - text: I look for another video in my language.
+        why: You might find one, but there's no need. Turn on auto-translate.
+  - question: You look for the subtitles sign, but it isn't there. Why?
+    answers:
+      - text: This video has no subtitles.
+        right: true
+        why: Not every video has them.
+      - text: You need to install a new app.
+        why: No need. This video simply has no subtitles.
+      - text: You must pay for a YouTube subscription.
+        why: No, subtitles are free. This video doesn't have any.
