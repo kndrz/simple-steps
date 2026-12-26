@@ -10,13 +10,14 @@
 #   Numeriai, kurių nėra adresatuose, siunčiami „Google“ patikrinti (tas pats puslapis) – viena eilutė pabaigoje.
 # - „Samsung“: „Telefonas › ⋮ › Nustatymai › Caller ID and spam protection › Block spam and scam calls“
 #   (https://www.samsung.com/us/support/answer/ANS00088083/, skaityta 2026-12-26; JAV puslapis, ne visuose modeliuose).
-#   Lietuviški „Samsung“ žodžiai neperskaityti, todėl tekste – kabutėse, ne paryškinti.
+#   Lietuviškų „Samsung“ puslapių su šiais žodžiais nerasta, todėl tekste – kabutėse, ne paryškinti.
 # - „iPhone“ („iOS 26“): „Settings › Apps › Phone › Screen Unknown Callers“: „Never“, „Ask Reason for Calling“,
 #   „Silence“ (https://support.apple.com/111106, skaityta 2026-12-26). Ten pat: išsaugoti adresatai visada
 #   prisiskambina; užsienyje (tarptinkliniame ryšyje) tikrinimas neveikia; paskambinus pagalbos numeriu jis išsijungia
-#   24 valandoms. Lietuviškas vadovas (https://support.apple.com/lt-lt/guide/iphone/iph37ef91d5e/ios, skaityta
-#   2026-12-26) rodo tik „FaceTime“ dvynį: „Nustatymai › Programos › FaceTime › Nutildyti nežinomus skambintojus“,
-#   „Filtras“, „Nežinomi skambintojai“. Todėl „Tikrinti nežinomus skambintojus“ ir „Nutildyti“ – neperskaityti.
+#   24 valandoms. Lietuviškas vadovas (https://support.apple.com/lt-lt/guide/iphone/iphe4b3f7823/ios, skaityta
+#   2026-12-26): „Nustatymai“ › „Programos“ › „Telefonas“, parinktys „Niekada“, „Klausti skambinimo priežasties“,
+#   „Nutildyti“ – be eilutės pavadinimo. Todėl „Tikrinti nežinomus skambintojus“ – neperskaitytas. „FaceTime“ dvynys
+#   (https://support.apple.com/lt-lt/guide/iphone/iph37ef91d5e/ios): „Nutildyti nežinomus skambintojus“, „Nežinomi skambintojai“.
 #   „Ask Reason for Calling“ gali kalbėti angliškai – nepatikrinta, todėl mokome „Nutildyti“, o vidurinė – tik patarime.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/spamcalls/*.svg).
 id: 192-filter-spam-calls
@@ -24,7 +25,7 @@ status: published
 order: 443
 group: safe
 reviewed: 2026-12-26
-unverified: "„iPhone“ eilutės „Tikrinti nežinomus skambintojus“, filtro „Nežinomi skambintojai“ ir parinkties „Nutildyti“ niekas nematė lietuviškame ekrane (vadove – tik „FaceTime“ „Nutildyti nežinomus skambintojus“); „Samsung“ lietuviški žodžiai neperskaityti"
+unverified: "„iPhone“ užrašo „Tikrinti nežinomus skambintojus“ ir filtro „Nežinomi skambintojai“ niekas nematė lietuviškame ekrane („Apple“ vadove – tik parinktys „Niekada“, „Klausti skambinimo priežasties“, „Nutildyti“, be pavadinimo); „Samsung“ eilučių „Skambintojo ID ir apsauga nuo šlamšto“, „Blokuoti šlamšto ir sukčių skambučius“ lietuviškai niekas neperskaitė"
 title: Tegul telefonas pats atsijoja šlamšto skambučius
 summary: Sukčiai kasdien skambina iš naujų numerių? Vienas jungiklis leidžia telefonui juos atsijoti už jus.
 minutes: 4
@@ -76,7 +77,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai**, slinkite žemyn iki **Programos** ir paspauskite **Telefonas** (1). Slinkite žemyn ir paspauskite **Tikrinti nežinomus skambintojus** (2).
+    text: Atidarykite **Nustatymai**, slinkite žemyn, paspauskite **Programos**, tada **Telefonas** (1). Slinkite žemyn ir paspauskite **Tikrinti nežinomus skambintojus** (2).
     image:
       src: media/shared/spamcalls/filter-open-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – programų sąraše apibrėžta eilutė su žaliu ragelio ženklu. 2 – kitame puslapyje apibrėžta atskira eilutė viduryje.'
@@ -92,6 +93,6 @@ steps:
       src: media/shared/spamcalls/filter-on-iphone.svg
       alt: 'Vienas „iPhone“ telefonas. Trys parinktys viena po kita. 1 – apibrėžta trečioji, šalia jos mėlyna varnelė.'
       marked: [Nutildyti]
-    tip: Vidurinė parinktis prieš suskambant paklausia skambinančiojo, kodėl jis skambina. Klausimą telefonas gali užduoti angliškai, todėl pirmiausia ją išbandykite.
+    tip: Vidurinė parinktis, „Klausti skambinimo priežasties“, prieš suskambant paklausia skambinančiojo, kodėl jis skambina. Klausimą telefonas gali užduoti angliškai, todėl pirmiausia ją išbandykite.
 ---
 Atsijoti skambučiai gali neskambėti ir nepranešti. Dažnai peržiūrėkite skambučių sąrašą ir balso paštą. „iPhone“: jų sąraše nėra? Viršuje dešinėje paspauskite filtro ženklą › „Nežinomi skambintojai“. Pamatėte registratūros numerį? Išsaugokite jį. Kad atpažintų šlamštą, „Google“ ir „Samsung“ patikrina numerius, kurių nėra jūsų adresatuose. Jūsų adresatai lieka telefone. Sukčius vis tiek prasprūdo? Padėkite ragelį ir užblokuokite jo numerį.

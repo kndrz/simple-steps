@@ -6,14 +6,16 @@
 # - „iPhone“ („iOS 27“): Nustatymai › „Prieinamumas“ › „Garsas ir vaizdas“ › „Blykstės naudojimas įspėjimams“;
 #   pasirinkimai „LED blykstė“, „Ekranas“, „Abu“; „Įjungti blykstę, kai atrakinta“, „Blykstė veikiant tyliuoju režimu“
 #   (https://support.apple.com/lt-lt/guide/iphone/iph79ced06b1/ios; en https://support.apple.com/guide/iphone/iph79ced06b1/ios).
-#   „iOS 26“ ir senesnėse – vienas jungiklis „LED Flash for Alerts“ (https://support.apple.com/111774); jo lietuviškas
-#   žodis neperskaitytas, todėl patarime rašoma „LED blykstė įspėjimams“.
+#   „iOS 18“ ir senesnėse – vienas jungiklis „LED blykstės naudojimas įspėjimams“ (meniu „Garsinis ir vaizdinis“,
+#   https://support.apple.com/lt-lt/guide/iphone/iph79ced06b1/18.0/ios/18.0).
 # - „Pixel“ / „Android 14“ ir naujesnė: Nustatymai › „Notifications“ › „Flash notifications“ (taip pat per
 #   „Accessibility“), „Camera flash“ ir (arba) „Screen flash“, „Preview“
-#   (https://support.google.com/accessibility/android/answer/14112710). Lietuviški žodžiai išversti, ne perskaityti.
+#   (https://support.google.com/accessibility/android/answer/14112710). Lietuviškai (?hl=lt, dalis išversta automatiškai):
+#   „Mirksėjimo pranešimai“, „Fotoaparato blykstė“, „Ekrano mirksėjimas“, „Peržiūrėti“.
 # - „Samsung“: Nustatymai › „Accessibility“ › „Advanced settings“ › „Flash notification“, „Camera flash notification“,
 #   „Screen flash notification“ (https://www.samsung.com/hk_en/support/mobile-devices/how-to-use-custom-flash-notifications-on-your-samsung-smartphone/).
-#   Lietuviški žodžiai išversti, ne perskaityti.
+#   Lietuviškai: „Prieiga neįgaliesiems“ › „Papildomi nustatymai“ (https://www.samsung.com/lt/support/apps-services/kaip-aktyvinti-bixby-vision-pritaikymo-neigaliesiems-rezima,
+#   2022); blykstės eilučių lietuviškai nerasta, jos išverstos.
 # - Spąstai: šviesa matoma tik telefonui gulint ekranu žemyn ar matomoje vietoje, kišenėje nieko nepamatysi; ne visi
 #   „Android“ turi fotoaparato blykstę; senesni „iPhone“ mirksi tik užrakinti. Naktį – 99 pamoka (netrukdymo režimas).
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/flashalert/*.svg).
@@ -22,7 +24,7 @@ status: published
 order: 449
 group: device
 reviewed: 2026-12-26
-unverified: "„Android“ ir „Samsung“ žodžiai („Blykstės pranešimai“, „Fotoaparato blykstė“, „Ekrano blykstė“, „Peržiūra“, „Pranešimas blykste“) išversti iš anglų kalbos; „iPhone“ žodžiai iš „Apple“ lietuviško vadovo, senesnės „iOS“ jungiklis „LED blykstės naudojimas įspėjimams“ – iš „iOS 18“ vadovo; tikrame telefone jų niekas nematė"
+unverified: "„Pixel“ žodžiai – iš „Google“ pagalbos lietuviškai (dalis jos išversta automatiškai), „iPhone“ – iš „Apple“ vadovo, „Samsung“ meniu – iš „Samsung“ pagalbos; tikrame ekrane jų niekas nematė, o „Samsung“ žodžių „Pranešimas blykste“, „Fotoaparato blykstės pranešimas“ ir „Ekrano blykstės pranešimas“ lietuviškai nerasta"
 title: Tegul telefonas skambant sumirksi šviesa
 summary: Dirbtuvėse, statybose ar prie garsaus televizoriaus skambučio negirdite? Tegul telefonas sumirksi lempute, ir skambutį pamatysite.
 minutes: 3
@@ -34,7 +36,7 @@ skills: {flash-alerts: Įjungti šviesos mirksėjimą skambučiams}
 platforms: [android, iphone]
 short:
   - Telefonas gali sumirksėti nugarėlės lempute (ta pačia, kuri šviečia kaip žibintuvėlis), kai kas nors skambina ar ateina žinutė.
-  - „Android“ telefone atidarykite **Nustatymai** › **Pranešimai** › **Blykstės pranešimai** ir įjunkite **Fotoaparato blykstė**.
+  - „Android“ telefone atidarykite **Nustatymai** › **Pranešimai** › **Mirksėjimo pranešimai** ir įjunkite **Fotoaparato blykstė**.
   - „iPhone“ telefone atidarykite **Nustatymai** › **Prieinamumas** › **Garsas ir vaizdas** › **Blykstės naudojimas įspėjimams** ir įjunkite.
   - Šviesą pamatysite, kai telefonas guli ekranu žemyn ar kitaip matomas. Kišenėje ji nepadės.
 steps:
@@ -49,23 +51,23 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite nustatymus – paspauskite krumpliaratį. Paspauskite **Pranešimai** (1), slinkite žemyn ir paspauskite **Blykstės pranešimai** (2).
+      Atidarykite nustatymus – paspauskite krumpliaratį. Paspauskite **Pranešimai** (1), slinkite žemyn ir paspauskite **Mirksėjimo pranešimai** (2).
 
-      „Samsung“: „Pritaikymas neįgaliesiems“ › „Išplėstiniai nustatymai“ › „Pranešimas blykste“.
+      „Samsung“: „Prieiga neįgaliesiems“ › „Papildomi nustatymai“ › „Pranešimas blykste“.
     image:
       src: media/shared/flashalert/flash-open-android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – kitame ekrane apibrėžta apatinė eilutė su žaibo ženklu.'
-      marked: [Pranešimai, Blykstės pranešimai]
-    tip: Eilutės nerandate? Nustatymų viršuje paspauskite paiešką ir įrašykite „blykst“. Senesniame „Android“ telefone (iki 14 versijos) šios funkcijos gali nebūti.
+      marked: [Pranešimai, Mirksėjimo pranešimai]
+    tip: Eilutės nerandate? Nustatymų viršuje paspauskite paiešką ir įrašykite „mirks“. Senesniame „Android“ telefone (iki 14 versijos) šios funkcijos gali nebūti.
   - title: Įjunkite šviesą
     kind: do
     only: [android]
     away: true
-    text: Įjunkite **Fotoaparato blykstė** (1) – mirksės nugarėlės lemputė. Norite, kad mirksėtų ir ekranas? Įjunkite **Ekrano blykstė** (2). Paspauskite **Peržiūra** (3) ir pažiūrėkite, kaip tai atrodo.
+    text: Įjunkite **Fotoaparato blykstė** (1) – mirksės nugarėlės lemputė. Norite, kad mirksėtų ir ekranas? Įjunkite **Ekrano mirksėjimas** (2). Paspauskite **Peržiūrėti** (3) ir pažiūrėkite, kaip tai atrodo.
     image:
       src: media/shared/flashalert/flash-on-android.svg
       alt: 'Telefonas su dviem jungikliais po žaibo ženklu. 1 – apibrėžtas viršutinis įjungtas jungiklis. 2 – apatinis įjungtas jungiklis. 3 – žalias mygtukas apačioje.'
-      marked: [Fotoaparato blykstė, Ekrano blykstė, Peržiūra]
+      marked: [Fotoaparato blykstė, Ekrano mirksėjimas, Peržiūrėti]
     tip: „Samsung“ telefone jungikliai vadinasi „Fotoaparato blykstės pranešimas“ ir „Ekrano blykstės pranešimas“. Telefonas be fotoaparato blykstės? Rinkitės ekraną.
   - title: Raskite blykstės nustatymą
     kind: do
@@ -76,6 +78,7 @@ steps:
       src: media/shared/flashalert/flash-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su žmogaus apskritime ženklu. 2 – kitame ekrane apibrėžta eilutė su garsiakalbio ženklu.'
       marked: [Prieinamumas, Garsas ir vaizdas]
+    tip: Senesnėje „iOS“ ši eilutė vadinasi „Garsinis ir vaizdinis“.
   - title: Įjunkite šviesą
     kind: do
     only: [iphone]

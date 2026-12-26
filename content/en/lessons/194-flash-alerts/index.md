@@ -5,7 +5,7 @@
 # Sources (read 2026-12-26):
 # - iPhone (iOS 27): Settings › Accessibility › Audio & Visual › Flash for Alerts; choices LED Flash, Screen, Both;
 #   Flash While Unlocked, Flash in Silent Mode (https://support.apple.com/guide/iphone/iph79ced06b1/ios).
-#   iOS 26 and older show one switch, LED Flash for Alerts (https://support.apple.com/111774).
+#   iOS 18 and older show one switch, LED Flash for Alerts, under Audio/Visual (https://support.apple.com/111774).
 # - Pixel / Android 14 and later: Settings › Notifications › Flash notifications (also under Accessibility), Camera
 #   flash and/or Screen flash, Preview (https://support.google.com/accessibility/android/answer/14112710).
 # - Samsung: Settings › Accessibility › Advanced settings › Flash notification, Camera flash notification, Screen
@@ -17,7 +17,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/flashalert/*.svg).
 id: 194-flash-alerts
 status: published
-translatedFrom: {lang: lt, source: "639061902676", practice: "ddeebbf4ef67"}
+translatedFrom: {lang: lt, source: "8b9562ef56e8", practice: "ddeebbf4ef67"}
 order: 449
 group: device
 reviewed: 2026-12-26
@@ -75,6 +75,7 @@ steps:
       src: media/shared/flashalert/flash-open-iphone.svg
       alt: 'Two iPhone screens. 1: in the settings list, the line with a person in a circle is ringed. 2: on the next screen, the line with a loudspeaker is ringed.'
       marked: [Accessibility, Audio & Visual]
+    tip: On older iOS this line is called “Audio/Visual”.
   - title: Turn on the light
     kind: do
     only: [iphone]

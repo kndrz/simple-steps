@@ -23,7 +23,7 @@ status: published
 order: 443
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "4c19fce97625", practice: "8b3de27a6204"}
+translatedFrom: {lang: lt, source: "b823c75e0655", practice: "8b3de27a6204"}
 title: Let the phone filter spam calls for you
 summary: Scammers call from a new number every day? One switch lets the phone filter them out for you.
 minutes: 4
@@ -75,7 +75,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Open **Settings**, scroll down to **Apps** and press **Phone** (1). Scroll down and press **Screen Unknown Callers** (2).
+    text: Open **Settings**, scroll down, press **Apps**, then **Phone** (1). Scroll down and press **Screen Unknown Callers** (2).
     image:
       src: media/shared/spamcalls/filter-open-iphone.svg
       alt: 'Two iPhones. 1: in the list of apps, the line with a green phone sign is outlined. 2: on the next page, a separate line in the middle is outlined.'
@@ -91,6 +91,6 @@ steps:
       src: media/shared/spamcalls/filter-on-iphone.svg
       alt: 'One iPhone. Three choices, one under the other. 1: the third is outlined, with a blue tick beside it.'
       marked: [Silence]
-    tip: The middle choice asks the caller why they are calling before the phone rings. It may not speak your callers' language, so try it first.
+    tip: The middle choice, “Ask Reason for Calling”, asks the caller why they are calling before the phone rings. It may not speak your callers' language, so try it first.
 ---
 Filtered calls may not ring or notify you. Look at your calls list and voicemail often. On an iPhone, not in the list? At the top right, press the filter sign › Unknown Callers. See the clinic's number? Save it. To spot spam, Google and Samsung check numbers that aren't in your contacts. Your contacts stay on the phone. A scammer still got through? Hang up and block that number.

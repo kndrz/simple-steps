@@ -8,11 +8,12 @@
 #   „Nustatymai“ › „Pranešimai“ › „Rodyti peržiūras“ › „Visada“ / „Kai atrakinta“ / „Niekada“.
 #   Peržiūros ir Face ID: https://support.apple.com/108781 (savininkui, pažiūrėjus į ekraną, tekstas parodomas).
 # - „Pixel“ („Android 16“, https://support.google.com/pixelphone/answer/16520562): Nustatymai › „Notifications“ ›
-#   „Notifications on lock screen“ › išjungti „Show sensitive content“. Lietuviški žodžiai („Pranešimai užrakinimo
-#   ekrane“, „Rodyti neskelbtiną turinį“) tikrame ekrane neperskaityti.
-# - „Samsung“ („One UI 7“, https://www.samsung.com/ae/support/mobile-devices/where-can-i-find-the-lock-screen-notification-settings-in-one-ui-7/):
-#   Nustatymai › „Notifications“ › „Lock screen notifications“, „Hide content“ (pastarasis – iš bendruomenės
-#   temų). Lietuviški žodžiai neperskaityti.
+#   „Notifications on lock screen“ › išjungti „Show sensitive content“. Lietuviškai (?hl=lt): „Pranešimai užrakinimo
+#   ekrane“; jungiklis žingsniuose – „Rodyti visuomenę jaudinantį turinį“, to paties puslapio antraštėje – „Rodyti
+#   neskelbtiną turinį“. Tikrame ekrane neperskaityta.
+# - „Samsung“ („One UI 8“, https://www.samsung.com/lt/support/mobile-devices/how-to-use-updated-notification-settings-in-samsung-one-ui-8/,
+#   2025-08-12): „Nustatymai“ › „Pranešimai“ › „Slėpti turinį, kai užrakinta“ › „Rodyti visada“ / „Slėpti, kai užrakinta“.
+#   Senesnėje „One UI“ žodžiai gali skirtis. Tikrame ekrane neperskaityta.
 # - „Android 16“ pats slepia vienkartinius kodus tik „rizikingais“ atvejais (be „Wi-Fi“, seniai atrakintas):
 #   https://www.androidauthority.com/android-16-sensitive-notifications-lock-screen-3501564 – tai ne pakaitalas.
 # - Be ekrano užrakto (49 pamoka) nustatymas nieko neslepia.
@@ -22,7 +23,7 @@ status: published
 order: 440
 group: safe
 reviewed: 2026-12-26
-unverified: "„Pixel“ žodžių „Pranešimai užrakinimo ekrane“, „Rodyti neskelbtiną turinį“ ir „Samsung“ žodžių „Užrakinimo ekrano pranešimai“, „Slėpti turinį“ niekas nematė tikrame ekrane"
+unverified: "„Pixel“ jungiklio, kuris pagalboje vadinamas ir „Rodyti visuomenę jaudinantį turinį“, ir „Rodyti neskelbtiną turinį“, bei „Samsung“ („One UI 8“) žodžių „Slėpti turinį, kai užrakinta“, „Slėpti, kai užrakinta“ niekas nematė tikrame ekrane"
 title: Paslėpkite žinutes ir kodus užrakintame ekrane
 summary: Banko kodas ar gydytojo žinutė matosi ant užrakinto telefono? Vienas nustatymas paslepia tekstą, kol telefono neatrakinsite.
 minutes: 3
@@ -34,7 +35,7 @@ uses: [screen-lock]
 platforms: [android, iphone]
 short:
   - Užrakintas telefonas rodo naujų žinučių tekstą ir kodus kiekvienam, kas pažvelgia į ekraną.
-  - „Android“ telefone atidarykite **Nustatymai** › **Pranešimai** › **Pranešimai užrakinimo ekrane** ir išjunkite **Rodyti neskelbtiną turinį**. „Samsung“ telefone – „Užrakinimo ekrano pranešimai“ ir „Slėpti turinį“.
+  - „Android“ telefone atidarykite **Nustatymai** › **Pranešimai** › **Pranešimai užrakinimo ekrane** ir išjunkite **Rodyti visuomenę jaudinantį turinį**. „Samsung“ telefone – „Slėpti turinį, kai užrakinta“ ir „Slėpti, kai užrakinta“.
   - „iPhone“ telefone atidarykite **Nustatymai** › **Pranešimai** › **Rodyti peržiūras** ir pasirinkite **Kai atrakinta**.
   - Pranešimai ateis kaip ateidavo, tik tekstą pamatysite atrakinę telefoną.
 steps:
@@ -51,24 +52,24 @@ steps:
     text: |
       Atidarykite nustatymus – paspauskite krumpliaratį. Paspauskite **Pranešimai** (1). Slinkite žemyn ir paspauskite **Pranešimai užrakinimo ekrane** (2).
 
-      „Samsung“ telefone ši eilutė vadinasi „Užrakinimo ekrano pranešimai“.
+      „Samsung“ telefone ši eilutė vadinasi „Slėpti turinį, kai užrakinta“.
     image:
       src: media/shared/lockprev/lockprev-open-android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – kitame ekrane, žemesnėje skiltyje, apibrėžta pirmoji eilutė.'
       marked: [Pranešimai, Pranešimai užrakinimo ekrane]
-    tip: Krumpliaračio pradžios ekrane nėra? Perbraukite aukštyn – jis bus visų programėlių sąraše. Neradote? Nustatymų paieškoje įrašykite „užrakinimo“.
+    tip: Krumpliaračio pradžios ekrane nėra? Perbraukite aukštyn – jis bus visų programėlių sąraše. Neradote? Nustatymų paieškoje įrašykite „užrakin“.
   - title: Paslėpkite tekstą
     kind: do
     only: [android]
     away: true
     text: |
-      Išjunkite **Rodyti neskelbtiną turinį** (1). Jungiklis pasislinks į kairę ir taps pilkas.
+      Išjunkite **Rodyti visuomenę jaudinantį turinį** (1). Jungiklis pasislinks į kairę ir taps pilkas.
 
-      „Samsung“ telefone vietoj to įjunkite „Slėpti turinį“.
+      „Samsung“ telefone vietoj to pasirinkite „Slėpti, kai užrakinta“.
     image:
       src: media/shared/lockprev/lockprev-off-android.svg
       alt: 'Telefono ekranas. Viršuje trys pasirinkimai, žemiau eilutė su jungikliu. 1 – apibrėžtas jungiklis, jis dar įjungtas, žalias.'
-      marked: [Rodyti neskelbtiną turinį]
+      marked: [Rodyti visuomenę jaudinantį turinį]
   - title: Atidarykite peržiūrų nustatymą
     kind: do
     only: [iphone]

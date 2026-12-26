@@ -8,8 +8,8 @@
 #   Always / When Unlocked / Never. Previews and Face ID: https://support.apple.com/108781 (the owner sees the text at a glance).
 # - Pixel (Android 16, https://support.google.com/pixelphone/answer/16520562): Settings > Notifications >
 #   Notifications on lock screen > turn off Show sensitive content.
-# - Samsung (One UI 7, https://www.samsung.com/ae/support/mobile-devices/where-can-i-find-the-lock-screen-notification-settings-in-one-ui-7/):
-#   Settings > Notifications > Lock screen notifications; "Hide content" comes from community threads, not an official page.
+# - Samsung (One UI 8, https://www.samsung.com/uk/support/mobile-devices/how-to-use-updated-notification-settings-in-samsung-one-ui-8/):
+#   Settings > Notifications > Hide content while locked > Show always / Hide when locked. Older One UI may differ.
 # - Android 16 hides one-time codes by itself only in "higher risk" cases (no Wi-Fi, not unlocked lately):
 #   https://www.androidauthority.com/android-16-sensitive-notifications-lock-screen-3501564. Not a replacement.
 # - Without a screen lock this setting hides nothing.
@@ -21,8 +21,8 @@ status: published
 order: 440
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "9128a2d723d5", practice: "9c58e746ca37"}
-unverified: "Samsung's words Lock screen notifications and Hide content come from a help page and community threads; nobody saw them on a real screen"
+translatedFrom: {lang: lt, source: "e311f225f814", practice: "9c58e746ca37"}
+unverified: "Samsung's words Hide content while locked and Hide when locked (One UI 8) come from a help page; nobody saw them on a real screen"
 title: Hide your messages and codes on the lock screen
 summary: A bank code or a doctor's message shows on your locked phone? One setting hides the text until you unlock it.
 minutes: 3
@@ -34,7 +34,7 @@ uses: [screen-lock]
 platforms: [android, iphone]
 short:
   - A locked phone shows the text of new messages and codes to anyone who looks at the screen.
-  - "On Android, open **Settings** › **Notifications** › **Notifications on lock screen** and turn off **Show sensitive content**. On a Samsung: “Lock screen notifications” and “Hide content”."
+  - "On Android, open **Settings** › **Notifications** › **Notifications on lock screen** and turn off **Show sensitive content**. On a Samsung: “Hide content while locked” and “Hide when locked”."
   - "On an iPhone, open **Settings** › **Notifications** › **Show Previews** and choose **When Unlocked**."
   - Notifications still come as before; you see the text once you unlock the phone.
 steps:
@@ -51,12 +51,12 @@ steps:
     text: |
       Open Settings; press the gear. Press **Notifications** (1). Scroll down and press **Notifications on lock screen** (2).
 
-      On a Samsung, this line is called “Lock screen notifications”.
+      On a Samsung, this line is called “Hide content while locked”.
     image:
       src: media/shared/lockprev/lockprev-open-android.svg
       alt: 'Two phones. 1: in the settings list, the line with a bell is ringed. 2: on the next screen, the first line of the lower section is ringed.'
       marked: [Notifications, Notifications on lock screen]
-    tip: No gear on the Home screen? Swipe up; it's in the list of all apps. Can't find it? Type “lock screen” in the search box of Settings.
+    tip: No gear on the Home screen? Swipe up; it's in the list of all apps. Can't find it? Type “lock” in the search box of Settings.
   - title: Hide the text
     kind: do
     only: [android]
@@ -64,7 +64,7 @@ steps:
     text: |
       Turn off **Show sensitive content** (1). The switch slides to the left and turns grey.
 
-      On a Samsung, turn on “Hide content” instead.
+      On a Samsung, choose “Hide when locked” instead.
     image:
       src: media/shared/lockprev/lockprev-off-android.svg
       alt: 'A phone screen. Three choices at the top, below them a line with a switch. 1: the switch is ringed; it is still on and green.'

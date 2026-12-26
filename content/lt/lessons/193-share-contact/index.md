@@ -14,6 +14,7 @@
 #   tikrame ekrane nematytas.
 # - „Samsung“ (https://www.samsung.com/us/support/answer/ANS00080368): kontaktas › „Share“ (apačioje) ›
 #   „vCard file (VCF)“ arba „Text“ › „Done“. „Text“ (tekstas) atsidaro ir sename telefone; lietuviški žodžiai nematyti.
+#   Programėlė lietuviškai – „Adresatai“ (https://www.samsung.com/lt/support/mobile-devices/kaip-sukurti-adresatu-atsargine-kopija-ir-atkurti-adresatus-samsung-ismaniajame-telefone/).
 # - Mandagumas: svetimą numerį perduoti tik paklausus to žmogaus; kortelėje gali būti adresas ir gimtadienis,
 #   todėl siunčiamas tik numeris.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/contacts/share-*.svg).
@@ -22,7 +23,7 @@ status: published
 order: 446
 group: talk
 reviewed: 2026-12-26
-unverified: "„Bendrinti adresatą“ („iPhone“) ir „Bendrinti kontaktą“ („Google“ kontaktai) – iš pagalbos lietuviškai, tikrame telefone nematyti; „Samsung“ „Bendrinti“ ir „Tekstas“ lietuviškai niekas nematė"
+unverified: "„iPhone“ žodžiai („Bendrinti adresatą“, „Atlikta“, „Žinutės“), „Google“ kontaktų „Bendrinti kontaktą“ ir „Samsung“ programėlė „Adresatai“ – iš pagalbos lietuviškai, tikrame telefone nematyti; „Samsung“ mygtukų „Bendrinti“ ir „Tekstas“ lietuviškai niekas nematė"
 title: Nusiųskite numerį iš savo kontaktų
 summary: Prašo meistro ar gydytojo numerio? Nusiųskite jį kaip kontaktą – be skaičių diktavimo ir be klaidų.
 minutes: 3
@@ -51,7 +52,7 @@ steps:
     away: true
     sensitive: true
     text: |
-      Atidarykite programėlę „Kontaktai“ arba „Telefonas“ ir jos kontaktų sąrašą. Paspauskite žmogų, kurio numerį siųsite (1), tada tris taškus viršuje dešinėje (2).
+      Atidarykite programėlę „Kontaktai“ („Samsung“ telefone – „Adresatai“) arba „Telefonas“ ir jos kontaktų sąrašą. Paspauskite žmogų, kurio numerį siųsite (1), tada tris taškus viršuje dešinėje (2).
 
       „Samsung“ telefone trijų taškų nereikia – „Bendrinti“ yra ekrano apačioje.
     image:
