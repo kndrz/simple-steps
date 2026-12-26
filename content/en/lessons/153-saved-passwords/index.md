@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/passwords/pw-*.svg).
 id: 153-saved-passwords
 status: published
-translatedFrom: {lang: lt, source: "04fdf9fe96a9", practice: "821436bbaec3"}
+translatedFrom: {lang: lt, source: "413d2f8f11d4", practice: "821436bbaec3"}
 order: 393
 group: device
 reviewed: 2026-12-26
@@ -35,7 +35,7 @@ steps:
       Your phone keeps the passwords you typed on websites and in apps. Only you can see them, once you confirm it’s you.
     compare:
       - text: Look at it and type it on another computer
-        why: Fine. On someone else’s device, press “No” when it offers to save the password, and sign out when you’re done.
+        why: Fine. If someone else’s device offers to save the password, say no (for example “Never”), and sign out when you’re done.
         good: true
       - text: Read it out to a caller from “the bank”
         why: No. A real bank never asks for a password; it’s a scam.

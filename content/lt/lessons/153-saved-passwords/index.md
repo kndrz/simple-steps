@@ -34,7 +34,7 @@ steps:
       Telefonas saugo slaptažodžius, kuriuos įrašėte svetainėse ir programėlėse. Pažiūrėti juos galite tik jūs, kai patvirtinate, kad tai jūs.
     compare:
       - text: Pažiūrėti ir įrašyti kitame kompiuteryje
-        why: Tinka. Svetimame įrenginyje paklaus „Išsaugoti slaptažodį?“ – spauskite „Ne“, o baigę atsijunkite.
+        why: Tinka. Jei svetimas įrenginys siūlo išsaugoti slaptažodį, nesutikite (pvz., „Niekada“), o baigę atsijunkite.
         good: true
       - text: Perskaityti skambinančiam „banko darbuotojui“
         why: Ne. Tikras bankas slaptažodžio niekada neklausia – tai sukčiai.
@@ -47,7 +47,7 @@ steps:
     image:
       src: media/shared/passwords/pw-android-find.svg
       alt: 'Du telefonai. 1 – Nustatymų viršuje apibrėžtas paieškos laukelis. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su rakto ženklu.'
-    tip: „Samsung“ telefone slaptažodžiai gali būti ir „Samsung Pass“ – įrašykite paieškoje „Samsung Pass“. Nerandate tvarkyklės? Nustatymai, „Google“, „Automatinis pildymas“. Arba naršyklėje atidarykite [passwords.google.com](https://passwords.google.com) ir prisijunkite.
+    tip: „Samsung“ telefone slaptažodžiai gali būti ir „Samsung Pass“ programoje – paieškoje įrašykite „Samsung Pass“. Nerandate tvarkyklės? Nustatymai, „Google“, „Automatinis pildymas“. Arba naršyklėje atidarykite [passwords.google.com](https://passwords.google.com) ir prisijunkite.
   - title: Parodykite slaptažodį
     kind: do
     only: [android]
@@ -80,4 +80,4 @@ steps:
     tip: Įrašę slaptažodį kitame įrenginyje, uždarykite programėlę.
     warning: Pirma įsitikinkite, kad niekas nemato jūsų ekrano.
 ---
-Slaptažodžio nėra sąraše? „Samsung“ telefone pažiūrėkite ir „Samsung Pass“. Nėra ir ten – sukurkite naują, kaip pamokoje „Pamiršote slaptažodį? Susikurkite naują“.
+Slaptažodžio nėra sąraše? „Samsung“ telefone patikrinkite ir „Samsung Pass“. Nėra ir ten – sukurkite naują, kaip pamokoje „Pamiršote slaptažodį? Susikurkite naują“.
