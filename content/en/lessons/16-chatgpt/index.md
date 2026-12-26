@@ -70,7 +70,7 @@ steps:
         why: Tomorrow this chat is gone.
         good: false
       - text: With an account
-        why: Your chats stay, you can go on.
+        why: Your chats stay, so you can go on.
         good: true
   - title: Log in with Google
     kind: do
@@ -89,7 +89,7 @@ steps:
     text: |
       In the box, press the microphone (1) and say your question. For example: “How do I bake an apple pie without sugar?”
 
-      Press the square (2), fix a wrong word, then the send arrow.
+      Press the square (2), fix a wrong word, then press the send arrow.
     image:
       src: media/shared/chatgpt/voice.svg
       alt: Two ChatGPT text fields. In the top one, 1 marks the microphone. In the bottom one, a wavy line shows as you speak; 2 marks the round button with a square, not the blue arrow beside it.
@@ -105,7 +105,7 @@ steps:
       src: media/shared/chatgpt/history.svg
       alt: Left, a computer. 2 marks a chat in the list on the left, 3 a follow-up typed in the box, not sent, 4 the round button with the arrow. Right, a phone; 1 marks the two lines at the top left.
       marked: [two lines, arrow]
-    tip: On a computer, the list is on the left at once. No need to repeat the question, AI remembers the chat.
+    tip: 'On a computer, the list is on the left at once. You don''t need to repeat the question: AI remembers the chat.'
 ---
 Everything here is free. ChatGPT also sells paid plans: you do not need one.
 

@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 127 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Rašote laišką draugui ir reikia @ jo adrese. Ką spaudžiate?
+    answers:
+      - text: Laikau „Shift“ ir spaudžiu 2.
+        right: true
+        why: Taip rašomas viršutinis klavišo 2 ženklas.
+      - text: Ieškau atskiro klavišo su vien tik @.
+        why: Tokio nėra. @ – ant klavišo 2, viršuje.
+      - text: Rašau žodį „eta“ vietoj ženklo.
+        why: Adresas su žodžiu neveiks. Laikykite „Shift“ ir paspauskite 2.
+  - question: Paspaudėte „Shift“ ir 2, o atsirado Č. Kodėl?
+    answers:
+      - text: Klaviatūra lietuviška.
+        right: true
+        why: Tada skaičių eilė rašo raides. Laikykite ir dešinįjį „Alt“.
+      - text: Klavišas 2 sugedo ir jį reikia keisti.
+        why: Ne. Klaviatūra rašo lietuviškai, laikykite ir dešinįjį „Alt“.
+      - text: Kompiuteriui reikia naujų atnaujinimų.
+        why: Nereikia. Tai tik lietuviška klaviatūra.
+  - question: Reikia ženklo #, nupiešto ant klavišo 3 viršuje. Kaip jį parašote?
+    answers:
+      - text: Laikau „Shift“ ir spaudžiu 3.
+        right: true
+        why: Taip pat kaip @ – viršutinis ženklas rašomas su „Shift“ (lietuviškoje klaviatūroje – dar ir dešinysis „Alt“).
+      - text: Spaudžiu 3 du kartus iš eilės.
+        why: Atsiras 33. Laikykite „Shift“ ir paspauskite 3.
+      - text: Spaudžiu 3 ir laikau, kol atsiras ženklas.
+        why: Atsiras daug trejetų. Laikykite „Shift“ ir paspauskite 3.

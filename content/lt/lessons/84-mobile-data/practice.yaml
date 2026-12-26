@@ -17,7 +17,7 @@ check:
         why: „Wi-Fi“ paprastai plano nenaudoja, tad duomenų liks kitiems dalykams.
       - text: Ištrinu visas nuotraukas.
         why: Nuotraukos telefone duomenų nenaudoja. Žiūrėkite vaizdo įrašus per „Wi-Fi“.
-      - text: Perkraunu telefoną.
+      - text: Paleidžiu telefoną iš naujo.
         why: Tai duomenų nesugrąžins. Žiūrėkite vaizdo įrašus per „Wi-Fi“.
   - question: Namie esate prisijungę prie „Wi-Fi“. Ar žiūrėdami filmą naudojate plano duomenis?
     answers:

@@ -7,7 +7,7 @@ check:
       - text: I save the number with a name.
         right: true
         why: In a week you find it by its name in seconds.
-      - text: Nothing, in a week I will look in the calls list.
+      - text: Nothing. In a week I will look in the calls list.
         why: In a week many other calls land there. The number is hard to tell apart.
       - text: I memorise the number.
         why: A long string of digits is easy to forget. Save it on the phone.

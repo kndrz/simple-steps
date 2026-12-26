@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 77 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame telefone.
+check:
+  - question: Atėjo ilgas laiškas iš savivaldybės, o akys vakare pavargusios. Ką darote?
+    answers:
+      - text: Paleidžiu garsinį skaitymą ir klausausi.
+        right: true
+        why: Telefonas perskaitys laišką, o jūs ilsėsite akis.
+      - text: Atidedu laišką savaitei.
+        why: Laiške gali būti terminas. Paklausykite jo dabar.
+      - text: Padidinu ekrano šviesumą iki galo.
+        why: Ryškus ekranas akis vargina dar labiau. Paleiskite garsinį skaitymą.
+  - question: Telefonas skaito per greitai, nespėjate suprasti. Ką darote?
+    answers:
+      - text: Klausausi kelis kartus iš eilės.
+        why: Galima, bet paprasčiau sulėtinti. Grotuve paspauskite greičio mygtuką.
+      - text: Paspaudžiu greičio mygtuką.
+        right: true
+        why: Kiekvienas paspaudimas pakeičia greitį. Pasirinkite patogų.
+      - text: Išjungiu skaitymą visai.
+        why: Nereikia atsisakyti. Sulėtinkite skaitymą grotuve.
+  - question: Autobuse norite paklausyti laiško iš banko. Ką darote?
+    answers:
+      - text: Paleidžiu garsiai – niekas neklauso.
+        why: Šalia sėdintys išgirs viską. Prijunkite ausines arba palaukite, kol grįšite namo.
+      - text: Prijungiu ausines ir tada paleidžiu.
+        right: true
+        why: Ausinėse laišką girdėsite tik jūs.
+      - text: Paleidžiu, bet tyliau.
+        why: Šalia sėdintys vis tiek gali išgirsti. Geriau ausinės.

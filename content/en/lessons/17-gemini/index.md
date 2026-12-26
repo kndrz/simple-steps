@@ -46,11 +46,11 @@ explain:
   lines:
     - Gemini is one of the four counters. This one is Google's.
     - Gmail or an Android phone? Then you are already a customer here.
-    - Staff read some of the talks. Say nothing a stranger should not hear.
+    - Staff read some of the chats. Say nothing a stranger should not hear.
 steps:
   - title: See what Gemini answers
     kind: read
-    text: Here is what Gemini answered to a simple question.
+    text: Here is Gemini's answer to a simple question.
     example:
       app: Gemini
       turns:
@@ -85,7 +85,7 @@ steps:
       alt: The Gemini page with a question typed in the field at the bottom. An arrow points at the round button with an arrow at the right end of the field, which is circled.
       credit: Gemini is a trademark of Google LLC.
       marked: [arrow]
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). The answer is too long? Write “Shorter”. Check an important date elsewhere too.'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then press Ctrl and V (on a Mac, Cmd and V). The answer is too long? Write “Shorter”. Check an important date elsewhere too.'
   - title: Now your question
     kind: do
     text: |

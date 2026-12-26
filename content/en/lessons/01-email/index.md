@@ -116,6 +116,6 @@ steps:
       src: media/shared/email/terms-agree.svg
       alt: Two pages with an arrow between them. First, a page with one empty field. 1 is the light button on the left. Then a long page of text, scrolled to its end. 2 is the dark button at the bottom.
       marked: [Skip, I agree]
-    tip: 'On a computer you may see a QR code instead: point your phone''s camera at it and do what the phone shows. On a phone, read the code in the notification, without opening the message. Asked to choose personalisation? Either is fine, you can change it later.'
+    tip: 'On a computer you may see a QR code instead: point your phone''s camera at it and do what the phone shows. On a phone, read the code in the notification, without opening the message. Asked to choose personalisation? Either is fine: you can change it later.'
 ---
 A phone or a computer both work. Next time, you open Gmail with the same address and password.

@@ -2,7 +2,7 @@
 # to judge. Translating: translate the words, keep the order of the answers and right:.
 # No "Try it" screen: the learner finds the way on their own phone (steps 2 to 4).
 check:
-  - question: You will walk to the pharmacy. The app shows 6 minutes by car. What do you do?
+  - question: You want to walk to the pharmacy. The app shows 6 minutes by car. What do you do?
     answers:
       - text: I choose the walking person sign.
         right: true
@@ -19,7 +19,7 @@ check:
         right: true
         why: That way the phone knows where you are and guides you step by step.
       - text: I press anything to make it go away.
-        why: Better read it. Choose “while I use the app”, then the phone knows where you are.
+        why: 'Better read it. Choose “While using the app”: then the phone knows where you are.'
   - question: 'The bar at the top says: “In 200 m, turn right”. You turned the wrong way. What happens?'
     answers:
       - text: The app finds a new way.
