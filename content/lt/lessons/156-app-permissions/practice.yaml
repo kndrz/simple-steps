@@ -19,12 +19,12 @@ check:
         why: To nereikia. Užtenka leisti naudojant programą.
       - text: Niekada – vieta yra paslaptis.
         why: Tada žemėlapis neparodys, kur esate. Leiskite naudojant programą.
-  - question: Išjungėte leidimą, o programėlei jo vėliau prireikė. Kas nutiks?
+  - question: Išjungėte leidimą, o programėlei jo vėliau prireikė. Ką darote?
     answers:
-      - text: Programėlė sugadins telefoną.
-        why: Ne. Ji tiesiog negalės naudoti to, ko neleidote.
-      - text: Ji paklaus dar kartą.
+      - text: Laukiu, kol ji paklaus dar kartą.
+        why: Gali ir nebepaklausti. Įjunkite leidimą patys.
+      - text: Įjungiu jį nustatymuose.
         right: true
-        why: Tada nuspręsite iš naujo.
-      - text: Telefonas ją ištrins.
-        why: Ne. Programėlė liks, tik be to leidimo.
+        why: Tame pačiame sąraše vėl įjunkite jungiklį arba pasirinkite „Leisti“.
+      - text: Ištrinu ją ir įdiegiu iš naujo.
+        why: Nereikia. Užtenka įjungti leidimą nustatymuose.

@@ -19,12 +19,12 @@ check:
         why: No need. While using the app is enough.
       - text: Never; my location is a secret.
         why: Then the map can’t show where you are. Allow it while using the app.
-  - question: You turned a permission off, and later the app needs it. What happens?
+  - question: You turned a permission off, and later the app needs it. What do you do?
     answers:
-      - text: The app breaks the phone.
-        why: No. It simply can’t use what you didn’t allow.
-      - text: It asks again.
+      - text: I wait for it to ask again.
+        why: It may never ask again. Turn the permission on yourself.
+      - text: I turn it on in Settings.
         right: true
-        why: Then you decide again.
-      - text: The phone deletes it.
-        why: No. The app stays, just without that permission.
+        why: In the same list, turn the switch back on or choose “Allow”.
+      - text: I delete the app and install it again.
+        why: No need. Turning the permission on in Settings is enough.

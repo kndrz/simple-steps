@@ -23,8 +23,8 @@ skills: {app-permissions: Patikrinti programėlių leidimus}
 uses: [install-app]
 platforms: [android, iphone]
 short:
-  - „Android“ – Nustatymų paieškoje įrašykite „leidimai“ ir paspauskite leidimų tvarkyklę.
-  - „iPhone“ – Nustatymai, „Privatumas ir sauga“.
+  - „Android“ – Nustatymų paieškoje įrašykite „leidim“ ir paspauskite „Leidimų tvarkytuvė“ („Samsung“ – „Leidimų tvarkyklė“).
+  - „iPhone“ – Nustatymai, „Privatumas ir saugumas“.
   - Pasirinkite mikrofoną, kamerą ar vietą ir peržiūrėkite programėles.
   - Programėlei, kuriai to nereikia, leidimą išjunkite.
 steps:
@@ -43,28 +43,31 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Nustatymų paieškoje įrašykite „leidimai“ ir paspauskite leidimų tvarkyklę (1). Pasirinkite, ką tikrinate, pavyzdžiui, mikrofoną (2).
+    text: Nustatymų paieškoje įrašykite „leidim“ ir paspauskite **Leidimų tvarkytuvė** (1); „Samsung“ – „Leidimų tvarkyklė“. Pasirinkite, ką tikrinate, pavyzdžiui, mikrofoną (2).
     image:
       src: media/shared/permissions/perm-android-open.svg
       alt: 'Du telefonai. 1 – paieškos rezultatuose apibrėžta eilutė su rankos ženklu. 2 – kitame sąraše apibrėžta eilutė su mikrofono ženklu.'
-    tip: Paieška nepadeda? Nustatymai, „Sauga ir privatumas“, „Privatumas“, tada leidimų tvarkyklė.
+      marked: [Leidimų tvarkytuvė]
+    tip: Paieška nepadeda? Nustatymai, „Sauga ir privatumas“, „Privatumas“, tada „Leidimų tvarkytuvė“.
   - title: Išjunkite nereikalingą
     kind: do
     only: [android]
     away: true
-    text: Paspauskite programėlę, kuriai to nereikia (1). Pasirinkite paskutinę eilutę – „Neleisti“ (2).
+    text: Paspauskite programėlę, kuriai to nereikia (1). Pasirinkite paskutinę eilutę (2) – **Neleisti**; „Samsung“ ji vadinasi „Atmesti“. Suklydote? Tame pačiame sąraše leidimą galite vėl įjungti.
     image:
       src: media/shared/permissions/perm-android-deny.svg
       alt: 'Du telefonai. 1 – programėlių sąraše apibrėžta eilutė su žibintuvėlio ženklu. 2 – kitame ekrane apibrėžta trečioji, pažymėta eilutė.'
-    tip: „Leisti tik naudojant programą“ tinka žemėlapiams ir kamerai. Jei programėlei leidimo prireiks, ji paklaus dar kartą.
+      marked: [Neleisti]
+    tip: „Leisti tik naudojant programą“ tinka žemėlapiams ir kamerai.
   - title: Atidarykite privatumą
     kind: do
     only: [iphone]
     away: true
-    text: Nustatymuose paspauskite eilutę su rankos ženklu – „Privatumas ir sauga“ (1). Tada pasirinkite, ką tikrinate, pavyzdžiui, mikrofoną (2).
+    text: Nustatymuose paspauskite eilutę su rankos ženklu – **Privatumas ir saugumas** (1). Tada pasirinkite, ką tikrinate, pavyzdžiui, mikrofoną (2).
     image:
       src: media/shared/permissions/perm-iphone-open.svg
       alt: 'Du telefonai. 1 – Nustatymų sąraše apibrėžta eilutė su rankos ženklu. 2 – kitame sąraše apibrėžta eilutė su mikrofono ženklu.'
+      marked: [Privatumas ir saugumas]
   - title: Išjunkite nereikalingą
     kind: do
     only: [iphone]
@@ -73,6 +76,6 @@ steps:
     image:
       src: media/shared/permissions/perm-iphone-deny.svg
       alt: 'Telefonas su programėlių sąrašu ir žaliais jungikliais. 1 – apibrėžtas jungiklis prie žibintuvėlio ženklo.'
-    tip: Vietos sąraše jungiklių nėra – paspauskite programėlę ir pasirinkite „Niekada“ ar „Naudojant programą“.
+    tip: Vietos sąraše jungiklių nėra – paspauskite programėlę ir pasirinkite pirmąją eilutę.
 ---
 Programėlę, kuri nuolat prašo nereikalingų leidimų, geriau ištrinti. Naujos programėlės prašymą „Leisti?“ irgi vertinkite: ar jai to tikrai reikia?

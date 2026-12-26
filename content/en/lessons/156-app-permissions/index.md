@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/permissions/perm-*.svg).
 id: 156-app-permissions
 status: published
-translatedFrom: {lang: lt, source: "69ffcd2ec8d0", practice: "6bfb3c1ae1c4"}
+translatedFrom: {lang: lt, source: "d6f4eb041fa5", practice: "b896edb87844"}
 order: 396
 group: safe
 reviewed: 2026-12-26
@@ -24,7 +24,7 @@ skills: {app-permissions: Check app permissions}
 uses: [install-app]
 platforms: [android, iphone]
 short:
-  - Android, type “permissions” in the Settings search and press the permission manager.
+  - Android, type “permission” in the Settings search and press “Permission manager”.
   - iPhone, Settings, “Privacy & Security”.
   - Choose the microphone, camera or location, and look through the apps.
   - Turn the permission off for an app that doesn’t need it.
@@ -44,28 +44,31 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: In the Settings search, type “permissions” and press the permission manager (1). Choose what to check, for example the microphone (2).
+    text: In the Settings search, type “permission” and press **Permission manager** (1). Choose what to check, for example the microphone (2).
     image:
       src: media/shared/permissions/perm-android-open.svg
       alt: 'Two phones. 1, in the search results, a line with a hand sign is outlined. 2, in the next list, a line with a microphone sign is outlined.'
-    tip: Search doesn’t help? Settings, “Security & privacy”, “Privacy”, then the permission manager.
+      marked: [Permission manager]
+    tip: Search doesn’t help? Settings, “Security & privacy”, “Privacy”, then “Permission manager”.
   - title: Turn off what isn’t needed
     kind: do
     only: [android]
     away: true
-    text: Press an app that doesn’t need it (1). Choose the last line, “Don’t allow” (2).
+    text: Press an app that doesn’t need it (1). Choose the last line (2), **Don’t allow**; on a Samsung, it says “Deny”. A mistake? You can turn it back on in the same list.
     image:
       src: media/shared/permissions/perm-android-deny.svg
       alt: 'Two phones. 1, in the list of apps, a line with a flashlight sign is outlined. 2, on the next screen, the third line, selected, is outlined.'
-    tip: “Allow only while using the app” suits maps and the camera. If an app needs the permission later, it asks again.
+      marked: [Don’t allow]
+    tip: “Allow only while using the app” suits maps and the camera.
   - title: Open privacy
     kind: do
     only: [iphone]
     away: true
-    text: In Settings, press the line with a hand sign, “Privacy & Security” (1). Then choose what to check, for example the microphone (2).
+    text: In Settings, press the line with a hand sign, **Privacy & Security** (1). Then choose what to check, for example the microphone (2).
     image:
       src: media/shared/permissions/perm-iphone-open.svg
       alt: 'Two phones. 1, in the Settings list, a line with a hand sign is outlined. 2, in the next list, a line with a microphone sign is outlined.'
+      marked: [Privacy & Security]
   - title: Turn off what isn’t needed
     kind: do
     only: [iphone]
