@@ -2,6 +2,9 @@
 # žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame kompiuteryje.
 check:
   - question: Viešbučio kompiuteryje norite atsispausdinti bilietą iš el. pašto. Ką darote pirmiausia?
+    image:
+      src: media/shared/private/private-idea.svg
+      alt: 'Šviesus naršyklės langas su žaliu žmogaus ženklu viršuje, rodyklė, šalia tamsus langas su kepurės ir akinių ženklu.'
     answers:
       - text: Atidarau inkognito langą.
         right: true
@@ -11,6 +14,9 @@ check:
       - text: Paprašau administratoriaus slaptažodžio.
         why: Jo nereikia. Užtenka inkognito lango.
   - question: Baigėte darbą tamsiame lange. Ką dar reikia padaryti?
+    image:
+      src: media/shared/private/private-window.svg
+      alt: 'Tamsus naršyklės langas su kepurės ir akinių ženklu viršuje dešinėje.'
     answers:
       - text: Nieko, galima tiesiog eiti.
         why: Langą reikia uždaryti, kitaip paskyra liks atidaryta.
@@ -26,5 +32,5 @@ check:
       - text: Failas liks – jį reikia ištrinti patiems.
         right: true
         why: Inkognito langas pamiršta svetaines, bet ne failus.
-      - text: Failas pats atkeliaus jums paštu.
-        why: Taip nebūna. Ištrinkite jį patys.
+      - text: Failas liks, bet kiti jo neatidarys.
+        why: Atidarys bet kas, kas sės prie kompiuterio. Ištrinkite jį patys.

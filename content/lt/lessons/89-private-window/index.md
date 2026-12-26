@@ -23,25 +23,32 @@ skills: {private-window: Naršyti inkognito lange}
 platforms: [windows, mac, chromebook]
 short:
   - Svetimame kompiuteryje atidarykite inkognito langą. Jame prisijunkite prie el. pašto ar kitos paskyros.
-  - „Chrome“ paspauskite tris taškus viršuje dešinėje, tada „Naujas inkognito langas“.
+  - „Chrome“ naršyklėje paspauskite tris taškus viršuje dešinėje, tada **Naujas inkognito langas**.
   - Baigę uždarykite tą langą. Kompiuteris neprisimins nei paskyros, nei lankytų svetainių.
   - Atsisiųstus failus ištrinkite patys – jie lieka kompiuteryje.
 steps:
   - title: Kam to reikia
     kind: read
-    text: Prisijungus įprastame lange, kompiuteris gali jus prisiminti. Kitas žmogus atidarys jūsų el. paštą. Tamsiame inkognito lange taip nenutiks. Uždarius langą, kompiuteris pamirš paskyrą ir lankytas svetaines.
-    image:
-      src: media/shared/private/private-idea.svg
-      alt: 'Šviesus naršyklės langas su žaliu žmogaus ženklu viršuje, rodyklė, šalia tamsus langas su kepurės ir akinių ženklu.'
+    text: Svetimame kompiuteryje prisijungti galima įvairiai. Tik vienas būdas nepalieka jūsų paskyros kitam.
+    compare:
+      - text: Prisijungti įprastame lange
+        why: Kompiuteris gali jus prisiminti. Kitas žmogus galės atidaryti jūsų el. paštą.
+        good: false
+      - text: Išsaugoti slaptažodį naršyklėje
+        why: Kitas žmogus prisijungs jūsų vardu net be slaptažodžio.
+        good: false
+      - text: Prisijungti tamsiame inkognito lange
+        why: Tinka. Uždarius langą, kompiuteris pamirš paskyrą ir lankytas svetaines.
+        good: true
   - title: Atidarykite inkognito langą
     kind: do
-    away: true
-    text: „Chrome“ viršuje dešinėje paspauskite tris taškus (1), tada **Naujas inkognito langas** (2).
+    away: browser
+    text: „Chrome“ naršyklės viršuje dešinėje paspauskite tris taškus (1), tada **Naujas inkognito langas** (2).
     image:
       src: media/shared/private/private-open.svg
-      alt: 'Naršyklės langas. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – jų meniu apibrėžta antroji eilutė su kepurės ir akinių ženklu.'
+      alt: 'Naršyklės langas. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – jų meniu apibrėžta trečioji eilutė su kepurės ir akinių ženklu.'
       marked: [tris taškus, Naujas inkognito langas]
-    tip: Kartu paspauskite „Ctrl“, „Shift“ ir „N“ („Mac“ kompiuteryje – „Cmd“, „Shift“ ir „N“). Kita naršyklė? Jos meniu ieškokite žodžio „InPrivate“ arba „privatus“.
+    tip: Greičiau – kartu paspauskite „Ctrl“, „Shift“ ir „N“ („Mac“ – „Cmd“, „Shift“ ir „N“). Kita naršyklė? Jos meniu ieškokite žodžio „InPrivate“ arba „privatus“.
   - title: Prisijunkite tamsiame lange
     kind: do
     away: true

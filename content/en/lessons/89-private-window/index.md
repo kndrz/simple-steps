@@ -11,7 +11,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/private/).
 id: 89-private-window
 status: published
-translatedFrom: {lang: lt, source: "08463bc8a918", practice: "503fb2fc0f08"}
+translatedFrom: {lang: lt, source: "651c96a2ad87", practice: "a4e78c911470"}
 order: 321
 group: internet
 reviewed: 2026-12-25
@@ -25,23 +25,30 @@ skills: {private-window: Browse in an Incognito window}
 platforms: [windows, mac, chromebook]
 short:
   - On someone else's computer, open an Incognito window. Sign in to your email or other account there.
-  - In Chrome, press the three dots at the top right, then “New Incognito window”.
+  - In Chrome, press the three dots at the top right, then **New Incognito window**.
   - When you're done, close that window. The computer forgets the account and the sites you visited.
   - Delete downloaded files yourself; they stay on the computer.
 steps:
   - title: Why it helps
     kind: read
-    text: Sign in using an ordinary window, and the computer may remember you. The next person could open your email. A dark Incognito window prevents that. Close it, and the computer forgets the account and the sites you visited.
-    image:
-      src: media/shared/private/private-idea.svg
-      alt: 'A light browser window with a green person sign at the top, an arrow, and beside it a dark window with a hat-and-glasses sign.'
+    text: There are several ways to sign in on someone else's computer. Only one leaves nothing of your account for the next person.
+    compare:
+      - text: Sign in using an ordinary window
+        why: The computer may remember you. The next person could open your email.
+        good: false
+      - text: Save the password in the browser
+        why: The next person signs in as you, no password needed.
+        good: false
+      - text: Sign in using a dark Incognito window
+        why: That works. Close the window, and the computer forgets the account and the sites you visited.
+        good: true
   - title: Open an Incognito window
     kind: do
-    away: true
+    away: browser
     text: In Chrome, at the top right, press the three dots (1), then **New Incognito window** (2).
     image:
       src: media/shared/private/private-open.svg
-      alt: 'A browser window. 1: the three dots at the top right, outlined. 2: in their menu, the second line with a hat-and-glasses sign, outlined.'
+      alt: 'A browser window. 1: the three dots at the top right, outlined. 2: in their menu, the third line with a hat-and-glasses sign, outlined.'
       marked: [three dots, New Incognito window]
     tip: Faster? Press Ctrl, Shift and N together (on a Mac, Cmd, Shift and N). Another browser? Look for the word “InPrivate” or “private” in its menu.
   - title: Sign in using the dark window

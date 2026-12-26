@@ -2,15 +2,21 @@
 # words, keep the order of the answers and right:. No Try it screen: the learner tries on a real computer.
 check:
   - question: You want to print a ticket from your email on a hotel computer. What do you do first?
+    image:
+      src: media/shared/private/private-idea.svg
+      alt: 'A light browser window with a green person sign at the top, an arrow, and beside it a dark window with a hat-and-glasses sign.'
     answers:
       - text: I open an Incognito window.
         right: true
         why: You sign in there, and once it's closed the computer won't remember you.
-      - text: I sign in in an ordinary window.
+      - text: I sign in using an ordinary window.
         why: Then the next guest could open your email.
       - text: I ask for the admin password.
         why: You don't need it. An Incognito window is enough.
   - question: You've finished in the dark window. What else do you need to do?
+    image:
+      src: media/shared/private/private-window.svg
+      alt: 'A dark browser window with a hat-and-glasses sign at the top right.'
     answers:
       - text: Nothing, I just leave.
         why: Close the window, or the account stays open.
@@ -26,5 +32,5 @@ check:
       - text: The file stays; delete it yourself.
         right: true
         why: An Incognito window forgets sites, not files.
-      - text: The file emails itself to you.
-        why: That doesn't happen. Delete it yourself.
+      - text: The file stays, but nobody else can open it.
+        why: Anyone who sits at the computer can open it. Delete it yourself.
