@@ -1,0 +1,30 @@
+# Check yourself for lesson 77 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries it on the real phone.
+check:
+  - question: A long letter from the council arrives, and your eyes are tired in the evening. What do you do?
+    answers:
+      - text: I start reading aloud and listen.
+        right: true
+        why: The phone reads the letter while you rest your eyes.
+      - text: I put the letter off for a week.
+        why: The letter may have a deadline. Listen to it now.
+      - text: I turn the screen brightness all the way up.
+        why: A bright screen tires your eyes even more. Start reading aloud.
+  - question: The phone reads too fast, and you can't follow. What do you do?
+    answers:
+      - text: I listen a few times in a row.
+        why: You can, but slowing it down is easier. Press the speed button in the player.
+      - text: I press the speed button in the player.
+        right: true
+        why: Each press changes the speed. Pick the one that suits you.
+      - text: I turn reading off altogether.
+        why: No need to give up. Slow it down in the player.
+  - question: On a bus, you want to listen to a letter from your bank. What do you do?
+    answers:
+      - text: I play it out loud; no one listens.
+        why: The people next to you hear everything. Use headphones or wait until home.
+      - text: I connect my headphones, then play it.
+        right: true
+        why: In headphones, only you hear the letter.
+      - text: I play it, but quieter.
+        why: The people next to you may still hear it. Headphones are better.
