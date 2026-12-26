@@ -666,20 +666,20 @@ keys plus the task, the task's words and what it asks to press on the first scre
 scrolled, under a minute, at 320 × 568, 360 × 740 and 390 × 844, in every language; with the text
 twice as big the page may scroll, but the task is never under Back / Next. A site without such a
 lesson keeps the key "Start here", to the start question or the first lesson of the level path.
-Above the headline, one lesson may wait as a short link with its track's icon, "Jump straight in:
+Under the key's line, one lesson may wait as a short link with its track's icon, "Or go straight to:
 Your first question to AI" (`featured:` in `site.config.yaml`, so a fork picks its own): for the
 visitor who came for that one thing, on the first screen of a phone (a test at 375 × 667); once the
 learner has begun any lesson it goes, and the giant key alone leads on (journey audit 2026-12-24). It is a
-plain bordered link, not a second amber key; on a short phone (up to 640px high: the first
-iPhone SE, a 320 × 612 one) it follows "Start here", which keeps the first screen. On a laptop
+plain bordered link, not a second amber key, and never above the title: there it read as a second
+start before the first (walk 2026-12-26). On a laptop
 the headline takes three lines in its column (sized by the column, never under 2rem), and on a
 short one (up to 832px high) the hero's rows close up a little, so the giant key, its line and
 the quick look back are whole on the first screen (`tests/e2e/look-back.spec.ts`).
 Under the key's line, when one is due, the quick look back: one plain link, never a second amber
-key (below, after "Check yourself"). With progress, the giant key becomes "Continue" and says which lesson and step: the step where the
-learner stopped ("You stopped at step 6 of 7"), the furthest one they opened, also when they came
-straight to it by a link and ticked nothing; "Continue from step n" on the lists and the lesson's
-first page leads to the same step (`viewFor` in `src/lib/progress/devices.ts`). On a shared device
+key (below, after "Check yourself"). With progress, the giant key becomes "Continue from step 6", the same words as on the lists and
+the lesson's first page (one name for it; four names before, walk 2026-12-26), with the lesson's
+name under it: the step where the learner stopped, the furthest one they opened, also when they came
+straight to it by a link and ticked nothing; every one of them leads to the same step (`viewFor` in `src/lib/progress/devices.ts`). On a shared device
 home first asks "Who is learning?"; that question is then the page's heading. Every page has
 exactly one `h1` (an axe pass checks it on every page; a test counts them in the HTML too, so a
 part kept in a `<template>` holds an `h2 data-h1` that becomes the `h1` when it is shown). On a
@@ -697,7 +697,7 @@ On a phone with the text twice as big (the header under 13rem) the logo is small
 takes the text's size, so the name keeps one line, and the tabs stand two and one: the header is
 280px of a 320 × 568 screen, not 415 (name on two lines, one tab per row; look round 6).
 **My progress** (`/progress/`): right under the title, the
-key "Continue where you stopped" and under it the lesson and the step, as on home (the lesson changed
+key "Continue from step n" and under it the lesson's name, as on home (the lesson changed
 last; on the first screen of every phone, a test). Under them, when one is due, the quick look back's
 one plain link (below, after "Check yourself"). Then the lessons in three lists: started (the
 last changed first), finished, and not started yet, short rows with the title only
@@ -706,7 +706,8 @@ key with its state, and the whole card is its link; the lessons not started yet 
 sheet like home's (thin line, no edge), a row per lesson in two columns where they fit, each row
 its link (twenty key-shaped cards made the page loud; `tests/e2e/look.spec.ts`). On the card
 itself (`/card/`) "Print this page" reads from the left on a phone, as wide as the text, like
-"Continue" (round 3). Under the lists, "Practise what you learned" (the Practise page) and "Print my progress card" are plain keys: "Continue" is the one
+"Continue" (round 3). Under the lists, "Practise what you learned" (the Practise page, once a lesson is finished: with
+nothing finished there is nothing to practise again) and "Print my progress card" are plain keys: "Continue" is the one
 amber key of the page (`tests/e2e/look.spec.ts` counts them on every kind of page). It says how far the learner is in ticks:
 "Tasks done: 2 of 5" counts the steps to do they ticked on their device (tasks, not steps: the
 player's "Step 4 of 7" counts every step, steps to read too; `countLine` in `src/lib/progress/state.ts`
@@ -759,7 +760,7 @@ for a task lets them say it in their own words (Duolingo study, [decision 010](d
 Four at most: more is a list, and home already has the list. An old config with the email
 question's keys (`start.noEmail`, `start.hasEmail`) stops the build with what to write instead;
 `npm run setup` takes them out. On a phone "Skip the questions" on "Where do I start?" (and
-"Continue where you stopped" on My progress) is as wide as the text and reads from the left, its
+"Continue from step n" on My progress) is as wide as the text and reads from the left, its
 arrow at the end: centred, its two or three lines looked like a sign.
 
 **Walking order.** Every list goes the same way: level by level (`content/<lang>/levels.yaml`),

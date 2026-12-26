@@ -108,6 +108,8 @@ const configSchema = z
     operator: z.object({
       name: z.string().min(1),
       address: z.string().min(1),
+      /** The address as written in another language of the site ("en: Kaunas, Lithuania"); a language left out shows `address`. */
+      addressIn: z.record(z.string(), z.string().min(1)).default({}),
       email: z.email(),
       companyCode: z.string().default(''),
       website: z.string().default(''),
@@ -123,7 +125,12 @@ const configSchema = z
     }),
     legal: z.object({
       lastUpdated: z.union([z.string(), z.date()]).transform((d) => (d instanceof Date ? d.toISOString().slice(0, 10) : d)),
-      dataProtectionAuthority: z.object({ name: z.string().min(1), url: z.url() }),
+      dataProtectionAuthority: z.object({
+        name: z.string().min(1),
+        /** Its name in another language of the site; a language left out shows `name`. */
+        nameIn: z.record(z.string(), z.string().min(1)).default({}),
+        url: z.url(),
+      }),
       hostingProvider: provider,
       emailProvider: provider,
       inactiveAccountMonths: z.number().int().min(1).max(120).default(24),

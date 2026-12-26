@@ -19,10 +19,9 @@
 .home .lead {
   max-width: 30rem;
 }
-/* The featured lesson (site.config.yaml › featured:): a short link above the title, not a second giant key. */
+/* The featured lesson (site.config.yaml › featured:): a short link under the giant key's line, not a second giant key. */
 .home-featured {
-  grid-column: 1 / -1;
-  margin: 0;
+  margin: var(--s-4) 0 0;
 }
 .featured-link {
   display: inline-flex;
@@ -49,18 +48,6 @@
 .featured-link span {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-/* A short phone (the first iPhone SE, and with a browser's bar hidden, 612px; look round 5, the
-   outside review: the giant key stood half off the first screen): the title and "Start here" keep
-   the first screen; the link follows them, before the promises (tests/e2e/fold.spec.ts). */
-@media (max-height: 40em) {
-  .home-featured {
-    order: 1;
-  }
-  .home > .promises,
-  .home > .home-more {
-    order: 2;
-  }
 }
 .home-greeting {
   display: flex;
