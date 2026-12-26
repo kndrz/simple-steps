@@ -31,7 +31,7 @@ status: published
 order: 379
 group: device
 reviewed: 2026-12-26
-unverified: "Ar nustatymų paieška randa jungiklį parašius „tarptinkl“, tikrame telefone niekas nebandė; žodžiai – iš „Google“, „Samsung“ ir „Apple“ pagalbos"
+unverified: "Ar nustatymų paieška randa jungiklį parašius „tarptinkl“, tikrame telefone niekas nebandė; žodžiai sutikrinti su „Google“, „Samsung“ ir „Apple“ pagalba lietuviškai (2026-12-26), tikrame ekrane jų niekas nematė"
 title: Išvenkite didelės telefono sąskaitos užsienyje
 summary: Kai kuriose šalyse, laive ir lėktuve telefono internetas brangus. Vienas jungiklis jį išjungia, o „Wi-Fi“ veikia toliau.
 minutes: 3
