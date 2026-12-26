@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 194 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys įjungia šviesą savo telefone (2–5 žingsniai).
+check:
+  - question: Dirbate su perforatoriumi, telefonas guli ant palangės ekranu žemyn. Kaip sužinosite, kad kažkas skambina?
+    answers:
+      - text: Išgirsiu skambutį per triukšmą.
+        why: Per perforatorių skambučio greičiausiai neišgirsite. Tam ir yra šviesa.
+      - text: Pamatysiu mirksinčią lemputę.
+        right: true
+        why: Nugarėlė žiūri į jus, tad lemputė matosi iš toli.
+      - text: Pajusiu vibraciją rankoje.
+        why: Telefonas ne rankoje, o ant palangės. Vibracijos nepajusite.
+  - question: Šviesą įjungėte, bet telefonas visą dieną kišenėje. Ar ji padės?
+    answers:
+      - text: Ne, kišenėje šviesos nesimato.
+        right: true
+        why: Šviesa padeda, kai telefoną matote. Kišenėje lieka vibracija.
+      - text: Taip, šviesa prasišvies pro audinį.
+        why: Pro kišenę lemputės nematysite.
+      - text: Taip, telefonas pats suvibruos garsiau.
+        why: Šviesos jungiklis vibracijos nekeičia.
+  - question: Telefonas naktį guli ant spintelės ir mirksi kiekvienai žinutei. Ką darote?
+    answers:
+      - text: Uždengiu jį rankšluosčiu.
+        why: Veiks, bet yra paprasčiau. Telefonas gali nutilti pats.
+      - text: Kiekvieną vakarą išimu bateriją.
+        why: Per daug vargo, ir daugumos telefonų baterijos neišimsi.
+      - text: Įjungiu netrukdymo režimą naktį.
+        right: true
+        why: Telefonas tylės ir nemirksės, o ryte vėl viskas veiks.
