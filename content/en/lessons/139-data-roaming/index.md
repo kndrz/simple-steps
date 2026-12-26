@@ -16,7 +16,7 @@
 id: 139-data-roaming
 status: published
 countryChecked: [short 1, short 2, short 5, step 1 tip]
-translatedFrom: {lang: lt, source: "64dd876f3df1", practice: "ed9aea3cbf63"}
+translatedFrom: {lang: lt, source: "effdaa63d522", practice: "ed9aea3cbf63"}
 order: 379
 group: device
 reviewed: 2026-12-26
@@ -67,7 +67,7 @@ steps:
       alt: 'Two Android phones. 1: the search field with a magnifying glass at the top of Settings, circled. 2: after typing, the first line found, circled.'
       marked: [magnifier]
       unmarked: {Settings: earlier}
-    tip: The line is called “Roaming”, on a Samsung “Data roaming”. Nothing found? Open “Network & internet” › “SIMs” (on a Samsung, “Connections” › “Mobile networks”).
+    tip: The line is called “Roaming”, on a Samsung “Data roaming”. Nothing found? Open “Network & internet” › “SIMs” › your SIM (on a Samsung, “Connections” › “Mobile networks”).
   - title: Find the switch
     kind: do
     only: [iphone]
@@ -82,10 +82,10 @@ steps:
   - title: Turn off the switch
     kind: do
     away: true
-    text: Is the switch coloured, with the knob on the right? Press it (1). It turns grey, and the knob moves to the left. The phone's internet stops abroad, and Wi-Fi keeps working.
+    text: In the “Data Roaming” row (on a Pixel, just “Roaming”), is the switch coloured, with the knob on the right? Press it (1). It turns grey, and the knob moves to the left.
     image:
       src: media/shared/roaming/roaming-switch.svg
       alt: 'A row with a switch, enlarged. 1: the green switch, on, outlined. An arrow down to the same row with the switch grey and the knob on the left; next to it, a green tick.'
-    tip: Is the switch grey already? Then data roaming is off, and there's nothing to do. Don't want calls either? Turn on airplane mode.
+    tip: Is the switch grey already? Then data roaming is off, and there's nothing to do. With it off, the phone's internet stops abroad, and Wi-Fi keeps working. Don't want calls either? Turn on airplane mode.
 ---
 Back home, or where the internet costs the same as at home? Turn the switch on again, or the phone's internet won't work there. Airplane mode turns off calls too; Wi-Fi can be turned on in it separately.
