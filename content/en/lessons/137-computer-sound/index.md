@@ -4,7 +4,7 @@ status: published
 order: 377
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "4f1bab14a9e9", practice: "c8ec2488fb97"}
+translatedFrom: {lang: lt, source: "c63f78535a47", practice: "c8ec2488fb97"}
 title: Set the sound on a computer
 summary: A video is silent, or plays outside your headphones? It's all in one sign by the clock.
 minutes: 3
@@ -60,7 +60,7 @@ steps:
   - title: Sound not in your headphones?
     kind: do
     away: true
-    text: Click the arrow next to the slider (1) and pick the line with a headphones sign (2). Open the sound panel as in the last step.
+    text: Open the sound panel as in the last step. Click the arrow next to the slider (1) and pick the line with a headphones sign (2).
     image:
       src: media/shared/sound/sound-output.svg
       alt: 'A sound panel. 1: the arrow right of the slider outlined. 2: the line with a headphones sign in the list outlined.'

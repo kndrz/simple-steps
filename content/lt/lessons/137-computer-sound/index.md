@@ -71,7 +71,7 @@ steps:
   - title: Garsas skamba ne ausinėse?
     kind: do
     away: true
-    text: Spustelėkite rodyklę šalia slankiklio (1) ir pasirinkite eilutę su ausinių ženklu (2). Garso langą atidarykite kaip ankstesniame žingsnyje.
+    text: Atidarykite garso langą kaip ankstesniame žingsnyje. Spustelėkite rodyklę šalia slankiklio (1) ir pasirinkite eilutę su ausinių ženklu (2).
     image:
       src: media/shared/sound/sound-output.svg
       alt: 'Garso langas. 1 – dešinėje nuo slankiklio apibrėžta rodyklė. 2 – sąraše apibrėžta eilutė su ausinių ženklu.'
