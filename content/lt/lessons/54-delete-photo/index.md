@@ -55,7 +55,7 @@ steps:
     text: Apačioje paspauskite **Kolekcijos** (1), tada **Šiukšliadėžė** (2). Palaikykite pirštą ant nuotraukos ir apačioje paspauskite **Atkurti** (3).
     image:
       src: media/shared/deletephoto/deletephoto-restore-android.svg
-      alt: 'Du telefonai. 1 – apačioje apibrėžtas antras skirtukas. 2 – kolekcijose apibrėžtas langelis su šiukšliadėžės ženklu. 3 – šiukšliadėžėje apačioje apibrėžtas grąžinimo ženklas.'
+      alt: 'Telefone kolekcijos. 2 – apibrėžtas langelis su šiukšliadėžės ženklu. 1 – apačioje apibrėžtas antras skirtukas, dešinėje padidintas. Rodyklė į šiukšliadėžę: 3 – padidintas grąžinimo ženklas.'
       marked: [Kolekcijos, Šiukšliadėžė, Atkurti]
     tip: Ištrynėte „Samsung“ **Galerijoje**? Ten paspauskite **Meniu** (trys brūkšniai), tada **Šiukšlinė**. Grąžintos nuotraukos nereikia? Galite ją vėl ištrinti.
   - title: Ištrinkite nuotrauką
@@ -76,7 +76,7 @@ steps:
     text: Paspauskite **Kolekcijos**, slinkite žemyn ir paspauskite **Neseniai ištrinta** (1). Paspauskite „Peržiūrėti albumą“ ir pažiūrėkite į ekraną (arba įveskite telefono kodą). Paspauskite nuotrauką, tada **Atkurti** (2) ir patvirtinkite.
     image:
       src: media/shared/deletephoto/deletephoto-restore-iphone.svg
-      alt: 'Du „iPhone“ ekranai. 1 – aplankų sąraše apibrėžta eilutė su šiukšliadėžės ženklu. 2 – atidarytos nuotraukos apačioje apibrėžtas mėlynas mygtukas.'
+      alt: '„iPhone“ ekranas su aplankų sąrašu. Dešinėje padidinta: 1 – apibrėžta eilutė su šiukšliadėžės ženklu. Rodyklė veda į atidarytą nuotrauką: 2 – padidintas ir apibrėžtas mėlynas mygtukas apačioje.'
       marked: [Neseniai ištrinta, Atkurti]
       unmarked: {Kolekcijos: earlier}
     tip: Apačioje nėra **Kolekcijos**? Slinkite nuotraukas aukštyn iki galo – ten rasite **Neseniai ištrinta**. Grąžintos nuotraukos nereikia? Galite ją vėl ištrinti.

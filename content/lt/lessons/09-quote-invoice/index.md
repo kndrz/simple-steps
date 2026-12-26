@@ -31,6 +31,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 # - 2026-12-24, after the pre-merge walk: step 3 asks for the request sentence too and ends with the quote pasted
 #   into a letter to the client; step 2 draws pasting on a phone and on a computer side by side (paste-devices.svg);
 #   question 2 of the check is about a changed term, which step 1 teaches, not a gap in brackets.
+# - 2026-12-26, 320 px check: step 2 is split by device. Phones get phone-paste.svg (the paste menu enlarged), computers
+#   paste-computer.svg (the computer half of paste-devices.svg, Ctrl and V ringed).
 # Pictures: drawings of ChatGPT in a phone's browser, and on step 2 beside a computer's (public/media/shared/chatgpt/),
 #   shared by every language.
 short:
@@ -72,18 +74,34 @@ steps:
             Lauksiu jūsų patvirtinimo!
   - title: Pabandykite tą patį
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Palyginkite „ChatGPT“ pasiūlymą su užrašais: ar ko nors nepridėjo?
     prompt: |
       Vonios plytelės, 12 kv. m. Darbas 960 €, 4 dienos. Plyteles perka klientas. Pradžia kovo 3 d.
       Parašyk trumpą ir aiškų kainos pasiūlymą klientui.
-    there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
     image:
-      src: media/shared/chatgpt/paste-devices.svg
-      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
-      marked: [Įklijuoti, Ctrl, V]
-    tip: 'Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
+    tip: 'Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą.'
+  - title: Pabandykite tą patį
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Gavę „ChatGPT“ atsakymą, palyginkite jį su užrašais: ar ko nors nepridėjo?
+    prompt: |
+      Vonios plytelės, 12 kv. m. Darbas 960 €, 4 dienos. Plyteles perka klientas. Pradžia kovo 3 d.
+      Parašyk trumpą ir aiškų kainos pasiūlymą klientui.
+    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada rodyklę.
+    image:
+      src: media/shared/chatgpt/paste-computer.svg
+      alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
+      marked: [Ctrl, V]
+    tip: 'Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir paspauskite „Ctrl“ ir „V“.'
   - title: Dabar – jūsų pasiūlymas
     kind: do
     text: |

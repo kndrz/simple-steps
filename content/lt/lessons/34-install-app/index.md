@@ -120,7 +120,7 @@ steps:
     text: Sąraše spauskite pavadinimą „Wikipedia“, ne reklamą virš jo. Eilutėje su žvaigždutėmis raskite kūrėją (1). Jei tai „Wikimedia Foundation“, spauskite **Gauti** (2).
     image:
       src: media/shared/apps/page-iphone.svg
-      alt: 'Programėlės puslapis „iPhone“ parduotuvėje. Dešinėje padidinta: 1 – eilutės su žvaigždutėmis gale apibrėžtas žmogaus ženklas su kūrėjo vardu, 2 – prie pavadinimo apibrėžtas tamsus mygtukas.'
+      alt: 'Programėlės puslapis „iPhone“ parduotuvėje. Dešinėje padidinta: 1 – eilutės su žvaigždutėmis gale apibrėžtas žmogaus ženklas ir nukirptas kūrėjo vardas, 2 – prie pavadinimo apibrėžtas tamsus mygtukas.'
       marked: [Gauti]
     tip: Kūrėjo vardas nukirptas? Eilutę su žvaigždutėmis braukite į kairę. Vietoje **Gauti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
   - title: Atidarykite programėlę

@@ -24,8 +24,8 @@
 # - 2026-12-24, after the pre-merge walk: step 1 no longer says "tai" before the answer is seen; step 2's way on when
 #   all five are right is in its text, not the tip; step 3 leads into its cards and gives the reason for the privacy
 #   line (what you write goes to the company and is kept there: the sources above).
-# Pictures: step 2 is lesson 12's paste Do block, a drawing of ChatGPT pasting on a phone and on a computer side by
-#   side (public/media/shared/chatgpt/paste-devices.svg).
+# Pictures: step 2 is lesson 12's paste Do block, split by device: ChatGPT's paste menu on a phone
+#   (public/media/shared/chatgpt/phone-paste.svg), Ctrl and V on a computer (paste-computer.svg).
 id: 13-what-is-ai
 status: published
 order: 13
@@ -38,6 +38,7 @@ level: confident
 ai-stage: understand
 teaches: [ai-limits, ai-private-data]
 uses: [ask-ai]
+platforms: [android, iphone, windows, mac, chromebook]
 reviewed: 2026-12-24
 short:
   - DI atsako užtikrintai, net kai klysta.
@@ -63,16 +64,30 @@ steps:
         - ai: Virkite apie 10 minučių. Kai cepelinai iškyla į paviršių, jie jau paruošti.
   - title: Pagaukite DI klystant
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Apie savo miestelį žinote daugiau nei DI. Ar visi penki dalykai teisingi?
     prompt: 'Kuo garsus mano miestelis? Išvardyk penkis dalykus. Miestelis:'
-    there: Ten įklijuokite tekstą, prirašykite savo miestelį ir spauskite rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, prirašykite miestelį ir spauskite rodyklę.
     image:
-      src: media/shared/chatgpt/paste-devices.svg
-      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
-      marked: [Įklijuoti, Ctrl, V]
-    tip: 'Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Visi teisingi? Paklauskite apie savo darbą ar pomėgį.'
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
+    tip: 'Visi teisingi? Paklauskite apie savo darbą ar pomėgį.'
+  - title: Pagaukite DI klystant
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Apie savo miestelį žinote daugiau nei DI. Ar visi penki dalykai teisingi?
+    prompt: 'Kuo garsus mano miestelis? Išvardyk penkis dalykus. Miestelis:'
+    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“, prirašykite miestelį ir spauskite rodyklę.
+    image:
+      src: media/shared/chatgpt/paste-computer.svg
+      alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
+      marked: [Ctrl, V]
+    tip: '„Mac“ kompiuteryje – „Cmd“ ir „V“. Visi teisingi? Paklauskite apie savo darbą ar pomėgį.'
   - title: Kada tikėti, kada tikrinti
     kind: read
     text: 'Ne kiekviena klaida vienodai brangi. Ir dar: ką parašote DI, nukeliauja įmonei ir ten saugoma. Todėl slaptažodžių, PIN ir asmens kodo nerašykite.'

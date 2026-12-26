@@ -18,7 +18,7 @@ status: published
 order: 112
 group: safe
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "6f838c0d80b3", practice: "5e214e851e55"}
+translatedFrom: {lang: lt, source: "513676e28686", practice: "5e214e851e55"}
 title: Block an unwanted number
 summary: The same unknown number keeps calling? Block it in a minute, and it can no longer get through.
 minutes: 3
@@ -76,7 +76,7 @@ steps:
       Blocked the wrong number? You can unblock it in the same place.
     image:
       src: media/shared/basics/block-confirm-android.svg
-      alt: 'Two Android phones. 1: in a box with a crossed-out circle, the right key at the bottom is outlined. Then, in the calls list, a red crossed-out circle next to the top number.'
+      alt: 'Two Android phones. 1: the keys at the bottom of a box with a crossed-out circle are enlarged, and the right one is outlined. Then, in the calls list, a red crossed-out circle next to the top number.'
       marked: [Block]
   - title: Confirm
     kind: do
@@ -88,7 +88,7 @@ steps:
       Blocked the wrong number? Press that blue line to unblock the number.
     image:
       src: media/shared/basics/block-confirm-iphone.svg
-      alt: 'Two iPhones. 1: in the box that came up at the bottom, the red line is outlined. Then, at the bottom of the page, that line is blue.'
+      alt: 'Two iPhones. 1: the box that came up at the bottom is enlarged above it, and its red line is outlined. Then, at the bottom of the page, that line is blue.'
       marked: [Block Contact]
 ---
 Scammers sometimes call from another number. Then hang up and block that number the same way.

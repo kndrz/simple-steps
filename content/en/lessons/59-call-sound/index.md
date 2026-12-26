@@ -15,7 +15,7 @@ status: published
 order: 109
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "89ddcc65bcd6", practice: "a82889fcd58b"}
+translatedFrom: {lang: lt, source: "eaec92f43dc3", practice: "a82889fcd58b"}
 title: Can't hear the other person? Turn it up
 summary: The other person is too quiet? The volume button during a call makes their voice louder, and the speaker lets you talk without holding the phone to your ear.
 minutes: 2
@@ -42,7 +42,7 @@ steps:
     text: Call someone you know. During the call, press volume up on the side a few times (1). The voice gets louder. Still too quiet? Press the speaker sign on the screen (2).
     image:
       src: media/shared/callsound/callsound-android.svg
-      alt: 'Two phones showing a call. 1: the volume button on the right side is ringed, and a volume bar shows on the screen. 2: a round button with a speaker sign is ringed.'
+      alt: 'A phone showing a call. 1: the volume button on the right side is ringed, and a volume bar shows on the screen. 2: in the row of buttons shown bigger, a round speaker button is ringed.'
       marked: [speaker sign]
     tip: Wrong button? There are usually two on the side. The longer one is volume, so press its upper end. The shorter one turns the phone on. The speaker button often says “Speaker”. Press it again, and the sound goes back to the earpiece. Nobody to call? Try it the next time someone calls you.
   - title: Turn the call up
@@ -52,7 +52,7 @@ steps:
     text: Call someone you know. During the call, press volume up on the left side a few times (1). The voice gets louder. Still too quiet? Press the speaker sign on the screen (2).
     image:
       src: media/shared/callsound/callsound-iphone.svg
-      alt: 'Two iPhone screens showing a call. 1: the volume up button on the left side is ringed, and a volume bar shows on the screen. 2: a round button with a speaker sign is ringed.'
+      alt: 'An iPhone screen showing a call. 1: the volume up button on the left side is ringed, and a volume bar shows on the screen. 2: in the row of buttons shown bigger, a round speaker button is ringed.'
       marked: [speaker sign]
     tip: 'At the top left there''s a small button or switch: leave it alone. Below it are two volume buttons, and you want the upper one. The button on the right ends the call. A list appeared? Choose the line with the speaker sign. Press it again, and the sound goes back to the earpiece. Nobody to call? Try it the next time someone calls you.'
 ---

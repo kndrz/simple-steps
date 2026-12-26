@@ -28,14 +28,14 @@
 # - 2026-12-24, after the pre-merge walk: step 1 no longer says "it" before the answer is seen; step 2's way on when
 #   all five are right is in its text, not the tip; step 3 leads into its cards and gives the reason for the privacy
 #   line (what you write goes to the company and is kept there: the sources above).
-# Pictures: step 2 is lesson 12's paste Do block, a drawing of ChatGPT pasting on a phone and on a computer side by
-#   side (public/media/shared/chatgpt/paste-devices.svg).
+# Pictures: step 2 is lesson 12's paste Do block, split by device: ChatGPT's paste menu on a phone
+#   (public/media/shared/chatgpt/phone-paste.svg), Ctrl and V on a computer (paste-computer.svg).
 # Translating: potatoes are cooked everywhere, so every learner can judge the answer (the lt lesson uses its national
 #   dish, cepelinai). Or use a
 #   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "b9e0cfb09466", practice: "a7c9698eb8cd"}
+translatedFrom: {lang: lt, source: "27c7aed6208b", practice: "a7c9698eb8cd"}
 order: 13
 group: ai
 title: How far you can trust AI
@@ -46,6 +46,7 @@ level: confident
 ai-stage: understand
 teaches: [ai-limits, ai-private-data]
 uses: [ask-ai]
+platforms: [android, iphone, windows, mac, chromebook]
 reviewed: 2026-12-24
 short:
   - AI sounds sure, even when it is wrong.
@@ -71,16 +72,30 @@ steps:
         - ai: Boil them for about 5 minutes. When the water boils, they are ready.
   - title: Catch AI making a mistake
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       You know your town better than AI does. Are all five things right?
     prompt: 'What is my town known for? Name five things. My town:'
-    there: There, paste the text, add your town, then press the arrow.
+    there: There, hold your finger on the box, press **Paste**, add your town, then press the arrow.
     image:
-      src: media/shared/chatgpt/paste-devices.svg
-      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
-      marked: [Paste, Ctrl, V]
-    tip: 'On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V). All five right? Ask about your work or a hobby.'
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
+      marked: [Paste]
+    tip: 'All five right? Ask about your work or a hobby.'
+  - title: Catch AI making a mistake
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      You know your town better than AI does. Are all five things right?
+    prompt: 'What is my town known for? Name five things. My town:'
+    there: There, click the box, press Ctrl and V, add your town, then press the arrow.
+    image:
+      src: media/shared/chatgpt/paste-computer.svg
+      alt: 'ChatGPT on a computer, chatgpt.com in the address bar. The pointer in the text box; on the keyboard below, the keys Ctrl and V ringed.'
+      marked: [Ctrl, V]
+    tip: 'On a Mac, Cmd and V. All five right? Ask about your work or a hobby.'
   - title: When to trust it, when to check
     kind: read
     text: 'Not every mistake costs the same. Also: what you write to AI goes to the company and is kept there. So do not type passwords, PINs or your ID number.'

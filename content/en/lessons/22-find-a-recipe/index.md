@@ -18,11 +18,11 @@
 #   the browser, the address bar and what to type, no Edge and Bing, no own:. The ….example addresses are
 #   made up; so is the town Greenfield (step 4, practice.yaml): a fork may use a town of its own.
 # Translating: use the word the search page of your language puts on an ad (steps 2 and 4, practice.yaml).
-# Every picture is a drawing without words, shared by all languages (media/shared/search/): search-both.svg
-# (the field in the middle and the search key: a phone and a computer, as step 2 is the same on every device), back-*.svg (each device's way back, cut from the old recipe.svg),
+# Every picture is a drawing without words, shared by all languages (media/shared/search/): search-phone.svg
+# and search-computer.svg (step 2 per device: the field in the middle, on the phone the search key enlarged, on the computer Enter; both cut from the old search-both.svg), back-*.svg (each device's way back, cut from the old recipe.svg),
 # results-phone.svg (the ad's label and the result below it).
 id: 22-find-a-recipe
-translatedFrom: {lang: lt, source: "8a96a3715bdd", practice: "16b44b4f7877"}
+translatedFrom: {lang: lt, source: "168f54e7cfd2", practice: "16b44b4f7877"}
 status: published
 order: 22
 group: internet
@@ -64,15 +64,28 @@ steps:
         good: false
   - title: Find the same
     kind: do
+    only: [android, iphone]
     open: {url: https://www.google.com, name: Google}
     text: |
       Copy the words and open Google.
     prompt: apple pie without eggs
     there: There, paste (1), search (2), open a recipe without **Sponsored**.
     image:
-      src: media/shared/search/search-both.svg
-      alt: 'A phone and a computer browser. On both, 1: the field in the middle of the page, circled, with the pasted words. 2: on the phone, the key with a magnifying glass; on the computer, Enter.'
-    tip: 'Paste on a phone: hold your finger in the field and press **Paste**. On a computer: click the field, Ctrl and V (on a Mac, Cmd and V), then Enter.'
+      src: media/shared/search/search-phone.svg
+      alt: 'A phone with a search page. 1: the field in the middle of the page, circled, with the pasted words. Enlarged on the right, the bottom of the keyboard: 2, the key with a magnifying glass, circled.'
+    tip: 'To paste, hold your finger in the field and press **Paste**.'
+  - title: Find the same
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://www.google.com, name: Google}
+    text: |
+      Copy the words and open Google.
+    prompt: apple pie without eggs
+    there: There, paste (1), press Enter (2), open a recipe without **Sponsored**.
+    image:
+      src: media/shared/search/search-computer.svg
+      alt: 'A computer browser and keyboard. 1: the field in the middle of the page, circled, with the pasted words; 2: the Enter key, circled.'
+    tip: 'To paste, click the field, then press Ctrl and V (on a Mac, Cmd and V).'
   - title: Not the one? Go back and open another
     kind: do
     only: [android]

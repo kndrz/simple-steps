@@ -90,7 +90,7 @@ steps:
       Pasikalbėję spauskite raudoną mygtuką su rageliu (2).
     image:
       src: media/shared/calls/start-end.svg
-      alt: 'Du telefonai. 1 – pokalbio viršuje, šalia žmogaus vardo, apibrėžtas vaizdo kameros ženklas. 2 – vaizdo skambučio apačioje apibrėžtas raudonas mygtukas su rageliu.'
+      alt: 'Du telefonai. 1 – pokalbio viršuje, šalia žmogaus vardo, vaizdo kameros ženklas, padidintas ir apibrėžtas tarp telefonų. 2 – vaizdo skambučio apačioje apibrėžtas raudonas mygtukas su rageliu.'
     tip: Niekas neatsiliepia? Spauskite raudoną mygtuką su rageliu ir pabandykite vėliau. Žmogus jūsų nemato? Spauskite kameros ženklą – kamera gali būti išjungta.
   - title: Parodykite, ką matote
     kind: read

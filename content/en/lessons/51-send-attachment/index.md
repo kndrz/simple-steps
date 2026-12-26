@@ -13,7 +13,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/email/email-*.svg).
 id: 51-send-attachment
 status: published
-translatedFrom: {lang: lt, source: "a9c9c2b8c21e", practice: "cc42c42d6e6e"}
+translatedFrom: {lang: lt, source: "6bb7dad91b21", practice: "cc42c42d6e6e"}
 order: 276
 group: internet
 reviewed: 2026-12-25
@@ -70,7 +70,7 @@ steps:
     text: Press the paper clip, **Attach** (1), at the top, then **Photos** (2), and choose any photo.
     image:
       src: media/shared/email/email-attach-phone.svg
-      alt: 'Two phones with a new email. 1: the paper clip at the top, circled. 2: in the menu that opened at the bottom, the first line with a picture, circled.'
+      alt: 'A phone with a new email and a menu open at the bottom. Shown bigger on the right: 1, the paper clip at the top, circled; 2, in the menu, the first line with a picture, circled.'
       marked: [Attach, Photos]
     tip: A document, not a photo? Choose “Files” instead of “Photos”. The phone asks whether Gmail may see your photos? Allow it.
   - title: Attach a photo

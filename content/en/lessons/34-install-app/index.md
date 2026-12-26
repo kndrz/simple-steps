@@ -40,7 +40,7 @@
 # signs (a triangle, a letter A), not as logos.
 id: 34-install-app
 status: published
-translatedFrom: {lang: lt, source: "f97f78e0e0bf", practice: "b28f52192a2e"}
+translatedFrom: {lang: lt, source: "25d30518aa9b", practice: "b28f52192a2e"}
 order: 125
 group: device
 reviewed: 2026-12-24
@@ -121,7 +121,7 @@ steps:
     text: In the list, press the name “Wikipedia”, not the ad above it. In the row with the stars, find the maker (1). If it is Wikimedia Foundation, press **Get** (2).
     image:
       src: media/shared/apps/page-iphone.svg
-      alt: 'The page of an app in the store on an iPhone. Enlarged on the right: 1, at the end of the row with the stars a person sign with the maker is ringed. 2, the dark button by the name is ringed.'
+      alt: 'The page of an app in the store on an iPhone. Enlarged on the right: 1, at the end of the starred row, a person sign and the maker''s name, cut off, ringed. 2, the dark button by the name, ringed.'
       marked: [Get]
     tip: Is the maker's name cut off? Swipe the row with the stars to the left. Do you see a price in place of **Get**? The app costs money. Wikipedia is free and has no ads.
   - title: Open the app

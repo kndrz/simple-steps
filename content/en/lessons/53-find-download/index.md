@@ -12,7 +12,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/files/*.svg).
 id: 53-find-download
 status: published
-translatedFrom: {lang: lt, source: "217d148f8c22", practice: "572cfc5ad3e9"}
+translatedFrom: {lang: lt, source: "15c40f5d7cc9", practice: "572cfc5ad3e9"}
 unverified: the app and folder names come from help pages, not from a real screen
 order: 278
 group: device
@@ -40,11 +40,18 @@ steps:
       alt: 'A file window on a computer. 1: on the left, the line with an arrow down, circled. On the right, a list of files.'
   - title: Where the file goes
     kind: read
-    only: [android, iphone]
+    only: [android]
     text: Downloaded files – a bill, a form or a photo – do not vanish. They go to the “Downloads” folder (1).
     image:
       src: media/shared/files/downloads-android.svg
       alt: 'A files app on a phone. 1: the tile with an arrow down, circled. On the right it is shown bigger.'
+  - title: Where the file goes
+    kind: read
+    only: [iphone]
+    text: Downloaded files – a bill, a form or a photo – do not vanish. They go to the “Downloads” folder (1).
+    image:
+      src: media/shared/files/downloads-where-iphone.svg
+      alt: 'The iCloud Drive folders in the Files app on an iPhone. 1: the yellow folder with an arrow down, circled. On the right it is shown bigger.'
   - title: Open the file window
     kind: do
     only: [windows]
@@ -142,7 +149,7 @@ steps:
     text: At the bottom, press **Browse** (1), then **iCloud Drive** (2) and the **Downloads** folder (3).
     image:
       src: media/shared/files/downloads-iphone.svg
-      alt: 'Two iPhones. 1: the icon with a folder at the bottom right, circled. 2: the line with a cloud at the top, circled. 3: on the right phone, the folder with an arrow down, circled.'
+      alt: 'The Files app on an iPhone, parts shown bigger. 2: the line with a cloud, circled. 1: the folder icon at the bottom right, circled. An arrow to the next screen: 3, the yellow folder with a down arrow.'
       marked: [Browse, iCloud Drive, Downloads]
     tip: 'No “iCloud Drive” line? Press “On My iPhone”: the “Downloads” folder is there.'
   - title: Open the file

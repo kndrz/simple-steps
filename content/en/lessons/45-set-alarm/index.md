@@ -17,7 +17,7 @@ status: published
 order: 114
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "07fd51e25daa", practice: "ba6622c7bd05"}
+translatedFrom: {lang: lt, source: "299aa8561e4b", practice: "ba6622c7bd05"}
 title: Set an alarm on your phone
 summary: Your phone can remind you to get up, take your pills or leave on time. You set an alarm in a minute.
 minutes: 3
@@ -47,7 +47,7 @@ steps:
       Open the **Clock** app. Press **Alarm** (1), then **+** (2). On a Samsung phone, **+** is often at the top.
     image:
       src: media/shared/basics/alarm-add-android.svg
-      alt: 'Two Android phones. 1: at the bottom, the alarm clock sign is outlined. 2: in the list of alarms, the key with a plus at the bottom is outlined.'
+      alt: 'Two Android phones. 1: the bar at the bottom is enlarged, and its alarm clock sign is outlined. 2: in the list of alarms, the key with a plus at the bottom is outlined.'
       marked: [Alarm, +]
       unmarked: {Clock: earlier}
     tip: Can't find the app? On the home screen, swipe up and type “Clock”.
@@ -59,7 +59,7 @@ steps:
       Open the **Clock** app. Press the alarm clock sign at the bottom (1), then **+** at the top (2).
     image:
       src: media/shared/basics/alarm-add-iphone.svg
-      alt: 'Two iPhones. 1: at the bottom, the alarm clock sign is outlined. 2: on the alarms page, the plus at the top right is outlined.'
+      alt: 'Two iPhones. 1: the bar at the bottom is enlarged, and its alarm clock sign is outlined. 2: on the alarms page, the plus at the top right is enlarged and outlined.'
       marked: [+]
       unmarked: {Clock: earlier}
     tip: Can't find the app? On the home screen, swipe down and type “Clock”.
