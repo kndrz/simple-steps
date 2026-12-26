@@ -15,7 +15,7 @@ status: published
 order: 369
 group: life
 reviewed: 2026-12-26
-unverified: "„iPhone“ žodžiai sutikrinti su „Apple“ lietuvišku vadovu (2026-12-26); „Google Drive“ lietuviškų žodžių niekas nematė"
+unverified: "„iPhone“ žodžiai sutikrinti su „Apple“ lietuvišku vadovu (2026-12-26); „Google Drive“ lietuviškų žodžių („Atlikta“, „Išsaugoti“, pliusas kitam puslapiui) niekas nematė"
 title: Nuskenuokite dokumentą telefonu
 summary: Įstaiga prašo dokumento PDF formatu? Telefonas jį nuskenuos – tiesiai, be šešėlių, per minutę.
 minutes: 4
@@ -28,7 +28,7 @@ short:
   - Telefonas turi skenerį – jis ištiesina lapą ir išsaugo PDF.
   - „iPhone“ – „Užrašai“, naujas užrašas, sąvaržėlė, tada **Nuskaityti dokumentą**.
   - „Android“ – „Google Drive“, apačioje dešinėje fotoaparato ženklas.
-  - Laikykite telefoną virš lapo, kol mėlynas rėmelis apibrėš puslapį. Baigę spauskite **Atlikta**.
+  - Laikykite telefoną virš lapo, kol mėlynas rėmelis apibrėš puslapį. Baigę spauskite **Atlikta**, „Android“ – dar ir „Išsaugoti“.
   - Išsiųsti padės 51 pamoka.
 steps:
   - title: Įstaiga prašo dokumento PDF formatu
@@ -37,7 +37,7 @@ steps:
       Reikia nusiųsti pasirašytą prašymą. Skenerio namuose nėra.
     compare:
       - text: Nufotografuoti fotoaparatu
-        why: Lapas išeina kreivas, su šešėliu, o ne PDF. Įstaiga gali nepriimti.
+        why: Artimiesiems tiktų, bet lapas išeina kreivas, su šešėliu, o ne PDF. Įstaiga gali nepriimti.
         good: false
       - text: Nuskenuoti telefonu
         why: Tinka. Telefonas ištiesina lapą ir išsaugo PDF.
@@ -51,7 +51,7 @@ steps:
       src: media/shared/scan/scan-iphone.svg
       alt: 'Telefone užrašas. 1 – apačioje apibrėžta sąvaržėlė. 2 – iššokusiame meniu apibrėžta eilutė su rėmelio ženklu.'
       marked: [Nuskaityti dokumentą]
-    tip: Sąvaržėlės nematote? Pirmiausia paspauskite užrašo tekstą – apačioje atsiras juosta.
+    tip: Sąvaržėlės nematote? Pirmiausia paspauskite užrašo tekstą. Senesniame „iPhone“ vietoj sąvaržėlės – fotoaparato ženklas.
   - title: Atidarykite skenerį
     kind: do
     only: [android]
@@ -63,12 +63,33 @@ steps:
     tip: Programėlės nėra? Ją rasite „Google Play“ – 34 pamoka parodo, kaip įdiegti.
   - title: Nuskenuokite lapą
     kind: do
+    only: [iphone]
     away: true
-    text: Padėkite lapą ant stalo ir laikykite telefoną virš jo. Mėlynas rėmelis apibrėš puslapį. Kitam puslapiui fotografuokite dar kartą. Baigę paspauskite **Atlikta** (1).
+    sensitive: true
+    text: Padėkite lapą ant stalo ir laikykite telefoną virš jo. Mėlynas rėmelis apibrėš puslapį, ir „iPhone“ nufotografuos pats. Tada padėkite kitą lapą. Baigę paspauskite **Atlikta** (1).
     image:
       src: media/shared/scan/scan-done.svg
       alt: 'Telefono ekrane lapas, apvestas mėlynu rėmeliu. Apačioje fotografavimo mygtukas, 1 – šalia apibrėžtas mėlynas mygtukas su varnele.'
       marked: [Atlikta]
-    tip: '„iPhone“ PDF liks užraše. „Google Drive“ dar pasirinkite .pdf ir paspauskite „Išsaugoti“.'
+    tip: PDF liks užraše. Kraštas kreivas? Paspauskite mažą paveikslėlį apačioje ir pataisykite kraštus.
+  - title: Nuskenuokite lapą
+    kind: do
+    only: [android]
+    away: true
+    sensitive: true
+    text: Padėkite lapą ant stalo ir laikykite telefoną virš jo. Mėlynas rėmelis apibrėš puslapį. Paspauskite apvalų mygtuką (1). Kitam puslapiui paspauskite pliusą ir fotografuokite vėl. Baigę paspauskite **Atlikta** (2).
+    image:
+      src: media/shared/scan/scan-done-android.svg
+      alt: 'Telefono ekrane lapas, apvestas mėlynu rėmeliu. 1 – apačioje apibrėžtas apvalus fotografavimo mygtukas. 2 – šalia apibrėžtas mėlynas mygtukas su varnele.'
+      marked: [Atlikta]
+  - title: Išsaugokite PDF
+    kind: do
+    only: [android]
+    away: true
+    text: Įrašykite pavadinimą, pasirinkite .pdf ir paspauskite **Išsaugoti** (1). Failas liks „Google Drive“.
+    image:
+      src: media/shared/scan/scan-save.svg
+      alt: 'Telefone išsaugojimo langas: pavadinimo laukelis, du pasirinkimai, iš kurių pirmasis pažymėtas. 1 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
+      marked: [Išsaugoti]
 ---
-Lapą padėkite ant tamsaus stalo, šviesa tegu krenta iš viršaus – kraštai matysis geriau. Kreivas kraštas? Prieš paspausdami **Atlikta** jį galite pataisyti.
+Lapą padėkite ant tamsaus stalo, šviesa tegu krenta iš viršaus – kraštai matysis geriau.

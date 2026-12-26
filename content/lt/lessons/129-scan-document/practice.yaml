@@ -3,7 +3,7 @@
 check:
   - question: Draudimo bendrovė prašo sąskaitos PDF formatu. Ką darote?
     answers:
-      - text: Nuskenuoju ją telefonu.
+      - text: Nuskenuoju ją telefonu ir siunčiu PDF.
         right: true
         why: Telefonas išsaugos tiesų PDF.
       - text: Važiuoju į biurą su popieriniu lapu.
@@ -12,10 +12,10 @@ check:
         why: Prašė PDF, o nuotrauka – ne PDF. Nuskenuokite.
   - question: Dokumentas turi tris puslapius. Kaip juos nuskenuoti?
     answers:
-      - text: Po vieną, tada **Atlikta**.
+      - text: Visus puslapius iš eilės, tada **Atlikta**.
         right: true
         why: Visi puslapiai liks viename PDF.
-      - text: Kiekvieną puslapį – į atskirą užrašą ar failą.
+      - text: Kiekvieną puslapį atskirai ir **Atlikta** po kiekvieno.
         why: Gausite tris failus. Fotografuokite visus iš eilės, tada **Atlikta**.
       - text: Sudedu visus tris lapus vieną ant kito ir fotografuoju.
         why: Matysis tik viršutinis. Fotografuokite po vieną.
@@ -26,5 +26,5 @@ check:
         why: Tada telefonas aiškiai mato lapo kraštus.
       - text: Fotografuoti iš kuo toliau, nuo kitos kambario pusės.
         why: Lapas bus mažas ir neryškus. Laikykite telefoną virš jo.
-      - text: Užtamsinti kambarį, kad nebūtų atspindžių.
+      - text: Užtamsinti kambarį.
         why: Bus dar tamsiau. Reikia daugiau šviesos.

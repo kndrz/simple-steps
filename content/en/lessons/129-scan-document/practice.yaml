@@ -3,7 +3,7 @@
 check:
   - question: An insurer asks for the invoice as a PDF. What do you do?
     answers:
-      - text: I scan it with the phone.
+      - text: I scan it with the phone and send the PDF.
         right: true
         why: The phone saves a straight PDF.
       - text: I drive to the office with the paper.
@@ -12,10 +12,10 @@ check:
         why: They asked for a PDF, and a photo isn't one. Scan it.
   - question: The document has three pages. How do you scan them?
     answers:
-      - text: One by one, then **Done**.
+      - text: All the pages in a row, then **Done**.
         right: true
         why: All the pages stay in one PDF.
-      - text: Each page into its own note or file.
+      - text: Each page on its own, with **Done** after each one.
         why: You'd get three files. Shoot them all in a row, then **Done**.
       - text: I stack all three pages and take one shot.
         why: Only the top one would show. Shoot them one by one.
@@ -26,5 +26,5 @@ check:
         why: Then the phone sees the edges of the page clearly.
       - text: Shooting from far away, across the room.
         why: The page would be small and blurry. Hold the phone over it.
-      - text: Darkening the room to avoid glare.
+      - text: Darkening the room.
         why: It gets even darker. You need more light.
