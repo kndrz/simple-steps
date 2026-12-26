@@ -3,8 +3,8 @@
 check:
   - question: A cake needs 40 minutes in the oven. What do you set on your phone?
     answers:
-      - text: An alarm for 40 o'clock.
-        why: An alarm rings at a set hour. A timer counts 40 minutes.
+      - text: An alarm for 5:40 pm.
+        why: You could, but you'd have to work out when 40 minutes are up. A timer does it for you.
       - text: A timer for 40 minutes.
         right: true
         why: After 40 minutes the phone rings, even if you're in another room.

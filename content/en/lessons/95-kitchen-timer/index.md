@@ -16,7 +16,7 @@ status: published
 order: 330
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "39a0d3b4a380", practice: "831183c4f7d0"}
+translatedFrom: {lang: lt, source: "a644dd590794", practice: "2a720e22e028"}
 unverified: "Nobody has seen the iPhone timer's keys or the ringing timer on a real phone in this language"
 title: Set a timer on your phone
 summary: A cake in the oven, pills in an hour, or a car in a parking zone? Your phone rings when the time is up.
@@ -28,8 +28,8 @@ uses: [set-alarm]
 skills: {kitchen-timer: Set a timer on the phone}
 platforms: [android, iphone]
 short:
-  - Open the **Clock** app and press the hourglass sign at the bottom.
-  - On an Android phone, type the time in digits; 10 minutes is 1, 0, 0, 0. Press the key at the bottom.
+  - Open the **Clock** app and press its timer tab.
+  - On an Android phone, type the time in digits or turn the minutes. Press the key at the bottom.
   - On an iPhone, turn the minutes and press the green key.
   - When the time is up, the phone rings. Press **Stop**.
 steps:
@@ -45,7 +45,9 @@ steps:
     only: [android]
     away: true
     text: |
-      Open the “Clock” app. At the bottom, press the hourglass sign (1). Type the time in digits (2): 10 minutes is 1, 0, 0, 0. Press the key at the bottom (3).
+      Open “Clock”. At the bottom, press the hourglass sign (1). Type the time (2): 10 minutes is 1, 0, 0, 0. Press the key at the bottom (3).
+
+      On a Samsung, press “Timer”, turn the minutes and press “Start”.
     image:
       src: media/shared/basics/timer-android.svg
       alt: 'Two Android phones. 1: the hourglass sign at the bottom, outlined. 2: on the next screen, the time 10:00 above a number pad, outlined. 3: the blue key with a triangle at the bottom, outlined.'
@@ -55,13 +57,14 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Open the “Clock” app. At the bottom right, press the hourglass sign (1). Turn the minutes with your finger (2). Press the green key (3).
+      Open the “Clock” app. At the bottom, press the last tab on the right (1). Turn the minutes with your finger (2). Press the green key (3).
     image:
       src: media/shared/basics/timer-iphone.svg
-      alt: 'Two iPhones. 1: the hourglass sign at the bottom right, outlined. 2: three wheels with 10 chosen in the middle one, outlined. 3: the round green key with a triangle, outlined.'
+      alt: 'Two iPhones. 1: the last tab on the right at the bottom, outlined. 2: three wheels with 10 chosen in the middle one, outlined. 3: the round green key, outlined.'
     tip: Can't find the app? On the Home Screen, swipe down and type “Clock”.
   - title: When the time is up
     kind: do
+    away: true
     text: The phone rings, even when the screen is locked. Press **Stop** (1).
     image:
       src: media/shared/basics/timer-ring.svg

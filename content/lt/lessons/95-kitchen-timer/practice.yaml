@@ -3,8 +3,8 @@
 check:
   - question: Pyragą reikia kepti 40 minučių. Ką nustatote telefone?
     answers:
-      - text: Žadintuvą 40 valandai.
-        why: Žadintuvas skamba nurodytą valandą. 40 minučių skaičiuoja laikmatis.
+      - text: Žadintuvą 17:40.
+        why: Galima, bet teks skaičiuoti, kada praeis 40 minučių. Laikmatis tai padaro pats.
       - text: Laikmatį 40 minučių.
         right: true
         why: Po 40 minučių telefonas suskambės, net jei būsite kitame kambaryje.

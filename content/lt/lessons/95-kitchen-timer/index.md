@@ -28,8 +28,8 @@ uses: [set-alarm]
 skills: {kitchen-timer: Nustatyti laikmatį telefone}
 platforms: [android, iphone]
 short:
-  - Atidarykite programėlę **Laikrodis** ir apačioje paspauskite smėlio laikrodžio ženklą.
-  - „Android“ telefone surinkite laiką skaičiais – 10 minučių yra 1, 0, 0, 0. Paspauskite mygtuką apačioje.
+  - Atidarykite programėlę **Laikrodis** ir paspauskite laikmačio skirtuką.
+  - „Android“ telefone surinkite laiką skaičiais arba pasukite minutes. Paspauskite mygtuką apačioje.
   - „iPhone“ telefone pasukite minutes ir paspauskite žalią mygtuką.
   - Kai laikas baigsis, telefonas suskambės. Paspauskite **Sustabdyti**.
 steps:
@@ -46,6 +46,8 @@ steps:
     away: true
     text: |
       Atidarykite programėlę „Laikrodis“. Apačioje paspauskite smėlio laikrodžio ženklą (1). Skaičiais surinkite laiką (2): 10 minučių – 1, 0, 0, 0. Paspauskite mygtuką apačioje (3).
+
+      „Samsung“ telefone paspauskite skirtuką „Laikmatis“, pirštu pasukite minutes ir paspauskite „Pradėti“.
     image:
       src: media/shared/basics/timer-android.svg
       alt: 'Du „Android“ telefonai. 1 – apačioje apibrėžtas smėlio laikrodžio ženklas. 2 – kitame ekrane apibrėžtas laikas 10:00 virš skaičių klaviatūros. 3 – apačioje apibrėžtas mėlynas mygtukas su trikampiu.'
@@ -55,13 +57,14 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Atidarykite programėlę „Laikrodis“. Apačioje dešinėje paspauskite smėlio laikrodžio ženklą (1). Pirštu pasukite minutes (2). Paspauskite žalią mygtuką (3).
+      Atidarykite programėlę „Laikrodis“. Apačioje paspauskite paskutinį skirtuką dešinėje (1). Pirštu pasukite minutes (2). Paspauskite žalią mygtuką (3).
     image:
       src: media/shared/basics/timer-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – apačioje dešinėje apibrėžtas smėlio laikrodžio ženklas. 2 – apibrėžti trys ratukai, viduryje pasirinkta 10. 3 – apibrėžtas žalias apvalus mygtukas su trikampiu.'
+      alt: 'Du „iPhone“ telefonai. 1 – apačioje apibrėžtas paskutinis skirtukas dešinėje. 2 – apibrėžti trys ratukai, viduryje pasirinkta 10. 3 – apibrėžtas žalias apvalus mygtukas.'
     tip: Programėlės nerandate? Pradiniame ekrane braukite žemyn ir parašykite „Laikrodis“.
   - title: Kai laikas baigsis
     kind: do
+    away: true
     text: Telefonas suskambės, net jei ekranas užrakintas. Paspauskite **Sustabdyti** (1).
     image:
       src: media/shared/basics/timer-ring.svg
