@@ -9,10 +9,12 @@
 #   svetainei („Svetainės nustatymai“ › „Mastelio keitimo lygiai“), visiems puslapiams – „Nustatymai“ › „Išvaizda“ ›
 #   „Puslapio mastelio keitimas“ (https://support.google.com/chrome/answer/96810?hl=lt). Tai – kūno tekste.
 # - Tie patys klavišai veikia „Edge“, „Firefox“ ir „Safari“. Klavišai rašomi kaip docs/TRANSLATING.md („paspauskite
-#   „Ctrl“ ir „+““), „Mac“ – „Cmd“, kaip 25 ir 31 pamokose. Pliusas – ant to paties klavišo kaip =, „Shift“ spausti
-#   nereikia: tai – „Mac“ tip'e, kartu su dažniausia klaida (klavišai spaudžiami ne kartu). „Windows“ tip'e – skaičių
-#   klaviatūros pliusas ir pelės ratukas (157179). „Safari“ neturi trijų taškų, todėl „Mac“ tip'e jų nėra.
-# - Pakeitus mastelį, „Chrome“ adreso eilutėje rodo didinamąjį stiklą: 3 žingsnio paveikslėlis.
+#   „Ctrl“ ir „+““), „Mac“ – „Cmd“, kaip 25 ir 31 pamokose. Dažniausia klaida – klavišai spaudžiami ne kartu, todėl
+#   „Kartu paspauskite“, kaip 31 ir 89 pamokose. Pliusas – ant to paties klavišo kaip =, „Shift“ spausti nereikia:
+#   tai – „Mac“ tip'e. Lietuviškame išdėstyme tas klavišas gali rašyti „ž“, todėl „Windows“ tip'e pirmas – pelės
+#   ratukas, paskui skaičių klaviatūros pliusas: jie veikia bet kuriame išdėstyme (157179).
+# - Pakeitus mastelį, „Chrome“ adreso eilutėje rodo didinamąjį stiklą: 3 žingsnio paveikslėlis. „Safari“ ir „Firefox“
+#   jo nerodo, todėl tekstas sako „„Chrome“ adreso eilutėje“.
 # - Mokinys bando šiame puslapyje (away: none): svetainė tikrinama ir su dvigubai didesniu tekstu.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/zoom/).
 id: 94-zoom-page
@@ -29,7 +31,7 @@ teaches: [zoom-page]
 skills: {zoom-page: Padidinti puslapį naršyklėje}
 platforms: [windows, mac, chromebook]
 short:
-  - Paspauskite „Ctrl“ ir „+“ – puslapis padidės. Paspauskite kelis kartus, kol skaityti bus patogu.
+  - Kartu paspauskite „Ctrl“ ir „+“ – puslapis padidės. Paspauskite kelis kartus, kol skaityti bus patogu.
   - Per didelis? „Ctrl“ ir „−“ sumažins, o „Ctrl“ ir „0“ grąžins įprastą dydį.
   - „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
   - Naršyklė įsimins dydį – kitą kartą ši svetainė atsidarys tokio pat dydžio.
@@ -52,24 +54,24 @@ steps:
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Paspauskite „Ctrl“ ir „+“ (1) – šis puslapis padidės. Paspauskite dar kartą, kol skaityti bus patogu. Per didelis? „Ctrl“ ir „−“ (2) sumažins.
+    text: Kartu paspauskite „Ctrl“ ir „+“ (1) – šis puslapis padidės. Paspauskite dar kartą, kol skaityti bus patogu. Per didelis? „Ctrl“ ir „−“ (2) sumažins.
     image:
       src: media/shared/zoom/zoom-keys-windows.svg
-      alt: 'Klaviatūra ir naršyklės langas su didelėmis raidėmis. 1 – apibrėžti du klavišai: kairėje apačioje ir su pliusu viršutinės eilės gale. 2 – apibrėžtas klavišas su minusu šalia pliuso.'
-    tip: Neveikia? Paspauskite „Ctrl“ ir pliusą skaičių klaviatūroje dešinėje. Arba laikykite „Ctrl“ ir pasukite pelės ratuką aukštyn.
+      alt: 'Klaviatūra. 1 – apibrėžti du klavišai: kairėje apačioje ir su pliusu viršutinės eilės gale. 2 – apibrėžtas klavišas su minusu šalia pliuso.'
+    tip: Neveikia? Laikykite „Ctrl“ ir pasukite pelės ratuką aukštyn. Arba paspauskite „Ctrl“ ir pliusą skaičių klaviatūroje dešinėje.
   - title: Padidinkite šį puslapį
     kind: do
     only: [mac]
     away: none
-    text: Paspauskite „Cmd“ ir „+“ (1) – šis puslapis padidės. Paspauskite dar kartą, kol skaityti bus patogu. Per didelis? „Cmd“ ir „−“ (2) sumažins.
+    text: Kartu paspauskite „Cmd“ ir „+“ (1) – šis puslapis padidės. Paspauskite dar kartą, kol skaityti bus patogu. Per didelis? „Cmd“ ir „−“ (2) sumažins.
     image:
       src: media/shared/zoom/zoom-keys-mac.svg
-      alt: 'Klaviatūra ir naršyklės langas su didelėmis raidėmis. 1 – apibrėžti du klavišai: apačioje su keturlapiu ženklu ir su pliusu viršutinės eilės gale. 2 – apibrėžtas klavišas su minusu šalia pliuso.'
-    tip: Neveikia? Paspauskite abu klavišus kartu. Pliusas – ant to paties klavišo kaip „=“.
+      alt: 'Klaviatūra. 1 – apibrėžti du klavišai: apačioje su keturlapiu ženklu ir su pliusu viršutinės eilės gale. 2 – apibrėžtas klavišas su minusu šalia pliuso.'
+    tip: Neveikia? Pliusas – ant to paties klavišo kaip „=“.
   - title: Dabar – jūsų svetainė
     kind: do
     away: true
-    text: Naujame skirtuke atidarykite svetainę, kurią skaitote dažnai – naujienas ar parduotuvę. Padidinkite ją taip pat. Didinamasis stiklas adreso eilutėje (1) rodo, kad dydis pakeistas.
+    text: Naujame skirtuke atidarykite svetainę, kurią skaitote dažnai – naujienas ar parduotuvę. Padidinkite ją taip pat. „Chrome“ adreso eilutėje atsiras didinamasis stiklas (1).
     image:
       src: media/shared/zoom/zoom-site.svg
       alt: 'Naršyklės langas su didelėmis raidėmis. 1 – adreso eilutės dešinėje apibrėžtas didinamasis stiklas su pliusu.'

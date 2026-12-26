@@ -9,15 +9,17 @@
 #   Zoom levels); for every page, Settings › Appearance › Page zoom (https://support.google.com/chrome/answer/96810).
 #   That last one is in the body.
 # - The same keys work in Edge, Firefox and Safari. Keys are written as docs/TRANSLATING.md asks (press Ctrl and +),
-#   without quotes in English; on a Mac, Cmd, as in lessons 25 and 31. The plus is on the same key as =, with no need
-#   for Shift: that is in the Mac tip, with the commonest slip (the keys pressed one after the other). The Windows tip
-#   gives the number pad's plus and the mouse wheel (157179). Safari has no three dots, so the Mac tip leaves them out.
-# - Once the zoom is changed, Chrome shows a magnifying glass in the address bar: step 3's picture.
+#   without quotes in English; on a Mac, Cmd, as in lessons 25 and 31. The commonest slip is pressing the keys one after
+#   the other, hence "together", as in lessons 31 and 89. The plus is on the same key as =, with no need for Shift: that
+#   is in the Mac tip. On some countries' keyboard layouts that key types a letter, so the Windows tip gives the mouse
+#   wheel first, then the number pad's plus: both work on any layout (157179).
+# - Once the zoom is changed, Chrome shows a magnifying glass in the address bar: step 3's picture. Safari and Firefox
+#   don't, so the text says "In Chrome".
 # - The learner tries it on this page (away: none): the site is checked with text twice as big.
 # Pictures: drawings without words, shared by every language (media/shared/zoom/).
 id: 94-zoom-page
 status: published
-translatedFrom: {lang: lt, source: "7edbf0483268", practice: "8ead7f037309"}
+translatedFrom: {lang: lt, source: "1ac10e2588d8", practice: "8ead7f037309"}
 order: 326
 group: internet
 reviewed: 2026-12-26
@@ -30,7 +32,7 @@ teaches: [zoom-page]
 skills: {zoom-page: Make a page bigger in the browser}
 platforms: [windows, mac, chromebook]
 short:
-  - Press Ctrl and + and the page gets bigger. Press it a few times, until it's easy to read.
+  - Press Ctrl and + together, and the page gets bigger. Do it a few times, until it's easy to read.
   - Too big? Ctrl and − makes it smaller, and Ctrl and 0 brings back the usual size.
   - On a Mac, use Cmd instead of Ctrl.
   - The browser remembers the size, so next time this website opens just as big.
@@ -53,24 +55,24 @@ steps:
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Press Ctrl and + (1), and this page gets bigger. Press it again until it's easy to read. Too big? Ctrl and − (2) makes it smaller.
+    text: Press Ctrl and + together (1), and this page gets bigger. Do it again until it's easy to read. Too big? Ctrl and − (2) makes it smaller.
     image:
       src: media/shared/zoom/zoom-keys-windows.svg
-      alt: 'A keyboard and a browser window with big words. 1: two keys outlined, one at the bottom left and the one with a plus at the end of the top row. 2: the key with a minus next to the plus, outlined.'
-    tip: Nothing happens? Press Ctrl and the plus on the number pad at the right. Or hold Ctrl and roll the mouse wheel up.
+      alt: 'A keyboard. 1: two keys outlined, one at the bottom left and the one with a plus at the end of the top row. 2: the key with a minus next to the plus, outlined.'
+    tip: Nothing happens? Hold Ctrl and roll the mouse wheel up. Or press Ctrl and the plus on the number pad at the right.
   - title: Make this page bigger
     kind: do
     only: [mac]
     away: none
-    text: Press Cmd and + (1), and this page gets bigger. Press it again until it's easy to read. Too big? Cmd and − (2) makes it smaller.
+    text: Press Cmd and + together (1), and this page gets bigger. Do it again until it's easy to read. Too big? Cmd and − (2) makes it smaller.
     image:
       src: media/shared/zoom/zoom-keys-mac.svg
-      alt: 'A keyboard and a browser window with big words. 1: two keys outlined, the one at the bottom with a four-loop sign and the plus at the end of the top row. 2: the minus next to it, outlined.'
-    tip: Nothing happens? Press both keys at the same time. The plus is on the same key as =.
+      alt: 'A keyboard. 1: two keys outlined, the one at the bottom with a four-loop sign and the plus at the end of the top row. 2: the minus next to it, outlined.'
+    tip: Nothing happens? The plus is on the same key as =.
   - title: Now your own website
     kind: do
     away: true
-    text: In a new tab, open a website you read often, like the news or a shop. Make it bigger the same way. A magnifying glass in the address bar (1) shows that the size has changed.
+    text: In a new tab, open a website you read often, like the news or a shop. Make it bigger the same way. In Chrome, a magnifying glass appears in the address bar (1).
     image:
       src: media/shared/zoom/zoom-site.svg
       alt: 'A browser window with big words. 1: at the right of the address bar, a magnifying glass with a plus, outlined.'
