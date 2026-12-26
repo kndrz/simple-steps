@@ -17,7 +17,7 @@
 #   „„Chromebook“ jutiklinės dalies naudojimas“): spustelėti – „Press or tap the lower half of the touchpad“; dešiniuoju –
 #   „Press or tap the touchpad with two fingers“ (arba „Alt“ ir spustelėti); slinkti – du pirštai aukštyn ir žemyn.
 # - Šioje svetainėje žingsnio tekstas pažymimas dukart spustelėjus žodį (jokio user-select: none), o dešinysis mygtukas
-#   atidaro naršyklės meniu (jį sulaiko tik „Pabandykite“ ekranas); „Esc“ meniu uždaro. Nuoroda „tab:lessons“ atidaro
+#   atidaro naršyklės meniu (jį sulaiko tik „Pabandykite“ ekranas); Esc meniu uždaro. Nuoroda „tab:lessons“ atidaro
 #   pamokų sąrašą naujame skirtuke; sąrašas ilgas (apie 15 000 taškų, 1366 × 768 ekrane), tad slinkti tikrai yra ką.
 # - Ratuko kryptis priklauso nuo nustatymų („Mac“ – „natūralus slinkimas“), todėl pamoka sako tik „pasukite ratuką“.
 # - Žodis „jutiklinis pultas“ – kaip „Microsoft“ ir „Apple“ lietuviškuose vadovuose („Google“ rašo „jutiklinė dalis“).
@@ -41,7 +41,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Spustelėti – vieną kartą paspausti kairįjį pelės mygtuką. Taip atidaromos nuorodos ir spaudžiami mygtukai svetainėse.
   - Du greiti spustelėjimai atidaro failą ar aplanką, o tekste pažymi žodį.
-  - Dešinysis mygtukas atidaro meniu su daugiau veiksmų, o „Esc“ jį uždaro.
+  - Dešinysis mygtukas atidaro meniu su daugiau veiksmų, o Esc jį uždaro.
   - Ratukas tarp mygtukų slenka puslapį.
   - 'Jutiklinis pultas: paspaudimas vienu pirštu – spustelėjimas, dviem – dešinysis mygtukas. Du pirštus stumkite aukštyn ar žemyn – puslapis slinks.'
 steps:
@@ -70,11 +70,11 @@ steps:
   - title: Spustelėkite dešiniuoju mygtuku
     kind: do
     away: none
-    text: Dešiniuoju pelės mygtuku (1) spustelėkite šį sakinį arba paspauskite jutiklinį pultą dviem pirštais iškart. Atsiras meniu (2). Nieko jame nerinkite – paspauskite „Esc“ (3), ir meniu užsidarys.
+    text: Dešiniuoju pelės mygtuku (1) spustelėkite šį sakinį arba paspauskite jutiklinį pultą dviem pirštais iškart. Atsiras meniu (2). Nieko jame nerinkite – paspauskite Esc (3), ir meniu užsidarys.
     image:
       src: media/shared/mouse/mouse-right.svg
       alt: 'Pelė, langas ir klaviatūra. 1 – apibrėžtas dešinysis pelės mygtukas. 2 – lange apibrėžtas iššokęs meniu, jo kampe rodyklė. 3 – apibrėžtas kairysis viršutinis klaviatūros klavišas.'
-    tip: Meniu neatsirado? „Windows“ – paspauskite apatinį dešinįjį jutiklinio pulto kampą, „Mac“ – laikykite Control ir spustelėkite, „Chromebook“ – laikykite Alt ir spustelėkite. Aplanke tas pats meniu leidžia, pavyzdžiui, pervardyti ar ištrinti failą.
+    tip: Meniu neatsirado? „Windows“ – paspauskite apatinį dešinįjį jutiklinio pulto kampą, „Mac“ – laikykite nuspaudę Control ir spustelėkite, „Chromebook“ – laikykite nuspaudę Alt ir spustelėkite. Aplanke tas pats meniu leidžia, pavyzdžiui, pervardyti ar ištrinti failą.
   - title: Paslinkite ilgą puslapį
     kind: do
     text: Spustelėkite [**pamokų sąrašą**](tab:lessons) – jis atsidarys naujame skirtuke. Pasukite pelės ratuką (1) arba stumkite du pirštus per jutiklinį pultą aukštyn ar žemyn – sąrašas slinks. Tada uždarykite tą skirtuką kryželiu (2).

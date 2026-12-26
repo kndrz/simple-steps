@@ -25,9 +25,9 @@ check:
   - question: Netyčia atsidarė meniu, kurio nereikia. Kaip jį uždaryti?
     answers:
       - text: Išjungiu kompiuterį.
-        why: Nereikia. Užtenka „Esc“ arba spustelėti šalia meniu.
+        why: Nereikia. Užtenka Esc arba spustelėti šalia meniu.
       - text: Spustelėju pirmą meniu eilutę.
         why: Taip pasirinksite veiksmą, o ne uždarysite meniu.
-      - text: Paspaudžiu „Esc“.
+      - text: Paspaudžiu Esc.
         right: true
         why: Meniu užsidarys, ir niekas nepasikeis.
