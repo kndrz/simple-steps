@@ -4,7 +4,7 @@ status: published
 order: 400
 group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "588cf30c63d3", practice: "ba8d5be91714"}
+translatedFrom: {lang: lt, source: "85dd32502e2a", practice: "ba8d5be91714"}
 countryChecked: [short 5, step 2 tip]
 title: Listen to a voicemail
 summary: A missed call left a message? On the phone's keypad, hold 1 and you'll hear what they said.
@@ -32,7 +32,7 @@ steps:
   - title: Call your voicemail
     kind: do
     away: true
-    text: Open the Phone app, then the number keypad. Hold 1 (1) until the call starts. The phone says there's no number? The message may come by MMS or email; open it. If not, press **Stuck?** for your operator's number.
+    text: Open the Phone app, then the number keypad. Hold 1 (1) until the call starts. The phone says there's no number? The message may come by MMS or email; open it. If not, the “Stuck?” button at the top gives your operator's number.
     image:
       src: media/shared/voicemail/vm-keypad.svg
       alt: 'A phone keypad. 1: the first key, with a two-wheel sign, outlined.'
