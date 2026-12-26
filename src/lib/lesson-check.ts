@@ -1577,9 +1577,10 @@ function checkAfterOpen(
   if (drawing !== undefined && NO_SCREEN.test(drawing)) return;
   const meets = (a?: readonly string[], b?: readonly string[]) => !a || !b || a.some((p) => b.includes(p));
   let k = i - 1;
-  const opens = (s: Step | undefined) => s?.open !== undefined && Boolean(s.there) && meets(s.only, step.only);
+  // The nearest Open key on these devices decides: without there: the learner may be back here.
+  const opens = (s: Step | undefined) => s?.open !== undefined && meets(s.only, step.only);
   while (k >= 0 && !opens(steps[k])) k--;
-  if (k < 0) return;
+  if (k < 0 || !steps[k]?.there) return;
   add(
     'error',
     'come-back',

@@ -980,6 +980,8 @@ describe('lesson checks', () => {
     expect(comeBack(steps(open, after))).toEqual(['error step 3']);
     // Not without there: (lesson 103 closes the site and comes back), nor on other devices.
     expect(comeBack(steps({ ...open, there: undefined }, after))).toEqual([]);
+    // The nearest Open key decides: a later one without there: may bring the learner back here.
+    expect(comeBack(steps(open, { ...open, there: undefined }, after))).toEqual([]);
     expect(comeBack(steps({ ...open, only: ['windows'] }, { ...after, only: ['android'] }))).toEqual([]);
     expect(comeBack(steps({ ...open, only: ['windows'] }, { ...after, only: ['windows', 'mac'] }))).toEqual(['error step 3']);
     // Nor on paper.
