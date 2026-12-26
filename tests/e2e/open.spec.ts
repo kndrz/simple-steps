@@ -482,7 +482,8 @@ for (const size of PHONE_SIZES) {
               '.player-say :is([data-prompt-copy], [data-open], [data-proof-pick]):not(.button-secondary, [hidden])',
             );
             for (const key of document.querySelectorAll<HTMLElement>(
-              '.player a[href], .player button, .player input, .player textarea, .player summary',
+              // A picture's zoom key is its "Make the picture bigger" hint, not the link over the whole picture.
+              '.player a[href]:not(.zoom-link), .player button, .player input, .player textarea, .player summary, .player .zoom-hint',
             )) {
               if (key.closest('.player-nav, dialog, [hidden]') || !key.getClientRects().length) continue;
               const r = key.getBoundingClientRect();

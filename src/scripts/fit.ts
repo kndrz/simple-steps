@@ -696,7 +696,10 @@ export function initFit() {
       return line === null || line <= keysTop() - window.scrollY + 0.5;
     };
     const wasUp = lineUp();
-    const fits = () => stillInSight(before) && (!wasUp || lineUp());
+    // So does a step's warning shown whole (fold.spec.ts: lesson 30 step 3 at 360 × 640, cut by 2px).
+    const warningUp = () => !warning?.getClientRects().length || warning.getBoundingClientRect().bottom <= keysTop() - window.scrollY + 0.5;
+    const warningWas = warningUp();
+    const fits = () => stillInSight(before) && (!wasUp || lineUp()) && (!warningWas || warningUp());
     const snug = player?.classList.contains('is-snug') ?? true;
     nav.setAttribute('data-more-first', '');
     nav.setAttribute('data-more-below', '');
