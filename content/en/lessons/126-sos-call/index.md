@@ -4,7 +4,7 @@ status: published
 order: 366
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "4bb0dd7bc28a", practice: "586c8b9f8f73"}
+translatedFrom: {lang: lt, source: "7357d7490e0a", practice: "586c8b9f8f73"}
 unverified: "The Apple and Google words are checked against the help pages (2026-12-26); the Samsung SOS row is not; none were read from a real screen"
 title: Call for help fast with the side buttons
 summary: An emergency and no time to unlock the phone? The side buttons call the emergency number for you.
@@ -25,8 +25,7 @@ steps:
     kind: read
     only: [iphone]
     text: |
-      In an emergency, hold a volume button (1) and the side button (2) together. Sliders appear, a countdown starts, then the phone calls the emergency number.
-    warning: "Don't try it now: the phone really calls the emergency number."
+      Just read this; don't press now. In an emergency, hold a volume button (1) and the side button (2) together. Sliders appear, a countdown starts, then the phone calls the emergency number.
     image:
       src: media/shared/sos/sos-iphone.svg
       alt: 'A phone with sliders on the screen. 1: the volume buttons on the left outlined. 2: the side button on the right outlined.'
@@ -34,8 +33,7 @@ steps:
     kind: read
     only: [android]
     text: |
-      In an emergency, quickly press the side button that turns the screen off (1) 5 times. A big red circle appears: hold it, or wait 5 seconds, and the phone calls the emergency number.
-    warning: "Don't try it now: the phone really calls the emergency number."
+      Just read this; don't press now. In an emergency, quickly press the side button that turns the screen off (1) 5 times. A big red circle appears: hold it, or wait 5 seconds, and the phone calls the emergency number.
     image:
       src: media/shared/sos/sos-android.svg
       alt: 'A phone with a big red circle on the screen. 1: the side button on the right outlined, with five dots next to it.'

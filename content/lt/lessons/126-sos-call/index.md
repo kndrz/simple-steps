@@ -41,8 +41,7 @@ steps:
     kind: read
     only: [iphone]
     text: |
-      Nelaimės atveju kartu laikykite garsumo mygtuką (1) ir šoninį mygtuką (2). Atsiras slankikliai, prasidės atgalinis skaičiavimas, tada telefonas paskambins 112.
-    warning: Dabar nebandykite – telefonas tikrai paskambins 112.
+      Tik perskaitykite – dabar nespauskite. Nelaimės atveju kartu laikykite garsumo mygtuką (1) ir šoninį mygtuką (2). Atsiras slankikliai, prasidės atgalinis skaičiavimas, tada telefonas paskambins 112.
     image:
       src: media/shared/sos/sos-iphone.svg
       alt: 'Telefonas su slankikliais ekrane. 1 – kairėje apibrėžti garsumo mygtukai. 2 – dešinėje apibrėžtas šoninis mygtukas.'
@@ -50,8 +49,7 @@ steps:
     kind: read
     only: [android]
     text: |
-      Nelaimės atveju greitai 5 kartus paspauskite šoninį mygtuką (1), kuriuo išjungiate ekraną. Atsiras raudonas apskritimas: palaikykite jį arba palaukite 5 sekundes, ir telefonas paskambins 112.
-    warning: Dabar nebandykite – telefonas tikrai paskambins 112.
+      Tik perskaitykite – dabar nespauskite. Nelaimės atveju greitai 5 kartus paspauskite šoninį mygtuką (1), kuriuo išjungiate ekraną. Atsiras raudonas apskritimas: palaikykite jį arba palaukite 5 sekundes, ir telefonas paskambins 112.
     image:
       src: media/shared/sos/sos-android.svg
       alt: 'Telefonas su dideliu raudonu apskritimu ekrane. 1 – dešinėje apibrėžtas šoninis mygtukas, šalia penki taškai.'
