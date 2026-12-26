@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 128 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikrame telefone.
+check:
+  - question: Gavote telefoną, kuris kalba nežinoma kalba. Kaip rasite nustatymus?
+    answers:
+      - text: Ieškosiu krumpliaračio ženklo.
+        right: true
+        why: Krumpliaratis visuose telefonuose reiškia nustatymus, kokia bebūtų kalba.
+      - text: Spaudysiu viską iš eilės.
+        why: Taip galite ką nors pakeisti netyčia. Ieškokite krumpliaračio – tai nustatymai.
+      - text: Nešiu telefoną į parduotuvę.
+        why: Nebūtina. Krumpliaratis ir gaublys nuves iki kalbų, net jei žodžių neskaitote.
+  - question: Kalbų sąrašas ilgas ir svetima kalba. Kaip atpažinsite lietuvių kalbą?
+    answers:
+      - text: Ji parašyta lietuviškai – „Lietuvių“.
+        right: true
+        why: Kiekviena kalba sąraše parašyta savo žodžiu, todėl ją rasite.
+      - text: Ji visada pirma sąraše.
+        why: Ne, kalbos surikiuotos, o pirma dažnai būna dabartinė. Ieškokite žodžio „Lietuvių“.
+      - text: Pažymėta vėliavėle.
+        why: Vėliavėlių paprastai nėra. Ieškokite žodžio „Lietuvių“.
+  - question: Pakeitėte kalbą, bet viena programėlė liko angliška. Ką tai reiškia?
+    answers:
+      - text: Ji neturi lietuvių kalbos.
+        right: true
+        why: Programėlė rodo tik tas kalbas, kurias turi. Telefonas nustatytas gerai.
+      - text: Kalbos pakeisti nepavyko.
+        why: Pavyko – kiti meniu jau lietuviški. Ta programėlė tiesiog neturi lietuvių kalbos.
+      - text: Programėlę reikia ištrinti.
+        why: Nebūtina. Ji veikia kaip veikusi, tik angliškai.
