@@ -10,7 +10,7 @@
 # Pictures: drawings without words (media/shared/chat/wadl-*.svg).
 id: 170-whatsapp-autodownload
 status: published
-translatedFrom: {lang: lt, source: "fe20d4156ea6", practice: "08f415b804bc"}
+translatedFrom: {lang: lt, source: "2fc5e472b0d1", practice: "08f415b804bc"}
 order: 410
 group: device
 reviewed: 2026-12-26
@@ -57,20 +57,20 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Press the first line. Untick the film sign, videos (1), and press **OK** (2). Do the same in the other two lines.
+    text: Press the second line, with “Wi-Fi” (1). Untick the third line, by the film sign, videos (2), and press **OK** (3). A tick there in the other lines? Untick it too.
     image:
       src: media/shared/chat/wadl-android.svg
-      alt: 'A phone with a window of four ticked lines. 1, the line with a film sign and no tick is outlined. 2, at the bottom, the green word on the right is outlined.'
+      alt: 'Two phones. 1, in a list, the second of three lines is outlined. 2, in a window, the third line, with a film sign and no tick, is outlined. 3, at the bottom, the green word on the right is outlined.'
       marked: [OK]
     tip: Phone full of photos too? Untick the picture sign as well.
   - title: Turn videos off
     kind: do
     away: true
     only: [iphone]
-    text: Press the line with a film sign, videos (1). Choose the first line, **Never** (2).
+    text: Press the third line, with a film sign, videos (1). Choose the first line, **Never** (2).
     image:
       src: media/shared/chat/wadl-iphone.svg
-      alt: 'Two phones. 1, in the list, the line with a film sign is outlined. 2, in the next list, the first line with a tick is outlined.'
+      alt: 'Two phones. 1, in the list, the third line, with a film sign, is outlined. 2, in the next list, the first line with a tick is outlined.'
       marked: [Never]
     tip: Phone full of photos too? Do the same in the line with a picture sign.
 ---

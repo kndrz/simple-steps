@@ -57,20 +57,20 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Paspauskite pirmą eilutę. Nuimkite varnelę prie juostos ženklo – vaizdo įrašų (1) – ir paspauskite **Gerai** (2). Tą patį padarykite kitose dviejose eilutėse.
+    text: Paspauskite antrą eilutę, su „Wi-Fi“ (1). Nuimkite varnelę trečioje eilutėje, prie juostos ženklo – vaizdo įrašų (2) – ir paspauskite **Gerai** (3). Kitose eilutėse ten varnelė? Nuimkite ir ją.
     image:
       src: media/shared/chat/wadl-android.svg
-      alt: 'Telefonas su langu ir keturiomis eilutėmis su varnelėmis. 1 – apibrėžta eilutė su juostos ženklu be varnelės. 2 – apačioje apibrėžtas žalias žodis dešinėje.'
+      alt: 'Du telefonai. 1 – sąraše apibrėžta antroji iš trijų eilučių. 2 – lange iš keturių eilučių apibrėžta trečioji, su juostos ženklu be varnelės. 3 – apačioje apibrėžtas žalias žodis dešinėje.'
       marked: [Gerai]
     tip: Telefonas pilnas ir nuotraukų? Nuimkite varnelę ir prie paveikslėlio ženklo.
   - title: Išjunkite vaizdo įrašus
     kind: do
     away: true
     only: [iphone]
-    text: Paspauskite eilutę su juostos ženklu – vaizdo įrašus (1). Pasirinkite pirmąją eilutę, **Niekada** (2).
+    text: Paspauskite trečią eilutę, su juostos ženklu – vaizdo įrašus (1). Pasirinkite pirmąją eilutę, **Niekada** (2).
     image:
       src: media/shared/chat/wadl-iphone.svg
-      alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su juostos ženklu. 2 – kitame sąraše apibrėžta pirmoji eilutė su varnele.'
+      alt: 'Du telefonai. 1 – sąraše apibrėžta trečioji eilutė su juostos ženklu. 2 – kitame sąraše apibrėžta pirmoji eilutė su varnele.'
       marked: [Niekada]
     tip: Telefonas pilnas ir nuotraukų? Tą patį padarykite eilutėje su paveikslėlio ženklu.
 ---
