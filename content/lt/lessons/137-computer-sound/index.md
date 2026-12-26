@@ -68,13 +68,13 @@ steps:
       src: media/shared/sound/sound-chromebook.svg
       alt: 'Ekranas. 1 – apačioje dešinėje apibrėžtas laikas. 2 – atsidariusiame lange apibrėžtas garsumo slankiklis.'
     tip: Garsumo klavišai yra ir viršutinėje klaviatūros eilėje – su garsiakalbio ženklais.
-  - title: Garsas – į ausines
+  - title: Garsas skamba ne ausinėse?
     kind: do
     away: true
-    text: Ausinės įjungtos, o garsas – iš garsiakalbių? Vėl atidarykite garso langą kaip ankstesniame žingsnyje. Spustelėkite rodyklę šalia slankiklio (1) ir pasirinkite eilutę su ausinių ženklu (2).
+    text: Spustelėkite rodyklę šalia slankiklio (1) ir pasirinkite eilutę su ausinių ženklu (2). Garso langą atidarykite kaip ankstesniame žingsnyje.
     image:
       src: media/shared/sound/sound-output.svg
       alt: 'Garso langas. 1 – dešinėje nuo slankiklio apibrėžta rodyklė. 2 – sąraše apibrėžta eilutė su ausinių ženklu.'
     tip: Rodyklės nematote („Mac“)? Spustelėkite patį garso langelį.
 ---
-Visur tylu, net slankiklis dešinėje? Patikrinkite, ar nenutildytas pats vaizdo įrašas – jo apačioje irgi yra garsiakalbio ženklas. Belaidės ausinės? Pirmiausia prijunkite jas prie kompiuterio per „Bluetooth“.
+Visur tylu, net slankiklis dešinėje? Patikrinkite, ar nenutildytas pats vaizdo įrašas – jo apačioje irgi yra garsiakalbio ženklas. Belaidės ausinės? Pirmiausia jas prijunkite prie kompiuterio.

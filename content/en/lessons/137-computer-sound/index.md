@@ -4,7 +4,7 @@ status: published
 order: 377
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "37175d9f3283", practice: "c8ec2488fb97"}
+translatedFrom: {lang: lt, source: "4f1bab14a9e9", practice: "c8ec2488fb97"}
 title: Set the sound on a computer
 summary: A video is silent, or plays outside your headphones? It's all in one sign by the clock.
 minutes: 3
@@ -57,13 +57,13 @@ steps:
       src: media/shared/sound/sound-chromebook.svg
       alt: 'A screen. 1: the time at the bottom right outlined. 2: the volume slider in the panel that opened, outlined.'
     tip: There are volume keys in the top row of the keyboard too, with speaker signs.
-  - title: Sound into the headphones
+  - title: Sound not in your headphones?
     kind: do
     away: true
-    text: Headphones on, but the sound comes from the speakers? Open the sound panel again as in the last step. Click the arrow next to the slider (1) and pick the line with a headphones sign (2).
+    text: Click the arrow next to the slider (1) and pick the line with a headphones sign (2). Open the sound panel as in the last step.
     image:
       src: media/shared/sound/sound-output.svg
       alt: 'A sound panel. 1: the arrow right of the slider outlined. 2: the line with a headphones sign in the list outlined.'
     tip: No arrow (Mac)? Click the sound box itself.
 ---
-Silent everywhere, even with the slider to the right? Check that the video itself isn't muted: there's a speaker sign under it too. Wireless headphones? Connect them to the computer by Bluetooth first.
+Silent everywhere, even with the slider to the right? Check that the video itself isn't muted: there's a speaker sign under it too. Wireless headphones? Connect them to the computer first.
