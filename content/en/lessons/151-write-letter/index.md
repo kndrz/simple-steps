@@ -4,7 +4,7 @@ status: published
 order: 391
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "ca3d12c58da7", practice: "3b37dd9cbfab"}
+translatedFrom: {lang: lt, source: "4e50af7a85fc", practice: "3b37dd9cbfab"}
 unverified: "No one has seen Google Docs' “Untitled document”, “File”, “Download” and “PDF Document” in this language on a real screen"
 title: Write a letter on the computer and save it
 summary: Need to type an application or a letter, and there's no Word? Google Docs is free in the browser and saves by itself.
@@ -35,7 +35,8 @@ steps:
   - title: Open a blank page
     kind: do
     open: https://docs.new
-    text: Press **Open docs.new**, and a blank page opens in a new tab (1). Asked to sign in? Use your Google account, the same as for Gmail. Then type.
+    text: Press **Open docs.new**, and a blank page opens in a new tab (1).
+    there: Asked to sign in? Use your Google account, the same as for Gmail. Then type.
     image:
       src: media/shared/docs/docs-open.svg
       alt: 'A browser. 1: a blank page with a blinking line outlined.'

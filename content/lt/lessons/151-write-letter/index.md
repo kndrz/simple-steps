@@ -41,7 +41,8 @@ steps:
   - title: Atidarykite tuščią lapą
     kind: do
     open: https://docs.new
-    text: Paspauskite **Atidaryti docs.new** – naujame skirtuke atsidarys tuščias lapas (1). Prašo prisijungti? Įveskite „Google“ paskyrą – tą pačią, kaip „Gmail“. Tada rašykite.
+    text: Paspauskite **Atidaryti docs.new** – naujame skirtuke atsidarys tuščias lapas (1).
+    there: Prašo prisijungti? Prisijunkite „Google“ paskyra – ta pačia, kaip „Gmail“. Tada rašykite.
     image:
       src: media/shared/docs/docs-open.svg
       alt: 'Naršyklė. 1 – apibrėžtas tuščias lapas su mirksinčiu brūkšneliu.'
