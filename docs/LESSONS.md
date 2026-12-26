@@ -61,7 +61,8 @@ too), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-l
    `prompt:` (box + **1. Copy**), `open:` (**2. Open „ChatGPT“**, named by `{name:}`), `there:` (3. what
    to do there, in one line: "Hold a finger in the box, press **Paste**, then the arrow."), and the
    player adds 4. the way back and the cookie line. The step's text is at most one short line.
-   For practising paste on the page itself, `field:` puts a real box to paste into. `proof: true`
+   For practising paste on the page itself, `field:` puts a real box to paste into; `fieldText:`
+   puts words in it already, for a step that has the learner fix them (lesson 23). `proof: true`
    puts a box that shows the learner's own screenshot (picked from the phone's photos or pasted on a
    computer): the proof that it worked, shown in the browser only, never sent (lesson 31).
 3. **Your own** case: one case, one short preparation line, then the Do block. No second or third
@@ -529,6 +530,11 @@ task in that tab. The site's line ends
 with a link, "Tab gone? Open Google again" (`wayBack.site.reopen`): the Open key's address once
 more, in a new tab, for the learner whose tab Back closed (on the shortest phones, 568px, it
 follows the step's text, so the picture keeps its room).
+So a step done in that tab never says `away: none` (paper, this page or its example): with it the
+step gets no site's line and no way back to the tab. After an Open key with `there:` (the learner
+works in the site) `lessons:check` stops it (rule `come-back`; lessons 51 and 114 had it). An Open
+key without `there:` may send the learner back here (lesson 103 closes the site and presses the
+keys on this page), so its next steps may keep `away: none`.
 Under the text, **Show me how to switch tabs** opens lesson 0's drawing of both ways on the
 learner's device over the step (`wayBack.how.<device>.<n>`, numbered like the drawing): the
 lesson's address stays. The page's tab is named after the site and the step first ("Ir aš moku ·
@@ -996,8 +1002,8 @@ fix (`I am comign`).
   and a step "do it for real" follows. In an `app-tour` or a `stay-safe` lesson it may be any `do`
   step, and that same step is then done for real: lesson 16 practises its step 6, the switch that
   stops AI training, on a `settings` screen (find the row among look-alikes, open it, switch it
-  off); lesson 20 practises its step 4, who made the extension (open it from the list, read its
-  maker: the store's `details: true`), and never presses **Add to Chrome**, which step 6 teaches.
+  off); a practice on the store screen can open an extension from the list and read its maker (the
+  store's `details: true`) without ever pressing **Add to Chrome**.
   A label in bold is the step's own word: where a step keeps the English screen label (**Settings**),
   the practice's rows and asks use it too, whole (the step searches **Google vertėjas**: the practice
   types that, not **vertėjas**), and the tasks press the parts in the order the step's text names
