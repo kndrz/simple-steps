@@ -17,27 +17,28 @@ platforms: [android, iphone, windows, mac, chromebook]
 # Facts checked (not learner text), read 2026-12-26:
 # - Why this lesson: changing jobs at any age means a first CV in years, and a list of jobs in plain words is enough
 #   for AI to lay it out. The model is lesson 09 (a price quote from notes): See, Do in a new chat, Your own in the
-#   same chat.
+#   same chat; then lesson 07's last step, copy it out and finish it there (walk round 24: "delete it" said where, and
+#   the copy step is an action, so it is a step's text, not a tip).
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/ (as lessons 09 and 10).
 # - Chats may be used to improve the model unless the setting is switched off, so the name, phone, address, date of
 #   birth and personal code (asmens kodas) stay out of the chat: old CVs and Europass-style forms carry them (short 3,
-#   step 3, check question 2): https://help.openai.com/en/articles/7730893-data-controls-faq
+#   step 3 and its title, check question 2): https://help.openai.com/en/articles/7730893-data-controls-faq
 # - The EU's youth portal, in Lithuanian („Išskirtinį gyvenimo aprašymą padėsiantis parengti kontrolinis sąrašas“,
 #   https://youth.europa.eu/sites/default/files/making_your_cv_standout_lt_2.pdf): a CV fits „į ne daugiau kaip du
-#   puslapius“; „Kiekvienam darbui, dėl kurio teikiate paraišką, susikurkite atskirą CV“ (step 3's tip, question 3).
+#   puslapius“; „Kiekvienam darbui, dėl kurio teikiate paraišką, susikurkite atskirą CV“ (step 4's tip, question 3).
 # - chatgpt.com, signed out, from the EU (lessons 09 and 10, read live 2026-12-19): a cookie window first; no account
 #   needed.
 # - Step 1's answer is made up to show an added line, so it stands under „DI programėlė“, never under a product's
 #   name (builder rule 6). Step 2's prompt has not been asked live yet: a walker asks it once on chatgpt.com and
 #   notes what ChatGPT adds.
-# Pictures: lesson 09's drawings (public/media/shared/explain/clean-copy.svg, public/media/shared/chatgpt/), shared by
-#   every language.
+# Pictures: lesson 09's drawings (public/media/shared/explain/clean-copy.svg, public/media/shared/chatgpt/) and lesson 07's
+#   copy drawing (chatgpt/phone-copy.svg), shared by every language.
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros nereikia.
   - 'Savais žodžiais parašykite, kur ir kada dirbote, ką darėte ir ką mokate. Pridėkite: „Parašyk trumpą gyvenimo aprašymą. Nieko nepridėk.“'
-  - Vardo, telefono, adreso, gimimo datos ir asmens kodo DI nerašykite – ko reikia, įrašysite patys.
-  - Perskaitykite kiekvieną eilutę. Ko nedarėte, ištrinkite.
-  - Tinka? Po atsakymu spauskite du lapelius ir įklijuokite tekstą į dokumentą ar laišką.
+  - Vardo, telefono, adreso, gimimo datos ir asmens kodo DI nerašykite.
+  - Po atsakymu spauskite du lapelius ir įklijuokite tekstą į dokumentą ar laišką.
+  - Ten perskaitykite kiekvieną eilutę ir ištrinkite, ko nedarėte. Tada įrašykite vardą ir telefoną.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/clean-copy.svg
@@ -50,7 +51,7 @@ explain:
 steps:
   - title: 'Pažiūrėkite: iš užrašų – gyvenimo aprašymas'
     kind: read
-    text: 'Paryškintos eilutės užrašuose nebuvo: ją pridėjo DI, nors prašėte nepridėti. Tokią ištrinkite.'
+    text: 'Paryškintos eilutės užrašuose nebuvo: ją pridėjo DI, nors prašėte nepridėti. Tokią eilutę reikės ištrinti.'
     example:
       app: DI programėlė
       turns:
@@ -80,17 +81,24 @@ steps:
       alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
       marked: [Įklijuoti, Ctrl, V]
     tip: 'Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
-  - title: Dabar – jūsų gyvenimo aprašymas
+  - title: Jūsų gyvenimo aprašymas – be asmens kodo ir adreso
     kind: do
     text: |
       Tame pačiame pokalbyje, laukelyje (1), parašykite savo darbus su metais ir ką mokate. Vardo, telefono, adreso, gimimo datos ir asmens kodo nerašykite. Pridėkite: „Parašyk trumpą gyvenimo aprašymą. Nieko nepridėk.“ Spauskite rodyklę (2).
-
-      Atsakymą perskaitykite eilutę po eilutės.
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'
       marked: [rodyklę]
-    tip: Tinka? Po atsakymu spauskite du lapelius, įklijuokite tekstą į dokumentą ar laišką ir įrašykite vardą bei telefoną. Siunčiate į kitą darbą? Įklijuokite skelbimą ir paprašykite pritaikyti, bet nieko nepridėti.
+    tip: Užtenka kelių eilučių, kaip pavyzdyje – metai, darbovietė ir ką darėte.
+  - title: Nukopijuokite ir užbaikite
+    kind: do
+    away: true
+    text: |
+      Po atsakymu spauskite du lapelius ir įklijuokite tekstą į dokumentą ar laišką. Ten perskaitykite kiekvieną eilutę: ko nedarėte, ištrinkite. Tada įrašykite vardą ir telefoną.
+    image:
+      src: media/shared/chatgpt/phone-copy.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
+    tip: Patogiau taisyti pokalbyje? Parašykite DI, ką ištrinti, pavyzdžiui, „Ištrink eilutę apie komandą“. Tada nukopijuokite naują atsakymą. Siunčiate į kitą darbą? Įklijuokite skelbimą ir paprašykite pritaikyti, bet nieko nepridėti.
 ---
 Ką dirbote, žinote jūs. DI iš jūsų užrašų padaro tvarkingą tekstą.
 
