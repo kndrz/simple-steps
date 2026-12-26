@@ -50,7 +50,7 @@ steps:
     image:
       src: media/shared/search/search-windows.svg
       alt: 'Atidarytas pradžios meniu. 1 – viršuje apibrėžtas paieškos laukelis su žodžiu. 2 – po juo apibrėžta pirmoji rasta eilutė.'
-    tip: Taip atidarysite ir programą – pavyzdžiui, įrašę „Užrašinė“.
+    tip: Klavišo nerandate? Spustelėkite didinamąjį stiklą ar laukelį „Ieškoti“ apačioje, šalia pradžios mygtuko. Taip atidarysite ir programą – pavyzdžiui, įrašę „Užrašinė“ (angliškame „Windows“ – „Notepad“).
   - title: Ieškokite
     kind: do
     only: [mac]
@@ -59,7 +59,7 @@ steps:
     image:
       src: media/shared/search/search-mac.svg
       alt: 'Ekrano viduryje paieškos langas. 1 – apibrėžtas paieškos laukelis su žodžiu. 2 – po juo apibrėžta pirmoji rasta eilutė.'
-    tip: Taip atidarysite ir programą – pavyzdžiui, įrašę „Notes“.
+    tip: Arba spustelėkite didinamąjį stiklą viršutinėje juostoje, dešinėje. Taip atidarysite ir programą – pavyzdžiui, įrašę „Notes“.
   - title: Ieškokite
     kind: do
     only: [chromebook]
@@ -68,7 +68,7 @@ steps:
     image:
       src: media/shared/search/search-chromebook.svg
       alt: 'Ekrano apačioje kairėje atidarytas langas. 1 – viršuje apibrėžtas paieškos laukelis su žodžiu. 2 – po juo apibrėžta pirmoji rasta eilutė.'
-    tip: Taip atidarysite ir programą – pavyzdžiui, įrašę „Failai“.
+    tip: Arba spustelėkite apskritimą apačioje kairėje. Taip atidarysite ir programą – pavyzdžiui, įrašę „Failai“.
   - title: Dabar patys
     kind: do
     away: true
@@ -76,6 +76,6 @@ steps:
     image:
       src: media/shared/search/search-calculator.svg
       alt: 'Paieškos langas. 1 – apibrėžtas laukelis su žodžiu. 2 – apibrėžta pirmoji eilutė su skaičiuotuvo ženklu.'
-    tip: Nieko neranda? „Mac“ ir „Chromebook“ įrašykite „Calculator“ – ten programa vadinasi taip.
+    tip: Nieko neranda? Jei kompiuteris angliškas (o „Mac“ – visada), įrašykite „Calculator“.
 ---
 Nieko neranda? Pabandykite kitą žodį – pavyzdžiui, ne „sąskaita“, o įmonės pavadinimą. Atsisiųsti failai dažniausiai būna aplanke „Atsisiuntimai“ – kaip jį rasti, rodo 53 pamoka.

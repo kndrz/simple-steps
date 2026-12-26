@@ -4,7 +4,7 @@ status: published
 order: 378
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "a4a4abb306c3", practice: "19055f1a089a"}
+translatedFrom: {lang: lt, source: "664aec9830d3", practice: "19055f1a089a"}
 title: Find a file or a program by searching
 summary: Can't find a file or a program? One word from its name is enough; the computer finds it for you.
 minutes: 3
@@ -39,7 +39,7 @@ steps:
     image:
       src: media/shared/search/search-windows.svg
       alt: 'The Start menu open. 1: the search box with a word at the top outlined. 2: the first line found below it outlined.'
-    tip: That opens a program too, for example when you type “Notepad”.
+    tip: Can't find the key? Click the magnifier or the Search box at the bottom, next to Start. That opens a program too, for example when you type “Notepad”.
   - title: Search
     kind: do
     only: [mac]
@@ -48,7 +48,7 @@ steps:
     image:
       src: media/shared/search/search-mac.svg
       alt: 'A search window in the middle of the screen. 1: the search box with a word outlined. 2: the first line found below it outlined.'
-    tip: That opens a program too, for example when you type “Notes”.
+    tip: Or click the magnifier at the top right of the menu bar. That opens a program too, for example when you type “Notes”.
   - title: Search
     kind: do
     only: [chromebook]
@@ -57,7 +57,7 @@ steps:
     image:
       src: media/shared/search/search-chromebook.svg
       alt: 'A window open at the bottom left of the screen. 1: the search box with a word at the top outlined. 2: the first line found below it outlined.'
-    tip: That opens a program too, for example when you type “Files”.
+    tip: Or click the circle at the bottom left. That opens a program too, for example when you type “Files”.
   - title: Your turn
     kind: do
     away: true
@@ -65,6 +65,6 @@ steps:
     image:
       src: media/shared/search/search-calculator.svg
       alt: 'A search window. 1: the box with a word outlined. 2: the first line, with a calculator sign, outlined.'
-    tip: Nothing found? Try the name the program has on your computer.
+    tip: Nothing found? Try the program's name in the language your computer uses.
 ---
 Nothing found? Try another word, for example the company's name instead of “bill”. Downloaded files are usually in the Downloads folder; lesson 53 shows how to find it.
