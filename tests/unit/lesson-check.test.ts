@@ -1756,7 +1756,8 @@ describe('rule sensitive: a step that names a secret says whether its screen hol
 
   it("the shipped lists name a card's details, a code from the bank, a PIN and remote access, not a map's card or a QR code", () => {
     // The lists as the check reads them (hintWordsOf keeps capitals).
-    const named = (lang: string, text: string) => secretWordsIn(text, hintWordsOf(localeFiles[lang]?.meta).secret).length > 0;
+    const named = (lang: string, text: string) =>
+      secretWordsIn(text, hintWordsOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined).secret ?? []).length > 0;
     const yes = {
       lt: [
         'Įveskite kortelės duomenis.',
