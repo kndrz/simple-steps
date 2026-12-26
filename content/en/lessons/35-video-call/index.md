@@ -31,7 +31,7 @@
 # The pictures are drawings without words, shared by all languages (media/shared/calls/, media/shared/phone/).
 id: 35-video-call
 status: published
-translatedFrom: {lang: lt, source: "c938136753e2", practice: "67b5cdb8f24a"}
+translatedFrom: {lang: lt, source: "bf36cee63639", practice: "67b5cdb8f24a"}
 order: 115
 group: talk
 reviewed: 2026-12-24
