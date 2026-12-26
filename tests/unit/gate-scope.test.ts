@@ -22,6 +22,7 @@ function scope(files: Record<string, string>, event = 'pull_request'): Record<st
   write('content/en/lessons/01-email/index.md', 'image: media/shared/mail/inbox.svg\n');
   write('content/lt/lessons/01-email/index.md', 'image: media/shared/mail/inbox.svg\n');
   write('content/en/lessons/02-other/index.md', 'text\n');
+  write('content/en/lessons/03-detour/index.md', 'detour: 02-other\n');
   write('src/a.ts', '');
   git('add', '-A');
   git('commit', '-qm', 'main');
@@ -47,7 +48,8 @@ const sorted = (list: string) => list.split(',').sort().join(',');
 describe('gate-scope.sh', () => {
   it("a pull request of lessons' own files walks those lessons, in two jobs", () => {
     const out = scope({ 'content/lt/lessons/02-other/index.md': 'new\n', 'changes/x.md': 'x\n' });
-    expect(out.lessons).toBe('02-other');
+    // 03-detour names 02-other (a detour): its pages are walked too.
+    expect(sorted(out.lessons ?? '')).toBe('02-other,03-detour');
     expect(JSON.parse(out.matrix ?? '').map((j: { tests: string }) => j.tests)).toEqual(['all', 'all']);
   });
 
@@ -61,7 +63,13 @@ describe('gate-scope.sh', () => {
   });
 
   it('any other file, or main, walks every lesson in four jobs', () => {
-    for (const out of [scope({ 'src/a.ts': 'x' }), scope({ 'content/lt/levels.yaml': 'x' }), scope({ 'changes/x.md': 'x' }, 'push')]) {
+    // capture/: its marks and numbers feed every lesson's screenshots.
+    for (const out of [
+      scope({ 'src/a.ts': 'x' }),
+      scope({ 'content/lt/levels.yaml': 'x' }),
+      scope({ 'capture/picture-marks.json': '{}' }),
+      scope({ 'changes/x.md': 'x' }, 'push'),
+    ]) {
       expect(out.lessons).toBe('');
       expect(JSON.parse(out.matrix ?? '').length).toBe(4);
     }
