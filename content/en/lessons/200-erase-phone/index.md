@@ -34,7 +34,8 @@
 id: 200-erase-phone
 status: published
 unverified: "nobody erased a real phone: the button names come from Samsung's, Google's and Apple's help pages; not seen on a real screen: the layouts in the drawings, the welcome screen, and whether a Samsung asks about the eSIM"
-translatedFrom: {lang: lt, source: "a9282c03956c", practice: "88bc82e0714c"}
+countryChecked: [step 1 tip]
+translatedFrom: {lang: lt, source: "192f39355739", practice: "88bc82e0714c"}
 order: 470
 group: device
 reviewed: 2026-12-26
@@ -48,27 +49,29 @@ skills: {erase-phone: Erase a phone before giving it away}
 uses: [move-phone, photo-backup]
 platforms: [android, iphone]
 short:
-  - Once a phone is erased, nothing on it comes back. First check that your photos, contacts and messages are on the new one.
+  - Once a phone is erased, nothing on it comes back. First check your photos, contacts and messages on the new one, and sign in to your bank there.
   - Take the SIM and memory cards out of the old phone. Read this lesson on another device.
   - On a Samsung, remove your Google account, then open **Settings**, **General management**, **Reset**, **Factory data reset**.
   - On an iPhone, open **Settings**, **General**, **Transfer or Reset iPhone**, **Erase All Content and Settings**.
   - Before the last button, look once more. Is it really the old phone in your hand?
+country:
+  step 1 tip: the sign-in and bank apps that must work on the new phone first
 steps:
   - title: Check the new phone first
     kind: do
     away: none
     sensitive: false
-    text: On the new phone, open your photos, contacts and messages (1), then call someone (2). Is anything missing? Don't erase the old one, as nothing comes back. First [move everything](lesson:63-new-phone) and [save your photos](lesson:36-photo-backup).
+    text: Don't read this on the old phone. On the new one, open photos, contacts and messages (1), call someone (2) and sign in to your bank. Something doesn't work? Don't erase yet. First [move everything](lesson:63-new-phone) and [save your photos](lesson:36-photo-backup).
     image:
       src: media/shared/erase/check-new.svg
       alt: 'The new phone’s home screen. 1: three apps at the top, circled: photos, contacts and messages. 2: the green phone sign at the bottom, circled.'
-    tip: Check your WhatsApp chats and your bank app too. If the bank app doesn't work on the new phone yet, you may need the old one.
+    tip: Check WhatsApp and every app that gives you sign-in codes too. If you erase the old phone too early, you may be locked out of your bank.
   - title: Take the cards out of the old one
     kind: do
     only: [android]
     away: none
     sensitive: true
-    text: Don't read this on the old phone, as it will be empty. Charge it and keep it on Wi-Fi. Press the hole (1). Take out the SIM (2) and memory card (3), which isn't erased. Have your passwords ready.
+    text: Charge the old phone and keep it on Wi-Fi. Press the hole (1). Take out the SIM (2) and memory card (3), which isn't erased. Have your passwords ready.
     image:
       src: media/shared/erase/cards-android.svg
       alt: 'The edge of a phone and its card tray, pulled out. 1: a small hole with a pin in it, circled. 2: the white SIM card in the tray, circled. 3: the black memory card beside it, circled.'
@@ -78,7 +81,7 @@ steps:
     only: [iphone]
     away: none
     sensitive: true
-    text: Read on the new phone or a computer, as the old one will be empty. Charge it. Press a paper clip into the hole (1) and take out the SIM card (2). Have the code and Apple password ready.
+    text: Charge the old phone and keep it on Wi-Fi. Press a paper clip into the hole (1) and take out the SIM card (2). Have the code and Apple password ready.
     image:
       src: media/shared/erase/cards-iphone.svg
       alt: 'The side of a phone and its card tray, pulled out. 1: a small hole with a pin in it, circled. 2: the white SIM card in the tray, circled.'
@@ -94,7 +97,7 @@ steps:
       alt: 'Three Android screens. 1: the top line with a person sign, circled. 2: in a list, the line with the letter G, circled. 3: at the bottom of the account page, the button with a bin, circled.'
       marked: [Manage accounts, Remove account]
       unmarked: {Settings: earlier, Accounts and backup: earlier}
-    tip: Several Google accounts? Remove them all. Not a Samsung? In Settings, look for “Passwords & accounts”.
+    tip: Several Google accounts? Remove them all. A Samsung account too? Remove it as well. Not a Samsung? In Settings, look for “Passwords & accounts”.
   - title: Open the erase page
     kind: do
     only: [android]
@@ -122,7 +125,8 @@ steps:
     only: [android]
     away: none
     sensitive: true
-    text: Is it really the old one? Nothing comes back after this. Press **Reset** (1), type the phone's code and press **Delete all** (2). If asked, type your Samsung password. A welcome screen means it is done.
+    warning: Nothing comes back after this. Is it really the old phone in your hand?
+    text: Press **Reset** (1), type the phone's code and press **Delete all** (2). If asked, type your Samsung password. A welcome screen means it is done.
     image:
       src: media/shared/erase/erase-android.svg
       alt: 'Three Android screens. 1: a blue button under a list, circled. 2: on the next screen, a red button, circled. On the third, a welcome with a tick.'
@@ -133,11 +137,12 @@ steps:
     only: [iphone]
     away: none
     sensitive: true
-    text: Is it really the old one? Nothing comes back after this. Press **Erase All Content and Settings** (1), type the code or password and press **Continue** (2). Erase the eSIM too, if asked. A welcome screen means it is done.
+    warning: Nothing comes back after this. Is it really the old phone in your hand?
+    text: Press **Erase All Content and Settings** (1), type the code or password and press **Continue** (2). A welcome screen means it is done.
     image:
       src: media/shared/erase/erase-iphone.svg
       alt: 'Three iPhone screens. 1: the last line at the bottom, circled. 2: on the next screen, a blue button under a list, circled. On the third, a welcome with a tick.'
       marked: [Erase All Content and Settings, Continue]
-    tip: Do it at home, as elsewhere the phone may ask for your face or finger. It unties itself from your account. At the end don't sign in, just turn the phone off.
+    tip: Asked about the eSIM? Your number already works on the new phone, so erase it too. Do it at home, as elsewhere the phone may ask for your face or finger. It unties itself from your account. At the end don't sign in, just turn the phone off.
 ---
 The phone is empty and ready for someone new.

@@ -52,27 +52,29 @@ skills: {erase-phone: Ištrinti telefoną prieš jį atiduodant}
 uses: [move-phone, photo-backup]
 platforms: [android, iphone]
 short:
-  - Ištrynus telefoną, nieko nebegrąžinsite. Pirma patikrinkite, ar nuotraukos, adresatai ir žinutės yra naujajame.
+  - Ištrynus telefoną, nieko nebegrąžinsite. Pirma naujajame patikrinkite nuotraukas, adresatus, žinutes ir prisijunkite prie banko.
   - Iš senojo išimkite SIM ir atminties korteles. Pamoką skaitykite kitame įrenginyje.
   - „Samsung“ telefone pašalinkite „Google“ paskyrą, tada atidarykite **Nustatymai**, **Bendrasis valdymas**, **Atkurti**, **Gamyklinių duomenų atkūrimas**.
   - „iPhone“ telefone atidarykite **Nustatymai**, **Bendrieji**, **Perkėlimas ar nustatymas iš naujo**, **Trinti visą turinį ir nustatymus**.
   - Prieš paskutinį mygtuką dar kartą pažiūrėkite, ar rankoje tikrai senasis telefonas.
+country:
+  step 1 tip: the sign-in app that must work on the new phone first (Smart-ID)
 steps:
   - title: Pirma patikrinkite naująjį
     kind: do
     away: none
     sensitive: false
-    text: Naujajame telefone atidarykite nuotraukas, adresatus ir žinutes (1), tada kam nors paskambinkite (2). Ko nors trūksta? Senojo netrinkite, nes nieko nebegrąžinsite. Pirma [viską perkelkite](lesson:63-new-phone) ir [išsaugokite nuotraukas](lesson:36-photo-backup).
+    text: Skaitykite ne senajame telefone. Naujajame atidarykite nuotraukas, adresatus ir žinutes (1), paskambinkite (2) ir prisijunkite prie banko. Kas nors neveikia? Senojo netrinkite, pirma [viską perkelkite](lesson:63-new-phone) ir [išsaugokite nuotraukas](lesson:36-photo-backup).
     image:
       src: media/shared/erase/check-new.svg
       alt: 'Naujo telefono pradžios ekranas. 1 – viršuje apibrėžtos trys programėlės: nuotraukos, adresatai ir žinutės. 2 – apačioje apibrėžtas žalias ragelis.'
-    tip: Patikrinkite ir „WhatsApp“ pokalbius bei banko programėlę. Jei jos naujajame dar neveikia, senojo gali prireikti.
+    tip: Naujajame turi veikti ir „Smart-ID“, kodų programėlės bei „WhatsApp“. Ištrynę senąjį per anksti, galite nebeprisijungti prie banko.
   - title: Išimkite korteles iš senojo
     kind: do
     only: [android]
     away: none
     sensitive: true
-    text: Skaitykite ne senajame, nes jis bus tuščias. Senąjį įkraukite ir palikite prie „Wi-Fi“. Paspauskite skylutę krašte (1), išimkite SIM (2) ir atminties kortelę (3) – ji pati neišsitrins. Prireiks telefono kodo ir slaptažodžių.
+    text: Senąjį telefoną įkraukite ir palikite prie „Wi-Fi“. Paspauskite skylutę krašte (1), išimkite SIM (2) ir atminties kortelę (3) – ji pati neišsitrins. Prireiks telefono kodo ir slaptažodžių.
     image:
       src: media/shared/erase/cards-android.svg
       alt: 'Telefono kraštas ir ištrauktas kortelių laikiklis. 1 – apibrėžta maža skylutė, į ją įkištas smeigtukas. 2 – laikiklyje apibrėžta balta SIM kortelė. 3 – šalia apibrėžta juoda atminties kortelė.'
@@ -82,7 +84,7 @@ steps:
     only: [iphone]
     away: none
     sensitive: true
-    text: Skaitykite naujajame telefone ar kompiuteryje, nes senasis bus tuščias. Senąjį įkraukite. Sąvaržėle paspauskite skylutę jo šone (1) ir išimkite SIM kortelę (2). Prireiks telefono kodo ir „Apple“ paskyros slaptažodžio.
+    text: Senąjį telefoną įkraukite ir palikite prie „Wi-Fi“. Sąvaržėle paspauskite skylutę jo šone (1) ir išimkite SIM kortelę (2). Prireiks telefono kodo ir „Apple“ paskyros slaptažodžio.
     image:
       src: media/shared/erase/cards-iphone.svg
       alt: 'Telefono šonas ir ištrauktas kortelės laikiklis. 1 – apibrėžta maža skylutė, į ją įkištas smeigtukas. 2 – laikiklyje apibrėžta balta SIM kortelė.'
@@ -98,7 +100,7 @@ steps:
       alt: 'Trys „Android“ ekranai. 1 – apibrėžta viršutinė eilutė su žmogaus ženklu. 2 – sąraše apibrėžta eilutė su raide G. 3 – paskyros puslapio apačioje apibrėžtas mygtukas su šiukšline.'
       marked: [Tvarkyti paskyras, Pašalinti paskyrą]
       unmarked: {Nustatymai: earlier, Paskyros ir atsarginis kopijavimas: earlier}
-    tip: Yra kelios „Google“ paskyros? Pašalinkite visas. Telefonas ne „Samsung“? Nustatymuose ieškokite eilutės „Slaptažodžiai ir paskyros“.
+    tip: Yra kelios „Google“ paskyros? Pašalinkite visas. Yra ir „Samsung“ paskyra? Pašalinkite ir ją. Telefonas ne „Samsung“? Nustatymuose ieškokite eilutės „Slaptažodžiai ir paskyros“.
   - title: Atidarykite trynimo puslapį
     kind: do
     only: [android]
@@ -126,7 +128,8 @@ steps:
     only: [android]
     away: none
     sensitive: true
-    text: Rankoje tikrai senasis? Ištrynę nieko nebegrąžinsite. Paspauskite **Nustatyti iš naujo** (1), įveskite kodą ir spauskite **Trinti viską** (2). Jei prašys, įveskite „Samsung“ slaptažodį. Pasisveikinimo ekranas reiškia, kad baigta.
+    warning: Ištrynę nieko nebegrąžinsite. Rankoje tikrai senasis telefonas?
+    text: Paspauskite **Nustatyti iš naujo** (1), įveskite kodą ir spauskite **Trinti viską** (2). Jei prašys, įveskite „Samsung“ slaptažodį. Pasisveikinimo ekranas reiškia, kad baigta.
     image:
       src: media/shared/erase/erase-android.svg
       alt: 'Trys „Android“ ekranai. 1 – po sąrašu apibrėžtas mėlynas mygtukas. 2 – kitame ekrane apibrėžtas raudonas mygtukas. Trečiame – pasisveikinimas su varnele.'
@@ -137,11 +140,12 @@ steps:
     only: [iphone]
     away: none
     sensitive: true
-    text: Rankoje tikrai senasis? Ištrynę nieko nebegrąžinsite. Paspauskite **Trinti visą turinį ir nustatymus** (1), įveskite kodą ar slaptažodį ir spauskite **Tęsti** (2). Ištrinkite ir eSIM, jei klaus. Pasisveikinimo ekranas reiškia, kad baigta.
+    warning: Ištrynę nieko nebegrąžinsite. Rankoje tikrai senasis telefonas?
+    text: Paspauskite **Trinti visą turinį ir nustatymus** (1), įveskite kodą ar slaptažodį ir spauskite **Tęsti** (2). Pasisveikinimo ekranas reiškia, kad baigta.
     image:
       src: media/shared/erase/erase-iphone.svg
       alt: 'Trys „iPhone“ ekranai. 1 – apačioje apibrėžta paskutinė eilutė. 2 – kitame ekrane po sąrašu apibrėžtas mėlynas mygtukas. Trečiame – pasisveikinimas su varnele.'
       marked: [Trinti visą turinį ir nustatymus, Tęsti]
-    tip: Trinkite namuose, nes kitur telefonas gali prašyti veido ar piršto. Paskyrą telefonas atsies pats. Pabaigoje neprisijunkite, tik išjunkite telefoną.
+    tip: Klausia apie eSIM? Numeris jau veikia naujajame, tad ištrinkite ir ją. Trinkite namuose, nes kitur telefonas gali prašyti veido ar piršto. Paskyrą telefonas atsies pats. Pabaigoje neprisijunkite, tik išjunkite telefoną.
 ---
 Telefonas tuščias ir paruoštas naujam žmogui.
