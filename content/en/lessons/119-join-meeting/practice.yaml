@@ -1,0 +1,30 @@
+# Check yourself for lesson 119 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You opened the link for a doctor's consultation. The page offers to download an app. What do you do?
+    answers:
+      - text: I look for the way to join in the browser.
+        right: true
+        why: Under the big button there's usually a link for the browser.
+      - text: I close the page because I don't have the app.
+        why: You don't need the app. Look for the browser link.
+      - text: I make an account, or they won't let me in.
+        why: No need. Typing your name is enough.
+  - question: You joined, but the others say they can't hear you. What might have happened?
+    answers:
+      - text: The microphone is off.
+        right: true
+        why: Press the microphone button and the line through it goes away.
+      - text: The computer is too old for meetings.
+        why: Probably not. Check the microphone button first.
+      - text: The meeting hasn't started, so it's quiet.
+        why: The others are already talking. Turn the microphone on.
+  - question: Google Meet shows you're waiting to be let in. What do you do?
+    answers:
+      - text: I wait.
+        right: true
+        why: The organiser sees your request and will let you in soon.
+      - text: I close and reopen the link again and again.
+        why: No need. The request is sent. Just wait.
+      - text: I email the organiser that they won't let me in.
+        why: Usually no need. Wait a minute.

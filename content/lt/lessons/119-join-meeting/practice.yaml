@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 119 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Atidarėte gydytojo konsultacijos nuorodą. Puslapis siūlo atsisiųsti programą. Ką darote?
+    answers:
+      - text: Ieškau, kur prisijungti naršyklėje.
+        right: true
+        why: Žemiau didelio mygtuko dažniausiai yra nuoroda naršyklei.
+      - text: Užveriu puslapį, nes neturiu programos.
+        why: Programos nereikia. Ieškokite nuorodos naršyklei.
+      - text: Susikuriu paskyrą, nes kitaip neįleis.
+        why: Nereikia. Užtenka įrašyti vardą.
+  - question: Prisijungėte, bet kiti sako, kad jūsų negirdi. Kas galėjo nutikti?
+    answers:
+      - text: Mikrofonas išjungtas.
+        right: true
+        why: Paspauskite mikrofono mygtuką – perbraukimas dings.
+      - text: Kompiuteris per senas susitikimams.
+        why: Greičiausiai ne. Pirmiausia patikrinkite mikrofono mygtuką.
+      - text: Susitikimas dar neprasidėjo, todėl tylu.
+        why: Kiti jau kalba. Įjunkite mikrofoną.
+  - question: „Google Meet“ rodo, kad laukiate, kol jus įleis. Ką darote?
+    answers:
+      - text: Palaukiu.
+        right: true
+        why: Organizatorius mato jūsų prašymą ir netrukus įleis.
+      - text: Uždarau ir atidarau nuorodą vis iš naujo.
+        why: Nereikia. Prašymas jau išsiųstas, tiesiog palaukite.
+      - text: Rašau organizatoriui el. laišką, kad neįleidžia.
+        why: Dažniausiai nereikia. Palaukite minutę.
