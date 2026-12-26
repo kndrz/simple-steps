@@ -50,12 +50,12 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Perbraukite nuo ekrano viršaus žemyn. Palaikykite pirštą ant „Bluetooth“ ženklo (1), tada paspauskite **Susieti naują įrenginį** (2).
+    text: Perbraukite nuo ekrano viršaus žemyn. Palaikykite pirštą ant „Bluetooth“ ženklo (1), tada paspauskite **Susieti naują įrenginį** (2). „Samsung“ telefone tokios eilutės nėra, automobilis atsiras sąraše iškart.
     image:
       src: media/shared/bluetooth/car-bt-android.svg
       alt: 'Du „Android“ telefonai. 1 – greitųjų nustatymų plytelė su „Bluetooth“ ženklu, apibrėžta. 2 – kitame lange apibrėžta eilutė su pliusu.'
       marked: [Susieti naują įrenginį]
-    tip: Tokios eilutės nėra? „Samsung“ telefone automobilis rodomas iškart, bendrame įrenginių sąraše. Jungiklis viršuje išjungtas? Įjunkite jį.
+    tip: Sąraše nieko nėra, o jungiklis viršuje išjungtas? Įjunkite jį.
   - title: Atidarykite „Bluetooth“ telefone
     kind: do
     only: [iphone]
@@ -78,11 +78,11 @@ steps:
   - title: Palyginkite kodą
     kind: do
     away: true
-    text: Telefone ir automobilio ekrane matysite kodą. Jei jis vienodas, telefone paspauskite „Susieti“ (1). Jei klausia ir automobilis, patvirtinkite ir ten (2). Jei kodai skiriasi, atšaukite ir pradėkite iš naujo.
+    text: Kodas telefone ir automobilio ekrane turi būti vienodas. Tada telefone paspauskite „Susieti“ (1), o jei klausia ir automobilis – patvirtinkite ten (2). Kodai skiriasi? Atšaukite. Kontaktus leiskite matyti tik savo automobiliui, ne nuomotam.
     image:
       src: media/shared/bluetooth/car-code.svg
       alt: 'Telefone ir automobilio ekrane tas pats kodas 482 913. 1 – telefone apibrėžtas tamsus patvirtinimo mygtukas. 2 – toks pat mygtukas apibrėžtas automobilio ekrane.'
-    tip: Telefonas klausia dėl kontaktų? Leiskite, jei norite jiems skambinti iš automobilio ekrano. Nuomotame ar svetimame automobilyje neleiskite. Prašo kodą įrašyti? Pažiūrėkite, ar jį rodo automobilio ekranas. Jei ne, bandykite 0000 arba 1234.
+    tip: Leidę kontaktus, galėsite jiems skambinti iš automobilio ekrano. Kodai skyrėsi? Pradėkite iš naujo. Prašo kodą įrašyti? Pažiūrėkite, ar jį rodo automobilio ekranas. Jei ne, bandykite 0000 arba 1234.
   - title: Išbandykite
     kind: do
     away: true

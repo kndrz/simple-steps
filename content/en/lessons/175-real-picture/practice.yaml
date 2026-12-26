@@ -25,6 +25,6 @@ check:
         why: It does matter. It shows that the photo existed before this request.
       - text: The photo was taken from elsewhere, so I don't give.
         right: true
-        why: The other name and the old date show that the story is false.
+        why: The other name and the old date show that you can't trust the story.
       - text: The dog is real, so the request is real too.
         why: The dog may be real, but the story about it can be made up.

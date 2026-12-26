@@ -100,11 +100,11 @@ steps:
     image:
       src: media/shared/lens/lens-hold-computer.svg
       alt: 'Naršyklės langas. 1 – puslapyje apibrėžtas paveikslas. 2 – šalia atsidariusiame meniu apibrėžta eilutė su spalvotu fotoaparato ženklu.'
-    tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais. Naršyklėje „Edge“ ta pati paieška vadinasi „Visual Search“.
+    tip: Be pelės? Jutikliniu pultu spustelėkite dviem pirštais. Naršyklėje „Edge“ ta pati paieška vadinasi „Visual Search“.
   - title: Pažiūrėkite, kur jis dar yra
     kind: do
     only: [android]
-    text: Klausia apie slapukus? Paspauskite **Atmesti viską**. Atsakymai – ekrano apačioje. Braukite juos aukštyn ir paspauskite tą patį paveikslą kitoje svetainėje (1). Pažiūrėkite, kas ir kada apie jį parašyta (2).
+    text: Atsakymai – ekrano apačioje. Braukite juos aukštyn ir paspauskite tą patį paveikslą kitoje svetainėje (1). Pažiūrėkite, kas ir kada apie jį parašyta (2). Klausia apie slapukus? Paspauskite **Atmesti viską**.
     image:
       src: media/shared/lens/lens-found-android.svg
       alt: 'Du „Android“ telefonai. 1 – ekrano apačioje, atsakymų sąraše, apibrėžtas tas pats paveikslas. 2 – atidarytoje svetainėje po paveikslu apibrėžta data ir tekstas.'

@@ -26,7 +26,7 @@
 # and removing one on each computer, emptying a Mac's Trash; for question 1, an icon with an arrow and a bin.
 id: 176-remove-program
 status: published
-translatedFrom: {lang: lt, source: "68896b6f11cf", practice: "d5a73cd319c9"}
+translatedFrom: {lang: lt, source: "f6d472c4359e", practice: "d5a73cd319c9"}
 order: 416
 group: device
 reviewed: 2026-12-26
@@ -77,6 +77,7 @@ steps:
       src: media/shared/programs/list-windows.svg
       alt: 'The settings window. 1: on the left, the line with four small squares, outlined. 2: on the right, the top line with a list sign, outlined.'
       marked: [Apps, Installed apps]
+    tip: No “Installed apps” line? Click the Windows sign and find the program in the list. Right-click it and choose “Uninstall”.
   - title: Remove the program
     kind: do
     only: [windows]
@@ -84,7 +85,7 @@ steps:
     text: Find a program you don't need, and leave any you don't recognise. On its line, click the three dots (1), **Uninstall** (2) and **Uninstall** again (3). If the program's own window opens, follow what it says.
     image:
       src: media/shared/programs/remove-windows.svg
-      alt: 'The list of programs. 1: three dots at the end of one line, outlined. 2: the red line in the menu that opened, outlined. 3: the blue button in a small window, outlined.'
+      alt: 'The list of programs. 1: three dots at the end of one line, outlined. 2: the line in the menu that opened, outlined. 3: the blue button in a small window, outlined.'
       marked: [Uninstall]
     tip: It can't be uninstalled? It may be part of Windows, so leave it.
   - title: Open the programs folder
@@ -134,7 +135,7 @@ steps:
     text: Right-click the program you don't need (1). Leave any you don't recognise. Choose **Uninstall** (2) or “Remove from Chrome”, then **Uninstall** again (3). The program disappears from the list.
     image:
       src: media/shared/programs/remove-chromebook.svg
-      alt: 'The list of programs. 1: one program, outlined. 2: the red line in the menu that opened, outlined. 3: the blue button in a small window, outlined.'
+      alt: 'The list of programs. 1: one program, outlined. 2: the line in the menu that opened, outlined. 3: the blue button in a small window, outlined.'
       marked: [Uninstall]
     tip: No mouse? Click the touchpad with two fingers.
 ---

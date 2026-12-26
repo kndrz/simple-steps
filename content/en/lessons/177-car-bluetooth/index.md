@@ -19,7 +19,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/bluetooth/car-*.svg).
 id: 177-car-bluetooth
 status: published
-translatedFrom: {lang: lt, source: "7c4e394bc63d", practice: "841252c164b8"}
+translatedFrom: {lang: lt, source: "656a98f57adc", practice: "841252c164b8"}
 unverified: "The phone's and the car's words come from Google, Apple, Kia and Tesla help pages; nobody checked the Pair button, choosing the sound source or switching on the ignition on a real phone and car"
 order: 417
 group: device
@@ -51,12 +51,12 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Swipe down from the top of the screen. Hold your finger on the Bluetooth icon (1), then press **Pair new device** (2).
+    text: Swipe down from the top of the screen. Hold your finger on the Bluetooth icon (1), then press **Pair new device** (2). A Samsung phone has no such line. The car shows in the list straight away.
     image:
       src: media/shared/bluetooth/car-bt-android.svg
       alt: 'Two Android phones. 1: the quick settings tile with the Bluetooth icon, circled. 2: in the next screen, the line with a plus, circled.'
       marked: [Pair new device]
-    tip: No such line? On a Samsung phone the car shows straight away in the list of devices. Switch at the top off? Turn it on.
+    tip: Nothing in the list, and the switch at the top is off? Turn it on.
   - title: Open Bluetooth on the phone
     kind: do
     only: [iphone]
@@ -79,11 +79,11 @@ steps:
   - title: Compare the code
     kind: do
     away: true
-    text: The phone and the car's screen show a code. If it is the same, press “Pair” on the phone (1). If the car asks too, confirm there (2). If the codes differ, cancel and start again.
+    text: The phone and the car's screen must show the same code. Then press “Pair” on the phone (1), and confirm on the car if it asks (2). Codes differ? Cancel. Let only your own car see your contacts, not a rented one.
     image:
       src: media/shared/bluetooth/car-code.svg
       alt: "The same code, 482 913, on a phone and on a car's screen. 1: the dark confirm button on the phone, circled. 2: the same button on the car's screen, circled."
-    tip: The phone asks about contacts? Allow them if you want to call them from the car's screen, but not in a rented or borrowed car. Asked to type a code? See if the car's screen shows one. If not, try 0000 or 1234.
+    tip: With contacts allowed, you can call them from the car's screen. The codes differed? Start again. Asked to type a code? See if the car's screen shows one. If not, try 0000 or 1234.
   - title: Try it out
     kind: do
     away: true

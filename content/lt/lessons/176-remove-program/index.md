@@ -78,6 +78,7 @@ steps:
       src: media/shared/programs/list-windows.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta eilutė su keturiais kvadratėliais. 2 – dešinėje apibrėžta viršutinė eilutė su sąrašo ženklu.'
       marked: [Programėlės, Įdiegtos programėlės]
+    tip: Eilutės „Įdiegtos programėlės“ nėra? Spustelėkite „Windows“ ženklą ir sąraše raskite programą. Spustelėkite ją dešiniuoju pelės mygtuku ir pasirinkite „Pašalinti“.
   - title: Pašalinkite programą
     kind: do
     only: [windows]
@@ -85,7 +86,7 @@ steps:
     text: Raskite programą, kurios nereikia, o nepažįstamas palikite. Jos eilutėje spustelėkite tris taškus (1), **Pašalinti** (2) ir dar kartą **Pašalinti** (3). Jei atsidarys programos langas, vykdykite jo nurodymus.
     image:
       src: media/shared/programs/remove-windows.svg
-      alt: 'Programų sąrašas. 1 – vienos eilutės gale apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta raudona eilutė. 3 – mažame lange apibrėžtas mėlynas mygtukas.'
+      alt: 'Programų sąrašas. 1 – vienos eilutės gale apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė. 3 – mažame lange apibrėžtas mėlynas mygtukas.'
       marked: [Pašalinti]
     tip: Pašalinti neleidžia? Tai gali būti pačios „Windows“ programa, palikite ją.
   - title: Atidarykite programų aplanką
@@ -106,7 +107,7 @@ steps:
     text: Spustelėkite programą, kurios nereikia (1). Nepažįstamas palikite. Ekrano viršuje spustelėkite failo meniu (**File**) (2), tada – perkelti į šiukšlinę (**Move to Trash**) (3). Jei prašys slaptažodžio, įrašykite tą, kuriuo prisijungiate prie „Mac“.
     image:
       src: media/shared/programs/remove-mac.svg
-      alt: 'Programų aplankas. 1 – apibrėžta viena programa. 2 – ekrano viršuje apibrėžtas antras meniu žodis. 3 – atsidariusiame meniu apibrėžta raudona eilutė su šiukšliadėže.'
+      alt: 'Programų aplankas. 1 – apibrėžta viena programa. 2 – ekrano viršuje apibrėžtas antras meniu žodis. 3 – atsidariusiame meniu apibrėžta eilutė su šiukšliadėže.'
       marked: [File, Move to Trash]
     tip: Šalia programos yra kita, su žodžiu „Uninstall“? Du kartus spustelėkite ją – ji viską pašalins pati.
   - title: Ištuštinkite šiukšlinę
@@ -135,8 +136,8 @@ steps:
     text: Dešiniuoju pelės mygtuku spustelėkite programą, kurios nereikia (1). Nepažįstamas palikite. Pasirinkite **Pašalinti** (2) arba „Pašalinti iš „Chrome““, tada dar kartą **Pašalinti** (3). Programa dings iš sąrašo.
     image:
       src: media/shared/programs/remove-chromebook.svg
-      alt: 'Programų sąrašas. 1 – apibrėžta viena programa. 2 – atsidariusiame meniu apibrėžta raudona eilutė. 3 – mažame lange apibrėžtas mėlynas mygtukas.'
+      alt: 'Programų sąrašas. 1 – apibrėžta viena programa. 2 – atsidariusiame meniu apibrėžta eilutė. 3 – mažame lange apibrėžtas mėlynas mygtukas.'
       marked: [Pašalinti]
-    tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais.
+    tip: Be pelės? Jutikliniu pultu spustelėkite dviem pirštais.
 ---
 Nežinote, kam programa skirta? Palikite ją ir pirma paklauskite žmogaus, kuris išmano kompiuterius.

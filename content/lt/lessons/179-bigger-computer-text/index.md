@@ -126,7 +126,7 @@ steps:
       src: media/shared/textsize/slider-mac.svg
       alt: 'Nustatymų langas. 1 – dešinėje apibrėžta eilutė. 2 – ant jo atsidariusiame lange apibrėžtas slankiklio rutuliukas, rodyklė į dešinę.'
       marked: [Text size]
-    tip: Norite, kad padidėtų viskas, ne tik raidės? Nustatymų kairėje spustelėkite „Displays“, tada „Larger Text“.
+    tip: Teksto dydžio eilutės nėra arba norite, kad padidėtų viskas? Nustatymų kairėje spustelėkite „Displays“, tada „Larger Text“.
   - title: Padidinkite raides
     kind: do
     only: [chromebook]
@@ -166,4 +166,6 @@ steps:
       alt: 'Nustatymų langas su ekrano ženklu. 1 – apibrėžtas slankiklio rutuliukas arčiau didelės raidės A, rodyklė į kairę.'
     tip: Pradinį dydį grąžina klavišai – kartu paspauskite „Ctrl“, „Shift“ ir 0.
 ---
+Smulkus tik vienas tinklalapis? Naršyklėje kartu paspauskite „Ctrl“ ir + („Mac“ – „Cmd“ ir +). Atgal – „Ctrl“ arba „Cmd“ ir 0.
+
 Dydį galite keisti kada panorėję. Prisijungti niekur nereikia. O kaip padidinti raides telefone, rodo [27 pamoka](lesson:27-bigger-text).

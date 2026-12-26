@@ -31,7 +31,7 @@ status: published
 order: 415
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "58332b75fe64", practice: "67506abf534e"}
+translatedFrom: {lang: lt, source: "4134c5f80ff6", practice: "549da421df61"}
 unverified: "Nobody has seen the picture search's menu and answers in this language on a real phone or computer; the camera sign in Safari on an iPhone is known only from Google's help"
 title: Is this picture real? See where else it appears
 summary: A shocking photo, a tempting product, a new friend's portrait? A picture search shows where that photo has been before.
@@ -105,7 +105,7 @@ steps:
   - title: See where else it appears
     kind: do
     only: [android]
-    text: Does it ask about cookies? Press **Reject all**. The answers are at the bottom. Swipe them up and press the same painting on another website (1). See what is written about it, and when (2).
+    text: The answers are at the bottom. Swipe them up and press the same painting on another website (1). See what is written about it, and when (2). Does it ask about cookies? Press **Reject all**.
     image:
       src: media/shared/lens/lens-found-android.svg
       alt: 'Two Android phones. 1: the same painting in the list of answers at the bottom, outlined. 2: on the website that opened, the date and text under the painting, outlined.'

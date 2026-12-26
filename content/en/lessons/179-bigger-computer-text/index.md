@@ -25,7 +25,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/textsize/).
 id: 179-bigger-computer-text
 status: published
-translatedFrom: {lang: lt, source: "06e436329261", practice: "acfd467c0434"}
+translatedFrom: {lang: lt, source: "a8461dbf26bc", practice: "acfd467c0434"}
 order: 419
 group: device
 reviewed: 2026-12-26
@@ -126,7 +126,7 @@ steps:
       src: media/shared/textsize/slider-mac.svg
       alt: 'The settings window. 1: a line on the right, outlined. 2: the knob of the slider in the window that opened over it, outlined, an arrow to the right.'
       marked: [Text size]
-    tip: Want everything bigger, not only the words? On the left of the settings, click “Displays”, then “Larger Text”.
+    tip: No “Text size” line, or want everything bigger? On the left of the settings, click “Displays”, then “Larger Text”.
   - title: Make the words bigger
     kind: do
     only: [chromebook]
@@ -166,4 +166,6 @@ steps:
       alt: 'The settings window with a screen sign. 1: the knob of the slider, nearer the big letter A, outlined, an arrow to the left.'
     tip: Keys bring back the size you started with. Press Ctrl, Shift and 0 together.
 ---
+Is only one web page small? In the browser, press Ctrl and + together (on a Mac, Cmd and +). Ctrl or Cmd and 0 brings it back.
+
 You can change the size whenever you like, and there is nothing to sign in to. For the words on your phone, see [lesson 27](lesson:27-bigger-text).

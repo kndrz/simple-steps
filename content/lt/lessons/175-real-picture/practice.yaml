@@ -25,6 +25,6 @@ check:
         why: Kaip tik svarbus – jis rodo, kad nuotrauka buvo anksčiau už šį prašymą.
       - text: Nuotrauka paimta iš kitur, todėl neaukoju.
         right: true
-        why: Kitas vardas ir sena data rodo, kad pasakojimas netikras.
+        why: Kitas vardas ir sena data rodo, kad pasakojimu tikėti negalima.
       - text: Šuo tikras, vadinasi, ir prašymas tikras.
         why: Šuo gali būti tikras, bet pasakojimas apie jį – išgalvotas.
