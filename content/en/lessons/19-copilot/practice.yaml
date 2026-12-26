@@ -28,7 +28,7 @@ check:
       - text: I delete those words, and only then post it.
         right: true
         why: An ad must tell the truth. Read what AI added by itself and fix it.
-      - text: I post it, it sells faster.
+      - text: I post it. It sells faster.
         why: The buyer sees the scratches and is let down. Delete what is not true.
       - text: I ask AI to write it even nicer.
         why: Nicer is not always truer. Delete what is not true.

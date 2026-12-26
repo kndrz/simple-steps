@@ -29,6 +29,6 @@ check:
         right: true
         why: AI understands your language and has seen the menu. It answers in your language.
       - text: In the menu's language, or it won't understand.
-        why: No need. Ask in the language you are at ease with.
+        why: No need. Ask in the language you are comfortable with.
       - text: I send the photo again in a new chat.
         why: No need. In the same chat AI has already seen the menu.
