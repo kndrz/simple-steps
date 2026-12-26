@@ -3,7 +3,7 @@
 check:
   - question: Draudimo bendrovė prašo sąskaitos PDF formatu. Ką darote?
     answers:
-      - text: Nuskenuoju ją telefonu ir siunčiu PDF.
+      - text: Nuskenuoju ir siunčiu PDF.
         right: true
         why: Telefonas išsaugos tiesų PDF.
       - text: Važiuoju į biurą su popieriniu lapu.

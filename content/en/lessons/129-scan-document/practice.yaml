@@ -3,7 +3,7 @@
 check:
   - question: An insurer asks for the invoice as a PDF. What do you do?
     answers:
-      - text: I scan it with the phone and send the PDF.
+      - text: I scan it and send a PDF.
         right: true
         why: The phone saves a straight PDF.
       - text: I drive to the office with the paper.
