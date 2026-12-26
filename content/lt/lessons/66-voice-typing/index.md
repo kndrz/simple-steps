@@ -21,7 +21,7 @@ order: 34
 group: device
 reviewed: 2026-12-25
 title: Rašykite balsu
-summary: Mažos raidės, ilga žinutė? Pasakykite ją – telefonas užrašys pats. „iPhone“ telefone tam padės „ChatGPT“.
+summary: Mažos raidės, ilga žinutė? Pasakykite ją – telefonas užrašys pats. „iPhone“ klaviatūra lietuviškai balsu nerašo, tad ten kalbėkite DI programėlei.
 minutes: 3
 recipe: how-to
 level: start

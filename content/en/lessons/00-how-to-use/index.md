@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "22d5ee21fbbb", practice: "23cf209998ef"}
+translatedFrom: {lang: lt, source: "192c4fc85c9b", practice: "3892ce5c8e29"}
 order: 0
 reviewed: 2026-12-20
 group: internet
@@ -89,10 +89,10 @@ steps:
     text: |
       On this phone or computer, the website remembers which steps you have seen. You don't need to do anything.
 
-      Next time, on the home page, press **Continue where you stopped**.
+      Next time, on the home page, press the yellow button **Continue from step …**. It opens the step where you stopped.
     image:
       src: media/en/00-how-to-use/7.webp
-      alt: A screenshot of the home page. An arrow points at the yellow button “Continue where you stopped”. Under it, the lesson and step where you stopped.
+      alt: A screenshot of the home page. An arrow points at the yellow button “Continue from step 6”. Under it, the name of the lesson.
     tip: On another phone or computer, the website does not know these steps.
   - title: From the lesson to another website and back
     kind: do

@@ -130,9 +130,14 @@ export function siteContext(lang: string, config: SiteConfig) {
       /** {{#if site.testSite}}: a hidden test build without the operator's details (see isTestSite). */
       testSite: isTestSite(config),
     },
-    operator: config.operator,
+    /** address in this language when the config gives one (operator.addressIn), else as written. */
+    operator: { ...config.operator, address: config.operator.addressIn[lang] ?? config.operator.address },
     legal: {
       ...config.legal,
+      dataProtectionAuthority: {
+        ...config.legal.dataProtectionAuthority,
+        name: config.legal.dataProtectionAuthority.nameIn[lang] ?? config.legal.dataProtectionAuthority.name,
+      },
       /** logRetention as this language's sentence ('' on a test site that has none yet). */
       hostingProvider: { ...hostingProvider, logRetention: logRetentionIn(config, lang) },
       /** Does any data leave the EEA in this deployment (hosting, or the email sender when saving is on)? */

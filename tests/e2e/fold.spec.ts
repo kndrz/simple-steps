@@ -837,8 +837,9 @@ test('home: the featured lesson (site.config.yaml › featured:) is a short link
         .replace(/\{title\}.*/, '')
         .trim(),
     );
-    // Above the title, and "Start here" keeps its place on the first screen.
-    expect((await link.boundingBox())!.y).toBeLessThan((await page.locator('h1').boundingBox())!.y);
+    // Under "Start here" and its line, never above the title: one start, then the quieter way (walk 2026-12-26).
+    const hint = (await page.locator('[data-start-hint]').boundingBox())!;
+    expect((await link.boundingBox())!.y).toBeGreaterThanOrEqual(hint.y + hint.height);
     await expect(page.locator('[data-start]'), l).toBeInViewport({ ratio: 1 });
   }
   await page.locator('[data-home-featured] a').click();

@@ -85,14 +85,16 @@ name, operator, domain) shows up in the Spanish site. It is part of the gate, so
   stops; `npm run build:test` (`NOINDEX=true`) makes a hidden test site whose legal pages say
   "test site" instead ([DEPLOY.md](DEPLOY.md#settings-repository--settings--secrets-and-variables--actions)).
   The other languages' names start from the main one (Pasos Fáciles in English too); give one of
-  its own with `--name-en "Easy Steps"`.
+  its own with `--name-en "Easy Steps"`. The same goes for your address and the authority's name:
+  the English pages show them as written in Spanish unless you add `operator.addressIn` and
+  `legal.dataProtectionAuthority.nameIn` by hand (`en: Madrid, Spain`); setup drops upstream's.
   A new site starts with `allowUnverified: false`: the three lessons whose button names nobody has
   read off a real screen yet (`unverified:`) show only their short version until you decide
   ([below](#after-the-10-minutes-make-it-spanish), point 5).
   Editing `site.config.yaml` by hand instead of `npm run setup`? Change every value above, set
   `allowUnverified: false`, and take out `countrySites:` (upstream's country's websites). Upstream's line names upstream's address (`allowUnverified:
   https://…`), so on your address it already counts as false and `lessons:check` says so. Under
-  `operator:`, write your own name, address and email and set `forUrl:` to your `url`: it says
+  `operator:`, write your own name, address and email (and delete upstream's `addressIn:`) and set `forUrl:` to your `url`: it says
   whose site the details are for, and a public build stops while it still names upstream's address
   (so no site goes live with our name and email on its legal pages).
 

@@ -88,10 +88,10 @@ steps:
     text: |
       Šiame telefone ar kompiuteryje svetainė prisimena, kuriuos žingsnius jau matėte. Jums nieko nereikia daryti.
 
-      Kitą kartą pradžios puslapyje paspauskite **Tęsti nuo ten, kur sustojote**.
+      Kitą kartą pradžios puslapyje paspauskite geltoną mygtuką **Tęsti nuo … žingsnio**. Jis atvers žingsnį, kuriame sustojote.
     image:
       src: media/lt/00-how-to-use/7.webp
-      alt: Pradžios puslapio nuotrauka. Rodyklė rodo į geltoną mygtuką „Tęsti nuo ten, kur sustojote“. Po juo parašyta, kurioje pamokoje ir žingsnyje sustojote.
+      alt: Pradžios puslapio nuotrauka. Rodyklė rodo į geltoną mygtuką „Tęsti nuo 6 žingsnio“. Po juo parašytas pamokos pavadinimas.
     tip: Kitame telefone ar kompiuteryje svetainė šių žingsnių nežinos.
   - title: Iš pamokos į kitą svetainę ir atgal
     kind: do

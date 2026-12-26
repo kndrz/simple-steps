@@ -150,7 +150,7 @@ check:
         why: Čia niekas neiššoka savaime ir niekas neskaičiuoja laiko. Viršuje spauskite **Įstrigote?**
   - question: Vakar sustojote pusiaukelėje. Šiandien tame pačiame telefone ar kompiuteryje vėl atsidarote svetainę. Kaip tęsite pamoką?
     answers:
-      - text: Pradžios puslapyje paspaudžiu mygtuką **Tęsti nuo ten, kur sustojote**.
+      - text: Pradžios puslapyje paspaudžiu geltoną mygtuką **Tęsti nuo … žingsnio**.
         right: true
         why: Tame pačiame įrenginyje svetainė prisimena, kuriuos žingsnius jau matėte. Nieko papildomai daryti nereikia.
       - text: Atidarau puslapį **Mano pažanga** ir susikuriu paskyrą.

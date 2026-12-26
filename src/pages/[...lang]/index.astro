@@ -84,18 +84,6 @@ const data = jsonForScript(
       </section>
     </template>
 
-    {/* Outside the hero: lesson 0's pictures show the hero (capture/lib/fingerprint.ts). */}
-    {
-      featured && (
-        <p class="home-featured" data-home-featured>
-          <a class="featured-link" href={localeHref(lang, 'lessons', featured.slug)} lang={featured.fallback ? featured.lang : undefined}>
-            {featuredIcon && <GroupIcon name={featuredIcon} />}
-            <span>{t('home.featured', { title: fill(featured.data.title, featured.lang, featured.source) })}</span>
-            <ArrowRight class="icon icon-dir" />
-          </a>
-        </p>
-      )
-    }
     <div data-home-hero>
       <p class="home-greeting" data-greeting data-text={t('home.greeting', { name: '{name}' })} hidden>
         <span class="home-greeting-picture" data-learner-picture aria-hidden="true"></span>
@@ -108,8 +96,7 @@ const data = jsonForScript(
           class="button button-giant"
           href={startHref}
           data-start
-          data-continue={t('home.continue')}
-          data-continue-hint={t('home.continueHint', { title: '{title}', n: '{n}', total: '{total}' })}
+          data-continue={t('lessons.continue', { n: '{n}' })}
           data-continue-check={t('home.continueCheck', { title: '{title}' })}
           data-to-check={t('lessons.toCheck')}
           data-next={t('home.nextLesson')}
@@ -131,6 +118,20 @@ const data = jsonForScript(
           )
         }
       </p>
+      {/* Under the giant key's line, never above the title: one start, with a quieter "or straight to" for the
+          visitor who came for that one lesson (walk 2026-12-26: two starts). On a phone the lead follows it, so it
+          stays on the first screen (tests/e2e/fold.spec.ts). */}
+      {
+        featured && (
+          <p class="home-featured" data-home-featured>
+            <a class="featured-link" href={localeHref(lang, 'lessons', featured.slug)} lang={featured.fallback ? featured.lang : undefined}>
+              {featuredIcon && <GroupIcon name={featuredIcon} />}
+              <span>{t('home.featured', { title: fill(featured.data.title, featured.lang, featured.source) })}</span>
+              <ArrowRight class="icon icon-dir" />
+            </a>
+          </p>
+        )
+      }
     </div>
     {/* The quick look back, when one is due: under the giant key, outside the hero (lesson 0's pictures show the hero). */}
     <LookBack lang={lang} from="home" />
