@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 143 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Failą nukopijavote į atmintinę. Ką darote prieš ją ištraukdami?
+    answers:
+      - text: Išstumiu ją kompiuteryje.
+        right: true
+        why: Taip. Kompiuteris baigs rašyti, ir failas nesuges.
+      - text: Išjungiu visą kompiuterį.
+        why: Nebūtina. Užtenka išstumti atmintinę.
+      - text: Nieko – traukiu iškart.
+        why: Failas gali sugesti. Pirma išstumkite.
+  - question: Automobilių stovėjimo aikštelėje radote atmintinę. Ką darote?
+    answers:
+      - text: Įkišu į kompiuterį pažiūrėti, kieno ji.
+        why: Ne. Rastoje atmintinėje gali būti virusas.
+      - text: Nekišu jos į savo kompiuterį.
+        right: true
+        why: Taip. Galite atiduoti ją aikštelės ar parduotuvės darbuotojams.
+      - text: Įkišu į darbo kompiuterį – ten antivirusinė.
+        why: Ne. Taip rizikuojate visu darbo tinklu.
+  - question: Spustelėjus „Išstumti“ rašo, kad įrenginys naudojamas. Ką darote?
+    answers:
+      - text: Vis tiek ištraukiu ir tikiuosi geriausio.
+        why: Failas gali sugesti. Pirma uždarykite, kas atidaryta.
+      - text: Uždarau failą ir bandau vėl.
+        right: true
+        why: Taip. Kai niekas jos nenaudoja, išstumti pavyks.
+      - text: Perkraunu modemą.
+        why: Modemas čia niekuo dėtas. Uždarykite failą iš atmintinės.
