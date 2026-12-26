@@ -3,7 +3,7 @@
 # Which lessons a Gate run walks page by page (.github/workflows/ci.yml, the scope job).
 #
 # A pull request that changes nothing but lessons' own files walks only those lessons' pages in the per-page
-# browser checks (tests/e2e/helpers.ts › inScope), in one browser job. Lessons' own files: their folders
+# browser checks (tests/e2e/helpers.ts › inScope), in two browser jobs instead of four. Lessons' own files: their folders
 # (content/<lang>/lessons/<id>/), the pictures they name (public/media/, public/third-party/, with their .license),
 # and the notes beside them (changes/, docs/, capture/, CHANGELOG.md, README.md). Any other file, or a run that is
 # not a pull request (main, by hand), walks every lesson in four jobs.
@@ -15,7 +15,7 @@ set -euo pipefail
 
 out="${GITHUB_OUTPUT:-/dev/stdout}"
 full='[{"tests":"refit","part":1,"of":1},{"tests":"pages","part":1,"of":1},{"tests":"others","part":1,"of":2},{"tests":"others","part":2,"of":2}]'
-one='[{"tests":"all","part":1,"of":1}]'
+one='[{"tests":"all","part":1,"of":2},{"tests":"all","part":2,"of":2}]'
 
 whole() {
   echo "Every lesson: $1" >&2

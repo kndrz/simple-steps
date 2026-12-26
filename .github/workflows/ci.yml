@@ -14,7 +14,7 @@
 # its browser jobs. GitHub's Free plan runs 20 jobs at a time for the whole account (seen: exactly 20 on 2026-12-26),
 # five per run, so runner minutes per run decide how many pull requests are tested at once.
 # A pull request that changes nothing but lessons' own files (53 of the last 60) walks only its own lessons' pages in
-# the per-page checks (the scope job, tests/e2e/helpers.ts › inScope): about 1,000 browser tests in one job instead of
+# the per-page checks (the scope job, tests/e2e/helpers.ts › inScope): about 1,100 browser tests in two jobs instead of
 # 6,500 in four. Everything else still runs whole (the job without browsers, every page that is no lesson's), and main
 # always runs everything before it deploys.
 # Every npm/node command runs inside the project's pinned image (Containerfile, through scripts/in-container.sh),
@@ -118,7 +118,7 @@ jobs:
     timeout-minutes: 30 # a cap for a hung run; the longest part takes about 23
     strategy:
       fail-fast: false # one run names every failing test
-      # Every lesson: refit, pages and others in two parts. A lesson's pull request: all of them in one job.
+      # Every lesson: refit, pages and others in two parts. A lesson's pull request: all of them in two parts.
       matrix:
         include: ${{ fromJSON(needs.scope.outputs.matrix) }}
     steps:
