@@ -8,7 +8,7 @@ check:
       - text: I remove “Super Coupons Plus”.
         right: true
         why: You don’t remember adding it. Ones like this often show the ads.
-      - text: I remove both, just in case.
+      - text: I remove both, to be on the safe side.
         why: You use the translator. Keep it.
       - text: I keep both. They do no harm.
         why: An extension you don’t know is worth removing. Need it? Add it again.
@@ -17,7 +17,7 @@ check:
       - text: I close the page.
         right: true
         why: A page that pushes you to install something is a warning sign.
-      - text: I add it. The film needs it.
+      - text: I add it. The film will not play without it.
         why: That is often how ad-showing extensions get in. Close the page.
       - text: I add it and remove it after the film.
         why: While it is installed, it sees your pages. Better not to add it at all.

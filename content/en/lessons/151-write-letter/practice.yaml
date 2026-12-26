@@ -1,0 +1,30 @@
+# Check yourself for lesson 151 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You were writing a complaint in Google Docs, and the power went out. What's left?
+    answers:
+      - text: Everything's gone because I didn't save; I'll write it again.
+        why: No. The document saves by itself while you type.
+      - text: The text is still there, at docs.google.com.
+        right: true
+        why: Google Docs saves every change.
+      - text: Only the title is left.
+        why: No. Everything you managed to type is still there.
+  - question: An office asks you to send the application as a file. Which do you pick?
+    answers:
+      - text: A screenshot.
+        why: Harder to read. Download a PDF.
+      - text: A downloaded PDF document.
+        right: true
+        why: A PDF looks the same everywhere.
+      - text: A link to the document that I copy.
+        why: The office may not be able to open it. Download a PDF.
+  - question: You downloaded the PDF but can't find the file. Where do you look?
+    answers:
+      - text: In the Downloads folder.
+        right: true
+        why: Downloaded files go there.
+      - text: On the desktop.
+        why: Usually not. Look in the Downloads folder.
+      - text: It isn't there; the download failed, I'll try another day.
+        why: It usually worked. Look in the Downloads folder.

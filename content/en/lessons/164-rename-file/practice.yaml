@@ -1,0 +1,30 @@
+# Check yourself for lesson 164 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: An office asks for a file with your surname. Your file is called “IMG_2034.pdf”. What do you do?
+    answers:
+      - text: I rename the file and send it.
+        right: true
+        why: What's inside stays the same; only the name changes.
+      - text: I scan the document again under a different name.
+        why: No need. Renaming is enough.
+      - text: I send it as it is.
+        why: The office may not find it among the others.
+  - question: While renaming, you deleted the “.pdf” at the end of the name. The file won't open. Why?
+    answers:
+      - text: The letters after the dot are gone.
+        right: true
+        why: They say what to open the file with. Put “.pdf” back.
+      - text: The file is broken for good.
+        why: No. Put “.pdf” back and it opens again.
+      - text: The computer needs to be restarted.
+        why: That won't help. The letters after the dot are missing.
+  - question: You renamed a photo. What happened to the photo itself?
+    answers:
+      - text: It's the same, just with a new name.
+        right: true
+        why: Renaming changes only the name.
+      - text: It got smaller.
+        why: No. A name doesn't change the size.
+      - text: Now there are two, with the old and the new name.
+        why: No. There's still one, with the new name.
