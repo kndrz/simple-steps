@@ -27,7 +27,7 @@ status: published
 order: 429
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "edb00e6f77f2", practice: "d43fac370286"}
+translatedFrom: {lang: lt, source: "8a2d54054ac9", practice: "d43fac370286"}
 unverified: "Nobody has read the Android model line's name in this language: the step shows its place, at the top, where the phone's name is"
 title: Find your phone's model name
 summary: Buying a case or a charger, or taking your phone in for repair? The first question is which model it is. It's in your phone's settings.
@@ -90,7 +90,6 @@ steps:
     image:
       src: media/shared/phonemodel/shot-android.svg
       alt: 'An Android phone from the front, the phone information on its screen. Two buttons on its right edge, outlined: 1, the lower end of the long volume button; 2, the short power button under it.'
-    warning: 'Show it to the seller, but don''t post it online: it may show your phone number and IMEI.'
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
     tip: Nothing happened? Hold the power button for a few seconds, then press **Screenshot**.
   - title: Take a screenshot
@@ -104,7 +103,6 @@ steps:
       alt: 'An iPhone from the front, the About page on its screen. 1: the side button on its right edge, outlined. 2: the volume up button on its left edge, outlined.'
       marked: [side, volume up]
       unmarked: {Save to Photos: later}
-    warning: 'Show it to the seller, but don''t post it online: it shows the serial number.'
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
     tip: An iPhone with a round Home button? Press the Home button and the side button at the same time.
   - title: Search by the model
@@ -118,3 +116,5 @@ steps:
     tip: Need a charger? Type “charger” instead of “case”. The product's description should name your model.
 ---
 The model isn't a secret: you can tell it to any seller or repair shop. Say the whole name, with “Pro”, “Plus” or “Ultra” if it has them. A case made for another model won't fit.
+
+The screenshot may also show your phone number, serial number and IMEI. Show it to the seller, but don't send it to strangers or post it online.

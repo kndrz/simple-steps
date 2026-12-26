@@ -96,7 +96,6 @@ steps:
     image:
       src: media/shared/phonemodel/shot-android.svg
       alt: '„Android“ telefonas iš priekio, ekrane – telefono informacija. Dešiniajame krašte apibrėžti du mygtukai: 1 – ilgo garsumo mygtuko apatinis galas, 2 – po juo trumpas maitinimo mygtukas.'
-    warning: 'Kopiją rodykite pardavėjui, bet nekelkite į internetą: joje gali matytis telefono numeris ir IMEI.'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: Nieko neįvyko? Palaikykite maitinimo mygtuką kelias sekundes ir paspauskite **Ekrano kopija**.
   - title: Padarykite ekrano kopiją
@@ -110,7 +109,6 @@ steps:
       alt: '„iPhone“ iš priekio, ekrane – skiltis „Apie“. 1 – dešiniajame krašte apibrėžtas šoninis mygtukas. 2 – kairiajame krašte apibrėžtas garsumo didinimo mygtukas.'
       marked: [šoninį, garsumo didinimo]
       unmarked: {Išsaugoti programoje „Nuotraukos“: later}
-    warning: 'Kopiją rodykite pardavėjui, bet nekelkite į internetą: joje matyti serijos numeris.'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: „iPhone“ su apvaliu pradžios mygtuku – vienu metu paspauskite pradžios ir šoninį mygtukus.
   - title: Ieškokite pagal modelį
@@ -124,3 +122,5 @@ steps:
     tip: Reikia kroviklio? Vietoj „dėklas“ parašykite „kroviklis“. Prekės aprašyme turi būti parašytas jūsų modelis.
 ---
 Modelis – ne paslaptis: jį galite drąsiai sakyti pardavėjui ar meistrui. Sakykite visą pavadinimą, su „Pro“, „Plus“ ar „Ultra“, jei jie parašyti: kitam modeliui skirtas dėklas netiks.
+
+Ekrano kopijoje gali matytis ir telefono numeris, serijos numeris bei IMEI. Rodykite ją pardavėjui, bet nesiųskite nepažįstamiems ir nekelkite į internetą.
