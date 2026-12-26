@@ -1,0 +1,30 @@
+# Check yourself for lesson 129 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: An insurer asks for the invoice as a PDF. What do you do?
+    answers:
+      - text: I scan it with the phone.
+        right: true
+        why: The phone saves a straight PDF.
+      - text: I drive to the office with the paper.
+        why: No need. The phone scans it in a minute.
+      - text: I take a photo and send the picture.
+        why: They asked for a PDF, and a photo isn't one. Scan it.
+  - question: The document has three pages. How do you scan them?
+    answers:
+      - text: One by one, then **Done**.
+        right: true
+        why: All the pages stay in one PDF.
+      - text: Each page into its own note or file.
+        why: You'd get three files. Shoot them all in a row, then **Done**.
+      - text: I stack all three pages and take one shot.
+        why: Only the top one would show. Shoot them one by one.
+  - question: The scanned page is dark and its edges unclear. What helps?
+    answers:
+      - text: More light and a dark table.
+        right: true
+        why: Then the phone sees the edges of the page clearly.
+      - text: Shooting from far away, across the room.
+        why: The page would be small and blurry. Hold the phone over it.
+      - text: Darkening the room to avoid glare.
+        why: It gets even darker. You need more light.
