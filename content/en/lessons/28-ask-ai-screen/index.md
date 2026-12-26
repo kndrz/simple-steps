@@ -15,7 +15,7 @@
 # Translating: write the names in bold as your language's phones and chatgpt.com show them.
 id: 28-ask-ai-screen
 status: published
-translatedFrom: {lang: lt, source: "60475e253b97", practice: "7aeb4232ff5c"}
+translatedFrom: {lang: lt, source: "d257511364d9", practice: "7aeb4232ff5c"}
 order: 28
 group: ai
 reviewed: 2026-12-24

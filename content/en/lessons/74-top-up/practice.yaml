@@ -1,0 +1,30 @@
+# Check yourself for lesson 74 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real site.
+check:
+  - question: You're topping up your sister's phone. How do you type the number?
+    answers:
+      - text: From memory; I know it well.
+        why: One mixed-up digit, and the money goes to someone else. Copy the number.
+      - text: I copy it from her message.
+        right: true
+        why: A copied number is exact. Still check it before you pay.
+      - text: I type it and pay at once.
+        why: Check every digit before you pay.
+  - question: An unknown number texts “Mum, top up this number, quickly”. What do you do?
+    answers:
+      - text: I top it up; maybe it's real trouble.
+        why: That's a common scam text. Call your child on their real number.
+      - text: I call my child on their real number.
+        right: true
+        why: That way you learn the truth. Don't pay an unknown number.
+      - text: I text back and ask who it is.
+        why: A scammer answers convincingly. Call your child on their real number.
+  - question: In the search, the first line is an ad, “Cheaper top-ups”. What do you do?
+    answers:
+      - text: I press the ad; cheaper is better.
+        why: An ad can lead to a fake site. Type your provider's address yourself.
+      - text: I type my provider's address myself.
+        right: true
+        why: That way you reach your provider's real site.
+      - text: I press it, but I don't type my card details.
+        why: The site may be fake even if you don't type your card. Type the address yourself.

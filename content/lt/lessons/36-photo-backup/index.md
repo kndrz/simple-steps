@@ -95,7 +95,7 @@ steps:
     text: Spauskite rodyklę atgal, kol pamatysite savo nuotraukas. Paspauskite profilio nuotrauką ar raidę (1). Prie debesėlio (2) parašyta, kad baigta, ar kiek liko? Kopija veikia.
     image:
       src: media/shared/backup/android-done.svg
-      alt: 'Du telefonai su „Google“ nuotraukomis. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – atsivėrusiame lange apibrėžta eilutė su debesėliu ir varnele.'
+      alt: 'Du telefonai su „Google“ nuotraukomis. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – atsidariusiame lange apibrėžta eilutė su debesėliu ir varnele.'
     tip: 'Pirmą kartą visos nuotraukos įkeliamos per kelias valandas. Pažiūrėkite vėliau: bus parašyta, kad baigta.'
   - title: Pažiūrėkite, ar pavyko
     kind: do
