@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 155 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys priminimą kuria tikrame telefone.
+check:
+  - question: Vaistus reikia gerti kasdien 8 valandą, o vis pamirštate. Ką darote?
+    answers:
+      - text: Užsirašau ant lapelio prie šaldytuvo.
+        why: Lapelio nepamatysite, jei būsite ne namie. Priminimas skambės visur.
+      - text: Nustatau kasdienį priminimą 8 valandai.
+        right: true
+        why: Telefonas kasdien primins žodžiais, ką padaryti.
+      - text: Prašau kaimyno kasdien paskambinti.
+        why: Galima, bet telefonas primins pats, ir kaimyno vargint nereikės.
+  - question: Kuo priminimas skiriasi nuo žadintuvo?
+    answers:
+      - text: Parodo jūsų žodžius.
+        right: true
+        why: Matote, ką reikia padaryti, ne tik girdite skambutį.
+      - text: Priminimas skamba tik naktį.
+        why: Ne. Jis suskamba tą valandą, kurią nustatėte.
+      - text: Žadintuvas negali kartotis.
+        why: Gali ir žadintuvas. Skirtumas – priminimas parodo žodžius.
+  - question: Sąskaitą reikia sumokėti kartą, kitą pirmadienį. Ar reikia pasikartojimo?
+    answers:
+      - text: Taip, visada kasdien.
+        why: Kasdien skambėtų be reikalo. Užtenka vieno karto.
+      - text: Ne, užtenka dienos ir valandos.
+        right: true
+        why: Priminimas suskambės vieną kartą, kai reikia.
+      - text: Taip, kas valandą, kad nepamirščiau.
+        why: Tai erzintų. Užtenka vieno priminimo tinkamą dieną.
