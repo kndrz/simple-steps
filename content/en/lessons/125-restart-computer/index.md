@@ -4,7 +4,7 @@ status: published
 order: 365
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "d06a704e215e", practice: "47694a730d46"}
+translatedFrom: {lang: lt, source: "d06a704e215e", practice: "1f5de99ea01c"}
 unverified: "The Windows and Chromebook power menu rows are described from the English help; no one has seen the Lithuanian words on a real screen"
 title: Restart the computer the right way
 summary: Computer slow or acting strange? Restart it from the menu, not by holding the power button.

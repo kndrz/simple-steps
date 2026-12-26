@@ -26,5 +26,5 @@ check:
         why: When the menu won't open, this is the only way left.
       - text: I wait until tomorrow, it may recover.
         why: Rarely helps. Hold the power button.
-      - text: I press every key, one after another.
+      - text: I press every key, one after another, until something changes.
         why: It won't help. Hold the power button for about 10 seconds.

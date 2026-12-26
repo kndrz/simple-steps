@@ -26,5 +26,5 @@ check:
         why: Kai meniu neatsidaro, lieka tik šis būdas.
       - text: Laukiu iki rytojaus, gal atsigaus.
         why: Retai padeda. Laikykite įjungimo mygtuką.
-      - text: Spaudinėju visus klavišus iš eilės.
+      - text: Spaudinėju visus klavišus iš eilės, kol kas nors pasikeis.
         why: Nepadės. Laikykite įjungimo mygtuką apie 10 sekundžių.
