@@ -2,7 +2,7 @@
 # to judge. Translating: translate the words, keep the order of the answers and right:.
 # No Try it screen: the learner sends a photo of their own machine to a real AI at once (step 2).
 check:
-  - question: In the photo, even you cannot read the number on the label. Do you send it to AI?
+  - question: In the photo, not even you can read the number on the label. Do you send it to AI?
     answers:
       - text: Yes. AI can read it.
         why: AI may guess, and a guess may be the wrong part. Take the photo again.

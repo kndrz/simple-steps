@@ -14,7 +14,7 @@ check:
         why: The link opens a fake website. It will ask for your card details.
   - question: 'You ordered shoes. A text arrives: “Your parcel is in the parcel locker. Pick-up code 4471, valid until Friday.” What is it?'
     answers:
-      - text: 'It looks real: it asks you to pay nothing and press nothing.'
+      - text: 'It looks real: it doesn''t ask you to pay or press anything.'
         right: true
         why: You are waiting for a parcel, and the message has no link and asks for no money.
       - text: A scam. I delete it.
@@ -26,7 +26,7 @@ check:
       - text: I end the call.
         right: true
         why: The police never ask you to move money. The “safe account” belongs to the scammers.
-      - text: I ask for her name and rank.
+      - text: I ask for their name and rank.
         why: Scammers have a name and a rank ready. End the call.
       - text: I move part of the money.
         why: That part would go to the scammers too. End the call.
