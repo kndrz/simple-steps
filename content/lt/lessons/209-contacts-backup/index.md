@@ -58,7 +58,7 @@ steps:
     text: Atidarykite **Nustatymai**. Paspauskite profilio nuotrauką viršuje (1), **Visos paslaugos** (2), tada **„Google“ kontaktų sinchronizavimas** (3).
     image:
       src: media/shared/contacts/android-open.svg
-      alt: 'Trys telefonai. 1 – nustatymų viršuje apibrėžta profilio nuotrauka. 2 – „Google“ puslapyje apibrėžtas antrasis skirtukas. 3 – sąraše apibrėžta eilutė su adresatų knygelės ženklu.'
+      alt: 'Trys padidintos ekrano dalys. 1 – nustatymų viršuje apibrėžta profilio nuotrauka. 2 – „Google“ puslapyje apibrėžtas antrasis skirtukas. 3 – sąraše apibrėžta eilutė su adresatų knygelės ženklu.'
       marked: [Visos paslaugos, „Google“ kontaktų sinchronizavimas]
       unmarked: {Nustatymai: earlier}
     tip: Viršuje nėra profilio nuotraukos? Nustatymuose paspauskite eilutę „Google“, tada „Visos paslaugos“.
@@ -69,7 +69,7 @@ steps:
     text: Atidarykite **Nustatymai**. Paspauskite savo vardą (1), **„iCloud“** (2), tada **Rodyti viską** (3).
     image:
       src: media/shared/contacts/iphone-open.svg
-      alt: 'Trys „iPhone“ ekranai. 1 – nustatymų viršuje apibrėžta eilutė su jūsų vardu. 2 – paskyros puslapyje apibrėžta eilutė su debesėliu. 3 – „iCloud“ puslapyje apibrėžtas mygtukas virš programų sąrašo.'
+      alt: 'Trys padidintos ekrano dalys. 1 – nustatymų viršuje apibrėžta eilutė su jūsų vardu. 2 – paskyros puslapyje apibrėžta eilutė su debesėliu. 3 – „iCloud“ puslapyje apibrėžtas mygtukas virš programų.'
       marked: [„iCloud“, Rodyti viską]
       unmarked: {Nustatymai: earlier}
     tip: Viršuje nėra vardo, tik „Prisijunkite“? Prisijunkite su „Apple“ paskyra ir grįžkite čia.
@@ -80,7 +80,7 @@ steps:
     text: Pasirinkite savo „Google“ paskyrą. Paspauskite **Peržiūrėti nustatymus** (1) ir įjunkite **Automatiškai kurti tik įrenginyje esančių ir SIM kortelės kontaktų atsargines kopijas** (2).
     image:
       src: media/shared/contacts/android-switch.svg
-      alt: 'Du telefonai. 1 – po paskyros eilute apibrėžtas mygtukas. 2 – kitame ekrane apibrėžtas jungiklis pirmojoje eilutėje, dar išjungtas; dešinėje jis padidintas.'
+      alt: 'Dvi padidintos ekrano dalys. 1 – po paskyros eilute apibrėžtas mygtukas. 2 – kitame ekrane apibrėžtas jungiklis pirmojoje eilutėje, dar išjungtas.'
       marked: [Peržiūrėti nustatymus, Automatiškai kurti tik įrenginyje esančių ir SIM kortelės kontaktų atsargines kopijas]
     tip: Jau įjungta? Adresatai jau saugomi paskyroje. Vaiko ar darbo paskyra čia netinka – pasirinkite savo asmeninę.
   - title: Įjunkite adresatus „iCloud“

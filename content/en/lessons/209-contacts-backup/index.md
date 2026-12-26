@@ -4,7 +4,7 @@ status: published
 order: 479
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "4d5075cf4731", practice: "3d91b147b993"}
+translatedFrom: {lang: lt, source: "452154138bf7", practice: "3d91b147b993"}
 unverified: "The Android words (All services, Google Contacts sync, View settings, the switch's name) and the iPhone ones (See All, Contacts) come from Google's and Apple's official help pages (2026-12-26); nobody has checked them on a real phone"
 title: Keep your contacts in your account
 summary: Your phone is lost or you get a new one, and every number stays. Your contacts are kept in your Google or Apple account.
@@ -34,7 +34,7 @@ steps:
     text: Open **Settings**. Press your profile picture at the top (1), **All services** (2), then **Google Contacts sync** (3).
     image:
       src: media/shared/contacts/android-open.svg
-      alt: 'Three phones. 1: at the top of Settings, the profile picture, outlined. 2: on the Google page, the second tab, outlined. 3: in a list, the row with an address book sign, outlined.'
+      alt: 'Three enlarged screen parts. 1: at the top of Settings, the profile picture, outlined. 2: on the Google page, the second tab, outlined. 3: in a list, the row with an address book sign, outlined.'
       marked: [All services, Google Contacts sync]
       unmarked: {Settings: earlier}
     tip: No profile picture at the top? In Settings, press the “Google” row, then “All services”.
@@ -45,7 +45,7 @@ steps:
     text: Open **Settings**. Press your name (1), **iCloud** (2), then **See All** (3).
     image:
       src: media/shared/contacts/iphone-open.svg
-      alt: 'Three iPhone screens. 1: at the top of Settings, the row with your name, outlined. 2: on the account page, the row with a cloud, outlined. 3: on the iCloud page, the button above the apps, outlined.'
+      alt: 'Three enlarged screen parts. 1: at the top of Settings, the row with your name, outlined. 2: on the account page, the cloud row, outlined. 3: on the iCloud page, a button above the apps, outlined.'
       marked: [iCloud, See All]
       unmarked: {Settings: earlier}
     tip: It may say “Show All” instead. No name at the top, only “Sign in”? Sign in with your Apple Account and come back here.
@@ -56,7 +56,7 @@ steps:
     text: Choose your Google account. Press **View settings** (1) and turn on **Backup device-only & SIM contacts automatically** (2).
     image:
       src: media/shared/contacts/android-switch.svg
-      alt: 'Two phones. 1: under the account row, a button, outlined. 2: on the next screen, the switch in the first row, still off, outlined; on the right it is enlarged.'
+      alt: 'Two enlarged screen parts. 1: under the account row, a button, outlined. 2: on the next screen, the switch in the first row, still off, outlined.'
       marked: [View settings, Backup device-only & SIM contacts automatically]
     tip: Already on? Your contacts are already kept in your account. A child's or work account can't do this, so choose your personal one.
   - title: Turn on contacts in iCloud

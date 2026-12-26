@@ -1,7 +1,8 @@
 ---
 # Facts checked 2026-12-26 (ne mokinio tekstas). Įrenginio pamoka: įjungti tamsų telefono ekraną.
 # Kodėl ši pamoka: vakare ar tamsiame kambaryje baltas ekranas akina; tamsus fonas su šviesiomis raidėmis
-# akims ramesnis. Tai – patogumas, ne gydymas: tekstas nežada sveikatos naudos.
+# akims ramesnis. „Google“ pagalba lietuviškai (https://support.google.com/android/answer/9730472?hl=lt, perskaityta
+# 2026-12-26): „Nustatymai“ › „Pateiktis“ › „Tamsiąją temą“ (įjungti). Tai – patogumas, ne gydymas: tekstas nežada sveikatos naudos.
 # Šaltiniai (2026-12-26 tiesioginis puslapių skaitymas nepavyko – pasiektas užklausų limitas; žodžiai iš paieškos
 # rezultatų pavadinimų ir ankstesnių pamokų, todėl jie surašyti į unverified):
 # - „Android“: Google „Change to dark theme or adjust the color scheme on your Android device“
@@ -65,7 +66,7 @@ steps:
       alt: '„Android“ nustatymų sąrašas, šalia padidinta jo dalis. 1 – apibrėžta eilutė su saulės ženklu.'
       marked: [saulės ženklu]
       unmarked: {Nustatymai: earlier}
-    tip: Eilutė vadinasi „Ekranas“ arba „Ekranas ir palietimas“. Nerandate? Nustatymų viršuje paieškoje parašykite „tams“.
+    tip: Eilutė vadinasi „Pateiktis“, „Ekranas“ arba „Ekranas ir palietimas“. Nerandate? Nustatymų viršuje paieškoje parašykite „tams“.
   - title: Įjunkite tamsiąją temą
     kind: do
     only: [android]
