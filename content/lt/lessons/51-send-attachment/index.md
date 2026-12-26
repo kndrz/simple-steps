@@ -69,7 +69,7 @@ steps:
     text: Paspauskite sąvaržėlę **Pridėti** (1) viršuje, tada **Nuotraukos** (2) ir pasirinkite bet kurią nuotrauką.
     image:
       src: media/shared/email/email-attach-phone.svg
-      alt: 'Du telefonai su nauju laišku. 1 – viršuje apibrėžta sąvaržėlė. 2 – apačioje atsivėrusiame meniu apibrėžta pirmoji eilutė su paveikslėliu.'
+      alt: 'Du telefonai su nauju laišku. 1 – viršuje apibrėžta sąvaržėlė. 2 – apačioje atsidariusiame meniu apibrėžta pirmoji eilutė su paveikslėliu.'
       marked: [Pridėti, Nuotraukos]
     tip: Dokumentas – ne nuotrauka? Vietoj „Nuotraukos“ pasirinkite „Failai“. Telefonas klausia, ar leisti „Gmail“ matyti nuotraukas? Leiskite.
   - title: Pridėkite nuotrauką

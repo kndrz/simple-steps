@@ -23,7 +23,7 @@ check:
   - question: Nukopijavote Anos žinutę. Ar Ana tai pamatys?
     image:
       src: media/shared/phone/copy-message.svg
-      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsivėrė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
+      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsidarė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
     answers:
       - text: Ne. Jos žinutė lieka tokia, kokia buvo.
         right: true
