@@ -51,7 +51,7 @@ export default async function capture(cap: Capture) {
     await page.waitForLoadState('networkidle');
   };
 
-  // Some progress first: lesson 0 finished as a learner finishes it, every task ticked "I did it" (a step
+  // Some progress first: lesson 0 finished as a learner finishes it, every task ticked by its "Continue" key (a step
   // that asks for the device: its first answer), then its end page. Reaching the end alone is not Done.
   for (let n = 1; n < 40; n++) {
     const res = await page.goto(cap.pageUrl('lessons', '00-how-to-use', String(n)));
@@ -60,8 +60,12 @@ export default async function capture(cap: Capture) {
     const device = page.locator('[data-device-choices] a:visible').first();
     const href = (await device.count()) ? await device.getAttribute('href') : null;
     if (href) await open(new URL(href, page.url()).href);
-    const tick = page.locator('#did-it');
-    if (await tick.count()) await tick.check();
+    // A step to do is ticked by its "Continue" key (src/scripts/did-it.ts): pressing it saves the tick.
+    const next = page.locator('[data-did-it-next]');
+    if (await next.count()) {
+      await next.click();
+      await page.waitForLoadState('networkidle');
+    }
   }
   await open(cap.pageUrl('lessons', '00-how-to-use', 'done'));
 
@@ -76,7 +80,7 @@ export default async function capture(cap: Capture) {
   await page.locator('.step-figure').evaluateAll((figures) => {
     for (const figure of figures) figure.remove();
   });
-  await cap.shot(page, '2', [{ target: page.locator('.player-body a[target="_blank"]').first(), arrow: 'bottom' }]);
+  await cap.shot(page, '2', [{ target: page.locator('.step-text a[target="_blank"]').first(), arrow: 'bottom' }]);
 
   // 3. On "My progress": save with your email.
   await open(cap.pageUrl('progress'));
