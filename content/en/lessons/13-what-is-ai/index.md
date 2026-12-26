@@ -35,7 +35,7 @@
 #   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "b9e0cfb09466", practice: "a7c9698eb8cd"}
+translatedFrom: {lang: lt, source: "cde06b801941", practice: "a7c9698eb8cd"}
 order: 13
 group: ai
 title: How far you can trust AI
@@ -73,7 +73,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      You know your town better than AI does. Are all five things right?
+      Ask AI about your town. You know it better: are all five things right?
     prompt: 'What is my town known for? Name five things. My town:'
     there: There, paste the text, add your town, then press the arrow.
     image:

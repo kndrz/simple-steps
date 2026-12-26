@@ -20,9 +20,11 @@
 # Translating: use the word the search page of your language puts on an ad (steps 2 and 4, practice.yaml).
 # Every picture is a drawing without words, shared by all languages (media/shared/search/): search-both.svg
 # (the field in the middle and the search key: a phone and a computer, as step 2 is the same on every device), back-*.svg (each device's way back, cut from the old recipe.svg),
-# results-phone.svg (the ad's label and the result below it).
+# results-phone.svg and results-computer.svg (the ad's label and the result below it; a phone's and a computer's).
+# - 2026-12-25, walk round 20: the short version no longer has the cookie line (the Open key says it), "the
+#   **Sponsored** label" (a dark label without words in the drawings), the last step once for phones, once for computers.
 id: 22-find-a-recipe
-translatedFrom: {lang: lt, source: "8a96a3715bdd", practice: "16b44b4f7877"}
+translatedFrom: {lang: lt, source: "11454e579e57", practice: "16b44b4f7877"}
 status: published
 order: 22
 group: internet
@@ -35,7 +37,7 @@ level: everyday
 teaches: [web-search]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Press **Open google.com** below. A window about cookies opens first? Press **Reject all**.
+  - Press **Open google.com** below.
   - 'In the field in the middle, type what you are looking for, for example: **apple pie without eggs**. Press the search key.'
   - Results marked **Sponsored** are ads. The label sits on a result or above a group of results – then every result under it is an ad. Skip them and open a result below.
   - Not the right one? Go back and open another.
@@ -68,7 +70,7 @@ steps:
     text: |
       Copy the words and open Google.
     prompt: apple pie without eggs
-    there: There, paste (1), search (2), open a recipe without **Sponsored**.
+    there: There, paste (1), search (2), open a recipe without the **Sponsored** label.
     image:
       src: media/shared/search/search-both.svg
       alt: 'A phone and a computer browser. On both, 1: the field in the middle of the page, circled, with the pasted words. 2: on the phone, the key with a magnifying glass; on the computer, Enter.'
@@ -102,12 +104,24 @@ steps:
     tip: An AI answer may stand at the top of the results. It is handy, but it can be wrong.
   - title: Now, your own search
     kind: do
+    only: [android, iphone]
     open: {url: https://www.google.com, name: Google}
     text: |
       Write three things: what you are looking for, where, and what you want to know. For example: “pharmacy Greenfield opening hours”.
-    there: There, search with your words, skip **Sponsored** (1) and open a result below (2).
+    there: There, search with your words, skip the results with the **Sponsored** label (1) and open a result below (2).
     image:
       src: media/shared/search/results-phone.svg
       alt: 'A phone with a list of search results, and its top part enlarged beside it. 1: the dark label of the first result, with a red cross next to it. 2: the second result, circled, with a green tick.'
+    tip: Spelling mistakes do not matter. The search usually understands.
+  - title: Now, your own search
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://www.google.com, name: Google}
+    text: |
+      Write three things: what you are looking for, where, and what you want to know. For example: “pharmacy Greenfield opening hours”.
+    there: There, search with your words, skip the results with the **Sponsored** label (1) and open a result below (2).
+    image:
+      src: media/shared/search/results-computer.svg
+      alt: 'A browser on a computer with a list of search results. 1: the dark label of the first result, with a red cross next to it. 2: the second result, circled, with a green tick.'
     tip: Spelling mistakes do not matter. The search usually understands.
 ---

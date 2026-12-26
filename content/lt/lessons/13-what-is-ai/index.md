@@ -65,7 +65,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Apie savo miestelį žinote daugiau nei DI. Ar visi penki dalykai teisingi?
+      Paklauskite DI apie savo miestelį. Jūs jį žinote geriau: ar visi penki dalykai teisingi?
     prompt: 'Kuo garsus mano miestelis? Išvardyk penkis dalykus. Miestelis:'
     there: Ten įklijuokite tekstą, prirašykite savo miestelį ir spauskite rodyklę.
     image:
