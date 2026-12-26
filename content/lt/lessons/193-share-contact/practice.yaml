@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 193 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys kontaktą siunčia savo telefone (2–5 žingsniai).
+check:
+  - question: Kaimynė prašo jūsų elektriko numerio. Kaip greičiausiai jį perduoti be klaidų?
+    answers:
+      - text: Nusiunčiu jį kaip kontaktą.
+        right: true
+        why: Numeris nukeliauja toks, koks išsaugotas, ir kaimynė jį išsaugos vienu paspaudimu.
+      - text: Perskaitau skaičius telefonu, ji užsirašys.
+        why: Taip lengva sumaišyti du skaičius. Kontaktas nukeliauja be klaidų.
+      - text: Nufotografuoju telefono ekraną ir nusiunčiu nuotrauką.
+        why: Tada ji turės perrašyti skaičius pati. Kontaktą išsaugotų iškart.
+  - question: Kolega prašo jūsų draugo numerio, nes nori jam pasiūlyti darbą. Ką darote pirmiausia?
+    answers:
+      - text: Iškart nusiunčiu – darbas juk geras.
+        why: Gal draugas ir apsidžiaugtų, bet tai jo numeris. Pirma paklauskite jo.
+      - text: Atsisakau – numerių niekam nesiunčiu.
+        why: Siųsti galima. Užtenka draugo sutikimo.
+      - text: Paklausiu draugo, ar galima.
+        right: true
+        why: Gavę sutikimą, nusiųskite kontaktą. Taip niekas nenustebs dėl nepažįstamo skambučio.
+  - question: Siunčiate gydytojo kontaktą iš „iPhone“. Telefonas siūlo pažymėti ir adresą, ir pastabas. Ką paliekate?
+    answers:
+      - text: Viską – tegul turi daugiau.
+        why: Pastabose gali būti asmeniškų dalykų. Užtenka numerio.
+      - text: Tik telefono numerį.
+        right: true
+        why: Gavėjui reikia tik jo. Kitus laukelius palikite nepažymėtus.
+      - text: Tik pastabas, numerį jis ras pats.
+        why: Pastabos be numerio nepadės prisiskambinti.
