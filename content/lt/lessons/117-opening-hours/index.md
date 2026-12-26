@@ -12,8 +12,9 @@
 #   Darbo laiką vietos kortelėje įrašo savininkas („Google“ verslo profilio pagalba lt, answer/2721884: klientai
 #   mato „jūsų darbo valandas“, paieška rodo „dabar dirbančius“).
 # - Būsenos žodžių („Atidaryta“, „Uždaryta“) ir skambinimo mygtuko užrašo lietuviškose pagalbos puslapiuose nėra,
-#   todėl tekstas moko spalvos (žalia – dirba, raudona – ne), o kad spalva nebūtų vienintelis ženklas – ir laiko šalia
-#   jos (kada užsidarys ar atsidarys), ir ragelio ženklo, o ne žodžių.
+#   todėl tekstas sako, kad eilutėje parašyta, ar vieta dirba, ir moko laiko šalia (kada užsidarys ar atsidarys);
+#   spalva (žalia, raudona, oranžinė – netrukus užsidarys) – tik pagalba, ne vienintelis ženklas. Ragelio ženklas, o ne
+#   žodžiai. Kai kas nors patikrins tikrame telefone ir unverified: dings, žingsnyje verta įvardyti patį žodį.
 # - Praktika be skambučio: mokinys tik randa ragelio mygtuką, kad niekam be reikalo neskambintų.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/hours/).
 id: 117-opening-hours
@@ -34,7 +35,7 @@ platforms: [android, iphone]
 short:
   - Atidarykite žemėlapių programėlę ir paieškoje parašykite, ko ieškote, pavyzdžiui, „vaistinė“.
   - Sąraše paspauskite vietą, kuri jums tinka.
-  - Po pavadinimu žalias žodis reiškia, kad dabar dirba, raudonas – kad ne; šalia parašyta, kada užsidarys ar atsidarys.
+  - Po pavadinimu žalias žodis reiškia, kad vieta dabar dirba, raudonas – kad ne. Šalia parašyta, kada užsidarys ar atsidarys.
   - Paspauskite tą eilutę – pamatysite visą savaitę. Abejojate? Paspauskite ragelį ir paskambinkite.
 steps:
   - title: Sekmadienį prireikė vaistinės
@@ -71,10 +72,10 @@ steps:
   - title: Pažiūrėkite darbo laiką
     kind: do
     away: true
-    text: Po vietos pavadinimu parašyta, ar ji dabar dirba (1). Žalias žodis – dirba, raudonas – ne, o šalia – kada užsidarys ar atsidarys. Paspauskite tą eilutę – atsiras visos savaitės laikas (2).
+    text: Po vietos pavadinimu parašyta, ar ji dabar dirba (1). Žalias žodis – dirba, raudonas – ne, oranžinis – netrukus užsidarys. Šalia parašyta, kada užsidarys ar atsidarys. Paspauskite tą eilutę – atsiras visos savaitės laikas (2).
     image:
       src: media/shared/hours/hours-card.svg
-      alt: 'Du telefonai. 1 – vietos kortelėje po pavadinimu apibrėžta eilutė su žaliu žodžiu. 2 – atsidariusiame sąraše apibrėžtos septynios eilutės, šiandienos eilutė ryškesnė.'
+      alt: 'Du telefonai. 1 – vietos kortelėje po pavadinimu apibrėžta eilutė: žalias žodis, o šalia – pilkas laikas. 2 – atsidariusiame sąraše apibrėžtos septynios eilutės, šiandienos eilutė ryškesnė.'
     tip: Eilutė neatsidaro? Kortelę patraukite aukštyn ir ieškokite laikrodžio ženklo.
   - title: Raskite skambinimo mygtuką
     kind: do

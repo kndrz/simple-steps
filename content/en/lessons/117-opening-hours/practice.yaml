@@ -4,13 +4,13 @@ check:
   - question: On a place card, there's a red word under the name. What does it mean?
     image:
       src: media/shared/hours/hours-closed.svg
-      alt: 'A phone with a place card. Under the name, a red word and a grey line.'
+      alt: 'A phone with a place card. Under the name, a red word with the time beside it.'
     answers:
       - text: It has closed for good.
         why: No. Red means it isn't open now. Closed for good? It would say so.
       - text: It isn't open now.
         right: true
-        why: Yes. Press the line to see when it opens again.
+        why: Yes. Next to it, you can see when it opens again.
       - text: My phone has no internet.
         why: No. The red word is about the place, not your phone.
   - question: Tomorrow is a holiday, and the map says the post office opens as usual. What do you do?

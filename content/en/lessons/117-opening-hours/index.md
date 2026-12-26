@@ -10,13 +10,14 @@
 # - Android, Google Maps: search at the top, as in lesson 39 (support.google.com/maps/answer/144339). The place's
 #   owner sets its hours (Google Business Profile help 2721884: customers see "your business hours").
 # - The words on the status line ("Open", "Closed") and the call button's label differ between apps and languages,
-#   so the text teaches the colour (green open, red closed), with the time next to it so colour isn't the only
-#   cue (when it closes or opens), and the handset sign, not the words.
+#   so the text says the line tells whether the place is open and teaches the time next to it (when it closes or
+#   opens); the colour (green, red, orange for closing soon) only helps and is never the only cue. The handset sign,
+#   not the words. Once someone checks a real phone and unverified: goes, the step should name the word itself.
 # - Practice without a call: the learner only finds the handset button, so nobody is called for nothing.
 # Pictures are drawings without words, shared by every language (media/shared/hours/).
 id: 117-opening-hours
 status: published
-translatedFrom: {lang: lt, source: "2f6293cb0225", practice: "3eea46d88171"}
+translatedFrom: {lang: lt, source: "9a0668755d6f", practice: "e1909171e999"}
 order: 357
 group: life
 reviewed: 2026-12-26
@@ -33,7 +34,7 @@ platforms: [android, iphone]
 short:
   - Open the maps app and type what you're looking for in the search, for example “pharmacy”.
   - In the list, press a place that suits you.
-  - Under its name, green means open now and red means closed. Next to it is when it closes or opens.
+  - Under its name, a green word means it's open now and a red one means closed. Next to it is when it closes or opens.
   - Press that line to see the whole week. Not sure? Press the handset and call.
 steps:
   - title: You need a pharmacy on a Sunday
@@ -70,10 +71,10 @@ steps:
   - title: Check the opening hours
     kind: do
     away: true
-    text: Under the place's name, a line says whether it's open now (1). Green means open, red closed; next to it, when it closes or opens. Press that line, and the hours for the whole week appear (2).
+    text: Under the place's name, a line says whether it's open now (1). Green means open, red closed, orange closing soon. Next to it, you see when it closes or opens. Press that line to see the whole week (2).
     image:
       src: media/shared/hours/hours-card.svg
-      alt: 'Two phones. 1: on the place card, the line under the name with a green word, outlined. 2: in the list that opened, seven lines, outlined; today''s line is darker.'
+      alt: 'Two phones. 1: on the place card, the line under the name, outlined: a green word with the time beside it. 2: in the list that opened, seven lines, outlined; today''s line is darker.'
     tip: The line doesn't open? Pull the card up and look for the clock sign.
   - title: Find the call button
     kind: do
