@@ -73,6 +73,7 @@ steps:
   - title: Parodykite bilietą
     kind: do
     away: true
+    sensitive: true
     text: |
       Kelionėje atidarykite laišką ar programėlę ir parodykite bilieto kodą (1).
     image:

@@ -95,6 +95,7 @@ test('a wrong address says "not found" in the language of the address', async ({
 test('a shared link shows the page and the site picture; the 404 page names no address of its own', async ({ page }) => {
   const html = await (await page.request.get('lessons/')).text();
   expect(html).toContain(`<meta property="og:url" content="${config.url}${config.basePath}lessons/">`);
+  expect(html).toContain(`<meta property="og:locale" content="${t('meta.ogLocale')}">`);
   const image = html.match(/<meta property="og:image" content="([^"]+)">/)?.[1];
   expect(image, 'og:image').toBeTruthy();
   const picture = await page.request.get(image!.replace(config.url + config.basePath, ''));
