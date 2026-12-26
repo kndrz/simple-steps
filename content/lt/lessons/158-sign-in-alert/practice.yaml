@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 158 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys tikrina savo tikrą paskyrą.
+check:
+  - question: Laiškas rašo „Kažkas prisijungė prie jūsų paskyros. Spauskite čia, kad apsaugotumėte“. Ką darote?
+    answers:
+      - text: Spaudžiu nuorodą, kol nevėlu.
+        why: Nuoroda gali vesti į netikrą puslapį. Atsidarykite paskyrą patys.
+      - text: Atsidarau paskyrą pats.
+        right: true
+        why: Tikras įspėjimas bus ir paskyroje. Jei jo nėra – laiškas netikras.
+      - text: Atsakau į laišką ir klausiu, ar tai tiesa.
+        why: Atsakymą gaus tie patys siuntėjai. Tikrinkite paskyroje.
+  - question: Vakar prisijungėte naujame telefone, šiandien gavote įspėjimą. Ką tai reiškia?
+    answers:
+      - text: Paskyrą nulaužė.
+        why: Ne būtinai. Įspėjimas – apie jūsų naują telefoną. Patikrinkite įrenginį.
+      - text: Laiškas apie jūsų naują telefoną.
+        right: true
+        why: Paskyroje patikrinkite įrenginį ir patvirtinkite, kad tai jūs.
+      - text: Reikia ištrinti paskyrą.
+        why: Nereikia. Patvirtinkite, kad tai buvote jūs.
+  - question: Paskyroje matote prisijungimą iš kitos šalies, o ten nebuvote. Ką darote?
+    answers:
+      - text: Nieko – gal klaida.
+        why: Nepalikite. Apsaugokite paskyrą ir pakeiskite slaptažodį.
+      - text: Laukiu, ar pasikartos.
+        why: Kol laukiate, kažkas skaito jūsų paštą. Veikite dabar.
+      - text: Apsaugau paskyrą.
+        right: true
+        why: Taip atjungsite svetimą įrenginį ir užrakinsite paskyrą.

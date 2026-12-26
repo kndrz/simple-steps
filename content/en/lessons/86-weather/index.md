@@ -7,11 +7,11 @@
 # unverified:.
 # A fork: use your language's word for weather in the example search.
 # Pictures: drawings without words, shared by every language (media/shared/weather/): the search box and the
-# keyboard's search key; the forecast card with a sun and a row of days, the second day chosen; the row of hours with
+# keyboard's search key (enlarged); the forecast card with a sun and a row of days (enlarged), the second day chosen; the row of hours with
 # rain signs and blue numbers under them, an arrow to the right. No words, every text is a bar.
 id: 86-weather
 status: published
-translatedFrom: {lang: lt, source: "1147d2a2b459", practice: "4c713ca97424"}
+translatedFrom: {lang: lt, source: "a602631508ab", practice: "4c713ca97424"}
 order: 314
 group: life
 reviewed: 2026-12-25
@@ -36,13 +36,13 @@ steps:
     text: Press **Open google.com**; the search opens in a new tab. There, type “weather” and your town (1) and press the search key (2).
     image:
       src: media/shared/weather/weather-search.svg
-      alt: 'A phone with a search. 1, at the top, the search box, outlined. 2, at the bottom right of the keyboard, the blue search key, outlined.'
+      alt: 'A phone with a search. 1, at the top, the search box, outlined. On the right, the bottom right corner of the keyboard enlarged: 2, the blue search key, outlined.'
   - title: Choose tomorrow
     kind: do
     text: At the top you see today's weather. Below is a row of days; press the second one, tomorrow (1).
     image:
       src: media/shared/weather/weather-days.svg
-      alt: 'A phone with a forecast. 1, in the row of days, the second day, outlined.'
+      alt: 'A phone with a forecast. On the right, the row of days enlarged: 1, the second day, outlined.'
     tip: An iPhone also has the Weather app; there the days are listed one under another.
   - title: Look at the hours
     kind: do

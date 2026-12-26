@@ -19,11 +19,11 @@ check:
         why: Ne. Užsidaro tik išjungus kompiuterį.
       - text: Neišsaugotas tekstas dingo.
         why: Ne. Viskas lieka, kaip palikote.
-  - question: Paspaudėte „Windows“ klavišą, paleidote ir tada „L“. Niekas neįvyko. Kodėl?
+  - question: Paspaudėte pirmą klavišą, jį paleidote ir tik tada paspaudėte raidę. Niekas neįvyko. Kodėl?
     answers:
       - text: Spausti reikia kartu.
         right: true
-        why: Laikykite „Windows“ klavišą nuspaudę ir tik tada paspauskite „L“.
+        why: Klavišus prieš raidę laikykite nuspaudę ir tik tada paspauskite raidę.
       - text: Šis kompiuteris neužsirakina.
         why: Užsirakina. Klavišai buvo paspausti ne kartu.
       - text: Reikia perkrauti kompiuterį.

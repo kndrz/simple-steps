@@ -85,7 +85,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Pirmiausia išbandykite su pavyzdine žinute. DI pasakys, ar tai sukčiai, ir paaiškins kodėl.
-    there: Ten spustelėkite laukelį, paspauskite Ctrl ir V („Mac“ – Cmd ir V), tada paspauskite rodyklę.
+    there: Ten spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Tada paspauskite rodyklę.
     prompt: |
       Gavau šią žinutę. Ar tai sukčiai?
       „Jūsų siuntinys laukia. Sumokėkite 1,99 € šiandien, kitaip jis bus grąžintas: siuntos-lt.example“
@@ -129,12 +129,12 @@ steps:
       Raskite keistą laišką ar žinutę ir padarykite ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
 
       Tokios žinutės dabar neturite? Praleiskite šį žingsnį.
-    there: Ten įklijuokite kopiją, parašykite **Ar tai sukčiai?** (1), tada paspauskite rodyklę (2).
+    there: Ten spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), spauskite V. Parašykite **Ar tai sukčiai?** (1), spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd. Prašo prisijungti? Tinka nemokama paskyra.
+    tip: Prašo prisijungti? Tinka nemokama paskyra.
   - title: Prašo pinigų? Paskambinkite patys
     kind: read
     text: |

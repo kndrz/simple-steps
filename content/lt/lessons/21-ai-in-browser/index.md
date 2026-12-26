@@ -180,7 +180,7 @@ steps:
     kind: do
     away: browser
     text: |
-      Paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje atidarykite eilutę su DI, dabar **DI naujovės** (3), ir **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžkite į pamokos skirtuką lango viršuje.
+      Paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje atidarykite eilutę su DI, dabar **DI naujovės** (3), ir eilutę **„Gemini“ narš. „Chrome“** (4). Išjunkite jungiklį **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžkite į pamokos skirtuką viršuje.
 
       Ne „Chrome“ ar eilutės nėra? Spauskite **Toliau**.
     image:

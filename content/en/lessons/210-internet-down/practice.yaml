@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 210 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of answers and right:.
+check:
+  - question: A weather website won't open. Other websites work on the same phone. What do you do?
+    answers:
+      - text: I restart the router.
+        why: No need. Other websites work, so the internet is there.
+      - text: I wait and try again later.
+        right: true
+        why: Yes. Most likely only that one website has trouble.
+      - text: I call the internet provider.
+        why: Too soon. Your internet works, because other websites open.
+  - question: The internet is gone on the computer and the tablet. Websites open on the phone, but at the top it shows “4G”, not the Wi-Fi sign. What does that mean?
+    answers:
+      - text: The computer and the tablet have a problem.
+        why: Both are unlikely to fail together. The phone isn't using the home Wi-Fi.
+      - text: The internet at home works.
+        why: No. “4G” shows that the phone is using mobile data.
+      - text: The internet is down in the whole home.
+        right: true
+        why: Yes. The phone uses mobile data, so it doesn't need the internet at home.
+  - question: The router's lights are on, but nothing works anywhere. A neighbour suggests pressing the “Reset” hole with a paper clip. What do you do?
+    image:
+      src: media/shared/internet/router-check.svg
+      alt: 'A router with its three lights on. The cables are plugged in.'
+    answers:
+      - text: I unplug the router, wait and plug it in again.
+        right: true
+        why: Yes. The router starts again and keeps its settings.
+      - text: I press it. It's the same as a restart.
+        why: It isn't. “Reset” erases the router's settings, the Wi-Fi name and password too.
+      - text: I press it, but only very briefly.
+        why: Don't risk the settings. Unplugging it and plugging it back in is enough.

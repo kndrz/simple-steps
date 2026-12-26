@@ -31,7 +31,7 @@
 # The pictures are drawings without words, shared by all languages (media/shared/calls/, media/shared/phone/).
 id: 35-video-call
 status: published
-translatedFrom: {lang: lt, source: "bf36cee63639", practice: "67b5cdb8f24a"}
+translatedFrom: {lang: lt, source: "b3789fdbb4c2", practice: "67b5cdb8f24a"}
 order: 115
 group: talk
 reviewed: 2026-12-24
@@ -97,7 +97,7 @@ steps:
   - title: Show what you see
     kind: read
     text: |
-      Next time, show what is in front of you: a flower, the garden, a new kitchen. During the call, press the two arrows in a circle. Press again and they see you.
+      During the call, press the two arrows in a circle, and they see what is in front of you: a flower, the garden, a new kitchen. Press again and they see you.
     image:
       src: media/shared/calls/turn-camera.svg
       alt: 'Two phones in a video call. On the left the sign with two arrows in a circle is ringed, and the small picture shows you. On the right the small picture shows a flower in a pot: the camera is turned.'

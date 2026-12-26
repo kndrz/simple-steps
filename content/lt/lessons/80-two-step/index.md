@@ -10,7 +10,8 @@
 # - Antras žingsnis gali būti „Google“ raginimas telefone, SMS ar balso kodas, autentifikavimo programėlė, atsarginiai
 #   kodai, saugos raktas ar slaptaraktis.
 # Ekranų niekas nematė (reikia prisijungti), todėl piešta bendrai ir unverified:.
-# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/twostep/): paskyros puslapis su skydo eilute;
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/twostep/): paskyros puslapis su skydo eilute
+# („iPhone“ – twostep-open-iphone.svg);
 # sąrašo eilutė su telefono ženklu ir kitame puslapyje mėlynas mygtukas; klausimas telefone su įrenginio ir vietos
 # langeliu, dviem mygtukais (dešinysis mėlynas). Jokių žodžių, tekstas – juostos.
 id: 80-two-step
@@ -38,11 +39,21 @@ short:
 steps:
   - title: Atidarykite saugos nustatymus
     kind: do
+    only: [android]
     away: true
-    text: Atidarykite „Google“ paskyrą. „Android“ telefone – nustatymuose paspauskite „Google“, tada „Tvarkyti „Google“ paskyrą“. „iPhone“ – „Gmail“ programėlėje paspauskite savo nuotrauką, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
+    text: Atidarykite „Google“ paskyrą. Nustatymuose paspauskite „Google“, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
     image:
       src: media/shared/twostep/twostep-open.svg
       alt: 'Telefonas su paskyros puslapiu. 1 – apibrėžta eilutė su skydo ženklu.'
+    tip: Kompiuteryje ar telefono naršyklėje paskyra atsidaro adresu myaccount.google.com. Eilutės nematote? Viršutinę juostą perbraukite į kairę.
+  - title: Atidarykite saugos nustatymus
+    kind: do
+    only: [iphone]
+    away: true
+    text: Atidarykite „Google“ paskyrą. „Gmail“ programėlėje paspauskite savo nuotrauką, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
+    image:
+      src: media/shared/twostep/twostep-open-iphone.svg
+      alt: '„iPhone“ su paskyros puslapiu. 1 – apibrėžta eilutė su skydo ženklu.'
     tip: Kompiuteryje ar telefono naršyklėje paskyra atsidaro adresu myaccount.google.com. Eilutės nematote? Viršutinę juostą perbraukite į kairę.
   - title: Įjunkite patvirtinimą dviem veiksmais
     kind: do

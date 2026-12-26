@@ -9,6 +9,8 @@
 # - Computer (Chrome): More › Find and edit › Find..., or Ctrl and F (Windows, Linux, ChromeOS), Cmd and F (Mac);
 #   matches are highlighted in yellow (same page). Keys are written as docs/TRANSLATING.md asks: press Ctrl and
 #   F.
+# - Mac (Safari): Back / Forward arrows (left, right) and "Done", no down arrow or cross
+#   (https://support.apple.com/en-hk/guide/safari/find-text-on-a-web-page-in-safari-on-mac-ibrw289c9d99/mac): step 3's tip.
 # - iPhone (Safari): "Tap [the Page Menu button], then tap [the Search Document button]. Enter the word or phrase
 #   in the search field. Tap [the Next Result button]" (https://support.apple.com/guide/iphone/iph6297b394b/ios).
 #   Both buttons are icons, so the step names them by look and place: Apple's picture caption reads "Back button,
@@ -26,7 +28,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/findpage/).
 id: 92-find-in-page
 status: published
-translatedFrom: {lang: lt, source: "888aac3775b9", practice: "7017d79517ed"}
+translatedFrom: {lang: lt, source: "47c7c1d1ab67", practice: "057395fe2481"}
 order: 324
 group: internet
 reviewed: 2026-12-26
@@ -139,6 +141,6 @@ steps:
     image:
       src: media/shared/findpage/find-next-computer.svg
       alt: 'A browser window with a page, three words in the text highlighted and the search box with 1/3 at the top right. 1: the down arrow, outlined. 2: the cross, outlined.'
-    tip: It says 0/0? That word isn't on the page. Check the spelling, or type just the start of the word. Enter also takes you to the next match.
+    tip: It says 0/0? That word isn't on the page. Check the spelling, or type just the start of the word. Enter also takes you to the next match. In Safari on a Mac, the arrows point left and right, and “Done” closes the search.
 ---
 Looking for a few words? Type the rarest one: the stop's name, say, not “bus”.

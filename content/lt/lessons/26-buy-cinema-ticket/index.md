@@ -77,7 +77,7 @@ steps:
       Padarykite šio puslapio ekrano kopiją ir grįžkite čia.
     image:
       src: media/shared/tickets/film-time.svg
-      alt: 'Kino svetainė telefone, dešinėje padidinta. 1 – diena dienų juostoje, 2 – filmo plakatas, 3 – seanso laikas 18:30.'
+      alt: 'Kino svetainė (piešinyje – telefone, kompiuteryje ji platesnė), dešinėje padidinta. 1 – diena dienų juostoje, 2 – filmo plakatas, 3 – seanso laikas 18:30.'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: Kitas kino teatras? Tinka bet kurio svetainė, eiga ta pati.
   - title: Paklauskite DI, ką spausti
@@ -112,11 +112,11 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Ekrano kopiją kompiuteris jau įsiminė. Įklijuokite ją ir parašykite: **Ką spausti toliau? Sakyk po vieną žingsnį.**
-    there: Ten įklijuokite kopiją, parašykite klausimą (1), tada paspauskite rodyklę (2).
+    there: Ten spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Parašykite klausimą (1) ir paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
-    tip: „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd. Prašo prisijungti? Tinka nemokama paskyra.
+    tip: Prašo prisijungti? Tinka nemokama paskyra.
   - title: Darykite, ką sako DI
     kind: do
     sensitive: true
@@ -127,7 +127,7 @@ steps:
       Vėl neaišku? Padarykite naują kopiją ir paklauskite to paties tame pokalbyje.
     image:
       src: media/shared/tickets/seats.svg
-      alt: 'Salės planas telefone, dešinėje padidintas. Viršuje – ekranas, po juo – vietų eilės, užimtos pilkos. 1 – dvi laisvos vietos greta, 2 – tamsus pirkimo mygtukas.'
+      alt: 'Salės planas (piešinyje – telefone, kompiuteryje jis platesnis), dešinėje padidintas. Viršuje ekranas, po juo vietų eilės, užimtos pilkos. 1 – dvi laisvos vietos greta, 2 – tamsus pirkimo mygtukas.'
     warning: Puslapio su kortelės numeriu ar banko kodais DI nesiųskite. Ten klauskite žodžiais.
     tip: Pirkti šiandien nebūtina. Nusipirkote? Bilietas ateina el. paštu, kine parodykite jį telefone. Laiško nėra? Pažiūrėkite aplanke „Šlamštas“.
 ---

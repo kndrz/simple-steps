@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 88 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando savo telefone ar kompiuteryje.
 check:
-  - question: Telefone iššoka pranešimas „Jūsų telefonas užkrėstas, spauskite čia“. Ką darote?
+  - question: Iššoka pranešimas „Jūsų įrenginys užkrėstas, spauskite čia“. Ką darote?
     image:
       src: media/shared/sitenotify/sitenotify-idea.svg
       alt: 'Telefonas, pilnas pranešimų su raudonais įspėjimo trikampiais. Šalia – perbrauktas varpelis.'
@@ -11,7 +11,7 @@ check:
       - text: Nespaudžiu ir uždraudžiu svetainę.
         right: true
         why: Tai ne virusas. Pranešimai liausis, kai svetainė nebeturės leidimo.
-      - text: Iš karto nešu telefoną taisyti.
+      - text: Iš karto nešu įrenginį taisyti.
         why: Nėra ko taisyti. Užtenka nustatymuose uždrausti tą svetainę.
   - question: Svetainė klausia, ar leisti jai siųsti pranešimus. Jos nepažįstate. Ką spaudžiate?
     answers:
@@ -26,8 +26,8 @@ check:
     answers:
       - text: Svetainė nebeatsidarys.
         why: Atsidarys kaip anksčiau, tik nebesiųs pranešimų.
-      - text: Dings visi telefono pranešimai.
-        why: Ne. Žinutės ir skambučiai ateis kaip ateidavo.
+      - text: Dings visi kiti pranešimai.
+        why: Ne. Kitų svetainių ir programėlių pranešimai ateis kaip ateidavo.
       - text: Nebeateis tik tos svetainės pranešimai.
         right: true
         why: Uždraudėte tik vieną svetainę, visa kita veikia kaip anksčiau.

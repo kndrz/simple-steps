@@ -24,20 +24,20 @@ short:
   - Atidarykite svetainę, kurią norite rasti vėliau.
   - „Chrome“ žvaigždutė yra adreso eilutės dešinėje. Paspauskite ją, tada **Atlikta**.
   - Kitą kartą atidarykite naują skirtuką ir paspauskite svetainę žymių juostoje.
-  - Greičiau – kartu paspauskite „Ctrl“ ir „D“ („Mac“ – „Cmd“ ir „D“).
+  - Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite D.
 steps:
   - title: Kam to reikia
     kind: read
     text: Radote gerą receptą, tvarkaraštį ar parduotuvę? Kitą kartą jų gali nebebūti paieškos viršuje. Žymė išsaugo svetainę, ir ji atsidarys vienu paspaudimu.
   - title: Pažymėkite svetainę
     kind: do
-    away: browser
-    text: Atidarykite svetainę, kurią norite išsaugoti. Žvaigždutė yra adreso eilutės dešinėje. Paspauskite ją (1). Ji taps mėlyna – svetainė išsaugota. Atsidariusiame lange paspauskite **Atlikta** (2).
+    away: true
+    text: Naujame skirtuke „Chrome“ naršyklėje atidarykite svetainę, kurią norite išsaugoti. Žvaigždutė yra adreso eilutės dešinėje. Paspauskite ją (1). Ji taps mėlyna – svetainė išsaugota. Atsidariusiame lange paspauskite **Atlikta** (2).
     image:
       src: media/shared/bookmark/bookmark-add.svg
       alt: 'Naršyklės langas. 1 – adreso eilutės dešinėje apibrėžta žvaigždutė. 2 – po ja atsidariusiame lange apačioje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Atlikta]
-    tip: Greičiau – kartu paspauskite „Ctrl“ ir „D“ („Mac“ kompiuteryje – „Cmd“ ir „D“).
+    tip: Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite D. „Safari“ naršyklėje atsidarys langas – paspauskite **Add**.
   - title: Atidarykite žymę
     kind: do
     away: browser

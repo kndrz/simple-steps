@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 211 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kompiuteris rašo, kad diskas pilnas. Atsisiuntimų aplanke – jau matytas filmas ir trys sąskaitos. Nuo ko pradedate?
+    image:
+      src: media/shared/space/downloads-full.svg
+      alt: 'Failų langas su keturiais failais. Trijų dokumentų dydžio brūkšniai trumpi, failo su kino juosta – daug ilgesnis.'
+    answers:
+      - text: Nuo filmo.
+        right: true
+        why: Jo brūkšnys ilgiausias, tad filmas užima daugiausia vietos. Be to, jį jau matėte.
+      - text: Nuo sąskaitų.
+        why: Jų brūkšniai trumpi, vietos beveik neatlaisvinsite. O sąskaitų dar gali prireikti.
+      - text: Ištrinu iš karto visą aplanką.
+        why: Neskubėkite. Kartu su filmu dingtų ir sąskaitos.
+  - question: Aplanke „System“ radote labai didelį failą nesuprantamu pavadinimu. Ką darote?
+    answers:
+      - text: Ištrinu, nes jis didelis.
+        why: Ne. Dydis nepasako, ar failas reikalingas. Šis aplankas priklauso pačiam kompiuteriui.
+      - text: Perkeliu į kitą aplanką.
+        why: Ne. Perkeltas failas vietos užims tiek pat. Be to, jis priklauso pačiam kompiuteriui.
+      - text: Palieku jį ramybėje.
+        right: true
+        why: Trinkite tik tai, ką pažįstate. Vietos ieškokite tarp savo failų.
+  - question: Ištrynėte didelį vaizdo įrašą, bet laisvos vietos nepadaugėjo. Kodėl?
+    answers:
+      - text: Kompiuterį reikia perkrauti.
+        why: Ne dėl to. Ištrintas įrašas perkeltas į šiukšlinę ir vis dar užima vietą.
+      - text: Įrašas dar guli šiukšlinėje.
+        right: true
+        why: Ištrinti failai užima vietą tol, kol šiukšlinės neištuštinate.
+      - text: Vaizdo įrašai vietos beveik neužima.
+        why: Atvirkščiai, jie dažnai būna vieni didžiausių failų.

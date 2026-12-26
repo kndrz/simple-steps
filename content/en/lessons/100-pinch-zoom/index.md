@@ -13,7 +13,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/pinch/).
 id: 100-pinch-zoom
 status: published
-translatedFrom: {lang: lt, source: "5317b7e103c6", practice: "a1f1329d3048"}
+translatedFrom: {lang: lt, source: "70239c174944", practice: "a1f1329d3048"}
 order: 327
 group: device
 reviewed: 2026-12-26
@@ -63,7 +63,7 @@ steps:
   - title: Now your own photo
     kind: do
     away: true
-    text: Open your photos app and one photo. Spread two fingers (1), and the photo gets bigger. Pinch them together (2), and it goes back.
+    text: Open your photos app and one photo. Spread two fingers (1), and the photo gets bigger. Pinch them together (2), and the photo gets smaller again.
     image:
       src: media/shared/pinch/pinch-photo.svg
       alt: 'Two phones with a photo of mountains. 1: two fingers, outlined, with arrows moving apart. 2: the photo bigger; two fingers, outlined, with arrows moving together.'

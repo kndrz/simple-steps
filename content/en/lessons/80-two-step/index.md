@@ -12,11 +12,11 @@
 # Nobody saw the screens (they need a sign-in), so they are drawn in general, hence unverified:.
 # A fork: take the words from Google's help page in your language.
 # Pictures: drawings without words, shared by every language (media/shared/twostep/): the account page with the
-# shield line; the list line with a phone sign and, on the next page, a blue key; the question on the phone with a
+# shield line (twostep-open-iphone.svg: the same page on an iPhone); the list line with a phone sign and, on the next page, a blue key; the question on the phone with a
 # box for the device and place and two keys (the right one blue). No words, every text is a bar.
 id: 80-two-step
 status: published
-translatedFrom: {lang: lt, source: "e8e0190836ab", practice: "b01ed1e3854e"}
+translatedFrom: {lang: lt, source: "3efdbc9dcd42", practice: "b01ed1e3854e"}
 order: 308
 group: safe
 reviewed: 2026-12-25
@@ -40,11 +40,21 @@ short:
 steps:
   - title: Open security
     kind: do
+    only: [android]
     away: true
-    text: Open your Google Account. On Android, press “Google” in Settings, then “Manage your Google Account”. On an iPhone, press your picture in the Gmail app, then “Manage your Google Account”. Press “Security & sign-in” (1).
+    text: Open your Google Account. In Settings, press “Google”, then “Manage your Google Account”. Press “Security & sign-in” (1).
     image:
       src: media/shared/twostep/twostep-open.svg
       alt: 'A phone with an account page. 1, the line with a shield sign, outlined.'
+    tip: On a computer or in the phone's browser, the account opens at myaccount.google.com. Can't see the line? Swipe the top row to the left.
+  - title: Open security
+    kind: do
+    only: [iphone]
+    away: true
+    text: Open your Google Account. In the Gmail app, press your picture, then “Manage your Google Account”. Press “Security & sign-in” (1).
+    image:
+      src: media/shared/twostep/twostep-open-iphone.svg
+      alt: 'An iPhone with an account page. 1, the line with a shield sign, outlined.'
     tip: On a computer or in the phone's browser, the account opens at myaccount.google.com. Can't see the line? Swipe the top row to the left.
   - title: Turn on 2-Step Verification
     kind: do

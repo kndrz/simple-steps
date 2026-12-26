@@ -5,12 +5,13 @@
 # - Chrome's print window: on the right, the first box is the printer ("Destination"), with "Save as PDF" in it;
 #   at the bottom "Print" ("Save" with PDF), next to "Cancel". Edge has the same layout. Mac (Safari): "Printer" at the
 #   top, "Print" at the bottom right.
+# - Chrome's "Pages" options: All, Odd pages only, Even pages only, Custom (Chromium printing_strings.grdp); "Range" is Safari's word.
 # - Translators: take the print window's names from your browser's help pages in your language. Mac: if macOS has no
 #   interface in your language, name the English button words and say what they mean, as lt does.
 # Pictures: drawings shared by every language (media/shared/print/*.svg); the key labels are as on a keyboard.
 id: 57-print
 status: published
-translatedFrom: {lang: lt, source: "90d7457f2800", practice: "de7ee575ec25"}
+translatedFrom: {lang: lt, source: "275182f8fe90", practice: "de7ee575ec25"}
 unverified: the print window's names come from help pages, not from a real screen
 order: 279
 group: device
@@ -74,6 +75,6 @@ steps:
       src: media/shared/print/keys-cmd-p.svg
       alt: 'A keyboard. 1: the Command key left of the space bar, circled. 2: the letter P in a row of letters, circled.'
       marked: [Command, P]
-    tip: Need only one page? In the window, next to “Pages”, choose “Range” and type the page number.
+    tip: Need only one page? In the window, next to “Pages”, choose “Range” (in Chrome, “Custom”) and type the page number.
 ---
 This lesson is for a computer. You can print from a phone too, but a computer on the same Wi-Fi as the printer is the simplest way.
