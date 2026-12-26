@@ -9,6 +9,8 @@
 # - „Windows“: programa „Nuotraukos“, importavimo mygtukas viršuje dešinėje, pasirinkti telefoną, pažymėti, pridėti.
 # - „Mac“: Photos – šoninėje juostoje telefonas, tada Import All New Items (Apple 120267). Nustatymai „Mac“ –
 #   angliški, kaip 107 pamokoje.
+# - „iPhone“ su „Windows“: pirmiausia „Microsoft Store“ programa „Apple Devices“ (Apple 120267).
+# - „Android“ su „Mac“: failų perkėlimo (MTP) „Mac“ nemato; reikia nuotraukų perkėlimo (PTP) režimo (vidutinis tikrumas).
 # - Kai kurie laidai tik krauna – tada kompiuteris telefono nemato.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/photocable/).
 id: 118-photos-cable
@@ -27,7 +29,7 @@ skills: {photos-cable: Kopijuoti nuotraukas laidu}
 platforms: [windows, mac]
 short:
   - Sujunkite telefoną su kompiuteriu laidu ir atrakinkite telefoną.
-  - Telefone leiskite kompiuteriui matyti failus („Android“ – failų perkėlimas, „iPhone“ – pasitikėti).
+  - Telefone leiskite kompiuteriui matyti nuotraukas („Android“ – failų ar nuotraukų perkėlimas, „iPhone“ – pasitikėti).
   - „Windows“ – programoje „Nuotraukos“ paspauskite importuoti ir pasirinkite telefoną.
   - „Mac“ – programoje „Photos“ pasirinkite telefoną ir importuokite naujas nuotraukas.
 steps:
@@ -37,7 +39,7 @@ steps:
       Telefone – šimtas atostogų nuotraukų. Norite jas pasilikti kompiuteryje ir kelias atsispausdinti.
     compare:
       - text: Siųsti sau el. paštu po vieną
-        why: Ilgai, o laiškas dar ir sumažina nuotraukas.
+        why: Ilgai, o daug nuotraukų į laišką netilps.
         good: false
       - text: Nufotografuoti telefono ekraną
         why: Prasta kokybė, ir vis tiek po vieną.
@@ -49,7 +51,7 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Sujunkite telefoną su kompiuteriu jo įkrovimo laidu ir atrakinkite telefoną. Telefone atsiras klausimas (1) – „Android“ pasirinkite failų perkėlimą, „iPhone“ paspauskite pasitikėti ir įrašykite kodą.
+    text: Sujunkite telefoną su kompiuteriu jo įkrovimo laidu ir atrakinkite telefoną. Telefone atsiras klausimas (1) – „Android“ pasirinkite failų perkėlimą (prie „Mac“ – nuotraukų perkėlimą), „iPhone“ paspauskite pasitikėti ir įrašykite telefono atrakinimo kodą.
     image:
       src: media/shared/photocable/cable-connect.svg
       alt: 'Nešiojamasis kompiuteris, laidu sujungtas su telefonu. 1 – telefono ekrane iššokusiame lange apibrėžta pirmoji parinktis.'
@@ -62,7 +64,7 @@ steps:
     image:
       src: media/shared/photocable/import-windows.svg
       alt: 'Nuotraukų programos langas. 1 – viršuje dešinėje apibrėžtas mygtukas su rodykle žemyn. Trys nuotraukos pažymėtos varnele. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
-    tip: Programos nerandate? Paspauskite „Windows“ klavišą ir įrašykite „nuotraukos“.
+    tip: Turite „iPhone“? Pirmiausia iš „Microsoft Store“ įsidiekite programą „Apple Devices“ – be jos „Windows“ telefono gali nematyti.
   - title: Importuokite nuotraukas
     kind: do
     only: [mac]
@@ -73,6 +75,6 @@ steps:
       alt: 'Nuotraukų programos langas. 1 – kairėje juostoje apibrėžta eilutė su telefono ženklu. 2 – viršuje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Import All New Items]
       unmarked: {Photos: device}
-    tip: Norite tik kelių? Pažymėkite jas ir paspauskite **Import Selected**.
+    tip: „Android“ telefono čia nėra? Telefone pasirinkite nuotraukų perkėlimą, ne failų. Norite tik kelių nuotraukų? Pažymėkite jas ir paspauskite **Import Selected**.
 ---
 Nuotraukos telefone liks – kopijuojant jos neištrinamos. Nenorite laidų? Atsarginė kopija debesyje – 36 pamoka.

@@ -4,7 +4,7 @@ status: published
 order: 358
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "93eae2225cf5", practice: "c9171bc2ac3b"}
+translatedFrom: {lang: lt, source: "d422e5676449", practice: "c9171bc2ac3b"}
 unverified: "The phone's questions and the Windows Photos buttons are described from the English help; no one has seen the Lithuanian words on a real screen"
 title: Photos from your phone to a computer with a cable
 summary: Want to print your photos or look at them on a big screen? Copy them to the computer with a cable.
@@ -16,7 +16,7 @@ skills: {photos-cable: Copy photos with a cable}
 platforms: [windows, mac]
 short:
   - Connect the phone to the computer with a cable and unlock the phone.
-  - On the phone, let the computer see the files (Android, file transfer; iPhone, trust).
+  - On the phone, let the computer see the photos (Android, file or photo transfer; iPhone, trust).
   - "Windows: in the Photos app, press import and choose the phone."
   - "Mac: in the Photos app, choose the phone and import the new photos."
 steps:
@@ -26,7 +26,7 @@ steps:
       There are a hundred holiday photos on your phone. You want to keep them on the computer and print a few.
     compare:
       - text: Email them to yourself one by one
-        why: Slow, and the email even makes the photos smaller.
+        why: Slow, and lots of photos won't fit in one email.
         good: false
       - text: Take a photo of the phone's screen
         why: Poor quality, and still one at a time.
@@ -38,7 +38,7 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Connect the phone to the computer with its charging cable and unlock the phone. A question shows on the phone (1). On Android, choose file transfer; on an iPhone, press trust and type your passcode.
+    text: Connect the phone to the computer with its charging cable and unlock the phone. A question shows on the phone (1). On Android, choose file transfer (photo transfer for a Mac); on an iPhone, press trust and type the phone's unlock code.
     image:
       src: media/shared/photocable/cable-connect.svg
       alt: 'A laptop connected to a phone with a cable. 1: in the window that popped up on the phone, the first option outlined.'
@@ -51,7 +51,7 @@ steps:
     image:
       src: media/shared/photocable/import-windows.svg
       alt: 'The Photos app window. 1: the button with a down arrow at the top right, outlined. Three photos ticked. 2: the blue button at the bottom right, outlined.'
-    tip: Can't find the app? Press the Windows key and type “photos”.
+    tip: Got an iPhone? First install the Apple Devices app from the Microsoft Store. Without it, Windows may not see the phone.
   - title: Import the photos
     kind: do
     only: [mac]
@@ -62,6 +62,6 @@ steps:
       alt: 'The Photos app window. 1: the row with a phone sign in the sidebar, outlined. 2: the blue button at the top right, outlined.'
       marked: [Import All New Items]
       unmarked: {Photos: device}
-    tip: Only want a few? Select them and press **Import Selected**.
+    tip: Android phone not there? On the phone, choose photo transfer, not file transfer. Only want a few photos? Select them and press **Import Selected**.
 ---
 The photos stay on the phone: copying doesn't delete them. Rather not use cables? A backup in the cloud is lesson 36.
