@@ -17,7 +17,7 @@
 # and the display page with the line under the brightness slider; a list of times with a tick beside 5; for
 # question 2, the same display page with a grey line and 30, and a yellow battery.
 id: 91-screen-timeout
-translatedFrom: {lang: lt, source: "131ce1fe066a", practice: "a651877f745e"}
+translatedFrom: {lang: lt, source: "da69463c68ff", practice: "a651877f745e"}
 status: published
 order: 323
 group: device
@@ -48,7 +48,7 @@ steps:
       - text: 5 minutes
         why: That works. Time to read, and a phone left lying about still locks by itself.
         good: true
-      - text: Never
+      - text: Never (iPhone only)
         why: The battery runs down fast, and anyone can use a phone left lying about.
         good: false
   - title: Find the screen time
