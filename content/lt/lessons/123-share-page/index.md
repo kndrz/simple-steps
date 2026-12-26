@@ -33,7 +33,7 @@ short:
   - Atidarykite puslapį, kurį norite nusiųsti.
   - „Android“ telefone viršuje paspauskite tris taškus, tada **Bendrinti**.
   - „iPhone“ telefone „Safari“ apačioje paspauskite tris taškus, tada **Bendrinti**.
-  - Pasirinkite programėlę, kurioje susirašinėjate, tada žmogų ir paspauskite siųsti.
+  - Pasirinkite programėlę, kurioje susirašinėjate, tada žmogų ir paspauskite siuntimo mygtuką.
 steps:
   - title: Draugei reikia recepto
     kind: read
@@ -42,42 +42,43 @@ steps:
       - text: Perrašyti adresą į žinutę
         why: Ilgas adresas, viena klaida – ir puslapis neatsidarys.
         good: false
-      - text: Padaryti ekrano nuotrauką
+      - text: Padaryti ekrano kopiją
         why: Ji matys tik dalį, o paspausti nieko negalės.
         good: false
       - text: Paspausti „Bendrinti“
-        why: Tinka. Ji gaus nuorodą ir atvers visą puslapį.
+        why: Tinka. Ji gaus nuorodą ir atidarys visą puslapį.
         good: true
+    tip: Skaitote kompiuteryje? Šią pamoką atsidarykite telefone.
   - title: Atidarykite meniu
     kind: do
     only: [android]
     away: none
-    text: Šiame puslapyje paspauskite tris taškus viršuje dešinėje (1), tada **Bendrinti** (2).
+    text: Šiame puslapyje paspauskite tris taškus viršuje dešinėje (1), tada **Bendrinti** (2). Atsidarys langas su programėlėmis – apie jį kitame žingsnyje.
     image:
       src: media/shared/share/share-menu-android.svg
-      alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
+      alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje trys taškai, šalia padidinti ir apibrėžti. 2 – atsidariusio meniu viduryje apibrėžta eilutė su bendrinimo ženklu – trimis sujungtais taškais.'
       marked: [Bendrinti]
     tip: Eilutės nematote? Meniu slinkite žemyn. Viršuje trijų taškų nėra, o apačioje – trys brūkšniai? Paspauskite juos ir ieškokite „Bendrinti“.
   - title: Atidarykite meniu
     kind: do
     only: [iphone]
     away: none
-    text: „Safari“ apačioje paspauskite tris taškus (1), tada **Bendrinti** (2).
+    text: „Safari“ apačioje paspauskite tris taškus (1), tada **Bendrinti** (2). Atsidarys langas su programėlėmis – apie jį kitame žingsnyje.
     image:
       src: media/shared/homescreen/share-iphone.svg
-      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje dešinėje apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
+      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje dešinėje trys taškai, šalia padidinti ir apibrėžti. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
       marked: [Bendrinti]
     tip: Trijų taškų nėra? Paspauskite kvadratą su rodykle aukštyn – tai bendrinimo mygtukas.
   - title: Nusiųskite
     kind: do
     away: true
     text: |
-      Apačioje atsidarys langas su programėlėmis. Paspauskite tą, kurioje susirašinėjate (1), pavyzdžiui, žinutes ar „Messenger“.
+      Apačioje atsidarys langas su programėlėmis. Paspauskite tą, kurioje susirašinėjate (1): „Messenger“, „Viber“ ar „Žinutės“. Nematote jos? Perbraukite programėles – kitos yra toliau.
 
-      Pasirinkite žmogų. Nuoroda jau bus laukelyje – paspauskite siųsti (2). Galite nusiųsti ir sau.
+      Pasirinkite žmogų ir paspauskite siuntimo mygtuką (2).
     image:
       src: media/shared/share/share-sheet.svg
       alt: 'Du telefonai. 1 – apačioje atsidariusiame lange apibrėžta mėlyna programėlė. 2 – pokalbyje virš laukelio laukia nuoroda, apibrėžtas siuntimo mygtukas.'
-    tip: Savo programėlės nematote? Programėlių eilę perbraukite į kairę. Persigalvojote? Langą perbraukite žemyn – niekas nebus išsiųsta.
+    tip: Galite nusiųsti ir sau. Langą uždarėte? Vėl paspauskite tris taškus ir **Bendrinti**. Persigalvojote? Langą perbraukite žemyn – niekas nebus išsiųsta.
 ---
-Nuorodą gavote jūs? Paspauskite ją ir puslapis atsidarys. Iš nepažįstamų žmonių gautų nuorodų neatidarykite.
+Patys gavote nuorodą? Paspauskite ją – puslapis atsidarys. Netikėtos nuorodos neatidarykite, net jei rašo pažįstamas: pirma jo paklauskite.

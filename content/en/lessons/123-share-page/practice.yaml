@@ -7,12 +7,12 @@ check:
       alt: 'A phone. A window open at the bottom: the link at the top, people under it, apps further down.'
     answers:
       - text: I close it and type the address by hand.
-        why: No need. The app is most likely further along the row.
-      - text: I swipe the row of apps to the left.
+        why: No need. The app is most likely further on.
+      - text: I swipe through the apps for more.
         right: true
-        why: Yes. Not every app fits at once; the others are past the edge.
+        why: Yes. Not every app fits at once. Swipe, and you'll see the others.
       - text: I install another app from the store.
-        why: No. The one you chat in is already on the phone, just further along.
+        why: No. The one you chat in is already on the phone, just further on.
   - question: 'Your sister asks, “Send me that flat ad.” What do you send?'
     answers:
       - text: A screenshot with the price.
@@ -22,12 +22,12 @@ check:
       - text: The link, with Share.
         right: true
         why: Yes. She opens the whole ad.
-  - question: 'A message from an unknown number says “Look, this is you!” with a link. What do you do?'
+  - question: 'A friend unexpectedly sends “Look, this is you!” with a link on Messenger. What do you do?'
     answers:
       - text: I open it, I'm curious.
-        why: Scammers send links like that. You could end up on a fake website.
-      - text: I don't open it and delete it.
+        why: Scammers send links like that from friends' taken-over accounts. You could end up on a fake website.
+      - text: I don't open it and call my friend.
         right: true
-        why: Yes. Open links only from people you know.
+        why: Yes. Scammers send links like that from friends' accounts too. Ask first whether they really sent it.
       - text: I forward it to friends, maybe they know.
-        why: Then you'd pass the scammers' link on. Better delete it.
+        why: Then you'd pass the scammers' link on. Better ask your friend.

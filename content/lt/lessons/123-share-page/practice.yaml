@@ -6,28 +6,28 @@ check:
       src: media/shared/share/share-sheet-plain.svg
       alt: 'Telefonas. Apačioje atsidaręs langas: viršuje nuoroda, po ja žmonės, dar žemiau – programėlės.'
     answers:
-      - text: Užveriu ir perrašau adresą ranka.
-        why: Nereikia. Programėlė greičiausiai yra toliau eilėje.
-      - text: Perbraukiu programėlių eilę į kairę.
+      - text: Uždarau ir perrašau adresą ranka.
+        why: Nereikia. Programėlė greičiausiai yra toliau.
+      - text: Perbraukiu programėles – kitos yra toliau.
         right: true
-        why: Taip. Ne visos programėlės telpa iš karto, kitos – už krašto.
+        why: Taip. Visos programėlės iš karto netelpa – perbraukite, ir pamatysite kitas.
       - text: Įsidiegiu iš parduotuvės dar vieną programėlę.
-        why: Ne. Ta, kurioje susirašinėjate, jau telefone – tik toliau eilėje.
-  - question: 'Sesė prašo: „Atsiųsk tą butų skelbimą.“ Ką siunčiate?'
+        why: Ne. Ta, kurioje susirašinėjate, jau telefone – tik toliau.
+  - question: 'Sesė prašo: „Atsiųsk tą buto skelbimą.“ Ką siunčiate?'
     answers:
-      - text: Ekrano nuotrauką su kaina.
-        why: Ji matys tik kainą ir nuotrauką, ne visą skelbimą su telefonu.
+      - text: Ekrano kopiją su kaina.
+        why: Ji matys tik kainą ir nuotrauką, ne visą skelbimą su telefono numeriu.
       - text: Skelbimo adresą, perrašytą į žinutę.
         why: Ilgas adresas, lengva suklysti. „Bendrinti“ nusiųs jį be klaidų.
       - text: Nuorodą per „Bendrinti“.
         right: true
-        why: Taip. Ji atvers visą skelbimą.
-  - question: 'Iš nepažįstamo numerio atėjo žinutė: „Žiūrėk, čia tu!“ ir nuoroda. Ką darote?'
+        why: Taip. Ji atidarys visą skelbimą.
+  - question: 'Draugas „Messenger“ netikėtai atsiuntė: „Žiūrėk, čia tu!“ ir nuorodą. Ką darote?'
     answers:
       - text: Atidarau – įdomu, kas ten.
-        why: Tokias nuorodas siunčia sukčiai. Atidarę galite atsidurti netikroje svetainėje.
-      - text: Neatidarau ir ištrinu.
+        why: Tokias nuorodas siunčia sukčiai, perėmę draugų paskyras. Atidarę galite atsidurti netikroje svetainėje.
+      - text: Neatidarau, paskambinu draugui.
         right: true
-        why: Taip. Nuorodas atidarykite tik iš žmonių, kuriuos pažįstate.
+        why: Taip. Sukčiai tokias nuorodas siunčia ir iš draugų paskyrų. Pirma paklauskite, ar jis tikrai siuntė.
       - text: Persiunčiu draugams – gal jie žino.
-        why: Taip sukčių nuorodą išsiuntinėtumėte toliau. Geriau ištrinkite.
+        why: Taip sukčių nuorodą išsiuntinėtumėte toliau. Geriau paklauskite draugo.
