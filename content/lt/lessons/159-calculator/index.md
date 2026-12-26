@@ -49,6 +49,6 @@ steps:
     image:
       src: media/shared/calculator/calc-split.svg
       alt: 'Skaičiuotuvas su 90÷3 ir atsakymu 30. 1 – apibrėžtas oranžinis dalybos klavišas. 2 – apibrėžtas trynimo klavišas su kryželiu.'
-    tip: Viską išvalyti – klavišas „AC“ arba „C“ viršutinėje eilėje. „iPhone“ – dar galite palaikyti trynimo klavišą.
+    tip: Viską išvalyti – klavišas „AC“ arba „C“. „iPhone“ – dar galite palaikyti trynimo klavišą.
 ---
 Pasukite telefoną gulsčiai – atsiras daugiau klavišų, jei pasukimas neužrakintas.

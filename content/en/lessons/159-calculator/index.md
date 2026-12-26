@@ -8,7 +8,7 @@
 # Pictures: drawings without words, only numbers and signs (media/shared/calculator/calc-*.svg).
 id: 159-calculator
 status: published
-translatedFrom: {lang: lt, source: "43f7401a31d7", practice: "f9a16d0acb7e"}
+translatedFrom: {lang: lt, source: "c3cd1c4b1c61", practice: "f9a16d0acb7e"}
 order: 399
 group: device
 reviewed: 2026-12-26
@@ -50,6 +50,6 @@ steps:
     image:
       src: media/shared/calculator/calc-split.svg
       alt: 'A calculator with 90÷3 and the answer 30. 1, the orange divide key is outlined. 2, the delete key with a cross is outlined.'
-    tip: To clear everything, press “AC” or “C” in the top row. On an iPhone, you can also press and hold the delete key.
+    tip: To clear everything, press “AC” or “C”. On an iPhone, you can also press and hold the delete key.
 ---
 Turn the phone sideways for more keys, if rotation isn’t locked.
