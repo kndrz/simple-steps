@@ -1,0 +1,33 @@
+# “Check yourself” for lesson 180 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner does it on the real computer.
+check:
+  - question: You wanted to hide a window, but you clicked the cross (on a Mac, the red dot). What happened?
+    image:
+      src: media/shared/window/window-keys.svg
+      alt: 'The top corners of two windows. On the left, a line, a square and a cross. On the right, a red, a yellow and a green dot.'
+    answers:
+      - text: The window is hidden in the bar at the bottom.
+        why: No, the line hides it (on a Mac, the yellow dot). The cross closes the window.
+      - text: The window is closed.
+        right: true
+        why: Yes. You'll have to open it again.
+      - text: The window now fills the screen.
+        why: No, that's the square (on a Mac, the green dot).
+  - question: You were writing an email, clicked the wrong key, and the window vanished. Where do you look?
+    answers:
+      - text: In the bin.
+        why: No, the window isn't deleted. Look at the bar at the bottom.
+      - text: Nowhere; I'll have to write it again.
+        why: No need. Look at the bar at the bottom first.
+      - text: In the bar at the bottom.
+        right: true
+        why: Click its icon, and the window comes back with all the text.
+  - question: Two windows are open, an email and the browser. How do you move to the other one fast?
+    answers:
+      - text: I press Alt and Tab together.
+        right: true
+        why: That swaps the windows. On a Mac, Command and Tab.
+      - text: I close one and open the other.
+        why: Slow, and unsaved text can be lost.
+      - text: I restart the computer.
+        why: No need; two keys do it.

@@ -1,0 +1,30 @@
+# Check yourself for lesson 181 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words and use your language's letters, keep the order of the answers and right:.
+check:
+  - question: You're writing an email, press 1 and get a letter instead. What happened?
+    answers:
+      - text: My language's keyboard is on.
+        right: true
+        why: On it, the digit keys type letters. For digits, switch the keyboard back.
+      - text: The key is broken.
+        why: The key works; it just types the other keyboard's letter.
+      - text: The computer has a virus.
+        why: No. It's only another keyboard, and two keys switch it.
+  - question: Your language's keyboard is added, but the computer still types without its letters. What do you do?
+    answers:
+      - text: I add the same keyboard again.
+        why: It's there already; it only needs turning on.
+      - text: I restart the computer.
+        why: No need. Switching the keyboard is enough.
+      - text: I switch keyboards with two keys.
+        right: true
+        why: For example, the Windows key and Space. Your language's keyboard turns on.
+  - question: A name starts with a capital letter with a mark. How do you type it?
+    answers:
+      - text: I press the letter twice.
+        why: That gives two small letters.
+      - text: I hold Shift and press the letter's key.
+        right: true
+        why: Shift types the capital of any letter.
+      - text: I type it without the mark.
+        why: Sometimes people understand, but not always. Shift and the letter type the real one.
