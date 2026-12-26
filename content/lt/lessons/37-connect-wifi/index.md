@@ -70,7 +70,7 @@ steps:
     text: Paspauskite savo tinklą (1) – tą patį pavadinimą kaip lipduke. Spynelė prie jo reiškia, kad reikės slaptažodžio. Įrašykite jį (2) ir paspauskite **Prisijungti** (3).
     image:
       src: media/shared/wifi/android-join.svg
-      alt: 'Du telefonai. 1 – tinklų sąraše apibrėžtas pirmasis tinklas su spynos ženklu. 2 – atsivėrusiame lange apibrėžtas slaptažodžio laukelis. 3 – apibrėžtas tamsus mygtukas po juo.'
+      alt: 'Du telefonai. 1 – tinklų sąraše apibrėžtas pirmasis tinklas su spynos ženklu. 2 – atsidariusiame lange apibrėžtas slaptažodžio laukelis. 3 – apibrėžtas tamsus mygtukas po juo.'
       marked: [Prisijungti]
     tip: Neprisijungia? Įrašykite slaptažodį dar kartą. Didžiosios ir mažosios raidės skiriasi.
   - title: Prisijunkite prie tinklo
