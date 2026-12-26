@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/devices/devices-signout.svg).
 id: 157-sign-out-device
 status: published
-translatedFrom: {lang: lt, source: "30258a27bc7b", practice: "1c682ae67dc8"}
+translatedFrom: {lang: lt, source: "7a860810c2cc", practice: "1c682ae67dc8"}
 order: 397
 group: safe
 reviewed: 2026-12-26
@@ -25,10 +25,10 @@ skills: {sign-out-device: Sign a device out of your account}
 uses: [strong-password]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
+  - Lost it? Try to find it first.
   - On another device, open your Google account’s list of devices and sign in.
   - Press the old or lost phone, then “Sign out”.
   - Several lines with the same name? Sign out of all of them.
-  - Lost it? Try to find it first.
   - Phone stolen? Change your password too.
 steps:
   - title: Why sign it out

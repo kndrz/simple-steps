@@ -24,10 +24,10 @@ skills: {sign-out-device: Atjungti įrenginį nuo paskyros}
 uses: [strong-password]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
+  - Pametėte? Pirma pabandykite jį rasti.
   - Kitame įrenginyje atidarykite „Google“ paskyros įrenginių sąrašą ir prisijunkite.
   - Paspauskite seną ar pamestą telefoną, tada „Atsijungti“.
   - Kelios eilutės tuo pačiu vardu? Atjunkite visas.
-  - Pametėte? Pirma pabandykite jį rasti.
   - Telefoną pavogė? Pakeiskite ir slaptažodį.
 steps:
   - title: Kodėl atjungti
