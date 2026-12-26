@@ -18,7 +18,7 @@
 # Pictures: wordless drawings of a generic browser (public/media/shared/browser/).
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: "5d7b2442ae47", practice: "2bf62d639a9c"}
+translatedFrom: {lang: lt, source: "73000065e1b9", practice: "2bf62d639a9c"}
 unverified: "Edge's menu line (Remove from Microsoft Edge) comes from Microsoft's help page (read 2026-12-22), not a real Edge screen; Chrome's words were read in Chrome's string files and on Google's help page"
 order: 20
 group: internet
