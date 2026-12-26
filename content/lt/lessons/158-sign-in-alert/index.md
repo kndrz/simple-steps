@@ -6,7 +6,7 @@
 # „Change password“; jei pranešimo nėra – myaccount.google.com › „Security & sign-in“; „Yes“, jei tai buvote jūs
 # (https://support.google.com/accounts/answer/7305876). Mygtukas atidaro saugos įvykius tiesiai
 # (myaccount.google.com/notifications), todėl laiško nuorodos spausti nereikia.
-# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/alerts/alert-check.svg).
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/alerts/alert-check.svg, alert-check-computer.svg).
 id: 158-sign-in-alert
 status: published
 order: 398
@@ -42,6 +42,7 @@ steps:
         good: true
   - title: Patikrinkite paskyroje
     kind: do
+    only: [android, iphone]
     open: {url: https://myaccount.google.com/notifications, name: Google}
     text: |
       Mygtukas žemiau atidaro jūsų paskyros saugos įvykius. Paspauskite naujausią su įspėjimo ženklu (1).
@@ -51,5 +52,17 @@ steps:
       alt: 'Du telefonai su paskyros puslapiu. 1 – sąraše apibrėžta eilutė su įspėjimo trikampiu. 2 – įvykio puslapyje apibrėžti du mygtukai, pilkas ir mėlynas.'
     warning: Ne jūs? Iš karto pakeiskite slaptažodį.
     tip: „Android“ telefonas gali paklausti pats – „Ar ką tik prisijungėte?“. Atsakykite ten pat. Laiško apie prisijungimą paskyroje nėra? Vadinasi, laiškas netikras – ištrinkite jį.
+  - title: Patikrinkite paskyroje
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://myaccount.google.com/notifications, name: Google}
+    text: |
+      Mygtukas žemiau atidaro jūsų paskyros saugos įvykius. Paspauskite naujausią su įspėjimo ženklu (1).
+    there: Tai buvote jūs – pilkas mygtukas. Ne jūs – mėlynas, kuris apsaugo paskyrą (2).
+    image:
+      src: media/shared/alerts/alert-check-computer.svg
+      alt: 'Du naršyklės langai su paskyros puslapiu. 1 – sąraše apibrėžta eilutė su įspėjimo trikampiu. 2 – įvykio puslapyje apibrėžti du mygtukai, pilkas ir mėlynas.'
+    warning: Ne jūs? Iš karto pakeiskite slaptažodį.
+    tip: Laiško apie prisijungimą paskyroje nėra? Vadinasi, laiškas netikras – ištrinkite jį. Jei turite „Android“ telefoną, jis gali paklausti pats – „Ar ką tik prisijungėte?“. Atsakykite ten pat.
 ---
 Naują slaptažodį sukurkite, kaip pamokoje „Saugūs slaptažodžiai“. Įjunkite ir antrą žingsnį, kaip pamokoje „Apsaugokite el. paštą telefonu“.
