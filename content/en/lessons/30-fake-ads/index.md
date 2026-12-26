@@ -28,7 +28,7 @@
 # currency.
 id: 30-fake-ads
 status: published
-translatedFrom: {lang: lt, source: "44dbb9b7a909", practice: "629784fcc4c7"}
+translatedFrom: {lang: lt, source: "44dbb9b7a909", practice: "2252b682a975"}
 countryChecked: [step 2 tip]
 order: 30
 group: safe

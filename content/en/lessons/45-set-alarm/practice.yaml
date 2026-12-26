@@ -18,8 +18,8 @@ check:
       - text: Whether the alarm's switch in the list is on.
         right: true
         why: An alarm that is off does not ring. Switch it on.
-      - text: Whether the phone is new.
-        why: Every phone has an alarm. Check the switch.
+      - text: Whether the phone was on silent.
+        why: An alarm rings even on a silent phone. Check the switch.
   - question: Tomorrow you must get up at 6 and leave at 6:30. What do you do?
     answers:
       - text: I set one alarm for 6:30.

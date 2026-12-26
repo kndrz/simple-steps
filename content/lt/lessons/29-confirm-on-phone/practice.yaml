@@ -10,7 +10,7 @@ check:
         why: Pinigams gauti kodo nereikia. Su PIN2 patvirtintumėte mokėjimą sukčiams.
       - text: Vedu – juk jie grąžina man pinigus.
         why: Grąžinant pinigus jūsų kodo nereikia. PIN2 patvirtintų mokėjimą iš jūsų sąskaitos.
-      - text: Vedu PIN1.
+      - text: Vedu tik PIN1 – jis mokėjimų netvirtina.
         why: 'Neveskite nė vieno: su PIN1 sukčiai patektų į jūsų banką.'
   - question: Mokate už vandenį 25 €. Telefone parašyta 250 €. Ką darote?
     answers:
