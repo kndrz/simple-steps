@@ -502,7 +502,9 @@ word next to them is the name.
   standing a little closer when it must, and the line covers no key in sight (a key shown whole stays
   whole; one the keys cut keeps 48px with its words, or goes wholly under the line when it showed
   less: the bar grows upwards over it, `--more-cover`, never slicing a key through its words; PR 292
-  review: the Open key's label at 320 × 568; the amber key keeps its top 12px). Where even that leaves no room it stays off (a step with a
+  review: the Open key's label at 320 × 568; the amber key alike: 48px of it, the step's head and
+  words closer first, or wholly under the line, never a 30px strip of amber, lesson 26 step 3 at
+  320 × 568, the line saying there is more in its place). Where even that leaves no room it stays off (a step with a
   long text). `tests/e2e/open.spec.ts` at 360 × 740, 360 × 640 and 320 × 568 in every language:
   on every Open step line 3 stands whole above the keys, or the line is on.
 - **Back / Next never cut a control in two** (WCAG 2.5.8): a link in the step's text, the come-back
@@ -922,7 +924,9 @@ then amber (amber from the start, following amber skipped the test). Back and Fi
 to the bottom as on a step, and with the page at its top their edge never cuts an answer or a
 zoom key in two: that one waits whole under them (`src/scripts/check-fit.ts`, as `fit.ts` does for
 a step's blocks; text twice as big at 768 and 1024px cut "Liko atverta…" in two, review
-2026-12-24), nor a question's words (its count goes with it; 1366 × 768, PR 292 review). The first
+2026-12-24), nor a question's words (its count goes with it; 1366 × 768, PR 292 review). On a laptop their bar runs
+across the questions, the keys keeping the reading width: narrower, a question beside its picture ran
+on beside it, its first words cut by the bar's end (PR 292 re-walk). The first
 screen shows the question and at least its first answer: on a phone where they do not fit the gaps
 close first, then the question and the answers take the body's size, 20px (320 × 568, PR 292
 review: lessons 12, 26 and 38 moved the first answer under the keys and left an empty band, a page

@@ -689,7 +689,7 @@ const reviewedDoSteps = (l: string) => [
  * even Copy, and the guide's tabs step showed its Open key at y=640 under 12 lines of text; learners
  * pressed Continue past the task. No part of the Do block is ever moved (every step: firstScreen),
  * and on these steps its amber key shows at least its top above Back / Next as the step opens (cut
- * by them, it says there is more), in every language, the come-back card closed: a step whose text
+ * by them, it says there is more), or waits wholly under "More below", in every language, the come-back card closed: a step whose text
  * is longer than DO_TEXT is noted, not held to it (lessons:check warns about it). A key that turns
  * amber later comes into sight on its own (the test above).
  */
@@ -732,8 +732,11 @@ for (const { iphone, big, ...size } of [...DO_PHONES, { width: 360, height: 640,
                 '.player-say :is([data-prompt-copy], [data-open], [data-proof-pick]):not(.button-secondary, [hidden])',
               );
               const top = amber?.getBoundingClientRect().top;
-              // 12px of it: its amber top edge shows.
-              if (amber && top !== undefined && top > keys - 12) {
+              // 12px of it: its amber top edge shows. Or, with "More below" on, wholly under the line:
+              // the line says there is more, and less than 48px of amber over it read as a broken key
+              // (PR 292 follow-up: lesson 26 step 3 at 320 × 568; fit.ts › coverCut).
+              const more = document.querySelector('.player-nav')!.hasAttribute('data-more-below');
+              if (amber && top !== undefined && top > keys - 12 && !(more && top >= keys - 0.5)) {
                 const where = `the amber key "${(amber.textContent ?? '').trim().slice(0, 30)}" starts at ${Math.round(top)} (keys at ${Math.round(keys)})`;
                 return {
                   out,

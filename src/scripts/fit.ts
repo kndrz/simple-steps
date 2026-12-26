@@ -627,7 +627,8 @@ export function initFit() {
    * sight. Under the "More below" line a key shown whole stays whole, and a key cut by the keys that
    * showed 48px or more (pressable, its words in sight) keeps 48px: a key cut through its words looks
    * broken (round 19's lesson 8 step 2 at 360 × 740). Less than that was no key to press: the line
-   * says there is more in its place (the amber key keeps its top 12px, tests/e2e/fold.spec.ts).
+   * says there is more in its place (the amber key keeps its top 12px while the step fits, then
+   * shows 48px or waits wholly under the line: coverCut).
    */
   const inSight = () => {
     const edge = keysTop() - window.scrollY;
@@ -654,17 +655,33 @@ export function initFit() {
    * With "More below" on, a key the line's edge runs through that shows less than its words (its
    * top only, the Open key at 320 × 568: lessons 6 step 2, 11 step 4; PR 292 review) waits wholly
    * under the line: the bar grows upwards over it (`--more-cover`, player.css), a key in sight
-   * stands whole or with its words, never cut through them. Not the amber key: its top 12px say
-   * there is a key to press next (tests/e2e/fold.spec.ts).
+   * stands whole or with its words, never cut through them. The amber key too, when less than 48px
+   * of it shows (PR 292 follow-up: lesson 26 step 3 at 320 × 568 showed its top 30px): the line says
+   * there is more, a strip of amber over it read as a broken key.
    */
+  /** The amber key cut by the line's edge with less than 48px of it above (26 step 3 at 320 × 568: 30px). */
+  const stub = () => {
+    const amber = [...(player?.querySelectorAll<HTMLElement>(AMBER) ?? [])].find(
+      (key) => !key.closest('.player-nav, dialog, [hidden]') && key.getClientRects().length,
+    );
+    if (!amber) return false;
+    const edge = keysTop() - window.scrollY;
+    const box = amber.getBoundingClientRect();
+    return box.top < edge - 0.5 && box.bottom > edge + 0.5 && edge - box.top < PRESSABLE * remPx();
+  };
   const coverCut = () => {
     if (!nav) return;
     const edge = keysTop() - window.scrollY;
     let cover = 0;
     for (const key of player?.querySelectorAll<HTMLElement>(CONTROLS) ?? []) {
-      if (key.closest('.player-nav, dialog, [hidden]') || !key.getClientRects().length || key.matches(AMBER)) continue;
+      if (key.closest('.player-nav, dialog, [hidden]') || !key.getClientRects().length) continue;
       const box = key.getBoundingClientRect();
       if (!(box.top < edge - 0.5 && box.bottom > edge + 0.5)) continue;
+      // The amber key: 48px of it or none, its words read or not (`stub`).
+      if (key.matches(AMBER)) {
+        if (edge - box.top < PRESSABLE * remPx()) cover = Math.max(cover, Math.ceil(edge - box.top) + 1);
+        continue;
+      }
       const words = document.createRange();
       words.selectNodeContents(key);
       const lines = [...words.getClientRects()].filter((r) => r.height > 0);
@@ -706,12 +723,19 @@ export function initFit() {
     // The picture keeps its place and gives way first, down to its smallest (fitPicture): placed
     // again for the taller bar it went under the Do block, out of sight (lesson 6 step 2 at 360 × 640).
     fitAll(true);
-    if (fits()) return coverCut();
+    if (fits() && !stub()) return coverCut();
+    // Fits, but the amber key shows less than 48px over the line: the head and the words stand
+    // closer to bring it whole; when that does not do, it waits wholly under the line (coverCut).
+    const plainFits = fits();
     player?.classList.add('is-snug', 'is-words-close');
     fitAll(true);
     if (fits()) return coverCut();
     player?.classList.remove('is-words-close');
     if (!snug) player?.classList.remove('is-snug');
+    if (plainFits) {
+      fitAll(true);
+      return coverCut();
+    }
     nav.removeAttribute('data-more-first');
     nav.removeAttribute('data-more-below');
     fitAll(keepPlace);
