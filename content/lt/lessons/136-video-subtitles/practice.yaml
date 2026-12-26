@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 136 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Autobuse norite pažiūrėti trumpą vaizdo įrašą, bet ausinių neturite. Ką darote?
+    answers:
+      - text: Įjungiu subtitrus ir išjungiu garsą.
+        right: true
+        why: Suprasite be garso ir niekam netrukdysite.
+      - text: Paleidžiu garsiai – kelionė trumpa.
+        why: Trukdys kitiems. Įjunkite subtitrus.
+      - text: Atidedu iki namų, kai bus tyliau.
+        why: Nebūtina. Subtitrai tinka ir dabar.
+  - question: Vaizdo įrašas japoniškai, subtitrai irgi japoniški. Kaip juos perskaityti?
+    answers:
+      - text: Krumpliaratis, **Subtitrai**, automatinis vertimas.
+        right: true
+        why: „YouTube“ išvers subtitrus į pasirinktą kalbą.
+      - text: Fotografuoju ekraną ir verčiu nuotrauką.
+        why: Ilgai ir po kiekvieno sakinio. Įjunkite automatinį vertimą.
+      - text: Ieškau kito vaizdo įrašo lietuviškai.
+        why: Gal ir rasite, bet nebūtina. Įjunkite automatinį vertimą.
+  - question: Telefone paspaudėte vaizdą, o subtitrų ženklo nėra. Kodėl?
+    answers:
+      - text: Šis vaizdo įrašas be subtitrų.
+        right: true
+        why: Ne visi vaizdo įrašai juos turi.
+      - text: Telefonui reikia naujos programėlės.
+        why: Nereikia. Šis vaizdo įrašas tiesiog be subtitrų.
+      - text: Reikia mokėti už „YouTube“ prenumeratą.
+        why: Ne, subtitrai nemokami. Šis įrašas jų neturi.
