@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 96 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Radote autobusų tvarkaraštį, kurio reikės kiekvieną savaitę. Ką darote?
+    answers:
+      - text: Kaskart ieškau iš naujo.
+        why: Ilgai, ir paieška gali parodyti kitą svetainę.
+      - text: Pažymiu svetainę žvaigždute.
+        right: true
+        why: Kitą kartą ji atsidarys vienu paspaudimu iš žymių juostos.
+      - text: Užsirašau adresą ant lapelio.
+        why: Ilgą adresą lengva parašyti su klaida. Žymė jį įsimins tiksliai.
+  - question: Paspaudėte žvaigždutę, ji tapo mėlyna. Ką tai reiškia?
+    answers:
+      - text: Svetainė išsaugota žymėse.
+        right: true
+        why: Mėlyna žvaigždutė rodo, kad svetainė jau pažymėta.
+      - text: Svetainė saugi.
+        why: Žvaigždutė nieko nesako apie saugumą. Ji tik rodo, kad svetainė pažymėta.
+      - text: Svetainė užblokuota.
+        why: Ne. Žvaigždutė tik išsaugo svetainę.
+  - question: Pažymėjote svetainę, bet po adreso eilute žymių nematote. Ką darote?
+    answers:
+      - text: Pažymiu tą pačią svetainę dar kartą.
+        why: Žymė jau yra. Tiesiog paslėpta pati juosta.
+      - text: Kartu paspaudžiu „Ctrl“, „Shift“ ir „B“.
+        right: true
+        why: Žymių juosta atsiras po adreso eilute.
+      - text: Išjungiu ir vėl įjungiu kompiuterį.
+        why: Nereikia. Juostą parodo klavišai.

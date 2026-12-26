@@ -1,0 +1,49 @@
+---
+# Interneto pamoka: žymė „Chrome“ naršyklėje kompiuteryje. Ne mokinio tekstas. 52 pamokos (svetainė pradžios ekrane)
+# dvynė kompiuteriui.
+# Faktai (2026-12-26, https://support.google.com/chrome/answer/188842?hl=lt): žvaigždutė adreso eilutės dešinėje
+# („Žymėti šį puslapį“); žymė atsidaro „žymių juostoje“; juosta: „Daugiau“ › „Žymės ir sąrašai“ › „Rodyti žymių
+# juostą“. „Ctrl“ ir „D“ (Mac – „Cmd“ ir „D“) prideda žymę, „Ctrl“, „Shift“ ir „B“ rodo ar slepia juostą – tai
+# „Chrome“ klavišai, pagalbos puslapis jų nemini. Lango mygtuko „Atlikta“ žodis tikrame ekrane nematytas.
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/bookmark/).
+id: 96-bookmark
+status: published
+order: 331
+group: internet
+reviewed: 2026-12-26
+unverified: "Žymės lango mygtuko „Atlikta“ niekas nematė tikrame lietuviškame „Chrome“"
+title: Išsaugokite svetainę, kad greitai ją rastumėte
+summary: Gera svetainė, bet kitą kartą jos nerasite? Pažymėkite ją žvaigždute – ji visada bus po adreso eilute.
+minutes: 2
+recipe: how-to
+level: everyday
+teaches: [bookmark]
+uses: [type-text]
+skills: {bookmark: Išsaugoti svetainę žyme}
+platforms: [windows, mac, chromebook]
+short:
+  - Atidarykite svetainę, kurią norite rasti vėliau.
+  - „Chrome“ žvaigždutė yra adreso eilutės dešinėje. Paspauskite ją, tada **Atlikta**.
+  - Kitą kartą svetainė lauks žymių juostoje po adreso eilute. Paspauskite ją.
+  - Greičiau – kartu paspauskite „Ctrl“ ir „D“ („Mac“ – „Cmd“ ir „D“).
+steps:
+  - title: Kam to reikia
+    kind: read
+    text: Radote gerą receptą, tvarkaraštį ar parduotuvę? Kitą kartą jų gali nebebūti paieškos viršuje. Žymė išsaugo svetainę, ir ji atsidarys vienu paspaudimu.
+  - title: Pažymėkite svetainę
+    kind: do
+    text: Atidarykite svetainę, kurią norite išsaugoti. Žvaigždutė yra adreso eilutės dešinėje. Paspauskite ją (1). Ji taps mėlyna. Atsidariusiame lange paspauskite **Atlikta** (2).
+    image:
+      src: media/shared/bookmark/bookmark-add.svg
+      alt: 'Naršyklės langas. 1 – adreso eilutės dešinėje apibrėžta mėlyna žvaigždutė. 2 – po ja atsidariusiame lange apačioje dešinėje apibrėžtas mėlynas mygtukas.'
+      marked: [Atlikta]
+    tip: Greičiau – kartu paspauskite „Ctrl“ ir „D“ („Mac“ kompiuteryje – „Cmd“ ir „D“).
+  - title: Atidarykite žymę
+    kind: do
+    text: Žymė atsiras žymių juostoje po adreso eilute (1). Kitą kartą tiesiog paspauskite ją – svetainė atsidarys.
+    image:
+      src: media/shared/bookmark/bookmark-bar.svg
+      alt: 'Naršyklės langas. Po adreso eilute – žymių juosta. 1 – apibrėžta pirmoji žymė.'
+    tip: Juostos nematote? Kartu paspauskite „Ctrl“, „Shift“ ir „B“ („Mac“ kompiuteryje – „Cmd“, „Shift“ ir „B“).
+---
+Žymės nebereikia? Atidarykite svetainę ir dar kartą paspauskite mėlyną žvaigždutę – lange bus mygtukas „Pašalinti“.

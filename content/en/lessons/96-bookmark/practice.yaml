@@ -1,0 +1,30 @@
+# Check yourself for lesson 96 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You found a bus timetable you'll need every week. What do you do?
+    answers:
+      - text: I search for it again each time.
+        why: Slow, and the search may show a different website.
+      - text: I bookmark it with the star.
+        right: true
+        why: Next time it opens with one press from the bookmarks bar.
+      - text: I write the address on a note.
+        why: A long address is easy to get wrong. A bookmark keeps it exactly.
+  - question: You pressed the star and it turned blue. What does that mean?
+    answers:
+      - text: The website is saved in your bookmarks.
+        right: true
+        why: A blue star shows the website is already bookmarked.
+      - text: The website is safe.
+        why: The star says nothing about safety. It only shows the website is bookmarked.
+      - text: The website is blocked for you.
+        why: No. The star only saves the website.
+  - question: You bookmarked a website, but you see no bookmarks under the address bar. What do you do?
+    answers:
+      - text: I bookmark the same website again.
+        why: The bookmark is there. The bar itself is hidden.
+      - text: I press Ctrl, Shift and B together.
+        right: true
+        why: The bookmarks bar appears under the address bar.
+      - text: I turn the computer off and on again.
+        why: No need. The keys show the bar.
