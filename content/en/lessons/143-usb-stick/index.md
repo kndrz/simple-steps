@@ -11,8 +11,8 @@ status: published
 order: 383
 group: device
 reviewed: 2026-12-26
-unverified: "The words come from Microsoft's, Apple's and Google's help; nobody saw the screens"
-translatedFrom: {lang: lt, source: "dffaacd1b116", practice: "e15a473aa333"}
+unverified: "Eject, Copy, Paste and Files come only from Microsoft's and Google's help; Format and Paste Item were found nowhere; nobody saw the real screens"
+translatedFrom: {lang: lt, source: "a44a28c9da63", practice: "e15a473aa333"}
 title: Copy a file to a USB stick
 summary: A print shop or an office wants the file on a stick? Drag it onto the stick, and eject it before you pull it out.
 minutes: 4

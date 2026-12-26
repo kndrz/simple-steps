@@ -14,7 +14,7 @@ status: published
 order: 383
 group: device
 reviewed: 2026-12-26
-unverified: "Žodžiai – iš „Microsoft“ lietuviškos pagalbos ir „Apple“ bei „Google“ aprašų; lietuviškų ekranų niekas nematė"
+unverified: "„Išstumti“, „Kopijuoti“, „Įklijuoti“ ir „Failai“ – tik iš „Microsoft“ ir „Google“ lietuviškos pagalbos; „Mac“ žodžiai angliški, „Formatuoti“ ir „Paste Item“ niekur nerasti; tikrų ekranų niekas nematė"
 title: Nukopijuokite failą į USB atmintinę
 summary: Spaustuvė ar įstaiga prašo failo atmintinėje? Nutempkite jį ant atmintinės, o prieš ištraukdami – išstumkite.
 minutes: 4
