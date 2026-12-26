@@ -32,7 +32,7 @@ short:
   - Press a suggested group, for example the bin or large files.
   - Tick what you don’t need, press **Delete**, then **Delete permanently**.
   - Don’t delete photos you have nowhere else; they vanish from the phone too.
-open: {url: https://one.google.com/storage/management, name: Google One}
+open: {url: https://one.google.com/storage/management, name: Google}
 steps:
   - title: Why mail stops arriving
     kind: read
@@ -48,7 +48,7 @@ steps:
   - title: Open the storage manager
     kind: do
     only: [android, iphone]
-    open: {url: https://one.google.com/storage/management, name: Google One}
+    open: {url: https://one.google.com/storage/management, name: Google}
     text: |
       The button below opens the Google One storage manager. No need to buy space.
     there: Sign in. Under “Clean up suggested items”, press a group (1).
@@ -59,7 +59,7 @@ steps:
   - title: Open the storage manager
     kind: do
     only: [windows, mac, chromebook]
-    open: {url: https://one.google.com/storage/management, name: Google One}
+    open: {url: https://one.google.com/storage/management, name: Google}
     text: |
       The button below opens the Google One storage manager. No need to buy space.
     there: Sign in. Under “Clean up suggested items”, press a group (1).

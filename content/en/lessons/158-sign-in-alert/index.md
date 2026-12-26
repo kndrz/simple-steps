@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/alerts/alert-check.svg, alert-check-computer.svg).
 id: 158-sign-in-alert
 status: published
-translatedFrom: {lang: lt, source: "028505aee10d", practice: "a03d7b388c84"}
+translatedFrom: {lang: lt, source: "f3c2d88ce908", practice: "a03d7b388c84"}
 order: 398
 group: safe
 reviewed: 2026-12-26
@@ -47,11 +47,10 @@ steps:
     open: {url: https://myaccount.google.com/notifications, name: Google}
     text: |
       The key below opens your account’s security events. Press the newest one with a warning sign (1).
-    there: Was it you? The grey button. Not you? The blue one, which secures the account (2).
+    there: Was it you? The grey button. Not you? The blue one (2), then change your password at once.
     image:
       src: media/shared/alerts/alert-check.svg
       alt: 'Two phones with the account page. 1, in the list, a line with a warning triangle is outlined. 2, on the event’s page, two buttons, grey and blue, are outlined.'
-    warning: Not you? Change your password right away.
     tip: An Android phone may ask by itself, “Did you just sign in?”. Answer right there. The email’s sign-in isn’t in your account? Then the email is fake; delete it.
   - title: Check in your account
     kind: do
@@ -59,11 +58,10 @@ steps:
     open: {url: https://myaccount.google.com/notifications, name: Google}
     text: |
       The key below opens your account’s security events. Press the newest one with a warning sign (1).
-    there: Was it you? The grey button. Not you? The blue one, which secures the account (2).
+    there: Was it you? The grey button. Not you? The blue one (2), then change your password at once.
     image:
       src: media/shared/alerts/alert-check-computer.svg
       alt: 'Two browser windows with the account page. 1, in the list, a line with a warning triangle is outlined. 2, on the event’s page, two buttons, grey and blue, are outlined.'
-    warning: Not you? Change your password right away.
     tip: The email’s sign-in isn’t in your account? Then the email is fake; delete it. If you have an Android phone, it may ask by itself, “Did you just sign in?”. Answer right there.
 ---
 Make a new password as in the lesson “Safe passwords”. Turn on a second step too, as in the lesson “Protect your email with your phone”.

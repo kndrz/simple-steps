@@ -46,11 +46,10 @@ steps:
     open: {url: https://myaccount.google.com/notifications, name: Google}
     text: |
       Mygtukas žemiau atidaro jūsų paskyros saugos įvykius. Paspauskite naujausią su įspėjimo ženklu (1).
-    there: Tai buvote jūs – pilkas mygtukas. Ne jūs – mėlynas, kuris apsaugo paskyrą (2).
+    there: Tai jūs – pilkas mygtukas. Ne jūs – mėlynas (2), tada iš karto pakeiskite slaptažodį.
     image:
       src: media/shared/alerts/alert-check.svg
       alt: 'Du telefonai su paskyros puslapiu. 1 – sąraše apibrėžta eilutė su įspėjimo trikampiu. 2 – įvykio puslapyje apibrėžti du mygtukai, pilkas ir mėlynas.'
-    warning: Ne jūs? Iš karto pakeiskite slaptažodį.
     tip: „Android“ telefonas gali paklausti pats – „Ar ką tik prisijungėte?“. Atsakykite ten pat. Laiško apie prisijungimą paskyroje nėra? Vadinasi, laiškas netikras – ištrinkite jį.
   - title: Patikrinkite paskyroje
     kind: do
@@ -58,11 +57,10 @@ steps:
     open: {url: https://myaccount.google.com/notifications, name: Google}
     text: |
       Mygtukas žemiau atidaro jūsų paskyros saugos įvykius. Paspauskite naujausią su įspėjimo ženklu (1).
-    there: Tai buvote jūs – pilkas mygtukas. Ne jūs – mėlynas, kuris apsaugo paskyrą (2).
+    there: Tai jūs – pilkas mygtukas. Ne jūs – mėlynas (2), tada iš karto pakeiskite slaptažodį.
     image:
       src: media/shared/alerts/alert-check-computer.svg
       alt: 'Du naršyklės langai su paskyros puslapiu. 1 – sąraše apibrėžta eilutė su įspėjimo trikampiu. 2 – įvykio puslapyje apibrėžti du mygtukai, pilkas ir mėlynas.'
-    warning: Ne jūs? Iš karto pakeiskite slaptažodį.
     tip: Laiško apie prisijungimą paskyroje nėra? Vadinasi, laiškas netikras – ištrinkite jį. Jei turite „Android“ telefoną, jis gali paklausti pats – „Ar ką tik prisijungėte?“. Atsakykite ten pat.
 ---
 Naują slaptažodį sukurkite, kaip pamokoje „Saugūs slaptažodžiai“. Įjunkite ir antrą žingsnį, kaip pamokoje „Apsaugokite el. paštą telefonu“.
