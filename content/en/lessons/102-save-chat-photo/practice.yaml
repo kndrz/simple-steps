@@ -12,13 +12,13 @@ check:
         why: No need. A saved photo keeps its full quality.
   - question: You opened the photo but see no arrow pointing down. What do you try?
     answers:
-      - text: I press and hold the photo.
+      - text: I press the three dots or the share sign.
         right: true
-        why: A menu with a save option appears.
+        why: The save option is there.
       - text: I ask for it to be sent again.
-        why: No need. Pressing and holding the photo is enough.
+        why: No need. The save option is under the three dots or the share sign.
       - text: I delete the app and install it again.
-        why: Too much. Try pressing and holding the photo.
+        why: Too much. Try the three dots or the share sign.
   - question: You saved the photo. Where do you find it?
     answers:
       - text: In the phone's photos app.

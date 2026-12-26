@@ -12,13 +12,13 @@ check:
         why: Nereikia. Išsaugojus nuotrauka liks tokios pat kokybės.
   - question: Atidarėte nuotrauką, bet rodyklės žemyn nematote. Ką bandote?
     answers:
-      - text: Palaikau pirštą ant nuotraukos.
+      - text: Paspaudžiu tris taškus ar dalijimosi ženklą.
         right: true
-        why: Atsiras meniu su išsaugojimu.
+        why: Ten rasite išsaugojimą.
       - text: Prašau atsiųsti dar kartą.
-        why: Nereikia. Užtenka palaikyti pirštą ant nuotraukos.
+        why: Nereikia. Išsaugojimas yra po trimis taškais ar dalijimosi ženklu.
       - text: Ištrinu programėlę ir įdiegiu iš naujo.
-        why: Per daug. Pabandykite palaikyti pirštą ant nuotraukos.
+        why: Per daug. Pabandykite tris taškus ar dalijimosi ženklą.
   - question: Išsaugojote nuotrauką. Kur ją rasite?
     answers:
       - text: Telefono nuotraukų programėlėje.

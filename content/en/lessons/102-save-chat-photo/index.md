@@ -10,8 +10,8 @@ status: published
 order: 341
 group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "5fdcda391435", practice: "b8fca68d27bc"}
-unverified: "Nobody has checked where each chat app puts the download sign on a real phone"
+translatedFrom: {lang: lt, source: "75b134022df9", practice: "f59578dd25a6"}
+unverified: "Nobody has checked each chat app's save signs on a real phone"
 title: Save a photo from a chat
 summary: A family photo in a chat soon scrolls out of sight. Save it, and it stays in your phone's gallery.
 minutes: 2
@@ -23,8 +23,8 @@ skills: {save-chat-photo: Save a photo from a chat}
 platforms: [android, iphone]
 short:
   - In the chat, press the photo. It opens full screen.
-  - At the top, press the arrow pointing down.
-  - No arrow? Press and hold the photo and choose to save it.
+  - Press the arrow pointing down, the three dots or the share sign.
+  - If a menu opens, choose to save the photo.
   - The photo is now in your phone's gallery.
 steps:
   - title: Why it helps
@@ -33,11 +33,11 @@ steps:
   - title: Save the photo
     kind: do
     away: true
-    text: In the chat, press the photo (1). It opens full screen. At the top, press the arrow pointing down (2).
+    text: In the chat, press the photo (1). It opens full screen. Press the arrow pointing down, the three dots or the share sign (2). If a menu opens, choose to save the photo.
     image:
       src: media/shared/savephoto/save-photo.svg
-      alt: 'Two phones. 1: a photo in a chat, outlined. 2: at the top right of the opened photo, the arrow pointing down, outlined.'
-    tip: No arrow? Press and hold the photo and choose to save it in the menu.
+      alt: 'Two phones. 1: a photo in a chat, outlined. 2: at the top of the opened photo, three signs outlined: an arrow pointing down, a share sign and three dots.'
+    tip: Can't see the signs? Press the photo once and they appear. They may also be at the bottom of the screen.
   - title: Find it in the gallery
     kind: do
     away: true
@@ -47,4 +47,4 @@ steps:
       alt: 'A phone with a grid of photos. 1: the first, newest photo, outlined.'
     tip: Can't find it? It may be in a separate album named after the chat app.
 ---
-You save a video the same way: open it and press the same arrow.
+You can save a video the same way.
