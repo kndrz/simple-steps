@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 149 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Norite nusiųsti 40 nuotraukų iš kelionės draugui laišku, bet laiškas per didelis. Ką darote?
+    answers:
+      - text: Siunčiu po vieną nuotrauką – 40 laiškų.
+        why: Ilgai ir nepatogu gavėjui. Įkelkite į diską ir nusiųskite nuorodą.
+      - text: Įkeliu į diską ir siunčiu nuorodą.
+        right: true
+        why: Viena nuoroda – ir draugas mato visas nuotraukas.
+      - text: Atsisakau – nieko nepadarysi.
+        why: Galima. Disko nuoroda nueina bet kokio dydžio.
+  - question: Nusiuntėte nuorodą, o draugas rašo „Reikia prieigos“. Kas nutiko?
+    answers:
+      - text: Draugo telefonas sugedo.
+        why: Ne. Failas dar uždarytas kitiems.
+      - text: Nepasirinkote „Bet kuris, turintis nuorodą“.
+        right: true
+        why: Pakeiskite prieigą – nuoroda atsidarys.
+      - text: Diskas ištrynė failą po siuntimo, reikia įkelti iš naujo.
+        why: Ne. Failas vietoje, tik prieiga apribota.
+  - question: Reikia nusiųsti paso kopiją įstaigai. Ar tinka nuoroda „Bet kuris, turintis nuorodą“?
+    answers:
+      - text: Ne, siunčiu tiesiai, kaip prašo įstaiga.
+        right: true
+        why: Tokią nuorodą galėtų atidaryti bet kas, kam ji pateks.
+      - text: Taip, nuorodos niekas neatspės.
+        why: Nuoroda gali būti persiųsta. Asmens dokumentų taip nesiųskite.
+      - text: Taip, jei pasą įkelsiu naktį, kai niekas nežiūri.
+        why: Laikas nesvarbu. Asmens dokumentų taip nesiųskite.

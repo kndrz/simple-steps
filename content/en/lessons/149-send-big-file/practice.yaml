@@ -1,0 +1,30 @@
+# Check yourself for lesson 149 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You want to email 40 travel photos to a friend, but the email is too big. What do you do?
+    answers:
+      - text: I send one photo at a time, 40 emails.
+        why: Slow and awkward for them. Put them in Drive and send a link.
+      - text: I put them in Drive and send a link.
+        right: true
+        why: One link, and your friend sees all the photos.
+      - text: I give up; nothing can be done.
+        why: It can. A Drive link goes through at any size.
+  - question: You sent a link, and your friend writes “Need access”. What happened?
+    answers:
+      - text: Your friend's phone is broken.
+        why: No. The file is still closed to others.
+      - text: You didn't pick “Anyone with the link”.
+        right: true
+        why: Change the access and the link opens.
+      - text: Drive deleted the file after sending; upload it again.
+        why: No. The file is there; access is just restricted.
+  - question: You need to send a copy of your passport to an office. Is an “Anyone with the link” link right?
+    answers:
+      - text: No, I send it directly, as the office asks.
+        right: true
+        why: Anyone the link reaches could open it.
+      - text: Yes, nobody will guess the link.
+        why: A link can be forwarded. Don't send ID documents this way.
+      - text: Yes, if I upload it at night when nobody is looking.
+        why: The time doesn't matter. Don't send ID documents this way.
