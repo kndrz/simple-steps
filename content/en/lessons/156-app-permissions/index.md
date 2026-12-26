@@ -9,11 +9,11 @@
 # Pictures: drawings without words, shared by every language (media/shared/permissions/perm-*.svg).
 id: 156-app-permissions
 status: published
-translatedFrom: {lang: lt, source: "909b5a247b9a", practice: "b896edb87844"}
+translatedFrom: {lang: lt, source: "1c28ffbb756b", practice: "b896edb87844"}
 order: 396
 group: safe
 reviewed: 2026-12-26
-unverified: "The flow comes from Google's and Apple's help; nobody saw the screens"
+unverified: "The words were checked against Google's and Apple's help (2026-12-26); nobody saw the screens"
 title: Which apps hear, see and know where you are
 summary: A flashlight doesn't need the microphone, and a game doesn't need your location. Check the permissions and turn off the ones that aren't needed.
 minutes: 3
@@ -79,4 +79,4 @@ steps:
       alt: 'A phone with a list of apps and green switches. 1, the switch by the flashlight sign is outlined.'
     tip: The location list has no switches; press the app and choose “Never” or “While Using the App”.
 ---
-An app that keeps asking for permissions it doesn’t need is better deleted. Judge a new app’s “Allow?” question too: does it really need that?
+An app that keeps asking for permissions it doesn’t need is better deleted. Judge a new app’s request for permission too: does it really need that?

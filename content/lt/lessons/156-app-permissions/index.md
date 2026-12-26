@@ -6,13 +6,16 @@
 # programėlė › „Allow only while using the app“, „Ask every time“, „Don't allow“ (https://support.google.com/android/answer/9431959);
 # kelias skiriasi pagal gamintoją, todėl pamoka naudoja nustatymų paiešką (kaip 134 pamoka). „iPhone“ – „Settings“ ›
 # „Privacy & Security“ › „Camera“ / „Microphone“ (jungikliai) ar „Location Services“ („Never“).
+# Lietuviškai: „Leidimų tvarkytuvė“, „Neleisti“ (https://support.google.com/android/answer/9431959?hl=lt); „iPhone“ –
+# „Privatumas ir sauga“ (https://support.apple.com/lt-lt/guide/iphone/iph60ba71065/ios), bet kai kur „Privatumas ir saugumas“
+# (https://support.apple.com/lt-lt/guide/iphone/iph168c4bbd5/26/ios/26), todėl unverified:.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/permissions/perm-*.svg).
 id: 156-app-permissions
 status: published
 order: 396
 group: safe
 reviewed: 2026-12-26
-unverified: "Eiga paimta iš „Google“ ir „Apple“ pagalbos anglų kalba; lietuviškų užrašų tikrame ekrane niekas nematė"
+unverified: "Žodžiai sutikrinti su „Google“ ir „Apple“ pagalba lietuviškai (2026-12-26); „Apple“ eilutę vadina ir „Privatumas ir sauga“, ir „Privatumas ir saugumas“ – tikrame ekrane niekas nematė"
 title: Kurios programėlės girdi, mato ir žino, kur esate
 summary: Žibintuvėliui nereikia mikrofono, o žaidimui – jūsų vietos. Patikrinkite leidimus ir išjunkite nereikalingus.
 minutes: 3
@@ -24,7 +27,7 @@ uses: [install-app]
 platforms: [android, iphone]
 short:
   - „Android“ – Nustatymų paieškoje įrašykite „leidim“ ir paspauskite „Leidimų tvarkytuvė“.
-  - „iPhone“ – Nustatymai, „Privatumas ir saugumas“.
+  - „iPhone“ – Nustatymai, „Privatumas ir sauga“.
   - Pasirinkite mikrofoną, kamerą ar vietą ir peržiūrėkite programėles.
   - Programėlei, kuriai to nereikia, leidimą išjunkite.
 steps:
@@ -63,11 +66,11 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Nustatymuose paspauskite eilutę su rankos ženklu – **Privatumas ir saugumas** (1). Tada pasirinkite, ką tikrinate, pavyzdžiui, mikrofoną (2).
+    text: Nustatymuose paspauskite eilutę su rankos ženklu – **Privatumas ir sauga** (1). Tada pasirinkite, ką tikrinate, pavyzdžiui, mikrofoną (2).
     image:
       src: media/shared/permissions/perm-iphone-open.svg
       alt: 'Du telefonai. 1 – Nustatymų sąraše apibrėžta eilutė su rankos ženklu. 2 – kitame sąraše apibrėžta eilutė su mikrofono ženklu.'
-      marked: [Privatumas ir saugumas]
+      marked: [Privatumas ir sauga]
   - title: Išjunkite nereikalingą
     kind: do
     only: [iphone]
@@ -78,4 +81,4 @@ steps:
       alt: 'Telefonas su programėlių sąrašu ir žaliais jungikliais. 1 – apibrėžtas jungiklis prie žibintuvėlio ženklo.'
     tip: Vietos sąraše jungiklių nėra – paspauskite programėlę ir pasirinkite pirmąją eilutę.
 ---
-Programėlę, kuri nuolat prašo nereikalingų leidimų, geriau ištrinti. Naujos programėlės prašymą „Leisti?“ irgi vertinkite: ar jai to tikrai reikia?
+Programėlę, kuri nuolat prašo nereikalingų leidimų, geriau ištrinti. Naujos programėlės prašymą leisti irgi vertinkite: ar jai to tikrai reikia?
