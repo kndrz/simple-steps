@@ -48,7 +48,7 @@ steps:
       src: media/shared/rotate/rotate-android.svg
       alt: 'Telefonas su greitųjų nustatymų mygtukais. 1 – rodyklė žemyn nuo ekrano viršaus. 2 – apibrėžtas mėlynas mygtukas su rodykle ratu.'
       marked: [Automatinis pasukimas]
-    tip: Mygtuko nematote? Perbraukite žemyn dar kartą – atsidarys visi mygtukai. „Samsung“ telefone pilkas mygtukas rašo „Portreto režimas“ – taip ir turi būti.
+    tip: Mygtuko nematote? Perbraukite žemyn dar kartą – atsidarys visi mygtukai. „Samsung“ telefone ant pilko mygtuko parašyta „Portreto režimas“ – taip ir turi būti.
   - title: Užrakinkite padėtį
     kind: do
     only: [iphone]
@@ -62,7 +62,7 @@ steps:
   - title: Patikrinkite
     kind: do
     away: true
-    text: Pasukite telefoną ant šono (1). Tekstas turi likti, koks buvo, – jis nesisuks.
+    text: Pasukite telefoną ant šono (1). Tekstas liks stačias – nesisuks.
     image:
       src: media/shared/rotate/rotate-check.svg
       alt: 'Telefonas ant šono. 1 – apibrėžtas visas telefonas, jo tekstas liko stačias kartu su telefonu. Šalia – žalia varnelė.'

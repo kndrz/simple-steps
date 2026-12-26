@@ -17,7 +17,7 @@ check:
     answers:
       - text: Paspaudžiu tą mygtuką vėl.
         right: true
-        why: Ekranas vėl suksis, ir filmas užims visą ekraną.
+        why: Ekranas vėl suksis ir filmas užims visą ekraną.
       - text: Ieškau kito telefono.
         why: Nereikia. Tas pats mygtukas padėtį ir atrakina.
       - text: Žiūriu filmą mažame lange.

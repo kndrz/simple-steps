@@ -14,7 +14,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/rotate/).
 id: 93-rotation-lock
 status: published
-translatedFrom: {lang: lt, source: "059b44d26724", practice: "e2c9ec92a1e4"}
+translatedFrom: {lang: lt, source: "5fe6f5390f61", practice: "c8adc0ad6291"}
 order: 325
 group: device
 reviewed: 2026-12-26
@@ -34,7 +34,7 @@ short:
 steps:
   - title: Why does the screen turn?
     kind: read
-    text: The phone senses how you hold it and turns the screen. Lying down or showing a photo, that gets in the way. Lock the orientation, and the screen stays upright however you hold the phone.
+    text: The phone senses how you hold it and turns the screen. When you're lying down or showing a photo, that gets in the way. Lock the orientation, and the screen stays upright however you hold the phone.
     image:
       src: media/shared/rotate/rotate-idea.svg
       alt: 'A phone on its side, its text turned sideways. An arrow, and beside it a lock with a circular arrow around it.'
@@ -45,7 +45,7 @@ steps:
     text: Swipe down from the top of the screen (1). Press the blue **Auto rotate** button (2). It turns grey.
     image:
       src: media/shared/rotate/rotate-android.svg
-      alt: 'A phone with Quick Settings buttons. 1: an arrow down from the top of the screen. 2: the blue button with a circular arrow, ringed.'
+      alt: 'A phone with Quick Settings buttons. 1: an arrow down from the top of the screen. 2: the blue button with a circular arrow, outlined.'
       marked: [Auto rotate]
     tip: Can't see the button? Swipe down once more to open all the buttons. On a Samsung, the grey button says “Portrait”. That's how it should be.
   - title: Lock the orientation
@@ -55,16 +55,16 @@ steps:
     text: Swipe down from the top-right corner of the screen (1). Press the button with a lock and a circular arrow (2). It turns red.
     image:
       src: media/shared/rotate/rotate-iphone.svg
-      alt: 'iPhone Control Center. 1: an arrow down from the top-right corner. 2: the grey button with a lock and a circular arrow, ringed.'
+      alt: 'iPhone Control Center. 1: an arrow down from the top-right corner. 2: the grey button with a lock and a circular arrow, outlined.'
       marked: [button with a lock and a circular arrow]
     tip: An iPhone with a round button at the bottom? Swipe up from the bottom of the screen. The button is called “Portrait Orientation Lock”.
   - title: Check it
     kind: do
     away: true
-    text: Turn the phone on its side (1). The text should stay as it was. It won't turn.
+    text: Turn the phone on its side (1). The text stays upright. It won't turn.
     image:
       src: media/shared/rotate/rotate-check.svg
-      alt: 'A phone on its side. 1: the whole phone, ringed; its text stayed upright with the phone. Beside it, a green tick.'
+      alt: 'A phone on its side. 1: the whole phone, outlined; its text stayed upright with the phone. Beside it, a green tick.'
     tip: Still turning? The button hasn't locked it yet. Press it again and look at its colour.
 ---
 Want to watch a video full screen, sideways? Press the same button again, and lock it again when you're done.
