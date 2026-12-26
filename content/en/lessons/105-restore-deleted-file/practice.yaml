@@ -1,33 +1,33 @@
 # Check yourself for lesson 105 (docs/LESSONS.md): each question is a new situation. Translating: translate the
 # words, keep the order of the answers and right:.
 check:
-  - question: You were tidying your files and deleted your CV by mistake. What do you do?
+  - question: Five weeks ago you deleted a file on a Chromebook. Is it still in the Trash?
     answers:
-      - text: I restore it from the bin.
+      - text: Yes, it stays there for good.
+        why: No. A Chromebook empties its Trash by itself after 30 days.
+      - text: No, it's gone from there.
         right: true
-        why: A deleted file waits in the Recycle Bin until you empty it.
-      - text: I write the CV again.
-        why: No need. The file is still in the Recycle Bin.
-      - text: I turn the computer off.
-        why: It won't help or harm; the file stays in the Recycle Bin. Get it back.
+        why: After 30 days a Chromebook deletes the file for good. Get files back without waiting.
+      - text: Yes, if I haven't opened it since.
+        why: No. Only time counts; after 30 days the file is deleted.
   - question: The Recycle Bin looks full. Do you need to empty it?
     image:
-      src: media/shared/restore/restore-windows.svg
-      alt: 'A computer desktop with a bin sign and a window with a list of files.'
+      src: media/shared/restore/restore-full.svg
+      alt: 'A computer desktop. A big bin with papers sticking out of it.'
     answers:
-      - text: Only when I'm sure.
+      - text: Only when I won't need them.
         right: true
-        why: Once it's emptied, its files can't come back. Empty it only when you won't need them.
-      - text: Yes, every day.
+        why: Once it's emptied, its files can't come back.
+      - text: Yes, every day, to keep it clean.
         why: You don't have to. You'd lose the chance to get back a file deleted by mistake.
       - text: Yes, or the computer breaks.
         why: No. A full Recycle Bin does the computer no harm.
-  - question: You got a file back. Where do you find it?
+  - question: Yesterday you emptied the Recycle Bin, and today you need a file that was in it. Can you get it back from the bin?
     answers:
-      - text: In the Recycle Bin.
-        why: No. A file you get back leaves the Recycle Bin.
-      - text: In its own folder.
+      - text: Yes, emptied files stay there for a week.
+        why: No. Once the bin is emptied, its files are gone from it.
+      - text: Yes, if I restart the computer.
+        why: No. Restarting won't bring the file back.
+      - text: No, it isn't there any more.
         right: true
-        why: The file goes back where it was.
-      - text: On the desktop, next to the bin.
-        why: No. The file goes back to the folder you deleted it from.
+        why: Once the bin is emptied, you can't get the file back from it. Maybe someone has a copy?
