@@ -18,15 +18,15 @@ check:
       - text: I press that button again.
         right: true
         why: The screen turns again, and the film fills it.
-      - text: I look for another phone.
-        why: No need. The same button unlocks it too.
+      - text: I turn the phone again.
+        why: The screen stays upright; the lock holds it. Press the button.
       - text: I watch it in a small box.
         why: You don't have to. Unlock it, and lock it again when you're done.
-  - question: The iPhone button with the lock turned red. What does it mean?
+  - question: You pressed the button. On an Android phone it turned grey, on an iPhone red. What does it mean?
     answers:
       - text: The screen won't turn.
         right: true
-        why: Red means the orientation is locked.
+        why: A grey Android button and a red iPhone button both mean the orientation is locked.
       - text: The phone is locked.
         why: No. You use the phone as usual; only the screen doesn't turn.
       - text: The battery is running low.

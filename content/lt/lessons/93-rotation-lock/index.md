@@ -29,30 +29,40 @@ teaches: [rotation-lock]
 skills: {rotation-lock: Užrakinti ekrano padėtį}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone perbraukite iš ekrano viršaus žemyn ir paspauskite „Automatinis pasukimas“ – mygtukas taps pilkas.
-  - „iPhone“ telefone perbraukite žemyn nuo viršutinio dešiniojo kampo ir paspauskite mygtuką su spyna ir rodykle ratu – jis taps raudonas.
+  - „Android“ telefone perbraukite iš ekrano viršaus žemyn („Samsung“ telefone – nuo viršutinio dešiniojo kampo). Paspauskite „Automatinis pasukimas“ – mygtukas taps pilkas.
+  - „iPhone“ telefone perbraukite žemyn nuo viršutinio dešiniojo kampo (su apvaliu mygtuku apačioje – aukštyn nuo ekrano apačios). Paspauskite mygtuką su spyna ir rodykle ratu – jis taps raudonas.
   - Norite žiūrėti vaizdo įrašą gulsčiai? Paspauskite tą patį mygtuką dar kartą.
 steps:
   - title: Kodėl ekranas sukasi?
     kind: read
-    text: Telefonas jaučia, kaip jį laikote, ir pasuka ekraną. Gulint ar rodant nuotrauką tai trukdo. Užrakinkite padėtį – ekranas liks stačias, kaip telefoną belaikytumėte.
-    image:
-      src: media/shared/rotate/rotate-idea.svg
-      alt: 'Telefonas ant šono, jo tekstas pasisukęs gulsčiai. Rodyklė, šalia – spyna, apjuosta rodykle ratu.'
+    text: Telefonas jaučia, kaip jį laikote, ir pasuka ekraną. Gulint ar rodant nuotrauką tai trukdo.
+    compare:
+      - text: Laikyti telefoną tiesiai
+        why: Ranka pavargsta, o gulint nepatogu.
+        good: false
+      - text: Kaskart pasukti telefoną atgal
+        why: Ekranas vėl apsivers, vos pajudinsite ranką.
+        good: false
+      - text: Užrakinti ekrano padėtį
+        why: Tinka. Ekranas liks stačias, kaip telefoną belaikytumėte.
+        good: true
   - title: Užrakinkite padėtį
     kind: do
     only: [android]
-    away: true
-    text: Perbraukite iš ekrano viršaus žemyn (1). Paspauskite mėlyną mygtuką **Automatinis pasukimas** (2) – jis taps pilkas.
+    away: none
+    text: |
+      Perbraukite iš ekrano viršaus žemyn (1). Paspauskite **Automatinis pasukimas** (2) – mygtukas taps pilkas.
+
+      „Samsung“ telefone perbraukite žemyn nuo viršutinio dešiniojo kampo.
     image:
       src: media/shared/rotate/rotate-android.svg
-      alt: 'Telefonas su greitųjų nustatymų mygtukais. 1 – rodyklė žemyn nuo ekrano viršaus. 2 – apibrėžtas mėlynas mygtukas su rodykle ratu.'
+      alt: 'Telefonas su greitųjų nustatymų mygtukais. 1 – rodyklė žemyn nuo ekrano viršaus. 2 – apibrėžtas spalvotas mygtukas su rodykle ratu.'
       marked: [Automatinis pasukimas]
-    tip: Mygtuko nematote? Perbraukite žemyn dar kartą – atsidarys visi mygtukai. „Samsung“ telefone ant pilko mygtuko parašyta „Portreto režimas“ – taip ir turi būti.
+    tip: Mygtuko nematote? Perbraukite žemyn dar kartą – atsidarys visi mygtukai. „Samsung“ telefone jį pridėsite per „Daugiau parinkčių“ › „Redaguoti mygtukus“. Išjungus ant jo parašyta „Portreto režimas“ – taip ir turi būti.
   - title: Užrakinkite padėtį
     kind: do
     only: [iphone]
-    away: true
+    away: none
     text: Perbraukite žemyn nuo viršutinio dešiniojo ekrano kampo (1). Paspauskite mygtuką su spyna ir rodykle ratu (2) – jis taps raudonas.
     image:
       src: media/shared/rotate/rotate-iphone.svg
@@ -61,8 +71,8 @@ steps:
     tip: Telefonas su apvaliu mygtuku apačioje? Perbraukite aukštyn nuo ekrano apačios. Mygtukas vadinasi „Fiksuoti orientaciją“.
   - title: Patikrinkite
     kind: do
-    away: true
-    text: Pasukite telefoną ant šono (1). Tekstas liks stačias – nesisuks.
+    away: none
+    text: Pasukite telefoną ant šono (1). Ekranas neturi pasisukti – tekstas liks, koks buvo.
     image:
       src: media/shared/rotate/rotate-check.svg
       alt: 'Telefonas ant šono. 1 – apibrėžtas visas telefonas, jo tekstas liko stačias kartu su telefonu. Šalia – žalia varnelė.'

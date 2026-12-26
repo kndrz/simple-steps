@@ -18,15 +18,15 @@ check:
       - text: Paspaudžiu tą mygtuką vėl.
         right: true
         why: Ekranas vėl suksis ir filmas užims visą ekraną.
-      - text: Ieškau kito telefono.
-        why: Nereikia. Tas pats mygtukas padėtį ir atrakina.
+      - text: Pasuku telefoną dar kartą.
+        why: Ekranas liks stačias – užraktas laiko. Paspauskite mygtuką.
       - text: Žiūriu filmą mažame lange.
         why: Nebūtina. Atrakinkite padėtį, o baigę vėl užrakinkite.
-  - question: „iPhone“ mygtukas su spyna tapo raudonas. Ką tai reiškia?
+  - question: Paspaudėte mygtuką – „Android“ telefone jis tapo pilkas, „iPhone“ – raudonas. Ką tai reiškia?
     answers:
       - text: Ekranas nebesisuks.
         right: true
-        why: Raudonas reiškia, kad padėtis užrakinta.
+        why: Pilkas „Android“ ir raudonas „iPhone“ mygtukas reiškia, kad padėtis užrakinta.
       - text: Telefonas užrakintas.
         why: Ne. Telefonu naudojatės kaip įprastai, tik ekranas nesisuka.
       - text: Akumuliatorius senka.

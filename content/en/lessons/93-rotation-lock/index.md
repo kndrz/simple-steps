@@ -14,7 +14,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/rotate/).
 id: 93-rotation-lock
 status: published
-translatedFrom: {lang: lt, source: "5fe6f5390f61", practice: "c8adc0ad6291"}
+translatedFrom: {lang: lt, source: "f586788a931e", practice: "3cd199e7237d"}
 order: 325
 group: device
 reviewed: 2026-12-26
@@ -28,30 +28,40 @@ teaches: [rotation-lock]
 skills: {rotation-lock: Lock the screen orientation}
 platforms: [android, iphone]
 short:
-  - On an Android phone, swipe down from the top of the screen and press “Auto rotate”. The button turns grey.
-  - On an iPhone, swipe down from the top-right corner and press the button with a lock and a circular arrow. It turns red.
+  - On an Android phone, swipe down from the top of the screen (on a Samsung, from the top-right corner). Press “Auto rotate”. The button turns grey.
+  - On an iPhone, swipe down from the top-right corner (with a round button at the bottom, up from the bottom). Press the button with a lock and a circular arrow. It turns red.
   - Want to watch a video sideways? Press the same button again.
 steps:
   - title: Why does the screen turn?
     kind: read
-    text: The phone senses how you hold it and turns the screen. When you're lying down or showing a photo, that gets in the way. Lock the orientation, and the screen stays upright however you hold the phone.
-    image:
-      src: media/shared/rotate/rotate-idea.svg
-      alt: 'A phone on its side, its text turned sideways. An arrow, and beside it a lock with a circular arrow around it.'
+    text: The phone senses how you hold it and turns the screen. When you lie down or show someone a photo, that gets in the way.
+    compare:
+      - text: Hold the phone straight
+        why: Your hand gets tired, and lying down it's awkward.
+        good: false
+      - text: Turn the phone back each time
+        why: The screen flips again as soon as your hand moves.
+        good: false
+      - text: Lock the screen orientation
+        why: That works. The screen stays upright however you hold the phone.
+        good: true
   - title: Lock the orientation
     kind: do
     only: [android]
-    away: true
-    text: Swipe down from the top of the screen (1). Press the blue **Auto rotate** button (2). It turns grey.
+    away: none
+    text: |
+      Swipe down from the top of the screen (1). Press **Auto rotate** (2). The button turns grey.
+
+      On a Samsung, swipe down from the top-right corner.
     image:
       src: media/shared/rotate/rotate-android.svg
-      alt: 'A phone with Quick Settings buttons. 1: an arrow down from the top of the screen. 2: the blue button with a circular arrow, outlined.'
+      alt: 'A phone with Quick Settings buttons. 1: an arrow down from the top of the screen. 2: the coloured button with a circular arrow, outlined.'
       marked: [Auto rotate]
-    tip: Can't see the button? Swipe down once more to open all the buttons. On a Samsung, the grey button says “Portrait”. That's how it should be.
+    tip: Can't see the button? Swipe down once more to open all the buttons. On a Samsung, add it with More options › Edit buttons. When it's off, it says “Portrait”. That's how it should be.
   - title: Lock the orientation
     kind: do
     only: [iphone]
-    away: true
+    away: none
     text: Swipe down from the top-right corner of the screen (1). Press the button with a lock and a circular arrow (2). It turns red.
     image:
       src: media/shared/rotate/rotate-iphone.svg
@@ -60,8 +70,8 @@ steps:
     tip: An iPhone with a round button at the bottom? Swipe up from the bottom of the screen. The button is called “Portrait Orientation Lock”.
   - title: Check it
     kind: do
-    away: true
-    text: Turn the phone on its side (1). The text stays upright. It won't turn.
+    away: none
+    text: Turn the phone on its side (1). The screen shouldn't turn; the text stays as it was.
     image:
       src: media/shared/rotate/rotate-check.svg
       alt: 'A phone on its side. 1: the whole phone, outlined; its text stayed upright with the phone. Beside it, a green tick.'
