@@ -16,7 +16,10 @@
 # - „iPhone“ (Apple „iPhone“ naudotojo vadovas lietuviškai, https://support.apple.com/lt-lt/guide/iphone/iph59095ec58/ios):
 #   „Valdymo centras“ – „perbraukite žemyn nuo viršutinio dešiniojo ekrano krašto“ („iPhone SE“ – „perbraukite aukštyn
 #   nuo apačios“); „„Lėktuvo režimo“, korinio ryšio duomenų, „Wi-Fi“ ir „Bluetooth“ valdikliai viršutinėje kairėje
-#   grupėje“. Mygtukas be užrašo, todėl tekste – „mygtukas su lėktuvu“, vardas – patarime.
+#   grupėje“. Mygtukas be užrašo, todėl tekste – „mygtukas su lėktuvu“, vardas – patarime. Uždaryti: „braukite aukštyn
+#   nuo ekrano centro“ („iPhone SE“ – paspausti pradžios mygtuką).
+# - Išjungus režimą ryšys grįžta per kelias sekundes, o kiekvienas žingsnis – atskiras puslapis: todėl 2 žingsnis liepia
+#   uždaryti mygtukus ir palaukti ryšio stulpelių, tik tada spausti „Toliau“ (round 24 walk).
 # - Apple (https://support.apple.com/108785, 2026-02-19, angliškai): jei oro bendrovė leidžia, „Wi-Fi“ ir „Bluetooth“
 #   galima naudoti ir lėktuvo režimu; režimas padeda ir iš naujo prisijungti prie tinklo.
 # - EASA lietuviškai (https://www.easa.europa.eu/lt/light/topics/flight-mode-it-still-needed, 2026-12-18): režimas
@@ -38,7 +41,7 @@ skills: {airplane-mode: Įjungti ir išjungti lėktuvo režimą}
 platforms: [android, iphone]
 short:
   - '„Android“: perbraukite iš ekrano viršaus žemyn („Samsung“ – nuo viršutinio dešiniojo kampo) ir paspauskite **Lėktuvo režimas**.'
-  - '„iPhone“: perbraukite žemyn nuo viršutinio dešiniojo kampo ir paspauskite mygtuką su lėktuvu.'
+  - '„iPhone“: perbraukite žemyn nuo viršutinio dešiniojo kampo ir paspauskite mygtuką su lėktuvu. Su apvaliu mygtuku apačioje – aukštyn nuo apačios.'
   - Kol jis įjungtas, ekrano viršuje matosi lėktuvas – skambučiai ir mobilusis internetas neveikia.
   - Nusileidę paspauskite tą patį mygtuką dar kartą – ryšys grįš.
 steps:
@@ -48,10 +51,10 @@ steps:
       Įgula prašo įjungti skrydžio režimą. Telefone jis vadinasi lėktuvo režimu.
     compare:
       - text: Nutildyti telefoną
-        why: Telefonas tylės, bet ryšio neišjungs. Įgula prašo ne to.
+        why: Telefonas tylės, bet ryšys liks.
         good: false
       - text: Išjungti telefoną visai
-        why: Ryšio nebus, bet neveiks ir nuotraukos, knyga ar atsisiųstas filmas.
+        why: Ryšio nebus, bet negalėsite žiūrėti nė nuotraukų ar filmo.
         good: false
       - text: Įjungti lėktuvo režimą
         why: Tinka. Skambučiai ir internetas išsijungs, o visa kita veiks.
@@ -61,9 +64,9 @@ steps:
     only: [android]
     away: none
     text: |
-      Perbraukite iš ekrano viršaus žemyn (1) ir paspauskite **Lėktuvo režimas** (2). Viršuje atsiras lėktuvas (3). Paspauskite mygtuką dar kartą – lėktuvas dings, ir galėsite eiti toliau.
+      Perbraukite iš ekrano viršaus žemyn (1) ir paspauskite **Lėktuvo režimas** (2) – viršuje atsiras lėktuvas (3). Paspauskite mygtuką dar kartą ir perbraukite aukštyn – mygtukai pasislėps. Kai vėl matysite ryšio stulpelius, spauskite „Toliau“.
 
-      „Samsung“ telefone perbraukite žemyn nuo viršutinio dešiniojo kampo.
+      „Samsung“ telefone braukite nuo viršutinio dešiniojo kampo.
     image:
       src: media/shared/airplane/airplane-android.svg
       alt: 'Telefonas su greitųjų nustatymų mygtukais. 1 – rodyklė žemyn nuo ekrano viršaus. 2 – apibrėžtas mėlynas mygtukas su lėktuvu. Dešinėje padidintas ekrano viršus; 3 – apibrėžtas lėktuvas šalia baterijos.'
@@ -73,16 +76,16 @@ steps:
     kind: do
     only: [iphone]
     away: none
-    text: Perbraukite žemyn nuo viršutinio dešiniojo ekrano kampo (1). Paspauskite mygtuką su lėktuvu (2) – jis taps spalvotas, o viršuje atsiras lėktuvas (3). Paspauskite jį dar kartą – lėktuvas dings, ir galėsite eiti toliau.
+    text: Perbraukite žemyn nuo viršutinio dešiniojo ekrano kampo (1). Paspauskite mygtuką su lėktuvu (2) – viršuje atsiras lėktuvas (3). Paspauskite mygtuką dar kartą ir perbraukite aukštyn nuo ekrano vidurio – valdymo centras užsidarys. Kai vėl matysite ryšio stulpelius, spauskite „Toliau“.
     image:
       src: media/shared/airplane/airplane-iphone.svg
       alt: '„iPhone“ valdymo centras. 1 – rodyklė žemyn nuo viršutinio dešiniojo kampo. 2 – apibrėžtas oranžinis mygtukas su lėktuvu. Dešinėje padidintas ekrano viršus; 3 – apibrėžtas lėktuvas šalia baterijos.'
       marked: [mygtuką su lėktuvu]
-    tip: Telefonas su apvaliu mygtuku apačioje? Perbraukite aukštyn nuo ekrano apačios. Mygtukas vadinasi „Lėktuvo režimas“.
+    tip: Telefonas su apvaliu mygtuku apačioje? Valdymo centrą atidarysite perbraukę aukštyn nuo ekrano apačios, o uždarysite paspaudę apvalų mygtuką. Lėktuvo mygtukas vadinasi „Lėktuvo režimas“.
   - title: Patikrinkite, ar išjungta
     kind: do
     away: none
-    text: Pažiūrėkite į ekrano viršų (1). Lėktuvo neturi būti – vietoj jo vėl matysite ryšio stulpelius. Taip patikrinkite ir nusileidę.
+    text: Pažiūrėkite į ekrano viršų (1). Lėktuvo neturi būti – vietoj jo matote ryšio stulpelius. Taip patikrinkite ir nusileidę.
     image:
       src: media/shared/airplane/airplane-check.svg
       alt: 'Padidintas telefono ekrano viršus. 1 – apibrėžti ryšio stulpeliai ir „Wi-Fi“ ženklas, lėktuvo nėra. Šalia – žalia varnelė.'
