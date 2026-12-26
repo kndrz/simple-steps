@@ -171,7 +171,9 @@ test('phone, laptop, phone again: the picture goes back where the page puts it o
  */
 test('phones: the zoom key of the picture under an example chat is never cut by Back / Next', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'phone sizes');
-  const steps = builtPages().filter((p) => /lessons\/[^/]+\/(?:[a-z]+\/)?\d+\/$/.test(p) && /player-figure-example/.test(readFileSync(`dist/${p}index.html`, 'utf8')));
+  const steps = builtPages().filter(
+    (p) => /lessons\/[^/]+\/(?:[a-z]+\/)?\d+\/$/.test(p) && /player-figure-example/.test(readFileSync(`dist/${p}index.html`, 'utf8')),
+  );
   test.skip(!steps.length, 'no step has a picture under its example');
   test.setTimeout(60_000 + steps.length * 4 * 5_000);
   const misses: string[] = [];
