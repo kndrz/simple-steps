@@ -62,6 +62,6 @@ steps:
       src: media/shared/card/card-block.svg
       alt: 'Telefonas su pilka kortele. 1 – apačioje apibrėžta raudona eilutė.'
     tip: Ši eilutė dažnai vadinasi „Pranešti apie vagystę“ ar „Nutraukti kortelę“. Banko svetainę atidarykite naujame skirtuke, ne paspaudę reklamą.
-    warning: Telefono irgi nėra? Skambinkite bankui – numeris yra banko svetainėje ar kitos kortelės gale. Bankas niekada neklausia PIN telefonu.
+    warning: Skambinkite bankui numeriu iš jo svetainės – adresą įrašykite patys. Bankas niekada neklausia PIN telefonu.
 ---
 Kortelės, užblokuotos visam laikui, nebeatrakinsite – bankas pagamins naują. Užrakinta kortele galite naudotis vėl, vos ją atrakinsite.
