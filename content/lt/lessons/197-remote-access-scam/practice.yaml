@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 197 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Skambina „Microsoft“ ir sako, kad kompiuteryje virusas. Prašo įsidiegti programą, kad jį pašalintų. Ką darote?
+    answers:
+      - text: Įsidiegiu – virusas pavojingas.
+        why: Ne. „Microsoft“ taip neskambina. Tai sukčiai.
+      - text: Paklausiu jų vardo ir tada įsidiegiu programą.
+        why: Vardą sukčius sugalvos. Programos nediekite.
+      - text: Padedu ragelį.
+        right: true
+        why: Teisingai. Įmonės telefonu neprašo nieko diegti.
+  - question: Sūnus pats paprašė įsidiegti programą, kad jis iš toli sutvarkytų jūsų kompiuterį. Ar galima?
+    answers:
+      - text: Galima – jūs patys paprašėte pagalbos ir žinote, kas prisijungia.
+        right: true
+        why: Teisingai. Pavojinga, kai programą liepia diegti nepažįstamas skambinantysis.
+      - text: Niekada negalima.
+        why: Su savo žmogumi galima. Pavojinga, kai liepia nepažįstamasis.
+      - text: Galima, jei kas nors paskambins ir pasakys, kad jis sūnus.
+        why: Ne. Taip apsimeta sukčiai. Skambinkite sūnui patys.
+  - question: Įsidiegėte programą, ir „bankininkas“ jau mato ekraną. Ką darote?
+    answers:
+      - text: Išjungiu įrenginį, skambinu bankui.
+        right: true
+        why: Teisingai. Išjungus jis nebematys ekrano.
+      - text: Laukiu ir žiūriu, ką jis darys toliau ekrane.
+        why: Ne. Jis gali pervesti pinigus. Išjunkite įrenginį.
+      - text: Prašau jo, kad nieko neliestų.
+        why: Neklausys. Išjunkite įrenginį ir skambinkite bankui.

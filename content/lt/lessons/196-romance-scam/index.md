@@ -1,0 +1,59 @@
+---
+# Saugumo pamoka: draugas internete, kurio nesate matę, prašo pinigų (romantinis sukčiavimas). Ne mokinio tekstas.
+# Kodėl ši pamoka: Lietuvos bankas skaičiuoja, kad per metus lietuviai tokiems sukčiams atidavė daugiau kaip 0,5 mln. €;
+# apgaulė trunka savaites, todėl žmogus pasitiki ir nebeklausia patarimo.
+# Faktai (skaityta 2026-12-26), Lietuvos bankas, „Romantinis sukčiavimas“ (https://www.lb.lt/lt/romantinis-sukciavimas):
+# - profiliai netikri, „veikia grupėmis“; „pinigų vilioti neskuba“; susitikimas vis neįvyksta;
+# - vengia vaizdo skambučio („neveikia kamera“); istorijos: karys ar gydytojas užsienyje, gydymas, kelionė, muitas,
+#   užblokuota kortelė; nesiųskite intymių nuotraukų – jomis šantažuojama;
+# - „Niekada neperveskite pinigų nepažįstamiems.“
+# Pokalbio vardas sugalvotas. Paveikslėlio nėra: pamoka – apie sprendimą, ne mygtukus.
+id: 196-romance-scam
+status: published
+order: 432
+group: safe
+reviewed: 2026-12-26
+title: Draugas internete prašo pinigų? Sustokite
+summary: Nauja pažintis internete, ilgi pokalbiai, o paskui – skubiai reikia pinigų. Kaip atpažinti sukčių, net kai jis atrodo artimas.
+minutes: 4
+recipe: stay-safe
+level: everyday
+teaches: [romance-scam]
+skills: {romance-scam: 'Atpažinti sukčių, kuris apsimeta draugu internete'}
+uses: [spot-scam]
+platforms: [android, iphone, windows, mac, chromebook]
+short:
+  - Pažįstate žmogų tik iš pokalbių, o jis prašo pinigų? Nesiųskite.
+  - Sukčiai rašo savaites, kol jais pasitikite. Paskui atsiranda bėda, kuriai reikia pinigų.
+  - Vengia vaizdo skambučio ir vis neatvažiuoja? Tai ženklas.
+  - Pasitarkite su artimu žmogumi. Jau pervedėte? Iškart skambinkite bankui.
+steps:
+  - title: Graži pažintis
+    kind: read
+    text: |
+      Jis rašo kasdien, rūpestingas, gražiose nuotraukose. Susitikti vis nepavyksta, vaizdo skambučiui „neveikia kamera“. Po kelių savaičių – bėda.
+    example:
+      got:
+        from: Tomas
+        text: 'Brangioji, mano kortelė užblokuota, o **šiandien** reikia **900 €** muitui. Grąžinsiu, kai atskrisiu. **Niekam nesakyk**, gerai?'
+  - title: Ką darote?
+    kind: read
+    text: |
+      Jums jo gaila, ir suma atrodo nedidelė.
+    compare:
+      - text: Pervesti – juk jis grąžins
+        why: Negrąžins. Po pirmo karto atsiras nauja bėda ir nauja suma.
+        good: false
+      - text: Nesiųsti ir paprašyti vaizdo skambučio
+        why: Tinka. Tikras žmogus gali parodyti veidą. Sukčius išsisukinės.
+        good: true
+  - title: Pasitarkite
+    kind: read
+    text: |
+      „Niekam nesakyk“ – sukčiaus žodžiai. Papasakokite artimam žmogui. Iš šalies apgaulę pamatyti lengviau.
+    warning: Jau pervedėte? Iškart skambinkite savo bankui, tada – policijai 112. Bankas kartais dar spėja sustabdyti mokėjimą.
+    tip: Intymių nuotraukų nesiųskite – sukčiai jomis šantažuoja.
+country:
+  step 3 warning: the police number, 112
+---
+Profilio nuotraukos dažnai pavogtos iš kitų žmonių. Kas jus myli, tas neprašo pinigų iš žmogaus, kurio nėra matęs. Daugiau sukčių ženklų – 4 pamokoje.
