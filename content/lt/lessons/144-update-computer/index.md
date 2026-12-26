@@ -27,9 +27,9 @@ platforms: [windows, mac, chromebook]
 short:
   - Naujiniai taiso klaidas ir užtaiso spragas, pro kurias lenda sukčiai.
   - Ieškokite jų tik kompiuterio nustatymuose. Svetainės langas „Atnaujinkite dabar“ – apgaulė.
-  - „Windows“ – „Parametrai“, **Windows Update**, **Tikrinti, ar yra naujinimų**.
-  - „Mac“ – obuolys, „System Settings“, **General**, **Software Update**.
-  - „Chromebook“ – laikas, „Nustatymai“, **Apie „ChromeOS“**, **Patikrinkite, ar nėra naujinių**.
+  - „Windows“ – „Parametrai“, „Windows Update“, „Tikrinti, ar yra naujinimų“.
+  - „Mac“ – obuolys, „System Settings“, „General“, „Software Update“.
+  - „Chromebook“ – laikas, „Nustatymai“, „Apie „ChromeOS““, „Patikrinkite, ar nėra naujinių“.
 steps:
   - title: Kur ieškoti naujinių
     kind: read
@@ -61,7 +61,7 @@ steps:
       src: media/shared/computer-update/update-mac.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta eilutė su krumpliaračiu. 2 – dešinėje apibrėžta antroji eilutė su apskritos rodyklės ženklu.'
       marked: [General, Software Update]
-    tip: Nešiojamąjį kompiuterį prijunkite prie kroviklio.
+    tip: Nešiojamąjį kompiuterį prijunkite prie kroviklio. Senesniame „Mac“ – obuolys, „System Preferences“, „Software Update“.
   - title: Raskite naujinius
     kind: do
     only: [chromebook]
@@ -71,7 +71,7 @@ steps:
       src: media/shared/computer-update/update-chromebook.svg
       alt: 'Nustatymų langas. 1 – kairėje apačioje apibrėžta eilutė su raidės i ženklu. 2 – viršuje dešinėje apibrėžtas baltas mygtukas mėlynu kraštu.'
       marked: ['Apie „ChromeOS“', 'Patikrinkite, ar nėra naujinių']
-    tip: Mygtuko nėra? Kompiuteris jau atnaujintas.
+    tip: Rašo, kad kompiuteris atnaujintas? Nieko daryti nereikia. Mygtukas virto „Paleisti iš naujo“? Spustelėkite jį.
   - title: Įdiekite ir perkraukite
     kind: read
     text: |

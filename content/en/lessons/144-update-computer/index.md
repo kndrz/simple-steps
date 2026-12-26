@@ -4,7 +4,7 @@ status: published
 order: 384
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "a6d4e943c5c3", practice: "2d76e8e2dc32"}
+translatedFrom: {lang: lt, source: "50835f5f2b49", practice: "2d76e8e2dc32"}
 unverified: "No one has seen Windows' “Check for updates” or the Chromebook's “Check for updates” key in this language on a real screen"
 title: Update your computer
 summary: Updates close the holes scammers use. Look for them in your computer's settings, not on websites.
@@ -17,9 +17,9 @@ platforms: [windows, mac, chromebook]
 short:
   - Updates fix bugs and close the holes scammers get in through.
   - Look for them only in your computer's settings. A website's “Update now” window is a scam.
-  - "Windows: Settings, **Windows Update**, **Check for updates**."
-  - "Mac: the apple, System Settings, **General**, **Software Update**."
-  - "Chromebook: the time, Settings, **About ChromeOS**, **Check for updates**."
+  - "Windows: Settings, “Windows Update”, “Check for updates”."
+  - "Mac: the apple, “System Settings”, “General”, “Software Update”."
+  - "Chromebook: the time, “Settings”, “About ChromeOS”, “Check for updates”."
 steps:
   - title: Where to look for updates
     kind: read
@@ -51,7 +51,7 @@ steps:
       src: media/shared/computer-update/update-mac.svg
       alt: 'A settings window. 1: the line with a gear on the left outlined. 2: the second line on the right, with a round arrow sign, outlined.'
       marked: [General, Software Update]
-    tip: Plug a laptop into the charger.
+    tip: Plug a laptop into the charger. On an older Mac, the apple, “System Preferences”, “Software Update”.
   - title: Find the updates
     kind: do
     only: [chromebook]
@@ -61,7 +61,7 @@ steps:
       src: media/shared/computer-update/update-chromebook.svg
       alt: 'A settings window. 1: the line with a letter i sign at the bottom left outlined. 2: the white key with a blue edge at the top right outlined.'
       marked: [About ChromeOS, Check for updates]
-    tip: No such key? The computer is already up to date.
+    tip: It says the computer is up to date? Nothing to do. The key turned into “Restart”? Click it.
   - title: Install and restart
     kind: read
     text: |
