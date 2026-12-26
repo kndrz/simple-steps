@@ -12,6 +12,8 @@
 #   ryšiu) už ES / EEE ribų gali būti brangu“; laive ar lėktuve per palydovą „ES taisyklės nebetaikomos“; „Kad
 #   išvengtumėte papildomų išlaidų, savo įrenginyje išjunkite tarptinklinį ryšį arba įjunkite skrydžio režimą“;
 #   operatorius „turėtų SMS žinute pranešti, kad naudojamasi tarptinkliniu ryšiu“.
+#   Šveicarijos ir Didžiosios Britanijos sąraše nėra (ne ES ir ne EEE): todėl jos – trumposios versijos 2 eilutės ir
+#   1 žingsnio patarimo pavyzdžiai, nes ten keliaujantys dažnai mano, kad kainuos kaip namie (2026-12-26 peržiūra).
 # - „Pixel“ (https://support.google.com/pixelphone/answer/2926415?hl=lt): „Tinklas ir internetas“ › „SIM kortelės“ ›
 #   „Tarptinklinis duomenų ryšys“.
 # - „Samsung“ (https://www.samsung.com/lt/support/mobile-devices/kaip-ijungti-tarptinklini-duomenu-rysi-samsung-telefone/,
@@ -46,7 +48,7 @@ country:
   step 1 tip: kuriose šalyse internetas kainuoja kaip namie ir kaip operatorius praneša kainas
 short:
   - ES šalyse, Norvegijoje, Islandijoje, Lichtenšteine, Moldovoje ir Ukrainoje telefono internetas kainuoja kaip namie.
-  - Kitur, pvz., Turkijoje ar Egipte, taip pat laive ir lėktuve jis gali brangiai kainuoti.
+  - Kitur, pvz., Šveicarijoje, Didžiojoje Britanijoje ar Turkijoje, taip pat laive ir lėktuve jis gali brangiai kainuoti.
   - Prieš tokią kelionę „Android“ telefono nustatymų paieškoje parašykite „tarptinkl“, „iPhone“ – atidarykite „Mobilusis ryšys“ › „Mobiliojo ryšio duomenų parinktys“.
   - Išjunkite tarptinklinio duomenų ryšio jungiklį. Internetas veiks per „Wi-Fi“.
   - ES šalyse jungiklį laikykite įjungtą – kitaip telefono internetas ten neveiks.
@@ -54,18 +56,18 @@ steps:
   - title: Kelionė ten, kur internetas brangus
     kind: read
     text: |
-      Keliaujate ten, kur telefono internetas kainuoja papildomai. Kaip išvengti didelės sąskaitos?
+      Kaip išvengti didelės sąskaitos ten, kur telefono internetas brangus?
     compare:
+      - text: Išjungti tarptinklinį duomenų ryšį
+        why: Tinka. Telefono internetas išsijungs, „Wi-Fi“ veiks.
+        good: true
       - text: Tiesiog mažiau naudotis telefonu
         why: Neužteks – programėlės internetu naudojasi ir pačios.
         good: false
       - text: Išimti SIM kortelę
-        why: Neateis nė skambučiai, nė SMS.
+        why: Neateis nei skambučiai, nei SMS.
         good: false
-      - text: Išjungti tarptinklinį duomenų ryšį
-        why: Tinka. Telefono internetas išsijungs, „Wi-Fi“ veiks.
-        good: true
-    tip: Kaip namie internetas kainuoja ES šalyse, Norvegijoje, Islandijoje, Lichtenšteine, Moldovoje ir Ukrainoje. Kitur ir laive kainas sužinosite iš operatoriaus – atvykus jis paprastai atsiunčia SMS.
+    tip: Kaip namie internetas kainuoja ES šalyse, Norvegijoje, Islandijoje, Lichtenšteine, Moldovoje ir Ukrainoje. Šveicarija ir Didžioji Britanija į šį sąrašą nepatenka. Kitur ir laive kainas sužinosite iš operatoriaus – jums atvykus, jis paprastai atsiunčia SMS.
   - title: Raskite jungiklį
     kind: do
     only: [android]
@@ -87,7 +89,7 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su žaliu antenos ženklu. 2 – kitame puslapyje apibrėžta antroji eilutė su rodykle dešinėn.'
       marked: [Mobilusis ryšys, Mobiliojo ryšio duomenų parinktys]
       unmarked: {Nustatymai: earlier}
-    tip: Telefone dvi SIM kortelės? Pirmiau paspauskite numerį, kurį naudosite kelionėje. Telefonas anglų kalba? „Cellular“ arba „Mobile Data“.
+    tip: Telefone dvi SIM kortelės? Pirmiau paspauskite numerį, kurį naudosite kelionėje. Telefonas anglų kalba? „Cellular“ arba „Mobile Data“. „iPad“ tik su „Wi-Fi“ šio jungiklio neturi – nieko daryti nereikia.
   - title: Išjunkite jungiklį
     kind: do
     away: true

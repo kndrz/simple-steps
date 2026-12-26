@@ -22,10 +22,10 @@ check:
         why: Taip. Laivo tinklas veikia per palydovą, o lėktuvo režimas atjungia ir internetą, ir brangius skambučius.
       - text: Paskambinu operatoriui iš laivo.
         why: Ir skambutis eis per brangų laivo tinklą. Pirmiausia atsijunkite nuo jo.
-  - question: Atvykus į kitą šalį, operatorius atsiuntė SMS – čia internetas kainuoja papildomai. Ką darote?
+  - question: Jums atvykus į kitą šalį, operatorius atsiuntė SMS – čia internetas kainuoja papildomai. Ką darote?
     answers:
       - text: Ištrinu žinutę – tai sukčiai.
-        why: Ne. Tokią žinutę operatorius siunčia atvykusiems, ir joje nieko nereikia spausti.
+        why: Ne. Tokią žinutę operatorius siunčia atvykusiems. Joje nieko spausti nereikia – jei yra nuoroda, jos nespauskite.
       - text: Išjungiu tarptinklinį ryšį.
         right: true
         why: Taip. Internetu naudositės per „Wi-Fi“ – viešbutyje ar kavinėje.
