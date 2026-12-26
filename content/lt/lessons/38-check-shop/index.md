@@ -78,13 +78,12 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       DI pasakys, ar parduotuvė atrodo patikima, ir kodėl.
-    there: Ten spustelėkite laukelį, paspauskite Ctrl ir V, tada paspauskite rodyklę.
+    there: Ten spustelėkite laukelį, paspauskite Ctrl ir V („Mac“ – Cmd ir V), tada paspauskite rodyklę.
     prompt: |
       Ar ši parduotuvė patikima? „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas tekstas, dešiniajame jo krašte apibrėžtas apvalus mygtukas su rodykle.
-    tip: „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd.
   - title: Jūsų parduotuvė
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -119,12 +118,12 @@ steps:
     text: |
       Atidarykite parduotuvę, nuslinkite į apačią ir padarykite ekrano kopiją.
     only: [windows, mac, chromebook]
-    there: Įklijuokite kopiją (Ctrl ir V), parašykite **Ar parduotuvė tikra?** (1), spauskite rodyklę (2).
+    there: Įklijuokite kopiją (Ctrl ir V, „Mac“ – Cmd ir V), parašykite **Ar parduotuvė tikra?** (1), spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Apačioje turi būti adresas, telefonas ir kaip grąžinti prekę. „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd. Abejojate ir po to? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje.
+    tip: Apačioje turi būti adresas, telefonas ir kaip grąžinti prekę. Abejojate ir po to? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje.
   - title: Paieškokite atsiliepimų
     kind: do
     open: https://www.google.com

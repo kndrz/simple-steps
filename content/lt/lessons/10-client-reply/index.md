@@ -82,7 +82,7 @@ steps:
       src: media/shared/chatgpt/paste-devices.svg
       alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
       marked: [Įklijuoti, Ctrl, V]
-    tip: 'Per švelnu? Parašykite **Griežčiau**. Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Nukopijuoti žinutę telefone: palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Kompiuteryje: pažymėkite ją, tada „Ctrl“ ir „C“. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
+    tip: 'Per švelnu? Parašykite **Griežčiau**. Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Nukopijuoti žinutę telefone: palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Kompiuteryje: pažymėkite ją, tada „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“). Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
 ---
 Ką atsakyti, nusprendžiate jūs. DI padeda tai pasakyti mandagiai ir trumpai.
 

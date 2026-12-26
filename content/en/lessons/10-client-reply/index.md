@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "cf2996d09c7d", practice: "c22416c7a554"}
+translatedFrom: {lang: lt, source: "31f35ae8f3c2", practice: "c22416c7a554"}
 order: 10
 group: work
 reviewed: 2026-12-24
@@ -85,7 +85,7 @@ steps:
       src: media/shared/chatgpt/paste-devices.svg
       alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
       marked: [Paste, Ctrl, V]
-    tip: 'Too soft? Write **Firmer**. Wrong promises? Tell ChatGPT what to fix. Copy a message on a phone: hold your finger on it and press **Copy**. On a computer: select it, then Ctrl and C. No such message right now? Make one up.'
+    tip: 'Too soft? Write **Firmer**. Wrong promises? Tell ChatGPT what to fix. Copy a message on a phone: hold your finger on it and press **Copy**. On a computer: select it, then Ctrl and C (on a Mac, Cmd and C). No such message right now? Make one up.'
 ---
 You decide what to answer. AI helps you say it politely and briefly.
 
