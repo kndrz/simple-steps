@@ -53,7 +53,7 @@ const words = config.features.progressSync;
         <h3>{t('card.lessons')}</h3>
         <ul data-card-lessons></ul>
         <p data-not-started hidden></p>
-        <p data-empty hidden>{t('card.empty')}</p>
+        <p data-empty hidden>{t('card.empty')} <a href={localeHref(lang, 'lessons')}>{t('home.allLessons')}</a></p>
       </section>
       <section class="card-qr" data-card-qr>
         <h3>{t('card.qrTitle')}</h3>
@@ -185,6 +185,8 @@ const words = config.features.progressSync;
     // No lessons: no empty list for a screen reader to announce ("list, 0 items") before the words.
     list.hidden = !any;
     $('[data-empty]').hidden = any;
+    // Nothing begun: no "Printed on" date either (walk 2026-12-26: an empty card said it was printed today).
+    $('[data-date]').hidden = !any;
     // Nothing begun: no square code (it would restore nothing) and nothing to print yet.
     $('[data-card-qr]').hidden = !any;
     $('[data-print-row]').hidden = !any;

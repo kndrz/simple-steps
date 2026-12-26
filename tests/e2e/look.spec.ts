@@ -7,7 +7,7 @@
  * fork's build: it reads the layout, not words.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 import { builtPages, guideCover, guideStepWith, guideUrl } from './helpers';
 
 const LAPTOP = { width: 1280, height: 800 };
@@ -72,18 +72,35 @@ test('footer: a band of its own; on a wide screen the links left, the contact ri
   expect(Math.abs(firstLines[0]! - firstLines[1]!), 'the first two page links share a row, their first lines on one line').toBeLessThan(2);
 });
 
-test("home: one sheet per level, two side by side on a wide screen; every lesson's row is its link from edge to edge", async ({
+/**
+ * Rows of one sheet in two columns read down, the columns no more than a row apart in length (walk
+ * 2026-12-26: two sheets side by side, 16 lessons beside 58, left one ~2,000px of empty sheet).
+ */
+async function twoEvenColumns(sheet: Locator, rows: string, what: string) {
+  const boxes = await sheet.locator(rows).evaluateAll((items) =>
+    items.map((li) => {
+      const r = li.getBoundingClientRect();
+      return { x: Math.round(r.left), bottom: r.bottom, height: r.height };
+    }),
+  );
+  if (boxes.length < 2) return;
+  const lefts = [...new Set(boxes.map((b) => b.x))].sort((a, b) => a - b);
+  expect(lefts.length, `${what}: its rows in two columns`).toBe(2);
+  const end = (x: number) => Math.max(...boxes.filter((b) => b.x === x).map((b) => b.bottom));
+  const tallest = Math.max(...boxes.map((b) => b.height));
+  expect(Math.abs(end(lefts[0]!) - end(lefts[1]!)), `${what}: the two columns end within a row of each other`).toBeLessThanOrEqual(
+    tallest + 2,
+  );
+}
+
+test("home: one sheet per level, its lessons in two columns on a wide screen; every lesson's row is its link from edge to edge", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   await page.setViewportSize(LAPTOP);
   await page.goto('');
   const sheets = page.locator('.topic');
-  if ((await sheets.count()) > 1) {
-    const [a, b] = [(await sheets.nth(0).boundingBox())!, (await sheets.nth(1).boundingBox())!];
-    expect(Math.abs(a.y - b.y), 'the first two levels stand side by side').toBeLessThan(2);
-    expect(b.x).toBeGreaterThan(a.x + a.width);
-  }
+  for (let i = 0; i < (await sheets.count()); i++) await twoEvenColumns(sheets.nth(i), '.link-list li', `level ${i + 1}`);
   for (const size of [LAPTOP, PHONE]) {
     await page.setViewportSize(size);
     const rows = await page.locator('.topic .link-list li').evaluateAll((items) =>
@@ -917,7 +934,7 @@ test('Try it on a phone: a cut screen starts between two rows, none cut through 
   expect(wrong).toEqual([]);
 });
 
-test('Practise on a laptop: the levels two sheets side by side; each lesson a row with its links under its name', async ({
+test('Practise on a laptop: one sheet per level, its lessons in two columns; each lesson a row with its links under its name', async ({
   page,
 }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
@@ -925,11 +942,9 @@ test('Practise on a laptop: the levels two sheets side by side; each lesson a ro
   await page.setViewportSize(LAPTOP);
   await page.goto('practice/');
   const levels = page.locator('[data-practice-level]');
-  test.skip((await levels.count()) < 2, 'one level only');
-  // Look round 5: one long column, the right half of the screen empty.
-  const [a, b] = [(await levels.nth(0).boundingBox())!, (await levels.nth(1).boundingBox())!];
-  expect(Math.abs(a.y - b.y), 'the first two levels side by side').toBeLessThan(2);
-  expect(b.x).toBeGreaterThan(a.x + a.width);
+  // Look round 5: one long column, the right half of the screen empty; then two sheets side by side
+  // left one column ~5,000px longer than the other (walk 2026-12-26).
+  for (let i = 0; i < (await levels.count()); i++) await twoEvenColumns(levels.nth(i), '[data-practice-row]', `level ${i + 1}`);
   // A thin line between a level's lessons; a lesson's links right under its name, nearer to it than to the next name.
   const rows = page.locator('[data-practice-row]');
   expect(await rows.nth(1).evaluate((li) => getComputedStyle(li).borderTopStyle)).toBe('solid');

@@ -625,6 +625,7 @@
     "wordFailed": "Žodžių dabar sukurti nepavyko. Kvadratinis kodas vis tiek veikia."
   },
   "restore": {
+    "back": "Grįžti į puslapį „Mano pažanga“",
     "title": "Tęsti su pažangos kortele",
     "intro": "Čia pažangą iš atspausdintos kortelės perkelsite į šį įrenginį.",
     "fromQr": "Atlikta. Pažanga iš jūsų kortelės dabar yra šiame įrenginyje.",

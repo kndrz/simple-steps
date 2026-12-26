@@ -625,6 +625,7 @@
     "wordFailed": "The words could not be made right now. The square code works anyway."
   },
   "restore": {
+    "back": "Back to My progress",
     "title": "Continue with my progress card",
     "intro": "Here you add the progress from your printed card to this device.",
     "fromQr": "Done. The progress from your card is on this device now.",

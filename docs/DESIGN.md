@@ -641,7 +641,9 @@ on a plain sheet (no account, progress is not sent anywhere, no ads). Under them
 level by level in the walking order (each level's name links to its page), as plain links:
 someone who came for one answer is one press away from it. Each level is a plain sheet (thin line,
 no edge: read, not pressed) with a thin line between its lessons, and the whole row is the
-lesson's link; two sheets side by side from 768px (`tests/e2e/look.spec.ts`). Then the ways into
+lesson's link; each level is one sheet across the page with its lessons in two columns where two of 14rem fit (one with text twice as big)
+read down (two sheets side by side left 16 lessons beside 58, ~2,000px of empty sheet on a laptop;
+walk 2026-12-26, `tests/e2e/look.spec.ts`). Then the ways into
 the lessons in one row: a plain "See all lessons" key and, beside it on its middle, two links with
 their icons, "What do you want to do?" (`compass`, the start question below) and "Lessons by
 level". The question stands where "Where do I start?" stood: it links that walk itself ("Not
@@ -951,8 +953,9 @@ title (no intro line: `practicePage.intro` is only the page's description). Each
 plain sheet like home's (thin line, no edge), a row per lesson with a thin line between rows: the
 lesson's name, and right under it two plain links side by side, "Try it" (`pointer`, the step that
 holds it; a lesson with steps per device asks for the device there) and "Check yourself"
-(`list-checks`). Two sheets stand side by side where 24rem each fits (a laptop; look round 5: one
-long column left half the screen empty, `tests/e2e/look.spec.ts`). Nothing is locked, numbered or marked done, and there is no amber key: it is a door
+(`list-checks`). On a laptop each level is one sheet across the page, its lessons in two columns
+read down (look round 5: one long column left half the screen empty; then two sheets side by side
+left one column ~5,000px longer, walk 2026-12-26, `tests/e2e/look.spec.ts`). Nothing is locked, numbered or marked done, and there is no amber key: it is a door
 to each practice, not a list to finish. A static page that works without JavaScript, in the
 sitemap; a lesson whose switch is off is left out, as in the lists. Reached from the row on top of
 the lists ("Practise") and from My progress ("Practise what you learned", a plain key under the
