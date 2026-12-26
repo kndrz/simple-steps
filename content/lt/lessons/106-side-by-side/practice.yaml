@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 106 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Reikia perrašyti užsakymo numerį iš laiško į svetainės formą. Kaip patogiausia?
+    answers:
+      - text: Padedu laišką ir svetainę greta.
+        right: true
+        why: Matysite abu langus ir nesuklysite.
+      - text: Įsimenu numerį ir perjungiu langą.
+        why: Lengva sumaišyti skaitmenis.
+      - text: Nufotografuoju ekraną telefonu.
+        why: Nereikia. Užtenka padėti langus greta.
+  - question: „Windows“ kompiuteryje laišką padėjote kairėje. Dešinėje matote mažus kitų langų paveikslėlius. Ką darote?
+    answers:
+      - text: Spustelėju langą, kurio reikia.
+        right: true
+        why: Jis užims dešinę ekrano pusę.
+      - text: Uždarau visus kitus langus.
+        why: Nereikia. Užtenka spustelėti reikiamą.
+      - text: Perkraunu kompiuterį.
+        why: Ne. Paveikslėliai – tai pasiūlymas, kurį langą padėti dešinėje.
+  - question: Baigėte darbą ir norite, kad langas vėl būtų didelis. Ką darote?
+    answers:
+      - text: Patempiu langą į ekrano vidurį.
+        right: true
+        why: Patempus už viršutinės juostos, langas grįš į įprastą dydį.
+      - text: Išjungiu ir vėl įjungiu kompiuterį.
+        why: Nereikia. Užtenka patempti langą.
+      - text: Nieko, jis taip liks visada.
+        why: Ne. Patempę langą grąžinsite įprastą dydį.
