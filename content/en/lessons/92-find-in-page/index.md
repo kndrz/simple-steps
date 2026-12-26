@@ -7,8 +7,8 @@
 #   (https://support.google.com/chrome/answer/95440, Android tab). With the address bar moved to the bottom, the
 #   three dots move with it (9to5google.com, 2025-06-24): that is step 2's tip.
 # - Computer (Chrome): More › Find and edit › Find..., or Ctrl and F (Windows, Linux, ChromeOS), Cmd and F (Mac);
-#   matches are highlighted in yellow (same page). Keys are written as docs/TRANSLATING.md asks: press "Ctrl"
-#   and "F".
+#   matches are highlighted in yellow (same page). Keys are written as docs/TRANSLATING.md asks: press Ctrl and
+#   F.
 # - iPhone (Safari): "Tap [the Page Menu button], then tap [the Search Document button]. Enter the word or phrase
 #   in the search field. Tap [the Next Result button]" (https://support.apple.com/guide/iphone/iph6297b394b/ios).
 #   Both buttons are icons, so the step names them by look and place: Apple's picture caption reads "Back button,
@@ -20,12 +20,13 @@
 #   leave the word out: Chrome would open the "Stuck?" part to show it.
 # Translating: the word to type in step 2 must appear at least twice in Ana's message. In a language with word
 # endings, type only the start of the word, so every form is found, and say so in the step.
-# The iPhone version's message is one clause longer than the others: with the short one, a 412 x 915 phone showed
-# the picture's zoom key cut in two by Back / Next (tests/e2e/fold.spec.ts). Check that walk after a change here.
+# Ana's message is two lines, shorter than the source's: with a longer one, a 412 x 915 phone showed the picture's
+# zoom key cut in two by Back / Next (tests/e2e/fold.spec.ts; the player protects that key only for a picture
+# without an example). Check that walk after a change here.
 # Pictures: drawings without words, shared by every language (media/shared/findpage/).
 id: 92-find-in-page
 status: published
-translatedFrom: {lang: lt, source: "8f7cc1e97fbf", practice: "0ed31bfce0b4"}
+translatedFrom: {lang: lt, source: "114643418774", practice: "7017d79517ed"}
 order: 324
 group: internet
 reviewed: 2026-12-26
@@ -41,11 +42,11 @@ skills: {find-in-page: Find a word on a page}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - On an Android phone, in Chrome, press the three dots at the top, then **Find in page**.
-  - On an iPhone, find the small icon at the left of the address bar. Press it, then the page with a magnifying glass.
-  - On a computer, press “Ctrl” and “F” (on a Mac, “Cmd” and “F”).
-  - Type the word, or just its start to find every form. The down arrow takes you to the next match.
+  - On an iPhone, find the small sign at the left of the address bar. Press it, then the page with a magnifying glass.
+  - On a computer, press Ctrl and F (on a Mac, Cmd and F).
+  - Type the word, or just its start, to find every form. The down arrow takes you to the next match.
 steps:
-  - title: How to find what you need fast
+  - title: How do you find what you need fast?
     kind: read
     text: |
       The page is long, and you need one word: a stop, a price or a date.
@@ -67,7 +68,7 @@ steps:
     example:
       got:
         from: Ana
-        text: For the cake you need 3 eggs, a cup of sugar and 200 g of butter. Beat the eggs with the sugar.
+        text: Add a cup of sugar to the eggs and beat them until the sugar melts.
     image:
       src: media/shared/findpage/find-open-android.svg
       alt: 'An Android phone with a website. 1: the three dots at the top right, outlined. 2: in the menu that opens, the line with a page and a magnifying glass, outlined.'
@@ -77,37 +78,37 @@ steps:
     kind: do
     only: [iphone]
     away: none
-    text: Find the small icon at the left of the address bar (1). Press it, then the page with a magnifying glass (2). Type “sugar”, and the browser highlights every place it appears.
+    text: Find the small sign at the left of the address bar (1). Press it, then the page with a magnifying glass (2). Type “sugar”, and the browser highlights every place it appears.
     example:
       got:
         from: Ana
-        text: For the cake you need 3 eggs, a cup of sugar and 200 g of butter. Beat the eggs with the sugar, then add the butter.
+        text: Add a cup of sugar to the eggs and beat them until the sugar melts.
     image:
       src: media/shared/findpage/find-open-iphone.svg
-      alt: 'An iPhone with a website. 1: at the bottom, at the left of the address bar, a small icon, outlined. 2: at the bottom left of the menu that opens, a page with a magnifying glass, outlined.'
-    tip: No such icon? Press the three dots at the bottom right, “Share”, and in the list “Find on Page”.
+      alt: 'An iPhone with a website. 1: at the bottom, at the left of the address bar, a small sign, outlined. 2: at the bottom left of the menu that opens, a page with a magnifying glass, outlined.'
+    tip: No such sign? Press the three dots at the bottom right, “Share”, and in the list “Find on Page”.
   - title: Find a word on this page
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Press “Ctrl” and “F” (1). A search box opens (2). Type “sugar”, and the browser highlights every place it appears.
+    text: Press Ctrl and F (1). A search box opens (2). Type “sugar”, and the browser highlights every place it appears.
     example:
       got:
         from: Ana
-        text: For the cake you need 3 eggs, a cup of sugar and 200 g of butter. Beat the eggs with the sugar.
+        text: Add a cup of sugar to the eggs and beat them until the sugar melts.
     image:
       src: media/shared/findpage/find-keys-windows.svg
       alt: 'A keyboard and a browser window. 1: two keys outlined, one at the bottom left and F. 2: at the top right of the window, the search box, outlined.'
-    tip: No box? Press the three dots at the top right of the browser, then “Find and edit” and “Find...”.
+    tip: No box? Press the three dots at the top right of the browser, then “Find and edit” and “Find…”.
   - title: Find a word on this page
     kind: do
     only: [mac]
     away: none
-    text: Press “Cmd” and “F” (1). A search box opens (2). Type “sugar”, and the browser highlights every place it appears.
+    text: Press Cmd and F (1). A search box opens (2). Type “sugar”, and the browser highlights every place it appears.
     example:
       got:
         from: Ana
-        text: For the cake you need 3 eggs, a cup of sugar and 200 g of butter. Beat the eggs with the sugar.
+        text: Add a cup of sugar to the eggs and beat them until the sugar melts.
     image:
       src: media/shared/findpage/find-keys-mac.svg
       alt: 'A keyboard and a browser window. 1: two keys outlined, one at the bottom with a four-loop sign and F. 2: at the top right of the window, the search box, outlined.'
@@ -134,10 +135,10 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: In a new tab, open a long page you need, like a recipe, a timetable or some rules. Open the search and type a word. The down arrow (1) goes to the next match, the cross (2) closes the search.
+    text: In a new tab, open a long page you need, like a recipe, a timetable or some rules. Open the search and type a word. The down arrow (1) goes to the next match; the cross (2) closes the search.
     image:
       src: media/shared/findpage/find-next-computer.svg
       alt: 'A browser window with a page, three words in the text highlighted and the search box with 1/3 at the top right. 1: the down arrow, outlined. 2: the cross, outlined.'
-    tip: It says 0/0? That word isn't on the page. Check the spelling, or type just the start of the word. “Enter” also takes you to the next match.
+    tip: It says 0/0? That word isn't on the page. Check the spelling, or type just the start of the word. Enter also takes you to the next match.
 ---
 Looking for a few words? Type the rarest one: the stop's name, say, not “bus”.

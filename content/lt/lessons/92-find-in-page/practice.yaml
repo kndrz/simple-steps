@@ -3,7 +3,7 @@
 check:
   - question: Ilgame autobusų tvarkaraštyje ieškote stotelės „Turgus“. Paieška rado 3 vietas, bet pirmoji – ne ta. Ką darote?
     answers:
-      - text: Spaudžiu rodyklę žemyn.
+      - text: Paspaudžiu rodyklę žemyn.
         right: true
         why: Ji nuves prie kito radinio – taip pereisite visas tris vietas.
       - text: Uždarau paiešką ir skaitau viską.
@@ -15,7 +15,7 @@ check:
       src: media/shared/findpage/find-none-android.svg
       alt: '„Android“ telefonas su puslapiu. Viršuje – paieškos juosta su įrašytu žodžiu ir 0/0, tekste niekas neparyškinta.'
     answers:
-      - text: Recepte žodis kita forma.
+      - text: Recepte žodis parašytas kita forma.
         right: true
         why: Gal parašyta „morkų“ ar „morkas“. Parašykite tik pradžią – „mork“ – ir rasite visas.
       - text: Telefonas sugedo.

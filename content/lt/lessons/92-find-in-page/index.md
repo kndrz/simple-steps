@@ -83,7 +83,7 @@ steps:
     image:
       src: media/shared/findpage/find-open-iphone.svg
       alt: '„iPhone“ telefonas su svetaine. 1 – apačioje, adreso eilutės kairėje, apibrėžtas mažas ženklas. 2 – atsidariusio meniu apačioje kairėje apibrėžtas lapas su didinamuoju stiklu.'
-    tip: Tokio ženklo nėra? Paspauskite tris taškus apačioje dešinėje, „Bendrinti“ ir sąraše – „Ieškoti puslapyje“.
+    tip: Tokio ženklo nėra? Paspauskite tris taškus apačioje dešinėje, tada „Bendrinti“, o sąraše – „Ieškoti puslapyje“.
   - title: Raskite žodį šiame puslapyje
     kind: do
     only: [windows, chromebook]
@@ -96,7 +96,7 @@ steps:
     image:
       src: media/shared/findpage/find-keys-windows.svg
       alt: 'Klaviatūra ir naršyklės langas. 1 – apibrėžti du klavišai: kairėje apačioje ir F. 2 – lango viršuje dešinėje apibrėžtas paieškos langelis.'
-    tip: Langelis neatsidarė? Paspauskite tris taškus naršyklės viršuje dešinėje, tada „Rasti ir redaguoti“ ir „Rasti...“.
+    tip: Langelis neatsidarė? Paspauskite tris taškus naršyklės viršuje dešinėje, tada „Rasti ir redaguoti“ ir „Rasti…“.
   - title: Raskite žodį šiame puslapyje
     kind: do
     only: [mac]
@@ -127,7 +127,7 @@ steps:
     image:
       src: media/shared/findpage/find-type-iphone.svg
       alt: '„iPhone“ telefonas su puslapiu, virš klaviatūros – paieškos juosta, du žodžiai tekste paryškinti. 1 – apibrėžtas paieškos laukelis. 2 – apibrėžta rodyklė žemyn.'
-    tip: Niekas nepasižymėjo? Tokio žodžio puslapyje nėra – patikrinkite raides arba parašykite tik žodžio pradžią.
+    tip: Niekas neparyškinta? Tokio žodžio puslapyje nėra – patikrinkite raides arba parašykite tik žodžio pradžią.
   - title: Dabar – jūsų puslapis
     kind: do
     only: [windows, mac, chromebook]
