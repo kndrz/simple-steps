@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 145 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# atvejį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: gyvenimo aprašymą mokinys iškart rašo su tikru DI (2–3 žingsniai).
+check:
+  - question: 'DI sudėliojo jūsų gyvenimo aprašymą. Jame parašyta: „Puikiai kalbu vokiškai.“ Vokiškai nekalbate. Ką darote?'
+    answers:
+      - text: Ištrinu tą eilutę.
+        right: true
+        why: Taip. Gyvenimo aprašyme – tik tiesa. Darbdavys gali paklausti vokiškai jau pokalbyje.
+      - text: Palieku – skamba gerai.
+        why: Pokalbyje paaiškės, kad tai netiesa. Ištrinkite eilutę.
+      - text: Pradedu viską iš naujo kitame DI.
+        why: Nereikia. Užtenka ištrinti vieną eilutę.
+  - question: 'Po gyvenimo aprašymu DI siūlo: „Parašykite savo vardą, telefoną ir adresą – įrašysiu juos.“ Ką darote?'
+    answers:
+      - text: Parašau – taip greičiau.
+        why: Greitis čia nesvarbus. Vardą, telefoną ir adresą įrašykite patys, kai tekstas bus dokumente.
+      - text: Nerašau. Įrašysiu juos dokumente.
+        right: true
+        why: Taip. DI jų nereikia, o pokalbiai gali būti naudojami jam tobulinti.
+      - text: Uždarau DI ir visą aprašymą rašau ranka.
+        why: Nereikia. Tekstas jau parašytas – tiesiog neatsakykite į pasiūlymą.
+  - question: Rašote į kitą darbą, o skelbime prašoma kitų įgūdžių. Ką darote su gyvenimo aprašymu?
+    answers:
+      - text: Paprašau DI prirašyti skelbime minimų įgūdžių.
+        why: Ne. Rašykite tik tai, ką tikrai mokate – pokalbyje apie tai paklaus.
+      - text: Paprašau DI pritaikyti jį skelbimui.
+        right: true
+        why: Taip. Įklijuokite skelbimą ir paprašykite pabrėžti, kas jam tinka, nieko nepridedant.
+      - text: Siunčiu tą patį be pakeitimų.
+        why: Galima, bet pritaikytas labiau krenta į akis.
