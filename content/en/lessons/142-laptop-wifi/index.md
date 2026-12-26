@@ -13,7 +13,7 @@ order: 382
 group: device
 reviewed: 2026-12-26
 unverified: "The words come from Microsoft's, Google's and Apple's help; nobody saw the screens"
-translatedFrom: {lang: lt, source: "c0b132b9aabf", practice: "344f7b05504f"}
+translatedFrom: {lang: lt, source: "0d2589f9d03a", practice: "344f7b05504f"}
 title: Connect your computer to Wi-Fi
 summary: A new computer, a hotel or a library? The Wi-Fi sign is by the clock; the password is on the sticker or with your host.
 minutes: 3
@@ -25,13 +25,13 @@ platforms: [windows, mac, chromebook]
 short:
   - Click the Wi-Fi sign by the clock (Chromebook, the time itself; Mac, at the top right).
   - In the list, click your network.
-  - Type the password and click “Connect” (Windows, “Next”).
+  - Type the password and click “Connect” (Windows, “Next”; Mac, “Join”).
   - Arcs by the clock? You're connected. Next time the computer connects by itself.
 steps:
   - title: Find the network and the password
     kind: read
     text: |
-      At home, the network name and password are on the router's sticker (1, 2). In a hotel or a library, ask the staff.
+      At home, look on the router's sticker. The name (1) is often marked “SSID” or “WLAN”, the password (2) “Password” or “Key”. In a hotel or a library, ask the staff.
     image:
       src: media/shared/wifi/router-label.svg
       alt: 'A router with two antennas, its sticker enlarged. 1: the line with a Wi-Fi sign, the network name. 2: the line with a key sign, the password.'
@@ -40,7 +40,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: At the bottom right, click the network sign (1). By Wi-Fi, click the arrow (2), then your network (3) and **Connect** (4).
+    text: At the bottom right, click the network sign (1); before you connect, it's a globe. By Wi-Fi, click the arrow (2), then your network (3) and **Connect** (4).
     image:
       src: media/shared/laptop-wifi/wifi-windows.svg
       alt: 'A screen. 1: the signs by the clock. 2: the arrow on the blue Wi-Fi tile. 3: the first network line. 4: the blue button under it.'
@@ -68,10 +68,10 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Type the password (1) exactly as on the sticker and click the blue button (2). Wi-Fi arcs appear by the clock; you're connected.
+    text: Type the password (1) exactly as on the sticker; Windows calls it the network security key. Click the blue button (2). Wi-Fi arcs appear by the clock; you're connected.
     image:
       src: media/shared/laptop-wifi/wifi-password-computer.svg
-      alt: 'A screen. In a window, 1: the password box with dots is outlined. 2: at the bottom, the blue button is outlined. At the bottom right of the screen, a Wi-Fi sign.'
-    tip: On Windows the button is “Next”, on a Chromebook “Connect”. Capital and small letters differ. In a hotel, a page may open asking you to accept its rules.
+      alt: 'A screen. In a window, 1: the password box with dots is outlined. 2: at the bottom, the blue button is outlined. The box may also sit inside the list of networks.'
+    tip: On Windows the button is “Next”, on a Chromebook “Connect”, on a Mac “Join”. Capital and small letters differ. In a hotel, a page may open asking you to accept its rules.
 ---
 On public Wi-Fi, in a café or a station, avoid signing in to your bank. Do it at home or on mobile data.

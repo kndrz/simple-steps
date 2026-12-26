@@ -28,13 +28,13 @@ platforms: [windows, mac, chromebook]
 short:
   - Spustelėkite „Wi-Fi“ ženklą prie laikrodžio („Chromebook“ – patį laiką, „Mac“ – viršuje dešinėje).
   - Sąraše spustelėkite savo tinklą.
-  - Įrašykite slaptažodį ir spustelėkite „Prisijungti“ („Windows“ – „Toliau“).
+  - Įrašykite slaptažodį ir spustelėkite „Prisijungti“ („Windows“ – „Toliau“, „Mac“ – „Join“).
   - Prie laikrodžio atsirado lankeliai? Prisijungėte. Kitą kartą kompiuteris prisijungs pats.
 steps:
   - title: Raskite tinklą ir slaptažodį
     kind: read
     text: |
-      Namuose tinklo pavadinimas ir slaptažodis – ant modemo lipduko (1, 2). Viešbutyje ar bibliotekoje paklauskite darbuotojų.
+      Namuose jų ieškokite ant modemo (interneto dėžutės) lipduko. Pavadinimas (1) dažnai pažymėtas „SSID“ ar „WLAN“, slaptažodis (2) – „Password“ ar „Key“. Viešbutyje ar bibliotekoje paklauskite darbuotojų.
     image:
       src: media/shared/wifi/router-label.svg
       alt: 'Modemas su dviem antenomis ir jo lipdukas, padidintas. 1 – eilutė su „Wi-Fi“ ženklu, tinklo pavadinimas. 2 – eilutė su rakto ženklu, slaptažodis.'
@@ -43,7 +43,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Apačioje dešinėje spustelėkite tinklo ženklą (1). Prie „Wi-Fi“ spustelėkite rodyklę (2), tada savo tinklą (3) ir **Prisijungti** (4).
+    text: Apačioje dešinėje spustelėkite tinklo ženklą (1) – neprisijungus jis būna gaublys. Prie „Wi-Fi“ spustelėkite rodyklę (2), tada savo tinklą (3) ir **Prisijungti** (4).
     image:
       src: media/shared/laptop-wifi/wifi-windows.svg
       alt: 'Ekranas. 1 – ženklai prie laikrodžio. 2 – rodyklė mėlyname „Wi-Fi“ langelyje. 3 – pirmoji tinklo eilutė. 4 – po ja mėlynas mygtukas.'
@@ -57,7 +57,7 @@ steps:
     image:
       src: media/shared/laptop-wifi/wifi-mac.svg
       alt: 'Ekranas. 1 – viršutinėje juostoje dešinėje apibrėžtas „Wi-Fi“ ženklas. 2 – atsidariusiame sąraše apibrėžta pirmoji tinklo eilutė.'
-    tip: Savo tinklo nematote? Sąrašo apačioje spustelėkite kitus tinklus.
+    tip: Savo tinklo nematote? Sąrašo apačioje spustelėkite „Other Networks“ (kiti tinklai).
   - title: Atidarykite tinklų sąrašą
     kind: do
     only: [chromebook]
@@ -71,10 +71,10 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Įrašykite slaptažodį (1) tiksliai kaip lipduke ir spustelėkite mėlyną mygtuką (2). Prie laikrodžio atsiras „Wi-Fi“ lankeliai – prisijungėte.
+    text: Įrašykite slaptažodį (1) tiksliai kaip lipduke („Windows“ jį vadina tinklo saugos raktu) ir spustelėkite mėlyną mygtuką (2). Prie laikrodžio atsiras „Wi-Fi“ lankeliai – prisijungėte.
     image:
       src: media/shared/laptop-wifi/wifi-password-computer.svg
-      alt: 'Ekranas. Lange 1 – apibrėžtas slaptažodžio laukelis su taškeliais. 2 – apačioje apibrėžtas mėlynas mygtukas. Ekrano apačioje dešinėje – „Wi-Fi“ ženklas.'
-    tip: „Windows“ mygtukas – „Toliau“, „Chromebook“ – „Prisijungti“. Didžiosios ir mažosios raidės skiriasi. Viešbutyje dar gali atsidaryti puslapis, kuriame reikia sutikti su taisyklėmis.
+      alt: 'Ekranas. Lange 1 – apibrėžtas slaptažodžio laukelis su taškeliais. 2 – apačioje apibrėžtas mėlynas mygtukas. Langelis gali būti ir tame pačiame tinklų sąraše.'
+    tip: „Windows“ mygtukas – „Toliau“, „Chromebook“ – „Prisijungti“, „Mac“ – „Join“. Didžiosios ir mažosios raidės skiriasi. Viešbutyje dar gali atsidaryti puslapis, kuriame reikia sutikti su taisyklėmis.
 ---
 Viešajame „Wi-Fi“ (kavinėje, stotyje) nesijunkite prie banko, jei nebūtina – geriau namuose ar telefono internetu.
