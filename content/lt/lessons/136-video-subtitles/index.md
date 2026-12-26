@@ -27,7 +27,7 @@ short:
   - Subtitrų ženklas – stačiakampis su dviem C raidėmis.
   - Telefone paspauskite vaizdą, ženklas atsiras viršuje. Kompiuteryje jis – apačioje dešinėje.
   - Paspaudę dar kartą, subtitrus išjungsite.
-  - Kita kalba? Krumpliaratis, **Subtitrai**, tada automatinis vertimas ir lietuvių kalba.
+  - Kita kalba? Krumpliaratis, **Subtitrai**, tada „Versti automatiškai“ ir lietuvių kalba.
 steps:
   - title: Vaizdo įrašas triukšmingoje vietoje
     kind: read
@@ -62,11 +62,11 @@ steps:
     kind: do
     away: true
     text: |
-      Subtitrai kita kalba? Paspauskite krumpliaratį (1), tada **Subtitrai** (2), automatinį vertimą ir lietuvių kalbą.
+      Subtitrai kita kalba? Paspauskite krumpliaratį (1), tada **Subtitrai** (2), „Versti automatiškai“ ir lietuvių kalbą.
     image:
       src: media/shared/subtitles/cc-translate.svg
       alt: 'Naršyklėje vaizdo įrašas. 1 – apačioje dešinėje apibrėžtas krumpliaratis. 2 – atsidariusiame meniu apibrėžta viena eilutė.'
       marked: [Subtitrai]
     tip: Telefone krumpliaratis – vaizdo viršuje dešinėje. Neturite tokio vaizdo įrašo? Tiesiog pažiūrėkite, kur ši eilutė.
 ---
-Automatinis vertimas ne visada tikslus, bet esmę suprasite. Subtitrų dydį ir spalvą pakeisite ten pat – krumpliaratis, **Subtitrai**, tada „Parinktys“.
+Automatinis vertimas ne visada tikslus, bet esmę suprasite. Subtitrų dydį ir spalvą pakeisite ten pat – krumpliaratis, **Subtitrai**, tada „Parinktys“ (telefone – „Dydis ir stilius“).

@@ -4,7 +4,7 @@ status: published
 order: 376
 group: services
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "01598b76651a", practice: "cde0cef26e2a"}
+translatedFrom: {lang: lt, source: "7c8550425d3f", practice: "cde0cef26e2a"}
 unverified: "No one has seen YouTube's auto-translate line or “Options” on a real screen in this language; the phone steps come from the English help"
 title: Turn on subtitles on a video
 summary: Noise, a quiet room or another language? Turn on subtitles; YouTube can translate them too.
@@ -18,7 +18,7 @@ short:
   - The subtitles sign is a rectangle with two letters C.
   - On a phone, press the video and the sign appears at the top. On a computer, it's at the bottom right.
   - Press it again to turn subtitles off.
-  - Another language? The gear, **Subtitles/CC**, then auto-translate and your language.
+  - Another language? The gear, **Subtitles/CC**, then “Auto-translate” and your language.
 steps:
   - title: A video in a noisy place
     kind: read
@@ -53,7 +53,7 @@ steps:
     kind: do
     away: true
     text: |
-      Subtitles in another language? Press the gear (1), then **Subtitles/CC** (2), auto-translate and your language.
+      Subtitles in another language? Press the gear (1), then **Subtitles/CC** (2), “Auto-translate” and your language.
     image:
       src: media/shared/subtitles/cc-translate.svg
       alt: 'A video in the browser. 1: the gear at the bottom right outlined. 2: one line of the menu that opened, outlined.'
