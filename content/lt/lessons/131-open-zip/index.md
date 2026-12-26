@@ -45,20 +45,20 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Raskite ZIP failą (1) – geltoną aplanką su užtrauktuku. Spustelėkite jį dešiniuoju pelės mygtuku ir pasirinkite **Išskleisti viską** (2). Lange patvirtinkite apačioje esančiu mygtuku.
+    text: Raskite ZIP failą (1) – geltoną aplanką su užtrauktuku. Spustelėkite jį dešiniuoju pelės mygtuku ir pasirinkite **Išskleisti viską** (2). Lange patvirtinkite apačioje esančiu mygtuku. Naujas aplankas atsidarys pats.
     image:
       src: media/shared/zip/zip-windows.svg
-      alt: 'Failų langas. 1 – apibrėžtas geltonas aplankas su užtrauktuku. 2 – iššokusiame meniu apibrėžta paskutinė eilutė.'
+      alt: 'Failų langas. 1 – apibrėžtas geltonas aplankas su užtrauktuku. 2 – iššokusiame meniu apibrėžta viena eilutė.'
       marked: [Išskleisti viską]
     tip: Atsisiųstus failus rasite aplanke „Atsisiuntimai“ – 53 pamoka parodo, kaip.
   - title: Išskleiskite ZIP
     kind: do
     only: [mac]
     away: true
-    text: Raskite ZIP failą (1) – aplanką su užtrauktuku. Dukart jį spustelėkite. Šalia atsiras paprastas aplankas (2) su visais failais.
+    text: Raskite ZIP failą (1) – baltą lapą su užtrauktuku. Dukart jį spustelėkite. Šalia atsiras paprastas aplankas (2) su visais failais.
     image:
       src: media/shared/zip/zip-mac.svg
-      alt: 'Failų langas. 1 – apibrėžtas geltonas aplankas su užtrauktuku. Rodyklė į dešinę, 2 – apibrėžtas paprastas geltonas aplankas.'
+      alt: 'Failų langas. 1 – apibrėžtas baltas lapas su užtrauktuku. Rodyklė į dešinę, 2 – apibrėžtas paprastas geltonas aplankas.'
     tip: Atsisiųstus failus rasite aplanke „Downloads“ – 53 pamoka parodo, kaip.
   - title: Išskleiskite ZIP
     kind: do
@@ -70,5 +70,12 @@ steps:
       alt: 'Failų langas. 1 – apibrėžtas geltonas aplankas su užtrauktuku. 2 – iššokusiame meniu apibrėžta viena eilutė.'
       marked: [Išskleisti viską]
     tip: Jutiklinėje plokštėje dešinysis spustelėjimas – dviem pirštais.
+  - title: Atidarykite failą iš naujo aplanko
+    kind: do
+    away: true
+    text: Dukart spustelėkite naują aplanką (1), tada failą jame. Jį galite pildyti ir išsaugoti.
+    image:
+      src: media/shared/zip/zip-open.svg
+      alt: 'Failų langas. 1 – apibrėžtas paprastas geltonas aplankas.'
 ---
 Paprastas aplankas atsiranda ten pat, kur ZIP, tuo pačiu vardu. ZIP failo po to nebereikia – jį galite ištrinti.
