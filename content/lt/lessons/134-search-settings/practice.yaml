@@ -5,7 +5,7 @@ check:
     answers:
       - text: Atsisiunčiu atskirą programėlę tamsiam režimui.
         why: Nereikia. Jis jau yra nustatymuose, o svetimai programėlei nereikia duoti leidimų.
-      - text: Atidarau nustatymus ir paieškoje parašau tams.
+      - text: Atidarau nustatymus ir paieškoje parašau „tams“.
         right: true
         why: Taip. Paieška parodys eilutes su šiuo žodžiu.
       - text: Atidarau visas nustatymų eilutes iš eilės.
@@ -19,15 +19,15 @@ check:
         why: Per anksti. Šviesumas yra kiekviename telefone, tik vadinasi kitaip.
       - text: Perkraunu telefoną ir rašau tą patį žodį.
         why: Tas pats žodis ir vėl nieko neras. Pabandykite kitą.
-      - text: Parašau kitą žodį, pavyzdžiui, šviesum.
+      - text: Parašau kitą žodį, pavyzdžiui, „šviesum“.
         right: true
         why: Taip. Gamintojai tą patį vadina skirtingai, tad kitas žodis dažnai randa.
   - question: Pamokoje parašyta „Nustatymai › Prieinamumas › Ekranas ir teksto dydis“, o jūsų telefone tokių eilučių nėra. Ką rašote paieškoje?
     answers:
-      - text: tekst
+      - text: „tekst“
         right: true
         why: Taip. Paskutinė kelio eilutė – pats nustatymas, tad ieškokite jos žodžio.
-      - text: prieinam
+      - text: „prieinam“
         why: Rasite tik kelio pradžią, o toliau vėl reikės ieškoti.
-      - text: nustatym
+      - text: „nustatym“
         why: Taip vadinasi visa programėlė – rasite daugybę eilučių, o ne tą, kurios reikia.
