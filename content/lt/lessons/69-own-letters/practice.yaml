@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 69 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius ir savo kalbos raides, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando savo klaviatūra.
+check:
+  - question: Reikia parašyti „šaltas“. Kaip gauti š?
+    answers:
+      - text: Palaikau s ir nuslenku iki š.
+        right: true
+        why: Palaikyta raidė parodo savo variantus su ženklais.
+      - text: Parašau s – vis tiek supras.
+        why: Kartais supras, bet ne visada. Palaikykite s ir pasirinkite š.
+      - text: Paspaudžiu s du kartus greitai.
+        why: Taip parašysite dvi s. Raidę reikia palaikyti, ne spausti du kartus.
+  - question: Palaikote a, bet ą neatsiranda. Ką darote?
+    answers:
+      - text: Laikau ilgiau, kol atsiras.
+        why: Jei klaviatūroje lietuvių kalbos nėra, ą neatsiras. Pridėkite lietuvių klaviatūrą.
+      - text: Pridedu lietuvių klaviatūrą.
+        right: true
+        why: Lietuvių klaviatūroje ą ir kitos raidės yra po palaikyta raide.
+      - text: Įsidiegiu naują programėlę.
+        why: Naujos programėlės nereikia – lietuvių klaviatūrą pridėsite nustatymuose.
+  - question: Telefone dvi klaviatūros, ir jis vėl rašo angliškai. Ką darote?
+    answers:
+      - text: Ištrinu anglišką klaviatūrą nustatymuose.
+        why: Nebūtina. Užtenka perjungti klaviatūrą.
+      - text: Išjungiu ir vėl įjungiu telefoną.
+        why: Telefono iš naujo paleisti nereikia. Palaikykite tarpo klavišą ar gaublio ženklą.
+      - text: Palaikau tarpą ar gaublį ir renkuosi lietuvių.
+        right: true
+        why: Taip perjungiate klaviatūrą, ir raidės su ženklais grįžta.
