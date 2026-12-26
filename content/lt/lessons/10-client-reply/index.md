@@ -67,7 +67,7 @@ steps:
     there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-devices.svg
-      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
+      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V („Mac“ – Cmd).'
       marked: [Įklijuoti, Ctrl, V]
     tip: 'Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
   - title: Dabar – jūsų klientas
@@ -80,7 +80,7 @@ steps:
     there: Ten įklijuokite kliento žinutę, prirašykite, ką atsakyti, ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-devices.svg
-      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
+      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V („Mac“ – Cmd).'
       marked: [Įklijuoti, Ctrl, V]
     tip: 'Per švelnu? Parašykite **Griežčiau**. Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Nukopijuoti žinutę telefone: palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Kompiuteryje: pažymėkite ją, tada „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“). Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
 ---

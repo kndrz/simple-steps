@@ -71,6 +71,6 @@ steps:
       alt: 'Klaviatūra ir užrakintas ekranas. 1 – apibrėžti du klavišai: paieškos klavišas kairėje ir su raide L. 2 – užrakintame ekrane apibrėžtas slaptažodžio laukelis.'
     tip: Paieškos klavišas – ten, kur kitose klaviatūrose didžiųjų raidžių klavišas.
 ---
-Kompiuteris įsijungia be slaptažodžio? Tada užraktas nieko nesaugo – nustatymuose įjunkite prisijungimo slaptažodį ar PIN kodą. Kokį slaptažodį sugalvoti, rodo 3 pamoka.
+Kompiuteris įsijungia be slaptažodžio? Tada užraktas nieko nesaugo – nustatymuose įjunkite prisijungimo slaptažodį ar PIN kodą. Kaip jį įjungti, rodo 112 pamoka, o kokį slaptažodį sugalvoti – 3 pamoka.
 
 Telefoną užrakina šoninis mygtukas, o PIN kodą jam nustatysite 49 pamokoje.

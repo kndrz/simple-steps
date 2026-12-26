@@ -18,7 +18,7 @@ check:
         why: Tikrą sąskaitą žinotumėte, nes ją atsisiuntėte patys. Nežinomo failo neatidarykite.
       - text: Nusiunčiu draugui, kad jis patikrintų.
         why: Taip pavojų perduosite draugui. Tiesiog ištrinkite.
-  - question: Atvėrėte failų programėlę ar langą. Kur ieškosite ką tik atsisiųsto prašymo?
+  - question: Atidarėte failų programėlę ar langą. Kur ieškosite ką tik atsisiųsto prašymo?
     answers:
       - text: „Atsisiuntimai“.
         right: true

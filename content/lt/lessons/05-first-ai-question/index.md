@@ -97,7 +97,7 @@ steps:
     prompt: Kaip pašalinti kalkes iš virdulio?
     image:
       src: media/shared/chatgpt/type.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.'
     tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir paspauskite „Ctrl“ ir „V“. „Mac“ kompiuteryje – „Cmd“ ir „V“.
   - title: 'Parašykite: Trumpiau'
     kind: do

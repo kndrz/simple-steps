@@ -27,7 +27,7 @@ check:
       - text: Į paiešką puslapyje.
         right: true
         why: Ji ieško tik šiame puslapyje ir nuves prie žodžio.
-      - text: Į adreso juostą viršuje.
+      - text: Į adreso eilutę viršuje.
         why: Iš ten ieškoma visame internete – iš taisyklių išeisite.
       - text: Į parduotuvės paieškos laukelį.
         why: Jis ieško prekių, o ne žodžių taisyklėse.

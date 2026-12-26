@@ -4,7 +4,7 @@ status: published
 order: 359
 group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "3e82d08e08cb", practice: "7647de2aa4a5"}
+translatedFrom: {lang: lt, source: "3e82d08e08cb", practice: "600783e2e145"}
 unverified: "The Zoom, Teams and Google Meet buttons are described from the English help; no one has seen the Lithuanian words on a real screen"
 title: Join a meeting from a link
 summary: Got a link to a meeting or a consultation online? It usually opens in the browser. No app or account needed.

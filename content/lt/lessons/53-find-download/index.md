@@ -7,8 +7,8 @@
 #   androidauthority.com); „Samsung“: „My Files“ › „Categories“ › „Downloads“ (samsung.com/ie/support).
 # - „Windows“: „Failų naršyklė“ (geltonas aplankas užduočių juostoje, Windows + E) › kairėje „Atsisiuntimai“.
 # - „Mac“: „Finder“ (veidas doko kairėje) › šoninėje juostoje „Downloads“ (macOS neturi lietuviškos sąsajos, todėl
-#   tekstas sako angliškai; meniu „Go“ › „Downloads“ – tip). „Windows“ be „Atsisiuntimai“ kairėje – „Šis kompiuteris“. „Chromebook“: paleidimo priemonė › „Files“ ›
-#   „My files“ › „Downloads“.
+#   tekstas sako angliškai; meniu „Go“ › „Downloads“ – tip). „Windows“ be „Atsisiuntimai“ kairėje – „Šis kompiuteris“. „Chromebook“: paleidimo priemonė › „Failai“ ›
+#   „Mano failai“ › „Atsisiuntimai“ (https://support.google.com/chromebook/answer/1700055?hl=lt: „Failų programa“; docs/ui-labels.md).
 # - Lietuviški „Apple“, „Google“ ir „Samsung“ žodžiai („Failai“, „Naršyti“, „Kategorijos“, „Atsisiuntimai“, „Mano failai“, „Data“; „Trinti“ – „Apple“ vadovas lietuviškai)
 #   paimti ne nuo tikro ekrano: todėl unverified. 2026-12-25 sutikrinta lietuviškai: „iPhone“ – „Failai“, „Naršyti“,
 #   „Atsisiuntimai“, „iCloud Drive“ (https://support.apple.com/lt-lt/guide/iphone/iphc9cd7266c/ios); „Samsung“ – „Mano

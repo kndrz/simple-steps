@@ -123,7 +123,7 @@ steps:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Apačioje turi būti adresas, telefonas ir kaip grąžinti prekę. Abejojate ir po to? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje.
+    tip: Apačioje turi būti adresas, telefonas ir kaip grąžinti prekę. Abejojate ir po to? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje. Prašo prisijungti? Tinka nemokama paskyra.
   - title: Paieškokite atsiliepimų
     kind: do
     open: https://www.google.com
@@ -131,7 +131,7 @@ steps:
       Paieškoje parašykite parduotuvės pavadinimą ir žodį „atsiliepimai“ (1). Žiūrėkite kitų svetainių rezultatus (2), ne pačios parduotuvės.
     image:
       src: media/shared/shop/search-reviews.svg
-      alt: 'Paieška telefone, viršuje – google.com. 1 – paieškos laukelis su dviem žodžiais. 2 – pirmojo rezultato žvaigždutės.'
+      alt: 'Paieška (piešinyje – telefone, kompiuteryje ji platesnė), viršuje – google.com. 1 – paieškos laukelis su dviem žodžiais. 2 – pirmojo rezultato žvaigždutės.'
     tip: 'Pačios parduotuvės puslapio atsiliepimai neverti pasitikėjimo: ten ji rašo, ką nori. Atsiliepimų niekur nėra? Tai irgi įspėjamasis ženklas.'
 ---
 Dvi minutės patikrinimo – ir perkate ramiai.

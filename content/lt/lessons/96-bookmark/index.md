@@ -31,13 +31,13 @@ steps:
     text: Radote gerą receptą, tvarkaraštį ar parduotuvę? Kitą kartą jų gali nebebūti paieškos viršuje. Žymė išsaugo svetainę, ir ji atsidarys vienu paspaudimu.
   - title: Pažymėkite svetainę
     kind: do
-    away: browser
-    text: „Chrome“ naršyklėje atidarykite svetainę, kurią norite išsaugoti. Žvaigždutė yra adreso eilutės dešinėje. Paspauskite ją (1). Ji taps mėlyna – svetainė išsaugota. Atsidariusiame lange paspauskite **Atlikta** (2).
+    away: true
+    text: Naujame skirtuke „Chrome“ naršyklėje atidarykite svetainę, kurią norite išsaugoti. Žvaigždutė yra adreso eilutės dešinėje. Paspauskite ją (1). Ji taps mėlyna – svetainė išsaugota. Atsidariusiame lange paspauskite **Atlikta** (2).
     image:
       src: media/shared/bookmark/bookmark-add.svg
       alt: 'Naršyklės langas. 1 – adreso eilutės dešinėje apibrėžta žvaigždutė. 2 – po ja atsidariusiame lange apačioje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Atlikta]
-    tip: Greičiau – kartu paspauskite „Ctrl“ ir „D“ („Mac“ kompiuteryje – „Cmd“ ir „D“, taip pat ir „Safari“ naršyklėje).
+    tip: Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd, taip pat ir „Safari“ naršyklėje), paspauskite D.
   - title: Atidarykite žymę
     kind: do
     away: browser

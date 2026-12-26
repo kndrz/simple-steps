@@ -4,13 +4,13 @@ check:
   - question: Kompiuteryje ieškote laiško iš savo banko. Kur rašote banko pavadinimą?
     image:
       src: media/shared/email/email-search-where.svg
-      alt: 'El. paštas kompiuterio naršyklėje: viršuje adreso juosta, po ja – ilgas paieškos laukelis su didinamuoju stiklu.'
+      alt: 'El. paštas kompiuterio naršyklėje: viršuje adreso eilutė, po ja – ilgas paieškos laukelis su didinamuoju stiklu.'
     answers:
-      - text: Naršyklės adreso juostoje.
+      - text: Naršyklės adreso eilutėje.
         why: Ne. Ten ieškotumėte internete, ne savo laiškuose.
       - text: Pašto paieškos laukelyje.
         right: true
-        why: Taip. Jis po adreso juosta ir ieško tik jūsų laiškuose.
+        why: Taip. Jis po adreso eilute ir ieško tik jūsų laiškuose.
       - text: Naujo laiško lange.
         why: Ne. Ten rašomas naujas laiškas, o ne ieškoma.
   - question: Užsisakėte prekę internetu, bet parduotuvės patvirtinimo paieška neranda. Ką darote?

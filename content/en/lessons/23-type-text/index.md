@@ -17,7 +17,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "82fcc2dcc48d", practice: "6ec35e65730d"}
+translatedFrom: {lang: lt, source: "3c7ab33017b1", practice: "17b34123d6ae"}
 order: 23
 group: device
 reviewed: 2026-12-24
@@ -99,6 +99,6 @@ steps:
     image:
       src: media/shared/basics/computer-type.svg
       alt: A window on a computer. Three typed lines with a blinking line are circled.
-    tip: For a capital letter, press Shift and the letter. Letters with marks depend on your keyboard's language.
+    tip: For a capital letter, hold down Shift and press the letter. Letters with marks depend on your keyboard's language.
 ---
 You will fix words and write replies every day: in messages, emails and questions to AI.

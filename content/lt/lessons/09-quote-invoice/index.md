@@ -32,7 +32,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 #   into a letter to the client; step 2 draws pasting on a phone and on a computer side by side (paste-devices.svg);
 #   question 2 of the check is about a changed term, which step 1 teaches, not a gap in brackets.
 # Pictures: drawings of ChatGPT in a phone's browser, and on step 2 beside a computer's (public/media/shared/chatgpt/),
-#   shared by every language.
+#   shared by every language; step 3 draws the phone beside a computer's window (shorter-devices.svg).
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros nereikia.
   - 'Parašykite užrašus: koks darbas, kokio dydžio, kada ir už kiek. Pridėkite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“'
@@ -81,7 +81,7 @@ steps:
     there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-devices.svg
-      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
+      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V („Mac“ – Cmd).'
       marked: [Įklijuoti, Ctrl, V]
     tip: 'Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
   - title: Dabar – jūsų pasiūlymas
@@ -91,8 +91,8 @@ steps:
 
       Skaičius palyginkite su užrašais. Tinka? Po atsakymu spauskite du lapelius ir įklijuokite laiške klientui.
     image:
-      src: media/shared/chatgpt/phone-shorter.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'
+      src: media/shared/chatgpt/shorter-devices.svg
+      alt: '„ChatGPT“ telefone ir kompiuteryje, viršuje – chatgpt.com. Abiejuose po atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'
       marked: [rodyklę]
     tip: Rašysite ir sąskaitą? Kas joje privaloma, pasakys buhalteris arba Valstybinė mokesčių inspekcija (VMI), tel. +370 5 260 5060.
 ---

@@ -69,7 +69,7 @@ steps:
     image:
       src: media/shared/search/search-both.svg
       alt: 'Telefonas ir kompiuterio naršyklė. Abiejuose 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais. 2 – telefone klavišas su didinamuoju stiklu, kompiuteryje – „Enter“.'
-    tip: 'Įklijuoti telefone: palaikykite pirštą laukelyje ir spauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd) paspauskite V, tada – Enter.'
   - title: Ne tas? Grįžkite ir atidarykite kitą
     kind: do
     only: [android]
@@ -106,5 +106,5 @@ steps:
     image:
       src: media/shared/search/results-phone.svg
       alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
-    tip: Rašybos klaidos nesvarbu – paieška dažniausiai supranta.
+    tip: Rašybos klaidos nesvarbios – paieška dažniausiai supranta.
 ---

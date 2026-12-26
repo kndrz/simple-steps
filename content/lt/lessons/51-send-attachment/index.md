@@ -80,7 +80,7 @@ steps:
       src: media/shared/email/email-attach-computer.svg
       alt: 'Naujo laiško langas kompiuteryje. 1 – lango apačioje apibrėžta sąvaržėlė.'
       marked: [Pridėti]
-    tip: Nerandate failo? Lango kairėje spustelėkite „Atsisiuntimai“ arba „Paveikslėliai“ – ten dažniausiai būna atsisiųsti failai ir nuotraukos.
+    tip: Nerandate failo? Lango kairėje spustelėkite „Atsisiuntimai“ arba „Paveikslėliai“ („Mac“ – „Downloads“ arba „Photos“). Ten dažniausiai būna atsisiųsti failai ir nuotraukos.
   - title: Išsiųskite ir patikrinkite
     kind: do
     only: [android, iphone]

@@ -17,7 +17,7 @@
 #   language, signed out, and use that answer, shortened.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: "550ce06837e4", practice: "ddef0bff3353"}
+translatedFrom: {lang: lt, source: "e263ca8cc007", practice: "ddef0bff3353"}
 order: 5
 group: ai
 reviewed: 2026-12-23

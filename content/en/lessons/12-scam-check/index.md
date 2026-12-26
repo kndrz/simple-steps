@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "723bc7877247", practice: "0e321cbe32b9"}
+translatedFrom: {lang: lt, source: "e9aaf8bf965e", practice: "0e321cbe32b9"}
 countryChecked: [step 7 warning, step 7 tip]
 order: 12
 group: safe
@@ -79,7 +79,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       First try it with the sample message. AI tells you if it is a scam, and why.
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then press the arrow.
+    there: There, click the box, hold down Ctrl (on a Mac, Cmd) and press V, then press the arrow.
     prompt: |
       I got this message. Is it a scam?
       “Your parcel is waiting. Pay 1.99 today or it goes back: parcels.example”
@@ -120,15 +120,15 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Find a strange email or message and take a screenshot. Do not send codes or passwords.
+      Take a screenshot of a strange message, without codes or passwords.
 
-      No such message right now? Skip this step.
-    there: There, paste the screenshot, type **Is this a scam?** (1), then press the arrow (2).
+      None right now? Skip it.
+    there: There, click the box, hold down Ctrl (on a Mac, Cmd) and press V. Type **Is this a scam?** (1), press the arrow (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send key with an arrow (2).'
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
-    tip: On a Mac, press Cmd instead of Ctrl. Asked to sign in? A free account will do.
+    tip: Asked to sign in? A free account will do.
   - title: Does it ask for money? Call them yourself
     kind: read
     text: |

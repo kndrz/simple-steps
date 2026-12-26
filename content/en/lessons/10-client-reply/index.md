@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "31f35ae8f3c2", practice: "c22416c7a554"}
+translatedFrom: {lang: lt, source: "92a82338b84b", practice: "c22416c7a554"}
 order: 10
 group: work
 reviewed: 2026-12-24
@@ -70,7 +70,7 @@ steps:
     there: There, paste the text into the box, then press the arrow.
     image:
       src: media/shared/chatgpt/paste-devices.svg
-      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
+      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed (on a Mac, Cmd).'
       marked: [Paste, Ctrl, V]
     tip: 'On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).'
   - title: Now, a client of yours
@@ -83,7 +83,7 @@ steps:
     there: There, paste the client's message, add what to answer, then press the arrow.
     image:
       src: media/shared/chatgpt/paste-devices.svg
-      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
+      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed (on a Mac, Cmd).'
       marked: [Paste, Ctrl, V]
     tip: 'Too soft? Write **Firmer**. Wrong promises? Tell ChatGPT what to fix. Copy a message on a phone: hold your finger on it and press **Copy**. On a computer: select it, then Ctrl and C (on a Mac, Cmd and C). No such message right now? Make one up.'
 ---
