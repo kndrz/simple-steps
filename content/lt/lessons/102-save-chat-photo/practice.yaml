@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 102 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Dukra atsiuntė anūko nuotrauką. Norite ją turėti ir po metų. Ką darote?
+  - question: Sesuo atsiuntė šeimos šventės nuotrauką. Norite ją turėti ir po metų. Ką darote?
     answers:
       - text: Išsaugau ją galerijoje.
         right: true

@@ -1,6 +1,6 @@
 ---
 # Įrenginio pamoka: išsaugoti pokalbyje gautą nuotrauką telefono galerijoje. Ne mokinio tekstas.
-# Kodėl ši pamoka: anūkų nuotraukos pasimeta ilguose pokalbiuose; išsaugotos jos lieka galerijoje ir atsarginėje
+# Kodėl ši pamoka: šeimos nuotraukos pasimeta ilguose pokalbiuose; išsaugotos jos lieka galerijoje ir atsarginėje
 # kopijoje (36 pamoka). Faktai (2026-12-26): „Viber“, „Messenger“ ir „WhatsApp“ atidarytoje nuotraukoje rodo
 # atsisiuntimo ženklą (rodyklė žemyn į padėklą) viršuje; palaikius pirštą ant nuotraukos, meniu siūlo ją išsaugoti.
 # Programėlių žodžių tekstas nevartoja, nes jie keičiasi; „Viber“ kai kur nuotraukas išsaugo pats.
@@ -12,7 +12,7 @@ group: talk
 reviewed: 2026-12-26
 unverified: "Atsisiuntimo ženklo vietos kiekvienoje pokalbių programėlėje niekas nepatikrino tikrame telefone"
 title: Išsaugokite nuotrauką iš pokalbio
-summary: Anūkų nuotrauka pokalbyje greitai nuslinks žemyn. Išsaugokite ją – ji liks telefono galerijoje.
+summary: Šeimos nuotrauka pokalbyje greitai nuslinks žemyn. Išsaugokite ją – ji liks telefono galerijoje.
 minutes: 2
 recipe: how-to
 level: everyday
