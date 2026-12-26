@@ -30,4 +30,4 @@ check:
         why: Ne. Žinutės ir skambučiai ateis kaip ateidavo.
       - text: Nebeateis tik tos svetainės pranešimai.
         right: true
-        why: Uždraudėte vieną svetainę, kitkas veikia kaip veikęs.
+        why: Uždraudėte tik vieną svetainę, visa kita veikia kaip anksčiau.

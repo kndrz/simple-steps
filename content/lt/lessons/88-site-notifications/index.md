@@ -24,7 +24,7 @@ group: safe
 reviewed: 2026-12-25
 unverified: "„Android“ „Chrome“ žodžiai – iš „Chromium“ vertimų, jungikliai sąraše – iš apžvalgos; kompiuterio meniu „Blokuoti“ – iš iššokančiųjų langų pagalbos; tikrame ekrane niekas nepatikrino"
 title: Sustabdykite svetainės pranešimus
-summary: Iššoka „virusų“ įspėjimai ir reklamos? Juos siunčia svetainė, kuriai kažkada paspaudėte „Leisti“. Uždrauskite jai.
+summary: Iššoka „virusų“ įspėjimai ir reklamos? Juos siunčia svetainė, kuriai kažkada paspaudėte „Leisti“. Uždrauskite jai siųsti pranešimus.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -39,12 +39,12 @@ short:
 steps:
   - title: Iš kur tie „virusai“
     kind: read
-    text: Paspaudus „Leisti“, svetainė gali siųsti reklamas ir netikrus įspėjimus. Tai ne virusas, o svetainės pranešimai, nieko diegti nereikia. Svetainės adresas – pačiame pranešime.
+    text: Paspaudus „Leisti“, svetainė gali siųsti reklamas ir netikrus įspėjimus. Tai ne virusas, o svetainės pranešimai. Nieko diegti nereikia. Svetainės adresas – pačiame pranešime.
     example:
       got:
         from: Chrome
         text: '**pigus-prizas.example** · Jūsų telefonas užkrėstas! **Spauskite čia** ir išvalykite.'
-    tip: Ant tokio pranešimo nespauskite. Jis veda į reklamą arba apgaulę.
+    tip: Tokio pranešimo nespauskite. Jis veda į reklamą arba apgaulę.
   - title: Atidarykite svetainių nustatymus
     kind: do
     only: [android]
@@ -87,4 +87,4 @@ steps:
       alt: 'Naršyklės langas su svetainių sąrašu. 1 – prie antrosios svetainės apibrėžti trys taškai. 2 – jų meniu apibrėžta pirmoji eilutė.'
       marked: [tris taškus, Blokuoti]
 ---
-Svetainė vėl klausia, ar leisti pranešimus? Nespauskite „Leisti“, ir tokių pranešimų nebus. „iPhone“ telefone svetainė pranešimų siųsti negali, nebent ją įsidėjote į pradžios ekraną. Tada jos pranešimus išjungsite kaip programėlės: „Nustatymai“ › „Pranešimai“.
+Svetainė vėl klausia, ar leisti pranešimus? Nespauskite „Leisti“ – ir tokių pranešimų nebus. „iPhone“ telefone svetainė pranešimų siųsti negali, nebent ją įsidėjote į pradžios ekraną. Tada jos pranešimus išjungsite kaip programėlės: „Nustatymai“ › „Pranešimai“.
