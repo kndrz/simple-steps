@@ -850,7 +850,8 @@ describe('migrate step-kinds', () => {
     expect(own.recipe).toBeUndefined();
     expect(migrateStepKinds(root).changed).toEqual([]);
     // A branch that has the kinds already only gets the recipe.
-    const sample = ids[0];
+    const sample = ids[0] ?? '';
+    expect(sample).not.toBe('');
     writeFileSync(file('en', sample), (now.get(sample) ?? '').replace(/^recipe: .*\n/m, ''));
     expect(migrateStepKinds(root)).toEqual({ changed: [`en/${sample}`], guessed: [] });
     expect(readFileSync(file('en', sample), 'utf8')).toBe(now.get(sample));
