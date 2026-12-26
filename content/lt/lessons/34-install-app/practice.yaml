@@ -27,10 +27,10 @@ check:
         why: Aukščiau dažnai stovi reklama. Žiūrėkite kūrėją, ne vietą sąraše.
   - question: 'Draugas atsiuntė žinutę su nuoroda: „Parsisiųsk šitą programėlę.“ Kaip ją įsidiegsite?'
     answers:
-      - text: Nuorodos nespaudžiu. Programėlės pavadinimą susirandu parduotuvėje.
+      - text: Nespaudžiu. Programėlės ieškau parduotuvėje.
         right: true
         why: Parduotuvėje matote kūrėją ir įvertinimus. Nuoroda gali vesti ne ten.
-      - text: Spaudžiu nuorodą ir diegiu, ką ji pasiūlys.
+      - text: Spaudžiu nuorodą – draugas blogo nesiųs.
         why: Taip nematote, kas programėlę sukūrė. Parduotuvė tai parodo.
       - text: Paprašau draugo atsiųsti programėlę el. paštu.
         why: Programėlės taip nesiunčiamos. Jos imamos iš parduotuvės.

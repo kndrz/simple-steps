@@ -1,0 +1,33 @@
+# Check yourself for lesson 87 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner tries the real phone.
+check:
+  - question: You restarted the phone, and it asks for the code although you added your finger. What do you do?
+    image:
+      src: media/shared/lock/code-after-restart.svg
+      alt: A phone screen. A lock at the top, six empty circles below it, number keys at the bottom.
+    answers:
+      - text: I type the code.
+        right: true
+        why: After a restart, the phone always asks for the code first. Then your finger works again.
+      - text: I add my finger again.
+        why: Your finger is still there. Type the code, and it works again after that.
+      - text: I take the phone in for repair.
+        why: The phone isn't broken; this is how it protects your data. Type the code.
+  - question: A friend offers to add their finger too, so they can help you. What do you do?
+    answers:
+      - text: I add only my own fingers.
+        right: true
+        why: Every finger you add unlocks the phone, and with it your messages and often your banking app.
+      - text: I add it if the friend is trustworthy.
+        why: Their finger would unlock everything on the phone. Add only your own fingers.
+      - text: I add just one of their fingers.
+        why: Even one finger unlocks the whole phone. Add only your own fingers.
+  - question: Your hands are wet or dirty, and the phone doesn't recognise your finger. What do you do?
+    answers:
+      - text: I wipe my finger or type the code.
+        right: true
+        why: The sensor can't read a wet or dirty finger. The code always works.
+      - text: I press harder and for longer.
+        why: Pressing harder won't help. Wipe your finger or type the code.
+      - text: I turn the fingerprint off for good.
+        why: No need; it works again with a dry finger. For now, type the code.
