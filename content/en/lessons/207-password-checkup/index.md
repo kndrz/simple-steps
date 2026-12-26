@@ -16,7 +16,7 @@
 # frame, passwords.google.com at the top, enlarged on the right: a shield with a tick and a blue key; three lines (a
 # red triangle, two squares, low bars), numbered 1 to 3; a list of sites with a key on the right.
 id: 207-password-checkup
-translatedFrom: {lang: lt, source: "15d8055d9aca", practice: "1d9186e465e8"}
+translatedFrom: {lang: lt, source: "fd817f94642b", practice: "1d9186e465e8"}
 status: published
 order: 477
 group: safe
@@ -40,7 +40,7 @@ short:
 steps:
   - title: Start the checkup
     kind: do
-    open: {url: https://passwords.google.com/checkup/start, label: passwords.google.com, name: Google Password Manager}
+    open: {url: https://passwords.google.com/checkup/start, label: passwords.google.com, name: Google}
     text: Google Password Manager opens. If it asks, sign in with your Google Account.
     there: There, press **Check passwords** (1).
     image:
@@ -50,7 +50,6 @@ steps:
     tip: In Chrome it's also under “More”, “Passwords and autofill”, “Google Password Manager”, then “Checkup” on the left. Passwords saved on an iPhone in Apple's Passwords app are checked by that app itself.
   - title: See what it found
     kind: do
-    inTab: Google
     text: The checkup shows three groups, compromised (1), used in several accounts (2) and weak (3). First, press the line with a red triangle (1).
     image:
       src: media/shared/pwcheck/pw-groups.svg
@@ -59,7 +58,6 @@ steps:
     tip: All green? Nothing to change. A group missing? Nothing was found in it.
   - title: Change a leaked password
     kind: do
-    inTab: Google
     text: Next to a site, press the key on the right (1) and that site opens. Change the password there. Then change the ones used in several accounts too.
     image:
       src: media/shared/pwcheck/pw-change.svg

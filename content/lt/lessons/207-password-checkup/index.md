@@ -41,7 +41,7 @@ short:
 steps:
   - title: Paleiskite patikrą
     kind: do
-    open: {url: https://passwords.google.com/checkup/start, label: passwords.google.com, name: Google slaptažodžių tvarkyklė}
+    open: {url: https://passwords.google.com/checkup/start, label: passwords.google.com, name: Google}
     text: Atsidarys „Google“ slaptažodžių tvarkyklė. Jei paprašys, prisijunkite su „Google“ paskyra.
     there: Ten paspauskite **Tikrinti slaptažodžius** (1).
     image:
@@ -51,7 +51,6 @@ steps:
     tip: Naršyklėje „Chrome“ patikrą rasite ir taip – „Daugiau“, „Slaptažodžiai ir automatinis pildymas“, „„Google“ slaptažodžių tvarkyklė“, kairėje „Patikra“. „iPhone“ slaptažodžius, išsaugotus „Apple“ programoje „Slaptažodžiai“, tikrina pati ta programa.
   - title: Pažiūrėkite, kas rasta
     kind: do
-    inTab: Google
     text: Patikra rodo tris grupes – pažeisti (1), naudojami keliose paskyrose (2) ir silpni (3). Pirmiausia paspauskite eilutę su raudonu trikampiu (1).
     image:
       src: media/shared/pwcheck/pw-groups.svg
@@ -60,7 +59,6 @@ steps:
     tip: Visur žalia? Keisti nieko nereikia. Grupės nėra? Vadinasi, joje nieko nerasta.
   - title: Pakeiskite nutekėjusį slaptažodį
     kind: do
-    inTab: Google
     text: Prie svetainės paspauskite mygtuką dešinėje (1) – atsidarys ta svetainė. Ten pasikeiskite slaptažodį. Paskui taip pat pakeiskite kelių paskyrų slaptažodžius.
     image:
       src: media/shared/pwcheck/pw-change.svg
