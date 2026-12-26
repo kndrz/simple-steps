@@ -50,11 +50,11 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Atsidarys tinklo puslapis. Pažymėkite langelį (1) ir paspauskite mygtuką (2). Neatsidarė? „Android“ – nubraukite nuo viršaus ir paspauskite pranešimą apie tinklą. „iPhone“ – paspauskite ⓘ prie tinklo ir prisijungimo eilutę.
+    text: Atsidarys tinklo puslapis. Pažymėkite langelį (1) ir paspauskite mygtuką (2). Neatsidarė? „Android“ – braukite žemyn nuo ekrano viršaus ir paspauskite pranešimą apie tinklą. „iPhone“ – paspauskite ⓘ prie tinklo ir prisijungimo eilutę.
     image:
       src: media/shared/public-wifi/public-portal.svg
       alt: 'Telefone – tinklo puslapis su „Wi-Fi“ ženklu. 1 – apibrėžtas tuščias langelis. 2 – apibrėžtas mėlynas mygtukas po juo.'
-    tip: Prašo telefono numerio? Įveskite – atsiųs kodą SMS žinute.
+    tip: Prašo telefono numerio? Įrašykite – atsiųs kodą SMS žinute.
   - title: Puslapis prašo kortelės?
     kind: read
     text: |

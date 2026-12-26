@@ -4,7 +4,7 @@ status: published
 order: 414
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "411cb182d738", practice: "2db63ea0bb2c"}
+translatedFrom: {lang: lt, source: "7c76339b3726", practice: "2db63ea0bb2c"}
 title: Free Wi-Fi in a café or hospital
 summary: Joined free Wi-Fi, but the internet doesn't work? The network's page opens; accept the rules. It never needs a card.
 minutes: 3
