@@ -3,7 +3,7 @@
  * pinned copy of upstream's config (tests/fixtures/config/), not the working tree's: in a fork that
  * ran setup, site.config.yaml is the fork's own (docs/FORKING.md), and these tests still hold there.
  */
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseDocument } from 'yaml';
@@ -17,6 +17,7 @@ import {
   findAuthority,
   GITHUB_PAGES_HOST,
   newSiteId,
+  siteIdFor,
   slugify,
   takeLocalizedNames,
 } from '../../scripts/setup';
@@ -125,6 +126,26 @@ describe('setup', () => {
     expect(setup('--name', 'Pasos Fáciles', '--name-en', 'Easy Steps', '--langs', 'es,en', ...answers).siteName.en).toBe('Easy Steps');
     // The same site (its siteId stays): its other names stay too.
     expect(setup('--name', 'Upstream LT', '--id', 'simple-steps', '--langs', 'lt,en', ...answers).siteName.en).toBe('Upstream EN');
+  });
+
+  it('the same site keeps its siteId, so its learners keep their progress; a new site gets its own', () => {
+    const now = { siteId: 'own-id', siteName: { lt: 'Vardas', en: 'Name' }, url: 'https://a.test', basePath: '/' };
+    const at = (url: string, basePath = '/') => ({ url, basePath });
+    expect(siteIdFor(now, 'Vardas', at('https://a.test'))).toBe('own-id'); // nothing changed
+    expect(siteIdFor(now, 'Name', at('https://b.test'))).toBe('own-id'); // moved to a new address
+    expect(siteIdFor(now, 'New name', at('https://a.test'))).toBe('own-id'); // renamed at its address
+    expect(siteIdFor(now, 'New name', at('https://b.test'))).toBe('new-name'); // a fork's first setup
+    expect(siteIdFor(now, 'New name', at('https://a.test', '/other/'))).toBe('new-name'); // another site on the same host
+    expect(siteIdFor({}, 'New name', at('https://a.test'))).toBe('new-name');
+    // The whole command: run again without a change, the config keeps its id, names and own choices.
+    const run = spawnSync(
+      process.execPath,
+      ['scripts/setup.ts', '--yes', '--dry-run', '--config', 'tests/fixtures/config/upstream.site.config.yaml'],
+      { encoding: 'utf8' },
+    );
+    expect(run.status, run.stderr).toBe(0);
+    const [before, after] = [parseConfig(shipped), parseConfig(run.stdout)]; // the config alone, the notes go to stderr
+    expect({ ...after, legal: 0 }).toEqual({ ...before, legal: 0 }); // legal.lastUpdated is today
   });
 
   it('a host that names no period: its own terms per language, or a public build stops', () => {
