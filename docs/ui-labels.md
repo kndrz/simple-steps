@@ -84,6 +84,7 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Reklama | Ad | App Store, paid placement | AppStoreKit | high |
 | Maršruto nurodymai | Directions | Maps | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/ipha84a94043/26/ios/26) | medium |
 | Asmeninis interneto prieigos taškas | Personal Hotspot | Settings › Cellular (Mobilusis ryšys) | SettingsCellularAppIntentsExtension · CELLULAR_SETTINGS_PERSONAL_HOTSPOT_PATH | high |
+| Valdymo centras · Fiksuoti orientaciją (red when locked) | Control Center · Portrait Orientation Lock | swipe down from the top-right corner (lesson 93) | [Apple lt guide iph3badf94ec](https://support.apple.com/lt-lt/guide/iphone/iph3badf94ec/ios) | medium |
 | „Wi-Fi“ viešosios interneto prieigos taškas · Mobilioji saitvietė ir siejimas › Mobilioji saitavietė | Hotspot & tethering · Mobile Hotspot and Tethering › Mobile Hotspot | Android settings; Samsung (lesson 85) | [Android help 9059108](https://support.google.com/android/answer/9059108?hl=lt) · [samsung.com/lt](https://www.samsung.com/lt/support/mobile-devices/mobilioji-saitaviete/) | medium |
 
 ## Android: Google's apps and AOSP (Lithuanian)
@@ -142,6 +143,7 @@ differ.
 | Telefonas › Naujausi › Informacija › Blokuoti | Phone › Recents › Details › Block | Samsung Phone | [Samsung lt, 2022-12-14](https://www.samsung.com/lt/support/mobile-devices/kaip-uzblokuoti-ir-atblokuoti-adresatus-samsung-ismaniajame-telefone/) | medium (old page) |
 | Adresatai › Daugiau › Blokuoti adresatą | Contacts › More › Block contact | Samsung Contacts | same page | medium (old page) |
 | Nustatymai › Programos · Pašalinti · Gerai | Settings › Apps · Uninstall · OK | Settings | [Samsung lt, 2021-12-16](https://www.samsung.com/lt/support/mobile-devices/kaip-tvarkyti-programas-jusu-galaxy-ismaniajame-telefone/) | medium (old page) |
+| Automatinis pasukimas (blue when on) · Portreto režimas · Gulsčiasis režimas (when off) | Auto rotate · Portrait · Landscape | Quick panel tile (lesson 93) | [Samsung lt](https://www.samsung.com/lt/support/mobile-devices/ka-daryti-jei-nepasisuka-telefono-ekranas/) | medium |
 
 ## Websites (Lithuanian)
 
