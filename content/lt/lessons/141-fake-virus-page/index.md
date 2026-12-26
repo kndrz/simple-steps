@@ -48,27 +48,26 @@ steps:
       - text: Uždaryti naršyklę
         why: Tinka. Su uždarytu puslapiu dings ir sirena.
         good: true
-    tip: Naršyklė klausia, ar išeiti? Spustelėkite „Išeiti“.
   - title: Uždarykite naršyklę
-    kind: do
+    kind: read
     only: [windows]
-    text: Laikykite „Alt“ (1) ir paspauskite F4 (2). Naršyklė užsidarys kartu su puslapiu.
+    text: Dabar spausti nereikia – tik įsiminkite. Pamatę tokį puslapį, laikykite „Alt“ (1) ir paspauskite F4 (2). Klausia, ar išeiti? Spustelėkite „Išeiti“.
     image:
       src: media/shared/virus/close-windows.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje kairėje nuo tarpo apibrėžtas klavišas. 2 – viršutinėje eilėje apibrėžtas penktas mažas klavišas.'
     tip: Nešiojamajame kompiuteryje gal reikės laikyti ir „Fn“. Neužsidaro? 120 pamoka parodo, kaip uždaryti užstrigusią programą.
   - title: Uždarykite naršyklę
-    kind: do
+    kind: read
     only: [mac]
-    text: Laikykite „Command“ (1) ir paspauskite Q (2). Naršyklė užsidarys kartu su puslapiu.
+    text: Dabar spausti nereikia – tik įsiminkite. Pamatę tokį puslapį, laikykite „Command“ (1) ir paspauskite Q (2). Klausia, ar išeiti? Spustelėkite „Išeiti“.
     image:
       src: media/shared/virus/close-mac.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje kairėje nuo tarpo apibrėžtas klavišas su keturlapio ženklu. 2 – raidžių eilėje kairėje apibrėžtas pirmasis klavišas.'
     tip: Neužsidaro? 120 pamoka parodo, kaip uždaryti užstrigusią programą.
   - title: Uždarykite naršyklę
-    kind: do
+    kind: read
     only: [chromebook]
-    text: Laikykite „Ctrl“ (1) ir „Shift“ (2), tada paspauskite W (3). Naršyklės langas užsidarys kartu su puslapiu.
+    text: Dabar spausti nereikia – tik įsiminkite. Pamatę tokį puslapį, laikykite „Ctrl“ (1) ir „Shift“ (2), tada paspauskite W (3). Klausia, ar išeiti? Spustelėkite „Išeiti“.
     image:
       src: media/shared/virus/close-chromebook.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje kairėje apibrėžtas pirmasis klavišas. 2 – virš jo apibrėžtas klavišas su rodykle aukštyn. 3 – raidžių eilėje apibrėžtas antrasis klavišas.'
