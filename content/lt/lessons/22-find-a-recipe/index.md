@@ -32,7 +32,7 @@ level: everyday
 teaches: [web-search]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Žemiau paspauskite **Atidaryti google.com**. Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti viską**.
+  - Žemiau paspauskite **Atidaryti google.com**. Pirmiausia atsidarė langas apie slapukus? Paspauskite **Atmesti viską**.
   - 'Į laukelį viduryje parašykite, ko ieškote, pavyzdžiui: **obuolių pyragas be kiaušinių**. Paspauskite paieškos mygtuką.'
   - Rezultatai su užrašu **Remiama** yra reklamos. Užrašas būna prie rezultato arba virš kelių rezultatų – tada reklamos yra visi po juo. Praleiskite juos ir atidarykite rezultatą žemiau.
   - Ne tas? Grįžkite atgal ir atidarykite kitą.

@@ -65,7 +65,7 @@ steps:
     sensitive: true
     away: true
     text: |
-      Įrašykite el. paštą, pasirinkite, kaip mokėsite, ir paspauskite mokėjimo mygtuką (1). Gali atsiverti banko puslapis: patvirtinkite ir grįšite atgal. Bilietas ateis laišku.
+      Įrašykite el. paštą, pasirinkite, kaip mokėsite, ir paspauskite mokėjimo mygtuką (1). Gali atsidaryti banko puslapis: patvirtinkite ir grįšite atgal. Bilietas ateis laišku.
     image:
       src: media/shared/ticket/ticket-pay.svg
       alt: 'Du telefonai. 1 – mokėjimo ekrane apibrėžtas mėlynas mygtukas apačioje. Paskui – bilietas su kvadratiniu brūkšniniu kodu.'
