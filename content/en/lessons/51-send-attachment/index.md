@@ -13,7 +13,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/email/email-*.svg).
 id: 51-send-attachment
 status: published
-translatedFrom: {lang: lt, source: "eb72fb993d3e", practice: "cc42c42d6e6e"}
+translatedFrom: {lang: lt, source: "ad72eea9d58c", practice: "cc42c42d6e6e"}
 order: 276
 group: internet
 reviewed: 2026-12-25
@@ -81,7 +81,7 @@ steps:
       src: media/shared/email/email-attach-computer.svg
       alt: 'A new email window on a computer. 1: the paper clip at the bottom of the window, circled.'
       marked: [Attach]
-    tip: 'Cannot find the file? On the left of the window, click “Downloads” or “Pictures”: downloaded files and photos are most often there.'
+    tip: 'Cannot find the file? On the left of the window, click “Downloads” or “Pictures” (on a Mac, “Downloads” or “Photos”). Downloaded files and photos are most often there.'
   - title: Send it and check
     kind: do
     only: [android, iphone]

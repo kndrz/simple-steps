@@ -83,7 +83,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
   - title: Pabandykite tą patį
     kind: do
     only: [windows, mac, chromebook]
@@ -94,11 +94,11 @@ steps:
       Į ką atkreipti dėmesį prieš pasirašant?
       „4.2. Sutartis sudaroma 24 mėnesiams. Nutraukęs ją anksčiau, klientas sumoka likusių mėnesių mokestį.
       4.3. Terminui pasibaigus, sutartis pratęsiama 12 mėnesių, jei klientas prieš 30 dienų raštu nepraneša kitaip.“
-    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.
+    there: Ten spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada – Enter.
     image:
       src: media/shared/chatgpt/type.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.'
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
   - title: Parodykite savo sutartį
     kind: do
     only: [android, iphone]

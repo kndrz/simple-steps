@@ -187,6 +187,16 @@ differ.
 | Automatinis pasukimas (blue when on) · Portreto režimas · Gulsčiasis režimas (when off) | Auto rotate · Portrait · Landscape | Quick panel tile (lesson 93) | [Samsung lt](https://www.samsung.com/lt/support/mobile-devices/ka-daryti-jei-nepasisuka-telefono-ekranas/) | medium |
 | Lėktuvo režimas įjungtas (status bar icon) · Nustatymai › Ryšiai › Lėktuvo režimas | Airplane mode on · Settings › Connections › Airplane mode | status bar; Settings (lesson 124) | [Samsung lt icons, 2026-05-19](https://www.samsung.com/lt/support/mobile-devices/ka-reiskia-skirtingos-samsung-telefono-indikatoriu-piktogramos/) · [Android help 2651367](https://support.google.com/android/answer/2651367?hl=lt) | medium |
 
+## Computers (Lithuanian)
+
+Windows and ChromeOS have Lithuanian menus; macOS has none, so lessons name a Mac's words in English
+(Downloads, Trash, Put Back).
+
+| lt | en | Where | Source | Confidence |
+|---|---|---|---|---|
+| Failai (the help page: „Failų programa“) · Mano failai · Atsisiuntimai | Files · My files · Downloads | ChromeOS, the Files app, opened from the launcher (lessons 53, 105) | [Chromebook help 1700055](https://support.google.com/chromebook/answer/1700055?hl=lt) (read 2026-12-26); the launcher's „Failai“ follows from „Failų programa“, not seen on a real screen | medium |
+| Šiukšliadėžė · Atkurti iš šiukšliadėžės · Perkelti į šiukšliadėžę | Trash · Restore from trash · Move to trash | ChromeOS, the Files app (lesson 105) | the same page | medium |
+
 ## Websites (Lithuanian)
 
 The services' own pages, as lessons name them. A website changes without warning and often shows

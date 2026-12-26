@@ -5,7 +5,7 @@
 #   kriterijus“, „Ekrano klaviatūroje palieskite „Paieška““. Klaviatūros mygtukas atrodo skirtingai (didinamasis
 #   stiklas ar žodis), todėl tekstas jo nevadina: „paieškos mygtukas klaviatūros apačioje dešinėje“.
 # - Kompiuteryje: „Viršuje esančiame paieškos laukelyje įveskite paieškos kriterijus“, „Paspauskite Enter“. Laukelio
-#   užrašo pagalba nenurodo, todėl tekstas sako, kur jis („po naršyklės adreso juosta“), o ne kaip jis užrašytas.
+#   užrašo pagalba nenurodo, todėl tekstas sako, kur jis („po naršyklės adreso eilute“), o ne kaip jis užrašytas.
 # - „Pagal numatytuosius nustatymus el. laiškai, esantys šlamšto ir šiukšliadėžės aplankuose, neįtraukiami į
 #   įprastą paiešką“ (ten pat) – todėl paskutinio žingsnio patarimas.
 # - Bandymo žodis „Google“: beveik kiekviena „Gmail“ paskyra turi „Google“ laiškų (pasveikinimas, saugos įspėjimai).
@@ -27,7 +27,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Atidarykite „Gmail“ ir paspauskite paieškos laukelį viršuje.
   - 'Įrašykite, kas laišką atsiuntė: įmonės, įstaigos ar žmogaus vardą.'
-  - Telefone paspauskite klaviatūros paieškos mygtuką, kompiuteryje – „Enter“.
+  - Telefone paspauskite klaviatūros paieškos mygtuką, kompiuteryje – Enter.
   - Sąraše liks tik laiškai su tuo žodžiu.
 steps:
   - title: Kaip greičiausiai rasti laišką
@@ -61,15 +61,16 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://mail.google.com, name: Gmail}
     text: Išbandysite „Gmail“ paiešką su žodžiu „Google“ – tokių laiškų turi beveik kiekvienas.
-    there: Ten spustelėkite paieškos laukelį (1) po adreso juosta. Įrašykite „Google“ ir paspauskite „Enter“. Liko tik laiškai su „Google“? Pavyko.
+    there: Ten spustelėkite paieškos laukelį (1) po adreso eilute. Įrašykite „Google“ ir paspauskite Enter. Liko tik laiškai su „Google“? Pavyko.
     image:
       src: media/shared/email/email-search-computer.svg
-      alt: 'El. paštas kompiuterio naršyklėje. 1 – po adreso juosta apibrėžtas ilgas paieškos laukelis su didinamuoju stiklu.'
+      alt: 'El. paštas kompiuterio naršyklėje. 1 – po adreso eilute apibrėžtas ilgas paieškos laukelis su didinamuoju stiklu.'
     tip: Nieko nerado? Įrašykite žodį iš bet kurio laiško, kurį matote sąraše.
   - title: Dabar – tikras laiškas
     kind: do
     only: [android, iphone]
     away: true
+    sensitive: true
     text: 'Kokio laiško ieškote? Paieškos laukelyje (1) vietoj „Google“ įrašykite, kas jį atsiuntė: įmonės, įstaigos ar žmogaus vardą. Tada paspauskite paieškos mygtuką (2).'
     image:
       src: media/shared/email/email-search-phone.svg
@@ -78,10 +79,11 @@ steps:
   - title: Dabar – tikras laiškas
     kind: do
     only: [windows, mac, chromebook]
-    text: 'Kokio laiško ieškote? Paieškos laukelyje (1) vietoj „Google“ įrašykite, kas jį atsiuntė: įmonės, įstaigos ar žmogaus vardą. Paspauskite „Enter“.'
+    sensitive: true
+    text: 'Grįžkite į „Gmail“ skirtuką lango viršuje. Kokio laiško ieškote? Paieškos laukelyje (1) vietoj „Google“ įrašykite, kas jį atsiuntė: įmonės, įstaigos ar žmogaus vardą. Paspauskite Enter.'
     image:
       src: media/shared/email/email-search-computer.svg
-      alt: 'El. paštas kompiuterio naršyklėje. 1 – po adreso juosta apibrėžtas ilgas paieškos laukelis su didinamuoju stiklu.'
+      alt: 'El. paštas kompiuterio naršyklėje. 1 – po adreso eilute apibrėžtas ilgas paieškos laukelis su didinamuoju stiklu.'
     tip: Nerado? Pabandykite žodį iš laiško temos. Vis tiek nėra? Įprasta paieška nežiūri į šlamšto aplanką ir šiukšliadėžę – pažiūrėkite ir ten.
 ---
 Laiško neranda? Įprasta paieška nežiūri į šlamšto aplanką ir šiukšliadėžę – pažiūrėkite ir ten. Kitas el. paštas? Paieškos laukelis beveik visada būna viršuje – ieškokite didinamojo stiklo.

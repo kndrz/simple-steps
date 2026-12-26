@@ -2,15 +2,6 @@
 # „Išbandykite“ ekrano nėra: praktika – pats pamokos puslapis (kopija daroma čia, 2 žingsnis ją parodo).
 # Verčiant: verskite žodžius; atsakymų tvarką ir right: palikite.
 check:
-  - question: Norite parodyti DI ar artimam žmogui, ką matote telefone ar kompiuteryje. Kas greičiausia?
-    answers:
-      - text: Nufotografuoti ekraną kitu telefonu ar fotoaparatu.
-        why: Taip irgi galima, bet ilgiau, o nuotrauka būna neryški. Ekrano kopija ryški ir padaroma akimirksniu.
-      - text: Padaryti ekrano kopiją ir ją nusiųsti.
-        right: true
-        why: Kopijoje matyti tas pats, ką matote jūs. Nieko nereikia aprašinėti.
-      - text: Perrašyti viską, kas parašyta ekrane.
-        why: Tai ilgai ir lengva suklysti. Ekrano kopija parodo viską iš karto.
   - question: Padarėte ekrano kopiją telefone. Kur ją rasite?
     answers:
       - text: Niekur, ji dingsta.
@@ -20,6 +11,15 @@ check:
         why: Telefonas kopiją išsaugo kaip nuotrauką. Naujausia būna pirma.
       - text: Atsisiuntimų aplanke, tarp failų.
         why: Ten patenka failai iš interneto. Ekrano kopija laukia nuotraukose.
+  - question: Padarėte ekrano kopiją kompiuteryje. Kaip ją įdėti į pokalbį su DI?
+    answers:
+      - text: Ieškau jos tarp nuotraukų ir pridedu iš ten.
+        why: Ieškoti nereikia – kompiuteris ją jau įsiminė. Spustelėkite laukelį ir įklijuokite.
+      - text: Spustelėju laukelį ir įklijuoju (Ctrl ir V, „Mac“ – Cmd ir V).
+        right: true
+        why: Kompiuteris kopiją įsimena, kol nukopijuosite ką nors kita. Įklijuota ji atsiras laukelyje.
+      - text: Aprašau ją žodžiais, nes į pokalbį dedamas tik tekstas.
+        why: Į pokalbį su DI galima įdėti ir paveikslėlį. Įklijuokite kopiją – DI matys tą patį, ką jūs.
   - question: Paspaudėte klavišus ar mygtukus, bet nieko neįvyko. Ką darote?
     answers:
       - text: Nusprendžiu, kad mano įrenginys to nemoka.

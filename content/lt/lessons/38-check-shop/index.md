@@ -78,13 +78,12 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       DI pasakys, ar parduotuvė atrodo patikima, ir kodėl.
-    there: Ten spustelėkite laukelį, paspauskite Ctrl ir V, tada paspauskite rodyklę.
+    there: Ten spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada paspauskite rodyklę.
     prompt: |
       Ar ši parduotuvė patikima? „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas tekstas, dešiniajame jo krašte apibrėžtas apvalus mygtukas su rodykle.
-    tip: „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd.
   - title: Jūsų parduotuvė
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -119,12 +118,12 @@ steps:
     text: |
       Atidarykite parduotuvę, nuslinkite į apačią ir padarykite ekrano kopiją.
     only: [windows, mac, chromebook]
-    there: Įklijuokite kopiją (Ctrl ir V), parašykite **Ar parduotuvė tikra?** (1), spauskite rodyklę (2).
+    there: Spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, parašykite **Ar parduotuvė tikra?** (1), spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Apačioje turi būti adresas, telefonas ir kaip grąžinti prekę. „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd. Abejojate ir po to? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje.
+    tip: Apačioje turi būti adresas, telefonas ir kaip grąžinti prekę. Abejojate ir po to? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje. Prašo prisijungti? Tinka nemokama paskyra.
   - title: Paieškokite atsiliepimų
     kind: do
     open: https://www.google.com
@@ -132,7 +131,7 @@ steps:
       Paieškoje parašykite parduotuvės pavadinimą ir žodį „atsiliepimai“ (1). Žiūrėkite kitų svetainių rezultatus (2), ne pačios parduotuvės.
     image:
       src: media/shared/shop/search-reviews.svg
-      alt: 'Paieška telefone, viršuje – google.com. 1 – paieškos laukelis su dviem žodžiais. 2 – pirmojo rezultato žvaigždutės.'
+      alt: 'Paieška (piešinyje – telefone, kompiuteryje ji platesnė), viršuje – google.com. 1 – paieškos laukelis su dviem žodžiais. 2 – pirmojo rezultato žvaigždutės.'
     tip: 'Pačios parduotuvės puslapio atsiliepimai neverti pasitikėjimo: ten ji rašo, ką nori. Atsiliepimų niekur nėra? Tai irgi įspėjamasis ženklas.'
 ---
 Dvi minutės patikrinimo – ir perkate ramiai.

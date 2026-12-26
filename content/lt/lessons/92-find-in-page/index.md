@@ -8,6 +8,9 @@
 #   perkelta į apačią, kartu nusileidžia ir trys taškai (9to5google.com, 2025-06-24): tai 2 žingsnio tip.
 # - Kompiuteris („Chrome“): „Daugiau“ › „Rasti ir redaguoti“ › „Rasti...“ arba „Ctrl“ ir „F“ („Windows“,
 #   „Linux“, „ChromeOS“), „Cmd“ ir „F“ („Mac“); atitiktys paryškinamos geltonai (tas pats puslapis).
+#   „Mac“ „Safari“: rodyklės „Back“ / „Forward“ (kairėn, dešinėn) ir „Done“, ne rodyklė žemyn ir kryželis
+#   (https://support.apple.com/en-hk/guide/safari/find-text-on-a-web-page-in-safari-on-mac-ibrw289c9d99/mac; macOS neturi
+#   lietuviškos sąsajos) – 3 žingsnio tip.
 #   Klavišai rašomi kaip docs/TRANSLATING.md: „paspauskite „Ctrl“ ir „F““.
 # - „iPhone“ („Safari“): „Bakstelėkite [mygtukas „Puslapio meniu“], tada bakstelėkite [mygtuką „Dokumento
 #   paieška“]. Įveskite žodį arba frazę į paieškos lauką. Bakstelėkite [mygtuką „Kitas rezultatas“]“
@@ -139,6 +142,6 @@ steps:
     image:
       src: media/shared/findpage/find-next-computer.svg
       alt: 'Naršyklės langas su puslapiu, trys žodžiai tekste paryškinti, viršuje dešinėje – paieškos laukelis su 1/3. 1 – apibrėžta rodyklė žemyn. 2 – apibrėžtas kryželis.'
-    tip: Rodo 0/0? Tokio žodžio puslapyje nėra – patikrinkite raides arba parašykite tik žodžio pradžią. Klavišas „Enter“ irgi nuves prie kito radinio.
+    tip: Rodo 0/0? Tokio žodžio puslapyje nėra – patikrinkite raides arba parašykite tik žodžio pradžią. Klavišas „Enter“ irgi nuves prie kito radinio. „Mac“ naršyklėje „Safari“ rodyklės rodo į kairę ir dešinę, o paiešką uždaro „Done“.
 ---
 Ieškote kelių žodžių? Parašykite retesnį – pavyzdžiui, stotelės pavadinimą, ne žodį „autobusas“.

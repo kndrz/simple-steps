@@ -133,7 +133,7 @@ check:
         right: true
         why: The button opens the website in a new tab, and the lesson stays in its own tab.
       - text: It closed. I start again.
-        why: Nothing closed. The lesson is still open in its own tab. Press the tabs button to find it.
+        why: Nothing closed. The lesson is still open in its own tab. Go back to it.
       - text: The other website replaced it for good.
         why: The other website opened next to it, in a new tab. The lesson stayed.
   - question: A step is not clear, and you are stuck. What do you do?

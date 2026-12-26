@@ -35,7 +35,7 @@ steps:
       Go at your own speed. Nothing here has a timer.
     image:
       src: media/en/00-how-to-use/1.webp
-      alt: 'A screenshot of a lesson. Marked: 1, the step number and the circles; 2, the title of the step; 3, the “Back” and “Next” buttons at the bottom.'
+      alt: 'A screenshot of a lesson. Marked: 1, the step number and the circles; 2, the title of the step; 3, the “Back” and “Continue” buttons at the bottom.'
     tip: You can't break anything on this website. You can always go back.
   - title: The “Continue” and “Back” buttons
     kind: read
@@ -45,7 +45,7 @@ steps:
       Press **Continue** to go to the next step. Press **Back** to read the previous step again.
     image:
       src: media/en/00-how-to-use/2.webp
-      alt: A screenshot of a lesson. An arrow points at the yellow “Next” button at the bottom of the screen. The “Back” button next to it is circled too.
+      alt: A screenshot of a lesson. An arrow points at the yellow “Continue” button at the bottom of the screen. The “Back” button next to it is circled too.
   - title: The circles show where you are
     kind: read
     text: |
