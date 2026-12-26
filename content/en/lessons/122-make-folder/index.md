@@ -4,7 +4,7 @@ status: published
 order: 362
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "896775867abb", practice: "f190d1807df9"}
+translatedFrom: {lang: lt, source: "6c3d2c76353d", practice: "3fb31ecf4ef8"}
 title: Put your files in a folder
 summary: Downloaded documents all mixed up in one pile? Make a folder and put them in it. Next time you'll find them at once.
 minutes: 3
@@ -63,10 +63,10 @@ steps:
   - title: Move a file
     kind: do
     away: true
-    text: Point the mouse at a file, press and hold, and drag it onto the folder (1). Let go, and the file is in the folder.
+    text: Point the mouse at a file, press and hold, and drag it onto the folder (1). Let go, and the file is in the folder. No mouse? Press the touchpad down with one finger and hold it, and drag with another.
     image:
       src: media/shared/folder/folder-drag.svg
       alt: 'A files window. An arrow shows a file being dragged into a yellow folder. 1: the folder outlined.'
-    tip: Dropped the wrong file? Press Ctrl and Z together (on a Mac, Command and Z) and it goes back.
+    tip: Dropped the wrong file? Open the folder and drag it back. On Windows and a Mac, Ctrl and Z (on a Mac, Command and Z) do the same.
 ---
 No files in Downloads? Move any other file, or come back once you've downloaded something. Lesson 53 shows how to find a downloaded file.

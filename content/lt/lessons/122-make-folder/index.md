@@ -7,7 +7,8 @@
 #   „Keyboard shortcuts in Windows“, 12445).
 # - „Mac“: „Finder“; Shift + Command + N – naujas aplankas (Apple HT201236).
 # - „Chromebook“: programa „Failai“; Ctrl + E – naujas aplankas (Google answer/183101).
-# - Failą perkelti – nutempti ant aplanko pele. Klaidą atšaukia Ctrl + Z (104 pamoka).
+# - Failą perkelti – nutempti ant aplanko pele. „Windows“ ir „Mac“ klaidą atšaukia Ctrl/Command + Z; „Chromebook“
+#   „Failai“ perkėlimo atšaukimo nepatvirtinta, todėl mokome nutempti atgal.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/folder/).
 id: 122-make-folder
 status: published
@@ -72,10 +73,10 @@ steps:
   - title: Perkelkite failą
     kind: do
     away: true
-    text: Užveskite pelę ant failo, nuspauskite ir laikydami nutempkite jį ant aplanko (1). Paleiskite – failas bus aplanke.
+    text: Užveskite pelę ant failo, nuspauskite ir laikydami nutempkite jį ant aplanko (1). Paleiskite – failas bus aplanke. Be pelės? Kilimėlį nuspauskite vienu pirštu ir laikykite, o kitu pirštu tempkite.
     image:
       src: media/shared/folder/folder-drag.svg
       alt: 'Failų langas. Rodyklė rodo, kaip failas tempiamas į geltoną aplanką. 1 – apibrėžtas aplankas.'
-    tip: Įmetėte ne tą failą? Kartu paspauskite „Ctrl“ ir „Z“ („Mac“ – „Command“ ir „Z“) – jis grįš atgal.
+    tip: Įmetėte ne tą failą? Atidarykite aplanką ir nutempkite jį atgal. „Windows“ ir „Mac“ tą patį padaro „Ctrl“ ir „Z“ („Mac“ – „Command“ ir „Z“).
 ---
 Atsisiuntimuose nėra failų? Perkelkite bet kurį kitą – arba grįžkite, kai ką nors atsisiųsite. Kaip rasti atsisiųstą failą, rodo 53 pamoka.

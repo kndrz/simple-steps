@@ -12,12 +12,12 @@ check:
         why: The desktop fills up fast. A folder is better.
   - question: You dragged a file into the wrong folder. What do you do?
     answers:
-      - text: I undo and drag it again.
+      - text: I open that folder and drag the file where it belongs.
         right: true
-        why: Ctrl and Z bring the file back.
+        why: You can drag it back out the same way you dragged it in.
       - text: I delete the file and download it again.
-        why: No need. Undo, or move it to the other folder.
-      - text: I leave it, it's somewhere anyway.
+        why: No need. Drag it to the other folder.
+      - text: I leave it, it's somewhere on the computer anyway.
         why: Then you won't find it. Move it where it belongs.
   - question: You moved a photo into a folder. Where is it now?
     answers:

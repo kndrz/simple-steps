@@ -12,12 +12,12 @@ check:
         why: Darbalaukis greitai prisipildo. Geriau aplankas.
   - question: Nutempėte failą ne į tą aplanką. Ką darote?
     answers:
-      - text: Atšaukiu ir tempiu dar kartą.
+      - text: Atidarau tą aplanką ir nutempiu failą, kur reikia.
         right: true
-        why: „Ctrl“ ir „Z“ grąžins failą atgal.
+        why: Tempti galima ir atgal – taip pat, kaip įmetėte.
       - text: Ištrinu failą ir atsisiunčiu iš naujo.
-        why: Nereikia. Atšaukite arba perkelkite į kitą aplanką.
-      - text: Palieku – vis tiek kažkur jis yra.
+        why: Nereikia. Nutempkite jį į kitą aplanką.
+      - text: Palieku – vis tiek kažkur kompiuteryje jis yra.
         why: Tada jo neberasite. Perkelkite, kur reikia.
   - question: Perkėlėte nuotrauką į aplanką. Kur ji dabar?
     answers:
