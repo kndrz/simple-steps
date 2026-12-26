@@ -10,7 +10,7 @@ check:
         why: No. It’s a scam; the link leads to a fake page.
       - text: I delete the message.
         right: true
-        why: Yes. You see any refund on the filing site, and the money reaches your bank account without any links.
+        why: Yes. You see any refund on the filing site; the money goes to the bank account on your return.
       - text: I reply and ask if it’s real.
         why: Don’t reply. Open the filing site yourself and look.
   - question: A box shows a smaller pension than you really get. What do you do?

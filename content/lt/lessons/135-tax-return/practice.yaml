@@ -10,7 +10,7 @@ check:
         why: Ne. Tai sukčių triukas – nuoroda veda į netikrą puslapį.
       - text: Ištrinu žinutę.
         right: true
-        why: Taip. Permoką matysite deklaravimo svetainėje, o pinigai ateina į banko sąskaitą be jokių nuorodų.
+        why: Taip. Permoką matysite deklaravimo svetainėje, o pinigai ateina į deklaracijoje įrašytą banko sąskaitą – be jokių nuorodų.
       - text: Atsakau, ar tai tiesa.
         why: Neatsakykite. Patys atsidarykite deklaravimo svetainę ir pažiūrėkite.
   - question: Langelyje įrašyta pensija mažesnė, nei gaunate iš tikrųjų. Ką darote?

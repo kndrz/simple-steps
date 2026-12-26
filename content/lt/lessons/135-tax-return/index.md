@@ -30,6 +30,7 @@ platforms: [windows, mac, chromebook]
 # Vienos šalies faktai: kitos šalies svetainė šias vietas perrašo (docs/LESSONS.md#country-facts).
 country:
   short 1: šalies deklaravimo svetainės adresas ir prisijungimas
+  step 1 open: šalies deklaravimo svetainė
   short 2: kaip svetainėje vadinasi formos pildymas
   short 4: kaip vadinasi pateikimo mygtukas
   step 1 tip: šalies deklaravimo svetainė ir prisijungimo būdai
@@ -38,25 +39,27 @@ country:
   step 4 tip: kaip vadinasi peržiūros mygtukas, iki kada primokėti ir kada grąžinama permoka
   step 5 tip: kaip vadinasi pateikimo mygtukas ir kur rasti pateiktas deklaracijas
 short:
-  - Atidarykite [deklaravimas.vmi.lt](https://deklaravimas.vmi.lt) ir prisijunkite kaip į banką.
+  - Paspauskite **Atidaryti deklaravimas.vmi.lt** ir prisijunkite kaip į banką.
   - Meniu „Deklaravimas“ paspauskite „Pildyti formą“.
   - Palyginkite įrašytas pajamas su savo žiniomis.
   - Viskas teisinga? Spauskite „Pateikti deklaraciją“.
+open: {url: https://deklaravimas.vmi.lt, label: deklaravimas.vmi.lt}
 steps:
   - title: Prisijunkite
     kind: do
-    away: true
+    open: {url: https://deklaravimas.vmi.lt, label: deklaravimas.vmi.lt, name: deklaravimas.vmi.lt}
     sensitive: true
-    text: Atidarykite deklaravimo svetainę ir pasirinkite prisijungimą telefonu (1). Sutikrinkite kodą (2) ir patvirtinkite.
+    text: Paspauskite **Atidaryti deklaravimas.vmi.lt**, tada „Prisijungti“. Pasirinkite prisijungimą telefonu (1). Sutikrinkite kodą (2) ir patvirtinkite.
     image:
       src: media/shared/services/login-choose.svg
       alt: 'Du puslapiai. Kairiajame – trys prisijungimo būdai; vidurinis, su telefonu, apibrėžtas ir pažymėtas 1. Dešiniajame apibrėžtas kodas 4827, pažymėtas 2.'
-    tip: Svetainė – deklaravimas.vmi.lt. Prisijungiama per banką, „Smart-ID“ ar mobiliuoju parašu, kaip į banką (29 pamoka).
+      unmarked: {Atidaryti deklaravimas.vmi.lt: earlier}
+    tip: Prisijungiama per elektroninius valdžios vartus, banką ar mobiliuoju parašu (29 pamoka). Pirmą kartą svetainė paprašys sutikti su taisyklėmis – sutikite.
   - title: Atidarykite deklaraciją
     kind: do
     away: true
     sensitive: true
-    text: Viršuje atidarykite deklaravimo meniu (1). Paspauskite pirmąją eilutę – formos pildymą (2).
+    text: Viršuje atidarykite deklaravimo meniu (1). Paspauskite pirmąją eilutę – formos pildymą (2). Tada pasirinkite metinę pajamų deklaraciją.
     image:
       src: media/shared/tax/tax-menu.svg
       alt: 'Svetainė naršyklėje. 1 – viršuje apibrėžtas antrasis meniu punktas su rodykle žemyn. 2 – po juo atsidariusiame sąraše apibrėžta pirmoji eilutė.'
@@ -65,7 +68,7 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Langeliuose jau įrašytos jūsų pajamos (1). Palyginkite su savo žiniomis ar lapeliais. Ko trūksta, pavyzdžiui, nuomos pajamų, įrašykite. Už deklaraciją atsakote jūs.
+    text: Langeliuose jau įrašytos jūsų pajamos (1). Palyginkite jas su savo lapeliais. Ko trūksta, įrašykite arba paklauskite mokesčių inspekcijos. Patikrinkite ir banko sąskaitą – į ją grąžinama permoka.
     image:
       src: media/shared/tax/tax-check.svg
       alt: 'Forma naršyklėje su trimis langeliais, juose skaičiai. 1 – apibrėžtas pirmasis langelis su 8 400,00. Šalia – popieriaus lapas su tuo pačiu skaičiumi.'
@@ -74,16 +77,16 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Paspauskite peržiūros mygtuką. Svetainė parodo sumą (1) ir ar jums ją grąžins, ar reikia primokėti.
+    text: Paspauskite peržiūros mygtuką. Svetainė parodo sumą (1). Užrašas prie jos pasako, ar ją grąžins, ar reikia primokėti.
     image:
       src: media/shared/tax/tax-result.svg
       alt: 'Santrauka naršyklėje. 1 – apibrėžta didelė suma 145,00. Dešinėje – rodyklė žemyn, apačioje – tamsus ir šviesus mygtukai.'
-    tip: VMI vedlyje – „Peržiūrėti deklaraciją“. Primokėti reikia iki gegužės pradžios. Laiku deklaravusiems permoka grąžinama iki liepos 31 d.
+    tip: VMI vedlyje – „Peržiūrėti deklaraciją“. Primokėti reikia iki gegužės pradžios (tiksli data – VMI svetainėje). Laiku deklaravusiems permoka grąžinama iki liepos 31 d.
   - title: Pateikite
     kind: do
     away: true
     sensitive: true
-    text: Kai viskas teisinga, paspauskite tamsų mygtuką (1). Žalia varnelė (2) reiškia, kad deklaraciją priėmė.
+    text: Kai viskas teisinga, paspauskite pateikimo mygtuką (1). Žalia varnelė (2) reiškia, kad deklaraciją priėmė.
     image:
       src: media/shared/tax/tax-submit.svg
       alt: 'Du puslapiai. Kairiajame apačioje apibrėžtas tamsus mygtukas, pažymėtas 1. Dešiniajame – žalia varnelė, pažymėta 2, po ja mygtukas su rodykle žemyn.'
