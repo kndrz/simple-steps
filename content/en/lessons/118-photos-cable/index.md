@@ -4,7 +4,7 @@ status: published
 order: 358
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "d422e5676449", practice: "c9171bc2ac3b"}
+translatedFrom: {lang: lt, source: "b16e9d019f21", practice: "c9171bc2ac3b"}
 unverified: "The phone's questions and the Windows Photos buttons are described from the English help; no one has seen the Lithuanian words on a real screen"
 title: Photos from your phone to a computer with a cable
 summary: Want to print your photos or look at them on a big screen? Copy them to the computer with a cable.
@@ -56,12 +56,11 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Open **Photos**. On the left, choose your phone (1). At the top, press **Import All New Items** (2).
+    text: Open the Photos app. On the left, choose your phone (1). At the top, press **Import All New Items** (2).
     image:
       src: media/shared/photocable/import-mac.svg
       alt: 'The Photos app window. 1: the row with a phone sign in the sidebar, outlined. 2: the blue button at the top right, outlined.'
       marked: [Import All New Items]
-      unmarked: {Photos: device}
     tip: Android phone not there? On the phone, choose photo transfer, not file transfer. Only want a few photos? Select them and press **Import Selected**.
 ---
 The photos stay on the phone: copying doesn't delete them. Rather not use cables? A backup in the cloud is lesson 36.

@@ -69,12 +69,11 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Atidarykite nuotraukų programą (**Photos**). Kairėje pasirinkite savo telefoną (1). Viršuje paspauskite **Import All New Items** (2).
+    text: Atidarykite programą „Photos“. Kairėje pasirinkite savo telefoną (1). Viršuje paspauskite **Import All New Items** (2).
     image:
       src: media/shared/photocable/import-mac.svg
       alt: 'Nuotraukų programos langas. 1 – kairėje juostoje apibrėžta eilutė su telefono ženklu. 2 – viršuje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Import All New Items]
-      unmarked: {Photos: device}
     tip: „Android“ telefono čia nėra? Telefone pasirinkite nuotraukų perkėlimą, ne failų. Norite tik kelių nuotraukų? Pažymėkite jas ir paspauskite **Import Selected**.
 ---
 Nuotraukos telefone liks – kopijuojant jos neištrinamos. Nenorite laidų? Atsarginė kopija debesyje – 36 pamoka.
