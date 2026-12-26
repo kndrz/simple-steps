@@ -530,6 +530,11 @@ task in that tab. The site's line ends
 with a link, "Tab gone? Open Google again" (`wayBack.site.reopen`): the Open key's address once
 more, in a new tab, for the learner whose tab Back closed (on the shortest phones, 568px, it
 follows the step's text, so the picture keeps its room).
+So a step done in that tab never says `away: none` (paper, this page or its example): with it the
+step gets no site's line and no way back to the tab. After an Open key with `there:` (the learner
+works in the site) `lessons:check` stops it (rule `come-back`; lessons 51 and 114 had it). An Open
+key without `there:` may send the learner back here (lesson 103 closes the site and presses the
+keys on this page), so its next steps may keep `away: none`.
 Under the text, **Show me how to switch tabs** opens lesson 0's drawing of both ways on the
 learner's device over the step (`wayBack.how.<device>.<n>`, numbered like the drawing): the
 lesson's address stays. The page's tab is named after the site and the step first ("Ir aš moku ·
