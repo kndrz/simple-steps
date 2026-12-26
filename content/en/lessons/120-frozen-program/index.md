@@ -4,7 +4,7 @@ status: published
 order: 360
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "6e5af1163bca", practice: "70d1d0db4b50"}
+translatedFrom: {lang: lt, source: "808884fa6587", practice: "70d1d0db4b50"}
 unverified: "The Windows and Chromebook Task Manager buttons are described from the English help; no one has seen the Lithuanian words on a real screen"
 title: A program froze? Close it
 summary: A window stopped responding and won't close? Close just that program. No need to turn the computer off.
