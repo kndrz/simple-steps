@@ -33,7 +33,7 @@ short:
 steps:
   - title: Kada to reikia
     kind: read
-    text: Baterija senka, o telefono dar reikės – paskambinti ar rasti kelią. Tausojimo režimas prailgina jo veikimą.
+    text: Telefonas senka, o jo dar reikės, kad paskambintumėte ar rastumėte kelią. Tausojimo režimas prailgina jo veikimą.
     example:
       call:
         - them: Paskambinkite, kai atvažiuosite į stotį. Pasitiksiu.

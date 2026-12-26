@@ -32,7 +32,7 @@ steps:
   - title: Paskambinkite
     kind: do
     away: true
-    text: Atidarykite programėlę „Telefonas“ (ragelio ženklas) ir joje skiltį „Adresatai“. Paspauskite žmogų (1), tada ragelį (2).
+    text: Atidarykite programėlę „Telefonas“ (ragelio ženklas) ir adresatus. Paspauskite žmogų (1), tada ragelį (2).
     image:
       src: media/shared/call/call-dial.svg
       alt: 'Du telefonai. 1 – adresatų sąraše apibrėžtas vienas žmogus. 2 – jo puslapyje apibrėžtas apvalus ragelis.'

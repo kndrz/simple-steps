@@ -23,7 +23,7 @@
 # Translating: translate ChatGPT's answers in step 1 as they are, or ask once in your language, signed out.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "cf9234bb3880", practice: "dee64259dc3a"}
+translatedFrom: {lang: lt, source: "2819c8513b44", practice: "dee64259dc3a"}
 order: 6
 group: life
 reviewed: 2026-12-24
@@ -76,30 +76,16 @@ steps:
             For example, if you were 10 days late, the late fees would come to about **0.04**.
   - title: Show AI your own sheet
     kind: do
-    only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Take a photo of the sheet you do not understand. You don't need a ChatGPT account.
     prompt: Explain this in simple words. What do I have to do, and by when?
-    there: There, press **+** (1), **Photos** (2), choose the photo of the sheet, paste the question, then press the arrow.
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo of the sheet, paste the question, then press the arrow.
     image:
-      src: media/shared/chatgpt/phone-plus-android.svg
-      alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
-      marked: [+, Photos]
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos**.
-  - title: Show AI your own sheet
-    kind: do
-    only: [iphone]
-    open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      Take a photo of the sheet you do not understand. You don't need a ChatGPT account.
-    prompt: Explain this in simple words. What do I have to do, and by when?
-    there: There, press **+** (1), **Photo Library** (2), choose the photo of the sheet, paste the question, then press the arrow.
-    image:
-      src: media/shared/chatgpt/phone-plus-iphone.svg
-      alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
-      marked: [+, Photo Library]
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Take Photo** instead of **Photo Library**.
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
+      marked: [+, Photos, Photo Library]
+    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (on an iPhone, **Take Photo**).
   - title: Ask more
     kind: do
     text: |

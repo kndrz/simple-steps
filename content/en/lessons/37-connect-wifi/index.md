@@ -18,7 +18,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/wifi/).
 id: 37-connect-wifi
 status: published
-translatedFrom: {lang: lt, source: "f456b8b6a001", practice: "296ac92a4ca1"}
+translatedFrom: {lang: lt, source: "134a104c7419", practice: "296ac92a4ca1"}
 order: 105
 group: device
 reviewed: 2026-12-24

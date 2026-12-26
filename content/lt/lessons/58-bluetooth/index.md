@@ -44,7 +44,7 @@ steps:
   - title: Įjunkite susiejimą ausinėse
     kind: do
     away: none
-    text: Įdėkite ausines į dėklą ir atidarykite dangtelį prie telefono. Telefone iššoko langas su ausinių paveikslėliu? Paspauskite jame mygtuką ir spauskite **Toliau**, kol pateksite į paskutinį žingsnį. Neiššoko? Palaikykite dėklo mygtuką (1), kol lemputė (2) ims mirksėti.
+    text: Įdėkite ausines į dėklą ir atidarykite dangtelį prie telefono. Telefone iššoko langas su ausinių paveikslėliu? Paspauskite jame mygtuką ir eikite į paskutinį žingsnį. Neiššoko? Palaikykite dėklo mygtuką (1), kol lemputė (2) ims mirksėti.
     image:
       src: media/shared/bluetooth/earbuds-case.svg
       alt: 'Atidarytas ausinių dėklas su dviem ausinėmis. 1 – apačioje apibrėžtas mygtukas. 2 – priekyje apibrėžta mirksinti lemputė.'

@@ -107,7 +107,7 @@ steps:
     text: |
       Raskite ekraną, kur įstrigote, ir padarykite jo kopiją.
     prompt: Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį.
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir pasirinkite kopiją. Įklijuokite klausimą, prirašykite savo žodžių ir spauskite rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir pasirinkite kopiją. Parašykite, ko norite, įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
@@ -120,7 +120,7 @@ steps:
     text: |
       Raskite ekraną, kur įstrigote, ir padarykite jo kopiją.
     prompt: Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį.
-    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2) ir kopiją. Įklijuokite klausimą, prirašykite savo žodžių ir spauskite rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite kopiją. Parašykite, ko norite, įklijuokite klausimą ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'

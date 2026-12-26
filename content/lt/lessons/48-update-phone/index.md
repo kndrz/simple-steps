@@ -72,6 +72,6 @@ steps:
       alt: 'Telefone – naujinio puslapis su apskritos rodyklės ženklu ir aprašymu. Apačioje – tamsus mygtukas. Dešinėje jis padidintas ir apibrėžtas (1).'
       marked: [mygtuką]
     tip: Rašo, kad naujausia versija jau įdiegta? Viskas gerai, spauskite **Toliau**.
-    warning: Kol diegiama, telefono neišjunkite ir neatjunkite kroviklio.
+    warning: Kol diegiama, telefono neišjunkite ir neatjunkite.
 ---
 Telefonas dažnai pasiūlo atnaujinti pats. Sutikite – geriausia vakare, prie kroviklio.

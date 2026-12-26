@@ -127,7 +127,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Palaukite, kol programėlė įsidiegs. Vietoje vieno mygtuko atsiras du. Spauskite dešinįjį, „Atidaryti“ (ne „Pašalinti“) – programėlė atsidarys.
+    text: Palaukite, kol programėlė įsidiegs. Vietoje vieno mygtuko atsiras du. Spauskite dešinįjį, ne „Pašalinti“ – programėlė atsidarys.
     image:
       src: media/shared/apps/open-android.svg
       alt: 'Tas pats puslapis, kai programėlė įdiegta. Dešinėje padidinta: vietoje vieno mygtuko – du, apibrėžtas dešinysis, tamsus.'

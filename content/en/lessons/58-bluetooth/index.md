@@ -11,7 +11,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/bluetooth/*.svg).
 id: 58-bluetooth
 status: published
-translatedFrom: {lang: lt, source: "05b66d3cadee", practice: "a748b74773da"}
+translatedFrom: {lang: lt, source: "17239817acd2", practice: "a748b74773da"}
 unverified: the phone menu names come from help pages, not from a real screen
 order: 280
 group: device
@@ -40,7 +40,7 @@ steps:
   - title: Turn on pairing on the headphones
     kind: do
     away: none
-    text: Put the headphones in the case and open the lid next to the phone. A window with the headphones popped up? Press its button, then press **Continue** until you reach the last step. If not, hold the case’s button (1) until the light (2) blinks.
+    text: Put the headphones in the case and open the lid next to the phone. A window with the headphones popped up? Press its button and go to the last step. If not, hold the case’s button (1) until the light (2) blinks.
     image:
       src: media/shared/bluetooth/earbuds-case.svg
       alt: 'An open headphone case with two earbuds. 1: the button at the bottom, circled. 2: the blinking light at the front, circled.'

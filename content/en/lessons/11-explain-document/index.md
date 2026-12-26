@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "5fa801e96b05", practice: "af6b32e6431a"}
+translatedFrom: {lang: lt, source: "ff5e1c71c2b3", practice: "af6b32e6431a"}
 countryChecked: [step 3 tip]
 order: 11
 group: work
@@ -103,29 +103,16 @@ steps:
     tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then press Ctrl and V (on a Mac, Cmd and V).'
   - title: Show your own contract
     kind: do
-    only: [android]
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Take a photo of every page of the contract. Then find each clause AI names on the paper.
     prompt: What should I look out for before I sign? Give the numbers of the clauses.
-    there: There, press **+** (1), then **Photos** (2). Paste the question and press the arrow.
+    there: There, press **+** (1), then **Photos** (2), or on an iPhone **Photo Library** (3). Paste the question and press the arrow.
     image:
-      src: media/shared/chatgpt/phone-plus-android.svg
-      alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
-      marked: [+, Photos]
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
-  - title: Show your own contract
-    kind: do
-    only: [iphone]
-    open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      Take a photo of every page of the contract. Then find each clause AI names on the paper.
-    prompt: What should I look out for before I sign? Give the numbers of the clauses.
-    there: There, press **+** (1), then **Photo Library** (2). Paste the question and press the arrow.
-    image:
-      src: media/shared/chatgpt/phone-plus-iphone.svg
-      alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
-      marked: [+, Photo Library]
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
+      marked: [+, Photos, Photo Library]
     tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
   - title: Show your own contract
     kind: do

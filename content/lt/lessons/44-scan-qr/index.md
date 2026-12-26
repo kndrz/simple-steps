@@ -57,7 +57,7 @@ steps:
     kind: do
     away: true
     text: |
-      Vėl nukreipkite kamerą į kodą. Adresas nuorodoje (1) panašus į tos vietos pavadinimą? Paspauskite nuorodą. Ilgas ar keistas? Nespauskite.
+      Vėl nukreipkite kamerą į kodą. Adresas nuorodoje (1) panašus į vietos pavadinimą? Paspauskite nuorodą. Ilgas ar keistas? Nespauskite.
     image:
       src: media/shared/qr/qr-link.svg
       alt: 'Telefono kamera rodo QR kodą, po juo – nuoroda su gaublio ženklu ir adresu example.com. Dešinėje nuoroda padidinta ir apibrėžta (1).'

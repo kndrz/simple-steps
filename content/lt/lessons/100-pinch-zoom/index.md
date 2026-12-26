@@ -62,7 +62,7 @@ steps:
   - title: Dabar – jūsų nuotrauka
     kind: do
     away: true
-    text: Atidarykite nuotraukų programėlę ir vieną nuotrauką. Praskėskite du pirštus (1) – nuotrauka padidės. Suglauskite juos (2) – nuotrauka vėl sumažės.
+    text: Atidarykite nuotraukų programėlę ir vieną nuotrauką. Praskėskite du pirštus (1) – nuotrauka padidės. Suglauskite juos (2) – grįš.
     image:
       src: media/shared/pinch/pinch-photo.svg
       alt: 'Du telefonai su kalnų nuotrauka. 1 – apibrėžti du pirštai, rodyklės rodo juos tolstant. 2 – kitame ekrane nuotrauka didesnė, apibrėžti du pirštai, rodyklės rodo juos artėjant.'

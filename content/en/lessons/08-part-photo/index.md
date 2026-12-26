@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: "26898b96589a", practice: "7a3703efae2f"}
+translatedFrom: {lang: lt, source: "18689650684b", practice: "7a3703efae2f"}
 order: 8
 group: work
 reviewed: 2026-12-24
@@ -74,29 +74,15 @@ steps:
             If E20 stays, you need a technician.
   - title: Ask about your machine
     kind: do
-    only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Take a close photo of the error code or the label. Never repair gas or electrics yourself.
     prompt: What is this and what does it mean? What can I check myself?
-    there: There, press **+** (1), **Photos** (2), choose the photo, paste the question, add the brand, then press the arrow.
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo, paste the question, add the brand, then press the arrow.
     image:
-      src: media/shared/chatgpt/phone-plus-android.svg
-      alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
-      marked: [+, Photos]
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos**.
-  - title: Ask about your machine
-    kind: do
-    only: [iphone]
-    open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      Take a close photo of the error code or the label. Never repair gas or electrics yourself.
-    prompt: What is this and what does it mean? What can I check myself?
-    there: There, press **+** (1), **Photo Library** (2), choose the photo, paste the question, add the brand, then press the arrow.
-    image:
-      src: media/shared/chatgpt/phone-plus-iphone.svg
-      alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
-      marked: [+, Photo Library]
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Take Photo** instead of **Photo Library**.
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
+      marked: [+, Photos, Photo Library]
+    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (on an iPhone, **Take Photo**).
 ---
 A photo says more than a description. AI looks at it and answers in plain words.

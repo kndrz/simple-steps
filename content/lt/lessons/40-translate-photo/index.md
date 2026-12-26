@@ -51,7 +51,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nusiųskite etiketės tekstą „ChatGPT“ ir palyginkite atsakymą su 1 žingsniu.
+      Nusiųskite etiketę „ChatGPT“ ir palyginkite su 1 žingsniu.
     there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
@@ -66,7 +66,7 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite užrašą svetima kalba ir nusiųskite „ChatGPT“. Jame yra asmens kodas? Pirma jį uždenkite.
+      Uždenkite asmens kodą, nufotografuokite užrašą ir nusiųskite „ChatGPT“.
     there: Ten įklijuokite klausimą, spauskite **+** (1), **Nuotraukos** (2), nuotrauką ir rodyklę.
     prompt: Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
     image:
@@ -79,7 +79,7 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite užrašą svetima kalba ir nusiųskite „ChatGPT“. Jame yra asmens kodas? Pirma jį uždenkite.
+      Uždenkite asmens kodą, nufotografuokite užrašą ir nusiųskite „ChatGPT“.
     there: Ten įklijuokite klausimą, spauskite **+** (1), **Nuotraukų biblioteka** (2), nuotrauką ir rodyklę.
     prompt: Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
     image:

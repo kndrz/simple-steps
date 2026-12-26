@@ -41,7 +41,7 @@ short:
 steps:
   - title: Kaip tai veikia
     kind: read
-    text: Užrakintame ekrane yra mygtukas „Pagalba“ arba „Pagalbos skambutis“ (1). Jį paspaudęs bet kas pamatys jūsų artimąjį (2) ir galės jam paskambinti – be jūsų kodo. Kodas lieka paslaptis.
+    text: Užrakintame ekrane yra mygtukas „Pagalba“ (1). Jį paspaudęs bet kas pamatys jūsų artimąjį (2) ir galės jam paskambinti – be jūsų kodo. Kodas lieka paslaptis.
     image:
       src: media/shared/emergency/lock-emergency.svg
       alt: 'Du telefonai. Kairėje užrakintas ekranas su klaviatūra kodui, 1 – apačioje apibrėžtas mygtukas. Dešinėje pagalbos informacija, 2 – viršuje apibrėžta eilutė su žmogaus ženklu ir širdele.'

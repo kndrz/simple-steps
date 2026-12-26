@@ -33,7 +33,7 @@ short:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Gavote tokį prašymą? Įvykdysite jį per kelias minutes. Pirmą laišką išbandysite sau, tada nusiųsite tikrą.
+    text: Tokį prašymą įvykdysite per kelias minutes. Pirmą laišką išbandysite sau, tada nusiųsite tikrą.
     example:
       got:
         from: Buhalterė Rasa
