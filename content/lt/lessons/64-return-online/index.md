@@ -65,6 +65,7 @@ steps:
   - title: Išsiųskite prekę
     kind: do
     away: none
+    sensitive: true
     text: |
       Supakuokite prekę. Lipduką atsispausdinkite ir priklijuokite (1). Spausdintuvo nėra? Dažnai užtenka kodo iš laiško. Nuneškite siuntą į paštomatą ar paštą – kodą įveskite paštomato ekrane arba parodykite darbuotojui. Pasilikite kvitą.
     image:

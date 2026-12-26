@@ -4,7 +4,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { builtPages, config, finishGuide, goOnFrom, guideStepsToDo, root, t } from './helpers';
+import { builtPages, config, finishGuide, goOnFrom, guideStepsToDo, root, t, tIn } from './helpers';
 
 const lesson = `lessons/00-how-to-use/`;
 const key = `${config.siteId}:progress:v1`;
@@ -570,3 +570,60 @@ test('a finished lesson that asks the device first says "Done" above the questio
   await page.goto('lessons/');
   await expect(page.locator(`[data-lesson-id="${id}"] [data-done]`)).toBeVisible();
 });
+
+/**
+ * Every other language end to end, the way a learner goes (the tests above use the default's strings
+ * only): the guide lesson through the device question, each step with its main key, its questions,
+ * the end page; My progress; the card's link on another device; "Delete my progress". The words on
+ * each page are that language's (2026-12-25 sweep: English had no test of its progress pages).
+ */
+for (const code of config.locales.filter((l) => l !== config.defaultLocale)) {
+  const tl = tIn(code);
+  const pre = `${code}/`;
+  test(`${code}: the guide lesson to its end, My progress, the card on another device, Delete`, async ({ page, browser }, info) => {
+    test.skip(!builtPages().includes(`${pre}${lesson}`), `no guide lesson in ${code}`);
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(`${pre}${lesson}`);
+    // The device question: the first device the page offers; then the Start key.
+    await page.locator('[data-device-choices] li a').first().click();
+    await page.locator('a[data-go]').first().click();
+    for (let n = 0; n < 30 && !new URL(page.url()).pathname.endsWith('/done/'); n++) {
+      const asks = page.locator('[data-device-question] a');
+      const finish = page.getByRole('link', { name: tl('check.finish'), exact: true });
+      if (await finish.count()) await Promise.all([page.waitForURL(/\/done\/$/), finish.click()]);
+      else if (await asks.count()) {
+        const from = page.url();
+        await Promise.all([page.waitForURL((u) => u.href !== from), asks.first().click()]);
+      } else await goOnFrom(page);
+    }
+    await expect(page).toHaveURL(new RegExp(`${root}${pre}${lesson}(?:[^/]+/)?done/$`));
+
+    await page.goto(`${pre}progress/`);
+    const row = page.locator('[data-lesson-id="00-how-to-use"]');
+    await expect(row).toHaveAttribute('data-state', 'done');
+    await expect(row.locator('[data-state-text]')).toHaveText(tl('progress.done'));
+
+    await page.getByRole('link', { name: tl('progress.print') }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(tl('card.title'));
+    await expect(page.locator('[data-card]')).toHaveAttribute('data-restore', new RegExp(`${config.basePath}${pre}restore/#p=`));
+    const link = (await page.locator('[data-card]').getAttribute('data-restore'))!;
+    const other = await browser.newContext(info.project.use);
+    const phone = await other.newPage();
+    await phone.goto(`${pre}restore/#p=${link.split('#p=')[1]}`);
+    await expect(phone.getByRole('heading', { name: tl('restore.askQr') })).toBeFocused();
+    await phone.getByRole('button', { name: tl('restore.askYes') }).click();
+    await expect(phone.getByRole('status')).toHaveText(tl('restore.fromQr'));
+    await phone.goto(`${pre}progress/`);
+    await expect(phone.locator('[data-lesson-id="00-how-to-use"]')).toHaveAttribute('data-state', 'done');
+    await other.close();
+
+    await page.goto(`${pre}progress/`);
+    await page.getByRole('button', { name: tl('progress.deleteDevice') }).click();
+    await page.getByRole('button', { name: tl('progress.deleteDeviceYes') }).click();
+    await expect(page.getByRole('status')).toHaveText(tl('progress.deletedDevice'));
+    expect(await deviceProgress(page)).toEqual({});
+    await expect(row).toHaveAttribute('data-state', 'new');
+    expect(errors).toEqual([]);
+  });
+}

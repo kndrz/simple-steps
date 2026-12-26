@@ -80,6 +80,7 @@ steps:
   - title: Pradėkite kurti paskyrą
     kind: do
     open: {url: https://gmail.com, name: Gmail}
+    sensitive: true
     text: |
       Naują adresą sukursite „Gmail“ puslapyje. „Google“ paklaus vardo, gimimo datos ir lyties.
     there: Ten spauskite **Sukurti paskyrą** (1), **Asmeniniais tikslais**, o po kiekvieno puslapio – **Kitas**.
@@ -106,6 +107,7 @@ steps:
   - title: SMS kodas ir sutikimas
     kind: do
     away: notice
+    sensitive: true
     text: |
       Jei „Google“ paprašys, įrašykite telefono numerį, tada kodą iš SMS. Kai paprašys atsarginio el. pašto, spauskite **Praleisti** (1). Taisyklių gale spauskite **Sutinku** (2). Atsivers jūsų pašto dėžutė.
     warning: Kodo niekam nesakykite.
