@@ -64,6 +64,11 @@ export function remembered(mine: MyDevices, choices: readonly string[], reading?
   return fits[0];
 }
 
+/** Break ties only among paths compatible with the steps this learner saw. */
+export function devicePreference(mine: MyDevices, reading = browserDevice(navigator.userAgent, navigator.maxTouchPoints)) {
+  return (choices: readonly string[]) => remembered(mine, choices, reading);
+}
+
 /**
  * What a learner's progress from before this question was kept already says (decision 011): for
  * each kind, the device of the lesson they changed last whose steps tell the device (deviceFor:

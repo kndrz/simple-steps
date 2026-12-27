@@ -158,7 +158,8 @@ const lists = [
   <PageData id="page-strings" data={stringsFor(lang, ['progress', 'save'])} />
 </Base>
 <script>
-  import { clientSettings, deleteProgress, onProgressChange, progressStore, syncAdapter } from '../../lib/progress';
+  import { clientSettings, deleteProgress, myDevices, onProgressChange, progressStore, syncAdapter } from '../../lib/progress';
+  import { devicePreference } from '../../lib/progress/my-device';
   import { parseVariants } from '../../lib/progress/devices';
   import { continueHref, countLine, type LessonState, lessonToContinue, lessonView, parseTicks, progressGroups } from '../../lib/progress/state';
   import type { LessonProgress } from '../../lib/progress/types';
@@ -187,13 +188,14 @@ const lists = [
    * "Continue where you stopped" on top: the lesson changed last, on the learner's device (as home);
    * reached the end with a task skipped, it leads to that task.
    */
-  function offerContinue(rows: { id: string; state: LessonState; el: HTMLElement }[], lessons: Record<string, LessonProgress>) {
+  type Row = { id: string; state: LessonState; el: HTMLElement; lv: ReturnType<typeof lessonView> };
+  function offerContinue(rows: Row[], lessons: Record<string, LessonProgress>) {
     const box = $('[data-continue]');
-    const li = lessonToContinue(rows, lessons)?.el;
-    box.hidden = !li;
-    if (!li) return;
+    const row = lessonToContinue(rows, lessons);
+    box.hidden = !row;
+    if (!row) return;
+    const { el: li, lv } = row;
     const link = $<HTMLAnchorElement>('a', li);
-    const lv = lessonView(lessons[li.dataset.lessonId!], factsOf(li));
     const { view } = lv;
     $<HTMLAnchorElement>('[data-continue-link]', box).href = continueHref(link.getAttribute('href') ?? '', lv);
     // Only the questions left: the key says so ("Answer the questions"), as the cover and the lists do.
@@ -209,13 +211,15 @@ const lists = [
     let done = 0;
     let questions = 0;
     let updated = 0;
-    const rows: { id: string; state: LessonState; el: HTMLElement }[] = [];
+    const prefer = devicePreference(myDevices().get(progressStore().activeProfile().id));
+    const rows: Row[] = [];
     for (const li of items) {
       const p = progress.lessons[li.dataset.lessonId!];
       const text = $('[data-state-text]', li);
       const count = $('[data-count-text]', li);
-      const { status, view } = lessonView(p, factsOf(li));
-      rows.push({ id: li.dataset.lessonId!, state: status.state, el: li });
+      const lv = lessonView(p, factsOf(li), undefined, prefer);
+      const { status, view } = lv;
+      rows.push({ id: li.dataset.lessonId!, state: status.state, el: li, lv });
       li.dataset.state = status.state === 'finished' ? 'done' : status.state;
       text.textContent = {
         finished: s.progress.done,

@@ -27,7 +27,8 @@ import {
   viewHref,
 } from '../../src/lib/progress/devices';
 import { LocalProgressStore } from '../../src/lib/progress/local';
-import { lessonView } from '../../src/lib/progress/state';
+import { devicePreference } from '../../src/lib/progress/my-device';
+import { continueHref, lessonView } from '../../src/lib/progress/state';
 import { resumeStep } from '../../src/lib/progress/merge';
 import type { KeyValueStorage } from '../../src/lib/progress/types';
 import { lessonSchema, PLATFORMS } from '../../src/lib/schema';
@@ -98,6 +99,23 @@ describe('which device', () => {
   it('the steps seen tell it when only one device has them all', () => {
     expect(deviceFor([1, 2, 3, 4], variants)).toEqual({ device: 'iphone', known: true });
     expect(deviceFor([5], variants)).toEqual({ device: 'android', known: true });
+  });
+
+  it('continues identical phone paths on the remembered iPhone, even when reading on a laptop', () => {
+    const steps = { android: [1, 3], iphone: [1, 3], windows: [2, 4] };
+    const progress = { seenSteps: [1, 3], doneSteps: [3], updatedAt: '' };
+    const prefer = devicePreference({ phone: 'iphone', computer: 'windows' }, 'windows');
+    const lv = lessonView(progress, { steps, ticks: [3, 4], check: true }, undefined, prefer);
+    expect(continueHref(lessonHref, lv)).toBe(`${lessonHref}check/#from=lesson&device=iphone`);
+  });
+
+  it('counts the complete Chromebook path unless the learner chose the longer Windows path', () => {
+    const steps = { windows: [1, 2, 4], mac: [1, 3, 4], chromebook: [1, 2] };
+    const progress = { seenSteps: [1, 2], doneSteps: [2], updatedAt: '' };
+    const facts = { steps, ticks: [2, 3, 4], check: true };
+    expect(lessonView(progress, facts)).toMatchObject({ status: { state: 'questions' }, view: { device: 'chromebook' } });
+    const prefer = devicePreference({ computer: 'windows' }, 'windows');
+    expect(lessonView(progress, facts, undefined, prefer).status.state).toBe('started');
   });
 
   it('steps every device has tell nothing: not known, the first device is the guess', () => {
@@ -281,6 +299,14 @@ describe('a lesson for every device: it asks on its first step that differs', ()
     // Devices with a different number of steps: "Step 3 of ?" cannot be said, so it asks first.
     const uneven = { ...everyDevice, steps: [...everyDevice.steps, step('More', ['android'])] };
     expect(sharedStart(variantsOf(uneven))).toEqual([]);
+  });
+
+  it('switches between successive device exercises by position (lesson 23)', () => {
+    const paths = { iphone: [1, 2, 3, 5], windows: [1, 2, 4, 6] };
+    expect(stepOn(paths, 'windows', 5)).toBe(6);
+    expect(stepOn(paths, 'iphone', 6)).toBe(5);
+    expect(stepOn(paths, 'windows', 3)).toBe(4);
+    expect(stepOn({ ...paths, short: [1, 2] }, 'short', 5)).toBe(2);
   });
 
   it('the question on a step leads each device to its own version of it', () => {

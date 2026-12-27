@@ -25,7 +25,7 @@ import {
   unverifiedAllowed,
 } from './lesson-check';
 import { asShown, pickVersions, shownAs, switchedOff, withCountrySites } from './lesson-versions';
-import { resolveContentLinks } from './links';
+import { resolveContentLink } from './links';
 import type { StartLesson } from './start';
 import { emailWords } from './email-copy';
 import { createMarkdown } from './markdown';
@@ -579,9 +579,7 @@ export async function pagesFor(lang: string): Promise<LocalizedPage[]> {
 }
 
 const prepare = (text: string, lang: string, source: string) =>
-  keepDashOnLine(
-    keepShortHyphens(resolveContentLinks(renderTemplate(text, templateContext(lang), source, { escapeHtml: true }), lang, localeHref)),
-  );
+  keepDashOnLine(keepShortHyphens(renderTemplate(text, templateContext(lang), source, { escapeHtml: true })));
 
 /** One Markdown renderer per language: its outside links say "(opens in a new tab)" in that language. */
 const renderers = new Map<string, ReturnType<typeof createMarkdown>>();
@@ -589,14 +587,14 @@ const markdownFor = (lang: string) => {
   let md = renderers.get(lang);
   if (!md) {
     const t = makeT(lang);
-    md = createMarkdown(t('open.newTab'), emailWords(t));
+    md = createMarkdown(t('open.newTab'), emailWords(t), (target) => resolveContentLink(target, lang, localeHref));
     renderers.set(lang, md);
   }
   return md;
 };
 
 /**
- * Fill {{placeholders}} (HTML-escaped), resolve lesson:/page: links, then Markdown to HTML (raw HTML
+ * Fill {{placeholders}} (HTML-escaped), resolve lesson:/page: links while rendering Markdown to HTML (raw HTML
  * is escaped; outside links open in a new tab, src/lib/markdown.ts; build time only).
  */
 export function renderMarkdown(text: string, lang: string, source: string): string {

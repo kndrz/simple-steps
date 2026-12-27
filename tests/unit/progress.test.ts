@@ -169,6 +169,23 @@ describe('two tabs on one device', () => {
     return { storage, a, b, stale, again: () => new LocalProgressStore('site', storage, '🙂', clock) };
   };
 
+  it('picking the active learner in a fresh tab keeps that learner without invalidating other tabs', () => {
+    const storage = new MemoryStorage();
+    const other = new LocalProgressStore('site', storage, '🙂', clock);
+    const ben = other.createProfile('Ben');
+    const ana = other.activeProfile();
+    const session = new MemoryStorage();
+    const fresh = () => new LocalProgressStore('site', storage, '🙂', clock, () => {}, session);
+    fresh().setActiveProfile(ana.id);
+    expect(other.isStale()).toBe(false);
+    other.setActiveProfile(ben.id);
+    const page = fresh();
+    page.adopt();
+    page.markStepSeen('05-ai', 1);
+    expect(other.get(ana.id).lessons['05-ai']?.seenSteps).toEqual([1]);
+    expect(other.get(ben.id).lessons).toEqual({});
+  });
+
   it('a tick in an old tab keeps what a newer tab saved', () => {
     const { a, b, again } = tabs();
     b.markStepSeen('01-email', 4);

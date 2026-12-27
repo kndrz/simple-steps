@@ -15,6 +15,19 @@ export function firstImage(files: ArrayLike<File> | null | undefined): File | un
   return undefined;
 }
 
+/** Reading the file can succeed even when the browser cannot display it. */
+export function loadPicture(file: File, img: HTMLImageElement, done: () => void, retry: () => void) {
+  const reader = new FileReader();
+  reader.onerror = retry;
+  reader.onload = () => {
+    if (typeof reader.result !== 'string') return retry();
+    img.onload = done;
+    img.onerror = retry;
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
 export function initProof(): void {
   const box = document.querySelector<HTMLElement>('[data-proof]');
   if (!box) return;
@@ -33,13 +46,10 @@ export function initProof(): void {
       return;
     }
     wrong.hidden = true;
-    const reader = new FileReader();
-    reader.addEventListener('load', () => {
-      if (typeof reader.result !== 'string') return;
-      img.src = reader.result;
-      done();
+    loadPicture(file, img, done, () => {
+      shown.hidden = true;
+      wrong.hidden = false;
     });
-    reader.readAsDataURL(file);
   };
 
   const done = () => {

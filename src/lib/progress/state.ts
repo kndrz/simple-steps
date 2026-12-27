@@ -16,7 +16,7 @@
  *
  * Pure: "My progress" uses it in the browser with the lists the page hands it (`data-ticks`).
  */
-import { checkHref, parseVariants, type Variants, type View, viewFor, viewHref } from './devices';
+import { checkHref, type DevicePreference, parseVariants, type Variants, type View, viewFor, viewHref } from './devices';
 import type { LessonProgress } from './types';
 
 export type LessonState = 'new' | 'started' | 'questions' | 'end' | 'finished';
@@ -73,8 +73,13 @@ export interface LessonView {
   view: View;
 }
 
-export function lessonView(progress: LessonProgress | undefined, lesson: LessonFacts, urlDevice?: string): LessonView {
-  const view = viewFor(progress, lesson.steps, urlDevice, lesson.ticks);
+export function lessonView(
+  progress: LessonProgress | undefined,
+  lesson: LessonFacts,
+  urlDevice?: string,
+  prefer?: DevicePreference,
+): LessonView {
+  const view = viewFor(progress, lesson.steps, urlDevice, lesson.ticks, prefer);
   const status = lessonStatus(progress, view, lesson.ticks, lesson.check);
   if (status.state === 'end') return { status, view: missedTask(progress, lesson, view) ?? view };
   return { status, view };

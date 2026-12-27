@@ -11,23 +11,22 @@ export type Href = (lang: string, ...parts: (string | number)[]) => string;
 export const SITE_SCREENS = ['progress', 'lessons'] as const;
 
 /**
- * The title a `tab:` link carries into Markdown: the renderer (src/lib/markdown.ts) opens such a link
- * in a new tab and drops the title. Never shown.
- */
-export const NEW_TAB_TITLE = 'site:new-tab';
-
-/**
  * A path of this site: one slash, then nothing a browser reads as another host (`//host`, `/\\host`,
  * and `/<tab>/host`, whose tab it drops).
  */
 export const OWN_PATH = /^\/(?![/\\])[^\s\\]*$/;
 
-const CONTENT_LINK = /\]\(\s*(lesson|page|tab):([a-z0-9-]+)(?:\/(\d+))?\s*\)/g;
+/** Read the destination of a Markdown link token, for both the lesson check and the renderer. */
+export function contentLink(target: string) {
+  const match = /^(lesson|page|tab):([a-z0-9-]+)(?:\/(\d+))?$/.exec(target);
+  if (!match?.[2] || (match[3] && match[1] !== 'lesson')) return undefined;
+  return { kind: match[1], id: match[2], step: match[3] ? Number(match[3]) : undefined };
+}
 
-export function resolveContentLinks(markdown: string, lang: string, href: Href): string {
-  return markdown.replace(CONTENT_LINK, (_, kind: string, id: string, step?: string) => {
-    if (kind === 'tab') return `](${href(lang, id)} "${NEW_TAB_TITLE}")`;
-    const target = kind === 'page' ? href(lang, id) : step ? href(lang, 'lessons', id, step) : href(lang, 'lessons', id);
-    return `](${target})`;
-  });
+export function resolveContentLink(target: string, lang: string, href: Href) {
+  const link = contentLink(target);
+  if (!link) return undefined;
+  const { kind, id, step } = link;
+  const path = kind === 'lesson' ? href(lang, 'lessons', id, ...(step === undefined ? [] : [step])) : href(lang, id);
+  return { path, newTab: kind === 'tab' };
 }

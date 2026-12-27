@@ -42,7 +42,7 @@
  */
 import { type Crop, windowAround } from '../lib/crop';
 import { LAYOUT_CHANGED } from './come-back';
-import { phonePartsUnder } from './more-below';
+import { PHONE, phonePartsUnder } from './more-below';
 import { squeezeRows } from './squeeze';
 
 /**
@@ -62,8 +62,6 @@ const PRESSABLE = 2.4;
 const WHOLE = -1;
 /** px in a rem now (the learner's text size). */
 const remPx = () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-/** A phone, as player.css (a window around the marks instead of the whole picture): tablets and laptops keep the page's order. */
-const PHONE = '(max-width: 39.99em)';
 /** How much of its height a picture keeps to count as whole where it stands (placePicture). */
 const NEARLY = 0.85;
 /** What a learner presses: the keys must never cut one in two. */

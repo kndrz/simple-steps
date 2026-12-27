@@ -17,7 +17,7 @@
 import { $ } from '../lib/client/ui';
 import { myDevices, onProgressChange, progressStore, syncInBackground, type ProgressData } from '../lib/progress';
 import { parseVariants } from '../lib/progress/devices';
-import { notForMine } from '../lib/progress/my-device';
+import { devicePreference, notForMine } from '../lib/progress/my-device';
 import { continueHref, type LessonFacts, factsById, lessonView, nextLessonId, underWay } from '../lib/progress/state';
 
 const list = document.querySelector<HTMLElement>('[data-lesson-list]');
@@ -41,6 +41,7 @@ function render(data: ProgressData) {
   };
   // Not for the learner's devices (a phone-only lesson on a laptop): passed over (my-device.ts).
   const mine = myDevices().get(progressStore().activeProfile().id);
+  const prefer = devicePreference(mine);
   const next = nextLessonId(walk, progress, finished, undefined, (id) => notForMine(facts.get(id)?.platforms, mine));
   // At the top: a link down to that lesson's card, when this list holds it (src/components/ListNext.astro).
   const jump = document.querySelector<HTMLElement>('[data-list-next]');
@@ -70,7 +71,8 @@ function render(data: ProgressData) {
     show($<HTMLElement>('[data-done]', card), false);
     show($<HTMLElement>('[data-next]', card), false);
 
-    const lv = lessonView(p, facts.get(id) ?? { steps: parseVariants(card.dataset.variants) ?? Number(card.dataset.steps), ticks: [] });
+    const lesson = facts.get(id) ?? { steps: parseVariants(card.dataset.variants) ?? Number(card.dataset.steps), ticks: [] };
+    const lv = lessonView(p, lesson, undefined, prefer);
     const { status, view } = lv;
     if (status.state === 'finished') {
       card.classList.add('is-done');

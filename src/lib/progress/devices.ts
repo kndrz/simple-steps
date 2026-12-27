@@ -103,6 +103,8 @@ export function deviceForNext(next: DeviceLesson | null | undefined, device: str
   return device && next && variantsOf(next)?.[device] ? device : undefined;
 }
 
+export type DevicePreference = (choices: readonly string[]) => string | undefined;
+
 export interface DeviceGuess {
   /** The device whose steps are counted. */
   device: string;
@@ -112,7 +114,7 @@ export interface DeviceGuess {
 
 /**
  * Which device's steps to count. The address wins (`urlDevice`). Otherwise the steps seen tell
- * it when every one of them is in the steps of exactly one device. Not known: the steps seen fit
+ * it when they fit one device, the remembered choice, or one complete path. Still unknown when they fit
  * several devices (nothing that tells them apart was seen yet, or two devices share those steps:
  * a Chromebook learner must not be sent to the Mac pages because both have the same list), or
  * steps of two devices were seen (the learner changed device). The best guess is then the device
@@ -127,6 +129,7 @@ export function deviceFor(
   variants: Variants,
   urlDevice?: string,
   finished: readonly string[] = [],
+  prefer?: DevicePreference,
 ): DeviceGuess {
   const devices = Object.keys(variants);
   if (urlDevice && devices.includes(urlDevice)) return { device: urlDevice, known: true };
@@ -136,8 +139,13 @@ export function deviceFor(
   const fits = devices.filter((d) => seen.every((n) => variants[d]?.includes(n)));
   const pool = devices.filter((d) => finished.includes(d));
   const from = pool.length ? pool : devices;
-  const only = fits.length === 1 ? fits[0] : undefined;
-  if (only !== undefined && from.includes(only)) return { device: only, known: true };
+  const candidates = fits.filter((d) => from.includes(d));
+  const choice = prefer?.(candidates);
+  if (choice && candidates.includes(choice)) return { device: choice, known: true };
+  // A complete short path can also be the start of a longer one (Chromebook and Windows).
+  const complete = candidates.filter((d) => seen.length > 0 && variants[d]?.length === seen.length);
+  const matches = complete.length ? complete : candidates;
+  if (matches[0]) return { device: matches[0], known: matches.length === 1 };
   let best = from[0] ?? '';
   let most = -1;
   for (const d of from) {
@@ -189,6 +197,7 @@ export function viewFor(
   steps: Variants | number,
   urlDevice?: string,
   ticks?: readonly number[],
+  prefer?: DevicePreference,
 ): View {
   // A ticked step was seen, even when only the tick came here (sync keeps visits on each device).
   const seenSteps = [...(progress?.seenSteps ?? []), ...(progress?.doneSteps ?? [])];
@@ -206,7 +215,7 @@ export function viewFor(
     const done = progress?.doneSteps ?? [];
     const ticked = on(done);
     const finished = ticked.length ? ticked : on([...done, ...(progress?.added ?? [])]);
-    ({ device, known } = deviceFor(seenSteps, steps, urlDevice, finished));
+    ({ device, known } = deviceFor(seenSteps, steps, urlDevice, finished, prefer));
     list = steps[device] ?? [];
   }
   const seen = new Set(seenSteps);
@@ -255,23 +264,12 @@ export function nearestStep(list: readonly number[], n: number): number {
   return before.at(-1) ?? list[0] ?? 1;
 }
 
-/**
- * The step a device shows for step `n` of the lesson: `n` itself when the device has it; else its
- * own version of that step (a step written once per device: in the run of steps for some devices
- * only around `n`, the first that is the device's); else nearestStep. The question "Which device
- * do you have?" on lesson 0's step 8 (Android) leads an iPhone to step 9, its own new tab.
- */
+/** Keep a shared step, otherwise use its position on the first path that has it (as in questionPlace). */
 export function stepOn(variants: Variants, device: string, n: number): number {
   const list = variants[device] ?? [];
   if (list.includes(n)) return n;
-  const lists = Object.values(variants);
-  const forAll = (m: number) => lists.every((l) => l.includes(m));
-  const last = Math.max(0, ...lists.flat());
-  let from = n;
-  let to = n;
-  while (from > 1 && !forAll(from - 1)) from--;
-  while (to < last && !forAll(to + 1)) to++;
-  return list.find((m) => m >= from && m <= to) ?? nearestStep(list, n);
+  const source = Object.values(variants).find((path) => path.includes(n));
+  return (source && list[source.indexOf(n)]) ?? nearestStep(list, n);
 }
 
 /**
