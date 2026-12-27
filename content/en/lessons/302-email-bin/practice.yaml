@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 302 (docs/LESSONS.md): each question gives a new example.
+# Translated from the Lithuanian; keep the order of the answers and right:.
+check:
+  - question: A week ago you deleted an email with a guarantee, and today you need it. What do you do?
+    answers:
+      - text: Nothing; a deleted email is gone.
+        why: It isn't. It waits in the Bin for 30 days.
+      - text: Look in the Bin.
+        right: true
+        why: Right. Deleted emails wait there for 30 days.
+      - text: Ask the shop to send it again.
+        why: You can, but it takes longer. Look in the Bin first.
+  - question: You deleted an email two months ago. Is it still in the Bin?
+    answers:
+      - text: Yes, emails stay there for ever.
+        why: No. After 30 days they're deleted for good.
+      - text: Yes, if I never opened it.
+        why: No. After 30 days every email is deleted.
+      - text: Most likely not; after 30 days they're deleted.
+        right: true
+        why: Right. You'll have to ask the sender to send it again.
+  - question: You found the email you need in the Bin. What do you do with it?
+    answers:
+      - text: Move it to my inbox.
+        right: true
+        why: Right. That's where you'll find it when you need it.
+      - text: Leave it there; I'll find it anyway.
+        why: After 30 days it will be deleted. Move it to your inbox.
+      - text: Forward it to myself.
+        why: That works, but moving it to your inbox is simpler.
