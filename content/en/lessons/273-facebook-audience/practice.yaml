@@ -1,0 +1,30 @@
+# Check yourself for lesson 273 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:.
+check:
+  - question: You want to show your garden's harvest to friends only. Which sign do you choose under your name?
+    answers:
+      - text: The globe, so everyone is sure to see it.
+        why: A globe means everyone, even strangers. For friends, choose two people.
+      - text: Two people.
+        right: true
+        why: Then only your friends will see the post.
+      - text: The padlock; that's safest.
+        why: A padlock means only you. Your friends won't see anything.
+  - question: Under your name on a post you see a globe. What does it mean?
+    answers:
+      - text: Only my friends can see the post.
+        why: The sign for friends is two people. A globe means everyone.
+      - text: Anyone can see it, not just friends.
+        right: true
+        why: A globe means everyone online, even people without Facebook.
+      - text: Only I can see the post, nobody else.
+        why: The sign for only you is a padlock. A globe means everyone.
+  - question: You shared a post with a globe, but you meant it for friends only. What do you do?
+    answers:
+      - text: Nothing; a shared post can't be changed.
+        why: It can. Press the three dots at the top of the post.
+      - text: I press the three dots at the top and change who can see it.
+        right: true
+        why: The same three signs are there; choose two people.
+      - text: I delete my whole Facebook account and make a new one.
+        why: No need; just change the audience of that one post.
