@@ -50,7 +50,7 @@ steps:
     text: |
       Iš ekrano apačios braukite aukštyn ir sustokite viduryje (1). Braukite į šonus ir paspauskite programėlę, į kurią norite grįžti (2).
 
-      „iPhone“ su apvaliu mygtuku apačioje? Paspauskite jį du kartus greitai.
+      „iPhone“ su apvaliu mygtuku apačioje? Greitai paspauskite jį du kartus.
     image:
       src: media/shared/apps/apps-open.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje apibrėžta rodyklė aukštyn nuo ekrano krašto. 2 – kitame ekrane apibrėžta viena iš programėlių kortelių, šalia matyti kitos.'
@@ -64,4 +64,4 @@ steps:
       alt: 'Telefonas su programėlių kortelėmis. 1 – apibrėžta vidurinė kortelė, pakelta aukštyn, po ja rodyklė aukštyn.'
     tip: Kasdien programėlių uždarinėti nereikia – telefonas tvarkosi pats. Uždarykite tik užstrigusią.
 ---
-Iš šios svetainės išėjote į kitą programėlę? Taip pat grįšite ir čia – naršyklė su pamoka laukia sąraše.
+Iš šios svetainės išėjote į kitą programėlę? Čia grįšite tuo pačiu būdu – naršyklė su pamoka laukia sąraše.

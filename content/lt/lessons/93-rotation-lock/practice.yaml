@@ -30,4 +30,4 @@ check:
       - text: Telefonas užrakintas.
         why: Ne. Telefonu naudojatės kaip įprastai, tik ekranas nesisuka.
       - text: Akumuliatorius senka.
-        why: Ne. Akumuliatoriaus spalva rodoma kitur.
+        why: Ne. Akumuliatoriaus būklė rodoma kitur.

@@ -3,9 +3,9 @@
 check:
   - question: Vakare telefonas klausia, ar prisijungiate kitame mieste. Jūs neprisijungiate. Ką darote?
     answers:
-      - text: Spaudžiu „Taip“, kad neerzintų.
+      - text: Paspaudžiu „Taip“, kad neerzintų.
         why: Taip įleistumėte svetimą. Paspauskite „Ne“ ir pasikeiskite slaptažodį.
-      - text: Spaudžiu „Ne“ ir keičiu slaptažodį.
+      - text: Paspaudžiu „Ne“ ir pasikeičiu slaptažodį.
         right: true
         why: Kažkas žino jūsų slaptažodį, bet be telefono neprisijungė.
       - text: Palieku klausimą neatsakytą.
@@ -18,7 +18,7 @@ check:
         right: true
         why: Kitaip kodo neprašytų ir tiems, kurie sės prie jo po jūsų.
       - text: Sutinku, bet paskui atsijungsiu.
-        why: Pamiršti lengva, o sutikimas lieka. Svetimame kompiuteryje nesutikite.
+        why: Galite pamiršti, o sutikimas lieka. Svetimame kompiuteryje nesutikite.
   - question: Pametėte telefoną, o reikia prisijungti prie pašto. Kas padės?
     answers:
       - text: Atsarginiai kodai, laikomi namie.

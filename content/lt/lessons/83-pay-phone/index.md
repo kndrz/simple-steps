@@ -22,7 +22,7 @@ reviewed: 2026-12-25
 sensitive: true
 unverified: "Piniginės programėlių ekranai nubraižyti bendrai; mygtukų vietų ir lietuviškų vardų tikrame telefone niekas nepatikrino"
 title: Sumokėkite telefonu parduotuvėje
-summary: Kortelė liko namie? Pridėkite ją į telefoną vieną kartą – toliau mokėsite priglaudę telefoną prie terminalo.
+summary: Kortelė liko namie? Pridėkite ją į telefoną vieną kartą – paskui mokėsite priglaudę telefoną prie terminalo.
 minutes: 5
 recipe: how-to
 level: everyday
@@ -34,7 +34,7 @@ short:
   - „Android“ telefone atidarykite „Google Wallet“, „iPhone“ – „Wallet“.
   - Pridėkite banko kortelę ir patvirtinkite kodu iš banko.
   - Mokėdami atrakinkite telefoną ir priglauskite prie terminalo.
-  - Pasigirsta signalas ar matote varnelę – sumokėta.
+  - Pasigirdo signalas ar matote varnelę? Sumokėta.
 steps:
   - title: Pridėkite kortelę
     kind: do
@@ -79,7 +79,7 @@ steps:
     image:
       src: media/shared/pay/pay-check.svg
       alt: 'Telefonas su kortele ir mokėjimų sąrašu po ja. 1 – apibrėžtas viršutinis mokėjimas.'
-    tip: Mokėjimų sąrašo nėra? Patikrinkite banko programėlėje. Matote mokėjimą, kurio nedarėte? Iškart paskambinkite į banką.
+    tip: Mokėjimų sąrašo nėra? Patikrinkite banko programėlėje. Matote mokėjimą, kurio nedarėte? Iškart paskambinkite bankui.
     warning: Kortelės numerio ir banko kodo niekam nesakykite – net jei rašo ar skambina neva iš banko.
 ---
-Pardavėjas nemato kortelės numerio, o parduotuvėje telefonas nemoka, kol jo neatrakinate.
+Pardavėjas kortelės numerio nemato. O kol telefono neatrakinate, juo sumokėti negalima.

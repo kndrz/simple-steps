@@ -33,8 +33,8 @@ skills: {site-notifications: Sustabdyti svetainės pranešimus}
 platforms: [android, windows, mac, chromebook]
 short:
   - Netikrus „virusų“ įspėjimus dažnai siunčia svetainė, kuriai kažkada leidote siųsti pranešimus.
-  - „Android“ telefone „Chrome“ atidarykite „Nustatymai“ › „Svetainės nustatymai“ › „Pranešimai“ ir išjunkite tą svetainę.
-  - Kompiuteryje „Chrome“ atidarykite „Nustatymai“ › „Privatumas ir sauga“ › „Svetainės nustatymai“ › „Pranešimai“ ir prie svetainės pasirinkite „Blokuoti“.
+  - „Android“ telefono naršyklėje „Chrome“ atidarykite „Nustatymai“ › „Svetainės nustatymai“ › „Pranešimai“ ir išjunkite tą svetainę.
+  - Kompiuterio naršyklėje „Chrome“ atidarykite „Nustatymai“ › „Privatumas ir sauga“ › „Svetainės nustatymai“ › „Pranešimai“ ir prie svetainės pasirinkite „Blokuoti“.
   - Svetainė klausia, ar leisti pranešimus? Nespauskite „Leisti“.
 steps:
   - title: Iš kur tie „virusai“
@@ -70,13 +70,13 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: „Chrome“ viršuje dešinėje paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje paspauskite **Privatumas ir sauga** (3), dešinėje **Svetainės nustatymai** (4). Žemiau paspauskite **Pranešimai**.
+    text: Naršyklėje „Chrome“ viršuje dešinėje paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje paspauskite **Privatumas ir sauga** (3), dešinėje **Svetainės nustatymai** (4). Žemiau paspauskite **Pranešimai**.
     image:
       src: media/shared/sitenotify/sitenotify-open-computer.svg
       alt: 'Naršyklės langas. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – kairėje eilutė su skydo ženklu. 4 – dešinėje paskutinė eilutė su rodykle ›.'
       marked: [tris taškus, Nustatymai, Privatumas ir sauga, Svetainės nustatymai]
       unmarked: {Pranešimai: later}
-    tip: Kita naršyklė, pavyzdžiui, „Edge“ ar „Safari“? Jos nustatymuose ieškokite žodžio „Pranešimai“.
+    tip: Naudojate kitą naršyklę, pavyzdžiui, „Edge“ ar „Safari“? Jos nustatymuose ieškokite žodžio „Pranešimai“.
   - title: Užblokuokite svetainę
     kind: do
     only: [windows, mac, chromebook]

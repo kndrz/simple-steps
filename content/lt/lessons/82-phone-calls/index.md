@@ -16,7 +16,7 @@ group: talk
 reviewed: 2026-12-25
 unverified: "Telefono programėlių ekranai nubraižyti bendrai; mygtukų vietų tikrame telefone niekas nepatikrino"
 title: Paskambinkite, atsiliepkite ir perskambinkite
-summary: Skambutis – trys mygtukai. Žalias ragelis – kalbėti, raudonas nuleistas – baigti, o praleistą skambutį rasite sąraše.
+summary: Skambinti galima vos keliais mygtukais. Žaliu rageliu atsiliepsite, raudonu – baigsite pokalbį, o praleistą skambutį rasite sąraše.
 minutes: 3
 recipe: how-to
 level: start
@@ -24,9 +24,9 @@ teaches: [phone-call]
 skills: {phone-call: "Paskambinti, atsiliepti ir perskambinti"}
 platforms: [android, iphone]
 short:
-  - Paskambinti – atidarykite programėlę „Telefonas“, raskite žmogų ir paspauskite ragelį.
+  - Norėdami paskambinti, atidarykite programėlę „Telefonas“, raskite žmogų ir paspauskite ragelį.
   - Skambina jums? Paspauskite ar nubraukite žalią ragelį.
-  - Baigti pokalbį – raudonas, žemyn nuleistas ragelis.
+  - Pokalbį baigsite raudonu, žemyn nuleistu rageliu.
   - Praleistas skambutis – sąrašo viršuje. Paspauskite jį ir perskambinkite.
 steps:
   - title: Paskambinkite
@@ -40,7 +40,7 @@ steps:
   - title: Atsiliepkite
     kind: do
     away: true
-    text: Kai skambina jums, paspauskite arba nubraukite žalią ragelį (1). Negalite kalbėti? Paspauskite raudoną, nuleistą (2).
+    text: Kai skambina jums, paspauskite arba nubraukite žalią ragelį (1). Negalite kalbėti? Paspauskite raudoną, žemyn nuleistą ragelį (2).
     image:
       src: media/shared/call/call-answer.svg
       alt: 'Telefonas su gaunamu skambučiu. 1 – dešinėje apibrėžtas žalias ragelis. 2 – kairėje apibrėžtas raudonas ragelis.'
@@ -48,7 +48,7 @@ steps:
   - title: Perskambinkite
     kind: do
     away: true
-    text: Atidarykite „Telefonas“, apačioje – skambučių sąrašą (1). Praleistas skambutis – viršuje, raudonas (2). Paspauskite jį ar ragelį šalia (3).
+    text: Atidarykite programėlę „Telefonas“, o apačioje – skambučių sąrašą (1). Praleistas skambutis – viršuje, raudonas (2). Paspauskite jį ar ragelį šalia (3).
     image:
       src: media/shared/call/call-missed.svg
       alt: 'Telefonas su skambučių sąrašu. 1 – apačioje apibrėžta skiltis su skambučių sąrašu. 2 – apibrėžtas raudonas įrašas. 3 – šalia jo apibrėžtas mažas ragelis.'

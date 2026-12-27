@@ -31,9 +31,9 @@ uses: [email-address, strong-password]
 skills: {two-step: Įjungti patvirtinimą dviem veiksmais}
 platforms: [android, iphone]
 short:
-  - Atidarykite „Google“ paskyrą ir „Sauga ir prisijungimas“.
+  - Atidarykite „Google“ paskyrą ir skiltį „Sauga ir prisijungimas“.
   - Pasirinkite „Patvirtinimas dviem veiksmais“ ir paspauskite „Įjungti“.
-  - Toliau telefonas klaus, ar tai jūs prisijungiate.
+  - Vėliau telefonas klaus, ar tai jūs prisijungiate.
   - Ne jūs? Paspauskite „Ne“ ir pasikeiskite slaptažodį.
   - Iškart pasidarykite atsarginius kodus ir laikykite namie – jų reikės, jei pamesite telefoną.
 steps:
@@ -41,7 +41,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Google“ paskyrą. Nustatymuose paspauskite „Google“, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
+    text: Atidarykite „Google“ paskyrą. Telefono nustatymuose paspauskite „Google“, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
     image:
       src: media/shared/twostep/twostep-open.svg
       alt: 'Telefonas su paskyros puslapiu. 1 – apibrėžta eilutė su skydo ženklu.'
@@ -58,7 +58,7 @@ steps:
   - title: Įjunkite patvirtinimą dviem veiksmais
     kind: do
     away: true
-    text: Skiltyje „Kaip prisijungiate prie „Google““ paspauskite „Patvirtinimas dviem veiksmais“ (1). Paspauskite „Įjungti“ (2) ir atlikite, ką rodo ekranas. Įjungę ten pat paspauskite „Atsarginiai kodai“ ir užsirašykite juos. Laikykite namie – jų reikės, jei pamesite telefoną.
+    text: Skiltyje „Kaip prisijungiate prie „Google““ paspauskite „Patvirtinimas dviem veiksmais“ (1). Paspauskite „Įjungti“ (2) ir darykite, ką rodo ekranas. Įjungę ten pat paspauskite „Atsarginiai kodai“ ir užsirašykite juos. Laikykite namie – jų reikės, jei pamesite telefoną.
     image:
       src: media/shared/twostep/twostep-on.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su telefono ženklu. 2 – kitame puslapyje apačioje apibrėžtas mėlynas mygtukas.'
@@ -70,7 +70,7 @@ steps:
     image:
       src: media/shared/twostep/twostep-prompt.svg
       alt: 'Telefonas su klausimu. 1 – apibrėžtas langelis su įrenginiu ir vieta. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
-    tip: Telefonas rodo kelis skaičius? Paspauskite tą, kuris parašytas ekrane, kur prisijungiate.
+    tip: Telefonas rodo kelis skaičius? Paspauskite tą, kuris rodomas ekrane, kuriame prisijungiate.
     warning: Klausimas atėjo, o jūs neprisijungiate? Paspauskite „Ne“ ir pasikeiskite slaptažodį. Kodo niekam nesakykite.
 ---
-Slaptažodį galima išvogti, o jūsų telefoną – daug sunkiau. Antras žingsnis tai ir naudoja.
+Slaptažodį galima išvogti, o jūsų telefoną – daug sunkiau. Todėl antras žingsnis ir prašo telefono.

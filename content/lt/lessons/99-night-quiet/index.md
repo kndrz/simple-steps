@@ -27,8 +27,8 @@ uses: [silent-mode]
 skills: {night-quiet: Nustatyti netrukdymo režimą naktį}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone „Nustatymuose“ ieškokite „netrukd“ ir atidarykite netrukdymo režimą.
-  - „iPhone“ telefone atidarykite „Nustatymai“ › „Susitelkimas“ › „Netrukdyti“.
+  - „Android“ telefono nustatymuose ieškokite „netrukd“ ir atidarykite netrukdymo režimą.
+  - „iPhone“ telefone atidarykite programėlę „Nustatymai“ › „Susitelkimas“ › „Netrukdyti“.
   - Pridėkite laiką, pavyzdžiui, nuo 22:00 iki 7:00.
   - Skiltyje „Žmonės“ leiskite skambinti artimiesiems.
 steps:
@@ -43,7 +43,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Nustatymai“. Viršuje paieškoje parašykite „netrukd“ (1). Paspauskite eilutę su mėnulio ženklu (2).
+    text: Atidarykite programėlę „Nustatymai“. Viršuje paieškoje parašykite „netrukd“ (1). Paspauskite eilutę su mėnulio ženklu (2).
     image:
       src: media/shared/dnd/dnd-open-android.svg
       alt: 'Du „Android“ telefonai. 1 – viršuje apibrėžtas paieškos laukelis. 2 – kitame ekrane apibrėžta pirmoji eilutė su mėnulio ženklu.'
@@ -65,12 +65,12 @@ steps:
     image:
       src: media/shared/dnd/dnd-people-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžta eilutė su žmogaus ženklu. 2 – kitame ekrane, po kontaktais su žvaigždutėmis, apibrėžtas įjungtas jungiklis.'
-    tip: Žvaigždutę uždėsite „Kontaktuose“ – atidarykite žmogų ir paspauskite žvaigždutę. Kas paskambins du kartus per 15 minučių, prisiskambins ir be jos.
+    tip: Žvaigždutę uždėsite programėlėje „Kontaktai“ – atidarykite žmogų ir paspauskite žvaigždutę. Kas paskambins du kartus per 15 minučių, prisiskambins ir be jos.
   - title: Atidarykite „Netrukdyti“
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite „Nustatymai“ ir paspauskite „Susitelkimas“ (1), tada „Netrukdyti“ (2).
+    text: Atidarykite programėlę „Nustatymai“ ir paspauskite „Susitelkimas“ (1), tada „Netrukdyti“ (2).
     image:
       src: media/shared/dnd/dnd-open-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžta nustatymų eilutė su mėnulio ženklu. 2 – kitame ekrane apibrėžta pirmoji eilutė su mėnuliu.'
@@ -83,7 +83,7 @@ steps:
     image:
       src: media/shared/dnd/dnd-people-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžta eilutė su žmogaus ženklu. 2 – apibrėžtas pridėtų žmonių sąrašas.'
-    tip: Kas paskambins du kartus per 3 minutes, prisiskambins, net jei nėra sąraše.
+    tip: Kas paskambins du kartus per 3 minutes, prisiskambins, net jei jo nėra sąraše.
   - title: Nustatykite laiką
     kind: do
     only: [iphone]

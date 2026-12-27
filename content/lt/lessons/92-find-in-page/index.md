@@ -48,7 +48,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - „Android“ telefone „Chrome“ naršyklėje paspauskite tris taškus viršuje, tada **Rasti puslapyje**.
   - „iPhone“ telefone paspauskite mažą ženklą prieš adresą, tada lapą su didinamuoju stiklu.
-  - Kompiuteryje paspauskite „Ctrl“ ir „F“ („Mac“ – „Cmd“ ir „F“).
+  - Kompiuteryje laikydami nuspaustą „Ctrl“, paspauskite „F“ („Mac“ – „Cmd“ ir „F“).
   - Parašykite žodį, geriau tik jo pradžią – rasite visas formas. Rodyklė žemyn nuves prie kito radinio.
 steps:
   - title: Kaip greitai rasti, ko reikia?
@@ -57,7 +57,7 @@ steps:
       Puslapis ilgas, o jums reikia vieno žodžio: stotelės, kainos ar datos.
     compare:
       - text: Skaityti viską nuo pradžios
-        why: Ilgai, o reikiamą žodį lengva praleisti.
+        why: Ilgai, o reikiamą žodį galite praleisti.
         good: false
       - text: Slinkti ir žvalgytis
         why: Akys pavargsta, o žodis gali slėptis bet kur.
@@ -96,7 +96,7 @@ steps:
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Paspauskite „Ctrl“ ir „F“ (1). Atsidarys paieškos laukelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
+    text: Laikydami nuspaustą „Ctrl“, paspauskite „F“ (1). Atsidarys paieškos laukelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
     example:
       got:
         from: Ana
@@ -109,7 +109,7 @@ steps:
     kind: do
     only: [mac]
     away: none
-    text: Paspauskite „Cmd“ ir „F“ (1). Atsidarys paieškos laukelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
+    text: Laikydami nuspaustą „Cmd“, paspauskite „F“ (1). Atsidarys paieškos laukelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
     example:
       got:
         from: Ana

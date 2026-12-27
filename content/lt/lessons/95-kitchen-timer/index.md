@@ -61,7 +61,7 @@ steps:
     image:
       src: media/shared/basics/timer-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje apibrėžtas paskutinis skirtukas dešinėje. 2 – apibrėžti trys ratukai, viduryje pasirinkta 10. 3 – apibrėžtas žalias apvalus mygtukas.'
-    tip: Programėlės nerandate? Pradiniame ekrane braukite žemyn ir parašykite „Laikrodis“.
+    tip: Programėlės nerandate? Pradžios ekrane perbraukite per vidurį žemyn ir parašykite „Laikrodis“.
   - title: Kai laikas baigsis
     kind: do
     away: true
@@ -72,4 +72,4 @@ steps:
       marked: [Sustabdyti]
     tip: Reikia dar kelių minučių? Nustatykite laikmatį iš naujo.
 ---
-Laikmačiui interneto nereikia. Jis suskambės, net jei telefone išjungtas garsas skambučiams – vis tiek patikrinkite pirmą kartą.
+Laikmačiui interneto nereikia. Paprastai jis suskamba, net jei skambučių garsas išjungtas, bet pirmą kartą vis tiek patikrinkite.

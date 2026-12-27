@@ -6,20 +6,20 @@ check:
       src: media/shared/sitenotify/sitenotify-idea.svg
       alt: 'Telefonas, pilnas pranešimų su raudonais įspėjimo trikampiais. Šalia – perbrauktas varpelis.'
     answers:
-      - text: Spaudžiu ir diegiu, ką siūlo.
+      - text: Paspaudžiu ir įdiegiu, ką siūlo.
         why: Tai reklama ar apgaulė. Diegti nieko nereikia.
       - text: Nespaudžiu ir uždraudžiu svetainę.
         right: true
         why: Tai ne virusas. Pranešimai liausis, kai svetainė nebeturės leidimo.
       - text: Iš karto nešu įrenginį taisyti.
         why: Nėra ko taisyti. Užtenka nustatymuose uždrausti tą svetainę.
-  - question: Svetainė klausia, ar leisti jai siųsti pranešimus. Jos nepažįstate. Ką spaudžiate?
+  - question: Svetainė klausia, ar leisti jai siųsti pranešimus. Jos nepažįstate. Ką paspaudžiate?
     answers:
       - text: „Leisti“, kad greičiau dingtų.
         why: Tada ji galės siųsti reklamas kada panorėjusi.
       - text: Ne „Leisti“, o kitą mygtuką.
         right: true
-        why: Taip svetainė negaus leidimo ir neturės kaip zyzti.
+        why: Taip svetainė negaus leidimo ir negalės jūsų erzinti.
       - text: Nesvarbu, abu mygtukai vienodi.
         why: Ne. „Leisti“ duoda svetainei teisę siųsti pranešimus.
   - question: Uždraudėte svetainei siųsti pranešimus. Kas nutiks?

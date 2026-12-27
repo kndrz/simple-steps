@@ -24,10 +24,10 @@ check:
         why: Ištrinta programėlė prenumeratos neatšaukia. Atšaukite ją per 7 dienas.
   - question: Atšaukėte metinę prenumeratą, kurią apmokėjote prieš mėnesį. Kas toliau?
     answers:
-      - text: Ja naudositės, kol baigsis apmokėti metai.
+      - text: Ja naudosiuosi, kol baigsis apmokėti metai.
         right: true
-        why: Sumokėtą laiką galite naudoti iki galo, tik kitais metais mokestis nebebus nuskaičiuotas.
+        why: Sumokėtu laiku galite naudotis iki galo, tik kitais metais mokestis nebebus nuskaičiuotas.
       - text: Ji išsijungs tą pačią minutę.
         why: Ne – sumokėtu laikotarpiu galėsite naudotis iki jo pabaigos.
       - text: Visi pinigai grįš į sąskaitą patys.
-        why: Atšaukus pinigai savaime negrįžta, bet naujas mokestis nebus nuskaičiuotas.
+        why: Atšaukus prenumeratą, pinigai savaime negrįžta, bet naujas mokestis nebus nuskaičiuotas.

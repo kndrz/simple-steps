@@ -15,7 +15,7 @@ check:
       - text: Laukiu valandą.
         why: Gali ir nepraeiti. Uždarykite ir atidarykite iš naujo.
       - text: Ištrinu žemėlapių programėlę.
-        why: Per daug. Užtenka ją uždaryti ir vėl atidaryti.
+        why: To nereikia. Užtenka ją uždaryti ir vėl atidaryti.
       - text: Sąraše braukiu jo kortelę aukštyn.
         right: true
         why: Programėlė užsidarys. Atidarykite ją iš naujo.

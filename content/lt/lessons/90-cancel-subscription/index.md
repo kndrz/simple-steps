@@ -35,9 +35,9 @@ uses: [install-app]
 skills: {cancel-subscription: Atšaukti programėlės prenumeratą}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atidarykite „Play“ parduotuvę, viršuje dešinėje paspauskite savo nuotrauką ir **Mokėjimai ir prenumeratos**.
-  - „iPhone“ telefone atidarykite **Nustatymai**, viršuje paspauskite savo vardą ir **Prenumeratos**.
-  - Paspauskite prenumeratą, kurios nebereikia, ir „Atšaukti prenumeratą“.
+  - „Android“ telefone atidarykite „Play“ parduotuvę, viršuje dešinėje paspauskite savo nuotrauką, tada **Mokėjimai ir prenumeratos**.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, viršuje paspauskite savo vardą, tada **Prenumeratos**.
+  - Paspauskite prenumeratą, kurios nebereikia, tada „Atšaukti prenumeratą“.
   - Ištrinta programėlė prenumeratos neatšaukia. Tuo, už ką jau sumokėjote, naudositės iki laikotarpio pabaigos.
 steps:
   - title: Kas sustabdo mokėjimus?
@@ -52,7 +52,7 @@ steps:
         why: Programėlės nebėra, o prenumerata ir mokestis lieka.
         good: false
       - text: Atšaukti prenumeratą
-        why: Tinka. Mokėjimai sustos, o sumokėtu laiku dar naudositės.
+        why: Tinka. Mokėjimai sustos, o programėle naudositės iki sumokėto laiko pabaigos.
         good: true
   - title: Atidarykite prenumeratas
     kind: do
@@ -78,7 +78,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir viršuje paspauskite savo vardą (1), tada **Prenumeratos** (2).
+    text: Atidarykite programėlę **Nustatymai** ir viršuje paspauskite savo vardą (1), tada **Prenumeratos** (2).
     image:
       src: media/shared/subscriptions/subs-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų viršuje apibrėžta kortelė su apvalia nuotrauka ir vardu. 2 – paskyros puslapyje apibrėžta eilutė su dviejų rodyklių ženklu.'

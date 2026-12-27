@@ -35,7 +35,7 @@ short:
 steps:
   - title: Kodėl ekranas sukasi?
     kind: read
-    text: Telefonas jaučia, kaip jį laikote, ir pasuka ekraną. Gulint ar rodant nuotrauką tai trukdo.
+    text: Telefonas jaučia, kaip jį laikote, ir pasuka ekraną. Kai gulite ar rodote nuotrauką, tai trukdo.
     compare:
       - text: Laikyti telefoną tiesiai
         why: Ranka pavargsta, o gulint nepatogu.
@@ -58,7 +58,7 @@ steps:
       src: media/shared/rotate/rotate-android.svg
       alt: 'Telefonas su greitųjų nustatymų mygtukais. 1 – rodyklė žemyn nuo ekrano viršaus. 2 – apibrėžtas spalvotas mygtukas su rodykle ratu.'
       marked: [Automatinis pasukimas]
-    tip: Mygtuko nematote? Perbraukite žemyn dar kartą – atsidarys visi mygtukai. „Samsung“ telefone jį pridėsite per „Daugiau parinkčių“ › „Redaguoti mygtukus“. Išjungus ant jo parašyta „Portreto režimas“ – taip ir turi būti.
+    tip: Mygtuko nematote? Perbraukite žemyn dar kartą – atsidarys visi mygtukai. „Samsung“ telefone jį pridėsite per „Daugiau parinkčių“ › „Redaguoti mygtukus“. Išjungus ant jo bus parašyta „Portreto režimas“ – taip ir turi būti.
   - title: Užrakinkite padėtį
     kind: do
     only: [iphone]
@@ -76,6 +76,6 @@ steps:
     image:
       src: media/shared/rotate/rotate-check.svg
       alt: 'Telefonas ant šono. 1 – apibrėžtas visas telefonas, jo tekstas liko stačias kartu su telefonu. Šalia – žalia varnelė.'
-    tip: Vis tiek sukasi? Mygtukas dar neužrakino padėties – paspauskite jį dar kartą ir pažiūrėkite spalvą.
+    tip: Vis tiek sukasi? Mygtukas dar neužrakino padėties – paspauskite jį dar kartą ir patikrinkite jo spalvą.
 ---
 Norite žiūrėti vaizdo įrašą per visą ekraną gulsčiai? Paspauskite tą patį mygtuką dar kartą, o baigę – vėl užrakinkite.

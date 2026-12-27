@@ -39,8 +39,8 @@ uses: [screen-lock]
 skills: {finger-face-unlock: Atrakinti telefoną pirštu ar veidu}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atidarykite **Nustatymai**, paieškoje parašykite „piršt“ ir paspauskite piršto atspaudo eilutę.
-  - „iPhone“ telefone atidarykite **Nustatymai**, **„Face ID“ ir prieigos kodas**, tada **Nustatyti „Face ID“**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paieškoje parašykite „piršt“ ir paspauskite piršto atspaudo eilutę.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite **„Face ID“ ir prieigos kodas**, tada **Nustatyti „Face ID“**.
   - Įrašykite savo kodą, tada kelis kartus palieskite jutiklį pirštu arba lėtai pasukite galvą ratu.
   - Paleistas iš naujo telefonas vėl paprašys kodo. Kodą laikykite užsirašę namuose, ne prie telefono.
 steps:
@@ -48,7 +48,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „piršt“ – tiek užtenka – ir paspauskite eilutę su piršto atspaudo ženklu (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „piršt“ – tiek užtenka – ir paspauskite eilutę su piršto atspaudo ženklu (2).
     image:
       src: media/shared/lock/finger-find-android.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su piršto atspaudo ženklu.'
@@ -80,7 +80,7 @@ steps:
     only: [iphone]
     away: true
     sensitive: true
-    text: Atidarykite **Nustatymai** ir paspauskite **„Face ID“ ir prieigos kodas** (1). Įrašykite savo kodą, tada paspauskite **Nustatyti „Face ID“** (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite **„Face ID“ ir prieigos kodas** (1). Įrašykite savo kodą, tada paspauskite **Nustatyti „Face ID“** (2).
     image:
       src: media/shared/lock/faceid-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su veido ženklu. 2 – kitame ekrane po pilkais jungikliais apibrėžta mėlyna eilutė.'

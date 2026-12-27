@@ -8,8 +8,8 @@ check:
         why: Užrakintas telefonas nemoka. Atrakinkite ir priglauskite vėl.
       - text: Paduodu telefoną kasininkui.
         why: Telefono atiduoti nereikia. Atrakinkite ir priglauskite patys.
-      - text: Paspaudžiu telefoną stipriau prie terminalo.
-        why: Stiprumas nesvarbu. Atrakinkite telefoną ir bandykite vėl.
+      - text: Stipriau prispaudžiu telefoną prie terminalo.
+        why: Spausti stipriau nereikia. Atrakinkite telefoną ir bandykite vėl.
   - question: Skambina „banko darbuotojas“ ir prašo kodo, kad „pridėtų kortelę į telefoną“. Ką darote?
     answers:
       - text: Pasakau – juk bankas.
@@ -18,11 +18,11 @@ check:
         right: true
         why: Kodą įrašote tik jūs patys savo telefone.
       - text: Pasakau tik paskutinius skaičius.
-        why: Ir dalis padeda sukčiui. Nesakykite nieko.
+        why: Ir dalis kodo padeda sukčiui. Nesakykite nieko.
   - question: Pamiršote piniginę namie, o telefone yra kortelė. Ar galite sumokėti?
     answers:
       - text: Ne, reikia plastikinės kortelės.
-        why: Telefone pridėta kortelė moka taip pat. Priglauskite telefoną.
+        why: Telefone pridėta kortele mokėti galima taip pat. Priglauskite telefoną.
       - text: Taip, priglaudžiu telefoną.
         right: true
         why: Daugelis parduotuvių terminalų priima mokėjimą telefonu.

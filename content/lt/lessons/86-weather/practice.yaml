@@ -22,9 +22,9 @@ check:
   - question: Prognozė po dešimties dienų rodo saulę. Ar planuojate iškylą tik pagal ją?
     answers:
       - text: Taip, prognozė visada teisinga.
-        why: Tolima prognozė dažnai keičiasi. Pasitikrinkite dieną prieš.
-      - text: Pasitikrinu dar kartą dieną prieš.
+        why: Tolima prognozė dažnai keičiasi. Pasitikrinkite dieną prieš iškylą.
+      - text: Pasitikrinu dar kartą dieną prieš iškylą.
         right: true
         why: Rytojaus prognozė daug tikslesnė nei po dešimties dienų.
       - text: Ne, orų prognozėmis netikiu.
-        why: Rytojaus prognozė dažniausiai pataiko. Pasitikrinkite dieną prieš.
+        why: Rytojaus prognozė dažniausiai pataiko. Pasitikrinkite dieną prieš iškylą.

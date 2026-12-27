@@ -27,4 +27,4 @@ check:
         right: true
         why: Paprastai naudojamas „Wi-Fi“. Tik esant labai silpnam „Wi-Fi“ telefonas gali pereiti prie mobiliųjų duomenų.
       - text: Tik jei filmas ilgas.
-        why: Ilgis nesvarbu – su „Wi-Fi“ planas paprastai nenaudojamas.
+        why: Filmo ilgis nesvarbus – su „Wi-Fi“ planas paprastai nenaudojamas.
