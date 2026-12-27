@@ -780,6 +780,7 @@ uses. The whole model, with a diagram: [CURRICULUM.md](CURRICULUM.md).
 | `skills: {set-alarm: Set an alarm on the phone}` | a lesson with a new skill | The new skill it teaches, named in this language (each id is in `teaches:`). It counts as a skill of `content/skills.yaml`, so a lesson pull request touches no shared skill file. An id lives here or in `content/skills.yaml`, never both, in one lesson only, and that lesson names it in every language it is in (`lessons:check` errors otherwise). |
 | `uses: [email-address]` | no | What it builds on. A skill it also teaches itself does not count. |
 | `platforms: [windows, mac]` | no | The devices it is for; left out, it works on any device (it happens in a web page). Ids: `android`, `iphone`, `windows`, `mac`, `chromebook`. |
+| `phone: 110-reopen-tab-phone` | no | A lesson for computers only: the lesson that does the same on a phone. Opened on a phone or tablet, the lesson says it is done on a computer and links to it (rule `phone`). The same in every language. |
 | `only: [iphone]` on a step | no | The step is for these devices only ([below](#one-lesson-several-devices)). |
 | `control: tabs` on a step | no | The step teaches a control of the browser or the phone that sits in another place on each device: `tabs`, `back`, `address-bar` ([same device](#doing-it-on-the-same-device)). |
 

@@ -371,6 +371,44 @@ describe('lesson checks', () => {
     expect(rules(lesson({}, { text })).filter((r) => r !== 'link-mid-task')).toEqual([]);
   });
 
+  it("lesson:<id>/<n>: an error past the lesson's last step, as the player numbers them (every step of the file)", () => {
+    const counted = { ...ctx, lessonSteps: (_: string, id: string) => (id === '02-y' ? 4 : undefined) };
+    const linked = (n: number) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({}, { tip: `See [it](lesson:02-y/${n}).` }), body: '' }, counted).filter(
+        (i) => i.rule === 'link',
+      );
+    expect(linked(1)).toEqual([]);
+    expect(linked(4)).toEqual([]);
+    expect(linked(5).map((i) => i.message)).toEqual(['lesson:02-y/5: lesson "02-y" has steps 1 to 4, so there is no step 5']);
+    expect(linked(0)).toHaveLength(1);
+    // Steps not known (a context without lessonSteps): only the lesson's id is checked.
+    expect(
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({}, { tip: 'See [it](lesson:02-y/9).' }), body: '' }, ctx).filter(
+        (i) => i.rule === 'link',
+      ),
+    ).toEqual([]);
+  });
+
+  it('fieldText: without field: is an error; with it, fine', () => {
+    const field = (step: Record<string, unknown>) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({}, step), body: '' }, ctx).filter((i) => i.rule === 'field');
+    expect(field({ field: 'Fix the word here', fieldText: 'I sent you teh photo.' })).toEqual([]);
+    const without = field({ fieldText: 'I sent you teh photo.' });
+    expect(without).toHaveLength(1);
+    expect(without[0]!.level).toBe('error');
+  });
+
+  it('phone: names another lesson, on a lesson for computers only', () => {
+    const phone = (patch: Record<string, unknown>) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson(patch), body: '' }, ctx)
+        .filter((i) => i.rule === 'phone' || (i.rule === 'link' && i.where === 'lesson › phone'))
+        .map((i) => i.rule);
+    expect(phone({ platforms: ['windows', 'mac'], phone: '02-y' })).toEqual([]);
+    expect(phone({ platforms: ['windows', 'mac'], phone: '09-none' })).toEqual(['link']);
+    expect(phone({ platforms: ['windows', 'android'], phone: '02-y' })).toEqual(['phone']);
+    expect(phone({ phone: '02-y' })).toEqual(['phone']);
+  });
+
   it('a video with captions, poster and files is fine', () => {
     const video = {
       mp4: 'media/en/01-x/clip.mp4',

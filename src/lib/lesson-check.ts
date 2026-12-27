@@ -40,6 +40,12 @@ export interface CheckContext {
   read(publicPath: string): string | undefined;
   /** Is there a lesson with this id that learners of `lang` can open? */
   lessonExists(lang: string, id: string): boolean;
+  /**
+   * How many steps the lesson has, as the player numbers them: every step of its file, a device's
+   * own (`only:`) included, so `lesson:<id>/<n>` opens /lessons/<id>/<n>/ (src/lib/links.ts); left
+   * out or undefined: not checked.
+   */
+  lessonSteps?(lang: string, id: string): number | undefined;
   /** Is there a page (privacy, terms …) with this slug for `lang`? */
   pageExists(lang: string, slug: string): boolean;
   /** The day of the check, for `reviewed:` (left out: now). */
@@ -548,8 +554,8 @@ export function externalHosts(markdown: string): string[] {
   return [...hosts];
 }
 
-/** What the link rule asks of the site: does the lesson or the page exist? */
-type LinkContext = Pick<CheckContext, 'lessonExists' | 'pageExists'>;
+/** What the link rule asks of the site: does the lesson, its step or the page exist? */
+type LinkContext = Pick<CheckContext, 'lessonExists' | 'lessonSteps' | 'pageExists'>;
 
 /**
  * What is wrong with the links of a text (rule link), one line each: an outside link is whole, https,
@@ -570,8 +576,15 @@ function linkProblem({ target, words }: { target: string; words: string }, lang:
     return other && `${target}: the link says ${other} but opens ${url.hostname}: name the site it opens`;
   }
   if (EXTERNAL.test(target) || target.startsWith('{{') || target.startsWith('#')) return undefined;
-  const lessonId = target.match(/^lesson:([^/#]+)(?:\/(\d+))?$/)?.[1];
-  if (lessonId) return ctx.lessonExists(lang, lessonId) ? undefined : `${target}: there is no lesson "${lessonId}"`;
+  const lesson = target.match(/^lesson:([^/#]+)(?:\/(\d+))?$/);
+  if (lesson?.[1]) {
+    const [, id, step] = lesson;
+    if (!ctx.lessonExists(lang, id)) return `${target}: there is no lesson "${id}"`;
+    // Its step, numbered as the player numbers them: past the last one the link leads to no page.
+    const total = step === undefined ? undefined : ctx.lessonSteps?.(lang, id);
+    if (total === undefined || (Number(step) >= 1 && Number(step) <= total)) return undefined;
+    return `${target}: lesson "${id}" has steps 1 to ${total}, so there is no step ${Number(step)}`;
+  }
   const screen = target.match(/^tab:([a-z0-9-]+)$/)?.[1];
   if (screen) {
     if ((SITE_SCREENS as readonly string[]).includes(screen)) return undefined;
@@ -809,6 +822,14 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     );
   }
 
+  // `phone:`: a lesson for computers only names the lesson that does it on a phone (DevicePicker.astro).
+  if (lesson.phone) {
+    if (lesson.platforms?.some((p) => PHONES.includes(p)) ?? true)
+      add('error', 'phone', 'lesson', 'phone: is for a lesson for computers only: list only computers in platforms:');
+    if (lesson.phone === id || !ctx.lessonExists(lang, lesson.phone))
+      add('error', 'link', 'lesson › phone', `there is no other lesson "${lesson.phone}"`);
+  }
+
   // A hint, never an error: a day passing must not break a build that was green the day before.
   const stale = reviewProblem(lesson.reviewed, ctx.today);
   if (stale) add('warning', 'reviewed', 'lesson', stale);
@@ -984,6 +1005,15 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
         text(`${at} › compare ${n + 1} › why`, c.why);
       }
       text(`${at} › field`, step.field);
+      // The words already in the box (lesson 23: one wrong word to fix) need the box: without
+      // `field:` the page shows neither, and the step asks to fix words nobody sees.
+      if (step.fieldText !== undefined && step.field === undefined)
+        add(
+          'error',
+          'field',
+          at,
+          'fieldText: without field:: the words to fix stand in the box field: puts on the page; add field: with its label ("Fix the word here"), or drop fieldText:',
+        );
       // A step for some devices only (`only:`) shows that device's screen in a picture of its own
       // (rule devices), and may keep the example the step works on next to it: lesson 25 copies the
       // message on the page, and the phone's way and the computer's way each have their picture.

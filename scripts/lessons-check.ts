@@ -288,6 +288,8 @@ export function checkContent(
     exists: (p) => existsSync(pub(p)),
     read: (p) => (existsSync(pub(p)) ? readFileSync(pub(p), 'utf8') : undefined),
     lessonExists: (_lang, id) => all.some((l) => l.id === id),
+    // Its steps as the player numbers them (every step of the file): the link's language first, else any.
+    lessonSteps: (lang, id) => (all.find((l) => l.lang === lang && l.id === id) ?? all.find((l) => l.id === id))?.lesson?.steps.length,
     pageExists: (lang, slug) => pages(lang).includes(slug) || langs.some((l) => pages(l).includes(slug)),
     quotes: (lang) => meta(lang).quotes,
     allowUnverified: unverifiedAllowed(siteConfig(root).allowUnverified, siteConfig(root).url),

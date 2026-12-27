@@ -7,6 +7,7 @@
 import MessageSquare from '@lucide/astro/icons/message-square';
 import Phone from '@lucide/astro/icons/phone';
 import Sparkles from '@lucide/astro/icons/sparkles';
+import { plainEmails } from '../lib/email-copy';
 import { renderInline, renderMarkdown } from '../lib/content';
 import { makeT } from '../lib/i18n';
 import { asset } from '../lib/urls';
@@ -28,7 +29,7 @@ const t = makeT(lang);
     example.got && (
       <div class="example-got">
         <p class="example-from"><MessageSquare class="icon" />{example.got.from}</p>
-        <p set:html={renderInline(example.got.text, contentLang, source)} />
+        <p set:html={plainEmails(renderInline(example.got.text, contentLang, source))} />
       </div>
     )
   }
@@ -38,9 +39,9 @@ const t = makeT(lang);
         <p class="example-from"><Phone class="icon" />{t('example.call')}</p>
         {example.call.map((line) =>
           'me' in line ? (
-            <p class="example-me"><span class="example-who" lang={lang}>{t('example.me')}</span> <span set:html={renderInline(line.me, contentLang, source)} /></p>
+            <p class="example-me"><span class="example-who" lang={lang}>{t('example.me')}</span> <span set:html={plainEmails(renderInline(line.me, contentLang, source))} /></p>
           ) : (
-            <p class="example-them"><span class="example-who" lang={lang}>{t('example.them')}</span> <span set:html={renderInline(line.them, contentLang, source)} /></p>
+            <p class="example-them"><span class="example-who" lang={lang}>{t('example.them')}</span> <span set:html={plainEmails(renderInline(line.them, contentLang, source))} /></p>
           ),
         )}
       </div>
@@ -56,12 +57,12 @@ const t = makeT(lang);
               <span class="visually-hidden" lang={lang}>{t('example.me')}</span>
               {/* Not lazy: the picture sits in the first screen, and a late one pushes the words below it down. */}
               {turn.image && <img class="example-shot" src={asset(turn.image.src)} alt={turn.image.alt} decoding="async" />}
-              <Fragment set:html={renderMarkdown(turn.me, contentLang, source)} />
+              <Fragment set:html={plainEmails(renderMarkdown(turn.me, contentLang, source))} />
             </div>
           ) : (
             <div class="example-ai">
               <span class="visually-hidden" lang={lang}>{t('example.ai')}</span>
-              <Fragment set:html={renderMarkdown(turn.ai, contentLang, source)} />
+              <Fragment set:html={plainEmails(renderMarkdown(turn.ai, contentLang, source))} />
             </div>
           ),
         )}

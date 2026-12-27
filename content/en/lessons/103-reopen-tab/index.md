@@ -34,6 +34,7 @@ level: start
 teaches: [reopen-tab]
 skills: {reopen-tab: Bring back a closed tab}
 platforms: [windows, mac, chromebook]
+phone: 110-reopen-tab-phone
 short:
   - Press Ctrl, Shift and T together, and the tab you just closed comes back.
   - Press them again, and the one you closed before it comes back too.

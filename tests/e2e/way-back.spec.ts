@@ -16,7 +16,7 @@
  * name and the step, so the learner can find the lesson's tab among the others.
  * Nothing leaves the test machine: the outside websites are answered by a stand-in page.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { parse } from 'yaml';
 import { wayBackLines } from '../../src/lib/come-back';
@@ -661,5 +661,22 @@ test("iPhone Chrome's own tab practice: the row of buttons, a word for a tap bes
   await square.tap();
   await expect(count).toHaveText(t('practice.taskOf', { n: 2, total: 2 }));
   expect(errors).toEqual([]);
+  await context.close();
+});
+
+/**
+ * A phone's step that leaves no app (`away: none`, the quick settings of lessons 47, 50 and 93):
+ * read on a computer it said nothing about the phone, as Player.astro's line needed another app's
+ * way back. Now "Do this on your phone" stands before its words there, as on any step done on a phone.
+ */
+test('a phone-only step with away: none (lesson 47): on a computer "Do this on your phone" first', async ({ browser }) => {
+  const paths = ['lessons/47-flashlight/android/2/', 'lessons/47-flashlight/iphone/3/'].filter((p) => existsSync(`dist/${p}index.html`));
+  test.skip(!paths.length, 'lesson 47 is not built');
+  const context = await browser.newContext({ userAgent: agents.computer });
+  const page = await context.newPage();
+  for (const p of paths) {
+    await page.goto(p);
+    await expect(page.locator('.player-say > .way-back-phone'), p).toHaveText(t('wayBack.app.phoneOnly'));
+  }
   await context.close();
 });

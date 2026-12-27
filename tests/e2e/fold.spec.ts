@@ -694,7 +694,7 @@ const reviewedDoSteps = (l: string) => [
  * even Copy, and the guide's tabs step showed its Open key at y=640 under 12 lines of text; learners
  * pressed Continue past the task. No part of the Do block is ever moved (every step: firstScreen),
  * and on these steps its amber key shows at least its top above Back / Next as the step opens (cut
- * by them, it says there is more), in every language, the come-back card closed: a step whose text
+ * by them, it says there is more), or waits wholly under "More below", in every language, the come-back card closed: a step whose text
  * is longer than DO_TEXT is noted, not held to it (lessons:check warns about it). A key that turns
  * amber later comes into sight on its own (the test above).
  */
@@ -737,8 +737,11 @@ for (const { iphone, big, ...size } of [...DO_PHONES, { width: 360, height: 640,
                 '.player-say :is([data-prompt-copy], [data-open], [data-proof-pick]):not(.button-secondary, [hidden])',
               );
               const top = amber?.getBoundingClientRect().top;
-              // 12px of it: its amber top edge shows.
-              if (amber && top !== undefined && top > keys - 12) {
+              // 12px of it: its amber top edge shows. Or, with "More below" on, wholly under the line:
+              // the line says there is more, and less than 48px of amber over it read as a broken key
+              // (PR 292 follow-up: lesson 26 step 3 at 320 × 568; fit.ts › coverCut).
+              const more = document.querySelector('.player-nav')!.hasAttribute('data-more-below');
+              if (amber && top !== undefined && top > keys - 12 && !(more && top >= keys - 0.5)) {
                 const where = `the amber key "${(amber.textContent ?? '').trim().slice(0, 30)}" starts at ${Math.round(top)} (keys at ${Math.round(keys)})`;
                 return {
                   out,
@@ -760,51 +763,68 @@ for (const { iphone, big, ...size } of [...DO_PHONES, { width: 360, height: 640,
 }
 
 /**
- * A step's example chat on a phone (PR 292 re-walk: lesson 5 step 1 at 320 × 568, its chat ~900px
- * under Back / Next with nothing to say so, the answer it shows unseen): while it runs on under the
- * keys as the step opens, "More below" is on, unless that would push the step's first line under
- * them (src/scripts/fit.ts › moreFirst, src/scripts/more-below.ts › phonePartsUnder).
+ * A step's example chat or answer cards on a phone (PR 292 re-walk: lesson 5 step 1 at 320 × 568,
+ * its chat ~900px under Back / Next with nothing to say so, the answer it shows unseen; the
+ * follow-up: a compare step's cards under the keys at 360px): while they run on under the keys as
+ * the step opens, "More below" is on, unless that would push the step's first line under them
+ * (src/scripts/fit.ts › moreFirst, src/scripts/more-below.ts › phonePartsUnder).
  */
-for (const size of [
-  { width: 320, height: 568 },
-  { width: 360, height: 740 },
-]) {
-  test(`phone ${size.width}x${size.height}: a step whose example chat runs under Back / Next says "More below"`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'phone', 'phone sizes');
-    const paths = locales.flatMap((l) => stepsOf(l)).filter((p) => /class="example"/.test(readFileSync(html(p), 'utf8')));
-    test.skip(!paths.length, 'no step has an example chat');
-    test.setTimeout(60_000 + paths.length * 3_000);
-    await page.addInitScript((key) => localStorage.setItem(key, 'closed'), cardKey);
-    await page.setViewportSize(size);
-    const misses: string[] = [];
-    for (const path of paths) {
-      await page.goto(path);
-      const found = await page.evaluate(async () => {
-        await document.fonts.ready;
-        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-        if (document.querySelector('.player-try')) return null;
-        const nav = document.querySelector<HTMLElement>('.player-nav')!;
-        const more = nav.hasAttribute('data-more-below');
-        // The keys' edge without the line (it grows the bar upwards).
-        nav.removeAttribute('data-more-below');
-        const edge = nav.getBoundingClientRect().top;
-        if (more) nav.setAttribute('data-more-below', '');
-        const example = [...document.querySelectorAll('.player-media > .example')].find((el) => el.getClientRects().length);
-        const bottom = example?.getBoundingClientRect().bottom ?? 0;
-        // The step's first line, as fit.ts keeps it: the line stays off rather than push it under the keys.
-        const text = [...document.querySelectorAll<HTMLElement>('.step-text')].find((t) => t.checkVisibility());
-        const range = document.createRange();
-        if (text) range.selectNodeContents(text);
-        const first = text ? [...range.getClientRects()].find((r) => r.height > 0) : undefined;
-        const roomy = !first || first.bottom + 30 <= edge;
-        return { more, under: bottom > edge + 4, roomy, bottom: Math.round(bottom), edge: Math.round(edge) };
-      });
-      if (found?.under && !found.more && found.roomy)
-        misses.push(`${path}: the example chat ends at ${found.bottom} (keys at ${found.edge}), no "More below"`);
-    }
-    expect(misses).toEqual([]);
-  });
-}
+for (const kind of [
+  { name: 'example chat', page: /class="example"/, part: '.player-media > .example' },
+  { name: 'answer cards', page: /class="compare"/, part: '.player-media > .compare > .compare-item' },
+])
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 360, height: 740 },
+  ]) {
+    test(`phone ${size.width}x${size.height}: a step whose ${kind.name} run under Back / Next says "More below"`, async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== 'phone', 'phone sizes');
+      const paths = locales.flatMap((l) => stepsOf(l)).filter((p) => kind.page.test(readFileSync(html(p), 'utf8')));
+      test.skip(!paths.length, `no step has ${kind.name}`);
+      test.setTimeout(60_000 + paths.length * 3_000);
+      await page.addInitScript((key) => localStorage.setItem(key, 'closed'), cardKey);
+      await page.setViewportSize(size);
+      const misses: string[] = [];
+      for (const path of paths) {
+        await page.goto(path);
+        const found = await page.evaluate(async (part) => {
+          await document.fonts.ready;
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          if (document.querySelector('.player-try')) return null;
+          const nav = document.querySelector<HTMLElement>('.player-nav')!;
+          const more = nav.hasAttribute('data-more-below');
+          // The keys' edge without the line (it grows the bar upwards).
+          nav.removeAttribute('data-more-below');
+          const edge = nav.getBoundingClientRect().top;
+          if (more) nav.setAttribute('data-more-below', '');
+          const bottom = Math.max(
+            0,
+            ...[...document.querySelectorAll(part)]
+              .filter((el) => el.getClientRects().length)
+              .map((el) => el.getBoundingClientRect().bottom),
+          );
+          // The step's first line, as fit.ts keeps it: the line stays off rather than push it under the keys.
+          const text = [...document.querySelectorAll<HTMLElement>('.step-text')].find((t) => t.checkVisibility());
+          // Its first line in sight: a version for another device (data-step-way) is hidden.
+          let first: DOMRect | undefined;
+          const walker = text ? document.createTreeWalker(text, NodeFilter.SHOW_TEXT) : null;
+          for (let node = walker?.nextNode(); node && !first; node = walker!.nextNode()) {
+            if (!node.textContent?.trim() || !node.parentElement?.checkVisibility()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            first = [...range.getClientRects()].find((r) => r.height > 0);
+          }
+          const roomy = !first || first.bottom + 30 <= edge;
+          return { more, under: bottom > edge + 4, roomy, bottom: Math.round(bottom), edge: Math.round(edge) };
+        }, kind.part);
+        if (found?.under && !found.more && found.roomy)
+          misses.push(`${path}: the ${kind.name} end at ${found.bottom} (keys at ${found.edge}), no "More below"`);
+      }
+      expect(misses).toEqual([]);
+    });
+  }
 
 test('home on every phone and in every language: the title and the main key ("Start here") on the first screen', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'phone sizes');
@@ -1216,5 +1236,64 @@ test('laptop 1366x768: a picture under the words has its zoom key above Back / N
       );
   }
   await context.close();
+  expect(misses).toEqual([]);
+});
+
+/**
+ * The 320 × 568 walk (lt): about 60 steps without the Open key ran on under Back / Next with nothing
+ * to say so (lessons 27, 33, 36 and 37's settings steps, 12 step 7 and 31 step 5 on Android). Now any
+ * phone step (not a Try it step) whose words, Do block, warning or picture wait under the keys as
+ * it opens says "More below", unless that would leave its first line under them; and the line is a
+ * solid band: no line of the step's words is cut by its edge.
+ */
+test('320 × 568, lt: a step whose parts wait under Back / Next says "More below", over no half line', async ({ browser }, info) => {
+  test.skip(info.project.name !== 'phone', 'phone size');
+  const steps = stepsOf(config.defaultLocale).filter((p) => forPhones(p) && !hasTry(p) && !/\/(?:windows|mac|chromebook)\//.test(p));
+  test.setTimeout(timeFor(steps.length));
+  const misses: string[] = [];
+  for (const family of ['android', 'iphone'] as const) {
+    const context = await browser.newContext({
+      userAgent: agents[family],
+      viewport: { width: 320, height: 568 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    const page = await context.newPage();
+    for (const p of steps.filter((s) => !/\/(?:android|iphone)\//.test(s) || s.includes(`/${family}/`))) {
+      await page.goto(p);
+      const found = await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        const nav = document.querySelector<HTMLElement>('.player-nav');
+        if (!nav || getComputedStyle(nav).position !== 'sticky') return null;
+        const edge = nav.getBoundingClientRect().top;
+        const shown = (el: Element) => el.getClientRects().length > 0 && el.getBoundingClientRect().height > 1;
+        const parts = [...document.querySelectorAll('.player-say > *, [data-fit-media], .player-body > .way-back')].filter(shown);
+        const waits = parts.some((el) => el.getBoundingClientRect().bottom > edge + 4);
+        // The first line of the step's words.
+        const text = [...document.querySelectorAll<HTMLElement>('.player-say > .step-text')].find((el) => el.checkVisibility());
+        const lines: DOMRect[] = [];
+        if (text) {
+          const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            if (!node.textContent?.trim() || !node.parentElement?.checkVisibility()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            lines.push(...[...range.getClientRects()].filter((r) => r.height > 0));
+          }
+        }
+        // The guard: the line's own row (about 1.5rem) would push a first line closer than that under the keys.
+        const row = 1.5 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const firstUp = !lines[0] || lines[0].bottom <= edge - row;
+        const halfLine = nav.hasAttribute('data-more-below') && lines.some((r) => r.top < edge - 0.5 && r.bottom > edge + 0.5);
+        return { waits, firstUp, more: nav.hasAttribute('data-more-below'), halfLine, edge: Math.round(edge) };
+      });
+      if (!found) continue;
+      if (found.waits && found.firstUp && !found.more)
+        misses.push(`${family} ${p}: parts wait under the keys (at ${found.edge}), no "More below"`);
+      if (found.halfLine) misses.push(`${family} ${p}: "More below" over half a line of the words`);
+    }
+    await context.close();
+  }
   expect(misses).toEqual([]);
 });

@@ -136,6 +136,17 @@ describe('Markdown: every outside link opens in a new tab', () => {
     expect(html('[x](https://example.org/a?b=1&c=2 "T & U")')).toContain('href="https://example.org/a?b=1&amp;c=2" title="T &amp; U"');
   });
 
+  it("keeps the link's last word and its arrow on one line (lesson 41 step 7 at 320px)", () => {
+    expect(html('[Find my phone](https://www.google.com/android/find)')).toContain(
+      'Find my <span class="link-end">phone<svg class="icon icon-new-tab"',
+    );
+    // A long address breaks between its pieces: whole with the arrow it was wider than a 320px phone (lesson 207).
+    expect(html('[passwords.google.com](https://passwords.google.com)')).toContain(
+      '>passwords.<wbr><span class="link-end">google.com<svg class="icon icon-new-tab"',
+    );
+    expect(html('[chatgpt.com](https://chatgpt.com)')).toContain('><span class="link-end">chatgpt.com<svg');
+  });
+
   it("the site's own links and anchors stay in the tab, unmarked", () => {
     for (const md of ['[Lesson 2](/lt/pamokos/02-save-progress/)', '[up](#top)']) {
       const out = html(md);

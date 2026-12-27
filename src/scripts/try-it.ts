@@ -273,7 +273,7 @@ function setUp(root: HTMLElement) {
    * a window around the part, as a picture is around its marks. Nothing when `target` is no part
    * of the screen, or already in place.
    */
-  function showPart(target: HTMLElement | undefined, bottom: number, frameToo = true) {
+  function showPart(target: HTMLElement | undefined, bottom: number, frameToo = true, keep: HTMLElement | null = null) {
     uncut();
     const page = target && screen!.contains(target) ? target.closest<HTMLElement>('[data-try-state]') : null;
     if (!target || !page) return;
@@ -289,7 +289,8 @@ function setUp(root: HTMLElement) {
       // more air over its key than AIR, and the line ran 2px inside that row (lesson 29 at 320 × 568,
       // the first lesson whose first task asks for such a key).
       const rowTop = target.closest('li')?.getBoundingClientRect().top ?? part.top;
-      const most = Math.min(part.top - AIR, rowTop) - inner;
+      // Nor past the top of the row the task names (`keep`, contextOf): the page keeps it in sight.
+      const most = Math.min(part.top - AIR, rowTop, keep ? keep.getBoundingClientRect().top - AIR : Number.POSITIVE_INFINITY) - inner;
       const by = betweenRows(box, inner, Math.ceil(Math.min(part.bottom - bottom, most)), part, bottom);
       if (by < 1) {
         box.classList.remove('is-cut');
@@ -408,6 +409,16 @@ function setUp(root: HTMLElement) {
    * (`.is-tighter`, the first iPhone SE) the lesson's name and "Task 1 of 2" are left to screen
    * readers too and the question with its answers takes the smallest text.
    */
+  /**
+   * The row a task about a part names besides it: the message just over a chat's box to type in ("Tap
+   * the box under Ana's message"; the 320 × 568 walk: lesson 23 step 1 and lesson 26 step 2 scrolled
+   * it out of sight over the box). Kept in sight when the part still fits (fitTarget).
+   */
+  function contextOf(target: HTMLElement | undefined): HTMLElement | null {
+    if (!target?.closest('.try-compose')) return null;
+    return target.closest('[data-try-state]')?.querySelector<HTMLElement>('.try-bubbles > li:last-child') ?? null;
+  }
+
   function fitTarget() {
     const current = now();
     const player = root.closest<HTMLElement>('.player');
@@ -423,17 +434,25 @@ function setUp(root: HTMLElement) {
     const room = roomOnView();
     const target = targetOf(current);
     const fits = () => !target || target.getBoundingClientRect().bottom <= roomOnView().bottom;
-    // The page of the screen first, then the step's head, the frame's bar last.
-    showPart(target, room.phone ? room.bottom : Number.POSITIVE_INFINITY, false);
-    if (player && target && room.phone && !fits()) {
-      player.classList.add('is-tight');
-      showPart(target, roomOnView().bottom, false);
-      if (!fits()) showPart(target, roomOnView().bottom);
-      if (!fits()) {
-        player.classList.add('is-tighter');
-        showPart(target, roomOnView().bottom);
+    // The page of the screen first, then the step's head, the frame's bar last. With the row the
+    // task names kept in sight first (contextOf); when even the tightest head leaves the part under
+    // the keys that way, without it.
+    const place = (keep: HTMLElement | null) => {
+      player?.classList.remove('is-tight', 'is-tighter');
+      showPart(target, room.phone ? room.bottom : Number.POSITIVE_INFINITY, false, keep);
+      if (player && target && room.phone && !fits()) {
+        player.classList.add('is-tight');
+        showPart(target, roomOnView().bottom, false, keep);
+        if (!fits()) showPart(target, roomOnView().bottom, true, keep);
+        if (!fits()) {
+          player.classList.add('is-tighter');
+          showPart(target, roomOnView().bottom, true, keep);
+        }
       }
-    }
+    };
+    const keep = room.phone ? contextOf(target) : null;
+    place(keep);
+    if (keep && !fits()) place(null);
     if (room.phone) {
       clearKeysRow();
       hideUnderKeys();
