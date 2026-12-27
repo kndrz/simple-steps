@@ -10,7 +10,7 @@ check:
       - text: Perskaitau skaičius telefonu, ji užsirašys.
         why: Taip lengva sumaišyti du skaičius. Kontaktas nukeliauja be klaidų.
       - text: Nufotografuoju telefono ekraną ir nusiunčiu nuotrauką.
-        why: Tada ji turės perrašyti skaičius pati. Kontaktą išsaugotų iškart.
+        why: Tada ji turės perrašyti skaičius pati. Kontaktą ji išsaugotų iškart.
   - question: Kolega prašo jūsų draugo numerio, nes nori jam pasiūlyti darbą. Ką darote pirmiausia?
     answers:
       - text: Iškart nusiunčiu – darbas juk geras.

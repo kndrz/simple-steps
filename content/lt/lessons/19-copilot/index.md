@@ -82,25 +82,25 @@ steps:
     sensitive: true
     text: |
       Atsidarys puslapis „Sign into Copilot“. Mokėti nereikia, tinka „Google“ ar „Microsoft“ paskyra.
-    there: Ten spauskite apvalų mygtuką viršuje dešinėje, tada **Tęsti naudojant Google**.
+    there: Ten paspauskite apvalų mygtuką viršuje dešinėje, tada **Tęsti naudojant Google**.
     image:
       src: third-party/lt/19-copilot/2.webp
       alt: „Microsoft“ puslapis „Prisijungti“ su laukeliu el. pašto adresui. Rodyklė rodo į apibrėžtą mygtuką „Tęsti naudojant Google“ apačioje.
       marked: [Tęsti naudojant Google]
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
-    tip: 'Mygtuko „Download the app“ nespauskite: programėlės nereikia. „Google“ paskyros neturite? Įrašykite el. paštą ir spauskite **Tolyn**. Jokios paskyros nėra? Spauskite **Susikurkite!** ir sekite „Microsoft“ nurodymus – tai nemokama. Pokalbis atsidarė iš karto? Klausti galite ir neprisijungę, tik niekas neišsaugoma.'
+    tip: 'Mygtuko „Download the app“ nespauskite: programėlės nereikia. „Google“ paskyros neturite? Įrašykite el. pašto adresą ir paspauskite **Tolyn**. Jokios paskyros nėra? Paspauskite **Susikurkite!** ir vykdykite „Microsoft“ nurodymus – tai nemokama. Pokalbis atsidarė iš karto? Klausti galite ir neprisijungę, tik pokalbis neišsaugomas.'
   - title: Paklauskite „Copilot“
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
       Paprašykite skelbimo.
-    there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
+    there: Ten įklijuokite tekstą į laukelį ir paspauskite rodyklę.
     prompt: 'Parašyk skelbimą: parduodu dviratį, naudotas 2 metus, 120 eurų, Šiauliai.'
     image:
       src: media/shared/copilot/send.svg
       alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
       marked: [rodyklę]
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Ką DI pridėjo nuo savęs, palikite tik tada, jei tai tiesa.'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Ką DI pridėjo nuo savęs, palikite tik tada, jei tai tiesa.'
   - title: Dabar – jūsų skelbimas
     kind: do
     text: |
