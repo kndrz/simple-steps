@@ -13,7 +13,7 @@
 id: 262-email-bcc
 status: published
 unverified: "the down arrow at the end of the To box in the Gmail app not seen on a real phone; the help only says recipients can also go in Cc and Bcc"
-translatedFrom: {lang: lt, source: "08a3a5790b24", practice: "fa2e021fbbe5"}
+translatedFrom: {lang: lt, source: "a4f204681537", practice: "fa2e021fbbe5"}
 order: 531
 group: talk
 reviewed: 2026-12-27

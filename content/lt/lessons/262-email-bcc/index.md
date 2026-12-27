@@ -20,7 +20,7 @@ order: 531
 group: talk
 reviewed: 2026-12-27
 title: 'Laiškas daugeliui žmonių: adresus rašykite į „Bcc“'
-summary: Laukelio „Kam“ adresus mato visi gavėjai. Įrašyti į „Bcc“, jie lieka paslėpti – kiekvienas mato tik savo.
+summary: Laukelio „Kam“ adresus mato visi gavėjai. Į „Bcc“ įrašyti adresai lieka paslėpti – kiekvienas mato tik savo.
 minutes: 3
 recipe: how-to
 level: everyday
