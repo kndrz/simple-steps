@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 305 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Išjungėte, kad pokalbių programa nesileistų pati. Ar ji dingo iš kompiuterio?
+    answers:
+      - text: Taip, ji ištrinta.
+        why: Ne. Ji liko, tik nebesileidžia pati.
+      - text: Ne, ją galima atidaryti kaip visada.
+        right: true
+        why: Teisingai. Ji tik nebesileidžia įjungus kompiuterį.
+      - text: Ji ištrinsis po savaitės.
+        why: Ne. Programa liks, kol jos nepašalinsite patys.
+  - question: Sąraše matote programą, kurios nepažįstate. Ką darote?
+    answers:
+      - text: Išjungiu – nepažįstamų nereikia.
+        why: Gal ji reikalinga, pavyzdžiui, spausdintuvui. Nežinomą palikite.
+      - text: Palieku ją įjungtą.
+        right: true
+        why: Teisingai. Gal ji reikalinga, pavyzdžiui, garsui ar spausdintuvui.
+      - text: Išjungiu visas iš eilės.
+        why: Galite išjungti ir reikalingą. Išjunkite tik tas, kurias pažįstate.
+  - question: Kada pamatysite, ar kompiuteris įsijungia greičiau?
+    answers:
+      - text: Iš karto, nieko nedarant.
+        why: Ne. Programos nebesileis tik kitą kartą įjungus kompiuterį.
+      - text: Kai kitą kartą įjungsiu kompiuterį.
+        right: true
+        why: Teisingai. Tada pasileis tik tos programos, kurias palikote.
+      - text: Tik po kelių savaičių.
+        why: Ne, anksčiau. Skirtumą pajusite kitą kartą įjungę kompiuterį.

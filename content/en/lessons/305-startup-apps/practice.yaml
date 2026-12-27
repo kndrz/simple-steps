@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 305 (docs/LESSONS.md): each question gives a new example.
+# Translated from the Lithuanian; keep the order of the answers and right:.
+check:
+  - question: You stopped a chat program from starting by itself. Is it gone from the computer?
+    answers:
+      - text: Yes, it's deleted.
+        why: No. It's still there; it just doesn't start by itself.
+      - text: No, I can open it as always.
+        right: true
+        why: Right. It just doesn't start when you switch the computer on.
+      - text: It will be deleted in a week.
+        why: No. The program stays until you remove it yourself.
+  - question: In the list, you see a program you don't recognise. What do you do?
+    answers:
+      - text: Turn it off; I don't need strangers.
+        why: Maybe it's needed, for example for the printer. Leave what you don't know.
+      - text: Leave it on.
+        right: true
+        why: Right. Maybe it's needed, for example for sound or the printer.
+      - text: Turn them all off, one after another.
+        why: You may turn off one you need. Turn off only the ones you know.
+  - question: When will you see if the computer starts faster?
+    answers:
+      - text: Straight away, without doing anything.
+        why: No. The programs stop starting only the next time you switch the computer on.
+      - text: The next time I switch the computer on.
+        right: true
+        why: Right. Then only the programs you left will start.
+      - text: Only after a few weeks.
+        why: No, sooner. You'll notice the difference the next time you switch it on.
