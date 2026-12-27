@@ -78,7 +78,7 @@ try:
     - do: tap
       target: shot
       show: seats
-      ask: Naujas puslapis, ir vėl neaišku. Darykite tą patį – padarykite ekrano kopiją.
+      ask: Naujas puslapis – ir vėl neaišku. Darykite tą patį – padarykite ekrano kopiją.
       feedback:
         right: Nauja kopija, nes ekranas jau kitas.
         again: Pirmiausia parodykite DI šį naują ekraną. Mygtukas – viršuje.
@@ -123,7 +123,7 @@ check:
         why: DI mato tą patį ekraną kaip jūs ir įvardija vieną mygtuką.
       - text: Spaudžiu visus mygtukus iš eilės.
         why: Taip galite nueiti ne ten ar net sumokėti. Geriau paklausti DI su ekrano kopija.
-      - text: Uždarau puslapį ir pabandysiu kitą kartą, kai turėsiu laiko.
+      - text: Uždarau puslapį – pabandysiu kitą kartą, kai turėsiu laiko.
         why: Kitą kartą bus ta pati painiava. Dabar užtenka ekrano kopijos ir vieno klausimo.
   - question: Atsidarė mokėjimo puslapis, jame matyti jūsų kortelės numeris. Nežinote, ką spausti. Ką darote?
     image:

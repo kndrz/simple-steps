@@ -8,7 +8,7 @@ check:
         right: true
         why: Būtent. Adresatai atsiras patys.
       - text: Paprašau operatoriaus naujos SIM kortelės su jais.
-        why: Nauja SIM kortelė tuščia. Adresatai jūsų paskyroje.
+        why: Nauja SIM kortelė tuščia. Adresatai – jūsų paskyroje.
       - text: Visų pažįstamų iš naujo paklausiu numerių.
         why: Nereikia. Numeriai išliko jūsų paskyroje.
   - question: Kopija įjungta. Šiandien išsaugojote naujo meistro numerį. Ką dar reikia padaryti?

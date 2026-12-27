@@ -4,7 +4,7 @@ status: published
 order: 479
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "114f6357c675", practice: "3d91b147b993"}
+translatedFrom: {lang: lt, source: "a4e2dac18715", practice: "0e0ffe608d3d"}
 unverified: "The Android words (All services, Google Contacts sync, View settings, the switch's name) and the iPhone ones (See All, Contacts) come from Google's and Apple's official help pages (2026-12-26); nobody has checked them on a real phone"
 title: Keep your contacts in your account
 summary: Your phone is lost or you get a new one, and every number stays. Your contacts are kept in your Google or Apple account.

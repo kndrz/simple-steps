@@ -24,7 +24,7 @@
 id: 203-ai-fix-text
 status: published
 unverified: "nobody sent this request to ChatGPT: not seen on a real screen: whether AI finds all 5 mistakes, whether the text comes first and the list of changes under it, and whether the two sheets copy both"
-translatedFrom: {lang: lt, source: "f4a7556d7465", practice: "e0afbd8c8e29"}
+translatedFrom: {lang: lt, source: "3f6d413c3c30", practice: "e0afbd8c8e29"}
 order: 473
 group: talk
 reviewed: 2026-12-26

@@ -32,7 +32,7 @@ steps:
   - title: Graži pažintis
     kind: read
     text: |
-      Jis rašo kasdien, rūpestingas, gražiose nuotraukose. Susitikti vis nepavyksta, vaizdo skambučiui „neveikia kamera“. Po kelių savaičių – bėda.
+      Jis rašo kasdien, rūpinasi jumis, nuotraukose – gražus. Susitikti vis nepavyksta, per vaizdo skambutį vis „neveikia kamera“. Po kelių savaičių – bėda.
     example:
       got:
         from: Tomas
@@ -59,14 +59,14 @@ steps:
     away: true
     text: |
       Atidarykite pokalbį su artimu žmogumi. Įklijuokite šią žinutę ir išsiųskite.
-    prompt: Susipažinau internete su žmogumi. Gyvai nesame susitikę, o dabar jis prašo pinigų. Pažiūrėk, ar tai ne sukčius, prieš man ką nors siunčiant.
+    prompt: Susipažinau internete su žmogumi. Gyvai nesame susitikę, o dabar jis prašo pinigų. Padėk įvertinti, ar tai ne sukčius. Kol kas nieko nesiunčiau.
     image:
       src: media/shared/phone/paste.svg
-      alt: 'Telefone pirštas laikomas tuščiame teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: 'Telefone pirštas laikomas ant tuščio teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Telefone nukopijuokite žinutę, palaikykite pirštą ant laukelio ir spauskite **Įklijuoti**. Skaitote kompiuteriu? Parašykite savais žodžiais.
+    tip: Telefone nukopijuokite žinutę, palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Skaitote kompiuteriu? Parašykite savais žodžiais.
 country:
   step 3 warning: the police number, 112
   step 3 tip: 'where to report a scam in Lithuania: epolicija.lt'
 ---
-Profilio nuotraukos dažnai pavogtos iš kitų žmonių. Kas jus myli, tas neprašo pinigų iš žmogaus, kurio nėra matęs. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).
+Profilio nuotraukos dažnai pavogtos iš kitų žmonių. Žmogus, kuris jus myli, neprašo pinigų, jei jūsų niekada nematė. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).

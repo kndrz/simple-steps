@@ -14,7 +14,7 @@ check:
   - question: 'Telefonas klausia: „Leisti „Žemėlapiams“ naudoti jūsų vietą?“ Ką darote?'
     answers:
       - text: Neleidžiu – ir taip parodys.
-        why: Be vietos programėlė nežino, iš kur einate, ir negali vesti.
+        why: Be vietos programėlė nežino, iš kur einate, ir negali parodyti kelio.
       - text: Leidžiu, kai naudoju programėlę.
         right: true
         why: Taip telefonas žino, kur esate, ir veda žingsnis po žingsnio.

@@ -4,10 +4,10 @@ check:
   - question: Patikra rado vieną pažeistą slaptažodį ir penkis pasikartojančius. Ką keičiate pirmiausia?
     answers:
       - text: Pasikartojančius – jų daugiau.
-        why: Jie irgi svarbūs, bet pažeistą jau gali žinoti kiti. Jį keiskite pirmą.
+        why: Jie irgi svarbūs, bet pažeistą jau gali žinoti kiti. Jį keiskite pirmiausia.
       - text: Pažeistą – jis jau nutekėjęs.
         right: true
-        why: Tokį slaptažodį gali žinoti svetimi, todėl jį keiskite pirmą.
+        why: Tokį slaptažodį gali žinoti svetimi, todėl jį keiskite pirmiausia.
       - text: Nieko – kol kas niekas neprisijungė.
         why: Geriau nelaukti. Pažeistą slaptažodį pakeiskite dabar.
   - question: Banko ir el. pašto slaptažodis tas pats, patikra jį rodo tarp naudojamų keliose paskyrose. Ką darote?
@@ -19,7 +19,7 @@ check:
       - text: Vienoje pakeičiate į visai kitokį.
         right: true
         why: Tada nutekėjęs vienas slaptažodis neatvers kitos paskyros.
-  - question: Atėjo laiškas „Jūsų slaptažodis nutekėjo, spauskite čia“. Kaip pasitikrinti?
+  - question: Atėjo laiškas „Jūsų slaptažodis nutekėjo, paspauskite čia“. Kaip pasitikrinti?
     answers:
       - text: Paspaudžiate nuorodą laiške.
         why: Taip dažnai apgaudinėja sukčiai. Patikrą atidarykite patys.

@@ -10,11 +10,11 @@ check:
     answers:
       - text: Paieškoje pasirenku gretimą savivaldybę.
         right: true
-        why: Čia laukti mėnesį, o ten gali būti ir anksčiau. Paieška nieko nekainuoja.
+        why: Čia teks laukti mėnesį, o ten laikas gali būti ir anksčiau. Paieška nieko nekainuoja.
       - text: Registruojuosi pas kardiologą, jis laisvas anksčiau.
         why: Tai kitas gydytojas, akių jis netikrins. Geriau paieškokite gretimoje savivaldybėje.
       - text: Vakare ieškau dar kartą lygiai taip pat.
-        why: Greičiausiai matysite tą patį. Pakeiskite savivaldybę, ir laikų bus daugiau.
+        why: Greičiausiai matysite tą patį. Pasirinkite kitą savivaldybę – ten laikų gali būti daugiau.
   - question: Odos gydytojo eilutėje parašyta „Su siuntimu“. Siuntimo neturite. Ką darote?
     answers:
       - text: Registruojuosi vis tiek, gal priims.

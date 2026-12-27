@@ -52,9 +52,9 @@ teaches: [install-app]
 platforms: [android, iphone]
 short:
   - Atidarykite telefono programėlių parduotuvę. „Android“ telefone tai „Play“ parduotuvė, „iPhone“ – „App Store“.
-  - Spauskite didinamąjį stiklą ir parašykite programėlės pavadinimą.
+  - Paspauskite didinamąjį stiklą ir parašykite programėlės pavadinimą.
   - Patikrinkite pavadinimą ir kūrėją. Pirma eilutė dažnai būna reklama.
-  - Spauskite **Įdiegti** („iPhone“ – **Gauti**), palaukite ir atidarykite programėlę.
+  - Paspauskite **Įdiegti** („iPhone“ – **Gauti**), palaukite ir atidarykite programėlę.
   - Programėles imkite iš parduotuvės, ne iš nuorodos žinutėje. Įdiegti liepia skambinantis žmogus? Padėkite ragelį.
 explain:
   diagram: flow
@@ -84,7 +84,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite programėlę **„Play“ parduotuvė** (1) – spalvotą trikampį. Spauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Sąraše spauskite tą pavadinimą.
+      Atidarykite programėlę **„Play“ parduotuvė** (1) – spalvotą trikampį. Paspauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Sąraše paspauskite tą pavadinimą.
     image:
       src: media/shared/apps/store-android.svg
       alt: 'Du „Android“ telefonai. 1 – pradžios ekrane apibrėžta parduotuvės piktograma su trikampiu. 2 – atsidariusios parduotuvės viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu.'
@@ -96,7 +96,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Atidarykite programėlę **„App Store“** (1) – mėlyną piktogramą su balta raide A. Apačioje dešinėje spauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Sąraše spauskite tą pavadinimą.
+      Atidarykite programėlę **„App Store“** (1) – mėlyną piktogramą su balta raide A. Apačioje dešinėje paspauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Sąraše paspauskite tą pavadinimą.
     image:
       src: media/shared/apps/store-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – pradžios ekrane apibrėžta parduotuvės piktograma su raide A. 2 – atsidariusios parduotuvės apačioje dešinėje apibrėžtas apskritas mygtukas su didinamuoju stiklu.'
@@ -107,7 +107,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Spauskite pavadinimą „Wikipedia“. Jos puslapyje po pavadinimu turi būti kūrėjas „Wikimedia Foundation“ (1). Jei taip, spauskite **Įdiegti** (2).
+    text: Paspauskite pavadinimą „Wikipedia“. Jos puslapyje po pavadinimu turi būti kūrėjas „Wikimedia Foundation“ (1). Jei taip, paspauskite **Įdiegti** (2).
     image:
       src: media/shared/apps/page-android.svg
       alt: 'Programėlės puslapis „Android“ parduotuvėje. Dešinėje padidinta: 1 – po pavadinimu „Wikipedia“ apibrėžtas kūrėjas „Wikimedia Foundation“, 2 – apibrėžtas platus tamsus mygtukas.'
@@ -117,7 +117,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Sąraše spauskite pavadinimą „Wikipedia“, ne reklamą virš jo. Eilutėje su žvaigždutėmis raskite kūrėją (1). Jei tai „Wikimedia Foundation“, spauskite **Gauti** (2).
+    text: Sąraše paspauskite pavadinimą „Wikipedia“, ne reklamą virš jo. Eilutėje su žvaigždutėmis raskite kūrėją (1). Jei tai „Wikimedia Foundation“, paspauskite **Gauti** (2).
     image:
       src: media/shared/apps/page-iphone.svg
       alt: 'Programėlės puslapis „iPhone“ parduotuvėje. Dešinėje padidinta: 1 – eilutės su žvaigždutėmis gale apibrėžtas žmogaus ženklas ir nukirptas kūrėjo vardas, 2 – prie pavadinimo apibrėžtas tamsus mygtukas.'
@@ -127,23 +127,23 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Palaukite, kol programėlė įsidiegs. Vietoje vieno mygtuko atsiras du. Spauskite dešinįjį, „Atidaryti“ (ne „Pašalinti“) – programėlė atsidarys.
+    text: Palaukite, kol programėlė įsidiegs. Vietoje vieno mygtuko atsiras du. Paspauskite dešinįjį, „Atidaryti“ (ne „Pašalinti“) – programėlė atsidarys.
     image:
       src: media/shared/apps/open-android.svg
       alt: 'Tas pats puslapis, kai programėlė įdiegta. Dešinėje padidinta: vietoje vieno mygtuko – du, apibrėžtas dešinysis, tamsus.'
-    tip: Vėliau programėlę rasite tarp kitų – pradžios ekraną braukite aukštyn. Nebereikia? Parduotuvėje atidarykite jos puslapį ir spauskite **Pašalinti**.
+    tip: Vėliau programėlę rasite tarp kitų – pradžios ekraną braukite aukštyn. Nebereikia? Parduotuvėje atidarykite jos puslapį ir paspauskite **Pašalinti**.
   - title: Atidarykite programėlę
     kind: do
     sensitive: true
     only: [iphone]
     away: true
     text: |
-      Telefonas paprašys patvirtinti – veidu, pirštu ar kodu. Darykite, ką rodo ekranas. Kai programėlė įsidiegs, vietoje „Gauti“ atsiras **Atidaryti** – spauskite.
+      Telefonas paprašys patvirtinti – veidu, pirštu ar kodu. Darykite, ką rodo ekranas. Kai programėlė įsidiegs, vietoje „Gauti“ atsiras **Atidaryti** – paspauskite.
     image:
       src: media/shared/apps/open-iphone.svg
       alt: 'Tas pats puslapis, kai programėlė įdiegta. Dešinėje padidinta: prie pavadinimo „Wikipedia“ apibrėžtas tamsus mygtukas, kuris ją atidaro.'
       marked: [Atidaryti]
-    tip: Vėliau programėlę rasite pradžios ekrane. Nebereikia? Palaikykite pirštą ant jos piktogramos, spauskite **Pašalinti programą**, tada **Trinti programą**.
+    tip: Vėliau programėlę rasite pradžios ekrane. Nebereikia? Palaikykite pirštą ant jos piktogramos, paspauskite **Pašalinti programą**, tada **Trinti programą**.
   - title: Dabar – programėlė, kurios reikia jums
     kind: do
     away: true
@@ -151,7 +151,7 @@ steps:
     image:
       src: media/shared/apps/results.svg
       alt: 'Paieškos rezultatai telefono parduotuvėje. Dešinėje padidinta: 1 – pirmoje eilutėje tamsi reklamos žymė, 2 – apibrėžta antroji eilutė.'
-    tip: Kūrėjas turi būti ta įmonė ar įstaiga, kurios programėlės ieškote, – pavyzdžiui, jūsų bankas. Programėlė siūlo „3 dienas nemokamai“ ir prašo patvirtinti? Paskui pinigus ji nuskaitys pati. Tą langą uždarykite kryžiuku.
+    tip: Kūrėjas turi būti ta įmonė ar įstaiga, kurios programėlės ieškote, – pavyzdžiui, jūsų bankas. Programėlė siūlo „3 dienas nemokamai“ ir prašo patvirtinti? Po bandomųjų dienų ji pati ims nuskaičiuoti pinigus. Tą langą uždarykite kryžiuku.
     warning: 'Įdiegti liepia skambinantis žmogus? Padėkite ragelį: taip sukčiai perima telefoną.'
 ---
 Banko, orų ar autobusų bilietų programėlę įsidiegsite lygiai taip pat.

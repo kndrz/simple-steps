@@ -25,8 +25,8 @@ skills: {find-phone: Pasiruošti rasti pamestą telefoną}
 platforms: [android, iphone]
 short:
   - Pamestą telefoną rasite tik tada, jei paieška jame įjungta iš anksto.
-  - „Android“ telefone atidarykite **Nustatymai**, paspauskite didinamąjį stiklą, parašykite „Find Hub“ ir įjunkite „Leisti nustatyti įrenginio vietą“.
-  - „iPhone“ telefone atidarykite **Nustatymai**, savo vardą, **Lokatorius**, tada įjunkite **„iPhone“ lokatorius**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite didinamąjį stiklą, parašykite „Find Hub“ ir įjunkite jungiklį „Leisti nustatyti įrenginio vietą“.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite savo vardą, tada **Lokatorius** ir įjunkite **„iPhone“ lokatorius**.
   - Pametę telefoną, kitu telefonu ar kompiuteriu atidarykite [android.com/find](https://www.android.com/find) arba [icloud.com/find](https://www.icloud.com/find).
 steps:
   - title: Kam to reikia
@@ -39,13 +39,13 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „Find Hub“ ir paspauskite pirmąją eilutę (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „Find Hub“ ir paspauskite pirmąją eilutę (2).
     image:
       src: media/shared/findphone/findphone-find-android.svg
       alt: 'Du telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su vietos ženklu.'
       marked: [didinamąjį stiklą]
       unmarked: {Nustatymai: earlier}
-    tip: Paieška nieko nerado? „Samsung“ telefone atidarykite **Nustatymai**, tada **Google**, **Visos paslaugos** ir **Find Hub**. Kituose telefonuose parašykite „pamest“ arba „rasti“.
+    tip: Paieška nieko nerado? „Samsung“ telefone atidarykite programėlę **Nustatymai**, tada **Google**, **Visos paslaugos** ir **Find Hub**. Kituose telefonuose parašykite „pamest“ arba „rasti“.
   - title: Įjunkite telefono paiešką
     kind: do
     only: [android]
@@ -55,11 +55,11 @@ steps:
       src: media/shared/findphone/findphone-on-android.svg
       alt: 'Telefonas su dideliu vietos ženklu viršuje. 1 – po juo apibrėžtas įjungtas žalias jungiklis.'
     tip: Telefonas prašo prisijungti prie „Google“ paskyros? Prisijunkite – be paskyros telefono rasti nepavyks. Dar patikrinkite, ar įjungta **Vietovė**.
-  - title: Atidarykite „Lokatorius“
+  - title: Atidarykite skiltį „Lokatorius“
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai**. Viršuje paspauskite savo vardą (1), tada **Lokatorius** (2).
+    text: Atidarykite programėlę **Nustatymai**. Viršuje paspauskite savo vardą (1), tada **Lokatorius** (2).
     image:
       src: media/shared/findphone/findphone-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų viršuje apibrėžta eilutė su apvalia nuotrauka ir vardu. 2 – kitame ekrane apibrėžta eilutė su radaro ženklu.'
@@ -79,16 +79,16 @@ steps:
   - title: Kaip rasti pametus
     kind: read
     only: [android]
-    text: Pametę telefoną, kitu telefonu ar kompiuteriu atidarykite [android.com/find](https://www.android.com/find). Prisijunkite prie tos pačios „Google“ paskyros, kuri yra telefone. Telefoną pamatysite žemėlapyje ir galėsite priversti jį suskambėti. Adresą užsirašykite.
+    text: Pametę telefoną, kitu telefonu ar kompiuteriu atidarykite [android.com/find](https://www.android.com/find). Prisijunkite prie tos pačios „Google“ paskyros, kurią naudojate telefone. Telefoną pamatysite žemėlapyje ir galėsite priversti jį suskambėti. Adresą užsirašykite.
     image:
       src: media/shared/findphone/findphone-later-android.svg
       alt: 'Nešiojamasis kompiuteris rodo žemėlapį su mėlynu vietos ženklu. Šalia – „Android“ telefonas su tuo pačiu ženklu.'
   - title: Kaip rasti pametus
     kind: read
     only: [iphone]
-    text: Pametę telefoną, kitu telefonu ar kompiuteriu atidarykite [icloud.com/find](https://www.icloud.com/find). Prisijunkite prie tos pačios „Apple“ paskyros, kuri yra telefone. Telefoną pamatysite žemėlapyje ir galėsite priversti jį suskambėti. Adresą užsirašykite.
+    text: Pametę telefoną, kitu telefonu ar kompiuteriu atidarykite [icloud.com/find](https://www.icloud.com/find). Prisijunkite prie tos pačios „Apple“ paskyros, kurią naudojate telefone. Telefoną pamatysite žemėlapyje ir galėsite priversti jį suskambėti. Adresą užsirašykite.
     image:
       src: media/shared/findphone/findphone-later-iphone.svg
       alt: 'Nešiojamasis kompiuteris rodo žemėlapį su mėlynu vietos ženklu. Šalia – „iPhone“ su tuo pačiu ženklu.'
 ---
-Telefonas suskambės visu garsu net tada, kai jo garsas išjungtas.
+Telefonas suskambės visu garsu net tada, kai garsas išjungtas.

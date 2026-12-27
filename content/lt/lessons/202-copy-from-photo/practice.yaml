@@ -27,7 +27,7 @@ check:
       - text: Įklijuoju tą patį numerį iš naujo.
         why: Kopija ta pati, todėl ir klaida joje liktų ta pati. Reikia palyginti su popieriumi.
       - text: Nieko, juk vieną kartą jau tikrinau.
-        why: Vieną klaidą lengva praleisti. Kai mokate, palyginkite du kartus.
+        why: Patikrinus vieną kartą, klaida gali likti nepastebėta. Kai mokate, palyginkite du kartus.
       - text: Dar kartą palyginu su popieriumi.
         right: true
         why: Per klaidą pinigai gali nukeliauti ne ten. Antras patikrinimas trunka kelias sekundes.

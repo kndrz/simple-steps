@@ -28,9 +28,9 @@ platforms: [android, iphone]
 short:
   - Naujiniai taiso klaidas ir užtaiso spragas, pro kurias lenda sukčiai.
   - Prijunkite kroviklį ir prisijunkite prie „Wi-Fi“.
-  - „Android“ telefone atidarykite **Nustatymai**, **Sistema**, **Programinės įrangos naujiniai**. Nėra? „Nustatymų“ paieškoje parašykite „naujin“.
-  - „iPhone“ telefone atidarykite **Nustatymai**, **Bendrieji**, **Programinės įrangos atnaujinimas**.
-  - Yra naujinys? Spauskite mygtuką, kuris jį atsisiunčia ir įdiegia. Jei paprašys kodo, įveskite jį; parodys dar vieną mygtuką – paspauskite ir jį. Tai gali užtrukti iki valandos.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, tada **Sistema**, **Programinės įrangos naujiniai**. Nėra? „Nustatymų“ paieškoje parašykite „naujin“.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, tada **Bendrieji**, **Programinės įrangos atnaujinimas**.
+  - Yra naujinys? Paspauskite mygtuką, kuris jį atsisiunčia ir įdiegia. Paprašys kodo – įrašykite jį. Atsiras dar vienas mygtukas – paspauskite ir jį. Tai gali užtrukti iki valandos.
 steps:
   - title: Kam to reikia
     kind: read
@@ -43,35 +43,35 @@ steps:
     only: [android]
     away: true
     text: |
-      Prijunkite kroviklį ir prisijunkite prie „Wi-Fi“. Atidarykite programėlę **Nustatymai**. Spauskite **Sistema** (1), tada **Programinės įrangos naujiniai** (2). Nerandate eilutės **Sistema**? Viršuje paspauskite didinamąjį stiklą ir parašykite „naujin“.
+      Prijunkite kroviklį ir prisijunkite prie „Wi-Fi“. Atidarykite programėlę **Nustatymai**. Paspauskite **Sistema** (1), tada **Programinės įrangos naujiniai** (2). Nerandate eilutės **Sistema**? Viršuje paspauskite didinamąjį stiklą ir parašykite „naujin“.
     image:
       src: media/shared/update/update-path-android.svg
       alt: 'Du „Android“ telefonai su nustatymų sąrašu. 1 – apibrėžta eilutė sąrašo apačioje. 2 – kitame puslapyje apibrėžta pirmoji eilutė su apskritos rodyklės ženklu.'
       marked: [Sistema, Programinės įrangos naujiniai]
       unmarked: {Nustatymai: earlier}
-    tip: Paieškoje užtenka žodžio pradžios. Spauskite pirmą eilutę, kuri atsiras. Atsidarė dar vienas sąrašas? Spauskite **Sistemos naujinys**.
+    tip: Paieškoje užtenka žodžio pradžios. Paspauskite pirmą eilutę, kuri atsiras. Atsidarė dar vienas sąrašas? Paspauskite **Sistemos naujinys**.
   - title: Raskite naujinius
     kind: do
     only: [iphone]
     away: true
     text: |
-      Prijunkite kroviklį ir prisijunkite prie „Wi-Fi“. Atidarykite programėlę **Nustatymai**. Spauskite **Bendrieji** (1), tada **Programinės įrangos atnaujinimas** (2).
+      Prijunkite kroviklį ir prisijunkite prie „Wi-Fi“. Atidarykite programėlę **Nustatymai**. Paspauskite **Bendrieji** (1), tada **Programinės įrangos atnaujinimas** (2).
     image:
       src: media/shared/update/update-path-iphone.svg
       alt: 'Du „iPhone“ telefonai su nustatymų sąrašu. 1 – apibrėžta eilutė su krumpliaračiu sąrašo viduryje. 2 – kitame puslapyje apibrėžta antroji eilutė su apskritos rodyklės ženklu.'
       marked: [Bendrieji, Programinės įrangos atnaujinimas]
       unmarked: {Nustatymai: earlier}
-    tip: Nerandate? „Nustatymuose“ paspauskite paiešką (ekrano apačioje, senesniame „iPhone“ – viršuje), parašykite „atnaujin“ ir spauskite eilutę, kuri atsiras.
+    tip: Nerandate? „Nustatymuose“ paspauskite paiešką (ekrano apačioje, senesniame „iPhone“ – viršuje), parašykite „atnaujin“ ir paspauskite eilutę, kuri atsiras.
   - title: Įdiekite naujinį, jei jis yra
     kind: do
     away: true
     text: |
-      Diegimas gali užtrukti iki valandos, tad pradėkite, kai turite laiko. Spauskite mygtuką, kuris atsisiunčia ir įdiegia naujinį (1). Prašo telefono kodo? Įveskite. Kai telefonas įsijungs, atidarykite naršyklę ir spauskite **Toliau**.
+      Diegimas gali užtrukti iki valandos. Paspauskite mygtuką, kuris atsisiunčia ir įdiegia naujinį (1). Prašo telefono kodo? Įrašykite. Kai telefonas įsijungs, grįžkite į šią pamoką naršyklėje ir paspauskite **Toliau**.
     image:
       src: media/shared/update/update-install.svg
       alt: 'Telefone – naujinio puslapis su apskritos rodyklės ženklu ir aprašymu. Apačioje – tamsus mygtukas. Dešinėje jis padidintas ir apibrėžtas (1).'
       marked: [mygtuką]
-    tip: Rašo, kad naujausia versija jau įdiegta? Viskas gerai, spauskite **Toliau**. Įsijungęs telefonas prašo SIM PIN? Tai SIM kortelės kodas, ne telefono. Tris kartus suklydus, kortelė užsiblokuoja.
+    tip: Rašo, kad naujausia versija jau įdiegta? Viskas gerai, paspauskite **Toliau**. Įsijungęs telefonas prašo SIM PIN? Tai SIM kortelės kodas, ne telefono. Tris kartus įrašius neteisingai, kortelė užsiblokuoja.
     warning: Kol diegiama, telefono neišjunkite ir neatjunkite kroviklio.
 ---
 Telefonas dažnai pasiūlo atnaujinti pats. Sutikite – geriausia vakare, prie kroviklio.

@@ -52,9 +52,9 @@ country:
   step 5 tip: kokiais būdais prisijungiama prie šalies svetainės
 short:
   - 'Paspauskite **Atidaryti esveikata.lt**. Prisijungti dar nereikia.'
-  - Pasirinkite savivaldybę, parašykite gydytojo specialybę ir spauskite **Ieškoti**.
+  - Pasirinkite savivaldybę, parašykite gydytojo specialybę ir paspauskite **Ieškoti**.
   - 'Sąrašas platesnis už ekraną: braukite jį į kairę. Savo poliklinikos eilutėje paspauskite skaičių.'
-  - Pasirinkite dieną ir laiką, tada spauskite **Registruotis** ir prisijunkite.
+  - Pasirinkite dieną ir laiką, tada paspauskite **Registruotis** ir prisijunkite.
   - Užregistruotą vizitą rasite skiltyje „Planuojami vizitai“.
 open: {url: https://ipr.esveikata.lt, label: esveikata.lt}
 explain:
@@ -86,7 +86,7 @@ steps:
     kind: do
     open: {url: https://ipr.esveikata.lt, label: esveikata.lt, name: esveikata.lt}
     text: Svetainėje esveikata.lt ieškokite laiko pas šeimos gydytoją. Prisijungti dar nereikia.
-    there: Ten rinkitės savivaldybę (1), rašykite „šeimos“, spauskite radinį (2), tada **Ieškoti** (3).
+    there: Ten pasirinkite savivaldybę (1), parašykite „šeimos“, paspauskite pasiūlytą eilutę (2), tada **Ieškoti** (3).
     image:
       src: media/shared/services/doctor-search.svg
       alt: 'Registracijos svetainė telefone, dešinėje padidinta paieškos forma. 1 – pirmasis laukelis. 2 – ketvirtasis laukelis su raidėmis ir pasiūlyta eilutė po juo. 3 – mygtukas su didinamuoju stiklu.'
@@ -97,14 +97,14 @@ steps:
     text: |
       Palaukite, kol atsiras sąrašas, ir braukite jį į kairę (1). Matysite anksčiausią laiką (2).
 
-      Eilutėje poliklinikos, prie kurios esate prisirašę, paspauskite mėlyną skaičių (3) – tiek yra laisvų laikų.
+      Poliklinikos, prie kurios esate prisirašę, eilutėje paspauskite mėlyną skaičių (3) – tiek yra laisvų laikų.
     image:
       src: media/shared/services/doctor-list.svg
       alt: 'Svetainė telefone: 1 – pirštas braukia įstaigų sąrašą į kairę. Dešinėje padidintas pastumtas sąrašas: 2 – pirmos eilutės data ir laikas, 2026-12-17 07:00, 3 – mėlynas skaičius 12 tos eilutės gale.'
     tip: Stulpelis „Siuntimo poreikis“ rodo, ar reikia siuntimo. Prie poliklinikos dar neprisirašėte arba sąrašas tuščias? Skambinkite į registratūrą.
   - title: Reikia vizito? Užsiregistruokite
     kind: do
-    text: Kalendoriuje pažymėta pirmoji laisva diena (1). Laikų sąrašą braukite į kairę (2) ir savo laiko eilutėje spauskite **Registruotis** (3).
+    text: Kalendoriuje pažymėta pirmoji laisva diena (1). Laikų sąrašą braukite į kairę (2) ir savo laiko eilutėje paspauskite **Registruotis** (3).
     image:
       src: media/shared/services/doctor-time.svg
       alt: 'Svetainės kalendorius ir laikų sąrašas iš arti: 1 – kalendoriuje pažymėta diena, 2 – pirštas braukia laikų sąrašą į kairę. Dešinėje – pastumtas sąrašas: 3 – tamsus mygtukas antros eilutės gale.'
@@ -114,14 +114,14 @@ steps:
     kind: read
     sensitive: true
     text: |
-      Paspaudus **Registruotis**, svetainė paprašo prisijungti. Pasirinkite telefoną (1) ir sutikrinkite kodą (2).
+      Kai paspausite **Registruotis**, svetainė paprašys prisijungti. Pasirinkite telefoną (1) ir palyginkite kodą (2).
 
       Grįžę į registracijos svetainę, įrašykite telefono numerį ir patvirtinkite vizitą.
     image:
       src: media/shared/services/login-choose.svg
       alt: 'Du puslapiai. Kairiajame – trys prisijungimo būdai; vidurinis, su telefonu, apibrėžtas ir pažymėtas 1. Dešiniajame apibrėžtas kodas 4827, pažymėtas 2.'
       unmarked: {Registruotis: earlier}
-    tip: Lietuvoje spauskite **Prisijungti per valdžios vartus** ir pasirinkite savo banką. Kaip patvirtinti telefonu, rodo [prisijungimo prie banko pamoka](lesson:29-confirm-on-phone).
+    tip: Lietuvoje paspauskite **Prisijungti per valdžios vartus** ir pasirinkite savo banką. Kaip patvirtinti telefonu, rodo [prisijungimo prie banko pamoka](lesson:29-confirm-on-phone).
 ---
 Pamokoje ieškojote laiko pas šeimos gydytoją. Pas kitus gydytojus ieškoma lygiai taip pat.
 

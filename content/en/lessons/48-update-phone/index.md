@@ -13,7 +13,7 @@ id: 48-update-phone
 status: published
 order: 130
 group: device
-translatedFrom: {lang: lt, source: "ba7a0757cc50", practice: "5eea3554fbcc"}
+translatedFrom: {lang: lt, source: "1b86b98a8933", practice: "40369ff9b261"}
 reviewed: 2026-12-24
 title: Update your phone
 summary: Updates close the gaps scammers creep through. Find the update in Settings and install it.

@@ -4,9 +4,9 @@
 check:
   - question: Esate svečiuose pas draugą. Kaip prisijungti prie jo „Wi-Fi“?
     answers:
-      - text: Paprašau pavadinimo ir slaptažodžio, tada renkuosi tinklą.
+      - text: Paprašau pavadinimo ir slaptažodžio, tada pasirenku tinklą.
         right: true
-        why: Taip. Šeimininkai žino abu, arba jie ant interneto dėžutės.
+        why: Taip. Šeimininkai juos žino, be to, jie dažnai užrašyti ant interneto dėžutės.
       - text: Pasirenku bet kurį tinklą be spynos ženklo.
         why: Tai gali būti kaimynų ar parduotuvės tinklas. Paklauskite, kuris yra draugo.
       - text: Slaptažodį įrašau į interneto naršyklę.
@@ -17,7 +17,7 @@ check:
         why: Kitas tinklas – ne jūsų. Įrašykite to paties tinklo slaptažodį dar kartą.
       - text: Įrašau dar kartą ir tikrinu didžiąsias raides.
         right: true
-        why: Dažniausiai klaida ten. „A“ ir „a“ slaptažodyje skiriasi.
+        why: Dažniausiai suklystama būtent čia. „A“ ir „a“ slaptažodyje skiriasi.
       - text: Perkraunu telefoną ir laukiu, kol prisijungs.
         why: Neteisingas slaptažodis nuo to netaps teisingas. Įrašykite jį dar kartą.
   - question: Vakar prisijungėte prie namų „Wi-Fi“. Šiandien grįžote namo. Ką reikia daryti?

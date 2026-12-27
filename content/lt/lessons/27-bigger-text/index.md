@@ -34,8 +34,8 @@ teaches: [text-size]
 platforms: [android, iphone]
 short:
   - Atidarykite programėlę **Nustatymai** – tą, su krumpliaračiu.
-  - „Android“ telefone viršuje spauskite didinamąjį stiklą, parašykite **Šrifto dydis** ir atidarykite tą eilutę.
-  - „iPhone“ telefone spauskite **Ekranas ir šviesumas**, tada **Teksto dydis**.
+  - „Android“ telefone viršuje paspauskite didinamąjį stiklą, parašykite **Šrifto dydis** ir atidarykite tą eilutę.
+  - „iPhone“ telefone paspauskite **Ekranas ir šviesumas**, tada **Teksto dydis**.
   - Slankiklį traukite į dešinę – raidės didėja. Per didelės? Traukite jį į kairę.
 explain:
   diagram: before-after
@@ -49,7 +49,7 @@ explain:
 steps:
   - title: Ta pati žinutė prieš ir po
     kind: read
-    text: Kairėje žinutė mažomis raidėmis, dešinėje – ta pati, didesnėmis. Taip galite ir savo telefone.
+    text: Kairėje žinutė mažomis raidėmis, dešinėje – ta pati, didesnėmis. Taip galite padaryti ir savo telefone.
     image:
       src: media/shared/basics/text-size-before-after.svg
       alt: Du telefonai su tuo pačiu pokalbiu. Kairėje žinučių raidės mažos, rodyklė, dešinėje tos pačios žinutės didelėmis raidėmis.
@@ -58,25 +58,25 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite **Nustatymai** – programėlę su krumpliaračiu. Viršuje spauskite didinamąjį stiklą (1), parašykite **Šrifto dydis** ir atidarykite tą eilutę (2). Slankiklį patraukite į dešinę.
+      Atidarykite programėlę **Nustatymai** – tą, su krumpliaračiu. Viršuje paspauskite didinamąjį stiklą (1), parašykite **Šrifto dydis** ir atidarykite tą eilutę (2). Slankiklį patraukite į dešinę.
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodžius, apibrėžta pirmoji rasta eilutė.'
       marked: [Šrifto dydis]
       unmarked: {Nustatymai: earlier}
-    tip: Pradžios ekrane krumpliaračio nėra? Perbraukite nuo apačios aukštyn – atsidarys visos programėlės. Paieškos nėra? Atidarykite eilutę **Ekranas**, šrifto dydis dažnai būna joje.
+    tip: Pradiniame ekrane krumpliaračio nėra? Braukite nuo apačios aukštyn – atsidarys visos programėlės. Paieškos nėra? Atidarykite eilutę **Ekranas**, šrifto dydis dažnai būna joje.
   - title: Padidinkite savo raides
     kind: do
     only: [iphone]
     away: true
     text: |
-      Atidarykite **Nustatymai** – programėlę su krumpliaračiu. Spauskite **Ekranas ir šviesumas** (1), tada **Teksto dydis** (2). Slankiklį patraukite į dešinę.
+      Atidarykite programėlę **Nustatymai** – tą, su krumpliaračiu. Paspauskite **Ekranas ir šviesumas** (1), tada **Teksto dydis** (2). Slankiklį patraukite į dešinę.
     image:
       src: media/shared/basics/settings-text-size.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su saule. 2 – atsidariusiame puslapyje apibrėžta eilutė po dviem mažais telefonais.'
       marked: [Ekranas ir šviesumas, Teksto dydis]
       unmarked: {Nustatymai: earlier}
-    tip: Slankiklis jau gale, o raidės vis dar per mažos? Nustatymuose spauskite **Prieinamumas**, **Ekranas ir teksto dydis**, **Padidintas tekstas** ir įjunkite **Didesni prieinamumo dydžiai**. Tada tame puslapyje patraukite slankiklį į dešinę.
+    tip: Slankiklis jau gale, o raidės vis dar per mažos? Nustatymuose paspauskite **Prieinamumas**, **Ekranas ir teksto dydis**, **Padidintas tekstas** ir įjunkite jungiklį **Didesni prieinamumo dydžiai**. Tada tame puslapyje patraukite slankiklį į dešinę.
   - title: 'Atidarykite žinutes: ar patogu?'
     kind: do
     away: true
@@ -85,6 +85,6 @@ steps:
     image:
       src: media/shared/basics/text-size-slider-smaller.svg
       alt: 'Du telefonai. Kairėje raidės didelės, apibrėžtas slankiklio rutuliukas (1) arti didelės raidės A. Dešinėje rutuliukas patrauktas į kairę, raidės mažesnės.'
-    tip: Kelios programėlės raidžių dydį pasirenka pačios – jose jis nepasikeis. Dydį galite keisti kada panorėję.
+    tip: Kelios programėlės raidžių dydį pasirenka pačios – jose jis nepasikeis. Dydį galite keisti kada tik norite.
 ---
 Naujas dydis galioja žinutėse, nustatymuose ir daugumoje programėlių.

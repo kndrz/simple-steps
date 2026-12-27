@@ -8,7 +8,7 @@ check:
   - question: Padidinote raides, bet žinutė nebetelpa į ekraną. Ką darote?
     image:
       src: media/shared/basics/text-size-slider.svg
-      alt: 'Du telefonai su slankikliu tarp mažos ir didelės raidės A. Kairėje raidės mažos, slankiklio rutuliukas apibrėžtas. Dešinėje rutuliukas nutemptas į dešinę, raidės didelės.'
+      alt: 'Du telefonai su slankikliu tarp mažos ir didelės raidės A. Kairėje raidės mažos, slankiklio rutuliukas apibrėžtas. Dešinėje rutuliukas patrauktas į dešinę, raidės didelės.'
     answers:
       - text: Tą patį slankiklį patraukiu į kairę.
         right: true
@@ -22,8 +22,8 @@ check:
       - text: Nustatymuose paspaudžiu paiešką ir parašau „dydis“.
         right: true
         why: Paieška randa eilutę, kad ir kaip gamintojas sudėliojo nustatymus.
-      - text: Spaudau eilutes iš eilės, kol rasiu.
-        why: Taip ilgai ir lengva pasiklysti. Paieška randa eilutę iš karto.
+      - text: Spaudžiu eilutes iš eilės, kol rasiu.
+        why: Tai ilgai užtrunka, ir nesunku pasiklysti. Paieška randa eilutę iš karto.
       - text: Niekaip. Kiekvienam telefonui reikia savo pamokos.
         why: Nereikia. Paieška nustatymuose veikia beveik kiekviename telefone.
   - question: Raidės padidėjo žinutėse, bet vienoje programėlėje liko mažos. Ką tai reiškia?

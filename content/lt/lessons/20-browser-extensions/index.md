@@ -29,11 +29,11 @@ teaches: [browser-extension]
 platforms: [windows, mac, chromebook]
 short:
   - Plėtinys – maža papildoma programa kompiuterio naršyklėje. Nepažįstamas plėtinys dažnai ir rodo reklamas.
-  - Naršyklės „Chrome“ viršuje, dešinėje, spauskite dėlionės detalę – atsidarys plėtinių sąrašas.
-  - 'Šalia plėtinio, kurio nepažįstate, spauskite tris taškus, **Pašalinti iš „Chrome“**, tada **Pašalinti**.'
+  - Naršyklės „Chrome“ viršuje, dešinėje, paspauskite dėlionės detalę – atsidarys plėtinių sąrašas.
+  - 'Šalia plėtinio, kurio nepažįstate, paspauskite tris taškus, **Pašalinti iš „Chrome“**, tada **Pašalinti**.'
 explain:
   image: media/shared/explain/toolbox.svg
-  alt: Ant grindų stovi mėlyna įrankių dėžė su plaktuku ir atsuktuvu. Iš vienos pusės stovi žmogus. Iš kitos kitas žmogus tiesia dar vieną įrankį – geltoną veržliaraktį.
+  alt: Ant grindų stovi mėlyna įrankių dėžė su plaktuku ir atsuktuvu. Vienoje pusėje stovi žmogus. Kitoje kitas žmogus tiesia dar vieną įrankį – geltoną veržliaraktį.
   lines:
     - Naršyklė – jūsų įrankių dėžė. Plėtinys – įrankis, kurį kažkas į ją įdėjo.
     - Įrankius, kuriuos naudojate, pažįstate patys.
@@ -43,7 +43,7 @@ steps:
   - title: Kas čia įdiegta?
     kind: read
     text: |
-      Toks sąrašas būna naršyklėje. Ko neprisimenate įsidiegę, tą galite pašalinti.
+      Panašų sąrašą rasite savo naršyklėje. Ko neprisimenate įsidiegę, tą galite pašalinti.
 
       Ženklai, kad plėtinys blogas: atsirado, kai svetainė vertė ką nors įsidiegti. Arba po jo pasikeitė paieškos puslapis ir visur lenda reklamos.
     compare:
@@ -59,22 +59,22 @@ steps:
   - title: Atidarykite savo sąrašą
     kind: do
     away: browser
-    text: Naršyklės „Chrome“ viršuje, dešinėje, spauskite dėlionės detalę. Atsidarys jūsų plėtinių sąrašas.
+    text: Naršyklės „Chrome“ viršuje, dešinėje, paspauskite dėlionės detalę. Atsidarys jūsų plėtinių sąrašas.
     image:
       src: media/shared/browser/extension.svg
       alt: Naršyklės langas. Puslapyje – didelė dėlionės detalė. Rodyklė nuo jos veda į mygtuką su dėlionės detale viršuje dešinėje, jis apibrėžtas.
-    tip: Dėlionės detalės nėra? Viršuje dešinėje spauskite tris taškus, tada **Plėtiniai** ir **Tvarkyti plėtinius**. Ten po plėtiniu, kurio nepažįstate, spauskite **Pašalinti**, tada dar kartą **Pašalinti**. Naudojate „Edge“? Ten dėlionės detalė yra toje pačioje vietoje, tik meniu eilutė vadinasi **Pašalinti iš „Microsoft Edge“**.
+    tip: Dėlionės detalės nėra? Viršuje dešinėje paspauskite tris taškus, tada **Plėtiniai** ir **Tvarkyti plėtinius**. Ten po plėtiniu, kurio nepažįstate, paspauskite **Pašalinti**, tada dar kartą **Pašalinti**. Naudojate „Edge“? Ten dėlionės detalė yra toje pačioje vietoje, tik meniu eilutė vadinasi **Pašalinti iš „Microsoft Edge“**.
   - title: Pašalinkite, ko nepažįstate
     kind: do
     away: browser
-    text: Šalia plėtinio, kurio nepažįstate, spauskite tris taškus (1), **Pašalinti iš „Chrome“** (2), tada **Pašalinti**.
+    text: Šalia plėtinio, kurio nepažįstate, paspauskite tris taškus (1), **Pašalinti iš „Chrome“** (2), tada **Pašalinti**.
     image:
       src: media/shared/browser/extension-remove.svg
       alt: Plėtinių sąrašas. Trys taškai šalia pirmojo plėtinio apibrėžti ir pažymėti skaičiumi 1. Atsidariusiame meniu eilutė su šiukšliadėže apibrėžta ir pažymėta skaičiumi 2.
       marked: [Pašalinti iš „Chrome“]
       unmarked: {Pašalinti: later}
-    tip: 'Kol buvo nepažįstamas plėtinys, jungėtės prie banko ar el. pašto? Pakeiskite tą slaptažodį: [pamoka apie slaptažodžius](lesson:03-passwords). Nepažįstamų plėtinių nėra? Reklamos gali ateiti iš [svetainių pranešimų](lesson:88-site-notifications). Suklydote? Pašalintą plėtinį vėl įsidiegsite iš „Chrome“ internetinės parduotuvės.'
+    tip: 'Kol buvo įdiegtas nepažįstamas plėtinys, jungėtės prie banko ar el. pašto? Pakeiskite tą slaptažodį: [pamoka apie slaptažodžius](lesson:03-passwords). Nepažįstamų plėtinių nėra? Reklamos gali ateiti iš [svetainių pranešimų](lesson:88-site-notifications). Suklydote? Pašalintą plėtinį vėl įsidiegsite iš „Chrome“ internetinės parduotuvės.'
 ---
-Plėtinys – maža papildoma programa naršyklei. Nepažįstamą pašalinti užtrunka minutę, o reklamų sumažėja.
+Plėtinys – maža papildoma programa naršyklei. Nepažįstamą pašalinsite per minutę, ir reklamų sumažės.
 
 Reikės kompiuterio su naršykle „Chrome“.

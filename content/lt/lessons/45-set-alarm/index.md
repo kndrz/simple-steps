@@ -85,4 +85,4 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžta paryškinta valandų ir minučių eilutė. 2 – viršuje dešinėje apibrėžta varnelė mėlyname apskritime.'
     tip: Kad skambėtų kasdien, paspauskite žadintuvą sąraše ir pažymėkite savaitės dienas. Žadintuvo nebereikia? Išjunkite jo jungiklį sąraše.
 ---
-Žadintuvas suskamba vieną kartą. Vaistams kasdien paspauskite jį sąraše ir pažymėkite savaitės dienas. Telefonas turi būti įjungtas, o interneto nereikia.
+Žadintuvas suskamba vieną kartą. Kad kasdien primintų apie vaistus, paspauskite jį sąraše ir pažymėkite savaitės dienas. Telefonas turi būti įjungtas, o interneto nereikia.

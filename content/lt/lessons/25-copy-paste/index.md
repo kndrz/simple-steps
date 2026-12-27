@@ -26,8 +26,8 @@ level: start
 teaches: [copy-paste]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Telefone palaikykite pirštą ant žinutės, kol atsiras meniu. Spauskite **Kopijuoti**.
-  - Tada palaikykite pirštą laukelyje, kur tekstas turi atsirasti. Spauskite **Įklijuoti**.
+  - Telefone palaikykite pirštą ant žinutės, kol atsiras meniu. Paspauskite **Kopijuoti**.
+  - Tada palaikykite pirštą ant laukelio, kuriame turi atsirasti tekstas. Paspauskite **Įklijuoti**.
   - Kompiuteryje pažymėkite tekstą pele. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite C. Ten, kur reikia, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.
 explain:
   diagram: flow
@@ -49,7 +49,7 @@ steps:
   - title: Nukopijuokite šią žinutę
     kind: read
     only: [android, iphone]
-    text: Palaikykite pirštą ant žinutės, kol atsiras meniu. Spauskite **Kopijuoti**.
+    text: Palaikykite pirštą ant žinutės, kol atsiras meniu. Paspauskite **Kopijuoti**.
     example:
       got:
         from: Ana
@@ -57,7 +57,7 @@ steps:
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsidarė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
-    tip: Pažymėtas tik vienas žodis? Patempkite abu mėlynus žymeklius iki žinutės pradžios ir galo, tada spauskite **Kopijuoti**.
+    tip: Pažymėtas tik vienas žodis? Patempkite abu mėlynus žymeklius iki žinutės pradžios ir galo, tada paspauskite **Kopijuoti**.
   - title: Nukopijuokite šią žinutę
     kind: read
     only: [windows, mac, chromebook]
@@ -75,10 +75,10 @@ steps:
     only: [android, iphone]
     away: none
     field: Įklijuokite čia
-    text: Palaikykite pirštą laukelyje ir spauskite **Įklijuoti**. Žinutė atsirado? Pavyko.
+    text: Palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Žinutė atsirado? Pavyko.
     image:
       src: media/shared/phone/paste.svg
-      alt: 'Telefone pirštas laikomas tuščiame teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: 'Telefone pirštas laikomas ant tuščio teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą.
   - title: Įklijuokite žinutę
@@ -99,7 +99,7 @@ steps:
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsidarė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
-    tip: Programėlė vietoj žodžio **Kopijuoti** rodo du lapelius? Spauskite juos. Jie gali būti ir ekrano viršuje.
+    tip: Programėlė vietoj žodžio **Kopijuoti** rodo du lapelius? Paspauskite juos. Jie gali būti ir ekrano viršuje.
   - title: Dabar – tikras laiškas
     kind: do
     only: [windows, mac, chromebook]

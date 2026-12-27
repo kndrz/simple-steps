@@ -48,7 +48,7 @@ skills: {computer-space: Atlaisvinti vietos kompiuteryje}
 platforms: [windows, mac, chromebook]
 short:
   - '„Windows“ kompiuteryje atidarykite programą **Parametrai**, tada **Sistema**, **Saugykla**, **Laikinieji failai**. Nuimkite varneles nuo „Atsisiuntimai“ ir „Šiukšlinė“, tada spustelėkite **Pašalinti failus**.'
-  - '„Mac“ laikinus failus išvalo pats. Kas užima vietą, rodo sistemos nustatymai (**System Settings**): bendrieji (**General**), tada saugykla (**Storage**).'
+  - '„Mac“ laikinuosius failus išvalo pats. Kas užima vietą, rodo sistemos nustatymai (**System Settings**): bendrieji (**General**), tada saugykla (**Storage**).'
   - „Chromebook“ kompiuteryje atidarykite programą **Nustatymai**, tada **Sistemos nuostatos**, **Saugyklos tvarkymas**.
   - Atsisiuntimų aplanke ištrinkite didelius failus, kuriuos pažįstate ir kurių nebereikia.
   - Pabaigoje peržiūrėkite šiukšlinę ir ją ištuštinkite. Tik tada ištrinti failai atlaisvins vietą.
@@ -112,7 +112,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Kartu paspauskite „Windows“ ir D klavišus – matysite darbalaukį. Du kartus spustelėkite **Šiukšlinė** (1). Nieko reikalingo? Ištuštinę nebegrąžinsite. Uždarykite langą, ženklą spustelėkite dešiniuoju mygtuku, pasirinkite **Ištuštinti šiukšlinę** (2) ir patvirtinkite.
+    text: Laikydami nuspaustą „Windows“ klavišą, paspauskite D – matysite darbalaukį. Du kartus spustelėkite **Šiukšlinė** (1). Nieko reikalingo? Ištuštinę nebegrąžinsite. Uždarykite langą, ženklą spustelėkite dešiniuoju mygtuku, pasirinkite **Ištuštinti šiukšlinę** (2) ir patvirtinkite.
     image:
       src: media/shared/space/bin-windows.svg
       alt: 'Kompiuterio darbalaukis. 1 – viršuje kairėje apibrėžta pilna šiukšlinė. 2 – atsidariusiame meniu apibrėžta eilutė su šiukšliadėžės ženklu.'
@@ -132,7 +132,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Kairėje spustelėkite bendruosius nustatymus (**General**) (1), dešinėje – saugyklą (**Storage**) (2). Matysite, kas užima daugiausia vietos. Laikinus failus „Mac“ išvalo pats, kai prireikia vietos.
+    text: Kairėje spustelėkite bendruosius nustatymus (**General**) (1), dešinėje – saugyklą (**Storage**) (2). Matysite, kas užima daugiausia vietos. Laikinuosius failus „Mac“ išvalo pats, kai prireikia vietos.
     image:
       src: media/shared/space/storage-mac.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta eilutė su krumpliaračiu. 2 – dešinėje apibrėžta eilutė su disko ženklu.'

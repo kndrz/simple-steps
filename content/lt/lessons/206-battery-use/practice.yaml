@@ -8,7 +8,7 @@ check:
     answers:
       - text: Nieko – taip ir turi būti.
         right: true
-        why: Kelią rodant ekranas dega, o telefonas vis tikrina, kur esate. Tai normalu.
+        why: Kai rodomas kelias, ekranas dega, o telefonas vis tikrina, kur esate. Tai normalu.
       - text: Pašalinu žemėlapius.
         why: Nereikia. Jais naudojotės, todėl jie ir naudojo energiją.
       - text: Nešu telefoną taisyti.
@@ -17,7 +17,7 @@ check:
     answers:
       - text: Pašalinu jį.
         right: true
-        why: Matyt, jis veikia fone ir eikvoja energiją veltui. Nereikalingą galite pašalinti.
+        why: Matyt, jis veikia, net kai jo nematote, ir eikvoja energiją veltui. Nereikalingą galite pašalinti.
       - text: Nieko, taip turi būti.
         why: Nenaudojama programėlė neturėtų būti viršuje. Pašalinkite ją.
       - text: Perku naują telefoną.

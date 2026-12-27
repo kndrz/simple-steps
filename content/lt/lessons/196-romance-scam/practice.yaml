@@ -7,7 +7,7 @@ check:
         why: Ir taip pinigai gali dingti. Pinigų ir bilietų nesiųskite nematytam žmogui.
       - text: Pinigų nesiunčiu ir pasakoju artimam žmogui.
         right: true
-        why: Teisingai. Prašymas pinigų iš nematyto žmogaus – sukčių ženklas.
+        why: Teisingai. Nematyto žmogaus prašymas atsiųsti pinigų – sukčių ženklas.
       - text: Pervedu – du mėnesiai, tai jau pažįstami.
         why: Ne. Sukčiai ir rašo mėnesiais, kad pasitikėtumėte.
   - question: Naujas draugas sako, kad jo kamera neveikia, todėl vaizdo skambučio nebus. Ką tai rodo?

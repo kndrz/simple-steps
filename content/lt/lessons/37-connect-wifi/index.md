@@ -20,7 +20,7 @@ order: 105
 group: device
 reviewed: 2026-12-24
 title: Prisijunkite prie „Wi-Fi“
-summary: Telefonas prie „Wi-Fi“ namuose ar svečiuose per minutę. Pasirinkite tinklą, įrašykite slaptažodį ir pamatysite ženklą ekrane.
+summary: Telefoną prie „Wi-Fi“ namuose ar svečiuose prijungsite per minutę. Pasirinkite tinklą, įrašykite slaptažodį ir pamatysite ženklą ekrane.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -28,8 +28,8 @@ teaches: [connect-wifi]
 platforms: [android, iphone]
 short:
   - Namuose tinklo pavadinimas ir slaptažodis dažnai būna ant modemo (interneto dėžutės) lipduko. Svečiuose paklauskite šeimininkų.
-  - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite didinamąjį stiklą, parašykite Wi-Fi ir paspauskite pirmąją eilutę **„Wi-Fi“**.
-  - „iPhone“ atidarykite programėlę **Nustatymai** ir paspauskite **„Wi-Fi“**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite didinamąjį stiklą, parašykite „Wi-Fi“ ir paspauskite pirmąją eilutę **„Wi-Fi“**.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai** ir paspauskite **„Wi-Fi“**.
   - Paspauskite tinklo pavadinimą ir įrašykite slaptažodį.
   - Ekrano viršuje atsirado „Wi-Fi“ ženklas – keli lankeliai? Vadinasi, prisijungėte. Kitą kartą telefonas prisijungs pats.
 steps:

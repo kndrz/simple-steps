@@ -17,7 +17,7 @@ order: 155
 group: life
 reviewed: 2026-12-24
 unverified: "Mygtukų žodžiai ir piešiniai paimti iš „Google“ ir „Apple“ pagalbos puslapių (skaityta 2026-12-24), ne iš tikro ekrano. Dar pamatyti: „iPhone“ maršruto pradžios mygtuką („Apple“ tekste – „Pradėti“, jo paveikslėlio aprašyme – „Pirmyn“) ir kaip baigti maršrutą, „Android“ mygtukus „Nuorodos“, „Pradėti“, „Uždaryti“ ir kelionės būdų eilutę"
-title: Raskite kelią su telefonu
+title: Raskite kelią telefonu
 summary: Telefonas parodo kelią pėsčiomis, automobiliu ar autobusu. Užtenka žemėlapių programėlės, kuri jau yra telefone.
 minutes: 5
 recipe: how-to
@@ -29,12 +29,12 @@ short:
   - Atidarykite programėlę „Žemėlapiai“ ir paieškoje parašykite, kur norite nueiti.
   - 'Paspauskite maršruto mygtuką ir pasirinkite, kaip keliausite: automobiliu, autobusu ar pėsčiomis.'
   - 'Paspauskite **Pradėti** („iPhone“ – žalią mygtuką) ir sekite nurodymus.'
-  - Pirmą kartą išbandykite su vieta, kurią žinote.
+  - Pirmą kartą išbandykite ieškodami vietos, kurią žinote.
 steps:
   - title: Taip telefonas rodo kelią
     kind: read
     text: |
-      Mėlynas taškas (1) – tai jūs, raudonas smeigtukas (2) – kur einate. Juosta viršuje (3) rodo, ką daryti dabar, pvz., „Po 100 m sukite į kairę“.
+      Mėlynas taškas (1) – tai jūs, raudonas smeigtukas (2) – ten, kur einate. Juosta viršuje (3) rodo, ką daryti dabar, pvz., „Po 100 m sukite į kairę“.
     image:
       src: media/shared/maps/route.svg
       alt: 'Žemėlapis telefone, per jį eina mėlyna maršruto linija. 1 – mėlynas taškas maršruto pradžioje. 2 – raudonas smeigtukas jo gale. 3 – žalia juosta su posūkio rodykle.'
@@ -61,7 +61,7 @@ steps:
     image:
       src: media/shared/maps/search-iphone.svg
       alt: 'Žemėlapis „iPhone“ telefone. Apibrėžtas paieškos laukelis apačioje.'
-    tip: Programėlės nerandate? Perbraukite pradžios ekraną žemyn ir parašykite „Žemėlapiai“.
+    tip: Programėlės nerandate? Pradiniame ekrane braukite žemyn ir parašykite „Žemėlapiai“.
   - title: Pasirinkite, kaip keliausite
     kind: do
     only: [android]

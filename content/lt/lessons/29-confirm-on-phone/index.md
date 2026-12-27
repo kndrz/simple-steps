@@ -46,7 +46,7 @@ order: 29
 group: services
 reviewed: 2026-12-24
 title: 'Prisijunkite prie banko su „Smart-ID“'
-summary: Prisijungimą ar mokėjimą banke patvirtinate „Smart-ID“. Kada vesti PIN1, kada PIN2, o kada spausti „Atšaukti“.
+summary: Prisijungimą ar mokėjimą banke patvirtinate „Smart-ID“. Kada įvesti PIN1, kada PIN2, o kada paspausti **Atšaukti**.
 minutes: 5
 recipe: how-to
 level: everyday
@@ -57,7 +57,7 @@ short:
   - Banką visada atidarykite patys – jo programėlę ar adresą, kurį žinote. Ne per nuorodą žinutėje ir ne per reklamą paieškoje.
   - Prieš vesdami PIN1 palyginkite, ar kontrolinis kodas telefone toks pat kaip banko puslapyje.
   - Prieš PIN2 perskaitykite, ką tvirtinate, ir sumą.
-  - Prašymas atėjo, nors nieko nepradėjote? Spauskite **Atšaukti**.
+  - Prašymas atėjo, nors nieko nepradėjote? Papaspauskite **Atšaukti**.
 explain:
   diagram: what-goes-where
   rows:
@@ -85,15 +85,15 @@ steps:
         why: Banką atidarėte ir pradėjote patys, kodai sutampa – vedate PIN1.
         good: true
       - text: Vakaras, žiūrite televizorių. Telefonas staiga parodo prašymą su kontroliniu kodu 7391.
-        why: Nieko nepradėjote – spauskite **Atšaukti**.
+        why: Nieko nepradėjote – paspauskite **Atšaukti**.
         good: false
       - text: 'Žinutė: „Jūsų sąskaita užblokuota“, ir nuoroda. Atsidaro puslapis kaip banko. Jame ir telefone – tas pats kodas 5512.'
-        why: Puslapį atidarė nuoroda, ne jūs. Netikras puslapis irgi rodo tą patį kodą. Spauskite **Atšaukti**.
+        why: Puslapį atidarė nuoroda, ne jūs. Netikras puslapis irgi rodo tą patį kodą. Papaspauskite **Atšaukti**.
         good: false
   - title: PIN1 ar PIN2?
     kind: read
     text: |
-      PIN1 – įeinate. PIN2 – pasirašote mokėjimą ar dokumentą. Prieš PIN2 perskaitykite sumą. Ne ta? Spauskite **Atšaukti**.
+      PIN1 – įeinate. PIN2 – pasirašote mokėjimą ar dokumentą. Prieš PIN2 perskaitykite sumą. Ne ta? Papaspauskite **Atšaukti**.
     example:
       got:
         from: Smart-ID
@@ -102,7 +102,7 @@ steps:
     kind: do
     away: true
     text: |
-      Banką atidarykite patys, ne per nuorodą ar reklamą. Pasirinkite „Smart-ID“ ir įrašykite, ko prašo bankas. Kodai sutampa – įveskite PIN1 (1). Nesutampa ar nieko nepradėjote – spauskite **Atšaukti** (2).
+      Banką atidarykite patys, ne per nuorodą ar reklamą. Pasirinkite „Smart-ID“ ir įrašykite, ko prašo bankas. Kodai sutampa – įveskite PIN1 (1). Nesutampa ar nieko nepradėjote – paspauskite **Atšaukti** (2).
 
       Prisijungiate tame pačiame telefone? „Smart-ID“ atsidarys pati: patikrinkite, kas prašo.
     image:

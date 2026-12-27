@@ -36,8 +36,8 @@ skills: {battery-use: "Pažiūrėti, kas naudoja akumuliatorių"}
 uses: [free-space]
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atidarykite **Nustatymai**, tada **Akumuliatorius** ir **Akumuliatoriaus energijos vartojimas**.
-  - „iPhone“ telefone atidarykite **Nustatymai**, tada **Akumuliatorius** ir **Rodyti akumuliatoriaus naudojimo duomenis**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, tada **Akumuliatorius** ir **Akumuliatoriaus energijos vartojimas**.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, tada **Akumuliatorius** ir **Rodyti akumuliatoriaus naudojimo duomenis**.
   - Sąrašo viršuje – programėlė, kuri sunaudojo daugiausia.
   - Ekranas, žemėlapiai ar vaizdo įrašai viršuje – normalu. Programėlės nenaudojate? Pašalinkite ją.
 steps:
@@ -47,30 +47,30 @@ steps:
       Daugiausia energijos naudoja ekranas ir programėlės, kuriomis naudojatės ilgai. Telefonas parodo, kuri sunaudojo daugiausia.
     compare:
       - text: Žemėlapiai po ilgos kelionės
-        why: Normalu. Kelią rodant ekranas dega, o telefonas vis tikrina, kur esate.
+        why: Normalu. Kai rodomas kelias, ekranas dega, o telefonas vis tikrina, kur esate.
         good: true
       - text: Vaizdo įrašai, kuriuos žiūrėjote vakare
         why: Normalu. Ekranas degė ilgai.
         good: true
       - text: Žaidimas, kurio seniai neatidarėte
-        why: Keista. Matyt, jis veikia fone – pašalinkite jį.
+        why: Keista. Matyt, jis veikia, net kai jo nematote. Pašalinkite jį.
         good: false
   - title: Atidarykite akumuliatorių
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite **Akumuliatorius** (1). Tada paspauskite **Akumuliatoriaus energijos vartojimas** (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite **Akumuliatorius** (1). Tada paspauskite **Akumuliatoriaus energijos vartojimas** (2).
     image:
       src: media/shared/batteryuse/use-open-android.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų sąraše apibrėžta eilutė su akumuliatoriaus ženklu. 2 – akumuliatoriaus puslapyje po procentais apibrėžta eilutė su stulpelių ženklu.'
       marked: [Akumuliatorius, Akumuliatoriaus energijos vartojimas]
       unmarked: {Nustatymai: earlier}
-    tip: Matote ne programėles? Paspauskite „Peržiūrėti pagal programas“. „Samsung“ telefone akumuliatorius yra skiltyje apie įrenginio priežiūrą.
+    tip: Matote ne programėlių sąrašą? Paspauskite „Peržiūrėti pagal programas“. „Samsung“ telefone akumuliatorius yra skiltyje apie įrenginio priežiūrą.
   - title: Atidarykite akumuliatorių
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite **Akumuliatorius** (1). Po diagrama paspauskite **Rodyti akumuliatoriaus naudojimo duomenis** (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite **Akumuliatorius** (1). Po diagrama paspauskite **Rodyti akumuliatoriaus naudojimo duomenis** (2).
     image:
       src: media/shared/batteryuse/use-open-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų sąraše apibrėžta eilutė su akumuliatoriaus ženklu. 2 – akumuliatoriaus puslapyje po žalia stulpelių diagrama apibrėžta eilutė su mėlynu užrašu.'

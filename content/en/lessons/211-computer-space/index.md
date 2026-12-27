@@ -32,7 +32,7 @@
 # a folder where one file's size bar is much longer.
 id: 211-computer-space
 status: published
-translatedFrom: {lang: lt, source: "b273e32049c8", practice: "765906bacee2"}
+translatedFrom: {lang: lt, source: "0bf6f26c6f4a", practice: "765906bacee2"}
 order: 481
 group: device
 reviewed: 2026-12-26

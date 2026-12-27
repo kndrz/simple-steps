@@ -72,7 +72,7 @@ steps:
     image:
       src: media/shared/tv/cast-wifi.svg
       alt: 'Televizorius ir telefonas. 1 – televizoriaus nustatymuose apibrėžta „Wi-Fi“ eilutė su namo ženklu. 2 – telefono tinklų sąraše apibrėžta eilutė su tokiu pat namo ženklu.'
-    tip: Esate svečiuose? Paprašykite šeimininkų „Wi-Fi“ slaptažodžio. Televizorius prijungtas laidu? Telefoną junkite prie tų pačių namų „Wi-Fi“.
+    tip: Esate svečiuose? Paprašykite šeimininkų „Wi-Fi“ slaptažodžio. Televizorius prijungtas laidu? Telefoną vis tiek junkite prie tų pačių namų „Wi-Fi“.
   - title: Atidarykite nuotrauką
     kind: do
     only: [android]
@@ -82,7 +82,7 @@ steps:
       src: media/shared/tv/cast-open-android.svg
       alt: 'Du „Android“ telefonai su nupieštu šunimi pievoje. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsiradusiame meniu apibrėžta eilutė su ekrano ir bangelių ženklu.'
       marked: [tris taškus, Perduoti]
-    tip: Neveikia, o telefonas ir televizorius – „Samsung“? Perbraukite ekraną žemyn, spauskite „Smart View“, pasirinkite televizorių ir „Pradėti dabar“. Tik taip visi matys visą ekraną, net žinutes ir kodus.
+    tip: Neveikia, o telefonas ir televizorius – „Samsung“? Perbraukite ekraną žemyn, paspauskite „Smart View“, pasirinkite televizorių ir „Pradėti dabar“. Bet taip visi matys visą ekraną, net žinutes ir kodus.
   - title: Atidarykite nuotrauką
     kind: do
     only: [iphone]
@@ -102,7 +102,7 @@ steps:
     image:
       src: media/shared/tv/cast-choose.svg
       alt: '1 – telefono sąraše su dviem televizoriais apibrėžtas pirmasis, pažymėtas skaičiumi 55. Dešinėje televizorius rodo kodą 4821. 2 – telefone apibrėžti kodo langeliai, juose jau įrašyta 4, 8 ir 2.'
-    tip: Televizoriaus sąraše nėra? Patikrinkite, ar jis įjungtas ir ar „Wi-Fi“ tas pats. Vis tiek nėra – ieškokite „AirPlay“ arba „Google Cast“ jo nustatymuose. Neaišku, kuris jūsų? Pavadinimo ieškokite televizoriaus nustatymuose.
+    tip: Televizoriaus sąraše nėra? Patikrinkite, ar jis įjungtas ir ar „Wi-Fi“ tas pats. Vis tiek nėra? Televizoriaus nustatymuose ieškokite „AirPlay“ arba „Google Cast“. Neaišku, kuris jūsų? Pavadinimo ieškokite televizoriaus nustatymuose.
   - title: Žiūrėkite ir atsijunkite
     kind: do
     only: [android]

@@ -131,7 +131,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Du kartus perbraukite žemyn nuo ekrano viršaus ir paspauskite lėktuvo mygtuką (1). „Wi-Fi“ liko įjungtas? Išjunkite ir jį. Vėl atidarykite failą – jis veikia. Tada internetą įjunkite, kad galėtumėte tęsti.
+    text: Du kartus perbraukite žemyn nuo ekrano viršaus ir paspauskite lėktuvo mygtuką (1). „Wi-Fi“ liko įjungtas? Išjunkite ir jį. Vėl atidarykite failą – jis atsidarys. Tada internetą įjunkite, kad galėtumėte tęsti.
     image:
       src: media/shared/savepdf/plane-android.svg
       alt: 'Du telefonai. 1 – greitųjų nustatymų lange apibrėžtas mėlynas mygtukas su lėktuvu. Kitame telefone atidarytas išsaugotas puslapis, viršuje – lėktuvo ženklas.'
@@ -141,7 +141,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Nuo viršutinio dešiniojo krašto perbraukite žemyn ir paspauskite lėktuvą (1). Telefonas su pradžios mygtuku? Braukite nuo apačios aukštyn. Vėl atidarykite failą – jis veikia. Tada lėktuvą išjunkite, kad galėtumėte tęsti.
+    text: Nuo viršutinio dešiniojo krašto perbraukite žemyn ir paspauskite lėktuvą (1). Telefonas su pradžios mygtuku? Braukite nuo apačios aukštyn. Vėl atidarykite failą – jis atsidarys. Tada lėktuvą išjunkite, kad galėtumėte tęsti.
     image:
       src: media/shared/savepdf/plane-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – valdymo lange viršuje kairėje apibrėžtas apvalus oranžinis mygtukas su lėktuvu. Kitame telefone atidarytas išsaugotas puslapis, viršuje – lėktuvo ženklas.'

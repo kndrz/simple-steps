@@ -38,9 +38,9 @@ skills: {dark-mode: Įjungti tamsų telefono ekraną}
 platforms: [android, iphone]
 short:
   - Tamsus ekranas – šviesios raidės tamsiame fone. Vakare ir tamsoje jis neakina.
-  - „Android“ telefone atidarykite **Nustatymai**, tada „Ekranas“, ir įjunkite **Tamsioji tema**.
-  - „iPhone“ telefone atidarykite **Nustatymai**, tada **Ekranas ir šviesumas**, ir viršuje pasirinkite tamsų paveikslėlį.
-  - Nuotraukos nepasikeis. Norite vėl šviesaus – grįžkite į tą pačią vietą.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, tada „Ekranas“ ir įjunkite jungiklį **Tamsioji tema**.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, tada **Ekranas ir šviesumas**, ir viršuje pasirinkite tamsų paveikslėlį.
+  - Nuotraukos nepasikeis. Norite vėl šviesaus ekrano? Grįžkite į tą pačią vietą.
 steps:
   - title: Koks ekranas patogesnis tamsoje?
     kind: read
@@ -60,7 +60,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai**. Paspauskite eilutę su saulės ženklu (1).
+    text: Atidarykite programėlę **Nustatymai**. Paspauskite eilutę su saulės ženklu (1).
     image:
       src: media/shared/dark/dark-open-android.svg
       alt: '„Android“ nustatymų sąrašas, šalia padidinta jo dalis. 1 – apibrėžta eilutė su saulės ženklu.'
@@ -71,17 +71,17 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Įjunkite **Tamsioji tema** (1). Ekranas iškart patamsės.
+    text: Įjunkite jungiklį **Tamsioji tema** (1). Ekranas iškart patamsės.
     image:
       src: media/shared/dark/dark-on-android.svg
       alt: '„Android“ ekrano nustatymai, šalia padidinta jų dalis. 1 – apibrėžta eilutė su mėnulio ženklu ir jungikliu.'
       marked: [Tamsioji tema]
-    tip: „Samsung“ telefone ekrano nustatymų viršuje pasirinkite tamsų paveikslėlį. Greičiau – plytelė braukus žemyn nuo ekrano viršaus. Norite tamsaus tik vakare? Paspauskite pačius žodžius ir nustatykite laiką.
+    tip: '„Samsung“ telefone ekrano nustatymų viršuje pasirinkite tamsų paveikslėlį. Greičiau: braukite žemyn nuo ekrano viršaus ir paspauskite tamsiosios temos mygtuką. Norite tamsaus tik vakare? Paspauskite pačius žodžius **Tamsioji tema** ir nustatykite laiką.'
   - title: Atidarykite ekrano nustatymus
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai**. Paspauskite **Ekranas ir šviesumas** (1).
+    text: Atidarykite programėlę **Nustatymai**. Paspauskite **Ekranas ir šviesumas** (1).
     image:
       src: media/shared/dark/dark-open-iphone.svg
       alt: '„iPhone“ nustatymų sąrašas, šalia padidinta jo dalis. 1 – apibrėžta eilutė su saulės ženklu.'

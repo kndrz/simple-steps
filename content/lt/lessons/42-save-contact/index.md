@@ -52,7 +52,7 @@ steps:
       alt: 'Du „Android“ telefonai. 1 – skambučių sąraše apibrėžtas viršutinis skambutis. 2 – po juo atsidariusiame meniu apibrėžta eilutė su žmogumi ir pliusu.'
       marked: [Kurti naują kontaktą]
       unmarked: {Telefonas: earlier}
-    tip: Telefone kiti žodžiai? Ieškokite žmogaus su pliusu.
+    tip: Telefone kiti žodžiai? Ieškokite ženklo – žmogaus figūros su pliusu.
   - title: Raskite skambutį
     kind: do
     only: [iphone]
@@ -89,4 +89,4 @@ steps:
       marked: [Atlikta]
     tip: Rašykite taip, kaip ieškosite. Prirašykite, kuo žmogus dirba, ir rasite greičiau.
 ---
-Išsaugotas numeris skambinant rodo vardą, ne skaičius. Jį rasite ir kontaktuose.
+Kai skambins žmogus iš išsaugoto numerio, matysite jo vardą, ne skaičius. Numerį rasite ir kontaktuose.
