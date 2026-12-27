@@ -27,4 +27,4 @@ check:
         why: Planui jų nereikia. Parašykite, kiek turite laiko ir kam samdysite meistrą.
       - text: Kiek turiu laiko ir kuriems darbams samdysiu meistrą.
         right: true
-        why: Kuo daugiau DI žino apie darbą, tuo tikresnis planas.
+        why: Kuo daugiau DI žino apie darbą, tuo tikslesnis planas.

@@ -115,4 +115,4 @@ steps:
 ---
 Programos parduotuvėje nėra? Atsisiųskite ją tik iš gamintojo svetainės: adresą įrašykite patys arba paieškoje praleiskite eilutes su žyme **Remiama**. Atsisiųstą failą rasite, kaip rodo pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).
 
-Nepažįstamas žmogus telefonu liepia įsidiegti programą? Padėkite ragelį. Kodėl taip daryti, paaiškina pamoka [„Skambina ir liepia įsidiegti programą? Padėkite ragelį“](lesson:197-remote-access-scam). Nebereikalingą programą pašalinsite, kaip rodo pamoka [„Pašalinkite nereikalingą programą iš kompiuterio“](lesson:176-remove-program).
+Nepažįstamas žmogus telefonu liepia įsidiegti programą? Padėkite ragelį. Kodėl taip elgtis, paaiškinta pamokoje [„Skambina ir liepia įsidiegti programą? Padėkite ragelį“](lesson:197-remote-access-scam). Nebereikalingą programą pašalinsite, kaip rodo pamoka [„Pašalinkite nereikalingą programą iš kompiuterio“](lesson:176-remove-program).

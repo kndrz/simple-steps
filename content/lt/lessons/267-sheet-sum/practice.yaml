@@ -5,7 +5,7 @@ check:
     answers:
       - text: Sudedu skaičiuotuvu po vieną sumą.
         why: Galima, bet lėčiau ir lengva suklysti. Pažymėkite sumas – lentelė parodys sumą apačioje dešinėje.
-      - text: Pažymiu sumas ir žiūriu į apačią dešinėje.
+      - text: Pažymiu sumas ir pažiūriu apačioje dešinėje.
         right: true
         why: Ten lentelė iškart parodo pažymėtų skaičių sumą.
       - text: Perrašau sumas į popierių ir sudedu.

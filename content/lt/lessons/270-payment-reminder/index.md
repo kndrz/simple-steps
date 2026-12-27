@@ -28,7 +28,7 @@ open: https://chatgpt.com
 steps:
   - title: Koks priminimas veikia?
     kind: read
-    text: Klientas jau dvi savaites nemoka už darbą. Kurį priminimą jis supras ir sumokės?
+    text: Klientas jau dvi savaites nemoka už darbą. Kurį priminimą gavęs jis supras ir sumokės?
     compare:
       - text: '„Sąskaita Nr. 15, 450 eurų, apmokėti reikėjo iki kovo 10 d. Gal galėtumėte sumokėti šią savaitę?“'
         why: Tinka. Aišku, už ką, kiek ir iki kada, o tonas mandagus.
@@ -92,7 +92,7 @@ steps:
     prompt: 'Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Be grasinimų, iki 5 sakinių. Sąskaitos numeris, darbas, suma ir terminas:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų įklijuota eilutė.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
     tip: Palaikykite pirštą ant priminimo, nukopijuokite jį ir įklijuokite į žinutę ar laišką klientui.
   - title: Dabar – jūsų klientas
     kind: do
@@ -104,7 +104,7 @@ steps:
     prompt: 'Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Be grasinimų, iki 5 sakinių. Sąskaitos numeris, darbas, suma ir terminas:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų įklijuota eilutė.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
     tip: Priminimą nukopijuokite ir įklijuokite į laišką klientui.
 ---
-Vis tiek nemoka? Paskambinkite – pokalbis kartais padeda greičiau nei laiškai. Kaip atsakyti piktam ar neaiškiam klientui, rodo [pamoka apie atsakymus klientams](lesson:10-client-reply).
+Vis tiek nemoka? Paskambinkite – pokalbis kartais padeda greičiau nei laiškai. Kaip atsakyti į piktą ar neaiškią kliento žinutę, rodo [pamoka apie atsakymus klientams](lesson:10-client-reply).

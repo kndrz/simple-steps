@@ -55,7 +55,7 @@ steps:
     tip: Spustelėję sumą, pamatysite ir vidurkį, mažiausią bei didžiausią skaičių.
   - title: Įrašykite sumą į lentelę
     kind: do
-    text: Nukopijuokite formulę. Lentelėje spustelėkite langelį po 18 (1), paspauskite Ctrl+V („Mac“ – Cmd+V) ir Enter.
+    text: Nukopijuokite formulę. Lentelėje spustelėkite langelį po 18 (1). Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: '=SUM(B1:B3)'
     image:
       src: media/shared/sheets/sheets-sum.svg

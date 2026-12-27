@@ -21,7 +21,7 @@ skills: {ai-plan: Suplanuoti didelį darbą padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
-  - 'Parašykite, kas laukia ir per kiek laiko, ir paprašykite: „Sudaryk planą savaitėmis, po 3–4 darbus.“'
+  - 'Parašykite, kas laukia ir kiek turite laiko, ir paprašykite: „Sudaryk planą savaitėmis, po 3–4 darbus.“'
   - Pridėkite, ko DI nežino, pavyzdžiui, kada dirbate ir kas jums padės.
   - Planą perskaitykite ir pataisykite pagal save.
 open: https://chatgpt.com
@@ -85,24 +85,24 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Po prašymu parašykite, kas laukia ir per kiek laiko.
-    there: Ten įklijuokite prašymą, po juo parašykite savo darbą ir paspauskite rodyklę.
+      Po prašymu įrašykite darbą ir kiek turite laiko.
+    there: Ten įklijuokite prašymą, po juo įrašykite savo darbą ir paspauskite rodyklę.
     prompt: 'Sudaryk planą savaitėmis: kiekvienai savaitei 3–4 trumpi darbai. Rašyk paprastai, be įžangos. Mano darbas ir kiek laiko turiu:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų įklijuota eilutė.'
-    tip: Norite planą turėti po ranka? Palaikykite pirštą ant atsakymo, nukopijuokite jį ir įklijuokite į užrašus.
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
+    tip: Norite planą visada turėti su savimi? Palaikykite pirštą ant atsakymo, nukopijuokite jį ir įklijuokite į užrašus.
   - title: Dabar – jūsų darbas
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Po prašymu parašykite, kas laukia ir per kiek laiko.
-    there: Ten įklijuokite prašymą, po juo parašykite savo darbą ir paspauskite Enter.
+      Po prašymu įrašykite darbą ir kiek turite laiko.
+    there: Ten įklijuokite prašymą, po juo įrašykite savo darbą ir paspauskite Enter.
     prompt: 'Sudaryk planą savaitėmis: kiekvienai savaitei 3–4 trumpi darbai. Rašyk paprastai, be įžangos. Mano darbas ir kiek laiko turiu:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų įklijuota eilutė.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
     tip: Planą galite nusikopijuoti į dokumentą ar laišką šeimai.
 ---
 DI nežino jūsų kainų, terminų ir to, kas jums padės. Planą perskaitykite ir pataisykite pagal save.

@@ -9,7 +9,7 @@ unverified: "nobody has sent this request to ChatGPT yet: not seen on a real scr
 order: 538
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "68ba406ca8c4", practice: "9055f474e3ce"}
+translatedFrom: {lang: lt, source: "daf594e3d0b7", practice: "3d2397debda7"}
 title: A big job ahead? AI will plan it week by week
 summary: Moving house, a renovation or a party? AI lays out the jobs week by week, and you add what only you know.
 minutes: 5
@@ -93,7 +93,7 @@ steps:
     prompt: 'Make a week-by-week plan: 3 to 4 short jobs for each week. Write simply, with no introduction. My job and how long I have:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them the line you pasted, ringed.'
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them the line you wrote, ringed.'
     tip: Want the plan to hand? Hold your finger on the answer, copy it and paste it into your notes.
   - title: Now your own job
     kind: do
@@ -105,7 +105,7 @@ steps:
     prompt: 'Make a week-by-week plan: 3 to 4 short jobs for each week. Write simply, with no introduction. My job and how long I have:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
-      alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them the line you pasted, ringed.'
+      alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them the line you wrote, ringed.'
     tip: You can copy the plan into a document or an email to your family.
 ---
 AI doesn't know your prices, your deadlines or who will help you. Read the plan and adjust it to suit you.

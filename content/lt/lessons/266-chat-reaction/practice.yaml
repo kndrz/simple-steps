@@ -13,7 +13,7 @@ check:
   - question: Draugo anekdotas jus prajuokino. Kaip jam tai parodyti be žodžių?
     answers:
       - text: Paspaudžiu širdelę, nes ji tinka viskam.
-        why: Širdelė reiškia „patinka“. Juokui palaikykite pirštą ant širdelės ir pasirinkite juoką.
+        why: Širdelė reiškia „patinka“. Kai juokinga, palaikykite pirštą ant širdelės ir pasirinkite juoką.
       - text: Persiunčiu jo anekdotą į šeimos grupę.
         why: Taip draugas nieko nesužinos. Palaikykite pirštą ant širdelės ir pasirinkite juoką.
       - text: Palaikau pirštą ant širdelės ir pasirenku juoką.
@@ -23,7 +23,7 @@ check:
     answers:
       - text: Parašau „Atvešiu dvi“.
         right: true
-        why: Į klausimą atsakykite žodžiais – ženklas nepasakys, ar ir kiek atvešite.
+        why: Į klausimą atsakykite žodžiais – ženklas nepasakys, ar atvešite ir kiek.
       - text: Paspaudžiu širdelę.
         why: Širdelė nepasakys, kad atvešite. Parašykite.
       - text: Nieko – kas nors kitas atsakys.

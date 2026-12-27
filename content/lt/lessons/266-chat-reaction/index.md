@@ -15,7 +15,7 @@ order: 535
 group: talk
 reviewed: 2026-12-27
 title: Atsakykite į žinutę vienu paspaudimu
-summary: Atsiuntė nuotrauką ar žinią? Kartais užtenka širdelės – rašyti nieko nereikia.
+summary: Gavote nuotrauką ar žinią? Kartais užtenka širdelės – rašyti nieko nereikia.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -55,7 +55,7 @@ steps:
     text: Palaikykite pirštą ant širdelės (1). Atsiradusioje eilutėje pasirinkite ženklą, pavyzdžiui, juoką (2).
     image:
       src: media/shared/chat/react-pick.svg
-      alt: 'Du telefonai su pokalbiu. Pirmame 1 – pirštas ant širdelės prie nuotraukos, virš jo eilutė su penkiais veidukais; 2 – apibrėžtas besijuokiantis veidukas. Antrame jis šalia nuotraukos.'
+      alt: 'Du telefonai su pokalbiu. Pirmame 1 – pirštas laikomas ant širdelės prie nuotraukos, virš jo eilutė su penkiais veidukais; 2 – apibrėžtas besijuokiantis veidukas. Antrame jis šalia nuotraukos.'
     tip: Rašote kompiuteriu? Užveskite pelės žymeklį ant širdelės ir pasirinkite ženklą.
 ---
 „WhatsApp“ ir „Messenger“ programėlėse – panašiai: palaikykite pirštą ant žinutės ir pasirinkite ženklą.

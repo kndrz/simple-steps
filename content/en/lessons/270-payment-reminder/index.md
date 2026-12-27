@@ -10,7 +10,7 @@ unverified: "nobody has sent this request to ChatGPT yet: not seen on a real scr
 order: 539
 group: work
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "bf1dba2c414a", practice: "1f166b6de650"}
+translatedFrom: {lang: lt, source: "1e188089fef5", practice: "1f166b6de650"}
 title: A client hasn't paid? AI writes a polite reminder
 summary: Waiting to be paid for a job? AI writes a reminder that's clear but doesn't upset the client.
 minutes: 5
@@ -94,7 +94,7 @@ steps:
     prompt: 'Write a polite but clear reminder to a client about an unpaid invoice. No threats, up to 5 sentences. Invoice number, job, amount and due date:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them the line you pasted, ringed.'
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them the line you wrote, ringed.'
     tip: Hold your finger on the reminder, copy it and paste it into a message or email to the client.
   - title: Now your own client
     kind: do
@@ -106,7 +106,7 @@ steps:
     prompt: 'Write a polite but clear reminder to a client about an unpaid invoice. No threats, up to 5 sentences. Invoice number, job, amount and due date:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
-      alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them the line you pasted, ringed.'
+      alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them the line you wrote, ringed.'
     tip: Copy the reminder and paste it into an email to the client.
 ---
 Still not paid? Call them; a conversation sometimes works faster than emails. To answer an angry or unclear client, see [the lesson on replying to clients](lesson:10-client-reply).

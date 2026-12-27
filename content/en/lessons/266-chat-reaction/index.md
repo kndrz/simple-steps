@@ -14,7 +14,7 @@ unverified: "Viber's steps come from its help page in English; nobody has seen t
 order: 535
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "40fd56b2bdec", practice: "07e0f21d65b3"}
+translatedFrom: {lang: lt, source: "ee53db60e75f", practice: "c892e2be3e4d"}
 title: Answer a message without typing
 summary: Someone sent a photo or some news? Sometimes a heart is enough, and you don't need to write anything.
 minutes: 3

@@ -17,7 +17,7 @@ status: published
 order: 537
 group: safe
 reviewed: 2026-12-27
-title: Gąsdinantis laiškas reikalauja pinigų? Tai blefas
+title: Laiške grasinama ir reikalaujama pinigų? Tai blefas
 summary: Sukčiai rašo, kad įsilaužė į jūsų kompiuterį, rodo jūsų seną slaptažodį ir reikalauja bitkoinų. Tokį patį laišką gauna tūkstančiai žmonių.
 minutes: 3
 recipe: stay-safe
@@ -27,7 +27,7 @@ skills: {extortion-email: Atpažinti grasinantį laišką}
 uses: [spot-scam]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Laiške rašoma, kad jus nufilmavo, ir per 48 valandas reikalaujama bitkoinų? Tai blefas.
+  - Laiške rašoma, kad jus nufilmavo, ir reikalaujama per 48 valandas sumokėti bitkoinais? Tai blefas.
   - Tokį patį laišką gauna tūkstančiai žmonių. Slaptažodį sukčiai rado senuose nutekintų duomenų sąrašuose.
   - Nemokėkite ir neatsakykite. Pažymėkite laišką kaip šlamštą.
   - Tuo slaptažodžiu dar naudojatės? Pakeiskite jį.

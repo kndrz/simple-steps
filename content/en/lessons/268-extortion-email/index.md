@@ -17,7 +17,7 @@ status: published
 order: 537
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "cc83ae088ebb", practice: "f14a5f8d4ff4"}
+translatedFrom: {lang: lt, source: "c5df5c84a4de", practice: "da4d3913c9f4"}
 countryChecked: [step 2 tip]
 title: A scary email demands money? It's a bluff
 summary: It says it hacked your computer, shows an old password of yours and demands bitcoin. Thousands of people get the same email.
