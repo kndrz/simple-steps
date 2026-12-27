@@ -732,7 +732,11 @@ key with its state, and the whole card is its link; the lessons not started yet 
 sheet like home's (thin line, no edge), a row per lesson in two columns where they fit, each row
 its link (twenty key-shaped cards made the page loud; `tests/e2e/look.spec.ts`). On the card
 itself (`/card/`) "Print this page" reads from the left on a phone, as wide as the text, like
-"Continue" (round 3). Under the lists, "Practise what you learned" (the Practise page, once a lesson is finished: with
+"Continue" (round 3). Under it, "Send the link to myself" (plain, the same width) gives the square
+code's link to the device's share sheet, or copies it: kept in the learner's own email or messages,
+it brings the progress back on a computer, which cannot scan paper, and after Safari has deleted the
+site's storage (seven days of use without a visit, WebKit's rule; lesson 0 and My progress say so in
+one line). Under the lists, "Practise what you learned" (the Practise page, once a lesson is finished: with
 nothing finished there is nothing to practise again) and "Print my progress card" are plain keys: "Continue" is the one
 amber key of the page (`tests/e2e/look.spec.ts` counts them on every kind of page). It says how far the learner is in ticks:
 "Tasks done: 2 of 5" counts the steps to do they ticked on their device (tasks, not steps: the

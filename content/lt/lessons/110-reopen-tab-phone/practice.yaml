@@ -7,10 +7,10 @@ check:
         right: true
         why: Naršyklė jį prisimena, ir nereikės ieškoti iš naujo.
       - text: Ieškau parduotuvės iš naujo.
-        why: Galima, bet ilgiau. Pirma bandykite grąžinti skirtuką.
+        why: Galima, bet užtruksite ilgiau. Pirma pabandykite grąžinti skirtuką.
       - text: Uždarau visą naršyklę.
         why: Tada dings ir kiti skirtukai. Grąžinkite tik tą vieną.
-  - question: „Chrome“ telefone paspaudėte tris taškus. Kur ieškote uždarytos svetainės?
+  - question: Telefone, „Chrome“ naršyklėje, paspaudėte tris taškus. Kur ieškote uždarytos svetainės?
     answers:
       - text: Istorijoje.
         right: true
@@ -21,7 +21,7 @@ check:
         why: Ne. Uždarytos svetainės – istorijoje.
   - question: Grąžinote skirtuką, bet forma tuščia. Kodėl?
     answers:
-      - text: Svetainė neįsiminė įrašo.
+      - text: Svetainė neišsaugojo to, ką įrašėte.
         right: true
         why: Puslapis grįžo, bet įrašytą tekstą kartais tenka parašyti iš naujo.
       - text: Grąžinote ne tą svetainę.

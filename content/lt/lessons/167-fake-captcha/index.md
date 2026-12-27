@@ -15,8 +15,8 @@ status: published
 order: 407
 group: safe
 reviewed: 2026-12-26
-title: Puslapis liepia spausti klavišus, kad įrodytumėte, jog nesate robotas? Tai apgaulė
-summary: Tikras „Aš ne robotas“ viską atlieka pačiame puslapyje. Liepia paspausti klavišų derinį ar ką nors įklijuoti? Uždarykite puslapį.
+title: Puslapyje liepiama spausti klavišus, kad įrodytumėte, jog nesate robotas? Tai apgaulė
+summary: Tikras patikrinimas „Aš ne robotas“ viską atlieka pačiame puslapyje. Liepiama paspausti klavišų derinį ar ką nors įklijuoti? Uždarykite puslapį.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -25,22 +25,22 @@ skills: {fake-captcha: Atpažinti netikrą „Aš ne robotas“ patikrinimą}
 platforms: [windows, mac]
 sensitive: true
 short:
-  - Tikras patikrinimas prašo pažymėti langelį, išsirinkti paveikslėlius ar sudėti dėlionę – visa tai pačiame puslapyje.
-  - Liepia paspausti klavišų derinį (pavyzdžiui, „Windows“ ir „R“), ką nors įklijuoti ar atidaryti „Terminal“? Tai apgaulė.
+  - Tikras patikrinimas prašo pažymėti langelį, pasirinkti paveikslėlius ar sudėti dėlionę – visa tai pačiame puslapyje.
+  - Puslapyje liepiama paspausti klavišų derinį (pavyzdžiui, „Windows“ ir R), ką nors įklijuoti ar atidaryti „Terminal“? Tai apgaulė.
   - Nieko nespauskite – uždarykite skirtuką.
-  - Jau paspaudėte? Atjunkite internetą ir tame kompiuteryje nebeveskite slaptažodžių. Skambinkite į banką.
+  - Jau paspaudėte? Atjunkite internetą ir tame kompiuteryje neberašykite slaptažodžių. Skambinkite į banką.
 steps:
   - title: Kaip atrodo apgaulė
     kind: read
     text: |
-      Langelis „Aš ne robotas“ jau pažymėtas, bet puslapis prašo dar „patvirtinti“ – paspausti kelis klavišus ir „Enter“ (1). Puslapis jau slapta nukopijavo sukčių komandą – įklijavę ją paleistumėte patys.
+      Langelis „Aš ne robotas“ jau pažymėtas, bet puslapyje prašoma dar „patvirtinti“ – paspausti kelis klavišus ir Enter (1). Puslapis jau slapta nukopijavo sukčių komandą – įklijavę ją paleistumėte patys.
     image:
       src: media/shared/fake-captcha/fake-check.svg
       alt: 'Naršyklės langas. Kortelėje – pažymėtas langelis, po juo – trys eilutės klavišų. 1 – apibrėžtos klavišų eilutės.'
   - title: Ką daryti?
     kind: read
     text: |
-      Puslapis sako, kad be šio patvirtinimo toliau nepateksite.
+      Puslapyje parašyta, kad be šio patvirtinimo toliau nepateksite.
     compare:
       - text: Padaryti, ką liepia – juk tik keli klavišai
         why: Kompiuteryje įsidiegs programa, kuri vagia slaptažodžius ir banko duomenis.
@@ -51,13 +51,13 @@ steps:
   - title: Pamatėte tokį puslapį? Uždarykite skirtuką
     kind: read
     text: |
-      Spustelėkite kryžiuką ant to skirtuko (1). Neužsidaro? Uždarykite visą naršyklę.
+      Spustelėkite kryželį ant to skirtuko (1). Neužsidaro? Uždarykite visą naršyklę.
     image:
       src: media/shared/fake-captcha/close-tab.svg
-      alt: 'Naršyklės langas su išblukusia kortele. 1 – apibrėžtas kryžiukas ant skirtuko viršuje.'
+      alt: 'Naršyklės langas su išblukusia kortele. 1 – apibrėžtas kryželis ant skirtuko viršuje.'
   - title: Jau paspaudėte?
     kind: read
     text: |
-      Atjunkite internetą: ištraukite laidą arba išjunkite „Wi‑Fi“. Tame kompiuteryje nebeveskite slaptažodžių. Paskambinkite į banką. Telefonu pasikeiskite el. pašto ir banko slaptažodžius. Kompiuterį duokite patikrinti servisui.
+      Atjunkite internetą: ištraukite laidą arba išjunkite „Wi‑Fi“. Tame kompiuteryje neberašykite slaptažodžių. Paskambinkite į banką. Telefonu pasikeiskite el. pašto ir banko slaptažodžius. Kompiuterį duokite patikrinti meistrui.
 ---
 Tikras patikrinimas viską atlieka pačiame puslapyje ir klavišų derinių neprašo. Kaip atpažinti kitus sukčius, rodo 4 pamoka.

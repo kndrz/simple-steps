@@ -4,7 +4,7 @@ status: published
 order: 366
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "fa9599a8ebab", practice: "586c8b9f8f73"}
+translatedFrom: {lang: lt, source: "0bfa86ee9e3e", practice: "9e707121786c"}
 unverified: "The Apple and Google words are checked against the help pages (2026-12-26); the Samsung SOS row is not; none were read from a real screen"
 title: Call for help fast with the side buttons
 summary: An emergency and no time to unlock the phone? The side buttons call the emergency number for you.

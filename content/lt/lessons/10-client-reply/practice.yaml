@@ -8,7 +8,7 @@ check:
         right: true
         why: Atsakymas išeis jūsų vardu. DI pridėjo du pažadus, kurių nedavėte.
       - text: Siunčiu, nes skamba mandagiai.
-        why: Mandagu, bet netiesa. Klientas lauks jūsų rytoj ir pinigų.
+        why: Mandagu, bet netiesa. Klientas rytoj lauks ir jūsų, ir pinigų.
       - text: Pakeičiu „rytoj“ į ketvirtadienį.
         why: Lieka pažadas grąžinti pinigus. Ištrinkite ir jį, įrašykite ketvirtadienį.
   - question: Įklijavote tik kliento žinutę ir parašėte „atsakyk“. Kas gali nutikti?

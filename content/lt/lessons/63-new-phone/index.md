@@ -29,17 +29,17 @@ skills: {move-phone: Perkelti viską į naują telefoną}
 platforms: [android, iphone]
 short:
   - Įkraukite abu telefonus ir padėkite šalia. Jei galite, pamoką atidarykite kompiuteryje – telefonai bus užimti.
-  - Įjunkite naująjį ir sekite jo ekraną.
-  - Senajame iššokusiame lange paspauskite mygtuką ir patvirtinkite.
-  - Palaukite, kol baigs – gali užtrukti valandą.
-  - Senojo netrinkite, kol nepatikrinote naujojo.
+  - Įjunkite naująjį ir darykite, ką jis rodo ekrane.
+  - Senajame iššoks langas – paspauskite jame mygtuką ir patvirtinkite.
+  - Palaukite, kol telefonai baigs, – gali užtrukti valandą.
+  - Senojo neišvalykite, kol nepatikrinsite naujojo.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   step 7 warning: the sign-in and bank apps that must be set up again on a new phone (Smart-ID)
 steps:
   - title: Kaip tai veikia
     kind: read
-    text: Naujas telefonas (2) pats nusikopijuoja viską iš senojo (1) – nuotraukas, adresatus, programėles. Jie turi būti šalia ir prie „Wi-Fi“. Senajame niekas nedingsta.
+    text: Naujas telefonas (2) pats nusikopijuoja viską iš senojo (1) – nuotraukas, adresatus, programėles. Abu turi būti šalia ir prijungti prie „Wi-Fi“. Senajame niekas nedingsta.
     image:
       src: media/shared/new-phone/two-phones.svg
       alt: 'Du telefonai, tarp jų rodyklė ir „Wi-Fi“ ženklas. 1 – kairėje senasis su programėlėmis. 2 – dešinėje naujasis, kuriame sukasi ratas.'
@@ -51,31 +51,31 @@ steps:
     image:
       src: media/shared/new-phone/charge.svg
       alt: 'Du telefonai su įkrovikliais, tarp jų „Wi-Fi“ ženklas. 1 – kairėje senasis. 2 – dešinėje naujasis.'
-    tip: 'Numeris – SIM kortelėje: perkelkite ją į naująjį arba sekite eSIM pasiūlymą. Naudojate „WhatsApp“? Senajame dabar padarykite jos atsarginę kopiją: „WhatsApp“ › Nustatymai › Pokalbiai.'
+    tip: 'Numeris – SIM kortelėje: perkelkite ją į naująjį arba darykite, ką telefonas siūlo dėl eSIM. Naudojate „WhatsApp“? Senajame dabar padarykite jos atsarginę kopiją: „WhatsApp“ › Nustatymai › Pokalbiai.'
   - title: Įjunkite naująjį
     kind: do
     only: [android]
     away: true
-    text: Įjunkite naująjį, paspauskite „Pradėti“ ir prisijunkite prie „Wi-Fi“. Paklaus laido? Paspauskite **Nėra laido** (1), tada „Kitas“ ir įveskite senojo kodą. „Samsung“ rodo QR kodą? Nuskaitykite jį senuoju.
+    text: Įjunkite naująjį, paspauskite „Pradėti“ ir prisijunkite prie „Wi-Fi“. Telefonas prašo laido? Paspauskite **Nėra laido** (1), tada „Kitas“ ir įrašykite senojo kodą. „Samsung“ rodo QR kodą? Nuskaitykite jį senuoju.
     image:
       src: media/shared/new-phone/android-no-cable.svg
       alt: 'Naujo telefono nustatymo langas su kištuko paveikslėliu. 1 – apačioje kairėje apibrėžtas mygtukas be rėmelio.'
       marked: [Nėra laido]
-    tip: Senasis – „iPhone“? Naujajame telefone sekite ekraną, jis pasiūlys kelią.
+    tip: Senasis – „iPhone“? Darykite, ką rodo naujojo telefono ekranas, – jis pasiūlys, kaip perkelti.
   - title: Įjunkite naująjį
     kind: do
     only: [iphone]
     away: true
-    text: Atrakinkite senąjį ir šalia įjunkite naująjį. Senajame paspauskite iššokusio lango mygtuką (1). Senojo kamerą laikykite virš mėlyno debesėlio naujajame, tada ten įveskite senojo kodą.
+    text: Atrakinkite senąjį ir šalia įjunkite naująjį. Senajame paspauskite iššokusio lango mygtuką (1). Senojo kamerą laikykite virš mėlyno debesėlio naujajame, tada ten įrašykite senojo kodą.
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'Senasis „iPhone“, apačioje iššokęs langas. 1 – apibrėžtas mėlynas mygtukas lango apačioje.'
-    tip: 'Langas neiššoko? Įjunkite „Bluetooth“ ir perkraukite abu telefonus. Nespauskite „Nustatyti be kito įrenginio“. Senasis – „Android“? Naujajame pasirinkite „Iš „Android““, o senajame atidarykite programėlę „Perkėlimas į „iOS““.'
+    tip: 'Langas neiššoko? Įjunkite „Bluetooth“ ir paleiskite abu telefonus iš naujo. Nespauskite „Nustatyti be kito įrenginio“. Senasis – „Android“? Naujajame pasirinkite „Iš „Android““, o senajame atidarykite programėlę „Perkėlimas į „iOS““.'
   - title: Perkelkite ir palaukite
     kind: do
     only: [android]
     away: true
-    text: Senajame iššoks langas. Paspauskite **Kitas** ir patikrinkite, ar kodai abiejuose sutampa. Tada **Kopijuoti** (1). Paklaus, ką kopijuoti? Palikite viską pažymėtą ir tęskite. Palaukite, kol baigs – telefonai šalia, prie įkroviklio.
+    text: Senajame iššoks langas. Paspauskite **Kitas** ir patikrinkite, ar kodai abiejuose sutampa. Tada paspauskite **Kopijuoti** (1). Telefonas klausia, ką kopijuoti? Palikite viską pažymėtą ir tęskite. Palaukite, kol telefonai baigs. Telefonus laikykite šalia, prie įkroviklio.
     image:
       src: media/shared/new-phone/android-copy.svg
       alt: 'Senasis telefonas, apačioje iššokęs langas. 1 – apibrėžtas geltonas mygtukas dešinėje apačioje.'
@@ -86,7 +86,7 @@ steps:
     kind: do
     only: [iphone]
     away: none
-    text: Naujajame pasirinkite perkelti tiesiai iš senojo „iPhone“ (1). Palaukite, kol baigs – telefonai šalia, prie įkroviklio.
+    text: Naujajame pasirinkite perkelti tiesiai iš senojo „iPhone“ (1). Palaukite, kol telefonai baigs. Telefonus laikykite šalia, prie įkroviklio.
     image:
       src: media/shared/new-phone/iphone-choose.svg
       alt: 'Naujojo „iPhone“ langas su dviem pasirinkimais. 1 – apibrėžtas viršutinis, su rodykle.'
@@ -98,7 +98,7 @@ steps:
     image:
       src: media/shared/new-phone/new-home-check.svg
       alt: 'Naujo telefono pradžios ekranas. 1 – apibrėžtos dvi pirmosios programėlės: nuotraukos ir adresatai.'
-    warning: „Smart-ID“ ir banko programėlę naujajame reikės įjungti iš naujo – dažnai su senuoju telefonu. Senojo netrinkite, kol jos neveiks, ir dar kelias savaites.
+    warning: „Smart-ID“ ir banko programėlę naujajame reikės paruošti iš naujo – dažnai tam reikia senojo telefono. Senojo neišvalykite, kol jos nepradės veikti, ir dar kelias savaites.
     tip: Ausines ir laikrodį prijunkite iš naujo.
 ---
 Senąjį telefoną prieš atiduodant ar parduodant reikės išvalyti – tam bus atskira pamoka.

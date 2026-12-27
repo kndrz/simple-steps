@@ -68,17 +68,17 @@ function render(data: ProgressData) {
     go.textContent = go.dataset.text;
     go.classList.remove('button-secondary');
     card.classList.remove('is-done', 'is-next');
-    $<HTMLElement>('[data-done]', card).hidden = true;
-    $<HTMLElement>('[data-next]', card).hidden = true;
+    show($<HTMLElement>('[data-done]', card), false);
+    show($<HTMLElement>('[data-next]', card), false);
 
     const lesson = facts.get(id) ?? { steps: parseVariants(card.dataset.variants) ?? Number(card.dataset.steps), ticks: [] };
     const lv = lessonView(p, lesson, undefined, prefer);
     const { status, view } = lv;
     if (status.state === 'finished') {
       card.classList.add('is-done');
-      $<HTMLElement>('[data-done]', card).hidden = false;
-      $<HTMLElement>('[data-updated]', card).hidden = !status.updated;
-      go.hidden = true;
+      show($<HTMLElement>('[data-done]', card), true);
+      show($<HTMLElement>('[data-updated]', card), !!status.updated);
+      show(go, false);
       continue;
     }
     // Under way: "Continue" leads where they stopped, to the questions once only they are left, or
@@ -92,11 +92,11 @@ function render(data: ProgressData) {
     }
     if (isNext) {
       card.classList.add('is-next');
-      $<HTMLElement>('[data-next]', card).hidden = false;
+      show($<HTMLElement>('[data-next]', card), true);
     } else {
       go.classList.add('button-secondary');
     }
-    go.hidden = !(started || isNext);
+    show(go, started || isNext);
   }
 }
 
@@ -148,4 +148,15 @@ if (list) {
   document.querySelector('[data-list-next] a')?.addEventListener('click', afterJump);
   onProgressChange(() => render(progressStore().get()));
   syncInBackground(render);
+}
+
+/**
+ * Shows or hides a part of a card. `hidden` alone is not enough: a card out of sight is not styled
+ * (content-visibility), so Chrome would read its hidden parts to a screen reader ("Done", "Start the
+ * lesson" on every card); aria-hidden goes with it.
+ */
+function show(el: HTMLElement, on: boolean) {
+  el.hidden = !on;
+  if (on) el.removeAttribute('aria-hidden');
+  else el.setAttribute('aria-hidden', 'true');
 }

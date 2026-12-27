@@ -19,12 +19,12 @@ check:
         why: Daug vargo, o sukčiai ilgainiui ras ir naują numerį.
       - text: Įjungti telefono šlamšto filtrą.
         right: true
-        why: Telefonas pats atsijos žinomus sukčių numerius, net jei jie nauji jums.
+        why: Telefonas pats atsijos žinomus sukčių numerius, net jei jums jie nauji.
   - question: Kurjeris sako, kad skambino, bet jokio praleisto skambučio nematėte. Kur ieškoti?
     answers:
       - text: Skambučių sąraše ir balso pašte.
         right: true
-        why: Atsijoti skambučiai gali nepranešti, bet lieka sąraše. Išsaugokite kurjerio numerį.
+        why: Apie atsijotus skambučius telefonas gali nepranešti, bet jie lieka sąraše. Išsaugokite kurjerio numerį.
       - text: Niekur, toks skambutis visam laikui dingsta iš telefono.
         why: Jis nedingsta. Atsijoti skambučiai matomi skambučių sąraše.
       - text: Žinutėse.

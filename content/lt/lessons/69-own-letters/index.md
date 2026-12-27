@@ -32,10 +32,10 @@ skills: {own-letters: Rašyti lietuviškomis raidėmis telefone}
 uses: [type-text]
 platforms: [android, iphone]
 short:
-  - Klaviatūroje palaikykite raidę, pavyzdžiui, a. Virš jos atsiras tos pačios raidės su ženklais.
-  - Nepaleisdami pirštu nuslinkite iki ą ir atleiskite.
+  - Klaviatūroje palaikykite pirštą ant raidės, pavyzdžiui, a. Virš jos atsiras tos pačios raidės su ženklais.
+  - Nepakeldami piršto nuslinkite juo iki ą ir tada pakelkite.
   - Ženklų nėra? Nustatymuose pridėkite lietuvių klaviatūrą.
-  - Kelios klaviatūros? Perjunkite palaikę tarpo klavišą ar gaublio ženklą.
+  - Kelios klaviatūros? Perjunkite palaikę pirštą ant tarpo klavišo ar gaublio ženklo.
 steps:
   - title: Pridėkite lietuvių klaviatūrą
     kind: do
@@ -45,31 +45,31 @@ steps:
     image:
       src: media/shared/basics/keyboard-add-android.svg
       alt: 'Trys „Android“ telefono ekranai iš eilės. 1 – virš klaviatūros apibrėžtas krumpliaratis. Toliau – nustatymų sąrašas, paspausta pirmoji eilutė su gaublio ženklu. Paskutiniame ekrane 2 – po kalbos eilute apibrėžta mėlyna eilutė su pliusu.'
-    tip: Lietuvių kalba jau sąraše? Šį žingsnį praleiskite. „Samsung“ telefone – krumpliaratis › „Kalbos ir tipai“ › „Tvarkyti įvesties kalbas“ › „Lietuvių“. Kalbą perjungsite perbraukę tarpo klavišą.
+    tip: Lietuvių kalba jau sąraše? Šį žingsnį praleiskite. „Samsung“ telefone paspauskite krumpliaratį, tada „Kalbos ir tipai“, „Tvarkyti įvesties kalbas“ ir „Lietuvių“. Kalbą perjungsite perbraukę tarpo klavišą.
   - title: Pridėkite lietuvių klaviatūrą
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite „Nustatymai“, spauskite „Bendrieji“, tada „Klaviatūra“ (1). Spauskite „Klaviatūros“, tada „Įtraukti naują klaviatūrą“ (2). Pasirinkite lietuvių kalbą.
+    text: Atidarykite programėlę „Nustatymai“, spauskite „Bendrieji“, tada „Klaviatūra“ (1). Spauskite „Klaviatūros“, tada „Įtraukti naują klaviatūrą“ (2). Pasirinkite lietuvių kalbą.
     image:
       src: media/shared/basics/keyboard-add-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų sąraše apibrėžta eilutė. 2 – kitame puslapyje apibrėžta mėlyna eilutė.'
     tip: Lietuvių klaviatūra jau sąraše? Šį žingsnį praleiskite.
-  - title: Palaikykite raidę
+  - title: Palaikykite pirštą ant raidės
     kind: do
     away: true
-    text: Žinutėse paspauskite laukelį apačioje. Palaikykite raidę a (1). Virš jos atsiras tos pačios raidės su ženklais. Nepaleisdami nuslinkite pirštu iki ą (2) ir atleiskite.
+    text: Žinutėse paspauskite laukelį apačioje. Palaikykite pirštą ant raidės a (1). Virš jos atsiras tos pačios raidės su ženklais. Nepakeldami piršto nuslinkite juo iki ą (2) ir tada pakelkite.
     image:
       src: media/shared/basics/key-hold.svg
-      alt: Klaviatūra iš arti. 1 – apibrėžta paspausta raidė a su pirštu. 2 – virš jos eilutėje raidžių su ženklais apibrėžta pirmoji, ą.
-    tip: Raidės ą–ž jau matomos viršutinėje eilutėje? Tiesiog paspauskite jas. Ženklų neatsiranda? Gal įjungta kita klaviatūra. Palaikykite tarpo klavišą ar gaublio ženklą ir pasirinkite lietuvių.
+      alt: Klaviatūra iš arti. 1 – apibrėžta paspausta raidė a su pirštu. 2 – virš jos, raidžių su ženklais eilutėje, apibrėžta pirmoji – ą.
+    tip: Raidės ą–ž jau matomos viršutinėje eilutėje? Tiesiog paspauskite jas. Ženklų neatsiranda? Gal įjungta kita klaviatūra. Palaikykite pirštą ant tarpo klavišo ar gaublio ženklo ir pasirinkite lietuvių kalbą.
   - title: Parašykite savo žodį
     kind: do
     away: true
-    text: Parašykite žinutę su savo gatvės ar miesto pavadinimu – su visomis raidėmis, pavyzdžiui, „Šiaulių gatvė“. Raidę su ženklu gausite palaikę tą pačią raidę be ženklo.
+    text: Parašykite žinutę su savo gatvės ar miesto pavadinimu – su visomis raidėmis, pavyzdžiui, „Šiaulių gatvė“. Raidę su ženklu gausite palaikę pirštą ant tos pačios raidės be ženklo.
     image:
       src: media/shared/basics/type-box.svg
       alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsidariusi klaviatūra.
-    tip: Siųsti nebūtina. Suklydote? Paspauskite rodyklę su kryželiu ir palaikykite raidę iš naujo.
+    tip: Siųsti nebūtina. Suklydote? Paspauskite rodyklę su kryželiu ir vėl palaikykite pirštą ant raidės.
 ---
-Taip pat rašysite č (palaikę c), ę ir ė (palaikę e), į, š, ų, ū ir ž.
+Lygiai taip rašysite č (palaikę pirštą ant c), ę ir ė (ant e), į, š, ų, ū ir ž.

@@ -5,7 +5,7 @@
 import { $ as find, must } from '../lib/client/ui';
 import { deleteLearner, progressStore } from '../lib/progress';
 import type { Profile } from '../lib/progress/types';
-import { markAsked, nameOf, pictureOf, renderTiles, showPicture } from './learner';
+import { labelOf, markAsked, nameOf, pictureOf, renderTiles, showPicture } from './learner';
 
 const page = document.querySelector<HTMLElement>('[data-who-page]');
 if (page) {
@@ -22,7 +22,7 @@ if (page) {
   const manageList = $('[data-who-manage-list]');
   const manageItem = $<HTMLTemplateElement>('template[data-who-manage-item]');
   const pictures = [...form.querySelectorAll<HTMLInputElement>('input[name="picture"]')];
-  const label = (p: Profile) => nameOf(p) ?? list.dataset.unnamed ?? '';
+  const label = (p: Profile) => labelOf(p, list);
   const withName = (el: HTMLElement, p: Profile) => (el.dataset.text ?? '').replace('{name}', label(p));
   let editing: string | null = null;
 

@@ -43,7 +43,7 @@
 # Translating: write the names in bold as your language's phones show them (the two sources above have them).
 id: 33-free-space
 status: published
-translatedFrom: {lang: lt, source: "12e1307ab71f", practice: "92ab88716d47"}
+translatedFrom: {lang: lt, source: "90ecc7e19168", practice: "8775e1069325"}
 order: 190
 group: device
 reviewed: 2026-12-24

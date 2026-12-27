@@ -25,7 +25,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/textsize/).
 id: 179-bigger-computer-text
 status: published
-translatedFrom: {lang: lt, source: "19d829462744", practice: "acfd467c0434"}
+translatedFrom: {lang: lt, source: "4e7e2116f413", practice: "6fd0c9ba7064"}
 order: 419
 group: device
 reviewed: 2026-12-26

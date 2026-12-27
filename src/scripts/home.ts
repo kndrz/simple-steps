@@ -8,7 +8,7 @@ import { myDevices, onProgressChange, progressStore } from '../lib/progress';
 import type { Variants } from '../lib/progress/devices';
 import { devicePreference, notForMine } from '../lib/progress/my-device';
 import { begun, continueHref, lessonView, nextLessonId, underWay } from '../lib/progress/state';
-import { nameOf, renderTiles, showPicture, wasAsked } from './learner';
+import { labelOf, nameOf, renderTiles, showPicture, wasAsked } from './learner';
 import { initLookBack } from './look-back';
 
 interface LessonInfo {
@@ -43,7 +43,10 @@ if (root) {
 
   const greet = () => {
     const profile = store.activeProfile();
-    const name = nameOf(profile);
+    // Several learners: one without a name goes by their picture's name ("Mokosi: Šuo"), so the
+    // page still says who is learning.
+    const list = pickerTemplate.content.querySelector<HTMLElement>('[data-who-list]');
+    const name = nameOf(profile) ?? (store.listProfiles().length > 1 && list ? labelOf(profile, list) : null);
     const greeting = $<HTMLElement>('[data-greeting]', hero);
     greeting.hidden = !name;
     if (!name) return;

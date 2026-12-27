@@ -17,6 +17,22 @@ export function nameOf(p: Profile): string | null {
 }
 
 /**
+ * What a tile or a key calls the learner: their name, else their picture's name ("Cat", from the
+ * list's `data-picture-names`), else "No name".
+ */
+export function labelOf(p: Profile, list: HTMLElement): string {
+  const named = nameOf(p);
+  if (named) return named;
+  let pictures: Record<string, string> = {};
+  try {
+    pictures = JSON.parse(list.dataset.pictureNames ?? '{}');
+  } catch {
+    /* no names: "No name" */
+  }
+  return pictures[pictureOf(p)] ?? list.dataset.unnamed ?? '';
+}
+
+/**
  * Draw the learner's picture into `slot`: a copy of its drawing from the page's template
  * (src/components/LearnerPictures.astro). Nodes, not HTML text, so Trusted Types stay happy.
  */
@@ -39,7 +55,7 @@ export function renderTiles(list: HTMLElement, store: ProgressStore, onPick: (p:
   for (const profile of store.listProfiles()) {
     const item = must(template.content.firstElementChild, 'the learner tile in its template').cloneNode(true) as HTMLElement;
     showPicture($('[data-learner-picture]', item), profile);
-    $('[data-name]', item).textContent = nameOf(profile) ?? list.dataset.unnamed ?? '';
+    $('[data-name]', item).textContent = labelOf(profile, list);
     $<HTMLElement>('[data-now]', item).hidden = !(showCurrent && many && profile.id === active);
     $('button', item).addEventListener('click', () => {
       store.setActiveProfile(profile.id);

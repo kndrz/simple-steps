@@ -12,12 +12,12 @@ check:
         why: Vertėją naudojate. Jį palikite.
       - text: Palieku abu, jie netrukdo.
         why: Nepažįstamą plėtinį verta pašalinti. Prireiks – vėl įsidiegsite.
-  - question: 'Svetainė rašo: „Norėdami žiūrėti filmą, įsidiekite plėtinį.“ Ką darote?'
+  - question: 'Svetainėje rašoma: „Norėdami žiūrėti filmą, įsidiekite plėtinį.“ Ką darote?'
     answers:
       - text: Uždarau puslapį.
         right: true
         why: Puslapis, kuris verčia ką nors įsidiegti, – įspėjamasis ženklas.
-      - text: Įsidiegiu. Be jo filmas nesirodys.
+      - text: Įsidiegiu. Be jo filmo neparodys.
         why: Taip dažnai ir atsiranda plėtiniai, rodantys reklamas. Uždarykite puslapį.
       - text: Įsidiegiu, o po filmo pašalinsiu.
         why: Kol plėtinys įdiegtas, jis mato jūsų puslapius. Geriau nediekite visai.
@@ -25,8 +25,8 @@ check:
     answers:
       - text: Pašalinu nepažįstamą plėtinį.
         right: true
-        why: Toks pokytis dažnai atsiranda su nepažįstamu plėtiniu. Pašalinus jį, reklamų sumažėja.
+        why: Taip dažnai nutinka dėl nepažįstamo plėtinio. Pašalinus jį, reklamų sumažėja.
       - text: Nustatymuose grąžinu seną paieškos puslapį.
         why: Plėtinys jį vėl pakeis. Pirmiausia pašalinkite plėtinį.
       - text: Įsidiegiu dar vieną plėtinį reklamoms blokuoti.
-        why: Dar vienas nepažįstamas plėtinys gali tik pabloginti. Pirma pašalinkite tą, kurio nepažįstate.
+        why: Nuo dar vieno nepažįstamo plėtinio gali būti tik blogiau. Pirma pašalinkite tą, kurio nepažįstate.

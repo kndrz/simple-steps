@@ -4,7 +4,7 @@ status: published
 order: 346
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "763138788c01", practice: "89a1294063e9"}
+translatedFrom: {lang: lt, source: "264ec6b97b48", practice: "b54c2b5c3675"}
 unverified: "Nobody has checked the Mac menu pictures or the Chromebook keys on a real computer"
 title: Put two windows side by side on a computer
 summary: Copying from one window to another? Put them side by side and you see both at once.

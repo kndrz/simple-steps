@@ -20,7 +20,7 @@ minutes: 3
 recipe: how-to
 level: start
 teaches: [switch-apps]
-skills: {switch-apps: Pereiti tarp atidarytų programėlių}
+skills: {switch-apps: Pereiti į kitą atidarytą programėlę}
 platforms: [android, iphone]
 short:
   - Iš ekrano apačios braukite aukštyn ir sustokite viduryje – pamatysite atidarytas programėles.
@@ -30,13 +30,13 @@ short:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Atidarius kitą programėlę, ankstesnė neužsidaro – ji laukia sąraše. Iš ten grįšite į pamoką, žinutę ar žemėlapį ten, kur baigėte.
+    text: Atidarius kitą programėlę, ankstesnė neužsidaro – ji lieka sąraše. Iš jo grįšite į pamoką, žinutę ar žemėlapį – ten, kur sustojote.
   - title: Atidarykite programėlių sąrašą
     kind: do
     only: [android]
     away: true
     text: |
-      Iš ekrano apačios braukite aukštyn, palaikykite ir atleiskite (1). Braukite į šonus ir paspauskite programėlę, į kurią norite grįžti (2).
+      Iš ekrano apačios braukite aukštyn, palaikykite pirštą ir atleiskite (1). Braukite į šonus ir paspauskite programėlę, į kurią norite grįžti (2).
 
       Apačioje yra trys mygtukai? Paspauskite kvadratėlį, o „Samsung“ telefone – tris brūkšnelius kairėje.
     image:
@@ -50,7 +50,7 @@ steps:
     text: |
       Iš ekrano apačios braukite aukštyn ir sustokite viduryje (1). Braukite į šonus ir paspauskite programėlę, į kurią norite grįžti (2).
 
-      „iPhone“ su apvaliu mygtuku apačioje? Paspauskite jį du kartus greitai.
+      Jūsų „iPhone“ apačioje yra apvalus mygtukas? Greitai paspauskite jį du kartus.
     image:
       src: media/shared/apps/apps-open.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje apibrėžta rodyklė aukštyn nuo ekrano krašto. 2 – kitame ekrane apibrėžta viena iš programėlių kortelių, šalia matyti kitos.'
@@ -64,4 +64,4 @@ steps:
       alt: 'Telefonas su programėlių kortelėmis. 1 – apibrėžta vidurinė kortelė, pakelta aukštyn, po ja rodyklė aukštyn.'
     tip: Kasdien programėlių uždarinėti nereikia – telefonas tvarkosi pats. Uždarykite tik užstrigusią.
 ---
-Iš šios svetainės išėjote į kitą programėlę? Taip pat grįšite ir čia – naršyklė su pamoka laukia sąraše.
+Iš šios svetainės išėjote į kitą programėlę? Čia grįšite lygiai taip – naršyklė su pamoka lieka sąraše.

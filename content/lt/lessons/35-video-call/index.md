@@ -45,7 +45,7 @@ short:
   - 'Pirma parašykite žmogui: „Ar galiu dabar paskambinti su vaizdu?“'
   - Pokalbio su juo viršuje spauskite vaizdo kameros ženklą ir palaukite, kol atsilieps.
   - Per pokalbį ekrane yra keturi ženklai – kamera, mikrofonas, dvi rodyklės ratu ir raudonas mygtukas su rageliu.
-  - Baigdami spauskite raudoną mygtuką su rageliu.
+  - Norėdami baigti, spauskite raudoną mygtuką su rageliu.
 explain:
   diagram: flow
   parts: [{show: you, look: blue}, {show: smartphone, look: amber}, someone]
@@ -67,7 +67,7 @@ steps:
     image:
       src: media/shared/calls/in-call.svg
       alt: 'Vaizdo skambutis telefone: ekrane kitas žmogus, kampe mažas jūsų vaizdas. Dešinėje padidinta apatinė eilutė: 1 – vaizdo kamera, 2 – mikrofonas, 3 – dvi rodyklės ratu, 4 – raudonas mygtukas su rageliu.'
-    tip: Ženklų nematote? Paspauskite ekraną – jie vėl atsiras. Jūsų programėlėje jie gali stovėti kitoje vietoje, bet piešinėliai tie patys.
+    tip: Ženklų nematote? Paspauskite ekraną – jie vėl atsiras. Jūsų programėlėje jie gali būti kitoje vietoje, bet piešinėliai tie patys.
   - title: Pirma parašykite
     kind: do
     away: true
@@ -76,16 +76,16 @@ steps:
     prompt: Ar galiu dabar paskambinti su vaizdu?
     image:
       src: media/shared/phone/paste.svg
-      alt: 'Telefone pirštas laikomas tuščiame teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: 'Telefone pirštas laikomas ant tuščio teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Skaitote telefone? Nukopijuokite klausimą, palaikykite pirštą laukelyje ir spauskite **Įklijuoti**. Namie prisijunkite prie „Wi-Fi“ – tada vaizdo skambutis nenaudos mobiliųjų duomenų. Susirašinėjate tik SMS žinutėmis? Tada reikės vienos iš šių programėlių. Ją įsidiegti moko pamoka „Įsidiekite programėlę“.
+    tip: Skaitote telefone? Nukopijuokite klausimą, palaikykite pirštą ant laukelio ir spauskite **Įklijuoti**. Namie prisijunkite prie „Wi-Fi“ – tada vaizdo skambutis nenaudos mobiliųjų duomenų. Susirašinėjate tik SMS žinutėmis? Tada reikės vienos iš šių programėlių. Kaip ją įsidiegti, rodo pamoka „Įsidiekite programėlę“.
   - title: Paskambinkite
     kind: do
     away: true
     text: |
       Žmogus atsakė „taip“? To paties pokalbio viršuje spauskite vaizdo kameros ženklą (1).
 
-      Leiskite naudoti kamerą ir mikrofoną. Palaukite, kol žmogus atsilieps.
+      Leiskite programėlei naudoti kamerą ir mikrofoną. Palaukite, kol žmogus atsilieps.
 
       Pasikalbėję spauskite raudoną mygtuką su rageliu (2).
     image:

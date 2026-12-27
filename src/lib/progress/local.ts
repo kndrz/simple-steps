@@ -270,6 +270,9 @@ export class LocalProgressStore implements ProgressStore {
     const pictures = migratePictures(state.profiles);
     // Each read renumbers the stored copy afresh, so a stale tab that must not write never moves twice.
     if ((migrateMoves(state) || pictures) && saved && !this.stale(saved)) this.write(state);
+    // A tab that only shows progress keeps its learner too: picking another learner in another tab
+    // never turns this page (and its "Delete my progress") into that learner's.
+    if (saved && !this.memory && !this.ticket()) this.keepTicket(this.read() ?? state);
     return state;
   }
 

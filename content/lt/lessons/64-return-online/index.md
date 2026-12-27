@@ -39,11 +39,11 @@ country:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Netiko dydis ar persigalvojote? Internetu pirktą prekę dažnai galima grąžinti ir atgauti pinigus. Užtenka kelių minučių ir vienos siuntos. Dabar nieko grąžinti nereikia? Perskaitykite žingsnius – prireiks, grįšite.
+    text: Netiko dydis ar persigalvojote? Internetu pirktą prekę dažnai galima grąžinti ir atgauti pinigus. Užtenka kelių minučių ir vienos siuntos. Dabar nieko grąžinti nereikia? Perskaitykite žingsnius – kai prireiks, grįšite.
     image:
       src: media/shared/return/return-idea.svg
       alt: 'Dėžė su lipduku keliauja atgal į parduotuvę, o iš parduotuvės atgal grįžta pinigai.'
-    tip: 'Visoje ES, taip pat Lietuvoje, turite 14 dienų nuo prekės gavimo. Netinka: greitai gendantys produktai, pagal užsakymą pagaminti daiktai ir pirkiniai iš privataus asmens.'
+    tip: 'Visoje ES, taip pat Lietuvoje, turite 14 dienų nuo prekės gavimo. Tai negalioja greitai gendantiems produktams, pagal užsakymą pagamintiems daiktams ir pirkiniams iš privataus asmens.'
   - title: Raskite grąžinimą
     kind: do
     away: true
@@ -57,20 +57,20 @@ steps:
     kind: do
     away: true
     text: |
-      Pažymėkite prekę ir siuntimo būdą. Klausia priežasties? Tiks artimiausia. Tada apačioje paspauskite formos mygtuką, pavyzdžiui, „Pateikti“ (1). Gausite laišką su patvirtinimu ir dažnai su lipduku. Laišką pasilikite.
+      Pažymėkite prekę ir siuntimo būdą. Klausiama priežasties? Tiks artimiausia. Tada apačioje paspauskite formos mygtuką, pavyzdžiui, „Pateikti“ (1). Gausite laišką su patvirtinimu ir dažnai su lipduku. Laišką pasilikite.
     image:
       src: media/shared/return/return-form.svg
-      alt: 'Du telefonai. Formoje pažymėta prekė ir pirmas pasirinkimas, 1 – apibrėžtas mėlynas mygtukas apačioje. Paskui – laiškas su žaliu varnele ir brūkšniniu kodu.'
+      alt: 'Du telefonai. Formoje pažymėta prekė ir pirmas pasirinkimas, 1 – apibrėžtas mėlynas mygtukas apačioje. Paskui – laiškas su žalia varnele ir brūkšniniu kodu.'
     tip: Parduotuvei reikia pranešti raštu, vien išsiųsti prekę neužtenka. Formos nėra? Parašykite el. laišką, kad atsisakote pirkinio.
   - title: Išsiųskite prekę
     kind: do
     away: none
     sensitive: true
     text: |
-      Supakuokite prekę. Lipduką atsispausdinkite ir priklijuokite (1). Spausdintuvo nėra? Dažnai užtenka kodo iš laiško. Nuneškite siuntą į paštomatą ar paštą – kodą įveskite paštomato ekrane arba parodykite darbuotojui. Pasilikite kvitą.
+      Supakuokite prekę. Lipduką atsispausdinkite ir priklijuokite (1). Spausdintuvo nėra? Dažnai užtenka kodo iš laiško. Nuneškite siuntą į paštomatą ar paštą – kodą įrašykite paštomato ekrane arba parodykite darbuotojui. Pasilikite kvitą.
     image:
       src: media/shared/return/return-send.svg
       alt: 'Dėžė, ant jos apibrėžtas lipdukas su brūkšniniu kodu (1), šalia – kvitas. Rodyklė veda į paštomatą su atidarytomis durelėmis.'
-    tip: Grąžinimo siuntą dažniausiai apmokate jūs, nebent parduotuvė siūlo nemokamą. Pinigus ji turi grąžinti per 14 dienų, bet gali palaukti, kol gaus prekę ar jūsų siuntimo kvitą.
+    tip: Už grąžinimo siuntą dažniausiai mokate jūs, nebent parduotuvė siūlo grąžinti nemokamai. Pinigus ji turi grąžinti per 14 dienų, bet gali palaukti, kol gaus prekę ar jūsų siuntimo kvitą.
 ---
 Grąžinimą pradėkite kuo greičiau: laikas grąžinti prekę ribotas.

@@ -3,20 +3,20 @@
 check:
   - question: Reikia parašyti „šaltas“. Kaip gauti š?
     answers:
-      - text: Palaikau s ir nuslenku iki š.
+      - text: Palaikau pirštą ant s ir nuslenku iki š.
         right: true
-        why: Palaikyta raidė parodo savo variantus su ženklais.
+        why: Palaikius pirštą ant raidės, virš jos atsiranda tos pačios raidės su ženklais.
       - text: Parašau s – vis tiek supras.
-        why: Kartais supras, bet ne visada. Palaikykite s ir pasirinkite š.
+        why: Kartais supras, bet ne visada. Palaikykite pirštą ant s ir pasirinkite š.
       - text: Paspaudžiu s du kartus greitai.
-        why: Taip parašysite dvi s. Raidę reikia palaikyti, ne spausti du kartus.
-  - question: Palaikote a, bet ą neatsiranda. Ką darote?
+        why: Taip parašysite dvi s. Pirštą ant raidės reikia palaikyti, ne spausti ją du kartus.
+  - question: Laikote pirštą ant a, bet ą neatsiranda. Ką darote?
     answers:
       - text: Laikau ilgiau, kol atsiras.
         why: Jei klaviatūroje lietuvių kalbos nėra, ą neatsiras. Pridėkite lietuvių klaviatūrą.
       - text: Pridedu lietuvių klaviatūrą.
         right: true
-        why: Lietuvių klaviatūroje ą ir kitos raidės yra po palaikyta raide.
+        why: Lietuvių klaviatūroje ą ir kitos raidės atsiranda palaikius pirštą ant raidės.
       - text: Įsidiegiu naują programėlę.
         why: Naujos programėlės nereikia – lietuvių klaviatūrą pridėsite nustatymuose.
   - question: Telefone dvi klaviatūros, ir jis vėl rašo angliškai. Ką darote?
@@ -24,7 +24,7 @@ check:
       - text: Ištrinu anglišką klaviatūrą nustatymuose.
         why: Nebūtina. Užtenka perjungti klaviatūrą.
       - text: Išjungiu ir vėl įjungiu telefoną.
-        why: Telefono iš naujo paleisti nereikia. Palaikykite tarpo klavišą ar gaublio ženklą.
-      - text: Palaikau tarpą ar gaublį ir renkuosi lietuvių.
+        why: Telefono iš naujo paleisti nereikia. Palaikykite pirštą ant tarpo klavišo ar gaublio ženklo.
+      - text: Palaikau pirštą ant tarpo ar gaublio ir renkuosi lietuvių kalbą.
         right: true
         why: Taip perjungiate klaviatūrą, ir raidės su ženklais grįžta.

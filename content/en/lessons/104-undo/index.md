@@ -4,7 +4,7 @@ status: published
 order: 344
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "2e9a4aa90ce7", practice: "d9d4e116199d"}
+translatedFrom: {lang: lt, source: "8de90d490989", practice: "771cae8d05d0"}
 title: Undo a mistake on a computer
 summary: Deleted some text or moved a file by accident? Two keys put everything back the way it was.
 minutes: 2

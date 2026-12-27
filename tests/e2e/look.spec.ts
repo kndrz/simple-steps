@@ -355,6 +355,9 @@ test('phone: "Print this page" on the card reads from the left, as wide as the t
   await page.goto('card/');
   const key = page.locator('[data-print-row] .button');
   await expect(key).toBeVisible();
+  // "Send the link to myself" under it, the same way (where the browser can share or copy).
+  const send = page.locator('[data-send]');
+  if (await send.isVisible()) expect((await send.boundingBox())!.width).toBeGreaterThan((await key.boundingBox())!.width - 2);
   const { justify, align, keyWidth, rowWidth } = await key.evaluate((b) => ({
     justify: getComputedStyle(b).justifyContent,
     align: getComputedStyle(b).textAlign,

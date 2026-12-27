@@ -10,16 +10,16 @@ check:
         right: true
         why: Ekranas liks stačias, kaip telefoną belaikytumėte.
       - text: Atsisėdu tiesiai.
-        why: Galima, bet nebūtina. Vienas mygtukas, ir galite skaityti gulėdami.
+        why: Galima, bet nebūtina. Paspaudę vieną mygtuką, galėsite skaityti gulėdami.
       - text: Paleidžiu telefoną iš naujo.
         why: Nepadės – telefonas vėl suks ekraną. Užrakinkite padėtį.
   - question: Užrakinote padėtį, bet dabar norite žiūrėti filmą per visą ekraną. Ką darote?
     answers:
-      - text: Paspaudžiu tą mygtuką vėl.
+      - text: Dar kartą paspaudžiu tą patį mygtuką.
         right: true
         why: Ekranas vėl suksis ir filmas užims visą ekraną.
       - text: Pasuku telefoną dar kartą.
-        why: Ekranas liks stačias – užraktas laiko. Paspauskite mygtuką.
+        why: Ekranas liks stačias – padėtis užrakinta. Paspauskite mygtuką.
       - text: Žiūriu filmą mažame lange.
         why: Nebūtina. Atrakinkite padėtį, o baigę vėl užrakinkite.
   - question: Paspaudėte mygtuką – „Android“ telefone jis tapo pilkas, „iPhone“ – raudonas. Ką tai reiškia?
@@ -30,4 +30,4 @@ check:
       - text: Telefonas užrakintas.
         why: Ne. Telefonu naudojatės kaip įprastai, tik ekranas nesisuka.
       - text: Akumuliatorius senka.
-        why: Ne. Akumuliatoriaus spalva rodoma kitur.
+        why: Ne. Kiek liko akumuliatoriaus, rodo kitas ženklas.

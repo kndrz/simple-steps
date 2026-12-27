@@ -18,7 +18,7 @@ order: 264
 group: life
 reviewed: 2026-12-25
 title: Nusipirkite autobuso ar traukinio bilietą internetu
-summary: Važiuojate į kitą miestą? Bilietą nusipirkite telefone iš anksto ir kelionėje parodykite jį ekrane.
+summary: Važiuojate į kitą miestą? Bilietą iš anksto nusipirkite telefonu, o kelionėje parodykite jį ekrane.
 minutes: 5
 recipe: how-to
 level: everyday
@@ -27,10 +27,10 @@ skills: {travel-ticket: Nusipirkti autobuso ar traukinio bilietą internetu}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Atidarykite traukinių ar autobusų bendrovės svetainę ar programėlę.
-  - Įrašykite, iš kur ir į kur važiuojate ir kurią dieną, tada paspauskite paiešką.
+  - Įrašykite, iš kur ir į kur važiuojate ir kurią dieną, tada paspauskite paieškos mygtuką.
   - Pasirinkite laiką ir, jei turite, nuolaidą. Sumokėkite.
   - Bilietas ateis laišku. Kelionėje parodykite jį telefone.
-  - Traukinių bilietai – ltglink.lt ar programėlėje „LTG Link“, autobusų – autobusubilietai.lt.
+  - Traukinių bilietai parduodami svetainėje ltglink.lt ir programėlėje „LTG Link“, autobusų – svetainėje autobusubilietai.lt.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   short 5: where the country's train and bus tickets are sold online
@@ -38,7 +38,7 @@ country:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Bilietą galite nusipirkti telefone ar kompiuteryje iš anksto, be eilės prie kasos. Kelionėje jį parodysite telefono ekrane.
+    text: Bilietą galite nusipirkti iš anksto telefonu ar kompiuteriu, nestovėdami eilėje prie kasos. Kelionėje jį parodysite telefono ekrane.
     image:
       src: media/shared/ticket/ticket-idea.svg
       alt: 'Telefonas su bilietu: kelionės kryptis ir kvadratinis brūkšninis kodas. Rodyklė veda į autobusą.'
@@ -46,26 +46,26 @@ steps:
     kind: do
     away: true
     text: |
-      Atidarykite traukinių ar autobusų bendrovės svetainę ar programėlę. Įrašykite, iš kur ir į kur važiuojate (1), ir dieną (2). Paspauskite mygtuką su didinamuoju stiklu (3).
+      Atidarykite traukinių ar autobusų bendrovės svetainę ar programėlę. Įrašykite, iš kur ir į kur važiuojate (1) ir kurią dieną (2). Paspauskite mygtuką su didinamuoju stiklu (3).
     image:
       src: media/shared/ticket/ticket-search.svg
       alt: 'Du telefonai. 1 – apibrėžti du laukeliai su vietos ženklu. 2 – laukelis su kalendoriaus ženklu. 3 – mėlynas mygtukas su didinamuoju stiklu. Paskui – reisų sąrašas.'
-    tip: Pirkite bendrovės, stoties ar jų oficialioje bilietų svetainėje, ne per reklamą paieškoje. Traukinių bilietai – ltglink.lt ir programėlė „LTG Link“, autobusų – autobusubilietai.lt ir programėlė „Autobusų bilietai“.
+    tip: Pirkite bendrovės, stoties ar jų oficialioje bilietų svetainėje, ne per reklamą paieškoje. Traukinių bilietai parduodami svetainėje ltglink.lt ir programėlėje „LTG Link“, autobusų – svetainėje autobusubilietai.lt ir programėlėje „Autobusų bilietai“.
   - title: Pasirinkite reisą
     kind: do
     away: true
     text: |
-      Sąraše paspauskite tinkamą laiką (1). Turite nuolaidą? Ją pažymėkite (2). Paspauskite mygtuką apačioje.
+      Sąraše paspauskite tinkamą laiką (1). Turite nuolaidą? Pažymėkite ją (2). Paspauskite mygtuką apačioje.
     image:
       src: media/shared/ticket/ticket-pick.svg
       alt: 'Du telefonai. 1 – reisų sąraše apibrėžta antra eilutė. 2 – kitame ekrane apibrėžta pažymėta eilutė su varnele.'
-    tip: Su nuolaidos bilietu kelionėje turėkite dokumentą, kuris ją įrodo. Kontrolierius gali jo paprašyti.
+    tip: Pirkę bilietą su nuolaida, kelionėje turėkite dokumentą, kuris ją įrodo. Kontrolierius gali jo paprašyti.
   - title: Sumokėkite
     kind: do
     sensitive: true
     away: true
     text: |
-      Įrašykite el. paštą, pasirinkite, kaip mokėsite, ir paspauskite mokėjimo mygtuką (1). Gali atsidaryti banko puslapis: patvirtinkite ir grįšite atgal. Bilietas ateis laišku.
+      Įrašykite el. pašto adresą, pasirinkite, kaip mokėsite, ir paspauskite mokėjimo mygtuką (1). Gali atsidaryti banko puslapis: patvirtinkite mokėjimą – tada grįšite į bilietų puslapį. Bilietas ateis laišku.
     image:
       src: media/shared/ticket/ticket-pay.svg
       alt: 'Du telefonai. 1 – mokėjimo ekrane apibrėžtas mėlynas mygtukas apačioje. Paskui – bilietas su kvadratiniu brūkšniniu kodu.'

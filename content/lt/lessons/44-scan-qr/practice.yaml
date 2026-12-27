@@ -5,7 +5,7 @@ check:
   - question: Kamera nukreipta į kavinės meniu kodą, bet nuoroda neatsiranda. Ekrane – tik kodo dalis. Ką darote?
     image:
       src: media/shared/qr/too-close.svg
-      alt: 'Telefono kamera labai arti QR kodo: ekrane matosi tik jo dalis, kraštai netelpa.'
+      alt: 'Telefono kamera labai arti QR kodo: ekrane matyti tik jo dalis, kraštai netelpa.'
     answers:
       - text: Atitraukiu telefoną, kad tilptų visas kodas.
         right: true
@@ -17,15 +17,15 @@ check:
   - question: Kamera parodė nuorodą, bet adresas ilgas, keistas ir nepanašus į kavinės. Ką darote?
     answers:
       - text: Paspaudžiu. Juk kodas buvo ant meniu.
-        why: Kodą galėjo kas nors užklijuoti. Keistas adresas – ženklas sustoti.
+        why: Kodą galėjo kas nors užklijuoti. Keistas adresas – ženklas, kad reikia sustoti.
       - text: Nespaudžiu ir paklausiu padavėjo.
         right: true
         why: Padavėjas žino, kur veda tikras meniu.
-      - text: Paspaudžiu ir įvedu kortelės duomenis, jei prašys.
-        why: Kortelės duomenų niekada neveskite puslapyje iš nežinomo kodo.
+      - text: Paspaudžiu ir įrašau kortelės duomenis, jei prašys.
+        why: Kortelės duomenų niekada nerašykite puslapyje, kurį atidarė nežinomas kodas.
   - question: Ant stovėjimo automato užklijuotas lipdukas su QR kodu ir užrašu „Mokėkite čia“. Ką darote?
     answers:
-      - text: Nuskaitau ir sumoku per atsidariusį puslapį.
+      - text: Nuskaitau ir sumoku atsidariusiame puslapyje.
         why: Tokius lipdukus klijuoja sukčiai. Puslapis gali pavogti kortelės duomenis.
       - text: Moku automate arba oficialioje programėlėje.
         right: true

@@ -142,7 +142,7 @@ test('every step after an Open key that goes on in the site\'s tab names that ta
     else {
       if (decode(reopen[1]!) !== want.url) misses.push(`${p}: "open again" goes to ${reopen[1]}, not the Open key's ${want.url}`);
       if (reopen[2] !== '_blank') misses.push(`${p}: "open again" opens in ${reopen[2]}, not a new tab`);
-      if (!plain(reopen[3]!).startsWith(t('wayBack.site.reopen', { site: want.site })))
+      if (!plain(reopen[3]!).startsWith(t('wayBack.site.reopen', { site: want.opened ?? want.site })))
         misses.push(`${p}: "open again" says "${plain(reopen[3]!)}"`);
     }
   }
@@ -278,7 +278,7 @@ test('a step that involves another app says what to do first, then, in sight aft
   for (const [family, userAgent] of Object.entries(agents)) {
     const context = await browser.newContext({ userAgent });
     const page = await context.newPage();
-    await page.goto(notice ?? all[0]!);
+    await page.goto(notice ?? all.find((p) => !html(p).includes('data-phone-task'))!);
     const line = page.locator('.player-body .way-back-app');
     await expect(line.locator('strong:visible'), family).toHaveText(
       t(family === 'computer' ? 'wayBack.app.labelComputer' : 'wayBack.app.label'),

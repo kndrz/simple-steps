@@ -40,14 +40,14 @@ skills: {contacts-backup: Išsaugoti adresatus paskyroje}
 uses: [save-contact]
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atidarykite **Nustatymai**, paspauskite profilio nuotrauką viršuje, tada **Visos paslaugos** ir **„Google“ kontaktų sinchronizavimas**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite profilio nuotrauką viršuje, tada **Visos paslaugos** ir **„Google“ kontaktų sinchronizavimas**.
   - Paspauskite **Peržiūrėti nustatymus** ir įjunkite automatines atsargines kopijas.
-  - „iPhone“ atidarykite **Nustatymai**, paspauskite savo vardą, **„iCloud“**, **Rodyti viską** ir įjunkite **Adresatai**.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite savo vardą, **„iCloud“**, **Rodyti viską** ir įjunkite jungiklį **Adresatai**.
   - Naujame telefone prisijunkite prie tos pačios paskyros – adresatai atsiras patys.
 steps:
   - title: Kaip tai veikia
     kind: read
-    text: Numeriai, išsaugoti tik telefone ar SIM kortelėje, dingsta kartu su juo. Saugomi paskyroje, jie atsiras ir naujame telefone.
+    text: Numeriai, išsaugoti tik telefone ar SIM kortelėje, dingsta kartu su juo. O saugomi paskyroje jie atsiras ir naujame telefone.
     image:
       src: media/shared/contacts/idea.svg
       alt: 'Iš kairės į dešinę: sudužęs telefonas su adresatų sąrašu, debesis su žmogaus ženklu ir naujas telefonas su tuo pačiu sąrašu.'
@@ -55,7 +55,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai**. Paspauskite profilio nuotrauką viršuje (1), **Visos paslaugos** (2), tada **„Google“ kontaktų sinchronizavimas** (3).
+    text: Atidarykite programėlę **Nustatymai**. Paspauskite profilio nuotrauką viršuje (1), **Visos paslaugos** (2), tada **„Google“ kontaktų sinchronizavimas** (3).
     image:
       src: media/shared/contacts/android-open.svg
       alt: 'Trys padidintos ekrano dalys. 1 – nustatymų viršuje apibrėžta profilio nuotrauka. 2 – „Google“ puslapyje apibrėžtas antrasis skirtukas. 3 – sąraše apibrėžta eilutė su adresatų knygelės ženklu.'
@@ -66,42 +66,42 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai**. Paspauskite savo vardą (1), **„iCloud“** (2), tada **Rodyti viską** (3).
+    text: Atidarykite programėlę **Nustatymai**. Paspauskite savo vardą (1), **„iCloud“** (2), tada **Rodyti viską** (3).
     image:
       src: media/shared/contacts/iphone-open.svg
-      alt: 'Trys padidintos ekrano dalys. 1 – nustatymų viršuje apibrėžta eilutė su jūsų vardu. 2 – paskyros puslapyje apibrėžta eilutė su debesėliu. 3 – „iCloud“ puslapyje apibrėžtas mygtukas virš programų.'
+      alt: 'Trys padidintos ekrano dalys. 1 – nustatymų viršuje apibrėžta eilutė su jūsų vardu. 2 – paskyros puslapyje apibrėžta eilutė su debesėliu. 3 – „iCloud“ puslapyje apibrėžtas mygtukas virš programėlių.'
       marked: [„iCloud“, Rodyti viską]
       unmarked: {Nustatymai: earlier}
-    tip: Viršuje nėra vardo, tik „Prisijunkite“? Prisijunkite su „Apple“ paskyra ir grįžkite čia.
+    tip: Viršuje nėra vardo, tik „Prisijunkite“? Prisijunkite prie „Apple“ paskyros ir grįžkite čia.
   - title: Įjunkite atsargines kopijas
     kind: do
     only: [android]
     away: true
-    text: Pasirinkite savo „Google“ paskyrą. Paspauskite **Peržiūrėti nustatymus** (1) ir įjunkite **Automatiškai kurti tik įrenginyje esančių ir SIM kortelės kontaktų atsargines kopijas** (2).
+    text: Pasirinkite savo „Google“ paskyrą. Paspauskite **Peržiūrėti nustatymus** (1) ir įjunkite jungiklį **Automatiškai kurti tik įrenginyje esančių ir SIM kortelės kontaktų atsargines kopijas** (2).
     image:
       src: media/shared/contacts/android-switch.svg
       alt: 'Dvi padidintos ekrano dalys. 1 – po paskyros eilute apibrėžtas mygtukas. 2 – kitame ekrane apibrėžtas jungiklis pirmojoje eilutėje, dar išjungtas.'
       marked: [Peržiūrėti nustatymus, Automatiškai kurti tik įrenginyje esančių ir SIM kortelės kontaktų atsargines kopijas]
     tip: Jau įjungta? Adresatai jau saugomi paskyroje. Vaiko ar darbo paskyra čia netinka – pasirinkite savo asmeninę.
-  - title: Įjunkite adresatus „iCloud“
+  - title: Įjunkite „iCloud“ adresatų saugojimą
     kind: do
     only: [iphone]
     away: true
-    text: Sąraše įjunkite **Adresatai**. Jau įjungta? Adresatai jau saugomi „iCloud“.
+    text: Sąraše įjunkite jungiklį **Adresatai**. Jau įjungta? Adresatai jau saugomi „iCloud“ saugykloje.
     image:
       src: media/shared/contacts/iphone-switch.svg
-      alt: „iPhone“ programų sąrašas su jungikliais. Apibrėžtas jungiklis eilutėje su adresatų knygelės ženklu, dar išjungtas. Dešinėje ta pati eilutė padidinta.
+      alt: „iPhone“ programėlių sąrašas su jungikliais. Apibrėžtas jungiklis eilutėje su adresatų knygelės ženklu, dar išjungtas. Dešinėje ta pati eilutė padidinta.
       marked: [Adresatai]
-    tip: Turite ir „Google“ paskyrą? Kur saugomi nauji adresatai, pasirinkite skiltyje „Nustatymai“ › „Programos“ › „Adresatai“ › „Numatytoji paskyra“. Norite įsitikinti? Kompiuteryje atidarykite [icloud.com](https://www.icloud.com) ir prisijunkite – skiltyje „Adresatai“ matysite tuos pačius žmones.
+    tip: 'Turite ir „Google“ paskyrą? Kur saugoti naujus adresatus, pasirinkite čia: „Nustatymai“ › „Programos“ › „Adresatai“ › „Numatytoji paskyra“. Norite įsitikinti? Kompiuteryje atidarykite [icloud.com](https://www.icloud.com) ir prisijunkite – skiltyje „Adresatai“ matysite tuos pačius žmones.'
   - title: Pažiūrėkite, ar pavyko
     kind: do
     only: [android]
     open: {url: https://contacts.google.com, name: Google Contacts}
-    text: Atidarykite contacts.google.com. Matote savo adresatų sąrašą (1)? Jie saugomi jūsų paskyroje.
+    text: Atidarykite contacts.google.com. Matote savo adresatų sąrašą (1)? Vadinasi, jie saugomi paskyroje.
     image:
       src: media/shared/contacts/android-check.svg
       alt: 'Telefono naršyklėje atidarytas contacts.google.com. 1 – apibrėžtas adresatų sąrašas; dešinėje jis padidintas.'
-    tip: Paprašė prisijungti? Prisijunkite su ta pačia „Google“ paskyra. Ką tik įjungėte? Palaukite kelias minutes ir atnaujinkite puslapį.
+    tip: Paprašė prisijungti? Prisijunkite prie tos pačios „Google“ paskyros. Ką tik įjungėte? Palaukite kelias minutes ir atnaujinkite puslapį.
 ---
 Telefone ištrintas adresatas dingsta ir iš paskyros.
 

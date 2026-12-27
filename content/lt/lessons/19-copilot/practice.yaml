@@ -2,11 +2,11 @@
 # naują atvejį. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys iškart klausia tikro „Copilot“.
 check:
-  - question: Puslapis siūlo „Upgrade“ už pinigus. Norite tik paklausti recepto. Ką darote?
+  - question: Puslapyje siūloma „Upgrade“ už pinigus. Norite tik paklausti recepto. Ką darote?
     answers:
       - text: Uždarau pasiūlymą ir klausiu.
         right: true
-        why: Klausti nemokama. Mokamo plano nereikia.
+        why: Klausti galima nemokamai. Mokamo plano nereikia.
       - text: Sumoku, kitaip neatsakys.
         why: Atsakys ir nemokamai. Pasiūlymą tiesiog uždarykite.
       - text: Uždarau „Copilot“.
@@ -15,11 +15,11 @@ check:
     answers:
       - text: Ne, darbo paskyra priklauso darbdaviui.
         right: true
-        why: Įmonė gali peržiūrėti, ko klausiate. Asmeniškus dalykus klauskite savo telefone.
+        why: Įmonė gali peržiūrėti, ko klausiate. Apie asmeninius dalykus klauskite savo telefone.
       - text: Taip, pokalbių niekas kitas nemato.
         why: Darbo paskyros pokalbius įmonė gali peržiūrėti. Klauskite savo telefone.
       - text: Taip, jei paskui pokalbį ištrinsiu.
-        why: Įmonė gali pasilikti kopiją. Asmeniškus dalykus klauskite savo telefone.
+        why: Įmonė gali pasilikti kopiją. Apie asmeninius dalykus klauskite savo telefone.
   - question: DI skelbime parašė „dviratis kaip naujas“. Jūsų dviratis subraižytas. Ką darote?
     image:
       src: media/shared/copilot/send.svg

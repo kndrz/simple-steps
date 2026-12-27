@@ -19,7 +19,7 @@ check:
     answers:
       - text: Pataisau ir tik tada siunčiu.
         right: true
-        why: Neteisingas žodis keičia klausimą. Pataisę gausite tai, ko klausėte.
+        why: Neteisingas žodis keičia klausimą. Pataisę gausite atsakymą į tai, ko klausėte.
       - text: Siunčiu, supras.
         why: DI atsako į tai, kas parašyta. Gautumėte receptą su cukrumi.
       - text: Siunčiu, pataisysiu vėliau.

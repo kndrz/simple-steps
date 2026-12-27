@@ -26,15 +26,15 @@ skills: {app-permissions: Patikrinti programėlių leidimus}
 uses: [install-app]
 platforms: [android, iphone]
 short:
-  - „Android“ – Nustatymų paieškoje įrašykite „leidim“ ir paspauskite „Leidimų tvarkytuvė“.
-  - „iPhone“ – Nustatymai, „Privatumas ir sauga“.
+  - „Android“ – nustatymų paieškoje įrašykite „leidim“ ir paspauskite „Leidimų tvarkytuvė“.
+  - „iPhone“ – nustatymuose paspauskite „Privatumas ir sauga“.
   - Pasirinkite mikrofoną, kamerą ar vietą ir peržiūrėkite programėles.
   - Programėlei, kuriai to nereikia, leidimą išjunkite.
 steps:
   - title: Kam ko reikia
     kind: read
     text: |
-      Programėlė gali naudoti tik tai, ką leidote. Leidimas turi atitikti jos darbą.
+      Programėlė gali naudoti tik tai, ką leidote. Leidimas turi tikti tam, ką ji daro.
     compare:
       - text: Žemėlapiams reikia jūsų vietos
         why: Tinka. Be jos jie neparodys kelio.
@@ -51,8 +51,8 @@ steps:
       src: media/shared/permissions/perm-android-open.svg
       alt: 'Du telefonai. 1 – paieškos rezultatuose apibrėžta eilutė su rankos ženklu. 2 – kitame sąraše apibrėžta eilutė su mikrofono ženklu.'
       marked: [Leidimų tvarkytuvė]
-    tip: Paieška nepadeda? Nustatymai, „Sauga ir privatumas“, „Privatumas“, tada „Leidimų tvarkytuvė“.
-  - title: Išjunkite nereikalingą
+    tip: Paieška nepadeda? Nustatymuose paspauskite „Sauga ir privatumas“, „Privatumas“, tada „Leidimų tvarkytuvė“.
+  - title: Išjunkite nereikalingą leidimą
     kind: do
     only: [android]
     away: true
@@ -69,9 +69,9 @@ steps:
     text: Nustatymuose paspauskite eilutę su rankos ženklu – **Privatumas ir sauga** (1). Tada pasirinkite, ką tikrinate, pavyzdžiui, mikrofoną (2).
     image:
       src: media/shared/permissions/perm-iphone-open.svg
-      alt: 'Du telefonai. 1 – Nustatymų sąraše apibrėžta eilutė su rankos ženklu. 2 – kitame sąraše apibrėžta eilutė su mikrofono ženklu.'
+      alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su rankos ženklu. 2 – kitame sąraše apibrėžta eilutė su mikrofono ženklu.'
       marked: [Privatumas ir sauga]
-  - title: Išjunkite nereikalingą
+  - title: Išjunkite nereikalingą leidimą
     kind: do
     only: [iphone]
     away: true
@@ -81,4 +81,4 @@ steps:
       alt: 'Telefonas su programėlių sąrašu ir žaliais jungikliais. 1 – apibrėžtas jungiklis prie žibintuvėlio ženklo.'
     tip: Vietos sąraše jungiklių nėra – paspauskite programėlę ir pasirinkite pirmąją eilutę.
 ---
-Programėlę, kuri nuolat prašo nereikalingų leidimų, geriau ištrinti. Naujos programėlės prašymą leisti irgi vertinkite: ar jai to tikrai reikia?
+Programėlę, kuri nuolat prašo nereikalingų leidimų, geriau ištrinti. Kai leidimo prašo nauja programėlė, irgi pagalvokite, ar jai to tikrai reikia.

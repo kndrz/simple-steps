@@ -3,7 +3,7 @@
 check:
   - question: Atvykote į šalį, kur internetas kainuoja kaip namie, bet telefone jis neveikia, o „Wi-Fi“ nėra. Ką darote?
     answers:
-      - text: Perkraunu telefoną ir laukiu.
+      - text: Paleidžiu telefoną iš naujo ir laukiu.
         why: Nepadės – jungiklis liks išjungtas.
       - text: Įjungiu tarptinklinį duomenų ryšį.
         right: true
@@ -29,5 +29,5 @@ check:
       - text: Išjungiu tarptinklinį ryšį.
         right: true
         why: Taip. Internetu naudositės per „Wi-Fi“ – viešbutyje ar kavinėje.
-      - text: Naršau tik žemėlapius.
-        why: Programėlės internetu naudojasi ir pačios, tad sąskaita augs ir taip.
+      - text: Naudojuosi tik žemėlapiais.
+        why: Programėlės internetu naudojasi ir pačios, tad sąskaita vis tiek augs.

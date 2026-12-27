@@ -72,7 +72,7 @@ steps:
     there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, prirašykite miestelį ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: 'Visi teisingi? Paklauskite apie savo darbą ar pomėgį.'
   - title: Pagaukite DI klystant
@@ -82,15 +82,15 @@ steps:
     text: |
       Apie savo miestelį žinote daugiau nei DI. Ar visi penki dalykai teisingi?
     prompt: 'Kuo garsus mano miestelis? Išvardyk penkis dalykus. Miestelis:'
-    there: Ten spustelėkite laukelį, laikydami Ctrl („Mac“ – ⌘ Cmd) paspauskite V, prirašykite miestelį ir spauskite rodyklę.
+    there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V, prirašykite miestelį ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-computer.svg
-      alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
+      alt: '„ChatGPT“ kompiuteryje, adreso eilutėje – chatgpt.com. Pelės žymeklis – teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
       marked: [Ctrl, V]
-    tip: '„Mac“ kompiuteryje – „Cmd“ ir „V“. Visi teisingi? Paklauskite apie savo darbą ar pomėgį.'
+    tip: '„Mac“ kompiuteryje laikykite nuspaudę Cmd ir paspauskite V. Visi teisingi? Paklauskite apie savo darbą ar pomėgį.'
   - title: Kada tikėti, kada tikrinti
     kind: read
-    text: 'Ne kiekviena klaida vienodai brangi. Ir dar: ką parašote DI, nukeliauja įmonei ir ten saugoma. Todėl slaptažodžių, PIN ir asmens kodo nerašykite.'
+    text: 'Ne kiekviena klaida vienodai brangi. Ir dar: ką parašote DI, nukeliauja į įmonę ir ten saugoma. Todėl slaptažodžių, PIN ir asmens kodo nerašykite.'
     compare:
       - text: Sveikinimas, vakarienės idėja, skelbimo juodraštis
         why: Klaida nieko nekainuoja.

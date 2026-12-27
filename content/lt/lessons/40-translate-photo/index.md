@@ -26,7 +26,7 @@ short:
   - Nufotografuokite užrašą svetima kalba, kad tilptų visas.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** („iPhone“ – **Nuotraukų biblioteka**) ir pasirinkite nuotrauką.
   - 'Paklauskite: „Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.“'
-  - Neaiškų dalyką paklauskite tame pačiame pokalbyje.
+  - Ko nesupratote, paklauskite tame pačiame pokalbyje.
   - Datas, sumas ir kiekius palyginkite su originalu. DI gali suklysti.
 open: https://chatgpt.com
 steps:
@@ -52,13 +52,13 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nusiųskite etiketės tekstą „ChatGPT“ ir palyginkite atsakymą su 1 žingsniu.
-    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
       „Nach dem Öffnen im Kühlschrank aufbewahren und innerhalb von 3 Tagen verbrauchen. Mindestens haltbar bis 30.04.2027.“
     image:
       src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą.
   - title: Pridėkite nuotrauką
@@ -66,7 +66,7 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite užrašą svetima kalba ir nusiųskite „ChatGPT“. Jame yra asmens kodas? Pirma jį uždenkite.
+      Nufotografuokite užrašą svetima kalba ir nusiųskite „ChatGPT“. Yra asmens kodas? Pirma jį uždenkite.
     there: Ten įklijuokite klausimą, spauskite **+** (1), **Nuotraukos** (2), nuotrauką ir rodyklę.
     prompt: Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
     image:
@@ -79,7 +79,7 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite užrašą svetima kalba ir nusiųskite „ChatGPT“. Jame yra asmens kodas? Pirma jį uždenkite.
+      Nufotografuokite užrašą svetima kalba ir nusiųskite „ChatGPT“. Yra asmens kodas? Pirma jį uždenkite.
     there: Ten įklijuokite klausimą, spauskite **+** (1), **Nuotraukų biblioteka** (2), nuotrauką ir rodyklę.
     prompt: Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
     image:
@@ -98,6 +98,6 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
     tip: Nuotraukos iš naujo siųsti nereikia – DI prisimena pokalbį. Reikia atsakyti ta kalba? Parašykite, ką norite pasakyti, ir paprašykite išversti.
 ---
-Tinka bet kokia kalba: laiškas iš užsienio, prietaiso instrukcija, meniu kelionėje.
+Tinka bet kokia kalba ir bet koks tekstas: laiškas iš užsienio, prietaiso instrukcija, meniu kelionėje.
 
 DI išverčia ir paaiškina. Ką daryti – sprendžiate jūs.

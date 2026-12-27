@@ -414,8 +414,11 @@
   /* The code sits in a strip at the top, with its words beside it, so it is always on the first
      sheet; under it the lessons started or finished run down two columns (about 25 fit one sheet,
      a longer list goes on to a second). */
+  /* A column of blocks, not a grid: a grid row does not split, so with 27 or 28 lessons the code
+     and the whole list went to the second sheet and the first held only the title. */
   .card-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 5mm;
     margin-top: 5mm;
   }

@@ -4,10 +4,10 @@
 check:
   - question: Naujienų svetainėje raidės per mažos. Ką darote?
     answers:
-      - text: Paspaudžiu „Ctrl“ ir „+“.
+      - text: Paspaudžiu Ctrl kartu su pliusu.
         right: true
-        why: Puslapis padidės, o naršyklė įsimins jo dydį. „Mac“ kompiuteryje – „Cmd“ ir „+“.
-      - text: Paspaudžiu „Ctrl“ ir „−“.
+        why: Puslapis padidės, o naršyklė įsimins jo dydį. „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd.
+      - text: Paspaudžiu Ctrl kartu su minusu.
         why: Taip puslapis sumažės. Reikia pliuso.
       - text: Prisikišu arčiau ekrano.
         why: Pavargs akys, o raidės liks mažos.
@@ -16,10 +16,10 @@ check:
       src: media/shared/zoom/zoom-too-big.svg
       alt: 'Naršyklės langas su labai didelėmis raidėmis. Eilutės nukirstos dešiniajame krašte, apačioje – slinkties juosta.'
     answers:
-      - text: Paspaudžiu „Ctrl“ ir „0“.
+      - text: Paspaudžiu Ctrl kartu su nuliu.
         right: true
-        why: Grįš įprastas dydis („Mac“ – „Cmd“ ir „0“). Tada didinkite po truputį.
-      - text: Paspaudžiu „Ctrl“ ir „+“ dar kartą.
+        why: Grįš įprastas dydis („Mac“ – Cmd ir nulis). Tada didinkite po truputį.
+      - text: Dar kartą paspaudžiu Ctrl kartu su pliusu.
         why: Puslapis tik dar padidės.
       - text: Uždarau naršyklę ir atidarau iš naujo.
         why: Naršyklė įsimena dydį – puslapis atsidarys vėl per didelis.
@@ -27,8 +27,8 @@ check:
     answers:
       - text: Kiekviena svetainė turi savo dydį.
         right: true
-        why: Naršyklė įsimena dydį kiekvienai svetainei. Padidinkite ir šią – kitą kartą ji atsidarys didelė.
+        why: Naršyklė įsimena kiekvienos svetainės dydį. Padidinkite ir šią – kitą kartą ji atsidarys didelė.
       - text: Padidinimas kažkodėl neišsisaugojo.
         why: Išsisaugojo, bet tik toje svetainėje.
-      - text: Kita svetainė veikia netvarkingai.
-        why: Ji veikia. Tiesiog padidinkite ir ją.
+      - text: Kita svetainė veikia blogai.
+        why: Ji veikia gerai. Tiesiog padidinkite ir ją.

@@ -27,7 +27,7 @@ group: safe
 reviewed: 2026-12-26
 unverified: "„iPhone“ užrašo „Tikrinti nežinomus skambintojus“ ir filtro „Nežinomi skambintojai“ niekas nematė lietuviškame ekrane („Apple“ vadove – tik parinktys „Niekada“, „Klausti skambinimo priežasties“, „Nutildyti“, be pavadinimo); „Samsung“ eilučių „Skambintojo ID ir apsauga nuo šlamšto“, „Blokuoti šlamšto ir sukčių skambučius“ lietuviškai niekas neperskaitė"
 title: Tegul telefonas pats atsijoja šlamšto skambučius
-summary: Sukčiai kasdien skambina iš naujų numerių? Vienas jungiklis leidžia telefonui juos atsijoti už jus.
+summary: Sukčiai kasdien skambina iš naujų numerių? Įjunkite vieną jungiklį, ir telefonas juos atsijos pats.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -36,14 +36,14 @@ uses: [save-contact]
 skills: {filter-calls: Įjungti šlamšto skambučių filtrą}
 platforms: [android, iphone]
 short:
-  - "Pirmiausia išsaugokite svarbius numerius: registratūrą, kurjerį, darbdavį. Jų filtras neliečia."
-  - „Android“ telefone atidarykite **Telefonas** › ⋮ › **Nustatymai** › **Skambintojo ID ir šlamštas** ir įjunkite **Filtruoti šlamšto skambučius**.
-  - „iPhone“ telefone atidarykite **Nustatymai** › **Programos** › **Telefonas** › **Tikrinti nežinomus skambintojus** ir pasirinkite **Nutildyti**.
-  - Atsijoti skambučiai gali neskambėti ir nepranešti, todėl kartais peržiūrėkite skambučių sąrašą.
+  - "Pirmiausia išsaugokite svarbius numerius: registratūros, kurjerio, darbdavio. Išsaugotų numerių filtras neliečia."
+  - „Android“ telefone programėlėje **Telefonas** paspauskite ⋮ › **Nustatymai** › **Skambintojo ID ir šlamštas** ir įjunkite jungiklį **Filtruoti šlamšto skambučius**.
+  - „iPhone“ telefone nustatymuose paspauskite **Programos** › **Telefonas** › **Tikrinti nežinomus skambintojus** ir pasirinkite **Nutildyti**.
+  - Atsijotas skambutis gali nesuskambėti, ir pranešimo apie jį gali nebūti, todėl kartais peržiūrėkite skambučių sąrašą.
 steps:
   - title: Kada to reikia
     kind: read
-    text: Sukčiai kasdien skambina iš naujų numerių, tad blokuoti po vieną nepadeda. Telefonas gali juos atsijoti pats. „iPhone“ filtras nutildo visus nežinomus numerius, net registratūrą ar kurjerį, todėl pirmiausia [išsaugokite svarbius numerius](lesson:42-save-contact).
+    text: Sukčiai kasdien skambina iš naujų numerių, tad blokuoti numerius po vieną nepadeda. Telefonas gali juos atsijoti pats. „iPhone“ filtras nutildo visus nežinomus numerius, net registratūros ar kurjerio, todėl pirmiausia [išsaugokite svarbius numerius](lesson:42-save-contact).
     image:
       src: media/shared/spamcalls/filter-idea.svg
       alt: 'Telefono skambučių sąrašas. Išsaugoti žmonės – juodi, su ragelio ženklu. Du skambučiai su skydo ženklu – pilki, su perbrauktu varpeliu.'
@@ -66,9 +66,9 @@ steps:
     only: [android]
     away: true
     text: |
-      Įjunkite **Filtruoti šlamšto skambučius** (1). Įtartini skambučiai liks tik istorijoje.
+      Įjunkite jungiklį **Filtruoti šlamšto skambučius** (1). Įtartini skambučiai liks tik skambučių istorijoje.
 
-      „Samsung“: įjunkite jungiklį viršuje ir sutikite. Tada įjunkite „Blokuoti šlamšto ir sukčių skambučius“ ir rinkitės švelnesnę parinktį – tik didelės rizikos sukčius.
+      „Samsung“ telefone įjunkite jungiklį viršuje ir sutikite. Tada įjunkite „Blokuoti šlamšto ir sukčių skambučius“ ir pasirinkite švelnesnę parinktį – tik didelės rizikos skambučius.
     image:
       src: media/shared/spamcalls/filter-on-android.svg
       alt: 'Vienas „Android“ telefonas. Puslapyje su skydo ženklu dvi eilutės su jungikliais. 1 – apibrėžta antra eilutė, jos jungiklis įjungtas ir mėlynas.'
@@ -77,22 +77,22 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai**, slinkite žemyn, paspauskite **Programos**, tada **Telefonas** (1). Slinkite žemyn ir paspauskite **Tikrinti nežinomus skambintojus** (2).
+    text: Atidarykite programėlę **Nustatymai**, slinkite žemyn, paspauskite **Programos**, tada **Telefonas** (1). Slinkite žemyn ir paspauskite **Tikrinti nežinomus skambintojus** (2).
     image:
       src: media/shared/spamcalls/filter-open-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – programų sąraše apibrėžta eilutė su žaliu ragelio ženklu. 2 – kitame puslapyje apibrėžta atskira eilutė viduryje.'
       marked: [Telefonas, Tikrinti nežinomus skambintojus]
       unmarked: {Nustatymai: earlier, Programos: earlier}
-    tip: Eilutės nerandate? Nustatymų viršuje esančioje paieškoje parašykite „nežinomi“.
+    tip: Eilutės nerandate? Nustatymų viršuje esančioje paieškoje įrašykite „nežinomi“.
   - title: Pasirinkite „Nutildyti“
     kind: do
     only: [iphone]
     away: true
-    text: Pasirinkite **Nutildyti** (1). Nežinomi numeriai nebeskambės, o nukeliaus į balso paštą. Laukiate svarbaus skambučio (registratūra, kurjeris) ar persigalvojote? Kol kas pasirinkite viršutinę eilutę „Niekada“.
+    text: Pasirinkite **Nutildyti** (1). Skambučiai iš nežinomų numerių nebeskambės – jie nukeliaus į balso paštą. Laukiate svarbaus skambučio (iš registratūros, kurjerio) ar persigalvojote? Kol kas pasirinkite viršutinę eilutę „Niekada“.
     image:
       src: media/shared/spamcalls/filter-on-iphone.svg
       alt: 'Vienas „iPhone“ telefonas. Trys parinktys viena po kita. 1 – apibrėžta trečioji, šalia jos mėlyna varnelė.'
       marked: [Nutildyti]
-    tip: Vidurinė parinktis, „Klausti skambinimo priežasties“, prieš suskambant paklausia skambinančiojo, kodėl jis skambina. Klausimą telefonas gali užduoti angliškai, todėl pirmiausia ją išbandykite.
+    tip: Pasirinkus vidurinę parinktį „Klausti skambinimo priežasties“, telefonas dar nesuskambėjęs paklausia skambinančiojo, kodėl jis skambina. Klausimą telefonas gali užduoti angliškai, todėl pirmiausia šią parinktį išbandykite.
 ---
-Atsijoti skambučiai gali neskambėti ir nepranešti. Dažnai peržiūrėkite skambučių sąrašą ir balso paštą. „iPhone“: jų sąraše nėra? Viršuje dešinėje paspauskite filtro ženklą › „Nežinomi skambintojai“. Pamatėte registratūros numerį? Išsaugokite jį. Kad atpažintų šlamštą, „Google“ ir „Samsung“ patikrina numerius, kurių nėra jūsų adresatuose. Jūsų adresatai lieka telefone. Sukčius vis tiek prasprūdo? Padėkite ragelį ir užblokuokite jo numerį.
+Atsijotas skambutis gali nesuskambėti, ir pranešimo apie jį gali nebūti. Dažnai peržiūrėkite skambučių sąrašą ir balso paštą. „iPhone“ sąraše jų nėra? Viršuje dešinėje paspauskite filtro ženklą ir pasirinkite „Nežinomi skambintojai“. Pamatėte registratūros numerį? Išsaugokite jį. Kad atpažintų šlamštą, „Google“ ir „Samsung“ patikrina numerius, kurių nėra jūsų adresatuose. Patys adresatai lieka telefone. Sukčius vis tiek prasprūdo? Padėkite ragelį ir užblokuokite jo numerį.

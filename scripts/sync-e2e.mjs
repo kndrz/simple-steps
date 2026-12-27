@@ -145,7 +145,7 @@ execFileSync(process.execPath, [join(root, 'scripts/check-dist.mjs'), 'dist-sync
 
 // --- 3. fake mailbox + backend
 start(mailpit, ['--smtp', `127.0.0.1:${ports.smtp}`, '--listen', `127.0.0.1:${ports.mailpit}`, '--quiet'], {}, 'mailpit');
-start(
+const backendProcess = start(
   'sh',
   [join(root, 'server/entrypoint.sh')],
   {
@@ -181,6 +181,10 @@ try {
         SYNC_SITE_PORT: String(ports.site),
         SYNC_BACKEND: syncConfig.backend.url,
         SYNC_MAILPIT: `http://127.0.0.1:${ports.mailpit}`,
+        // The server's own process (entrypoint.sh ends in exec) and data: tests/e2e-sync/y-load.spec.ts
+        // measures its memory and counts its log rows.
+        SYNC_PB_PID: String(backendProcess.pid),
+        SYNC_PB_DATA: join(work, 'pb_data'),
       },
       stdio: 'inherit',
     },

@@ -10,7 +10,7 @@ check:
         right: true
         why: Programėlės nebėra, bet prenumerata liko. Atšaukite ją – mokėjimai sustos.
       - text: Nieko, programėlės juk nebėra.
-        why: Mokestis bus nuskaičiuojamas ir toliau, kol neatšauksite prenumeratos.
+        why: Mokestis bus nurašomas ir toliau, kol neatšauksite prenumeratos.
       - text: Įdiegiu ją iš naujo ir vėl ištrinu.
         why: Tai mokėjimų nesustabdys. Atšaukite prenumeratą.
   - question: Programėlė siūlo 7 dienas nemokamai, paskui – mokamai. Išbandėte, bet nepatiko. Ką darote?
@@ -21,13 +21,13 @@ check:
       - text: Nieko nedarau, nes buvo nemokama.
         why: Po 7 dienų prenumerata pati taps mokama. Atšaukite ją laiku.
       - text: Ištrinu programėlę – to pakaks.
-        why: Ištrinta programėlė prenumeratos neatšaukia. Atšaukite ją per 7 dienas.
+        why: Ištrynus programėlę, prenumerata lieka. Atšaukite ją per 7 dienas.
   - question: Atšaukėte metinę prenumeratą, kurią apmokėjote prieš mėnesį. Kas toliau?
     answers:
       - text: Ja naudositės, kol baigsis apmokėti metai.
         right: true
-        why: Sumokėtą laiką galite naudoti iki galo, tik kitais metais mokestis nebebus nuskaičiuotas.
+        why: Apmokėtu laiku galite naudotis iki galo, tik kitais metais mokestis nebebus nurašytas.
       - text: Ji išsijungs tą pačią minutę.
         why: Ne – sumokėtu laikotarpiu galėsite naudotis iki jo pabaigos.
       - text: Visi pinigai grįš į sąskaitą patys.
-        why: Atšaukus pinigai savaime negrįžta, bet naujas mokestis nebus nuskaičiuotas.
+        why: Atšaukus prenumeratą, pinigai savaime negrįžta, bet naujas mokestis nebus nurašytas.

@@ -47,10 +47,10 @@ uses: [find-download]
 skills: {computer-space: Atlaisvinti vietos kompiuteryje}
 platforms: [windows, mac, chromebook]
 short:
-  - '„Windows“ kompiuteryje atidarykite programą **Parametrai**, tada **Sistema**, **Saugykla**, **Laikinieji failai**. Nuimkite varneles nuo „Atsisiuntimai“ ir „Šiukšlinė“, tada spustelėkite **Pašalinti failus**.'
-  - '„Mac“ laikinus failus išvalo pats. Kas užima vietą, rodo sistemos nustatymai (**System Settings**): bendrieji (**General**), tada saugykla (**Storage**).'
-  - „Chromebook“ kompiuteryje atidarykite programą **Nustatymai**, tada **Sistemos nuostatos**, **Saugyklos tvarkymas**.
-  - Atsisiuntimų aplanke ištrinkite didelius failus, kuriuos pažįstate ir kurių nebereikia.
+  - '„Windows“ kompiuteryje atidarykite programą **Parametrai**, tada skiltis **Sistema**, **Saugykla**, **Laikinieji failai**. Nuimkite varneles prie „Atsisiuntimai“ ir „Šiukšlinė“, tada spustelėkite **Pašalinti failus**.'
+  - '„Mac“ laikinuosius failus išvalo pats. Kas užima vietą, rodo sistemos nustatymai (**System Settings**): bendrieji (**General**), tada saugykla (**Storage**).'
+  - „Chromebook“ kompiuteryje atidarykite programą **Nustatymai**, tada skiltis **Sistemos nuostatos**, **Saugyklos tvarkymas**.
+  - Atsisiuntimų aplanke ištrinkite didelius failus, kuriuos atpažįstate ir kurių nebereikia.
   - Pabaigoje peržiūrėkite šiukšlinę ir ją ištuštinkite. Tik tada ištrinti failai atlaisvins vietą.
 explain:
   diagram: flow
@@ -66,7 +66,7 @@ explain:
 steps:
   - title: Ką galima trinti?
     kind: read
-    text: Diskas pilnas, todėl nebetelpa nauji failai ir naujinimai. Trinkite tik tai, ką pažįstate ir ko nebereikia.
+    text: Diskas pilnas, todėl nebetelpa nauji failai ir naujinimai. Trinkite tik tai, ką atpažįstate ir ko nebereikia.
     compare:
       - text: Atsisiųstas filmas, kurį jau pažiūrėjote
         why: Tinka. Filmai dideli, tad vienas ištrintas atlaisvina daug vietos.
@@ -102,17 +102,17 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Apačioje spustelėkite geltoną aplanką, kairėje – **Atsisiuntimai** (1). Dešiniuoju pelės mygtuku spustelėkite didelį failą, kurį pažįstate ir kurio nebereikia (2). Pasirinkite **šiukšliadėžės ženklą** arba „Naikinti“ (3).
+    text: Apačioje spustelėkite geltoną aplanką, kairėje – **Atsisiuntimai** (1). Dešiniuoju pelės mygtuku spustelėkite didelį failą, kurį atpažįstate ir kurio nebereikia (2). Pasirinkite **šiukšliadėžės ženklą** arba „Naikinti“ (3).
     image:
       src: media/shared/space/downloads-windows.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. 2 – apibrėžtas failas su kino juosta ir ilgiausiu brūkšniu. 3 – atsidariusio meniu viršuje apibrėžtas šiukšliadėžės ženklas.'
       marked: [Atsisiuntimai, šiukšliadėžės ženklą]
-    tip: Didžiausius failus norite matyti viršuje? Dešiniuoju pelės mygtuku spustelėkite tuščią vietą, tada „Rikiuoti pagal“ ir „Dydį“. Be pelės? Jutikliniu pultu spustelėkite dviem pirštais.
+    tip: Didžiausius failus norite matyti viršuje? Dešiniuoju pelės mygtuku spustelėkite tuščią vietą, tada „Rikiuoti pagal“ ir „Dydį“. Neturite pelės? Jutiklinį pultą spustelėkite dviem pirštais.
   - title: Pabaigoje ištuštinkite šiukšlinę
     kind: do
     only: [windows]
     away: true
-    text: Kartu paspauskite „Windows“ ir D klavišus – matysite darbalaukį. Du kartus spustelėkite **Šiukšlinė** (1). Nieko reikalingo? Ištuštinę nebegrąžinsite. Uždarykite langą, ženklą spustelėkite dešiniuoju mygtuku, pasirinkite **Ištuštinti šiukšlinę** (2) ir patvirtinkite.
+    text: Laikydami nuspaustą „Windows“ klavišą, paspauskite D – matysite darbalaukį. Du kartus spustelėkite **Šiukšlinė** (1). Nėra nieko reikalingo? Ištuštinę failų nebegrąžinsite. Uždarykite langą, šiukšlinę spustelėkite dešiniuoju mygtuku, pasirinkite **Ištuštinti šiukšlinę** (2) ir patvirtinkite.
     image:
       src: media/shared/space/bin-windows.svg
       alt: 'Kompiuterio darbalaukis. 1 – viršuje kairėje apibrėžta pilna šiukšlinė. 2 – atsidariusiame meniu apibrėžta eilutė su šiukšliadėžės ženklu.'
@@ -132,7 +132,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Kairėje spustelėkite bendruosius nustatymus (**General**) (1), dešinėje – saugyklą (**Storage**) (2). Matysite, kas užima daugiausia vietos. Laikinus failus „Mac“ išvalo pats, kai prireikia vietos.
+    text: Kairėje spustelėkite bendruosius nustatymus (**General**) (1), dešinėje – saugyklą (**Storage**) (2). Matysite, kas užima daugiausia vietos. Laikinuosius failus „Mac“ išvalo pats, kai prireikia vietos.
     image:
       src: media/shared/space/storage-mac.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta eilutė su krumpliaračiu. 2 – dešinėje apibrėžta eilutė su disko ženklu.'
@@ -142,7 +142,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Doke spustelėkite dviejų spalvų veidą, tada atsisiuntimus (**Downloads**) (1). Dešiniuoju pelės mygtuku spustelėkite didelį failą, kurį pažįstate ir kurio nebereikia (2). Perkelkite jį į šiukšlinę (**Move to Trash**) (3).
+    text: Doke spustelėkite dviejų spalvų veidą, tada atsisiuntimus (**Downloads**) (1). Dešiniuoju pelės mygtuku spustelėkite didelį failą, kurį atpažįstate ir kurio nebereikia (2). Perkelkite jį į šiukšlinę (**Move to Trash**) (3).
     image:
       src: media/shared/space/downloads-mac.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. 2 – apibrėžtas failas su kino juosta ir ilgiausiu brūkšniu. 3 – atsidariusiame meniu apibrėžta eilutė su šiukšliadėžės ženklu.'
@@ -152,7 +152,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Vieta atsilaisvins tik dabar. Doko gale spustelėkite šiukšlinę (1). Ar joje nėra nieko reikalingo? Ištuštinę nebegrąžinsite. Spustelėkite ištuštinti (**Empty**) (2) ir patvirtinkite (**Empty Trash**) (3).
+    text: Vieta atsilaisvins tik dabar. Doko gale spustelėkite šiukšlinę (1). Ar joje nėra nieko reikalingo? Ištuštinę failų nebegrąžinsite. Spustelėkite ištuštinimo mygtuką (**Empty**) (2) ir patvirtinkite (**Empty Trash**) (3).
     image:
       src: media/shared/space/bin-mac.svg
       alt: 'Šiukšlinės langas. 1 – doko gale apibrėžta šiukšlinė. 2 – lango viršuje dešinėje apibrėžtas mygtukas. 3 – mažame lange apibrėžtas raudonas mygtukas.'
@@ -176,22 +176,22 @@ steps:
       src: media/shared/space/storage-chromebook.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta eilutė su krumpliaračiu. 2 – dešinėje apibrėžta eilutė su disko ženklu.'
       marked: [Sistemos nuostatos, Saugyklos tvarkymas]
-    tip: Nerandate? Nustatymų viršuje esančiame paieškos laukelyje parašykite „saugykla“.
+    tip: Nerandate? Nustatymų viršuje esančiame paieškos laukelyje įrašykite „saugykla“.
   - title: Ištrinkite didelius atsisiųstus failus
     kind: do
     only: [chromebook]
     away: true
-    text: Programoje „Failai“ spustelėkite **Atsisiuntimai** (1). Dešiniuoju pelės mygtuku spustelėkite didelį failą, kurį pažįstate ir kurio nebereikia (2). Pasirinkite **Perkelti į šiukšliadėžę** (3).
+    text: Programoje „Failai“ spustelėkite **Atsisiuntimai** (1). Dešiniuoju pelės mygtuku spustelėkite didelį failą, kurį atpažįstate ir kurio nebereikia (2). Pasirinkite **Perkelti į šiukšliadėžę** (3).
     image:
       src: media/shared/space/downloads-chromebook.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. 2 – apibrėžtas failas su kino juosta ir ilgiausiu brūkšniu. 3 – atsidariusiame meniu apibrėžta eilutė su šiukšliadėžės ženklu.'
       marked: [Atsisiuntimai, Perkelti į šiukšliadėžę]
-    tip: Kur „Failai“? Apačioje kairėje spustelėkite apskritimą ir raskite programą su aplanku. Be pelės? Jutikliniu pultu spustelėkite dviem pirštais.
+    tip: Kur „Failai“? Apačioje kairėje spustelėkite apskritimą ir raskite programą su aplanko piktograma. Neturite pelės? Jutiklinį pultą spustelėkite dviem pirštais.
   - title: Pabaigoje ištuštinkite šiukšliadėžę
     kind: do
     only: [chromebook]
     away: true
-    text: Programoje „Failai“ spustelėkite **Šiukšliadėžė** (1). Ar joje nėra nieko reikalingo? Ištuštinę nebegrąžinsite. Spustelėkite **Ištuštinti šiukšliadėžę dabar** (2) ir patvirtinkite.
+    text: Programoje „Failai“ spustelėkite **Šiukšliadėžė** (1). Ar joje nėra nieko reikalingo? Ištuštinę failų nebegrąžinsite. Spustelėkite **Ištuštinti šiukšliadėžę dabar** (2) ir patvirtinkite.
     image:
       src: media/shared/space/bin-chromebook.svg
       alt: 'Failų langas. 1 – kairėje apačioje apibrėžta eilutė su šiukšliadėžės ženklu. 2 – viršuje dešinėje apibrėžtas mygtukas.'

@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/devices/devices-signout.svg, devices-signout-computer.svg).
 id: 157-sign-out-device
 status: published
-translatedFrom: {lang: lt, source: "9367b2f64d88", practice: "1c682ae67dc8"}
+translatedFrom: {lang: lt, source: "cb268ca2b94a", practice: "71ae23922e1a"}
 order: 397
 group: safe
 reviewed: 2026-12-26

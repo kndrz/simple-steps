@@ -3,7 +3,7 @@
 check:
   - question: Gaminate pagal receptą telefone, o ekranas vis užgęsta. Ką darote?
     answers:
-      - text: Pailginu ekrano laiką.
+      - text: Pailginu ekrano užgesimo laiką.
         right: true
         why: Pasirinkite, pavyzdžiui, 5 minutes – spėsite perskaityti.
       - text: Padidinu ekrano šviesumą.

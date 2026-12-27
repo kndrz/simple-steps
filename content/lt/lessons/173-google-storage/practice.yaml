@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 173 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite žodžius,
 # palikite atsakymų tvarką ir right:.
 check:
-  - question: Draugas sako, kad jo laiškas jums grįžo neįteiktas. „Google“ rašo, kad jūsų saugykla pilna. Kas vyksta?
+  - question: Draugas sako, kad jums siųstas jo laiškas grįžo neįteiktas. „Google“ rašo, kad jūsų saugykla pilna. Kas vyksta?
     answers:
       - text: Pilna saugykla laiškų nepriima.
         right: true
@@ -16,7 +16,7 @@ check:
         why: Jos dings ir iš telefono. Rinkitės kitą grupę.
       - text: Netrinu, renkuosi kitą grupę.
         right: true
-        why: Šiukšliadėžė ir dideli laiškai atlaisvins vietos be rizikos.
+        why: Išvalę šiukšliadėžę ir ištrynę didelius laiškus, vietos atlaisvinsite be rizikos.
       - text: Nieko – tegul paštas neveikia.
         why: Liksite be laiškų. Pradėkite nuo šiukšliadėžės ir didelių laiškų.
   - question: Ištrynėte daug failų, bet vis dar rodoma, kad saugykla pilna. Kodėl?

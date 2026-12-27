@@ -4,13 +4,17 @@
  * device. The page also holds <LearnerPictures /> (the drawings the tiles copy).
  */
 import { makeT } from '../lib/i18n';
+import { LEARNER_PICTURES } from '../lib/pictures';
 
 interface Props {
   lang: string;
 }
 const t = makeT(Astro.props.lang);
+// A learner without a name goes by the name of their picture ("Cat"), so two of them differ for
+// someone who cannot see the drawings too; the default picture says "No name".
+const pictureNames = Object.fromEntries(LEARNER_PICTURES.map((p) => [p, t(`who.pictures.${p}`)]));
 ---
-<ul class="who-tiles" data-who-list data-unnamed={t('who.unnamed')}></ul>
+<ul class="who-tiles" data-who-list data-unnamed={t('who.unnamed')} data-picture-names={JSON.stringify(pictureNames)}></ul>
 <template data-who-tile>
   <li>
     <button type="button" class="who-tile">

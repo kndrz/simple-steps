@@ -20,7 +20,7 @@ check:
         right: true
         why: Tikrąją datą žinote tik jūs. Jei DI pakeitė vieną skaičių, galėjo pakeisti ir kitą.
       - text: Palieku. Jei sąraše to nėra, vadinasi, nieko nepakeista.
-        why: Sąrašą rašo tas pats DI, jis irgi gali būti su klaida. Lyginkite su savo tekstu.
+        why: Sąrašą rašo tas pats DI, tad klaidų gali būti ir sąraše. Lyginkite su savo tekstu.
       - text: Klausiu DI, kurią dieną iš tikrųjų atvyksiu.
         why: DI jūsų planų nežino. Datą įrašykite patys.
   - question: 'Kaimynei parašėte: „Ačiū, labai mane išgelbėjote!“ DI siūlo: „Nuoširdžiai dėkoju už suteiktą pagalbą.“ Ką siunčiate?'
@@ -31,4 +31,4 @@ check:
         why: Vienos padėkos užtenka. Jūsų sakinyje klaidų nėra, tad oficialaus nereikia.
       - text: Savo sakinį.
         right: true
-        why: Jame nėra ką taisyti, ir kaimynė atpažins jus. DI tik siūlo, o renkatės jūs.
+        why: Jame nėra ko taisyti, ir kaimynė atpažins jus. DI tik siūlo, o renkatės jūs.

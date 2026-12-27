@@ -37,7 +37,7 @@ unverified: "copilot.com's first page and Microsoft's sign-in page were read liv
 order: 19
 group: ai
 title: 'Išbandykite „Copilot“'
-summary: „Copilot“ – bendrovės „Microsoft“ DI programėlė. Prisijunkite su „Google“ ar „Microsoft“ paskyra ir paprašykite parašyti skelbimą.
+summary: „Copilot“ – bendrovės „Microsoft“ DI programėlė. Prisijunkite naudodami „Google“ ar „Microsoft“ paskyrą ir paprašykite parašyti skelbimą.
 minutes: 5
 recipe: app-tour
 level: confident
@@ -46,7 +46,7 @@ teaches: [ai-account]
 uses: [email-address]
 reviewed: 2026-12-24
 short:
-  - „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausti nemokama.
+  - „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausti galima nemokamai.
   - Prisijungti tinka „Google“ arba „Microsoft“ paskyra. Mokamo plano nereikia.
   - DI kartais prideda nuo savęs. Ką jis parašė, perskaitykite prieš siųsdami kitiems.
   - 'Išbandykite: žemiau paspauskite **Atidaryti copilot.com**.'
@@ -81,14 +81,14 @@ steps:
     open: {url: https://copilot.com, name: Copilot}
     sensitive: true
     text: |
-      Atsidarys puslapis „Sign into Copilot“. Mokėti nereikia, tinka „Google“ ar „Microsoft“ paskyra.
+      Atsidarys puslapis „Sign into Copilot“. Mokėti nereikia, tinka „Google“ arba „Microsoft“ paskyra.
     there: Ten spauskite apvalų mygtuką viršuje dešinėje, tada **Tęsti naudojant Google**.
     image:
       src: third-party/lt/19-copilot/2.webp
       alt: „Microsoft“ puslapis „Prisijungti“ su laukeliu el. pašto adresui. Rodyklė rodo į apibrėžtą mygtuką „Tęsti naudojant Google“ apačioje.
       marked: [Tęsti naudojant Google]
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
-    tip: 'Mygtuko „Download the app“ nespauskite: programėlės nereikia. „Google“ paskyros neturite? Įrašykite el. paštą ir spauskite **Tolyn**. Jokios paskyros nėra? Spauskite **Susikurkite!** ir sekite „Microsoft“ nurodymus – tai nemokama. Pokalbis atsidarė iš karto? Klausti galite ir neprisijungę, tik niekas neišsaugoma.'
+    tip: 'Mygtuko „Download the app“ nespauskite: programėlės nereikia. „Google“ paskyros neturite? Įrašykite el. pašto adresą ir spauskite **Tolyn**. Neturite jokios paskyros? Spauskite **Susikurkite!** ir darykite, ką nurodo „Microsoft“, – tai nemokama. Pokalbis atsidarė iš karto? Klausti galite ir neprisijungę, tik tada nieko neišsaugoma.'
   - title: Paklauskite „Copilot“
     kind: do
     open: {url: https://copilot.com, name: Copilot}
@@ -100,15 +100,15 @@ steps:
       src: media/shared/copilot/send.svg
       alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
       marked: [rodyklę]
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Ką DI pridėjo nuo savęs, palikite tik tada, jei tai tiesa.'
+    tip: 'Telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Ką DI pridėjo nuo savęs, palikite tik tada, jei tai tiesa.'
   - title: Dabar – jūsų skelbimas
     kind: do
     text: |
-      Tame pačiame pokalbyje parašykite, ką parduodate: daiktą, būklę, kainą ir miestą. Ko nesakėte, ištrinkite.
+      Tame pačiame pokalbyje parašykite, ką parduodate: daiktą, būklę, kainą ir miestą. Iš atsakymo ištrinkite tai, ko nesakėte.
     image:
       src: media/shared/copilot/send.svg
       alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-    tip: Nieko neparduodate? Paprašykite pakvietimo į gimtadienį ar skelbimo apie dingusį katiną.
+    tip: Nieko neparduodate? Paprašykite parašyti kvietimą į gimtadienį arba skelbimą apie dingusį katiną.
 ---
 Viskas, kas čia aprašyta, nemokama. „Microsoft“ turi ir mokamų planų – jų nereikia.
 

@@ -25,13 +25,13 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Telefone palaikykite pirštą ant nuorodos – lango viršuje bus adresas.
   - Kompiuteryje užveskite pelę ant nuorodos – adresas bus apačioje kairėje.
-  - Praleiskite „https://“ ir žiūrėkite vardo pabaigą iki kito „/“ – ji turi būti tikroji svetainė.
+  - Praleiskite „https://“ ir žiūrėkite vardo pabaigą iki kito „/“ – ten turi būti tikrosios svetainės vardas.
   - Adresas keistas? Nespauskite.
 steps:
   - title: Kaip skaityti adresą
     kind: read
     text: |
-      Praleiskite „https://“ ir žiūrėkite vardo pabaigą iki kito „/“. Kuri veda į „bank.example“?
+      Praleiskite „https://“ ir žiūrėkite vardo pabaigą iki kito „/“. Kuri nuoroda veda į „bank.example“?
     compare:
       - text: '`https://bank.example/`'
         why: Tinka.
@@ -39,7 +39,7 @@ steps:
       - text: '`https://bank.example.vartai.example/`'
         why: Ne – baigiasi „vartai.example“.
         good: false
-  - title: Telefone – palaikykite
+  - title: Telefone – palaikykite pirštą
     kind: do
     away: true
     only: [android]
@@ -48,7 +48,7 @@ steps:
       src: media/shared/safety/link-phone.svg
       alt: 'Du telefonai. 1 – žinutėje apibrėžta mėlyna pabraukta nuoroda. 2 – iššokusio lango viršuje apibrėžta eilutė su gaublio ženklu.'
     tip: Žinučių programėlė lango nerodo? Nuorodos nespauskite – jei abejojate, ištrinkite žinutę.
-  - title: Telefone – palaikykite
+  - title: Telefone – palaikykite pirštą
     kind: do
     away: true
     only: [iphone]
@@ -57,15 +57,15 @@ steps:
       src: media/shared/safety/link-iphone.svg
       alt: 'Du telefonai. 1 – žinutėje apibrėžta mėlyna pabraukta nuoroda. 2 – iššokusio puslapio vaizdo viršuje dešinėje apibrėžtas mėlynas žodis.'
       marked: [Slėpti peržiūrą]
-    tip: Atsiradęs puslapio vaizdas jau įkelia svetainę, todėl peržiūrą slėpkite iškart. Paspauskite šalia, ir langas užsidarys.
+    tip: Kai atsiranda puslapio vaizdas, svetainė jau kraunama, todėl peržiūrą slėpkite iškart. Paspauskite šalia, ir langas užsidarys.
   - title: Kompiuteryje – užveskite pelę
     kind: do
     away: true
     only: [windows, mac, chromebook]
     text: Užveskite pelę ant nuorodos, bet nespauskite (1). Apačioje kairėje perskaitykite adresą (2).
-    tip: Pašto programoje adresas gali iššokti šalia pelės. „Mac“ „Safari“ apačioje nieko nerodo? Meniu „View“ pasirinkite „Show Status Bar“.
+    tip: Pašto programoje adresas gali iššokti šalia pelės žymeklio. „Mac“ naršyklė „Safari“ apačioje nieko nerodo? Meniu „View“ pasirinkite „Show Status Bar“.
     image:
       src: media/shared/safety/link-computer.svg
-      alt: 'Kompiuterio ekranas su laišku. 1 – apibrėžta mėlyna nuoroda su pelės rodykle ant jos. 2 – apačioje kairėje apibrėžtas langelis su adresu.'
+      alt: 'Kompiuterio ekranas su laišku. 1 – apibrėžta mėlyna nuoroda su pelės žymekliu ant jos. 2 – apačioje kairėje apibrėžtas langelis su adresu.'
 ---
 Adresas keistas ar nepažįstamas? Nespauskite. Į banką ar parduotuvę eikite patys, per savo žymę ar paiešką, ne per laišką. Abejojate? Pamoka „Ar tai sukčiai? Paklauskite DI“ padės.

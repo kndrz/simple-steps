@@ -25,7 +25,7 @@ order: 449
 group: device
 reviewed: 2026-12-26
 unverified: "„Pixel“ žodžiai – iš „Google“ pagalbos lietuviškai (dalis jos išversta automatiškai), „iPhone“ – iš „Apple“ vadovo, „Samsung“ meniu – iš „Samsung“ pagalbos; tikrame ekrane jų niekas nematė, o „Samsung“ žodžių „Pranešimas blykste“, „Fotoaparato blykstės pranešimas“ ir „Ekrano blykstės pranešimas“ lietuviškai nerasta"
-title: Tegul telefonas skambant sumirksi šviesa
+title: Tegul telefonas mirksi, kai jums skambina
 summary: Dirbtuvėse, statybose ar prie garsaus televizoriaus skambučio negirdite? Tegul telefonas sumirksi lempute, ir skambutį pamatysite.
 minutes: 3
 recipe: how-to
@@ -36,9 +36,9 @@ skills: {flash-alerts: Įjungti šviesos mirksėjimą skambučiams}
 platforms: [android, iphone]
 short:
   - Telefonas gali sumirksėti nugarėlės lempute (ta pačia, kuri šviečia kaip žibintuvėlis), kai kas nors skambina ar ateina žinutė.
-  - „Android“ telefone atidarykite **Nustatymai** › **Pranešimai** › **Mirksėjimo pranešimai** ir įjunkite **Fotoaparato blykstė**.
-  - „iPhone“ telefone atidarykite **Nustatymai** › **Prieinamumas** › **Garsas ir vaizdas** › **Blykstės naudojimas įspėjimams** ir įjunkite.
-  - Šviesą pamatysite, kai telefonas guli ekranu žemyn ar kitaip matomas. Kišenėje ji nepadės.
+  - „Android“ telefone nustatymuose paspauskite **Pranešimai** › **Mirksėjimo pranešimai** ir įjunkite jungiklį **Fotoaparato blykstė**.
+  - „iPhone“ telefone nustatymuose paspauskite **Prieinamumas** › **Garsas ir vaizdas** › **Blykstės naudojimas įspėjimams** ir įjunkite jungiklį.
+  - Šviesą pamatysite, kai telefonas guli ekranu žemyn arba yra ten, kur jį matote. Kišenėje ji nepadės.
 steps:
   - title: Kada to reikia
     kind: read
@@ -53,7 +53,7 @@ steps:
     text: |
       Atidarykite nustatymus – paspauskite krumpliaratį. Paspauskite **Pranešimai** (1), slinkite žemyn ir paspauskite **Mirksėjimo pranešimai** (2).
 
-      „Samsung“: „Prieiga neįgaliesiems“ › „Papildomi nustatymai“ › „Pranešimas blykste“.
+      „Samsung“ telefone paspauskite „Prieiga neįgaliesiems“, „Papildomi nustatymai“ ir „Pranešimas blykste“.
     image:
       src: media/shared/flashalert/flash-open-android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – kitame ekrane apibrėžta apatinė eilutė su žaibo ženklu.'
@@ -63,7 +63,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Įjunkite **Fotoaparato blykstė** (1) – mirksės nugarėlės lemputė. Norite, kad mirksėtų ir ekranas? Įjunkite **Ekrano mirksėjimas** (2). Paspauskite **Peržiūrėti** (3) ir pažiūrėkite, kaip tai atrodo.
+    text: Įjunkite jungiklį **Fotoaparato blykstė** (1) – mirksės nugarėlės lemputė. Norite, kad mirksėtų ir ekranas? Įjunkite ir jungiklį **Ekrano mirksėjimas** (2). Paspauskite **Peržiūrėti** (3) ir pažiūrėkite, kaip tai atrodo.
     image:
       src: media/shared/flashalert/flash-on-android.svg
       alt: 'Telefonas su dviem jungikliais po žaibo ženklu. 1 – apibrėžtas viršutinis įjungtas jungiklis. 2 – apatinis įjungtas jungiklis. 3 – žalias mygtukas apačioje.'
@@ -76,9 +76,9 @@ steps:
     text: Atidarykite nustatymus – pradžios ekrane paspauskite pilką krumpliaratį. Paspauskite **Prieinamumas** (1), tada **Garsas ir vaizdas** (2).
     image:
       src: media/shared/flashalert/flash-open-iphone.svg
-      alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su žmogaus apskritime ženklu. 2 – kitame ekrane apibrėžta eilutė su garsiakalbio ženklu.'
+      alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su žmogeliuku apskritime. 2 – kitame ekrane apibrėžta eilutė su garsiakalbio ženklu.'
       marked: [Prieinamumas, Garsas ir vaizdas]
-    tip: Senesnėje „iOS“ ši eilutė vadinasi „Garsinis ir vaizdinis“.
+    tip: Senesnėje „iOS“ versijoje ši eilutė vadinasi „Garsinis ir vaizdinis“.
   - title: Įjunkite šviesą
     kind: do
     only: [iphone]
@@ -91,12 +91,12 @@ steps:
       src: media/shared/flashalert/flash-on-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – sąraše apibrėžta eilutė su žaibo ženklu. 2 – kitame ekrane apibrėžtas įjungtas žalias jungiklis. 3 – po juo pirmas pasirinkimas su varnele.'
       marked: [Blykstės naudojimas įspėjimams, jungiklį, LED blykstė]
-    tip: Galima rinktis ir „Ekranas“ arba „Abu“. Norite šviesos ir tyliuoju režimu? Įjunkite „Blykstė veikiant tyliuoju režimu“.
+    tip: Galima rinktis ir „Ekranas“ arba „Abu“. Norite, kad mirksėtų ir įjungus tylųjį režimą? Įjunkite jungiklį „Blykstė veikiant tyliuoju režimu“.
   - title: Išbandykite
     kind: read
-    text: Užrakinkite telefoną šoniniu mygtuku, padėkite jį ekranu žemyn ir paprašykite ko nors paskambinti. Nugarėlėje turi sumirksėti lemputė. Kišenėje šviesos nepamatysite – ten lieka vibracija.
+    text: Užrakinkite telefoną šoniniu mygtuku, padėkite jį ekranu žemyn ir paprašykite, kad kas nors jums paskambintų. Nugarėlėje turi sumirksėti lemputė. Kišenėje šviesos nepamatysite – ten padės vibracija.
     image:
       src: media/shared/flashalert/flash-test.svg
       alt: 'Kairėje – telefono ekranas su skambučiu, raudonu ir žaliu mygtukais. Rodyklė. Dešinėje – telefono nugarėlė su šviečiančia lempute.'
 ---
-Šviesa padeda, kai telefoną matote: ant darbastalio, lentynos ar sofos porankio. Naktį mirksinti lemputė gali pažadinti – tada įjunkite netrukdymo režimą, ir telefonas tylės bei nemirksės. Nebereikia? Išjunkite tą patį jungiklį.
+Šviesa padeda, kai telefoną matote: ant darbastalio, lentynos ar sofos porankio. Naktį mirksinti lemputė gali pažadinti. Tada įjunkite netrukdymo režimą – telefonas tylės ir nemirksės. Mirksėjimo nebereikia? Išjunkite tą patį jungiklį.

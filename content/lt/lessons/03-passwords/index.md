@@ -30,7 +30,7 @@ teaches: [strong-password]
 # Translating: the example passwords in step 1 and the test are everyday words of your language, written
 # with plain letters; the first one in step 1 is a first name and a year.
 short:
-  - Ilgas geriau nei gudrus. Trys ar keturi nesusiję žodžiai iš eilės – jau stiprus slaptažodis.
+  - Ilgas slaptažodis geresnis už gudrų. Trys ar keturi nesusiję žodžiai iš eilės – jau stiprus slaptažodis.
   - El. paštui ir bankui – atskiri slaptažodžiai. To paties niekada nenaudokite dviejose vietose.
   - Užsirašyti slaptažodžius į sąsiuvinį namuose – gerai. Ant lapelio, priklijuoto prie ekrano, – ne.
   - Pradėkite nuo el. pašto slaptažodžio. Per el. paštą galima pakeisti visus kitus.
@@ -46,7 +46,7 @@ steps:
   - title: Kuris slaptažodis geresnis?
     kind: read
     text: |
-      Ilgas slaptažodis geriau nei gudrus.
+      Ilgas slaptažodis geresnis už gudrų.
     compare:
       - text: Rasa1975
         why: Vardas ir metai – atspėti lengva.
@@ -70,7 +70,7 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      Mygtukas žemiau atidaro „Gmail“ slaptažodžio keitimą. Jei jūsų el. paštas kitas, slaptažodį pakeiskite jo nustatymuose.
+      Mygtukas žemiau atidaro puslapį, kuriame keičiamas „Gmail“ slaptažodis. Jei jūsų el. paštas kitas, slaptažodį pakeiskite jo nustatymuose.
     there: Ten prisijunkite, du kartus įrašykite sugalvotą slaptažodį ir spauskite **Keisti slaptažodį**.
     image:
       src: media/shared/safety/password-page.svg

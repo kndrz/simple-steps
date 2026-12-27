@@ -7,7 +7,7 @@ check:
       alt: 'Naršyklėje atsidaręs langas: viršuje laukelis su rodykle žemyn, žemiau trys pažymėtos eilutės, apačioje du mygtukai.'
     answers:
       - text: Visą laiką.
-        why: Ištrintumėte ir viso kito istoriją. Užtenka to, ko ieškojote.
+        why: Ištrintumėte ir visą kitą istoriją. Užtenka ištrinti tai, ko ieškojote.
       - text: Pastarąją valandą.
         right: true
         why: Taip. Dings tik tai, ko ieškojote per tą valandą.
@@ -26,8 +26,8 @@ check:
     answers:
       - text: Perku dovaną, kad reklamos dingtų.
         why: Nebūtina. Dalis reklamų parenkama pagal svetainių duomenis jūsų įrenginyje.
-      - text: Ištrinu istoriją ir svetainių duomenis už savaitę.
+      - text: Ištrinu pastarosios savaitės istoriją ir svetainių duomenis.
         right: true
         why: Taip. Dings ir duomenys, pagal kuriuos dalis reklamų parenkama.
       - text: Išjungiu kompiuterį ir vėl įjungiu, kad viskas dingtų.
-        why: Ne. Perkrovus istorija ir duomenys lieka.
+        why: Ne. Kompiuterį išjungus ir vėl įjungus, istorija ir duomenys lieka.

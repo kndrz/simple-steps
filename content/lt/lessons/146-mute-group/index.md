@@ -17,7 +17,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "Eiga paimta iš „WhatsApp“, „Viber“ ir „Messenger“ pagalbos puslapių anglų kalba; lietuviškų žodžių tikrame telefone niekas nematė"
 title: Nutildykite triukšmingą grupę
-summary: Grupė skamba visą dieną? Nutildykite tik ją – žinutės ateis, o telefonas tylės.
+summary: Dėl vienos grupės telefonas skamba visą dieną? Nutildykite tik ją – žinutės ateis, o telefonas tylės.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -27,7 +27,7 @@ platforms: [android, iphone]
 short:
   - Pokalbyje paspauskite grupės pavadinimą viršuje.
   - Paspauskite varpelio ženklą arba eilutę su varpeliu.
-  - Jei klausia, kiek laiko, pasirinkite ilgiausią.
+  - Jei programėlė klausia, kuriam laikui, pasirinkite ilgiausią.
   - Žinutės ateis, tik telefonas neskambės. Taip veikia „Viber“, „WhatsApp“ ir „Messenger“.
 steps:
   - title: Paspauskite grupės pavadinimą
@@ -44,14 +44,14 @@ steps:
     image:
       src: media/shared/chat/mute-bell.svg
       alt: 'Du telefonai su grupės informacija. Kairiajame apvalūs mygtukai po grupės pavadinimu šalia parodyti padidinti; 1 – apibrėžtas mygtukas su varpeliu. Dešiniajame 2 – sąraše apibrėžta eilutė su varpeliu ir jungikliu.'
-    tip: Grupė telefono žinutėse? „iPhone“ – viršuje paspauskite grupę ir įjunkite „Slėpti įspėjimus“. „Android“ – trys taškai, „Išsami grupės informacija“, „Pranešimai“, „Tylūs“.
+    tip: Grupė telefono žinutėse? „iPhone“ – viršuje paspauskite grupę ir įjunkite jungiklį „Slėpti įspėjimus“. „Android“ – paspauskite tris taškus, „Išsami grupės informacija“, „Pranešimai“, tada „Tylūs“.
   - title: Pasirinkite ilgiausią laiką
     kind: do
     away: true
-    text: Jei klausia, kiek laiko, pasirinkite ilgiausią – „Visada“ arba „Kol vėl įjungsiu“ (1). Jei yra mygtukas „Gerai“, paspauskite jį. Sąraše prie grupės atsiras perbrauktas varpelis (2).
+    text: Jei programėlė klausia, kuriam laikui, pasirinkite ilgiausią – „Visada“ arba „Kol vėl įjungsiu“ (1). Jei yra mygtukas „Gerai“, paspauskite jį. Sąraše prie grupės atsiras perbrauktas varpelis (2).
     image:
       src: media/shared/chat/mute-always.svg
       alt: 'Du telefonai. 1 – lange su trimis pasirinkimais apibrėžtas ilgiausias laikas. 2 – pokalbių sąraše grupės eilutė šalia parodyta padidinta, joje apibrėžtas perbrauktas varpelis.'
     tip: Norite vėl girdėti grupę? Tame pačiame meniu dar kartą paspauskite varpelį.
 ---
-Nutildyta grupė nedingsta: žinutes perskaitysite, kai patogu. „WhatsApp“ vis tiek praneš, jei kas nors jus paminės (@vardas) ar atsakys į jūsų žinutę.
+Nutildyta grupė nedingsta: žinutes perskaitysite, kai bus patogu. „WhatsApp“ vis tiek praneš, jei kas nors jus paminės (@vardas) ar atsakys į jūsų žinutę.

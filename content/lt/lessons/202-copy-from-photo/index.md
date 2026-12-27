@@ -75,28 +75,28 @@ steps:
     image:
       src: media/shared/lens/copy-shoot-android.svg
       alt: 'Popieriaus lapas su numeriu 20805 1172 ir „Android“ telefonas, kurio ekrane matyti tas lapas. 1 – ekrano apačioje apibrėžtas didelis apvalus mygtukas.'
-    tip: Neryšku? Padėkite popierių šviesiau ir laikykite telefoną tiesiai virš jo.
+    tip: Neryšku? Padėkite popierių šviesesnėje vietoje ir laikykite telefoną tiesiai virš jo.
   - title: Nukopijuokite numerį
     kind: do
     only: [android]
     away: true
     sensitive: true
-    text: Paspauskite numerį nuotraukoje (1), tada – teksto pažymėjimo mygtuką (2). Kai numeris pažymėtas, paspauskite **Kopijuoti** (3).
+    text: Paspauskite numerį nuotraukoje (1), tada – teksto pažymėjimo mygtuką (2). Kai numeris bus pažymėtas, paspauskite **Kopijuoti** (3).
     image:
       src: media/shared/lens/copy-select-android.svg
       alt: 'Du „Android“ telefonai su lapo nuotrauka. 1 – apibrėžtas numeris. 2 – apačioje apibrėžtas mygtukas su teksto ženklu. 3 – prie mėlynai pažymėto numerio apibrėžtas meniu pasirinkimas su dviem lapeliais.'
       marked: [Kopijuoti]
-    tip: Pažymėta per daug ar per mažai? Patempkite žymeklius prie numerio pradžios ir galo. Taip pat kopijuojami ir žodžiai.
+    tip: Pažymėta per daug ar per mažai? Patempkite žymeklius prie numerio pradžios ir galo. Tokiu pačiu būdu nukopijuosite ir žodžius.
   - title: Nukreipkite kamerą į numerį
     kind: do
     only: [iphone]
     away: true
     sensitive: true
-    text: Atidarykite „Kamera“ ir nukreipkite į numerį. Atsiradus geltonam rėmeliui, paspauskite ženklą su eilutėmis (1). Lietuvių kalbos „Apple“ sąraše nėra, todėl taip kopijuokite numerius, ne lietuviškus žodžius.
+    text: Atidarykite programėlę „Kamera“ ir nukreipkite telefoną į numerį. Atsiradus geltonam rėmeliui, paspauskite ženklą su eilutėmis (1). Lietuvių kalbos „Apple“ sąraše nėra, todėl taip kopijuokite numerius, ne lietuviškus žodžius.
     image:
       src: media/shared/lens/copy-point-iphone.svg
       alt: 'Popieriaus lapas su numeriu 20805 1172 ir „iPhone“ telefonas, kurio ekrane numeris apvestas geltonu rėmeliu. 1 – dešinėje apačioje apibrėžtas apvalus ženklas su trimis eilutėmis.'
-    tip: Rėmelio nėra? Nustatymuose, skiltyje „Kamera“, įjunkite „Rodyti aptiktą tekstą“. Reikia „iPhone“ XS, XR ar naujesnio. Lietuviškiems žodžiams išbandykite „Google Lens“ „Google“ programėlėje.
+    tip: Rėmelio nėra? Nustatymuose, skiltyje „Kamera“, įjunkite jungiklį „Rodyti aptiktą tekstą“. Reikia „iPhone“ XS, XR ar naujesnio. Lietuviškiems žodžiams išbandykite „Google Lens“ „Google“ programėlėje.
   - title: Nukopijuokite numerį
     kind: do
     only: [iphone]
@@ -112,7 +112,7 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Atidarykite žinutę ar formą, kurioje numerio reikia. Palaikykite pirštą laukelyje, spauskite **Įklijuoti** (1). Po vieną ženklą palyginkite su popieriumi (2). Telefonas gali supainioti 0 ir O, 1 ir l. Sąskaitos numerį ar mokėjimą tikrinkite du kartus.
+    text: Atidarykite žinutę ar formą, kurioje numerio reikia. Palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti** (1). Po vieną ženklą palyginkite su popieriumi (2). Telefonas gali supainioti 0 ir O, 1 ir l. Sąskaitos numerį ar mokėjimą tikrinkite du kartus.
     image:
       src: media/shared/lens/copy-check.svg
       alt: '1 – virš tuščio laukelio apibrėžtas pirmasis tamsaus meniu pasirinkimas. 2 – numeris popieriuje ir toks pat numeris laukelyje apibrėžti ir sujungti rodykle.'

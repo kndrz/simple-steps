@@ -101,7 +101,7 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
       </div>
       {
         canNow.length > 0 && (
-          <section class="can-now" aria-labelledby="can-now-title" data-can-now>
+          <section class="can-now" aria-labelledby="can-now-title" data-can-now hidden>
             <h2 id="can-now-title">{t('player.canNow')}</h2>
             <ul class="can-now-list">
               {canNow.map((s) => (

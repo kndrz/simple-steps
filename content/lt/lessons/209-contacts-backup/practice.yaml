@@ -11,7 +11,7 @@ check:
         why: Nauja SIM kortelė tuščia. Adresatai jūsų paskyroje.
       - text: Visų pažįstamų iš naujo paklausiu numerių.
         why: Nereikia. Numeriai išliko jūsų paskyroje.
-  - question: Kopija įjungta. Šiandien išsaugojote naujo meistro numerį. Ką dar reikia padaryti?
+  - question: Atsarginė kopija įjungta. Šiandien išsaugojote naujo meistro numerį. Ką dar reikia padaryti?
     answers:
       - text: Įjungti kopiją iš naujo.
         why: Nereikia. Įjungta kopija veikia pati.

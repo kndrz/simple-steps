@@ -30,16 +30,16 @@ uses: [connect-wifi]
 skills: {hotspot: Pasidalyti telefono internetu}
 platforms: [android, iphone]
 short:
-  - „Android“ nustatymuose ieškokite „prieigos taškas“ („Samsung“ – „saitvietė“), „iPhone“ – atidarykite „Asmeninis interneto prieigos taškas“.
+  - „Android“ nustatymuose ieškokite žodžių „prieigos taškas“ („Samsung“ – „saitvietė“), „iPhone“ nustatymuose atidarykite eilutę „Asmeninis interneto prieigos taškas“.
   - Įjunkite jungiklį ir įsidėmėkite tinklo pavadinimą ir slaptažodį.
   - Kompiuteryje pasirinkite tą tinklą ir įrašykite slaptažodį.
-  - Baigę išjunkite – kitaip naudojami plano duomenys.
+  - Baigę išjunkite – kitaip plano duomenys bus naudojami toliau.
 steps:
   - title: Įjunkite saitvietę
     kind: do
     only: [android]
     away: true
-    text: Nustatymuose ieškokite „prieigos taškas“ („Samsung“ telefone – „saitvietė“) ir atidarykite eilutę (1). Įjunkite jungiklį (2). Žemiau matysite tinklo pavadinimą ir slaptažodį (3).
+    text: Nustatymuose ieškokite žodžių „prieigos taškas“ („Samsung“ telefone – „saitvietė“) ir atidarykite eilutę (1). Įjunkite jungiklį (2). Žemiau matysite tinklo pavadinimą ir slaptažodį (3).
     image:
       src: media/shared/hotspot/hotspot-on-android.svg
       alt: 'Telefonas, rodyklė ir padidintas kitas puslapis. 1 – po paieška apibrėžta eilutė su grandinės ženklu. 2 – apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžti tinklo pavadinimas ir slaptažodis.'
@@ -52,7 +52,7 @@ steps:
     image:
       src: media/shared/hotspot/hotspot-on-iphone.svg
       alt: '„iPhone“, rodyklė ir padidintas kitas puslapis. 1 – nustatymuose apibrėžta žalia eilutė su grandinės ženklu. 2 – apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžtos dvi eilutės.'
-    tip: Eilutė vadinasi „Asmeninis interneto prieigos taškas“. Nėra? Ieškokite skiltyje „Mobilusis ryšys“. Telefonas anglų kalba? „Personal Hotspot“. „iPad“ planšetė be SIM kortelės internetu dalytis negali.
+    tip: Eilutė vadinasi „Asmeninis interneto prieigos taškas“. Nėra? Ieškokite skiltyje „Mobilusis ryšys“. Telefono kalba – anglų? Ieškokite „Personal Hotspot“. „iPad“ planšetė be SIM kortelės internetu dalytis negali.
   - title: Prijunkite kompiuterį
     kind: do
     text: Kompiuteryje apačioje dešinėje paspauskite „Wi-Fi“ ženklą (1), tada rodyklę › šalia „Wi-Fi“. Pasirinkite telefono tinklą (2), paspauskite „Prisijungti“ ir įrašykite slaptažodį iš telefono (3).

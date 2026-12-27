@@ -10,21 +10,21 @@ check:
         why: Galima, bet lėčiau, ir lengva suklysti.
       - text: Ieškau numerio internete.
         why: Nereikia – numeris jau žinutėje.
-  - question: Paspaudėte numerį. „Android“ telefone atsidarė skambinimas, „iPhone“ – juosta apačioje. Ar jau skambinate?
+  - question: Paspaudėte numerį. „Android“ telefone atsidarė skambinimo ekranas, „iPhone“ apačioje atsirado juosta. Ar jau skambinate?
     answers:
       - text: Taip, skambutis jau vyksta.
         why: Dar ne. Skambutis prasidės tik paspaudus ragelį ar juostą.
-      - text: Ne, kol pats nepaspaudžiu skambinti.
+      - text: Ne, kol nepaspaudžiu ragelio ar juostos.
         right: true
         why: Galite patikrinti numerį ir tik tada skambinti.
       - text: Ne, numerį reikia surinkti iš naujo.
         why: Nereikia – jis jau įrašytas.
-  - question: Nežinomas siuntėjas rašo „Jūsų sąskaita užblokuota, skambinkite šiuo numeriu“. Ką darote?
+  - question: 'Nežinomas siuntėjas rašo: „Jūsų sąskaita užblokuota, skambinkite šiuo numeriu.“ Ką darote?'
     answers:
       - text: Paspaudžiu numerį ir skambinu.
         why: Tai gali būti sukčiai. Numerio iš tokios žinutės nespauskite.
-      - text: Atsakau žinute ir paklausiu, kas rašo.
+      - text: Atsakau žinute ir klausiu, kas rašo.
         why: Sukčiai atsakys įtikinamai. Geriau patys susisiekite su banku.
-      - text: Skambinu banko numeriu nuo kortelės.
+      - text: Skambinu kortelėje nurodytu banko numeriu.
         right: true
-        why: Tikras banko numeris – ant kortelės ar banko svetainėje.
+        why: Tikras banko numeris nurodytas kortelėje ar banko svetainėje.

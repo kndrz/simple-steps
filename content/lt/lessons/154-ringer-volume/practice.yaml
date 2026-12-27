@@ -6,25 +6,25 @@ check:
     answers:
       - text: Mygtukas pakeitė kitą garsumą, ne skambėjimo.
         right: true
-        why: Taip. Skambėjimas turi savo juostą – pagarsinkite ją.
+        why: Taip. Skambėjimas turi savo juostą – patraukite ją iki galo.
       - text: Telefono garsiakalbis sugedo ir jį reikia taisyti.
-        why: Greičiausiai ne. Pirmiau pagarsinkite skambėjimo juostą.
+        why: Greičiausiai ne. Pirmiau patraukite skambėjimo juostą iki galo.
       - text: Reikia garsesnės melodijos.
-        why: Melodija garsumo nepakeis. Pagarsinkite skambėjimo juostą.
-  - question: Skambėjimo juostą patraukėte iki galo, bet telefonas visai neskamba – tik užsidega ekranas. Kas greičiausiai?
+        why: Melodija garsumo nepakeis. Patraukite skambėjimo juostą iki galo.
+  - question: Skambėjimo juostą patraukėte iki galo, bet telefonas visai neskamba – tik užsidega ekranas. Kas greičiausiai nutiko?
     answers:
       - text: Telefonas sugedo.
         why: Greičiausiai ne. Ekranas užsidega, vadinasi, skambutis ateina. Telefonas tik nutildytas.
       - text: Telefonas nutildytas.
         right: true
-        why: Taip. Nutildytas telefonas neskamba, kad ir koks garsumas. Grąžinkite garsą.
+        why: Taip. Nutildytas telefonas neskamba, kad ir koks būtų garsumas. Grąžinkite garsą.
       - text: Melodija per tyli – reikia kitos.
         why: Melodija skamba ir tyliai. Visiška tyla – ženklas, kad telefonas nutildytas.
   - question: Autobuse jūsų telefonas suskamba taip garsiai, kad visi atsigręžia. Ką darote vėliau?
     answers:
-      - text: Patildau skambėjimo juostą.
+      - text: Patildau skambėjimą.
         right: true
-        why: Taip. Ta pati juosta tinka abiem kryptimis.
+        why: Taip. Ta pačia juosta skambėjimą ir pagarsinsite, ir patildysite.
       - text: Išjungiu telefoną.
         why: Tada nesulauksite ir svarbių skambučių. Užtenka patildyti.
       - text: Nieko – garsumas pasikeis pats.

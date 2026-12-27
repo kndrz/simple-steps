@@ -9,7 +9,7 @@ check:
         right: true
         why: Kitą kartą ji atsidarys vienu paspaudimu iš žymių juostos.
       - text: Užsirašau adresą ant lapelio.
-        why: Ilgą adresą lengva parašyti su klaida. Žymė jį įsimins tiksliai.
+        why: Rašant ilgą adresą lengva suklysti. Žymė jį išsaugo tiksliai.
   - question: Paspaudėte žvaigždutę, ji tapo mėlyna. Ką tai reiškia?
     answers:
       - text: Svetainė išsaugota žymėse.
@@ -22,7 +22,7 @@ check:
   - question: Pažymėjote svetainę. Kur ją rasite kitą kartą?
     answers:
       - text: Paieškoje, jei ieškosiu iš naujo.
-        why: Paieška gali parodyti kitą svetainę. Žymė visada ta pati.
+        why: Paieška gali parodyti kitą svetainę. Žymė visada atidaro tą pačią.
       - text: Naujame skirtuke, žymių juostoje.
         right: true
         why: Atidarykite naują skirtuką – žymė bus juostoje po adreso eilute.

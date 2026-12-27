@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys savo užrašo nuotrauką iškart siunčia tikram DI (3 ir 4 žingsniai).
 check:
-  - question: Gavote laišką angliškai iš užsienio įmonės. Nieko nesuprantate. Ką darote?
+  - question: Iš užsienio įmonės gavote laišką anglų kalba. Nieko nesuprantate. Ką darote?
     answers:
       - text: Nufotografuoju lapą ir prašau DI išversti bei paaiškinti.
         right: true
@@ -14,7 +14,7 @@ check:
   - question: Vertime parašyta „5 dienas“, o ant pakuotės matote skaičių 3. Kuo pasitikite?
     answers:
       - text: Vertimu. DI geriau moka kalbą.
-        why: DI kartais suklysta. Skaičiai originale tie patys bet kuria kalba.
+        why: DI kartais suklysta. O skaičiai visomis kalbomis rašomi vienodai – pažiūrėkite į originalą.
       - text: 'Pakuote: 3 dienos.'
         right: true
         why: Skaičių galite pasitikrinti patys. Galioja tai, kas parašyta originale.
@@ -30,5 +30,5 @@ check:
         why: DI supranta lietuviškai ir jau matė meniu. Atsakys lietuviškai.
       - text: Angliškai, kitaip nesupras.
         why: Nebūtina. Klauskite ta kalba, kuria jums patogu.
-      - text: Siunčiu nuotrauką iš naujo naujame pokalbyje.
+      - text: Naujame pokalbyje siunčiu nuotrauką dar kartą.
         why: Nereikia. Tame pačiame pokalbyje DI meniu jau matė.

@@ -10,7 +10,7 @@ check:
         why: Tinka tik nuskenuotam lapui. Formą pildykite kompiuteryje.
       - text: Perrašau visą anketą į laiško tekstą.
         why: Ilgai, o laukelių tvarka gali susimaišyti. Pildykite PDF.
-  - question: Užpildėte formą, uždarėte, o atidarius ji tuščia. Kas nutiko?
+  - question: Užpildėte formą, uždarėte, o vėl atidarę matote, kad ji tuščia. Kas nutiko?
     answers:
       - text: Atidarėte senąjį failą, o ne išsaugotą.
         right: true
@@ -19,7 +19,7 @@ check:
         why: Ne. Įrašai lieka tik išsaugojus.
       - text: PDF failai visada būna tik skaitomi, jų pildyti negalima.
         why: Formas galima pildyti. Tik reikia išsaugoti.
-  - question: Spustelite į tuščią vietą, bet niekas nesirašo. Kodėl?
+  - question: Spustelite tuščią vietą, bet rašyti nepavyksta. Kodėl?
     answers:
       - text: Tai nuskenuotas lapas, o ne forma.
         right: true

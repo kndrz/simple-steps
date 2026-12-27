@@ -8,7 +8,7 @@ check:
         right: true
         why: DI mato tą patį ekraną kaip jūs, todėl gali įvardyti tikslų mygtuką.
       - text: Tik klausimą „Kaip nusipirkti bilietą?“.
-        why: Nematydamas jūsų ekrano, DI atsako bendrai. Su ekrano kopija jis įvardija mygtuką.
+        why: Nematydamas jūsų ekrano, DI atsako bendrai. Gavęs ekrano kopiją, jis įvardija mygtuką.
       - text: Tik svetainės adresą.
         why: Iš adreso DI nemato, kur įstrigote. Ekrano kopija tai parodo.
   - question: DI liepia spausti „Tęsti“, bet tokio mygtuko nėra. Ką darote?
@@ -24,8 +24,8 @@ check:
     answers:
       - text: Parašau tik tą užrašą, be numerio.
         right: true
-        why: DI užtenka užrašo žodžiais. Kortelės numerio jam nereikia.
+        why: DI užtenka paties užrašo. Kortelės numerio jam nereikia.
       - text: Siunčiu viso ekrano kopiją, kaip visada.
-        why: Kortelės numerio niekam siųsti nereikia. Parašykite užrašą žodžiais.
+        why: Kortelės numerio niekam siųsti nereikia. Perrašykite tik užrašą.
       - text: Nieko neklausiu. Čia DI nepadės.
         why: Padės. Parašykite užrašą ir paklauskite, ką daryti toliau.

@@ -25,7 +25,7 @@ reviewed: 2026-12-26
 sensitive: true
 unverified: "Žodžiai paimti iš lietuviško „Google“ pagalbos puslapio; patikros rezultatų ekrano tikrame įrenginyje niekas nematė"
 title: Patikrinkite savo slaptažodžius
-summary: Slaptažodžius saugote „Google“ paskyroje? Per minutę sužinosite, kurie nutekėjo ar kartojasi, ir ką keisti pirmiausia.
+summary: Slaptažodžius saugote „Google“ paskyroje? Per minutę sužinosite, kurie nutekėjo ar kartojasi ir ką keisti pirmiausia.
 minutes: 3
 recipe: how-to
 level: confident
@@ -34,7 +34,7 @@ skills: {password-checkup: Patikrinti išsaugotus slaptažodžius}
 uses: [email-address, reset-password]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Atidarykite „Google“ [slaptažodžių patikrą](https://passwords.google.com/checkup/start) ir prisijunkite su „Google“ paskyra.
+  - Atidarykite „Google“ [slaptažodžių patikrą](https://passwords.google.com/checkup/start) ir prisijunkite prie „Google“ paskyros.
   - Paspauskite „Tikrinti slaptažodžius“.
   - Pirmiausia pakeiskite pažeistus (nutekėjusius) slaptažodžius.
   - Paskui – tuos, kuriuos naudojate keliose paskyrose, ir silpnus.
@@ -42,16 +42,16 @@ steps:
   - title: Paleiskite patikrą
     kind: do
     open: {url: https://passwords.google.com/checkup/start, label: passwords.google.com, name: Google}
-    text: Atsidarys „Google“ slaptažodžių tvarkyklė. Jei paprašys, prisijunkite su „Google“ paskyra.
+    text: Atsidarys „Google“ slaptažodžių tvarkyklė. Jei paprašys, prisijunkite prie „Google“ paskyros.
     there: Ten paspauskite **Tikrinti slaptažodžius** (1).
     image:
       src: media/shared/pwcheck/pw-open.svg
       alt: 'Puslapis passwords.google.com. Dešinėje padidinta: skydas su varnele, po juo apibrėžtas mėlynas mygtukas, 1.'
       marked: [Tikrinti slaptažodžius]
-    tip: Naršyklėje „Chrome“ patikrą rasite ir taip – „Daugiau“, „Slaptažodžiai ir automatinis pildymas“, „„Google“ slaptažodžių tvarkyklė“, kairėje „Patikra“. „iPhone“ slaptažodžius, išsaugotus „Apple“ programoje „Slaptažodžiai“, tikrina pati ta programa.
+    tip: 'Naršyklėje „Chrome“ patikrą rasite ir taip: „Daugiau“, „Slaptažodžiai ir automatinis pildymas“, tada „Google“ slaptažodžių tvarkyklė, kairėje – „Patikra“. „iPhone“ slaptažodžius, išsaugotus „Apple“ programėlėje „Slaptažodžiai“, tikrina pati ta programėlė.'
   - title: Pažiūrėkite, kas rasta
     kind: do
-    text: Patikra rodo tris grupes – pažeisti (1), naudojami keliose paskyrose (2) ir silpni (3). Pirmiausia paspauskite eilutę su raudonu trikampiu (1).
+    text: 'Patikra rodo tris grupes: pažeisti (1), naudojami keliose paskyrose (2) ir silpni (3). Pirmiausia paspauskite eilutę su raudonu trikampiu (1).'
     image:
       src: media/shared/pwcheck/pw-groups.svg
       alt: 'Puslapis passwords.google.com su trimis eilutėmis. 1 – su raudonu trikampiu. 2 – su dviem kvadratais. 3 – su žemais stulpeliais.'
@@ -59,11 +59,11 @@ steps:
     tip: Visur žalia? Keisti nieko nereikia. Grupės nėra? Vadinasi, joje nieko nerasta.
   - title: Pakeiskite nutekėjusį slaptažodį
     kind: do
-    text: Prie svetainės paspauskite mygtuką dešinėje (1) – atsidarys ta svetainė. Ten pasikeiskite slaptažodį. Paskui taip pat pakeiskite kelių paskyrų slaptažodžius.
+    text: Prie svetainės paspauskite mygtuką dešinėje (1) – atsidarys ta svetainė. Ten pasikeiskite slaptažodį. Paskui pakeiskite ir keliose paskyrose naudojamus slaptažodžius.
     image:
       src: media/shared/pwcheck/pw-change.svg
       alt: 'Svetainių sąrašas su raudonu trikampiu viršuje. Dešinėje padidinta: prie pirmosios svetainės apibrėžtas mygtukas, 1.'
       marked: [mygtuką dešinėje]
-    tip: Kaip pakeisti, rodo pamoka „Pamiršote slaptažodį? Susikurkite naują“. Naujas slaptažodis – ilgas ir kitoks nei kitur, kaip pamokoje „Saugūs slaptažodžiai“.
+    tip: Kaip pakeisti, rodo pamoka „Pamiršote slaptažodį? Susikurkite naują“. Naujas slaptažodis turi būti ilgas ir kitoks nei kitur, kaip pamokoje „Saugūs slaptažodžiai“.
 ---
 Pažeistas slaptažodis dar nereiškia, kad kas nors prisijungė – tiesiog pakeiskite jį pirmą.

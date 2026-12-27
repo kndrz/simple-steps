@@ -36,7 +36,7 @@ order: 394
 group: device
 reviewed: 2026-12-26
 title: Neišgirstate skambučio? Pagarsinkite skambėjimą
-summary: Telefonas skamba per tyliai, nors spaudėte garsumo mygtuką? Skambėjimas turi savo garsumo juostą. Pagarsinsite ją per pusę minutės.
+summary: Telefonas skamba per tyliai, nors spaudėte garsumo mygtuką? Skambėjimas turi savo garsumo juostą. Pagarsinsite per pusę minutės.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -46,14 +46,14 @@ uses: [silent-mode]
 platforms: [android, iphone]
 unverified: "„Samsung“ garsumo skydelio trys taškai ir kelias „Garsai ir vibracija“ › „Garsumas“ – iš „Google“ ir „Samsung“ pagalbos; tikrame „Samsung“ ekrane jų niekas nematė"
 short:
-  - Garsumo mygtukas šone keičia to, kas groja, garsą. Kai niekas negroja, „Android“ telefone jis keičia muzikos ir vaizdo įrašų garsą, ne skambučio.
+  - Garsumo mygtukas šone pagarsina ar patildo tai, kas tuo metu groja. Kai niekas negroja, „Android“ telefone jis keičia muzikos ir vaizdo įrašų garsą, ne skambučio.
   - „Android“ telefone paspauskite garsumo mygtuką, tada tris taškus prie juostos. Juostą su varpeliu patraukite iki galo.
-  - „iPhone“ telefone atidarykite „Nustatymai“ › „Garsai ir haptika“ ir garsumo juostą patraukite į dešinę.
+  - „iPhone“ telefone atidarykite skiltį „Nustatymai“ › „Garsai ir haptika“ ir garsumo juostą patraukite į dešinę.
   - Telefonas visai neskamba? Patikrinkite, ar jis nenutildytas.
 steps:
   - title: Kodėl mygtukas nepadeda
     kind: read
-    text: Garsumo mygtukas šone keičia to, kas tuo metu groja, garsą. Skambėjimas turi savo juostą, ir mygtukas jos ne visada keičia.
+    text: Garsumo mygtukas šone pagarsina ar patildo tai, kas tuo metu groja. Skambėjimas turi savo juostą, ir mygtukas ją keičia ne visada.
     example:
       call:
         - them: Skambinau tau tris kartus!
@@ -66,17 +66,17 @@ steps:
     image:
       src: media/shared/ringer/ringer-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžtas mygtukas šone. 2 – po juosta apibrėžtas mygtukas su trimis taškais. Kitame – keturios juostos; 3 – apibrėžta juosta su varpeliu ir rodykle aukštyn.'
-    tip: Vietoj trijų taškų – rodyklė žemyn? Spauskite ją. Juosta su varpeliu pilka ir nejuda? Gal telefonas nutildytas – pirmiau grąžinkite garsą. Juosta dingo, kol skaitėte? Paspauskite mygtuką dar kartą arba atidarykite „Nustatymai“ › „Garsas ir vibravimas“ („Samsung“ – „Garsai ir vibracija“ › „Garsumas“).
+    tip: Vietoj trijų taškų – rodyklė žemyn? Spauskite ją. Juosta su varpeliu pilka ir nejuda? Gal telefonas nutildytas – pirmiau grąžinkite garsą. Juosta dingo, kol skaitėte? Paspauskite mygtuką dar kartą arba atidarykite skiltį „Nustatymai“ › „Garsas ir vibravimas“ („Samsung“ – „Garsai ir vibracija“ › „Garsumas“).
   - title: Pagarsinkite skambėjimą
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai**, tada **Garsai ir haptika** (1). Įjungtas tylusis režimas? Išjunkite jį. Juostą (2) patraukite į dešinę.
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite **Garsai ir haptika** (1). Įjungtas tylusis režimas? Išjunkite jį. Juostą (2) patraukite į dešinę.
     image:
       src: media/shared/ringer/ringer-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su garsiakalbio ženklu. 2 – kitame puslapyje apibrėžta garsumo juosta; virš jos – pilkas, išjungtas jungiklis, po ja – įjungtas.'
       marked: [Garsai ir haptika]
       unmarked: {Nustatymai: earlier}
-    tip: Norite, kad skambėjimą keistų ir mygtukai šone? Ten pat, po juosta, įjunkite „Keisti mygtukais“.
+    tip: Norite, kad skambėjimą keistų ir mygtukai šone? Ten pat, po juosta, įjunkite jungiklį „Keisti mygtukais“.
 ---
-Kaip garsiai skamba, išgirsite, kai kas nors paskambins. Telefonas visai neskamba, nors juosta pilna? Gal jis nutildytas – grąžinkite garsą. Arba įjungtas „Netrukdyti“ („iPhone“ – „Susitelkimas“): išjunkite jį.
+Kaip garsiai skamba, išgirsite, kai kas nors paskambins. Telefonas visai neskamba, nors juosta pilna? Gal jis nutildytas – grąžinkite garsą. Arba įjungtas režimas „Netrukdyti“ („iPhone“ – „Susitelkimas“): išjunkite jį.

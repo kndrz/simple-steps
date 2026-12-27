@@ -3,6 +3,7 @@
  * Add a language by copying an existing one (English is the template forks start from):
  *
  *   npm run new-locale -- es --from en
+ *   npm run new-locale -- es --update          after a pull from upstream (updateLocale)
  *   npm run new-locale -- es --from en --quotes «» --letters aábcdeéfghiíjklmnñoópqrstuúüvwxyz \
  *     --position-words "arriba, abajo, …" --control-words … --address-words … --type-words … \
  *     --app-words … --go-words … --same-words "sms"
@@ -29,11 +30,22 @@
  * published: until a lesson or page is translated and set to `status: published`, learners see
  * the default language's version (or another published language's), marked "not translated yet".
  */
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { HINT_WORDS, localeMetaProblems, META_WORDS, type MetaWordList, metaWordList, SAME_WORDS } from '../src/lib/lesson-check.ts';
-import { lessonIds, localeCodeProblem, NAME_FILES, readLesson, setFrontMatter, stampOf } from './lib/lessons.ts';
+import {
+  blobText,
+  lessonDir,
+  lessonIds,
+  localeCodeProblem,
+  NAME_FILES,
+  practiceFile,
+  readLesson,
+  type Stamp,
+  setFrontMatter,
+  stampOf,
+} from './lib/lessons.ts';
 import { answerHelp, isMain } from './lib/cli.ts';
 
 /** "Español", "Português (Brasil)", "Lietuvių": the language's name in itself, first letter big. */
@@ -106,6 +118,19 @@ export const WORD_FLAGS = Object.fromEntries(
   Object.keys(META_WORDS).map((key) => [key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`), key]),
 ) as Record<string, MetaWordList>;
 
+/**
+ * A lesson's index.md as new-locale writes it from the source's text: a draft that names the text it
+ * starts from (its stamp), keeps none of the source's own checks of its country places, and points
+ * at the new language's picture folders.
+ */
+export function draftCopy(text: string, stamp: Stamp, from: string, lang: string): string {
+  const fields = { status: 'draft', translatedFrom: stamp };
+  // The source's country places are facts of the source's country until the translator checks
+  // each one (lessons:check lists them): the copy keeps none of the source's own checks.
+  const copy = setFrontMatter(text, fields, 'status').replace(/^countryChecked:.*\n(?:[ \t]+.*\n)*/m, '');
+  return retargetMedia(copy, from, lang);
+}
+
 export function newLocale(lang: string, from = 'en', root = '.', meta: LocaleMeta = {}): NewLocaleResult {
   const langProblem = localeCodeProblem(lang);
   if (langProblem) throw new Error(langProblem);
@@ -162,12 +187,7 @@ export function newLocale(lang: string, from = 'en', root = '.', meta: LocaleMet
     const file = readLesson(lang, id, root);
     // The text it starts from: the source's index.md and practice.yaml as they are (committed or
     // not). It replaces the source's own stamp (the English template says it came from Lithuanian).
-    const fields = { status: 'draft', translatedFrom: stampOf(from, id, root) };
-    let text = setFrontMatter(file.text, fields, 'status');
-    // The source's country places are facts of the source's country until the translator checks
-    // each one (lessons:check lists them): the copy keeps none of the source's own checks.
-    text = text.replace(/^countryChecked:.*\n(?:[ \t]+.*\n)*/m, '');
-    writeFileSync(file.path, retargetMedia(text, from, lang));
+    writeFileSync(file.path, draftCopy(file.text, stampOf(from, id, root), from, lang));
     result.lessons.push(id);
   }
 
@@ -191,6 +211,89 @@ export function newLocale(lang: string, from = 'en', root = '.', meta: LocaleMet
   return result;
 }
 
+export interface UpdateLocaleResult {
+  /** Lessons the source has and this language lacked: copied as drafts, as on the first run. */
+  added: string[];
+  /** Drafts that were still new-locale's copy of their source: made again from the source as it is now. */
+  refreshed: string[];
+  /** Drafts someone has changed since: left alone (i18n:status says what changed in their source). */
+  kept: string[];
+  /** Pages the source has and this language lacked: copied as drafts. */
+  pages: string[];
+  /** Keys of the source's locales file that this language's lacks, and keys it has that the source no longer has. */
+  keys: { missing: string[]; extra: string[] };
+}
+
+/** Every key of a locales file as a dotted path ("lessons.updated"), objects walked, values left out. */
+export function keyPaths(value: unknown, at = ''): string[] {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return at ? [at] : [];
+  return Object.entries(value).flatMap(([k, v]) => keyPaths(v, at ? `${at}.${k}` : k));
+}
+
+/**
+ * After a pull from upstream (docs/FORKING.md › Staying up to date): bring a language made with
+ * new-locale up to date with its source, so a draft nobody has touched does not go stale and stop
+ * the gate. Lessons and pages the source has and this language lacks come as drafts; a draft that is
+ * still, word for word, the copy new-locale made from the text its stamp names is made again from the
+ * source as it is now. Anything someone has started to translate, and every published lesson, stays
+ * as it is. The locales file is only compared (its hand-kept layout is the translator's): the keys to
+ * add or drop are listed.
+ */
+export function updateLocale(lang: string, from = 'en', root = '.'): UpdateLocaleResult {
+  const at = (...p: string[]) => join(root, ...p);
+  if (lang === from) throw new Error('the language and --from are the same');
+  for (const need of [at('locales', `${lang}.json`), at('content', lang), at('locales', `${from}.json`), at('content', from)]) {
+    if (!existsSync(need)) throw new Error(`${need} does not exist: npm run new-locale -- ${lang} --from ${from} makes the language first`);
+  }
+  const result: UpdateLocaleResult = { added: [], refreshed: [], kept: [], pages: [], keys: { missing: [], extra: [] } };
+  const mine = new Set(lessonIds(lang, root));
+  const copyFrom = (id: string) => {
+    rmSync(lessonDir(lang, id, root), { recursive: true, force: true });
+    cpSync(lessonDir(from, id, root), lessonDir(lang, id, root), { recursive: true });
+    const source = readLesson(from, id, root);
+    writeFileSync(join(lessonDir(lang, id, root), 'index.md'), draftCopy(source.text, stampOf(from, id, root), from, lang));
+  };
+  for (const id of lessonIds(from, root)) {
+    if (!mine.has(id)) {
+      copyFrom(id);
+      result.added.push(id);
+      continue;
+    }
+    const draft = readLesson(lang, id, root);
+    const stamp = draft.data.translatedFrom as Stamp | undefined;
+    if (draft.data.status !== 'draft' || stamp?.lang !== from || !stamp.source) continue;
+    const now = stampOf(from, id, root);
+    if (stamp.source === now.source && stamp.practice === now.practice) continue; // its source has not changed
+    // Untouched: index.md is what new-locale wrote from the stamped text, practice.yaml the stamped one.
+    const then = blobText(stamp.source, root);
+    const practiceThen = stamp.practice ? blobText(stamp.practice, root) : undefined;
+    const practicePath = join(root, practiceFile(lang, id));
+    const practiceNow = existsSync(practicePath) ? readFileSync(practicePath, 'utf8') : undefined;
+    const untouched =
+      then !== undefined &&
+      draft.text === draftCopy(then, stamp, from, lang) &&
+      (stamp.practice ? practiceThen !== undefined && practiceNow === practiceThen : practiceNow === undefined);
+    if (!untouched) {
+      result.kept.push(id);
+      continue;
+    }
+    copyFrom(id);
+    result.refreshed.push(id);
+  }
+  const pagesFrom = at('content', from, 'pages');
+  for (const name of existsSync(pagesFrom) ? readdirSync(pagesFrom).filter((f) => f.endsWith('.md')) : []) {
+    const path = at('content', lang, 'pages', name);
+    if (existsSync(path)) continue;
+    mkdirSync(at('content', lang, 'pages'), { recursive: true });
+    writeFileSync(path, setFrontMatter(readFileSync(join(pagesFrom, name), 'utf8'), { status: 'draft' }, 'title'));
+    result.pages.push(name.replace(/\.md$/, ''));
+  }
+  const keysOf = (l: string) => new Set(keyPaths(JSON.parse(readFileSync(at('locales', `${l}.json`), 'utf8'))));
+  const [theirs, ours] = [keysOf(from), keysOf(lang)];
+  result.keys = { missing: [...theirs].filter((k) => !ours.has(k)), extra: [...ours].filter((k) => !theirs.has(k)) };
+  return result;
+}
+
 function main() {
   answerHelp(import.meta.url);
   const { values, positionals } = parseArgs({
@@ -201,9 +304,31 @@ function main() {
       letters: { type: 'string' },
       ...Object.fromEntries(Object.keys(WORD_FLAGS).map((flag) => [flag, { type: 'string' as const }])),
       'same-words': { type: 'string' },
+      update: { type: 'boolean' },
     },
   });
   const lang = positionals[0];
+  if (lang && values.update) {
+    const u = updateLocale(lang, values.from, '.');
+    const list = (ids: string[]) => (ids.length ? `: ${ids.join(', ')}` : '');
+    console.log(
+      [
+        `new-locale: ${lang} brought up to date with ${values.from}`,
+        `  ${u.added.length} lessons added as status: draft${list(u.added)}`,
+        `  ${u.refreshed.length} untouched drafts made again from ${values.from} as it is now${list(u.refreshed)}`,
+        `  ${u.kept.length} drafts kept as they are (someone changed them; npm run i18n:status shows what changed in ${values.from})${list(u.kept)}`,
+        ...(u.pages.length ? [`  ${u.pages.length} pages added as status: draft${list(u.pages)}`] : []),
+        u.keys.missing.length
+          ? `  locales/${lang}.json lacks ${u.keys.missing.length} keys of locales/${values.from}.json: copy them over and translate them: ${u.keys.missing.join(', ')}`
+          : `  locales/${lang}.json has every key of locales/${values.from}.json`,
+        ...(u.keys.extra.length
+          ? [`  locales/${lang}.json has keys ${values.from} no longer has: delete them: ${u.keys.extra.join(', ')}`]
+          : []),
+        'Next: npm run lessons:check, npm run i18n:status',
+      ].join('\n'),
+    );
+    return;
+  }
   if (!lang) {
     throw new Error(
       `usage: npm run new-locale -- <lang> [--from en] [--quotes «»] [--letters abc…] ${Object.keys(WORD_FLAGS)
@@ -212,7 +337,7 @@ function main() {
     );
   }
   const words = Object.fromEntries(
-    Object.entries(WORD_FLAGS).map(([flag, key]) => [key, (values as Record<string, string | undefined>)[flag]]),
+    Object.entries(WORD_FLAGS).map(([flag, key]) => [key, (values as Record<string, unknown>)[flag] as string | undefined]),
   ) as Partial<Record<MetaWordList, string>>;
   const r = newLocale(lang, values.from, '.', {
     quotes: values.quotes,

@@ -3,7 +3,7 @@
 check:
   - question: Neatsidaro orų svetainė. Kitos svetainės tame pačiame telefone veikia. Ką darote?
     answers:
-      - text: Perkraunu modemą.
+      - text: Paleidžiu modemą iš naujo.
         why: Nereikia. Kitos svetainės veikia, vadinasi, internetas yra.
       - text: Palaukiu ir pabandau vėliau.
         right: true
@@ -27,7 +27,7 @@ check:
       - text: Ištraukiu modemo kištuką, palaukiu ir vėl įkišu.
         right: true
         why: Taip. Modemas pasileis iš naujo, o nustatymai liks.
-      - text: Paspaudžiu, juk tai tas pats perkrovimas.
+      - text: Paspaudžiu, juk tai tas pats, kas ištraukti kištuką.
         why: Ne tas pats. „Reset“ ištrins modemo nustatymus, taip pat „Wi-Fi“ pavadinimą ir slaptažodį.
       - text: Paspaudžiu, bet tik labai trumpai.
         why: Nerizikuokite nustatymais. Užtenka ištraukti kištuką ir vėl jį įkišti.

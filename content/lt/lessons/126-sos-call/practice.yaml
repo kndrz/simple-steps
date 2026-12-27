@@ -1,13 +1,13 @@
 # „Pasitikrinkite“ 126 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Kritote gatvėje, ranka skauda, telefono atrakinti nepavyksta. Kaip greičiausiai pasiekti pagalbą?
+  - question: Pargriuvote gatvėje, skauda ranką, telefono atrakinti nepavyksta. Kaip greičiausiai išsikviesti pagalbą?
     answers:
       - text: Šoniniais mygtukais.
         right: true
         why: Telefonas paskambins 112 ir be kodo.
       - text: Bandau prisiminti kodą ir surinkti numerį ranka.
-        why: Lėta. Šoniniai mygtukai paskambins be kodo.
+        why: Per lėtai. Šoniniai mygtukai paskambins be kodo.
       - text: Laukiu, kol kas nors praeis pro šalį.
         why: Gali tekti ilgai laukti. Šoniniai mygtukai paskambins iškart.
   - question: Netyčia paskambinote 112 ir atsiliepė operatorius. Ką darote?
@@ -26,5 +26,5 @@ check:
         why: Užtenka. Mygtukus spausite tik tikros nelaimės atveju.
       - text: Paspaudžiu mygtukus ir padedu ragelį, kai atsilieps.
         why: Taip užimsite tarnybos liniją. Mygtukų nespauskite.
-      - text: Paprašau draugo paspausti mygtukus savo telefone.
+      - text: Paprašau draugo paspausti mygtukus jo telefone.
         why: Tai irgi tikras skambutis tarnybai. Užtenka patikrinti nustatymą.

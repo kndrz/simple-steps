@@ -32,8 +32,8 @@ teaches: [screen-timeout]
 skills: {screen-timeout: Pailginti ekrano degimo laiką}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atidarykite **Nustatymai**, paieškoje parašykite „skirtasis“ ir paspauskite „Ekrano skirtasis laikas“.
-  - „iPhone“ telefone atidarykite **Nustatymai**, paspauskite **Ekranas ir šviesumas**, tada **Automatinis užrakinimas**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paieškoje parašykite „skirtasis“ ir paspauskite „Ekrano skirtasis laikas“.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Ekranas ir šviesumas**, tada **Automatinis užrakinimas**.
   - Pasirinkite 5 minutes – spėsite perskaityti, o telefonas vis tiek užsirakins pats.
   - Kol įjungtas energijos taupymo režimas, „iPhone“ ekranas užgęsta po 30 sekundžių.
 steps:
@@ -55,13 +55,13 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „skirtasis“ ir paspauskite eilutę „Ekrano skirtasis laikas“ (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „skirtasis“ ir paspauskite eilutę „Ekrano skirtasis laikas“ (2).
     image:
       src: media/shared/screen/timeout-find-android.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su laikmačio ženklu.'
       marked: [didinamąjį stiklą]
       unmarked: {Nustatymai: earlier}
-    tip: Paieška nieko nerado? Atidarykite „Ekranas“ ir ieškokite eilutės su laiku. Telefonas anglų kalba? Parašykite „timeout“.
+    tip: Paieška nieko nerado? Atidarykite skiltį „Ekranas“ ir ieškokite eilutės su laiku. Telefono kalba – anglų? Parašykite „timeout“.
   - title: Pasirinkite 5 minutes
     kind: do
     only: [android]
@@ -75,7 +75,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite **Ekranas ir šviesumas** (1). Žemiau paspauskite **Automatinis užrakinimas** (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite **Ekranas ir šviesumas** (1). Žemiau paspauskite **Automatinis užrakinimas** (2).
     image:
       src: media/shared/screen/autolock-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su saulės ženklu. 2 – kitame ekrane po šviesumo slankikliu apibrėžta eilutė.'
@@ -90,6 +90,6 @@ steps:
     image:
       src: media/shared/screen/autolock-pick-iphone.svg
       alt: '„iPhone“ ekranas su laikų sąrašu: 30, 1, 2, 3, 4, 5 ir paskutinė eilutė be skaičiaus. 1 – apibrėžta eilutė su skaičiumi 5 ir mėlyna varnele.'
-    tip: Ekranas vis tiek užgęsta po 30 sekundžių? Įjungtas energijos taupymo režimas – kol jis veikia, ilgiau nustatyti negalima.
+    tip: Ekranas vis tiek užgęsta po 30 sekundžių? Įjungtas energijos taupymo režimas – kol jis veikia, ilgesnio laiko nustatyti negalima.
 ---
-Skaitote ilgai? Kartais palieskite ekraną – laikas skaičiuojamas iš naujo. Baigę telefoną užrakinkite šoniniu mygtuku. Užrakintas telefonas saugus tik tada, kai atrakinti reikia PIN kodo (49 pamoka).
+Skaitote ilgai? Retkarčiais palieskite ekraną – laikas bus skaičiuojamas iš naujo. Baigę telefoną užrakinkite šoniniu mygtuku. Užrakintas telefonas saugus tik tada, kai atrakinti reikia PIN kodo (49 pamoka).

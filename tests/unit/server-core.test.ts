@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { CARD_MAX, encodeProgress } from '../../src/lib/progress/card';
 import { fromAccount, mergeProgress, syncPayload } from '../../src/lib/progress/merge';
+import { STEP_MOVES } from '../../src/lib/progress/moves';
 import { factsById, isFinished } from '../../src/lib/progress/state';
 import type { ProgressData } from '../../src/lib/progress/types';
 
@@ -31,6 +32,28 @@ describe('server input checks', () => {
     expect(core.normalizeWordCode('ŽUVIS ąžuolas čia')).toBe('zuvis-azuolas-cia');
     expect(core.normalizeWordCode('niño')).toBeNull(); // one word only
     expect(core.normalizeWordCode('a')).toBeNull();
+  });
+});
+
+describe('the server log keeps no email address (review O-18)', () => {
+  it('takes the addresses out of a mail error', () => {
+    expect(core.withoutAddresses(new Error('550 5.1.1 <ona.k@example.lt>: Recipient address rejected'))).toBe(
+      'Error: 550 5.1.1 <‹address›>: Recipient address rejected',
+    );
+    expect(core.withoutAddresses('dial tcp 127.0.0.1:25: connection refused')).toBe('dial tcp 127.0.0.1:25: connection refused');
+    expect(core.withoutAddresses('to a@b.lt, c.d+e@f.example (2)')).toBe('to ‹address›, ‹address› (2)');
+  });
+});
+
+describe('site and server name their step numbering (review O-19)', () => {
+  it('the server is on the numbering of the moves in its own tree, and the site sends that number', () => {
+    // A new row in STEP_MOVES needs a new server build: this fails until core.js says the same.
+    expect(core.STEP_REVISION).toBe(STEP_MOVES.length);
+    expect(syncPayload({ version: 1, lessons: {}, updatedAt: '' }, () => true).moves).toBe(STEP_MOVES.length);
+    expect(core.sameRevision(STEP_MOVES.length)).toBe(true);
+    for (const other of [undefined, null, STEP_MOVES.length - 1, STEP_MOVES.length + 1, String(STEP_MOVES.length), Number.NaN]) {
+      expect(core.sameRevision(other), String(other)).toBe(false);
+    }
   });
 });
 

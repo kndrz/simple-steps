@@ -47,6 +47,32 @@ finds the same mistake twice.
 | „Shift“ ir „S“, „Control“, „3“ | Shift ir S, Control, 3 | a key's name is not a brand: no quotes (only the „Windows“ key, named after the system) |
 | spauskite Ctrl ir C | Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite C | "press Ctrl and C" reads as one after the other |
 | nuotraukos keliasi (uploading) | nuotraukos įkeliamos | *keltis* reads as "get up" |
+| Niekas neišsaugoma / neištrinama / nepakeista | Nieko neišsaugome / neištrinsime / nepakeitėme | a negated sentence takes the genitive; say who |
+| Ten spustelėkite laukelį, laikydami nuspaustą Ctrl, paspauskite V | Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl, paspauskite V | otherwise the participle attaches to the click |
+| Paskambinti – atidarykite…; Baigti pokalbį – raudonas ragelis | Norėdami paskambinti, atidarykite…; Pokalbį baigsite paspaudę… | infinitive + dash is the English "To call: open" |
+| Telefonas anglų kalba? „Cellular“. | Telefono kalba – anglų? Ieškokite „Cellular“. | the question needs a predicate, the label a verb |
+| „iPhone“ – Nustatymai, „Wi-Fi“, …; trys taškai, **Bendrinti** | „iPhone“ telefone paspauskite …, tada … | a route has a verb |
+| Laiškas rašo / žinutė sako / puslapis prašo „…“ | Laiške rašoma: / Žinutėje sakoma: / Puslapyje prašoma | a letter does not speak |
+| Ši pamoka paaiškina / duoda… | Šioje pamokoje paaiškinta… | a lesson does not act |
+| X pamoka parodo, kaip. | Kaip tai padaryti, rodo X pamoka | finish the clause |
+| Išbandykite su šia svetaine / su vieta | Pabandykite pridėti šią svetainę / ieškokite kelio į vietą | name the action |
+| Taip pat išsaugokite… (meaning "the same way") | Lygiai taip išsaugosite… | *taip pat* reads as "also" |
+| prisijunkite su „Google“ paskyra | prisijunkite prie „Google“ paskyros | "sign in with" calque |
+| Tą patį paklauskite | To paties paklauskite | *klausti ko* |
+| apie siuntą, kurią laukiate | kurios laukiate | *laukti ko* |
+| jų neatstovaujame | joms neatstovaujame | *atstovauti kam* |
+| nusipirkite telefone | nusipirkite telefonu | the tool takes the instrumental |
+| raskite paieška, nusiųskite nuoroda | raskite per paiešką, nusiųskite nuorodą | a feminine instrumental reads as a nominative |
+| įvesti / suvesti kortelę | įrašyti kortelės duomenis | you type the card's details |
+| numeriu ant kortelės | kortelėje nurodytu numeriu | |
+| Atsidarau paskyrą pats; esu skolingas; prisimerkęs (a first-person practice answer) | Paskyrą atsidarau ne per laišką; turiu skolą; Prisimerkiu | the learner's answer carries no gender |
+| perverdu, perversiu, pervės | pervedu, pervesiu, perves | *pervesti*, not *pervirti* / *perversti* |
+| Pasitikrinkite dieną prieš. | Pasitikrinkite išvakarėse. | "the day before" needs its noun |
+| paspauskite žmogų | paspauskite žmogaus vardą | you press a name |
+| pridėti pirštą (enrol) | pridėti piršto atspaudą | |
+| Gavote? / Atsiuntė X (a title with no subject) | Gavote X | say who |
+| matosi / nesimato | matyti / nematyti | |
+| kažkas, kažko (in a question) | kas nors, ko nors | |
 
 Commas: before *kad, kuris, kai, nes, o, bet, jei*; around a participle clause that has its own
 subject (*Išjungus jungiklį, pokalbiai niekur nedingsta*). No comma between two clauses joined by
@@ -90,12 +116,25 @@ subject (*Išjungus jungiklį, pokalbiai niekur nedingsta*). No comma between tw
 | progress | pažanga | progresas |
 | progress card | pažangos kortelė | |
 | step / lesson / task | žingsnis / pamoka / užduotis | |
-| digits of a code | skaitmenys | skaičiai (the site's own label still says *6 skaičiai*: change it together with lesson 02) |
+| digits of a code | skaitmenys | skaičiai |
 | prompt (to AI) | klausimas, prašymas; *užklausa* only for experts | promptas |
 | browser extension | plėtinys | papildinys |
 | spam folder | aplankas „Šlamštas“ (the mail apps' word, as in lesson 02) | brukalo aplankas |
 | app icon (the picture you press to open an app) | piktograma | ikona, ikonėlė |
 | sign (a small symbol on a button: an arrow, three dots, a cogwheel) | ženklas | simbolis, ženkliukas |
+| site shortcut on the home screen | piktograma | ženklas |
+| mouse pointer | pelės žymeklis | žymiklis (a marker pen) |
+| a file's name | pavadinimas; pervadinti | vardas; pervardyti |
+| plug adapter | adapteris | perėjimas |
+| hotspot | saitvietė | saitavietė |
+| slider | slankiklis | šliaužiklis |
+| map directions | maršrutas | nuorodos (a link) |
+| digits of a phone number | skaitmenys | skaičiai |
+| restart | paleisti iš naujo | perkrauti |
+| wipe a phone | išvalyti | trinti telefoną |
+| money taken from an account | nurašyti | nuskaityti, nuimti |
+| key release | atleisti klavišą | paleisti |
+| it worked / it did not | pavyko / nepavyko | išėjo / neišėjo |
 
 Brand and app names go in Lithuanian quotes: „ChatGPT“, „Google“, „iPhone“, „Smart-ID“. A label of
 another company's screen in another language goes in bold in brackets after your words:

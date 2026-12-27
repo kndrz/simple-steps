@@ -22,14 +22,14 @@ try:
       feedback:
         right: Laukelis paruoštas. Brūkšnelis rodo, kur atsiras raidės.
         again: Laukelis – ilgas baltas laukas po žinutėmis.
-        hint: Paspauskite lauką su pilku žodžiu Žinutė.
+        hint: Paspauskite laukelį su pilku žodžiu „Žinutė“.
     - do: type
       target: box
-      ask: Parašykite **Atvažiuosiu** ir paspauskite „Enter“.
+      ask: Parašykite **Atvažiuosiu** ir paspauskite Enter.
       accept: [atvažiuosiu, atvažiuosim, atvažiuosime, taip atvažiuosiu]
       feedback:
         right: Jūsų žodžiai laukelyje.
-        again: Laukelyje po ekranu parašykite žodį **Atvažiuosiu**, tada paspauskite „Enter“.
+        again: Laukelyje po ekranu parašykite žodį **Atvažiuosiu**, tada paspauskite Enter.
         hint: Parašykite Atvažiuosiu. Maža rašybos klaida netrukdo.
     - do: type
       target: box
@@ -44,13 +44,13 @@ try:
         hint: Ištrinkite dvi raides – telefone du kartus paspauskite rodyklę su kryželiu, kompiuteryje – Backspace („Mac“ – delete). Tada parašykite i ir u.
     - do: tap
       target: send
-      ask: Nusiųskite žinutę. Paspauskite apvalią rodyklę šalia laukelio.
+      ask: Išsiųskite žinutę. Paspauskite apvalų mygtuką su rodykle šalia laukelio.
       feedback:
         right: Išsiųsta. Tikrame pokalbyje Ana jau matytų jūsų atsakymą.
         again: Siuntimo mygtukas – tamsus apskritimas su rodykle šalia laukelio.
-        hint: Paspauskite tamsų apskritimą dešinėje nuo laukelio.
+        hint: Paspauskite tamsų apskritimą laukelio dešinėje.
   done:
-    text: Parašėte, ištaisėte klaidą ir nusiuntėte. Toliau tą patį darysite tikruose laukeliuose.
+    text: Parašėte, ištaisėte klaidą ir išsiuntėte. Toliau tą patį darysite tikruose laukeliuose.
     show: sent
 
 check:

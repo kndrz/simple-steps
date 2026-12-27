@@ -7,7 +7,7 @@ check:
         why: Meniu ir kodas atitraukia akis nuo kelio. Pirmiausia sustokite saugioje vietoje.
       - text: Sustoju saugioje vietoje ir prijungiu.
         right: true
-        why: Prijungti reikia vieną kartą ir tai trunka kelias minutes. Kol važiuojate, tai gali palaukti.
+        why: Prijungti reikia vieną kartą, ir tai trunka kelias minutes. Kol važiuojate, telefonas gali palaukti.
       - text: Prijungiu jį, kol šviesofore dega raudona.
         why: Žalia užsidegs anksčiau, nei baigsite. Sustokite ten, kur niekam netrukdote.
   - question: Stovite aikštelėje, o telefono sąraše – trys automobiliai. Kurį spaudžiate?
@@ -27,7 +27,7 @@ check:
       - text: Vis tiek patvirtinu, nes kodas nesvarbus.
         why: Skirtingi kodai reiškia, kad telefonas rado kitą įrenginį. Netvirtinkite.
       - text: Įrašau 0000, nes taip daroma su ausinėmis.
-        why: 0000 tinka tik tada, kai prašo kodą įrašyti. Čia kodus reikia palyginti.
+        why: 0000 tinka tik tada, kai prašoma įrašyti kodą. Čia kodus reikia palyginti.
       - text: Atšaukiu ir pradedu iš naujo.
         right: true
         why: Kodai turi būti vienodi – tada žinote, kad tai jūsų automobilis.

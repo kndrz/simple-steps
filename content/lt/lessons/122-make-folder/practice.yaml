@@ -8,7 +8,7 @@ check:
         why: Visos sąskaitos bus vienoje vietoje.
       - text: Palieku atsisiuntimuose tarp kitų.
         why: Po metų ji pasimes tarp šimtų failų.
-      - text: Į darbalaukį, kad būtų prieš akis.
+      - text: Ant darbalaukio, kad būtų prieš akis.
         why: Darbalaukis greitai prisipildo. Geriau aplankas.
   - question: Nutempėte failą ne į tą aplanką. Ką darote?
     answers:
@@ -25,6 +25,6 @@ check:
         right: true
         why: Perkeliant failas iš senos vietos dingsta.
       - text: Abiejose vietose.
-        why: Ne. Tempiant aplanke jis persikelia, ne nukopijuojamas.
+        why: Ne. Tempiamas kompiuteryje failas perkeliamas, o ne kopijuojamas.
       - text: Ji ištrinta.
         why: Ne. Atidarykite aplanką – ji ten.

@@ -10,17 +10,17 @@ check:
         right: true
         why: Ten matysite, kur siunta dabar ir kada ji bus paštomate.
       - text: Skambinu į parduotuvę ir klausiu, kur siunta.
-        why: Galima, bet ilgiau. Sekimo nuoroda laiške atsako iš karto.
-  - question: 'Gavote žinutę: „Jūsų siunta sulaikyta. Sumokėkite 1,99 € per nuorodą.“ Nieko nelaukiate. Ką darote?'
+        why: Galima, bet užtruksite ilgiau. Paspaudę sekimo nuorodą laiške, sužinosite iš karto.
+  - question: 'Gavote žinutę: „Jūsų siunta sulaikyta. Sumokėkite 1,99 € per nuorodą.“ Jokios siuntos nelaukiate. Ką darote?'
     answers:
       - text: Nespaudžiu nuorodos ir žinutę ištrinu.
         right: true
         why: Tokias žinutes siunčia sukčiai. Tikrą siuntą matysite parduotuvės laiške ar siuntų tarnybos programėlėje.
       - text: Sumoku. Tai tik 1,99 €.
-        why: Nuoroda gali pavogti kortelės duomenis. Tada prarasite daug daugiau.
+        why: Per tokią nuorodą sukčiai gali pavogti kortelės duomenis. Tada prarasite daug daugiau.
       - text: Paspaudžiu nuorodą ir pažiūriu, kas ten parašyta.
-        why: Puslapis gali atrodyti tikras ir paprašyti kortelės. Geriau nespauskite.
-  - question: Prie paštomato įvedėte kodą, bet durelės neatsidarė. Ką darote?
+        why: Puslapis gali atrodyti tikras, o jame bus prašoma kortelės duomenų. Geriau nespauskite.
+  - question: Prie paštomato įrašėte kodą, bet durelės neatsidarė. Ką darote?
     image:
       src: media/shared/parcel/parcel-closed.svg
       alt: 'Telefonas su žinute, joje – šešių ženklų kodas. Šalia – paštomatas: visos durelės uždarytos, ekrane – raudonas kryželis.'
@@ -31,4 +31,4 @@ check:
         why: Siunta niekur nedingo. Ji laukia paštomate kelias dienas.
       - text: Patikrinu kodą ir adresą žinutėje.
         right: true
-        why: Dažnai siunta laukia kitame paštomate netoliese arba įvestas klaidingas skaitmuo.
+        why: Dažnai siunta laukia kitame paštomate netoliese arba įrašytas ne tas skaitmuo.

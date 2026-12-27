@@ -2,11 +2,11 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys numerį blokuoja savo telefone (2–5 žingsniai).
 check:
-  - question: Kas savaitę skambina tas pats numeris ir siūlo „pelningą investiciją“. Ką darote?
+  - question: Kas savaitę jums skambina iš to paties numerio ir siūlo „pelningą investiciją“. Ką darote?
     answers:
       - text: Padedu ragelį ir užblokuoju numerį.
         right: true
-        why: Taip jis jūsų nebetrukdys. Tikri bankai ir patarėjai taip neskambina.
+        why: Taip jūsų nebetrukdys. Tikri bankai ir patarėjai taip neskambina.
       - text: Kitą kartą išklausau iki galo.
         why: Kuo ilgiau kalbate, tuo daugiau jie sužino. Užblokuokite.
       - text: Paprašau, kad daugiau neskambintų.
@@ -14,10 +14,10 @@ check:
   - question: Užblokavote numerį. Po dienos tas pats balsas skambina iš kito numerio. Ką darote?
     answers:
       - text: Atsiliepiu. Matyt, svarbu.
-        why: Tai tas pats žmogus. Svarbus reikalas neateina taip.
+        why: Tai tas pats žmogus. Svarbiu reikalu taip neskambinama.
       - text: Užblokuoju ir šį numerį.
         right: true
-        why: Sukčiai keičia numerius. Kiekvieną naują galite užblokuoti taip pat.
+        why: Sukčiai keičia numerius. Kiekvieną naują galite užblokuoti lygiai taip.
       - text: Keičiu savo numerį.
         why: To nereikia. Užtenka užblokuoti naują numerį.
   - question: Netyčia užblokavote kaimyno numerį. Ar jis tai sužinos?

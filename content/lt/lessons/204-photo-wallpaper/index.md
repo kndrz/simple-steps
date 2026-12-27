@@ -35,48 +35,48 @@ order: 474
 group: device
 reviewed: 2026-12-26
 title: Šeimos nuotrauka telefono ekrane
-summary: Vietoj gamyklinio paveikslėlio telefone matykite savo nuotrauką. Nepatiks – bet kada pakeisite kita.
+summary: Vietoj gamyklinio paveikslėlio telefono ekrane matysite savo nuotrauką. Nepatiks – bet kada pakeisite kita.
 minutes: 4
 recipe: how-to
 level: start
 teaches: [photo-wallpaper]
-skills: {photo-wallpaper: Uždėti savo nuotrauką telefono ekrano fone}
+skills: {photo-wallpaper: Pasirinkti savo nuotrauką telefono ekrano fonui}
 platforms: [android, iphone]
 short:
-  - Užrakinto telefono nuotrauką mato kiekvienas, kas jį paima. Dokumentų ir kitų asmeninių dalykų nedėkite.
+  - Nuotrauką užrakinto telefono ekrane mato kiekvienas, kas jį paima. Dokumentų ir kitų asmeninių dalykų ten nedėkite.
   - „Android“ telefone palaikykite pirštą ant tuščios vietos pradžios ekrane ir spauskite **Ekrano fonas ir stilius**.
-  - „iPhone“ telefone atidarykite **Nustatymai**, spauskite **Fonas**, tada **Įtraukti naują foną**.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, spauskite **Fonas**, tada **Įtraukti naują foną**.
   - Pasirinkite nuotrauką ir kur ją rodyti – užrakintame ekrane, pradžios ekrane ar abiejuose.
   - Nepatiko? Foną bet kada pakeisite tuo pačiu keliu.
 steps:
   - title: Kokią nuotrauką pasirinkti?
     kind: read
-    text: Užrakinto telefono ekraną mato kiekvienas, kas paima telefoną į rankas. Todėl nedėkite dokumentų ir nieko, ko nerodytumėte nepažįstamam.
+    text: Užrakinto telefono ekraną mato kiekvienas, kas paima telefoną į rankas. Todėl nedėkite ten nei dokumentų, nei kitko, ko nerodytumėte nepažįstamam.
     compare:
-      - text: Šuo pievoje, nufotografuotas laikant telefoną stačiai
-        why: Tinka. Nuotrauka stačia, kaip ir ekranas, ir nieko asmeniško neatskleidžia.
+      - text: Šuo pievoje, nufotografuotas telefoną laikant stačią
+        why: Tinka. Nuotrauka stačia, kaip ir ekranas, ir nieko asmeninio neatskleidžia.
         good: true
       - text: Plati nuotrauka, kurioje visa giminė sustojusi į eilę
-        why: Ekranas siauras, todėl nuotraukos šonai nebetilps. Dalies žmonių nesimatys.
+        why: Ekranas siauras, todėl nuotraukos šonai nebetilps. Dalies žmonių nebus matyti.
         good: false
       - text: Vaiko pažymėjimas su vardu ir gimimo data
         why: Tai dokumentas. Jį perskaitytų bet kas, net neatrakinęs telefono.
         good: false
-  - title: Atidarykite ekrano foną
+  - title: Atidarykite ekrano fono meniu
     kind: do
     only: [android]
     away: true
     text: Pradžios ekrane palaikykite pirštą ant tuščios vietos (1), kol atsiras meniu. Jame spauskite **Ekrano fonas ir stilius** (2).
     image:
       src: media/shared/wallpaper/open-android.svg
-      alt: 'Du „Android“ telefonai. 1 – pirštas laikomas ant tuščios vietos po programėlių ženklais. 2 – atsiradusiame meniu apibrėžta eilutė su paveikslėlio ženklu.'
+      alt: 'Du „Android“ telefonai. 1 – pirštas laikomas ant tuščios vietos po programėlių piktogramomis. 2 – atsiradusiame meniu apibrėžta eilutė su paveikslėlio ženklu.'
       marked: [Ekrano fonas ir stilius]
-    tip: Meniu neatsirado? Pirštas buvo ant programėlės ženklo. Ekraną perbraukite į šoną ir raskite laisvesnę vietą. Tas pats yra ir nustatymuose – ieškokite „Ekrano fonas“.
+    tip: Meniu neatsirado? Pirštas buvo ant programėlės piktogramos. Perbraukite ekraną į šoną ir raskite tuštesnę vietą. Tą patį rasite ir nustatymuose – ieškokite „Ekrano fonas“.
   - title: Pasirinkite nuotrauką
     kind: do
     only: [android]
     away: true
-    text: Spauskite **Keisti ekrano fonus** arba „Pakeisti ekrano foną“ (1). Tada spauskite **Galerija**, o „Pixel“ telefone – „Pasirinkti nuotrauką“ (2). Palieskite savo nuotrauką. Matote „Atlikta“? Paspauskite.
+    text: Spauskite **Keisti ekrano fonus** arba „Pakeisti ekrano foną“ (1). Tada spauskite **Galerija**, o „Pixel“ telefone – „Pasirinkti nuotrauką“ (2). Palieskite savo nuotrauką. Matote mygtuką „Atlikta“? Paspauskite jį.
     image:
       src: media/shared/wallpaper/pick-android.svg
       alt: 'Du „Android“ telefonai. 1 – po dviem ekranų vaizdais apibrėžta eilutė su paveikslėlio ženklu. 2 – kitame lange, virš paruoštų paveikslėlių, apibrėžta eilutė su paveikslėlio ženklu.'
@@ -91,11 +91,11 @@ steps:
       src: media/shared/wallpaper/where-android.svg
       alt: '„Android“ telefonas su dviem ekranų vaizdais, abiejuose – nupieštas šuo pievoje. 1 – po jais apibrėžti du langeliai su varnelėmis. 2 – apačioje apibrėžtas mygtukas.'
     tip: Užrakinimo ekranas – tas, kurį matote neatrakinę telefono. Pradžios ekranas – tas, kuriame programėlės. Prieš patvirtindami galite nuotrauką pastumti pirštu arba padidinti dviem.
-  - title: Pažiūrėkite, kas išėjo
+  - title: Pažiūrėkite, kaip atrodo
     kind: do
     only: [android]
     away: true
-    text: Užrakinkite telefoną šoniniu mygtuku ir vėl jį paspauskite (1). Norite atgal? Eikite tuo pačiu keliu ir vietoj savo nuotraukos pasirinkite paruoštą paveikslėlį (2).
+    text: Užrakinkite telefoną šoniniu mygtuku ir vėl jį paspauskite (1). Norite senojo fono? Eikite tuo pačiu keliu ir vietoj savo nuotraukos pasirinkite paruoštą paveikslėlį (2).
     image:
       src: media/shared/wallpaper/look-android.svg
       alt: 'Du „Android“ telefonai. 1 – užrakintas ekranas su nupieštu šunimi, dešinėje apibrėžtas šoninis mygtukas. 2 – fonų lange apibrėžti keturi paruošti paveikslėliai.'
@@ -104,7 +104,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir spauskite **Fonas** (1). Tada spauskite **Įtraukti naują foną** (2).
+    text: Atidarykite programėlę **Nustatymai** ir spauskite **Fonas** (1). Tada spauskite **Įtraukti naują foną** (2).
     image:
       src: media/shared/wallpaper/open-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų sąraše apibrėžta eilutė su paveikslėlio ženklu. 2 – po dviem ekranų vaizdais apibrėžtas mygtukas su pliusu.'
@@ -120,25 +120,25 @@ steps:
       src: media/shared/wallpaper/pick-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – fonų lango viršuje apibrėžtas pirmasis apskritimas su paveikslėlio ženklu. 2 – virš nupiešto šuns nuotraukos apibrėžtas mygtukas dešinėje.'
       marked: [Nuotraukos, Įtraukti]
-    tip: Nuotrauka netelpa, kaip norėtumėte? Prieš spausdami „Įtraukti“, pastumkite ją arba padidinkite dviem pirštais.
+    tip: Nuotrauka rodoma ne taip, kaip norėtumėte? Prieš spausdami „Įtraukti“, pastumkite ją arba padidinkite dviem pirštais.
   - title: Pasirinkite, kur ją rodyti
     kind: do
     only: [iphone]
     away: true
-    text: Nuotrauką norite matyti ir užrakintame, ir pradžios ekrane? Spauskite **Nustatyti kaip fono porą** (1). Pradžios ekrane geriau kitoks fonas – spauskite **Pritaikyti pradžios ekraną** (2).
+    text: Nuotrauką norite matyti ir užrakintame, ir pradžios ekrane? Spauskite **Nustatyti kaip fono porą** (1). Jei pradžios ekrane norite kitokio fono, spauskite **Pritaikyti pradžios ekraną** (2).
     image:
       src: media/shared/wallpaper/pair-iphone.svg
       alt: '„iPhone“ telefonas su dviem ekranų vaizdais, abiejuose – nupieštas šuo pievoje. Po jais apibrėžti du mygtukai: 1 – viršutinis, mėlynas, 2 – apatinis, pilkas.'
       marked: [Nustatyti kaip fono porą, Pritaikyti pradžios ekraną]
-    tip: Pradžios ekranas – tas, kuriame programėlės. Jei dėl nuotraukos sunku įžiūrėti jų ženklus, pradžios ekrane rinkitės spalvą arba „Suliejimas“.
-  - title: Pažiūrėkite, kas išėjo
+    tip: Pradžios ekranas – tas, kuriame programėlės. Jei dėl nuotraukos sunku įžiūrėti jų piktogramas, pradžios ekrane rinkitės spalvą arba „Suliejimas“.
+  - title: Pažiūrėkite, kaip atrodo
     kind: do
     only: [iphone]
     away: true
-    text: Užrakinkite telefoną šoniniu mygtuku ir vėl jį paspauskite (1). Norite atgal? Palaikykite pirštą ant užrakinto ekrano, perbraukite iki senojo fono ir palieskite jį (2).
+    text: Užrakinkite telefoną šoniniu mygtuku ir vėl jį paspauskite (1). Norite senojo fono? Palaikykite pirštą ant užrakinto ekrano, perbraukite iki senojo fono ir palieskite jį (2).
     image:
       src: media/shared/wallpaper/look-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – užrakintas ekranas su nupieštu šunimi, dešinėje apibrėžtas šoninis mygtukas. 2 – fonų galerijoje viduryje apibrėžtas senasis fonas, po juo – rodyklė į šoną.'
-    tip: Fonų galerija neatsidaro? Dar kartą palaikykite pirštą ant užrakinto ekrano ir įveskite telefono kodą.
+    tip: Fonų galerija neatsidaro? Dar kartą palaikykite pirštą ant užrakinto ekrano ir įrašykite telefono kodą.
 ---
 Foną galite keisti kada panorėję: vasarą – sodas, žiemą – sniego senis. Pačios nuotraukos lieka ten, kur buvo.
