@@ -1943,6 +1943,21 @@ main:has(> .player) {
   hyphens: auto; /* a word too long for the row ("screenshot?" at 320 px) breaks with a hyphen */
   hyphenate-limit-chars: 10 4 4; /* but a short word that fits a row stays whole ("padaryti", "ekrano") */
 }
+/* Two places, one key in sight: a phone's right after the words, before Copy and Open (the first
+   sentence asks for the skill; walk 320, item 9), a wide screen's after the keys (line 3 on a
+   1366 × 768 laptop stays above Back / Next). */
+.detour-early {
+  display: none;
+  margin: var(--s-3) 0;
+}
+@container player-page (max-width: 45.59rem) {
+  .detour-early {
+    display: block;
+  }
+  .detour-late {
+    display: none;
+  }
+}
 .detour-back {
   margin: 0 0 var(--s-3);
 }

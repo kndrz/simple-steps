@@ -298,6 +298,8 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
           <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
         )
       }
+      {/* The skill the first sentence asks for, on a phone right after the words, before Copy and Open (walk 320, item 9; the wide screen keeps it after them, below). */}
+      {step.detour && (step.prompt || open || step.practiceCode) && <DetourKey detour={step.detour} from={lesson} position={position} title={step.title} lang={lang} at="early" />}
       {/* A real code to scan, on a computer (`practiceCode`): it opens the next step here, on the phone. After the words, so "don't press it yet" is read first. */}
       {step.practiceCode && phonesOnly && after !== undefined && <PracticeCode lang={lang} labelLang={labelLang} href={localeHref(lang, 'lessons', lesson.slug, after)} family={family} />}
       {step.prompt && <PromptCopy text={f(step.prompt)} lang={lang} labelLang={labelLang} textLang={lesson.lang} order={open ? 1 : undefined} primary={!open && !practice} phonesOnly={phonesOnly} />}
@@ -306,7 +308,7 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
       {step.field && <PracticeField label={f(step.field)} textLang={lesson.lang} id={`field-${n}`} text={step.fieldText && f(step.fieldText)} />}
       {step.proof && <ProofBox lang={lang} labelLang={labelLang} id={`proof-${n}`} computer={!!step.only?.length && step.only.every((d) => COMPUTERS.includes(d))} />}
       {/* The skill the step needs, for who does not have it yet: a short lesson, then back to this step. */}
-      {step.detour && <DetourKey detour={step.detour} from={lesson} position={position} title={step.title} lang={lang} />}
+      {step.detour && <DetourKey detour={step.detour} from={lesson} position={position} title={step.title} lang={lang} at={step.prompt || open || step.practiceCode ? 'late' : undefined} />}
       {/* The step's one careful line right after its words, read with them: on a laptop it is on the first screen (look round 4: after "Explain it simply" it stood under Back / Next). */}
       {
         step.warning && (
