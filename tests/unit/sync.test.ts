@@ -1,5 +1,6 @@
 /** The PocketBase adapter against a fake fetch: tokens per profile, error reasons, union push. */
 import { describe, expect, it } from 'vitest';
+import { STEP_MOVES } from '../../src/lib/progress/moves';
 import { PocketBaseSync } from '../../src/lib/progress/pocketbase';
 import { SessionStore } from '../../src/lib/progress/session';
 import { SyncError, type KeyValueStorage } from '../../src/lib/progress/types';
@@ -65,6 +66,14 @@ describe('PocketBaseSync', () => {
     await expect(offline.sync.requestCode('a@example.org')).rejects.toMatchObject({ reason: 'network' });
   });
 
+  it('reads the account in its own step numbering; a server on another one is "revision", the login key stays', async () => {
+    const t = setup({ 'GET /api/ss/progress': () => [409, { reason: 'revision', moves: STEP_MOVES.length + 1 }] });
+    t.sessions.set('p1', 'tok');
+    await expect(t.sync.pull()).rejects.toMatchObject({ reason: 'revision', status: 409 });
+    expect(new URL(t.calls[0]!.url).searchParams.get('moves')).toBe(String(STEP_MOVES.length));
+    expect(t.sessions.get('p1')?.token).toBe('tok');
+  });
+
   it('sends the token, and forgets it when the server says it is no longer valid', async () => {
     const t = setup({ 'GET /api/ss/progress': (_, init) => [(init.headers as any).Authorization === 'tok' ? 401 : 200, {}] });
     t.sessions.set('p1', 'tok');
@@ -87,7 +96,7 @@ describe('PocketBaseSync', () => {
       'DELETE /api/ss/account': () => [204, null],
     });
     t.sessions.set('p1', 'tok');
-    const payload = { version: 1 as const, lessons: { x: { doneSteps: [2], tickedAt: { 2: 'now' } } } };
+    const payload = { version: 1 as const, moves: STEP_MOVES.length, lessons: { x: { doneSteps: [2], tickedAt: { 2: 'now' } } } };
     expect(await t.sync.push(payload)).toEqual(account);
     expect(sent).toEqual(payload);
     await t.sync.deleteAccount();

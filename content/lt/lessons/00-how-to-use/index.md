@@ -92,7 +92,7 @@ steps:
     image:
       src: media/lt/00-how-to-use/7.webp
       alt: Pradžios puslapio nuotrauka. Rodyklė rodo į geltoną mygtuką „Tęsti nuo 6 žingsnio“. Po juo parašytas pamokos pavadinimas.
-    tip: Kitame telefone ar kompiuteryje svetainė šių žingsnių nežinos.
+    tip: Kitame telefone ar kompiuteryje svetainė šių žingsnių nežinos. Naršyklė „Safari“ („iPhone“, „Mac“) juos gali ištrinti, jei svetainės neatidarote ilgiau nei savaitę – tada juos sugrąžins pažangos kortelė.
   - title: Iš pamokos į kitą svetainę ir atgal
     kind: do
     only: [android]

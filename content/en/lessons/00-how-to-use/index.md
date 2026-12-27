@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "31a2d7f96545", practice: "3892ce5c8e29"}
+translatedFrom: {lang: lt, source: "d3fdcf9a2d84", practice: "3892ce5c8e29"}
 order: 0
 reviewed: 2026-12-20
 group: internet
@@ -93,7 +93,7 @@ steps:
     image:
       src: media/en/00-how-to-use/7.webp
       alt: A screenshot of the home page. An arrow points at the yellow button “Continue from step 6”. Under it, the name of the lesson.
-    tip: On another phone or computer, the website does not know these steps.
+    tip: On another phone or computer, the website does not know these steps. Safari on an iPhone or Mac can delete them after a week without a visit. Your progress card brings them back.
   - title: From the lesson to another website and back
     kind: do
     only: [android]

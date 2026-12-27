@@ -1,4 +1,5 @@
 import { mergeLookBack } from './look-back';
+import { STEP_MOVES } from './moves';
 import type { LessonProgress, ProgressData, SyncProgress } from './types';
 
 export function emptyProgress(now = new Date().toISOString()): ProgressData {
@@ -116,7 +117,8 @@ export function syncPayload(p: ProgressData, finished: (id: string, lesson: Less
     if (!Object.keys(tickedAt).length && !finishedAt) continue;
     lessons[id] = { doneSteps: [...(l.doneSteps ?? [])], tickedAt, ...(finishedAt ? { finishedAt } : {}) };
   }
-  return { version: 1, lessons };
+  // The step numbering these ticks are in: a server on another one stores nothing (server/pb_hooks/lib/core.js › STEP_REVISION).
+  return { version: 1, moves: STEP_MOVES.length, lessons };
 }
 
 /**

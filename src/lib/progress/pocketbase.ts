@@ -2,6 +2,7 @@
  * ProgressSyncAdapter for the reference backend (server/: PocketBase + /api/ss/* routes).
  * Plain fetch, no SDK. The login key is kept per device profile (SessionStore).
  */
+import { STEP_MOVES } from './moves';
 import type { SessionStore } from './session';
 import { SyncError, type ProgressData, type ProgressSyncAdapter, type SyncProgress } from './types';
 
@@ -73,7 +74,8 @@ export class PocketBaseSync implements ProgressSyncAdapter {
   }
 
   async pull() {
-    return this.call<ProgressData>('GET', '/api/ss/progress', undefined, true);
+    // The step numbering this site reads ticks in: a server on another one answers 409 "revision".
+    return this.call<ProgressData>('GET', `/api/ss/progress?moves=${STEP_MOVES.length}`, undefined, true);
   }
 
   async push(data: SyncProgress) {

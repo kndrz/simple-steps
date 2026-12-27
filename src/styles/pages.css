@@ -475,8 +475,9 @@
     justify-content: space-between;
     text-align: start;
   }
-  /* "Print this page" on the card: its printer first, the words after it, from the left too. */
-  [data-print-row] .button {
+  /* "Print this page" and "Send the link to myself" on the card: the icon first, the words after it, from the left too. */
+  [data-print-row] .button,
+  .card-send .button {
     width: 100%;
     justify-content: flex-start;
     text-align: start;

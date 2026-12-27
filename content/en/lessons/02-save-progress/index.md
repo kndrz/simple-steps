@@ -7,7 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, source: "777d598633e0", practice: "772ddd2c4e73"}
+translatedFrom: {lang: lt, source: "c679c6ecbaf9", practice: "772ddd2c4e73"}
 order: 2
 group: internet
 title: How to continue on another phone or computer
@@ -20,15 +20,15 @@ uses: [email-address]
 needs: emailCodeLogin
 short:
   - Your progress is already saved on this device, by itself. You need no account for that.
-  - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}Logging in is not available on this website yet. For now, print a progress card: [**My progress**](tab:progress) › **Print my progress card**. On another device, scan the square code on the card with its camera: your progress moves over.{{/if}}"
-  - "{{#if features.emailCodeLogin}}There is no password. You type your email address and get a 6-digit code by email.{{else}}Your progress is sent nowhere: it stays on this device and on your card.{{/if}}"
+  - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}Logging in is not available on this website yet. For now, open [**My progress**](tab:progress) › **Print my progress card**: print the card or send yourself its link. On another phone, scan the card's code; on a computer, open the link: your progress moves over.{{/if}}"
+  - "{{#if features.emailCodeLogin}}There is no password. You type your email address and get a 6-digit code by email.{{else}}Your progress is not kept on our server: only on this device and on your card.{{/if}}"
 explain:
   image: media/shared/explain/same-bookmark.svg
   alt: Two open books on two stands. Both have the same yellow bookmark in the same place, joined by a dotted line. Between them, a person holds an envelope.
   lines:
     - Your progress is a bookmark in the book you read here.
-    - '{{#if features.emailCodeLogin}}Log in on another phone or computer: the same bookmark is there.{{else}}A printed progress card takes the same bookmark to your other phone or computer.{{/if}}'
-    - "{{#if features.emailCodeLogin}}The website finds it by your email address. No password needed.{{else}}On the other device, scan the square code on the card. No account needed.{{/if}}"
+    - '{{#if features.emailCodeLogin}}Log in on another phone or computer: the same bookmark is there.{{else}}Your progress card takes the same bookmark to your other phone or computer.{{/if}}'
+    - "{{#if features.emailCodeLogin}}The website finds it by your email address. No password needed.{{else}}On the other device, scan the card's code or open its link. No account needed.{{/if}}"
 steps:
   - title: Your progress is already saved on this device
     kind: read
