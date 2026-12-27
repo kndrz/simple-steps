@@ -41,8 +41,8 @@ skills: {airplane-mode: Įjungti ir išjungti lėktuvo režimą}
 platforms: [android, iphone]
 short:
   - '„Android“: perbraukite iš ekrano viršaus žemyn („Samsung“ – nuo viršutinio dešiniojo kampo) ir paspauskite **Lėktuvo režimas**.'
-  - '„iPhone“: perbraukite žemyn nuo viršutinio dešiniojo kampo ir paspauskite mygtuką su lėktuvu. Su apvaliu mygtuku apačioje – aukštyn nuo apačios.'
-  - Kol jis įjungtas, ekrano viršuje matosi lėktuvas – skambučiai ir mobilusis internetas neveikia.
+  - '„iPhone“: perbraukite žemyn nuo viršutinio dešiniojo kampo ir paspauskite mygtuką su lėktuvu. Telefone su apvaliu mygtuku apačioje perbraukite aukštyn nuo apačios.'
+  - Kol jis įjungtas, ekrano viršuje rodomas lėktuvas – skambučiai ir mobilusis internetas neveikia.
   - Nusileidę paspauskite tą patį mygtuką dar kartą – ryšys grįš.
 steps:
   - title: Lėktuvas ruošiasi kilti
@@ -54,7 +54,7 @@ steps:
         why: Telefonas tylės, bet ryšys liks.
         good: false
       - text: Išjungti telefoną visai
-        why: Ryšio nebus, bet negalėsite žiūrėti nė nuotraukų ar filmo.
+        why: Ryšio nebus, bet negalėsite žiūrėti nei nuotraukų, nei filmo.
         good: false
       - text: Įjungti lėktuvo režimą
         why: Tinka. Skambučiai ir internetas išsijungs, o visa kita veiks.
@@ -66,7 +66,7 @@ steps:
     text: |
       Perbraukite iš ekrano viršaus žemyn (1) ir paspauskite **Lėktuvo režimas** (2) – viršuje atsiras lėktuvas (3). Paspauskite mygtuką dar kartą ir perbraukite aukštyn – mygtukai pasislėps. Kai vėl matysite ryšio stulpelius, paspauskite „Toliau“.
 
-      „Samsung“ – braukite žemyn nuo viršutinio dešiniojo kampo.
+      „Samsung“: perbraukite žemyn nuo viršutinio dešiniojo kampo.
     image:
       src: media/shared/airplane/airplane-android.svg
       alt: 'Telefonas su greitųjų nustatymų mygtukais. 1 – rodyklė žemyn nuo ekrano viršaus. 2 – apibrėžtas mėlynas mygtukas su lėktuvu. Dešinėje padidintas ekrano viršus; 3 – apibrėžtas lėktuvas šalia baterijos.'

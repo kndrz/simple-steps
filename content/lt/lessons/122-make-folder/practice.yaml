@@ -25,6 +25,6 @@ check:
         right: true
         why: Perkeliant failas iš senos vietos dingsta.
       - text: Abiejose vietose.
-        why: Ne. Tempiant aplanke jis persikelia, ne nukopijuojamas.
+        why: Ne. Nutempus į aplanką, failas persikelia, o ne nukopijuojamas.
       - text: Ji ištrinta.
         why: Ne. Atidarykite aplanką – ji ten.

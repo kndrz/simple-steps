@@ -32,7 +32,7 @@ platforms: [android, iphone]
 short:
   - Atidarykite puslapį, kurį norite nusiųsti.
   - „Android“ telefone viršuje paspauskite tris taškus, tada **Bendrinti**.
-  - „iPhone“ telefone „Safari“ apačioje paspauskite mažą ženklą adreso kairėje, tada **Bendrinti**.
+  - „iPhone“ telefone naršyklės „Safari“ apačioje paspauskite mažą ženklą adreso kairėje, tada **Bendrinti**.
   - Pasirinkite programėlę, kurioje susirašinėjate, tada žmogų ir paspauskite siuntimo mygtuką.
 steps:
   - title: Draugei reikia recepto
@@ -68,7 +68,7 @@ steps:
       src: media/shared/homescreen/share-iphone.svg
       alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje, adreso kairėje, mažas ženklas, virš jo padidintas ir apibrėžtas. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
       marked: [Bendrinti]
-    tip: Meniu be „Bendrinti“? Paspauskite tris taškus adreso dešinėje, tada „Bendrinti“. Matote kvadratą su rodykle aukštyn? Tai bendrinimo mygtukas.
+    tip: Meniu nėra „Bendrinti“? Paspauskite tris taškus adreso dešinėje, tada „Bendrinti“. Matote kvadratą su rodykle aukštyn? Tai bendrinimo mygtukas.
   - title: Nusiųskite
     kind: do
     away: true

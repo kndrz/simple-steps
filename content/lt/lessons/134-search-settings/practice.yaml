@@ -17,7 +17,7 @@ check:
     answers:
       - text: Nusprendžiu, kad mano telefone to nėra.
         why: Per anksti. Šviesumas yra kiekviename telefone, tik vadinasi kitaip.
-      - text: Perkraunu telefoną ir rašau tą patį žodį.
+      - text: Paleidžiu telefoną iš naujo ir rašau tą patį žodį.
         why: Tas pats žodis ir vėl nieko neras. Pabandykite kitą.
       - text: Parašau kitą žodį, pavyzdžiui, „šviesum“.
         right: true

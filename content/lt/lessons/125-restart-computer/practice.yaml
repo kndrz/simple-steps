@@ -3,14 +3,14 @@
 check:
   - question: Spausdintuvas nebespausdina, nors vakar veikė. Ką bandote pirmiausia?
     answers:
-      - text: Perkraunu kompiuterį per meniu.
+      - text: Paleidžiu kompiuterį iš naujo per meniu.
         right: true
-        why: Perkrovimas išsprendžia daug tokių keistų gedimų.
+        why: Tai išsprendžia daug tokių keistų gedimų.
       - text: Iškart perku naują spausdintuvą.
-        why: Per anksti. Pirmiausia perkraukite kompiuterį.
+        why: Per anksti. Pirmiausia paleiskite kompiuterį iš naujo.
       - text: Laikau įjungimo mygtuką, kol užges.
         why: Taip gali dingti neišsaugotas darbas. Geriau per meniu.
-  - question: Ką padaryti prieš perkraunant?
+  - question: Ką padaryti prieš paleidžiant kompiuterį iš naujo?
     answers:
       - text: Išsaugoti, ką rašau.
         right: true
@@ -18,7 +18,7 @@ check:
       - text: Ištraukti visus laidus iš kompiuterio.
         why: Nereikia. Užtenka išsaugoti darbą.
       - text: Ištrinti atsisiųstus failus.
-        why: Nereikia. Failai po perkrovimo lieka.
+        why: Nereikia. Failai lieka.
   - question: Kompiuteris visai nereaguoja – nei pelė, nei klaviatūra. Ką darote?
     answers:
       - text: Laikau įjungimo mygtuką, kol užges.
