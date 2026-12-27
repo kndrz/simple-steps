@@ -28,7 +28,7 @@ skills: {print: Atsispausdinti dokumentą}
 platforms: [windows, mac, chromebook]
 short:
   - Atidarykite, ką norite atsispausdinti.
-  - Kartu paspauskite klavišus Ctrl ir P („Mac“ kompiuteryje – Command ir P).
+  - Laikydami nuspaustą Ctrl („Mac“ kompiuteryje – Command), paspauskite P.
   - Lange pasirinkite spausdintuvą – tai pirmas laukelis.
   - Apačioje spustelėkite „Spausdinti“ („Mac“ kompiuteryje – „Print“).
 steps:
@@ -42,7 +42,7 @@ steps:
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Kartu paspauskite **Ctrl** (1) ir **P** (2). Lange patikrinkite, ar pirmame laukelyje – jūsų spausdintuvas, ir apačioje spustelėkite „Spausdinti“. Spausdintuvo nėra? Laukelyje pasirinkite „Išsaugoti kaip PDF“, tada „Išsaugoti“. Persigalvojote – „Atšaukti“. Tada vėl matysite šį puslapį.
+    text: Laikydami nuspaustą **Ctrl** (1), paspauskite **P** (2). Patikrinkite, ar pirmame laukelyje – jūsų spausdintuvas, ir apačioje spustelėkite „Spausdinti“. Spausdintuvo nėra? Laukelyje pasirinkite „Išsaugoti kaip PDF“, tada „Išsaugoti“. Persigalvojote? Spustelėkite „Atšaukti“. Tada vėl matysite šį puslapį.
     image:
       src: media/shared/print/keys-ctrl-p.svg
       alt: 'Klaviatūra. 1 – apatinės eilės kairėje apibrėžtas klavišas Ctrl. 2 – raidžių eilėje apibrėžta raidė P.'
@@ -52,7 +52,7 @@ steps:
     kind: do
     only: [mac]
     away: none
-    text: Kartu paspauskite **Command** (1) – klavišą su ženklu ⌘ – ir **P** (2). Lange patikrinkite, ar pirmame laukelyje – jūsų spausdintuvas, ir apačioje spustelėkite „Print“ (taip angliškai – „Spausdinti“). Spausdintuvo nėra? Ieškokite „Save as PDF“. Persigalvojote – „Cancel“. Tada vėl matysite šį puslapį.
+    text: Laikydami nuspaustą **Command** (1) – klavišą su ženklu ⌘ – paspauskite **P** (2). Patikrinkite, ar pirmame laukelyje – jūsų spausdintuvas, ir apačioje spustelėkite „Print“ (taip angliškai – „Spausdinti“). Spausdintuvo nėra? Ieškokite „Save as PDF“. Persigalvojote? Spustelėkite „Cancel“. Tada vėl matysite šį puslapį.
     image:
       src: media/shared/print/keys-cmd-p.svg
       alt: 'Klaviatūra. 1 – kairėje nuo tarpo klavišo apibrėžtas klavišas Command. 2 – raidžių eilėje apibrėžta raidė P.'
@@ -62,7 +62,7 @@ steps:
     kind: do
     only: [windows, chromebook]
     away: true
-    text: Atidarykite sąskaitą, bilietą ar laišką, kurį reikia atsispausdinti. Paspauskite tuos pačius klavišus – **Ctrl** (1) ir **P** (2).
+    text: Atidarykite sąskaitą, bilietą ar laišką, kurį reikia atsispausdinti. Vėl laikydami nuspaustą **Ctrl** (1), paspauskite **P** (2).
     image:
       src: media/shared/print/keys-ctrl-p.svg
       alt: 'Klaviatūra. 1 – apatinės eilės kairėje apibrėžtas klavišas Ctrl. 2 – raidžių eilėje apibrėžta raidė P.'
@@ -72,11 +72,11 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Atidarykite sąskaitą, bilietą ar laišką, kurį reikia atsispausdinti. Paspauskite tuos pačius klavišus – **Command** (1) ir **P** (2).
+    text: Atidarykite sąskaitą, bilietą ar laišką, kurį reikia atsispausdinti. Vėl laikydami nuspaustą **Command** (1), paspauskite **P** (2).
     image:
       src: media/shared/print/keys-cmd-p.svg
       alt: 'Klaviatūra. 1 – kairėje nuo tarpo klavišo apibrėžtas klavišas Command. 2 – raidžių eilėje apibrėžta raidė P.'
       marked: [Command, P]
     tip: Reikia tik vieno puslapio? Lange prie „Pages“ pasirinkite „Range“ („Chrome“ – „Custom“) ir įrašykite jo numerį.
 ---
-Ši pamoka – kompiuteriui. Telefonu spausdinti irgi galima, bet kompiuteriu, prijungtu prie to paties „Wi-Fi“ kaip spausdintuvas, paprasčiausia.
+Ši pamoka – kompiuteriui. Telefonu spausdinti irgi galima, bet paprasčiausia – kompiuteriu, prijungtu prie to paties „Wi-Fi“ tinklo kaip ir spausdintuvas.

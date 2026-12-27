@@ -26,6 +26,6 @@ check:
         why: Pats jis garso negrąžins. Padarykite tai patys.
       - text: Skambučiai nebeateis, kol negrąžinsiu garso.
         why: Ateis, tik be garso. Praleistus pamatysite sąraše.
-      - text: Kol negrąžinsite garso, skambučių negirdėsite.
+      - text: Kol negrąžinsiu garso, skambučių negirdėsiu.
         right: true
-        why: Grąžinkite garsą tuo pačiu keliu, kaip nutildėte.
+        why: Garsą grąžinkite tuo pačiu keliu, kuriuo nutildėte.

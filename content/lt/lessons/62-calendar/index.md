@@ -33,7 +33,7 @@ short:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Vizitas pas gydytoją antradienį 10 val., meistras ketvirtadienį po pietų. Įrašykite tai į telefono kalendorių, ir telefonas primins iš anksto. Išbandykite su tikru ar bandomuoju vizitu.
+    text: Vizitas pas gydytoją antradienį 10 val., meistras ketvirtadienį po pietų. Įrašykite tai į telefono kalendorių, ir telefonas primins iš anksto. Išbandykite įrašydami tikrą ar bandomąjį vizitą.
     image:
       src: media/shared/calendar/calendar-idea.svg
       alt: 'Kalendoriaus lapas su viena pažymėta diena. Šalia – varpelis.'

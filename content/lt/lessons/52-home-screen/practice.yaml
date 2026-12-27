@@ -2,12 +2,12 @@
 check:
   - question: 'Žinutė iš nežinomo numerio: „Jūsų banko programėlė pasikeitė. Atidarykite nuorodą ir pridėkite ją prie pradžios ekrano.“ Ką darote?'
     answers:
-      - text: Nuorodos neatidarau. Banką atsidarau tik jo programėle arba adresu, kurį įrašau pats.
+      - text: Nuorodos neatidarau. Banką atidarau tik jo programėle arba adresu, kurį įrašau ranka.
         right: true
         why: Taip sukčiai bando, kad jų netikra svetainė atrodytų kaip banko programėlė jūsų telefone.
       - text: Atidarau ir pridedu – ženklas tik nuoroda, nieko blogo.
-        why: Ženklas vestų į sukčių svetainę, ir kiekvieną kartą jūs ten įrašytumėte savo duomenis.
-      - text: Pridedu, bet prisijungdamas patikrinu, ar puslapis panašus į banko.
+        why: Ženklas vestų į sukčių svetainę, ir kiekvieną kartą ten įrašytumėte savo duomenis.
+      - text: Pridedu, o prieš prisijungimą patikrinu, ar puslapis panašus į banko.
         why: Netikras puslapis dažnai atrodo lygiai taip pat. Nuorodos iš žinutės bankui nenaudokite.
   - question: Pridėjote ženklą, bet pradžios ekrane jo nematote. Kur jis greičiausiai yra?
     answers:

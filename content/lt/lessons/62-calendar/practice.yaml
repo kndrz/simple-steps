@@ -4,12 +4,12 @@
 check:
   - question: Kitą savaitę pas jus atvyks meistras. Kaip neužmiršti?
     answers:
-      - text: Įsirašau į telefono kalendorių.
+      - text: Įrašau vizitą į telefono kalendorių.
         right: true
         why: Telefonas primins iš anksto.
       - text: Tikiuosi, kad prisiminsiu.
-        why: Per savaitę lengva pamiršti. Kalendorius primins.
-      - text: Paprašau meistro paskambinti prieš atvykstant.
+        why: Per savaitę galima ir pamiršti. Kalendorius primins.
+      - text: Paprašau, kad meistras paskambintų prieš atvykdamas.
         why: Gal ir paskambins, bet su priminimu ramiau.
   - question: Įrašėte vizitą, bet telefonas primena tik prieš 30 minučių, o kelionė trunka valandą. Ką darote?
     answers:
@@ -24,7 +24,7 @@ check:
     answers:
       - text: Jis išsitrina pats.
         why: Ne. Kalendorius nežino, kad vizitas atšauktas.
-      - text: Įrašas lieka, kol jo neištrinsite.
+      - text: Įrašas lieka, kol jo neištrinsiu.
         right: true
         why: Atidarykite jį ir ištrinkite, kad telefonas veltui nepriminėtų.
       - text: Telefonas pats paklaus, ar jį ištrinti.

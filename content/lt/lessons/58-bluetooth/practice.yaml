@@ -7,7 +7,7 @@ check:
         why: Ausinės rodomos sąraše tik tada, kai jos ieško telefono – mirksi lemputė.
       - text: Grąžinu ausines į parduotuvę – jos sugedusios.
         why: Dažniausiai jos tiesiog neįjungtos susiejimui. Pirmiausia palaikykite mygtuką.
-      - text: Perkraunu telefoną ir tikiuosi, kad pavyks.
+      - text: Paleidžiu telefoną iš naujo ir tikiuosi, kad pavyks.
         why: Telefonas tvarkingas – ausinės turi pačios pradėti ieškoti. Palaikykite dėklo mygtuką.
   - question: Vakar ausines susiejote. Šiandien norite vėl jų klausytis. Ką darote?
     answers:
@@ -24,6 +24,6 @@ check:
         right: true
         why: Daugelis ausinių naudoja vieną iš šių kodų. Jei netinka, pažiūrėkite instrukciją.
       - text: Savo banko kortelės PIN kodą.
-        why: Ausinės jo nežino ir jo niekur kitur rašyti nereikia. Bandykite 0000 arba 1234.
+        why: Ausinės jo nežino, o šio kodo niekur kitur rašyti negalima. Bandykite 0000 arba 1234.
       - text: Telefono atrakinimo kodą.
         why: Ausinės jo nežino. Bandykite 0000 arba 1234.

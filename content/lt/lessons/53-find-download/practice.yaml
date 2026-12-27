@@ -8,7 +8,7 @@ check:
       - text: El. pašte, tarp gautų laiškų.
         why: Atsisiųstas failas laiške neatsiranda. Jis lieka jūsų įrenginyje, aplanke „Atsisiuntimai“.
       - text: Niekur – reikia spausti dar kartą, kol pavyks.
-        why: Spaudžiant daug kartų atsiranda daug vienodų failų. Pirmiausia pažiūrėkite į „Atsisiuntimai“.
+        why: Spaudžiant daug kartų atsiranda daug vienodų failų. Pirmiausia pažiūrėkite aplanke „Atsisiuntimai“.
   - question: Aplanke „Atsisiuntimai“ matote failą, kurio nesisiuntėte ir nežinote, kas tai. Ką darote?
     answers:
       - text: Neatidarau ir ištrinu.
@@ -20,10 +20,10 @@ check:
         why: Taip pavojų perduosite draugui. Tiesiog ištrinkite.
   - question: Atidarėte failų programėlę ar langą. Kur ieškosite ką tik atsisiųsto prašymo?
     answers:
-      - text: „Atsisiuntimai“.
+      - text: Aplanke „Atsisiuntimai“.
         right: true
         why: Ten patenka viskas, ką atsisiunčiate. Naujausi failai dažniausiai viršuje.
-      - text: „Dokumentai“.
-        why: Į „Dokumentai“ atsisiųsti failai patys nepatenka. Ieškokite „Atsisiuntimai“.
-      - text: „Nuotraukos“.
-        why: Ten – kameros nuotraukos. Atsisiųstas prašymas guli „Atsisiuntimai“.
+      - text: Aplanke „Dokumentai“.
+        why: Į aplanką „Dokumentai“ atsisiųsti failai patys nepatenka. Ieškokite aplanke „Atsisiuntimai“.
+      - text: Aplanke „Nuotraukos“.
+        why: Ten – kameros nuotraukos. Atsisiųstas prašymas guli aplanke „Atsisiuntimai“.

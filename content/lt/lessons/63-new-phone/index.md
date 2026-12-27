@@ -29,9 +29,9 @@ skills: {move-phone: Perkelti viską į naują telefoną}
 platforms: [android, iphone]
 short:
   - Įkraukite abu telefonus ir padėkite šalia. Jei galite, pamoką atidarykite kompiuteryje – telefonai bus užimti.
-  - Įjunkite naująjį ir sekite jo ekraną.
+  - Įjunkite naująjį ir darykite, ką rodo jo ekranas.
   - Senajame iššokusiame lange paspauskite mygtuką ir patvirtinkite.
-  - Palaukite, kol baigs – gali užtrukti valandą.
+  - Palaukite, kol perkėlimas baigsis – tai gali užtrukti valandą.
   - Senojo netrinkite, kol nepatikrinote naujojo.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
@@ -51,7 +51,7 @@ steps:
     image:
       src: media/shared/new-phone/charge.svg
       alt: 'Du telefonai su įkrovikliais, tarp jų „Wi-Fi“ ženklas. 1 – kairėje senasis. 2 – dešinėje naujasis.'
-    tip: 'Numeris – SIM kortelėje: perkelkite ją į naująjį arba sekite eSIM pasiūlymą. Naudojate „WhatsApp“? Senajame dabar padarykite jos atsarginę kopiją: „WhatsApp“ › Nustatymai › Pokalbiai.'
+    tip: 'Numeris – SIM kortelėje: perkelkite ją į naująjį arba pasirinkite ekrane siūlomą eSIM. Naudojate „WhatsApp“? Senajame dabar padarykite jos atsarginę kopiją: „WhatsApp“ › Nustatymai › Pokalbiai.'
   - title: Įjunkite naująjį
     kind: do
     only: [android]
@@ -61,7 +61,7 @@ steps:
       src: media/shared/new-phone/android-no-cable.svg
       alt: 'Naujo telefono nustatymo langas su kištuko paveikslėliu. 1 – apačioje kairėje apibrėžtas mygtukas be rėmelio.'
       marked: [Nėra laido]
-    tip: Senasis – „iPhone“? Naujajame telefone sekite ekraną, jis pasiūlys kelią.
+    tip: Senasis – „iPhone“? Naujasis telefonas pats parodys, ką daryti.
   - title: Įjunkite naująjį
     kind: do
     only: [iphone]
@@ -70,12 +70,12 @@ steps:
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'Senasis „iPhone“, apačioje iššokęs langas. 1 – apibrėžtas mėlynas mygtukas lango apačioje.'
-    tip: 'Langas neiššoko? Įjunkite „Bluetooth“ ir perkraukite abu telefonus. Nespauskite „Nustatyti be kito įrenginio“. Senasis – „Android“? Naujajame pasirinkite „Iš „Android““, o senajame atidarykite programėlę „Perkėlimas į „iOS““.'
+    tip: 'Langas neiššoko? Įjunkite „Bluetooth“ ir paleiskite abu telefonus iš naujo. Nespauskite „Nustatyti be kito įrenginio“. Senasis – „Android“? Naujajame pasirinkite „Iš „Android““, o senajame atidarykite programėlę „Perkėlimas į „iOS““.'
   - title: Perkelkite ir palaukite
     kind: do
     only: [android]
     away: true
-    text: Senajame iššoks langas. Paspauskite **Kitas** ir patikrinkite, ar kodai abiejuose sutampa. Tada **Kopijuoti** (1). Paklaus, ką kopijuoti? Palikite viską pažymėtą ir tęskite. Palaukite, kol baigs – telefonai šalia, prie įkroviklio.
+    text: Senajame iššoks langas. Paspauskite **Kitas** ir patikrinkite, ar kodai abiejuose sutampa. Tada **Kopijuoti** (1). Paklaus, ką kopijuoti? Palikite viską pažymėtą ir tęskite. Palaukite, kol perkėlimas baigsis – telefonai turi būti šalia, prie įkroviklio.
     image:
       src: media/shared/new-phone/android-copy.svg
       alt: 'Senasis telefonas, apačioje iššokęs langas. 1 – apibrėžtas geltonas mygtukas dešinėje apačioje.'
@@ -86,7 +86,7 @@ steps:
     kind: do
     only: [iphone]
     away: none
-    text: Naujajame pasirinkite perkelti tiesiai iš senojo „iPhone“ (1). Palaukite, kol baigs – telefonai šalia, prie įkroviklio.
+    text: Naujajame pasirinkite perkelti tiesiai iš senojo „iPhone“ (1). Palaukite, kol perkėlimas baigsis – telefonai turi būti šalia, prie įkroviklio.
     image:
       src: media/shared/new-phone/iphone-choose.svg
       alt: 'Naujojo „iPhone“ langas su dviem pasirinkimais. 1 – apibrėžtas viršutinis, su rodykle.'
@@ -94,11 +94,11 @@ steps:
     kind: do
     away: none
     sensitive: false
-    text: Naujajame atidarykite nuotraukas ir adresatus (1). Viskas yra? Perkėlėte.
+    text: Naujajame atidarykite nuotraukas ir adresatus (1). Viskas vietoje? Perkėlimas pavyko.
     image:
       src: media/shared/new-phone/new-home-check.svg
       alt: 'Naujo telefono pradžios ekranas. 1 – apibrėžtos dvi pirmosios programėlės: nuotraukos ir adresatai.'
     warning: „Smart-ID“ ir banko programėlę naujajame reikės įjungti iš naujo – dažnai su senuoju telefonu. Senojo netrinkite, kol jos neveiks, ir dar kelias savaites.
     tip: Ausines ir laikrodį prijunkite iš naujo.
 ---
-Senąjį telefoną prieš atiduodant ar parduodant reikės išvalyti – tam bus atskira pamoka.
+Senąjį telefoną prieš atiduodami ar parduodami turėsite išvalyti – tam bus atskira pamoka.
