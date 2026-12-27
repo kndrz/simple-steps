@@ -286,7 +286,9 @@ test("the test in the player's frame: its top bar, the stones with the test last
     await expect(page.getByRole('dialog'), path).toBeVisible();
     // Its screenshot lesson comes back to the test, named by the test's stone on this device.
     const shot = config.askAi?.lesson;
-    if (shot && !base.endsWith(`/${shot}/`)) {
+    // A lesson whose screen holds a secret (a bank, a scam) has no screenshot route in its sheet.
+    const shotWay = (await page.locator('[data-help] .help-ai').count()) > 0;
+    if (shot && shotWay && !base.endsWith(`/${shot}/`)) {
       const key = page.locator('[data-help] a[data-detour]');
       await expect(key, path).toHaveAttribute('data-detour-step', String(list.length + 1));
       await key.click();
