@@ -36,7 +36,7 @@ short:
   - 'Savais žodžiais prirašykite, ką atsakyti, ir paprašykite: „Parašyk mandagų, trumpą atsakymą.“'
   - Per švelnu? Parašykite **Griežčiau**.
   - Prieš siųsdami patikrinkite datas ir pažadus. Atsakymas išeina jūsų vardu.
-  - Tinka? Po atsakymu spauskite du lapelius ir įklijuokite pokalbyje su klientu.
+  - Tinka? Po atsakymu spauskite du lapelius ir įklijuokite į pokalbį su klientu.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/interpreter.svg
@@ -57,7 +57,7 @@ steps:
         text: Šildymas vėl neveikia! Sumokėjau 200 eurų, ir už ką? Kad rytoj būtumėt!
       turns:
         - me: Pasakyk, kad galiu atvažiuoti ketvirtadienį 10 val., už patikrą mokėti nereikės. Parašyk mandagų, trumpą atsakymą.
-        - ai: Atsiprašau už nepatogumus. Galiu atvažiuoti ketvirtadienį 10:00 val. ir dar kartą patikrinti šildymo sistemą. Už pakartotinę patikrą mokėti nereikės. Ačiū už kantrybę!
+        - ai: Atsiprašau už nepatogumus. Galiu atvažiuoti ketvirtadienį 10 val. ir dar kartą patikrinti šildymo sistemą. Už pakartotinę patikrą mokėti nereikės. Ačiū už kantrybę!
   - title: Pabandykite tą patį
     kind: do
     only: [android, iphone]
@@ -67,7 +67,7 @@ steps:
     prompt: |
       Klientas parašė: „Šildymas vėl neveikia! Sumokėjau 200 eurų, ir už ką? Kad rytoj būtumėt!“
       Pasakyk, kad galiu atvažiuoti ketvirtadienį 10 val., už patikrą mokėti nereikės. Parašyk mandagų, trumpą atsakymą.
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -82,10 +82,10 @@ steps:
     prompt: |
       Klientas parašė: „Šildymas vėl neveikia! Sumokėjau 200 eurų, ir už ką? Kad rytoj būtumėt!“
       Pasakyk, kad galiu atvažiuoti ketvirtadienį 10 val., už patikrą mokėti nereikės. Parašyk mandagų, trumpą atsakymą.
-    there: Ten spustelėkite laukelį, laikydami Ctrl („Mac“ – ⌘ Cmd) paspauskite V, tada rodyklę.
+    there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V, tada paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-computer.svg
-      alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
+      alt: '„ChatGPT“ kompiuteryje, adreso eilutėje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
       marked: [Ctrl, V]
     tip: 'Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V.'
   - title: Dabar – jūsų klientas
@@ -95,13 +95,13 @@ steps:
     text: |
       Atidarykite kliento žinutę ar laišką ir ją nukopijuokite. Įklijavę ištrinkite pavardę ir adresą.
 
-      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite pokalbyje su klientu.
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, prirašykite, ką atsakyti, ir spauskite rodyklę.
+      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite į pokalbį su klientu.
+    there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, prirašykite, ką atsakyti, ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: 'Per švelnu? Parašykite **Griežčiau**. Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Nukopijuoti žinutę: palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
+    tip: 'Per švelnu? Parašykite **Griežčiau**. Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Norėdami nukopijuoti žinutę, palaikykite pirštą ant jos ir paspauskite **Kopijuoti**. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
   - title: Dabar – jūsų klientas
     kind: do
     only: [windows, mac, chromebook]
@@ -109,13 +109,13 @@ steps:
     text: |
       Atidarykite kliento žinutę ar laišką ir ją nukopijuokite. Įklijavę ištrinkite pavardę ir adresą.
 
-      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite pokalbyje su klientu.
-    there: Ten spustelėkite laukelį, laikydami Ctrl („Mac“ – ⌘ Cmd) paspauskite V, prirašykite, ką atsakyti, ir spauskite rodyklę.
+      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite į pokalbį su klientu.
+    there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V. Prirašykite, ką atsakyti, ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-computer.svg
-      alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
+      alt: '„ChatGPT“ kompiuteryje, adreso eilutėje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
       marked: [Ctrl, V]
-    tip: 'Per švelnu? Parašykite **Griežčiau**. Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Nukopijuoti žinutę: pažymėkite ją, tada laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd) paspauskite C. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
+    tip: 'Per švelnu? Parašykite **Griežčiau**. Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Norėdami nukopijuoti žinutę, pažymėkite ją ir, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite C. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
 ---
 Ką atsakyti, nusprendžiate jūs. DI padeda tai pasakyti mandagiai ir trumpai.
 

@@ -39,7 +39,7 @@ short:
   - Nufotografuokite neaiškią lapo dalį, be vardo, adreso ir asmens kodo.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** ir pasirinkite nuotrauką.
   - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'
-  - Nesuprantate žodžio? Paklauskite tame pačiame pokalbyje.
+  - Nesuprantate žodžio? Paklauskite apie jį tame pačiame pokalbyje.
   - Datą ir sumą palyginkite su lapu. DI gali suklysti.
 open: https://chatgpt.com
 explain:
@@ -52,7 +52,7 @@ explain:
 steps:
   - title: 'Pažiūrėkite: laiškas ir paaiškinimas'
     kind: read
-    text: Štai ką DI atsakė apie laiško nuotrauką. Nesuprantate žodžio? Paklauskite tame pačiame pokalbyje.
+    text: Štai ką DI atsakė apie laiško nuotrauką. Nesuprantate žodžio? Paklauskite apie jį tame pačiame pokalbyje.
     example:
       app: ChatGPT
       got:
@@ -61,7 +61,7 @@ steps:
       turns:
         - me: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
         - ai: |
-            Paprastai tariant, šiame pranešime tau pranešama, kad turi **18,40 € skolą** už lapkričio mėnesio paslaugas.
+            Paprastai tariant, šiame laiške rašoma, kad turi **18,40 € skolą** už lapkričio mėnesio paslaugas.
 
             Ką reikia padaryti:
 
@@ -78,9 +78,9 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite neaiškią dalį, be vardo ir asmens kodo. „ChatGPT“ paskyros nereikia.
+      Nufotografuokite neaiškią lapo dalį – be vardo ir asmens kodo. „ChatGPT“ paskyros nereikia.
     prompt: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2), pasirinkite lapo nuotrauką, įklijuokite klausimą ir išsiųskite.
+    there: Ten paspauskite **+** (1), tada **Nuotraukos** (2), pasirinkite lapo nuotrauką, įklijuokite klausimą ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
@@ -91,9 +91,9 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite neaiškią dalį, be vardo ir asmens kodo. „ChatGPT“ paskyros nereikia.
+      Nufotografuokite neaiškią lapo dalį – be vardo ir asmens kodo. „ChatGPT“ paskyros nereikia.
     prompt: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
-    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite lapo nuotrauką, įklijuokite klausimą ir išsiųskite.
+    there: Ten paspauskite **+** (1), tada **Nuotraukų biblioteka** (2), pasirinkite lapo nuotrauką, įklijuokite klausimą ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'

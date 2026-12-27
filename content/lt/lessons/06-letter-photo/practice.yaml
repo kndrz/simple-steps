@@ -14,7 +14,7 @@ check:
   - question: Nuotraukoje netilpo eilutė su suma. Ką darote?
     answers:
       - text: Siunčiu. DI atspės.
-        why: DI neperskaitys to, ko nėra nuotraukoje, o spėjimas – ne jūsų laiškas.
+        why: DI neperskaitys to, ko nėra nuotraukoje, ir gali tiesiog spėti.
       - text: Fotografuoju dar kartą, kad tilptų ir eilutė su suma.
         right: true
         why: DI perskaito tik tai, kas yra nuotraukoje. Suma dažnai būna pačioje apačioje.
@@ -31,4 +31,4 @@ check:
       - text: Pradedu naują pokalbį ir siunčiu nuotrauką iš naujo.
         why: Nereikia. Klauskite ten pat – DI jau matė jūsų lapą.
       - text: Praleidžiu. Gal nesvarbu.
-        why: Būtent šis žodis gali būti laiško esmė. Paklausti užtrunka akimirką.
+        why: Būtent šis žodis gali būti laiško esmė. Paklausti – vos akimirka.
