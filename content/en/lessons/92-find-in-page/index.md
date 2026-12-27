@@ -30,7 +30,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/findpage/).
 id: 92-find-in-page
 status: published
-translatedFrom: {lang: lt, source: "21570b37f9fc", practice: "c9cc1ead6647"}
+translatedFrom: {lang: lt, source: "8bf78c4145ae", practice: "c9cc1ead6647"}
 order: 324
 group: internet
 reviewed: 2026-12-26

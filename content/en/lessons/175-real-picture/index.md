@@ -31,7 +31,7 @@ status: published
 order: 415
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "c2fdd411e8a4", practice: "549da421df61"}
+translatedFrom: {lang: lt, source: "aca4f366894a", practice: "549da421df61"}
 unverified: "Nobody has seen the picture search's menu and answers in this language on a real phone or computer; the camera sign in Safari on an iPhone is known only from Google's help"
 title: Is this picture real? See where else it appears
 summary: A shocking photo, a tempting product, a new friend's portrait? A picture search shows where that photo has been before.

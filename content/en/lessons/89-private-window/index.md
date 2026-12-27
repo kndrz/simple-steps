@@ -11,7 +11,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/private/).
 id: 89-private-window
 status: published
-translatedFrom: {lang: lt, source: "e6146fa3237f", practice: "1b3c722f58b8"}
+translatedFrom: {lang: lt, source: "f20cad33ef62", practice: "1b3c722f58b8"}
 order: 321
 group: internet
 reviewed: 2026-12-25

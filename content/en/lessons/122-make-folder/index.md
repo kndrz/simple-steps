@@ -4,7 +4,7 @@ status: published
 order: 362
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "e7a0af3a142c", practice: "98f8226c53ac"}
+translatedFrom: {lang: lt, source: "e7a0af3a142c", practice: "be60b2e8ddcf"}
 title: Put your files in a folder
 summary: Downloaded documents all mixed up in one pile? Make a folder and put them in it. Next time you'll find them at once.
 minutes: 3

@@ -10,7 +10,7 @@
 # Pictures: drawings without words (media/shared/crop/crop-*.svg).
 id: 172-crop-photo
 status: published
-translatedFrom: {lang: lt, source: "9729349407f3", practice: "125269ef046c"}
+translatedFrom: {lang: lt, source: "9729349407f3", practice: "c121b1b6b801"}
 order: 412
 group: device
 reviewed: 2026-12-26
