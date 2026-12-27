@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 323 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Norite, kad dukra matytų šeimos vizitus pas gydytoją ir galėtų pati juos įrašyti. Kokį leidimą rinktis?
+    answers:
+      - text: Matyti tik užimtą laiką.
+        why: Ji matys tik užimtą laiką, be vizitų pavadinimų.
+      - text: Matyti visą informaciją apie įvykius.
+        why: Ji matys vizitus, bet įrašyti pati negalės.
+      - text: Atlikti pakeitimus ir matyti visą informaciją.
+        right: true
+        why: Teisingai. Ji matys vizitus ir galės įrašyti naujus.
+  - question: Pakvietėte sūnų, bet kalendorius pas jį neatsirado. Kas galėjo nutikti?
+    answers:
+      - text: Jis dar nespustelėjo nuorodos laiške.
+        right: true
+        why: Teisingai. Laiškas galėjo nukeliauti ir į šlamštą.
+      - text: Kalendorių galima bendrinti tik su vienu žmogumi.
+        why: Galima bendrinti su keliais žmonėmis.
+      - text: Kalendorius atsiras tik po savaitės.
+        why: Jis atsiranda iš karto, kai žmogus spusteli nuorodą laiške.
+  - question: Kas matys įvykius bendrinamame kalendoriuje?
+    answers:
+      - text: Visi, kurie turi „Google“ paskyrą.
+        why: Ne. Matys tik tie, kuriuos pakvietėte.
+      - text: Tik tie, kuriuos pakvietėte.
+        right: true
+        why: Teisingai. Jie matys visus to kalendoriaus įvykius.
+      - text: Visi, kurie gyvena tuo pačiu adresu.
+        why: Adresas čia nesvarbus. Matys tik pakviestieji.
