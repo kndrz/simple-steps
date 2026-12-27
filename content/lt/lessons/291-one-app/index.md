@@ -37,7 +37,7 @@ uses: [screen-lock]
 platforms: [android, iphone]
 short:
   - „Android“ telefone nustatymuose įjunkite funkciją **Programos prisegimas**.
-  - Atidarykite programėlę, perbraukite nuo apačios aukštyn ir palaikykite, paspauskite jos piktogramą, tada **Prisegti**. Atsegsite tuo pačiu braukimu ir savo PIN kodu.
+  - Atidarykite programėlę, perbraukite nuo apačios aukštyn ir palaikykite. Paspauskite jos piktogramą, tada **Prisegti**. Atsegsite tuo pačiu braukimu ir savo PIN kodu.
   - „iPhone“ telefone nustatymuose įjunkite funkciją **Ribotoji prieiga**. Programėlėje tris kartus spustelėkite šoninį mygtuką ir paspauskite **Pradėti**.
   - Baigsite vėl tris kartus spustelėję ir įrašę kodą.
 steps:
