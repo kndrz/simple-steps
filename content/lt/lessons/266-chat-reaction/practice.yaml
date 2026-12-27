@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 266 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys atsako tikroje programėlėje.
+check:
+  - question: Kolega grupėje parašė „Sąskaitą išsiunčiau“. Norite parodyti, kad matėte. Ką darote?
+    answers:
+      - text: Paskambinu jam ir pasakau.
+        why: Nereikia – užtenka ženklo prie jo žinutės.
+      - text: Paspaudžiu širdelę prie jo žinutės.
+        right: true
+        why: Jis matys, kad žinią gavote, o rašyti nieko nereikėjo.
+      - text: Nieko – jis pats supras.
+        why: Jis nežinos, ar matėte. Užtenka širdelės.
+  - question: Draugo anekdotas jus prajuokino. Kaip jam tai parodyti be žodžių?
+    answers:
+      - text: Paspaudžiu širdelę, nes ji tinka viskam.
+        why: Širdelė reiškia „patinka“. Juokui palaikykite pirštą ant širdelės ir pasirinkite juoką.
+      - text: Persiunčiu jo anekdotą į šeimos grupę.
+        why: Taip draugas nieko nesužinos. Palaikykite pirštą ant širdelės ir pasirinkite juoką.
+      - text: Palaikau pirštą ant širdelės ir pasirenku juoką.
+        right: true
+        why: Draugas pamatys besijuokiantį veiduką prie savo žinutės.
+  - question: Šeimos grupėje klausia, kas šeštadienį atveš kėdžių. Jūs galite. Ką darote?
+    answers:
+      - text: Parašau „Atvešiu dvi“.
+        right: true
+        why: Į klausimą atsakykite žodžiais – ženklas nepasakys, ar ir kiek atvešite.
+      - text: Paspaudžiu širdelę.
+        why: Širdelė nepasakys, kad atvešite. Parašykite.
+      - text: Nieko – kas nors kitas atsakys.
+        why: Tada visi lauks. Parašykite, kad atvešite.
