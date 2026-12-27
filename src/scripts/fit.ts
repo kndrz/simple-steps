@@ -758,13 +758,14 @@ export function initFit() {
     // A line of the step's words (or of the words to copy, a note's) the line's edge runs through: the
     // bar covers it whole, a solid band under the last whole line (the 320 × 568 walk: "↓ More below"
     // lay over half a line of words; the sweep at 320 × 640: lesson 35 step 2, the Copy box's second line).
-    const walker = document.createTreeWalker(player?.querySelector('.player-say') ?? document.createElement('div'), NodeFilter.SHOW_TEXT);
+    // An example chat's or card's line too (the sweep at 320 × 640: half of "You: Thanks, …" over the band, lessons 45, 12 and some 40 more step 1s).
+    const walker = document.createTreeWalker(player ?? document.createElement('div'), NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const parent = node.parentElement;
       if (
         !node.textContent?.trim() ||
         !parent?.checkVisibility() ||
-        parent.closest('dialog, [hidden], button, .button, input, select, textarea')
+        parent.closest('dialog, [hidden], button, .button, input, select, textarea, .player-nav, .player-try, svg')
       )
         continue;
       // Lines a folded box hides (the words to copy past their third line) are no lines in sight.
