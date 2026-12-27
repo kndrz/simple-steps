@@ -19,7 +19,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/bluetooth/car-*.svg).
 id: 177-car-bluetooth
 status: published
-translatedFrom: {lang: lt, source: "d421ad037337", practice: "841252c164b8"}
+translatedFrom: {lang: lt, source: "c60a3805e600", practice: "dee4ac9ded42"}
 unverified: "The phone's and the car's words come from Google, Apple, Kia and Tesla help pages; nobody checked the Pair button, choosing the sound source or switching on the ignition on a real phone and car"
 order: 417
 group: device

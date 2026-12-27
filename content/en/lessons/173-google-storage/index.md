@@ -13,7 +13,7 @@
 # Pictures: drawings without words (media/shared/storage/), one for phones and one for computers.
 id: 173-google-storage
 status: published
-translatedFrom: {lang: lt, source: "78c6cef3fc3e", practice: "91d7cac5b9fe"}
+translatedFrom: {lang: lt, source: "40d337c4c6b1", practice: "91d7cac5b9fe"}
 order: 413
 group: device
 reviewed: 2026-12-26

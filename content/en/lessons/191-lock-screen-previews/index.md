@@ -21,7 +21,7 @@ status: published
 order: 440
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "e311f225f814", practice: "9c58e746ca37"}
+translatedFrom: {lang: lt, source: "958ad3265576", practice: "a4e868d5edfd"}
 unverified: "Samsung's words Hide content while locked and Hide when locked (One UI 8) come from a help page; nobody saw them on a real screen"
 title: Hide your messages and codes on the lock screen
 summary: A bank code or a doctor's message shows on your locked phone? One setting hides the text until you unlock it.
