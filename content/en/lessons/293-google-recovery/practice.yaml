@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 293 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You've changed your phone number. What do you do with your Google account?
+    answers:
+      - text: On the security page, I add the new recovery number.
+        right: true
+        why: Otherwise the code goes to the old number, which you no longer have.
+      - text: Nothing; Google will learn the new number by itself.
+        why: It won't. Change the number on the security page.
+      - text: I delete the account and make a new one.
+        why: No need; updating the number is enough.
+  - question: You forgot your Gmail password, but a recovery phone is added. What next?
+    answers:
+      - text: I'll get a code by text and make a new password.
+        right: true
+        why: That's why you added the phone. Lesson 76 shows how.
+      - text: I won't get the account back; I'll need a new one.
+        why: You will; Google sends the code to your phone.
+      - text: I'll have to go to the bank and show my ID.
+        why: The bank can't help here. Google sends the code.
+  - question: 'Someone writes: “I''m from Google. Read me the code you just got.” What do you do?'
+    answers:
+      - text: I say nothing. The code is for me alone.
+        right: true
+        why: Google never asks for the code. Whoever asks is a scammer.
+      - text: I read it out, since it's Google writing.
+        why: That's how scammers take over accounts. Never tell anyone the code.
+      - text: I read out only half of the code.
+        why: Not even half. Whoever asks for the code is a scammer.
