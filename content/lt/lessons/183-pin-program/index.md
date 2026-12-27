@@ -1,5 +1,5 @@
 ---
-# Kompiuterio pamoka: prisegti programą prie apatinės juostos, kad ji visada būtų po ranka. Ne mokinio tekstas.
+# Kompiuterio pamoka: prisegti programą prie apatinės juostos, kad ji visada būtų čia pat. Ne mokinio tekstas.
 # Kodėl ši pamoka: uždarę programą, pradedantieji nebežino, kur ją vėl rasti. Prisegta piktograma lieka apatinėje
 # juostoje ir uždarius programą. 180 pamoka (paslėpti langą ir jį susigrąžinti) – greta.
 # Šaltiniai (skaityta 2026-12-26):

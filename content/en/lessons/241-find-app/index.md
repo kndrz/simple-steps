@@ -23,7 +23,7 @@ status: published
 order: 510
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "5bc22ccdf9af", practice: "4fcaada70819"}
+translatedFrom: {lang: lt, source: "330f67c56686", practice: "4fcaada70819"}
 unverified: "Nobody has tried on a real phone whether the Samsung list of apps has the search bar at the top, or whether the newest iPhone still lets you drag an icon from Search to the Home Screen"
 title: Find an app by searching
 summary: The app is installed, but its icon is nowhere to be seen? The phone's search finds it in seconds.

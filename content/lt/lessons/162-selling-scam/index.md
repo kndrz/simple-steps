@@ -47,7 +47,7 @@ steps:
       - text: Nespausti ir nieko neįrašyti
         why: Tinka. Tikras pirkėjas moka svetainėje, grynais arba pavedimu į jūsų sąskaitą.
         good: true
-  - title: Turėkite banko numerį po ranka
+  - title: Turėkite banko numerį čia pat
     kind: do
     away: true
     text: Apverskite kortelę – banko numeris dažniausiai nugarėlėje (1). Išsaugokite jį telefono kontaktuose.

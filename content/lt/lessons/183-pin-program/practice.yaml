@@ -23,7 +23,7 @@ check:
     answers:
       - text: Rasti jį paieškoje ir prisegti.
         right: true
-        why: Taip. Programa niekur nedingo, o prisegta bus po ranka.
+        why: Taip. Programa niekur nedingo, o prisegta bus visada čia pat.
       - text: Įdiegti skaičiuotuvą iš naujo.
         why: Nereikia – jis kompiuteryje yra. Užtenka jį rasti paieškoje.
       - text: Laukti, kol atsiras pats.
