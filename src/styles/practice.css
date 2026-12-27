@@ -1314,3 +1314,24 @@
   color: var(--ink-soft);
   font-size: 0.85em;
 }
+
+/* Windows high contrast drops backgrounds and shadows: the hint and a switch's state get lines and
+   system colours of their own. */
+@media (forced-colors: active) {
+  .try-part.is-hinted,
+  .try-field.is-typing.is-hinted {
+    outline: 0.3rem dashed Highlight;
+    outline-offset: 0.2rem;
+  }
+  .try-switch span {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+  [data-switch='true'] .try-switch {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  [data-switch='true'] .try-switch span {
+    background: HighlightText;
+  }
+}

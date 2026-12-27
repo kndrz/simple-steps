@@ -960,3 +960,10 @@ dialog::backdrop {
   text-decoration: inherit;
   text-indent: 0;
 }
+
+/* Windows high contrast: the page you are on keeps a line (its underline-free look alone says nothing there). */
+@media (forced-colors: active) {
+  .nav-list a[aria-current] {
+    border-bottom: 0.3rem solid Highlight;
+  }
+}

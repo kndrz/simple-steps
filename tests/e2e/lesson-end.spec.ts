@@ -393,3 +393,24 @@ test.describe('only a phone kept, read on a laptop (review of 224)', () => {
     await expect(page).toHaveURL(/31-take-screenshot\/$/);
   });
 });
+
+test("an end page walked on the browser's own device keeps that device; another device's link keeps nothing", async ({ browser }, info) => {
+  test.skip(info.project.name === 'phone', 'a Windows browser');
+  const end = ends.find(({ p }) => /\/windows\/done\/$/.test(p))?.p;
+  const mac = ends.find(({ p }) => /\/mac\/done\/$/.test(p))?.p;
+  test.skip(!end, 'no lesson with steps for Windows');
+  const windows = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+  const kept = async (page: import('@playwright/test').Page) =>
+    page.evaluate(() => Object.entries(localStorage).find(([k]) => k.endsWith(':device:v1'))?.[1] ?? '');
+  const context = await browser.newContext({ userAgent: windows });
+  const page = await context.newPage();
+  if (mac) {
+    await page.goto(mac);
+    await expect(page.locator('h1')).toBeVisible();
+    expect(await kept(page)).not.toContain('mac');
+  }
+  await page.goto(end!);
+  await expect(page.locator('h1')).toBeVisible();
+  await expect.poll(() => kept(page)).toContain('"computer":"windows"');
+  await context.close();
+});

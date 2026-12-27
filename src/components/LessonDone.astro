@@ -177,7 +177,7 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
   import type { LessonProgress } from '../lib/progress/types';
   import { viewHref } from '../lib/progress/devices';
   import type { NextCard } from '../lib/content';
-  import { notForMine } from '../lib/progress/my-device';
+  import { browserDevice, kindOf, notForMine } from '../lib/progress/my-device';
   import { type LessonFacts, lessonView, missedTask, nextLessonId } from '../lib/progress/state';
   import { initDetour } from '../scripts/detour';
   import { paintStones } from '../scripts/stones';
@@ -188,6 +188,12 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
     const facts = pageData<LessonFacts>('lesson-facts');
     // The end reached: noted, except in a tab that loaded again by itself (src/lib/progress/local.ts › held).
     progressStore().markLessonFinished(lesson);
+    // Walked on a device's own address (a shared link, then "Next lesson") that is also the browser's
+    // device: kept like an answer, so home and the lists name the same next lesson as this page. Never
+    // a Mac link opened on Windows; a device already kept stays (fill).
+    const walked = main.dataset.device;
+    if (walked && walked === browserDevice(navigator.userAgent, navigator.maxTouchPoints) && progressStore().isKept() && !progressStore().isHeld())
+      myDevices().fill(progressStore().keepLearner(), { [kindOf(walked)]: walked });
     // A browser that keeps nothing: the ticks of the steps before are gone, so no count of them and no way back to one.
     const kept = progressStore().isKept();
     $('[data-saved]').hidden = !kept || progressStore().isHeld();
