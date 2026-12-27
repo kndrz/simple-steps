@@ -10,7 +10,7 @@ check:
         why: Netyčia paspausti lengva. Prisegta programėlė saugo patikimiau.
       - text: Atiduodu telefoną ir išeinu į kitą kambarį.
         why: Be prisegimo vaikas pateks ir į žinutes, ir į nuotraukas.
-  - question: Vaikas baigė žiūrėti filmukus „Android“ telefone. Kaip grąžinti telefoną į įprastą darbą?
+  - question: Vaikas baigė žiūrėti filmukus „Android“ telefone. Kaip padaryti, kad telefonas vėl veiktų kaip visada?
     answers:
       - text: Perbraukiu aukštyn ir įrašau PIN kodą.
         right: true
@@ -23,8 +23,8 @@ check:
     answers:
       - text: Tris kartus spustelėju šoninį mygtuką ir paspaudžiu „Pradėti“.
         right: true
-        why: Taip pradedama ribotoji prieiga. Baigsite taip pat – trimis spustelėjimais ir kodu.
-      - text: Laikau šoninį mygtuką, kol telefonas išsijungs.
+        why: Taip pradedama ribotoji prieiga. Baigsite lygiai taip – trimis spustelėjimais ir kodu.
+      - text: Laikau nuspaustą šoninį mygtuką, kol telefonas išsijungs.
         why: Taip telefonas tik išsijungs. Reikia trijų greitų spustelėjimų.
       - text: Programėlę uždarau ir atidarau iš naujo.
         why: Taip nieko nepasikeis. Spustelėkite šoninį mygtuką tris kartus.

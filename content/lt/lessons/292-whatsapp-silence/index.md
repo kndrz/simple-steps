@@ -24,12 +24,12 @@ minutes: 2
 recipe: how-to
 level: everyday
 teaches: [whatsapp-silence]
-skills: {whatsapp-silence: Nutildyti nepažįstamų skambučius „WhatsApp“}
+skills: {whatsapp-silence: Nutildyti nepažįstamųjų skambučius per „WhatsApp“}
 platforms: [android, iphone]
 short:
   - „WhatsApp“ nustatymuose paspauskite **Privatumas**, tada **Skambučiai**.
-  - Įjunkite jungiklį – nepažįstami numeriai nebeskambės.
-  - Jų skambučiai liks skiltyje „Skambučiai“, tad svarbiam žmogui galėsite perskambinti.
+  - Įjunkite jungiklį – skambučiai iš nepažįstamų numerių nebeskambės.
+  - Jie liks skiltyje „Skambučiai“, tad svarbiam žmogui galėsite perskambinti.
   - „Android“ telefone nustatymai – po trimis taškais viršuje, „iPhone“ telefone – apačioje dešinėje.
 steps:
   - title: Kas pasikeis
@@ -59,13 +59,13 @@ steps:
   - title: Įjunkite jungiklį
     kind: do
     away: true
-    text: Paspauskite **Skambučiai** (1) ir įjunkite jungiklį (2). Nuo šiol nepažįstami numeriai nebeskambės.
+    text: Paspauskite **Skambučiai** (1) ir įjunkite jungiklį (2). Nuo šiol skambučiai iš nepažįstamų numerių nebeskambės.
     image:
       src: media/shared/wacalls/turn-on.svg
       alt: 'Du telefonai. 1 – privatumo sąraše apibrėžta eilutė su ragelio ženklu. 2 – kitame ekrane, po perbraukto varpelio ženklu, apibrėžtas išjungtas jungiklis.'
       marked: [Skambučiai]
-    tip: Nematote eilutės **Skambučiai**? Atnaujinkite „WhatsApp“ – kaip, rodo pamoka [Atnaujinkite programėles](lesson:227-update-apps).
+    tip: Nematote eilutės **Skambučiai**? Atnaujinkite „WhatsApp“ – kaip, rodo pamoka [„Atnaujinkite programėles“](lesson:227-update-apps).
 ---
-Skambino gydytojo registratūra ar kurjeris? Nutildytą skambutį rasite skiltyje „Skambučiai“ ir galėsite perskambinti.
+Skambino poliklinikos registratūra ar kurjeris? Nutildytą skambutį rasite skiltyje „Skambučiai“ ir galėsite perskambinti.
 
-Atsakėte ar parašėte tokiam numeriui? Jo skambučiai vėl skambės, todėl įkyrų nepažįstamąjį geriau užblokuokite. Paprastus skambučius iš šlamšto numerių atsijoja kitas jungiklis – jį rodo pamoka [Tegul telefonas pats atsijoja šlamšto skambučius](lesson:192-filter-spam-calls).
+Paskambinote ar parašėte tokiam numeriui? Jo skambučiai vėl skambės, todėl įkyrų nepažįstamąjį geriau užblokuokite. Paprastus skambučius iš šlamšto numerių atsijoja kitas jungiklis – jį rodo pamoka [„Tegul telefonas pats atsijoja šlamšto skambučius“](lesson:192-filter-spam-calls).

@@ -24,7 +24,7 @@ status: published
 order: 560
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "57bf255f7f24", practice: "500797e1889e"}
+translatedFrom: {lang: lt, source: "d7f77e958582", practice: "235b2317eaca"}
 unverified: "The Android words come from Google's help page and the iPhone words from Apple's guide; nobody has seen the screens on a real phone"
 title: Handing your phone to a child? Leave them just one app
 summary: A child watches cartoons, and a minute later is in your messages or photos? The phone can keep one app open until you type your code.

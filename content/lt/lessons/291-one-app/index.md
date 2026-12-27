@@ -36,14 +36,14 @@ skills: {one-app: Palikti telefone atidarytą tik vieną programėlę}
 uses: [screen-lock]
 platforms: [android, iphone]
 short:
-  - „Android“ telefone nustatymuose įjunkite **Programos prisegimas**.
+  - „Android“ telefone nustatymuose įjunkite funkciją **Programos prisegimas**.
   - Atidarykite programėlę, perbraukite nuo apačios aukštyn ir palaikykite, paspauskite jos piktogramą, tada **Prisegti**. Atsegsite tuo pačiu braukimu ir savo PIN kodu.
-  - „iPhone“ telefone nustatymuose įjunkite **Ribotoji prieiga**. Programėlėje tris kartus spustelėkite šoninį mygtuką ir paspauskite **Pradėti**.
+  - „iPhone“ telefone nustatymuose įjunkite funkciją **Ribotoji prieiga**. Programėlėje tris kartus spustelėkite šoninį mygtuką ir paspauskite **Pradėti**.
   - Baigsite vėl tris kartus spustelėję ir įrašę kodą.
 steps:
   - title: Kas pasikeis
     kind: read
-    text: Prisegta programėlė lieka viena visame ekrane. Vaikas negalės grįžti į pradžios ekraną ir atidaryti kitų programėlių. Išeiti galėsite tik jūs, su savo kodu.
+    text: Prisegta programėlė lieka viena visame ekrane. Vaikas negalės grįžti į pradžios ekraną ar atidaryti kitų programėlių. Išeiti galėsite tik jūs, įrašę savo kodą.
     image:
       src: media/shared/oneapp/idea.svg
       alt: 'Telefone atidaryta vaizdo įrašų programėlė, ant jo – smeigtuko ženklas. Aplink – perbrauktos kitų programėlių piktogramos: žinutės, nuotraukos, paštas.'
@@ -56,7 +56,7 @@ steps:
       src: media/shared/oneapp/android-on.svg
       alt: 'Du telefonai. 1 – nustatymų paieškos rezultatuose apibrėžta pirma eilutė. 2 – kitame ekrane, po smeigtuko ženklu, apibrėžtas išjungtas jungiklis.'
       marked: [Nustatymai, Programos prisegimas]
-    tip: Nieko nerado? Parašykite „prisegti“ – kai kurių gamintojų telefonuose taip vadinasi.
+    tip: Nieko nerado? Parašykite „prisegti“ – kai kurių gamintojų telefonuose funkcija vadinasi kitaip.
   - title: Prisekite programėlę
     kind: do
     only: [android]
@@ -64,7 +64,7 @@ steps:
     text: Atidarykite programėlę, kurią duosite vaikui. Perbraukite nuo apačios aukštyn ir palaikykite (1). Paspauskite programėlės piktogramą (2), tada **Prisegti** (3).
     image:
       src: media/shared/oneapp/android-pin.svg
-      alt: 'Du telefonai. 1 – vaizdo įrašų programėlė, rodyklė nuo apačios aukštyn. 2 – kitame ekrane virš programėlės lango apibrėžta apvali piktograma. 3 – po ja meniu apibrėžta pirma eilutė.'
+      alt: 'Du telefonai. 1 – vaizdo įrašų programėlė, rodyklė nuo apačios aukštyn. 2 – kitame ekrane virš programėlės lango apibrėžta apvali piktograma. 3 – po ja esančiame meniu apibrėžta pirma eilutė.'
       marked: [Prisegti]
     tip: Apačioje trys mygtukai? Vietoj braukimo paspauskite kvadratą.
   - title: Kaip atsegti
@@ -76,7 +76,7 @@ steps:
     image:
       src: media/shared/oneapp/android-unpin.svg
       alt: 'Du telefonai. 1 – prisegta programėlė, rodyklė nuo apačios aukštyn. 2 – užrakinimo ekranas, virš skaičių apibrėžti keturi PIN kodo taškai.'
-    tip: Apačioje trys mygtukai? Kartu palaikykite „Atgal“ ir kvadratą.
+    tip: Apačioje trys mygtukai? Vienu metu palaikykite pirštus ant mygtuko „Atgal“ ir ant kvadrato.
   - title: Įjunkite ribotąją prieigą
     kind: do
     only: [iphone]
@@ -97,7 +97,7 @@ steps:
       src: media/shared/oneapp/iphone-start.svg
       alt: 'Du telefonai. 1 – prie šoninio mygtuko trys brūkšneliai. 2 – kitame ekrane, virš sumažintos programėlės, apibrėžtas mėlynas žodis viršuje dešinėje.'
       marked: [Pradėti]
-    tip: Pirmą kartą telefonas paprašys sugalvoti kodą – įrašykite jį du kartus. Telefonas su apvaliu mygtuku apačioje? Tris kartus spustelėkite jį.
+    tip: Pirmą kartą reikės sugalvoti kodą – įrašykite jį du kartus. Telefono apačioje yra apvalus mygtukas? Tris kartus spustelėkite jį.
   - title: Kaip baigti
     kind: do
     only: [iphone]

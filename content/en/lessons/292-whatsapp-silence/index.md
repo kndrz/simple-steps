@@ -18,7 +18,7 @@ status: published
 order: 561
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "03be4cf941c4", practice: "a30b7384585d"}
+translatedFrom: {lang: lt, source: "1a423dbeaba6", practice: "7cfacff5786e"}
 unverified: "The steps come from WhatsApp's English help pages; nobody has checked the in-app words on a real phone"
 title: Strangers call you on WhatsApp? Silence them
 summary: Scammers call on WhatsApp too, often from foreign numbers. One switch silences them; people in your contacts ring as usual.
@@ -70,4 +70,4 @@ steps:
 ---
 A clinic or a courier called? You'll find the silenced call in the Calls tab and can call them back from there.
 
-Replied to such a number or messaged it? Its calls will ring again, so block a pushy stranger instead. Another switch filters ordinary spam calls; lesson [Let the phone filter spam calls for you](lesson:192-filter-spam-calls) shows it.
+Called such a number or messaged it? Its calls will ring again, so block a pushy stranger instead. Another switch filters ordinary spam calls; lesson [Let the phone filter spam calls for you](lesson:192-filter-spam-calls) shows it.

@@ -27,4 +27,4 @@ check:
       - text: Nieko – DI klausimai bus ir egzamine.
         why: DI nežino tikrų egzamino klausimų.
       - text: Paprašyti DI atspėti egzamino klausimus.
-        why: DI jų nežino, tik spėtų. Geriau oficialūs pavyzdiniai testai.
+        why: DI jų nežino, tik spėtų. Geriau spręskite oficialius pavyzdinius testus.

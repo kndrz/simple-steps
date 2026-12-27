@@ -33,11 +33,11 @@ short:
   - „Google Žemėlapiuose“ raskite pirmą vietą ir paspauskite **Nuorodos**.
   - Telefone viršuje dešinėje paspauskite tris taškus, tada **Redaguoti stoteles**, ir pridėkite kitas vietas.
   - Kompiuteryje spustelėkite **Pridėti kelionės tikslą**.
-  - Vietas sudėliokite eilės tvarka. Iš viso tinka iki devynių vietų.
+  - Vietas sudėliokite eilės tvarka. Iš viso telpa iki devynių vietų.
 steps:
   - title: Vienas maršrutas vietoj trijų
     kind: read
-    text: Užuot ieškoję kiekvienos vietos atskirai, sudėkite jas į vieną maršrutą. Žemėlapis parodys visą kelią ir kiek jis truks. Tinka automobiliui, pėsčiomis ir dviračiu, bet ne viešajam transportui.
+    text: Užuot ieškoję kiekvienos vietos atskirai, sudėkite jas į vieną maršrutą. Žemėlapis parodys visą kelią ir kiek jis truks. Tinka važiuojant automobiliu ar dviračiu ir einant pėsčiomis, bet ne viešuoju transportu.
     image:
       src: media/shared/stops/idea.svg
       alt: 'Žemėlapis, kuriame viena linija jungia mėlyną tašką ir tris raudonus smeigtukus – kelias per kelias vietas iš eilės.'
@@ -60,7 +60,7 @@ steps:
       src: media/shared/stops/stops-phone.svg
       alt: 'Du telefonai. 1 – meniu apibrėžta pirma eilutė. 2 – vietų sąraše po dviem vietomis apibrėžta eilutė su pliuso ženklu.'
       marked: [Redaguoti stoteles]
-    tip: Taip pridėkite tiek vietų, kiek reikia. Iš viso tinka iki devynių.
+    tip: Taip pridėkite tiek vietų, kiek reikia. Iš viso telpa iki devynių.
   - title: Sudėliokite eilės tvarka
     kind: do
     only: [android, iphone]
@@ -92,11 +92,11 @@ steps:
   - title: Sudėliokite ir pasirinkite maršrutą
     kind: do
     only: [windows, mac, chromebook]
-    text: Vietą tempkite pele aukštyn ar žemyn (1), kol jos bus eilės tvarka. Tada spustelėkite maršrutą (2) – pamatysite visą kelią.
+    text: Vietas tempkite pele aukštyn ar žemyn (1), kol jos bus iš eilės. Tada spustelėkite maršrutą (2) – pamatysite visą kelią.
     image:
       src: media/shared/stops/route-computer.svg
       alt: 'Naršyklės langas. Kairėje keturi laukeliai, 1 – trečias apibrėžtas, rodyklė rodo aukštyn. 2 – po jais apibrėžtas maršruto langelis; žemėlapyje linija per visas vietas.'
 ---
-Telefone paspauskite **Pradėti** – žemėlapis ves nuo vienos vietos prie kitos. Kaip naudotis vedimu, rodo pamoka [„Raskite kelią telefonu“](lesson:39-find-way).
+Telefone paspauskite **Pradėti** – žemėlapis ves nuo vienos vietos prie kitos. Kaip keliauti pagal nurodymus, rodo pamoka [„Raskite kelią telefonu“](lesson:39-find-way).
 
 Prieš išvažiuodami patikrinkite, ar visos vietos tuo metu dirba – [„Pažiūrėkite darbo laiką prieš eidami“](lesson:117-opening-hours).

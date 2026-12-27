@@ -26,7 +26,7 @@ short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
   - Parašykite „Užduok man po vieną klausimą tik iš šio teksto“, o žemiau įklijuokite savo tekstą.
   - Atsakykite į kiekvieną klausimą. DI pasakys, ar teisingai, ir parodys sakinį iš teksto.
-  - Pabaigoje paprašykite dar kartą paklausti to, ką atsakėte neteisingai.
+  - Pabaigoje paprašykite dar kartą paklausti to, į ką atsakėte neteisingai.
 open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: klausimai iš teksto'
@@ -107,8 +107,8 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
     tip: Tekstas laiške ar kitame lange? Ten jį nukopijuokite, grįžkite į „ChatGPT“ ir įklijuokite po prašymu.
 ---
-Prašymas „tik iš šio teksto“ ir sakinys iš teksto padeda DI nieko neišsigalvoti. Vis tiek, jei atsakymas atrodo keistas, susiraskite tą sakinį savo tekste. Kodėl DI kartais klysta, paaiškina pamoka [„Kiek galima tikėti DI“](lesson:13-what-is-ai).
+Prašymas „tik iš šio teksto“ ir sakinys iš teksto padeda DI nieko neišsigalvoti. Vis tiek, jei atsakymas atrodo keistas, susiraskite tą sakinį savo tekste. Kodėl DI kartais klysta, paaiškinta pamokoje [„Kiek galima tikėti DI“](lesson:13-what-is-ai).
 
-Ilgą tekstą geriau įklijuoti dalimis, po vieną skyrių. Kai baigsite, parašykite: „Paklausk dar kartą to, ką atsakiau neteisingai.“
+Ilgą tekstą geriau įklijuoti dalimis, po vieną skyrių. Kai baigsite, parašykite: „Paklausk dar kartą to, į ką atsakiau neteisingai.“
 
 Tikri egzamino klausimai gali būti kitokie, todėl išspręskite ir oficialius pavyzdinius testus, jei jų yra.

@@ -10,7 +10,7 @@ unverified: "Nobody has sent ChatGPT this request: the questions it asks haven't
 order: 564
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "f3505336cb51", practice: "60e00629d2a4"}
+translatedFrom: {lang: lt, source: "1bab25df16bc", practice: "1c503e83111f"}
 title: Studying for an exam? AI quizzes you from your notes
 summary: A driving theory test or a work exam coming up? AI asks questions only from your own text and, when you get one wrong, shows what it says.
 minutes: 5

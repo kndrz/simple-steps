@@ -28,7 +28,7 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [recovery-info]
-skills: {recovery-info: Pridėti atkūrimo telefoną ir el. paštą}
+skills: {recovery-info: Pridėti atkūrimo telefono numerį ir el. pašto adresą}
 uses: [email-address]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
@@ -41,7 +41,7 @@ steps:
     kind: read
     text: Į atkūrimo el. paštą ateis kodas, kai į paskyrą patekti nebegalėsite. Todėl tinka ne kiekvienas adresas.
     compare:
-      - text: Kitas jūsų el. pašto adresas, kurį dažnai skaitote
+      - text: Kitas jūsų el. paštas, kurį dažnai skaitote
         why: Tinka. Kodą pamatysite iškart.
         good: true
       - text: Tas pats adresas, kuriuo prisijungiate
@@ -54,7 +54,7 @@ steps:
   - title: Atidarykite saugos puslapį
     kind: do
     open: {url: https://myaccount.google.com/security, label: myaccount.google.com, name: Google}
-    text: Atsidarys „Google“ paskyros saugos puslapis. Jei paprašys, prisijunkite prie „Google“ paskyros.
+    text: Atsidarys „Google“ paskyros saugos puslapis. Prašoma prisijungti? Prisijunkite prie paskyros.
     there: Ten paspauskite **Atkūrimo telefono numeris** (1).
     image:
       src: media/shared/recovery/open.svg

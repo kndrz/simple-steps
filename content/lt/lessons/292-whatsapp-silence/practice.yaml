@@ -10,7 +10,7 @@ check:
         why: Sesuo yra kontaktuose, todėl jos skambutis skambės.
       - text: Ji nebegalės jums paskambinti.
         why: Jungiklis nieko neblokuoja – jis tik nutildo nepažįstamus numerius.
-  - question: Laukėte kurjerio skambučio, bet telefonas tylėjo. Kur ieškosite?
+  - question: Laukėte kurjerio skambučio, bet telefonas tylėjo. Kur ieškosite skambučio?
     answers:
       - text: „WhatsApp“ skiltyje „Skambučiai“.
         right: true
@@ -18,10 +18,10 @@ check:
       - text: Niekur – nutildytas skambutis dingsta.
         why: Jis nedingsta. Telefonas tik neskamba.
       - text: Paprastose SMS žinutėse.
-        why: „WhatsApp“ skambučiai SMS žinučių nesiunčia. Ieškokite skiltyje „Skambučiai“.
+        why: Apie „WhatsApp“ skambučius SMS žinutės neateina. Ieškokite skiltyje „Skambučiai“.
   - question: Tas pats nepažįstamas numeris kasdien rašo ir skambina per „WhatsApp“. Ką darote?
     answers:
-      - text: Užblokuoju tą numerį „WhatsApp“.
+      - text: Užblokuoju tą numerį „WhatsApp“ programėlėje.
         right: true
         why: Užblokuotas numeris nebegalės nei skambinti, nei rašyti.
       - text: Parašau jam, kad nustotų skambinti.
