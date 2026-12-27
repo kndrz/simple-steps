@@ -147,7 +147,7 @@ test('a detour into the screenshot lesson keeps its first way back, whatever is 
   // Lesson 26 sends learners there from its own step; "Stuck?" inside the lesson offers no second detour.
   const from = 'lessons/26-buy-cinema-ticket/3/';
   await page.goto(from);
-  await page.locator('[data-detour]:not([data-help] [data-detour]):visible').click();
+  await page.locator('[data-detour]:not([data-help] [data-detour])').click();
   await expect(page).toHaveURL(new RegExp(`/${shot}/`));
   await page.goto(`lessons/${shot}/${device}/${last}/`);
   await openStuck(page);
