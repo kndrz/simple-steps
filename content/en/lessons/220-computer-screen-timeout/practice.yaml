@@ -1,0 +1,30 @@
+# Check yourself for lesson 220 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: While you read a long email, the screen goes dark every two minutes. What do you do?
+    answers:
+      - text: I give the screen more time in settings.
+        right: true
+        why: Yes. The screen waits longer, and it still goes dark when you step away.
+      - text: I press any key every minute.
+        why: It works, but it's tiring. Change the setting once instead.
+      - text: I restart the computer each time.
+        why: That won't help. The screen goes dark again.
+  - question: You changed the screen time, but without the charger the screen still goes dark fast. Why?
+    answers:
+      - text: The battery is broken and needs replacing.
+        why: No. There's simply a separate time for when the computer runs on battery.
+      - text: Only the time with the charger changed.
+        right: true
+        why: Yes. Change the time for when the computer runs on battery too.
+      - text: The setting wasn't saved.
+        why: It was saved, just for the other case. Change the second one too.
+  - question: The screen now stays on longer. What do you do when you step away from the computer at work?
+    answers:
+      - text: I lock the computer.
+        right: true
+        why: Yes. Then nobody else sees your emails.
+      - text: Nothing. The screen goes dark sooner or later.
+        why: Until it does, someone could use the computer. Lock it.
+      - text: I cover the screen with a sheet of paper.
+        why: Paper won't help. Lock the computer.

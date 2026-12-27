@@ -1,0 +1,30 @@
+# Check yourself for lesson 198 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: The meeting runs long, and your laptop is down to 20 percent. What do you do?
+    answers:
+      - text: I turn on energy saver.
+        right: true
+        why: Yes. The screen dims, less runs in the background, and the battery lasts longer.
+      - text: I turn the screen brighter to see better.
+        why: A bright screen drains the battery faster. Turn on energy saver.
+      - text: I restart the computer.
+        why: That doesn't charge the battery. Turn on energy saver instead.
+  - question: A website offers an app that will “double your battery life”. What do you do?
+    answers:
+      - text: I download it. It's free, after all.
+        why: Such apps are often a trick. Energy saver is already in your computer's settings.
+      - text: I close the page and turn on energy saver in settings.
+        right: true
+        why: Yes. The real energy saver is already on your computer.
+      - text: I type in my email address to get the app.
+        why: No. Don't give your details to unknown websites.
+  - question: You plugged in the charger, and energy saver turned off. What happened?
+    answers:
+      - text: The computer broke.
+        why: No, all is well. With the charger in, there's no need to save.
+      - text: That's how it should be.
+        right: true
+        why: Yes. With the charger in, there's no need to save. Unplug it, and you can turn energy saver on again.
+      - text: The charger broke.
+        why: No. The charger works, and that's why energy saver turned off.
