@@ -1,0 +1,33 @@
+# Check yourself for lesson 229 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner looks at the real phone.
+check:
+  - question: Screen time shows 3 hours, mostly videos. What does that mean?
+    answers:
+      - text: That is how long you used the phone today.
+        right: true
+        why: Yes, and videos took most of it. What to do about it is up to you.
+      - text: The phone is broken and counts too much.
+        why: It isn't broken. It counts the time the screen is on and you use apps.
+      - text: From now on, the phone will limit videos by itself.
+        why: No. It only counts. You can set limits yourself if you want.
+  - question: A friend says screen time is how long it takes for the screen to go dark. Is that right?
+    answers:
+      - text: No, it is how long you use the phone.
+        right: true
+        why: Yes. When the screen goes dark is another setting (lesson 91).
+      - text: Yes, it is the same thing.
+        why: It is not the same. Screen time counts how long you use the phone.
+      - text: No, it is how long the battery takes to charge.
+        why: No. Screen time counts how long you use the phone, and which apps.
+  - question: In the evening you see that you spent more than 5 hours on the phone today. What do you do?
+    image:
+      src: media/shared/screentime/day-plain.svg
+      alt: 'A phone''s screen time: 5:10. Beside it, an enlarged list of apps with the times 2:30, 1:40 and 0:40.'
+    answers:
+      - text: I look at which apps took the time.
+        right: true
+        why: Yes. The list shows where the time went. What to change is your decision.
+      - text: I delete all my apps.
+        why: No need. First look at which apps took the time.
+      - text: Nothing. That number isn't real anyway.
+        why: The number is real. The phone counted it by itself. What to do with it is up to you.

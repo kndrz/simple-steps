@@ -1,0 +1,33 @@
+# Check yourself for lesson 228 (docs/LESSONS.md): every question is a new situation.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: In a meeting you type a message, and the phone clicks on every letter. What do you do?
+    image:
+      src: media/shared/basics/type-box.svg
+      alt: A messages app on a phone. The box under the messages, with a blinking line, is outlined. The keyboard is open below it.
+    answers:
+      - text: I turn off the keyboard sound.
+        right: true
+        why: Then you type quietly and bother nobody.
+      - text: I type more slowly.
+        why: It still clicks, just less often. Turn the sound off.
+      - text: I leave the meeting to type.
+        why: No need. One switch in the settings is enough.
+  - question: You turned the sound off, but the phone still buzzes on every key. What helps?
+    answers:
+      - text: Restarting the phone.
+        why: The buzz stays. A separate switch turns it off.
+      - text: Turning off the second switch too, the vibration.
+        right: true
+        why: The sound and the buzz are turned off separately.
+      - text: Turning down the ringtone volume.
+        why: That doesn't change the keyboard buzz.
+  - question: You turned off the keyboard sound and vibration. What happens when someone calls you?
+    answers:
+      - text: The phone won't ring any more.
+        why: It will. Only the keyboard went quiet.
+      - text: It rings as before.
+        right: true
+        why: These switches change only the sound and buzz of the keys.
+      - text: You won't hear calls at night only.
+        why: No. Keyboard settings don't touch calls.
