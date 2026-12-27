@@ -28,7 +28,7 @@ open: https://www.google.com
 steps:
   - title: Kurią žinią galima persiųsti nepatikrinus?
     kind: read
-    text: Štai trys žinutės iš pokalbių. Tas, kurios gąsdina ar žada stebuklus, pirmiausia patikrinkite.
+    text: Štai trys žinutės iš pokalbių. Žinutes, kurios gąsdina ar žada stebuklus, pirmiausia patikrinkite.
     compare:
       - text: SKUBIAI! Nuo pirmadienio bankai blokuos visas korteles. Persiųskite visiems!
         why: Skubina, gąsdina ir nepasako, kas tai pranešė. Pirmiausia patikrinkite.

@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 249 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Per gimtadienį norite nuotraukos, kurioje būtų visi, ir jūs. Ką darote?
+  - question: Per gimtadienį norite nuotraukos, kurioje būtų visi – ir jūs. Ką darote?
     answers:
       - text: Fotografuoju kitus, o save pridėsiu vėliau.
         why: Vėliau įdėti savęs į nuotrauką nepavyks. Su laikmačiu daug paprasčiau.
