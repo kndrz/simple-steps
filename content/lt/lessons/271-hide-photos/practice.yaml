@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 271 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys atsako tikroje programėlėje.
+check:
+  - question: Kolega nori pažiūrėti jūsų atostogų nuotraukas. Tarp jų – nufotografuotas jūsų pasas. Ką darote?
+    answers:
+      - text: Duodu telefoną – gal iki paso jis nepaslinks.
+        why: Gali ir paslinkti. Pirma paslėpkite paso nuotrauką.
+      - text: Pirma paslepiu paso nuotrauką, tada duodu telefoną.
+        right: true
+        why: Kolega matys atostogas, o paso – ne.
+      - text: Ištrinu visas nuotraukas, kad niekas nieko nepamatytų.
+        why: Nereikia – užtenka paslėpti tą vieną.
+  - question: Vakar paslėpėte nuotrauką, o šiandien jos prireikė. Kur ją rasite?
+    answers:
+      - text: Niekur – paslėpta nuotrauka ištrinama.
+        why: Ji neištrinta. Ieškokite skiltyje „Kolekcijos“.
+      - text: Tarp visų kitų nuotraukų, tik pilkesnę.
+        why: Tarp kitų jos nebėra. Ieškokite skiltyje „Kolekcijos“.
+      - text: Skiltyje „Kolekcijos“, kai atrakinu telefoną.
+        right: true
+        why: Paslėptos nuotraukos laukia ten ir atsidaro tik atrakinus telefoną.
+  - question: Kas gali atidaryti jūsų paslėptas nuotraukas?
+    answers:
+      - text: Tas, kas gali atrakinti jūsų telefoną.
+        right: true
+        why: Todėl telefono kodo niekam nesakykite.
+      - text: Bet kas, kas paims jūsų telefoną.
+        why: Ne – reikės atrakinti telefoną pirštu, veidu ar kodu.
+      - text: Niekas – net jūs patys jų neatidarysite.
+        why: Atidarysite – tik atrakinkite telefoną.
