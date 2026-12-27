@@ -35,7 +35,7 @@
 #   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "05c0ccda3f39", practice: "12010a70fe91"}
+translatedFrom: {lang: lt, source: "661d46387ced", practice: "12010a70fe91"}
 order: 13
 group: ai
 title: How far you can trust AI

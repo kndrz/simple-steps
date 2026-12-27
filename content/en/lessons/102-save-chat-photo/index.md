@@ -10,7 +10,7 @@ status: published
 order: 341
 group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "75b134022df9", practice: "f59578dd25a6"}
+translatedFrom: {lang: lt, source: "bd2bf79ae4e2", practice: "1c3b7e3c0c69"}
 unverified: "Nobody has checked each chat app's save signs on a real phone"
 title: Save a photo from a chat
 summary: A family photo in a chat soon scrolls out of sight. Save it, and it stays in your phone's gallery.

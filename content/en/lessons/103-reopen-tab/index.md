@@ -22,7 +22,7 @@
 # Drawings without words, shared by all languages (media/shared/browser/).
 id: 103-reopen-tab
 status: published
-translatedFrom: {lang: lt, source: "a934fcaeb12a", practice: "be03fc91fbff"}
+translatedFrom: {lang: lt, source: "667b1c730af0", practice: "881df4be5198"}
 order: 328
 group: internet
 reviewed: 2026-12-26

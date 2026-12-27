@@ -12,7 +12,7 @@ group: services
 reviewed: 2026-12-26
 unverified: "The words come from the health app's user guide; nobody saw the screens after sign-in"
 countryChecked: [short 1, short 2, short 3, step 1 tip, step 2 tip, step 3 tip, step 4 tip]
-translatedFrom: {lang: lt, source: "32e6e91a8905", practice: "001c0a1d4db1"}
+translatedFrom: {lang: lt, source: "73f72b6b8632", practice: "6de2667f60e7"}
 title: See your e-prescriptions
 summary: Which prescriptions are still valid, and until when? The health app shows it once you sign in.
 minutes: 4

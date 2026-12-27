@@ -4,7 +4,7 @@ status: published
 order: 355
 group: life
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "69d07ec36cdd", practice: "ab3aa5b244fa"}
+translatedFrom: {lang: lt, source: "fe9420fc2c5f", practice: "bb476b7224a3"}
 unverified: "Samsung Notes is only described; the Google Keep words need checking on a real screen"
 title: A shopping list on your phone
 summary: Left the paper list on the table again? Write your shopping on your phone and tick off what you've bought in the shop.

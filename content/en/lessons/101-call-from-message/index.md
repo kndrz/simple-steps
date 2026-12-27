@@ -13,7 +13,7 @@ order: 340
 group: talk
 reviewed: 2026-12-26
 unverified: "Nobody has checked on a real phone whether Samsung and other Android phones show a menu before the dialler"
-translatedFrom: {lang: lt, source: "3cd52ab99e5d", practice: "5d87a608a711"}
+translatedFrom: {lang: lt, source: "a0caf95620e4", practice: "c72e95cd73b3"}
 title: Call a number from a message
 summary: No need to copy a number from a message or a website. Press it, the phone types it in for you, and you only have to call.
 minutes: 2
