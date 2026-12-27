@@ -62,7 +62,7 @@ steps:
     kind: do
     only: [windows, chromebook]
     away: true
-    text: Atidarykite sąskaitą, bilietą ar laišką, kurį reikia atsispausdinti. Paspauskite tuos pačius klavišus – **Ctrl** (1) ir **P** (2).
+    text: Atidarykite sąskaitą, bilietą ar laišką, kurį reikia atsispausdinti. Laikydami nuspaustą **Ctrl** (1), paspauskite **P** (2).
     image:
       src: media/shared/print/keys-ctrl-p.svg
       alt: 'Klaviatūra. 1 – apatinės eilės kairėje apibrėžtas klavišas Ctrl. 2 – raidžių eilėje apibrėžta raidė P.'
@@ -72,7 +72,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Atidarykite sąskaitą, bilietą ar laišką, kurį reikia atsispausdinti. Paspauskite tuos pačius klavišus – **Command** (1) ir **P** (2).
+    text: Atidarykite sąskaitą, bilietą ar laišką, kurį reikia atsispausdinti. Laikydami nuspaustą **Command** (1), paspauskite **P** (2).
     image:
       src: media/shared/print/keys-cmd-p.svg
       alt: 'Klaviatūra. 1 – kairėje nuo tarpo klavišo apibrėžtas klavišas Command. 2 – raidžių eilėje apibrėžta raidė P.'

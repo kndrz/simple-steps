@@ -23,8 +23,8 @@ check:
     answers:
       - text: Ne, siunčiu tiesiogiai – taip, kaip prašo įstaiga.
         right: true
-        why: Tokią nuorodą galėtų atidaryti bet kas, kam ji pateks.
+        why: Tokią nuorodą galėtų atidaryti bet kas, kam ji patektų.
       - text: Taip, nuorodos niekas neatspės.
         why: Nuoroda gali būti persiųsta. Asmens dokumentų taip nesiųskite.
       - text: Taip, jei pasą įkelsiu naktį, kai niekas nežiūri.
-        why: Laikas nesvarbu. Asmens dokumentų taip nesiųskite.
+        why: Laikas nesvarbus. Asmens dokumentų taip nesiųskite.
