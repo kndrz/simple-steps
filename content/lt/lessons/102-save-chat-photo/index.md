@@ -46,4 +46,4 @@ steps:
       alt: 'Telefonas su nuotraukų tinkleliu. 1 – apibrėžta pirmoji, naujausia nuotrauka.'
     tip: Nerandate? Nuotrauka gali būti atskirame albume su pokalbių programėlės pavadinimu.
 ---
-Taip pat išsaugosite ir vaizdo įrašą.
+Taip galima išsaugoti ir vaizdo įrašą.

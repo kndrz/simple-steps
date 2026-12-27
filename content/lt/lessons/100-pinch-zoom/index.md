@@ -17,7 +17,7 @@ order: 327
 group: device
 reviewed: 2026-12-26
 title: Padidinkite nuotrauką dviem pirštais
-summary: Smulkus užrašas nuotraukoje, žemėlapyje ar puslapyje? Praskėskite du pirštus – vaizdas padidės.
+summary: Smulkus užrašas nuotraukoje, žemėlapyje ar puslapyje? Išskėskite du pirštus – vaizdas padidės.
 minutes: 2
 recipe: how-to
 level: start
@@ -25,7 +25,7 @@ teaches: [pinch-zoom]
 skills: {pinch-zoom: Padidinti vaizdą dviem pirštais}
 platforms: [android, iphone]
 short:
-  - Uždėkite du pirštus ant ekrano šalia vienas kito ir praskėskite juos – vaizdas padidės.
+  - Uždėkite du pirštus ant ekrano šalia vienas kito ir išskėskite juos – vaizdas padidės.
   - Padidintą vaizdą stumkite vienu pirštu į šonus, aukštyn ar žemyn.
   - Suglauskite pirštus – vaizdas vėl sumažės.
   - Veikia nuotraukose, žemėlapiuose ir daugelyje svetainių.
@@ -40,17 +40,17 @@ steps:
       - text: Nufotografuoti dar kartą iš arčiau
         why: Ne visada įmanoma – tvarkaraštis jau toli.
         good: false
-      - text: Praskėsti du pirštus ant nuotraukos
+      - text: Išskėsti du pirštus ant nuotraukos
         why: Tinka. Nuotrauka padidės tiek, kiek reikia.
         good: true
   - title: Padidinkite šį puslapį
     kind: do
     away: none
-    text: Uždėkite du pirštus ant šio puslapio šalia vienas kito. Praskėskite juos (1) – puslapis padidės. Suglauskite pirštus – jis vėl sumažės.
+    text: Uždėkite du pirštus ant šio puslapio šalia vienas kito. Išskėskite juos (1) – puslapis padidės. Suglauskite pirštus – jis vėl sumažės.
     image:
       src: media/shared/pinch/pinch-open.svg
       alt: 'Telefonas su puslapiu. 1 – apibrėžti du pirštai ekrano viduryje, rodyklės rodo juos tolstant vienas nuo kito.'
-    tip: Nepadidėjo? Pirštus spauskite lengvai ir judinkite lėtai, neatitraukdami nuo ekrano.
+    tip: Nepadidėjo? Pirštais lieskite ekraną lengvai ir judinkite juos lėtai, neatitraukdami nuo ekrano.
   - title: Padidinkite ir pastumkite
     kind: do
     away: none
@@ -58,14 +58,14 @@ steps:
     image:
       src: media/shared/pinch/pinch-move.svg
       alt: 'Telefonas su padidintu puslapiu. 1 – apibrėžtas vienas pirštas, aplink jį rodyklės į visas keturias puses.'
-    tip: Puslapis nejuda į šonus? Pirmiau jį padidinkite.
+    tip: Puslapis nejuda į šonus? Pirmiausia jį padidinkite.
   - title: Dabar – jūsų nuotrauka
     kind: do
     away: true
-    text: Atidarykite nuotraukų programėlę ir vieną nuotrauką. Praskėskite du pirštus (1) – nuotrauka padidės. Suglauskite juos (2) – nuotrauka vėl sumažės.
+    text: Atidarykite nuotraukų programėlę, o joje – vieną nuotrauką. Išskėskite du pirštus (1) – nuotrauka padidės. Suglauskite juos (2) – nuotrauka vėl sumažės.
     image:
       src: media/shared/pinch/pinch-photo.svg
       alt: 'Du telefonai su kalnų nuotrauka. 1 – apibrėžti du pirštai, rodyklės rodo juos tolstant. 2 – kitame ekrane nuotrauka didesnė, apibrėžti du pirštai, rodyklės rodo juos artėjant.'
-    tip: Dar paprasčiau – dukart greitai paspauskite nuotrauką. Ji padidės, o dar dukart – grįš.
+    tip: Kitas būdas – dukart greitai paspauskite nuotrauką. Ji padidės, o paspaudus dar dukart – vėl sumažės.
 ---
 Kai kurios svetainės ir programėlės didinti neleidžia. Tada padės didesnis tekstas visame telefone (27 pamoka) arba didinamasis stiklas (68 pamoka).

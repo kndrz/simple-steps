@@ -6,11 +6,11 @@ check:
       src: media/shared/pinch/pinch-map.svg
       alt: 'Telefonas su žemėlapiu, gatvių pavadinimai labai smulkūs.'
     answers:
-      - text: Praskečiu du pirštus.
+      - text: Išskečiu du pirštus.
         right: true
         why: Žemėlapis padidės, ir pavadinimai taps įskaitomi.
       - text: Užmerkiu vieną akį.
-        why: Raidės nuo to nepadidės. Praskėskite du pirštus.
+        why: Raidės nuo to nepadidės. Išskėskite du pirštus.
       - text: Ieškau popierinio žemėlapio.
         why: Nereikia. Telefono žemėlapį galima padidinti.
   - question: Padidinote nuotrauką, bet reikiama vieta liko už ekrano krašto. Ką darote?
@@ -25,9 +25,9 @@ check:
   - question: Nuotrauka padidinta per daug. Kaip grąžinti?
     answers:
       - text: Ištrinu nuotrauką.
-        why: Ne! Nuotrauka dings. Užtenka suglausti pirštus.
+        why: Taip nuotrauka dings visam laikui. Užtenka suglausti pirštus.
       - text: Suglaudžiu du pirštus.
         right: true
         why: Nuotrauka sumažės iki įprasto dydžio.
-      - text: Perkraunu telefoną.
+      - text: Paleidžiu telefoną iš naujo.
         why: Nereikia. Suglauskite pirštus.

@@ -24,8 +24,8 @@ check:
     answers:
       - text: Ne, jis dingo visam laikui.
         why: Ne. Aplankyti puslapiai lieka naršyklės istorijoje.
-      - text: Tik jei buvau jį išsaugojęs.
+      - text: Tik jei jį išsaugojau.
         why: Nebūtina. Aplankytus puslapius naršyklė prisimena pati.
       - text: Taip, naršyklės istorijoje.
         right: true
-        why: Ten – neseniai aplankyti puslapiai. „Chrome“ – trys taškai, tada „Istorija“.
+        why: Ten rasite neseniai aplankytus puslapius. Naršyklėje „Chrome“ – trys taškai, tada **Istorija**.

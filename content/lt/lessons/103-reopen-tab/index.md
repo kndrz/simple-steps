@@ -88,6 +88,6 @@ steps:
     image:
       src: media/shared/browser/reopen-own.svg
       alt: 'Naršyklės langas su trimis skirtukais. 1 – apibrėžtas paskutinis skirtukas, grįžęs į savo vietą.'
-    tip: Uždarėte kelis? Spauskite klavišus dar kartą – grįš ir prieš tai uždarytas.
+    tip: Uždarėte kelis? Paspauskite klavišus dar kartą – grįš ir anksčiau uždarytas.
 ---
-Puslapį uždarėte seniau? Jis – naršyklės istorijoje: „Chrome“ paspauskite tris taškus viršuje dešinėje, tada **Istorija** ir dar kartą **Istorija**.
+Puslapį uždarėte seniau? Jį rasite naršyklės istorijoje: naršyklėje „Chrome“ paspauskite tris taškus viršuje dešinėje, tada **Istorija** ir dar kartą **Istorija**.

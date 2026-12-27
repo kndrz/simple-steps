@@ -47,7 +47,7 @@ steps:
     image:
       src: media/shared/callnumber/call-android.svg
       alt: 'Du „Android“ telefonai. 1 – žinutėje apibrėžtas mėlynas pabrauktas numeris. 2 – skambinimo ekrane, po įrašytu numeriu, apibrėžtas žalias ragelio mygtukas.'
-    tip: Skambutis neprasideda, kol nepaspaudžiate ragelio. Pirmiau atsirado mažas meniu? Pasirinkite skambinimą.
+    tip: Skambutis neprasideda, kol nepaspaudžiate ragelio. Atsirado mažas meniu? Pasirinkite skambinimą.
   - title: Paspauskite numerį
     kind: do
     only: [iphone]
@@ -59,10 +59,10 @@ steps:
     tip: Persigalvojote? Paspauskite mygtuką po juosta arba bet kur virš jos.
   - title: Numeris nepabrauktas?
     kind: read
-    text: Kartais numeris parašytas paprastu tekstu. Paspauskite ir palaikykite ant jo. Atsiradusiame meniu pasirinkite skambinimą arba kopijavimą (1).
+    text: Kartais numeris parašytas paprastu tekstu. Palaikykite pirštą ant jo. Atsiradusiame meniu pasirinkite skambinimą arba kopijavimą (1).
     image:
       src: media/shared/callnumber/call-hold.svg
       alt: 'Telefonas su žinute, numeris parašytas juodai. 1 – po juo apibrėžtas meniu su ragelio ir kopijavimo ženklais.'
-    tip: Meniu neatsirado? Pažymėkite numerį, nukopijuokite ir įklijuokite skambinimo programėlėje.
+    tip: Meniu neatsirado? Pažymėkite numerį, nukopijuokite jį ir įklijuokite į skambinimo programėlę.
 ---
-Taip pat veikia el. laiškuose, kalendoriuje ir žemėlapiuose – kur numeris mėlynas, ten jį galima paspausti.
+Taip paskambinsite ir iš el. laiškų, kalendoriaus ar žemėlapių: jei numeris mėlynas, jį galima paspausti.

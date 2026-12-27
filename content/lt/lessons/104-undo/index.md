@@ -30,7 +30,7 @@ short:
   - Kartu paspauskite „Ctrl“ ir „Z“ – paskutinis veiksmas bus atšauktas.
   - Paspauskite dar kartą – bus atšauktas ir ankstesnis.
   - „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
-  - Veikia rašant tekstą, laiškuose, dokumentuose ir su failais.
+  - Tai veikia rašant tekstą, laiškuose, dokumentuose ir su failais.
 steps:
   - title: Kas nutiko?
     kind: read
@@ -66,7 +66,7 @@ steps:
       src: media/shared/undo/undo-keys-mac.svg
       alt: 'Klaviatūra ir teksto laukelis. 1 – apibrėžti du klavišai: su keturlapiu ženklu šalia tarpo ir su raide Z. 2 – laukelyje apibrėžtas sugrįžęs žodis.'
     tip: Neveikia? Laikykite nuspaudę „Cmd“ ir tik tada paspauskite „Z“.
-  - title: Taip pat ir su failais
+  - title: Tinka ir failams
     kind: read
     only: [windows, mac]
     text: Netyčia perkėlėte ar ištrynėte failą aplanke? Iškart kartu paspauskite tuos pačius klavišus. Failas grįš į vietą (1).

@@ -8,7 +8,7 @@ check:
       - text: Kartu paspaudžiu „Ctrl“ ir „Z“.
         right: true
         why: Pastraipa grįš. „Mac“ kompiuteryje – „Cmd“ ir „Z“.
-      - text: Uždarau dokumentą neišsaugojęs.
+      - text: Uždarau dokumentą ir neišsaugau.
         why: Taip prarasite ir tai, kas liko.
   - question: Paspaudžiate „Ctrl“, paleidžiate ir tada paspaudžiate „Z“. Nieko neįvyksta. Kodėl?
     answers:

@@ -14,7 +14,7 @@ check:
     answers:
       - text: Taip, skambutis jau vyksta.
         why: Dar ne. Skambutis prasidės tik paspaudus ragelį ar juostą.
-      - text: Ne, kol pats nepaspaudžiu skambinti.
+      - text: Ne, kol nepaspaudžiu ragelio ar juostos.
         right: true
         why: Galite patikrinti numerį ir tik tada skambinti.
       - text: Ne, numerį reikia surinkti iš naujo.
