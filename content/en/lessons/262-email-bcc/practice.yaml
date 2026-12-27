@@ -1,0 +1,33 @@
+# "Test yourself" for lesson 262 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: The head of the residents' group sends an invitation to 40 neighbours. Where do their addresses go?
+    answers:
+      - text: In the “Bcc” box.
+        right: true
+        why: The neighbours won't see each other's addresses, and replies come only to her.
+      - text: In the “To” box.
+        why: All 40 neighbours would see each other's addresses.
+      - text: In the “Cc” box.
+        why: Everyone sees “Cc” addresses, just like “To”.
+  - question: You get an email that shows 30 strangers' addresses. You want to thank the sender. What do you press?
+    image:
+      src: media/shared/bcc/many.svg
+      alt: "An open email on a phone. Under the sender's name, many recipients' addresses in several rows, and the text of the email below them."
+    answers:
+      - text: Reply.
+        right: true
+        why: Your thanks go only to the sender.
+      - text: Reply all.
+        why: All 30 people would get your thanks.
+      - text: Forward.
+        why: A forwarded email goes to someone new, not to the sender.
+  - question: You are sending new prices to clients. Can their addresses go in “Cc”?
+    answers:
+      - text: No, everyone sees “Cc” addresses.
+        right: true
+        why: “Cc” is only a copy, it hides nothing. Put them in “Bcc”.
+      - text: Yes, “Cc” addresses are hidden.
+        why: Only “Bcc” addresses are hidden. “Cc” shows like “To”.
+      - text: Yes, if there are fewer than ten.
+        why: The number doesn't matter – everyone sees “Cc” addresses.
