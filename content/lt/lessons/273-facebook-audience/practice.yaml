@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 273 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Norite parodyti sodo derlių tik draugams. Kurį ženklą pasirinksite po savo vardu?
+    answers:
+      - text: Gaublį – kad tikrai visi pamatytų.
+        why: Gaublys – visi, net nepažįstami. Draugams – du žmonės.
+      - text: Du žmones.
+        right: true
+        why: Tada įrašą matys tik jūsų draugai.
+      - text: Spyną – taip saugiausia.
+        why: Spyna – tik jūs. Draugai nieko nepamatys.
+  - question: Po jūsų vardu įraše matote gaublį. Ką tai reiškia?
+    answers:
+      - text: Įrašą mato tik mano draugai, kiti – ne.
+        why: Draugų ženklas – du žmonės. Gaublys – visi.
+      - text: Įrašą gali matyti bet kas, net ne draugai.
+        right: true
+        why: Gaublys – visi internete, net ir tie, kurie neturi „Facebook“.
+      - text: Įrašą matau tik aš ir niekas kitas.
+        why: Kai matote tik jūs, ženklas – spyna. Gaublys – visi.
+  - question: Paskelbėte įrašą su gaubliu, o norėjote tik draugams. Ką darote?
+    answers:
+      - text: Nieko – paskelbto įrašo pakeisti nebegalima.
+        why: Galima. Paspauskite tris taškus įrašo viršuje.
+      - text: Paspaudžiu tris taškus įrašo viršuje ir pakeičiu, kas jį mato.
+        right: true
+        why: Ten bus tie patys trys ženklai – pasirinkite du žmones.
+      - text: Ištrinu visą „Facebook“ paskyrą ir kuriu naują.
+        why: Nereikia – užtenka pakeisti vieno įrašo auditoriją.

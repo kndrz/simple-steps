@@ -1,0 +1,30 @@
+# Check yourself for lesson 271 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner answers in the real app.
+check:
+  - question: A colleague wants to see your holiday photos. Among them is a photo of your passport. What do you do?
+    answers:
+      - text: I hand over the phone; they may not scroll that far.
+        why: They might. Hide the passport photo first.
+      - text: First I hide the passport photo, then hand over the phone.
+        right: true
+        why: They'll see your holiday, not your passport.
+      - text: I delete all my photos so nobody sees anything.
+        why: No need; hiding that one photo is enough.
+  - question: Yesterday you hid a photo, and today you need it. Where will you find it?
+    answers:
+      - text: Nowhere; hiding a photo deletes it.
+        why: It isn't deleted. Look in Collections.
+      - text: With all the other photos, just greyed out.
+        why: It's no longer with the others. Look in Collections.
+      - text: In Collections, once I unlock the phone.
+        right: true
+        why: Hidden photos wait there and open only once the phone is unlocked.
+  - question: Who can open your hidden photos?
+    answers:
+      - text: Anyone who can unlock your phone.
+        right: true
+        why: That's why you don't tell anyone your phone's PIN.
+      - text: Anyone who picks up your phone.
+        why: No; they'd have to unlock it with your finger, face or PIN.
+      - text: Nobody, not even you.
+        why: You can; just unlock the phone.

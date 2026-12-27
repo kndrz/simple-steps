@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 272 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: 'Nežinomas numeris rašo: „Sveiki, ar čia odontologijos kabinetas? Norėčiau užsirašyti.“ Ką darote?'
+    answers:
+      - text: 'Atrašau: „Ne, jūs suklydote.“'
+        why: Būtent to sukčiai ir laukia. Neatsakykite ir užblokuokite.
+      - text: Neatsakau ir užblokuoju numerį.
+        right: true
+        why: Tikras pacientas teisingą numerį susiras pats.
+      - text: Paskambinu tuo numeriu ir paaiškinu, kad suklydo.
+        why: Taip tik patvirtinsite, kad numeris veikia. Užblokuokite.
+  - question: Prieš mėnesį „per klaidą“ parašiusi moteris su jumis kasdien maloniai susirašinėja. Dabar ji siūlo kartu investuoti. Ką darote?
+    answers:
+      - text: Investuoju nedaug – pirma pabandysiu.
+        why: Toks buvo sukčių planas nuo pirmos žinutės. Pinigų nesiųskite.
+      - text: Užblokuoju ją ir pasitariu su artimu žmogumi.
+        right: true
+        why: Teisingai – pokalbis „per klaidą“ ir prašymas investuoti yra sukčių darbas.
+      - text: Paprašau parodyti, kiek ji jau uždirbo.
+        why: Sukčiai parodys netikrą uždarbį. Užblokuokite.
+  - question: Kodėl net trumpas atsakymas „ne tas numeris“ – blogai?
+    answers:
+      - text: Sukčiai sužino, kad numeris veikia ir kad atsakote.
+        right: true
+        why: Tada jie rašys dar ir dar – iš šio ar kito numerio.
+      - text: Operatorius už atsakymą nuskaičiuos pinigų.
+        why: Ne, bet sukčiai sužinos, kad numeris veikia.
+      - text: Rašyti nepažįstamiems nemandagu.
+        why: Mandagumas čia niekuo dėtas – atsakymas parodo sukčiams, kad numeris veikia.

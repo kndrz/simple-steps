@@ -1,0 +1,30 @@
+# Check yourself for lesson 274 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:.
+check:
+  - question: AI planned the week's meals, but it put potatoes on the list, and you have a whole sack at home. What do you do?
+    answers:
+      - text: 'I write: “We have potatoes; take them off the list.”'
+        right: true
+        why: AI doesn't know what's in your home. Tell it.
+      - text: I buy another sack; the AI knows best.
+        why: AI can't see your cupboard. Cross out what you have.
+      - text: I start all over again in a new chat.
+        why: No need; just write what to take off.
+  - question: Your daughter is allergic to nuts. What do you do with the AI's menu?
+    answers:
+      - text: Nothing; AI knows what suits whom.
+        why: AI doesn't know about the allergy until you tell it. And check the ingredients yourself.
+      - text: I mention the allergy in my request and check labels when I shop.
+        right: true
+        why: AI can make mistakes, so read the label in the shop yourself.
+      - text: I give up on the menu; AI can't help with allergies.
+        why: It can, if you tell it about the allergy. Still check the ingredients.
+  - question: The list is long and jumbled. How can you save time in the shop?
+    answers:
+      - text: I ask the AI to group the list by the shop's aisles.
+        right: true
+        why: Then you'll pick up vegetables, dairy and meat one after another.
+      - text: I copy the list out by hand in alphabetical order.
+        why: No need; ask the AI to group it by aisles.
+      - text: I take whatever I see and read the list at home.
+        why: That way it's easy to forget something. Ask the AI to group it by aisles.

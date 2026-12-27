@@ -1,0 +1,30 @@
+# Check yourself for lesson 272 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:.
+check:
+  - question: 'An unknown number writes: “Hello, is this the dentist''s? I''d like to book an appointment.” What do you do?'
+    answers:
+      - text: 'I reply: “No, you''ve got the wrong number.”'
+        why: That's exactly what scammers wait for. Don't reply, and block the number.
+      - text: I don't reply, and I block the number.
+        right: true
+        why: A real patient will find the right number themselves.
+      - text: I call that number and explain the mistake.
+        why: That only confirms your number works. Block it.
+  - question: A month ago a woman texted you “by mistake”, and you've chatted pleasantly every day since. Now she suggests investing together. What do you do?
+    answers:
+      - text: I invest a little to try it first.
+        why: That was the scammers' plan from the first message. Don't send money.
+      - text: I block her and talk it over with someone close.
+        right: true
+        why: Right; a chat “by mistake” and a request to invest are a scammer's work.
+      - text: I ask her to show how much she's earned.
+        why: Scammers will show fake earnings. Block her.
+  - question: Why is even a short reply like “wrong number” a bad idea?
+    answers:
+      - text: Scammers learn that the number works and that you reply.
+        right: true
+        why: Then they'll write again and again, from this number or another.
+      - text: Your phone company will charge you for replying.
+        why: No, but scammers will learn that the number works.
+      - text: Writing to strangers is rude.
+        why: Manners don't come into it; a reply shows scammers the number works.
