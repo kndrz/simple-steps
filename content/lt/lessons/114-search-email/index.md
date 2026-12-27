@@ -75,15 +75,15 @@ steps:
     image:
       src: media/shared/email/email-search-phone.svg
       alt: 'Du telefonai. Kairėje el. laiškų sąrašas, 1 – viršuje apibrėžtas paieškos laukelis. Dešinėje atsidariusi klaviatūra, 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas su didinamuoju stiklu.'
-    tip: Nerado? Pabandykite žodį iš laiško temos. Vis tiek nėra? Įprasta paieška nežiūri į šlamšto aplanką ir šiukšliadėžę – pažiūrėkite ir ten.
+    tip: Nerado? Pabandykite žodį iš laiško temos. Vis tiek nėra? Įprasta paieška neieško šlamšto aplanke ir šiukšliadėžėje – pažiūrėkite ir ten.
   - title: Dabar – tikras laiškas
     kind: do
     only: [windows, mac, chromebook]
     sensitive: true
-    text: 'Grįžkite į „Gmail“ skirtuką lango viršuje. Kokio laiško ieškote? Paieškos laukelyje (1) vietoj „Google“ įrašykite, kas jį atsiuntė: įmonės, įstaigos ar žmogaus vardą. Paspauskite Enter.'
+    text: 'Lango viršuje vėl atidarykite „Gmail“ skirtuką. Kokio laiško ieškote? Paieškos laukelyje (1) vietoj „Google“ įrašykite, kas jį atsiuntė: įmonės, įstaigos ar žmogaus vardą. Paspauskite Enter.'
     image:
       src: media/shared/email/email-search-computer.svg
       alt: 'El. paštas kompiuterio naršyklėje. 1 – po adreso eilute apibrėžtas ilgas paieškos laukelis su didinamuoju stiklu.'
-    tip: Nerado? Pabandykite žodį iš laiško temos. Vis tiek nėra? Įprasta paieška nežiūri į šlamšto aplanką ir šiukšliadėžę – pažiūrėkite ir ten.
+    tip: Nerado? Pabandykite žodį iš laiško temos. Vis tiek nėra? Įprasta paieška neieško šlamšto aplanke ir šiukšliadėžėje – pažiūrėkite ir ten.
 ---
-Laiško neranda? Įprasta paieška nežiūri į šlamšto aplanką ir šiukšliadėžę – pažiūrėkite ir ten. Kitas el. paštas? Paieškos laukelis beveik visada būna viršuje – ieškokite didinamojo stiklo.
+Laiško neranda? Įprasta paieška neieško šlamšto aplanke ir šiukšliadėžėje – pažiūrėkite ir ten. Kitas el. paštas? Paieškos laukelis beveik visada būna viršuje – ieškokite didinamojo stiklo ženklo.

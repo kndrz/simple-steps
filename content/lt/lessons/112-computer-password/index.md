@@ -32,15 +32,15 @@ teaches: [computer-password]
 skills: {computer-password: Įjungti kompiuterio slaptažodį}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – nustatymuose atidarykite **Paskyros** › **Prisijungimo parinktys** ir nustatykite PIN kodą.
-  - „Mac“ – nustatymuose (**System Settings**) atidarykite užrakinimo ekraną (**Lock Screen**) ir pasirinkite iškart (**Immediately**).
-  - „Chromebook“ – nustatymuose atidarykite **Privatumas ir sauga** › **Užrakinimo ekranas ir prisijungimas** ir įjunkite užraktą.
+  - „Windows“ kompiuteryje nustatymuose atidarykite **Paskyros** › **Prisijungimo parinktys** ir nustatykite PIN kodą.
+  - „Mac“ kompiuteryje nustatymuose (**System Settings**) atidarykite užrakinimo ekraną (**Lock Screen**) ir pasirinkite iškart (**Immediately**).
+  - „Chromebook“ kompiuteryje nustatymuose atidarykite **Privatumas ir sauga** › **Užrakinimo ekranas ir prisijungimas** ir įjunkite užraktą.
   - Paskui kompiuteris kiekvieną kartą paprašys PIN kodo ar slaptažodžio.
 steps:
   - title: Ar jūsų kompiuteris prašo slaptažodžio?
     kind: read
     text: |
-      Atidarote nešiojamąjį kompiuterį – ir iškart matote savo laiškus. Lygiai taip juos pamatytų ir kitas.
+      Atidarote nešiojamąjį kompiuterį – ir iškart matote savo laiškus. Lygiai taip juos pamatytų ir bet kas kitas.
     compare:
       - text: Palikti be slaptažodžio
         why: Kas atidarys kompiuterį, tas matys viską.
@@ -55,14 +55,14 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Kartu paspauskite „Windows“ klavišą ir I. Kairėje pasirinkite **Paskyros**, tada **Prisijungimo parinktys**. Paspauskite **PIN (Windows Hello)** ir nustatymo mygtuką (1). Du kartus įrašykite naują PIN kodą (2).
+    text: Kartu paspauskite „Windows“ klavišą ir I. Kairėje pasirinkite **Paskyros**, tada **Prisijungimo parinktys**. Paspauskite **PIN (Windows Hello)**, tada nustatymo mygtuką (1). Du kartus įrašykite naują PIN kodą (2).
     image:
       src: media/shared/signin/signin-windows.svg
       alt: 'Nustatymų langas, kairėje pažymėta eilutė su žmogaus ženklu. 1 – apibrėžtas mygtukas eilutėje su spynos ženklu. 2 – apibrėžti keturi PIN kodo langeliai.'
       marked: [PIN (Windows Hello)]
       unmarked: {Paskyros: earlier, Prisijungimo parinktys: earlier}
-    tip: Kompiuteris pirma paprašys dabartinio slaptažodžio? Įrašykite jį – tai jūsų paskyros slaptažodis (tinka ir „Microsoft“ paskyros slaptažodis). „Windows“ sako, kad pirma reikia slaptažodžio? Tame pačiame puslapyje, eilutėje apie slaptažodį, jį pridėkite ir grįžkite prie PIN kodo.
-  - title: Prašykite slaptažodžio iškart
+    tip: Kompiuteris pirma paprašys dabartinio slaptažodžio? Įrašykite jį – tai jūsų paskyros slaptažodis (tinka ir „Microsoft“ paskyros slaptažodis). „Windows“ rašo, kad pirma reikia slaptažodžio? Tame pačiame puslapyje, eilutėje apie slaptažodį, jį pridėkite ir grįžkite prie PIN kodo.
+  - title: Kad slaptažodžio prašytų iškart
     kind: do
     only: [mac]
     away: true
@@ -77,12 +77,12 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Spustelėkite laiką, tada krumpliaratį. Kairėje – **Privatumas ir sauga**, tada **Užrakinimo ekranas ir prisijungimas**; įrašykite slaptažodį. Įjunkite **Užrakinti, kai įjungta miego būsena arba uždarytas dangtelis** (1). Pasirinkite **PIN kodas arba slaptažodis** (2).
+    text: Spustelėkite laiką, tada krumpliaratį. Kairėje pasirinkite **Privatumas ir sauga**, tada **Užrakinimo ekranas ir prisijungimas**; įrašykite slaptažodį. Įjunkite **Užrakinti, kai įjungta miego būsena arba uždarytas dangtelis** (1). Pasirinkite **PIN kodas arba slaptažodis** (2).
     image:
       src: media/shared/signin/signin-chromebook.svg
       alt: 'Nustatymų langas, kairėje pažymėta eilutė su skydo ženklu. 1 – apibrėžtas jungiklis. 2 – apibrėžta viena iš dviejų parinkčių.'
       marked: ["Užrakinti, kai įjungta miego būsena arba uždarytas dangtelis", PIN kodas arba slaptažodis]
       unmarked: {Privatumas ir sauga: earlier, Užrakinimo ekranas ir prisijungimas: earlier}
-    tip: Slaptažodis čia – jūsų „Google“ paskyros. Paskui paspauskite PIN kodo nustatymo mygtuką; PIN kodas turi bent 6 skaitmenis.
+    tip: Čia reikia „Google“ paskyros slaptažodžio. Paskui paspauskite PIN kodo nustatymo mygtuką; PIN kode turi būti bent 6 skaitmenys.
 ---
 Kokį slaptažodį ar PIN kodą sugalvoti, rodo 3 pamoka. Kaip kompiuterį užrakinti, kai atsitraukiate, – 111 pamoka.

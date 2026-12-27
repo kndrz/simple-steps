@@ -10,14 +10,14 @@ check:
         why: Ne. Ten ieškotumėte internete, ne savo laiškuose.
       - text: Pašto paieškos laukelyje.
         right: true
-        why: Taip. Jis po adreso eilute ir ieško tik jūsų laiškuose.
+        why: Taip. Jis yra po adreso eilute ir ieško tik tarp jūsų laiškų.
       - text: Naujo laiško lange.
         why: Ne. Ten rašomas naujas laiškas, o ne ieškoma.
   - question: Užsisakėte prekę internetu, bet parduotuvės patvirtinimo paieška neranda. Ką darote?
     answers:
       - text: Pažiūriu šlamšto aplanke.
         right: true
-        why: Taip. Įprasta paieška į šlamštą nežiūri, o tokie laiškai ten kartais patenka.
+        why: Taip. Įprasta paieška neieško šlamšto aplanke, o tokie laiškai ten kartais patenka.
       - text: Laukiu rytojaus ir ieškau vėl.
         why: Nebūtina. Laiškas jau gali būti šlamšto aplanke – pažiūrėkite ten.
       - text: Užsakau dar kartą.

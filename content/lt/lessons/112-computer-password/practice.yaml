@@ -12,11 +12,11 @@ check:
         why: Nereikia. Tada kompiuterį atidarys bet kas.
   - question: Kokį PIN kodą rinktis?
     answers:
-      - text: Kurį sunku atspėti.
+      - text: Tokį, kurį sunku atspėti.
         right: true
         why: Gimimo metai ar 1234 – pirmi, kuriuos kas nors bandys.
       - text: 1234 – kad nepamirščiau.
-        why: Jį bando pirmą. Pasirinkite kitokį.
+        why: Jį bando pirmiausia. Pasirinkite kitokį.
       - text: Savo gimimo metus.
         why: Juos lengva sužinoti. Pasirinkite kitokį.
   - question: Įjungėte slaptažodį. Kada kompiuteris jo paprašys?
