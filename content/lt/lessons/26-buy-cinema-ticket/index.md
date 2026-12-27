@@ -131,7 +131,7 @@ steps:
     warning: Puslapio su kortelės numeriu ar banko kodais DI nesiųskite. Ten klauskite žodžiais.
     tip: Pirkti šiandien nebūtina. Nusipirkote? Bilietas ateina el. paštu, kine parodykite jį telefone. Laiško nėra? Pažiūrėkite aplanke „Šlamštas“.
 ---
-Taip pat perkami koncerto, teatro ir autobuso bilietai.
+Taip pat galite pirkti koncerto, teatro ir autobuso bilietus.
 
 Paveikslėliuose – bendri piešiniai be užrašų. Tikra svetainė atrodys kiek kitaip, o eiga bus panaši.
 
