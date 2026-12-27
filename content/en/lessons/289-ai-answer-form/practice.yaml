@@ -1,0 +1,33 @@
+# Check yourself for lesson 289 (docs/LESSONS.md): each question gives a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: AI gave you a long text, but you only need the gist. What do you write?
+    image:
+      src: media/shared/aianswer/short.svg
+      alt: 'On the left, a big speech bubble with many lines of text. An arrow points right to a small bubble with three lines and a green tick.'
+    answers:
+      - text: “Shorter – in three sentences.”
+        right: true
+        why: You've said how long the answer should be, and AI will shorten it.
+      - text: I ask the same question again.
+        why: The answer may be long again. Say what you want.
+      - text: I close it – AI isn't for me.
+        why: One request is enough to change the answer.
+  - question: You want instructions that are easy to follow while you work. What do you ask for?
+    answers:
+      - text: “Answer in numbered steps.”
+        right: true
+        why: Steps are easy to follow one at a time without losing your place.
+      - text: “Write it in as much detail as you can.”
+        why: You'll get a long text. Steps are easier to follow.
+      - text: “Write it nicely.”
+        why: AI won't know exactly what you need. Say the form – in steps.
+  - question: The answer is full of technical words you don't understand. What do you do?
+    answers:
+      - text: 'I write: “No jargon, please.”'
+        right: true
+        why: AI will rewrite it so you understand.
+      - text: I look up every word in an online dictionary.
+        why: You can, but it takes ages. Ask AI to say it more simply.
+      - text: Nothing – I'll more or less understand.
+        why: When you're doing something important, “more or less” may not be enough. Ask for simpler words.
