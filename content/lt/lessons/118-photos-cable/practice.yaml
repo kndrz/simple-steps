@@ -6,7 +6,7 @@ check:
       - text: Pabandau kitą laidą.
         right: true
         why: Kai kurie laidai tik krauna. Su kitu telefonas paklaus, ką leisti.
-      - text: Perkraunu kompiuterį kelis kartus iš eilės.
+      - text: Kelis kartus iš eilės paleidžiu kompiuterį iš naujo.
         why: Retai padeda. Pirmiausia pabandykite kitą laidą.
       - text: Nusprendžiu, kad šis telefonas to nemoka.
         why: Moka. Dažniausiai kaltas laidas.
@@ -16,7 +16,7 @@ check:
         right: true
         why: Savo kompiuteriu galite pasitikėti. Tada įrašykite kodą.
       - text: Paspaudžiu nepasitikėti, kad būtų saugiau.
-        why: Tada kompiuteris nuotraukų nematys. Savam kompiuteriui galima pasitikėti.
+        why: Tada kompiuteris nuotraukų nematys. Savu kompiuteriu galima pasitikėti.
       - text: Atjungiu laidą ir viską pradedu iš naujo.
         why: Klausimas atsiras vėl. Paspauskite pasitikėti.
   - question: Nuotraukos nukopijuotos į kompiuterį. Kas liko telefone?

@@ -27,15 +27,15 @@ skills: {force-quit: Uždaryti užstrigusią programą}
 platforms: [windows, mac, chromebook]
 short:
   - Pirma palaukite minutę – kartais programa tik užsigalvoja.
-  - „Windows“ – kartu paspauskite Ctrl, Shift ir Esc.
-  - „Mac“ – kartu paspauskite Option, Command ir Esc.
-  - „Chromebook“ – kartu paspauskite paieškos klavišą ir Esc.
+  - „Windows“ kompiuteryje kartu paspauskite Ctrl, Shift ir Esc.
+  - „Mac“ kompiuteryje kartu paspauskite Option, Command ir Esc.
+  - „Chromebook“ kompiuteryje kartu paspauskite paieškos klavišą ir Esc.
   - Pasirinkite užstrigusią programą ir ją uždarykite. Kitos programos liks.
 steps:
   - title: Langas nebereaguoja
     kind: read
     text: |
-      Rašote laišką, ir staiga programa sustingo – nei rašo, nei užsidaro.
+      Rašote laišką, ir staiga programa sustingsta – neberašo ir neužsidaro.
     compare:
       - text: Išjungti kompiuterį mygtuku
         why: Dings ir kitų atidarytų programų neišsaugotas darbas.
@@ -50,11 +50,11 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Kartu paspauskite Ctrl, Shift ir Esc (1) – atsidarys užduočių tvarkytuvas. Kai programa užstrigs, dešiniuoju pelės mygtuku paspausite ją sąraše (2) ir pasirinksite užduoties baigimą (3). Dabar nieko nebaikite – tik uždarykite užduočių tvarkytuvą.
+    text: Kartu paspauskite Ctrl, Shift ir Esc (1) – atsidarys užduočių tvarkytuvas. Kai programa užstrigs, dešiniuoju pelės mygtuku spustelėsite ją sąraše (2) ir pasirinksite užduoties baigimą (3). Dabar nieko nebaikite – tik uždarykite užduočių tvarkytuvą.
     image:
       src: media/shared/frozen/frozen-windows.svg
       alt: 'Klaviatūra ir programų sąrašas. 1 – apibrėžti trys klavišai: viršuje kairėje, apačioje kairėje ir virš jo. 2 – sąraše apibrėžta pažymėta eilutė. 3 – šalia esančiame meniu apibrėžta trečioji eilutė.'
-    tip: Programa užstrigo visai ir neišsaugojo laiško? Tos programos neišsaugotas darbas dings – kitų ne.
+    tip: Uždarius programą, dings tik jos neišsaugotas darbas – kitų programų darbas liks.
   - title: Atidarykite programų sąrašą
     kind: do
     only: [mac]
@@ -64,7 +64,7 @@ steps:
       src: media/shared/frozen/frozen-mac.svg
       alt: 'Klaviatūra ir programų sąrašo langas. 1 – apibrėžti trys klavišai: viršuje kairėje ir du apačioje kairėje. 2 – sąraše apibrėžta pažymėta eilutė. 3 – apačioje dešinėje apibrėžtas mygtukas.'
       marked: [Force Quit]
-    tip: Užstrigusi programa sąraše dažnai pažymėta užrašu, kad neatsako.
+    tip: Prie užstrigusios programos sąraše dažnai parašyta, kad ji neatsako.
   - title: Atidarykite programų sąrašą
     kind: do
     only: [chromebook]
@@ -75,4 +75,4 @@ steps:
       alt: 'Klaviatūra ir programų sąrašo langas. 1 – apibrėžti du klavišai: viršuje kairėje ir paieškos klavišas kairėje. 2 – sąraše apibrėžta pažymėta eilutė. 3 – apačioje dešinėje apibrėžtas mygtukas.'
     tip: Paieškos klavišas – ten, kur kitose klaviatūrose didžiųjų raidžių klavišas.
 ---
-Programa stringa vis dažniau? Perkraukite kompiuterį – išsaugoję darbą. Telefonas užstrigo? Žr. 56 pamoką.
+Programa stringa vis dažniau? Išsaugokite darbą ir paleiskite kompiuterį iš naujo. Telefonas užstrigo? Žiūrėkite 56 pamoką.
