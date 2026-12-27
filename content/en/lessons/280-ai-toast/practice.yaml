@@ -1,0 +1,33 @@
+# "Test yourself" for lesson 280 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: AI wrote a toast, but it sounds like a greeting card. What do you do?
+    image:
+      src: media/shared/toast/glasses.svg
+      alt: 'Two glasses clinking over a table; above them, a speech bubble with lines.'
+    answers:
+      - text: I ask for it simpler and add a memory.
+        right: true
+        why: A real detail makes the toast yours, and simple words sound sincere.
+      - text: I read it out just as it's written.
+        why: The guests will hear general phrases that fit anyone.
+      - text: I ask for it longer and grander.
+        why: A long, grand toast sounds even more like a greeting card.
+  - question: What does AI need so that the toast is about that person, not just anyone?
+    answers:
+      - text: A few facts and one memory.
+        right: true
+        why: From them, AI writes a text that fits only that person.
+      - text: Just the name of the occasion.
+        why: From one word, you get a toast that fits anyone.
+      - text: The person's ID number and address.
+        why: AI doesn't need details like that – don't write them anywhere.
+  - question: AI put a story into the toast that never happened. What do you do?
+    answers:
+      - text: I delete it – I'll say only what really happened.
+        right: true
+        why: AI sometimes makes things up. The people at the table know what really happened.
+      - text: I leave it in – nobody will know.
+        why: The person you're talking about will know. A made-up story spoils the toast.
+      - text: I ask AI to make up more.
+        why: The toast should be about a real person. Choose real memories.
