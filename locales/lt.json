@@ -554,6 +554,7 @@
     "exportAbout": "Viskas, ką ši svetainė apie jus saugo. 0 žingsnis: pasiekėte pamokos pabaigą. Kiti žingsniai: užduotys, kurias pažymėjote paspaudę „Toliau“ (žyma „undone“ reiškia, kad pažymėjimą vėliau nuėmėte).",
     "deleteDevice": "Ištrinti mano pažangą šiame įrenginyje",
     "deleteDeviceAsk": "Ar tikrai? Šiame įrenginyje atlikti žingsniai dings.",
+    "deleteDeviceAskWho": "Ar tikrai? Šiame įrenginyje dings šio žmogaus pažanga: {name}.",
     "deleteDeviceYes": "Taip, ištrinti",
     "cancel": "Ne, palikti",
     "deletedDevice": "Atlikta. Jūsų pažanga šiame įrenginyje ištrinta.",

@@ -554,6 +554,7 @@
     "exportAbout": "Everything this website stores about you. Step 0: you reached the end of the lesson. Other steps: tasks you ticked by pressing “Continue” (“undone”: you took the tick away later).",
     "deleteDevice": "Delete my progress on this device",
     "deleteDeviceAsk": "Are you sure? The steps you finished on this device will be gone.",
+    "deleteDeviceAskWho": "Are you sure? This learner's progress on this device will be gone: {name}.",
     "deleteDeviceYes": "Yes, delete it",
     "cancel": "No, keep it",
     "deletedDevice": "Done. Your progress on this device is deleted.",

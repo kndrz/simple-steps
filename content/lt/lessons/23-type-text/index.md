@@ -45,9 +45,9 @@ explain:
     - Mirksintis brūkšnelis – rašiklio galiukas. Raidės atsiranda ten.
     - Klaidingą žodį ištrinate ir parašote iš naujo. Visa kita lieka, kaip buvo.
 steps:
-  - title: Pasipraktikuokite pavyzdinėje žinučių programėlėje
+  - title: Pasipraktikuokite žinučių programėlėje
     kind: do
-    text: Išbandykite iš karto, pavyzdinėje žinučių programėlėje.
+    text: Atsakykite Anai, ištaisykite klaidą ir nusiųskite. Programėlė čia tik pavyzdys – žinutė niekam nenueis.
   - title: Klaida ir pataisymas
     kind: read
     text: Klaidą taisote ten, kur ji yra. Pataisomas vienas žodis, visa kita lieka.

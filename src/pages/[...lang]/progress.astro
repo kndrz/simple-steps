@@ -155,7 +155,7 @@ const lists = [
       <p class="status" role="status" data-status hidden></p>
     </section>
   </div>
-  <PageData id="page-strings" data={stringsFor(lang, ['progress', 'save'])} />
+  <PageData id="page-strings" data={stringsFor(lang, ['progress', 'save', 'who'])} />
 </Base>
 <script>
   import { clientSettings, deleteProgress, onProgressChange, progressStore, syncAdapter } from '../../lib/progress';
@@ -166,6 +166,7 @@ const lists = [
   import { exportMyData } from '../../lib/client/data';
   import { showLookBacks } from '../../scripts/look-back';
   import { comeBackKey } from '../../scripts/come-back';
+  import { nameOf, pictureOf } from '../../scripts/learner';
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const s = pageData<Record<string, any>>('page-strings');
@@ -278,7 +279,19 @@ const lists = [
 
   // The learner's progress, word code and login key on this device (src/lib/progress › deleteProgress),
   // and "Got it" on the come-back card, so the lessons start as on a new device.
-  confirmButton($('[data-confirm-root="device"]'), () => {
+  // Several learners on this device: the question names whose progress goes (a tab may work for
+  // another learner than the one picked last).
+  const deleteRoot = $('[data-confirm-root="device"]');
+  const question = $('[data-confirm] p', deleteRoot);
+  $('[data-ask]', deleteRoot).addEventListener('click', () => {
+    const store = progressStore();
+    const who = store.activeProfile();
+    question.textContent =
+      store.listProfiles().length > 1
+        ? fmt(s.progress.deleteDeviceAskWho, { name: nameOf(who) ?? s.who.pictures?.[pictureOf(who)] ?? s.who.unnamed })
+        : s.progress.deleteDeviceAsk;
+  });
+  confirmButton(deleteRoot, () => {
     const wasLoggedIn = deleteProgress();
     try {
       localStorage.removeItem(comeBackKey());
