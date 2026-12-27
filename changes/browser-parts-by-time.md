@@ -1,0 +1,3 @@
+section: Changed
+
+**The browser tests are cut into parts of about the same time, not the same count.** Each browser job of CI runs one part (`npm run a11y:part`, `scripts/browser-part.ts`): every test weighs what it took when last measured (`tests/config/browser-times.json`), and the parts get about the same seconds. Cut by count, the few dozen tests that walk every lesson stood together: main's parts took 11 to 39 minutes, and a lesson's pull request ran past the 40-minute cap. main runs eight parts, a lesson's pull request four. Forks: nothing to do; after adding many lessons, or a test that walks them all, measure again (`npm run a11y:part -- --help`).

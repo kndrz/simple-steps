@@ -33,6 +33,7 @@
     "lesson:sheet": "node scripts/lesson-sheet.mjs",
     "marks": "node scripts/picture-marks.mjs",
     "a11y": "playwright test --config tests/config/playwright.config.ts",
+    "a11y:part": "node scripts/browser-part.ts",
     "fork-test": "node scripts/fork-test.mjs",
     "build:server": "node scripts/build-server.mjs",
     "sync-e2e": "node scripts/sync-e2e.mjs",
