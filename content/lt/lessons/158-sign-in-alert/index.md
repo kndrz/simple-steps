@@ -14,7 +14,7 @@ group: safe
 reviewed: 2026-12-26
 unverified: "Eiga paimta iš „Google“ pagalbos anglų kalba; lietuviškų užrašų tikrame ekrane niekas nematė"
 title: Laiškas apie naują prisijungimą? Patikrinkite
-summary: „Prisijungta naujame įrenginyje“ – tai jūs ar kažkas kitas? Patikrinkite paskyroje, ne per laiško nuorodą.
+summary: „Prisijungta naujame įrenginyje“ – tai jūs ar kas nors kitas? Patikrinkite paskyroje, ne per laiško nuorodą.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -27,12 +27,12 @@ short:
   - Laiško nuorodos nespauskite – laiškas gali būti netikras.
   - Patys atidarykite „Google“ paskyros saugos įvykius ir paspauskite naujausią.
   - Tai buvote jūs? Patvirtinkite. Ne jūs? Apsaugokite paskyrą ir pakeiskite slaptažodį.
-  - Prisijungėte naujame telefone ar kompiuteryje? Tada toks laiškas – normalu.
+  - Prisijungėte naujame telefone ar kompiuteryje? Tada tokį laišką gauti normalu.
 steps:
   - title: Laiškas gali būti netikras
     kind: read
     text: |
-      Sukčiai siunčia laiškus, kurie atrodo kaip „Google“ ar banko įspėjimai. Todėl tikrinkite ne per laišką, o patys.
+      Sukčiai siunčia laiškus, kurie atrodo kaip „Google“ ar banko įspėjimai. Todėl tikrinkite ne per laišką, o patys atsidarę paskyrą.
     compare:
       - text: Paspausti laiško mygtuką „Patikrinti“
         why: Rizikinga. Mygtukas gali vesti į netikrą puslapį, kuris pavogs slaptažodį.
@@ -46,21 +46,21 @@ steps:
     open: {url: https://myaccount.google.com/notifications, name: Google}
     text: |
       Mygtukas žemiau atidaro jūsų paskyros saugos įvykius. Paspauskite naujausią su įspėjimo ženklu (1).
-    there: Tai jūs – pilkas mygtukas. Ne jūs – mėlynas (2), tada iš karto pakeiskite slaptažodį.
+    there: Tai jūs? Spauskite pilką mygtuką. Ne jūs? Mėlyną (2), tada iškart pakeiskite slaptažodį.
     image:
       src: media/shared/alerts/alert-check.svg
       alt: 'Du telefonai su paskyros puslapiu. 1 – sąraše apibrėžta eilutė su įspėjimo trikampiu. 2 – įvykio puslapyje apibrėžti du mygtukai, pilkas ir mėlynas.'
-    tip: „Android“ telefonas gali paklausti pats – „Ar ką tik prisijungėte?“. Atsakykite ten pat. Laiško apie prisijungimą paskyroje nėra? Vadinasi, laiškas netikras – ištrinkite jį.
+    tip: „Android“ telefonas gali paklausti pats – „Ar ką tik prisijungėte?“ Atsakykite ten pat. Prisijungimo, apie kurį rašoma laiške, paskyroje nėra? Vadinasi, laiškas netikras – ištrinkite jį.
   - title: Patikrinkite paskyroje
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://myaccount.google.com/notifications, name: Google}
     text: |
       Mygtukas žemiau atidaro jūsų paskyros saugos įvykius. Paspauskite naujausią su įspėjimo ženklu (1).
-    there: Tai jūs – pilkas mygtukas. Ne jūs – mėlynas (2), tada iš karto pakeiskite slaptažodį.
+    there: Tai jūs? Spauskite pilką mygtuką. Ne jūs? Mėlyną (2), tada iškart pakeiskite slaptažodį.
     image:
       src: media/shared/alerts/alert-check-computer.svg
       alt: 'Du naršyklės langai su paskyros puslapiu. 1 – sąraše apibrėžta eilutė su įspėjimo trikampiu. 2 – įvykio puslapyje apibrėžti du mygtukai, pilkas ir mėlynas.'
-    tip: Laiško apie prisijungimą paskyroje nėra? Vadinasi, laiškas netikras – ištrinkite jį. Jei turite „Android“ telefoną, jis gali paklausti pats – „Ar ką tik prisijungėte?“. Atsakykite ten pat.
+    tip: Prisijungimo, apie kurį rašoma laiške, paskyroje nėra? Vadinasi, laiškas netikras – ištrinkite jį. Jei turite „Android“ telefoną, jis gali paklausti pats – „Ar ką tik prisijungėte?“ Atsakykite ten pat.
 ---
-Naują slaptažodį sukurkite, kaip pamokoje „Saugūs slaptažodžiai“. Įjunkite ir antrą žingsnį, kaip pamokoje „Apsaugokite el. paštą telefonu“.
+Naują slaptažodį sukurkite taip, kaip rodo pamoka „Saugūs slaptažodžiai“. Įjunkite ir patvirtinimą dviem veiksmais, kaip rodo pamoka „Apsaugokite el. paštą telefonu“.

@@ -18,7 +18,7 @@ order: 113
 group: device
 reviewed: 2026-12-25
 title: Įrašykite vizitą į telefono kalendorių
-summary: Vizitas pas gydytoją ar meistro atvykimas? Įrašykite jį į kalendorių, ir telefonas primins iš anksto.
+summary: Laukia vizitas pas gydytoją ar turi atvykti meistras? Įrašykite tai į kalendorių, ir telefonas primins iš anksto.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -27,13 +27,13 @@ skills: {calendar-event: Įrašyti susitikimą į telefono kalendorių}
 platforms: [android, iphone]
 short:
   - Telefono kalendorius primena apie vizitus, kad nereikėtų jų laikyti galvoje.
-  - „Android“ telefone „Google“ kalendoriuje paspauskite **Sukurti** › **Įvykis**, įrašykite pavadinimą, dieną ir laiką, tada **Išsaugoti**.
-  - „iPhone“ telefone programėlėje **Kalendorius** paspauskite pliuso ženklą, įrašykite pavadinimą, laiką ir įspėjimą, tada varnelę.
+  - „Android“ telefone „Google“ kalendoriuje paspauskite **Sukurti** › **Įvykis**, įrašykite pavadinimą, dieną ir laiką, tada paspauskite **Išsaugoti**.
+  - „iPhone“ telefone programėlėje **Kalendorius** paspauskite pliuso ženklą, įrašykite pavadinimą, nustatykite laiką ir įspėjimą, tada paspauskite varnelę.
   - Telefonas primins prieš vizitą. Priminimo laiką galima pakeisti.
 steps:
   - title: Kam to reikia
     kind: read
-    text: Vizitas pas gydytoją antradienį 10 val., meistras ketvirtadienį po pietų. Įrašykite tai į telefono kalendorių, ir telefonas primins iš anksto. Išbandykite su tikru ar bandomuoju vizitu.
+    text: Vizitas pas gydytoją antradienį 10 val., meistras ketvirtadienį po pietų. Įrašykite tai į telefono kalendorių, ir telefonas primins iš anksto. Išbandykite – įrašykite tikrą ar bandomąjį vizitą.
     image:
       src: media/shared/calendar/calendar-idea.svg
       alt: 'Kalendoriaus lapas su viena pažymėta diena. Šalia – varpelis.'
@@ -51,7 +51,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Įrašykite, kas tai, pavyzdžiui, „Gydytojas“ (1). Nustatykite dieną ir laiką (2). Viršuje dešinėje paspauskite **Išsaugoti** (3).
+    text: Įrašykite pavadinimą, pavyzdžiui, „Gydytojas“ (1). Nustatykite dieną ir laiką (2). Viršuje dešinėje paspauskite **Išsaugoti** (3).
     image:
       src: media/shared/calendar/calendar-save-android.svg
       alt: 'Telefonas su įvykio forma, šalia padidinta jos viršutinė dalis. 1 – apibrėžtas pavadinimo laukelis. 2 – apibrėžtos dienos ir laiko eilutės. 3 – viršuje dešinėje apibrėžtas mėlynas mygtukas.'
@@ -61,7 +61,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite programėlę „Kalendorius“. Paspauskite pliuso ženklą (1) – jis viršuje dešinėje arba ekrano apačioje. Įrašykite, kas tai, pavyzdžiui, „Gydytojas“ (2).
+    text: Atidarykite programėlę „Kalendorius“. Paspauskite pliuso ženklą (1) – jis viršuje dešinėje arba ekrano apačioje. Įrašykite pavadinimą, pavyzdžiui, „Gydytojas“ (2).
     image:
       src: media/shared/calendar/calendar-open-iphone.svg
       alt: '„iPhone“ su dienos kalendoriumi, šalia padidintas viršutinis dešinysis kampas. 1 – apibrėžtas raudonas pliuso ženklas. Rodyklė veda į naujo įvykio formą: 2 – apibrėžtas pavadinimo laukelis.'

@@ -8,7 +8,7 @@ check:
         why: Taip. Ten prie „Password“ ar „Key“ dažniausiai jis ir yra.
       - text: Į telefono žinutes.
         why: Ten jo paprastai nėra. Pažiūrėkite į modemo lipduką.
-      - text: Į interneto sąskaitą paštu.
+      - text: Į paštu gautą sąskaitą už internetą.
         why: Paprastai jo ten nėra. Pažiūrėkite į lipduką.
   - question: Lipduko slaptažodis netinka, bet jūsų telefonas prie tinklo jau prijungtas. Ką darote?
     answers:
@@ -25,6 +25,6 @@ check:
         why: Neveiks. Didžiosios ir mažosios raidės skiriasi.
       - text: Hg0kLm2 – tiksliai kaip lipduke.
         right: true
-        why: Taip. Kiekviena raidė ir skaičius – kaip parašyta.
+        why: Taip. Kiekviena raidė ir skaitmuo – kaip parašyta.
       - text: HgOkLm2 – su raide O.
         why: Lipduke nulis, ne raidė. Rašykite tiksliai.

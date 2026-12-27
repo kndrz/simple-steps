@@ -20,15 +20,15 @@ check:
         right: true
         why: Nuolaidą gali tekti įrodyti dokumentu.
       - text: Tik telefoną. Nuolaida jau įrašyta biliete.
-        why: Biliete parašyta nuolaida, bet ją įrodo dokumentas.
+        why: Biliete nuolaida įrašyta, bet ją įrodo tik dokumentas.
       - text: Pinigų, kad prireikus nusipirkčiau bilietą be nuolaidos.
-        why: Galima, bet brangiau. Pasiimkite dokumentą.
+        why: Galima, bet kainuos brangiau. Pasiimkite dokumentą.
   - question: Jau sumokėję pastebėjote, kad pasirinkote ne tą dieną. Ką darote?
     answers:
       - text: Važiuoju kitą dieną su tuo pačiu bilietu.
         why: Bilietas galioja tik tam reisui. Jį reikia pakeisti.
       - text: Perku naują bilietą, o senasis dings pats.
-        why: Senasis nedings ir pinigai negrįš. Pirma pabandykite jį pakeisti.
+        why: Senasis nedings, o pinigai negrįš. Pirma pabandykite jį pakeisti.
       - text: Atidarau bilietą svetainėje ir ieškau, kaip jį pakeisti.
         right: true
         why: Dažnai bilietą galima pakeisti ar grąžinti ten, kur pirkote.

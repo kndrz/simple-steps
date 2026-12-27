@@ -37,9 +37,9 @@ Kaip ir bet kurioje svetainėje, puslapius jums siunčiantis serveris (jį valdo
 
 ### 2. Pažanga jūsų įrenginyje
 
-Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, angl. *localStorage*) įsimena, kas šiame įrenginyje mokosi (jūsų pasirinktą vardą ar paveikslėlį, pvz., „Mama“), ir kiekvienam iš jų – kuriuos pamokų žingsnius jau matė, kuriuos atliko (paspaudė „Toliau“) ir kada baigė pamoką{{#if features.lookBack}}, taip pat kiek kartų pamokos klausimai buvo atidaryti trumpam prisiminimui (ne daugiau kaip tris) ir kada paskutinį kartą{{else}}, o jei ši svetainė anksčiau siūlė trumpą prisiminimą, – ir kiek kartų pamokos klausimai buvo dėl jo atidaryti ir kada paskutinį kartą{{/if}}. Ji taip pat įsimena, kad uždarėte kortelę „Palikite šią pamoką atidarytą, tada grįžkite čia.“ mygtuku „Supratau“, ir kiekvienam besimokančiajam – kokį telefoną ir kokį kompiuterį jis naudoja (tą, kurį pasirinko, kai pamoka paklausė „Kokį įrenginį turite?“, arba tą, kurio žingsnius jau atliko), kad kitos pamokos to nebeklaustų. Kol puslapis atidarytas, ji dar pasižymi, kad į klausimą „Kas mokosi?“ jau atsakyta, kieno pažangą rodo šis skirtukas ir į kurį pamokos žingsnį grįžti, jei iš jo nuėjote pasimokyti kitos pamokos (angl. *sessionStorage*, dingsta uždarius skirtuką). Šie duomenys **lieka jūsų įrenginyje ir mums nesiunčiami**. Juos gali matyti visi, kurie naudojasi tuo pačiu įrenginiu ir naršykle.
+Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, angl. *localStorage*) įsimena, kas šiame įrenginyje mokosi (jūsų pasirinktą vardą ar paveikslėlį, pvz., „Mama“), ir kiekvienam iš jų – kuriuos pamokų žingsnius jau matė, kuriuos atliko (paspaudė „Toliau“) ir kada baigė pamoką{{#if features.lookBack}}, taip pat kiek kartų pamokos klausimai buvo atidaryti trumpam prisiminimui (ne daugiau kaip tris) ir kada paskutinį kartą{{else}}, o jei ši svetainė anksčiau siūlė trumpą prisiminimą, – ir kiek kartų pamokos klausimai buvo dėl jo atidaryti ir kada paskutinį kartą{{/if}}. Ji taip pat įsimena, kad uždarėte kortelę „Palikite šią pamoką atidarytą, tada grįžkite čia.“ mygtuku „Supratau“, ir kiekvienam besimokančiajam – kokį telefoną ir kokį kompiuterį jis naudoja (tą, kurį pasirinko, kai pamokoje buvo paklausta „Kokį įrenginį turite?“, arba tą, kurio žingsnius jau atliko), kad kitose pamokose to nebereikėtų klausti. Kol puslapis atidarytas, ji dar pasižymi, kad į klausimą „Kas mokosi?“ jau atsakyta, kieno pažangą rodo šis skirtukas ir į kurį pamokos žingsnį grįžti, jei iš jo nuėjote pasimokyti kitos pamokos (angl. *sessionStorage*, dingsta uždarius skirtuką). Šie duomenys **lieka jūsų įrenginyje ir mums nesiunčiami**. Juos gali matyti visi, kurie naudojasi tuo pačiu įrenginiu ir naršykle.
 
-- **Kodėl:** kad galėtumėte tęsti nuo ten, kur sustojote. To prašote patys, naudodamiesi pamokomis.
+- **Kodėl:** kad galėtumėte mokytis toliau nuo ten, kur sustojote. To prašote patys, naudodamiesi pamokomis.
 - **Kaip ištrinti:** puslapyje „Mano pažanga“ arba naršyklės nustatymuose, ištrynus šios svetainės duomenis.
 {{#if features.progressSync}}
 ### 3. Jei išsaugote pažangą (neprivaloma)
@@ -53,7 +53,7 @@ Jei pasirenkate „Išsaugoti mano pažangą“, tvarkome:
 
 - **Teisinis pagrindas:** paslaugos, kurią patys užsisakote, teikimas (BDAR 6 straipsnio 1 dalies b punktas); saugumo įrašams – teisėtas interesas (BDAR 6 straipsnio 1 dalies f punktas).
 - **Ar privaloma:** ne. Be el. pašto galite naudotis visomis pamokomis, tik pažanga liks viename įrenginyje.
-- **Kiek laiko:** kol turite paskyrą. Ją bet kada galite ištrinti patys puslapyje „Išsaugoti mano pažangą“ – iš paslaugos ji ištrinama iš karto, o iš mūsų šifruotų atsarginių kopijų – kai jos pakeičiamos naujomis, per 30 dienų. Jei paskyra nenaudojama {{legal.inactiveAccountMonths}} mėn., likus 30 dienų įspėsime el. laišku ir tada ją ištrinsime. Jei paprašėte kodo, bet jo neįvedėte, adresą ištriname po vienos dienos. Prisijungimo kodas galioja 10 minučių ir tik vieną kartą. Į techninį žurnalą paslauga įrašo tik savo pačios pranešimus (pvz., kad laiško nepavyko išsiųsti), be IP ir el. pašto adresų; užklausos neįrašomos. Žurnalas saugomas 7 dienas.
+- **Kiek laiko:** kol turite paskyrą. Ją bet kada galite ištrinti patys puslapyje „Išsaugoti mano pažangą“ – iš paslaugos ji ištrinama iš karto, o iš mūsų šifruotų atsarginių kopijų – kai jos pakeičiamos naujomis, per 30 dienų. Jei paskyra nenaudojama {{legal.inactiveAccountMonths}} mėn., likus 30 dienų įspėsime el. laišku ir tada ją ištrinsime. Jei paprašėte kodo, bet jo neįrašėte, adresą ištriname po vienos dienos. Prisijungimo kodas galioja 10 minučių ir tik vieną kartą. Į techninį žurnalą paslauga įrašo tik savo pačios pranešimus (pvz., kad laiško nepavyko išsiųsti), be IP ir el. pašto adresų; užklausos neįrašomos. Žurnalas saugomas 7 dienas.
 - Prisijungimo laiškus siunčianti bendrovė saugo savo pristatymo įrašus (kokiu adresu, kada, ar pristatyta) tiek, kiek nurodyta jos sąlygose.
 - Jums siunčiame tik prisijungimo laiškus ir vieną įspėjimą prieš ištrynimą. Jokių naujienlaiškių ar reklamos.
 {{/if}}
@@ -61,7 +61,7 @@ Jei pasirenkate „Išsaugoti mano pažangą“, tvarkome:
 
 Kai atsispausdinate pažangos kortelę, jos kvadratiniame kode (QR kode) užrašyta, kuriuos pamokų žingsnius atsidarėte, kurias užduotis pažymėjote ir kurias pamokas baigėte. Šie duomenys yra tik jūsų popieriuje ir nuorodoje, kurią kodas atidaro; mums nieko nesiunčiama. Tą pačią nuorodą galite nusiųsti sau mygtuku „Nusiųsti nuorodą sau“: ji keliauja tik ten, kur ją siunčiate (pvz., į jūsų el. paštą), ne mums. Atidarius tokią nuorodą, prieš ką nors pridedant, jūsų pirmiausia paklausiama.
 {{#if features.progressSync}}
-Jei paspaudžiate „Sukurti žodžius“, kortelėje atsiranda ir trumpas žodžių kodas. Tik tada po šiuo kodu saugome pažymėtas užduotis ir baigtas pamokas (ne žingsnius, kuriuos tik atsidarėte) ir jo sukūrimo dieną, **be jūsų el. pašto adreso, vardo ar kitų duomenų apie jus**. Jis nesusietas su paskyra, todėl ištrynus paskyrą neištrinamas; jis ištrinamas, jei niekas juo nesinaudoja {{legal.inactiveAccountMonths}} mėn.
+Jei paspaudžiate „Sukurti žodžius“, kortelėje atsiranda ir trumpas žodžių kodas. Tik tada kartu su šiuo kodu saugome pažymėtas užduotis ir baigtas pamokas (ne žingsnius, kuriuos tik atsidarėte) ir jo sukūrimo dieną, **be jūsų el. pašto adreso, vardo ar kitų duomenų apie jus**. Jis nesusietas su paskyra, todėl ištrynus paskyrą neištrinamas; jis ištrinamas, jei niekas juo nesinaudoja {{legal.inactiveAccountMonths}} mėn.
 {{/if}}
 ## Slapukai
 
@@ -72,9 +72,9 @@ Jei paspaudžiate „Sukurti žodžius“, kortelėje atsiranda ir trumpas žod�
 
 Duomenų neparduodame ir niekam neperduodame reklamos tikslais. Dalį jų mato tik šios bendrovės, nes jos mūsų pavedimu atlieka dalį svetainės darbų:
 
-| Bendrovė | Kam | Šalis |
+| Bendrovė | Paslauga | Šalis |
 |---|---|---|
-| {{legal.hostingProvider.name}} | svetainės{{#if features.progressSync}} ir pažangos paslaugos{{/if}} talpinimas | {{legal.hostingProvider.country}} |
+| {{legal.hostingProvider.name}} | svetainės{{#if features.progressSync}} ir pažangos paslaugos{{/if}} priegloba | {{legal.hostingProvider.country}} |
 {{#if features.progressSync}}| {{legal.emailProvider.name}} | prisijungimo laiškų siuntimas | {{legal.emailProvider.country}} |
 {{/if}}
 {{#if legal.outsideEEA}}Dalis šių duomenų patenka už Europos ekonominės erdvės (EEE) ribų:
@@ -92,13 +92,13 @@ Turite teisę:
 - prašyti ištaisyti netikslius duomenis;
 - prašyti ištrinti duomenis;
 - prašyti apriboti duomenų tvarkymą arba nesutikti su juo;
-- gauti savo duomenis įprastu kompiuteriu skaitomu formatu (perkeliamumas).
+- gauti savo duomenis įprastu kompiuterio skaitomu formatu (perkeliamumas).
 
-Puslapyje „Mano pažanga“ savo duomenis galite atsisiųsti ir ištrinti patys{{#if features.progressSync}} (o paskyrą – puslapyje „Išsaugoti mano pažangą“){{/if}}.{{#unless site.testSite}} Arba parašykite mums [{{operator.email}}](mailto:{{operator.email}}). Atsakysime per vieną mėnesį.{{/unless}}
+Puslapyje „Mano pažanga“ savo duomenis galite atsisiųsti ir ištrinti patys{{#if features.progressSync}} (o paskyrą – puslapyje „Išsaugoti mano pažangą“){{/if}}.{{#unless site.testSite}} Arba parašykite mums el. paštu [{{operator.email}}](mailto:{{operator.email}}). Atsakysime per vieną mėnesį.{{/unless}}
 
 Jei manote, kad jūsų duomenys tvarkomi neteisėtai, galite pateikti skundą priežiūros institucijai: [{{legal.dataProtectionAuthority.name}}]({{legal.dataProtectionAuthority.url}}).
 
-Automatizuotų sprendimų ar profiliavimo nevykdome.
+Automatizuotų sprendimų nepriimame ir profiliavimo nevykdome.
 
 ## Pakeitimai
 

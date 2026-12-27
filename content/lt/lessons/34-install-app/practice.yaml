@@ -24,10 +24,10 @@ check:
       - text: Bet kurią – pavadinimas tas pats.
         why: Tokį pavadinimą gali duoti bet kas. Tikrąją parodo kūrėjas.
       - text: Tą, kuri sąraše aukščiau.
-        why: Aukščiau dažnai stovi reklama. Žiūrėkite kūrėją, ne vietą sąraše.
+        why: Aukščiau dažnai būna reklama. Žiūrėkite į kūrėją, ne į vietą sąraše.
   - question: 'Draugas atsiuntė žinutę su nuoroda: „Parsisiųsk šitą programėlę.“ Kaip ją įsidiegsite?'
     answers:
-      - text: Nespaudžiu. Programėlės ieškau parduotuvėje.
+      - text: Nuorodos nespaudžiu. Programėlės ieškau parduotuvėje.
         right: true
         why: Parduotuvėje matote kūrėją ir įvertinimus. Nuoroda gali vesti ne ten.
       - text: Spaudžiu nuorodą – draugas blogo nesiųs.

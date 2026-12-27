@@ -55,24 +55,24 @@ steps:
     text: Atidarykite banko programėlę ir prisijunkite. Apačioje paspauskite mokėjimų ženklą, pavyzdžiui, dvi rodykles (1). Tada paspauskite naujo mokėjimo mygtuką (2).
     image:
       src: media/shared/bill/bill-new.svg
-      alt: 'Du telefonai banko programėlėje. 1 – apatinėje juostoje apibrėžtas ženklas su dviem rodyklėmis. 2 – kitame ekrane viršuje apibrėžtas mėlynas mygtukas su pliusu.'
+      alt: 'Du telefonai su banko programėle. 1 – apatinėje juostoje apibrėžtas ženklas su dviem rodyklėmis. 2 – kitame ekrane viršuje apibrėžtas mėlynas mygtukas su pliusu.'
     tip: Kiekvieno banko programėlė atrodo šiek tiek kitaip. Ieškokite žodžių „Mokėjimai“, „Pervesti“ ar „Naujas mokėjimas“. Sąskaita atėjo žinute ar laišku su nuoroda „sumokėti“? Nuorodos nespauskite – mokėkite per savo banko programėlę.
-  - title: Užpildykite
+  - title: Užpildykite formą
     kind: do
     away: true
     text: Įrašykite gavėją (1) ir jo sąskaitos numerį (2) – tiksliai kaip sąskaitoje. Tada įrašykite sumą (3) ir paskirtį ar įmokos kodą (4).
     image:
       src: media/shared/bill/bill-form.svg
       alt: 'Telefone mokėjimo forma su keturiais laukeliais, apibrėžti visi: 1 – gavėjas, 2 – sąskaitos numeris, 3 – suma, 4 – kodas. Apačioje mėlynas mygtukas.'
-    tip: Prie laukelių yra kameros ženklas? Juo nuskaitykite sąskaitos QR kodą – laukeliai užsipildys patys. Laiškas ar žinutė sako, kad sąskaitos numeris pasikeitė? Pirma paskambinkite įmonei jums žinomu numeriu.
+    tip: Prie laukelių yra kameros ženklas? Juo nuskaitykite sąskaitos QR kodą – laukeliai užsipildys patys. Laiške ar žinutėje rašoma, kad sąskaitos numeris pasikeitė? Pirma paskambinkite įmonei jums žinomu numeriu.
   - title: Patikrinkite ir patvirtinkite
     kind: do
     away: true
-    text: Paspauskite mėlyną mygtuką apačioje. Patikrinkite gavėjo vardą, sąskaitos numerį ir sumą, tada vėl paspauskite mygtuką (1) ir patvirtinkite. Atsiras žalia varnelė, o po ja – kvitas (2).
+    text: Paspauskite mėlyną mygtuką apačioje. Patikrinkite gavėjo pavadinimą, sąskaitos numerį ir sumą, tada vėl paspauskite mygtuką (1) ir patvirtinkite. Atsiras žalia varnelė, o po ja – kvitas (2).
     image:
       src: media/shared/bill/bill-confirm.svg
       alt: 'Du telefonai. 1 – mokėjimo santraukoje apibrėžtas mėlynas mygtukas apačioje. 2 – kitame ekrane po žalia varnele apibrėžtas mygtukas su dokumento ženklu.'
-    warning: Bankas rašo, kad gavėjo vardas nesutampa? Nemokėkite – paskambinkite įmonei jums žinomu numeriu.
+    warning: Bankas rašo, kad gavėjo pavadinimas nesutampa? Nemokėkite – paskambinkite įmonei jums žinomu numeriu.
     tip: Patvirtinkite „Smart-ID“ PIN2 ar banko programėlės kodu. Tvirtinkite tik mokėjimą, kurį ką tik pradėjote patys. Kvito reikia? Paspauskite jį ir išsaugokite. Mokėjimą rasite ir mokėjimų istorijoje.
 ---
 Tą pačią sąskaitą mokate kas mėnesį? Daugelis programėlių leidžia išsaugoti gavėją, kad kitą kartą nereikėtų visko rašyti iš naujo.

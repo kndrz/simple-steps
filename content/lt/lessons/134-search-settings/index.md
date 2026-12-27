@@ -30,7 +30,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "Paieškos su „šviesum“, „ryškum“ ir be lietuviškų raidžių („sviesum“) tikrame telefone niekas nebandė; „Samsung“ didinamojo stiklo vieta – iš angliško puslapio"
 title: Raskite nustatymą paieškos laukelyje
-summary: Pamokoje parašyta eilutė jūsų telefone vadinasi kitaip ar yra kitur? Nustatymų paieška ją randa iš kelių raidžių.
+summary: Pamokoje minima eilutė jūsų telefone vadinasi kitaip ar yra kitur? Nustatymų paieška ją randa pagal kelias raides.
 minutes: 2
 recipe: how-to
 level: start
@@ -49,7 +49,7 @@ steps:
       Pamokoje parašyta: „Nustatymai › Ekranas ir šviesumas“. Jūsų telefone tokios eilutės gali nebūti – gamintojai tą patį vadina skirtingai.
     compare:
       - text: Atidaryti visas eilutes iš eilės
-        why: Ilgai. Nustatymuose šimtai eilučių, dalis paslėpta giliau.
+        why: Ilgai truks. Nustatymuose šimtai eilučių, dalis paslėpta giliau.
         good: false
       - text: Paklausti DI, kur ji
         why: Gali padėti, bet kelią DI dažnai aprašo kitam telefonui.
@@ -61,7 +61,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir viršuje paspauskite didinamąjį stiklą (1). Parašykite „šviesum“ ir paspauskite rastą eilutę (2).
+    text: Atidarykite programėlę **Nustatymai** ir viršuje paspauskite didinamąjį stiklą (1). Parašykite „šviesum“ ir paspauskite rastą eilutę (2).
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodį, apibrėžta pirmoji rasta eilutė.'
@@ -72,7 +72,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite paieškos laukelį (1) ekrano apačioje arba viršuje. Nematote? Perbraukite sąrašą žemyn. Parašykite „šviesum“ ir paspauskite rastą eilutę (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite paieškos laukelį (1) ekrano apačioje arba viršuje. Nematote? Perbraukite sąrašą žemyn. Parašykite „šviesum“ ir paspauskite rastą eilutę (2).
     image:
       src: media/shared/settings/search-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų apačioje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodį, virš laukelio apibrėžta pirmoji rasta eilutė.'

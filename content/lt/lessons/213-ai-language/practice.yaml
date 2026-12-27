@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 213 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują atvejį. DI žodžiai čia sugalvoti.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Treniruojatės pokalbį viešbutyje. DI angliškai parašo dešimt ilgų eilučių, ir jūs pasimetate. Ką darote?
+  - question: Repetuojate pokalbį viešbutyje. DI angliškai parašo dešimt ilgų eilučių, ir jūs pasimetate. Ką darote?
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidintas ir apibrėžtas ilgas atsakymas.'
@@ -12,11 +12,11 @@ check:
         right: true
         why: DI prisimena pokalbį ir gali rašyti paprasčiau. Prašyti galite lietuviškai.
       - text: Uždarau. Pirma turiu išmokti daugiau žodžių.
-        why: Pradėti galite ir su keliais žodžiais. Paprašykite lengvesnių sakinių.
+        why: Pradėti galite ir mokėdami vos kelis žodžius. Paprašykite lengvesnių sakinių.
   - question: 'DI vaidina viešbučio darbuotoją ir angliškai klausia jūsų pavardės bei paso numerio. Ką rašote?'
     answers:
-      - text: Tikrus duomenis, kad treniruotė būtų kaip gyvenime.
-        why: Sakiniai tie patys ir su sugalvotais duomenimis. Tikrų DI nereikia.
+      - text: Tikrus duomenis, kad viskas būtų kaip gyvenime.
+        why: Sakiniai tie patys ir su sugalvotais duomenimis. DI tikrų duomenų nereikia.
       - text: Nieko. Pokalbį nutraukiu, nes tai sukčiai.
         why: Viešbutyje to klausia dažnai, todėl DI taip vaidina. Užtenka duomenis sugalvoti.
       - text: Sugalvotą pavardę ir numerį.
@@ -24,9 +24,9 @@ check:
         why: Atsakyti pasimokysite, o tikri duomenys liks pas jus.
   - question: Rytoj pasirašysite darbo sutartį anglų kalba. DI paaiškino vieną jos žodį, bet nuo jo priklauso jūsų alga. Ką darote?
     answers:
-      - text: Pirma pasitikslinu su žmogumi, kuris išmano sutartis.
+      - text: Pirma pasiklausiu žmogaus, kuris išmano sutartis.
         right: true
-        why: DI gali suklysti ir kalbėti užtikrintai. Kai nuo žodžio priklauso pinigai, klauskite žmogaus.
+        why: DI gali klysti, nors kalba užtikrintai. Kai nuo žodžio priklauso pinigai, klauskite žmogaus.
       - text: Pasirašau. DI visą savaitę gerai taisė mano klaidas.
         why: Net jei DI padėjo mokytis, šį žodį jis gali paaiškinti neteisingai.
       - text: Paprašau, kad DI tą patį žodį paaiškintų dar kartą.

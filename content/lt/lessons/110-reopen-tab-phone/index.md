@@ -39,7 +39,7 @@ steps:
         why: Ilgai, ir gali nepavykti rasti to paties.
         good: false
       - text: Numoti ranka
-        why: Gaila – jis buvo vos prieš akimirką.
+        why: Gaila – receptas ką tik buvo prieš akis.
         good: false
       - text: Grąžinti uždarytą skirtuką
         why: Tinka. Naršyklė jį prisimena.
@@ -52,7 +52,7 @@ steps:
     image:
       src: media/shared/tabback/tabback-close-android.svg
       alt: 'Du telefonai, šalia kiekvieno padidinta jo dalis. 1 – padidintoje viršutinėje juostoje apibrėžtas kvadratėlis su skaičiumi. 2 – padidintame pirmame skirtuke apibrėžtas kryžiukas.'
-    tip: Neuždarykite šios pamokos skirtuko – uždarykite tą, kurį ką tik atidarėte. Iškart po uždarymo apačioje trumpam atsiras mygtukas grąžinti.
+    tip: Neuždarykite šios pamokos skirtuko – uždarykite tą, kurį ką tik atidarėte. Vos uždarius, apačioje trumpam atsiras mygtukas, kuris skirtuką grąžina.
   - title: Grąžinkite jį
     kind: do
     only: [android]
@@ -75,9 +75,9 @@ steps:
     kind: do
     only: [iphone]
     away: browser
-    text: Skirtukų sąraše palaikykite pirštą ant pliuso apačioje (1). Atsiras neseniai uždarytų sąrašas – paspauskite ką tik uždarytą svetainę (2).
+    text: Skirtukų sąraše palaikykite pirštą ant pliuso apačioje (1). Atsiras neseniai uždarytų skirtukų sąrašas – paspauskite ką tik uždarytą svetainę (2).
     image:
       src: media/shared/tabback/tabback-open-iphone.svg
-      alt: 'Du telefonai. 1 – šalia pirmo padidinta apatinė juosta, joje apibrėžtas pliusas. 2 – neseniai uždarytų sąraše apibrėžta pirma eilutė.'
+      alt: 'Du telefonai. 1 – šalia pirmo padidinta apatinė juosta, joje apibrėžtas pliusas. 2 – neseniai uždarytų skirtukų sąraše apibrėžta pirma eilutė.'
 ---
-Kita naršyklė? Ieškokite istorijos – ten yra visos neseniai atidarytos svetainės.
+Naudojatės kita naršykle? Ieškokite istorijos – ten yra visos neseniai atidarytos svetainės.

@@ -26,7 +26,7 @@ group: life
 reviewed: 2026-12-25
 unverified: "Žodžiai – iš „Google“ ir „Apple“ pagalbos puslapių; atšaukimo mygtukų lietuviškame ekrane niekas neperskaitė"
 title: Atšaukite nebereikalingą prenumeratą
-summary: Programėlė kas mėnesį nuskaičiuoja pinigus, nors jos nebenaudojate? Prenumeratą atšauksite per kelias minutes – ištrinti programėlę neužtenka.
+summary: Programėlė kas mėnesį nurašo pinigus, nors jos nebenaudojate? Prenumeratą atšauksite per kelias minutes – ištrinti programėlę neužtenka.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -35,24 +35,24 @@ uses: [install-app]
 skills: {cancel-subscription: Atšaukti programėlės prenumeratą}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atidarykite „Play“ parduotuvę, viršuje dešinėje paspauskite savo nuotrauką ir **Mokėjimai ir prenumeratos**.
-  - „iPhone“ telefone atidarykite **Nustatymai**, viršuje paspauskite savo vardą ir **Prenumeratos**.
+  - „Android“ telefone atidarykite „Play“ parduotuvę, viršuje dešinėje paspauskite savo nuotrauką, tada **Mokėjimai ir prenumeratos**.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, viršuje paspauskite savo vardą, tada **Prenumeratos**.
   - Paspauskite prenumeratą, kurios nebereikia, ir „Atšaukti prenumeratą“.
-  - Ištrinta programėlė prenumeratos neatšaukia. Tuo, už ką jau sumokėjote, naudositės iki laikotarpio pabaigos.
+  - Ištrynus programėlę, prenumerata lieka. Tuo, už ką jau sumokėjote, naudositės iki laikotarpio pabaigos.
 steps:
   - title: Kas sustabdo mokėjimus?
     kind: read
     text: |
-      Už prenumeratą pinigai nuskaičiuojami kas mėnesį ar kas metus – tol, kol ją atšauksite.
+      Už prenumeratą pinigai nurašomi kas mėnesį ar kas metus – tol, kol ją atšauksite.
     compare:
       - text: Nebeatidaryti programėlės
-        why: Mokestis nuskaičiuojamas vis tiek.
+        why: Mokestis nurašomas vis tiek.
         good: false
       - text: Ištrinti programėlę
         why: Programėlės nebėra, o prenumerata ir mokestis lieka.
         good: false
       - text: Atšaukti prenumeratą
-        why: Tinka. Mokėjimai sustos, o sumokėtu laiku dar naudositės.
+        why: Tinka. Mokėjimai sustos, o apmokėtu laikotarpiu dar naudositės.
         good: true
   - title: Atidarykite prenumeratas
     kind: do
@@ -63,7 +63,7 @@ steps:
       src: media/shared/subscriptions/subs-open-android.svg
       alt: 'Du „Android“ telefonai. 1 – „Play“ parduotuvės viršuje dešinėje apibrėžta apvali profilio nuotrauka. 2 – atsidariusiame meniu apibrėžta eilutė su kortelės ženklu.'
       marked: [savo nuotrauką, Mokėjimai ir prenumeratos]
-    tip: Vietoj nuotraukos – jūsų vardo raidė? Paspauskite ją. Telefonas anglų kalba? „Payments & subscriptions“, tada „Subscriptions“.
+    tip: Vietoj nuotraukos – jūsų vardo raidė? Paspauskite ją. Telefono kalba – anglų? Spauskite „Payments & subscriptions“, tada „Subscriptions“.
   - title: Atšaukite prenumeratą
     kind: do
     only: [android]
@@ -78,7 +78,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir viršuje paspauskite savo vardą (1), tada **Prenumeratos** (2).
+    text: Atidarykite programėlę **Nustatymai** ir viršuje paspauskite savo vardą (1), tada **Prenumeratos** (2).
     image:
       src: media/shared/subscriptions/subs-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų viršuje apibrėžta kortelė su apvalia nuotrauka ir vardu. 2 – paskyros puslapyje apibrėžta eilutė su dviejų rodyklių ženklu.'

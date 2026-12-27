@@ -6,19 +6,19 @@ check:
     answers:
       - text: Paprašau pavadinimo ir slaptažodžio, tada renkuosi tinklą.
         right: true
-        why: Taip. Šeimininkai žino abu, arba jie ant interneto dėžutės.
+        why: Taip. Šeimininkai žino abu arba jie parašyti ant interneto dėžutės.
       - text: Pasirenku bet kurį tinklą be spynos ženklo.
         why: Tai gali būti kaimynų ar parduotuvės tinklas. Paklauskite, kuris yra draugo.
       - text: Slaptažodį įrašau į interneto naršyklę.
-        why: Naršyklė čia nepadės. Slaptažodį įrašykite „Wi-Fi“ sąraše, paspaudę tinklą.
-  - question: Įrašėte slaptažodį, bet telefonas sako, kad jis neteisingas. Ką darote?
+        why: Naršyklė čia nepadės. Slaptažodį įrašykite „Wi-Fi“ sąraše, paspaudę tinklo pavadinimą.
+  - question: Įrašėte slaptažodį, bet telefonas rodo, kad jis neteisingas. Ką darote?
     answers:
       - text: Pasirenku kitą tinklą.
         why: Kitas tinklas – ne jūsų. Įrašykite to paties tinklo slaptažodį dar kartą.
       - text: Įrašau dar kartą ir tikrinu didžiąsias raides.
         right: true
         why: Dažniausiai klaida ten. „A“ ir „a“ slaptažodyje skiriasi.
-      - text: Perkraunu telefoną ir laukiu, kol prisijungs.
+      - text: Paleidžiu telefoną iš naujo ir laukiu, kol prisijungs.
         why: Neteisingas slaptažodis nuo to netaps teisingas. Įrašykite jį dar kartą.
   - question: Vakar prisijungėte prie namų „Wi-Fi“. Šiandien grįžote namo. Ką reikia daryti?
     answers:

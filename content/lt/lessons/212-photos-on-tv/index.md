@@ -47,7 +47,7 @@ skills: {photos-on-tv: Parodyti telefono nuotraukas televizoriuje}
 platforms: [android, iphone]
 short:
   - Reikia išmaniojo televizoriaus arba priedėlio. Telefonas ir televizorius turi būti tame pačiame „Wi-Fi“ tinkle.
-  - „Android“ telefone „Google“ nuotraukose paspauskite tris taškus, tada **Perduoti**.
+  - „Android“ telefone programėlėje „Google“ nuotraukos atidarykite nuotrauką, paspauskite tris taškus, tada **Perduoti**.
   - „iPhone“ telefone paspauskite bendrinimo ženklą, tada **„AirPlay“**.
   - Pasirinkite savo televizorių, ne kaimyno. Jei jis parodo kodą, įrašykite kodą telefone.
   - Jei rodote visą telefono ekraną, visi matys ir atėjusias žinutes. Baigę atsijunkite.
@@ -63,12 +63,12 @@ steps:
         why: Tiks. „Chromecast“ priima nuotraukas iš „Android“, „Apple TV“ – iš „iPhone“ telefono.
         good: true
       - text: Paprastas televizorius be interneto ir be priedėlio
-        why: Be laido nepavyks. Reikia priedėlio arba HDMI adapterio su laidu. Jis tinka ne kiekvienam telefonui, todėl parduotuvėje pasakykite modelį.
+        why: Be laido nepavyks. Reikia priedėlio arba HDMI adapterio su laidu. Adapteris tinka ne kiekvienam telefonui, todėl parduotuvėje pasakykite telefono modelį.
         good: false
-  - title: Prijunkite prie to paties „Wi-Fi“
+  - title: Prijunkite telefoną prie to paties „Wi-Fi“
     kind: do
     away: true
-    text: Telefoną prijunkite prie to paties „Wi-Fi“ kaip televizorių. Tinklo pavadinimą rasite įjungto televizoriaus nustatymuose (1). Jį pasirinkite telefono „Wi-Fi“ nustatymuose (2). Per mobilųjį internetą telefonas televizoriaus neras.
+    text: Telefoną prijunkite prie to paties „Wi-Fi“ kaip ir televizorių. Tinklo pavadinimą rasite įjungto televizoriaus nustatymuose (1). Jį pasirinkite telefono „Wi-Fi“ nustatymuose (2). Per mobilųjį internetą telefonas televizoriaus neras.
     image:
       src: media/shared/tv/cast-wifi.svg
       alt: 'Televizorius ir telefonas. 1 – televizoriaus nustatymuose apibrėžta „Wi-Fi“ eilutė su namo ženklu. 2 – telefono tinklų sąraše apibrėžta eilutė su tokiu pat namo ženklu.'
@@ -77,17 +77,17 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: „Google“ nuotraukose atidarykite nuotrauką. Paspauskite tris taškus (1), tada **Perduoti** (2). Televizorius rodys tik nuotrauką, o ne visą telefono ekraną.
+    text: Programėlėje „Google“ nuotraukos atidarykite nuotrauką. Paspauskite tris taškus (1), tada **Perduoti** (2). Televizorius rodys tik nuotrauką, o ne visą telefono ekraną.
     image:
       src: media/shared/tv/cast-open-android.svg
       alt: 'Du „Android“ telefonai su nupieštu šunimi pievoje. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsiradusiame meniu apibrėžta eilutė su ekrano ir bangelių ženklu.'
       marked: [tris taškus, Perduoti]
-    tip: Neveikia, o telefonas ir televizorius – „Samsung“? Perbraukite ekraną žemyn, spauskite „Smart View“, pasirinkite televizorių ir „Pradėti dabar“. Tik taip visi matys visą ekraną, net žinutes ir kodus.
+    tip: Neveikia, o telefonas ir televizorius – „Samsung“? Perbraukite ekraną žemyn, spauskite „Smart View“, pasirinkite televizorių ir „Pradėti dabar“. Bet tada visi matys visą ekraną, net žinutes ir kodus.
   - title: Atidarykite nuotrauką
     kind: do
     only: [iphone]
     away: true
-    text: Programėlėje **Nuotraukos** atidarykite nuotrauką. Paspauskite bendrinimo ženklą (1). Langą braukite aukštyn ir paspauskite **„AirPlay“** (2). Nesirinkite ekrano dubliavimo – tada visi matytų ir jūsų žinutes bei kodus.
+    text: Programėlėje **Nuotraukos** atidarykite nuotrauką. Paspauskite bendrinimo ženklą (1). Perbraukite langą aukštyn ir paspauskite **„AirPlay“** (2). Nesirinkite ekrano dubliavimo – tada visi matytų ir jūsų žinutes bei kodus.
     image:
       src: media/shared/tv/cast-open-iphone.svg
       alt: 'Du „iPhone“ telefonai su nupieštu šunimi. 1 – apačioje kairėje apibrėžtas kvadratas su rodykle aukštyn. 2 – kitame lange apibrėžta eilutė su ekrano ir trikampio ženklu, šalia – rodyklė aukštyn.'
@@ -101,7 +101,7 @@ steps:
     text: Sąraše paspauskite savo televizoriaus pavadinimą (1), ne kaimyno. Jei televizorius parodo kodą, įrašykite jį telefone (2). Jei televizorius klausia leidimo, pulteliu pasirinkite „Leisti“.
     image:
       src: media/shared/tv/cast-choose.svg
-      alt: '1 – telefono sąraše su dviem televizoriais apibrėžtas pirmasis, pažymėtas skaičiumi 55. Dešinėje televizorius rodo kodą 4821. 2 – telefone apibrėžti kodo langeliai, juose jau įrašyta 4, 8 ir 2.'
+      alt: '1 – telefono sąraše su dviem televizoriais apibrėžtas pirmasis, pažymėtas skaičiumi 55. Dešinėje televizorius rodo kodą 4821. 2 – telefone apibrėžti kodo laukeliai, juose jau įrašyta 4, 8 ir 2.'
     tip: Televizoriaus sąraše nėra? Patikrinkite, ar jis įjungtas ir ar „Wi-Fi“ tas pats. Vis tiek nėra – ieškokite „AirPlay“ arba „Google Cast“ jo nustatymuose. Neaišku, kuris jūsų? Pavadinimo ieškokite televizoriaus nustatymuose.
   - title: Žiūrėkite ir atsijunkite
     kind: do

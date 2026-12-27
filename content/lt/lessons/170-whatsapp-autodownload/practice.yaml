@@ -7,19 +7,19 @@ check:
         why: Nebūtina. Užtenka, kad vaizdo įrašai nesisiųstų patys.
       - text: Išjungiu jų automatinį atsisiuntimą.
         right: true
-        why: Jie atsisiųs tik tada, kai paspausite.
+        why: Telefonas juos atsisiųs tik tada, kai paspausite.
       - text: Kas savaitę ištrinu visas nuotraukas telefone.
         why: Taip ištrinsite ir savas. Geriau išjunkite atsisiuntimą.
   - question: Išjungėte atsisiuntimą, o draugas atsiuntė svarbų vaizdo įrašą. Kaip jį pamatyti?
     answers:
       - text: Paprašau atsiųsti jį dar kartą.
         why: Nereikia. Jis jau pokalbyje – tik dar neatsisiųstas.
-      - text: Įjungiu atsisiuntimą atgal.
+      - text: Vėl įjungiu atsisiuntimą.
         why: Nebūtina. Paspauskite tą vieną įrašą.
       - text: Paspaudžiu jį pokalbyje.
         right: true
-        why: Atsisiųs tik tas vienas vaizdo įrašas.
-  - question: Kodėl vaizdo įrašai – pirmi, kuriuos verta išjungti?
+        why: Telefonas atsisiųs tik tą vieną vaizdo įrašą.
+  - question: Kodėl pirmiausia verta išjungti vaizdo įrašų atsisiuntimą?
     answers:
       - text: Jie užima daugiausia vietos.
         right: true

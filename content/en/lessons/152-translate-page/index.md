@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/translate/translate-*.svg).
 id: 152-translate-page
 status: published
-translatedFrom: {lang: lt, source: "ea9d29a8b985", practice: "3267c370e0e3"}
+translatedFrom: {lang: lt, source: "00866c6130bd", practice: "7b5798b6e942"}
 order: 392
 group: internet
 reviewed: 2026-12-26

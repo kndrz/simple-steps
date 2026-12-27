@@ -1,9 +1,9 @@
 # „Pasitikrinkite“ 167 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Svetainė rodo „Aš ne robotas“ ir liepia paspausti „Windows“ ir „R“, tada „Ctrl“ ir „V“. Ką darote?
+  - question: Svetainėje rodoma „Aš ne robotas“ ir liepiama paspausti „Windows“ ir R, tada Ctrl ir V. Ką darote?
     answers:
-      - text: Darau, ką sako – tai tik patikrinimas.
+      - text: Darau, ką liepia – tai tik patikrinimas.
         why: Taip paleistumėte sukčių komandą.
       - text: Uždarau skirtuką ir nieko nespaudžiu.
         right: true
@@ -17,9 +17,9 @@ check:
         why: Tikras patikrinimas toks ir būna.
       - text: Nukopijuoti tekstą ir įklijuoti jį į langą „Vykdyti“.
         why: Tai apgaulė – taip paleidžiama komanda.
-      - text: Įvesti banko kortelės numerį.
-        why: Robotą tikrinant kortelės nereikia.
-  - question: Jau paspaudėte klavišus, kaip liepė puslapis. Ką darote pirmiausia?
+      - text: Įrašyti banko kortelės numerį.
+        why: Tikrinant, ar nesate robotas, kortelės nereikia.
+  - question: Jau paspaudėte klavišus, kaip liepta puslapyje. Ką darote pirmiausia?
     answers:
       - text: Atjungiu internetą ir skambinu į banką.
         right: true

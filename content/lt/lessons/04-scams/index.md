@@ -42,11 +42,11 @@ short:
   - Skubina, prašo duomenų ar kodo, siunčia nuorodą? Tai sukčių ženklai.
   - Skambina „iš banko“ ir klausia kodo ar prašo įdiegti programėlę? Padėkite ragelį. Tikras bankas to neprašo.
   - „Vaikas“ rašo iš naujo numerio ir prašo pinigų? Paskambinkite jam senuoju numeriu.
-  - Banko numerį paimkite nuo kortelės ir išsisaugokite telefone.
+  - Banko numerį nusirašykite nuo kortelės ir išsisaugokite telefone.
   - 'Jau paspaudėte ar sumokėjote? Iškart skambinkite savo bankui, tada – policijai: 112.'
 explain:
   image: media/shared/explain/stranger-at-door.svg
-  alt: Žmogus stovi savo atvirame tarpduryje ir laiko raktą. Lauke nepažįstamasis su kepure atnešė siuntinį ir tiesia ranką į raktą. Tarp jų – raudonas kryžiukas.
+  alt: Žmogus stovi prie atvirų savo namų durų ir laiko raktą. Lauke nepažįstamasis su kepure atnešė siuntinį ir tiesia ranką į raktą. Tarp jų – raudonas kryžiukas.
   lines:
     - Sukčius – tai nepažįstamasis prie jūsų durų su siuntiniu, kurio neužsisakėte.
     - 'Jis skuba ir pirmiausia nori kokios nors smulkmenos: mokėjimo, kortelės numerio, kodo.'
@@ -72,13 +72,13 @@ steps:
       Padėkite ragelį. Tikras bankas kodų neklausia ir neprašo nieko įdiegti.
     example:
       call:
-        - them: Laba diena, banko saugumo skyrius. Iš jūsų sąskaitos bando nuskaityti 900 eurų. Pasakykite kodą iš SMS, ir mes tai sustabdysime.
-        - me: Ačiū. Bankui paskambinsiu numeriu nuo kortelės.
-    tip: 'Ekrane gali rodyti net tikrą banko numerį: sukčiai moka jį suklastoti. Vis tiek padėkite ragelį ir paskambinkite patys.'
+        - them: Laba diena, banko saugumo skyrius. Iš jūsų sąskaitos kažkas bando nurašyti 900 eurų. Pasakykite kodą iš SMS, ir mes tai sustabdysime.
+        - me: Ačiū. Bankui paskambinsiu kortelėje nurodytu numeriu.
+    tip: 'Ekrane gali būti rodomas net tikras banko numeris: sukčiai moka jį suklastoti. Vis tiek padėkite ragelį ir paskambinkite patys.'
   - title: „Tėti, pamečiau telefoną“
     kind: read
     text: |
-      Naujas numeris, skubinimas, pinigai. Prieš ką nors darydami, paskambinkite vaikui senuoju numeriu.
+      Sukčius išduoda naujas numeris, skubinimas ir prašymas pervesti pinigų. Prieš ką nors darydami, paskambinkite vaikui senuoju numeriu.
     example:
       got:
         from: Nežinomas numeris
@@ -90,14 +90,14 @@ steps:
     onPhone: true
     sensitive: false
     text: |
-      Telefone surinkite numerį nuo banko kortelės. Spauskite **Kurti naują kontaktą** (1) („iPhone“ – **Įtraukti numerį**, tada **Sukurti naują adresatą**). Įrašykite vardą „Mano bankas“ ir spauskite **Išsaugoti** („iPhone“ – **Atlikta**).
+      Telefone surinkite banko kortelėje nurodytą numerį. Spauskite **Kurti naują kontaktą** (1) („iPhone“ – **Įtraukti numerį**, tada **Sukurti naują adresatą**). Įrašykite vardą „Mano bankas“ ir spauskite **Išsaugoti** („iPhone“ – **Atlikta**).
 
-      Abejodami skambinkite patys: net „Mano bankas“ ekrane gali būti sukčiai.
+      Abejodami skambinkite patys: net kai ekrane – „Mano bankas“, gali skambinti sukčiai.
     image:
       src: media/shared/safety/save-number.svg
-      alt: Kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris įvestas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogus su pliusu), pažymėtas 1.
+      alt: Kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris surinktas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogus su pliusu), pažymėtas 1.
       marked: [Kurti naują kontaktą]
       unmarked: {Įtraukti numerį: device, Sukurti naują adresatą: device, Išsaugoti: later, Atlikta: later}
     tip: 'Jau paspaudėte ar sumokėjote? Iškart skambinkite bankui ir policijai. Lietuvoje apie sukčius praneškite policijai: 112 arba [epolicija.lt](https://www.epolicija.lt). Apie netikrą žinutę ar svetainę galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.'
 ---
-Apgauti galima bet ką. Ši pamoka parodo tris dažnus sukčių būdus ir ką tada daryti.
+Apgauti galima bet ką. Šioje pamokoje parodyti trys dažni sukčiavimo būdai ir pasakyta, ką tada daryti.

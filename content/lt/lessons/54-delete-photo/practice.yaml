@@ -25,7 +25,7 @@ check:
       - text: Taip, šiukšliadėžė saugo amžinai.
         why: Saugo tik 30 dienų.
       - text: Taip, jei telefonas naujas.
-        why: Telefono amžius nesvarbu. Po 30 dienų nuotrauka dingsta.
+        why: Nesvarbu, ar telefonas naujas. Po 30 dienų nuotrauka dingsta.
       - text: Ne, ji ten guli tik 30 dienų.
         right: true
         why: Po to ji ištrinama visam laikui.

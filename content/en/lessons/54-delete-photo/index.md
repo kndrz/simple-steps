@@ -16,7 +16,7 @@ status: published
 order: 117
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "c92231f9838e", practice: "0361d4b559f4"}
+translatedFrom: {lang: lt, source: "70eb63857ac7", practice: "db11ad5054c8"}
 title: Delete a photo and get it back
 summary: You delete a photo you don't need in a few presses. Deleted the wrong one? For 30 days you can still bring it back.
 minutes: 4

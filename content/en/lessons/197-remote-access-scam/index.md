@@ -4,7 +4,7 @@ status: published
 order: 433
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "7598a9f15565", practice: "fedb39ad1155"}
+translatedFrom: {lang: lt, source: "cef81f46daa5", practice: "1589e17e19b4"}
 countryChecked: [step 3 warning, step 3 tip]
 title: A caller says to install a program? Hang up
 summary: The “bank” or a “technician” asks you to install a program so they can help. Then they see your screen and can take your money.

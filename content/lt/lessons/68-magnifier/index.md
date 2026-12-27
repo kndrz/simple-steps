@@ -23,8 +23,8 @@ uses: [take-photo]
 platforms: [android, iphone]
 short:
   - Atidarykite kamerą ir nukreipkite ją į smulkų tekstą.
-  - Uždėkite du pirštus ant ekrano ir atitraukite juos vieną nuo kito – raidės padidės.
-  - Neryšku? Atitraukite telefoną šiek tiek toliau ir paspauskite ekraną ant teksto.
+  - Padėkite du pirštus ant ekrano ir išskėskite juos – raidės padidės.
+  - Neryšku? Atitraukite telefoną šiek tiek toliau ir ekrane paspauskite tekstą.
   - Rankos dreba? Nufotografuokite ir padidinkite nuotrauką.
 steps:
   - title: Telefonas – didinamasis stiklas
@@ -36,18 +36,18 @@ steps:
   - title: Priartinkite
     kind: do
     away: true
-    text: Atidarykite kamerą ir nukreipkite ją į smulkų tekstą. Uždėkite du pirštus ant ekrano ir atitraukite juos vieną nuo kito (1). Raidės padidės.
+    text: Atidarykite kamerą ir nukreipkite ją į smulkų tekstą. Padėkite du pirštus ant ekrano ir išskėskite juos (1). Raidės padidės.
     image:
       src: media/shared/magnify/magnify-zoom.svg
-      alt: Telefonas su kamera, ekrane – teksto eilutės. 1 – apibrėžti du pirštai, kurie skleidžiasi į šonus.
-    tip: Vaizdas neryškus? Atitraukite telefoną šiek tiek toliau ir paspauskite ekraną ant teksto – kamera jį paryškins.
+      alt: Telefonas su kamera, ekrane – teksto eilutės. 1 – apibrėžti du į šonus išskečiami pirštai.
+    tip: Vaizdas neryškus? Atitraukite telefoną šiek tiek toliau ir ekrane paspauskite tekstą – kamera jį paryškins.
   - title: Užfiksuokite vaizdą
     kind: do
     away: true
-    text: Rankos dreba ir tekstas šokinėja? Paspauskite didelį apvalų mygtuką. Tada paspauskite mažą paveikslėlį šalia jo (1) ir nuotraukoje atitraukite du pirštus (2).
+    text: Rankos dreba ir tekstas šokinėja? Paspauskite didelį apvalų mygtuką. Tada paspauskite mažą paveikslėlį šalia jo (1) ir nuotraukoje išskėskite du pirštus (2).
     image:
       src: media/shared/basics/photo-zoom.svg
-      alt: 'Du telefonai. 1 – kameroje apibrėžtas mažas paveikslėlis šalia apvalaus mygtuko. 2 – atidaryta nuotrauka ir du pirštai, kurie skleidžiasi į šonus.'
-    tip: Perskaitėte? Nuotrauką galite ištrinti šiukšliadėžės ženklu.
+      alt: 'Du telefonai. 1 – kameroje apibrėžtas mažas paveikslėlis šalia apvalaus mygtuko. 2 – atidaryta nuotrauka ir du į šonus išskečiami pirštai.'
+    tip: Perskaitėte? Nuotrauką galite ištrinti – paspauskite šiukšliadėžės ženklą.
 ---
 Kamera nieko neišsaugo, kol nepaspaudžiate apvalaus mygtuko.

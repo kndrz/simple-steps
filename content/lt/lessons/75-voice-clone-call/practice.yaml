@@ -8,7 +8,7 @@ check:
       - text: Padedu ragelį ir skambinu broliui numeriu iš kontaktų.
         right: true
         why: Tikras brolis atsilieps savo numeriu. Sukčius – ne.
-      - text: Perverdu – juk tai jo balsas.
+      - text: Pervedu – juk tai jo balsas.
         why: Balsą galima nukopijuoti. Pinigai atitektų sukčiams.
       - text: Prašau perskambinti vėliau iš to paties numerio.
         why: Sukčius ir perskambins. Skambinkite patys numeriu, kurį jau turite.
@@ -25,8 +25,8 @@ check:
     answers:
       - text: Sukčiai – žodžio jie nežinojo.
         right: true
-        why: Tikra dukra žodį žino. Išsisukinėjimas ir skubėjimas – sukčių ženklai.
+        why: Tikra dukra žodį žino. Išsisukinėjimas ir skubėjimas išduoda sukčius.
       - text: Dukra, tik labai skubėjo.
         why: Ir skubėdama dukra žodį žinotų. Paskambinkite jai patys.
-      - text: Nežinia, tad perversiu dalį.
+      - text: Nežinia, tad pervesiu dalį.
         why: Nieko neperveskite. Paskambinkite dukrai jos numeriu.

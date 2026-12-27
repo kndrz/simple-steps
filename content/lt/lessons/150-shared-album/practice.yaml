@@ -3,14 +3,14 @@
 check:
   - question: Po vestuvių visi turi savo nuotraukų. Kaip jas surinkti?
     answers:
-      - text: Kiekvienas siunčia man po vieną žinute.
+      - text: Kiekvienas man siunčia po vieną nuotrauką žinute.
         why: Taip jos išsibarsto ir praranda kokybę. Sukurkite bendrą albumą.
       - text: Sukuriu bendrą albumą ir pakviečiu visus.
         right: true
         why: Kiekvienas prideda savo, ir visos nuotraukos – vienoje vietoje.
       - text: Paprašau visų įkelti nuotraukas į socialinį tinklą viešai.
-        why: Tada jas mato visi nepažįstami. Bendras albumas – tik saviems.
-  - question: Albumo nuorodą norite nusiųsti. Kur ją dedate?
+        why: Tada jas matys ir nepažįstami žmonės. Bendras albumas – tik saviems.
+  - question: Norite nusiųsti albumo nuorodą. Kur ją dedate?
     answers:
       - text: Viešame socialinio tinklo įraše.
         why: Nuorodą turintis žmogus albumą mato. Siųskite tik saviems.
@@ -21,7 +21,7 @@ check:
         why: Slaptažodžio nereikia – užtenka nuorodos. Siųskite tik saviems.
   - question: Sesuo turi „Android“, jūs – „iPhone“. Ar ji pamatys jūsų albumą?
     answers:
-      - text: Ne, tik „iPhone“ turintys.
+      - text: Ne, albumą mato tik turintys „iPhone“.
         why: Ji pamatys per nuorodą.
       - text: Taip, jei nusiųsite nuorodą.
         right: true

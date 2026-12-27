@@ -4,7 +4,7 @@ check:
   - question: Norite atidaryti aplanką. Ką darote?
     image:
       src: media/shared/mouse/mouse-folder.svg
-      alt: 'Kompiuterio langas su šešiais aplankais; ant vieno – pelės rodyklė.'
+      alt: 'Kompiuterio langas su šešiais aplankais; ant vieno – pelės žymeklis.'
     answers:
       - text: Du kartus greitai spustelėju.
         right: true
@@ -12,20 +12,20 @@ check:
       - text: Spustelėju vieną kartą ir laukiu.
         why: Vienas spustelėjimas aplanką tik pažymi. Spustelėkite du kartus.
       - text: Pasuku pelės ratuką.
-        why: Ratukas slenka, o ne atidaro. Spustelėkite du kartus.
+        why: Sukant ratuką, puslapis slenka, bet aplankas neatsidaro. Spustelėkite du kartus.
   - question: Nešiojamasis kompiuteris be pelės. Kaip spustelėti dešiniuoju mygtuku?
     answers:
-      - text: Prijungiu pelę – kitaip neišeis.
+      - text: Prijungiu pelę – kitaip nepavyks.
         why: Nereikia. Užtenka jutiklinio pulto ir dviejų pirštų.
       - text: Paspaudžiu jutiklinį pultą dviem pirštais.
         right: true
-        why: Du pirštai iškart – tas pats, kas dešinysis mygtukas.
+        why: Du pirštai vienu metu – tas pats, kas dešinysis mygtukas.
       - text: Laikau pirštą ant jutiklinio pulto.
         why: Taip meniu neatsiras. Paspauskite jutiklinį pultą dviem pirštais.
   - question: Netyčia atsidarė meniu, kurio nereikia. Kaip jį uždaryti?
     answers:
       - text: Išjungiu kompiuterį.
-        why: Nereikia. Užtenka Esc arba spustelėti šalia meniu.
+        why: Nereikia. Užtenka paspausti Esc arba spustelėti šalia meniu.
       - text: Spustelėju pirmą meniu eilutę.
         why: Taip pasirinksite veiksmą, o ne uždarysite meniu.
       - text: Paspaudžiu Esc.

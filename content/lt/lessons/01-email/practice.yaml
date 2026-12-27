@@ -3,7 +3,7 @@
 # kalbos raidės, kurių nėra tarp a–z; atsakymuose vardas parašytas paprastomis raidėmis ir su tarpu.
 # „Try it“ ekrano nėra: tikras „Google“ puslapis atsidaro vienu paspaudimu.
 check:
-  - question: Jūsų vardas – Rūta Žemaitė. Apibrėžtame laukelyje sugalvojate savo adresą. Kuris tinka?
+  - question: Jūsų vardas – Rūta Žemaitė. Į apibrėžtą laukelį rašote savo sugalvotą adresą. Kuris tinka?
     image:
       src: third-party/lt/01-email/5.webp
       alt: „Google“ puslapis „El. pašto adreso kūrimas“. Apibrėžtas tuščias laukelis adresui, į jį rodo rodyklė.
@@ -31,6 +31,6 @@ check:
         right: true
         why: Laiškai laikomi internete, ne telefone. Prisijungę matysite visus.
       - text: Susikuriu naują adresą.
-        why: Naujame adrese senų laiškų nebus. Prisijunkite senuoju adresu.
+        why: Naujoje dėžutėje senų laiškų nebus. Prisijunkite senuoju adresu.
       - text: Niekaip, jie liko sename telefone.
         why: Laiškai laikomi internete. Juos matysite bet kuriame telefone, prisijungę tuo pačiu adresu.

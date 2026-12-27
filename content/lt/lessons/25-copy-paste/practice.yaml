@@ -15,7 +15,7 @@ check:
     answers:
       - text: Nukopijuosiu ir įklijuosiu.
         right: true
-        why: Taip nesuklysite nė dėl vieno ženklo.
+        why: Taip nesupainiosite nė vieno ženklo.
       - text: Perrašysiu po vieną ženklą.
         why: Taip lengva suklysti. Nukopijuokite ir įklijuokite.
       - text: Paprašysiu sugalvoti trumpesnį.
@@ -27,8 +27,8 @@ check:
     answers:
       - text: Ne. Jos žinutė lieka tokia, kokia buvo.
         right: true
-        why: Kopija lieka jūsų telefone ar kompiuteryje. Anai niekas nesiunčiama ir nepranešama.
+        why: Kopija lieka jūsų telefone ar kompiuteryje. Anai nieko nesiunčiama ir nepranešama.
       - text: Taip, ji gaus pranešimą.
-        why: Kopijuojant niekas nesiunčiama. Ana nieko negauna.
+        why: Kopijuojant nieko nesiunčiama. Ana nieko negauna.
       - text: Taip, žinutė iš jos pokalbio dings.
         why: Kopijuojant niekas nedingsta. Žinutė lieka ten, kur buvo.

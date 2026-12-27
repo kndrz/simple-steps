@@ -17,7 +17,7 @@ group: life
 reviewed: 2026-12-26
 unverified: "„Edge“ mygtuko „Įrašyti kaip“ ir „Chromebook“ programos „Galerija“ mygtuko „Išsaugoti“ lietuviškai tikrame ekrane niekas nematė"
 title: Užpildykite PDF formą kompiuteryje
-summary: Gavote formą PDF? Užpildykite ją tiesiai kompiuteryje ir išsaugokite – spausdinti nereikia.
+summary: Gavote PDF formą? Užpildykite ją tiesiai kompiuteryje ir išsaugokite – spausdinti nereikia.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -27,17 +27,17 @@ uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
   - Dukart spustelėkite PDF – jis atsidarys.
-  - Spustelėkite laukelį ir rašykite. Į kitą laukelį pereisite su „Tab“.
-  - Baigę išsaugokite nauju vardu, su pavarde – tą ir siųsite.
+  - Spustelėkite laukelį ir rašykite. Į kitą laukelį pereisite klavišu Tab.
+  - Baigę išsaugokite failą nauju pavadinimu, su pavarde – jį ir siųsite.
   - Atidarykite naująjį failą ir patikrinkite, ar įrašai liko.
 steps:
-  - title: Atsiuntė formą PDF
+  - title: Gavote PDF formą
     kind: read
     text: |
-      Seniūnija atsiuntė prašymo formą PDF. Ją reikia užpildyti ir grąžinti.
+      Seniūnija atsiuntė PDF prašymo formą. Ją reikia užpildyti ir grąžinti.
     compare:
       - text: Išspausdinti, užpildyti ranka ir nuskenuoti
-        why: Ilgai, o ranka rašytą tekstą sunkiau perskaityti.
+        why: Ilgai truks, o ranka rašytą tekstą sunkiau perskaityti.
         good: false
       - text: Užpildyti tiesiai kompiuteryje
         why: Tinka. Spustelite laukelį ir rašote.
@@ -46,17 +46,17 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Dukart spustelėkite PDF failą. Spustelėkite pirmą laukelį (1) ir rašykite. Į kitą laukelį pereisite su „Tab“ arba spustelėję jį.
+    text: Dukart spustelėkite PDF failą. Spustelėkite pirmą laukelį (1) ir rašykite. Į kitą laukelį pereisite klavišu Tab arba jį spustelėję.
     image:
       src: media/shared/pdf/pdf-fill.svg
       alt: 'Atidarytas dokumentas su keturiais melsvais laukeliais. 1 – apibrėžtas pirmasis laukelis su tekstu ir mirksinčiu brūkšneliu.'
-    tip: Atsiųstą PDF rasite aplanke „Atsisiuntimai“ („Mac“ – „Downloads“) – 53 pamoka parodo, kaip. Įdiegta „Adobe Acrobat Reader“? Tada PDF atsidarys joje – pildoma taip pat.
+    tip: Atsiųstą PDF rasite aplanke „Atsisiuntimai“ („Mac“ – „Downloads“) – kaip jį rasti, rodo 53 pamoka. Įdiegta „Adobe Acrobat Reader“? Tada PDF atsidarys šioje programoje – pildoma lygiai taip.
   - title: Išsaugokite
     kind: do
     only: [windows]
     away: true
     sensitive: true
-    text: Viršuje dešinėje spustelėkite **Įrašyti kaip** (1) – diskelį su pieštuku. Palikite aplanką „Atsisiuntimai“, prie vardo pridėkite pavardę ir spustelėkite „Įrašyti“.
+    text: Viršuje dešinėje spustelėkite **Įrašyti kaip** (1) – diskelį su pieštuku. Palikite aplanką „Atsisiuntimai“, prie failo pavadinimo pridėkite savo pavardę ir spustelėkite „Įrašyti“.
     image:
       src: media/shared/pdf/pdf-save-windows.svg
       alt: 'Atidarytas dokumentas. Viršuje dešinėje du diskelio ženklai, 1 – apibrėžtas antrasis, su pieštuku.'
@@ -67,7 +67,7 @@ steps:
     only: [mac]
     away: true
     sensitive: true
-    text: Viršuje spustelėkite **File** (1), tada **Export as PDF** (2). Prie vardo pridėkite pavardę, palikite tą patį aplanką ir spustelėkite „Save“.
+    text: Viršuje spustelėkite **File** (1), tada **Export as PDF** (2). Prie failo pavadinimo pridėkite savo pavardę, palikite tą patį aplanką ir spustelėkite „Save“.
     image:
       src: media/shared/pdf/pdf-save-mac.svg
       alt: 'Viršutinė meniu juosta, 1 – apibrėžta antra eilutės dalis. 2 – atsidariusiame meniu apibrėžta viena eilutė.'
@@ -78,7 +78,7 @@ steps:
     only: [chromebook]
     away: true
     sensitive: true
-    text: Viršuje dešinėje spustelėkite rodyklę šalia mėlyno mygtuko „Išsaugoti“ (1). Išsaugokite nauju vardu – prie jo pridėkite pavardę.
+    text: Viršuje dešinėje spustelėkite rodyklę šalia mėlyno mygtuko „Išsaugoti“ (1). Išsaugokite nauju pavadinimu – prie jo pridėkite savo pavardę.
     image:
       src: media/shared/pdf/pdf-save-chromebook.svg
       alt: 'Atidarytas dokumentas. Viršuje dešinėje mėlynas mygtukas, 1 – apibrėžta rodyklė jo dešinėje pusėje.'
@@ -87,7 +87,7 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Aplanke, kur išsaugojote, dukart spustelėkite naują failą su pavarde (1). Įrašai turi būti.
+    text: Aplanke, kur išsaugojote, dukart spustelėkite naują failą su pavarde (1). Įrašai turi būti likę.
     image:
       src: media/shared/pdf/pdf-reopen.svg
       alt: 'Failų langas su dviem dokumentais. 1 – apibrėžtas antrasis, su mėlynomis eilutėmis.'

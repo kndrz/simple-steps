@@ -27,7 +27,7 @@ teaches: [copy-paste]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Telefone palaikykite pirštą ant žinutės, kol atsiras meniu. Spauskite **Kopijuoti**.
-  - Tada palaikykite pirštą laukelyje, kur tekstas turi atsirasti. Spauskite **Įklijuoti**.
+  - Tada palaikykite pirštą ant laukelio, kuriame tekstas turi atsirasti. Spauskite **Įklijuoti**.
   - Kompiuteryje pažymėkite tekstą pele. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite C. Ten, kur reikia, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.
 explain:
   diagram: flow
@@ -68,17 +68,17 @@ steps:
         text: Naujas poliklinikos adresas – Liepų g. 12, antras aukštas.
     image:
       src: media/shared/basics/computer-copy.svg
-      alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės rodyklė.'
-    tip: Pažymėjote ne viską? Spustelėkite tuščioje vietoje ir patempkite dar kartą. Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.
+      alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės žymeklis.'
+    tip: Pažymėjote ne viską? Spustelėkite tuščioje vietoje ir patempkite dar kartą. Nešiojamajame kompiuteryje nėra pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.
   - title: Įklijuokite žinutę
     kind: do
     only: [android, iphone]
     away: none
     field: Įklijuokite čia
-    text: Palaikykite pirštą laukelyje ir spauskite **Įklijuoti**. Žinutė atsirado? Pavyko.
+    text: Palaikykite pirštą ant laukelio ir spauskite **Įklijuoti**. Žinutė atsirado? Pavyko.
     image:
       src: media/shared/phone/paste.svg
-      alt: 'Telefone pirštas laikomas tuščiame teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: 'Telefone pirštas laikomas ant tuščio teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą.
   - title: Įklijuokite žinutę
@@ -89,7 +89,7 @@ steps:
     text: Spustelėkite baltą laukelį „Įklijuokite čia“ (1). Tada, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Atsirado Anos žinutė? Pavyko.
     image:
       src: media/shared/basics/computer-paste-field.svg
-      alt: 'Baltas laukelis su užrašu virš jo. Jame trys įklijuotos eilutės, mirksintis brūkšnelis ir pelės rodyklė. Laukelis apibrėžtas ir pažymėtas 1.'
+      alt: 'Baltas laukelis su užrašu virš jo. Jame trys įklijuotos eilutės, mirksintis brūkšnelis ir pelės žymeklis. Laukelis apibrėžtas ir pažymėtas 1.'
     tip: Nieko neatsirado? Grįžkite atgal ir nukopijuokite žinutę dar kartą.
   - title: Dabar – tikra žinutė
     kind: do
@@ -107,7 +107,7 @@ steps:
     text: Raskite laišką su adresu ar telefono numeriu. Spustelėkite prieš pirmą žodį ir, laikydami nuspaustą pelės mygtuką, patempkite iki galo – tekstas pasidarys mėlynas (1). Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite C. Įklijuokite jį į laišką artimam žmogui ir išsiųskite.
     image:
       src: media/shared/basics/computer-copy.svg
-      alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės rodyklė.'
-    tip: 'Įklijuoti: spustelėkite laiško laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Nešiojamasis kompiuteris be pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.'
+      alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės žymeklis.'
+    tip: 'Norėdami įklijuoti, spustelėkite laiško laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Nešiojamajame kompiuteryje nėra pelės? Paspauskite jutiklinę planšetę ir, nepakeldami piršto, slinkite iki galo.'
 ---
 Šito prireiks DI pamokose: ten kopijuosite tekstą į DI programėlę, o jos atsakymą – atgal.

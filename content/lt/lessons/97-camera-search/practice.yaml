@@ -3,13 +3,13 @@
 check:
   - question: Sode radote augalą ir nežinote jo pavadinimo. Ką darote?
     answers:
-      - text: Nufotografuoju jį paieškoje fotoaparatu.
+      - text: Atidarau paiešką fotoaparatu ir jį nufotografuoju.
         right: true
         why: „Google“ parodys panašius augalus ir jų pavadinimus.
       - text: Bandau aprašyti jį paieškoje žodžiais.
         why: Galima, bet sunku. Nuotrauka pasako daugiau.
       - text: Nuskinu ir nešu į parduotuvę paklausti.
-        why: Galima, bet ilgai. Nuotrauka atsakys iš karto.
+        why: Galima, bet ilgai užtruksite. Paieška fotoaparatu atsakys iš karto.
   - question: Miške radote grybą. Paieška fotoaparatu sako, kad jis valgomas. Ką darote?
     answers:
       - text: Kepu vakarienei.
@@ -18,13 +18,13 @@ check:
         right: true
         why: Telefono atsakymas – tik spėjimas. Valgykite tik tai, ką patvirtino žinovas.
       - text: Nufotografuoju dar kartą ir valgau.
-        why: Antra nuotrauka nepadaro spėjimo patikimu. Pasitarkite su žinovu.
+        why: Nuo antros nuotraukos spėjimas netampa patikimesnis. Pasitarkite su žinovu.
   - question: Nufotografavote detalę, bet atsakymai visai ne apie ją. Ką bandote?
     answers:
       - text: Perku pirmą parodytą daiktą.
         why: Jei atsakymai netinka, ir pirkinys gali netikti.
-      - text: Fotografuoju iš arčiau ir šviesiau.
+      - text: Fotografuoju iš arčiau ir prie šviesos.
         right: true
-        why: Kai detalė didelė ir aiški, paieška atpažįsta geriau.
+        why: Kai detalė nuotraukoje didelė ir aiški, paieška ją atpažįsta geriau.
       - text: Ištrinu „Chrome“.
         why: Nereikia. Užtenka geresnės nuotraukos.

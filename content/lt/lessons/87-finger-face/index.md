@@ -39,32 +39,32 @@ uses: [screen-lock]
 skills: {finger-face-unlock: Atrakinti telefoną pirštu ar veidu}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atidarykite **Nustatymai**, paieškoje parašykite „piršt“ ir paspauskite piršto atspaudo eilutę.
-  - „iPhone“ telefone atidarykite **Nustatymai**, **„Face ID“ ir prieigos kodas**, tada **Nustatyti „Face ID“**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paieškoje parašykite „piršt“ ir paspauskite piršto atspaudo eilutę.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite **„Face ID“ ir prieigos kodas**, tada **Nustatyti „Face ID“**.
   - Įrašykite savo kodą, tada kelis kartus palieskite jutiklį pirštu arba lėtai pasukite galvą ratu.
   - Paleistas iš naujo telefonas vėl paprašys kodo. Kodą laikykite užsirašę namuose, ne prie telefono.
 steps:
-  - title: Raskite piršto atspaudą
+  - title: Raskite piršto atspaudo nustatymą
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „piršt“ – tiek užtenka – ir paspauskite eilutę su piršto atspaudo ženklu (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „piršt“ – tiek užtenka – ir paspauskite eilutę su piršto atspaudo ženklu (2).
     image:
       src: media/shared/lock/finger-find-android.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su piršto atspaudo ženklu.'
       marked: [didinamąjį stiklą]
       unmarked: {Nustatymai: earlier}
-    tip: „Samsung“ telefone eilutė vadinasi „Pirštų atspaudai“, kituose – „Piršto atspaudas“. Telefonas anglų kalba? Parašykite „fingerprint“.
-  - title: Pridėkite pirštą
+    tip: „Samsung“ telefone eilutė vadinasi „Pirštų atspaudai“, kituose – „Piršto atspaudas“. Telefono kalba – anglų? Parašykite „fingerprint“.
+  - title: Pridėkite piršto atspaudą
     kind: do
     only: [android]
     away: true
     sensitive: true
-    text: Įrašykite PIN kodą ir paspauskite „Sutinku“ arba „Tęsti“, kol pasirodys piršto atspaudo ženklas. Uždėkite ant jo pirštą (1). Kai telefonas suvibruos, patraukite ir vėl uždėkite, kol ratas užsipildys (2).
+    text: Įrašykite PIN kodą ir spauskite „Sutinku“ arba „Tęsti“, kol pasirodys piršto atspaudo ženklas. Uždėkite ant jo pirštą (1). Kai telefonas suvibruos, pirštą patraukite ir vėl uždėkite. Kartokite, kol ratas užsipildys (2).
     image:
       src: media/shared/lock/finger-add-android.svg
       alt: 'Du telefonai. 1 – ekrano apačioje apibrėžtas pilkas piršto atspaudo ženklas. 2 – kitame ekrane apibrėžtas tas pats ženklas, aplink jį – pilnas žalias ratas.'
-    tip: Ženklo ekrane nėra? Jutiklis yra šoniniame mygtuke arba nugarėlėje – lieskite ten. Telefonas piršto atspaudą gali vadinti „kontroliniu kodu“ – tai tas pats. Kodo dar nėra? Telefonas pirma paprašys jį sukurti. Pirštas jau įrašytas? Eikite į kitą žingsnį.
+    tip: Ženklo ekrane nėra? Jutiklis yra šoniniame mygtuke arba nugarėlėje – lieskite ten. Telefonas piršto atspaudą gali vadinti „kontroliniu kodu“ – tai tas pats. Kodo dar nėra? Telefonas pirma paprašys jį sukurti. Atspaudas jau įrašytas? Eikite į kitą žingsnį.
   - title: Užrakinkite ir atrakinkite
     kind: do
     only: [android]
@@ -74,13 +74,13 @@ steps:
     image:
       src: media/shared/lock/finger-try-android.svg
       alt: 'Du telefonai. 1 – užgesusio telefono šone apibrėžtas mygtukas. 2 – užrakintame ekrane apačioje apibrėžtas piršto atspaudo ženklas.'
-    tip: Neatpažįsta? Nusišluostykite pirštą ir bandykite dar kartą arba įrašykite kodą. Kitos rankos pirštą galite pridėti tame pačiame puslapyje.
+    tip: Neatpažįsta? Nusišluostykite pirštą ir bandykite dar kartą arba įrašykite kodą. Kitos rankos piršto atspaudą galite pridėti tame pačiame puslapyje.
   - title: Atidarykite „Face ID“
     kind: do
     only: [iphone]
     away: true
     sensitive: true
-    text: Atidarykite **Nustatymai** ir paspauskite **„Face ID“ ir prieigos kodas** (1). Įrašykite savo kodą, tada paspauskite **Nustatyti „Face ID“** (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite **„Face ID“ ir prieigos kodas** (1). Įrašykite savo kodą, tada paspauskite **Nustatyti „Face ID“** (2).
     image:
       src: media/shared/lock/faceid-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su veido ženklu. 2 – kitame ekrane po pilkais jungikliais apibrėžta mėlyna eilutė.'
@@ -97,7 +97,7 @@ steps:
       src: media/shared/lock/faceid-scan-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – apačioje apibrėžtas mėlynas mygtukas. 2 – kitame ekrane apibrėžtas veidas apskritime, aplink jį – brūkšneliai, dauguma žali.'
       marked: [Pradėti]
-    tip: Paklaus apie kaukę? Tinka bet kuris atsakymas. Pabaigoje paspauskite mygtuką ekrano apačioje. Pridėjote pirštą su „Touch ID“? Šį žingsnį praleiskite.
+    tip: Paklaus apie kaukę? Tinka bet kuris atsakymas. Pabaigoje paspauskite mygtuką ekrano apačioje. Pridėjote piršto atspaudą („Touch ID“)? Šį žingsnį praleiskite.
   - title: Užrakinkite ir atrakinkite
     kind: do
     only: [iphone]
@@ -107,6 +107,6 @@ steps:
     image:
       src: media/shared/lock/faceid-try-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – užgesusio telefono šone apibrėžtas mygtukas. 2 – užrakintame ekrane viršuje atvira spynelė, apačioje apibrėžtas brūkšnys.'
-    tip: Neatpažino? Braukite aukštyn ir įrašykite kodą – taip irgi galima. Su „Touch ID“ paspauskite apvalų mygtuką ir palikite ant jo pirštą.
+    tip: Neatpažino? Braukite aukštyn ir įrašykite kodą – taip irgi galima. Telefone su „Touch ID“ paspauskite apvalų mygtuką ir palaikykite ant jo pirštą.
 ---
 Paleistas iš naujo telefonas pirma paprašys kodo, paskui pirštas ar veidas vėl veiks. Kodą laikykite užsirašę namuose, ne prie telefono.

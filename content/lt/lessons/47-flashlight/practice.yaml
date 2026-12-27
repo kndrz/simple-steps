@@ -20,12 +20,12 @@ check:
         why: Tas pats ženklas įjungia ir išjungia.
       - text: Palaukiu, kol išsijungs pats.
         why: Pats jis neišsijungs ir eikvos akumuliatorių. Paspauskite ženklą.
-  - question: Braukėte žemyn, bet žibintuvėlio ženklo skydelyje nematote. Ką darote?
+  - question: Perbraukėte žemyn, bet žibintuvėlio ženklo skydelyje nematote. Ką darote?
     answers:
       - text: Nusprendžiu, kad telefonas jo neturi.
         why: Beveik kiekvienas telefonas jį turi. Ženklas gali būti paslėptas.
       - text: Ieškau žibintuvėlio programėlės parduotuvėje.
-        why: Nereikia. Žibintuvėlis jau yra telefone, ženklas tiesiog dar nesimato.
+        why: Nereikia. Žibintuvėlis jau yra telefone, ženklo tiesiog dar nematyti.
       - text: Braukiu žemyn dar kartą.
         right: true
-        why: Skydelis išsiskleis visas. „Android“ telefone daugiau mygtukų atsiranda braukus antrą kartą.
+        why: Skydelis išsiskleis visas. „Android“ telefone daugiau mygtukų atsiranda perbraukus antrą kartą.

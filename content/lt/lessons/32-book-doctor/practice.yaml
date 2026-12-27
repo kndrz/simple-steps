@@ -3,14 +3,14 @@
 # „Try it“ ekrano nėra: mokinys ieško tikroje svetainėje neprisijungęs (2 ir 3 žingsniai), tai nieko nekainuoja
 # ir nieko neužregistruoja.
 check:
-  - question: Šiandien gruodžio 14-oji. Ieškote akių gydytojo savo savivaldybėje. Laikai tokie. Ką darote?
+  - question: Šiandien gruodžio 14-oji. Ieškote akių gydytojo savo savivaldybėje. Paieška rodo tokius laikus. Ką darote?
     image:
       src: media/shared/services/doctor-rows.svg
       alt: 'Registracijos svetainė telefone, dešinėje padidintas sąrašas. Eilutėse – datos ir laikai: pirmoji 2027-01-14 08:20, paskutinė 2027-01-22 15:30.'
     answers:
       - text: Paieškoje pasirenku gretimą savivaldybę.
         right: true
-        why: Čia laukti mėnesį, o ten gali būti ir anksčiau. Paieška nieko nekainuoja.
+        why: Čia tektų laukti mėnesį, o ten gali būti ir ankstesnių laikų. Paieška nieko nekainuoja.
       - text: Registruojuosi pas kardiologą, jis laisvas anksčiau.
         why: Tai kitas gydytojas, akių jis netikrins. Geriau paieškokite gretimoje savivaldybėje.
       - text: Vakare ieškau dar kartą lygiai taip pat.
@@ -18,16 +18,16 @@ check:
   - question: Odos gydytojo eilutėje parašyta „Su siuntimu“. Siuntimo neturite. Ką darote?
     answers:
       - text: Registruojuosi vis tiek, gal priims.
-        why: Eilutė sako, kad šiam vizitui reikia siuntimo. Jį išrašo šeimos gydytojas.
+        why: Eilutėje parašyta, kad šiam vizitui reikia siuntimo. Jį išrašo šeimos gydytojas.
       - text: Ieškau eilutės „Be siuntimo“ arba gaunu siuntimą.
         right: true
         why: „Su siuntimu“ reiškia, kad šiam vizitui reikia gydytojo siuntimo.
-      - text: Uždarau svetainę. Internetu neišeis.
-        why: Išeis. Sąraše būna ir vizitų be siuntimo.
+      - text: Uždarau svetainę. Internetu nepavyks.
+        why: Pavyks. Sąraše būna ir vizitų be siuntimo.
   - question: Užsiregistravote, bet tą dieną ateiti nebegalėsite. Ką darote?
     answers:
       - text: Nieko. Tiesiog neateinu.
-        why: Laikas liks užimtas, nors jo reikia kitam žmogui. Atšaukti užtrunka minutę.
+        why: Laikas liks užimtas, nors jo reikia kitam žmogui. Vizitą atšauksite per minutę.
       - text: Registruojuosi kitam laikui, o senąjį palieku.
         why: Taip užimsite du laikus. Senąjį vizitą atšaukite.
       - text: Prisijungiu ir vizitą atšaukiu ten pat, kur jis rodomas.

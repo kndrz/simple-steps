@@ -1,10 +1,10 @@
-Subject: Jūsų paskyra svetainėje {{site.name}} bus ištrinta po {DAYS} dienų
+Subject: Jūsų paskyra svetainėje „{{site.name}}“ bus ištrinta po {DAYS} dienų
 
 Sveiki,
 
-šiuo el. pašto adresu išsaugojote savo pažangą svetainėje {{site.name}}, bet jau apie {MONTHS} mėn. nesate prisijungę.
+šiuo el. pašto adresu išsaugojote savo pažangą svetainėje „{{site.name}}“, bet jau apie {MONTHS} mėn. nesate prisijungę.
 
-Kad apsaugotume jūsų privatumą, po {DAYS} dienų ištrinsime jūsų paskyrą: el. pašto adresą, atliktas užduotis ir baigtas pamokas.
+Kad apsaugotume jūsų privatumą, po {DAYS} dienų ištrinsime paskyrą: el. pašto adresą, atliktas užduotis ir baigtas pamokas.
 
 Norite paskyrą pasilikti? Užtenka vieną kartą prisijungti:
 {{site.home}}save/

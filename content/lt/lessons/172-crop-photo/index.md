@@ -16,7 +16,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "„iPhone“ ir „Samsung Galerijos“ eiga ir žodžiai paimti iš vadovų anglų kalba; lietuviškų žodžių tikrame telefone niekas nematė"
 title: Apkirpkite ir pasukite nuotrauką prieš siųsdami
-summary: Dokumentas nuotraukoje su visu stalu aplink ar gulsčias? Per pusę minutės paliksite tik tai, kas svarbu.
+summary: Nuotraukoje aplink dokumentą matyti visas stalas arba dokumentas guli šonu? Per pusę minutės paliksite tik tai, kas svarbu.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -26,14 +26,14 @@ platforms: [android, iphone]
 short:
   - Atidarykite nuotrauką ir paspauskite redagavimo ženklą – slankiklius.
   - Paspauskite apkirpimo ženklą ir tempkite kampus.
-  - Dokumentas šonu? Paspauskite pasukimo rodyklę.
-  - Išsaugokite – „Android“ varnele ir mygtuku, „iPhone“ – varnele ar „Atlikta“.
+  - Dokumentas guli šonu? Paspauskite pasukimo rodyklę.
+  - 'Išsaugokite: „Android“ telefone – varnele ir mygtuku, „iPhone“ – varnele ar „Atlikta“.'
 steps:
   - title: Atidarykite redagavimą
     kind: do
     away: true
     only: [android]
-    text: „Google“ nuotraukose atidarykite nuotrauką. Apačioje paspauskite slankiklių ženklą – **Redaguoti** (1), tada **Apkirpti** (2). „Samsung Galerijoje“ – pieštuką, ir apkirpimo rėmelis atsidarys iš karto.
+    text: „Google“ nuotraukose atidarykite nuotrauką. Apačioje paspauskite slankiklių ženklą – **Redaguoti** (1), tada **Apkirpti** (2). „Samsung Galerijoje“ paspauskite pieštuką – apkirpimo rėmelis atsiras iš karto.
     image:
       src: media/shared/crop/crop-android-edit.svg
       alt: 'Du telefonai. 1 – po nuotrauka apibrėžtas slankiklių ženklas. 2 – redagavimo juostoje apibrėžtas apkirpimo ženklas.'
@@ -51,21 +51,21 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Tempkite kampą (1) į vidų, kol liks tik dokumentas. Dokumentas šonu? Paspauskite pasukimo rodyklę. Baigę paspauskite varnelę (2), tada **Išsaugoti** (3). „Galerijoje“ varnelės nėra – iš karto **Išsaugoti**.
+    text: Tempkite kampą (1) į vidų, kol liks tik dokumentas. Dokumentas guli šonu? Paspauskite pasukimo rodyklę. Baigę paspauskite varnelę (2), tada **Išsaugoti** (3). „Galerijoje“ varnelės nėra – iš karto spauskite **Išsaugoti**.
     image:
       src: media/shared/crop/crop-android-crop.svg
       alt: 'Telefonas su nuotrauka rėmelyje. 1 – apibrėžtas viršutinis kairysis rėmelio kampas. 2 – po rėmeliu dešinėje apibrėžta mėlyna varnelė. 3 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Išsaugoti]
-    tip: Norite palikti ir pradinę nuotrauką? Rinkitės „Išsaugoti kaip kopiją“. Persigalvojote? „Redaguoti“ › „Grąžinti“.
+    tip: Norite palikti ir pradinę nuotrauką? Rinkitės „Išsaugoti kaip kopiją“. Persigalvojote? Paspauskite „Redaguoti“, tada „Grąžinti“.
   - title: Apkirpkite ir išsaugokite
     kind: do
     away: true
     only: [iphone]
-    text: Tempkite kampą (1) į vidų, kol liks tik dokumentas. Dokumentas šonu? Paspauskite pasukimo rodyklę. Tada viršuje dešinėje paspauskite varnelę (2) – senesnėje sistemoje ten užrašas **Atlikta**.
+    text: Tempkite kampą (1) į vidų, kol liks tik dokumentas. Dokumentas guli šonu? Paspauskite pasukimo rodyklę. Tada viršuje dešinėje paspauskite varnelę (2) – senesnėje sistemoje ten užrašas **Atlikta**.
     image:
       src: media/shared/crop/crop-iphone-crop.svg
       alt: 'Telefonas su nuotrauka rėmelyje. 1 – apibrėžtas viršutinis kairysis rėmelio kampas. 2 – viršuje dešinėje apibrėžta geltona varnelė.'
       marked: [Atlikta]
     tip: Persigalvojote? Vėl atidarykite redagavimą ir paspauskite „Atkurti“.
 ---
-Apkirptą nuotrauką siųskite kaip įprasta – pamoka „Nufotografuokite lapą ir nusiųskite“ rodo kaip.
+Apkirptą nuotrauką siųskite kaip įprasta. Kaip tai daroma, rodo pamoka „Nufotografuokite lapą ir nusiųskite“.

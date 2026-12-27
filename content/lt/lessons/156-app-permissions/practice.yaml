@@ -7,7 +7,7 @@ check:
         why: Šviesai mikrofono nereikia. Neleiskite.
       - text: Neleidžiu.
         right: true
-        why: Žibintuvėlis veiks ir be mikrofono. Jei prašo vis tiek, ištrinkite programėlę.
+        why: Žibintuvėlis veiks ir be mikrofono. Jei vis tiek prašo, ištrinkite programėlę.
       - text: Leidžiu, o vėliau pažiūrėsiu.
         why: Vėliau galite pamiršti. Geriau neleisti iš karto.
   - question: Žemėlapių programėlė prašo jūsų vietos. Ką pasirenkate?

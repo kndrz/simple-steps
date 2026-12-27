@@ -34,7 +34,7 @@ short:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Išsaugotą numerį rasite pagal vardą, o kai tas žmogus skambins, ekrane matysite jo vardą, ne skaičius.
+    text: Išsaugotą numerį rasite pagal vardą, o kai tas žmogus skambins, ekrane matysite jo vardą, ne skaitmenis.
     example:
       call:
         - them: Laba diena, čia elektrikas Tomas. Atvažiuosiu ketvirtadienį. Jei kas pasikeis, skambinkite šiuo numeriu.
@@ -46,21 +46,21 @@ steps:
     text: |
       Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite skambutį iš numerio be vardo (1), tada **Kurti naują kontaktą** (2).
 
-      Tokio skambučio nėra? Grįžkite prie šios pamokos, kai paskambins nepažįstamas numeris.
+      Tokio skambučio nėra? Grįžkite prie šios pamokos, kai sulauksite skambučio iš nepažįstamo numerio.
     image:
       src: media/shared/basics/contact-new-android.svg
       alt: 'Du „Android“ telefonai. 1 – skambučių sąraše apibrėžtas viršutinis skambutis. 2 – po juo atsidariusiame meniu apibrėžta eilutė su žmogumi ir pliusu.'
       marked: [Kurti naują kontaktą]
       unmarked: {Telefonas: earlier}
-    tip: Telefone kiti žodžiai? Ieškokite žmogaus su pliusu.
+    tip: 'Telefone kiti žodžiai? Ieškokite ženklo: žmogus su pliusu.'
   - title: Raskite skambutį
     kind: do
     only: [iphone]
     away: true
     text: |
-      Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite ⓘ šalia numerio be vardo (1). Tada **Sukurti naują adresatą** (2).
+      Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite ⓘ šalia numerio be vardo (1), tada **Sukurti naują adresatą** (2).
 
-      Tokio skambučio nėra? Grįžkite prie šios pamokos, kai paskambins nepažįstamas numeris.
+      Tokio skambučio nėra? Grįžkite prie šios pamokos, kai sulauksite skambučio iš nepažįstamo numerio.
     image:
       src: media/shared/basics/contact-new-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – skambučių sąraše apibrėžtas raidės i ženklas apskritime šalia viršutinio numerio. 2 – atsidariusiame puslapyje apibrėžta pirmoji eilutė.'
@@ -89,4 +89,4 @@ steps:
       marked: [Atlikta]
     tip: Rašykite taip, kaip ieškosite. Prirašykite, kuo žmogus dirba, ir rasite greičiau.
 ---
-Išsaugotas numeris skambinant rodo vardą, ne skaičius. Jį rasite ir kontaktuose.
+Kai skambins iš išsaugoto numerio, ekrane matysite vardą, ne skaitmenis. Numerį rasite ir kontaktuose.

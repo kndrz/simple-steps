@@ -72,4 +72,4 @@ steps:
       marked: [Sustabdyti]
     tip: Reikia dar kelių minučių? Nustatykite laikmatį iš naujo.
 ---
-Laikmačiui interneto nereikia. Jis suskambės, net jei telefone išjungtas garsas skambučiams – vis tiek patikrinkite pirmą kartą.
+Laikmačiui interneto nereikia. Jis suskambės, net jei telefone išjungtas skambučių garsas – vis tiek pirmą kartą patikrinkite.

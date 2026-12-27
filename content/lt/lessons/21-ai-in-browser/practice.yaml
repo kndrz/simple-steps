@@ -97,7 +97,7 @@ try:
         again: Skirtuko bendrinimo jungiklis – žemiau.
         hint: Paspauskite eilutę apie skirtuko bendrinimą.
   done:
-    text: 'Pratime išjungta. Dabar tikrai: naršyklėje „Chrome“ – kaip čia, „Edge“ – kaip 9 žingsnyje.'
+    text: 'Pratime išjungta. Dabar išjunkite iš tikrųjų: naršyklėje „Chrome“ – kaip čia, naršyklėje „Edge“ – kaip 9 žingsnyje.'
 
 # „Pasitikrinkite“ (docs/LESSONS.md, „Try it and Check yourself“). Verčiant: atsakymų tvarka, right: ir
 # paveikslėliai lieka.
@@ -121,7 +121,7 @@ check:
     answers:
       - text: Uždarau banko ir el. pašto skirtukus.
         right: true
-        why: Kur esate prisijungę jūs, ten prisijungęs ir agentas. Laikykite jį toliau nuo pinigų ir dokumentų.
+        why: Kur esate prisijungę jūs, ten prisijungęs ir agentas. Neleiskite jo prie pinigų ar dokumentų.
       - text: Prisijungiu prie banko, kad pabaigoje jis galėtų sumokėti.
         why: Perkate patys. Banke agentui ne vieta.
       - text: Duodu jam kortelės numerį, kad būtų greičiau.
@@ -135,8 +135,8 @@ check:
     answers:
       - text: Išjungiu jį naršyklės nustatymuose.
         right: true
-        why: Trys taškai, tada nustatymai. Ieškokite eilutės su žodžiu DI arba su DI pavadinimu.
+        why: Paspauskite tris taškus, tada nustatymus. Ieškokite eilutės su žodžiu DI arba su DI pavadinimu.
       - text: Įsidiegiu plėtinį, kuris blokuoja DI.
         why: Plėtinio nereikia, o netikrų „DI“ plėtinių daug. Jungiklis yra nustatymuose.
       - text: Nieko. Jo išjungti neįmanoma.
-        why: 'Įmanoma. Naudoti to neprivalote: jungiklis nustatymuose jį išjungia.'
+        why: 'Įmanoma. Naudotis juo neprivalote: jį išjungia jungiklis nustatymuose.'

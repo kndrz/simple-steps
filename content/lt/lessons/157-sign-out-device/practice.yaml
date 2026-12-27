@@ -10,13 +10,13 @@ check:
         why: Telefonas liks, o jūsų paštas jame nebeatsidarys.
       - text: Paprašau jo neatidarinėti mano pašto.
         why: Paprašyti galima, bet patikimiau atjungti.
-  - question: Įrenginių sąraše matote du telefonus tuo pačiu vardu. Ką darote?
+  - question: Įrenginių sąraše matote du telefonus tuo pačiu pavadinimu. Ką darote?
     answers:
       - text: Atjungiu tik viršutinį.
-        why: Abu gali būti tas pats ar skirtingi įrenginiai. Atjunkite abu.
+        why: Tai gali būti tas pats telefonas arba du skirtingi. Atjunkite abu.
       - text: Atjungiu abu.
         right: true
-        why: Taip tikrai neliks nė vieno.
+        why: Taip tikrai neliks nė vieno prijungto.
       - text: Nieko – tai klaida.
         why: Ne visada. Atjunkite abu, kad būtų saugu.
   - question: Telefoną pavogė, jūs jį atjungėte. Ką dar verta padaryti?

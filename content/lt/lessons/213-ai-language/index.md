@@ -43,8 +43,8 @@ short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
   - 'Parašykite: „Tu – padavėjas, aš – klientas. Rašyk angliškai po vieną trumpą sakinį ir lauk atsakymo. Klaidas paaiškink lietuviškai.“'
   - Atsakykite trumpai. Nežinote žodžio? Parašykite jį lietuviškai.
-  - Tikro vardo ir kitų savo duomenų nerašykite, sugalvokite.
-  - DI gali suklysti. Vaistų ir sutarčių žodžius patikrinkite kitur.
+  - Tikro vardo ir kitų savo duomenų nerašykite – sugalvokite netikrus.
+  - DI gali suklysti. Žodžius apie vaistus ir sutartis patikrinkite kitur.
 open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: kava angliškai'
@@ -66,11 +66,11 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ bus padavėjas, jūs – klientas. Jis pasisveikins angliškai.
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
-    prompt: Padėk man mokytis anglų kalbos, esu pradedantysis. Tu – padavėjas kavinėje, aš – klientas. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Pradėk.
+    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada paspauskite rodyklę.
+    prompt: Padėk man mokytis anglų kalbos, aš tik pradedu. Tu – padavėjas kavinėje, aš – klientas. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Pradėk.
     image:
       src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašo prisijungti? Užteks nemokamos paskyros.
   - title: Pradėkite pokalbį kavinėje
@@ -79,11 +79,11 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ bus padavėjas, jūs – klientas. Jis pasisveikins angliškai.
-    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.
-    prompt: Padėk man mokytis anglų kalbos, esu pradedantysis. Tu – padavėjas kavinėje, aš – klientas. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Pradėk.
+    there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), spauskite V, tada Enter.
+    prompt: Padėk man mokytis anglų kalbos, aš tik pradedu. Tu – padavėjas kavinėje, aš – klientas. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Pradėk.
     image:
       src: media/shared/chatgpt/type.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
     tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir įklijuokite. Prašo prisijungti? Užteks nemokamos paskyros.
   - title: Atsakykite angliškai
     kind: do
@@ -91,7 +91,7 @@ steps:
     text: |
       Laukelyje parašykite trumpą atsakymą (1), pavyzdžiui, „Coffee with milk, please“. Spauskite rodyklę (2).
 
-      Nežinote žodžio? Parašykite jį lietuviškai. DI gali suklysti: vaistų ir sutarčių žodžius patikrinkite kitur.
+      Nežinote žodžio? Parašykite jį lietuviškai. DI gali suklysti: žodžius apie vaistus ir sutartis patikrinkite kitur.
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -102,35 +102,35 @@ steps:
     text: |
       Laukelyje parašykite trumpą atsakymą (1), pavyzdžiui, „Coffee with milk, please“. Spauskite rodyklę (2).
 
-      Nežinote žodžio? Parašykite jį lietuviškai. DI gali suklysti: vaistų ir sutarčių žodžius patikrinkite kitur.
+      Nežinote žodžio? Parašykite jį lietuviškai. DI gali suklysti: žodžius apie vaistus ir sutartis patikrinkite kitur.
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
     tip: Per sunku? Parašykite „Lengviau“. DI rašo daug iš karto? Parašykite „Tik po vieną sakinį“. Baigti galite bet kada.
   - title: Dabar – jūsų situacija
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Viešbutyje, darbe ar stotyje? Tikro vardo ir numerių „ChatGPT“ nerašykite, sugalvokite.
+      Viešbutyje, darbe ar stotyje? „ChatGPT“ nerašykite tikro vardo ir numerių – sugalvokite netikrus.
     there: Ten įklijuokite prašymą, po juo parašykite savo situaciją ir spauskite rodyklę.
-    prompt: 'Padėk man mokytis anglų kalbos, esu pradedantysis. Suvaidinkime pokalbį. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Mano situacija:'
+    prompt: 'Padėk man mokytis anglų kalbos, aš tik pradedu. Suvaidinkime pokalbį. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Mano situacija:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: 'Pavyzdžiui: „Viešbutyje prašau kito kambario, tu – administratorius.“ Mokotės kitos kalbos? Žodžius „anglų“ ir „angliškai“ pakeiskite.'
+    tip: 'Pavyzdžiui: „Viešbutyje prašau kito kambario, tu – administratorius.“ Mokotės kitos kalbos? Prašyme pakeiskite žodžius „anglų“ ir „angliškai“.'
   - title: Dabar – jūsų situacija
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Viešbutyje, darbe ar stotyje? Tikro vardo ir numerių „ChatGPT“ nerašykite, sugalvokite.
-    there: Ten įklijuokite prašymą, po juo parašykite savo situaciją ir paspauskite „Enter“.
-    prompt: 'Padėk man mokytis anglų kalbos, esu pradedantysis. Suvaidinkime pokalbį. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Mano situacija:'
+      Viešbutyje, darbe ar stotyje? „ChatGPT“ nerašykite tikro vardo ir numerių – sugalvokite netikrus.
+    there: Ten įklijuokite prašymą, po juo parašykite savo situaciją ir paspauskite Enter.
+    prompt: 'Padėk man mokytis anglų kalbos, aš tik pradedu. Suvaidinkime pokalbį. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Mano situacija:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: 'Pavyzdžiui: „Viešbutyje prašau kito kambario, tu – administratorius.“ Mokotės kitos kalbos? Žodžius „anglų“ ir „angliškai“ pakeiskite.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
+    tip: 'Pavyzdžiui: „Viešbutyje prašau kito kambario, tu – administratorius.“ Mokotės kitos kalbos? Prašyme pakeiskite žodžius „anglų“ ir „angliškai“.'
   - title: Pabandykite balsu
     kind: do
     only: [android, iphone]
@@ -151,7 +151,7 @@ steps:
       Nemokamai kalbėti galima ribotą laiką, gali reikėti nemokamos paskyros. Baigę uždarykite „ChatGPT“.
     image:
       src: media/shared/chatgpt/lang-voice-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Teksto laukelis tuščias, jo dešinėje apibrėžtas apvalus mygtukas su bangelėmis. Šalia jo – mikrofonas, jis neapibrėžtas.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelis tuščias, jo dešinėje apibrėžtas apvalus mygtukas su bangelėmis. Šalia jo – mikrofonas, jis neapibrėžtas.'
     tip: Bangelių nėra? Ištrinkite viską, kas parašyta laukelyje. Kompiuteris neturi mikrofono ar nenorite prisijungti? Toliau rašykite, o DI sakinius skaitykite garsiai.
 ---
 Kalbėti drąsiau, kai pokalbį jau esate išbandę. Su DI galite klysti ir pradėti iš naujo.

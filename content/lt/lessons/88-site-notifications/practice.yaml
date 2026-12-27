@@ -8,11 +8,11 @@ check:
     answers:
       - text: Spaudžiu ir diegiu, ką siūlo.
         why: Tai reklama ar apgaulė. Diegti nieko nereikia.
-      - text: Nespaudžiu ir uždraudžiu svetainę.
+      - text: Nespaudžiu ir užblokuoju svetainę.
         right: true
         why: Tai ne virusas. Pranešimai liausis, kai svetainė nebeturės leidimo.
       - text: Iš karto nešu įrenginį taisyti.
-        why: Nėra ko taisyti. Užtenka nustatymuose uždrausti tą svetainę.
+        why: Nėra ko taisyti. Užtenka nustatymuose uždrausti tai svetainei siųsti pranešimus.
   - question: Svetainė klausia, ar leisti jai siųsti pranešimus. Jos nepažįstate. Ką spaudžiate?
     answers:
       - text: „Leisti“, kad greičiau dingtų.
@@ -27,7 +27,7 @@ check:
       - text: Svetainė nebeatsidarys.
         why: Atsidarys kaip anksčiau, tik nebesiųs pranešimų.
       - text: Dings visi kiti pranešimai.
-        why: Ne. Kitų svetainių ir programėlių pranešimai ateis kaip ateidavo.
+        why: Ne. Kitų svetainių ir programėlių pranešimai ateis, kaip ateidavo.
       - text: Nebeateis tik tos svetainės pranešimai.
         right: true
-        why: Uždraudėte tik vieną svetainę, visa kita veikia kaip anksčiau.
+        why: Uždraudėte tik vienai svetainei, visa kita veikia kaip anksčiau.

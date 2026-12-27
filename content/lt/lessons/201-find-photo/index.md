@@ -23,7 +23,7 @@
 # many – daug paplūdimio nuotraukų, be žymų (klausimui).
 id: 201-find-photo
 status: published
-unverified: "mygtukų pavadinimai ir vietos – iš „Google“ ir „Apple“ pagalbos puslapių; tikrame telefone niekas nepatikrino, kaip paieška supranta lietuviškus žodžius ir mėnesius, kur „Android“ telefone yra paieškos laukelis ir grįžimo rodyklė, į kurią pusę slenka senesnės nuotraukos ir ar yra šliaužiklis"
+unverified: "mygtukų pavadinimai ir vietos – iš „Google“ ir „Apple“ pagalbos puslapių; tikrame telefone niekas nepatikrino, kaip paieška supranta lietuviškus žodžius ir mėnesius, kur „Android“ telefone yra paieškos laukelis ir grįžimo rodyklė, į kurią pusę slenka senesnės nuotraukos ir ar yra slankiklis"
 order: 471
 group: device
 reviewed: 2026-12-26
@@ -40,7 +40,7 @@ short:
   - Atidarykite programėlę „Nuotraukos“ ir apačioje paspauskite paiešką (didinamąjį stiklą).
   - Įrašykite, kas nuotraukoje matyti, pavyzdžiui, „šuo“.
   - Nerado? Įrašykite vietą, mėnesį arba metus.
-  - „Android“ telefone paieška randa tik nuotraukas, kurios turi atsarginę kopiją.
+  - „Android“ telefone paieška randa tik tas nuotraukas, kurios turi atsarginę kopiją.
   - Vis tiek nėra? Slinkite nuotraukas iki to laiko, kai fotografavote.
 steps:
   - title: Kokį žodį rašyti?
@@ -60,7 +60,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Google“ programėlę **Nuotraukos**. Apačioje paspauskite **Paieška** (1). Ten parašyta „Klausti“? Spauskite jį. Paieška randa tik nuotraukas, kurios turi atsarginę kopiją.
+    text: Atidarykite „Google“ programėlę **Nuotraukos**. Apačioje paspauskite **Paieška** (1). Ten parašyta „Klausti“? Spauskite šį žodį. Paieška randa tik tas nuotraukas, kurios turi atsarginę kopiją.
     image:
       src: media/shared/findphoto/open-android.svg
       alt: 'Telefonas su nuotraukų tinkleliu. Apatinė juosta padidinta dešinėje: 1 – apibrėžtas skirtukas su didinamuoju stiklu.'
@@ -113,7 +113,7 @@ steps:
     image:
       src: media/shared/findphoto/when-iphone.svg
       alt: 'Du „iPhone“ ekranai. Kairėje 1 – padidintas ir apibrėžtas paieškos laukelis virš klaviatūros, 2 – padidintas ir apibrėžtas mėlynas klaviatūros mygtukas. Dešinėje – rastų nuotraukų tinklelis.'
-    tip: Rašant telefonas pats siūlo vietas ir datas. Matote tinkamą? Paspauskite ją.
+    tip: Kai rašote, telefonas pats siūlo vietas ir datas. Matote tinkamą? Paspauskite ją.
   - title: Nerado? Slinkite iki to laiko
     kind: do
     only: [android]
@@ -122,7 +122,7 @@ steps:
     image:
       src: media/shared/findphoto/date-android.svg
       alt: 'Du telefonai. 1 – padidinto paieškos laukelio kairėje apibrėžta rodyklė atgal. 2 – visų nuotraukų tinklelyje geltona rodyklė rodo aukštyn.'
-    tip: Slinkti ilgai? Slenkant dešiniame krašte gali pasirodyti šliaužiklis. Pavilkite jį žemyn – metai keisis greičiau.
+    tip: Slinkti tektų ilgai? Slenkant dešiniajame krašte gali pasirodyti slankiklis. Pavilkite jį žemyn – metai keisis greičiau.
   - title: Nerado? Slinkite iki to laiko
     kind: do
     only: [iphone]

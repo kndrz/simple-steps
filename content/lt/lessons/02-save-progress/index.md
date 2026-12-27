@@ -25,7 +25,7 @@ explain:
   alt: Dvi atverstos knygos ant dviejų stovų. Abiejose toje pačioje vietoje – toks pat geltonas skirtukas, juos jungia taškuota linija. Tarp jų žmogus laiko voką.
   lines:
     - Jūsų pažanga – tarsi skirtukas knygoje, kurią skaitote čia.
-    - "{{#if features.emailCodeLogin}}Prisijunkite kitame telefone ar kompiuteryje – ten bus tas pats skirtukas.{{else}}Pažangos kortelė perkelia tą patį skirtuką į kitą telefoną ar kompiuterį.{{/if}}"
+    - "{{#if features.emailCodeLogin}}Prisijunkite kitame telefone ar kompiuteryje – ten rasite tą patį knygos skirtuką.{{else}}Pažangos kortelė perkelia tą patį knygos skirtuką į kitą telefoną ar kompiuterį.{{/if}}"
     - "{{#if features.emailCodeLogin}}Svetainė jį suranda pagal el. pašto adresą. Slaptažodžio nereikia.{{else}}Kitame įrenginyje nuskenuokite kortelės kodą arba atidarykite jos nuorodą. Paskyros nereikia.{{/if}}"
 steps:
   - title: Pažanga jau saugoma šiame įrenginyje
@@ -35,12 +35,12 @@ steps:
     image:
       src: media/lt/02-save-progress/1.webp
       alt: Pamokų sąrašas. Pirmoji pamoka pažymėta žalia varnele ir žodžiu „Baigta“. Rodyklė rodo į šį žodį.
-  - title: Atidarykite „Mano pažanga“
+  - title: Atidarykite puslapį „Mano pažanga“
     kind: do
     text: |
       Paspauskite [**Mano pažanga**](tab:progress). Ji atsidarys naujame skirtuke, o ši pamoka liks savo skirtuke.
 
-      Grįžti čia: pasirinkite šios pamokos skirtuką. Telefone pirma paspauskite kvadratėlį su skaičiumi („iPhone“ – du kvadratėlius arba ⋯ ir „Visi skirtukai“).
+      Norėdami grįžti, pasirinkite šios pamokos skirtuką. Telefone pirma paspauskite kvadratėlį su skaičiumi („iPhone“ – du kvadratėlius arba ⋯ ir „Visi skirtukai“).
     image:
       src: media/lt/02-save-progress/2.webp
       alt: Šis pamokos žingsnis. Rodyklė rodo į nuorodą „Mano pažanga“ jo tekste.
@@ -73,12 +73,12 @@ steps:
     sensitive: true
     away: true
     text: |
-      Atsidarykite savo el. paštą. Raskite naujausią laišką nuo „{{site.name}}“. Nėra? Pažiūrėkite aplanke „Šlamštas“.
+      Atidarykite savo el. paštą. Raskite naujausią svetainės „{{site.name}}“ laišką. Nėra? Pažiūrėkite aplanke „Šlamštas“.
 
-      Laiške yra 6 skaičiai – tai jūsų kodas. Jis galioja tik kelias minutes ir tik vieną kartą.
+      Laiške yra 6 skaitmenys – tai jūsų kodas. Jis galioja tik kelias minutes ir tik vieną kartą.
     image:
       src: media/lt/02-save-progress/5.webp
-      alt: El. laiškas nuo šios svetainės. Apibrėžti 6 dideli skaičiai laiško viduryje – prisijungimo kodas. Pabaigoje – nuoroda kitam telefonui ar kompiuteriui.
+      alt: Šios svetainės el. laiškas. Apibrėžti 6 dideli skaitmenys laiško viduryje – prisijungimo kodas. Pabaigoje – nuoroda kitam telefonui ar kompiuteriui.
     explain:
       diagram: flow
       parts:
@@ -88,7 +88,7 @@ steps:
         - {show: door-open, mark: tick}
       alt: 'Iš kairės į dešinę: gaublys – svetainė, jūsų mėlynas vokas, geltonas bilietas ir atviros durys su žalia varnele.'
       lines:
-        - Kodas – tai bilietas vienam įėjimui.
+        - Kodas – tai vienkartinis bilietas.
         - Svetainė įmeta jį į jūsų pašto dėžutę – el. paštą.
         - Atrakinti ją galite tik jūs, todėl bilietas įrodo, kad tai jūs.
         - Jis galioja kelias minutes. Kas jį turi, tas įeina jūsų vardu.
@@ -97,20 +97,20 @@ steps:
     kind: do
     sensitive: true
     text: |
-      Įrašykite 6 skaičius iš laiško į laukelį **Kodas iš laiško (6 skaičiai)** (1).
+      Įrašykite 6 skaitmenis iš laiško į laukelį **Kodas iš laiško (6 skaitmenys)** (1).
 
       Paspauskite **Tikrinti kodą**. Pamatysite užrašą „Atlikta. Jūsų pažanga išsaugota.“
     image:
       src: media/lt/02-save-progress/6.webp
-      alt: Puslapis „Įrašykite kodą iš laiško“. Laukelyje įrašyti 6 skaičiai. Rodyklė rodo į mygtuką „Tikrinti kodą“.
-      marked: [Kodas iš laiško (6 skaičiai), Tikrinti kodą]
+      alt: Puslapis „Įrašykite kodą iš laiško“. Laukelyje įrašyti 6 skaitmenys. Rodyklė rodo į mygtuką „Tikrinti kodą“.
+      marked: [Kodas iš laiško (6 skaitmenys), Tikrinti kodą]
     tip: Laiško vis nėra? Paspauskite **Atsiųsti naują kodą**.
   - title: Tęskite kitame įrenginyje
     kind: read
     text: |
-      Kitame įrenginyje atidarykite laišką nuo „{{site.name}}“ ir paspauskite nuorodą jo pabaigoje. Ten pakartokite 4–6 žingsnius tuo pačiu adresu. Baigtos pamokos atsiras ir ten.
+      Kitame įrenginyje atidarykite svetainės „{{site.name}}“ laišką ir paspauskite nuorodą jo pabaigoje. Ten pakartokite 4–6 žingsnius su tuo pačiu adresu. Baigtos pamokos atsiras ir ten.
 
-      Kompiuteris ne jūsų? Baigę atidarykite puslapį **Mano pažanga**, paspauskite **Mano paskyra**, tada **Atsijungti šiame įrenginyje**.
+      Kompiuteris ne jūsų? Baigę puslapyje **Mano pažanga** paspauskite **Mano paskyra**, tada **Atsijungti šiame įrenginyje**.
     image:
       src: media/lt/02-save-progress/7.webp
       alt: Šios svetainės laiškas, jo pabaiga. Rodyklė rodo į nuorodą kitam telefonui ar kompiuteriui.

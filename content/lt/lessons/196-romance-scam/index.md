@@ -25,14 +25,14 @@ uses: [spot-scam]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Pažįstate žmogų tik iš pokalbių, o jis prašo pinigų? Nesiųskite.
-  - Sukčiai rašo savaites, kol jais pasitikite. Paskui atsiranda bėda, kuriai reikia pinigų.
-  - Vengia vaizdo skambučio ir vis neatvažiuoja? Tai ženklas. Bet ir vaizdo skambutis nieko neįrodo.
+  - Sukčiai rašo savaitėmis, kol imate jais pasitikėti. Paskui atsiranda bėda, kuriai išspręsti reikia pinigų.
+  - Vengia vaizdo skambučio ir vis neatvažiuoja? Tai blogas ženklas. Bet ir vaizdo skambutis nieko neįrodo.
   - Pasitarkite su artimu žmogumi. Jau pervedėte? Iškart skambinkite bankui.
 steps:
   - title: Graži pažintis
     kind: read
     text: |
-      Jis rašo kasdien, rūpestingas, gražiose nuotraukose. Susitikti vis nepavyksta, vaizdo skambučiui „neveikia kamera“. Po kelių savaičių – bėda.
+      Jis rašo kasdien, rūpinasi jumis, nuotraukose atrodo gražiai. Susitikti vis nepavyksta, vaizdo skambučiui „neveikia kamera“. Po kelių savaičių – bėda.
     example:
       got:
         from: Tomas
@@ -53,20 +53,20 @@ steps:
     text: |
       „Niekam nesakyk“ – sukčiaus žodžiai. Papasakokite artimam žmogui. Iš šalies apgaulę pamatyti lengviau.
     warning: Jau pervedėte? Iškart skambinkite savo bankui, tada – policijai 112. Bankas kartais dar spėja sustabdyti mokėjimą.
-    tip: Intymių nuotraukų nesiųskite – sukčiai jomis šantažuoja. Jau išsiuntėte ir grasina? Nemokėkite – praneškite policijai, Lietuvoje ir svetainėje epolicija.lt.
+    tip: Intymių nuotraukų nesiųskite – sukčiai jomis šantažuoja. Jau išsiuntėte ir jums grasina? Nemokėkite – praneškite policijai. Lietuvoje tai galite padaryti ir svetainėje epolicija.lt.
   - title: Parašykite artimam žmogui
     kind: do
     away: true
     text: |
       Atidarykite pokalbį su artimu žmogumi. Įklijuokite šią žinutę ir išsiųskite.
-    prompt: Susipažinau internete su žmogumi. Gyvai nesame susitikę, o dabar jis prašo pinigų. Pažiūrėk, ar tai ne sukčius, prieš man ką nors siunčiant.
+    prompt: Susipažinau internete su žmogumi. Gyvai nesame susitikę, o dabar jis prašo pinigų. Pažiūrėk, ar tai ne sukčius, kol dar nieko neišsiunčiau.
     image:
       src: media/shared/phone/paste.svg
-      alt: 'Telefone pirštas laikomas tuščiame teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: 'Telefone pirštas laikomas ant tuščio teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Telefone nukopijuokite žinutę, palaikykite pirštą ant laukelio ir spauskite **Įklijuoti**. Skaitote kompiuteriu? Parašykite savais žodžiais.
+    tip: Telefone nukopijuokite žinutę, palaikykite pirštą ant laukelio ir spauskite **Įklijuoti**. Skaitote kompiuteryje? Žinutę parašykite savais žodžiais.
 country:
   step 3 warning: the police number, 112
   step 3 tip: 'where to report a scam in Lithuania: epolicija.lt'
 ---
-Profilio nuotraukos dažnai pavogtos iš kitų žmonių. Kas jus myli, tas neprašo pinigų iš žmogaus, kurio nėra matęs. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).
+Profilio nuotraukos dažnai būna pavogtos iš kitų žmonių. Kas jus myli, tas neprašo pinigų iš žmogaus, kurio nėra matęs. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).

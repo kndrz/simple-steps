@@ -18,7 +18,7 @@ try:
         feedback:
           right: Matote visus atidarytus skirtukus.
           again: Kvadratėlis – viršuje, šalia adreso eilutės.
-          hint: Tai mažas kvadratėlis dešinėje nuo adreso.
+          hint: Tai mažas kvadratėlis į dešinę nuo adreso.
       - do: tap
         target: lesson
         show: grid
@@ -54,7 +54,7 @@ try:
         ask: Paspauskite **Visi skirtukai**.
         feedback:
           right: Matote visus atidarytus skirtukus.
-          again: Ieškokite eilutės **Visi skirtukai** meniu.
+          again: Meniu ieškokite eilutės **Visi skirtukai**.
           hint: Tai eilutė su dviem kvadratėliais.
       - do: tap
         target: lesson
@@ -122,10 +122,10 @@ try:
         wrong:
           lesson: Šis skirtukas – pamoka, ji jau atidaryta. Vikipedijos skirtukas – su gaubliu.
         feedback:
-          right: Vėl Vikipedija. Taip pereisite tarp bet kurių skirtukų.
+          right: Vėl Vikipedija. Taip pereisite iš vieno skirtuko į bet kurį kitą.
           again: Vikipedijos skirtukas – su gaubliu.
           hint: Tai antrasis skirtukas viršuje.
-    done: { text: 'Tikroje naršyklėje: paspauskite **Atidaryti lt.wikipedia.org** ir grįžkite savo skirtuku.', show: lesson }
+    done: { text: 'Tikroje naršyklėje: paspauskite **Atidaryti lt.wikipedia.org** ir grįžkite paspaudę pamokos skirtuką.', show: lesson }
 check:
   - question: Paspaudėte **Atidaryti lt.wikipedia.org** ir pamokos nebematote. Kur ji?
     answers:
@@ -145,9 +145,9 @@ check:
         right: true
         why: Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir būdą nusiųsti žingsnį žmogui.
       - text: Spaudžiu **Pamokos** ir renkuosi kitą pamoką.
-        why: Galite, bet šio žingsnio taip neišmoksite. Viršuje spauskite **Įstrigote?**
+        why: Galite, bet šio žingsnio taip neišmoksite. Ekrano viršuje spauskite mygtuką **Įstrigote?**
       - text: Laukiu. Po kurio laiko pagalba pasirodys pati.
-        why: Čia niekas neiššoka savaime ir niekas neskaičiuoja laiko. Viršuje spauskite **Įstrigote?**
+        why: Čia niekas neiššoka savaime ir niekas neskaičiuoja laiko. Ekrano viršuje spauskite mygtuką **Įstrigote?**
   - question: Vakar sustojote pusiaukelėje. Šiandien tame pačiame telefone ar kompiuteryje vėl atsidarote svetainę. Kaip tęsite pamoką?
     answers:
       - text: Pradžios puslapyje paspaudžiu geltoną mygtuką **Tęsti nuo … žingsnio**.

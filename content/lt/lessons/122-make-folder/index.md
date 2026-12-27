@@ -16,7 +16,7 @@ order: 362
 group: device
 reviewed: 2026-12-26
 title: Susidėkite failus į aplanką
-summary: Atsisiųsti dokumentai susimaišė į vieną krūvą? Susikurkite aplanką ir sudėkite juos – kitą kartą rasite iš karto.
+summary: Atsisiųsti dokumentai susimaišė į vieną krūvą? Susikurkite aplanką ir sudėkite juos ten – kitą kartą rasite iš karto.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -25,9 +25,9 @@ skills: {make-folder: Kurti aplanką ir perkelti failus}
 platforms: [windows, mac, chromebook]
 short:
   - Atidarykite atsisiuntimų aplanką.
-  - „Windows“ – kartu paspauskite „Ctrl“, „Shift“ ir „N“; „Mac“ – „Shift“, „Command“ ir „N“; „Chromebook“ – „Ctrl“ ir „E“.
-  - Įrašykite aplanko pavadinimą ir paspauskite „Enter“ („Mac“ – „Return“).
-  - Nutempkite failą ant aplanko pele.
+  - Laikydami nuspaustus Ctrl ir Shift („Mac“ – Shift ir Command), paspauskite N. „Chromebook“ kompiuteryje, laikydami nuspaustą Ctrl, paspauskite E.
+  - Įrašykite aplanko pavadinimą ir paspauskite Enter („Mac“ – Return).
+  - Pele nutempkite failą ant aplanko.
 steps:
   - title: Atsisiuntimuose – šimtas failų
     kind: read
@@ -38,7 +38,7 @@ steps:
         why: Kas kartą teks ieškoti iš naujo.
         good: false
       - text: Senus failus ištrinti
-        why: Gali prireikti – geriau sutvarkyti.
+        why: Jų gali prireikti – geriau sutvarkyti.
         good: false
       - text: Susikurti aplanką kiekvienai temai
         why: Tinka. Sveikata – vienur, sąskaitos – kitur.
@@ -47,16 +47,16 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Kartu paspauskite „Windows“ klavišą ir „E“, kairėje pasirinkite atsisiuntimus. Kartu paspauskite „Ctrl“, „Shift“ ir „N“ – atsiras naujas aplankas. Įrašykite pavadinimą, pavyzdžiui, „Sveikata“ (1), ir paspauskite „Enter“.
+    text: Laikydami nuspaustą „Windows“ klavišą, paspauskite E, tada kairėje pasirinkite atsisiuntimus. Laikydami nuspaustus Ctrl ir Shift, paspauskite N – atsiras naujas aplankas. Įrašykite pavadinimą, pavyzdžiui, „Sveikata“ (1), ir paspauskite Enter.
     image:
       src: media/shared/folder/folder-new-windows.svg
       alt: 'Failų langas, kairėje pažymėti atsisiuntimai. Tarp failų – naujas geltonas aplankas. 1 – apibrėžtas laukelis jo pavadinimui.'
-    tip: Paspaudėte per anksti ir pavadinimas liko „Naujas aplankas“? Spustelėkite aplanką ir paspauskite „F2“ – galėsite pervadinti.
+    tip: Paspaudėte per anksti ir pavadinimas liko „Naujas aplankas“? Spustelėkite aplanką ir paspauskite F2 – galėsite pervadinti.
   - title: Sukurkite aplanką
     kind: do
     only: [mac]
     away: true
-    text: Atidarykite „Finder“ ir kairėje pasirinkite atsisiuntimus. Kartu paspauskite „Shift“, „Command“ ir „N“ – atsiras naujas aplankas. Įrašykite pavadinimą, pavyzdžiui, „Sveikata“ (1), ir paspauskite „Return“.
+    text: Atidarykite programą „Finder“ ir kairėje pasirinkite atsisiuntimus. Laikydami nuspaustus Shift ir Command, paspauskite N – atsiras naujas aplankas. Įrašykite pavadinimą, pavyzdžiui, „Sveikata“ (1), ir paspauskite Return.
     image:
       src: media/shared/folder/folder-new-mac.svg
       alt: 'Failų langas, kairėje pažymėti atsisiuntimai. Tarp failų – naujas geltonas aplankas. 1 – apibrėžtas laukelis jo pavadinimui.'
@@ -65,7 +65,7 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Atidarykite programą „Failai“ ir kairėje pasirinkite atsisiuntimus. Kartu paspauskite „Ctrl“ ir „E“ – atsiras naujas aplankas. Įrašykite pavadinimą, pavyzdžiui, „Sveikata“ (1), ir paspauskite „Enter“.
+    text: Atidarykite programą „Failai“ ir kairėje pasirinkite atsisiuntimus. Laikydami nuspaustą Ctrl, paspauskite E – atsiras naujas aplankas. Įrašykite pavadinimą, pavyzdžiui, „Sveikata“ (1), ir paspauskite Enter.
     image:
       src: media/shared/folder/folder-new-chromebook.svg
       alt: 'Failų langas, kairėje pažymėti atsisiuntimai. Tarp failų – naujas geltonas aplankas. 1 – apibrėžtas laukelis jo pavadinimui.'
@@ -73,10 +73,10 @@ steps:
   - title: Perkelkite failą
     kind: do
     away: true
-    text: Užveskite pelę ant failo, nuspauskite ir laikydami nutempkite jį ant aplanko (1). Paleiskite – failas bus aplanke. Be pelės? Jutiklinį pultą nuspauskite vienu pirštu ir laikykite, o kitu pirštu tempkite.
+    text: Užveskite pelės žymeklį ant failo, nuspauskite pelės mygtuką ir laikydami nuspaustą nutempkite failą ant aplanko (1). Atleiskite mygtuką – failas bus aplanke. Neturite pelės? Jutiklinį pultą nuspauskite vienu pirštu ir laikykite, o kitu pirštu tempkite.
     image:
       src: media/shared/folder/folder-drag.svg
       alt: 'Failų langas. Rodyklė rodo, kaip failas tempiamas į geltoną aplanką. 1 – apibrėžtas aplankas.'
-    tip: Įmetėte ne tą failą? Atidarykite aplanką ir nutempkite jį atgal. „Windows“ ir „Mac“ tą patį padaro „Ctrl“ ir „Z“ („Mac“ – „Command“ ir „Z“).
+    tip: Įmetėte ne tą failą? Atidarykite aplanką ir nutempkite failą atgal. „Windows“ ir „Mac“ kompiuteryje perkėlimą galite ir atšaukti. Laikydami nuspaustą Ctrl („Mac“ – Command), paspauskite Z.
 ---
 Atsisiuntimuose nėra failų? Perkelkite bet kurį kitą – arba grįžkite, kai ką nors atsisiųsite. Kaip rasti atsisiųstą failą, rodo 53 pamoka.

@@ -17,14 +17,14 @@ check:
       - text: Nekišu jos į savo kompiuterį.
         right: true
         why: Taip. Galite atiduoti ją aikštelės ar parduotuvės darbuotojams.
-      - text: Įkišu į darbo kompiuterį – ten antivirusinė.
+      - text: Įkišu į darbo kompiuterį – ten yra antivirusinė.
         why: Ne. Taip rizikuojate visu darbo tinklu.
-  - question: Spustelėjus „Išstumti“ rašo, kad įrenginys naudojamas. Ką darote?
+  - question: Spustelėjus „Išstumti“, kompiuteris praneša, kad įrenginys naudojamas. Ką darote?
     answers:
-      - text: Vis tiek ištraukiu ir tikiuosi geriausio.
-        why: Failas gali sugesti. Pirma uždarykite, kas atidaryta.
+      - text: Vis tiek ištraukiu – gal nieko nenutiks.
+        why: Failas gali sugesti. Pirma uždarykite tai, kas atidaryta.
       - text: Uždarau failą ir bandau vėl.
         right: true
-        why: Taip. Kai niekas jos nenaudoja, išstumti pavyks.
-      - text: Perkraunu modemą.
-        why: Modemas čia niekuo dėtas. Uždarykite failą iš atmintinės.
+        why: Taip. Kai atmintinės niekas nenaudoja, ją išstumti pavyks.
+      - text: Paleidžiu modemą iš naujo.
+        why: Modemas čia niekuo dėtas. Uždarykite iš atmintinės atidarytą failą.

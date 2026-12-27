@@ -13,7 +13,7 @@ check:
         why: Dingo tik piktograma. Žaidimą reikia pašalinti iš programų sąrašo.
       - text: Kompiuteriui reikia „valymo“ programos.
         why: Nereikia. Žaidimą pašalinsite pačiame kompiuteryje.
-  - question: Programų sąraše matote trumpą anglišką pavadinimą, kurio nepažįstate. Ką darote?
+  - question: Programų sąraše matote nepažįstamą programą trumpu anglišku pavadinimu. Ką darote?
     answers:
       - text: Šalinu, nes jos niekada neatidariau.
         why: Neskubėkite. Tokia programa gali būti reikalinga spausdintuvui ar garsui.
@@ -22,7 +22,7 @@ check:
       - text: Palieku ją ir ieškau pažįstamų.
         right: true
         why: Šalinkite tik tai, ką pažįstate ir ko tikrai nereikia.
-  - question: Pašalinote nuotraukų programą, už kurią mokate kas mėnesį. Ar pinigus nuims ir kitą mėnesį?
+  - question: Pašalinote nuotraukų programą, už kurią mokate kas mėnesį. Ar mokėsite ir kitą mėnesį?
     answers:
       - text: Taip, kol neatšauksiu prenumeratos.
         right: true

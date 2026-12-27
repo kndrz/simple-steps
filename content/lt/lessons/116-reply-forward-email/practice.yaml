@@ -24,7 +24,7 @@ check:
         why: Taip. Įrašykite draugo adresą – jis gaus tą patį laišką.
   - question: 'Sesuo visiems giminėms parašė: „Kas atvyks sekmadienį? Visi turime žinoti, kiek mūsų bus.“ Kaip atsakote?'
     answers:
-      - text: Spaudžiu „Atsakyti“ sesei.
+      - text: Spaudžiu „Atsakyti“ – atsakau tik seseriai.
         why: Tada žinos tik sesuo, o ji prašė, kad žinotų visi.
       - text: Spaudžiu „Atsakyti visiems“.
         right: true

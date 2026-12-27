@@ -37,7 +37,7 @@ short:
 steps:
   - title: Kada to reikia
     kind: read
-    text: Tas pats nepažįstamas numeris skambina vėl ir vėl, siūlo laimėjimus ar „investicijas“? Užblokuokite jį.
+    text: Vis skambina iš to paties nepažįstamo numerio, siūlo laimėjimus ar „investicijas“? Užblokuokite jį.
     example:
       call:
         - them: Sveiki, jūs laimėjote kelionę! Tik pasakykite kortelės numerį, kad patvirtintume.
@@ -67,7 +67,7 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – skambučių sąraše apibrėžtas raidės i ženklas apskritime šalia viršutinio numerio. 2 – atsidariusio puslapio apačioje apibrėžta raudona eilutė.'
       marked: [Blokuoti adresatą]
       unmarked: {Telefonas: earlier}
-    tip: Nėra ⓘ? Paspauskite patį numerį, ne mėlyną ragelį. Raudonos eilutės nematote? Slinkite puslapį žemyn.
+    tip: Nėra ⓘ? Paspauskite patį numerį, ne mėlyną ragelį. Raudonos eilutės nematote? Paslinkite puslapį žemyn.
   - title: Patvirtinkite
     kind: do
     only: [android]
@@ -93,4 +93,4 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – apačioje iškilęs langas padidintas viršuje, jame apibrėžta raudona eilutė. Paskui puslapio apačioje ta eilutė – mėlyna.'
       marked: [Blokuoti adresatą]
 ---
-Sukčiai kartais skambina iš kito numerio. Tada padėkite ragelį ir užblokuokite tą numerį taip pat.
+Sukčiai kartais skambina iš kito numerio. Tada padėkite ragelį ir tą numerį užblokuokite lygiai taip.

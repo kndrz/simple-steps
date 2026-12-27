@@ -11,10 +11,10 @@ check:
         why: Automobiliu kelias ir laikas kitokie. Pėsčiomis gali būti trumpiau arba ilgiau.
       - text: Ieškau kitos programėlės pėstiesiems.
         why: Nereikia. Ta pati programėlė rodo ir kelią pėsčiomis – pasirinkite einančio žmogaus ženklą.
-  - question: 'Telefonas klausia: „Leisti „Žemėlapiams“ naudoti jūsų vietą?“ Ką darote?'
+  - question: Telefonas klausia, ar leisti programėlei „Žemėlapiai“ naudoti jūsų vietą. Ką darote?
     answers:
       - text: Neleidžiu – ir taip parodys.
-        why: Be vietos programėlė nežino, iš kur einate, ir negali vesti.
+        why: Be leidimo programėlė nežino, iš kur einate, ir negali vesti.
       - text: Leidžiu, kai naudoju programėlę.
         right: true
         why: Taip telefonas žino, kur esate, ir veda žingsnis po žingsnio.

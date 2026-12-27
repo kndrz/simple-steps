@@ -17,7 +17,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/flashalert/*.svg).
 id: 194-flash-alerts
 status: published
-translatedFrom: {lang: lt, source: "8b9562ef56e8", practice: "ddeebbf4ef67"}
+translatedFrom: {lang: lt, source: "fbb95749ff31", practice: "17423895a51c"}
 order: 449
 group: device
 reviewed: 2026-12-26

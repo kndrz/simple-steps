@@ -44,21 +44,21 @@ unverified: "niekas neištrynė tikro telefono: „Samsung“, „Google“ ir �
 order: 470
 group: device
 reviewed: 2026-12-26
-title: Ištrinkite telefoną prieš parduodami ar atiduodami
-summary: Parduodate ar atiduodate seną telefoną? Pirma įsitikinkite, kad viskas yra naujajame, tada senąjį ištrinkite, kad jūsų nuotraukos ir žinutės neatitektų kitam.
+title: Išvalykite telefoną prieš parduodami ar atiduodami
+summary: Parduodate ar atiduodate seną telefoną? Pirma įsitikinkite, kad viskas yra naujajame, tada senąjį išvalykite, kad jūsų nuotraukos ir žinutės neatitektų kitam.
 minutes: 5
 recipe: how-to
 level: everyday
 teaches: [erase-phone]
-skills: {erase-phone: Ištrinti telefoną prieš jį atiduodant}
+skills: {erase-phone: Išvalyti telefoną prieš jį atiduodant}
 uses: [move-phone, photo-backup]
 platforms: [android, iphone]
 short:
-  - Ištrynus telefoną, nieko nebegrąžinsite. Pirma naujajame patikrinkite nuotraukas, adresatus, žinutes ir prisijunkite prie banko.
+  - Išvalę telefoną, nieko nebegrąžinsite. Pirma naujajame patikrinkite nuotraukas, adresatus, žinutes ir prisijunkite prie banko.
   - Iš senojo išimkite SIM ir atminties korteles. Pamoką skaitykite kitame įrenginyje.
-  - „Samsung“ telefone pašalinkite „Google“ paskyrą, tada atidarykite **Nustatymai**, **Bendrasis valdymas**, **Atkurti**, **Gamyklinių duomenų atkūrimas**.
-  - „iPhone“ telefone atidarykite **Nustatymai**, **Bendrieji**, **Perkėlimas ar nustatymas iš naujo**, **Trinti visą turinį ir nustatymus**.
-  - Prieš paskutinį mygtuką dar kartą pažiūrėkite, ar rankoje tikrai senasis telefonas.
+  - „Samsung“ telefone pašalinkite „Google“ paskyrą, tada nustatymuose paspauskite **Bendrasis valdymas**, **Atkurti** ir **Gamyklinių duomenų atkūrimas**.
+  - „iPhone“ telefone nustatymuose paspauskite **Bendrieji**, **Perkėlimas ar nustatymas iš naujo** ir **Trinti visą turinį ir nustatymus**.
+  - Prieš paspausdami paskutinį mygtuką, dar kartą pažiūrėkite, ar rankoje tikrai senasis telefonas.
 country:
   step 1 tip: the sign-in app that must work on the new phone first (Smart-ID)
 steps:
@@ -66,37 +66,37 @@ steps:
     kind: do
     away: none
     sensitive: false
-    text: Skaitykite ne senajame telefone. Naujajame atidarykite nuotraukas, adresatus ir žinutes (1), paskambinkite (2) ir prisijunkite prie banko. Kas nors neveikia? Senojo netrinkite, pirma [viską perkelkite](lesson:63-new-phone) ir [išsaugokite nuotraukas](lesson:36-photo-backup).
+    text: Pamoką skaitykite ne senajame telefone. Naujajame atidarykite nuotraukas, adresatus ir žinutes (1), paskambinkite (2) ir prisijunkite prie banko. Kas nors neveikia? Senojo nevalykite, pirma [viską perkelkite](lesson:63-new-phone) ir [išsaugokite nuotraukas](lesson:36-photo-backup).
     image:
       src: media/shared/erase/check-new.svg
       alt: 'Naujo telefono pradžios ekranas. 1 – viršuje apibrėžtos trys programėlės: nuotraukos, adresatai ir žinutės. 2 – apačioje apibrėžtas žalias ragelis.'
-    tip: Naujajame turi veikti ir „Smart-ID“, kodų programėlės bei „WhatsApp“. Ištrynę senąjį per anksti, galite nebeprisijungti prie banko.
+    tip: Naujajame turi veikti ir „Smart-ID“, kodų programėlės bei „WhatsApp“. Išvalę senąjį per anksti, galite nebeprisijungti prie banko.
   - title: Išimkite korteles iš senojo
     kind: do
     only: [android]
     away: none
     sensitive: true
-    text: Senąjį telefoną įkraukite ir palikite prie „Wi-Fi“. Paspauskite skylutę krašte (1), išimkite SIM (2) ir atminties kortelę (3) – ji pati neišsitrins. Prireiks telefono kodo ir slaptažodžių.
+    text: Senąjį telefoną įkraukite ir palikite prijungtą prie „Wi-Fi“. Į skylutę krašte įspauskite sąvaržėlę (1), išimkite SIM (2) ir atminties kortelę (3) – ji pati neišsitrins. Prireiks telefono kodo ir slaptažodžių.
     image:
       src: media/shared/erase/cards-android.svg
       alt: 'Telefono kraštas ir ištrauktas kortelių laikiklis. 1 – apibrėžta maža skylutė, į ją įkištas smeigtukas. 2 – laikiklyje apibrėžta balta SIM kortelė. 3 – šalia apibrėžta juoda atminties kortelė.'
-    tip: Skylutę paspauskite sąvaržėle, bet ne per jėgą. Kortelės nėra? Gal jau perkėlėte, o gal numeris yra eSIM, telefono viduje.
+    tip: Sąvaržėlės nespauskite per jėgą. Kortelės nėra? Gal ją jau perkėlėte, o gal numeris yra eSIM, telefono viduje.
   - title: Išimkite kortelę iš senojo
     kind: do
     only: [iphone]
     away: none
     sensitive: true
-    text: Senąjį telefoną įkraukite ir palikite prie „Wi-Fi“. Sąvaržėle paspauskite skylutę jo šone (1) ir išimkite SIM kortelę (2). Prireiks telefono kodo ir „Apple“ paskyros slaptažodžio.
+    text: Senąjį telefoną įkraukite ir palikite prijungtą prie „Wi-Fi“. Į skylutę jo šone įspauskite sąvaržėlę (1) ir išimkite SIM kortelę (2). Prireiks telefono kodo ir „Apple“ paskyros slaptažodžio.
     image:
       src: media/shared/erase/cards-iphone.svg
       alt: 'Telefono šonas ir ištrauktas kortelės laikiklis. 1 – apibrėžta maža skylutė, į ją įkištas smeigtukas. 2 – laikiklyje apibrėžta balta SIM kortelė.'
-    tip: Nespauskite per jėgą. Kortelės nėra? Gal jau perkėlėte, o gal numeris yra eSIM, telefono viduje.
+    tip: Nespauskite per jėgą. Kortelės nėra? Gal ją jau perkėlėte, o gal numeris yra eSIM, telefono viduje.
   - title: Pašalinkite „Google“ paskyrą
     kind: do
     only: [android]
     away: true
     sensitive: true
-    text: Kitaip telefonas naujam žmogui gali užsirakinti. Senajame atidarykite **Nustatymai**, **Paskyros ir atsarginis kopijavimas**, **Tvarkyti paskyras** (1). Paspauskite „Google“ paskyrą (2) ir du kartus **Pašalinti paskyrą** (3). Pati paskyra lieka.
+    text: Kitaip telefonas naujam savininkui gali užsirakinti. Senajame atidarykite programėlę **Nustatymai**, paspauskite **Paskyros ir atsarginis kopijavimas** ir **Tvarkyti paskyras** (1). Paspauskite „Google“ paskyrą (2) ir du kartus **Pašalinti paskyrą** (3). Pati paskyra niekur nedings.
     image:
       src: media/shared/erase/account-android.svg
       alt: 'Trys „Android“ ekranai. 1 – apibrėžta viršutinė eilutė su žmogaus ženklu. 2 – sąraše apibrėžta eilutė su raide G. 3 – paskyros puslapio apačioje apibrėžtas mygtukas su šiukšline.'
@@ -107,10 +107,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Senajame vėl atidarykite **Nustatymai**. Paspauskite **Bendrasis valdymas** (1), **Atkurti** (2) ir **Gamyklinių duomenų atkūrimas** (3). Dar niekas neištrinta. Norėjote tik pasižiūrėti? Sustokite čia.
+    text: Senajame vėl atidarykite programėlę **Nustatymai**. Paspauskite **Bendrasis valdymas** (1), **Atkurti** (2) ir **Gamyklinių duomenų atkūrimas** (3). Dar nieko neištrinta. Norėjote tik pasižiūrėti? Sustokite čia.
     image:
       src: media/shared/erase/reset-android.svg
-      alt: 'Trys „Android“ nustatymų ekranai. 1 – apibrėžta eilutė su šliaužikliais. 2 – kitame ekrane apibrėžta apatinė eilutė. 3 – trečiame apibrėžta paskutinė eilutė.'
+      alt: 'Trys „Android“ nustatymų ekranai. 1 – apibrėžta eilutė su slankikliais. 2 – kitame ekrane apibrėžta apatinė eilutė. 3 – trečiame apibrėžta paskutinė eilutė.'
       marked: [Bendrasis valdymas, Atkurti, Gamyklinių duomenų atkūrimas]
       unmarked: {Nustatymai: earlier}
     tip: Telefonas ne „Samsung“? Ieškokite „Sistema“, tada „Nustatymo iš naujo parinktys“ ir „Ištrinti visus duomenis“.
@@ -118,36 +118,36 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Senajame atidarykite **Nustatymai**. Paspauskite **Bendrieji** (1), nuslinkite į apačią ir paspauskite **Perkėlimas ar nustatymas iš naujo** (2). Dar niekas neištrinta. Norėjote tik pasižiūrėti? Sustokite čia.
+    text: Senajame atidarykite programėlę **Nustatymai**. Paspauskite **Bendrieji** (1), nuslinkite į apačią ir paspauskite **Perkėlimas ar nustatymas iš naujo** (2). Dar nieko neištrinta. Norėjote tik pasižiūrėti? Sustokite čia.
     image:
       src: media/shared/erase/reset-iphone.svg
       alt: 'Du „iPhone“ nustatymų ekranai. 1 – apibrėžta eilutė su krumpliaračiu. 2 – kitame ekrane apibrėžta pati apatinė eilutė.'
       marked: [Bendrieji, Perkėlimas ar nustatymas iš naujo]
       unmarked: {Nustatymai: earlier}
     tip: Turite „Apple Watch“? Pirma jį atsiekite. Naujasis telefonas – ne „iPhone“? Pirma senojo nustatymuose išjunkite „iMessage“, kad gautumėte visas žinutes.
-  - title: Ištrinkite senąjį telefoną
+  - title: Išvalykite senąjį telefoną
     kind: do
     only: [android]
     away: none
     sensitive: true
     warning: Ištrynę nieko nebegrąžinsite. Rankoje tikrai senasis telefonas?
-    text: Paspauskite **Nustatyti iš naujo** (1), įveskite kodą ir spauskite **Trinti viską** (2). Jei prašys, įveskite „Samsung“ slaptažodį. Pasisveikinimo ekranas reiškia, kad baigta.
+    text: Paspauskite **Nustatyti iš naujo** (1), įrašykite kodą ir paspauskite **Trinti viską** (2). Jei prašys, įrašykite „Samsung“ slaptažodį. Pasisveikinimo ekranas reiškia, kad baigta.
     image:
       src: media/shared/erase/erase-android.svg
       alt: 'Trys „Android“ ekranai. 1 – po sąrašu apibrėžtas mėlynas mygtukas. 2 – kitame ekrane apibrėžtas raudonas mygtukas. Trečiame – pasisveikinimas su varnele.'
       marked: [Nustatyti iš naujo, Trinti viską]
-    tip: Gali užtrukti iki valandos, palikite prie įkroviklio. Klausia apie eSIM? Numeris jau veikia naujajame, tad ištrinkite ir ją. Pabaigoje neprisijunkite, tik išjunkite telefoną.
-  - title: Ištrinkite senąjį telefoną
+    tip: Trynimas gali užtrukti iki valandos, tad palikite telefoną prijungtą prie įkroviklio. Klausia apie eSIM? Numeris jau veikia naujajame, tad ištrinkite ir ją. Pabaigoje neprisijunkite, tik išjunkite telefoną.
+  - title: Išvalykite senąjį telefoną
     kind: do
     only: [iphone]
     away: none
     sensitive: true
     warning: Ištrynę nieko nebegrąžinsite. Rankoje tikrai senasis telefonas?
-    text: Paspauskite **Trinti visą turinį ir nustatymus** (1), tada **Tęsti** (2). Įveskite kodą ir, jei prašys, „Apple“ paskyros slaptažodį – jis išjungs funkciją „Lokatorius“. Pabaigoje spauskite **Ištrinti „iPhone“** (3).
+    text: Paspauskite **Trinti visą turinį ir nustatymus** (1), tada **Tęsti** (2). Įrašykite kodą ir, jei prašys, „Apple“ paskyros slaptažodį – jis išjungs funkciją „Lokatorius“. Pabaigoje spauskite **Ištrinti „iPhone“** (3).
     image:
       src: media/shared/erase/erase-iphone.svg
       alt: 'Trys „iPhone“ ekranai. 1 – apačioje apibrėžta paskutinė eilutė. 2 – kitame ekrane po sąrašu apibrėžtas mėlynas mygtukas. 3 – trečiame, atsiradusiame langelyje, apibrėžtas apatinis mygtukas.'
       marked: [Trinti visą turinį ir nustatymus, Tęsti, Ištrinti „iPhone“]
-    tip: Klausia apie eSIM? Numeris jau veikia naujajame, tad ištrinkite ir ją. Trinkite namuose, nes kitur telefonas gali prašyti veido ar piršto. Pasisveikinimo ekranas reiškia, kad baigta. Neprisijunkite, tik išjunkite telefoną.
+    tip: Klausia apie eSIM? Numeris jau veikia naujajame, tad ištrinkite ir ją. Trinkite namuose, nes kitur telefonas gali paprašyti veido ar piršto atspaudo. Pasisveikinimo ekranas reiškia, kad baigta. Neprisijunkite, tik išjunkite telefoną.
 ---
-Telefonas tuščias ir paruoštas naujam žmogui.
+Telefonas tuščias ir paruoštas naujam savininkui.

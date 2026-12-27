@@ -6,18 +6,18 @@ check:
         right: true
         why: Taip išlįs tik tas lapas, kurio reikia.
       - text: Atsispausdinu viską ir du lapus išmetu.
-        why: Veiks, bet popierius ir dažai iššvaistyti. Užtenka nurodyti puslapį.
+        why: Pavyks, bet iššvaistysite popierių ir dažus. Užtenka nurodyti puslapį.
       - text: Ieškau kitos programos, kuri spausdina po vieną puslapį.
         why: Nereikia – tai moka tas pats spausdinimo langas.
   - question: Spausdinimo lange savo spausdintuvo sąraše nerandate. Kas greičiausiai padės?
     answers:
-      - text: Patikrinu, ar spausdintuvas įjungtas ir tame pačiame „Wi-Fi“.
+      - text: Patikrinu, ar spausdintuvas įjungtas ir prijungtas prie to paties „Wi-Fi“.
         right: true
         why: Išjungto ar prie kito tinklo prijungto spausdintuvo kompiuteris nemato.
       - text: Vis tiek spaudžiu „Spausdinti“ – gal atsiras pats.
         why: Be pasirinkto spausdintuvo lapas niekur neišlįs.
       - text: Perku naują spausdintuvą, nes šis turbūt sugedo.
-        why: Dažniausiai senasis tiesiog išjungtas arba kitame tinkle. Pirmiausia patikrinkite tai.
+        why: Dažniausiai senasis tiesiog išjungtas arba prijungtas prie kito tinklo. Pirmiausia tai ir patikrinkite.
   - question: Kur veikia klavišai Ctrl ir P?
     answers:
       - text: Beveik visur, kur galima spausdinti.

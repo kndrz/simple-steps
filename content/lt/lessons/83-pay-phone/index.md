@@ -44,7 +44,7 @@ steps:
     image:
       src: media/shared/pay/pay-add-android.svg
       alt: 'Du telefonai. 1 – apačioje apibrėžtas mygtukas su pliusu. 2 – kameros vaizde apibrėžta banko kortelė.'
-    tip: Programėlės nėra? Įsidiekite ją iš „Play“ parduotuvės. Klausia, ar naudoti kaip numatytąją? Paspauskite „Taip“. Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visi bankai tai palaiko.
+    tip: Programėlės nėra? Įsidiekite ją iš „Play“ parduotuvės. Telefonas klausia, ar naudoti ją kaip numatytąją? Paspauskite „Taip“. Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visų bankų kortelės tam tinka.
   - title: Pridėkite kortelę
     kind: do
     only: [iphone]
@@ -53,7 +53,7 @@ steps:
     image:
       src: media/shared/pay/pay-add-iphone.svg
       alt: 'Du telefonai. 1 – viršuje dešinėje apibrėžtas pliusas. 2 – kameros vaizde apibrėžta banko kortelė.'
-    tip: Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visi bankai tai palaiko. Parduotuvėje su „iPad“ planšete susimokėti negalima – naudokite telefoną.
+    tip: Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visų bankų kortelės tam tinka. Planšete „iPad“ parduotuvėje nesusimokėsite – mokėkite telefonu.
   - title: Sumokėkite
     kind: do
     only: [android]
@@ -82,4 +82,4 @@ steps:
     tip: Mokėjimų sąrašo nėra? Patikrinkite banko programėlėje. Matote mokėjimą, kurio nedarėte? Iškart paskambinkite į banką.
     warning: Kortelės numerio ir banko kodo niekam nesakykite – net jei rašo ar skambina neva iš banko.
 ---
-Pardavėjas nemato kortelės numerio, o parduotuvėje telefonas nemoka, kol jo neatrakinate.
+Pardavėjas nemato kortelės numerio, o telefonu parduotuvėje nesumokėsite, kol jo neatrakinsite.

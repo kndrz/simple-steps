@@ -24,7 +24,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "„Windows“ meniu žodžio „Atkurti“ niekas nematė tikrame lietuviškame „Windows“"
 title: Grąžinkite ištrintą failą kompiuteryje
-summary: Netyčia ištrynėte dokumentą ar nuotrauką? Kompiuteryje jis dar laukia šiukšlinėje – grąžinsite trimis spustelėjimais.
+summary: Netyčia ištrynėte dokumentą ar nuotrauką? Kompiuteryje failas tebėra šiukšlinėje – grąžinsite trimis spustelėjimais.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -34,9 +34,9 @@ skills: {restore-file: Grąžinti ištrintą failą}
 platforms: [windows, mac, chromebook]
 short:
   - Ištrintas failas pirmiausia patenka į šiukšlinę.
-  - „Windows“ kompiuteryje darbalaukyje atidarykite aplanką **Šiukšlinė**. Dešiniuoju pelės mygtuku spustelėkite failą ir pasirinkite **Atkurti**.
+  - „Windows“ kompiuterio darbalaukyje atidarykite aplanką **Šiukšlinė**. Dešiniuoju pelės mygtuku spustelėkite failą ir pasirinkite **Atkurti**.
   - „Mac“ kompiuteryje šiukšlinė (**Trash**) – doko gale. Dešiniuoju pelės mygtuku spustelėkite failą ir pasirinkite Grąžinti (**Put Back**).
-  - „Chromebook“ kompiuteryje – programėlė **Failai**, kairėje skiltis **Šiukšliadėžė**, tada **Atkurti iš šiukšliadėžės**.
+  - „Chromebook“ kompiuteryje atidarykite programėlę **Failai**, kairėje – skiltį **Šiukšliadėžė**. Dešiniuoju pelės mygtuku spustelėkite failą ir pasirinkite **Atkurti iš šiukšliadėžės**.
   - Failas grįš į tą aplanką, iš kurio jį ištrynėte.
 steps:
   - title: Kur dingsta ištrintas failas
@@ -44,13 +44,13 @@ steps:
     text: Netyčia ištrynėte sąskaitą ar nuotrauką? Ji dar nedingo.
     compare:
       - text: Prašyti, kad atsiųstų iš naujo
-        why: Galima, bet ilgai, o savo nuotraukos niekas neatsiųs.
+        why: Galima, bet ilgai, o jūsų pačių nuotraukos niekas neatsiųs.
         good: false
       - text: Ieškoti po visą kompiuterį
         why: Nerasite – failas jau ne savo aplanke.
         good: false
       - text: Atidaryti šiukšlinę
-        why: Tinka. Ištrinti failai laukia ten, kol šiukšlinės neištuštinsite.
+        why: Tinka. Ištrinti failai lieka ten, kol šiukšlinės neištuštinsite.
         good: true
   - title: Ištrinkite nereikalingą failą
     kind: do
@@ -62,7 +62,7 @@ steps:
       alt: 'Failų langas. 1 – sąraše apibrėžtas failas. 2 – atsidariusio meniu viršuje, ženklų eilėje, apibrėžtas raudonas šiukšliadėžės ženklas.'
       marked: [šiukšliadėžės ženklą]
       unmarked: {Atsisiuntimai: earlier}
-    tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais. Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
+    tip: Neturite pelės? Jutiklinį kilimėlį spustelėkite dviem pirštais. Atsisiuntimų neradote? Kur jie, rodo 53 pamoka.
   - title: Ištrinkite nereikalingą failą
     kind: do
     only: [mac]
@@ -73,7 +73,7 @@ steps:
       alt: 'Failų langas. 1 – sąraše apibrėžtas failas. 2 – atsidariusiame meniu apibrėžta raudona eilutė su šiukšliadėžės ženklu.'
       marked: [Move to Trash]
       unmarked: {Downloads: earlier}
-    tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais. Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
+    tip: Neturite pelės? Jutiklinį kilimėlį spustelėkite dviem pirštais. Atsisiuntimų neradote? Kur jie, rodo 53 pamoka.
   - title: Ištrinkite nereikalingą failą
     kind: do
     only: [chromebook]
@@ -84,7 +84,7 @@ steps:
       alt: 'Failų langas. 1 – sąraše apibrėžtas failas. 2 – atsidariusiame meniu apibrėžta raudona eilutė su šiukšliadėžės ženklu.'
       marked: [Perkelti į šiukšliadėžę]
       unmarked: {Failai: earlier, Atsisiuntimai: earlier}
-    tip: Be pelės? Jutikliniu kilimėliu spustelėkite dviem pirštais. Atsisiuntimų neradote? 53 pamoka parodo, kur jie.
+    tip: Neturite pelės? Jutiklinį kilimėlį spustelėkite dviem pirštais. Atsisiuntimų neradote? Kur jie, rodo 53 pamoka.
   - title: Grąžinkite failą
     kind: do
     only: [windows]
@@ -92,7 +92,7 @@ steps:
     text: Darbalaukyje du kartus spustelėkite piktogramą **Šiukšlinė** (1). Dešiniuoju pelės mygtuku spustelėkite ką tik ištrintą failą (2) ir pasirinkite **Atkurti** (3).
     image:
       src: media/shared/restore/restore-windows.svg
-      alt: 'Kompiuterio darbalaukis. 1 – viršuje kairėje apibrėžtas šiukšlinės ženklas. 2 – lange apibrėžtas failas. 3 – šalia atsidariusio meniu apibrėžta pirmoji eilutė.'
+      alt: 'Kompiuterio darbalaukis. 1 – viršuje kairėje apibrėžtas šiukšlinės ženklas. 2 – lange apibrėžtas failas. 3 – šalia atsidariusiame meniu apibrėžta pirmoji eilutė.'
       marked: [Šiukšlinė, Atkurti]
     tip: Šiukšlinės darbalaukyje nematote? Ekrano apačioje spustelėkite paieškos laukelį ir parašykite „Šiukšlinė“.
   - title: Grąžinkite failą
@@ -104,7 +104,7 @@ steps:
       src: media/shared/restore/restore-mac.svg
       alt: 'Kompiuterio darbalaukis. 1 – apačioje, doko gale, apibrėžtas šiukšlinės ženklas. 2 – lange apibrėžtas failas. 3 – atsidariusiame meniu apibrėžta eilutė.'
       marked: [Put Back]
-    tip: Pelė be dešiniojo mygtuko? Laikykite „Control“ ir spustelėkite failą.
+    tip: Pelė be dešiniojo mygtuko? Laikydami nuspaustą Control, spustelėkite failą.
   - title: Grąžinkite failą
     kind: do
     only: [chromebook]
@@ -124,4 +124,4 @@ steps:
       alt: 'Failų langas. 1 – sąraše apibrėžtas grąžintas failas. Šalia – žalia varnelė.'
     tip: Grąžinate kitą failą? Jis grįš į tą aplanką, iš kurio jį ištrynėte.
 ---
-Šiukšlinę ištuštinote? Tada failo grąžinti nebepavyks. Neatidėliokite. „Chromebook“ kompiuteris pats ištuština šiukšliadėžę po 30 dienų. „Windows“ ir „Mac“ gali tai daryti irgi, jei įjungta. Iš USB atmintinės ištrinti failai į šiukšlinę nepatenka – juos trinkite atsargiai.
+Šiukšlinę ištuštinote? Tada failo grąžinti nebepavyks. Neatidėliokite. „Chromebook“ kompiuteris pats ištuština šiukšliadėžę po 30 dienų. „Windows“ ir „Mac“ irgi gali taip daryti, jei tai įjungta. Iš USB atmintinės ištrinti failai į šiukšlinę nepatenka – juos trinkite atsargiai.

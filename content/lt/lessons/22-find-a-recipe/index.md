@@ -25,7 +25,7 @@ order: 22
 group: internet
 reviewed: 2026-12-24
 title: Raskite receptą internete
-summary: Įrašykite kelis žodžius, praleiskite reklamą ir atidarykite tinkamą receptą. Tada – savo paieška.
+summary: Įrašykite kelis žodžius, praleiskite reklamą ir atidarykite tinkamą receptą. Tada ieškokite to, ko reikia jums.
 minutes: 5
 recipe: how-to
 level: everyday
@@ -33,8 +33,8 @@ teaches: [web-search]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti google.com**. Pirmiausia atsidarė langas apie slapukus? Paspauskite **Atmesti viską**.
-  - 'Į laukelį viduryje parašykite, ko ieškote, pavyzdžiui: **obuolių pyragas be kiaušinių**. Paspauskite paieškos mygtuką.'
-  - Rezultatai su užrašu **Remiama** yra reklamos. Užrašas būna prie rezultato arba virš kelių rezultatų – tada reklamos yra visi po juo. Praleiskite juos ir atidarykite rezultatą žemiau.
+  - 'Į laukelį viduryje įrašykite, ko ieškote, pavyzdžiui: **obuolių pyragas be kiaušinių**. Paspauskite paieškos mygtuką.'
+  - Rezultatai su užrašu **Remiama** yra reklamos. Užrašas būna prie rezultato arba virš kelių rezultatų – tada visi rezultatai po juo yra reklamos. Praleiskite juos ir atidarykite rezultatą žemiau.
   - Ne tas? Grįžkite atgal ir atidarykite kitą.
 open: https://www.google.com
 explain:
@@ -42,8 +42,8 @@ explain:
   alt: Žmogus prie trijų turgaus prekystalių prašo sriubos. Ant pirmojo prekystalio – maža vėliavėlė ir raudonas kryžiukas. Antrasis prekystalis geltonas, virš jo žalia varnelė.
   lines:
     - Ieškoti internete – tarsi turgaus salės duryse paklausti sriubos.
-    - Visi prekystaliai, kuriuose yra sriubos, išsirikiuoja jums, geriausi – priekyje.
-    - Pirmasis prekystalis už savo vietą sumokėjo ir iškabino mažą vėliavėlę, kuri tai sako. Tai reklama.
+    - Visi prekystaliai, kuriuose yra sriubos, išsirikiuoja prieš jus, geriausi – priekyje.
+    - Pirmasis prekystalis už savo vietą sumokėjo, todėl ant jo – maža vėliavėlė. Tai reklama.
     - Praeikite pro jį. Gera sriuba dažniausiai būna prie kito prekystalio.
 steps:
   - title: Kuris rezultatas tinka?
@@ -66,11 +66,11 @@ steps:
     text: |
       Nukopijuokite žodžius ir atidarykite „Google“.
     prompt: obuolių pyragas be kiaušinių
-    there: Ten įklijuokite (1), spauskite paiešką (2), atidarykite receptą be **Remiama**.
+    there: Ten įklijuokite (1), spauskite paieškos klavišą (2), atidarykite receptą be žymos **Remiama**.
     image:
       src: media/shared/search/search-phone.svg
       alt: 'Telefonas su paieškos puslapiu. 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais. Dešinėje padidinta klaviatūros apačia: 2 – apibrėžtas klavišas su didinamuoju stiklu.'
-    tip: 'Įklijuoti: palaikykite pirštą laukelyje ir spauskite **Įklijuoti**.'
+    tip: 'Norėdami įklijuoti, palaikykite pirštą ant laukelio ir spauskite **Įklijuoti**.'
   - title: Suraskite tą patį
     kind: do
     only: [windows, mac, chromebook]
@@ -78,11 +78,11 @@ steps:
     text: |
       Nukopijuokite žodžius ir atidarykite „Google“.
     prompt: obuolių pyragas be kiaušinių
-    there: Ten įklijuokite (1), spauskite „Enter“ (2), atidarykite receptą be **Remiama**.
+    there: Ten įklijuokite (1), paspauskite Enter (2), atidarykite receptą be žymos **Remiama**.
     image:
       src: media/shared/search/search-computer.svg
-      alt: 'Kompiuterio naršyklė ir klaviatūra. 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais, 2 – apibrėžtas klavišas „Enter“.'
-    tip: 'Įklijuoti: spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd) paspauskite V.'
+      alt: 'Kompiuterio naršyklė ir klaviatūra. 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais, 2 – apibrėžtas klavišas Enter.'
+    tip: 'Norėdami įklijuoti, spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V.'
   - title: Ne tas? Grįžkite ir atidarykite kitą
     kind: do
     only: [android]
@@ -90,8 +90,8 @@ steps:
       Perbraukite nuo ekrano krašto į vidurį arba spauskite telefono mygtuką „Atgal“. Atidarykite kitą receptą ir palyginkite abu.
     image:
       src: media/shared/search/back-android.svg
-      alt: 'Recepto puslapis „Android“ telefone. Apibrėžta rodyklė, kuri perbraukia nuo kairiojo ekrano krašto į vidurį.'
-    tip: Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
+      alt: 'Recepto puslapis „Android“ telefone. Apibrėžta rodyklė rodo braukimą nuo kairiojo ekrano krašto į vidurį.'
+    tip: Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet gali būti klaidingas.
   - title: Ne tas? Grįžkite ir atidarykite kitą
     kind: do
     only: [iphone]
@@ -100,7 +100,7 @@ steps:
     image:
       src: media/shared/search/back-iphone.svg
       alt: 'Recepto puslapis „iPhone“ telefone. Apibrėžtas mygtukas ‹ ekrano apačioje kairėje.'
-    tip: Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
+    tip: Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet gali būti klaidingas.
   - title: Ne tas? Grįžkite ir atidarykite kitą
     kind: do
     only: [windows, mac, chromebook]
@@ -109,13 +109,13 @@ steps:
     image:
       src: media/shared/search/back-computer.svg
       alt: 'Recepto puslapis kompiuterio naršyklėje. Apibrėžta rodyklė ← viršuje kairėje, prieš adreso eilutę.'
-    tip: Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet gali klysti.
+    tip: Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet gali būti klaidingas.
   - title: Dabar – jūsų paieška
     kind: do
     open: {url: https://www.google.com, name: Google}
     text: |
       Parašykite tris dalykus: ko ieškote, kur ir ką norite sužinoti. Pavyzdžiui: „vaistinė Utena darbo laikas“.
-    there: Ten ieškokite savo žodžiais, praleiskite **Remiama** (1) ir atidarykite rezultatą žemiau (2).
+    there: Ten ieškokite savo žodžiais, praleiskite reklamą su žyma **Remiama** (1) ir atidarykite rezultatą žemiau (2).
     image:
       src: media/shared/search/results-phone.svg
       alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.

@@ -30,5 +30,5 @@ check:
       - text: Pasitikslinu vaistinėje.
         right: true
         why: DI kartais klysta, nors kalba užtikrintai. Apie vaistus klauskite vaistininko ar gydytojo.
-      - text: 'Paklausiu DI dar kartą: „Ar tikrai?“'
+      - text: 'Klausiu DI dar kartą: „Ar tikrai?“'
         why: DI gali tiesiog sutikti su jumis. Apie vaistus klauskite vaistininko ar gydytojo.

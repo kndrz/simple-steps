@@ -18,14 +18,14 @@ check:
         why: DI pakeitė sąlygą. Klientas manytų, kad plytelės įskaičiuotos į kainą.
       - text: Siunčiu – suma juk ta pati.
         why: Suma ta pati, bet klientas lauks ir plytelių. Pataisykite pagal užrašus.
-      - text: Viską rašau iš naujo pats.
+      - text: Viską rašau iš naujo.
         why: Nereikia. Užtenka pataisyti vieną sakinį.
-  - question: Kuris prašymas duos tikslesnį pasiūlymą?
+  - question: Po kurio prašymo pasiūlymas bus tikslesnis?
     answers:
-      - text: Parašyk kainos pasiūlymą mano klientui vonios remontui.
+      - text: Parašyk mano klientui kainos pasiūlymą dėl vonios remonto.
         why: DI nežino jūsų kainos ir terminų, todėl juos sugalvos.
       - text: 'Iš užrašų: plytelės, 12 kv. m, 960 €, 4 dienos. Nieko nepridėk.'
         right: true
         why: Kaina ir terminas – jūsų. DI tik gražiai juos surašo.
       - text: Parašyk gražų, ilgą ir labai išsamų pasiūlymą.
-        why: Ilgas dar nereiškia tikslaus. Duokite DI savo užrašus.
+        why: Ilgas – dar ne tikslus. Duokite DI savo užrašus.

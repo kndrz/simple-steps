@@ -6,7 +6,7 @@ check:
       - text: Pervedu užstatą, kol buto niekas neišnuomojo.
         why: Tos pačios nuotraukos kitame mieste – ženklas, kad buto gali ir nebūti.
       - text: Paprašau daugiau nuotraukų ir tada pervedu.
-        why: Kitas nuotraukas irgi galima paimti iš kitur. Jos buto neįrodo.
+        why: Kitas nuotraukas irgi galima paimti iš kitur. Jos neįrodo, kad butas yra.
       - text: Nieko nemoku, kol nepamatau buto.
         right: true
         why: Nuotraukos paimtos iš kitur, todėl tikėti galima tik pačiu butu.
@@ -22,7 +22,7 @@ check:
   - question: Prašoma aukoti sergančiam šuniui Reksui. Paieška randa tą patį šunį dvejų metų senumo straipsnyje, kitu vardu. Ką manote?
     answers:
       - text: Straipsnis senas, todėl jis nesvarbus.
-        why: Kaip tik svarbus – jis rodo, kad nuotrauka buvo anksčiau už šį prašymą.
+        why: Kaip tik svarbus – jis rodo, kad nuotrauka atsirado anksčiau nei šis prašymas.
       - text: Nuotrauka paimta iš kitur, todėl neaukoju.
         right: true
         why: Kitas vardas ir sena data rodo, kad pasakojimu tikėti negalima.

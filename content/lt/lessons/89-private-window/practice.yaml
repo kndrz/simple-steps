@@ -8,7 +8,7 @@ check:
     answers:
       - text: Atidarau inkognito langą.
         right: true
-        why: Jame prisijungsite, o jį uždarius kompiuteris jūsų neprisimins.
+        why: Jame prisijungsite, o jį uždarius, kompiuteris jūsų neprisimins.
       - text: Prisijungiu įprastame lange.
         why: Tada kitas svečias gali atidaryti jūsų el. paštą.
       - text: Paprašau administratoriaus slaptažodžio.
@@ -22,7 +22,7 @@ check:
         why: Langą reikia uždaryti, kitaip paskyra liks atidaryta.
       - text: Uždaryti tamsų langą.
         right: true
-        why: Uždarius kompiuteris pamirš paskyrą ir svetaines.
+        why: Uždarius langą, kompiuteris pamirš paskyrą ir svetaines.
       - text: Ištraukti kompiuterio laidą iš lizdo.
         why: Nereikia. Užtenka uždaryti langą.
   - question: Inkognito lange atsisiuntėte savo sąskaitą. Kas nutiks uždarius langą?

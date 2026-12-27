@@ -24,7 +24,7 @@ check:
       - text: Tą, kuri užstrigo.
         right: true
         why: Kitų liesti nereikia.
-      - text: Visas iš eilės, kad būtų tikra.
+      - text: Visas iš eilės – dėl visa ko.
         why: Nereikia. Dingtų ir kitų programų darbas.
       - text: Tą, kuri sąraše pirma.
         why: Nebūtinai ji užstrigusi. Rinkitės tą, kuri neatsako.

@@ -3,9 +3,9 @@
 # „Try it“ ekrano nėra: pavyzdžiai – pamokos žingsniuose, o banko numerį mokinys išsisaugo savo telefone.
 # Siuntėjai, sumos ir adresai išgalvoti (….example).
 check:
-  - question: 'Gavote SMS: „Mokesčių inspekcija: jums priklauso 126,40 € permoka. Iki 18 val. įveskite kortelės duomenis: mokesciai-lt.example“ Kas tai?'
+  - question: 'Gavote SMS: „Mokesčių inspekcija: jums priklauso 126,40 € permoka. Iki 18 val. įrašykite kortelės duomenis: mokesciai-lt.example“ Kas tai?'
     answers:
-      - text: 'Sukčiai: skubina, žada pinigų ir prašo kortelės.'
+      - text: 'Sukčiai: skubina, žada pinigų ir prašo kortelės duomenų.'
         right: true
         why: Trys ženklai iš karto. Tikra įstaiga kortelės duomenų žinute neprašo.
       - text: 'Tikra žinutė: mokesčių inspekcija grąžina permokas.'

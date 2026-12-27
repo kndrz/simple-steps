@@ -25,10 +25,10 @@ teaches: [scan-document]
 skills: {scan-document: Nuskenuoti dokumentą telefonu}
 platforms: [android, iphone]
 short:
-  - Telefonas turi skenerį – jis ištiesina lapą ir išsaugo PDF.
-  - „iPhone“ – „Užrašai“, naujas užrašas, sąvaržėlė, tada **Nuskaityti dokumentą**.
-  - „Android“ – „Google“ diskas, apačioje dešinėje fotoaparato ženklas.
-  - Laikykite telefoną virš lapo, kol mėlynas rėmelis apibrėš puslapį. Baigę spauskite **Atlikta**, „Android“ – dar ir „Išsaugoti“.
+  - Telefone yra skeneris – jis ištiesina lapą ir išsaugo PDF.
+  - „iPhone“ telefone atidarykite programėlę „Užrašai“, sukurkite naują užrašą, paspauskite sąvaržėlę, tada **Nuskaityti dokumentą**.
+  - „Android“ telefone atidarykite „Google“ disko programėlę ir apačioje dešinėje paspauskite fotoaparato ženklą.
+  - Laikykite telefoną virš lapo, kol mėlynas rėmelis apibrėš puslapį. Baigę paspauskite **Atlikta**, „Android“ telefone – dar ir „Išsaugoti“.
   - Išsiųsti padės 51 pamoka.
 steps:
   - title: Įstaiga prašo dokumento PDF formatu
@@ -37,7 +37,7 @@ steps:
       Reikia nusiųsti pasirašytą prašymą. Skenerio namuose nėra.
     compare:
       - text: Nufotografuoti fotoaparatu
-        why: Artimiesiems tiktų, bet lapas išeina kreivas, su šešėliu, o ne PDF. Įstaiga gali nepriimti.
+        why: Artimiesiems tiktų, bet lapas išeina kreivas, su šešėliu, ir tai ne PDF. Įstaiga gali nepriimti.
         good: false
       - text: Nuskenuoti telefonu
         why: Tinka. Telefonas ištiesina lapą ir išsaugo PDF.
@@ -46,7 +46,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite „Užrašai“ ir sukurkite naują užrašą. Apačioje paspauskite sąvaržėlę (1), tada **Nuskaityti dokumentą** (2).
+    text: Atidarykite programėlę „Užrašai“ ir sukurkite naują užrašą. Apačioje paspauskite sąvaržėlę (1), tada **Nuskaityti dokumentą** (2).
     image:
       src: media/shared/scan/scan-iphone.svg
       alt: 'Telefone užrašas, jo apačia parodyta dar kartą, padidinta. 1 – apačioje apibrėžta sąvaržėlė. 2 – iššokusiame meniu apibrėžta eilutė su rėmelio ženklu.'
@@ -60,7 +60,7 @@ steps:
     image:
       src: media/shared/scan/scan-android.svg
       alt: 'Telefone failų sąrašas. 1 – apačioje dešinėje apibrėžtas mygtukas su fotoaparato ženklu.'
-    tip: Programėlės nėra? Ją rasite „Google Play“ – 34 pamoka parodo, kaip įdiegti.
+    tip: Programėlės nėra? Ją rasite parduotuvėje „Google Play“ – kaip įdiegti, rodo 34 pamoka.
   - title: Nuskenuokite lapą
     kind: do
     only: [iphone]
@@ -71,14 +71,14 @@ steps:
       src: media/shared/scan/scan-done.svg
       alt: 'Telefono ekrane lapas, apvestas mėlynu rėmeliu. Apačioje fotografavimo mygtukas, 1 – šalia apibrėžtas mėlynas mygtukas su varnele.'
       marked: [Atlikta]
-    tip: Kitam puslapiui tiesiog padėkite kitą lapą. PDF liks užraše. Kraštas kreivas? Paspauskite mažą paveikslėlį apačioje, tada „Koreguoti“.
+    tip: Norite dar vieno puslapio? Padėkite kitą lapą. PDF liks užraše. Kraštas kreivas? Paspauskite mažą paveikslėlį apačioje, tada „Koreguoti“.
   - title: Nuskenuokite lapą
     kind: do
     only: [android]
     away: true
     sensitive: true
     text: Laikykite telefoną virš lapo ir paspauskite apvalų mygtuką (1). Baigę paspauskite **Atlikta** (2).
-    tip: Kitam puslapiui paspauskite pliusą ir fotografuokite vėl.
+    tip: Norite dar vieno puslapio? Paspauskite pliusą ir fotografuokite vėl.
     image:
       src: media/shared/scan/scan-done-android.svg
       alt: 'Telefono ekrane lapas, apvestas mėlynu rėmeliu. 1 – apačioje apibrėžtas apvalus fotografavimo mygtukas. 2 – šalia apibrėžtas mėlynas mygtukas su varnele.'
@@ -93,4 +93,4 @@ steps:
       alt: 'Telefone išsaugojimo langas: pavadinimo laukelis, du pasirinkimai, iš kurių pirmasis pažymėtas. Apačia dešinėje parodyta dar kartą, padidinta. 1 – apibrėžtas mėlynas mygtukas.'
       marked: [Išsaugoti]
 ---
-Lapą padėkite ant tamsaus stalo, šviesa tegu krenta iš viršaus – kraštai matysis geriau.
+Lapą padėkite ant tamsaus stalo, šviesa tegu krenta iš viršaus – kraštai bus geriau matyti.

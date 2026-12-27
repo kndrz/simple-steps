@@ -30,22 +30,22 @@ country:
   short 4: the country's prepaid phone brands
   step 1 tip: the country's prepaid phone brands and their apps
 steps:
-  - title: Atidarykite papildymą
+  - title: Atidarykite papildymo puslapį
     kind: do
     away: true
     text: Atidarykite savo telefono operatoriaus svetainę ar programėlę. Paspauskite didelį mygtuką „Papildyti“ (1).
     image:
       src: media/shared/topup/topup-open.svg
       alt: Operatoriaus svetainė. 1 – apibrėžtas mėlynas mygtukas su telefono ir pliuso ženklais.
-    tip: Lietuvoje tai „Pildyk“, „Labas“ ar „Ežys“, programėlės – „Pildyk“, „Mano LABAS“ ir „Mano EŽYS“. Adresą įrašykite patys, ne per reklamą paieškoje.
+    tip: Lietuvoje tai „Pildyk“, „Labas“ ar „Ežys“, programėlės – „Pildyk“, „Mano LABAS“ ir „Mano EŽYS“. Adresą įrašykite patys, nespauskite reklamos paieškoje.
   - title: Numeris ir suma
     kind: do
     away: true
     text: Įrašykite telefono numerį (1) ir patikrinkite kiekvieną skaitmenį. Pasirinkite sumą (2) ir paspauskite mokėjimo mygtuką (3).
     image:
       src: media/shared/topup/topup-form.svg
-      alt: 'Papildymo forma. 1 – apibrėžtas numerio laukelis su telefono ženklu. 2 – trijose sumose 5, 10 ir 20 apibrėžta mėlyna 10. 3 – apačioje apibrėžtas žalias mygtukas.'
-    tip: Pildote kito žmogaus telefoną? Numerį nusikopijuokite iš jo žinutės, ne iš atminties. Papildžius ne tą numerį, pinigus atgauti gali nepavykti.
+      alt: 'Papildymo forma. 1 – apibrėžtas numerio laukelis su telefono ženklu. 2 – tarp trijų sumų 5, 10 ir 20 apibrėžta mėlyna 10. 3 – apačioje apibrėžtas žalias mygtukas.'
+    tip: Papildote kito žmogaus sąskaitą? Numerį nusikopijuokite iš jo žinutės, nerašykite iš atminties. Papildžius ne tą numerį, pinigus atgauti gali nepavykti.
   - title: Sumokėkite
     kind: do
     sensitive: true
@@ -54,6 +54,6 @@ steps:
     image:
       src: media/shared/topup/topup-pay.svg
       alt: 'Du svetainės ekranai. 1 – tarp keturių bankų ženklų apibrėžtas pirmasis. 2 – kitame ekrane apibrėžta didelė žalia varnelė.'
-    warning: Nepažįstamas numeris skubiai prašo papildyti telefoną ir rašo, kad tai jūsų vaikas? Nemokėkite – paskambinkite vaikui jo tikru numeriu.
+    warning: Iš nepažįstamo numerio rašo neva jūsų vaikas ir skubiai prašo papildyti sąskaitą? Nemokėkite – paskambinkite vaikui jo tikru numeriu.
 ---
-Kai kuriuos papildymus galite atlikti ir savo banko programėlėje – ieškokite mokėjimų skiltyje.
+Kartais telefono sąskaitą papildysite ir savo banko programėlėje – ieškokite mokėjimų skiltyje.

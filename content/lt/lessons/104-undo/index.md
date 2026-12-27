@@ -27,10 +27,10 @@ uses: [type-text]
 skills: {undo: Atšaukti paskutinį veiksmą}
 platforms: [windows, mac, chromebook]
 short:
-  - Kartu paspauskite „Ctrl“ ir „Z“ – paskutinis veiksmas bus atšauktas.
+  - Laikydami nuspaustą Ctrl, paspauskite Z – paskutinis veiksmas bus atšauktas.
   - Paspauskite dar kartą – bus atšauktas ir ankstesnis.
-  - „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
-  - Veikia rašant tekstą, laiškuose, dokumentuose ir su failais.
+  - „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd.
+  - Tinka rašant tekstą, laiškus, dokumentus ir tvarkant failus.
 steps:
   - title: Kas nutiko?
     kind: read
@@ -43,7 +43,7 @@ steps:
       - text: Uždaryti langą neišsaugojus
         why: Prarasite ir tai, kas liko.
         good: false
-      - text: Kartu paspausti „Ctrl“ ir „Z“
+      - text: Laikant nuspaustą Ctrl, paspausti Z
         why: Tinka. Tekstas grįš toks, koks buvo.
         good: true
   - title: Pabandykite šiame puslapyje
@@ -51,27 +51,27 @@ steps:
     only: [windows, chromebook]
     away: none
     field: Parašykite čia
-    text: Laukelyje parašykite du žodžius ir vieną ištrinkite. Tada kartu paspauskite „Ctrl“ ir „Z“ (1). Žodis grįš (2).
+    text: Laukelyje parašykite du žodžius, vieną ištrinkite. Laikydami nuspaustą Ctrl, paspauskite Z (1). Žodis grįš (2).
     image:
       src: media/shared/undo/undo-keys-windows.svg
       alt: 'Klaviatūra ir teksto laukelis. 1 – apibrėžti du klavišai: kairėje apačioje ir su raide Z. 2 – laukelyje apibrėžtas sugrįžęs žodis.'
-    tip: Neveikia? Laikykite nuspaudę „Ctrl“ ir tik tada paspauskite „Z“.
+    tip: Neveikia? Neatleiskite Ctrl, kol nepaspausite Z.
   - title: Pabandykite šiame puslapyje
     kind: do
     only: [mac]
     away: none
     field: Parašykite čia
-    text: Laukelyje parašykite du žodžius ir vieną ištrinkite. Tada kartu paspauskite „Cmd“ ir „Z“ (1). Žodis grįš (2).
+    text: Laukelyje parašykite du žodžius, vieną ištrinkite. Laikydami nuspaustą Cmd, paspauskite Z (1). Žodis grįš (2).
     image:
       src: media/shared/undo/undo-keys-mac.svg
       alt: 'Klaviatūra ir teksto laukelis. 1 – apibrėžti du klavišai: su keturlapiu ženklu šalia tarpo ir su raide Z. 2 – laukelyje apibrėžtas sugrįžęs žodis.'
-    tip: Neveikia? Laikykite nuspaudę „Cmd“ ir tik tada paspauskite „Z“.
-  - title: Taip pat ir su failais
+    tip: Neveikia? Neatleiskite Cmd, kol nepaspausite Z.
+  - title: Tinka ir failams
     kind: read
     only: [windows, mac]
-    text: Netyčia perkėlėte ar ištrynėte failą aplanke? Iškart kartu paspauskite tuos pačius klavišus. Failas grįš į vietą (1).
+    text: Netyčia perkėlėte ar ištrynėte failą aplanke? Iš karto paspauskite tuos pačius klavišus. Failas grįš į vietą (1).
     image:
       src: media/shared/undo/undo-file.svg
       alt: 'Aplanko langas su failais. 1 – apibrėžtas failas, į kurį grįžta rodyklė.'
 ---
-Atšaukėte per daug? „Windows“ kompiuteryje „Ctrl“ ir „Y“ grąžins, „Mac“ – „Cmd“, „Shift“ ir „Z“, „Chromebook“ – „Ctrl“, „Shift“ ir „Z“. Išsiųsto laiško šie klavišai nesugrąžins.
+Atšaukėte per daug? Veiksmą grąžinsite taip: „Windows“ kompiuteryje – Ctrl ir Y, „Mac“ – Cmd, Shift ir Z, „Chromebook“ – Ctrl, Shift ir Z. Išsiųsto laiško šie klavišai nesugrąžins.

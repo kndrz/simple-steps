@@ -13,10 +13,10 @@ check:
   - question: Priartinus tekstą, raidės susilieja. Ką darote?
     answers:
       - text: Kišu telefoną dar arčiau prie teksto.
-        why: Iš per arti kamera nesufokusuoja. Atitraukite telefoną šiek tiek toliau.
+        why: Per arti kamera teksto nesufokusuoja. Atitraukite telefoną šiek tiek toliau.
       - text: Nustatymuose pašviesinu ekraną iki galo.
-        why: Ekrano šviesumas vaizdo neparyškina. Atitraukite telefoną ir paspauskite ekraną ant teksto.
-      - text: Atitraukiu telefoną ir paspaudžiu ekraną ant teksto.
+        why: Ekrano šviesumas vaizdo neparyškina. Atitraukite telefoną ir ekrane paspauskite tekstą.
+      - text: Atitraukiu telefoną ir ekrane paspaudžiu tekstą.
         right: true
         why: Taip kamera sufokusuoja tekstą – jis tampa ryškus.
   - question: Rankos dreba, todėl padidintas tekstas šokinėja. Ką darote?

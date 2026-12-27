@@ -24,7 +24,7 @@ order: 417
 group: device
 reviewed: 2026-12-26
 title: Prijunkite telefoną prie automobilio
-summary: Kalbėkite telefonu abi rankas laikydami ant vairo, o muziką ir maršrutą girdėkite per automobilio garsiakalbius. Prijungiate vieną kartą.
+summary: Kalbėkite telefonu abi rankas laikydami ant vairo, o muziką ir maršrutą girdėkite per automobilio garsiakalbius. Prijungti reikia tik vieną kartą.
 minutes: 5
 recipe: how-to
 level: everyday
@@ -45,7 +45,7 @@ steps:
     image:
       src: media/shared/bluetooth/car-menu.svg
       alt: 'Du automobilio ekrano vaizdai. 1 – pradžios ekrane apibrėžtas telefono ragelio ženklas. 2 – kitame vaizde apibrėžta viršutinė eilutė su pliusu.'
-    tip: Kiekvieno automobilio meniu kitoks. Telefono ženklo nėra? Ieškokite „Bluetooth“ nustatymuose. Ekranas neliečiamas? Rinkitės mygtukais šalia jo. Tikslų kelią rasite automobilio instrukcijoje.
+    tip: Kiekvieno automobilio meniu kitoks. Telefono ženklo nėra? Ieškokite „Bluetooth“ nustatymuose. Ekranas į prisilietimą nereaguoja? Rinkitės mygtukais šalia jo. Tikslų kelią rasite automobilio instrukcijoje.
   - title: Atidarykite „Bluetooth“ telefone
     kind: do
     only: [android]
@@ -70,11 +70,11 @@ steps:
   - title: Pasirinkite automobilį
     kind: do
     away: true
-    text: Po kelių sekundžių telefono sąraše atsiras jūsų automobilis (1). Paspauskite jį. Matote kelis automobilius? Rinkitės tą pavadinimą, kurį rodo jūsų automobilio ekranas.
+    text: Po kelių sekundžių telefono sąraše atsiras jūsų automobilis (1). Paspauskite jo pavadinimą. Matote kelis automobilius? Rinkitės tą pavadinimą, kurį rodo jūsų automobilio ekranas.
     image:
       src: media/shared/bluetooth/car-list.svg
       alt: 'Telefone įrenginių sąrašas. 1 – apibrėžta eilutė su automobilio ženklu. Dešinėje ji padidinta.'
-    tip: Automobilio sąraše nėra? Jo ekrane dar kartą atidarykite telefono meniu – galbūt jis nustojo laukti. Kai kurie automobiliai patys rodo rastus telefonus, tada savąjį paspauskite automobilio ekrane.
+    tip: Sąraše automobilio nėra? Jo ekrane dar kartą atidarykite telefono meniu – galbūt automobilis nustojo laukti. Kai kurie automobiliai patys rodo rastus telefonus, tada savąjį paspauskite automobilio ekrane.
   - title: Palyginkite kodą
     kind: do
     away: true

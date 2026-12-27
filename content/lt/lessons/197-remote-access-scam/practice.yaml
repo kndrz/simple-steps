@@ -5,12 +5,12 @@ check:
     answers:
       - text: Įsidiegiu – virusas pavojingas.
         why: Ne. „Microsoft“ taip neskambina. Tai sukčiai.
-      - text: Paklausiu jų vardo ir tada įsidiegiu programą.
+      - text: Paklausiu skambinančiojo vardo ir tada įsidiegsiu programą.
         why: Vardą sukčius sugalvos. Programos nediekite.
       - text: Padedu ragelį.
         right: true
         why: Teisingai. Įmonės telefonu neprašo nieko diegti.
-  - question: Paprašėte sūnaus pagalbos. Jis paskambina jums įprastu savo numeriu ir sako įsidiegti programą, kad sutvarkytų kompiuterį iš toli. Ar galima?
+  - question: Paprašėte sūnaus pagalbos. Jis paskambina iš savo įprasto numerio ir paprašo įsidiegti programą, kad galėtų sutvarkyti kompiuterį per atstumą. Ar galima?
     answers:
       - text: Galima – jūs patys paprašėte pagalbos ir žinote, kas prisijungia.
         right: true
@@ -23,8 +23,8 @@ check:
     answers:
       - text: Išjungiu įrenginį, skambinu bankui.
         right: true
-        why: Teisingai. Išjungus jis nebematys ekrano.
-      - text: Laukiu ir žiūriu, ką jis darys toliau ekrane.
+        why: Teisingai. Išjungus įrenginį, jis nebematys ekrano.
+      - text: Laukiu ir žiūriu, ką jis toliau darys ekrane.
         why: Ne. Jis gali pervesti pinigus. Išjunkite įrenginį.
       - text: Prašau jo, kad nieko neliestų.
         why: Neklausys. Išjunkite įrenginį ir skambinkite bankui.

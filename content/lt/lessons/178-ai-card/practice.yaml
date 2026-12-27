@@ -5,13 +5,13 @@ check:
   - question: 'DI nupiešė gražų tortą, bet ant jo parašyta „Su gimtadeiniu“. Ką darote?'
     answers:
       - text: Siunčiu, kaip yra. Klaidos niekas nepastebės.
-        why: Sveikinime klaida krinta į akis. Paprašyti kito paveikslėlio – vienas sakinys.
+        why: Sveikinime klaida krinta į akis. Kito paveikslėlio paprašysite vienu sakiniu.
       - text: Prašau torto be užrašų, sveikinimą parašau atskirai.
         right: true
-        why: Žodžiai DI paveikslėliuose kartais išeina su klaidomis. Jūsų parašyti bus teisingi ir šiltesni.
+        why: Žodžiai DI paveikslėliuose kartais būna su klaidomis. Jūsų parašyti bus teisingi ir šiltesni.
       - text: Prašau vis iš naujo, kol DI pagaliau parašys be klaidų.
         why: Gali prireikti daug bandymų, o nemokamų paveikslėlių skaičius ribotas. Paprasčiau be žodžių.
-  - question: Kolega mėgsta žvejoti. Kuris prašymas duos tinkamiausią paveikslėlį jo gimtadieniui?
+  - question: Kolega mėgsta žvejoti. Po kurio prašymo gausite tinkamiausią paveikslėlį jo gimtadieniui?
     answers:
       - text: Sukurk patį gražiausią ir įspūdingiausią paveikslėlį kolegai.
         why: DI nežino, kas kolegai patinka. Parašykite, kas turi būti nupiešta.
@@ -19,7 +19,7 @@ check:
         why: Greičiausiai gausite balionus ar tortą. Apie žvejybą DI nežino, kol nepasakote.
       - text: Nupiešk valtį ežere auštant, be žodžių.
         right: true
-        why: Aišku, kas nupiešta, ir tai tinka žvejui. „Gimtadienis“ bus jūsų sveikinime.
+        why: Aišku, ką piešti, ir tai tinka žvejui. Žodis „gimtadienis“ bus jūsų sveikinime.
   - question: Prašote trečio paveikslėlio. „ChatGPT“ rašo, kad pasiekėte ribą, ir siūlo mokamą planą. Ką darote?
     answers:
       - text: Siunčiu jau sukurtą arba palaukiu.

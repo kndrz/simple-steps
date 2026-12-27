@@ -21,9 +21,9 @@ check:
     answers:
       - text: Nustatymuose paspaudžiu paiešką ir parašau „dydis“.
         right: true
-        why: Paieška randa eilutę, kad ir kaip gamintojas sudėliojo nustatymus.
-      - text: Spaudau eilutes iš eilės, kol rasiu.
-        why: Taip ilgai ir lengva pasiklysti. Paieška randa eilutę iš karto.
+        why: Paieška randa eilutę, kad ir kaip gamintojas būtų sudėliojęs nustatymus.
+      - text: Spaudžiu eilutes iš eilės, kol rasiu.
+        why: Taip užtruksite ir galite pasiklysti. Paieška randa eilutę iš karto.
       - text: Niekaip. Kiekvienam telefonui reikia savo pamokos.
         why: Nereikia. Paieška nustatymuose veikia beveik kiekviename telefone.
   - question: Raidės padidėjo žinutėse, bet vienoje programėlėje liko mažos. Ką tai reiškia?

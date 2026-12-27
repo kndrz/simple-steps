@@ -42,8 +42,8 @@ skills: {save-pdf: Išsaugoti puslapį telefone PDF failu}
 uses: [find-download]
 platforms: [android, iphone]
 short:
-  - '„Android“ telefone, „Chrome“ naršyklėje: trys taškai, **Bendrinti**, **Spausdinti**, tada **Išsaugoti kaip PDF** ir apvalus PDF mygtukas.'
-  - '„iPhone“ telefone, „Safari“ naršyklėje: **Bendrinti**, **Žymėjimas**, varnelė, tada **Išsaugoti failą į**.'
+  - '„Android“ telefone, „Chrome“ naršyklėje, spauskite tris taškus, **Bendrinti**, **Spausdinti**, tada **Išsaugoti kaip PDF** ir apvalų PDF mygtuką.'
+  - '„iPhone“ telefone, „Safari“ naršyklėje, spauskite **Bendrinti**, **Žymėjimas**, varnelę, tada **Išsaugoti failą į**.'
   - Failą rasite programėlėje „Failai“ („Samsung“ telefone – „Mano failai“).
   - Atidarykite jį ir patikrinkite, ar matyti visi puslapiai ir bilieto kodas.
   - Kai kuriuos bilietus reikia rodyti pardavėjo programėlėje – perskaitykite, kas parašyta biliete.
@@ -59,7 +59,7 @@ steps:
         why: Tinka, jei faile matyti kodas ir visi puslapiai.
         good: true
       - text: Bilietas, kuriame parašyta „Rodykite programėlėje“
-        why: Netinka. PDF gali nepriimti, todėl atidarykite pardavėjo programėlę.
+        why: Netinka. PDF failo gali nepriimti, todėl atidarykite pardavėjo programėlę.
         good: false
   - title: Raskite „Spausdinti“
     kind: do
@@ -71,7 +71,7 @@ steps:
       src: media/shared/savepdf/menu-android.svg
       alt: 'Du telefonai. 1 – naršyklės viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su rodykle aukštyn. 3 – bendrinimo lange apibrėžtas mygtukas su spausdintuvu.'
       marked: [Bendrinti, Spausdinti]
-    tip: Naršyklė „Samsung Internet“? Paspauskite tris brūkšnius ir ieškokite „Spausdinti / PDF“. Spausdintuvo turėti nereikia.
+    tip: Naudojate naršyklę „Samsung Internet“? Paspauskite tris brūkšnius ir ieškokite „Spausdinti / PDF“. Spausdintuvo turėti nereikia.
   - title: Raskite „Žymėjimas“
     kind: do
     only: [iphone]
@@ -116,7 +116,7 @@ steps:
       src: media/shared/savepdf/open-android.svg
       alt: 'Du telefonai. 1 – failų programėlėje apibrėžta plytelė su rodykle žemyn. 2 – failų sąraše apibrėžta pirmoji eilutė su PDF ženklu.'
       marked: [Atsisiuntimai]
-    tip: Failo nėra? Gal jis kitame aplanke. Atidarykite failų programėlę ir pažiūrėkite prie naujausių failų.
+    tip: Failo nėra? Gal jis kitame aplanke. Atidarykite failų programėlę ir pažiūrėkite tarp naujausių failų.
   - title: Atidarykite išsaugotą failą
     kind: do
     only: [iphone]
@@ -126,12 +126,12 @@ steps:
       src: media/shared/savepdf/open-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje dešinėje apibrėžtas ženklas su aplanku. 2 – vietų sąraše apibrėžta eilutė su telefonu. 3 – failų sąraše apibrėžta pirmoji eilutė su PDF ženklu.'
       marked: [Naršyti, Mano iPhone]
-    tip: Failo nėra? Gal išsaugojote kitur. Grįžkite į vietų sąrašą ir pažiūrėkite „iCloud Drive“.
+    tip: Failo nėra? Gal išsaugojote kitur. Grįžkite į vietų sąrašą ir pažiūrėkite skiltyje „iCloud Drive“.
   - title: Išbandykite be interneto
     kind: do
     only: [android]
     away: true
-    text: Du kartus perbraukite žemyn nuo ekrano viršaus ir paspauskite lėktuvo mygtuką (1). „Wi-Fi“ liko įjungtas? Išjunkite ir jį. Vėl atidarykite failą – jis veikia. Tada internetą įjunkite, kad galėtumėte tęsti.
+    text: Du kartus perbraukite žemyn nuo ekrano viršaus ir paspauskite lėktuvo mygtuką (1). „Wi-Fi“ liko įjungtas? Išjunkite ir jį. Pabandykite vėl atidaryti failą – jis atsidarys. Tada įjunkite internetą ir tęskite pamoką.
     image:
       src: media/shared/savepdf/plane-android.svg
       alt: 'Du telefonai. 1 – greitųjų nustatymų lange apibrėžtas mėlynas mygtukas su lėktuvu. Kitame telefone atidarytas išsaugotas puslapis, viršuje – lėktuvo ženklas.'
@@ -141,11 +141,11 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Nuo viršutinio dešiniojo krašto perbraukite žemyn ir paspauskite lėktuvą (1). Telefonas su pradžios mygtuku? Braukite nuo apačios aukštyn. Vėl atidarykite failą – jis veikia. Tada lėktuvą išjunkite, kad galėtumėte tęsti.
+    text: Nuo viršutinio dešiniojo kampo perbraukite žemyn ir paspauskite lėktuvą (1). Telefonas su pradžios mygtuku? Braukite nuo apačios aukštyn. Pabandykite vėl atidaryti failą – jis atsidarys. Tada išjunkite lėktuvo režimą ir tęskite pamoką.
     image:
       src: media/shared/savepdf/plane-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – valdymo lange viršuje kairėje apibrėžtas apvalus oranžinis mygtukas su lėktuvu. Kitame telefone atidarytas išsaugotas puslapis, viršuje – lėktuvo ženklas.'
       marked: [lėktuvą]
-    tip: „Wi-Fi“ liko įjungtas? Tame pačiame lange paspauskite ir jo ženklą. Kol lėktuvas įjungtas, jums niekas neprisiskambins.
+    tip: „Wi-Fi“ liko įjungtas? Tame pačiame lange paspauskite ir jo ženklą. Kol lėktuvo režimas įjungtas, jums niekas neprisiskambins.
 ---
-Taip pat išsaugokite savo bilietą: atidarykite jo puslapį ir pakartokite 3 ir 4 žingsnius. Failą dar kartą rasti padės pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).
+Savo bilietą išsaugosite taip pat: atidarykite jo puslapį ir pakartokite 3 ir 4 žingsnius. Failą dar kartą rasti padės pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).

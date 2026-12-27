@@ -25,17 +25,17 @@ skills: {video-subtitles: Įjungti subtitrus vaizdo įraše}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Subtitrų ženklas – stačiakampis su dviem C raidėmis.
-  - Telefone paspauskite vaizdą, ženklas atsiras viršuje. Kompiuteryje jis – apačioje dešinėje.
+  - Telefone paspauskite vaizdą – ženklas atsiras viršuje. Kompiuteryje jis – apačioje dešinėje.
   - Paspaudę dar kartą, subtitrus išjungsite.
-  - Kita kalba? Krumpliaratis, **Subtitrai**, tada „Versti automatiškai“ ir lietuvių kalba.
+  - Subtitrai kita kalba? Paspauskite krumpliaratį, **Subtitrai**, „Versti automatiškai“ ir pasirinkite lietuvių kalbą.
 steps:
   - title: Vaizdo įrašas triukšmingoje vietoje
     kind: read
     text: |
       Dirbtuvėse ūžia staklės, o reikia pažiūrėti, kaip pakeisti filtrą.
     compare:
-      - text: Garsą iki galo
-        why: Vis tiek neišgirsite, o aplinkiniams trukdys.
+      - text: Pagarsinti iki galo
+        why: Vis tiek neišgirsite, o aplinkiniams trukdysite.
         good: false
       - text: Įjungti subtitrus
         why: Tinka. Tekstas atsiras vaizdo apačioje.
@@ -44,7 +44,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Atidarykite vaizdo įrašą „YouTube“. Vieną kartą paspauskite vaizdą, tada subtitrų ženklą (1) viršuje.
+    text: Atidarykite „YouTube“ vaizdo įrašą. Vieną kartą paspauskite vaizdą, tada subtitrų ženklą (1) viršuje.
     image:
       src: media/shared/subtitles/cc-phone.svg
       alt: 'Telefone vaizdo įrašas viršuje. 1 – virš vaizdo apibrėžtas stačiakampis su dviem C raidėmis.'
@@ -53,7 +53,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Atidarykite vaizdo įrašą „YouTube“. Apačioje dešinėje spustelėkite subtitrų ženklą (1).
+    text: Atidarykite „YouTube“ vaizdo įrašą. Apačioje dešinėje spustelėkite subtitrų ženklą (1).
     image:
       src: media/shared/subtitles/cc-computer.svg
       alt: 'Naršyklėje vaizdo įrašas. 1 – vaizdo apačioje dešinėje apibrėžtas stačiakampis su dviem C raidėmis.'
@@ -62,11 +62,11 @@ steps:
     kind: do
     away: true
     text: |
-      Subtitrai kita kalba? Paspauskite krumpliaratį (1), tada **Subtitrai** (2), „Versti automatiškai“ ir lietuvių kalbą.
+      Subtitrai kita kalba? Paspauskite krumpliaratį (1), tada **Subtitrai** (2), „Versti automatiškai“ ir pasirinkite lietuvių kalbą.
     image:
       src: media/shared/subtitles/cc-translate.svg
       alt: 'Naršyklėje vaizdo įrašas. 1 – apačioje dešinėje apibrėžtas krumpliaratis. 2 – atsidariusiame meniu apibrėžta viena eilutė.'
       marked: [Subtitrai]
-    tip: Telefone krumpliaratis – vaizdo viršuje dešinėje. Neturite tokio vaizdo įrašo? Tiesiog pažiūrėkite, kur ši eilutė.
+    tip: Telefone krumpliaratis – vaizdo viršuje dešinėje. Neturite tokio vaizdo įrašo? Tiesiog pažiūrėkite, kur yra ši eilutė.
 ---
-Automatinis vertimas ne visada tikslus, bet esmę suprasite. Subtitrų dydį ir spalvą pakeisite ten pat – krumpliaratis, **Subtitrai**, tada „Parinktys“ (telefone – „Dydis ir stilius“).
+Automatinis vertimas ne visada tikslus, bet esmę suprasite. Subtitrų dydį ir spalvą pakeisite ten pat: paspauskite krumpliaratį, **Subtitrai**, tada „Parinktys“ (telefone – „Dydis ir stilius“).

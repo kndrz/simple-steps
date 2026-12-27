@@ -8,24 +8,24 @@ check:
         right: true
         why: Visi trys ženklai iš karto. Pirkite kitur.
       - text: Puikus pasiūlymas, reikia skubėti.
-        why: Per gera kaina ir skubinimas – tai, ko tikisi sukčiai.
+        why: Sukčiai ir tikisi, kad susigundysite per gera kaina ir paskubėsite.
       - text: Tikra, nes puslapis gražus.
-        why: Gražų puslapį sukurti lengva. Žiūrėkite kontaktus ir mokėjimą.
-  - question: 'Svetainės adresas tikslus, raidė po raidės. Parduotuvė nurodo telefoną, rašo, kaip grąžinti prekę. Kitose svetainėse atsiliepimai daugiausia geri, keli skundžiasi vėlavimu. Kas tai?'
+        why: Gražų puslapį sukurti lengva. Žiūrėkite į kontaktus ir mokėjimo būdą.
+  - question: 'Svetainės adresas tikslus, raidė į raidę. Parduotuvė nurodo telefoną, rašo, kaip grąžinti prekę. Kitose svetainėse atsiliepimai daugiausia geri, keliuose skundžiamasi vėlavimu. Kas tai?'
     answers:
       - text: Netikra, nes yra skundų.
-        why: Keli skundai būna ir tikroms parduotuvėms. Žiūrėkite į visus ženklus kartu.
+        why: Kelių skundų sulaukia ir tikros parduotuvės. Žiūrėkite į visus ženklus kartu.
       - text: Panašu į tikrą parduotuvę.
         right: true
-        why: Adresas tikslus, yra kontaktai, grąžinimas ir atsiliepimų kitur. Taip atrodo įprasta parduotuvė.
+        why: Adresas tikslus, yra kontaktai, aišku, kaip grąžinti prekę, o kitose svetainėse yra atsiliepimų. Taip atrodo įprasta parduotuvė.
       - text: Nežinau, kol nenusipirksiu.
         why: Visai nebūtina pirkti, kad sužinotumėte. Užtenka to, ką jau patikrinote.
   - question: 'Pačios parduotuvės puslapyje – vien penkių žvaigždučių atsiliepimai. Paieškoje apie ją nerandate nieko. Ką darote?'
     answers:
       - text: Perku. Atsiliepimai puikūs.
-        why: Savo puslapyje parduotuvė gali parašyti ką nori. Žiūrėkite kitas svetaines.
-      - text: Paklausiu DI. Jei abejoju – perku kitur.
+        why: Savo puslapyje parduotuvė gali parašyti, ką nori. Atsiliepimų ieškokite kitose svetainėse.
+      - text: Klausiu DI. Jei abejoju – perku kitur.
         right: true
-        why: Nieko nerasti kitur – taip pat ženklas. Tą pačią prekę dažnai rasite kitoje parduotuvėje.
+        why: Kitur nieko nerandate – tai irgi įspėjamasis ženklas. Tą pačią prekę dažnai rasite kitoje parduotuvėje.
       - text: Sumoku pavedimu, taip saugiau.
-        why: Pavedimą atgauti sunku. Jei galima, saugiau mokėti atsiimant prekę.
+        why: Pavedimu sumokėtus pinigus atgauti sunku. Jei galima, saugiau mokėti atsiimant prekę.

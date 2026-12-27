@@ -14,7 +14,7 @@ check:
     answers:
       - text: Įrašau „gegužė“.
         right: true
-        why: Taip. Mėnuo – kita užuomina. Neradus ir taip, liktų slinkti iki gegužės.
+        why: Taip. Mėnuo – kita užuomina. Jei nerastumėte ir taip, liktų slinkti iki gegužės.
       - text: Nusprendžiu, kad nuotrauka ištrinta.
         why: Nebūtinai. Paieška galėjo nesuprasti žodžio. Pirma pabandykite mėnesį.
       - text: Dar kelis kartus įrašau „tortas“.

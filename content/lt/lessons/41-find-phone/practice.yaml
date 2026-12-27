@@ -6,25 +6,25 @@ check:
     answers:
       - text: Dabar, kol telefonas rankoje.
         right: true
-        why: Pamestame telefone jos įjungti jau nebeišeis.
+        why: Pamestame telefone jos įjungti nebepavyks.
       - text: Kai telefoną pamesiu.
         why: Tada telefono rankoje nebus. Įjunkite iš anksto.
       - text: Kai pirksiu naują telefoną.
         why: Pamesti galima ir šį. Įjunkite dabar.
-  - question: Telefonas dingo namuose, bet nežinote kur. Ką darote?
+  - question: Telefonas kažkur namuose, bet jo nerandate. Ką darote?
     answers:
       - text: Paieškos svetainėje paleidžiu garsą.
         right: true
         why: Telefonas suskambės, net jei garsas išjungtas.
       - text: Iškart perku naują telefoną.
-        why: Pirma pabandykite jį rasti. Dažnai jis visai šalia.
+        why: Pirma pabandykite rasti dingusį. Dažnai jis visai šalia.
       - text: Laukiu, kol kas nors man paskambins.
-        why: Galima ilgai laukti. Priverskite jį suskambėti patys.
-  - question: Telefono paieškos svetainė prašo prisijungti. Kokia paskyra?
+        why: Laukti gali tekti ilgai. Priverskite jį suskambėti patys.
+  - question: Telefono paieškos svetainėje prašoma prisijungti. Kurios paskyros reikia?
     answers:
-      - text: Bet kuri el. pašto paskyra.
+      - text: Bet kurios el. pašto paskyros.
         why: Tinka tik ta, prie kurios prijungtas pamestas telefonas.
-      - text: Ta, kuri yra pamestame telefone.
+      - text: Tos, kuri yra pamestame telefone.
         right: true
         why: Tik ji mato jūsų telefoną žemėlapyje.
       - text: Jokios, svetainė telefoną ras pati.

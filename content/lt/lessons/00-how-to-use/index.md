@@ -14,7 +14,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Viename ekrane – vienas žingsnis. **Toliau** veda pirmyn, **Atgal** – vienu žingsniu atgal.
   - Paveikslėlis per mažas? Paspauskite jį – atsidarys per visą ekraną.
-  - Įstrigote? Viršuje paspauskite **Įstrigote?** – rasite paruoštą klausimą dirbtiniam intelektui (DI) arba nusiųsite žingsnį žmogui.
+  - Įstrigote? Ekrano viršuje paspauskite mygtuką **Įstrigote?** – rasite paruoštą klausimą dirbtiniam intelektui (DI) arba nusiųsite žingsnį žmogui.
   - Svetainė prisimena, kur sustojote. Paskyros nereikia.
   - Čia nieko nesugadinsite. Spauskite drąsiai.
 explain:
@@ -22,7 +22,7 @@ explain:
   alt: Žmogus stovi ant akmens upelyje. Du akmenys už jo pažymėti žaliomis varnelėmis. Akmuo po žmogumi – geltonas. Priekyje – dar vienas akmuo ir kitas krantas.
   lines:
     - Pamoka – tarsi akmenų takas per upelį.
-    - Po vieną akmenį. Pirmyn – kai būsite pasiruošę, atgal – bet kada.
+    - Žengiate po vieną akmenį. Pirmyn – kai būsite pasiruošę, atgal – bet kada.
     - Niekas nematuoja laiko ir niekas nelaukia už nugaros.
     - Išeisite pusiaukelėje – grįžę rasite savo akmenį pažymėtą.
 steps:
@@ -78,7 +78,7 @@ steps:
     text: |
       Ekrano viršuje yra mygtukas **Įstrigote?**
 
-      Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir kaip nusiųsti žingsnį žmogui.
+      Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir būdą nusiųsti žingsnį žmogui.
     image:
       src: media/lt/00-how-to-use/6.webp
       alt: Pamokos ekrano kopija. Rodyklė rodo į mygtuką „Įstrigote?“ ekrano viršuje, dešinėje.
@@ -88,10 +88,10 @@ steps:
     text: |
       Šiame telefone ar kompiuteryje svetainė prisimena, kuriuos žingsnius jau matėte. Jums nieko nereikia daryti.
 
-      Kitą kartą pradžios puslapyje paspauskite geltoną mygtuką **Tęsti nuo … žingsnio**. Jis atvers žingsnį, kuriame sustojote.
+      Kitą kartą pradžios puslapyje paspauskite geltoną mygtuką **Tęsti nuo … žingsnio**. Jis atidarys žingsnį, kuriame sustojote.
     image:
       src: media/lt/00-how-to-use/7.webp
-      alt: Pradžios puslapio nuotrauka. Rodyklė rodo į geltoną mygtuką „Tęsti nuo 6 žingsnio“. Po juo parašytas pamokos pavadinimas.
+      alt: Pradžios puslapio ekrano kopija. Rodyklė rodo į geltoną mygtuką „Tęsti nuo 6 žingsnio“. Po juo parašytas pamokos pavadinimas.
     tip: Kitame telefone ar kompiuteryje svetainė šių žingsnių nežinos. Naršyklė „Safari“ („iPhone“, „Mac“) juos gali ištrinti, jei svetainės neatidarote ilgiau nei savaitę – tada juos sugrąžins pažangos kortelė.
   - title: Iš pamokos į kitą svetainę ir atgal
     kind: do
@@ -103,7 +103,7 @@ steps:
 
       Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsidarys naujame skirtuke.
 
-      Grįžkite: paspauskite kvadratėlį viršuje (1), tada pamokos skirtuką su šios svetainės piktograma (2). Vikipedija – šalia (3).
+      Norėdami grįžti, paspauskite kvadratėlį viršuje (1), tada pamokos skirtuką su šios svetainės piktograma (2). Vikipedija – šalia (3).
     image:
       src: media/shared/how-to-use/new-tab-android.svg
       alt: 'Trys „Android“ ekranai, du padidinti. 1: skirtukų kvadratėlis viršuje dešinėje. 2: pamokos skirtukas su šios svetainės piktograma. 3: kitos svetainės skirtukas su gaubliu. 4: programėlių sąrašas.'
@@ -121,7 +121,7 @@ steps:
 
       Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsidarys naujame skirtuke.
 
-      Grįžkite: paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir pamokos skirtuką su šios svetainės piktograma (3). Vikipedija – šalia (4).
+      Norėdami grįžti, paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir pamokos skirtuką su šios svetainės piktograma (3). Vikipedija – šalia (4).
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
       alt: 'Trys „iPhone“ ekranai, du padidinti. 1: ⋯ apačioje, virš jo meniu. 2: eilutė su dviem kvadratėliais. 3: pamokos skirtukas su svetainės piktograma. 4: skirtukas su gaubliu. 5: programėlių sąrašas.'
@@ -139,7 +139,7 @@ steps:
 
           Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsidarys naujame skirtuke.
 
-          Grįžkite: paspauskite kvadratėlį apačioje (1), tada pamokos skirtuką su šios svetainės piktograma (2). Vikipedija – šalia (3).
+          Norėdami grįžti, paspauskite kvadratėlį apačioje (1), tada pamokos skirtuką su šios svetainės piktograma (2). Vikipedija – šalia (3).
         image:
           src: media/shared/how-to-use/new-tab-iphone-other.svg
           alt: 'Trys „iPhone“ ekranai, du padidinti. 1: skirtukų kvadratėlis apatinėje juostoje. 2: pamokos skirtukas su šios svetainės piktograma. 3: kitos svetainės skirtukas su gaubliu. 4: programėlių sąrašas.'
@@ -157,7 +157,7 @@ steps:
 
       Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsidarys naujame skirtuke.
 
-      Grįžkite: paspauskite pamokos skirtuką su šios svetainės piktograma (1). Vikipedija – savo skirtuke (2).
+      Norėdami grįžti, paspauskite pamokos skirtuką su šios svetainės piktograma (1). Vikipedija – savo skirtuke (2).
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
       alt: 'Du naršyklės langai su dviem skirtukais. 1: atidaryta kita svetainė, apibrėžtas pamokos skirtukas su svetainės piktograma. Rodyklė į antrą langą: vėl pamoka. 2: apibrėžtas skirtukas su gaubliu.'

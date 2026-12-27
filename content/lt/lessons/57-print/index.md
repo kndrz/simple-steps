@@ -19,7 +19,7 @@ order: 279
 group: device
 reviewed: 2026-12-25
 title: Atsispausdinkite dokumentą
-summary: Reikia popierinės sąskaitos, bilieto ar prašymo? Kompiuteryje du klavišai atidaro spausdinimą beveik bet kurioje programoje.
+summary: Reikia popierinės sąskaitos, bilieto ar prašymo? Kompiuteryje du klavišai atidaro spausdinimo langą beveik bet kurioje programoje.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -27,14 +27,14 @@ teaches: [print]
 skills: {print: Atsispausdinti dokumentą}
 platforms: [windows, mac, chromebook]
 short:
-  - Atidarykite, ką norite atsispausdinti.
-  - Kartu paspauskite klavišus Ctrl ir P („Mac“ kompiuteryje – Command ir P).
+  - Atidarykite tai, ką norite atsispausdinti.
+  - Laikydami nuspaustą Ctrl („Mac“ kompiuteryje – Command), paspauskite P.
   - Lange pasirinkite spausdintuvą – tai pirmas laukelis.
   - Apačioje spustelėkite „Spausdinti“ („Mac“ kompiuteryje – „Print“).
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Spausdinimo langas atsidaro iš naršyklės, el. pašto ar dokumento. Jame pasirinksite spausdintuvą – tai pirmas laukelis (1), o apačioje spustelėsite spausdinimo mygtuką (2). Langas uždengs šį puslapį, todėl perskaitykite tai dabar.
+    text: Spausdinimo langą galite atidaryti naršyklėje, el. pašte ar dokumente. Jame pasirinksite spausdintuvą – tai pirmas laukelis (1), o apačioje spustelėsite spausdinimo mygtuką (2). Langas uždengs šį puslapį, todėl viską perskaitykite dabar.
     image:
       src: media/shared/print/print-window.svg
       alt: 'Kompiuterio ekranas su spausdinimo langu: lapo vaizdas ir laukeliai. 1 – apibrėžtas pirmasis laukelis su spausdintuvu. 2 – apačioje apibrėžtas tamsus mygtukas.'
@@ -42,7 +42,7 @@ steps:
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Kartu paspauskite **Ctrl** (1) ir **P** (2). Lange patikrinkite, ar pirmame laukelyje – jūsų spausdintuvas, ir apačioje spustelėkite „Spausdinti“. Spausdintuvo nėra? Laukelyje pasirinkite „Išsaugoti kaip PDF“, tada „Išsaugoti“. Persigalvojote – „Atšaukti“. Tada vėl matysite šį puslapį.
+    text: Laikydami nuspaustą **Ctrl** (1), paspauskite **P** (2). Lange patikrinkite, ar pirmame laukelyje – jūsų spausdintuvas, ir apačioje spustelėkite „Spausdinti“. Spausdintuvo nėra? Laukelyje pasirinkite „Išsaugoti kaip PDF“, tada „Išsaugoti“. Persigalvojote – spustelėkite „Atšaukti“. Vėl matysite šį puslapį.
     image:
       src: media/shared/print/keys-ctrl-p.svg
       alt: 'Klaviatūra. 1 – apatinės eilės kairėje apibrėžtas klavišas Ctrl. 2 – raidžių eilėje apibrėžta raidė P.'
@@ -52,12 +52,12 @@ steps:
     kind: do
     only: [mac]
     away: none
-    text: Kartu paspauskite **Command** (1) – klavišą su ženklu ⌘ – ir **P** (2). Lange patikrinkite, ar pirmame laukelyje – jūsų spausdintuvas, ir apačioje spustelėkite „Print“ (taip angliškai – „Spausdinti“). Spausdintuvo nėra? Ieškokite „Save as PDF“. Persigalvojote – „Cancel“. Tada vėl matysite šį puslapį.
+    text: Laikydami nuspaustą **Command** (1), klavišą su ženklu ⌘, paspauskite **P** (2). Lange patikrinkite, ar pirmame laukelyje – jūsų spausdintuvas, ir apačioje spustelėkite „Print“ (lietuviškai – „Spausdinti“). Spausdintuvo nėra? Ieškokite „Save as PDF“. Persigalvojote – spustelėkite „Cancel“. Vėl matysite šį puslapį.
     image:
       src: media/shared/print/keys-cmd-p.svg
       alt: 'Klaviatūra. 1 – kairėje nuo tarpo klavišo apibrėžtas klavišas Command. 2 – raidžių eilėje apibrėžta raidė P.'
       marked: [Command, P]
-    tip: „Save as PDF“ nerandate? „Safari“ – apačioje kairėje po mygtuku „PDF“, „Chrome“ – spausdintuvų sąraše, tada „Save“.
+    tip: „Save as PDF“ nerandate? Naršyklėje „Safari“ ieškokite apačioje kairėje, po mygtuku „PDF“, naršyklėje „Chrome“ – spausdintuvų sąraše, tada spustelėkite „Save“.
   - title: Dabar – jūsų dokumentas
     kind: do
     only: [windows, chromebook]
@@ -79,4 +79,4 @@ steps:
       marked: [Command, P]
     tip: Reikia tik vieno puslapio? Lange prie „Pages“ pasirinkite „Range“ („Chrome“ – „Custom“) ir įrašykite jo numerį.
 ---
-Ši pamoka – kompiuteriui. Telefonu spausdinti irgi galima, bet kompiuteriu, prijungtu prie to paties „Wi-Fi“ kaip spausdintuvas, paprasčiausia.
+Ši pamoka skirta kompiuteriui. Spausdinti galima ir telefonu, bet paprasčiausia – kompiuteriu, prijungtu prie to paties „Wi-Fi“ kaip ir spausdintuvas.

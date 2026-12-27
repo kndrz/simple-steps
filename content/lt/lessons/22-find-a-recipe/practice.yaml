@@ -11,8 +11,8 @@ check:
       - text: paštas
         why: Per mažai. Rasite paštų visoje šalyje, bet ne jų darbo laiką.
       - text: Laba diena, gal galite pasakyti, kada dirba paštas?
-        why: Paieška ne žmogus. Užtenka kelių žodžių, o vietos čia trūksta.
-  - question: 'Ieškote savo poliklinikos telefono. Viršuje: „Remiama · Registracija pas gydytojus · greitaregistracija.example“. Žemiau: „Kontaktai · Jūsų poliklinika · poliklinika.example“. Kurį atidarote?'
+        why: Paieška ne žmogus. Užtenka kelių žodžių, o čia dar ir nepasakyta, kur.
+  - question: 'Ieškote savo poliklinikos telefono. Viršuje: „Remiama · Registracija pas gydytojus · greitaregistracija.example“. Žemiau: „Kontaktai · Jūsų poliklinika · poliklinika.example“. Kurį rezultatą atidarote?'
     image:
       src: media/shared/search/results-plain.svg
       alt: Paieškos rezultatų sąrašas. 1 – tamsi pirmojo rezultato žyma.
@@ -28,8 +28,8 @@ check:
     answers:
       - text: Grįžtu atgal ir atidarau kitą rezultatą.
         right: true
-        why: Rezultatų sąrašas lieka. Kitas receptas – vienas paspaudimas.
+        why: Rezultatų sąrašas lieka. Kitą receptą atidarysite vienu paspaudimu.
       - text: Viską rašau į paiešką iš naujo.
-        why: Nereikia. Sąrašas tebėra ten – užtenka grįžti atgal.
+        why: Nereikia. Sąrašas niekur nedingo – užtenka grįžti atgal.
       - text: Uždarau naršyklę. Receptų be kiaušinių nėra.
         why: Yra. Šis tiesiog netiko – grįžkite ir atidarykite kitą.

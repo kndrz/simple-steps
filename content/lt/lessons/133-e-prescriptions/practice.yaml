@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 133 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: prisijungti galima tik savo vardu.
 check:
-  - question: Vaistinėje paklausė recepto, o popierinio lapelio neturite. Ką darote?
+  - question: Vaistinėje paprašė recepto, o popierinio lapelio neturite. Ką darote?
     answers:
       - text: Grįžtu pas gydytoją lapelio.
         why: Nereikia. Receptas jau sistemoje – vaistininkas jį ras pagal jūsų dokumentą.
@@ -10,7 +10,7 @@ check:
         why: Taip. Pagal jį vaistininkas pats ras jūsų receptą.
       - text: Prašau vaisto be recepto, sakau, kad pamiršau.
         why: Receptinio vaisto taip neparduos. Parodykite asmens dokumentą – receptas sistemoje.
-  - question: Sąraše vaistas, kurį geriate kasdien, rodo praėjusią datą. Ką tai reiškia?
+  - question: Sąraše prie vaisto, kurį geriate kasdien, parašyta jau praėjusi data. Ką tai reiškia?
     answers:
       - text: Receptas nebegalioja.
         right: true
@@ -18,7 +18,7 @@ check:
       - text: Programėlė sugedo, reikia ją ištrinti.
         why: Ne. Data rodo, iki kada receptas galiojo.
       - text: Vaistą galima pirkti dar mėnesį.
-        why: Ne. Pasibaigus datai, pagal tą receptą vaisto nebeparduos.
+        why: Ne. Po šios datos pagal tą receptą vaisto nebeparduos.
   - question: Skambina „iš sveikatos sistemos“ ir prašo kodo iš telefono, kad „atnaujintų receptus“. Ką darote?
     image:
       src: media/shared/health/rx-call.svg

@@ -11,7 +11,7 @@ check:
         why: Vaizdo įrašai ypač greitai iškrauna akumuliatorių. Pataupykite jį skambučiui.
       - text: Išjungiu telefoną iki vakaro.
         why: Tada niekas negalės jums prisiskambinti. Užtenka tausojimo režimo.
-  - question: Įjungus tausojimo režimą, kai kurios programėlės atsinaujina lėčiau. Ar kažkas sugedo?
+  - question: Įjungus tausojimo režimą, kai kurios programėlės atsinaujina lėčiau. Ar kas nors sugedo?
     answers:
       - text: Taip, reikia nešti taisyti.
         why: Niekas nesugedo. Taip telefonas taupo energiją.

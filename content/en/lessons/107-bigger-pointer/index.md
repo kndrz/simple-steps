@@ -4,7 +4,7 @@ status: published
 order: 347
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "3475278ee7e3", practice: "9bb36979fe08"}
+translatedFrom: {lang: lt, source: "798ccb803d17", practice: "492e8ca04f1f"}
 unverified: "Nobody has checked the Windows and Mac settings rows on a real computer"
 title: Make the mouse pointer bigger on a computer
 summary: Losing the small pointer on the screen? One setting makes it bigger.
