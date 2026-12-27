@@ -21,7 +21,7 @@ skills: {check-story: Patikrinti žinią prieš ją persiunčiant}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Nukopijuokite 3–4 svarbiausius žinios žodžius.
-  - Įklijuokite juos į „Google“ paiešką.
+  - Žemiau paspauskite **Atidaryti google.com** ir įklijuokite juos į paiešką.
   - Ieškokite tos pačios žinios dviejose naujienų svetainėse, kurias žinote. Pažiūrėkite datą.
   - Neradote? Nepersiųskite.
 open: https://www.google.com

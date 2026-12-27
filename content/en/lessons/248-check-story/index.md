@@ -10,7 +10,7 @@ status: published
 order: 517
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "206369291bc5", practice: "8abddb98e71d"}
+translatedFrom: {lang: lt, source: "f622d300514a", practice: "8abddb98e71d"}
 title: A frightening story in a chat? Check it before you pass it on
 summary: Got a story that makes you scared or angry? Check it with a search in a minute, and only then decide whether to forward it.
 minutes: 4
@@ -22,7 +22,7 @@ skills: {check-story: Check a story before passing it on}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Copy three or four key words from the story.
-  - Paste them into a Google search.
+  - Press **Open google.com** below and paste them into the search box.
   - Look for the same story on two news sites you know. Check the date.
   - Found nothing? Don't pass it on.
 open: https://www.google.com
