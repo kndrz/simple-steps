@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 253 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Išvykstate dviem savaitėms. Ką parašyti atsakiklyje?
+    answers:
+      - text: Kur atostogaujate ir kad namie nieko nėra.
+        why: Atsakymą gauna ir nepažįstami. Nerašykite, kad namai tušti.
+      - text: Kada grįšite ir kam skambinti skubiu atveju.
+        right: true
+        why: Žmogus žinos, kada sulauks atsakymo ir ką daryti, jei reikalas skubus.
+      - text: Nieko, užtenka atsakiklį įjungti.
+        why: Tuščias atsakymas nieko nepasako. Parašykite grįžimo datą.
+  - question: Grįžote paskutinę dieną, kurią įrašėte. Ar reikia atsakiklį išjungti?
+    answers:
+      - text: Taip, kitaip jis veiks visada.
+        why: Ne. Įrašius paskutinę dieną, jis išsijungs pats.
+      - text: Reikia ištrinti „Gmail“ paskyrą.
+        why: Tikrai ne. Atsakiklis išsijungs pats.
+      - text: Ne, po tos dienos jis išsijungs pats.
+        right: true
+        why: Paskutinės dienos 23:59 atsakiklis baigia veikti.
+  - question: Kol buvote išvykę, klientas parašė laišką. Ką jis gavo?
+    answers:
+      - text: Jūsų žinutę apie tai, kada grįšite.
+        right: true
+        why: Atsakiklis atsakė už jus, o laiškas laukia jūsų dėžutėje.
+      - text: Nieko – jo laiškas dingo.
+        why: Laiškas nedingo. Jis laukia jūsų pašto dėžutėje.
+      - text: Pranešimą, kad jūsų adresas neveikia.
+        why: Ne. Jis gavo žinutę, kurią įrašėte.

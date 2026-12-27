@@ -1,0 +1,30 @@
+# Practice for lesson 255 (docs/LESSONS.md): each question is a new situation. The AI's words here are made up.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: AI says the meeting is on 21 June, but the letter says 20 June. Which do you trust?
+    answers:
+      - text: The AI, because it reads faster.
+        why: Faster doesn't mean more accurate. The letter shows the date.
+      - text: The letter.
+        right: true
+        why: AI can make mistakes. The letter shows the exact date.
+      - text: I'll go on both days.
+        why: No need. Just check the date in the letter.
+  - question: The letter has your ID number in it. What do you do before you paste it?
+    answers:
+      - text: I delete the ID number.
+        right: true
+        why: The summary doesn't need it, and it's best not to send personal details anywhere.
+      - text: Nothing; the AI will forget it.
+        why: You don't know where the text will be kept. Delete the ID number.
+      - text: I ask the AI not to read it.
+        why: That won't help; the text is sent anyway. Delete it.
+  - question: When is an AI summary especially useful?
+    answers:
+      - text: When the text is two sentences long.
+        why: You'll read a text like that faster yourself.
+      - text: When you need to sign a contract.
+        why: Read a contract in full. AI can help you understand it, but it won't read it for you.
+      - text: When a letter is long and you need the dates.
+        right: true
+        why: AI quickly picks out what matters most.

@@ -1,0 +1,30 @@
+# Practice for lesson 251 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A song you like is playing in a shop. How do you find out what it's called?
+    answers:
+      - text: I record it and ask friends in the evening.
+        why: You can, but the phone will tell you straight away.
+      - text: I let the phone listen to the song.
+        right: true
+        why: In a few seconds you'll see the name and the artist.
+      - text: I wait until I hear it on the radio again.
+        why: That could take a long time. The phone will tell you now.
+  - question: The phone didn't recognise the song. What do you do?
+    answers:
+      - text: I restart the phone and try again.
+        why: That won't help. The phone needs to hear the music better.
+      - text: I buy a paid app.
+        why: No need. Just bring the phone closer to the sound.
+      - text: I move closer and try again.
+        right: true
+        why: When the music is clearer, the phone recognises it more easily.
+  - question: How much does it cost to find out a song's name?
+    answers:
+      - text: Nothing, it's free.
+        right: true
+        why: Both Google and Shazam recognise songs for free.
+      - text: You pay for each song.
+        why: No. You don't pay anything.
+      - text: You need a monthly subscription.
+        why: No. No subscription is needed.

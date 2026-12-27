@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 252 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kodėl verta turėti parašą su telefono numeriu?
+    answers:
+      - text: Be parašo laiškas gavėjo nepasieks.
+        why: Pasieks. Parašas tik patogumas.
+      - text: Žmogus galės iškart paskambinti.
+        right: true
+        why: Numeris bus po kiekvienu jūsų laišku.
+      - text: Parašas apsaugo laišką nuo sukčių.
+        why: Ne. Jis tik parodo, kas rašo ir kaip susisiekti.
+  - question: Ką įrašyti į parašą?
+    answers:
+      - text: Asmens kodą ir banko sąskaitą.
+        why: Jų laiške nereikia. Laišką gali persiųsti ir kitiems.
+      - text: Kuo daugiau apie save, net pomėgius.
+        why: Per ilgas parašas – numeris pasimes tarp eilučių.
+      - text: Vardą ir telefono numerį.
+        right: true
+        why: Užtenka, kad žmogus žinotų, kas rašo, ir galėtų paskambinti.
+  - question: Nustatėte parašą. Kaip pamatyti, kaip jis atrodo?
+    answers:
+      - text: Parašau laišką sau.
+        right: true
+        why: Gausite laišką ir pamatysite parašą taip, kaip jį matys kiti.
+      - text: Paskambinu į „Google“.
+        why: Nereikia. Užtenka laiško sau.
+      - text: Laukiu, kol kas nors atsakys į mano laišką.
+        why: Ilgai. Laiškas sau parodys iškart.

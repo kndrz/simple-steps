@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 254 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Rytoj draugo gimtadienis. Norite pasveikinti lygiai vidurnaktį, bet tuo metu miegosite. Ką darote?
+    answers:
+      - text: Nusistatau žadintuvą vidurnakčiui.
+        why: Galima, bet nebūtina. Suplanuota žinutė išeis pati.
+      - text: Parašau sveikinimą dabar ir suplanuoju 00:00.
+        right: true
+        why: Telefonas išsiųs pats, o jūs miegosite.
+      - text: Pasveikinu šiandien, viena diena anksčiau.
+        why: Galima, bet sveikinimas atkeliaus ne tą dieną.
+  - question: Suplanavote žinutę, bet persigalvojote. Ką darote?
+    answers:
+      - text: Žinutę pakeičiu arba ištrinu.
+        right: true
+        why: Kol laikas neatėjo, žinutę galima pakeisti ar ištrinti.
+      - text: Tą dieną laikau telefoną išjungtą.
+        why: Nereikia. Užtenka ištrinti žinutę.
+      - text: Nieko nebepakeisite, žinutė išeis.
+        why: Pakeisite. Kol žinutė neišsiųsta, ją galima ištrinti.
+  - question: Kada suplanuota žinutė išeis?
+    answers:
+      - text: Iš karto, tik žmogus ją pamatys vėliau.
+        why: Ne. Ji išeis tik jūsų pasirinktu laiku.
+      - text: Kai kitą kartą atrakinsite telefoną.
+        why: Ne. Atrakinti nereikia – ji išeis pati.
+      - text: Tuo laiku, kurį pasirinkote.
+        right: true
+        why: Telefonas ją išsiųs pats.
