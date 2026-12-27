@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 308 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Gavote nuotrauką su ženklu HD kampe. Ką jis reiškia?
+    image:
+      src: media/shared/hdphoto/received.svg
+      alt: 'Pokalbis telefone. Atėjusi ryški nuotrauka su medžiu ir saule, jos apatiniame kampe – mažas ženklas HD.'
+    answers:
+      - text: Ji atsiųsta ryški, HD kokybe.
+        right: true
+        why: HD ženklas rodo, kad nuotrauka nesuspausta.
+      - text: Ji dar neatsisiuntė.
+        why: Ne – ženklas rodo kokybę, ne siuntimą.
+      - text: Ją atsiuntė nepažįstamasis.
+        why: Ne – ženklas nieko nesako apie siuntėją.
+  - question: Siunčiate čekio nuotrauką. Ką paspausti, kad skaičiai būtų įskaitomi?
+    answers:
+      - text: HD – prieš išsiųsdami.
+        right: true
+        why: Su HD nuotrauka ateina nesuspausta, ryški.
+      - text: Siuntimo mygtuką du kartus.
+        why: Antra nuotrauka bus tokia pat neryški.
+      - text: Nieko – ji visada ryški.
+        why: Paprastai „WhatsApp“ nuotrauką suspaudžia.
+  - question: Norite, kad visos nuotraukos eitų HD kokybe. Ką daryti?
+    answers:
+      - text: Pakeisti kokybę nustatymuose.
+        right: true
+        why: Tada HD bus kiekvieną kartą.
+      - text: Fotografuoti iš arčiau.
+        why: Tai nepadės – nuotrauka vis tiek bus suspausta.
+      - text: Paprašyti gavėjo įjungti HD.
+        why: Kokybę parenka siuntėjas, ne gavėjas.

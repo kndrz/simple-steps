@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 308 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You got a photo with an HD sign in the corner. What does it mean?
+    image:
+      src: media/shared/hdphoto/received.svg
+      alt: 'A chat on a phone. A sharp photo of a tree and the sun has arrived, with a small HD sign in its bottom corner.'
+    answers:
+      - text: It was sent sharp, in HD quality.
+        right: true
+        why: The HD sign shows that the photo was not squeezed.
+      - text: It hasn't finished downloading.
+        why: No – the sign shows the quality, not the download.
+      - text: A stranger sent it to you.
+        why: No – the sign says nothing about who sent it.
+  - question: You're sending a photo of a receipt. What do you press so the numbers can be read?
+    answers:
+      - text: HD – before you send it.
+        right: true
+        why: With HD, the photo arrives sharp, not squeezed.
+      - text: The send button twice.
+        why: The second photo will be just as blurry.
+      - text: Nothing – it's always sharp.
+        why: Usually WhatsApp squeezes the photo.
+  - question: You want every photo to go in HD. What do you do?
+    answers:
+      - text: Change the quality in the settings.
+        right: true
+        why: Then it's HD every time.
+      - text: Take photos from closer up.
+        why: That won't help – the photo still gets squeezed.
+      - text: Ask the other person to turn on HD.
+        why: The sender picks the quality, not the person who gets it.
