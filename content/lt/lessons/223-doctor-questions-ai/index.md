@@ -77,7 +77,7 @@ steps:
             - Dėl ko gali skaudėti kelį?
             - Kuo galiu sau padėti?
             - Ar vasarą galėsiu daug vaikščioti?
-  - title: 'Pabandykite su mūsų pavyzdžiu'
+  - title: 'Išbandykite mūsų pavyzdį'
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -92,7 +92,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: 'Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašo prisijungti? Užteks nemokamos paskyros.'
-  - title: 'Pabandykite su mūsų pavyzdžiu'
+  - title: 'Išbandykite mūsų pavyzdį'
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}

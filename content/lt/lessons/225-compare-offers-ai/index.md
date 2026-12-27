@@ -61,7 +61,7 @@ steps:
             - Kaina: A – 60 €, B – 90 €.
             - Detalės: A – **kaina nenurodyta**, B – įskaičiuotos.
             - Garantija: A – **nenurodyta**, B – 6 mėn.
-  - title: Pabandykite su mūsų pasiūlymais
+  - title: Išbandykite mūsų pasiūlymus
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -77,7 +77,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašo prisijungti? Užteks nemokamos paskyros.
-  - title: Pabandykite su mūsų pasiūlymais
+  - title: Išbandykite mūsų pasiūlymus
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}

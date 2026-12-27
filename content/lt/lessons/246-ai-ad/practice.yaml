@@ -21,8 +21,8 @@ check:
         right: true
         why: Taip pamatysite, jei DI ką nors pridėjo ar supainiojo.
       - text: Ištrinu viską ir rašau iš naujo.
-        why: Nebūtina. Užtenka pataisyti tai, kas netiksliai.
-  - question: Ko DI nereikia rašyti?
+        why: Nebūtina. Užtenka pataisyti tai, kas netikslu.
+  - question: Ko nerašote DI?
     answers:
       - text: Kokias paslaugas teikiate.
         why: To DI kaip tik reikia, kitaip jis nežinos, apie ką rašyti.

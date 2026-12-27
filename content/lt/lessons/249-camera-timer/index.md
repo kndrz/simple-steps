@@ -29,8 +29,8 @@ uses: [take-photo]
 skills: {camera-timer: Fotografuoti su laikmačiu}
 platforms: [android, iphone]
 short:
-  - Kameroje paspauskite laikrodžio ženklą ir pasirinkite 10 s. „Samsung“ telefone jis – po keturiais taškeliais, „iPhone“ – po šešiais.
-  - Pastatykite telefoną ant lentynos ar knygų krūvelės, kad ekrane matytųsi visi.
+  - Kameroje paspauskite laikrodžio ženklą ir pasirinkite 10 s. „Samsung“ telefone pirmiausia paspauskite keturis taškelius, „iPhone“ – šešis.
+  - Pastatykite telefoną ant lentynos ar knygų krūvelės, kad ekrane būtų matyti visi.
   - Paspauskite apvalų mygtuką ir per 10 sekundžių atsistokite prie kitų.
   - Pažiūrėkite nuotrauką. Kas nors užsimerkė? Fotografuokite dar kartą.
 steps:
@@ -58,7 +58,7 @@ steps:
     kind: do
     away: none
     text: |
-      Pastatykite telefoną ant lentynos ar knygų krūvelės (1). Ekrane turi matytis visi. Atremkite telefoną, kad nenuvirstų.
+      Pastatykite telefoną ant lentynos ar knygų krūvelės (1). Ekrane turi būti matyti visi. Atremkite telefoną, kad nenuvirstų.
     image:
       src: media/shared/timer/timer-place.svg
       alt: 'Ant žemo stalelio – trijų knygų krūvelė, ant jos stovi telefonas, nugarėle į mus. 1 – telefonas ir knygos apibrėžti. Toliau ant sofos sėdi trys žmonės.'
@@ -82,6 +82,6 @@ steps:
       alt: 'Du telefonai. 1 – kameroje apibrėžtas mažas paveikslėlis šalia apvalaus mygtuko. 2 – atidarytoje nuotraukoje su keturiais žmonėmis ant sofos du pirštai skečiami į šonus.'
     tip: Kitai nuotraukai laikmačio nereikia? Tame pačiame meniu pasirinkite perbrauktą laikrodį.
 ---
-Nėra kur pastatyti telefono? Paprašykite ką nors nufotografuoti arba nusifotografuokite visi kartu priekine kamera, ištiesę ranką.
+Nėra kur pastatyti telefono? Paprašykite, kad kas nors jus nufotografuotų, arba nusifotografuokite visi kartu priekine kamera, ištiesę ranką.
 
 Nepavykusias nuotraukas ištrinti padės pamoka [„Ištrinkite nuotrauką ir ją susigrąžinkite“](lesson:54-delete-photo).

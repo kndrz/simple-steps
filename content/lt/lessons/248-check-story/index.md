@@ -44,7 +44,7 @@ steps:
     only: [android, iphone]
     open: {url: https://www.google.com, name: Google}
     text: |
-      Pabandykite su pirmąja žinute. Nukopijuokite žodžius ir atidarykite „Google“.
+      Patikrinkite pirmąją žinutę. Nukopijuokite žodžius ir atidarykite „Google“.
     prompt: bankai blokuos korteles nuo pirmadienio
     there: Ten įklijuokite žodžius (1) ir paspauskite paieškos klavišą (2).
     image:
@@ -56,7 +56,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://www.google.com, name: Google}
     text: |
-      Pabandykite su pirmąja žinute. Nukopijuokite žodžius ir atidarykite „Google“.
+      Patikrinkite pirmąją žinutę. Nukopijuokite žodžius ir atidarykite „Google“.
     prompt: bankai blokuos korteles nuo pirmadienio
     there: Ten įklijuokite žodžius (1) ir paspauskite Enter (2).
     image:
@@ -74,11 +74,11 @@ steps:
         why: Taip plinta gandai. Kiti irgi tik persiuntė, nepatikrinę.
         good: false
       - text: Randate straipsnį, bet jis parašytas prieš penkerius metus
-        why: Sena žinia, ne apie šiandien. Nepersiųskite.
+        why: Sena žinia, ne apie šiandieną. Nepersiųskite.
         good: false
 ---
 Niekur neradote? Nepersiųskite. Jei žinią atsiuntė artimas žmogus, galite ramiai jam parašyti, ką radote, – gal ir jis jos nebesiųs toliau.
 
-Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet irgi gali suklysti, todėl pažiūrėkite ir pačias svetaines.
+Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet irgi gali būti klaidingas, todėl pažiūrėkite ir pačias svetaines.
 
 Žinioje yra nuoroda? Kaip pažiūrėti, kur ji veda, rodo pamoka [„Pažiūrėkite, kur veda nuoroda, prieš paspausdami“](lesson:165-check-link). Žinioje – nuotrauka? Ar ji tikra, padės patikrinti pamoka [„Ar ši nuotrauka tikra? Raskite, kur ji dar yra“](lesson:175-real-picture).

@@ -40,7 +40,7 @@ steps:
         - ai: Trupmenas lengviau sudėti, kai vardikliai vienodi. Kiek ketvirtadalių telpa į pusę?
         - me: Du.
         - ai: Taip. Vadinasi, 1/2 = 2/4. Kiek bus 2/4 + 1/4?
-  - title: Pabandykite su mūsų pavyzdžiu
+  - title: Išbandykite mūsų pavyzdį
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -53,7 +53,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašo prisijungti? Užteks nemokamos paskyros.
-  - title: Pabandykite su mūsų pavyzdžiu
+  - title: Išbandykite mūsų pavyzdį
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}

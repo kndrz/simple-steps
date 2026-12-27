@@ -28,6 +28,6 @@ check:
         right: true
         why: DI to užteks, kad paaiškintų tinkamu lygiu.
       - text: Vardą, pavardę ir mokyklą.
-        why: To DI nereikia. Asmeninių duomenų nerašykite.
+        why: To DI nereikia. Asmens duomenų nerašykite.
       - text: Namų adresą.
         why: To DI tikrai nereikia.

@@ -13,7 +13,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 516
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "2389ededd7e5", practice: "109cd64b9d77"}
+translatedFrom: {lang: lt, source: "ae8c8e80ea65", practice: "778322ee2fc4"}
 title: AI helps a child understand their homework
 summary: A child is stuck on a task, and you don't remember how to solve it? Ask the AI to explain it step by step, and let the child find the answer.
 minutes: 5

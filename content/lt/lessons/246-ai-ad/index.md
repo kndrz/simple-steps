@@ -19,7 +19,7 @@ level: confident
 ai-stage: create
 teaches: [ai-ad]
 uses: [copy-paste, ask-ai]
-skills: {ai-ad: Parašyti skelbimą su DI}
+skills: {ai-ad: Parašyti skelbimą padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
@@ -39,7 +39,7 @@ steps:
             Sugedo dviratis? Sutaisysiu.
 
             Keičiu padangas ir grandines, sureguliuoju pavaras. Dirbu vakarais ir šeštadieniais. Kaina – nuo 10 eurų.
-  - title: Pabandykite su mūsų pavyzdžiu
+  - title: Išbandykite mūsų pavyzdį
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -52,7 +52,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašo prisijungti? Užteks nemokamos paskyros.
-  - title: Pabandykite su mūsų pavyzdžiu
+  - title: Išbandykite mūsų pavyzdį
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -107,6 +107,6 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
     tip: 'Pavyzdžiui: „Siuvu ir taisau drabužius Alytuje. Kelnių sutrumpinimas – 8 eurai.“ Telefono numerį pridėsite patys, kai skelbimą nusikopijuosite.'
 ---
-Skelbimą nusikopijuokite ir įklijuokite ten, kur jį skelbsite, – vietos grupėje ar skelbimų svetainėje. Po juo įrašykite savo telefono numerį. Galite jį ir atsispausdinti skelbimų lentai.
+Skelbimą nusikopijuokite ir įklijuokite ten, kur jį skelbsite, – vietos grupėje ar skelbimų svetainėje. Po juo įrašykite savo telefono numerį. Skelbimą galite ir atsispausdinti skelbimų lentai.
 
 Rašykite tik tai, kas tiesa: jei skelbimas pažada daugiau, nei darote, klientas nusivils. Kaip nusikopijuoti tekstą, rodo pamoka [„Nukopijuokite ir įklijuokite“](lesson:25-copy-paste).
