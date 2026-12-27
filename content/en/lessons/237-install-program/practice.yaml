@@ -1,0 +1,33 @@
+# Check yourself for lesson 237 (docs/LESSONS.md): every question is a new situation.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: In a search, the first line, marked “Sponsored”, offers to download a program you need. What do you do?
+    answers:
+      - text: I click it, since it's first.
+        why: It's an ad. It may lead to a fake site.
+      - text: I look for the program in the computer's store.
+        right: true
+        why: There you find it safely and see who made it.
+      - text: I download it from several sites, and one will do.
+        why: That's an easy way to install something else. One trusted place is enough.
+  - question: In the store you found two programs with the same name. Which one do you choose?
+    image:
+      src: media/shared/install-program/get-windows.svg
+      alt: 'The store page of a program. 1: under the name, the name of the maker, in blue, is outlined. 2: a wide blue button is outlined.'
+    answers:
+      - text: The one with the nicer icon.
+        why: An icon is easy to copy. Look at the maker.
+      - text: Both, just in case.
+        why: No need. The real one is enough.
+      - text: The one from the program's real maker.
+        right: true
+        why: The maker's name shows which program is the real one.
+  - question: A stranger calls, says they're from the bank, and asks you to install a program so they can help. What do you do?
+    answers:
+      - text: I install it, since it's from the store.
+        why: Such a program would let them control your computer. Hang up.
+      - text: I hang up.
+        right: true
+        why: A real bank employee won't ask you to install a program. Worried? Call the bank on the number on your card.
+      - text: I ask what the program is called.
+        why: No need. Hang up.

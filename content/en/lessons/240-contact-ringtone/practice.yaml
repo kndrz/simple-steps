@@ -1,0 +1,33 @@
+# Check yourself for lesson 240 (docs/LESSONS.md): every question is a new situation.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: At work, the phone rings in your pocket. How can you tell whether it's family without taking it out?
+    answers:
+      - text: Turn the ringer all the way up.
+        why: You'll hear it louder, but you won't know who is calling.
+      - text: Give them their own ringtone.
+        right: true
+        why: When you hear the ringtone, you know at once who is calling.
+      - text: Turn on a stronger vibration.
+        why: The vibration is the same for everyone.
+  - question: You gave your mum her own ringtone, but when she calls, the old one plays. What could have happened?
+    image:
+      src: media/shared/contacts/ringtone-call.svg
+      alt: 'A phone with an incoming call, with musical notes around it. 1: the green button at the bottom is ringed.'
+    answers:
+      - text: Mum is saved twice, and you changed the other entry.
+        right: true
+        why: Look for a second entry for your mum in the contacts list and change it too.
+      - text: The new ringtone starts working only after a week.
+        why: No. It works at once.
+      - text: Mum has to turn on the ringtone on her phone.
+        why: No. The ringtone is set on your phone.
+  - question: The phone is on silent. Will you hear the person's own ringtone when they call?
+    answers:
+      - text: Yes, their own ringtone always plays.
+        why: No. A phone on silent plays no ringtone.
+      - text: Yes, but only at night.
+        why: No. A phone on silent plays no ringtone.
+      - text: No, not while the phone is on silent.
+        right: true
+        why: Turn the sound on, and the ringtone plays.
