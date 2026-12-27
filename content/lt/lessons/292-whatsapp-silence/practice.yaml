@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 292 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Įjungėte jungiklį. Per „WhatsApp“ skambina sesuo, įrašyta jūsų kontaktuose. Kas bus?
+    answers:
+      - text: Telefonas skambės kaip visada.
+        right: true
+        why: Nutildomi tik numeriai, kurių nėra jūsų kontaktuose.
+      - text: Skambutis bus nutildytas.
+        why: Sesuo yra kontaktuose, todėl jos skambutis skambės.
+      - text: Ji nebegalės jums paskambinti.
+        why: Jungiklis nieko neblokuoja – jis tik nutildo nepažįstamus numerius.
+  - question: Laukėte kurjerio skambučio, bet telefonas tylėjo. Kur ieškosite?
+    answers:
+      - text: „WhatsApp“ skiltyje „Skambučiai“.
+        right: true
+        why: Nutildyti skambučiai lieka ten. Iš ten galite ir perskambinti.
+      - text: Niekur – nutildytas skambutis dingsta.
+        why: Jis nedingsta. Telefonas tik neskamba.
+      - text: Paprastose SMS žinutėse.
+        why: „WhatsApp“ skambučiai SMS žinučių nesiunčia. Ieškokite skiltyje „Skambučiai“.
+  - question: Tas pats nepažįstamas numeris kasdien rašo ir skambina per „WhatsApp“. Ką darote?
+    answers:
+      - text: Užblokuoju tą numerį „WhatsApp“.
+        right: true
+        why: Užblokuotas numeris nebegalės nei skambinti, nei rašyti.
+      - text: Parašau jam, kad nustotų skambinti.
+        why: Parašius jo skambučiai vėl skambės, o sukčius sužinos, kad numeris veikia.
+      - text: Ištrinu „WhatsApp“ iš telefono.
+        why: Nereikia. Užtenka užblokuoti vieną numerį.
