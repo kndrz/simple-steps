@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 286 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Prieš penkias minutes parašėte kaimynei, kad ateisite 17 val., nors turėjote rašyti 18. Ką darote?
+    answers:
+      - text: Palaikau pirštą ant žinutės ir ją pataisau.
+        right: true
+        why: Dar nepraėjo 15 minučių, todėl žinutę galima pataisyti.
+      - text: Parašau tą pačią žinutę dar kartą, jau su 18 val.
+        why: Galima, bet pokalbyje liks du skirtingi laikai. Pataisyti aiškiau.
+      - text: Nieko – gal nepastebės.
+        why: Tada kaimynė lauks ne tuo laiku. Pataisyti užtrunka kelias sekundes.
+  - question: Prie draugo žinutės, šalia laiko, matote užrašą „Redaguota“. Ką jis reiškia?
+    image:
+      src: media/shared/editmsg/edited.svg
+      alt: 'Telefone – pokalbis. Apačioje – žalia žinutė, jos apačioje šalia laiko – mažas užrašas.'
+    answers:
+      - text: Žinutę pataisė pats siuntėjas.
+        right: true
+        why: Tekstas, kurį matote, jau pataisytas.
+      - text: Žinutė dar neišsiųsta.
+        why: Žinutė išsiųsta. Užrašas rodo, kad vėliau ją pataisė.
+      - text: Žinutę kažkas persiuntė kitiems.
+        why: Persiųstą žinutę žymi rodyklė. „Redaguota“ reiškia, kad ją pataisė pats siuntėjas.
+  - question: Klaidą žinutėje pastebėjote po valandos. Ar dar galite ją pataisyti?
+    answers:
+      - text: Ne. Parašau naują žinutę ir pasakau, kas pasikeitė.
+        right: true
+        why: Taisyti galima tik 15 minučių. Paskui parašykite, kas pasikeitė.
+      - text: Taip, taisyti galima visą dieną.
+        why: Ne, tik 15 minučių nuo išsiuntimo.
+      - text: Taip, jei žinutės dar niekas neperskaitė.
+        why: Nesvarbu, ar perskaitė. Po 15 minučių taisyti nebegalima.
