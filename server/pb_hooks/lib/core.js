@@ -58,7 +58,7 @@ const MAX_ROWS = 12000;
  * occupied place stopped the server from starting (review O-19). A unit test holds it to
  * STEP_MOVES.length: a new row there means a new server build (docs/FORKING.md › Staying up to date).
  */
-const STEP_REVISION = 75;
+const STEP_REVISION = 76;
 
 /** An error text for the log without the email addresses in it (a mail server names the recipient it refused). */
 function withoutAddresses(text) {
