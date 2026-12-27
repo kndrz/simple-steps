@@ -80,7 +80,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ galima naudotis ir be paskyros. Atsakymas atsiras per kelias sekundes.
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada paspauskite rodyklę.
     prompt: Kaip pašalinti kalkes iš virdulio?
     image:
       src: media/shared/chatgpt/phone-paste.svg
@@ -93,7 +93,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ galima naudotis ir be paskyros. Atsakymas atsiras per kelias sekundes.
-    there: Ten spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada – Enter.
+    there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada paspauskite Enter.
     prompt: Kaip pašalinti kalkes iš virdulio?
     image:
       src: media/shared/chatgpt/type.svg
@@ -113,10 +113,10 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Tame pačiame pokalbyje parašykite „Trumpiau“ ir paspauskite „Enter“. Atsiras trumpesnis atsakymas.
+      Tame pačiame pokalbyje parašykite „Trumpiau“ ir paspauskite Enter. Atsiras trumpesnis atsakymas.
     image:
       src: media/shared/chatgpt/send.svg
-      alt: „ChatGPT“ puslapis, teksto laukelyje parašytas trumpas prašymas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle – jį spausti galima vietoj „Enter“.
+      alt: „ChatGPT“ puslapis, teksto laukelyje parašytas trumpas prašymas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle – jį spausti galima vietoj Enter.
     tip: Per sudėtinga? Parašykite „Paaiškink paprasčiau“. Klausimo kartoti nereikia – DI prisimena pokalbį.
   - title: Dabar – jūsų klausimas
     kind: do
@@ -135,7 +135,7 @@ steps:
     text: |
       Paklauskite to, kas jums šiandien rūpi. Pavyzdžiui: **Ką pagaminti vakarienei iš bulvių ir kiaušinių?**
 
-      Tame pačiame pokalbyje parašykite klausimą ir paspauskite „Enter“.
+      Tame pačiame pokalbyje parašykite klausimą ir paspauskite Enter.
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.

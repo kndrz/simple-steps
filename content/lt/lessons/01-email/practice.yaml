@@ -20,7 +20,7 @@ check:
     answers:
       - text: Savo el. pašto adresą.
         right: true
-        why: Laiškui atsiųsti užtenka adreso. Jį galite sakyti visiems, kurie jums rašys.
+        why: Laiškui atsiųsti užtenka adreso. Jį galite duoti visiems, kurie jums rašys.
       - text: Adresą ir slaptažodį.
         why: Slaptažodžio niekam nesakykite. Laiškui atsiųsti užtenka adreso.
       - text: Kodą iš SMS.

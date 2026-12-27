@@ -144,10 +144,10 @@ check:
       - text: Ekrano viršuje paspaudžiu mygtuką **Įstrigote?**
         right: true
         why: Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir būdą nusiųsti žingsnį žmogui.
-      - text: Spaudžiu **Pamokos** ir renkuosi kitą pamoką.
-        why: Galite, bet šio žingsnio taip neišmoksite. Viršuje spauskite **Įstrigote?**
+      - text: Paspaudžiu **Pamokos** ir pasirenku kitą pamoką.
+        why: Galite, bet šio žingsnio taip neišmoksite. Ekrano viršuje paspauskite mygtuką **Įstrigote?**
       - text: Laukiu. Po kurio laiko pagalba pasirodys pati.
-        why: Čia niekas neiššoka savaime ir niekas neskaičiuoja laiko. Viršuje spauskite **Įstrigote?**
+        why: Čia niekas neiššoka savaime ir niekas neskaičiuoja laiko. Ekrano viršuje paspauskite mygtuką **Įstrigote?**
   - question: Vakar sustojote pusiaukelėje. Šiandien tame pačiame telefone ar kompiuteryje vėl atsidarote svetainę. Kaip tęsite pamoką?
     answers:
       - text: Pradžios puslapyje paspaudžiu geltoną mygtuką **Tęsti nuo … žingsnio**.

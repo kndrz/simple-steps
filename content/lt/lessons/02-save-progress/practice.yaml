@@ -27,7 +27,7 @@ check:
     answers:
       - text: Žiūriu aplanke „Šlamštas“ arba prašau naujo kodo.
         right: true
-        why: Toks laiškas kartais patenka į šlamštą. Jei ne, spauskite **Atsiųsti naują kodą**.
+        why: Toks laiškas kartais patenka į šlamštą. Jei ne, paspauskite **Atsiųsti naują kodą**.
       - text: Įrašau kodą iš senesnio laiško, jis dar tiks.
         why: Kodas galioja tik kelias minutes ir tik vieną kartą. Paprašykite naujo.
       - text: Laukiu valandą, kol laiškas ateis.

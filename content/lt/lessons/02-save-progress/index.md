@@ -17,7 +17,7 @@ teaches: [login-code]
 uses: [email-address]
 needs: emailCodeLogin
 short:
-  - Jūsų pažanga šiame įrenginyje išsaugoma savaime. Tam paskyros nereikia.
+  - Pažanga šiame įrenginyje išsaugoma savaime – paskyros nereikia.
   - "{{#if features.emailCodeLogin}}Prisijungti reikia tik tada, kai norite tęsti kitame telefone ar kompiuteryje.{{else}}Prisijungimas šioje svetainėje dar neįjungtas. Kol kas atsispausdinkite pažangos kortelę: [**Mano pažanga**](tab:progress) › **Spausdinti pažangos kortelę**. Kitame įrenginyje kamera nuskenuokite kortelės kvadratinį kodą – pažanga persikels.{{/if}}"
   - "{{#if features.emailCodeLogin}}Slaptažodžio nėra. Įrašote savo el. pašto adresą ir el. paštu gaunate 6 skaitmenų kodą.{{else}}Pažanga niekur nesiunčiama: ji – tik šiame įrenginyje ir jūsų kortelėje.{{/if}}"
 explain:
@@ -40,15 +40,15 @@ steps:
     text: |
       Paspauskite [**Mano pažanga**](tab:progress). Ji atsidarys naujame skirtuke, o ši pamoka liks savo skirtuke.
 
-      Grįžti čia: pasirinkite šios pamokos skirtuką. Telefone pirma paspauskite kvadratėlį su skaičiumi („iPhone“ – du kvadratėlius arba ⋯ ir „Visi skirtukai“).
+      Norėdami grįžti, pasirinkite šios pamokos skirtuką. Telefone pirmiausia paspauskite kvadratėlį su skaičiumi („iPhone“ – du kvadratėlius arba ⋯ ir „Visi skirtukai“).
     image:
       src: media/lt/02-save-progress/2.webp
       alt: Šis pamokos žingsnis. Rodyklė rodo į nuorodą „Mano pažanga“ jo tekste.
       marked: [Mano pažanga]
-  - title: Pasirinkite išsaugojimą su el. paštu
+  - title: Pažangą išsaugokite el. paštu
     kind: do
     text: |
-      Puslapyje matote savo pamokas. Žemiau yra dalis **Tęsti kitame įrenginyje**.
+      Puslapyje matote savo pamokas. Žemiau rasite dalį **Tęsti kitame įrenginyje**.
 
       Joje paspauskite **Išsaugoti pažangą su el. paštu**.
     image:
@@ -67,15 +67,15 @@ steps:
       src: media/lt/02-save-progress/4.webp
       alt: Puslapis „Išsaugoti mano pažangą“. Laukelyje įrašytas el. pašto adresas. Rodyklė rodo į mygtuką „Atsiųsti man kodą“.
       marked: [Jūsų el. pašto adresas, Atsiųsti man kodą]
-    tip: Dar neturite el. pašto adreso? Jį sukurti padės pamoka „Susikurkite el. pašto dėžutę“; tada grįžkite čia.
+    tip: Dar neturite el. pašto adreso? Jį sukurti padės pamoka „Susikurkite el. pašto dėžutę“. Tada grįžkite čia.
   - title: Raskite laišką su kodu
     kind: do
     sensitive: true
     away: true
     text: |
-      Atsidarykite savo el. paštą. Raskite naujausią laišką nuo „{{site.name}}“. Nėra? Pažiūrėkite aplanke „Šlamštas“.
+      Atsidarykite savo el. paštą. Raskite naujausią „{{site.name}}“ laišką. Nėra? Pažiūrėkite aplanke „Šlamštas“.
 
-      Laiške yra 6 skaičiai – tai jūsų kodas. Jis galioja tik kelias minutes ir tik vieną kartą.
+      Laiške rasite 6 skaitmenis – tai jūsų kodas. Jis galioja tik kelias minutes ir tik vieną kartą.
     image:
       src: media/lt/02-save-progress/5.webp
       alt: El. laiškas nuo šios svetainės. Apibrėžti 6 dideli skaičiai laiško viduryje – prisijungimo kodas. Pabaigoje – nuoroda kitam telefonui ar kompiuteriui.
@@ -97,7 +97,7 @@ steps:
     kind: do
     sensitive: true
     text: |
-      Įrašykite 6 skaičius iš laiško į laukelį **Kodas iš laiško (6 skaičiai)** (1).
+      Įrašykite 6 skaitmenis iš laiško į laukelį **Kodas iš laiško (6 skaičiai)** (1).
 
       Paspauskite **Tikrinti kodą**. Pamatysite užrašą „Atlikta. Jūsų pažanga išsaugota.“
     image:
@@ -108,7 +108,7 @@ steps:
   - title: Tęskite kitame įrenginyje
     kind: read
     text: |
-      Kitame įrenginyje atidarykite laišką nuo „{{site.name}}“ ir paspauskite nuorodą jo pabaigoje. Ten pakartokite 4–6 žingsnius tuo pačiu adresu. Baigtos pamokos atsiras ir ten.
+      Kitame įrenginyje atidarykite „{{site.name}}“ laišką ir paspauskite nuorodą jo pabaigoje. Ten pakartokite 4–6 žingsnius tuo pačiu adresu. Baigtos pamokos atsiras ir ten.
 
       Kompiuteris ne jūsų? Baigę atidarykite puslapį **Mano pažanga**, paspauskite **Mano paskyra**, tada **Atsijungti šiame įrenginyje**.
     image:

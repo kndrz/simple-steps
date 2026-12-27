@@ -61,7 +61,7 @@ steps:
     kind: do
     away: none
     text: |
-      Sugalvokite tris ar keturis nesusijusius žodžius ir sujunkite juos brūkšneliais, be lietuviškų raidžių. Užsirašykite į sąsiuvinį, kurį laikote namie.
+      Sugalvokite tris ar keturis nesusijusius žodžius ir sujunkite juos brūkšneliais, be lietuviškų raidžių. Užsirašykite slaptažodį į sąsiuvinį, kurį laikote namie.
     image:
       src: media/shared/safety/password-notebook.svg
       alt: Kairėje lapelis su slaptažodžiu priklijuotas prie ekrano – taip nedarykite. Dešinėje sąsiuvinis su slaptažodžiais laikomas namuose.
@@ -71,11 +71,11 @@ steps:
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
       Mygtukas žemiau atidaro „Gmail“ slaptažodžio keitimą. Jei jūsų el. paštas kitas, slaptažodį pakeiskite jo nustatymuose.
-    there: Ten prisijunkite, du kartus įrašykite sugalvotą slaptažodį ir spauskite **Keisti slaptažodį**.
+    there: Ten prisijunkite, du kartus įrašykite sugalvotą slaptažodį ir paspauskite **Keisti slaptažodį**.
     image:
       src: media/shared/safety/password-page.svg
       alt: 'Kompiuteris ir telefonas, juose myaccount.google.com slaptažodžio puslapis: du laukeliai naujam slaptažodžiui, po jais abiejuose apibrėžtas mygtukas.'
       marked: [Keisti slaptažodį]
-    tip: Prisijungiate dar senu slaptažodžiu. Kito el. pašto nustatymuose slaptažodis būna skyriuje apie saugą. Banko slaptažodį ar kodą kas nors žino? Skambinkite bankui.
+    tip: Prisijunkite dar senuoju slaptažodžiu. Kitų el. pašto paslaugų nustatymuose slaptažodį rasite skiltyje apie saugą. Banko slaptažodį ar kodą kas nors žino? Paskambinkite į banką.
 ---
 Po šios pamokos turėsite stiprų el. pašto slaptažodį ir žinosite, kur jį laikyti.

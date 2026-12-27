@@ -40,9 +40,9 @@ teaches: [spot-scam]
 # (public/media/shared/safety/).
 short:
   - Skubina, prašo duomenų ar kodo, siunčia nuorodą? Tai sukčių ženklai.
-  - Skambina „iš banko“ ir klausia kodo ar prašo įdiegti programėlę? Padėkite ragelį. Tikras bankas to neprašo.
+  - Skambina „iš banko“ ir prašo kodo ar liepia įdiegti programėlę? Padėkite ragelį. Tikras bankas to neprašo.
   - „Vaikas“ rašo iš naujo numerio ir prašo pinigų? Paskambinkite jam senuoju numeriu.
-  - Banko numerį paimkite nuo kortelės ir išsisaugokite telefone.
+  - Banko numerį nusirašykite nuo kortelės ir išsaugokite telefone.
   - 'Jau paspaudėte ar sumokėjote? Iškart skambinkite savo bankui, tada – policijai: 112.'
 explain:
   image: media/shared/explain/stranger-at-door.svg
@@ -50,7 +50,7 @@ explain:
   lines:
     - Sukčius – tai nepažįstamasis prie jūsų durų su siuntiniu, kurio neužsisakėte.
     - 'Jis skuba ir pirmiausia nori kokios nors smulkmenos: mokėjimo, kortelės numerio, kodo.'
-    - Kepurė ir siuntinys nieko neįrodo. Jų gali gauti bet kas.
+    - Kepurė ir siuntinys nieko neįrodo. Jas gali įsigyti bet kas.
     - Rakto neduokite. Uždarykite duris ir paskambinkite įmonei numeriu, kurį susiradote patys.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
@@ -69,12 +69,12 @@ steps:
   - title: Skambina „iš banko“
     kind: read
     text: |
-      Padėkite ragelį. Tikras bankas kodų neklausia ir neprašo nieko įdiegti.
+      Padėkite ragelį. Tikras bankas kodų neprašo ir nieko neliepia įdiegti.
     example:
       call:
         - them: Laba diena, banko saugumo skyrius. Iš jūsų sąskaitos bando nuskaityti 900 eurų. Pasakykite kodą iš SMS, ir mes tai sustabdysime.
         - me: Ačiū. Bankui paskambinsiu numeriu nuo kortelės.
-    tip: 'Ekrane gali rodyti net tikrą banko numerį: sukčiai moka jį suklastoti. Vis tiek padėkite ragelį ir paskambinkite patys.'
+    tip: 'Ekrane gali būti rodomas net tikras banko numeris: sukčiai moka jį suklastoti. Vis tiek padėkite ragelį ir paskambinkite patys.'
   - title: „Tėti, pamečiau telefoną“
     kind: read
     text: |
@@ -90,9 +90,9 @@ steps:
     onPhone: true
     sensitive: false
     text: |
-      Telefone surinkite numerį nuo banko kortelės. Spauskite **Kurti naują kontaktą** (1) („iPhone“ – **Įtraukti numerį**, tada **Sukurti naują adresatą**). Įrašykite vardą „Mano bankas“ ir spauskite **Išsaugoti** („iPhone“ – **Atlikta**).
+      Telefone surinkite numerį nuo banko kortelės. Paspauskite **Kurti naują kontaktą** (1) („iPhone“ – **Įtraukti numerį**, tada **Sukurti naują adresatą**). Įrašykite vardą „Mano bankas“ ir paspauskite **Išsaugoti** („iPhone“ – **Atlikta**).
 
-      Abejodami skambinkite patys: net „Mano bankas“ ekrane gali būti sukčiai.
+      Abejojate? Paskambinkite patys: net jei ekrane rodo „Mano bankas“, gali skambinti sukčiai.
     image:
       src: media/shared/safety/save-number.svg
       alt: Kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris įvestas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogus su pliusu), pažymėtas 1.

@@ -54,12 +54,12 @@ explain:
     - El. pašto adresas – tai pašto dėžutė su jūsų vardu.
     - Kas žino adresą, gali įmesti sąskaitą, kodą ar draugo laišką.
     - Raktą turite tik jūs. Tas raktas – jūsų slaptažodis.
-    - Nauji namai ar naujas telefonas – dėžutė lieka ta pati ir jūsų.
+    - Persikraustėte ar pakeitėte telefoną – dėžutė lieka ta pati.
 steps:
   - title: Gal adresą jau turite?
     kind: read
     text: |
-      Turite „Android“ telefoną ar kada naudojote „Gmail“? Adresą tikriausiai jau turite. „Gmail“ viršuje, dešinėje, paspauskite apskritimą: ten jūsų adresas. Radote? Naujo nereikia.
+      Turite „Android“ telefoną ar kada naudojote „Gmail“? Adresą tikriausiai jau turite. Programėlės „Gmail“ viršuje dešinėje paspauskite apskritimą – ten matysite savo adresą. Radote? Naujo nereikia.
     image:
       src: media/shared/email/gmail-account.svg
       alt: 'Telefonas su „Gmail“: viršuje paieškos juosta, po ja laiškų sąrašas. Apibrėžtas apskritimas su žmogaus ženklu viršuje, dešinėje; šalia jis padidintas.'
@@ -83,18 +83,18 @@ steps:
     sensitive: true
     text: |
       Naują adresą sukursite „Gmail“ puslapyje. „Google“ paklaus vardo, gimimo datos ir lyties.
-    there: Ten spauskite **Sukurti paskyrą** (1), **Asmeniniais tikslais**, o po kiekvieno puslapio – **Kitas**.
+    there: Ten paspauskite **Sukurti paskyrą** (1), tada **Asmeniniais tikslais**, o kiekvieno puslapio apačioje – **Kitas**.
     image:
       src: third-party/lt/01-email/3.webp
       alt: „Google“ prisijungimo puslapis naujame skirtuke, viršuje jo adresas accounts.google.com. Rodyklė rodo į nuorodą „Sukurti paskyrą“, pažymėtą skaičiumi 1.
       credit: Gmail yra Google LLC prekių ženklas.
       marked: [Sukurti paskyrą]
-    tip: Vietoj šio puslapio – paskyrų sąrašas? Pasirinkite naudoti kitą paskyrą, tada **Sukurti paskyrą**. Gimimo datos kiti žmonės nemato.
+    tip: Vietoj šio puslapio – paskyrų sąrašas? Pasirinkite naudoti kitą paskyrą, tada paspauskite **Sukurti paskyrą**. Gimimo datos kiti žmonės nemato.
   - title: Adresas ir slaptažodis
     kind: do
     sensitive: true
     text: |
-      Jei „Google“ prašo jau turimo el. pašto, nieko nerašykite – spauskite **Neturite el. pašto adreso ar telefono numerio?**
+      Jei „Google“ prašo jau turimo el. pašto adreso, nieko nerašykite – paspauskite **Neturite el. pašto adreso ar telefono numerio?**
 
       Tada pasirinkite **Sukurti savo „Gmail“ adresą** ir įrašykite adresą be „@gmail.com“ – jį „Google“ prideda pats. Kitame puslapyje du kartus įrašykite slaptažodį.
     image:
@@ -103,18 +103,18 @@ steps:
       credit: Gmail yra Google LLC prekių ženklas.
       marked: ['Neturite el. pašto adreso ar telefono numerio?']
       unmarked: {Sukurti savo „Gmail“ adresą: later}
-    tip: Po kiekvieno puslapio spauskite **Kitas**. Pažymėkite **Rodyti slaptažodį** – matysite, ką rašote. Adresą ir slaptažodį galite užsirašyti ir laikyti namuose.
+    tip: Kiekvieno puslapio apačioje paspauskite **Kitas**. Pažymėkite **Rodyti slaptažodį** – matysite, ką rašote. Adresą ir slaptažodį galite užsirašyti ir laikyti namuose.
   - title: SMS kodas ir sutikimas
     kind: do
     away: notice
     sensitive: true
     text: |
-      Jei „Google“ paprašys, įrašykite telefono numerį, tada kodą iš SMS. Kai paprašys atsarginio el. pašto, spauskite **Praleisti** (1). Taisyklių gale spauskite **Sutinku** (2). Atsidarys jūsų pašto dėžutė.
+      Jei „Google“ paprašys, įrašykite telefono numerį, tada kodą iš SMS. Kai paprašys atsarginio el. pašto adreso, paspauskite **Praleisti** (1). Taisyklių gale paspauskite **Sutinku** (2). Atsidarys jūsų pašto dėžutė.
     warning: Kodo niekam nesakykite.
     image:
       src: media/shared/email/terms-agree.svg
       alt: 'Du puslapiai, tarp jų rodyklė. Pirmajame – vienas tuščias laukelis: 1 – šviesus mygtukas kairėje. Antrasis – ilgas teksto puslapis, paslinktas iki galo: 2 – tamsus mygtukas apačioje.'
       marked: [Praleisti, Sutinku]
-    tip: 'Kompiuteryje vietoj SMS gali būti QR kodas: nukreipkite į jį telefono kamerą ir darykite, ką rodo telefonas. Telefone kodą skaitykite pranešime, žinutės neatidarę. Siūlo rinktis suasmeninimą? Rinkitės bet kurį, vėliau tai pakeisite.'
+    tip: 'Kompiuteryje vietoj SMS gali būti QR kodas: nukreipkite į jį telefono kamerą ir darykite, ką rodo telefonas. Telefone kodą skaitykite pranešime, žinutės neatidarę. Siūlo pasirinkti suasmeninimą? Pasirinkite bet kurį – vėliau galėsite pakeisti.'
 ---
 Tiks ir telefonas, ir kompiuteris. Kitą kartą „Gmail“ atsidarysite tuo pačiu adresu ir slaptažodžiu.
