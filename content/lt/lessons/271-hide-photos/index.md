@@ -32,11 +32,11 @@ short:
   - „Android“ telefone atidarykite „Google“ programėlę „Nuotraukos“. Apačioje paspauskite **Kolekcijos**, tada **Užrakinta** ir nustatykite aplanką.
   - Tada palaikykite pirštą ant nuotraukos ir paspauskite **Pridėti prie**, paskui **Perkelti į užrakintą aplanką**.
   - „iPhone“ telefone programėlėje **Nuotraukos** palaikykite pirštą ant nuotraukos ir paspauskite **Slėpti**.
-  - Paslėptos nuotraukos tarp kitų nebesimato. Atidaryti jas galima tik atrakinus telefoną.
+  - Paslėptų nuotraukų tarp kitų nebematyti. Atidaryti jas galima tik atrakinus telefoną.
 steps:
   - title: Ką verta paslėpti
     kind: read
-    text: Paslėpta nuotrauka lieka telefone, bet tarp kitų nebesimato. Atidaryti ją galėsite tik jūs.
+    text: Paslėpta nuotrauka lieka telefone, bet tarp kitų jos nebėra. Atidaryti ją galėsite tik jūs.
     compare:
       - text: Nufotografuotas pasas ar tyrimų rezultatai
         why: Paslėpkite – kas nors, žiūrėdamas jūsų atostogų nuotraukas, jų neužtiks.
@@ -52,7 +52,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite „Google“ programėlę „Nuotraukos“. Apačioje paspauskite **Kolekcijos**, tada **Užrakinta** (1) ir **Nustatyti užrakintą aplanką** (2). Atrakinkite telefoną, kaip visada.
+      Atidarykite „Google“ programėlę „Nuotraukos“. Apačioje paspauskite **Kolekcijos**, tada **Užrakinta** (1) ir **Nustatyti užrakintą aplanką** (2). Atrakinkite telefoną kaip visada.
     image:
       src: media/shared/hidephoto/locked-setup-android.svg
       alt: 'Du „Android“ telefonai. 1 – kolekcijų viršuje apibrėžtas mygtukas su spyna. 2 – atsidariusio puslapio apačioje apibrėžtas mėlynas mygtukas.'
@@ -76,13 +76,13 @@ steps:
     only: [android]
     away: true
     text: |
-      Grįžkite į skiltį **Nuotraukos** apačioje. Palaikykite pirštą ant nuotraukos, kurią norite paslėpti (1). Paspauskite **Pridėti prie** (2), tada **Perkelti į užrakintą aplanką** (3) ir **Perkelti**.
+      Apačioje paspauskite **Nuotraukos**. Palaikykite pirštą ant nuotraukos, kurią norite paslėpti (1). Paspauskite **Pridėti prie** (2), tada **Perkelti į užrakintą aplanką** (3) ir **Perkelti**.
     image:
       src: media/shared/hidephoto/move-android.svg
       alt: 'Du „Android“ telefonai. 1 – nuotraukų tinklelyje apibrėžta viena nuotrauka su varnele. 2 – apatinėje juostoje apibrėžtas pliusas. 3 – iš apačios iškilusiame sąraše apibrėžta eilutė su spyna.'
       marked: [Pridėti prie, Perkelti į užrakintą aplanką]
       unmarked: {Nuotraukos: earlier, Perkelti: later}
-    tip: Nematote **Pridėti prie**? Ieškokite pliuso ženklo arba paspauskite tris taškus.
+    tip: Nematote mygtuko **Pridėti prie**? Ieškokite pliuso ženklo arba paspauskite tris taškus.
   - title: Kur dabar ta nuotrauka?
     kind: do
     only: [iphone]
@@ -94,7 +94,7 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – kolekcijų sąraše apibrėžta eilutė su perbraukta akimi. 2 – užrakinto albumo viduryje apibrėžtas mėlynas užrašas.'
       marked: [Peržiūrėti albumą]
       unmarked: {Kolekcijos: earlier}
-    tip: Apačioje nėra **Kolekcijos**? Paslinkite nuotraukas aukštyn iki galo – ten rasite albumą su perbraukta akimi.
+    tip: Apačioje nėra mygtuko **Kolekcijos**? Paslinkite nuotraukas aukštyn iki galo – ten rasite albumą su perbraukta akimi.
   - title: Kur dabar ta nuotrauka?
     kind: do
     only: [android]
@@ -110,4 +110,4 @@ steps:
 ---
 Norite nuotrauką grąžinti? „iPhone“ telefone atidarykite ją albume su perbraukta akimi, paspauskite tris taškus ir **Nebeslėpti**. „Android“ telefone užrakintame aplanke palaikykite pirštą ant nuotraukos ir paspauskite **Perkelti**.
 
-Paslėptas nuotraukas atidaro telefono užraktas, todėl jo kodo niekam nesakykite. Užrakto dar neturite? [Užrakinkite telefoną PIN kodu](lesson:49-screen-lock).
+Paslėptas nuotraukas saugo telefono užraktas, todėl jo kodo niekam nesakykite. Užrakto dar neturite? [Užrakinkite telefoną PIN kodu](lesson:49-screen-lock).

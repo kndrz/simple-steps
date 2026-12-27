@@ -18,7 +18,7 @@ unverified: "The button's place comes from Facebook's help and guides; nobody ha
 order: 542
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "7f0116edfe0c", practice: "f63d4de7526e"}
+translatedFrom: {lang: lt, source: "238001b24d3d", practice: "742220aeb472"}
 title: Choose who sees your Facebook posts
 summary: Your holiday photos can be seen by anyone online, or only by your friends. Choose before you post.
 minutes: 3

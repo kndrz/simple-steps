@@ -45,10 +45,10 @@ steps:
       alt: 'Telefone pokalbis su nežinomu numeriu. 1 – viršuje apibrėžtas numeris vietoje vardo. 2 – apibrėžta antroji jo žinutė su besišypsančiu veiduku. 3 – apibrėžta maža šviesi nuotrauka šalia numerio.'
   - title: Ką darote?
     kind: read
-    text: Tikras suklydęs žmogus teisingą numerį susiras pats. Jums atsakyti nereikia.
+    text: Tikrai suklydęs žmogus teisingą numerį susiras pats. Jums atsakyti nereikia.
     compare:
       - text: Mandagiai atrašyti, kad suklydo
-        why: To jie ir laukia. Jūsų numeris veikia – prasidės ilgas, malonus pokalbis, o po jo – prašymas pinigų.
+        why: To sukčiai ir laukia. Jūsų numeris veikia – prasidės ilgas, malonus pokalbis, o po jo paprašys pinigų.
         good: false
       - text: Neatsakyti ir užblokuoti numerį
         why: Šis numeris daugiau neparašys, o jūsų laiko niekas negaišins.
@@ -81,4 +81,4 @@ steps:
       unmarked: {Žinutės: earlier}
     tip: Parašė per „WhatsApp“ ar „Viber“? Ten taip pat paspauskite numerį pokalbio viršuje ir ieškokite užrašo „Blokuoti“.
 ---
-Sukčiai rašo iš vis naujų numerių, todėl kitą kartą darykite tą patį: neatsakykite ir užblokuokite. Jau susirašinėjate su tokiu „pažįstamu“, o jis kalba apie investicijas ar prašo pinigų? Perskaitykite [Draugas internete prašo pinigų? Sustokite](lesson:196-romance-scam).
+Sukčiai rašo iš vis naujų numerių, todėl kitą kartą elkitės taip pat: neatsakykite ir užblokuokite. Jau susirašinėjate su tokiu „pažįstamu“, o jis kalba apie investicijas ar prašo pinigų? Perskaitykite pamoką [Draugas internete prašo pinigų? Sustokite](lesson:196-romance-scam).

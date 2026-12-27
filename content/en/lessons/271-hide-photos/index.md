@@ -16,7 +16,7 @@ unverified: "The steps come from Google's and Apple's help pages; nobody has see
 order: 540
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "15d7cc8941ad", practice: "02b99deb9e40"}
+translatedFrom: {lang: lt, source: "f482fd5f03c9", practice: "a5ca4a933c0b"}
 title: Hide private photos on your phone
 summary: Photos on your phone you'd rather not show anyone? Hide them, and only you can open them.
 minutes: 4

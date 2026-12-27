@@ -89,7 +89,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Po prašymu parašykite, ką dirbate ir ką nuveikėte. Įmonės ir vadovo vardų nerašykite.
+      Po prašymu parašykite, ką dirbate ir ką nuveikėte. Įmonės pavadinimo ir vadovo vardo nerašykite.
     there: Ten įklijuokite prašymą, po juo parašykite apie savo darbą ir paspauskite rodyklę.
     prompt: 'Padėk pasiruošti pokalbiui su vadovu dėl didesnio atlyginimo: 3 trumpi argumentai ir ką atsakyti, jei išgirsiu „ne dabar“. Rašyk paprastai, be įžangos. Mano darbas ir ką nuveikiau:'
     image:
@@ -101,7 +101,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Po prašymu parašykite, ką dirbate ir ką nuveikėte. Įmonės ir vadovo vardų nerašykite.
+      Po prašymu parašykite, ką dirbate ir ką nuveikėte. Įmonės pavadinimo ir vadovo vardo nerašykite.
     there: Ten įklijuokite prašymą, po juo parašykite apie savo darbą ir paspauskite Enter.
     prompt: 'Padėk pasiruošti pokalbiui su vadovu dėl didesnio atlyginimo: 3 trumpi argumentai ir ką atsakyti, jei išgirsiu „ne dabar“. Rašyk paprastai, be įžangos. Mano darbas ir ką nuveikiau:'
     image:
@@ -111,4 +111,4 @@ steps:
 ---
 DI nežino, kiek už tokį darbą moka jūsų mieste. Tai pasitikrinkite darbo skelbimuose. Argumentus perskaitykite ir palikite tik tuos, kurie tikrai apie jus.
 
-Ruošiatės pokalbiui dėl naujo darbo? Žr. [Repetuokite darbo pokalbį su DI](lesson:244-ai-interview).
+Ruošiatės pokalbiui dėl naujo darbo? Tam skirta pamoka [Repetuokite darbo pokalbį su DI](lesson:244-ai-interview).

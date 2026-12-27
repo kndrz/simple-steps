@@ -16,10 +16,10 @@ check:
         right: true
         why: Iš to DI sudarys argumentus.
       - text: Įmonės pavadinimą ir vadovo vardą.
-        why: Jų rašyti nereikia – DI užtenka, ką dirbate ir ką nuveikėte.
+        why: Jų rašyti nereikia – DI užtenka žinoti, ką dirbate ir ką nuveikėte.
       - text: Savo asmens kodą, kad DI žinotų, kas aš.
         why: Asmens kodo DI niekada nerašykite. Užtenka papasakoti apie darbą.
-  - question: Repeticijoje DI, kaip vadovas, atsakė „ne dabar“. Ką darote?
+  - question: Repeticijoje DI kaip vadovas atsakė „ne dabar“. Ką darote?
     answers:
       - text: Uždarau pokalbį – vadovas vis tiek nesutiks.
         why: Kaip tik tam ir repetuojate. Pabandykite atsakyti.

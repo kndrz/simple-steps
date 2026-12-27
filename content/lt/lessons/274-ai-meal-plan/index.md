@@ -44,7 +44,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ sudarys savaitės vakarienes ir pirkinių sąrašą.
+      „ChatGPT“ sudarys savaitės meniu ir pirkinių sąrašą.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
     prompt: 'Mūsų šeimoje trys žmonės, vaikas nevalgo žuvies. Sudaryk 7 paprastų vakarienių planą, kad likučiai tiktų kitos dienos pietums. Pabaigoje – vienas pirkinių sąrašas, suskirstytas pagal parduotuvės skyrius. Rašyk trumpai.'
     image:
@@ -57,7 +57,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ sudarys savaitės vakarienes ir pirkinių sąrašą.
+      „ChatGPT“ sudarys savaitės meniu ir pirkinių sąrašą.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: 'Mūsų šeimoje trys žmonės, vaikas nevalgo žuvies. Sudaryk 7 paprastų vakarienių planą, kad likučiai tiktų kitos dienos pietums. Pabaigoje – vienas pirkinių sąrašas, suskirstytas pagal parduotuvės skyrius. Rašyk trumpai.'
     image:
@@ -72,7 +72,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Meniu per brangus? Parašykite, pavyzdžiui, „Kad visi pirkiniai tilptų į 60 eurų“.
+    tip: 'Meniu per brangus? Parašykite, pavyzdžiui: „Pakeisk meniu, kad visi pirkiniai tilptų į 60 eurų.“'
   - title: Išbraukite tai, ką jau turite
     kind: do
     only: [windows, mac, chromebook]
@@ -81,7 +81,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Meniu per brangus? Parašykite, pavyzdžiui, „Kad visi pirkiniai tilptų į 60 eurų“.
+    tip: 'Meniu per brangus? Parašykite, pavyzdžiui: „Pakeisk meniu, kad visi pirkiniai tilptų į 60 eurų.“'
   - title: Dabar – jūsų šeima
     kind: do
     only: [android, iphone]
@@ -109,4 +109,4 @@ steps:
 ---
 DI nežino, kas yra jūsų šaldytuve ir kiek kas kainuoja jūsų parduotuvėje. Sąrašą peržiūrėkite ir išbraukite tai, ką jau turite. Jei kas nors šeimoje alergiškas, produktų sudėtį tikrinkite patys.
 
-Sąrašą galite nusikopijuoti į telefono užrašus ir parduotuvėje žymėti, kaip [pirkinių sąraše](lesson:115-shopping-list).
+Sąrašą galite nusikopijuoti į telefono užrašus ir parduotuvėje žymėti, ką jau įsidėjote. Kaip tai padaryti, rodo pamoka [Pirkinių sąrašas telefone](lesson:115-shopping-list).

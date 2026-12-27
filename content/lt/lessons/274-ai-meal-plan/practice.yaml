@@ -14,7 +14,7 @@ check:
     answers:
       - text: Nieko – DI pats žino, kas kam tinka.
         why: DI nežino apie alergiją, kol nepasakote. O sudėtį tikrinkite patys.
-      - text: Prašyme parašau apie alergiją ir pirkdamas tikrinu sudėtį.
+      - text: Prašyme parašau apie alergiją, o parduotuvėje tikrinu sudėtį.
         right: true
         why: DI gali suklysti, todėl etiketę parduotuvėje perskaitykite patys.
       - text: Atsisakau meniu – su alergija DI nepadės.

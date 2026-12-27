@@ -8,7 +8,7 @@ check:
       - text: Neatsakau ir užblokuoju numerį.
         right: true
         why: Tikras pacientas teisingą numerį susiras pats.
-      - text: Paskambinu juo ir paaiškinu, kad suklydo.
+      - text: Paskambinu tuo numeriu ir paaiškinu, kad suklydo.
         why: Taip tik patvirtinsite, kad numeris veikia. Užblokuokite.
   - question: Prieš mėnesį „per klaidą“ parašiusi moteris su jumis kasdien maloniai susirašinėja. Dabar ji siūlo kartu investuoti. Ką darote?
     answers:
@@ -27,4 +27,4 @@ check:
       - text: Operatorius už atsakymą nuskaičiuos pinigų.
         why: Ne, bet sukčiai sužinos, kad numeris veikia.
       - text: Rašyti nepažįstamiems nemandagu.
-        why: Mandagumas čia ne prie ko – atsakymas parodo sukčiams, kad numeris veikia.
+        why: Mandagumas čia niekuo dėtas – atsakymas parodo sukčiams, kad numeris veikia.

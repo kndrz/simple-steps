@@ -17,13 +17,13 @@ check:
       - text: Įrašą gali matyti bet kas, net ne draugai.
         right: true
         why: Gaublys – visi internete, net ir tie, kurie neturi „Facebook“.
-      - text: Įrašą matau tik aš pats ir niekas kitas.
-        why: Tik jūsų ženklas – spyna. Gaublys – visi.
+      - text: Įrašą matau tik aš ir niekas kitas.
+        why: Kai matote tik jūs, ženklas – spyna. Gaublys – visi.
   - question: Paskelbėte įrašą su gaubliu, o norėjote tik draugams. Ką darote?
     answers:
       - text: Nieko – paskelbto įrašo pakeisti nebegalima.
         why: Galima. Paspauskite tris taškus įrašo viršuje.
-      - text: Paspaudžiu tris taškus įrašo viršuje ir pakeičiu, kas mato.
+      - text: Paspaudžiu tris taškus įrašo viršuje ir pakeičiu, kas jį mato.
         right: true
         why: Ten bus tie patys trys ženklai – pasirinkite du žmones.
       - text: Ištrinu visą „Facebook“ paskyrą ir kuriu naują.

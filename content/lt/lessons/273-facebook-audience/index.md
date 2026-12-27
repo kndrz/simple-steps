@@ -19,7 +19,7 @@ unverified: "„Facebook“ lietuviški žodžiai („Draugai“, „Atlikta“)
 order: 542
 group: talk
 reviewed: 2026-12-27
-title: Nuspręskite, kas matys jūsų įrašą „Facebook“
+title: Nuspręskite, kas matys jūsų „Facebook“ įrašą
 summary: Atostogų nuotraukas gali matyti bet kas internete – arba tik jūsų draugai. Pasirinkite patys, prieš skelbdami.
 minutes: 3
 recipe: how-to
@@ -32,7 +32,7 @@ short:
   - Rašydami įrašą, po savo vardu pamatysite mažą mygtuką. Jo ženklas rodo, kas įrašą matys.
   - Gaublys – visi, net ir nepažįstami. Du žmonės – tik draugai. Spyna – tik jūs.
   - Paspauskite tą mygtuką ir pasirinkite **Draugai**. Kitą kartą „Facebook“ tai prisimins.
-  - Jau paskelbtą įrašą pakeisite per tris taškus jo viršuje – ten bus tie patys ženklai.
+  - Kas mato jau paskelbtą įrašą, pakeisite paspaudę tris taškus jo viršuje – ten bus tie patys ženklai.
 steps:
   - title: Ką reiškia ženklas po vardu
     kind: read
@@ -58,7 +58,7 @@ steps:
     open: {url: 'https://www.facebook.com', name: Facebook}
     text: |
       Paspauskite **Atidaryti facebook.com**. Atsidarys „Facebook“, viršuje – laukelis įrašui (1).
-    there: Prašoma prisijungti? Prisijunkite savo „Facebook“ paskyra.
+    there: Prašoma prisijungti? Prisijunkite prie savo „Facebook“ paskyros.
     image:
       src: media/shared/fbaudience/open-computer.svg
       alt: 'Kompiuterio ekrane naršyklė su naujienų srautu. 1 – viršuje apibrėžtas laukelis šalia mažos nuotraukos.'
@@ -78,7 +78,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Atsidarykite savo profilį. Šalia kiekvieno įrašo datos – tas pats ženklas (1). Gaublys ten, kur jo nereikia? Paspauskite tris taškus įrašo viršuje (2) ir pakeiskite, kas mato.
+      Atsidarykite savo profilį. Šalia kiekvieno įrašo datos – tas pats ženklas (1). Gaublys ten, kur jo nereikia? Paspauskite tris taškus įrašo viršuje (2) ir pakeiskite, kas jį mato.
     image:
       src: media/shared/fbaudience/audience-old-phone.svg
       alt: 'Telefone įrašas su nuotrauka. 1 – po vardu, šalia datos, apibrėžtas mažas gaublys. 2 – viršuje dešinėje apibrėžti trys taškai.'
@@ -87,7 +87,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Atsidarykite savo profilį. Šalia kiekvieno įrašo datos – tas pats ženklas (1). Gaublys ten, kur jo nereikia? Spustelėkite tris taškus įrašo viršuje (2) ir pakeiskite, kas mato.
+      Atsidarykite savo profilį. Šalia kiekvieno įrašo datos – tas pats ženklas (1). Gaublys ten, kur jo nereikia? Spustelėkite tris taškus įrašo viršuje (2) ir pakeiskite, kas jį mato.
     image:
       src: media/shared/fbaudience/audience-old-computer.svg
       alt: 'Kompiuterio ekrane įrašas su nuotrauka. 1 – po vardu, šalia datos, apibrėžtas mažas gaublys. 2 – viršuje dešinėje apibrėžti trys taškai.'

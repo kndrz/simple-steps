@@ -18,7 +18,7 @@ check:
         why: Tarp kitų jos nebėra. Ieškokite skiltyje „Kolekcijos“.
       - text: Skiltyje „Kolekcijos“, kai atrakinu telefoną.
         right: true
-        why: Paslėptos nuotraukos laukia ten ir atsidaro tik atrakinus telefoną.
+        why: Paslėptos nuotraukos yra ten ir atsidaro tik atrakinus telefoną.
   - question: Kas gali atidaryti jūsų paslėptas nuotraukas?
     answers:
       - text: Tas, kas gali atrakinti jūsų telefoną.
