@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 310 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You have a strange key but don't know its name. How do you ask AI?
+    image:
+      src: media/shared/ainame/describe.svg
+      alt: 'A speech bubble with a strange metal key and a question mark. An arrow leads to the AI''s answer: three lines with dots and a magnifying glass.'
+    answers:
+      - text: Describe its size, shape and use.
+        right: true
+        why: From a description, AI can guess the name.
+      - text: Just write “What's this?”
+        why: AI can't see the thing – two words won't tell it.
+      - text: Just write “key”.
+        why: There are lots of keys – AI won't know which.
+  - question: AI suggested 3 names. What next?
+    answers:
+      - text: Search them and compare the pictures.
+        right: true
+        why: That shows you which name fits.
+      - text: Buy the first one it suggested.
+        why: AI can be wrong. Compare the pictures first.
+      - text: Ask the same question again.
+        why: Better to say what doesn't fit, or search.
+  - question: None of the names fits. What do you write to AI?
+    answers:
+      - text: How the thing is different.
+        right: true
+        why: With more detail, AI often gets it on the second try.
+      - text: “Wrong.”
+        why: AI won't learn what's wrong.
+      - text: Nothing – AI doesn't know.
+        why: It's worth adding detail – a second try often works.
