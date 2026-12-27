@@ -25,7 +25,7 @@ skills: {find-phone: Pasiruošti rasti pamestą telefoną}
 platforms: [android, iphone]
 short:
   - Pamestą telefoną rasite tik tada, jei paieška jame įjungta iš anksto.
-  - „Android“ telefone atidarykite **Nustatymai**, paspauskite didinamąjį stiklą, parašykite „Find Hub“ ir įjunkite jungiklį „Leisti nustatyti įrenginio vietą“.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite didinamąjį stiklą, parašykite „Find Hub“ ir įjunkite jungiklį „Leisti nustatyti įrenginio vietą“.
   - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite savo vardą, tada **Lokatorius** ir įjunkite **„iPhone“ lokatorius**.
   - Pametę telefoną, kitu telefonu ar kompiuteriu atidarykite [android.com/find](https://www.android.com/find) arba [icloud.com/find](https://www.icloud.com/find).
 steps:
@@ -39,13 +39,13 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „Find Hub“ ir paspauskite pirmąją eilutę (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „Find Hub“ ir paspauskite pirmąją eilutę (2).
     image:
       src: media/shared/findphone/findphone-find-android.svg
       alt: 'Du telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su vietos ženklu.'
       marked: [didinamąjį stiklą]
       unmarked: {Nustatymai: earlier}
-    tip: Paieška nieko nerado? „Samsung“ telefone atidarykite **Nustatymai**, tada **Google**, **Visos paslaugos** ir **Find Hub**. Kituose telefonuose parašykite „pamest“ arba „rasti“.
+    tip: Paieška nieko nerado? „Samsung“ telefone atidarykite programėlę **Nustatymai**, tada **Google**, **Visos paslaugos** ir **Find Hub**. Kituose telefonuose parašykite „pamest“ arba „rasti“.
   - title: Įjunkite telefono paiešką
     kind: do
     only: [android]
@@ -59,7 +59,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai**. Viršuje paspauskite savo vardą (1), tada **Lokatorius** (2).
+    text: Atidarykite programėlę **Nustatymai**. Viršuje paspauskite savo vardą (1), tada **Lokatorius** (2).
     image:
       src: media/shared/findphone/findphone-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų viršuje apibrėžta eilutė su apvalia nuotrauka ir vardu. 2 – kitame ekrane apibrėžta eilutė su radaro ženklu.'

@@ -29,8 +29,8 @@ teaches: [browser-extension]
 platforms: [windows, mac, chromebook]
 short:
   - Plėtinys – maža papildoma programa kompiuterio naršyklėje. Nepažįstamas plėtinys dažnai ir rodo reklamas.
-  - Naršyklės „Chrome“ viršuje, dešinėje, spauskite dėlionės detalę – atsidarys plėtinių sąrašas.
-  - 'Šalia plėtinio, kurio nepažįstate, spauskite tris taškus, **Pašalinti iš „Chrome“**, tada **Pašalinti**.'
+  - Naršyklės „Chrome“ viršuje, dešinėje, paspauskite dėlionės detalę – atsidarys plėtinių sąrašas.
+  - 'Šalia plėtinio, kurio nepažįstate, paspauskite tris taškus, **Pašalinti iš „Chrome“**, tada **Pašalinti**.'
 explain:
   image: media/shared/explain/toolbox.svg
   alt: Ant grindų stovi mėlyna įrankių dėžė su plaktuku ir atsuktuvu. Vienoje pusėje stovi žmogus. Kitoje kitas žmogus tiesia dar vieną įrankį – geltoną veržliaraktį.
@@ -59,15 +59,15 @@ steps:
   - title: Atidarykite savo sąrašą
     kind: do
     away: browser
-    text: Naršyklės „Chrome“ viršuje, dešinėje, spauskite dėlionės detalę. Atsidarys jūsų plėtinių sąrašas.
+    text: Naršyklės „Chrome“ viršuje, dešinėje, paspauskite dėlionės detalę. Atsidarys jūsų plėtinių sąrašas.
     image:
       src: media/shared/browser/extension.svg
       alt: Naršyklės langas. Puslapyje – didelė dėlionės detalė. Rodyklė nuo jos veda į mygtuką su dėlionės detale viršuje dešinėje, jis apibrėžtas.
-    tip: Dėlionės detalės nėra? Viršuje dešinėje spauskite tris taškus, tada **Plėtiniai** ir **Tvarkyti plėtinius**. Ten po plėtiniu, kurio nepažįstate, spauskite **Pašalinti**, tada dar kartą **Pašalinti**. Naudojate „Edge“? Ten dėlionės detalė yra toje pačioje vietoje, tik meniu eilutė vadinasi **Pašalinti iš „Microsoft Edge“**.
+    tip: Dėlionės detalės nėra? Viršuje dešinėje paspauskite tris taškus, tada **Plėtiniai** ir **Tvarkyti plėtinius**. Ten po plėtiniu, kurio nepažįstate, paspauskite **Pašalinti**, tada dar kartą **Pašalinti**. Naudojate „Edge“? Ten dėlionės detalė yra toje pačioje vietoje, tik meniu eilutė vadinasi **Pašalinti iš „Microsoft Edge“**.
   - title: Pašalinkite, ko nepažįstate
     kind: do
     away: browser
-    text: Šalia plėtinio, kurio nepažįstate, spauskite tris taškus (1), **Pašalinti iš „Chrome“** (2), tada **Pašalinti**.
+    text: Šalia plėtinio, kurio nepažįstate, paspauskite tris taškus (1), **Pašalinti iš „Chrome“** (2), tada **Pašalinti**.
     image:
       src: media/shared/browser/extension-remove.svg
       alt: Plėtinių sąrašas. Trys taškai šalia pirmojo plėtinio apibrėžti ir pažymėti skaičiumi 1. Atsidariusiame meniu eilutė su šiukšliadėže apibrėžta ir pažymėta skaičiumi 2.

@@ -61,7 +61,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Skelbime tyčia palikome 5 klaidas. „ChatGPT“ jį pataisys per kelias sekundes.
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Pataisyk tik klaidas. Nekeisk nei prasmės, nei stiliaus. Pirma parašyk pataisytą tekstą, po juo surašyk, ką pakeitei.
       Mano tekstas: „Parduodu keturias kėdes kurios stovėjo virtuvėje. Kėdės tvirtos, tik vieną truputi subraižyta. Atsiimti galima šeštadieni nuo 10 valandos. Jei domina parašykite.“
@@ -106,7 +106,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nerašykite vardų, adresų, asmens kodų ir sąskaitų numerių.
-    there: Ten įklijuokite prašymą, po juo parašykite savo tekstą ir spauskite rodyklę.
+    there: Ten įklijuokite prašymą, po juo parašykite savo tekstą ir paspauskite rodyklę.
     prompt: 'Pataisyk tik klaidas. Nekeisk nei prasmės, nei stiliaus. Pirma parašyk pataisytą tekstą, po juo surašyk, ką pakeitei. Mano tekstas:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
@@ -128,7 +128,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Po atsakymu spauskite du lapelius (1) ir įklijuokite į laišką ar skelbimą. Ištrinkite pakeitimų sąrašą (2), įrašykite vardus. Patikrinkite datas, sumas ir ar mintis liko jūsų.
+    text: Po atsakymu paspauskite du lapelius (1) ir įklijuokite į laišką ar skelbimą. Ištrinkite pakeitimų sąrašą (2), įrašykite vardus. Patikrinkite datas, sumas ir ar mintis liko jūsų.
     image:
       src: media/shared/chatgpt/fix-send-phone.svg
       alt: 'Du telefonai. Pirmame – „ChatGPT“ atsakymas, 1 – po juo esantys du lapeliai, padidinti ir apibrėžti. Antrame – laiškas su įklijuotu tekstu, 2 – apibrėžtas trintinas pakeitimų sąrašas.'
@@ -137,7 +137,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Po atsakymu spauskite du lapelius (1) ir įklijuokite į laišką ar skelbimą. Ištrinkite pakeitimų sąrašą (2), įrašykite vardus. Patikrinkite datas, sumas ir ar mintis liko jūsų.
+    text: Po atsakymu paspauskite du lapelius (1) ir įklijuokite į laišką ar skelbimą. Ištrinkite pakeitimų sąrašą (2), įrašykite vardus. Patikrinkite datas, sumas ir ar mintis liko jūsų.
     image:
       src: media/shared/chatgpt/fix-send-computer.svg
       alt: 'Du langai kompiuteryje. Pirmame – „ChatGPT“ atsakymas, 1 – po juo esantys du lapeliai, padidinti ir apibrėžti. Antrame – laiškas su įklijuotu tekstu, 2 – apibrėžtas trintinas pakeitimų sąrašas.'

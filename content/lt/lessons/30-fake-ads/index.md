@@ -71,7 +71,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       DI paaiškins, kas šioje reklamoje įtartina.
-    there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
+    there: Ten įklijuokite tekstą į laukelį ir paspauskite rodyklę.
     prompt: |
       Mačiau šią reklamą. Ar tai sukčiai? Kas čia įtartina?
       Žinomas laidų vedėjas: „Įnešiau 250 €, po mėnesio atsiėmiau 4000 €.“ Jokios rizikos! Liko 9 vietos. Palikite numerį, konsultantas paskambins.

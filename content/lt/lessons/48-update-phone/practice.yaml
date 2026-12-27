@@ -11,7 +11,7 @@ check:
         why: Be naujinių telefone lieka spragos, pro kurias lenda sukčiai.
       - text: Atnaujinu iškart, kol dar veikia.
         why: Išsikrovus akumuliatoriui, diegimas nutrūks. Pirma prijunkite kroviklį.
-  - question: 'Žinutė: „Jūsų telefonas užkrėstas! Spauskite nuorodą ir atnaujinkite.“ Ką darote?'
+  - question: 'Žinutė: „Jūsų telefonas užkrėstas! Paspauskite nuorodą ir atnaujinkite.“ Ką darote?'
     image:
       src: media/shared/update/update-fake.svg
       alt: 'Telefone – žinutė su geltonu įspėjimo trikampiu ir nuoroda apačioje.'

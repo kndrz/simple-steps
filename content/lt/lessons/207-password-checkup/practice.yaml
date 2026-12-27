@@ -19,7 +19,7 @@ check:
       - text: Vienoje pakeičiate į visai kitokį.
         right: true
         why: Tada nutekėjęs vienas slaptažodis neatvers kitos paskyros.
-  - question: Atėjo laiškas „Jūsų slaptažodis nutekėjo, spauskite čia“. Kaip pasitikrinti?
+  - question: Atėjo laiškas „Jūsų slaptažodis nutekėjo, paspauskite čia“. Kaip pasitikrinti?
     answers:
       - text: Paspaudžiate nuorodą laiške.
         why: Taip dažnai apgaudinėja sukčiai. Patikrą atidarykite patys.

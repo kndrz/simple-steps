@@ -66,7 +66,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ bus padavėjas, jūs – klientas. Jis pasisveikins angliškai.
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
     prompt: Padėk man mokytis anglų kalbos, esu pradedantysis. Tu – padavėjas kavinėje, aš – klientas. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Pradėk.
     image:
       src: media/shared/chatgpt/phone-paste.svg
@@ -89,7 +89,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Laukelyje parašykite trumpą atsakymą (1), pavyzdžiui, „Coffee with milk, please“. Spauskite rodyklę (2).
+      Laukelyje parašykite trumpą atsakymą (1), pavyzdžiui, „Coffee with milk, please“. Paspauskite rodyklę (2).
 
       Nežinote žodžio? Parašykite jį lietuviškai. DI gali suklysti: vaistų ir sutarčių žodžius patikrinkite kitur.
     image:
@@ -100,7 +100,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Laukelyje parašykite trumpą atsakymą (1), pavyzdžiui, „Coffee with milk, please“. Spauskite rodyklę (2).
+      Laukelyje parašykite trumpą atsakymą (1), pavyzdžiui, „Coffee with milk, please“. Paspauskite rodyklę (2).
 
       Nežinote žodžio? Parašykite jį lietuviškai. DI gali suklysti: vaistų ir sutarčių žodžius patikrinkite kitur.
     image:
@@ -113,7 +113,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Viešbutyje, darbe ar stotyje? Tikro vardo ir numerių „ChatGPT“ nerašykite, sugalvokite.
-    there: Ten įklijuokite prašymą, po juo parašykite savo situaciją ir spauskite rodyklę.
+    there: Ten įklijuokite prašymą, po juo parašykite savo situaciją ir paspauskite rodyklę.
     prompt: 'Padėk man mokytis anglų kalbos, esu pradedantysis. Suvaidinkime pokalbį. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Mano situacija:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
@@ -135,7 +135,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Tame pačiame pokalbyje spauskite bangeles laukelio dešinėje ir kalbėkite angliškai. Leiskite naudoti mikrofoną.
+      Tame pačiame pokalbyje paspauskite bangeles laukelio dešinėje ir kalbėkite angliškai. Leiskite naudoti mikrofoną.
 
       Nemokamai kalbėti galima ribotą laiką, gali reikėti nemokamos paskyros. Baigę uždarykite „ChatGPT“.
     image:
@@ -146,7 +146,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Tame pačiame pokalbyje spauskite bangeles laukelio dešinėje ir kalbėkite angliškai. Leiskite naudoti mikrofoną.
+      Tame pačiame pokalbyje paspauskite bangeles laukelio dešinėje ir kalbėkite angliškai. Leiskite naudoti mikrofoną.
 
       Nemokamai kalbėti galima ribotą laiką, gali reikėti nemokamos paskyros. Baigę uždarykite „ChatGPT“.
     image:

@@ -40,7 +40,7 @@ skills: {contacts-backup: Išsaugoti adresatus paskyroje}
 uses: [save-contact]
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atidarykite **Nustatymai**, paspauskite profilio nuotrauką viršuje, tada **Visos paslaugos** ir **„Google“ kontaktų sinchronizavimas**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite profilio nuotrauką viršuje, tada **Visos paslaugos** ir **„Google“ kontaktų sinchronizavimas**.
   - Paspauskite **Peržiūrėti nustatymus** ir įjunkite automatines atsargines kopijas.
   - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite savo vardą, tada **„iCloud“**, **Rodyti viską** ir įjunkite jungiklį **Adresatai**.
   - Naujame telefone prisijunkite prie tos pačios paskyros – adresatai atsiras patys.
@@ -55,7 +55,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai**. Paspauskite profilio nuotrauką viršuje (1), **Visos paslaugos** (2), tada **„Google“ kontaktų sinchronizavimas** (3).
+    text: Atidarykite programėlę **Nustatymai**. Paspauskite profilio nuotrauką viršuje (1), **Visos paslaugos** (2), tada **„Google“ kontaktų sinchronizavimas** (3).
     image:
       src: media/shared/contacts/android-open.svg
       alt: 'Trys padidintos ekrano dalys. 1 – nustatymų viršuje apibrėžta profilio nuotrauka. 2 – „Google“ puslapyje apibrėžtas antrasis skirtukas. 3 – sąraše apibrėžta eilutė su adresatų knygelės ženklu.'
@@ -66,7 +66,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai**. Paspauskite savo vardą (1), **„iCloud“** (2), tada **Rodyti viską** (3).
+    text: Atidarykite programėlę **Nustatymai**. Paspauskite savo vardą (1), **„iCloud“** (2), tada **Rodyti viską** (3).
     image:
       src: media/shared/contacts/iphone-open.svg
       alt: 'Trys padidintos ekrano dalys. 1 – nustatymų viršuje apibrėžta eilutė su jūsų vardu. 2 – paskyros puslapyje apibrėžta eilutė su debesėliu. 3 – „iCloud“ puslapyje apibrėžtas mygtukas virš programų.'

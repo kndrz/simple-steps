@@ -28,7 +28,7 @@ teaches: [screen-lock]
 skills: {screen-lock: Užrakinti telefoną PIN kodu}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atidarykite **Nustatymai**, paieškoje parašykite „ekrano užraktas“ ir pasirinkite **PIN kodas**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paieškoje parašykite „ekrano užraktas“ ir pasirinkite **PIN kodas**.
   - „iPhone“ telefone atidarykite programėlę **Nustatymai**, tada **„Face ID“ ir prieigos kodas** ir **Įjungti prieigos kodą**.
   - Įrašykite 6 skaitmenis, kuriuos atsiminsite, ir pakartokite, kai telefonas paprašys.
   - Paklaus, ką rodyti užrakintame ekrane? Pasirinkite slėpti pranešimų turinį.
@@ -51,7 +51,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „ekrano užraktas“ ir paspauskite pirmąją eilutę (2). Telefonas prašo dabartinio kodo ar piešinio? Užraktas jau yra, naujo nereikia – šioje pamokoje du kartus spauskite **Toliau**.
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „ekrano užraktas“ ir paspauskite pirmąją eilutę (2). Telefonas prašo dabartinio kodo ar piešinio? Užraktas jau yra, naujo nereikia – šioje pamokoje du kartus paspauskite **Toliau**.
     image:
       src: media/shared/lock/lock-find-android.svg
       alt: 'Du telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su spynos ženklu.'
@@ -74,7 +74,7 @@ steps:
     only: [iphone]
     away: true
     sensitive: false
-    text: Atidarykite **Nustatymai**. Paspauskite **„Face ID“ ir prieigos kodas** (1), tada **Įjungti prieigos kodą** (2). Telefonas prašo dabartinio kodo? Užraktas jau yra, naujo nereikia – šioje pamokoje du kartus spauskite **Toliau**.
+    text: Atidarykite programėlę **Nustatymai**. Paspauskite **„Face ID“ ir prieigos kodas** (1), tada **Įjungti prieigos kodą** (2). Telefonas prašo dabartinio kodo? Užraktas jau yra, naujo nereikia – šioje pamokoje du kartus paspauskite **Toliau**.
     image:
       src: media/shared/lock/lock-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su veido ženklu. 2 – kitame ekrane apibrėžta mėlyna eilutė.'
@@ -90,7 +90,7 @@ steps:
     image:
       src: media/shared/lock/lock-pin-iphone.svg
       alt: '„iPhone“ ekranas su skaičių klaviatūra apačioje. 1 – apibrėžti šeši apskritimai, du jau užpildyti.'
-    tip: Lapelį su kodu laikykite namuose, ne prie telefono. „Apple“ paskyros slaptažodžio nežinote? Spauskite „Atšaukti“ – kodą jau įrašėte.
+    tip: Lapelį su kodu laikykite namuose, ne prie telefono. „Apple“ paskyros slaptažodžio nežinote? Paspauskite „Atšaukti“ – kodą jau įrašėte.
 ---
 Užrakintas telefonas prašo kodo kiekvieną kartą, kai jį įjungiate ar pažadinate. Kodo niekam nesakykite.
 

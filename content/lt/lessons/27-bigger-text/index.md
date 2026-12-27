@@ -34,8 +34,8 @@ teaches: [text-size]
 platforms: [android, iphone]
 short:
   - Atidarykite programėlę **Nustatymai** – tą, su krumpliaračiu.
-  - „Android“ telefone viršuje spauskite didinamąjį stiklą, parašykite **Šrifto dydis** ir atidarykite tą eilutę.
-  - „iPhone“ telefone spauskite **Ekranas ir šviesumas**, tada **Teksto dydis**.
+  - „Android“ telefone viršuje paspauskite didinamąjį stiklą, parašykite **Šrifto dydis** ir atidarykite tą eilutę.
+  - „iPhone“ telefone paspauskite **Ekranas ir šviesumas**, tada **Teksto dydis**.
   - Slankiklį traukite į dešinę – raidės didėja. Per didelės? Traukite jį į kairę.
 explain:
   diagram: before-after
@@ -58,7 +58,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite programėlę **Nustatymai** – tą, su krumpliaračiu. Viršuje spauskite didinamąjį stiklą (1), parašykite **Šrifto dydis** ir atidarykite tą eilutę (2). Slankiklį patraukite į dešinę.
+      Atidarykite programėlę **Nustatymai** – tą, su krumpliaračiu. Viršuje paspauskite didinamąjį stiklą (1), parašykite **Šrifto dydis** ir atidarykite tą eilutę (2). Slankiklį patraukite į dešinę.
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodžius, apibrėžta pirmoji rasta eilutė.'
@@ -76,7 +76,7 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su saule. 2 – atsidariusiame puslapyje apibrėžta eilutė po dviem mažais telefonais.'
       marked: [Ekranas ir šviesumas, Teksto dydis]
       unmarked: {Nustatymai: earlier}
-    tip: Slankiklis jau gale, o raidės vis dar per mažos? Nustatymuose spauskite **Prieinamumas**, **Ekranas ir teksto dydis**, **Padidintas tekstas** ir įjunkite jungiklį **Didesni prieinamumo dydžiai**. Tada tame puslapyje patraukite slankiklį į dešinę.
+    tip: Slankiklis jau gale, o raidės vis dar per mažos? Nustatymuose paspauskite **Prieinamumas**, **Ekranas ir teksto dydis**, **Padidintas tekstas** ir įjunkite jungiklį **Didesni prieinamumo dydžiai**. Tada tame puslapyje patraukite slankiklį į dešinę.
   - title: 'Atidarykite žinutes: ar patogu?'
     kind: do
     away: true

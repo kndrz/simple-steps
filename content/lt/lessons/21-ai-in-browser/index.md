@@ -87,11 +87,11 @@ steps:
     text: |
       Bankas ar el. paštas kitame skirtuke? Uždarykite jį.
 
-      Vikipedijoje atidarykite straipsnį, spauskite DI mygtuką (1), laukelyje (2) parašykite **Apie ką šis puslapis?** ir spauskite rodyklę (3). Nėra DI mygtuko? Spauskite **Toliau**.
+      Vikipedijoje atidarykite straipsnį, paspauskite DI mygtuką (1), laukelyje (2) parašykite **Apie ką šis puslapis?** ir paspauskite rodyklę (3). Nėra DI mygtuko? Paspauskite **Toliau**.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'Naršyklė su straipsniu ir DI skydeliu. 1 – apibrėžtas žvaigždutės mygtukas viršuje dešinėje. 2 – laukelis skydelio apačioje su klausimu. 3 – apibrėžtas apvalus mygtukas su rodykle.'
-    tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. Mygtukas prašo prisijungti? Spauskite **Toliau**. „Copilot“ veikia tik tada, kai naršyklėje „Edge“ esate prisijungę su „Microsoft“ paskyra, o „Gemini“ – kai naršyklėje „Chrome“ esate prisijungę prie „Google“. Likusiai pamokai paskyros nereikia. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį.'
+    tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. Mygtukas prašo prisijungti? Paspauskite **Toliau**. „Copilot“ veikia tik tada, kai naršyklėje „Edge“ esate prisijungę su „Microsoft“ paskyra, o „Gemini“ – kai naršyklėje „Chrome“ esate prisijungę prie „Google“. Likusiai pamokai paskyros nereikia. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį.'
   - title: Ką jis mato
     kind: read
     text: |
@@ -144,7 +144,7 @@ steps:
     text: |
       Skydelyje yra sustabdymo mygtukas.
 
-      Spauskite jį, kai agentas atidaro neprašytą puslapį, pasiekia mokėjimo puslapį ar prašo slaptažodžio. Tada tą skirtuką uždarykite.
+      Paspauskite jį, kai agentas atidaro neprašytą puslapį, pasiekia mokėjimo puslapį ar prašo slaptažodžio. Tada tą skirtuką uždarykite.
     image:
       src: media/shared/browser/agent-stop.svg
       alt: Naršyklė, kol dirba agentas. Pelės žymeklis yra puslapyje, skydelyje – žingsnių sąrašas. Skydelio apačioje apibrėžtas apvalus mygtukas su kvadratėliu.
@@ -170,7 +170,7 @@ steps:
 
       Išjunkite pirmąjį jungiklį (4) – jis leidžia „Copilot“ skaityti puslapius. Grįžkite į pamokos skirtuką lango viršuje.
 
-      Naudojate ne „Edge“? Spauskite **Toliau**.
+      Naudojate ne „Edge“? Paspauskite **Toliau**.
     image:
       src: media/shared/browser/ai-off-edge.svg
       alt: 'Naršyklės nustatymų puslapis. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – kairiojo meniu eilutė su kalbos debesėliu. 4 – pirmasis jungiklis dešinėje, dar įjungtas.'
@@ -182,7 +182,7 @@ steps:
     text: |
       Paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje atidarykite eilutę su DI, dabar **DI naujovės** (3), ir eilutę **„Gemini“ narš. „Chrome“** (4). Išjunkite jungiklį **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžkite į pamokos skirtuką viršuje.
 
-      Ne „Chrome“ ar eilutės nėra? Spauskite **Toliau**.
+      Ne „Chrome“ ar eilutės nėra? Paspauskite **Toliau**.
     image:
       src: media/shared/browser/ai-off-chrome.svg
       alt: 'Naršyklės nustatymai. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – eilutė su žvaigžde kairėje. 4 – eilutė su rodykle ›. 5 – jos puslapio trečiasis jungiklis, įjungtas.'
@@ -199,7 +199,7 @@ steps:
     image:
       src: media/shared/browser/store-maker.svg
       alt: Vieno plėtinio puslapis parduotuvėje. Po pavadinimu apibrėžta eilutė su kūrėju ir mažu ženkleliu su varnele.
-    tip: Diekite tik iš įmonės svetainės arba „Chrome“ internetinės parduotuvės. Jei plėtinys prašo matyti ir keisti viską visose svetainėse, o jums neaišku kodėl, spauskite **Atšaukti**. Nebenaudojate DI plėtinio? Pašalinkite jį, kaip parodo [plėtinių pamokos 3 žingsnis](lesson:20-browser-extensions/3).
+    tip: Diekite tik iš įmonės svetainės arba „Chrome“ internetinės parduotuvės. Jei plėtinys prašo matyti ir keisti viską visose svetainėse, o jums neaišku kodėl, paspauskite **Atšaukti**. Nebenaudojate DI plėtinio? Pašalinkite jį, kaip parodo [plėtinių pamokos 3 žingsnis](lesson:20-browser-extensions/3).
 ---
 Naršyklėse „Chrome“, „Edge“ ir kitose dabar yra DI. Jis gali paaiškinti puslapį, kurį skaitote. Kai kurie netgi gali spausti mygtukus už jus.
 

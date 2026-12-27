@@ -87,7 +87,7 @@ steps:
     kind: do
     only: [android]
     text: |
-      Braukite nuo ekrano krašto į vidurį arba spauskite telefono mygtuką „Atgal“. Atidarykite kitą receptą ir palyginkite abu.
+      Braukite nuo ekrano krašto į vidurį arba paspauskite telefono mygtuką „Atgal“. Atidarykite kitą receptą ir palyginkite abu.
     image:
       src: media/shared/search/back-android.svg
       alt: 'Recepto puslapis „Android“ telefone. Apibrėžta rodyklė, kuri perbraukia nuo kairiojo ekrano krašto į vidurį.'
@@ -96,7 +96,7 @@ steps:
     kind: do
     only: [iphone]
     text: |
-      Spauskite ‹ apačioje kairėje. Atidarykite kitą receptą ir palyginkite abu.
+      Paspauskite ‹ apačioje kairėje. Atidarykite kitą receptą ir palyginkite abu.
     image:
       src: media/shared/search/back-iphone.svg
       alt: 'Recepto puslapis „iPhone“ telefone. Apibrėžtas mygtukas ‹ ekrano apačioje kairėje.'
@@ -105,7 +105,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Spauskite ← viršuje kairėje. Atidarykite kitą receptą ir palyginkite abu.
+      Paspauskite ← viršuje kairėje. Atidarykite kitą receptą ir palyginkite abu.
     image:
       src: media/shared/search/back-computer.svg
       alt: 'Recepto puslapis kompiuterio naršyklėje. Apibrėžta rodyklė ← viršuje kairėje, prieš adreso eilutę.'

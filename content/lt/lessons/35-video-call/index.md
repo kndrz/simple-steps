@@ -43,9 +43,9 @@ uses: [copy-paste]
 platforms: [android, iphone]
 short:
   - 'Pirma parašykite žmogui: „Ar galiu dabar paskambinti su vaizdu?“'
-  - Pokalbio su juo viršuje spauskite vaizdo kameros ženklą ir palaukite, kol atsilieps.
+  - Pokalbio su juo viršuje paspauskite vaizdo kameros ženklą ir palaukite, kol atsilieps.
   - Per pokalbį ekrane yra keturi ženklai – kamera, mikrofonas, dvi rodyklės ratu ir raudonas mygtukas su rageliu.
-  - Baigdami spauskite raudoną mygtuką su rageliu.
+  - Baigdami paspauskite raudoną mygtuką su rageliu.
 explain:
   diagram: flow
   parts: [{show: you, look: blue}, {show: smartphone, look: amber}, someone]
@@ -83,19 +83,19 @@ steps:
     kind: do
     away: true
     text: |
-      Žmogus atsakė „taip“? To paties pokalbio viršuje spauskite vaizdo kameros ženklą (1).
+      Žmogus atsakė „taip“? To paties pokalbio viršuje paspauskite vaizdo kameros ženklą (1).
 
       Telefonas prašo leidimo naudoti kamerą ir mikrofoną? Leiskite. Palaukite, kol žmogus atsilieps.
 
-      Pasikalbėję spauskite raudoną mygtuką su rageliu (2).
+      Pasikalbėję paspauskite raudoną mygtuką su rageliu (2).
     image:
       src: media/shared/calls/start-end.svg
       alt: 'Du telefonai. 1 – pokalbio viršuje, šalia žmogaus vardo, vaizdo kameros ženklas, padidintas ir apibrėžtas tarp telefonų. 2 – vaizdo skambučio apačioje apibrėžtas raudonas mygtukas su rageliu.'
-    tip: Niekas neatsiliepia? Spauskite raudoną mygtuką su rageliu ir pabandykite vėliau. Žmogus jūsų nemato? Spauskite kameros ženklą – kamera gali būti išjungta.
+    tip: Niekas neatsiliepia? Paspauskite raudoną mygtuką su rageliu ir pabandykite vėliau. Žmogus jūsų nemato? Paspauskite kameros ženklą – kamera gali būti išjungta.
   - title: Parodykite, ką matote
     kind: read
     text: |
-      Per pokalbį spauskite dvi rodykles ratu – žmogus pamatys, kas priešais jus: gėlę, sodą, naują virtuvę. Paspauskite dar kartą – vėl matys jus.
+      Per pokalbį paspauskite dvi rodykles ratu – žmogus pamatys, kas priešais jus: gėlę, sodą, naują virtuvę. Paspauskite dar kartą – vėl matys jus.
     image:
       src: media/shared/calls/turn-camera.svg
       alt: 'Du telefonai su vaizdo skambučiu. Kairėje apibrėžtas ženklas su dviem rodyklėmis ratu, mažame langelyje – jūs. Dešinėje mažame langelyje – gėlė vazonėlyje: kamera apsukta.'

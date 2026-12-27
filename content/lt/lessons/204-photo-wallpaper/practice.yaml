@@ -9,7 +9,7 @@ check:
         right: true
         why: Ją gali matyti bet kas. Kortelės numeriui užrakintame ekrane ne vieta.
       - text: Tinka, jei kortelės nuotrauka maža ir neryški.
-        why: Vis tiek rizikuotų be reikalo. Į užrakintą ekraną dėkite tik tai, ką rodytumėte nepažįstamam.
+        why: Tai vis tiek be reikalo rizikinga. Į užrakintą ekraną dėkite tik tai, ką rodytumėte nepažįstamam.
   - question: Užrakintame telefone matote savo šunį, o atrakinę – seną paveikslėlį. Kodėl?
     image:
       src: media/shared/wallpaper/lock-only.svg

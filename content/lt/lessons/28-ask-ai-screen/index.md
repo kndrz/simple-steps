@@ -50,7 +50,7 @@ steps:
       turns:
         - me: Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.
         - ai: |
-            Spauskite **Pirkti be registracijos**.
+            Paspauskite **Pirkti be registracijos**.
 
             Paskyros nereikės. Atsidarys langas pristatymo adresui. Kai jį pamatysite, atsiųskite naują ekrano kopiją – pasakysiu kitą žingsnį.
   - title: Padarykite šio ekrano kopiją
