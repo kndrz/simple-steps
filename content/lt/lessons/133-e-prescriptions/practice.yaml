@@ -3,7 +3,7 @@
 check:
   - question: Vaistinėje paklausė recepto, o popierinio lapelio neturite. Ką darote?
     answers:
-      - text: Grįžtu pas gydytoją lapelio.
+      - text: Grįžtu pas gydytoją popierinio lapelio.
         why: Nereikia. Receptas jau sistemoje – vaistininkas jį ras pagal jūsų dokumentą.
       - text: Parodau asmens dokumentą.
         right: true

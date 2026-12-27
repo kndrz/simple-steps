@@ -42,7 +42,7 @@ short:
   - Paspauskite **Atidaryti deklaravimas.vmi.lt** ir prisijunkite kaip į banką.
   - Meniu „Deklaravimas“ paspauskite „Pildyti formą“.
   - Palyginkite įrašytas pajamas su savo žiniomis.
-  - Viskas teisinga? Spauskite „Pateikti deklaraciją“.
+  - Viskas teisinga? Paspauskite „Pateikti deklaraciją“.
 open: {url: https://deklaravimas.vmi.lt, label: deklaravimas.vmi.lt}
 steps:
   - title: Prisijunkite
@@ -72,7 +72,7 @@ steps:
     image:
       src: media/shared/tax/tax-check.svg
       alt: 'Forma naršyklėje su trimis laukeliais, juose skaičiai. 1 – apibrėžtas pirmasis laukelis su 8 400,00. Šalia – popieriaus lapas su tuo pačiu skaičiumi.'
-    tip: Skaičius nesuprantate? Prieš pateikdami paklauskite VMI – telefonas ir klausimų forma yra VMI svetainėje.
+    tip: Skaičius nesuprantate? Prieš pateikdami paklauskite VMI – telefono numerį ir klausimų formą rasite VMI svetainėje.
   - title: Pažiūrėkite, kiek mokėti ar gauti
     kind: do
     away: true
@@ -81,7 +81,7 @@ steps:
     image:
       src: media/shared/tax/tax-result.svg
       alt: 'Santrauka naršyklėje. 1 – apibrėžta didelė suma 145,00. Dešinėje – rodyklė žemyn, apačioje – tamsus ir šviesus mygtukai.'
-    tip: VMI vedlyje – „Peržiūrėti prieš pateikiant“. Primokėti reikia iki gegužės pradžios (tiksli data – VMI svetainėje). Laiku deklaravusiems permoka grąžinama iki liepos 31 d.
+    tip: VMI vedlyje jis vadinasi „Peržiūrėti prieš pateikiant“. Primokėti reikia iki gegužės pradžios (tiksli data – VMI svetainėje). Laiku deklaravusiems permoka grąžinama iki liepos 31 d.
   - title: Pateikite
     kind: do
     away: true
@@ -90,6 +90,6 @@ steps:
     image:
       src: media/shared/tax/tax-submit.svg
       alt: 'Du puslapiai. Kairiajame apačioje apibrėžtas tamsus mygtukas, pažymėtas 1. Dešiniajame – žalia varnelė, pažymėta 2, po ja mygtukas su rodykle žemyn.'
-    tip: Dar abejojate? Nespauskite – neužbaigta deklaracija palauks. VMI mygtukas – „Pateikti deklaraciją“. Pateiktas rasite meniu „Deklaravimas“ › „Pateikti dokumentai ir formos“.
+    tip: Dar abejojate? Nespauskite – neužbaigta deklaracija palauks. VMI svetainėje mygtukas vadinasi „Pateikti deklaraciją“. Pateiktas deklaracijas rasite meniu „Deklaravimas“ › „Pateikti dokumentai ir formos“.
 ---
 Mokesčių inspekcija nesiunčia nuorodų „atsiimti permoką“ ir neprašo prisijungimo kodų. Tokį laišką ar SMS ištrinkite.

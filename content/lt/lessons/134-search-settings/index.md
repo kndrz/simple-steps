@@ -61,7 +61,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir viršuje paspauskite didinamąjį stiklą (1). Parašykite „šviesum“ ir paspauskite rastą eilutę (2).
+    text: Atidarykite programėlę **Nustatymai** ir viršuje paspauskite didinamąjį stiklą (1). Parašykite „šviesum“ ir paspauskite rastą eilutę (2).
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodį, apibrėžta pirmoji rasta eilutė.'
@@ -72,7 +72,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite paieškos laukelį (1) ekrano apačioje arba viršuje. Nematote? Perbraukite sąrašą žemyn. Parašykite „šviesum“ ir paspauskite rastą eilutę (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite paieškos laukelį (1) ekrano apačioje arba viršuje. Nematote? Perbraukite sąrašą žemyn. Parašykite „šviesum“ ir paspauskite rastą eilutę (2).
     image:
       src: media/shared/settings/search-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų apačioje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodį, virš laukelio apibrėžta pirmoji rasta eilutė.'
