@@ -29,7 +29,7 @@ skills: {wifi-qr: Parodyti „Wi-Fi“ kaip kodą svečiui}
 platforms: [android, iphone]
 short:
   - Telefone atidarykite savo „Wi-Fi“ tinklą ir paspauskite kodo ženklą.
-  - „iPhone“ – programėlėje **Slaptažodžiai** pasirinkite tinklą ir **Rodyti tinklo QR kodą**.
+  - „iPhone“ telefone programėlėje **Slaptažodžiai** pasirinkite tinklą, tada paspauskite **Rodyti tinklo QR kodą**.
   - Svečias nukreipia fotoaparatą į kodą ir prisijungia.
   - Slaptažodžio sakyti ar rašyti nereikia.
 steps:
@@ -39,10 +39,10 @@ steps:
       Svečias klausia „Wi-Fi“ slaptažodžio, o jis ilgas ir painus.
     compare:
       - text: Padiktuoti slaptažodį
-        why: Lengva suklysti, ir išgirs visi aplink.
+        why: Galite suklysti, be to, išgirs visi aplinkui.
         good: false
       - text: Užrašyti ant lapelio
-        why: Lapelis liks gulėti, o perrašant – klaidos.
+        why: Lapelis liks gulėti, o perrašant galima suklysti.
         good: false
       - text: Parodyti kodą telefone
         why: Tinka. Svečias nuskaitys jį ir prisijungs iš karto.
@@ -60,7 +60,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite programėlę **Slaptažodžiai**, tada **Wi-Fi**. Pasirinkite savo tinklą (1). Paspauskite **Rodyti tinklo QR kodą** (2).
+    text: Atidarykite programėlę **Slaptažodžiai**, tada skiltį **Wi-Fi**. Pasirinkite savo tinklą (1). Paspauskite **Rodyti tinklo QR kodą** (2).
     image:
       src: media/shared/wifiqr/wifiqr-iphone.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžtas pirmas tinklas. 2 – tinklo puslapyje apibrėžta mėlyna eilutė.'

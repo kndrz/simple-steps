@@ -64,7 +64,7 @@ steps:
     only: [android]
     away: none
     text: |
-      Perbraukite iš ekrano viršaus žemyn (1) ir paspauskite **Lėktuvo režimas** (2) – viršuje atsiras lėktuvas (3). Paspauskite mygtuką dar kartą ir perbraukite aukštyn – mygtukai pasislėps. Kai vėl matysite ryšio stulpelius, spauskite „Toliau“.
+      Perbraukite iš ekrano viršaus žemyn (1) ir paspauskite **Lėktuvo režimas** (2) – viršuje atsiras lėktuvas (3). Paspauskite mygtuką dar kartą ir perbraukite aukštyn – mygtukai pasislėps. Kai vėl matysite ryšio stulpelius, paspauskite „Toliau“.
 
       „Samsung“ – braukite žemyn nuo viršutinio dešiniojo kampo.
     image:
@@ -76,7 +76,7 @@ steps:
     kind: do
     only: [iphone]
     away: none
-    text: Perbraukite žemyn nuo viršutinio dešiniojo ekrano kampo (1). Paspauskite mygtuką su lėktuvu (2) – viršuje atsiras lėktuvas (3). Paspauskite mygtuką dar kartą ir perbraukite aukštyn nuo ekrano vidurio – valdymo centras užsidarys. Kai vėl matysite ryšio stulpelius, spauskite „Toliau“.
+    text: Perbraukite žemyn nuo viršutinio dešiniojo ekrano kampo (1). Paspauskite mygtuką su lėktuvu (2) – viršuje atsiras lėktuvas (3). Paspauskite mygtuką dar kartą ir perbraukite aukštyn nuo ekrano vidurio – valdymo centras užsidarys. Kai vėl matysite ryšio stulpelius, paspauskite „Toliau“.
     image:
       src: media/shared/airplane/airplane-iphone.svg
       alt: '„iPhone“ valdymo centras. 1 – rodyklė žemyn nuo viršutinio dešiniojo kampo. 2 – apibrėžtas oranžinis mygtukas su lėktuvu. Dešinėje padidintas ekrano viršus; 3 – apibrėžtas lėktuvas šalia baterijos.'

@@ -39,7 +39,7 @@ short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros nereikia.
   - 'Parašykite užrašus: koks darbas, kokio dydžio, kada ir už kiek. Pridėkite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“'
   - Kiekvieną skaičių palyginkite su užrašais. Ko nežadėjote, ištrinkite.
-  - Tinka? Po atsakymu spauskite du lapelius ir įklijuokite tekstą į laišką klientui.
+  - Tinka? Po atsakymu paspauskite du lapelius ir įklijuokite tekstą į laišką klientui.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/clean-copy.svg

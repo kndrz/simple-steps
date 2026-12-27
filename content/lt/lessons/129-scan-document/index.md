@@ -28,7 +28,7 @@ short:
   - Telefonas turi skenerį – jis ištiesina lapą ir išsaugo PDF.
   - „iPhone“ – „Užrašai“, naujas užrašas, sąvaržėlė, tada **Nuskaityti dokumentą**.
   - „Android“ – „Google“ diskas, apačioje dešinėje fotoaparato ženklas.
-  - Laikykite telefoną virš lapo, kol mėlynas rėmelis apibrėš puslapį. Baigę spauskite **Atlikta**, „Android“ – dar ir „Išsaugoti“.
+  - Laikykite telefoną virš lapo, kol mėlynas rėmelis apibrėš puslapį. Baigę paspauskite **Atlikta**, „Android“ – dar ir „Išsaugoti“.
   - Išsiųsti padės 51 pamoka.
 steps:
   - title: Įstaiga prašo dokumento PDF formatu

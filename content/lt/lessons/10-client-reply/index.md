@@ -36,7 +36,7 @@ short:
   - 'Savais žodžiais prirašykite, ką atsakyti, ir paprašykite: „Parašyk mandagų, trumpą atsakymą.“'
   - Per švelnu? Parašykite **Griežčiau**.
   - Prieš siųsdami patikrinkite datas ir pažadus. Atsakymas išeina jūsų vardu.
-  - Tinka? Po atsakymu spauskite du lapelius ir įklijuokite į pokalbį su klientu.
+  - Tinka? Po atsakymu paspauskite du lapelius ir įklijuokite į pokalbį su klientu.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/interpreter.svg
@@ -95,7 +95,7 @@ steps:
     text: |
       Atidarykite kliento žinutę ar laišką ir ją nukopijuokite. Įklijavę ištrinkite pavardę ir adresą.
 
-      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite į pokalbį su klientu.
+      Pažadai teisingi? Po atsakymu paspauskite du lapelius ir įklijuokite į pokalbį su klientu.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, prirašykite, ką atsakyti, ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
@@ -109,7 +109,7 @@ steps:
     text: |
       Atidarykite kliento žinutę ar laišką ir ją nukopijuokite. Įklijavę ištrinkite pavardę ir adresą.
 
-      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite į pokalbį su klientu.
+      Pažadai teisingi? Po atsakymu paspauskite du lapelius ir įklijuokite į pokalbį su klientu.
     there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V. Prirašykite, ką atsakyti, ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-computer.svg

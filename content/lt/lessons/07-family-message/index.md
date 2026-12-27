@@ -40,7 +40,7 @@ short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros nereikia.
   - Parašykite, kam žinutė, kokia proga ir ką tas žmogus mėgsta.
   - Per oficialu? Parašykite **Paprasčiau**.
-  - Po atsakymu spauskite du lapelius. Įklijuokite žinutę pokalbyje su tuo žmogumi, pridėkite savo vardą ir išsiųskite.
+  - Po atsakymu paspauskite du lapelius. Įklijuokite žinutę pokalbyje su tuo žmogumi, pridėkite savo vardą ir išsiųskite.
 open: https://chatgpt.com
 explain:
   diagram: flow
@@ -98,7 +98,7 @@ steps:
   - title: Dabar – jūsų žinutė
     kind: do
     text: |
-      Tame pačiame pokalbyje, laukelyje (1), parašykite, kam žinutė, kokia proga ir ką tas žmogus mėgsta. Tada spauskite rodyklę (2).
+      Tame pačiame pokalbyje, laukelyje (1), parašykite, kam žinutė, kokia proga ir ką tas žmogus mėgsta. Tada paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'
@@ -108,7 +108,7 @@ steps:
     kind: do
     away: true
     text: |
-      Po atsakymu spauskite du lapelius. Tada atidarykite el. laišką ar pokalbį su tuo žmogumi, pavyzdžiui, „Messenger“. Įklijuokite žinutę, pridėkite savo vardą ir išsiųskite.
+      Po atsakymu paspauskite du lapelius. Tada atidarykite el. laišką ar pokalbį su tuo žmogumi, pavyzdžiui, „Messenger“. Įklijuokite žinutę, pridėkite savo vardą ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'

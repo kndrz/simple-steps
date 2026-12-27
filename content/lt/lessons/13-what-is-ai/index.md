@@ -69,7 +69,7 @@ steps:
     text: |
       Apie savo miestelį žinote daugiau nei DI. Ar visi penki dalykai teisingi?
     prompt: 'Kuo garsus mano miestelis? Išvardyk penkis dalykus. Miestelis:'
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, prirašykite miestelį ir spauskite rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, prirašykite miestelį ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -82,7 +82,7 @@ steps:
     text: |
       Apie savo miestelį žinote daugiau nei DI. Ar visi penki dalykai teisingi?
     prompt: 'Kuo garsus mano miestelis? Išvardyk penkis dalykus. Miestelis:'
-    there: Ten spustelėkite laukelį, laikydami Ctrl („Mac“ – ⌘ Cmd) paspauskite V, prirašykite miestelį ir spauskite rodyklę.
+    there: Ten spustelėkite laukelį, laikydami Ctrl („Mac“ – ⌘ Cmd) paspauskite V, prirašykite miestelį ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-computer.svg
       alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'

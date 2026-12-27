@@ -78,7 +78,7 @@ steps:
       Į ką atkreipti dėmesį prieš pasirašant?
       „4.2. Sutartis sudaroma 24 mėnesiams. Nutraukęs ją anksčiau, klientas sumoka likusių mėnesių mokestį.
       4.3. Terminui pasibaigus, sutartis pratęsiama 12 mėnesių, jei klientas prieš 30 dienų raštu nepraneša kitaip.“
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -104,9 +104,9 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite dalis apie kainą, terminą ir nutraukimą, be vardų ir asmens kodo.
+      Nufotografuokite puslapius apie kainą, terminą ir nutraukimą. Vardus ir asmens kodą uždenkite.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
-    there: Ten spauskite **+** (1), tada **Nuotraukos** (2). Įklijuokite klausimą ir spauskite rodyklę.
+    there: Ten paspauskite **+** (1), tada **Nuotraukos** (2). Įklijuokite klausimą ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
@@ -117,9 +117,9 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite dalis apie kainą, terminą ir nutraukimą, be vardų ir asmens kodo.
+      Nufotografuokite puslapius apie kainą, terminą ir nutraukimą. Vardus ir asmens kodą uždenkite.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
-    there: Ten spauskite **+** (1), tada **Nuotraukų biblioteka** (2). Įklijuokite klausimą ir spauskite rodyklę.
+    there: Ten paspauskite **+** (1), tada **Nuotraukų biblioteka** (2). Įklijuokite klausimą ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
@@ -132,7 +132,7 @@ steps:
     text: |
       Pridėkite sutarties failą. Jame yra asmens kodas? Vietoj failo įklijuokite tik pačius punktus.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
-    there: Ten spauskite pliusą ir pasirinkite failą (dažniausiai jis aplanke **Atsisiuntimai**). Įklijuokite klausimą ir spauskite Enter.
+    there: Ten paspauskite pliusą ir pasirinkite failą (dažniausiai jis aplanke **Atsisiuntimai**). Įklijuokite klausimą ir paspauskite Enter.
     image:
       src: media/shared/chatgpt/paste-picture.svg
       alt: '„ChatGPT“ naršyklės lange, viršuje – chatgpt.com. Apibrėžtas teksto laukelis: jame – pridėto failo paveikslėlis, apačioje kairėje – pliusas.'

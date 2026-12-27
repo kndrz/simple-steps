@@ -105,7 +105,7 @@ steps:
       src: media/shared/email/email-reply-phone.svg
       alt: 'Du telefonai. Kairėje atidarytas laiškas, 1 – apačioje apibrėžtas pirmasis mygtukas su rodykle į kairę. Dešinėje atsakymas, 2 – viršuje dešinėje apibrėžta rodyklė.'
       marked: [Atsakyti, Siųsti]
-    tip: Laiškas keliems žmonėms? „Atsakyti visiems“ spauskite tik tada, kai atsakymą turi matyti visi.
+    tip: Laiškas keliems žmonėms? „Atsakyti visiems“ paspauskite tik tada, kai atsakymą turi matyti visi.
   - title: Dabar – tikras laiškas
     kind: do
     only: [windows, mac, chromebook]
@@ -115,6 +115,6 @@ steps:
       alt: 'El. paštas kompiuterio naršyklėje, atidarytas laiškas. 1 – po laišku apibrėžtas pirmasis mygtukas su rodykle į kairę.'
       marked: [Atsakyti]
       unmarked: {Siųsti: later}
-    tip: Laiškas keliems žmonėms? „Atsakyti visiems“ spauskite tik tada, kai atsakymą turi matyti visi.
+    tip: Laiškas keliems žmonėms? „Atsakyti visiems“ paspauskite tik tada, kai atsakymą turi matyti visi.
 ---
 Atsakant adreso ieškoti nereikia – jį įrašo pats paštas. Siuntėjo adrese yra žodis „noreply“? Tokių atsakymų niekas neskaito – įmonei parašykite kitu būdu. Kitame el. pašte ieškokite rodyklės į kairę (atsakyti) ir rodyklės į dešinę (persiųsti).

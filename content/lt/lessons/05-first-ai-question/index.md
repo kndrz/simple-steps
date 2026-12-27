@@ -33,7 +33,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros nereikia.
-  - Parašykite klausimą taip, kaip klaustumėte žmogaus, ir spauskite rodyklę.
+  - Parašykite klausimą taip, kaip klaustumėte žmogaus, ir paspauskite rodyklę.
   - Atsakymas per ilgas? Parašykite **Trumpiau**.
   - DI kartais klysta, nors kalba užtikrintai. Svarbius dalykus pasitikrinkite.
 open: https://chatgpt.com
@@ -103,7 +103,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Tame pačiame pokalbyje parašykite **Trumpiau** (1) ir spauskite rodyklę (2). Atsiras trumpesnis atsakymas.
+      Tame pačiame pokalbyje parašykite **Trumpiau** (1) ir paspauskite rodyklę (2). Atsiras trumpesnis atsakymas.
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą trumpą prašymą, 2 – apvalų mygtuką su rodykle.'
@@ -124,11 +124,11 @@ steps:
     text: |
       Paklauskite to, kas jums šiandien rūpi. Pavyzdžiui: **Ką pagaminti vakarienei iš bulvių ir kiaušinių?**
 
-      Tame pačiame pokalbyje parašykite klausimą ir spauskite rodyklę.
+      Tame pačiame pokalbyje parašykite klausimą ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – parašytas klausimas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
-    tip: Nepatogu rašyti? Laukelyje spauskite mikrofoną ir pasakykite klausimą.
+    tip: Nepatogu rašyti? Laukelyje paspauskite mikrofoną ir pasakykite klausimą.
   - title: Dabar – jūsų klausimas
     kind: do
     only: [windows, mac, chromebook]
@@ -139,6 +139,6 @@ steps:
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-    tip: Nepatogu rašyti? Laukelyje spauskite mikrofoną ir pasakykite klausimą.
+    tip: Nepatogu rašyti? Laukelyje paspauskite mikrofoną ir pasakykite klausimą.
 ---
 Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais. Ji atsako per kelias sekundes. Specialių komandų nėra.
