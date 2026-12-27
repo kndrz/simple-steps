@@ -1,0 +1,30 @@
+# Check yourself for lesson 268 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner marks the email in their own mailbox.
+check:
+  - question: The email shows a password you still use to sign in to an online shop. What do you do?
+    answers:
+      - text: Nothing; the email is a scam anyway.
+        why: The email is a scam, but the password has leaked. Change it.
+      - text: I change that password.
+        right: true
+        why: Other scammers can use a leaked password too.
+      - text: I write to the scammers that I've changed it.
+        why: Don't reply; just change the password.
+  - question: A threatening email came from your own email address. Does that prove you were hacked?
+    answers:
+      - text: Yes, so I have to pay.
+        why: No. A sender's address is easy to fake; it proves nothing.
+      - text: No; a sender's address is easy to fake.
+        right: true
+        why: Anyone can write any return address on an envelope, too. Mark the email as spam.
+      - text: I don't know, so I'll reply and ask.
+        why: Don't reply. A sender's address is easy to fake.
+  - question: A friend has already paid, and now the scammers want more. What do you advise?
+    answers:
+      - text: Pay one last time.
+        why: There's no last time; they'll ask again. Stop paying and report it to the police.
+      - text: Write back that there's no more money.
+        why: Don't reply. Don't pay, and report it to the police.
+      - text: Stop paying and report it to the police.
+        right: true
+        why: Yes. Tell the police about the money already paid too.
