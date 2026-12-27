@@ -50,7 +50,7 @@ steps:
             1. **Omletas su svogūnu ir sūriu** – apie 15 min.
             2. **Bulviniai blynai su grietine** – apie 30 min.
             3. **Bulvių apkepas su sūriu** – apie 50 min.
-  - title: Pabandykite su mūsų sąrašu
+  - title: Išsiųskite mūsų sąrašą
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -62,10 +62,10 @@ steps:
       Turiu: 4 kiaušinius, 3 bulves, svogūną, gabalą sūrio, grietinės.
     image:
       src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašo prisijungti? Užteks nemokamos paskyros.
-  - title: Pabandykite su mūsų sąrašu
+  - title: Išsiųskite mūsų sąrašą
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -77,7 +77,7 @@ steps:
       Turiu: 4 kiaušinius, 3 bulves, svogūną, gabalą sūrio, grietinės.
     image:
       src: media/shared/chatgpt/type.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
     tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir įklijuokite. Prašo prisijungti? Užteks nemokamos paskyros.
   - title: Paprašykite recepto
     kind: do

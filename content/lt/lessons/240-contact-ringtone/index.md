@@ -35,7 +35,7 @@ uses: [save-contact]
 skills: {contact-ringtone: Nustatyti žmogui atskirą skambučio melodiją}
 platforms: [android, iphone]
 short:
-  - Kontaktų sąraše atidarykite žmogų, kurį norite atpažinti iš melodijos.
+  - Kontaktų sąraše paspauskite vardą žmogaus, kurį norite atpažinti iš melodijos.
   - „Android“ telefone paspauskite tris taškus viršuje dešinėje ir pasirinkite skambėjimo toną. „Samsung“ telefone paspauskite **Redaguoti**, **Žiūrėti daugiau**, tada **Skambėjimo tonas**.
   - „iPhone“ telefone paspauskite **Redaguoti**, tada **Skambučio melodija**.
   - Pasirinkite melodiją ir išsaugokite. Kai tas žmogus skambins, ją atpažinsite iš karto.
@@ -48,7 +48,7 @@ steps:
     text: |
       Atidarykite kontaktų sąrašą programėlėje „Kontaktai“ arba „Telefonas“. Paspauskite žmogaus vardą (1), tada tris taškus viršuje dešinėje (2).
 
-      „Samsung“ telefone žmogų atidarykite programėlėje „Adresatai“ ir paspauskite „Redaguoti“, tada „Žiūrėti daugiau“.
+      „Samsung“ telefone kontaktą atidarykite programėlėje „Adresatai“ ir paspauskite „Redaguoti“, tada „Žiūrėti daugiau“.
     image:
       src: media/shared/contacts/share-open-android.svg
       alt: 'Du „Android“ telefonai. 1 – kontaktų sąraše apibrėžta pirmoji eilutė. 2 – atsidariusio kontakto viršuje dešinėje apibrėžti trys taškai.'

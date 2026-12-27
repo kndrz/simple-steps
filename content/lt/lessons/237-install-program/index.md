@@ -60,7 +60,7 @@ steps:
     text: Apačioje spustelėkite parduotuvės ženklą – krepšelį su spalvotais langeliais (1). Viršuje esančiame paieškos laukelyje (2) parašykite programos pavadinimą ir paspauskite Enter.
     image:
       src: media/shared/install-program/store-windows.svg
-      alt: 'Ekranas. 1 – apačioje juostoje apibrėžtas krepšelio ženklas. 2 – atsidariusio lango viršuje apibrėžtas paieškos laukelis.'
+      alt: 'Ekranas. 1 – apatinėje juostoje apibrėžtas krepšelio ženklas. 2 – atsidariusio lango viršuje apibrėžtas paieškos laukelis.'
     tip: Krepšelio nėra? Spustelėkite „Windows“ ženklą, parašykite „Store“ ir atidarykite „Microsoft Store“.
   - title: Patikrinkite kūrėją ir įdiekite
     kind: do
@@ -78,7 +78,7 @@ steps:
     text: Apačioje spustelėkite programą **„App Store“** – mėlyną ženklą su balta raide A (1). Viršuje kairėje esančiame paieškos laukelyje (2) parašykite programos pavadinimą ir paspauskite Enter.
     image:
       src: media/shared/install-program/store-mac.svg
-      alt: 'Ekranas. 1 – apačioje programų juostoje apibrėžtas mėlynas ženklas su raide A. 2 – atsidariusio lango viršuje kairėje apibrėžtas paieškos laukelis.'
+      alt: 'Ekranas. 1 – apatinėje programų juostoje apibrėžtas mėlynas ženklas su raide A. 2 – atsidariusio lango viršuje kairėje apibrėžtas paieškos laukelis.'
       marked: [„App Store“]
     tip: Ženklo apačioje nėra? Viršuje kairėje spustelėkite obuolį, tada „App Store“.
   - title: Patikrinkite kūrėją ir įdiekite
@@ -99,7 +99,7 @@ steps:
     text: Apačioje spustelėkite programą **„Play“ parduotuvė** – spalvotą trikampį (1). Viršuje esančiame paieškos laukelyje (2) parašykite programos pavadinimą ir paspauskite Enter.
     image:
       src: media/shared/install-program/store-chromebook.svg
-      alt: 'Ekranas. 1 – apačioje juostoje apibrėžtas spalvotas trikampis. 2 – atsidariusio lango viršuje apibrėžtas paieškos laukelis.'
+      alt: 'Ekranas. 1 – apatinėje juostoje apibrėžtas spalvotas trikampis. 2 – atsidariusio lango viršuje apibrėžtas paieškos laukelis.'
       marked: [„Play“ parduotuvė]
     tip: Trikampio apačioje nėra? Apačioje kairėje spustelėkite apskritimą – atsidarys visų programų sąrašas.
   - title: Patikrinkite kūrėją ir įdiekite
@@ -111,7 +111,7 @@ steps:
       src: media/shared/install-program/get-chromebook.svg
       alt: 'Programos puslapis parduotuvėje. 1 – po pavadinimu apibrėžtas žalias kūrėjo vardas. 2 – apibrėžtas platus žalias mygtukas.'
       marked: [Įdiegti]
-    tip: Parduotuvė prašo prisijungti? Tinka ta pati „Google“ paskyra, su kuria prisijungiate prie kompiuterio. Nieko diegti nereikia? Užteks pažiūrėti kūrėją.
+    tip: Parduotuvė prašo prisijungti? Tinka ta pati „Google“ paskyra, kurią naudojate prisijungdami prie kompiuterio. Nieko diegti nereikia? Užteks pažiūrėti kūrėją.
 ---
 Programos parduotuvėje nėra? Atsisiųskite ją tik iš gamintojo svetainės: adresą įrašykite patys arba paieškoje praleiskite eilutes su žyme **Remiama**. Atsisiųstą failą rasite, kaip rodo pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).
 

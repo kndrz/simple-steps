@@ -28,6 +28,6 @@ check:
         why: Tokia programa leistų jam valdyti jūsų kompiuterį. Padėkite ragelį.
       - text: Padedu ragelį.
         right: true
-        why: Tikras banko darbuotojas neprašys diegti programos. Neramu? Skambinkite į banką numeriu nuo kortelės.
+        why: Tikras banko darbuotojas neprašys diegti programos. Neramu? Skambinkite į banką kortelėje nurodytu numeriu.
       - text: Paklausiu, kaip programa vadinasi.
         why: Nereikia. Padėkite ragelį.
