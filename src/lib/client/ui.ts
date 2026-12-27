@@ -47,6 +47,11 @@ export function showOnly(sections: HTMLElement[], active: HTMLElement) {
   }
 }
 
+/** The page's script has drawn what it shows: its "this browser can't show this" note goes (base.css). */
+export function scriptsRan(root: ParentNode = document) {
+  for (const note of root.querySelectorAll('[data-needs-js]')) note.remove();
+}
+
 /** Message in a live region; kind decides the colour. */
 export function say(el: HTMLElement, text: string, kind: 'ok' | 'error' | 'info' = 'info') {
   el.dataset.kind = kind;

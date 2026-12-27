@@ -21,7 +21,7 @@ try:
         question: Tai Anos žinutė. Jūsų žodžiai rašomi laukelyje po ja.
       feedback:
         right: Laukelis paruoštas. Brūkšnelis rodo, kur atsiras raidės.
-        again: Laukelis – ilgas baltas laukas po žinutėmis.
+        again: Laukelis – ilgas laukas po žinutėmis, jame parašyta „Žinutė“.
         hint: Paspauskite laukelį su pilku žodžiu „Žinutė“.
     - do: type
       target: box
@@ -47,8 +47,8 @@ try:
       ask: Išsiųskite žinutę. Paspauskite apvalų mygtuką su rodykle šalia laukelio.
       feedback:
         right: Išsiųsta. Tikrame pokalbyje Ana jau matytų jūsų atsakymą.
-        again: Siuntimo mygtukas – tamsus apskritimas su rodykle šalia laukelio.
-        hint: Paspauskite tamsų apskritimą laukelio dešinėje.
+        again: Siuntimo mygtukas – apvalus, su rodykle, laukelio dešinėje.
+        hint: Paspauskite apvalų mygtuką su rodykle laukelio dešinėje.
   done:
     text: Parašėte, ištaisėte klaidą ir išsiuntėte. Toliau tą patį darysite tikruose laukeliuose.
     show: sent

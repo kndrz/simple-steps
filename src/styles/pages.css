@@ -157,6 +157,8 @@
 }
 .link-list {
   display: grid;
+  /* One column that may get narrower than its longest word: with the text twice as big a long word wraps or breaks inside its link, the page does not scroll sideways. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-1);
   margin: 0;
   padding: 0;
@@ -164,6 +166,7 @@
 }
 .link-list a {
   display: inline-block;
+  max-width: 100%;
   padding-block: 0.6rem; /* a 60px target for one line, room between two-line links */
   font-weight: 600;
 }
@@ -540,6 +543,8 @@
 }
 .stage-list {
   display: grid;
+  /* One column that may get narrower than its longest word: with the text twice as big a long word wraps or breaks inside its link, the page does not scroll sideways. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-5);
   max-width: 46rem;
   margin: var(--s-5) 0 0;
@@ -1416,6 +1421,15 @@ main[data-state="end"] .done-badge {
 .practice-rows .nav-list {
   gap: 0 var(--s-4);
   margin-inline-start: calc(-1 * var(--s-2)); /* the link's own padding: its icon lines up with the name */
+}
+/* With the text twice as big on a narrow phone "Pasitikrinkite" and its icon no longer fit one line:
+   the icon goes above the word, the page does not scroll sideways. */
+.practice-rows .nav-list li,
+.practice-rows .nav-list a {
+  max-width: 100%;
+}
+.practice-rows .nav-list a {
+  flex-wrap: wrap;
 }
 @media (max-width: 33.99em) {
   .practice-level {

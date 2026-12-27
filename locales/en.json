@@ -415,7 +415,7 @@
     "hintLabel": "Hint:",
     "done": "Practice finished.",
     "restart": "Practise again",
-    "noScript": "The practice screen needs JavaScript, which is off in this browser. The steps work without it."
+    "noScript": "This browser can't show the practice screen. The steps work without it."
   },
   "check": {
     "title": "Check yourself",
@@ -559,7 +559,7 @@
     "cancel": "No, keep it",
     "deletedDevice": "Done. Your progress on this device is deleted.",
     "deletedDeviceAccount": "You are also logged out on this device. Your progress saved with your email stays until you delete your account on the “Save my progress” page.",
-    "needsJs": "This page needs JavaScript in your browser. The lessons work without it."
+    "needsJs": "This browser can't show this page. The lessons work without it."
   },
   "save": {
     "title": "Save my progress",

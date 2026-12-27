@@ -516,6 +516,7 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
       ...(level ? [level] : []),
       'lessons/',
       'lessons/topics/',
+      ...at('practice/'),
       'who/',
       guideUrl,
       ...(learnFirst ? [learnFirst] : []),
@@ -542,7 +543,8 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
     await page.setViewportSize({ width, height: 800 });
     for (const path of paths) {
       await page.goto(path);
-      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      // Twice the site's 20px root (base.css): 250%, not 200% (that is 1.6 times).
+      await page.evaluate(() => (document.documentElement.style.fontSize = '250%'));
       // The step fits itself again to the new text size (src/scripts/fit.ts).
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
       const found = await page.evaluate((doBlock) => {

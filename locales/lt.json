@@ -80,7 +80,7 @@
     "draftNote": "Pamoka su žingsniais ir paveikslėliais dar rašoma. Svarbiausia jau pasakyta trumpojoje versijoje aukščiau.",
     "offNote": "Šioje svetainėje tai neįjungta, todėl žingsnių čia nėra.",
     "start": "Pradėti pamoką",
-    "continue": "Tęsti nuo {n}\u00a0žingsnio",
+    "continue": "Tęsti nuo {n} žingsnio",
     "startAt": "Pradėti nuo {n}\u00a0žingsnio",
     "toCheck": "Atsakyti į klausimus",
     "again": "Peržiūrėti dar kartą",
@@ -167,7 +167,7 @@
       "note": "Kopiją matote tik jūs – ši svetainė jos niekur nesiunčia."
     },
     "tabTitle": "{site} · {n}/{total} {lesson}",
-    "stepOf": "Žingsnis\u00a0{n} iš\u00a0{total}",
+    "stepOf": "Žingsnis {n} iš\u00a0{total}",
     "back": "Atgal",
     "next": "Toliau",
     "moreBelow": "Tęsinys žemiau – paslinkite žemyn",
@@ -415,7 +415,7 @@
     "hintLabel": "Užuomina:",
     "done": "Praktika baigta.",
     "restart": "Praktikuotis dar kartą",
-    "noScript": "Praktikos ekranui reikia „JavaScript“, o šioje naršyklėje jis išjungtas. Žingsniai veikia ir be jo."
+    "noScript": "Ši naršyklė negali parodyti praktikos ekrano. Žingsniai veikia ir be jo."
   },
   "check": {
     "title": "Pasitikrinkite",
@@ -559,7 +559,7 @@
     "cancel": "Ne, palikti",
     "deletedDevice": "Atlikta. Jūsų pažanga šiame įrenginyje ištrinta.",
     "deletedDeviceAccount": "Šiame įrenginyje taip pat atsijungėte. Su el. paštu išsaugota pažanga lieka, kol ištrinsite paskyrą puslapyje „Išsaugoti mano pažangą“.",
-    "needsJs": "Šiam puslapiui reikia, kad naršyklėje būtų įjungtas „JavaScript“. Pamokos veikia ir be jo."
+    "needsJs": "Ši naršyklė negali parodyti šio puslapio. Pamokos veikia ir be jo."
   },
   "save": {
     "title": "Išsaugoti mano pažangą",

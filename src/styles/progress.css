@@ -221,6 +221,7 @@
 }
 .progress-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* narrower than a long word: it wraps, nothing runs past the page */
   gap: var(--s-3);
   max-width: 42rem;
   margin: var(--s-4) 0;
@@ -321,11 +322,14 @@
 }
 .card-grid {
   display: grid;
+  /* One column that may get narrower than its longest word: with the text twice as big a long word wraps or breaks inside its link, the page does not scroll sideways. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-5);
   margin-top: var(--s-4);
 }
 .card-lessons ul {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* narrower than a long word: it wraps, nothing runs past the page */
   gap: var(--s-2);
   margin: var(--s-2) 0 0;
   padding: 0;
@@ -336,6 +340,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--s-2);
+  overflow-wrap: anywhere; /* a long title twice as big on a 320px phone breaks inside the card, not past it */
 }
 /* A box to tick by pen, like the printed lesson; done lessons come ticked. */
 .card-lessons li[data-done='true']::after {

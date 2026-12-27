@@ -736,12 +736,15 @@ test('a QR link is asked about; "No" changes nothing; unknown lessons and steps 
   await page.goto(`restore/#p=v1~00-how-to-use=1-2`);
   await page.getByRole('button', { name: t('restore.askNo') }).click();
   await expect(page.getByRole('status')).toHaveText(t('restore.askDeclined'));
+  // The key pressed is gone: the focus is on the way on, not lost to the page.
+  await expect(page.getByRole('link', { name: t('restore.toLessons') })).toBeFocused();
   expect(await deviceProgress(page)).toEqual({});
 
   // A crafted link: a lesson this site does not have and steps beyond the real ones.
   await page.goto(''); // (a fresh load: a hash change alone does not run the page again)
   await page.goto(`restore/#p=v1~00-how-to-use=1-2,400-500~99-not-here=1-500`);
   await page.getByRole('button', { name: t('restore.askYes') }).click();
+  await expect(page.getByRole('link', { name: t('restore.toLessons') })).toBeFocused();
   const stored = await deviceProgress(page);
   expect(Object.keys(stored)).toEqual(['00-how-to-use']);
   expect(stored['00-how-to-use'].seenSteps).toEqual([1, 2]);

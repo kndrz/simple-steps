@@ -267,7 +267,11 @@ test('picture: a press opens it bigger, Bigger / Smaller / Close work', async ({
   const picture = page.locator('a[data-zoom]');
   // Named by what it does, short; what the picture shows is its description.
   await expect(picture).toHaveAccessibleName(new RegExp(`^(${t('player.zoom')}|${t('player.zoomWhole')})$`));
-  await expect(picture).toHaveAccessibleDescription((await picture.locator('img').getAttribute('alt')) ?? 'no alt');
+  // What it shows is read in order too: a line before the link (NVDA reads a named link's name only), the small picture itself silent.
+  const said = page.locator(`#${await picture.getAttribute('aria-describedby')}`);
+  await expect(said).toHaveText(/\S{3,}/);
+  await expect(picture).toHaveAccessibleDescription((await said.textContent())?.trim() ?? 'no description');
+  await expect(picture.locator('img')).toHaveAttribute('alt', '');
   const small = (await picture.locator('img').boundingBox())!.width;
   await picture.click();
 

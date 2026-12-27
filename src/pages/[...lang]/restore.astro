@@ -30,7 +30,7 @@ const tasks = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, ti
 <Base lang={lang} title={t('restore.title')} description={t('restore.intro')}>
   <h1>{t('restore.title')}</h1>
   <p class="lead measure">{t('restore.intro')}</p>
-  <noscript><p class="note">{t('progress.needsJs')}</p></noscript>
+  <p class="note" data-needs-js>{t('progress.needsJs')}</p>
 
   <div class="status" role="status" aria-live="polite" data-status hidden></div>
   <section class="confirm-box confirm-box-info measure" data-ask-qr hidden aria-labelledby="ask-qr-title">
@@ -68,7 +68,7 @@ const tasks = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, ti
 <script>
   import { progressStore, syncAdapter, syncInBackground, type ProgressData } from '../../lib/progress';
   import { cardFromStore, decodeProgress, normalizeWordCode, onlyKnownLessons } from '../../lib/progress/card';
-  import { $, busy, fieldError, fmt, pageData, say } from '../../lib/client/ui';
+  import { $, busy, fieldError, fmt, pageData, say, scriptsRan } from '../../lib/client/ui';
   import { nameOf, pictureOf } from '../../scripts/learner';
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -117,12 +117,17 @@ const tasks = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, ti
     ask.hidden = true;
     if (asked) add(asked.card, asked.done);
     asked = null;
+    // The key pressed is gone: the focus goes to the way on, not to the page's top.
+    $<HTMLAnchorElement>('a', doneLink).focus();
   });
   $<HTMLButtonElement>('[data-no]', ask).addEventListener('click', () => {
     ask.hidden = true;
     asked = null;
-    if (doneLink.hidden) findKey()?.classList.remove('button-secondary');
     say(status, s.restore.askDeclined, 'info');
+    // Nothing changed, and the page still leads on: to the lessons, with the focus on that key.
+    doneLink.hidden = false;
+    findKey()?.classList.add('button-secondary');
+    $<HTMLAnchorElement>('a', doneLink).focus();
   });
 
   // QR link: /restore/#p=v4~m8~… (the fragment never reaches a server; lessons are named by number).
@@ -168,4 +173,5 @@ const tasks = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, ti
       }
     });
   }
+  scriptsRan();
 </script>

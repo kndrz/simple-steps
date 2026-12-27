@@ -59,6 +59,7 @@ export function normalize(part: string): string {
   return part
     .replace(/<script\b[\s\S]*?<\/script>/g, '')
     .replace(/<style\b[\s\S]*?<\/style>/g, '')
+    .replace(/<link\b[^>]*>/g, '') // a page fetched ahead (Player.astro): nothing a picture shows
     .replace(/<figure class="step-figure"[\s\S]*?<\/figure>/g, '<figure></figure>')
     .replace(/\sdata-astro-cid-[a-z0-9]+(="[^"]*")?/g, '')
     .replace(/\/_astro\/[^"'\s)]+/g, '/_astro/*')

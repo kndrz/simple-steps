@@ -1884,6 +1884,7 @@ main:has(> .player) {
   }
   .player-head .step-count {
     flex: none;
+    max-width: 100%; /* "Žingsnis 10 iš 11" twice as big on a 320px phone: two lines, not past the page */
     margin: 0;
   }
   .example {

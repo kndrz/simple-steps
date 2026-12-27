@@ -792,6 +792,8 @@ function setUp(root: HTMLElement) {
   });
 
   root.hidden = false;
+  // The screen is there: its "this browser can't show the practice" line goes (base.css).
+  root.parentElement?.querySelector(':scope > [data-needs-js]')?.remove();
   present(false);
   // The rows above settle after this (src/scripts/fit.ts, the fonts), the come-back card may close,
   // the phone may turn: the target finds its place again, nothing scrolled.

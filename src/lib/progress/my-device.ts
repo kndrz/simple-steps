@@ -99,6 +99,13 @@ export function notForMine(platforms: readonly string[] | undefined, mine: MyDev
   return !!platforms?.length && have.length > 0 && !platforms.some((p) => have.includes(p));
 }
 
+/** A lesson's first page as this learner opens it: on the device they said they have, when the lesson has steps for it, so no question page stands before it. */
+export function ownHref(href: string, steps: Record<string, unknown> | number | undefined, mine: MyDevices): string {
+  if (!steps || typeof steps === 'number') return href;
+  const device = remembered(mine, Object.keys(steps), browserDevice(navigator.userAgent, navigator.maxTouchPoints));
+  return device ? `${href}${device}/` : href;
+}
+
 /** The storage key (one per site, so two forks on one domain don't mix). */
 export const myDeviceKey = (siteId: string) => `${siteId}:device:v1`;
 

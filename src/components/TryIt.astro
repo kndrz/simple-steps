@@ -216,4 +216,4 @@ const data = {
   </template>
   <script type="application/json" data-try-data is:inline set:html={jsonForScript(data)} />
 </section>
-<noscript><p class="try-noscript" lang={labelLang}>{t('practice.noScript')}</p></noscript>
+<p class="try-noscript" data-needs-js lang={labelLang}>{t('practice.noScript')}</p>

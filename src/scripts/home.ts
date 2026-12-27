@@ -6,7 +6,7 @@
 import { $, must, promoteHeading } from '../lib/client/ui';
 import { myDevices, onProgressChange, progressStore } from '../lib/progress';
 import type { Variants } from '../lib/progress/devices';
-import { notForMine } from '../lib/progress/my-device';
+import { notForMine, ownHref } from '../lib/progress/my-device';
 import { begun, continueHref, lessonView, nextLessonId, underWay } from '../lib/progress/state';
 import { labelOf, nameOf, renderTiles, showPicture, wasAsked } from './learner';
 import { initLookBack } from './look-back';
@@ -94,7 +94,7 @@ if (root) {
     }
     if (next) {
       start.textContent = start.dataset.next ?? '';
-      start.href = next.url;
+      start.href = ownHref(next.url, next.variants, mine);
       hint.textContent = next.title;
       return;
     }

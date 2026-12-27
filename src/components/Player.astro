@@ -418,6 +418,7 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
         <ArrowRight class="icon icon-dir" />
       </a>
     </nav>
+    <link rel="prefetch" href={next.split('#')[0]} />
   </div>
 
   {/* "Stuck?": this step's own help first (the tip, the way between the tabs), then ask AI (never on a step whose screen holds a secret), then a person. */}
