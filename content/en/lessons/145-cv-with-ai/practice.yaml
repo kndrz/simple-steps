@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 145 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new case to
+# judge. Translating: translate the words, keep the order of the answers and right:.
+# No Try it screen: the learner writes the CV with a real AI at once (steps 2-3).
+check:
+  - question: 'AI laid out your CV. It says: “Fluent in German.” You do not speak German. What do you do?'
+    answers:
+      - text: I delete that line.
+        right: true
+        why: Yes. A CV holds only the truth. An employer may ask you something in German at the interview.
+      - text: I keep it. It sounds good.
+        why: At the interview it will turn out not to be true. Delete the line.
+      - text: I start again in another AI.
+        why: No need. Deleting one line is enough.
+  - question: 'Under your CV, AI offers: “Give me your name, phone and address. I will add them.” What do you do?'
+    answers:
+      - text: I give them. It is quicker.
+        why: Speed doesn't matter here. Add your name, phone and address yourself once the text is in a document.
+      - text: I don't. I'll add them in the document.
+        right: true
+        why: Yes. AI does not need them, and chats may be used to improve it.
+      - text: I close AI and write the whole CV by hand.
+        why: No need. The text is written already. Just don't take up the offer.
+  - question: You are writing to another job, and the ad asks for other skills. What do you do with your CV?
+    answers:
+      - text: I ask AI to add the skills the ad names.
+        why: No. Write only what you really can do. At the interview, they will ask about it.
+      - text: I ask AI to fit it to the ad.
+        right: true
+        why: Yes. Paste the ad and ask AI to bring forward what fits it, adding nothing.
+      - text: I send the same one, unchanged.
+        why: You can, but a CV fitted to the ad stands out more, and it takes a minute.

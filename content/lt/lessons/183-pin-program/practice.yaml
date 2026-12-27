@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 183 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. Be „Pabandykite“ ekrano: mokinys daro tikrame kompiuteryje.
+check:
+  - question: Prisegėte naršyklę prie apatinės juostos ir uždarėte jos langą. Kas liko juostoje?
+    answers:
+      - text: Nieko – teks ieškoti iš naujo.
+        why: Ne, prisegta piktograma lieka ir uždarius programą.
+      - text: Naršyklės piktograma.
+        right: true
+        why: Taip. Spustelėsite ją, ir naršyklė vėl atsidarys.
+      - text: Visi atidaryti puslapiai.
+        why: Ne, lieka tik programos piktograma, o ne jos puslapiai.
+  - question: Apatinėje juostoje per daug piktogramų, kai kurių nenaudojate. Ką daryti?
+    answers:
+      - text: Ištrinti tas programas iš kompiuterio.
+        why: Nebūtina. Atsegta programa lieka kompiuteryje, tik dingsta iš juostos.
+      - text: Nieko – juostos pakeisti negalima.
+        why: Galima. Nereikalingą piktogramą atsegsite tuo pačiu meniu.
+      - text: Atsegti tas, kurių nenaudojate.
+        right: true
+        why: Taip. Dešiniuoju mygtuku – ir atsegti („Mac“ – nutempti iš juostos).
+  - question: Vakar uždarėte skaičiuotuvą, o šiandien jo nerandate. Ką daryti?
+    answers:
+      - text: Rasti jį paieškoje ir prisegti.
+        right: true
+        why: Taip. Programa niekur nedingo, o prisegta bus po ranka.
+      - text: Įdiegti skaičiuotuvą iš naujo.
+        why: Nereikia – jis kompiuteryje yra. Užtenka jį rasti paieškoje.
+      - text: Laukti, kol atsiras pats.
+        why: Pats neatsiras. Raskite jį paieškoje.

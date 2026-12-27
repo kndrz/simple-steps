@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 168 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner does it on the real device.
+check:
+  - question: You just sent an invoice without the attachment. You see “Undo” at the bottom. What do you do?
+    answers:
+      - text: I press “Undo”.
+        right: true
+        why: The email goes back to drafting; add the attachment and send again.
+      - text: I wait for the bar to go.
+        why: Then the email leaves without the attachment. Press “Undo”.
+      - text: I delete the email from “Sent”.
+        why: The person still gets it. Press “Undo”.
+  - question: You sent an email with a mistake an hour ago. Will “Undo” still help?
+    answers:
+      - text: Yes, if I find it in “Sent”.
+        why: No, “Undo” works for only a few seconds.
+      - text: No; I’ll write a short fix.
+        right: true
+        why: The time has passed. A second email with the fix is the best way.
+      - text: Yes, if I call Google.
+        why: No. Google doesn’t bring back a sent email.
+  - question: You often notice too late. What can you do on a computer?
+    answers:
+      - text: Set “Undo Send” to 30.
+        right: true
+        why: You get 30 seconds instead of a few.
+      - text: Send emails only from the phone.
+        why: That changes nothing. Make the time longer in the settings.
+      - text: Turn the internet off before each send.
+        why: No need. Make the time longer in the settings.

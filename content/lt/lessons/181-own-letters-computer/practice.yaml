@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 181 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius ir savo kalbos raides, palikite atsakymų tvarką ir right:.
+check:
+  - question: Rašote laišką ir paspaudžiate 1, o atsiranda ą. Kas nutiko?
+    answers:
+      - text: Įjungta lietuvių klaviatūra.
+        right: true
+        why: Joje skaičių klavišai rašo raides. Skaičiams perjunkite klaviatūrą atgal.
+      - text: Sugedo klavišas.
+        why: Klavišas veikia, tik rašo kitos klaviatūros raidę.
+      - text: Kompiuteris užsikrėtė virusu.
+        why: Ne. Tai tik kita klaviatūra – ją perjungsite dviem klavišais.
+  - question: Lietuvių klaviatūra pridėta, bet kompiuteris vis tiek rašo be ą ir š. Ką darote?
+    answers:
+      - text: Pridedu dar vieną lietuvių klaviatūrą.
+        why: Viena jau yra – ją tik reikia įjungti.
+      - text: Iš naujo paleidžiu kompiuterį.
+        why: Nereikia. Užtenka perjungti klaviatūrą.
+      - text: Perjungiu klaviatūrą dviem klavišais.
+        right: true
+        why: Pavyzdžiui, „Windows“ klavišu ir tarpu. Įsijungs lietuvių klaviatūra.
+  - question: Reikia parašyti „Šilutė“. Kaip parašyti didžiąją Š?
+    answers:
+      - text: Paspaudžiu š du kartus.
+        why: Taip parašysite dvi mažąsias š.
+      - text: Laikau Shift ir paspaudžiu š klavišą.
+        right: true
+        why: Shift parašo didžiąją bet kurios raidės versiją.
+      - text: Parašau S – vis tiek supras.
+        why: Kartais supras, bet ne visada. Shift ir š parašys tikrą Š.

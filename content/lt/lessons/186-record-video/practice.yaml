@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 186 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys filmuoja ir siunčia tikru telefonu (2–4 žingsniai).
+check:
+  - question: Automobilis užvedamas su keistu barškesiu. Meistras nori jį išgirsti. Ką siunčiate?
+    answers:
+      - text: Variklio nuotrauką iš arti.
+        why: Nuotraukoje garso nėra, o meistrui reikia išgirsti barškesį.
+      - text: Trumpą vaizdo įrašą užvedant variklį.
+        right: true
+        why: Meistras išgirs barškesį ir pamatys, iš kur jis sklinda.
+      - text: Žinutę „Užvedant kažkas barška“.
+        why: Barškesiai būna įvairūs. Vaizdo įraše meistras išgirs pats.
+  - question: Paspaudėte apvalų mygtuką ir išgirdote spragtelėjimą. Ekranas atrodo taip. Kas nutiko?
+    image:
+      src: media/shared/video/no-timer.svg
+      alt: 'Telefono kamera, ekrane skalbimo mašina. Viršuje laikas nebėga, apvalus mygtukas baltas, mažame paveikslėlyje kampe – ta pati skalbimo mašina.'
+    answers:
+      - text: Padaryta nuotrauka, ne vaizdo įrašas.
+        right: true
+        why: Baltas mygtukas fotografuoja. Pirma pasirinkite vaizdo įrašo režimą – mygtukas taps raudonas.
+      - text: Įrašas jau vyksta, viskas gerai.
+        why: Kai įrašoma, viršuje bėga laikas, o mygtuke – kvadratas. Čia jų nėra.
+      - text: Telefone baigėsi vieta vaizdo įrašui.
+        why: Tada telefonas apie tai praneštų. Spragtelėjimas reiškia, kad padaryta nuotrauka.
+  - question: Skalbimo mašina keistai ūžia, kai gręžia skalbinius. Kiek laiko filmuojate meistrui?
+    answers:
+      - text: Visą skalbimą, maždaug valandą.
+        why: Toks įrašas ilgai siunčiamas, ir niekas jo neperžiūrės. Užtenka 20–30 sekundžių.
+      - text: 20–30 sekundžių, kol girdėti ūžimas.
+        right: true
+        why: Meistras išgirs garsą, o trumpą įrašą greitai nusiųsite.
+      - text: Dvi sekundes, kad būtų trumpiau.
+        why: Per dvi sekundes ūžimas gali ir nepasigirsti. Filmuokite, kol jį girdite.

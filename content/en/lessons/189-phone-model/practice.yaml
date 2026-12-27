@@ -1,0 +1,33 @@
+# Check yourself for lesson 189 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:.
+check:
+  - question: "You bought a case, but it doesn't fit: the phone's cameras don't fit its opening, as in the picture. What most likely happened?"
+    image:
+      src: media/shared/phonemodel/case-wrong.svg
+      alt: 'Left, the back of a phone with a big square camera block and three cameras. Right, an empty case with a narrow opening for the cameras.'
+    answers:
+      - text: The case was bought by the brand, not by the model.
+        right: true
+        why: Phones of one brand differ in size and cameras. Buy by the whole model name.
+      - text: The case was damaged at the factory.
+        why: That's rare. Most often the case is simply made for another model.
+      - text: The phone is too old for this case.
+        why: Age doesn't matter. What matters is that the case is made for your model.
+  - question: Your iPhone's settings say “iPhone 13 Pro”. Which case do you ask for in the shop?
+    answers:
+      - text: An “iPhone 13” case. “Pro” doesn't matter.
+        why: It does. The iPhone 13 Pro has three cameras on the back and the iPhone 13 has two, so the openings differ.
+      - text: An “iPhone 13 Pro” case.
+        right: true
+        why: The whole name, with “Pro”. Then the case fits.
+      - text: Any iPhone case.
+        why: There are many iPhone models, and their sizes and cameras differ.
+  - question: Your phone is a “Galaxy A16”. You're looking for a charger online. What do you type in the search?
+    answers:
+      - text: “charger for phone”
+        why: You'll find thousands of chargers and won't know which one fits.
+      - text: “Galaxy A16 charger”
+        right: true
+        why: With the model, the search shows chargers that fit your phone.
+      - text: “cheap charger”
+        why: A cheap one may not fit. Add the model name.

@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 153 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys slaptažodį randa tikrame telefone.
+check:
+  - question: Naujas kompiuteris klausia el. pašto slaptažodžio, o telefone jis įrašomas pats. Ką darote?
+    answers:
+      - text: Randu jį telefone.
+        right: true
+        why: Telefonas jį išsaugojo – pažiūrėkite ir įrašykite kompiuteryje.
+      - text: Kuriu naują paskyrą, nes senos nebeatkursiu.
+        why: Nereikia naujos paskyros. Slaptažodis yra telefone.
+      - text: Spėlioju, kol kompiuteris užsirakins.
+        why: Taip galite užrakinti paskyrą. Pažiūrėkite telefone.
+  - question: Skambina „banko darbuotojas“ ir prašo perskaityti banko slaptažodį iš telefono. Ką darote?
+    answers:
+      - text: Perskaitau – jis iš banko.
+        why: Tikras bankas slaptažodžio niekada neklausia. Tai sukčiai.
+      - text: Perskaitau tik pirmą pusę, dėl saugumo.
+        why: Ir pusė padeda sukčiams. Nieko nesakykite.
+      - text: Padedu ragelį.
+        right: true
+        why: Tai sukčiai. Jei neramu, paskambinkite bankui patys.
+  - question: Telefonas prašo atrakinti prieš parodydamas slaptažodį. Kodėl?
+    answers:
+      - text: Kad jų nepamatytų kitas.
+        right: true
+        why: Atrakinti galite tik jūs, todėl ir slaptažodžius matote tik jūs.
+      - text: Nes slaptažodis pasibaigė.
+        why: Ne. Telefonas tik tikrina, kad tai jūs.
+      - text: Nes telefonas sugedo.
+        why: Ne. Tai įprasta apsauga.

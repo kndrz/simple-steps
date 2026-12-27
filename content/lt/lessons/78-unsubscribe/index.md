@@ -1,0 +1,90 @@
+---
+# Paslaugų pamoka: nereikalingų laiškų (naujienlaiškių) atsisakymas ir šlamšto žymėjimas. Ne mokinio tekstas.
+# Kodėl ši pamoka: parduotuvių naujienlaiškiai užgožia tikrus laiškus; o nepažįstamų laiškų nuorodos gali būti spąstai.
+# Faktai (2026-12-25): „Gmail“ – „If you get frequent promotional emails and newsletters in Gmail, you can unsubscribe
+# from them“ (https://support.google.com/mail/answer/15433283); kompiuteryje „More“ › „Manage subscriptions“, šalia
+# siuntėjo „Unsubscribe“ (https://support.google.com/mail/answer/15621070). Šlamšto žymėjimas – „Report spam“.
+# Programėlės ekranai nubraižyti bendrai, ne pagal vieną pašto programą, todėl unverified:.
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/mail/unsub-*.svg).
+id: 78-unsubscribe
+status: published
+order: 306
+group: safe
+reviewed: 2026-12-25
+unverified: "Žodžiai sutikrinti su „Gmail“ ir „Outlook“ pagalba lietuviškai (2026-12-26); pašto programų ekranai nubraižyti bendrai, tikrame ekrane niekas nematė"
+title: Atsikratykite nereikalingų laiškų
+summary: Pašte – vien reklamos? Atsisakykite parduotuvių laiškų vienu paspaudimu, o įtartinus pažymėkite kaip šlamštą.
+minutes: 4
+recipe: how-to
+level: everyday
+teaches: [unsubscribe]
+skills: {unsubscribe: Atsisakyti nereikalingų laiškų}
+uses: [email-address]
+platforms: [android, iphone, windows, mac, chromebook]
+short:
+  - Pažįstamos parduotuvės laiškas? Viršuje prie siuntėjo paspauskite „Atšaukti prenumeratą“.
+  - Nepažįstamas siuntėjas? Nieko laiške nespauskite – pažymėkite jį kaip šlamštą.
+  - Visas prenumeratas rasite vienoje vietoje, „Tvarkyti prenumeratas“, ir atsisakysite iš eilės.
+
+steps:
+  - title: Atsisakykite parduotuvės laiškų
+    kind: do
+    only: [android, iphone]
+    away: true
+    sensitive: true
+    text: Atidarykite pažįstamos parduotuvės laišką. Viršuje, šalia siuntėjo, paspauskite „Atšaukti prenumeratą“ (1). Langelyje patvirtinkite (2).
+    image:
+      src: media/shared/mail/unsub-link.svg
+      alt: 'Du telefonai su laišku. 1 – šalia siuntėjo vardo apibrėžta nuoroda. 2 – atsidariusiame langelyje apibrėžtas mygtukas.'
+    tip: Kitose programose – „Atsisakyti prenumeratos“, dažnai laiško apačioje. Svetainė prašo slaptažodžio ar kortelės? Uždarykite – jų nereikia.
+  - title: Atsisakykite parduotuvės laiškų
+    kind: do
+    only: [windows, mac, chromebook]
+    away: true
+    sensitive: true
+    text: Atidarykite pažįstamos parduotuvės laišką. Viršuje, šalia siuntėjo, paspauskite „Atšaukti prenumeratą“ (1). Langelyje patvirtinkite (2).
+    image:
+      src: media/shared/mail/unsub-link-computer.svg
+      alt: 'Kompiuterio ekranas su laišku. 1 – šalia siuntėjo vardo apibrėžta nuoroda. 2 – langelyje dešinėje apibrėžtas mygtukas.'
+    tip: Kitose programose – „Atsisakyti prenumeratos“, dažnai laiško apačioje. Svetainė prašo slaptažodžio ar kortelės? Uždarykite – jų nereikia.
+  - title: Nepažįstamas siuntėjas – į šlamštą
+    kind: do
+    only: [android, iphone]
+    away: true
+    sensitive: true
+    text: Laiškas iš nežinomo siuntėjo ar įtartinas? Laiške nieko nespauskite. Viršuje paspauskite tris taškus (1), tada „Pranešti apie šlamštą“ (2).
+    image:
+      src: media/shared/mail/unsub-spam.svg
+      alt: 'Du telefonai su laišku nuo pilko siuntėjo. 1 – dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė.'
+    tip: Nuorodos „Atšaukti prenumeratą“ tokiame laiške nespauskite – sukčiai sužinotų, kad adresas tikras.
+  - title: Nepažįstamas siuntėjas – į šlamštą
+    kind: do
+    only: [windows, mac, chromebook]
+    away: true
+    sensitive: true
+    text: Laiškas iš nežinomo siuntėjo ar įtartinas? Laiške nieko nespauskite. Virš laiško paspauskite ženklą su šauktuku (1) – „Pranešti apie šlamštą“.
+    image:
+      src: media/shared/mail/unsub-spam-computer.svg
+      alt: 'Kompiuterio ekranas su laišku nuo pilko siuntėjo. 1 – mygtukų eilėje virš laiško apibrėžtas ženklas su šauktuku.'
+    tip: Nuorodos „Atšaukti prenumeratą“ tokiame laiške nespauskite – sukčiai sužinotų, kad adresas tikras.
+  - title: Visos prenumeratos vienoje vietoje
+    kind: do
+    only: [android, iphone]
+    away: true
+    text: Pašto programėlėje viršuje kairėje paspauskite tris brūkšnius, tada „Tvarkyti prenumeratas“ (1). Šalia nereikalingo siuntėjo paspauskite mygtuką dešinėje (2).
+    image:
+      src: media/shared/mail/unsub-manage-phone.svg
+      alt: 'Du telefonai. 1 – atsidariusiame meniu apibrėžta eilutė. 2 – siuntėjų sąraše apibrėžtas pirmasis mygtukas dešinėje.'
+    tip: Ne „Gmail“? Šios eilutės gali nebūti – atsisakykite kiekvieno laiško atskirai.
+  - title: Visos prenumeratos vienoje vietoje
+    kind: do
+    only: [windows, mac, chromebook]
+    away: true
+    text: Atidarykite paštą. Kairėje paspauskite „Tvarkyti prenumeratas“ (1). Šalia kiekvieno nereikalingo siuntėjo paspauskite mygtuką dešinėje (2).
+    image:
+      src: media/shared/mail/unsub-manage.svg
+      alt: 'Kompiuterio ekranas su siuntėjų sąrašu. 1 – kairėje apibrėžta pažymėta eilutė. 2 – dešinėje apibrėžtas pirmasis mygtukas šalia siuntėjo.'
+    tip: Eilutės nematote? Kairėje paspauskite „Daugiau“.
+
+---
+Laiškai liaujasi ne iškart – kartais per kelias dienas.

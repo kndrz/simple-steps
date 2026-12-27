@@ -1,0 +1,30 @@
+# Check yourself for lesson 174 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: At the hospital you joined the Wi-Fi, but sites don't open. Why?
+    answers:
+      - text: You haven't accepted the network's rules yet.
+        right: true
+        why: A page opens; tick the box and press the button.
+      - text: The phone is broken.
+        why: No. The network is waiting for you to accept its rules.
+      - text: The hospital bans the internet for every visitor.
+        why: No. The network is waiting for you to accept its rules.
+  - question: A café's Wi-Fi page asks for your card number. What do you do?
+    answers:
+      - text: I type it in; the café is real, so why not.
+        why: A free network needs no card.
+      - text: I close the page and ask the staff.
+        right: true
+        why: They'll tell you which network is real.
+      - text: I type only the number, not the code.
+        why: Type nothing. No card is needed here.
+  - question: The list shows “Cafe_Guests” and “Cafe-Free”. Which do you choose?
+    answers:
+      - text: The one the staff named.
+        right: true
+        why: Anyone can set up a network with a similar name.
+      - text: The one with the stronger signal.
+        why: The signal says nothing. Ask the staff.
+      - text: Either; they're the same, both are called café.
+        why: No. Ask the staff.
