@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 235 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra ir pamoka neprašo skaitytuvo įjungti: praktika – šie klausimai.
+check:
+  - question: Palietėte programėlę „Telefonas“. Telefonas ištarė jos pavadinimą, aplink piktogramą atsirado rėmelis, bet programėlė neatsidarė. Ką darote?
+    image:
+      src: media/shared/screenreader/frame.svg
+      alt: Telefonas, šalia jo – garso bangos. Ekrano apačioje mėlyna programėlė su telefono rageliu apvesta rėmeliu.
+    answers:
+      - text: Spaudžiu piktogramą stipriau ir ilgiau.
+        why: Jėga nepadės. Įjungtas ekrano skaitytuvas – vienas palietimas tik pažymi.
+      - text: Greitai paspaudžiu du kartus.
+        right: true
+        why: Kol skaitytuvas įjungtas, programėlę atidaro du greiti paspaudimai.
+      - text: Išjungiu telefoną ir vėl įjungiu.
+        why: Vėl įjungtas telefonas kalbės toliau. Skaitytuvas pats neišsijungia.
+  - question: Kaimynės „Android“ telefonas ėmė kalbėti. Ji 3 sekundes laikė nuspaudusi abu garsumo mygtukus, bet niekas nepasikeitė. Ką jai patarsite?
+    answers:
+      - text: Laikyti mygtukus ilgiau, bent minutę.
+        why: Jei per 3 sekundes nepavyko, spartusis klavišas išjungtas. Ilgiau laikyti neverta.
+      - text: Išjungti skaitytuvą nustatymuose.
+        right: true
+        why: Nustatymai veikia visada. Ten viską reikia paliesti vieną kartą, tada greitai paspausti du kartus.
+      - text: Nešti telefoną į taisyklą.
+        why: Telefonas nesugedo. Skaitytuvas išjungiamas nustatymuose per minutę.
+  - question: Svečiuojatės pas tetą, ir jos „iPhone“ ima kalbėti. Garsumo mygtukai nepadėjo. Ką bandote toliau?
+    answers:
+      - text: Tris kartus greitai paspaudžiu šoninį mygtuką.
+        right: true
+        why: „iPhone“ telefone greitasis būdas – trys šoninio mygtuko paspaudimai. Nepavyks – išjungsite nustatymuose.
+      - text: Laikau garsumo mygtukus ilgiau.
+        why: Garsumo mygtukai skaitytuvą išjungia „Android“ telefone, ne „iPhone“.
+      - text: Ištrinu kelias programėles.
+        why: Programėlės čia niekuo dėtos. Įsijungė ekrano skaitytuvas, ir jį reikia išjungti.

@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 233 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys kontaktus sujungia savo telefone (2–4 žingsniai).
+check:
+  - question: Kontaktuose „Rasa“ įrašyta du kartus. Viename kontakte – senasis jos numeris, kitame – naujasis. Ką darote?
+    image:
+      src: media/shared/mergecontact/dupes.svg
+      alt: 'Telefonas su kontaktų sąrašu. Dvi eilutės iš eilės – tuo pačiu vardu, po jomis skirtingi numeriai: +000 600 11111 ir +000 600 22222.'
+    answers:
+      - text: Ištrinu vieną iš jų.
+        why: Galite ištrinti kaip tik tą, kuriame naujasis numeris. Sujungus lieka abu.
+      - text: Sujungiu abu į vieną kontaktą.
+        right: true
+        why: Liks vienas vardas su abiem numeriais. Nebeveikiantį numerį vėliau galėsite ištrinti.
+      - text: Palieku, kaip yra.
+        why: Tada kaskart teks spėlioti, kuriuo numeriu skambinti.
+  - question: Santechniką išsaugojote du kartus. Kartą – kaip „Santechnikas“ su senuoju numeriu, kartą – kaip „Jonas Petraitis“ su naujuoju. Ar telefonas pasiūlys juos sujungti?
+    answers:
+      - text: Taip, telefonas supras, kad tai tas pats žmogus.
+        why: Telefonas lygina tik tai, kas įrašyta. Vardai ir numeriai skiriasi – jam tai du žmonės.
+      - text: Ne, nes ir vardai, ir numeriai skiriasi.
+        right: true
+        why: Telefonas siūlo sujungti tik sutampančius kontaktus. Antrą numerį įrašykite į vieną kontaktą patys, o kitą kontaktą ištrinkite.
+      - text: Taip, jei telefoną išjungsiu ir vėl įjungsiu.
+        why: Tai nieko nepakeis. Telefonas lygina tik tai, kas įrašyta kontaktuose.
+  - question: Telefonas siūlo sujungti du kontaktus „Jonas“. Vienas iš jų – jūsų brolis, kitas – kaimynas. Ką darote?
+    answers:
+      - text: Sujungiu visus pasiūlytus – telefonas žino geriau.
+        why: Telefonas mato tik du vienodus vardus. Brolio ir kaimyno numeriai atsidurtų viename kontakte.
+      - text: Peržiūriu sąrašą ir šios poros nejungiu.
+        right: true
+        why: Du žmonės tuo pačiu vardu – ne kopija. Kitas poras sujunkite po vieną, o prie vieno Jono prirašykite pavardę.
+      - text: Ištrinu abu kontaktus „Jonas“.
+        why: Prarastumėte abu numerius. Užtenka šios poros nesujungti.
