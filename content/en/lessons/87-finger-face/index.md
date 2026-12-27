@@ -22,7 +22,7 @@
 # blue button and a face in a circle of short strokes; a dark iPhone and a lock screen with the bar at the bottom.
 id: 87-finger-face
 status: published
-translatedFrom: {lang: lt, source: "9b4edbf39a83", practice: "c8005034769e"}
+translatedFrom: {lang: lt, source: "f54208b00699", practice: "92c9fdcb7c8c"}
 order: 315
 group: device
 reviewed: 2026-12-25

@@ -15,7 +15,7 @@ status: published
 order: 333
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "4d40401a4064", practice: "eead8b484bca"}
+translatedFrom: {lang: lt, source: "63407964d88e", practice: "b541b985aa95"}
 title: Go back to another open app
 summary: Opened your messages and the lesson's gone? It isn't closed. Find it in the list of open apps and get back with one press.
 minutes: 3

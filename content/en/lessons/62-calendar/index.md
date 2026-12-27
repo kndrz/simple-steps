@@ -18,7 +18,7 @@ status: published
 order: 113
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "09b3f200b15d", practice: "c3237b186a24"}
+translatedFrom: {lang: lt, source: "ecbc13e7fcfa", practice: "2b07666d36ae"}
 title: Put an appointment in your phone's calendar
 summary: A doctor's appointment, or a tradesperson coming round? Put it in the calendar, and the phone reminds you in good time.
 minutes: 4

@@ -15,7 +15,7 @@
 # words, every text is a bar.
 id: 85-hotspot
 status: published
-translatedFrom: {lang: lt, source: "616af379beab", practice: "87df4e0c46bd"}
+translatedFrom: {lang: lt, source: "d592fa99e42c", practice: "7ac68b26bbd2"}
 order: 313
 group: device
 reviewed: 2026-12-25

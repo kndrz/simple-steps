@@ -12,7 +12,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/translate/translate-*.svg).
 id: 79-translate-talk
 status: published
-translatedFrom: {lang: lt, source: "8a8b6758714b", practice: "9ca33e1539b7"}
+translatedFrom: {lang: lt, source: "9e59a7792cc3", practice: "57f7a6b8d8c1"}
 order: 307
 group: talk
 reviewed: 2026-12-25
