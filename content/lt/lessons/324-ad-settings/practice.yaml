@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 324 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Išjungėte suasmenintus skelbimus. Kas pasikeis?
+    answers:
+      - text: Reklamų visai neliks nei telefone, nei kompiuteryje.
+        why: Reklamų liks. Jos tik nebebus parenkamos pagal jūsų paieškas.
+      - text: Reklamos nebebus parenkamos pagal jūsų paieškas.
+        right: true
+        why: Teisingai. Jos bus parenkamos pagal bendrus dalykus, pavyzdžiui, paros laiką.
+      - text: Telefonas ims veikti greičiau ir taupys bateriją.
+        why: Šis nustatymas telefono greičio nekeičia.
+  - question: Vakar ieškojote dviračio, o šiandien visur matote dviračių reklamas. Kodėl?
+    answers:
+      - text: „Google“ parenka reklamas pagal jūsų paieškas.
+        right: true
+        why: Teisingai. Tai galima išjungti puslapyje „Mano skelbimų centras“.
+      - text: Kažkas įsilaužė į telefoną.
+        why: Greičiausiai ne. Taip veikia suasmeninti skelbimai.
+      - text: Dviračių parduotuvė gavo jūsų telefono numerį.
+        why: Ne. Reklamos parenkamos pagal jūsų paieškas, o ne pagal numerį.
+  - question: Persigalvojote ir norite, kad reklamos vėl būtų pagal jūsų pomėgius. Ką darote?
+    answers:
+      - text: Kuriu naują „Google“ paskyrą.
+        why: To nereikia. Užtenka vėl įjungti jungiklį.
+      - text: Nieko – išjungto nustatymo grąžinti negalima.
+        why: Galima. Tą patį jungiklį bet kada galite vėl įjungti.
+      - text: Vėl įjungiu jungiklį „Suasmeninti skelbimai“.
+        right: true
+        why: Teisingai. Jį galite įjungti ar išjungti bet kada.

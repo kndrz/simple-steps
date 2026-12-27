@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 324 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You've turned off personalised ads. What changes?
+    answers:
+      - text: No more ads at all, on the phone or the computer.
+        why: You'll still see ads. They just won't be chosen by your searches.
+      - text: Ads are no longer chosen by your searches.
+        right: true
+        why: Right. They're chosen by general things, such as the time of day.
+      - text: The phone gets faster and saves battery.
+        why: This setting doesn't change how fast the phone is.
+  - question: Yesterday you searched for a bike, and today you see bike ads everywhere. Why?
+    answers:
+      - text: Google chooses ads by your searches.
+        right: true
+        why: Right. You can turn it off on the My Ad Center page.
+      - text: Someone has broken into your phone.
+        why: Most likely not. That's how personalised ads work.
+      - text: The bike shop got hold of your phone number.
+        why: No. Ads are chosen by your searches, not by your number.
+  - question: You've changed your mind and want ads to match your interests again. What do you do?
+    answers:
+      - text: I make a new Google account.
+        why: No need. Turning the switch back on is enough.
+      - text: Nothing; a setting that's off can't be turned back on.
+        why: It can. You can turn the same switch back on at any time.
+      - text: I turn the “Personalised ads” switch back on.
+        right: true
+        why: Right. You can turn it on or off at any time.
