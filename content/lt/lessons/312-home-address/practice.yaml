@@ -16,7 +16,7 @@ check:
         why: Ne. Namų adresą matote tik jūs.
       - text: Tik jūs.
         right: true
-        why: Teisingai. Taip rašo „Google“ pagalba.
+        why: Teisingai. Taip rašoma „Google“ pagalboje.
       - text: Visi, kurie ieško jūsų vardo.
         why: Ne. Jo nemato niekas, išskyrus jus.
   - question: Persikraustėte. Kaip pakeisti namų adresą?

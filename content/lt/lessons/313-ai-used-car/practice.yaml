@@ -16,7 +16,7 @@ check:
         why: Jų DI nereikia. Užtenka automobilio duomenų.
       - text: Metus, ridą, kurą ir kainą iš skelbimo.
         right: true
-        why: Teisingai. Iš jų DI pasiūlys klausimus.
+        why: Teisingai. Pagal juos DI pasiūlys klausimus.
       - text: Savo banko sąskaitos numerį.
         why: Jo DI nereikia – užtenka automobilio duomenų.
   - question: DI vartoja žodį, kurio nesuprantate. Ką darote?
@@ -26,5 +26,5 @@ check:
         why: Teisingai. DI paaiškins kitais žodžiais.
       - text: Praleidžiu – gal nesvarbu.
         why: Gali būti svarbu. Paprašykite paaiškinti.
-      - text: Užveriu pokalbį.
+      - text: Uždarau pokalbį.
         why: Nebūtina. Paprašykite paaiškinti paprastai.

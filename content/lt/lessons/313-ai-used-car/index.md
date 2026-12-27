@@ -37,7 +37,7 @@ steps:
         - me: Perku naudotą automobilį iš skelbimo – 2014 m., 210 000 km, dyzelinis, 4500 €. Ko paklausti pardavėjo telefonu?
         - ai: |
             - Ar yra serviso knygelė ar remonto sąskaitos?
-            - Kada keistas paskirstymo diržas ir alyva?
+            - Kada buvo keisti paskirstymo diržas ir alyva?
             - Ar automobilis buvo daužtas?
             - Ar galiu jį nuvežti patikrinti į servisą?
   - title: Išbandykite mūsų pavyzdį
@@ -47,7 +47,7 @@ steps:
     text: |
       „ChatGPT“ pasiūlys klausimus pagal pavyzdinį skelbimą.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
-    prompt: 'Perku naudotą automobilį iš skelbimo: 2014 m., 210 000 km, dyzelinis, kaina 4500 €. Kokius klausimus užduoti pardavėjui telefonu, prieš važiuojant apžiūrėti? Ir ką patikrinti apžiūrint? Rašyk trumpai, du sąrašai.'
+    prompt: 'Perku naudotą automobilį iš skelbimo: 2014 m., 210 000 km, dyzelinis, kaina 4500 €. Kokius klausimus užduoti pardavėjui telefonu, prieš važiuojant apžiūrėti? Ir ką patikrinti apžiūrint? Rašyk trumpai, dviem sąrašais.'
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -60,7 +60,7 @@ steps:
     text: |
       „ChatGPT“ pasiūlys klausimus pagal pavyzdinį skelbimą.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
-    prompt: 'Perku naudotą automobilį iš skelbimo: 2014 m., 210 000 km, dyzelinis, kaina 4500 €. Kokius klausimus užduoti pardavėjui telefonu, prieš važiuojant apžiūrėti? Ir ką patikrinti apžiūrint? Rašyk trumpai, du sąrašai.'
+    prompt: 'Perku naudotą automobilį iš skelbimo: 2014 m., 210 000 km, dyzelinis, kaina 4500 €. Kokius klausimus užduoti pardavėjui telefonu, prieš važiuojant apžiūrėti? Ir ką patikrinti apžiūrint? Rašyk trumpai, dviem sąrašais.'
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
@@ -90,7 +90,7 @@ steps:
     text: |
       Po prašymu parašykite automobilio duomenis iš skelbimo: metus, ridą, kurą ir kainą.
     there: Ten įklijuokite prašymą, po juo parašykite duomenis ir paspauskite rodyklę.
-    prompt: 'Perku naudotą automobilį. Kokius klausimus užduoti pardavėjui telefonu ir ką patikrinti apžiūrint? Rašyk trumpai, du sąrašai, be įžangos. Duomenys iš skelbimo:'
+    prompt: 'Perku naudotą automobilį. Kokius klausimus užduoti pardavėjui telefonu ir ką patikrinti apžiūrint? Rašyk trumpai, dviem sąrašais, be įžangos. Duomenys iš skelbimo:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
@@ -102,7 +102,7 @@ steps:
     text: |
       Po prašymu parašykite automobilio duomenis iš skelbimo: metus, ridą, kurą ir kainą.
     there: Ten įklijuokite prašymą, po juo parašykite duomenis ir paspauskite Enter.
-    prompt: 'Perku naudotą automobilį. Kokius klausimus užduoti pardavėjui telefonu ir ką patikrinti apžiūrint? Rašyk trumpai, du sąrašai, be įžangos. Duomenys iš skelbimo:'
+    prompt: 'Perku naudotą automobilį. Kokius klausimus užduoti pardavėjui telefonu ir ką patikrinti apžiūrint? Rašyk trumpai, dviem sąrašais, be įžangos. Duomenys iš skelbimo:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'

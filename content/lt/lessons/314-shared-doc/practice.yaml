@@ -10,7 +10,7 @@ check:
         why: Teisingai. Visi rašys tame pačiame dokumente.
       - text: Atspausdinu ir nešioju po butus.
         why: Galima, bet ilgai. Bendrintą dokumentą visi pildo iš namų.
-  - question: Klientas turi perskaityti pasiūlymą ir parašyti pastabų, bet ne keisti teksto. Ką pasirenkate?
+  - question: Klientas turi perskaityti pasiūlymą ir parašyti pastabų, bet teksto keisti neturi. Ką pasirenkate?
     answers:
       - text: Kad galėtų redaguoti.
         why: Tada jis galėtų pakeisti jūsų tekstą.

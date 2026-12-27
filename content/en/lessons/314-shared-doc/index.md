@@ -13,7 +13,7 @@ status: published
 order: 583
 group: work
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "2ceb40959eed", practice: "5014584b9968"}
+translatedFrom: {lang: lt, source: "3cf277b6bae3", practice: "6bb7353d2827"}
 unverified: "“Share” comes from Google's help; nobody has seen the sharing window's words on a real screen"
 title: 'Write together: share a Google Doc'
 summary: Sending a plan, a list or a quote back and forth by email and losing track of versions? Share one document, and everyone writes in the same one.

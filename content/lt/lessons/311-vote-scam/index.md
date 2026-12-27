@@ -17,19 +17,19 @@ group: safe
 reviewed: 2026-12-27
 unverified: "„Susieti įrenginiai“ – iš „WhatsApp“ svetainės lietuviškai, o „Atsijungti“ tikrame telefone niekas nematė"
 title: Prašoma balsuoti konkurse? Taip vagiamos „WhatsApp“ paskyros
-summary: Draugo vardu prašoma balsuoti už vaiką, o puslapis prašo kodo? Taip sukčiai perima „WhatsApp“. Balsuojant kodų niekada nereikia.
+summary: Draugo vardu prašoma balsuoti už vaiką, o puslapyje – kodo? Taip sukčiai perima „WhatsApp“. Balsuojant kodų niekada nereikia.
 minutes: 3
 recipe: stay-safe
 level: everyday
 teaches: [vote-scam]
 uses: [spot-scam]
-skills: {vote-scam: 'Atpažinti prašymą balsuoti, kuris perima paskyrą'}
+skills: {vote-scam: 'Atpažinti prašymą balsuoti, kuriuo perimama paskyra'}
 platforms: [android, iphone]
 short:
-  - Draugas prašo balsuoti, o puslapis prašo kodo ar susieti įrenginį? Tai apgaulė.
+  - Draugas prašo balsuoti, o puslapyje prašoma kodo ar susieti įrenginį? Tai apgaulė.
   - Balsuojant nereikia nei kodų, nei QR kodų, nei prisijungimo.
   - Paskambinkite draugui ir paklauskite, ar jis tikrai rašė.
-  - Jau įvedėte kodą? „WhatsApp“ skiltyje **Susieti įrenginiai** atjunkite nepažįstamus įrenginius.
+  - Jau įrašėte kodą? „WhatsApp“ skiltyje **Susieti įrenginiai** atjunkite nepažįstamus įrenginius.
 steps:
   - title: Draugės prašymas
     kind: read
@@ -42,12 +42,12 @@ steps:
   - title: Ką darote?
     kind: read
     text: |
-      Atsidaro balsavimo puslapis. Kad balsas būtų įskaitytas, prašoma įvesti kodą „WhatsApp“ programėlėje.
+      Atsidaro balsavimo puslapis. Kad balsas būtų įskaitytas, prašoma įrašyti kodą „WhatsApp“ programėlėje.
     compare:
-      - text: Įvesti kodą – juk prašo draugė
+      - text: Įrašyti kodą – juk prašo draugė
         why: Šis kodas susieja sukčių įrenginį su jūsų „WhatsApp“. Jie skaitys pokalbius ir rašys jūsų vardu.
         good: false
-      - text: Užverti puslapį ir paskambinti draugei
+      - text: Uždaryti puslapį ir paskambinti draugei
         why: Tinka. Balsuojant kodų niekada nereikia.
         good: true
   - title: Paskambinkite draugei
@@ -77,6 +77,6 @@ steps:
       alt: 'Du telefonai. Kairėje – nustatymai, 1 – apibrėžta eilutė su kompiuterio ženklu. Dešinėje – įrenginių sąrašas, 2 – apibrėžtas pirmas įrenginys. 3 – apačioje apibrėžtas raudonas mygtukas.'
       marked: [Susieti įrenginiai, Atsijungti]
 ---
-Tikras balsavimas neprašo nei kodo iš žinutės, nei QR kodo, nei susieti įrenginio. Jei puslapis prašo, užverkite jį.
+Tikram balsavimui nereikia nei kodo iš žinutės, nei QR kodo, nei susieti įrenginio. Jei puslapyje to prašoma, uždarykite jį.
 
 PIN kodas apsaugo paskyrą, net jei kas nors sužino kodą iš SMS žinutės. Kaip jį įjungti, rodo pamoka [„Užrakinkite „WhatsApp“ PIN kodu, kad jo niekas neperimtų“](lesson:259-whatsapp-pin). Paskyra jau perimta? Perspėkite draugus kitu būdu – paskambinkite ar parašykite SMS žinutę.

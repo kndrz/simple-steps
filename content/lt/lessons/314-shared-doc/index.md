@@ -64,6 +64,6 @@ steps:
       alt: 'Dokumentas patamsėjęs, virš jo – langas. 1 – apibrėžtas laukelis su adresu. 2 – dešinėje apibrėžtas sąrašas su rodykle. 3 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
     tip: Žmogus gaus laišką su nuoroda į dokumentą.
 ---
-Kai kitas žmogus rašys, viršuje matysite jo nuotrauką ar pirmąją raidę. Pakeitimai išsisaugo patys – išsaugoti nieko nereikia.
+Kai kitas žmogus rašys, viršuje matysite jo nuotrauką ar vardo pirmąją raidę. Pakeitimai išsisaugo patys – išsaugoti nieko nereikia.
 
 Asmens kodo, slaptažodžių ar banko duomenų į bendrą dokumentą nerašykite – jį mato visi, su kuriais bendrinate. Kaip parašyti ir išsaugoti dokumentą savo kompiuteryje, rodo pamoka [„Parašykite laišką kompiuteriu ir išsaugokite“](lesson:151-write-letter).

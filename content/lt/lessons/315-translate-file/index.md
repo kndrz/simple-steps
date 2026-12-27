@@ -23,7 +23,7 @@ recipe: how-to
 level: confident
 teaches: [translate-file]
 uses: [find-download]
-skills: {translate-file: Išversti visą dokumentą kita kalba}
+skills: {translate-file: 'Išversti visą dokumentą, parašytą kita kalba'}
 platforms: [windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti translate.google.com** ir viršuje spustelėkite **Dokumentai**.
@@ -36,7 +36,7 @@ steps:
     text: Darbdavys užsienyje atsiuntė sutartį – keliolika puslapių anglų kalba, PDF faile. Kaip ją perskaityti lietuviškai?
     compare:
       - text: Kopijuoti tekstą dalimis į vertėją
-        why: Galima, bet ilgai, o lentelės ir skyriai pasimaišo.
+        why: Galima, bet ilgai, o lentelės ir skyriai susimaišo.
         good: false
       - text: Išversti visą failą iš karto
         why: Tinka. Gausite visą dokumentą lietuviškai.
@@ -55,8 +55,8 @@ steps:
     text: Kairėje pasirinkite dokumento kalbą (1), dešinėje – lietuvių (2).
     image:
       src: media/shared/translatedoc/langs.svg
-      alt: 'Vertėjo puslapis. 1 – kairėje apibrėžtas kalbos sąrašas. 2 – dešinėje apibrėžtas antras kalbos sąrašas.'
-    tip: Kalbos sąraše nematote? Spustelėkite rodyklę šalia ir parašykite kalbos pavadinimą.
+      alt: 'Vertėjo puslapis. 1 – kairėje apibrėžtas kalbų sąrašas. 2 – dešinėje apibrėžtas antras kalbų sąrašas.'
+    tip: Reikiamos kalbos nematote? Spustelėkite rodyklę šalia ir parašykite kalbos pavadinimą.
   - title: Įkelkite failą
     kind: do
     text: Spustelėkite **Naršyti failus** (1) ir kompiuteryje pasirinkite failą. Tada spustelėkite **Versti** (2).
@@ -64,7 +64,7 @@ steps:
       src: media/shared/translatedoc/upload.svg
       alt: 'Vertėjo puslapis. 1 – kairėje, rėmelyje su dokumento ženklu, apibrėžtas mėlynas mygtukas. Rodyklė į dešinę: kortelė su raudonu failo ženklu, 2 – apibrėžtas mėlynas mygtukas.'
       marked: [Naršyti failus, Versti]
-    tip: Dokumentų su asmens kodu ar banko duomenimis geriau nekelkite – failas siunčiamas „Google“.
+    tip: Dokumentų su asmens kodu ar banko duomenimis geriau neįkelkite – failas siunčiamas „Google“ bendrovei.
   - title: Atsisiųskite vertimą
     kind: do
     text: Kai vertimas bus paruoštas, spustelėkite **Atsisiųsti vertimą** (1). Failas atsiras atsisiuntimų aplanke.
@@ -75,4 +75,4 @@ steps:
 ---
 Verčiami .docx, .pdf, .pptx ir .xlsx failai iki 10 MB, o PDF – iki 300 puslapių. Tekstas nuotraukose ir skenuotuose puslapiuose lieka neišverstas.
 
-Vertime gali būti klaidų. Prieš pasirašydami svarbią sutartį, parodykite ją žmogui, kuris moka tą kalbą, arba paklauskite DI. Kaip, rodo pamoka [„Prieš pasirašydami sutartį paklauskite DI“](lesson:11-explain-document). Atsisiųstą vertimą rasti padės pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).
+Vertime gali būti klaidų. Prieš pasirašydami svarbią sutartį, parodykite ją žmogui, kuris moka tą kalbą, arba paklauskite DI. Kaip klausti, rodo pamoka [„Prieš pasirašydami sutartį paklauskite DI“](lesson:11-explain-document). Atsisiųstą vertimą rasti padės pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).
