@@ -24,8 +24,8 @@ teaches: [startup-apps]
 skills: {startup-apps: 'Išjungti programas, kurios pasileidžia kartu su kompiuteriu'}
 platforms: [windows, mac]
 short:
-  - „Windows“ kompiuteryje atidarykite **Parametrai**, tada **Programėlės** ir **Paleistis**. Nereikalingų programų jungiklius išjunkite.
-  - „Mac“ kompiuteryje atidarykite „System Settings“, tada bendruosius (**General**) ir prisijungimo elementus (**Login Items & Extensions**). Pažymėkite programą ir spustelėkite minusą.
+  - „Windows“ kompiuteryje atidarykite nustatymus **Parametrai**, tada **Programėlės** ir **Paleistis**. Nereikalingų programų jungiklius išjunkite.
+  - „Mac“ kompiuteryje atidarykite „System Settings“, tada bendruosius nustatymus (**General**) ir prisijungimo elementus (**Login Items & Extensions**). Pažymėkite programą ir spustelėkite minusą.
   - Programos neišsitrins, tik nebesileis pačios.
   - Nežinote, kam programa reikalinga? Palikite ją.
 steps:
@@ -73,7 +73,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Viršuje kairėje spustelėkite obuolį, tada „System Settings“. Kairėje spustelėkite bendruosius (**General**) (1), dešinėje – prisijungimo elementus (**Login Items & Extensions**) (2).
+    text: Viršuje kairėje spustelėkite obuolį, tada „System Settings“. Kairėje spustelėkite bendruosius nustatymus (**General**) (1), dešinėje – prisijungimo elementus (**Login Items & Extensions**) (2).
     image:
       src: media/shared/startup/items-mac.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta eilutė su krumpliaračiu. 2 – dešinėje apibrėžta eilutė su ekrano ženklu, penkta iš viršaus.'

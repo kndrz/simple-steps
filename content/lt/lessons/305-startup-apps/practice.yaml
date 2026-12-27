@@ -1,14 +1,14 @@
 # „Pasitikrinkite“ 305 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Išjungėte, kad pokalbių programa nesileistų pati. Ar ji dingo iš kompiuterio?
+  - question: Nustatėte, kad pokalbių programa nesileistų pati. Ar ji dingo iš kompiuterio?
     answers:
       - text: Taip, ji ištrinta.
         why: Ne. Ji liko, tik nebesileidžia pati.
       - text: Ne, ją galima atidaryti kaip visada.
         right: true
         why: Teisingai. Ji tik nebesileidžia įjungus kompiuterį.
-      - text: Ji ištrinsis po savaitės.
+      - text: Ji išsitrins po savaitės.
         why: Ne. Programa liks, kol jos nepašalinsite patys.
   - question: Sąraše matote programą, kurios nepažįstate. Ką darote?
     answers:

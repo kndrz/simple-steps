@@ -13,7 +13,7 @@ order: 572
 group: safe
 reviewed: 2026-12-27
 title: Laimėjote prizą? Jei prašo kortelės, tai apgaulė
-summary: Puslapis su žinomos parduotuvės pavadinimu dovanoja čekius už pasidalinimą ir anketą? Tikras žaidimas neprašo nei kortelės duomenų, nei mokesčio.
+summary: Puslapis su žinomos parduotuvės pavadinimu dovanoja čekius už pasidalinimą ir anketą? Tikrame žaidime neprašoma nei kortelės duomenų, nei mokesčio.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -23,14 +23,14 @@ skills: {giveaway-scam: Atpažinti netikrą žaidimą su prizais}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žada prizą ar čekį už pasidalinimą ir anketą? Pirmiausia patikrinkite.
-  - Tikras žaidimas neprašo kortelės duomenų ir mokesčio „už pristatymą“.
+  - Tikrame žaidime neprašoma kortelės duomenų ar mokesčio „už pristatymą“.
   - Parduotuvės svetainę susiraskite patys ir pažiūrėkite, ar žaidimas tikras.
   - Jau įrašėte kortelės duomenis? Iškart skambinkite savo bankui.
 steps:
   - title: Parduotuvė „dovanoja“
     kind: read
     text: |
-      Tokius įrašus sukčiai kuria tūkstančiais. Puslapis nukopijuoja žinomos parduotuvės pavadinimą ir logotipą, o anketoje prašo kortelės duomenų.
+      Tokius įrašus sukčiai kuria tūkstančiais. Jie nukopijuoja žinomos parduotuvės pavadinimą ir logotipą, o anketoje prašo kortelės duomenų.
     example:
       got:
         from: Šeimos prekės
@@ -40,7 +40,7 @@ steps:
     text: |
       Parduotuvę pažįstate, puslapyje – jos logotipas. Anketos pabaigoje prašoma kortelės, nes „pristatymas kainuoja 1 €“.
     compare:
-      - text: Įrašyti kortelę – juk tik vienas euras
+      - text: Įrašyti kortelės duomenis – juk tik vienas euras
         why: Sukčiams reikia ne euro, o jūsų kortelės duomenų.
         good: false
       - text: Nieko nerašyti ir patikrinti parduotuvės svetainėje
@@ -63,6 +63,6 @@ steps:
       alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriuo šis numeris renkamas.
     warning: Skambina „bankas“ ir prašo kodo, kad „atšauktų mokėjimą“? Padėkite ragelį – tai tie patys sukčiai.
 ---
-Tikri žaidimai būna, bet už prizą nereikia mokėti, o kortelės duomenų niekas neprašo. Juo labiau niekas neprašo banko prisijungimo, PIN kodo ar kodo iš žinutės.
+Tikri žaidimai būna, bet už prizą nereikia mokėti, o kortelės duomenų niekas neprašo. Juo labiau niekas neprašo prisijungimo prie banko duomenų, PIN kodo ar kodo iš žinutės.
 
-Kortelę dažnai galima užrakinti ir pačiam banko programėlėje – kaip, rodo pamoka [„Pametėte kortelę? Užrakinkite ją programėlėje“](lesson:148-lock-card). Kur iš tikrųjų veda nuoroda, rodo pamoka [„Pažiūrėkite, kur veda nuoroda, prieš paspausdami“](lesson:165-check-link).
+Kortelę dažnai galima užrakinti ir patiems banko programėlėje – kaip, rodo pamoka [„Pametėte kortelę? Užrakinkite ją programėlėje“](lesson:148-lock-card). Kur iš tikrųjų veda nuoroda, rodo pamoka [„Pažiūrėkite, kur veda nuoroda, prieš paspausdami“](lesson:165-check-link).

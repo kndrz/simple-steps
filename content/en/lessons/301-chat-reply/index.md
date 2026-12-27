@@ -10,7 +10,7 @@ status: published
 order: 570
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "e382d5e754a2", practice: "2131173d0820"}
+translatedFrom: {lang: lt, source: "6e14fd71ee00", practice: "2131173d0820"}
 title: Answer one message in a group
 summary: You wrote “Yes” in the group, and nobody knew which question you meant? Swipe the message to the right, and your answer goes out with it.
 minutes: 3

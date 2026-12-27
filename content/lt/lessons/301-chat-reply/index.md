@@ -29,7 +29,7 @@ steps:
     text: Grupėje vienas klausia, kas atvažiuos šeštadienį, kitas – kas atsiveš kėdžių. Parašę tik „Aš“, nepasakysite, į kurį klausimą atsakote. Kai virš atsakymo matyti žinutė, viskas aišku.
     image:
       src: media/shared/chatreply/idea.svg
-      alt: 'Du telefonai su tuo pačiu grupės pokalbiu. Kairiajame trumpas atsakymas be nieko virš jo, šalia – klaustukas. Dešiniajame virš atsakymo matyti žinutė, į kurią atsakyta, šalia – varnelė.'
+      alt: 'Du telefonai su tuo pačiu grupės pokalbiu. Kairiajame virš trumpo atsakymo nieko nėra, šalia – klaustukas. Dešiniajame virš atsakymo matyti žinutė, į kurią atsakyta, šalia – varnelė.'
   - title: Perbraukite žinutę į dešinę
     kind: do
     away: true
