@@ -16,7 +16,7 @@ check:
   - question: Rytoj – šventė, o žemėlapis rodo, kad paštas dirbs kaip visada. Ką darote?
     answers:
       - text: Einu – žemėlapis visada teisus.
-        why: Per šventes laikas žemėlapyje kartais nepakeičiamas. Geriau paskambinkite.
+        why: Per šventes vietos kartais nepakeičia darbo laiko žemėlapyje. Geriau paskambinkite.
       - text: Neinu – per šventes niekas nedirba.
         why: Nebūtinai. Kai kurios vietos dirba. Paskambinkite ir sužinosite.
       - text: Paskambinu ir paklausiu, ar dirbs.

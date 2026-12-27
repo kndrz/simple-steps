@@ -3,11 +3,11 @@
 check:
   - question: Rašote sąrašą. Visi pirkiniai susiliejo į vieną ilgą eilutę. Ką darote?
     answers:
-      - text: Po kiekvieno spaudžiu naują eilutę.
+      - text: Po kiekvieno pirkinio pradedu naują eilutę.
         right: true
         why: Tada kiekvienas pirkinys gaus savo langelį.
       - text: Rašau kablelius tarp pirkinių ir taip palieku.
-        why: Tada liks vienas langelis visiems. Spauskite naują eilutę.
+        why: Tada liks vienas langelis visiems. Pradėkite naują eilutę.
       - text: Ištrinu sąrašą ir rašau ant popieriaus.
         why: Nereikia. Užtenka naujų eilučių.
   - question: Parduotuvėje pažymėjote kiaušinius, bet jų neradote. Ką darote?
@@ -21,10 +21,10 @@ check:
         why: Nepasikliaukite atmintimi. Nuimkite žymę.
   - question: Kitą savaitę vėl einate apsipirkti. Kur rasite praeitą sąrašą?
     answers:
-      - text: Užrašų programoje.
+      - text: Užrašų programėlėje.
         right: true
         why: Ten lieka visi užrašai, kol jų neištrinate.
       - text: Nuotraukų galerijoje, prie kitų.
         why: Ne. Sąrašas – užraše, ne nuotraukoje.
       - text: Jį reikia kiekvieną kartą rašyti iš naujo.
-        why: Ne. Galite naudoti tą patį – tik nuimkite žymes.
+        why: Ne. Galite naudoti tą patį sąrašą – tik nuimkite žymes.

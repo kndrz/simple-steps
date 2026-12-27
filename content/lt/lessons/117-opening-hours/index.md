@@ -43,10 +43,10 @@ steps:
     text: Šalia namų jų kelios, bet kuri dirba sekmadienį?
     compare:
       - text: Eiti ir pažiūrėti
-        why: Galite rasti uždarytas duris ir eiti toliau.
+        why: Galite rasti duris uždarytas – teks eiti toliau.
         good: false
       - text: Paklausti kaimyno
-        why: Jis gali nežinoti arba atsiminti seną laiką.
+        why: Jis gali nežinoti arba prisiminti seną darbo laiką.
         good: false
       - text: Pažiūrėti žemėlapyje telefone
         why: Tinka. Matysite, kuri dirba dabar, ir galėsite paskambinti.
@@ -55,7 +55,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite programėlę „Google Žemėlapiai“. Viršuje paspauskite paieškos laukelį (1) ir parašykite „vaistinė“. Sąraše paspauskite vieną netoliese (2).
+    text: Atidarykite programėlę „Google Žemėlapiai“. Viršuje paspauskite paieškos laukelį (1) ir parašykite „vaistinė“. Sąraše paspauskite artimiausią (2).
     image:
       src: media/shared/hours/hours-search-android.svg
       alt: 'Du telefonai. 1 – žemėlapio viršuje apibrėžtas paieškos laukelis. 2 – rezultatų sąraše apibrėžta pirma vieta su raudonu smeigtuku.'
@@ -64,7 +64,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite programėlę „Žemėlapiai“. Ekrano apačioje paspauskite paieškos laukelį (1) ir parašykite „vaistinė“. Sąraše paspauskite vieną netoliese (2).
+    text: Atidarykite programėlę „Žemėlapiai“. Ekrano apačioje paspauskite paieškos laukelį (1) ir parašykite „vaistinė“. Sąraše paspauskite artimiausią (2).
     image:
       src: media/shared/hours/hours-search-iphone.svg
       alt: 'Du telefonai. 1 – žemėlapio apačioje, ištraukiamoje juostoje, apibrėžtas paieškos laukelis. 2 – juostai pakilus, virš žemėlapio – rezultatų sąrašas, jame apibrėžta pirma vieta su raudonu ženklu.'
@@ -86,4 +86,4 @@ steps:
       alt: 'Telefonas su vietos kortele. 1 – šalia mėlyno maršruto mygtuko apibrėžtas apskritas mygtukas su rageliu.'
     tip: Ragelio nėra? Kortelėje slinkite žemyn – ten bus telefono numeris.
 ---
-Darbo laiką žemėlapyje įrašo pati vieta, ir per šventes jis kartais nepakeičiamas. Švenčių dieną ar prieš tolimą kelionę geriau paskambinkite.
+Darbo laiką žemėlapyje įrašo pati vieta, o per šventes ji kartais jo nepakeičia. Švenčių dieną ar prieš tolimą kelionę geriau paskambinkite.

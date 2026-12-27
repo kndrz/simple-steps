@@ -29,8 +29,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Atidarykite laišką.
   - Po laišku paspauskite **Atsakyti** – atsakymas nueis tam, kas laišką atsiuntė.
-  - '**Persiųsti** – tą patį laišką gaus kitas žmogus: įrašykite jo adresą.'
-  - '**Atsakyti visiems** – tik kai atsakymą turi matyti visi, kam laiškas išsiųstas.'
+  - 'Paspaudus **Persiųsti**, tą patį laišką gaus kitas žmogus: įrašykite jo el. pašto adresą.'
+  - '**Atsakyti visiems** paspauskite tik tada, kai atsakymą turi matyti visi, kam laiškas išsiųstas.'
   - Parašykite žinutę ir paspauskite **Siųsti**.
 steps:
   - title: Kaip laišką nusiųsti kitam
@@ -41,7 +41,7 @@ steps:
         why: Ne. Atsakymas nueis įmonei, kuri sąskaitą atsiuntė.
         good: false
       - text: Perrašyti sąskaitą į naują laišką
-        why: Galima, bet ilgai, ir lengva suklysti.
+        why: Galima, bet ilgai, be to, galite suklysti.
         good: false
       - text: Paspausti „Persiųsti“
         why: Tinka. Jis gaus tą patį laišką.
@@ -64,7 +64,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://mail.google.com, name: Gmail}
     text: Pirma persiųsite „Gmail“ laišką sau – tada turėsite į ką atsakyti.
-    there: Ten atidarykite bet kurį laišką, apačioje spustelėkite **Persiųsti** (1). Eilutėje „Kam“ įrašykite savo adresą, spustelėkite **Siųsti**.
+    there: Ten atidarykite bet kurį laišką ir apačioje spustelėkite **Persiųsti** (1). Eilutėje „Kam“ įrašykite savo adresą ir spustelėkite **Siųsti**.
     image:
       src: media/shared/email/email-forward-computer.svg
       alt: 'El. paštas kompiuterio naršyklėje, atidarytas laiškas. 1 – po laišku apibrėžtas antrasis mygtukas su rodykle į dešinę.'
