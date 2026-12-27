@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 198 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Susitikimas užsitęsė, o nešiojamajam kompiuteriui liko 20 procentų. Ką darote?
+    answers:
+      - text: Įjungiu energijos taupymą.
+        right: true
+        why: Taip. Ekranas pritems, fone veiks mažiau programų, ir akumuliatorius ištvers ilgiau.
+      - text: Padidinu ekrano šviesumą, kad geriau matyčiau.
+        why: Šviesus ekranas akumuliatorių eikvoja greičiau. Įjunkite taupymą.
+      - text: Paleidžiu kompiuterį iš naujo.
+        why: Tai akumuliatoriaus neįkrauna. Geriau įjunkite taupymą.
+  - question: Svetainė siūlo programą, kuri „padvigubins akumuliatoriaus veikimo laiką“. Ką darote?
+    answers:
+      - text: Atsisiunčiu – juk nemokama.
+        why: Tokios programos dažnai būna apgaulė. Taupymas jau yra kompiuterio nustatymuose.
+      - text: Uždarau puslapį ir įjungiu taupymą nustatymuose.
+        right: true
+        why: Taip. Tikras taupymas jau įdiegtas kompiuteryje.
+      - text: Įrašau savo el. pašto adresą, kad gaučiau programą.
+        why: Ne. Nežinomose svetainėse savo duomenų nerašykite.
+  - question: Prijungėte kroviklį, ir energijos taupymas išsijungė. Kas nutiko?
+    answers:
+      - text: Sugedo kompiuteris.
+        why: Ne, viskas gerai. Prijungus kroviklį, taupyti nebereikia.
+      - text: Taip ir turi būti.
+        right: true
+        why: Taip. Prijungus kroviklį, taupyti nebereikia. Atjungę jį, taupymą galėsite vėl įjungti.
+      - text: Sugedo kroviklis.
+        why: Ne. Kroviklis veikia, todėl taupymas ir išsijungė.

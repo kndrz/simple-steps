@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 199 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Perkate kompiuteriui naują kroviklį, o pardavėjas klausia modelio. Kur jį rasti?
+    answers:
+      - text: Kompiuterio nustatymuose arba lipduke apačioje.
+        right: true
+        why: Taip. Ten parašytas tikslus modelio pavadinimas.
+      - text: Naršyklės istorijoje.
+        why: Ne, istorija rodo tik aplankytus puslapius.
+      - text: Paklausiu DI, koks mano kompiuteris.
+        why: DI jūsų kompiuterio nemato. Pažiūrėkite nustatymuose.
+  - question: Pagalbos puslapyje klausiama, kokia jūsų sistemos versija. Kur ją rasti?
+    answers:
+      - text: Kompiuterio nustatymuose, skiltyje „Apie“.
+        right: true
+        why: Taip. Ten parašyta ir sistema, ir jos versija.
+      - text: Ant kompiuterio dėžės.
+        why: Ten – versija, kuri buvo pirkimo dieną. Nuo tada sistema galėjo atsinaujinti.
+      - text: Naršyklės pradžios puslapyje.
+        why: Ne. Sistemos versija parašyta nustatymuose.
+  - question: Meistras telefonu prašo kompiuterio slaptažodžio, kad „patikrintų sistemą“. Ką darote?
+    answers:
+      - text: Pasakau – juk jis meistras.
+        why: Ne. Modeliui ir sistemai sužinoti slaptažodžio nereikia.
+      - text: Nesakau. Pažiūriu nustatymuose.
+        right: true
+        why: Taip. Modelį ir sistemą rasite patys, o slaptažodžio niekam nesakykite.
+      - text: Nusiunčiu jį žinute.
+        why: Ne. Slaptažodžio niekam nesiųskite.

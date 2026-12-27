@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 184 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. Be „Pabandykite“ ekrano: mokinys daro tikrame kompiuteryje.
+check:
+  - question: Prisijungdami matote užrašą „Neteisingas slaptažodis“, nors esate tikri, kad slaptažodis teisingas. Ką patikrinti pirmiausia?
+    answers:
+      - text: Ar neįjungtas Caps Lock.
+        right: true
+        why: Taip. Kai Caps Lock įjungtas, slaptažodis parašomas didžiosiomis ir netinka.
+      - text: Ar veikia internetas.
+        why: Tada užrašas būtų kitoks. Pirmiausia patikrinkite Caps Lock.
+      - text: Ar nepasenęs kompiuteris.
+        why: Ne, slaptažodžiui tai nesvarbu. Patikrinkite Caps Lock.
+  - question: Rašote laišką, o visos raidės – DIDŽIOSIOS. Ką darote?
+    answers:
+      - text: Ištrinu ir rašau iš naujo, su Shift.
+        why: Nereikia. Vienas Caps Lock paspaudimas grąžins mažąsias.
+      - text: Vieną kartą paspaudžiu Caps Lock.
+        right: true
+        why: Taip. Parašytą tekstą, jei reikia, pataisysite.
+      - text: Paleidžiu kompiuterį iš naujo.
+        why: Nereikia – užtenka vieno klavišo.
+  - question: Skaičių blokas klaviatūros dešinėje nerašo skaičių. Ką paspausti?
+    answers:
+      - text: Caps Lock.
+        why: Ne, jis keičia tik raidžių dydį.
+      - text: Enter.
+        why: Ne, Enter tik pradeda naują eilutę.
+      - text: Num Lock.
+        right: true
+        why: Taip. Jis įjungia to bloko skaičius.
