@@ -1,0 +1,33 @@
+# "Test yourself" for lesson 261 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: 'AI answered: “You need 3.3 boxes, so buy 3.” What do you do?'
+    answers:
+      - text: I buy 4 boxes.
+        right: true
+        why: Boxes are rounded up. With three you'll run short and have to go back.
+      - text: I buy 3 boxes, as AI said.
+        why: 3.3 is more than 3. Part of the floor will stay bare.
+      - text: I buy 3 boxes and a few loose tiles.
+        why: Shops may not sell them loose. It's simpler to buy 4 boxes at once.
+  - question: 'You wrote “Floor 240 × 180” and got the answer “Area: 43,200 m²”. What went wrong?'
+    answers:
+      - text: I meant centimetres, AI took metres.
+        right: true
+        why: 240 × 180 cm is 4.32 m². Write metres, for example 2.4 × 1.8 m.
+      - text: AI multiplied 240 by 180 wrongly.
+        why: The sum is right, 240 × 180 really is 43,200. The units are wrong.
+      - text: Nothing, a bathroom floor needs that much.
+        why: That's six football pitches. Far too much for a bathroom.
+  - question: 'The paint tin says: 1 litre covers 10 m². The walls are 30 m², and you will paint them twice. How many litres?'
+    image:
+      src: media/shared/materials/paint.svg
+      alt: 'A wall, painted blue on the left: the edge strip is darker because it has two coats. A roller leans on the wall, and a paint tin with a label stands on the floor.'
+    answers:
+      - text: 6 litres.
+        right: true
+        why: Two coats make 60 m². 60 divided by 10 is 6 litres.
+      - text: 3 litres.
+        why: That's enough for one coat. The second coat needs the same again.
+      - text: 30 litres.
+        why: That's what you'd need if a litre covered only 2 m².
