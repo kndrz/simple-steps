@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 297 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: In a poll, “Saturday” shows 3 and “Sunday” shows 1. What does that mean?
+    image:
+      src: media/shared/poll/votes.svg
+      alt: 'A group chat on a phone with a poll of three answers. The first has the longest green bar, the second a short one, the third none.'
+    answers:
+      - text: 3 people chose Saturday, 1 chose Sunday.
+        right: true
+        why: The number shows how many people chose that answer.
+      - text: Saturday still has three free places.
+        why: No – the number shows how many people have already chosen.
+      - text: Three people in the group haven't voted yet.
+        why: No – those are the people who marked Saturday.
+  - question: You want everyone to choose just one day. What do you do before sending?
+    answers:
+      - text: I turn off the switch for several answers.
+        right: true
+        why: Then everyone can mark only one answer.
+      - text: I write “Choose only one!”
+        why: Someone might ignore it. The switch makes sure.
+      - text: Nothing – it's always like that.
+        why: To begin with, people can mark several. Turn off the switch.
+  - question: Will the other group members see what you voted for?
+    answers:
+      - text: Yes – votes in a group aren't secret.
+        right: true
+        why: Anyone in the group can look at who chose what.
+      - text: No – the poll is secret.
+        why: No, everyone in the group can see the votes.
+      - text: Only the person who made it.
+        why: Not only them – every group member can see.
