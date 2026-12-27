@@ -36,7 +36,7 @@ platforms: [android, iphone]
 short:
   - Numerį siųskite kaip kontaktą. Gavėjas jį išsaugos vienu paspaudimu, be klaidų.
   - „Android“ telefone kontaktuose atidarykite žmogų, paspauskite tris taškus ir **Bendrinti kontaktą**.
-  - „iPhone“ telefone atidarykite žmogų, paspauskite **Bendrinti adresatą**, palikite tik numerį ir **Atlikta**.
+  - „iPhone“ telefone atidarykite žmogų, paspauskite **Bendrinti adresatą**, palikite tik numerį ir paspauskite **Atlikta**.
   - Pasirinkite programėlę ir gavėją. Svetimą numerį siųskite tik paklausę to žmogaus.
 steps:
   - title: Kam to reikia
@@ -52,7 +52,7 @@ steps:
     away: true
     sensitive: true
     text: |
-      Atidarykite programėlę „Kontaktai“ („Samsung“ telefone – „Adresatai“) arba „Telefonas“ ir jos kontaktų sąrašą. Paspauskite žmogų, kurio numerį siųsite (1), tada tris taškus viršuje dešinėje (2).
+      Atidarykite programėlę „Kontaktai“ („Samsung“ telefone – „Adresatai“) arba „Telefonas“ ir jos kontaktų sąrašą. Paspauskite žmogaus, kurio numerį siųsite, vardą (1), tada tris taškus viršuje dešinėje (2).
 
       „Samsung“ telefone trijų taškų nereikia – „Bendrinti“ yra ekrano apačioje.
     image:
@@ -68,7 +68,7 @@ steps:
     text: |
       Paspauskite **Bendrinti kontaktą** (1). Pasirinkite, kuo siųsti, pavyzdžiui, žinutes (2), tada gavėją, ir išsiųskite.
 
-      „Samsung“: rinkitės „Tekstas“, ne failą – jį atidarys ir senas telefonas. Pažymėkite numerį ir „Atlikta“.
+      „Samsung“: rinkitės „Tekstas“, ne failą – jį atidarys ir senas telefonas. Pažymėkite numerį ir paspauskite „Atlikta“.
     image:
       src: media/shared/contacts/share-send-android.svg
       alt: 'Du „Android“ telefonai. 1 – meniu apibrėžta antroji eilutė. 2 – apačioje iškilusiame lange apibrėžtas žalias žinučių ženklas.'
@@ -79,7 +79,7 @@ steps:
     only: [iphone]
     away: true
     sensitive: true
-    text: Programėlėje **Telefonas** atidarykite adresatų sąrašą. Paspauskite žmogų, kurio numerį siųsite (1). Slinkite žemyn ir paspauskite mėlyną užrašą **Bendrinti adresatą** (2).
+    text: Programėlėje **Telefonas** atidarykite adresatų sąrašą. Paspauskite žmogaus, kurio numerį siųsite, vardą (1). Slinkite žemyn ir paspauskite mėlyną užrašą **Bendrinti adresatą** (2).
     image:
       src: media/shared/contacts/share-open-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – adresatų sąraše apibrėžta viršutinė eilutė. 2 – atsidariusio puslapio apačioje apibrėžta vidurinė mėlyna eilutė.'
@@ -96,6 +96,6 @@ steps:
       src: media/shared/contacts/share-send-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – pažymėta tik pirmoji eilutė. 2 – viršuje dešinėje apibrėžtas mėlynas mygtukas. 3 – apačioje iškilusiame lange apibrėžtas žalias žinučių ženklas.'
       marked: [Atlikta, Žinutės]
-    tip: Laukelių pasirinkimo nebuvo? Telefonas parodė iškart programėles – tada siųsite visą kortelę, tai irgi tinka.
+    tip: Telefonas iškart parodė programėles ir laukelių pasirinkti nedavė? Tada siųsite visą kortelę – tinka ir taip.
 ---
 Gavėjas paspaus atsiųstą kontaktą ir jį [išsaugos](lesson:42-save-contact). Svetimą numerį perduokite tik paklausę to žmogaus: ne kiekvienas nori, kad jam skambintų nepažįstami.

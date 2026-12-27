@@ -6,7 +6,7 @@ check:
       - text: Ženkle prie laikrodžio.
         right: true
         why: Taip. Ten tinklų sąrašas.
-      - text: Naršyklės adreso juostoje.
+      - text: Naršyklės adreso eilutėje.
         why: Ne. Tinklai – prie laikrodžio, ne naršyklėje.
       - text: Kompiuterio dėžutėje ar instrukcijoje.
         why: Ne. Tinklo pavadinimo paklauskite darbuotojų, o sąrašas – prie laikrodžio.
@@ -17,14 +17,14 @@ check:
       - text: Prie to, kurio pavadinimas – ant lipduko.
         right: true
         why: Taip. Tai jūsų tinklas.
-      - text: Prie visų iš eilės, kol kuris prisijungs.
+      - text: Prie visų iš eilės, kol prie kurio nors prisijungsiu.
         why: Be slaptažodžio neprisijungsite. Ieškokite savo tinklo.
-  - question: Prisijungus viešbutyje atsidarė puslapis su taisyklėmis ir mygtuku. Kas tai?
+  - question: Prisijungėte prie viešbučio tinklo, ir atsidarė puslapis su taisyklėmis ir mygtuku. Kas tai?
     answers:
-      - text: Viešbučio tinklo prisijungimas.
+      - text: Viešbučio tinklo prisijungimo puslapis.
         right: true
         why: Taip. Sutikite su taisyklėmis – tada internetas veiks.
       - text: Virusas – reikia išjungti kompiuterį.
         why: Ne. Viešbučių tinklai dažnai taip prašo sutikti su taisyklėmis.
       - text: Reklama, kurią reikia uždaryti.
-        why: Uždarius internetas gali neveikti. Tai viešbučio tinklo puslapis.
+        why: Jį uždarius, internetas gali neveikti. Tai viešbučio tinklo puslapis.

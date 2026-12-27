@@ -50,11 +50,11 @@ steps:
   - title: Ištrinkite visiems
     kind: do
     away: true
-    text: Paspauskite **Ištrinti visiems** (1). Vietoje žinutės liks pilka eilutė, kad žinutė ištrinta (2).
+    text: Paspauskite **Ištrinti visiems** (1). Vietoje žinutės liks pilka eilutė, kuri praneša, kad žinutė ištrinta (2).
     image:
       src: media/shared/chat/del-everyone.svg
       alt: 'Du telefonai. 1 – lange apibrėžta viršutinė eilutė. 2 – pokalbyje apibrėžta pilka eilutė su perbrauktu apskritimu vietoje žinutės.'
       marked: [Ištrinti visiems]
-    tip: Matote tik „Ištrinti man“? Praėjo per daug laiko – žinutė dings tik iš jūsų telefono. Parašykite trumpai, kad ji ne jiems.
+    tip: Matote tik „Ištrinti man“? Praėjo per daug laiko – žinutė dings tik iš jūsų telefono. Trumpai parašykite, kad žinutė skirta ne jiems.
 ---
 Ištrynimas nepašalina to, ką kiti jau perskaitė ar išsisaugojo, todėl prieš siųsdami pažiūrėkite, kuriam pokalbiui rašote.

@@ -7,7 +7,7 @@ check:
       - text: Tik tai, kad atėjo žinutė.
         right: true
         why: Tekstas ir kodas paslėpti, kol neatrakinsite telefono.
-      - text: Visą kodą, kaip anksčiau ir buvo.
+      - text: Visą kodą, kaip ir anksčiau.
         why: Ne. Kodą rodo tik atrakintas telefonas.
       - text: Nieko – žinutė neateis.
         why: Žinutė ateina, tik užrakintame ekrane be teksto.
@@ -26,6 +26,6 @@ check:
         why: Nereikia. Užtenka atrakinti telefoną.
       - text: Atrakinu telefoną.
         right: true
-        why: Atrakinus tekstas atsiranda.
+        why: Atrakinus telefoną, tekstas atsiranda.
       - text: Laukiu, kol tekstas pasirodys pats.
         why: Užrakintame ekrane jis nepasirodys. Atrakinkite telefoną.

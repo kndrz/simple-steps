@@ -40,7 +40,7 @@ uses: [email-address]
 reviewed: 2026-12-24
 short:
   - „Claude“ – bendrovės „Anthropic“ DI programėlė, su paskyra nemokama.
-  - Registracijai reikia „Google“ paskyros arba el. pašto ir mobiliojo telefono kodui gauti. Turite būti bent 18 metų.
+  - Registracijai reikia „Google“ paskyros arba el. pašto ir mobiliojo telefono kodui gauti. Jums turi būti bent 18 metų.
   - Mygtukai angliški, bet rašyti galite lietuviškai. Angliškai parašytą laišką DI išvers ir paaiškins.
   - 'Išbandykite: žemiau paspauskite **Atidaryti claude.ai**.'
 open: https://claude.ai
@@ -73,24 +73,24 @@ steps:
     sensitive: true
     text: |
       Mygtukai angliški. Kodui reikės mobiliojo telefono. Telefone kortelės „Get the app“ nespauskite.
-    there: Ten spauskite **Continue with Google**, įrašykite numerį ir SMS kodą, tada **Verify code**.
+    there: Ten paspauskite **Continue with Google**, įrašykite numerį ir SMS kodą, tada **Verify code**.
     image:
       src: media/shared/claude/sign-in.svg
       alt: Naršyklės langas, adreso eilutėje claude.ai. „Claude“ prisijungimo puslapyje apibrėžtas viršutinis mygtukas – „Google“ paskyrai. Po juo laukelis el. pašto adresui ir tamsus mygtukas.
       marked: [Continue with Google]
-    tip: 'Telefono numerio vėliau pakeisti negalima. Kodą skaitykite pranešime, žinutės neatidarę. Be „Google“: įrašykite el. paštą ir spauskite **Continue with email**.'
+    tip: 'Telefono numerio vėliau pakeisti negalima. Kodą skaitykite pranešime, žinutės neatidarę. Be „Google“: įrašykite el. pašto adresą ir paspauskite **Continue with email**.'
   - title: Paklauskite „Claude“
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
       Paprašykite išversti. Nuorodų laiške nespauskite.
-    there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
+    there: Ten įklijuokite tekstą į laukelį ir paspauskite rodyklę.
     prompt: 'Išversk ir paaiškink paprastai: „Your parcel is held at customs. Please provide an invoice within 5 days.“'
     image:
       src: media/shared/claude/send.svg
       alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
       marked: [rodyklę]
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
   - title: Dabar – jūsų laiškas
     kind: do
     text: |
@@ -98,7 +98,7 @@ steps:
     image:
       src: media/shared/claude/send.svg
       alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
 ---
 Viskas, kas čia aprašyta, nemokama. „Anthropic“ turi ir mokamų planų – jų nereikia.
 

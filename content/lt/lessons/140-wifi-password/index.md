@@ -19,7 +19,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "Žingsniai – iš „Apple“ ir „Google“ telefonų aprašų; lietuviškų užrašų tikrame ekrane niekas nematė"
 title: Sužinokite savo „Wi-Fi“ slaptažodį
-summary: Naujam telefonui ar svečiui reikia slaptažodžio, o jo niekas neprisimena? Jis ant modemo arba jau prisijungusiame telefone.
+summary: Naujam telefonui ar svečiui reikia slaptažodžio, o jo niekas neprisimena? Jį rasite ant modemo arba jau prisijungusiame telefone.
 minutes: 3
 recipe: how-to
 level: everyday

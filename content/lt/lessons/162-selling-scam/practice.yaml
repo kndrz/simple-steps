@@ -3,8 +3,8 @@
 check:
   - question: Parduodate dviratį. Pirkėjas rašo „Sumokėjau, įveskite kortelę, kad gautumėte pinigus“. Ką darote?
     answers:
-      - text: Įvedu kortelę – juk jis sumokėjo.
-        why: Tai sukčiai. Pinigams gauti kortelės nereikia.
+      - text: Įvedu kortelės duomenis – juk jis sumokėjo.
+        why: Tai sukčiai. Pinigams gauti kortelės duomenų nereikia.
       - text: Nieko neįvedu ir nutraukiu pokalbį.
         right: true
         why: Tikras pirkėjas moka svetainėje, grynais ar pavedimu.

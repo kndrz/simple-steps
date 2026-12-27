@@ -27,7 +27,7 @@ short:
   - Laiško nuorodos nespauskite – laiškas gali būti netikras.
   - Patys atidarykite „Google“ paskyros saugos įvykius ir paspauskite naujausią.
   - Tai buvote jūs? Patvirtinkite. Ne jūs? Apsaugokite paskyrą ir pakeiskite slaptažodį.
-  - Prisijungėte naujame telefone ar kompiuteryje? Tada toks laiškas – normalu.
+  - Prisijungėte naujame telefone ar kompiuteryje? Tada toks laiškas įprastas.
 steps:
   - title: Laiškas gali būti netikras
     kind: read
@@ -37,7 +37,7 @@ steps:
       - text: Paspausti laiško mygtuką „Patikrinti“
         why: Rizikinga. Mygtukas gali vesti į netikrą puslapį, kuris pavogs slaptažodį.
         good: false
-      - text: Patiems atsidaryti paskyrą ir pažiūrėti
+      - text: Patiems atidaryti paskyrą ir pažiūrėti
         why: Tinka. Tikras įspėjimas bus ir paskyroje.
         good: true
   - title: Patikrinkite paskyroje

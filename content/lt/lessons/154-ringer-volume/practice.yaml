@@ -8,18 +8,18 @@ check:
         right: true
         why: Taip. Skambėjimas turi savo juostą – pagarsinkite ją.
       - text: Telefono garsiakalbis sugedo ir jį reikia taisyti.
-        why: Greičiausiai ne. Pirmiau pagarsinkite skambėjimo juostą.
+        why: Greičiausiai ne. Pirmiausia pagarsinkite skambėjimo juostą.
       - text: Reikia garsesnės melodijos.
         why: Melodija garsumo nepakeis. Pagarsinkite skambėjimo juostą.
-  - question: Skambėjimo juostą patraukėte iki galo, bet telefonas visai neskamba – tik užsidega ekranas. Kas greičiausiai?
+  - question: Skambėjimo juostą patraukėte iki galo, bet telefonas visai neskamba – tik užsidega ekranas. Kas greičiausiai nutiko?
     answers:
       - text: Telefonas sugedo.
         why: Greičiausiai ne. Ekranas užsidega, vadinasi, skambutis ateina. Telefonas tik nutildytas.
       - text: Telefonas nutildytas.
         right: true
-        why: Taip. Nutildytas telefonas neskamba, kad ir koks garsumas. Grąžinkite garsą.
+        why: Taip. Nutildytas telefonas neskamba, kad ir koks būtų garsumas. Grąžinkite garsą.
       - text: Melodija per tyli – reikia kitos.
-        why: Melodija skamba ir tyliai. Visiška tyla – ženklas, kad telefonas nutildytas.
+        why: Net tylią melodiją išgirstumėte. Visiška tyla – ženklas, kad telefonas nutildytas.
   - question: Autobuse jūsų telefonas suskamba taip garsiai, kad visi atsigręžia. Ką darote vėliau?
     answers:
       - text: Patildau skambėjimo juostą.

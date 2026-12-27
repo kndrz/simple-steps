@@ -30,7 +30,7 @@ short:
   - Kelios eilutės tuo pačiu vardu? Atjunkite visas.
   - Telefoną pavogė? Pakeiskite ir slaptažodį.
 steps:
-  - title: Kodėl atjungti
+  - title: Kodėl verta atjungti
     kind: read
     text: |
       Telefonas, kuriame esate prisijungę, atidaro jūsų el. paštą ir nuotraukas. Kai telefonas nebe jūsų, atjunkite jį.

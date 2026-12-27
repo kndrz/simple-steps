@@ -66,15 +66,15 @@ steps:
       src: media/shared/mouse/mouse-double.svg
       alt: 'Kompiuterio langas su teksto eilutėmis ir pelė. 1 – eilutėje apibrėžtas mėlynai pažymėtas žodis, ant jo pelės rodyklė. 2 – apibrėžtas kairysis pelės mygtukas, šalia jo – du lankeliai.'
       marked: [pelė]
-    tip: Nepažymėjo? Spauskite greičiau ir tarp spustelėjimų nejudinkite rodyklės. Žymėjimas dings, kai spustelėsite šalia.
+    tip: Nepažymėjo? Spustelėkite greičiau ir tarp spustelėjimų nejudinkite rodyklės. Žymėjimas dings, kai spustelėsite šalia.
   - title: Spustelėkite dešiniuoju mygtuku
     kind: do
     away: none
-    text: Dešiniuoju pelės mygtuku (1) spustelėkite šį sakinį arba paspauskite jutiklinį pultą dviem pirštais iškart. Atsiras meniu (2). Nieko jame nerinkite – paspauskite Esc (3), ir meniu užsidarys.
+    text: Dešiniuoju pelės mygtuku (1) spustelėkite šį sakinį arba paspauskite jutiklinį pultą dviem pirštais vienu metu. Atsiras meniu (2). Nieko jame nerinkite – paspauskite Esc (3), ir meniu užsidarys.
     image:
       src: media/shared/mouse/mouse-right.svg
       alt: 'Pelė, langas ir klaviatūra. 1 – apibrėžtas dešinysis pelės mygtukas. 2 – lange apibrėžtas iššokęs meniu, jo kampe rodyklė. 3 – apibrėžtas kairysis viršutinis klaviatūros klavišas.'
-    tip: Meniu neatsirado? „Windows“ – paspauskite apatinį dešinįjį jutiklinio pulto kampą, „Mac“ – laikykite nuspaudę Control ir spustelėkite, „Chromebook“ – laikykite nuspaudę Alt ir spustelėkite. Aplanke tas pats meniu leidžia, pavyzdžiui, pervardyti ar ištrinti failą.
+    tip: Meniu neatsirado? „Windows“ – paspauskite apatinį dešinįjį jutiklinio pulto kampą, „Mac“ – laikykite nuspaudę Control ir spustelėkite, „Chromebook“ – laikykite nuspaudę Alt ir spustelėkite. Aplanke tas pats meniu leidžia, pavyzdžiui, pervadinti ar ištrinti failą.
   - title: Paslinkite ilgą puslapį
     kind: do
     text: Spustelėkite [**pamokų sąrašą**](tab:lessons) – jis atsidarys naujame skirtuke. Pasukite pelės ratuką (1) arba stumkite du pirštus per jutiklinį pultą aukštyn ar žemyn – sąrašas slinks. Tada uždarykite tą skirtuką kryželiu (2).

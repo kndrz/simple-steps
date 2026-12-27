@@ -5,12 +5,12 @@ check:
     answers:
       - text: Viskas dingo, nes neišsaugojau – rašysiu iš naujo.
         why: Ne. Dokumentas išsisaugo pats, kol rašote.
-      - text: Tekstas išliko – rasite jį docs.google.com.
+      - text: Tekstas išliko – rasite jį adresu docs.google.com.
         right: true
         why: „Google“ dokumentai saugo kiekvieną pakeitimą.
       - text: Liko tik pavadinimas.
         why: Ne. Išliko viskas, ką spėjote parašyti.
-  - question: Įstaiga prašo atsiųsti prašymą failu. Kurį pasirinksite?
+  - question: Įstaiga prašo atsiųsti prašymą failu. Ką siųsite?
     answers:
       - text: Ekrano kopiją.
         why: Sunkiau perskaityti. Atsisiųskite PDF.

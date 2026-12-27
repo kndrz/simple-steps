@@ -39,7 +39,7 @@ teaches: [computer-text-size]
 skills: {computer-text-size: Padidinti raides kompiuteryje}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ kompiuteryje kartu paspauskite „Windows“ klavišą ir U, spustelėkite **Teksto dydis**. Pakeitę dydį, spustelėkite **Taikyti**.
+  - „Windows“ kompiuteryje, laikydami nuspaustą „Windows“ klavišą, paspauskite U ir spustelėkite **Teksto dydis**. Pakeitę dydį, spustelėkite **Taikyti**.
   - „Mac“ kompiuteryje spustelėkite obuolį, tada sistemos nustatymus (**System Settings**), prieinamumą (**Accessibility**), ekraną (**Display**) ir teksto dydį (**Text size**).
   - „Chromebook“ kompiuteryje spustelėkite laiką, krumpliaratį, tada **Įrenginys** ir **Ekranai**.
   - Ten slankiklį patraukite į dešinę – raidės didėja. Per didelės? Patraukite jį į kairę.
@@ -54,11 +54,11 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Kartu paspauskite klavišą su „Windows“ ženklu (1) ir raidę U (2). Atsidarys nustatymų puslapis „Pritaikymas neįgaliesiems“ – jis naudingas visiems.
+    text: Laikydami nuspaustą klavišą su „Windows“ ženklu (1), paspauskite raidę U (2). Atsidarys nustatymų puslapis „Pritaikymas neįgaliesiems“ – jis naudingas visiems.
     image:
       src: media/shared/textsize/keys-windows.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas su keturiais langeliais. 2 – raidžių eilėje apibrėžta raidė U.'
-    tip: Pirma nuspauskite ir laikykite „Windows“ klavišą, tada trumpai paspauskite U.
+    tip: Klavišas su „Windows“ ženklu – apatinėje eilėje, šalia Alt.
   - title: Atidarykite nustatymus
     kind: do
     only: [mac]
@@ -77,7 +77,7 @@ steps:
     image:
       src: media/shared/textsize/open-chromebook.svg
       alt: 'Kompiuterio ekranas. 1 – apačioje dešinėje apibrėžtas laikas. 2 – virš jo atsidariusio skydelio apačioje dešinėje apibrėžtas krumpliaratis.'
-    tip: Skydelį atidaro ir klavišai – kartu paspauskite „Alt“, „Shift“ ir S.
+    tip: Skydelį atidaro ir klavišai – laikydami nuspaustus Alt ir Shift, paspauskite S.
   - title: Raskite teksto dydį
     kind: do
     only: [windows]
@@ -87,7 +87,7 @@ steps:
       src: media/shared/textsize/find-windows.svg
       alt: 'Nustatymų langas. 1 – dešinėje, sąrašo viršuje, apibrėžta eilutė su raide A.'
       marked: [Teksto dydis]
-    tip: Slankiklį iš karto mato tie, kurių kompiuteryje – „Windows 10“.
+    tip: Kompiuteryje su „Windows 10“ slankiklis matomas iš karto.
   - title: Raskite ekrano nustatymus
     kind: do
     only: [mac]
@@ -137,7 +137,7 @@ steps:
       src: media/shared/textsize/slider-chromebook.svg
       alt: 'Nustatymų langas su ekrano ženklu. 1 – apibrėžtas slankiklio rutuliukas tarp mažos ir didelės raidės A, rodyklė į dešinę.'
       marked: [Pateikties ir teksto dydis]
-    tip: Greičiau klavišais – kartu paspauskite „Ctrl“, „Shift“ ir +.
+    tip: Greičiau klavišais – laikydami nuspaustus Ctrl ir Shift, paspauskite +.
   - title: Patikrinkite, ar patogu
     kind: do
     only: [windows]
@@ -152,11 +152,11 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Paskaitykite failų pavadinimus darbalaukyje. Per dideli? Tą patį slankiklį (1) patraukite į kairę. Vienos programos raides pakeisite sąraše prie jos vardo (2).
+    text: Paskaitykite failų pavadinimus darbalaukyje. Per dideli? Tą patį slankiklį (1) patraukite į kairę. Vienos programos raides pakeisite sąraše prie jos pavadinimo (2).
     image:
       src: media/shared/textsize/back-mac.svg
       alt: 'Teksto dydžio langas. 1 – apibrėžtas slankiklio rutuliukas, rodyklė į kairę. 2 – programų sąraše apibrėžtas laukelis prie pirmosios programos.'
-    tip: Ekrano viršaus meniu liko smulkus? Ten pat, kur „Text size“, prie „Menu bar size“ pasirinkite „Large“. Tada perkraukite kompiuterį.
+    tip: Ekrano viršaus meniu liko smulkus? Ten pat, kur „Text size“, prie „Menu bar size“ pasirinkite „Large“. Tada iš naujo paleiskite kompiuterį.
   - title: Patikrinkite, ar patogu
     kind: do
     only: [chromebook]
@@ -165,8 +165,8 @@ steps:
     image:
       src: media/shared/textsize/back-chromebook.svg
       alt: 'Nustatymų langas su ekrano ženklu. 1 – apibrėžtas slankiklio rutuliukas arčiau didelės raidės A, rodyklė į kairę.'
-    tip: Pradinį dydį grąžina klavišai – kartu paspauskite „Ctrl“, „Shift“ ir 0.
+    tip: Pradinį dydį grąžina klavišai – laikydami nuspaustus Ctrl ir Shift, paspauskite 0.
 ---
-Smulkus tik vienas tinklalapis? Naršyklėje kartu paspauskite „Ctrl“ ir + („Mac“ – „Cmd“ ir +). Atgal – „Ctrl“ arba „Cmd“ ir 0.
+Smulkus tik vienas tinklalapis? Naršyklėje, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite +. Pradinį dydį grąžinsite tuo pačiu klavišu ir 0.
 
 Dydį galite keisti kada panorėję. Pelės žymeklį padidina [107 pamoka](lesson:107-bigger-pointer), raides telefone – [27 pamoka](lesson:27-bigger-text).

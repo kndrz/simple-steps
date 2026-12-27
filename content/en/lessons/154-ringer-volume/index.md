@@ -30,7 +30,7 @@ status: published
 order: 394
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "532e3d3e1dec", practice: "8f7f12f00b6f"}
+translatedFrom: {lang: lt, source: "6080c8887366", practice: "745fedd77960"}
 title: Missing calls? Turn up the ringer
 summary: The phone rings too quietly, even after you pressed the volume button? The ringer has a volume slider of its own. You turn it up in half a minute.
 minutes: 2

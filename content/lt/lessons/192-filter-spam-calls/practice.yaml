@@ -19,7 +19,7 @@ check:
         why: Daug vargo, o sukčiai ilgainiui ras ir naują numerį.
       - text: Įjungti telefono šlamšto filtrą.
         right: true
-        why: Telefonas pats atsijos žinomus sukčių numerius, net jei jie nauji jums.
+        why: Telefonas pats atsijos žinomus sukčių numerius, net jei jums jie nauji.
   - question: Kurjeris sako, kad skambino, bet jokio praleisto skambučio nematėte. Kur ieškoti?
     answers:
       - text: Skambučių sąraše ir balso pašte.

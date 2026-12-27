@@ -10,7 +10,7 @@
 # Pictures: drawings without words (media/shared/chat/wa-*.svg).
 id: 166-whatsapp-backup
 status: published
-translatedFrom: {lang: lt, source: "520ae71620fa", practice: "fa3a46b9dd67"}
+translatedFrom: {lang: lt, source: "5ee3b3d208e9", practice: "25de580f6d49"}
 order: 406
 group: device
 reviewed: 2026-12-26

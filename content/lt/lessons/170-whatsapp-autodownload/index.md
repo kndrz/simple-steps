@@ -54,7 +54,7 @@ steps:
       src: media/shared/chat/wadl-iphone-you.svg
       alt: 'Telefonas su pokalbių sąrašu. 1 – apatinėje juostoje dešinėje apibrėžta apvali nuotrauka su žmogaus ženklu.'
       marked: [Nustatymai]
-  - title: Raskite atsisiuntimą
+  - title: Raskite automatinį atsisiuntimą
     kind: do
     away: true
     only: [android]
@@ -63,7 +63,7 @@ steps:
       src: media/shared/chat/wadl-open.svg
       alt: 'Du telefonai. 1 – nustatymuose apibrėžta ketvirtoji eilutė. 2 – kitame ekrane apibrėžtos trys eilutės po žalia antrašte.'
       marked: [Saugykla ir duomenys]
-  - title: Raskite atsisiuntimą
+  - title: Raskite automatinį atsisiuntimą
     kind: do
     away: true
     only: [iphone]
@@ -76,7 +76,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Paspauskite antrą eilutę, su „Wi-Fi“ (1). Nuimkite varnelę prie **Vaizdo įrašai**, trečioje eilutėje (2), ir paspauskite **Gerai** (3). Kitose eilutėse ten varnelė? Nuimkite ir ją.
+    text: Paspauskite antrą eilutę, su „Wi-Fi“ (1). Nuimkite varnelę prie **Vaizdo įrašai**, trečioje eilutėje (2), ir paspauskite **Gerai** (3). Kitose eilutėse prie vaizdo įrašų irgi yra varnelė? Nuimkite ir ją.
     image:
       src: media/shared/chat/wadl-android.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta antroji iš trijų eilučių. 2 – lange iš keturių pažymėtų eilučių apibrėžta trečioji. 3 – apačioje apibrėžtas žalias žodis dešinėje.'
@@ -93,6 +93,6 @@ steps:
       marked: [Vaizdo įrašai, Niekada]
     tip: Ir nuotraukų per daug? Tą patį padarykite eilutėje „Nuotraukos“. Be to, nustatymuose „Pokalbiai“ išjunkite „Įrašyti į nuotraukas“, kad įrašai nesikopijuotų dar ir į „Nuotraukas“.
 ---
-Pokalbyje vaizdo įrašas dabar rodomas su rodykle žemyn. Norite pažiūrėti? Paspauskite jį – atsisiųs tik tą vieną.
+Pokalbyje vaizdo įrašas dabar rodomas su rodykle žemyn. Norite pažiūrėti? Paspauskite jį – atsisiųsite tik tą vieną.
 
 Tai, kas jau atsisiųsta, lieka telefone. Telefonas jau pilnas? **Saugykla ir duomenys** › **Tvarkyti saugyklą** › **Didesni nei 5 MB** – ten ištrinkite didelius vaizdo įrašus. Daugiau – pamokoje [Atlaisvinkite vietos](lesson:33-free-space).

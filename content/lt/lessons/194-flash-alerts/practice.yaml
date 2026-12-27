@@ -2,18 +2,18 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys įjungia šviesą savo telefone (2–5 žingsniai).
 check:
-  - question: Dirbate su perforatoriumi, telefonas guli ant palangės ekranu žemyn. Kaip sužinosite, kad kažkas skambina?
+  - question: Dirbate su perforatoriumi, telefonas guli ant palangės ekranu žemyn. Kaip sužinosite, kad kas nors skambina?
     answers:
       - text: Išgirsiu skambutį per triukšmą.
         why: Per perforatorių skambučio greičiausiai neišgirsite. Tam ir yra šviesa.
       - text: Pamatysiu mirksinčią lemputę.
         right: true
-        why: Nugarėlė žiūri į jus, tad lemputė matosi iš toli.
+        why: Nugarėlė žiūri į jus, tad lemputę matysite iš toli.
       - text: Pajusiu vibraciją rankoje.
         why: Telefonas ne rankoje, o ant palangės. Vibracijos nepajusite.
   - question: Šviesą įjungėte, bet telefonas visą dieną kišenėje. Ar ji padės?
     answers:
-      - text: Ne, kišenėje šviesos nesimato.
+      - text: Ne, kišenėje šviesos nematyti.
         right: true
         why: Šviesa padeda, kai telefoną matote. Kišenėje lieka vibracija.
       - text: Taip, šviesa prasišvies pro audinį.
@@ -25,7 +25,7 @@ check:
       - text: Uždengiu jį rankšluosčiu.
         why: Veiks, bet yra paprasčiau. Telefonas gali nutilti pats.
       - text: Kiekvieną vakarą išimu bateriją.
-        why: Per daug vargo, ir daugumos telefonų baterijos neišimsi.
-      - text: Įjungiu netrukdymo režimą naktį.
+        why: Per daug vargo, ir daugumos telefonų baterijos neišimsite.
+      - text: Naktį įjungiu netrukdymo režimą.
         right: true
         why: Telefonas tylės ir nemirksės, o ryte vėl viskas veiks.

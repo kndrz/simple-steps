@@ -83,7 +83,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Paspauskite **Kai atrakinta** (1) – varnelė persikels čia. „iPhone“ su Face ID ji dažnai jau ten – tada nieko keisti nereikia. Užrakintame ekrane liks tik programėlės pavadinimas, be teksto.
+    text: Paspauskite **Kai atrakinta** (1) – varnelė persikels čia. „iPhone“ telefone su Face ID varnelė dažnai jau ten – tada nieko keisti nereikia. Užrakintame ekrane liks tik programėlės pavadinimas, be teksto.
     image:
       src: media/shared/lockprev/lockprev-pick-iphone.svg
       alt: '„iPhone“ ekranas su trimis pasirinkimais. Varnelė prie pirmojo. 1 – apibrėžtas antrasis.'

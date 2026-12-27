@@ -53,7 +53,7 @@ steps:
     text: Perbraukite nuo ekrano viršaus žemyn („Samsung“ – nuo viršutinio dešiniojo kampo). Palaikykite pirštą ant „Bluetooth“ ženklo (1), tada paspauskite **Susieti naują įrenginį** (2). „Samsung“ telefone tokios eilutės nėra, automobilis atsiras sąraše iškart.
     image:
       src: media/shared/bluetooth/car-bt-android.svg
-      alt: 'Du „Android“ telefonai. 1 – greitųjų nustatymų plytelė su „Bluetooth“ ženklu, apibrėžta. 2 – kitame lange apibrėžta eilutė su pliusu.'
+      alt: 'Du „Android“ telefonai. 1 – apibrėžta greitųjų nustatymų plytelė su „Bluetooth“ ženklu. 2 – kitame lange apibrėžta eilutė su pliusu.'
       marked: [Susieti naują įrenginį]
     tip: Sąraše nieko nėra, o jungiklis viršuje išjungtas? Įjunkite jį.
   - title: Atidarykite „Bluetooth“ telefone

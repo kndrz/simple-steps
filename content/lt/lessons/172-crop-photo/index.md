@@ -33,7 +33,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: „Google“ nuotraukose atidarykite nuotrauką. Apačioje paspauskite slankiklių ženklą – **Redaguoti** (1), tada **Apkirpti** (2). „Samsung Galerijoje“ – pieštuką, ir apkirpimo rėmelis atsidarys iš karto.
+    text: „Google“ nuotraukose atidarykite nuotrauką. Apačioje paspauskite slankiklių ženklą – **Redaguoti** (1), tada **Apkirpti** (2). „Samsung Galerijoje“ paspauskite pieštuką, ir apkirpimo rėmelis atsidarys iš karto.
     image:
       src: media/shared/crop/crop-android-edit.svg
       alt: 'Du telefonai. 1 – po nuotrauka apibrėžtas slankiklių ženklas. 2 – redagavimo juostoje apibrėžtas apkirpimo ženklas.'
@@ -51,7 +51,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Tempkite kampą (1) į vidų, kol liks tik dokumentas. Dokumentas šonu? Paspauskite pasukimo rodyklę. Baigę paspauskite varnelę (2), tada **Išsaugoti** (3). „Galerijoje“ varnelės nėra – iš karto **Išsaugoti**.
+    text: Tempkite kampą (1) į vidų, kol liks tik dokumentas. Dokumentas šonu? Paspauskite pasukimo rodyklę. Baigę paspauskite varnelę (2), tada **Išsaugoti** (3). „Galerijoje“ varnelės nėra – iš karto paspauskite **Išsaugoti**.
     image:
       src: media/shared/crop/crop-android-crop.svg
       alt: 'Telefonas su nuotrauka rėmelyje. 1 – apibrėžtas viršutinis kairysis rėmelio kampas. 2 – po rėmeliu dešinėje apibrėžta mėlyna varnelė. 3 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
@@ -68,4 +68,4 @@ steps:
       marked: [Atlikta]
     tip: Persigalvojote? Vėl atidarykite redagavimą ir paspauskite „Atkurti“.
 ---
-Apkirptą nuotrauką siųskite kaip įprasta – pamoka „Nufotografuokite lapą ir nusiųskite“ rodo kaip.
+Apkirptą nuotrauką siųskite kaip įprasta – kaip tai padaryti, rodo pamoka „Nufotografuokite lapą ir nusiųskite“.

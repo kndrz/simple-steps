@@ -3,8 +3,8 @@
 check:
   - question: Darbo grupė rašo vakarais, o jūs norite ramybės. Ką darote?
     answers:
-      - text: Išeinu iš grupės ir vėliau grįšiu.
-        why: Išėjus naujienų nebematysite. Užtenka grupę nutildyti.
+      - text: Išeinu iš grupės, vėliau grįšiu.
+        why: Išėję iš grupės, naujų žinučių nebematysite. Užtenka grupę nutildyti.
       - text: Nutildau grupę.
         right: true
         why: Žinutės ateis, tik telefonas neskambės.
@@ -24,7 +24,7 @@ check:
       - text: Grupė ištrinta.
         why: Ištrintos grupės sąraše nebūtų. Perbrauktas varpelis – grupė nutildyta.
       - text: Kažkas jus užblokavo grupėje.
-        why: Užblokavimas taip neatrodo. Tai jūsų pačių nutildymas.
+        why: Užblokavimas taip neatrodo. Tai reiškia, kad grupę nutildėte jūs patys.
       - text: Grupė nutildyta.
         right: true
         why: Telefonas dėl jos neskambės, kol vėl paspausite varpelį.

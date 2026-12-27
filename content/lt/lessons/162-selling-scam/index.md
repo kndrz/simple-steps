@@ -26,8 +26,8 @@ sensitive: true
 short:
   - Pinigams gauti kortelės numerio ir kodų įvesti nereikia – niekada.
   - „Pirkėjas“ siunčia nuorodą pinigams gauti ar kurjerio puslapį? Tai sukčiai.
-  - Svetainė turi savo mokėjimą? Priimkite jį tik ten. Kitaip – grynais arba pavedimu. Pavedimui užtenka jūsų sąskaitos numerio.
-  - Jau įvedėte kortelę? Skambinkite į banką numeriu ant kortelės.
+  - Skelbimų svetainė turi savo mokėjimo būdą? Pinigus priimkite tik per ją. Kitaip – grynais arba pavedimu. Pavedimui užtenka jūsų sąskaitos numerio.
+  - Jau įvedėte kortelės duomenis? Skambinkite į banką numeriu ant kortelės.
 steps:
   - title: Kaip atrodo apgaulė
     kind: read
@@ -54,10 +54,10 @@ steps:
     image:
       src: media/shared/sell-scam/card-back.svg
       alt: 'Kortelės nugarėlė. 1 – apibrėžta eilutė su telefono ženklu ir numeriu.'
-    tip: Numerio ant kortelės nėra? Jis yra banko svetainėje ir programėlėje. Skambina „bankas“, ir ekrane rodomas išsaugotas vardas? Vis tiek padėkite ragelį ir paskambinkite šiuo numeriu patys.
+    tip: Numerio ant kortelės nėra? Jį rasite banko svetainėje ar programėlėje. Skambina „bankas“, ir ekrane rodomas išsaugotas vardas? Vis tiek padėkite ragelį ir paskambinkite šiuo numeriu patys.
   - title: Jau įvedėte kortelės duomenis?
     kind: read
     text: |
       Iškart skambinkite į banką numeriu, kurį ką tik išsaugojote. Paprašykite kortelę užblokuoti. Tada praneškite policijai.
 ---
-Tikras pirkėjas moka svetainėje, jei ji turi mokėjimą, arba grynais ar pavedimu. Pavedimui užtenka sąskaitos numerio. Kaip atpažinti kitus sukčius, rodo 4 pamoka.
+Tikras pirkėjas moka svetainėje, jei ji turi mokėjimo būdą, arba grynais ar pavedimu. Pavedimui užtenka sąskaitos numerio. Kaip atpažinti kitus sukčius, rodo 4 pamoka.

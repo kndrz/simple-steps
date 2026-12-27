@@ -7,7 +7,7 @@ check:
         why: Šviesai mikrofono nereikia. Neleiskite.
       - text: Neleidžiu.
         right: true
-        why: Žibintuvėlis veiks ir be mikrofono. Jei prašo vis tiek, ištrinkite programėlę.
+        why: Žibintuvėlis veiks ir be mikrofono. Jei vis tiek prašo, ištrinkite programėlę.
       - text: Leidžiu, o vėliau pažiūrėsiu.
         why: Vėliau galite pamiršti. Geriau neleisti iš karto.
   - question: Žemėlapių programėlė prašo jūsų vietos. Ką pasirenkate?
@@ -17,7 +17,7 @@ check:
         why: Kelią rodys, o kai jos nenaudojate, vietos nežinos.
       - text: Visada, net kai jos nenaudoju.
         why: To nereikia. Užtenka leisti naudojant programą.
-      - text: Niekada – vieta yra paslaptis.
+      - text: Niekada – kur esu, niekam nesakau.
         why: Tada žemėlapis neparodys, kur esate. Leiskite naudojant programą.
   - question: Išjungėte leidimą, o programėlei jo vėliau prireikė. Ką darote?
     answers:

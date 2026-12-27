@@ -34,7 +34,7 @@ steps:
     text: |
       Dirbtuvėse ūžia staklės, o reikia pažiūrėti, kaip pakeisti filtrą.
     compare:
-      - text: Garsą iki galo
+      - text: Pagarsinti iki galo
         why: Vis tiek neišgirsite, o aplinkiniams trukdys.
         good: false
       - text: Įjungti subtitrus

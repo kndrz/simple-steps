@@ -19,12 +19,12 @@ check:
       - text: Palieku jį šlamšte, nieko nespaudžiu.
         right: true
         why: Šlamštas ten ir turi būti. Jis išsitrins pats.
-  - question: Poliklinikos priminimai apie vizitą vis patenka į šlamštą. Ką padarote, kai radote vieną?
+  - question: Poliklinikos priminimai apie vizitą vis patenka į šlamštą. Radote vieną – ką darote?
     answers:
       - text: Pažymiu „Ne šlamštas“.
         right: true
         why: Kiti to siuntėjo laiškai ateis į gautuosius.
       - text: Kas savaitę peržiūriu šlamštą ir nieko nekeičiu.
-        why: Galite. Bet pažymėjus „Ne šlamštas“ to nereikės.
+        why: Galite. Bet pažymėję „Ne šlamštas“, to nebereikės daryti.
       - text: Keičiu pašto dėžutę.
         why: Nereikia. Užtenka pažymėti „Ne šlamštas“.

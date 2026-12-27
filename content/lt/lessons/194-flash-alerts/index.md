@@ -25,7 +25,7 @@ order: 449
 group: device
 reviewed: 2026-12-26
 unverified: "„Pixel“ žodžiai – iš „Google“ pagalbos lietuviškai (dalis jos išversta automatiškai), „iPhone“ – iš „Apple“ vadovo, „Samsung“ meniu – iš „Samsung“ pagalbos; tikrame ekrane jų niekas nematė, o „Samsung“ žodžių „Pranešimas blykste“, „Fotoaparato blykstės pranešimas“ ir „Ekrano blykstės pranešimas“ lietuviškai nerasta"
-title: Tegul telefonas skambant sumirksi šviesa
+title: Tegul telefonas apie skambutį praneša šviesa
 summary: Dirbtuvėse, statybose ar prie garsaus televizoriaus skambučio negirdite? Tegul telefonas sumirksi lempute, ir skambutį pamatysite.
 minutes: 3
 recipe: how-to
@@ -99,4 +99,4 @@ steps:
       src: media/shared/flashalert/flash-test.svg
       alt: 'Kairėje – telefono ekranas su skambučiu, raudonu ir žaliu mygtukais. Rodyklė. Dešinėje – telefono nugarėlė su šviečiančia lempute.'
 ---
-Šviesa padeda, kai telefoną matote: ant darbastalio, lentynos ar sofos porankio. Naktį mirksinti lemputė gali pažadinti – tada įjunkite netrukdymo režimą, ir telefonas tylės bei nemirksės. Nebereikia? Išjunkite tą patį jungiklį.
+Šviesa padeda, kai telefoną matote: ant darbastalio, lentynos ar sofos porankio. Naktį mirksinti lemputė gali pažadinti – tada įjunkite netrukdymo režimą, ir telefonas tylės ir nemirksės. Nebereikia? Išjunkite tą patį jungiklį.

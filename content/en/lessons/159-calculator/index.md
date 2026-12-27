@@ -8,7 +8,7 @@
 # Pictures: drawings without words, only numbers and signs (media/shared/calculator/calc-*.svg).
 id: 159-calculator
 status: published
-translatedFrom: {lang: lt, source: "c3cd1c4b1c61", practice: "f9a16d0acb7e"}
+translatedFrom: {lang: lt, source: "b90ea557ace4", practice: "96274b37fe83"}
 order: 399
 group: device
 reviewed: 2026-12-26

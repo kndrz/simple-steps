@@ -9,7 +9,7 @@ check:
       - text: Siunčiu taip, kaip yra.
         why: Gavėjas turės ieškoti. Apkirpkite.
       - text: Fotografuoju iš naujo iš labai arti.
-        why: Galima, bet kraštai gali nukirsti tekstą. Apkirpti paprasčiau.
+        why: Galima, bet iš arti gali nukirpti teksto kraštus. Apkirpti paprasčiau.
   - question: Skaitiklio nuotrauka guli ant šono. Kaip ją ištiesinti?
     answers:
       - text: Pasuku telefoną siųsdamas.

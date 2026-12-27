@@ -1,11 +1,11 @@
 # „Pasitikrinkite“ 141 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Ieškote recepto, ir staiga visas ekranas raudonas, kaukia, rodo „Microsoft“ numerį. Ką darote?
+  - question: Ieškote recepto, ir staiga ekranas parausta, kaukia sirena, rodomas „Microsoft“ numeris. Ką darote?
     answers:
       - text: Uždarau naršyklę.
         right: true
-        why: Tai apgaulė. Uždarius dings ir puslapis, ir sirena.
+        why: Tai apgaulė. Uždarius naršyklę, dings ir puslapis, ir sirena.
       - text: Skambinu numeriu – gal tikrai virusas.
         why: Atsilieps sukčiai. Tikri įspėjimai numerio nerodo.
       - text: Išjungiu garsą ir skaitau toliau, ką rašo.
