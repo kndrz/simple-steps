@@ -15,7 +15,7 @@ check:
         why: Toliau telefonas pats skambins per „Wi-Fi“ ten, kur mobiliojo ryšio nėra.
       - text: Įsidiegiu naują skambučių programėlę.
         why: Programėlės nereikia. Tai telefono nustatymas – skambinate kaip įprasta, tuo pačiu numeriu.
-  - question: Įjungėte skambinimą per „Wi-Fi“ ir iš rūsio skambinate sesei. Ko jai reikia, kad galėtų atsiliepti?
+  - question: Įjungėte skambinimą per „Wi-Fi“ ir iš rūsio skambinate seseriai. Ko jai reikia, kad galėtų atsiliepti?
     answers:
       - text: Nieko – jai tai įprastas skambutis.
         right: true

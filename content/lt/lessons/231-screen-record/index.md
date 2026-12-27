@@ -91,7 +91,7 @@ steps:
       src: media/shared/screenrec/start-android.svg
       alt: 'Du „Android“ telefonai. Kairėje greitųjų nustatymų mygtukai: 1 – rodyklė žemyn nuo ekrano viršaus, 2 – apibrėžtas mygtukas su tašku apskritime. Dešinėje – langas: 3 – apibrėžtas mėlynas mygtukas.'
       marked: [Ekrano įrašas, Pradėti]
-    tip: Įrašymas prasidės po kelių sekundžių. „Samsung“ telefone perbraukite žemyn nuo viršutinio dešiniojo kampo. Ten mygtukas vadinasi „Ekrano įrašymas“, o paskui paspauskite „Pradėti įrašymą“. Mygtuko nerandate? Perbraukite mygtukus į šoną arba paspauskite pieštuką ir nuvilkite mygtuką prie kitų.
+    tip: Įrašymas prasidės po kelių sekundžių. „Samsung“ telefone perbraukite žemyn nuo viršutinio dešiniojo kampo. Ten paspauskite „Ekrano įrašymas“, tada „Pradėti įrašymą“. Mygtuko nerandate? Perbraukite mygtukus į šoną arba paspauskite pieštuką ir nuvilkite mygtuką prie kitų.
   - title: Pradėkite įrašymą
     kind: do
     only: [iphone]
@@ -104,7 +104,7 @@ steps:
       src: media/shared/screenrec/start-iphone.svg
       alt: 'Du „iPhone“ telefonai. Kairėje valdymo centras: 1 – rodyklė žemyn nuo viršutinio dešiniojo kampo, 2 – apibrėžtas mygtukas su tašku apskritime. Dešinėje – pamokos puslapis, viršuje raudonas taškas.'
       marked: [mygtuką su tašku apskritime]
-    tip: Mygtuko nėra? Valdymo centre paspauskite pliusą, tada „Įtraukti valdiklį“ ir pasirinkite „Ekrano įrašymas“. Telefonas su apvaliu mygtuku apačioje? Valdymo centrą atidarysite perbraukę aukštyn nuo ekrano apačios.
+    tip: Mygtuko nėra? Valdymo centre paspauskite pliusą, tada „Įtraukti valdiklį“ ir pasirinkite „Ekrano įrašymas“. Telefono apačioje yra apvalus mygtukas? Valdymo centrą atidarysite perbraukę aukštyn nuo ekrano apačios.
   - title: Parodykite ir sustabdykite
     kind: do
     only: [android]
@@ -123,7 +123,7 @@ steps:
     image:
       src: media/shared/screenrec/stop-iphone.svg
       alt: 'Du „iPhone“ telefonai. Kairėje pirštu slenkamas puslapis: 1 – viršuje apibrėžta juostelė su raudonu tašku. Dešinėje juostelė išsiplėtusi: 2 – apibrėžtas baltas mygtukas su raudonu kvadratėliu.'
-    tip: Vietoj taško raudonas tapo laikrodis viršuje kairėje? Paspauskite jį, tada „Stabdyti“.
+    tip: Vietoj taško viršuje kairėje paraudo laikrodis? Paspauskite jį, tada „Stabdyti“.
   - title: Raskite ir peržiūrėkite įrašą
     kind: do
     only: [android]
@@ -148,19 +148,19 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarytame įraše paspauskite bendrinimo ženklą – tris sujungtus taškus (1). Pasirinkite programėlę, kurioje susirašinėjate (2), tada žmogų, ir išsiųskite.
+    text: Atidarytame įraše paspauskite bendrinimo ženklą – tris sujungtus taškus (1). Pasirinkite programėlę, kurioje susirašinėjate (2), tada žmogų ir išsiųskite.
     image:
       src: media/shared/screenrec/send-android.svg
       alt: 'Du „Android“ telefonai. Kairėje atidarytas įrašas: 1 – apačioje apibrėžtas pirmasis ženklas, trys sujungti taškai. Dešinėje – langas su žmonėmis ir programėlėmis: 2 – apibrėžta mėlyna.'
-    tip: Ženklų po įrašu nematote? Vieną kartą paspauskite įrašą – jie atsiras. Savo programėlės nematote? Perbraukite programėles – kitos yra toliau.
+    tip: Ženklų po įrašu nematote? Vieną kartą paspauskite įrašą – jie atsiras. Savo programėlės nematote? Perbraukite programėles į šoną – kitos yra toliau.
   - title: Nusiųskite įrašą
     kind: do
     only: [iphone]
     away: true
-    text: Atidarytame įraše paspauskite bendrinimo ženklą – kvadratą su rodykle aukštyn (1). Pasirinkite programėlę, kurioje susirašinėjate (2), tada žmogų, ir išsiųskite.
+    text: Atidarytame įraše paspauskite bendrinimo ženklą – kvadratą su rodykle aukštyn (1). Pasirinkite programėlę, kurioje susirašinėjate (2), tada žmogų ir išsiųskite.
     image:
       src: media/shared/screenrec/send-iphone.svg
       alt: 'Du „iPhone“ telefonai. Kairėje atidarytas įrašas: 1 – apačioje apibrėžtas pirmasis ženklas, kvadratas su rodykle aukštyn. Dešinėje – langas su žmonėmis ir programėlėmis: 2 – apibrėžta žalia.'
-    tip: Ženklų po įrašu nematote? Vieną kartą paspauskite įrašą – jie atsiras. Savo programėlės nematote? Perbraukite programėles – kitos yra toliau.
+    tip: Ženklų po įrašu nematote? Vieną kartą paspauskite įrašą – jie atsiras. Savo programėlės nematote? Perbraukite programėles į šoną – kitos yra toliau.
 ---
 Kai kas nors iš tikrųjų neveiks, pradėkite įrašymą, atidarykite tą programėlę ir pakartokite tai, kas nepavyksta. Įrašas būna be jūsų balso, todėl žinutėje šalia jo parašykite, ko tikėjotės.

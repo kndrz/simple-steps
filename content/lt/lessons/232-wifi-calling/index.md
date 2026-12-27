@@ -138,7 +138,7 @@ steps:
     text: Ten, kur ryšys silpnas, o „Wi-Fi“ veikia, perbraukite žemyn nuo viršutinio dešiniojo ekrano kampo (1). Šalia operatoriaus pavadinimo matote „Wi-Fi“ (2)? Skambinkite artimajam kaip įprasta.
     image:
       src: media/shared/wificall/call-iphone.svg
-      alt: '„iPhone“ Valdymo centras. 1 – apibrėžtas braukimas žemyn nuo viršutinio dešiniojo kampo. Viršutinė eilutė padidinta: 2 – po operatoriaus pavadinimo apibrėžtas žodis „Wi-Fi“.'
-    tip: Žodžio „Wi-Fi“ nėra? Palaukite porą minučių ir patikrinkite, ar telefonas prisijungęs prie „Wi-Fi“. Telefonas su apvaliu mygtuku apačioje? Braukti nereikia – žodis „Wi-Fi“ matyti ekrano viršuje.
+      alt: '„iPhone“ Valdymo centras. 1 – rodyklė žemyn nuo viršutinio dešiniojo kampo. Viršutinė eilutė padidinta: 2 – po operatoriaus pavadinimo apibrėžtas žodis „Wi-Fi“.'
+    tip: Žodžio „Wi-Fi“ nėra? Palaukite porą minučių ir patikrinkite, ar telefonas prisijungęs prie „Wi-Fi“. Telefono apačioje yra apvalus mygtukas? Braukti nereikia – žodis „Wi-Fi“ matyti ekrano viršuje.
 ---
 Įjungti užtenka vieną kartą. Toliau telefonas renkasi pats: kur mobilusis ryšys geras, skambina kaip įprasta, o kur silpnas – per „Wi-Fi“.

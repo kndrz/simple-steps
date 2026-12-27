@@ -67,7 +67,7 @@ skills: {screen-reader-off: Išjungti netyčia įsijungusį ekrano skaitytuvą}
 platforms: [android, iphone]
 short:
   - Telefonas kalba, o palietus tik atsiranda rėmelis? Netyčia įsijungė ekrano skaitytuvas. Telefonas nesugedo.
-  - Kol skaitytuvas įjungtas, palieskite vieną kartą, tada greitai paspauskite du kartus. Sąrašą slinkite dviem pirštais („iPhone“ telefone – trimis).
+  - Kol skaitytuvas įjungtas, tai, ką norite atidaryti, palieskite vieną kartą, tada greitai paspauskite du kartus. Sąrašą slinkite dviem pirštais („iPhone“ telefone – trimis).
   - 'Greitasis būdas: „Android“ telefone apie 3 sekundes palaikykite nuspaudę abu garsumo mygtukus, „iPhone“ telefone tris kartus greitai paspauskite šoninį mygtuką. Kai telefonas nekalba, to nedarykite – taip skaitytuvas ir įsijungia.'
   - Nepavyko? „Android“ telefone atidarykite programėlę „Nustatymai“, tada „Pritaikomumas“ („Samsung“ telefone – „Prieiga neįgaliesiems“) › „TalkBack“ ir išjunkite viršutinį jungiklį.
   - „iPhone“ telefone atidarykite programėlę „Nustatymai“, tada „Prieinamumas“ › „VoiceOver“ ir išjunkite jungiklį.
@@ -85,11 +85,11 @@ steps:
   - title: Greitasis būdas
     kind: read
     only: [android]
-    text: Telefonas kalba? Vienu metu nuspauskite abu garsumo mygtukus (1) ir palaikykite apie 3 sekundes. Telefonas pasakys, kad „TalkBack“ išjungtas, ir rėmelis dings. Kai telefonas nekalba, abiejų mygtukų kartu nelaikykite – taip skaitytuvas ir įsijungia.
+    text: Telefonas kalba? Vienu metu nuspauskite abu garsumo mygtukus (1) ir palaikykite apie 3 sekundes. Telefonas pasakys, kad „TalkBack“ išjungtas, ir rėmelis dings. Kai telefonas nekalba, abiejų mygtukų kartu nelaikykite nuspaudę – taip skaitytuvas ir įsijungia.
     image:
       src: media/shared/screenreader/quick-android.svg
       alt: 'Du „Android“ telefonai. Kairysis kalba: šalia garso bangos, programėlė apvesta žaliu rėmeliu. 1 – apibrėžti garsumo mygtukai šone, į juos rodo dvi rodyklės. Dešinysis nutilęs, rėmelio nebėra.'
-    tip: Niekas nepasikeitė? Šis būdas veikia tik tada, kai įjungtas „TalkBack“ spartusis klavišas. Tada skaitytuvą išjunkite nustatymuose. Kaip tai padaryti, rodo kiti du žingsniai.
+    tip: Niekas nepasikeitė? Šis būdas veikia tik tada, kai įjungtas „TalkBack“ spartusis klavišas. Skaitytuvą išjunkite nustatymuose. Kaip tai padaryti, rodo kiti du žingsniai.
   - title: Greitasis būdas
     kind: read
     only: [iphone]
@@ -97,7 +97,7 @@ steps:
     image:
       src: media/shared/screenreader/quick-iphone.svg
       alt: 'Du „iPhone“ telefonai. Kairysis kalba: šalia garso bangos, programėlė apvesta juodu rėmeliu. 1 – apibrėžtas šoninis mygtukas, šalia trys taškai. Dešinysis nutilęs, rėmelio nebėra.'
-    tip: Telefonas su apvaliu mygtuku apačioje? Tris kartus paspauskite jį. Niekas nepasikeitė? Šis būdas veikia tik tada, kai nustatyta „Prieinamumo sparčioji komanda“. Tada skaitytuvą išjunkite nustatymuose. Kaip tai padaryti, rodo kiti du žingsniai.
+    tip: Telefono apačioje yra apvalus mygtukas? Tris kartus paspauskite jį. Niekas nepasikeitė? Šis būdas veikia tik tada, kai nustatyta „Prieinamumo sparčioji komanda“. Skaitytuvą išjunkite nustatymuose. Kaip tai padaryti, rodo kiti du žingsniai.
   - title: Atidarykite skaitytuvo nustatymus
     kind: read
     only: [android]

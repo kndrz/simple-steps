@@ -40,7 +40,7 @@ order: 501
 group: device
 reviewed: 2026-12-27
 countryChecked: [step 1 tip]
-translatedFrom: {lang: lt, source: "0ee6cc42bdfb", practice: "6757ac89c6ad"}
+translatedFrom: {lang: lt, source: "a039f3505da0", practice: "6771d29a0069"}
 unverified: "Nobody tried the Settings search for “Wi-Fi calling” on a real Android phone; the Pixel, Samsung and iPhone words come from the help pages (2026-12-27), nobody has seen them on a real screen"
 title: Weak signal at home? Call over Wi-Fi
 summary: Calls break up in the basement, the workshop or a house in the country? Turn on one switch, and the phone calls over your home Wi-Fi, with the same number.

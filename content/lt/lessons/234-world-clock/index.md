@@ -53,7 +53,7 @@ skills: {world-clock: Pamatyti kito miesto laiką telefone}
 platforms: [android, iphone]
 short:
   - Atidarykite programėlę **Laikrodis** ir paspauskite **Pasaulio laikrodis**.
-  - Paspauskite **+**, įrašykite miesto pavadinimą ir paspauskite miestą sąraše.
+  - Paspauskite **+**, įrašykite miesto pavadinimą ir paspauskite jį sąraše.
   - Miestas liks sąraše – bet kada pamatysite, kiek ten dabar valandų.
   - Miesto nerandate? Ieškokite didesnio miesto netoliese – laikas ten tas pats.
 steps:
@@ -91,7 +91,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Įrašykite kelias pirmąsias miesto pavadinimo raides (1). Paspauskite miestą sąraše (2). „Samsung“ telefone dar paspauskite „Pridėti“.
+    text: Įrašykite kelias pirmąsias miesto pavadinimo raides (1). Sąraše paspauskite miesto pavadinimą (2). „Samsung“ telefone dar paspauskite „Pridėti“.
     image:
       src: media/shared/worldclock/find-android.svg
       alt: '„Android“ telefonas su klaviatūra. 1 – viršuje apibrėžtas paieškos laukelis su keliomis įrašytomis raidėmis. 2 – apibrėžta pirmoji rastų miestų sąrašo eilutė.'
@@ -100,7 +100,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Įrašykite kelias pirmąsias miesto pavadinimo raides (1). Paspauskite miestą sąraše (2).
+    text: Įrašykite kelias pirmąsias miesto pavadinimo raides (1). Sąraše paspauskite miesto pavadinimą (2).
     image:
       src: media/shared/worldclock/find-iphone.svg
       alt: '„iPhone“ telefonas su klaviatūra. 1 – apibrėžtas paieškos laukelis su keliomis įrašytomis raidėmis. 2 – apibrėžta pirmoji rastų miestų sąrašo eilutė.'
@@ -108,7 +108,7 @@ steps:
   - title: Pažiūrėkite, kiek ten valandų
     kind: do
     away: true
-    text: Miestas atsirado sąraše. Dideli skaičiai rodo, kiek ten dabar valandų (1). Smulkiau parašyta, keliomis valandomis ten vėliau ar anksčiau nei pas jus (2).
+    text: Miestas atsirado sąraše. Dideli skaičiai rodo, kiek ten dabar valandų (1). Smulkesniu šriftu parašyta, keliomis valandomis ten vėliau ar anksčiau nei pas jus (2).
     image:
       src: media/shared/worldclock/read.svg
       alt: 'Telefonas su miestų sąrašu, viršuje – jūsų laikas 20:00. Pirmasis miestas padidintas: 1 – apibrėžtas jo laikas 18:00, 2 – po miesto pavadinimu apibrėžtas skirtumas −2.'

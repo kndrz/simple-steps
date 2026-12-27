@@ -20,7 +20,7 @@ check:
         why: Telefonas lygina tik tai, kas įrašyta. Vardai ir numeriai skiriasi – jam tai du žmonės.
       - text: Ne, nes ir vardai, ir numeriai skiriasi.
         right: true
-        why: Telefonas siūlo sujungti tik sutampančius kontaktus. Antrą numerį įrašykite į vieną kontaktą patys, o kitą ištrinkite.
+        why: Telefonas siūlo sujungti tik sutampančius kontaktus. Antrą numerį įrašykite į vieną kontaktą patys, o kitą kontaktą ištrinkite.
       - text: Taip, jei telefoną išjungsiu ir vėl įjungsiu.
         why: Tai nieko nepakeis. Telefonas lygina tik tai, kas įrašyta kontaktuose.
   - question: Telefonas siūlo sujungti du kontaktus „Jonas“. Vienas iš jų – jūsų brolis, kitas – kaimynas. Ką darote?

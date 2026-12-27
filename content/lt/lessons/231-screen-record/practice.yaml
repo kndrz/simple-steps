@@ -22,13 +22,13 @@ check:
         right: true
         why: Įraše lieka viskas, kas buvo ekrane. Peržiūrėkite jį prieš siųsdami, o jei reikia – įrašykite iš naujo.
       - text: Įrašymas pats sustos.
-        why: Nesustos. Telefonas įrašo toliau, kol sustabdote patys.
+        why: Nesustos. Telefonas įrašo toliau, kol nesustabdote patys.
   - question: Įrašėte, kaip telefone iššoka spausdintuvo klaida, ir sustabdėte įrašymą. Kur dabar įrašas?
     answers:
       - text: Telefone, tarp nuotraukų ir vaizdo įrašų.
         right: true
         why: Ten jį peržiūrėsite ir bendrinimo ženklu nusiųsite į pokalbį.
       - text: Jis jau nusiųstas tam, kas man padeda.
-        why: Telefonas pats nieko nesiunčia. Įrašas lieka telefone, kol jį nusiunčiate.
+        why: Telefonas pats nieko nesiunčia. Įrašas lieka telefone, kol jo nenusiunčiate.
       - text: Jis dingo, kai sustabdžiau įrašymą.
         why: Nedingo. Sustabdytas įrašas išsaugomas tarp nuotraukų ir vaizdo įrašų.

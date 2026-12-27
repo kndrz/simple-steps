@@ -77,7 +77,7 @@ steps:
       src: media/shared/mergecontact/open-android.svg
       alt: 'Du „Android“ telefonai. 1 – kontaktų sąrašo apačioje apibrėžtas trečias, dešinysis mygtukas. 2 – atsidariusiame sąraše apibrėžta pirmoji eilutė su žvaigždute.'
       marked: [Tvarkyti, Sujungti ir pataisyti]
-    tip: Vietoj „Tvarkyti“ matote „Pataisyti ir tvarkyti“? Tai tas pats mygtukas. Telefone yra kelios „Google“ paskyros? Viršuje dešinėje paspauskite savo nuotrauką ir pasirinkite tą, kurioje laikote kontaktus.
+    tip: Vietoj „Tvarkyti“ matote „Pataisyti ir tvarkyti“? Tai tas pats mygtukas. Telefone yra kelios „Google“ paskyros? Viršuje dešinėje paspauskite savo nuotrauką ir pasirinkite paskyrą, kurioje laikote kontaktus.
   - title: Raskite, kur sujungti
     kind: do
     only: [iphone]
@@ -111,7 +111,7 @@ steps:
   - title: Patikrinkite
     kind: do
     away: true
-    text: Kontaktų sąraše paspauskite sujungto žmogaus vardą (1). Kontakte turi būti abu jo numeriai (2).
+    text: Kontaktų sąraše paspauskite sujungtą kontaktą (1). Jame turi būti abu numeriai (2).
     image:
       src: media/shared/mergecontact/check.svg
       alt: 'Du telefonai. 1 – kontaktų sąraše apibrėžta antroji eilutė. 2 – atsidariusiame kontakte apibrėžti du numeriai: +000 600 11111 ir +000 600 22222.'

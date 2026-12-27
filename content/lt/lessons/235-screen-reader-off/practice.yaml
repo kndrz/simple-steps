@@ -8,7 +8,7 @@ check:
       alt: Telefonas, šalia jo – garso bangos. Ekrano apačioje mėlyna programėlė su telefono rageliu apvesta rėmeliu.
     answers:
       - text: Spaudžiu piktogramą stipriau ir ilgiau.
-        why: Stiprumas nepadės. Įjungtas ekrano skaitytuvas – vienas palietimas tik pažymi.
+        why: Jėga nepadės. Įjungtas ekrano skaitytuvas – vienas palietimas tik pažymi.
       - text: Greitai paspaudžiu du kartus.
         right: true
         why: Kol skaitytuvas įjungtas, programėlę atidaro du greiti paspaudimai.

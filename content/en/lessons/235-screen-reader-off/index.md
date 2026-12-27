@@ -60,7 +60,7 @@ status: published
 order: 504
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "8cc6ddd9c4cc", practice: "93d03a4e8de3"}
+translatedFrom: {lang: lt, source: "4cd3602d9d62", practice: "3852cc3421df"}
 unverified: "The settings words come from Google's, Samsung's and Apple's help pages (2026-12-27); nobody has seen them on a real phone in this language, and the body of Apple's English pages could not be opened that day"
 title: The phone reads everything aloud? Turn off the screen reader
 summary: 'Your phone started talking, and presses no longer work? It is not broken: the screen reader came on by accident. You turn it off in a minute.'

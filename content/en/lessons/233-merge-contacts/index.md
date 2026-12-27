@@ -42,7 +42,7 @@ status: published
 order: 502
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "a077303f5819", practice: "a337b1e85f84"}
+translatedFrom: {lang: lt, source: "977eccafaaa0", practice: "0a66413beccb"}
 unverified: "Samsung's merge line and key are named differently from phone to phone; nobody has seen Google's Organize, Merge & fix, Merge duplicates and Merge all or the iPhone's View Duplicates and Merge All on a real phone in this language"
 title: Merge contacts saved twice
 summary: The same person is in your contacts two or three times? The phone finds them and merges them into one, with every number.
