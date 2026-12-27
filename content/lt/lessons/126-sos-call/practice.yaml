@@ -7,7 +7,7 @@ check:
         right: true
         why: Telefonas paskambins 112 ir be kodo.
       - text: Bandau prisiminti kodą ir surinkti numerį ranka.
-        why: Lėta. Šoniniai mygtukai paskambins be kodo.
+        why: Užtruksite. Šoniniai mygtukai paskambins be kodo.
       - text: Laukiu, kol kas nors praeis pro šalį.
         why: Gali tekti ilgai laukti. Šoniniai mygtukai paskambins iškart.
   - question: Netyčia paskambinote 112 ir atsiliepė operatorius. Ką darote?

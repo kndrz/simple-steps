@@ -26,17 +26,17 @@ skills: {scan-document: Nuskenuoti dokumentą telefonu}
 platforms: [android, iphone]
 short:
   - Telefonas turi skenerį – jis ištiesina lapą ir išsaugo PDF.
-  - „iPhone“ – „Užrašai“, naujas užrašas, sąvaržėlė, tada **Nuskaityti dokumentą**.
-  - „Android“ – „Google“ diskas, apačioje dešinėje fotoaparato ženklas.
+  - „iPhone“ telefone atidarykite „Užrašai“, sukurkite naują užrašą, paspauskite sąvaržėlę, tada **Nuskaityti dokumentą**.
+  - „Android“ telefone atidarykite „Google“ diską ir apačioje dešinėje paspauskite fotoaparato ženklą.
   - Laikykite telefoną virš lapo, kol mėlynas rėmelis apibrėš puslapį. Baigę paspauskite **Atlikta**, „Android“ – dar ir „Išsaugoti“.
-  - Išsiųsti padės 51 pamoka.
+  - Kaip dokumentą išsiųsti, rodo 51 pamoka.
 steps:
   - title: Įstaiga prašo dokumento PDF formatu
     kind: read
     text: |
       Reikia nusiųsti pasirašytą prašymą. Skenerio namuose nėra.
     compare:
-      - text: Nufotografuoti fotoaparatu
+      - text: Paprastai nufotografuoti
         why: Artimiesiems tiktų, bet lapas išeina kreivas, su šešėliu, o ne PDF. Įstaiga gali nepriimti.
         good: false
       - text: Nuskenuoti telefonu
@@ -46,7 +46,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite „Užrašai“ ir sukurkite naują užrašą. Apačioje paspauskite sąvaržėlę (1), tada **Nuskaityti dokumentą** (2).
+    text: Atidarykite programėlę „Užrašai“ ir sukurkite naują užrašą. Apačioje paspauskite sąvaržėlę (1), tada **Nuskaityti dokumentą** (2).
     image:
       src: media/shared/scan/scan-iphone.svg
       alt: 'Telefone užrašas, jo apačia parodyta dar kartą, padidinta. 1 – apačioje apibrėžta sąvaržėlė. 2 – iššokusiame meniu apibrėžta eilutė su rėmelio ženklu.'
@@ -60,7 +60,7 @@ steps:
     image:
       src: media/shared/scan/scan-android.svg
       alt: 'Telefone failų sąrašas. 1 – apačioje dešinėje apibrėžtas mygtukas su fotoaparato ženklu.'
-    tip: Programėlės nėra? Ją rasite „Google Play“ – 34 pamoka parodo, kaip įdiegti.
+    tip: Programėlės nėra? Ją rasite „Google Play“ – kaip įdiegti, rodo 34 pamoka.
   - title: Nuskenuokite lapą
     kind: do
     only: [iphone]

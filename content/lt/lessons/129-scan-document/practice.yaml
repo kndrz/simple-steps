@@ -5,7 +5,7 @@ check:
     answers:
       - text: Nuskenuoju ir siunčiu PDF.
         right: true
-        why: Telefonas išsaugos tiesų PDF.
+        why: Telefonas išsaugos tvarkingą PDF.
       - text: Važiuoju į biurą su popieriniu lapu.
         why: Nebūtina. Telefonas nuskenuos per minutę.
       - text: Nufotografuoju ir siunčiu nuotrauką.

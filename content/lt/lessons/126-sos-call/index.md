@@ -33,10 +33,10 @@ platforms: [android, iphone]
 sensitive: true
 short:
   - Telefonas paskambina 112 šoniniais mygtukais – atrakinti nereikia.
-  - „iPhone“ – kartu laikykite šoninį ir garsumo mygtuką, kol baigsis atgalinis skaičiavimas.
-  - „Android“ – greitai 5 kartus paspauskite šoninį mygtuką, kuriuo išjungiate ekraną.
+  - „iPhone“ telefone kartu laikykite šoninį ir garsumo mygtuką, kol baigsis atgalinis skaičiavimas.
+  - „Android“ telefone greitai 5 kartus paspauskite šoninį mygtuką, kuriuo išjungiate ekraną.
   - Paskambinote netyčia? Nepadėkite ragelio – pasakykite, kad pagalbos nereikia.
-  - Mokantis mygtukų nespauskite – užtenka patikrinti nustatymą.
+  - Bandydami mygtukų nespauskite – užtenka patikrinti nustatymą.
 steps:
   - title: „iPhone“ telefone – du mygtukai
     kind: read
@@ -50,7 +50,7 @@ steps:
     kind: read
     only: [android]
     text: |
-      Tik perskaitykite – dabar nespauskite. Nelaimės atveju greitai 5 kartus paspauskite šoninį mygtuką (1), kuriuo išjungiate ekraną. Atsiras raudonas apskritimas: palaikykite jį pirštu, kol telefonas paskambins 112. Kai kuriuose telefonuose jis paskambina pats po 5 sekundžių.
+      Tik perskaitykite – dabar nespauskite. Nelaimės atveju greitai 5 kartus paspauskite šoninį mygtuką (1), kuriuo išjungiate ekraną. Atsiras raudonas apskritimas: palaikykite jį pirštu, kol telefonas paskambins 112. Kai kurie telefonai po 5 sekundžių paskambina patys.
     image:
       src: media/shared/sos/sos-android.svg
       alt: 'Telefonas su dideliu raudonu apskritimu ekrane, dešinysis jo šonas parodytas dar kartą, padidintas. 1 – apibrėžtas viršutinis šoninis mygtukas, šalia penki taškai.'
@@ -63,7 +63,7 @@ steps:
         why: Nedarykite taip. Tarnyba gali perskambinti ar net atvažiuoti.
         good: false
       - text: Pasakyti, kad suklydote ir pagalbos nereikia
-        why: Tinka. Operatorius pažymės ir galės padėti kitiems.
+        why: Tinka. Operatorius tai pažymės ir galės padėti kitiems.
         good: true
   - title: Patikrinkite nustatymą
     kind: do
@@ -80,12 +80,12 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Mygtukų nespauskite. Atidarykite **Nustatymai**, tada **Sauga ir kritinė padėtis** ir **Pagalbos iškvietimas kritiniu atveju** (1). Patikrinkite, ar skambins 112. Matote „Pradėti sąranką“? Paspauskite ir sekite žingsnius.
+    text: Mygtukų nespauskite. Atidarykite programėlę **Nustatymai**, tada **Sauga ir kritinė padėtis** ir **Pagalbos iškvietimas kritiniu atveju** (1). Patikrinkite, ar skambins 112. Matote „Pradėti sąranką“? Paspauskite ir atlikite nurodytus žingsnius.
     image:
       src: media/shared/sos/sos-settings-android.svg
       alt: 'Telefone nustatymų sąrašas. 1 – apibrėžta eilutė su raudonu ženklu.'
       marked: [Pagalbos iškvietimas kritiniu atveju]
       unmarked: {Nustatymai: earlier, Sauga ir kritinė padėtis: earlier}
-    tip: '„Samsung“ telefone – „Saugumas ir pavojus“, tada SOS eilutė. Ten pat patikrinkite, kokiu numeriu skambins.'
+    tip: '„Samsung“ telefone atidarykite „Saugumas ir pavojus“, tada SOS eilutę. Ten pat patikrinkite, kokiu numeriu skambins.'
 ---
-Telefonas lėktuvo režimu ar taupo akumuliatorių? Tada „Android“ penki paspaudimai neveikia – skambinkite 112 įprastai. „iPhone“ po skambučio parašys ir jūsų artimiesiems – kaip juos nurodyti, rodo 60 pamoka.
+Įjungtas lėktuvo režimas ar akumuliatoriaus taupymas? Tada „Android“ telefone penki paspaudimai gali neveikti – skambinkite 112 įprastai. Po skambučio „iPhone“ dar parašys jūsų artimiesiems – kaip juos nurodyti, rodo 60 pamoka.
