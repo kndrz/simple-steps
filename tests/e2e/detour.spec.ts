@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 /** A step can send the learner to learn a skill, and bring them back to that very step (src/scripts/detour.ts). */
 const STEP = 'lessons/26-buy-cinema-ticket/3/';
 /** The step's own key, not the one in "Stuck?" (stuck-screenshot.spec.ts). */
-const STEP_KEY = '[data-detour]:not([data-help] [data-detour])';
+const STEP_KEY = '[data-detour]:not([data-help] [data-detour]):visible'; // a phone's stands before Copy, a wide screen's after (one in sight)
 const kept = () => Object.keys(sessionStorage).filter((k) => k.endsWith(':detour'));
 
 test('the detour key leads to the lesson, and its end back to the same step', async ({ page }) => {
