@@ -1,0 +1,33 @@
+# "Test yourself" for lesson 279 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You sent a tradesperson a photo of your wall with the crack circled in red. Why circle it?
+    image:
+      src: media/shared/markup/sent.svg
+      alt: 'A chat on a phone. In the message sent, a photo of a wall; the crack in it is circled with a red line.'
+    answers:
+      - text: They see right away where to look.
+        right: true
+        why: A circled spot explains it faster than words.
+      - text: The photo is saved better that way.
+        why: Marks don't protect the photo. They only show where to look.
+      - text: Otherwise they can't open it.
+        why: They can open it without marks too. You circle it so it's clear where to look.
+  - question: A friend has to press one button on their phone. What's the quickest way to show them which one?
+    answers:
+      - text: I circle the button in a screenshot.
+        right: true
+        why: Your friend will see at once which button to press.
+      - text: I describe at length where it is.
+        why: That works too, but it's easy to get wrong. Circling it is quicker.
+      - text: I send a screenshot with no marks.
+        why: Your friend won't know which button you mean. Circle it.
+  - question: On an Android phone, you've finished drawing. How do you save it so that the original photo stays too?
+    answers:
+      - text: I press “Save as copy”.
+        right: true
+        why: You'll have both – with the marks and without them.
+      - text: I press “Save”.
+        why: Then the marks stay on the photo itself. Choose the copy.
+      - text: I take a screenshot.
+        why: You'll get a poorer photo. Choose the copy.
