@@ -103,6 +103,8 @@ export function deviceForNext(next: DeviceLesson | null | undefined, device: str
   return device && next && variantsOf(next)?.[device] ? device : undefined;
 }
 
+export type DevicePreference = (choices: readonly string[]) => string | undefined;
+
 export interface DeviceGuess {
   /** The device whose steps are counted. */
   device: string;
@@ -112,7 +114,7 @@ export interface DeviceGuess {
 
 /**
  * Which device's steps to count. The address wins (`urlDevice`). Otherwise the steps seen tell
- * it when every one of them is in the steps of exactly one device. Not known: the steps seen fit
+ * it when they fit one device, the remembered choice, or one complete path. Still unknown when they fit
  * several devices (nothing that tells them apart was seen yet, or two devices share those steps:
  * a Chromebook learner must not be sent to the Mac pages because both have the same list), or
  * steps of two devices were seen (the learner changed device). The best guess is then the device
@@ -127,6 +129,7 @@ export function deviceFor(
   variants: Variants,
   urlDevice?: string,
   finished: readonly string[] = [],
+  prefer?: DevicePreference,
 ): DeviceGuess {
   const devices = Object.keys(variants);
   if (urlDevice && devices.includes(urlDevice)) return { device: urlDevice, known: true };
@@ -136,8 +139,13 @@ export function deviceFor(
   const fits = devices.filter((d) => seen.every((n) => variants[d]?.includes(n)));
   const pool = devices.filter((d) => finished.includes(d));
   const from = pool.length ? pool : devices;
-  const only = fits.length === 1 ? fits[0] : undefined;
-  if (only !== undefined && from.includes(only)) return { device: only, known: true };
+  const candidates = fits.filter((d) => from.includes(d));
+  const choice = prefer?.(candidates);
+  if (choice && candidates.includes(choice)) return { device: choice, known: true };
+  // A complete short path can also be the start of a longer one (Chromebook and Windows).
+  const complete = candidates.filter((d) => seen.length > 0 && variants[d]?.length === seen.length);
+  const matches = complete.length ? complete : candidates;
+  if (matches[0]) return { device: matches[0], known: matches.length === 1 };
   let best = from[0] ?? '';
   let most = -1;
   for (const d of from) {
@@ -189,6 +197,7 @@ export function viewFor(
   steps: Variants | number,
   urlDevice?: string,
   ticks?: readonly number[],
+  prefer?: DevicePreference,
 ): View {
   // A ticked step was seen, even when only the tick came here (sync keeps visits on each device).
   const seenSteps = [...(progress?.seenSteps ?? []), ...(progress?.doneSteps ?? [])];
@@ -206,7 +215,7 @@ export function viewFor(
     const done = progress?.doneSteps ?? [];
     const ticked = on(done);
     const finished = ticked.length ? ticked : on([...done, ...(progress?.added ?? [])]);
-    ({ device, known } = deviceFor(seenSteps, steps, urlDevice, finished));
+    ({ device, known } = deviceFor(seenSteps, steps, urlDevice, finished, prefer));
     list = steps[device] ?? [];
   }
   const seen = new Set(seenSteps);

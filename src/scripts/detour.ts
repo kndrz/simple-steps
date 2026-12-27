@@ -5,6 +5,7 @@
  * tab closes (docs/SECURITY-MODEL.md, "What the browser stores"); nothing is sent.
  */
 import { clientSettings } from '../lib/progress';
+import { EVERY_DEVICE } from '../lib/progress/devices';
 import { browserDevice } from '../lib/progress/my-device';
 
 /**
@@ -17,10 +18,23 @@ import { browserDevice } from '../lib/progress/my-device';
 export interface Detour {
   lesson: string;
   to: string;
+  fragment?: string;
   step: string;
   title: string;
   back?: true;
   help?: true;
+}
+
+/** Only the questions page's navigation belongs in the return link. Keep comparisons pathname-only. */
+export function checkFragment(path: string, hash: string): string {
+  if (!path.endsWith('/check/')) return '';
+  const params = new URLSearchParams(hash.slice(1));
+  const kept = new URLSearchParams();
+  const from = params.get('from');
+  const device = params.get('device');
+  if (from && ['lesson', 'home', 'progress', 'practice'].includes(from)) kept.set('from', from);
+  if (device && EVERY_DEVICE.some((d) => d === device)) kept.set('device', device);
+  return kept.toString() ? `#${kept}` : '';
 }
 
 const key = () => `${clientSettings().siteId}:detour`;
@@ -44,6 +58,7 @@ function whole(value: unknown): Detour | undefined {
   if ((d.back !== undefined && d.back !== true) || (d.help !== undefined && d.help !== true)) return undefined;
   // A step number and a lesson's title, never a sentence of somebody else's: they become the key's words.
   if (!/^\d{1,3}$/.test(d.step ?? '') || (d.title ?? '').length > 120) return undefined;
+  if (d.fragment !== undefined && (typeof d.fragment !== 'string' || d.fragment !== checkFragment(d.to, d.fragment))) return undefined;
   return d as Detour;
 }
 
@@ -157,6 +172,7 @@ export function initDetour(root: ParentNode = document) {
       const from: Detour = {
         lesson: a.dataset.detour ?? '',
         to: location.pathname,
+        fragment: checkFragment(location.pathname, location.hash),
         step: a.dataset.detourStep ?? '',
         title: a.dataset.detourTitle ?? '',
         // The key in "Stuck?": back on the step, the line says to take the screenshot and ask again.
@@ -184,9 +200,10 @@ export function initDetour(root: ParentNode = document) {
   if (!from || from.to === location.pathname) return;
   // The last step of the lesson the detour was for: its main key goes straight back to the step left
   // ("Back to step 3"), past the questions and the end page (they wait for another day).
+  const href = from.to + (from.fragment ?? '');
   const last = root.querySelector<HTMLAnchorElement>('a[data-last-step][data-detour-done]');
   if (last && here === from.lesson) {
-    last.setAttribute('href', from.to);
+    last.setAttribute('href', href);
     onBack(last);
     const words = last.querySelector('span');
     if (words && last.dataset.detourDone) words.textContent = last.dataset.detourDone.replace('{n}', from.step);
@@ -196,7 +213,7 @@ export function initDetour(root: ParentNode = document) {
     const link = line.querySelector('a');
     const words = line.querySelector<HTMLElement>('[data-text]');
     if (!link || !words) continue;
-    link.setAttribute('href', from.to);
+    link.setAttribute('href', href);
     onBack(link);
     words.textContent = (words.dataset.text ?? '').replace('{n}', from.step).replace('{title}', () => from.title);
     line.hidden = false;

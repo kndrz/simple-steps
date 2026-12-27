@@ -3,6 +3,9 @@ import { isLocaleCode, LOCALE_EXAMPLES } from './locale-code.ts';
 import { COUNTRY_SITES } from './config.ts';
 import { BROWSER_WAYS, type OpenField, openLink, openProblems } from './open-link.ts';
 
+// Validate trimmed content without changing the words to copy or the initial text of a practice field.
+const nonblank = z.string().regex(/\S/, 'must contain more than whitespace');
+
 /** A file under public/, written without a leading slash, e.g. "media/lt/01-email/step-1.webp". */
 const publicPath = z.string().regex(/^(?!\/)(?!https?:)[\w./-]+$/, 'a path inside public/, no leading "/" and no web address');
 
@@ -12,17 +15,17 @@ export const UNMARKED_WHY = ['earlier', 'later', 'device', 'shown'] as const;
 const image = z.object({
   src: publicPath,
   /** Describe what the picture shows, in the lesson's language. */
-  alt: z.string().min(1),
+  alt: nonblank,
   /**
    * One line shown under the picture. Required for other companies' screenshots
    * (public/third-party/): the trademark line, e.g. "Gmail is a trademark of Google LLC."
    */
-  credit: z.string().min(1).optional(),
+  credit: nonblank.optional(),
   /**
    * What the picture's marks are on, in the words the step's text gives in bold ("Create account"):
    * rule `mark-on` of lessons:check compares them (docs/LESSONS.md#write).
    */
-  marked: z.array(z.string().min(1)).min(1).optional(),
+  marked: z.array(nonblank).min(1).optional(),
   /**
    * Controls the step's text names in bold that the picture does not mark, each with why (rule
    * `mark-on`): `earlier`, pressed before the screen the picture shows (the text names it before
@@ -32,15 +35,15 @@ const image = z.object({
    * choice already made), never on a drawing, which has no words. Every other control the text
    * names is marked.
    */
-  unmarked: z.record(z.string().min(1), z.enum(UNMARKED_WHY)).optional(),
+  unmarked: z.record(nonblank, z.enum(UNMARKED_WHY)).optional(),
 });
 
 /** A step's own words for one browser (`browsers:` of a step). */
 const browserVersion = z
   .object({
-    text: z.string().min(1),
+    text: nonblank,
     image: image.optional(),
-    tip: z.string().optional(),
+    tip: nonblank.optional(),
   })
   .strict();
 
@@ -52,9 +55,9 @@ const video = z
     captions: publicPath.regex(/\.vtt$/, 'captions must be a .vtt file'),
     poster: publicPath.optional(),
     /** What the marks of the clip's poster are on, in the words the step's text gives in bold (as image › marked). */
-    marked: z.array(z.string().min(1)).min(1).optional(),
+    marked: z.array(nonblank).min(1).optional(),
     /** Controls the text names that the poster does not mark, with why (as image › unmarked). */
-    unmarked: z.record(z.string().min(1), z.enum(UNMARKED_WHY)).optional(),
+    unmarked: z.record(nonblank, z.enum(UNMARKED_WHY)).optional(),
   })
   .refine((v) => v.mp4 || v.webm, 'a video needs an mp4 or a webm file');
 
@@ -196,9 +199,9 @@ export const explainSchema = z
     /** layers: 2 to 4 layers from the top down, each with one to three parts. */
     layers: z.array(parts(1, 3)).min(2).max(4).optional(),
     /** What the picture shows, in the lesson's language. */
-    alt: z.string().min(1),
+    alt: nonblank,
     /** The comparison in 2 to 4 short everyday sentences; **bold** is allowed. */
-    lines: z.array(z.string().min(1)).min(2).max(4),
+    lines: z.array(nonblank).min(2).max(4),
   })
   .superRefine((e, ctx) => {
     if (!e.image === !e.diagram) {
@@ -293,9 +296,7 @@ const KIND_HELP = 'docs/LESSONS.md#step-kinds';
 const openField = z
   .union([
     z.string(),
-    z
-      .object({ url: z.string(), label: z.string().optional(), name: z.string().optional(), site: z.enum(COUNTRY_SITES).optional() })
-      .strict(),
+    z.object({ url: z.string(), label: nonblank.optional(), name: nonblank.optional(), site: z.enum(COUNTRY_SITES).optional() }).strict(),
   ])
   .superRefine((open, ctx) => {
     for (const message of openProblems(open)) ctx.addIssue({ code: 'custom', message });
@@ -311,22 +312,22 @@ const openField = z
 export const exampleSchema = z
   .strictObject({
     /** The name over the chat ("ChatGPT"); needed with turns:. */
-    app: z.string().min(1).max(30).optional(),
+    app: nonblank.max(30).optional(),
     /**
      * A message or an ad somebody received. **Bold** words in it are drawn marked: the two or three
      * spots that give it away.
      */
-    got: z.strictObject({ from: z.string().min(1).max(40), text: z.string().min(1).max(300) }).optional(),
+    got: z.strictObject({ from: nonblank.max(40), text: nonblank.max(300) }).optional(),
     /** Markdown in the words, as in a step's text: **bold**, short lists. */
     turns: z
       .array(
         z.union([
           z.strictObject({
-            me: z.string().min(1).max(260),
+            me: nonblank.max(260),
             /** The learner's screenshot sent with the words: a small picture in their bubble. */
-            image: z.strictObject({ src: z.string().min(1), alt: z.string().min(1) }).optional(),
+            image: z.strictObject({ src: nonblank, alt: nonblank }).optional(),
           }),
-          z.strictObject({ ai: z.string().min(1).max(420) }),
+          z.strictObject({ ai: nonblank.max(420) }),
         ]),
       )
       .min(1)
@@ -335,7 +336,7 @@ export const exampleSchema = z
       .optional(),
     /** A phone call, line by line: them: (the caller) and me: (the learner), in any order. */
     call: z
-      .array(z.union([z.strictObject({ them: z.string().min(1).max(200) }), z.strictObject({ me: z.string().min(1).max(200) })]))
+      .array(z.union([z.strictObject({ them: nonblank.max(200) }), z.strictObject({ me: nonblank.max(200) })]))
       .min(1)
       .max(6)
       .optional(),
@@ -346,13 +347,13 @@ export const exampleSchema = z
 export type Example = z.infer<typeof exampleSchema>;
 
 export const stepSchema = z.object({
-  title: z.string().min(1),
+  title: nonblank,
   /** do, read or spot: what the step asks of the learner (STEP_KINDS). The same in every language. */
   kind: z.enum(STEP_KINDS, {
     error: `every step needs kind: do (the learner acts now; it gets the "I did it" tick), read (an idea or advice) or spot (an example to recognise): ${KIND_HELP}`,
   }),
   /** Plain language. Blank line = new paragraph; **bold** for button names. */
-  text: z.string().min(1),
+  text: nonblank,
   /** A worked example, drawn as a chat with real words, in the place of a picture. */
   example: exampleSchema.optional(),
   /**
@@ -360,7 +361,7 @@ export const stepSchema = z.object({
    * passwords, search results, requests. good: true marks the right one(s).
    */
   compare: z
-    .array(z.strictObject({ text: z.string().min(1).max(160), why: z.string().min(1).max(160), good: z.boolean() }))
+    .array(z.strictObject({ text: nonblank.max(160), why: nonblank.max(160), good: z.boolean() }))
     .min(2)
     .max(3)
     .optional(),
@@ -368,12 +369,12 @@ export const stepSchema = z.object({
    * A box on the page to type or paste into, nothing saved: practising paste on a real field.
    * The words are its label ("Paste here").
    */
-  field: z.string().min(1).max(60).optional(),
+  field: nonblank.max(60).optional(),
   /**
    * Words already in the `field:` box, for a step that has the learner fix them (lesson 23: one
    * wrong word to fix), so a beginner practises fixing, not copy and paste.
    */
-  fieldText: z.string().min(1).max(200).optional(),
+  fieldText: nonblank.max(200).optional(),
   /**
    * A box where the learner sees their own screenshot: picked from the phone's photos or pasted on a
    * computer, shown on the page, never sent (src/components/ProofBox.astro).
@@ -383,16 +384,16 @@ export const stepSchema = z.object({
    * Words the learner sends to an AI app: a card with a "Copy" key under the step's text
    * (src/components/PromptCopy.astro). Plain text, copied exactly as it is shown.
    */
-  prompt: z.string().min(1).max(400).optional(),
+  prompt: nonblank.max(400).optional(),
   /**
    * What to do in the tab the step's "Open …" key opens, in one line ("Paste it into the box and
    * send it."): shown as the third numbered line, after 1 Copy and 2 Open.
    */
-  there: z.string().min(1).max(140).optional(),
+  there: nonblank.max(140).optional(),
   image: image.optional(),
   video: video.optional(),
-  tip: z.string().optional(),
-  warning: z.string().optional(),
+  tip: nonblank.optional(),
+  warning: nonblank.optional(),
   /**
    * Gone: the "I did it" tick follows `kind:` now. Kept only to say so to a lesson from before
    * (a fork, an old branch); `npm run migrate -- step-kinds` turns the line into a kind.
@@ -457,7 +458,7 @@ export const stepSchema = z.object({
    * first"). That lesson then has a key back to this very step (src/scripts/detour.ts).
    */
   detour: z
-    .object({ lesson: z.string().regex(/^\d{2,4}-[a-z0-9-]+$/, 'a lesson id, like 31-screenshot'), label: z.string().min(1) })
+    .object({ lesson: z.string().regex(/^\d{2,4}-[a-z0-9-]+$/, 'a lesson id, like 31-screenshot'), label: nonblank })
     .strict()
     .optional(),
   /**
@@ -472,7 +473,7 @@ export const stepSchema = z.object({
    * the browser shows it ("Save my progress"). The way-back lines name the tab by it
    * (src/lib/come-back.ts › wayBackLines; outside review of clarity round 4, lesson 2 steps 4-6).
    */
-  inTab: z.string().min(1).optional(),
+  inTab: nonblank.optional(),
   /**
    * This step teaches how to do a lesson's task on the same phone or computer and come back (lesson
    * 0): the come-back card links here. One step of one lesson per language.
@@ -599,7 +600,7 @@ export const lessonSchema = z
      * go through, buttons taken from a help page). `lessons:check` refuses to publish it unless
      * site.config.yaml has `allowUnverified: true`; then its pages carry a short note.
      */
-    unverified: z.string().min(1).optional(),
+    unverified: nonblank.optional(),
     /**
      * The day somebody last checked this lesson's facts against the real thing (another company's
      * app, its menus, prices, age rules). For lessons whose facts go stale; leave it out for the
@@ -610,8 +611,8 @@ export const lessonSchema = z
     order: z.number().int().min(0),
     /** Which group of the lessons list it belongs to: an id from content/<lang>/groups.yaml. */
     group: slug,
-    title: z.string().min(1),
-    summary: z.string().min(1),
+    title: nonblank,
+    summary: nonblank,
     minutes: z.number().int().positive(),
     /**
      * The lesson's shape, one of RECIPES. `lessons:check` compares the steps' kinds with it and
@@ -644,7 +645,7 @@ export const lessonSchema = z
      * alarm on the phone}`. It counts as a skill of content/skills.yaml, so a new lesson does not edit
      * the shared skill files. Each id is in `teaches:`, and lives here or in content/skills.yaml, not both.
      */
-    skills: z.record(slug, z.string().min(1)).optional(),
+    skills: z.record(slug, nonblank).optional(),
     /**
      * The devices the lesson is written for. Left out: any device (the lesson happens in a web
      * page). The same in every language.
@@ -660,7 +661,7 @@ export const lessonSchema = z
      * The short version: the answer in half a minute, shown before the steps.
      * 3 to 5 plain sentences; **bold** for the words to press or to type.
      */
-    short: z.array(z.string().min(1)).min(3).max(5),
+    short: z.array(nonblank).min(3).max(5),
     /**
      * The lesson's main website, for those who read only the short version: an "Open chatgpt.com"
      * key under it opens the site in a new tab, like a step's `open:` (src/lib/open-link.ts,
@@ -701,7 +702,7 @@ export const lessonSchema = z
     country: z
       .record(
         z.string().regex(COUNTRY_PLACE, 'a place: title, summary, short <n>, step <n> tip, step <n> warning or step <n> open'),
-        z.string().min(1),
+        nonblank,
       )
       .optional(),
     /**
@@ -764,18 +765,18 @@ export const levelsSchema = z
       .array(
         z.object({
           id: slug,
-          title: z.string().min(1),
+          title: nonblank,
           /** What the lessons of this level are about, in one line. */
-          summary: z.string().min(1),
+          summary: nonblank,
           /** "You can already …": what a learner can do before this level (who it is for). */
-          canAlready: z.string().min(1),
+          canAlready: nonblank,
           /** An everyday word for someone at this level ("Complete beginner"); shown on the levels page. */
-          ladder: z.string().min(1).optional(),
+          ladder: nonblank.optional(),
           /**
            * Yes/no questions of "Where do I start?", easiest first. "Yes" to all of them: this
            * level fits. "No" to one: the level before it. The first level has none.
            */
-          questions: z.array(z.string().min(1)).max(4).default([]),
+          questions: z.array(nonblank).max(4).default([]),
         }),
       )
       .min(1)
@@ -783,7 +784,7 @@ export const levelsSchema = z
       .refine((l) => !l[0]?.questions.length, 'the first level has no questions: everyone can start there'),
     /** The AI ladder: the order a learner grows in with AI, whatever the topic of the lesson. */
     aiStages: z
-      .array(z.object({ id: slug, title: z.string().min(1), summary: z.string().min(1) }))
+      .array(z.object({ id: slug, title: nonblank, summary: nonblank }))
       .default([])
       .refine((l) => unique(l.map((x) => x.id)), 'a stage id is used twice'),
   })
@@ -793,7 +794,7 @@ export const levelsSchema = z
 export const skillsSchema = z.object({ skills: z.array(slug).min(1).refine(unique, 'a skill id is listed twice') }).strict();
 
 /** content/<lang>/skills.yaml: the name of each skill in one language. */
-export const skillNamesSchema = z.object({ names: z.record(slug, z.string().min(1)) }).strict();
+export const skillNamesSchema = z.object({ names: z.record(slug, nonblank) }).strict();
 
 /** Pictures a group (track) may carry (Lucide names; src/components/GroupIcon.astro holds the drawings). */
 export const GROUP_ICONS = [
@@ -818,8 +819,8 @@ export const groupsSchema = z.object({
     .array(
       z.object({
         id: slug,
-        title: z.string().min(1),
-        summary: z.string().min(1),
+        title: nonblank,
+        summary: nonblank,
         icon: z.enum(GROUP_ICONS).optional(),
       }),
     )
@@ -828,10 +829,10 @@ export const groupsSchema = z.object({
 });
 
 export const pageSchema = z.object({
-  title: z.string().min(1),
+  title: nonblank,
   /** Like lessons: a draft page (e.g. a copied legal text not yet adapted) is not published. Left out = published. */
   status: z.enum(LESSON_STATUSES).optional(),
-  description: z.string().optional(),
+  description: nonblank.optional(),
 });
 
 export type Lesson = z.infer<typeof lessonSchema>;

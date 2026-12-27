@@ -16,7 +16,7 @@
  */
 import { Marked, type Tokens } from 'marked';
 import { type EmailWords, emailCopyHtml, emailHintHtml, isEmailAddress } from './email-copy';
-import { NEW_TAB_TITLE, OWN_PATH } from './links';
+import { OWN_PATH, type resolveContentLink } from './links';
 import { escapeHtml, escapeOnce, unescapeHtml } from './template';
 import { keyPieces } from './address-breaks';
 
@@ -68,7 +68,11 @@ export function keepWhole(html: string): string {
  * link, "(opens in a new tab)" (locales › open.newTab); `email`: the words around an email address
  * (locales › email.*).
  */
-export function createMarkdown(newTab: string, email: EmailWords): Marked {
+export function createMarkdown(
+  newTab: string,
+  email: EmailWords,
+  resolve?: (target: string) => ReturnType<typeof resolveContentLink>,
+): Marked {
   return new Marked({
     renderer: {
       html: ({ text }) => escapeOnce(text),
@@ -92,9 +96,10 @@ export function createMarkdown(newTab: string, email: EmailWords): Marked {
         if (address !== token.href && isEmailAddress(address)) return emailCopyHtml(address, email);
         const text = token.tokens ? this.parser.parseInline(token.tokens) : escapeOnce(token.text);
         const hint = `<span class="visually-hidden"> ${escapeHtml(newTab)}</span>`;
-        const href = unescapeHtml(token.href);
+        const internal = resolve?.(token.href);
+        const href = internal?.path ?? unescapeHtml(token.href);
         // One of the site's own screens in a new tab (`tab:progress`, src/lib/links.ts): the lesson keeps its tab.
-        if (token.title === NEW_TAB_TITLE && OWN_PATH.test(href)) {
+        if (internal?.newTab && OWN_PATH.test(href)) {
           return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener">${withIcon(text)}${hint}</a>`;
         }
         const title = token.title ? ` title="${escapeOnce(token.title)}"` : '';

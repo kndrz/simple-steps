@@ -5,7 +5,7 @@
  */
 import { Lexer, marked, type Token, type Tokens } from 'marked';
 import { goesAway, ownTabName, unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
-import { SITE_SCREENS } from './links.ts';
+import { contentLink, SITE_SCREENS } from './links.ts';
 import { isSensitive } from './stuck.ts';
 import { forwardKeys, PHONES } from './progress/devices.ts';
 import {
@@ -576,22 +576,20 @@ function linkProblem({ target, words }: { target: string; words: string }, lang:
     return other && `${target}: the link says ${other} but opens ${url.hostname}: name the site it opens`;
   }
   if (EXTERNAL.test(target) || target.startsWith('{{') || target.startsWith('#')) return undefined;
-  const lesson = target.match(/^lesson:([^/#]+)(?:\/(\d+))?$/);
-  if (lesson?.[1]) {
-    const [, id, step] = lesson;
+  const link = contentLink(target);
+  if (link?.kind === 'lesson') {
+    const { id, step } = link;
     if (!ctx.lessonExists(lang, id)) return `${target}: there is no lesson "${id}"`;
     // Its step, numbered as the player numbers them: past the last one the link leads to no page.
     const total = step === undefined ? undefined : ctx.lessonSteps?.(lang, id);
-    if (total === undefined || (Number(step) >= 1 && Number(step) <= total)) return undefined;
-    return `${target}: lesson "${id}" has steps 1 to ${total}, so there is no step ${Number(step)}`;
+    if (step === undefined || total === undefined || (step >= 1 && step <= total)) return undefined;
+    return `${target}: lesson "${id}" has steps 1 to ${total}, so there is no step ${step}`;
   }
-  const screen = target.match(/^tab:([a-z0-9-]+)$/)?.[1];
-  if (screen) {
-    if ((SITE_SCREENS as readonly string[]).includes(screen)) return undefined;
+  if (link?.kind === 'tab') {
+    if ((SITE_SCREENS as readonly string[]).includes(link.id)) return undefined;
     return `${target}: tab: opens one of the site's own screens in a new tab: ${SITE_SCREENS.join(', ')}`;
   }
-  const pageSlug = target.match(/^page:([a-z0-9-]+)$/)?.[1];
-  if (pageSlug) return ctx.pageExists(lang, pageSlug) ? undefined : `${target}: there is no page "${pageSlug}"`;
+  if (link?.kind === 'page') return ctx.pageExists(lang, link.id) ? undefined : `${target}: there is no page "${link.id}"`;
   return `${target}: link to the site's own lessons as lesson:<id> (or lesson:<id>/<step>), pages as page:<slug> and its screens in a new tab as tab:<screen>, so the link works in every fork and language`;
 }
 

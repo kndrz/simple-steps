@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { wayBackLines } from '../../src/lib/come-back';
 import { practiceSchema, screenStates, partsInState } from '../../src/lib/practice';
-import { cameBack, detoursOn, markBack, parseDetour, parseDetours, platformOf, pushDetour } from '../../src/scripts/detour';
+import { cameBack, checkFragment, detoursOn, markBack, parseDetour, parseDetours, platformOf, pushDetour } from '../../src/scripts/detour';
 
 describe('a detour to a lesson and back', () => {
   const from = { lesson: '28-ask-ai-screen', to: '/lessons/26-buy-cinema-ticket/5/', step: '5', title: 'Buy a ticket' };
@@ -12,6 +12,19 @@ describe('a detour to a lesson and back', () => {
       expect(parseDetour(JSON.stringify({ ...from, to })), String(to)).toBeUndefined();
     }
     for (const text of [null, '', '{', '[]', 'null', JSON.stringify({ to: from.to })]) expect(parseDetour(text)).toBeUndefined();
+  });
+
+  it('keeps only the test navigation on return and still ends the detour by pathname', () => {
+    const to = '/lessons/129-example/check/';
+    for (const hash of ['#from=lesson&device=iphone', '#from=progress']) {
+      const fragment = checkFragment(to, `${hash}&extra=ignored`);
+      const list = parseDetours(JSON.stringify([{ ...from, to, fragment, help: true }]));
+      expect(list[0]?.fragment).toBe(hash);
+      expect(cameBack(markBack(list), to)).toBe('help');
+      expect(detoursOn(markBack(list), to, '129-example')).toEqual([]);
+    }
+    expect(checkFragment(to, '#from=outside&device=unknown')).toBe('');
+    expect(checkFragment(from.to, '#from=lesson')).toBe('');
   });
 
   it('keeps a detour taken on a detour, and never loses the first way back', () => {

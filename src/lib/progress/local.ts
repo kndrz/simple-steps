@@ -415,7 +415,7 @@ export class LocalProgressStore implements ProgressStore {
   setActiveProfile(id: string) {
     const state = this.load();
     if (!state.profiles.some((p) => p.id === id)) throw new Error('no such profile');
-    if (state.activeProfileId === id && this.learnerOf(state) === id) return;
+    if (state.activeProfileId === id && this.learnerOf(state) === id) return this.keepTicket(state, id);
     this.change(
       (s) => {
         s.activeProfileId = id;

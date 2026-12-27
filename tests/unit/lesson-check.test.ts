@@ -363,6 +363,19 @@ describe('lesson checks', () => {
     }
   });
 
+  it('rejects whitespace-only lesson and step words, including a supplied field label', () => {
+    expect(() => lesson({ title: '   ' })).toThrow();
+    for (const key of ['title', 'text', 'field', 'fieldText']) expect(() => lesson({}, { [key]: ' \t ' })).toThrow();
+  });
+
+  it('checks titled and reference links with the same normalized step number as the renderer', () => {
+    const body = '[a](lesson:02-y/01 "Practice") [b][ref]\n\n[ref]: lesson:02-y/02 "More"';
+    const issues = checkLesson({ lang: 'en', folder: '01-x', lesson: lesson(), body }, { ...ctx, lessonSteps: () => 1 });
+    expect(issues.filter((i) => i.rule === 'link').map((i) => i.message)).toEqual([
+      'lesson:02-y/02: lesson "02-y" has steps 1 to 1, so there is no step 2',
+    ]);
+  });
+
   it('accepts web, mail, phone, lesson:, lesson:<id>/<step>, page:, tab: and placeholder links', () => {
     const text =
       '[a](https://x.org) [b](mailto:a@b.c) [c](tel:+1) [d](lesson:02-y) [e](lesson:02-y/3) [f](page:privacy) [g]({{site.url}}/x) [h](#top) [i](tab:progress)';
