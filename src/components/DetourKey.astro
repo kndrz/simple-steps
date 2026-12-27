@@ -20,11 +20,8 @@ interface Props {
   /** The step's own title: the key back names it ("Back to step 2: Buy a ticket"). */
   title: string;
   lang: string;
-  /** Where it stands: `early` right after the step's words (a phone, before Copy and Open: the first
-      sentence asks for the skill), `late` after the keys (a wide screen); player.css shows one. */
-  at?: 'early' | 'late';
 }
-const { detour, from, position, title, lang, at } = Astro.props;
+const { detour, from, position, title, lang } = Astro.props;
 const target = (await lessonsFor(lang)).find((l) => l.slug === detour.lesson);
 const variants = target ? variantsOf(target.data) : undefined;
 const hrefs = Object.fromEntries(
@@ -34,7 +31,7 @@ const f = (s: string) => fill(s, from.lang, from.source);
 ---
 {
   target && (
-    <p class:list={['detour', at && `detour-${at}`]}>
+    <p class="detour">
       <a
         class="button button-secondary"
         href={localeHref(lang, 'lessons', detour.lesson)}
