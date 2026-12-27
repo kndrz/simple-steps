@@ -25,11 +25,11 @@ try:
         hint: Paspauskite lauką su pilku žodžiu Žinutė.
     - do: type
       target: box
-      ask: Parašykite **Atvažiuosiu** ir paspauskite „Enter“.
+      ask: Parašykite **Atvažiuosiu** ir paspauskite Enter.
       accept: [atvažiuosiu, atvažiuosim, atvažiuosime, taip atvažiuosiu]
       feedback:
         right: Jūsų žodžiai laukelyje.
-        again: Laukelyje po ekranu parašykite žodį **Atvažiuosiu**, tada paspauskite „Enter“.
+        again: Laukelyje po ekranu parašykite žodį **Atvažiuosiu**, tada paspauskite Enter.
         hint: Parašykite Atvažiuosiu. Maža rašybos klaida netrukdo.
     - do: type
       target: box

@@ -85,7 +85,7 @@ steps:
     image:
       src: media/shared/basics/screenshot-windows.svg
       alt: 'Klaviatūra ir ekranas. 1 – apibrėžti klavišai S, Shift ir „Windows“ klavišas su keturiais langeliais. 2 – pritemusiame ekrane pele apvestas plotas, jo kampe apibrėžta rodyklė.'
-    tip: Nieko neįvyko? Paspauskite klavišą „Print Screen“ (PrtSc).
+    tip: Nieko neįvyko? Paspauskite klavišą Print Screen (PrtSc).
   - title: Padarykite ekrano kopiją
     kind: do
     only: [mac]

@@ -8,7 +8,7 @@
 #   (https://lietuvybė.lt/naudotojams/ios-lietuvinimas/) ir „nuspaudę mygtuką, jį šiek tiek palaikykite“
 #   (https://www.bite.lt/profai/lietuviu-kalba-iphone), abu perskaityti 2026-12-24. Ant tikro telefono NEBANDYTA;
 #   kai kuri „Android“ klaviatūra lietuviškas raides gali rodyti ir atskiroje eilutėje viršuje.
-# - Kompiuteryje: „Backspace“ (virš „Enter“), „Mac“ – „delete“; lietuviška kompiuterio klaviatūra raides
+# - Kompiuteryje: Backspace (virš Enter), „Mac“ – „delete“; lietuviška kompiuterio klaviatūra raides
 #   ą č ę ė į š ų ū ž turi skaičių eilutėje.
 # - 2026-12-24, perrašyta („See, Do, Your own, Test“). 1 žingsnis – „Išbandykite“ (practiceFirst: „Pradėkite čia“
 #   atveria jį iš karto, sprendimas 010). Taisymo žingsnis: prompt: su klavišu „Kopijuoti“ ir field: be open:
@@ -33,7 +33,7 @@ teaches: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Vieną kartą paspauskite laukelį. Telefone atsiras klaviatūra.
-  - Klaida? Paspauskite iškart už klaidingo žodžio, ištrinkite jį ir parašykite iš naujo. Telefone trina rodyklė su kryželiu, kompiuteryje – „Backspace“.
+  - Klaida? Paspauskite iškart už klaidingo žodžio, ištrinkite jį ir parašykite iš naujo. Telefone ištrinsite rodykle su kryželiu, kompiuteryje – klavišu Backspace.
   - Telefone nerandate „š“? Palaikykite pirštą ant „s“.
 explain:
   diagram: flow
@@ -75,11 +75,11 @@ steps:
     away: none
     field: Pataisykite čia
     fieldText: Atvažiuosim penktadeni.
-    text: Laukelyje žemiau – sakinys su klaida. Paspauskite iškart už „penktadeni“ (1). Spauskite „Backspace“, kol žodis išnyks (2), ir parašykite „penktadienį“.
+    text: Laukelyje žemiau – sakinys su klaida. Paspauskite iškart už „penktadeni“ (1). Spauskite Backspace, kol žodis išnyks (2), ir parašykite „penktadienį“.
     image:
       src: media/shared/basics/computer-fix.svg
       alt: 'Kairėje – eilutės kompiuteryje, 1 – apibrėžtas mirksintis brūkšnelis už pabraukto žodžio. Dešinėje – klaviatūros kampas, 2 – apibrėžtas ilgas klavišas su rodykle į kairę.'
-    tip: „Mac“ kompiuteryje trina „delete“. Lietuviškoje klaviatūroje „į“ ir kitos lietuviškos raidės yra skaičių eilutėje.
+    tip: „Mac“ kompiuteryje trinama klavišu delete. Lietuviškoje klaviatūroje „į“ ir kitos lietuviškos raidės yra skaičių eilutėje.
   - title: Parašykite atsakymą
     kind: do
     only: [android, iphone]
@@ -103,4 +103,4 @@ steps:
       alt: Kompiuterio langas. Apibrėžtos trys parašytos eilutės su mirksinčiu brūkšneliu.
     tip: Didžioji raidė – laikydami nuspaustą Shift, paspauskite raidę. Lietuviškoje klaviatūroje „š“ ir kitos lietuviškos raidės yra skaičių eilutėje.
 ---
-Ištaisyti vieną žodį ir parašyti atsakymą prireiks kasdien: žinutėse, el. laiškuose ir rašant DI.
+Ištaisyti vieną žodį ir parašyti atsakymą prireiks kasdien: žinutėse, el. laiškuose ir klausiant DI.
