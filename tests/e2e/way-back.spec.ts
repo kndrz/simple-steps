@@ -86,6 +86,20 @@ function lessonOf(p: string): Lesson['steps'] | undefined {
   }
 }
 
+test("a step on one device's path that goes on in the site's tab has the short line too, on a computer as on a phone", () => {
+  test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
+  // The test above reads the steps of a lesson without device paths; these are the steps of a device's
+  // own path (/lessons/<id>/windows/5/). On a computer the line has no key to name, but it still stands,
+  // with "Tab gone? Open … again" (a computer's path had none: lesson 269, windows/5).
+  const paths = builtPages().filter((p) => ownLanguage(p) && /^lessons\/[^/]+\/[a-z]+\/\d+\/$/.test(p));
+  const withTab = paths.filter((p) => html(p).includes('data-way-back="site"'));
+  expect(
+    withTab.some((p) => /\/(windows|mac|chromebook)\//.test(p)),
+    'a computer path with such a step',
+  ).toBe(true);
+  expect(withTab.filter((p) => !/<p class="way-back way-back-short"[^>]*data-short/.test(html(p)))).toEqual([]);
+});
+
 test('every step after an Open key that goes on in the site\'s tab names that tab first, and has both ways in "Stuck?"', () => {
   test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
   const checked: string[] = [];

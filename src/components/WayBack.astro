@@ -100,7 +100,8 @@ const words = (f: 'any' | BackWay) => {
   return { before, icon, after: after.join('') };
 };
 ---
-{shown.length > 0 && (
+{/* The short line stands on a computer too: its label and the reopen link, no key to name (a computer's tabs are in sight). */}
+{(shown.length > 0 || (kind === 'site' && short)) && (
 <p
   class:list={['way-back', className, { 'way-back-short': short }]}
   id={id}
