@@ -16,7 +16,7 @@
 id: 261-ai-materials
 status: published
 unverified: "nobody sent this request to ChatGPT: not seen on a real screen whether AI shows every step and rounds up to 4 boxes"
-translatedFrom: {lang: lt, source: "2e4ec04bb299", practice: "2870d046e985"}
+translatedFrom: {lang: lt, source: "c25046258d02", practice: "2870d046e985"}
 order: 530
 group: work
 reviewed: 2026-12-27
@@ -47,7 +47,7 @@ steps:
       - text: You'll need 3 boxes.
         why: You can't see how it was worked out. And 3.3 boxes must be rounded up to 4 – three won't do.
         good: false
-  - title: Ask about our bathroom floor
+  - title: Try our example
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -61,7 +61,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
     tip: No menu? Press the box once, then hold your finger on it again. It asks you to sign in? A free account is enough.
-  - title: Ask about our bathroom floor
+  - title: Try our example
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
