@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 314 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Su kaimynais ruošiate šventės planą. Kaip visiems rašyti viename dokumente?
+    answers:
+      - text: Kiekvienam siunčiu failą el. paštu.
+        why: Atsiras kelios versijos. Geriau bendrinkite vieną dokumentą.
+      - text: Bendrinu dokumentą su visais.
+        right: true
+        why: Teisingai. Visi rašys tame pačiame dokumente.
+      - text: Atspausdinu ir nešioju po butus.
+        why: Galima, bet ilgai. Bendrintą dokumentą visi pildo iš namų.
+  - question: Klientas turi perskaityti pasiūlymą ir parašyti pastabų, bet ne keisti teksto. Ką pasirenkate?
+    answers:
+      - text: Kad galėtų redaguoti.
+        why: Tada jis galėtų pakeisti jūsų tekstą.
+      - text: Kad galėtų tik komentuoti.
+        right: true
+        why: Teisingai. Pastabas jis parašys, bet teksto nepakeis.
+      - text: Nebendrinu visai.
+        why: Tada jis pasiūlymo nepamatys.
+  - question: Ką galima rašyti į dokumentą, kurį bendrinate su kitais?
+    answers:
+      - text: Savo banko kortelės duomenis.
+        why: Juos pamatys visi, su kuriais bendrinate.
+      - text: Bendrą darbų sąrašą.
+        right: true
+        why: Teisingai. Tam bendras dokumentas ir skirtas.
+      - text: Savo slaptažodžius.
+        why: Juos pamatys visi, su kuriais bendrinate.
