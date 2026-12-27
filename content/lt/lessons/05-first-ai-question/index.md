@@ -54,7 +54,7 @@ steps:
       turns:
         - me: Kaip pašalinti kalkes iš virdulio?
         - ai: |
-            Kalkes iš virdulio lengvai pašalinsi naudodamas actą arba citrinos rūgštį. Štai du veiksmingi būdai:
+            Kalkes iš virdulio pašalinsi actu arba citrinos rūgštimi. Štai du veiksmingi būdai:
 
             **1. Su citrinos rūgštimi**
 

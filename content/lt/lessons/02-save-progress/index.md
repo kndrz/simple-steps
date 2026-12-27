@@ -24,7 +24,7 @@ explain:
   image: media/shared/explain/same-bookmark.svg
   alt: Dvi atverstos knygos ant dviejų stovų. Abiejose toje pačioje vietoje – toks pat geltonas skirtukas, juos jungia taškuota linija. Tarp jų žmogus laiko voką.
   lines:
-    - Jūsų pažanga – tarsi skirtukas knygoje, kurią skaitote čia.
+    - Jūsų pažanga – tarsi žymelė knygoje, kurią skaitote čia.
     - "{{#if features.emailCodeLogin}}Prisijunkite kitame telefone ar kompiuteryje – ten bus tas pats skirtukas.{{else}}Atspausdinta pažangos kortelė perkelia tą patį skirtuką į kitą telefoną ar kompiuterį.{{/if}}"
     - "{{#if features.emailCodeLogin}}Svetainė jį suranda pagal el. pašto adresą. Slaptažodžio nereikia.{{else}}Kitame įrenginyje nuskenuokite kortelės kvadratinį kodą. Paskyros nereikia.{{/if}}"
 steps:
@@ -97,13 +97,13 @@ steps:
     kind: do
     sensitive: true
     text: |
-      Įrašykite 6 skaitmenis iš laiško į laukelį **Kodas iš laiško (6 skaičiai)** (1).
+      Įrašykite 6 skaitmenis iš laiško į laukelį **Kodas iš laiško (6 skaitmenys)** (1).
 
       Paspauskite **Tikrinti kodą**. Pamatysite užrašą „Atlikta. Jūsų pažanga išsaugota.“
     image:
       src: media/lt/02-save-progress/6.webp
-      alt: Puslapis „Įrašykite kodą iš laiško“. Laukelyje įrašyti 6 skaičiai. Rodyklė rodo į mygtuką „Tikrinti kodą“.
-      marked: [Kodas iš laiško (6 skaičiai), Tikrinti kodą]
+      alt: Puslapis „Įrašykite kodą iš laiško“. Laukelyje įrašyti 6 skaitmenys. Rodyklė rodo į mygtuką „Tikrinti kodą“.
+      marked: [Kodas iš laiško (6 skaitmenys), Tikrinti kodą]
     tip: Laiško vis nėra? Paspauskite **Atsiųsti naują kodą**.
   - title: Tęskite kitame įrenginyje
     kind: read
