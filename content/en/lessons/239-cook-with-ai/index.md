@@ -21,7 +21,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 508
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "1020ba88bcd2", practice: "133b97d9dac6"}
+translatedFrom: {lang: lt, source: "7337c6131242", practice: "133b97d9dac6"}
 title: What can you cook from what's in the fridge? Ask AI
 summary: A few things in the fridge and no ideas? AI suggests a few dishes and writes a recipe in steps. No trip to the shop.
 minutes: 5

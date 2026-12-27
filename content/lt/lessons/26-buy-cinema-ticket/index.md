@@ -116,7 +116,7 @@ steps:
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
-    tip: Prašo prisijungti? Tinka nemokama paskyra.
+    tip: Prašoma prisijungti? Tinka nemokama paskyra.
   - title: Darykite, ką sako DI
     kind: do
     sensitive: true
