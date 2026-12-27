@@ -7,7 +7,7 @@ check:
       alt: 'Telefone virš nupiešto šuns nuotraukos atsirado žinutė. Televizorius rodo visą telefono ekraną su ta pačia žinute.'
     answers:
       - text: Nieko, žinutę matau tik aš savo telefone.
-        why: Rodant visą ekraną, televizoriuje matyti viskas, kas yra telefone, taip pat ir žinutė.
+        why: Kai rodomas visas ekranas, televizoriuje matyti viskas, kas yra telefone, taip pat ir žinutė.
       - text: Atsijungiu ir perduodu tik nuotrauką.
         right: true
         why: Tada televizorius rodys nuotrauką, o ne visą telefoną. Žinutės liks tik jums.

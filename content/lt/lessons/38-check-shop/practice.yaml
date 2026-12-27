@@ -10,7 +10,7 @@ check:
       - text: Puikus pasiūlymas, reikia skubėti.
         why: Per gera kaina ir skubinimas – tai, ko tikisi sukčiai.
       - text: Tikra, nes puslapis gražus.
-        why: Gražų puslapį sukurti lengva. Žiūrėkite kontaktus ir mokėjimą.
+        why: Gražų puslapį susikuria ir sukčiai. Žiūrėkite kontaktus ir mokėjimą.
   - question: 'Svetainės adresas tikslus, raidė po raidės. Parduotuvė nurodo telefoną, rašo, kaip grąžinti prekę. Kitose svetainėse atsiliepimai daugiausia geri, keli skundžiasi vėlavimu. Kas tai?'
     answers:
       - text: Netikra, nes yra skundų.

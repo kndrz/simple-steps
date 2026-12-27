@@ -60,7 +60,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Google“ programėlę **Nuotraukos**. Apačioje paspauskite **Paieška** (1). Ten parašyta „Klausti“? Spauskite jį. Paieška randa tik nuotraukas, kurios turi atsarginę kopiją.
+    text: Atidarykite „Google“ programėlę **Nuotraukos**. Apačioje paspauskite **Paieška** (1). Vietoj jos parašyta „Klausti“? Paspauskite jį. Paieška randa tik nuotraukas, kurios turi atsarginę kopiją.
     image:
       src: media/shared/findphoto/open-android.svg
       alt: 'Telefonas su nuotraukų tinkleliu. Apatinė juosta padidinta dešinėje: 1 – apibrėžtas skirtukas su didinamuoju stiklu.'
@@ -122,7 +122,7 @@ steps:
     image:
       src: media/shared/findphoto/date-android.svg
       alt: 'Du telefonai. 1 – padidinto paieškos laukelio kairėje apibrėžta rodyklė atgal. 2 – visų nuotraukų tinklelyje geltona rodyklė rodo aukštyn.'
-    tip: Slinkti ilgai? Slenkant dešiniame krašte gali pasirodyti šliaužiklis. Pavilkite jį žemyn – metai keisis greičiau.
+    tip: Slinkti ilgai? Slenkant dešiniajame krašte gali pasirodyti juostelė. Pavilkite ją žemyn – metai keisis greičiau.
   - title: Nerado? Slinkite iki to laiko
     kind: do
     only: [iphone]
