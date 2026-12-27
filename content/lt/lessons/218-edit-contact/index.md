@@ -44,7 +44,7 @@ short:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Pakeitus numerį kontakte, vardas lieka, o skambinsite naujuoju numeriu. Žinutė „čia mano naujas numeris“, po kurios netrukus prašoma pinigų, – žinomas sukčių triukas. Todėl prieš keisdami paskambinkite senuoju numeriu arba paklauskite susitikę.
+    text: Pakeitus numerį kontakte, vardas liks, o skambinsite naujuoju numeriu. Žinutė „čia mano naujas numeris“, po kurios netrukus prašoma pinigų, – žinomas sukčių triukas. Todėl prieš keisdami paskambinkite senuoju numeriu arba paklauskite susitikę.
     example:
       call:
         - them: 'Labas, čia Rasa. Nuo rytojaus turėsiu naują numerį. Užsirašyk: +000 600 00000.'
@@ -73,10 +73,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite numerį (1), ištrinkite jį rodykle su kryželiu (2) ir įrašykite naują. Tada – **Išsaugoti** (3), „Samsung“ telefone apačioje.
+    text: Paspauskite numerį (1), ištrinkite jį rodykle su kryželiu (2) ir įrašykite naują. Tada paspauskite **Išsaugoti** (3), „Samsung“ telefone – apačioje.
     image:
       src: media/shared/editcontact/number-android.svg
-      alt: 'Du „Android“ telefonai su kontaktu taisymui. 1 – apibrėžtas laukelis su numeriu. 2 – klaviatūroje apibrėžta rodyklė su kryželiu. 3 – įrašius naują numerį, apibrėžtas mėlynas mygtukas viršuje dešinėje.'
+      alt: 'Du „Android“ telefonai su taisomu kontaktu. 1 – apibrėžtas laukelis su numeriu. 2 – klaviatūroje apibrėžta rodyklė su kryželiu. 3 – įrašius naują numerį, apibrėžtas mėlynas mygtukas viršuje dešinėje.'
       marked: [Išsaugoti, rodykle su kryželiu]
     tip: Prieš išsaugodami palyginkite skaitmenis su gautais. Viena klaida – ir skambinsite svetimam.
   - title: Įrašykite naują numerį
@@ -87,8 +87,8 @@ steps:
       Paspauskite telefono numerį (1). Ištrinkite jį rodykle su kryželiu (2) ir įrašykite naująjį. Tada paspauskite varnelę viršuje dešinėje (3).
     image:
       src: media/shared/editcontact/number-iphone.svg
-      alt: 'Du „iPhone“ telefonai su kontaktu taisymui. 1 – apibrėžtas numeris. 2 – klaviatūroje apibrėžta rodyklė su kryželiu. 3 – įrašius naują numerį, apibrėžta mėlyna varnelė viršuje dešinėje.'
+      alt: 'Du „iPhone“ telefonai su taisomu kontaktu. 1 – apibrėžtas numeris. 2 – klaviatūroje apibrėžta rodyklė su kryželiu. 3 – įrašius naują numerį, apibrėžta mėlyna varnelė viršuje dešinėje.'
       marked: [varnelę, rodykle su kryželiu]
     tip: Vietoj varnelės matote žodį **Atlikta**? Paspauskite jį. Prieš tai palyginkite skaitmenis su gautais.
 ---
-Kontaktas su nauju numeriu rodo vardą, kai žmogus skambina iš naujojo numerio. Senojo numerio jame nebelieka.
+Kai žmogus skambins iš naujojo numerio, telefonas rodys jo vardą. Senojo numerio kontakte nebelieka.

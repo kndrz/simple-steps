@@ -44,7 +44,7 @@ skills: {quick-camera: Atidaryti kamerą užrakintame telefone}
 platforms: [android, iphone]
 short:
   - '„Android“ telefone du kartus greitai paspauskite šoninį mygtuką, kuriuo išjungiate ekraną. Tik du kartus: penki paspaudimai gali iškviesti pagalbą.'
-  - „iPhone“ telefone užrakintame ekrane braukite pirštu į kairę.
+  - „iPhone“ telefono užrakintame ekrane braukite pirštu į kairę.
   - Kamera atsidarys iš karto, telefono atrakinti nereikia.
   - Kol telefonas užrakintas, matyti tik ką tik padarytos nuotraukos. Visa kita lieka užrakinta.
 steps:
@@ -62,11 +62,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Užrakinkite telefoną. Po sekundės greitai paspauskite šoninį mygtuką du kartus (1) – atsidarys kamera. Penki kartai kviečia pagalbą.
+    text: Užrakinkite telefoną. Po sekundės greitai paspauskite šoninį mygtuką du kartus (1) – atsidarys kamera. Penki paspaudimai kviečia pagalbą.
     image:
       src: media/shared/quickcam/open-android.svg
       alt: 'Du „Android“ telefonai. Kairėje užgesęs ekranas su spyna, 1 – apibrėžtas šoninis mygtukas, šalia du taškai. Dešinėje – atsidariusi kamera.'
-    tip: 'Kamera neatsidarė? „Pixel“ telefone atidarykite „Nustatymai“ › „Sistema“ › „Gestai“ ir įjunkite „Naudoti paspaudimą du kartus“. „Samsung“ telefone atidarykite „Nustatymai“ › „Išplėstinės funkcijos“ › „Šoninis mygtukas“ ir įjunkite „Paspausti du kartus“.'
+    tip: 'Kamera neatsidarė? „Pixel“ telefone atidarykite programėlę „Nustatymai“, tada „Sistema“ › „Gestai“ ir įjunkite jungiklį „Naudoti paspaudimą du kartus“. „Samsung“ telefone atidarykite programėlę „Nustatymai“, tada „Išplėstinės funkcijos“ › „Šoninis mygtukas“ ir įjunkite jungiklį „Paspausti du kartus“.'
   - title: Atidarykite kamerą
     kind: do
     only: [iphone]

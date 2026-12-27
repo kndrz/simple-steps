@@ -62,7 +62,7 @@ steps:
   - title: Kitas elektros lizdas
     kind: do
     away: none
-    text: Įjunkite kroviklį į kitą elektros lizdą (1). Kraunamas telefonas rodo žaibo ženklą (2). Pažeistu laidu ir šlapio telefono nekraukite.
+    text: Įjunkite kroviklį į kitą elektros lizdą (1). Kraunamas telefonas rodo žaibo ženklą (2). Pažeistu laidu nekraukite. Šlapio telefono taip pat nekraukite.
     image:
       src: media/shared/charging/socket.svg
       alt: 'Du elektros lizdai, rodyklė nuo tuščiojo prie kito. 1 – apibrėžtas kitas lizdas su įjungtu krovikliu. 2 – prijungto telefono ekrane apibrėžtas akumuliatorius su žaibu.'
@@ -78,7 +78,7 @@ steps:
   - title: Krovimo prievadas
     kind: do
     away: none
-    text: 'Pašvieskite į krovimo prievadą (1): ten kaupiasi kišenės pūkai. Laikydami prievadą žemyn, švelniai patapšnokite telefonu per delną (2). Nieko į prievadą nekiškite.'
+    text: 'Pašvieskite į krovimo prievadą (1): ten kaupiasi kišenės pūkai. Laikydami prievadą nukreiptą žemyn, švelniai patapšnokite telefonu per delną (2). Nieko į prievadą nekiškite.'
     image:
       src: media/shared/charging/port.svg
       alt: 'Kairėje telefono apačia iš arti, į prievadą šviečia žibintuvėlis. 1 – apibrėžtas prievadas su pūkais. 2 – apibrėžti telefonas prievadu žemyn ir delnas, į kurį juo tapšnojama; krenta pūkai.'

@@ -25,7 +25,7 @@ status: published
 order: 488
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "0eceb1b37244", practice: "c6ad716366e2"}
+translatedFrom: {lang: lt, source: "f2a938076c1d", practice: "7e41be53eefa"}
 unverified: "Nobody has seen Samsung's Edit and Save keys or the iPhone's tick on a real phone in this language"
 title: Change a saved number
 summary: A friend or your plumber has a new number? Change it in the contact. The name stays, and calls go to the new number.

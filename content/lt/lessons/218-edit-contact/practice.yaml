@@ -10,14 +10,14 @@ check:
         right: true
         why: Vardas liks, o skambinsite naujuoju numeriu.
       - text: Nieko, senasis numeris dar veiks.
-        why: Senasis numeris gali išsijungti arba atitekti kitam žmogui.
-  - question: 'Iš nežinomo numerio: „Labas, čia dukra. Telefonas sudužo, rašau iš naujo numerio. Skubiai reikia pinigų.“ Ką darote?'
+        why: Senasis numeris gali nebeveikti arba atitekti kitam žmogui.
+  - question: 'Iš nežinomo numerio gavote žinutę: „Labas, čia dukra. Telefonas sudužo, rašau iš naujo numerio. Skubiai reikia pinigų.“ Ką darote?'
     image:
       src: media/shared/editcontact/unknown.svg
       alt: Telefonas su žinutėmis iš numerio be vardo. Viršuje – numeris, žemiau – du pilki žinučių debesėliai.
     answers:
       - text: Pakeičiu dukros numerį kontakte ir pervedu pinigus.
-        why: Taip dirba sukčiai – pirma naujas numeris, paskui prašymas pinigų. Patikrinkite prieš mokėdami.
+        why: Taip dirba sukčiai – pirma naujas numeris, paskui pinigų prašymas. Patikrinkite prieš mokėdami.
       - text: Atsakau į žinutę ir paklausiu, ar tikrai čia ji.
         why: Sukčius atsakys „taip“. Patikrinkite kitu keliu.
       - text: Paskambinu dukrai senuoju numeriu.

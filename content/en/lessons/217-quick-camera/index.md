@@ -33,7 +33,7 @@ status: published
 order: 487
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "9030478d3d5b", practice: "b42028fd3662"}
+translatedFrom: {lang: lt, source: "88d2acc07ca1", practice: "4c358dae7d26"}
 unverified: "The Pixel and Samsung settings words come from the help pages (2026-12-26); nobody has seen them on a real phone in this language"
 title: Open the camera quickly, even on a locked phone
 summary: A bird on the windowsill or a child's first step? By the time you unlock the phone, the moment is gone. Open the camera in a second.

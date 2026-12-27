@@ -9,7 +9,7 @@ check:
         why: Per anksti. Pirma patikrinkite lizdą, laidą ir prievadą – gal kelionės nė nereikės.
       - text: Bandau kitą lizdą, paskui kitą laidą.
         right: true
-        why: Pigiausi dalykai pirmiausia. Dažnai kaltas lizdas ar laidas, o ne telefonas.
+        why: Pradėkite nuo to, kas pigiausia. Dažnai kaltas lizdas ar laidas, o ne telefonas.
       - text: Perku naują telefoną, šis jau senas.
         why: Gal užtenka kito laido ar švaraus prievado. Pirma patikrinkite paprastus dalykus.
   - question: Pašvietėte į krovimo prievadą ir matote štai ką. Ką darote?
@@ -21,7 +21,7 @@ check:
         why: Gamintojai pataria nieko į prievadą nekišti. Pūkai neiškrenta? Taisykloje prievadą išvalys.
       - text: Praplaunu prievadą vandeniu iš čiaupo.
         why: Drėgmė prievadui kenkia, o šlapią telefoną teks palikti džiūti ir tik tada krauti.
-      - text: Laikau prievadą žemyn ir patapšnoju telefonu per delną.
+      - text: Nukreipiu prievadą žemyn ir patapšnoju telefonu per delną.
         right: true
         why: Taip pataria gamintojai. Pūkai iškrenta, o prievadas lieka sveikas.
   - question: Kraunamas telefonas labai įkaito, o jo nugarėlė išsipūtė. Ką darote?

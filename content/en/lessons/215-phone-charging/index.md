@@ -41,7 +41,7 @@ status: published
 order: 485
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "ea9db3f49b8b", practice: "095a630b70ac"}
+translatedFrom: {lang: lt, source: "26798f0826e7", practice: "df268be214e9"}
 title: Phone won't charge? What to check first
 summary: Your phone won't charge, or charges very slowly? Check the simple things in order, the way a repair person would.
 minutes: 5

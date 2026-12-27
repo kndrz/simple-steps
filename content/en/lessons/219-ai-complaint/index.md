@@ -31,7 +31,7 @@
 #   your language does. Write Paste and Copy in bold as your phone and this website show them.
 id: 219-ai-complaint
 status: published
-translatedFrom: {lang: lt, source: "1d27853d654b", practice: "bd40979bdb17"}
+translatedFrom: {lang: lt, source: "52e3e96e301d", practice: "97d75034b445"}
 order: 489
 group: life
 reviewed: 2026-12-26

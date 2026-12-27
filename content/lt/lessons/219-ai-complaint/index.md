@@ -47,7 +47,7 @@ skills: {ai-complaint: Parašyti aiškų skundą padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**.
-  - 'Parašykite faktus ir ko norite: pataisyti, pakeisti ar grąžinti pinigus. Pridėkite: „Parašyk trumpą, mandagų skundą.“'
+  - 'Parašykite faktus ir ko norite: kad pataisytų, pakeistų ar grąžintų pinigus. Pridėkite: „Parašyk trumpą, mandagų skundą.“'
   - Asmens kodo, kortelės numerio ir slaptažodžių DI nerašykite.
   - Po atsakymu spauskite du lapelius ir įklijuokite tekstą į el. laišką įmonei.
   - Patikrinkite kiekvieną datą, sumą ir numerį – kas netiesa, pakeiskite. Tada išsiųskite.
@@ -90,7 +90,7 @@ steps:
       Parašyk trumpą, mandagų skundą parduotuvei. Nieko neišgalvok. Faktai: lapkričio 3 d. pirkau virdulį, užsakymo Nr. 4821. Po dviejų savaičių jis nebeįsijungia. Noriu naujo virdulio arba pinigų atgal.
     image:
       src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą ant jo. Rodyklė dešinėje atsiranda tik įklijavus tekstą.
   - title: Pabandykite tą patį
@@ -99,7 +99,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ parašys skundą. Palyginkite jį su faktais: ar nieko nepridėjo?
-    there: Ten spustelėkite laukelį, įklijuokite (Ctrl ir V, „Mac“ – Cmd ir V) ir spauskite rodyklę.
+    there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada – rodyklę.
     prompt: |
       Parašyk trumpą, mandagų skundą parduotuvei. Nieko neišgalvok. Faktai: lapkričio 3 d. pirkau virdulį, užsakymo Nr. 4821. Po dviejų savaičių jis nebeįsijungia. Noriu naujo virdulio arba pinigų atgal.
     image:
@@ -116,9 +116,9 @@ steps:
     there: Ten įklijuokite tekstą, prirašykite savo faktus ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-devices.svg
-      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
+      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas ant laukelio, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
       marked: [Įklijuoti, Ctrl, V]
-    tip: Datą ir užsakymo numerį rasite kvite, sąskaitoje ar patvirtinimo laiške. Šiuo metu skųstis nėra dėl ko? Prisiminkite seną atvejį.
+    tip: Datą ir užsakymo numerį rasite kvite, sąskaitoje ar patvirtinimo laiške. Šiuo metu nėra kuo skųstis? Prisiminkite seną atvejį.
   - title: Patikrinkite ir išsiųskite
     kind: do
     away: true

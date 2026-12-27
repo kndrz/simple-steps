@@ -49,14 +49,14 @@ uses: [phone-call, text-message]
 skills: {reply-with-text: Atsakyti į skambutį žinute}
 platforms: [android, iphone]
 short:
-  - Negalite kalbėti? Atsakykite žinute tiesiai iš skambančio ekrano – telefonas nutils, o skambinantysis gaus žinutę.
+  - Negalite kalbėti? Atsakykite žinute tiesiai iš skambučio ekrano – telefonas nutils, o skambinantysis gaus žinutę.
   - „Android“ telefone paspauskite **Pranešimas** – burbulo ženklą – ir pasirinkite paruoštą atsakymą. „Samsung“ telefone braukite aukštyn nuo ekrano apačios ir pasirinkite žinutę.
   - „iPhone“ telefone paspauskite **Žinutė** ir pasirinkite paruoštą atsakymą.
   - Kai galėsite kalbėti, perskambinkite.
 steps:
   - title: Kada to reikia
     kind: read
-    text: 'Telefonas skamba, o jūs po kriaukle, pas gydytoją ar susirinkime? Nereikia šnibždėti ar palikti žmogaus nežinioje: tiesiai iš skambančio ekrano nusiųskite trumpą žinutę.'
+    text: 'Telefonas skamba, o jūs po kriaukle, pas gydytoją ar susirinkime? Nereikia šnibždėti ar palikti žmogaus nežinioje: tiesiai iš skambučio ekrano nusiųskite trumpą žinutę.'
     example:
       got:
         from: Jūsų žinutė skambinančiajam
@@ -84,7 +84,7 @@ steps:
   - title: Perskambinkite
     kind: do
     away: true
-    text: Galėdami kalbėti, programėlėje „Telefonas“ atidarykite skambučių sąrašą. Tas skambutis – viršuje (1). Paspauskite jį ar ragelį (2).
+    text: Kai galėsite, programėlėje „Telefonas“ atidarykite skambučių sąrašą. Tas skambutis – viršuje (1). Paspauskite jį ar ragelį (2).
     image:
       src: media/shared/callreply/reply-callback.svg
       alt: 'Telefonas su skambučių sąrašu. 1 – apibrėžtas pirmas įrašas. 2 – šalia jo apibrėžtas mažas žalias ragelis.'

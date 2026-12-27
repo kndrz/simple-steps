@@ -27,7 +27,7 @@ check:
     answers:
       - text: Tarp kitų nuotraukų, kaip visada.
         right: true
-        why: Nuotrauka išsaugoma kaip įprasta. Atrakinę ją galėsite nusiųsti.
+        why: Nuotrauka išsaugoma kaip įprasta. Atrakinę telefoną, galėsite ją nusiųsti.
       - text: Ji dings, kai telefonas vėl užsirakins.
         why: Nuotrauka nedings. Ji išsaugoma tarp kitų nuotraukų.
       - text: Ji liks tik užrakintame ekrane.

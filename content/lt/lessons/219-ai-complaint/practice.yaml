@@ -6,7 +6,7 @@ check:
     answers:
       - text: Skalbyklę atidaviau spalio 2 d., žadėjote per savaitę. Kada ją atsiimsiu?
         right: true
-        why: Data, pažadas ir aiškus klausimas. Į tokį laišką lengva atsakyti.
+        why: Čia yra data, pažadas ir aiškus klausimas. Į tokį laišką lengva atsakyti.
       - text: Jau trys savaitės! Kiek galima laukti? Daugiau pas jus tikrai neateisiu!
         why: Pyktis suprantamas, bet nėra nei datos, nei prašymo. Neaišku, ką atsakyti.
       - text: Laba diena, jūsų darbas mane nuvylė. Prašau kuo greičiau išspręsti problemą.
@@ -19,7 +19,7 @@ check:
       - text: Siunčiu, kaip yra. Taip skundas skamba rimčiau.
         why: Įmonė gali patikrinti, ar skambinote. Radusi netiesą, mažiau patikės ir kitais jūsų žodžiais.
       - text: Viską rašau iš naujo, be DI.
-        why: Nereikia. Užtenka ištrinti vieną sakinį, kuris netiesa.
+        why: Nereikia. Užtenka ištrinti vieną neteisingą sakinį.
   - question: Rašote DI faktus apie neteisingą sąskaitą už internetą. Ko nerašote?
     image:
       src: media/shared/chatgpt/phone-type.svg

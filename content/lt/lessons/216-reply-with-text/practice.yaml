@@ -7,11 +7,11 @@ check:
       src: media/shared/callreply/reply-ring.svg
       alt: 'Skambančio telefono ekranas: žmogaus ženklas, apvalus mygtukas su burbulu, raudonas ir žalias rageliai.'
     answers:
-      - text: Atsakau žinute iš skambančio ekrano.
+      - text: Atsakau žinute iš skambučio ekrano.
         right: true
         why: Telefonas nutils, o klientas žinos, kad perskambinsite.
       - text: Atsiliepiu ir pašnibždomis paaiškinu.
-        why: Gydytojo kabinete tai nepatogu. Žinutė pasakys tą patį, o kalbėti nereikės.
+        why: Gydytojo kabinete tai nepatogu. Žinute pasakysite tą patį, o kalbėti nereikės.
       - text: Leidžiu skambėti, kol nutils.
         why: Klientas liks nežinioje ir gal skambins dar kartą. Žinutė užtruks kelias sekundes.
   - question: Dirbate po kriaukle ir laisvi būsite tik vakare. Skambina draugas. Kurį paruoštą atsakymą renkatės?
@@ -23,7 +23,7 @@ check:
         why: Draugas lauks skambučio po kelių minučių, o perskambinsite tik vakare.
       - text: „Aš pakeliui.“
         why: Draugas pagalvos, kad pas jį važiuojate. Rinkitės atsakymą, kuris tinka.
-  - question: Susirinkime atsakėte žinute „Paskambinsiu vėliau.“ Susirinkimas baigėsi. Ką darote?
+  - question: Susirinkime atsakėte žinute „Paskambinsiu vėliau“. Susirinkimas baigėsi. Ką darote?
     answers:
       - text: Perskambinu iš skambučių sąrašo.
         right: true
