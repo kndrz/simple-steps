@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 304 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Norite, kad DI padėtų sudaryti biudžetą. Ką jam parašote?
+    answers:
+      - text: Įklijuoju visą banko išrašą.
+        why: Išraše yra sąskaitos numeris ir visi jūsų pirkiniai. Užtenka sumų.
+      - text: Kortelės numerį, kad DI pats pažiūrėtų.
+        why: Kortelės numerio niekam nesakykite. DI jo ir nereikia.
+      - text: Apytiksles sumas – kiek gaunu ir kiek išleidžiu.
+        right: true
+        why: Teisingai. Užtenka apvalių skaičių.
+  - question: DI parašė, kad liks 300 €, bet jums atrodo, kad mažiau. Ką darote?
+    answers:
+      - text: Perskaičiuoju skaičiuotuvu.
+        right: true
+        why: Teisingai. DI kartais suklysta skaičiuodamas.
+      - text: Tikiu DI – jis skaičiuoja be klaidų.
+        why: DI kartais suklysta. Sumas perskaičiuokite patys.
+      - text: Išleidžiu tuos 300 € iš karto.
+        why: Pirma perskaičiuokite – gali būti, kad tiek nelieka.
+  - question: DI siūlo atsisakyti interneto namuose, kad sutaupytumėte. Ką darote?
+    answers:
+      - text: Atsisakau interneto – DI geriau žino.
+        why: DI nežino, kam jums reikia interneto. Spręskite patys.
+      - text: Paprašau kito pasiūlymo – internetas man reikalingas.
+        right: true
+        why: Teisingai. DI tik siūlo, o sprendžiate jūs.
+      - text: Daugiau DI nieko nebeklausiu.
+        why: Nebūtina. Parašykite, ko atsisakyti negalite, ir DI pasiūlys ką kita.
