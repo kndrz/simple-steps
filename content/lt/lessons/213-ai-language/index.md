@@ -29,7 +29,7 @@ unverified: "šių prašymų „ChatGPT“ niekas nesiuntė: tikrame ekrane nema
 order: 483
 group: talk
 reviewed: 2026-12-26
-title: Mokykitės kalbėti angliškai su DI
+title: Mokykitės kalbėti angliškai padedami DI
 summary: DI vaidina padavėją, o jūs angliškai užsisakote kavos. Suklydote? DI palauks ir paaiškins lietuviškai.
 minutes: 5
 recipe: how-to
@@ -37,7 +37,7 @@ level: confident
 ai-stage: ask
 teaches: [ai-language]
 uses: [copy-paste, ask-ai]
-skills: {ai-language: Mokytis kalbėti užsienio kalba su DI}
+skills: {ai-language: Mokytis kalbėti užsienio kalba padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
@@ -49,7 +49,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: kava angliškai'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. DI vaidina padavėją, žmogus – klientą. Klaida paaiškinama lietuviškai, ir pokalbis tęsiasi.
+    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. DI vaidina padavėją, žmogus – klientą. DI paaiškina klaidą lietuviškai ir tęsia pokalbį.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -70,7 +70,7 @@ steps:
     prompt: Padėk man mokytis anglų kalbos, esu pradedantysis. Tu – padavėjas kavinėje, aš – klientas. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Pradėk.
     image:
       src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašo prisijungti? Užteks nemokamos paskyros.
   - title: Pradėkite pokalbį kavinėje
@@ -79,7 +79,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ bus padavėjas, jūs – klientas. Jis pasisveikins angliškai.
-    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada Enter.
+    there: Ten spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: Padėk man mokytis anglų kalbos, esu pradedantysis. Tu – padavėjas kavinėje, aš – klientas. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Pradėk.
     image:
       src: media/shared/chatgpt/type.svg
@@ -154,6 +154,6 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Teksto laukelis tuščias, jo dešinėje apibrėžtas apvalus mygtukas su bangelėmis. Šalia jo – mikrofonas, jis neapibrėžtas.'
     tip: Bangelių nėra? Ištrinkite viską, kas parašyta laukelyje. Kompiuteris neturi mikrofono ar nenorite prisijungti? Toliau rašykite, o DI sakinius skaitykite garsiai.
 ---
-Kalbėti drąsiau, kai pokalbį jau esate išbandę. Su DI galite klysti ir pradėti iš naujo.
+Kai pokalbį jau išbandėte, tikrame gyvenime kalbėti drąsiau. Su DI galima klysti ir pradėti iš naujo.
 
 DI kartais pataiso ne taip arba neteisingai paaiškina. Kasdieniam pokalbiui to užtenka, o svarbius žodžius patikrinkite kitur.
