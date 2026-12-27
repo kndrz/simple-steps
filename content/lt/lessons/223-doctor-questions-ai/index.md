@@ -148,7 +148,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ nerašykite vardo, asmens kodo, gimimo datos ir adreso. Apie sveikatą rašykite bendrai.
-    there: 'Ten įklijuokite prašymą, po juo parašykite savo užrašus ir paspauskite „Enter“.'
+    there: 'Ten įklijuokite prašymą, po juo parašykite savo užrašus ir paspauskite Enter.'
     prompt: |
       Padėk pasiruošti vizitui pas gydytoją. Iš mano užrašų parašyk trumpą, aiškų raštelį gydytojui ir 3 svarbiausius klausimus. Remkis tik mano užrašais. Nespėk, kokia tai liga, ir nepatark dėl vaistų.
       Mano užrašai (kas vargina, nuo kada, kokius vaistus vartoju):

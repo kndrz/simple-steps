@@ -132,7 +132,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Vardų, adresų, sutarčių ir sąskaitų numerių „ChatGPT“ nerašykite.
-    there: Ten įklijuokite prašymą, po juo parašykite abu pasiūlymus ir paspauskite „Enter“.
+    there: Ten įklijuokite prašymą, po juo parašykite abu pasiūlymus ir paspauskite Enter.
     prompt: 'Palygink du pasiūlymus. Naudok tik jų tekstą. Ko trūksta, rašyk „nenurodyta“. Nerekomenduok, kurį rinktis. Rašyk sąrašą, ne lentelę: kaina, trukmė, kas įskaičiuota, kuo skiriasi. Pasiūlymai:'
     image:
       src: media/shared/chatgpt/offers-own-computer.svg
