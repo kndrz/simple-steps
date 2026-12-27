@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 317 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: This menu appeared on the phone. Which line saves the picture?
+    image:
+      src: media/shared/savepic/menu.svg
+      alt: 'A web page on a phone, a finger on a photo of a cake. Zoomed in on the right, a menu with four lines: a picture, two squares, a down arrow, an arrow out of a box.'
+    answers:
+      - text: The line with a down arrow.
+        right: true
+        why: A down arrow means downloading to the phone.
+      - text: The line with two squares.
+        why: It only copies – the picture won't be saved.
+      - text: The line with an arrow out of a box.
+        why: It sends the picture to someone, but it won't stay with you.
+  - question: A week ago you saved a recipe photo. Today the page is gone. What about the photo?
+    answers:
+      - text: It's still on your device.
+        right: true
+        why: A saved photo no longer needs the page.
+      - text: It's gone with the page.
+        why: No – it's already on your device.
+      - text: It opens only online.
+        why: No – you'll see it without the internet too.
+  - question: On a friend's page you found a lovely photo she took. You want to post it on your account. What do you do?
+    answers:
+      - text: Ask for her permission first.
+        right: true
+        why: A photo belongs to whoever took it.
+      - text: Post it – it's online anyway.
+        why: Being online doesn't give you permission.
+      - text: Post it, just without her name.
+        why: Without permission you still can't post it.
