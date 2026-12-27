@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 301 (docs/LESSONS.md): each question gives a new example.
+# Translated from the Lithuanian; keep the order of the answers and right:.
+check:
+  - question: The work group asks who can work on Saturday and who will pick up the keys. You can do Saturday. How do you answer?
+    answers:
+      - text: I just write “I can” in the group.
+        why: Nobody will know if you mean Saturday or the keys.
+      - text: I answer the message about Saturday.
+        right: true
+        why: Right. Everyone will see which question you answered.
+      - text: I call everyone one by one.
+        why: No need. Answering that message is enough.
+  - question: You swiped the wrong message, and it's already above the box. What do you do?
+    answers:
+      - text: Press the cross above the box.
+        right: true
+        why: Right. The message goes away, and you can swipe the right one.
+      - text: Delete the whole chat.
+        why: No need. Pressing the cross above the box is enough.
+      - text: Send it anyway; it doesn't matter.
+        why: The others will get it wrong. Press the cross and swipe the right message.
+  - question: Someone in the group answered an old message you can't see any more. How do you see it?
+    answers:
+      - text: Ask them what they meant.
+        why: No need. The message they answered shows above their answer.
+      - text: Press the message above their answer.
+        right: true
+        why: Right. The chat jumps to that message.
+      - text: Scroll up the chat until I find it.
+        why: You can, but it takes long. Press the message above the answer.
