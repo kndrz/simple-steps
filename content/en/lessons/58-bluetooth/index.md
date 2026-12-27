@@ -11,7 +11,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/bluetooth/*.svg).
 id: 58-bluetooth
 status: published
-translatedFrom: {lang: lt, source: "748a63ee6e7a", practice: "71294fe74b69"}
+translatedFrom: {lang: lt, source: "b13deda684f4", practice: "71294fe74b69"}
 unverified: the phone menu names come from help pages, not from a real screen
 order: 280
 group: device
@@ -83,4 +83,4 @@ steps:
       alt: 'A list of devices on a phone. 1: the first line, with a headphones icon and a short word at its end, circled. On the right it is shown bigger.'
     tip: Sound still on the phone? Open Bluetooth again and press your headphones’ name in the list.
 ---
-You can pair headphones with a computer too. The idea is the same: pairing mode, then their name in the Bluetooth list.
+You can pair headphones with a computer too: [Connect wireless headphones to a computer](lesson:238-headphones-computer) shows how.

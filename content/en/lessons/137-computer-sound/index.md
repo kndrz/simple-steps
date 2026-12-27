@@ -4,7 +4,7 @@ status: published
 order: 377
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "f16da0a52589", practice: "36c8433caf52"}
+translatedFrom: {lang: lt, source: "9dce94059629", practice: "36c8433caf52"}
 title: Set the sound on a computer
 summary: A video is silent, or plays outside your headphones? It's all in one sign by the clock.
 minutes: 3
@@ -66,4 +66,4 @@ steps:
       alt: 'A sound panel. 1: the arrow right of the slider outlined. 2: the line with a headphones sign in the list outlined.'
     tip: No arrow (Mac)? Click the sound box itself.
 ---
-Silent everywhere, even with the slider to the right? Check that the video itself isn't muted: there's a speaker sign under it too. Wireless headphones? Connect them to the computer first.
+Silent everywhere, even with the slider to the right? Check that the video itself isn't muted: there's a speaker sign under it too. Wireless headphones? Connect them to the computer first, as [Connect wireless headphones to a computer](lesson:238-headphones-computer) shows.

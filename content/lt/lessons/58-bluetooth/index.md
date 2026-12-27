@@ -87,4 +87,4 @@ steps:
       alt: 'Telefone įrenginių sąrašas. 1 – apibrėžta pirmoji eilutė su ausinių ženklu ir trumpu žodžiu gale. Dešinėje ji padidinta.'
     tip: Garsas vis tiek sklinda iš telefono? Vėl atidarykite „Bluetooth“ ir sąraše paspauskite ausinių pavadinimą.
 ---
-Ausines galite susieti ir su kompiuteriu. Eiga ta pati: įjunkite ausinių susiejimą, tada kompiuterio „Bluetooth“ sąraše pasirinkite jų pavadinimą.
+Ausines galite susieti ir su kompiuteriu – kaip, rodo pamoka [„Prijunkite belaides ausines prie kompiuterio“](lesson:238-headphones-computer).
