@@ -32,14 +32,14 @@ teaches: [whatsapp-pin]
 skills: {whatsapp-pin: Apsaugoti „WhatsApp“ PIN kodu}
 platforms: [android, iphone]
 short:
-  - Niekam nesiųskite kodo, kurį atsiuntė „WhatsApp“, net draugui. Su juo sukčius perims jūsų paskyrą.
+  - Niekam nesiųskite kodo, kurį atsiuntė „WhatsApp“, net draugui. Su kodu sukčius perims jūsų paskyrą.
   - Įjunkite PIN. „WhatsApp“ nustatymuose paspauskite **Paskyra**, **Patvirtinimas dviem veiksmais** ir **Įjungti**.
   - Sugalvokite 6 skaitmenų PIN ir įrašykite savo el. pašto adresą – per jį PIN atkursite.
   - „Android“ telefone nustatymai – po trimis taškais viršuje, „iPhone“ telefone – apačioje dešinėje.
 steps:
   - title: Kaip perimama paskyra
     kind: read
-    text: Sukčius savo telefone įrašo jūsų numerį – jums ateina žinutė su 6 skaitmenų „WhatsApp“ kodu. Tada parašo, dažnai iš jau perimtos draugo paskyros, ir to kodo paprašo. Gavęs kodą, jis perima jūsų „WhatsApp“ ir jūsų vardu prašo draugų pinigų.
+    text: Sukčius savo telefone įrašo jūsų numerį – jums ateina žinutė su 6 skaitmenų „WhatsApp“ kodu. Tada parašo, dažnai iš jau perimtos draugo paskyros, ir to kodo paprašo. Gavęs kodą, jis perima jūsų „WhatsApp“ ir jūsų vardu iš draugų prašo pinigų.
     example:
       got:
         from: Rasa
@@ -79,6 +79,6 @@ steps:
     image:
       src: media/shared/wapin/pin.svg
       alt: 'Du telefonai. 1 – apibrėžti šeši langeliai PIN kodui. 2 – kitame ekrane apibrėžtas laukelis el. pašto adresui, po juo – žalias mygtukas.'
-    tip: Nerinkite gimimo datos ar 123456 – tokius PIN sukčiai bando pirmiausia. „WhatsApp“ kartais paprašys PIN, kad jo nepamirštumėte. Tai normalu.
+    tip: Nesirinkite gimimo datos ar 123456 – tokius PIN sukčiai bando pirmiausia. „WhatsApp“ kartais paprašys PIN, kad jo nepamirštumėte. Tai normalu.
 ---
-Kodą jau išsiuntėte? Atidarykite „WhatsApp“ ir prisijunkite savo numeriu iš naujo – gausite naują kodą, o sukčius bus išmestas. Paskambinkite artimiesiems ir įspėkite, kad prašymų pinigų iš jūsų numerio nevykdytų. Programėlė prašo PIN, kurio nenustatėte? Jį nustatė sukčius – po 7 dienų „WhatsApp“ leis prisijungti be jo.
+Kodą jau išsiuntėte? Atidarykite „WhatsApp“ ir prisijunkite savo numeriu iš naujo – gausite naują kodą, o sukčius bus išmestas. Paskambinkite artimiesiems ir įspėkite, kad nesiųstų pinigų, jei kas nors jų paprašys iš jūsų numerio. Programėlė prašo PIN, kurio nenustatėte? Jį nustatė sukčius – po 7 dienų „WhatsApp“ leis prisijungti be jo.

@@ -54,23 +54,23 @@ steps:
     image:
       src: media/shared/cookies/window.svg
       alt: 'Svetainė, apačioje – langas apie slapukus. 1 – apibrėžtas mėlynas mygtukas. 2 – apibrėžtas baltas mygtukas mėlynu rėmeliu. 3 – apibrėžta pabraukta nuoroda dešinėje.'
-    tip: Lietuvoje, kaip ir visoje ES, sutikimą turite galėti atšaukti taip pat lengvai, kaip jį davėte.
+    tip: Lietuvoje, kaip ir visoje ES, sutikimą atšaukti turi būti taip pat lengva, kaip jį duoti.
   - title: Atsisakykite
     kind: do
     away: browser
     text: Naujame skirtuke atidarykite naujienų ar parduotuvės svetainę. Lange apie slapukus paspauskite **Atmesti viską** (1), **Atmesti** ar **Tik būtini**. Langas dings, o svetainė veiks.
     image:
       src: media/shared/cookies/reject.svg
-      alt: 'Dvi svetainės. 1 – kairėje, slapukų lange, apibrėžtas baltas mygtukas mėlynu rėmeliu. Dešinėje – ta pati svetainė be lango.'
+      alt: 'Dvi svetainės. 1 – kairėje, lange apie slapukus, apibrėžtas baltas mygtukas mėlynu rėmeliu. Dešinėje – ta pati svetainė be lango.'
       marked: [Atmesti viską, Atmesti, Tik būtini]
-    tip: Langas neiššoko? Ši svetainė jūsų pasirinkimą jau atsimena arba slapukų neklausia. Pabandykite kitą svetainę.
-  - title: Mygtuko atsisakyti nėra?
+    tip: Langas neiššoko? Ši svetainė jūsų pasirinkimą jau atsimena arba apie slapukus neklausia. Atidarykite kitą svetainę.
+  - title: Atsisakymo mygtuko nėra?
     kind: do
     away: browser
     text: Paspauskite **Nustatymai** (1). Įjungtus jungiklius išjunkite (2). Tada paspauskite **Išsaugoti** (3).
     image:
       src: media/shared/cookies/settings.svg
-      alt: 'Dvi svetainės. 1 – kairėje, slapukų lange, apibrėžta pabraukta nuoroda. Dešinėje – nustatymų langas: 2 – apibrėžti du įjungti jungikliai, 3 – apibrėžtas platus mėlynas mygtukas apačioje.'
+      alt: 'Dvi svetainės. 1 – kairėje, lange apie slapukus, apibrėžta pabraukta nuoroda. Dešinėje – nustatymų langas: 2 – apibrėžti du įjungti jungikliai, 3 – apibrėžtas platus mėlynas mygtukas apačioje.'
       marked: [Nustatymai, Išsaugoti]
     tip: Pirmojo jungiklio išjungti negalima – tai būtini slapukai, be jų svetainė neveiktų. Mygtukas gali vadintis ir „Patvirtinti pasirinkimą“.
 ---

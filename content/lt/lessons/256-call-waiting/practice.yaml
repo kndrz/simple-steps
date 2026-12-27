@@ -7,14 +7,14 @@ check:
       src: media/shared/callwait/beep.svg
       alt: 'Telefonas, kuriuo kalbama. Ekrano viršuje – kito skambinančiojo juostelė su raudonu ir žaliu rageliais.'
     answers:
-      - text: Atsiliepiu į mokyklą, o klientas palaukia sulaikytas.
+      - text: Atsiliepiu mokyklai, o pokalbį su klientu sulaikau.
         right: true
-        why: Išgirsite mokyklą ir grįšite prie kliento, nė vieno nepaleidę.
-      - text: Baigiu pokalbį su klientu ir atsiliepiu į mokyklą.
+        why: Išgirsite mokyklą ir grįšite prie kliento, nė vieno nepraradę.
+      - text: Baigiu pokalbį su klientu ir atsiliepiu mokyklai.
         why: Klientas liks nebaigęs pokalbio. Užtenka jį sulaikyti.
       - text: Leidžiu mokyklai skambinti, kol nustos.
         why: Gal kas nors skubaus. Atsiliepti galite ir neprarasdami kliento.
-  - question: Kalbate su mokykla, klientas laukia sulaikytas. Jam reikia trumpai atsakyti, bet mokykla dar nebaigė. Ką darote?
+  - question: Kalbate su mokykla, o pokalbis su klientu sulaikytas. Klientui reikia trumpai atsakyti, bet mokykla dar nebaigė. Ką darote?
     answers:
       - text: Paspaudžiu mygtuką su dviem rodyklėmis.
         right: true
@@ -22,7 +22,7 @@ check:
       - text: Paspaudžiu raudoną ragelį.
         why: Taip baigtumėte pokalbį su mokykla, o jis dar nebaigtas.
       - text: Iš naujo paskambinu klientui.
-        why: Jis ir taip laukia ryšyje – užtenka perjungti.
+        why: Jis ir taip laukia – užtenka perjungti.
   - question: Kalbate svarbiu reikalu. Skambina nepažįstamas numeris. Ką darote?
     answers:
       - text: Nieko nespaudžiu, o vėliau, jei reikia, perskambinu.

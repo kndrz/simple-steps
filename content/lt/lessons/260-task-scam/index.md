@@ -36,7 +36,7 @@ short:
 steps:
   - title: Lengvas darbas iš namų?
     kind: read
-    text: Nepažįstamas numeris siūlo darbą – spausti „patinka“, žiūrėti vaizdo įrašus ar rašyti atsiliepimus. Už kiekvieną užduotį žada po kelis eurus. Tai apgaulė, net jei pirmą dieną jums tikrai sumokės.
+    text: Nepažįstamasis siūlo darbą – spausti „patinka“, žiūrėti vaizdo įrašus ar rašyti atsiliepimus. Už kiekvieną užduotį žada po kelis eurus. Tai apgaulė, net jei pirmą dieną jums tikrai sumokės.
     example:
       got:
         from: +44 7700 900123
@@ -63,7 +63,7 @@ steps:
   - title: Užblokuokite numerį
     kind: do
     away: true
-    text: Pokalbio viršuje paspauskite vardą ar numerį (1). Atsidariusio lango apačioje paspauskite **Blokuoti** (2) – šis numeris jums nebeparašys.
+    text: Pokalbio viršuje paspauskite vardą ar numerį (1). Atsidariusio lango apačioje paspauskite **Blokuoti** (2) – iš šio numerio jums nebeparašys.
     image:
       src: media/shared/taskscam/block.svg
       alt: 'Du telefonai. 1 – pokalbio viršuje apibrėžtas nepažįstamojo numeris. 2 – kitame ekrane apibrėžta raudona eilutė su draudimo ženklu.'

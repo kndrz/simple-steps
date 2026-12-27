@@ -24,7 +24,7 @@ group: talk
 reviewed: 2026-12-27
 unverified: "Eiga paimta iš „WhatsApp“ pagalbos anglų kalba; „Susieti įrenginiai“ – iš „WhatsApp“ svetainės lietuviškai, o „Susieti įrenginį“ ir „Atsijungti“ tikrame telefone niekas nematė"
 title: '„WhatsApp“ kompiuteryje: rašykite tikra klaviatūra'
-summary: Ilgą žinutę patogiau rašyti kompiuteriu. Susiekite „WhatsApp“ su kompiuterio naršykle – užtruks minutę.
+summary: Ilgą žinutę patogiau rašyti kompiuteriu. Susiekite „WhatsApp“ su kompiuterio naršykle – užtruksite minutę.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -45,7 +45,7 @@ steps:
     text: Kompiuteryje paspauskite **Atidaryti web.whatsapp.com**. Naujame skirtuke „WhatsApp“ parodys kodą (1).
     image:
       src: media/shared/waweb/code.svg
-      alt: 'Nešiojamasis kompiuteris su „WhatsApp“ puslapiu. Kairėje – trys eilutės, dešinėje – 1, apibrėžtas kvadratinis kodas.'
+      alt: 'Nešiojamasis kompiuteris su „WhatsApp“ puslapiu. Kairėje – trys eilutės. 1 – dešinėje apibrėžtas kvadratinis kodas.'
     tip: Šią pamoką skaitote telefone? Kompiuterio naršyklėje įrašykite **web.whatsapp.com**. Kompiuteryje turite „WhatsApp“ programą? Galite atidaryti ją – kodą ji rodo taip pat.
   - title: Telefone susiekite įrenginį
     kind: do
@@ -77,10 +77,10 @@ steps:
   - title: Rašykite
     kind: do
     away: true
-    text: Kompiuterio ekrano kairėje paspauskite pokalbį (1). Apačioje esančiame laukelyje (2) rašykite klaviatūra ir paspauskite „Enter“. Žinutė išeis taip pat, kaip iš telefono.
+    text: Kompiuterio ekrano kairėje paspauskite pokalbį (1). Apačioje esančiame laukelyje (2) rašykite klaviatūra ir paspauskite Enter. Žinutė išeis taip pat, kaip iš telefono.
     image:
       src: media/shared/waweb/chat.svg
       alt: 'Nešiojamasis kompiuteris su „WhatsApp“ pokalbiais. 1 – kairėje apibrėžtas pirmas pokalbis. 2 – apačioje apibrėžtas laukelis žinutei.'
     tip: Kitą kartą kodo nebereikės – šis kompiuteris jus atsimins, kol neatsijungsite.
 ---
-Rašėte svetimu kompiuteriu? Baigę atsijunkite: telefone atidarykite **Susieti įrenginiai**, paspauskite tą kompiuterį ir **Atsijungti**. Ten matysite visus susietus įrenginius – nepažįstamą atjunkite tuoj pat.
+Rašėte svetimu kompiuteriu? Baigę atsijunkite: telefone atidarykite skiltį **Susieti įrenginiai**, paspauskite tą kompiuterį ir **Atsijungti**. Ten matysite visus susietus įrenginius – nepažįstamą atjunkite tuoj pat.

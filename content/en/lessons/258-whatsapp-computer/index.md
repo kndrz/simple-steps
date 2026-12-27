@@ -25,7 +25,7 @@ status: published
 order: 527
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "b793aa1e3933", practice: "50e53de5ff13"}
+translatedFrom: {lang: lt, source: "e527f7f3a98c", practice: "f9d4f9d65e39"}
 unverified: "The steps come from WhatsApp's English help pages; nobody has checked the in-app words on a real phone"
 title: 'WhatsApp on the computer: type on a real keyboard'
 summary: A long message is easier to type on a computer. Link WhatsApp to your computer's browser – it takes a minute.

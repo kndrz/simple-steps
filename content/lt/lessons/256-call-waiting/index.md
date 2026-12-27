@@ -54,7 +54,7 @@ short:
 steps:
   - title: Kas nutinka
     kind: read
-    text: Pokalbio metu ausyje pasigirsta pyptelėjimas, o ekrane – kito skambinančiojo vardas. Pirmasis pašnekovas to negirdi. Galite atsiliepti dabar arba perskambinti vėliau.
+    text: Pokalbio metu ausyje pypteli, o ekrane pasirodo kito skambinančiojo vardas. Pirmasis pašnekovas to negirdi. Galite atsiliepti dabar arba perskambinti vėliau.
     image:
       src: media/shared/callwait/beep.svg
       alt: 'Telefonas, kuriuo kalbama. Ekrano viršuje – kito skambinančiojo juostelė su raudonu ir žaliu rageliais, šalia telefono – garso lankeliai.'
@@ -77,7 +77,7 @@ steps:
       src: media/shared/callwait/answer-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – antro skambučio ekrane apibrėžtas dešinysis žalias mygtukas su pauzės ženklu. Dešinėje – pokalbio ekranas, viršuje su pauzės ženklu – sulaikytas pirmasis skambinantysis.'
       marked: [Sulaikyti ir priimti]
-    tip: Nespauskite **Baigti ir priimti** – jis pirmą pokalbį baigtų. Antras skambutis niekada neatsiranda? Atidarykite **Nustatymai** › **Programos** › **Telefonas** ir įjunkite **Skambučio laukimas**.
+    tip: Nespauskite **Baigti ir priimti** – jis pirmą pokalbį baigtų. Antras skambutis niekada neatsiranda? Atidarykite programėlę **Nustatymai**, paspauskite **Programos**, tada **Telefonas** ir įjunkite jungiklį **Skambučio laukimas**.
   - title: Grįžkite prie pirmo
     kind: do
     only: [android]

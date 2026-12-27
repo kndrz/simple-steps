@@ -19,8 +19,8 @@ check:
       - text: Nustatymuose išjungiu nebūtinus slapukus ir išsaugau.
         right: true
         why: Liks tik būtini slapukai – lygiai kaip paspaudus „Atmesti viską“.
-      - text: Spaudžiu „Sutinku“, nes mygtuko atsisakyti nėra.
-        why: Atsisakyti galite nustatymuose – ten nereikalingus slapukus išjungsite.
+      - text: Spaudžiu „Sutinku“, nes atsisakymo mygtuko nėra.
+        why: Atsisakyti galite nustatymuose – ten nebūtinus slapukus išjungsite.
       - text: Daugiau šios svetainės neatidarau, nes ji mane seks.
         why: Svetainės atsisakyti nereikia. Užtenka atsisakyti nebūtinų slapukų.
   - question: Vakar parduotuvės svetainėje paspaudėte „Sutinku su visais“. Šiandien persigalvojote. Ką darote?
@@ -30,5 +30,5 @@ check:
         why: Persigalvoti galite bet kada. Jei nuorodos nėra, išvalykite naršyklės slapukus – svetainė vėl paklaus.
       - text: Nieko, nes sutikimo atšaukti jau nebegalima.
         why: Galima – pakeiskite pasirinkimą per svetainės nuorodą arba išvalykite slapukus.
-      - text: Iš naujo įjungiu telefoną, kad jis viską pamirštų.
-        why: Įjungus iš naujo slapukai lieka. Svetainė atsimena jūsų sutikimą, kol jo nepakeisite ar neištrinsite.
+      - text: Paleidžiu telefoną iš naujo, kad jis viską pamirštų.
+        why: Paleidus telefoną iš naujo, slapukai lieka. Svetainė atsimena jūsų sutikimą, kol jo nepakeisite ar neištrinsite.

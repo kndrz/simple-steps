@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 258 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: 'Iš draugo numerio ateina žinutė: „Nuskaityk šį kodą „WhatsApp“ programėle, pamatysi mūsų nuotraukas.“ Prie jos – kvadratinis kodas. Ką darote?'
+  - question: 'Iš draugo numerio ateina žinutė: „Nuskaityk šį kodą, pamatysi mūsų nuotraukas.“ Prie jos – kvadratinis kodas, kurį prašoma nuskaityti „WhatsApp“ programėle. Ką darote?'
     image:
       src: media/shared/waweb/code-message.svg
       alt: 'Telefone – pokalbis su draugu: žinutė, o po ja – kvadratinis kodas.'
@@ -10,14 +10,14 @@ check:
         right: true
         why: Tai gali būti susiejimo kodas. Nuskaitę leistumėte svetimam kompiuteriui skaityti visus jūsų pokalbius.
       - text: Nuskaitau – draugas blogo nelinkės.
-        why: Draugo paskyrą galėjo užgrobti sukčius. Būtent taip jis gautų ir jūsų pokalbius.
+        why: Draugo paskyrą galėjo perimti sukčius. Būtent taip jis gautų ir jūsų pokalbius.
       - text: Nuskaitau, bet tik per „WhatsApp“.
         why: Per „WhatsApp“ nuskaitytas svetimas kodas ir susieja svetimą kompiuterį su jūsų paskyra.
   - question: Bibliotekos kompiuteriu parašėte kelias „WhatsApp“ žinutes. Baigėte. Ką darote?
     answers:
       - text: Telefone, susietuose įrenginiuose, tą kompiuterį atjungiu.
         right: true
-        why: Kitaip kitas žmogus prie to kompiuterio galėtų skaityti jūsų pokalbius.
+        why: Kitaip prie to kompiuterio atsisėdęs žmogus galėtų skaityti jūsų pokalbius.
       - text: Uždarau naršyklės skirtuką su „WhatsApp“.
         why: Kompiuteris liktų susietas. Kitą kartą atidarius puslapį, pokalbiai vėl pasirodytų.
       - text: Išjungiu telefoną, kad kompiuteris atsijungtų.
