@@ -33,7 +33,7 @@ steps:
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
-        - me: Mūsų trys, vaikas nevalgo žuvies. Sudaryk 3 vakarienių planą ir pirkinių sąrašą.
+        - me: Mūsų šeimoje trys žmonės, vaikas nevalgo žuvies. Sudaryk 3 vakarienių planą ir pirkinių sąrašą.
         - ai: |
             - Pirmadienis: vištienos troškinys su ryžiais.
             - Antradienis: makaronai su malta mėsa ir pomidorais.

@@ -45,7 +45,7 @@ steps:
         why: Paslėpkite – staigmena liks staigmena.
         good: true
       - text: Nuotraukos iš šeimos šventės
-        why: Jų slėpti nereikia – tokias nuotraukas rodome visiems.
+        why: Jų slėpti nereikia – tokias nuotraukas mielai rodote kitiems.
         good: false
   - title: Įjunkite užrakintą aplanką
     kind: do
