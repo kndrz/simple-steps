@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 285 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Atsiliepime klientas skundžiasi darbu, bet neužsimena, kad už jį nesumokėjo. Kaip atsakyti viešai?
+    answers:
+      - text: Parašyti, kad jis skolingas, ir nurodyti sumą.
+        why: Viešas ginčas dėl pinigų atbaido kitus klientus. Apie skolą kalbėkite su juo pačiu.
+      - text: Ramiai, be kaltinimų, ir pasiūlyti susisiekti.
+        right: true
+        why: Teisingai. Kiti klientai matys, kad problemas sprendžiate ramiai.
+      - text: Atsakyti taip pat piktai, kaip parašė jis.
+        why: Taip atrodysite blogiau už piktą klientą. Atsakykite ramiai.
+  - question: Ko nerašyti DI, kai prašote atsakymo į atsiliepimą?
+    answers:
+      - text: Ką klientas parašė ir kas nutiko.
+        why: To DI kaip tik reikia, kad atsakymas tiktų.
+      - text: Kliento vardo ir telefono numerio.
+        right: true
+        why: Teisingai. Jų DI nereikia, o atsakyme jie būtų viešai matomi.
+      - text: Kokio ilgio atsakymo norite.
+        why: Tai naudinga – trumpas atsakymas skaitomas geriau.
+  - question: Klientas parašė gerą atsiliepimą. Ar verta atsakyti?
+    answers:
+      - text: Ne, atsakyti reikia tik į blogus.
+        why: Trumpas „Ačiū“ rodo, kad žmones vertinate.
+      - text: Verta – užtenka trumpo „Ačiū“.
+        right: true
+        why: Teisingai. Kiti klientai mato, kad žmones vertinate.
+      - text: Verta – reikia ilgai papasakoti apie savo darbus.
+        why: Ilgas atsakymas į padėką atrodo kaip reklama. Užtenka „Ačiū“.

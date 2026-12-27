@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 283 (docs/LESSONS.md): each question gives a new example.
+# Translated from the Lithuanian; keep the order of the answers and right:.
+check:
+  - question: Your bank's real number is on the screen. The caller asks you to move money to a safe account. Is it the bank?
+    answers:
+      - text: Yes; the bank's real number is on the screen.
+        why: No. Scammers can fake the number shown. A bank never asks you to move money.
+      - text: No, the number can be faked.
+        right: true
+        why: Right. Hang up and call the bank yourself.
+      - text: Yes, if the caller knows my name.
+        why: Scammers find names online or in leaked data. Hang up.
+  - question: A “police officer” says a courier will come to your home to collect your cash for safekeeping. What do you do?
+    answers:
+      - text: Hand it over; the police are asking.
+        why: The police never collect cash for safekeeping. These are the same scammers.
+      - text: Hand over only part of it.
+        why: That part would go to the scammers too. Hang up.
+      - text: Hang up and call the police.
+        right: true
+        why: Right. The real police will tell you if anything threatens you.
+  - question: The caller asks you to confirm a request on your phone, saying it cancels a suspicious payment. What do you do?
+    answers:
+      - text: Confirm it if they explain well why it's needed.
+        why: The explanation is part of the scam. Don't confirm what you didn't start.
+      - text: Confirm nothing and hang up.
+        right: true
+        why: Right. Confirming would let the scammers into your bank.
+      - text: Confirm it, then call the bank.
+        why: Too late; confirming has already let the scammers in. Hang up first.
