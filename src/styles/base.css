@@ -68,6 +68,10 @@ a:hover {
 }
 /* An outside link in a lesson's or a page's text opens in a new tab (src/lib/markdown.ts): a small
    arrow out of a box after its words says so, like on the "Open gmail.com" key. */
+/* Its last word and the arrow keep one line: the arrow never wraps alone (the 320 × 568 walk). */
+a .link-end {
+  white-space: nowrap;
+}
 a .icon-new-tab {
   width: 0.8em;
   height: 0.8em;
@@ -99,8 +103,26 @@ video {
   width: 1.25em;
   height: 1.25em;
 }
+/* The page's icons, drawn once (IconSprite.astro): out of sight, but not display: none. */
+.icon-sprite {
+  position: absolute;
+  overflow: hidden;
+}
 [dir='rtl'] .icon-dir {
   transform: scaleX(-1);
+}
+
+/* "This browser can't show this": in the page from the start, removed by the script once it has drawn
+   (src/lib/client/ui.ts › scriptsRan). Without JavaScript it shows at once; with JavaScript on it waits
+   out of sight, and shows only when the script never came (a lost file, an old browser). */
+html[data-js] [data-needs-js] {
+  animation: needs-js-late 0s 4s backwards;
+}
+@keyframes needs-js-late {
+  from {
+    position: absolute;
+    visibility: hidden;
+  }
 }
 
 .visually-hidden {
@@ -432,6 +454,29 @@ main {
   transform: translateY(var(--edge));
   box-shadow: 0 0 0 var(--_line);
 }
+/* An unsteady mouse: the key counts on its thick bottom edge too, and while it sinks a press on its
+   top still lands on it (a box as big as the key and its edge, moved with it). :where() so any
+   other position given to a key wins. */
+:where(.button) {
+  position: relative;
+}
+.button::before {
+  content: '';
+  position: absolute;
+  /* Up and down only: wider than the key, it would make the key's own box overflow sideways. */
+  inset: calc(-1 * var(--bw)) 0 calc(-1 * var(--edge) - var(--bw));
+}
+.button:active::before {
+  inset: calc(-1 * var(--edge) - var(--bw)) 0 calc(-1 * var(--bw));
+}
+/* Links that look like keys never start a drag: a mouse that moves 4px while pressed still presses. */
+a.button,
+a.zoom-link,
+a.zoom-link img,
+.lesson-card a,
+.progress-row a {
+  -webkit-user-drag: none;
+}
 .button:focus-visible {
   outline-offset: 0.4rem;
   border-radius: var(--r-2);
@@ -515,6 +560,16 @@ main {
      a card's own sides took 96 of 280px and "Pradėkit|e", "internet|e" broke at 320px). */
   main :is(.lesson-card, .topic, .short, .practice-level, .panel, .progress-list-short) {
     padding-inline: var(--s-2);
+  }
+  /* The Practise page's "Pasitikrinkite" is one long word: its sheet and its link give it their sides. */
+  main .practice-level {
+    padding-inline: var(--s-1);
+  }
+  main .practice-rows .nav-list {
+    margin-inline-start: 0;
+  }
+  main .practice-rows .nav-list a {
+    padding-inline: 0;
   }
   /* Titles come close to the text's own size, as an app's titles do at its largest text sizes, so
      a word of the title fits its line (look round 5: "Kompiuter|is," on home, "Pažengusi|ems" on a
@@ -927,4 +982,11 @@ dialog::backdrop {
   max-width: 100%;
   text-decoration: inherit;
   text-indent: 0;
+}
+
+/* Windows high contrast: the page you are on keeps a line (its underline-free look alone says nothing there). */
+@media (forced-colors: active) {
+  .nav-list a[aria-current] {
+    border-bottom: 0.3rem solid Highlight;
+  }
 }

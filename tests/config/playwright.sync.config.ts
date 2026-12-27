@@ -18,6 +18,8 @@ export default defineConfig({
   // that walk lesson 0 or run axe a few times; tests that walk many pages set more (test.setTimeout).
   timeout: 90_000,
   fullyParallel: false,
+  // A `test.only` left behind would run that one test and call the rest passed.
+  forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: `http://127.0.0.1:${port}${config.basePath}`, acceptDownloads: true },
   projects: [{ name: 'desktop', use: { ...devices['Desktop Chrome'] } }],

@@ -33,7 +33,7 @@ teaches: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Vieną kartą paspauskite laukelį. Telefone atsiras klaviatūra.
-  - Klaida? Paspauskite iškart už klaidingo žodžio, ištrinkite jį ir parašykite iš naujo. Telefone trina rodyklė su kryželiu, kompiuteryje – „Backspace“.
+  - Klaida? Paspauskite iškart už klaidingo žodžio, ištrinkite jį ir parašykite iš naujo. Telefone trina rodyklė su kryželiu, kompiuteryje – klavišas Backspace.
   - Telefone nerandate „š“? Palaikykite pirštą ant „s“.
 explain:
   diagram: flow
@@ -45,12 +45,12 @@ explain:
     - Mirksintis brūkšnelis – rašiklio galiukas. Raidės atsiranda ten.
     - Klaidingą žodį ištrinate ir parašote iš naujo. Visa kita lieka, kaip buvo.
 steps:
-  - title: Pasipraktikuokite pavyzdinėje žinučių programėlėje
+  - title: Pasipraktikuokite žinučių programėlėje
     kind: do
-    text: Išbandykite iš karto, pavyzdinėje žinučių programėlėje.
+    text: Atsakykite Anai, ištaisykite klaidą ir nusiųskite. Programėlė čia tik pavyzdys – žinutė niekam nenueis.
   - title: Klaida ir pataisymas
     kind: read
-    text: Klaidą taisote vietoje. Pataisomas vienas žodis, visa kita lieka.
+    text: Klaidą taisote ten, kur ji yra. Pataisomas vienas žodis, visa kita lieka.
     compare:
       - text: Atvažiuosim penktadeni.
         why: Žodyje „penktadeni“ – klaida.
@@ -68,18 +68,18 @@ steps:
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'Tekstas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
-    tip: Raidė „į“ – palaikykite pirštą ant „i“. Rodyklė su kryželiu ištrina raidę prieš brūkšnelį.
+    tip: Raidę „į“ rasite palaikę pirštą ant „i“. Rodyklė su kryželiu ištrina raidę prieš brūkšnelį.
   - title: Pataisykite vieną žodį
     kind: do
     only: [windows, mac, chromebook]
     away: none
     field: Pataisykite čia
     fieldText: Atvažiuosim penktadeni.
-    text: Laukelyje žemiau – sakinys su klaida. Paspauskite iškart už „penktadeni“ (1). Spauskite „Backspace“, kol žodis išnyks (2), ir parašykite „penktadienį“.
+    text: Laukelyje žemiau – sakinys su klaida. Paspauskite iškart už „penktadeni“ (1). Spauskite Backspace, kol žodis išnyks (2), ir parašykite „penktadienį“.
     image:
       src: media/shared/basics/computer-fix.svg
       alt: 'Kairėje – eilutės kompiuteryje, 1 – apibrėžtas mirksintis brūkšnelis už pabraukto žodžio. Dešinėje – klaviatūros kampas, 2 – apibrėžtas ilgas klavišas su rodykle į kairę.'
-    tip: „Mac“ kompiuteryje trina „delete“. Lietuviškoje klaviatūroje „į“ ir kitos lietuviškos raidės yra skaičių eilutėje.
+    tip: „Mac“ kompiuteryje trina klavišas delete. Lietuviškoje klaviatūroje „į“ ir kitos lietuviškos raidės yra skaičių eilutėje.
   - title: Parašykite atsakymą
     kind: do
     only: [android, iphone]
@@ -101,6 +101,6 @@ steps:
     image:
       src: media/shared/basics/computer-type.svg
       alt: Kompiuterio langas. Apibrėžtos trys parašytos eilutės su mirksinčiu brūkšneliu.
-    tip: Didžioji raidė – paspauskite „Shift“ ir raidę. Lietuviškoje klaviatūroje „š“ ir kitos lietuviškos raidės yra skaičių eilutėje.
+    tip: Norite didžiosios raidės? Laikydami nuspaustą Shift, paspauskite raidę. Lietuviškoje klaviatūroje „š“ ir kitos lietuviškos raidės yra skaičių eilutėje.
 ---
-Ištaisyti vieną žodį ir parašyti atsakymą prireiks kasdien: žinutėse, el. laiškuose ir rašant DI.
+Taisyti žodį ir rašyti atsakymą teks kasdien: žinutėse, el. laiškuose ir rašant DI.

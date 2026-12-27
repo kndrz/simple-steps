@@ -6,6 +6,7 @@
  * backend on, also a short word code for devices without a camera.
  */
 import Printer from '@lucide/astro/icons/printer';
+import Send from '@lucide/astro/icons/send';
 import Base from '../../layouts/Base.astro';
 import PageData from '../../components/PageData.astro';
 import { loadConfig } from '../../lib/config';
@@ -34,10 +35,20 @@ const words = config.features.progressSync;
 <Base lang={lang} title={t('card.title')} description={t('card.intro')}>
   <h1 class="no-print">{t('card.title')}</h1>
   <p class="lead measure no-print">{t('card.intro')}</p>
-  <noscript><p class="note">{t('progress.needsJs')}</p></noscript>
+  <p class="note" data-needs-js>{t('progress.needsJs')}</p>
   <p class="no-print" data-print-row hidden>
     <button type="button" class="button" data-print><Printer class="icon" />{t('card.printButton')}</button>
   </p>
+  <!-- No printer, or a computer to move to: the same link as the square code, to the learner's own email or messages. -->
+  <div class="no-print card-send" data-send-row hidden>
+    <p>
+      <button type="button" class="button button-secondary" data-send data-share-text={t('card.sendText')} data-copied={t('card.sendCopied')}>
+        <Send class="icon" />{t('card.sendButton')}
+      </button>
+    </p>
+    <p class="hint measure">{t('card.sendHint')}</p>
+    <p class="help-status" role="status" data-send-status></p>
+  </div>
 
   <!-- No aria-labelledby: the h1 and the card's own h2 already say its name (read three times before). -->
   <article class="progress-card" data-card hidden>
@@ -53,7 +64,7 @@ const words = config.features.progressSync;
         <h3>{t('card.lessons')}</h3>
         <ul data-card-lessons></ul>
         <p data-not-started hidden></p>
-        <p data-empty hidden>{t('card.empty')}</p>
+        <p data-empty hidden>{t('card.empty')} <a href={localeHref(lang, 'lessons')}>{t('home.allLessons')}</a></p>
       </section>
       <section class="card-qr" data-card-qr>
         <h3>{t('card.qrTitle')}</h3>
@@ -110,8 +121,9 @@ const words = config.features.progressSync;
     qrSvgElement,
   } from '../../lib/progress/card';
   import { countLine } from '../../lib/progress/state';
-  import { $, fmt, pageData } from '../../lib/client/ui';
+  import { $, fmt, pageData, scriptsRan } from '../../lib/client/ui';
   import { nameOf } from '../../scripts/learner';
+  import { shareKey } from '../../scripts/share';
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const s = pageData<Record<string, any>>('page-strings');
@@ -185,9 +197,12 @@ const words = config.features.progressSync;
     // No lessons: no empty list for a screen reader to announce ("list, 0 items") before the words.
     list.hidden = !any;
     $('[data-empty]').hidden = any;
-    // Nothing begun: no square code (it would restore nothing) and nothing to print yet.
+    // Nothing begun: no "Printed on" date either (walk 2026-12-26: an empty card said it was printed today).
+    $('[data-date]').hidden = !any;
+    // Nothing begun: no square code (it would restore nothing) and nothing to print or send yet.
     $('[data-card-qr]').hidden = !any;
     $('[data-print-row]').hidden = !any;
+    $('[data-send-row]').hidden = !any || !canSend;
     const rest = $('[data-not-started]');
     rest.textContent = fmt(s.card.notStarted, { n: notStarted });
     rest.hidden = !any || notStarted === 0;
@@ -247,7 +262,17 @@ const words = config.features.progressSync;
     });
   }
 
+  // "Send the link to myself": the square code's link, drawn afresh on each press. Kept in the
+  // learner's own email or messages, it brings the progress back on any device, a computer too, and
+  // after Safari has deleted this site's storage (seven days of use without a visit, WebKit's rule).
+  // Nothing goes to us: the progress sits after # in the link, and the restore page asks first.
+  const canSend = shareKey($<HTMLButtonElement>('[data-send]'), $('[data-send-status]'), () => {
+    draw();
+    return card.dataset.restore ?? '';
+  });
+
   draw();
+  scriptsRan();
   onProgressChange(draw);
   $<HTMLButtonElement>('[data-print]').addEventListener('click', () => {
     draw();

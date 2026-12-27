@@ -1,0 +1,33 @@
+# Check yourself for lesson 212 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:.
+check:
+  - question: You are showing photos to your family. The TV shows your whole phone screen, and a message has just arrived. What do you do?
+    image:
+      src: media/shared/tv/cast-whole.svg
+      alt: 'On a phone, a message has appeared above the photo of a drawn dog. The TV shows the whole phone screen with the same message.'
+    answers:
+      - text: Nothing. Only I can see the message, on my phone.
+        why: When the whole screen is shown, the TV has everything that is on the phone, the message too.
+      - text: I disconnect and cast only the photo.
+        right: true
+        why: Then the TV shows the photo and not the whole phone. Your messages stay with you.
+      - text: I mute the phone so that no messages come.
+        why: Muting only stops the sound. Messages still arrive and can show on the screen.
+  - question: You are at your sister's. Her smart TV is on, but it isn't in your phone's list. Your phone is using mobile data. What do you try first?
+    answers:
+      - text: I join my sister's Wi-Fi.
+        right: true
+        why: The phone finds the TV when both are on the same Wi-Fi network.
+      - text: I tell my sister to buy a new TV.
+        why: You don't know yet that this one won't work. First put both on the same Wi-Fi.
+      - text: I turn on Bluetooth on the phone and wait.
+        why: Here the photos travel over Wi-Fi. Bluetooth won't change that.
+  - question: The phone's list shows two TVs, “TV 55” and “TV 43”. You don't know which one is yours. What do you do?
+    answers:
+      - text: I press the first one. It is probably the nearest.
+        why: The place in the list doesn't tell you whose TV it is. The photo could show on the wrong screen.
+      - text: I try both in turn and see where the photo appears.
+        why: The photo could show in another room or at a neighbour's. Find out the name first.
+      - text: I look for the name in my TV's settings.
+        right: true
+        why: Once you know the real name, you don't have to guess.

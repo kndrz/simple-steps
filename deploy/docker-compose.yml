@@ -17,6 +17,8 @@ services:
         required: false
     environment:
       SITE_ORIGIN: ${SITE_ORIGIN:?set SITE_ORIGIN in deploy/.env}
+      # Go frees memory harder as it nears this, well before mem_limit below stops the process.
+      GOMEMLIMIT: 400MiB
     # Only this machine can reach it; put a reverse proxy with HTTPS in front (see FORKING.md).
     ports:
       - "127.0.0.1:8090:8090"

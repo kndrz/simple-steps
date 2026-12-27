@@ -89,6 +89,9 @@ test('a wrong address says "not found" in the language of the address', async ({
     await expect(page.locator('.site-header nav'), l).toHaveAttribute('aria-label', words.nav.main);
     if (config.locales.length > 1) await expect(page.locator('.lang-switch'), l).toHaveAttribute('aria-label', words.nav.language);
     await expect(page, l).toHaveTitle(new RegExp(`^${words.notFound.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+    // The contact address in the footer swapped in has its "Copy" key, as on every page.
+    const copy = page.locator('.site-footer [data-copy-email]');
+    if ((await copy.count()) > 0) await expect(copy.first(), l).toBeVisible();
   }
 });
 

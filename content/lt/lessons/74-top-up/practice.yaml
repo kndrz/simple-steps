@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 74 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikroje svetainėje.
 check:
-  - question: Pildote sesers telefoną. Kaip įrašote numerį?
+  - question: Papildote sesers telefono sąskaitą. Kaip įrašote numerį?
     answers:
       - text: Iš atminties – jį gerai žinau.
         why: Vienas sumaišytas skaitmuo – ir pinigai iškeliaus kitam. Nusikopijuokite numerį.
@@ -10,7 +10,7 @@ check:
         why: Nukopijuotas numeris tikslus. Vis tiek patikrinkite jį prieš mokėdami.
       - text: Įrašau ir iškart moku.
         why: Prieš mokėdami patikrinkite kiekvieną skaitmenį.
-  - question: Nežinomas numeris rašo „Mama, skubiai papildyk šį numerį“. Ką darote?
+  - question: 'Iš nežinomo numerio rašo: „Mama, skubiai papildyk šį numerį.“ Ką darote?'
     answers:
       - text: Papildau – gal tikrai bėda.
         why: Tai dažna sukčių žinutė. Paskambinkite vaikui jo tikru numeriu.

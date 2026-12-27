@@ -1,0 +1,33 @@
+# Check yourself for lesson 177 (docs/LESSONS.md): each question is a new situation.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You are driving and remember that the phone isn't connected yet. What do you do?
+    answers:
+      - text: I drive slowly and connect it with one hand.
+        why: The menu and the code take your eyes off the road. First stop in a safe place.
+      - text: I stop in a safe place and connect it.
+        right: true
+        why: You connect it once, and it takes a few minutes. It can wait while you drive.
+      - text: I connect it while I wait at the traffic lights.
+        why: The lights change before you finish. Stop where you are in nobody's way.
+  - question: You are in a car park, and the phone's list shows three cars. Which one do you press?
+    answers:
+      - text: The one my car's screen shows.
+        right: true
+        why: The car's screen shows its name. Look for the same one on the phone.
+      - text: The first one. It is probably the nearest.
+        why: The first one may be your neighbour's car. Check the name on your own screen.
+      - text: All of them in turn, until one connects.
+        why: That sends requests to other people's cars. Look at your own screen.
+  - question: The phone shows the code 482 913, and the car's screen shows 157 204. What do you do?
+    image:
+      src: media/shared/bluetooth/car-code-differ.svg
+      alt: "The code 482 913 on a phone and 157 204 on the car's screen."
+    answers:
+      - text: I confirm anyway. The code doesn't matter.
+        why: Different codes mean the phone is connecting to another device. Don't confirm.
+      - text: I type 0000, as with headphones.
+        why: 0000 is only for when you are asked to type a code. Here you compare the codes.
+      - text: I cancel and start again.
+        right: true
+        why: The codes must be the same. Then you know it is your own car.

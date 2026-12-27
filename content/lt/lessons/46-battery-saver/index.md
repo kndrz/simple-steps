@@ -19,7 +19,7 @@ order: 116
 group: device
 reviewed: 2026-12-24
 title: Pataupykite telefono akumuliatorių
-summary: Telefonas senka, o iki namų toli? Įjunkite tausojimo režimą – ir akumuliatorius ištvers ilgiau.
+summary: Telefonas baigia išsikrauti, o iki namų toli? Įjunkite tausojimo režimą – ir akumuliatorius ištvers ilgiau.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -33,7 +33,7 @@ short:
 steps:
   - title: Kada to reikia
     kind: read
-    text: Telefonas senka, o jo dar reikės, kad paskambintumėte ar rastumėte kelią. Tausojimo režimas prailgina jo veikimą.
+    text: Akumuliatorius senka, o telefono dar reikės – paskambinti ar rasti kelią. Įjungus tausojimo režimą, telefonas veiks ilgiau.
     example:
       call:
         - them: Paskambinkite, kai atvažiuosite į stotį. Pasitiksiu.
@@ -51,7 +51,7 @@ steps:
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su akumuliatoriaus ženklu.'
       marked: [Akumuliatoriaus tausojimo priemonė]
       unmarked: {Nustatymai: earlier}
-    tip: Nieko nerado? Parašykite žodžio pradžią „akumuliator“ ir ieškokite eilutės apie tausojimą ar taupymą.
+    tip: Paieška nieko nerado? Parašykite žodžio pradžią „akumuliator“ ir ieškokite eilutės apie tausojimą ar taupymą.
   - title: Raskite tausojimo režimą
     kind: do
     only: [iphone]
@@ -63,7 +63,7 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų sąraše apibrėžta eilutė su akumuliatoriaus ženklu. 2 – akumuliatoriaus puslapyje apibrėžta eilutė po žalia juosta.'
       marked: [Akumuliatorius, Energijos režimas]
       unmarked: {Nustatymai: earlier}
-    tip: Eilutės „Energijos režimas“ nėra? Jungiklis jau šiame puslapyje – tęskite.
+    tip: Eilutės „Energijos režimas“ nėra? Jungiklis jau šiame puslapyje – eikite toliau.
   - title: Įjunkite
     kind: do
     only: [android]
@@ -82,4 +82,4 @@ steps:
       alt: '„iPhone“ ir padidinta jo viršutinė eilutė. 1 – apibrėžtas išjungtas jungiklis. Žemiau – jungiklis žalias, o akumuliatoriaus ženklas geltonas.'
       marked: [Energijos taupymo režimas]
 ---
-Tausojimo režimas nieko neištrina. Įkrovę telefoną, jį išjungsite tuo pačiu jungikliu.
+Tausojimo režimas nieko neištrina. Įkrovę telefoną, režimą išjungsite tuo pačiu jungikliu.

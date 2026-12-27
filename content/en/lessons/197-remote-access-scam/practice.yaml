@@ -1,0 +1,28 @@
+check:
+  - question: “Microsoft” calls and says your computer has a virus. They ask you to install a program to remove it. What do you do?
+    answers:
+      - text: I install it; viruses are dangerous.
+        why: No. Microsoft doesn't call like that. It's scammers.
+      - text: I ask for their name and then install the program.
+        why: A scammer will make up a name. Don't install it.
+      - text: I hang up.
+        right: true
+        why: Right. Companies don't ask you to install anything over the phone.
+  - question: You asked your son for help. He calls from his usual number and asks you to install a program to fix your computer from afar. Is that OK?
+    answers:
+      - text: Yes; you asked for help yourself and know who connects.
+        right: true
+        why: Right. The danger is when a stranger on the phone tells you to install it.
+      - text: Never.
+        why: With your own person it's OK. The danger is when a stranger tells you to.
+      - text: Yes, if someone calls and says he's your son.
+        why: No. That's how scammers pose. Call your son yourself.
+  - question: You installed the program, and the “banker” already sees your screen. What do you do?
+    answers:
+      - text: I switch the device off and call the bank.
+        right: true
+        why: Right. Once it's off, he can't see the screen.
+      - text: I wait and watch what he does next on the screen.
+        why: No. He can move money. Switch the device off.
+      - text: I ask him not to touch anything.
+        why: He won't listen. Switch the device off and call the bank.

@@ -22,7 +22,7 @@ teaches: [watch-tv-online]
 skills: {watch-tv-online: Pažiūrėti laidą transliuotojo svetainėje}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - '{{#if countrySites.publicTv.url}}Atidarykite visuomeninio transliuotojo vaizdo svetainę – {{countrySites.publicTv.name}}.{{else}}Atidarykite visuomeninio transliuotojo vaizdo svetainę.{{/if}}'
+  - '{{#if countrySites.publicTv.url}}Atidarykite visuomeninio transliuotojo vaizdo įrašų svetainę – {{countrySites.publicTv.name}}.{{else}}Atidarykite visuomeninio transliuotojo vaizdo įrašų svetainę.{{/if}}'
   - Paspauskite didinamąjį stiklą ir įrašykite laidos pavadinimą.
   - Paspauskite trikampį, tada keturis kampus – vaizdas užpildys ekraną.
   - Svetainė nemokama – kortelės joje neprašo.
@@ -33,24 +33,24 @@ steps:
   - title: Raskite laidą
     kind: do
     open: {url: https://www.google.com, name: Google, site: publicTv}
-    text: '{{#if countrySites.publicTv.url}}Atidarykite transliuotojo svetainę {{countrySites.publicTv.name}}.{{else}}Atidarykite „Google“ ir susiraskite visuomeninio transliuotojo vaizdo svetainę.{{/if}} Viršuje paspauskite didinamąjį stiklą (1). Įrašykite laidos pavadinimą ir paspauskite ją sąraše (2).'
+    text: '{{#if countrySites.publicTv.url}}Atidarykite transliuotojo svetainę {{countrySites.publicTv.name}}.{{else}}Atidarykite „Google“ ir raskite visuomeninio transliuotojo vaizdo įrašų svetainę.{{/if}} Viršuje paspauskite didinamąjį stiklą (1). Įrašykite laidos pavadinimą ir sąraše paspauskite laidą (2).'
     image:
       src: media/shared/tv/tv-search.svg
-      alt: 'Du vaizdo svetainės ekranai. 1 – viršuje dešinėje apibrėžtas didinamasis stiklas. 2 – po paieškos laukeliu apibrėžta pirmoji laida su trikampiu.'
+      alt: 'Du vaizdo įrašų svetainės ekranai. 1 – viršuje dešinėje apibrėžtas didinamasis stiklas. 2 – po paieškos laukeliu apibrėžta pirmoji laida su trikampiu.'
     tip: Prisijungti dažniausiai nereikia. Laidų sąrašą rasite ir meniu.
   - title: Paleiskite ir padidinkite
     kind: do
     text: Paspauskite trikampį ant paveikslėlio (1). Kad vaizdas užpildytų ekraną, paspauskite keturis kampus apačioje dešinėje (2).
     image:
       src: media/shared/tv/tv-play.svg
-      alt: 'Du svetainės ekranai. 1 – ant tamsaus paveikslėlio apibrėžtas baltas apskritimas su trikampiu. 2 – po vaizdu dešinėje apibrėžtas keturių kampų ženklas.'
-    tip: Grįžti atgal padės tie patys kampai. Pasukite telefoną gulsčiai – vaizdas bus dar didesnis.
-  - title: Praleidote? Ieškokite pagal dieną
+      alt: 'Svetainės puslapis su tamsiu vaizdu. Šalia padidintas vaizdas: 1 – apibrėžtas baltas apskritimas su trikampiu. Žemiau – padidinta vaizdo apačia, kai jis rodomas: 2 – dešinėje apibrėžtas keturių kampų ženklas.'
+    tip: Vaizdą sumažinsite paspaudę tuos pačius kampus. Pasukite telefoną gulsčiai – vaizdas bus dar didesnis.
+  - title: Praleidote laidą? Ieškokite pagal dieną
     kind: do
-    text: Neprisimenate pavadinimo? Viršuje paspauskite meniu (1) ir atidarykite laidų programą. Pasirinkite dieną (2) ir paspauskite laidą jos laiku (3).
+    text: Neprisimenate pavadinimo? Viršuje paspauskite meniu (1) ir atidarykite laidų programą. Pasirinkite dieną (2), pagal laiką raskite laidą ir ją paspauskite (3).
     image:
       src: media/shared/tv/tv-schedule.svg
-      alt: 'Svetainės programa. 1 – viršuje apibrėžtas meniu ženklas, trys brūkšneliai. 2 – dienų eilutėje apibrėžta antroji, mėlyna diena. 3 – sąraše apibrėžta laida su trikampiu.'
+      alt: 'Svetainės programa. Šalia padidinta jos viršutinė dalis: 1 – viršuje apibrėžtas meniu ženklas, trys brūkšneliai. 2 – dienų eilutėje apibrėžta antroji, mėlyna diena. 3 – sąraše apibrėžta laida su trikampiu.'
     tip: LRT svetainės meniu ji vadinasi „Programa“. Ne kiekviena laida lieka svetainėje – kai kurias galima žiūrėti tik tiesiogiai.
 ---
 Svetainė nemokama. Jei kas nors prašo kortelės „laidai pažiūrėti“, tai ne transliuotojas.

@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "22d5ee21fbbb", practice: "23cf209998ef"}
+translatedFrom: {lang: lt, source: "e089547d6d01", practice: "8b9eaca679f6"}
 order: 0
 reviewed: 2026-12-20
 group: internet
@@ -35,7 +35,7 @@ steps:
       Go at your own speed. Nothing here has a timer.
     image:
       src: media/en/00-how-to-use/1.webp
-      alt: 'A screenshot of a lesson. Marked: 1, the step number and the circles; 2, the title of the step; 3, the “Back” and “Next” buttons at the bottom.'
+      alt: 'A screenshot of a lesson. Marked: 1, the step number and the circles; 2, the title of the step; 3, the “Back” and “Continue” buttons at the bottom.'
     tip: You can't break anything on this website. You can always go back.
   - title: The “Continue” and “Back” buttons
     kind: read
@@ -45,7 +45,7 @@ steps:
       Press **Continue** to go to the next step. Press **Back** to read the previous step again.
     image:
       src: media/en/00-how-to-use/2.webp
-      alt: A screenshot of a lesson. An arrow points at the yellow “Next” button at the bottom of the screen. The “Back” button next to it is circled too.
+      alt: A screenshot of a lesson. An arrow points at the yellow “Continue” button at the bottom of the screen. The “Back” button next to it is circled too.
   - title: The circles show where you are
     kind: read
     text: |
@@ -89,11 +89,11 @@ steps:
     text: |
       On this phone or computer, the website remembers which steps you have seen. You don't need to do anything.
 
-      Next time, on the home page, press **Continue where you stopped**.
+      Next time, on the home page, press the yellow button **Continue from step …**. It opens the step where you stopped.
     image:
       src: media/en/00-how-to-use/7.webp
-      alt: A screenshot of the home page. An arrow points at the yellow button “Continue where you stopped”. Under it, the lesson and step where you stopped.
-    tip: On another phone or computer, the website does not know these steps.
+      alt: A screenshot of the home page. An arrow points at the yellow button “Continue from step 6”. Under it, the name of the lesson.
+    tip: On another phone or computer, the website does not know these steps. Safari on an iPhone or Mac can delete them after a week without a visit. Your progress card brings them back.
   - title: From the lesson to another website and back
     kind: do
     only: [android]
@@ -107,7 +107,7 @@ steps:
       To come back, press the square at the top (1), then the lesson's tab, with this website's icon (2). Wikipedia is next to it (3).
     image:
       src: media/shared/how-to-use/new-tab-android.svg
-      alt: 'Three Android phones. 1: the tabs square at the top right ringed. 2: the lesson''s tab, with this website''s icon. 3: the other website''s tab, with a globe. 4: the list of apps.'
+      alt: 'Three Android screens, two enlarged. 1: the tabs square at the top right ringed. 2: the lesson''s tab, with this website''s icon. 3: the other website''s tab, with a globe. 4: the list of apps.'
     tip: |
       Many lessons have a button like this. The tabs bring you back, even after you open many pages on the website. In Samsung Internet, the tabs button is at the bottom.
 
@@ -125,7 +125,7 @@ steps:
       To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and the lesson's tab, with this website's icon (3). Wikipedia is next to it (4).
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
-      alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the row with two squares ringed. 3: the lesson''s tab, with this website''s icon. 4: the tab with a globe. 5: the list of apps.'
+      alt: 'Three iPhone screens, two enlarged. 1: ⋯ at the bottom, a menu above it. 2: the row with two squares. 3: the lesson''s tab, with this website''s icon. 4: the tab with a globe. 5: the list of apps.'
       marked: [⋯, All Tabs]
     tip: |
       Many lessons have a button like this. Phone on its side? The tabs are in a row at the top: press the one you need.
@@ -143,7 +143,7 @@ steps:
           To come back, press the square at the bottom (1), then the lesson's tab, with this website's icon (2). Wikipedia is next to it (3).
         image:
           src: media/shared/how-to-use/new-tab-iphone-other.svg
-          alt: 'Three iPhones. 1: the tabs square in the bar at the bottom ringed. 2: the lesson''s tab, with this website''s icon. 3: the tab with a globe. 4: the list of apps.'
+          alt: 'Three iPhone screens, two enlarged. 1: the tabs square in the bar at the bottom ringed. 2: the lesson''s tab, with this website''s icon. 3: the tab with a globe. 4: the list of apps.'
         tip: |
           Many lessons have a button like this. Phone on its side? The square with a number is in the bar at the top.
 

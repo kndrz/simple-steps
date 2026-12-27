@@ -178,7 +178,11 @@ const written = (l: string, key: string, device: string) =>
 
 test("the way back under the key follows the device: the address's device, else the browser's", async ({ browser }) => {
   const steps = openSteps().filter((s) => s.lang === config.defaultLocale);
-  const shared = steps.find((s) => !/\/(android|iphone|windows|mac|chromebook)\/\d+\/$/.test(s.path));
+  const shared = steps.find(
+    (s) =>
+      !/\/(android|iphone|windows|mac|chromebook)\/\d+\/$/.test(s.path) &&
+      !readFileSync(`dist/${s.path}index.html`, 'utf8').includes('data-phones-only'),
+  );
   test.skip(!shared, 'no step opens a website');
   const l = config.defaultLocale;
   for (const [family, userAgent] of Object.entries(agents)) {
@@ -491,7 +495,8 @@ for (const size of PHONE_SIZES) {
               const pressable = 2.4 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
               const covered =
                 key === amber
-                  ? r.top > edge - 12 && r.top < plain - 12
+                  ? // The amber key: 48px of it over the line, or wholly under it (fit.ts › coverCut).
+                    r.height > 0 && r.top < edge - 0.5 && r.bottom > edge + 0.5 && edge - r.top < pressable - 0.5
                   : r.height > 0 && r.top >= 0 && r.bottom <= plain + 0.5 && r.bottom > edge + 0.5 && edge - r.top < pressable - 0.5;
               if (covered) out.push(`"More below" covers ${name}`);
               // A key its edge runs through shows its words whole (PR 292 review: the Open key's label

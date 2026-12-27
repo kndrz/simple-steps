@@ -9,6 +9,7 @@ import {
   changedPlaces,
   deviceTicks,
   lessonProblems,
+  lossProblems,
   migrationProblems,
   readSteps,
   rowProblems,
@@ -65,9 +66,8 @@ describe('which lessons count, and when their steps changed places', () => {
     expect(changedPlaces([mark('Look', false), mark('Do')], [mark('Look'), mark('Do')])).toBe('step 1 turns into a task');
   });
 
-  it('steps added at the end keep the numbers, unless a step before them now serves other devices', () => {
-    // Lesson 31's Chromebook steps (#162) came in after the others: no number moved.
-    expect(changedPlaces(before, [...before, mark('On a Chromebook', true, 'chromebook')])).toBeUndefined();
+  it('steps to read added at the end keep the numbers, unless a step before them now serves other devices', () => {
+    expect(changedPlaces(before, [...before, mark('Good to know', false)])).toBeUndefined();
     // Lesson 22 (#255): its last step became the phones', and the computers' version came in after it.
     const then = [mark('Read'), mark('Find')];
     expect(changedPlaces(then, [mark('Read'), mark('Find', true, 'android iphone'), mark('Find', true, 'mac windows')])).toContain(
@@ -75,13 +75,27 @@ describe('which lessons count, and when their steps changed places', () => {
     );
   });
 
+  it('a task added at the end needs a row, no migration: who had finished the lesson stays finished', () => {
+    // Lessons 17, 18 and 19 got a step of the learner's own at the end (2026-12-step4-17).
+    const now = [...before, mark('Good to know', false), mark('Your own')];
+    expect(changedPlaces(before, now)).toBe(
+      '4 steps there, 6 here, with a new task at the end (step 6): a row names it (inserted: [5, 6]; no number moves), so the lesson stays finished for a learner who had finished it',
+    );
+    const row: StepMove = { id: 't', lesson: 'l72', inserted: [5, 6] };
+    const versions = [{ lang: 'en', before, now }];
+    expect(lessonProblems('l72', versions, [], [], 'main').problems).toEqual([
+      expect.stringContaining('with a new task at the end (step 6)'),
+    ]);
+    expect(lessonProblems('l72', versions, [row], [], 'main')).toEqual({ problems: [], notes: [] });
+  });
+
   it('a rework with new titles and more steps can hide one that came in before the end', () => {
     const then = [mark('A'), mark('B'), mark('C'), mark('D')];
     expect(changedPlaces(then, [mark('A2'), mark('New'), mark('B2'), mark('C2'), mark('D2')])).toContain(
       "with most titles new (0 of 4 in place), so where the new steps came in can't be told",
     );
-    // Half of them in place, and the new one at the end: steps added at the end.
-    expect(changedPlaces(then, [mark('A'), mark('B'), mark('C2'), mark('D2'), mark('E')])).toBeUndefined();
+    // Half of them in place, and the new one at the end: a step added at the end.
+    expect(changedPlaces(then, [mark('A'), mark('B'), mark('C2'), mark('D2'), mark('E', false)])).toBeUndefined();
   });
 
   it('a new title or other devices for a step in its place keep the numbers', () => {
@@ -227,5 +241,34 @@ describe("the server's migration does what the rows do", () => {
   it('names a migration that needs more of PocketBase than a step move uses', () => {
     const other = { name: 't_other.js', source: "migrate((app) => { app.findCollectionByNameOrId('progress'); /* 'l72' */ });" };
     expect(migrationProblems('l72', 4, [split], [other])[0]).toContain('t_other.js did not run on a copy of the progress table');
+  });
+});
+
+describe('what learners of a live site would lose with the next deploy', () => {
+  const site = { siteId: 'my-site', url: 'https://site.example' };
+  const gone = [
+    { lang: 'lt', id: '12-a', here: false },
+    { lang: 'en', id: '13-b', here: true },
+  ];
+  const none = new Set<string>();
+
+  it('names a lesson that is gone and one that lost its steps, and how to say it is meant', () => {
+    const problems = lossProblems(site, site, gone, none, 'main');
+    expect(problems).toEqual([
+      expect.stringMatching(/^lt\/12-a: live on main, gone here: .*section: Removed\) that names `12-a`$/),
+      expect.stringMatching(/^en\/13-b: live on main, without its steps here/),
+    ]);
+    expect(lossProblems(site, site, gone, new Set(['12-a']), 'main')).toEqual([problems[1]]);
+    expect(lossProblems(site, site, gone, new Set(['en', '12-a']), 'main')).toEqual([]);
+  });
+
+  it("another siteId: every learner's progress is out of sight", () => {
+    expect(lossProblems(site, { ...site, siteId: 'my-new-site' }, [], none, 'main')).toEqual([
+      'site.config.yaml: siteId is my-new-site here, my-site on main: every learner of this site would start from nothing',
+    ]);
+  });
+
+  it("another address is another site (a fork's first setup): nobody loses anything there", () => {
+    expect(lossProblems(site, { siteId: 'mi-sitio', url: 'https://sitio.example' }, gone, none, 'main')).toEqual([]);
   });
 });

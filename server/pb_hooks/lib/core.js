@@ -49,6 +49,27 @@ const MAX_LESSONS = 1000;
 const MAX_STEP = 500;
 const MAX_ROWS = 12000;
 /**
+ * The step numbering of the ticks this server stores: the number of rows of STEP_MOVES
+ * (src/lib/progress/moves.ts) in the tree it was built from, whose renumbering its migrations
+ * (server/pb_migrations/) bring along. A site sends its own with each sync (syncPayload › moves,
+ * PocketBaseSync.pull); any other number is refused with 409 "revision" and nothing is stored.
+ * Without it a site updated before its server sent ticks in the new numbering, the server kept them
+ * under the old one (ticks on tasks never done), and a later migration that moved a step onto an
+ * occupied place stopped the server from starting (review O-19). A unit test holds it to
+ * STEP_MOVES.length: a new row there means a new server build (docs/FORKING.md › Staying up to date).
+ */
+const STEP_REVISION = 76;
+
+/** An error text for the log without the email addresses in it (a mail server names the recipient it refused). */
+function withoutAddresses(text) {
+  return String(text).replace(/[^\s<>"'(),;:@]+@[^\s<>"'(),;:@]+/g, '‹address›');
+}
+
+/** Is this the step numbering of this server (STEP_REVISION)? A missing or other number is not. */
+function sameRevision(moves) {
+  return typeof moves === 'number' && moves === STEP_REVISION;
+}
+/**
  * A word code keeps the same short text as the card's QR code (src/lib/progress/card.ts
  * encodeProgress, CARD_MAX): never longer than this, however many lessons the site has.
  */
@@ -264,8 +285,8 @@ function siteCodeCap(envValue) {
 /**
  * Server storage, one row per (lesson, step): step 0 = the lesson finished (done_at = when, the
  * first time wins; the site sends it only for a lesson finished by its one rule of done, every task
- * ticked: src/lib/progress/merge.ts › syncPayload, so an end with a task skipped never gets
- * here); any other step = its "I did it" tick, done_at = when it last changed, `undone` = the tick
+ * ticked, or finished before we changed it: src/lib/progress/merge.ts › syncPayload, so an end with
+ * a task skipped never gets here); any other step = its "I did it" tick, done_at = when it last changed, `undone` = the tick
  * was taken away then (kept, so the learner's other devices learn it).
  */
 function progressToRows(progress) {
@@ -314,7 +335,8 @@ function rowsToProgress(rows) {
  * so the account says so), and a lesson's end that comes in while a tick of it is taken away is
  * not stored. The site sends the end again once every task is ticked (merge.ts › syncPayload); it
  * then holds again, with that time. Otherwise the end keeps its earliest time. The server does not
- * know the lessons' tasks: a lesson with a task never ticked is the site's to leave out.
+ * know the lessons' tasks: a lesson with a task never ticked is the site's to leave out, and one
+ * finished before we changed it is finished here with fewer ticks than it has tasks now.
  */
 function planMerge(existing, incoming) {
   const byKey = {};
@@ -467,6 +489,9 @@ module.exports = {
   RATE_LIMITS,
   MAX_LESSONS,
   MAX_ROWS,
+  STEP_REVISION,
+  sameRevision,
+  withoutAddresses,
   CARD_MAX,
   normalizeEmail,
   normalizeCode,

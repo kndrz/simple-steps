@@ -1,0 +1,33 @@
+# Check yourself for lesson 211 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of the answers and right:.
+check:
+  - question: The computer says the disk is full. In Downloads there is a film you have watched and three bills. Where do you start?
+    image:
+      src: media/shared/space/downloads-full.svg
+      alt: 'A files window with four files. The size bars of three documents are short, the one of the file with a film strip is much longer.'
+    answers:
+      - text: With the film.
+        right: true
+        why: Its bar is the longest, so the film takes up the most space. And you have already watched it.
+      - text: With the bills.
+        why: Their bars are short, so you'd free up almost no space. And you may still need the bills.
+      - text: I delete the whole folder at once.
+        why: Don't rush. The bills would go together with the film.
+  - question: In the “System” folder you find a very big file with a name that means nothing to you. What do you do?
+    answers:
+      - text: Delete it, because it's big.
+        why: No. Size doesn't tell you if a file is needed. This folder belongs to the computer itself.
+      - text: Move it to another folder.
+        why: No. A moved file takes up just as much space. And it belongs to the computer itself.
+      - text: Leave it alone.
+        right: true
+        why: Delete only what you recognise. Look for space among your own files.
+  - question: You deleted a big video, but there is no more free space than before. Why?
+    answers:
+      - text: The computer needs a restart.
+        why: That's not it. The deleted video was moved to the bin and still takes up space.
+      - text: The video is still in the bin.
+        right: true
+        why: Deleted files take up space until you empty the bin.
+      - text: Videos take up almost no space.
+        why: The other way round. They are often among the biggest files.

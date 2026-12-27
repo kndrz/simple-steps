@@ -5,7 +5,8 @@
  * for the server's rows, a migration in server/pb_migrations, both in the same pull request. This compares
  * every lesson live on the base (published, not a draft, shown whole there) with this checkout, and fails when:
  *   - its steps changed places and no new row names the lesson (steps added at the end move no number, unless a
- *     step before them now serves other devices: a new one may be its other version, which gets the tick too);
+ *     step before them now serves other devices: a new one may be its other version, which gets the tick too), or
+ *     a new task stands at its end without one: the row keeps the lesson finished for who had finished it;
  *   - its new rows, applied to the base's steps, don't give the steps here: their count; each step a row
  *     keeps, at the place it has here (a step is known by its title and devices where no other step has
  *     both); a step that turns into a task or stops being one, taken out and put back in;
@@ -15,6 +16,11 @@
  * Rows are a lesson's, not a language's: with new rows, every language it is live in must show their change.
  * A new row for a lesson whose steps did not change here (a row for a change already on main), or for a lesson
  * that is not live there, is only reported: its numbers can't be checked against main.
+ *
+ * It also fails when learners would lose everything they saved: a lesson live on the base that is gone here, or
+ * shows no steps any more (meant? say so in a new file of changes/, `section: Removed`, with its id, or
+ * the language's code, in backticks), and another `siteId` in site.config.yaml, the name their progress is kept under. A checkout
+ * with another `url` is another site (a fork's first setup), so nobody loses anything there.
  *
  *   npm run step-moves:needed -- --base HEAD^1   CI on a pull request: HEAD^1 of the merge commit is main
  *   npm run step-moves:needed -- --base "$(git merge-base origin/main HEAD)"
@@ -30,8 +36,9 @@ import { parse } from 'yaml';
 import { unverifiedAllowed } from '../src/lib/lesson-check.ts';
 import { moveLesson, STEP_MOVES, type StepMove } from '../src/lib/progress/moves.ts';
 import type { LessonProgress } from '../src/lib/progress/types.ts';
-import { answerHelp } from './lib/cli.ts';
-import { contentLangs, fileAt, lessonFile, lessonIds, splitFrontMatter } from './lib/lessons.ts';
+import { readChanges } from './lib/changelog.ts';
+import { answerHelp, isMain } from './lib/cli.ts';
+import { contentLangs, fileAt, lessonFile, lessonIds, readSiteConfig, siteLangs, splitFrontMatter } from './lib/lessons.ts';
 import { movesRows } from './step-moves-order.ts';
 
 const MOVES = 'src/lib/progress/moves.ts';
@@ -85,9 +92,10 @@ function placesOfOnes(steps: readonly StepMark[]): Map<string, number> {
 
 /**
  * Why the steps `now` don't keep the numbers of `then`, or undefined: tasks where tasks were and no step found
- * elsewhere, with as many steps or more at the end. Steps added at the end move no number (lesson 31's
+ * elsewhere, with as many steps or more to read at the end. Steps added at the end move no number (lesson 31's
  * Chromebook steps, #162), unless a step before them now serves other devices: then a new one may be its other
- * version, whose row copies the tick (lesson 22, #255).
+ * version, whose row copies the tick (lesson 22, #255). A task at the end moves none either, but its row says
+ * that it came in later: a learner who had finished the lesson is not asked for it (moves.ts › moveLesson).
  */
 export function changedPlaces(then: readonly StepMark[], now: readonly StepMark[]): string | undefined {
   if (now.length < then.length) return `${then.length} steps there, ${now.length} here`;
@@ -101,6 +109,13 @@ export function changedPlaces(then: readonly StepMark[], now: readonly StepMark[
     const inPlace = then.filter((s, i) => s.title === now[i]?.title).length;
     if (inPlace * 2 < then.length) {
       return `${then.length} steps there, ${now.length} here, with most titles new (${inPlace} of ${then.length} in place), so where the new steps came in can't be told: a row says it (inserted: […]), even when they are at the end`;
+    }
+    const tasks = now.flatMap((s, i) => (i >= then.length && s.task ? [i + 1] : []));
+    if (tasks.length) {
+      return `${then.length} steps there, ${now.length} here, with a new task at the end (step ${tasks.join(', ')}): a row names it (inserted: [${now
+        .map((_, i) => i + 1)
+        .slice(then.length)
+        .join(', ')}]; no number moves), so the lesson stays finished for a learner who had finished it`;
     }
   }
   const flipped = then.findIndex((s, i) => s.task !== now[i]?.task);
@@ -321,13 +336,13 @@ export function lessonProblems(
   const problems: string[] = [];
   const looks = versions.map((v) => {
     const change = changedPlaces(v.before, v.now);
-    // Steps only added at the end need no row; a row that names them is checked all the same.
+    // Steps to read added at the end need no row; a row that names them is checked all the same.
     return { ...v, change, same: !change && v.before.length === v.now.length };
   });
   if (rows.length === 0) {
     for (const v of looks.filter((v) => v.change)) {
       problems.push(
-        `${v.lang}/${id}: against ${base}, ${v.change}. No new row in STEP_MOVES names it: add one at the end (${MOVES}, "When to add a row") and its server migration.`,
+        `${v.lang}/${id}: against ${base}, ${v.change}. No new row in STEP_MOVES names it: add one at the end (${MOVES}, "When to add a row") and, when a number moves, its server migration.`,
       );
     }
     return { problems, notes: [] };
@@ -350,6 +365,53 @@ export function lessonProblems(
   return { problems, notes: [] };
 }
 
+/** The two values of site.config.yaml that learners' saved progress hangs on. */
+export interface SiteName {
+  siteId?: unknown;
+  url?: unknown;
+}
+
+/** A lesson live on the base that this checkout does not show whole. */
+export interface GoneLesson {
+  lang: string;
+  id: string;
+  /** Its folder is still here: a draft, not published, or without steps. */
+  here: boolean;
+}
+
+/**
+ * What learners of the base's site would lose, besides ticks on moved steps. `removed`: the lessons
+ * (or languages) that new change notes say are removed.
+ */
+export function lossProblems(
+  was: SiteName,
+  is: SiteName,
+  gone: readonly GoneLesson[],
+  removed: ReadonlySet<string>,
+  base: string,
+): string[] {
+  if (was.url !== is.url) return [];
+  const problems = gone
+    .filter((l) => !removed.has(l.id) && !removed.has(l.lang))
+    .map(
+      (l) =>
+        `${l.lang}/${l.id}: live on ${base}, ${l.here ? 'without its steps' : 'gone'} here: its address and its ticks lead nowhere. Meant? Say so in a new file in changes/ (section: Removed) that names \`${l.id}\``,
+    );
+  // src/lib/progress/local.ts keeps every learner's progress in the browser under siteId.
+  if (was.siteId !== is.siteId)
+    problems.push(
+      `site.config.yaml: siteId is ${is.siteId} here, ${was.siteId} on ${base}: every learner of this site would start from nothing`,
+    );
+  return problems;
+}
+
+/** What change notes added since `rev` say is removed: the words they put in backticks. */
+function removedSince(rev: string): Set<string> {
+  const old = new Set(gitLines(['ls-tree', '--name-only', `${rev}:changes`]).map((name) => `changes/${name}`));
+  const added = readChanges('.').changes.filter((c) => c.section === 'Removed' && !old.has(c.file));
+  return new Set(added.flatMap((c) => [...c.entry.matchAll(/`([^`]+)`/g)].map((m) => m[1] ?? '')));
+}
+
 /** The lesson folders of a language at `rev`. */
 function lessonIdsAt(rev: string, lang: string): string[] {
   return gitLines(['ls-tree', '--name-only', `${rev}:content/${lang}/lessons`]);
@@ -365,13 +427,10 @@ function gitLines(args: string[]): string[] {
   }
 }
 
-function siteAt(rev: string): SiteFacts {
-  const config = (parse(fileAt(rev, 'site.config.yaml') ?? '') ?? {}) as Record<string, unknown>;
-  return {
-    features: (config.features ?? {}) as Record<string, unknown>,
-    allowUnverified: unverifiedAllowed(config.allowUnverified, config.url),
-  };
-}
+const siteFacts = (config: Record<string, unknown>): SiteFacts => ({
+  features: (config.features ?? {}) as Record<string, unknown>,
+  allowUnverified: unverifiedAllowed(config.allowUnverified, config.url),
+});
 
 function main() {
   answerHelp(import.meta.url);
@@ -387,20 +446,25 @@ function main() {
     .filter((name) => name.endsWith('.js') && !old.has(name))
     .sort()
     .map((name) => ({ name, source: readFileSync(join(MIGRATIONS, name), 'utf8') }));
-  const site = siteAt(base);
+  const siteThen = (parse(fileAt(base, 'site.config.yaml') ?? '') ?? {}) as Record<string, unknown>;
+  const site = siteFacts(siteThen);
 
   // Rows and the server's rows are per lesson, so every language of a lesson is looked at together.
   const versions = new Map<string, Version[]>();
-  for (const lang of contentLangs()) {
-    const here = new Set(lessonIds(lang));
-    for (const id of lessonIdsAt(base, lang).filter((id) => here.has(id))) {
+  const gone: GoneLesson[] = [];
+  const shownHere = siteLangs().langs;
+  for (const lang of Array.isArray(siteThen.locales) ? siteThen.locales.map(String) : contentLangs()) {
+    const here = new Set(shownHere.includes(lang) ? lessonIds(lang) : []);
+    for (const id of lessonIdsAt(base, lang)) {
       const path = lessonFile(lang, id);
       const before = readSteps(fileAt(base, path), site);
-      const now = readSteps(readFileSync(path, 'utf8'), site);
-      if (!before?.live || !now) continue;
-      versions.set(id, [...(versions.get(id) ?? []), { lang, before: before.steps, now: now.steps }]);
+      if (!before?.live) continue;
+      const now = here.has(id) ? readSteps(readFileSync(path, 'utf8'), site) : undefined;
+      if (!now?.live) gone.push({ lang, id, here: now !== undefined });
+      if (now) versions.set(id, [...(versions.get(id) ?? []), { lang, before: before.steps, now: now.steps }]);
     }
   }
+  const losses = lossProblems(siteThen, readSiteConfig(), gone, removedSince(base), base);
   const problems: string[] = [];
   const notes: string[] = [];
   for (const [id, list] of versions) {
@@ -420,10 +484,16 @@ function main() {
     notes.push(`${row.lesson}: new row ${row.id}, but the lesson is not live on ${base} (a lesson that never was needs no row)`);
   }
   for (const note of notes) console.log(`step-moves:needed: note: ${note}`);
-  if (problems.length) {
+  if (problems.length || losses.length) {
     throw new Error(
       [
-        `${problems.length} problem(s) against ${base}: a step's number is its place in the lesson, so saved ticks would land on other steps.`,
+        ...(losses.length ? [`${losses.length} problem(s) against ${base}: learners would lose what they saved.`] : []),
+        ...losses.map((p) => `  ${p}`),
+        ...(problems.length
+          ? [
+              `${problems.length} problem(s) against ${base}: a step's number is its place in the lesson, so saved ticks would land on other steps.`,
+            ]
+          : []),
         ...problems.map((p) => `  ${p}`),
       ].join('\n'),
     );
@@ -431,7 +501,7 @@ function main() {
   console.log(`step-moves:needed: ${live} live lesson versions on ${base}, every changed one with its rows and migration: OK`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   try {
     main();
   } catch (e) {

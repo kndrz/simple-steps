@@ -7,10 +7,10 @@ check:
       src: media/shared/lock/lock-pin-iphone.svg
       alt: 'Telefono ekranas su skaičių mygtukais ir šešiais apskritimais kodui virš jų.'
     answers:
-      - text: '258025 – vidurinis skaičių stulpelis.'
-        why: Tokias eiles bandys tarp pirmųjų. Rinkitės skaičius, kurių kitas neatspės.
+      - text: '258025 – vidurinis skaitmenų stulpelis.'
+        why: Tokius derinius spėja pirmiausia. Rinkitės skaitmenis, kurių kitas neatspės.
       - text: Jūsų buto numeris ir gimimo diena.
-        why: Kaimynai ir draugai juos žino. Rinkitės skaičius, kurie nesusiję su jumis viešai.
+        why: Kaimynai ir draugai juos žino. Rinkitės skaitmenis, kurių su jumis niekas nesusies.
       - text: Šeši atsitiktiniai skaitmenys.
         right: true
         why: Taip. Užsirašykite juos ant lapelio ir laikykite namuose. Lengva jums, sunku kitiems.
@@ -27,8 +27,8 @@ check:
     answers:
       - text: Pasakau kodą.
         why: Kodas – kaip namų raktas. Geriau patys atrakinkite ir parodykite.
-      - text: Atrakinu telefoną pats ir parodau nuotraukas.
+      - text: Atrakinu telefoną ir parodau nuotraukas.
         right: true
         why: Taip. Nuotraukas pamatys, o kodas liks jūsų.
       - text: Išjungiu kodą, kad nereikėtų jo sakyti.
-        why: Tada telefonas liktų neapsaugotas. Atrakinkite pats.
+        why: Tada telefonas liktų neapsaugotas. Atrakinkite patys.

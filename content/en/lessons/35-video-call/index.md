@@ -31,7 +31,7 @@
 # The pictures are drawings without words, shared by all languages (media/shared/calls/, media/shared/phone/).
 id: 35-video-call
 status: published
-translatedFrom: {lang: lt, source: "bf36cee63639", practice: "67b5cdb8f24a"}
+translatedFrom: {lang: lt, source: "4c05d268650a", practice: "67b5cdb8f24a"}
 order: 115
 group: talk
 reviewed: 2026-12-24
@@ -92,12 +92,12 @@ steps:
       When you have talked, press the red button with a handset (2).
     image:
       src: media/shared/calls/start-end.svg
-      alt: 'Two phones. 1, at the top of a chat, beside the name of the person, the video camera sign is ringed. 2, at the bottom of a video call, the red button with a handset is ringed.'
+      alt: 'Two phones. 1, at the top of a chat, beside the name of the person, the video camera sign, enlarged between the phones and ringed. 2, at the bottom of a video call, the red button with a handset is ringed.'
     tip: Nobody answers? Press the red button with a handset and try later. The person cannot see you? Press the camera sign. The camera may be off.
   - title: Show what you see
     kind: read
     text: |
-      Next time, show what is in front of you: a flower, the garden, a new kitchen. During the call, press the two arrows in a circle. Press again and they see you.
+      During the call, press the two arrows in a circle, and they see what is in front of you: a flower, the garden, a new kitchen. Press again and they see you.
     image:
       src: media/shared/calls/turn-camera.svg
       alt: 'Two phones in a video call. On the left the sign with two arrows in a circle is ringed, and the small picture shows you. On the right the small picture shows a flower in a pot: the camera is turned.'

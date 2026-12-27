@@ -19,10 +19,9 @@
 .home .lead {
   max-width: 30rem;
 }
-/* The featured lesson (site.config.yaml › featured:): a short link above the title, not a second giant key. */
+/* The featured lesson (site.config.yaml › featured:): a short link under the giant key's line, not a second giant key. */
 .home-featured {
-  grid-column: 1 / -1;
-  margin: 0;
+  margin: var(--s-4) 0 0;
 }
 .featured-link {
   display: inline-flex;
@@ -49,18 +48,6 @@
 .featured-link span {
   min-width: 0;
   overflow-wrap: anywhere;
-}
-/* A short phone (the first iPhone SE, and with a browser's bar hidden, 612px; look round 5, the
-   outside review: the giant key stood half off the first screen): the title and "Start here" keep
-   the first screen; the link follows them, before the promises (tests/e2e/fold.spec.ts). */
-@media (max-height: 40em) {
-  .home-featured {
-    order: 1;
-  }
-  .home > .promises,
-  .home > .home-more {
-    order: 2;
-  }
 }
 .home-greeting {
   display: flex;
@@ -170,6 +157,8 @@
 }
 .link-list {
   display: grid;
+  /* One column that may get narrower than its longest word: with the text twice as big a long word wraps or breaks inside its link, the page does not scroll sideways. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-1);
   margin: 0;
   padding: 0;
@@ -177,6 +166,7 @@
 }
 .link-list a {
   display: inline-block;
+  max-width: 100%;
   padding-block: 0.6rem; /* a 60px target for one line, room between two-line links */
   font-weight: 600;
 }
@@ -212,11 +202,17 @@
     margin: var(--s-4) 0 0;
   }
 }
-@media (min-width: 48em) {
-  .topics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-4);
-  }
+/* Each level is one sheet across the page, its lessons in two columns read down where two of 14rem
+   fit (walk 2026-12-26: with 16 lessons beside 58, two sheets side by side left one of them ~2,000px
+   of empty sheet on a laptop). Sized in rem, not by a media query, so text twice as big gets one
+   column ("e-prescriptions" broke at 768px). A row never breaks across the columns. */
+.topic .link-list {
+  display: block;
+  columns: 14rem 2;
+  column-gap: var(--s-6);
+}
+.topic .link-list li {
+  break-inside: avoid;
 }
 @media (min-width: 62em) {
   .home {
@@ -366,6 +362,27 @@
   margin-top: var(--s-5);
 }
 /* "Which device do you have?": one key per device, one under the other, the long name in words. */
+/* A lesson for computers only, read on a phone (DevicePicker.astro): its note under the devices,
+   its links one under the other, each 48px tall to press. */
+.computer-only .computer-only-links {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--s-2);
+}
+.computer-only-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  font-weight: 750;
+}
+.computer-only[hidden] {
+  display: none;
+}
+/* Shown, it says why the devices are computers only: the line "the steps differ a little on each device" gives way to it. */
+.device-question:has([data-computer-only]:not([hidden])) > .player-say > .lead,
+.device-question:has([data-computer-only]:not([hidden])) > .lead {
+  display: none;
+}
 .device-choices {
   grid-template-columns: minmax(0, 1fr);
   max-width: 36rem;
@@ -461,8 +478,9 @@
     justify-content: space-between;
     text-align: start;
   }
-  /* "Print this page" on the card: its printer first, the words after it, from the left too. */
-  [data-print-row] .button {
+  /* "Print this page" and "Send the link to myself" on the card: the icon first, the words after it, from the left too. */
+  [data-print-row] .button,
+  .card-send .button {
     width: 100%;
     justify-content: flex-start;
     text-align: start;
@@ -525,6 +543,8 @@
 }
 .stage-list {
   display: grid;
+  /* One column that may get narrower than its longest word: with the text twice as big a long word wraps or breaks inside its link, the page does not scroll sideways. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-5);
   max-width: 46rem;
   margin: var(--s-5) 0 0;
@@ -738,6 +758,7 @@
 }
 .lesson-state {
   display: flex;
+  flex-wrap: wrap; /* "Done" and "Updated" one under the other with the text twice as big */
   align-items: center;
   gap: 0.4em;
   margin-top: var(--s-2);
@@ -761,6 +782,15 @@
 .lesson-state-done {
   color: var(--done-ink);
 }
+/* Finished, and we changed the lesson since (src/lib/progress/state.ts › updated): a quiet label
+   beside "Done", flat, so it does not look like a key. */
+.lesson-updated {
+  padding: 0 0.5em;
+  border-radius: var(--r-1);
+  background: var(--info-soft);
+  color: var(--info-ink);
+  font-weight: 600;
+}
 .lesson-card .lesson-go {
   position: relative; /* above the card link */
   z-index: 1;
@@ -780,6 +810,19 @@
 }
 .cover-group {
   margin: 0;
+}
+/* With the text twice as big on a 320px phone a topic or level name and its icon take two lines,
+   not the page's width: the icon above the name, a name longer than the line wraps. */
+.cover-place li,
+.cover-place a {
+  max-width: 100%;
+}
+.cover-place a {
+  flex-wrap: wrap;
+  overflow-wrap: break-word;
+}
+.cover-place a > span {
+  min-width: 0;
 }
 .cover-level a {
   display: inline-block;
@@ -988,6 +1031,12 @@ main:has(> .cover) {
 /* "Progress saved on this device": one plain sentence, quieter than the next lesson above it. */
 .done-next .lead {
   font-size: var(--t-body);
+}
+/* Without JavaScript nothing is saved, so nothing says it is (data-js: public/frame-guard.js). */
+/* Nor offers the progress card, whose page needs JavaScript and has nothing to print without it. */
+html:not([data-js]) .done-next [data-saved],
+html:not([data-js]) .done-next .card-link {
+  display: none;
 }
 /* Phones: a smaller tick, so the win and the next lesson's key stand higher on the first screen. */
 @media (max-width: 33.99em) {
@@ -1343,10 +1392,18 @@ main[data-state="end"] .done-badge {
    half the screen empty; on a phone a name and its links stood as far apart as the next name). */
 .practice-levels {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
-  align-items: start;
   gap: var(--s-4);
   margin-top: var(--s-5);
+}
+/* As on home: one sheet per level across the page, its lessons in two columns read down where two
+   of 14rem fit, in rem so text twice as big gets one (walk 2026-12-26: two sheets side by side left
+   one column ~5,000px longer than the other). */
+.practice-rows {
+  columns: 14rem 2;
+  column-gap: var(--s-6);
+}
+.practice-rows > li {
+  break-inside: avoid;
 }
 .practice-level {
   min-width: 0;
@@ -1377,6 +1434,15 @@ main[data-state="end"] .done-badge {
 .practice-rows .nav-list {
   gap: 0 var(--s-4);
   margin-inline-start: calc(-1 * var(--s-2)); /* the link's own padding: its icon lines up with the name */
+}
+/* With the text twice as big on a narrow phone "Pasitikrinkite" and its icon no longer fit one line:
+   the icon goes above the word, the page does not scroll sideways. */
+.practice-rows .nav-list li,
+.practice-rows .nav-list a {
+  max-width: 100%;
+}
+.practice-rows .nav-list a {
+  flex-wrap: wrap;
 }
 @media (max-width: 33.99em) {
   .practice-level {

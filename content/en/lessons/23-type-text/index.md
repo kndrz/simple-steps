@@ -17,7 +17,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "82fcc2dcc48d", practice: "6ec35e65730d"}
+translatedFrom: {lang: lt, source: "dd1ff7f4b69f", practice: "374ac100a3d2"}
 order: 23
 group: device
 reviewed: 2026-12-24
@@ -43,9 +43,9 @@ explain:
     - The blinking line is the tip of your pen. Letters appear there.
     - You delete the wrong word and write it again. The rest stays as it was.
 steps:
-  - title: Practise on a sample messages app
+  - title: Practise in a messages app
     kind: do
-    text: Try it right away, on a sample messages app.
+    text: Answer Ana, fix a mistake and send. The app here is only a sample – the message goes to nobody.
   - title: A mistake and its fix
     kind: read
     text: You fix a mistake where it is. One word is fixed, the rest stays.
@@ -99,6 +99,6 @@ steps:
     image:
       src: media/shared/basics/computer-type.svg
       alt: A window on a computer. Three typed lines with a blinking line are circled.
-    tip: For a capital letter, press Shift and the letter. Letters with marks depend on your keyboard's language.
+    tip: For a capital letter, hold down Shift and press the letter. Letters with marks depend on your keyboard's language.
 ---
 You will fix words and write replies every day: in messages, emails and questions to AI.

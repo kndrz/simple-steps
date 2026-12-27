@@ -6,15 +6,11 @@
  * Lists the lessons that have steps to follow (drafts have none, so nothing to track). A lesson
  * with steps per device counts the steps of the learner's device (src/lib/progress/devices.ts).
  * "Tasks done: 2 of 5" counts the ticked steps to do; "Finished" needs all of them, else pressing Finish
- * is "Reached the end" (src/lib/progress/state.ts).
+ * is "Reached the end" (src/lib/progress/state.ts). A finished lesson that we changed since says
+ * "Updated" beside it, and one line under the summary says how many there are.
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
-import Flag from '@lucide/astro/icons/flag';
-import CircleCheck from '@lucide/astro/icons/circle-check';
-import CircleDashed from '@lucide/astro/icons/circle-dashed';
-import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import Download from '@lucide/astro/icons/download';
-import Footprints from '@lucide/astro/icons/footprints';
 import Mail from '@lucide/astro/icons/mail';
 import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
 import Pointer from '@lucide/astro/icons/pointer';
@@ -22,10 +18,12 @@ import Printer from '@lucide/astro/icons/printer';
 import QrCode from '@lucide/astro/icons/qr-code';
 import ShieldCheck from '@lucide/astro/icons/shield-check';
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import ConfirmDelete from '../../components/ConfirmDelete.astro';
 import LookBack from '../../components/LookBack.astro';
 import PageData from '../../components/PageData.astro';
 import { loadConfig } from '../../lib/config';
+import { PROGRESS_ICONS } from '../../lib/icons';
 import { fill, hasCheck, lessonsFor } from '../../lib/content';
 import { makeT, stringsFor } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
@@ -52,24 +50,26 @@ const lists = [
   { group: 'new', title: t('progress.listNew') },
 ];
 ---
-<Base lang={lang} title={t('progress.title')} description={t('progress.intro')}>
+<Base lang={lang} title={t('progress.title')} description={t('progress.intro')} icons={PROGRESS_ICONS}>
   <h1>{t('progress.title')}</h1>
   <!-- The first thing under the title: back to the lesson under way (tests/e2e/progress.spec.ts). -->
   <div class="progress-continue" data-continue hidden>
     <p>
       <a class="button" href={localeHref(lang, 'lessons')} data-continue-link aria-describedby="continue-hint">
-        <span data-continue-words data-text={t('home.continue')} data-check-text={t('lessons.toCheck')}>{t('home.continue')}</span><ArrowRight class="icon icon-dir" />
+        <span data-continue-words data-text={t('lessons.continue', { n: '{n}' })} data-check-text={t('lessons.toCheck')}></span><ArrowRight class="icon icon-dir" />
       </a>
     </p>
-    <p class="hint" id="continue-hint" data-continue-hint data-text={t('home.continueHint', { title: '{title}', n: '{n}', total: '{total}' })} data-check-text={t('home.continueCheck', { title: '{title}' })}></p>
+    <p class="hint" id="continue-hint" data-continue-hint data-text="{title}" data-check-text={t('home.continueCheck', { title: '{title}' })}></p>
   </div>
   <!-- The quick look back, when one is due: under "Continue", a plain link (src/components/LookBack.astro). -->
   <LookBack lang={lang} from="progress" />
   <p class="lead measure">{t('progress.intro')}</p>
-  <noscript><p class="note">{t('progress.needsJs')}</p></noscript>
+  <p class="note" data-needs-js>{t('progress.needsJs')}</p>
 
   <div data-progress-page hidden>
     <p class="progress-summary" data-summary></p>
+    <!-- Finished lessons that we changed since: how many, and that they stay finished. -->
+    <p class="measure" data-updated-count hidden></p>
     {
       lists.map(({ group, title }) => (
         <section class="progress-group" aria-labelledby={`list-${group}`} data-group={group} hidden={group !== 'new'}>
@@ -89,13 +89,16 @@ const lists = [
                 >
                   <a href={localeHref(lang, 'lessons', l.slug)}>{fill(l.data.title, l.lang, l.source)}</a>
                   <span class="progress-state" lang={lang}>
-                    <CircleCheck class="icon" data-icon="done" />
-                    <Flag class="icon" data-icon="end" />
-                    <Footprints class="icon" data-icon="started" />
-                    <CircleQuestionMark class="icon" data-icon="questions" />
-                    <CircleDashed class="icon" data-icon="new" />
+                    <Icon name="circle-check" class="icon" data-icon="done" />
+                    <Icon name="flag" class="icon" data-icon="end" />
+                    <Icon name="footprints" class="icon" data-icon="started" />
+                    <Icon name="circle-question-mark" class="icon" data-icon="questions" />
+                    <Icon name="circle-dashed" class="icon" data-icon="new" />
                     <span>
-                      <span data-state-text>{t('progress.notStarted')}</span>
+                      <span data-state-text>{t('progress.notStarted')}</span>{' '}
+                      <span class="lesson-updated" data-updated hidden>
+                        {t('lessons.updated')}
+                      </span>
                       <span class="progress-count" data-count-text hidden />
                     </span>
                   </span>
@@ -115,7 +118,7 @@ const lists = [
         </p>
       )
     }
-    <p class="measure">{t('progress.onDevice')}</p>
+    <p class="measure" data-on-device data-not-kept={t('progress.notKept')}>{t('progress.onDevice')}</p>
 
     <section class="panel" aria-labelledby="other-device">
       <h2 id="other-device"><MonitorSmartphone class="icon" />{t('progress.otherDevice')}</h2>
@@ -152,20 +155,23 @@ const lists = [
       <p class="status" role="status" data-status hidden></p>
     </section>
   </div>
-  <PageData id="page-strings" data={stringsFor(lang, ['progress', 'save'])} />
+  <PageData id="page-strings" data={stringsFor(lang, ['progress', 'save', 'who'])} />
 </Base>
 <script>
   import { clientSettings, deleteProgress, onProgressChange, progressStore, syncAdapter } from '../../lib/progress';
   import { parseVariants } from '../../lib/progress/devices';
   import { continueHref, countLine, type LessonState, lessonToContinue, lessonView, parseTicks, progressGroups } from '../../lib/progress/state';
   import type { LessonProgress } from '../../lib/progress/types';
-  import { $, confirmButton, downloadJson, fmt, must, pageData, say } from '../../lib/client/ui';
+  import { $, confirmButton, downloadJson, fmt, must, pageData, say, scriptsRan } from '../../lib/client/ui';
   import { exportMyData } from '../../lib/client/data';
   import { showLookBacks } from '../../scripts/look-back';
   import { comeBackKey } from '../../scripts/come-back';
+  import { nameOf, pictureOf } from '../../scripts/learner';
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const s = pageData<Record<string, any>>('page-strings');
+  // From here on this script alone decides what shows (progress.css drew the list before it ran).
+  document.documentElement.dataset.progressReady = '';
   const page = $('[data-progress-page]');
   const status = $('[data-status]');
   page.hidden = false;
@@ -193,7 +199,7 @@ const lists = [
     $<HTMLAnchorElement>('[data-continue-link]', box).href = continueHref(link.getAttribute('href') ?? '', lv);
     // Only the questions left: the key says so ("Answer the questions"), as the cover and the lists do.
     const words = $('[data-continue-words]', box);
-    words.textContent = (lv.status.state === 'questions' ? words.dataset.checkText : words.dataset.text) ?? '';
+    words.textContent = fmt((lv.status.state === 'questions' ? words.dataset.checkText : words.dataset.text) ?? '', { n: view.position });
     const hint = $('[data-continue-hint]', box);
     const text = lv.status.state === 'questions' ? hint.dataset.checkText : hint.dataset.text;
     hint.textContent = fmt(text ?? '', { title: link.textContent?.trim() ?? '', n: view.position, total: view.total });
@@ -203,6 +209,7 @@ const lists = [
     const progress = progressStore().get();
     let done = 0;
     let questions = 0;
+    let updated = 0;
     const rows: { id: string; state: LessonState; el: HTMLElement }[] = [];
     for (const li of items) {
       const p = progress.lessons[li.dataset.lessonId!];
@@ -218,8 +225,10 @@ const lists = [
         questions: s.progress.checkLeft,
         new: s.progress.notStarted,
       }[status.state];
+      $('[data-updated]', li).hidden = !status.updated;
       if (status.state === 'finished') done++;
       if (status.state === 'questions') questions++;
+      if (status.updated) updated++;
       // Ticked tasks (steps to do); a lesson without any counts the steps seen.
       const line = countLine(status, view);
       count.hidden = !line;
@@ -228,21 +237,28 @@ const lists = [
     // Steps done, the questions left: said under the count, so a lesson all but finished is not a plain 0.
     const summary = fmt(s.progress.summary, { done, total: items.length });
     $('[data-summary]').textContent = questions ? `${summary} ${fmt(s.progress.checkCount, { n: questions })}` : summary;
+    const since = $('[data-updated-count]');
+    since.hidden = updated === 0;
+    since.textContent = updated ? fmt(s.progress.updatedCount, { n: updated }) : '';
     for (const [group, list] of Object.entries(progressGroups(rows, progress.lessons))) {
       const section = $(`[data-group="${group}"]`, page);
       $('ul', section).append(...list.map((r) => r.el));
       section.hidden = list.length === 0;
     }
     offerContinue(rows, progress.lessons);
-    // Nothing begun yet: nothing to practise again or to print; "I have a card" stays (a new device).
+    // Nothing begun yet: nothing to print; "I have a card" stays (a new device). Nothing finished yet:
+    // nothing to practise again (walk 2026-12-26: "Practise what you learned" with nothing learned).
     const begunAny = rows.some((r) => r.state !== 'new');
     const practice = page.querySelector<HTMLElement>('[data-practice-link]');
-    if (practice) practice.closest('p')!.hidden = !begunAny;
+    if (practice) practice.closest('p')!.hidden = !rows.some((r) => r.state === 'finished');
     $('[data-print-link]', page).hidden = !begunAny;
     if (!page.querySelector('[data-save-link]')) $('[data-other-device-text]', page).hidden = !begunAny;
   }
   render();
+  scriptsRan();
   onProgressChange(render); // another tab ticked a step or finished a lesson
+  const onDevice = $('[data-on-device]');
+  if (!progressStore().isKept()) onDevice.textContent = must(onDevice.dataset.notKept, 'data-not-kept');
   const drawLookBacks = showLookBacks();
 
   const sync = syncAdapter();
@@ -264,7 +280,19 @@ const lists = [
 
   // The learner's progress, word code and login key on this device (src/lib/progress › deleteProgress),
   // and "Got it" on the come-back card, so the lessons start as on a new device.
-  confirmButton($('[data-confirm-root="device"]'), () => {
+  // Several learners on this device: the question names whose progress goes (a tab may work for
+  // another learner than the one picked last).
+  const deleteRoot = $('[data-confirm-root="device"]');
+  const question = $('[data-confirm] p', deleteRoot);
+  $('[data-ask]', deleteRoot).addEventListener('click', () => {
+    const store = progressStore();
+    const who = store.activeProfile();
+    question.textContent =
+      store.listProfiles().length > 1
+        ? fmt(s.progress.deleteDeviceAskWho, { name: nameOf(who) ?? s.who.pictures?.[pictureOf(who)] ?? s.who.unnamed })
+        : s.progress.deleteDeviceAsk;
+  });
+  confirmButton(deleteRoot, () => {
     const wasLoggedIn = deleteProgress();
     try {
       localStorage.removeItem(comeBackKey());

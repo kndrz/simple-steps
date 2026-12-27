@@ -30,7 +30,7 @@ const siteName = config.siteName[lang] ?? config.siteName[config.defaultLocale] 
 ---
 <Base lang={lang} title={t('save.title')} description={t('save.intro')}>
   <h1>{t('save.title')}</h1>
-  <noscript><p class="note">{t('progress.needsJs')}</p></noscript>
+  <p class="note" data-needs-js>{t('progress.needsJs')}</p>
 
   <section data-step="email" hidden>
     <p class="lead measure">{t('save.intro')}</p>
@@ -113,7 +113,7 @@ const siteName = config.siteName[lang] ?? config.siteName[config.defaultLocale] 
 </Base>
 <script>
   import { clientSettings, SyncError, syncAdapter, syncNow, type ProgressSyncAdapter } from '../../lib/progress';
-  import { $, busy, confirmButton, downloadJson, fieldError, fmt, must, pageData, say, showOnly } from '../../lib/client/ui';
+  import { $, busy, confirmButton, downloadJson, fieldError, fmt, must, pageData, say, scriptsRan, showOnly } from '../../lib/client/ui';
   import { exportMyData } from '../../lib/client/data';
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -200,6 +200,8 @@ const siteName = config.siteName[lang] ?? config.siteName[config.defaultLocale] 
           codeInput.focus();
         } else if (await sync.isSignedIn()) {
           showOnly(sections, steps.done); // logged in; the first sync retries on the next page
+          // Site and server on another step numbering: said, the progress stays on this device meanwhile.
+          if (err instanceof SyncError && err.reason === 'revision') say(status, message(err), 'error');
         } else say(status, message(err), 'error');
       }
     });
@@ -258,4 +260,5 @@ const siteName = config.siteName[lang] ?? config.siteName[config.defaultLocale] 
 
   if (sync) void main(sync);
   else say(status, s.save.err.server, 'error');
+  scriptsRan();
 </script>

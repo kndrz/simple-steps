@@ -18,7 +18,8 @@ server/pb_data/
 
 # Editors, OS and tool leftovers
 *.log
-.claude/
+.claude/*
+!.claude/settings.json
 *.swp
 .idea/
 Thumbs.db

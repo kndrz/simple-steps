@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys iš karto atveria savo telefono saugyklą (2 žingsnis). Žiūrėti saugu, nieko neištrinsite.
 check:
-  - question: Telefonas rašo, kad vietos beveik nebėra. Saugykla atrodo taip. Nuo ko pradedate?
+  - question: Telefonas praneša, kad vietos beveik nebėra. Saugykla atrodo taip. Nuo ko pradedate?
     image:
       src: media/shared/basics/storage-full.svg
       alt: 'Telefono saugykla, dešinėje padidinta. Viršuje beveik pilna juosta. Po ja penkios eilutės su brūkšniais: ilgiausias prie kino juostos, trumpesni prie kvadratėlių, paveikslėlio, natos ir šiukšliadėžės.'

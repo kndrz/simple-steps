@@ -9,7 +9,7 @@ check:
         right: true
         why: Taip. Paieška parodys eilutes su šiuo žodžiu.
       - text: Atidarau visas nustatymų eilutes iš eilės.
-        why: Ilgai. Paieška randa per kelias sekundes.
+        why: Ilgai truks. Paieška randa per kelias sekundes.
   - question: Paieškoje parašėte „ryškumas“, o telefonas rodo štai ką. Ką darote?
     image:
       src: media/shared/settings/search-nothing.svg
@@ -17,11 +17,11 @@ check:
     answers:
       - text: Nusprendžiu, kad mano telefone to nėra.
         why: Per anksti. Šviesumas yra kiekviename telefone, tik vadinasi kitaip.
-      - text: Perkraunu telefoną ir rašau tą patį žodį.
+      - text: Paleidžiu telefoną iš naujo ir rašau tą patį žodį.
         why: Tas pats žodis ir vėl nieko neras. Pabandykite kitą.
       - text: Parašau kitą žodį, pavyzdžiui, „šviesum“.
         right: true
-        why: Taip. Gamintojai tą patį vadina skirtingai, tad kitas žodis dažnai randa.
+        why: Taip. Gamintojai tą patį vadina skirtingai, tad su kitu žodžiu paieška dažnai pavyksta.
   - question: Pamokoje parašyta „Nustatymai › Prieinamumas › Ekranas ir teksto dydis“, o jūsų telefone tokių eilučių nėra. Ką rašote paieškoje?
     answers:
       - text: „tekst“

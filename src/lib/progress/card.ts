@@ -10,7 +10,9 @@
  *    steps ticked "I did it" (its tasks done), "!" = end reached. A long card writes the lessons
  *    finished with every task done as one list, "f=0-21,30" (no step numbers, so nothing to move),
  *    so the progress of many hundred lessons still fits a QR code;
- *    A lesson of the "f=" list comes back with the tasks it had at the card's revision (tasksThen);
+ *    A lesson of the "f=" list comes back with the tasks it had at the card's revision (tasksThen).
+ *    A lesson finished before we changed it is on the list of a short card too, and written out with
+ *    its own ticks ("f=7~7=1-2.1!"): it comes back finished, its new tasks not ticked;
  *  - older cards still restore, with the moves the site had when it printed them
  *    (LEGACY_APPLIED): "v3~0=1-4.2!" (ticks; what both of its histories agree on), "v2~0=1-4!" (no ticks: a card
  *    printed then lost them, finding 3 of the 2026-12-20 review; its "f=" list means "end
@@ -87,8 +89,15 @@ function agreed(readings: readonly ProgressData['lessons'][], now: string): Prog
     const seenSteps = common(all.map((l) => l?.seenSteps));
     const doneSteps = common(all.map((l) => l?.doneSteps));
     const finished = all.every((l) => l?.finishedAt);
+    const added = common(all.map((l) => l?.added));
     if (!seenSteps.length && !doneSteps.length && !finished) continue;
-    out[id] = { seenSteps, updatedAt: now, ...(doneSteps.length ? { doneSteps } : {}), ...(finished ? { finishedAt: now } : {}) };
+    out[id] = {
+      seenSteps,
+      updatedAt: now,
+      ...(doneSteps.length ? { doneSteps } : {}),
+      ...(finished ? { finishedAt: now } : {}),
+      ...(added.length ? { added } : {}),
+    };
   }
   return rest.length ? out : first;
 }
@@ -149,8 +158,9 @@ export interface CardText {
 export interface CardOptions {
   /**
    * Finished with every task done, so a long card may write it in its "f=" list (a lesson in it
-   * comes back with every task ticked). The card page asks lessonView. Without it, no lesson is in
-   * the list: every lesson is written out with its steps and ticks (a longer card).
+   * comes back with every task ticked); finished before the lesson changed (`added`), a short card
+   * lists it too. The card page asks lessonView. Without it, no lesson is in the list: every lesson
+   * is written out with its steps and ticks (a longer card).
    */
   complete?: (id: string) => boolean;
   easy?: number;
@@ -184,14 +194,22 @@ export function encodeCard(
   const isComplete = complete ?? (() => false);
   const head = cardHead(moves);
   // By lesson number: two ids with one number (a lesson whose name changed) are one lesson.
-  type Entry = { steps: Set<number>; ticks: Set<number>; finished: boolean; complete: boolean; updatedAt: string };
+  type Entry = { steps: Set<number>; ticks: Set<number>; added: Set<number>; finished: boolean; complete: boolean; updatedAt: string };
   const byNumber = new Map<number, Entry>();
   for (const [id, l] of Object.entries(p.lessons)) {
     const n = numberOf(id);
     if (n === null || !l || (!l.seenSteps.length && !l.doneSteps?.length && !l.finishedAt)) continue;
-    const entry = byNumber.get(n) ?? { steps: new Set<number>(), ticks: new Set<number>(), finished: false, complete: true, updatedAt: '' };
+    const entry = byNumber.get(n) ?? {
+      steps: new Set<number>(),
+      ticks: new Set<number>(),
+      added: new Set<number>(),
+      finished: false,
+      complete: true,
+      updatedAt: '',
+    };
     for (const step of l.seenSteps) entry.steps.add(step);
     for (const step of l.doneSteps ?? []) entry.ticks.add(step);
+    for (const step of l.added ?? []) entry.added.add(step);
     entry.finished ||= Boolean(l.finishedAt);
     entry.complete &&= isComplete(id);
     if (l.updatedAt > entry.updatedAt) entry.updatedAt = l.updatedAt;
@@ -210,10 +228,12 @@ export function encodeCard(
     const l = byNumber.get(n);
     return l ? `${n}=${ranges(l.steps)}${l.ticks.size ? `.${ranges(l.ticks)}` : ''}${l.finished ? '!' : ''}` : '';
   };
-  const full = [head, ...numbers.map(part)].join('~');
+  const done = (n: number) => !!byNumber.get(n)?.complete;
+  // Finished, with steps that came in since and are not ticked: listed as finished, its ticks as they are.
+  const changed = numbers.filter((n) => done(n) && [...(byNumber.get(n)?.added ?? [])].some((step) => !byNumber.get(n)?.ticks.has(step)));
+  const full = [head, ...(changed.length ? [`f=${ranges(changed)}`] : []), ...numbers.map(part)].join('~');
   if (full.length <= easy) return { text: full, leftOut: 0 };
 
-  const done = (n: number) => !!byNumber.get(n)?.complete;
   const kept: number[] = [];
   let list = '';
   for (const n of numbers.filter(done)) {
@@ -297,6 +317,7 @@ export function decodeProgress(
     const done = [...new Set([...(before?.doneSteps ?? []), ...ticks])].sort((x, y) => x - y);
     if (done.length) lesson.doneSteps = done;
     if (finished || before?.finishedAt) lesson.finishedAt = now;
+    if (before?.added) lesson.added = before.added;
     lessons[id] = lesson;
   };
   const expand = (spans: [number, number][]) => spans.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i));
@@ -329,11 +350,17 @@ export function decodeProgress(
     add(numbered, id, expand(spans), expand(tickSpans), Boolean(ticksKept ? m[4] : m[3]));
   }
   // Each step number as it is today: the moves that came after the card (a step that went out loses
-  // its tick); a lesson of the "f=" list gets the tasks it had then. A card that may follow either of
-  // two histories (v3) keeps what both readings agree on.
+  // its tick); a lesson of the "f=" list gets the tasks it had then, or, written out as well, the
+  // card's own ticks, and the other tasks of today came in after its end (`added`). A card that may
+  // follow either of two histories (v3) keeps what both readings agree on.
   const readings = histories.map((applied) => {
     const lessons = applyMoves({ version: 1, lessons: numbered, updatedAt: now }, applied, moves).lessons;
-    for (const id of listed) add(lessons, id, [], ticksKept ? tasksThen(id, tasks[id] ?? [], applied, moves) : [], true);
+    for (const id of listed) {
+      const settled = lessons[id] ? (lessons[id].doneSteps ?? []) : tasksThen(id, tasks[id] ?? [], applied, moves);
+      const added = (tasks[id] ?? []).filter((n) => !settled.includes(n));
+      add(lessons, id, [], ticksKept ? settled : [], true);
+      if (added.length) lessons[id] = { ...lessons[id]!, added };
+    }
     return lessons;
   });
   return { version: 1, lessons: agreed(readings, now), updatedAt: now };
@@ -379,8 +406,9 @@ export function onlyKnownLessons(p: ProgressData, known: Record<string, number>)
     const seenSteps = l.seenSteps.filter((n) => n <= steps);
     const doneSteps = (l.doneSteps ?? []).filter((n) => n <= steps);
     if (!seenSteps.length && !doneSteps.length && !l.finishedAt) continue;
-    const { doneSteps: _, ...rest } = l;
-    lessons[id] = { ...rest, seenSteps, ...(doneSteps.length ? { doneSteps } : {}) };
+    const added = (l.added ?? []).filter((n) => n <= steps);
+    const { doneSteps: _, added: __, ...rest } = l;
+    lessons[id] = { ...rest, seenSteps, ...(doneSteps.length ? { doneSteps } : {}), ...(added.length ? { added } : {}) };
   }
   return { ...p, lessons };
 }

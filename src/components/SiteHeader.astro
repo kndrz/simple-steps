@@ -1,6 +1,5 @@
 ---
 /** The same links on every page outside a lesson: home, the lessons list and my progress. */
-// The start question belongs to home: "Home" stays marked while it is asked.
 import House from '@lucide/astro/icons/house';
 import BookOpen from '@lucide/astro/icons/book-open';
 import ListChecks from '@lucide/astro/icons/list-checks';
@@ -19,11 +18,13 @@ const home = localeHref(lang);
 const lessons = localeHref(lang, 'lessons');
 const progress = localeHref(lang, 'progress');
 const here = Astro.url.pathname;
-const atHome = here === home || here === localeHref(lang, 'start');
+const atHome = here === home;
 // Card, restore and save belong to My progress: it stays marked there.
 const atProgress = ['card', 'restore', 'save'].some((p) => here === localeHref(lang, p));
-// The levels and "Where do I start?" belong to the lessons: "Lessons" stays marked there.
-const atLessons = here.startsWith(lessons) || ['levels', 'where'].some((p) => here.startsWith(localeHref(lang, p)));
+// Every page that leads to a lesson belongs to the lessons, "Lessons" stays marked there: the levels,
+// Practise, and both questions that pick a first lesson, "What do you want to do?" and "Where do I
+// start?" (walk 2026-12-26: the first marked Home, the second Lessons).
+const atLessons = here.startsWith(lessons) || ['levels', 'practice', 'start', 'where'].some((p) => here.startsWith(localeHref(lang, p)));
 ---
 <header class="site-header">
   {/* data-brand: pictures of this site leave it out (capture/lib/session.ts › withoutBrand). */}

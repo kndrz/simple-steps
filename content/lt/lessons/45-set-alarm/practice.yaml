@@ -6,7 +6,7 @@ check:
     answers:
       - text: Žadintuvas 20 valandai.
         right: true
-        why: Telefonas suskambės laiku, net jei būsite užsiėmę.
+        why: Telefonas suskambės laiku. Kad skambėtų kas vakarą, pažymėkite visas savaitės dienas.
       - text: Užrašas ant lapelio.
         why: Lapelis pats nesuskamba. Žadintuvas primins laiku.
       - text: Stengsiuosi prisiminti.
@@ -23,9 +23,9 @@ check:
   - question: Rytoj reikia keltis 6 valandą, o 6.30 jau išeiti. Ką darote?
     answers:
       - text: Nustatau vieną žadintuvą 6.30.
-        why: Tada tik pabusite, kai jau reikia išeiti.
+        why: Tada pabusite tik tuo metu, kai jau reikia išeiti.
       - text: Paprašau kaimyno pabelsti.
-        why: Telefonas tai padarys pats. Nustatykite žadintuvus.
+        why: Telefonas pažadins pats. Nustatykite žadintuvus.
       - text: Nustatau du žadintuvus, 6.00 ir 6.20.
         right: true
         why: Pirmas pažadins, antras primins, kad laikas ruoštis išeiti.

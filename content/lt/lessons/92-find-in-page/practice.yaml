@@ -13,7 +13,7 @@ check:
   - question: Recepte ieškote „morkos“, o paieška rodo 0/0, nors žinote, kad morkų ten yra. Kodėl?
     image:
       src: media/shared/findpage/find-none-android.svg
-      alt: '„Android“ telefonas su puslapiu. Viršuje – paieškos juosta su įrašytu žodžiu ir 0/0, tekste niekas neparyškinta.'
+      alt: '„Android“ telefonas su puslapiu. Viršuje – paieškos juosta su įrašytu žodžiu ir 0/0, tekste nieko neparyškinta.'
     answers:
       - text: Recepte žodis parašytas kita forma.
         right: true
@@ -27,7 +27,7 @@ check:
       - text: Į paiešką puslapyje.
         right: true
         why: Ji ieško tik šiame puslapyje ir nuves prie žodžio.
-      - text: Į adreso juostą viršuje.
-        why: Iš ten ieškoma visame internete – iš taisyklių išeisite.
+      - text: Į adreso eilutę viršuje.
+        why: Iš ten ieškoma visame internete – taisyklių puslapį paliksite.
       - text: Į parduotuvės paieškos laukelį.
         why: Jis ieško prekių, o ne žodžių taisyklėse.

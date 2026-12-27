@@ -10,6 +10,7 @@ import GroupIcon from '../../../components/GroupIcon.astro';
 import LessonCard from '../../../components/LessonCard.astro';
 import LessonViews from '../../../components/LessonViews.astro';
 import ListNext from '../../../components/ListNext.astro';
+import { cardIcons } from '../../../lib/icons';
 import { lessonGroupsFor, levelsFor, walkFor } from '../../../lib/content';
 import { makeT } from '../../../lib/i18n';
 import { localePaths } from '../../../lib/paths';
@@ -29,7 +30,7 @@ const levelOf = (id: string) => {
 };
 const otherLang = (l: string) => (l !== lang ? l : undefined);
 ---
-<Base lang={lang} title={t('lessons.byTopicTitle')} description={t('lessons.intro')}>
+<Base lang={lang} title={t('lessons.byTopicTitle')} description={t('lessons.intro')} icons={cardIcons()}>
   <h1>{t('lessons.byTopicTitle')}</h1>
   <p class="lead measure">{t('lessons.intro')}</p>
   <ListNext lang={lang} />

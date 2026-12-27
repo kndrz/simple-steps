@@ -172,7 +172,7 @@ test('home: after a started lesson the big key says "Continue" and opens the ste
   await page.goto(`${guideUrl}2/`);
   await page.goto(``);
   const key = page.locator('.button-giant');
-  await expect(key).toHaveText(t('home.continue'));
+  await expect(key).toHaveText(t('lessons.continue', { n: 2 }));
   await key.click();
   await expect(page).toHaveURL(new RegExp(`${guideUrl}2/$`));
 });
@@ -183,7 +183,7 @@ test('home: "Jump straight in" (featured:) is for a first visit; once a lesson i
   await expect(page.locator('[data-home-featured] a')).toBeVisible();
   await page.goto(`${guideUrl}1/`);
   await page.goto(``);
-  await expect(page.locator('.button-giant')).toHaveText(t('home.continue'));
+  await expect(page.locator('.button-giant')).toHaveText(t('lessons.continue', { n: 1 }));
   await expect(page.locator('[data-home-featured]')).toBeHidden();
 });
 
@@ -237,7 +237,7 @@ test('lesson cover: the big key continues where the learner stopped', async ({ p
   await expect(page).toHaveURL(new RegExp(`${cover}3/$`));
 });
 
-test('home: "Continue where you stopped" leads to the step the learner was on, also one opened straight away, and says which', async ({
+test('home: "Continue from step n" leads to the step the learner was on, also one opened straight away, and says which', async ({
   page,
 }) => {
   // Opened a later step straight away (a link from someone), practised there without ticking anything.
@@ -255,10 +255,10 @@ test('home: "Continue where you stopped" leads to the step the learner was on, a
   await page.goto(`${guideUrl}${n}/`);
   await page.goto('');
   const start = page.locator('[data-start]');
-  await expect(start).toHaveText(t('home.continue'));
+  await expect(start).toHaveText(t('lessons.continue', { n }));
   await expect(start).toHaveAttribute('href', new RegExp(`${guideUrl}${n}/$`));
   const name = (await page.locator(`[data-home-lesson][href="${config.basePath}${guideUrl}"]`).textContent())?.trim() ?? '';
-  await expect(page.locator('[data-start-hint]')).toHaveText(t('home.continueHint', { title: name, n, total }));
+  await expect(page.locator('[data-start-hint]')).toHaveText(name);
   await start.click();
   await expect(page).toHaveURL(new RegExp(`${guideUrl}${n}/$`));
 });
@@ -287,7 +287,7 @@ test('who is learning: add a learner by picture and name, switch, each has own p
   await expect(page.locator('.who-tile')).toHaveCount(2);
   await page.locator('.who-tile').first().click();
   await expect(page).toHaveURL(new RegExp(`${root}$`));
-  await expect(page.locator('.button-giant')).toHaveText(t('home.continue'));
+  await expect(page.locator('.button-giant')).toHaveText(t('lessons.continue', { n: 1 }));
 
   // Removing asks first; "no" keeps the learner.
   await page.goto(`who/`);
@@ -370,4 +370,15 @@ test('learner pictures are drawings, never emoji (old phones have no emoji font)
   await page.locator('.who-tile').nth(1).click();
   await expect(page.locator('[data-greeting] svg[data-picture="flower"]')).toHaveCount(1);
   await noEmoji('home');
+});
+
+test('the menu: every page that leads to a lesson marks "Lessons", one rule for both start questions', async ({ page }) => {
+  // Walk 2026-12-26: "What do you want to do?" marked Home, "Where do I start?" marked Lessons.
+  const menu = page.locator('.site-header nav');
+  for (const path of ['start/', 'where/', 'levels/', 'practice/']) {
+    if (!existsSync(`dist/${path}index.html`)) continue;
+    await page.goto(path);
+    await expect(menu.getByRole('link', { name: t('nav.lessons') }), path).toHaveAttribute('aria-current', /^(page|true)$/);
+    await expect(menu.locator('[aria-current]'), path).toHaveCount(1);
+  }
 });

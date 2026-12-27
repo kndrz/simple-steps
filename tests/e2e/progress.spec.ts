@@ -33,7 +33,7 @@ test('My progress counts the ticked steps; a lesson is finished only when every 
 
   // Finish pressed with steps left unticked: the end is reached, the lesson is not finished.
   await page.goto(`${lesson}done/`);
-  await page.getByRole('link', { name: t('nav.progress') }).click();
+  await page.getByRole('link', { name: t('nav.progress'), exact: true }).click();
   await expect(row).toHaveAttribute('data-state', 'end');
   await expect(row.locator('[data-state-text]')).toHaveText(t('progress.reachedEnd'));
   await expect(row.locator('[data-count-text]')).toHaveText(t('progress.ticked', { n: 2, total: toDo.length }));
@@ -134,11 +134,11 @@ test('My progress: "Continue where you stopped" on the first screen of a phone, 
 
   await page.goto('progress/');
   const go = page.locator('[data-continue-link]');
-  await expect(go).toHaveText(t('home.continue'));
+  await expect(go).toHaveText(t('lessons.continue', { n: 2 }));
   await expect(go).toBeInViewport({ ratio: 1 });
   await expect(go).toHaveAttribute('href', new RegExp(`lessons/${started.id}/2/$`));
   const title = (await page.locator(`[data-lesson-id="${started.id}"] a`).innerText()).trim();
-  await expect(page.locator('[data-continue-hint]')).toHaveText(t('home.continueHint', { title, n: 2, total: started.steps }));
+  await expect(page.locator('[data-continue-hint]')).toHaveText(title);
   // The lists: under way, finished, not started; the lesson under way first.
   await expect(page.locator('.progress-group:not([hidden]) h2')).toHaveText([
     t('progress.listStarted'),
@@ -222,6 +222,152 @@ test('delete my progress also brings the come-back card back, so the lessons sta
   await page.getByRole('button', { name: t('progress.deleteDeviceYes') }).click();
   await expect(page.getByRole('status')).toHaveText(t('progress.deletedDevice'));
   expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull();
+});
+
+/**
+ * The whole review of 2026-12-26: a learner who opened every step and left the last task undone (went
+ * off to do it in another app) read "Continue from step 5" on home and the lists, and "Start the
+ * lesson" on the lesson's own first page, back to step 1. And after the browser's Back from step 3 that
+ * page still said "Start the lesson". It says what the lists say, and is drawn again as they are.
+ */
+test("the lesson's first page continues where the lists do: every step opened, the last task not done; and after Back", async ({
+  page,
+}) => {
+  // A lesson with one list of steps, its first page with the key, and a task to do on its last step.
+  const cover = builtPages()
+    .filter((p) => /^lessons\/[^/]+\/$/.test(p))
+    .map((p) => ({ p, html: readFileSync(`dist/${p}index.html`, 'utf8') }))
+    .map(({ p, html }) => ({
+      id: p.split('/')[1]!,
+      steps: Number(html.match(/data-cover="[^"]+"[^>]* data-steps="(\d+)"/)?.[1]),
+      ticks: JSON.parse(html.match(/data-cover="[^"]+"[^>]* data-ticks="([^"]*)"/)?.[1] || '[]') as number[],
+      go: html.includes('data-go'),
+    }))
+    .find((c) => c.go && c.steps > 1 && c.ticks.includes(c.steps));
+  test.skip(!cover, 'no lesson with one list of steps ends on a task');
+  const { id, steps, ticks } = cover!;
+  const go = page.locator('[data-go]');
+  await page.goto(`lessons/${id}/`);
+  const start = await go.innerText();
+  for (let n = 1; n <= steps; n++) await page.goto(`lessons/${id}/${n}/`);
+  expect((await deviceProgress(page))[id].seenSteps).toHaveLength(steps);
+  await page.goto('lessons/');
+  const href = await page.locator(`[data-lesson-id="${id}"] [data-go]`).getAttribute('href');
+  expect(href).toMatch(new RegExp(`/${id}/${steps}/$`));
+  await page.goto(`lessons/${id}/`);
+  await expect(go).toHaveText(t('lessons.continue', { n: steps }));
+  await expect(go).toHaveAttribute('href', href!);
+  // The same page shown again from the browser's memory, after the progress changed: drawn again, both ways.
+  const shownAgain = async (lesson: object | null) => {
+    await page.evaluate(
+      ({ k, id, lesson }) => {
+        const state = JSON.parse(localStorage.getItem(k)!);
+        const lessons = state.progress[state.activeProfileId].lessons;
+        if (lesson) lessons[id] = lesson;
+        else delete lessons[id];
+        localStorage.setItem(k, JSON.stringify(state));
+        window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+      },
+      { k: key, id, lesson },
+    );
+  };
+  const day = '2026-12-01T10:00:00.000Z';
+  const all = Array.from({ length: steps }, (_, i) => i + 1);
+  await shownAgain({ seenSteps: all, doneSteps: ticks, finishedAt: day, updatedAt: day });
+  await expect(page.locator('[data-cover-done]')).toBeVisible();
+  await expect(go).toHaveText((await go.getAttribute('data-again'))!);
+  await shownAgain(null);
+  await expect(page.locator('[data-cover-done]')).toBeHidden();
+  await expect(go).toHaveText(start);
+  await expect(go).toHaveAttribute('href', new RegExp(`/${id}/1/$`));
+});
+
+/**
+ * A browser that keeps nothing (its storage switched off for the site, or full): the lessons work, and
+ * no page says "saved" where nothing is (the whole review of 2026-12-26: the end of every lesson said
+ * "Your progress is saved on this device", and a card was "added").
+ */
+for (const [how, breakIt] of [
+  [
+    'switched off',
+    () => {
+      const refuse = {
+        get(): never {
+          throw new DOMException('denied', 'SecurityError');
+        },
+      };
+      Object.defineProperty(window, 'localStorage', refuse);
+      Object.defineProperty(window, 'sessionStorage', refuse);
+    },
+  ],
+  [
+    'full',
+    () => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException('full', 'QuotaExceededError');
+      };
+    },
+  ],
+] as const) {
+  test(`storage ${how}: the end of a lesson, My progress and a card say that nothing is saved`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    // A card from a browser that works, taken before this one's storage goes.
+    await page.goto(`${lesson}1/`);
+    await page.goto('card/');
+    const link = (await page.locator('[data-card]').getAttribute('data-restore'))!;
+    await page.evaluate(() => localStorage.clear());
+    await page.addInitScript(breakIt);
+
+    await page.goto(guideStepsToDo()[0]!);
+    await goOnFrom(page); // the steps work as before
+    await page.goto(`${lesson}done/`);
+    await expect(page.locator('[data-not-saved]')).toHaveText(t('progress.notKept'));
+    await expect(page.locator('[data-saved]')).toBeHidden();
+    await expect(page.locator('[data-done-left]')).toBeHidden(); // no "0 of 5 done": the ticks were not kept
+    await page.goto('progress/');
+    await expect(page.locator('[data-on-device]')).toHaveText(t('progress.notKept'));
+    await page.goto(link.slice(link.indexOf('restore/')));
+    await expect(page.getByRole('status')).toHaveText(t('restore.notKept'));
+    await expect(page.locator('[data-ask-qr]')).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+}
+
+test('without JavaScript the end of a lesson does not say that anything is saved; with it, it does', async ({ browser, page }) => {
+  await page.goto(`${lesson}done/`);
+  await expect(page.locator('[data-saved]')).toHaveText(t('player.lessonDoneText'));
+  await expect(page.locator('[data-saved]')).toBeVisible();
+  await expect(page.locator('[data-not-saved]')).toBeHidden();
+  const plain = await browser.newContext({ javaScriptEnabled: false, baseURL: test.info().project.use.baseURL });
+  const off = await plain.newPage();
+  await off.goto(`${lesson}done/`);
+  await expect(off.locator('h1')).toBeVisible();
+  await expect(off.getByText(t('player.lessonDoneText'))).toBeHidden();
+  await plain.close();
+});
+
+/**
+ * "Done. Your progress is deleted.", then the browser's Back: the end page behind it opened again and
+ * wrote its lesson down once more (the whole review of 2026-12-26). The page behind writes nothing by
+ * itself (src/lib/progress/local.ts › hold); the learner's next press on a page starts afresh.
+ */
+test('after "Delete my progress" the browser\'s Back brings nothing back; the next press starts afresh', async ({ page }) => {
+  await finishGuide(page);
+  await page.getByRole('link', { name: t('nav.progress') }).click();
+  await page.getByRole('button', { name: t('progress.deleteDevice') }).click();
+  await page.getByRole('button', { name: t('progress.deleteDeviceYes') }).click();
+  await expect(page.getByRole('status')).toHaveText(t('progress.deletedDevice'));
+  await page.goBack();
+  await expect(page.locator('main[data-finished]')).toBeVisible();
+  await page.waitForLoadState('load');
+  expect(await deviceProgress(page)).toEqual({});
+  await expect(page.locator('[data-saved]')).toBeHidden(); // nothing was written, so nothing says so
+  await page.goBack(); // the last step
+  await page.waitForLoadState('load');
+  expect(await deviceProgress(page)).toEqual({});
+  await goOnFrom(page); // a press: from now on it counts again
+  await expect.poll(async () => Object.keys(await deviceProgress(page))).toEqual(['00-how-to-use']);
 });
 
 /**
@@ -408,21 +554,65 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
 });
 
 /**
- * Lesson 23 rewritten whole (step move 2026-12-rework-23, after the rows of clarity round 7 and
- * 2026-12-devices-23): a card printed before restores the lesson as reached to its end, its old ticks
- * gone with its old steps (src/lib/progress/moves.ts). The rows before it are tested in
- * tests/unit/step-moves.test.ts.
+ * Decision 012: a finished lesson stays finished when we change it. Lesson 23 was rewritten whole
+ * (step move 2026-12-rework-23, after the rows of clarity round 7 and 2026-12-devices-23): a card
+ * printed before brings it back finished, its old ticks gone with its old steps
+ * (src/lib/progress/moves.ts; what a device saved before does is in tests/unit/step-moves.test.ts).
+ * No screen leads back to it, and it says "Updated" until its new steps were opened.
  */
-test('a card printed before a lesson was rewritten restores it as reached to the end, its old ticks gone', async ({ page }) => {
+test('a lesson finished before it was rewritten stays finished: "Updated" beside it, and nothing leads back to it', async ({ page }) => {
+  const id = '23-type-text';
   // A card printed with round 7's rows (m15): steps 1-4, 6 and 8 seen, tasks 1, 4, 6 and 8 ticked, finished.
   await page.goto('restore/#p=v4~m15~23=1-4,6,8.1,4,6,8!');
   await page.getByRole('button', { name: t('restore.askYes') }).click();
   await expect(page.getByRole('status')).toHaveText(t('restore.fromQr'));
-  // The new lesson has one version of steps 2 and 3 for phones and one for computers.
-  const response = await page.goto('lessons/23-type-text/windows/done/');
-  test.skip(response?.status() !== 200, 'this site has no lesson 23 with steps of its own for a computer');
-  await expect(page.locator('main')).toHaveAttribute('data-state', 'end');
-  expect((await deviceProgress(page))['23-type-text'].doneSteps ?? []).toEqual([]);
+  const saved = (await deviceProgress(page))[id];
+  test.skip(!saved, 'this site has no lesson 23');
+  expect([saved.seenSteps, saved.doneSteps ?? []]).toEqual([[], []]);
+
+  // My progress: finished, "Updated", and one line says how many there are; no "Continue" on top.
+  const row = page.locator(`[data-progress-page] [data-lesson-id="${id}"]`);
+  const count = page.locator('[data-updated-count]');
+  await page.goto('progress/');
+  await expect(row).toHaveAttribute('data-state', 'done');
+  await expect(row.locator('.progress-state')).toHaveText(`${t('progress.done')} ${t('lessons.updated')}`);
+  await expect(row.locator('[data-updated]')).toBeVisible();
+  await expect(count).toHaveText(t('progress.updatedCount', { n: 1 }));
+  await expect(page.locator('[data-continue]')).toBeHidden();
+  const variants = JSON.parse((await row.getAttribute('data-variants')) ?? 'null') as Record<string, number[]> | null;
+  // The lists: done, "Updated", no key; home goes on to another lesson.
+  await page.goto('lessons/');
+  const card = page.locator(`[data-lesson-list] [data-lesson-id="${id}"]`).first();
+  await expect(card.locator('[data-done]')).toHaveText(`${t('lessons.done')} ${t('lessons.updated')}`);
+  await expect(card.locator('[data-updated]')).toBeVisible();
+  await expect(card.locator('[data-go]')).toBeHidden();
+  await page.goto('');
+  await expect(page.locator('[data-start]')).toHaveText(t('home.nextLesson'));
+  await expect(page.locator('[data-start]')).not.toHaveAttribute('href', new RegExp(id));
+  // Its own first page says that it changed, and that it stays done.
+  const note = page.locator('[data-cover-updated]');
+  await page.goto(`lessons/${id}/#choose`);
+  await expect(page.locator('[data-cover-done]')).toBeVisible();
+  await expect(note).toHaveText(t('lessons.updatedNote'));
+  await expect(note).toBeVisible();
+
+  // Its new steps looked at, no task done: finished as before, and nothing new in it any more.
+  const device = test.info().project.name === 'phone' ? 'android' : 'windows';
+  const own = variants ? `lessons/${id}/${device}/` : `lessons/${id}/`;
+  const steps = variants?.[device] ?? Array.from({ length: Number(await row.getAttribute('data-steps')) }, (_, i) => i + 1);
+  for (const n of steps) {
+    await page.goto(`${own}${n}/`);
+    await expect.poll(async () => (await deviceProgress(page))[id].seenSteps).toContain(n);
+  }
+  await page.goto(`${own}done/`);
+  await expect(page.locator('main')).toHaveAttribute('data-state', 'finished');
+  await page.goto('progress/');
+  await expect(row).toHaveAttribute('data-state', 'done');
+  await expect(row.locator('[data-updated]')).toBeHidden();
+  await expect(count).toBeHidden();
+  await page.goto(own);
+  await expect(page.locator('[data-cover-done]')).toBeVisible();
+  await expect(note).toBeHidden();
 });
 
 // The 2026-12-21 recheck: a card left open in another tab printed 0 of 5 after a tick.
@@ -439,6 +629,65 @@ test('a card left open draws itself again after a tick in another tab, its squar
   await goOnFrom(page);
   await expect(line).toContainText(t('progress.ticked', { n: 1, total: toDo.length }));
   await expect(card.locator('[data-card]')).not.toHaveAttribute('data-restore', before);
+});
+
+// Safari deletes a site's storage after seven days of use without a visit, and a computer cannot scan
+// paper (review O-12): the card's own link, kept in the learner's email or messages, brings it back.
+test('"Send the link to myself" on the card: the link it shares brings the same progress back in a new browser', async ({
+  browser,
+  page,
+}) => {
+  await page.addInitScript(() => {
+    // The device's share sheet, as a phone has it: what it is given is kept for the test.
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: async (data: ShareData) => {
+        (window as unknown as { shared?: ShareData }).shared = data;
+      },
+    });
+  });
+  await finishGuide(page);
+  await page.goto('card/');
+  const send = page.getByRole('button', { name: t('card.sendButton') });
+  await expect(send).toBeVisible();
+  await send.click();
+  const shared = (await page.evaluate(() => (window as unknown as { shared?: ShareData }).shared))!;
+  expect(shared.text).toBe(t('card.sendText'));
+  expect(shared.url).toBe(await page.locator('[data-card]').getAttribute('data-restore'));
+  const link = new URL(shared.url!);
+  expect(`${link.origin}${link.pathname}`).toBe(`${config.url}${config.basePath}restore/`);
+  const before = await deviceProgress(page);
+  expect(before['00-how-to-use']?.finishedAt).toBeTruthy();
+
+  // Another browser with nothing in it: Safari a week later, or a computer.
+  const other = await browser.newContext();
+  const fresh = await other.newPage();
+  await fresh.goto(`restore/${link.hash}`);
+  await fresh.getByRole('button', { name: t('restore.askYes') }).click();
+  await expect(fresh.getByRole('status')).toHaveText(t('restore.fromQr'));
+  const after = await deviceProgress(fresh);
+  expect(Object.keys(after).sort()).toEqual(Object.keys(before).sort());
+  const sorted = (steps?: number[]) => [...(steps ?? [])].sort((a, b) => a - b);
+  for (const [id, was] of Object.entries(before) as [string, { finishedAt?: string; seenSteps?: number[]; doneSteps?: number[] }][]) {
+    expect(Boolean(after[id].finishedAt), id).toBe(Boolean(was.finishedAt));
+    expect(sorted(after[id].doneSteps), id).toEqual(sorted(was.doneSteps));
+    expect(sorted(after[id].seenSteps), id).toEqual(sorted(was.seenSteps));
+  }
+  await other.close();
+
+  // No share sheet (a computer's browser): the link is copied, and the line under the key says so.
+  const desk = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+  const deskPage = await desk.newPage();
+  await deskPage.goto(`restore/${link.hash}`);
+  await deskPage.getByRole('button', { name: t('restore.askYes') }).click();
+  await deskPage.goto('card/');
+  const copyKey = deskPage.getByRole('button', { name: t('card.sendButton') });
+  await copyKey.click();
+  await expect(deskPage.locator('[data-send-status]')).toHaveText(t('card.sendCopied'));
+  expect(await deskPage.evaluate(() => navigator.clipboard.readText())).toBe(
+    await deskPage.locator('[data-card]').getAttribute('data-restore'),
+  );
+  await desk.close();
 });
 
 test('progress that does not fit the code: the card says how many lessons are left out', async ({ page }) => {
@@ -487,12 +736,15 @@ test('a QR link is asked about; "No" changes nothing; unknown lessons and steps 
   await page.goto(`restore/#p=v1~00-how-to-use=1-2`);
   await page.getByRole('button', { name: t('restore.askNo') }).click();
   await expect(page.getByRole('status')).toHaveText(t('restore.askDeclined'));
+  // The key pressed is gone: the focus is on the way on, not lost to the page.
+  await expect(page.getByRole('link', { name: t('restore.toLessons') })).toBeFocused();
   expect(await deviceProgress(page)).toEqual({});
 
   // A crafted link: a lesson this site does not have and steps beyond the real ones.
   await page.goto(''); // (a fresh load: a hash change alone does not run the page again)
   await page.goto(`restore/#p=v1~00-how-to-use=1-2,400-500~99-not-here=1-500`);
   await page.getByRole('button', { name: t('restore.askYes') }).click();
+  await expect(page.getByRole('link', { name: t('restore.toLessons') })).toBeFocused();
   const stored = await deviceProgress(page);
   expect(Object.keys(stored)).toEqual(['00-how-to-use']);
   expect(stored['00-how-to-use'].seenSteps).toEqual([1, 2]);

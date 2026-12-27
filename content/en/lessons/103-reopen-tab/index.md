@@ -22,7 +22,7 @@
 # Drawings without words, shared by all languages (media/shared/browser/).
 id: 103-reopen-tab
 status: published
-translatedFrom: {lang: lt, source: "a934fcaeb12a", practice: "be03fc91fbff"}
+translatedFrom: {lang: lt, source: "56a30e7279e0", practice: "3c3e789b1e91"}
 order: 328
 group: internet
 reviewed: 2026-12-26
@@ -34,6 +34,7 @@ level: start
 teaches: [reopen-tab]
 skills: {reopen-tab: Bring back a closed tab}
 platforms: [windows, mac, chromebook]
+phone: 110-reopen-tab-phone
 short:
   - Press Ctrl, Shift and T together, and the tab you just closed comes back.
   - Press them again, and the one you closed before it comes back too.

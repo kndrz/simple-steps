@@ -27,6 +27,14 @@ its source.
 - **Battery saving.** iPhone: **Energijos taupymo režimas** ("taupymo"). Google Android:
   **Akumuliatoriaus tausojimo priemonė** ("tausojimo"). Samsung: **Energijos taupymas**. The three
   words don't swap: someone who types "tausojimo" on an iPhone or a Samsung finds nothing.
+- **Ring and call volume.** Google's Lithuanian help calls both the ring slider and the in-call slider
+  **Skambučio garsumas** (en: Ring volume, Call volume). Lesson 154 names the ring slider by its bell.
+- **Touchpad.** Microsoft's and Apple's Lithuanian help say **jutiklinis pultas** ("Jutiklinio pulto gestai",
+  [Windows touch gestures, lt](https://support.microsoft.com/lt-lt/windows/-windows-lietimo-gestai-a9d28305-4818-a5df-4e2b-e5590f850741);
+  "Jutiklinis pultas", [MacBook Air guide, lt](https://support.apple.com/lt-lt/guide/macbook-air/apdbd44531c5/2026/mac/26)).
+  Lessons say **jutiklinis pultas** in their own words. Never write "jutiklinė planšetė" (on this site a
+  planšetė is a tablet) or "jutiklinis kilimėlis" (a shop word), except when quoting a menu: the Windows
+  settings page is **Jutiklinė dalis**, and Chromebook's is **Žymeklis ir jutiklinė planšetė** (lesson 107).
 - **Contact.** Apple says **adresatas** (**Sukurti naują adresatą**, **Blokuoti adresatą**).
   Google says **kontaktas** (**Kurti naują kontaktą**). Samsung says **adresatas**.
 - **Alarm.** Google Clock's tab is **Signalas**. iPhone Clock's tab is **Žadintuvas**.
@@ -73,6 +81,8 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Energijos režimas | Power Mode | Settings › Battery (newer iPhones) | BatteryUsageUI.bundle · POWER_MODE_TITLE | high |
 | Energijos taupymo režimas | Low Power Mode | Settings › Battery (switch) | BatteryUsageUI.bundle · LOW_POWER_MODE, BATTERY_SAVER_MODE | high |
 | Energijos taupymas | Low Power Mode | Control Center tile | LowPowerModule.bundle · CONTROL_CENTER_TITLE | high |
+| Garsai ir haptika · Keisti mygtukais | Sounds & Haptics · Change with Buttons | Settings; the switch under the ringtone volume slider (lesson 154) | [Apple lt guide iph07c867f28](https://support.apple.com/lt-lt/guide/iphone/iph07c867f28/ios) (iOS 27) | medium |
+| režimas „Tylusis“ (tylusis režimas) | Silent Mode | Settings › Sounds & Haptics, the switch on top; Control Center (lessons 50, 154) | [Apple lt guide iph81c7fd7d1](https://support.apple.com/lt-lt/guide/iphone/iph81c7fd7d1/ios) (iOS 27) names the mode, not the switch's own label: lessons describe it in small letters | medium |
 | „Face ID“ ir prieigos kodas | Face ID & Passcode | Settings | Preferences.app | high |
 | „Touch ID“ ir prieigos kodas | Touch ID & Passcode | Settings (Home button models) | Preferences.app | high |
 | Įjungti prieigos kodą | Turn Passcode On | Face ID & Passcode | PasscodeAndBiometricsSettings.framework · PASSCODE_ON | high |
@@ -98,6 +108,7 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Wi-Fi | Wi-Fi | Settings | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iphd1cf4268/ios) | high |
 | Slaptažodžiai › Wi-Fi › Rodyti tinklo QR kodą · Bendrinti slaptažodį | Passwords › Wi-Fi › Show Network QR Code · Share Password | Passwords app (lesson 109) | [Apple lt guide iph96e6aa9bb](https://support.apple.com/lt-lt/guide/iphone/iph96e6aa9bb/ios), read 2026-12-26 | medium |
 | paieškos laukas (no word: a magnifier) | search field | Settings: at the bottom on iOS 27, at the top on iOS 26 (lesson 134) | [Apple lt guide iph079e1fe9d](https://support.apple.com/lt-lt/guide/iphone/iph079e1fe9d/ios) | medium |
+| Programos › Telefonas | Apps › Phone | Settings (lesson 121: your number is the top line) | [Apple lt guide iph6e5e72b79](https://support.apple.com/lt-lt/guide/iphone/iph6e5e72b79/ios) | high |
 | Gauti | Get | App Store, free app | AppStoreKit | high |
 | Atidaryti | Open | App Store, installed app | AppStoreKit | high |
 | Reklama | Ad | App Store, paid placement | AppStoreKit | high |
@@ -127,11 +138,13 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Šiukšliadėžė | Trash | Settings › Storage | AOSP `storage_trash` | high |
 | Išvalyti šiukšliadėžę | Empty trash | Trash dialog | AOSP `storage_trash_dialog_confirm` | high |
 | Programos | Apps | Settings | AOSP `apps_dashboard_title` | high |
+| Apie telefoną · SIM būsena | About phone · SIM status | Settings, at the bottom of the list (lesson 121: your number) | [Pixel help 10402530](https://support.google.com/pixelphone/answer/10402530?hl=lt) | high |
 | Pašalinti | Uninstall | app page | AOSP `uninstall_text`; [Play help 13627402](https://support.google.com/googleplay/answer/13627402?hl=lt) | high |
 | Akumuliatorius | Battery | Settings | [help 7664692](https://support.google.com/android/answer/7664692?hl=lt) | high |
 | Akumuliatoriaus tausojimo priemonė | Battery Saver | Settings › Battery | [help 7664692](https://support.google.com/android/answer/7664692?hl=lt) (Android 13+) | high |
 | Kopijuoti · Įklijuoti | Copy · Paste | text menu (hold a finger on text) | AOSP frameworks/base `copy`, `paste` (see lesson 25) | high |
 | Ekrano kopija | Screenshot | power-button menu | AOSP frameworks/base `global_action_screenshot` | high |
+| Garsas ir vibravimas · Daugiau (the three dots by the volume slider) | Sound & vibration · More | Settings; the volume panel (lesson 154) | [help 9082609](https://support.google.com/android/answer/9082609?hl=lt) | medium |
 | „Play“ parduotuvė | Play Store | app name | [Play help 190860](https://support.google.com/googleplay/answer/190860?hl=lt) | high |
 | Įdiegti | Install | Play Store app page | [Play help 113409](https://support.google.com/googleplay/answer/113409?hl=lt) | high |
 | Mokėjimai ir prenumeratos | Payments & subscriptions | Play Store › your picture (lesson 90) | [Play help 9281767](https://support.google.com/googleplay/answer/9281767?hl=lt) | high |
@@ -174,12 +187,24 @@ differ.
 | Žibintuvėlis | Flashlight | side-button option (the same word as the tile) | [Samsung lt, 2025-09-01](https://www.samsung.com/lt/support/mobile-devices/how-to-customize-the-side-button-with-new-features-on-your-galaxy-phone-and-tablet/) | medium |
 | Biometriniai duomenys ir sauga › Pirštų atspaudai · Tęsti | Biometrics and security › Fingerprints · Continue | Settings, Galaxy S22 (lesson 87) | [Samsung lt, Galaxy S22](https://www.samsung.com/lt/support/mobile-devices/how-to-use-and-set-up-fingerprint-recognition-to-unlock-the-galaxy-s22-series/) | medium |
 | Šiukšlinė · Atkurti · Trinti · Išvalyti | Recycle bin · Restore · Delete · Empty | My Files, Gallery; Nustatymai › Įrenginio priežiūra › Saugykla › Šiukšlinė | [Samsung lt, One UI 6, 2024-01-22](https://www.samsung.com/lt/support/apps-services/atnaujinta-mano-failu-siukslines-funkcija-galaxy-irenginiuose-kuriuose-idiegta-one-ui-6) | high (version given) |
+| Nustatymai › Garsai ir vibracija | Settings › Sounds and vibration | Settings (lesson 154) | [Samsung lt, 2022-12-14](https://www.samsung.com/lt/support/mobile-devices/kaip-nustatyti-samsung-telefone-saugoma-garso-faila-kaip-skambejimo-garsa) | medium |
 | Telefonas › Naujausi › Informacija › Blokuoti | Phone › Recents › Details › Block | Samsung Phone | [Samsung lt, 2022-12-14](https://www.samsung.com/lt/support/mobile-devices/kaip-uzblokuoti-ir-atblokuoti-adresatus-samsung-ismaniajame-telefone/) | medium (old page) |
 | Adresatai › Daugiau › Blokuoti adresatą | Contacts › More › Block contact | Samsung Contacts | same page | medium (old page) |
 | Nustatymai › Programos · Pašalinti · Gerai | Settings › Apps · Uninstall · OK | Settings | [Samsung lt, 2021-12-16](https://www.samsung.com/lt/support/mobile-devices/kaip-tvarkyti-programas-jusu-galaxy-ismaniajame-telefone/) | medium (old page) |
 | Nustatymai › Ryšiai › Mobilieji tinklai › Tarptinklinis duomenų siuntimas | Settings › Connections › Mobile networks › Data roaming | Settings (lesson 139) | [Samsung lt, 2023-08-10](https://www.samsung.com/lt/support/mobile-devices/kaip-ijungti-tarptinklini-duomenu-rysi-samsung-telefone/) | medium (old page) |
 | Automatinis pasukimas (blue when on) · Portreto režimas · Gulsčiasis režimas (when off) | Auto rotate · Portrait · Landscape | Quick panel tile (lesson 93) | [Samsung lt](https://www.samsung.com/lt/support/mobile-devices/ka-daryti-jei-nepasisuka-telefono-ekranas/) | medium |
 | Lėktuvo režimas įjungtas (status bar icon) · Nustatymai › Ryšiai › Lėktuvo režimas | Airplane mode on · Settings › Connections › Airplane mode | status bar; Settings (lesson 124) | [Samsung lt icons, 2026-05-19](https://www.samsung.com/lt/support/mobile-devices/ka-reiskia-skirtingos-samsung-telefono-indikatoriu-piktogramos/) · [Android help 2651367](https://support.google.com/android/answer/2651367?hl=lt) | medium |
+
+## Computers (Lithuanian)
+
+Windows and ChromeOS have Lithuanian menus; macOS has none, so lessons name a Mac's words in English
+(Downloads, Trash, Put Back).
+
+| lt | en | Where | Source | Confidence |
+|---|---|---|---|---|
+| Failai (the help page: „Failų programa“) · Mano failai · Atsisiuntimai | Files · My files · Downloads | ChromeOS, the Files app, opened from the launcher (lessons 53, 105) | [Chromebook help 1700055](https://support.google.com/chromebook/answer/1700055?hl=lt) (read 2026-12-26); the launcher's „Failai“ follows from „Failų programa“, not seen on a real screen | medium |
+| Šiukšliadėžė · Atkurti iš šiukšliadėžės · Perkelti į šiukšliadėžę | Trash · Restore from trash · Move to trash | ChromeOS, the Files app (lesson 105) | the same page | medium |
+| Nustatymai › Apie telefoną | Settings › About phone | Settings (lesson 121: your number) | [Samsung lt, 2021-04-29](https://www.samsung.com/lt/support/mobile-devices/kaip-patikrinti-kokia-android-versija-veikia-mano-irenginyje/) | medium (old page) |
 
 ## Websites (Lithuanian)
 
@@ -255,6 +280,7 @@ row.
 |---|---|---|
 | Samsung Clock: the save key after setting an alarm ("Išsaugoti"?) | Samsung | No Lithuanian Samsung help page for the phone's Clock (searched 2026-12-25). |
 | Samsung Contacts: the save key ("Įrašyti" or "Išsaugoti"?) | Samsung | No Lithuanian Samsung page shows adding a contact (searched 2026-12-25). A reviewer recalls "Įrašyti" (low). |
+| iPhone Settings › Apps › Phone: the top line with your own number ("My Number" in English) | iPhone | No Lithuanian source found (searched 2026-12-26). Lesson 121 shows the place, not the word. |
 | Samsung's quick-panel tile for power saving | Samsung | The setting is "Energijos taupymas"; no page names the tile itself. |
 | Samsung's quick-panel tile for airplane mode ("Lėktuvo režimas"?) | Samsung | The status icon is "Lėktuvo režimas įjungtas"; no page names the tile. Lesson 124 names it from Google's help. |
 | Flashlight tile on a Pixel ("Žibintuvėlis"?) | Pixel | Not looked up in AOSP SystemUI yet. Samsung's word is checked. |
@@ -274,6 +300,7 @@ row.
 | iPhone Calendar: is "Įspėjimas" visible in a new event without scrolling? | iPhone | Lesson 62 step 5 sends the learner there. |
 | Google Calendar: does a new event already have a reminder in the bell line? | Android | Google's help names no default. Lesson 62 says where to set it. |
 | Android power menu: the restart key "Paleisti iš naujo" | Android | Samsung's lt page title uses the words; the key itself not seen on a Lithuanian phone. Lesson 56. |
+| Samsung: the volume panel's three dots, and "Garsumas" (Volume) under "Garsai ir vibracija" | Samsung | Samsung's page gives the volume page in English only ("Volume", 2026-08-21). Lesson 154 teaches the bell slider and names the path only in a tip. |
 | Notification settings: "Programų pranešimai" (Pixel), "Programos pranešimai" (Samsung), "Naujausios" › "Visos programos" | Android | From Google's and Samsung's lt help; not seen on a phone. Lesson 55. |
 | Google Photos: the tab that holds the bin ("Kolekcijos" or "Rinkiniai"?) | Android | Google's lt help says "Kolekcijos"; a reviewer recalls "Rinkiniai" (low). Lesson 54 teaches the place and names it in a tip. |
 | Samsung: searching "Find Hub" in Settings finds the lost-phone switch | Samsung | Samsung keeps its own "SmartThings Find"; not seen on a Lithuanian Samsung (lesson 41). |

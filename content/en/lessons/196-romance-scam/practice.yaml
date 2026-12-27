@@ -1,0 +1,28 @@
+check:
+  - question: You've been chatting with a woman from a dating app for two months. She asks for 300 for a ticket to visit you. What do you do?
+    answers:
+      - text: I buy the ticket myself once we agree on a video call.
+        why: The money can still vanish. Send no money or tickets to someone you've never met.
+      - text: I send no money and tell someone close.
+        right: true
+        why: Right. Asking for money when you've never met is a scam sign.
+      - text: I send it; after two months we know each other.
+        why: No. Scammers write for months so you trust them.
+  - question: A new friend says their camera is broken, so there'll be no video call. What does it show?
+    answers:
+      - text: Nothing special; cameras break.
+        why: Once, maybe. But if it's always so, it's a sign.
+      - text: It may be a scammer hiding their face.
+        right: true
+        why: Right. Avoiding showing themselves is a common sign.
+      - text: That they're shy and need more time.
+        why: Maybe, but be careful and don't send money.
+  - question: Yesterday you sent money to an online friend, and today they don't answer. What do you do?
+    answers:
+      - text: I call my bank right away.
+        right: true
+        why: Right. The bank can sometimes still stop the payment.
+      - text: I wait; maybe something happened to them.
+        why: No. The sooner you call the bank, the better.
+      - text: I send more money to help them.
+        why: No. The money goes to scammers.

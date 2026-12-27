@@ -1,0 +1,3 @@
+section: Fixed
+
+**Faster first screens, pictures described in reading order, nothing cut off at twice the text size.** Each page names every script it needs at once, so a step's words, "Try it" and My progress no longer wait several round trips; the lists open a lesson straight on the device you chose. A screen reader reading a step now hears what its picture shows. After "Yes" or "No" on the restore page the focus moves to "Go to the lessons". A page whose scripts did not arrive says so instead of showing dead keys. With the text twice as big on a 320px phone the lists, the card, the Practise page and the step counter stay inside the page. The typing practice names the send key by its shape, not by a colour that dark mode changes.

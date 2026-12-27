@@ -5,20 +5,20 @@ check:
     answers:
       - text: Viskas dingo, nes neišsaugojau – rašysiu iš naujo.
         why: Ne. Dokumentas išsisaugo pats, kol rašote.
-      - text: Tekstas išliko – rasite jį docs.google.com.
+      - text: Tekstas išliko – rasiu jį adresu docs.google.com.
         right: true
         why: „Google“ dokumentai saugo kiekvieną pakeitimą.
       - text: Liko tik pavadinimas.
         why: Ne. Išliko viskas, ką spėjote parašyti.
-  - question: Įstaiga prašo atsiųsti prašymą failu. Kurį pasirinksite?
+  - question: Įstaiga prašo atsiųsti prašymą failu. Ką siųsite?
     answers:
       - text: Ekrano kopiją.
-        why: Sunkiau perskaityti. Atsisiųskite PDF.
+        why: Ją sunkiau perskaityti. Atsisiųskite PDF.
       - text: Atsisiųstą PDF dokumentą.
         right: true
         why: PDF atrodo vienodai visur.
       - text: Nuorodą į dokumentą, kurią nukopijuosiu.
-        why: Įstaiga gali jo neatidaryti. Atsisiųskite PDF.
+        why: Įstaiga gali jos neatidaryti. Atsisiųskite PDF.
   - question: Atsisiuntėte PDF, bet nerandate failo. Kur žiūrite?
     answers:
       - text: Aplanke „Atsisiuntimai“.
@@ -27,4 +27,4 @@ check:
       - text: Darbalaukyje.
         why: Dažniausiai ne. Žiūrėkite aplanke „Atsisiuntimai“.
       - text: Jo nėra – atsisiųsti nepavyko, bandysiu kitą dieną.
-        why: Dažniausiai pavyko. Žiūrėkite aplanke „Atsisiuntimai“.
+        why: Greičiausiai pavyko. Žiūrėkite aplanke „Atsisiuntimai“.

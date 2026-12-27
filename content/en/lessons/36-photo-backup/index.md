@@ -18,7 +18,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/backup/).
 id: 36-photo-backup
 status: published
-translatedFrom: {lang: lt, source: "81b0132fecd0", practice: "49da6e6a3058"}
+translatedFrom: {lang: lt, source: "0b7830e31260", practice: "e6493ecd72ca"}
 order: 255
 group: device
 reviewed: 2026-12-24
@@ -47,10 +47,10 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open the **Photos** app. Press your profile picture or letter at the top right (1), then **Photos settings** (2) and **Backup** (3).
+    text: Open the **Photos** app. Press your profile picture or letter at the top right (1), then **Photos settings** (2) and **Backup** (3). You see someone else's name? Don't switch the backup on. The photos would go to that person's account.
     image:
       src: media/shared/backup/android-open.svg
-      alt: 'Three phones with Google Photos. 1: the profile picture at the top right, circled. 2: in the window, the line with a gear, circled. 3: in the list, the line with a cloud, circled.'
+      alt: 'Three Google Photos screens, enlarged. 1: the profile picture at the top right, circled. 2: in the window, the line with a gear, circled. 3: in the list, the line with a cloud, circled.'
       marked: [Photos settings, Backup]
       unmarked: {Photos: earlier}
     tip: Google's **Photos** app has a coloured pinwheel. You find it among all your apps. Asked to sign in? Use the Google account you use on the phone.
@@ -58,10 +58,10 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Open **Settings**. Press your name (1), **iCloud** (2), then **Photos** (3).
+    text: Open **Settings**. Press your name (1), **iCloud** (2), then **Photos** (3). Someone else's name at the top? Don't switch the backup on. The photos would go to that person's account.
     image:
       src: media/shared/backup/iphone-open.svg
-      alt: 'Three iPhone screens. 1: at the top of Settings, the line with your name, circled. 2: on the account page, the line with a cloud, circled. 3: the line with a photo sign, circled.'
+      alt: 'Three iPhone screens, enlarged. 1: at the top of Settings, the line with your name, circled. 2: on the account page, the line with a cloud, circled. 3: the line with a photo sign, circled.'
       marked: [iCloud, Photos]
       unmarked: {Settings: earlier}
     tip: No name at the top, only a line to sign in? Sign in with your Apple account and come back here.
@@ -92,8 +92,9 @@ steps:
     text: Press the back arrow until you see your photos. Press your profile picture or letter (1). Does it say done next to the cloud (2), or how many are left? The backup works.
     image:
       src: media/shared/backup/android-done.svg
-      alt: 'Two phones with Google Photos. 1: the profile picture at the top right, circled. 2: in the window that opens, the line with a cloud and a tick, circled.'
+      alt: 'Two Google Photos screens, enlarged. 1: the profile picture at the top right, circled. 2: in the window that opens, the line with a cloud and a tick, circled.'
     tip: 'The first time, all the photos take a few hours to upload. Look again later: it will say done.'
+    warning: It says the account is out of space? Then new photos are no longer copied.
   - title: See that it worked
     kind: do
     only: [iphone]
@@ -101,11 +102,16 @@ steps:
     text: 'Open **Photos**, press **Collections** (1), then the circle with your picture or initials at the top right (2). Does it say done under your name, or how many are left? Either way it worked: the backup is on.'
     image:
       src: media/shared/backup/iphone-done.svg
-      alt: 'Two iPhone screens with photos. 1: at the bottom, the second tab, circled. 2: on the next screen, your picture at the top right, circled.'
+      alt: 'Two iPhone screens with photos, enlarged. 1: at the bottom, the second tab, circled. 2: on the next screen, your picture at the top right, circled.'
       marked: [Collections]
       unmarked: {Photos: earlier}
     tip: 'The copies upload while the phone is on Wi-Fi. Look again in a few hours: it will say done.'
+    warning: It says the account is out of space? Then new photos are no longer copied.
 ---
 A photo deleted on the phone also disappears from the backup. One deleted by mistake can still be brought back for 30 days.
 
 On a new phone, sign in to the same Google or Apple account: the photos come back by themselves.
+
+The free space in an account is limited, and in a Google account email shares it. When it runs out, the copies stop and email may stop arriving. More space costs money.
+
+Write the account's email address and password in a notebook at home. Without them you may not get the photos back on a new phone.

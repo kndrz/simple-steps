@@ -17,6 +17,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { loadConfigFile } from './lib/config.mjs';
 import { walk } from './lib/scan.mjs';
+import { isMain } from './lib/cli.ts';
 
 export const ROBOTS_META = '<meta name="robots" content="noindex, nofollow">';
 
@@ -48,7 +49,7 @@ export function preparePages({ dist = 'dist', out = dist, noindex = false, confi
   return { host, noindex };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const { values } = parseArgs({
     options: { out: { type: 'string', default: 'dist' }, noindex: { type: 'boolean', default: false } },
   });

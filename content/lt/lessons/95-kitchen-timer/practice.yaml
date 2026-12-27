@@ -14,8 +14,8 @@ check:
     answers:
       - text: Telefonas sugedo.
         why: Telefonas veikia. 1 ir 0 reiškia 10 sekundžių.
-      - text: Laikmatis veikia tik su internetu.
-        why: Internetas nereikalingas. Problema – surinktas laikas.
+      - text: Laikmačiui reikia interneto.
+        why: Interneto nereikia. Kaltas surinktas laikas.
       - text: Nustatėte 10 sekundžių, ne 10 minučių.
         right: true
         why: Skaičiai pildosi iš dešinės. 10 minučių – 1, 0, 0, 0.

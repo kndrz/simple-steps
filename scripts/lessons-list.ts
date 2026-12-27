@@ -9,7 +9,7 @@
  */
 import { existsSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { answerHelp } from './lib/cli.ts';
+import { answerHelp, isMain } from './lib/cli.ts';
 import { lessonIds, lessonsDir, readLesson } from './lib/lessons.ts';
 
 export const KINDS = ['unverified', 'country'] as const;
@@ -48,4 +48,4 @@ function main() {
   console.log(lines.length ? lines.join('\n') : `lessons:list: no lesson in ${lang} has ${kind}:`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (isMain(import.meta.url)) main();

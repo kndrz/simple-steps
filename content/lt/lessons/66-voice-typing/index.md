@@ -21,7 +21,7 @@ order: 34
 group: device
 reviewed: 2026-12-25
 title: Rašykite balsu
-summary: Mažos raidės, ilga žinutė? Pasakykite ją – telefonas užrašys pats. „iPhone“ telefone tam padės „ChatGPT“.
+summary: Mažos raidės, ilga žinutė? Pasakykite ją – telefonas užrašys pats. „iPhone“ klaviatūra lietuviškai balsu nerašo, tad ten kalbėkite DI programėlei.
 minutes: 3
 recipe: how-to
 level: start
@@ -36,7 +36,7 @@ short:
 steps:
   - title: Kada to reikia
     kind: read
-    text: Ilgą žinutę lengviau pasakyti nei surinkti. Telefonas klausosi ir rašo už jus. Kalbėkite ramiai ir aiškiai, kaip žmogui telefonu.
+    text: Ilgą žinutę lengviau pasakyti nei surinkti. Telefonas klausosi ir rašo už jus. Kalbėkite ramiai ir aiškiai, kaip su žmogumi telefonu.
     example:
       call:
         - them: Tos raidės tokios mažos, pirštai nepataiko.
@@ -57,14 +57,14 @@ steps:
     only: [iphone]
     away: true
     text: |
-      „iPhone“ klaviatūra lietuviškai balsu nerašo – kalbėkite „ChatGPT“: jo laukelyje paspauskite mikrofoną, pasakykite žinutę, paspauskite kvadratėlį. Tekstą nukopijuokite į žinutę.
+      „iPhone“ klaviatūra lietuviškai balsu nerašo. Atidarykite „ChatGPT“, laukelyje paspauskite mikrofoną, pasakykite žinutę ir paspauskite kvadratėlį. Tekstą nukopijuokite į žinutę.
 
-      Kita kalba? Žinučių laukelyje paspauskite mikrofoną apačioje dešinėje (1). Žodžiai atsiras laukelyje (2).
+      Rašote kita kalba? Žinučių laukelyje paspauskite mikrofoną apačioje dešinėje (1). Žodžiai atsiras laukelyje (2).
     image:
       src: media/shared/voicetype/voice-iphone.svg
       alt: 'Telefonas su žinučių laukeliu ir klaviatūra. Šalia padidinta juosta po klaviatūra: 1 – apibrėžtas mikrofonas dešinėje. Žemiau – laukelis, 2 – apibrėžti jame atsiradę žodžiai.'
       marked: [mikrofoną, laukelyje]
-    tip: 'Kaip kalbėti „ChatGPT“ (reikės paskyros) – pamokoje „„ChatGPT“ paskyra ir klausimas balsu“, kaip kopijuoti – „Nukopijuokite ir įklijuokite“. Mikrofono klaviatūroje nėra? **Nustatymai** › **Bendrieji** › **Klaviatūra** › **Įjungti diktavimą**.'
+    tip: 'Kaip kalbėti „ChatGPT“ programėlei (reikės paskyros), rasite pamokoje apie „ChatGPT“ paskyrą ir klausimą balsu, kaip kopijuoti – pamokoje „Nukopijuokite ir įklijuokite“. Mikrofono klaviatūroje nėra? Atidarykite programėlę **Nustatymai**, paspauskite **Bendrieji**, tada **Klaviatūra** ir įjunkite jungiklį **Įjungti diktavimą**.'
   - title: Patikrinkite prieš siųsdami
     kind: do
     away: true
@@ -75,4 +75,4 @@ steps:
       alt: 'Užrašas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
     tip: Telefonas dažnai klysta rašydamas vardus ir pavadinimus. Juos geriau parašykite ranka.
 ---
-Balsu rašyti galite bet kur, kur yra klaviatūra: žinutėse, laiškuose, paieškoje.
+Balsu rašyti galite visur, kur yra klaviatūra: žinutėse, laiškuose, paieškoje.

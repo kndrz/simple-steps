@@ -19,11 +19,11 @@ check:
         why: Ne, raudonas įrašas – praleistas skambutis.
       - text: Jai nepavyko išsiųsti žinutės.
         why: Ne, tai skambučių sąrašas. Ji skambino.
-  - question: Naktį buvo praleistas skambutis iš keisto užsienio numerio. Ką darote?
+  - question: Naktį praleidote skambutį iš keisto užsienio numerio. Ką darote?
     answers:
       - text: Parašau tuo numeriu ir klausiu, kas skambino.
-        why: Ir žinutė į užsienį gali kainuoti, be to, sukčiai sužino, kad numeris veikia.
-      - text: Neperskambinu – svarbus žmogus parašys.
+        why: Ir žinutė į užsienį gali kainuoti, be to, sukčiai sužinos, kad numeris veikia.
+      - text: Neperskambinu – kam reikia, tas parašys.
         right: true
         why: Sukčiai tikisi, kad perskambinsite brangiu numeriu.
       - text: Perskambinu, bet tik trumpai.

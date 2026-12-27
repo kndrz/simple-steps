@@ -14,7 +14,7 @@ order: 321
 group: internet
 reviewed: 2026-12-25
 title: Svetimame kompiuteryje naršykite inkognito lange
-summary: Bibliotekos ar draugo kompiuteris? Prisijunkite inkognito lange, o jį uždarius kompiuteris jūsų neprisimins.
+summary: Bibliotekos ar draugo kompiuteris? Prisijunkite inkognito lange, o jį uždarius, kompiuteris jūsų neprisimins.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -22,7 +22,7 @@ teaches: [private-window]
 skills: {private-window: Naršyti inkognito lange}
 platforms: [windows, mac, chromebook]
 short:
-  - Svetimame kompiuteryje atidarykite inkognito langą. Jame prisijunkite prie el. pašto ar kitos paskyros.
+  - Svetimame kompiuteryje atidarykite inkognito langą. Jame prisijunkite prie el. pašto, bet ne prie banko.
   - „Chrome“ naršyklėje paspauskite tris taškus viršuje dešinėje, tada **Naujas inkognito langas**.
   - Baigę uždarykite tą langą. Kompiuteris neprisimins nei paskyros, nei lankytų svetainių.
   - Atsisiųstus failus ištrinkite patys – jie lieka kompiuteryje.
@@ -48,17 +48,18 @@ steps:
       src: media/shared/private/private-open.svg
       alt: 'Naršyklės langas. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – jų meniu apibrėžta trečioji eilutė su kepurės ir akinių ženklu.'
       marked: [tris taškus, Naujas inkognito langas]
-    tip: Greičiau – kartu paspauskite „Ctrl“, „Shift“ ir „N“ („Mac“ – „Cmd“, „Shift“ ir „N“). Kita naršyklė? Jos meniu ieškokite žodžio „InPrivate“ arba „privatus“.
+    tip: Norite greičiau? Laikydami nuspaustus Ctrl ir Shift („Mac“ – Cmd ir Shift), paspauskite N. Kita naršyklė? Jos meniu ieškokite žodžio „InPrivate“ arba „privatus“.
   - title: Prisijunkite tamsiame lange
     kind: do
     away: true
     sensitive: true
-    text: Atsidarys tamsus langas, viršuje – kepurės ir akinių ženklas (1). Jame atidarykite el. paštą ar kitą svetainę ir prisijunkite kaip įprastai.
+    text: Atsidarys tamsus langas, viršuje – kepurės ir akinių ženklas (1). Tame lange atidarykite el. paštą ir prisijunkite kaip įprastai.
     image:
       src: media/shared/private/private-window.svg
       alt: 'Tamsus naršyklės langas. 1 – viršuje dešinėje apibrėžtas kepurės ir akinių ženklas.'
       marked: [kepurės ir akinių ženklas]
     tip: Svetainė siūlo jus įsiminti šiame kompiuteryje? Atsisakykite.
+    warning: 'Prie banko čia neprisijunkite: svetimas kompiuteris gali įrašyti, ką rašote. Inkognito langas nuo to neapsaugo.'
   - title: Baigę uždarykite langą
     kind: do
     only: [windows, chromebook]

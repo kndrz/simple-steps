@@ -12,7 +12,7 @@ status: published
 order: 332
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "8ff484c0c15d", practice: "a60b3e55ba9b"}
+translatedFrom: {lang: lt, source: "6fef281eb896", practice: "3a4226a37c1a"}
 unverified: "Nobody has seen the Lens sign and its screens in this language's Chrome on a real phone"
 title: Find out what something is with your phone's camera
 summary: A plant, a bug or a part with no label? Take a photo in Chrome's search and Google shows what it might be.

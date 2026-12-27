@@ -65,7 +65,7 @@ steps:
       src: media/shared/basics/loc-time.svg
       alt: 'Telefonas su pasirinkimais. 1 – apibrėžtas pirmasis pasirinkimas su laikrodžiu. 2 – apačioje apibrėžtas mėlynas mygtukas.'
       marked: [Bendrinti]
-    tip: Rinkitės trumpiausią laiką, kurio užtenka. Žmogaus sąraše nėra? Paspauskite paiešką ir įrašykite jo vardą.
+    tip: Rinkitės trumpiausią laiką, kurio užtenka. Žmogaus sąraše nėra? Paspauskite paieškos laukelį ir įrašykite jo vardą.
   - title: Pasirinkite, kiek laiko
     kind: do
     only: [iphone]
@@ -77,13 +77,25 @@ steps:
     tip: Rinkitės trumpiausią laiką, kurio užtenka.
   - title: Sustabdykite, kai nebereikia
     kind: do
+    only: [android]
     away: true
-    text: Grįžkite ten, kur pradėjote, ir paspauskite žmogų. Apačioje paspauskite **Sustabdyti** (1) („iPhone“ – **Stabdyti mano vietos bendrinimą** ir patvirtinkite).
+    text: Grįžkite ten, kur pradėjote, ir paspauskite žmogaus vardą. Apačioje paspauskite **Sustabdyti** (1).
     image:
       src: media/shared/basics/loc-stop.svg
       alt: Žmogaus puslapis telefone. 1 – apačioje apibrėžtas sustabdymo mygtukas.
-      marked: [Sustabdyti, Stabdyti mano vietos bendrinimą]
-    tip: Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jį ir sustabdykite taip pat.
-    warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamasis prašo parodyti, kur esate? Neleiskite.
+      marked: [Sustabdyti]
+    tip: Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jo vardą ir lygiai taip sustabdykite.
+    warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamasis prašo parodyti, kur esate? Nerodykite.
+  - title: Sustabdykite, kai nebereikia
+    kind: do
+    only: [iphone]
+    away: true
+    text: Grįžkite ten, kur pradėjote, ir paspauskite žmogaus vardą. Apačioje paspauskite **Stabdyti mano vietos bendrinimą** (1) ir patvirtinkite.
+    image:
+      src: media/shared/basics/loc-stop.svg
+      alt: Žmogaus puslapis telefone. 1 – apačioje apibrėžtas sustabdymo mygtukas.
+      marked: [Stabdyti mano vietos bendrinimą]
+    tip: Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jo vardą ir lygiai taip sustabdykite.
+    warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamasis prašo parodyti, kur esate? Nerodykite.
 ---
 Žmogus mato jūsų vietą tik tol, kol jūs leidžiate.

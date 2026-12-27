@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 182 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Rašote laišką ir norite internete pasitikrinti adresą. Kaip neprarasti laiško?
+    answers:
+      - text: Ieškau adreso tame pačiame skirtuke.
+        why: Laiškas dings iš akių, ir reikės jį vėl susirasti.
+      - text: Atidarau naują skirtuką.
+        right: true
+        why: Adresą rasite naujame skirtuke, o laiškas lauks savajame.
+      - text: Išsaugau laišką ir išjungiu kompiuterį.
+        why: Nereikia. Naujas skirtukas atsidaro per sekundę.
+  - question: Viršuje – trys skirtukai, o jums reikia pirmojo. Ką darote?
+    answers:
+      - text: Spustelėju pirmąjį skirtuką.
+        right: true
+        why: Spustelėtas skirtukas iškart parodo savo puslapį.
+      - text: Uždarau kitus du.
+        why: Nebūtina. Užtenka spustelėti reikiamą skirtuką.
+      - text: Atidarau naują langą.
+        why: Pirmasis skirtukas jau atidarytas – jį tik reikia spustelėti.
+  - question: Spustelėjote kryželį ant skirtuko. Kas užsidarys?
+    answers:
+      - text: Visa naršyklė.
+        why: Ne. Kryželis ant skirtuko uždaro tik jį.
+      - text: Visi skirtukai.
+        why: Ne. Kiti skirtukai liks atidaryti.
+      - text: Tik tas skirtukas.
+        right: true
+        why: Kiti skirtukai ir jų puslapiai liks savo vietose.

@@ -75,7 +75,7 @@ Light is the first theme; dark follows `prefers-color-scheme` (no switch to find
 | `--marker` / `--marker-press` | amber-9 / 10 | amber-9 / 10 | the next key, "you are here" |
 | `--marker-line` | sand-12 | amber-8 | outline of the amber key |
 | `--done`, `--done-soft`, `--done-ink` | green-11, 3, 12 | same steps | done stones, ticked "I did it" |
-| `--info-soft`, `--info-ink` | blue-3, 12 | same steps | tips |
+| `--info-soft`, `--info-ink` | blue-3, 12 | same steps | tips, the label "Updated" |
 | `--warn-soft`, `--warn-ink`, `--warn-icon` | red-3, 12, 11 | same steps | "careful" notes |
 | `--link` | blue-12 | blue-11 | links (always underlined) |
 | `--focus` | blue-11 | blue-11 | focus ring |
@@ -314,7 +314,15 @@ word next to them is the name.
   screen readers. With very big text the keys get their words back and take two rows instead.
 - **Back / Next always in the same place**: stuck to the bottom of the screen on a phone, at the
   bottom of the text column on a wide screen. Next is amber and wider. They are plain links, so
-  they work without JavaScript and with the browser's own Back button. On a step to do
+  they work without JavaScript and with the browser's own Back button. **A step that has just
+  opened takes no press on them for half a second** (a clear sheet over the bar, `nav-arm` in
+  `player.css`; the same on the test's page and on the device question): the second press of a
+  double click lands on the next step's keys, in the same place, and it skipped that step unread
+  and ticked it. The keyboard and screen readers are not held (`tests/e2e/player.spec.ts`). **Anywhere
+  else, too, the second press of a double click does nothing** (`public/frame-guard.js`,
+  `tests/e2e/double-press.spec.ts`): it shut the sheet the first one had opened, opened a website
+  twice, answered the next practice task. Keys made to be pressed again and again (a picture's Smaller
+  and Bigger) are named there. On a step to do
   (`kind: do`) the amber key says **"I did it, next"** (last step: "I did it, finish"): it ticks
   the step and goes on. **"Skip this step"** under the tick goes on without ticking (screen readers
   hear "Goes on without ticking this step."). It is not called "Next": lessons ask to press an
@@ -388,7 +396,8 @@ word next to them is the name.
   the same way: choose this lesson." (on the Open key's own step "**Back to this lesson:** …"
   stays in sight under the key: 2026-12-17 real-user feedback). The
   words name the exact key on the learner's device, with a small drawing of that key in the line
-  (`src/components/TabsIcon.astro`): Chrome on Android the square with a number (no place: Samsung
+  (`src/components/TabsIcon.astro`): Chrome on Android the square with a number, drawn as a plain
+  square (with its number it read as a picture's mark ②: the 320 × 568 walk) (no place: Samsung
   Internet has it at the bottom), Safari on an iPhone More (⋯) at the bottom right, then All Tabs,
   a computer the tabs at the top of the window; without JavaScript "choose it among the browser's
   tabs". On a phone the words also follow the browser, read from its name for itself
@@ -491,8 +500,13 @@ word next to them is the name.
   11: lesson 38 ended at a comma at 1366 × 768, the way back unseen under the keys). The same while
   the column beside the words (an example chat, a practice box) runs on past the screen's foot
   (PR 292 review: lesson 6 step 1 at 1366 × 768, its example chat cut mid-list). Not a key, and
-  screen readers skip it. A phone fits its first screen itself and is scrolled by habit, so there
-  the line is only for a step with the Open key whose line 3, line 4, cookie line or picture waits
+  screen readers skip it. On a phone it stands on any step (not a Try it step) whose words, Do block,
+  warning, picture, example chat or answer cards wait under the keys, wholly or cut, as the step
+  opens, with the same first-line guard (the 320 × 568 walk: about 60 settings steps, lessons 27, 33,
+  36, 37, 12 step 7 and 31 step 5 on Android, ran on under the keys with nothing to say so;
+  `tests/e2e/fold.spec.ts` at 320 × 568). It is a solid band: its paper runs to the screen's edges,
+  and a line of words its edge would cut, or a box's frame peeking over it, goes wholly under it.
+  It began with a step with the Open key whose line 3, line 4, cookie line or picture waits
   under the keys, wholly or cut, as the step opens (walkthrough round 19: at 360 × 740 lesson 40
   step 3 ended at **Copy**, and the Open key, lines 3 and 4 and the picture they point at waited
   unseen under the keys; so lessons 8, 11 and 22), and for a step whose picture stands under the
@@ -500,7 +514,16 @@ word next to them is the name.
   320 × 568 showed one line of its action over the keys, the picture looking like the step's end;
   where the line would push the words' first line under the keys it stays off), and for a step whose
   example chat runs on under the keys (PR 292 re-walk: lesson 5 step 1 at 320 × 568, its chat
-  ~900px under them, the answer unseen; `tests/e2e/fold.spec.ts` at 320 × 568 and 360 × 740).
+  ~900px under them, the answer unseen; `tests/e2e/fold.spec.ts` at 320 × 568 and 360 × 740), a read step's
+  answer cards (`compare:`) waiting under the keys, and a first away step whose come-back card would
+  leave the step's first sentence (the instruction, not its first words) under them (the card goes
+  tight as at 320px first, `is-card-tight`, then the picture shrinks in place down to its smallest,
+  `data-fit-smallest`; `tests/e2e/come-back.spec.ts` at 360 × 640). On every phone the card itself is
+  compact (the 320 × 568 walk: 150 to 170px over the step's words): one plain sentence with its icon,
+  then one row, "How to come back?" as an underlined link beside the one key "Got it", about 125px at
+  320px. It shows once, on a lesson's first away step, until "Got it" closes it for good, so it keeps
+  its words (a 40 to 60 year-old beginner reads a word better than an icon), only less room. Below
+  600px of height a picture takes at most 30% of the screen; a tall drawing keeps 120px of width.
   It says the shorter "↓ More below"
   (`player.moreBelowShort`), one row at 320px, and goes once those parts are scrolled into sight,
   back only at the top again (after **Copy**, which scrolls to them itself, it stays off). The bar grows upwards by it and the keys stay where they are; the
@@ -509,7 +532,9 @@ word next to them is the name.
   standing a little closer when it must, and the line covers no key in sight (a key shown whole stays
   whole; one the keys cut keeps 48px with its words, or goes wholly under the line when it showed
   less: the bar grows upwards over it, `--more-cover`, never slicing a key through its words; PR 292
-  review: the Open key's label at 320 × 568; the amber key keeps its top 12px). Where even that leaves no room it stays off (a step with a
+  review: the Open key's label at 320 × 568; the amber key alike: 48px of it, the step's head and
+  words closer first, or wholly under the line, never a 30px strip of amber, lesson 26 step 3 at
+  320 × 568, the line saying there is more in its place). Where even that leaves no room it stays off (a step with a
   long text). `tests/e2e/open.spec.ts` at 360 × 740, 360 × 640 and 320 × 568 in every language:
   on every Open step line 3 stands whole above the keys, or the line is on.
 - **Back / Next never cut a control in two** (WCAG 2.5.8): a link in the step's text, the come-back
@@ -578,8 +603,9 @@ there for in grey under it. A suggestion, never a lock and never a warning; the 
 still starts at once. Nothing to suggest: no block. Then the list of steps, and under it "Not yet
 checked on a real screen" (`unverified:`), last: read first under Start (and under Done) it sounded
 like a warning about the lesson (round 17 walk, lessons 01, 03 and 39). A finished lesson hides it
-(`tests/e2e/progress.spec.ts`). On a laptop (from 992px)
-the title runs across the top and the list of steps ("What you will do") stands right of the giant
+(`tests/e2e/progress.spec.ts`) and says "Done" above the giant key, with one line more when we
+changed the lesson since: "We have updated this lesson since you finished it. It still counts as
+done." On a laptop (from 992px) the title runs across the top and the list of steps ("What you will do") stands right of the giant
 key and the short version, with a thin line beside it, so the first screen holds the whole lesson
 and no half of it stands empty (`tests/e2e/look.spec.ts`). A lesson whose steps are not written yet
 (`draft: true`) shows its short version, an honest note, a plain key to the next lesson, a link back
@@ -641,7 +667,9 @@ on a plain sheet (no account, progress is not sent anywhere, no ads). Under them
 level by level in the walking order (each level's name links to its page), as plain links:
 someone who came for one answer is one press away from it. Each level is a plain sheet (thin line,
 no edge: read, not pressed) with a thin line between its lessons, and the whole row is the
-lesson's link; two sheets side by side from 768px (`tests/e2e/look.spec.ts`). Then the ways into
+lesson's link; each level is one sheet across the page with its lessons in two columns where two of 14rem fit (one with text twice as big)
+read down (two sheets side by side left 16 lessons beside 58, ~2,000px of empty sheet on a laptop;
+walk 2026-12-26, `tests/e2e/look.spec.ts`). Then the ways into
 the lessons in one row: a plain "See all lessons" key and, beside it on its middle, two links with
 their icons, "What do you want to do?" (`compass`, the start question below) and "Lessons by
 level". The question stands where "Where do I start?" stood: it links that walk itself ("Not
@@ -664,20 +692,20 @@ keys plus the task, the task's words and what it asks to press on the first scre
 scrolled, under a minute, at 320 × 568, 360 × 740 and 390 × 844, in every language; with the text
 twice as big the page may scroll, but the task is never under Back / Next. A site without such a
 lesson keeps the key "Start here", to the start question or the first lesson of the level path.
-Above the headline, one lesson may wait as a short link with its track's icon, "Jump straight in:
+Under the key's line, one lesson may wait as a short link with its track's icon, "Or go straight to:
 Your first question to AI" (`featured:` in `site.config.yaml`, so a fork picks its own): for the
 visitor who came for that one thing, on the first screen of a phone (a test at 375 × 667); once the
 learner has begun any lesson it goes, and the giant key alone leads on (journey audit 2026-12-24). It is a
-plain bordered link, not a second amber key; on a short phone (up to 640px high: the first
-iPhone SE, a 320 × 612 one) it follows "Start here", which keeps the first screen. On a laptop
+plain bordered link, not a second amber key, and never above the title: there it read as a second
+start before the first (walk 2026-12-26). On a laptop
 the headline takes three lines in its column (sized by the column, never under 2rem), and on a
 short one (up to 832px high) the hero's rows close up a little, so the giant key, its line and
 the quick look back are whole on the first screen (`tests/e2e/look-back.spec.ts`).
 Under the key's line, when one is due, the quick look back: one plain link, never a second amber
-key (below, after "Check yourself"). With progress, the giant key becomes "Continue" and says which lesson and step: the step where the
-learner stopped ("You stopped at step 6 of 7"), the furthest one they opened, also when they came
-straight to it by a link and ticked nothing; "Continue from step n" on the lists and the lesson's
-first page leads to the same step (`viewFor` in `src/lib/progress/devices.ts`). On a shared device
+key (below, after "Check yourself"). With progress, the giant key becomes "Continue from step 6", the same words as on the lists and
+the lesson's first page (one name for it; four names before, walk 2026-12-26), with the lesson's
+name under it: the step where the learner stopped, the furthest one they opened, also when they came
+straight to it by a link and ticked nothing; every one of them leads to the same step (`viewFor` in `src/lib/progress/devices.ts`). On a shared device
 home first asks "Who is learning?"; that question is then the page's heading. Every page has
 exactly one `h1` (an axe pass checks it on every page; a test counts them in the HTML too, so a
 part kept in a `<template>` holds an `h2 data-h1` that becomes the `h1` when it is shown). On a
@@ -695,7 +723,7 @@ On a phone with the text twice as big (the header under 13rem) the logo is small
 takes the text's size, so the name keeps one line, and the tabs stand two and one: the header is
 280px of a 320 × 568 screen, not 415 (name on two lines, one tab per row; look round 6).
 **My progress** (`/progress/`): right under the title, the
-key "Continue where you stopped" and under it the lesson and the step, as on home (the lesson changed
+key "Continue from step n" and under it the lesson's name, as on home (the lesson changed
 last; on the first screen of every phone, a test). Under them, when one is due, the quick look back's
 one plain link (below, after "Check yourself"). Then the lessons in three lists: started (the
 last changed first), finished, and not started yet, short rows with the title only
@@ -704,20 +732,32 @@ key with its state, and the whole card is its link; the lessons not started yet 
 sheet like home's (thin line, no edge), a row per lesson in two columns where they fit, each row
 its link (twenty key-shaped cards made the page loud; `tests/e2e/look.spec.ts`). On the card
 itself (`/card/`) "Print this page" reads from the left on a phone, as wide as the text, like
-"Continue" (round 3). Under the lists, "Practise what you learned" (the Practise page) and "Print my progress card" are plain keys: "Continue" is the one
+"Continue" (round 3). Under it, "Send the link to myself" (plain, the same width) gives the square
+code's link to the device's share sheet, or copies it: kept in the learner's own email or messages,
+it brings the progress back on a computer, which cannot scan paper, and after Safari has deleted the
+site's storage (seven days of use without a visit, WebKit's rule; lesson 0 and My progress say so in
+one line). Under the lists, "Practise what you learned" (the Practise page, once a lesson is finished: with
+nothing finished there is nothing to practise again) and "Print my progress card" are plain keys: "Continue" is the one
 amber key of the page (`tests/e2e/look.spec.ts` counts them on every kind of page). It says how far the learner is in ticks:
 "Tasks done: 2 of 5" counts the steps to do they ticked on their device (tasks, not steps: the
 player's "Step 4 of 7" counts every step, steps to read too; `countLine` in `src/lib/progress/state.ts`
 picks the words, `tests/unit/progress-words.test.ts`). A lesson is "Finished" only when
 every one is ticked; pressing Finish before that is "Reached the end" (a lesson without steps to
-do is finished at its end). A lesson with questions at the end whose every step was seen and every
+do is finished at its end). A finished lesson stays finished when we change it
+([decision 012](decisions/DECISIONS.md#012-a-finished-lesson-stays-finished)): no page leads back to
+it for what came in since. Beside its state stands a flat label, "Updated" (`.lesson-updated`,
+`--info-ink` on `--info-soft`, no edge, so it does not look like a key), and under the summary one
+line says how many there are and that they stay finished; both go once the new steps were opened.
+A lesson with questions at the end whose every step was seen and every
 task ticked, left on its questions page before "Finish the lesson", is "Steps done, the questions
 are left": not finished, counted under the summary ("Lessons with only the questions left: 1"), and
 its "Continue" opens the questions ("Answer the questions" on its card and cover). Every screen says the same (`lessonView` in `src/lib/progress/state.ts`:
 the lists, the cover, home, My progress, the printed card): a lesson with a task skipped is not
 "Done" anywhere, and its "Continue" leads to the first task skipped. Every link and button is at least 44 × 44px
 (a link inside a sentence is the one exception); a test presses its way through every kind of page
-at 360px. **Not found:** a wrong address answers in the language of the address (`/en/…` in
+at 360px. **A browser that saves nothing** (storage switched off, or full): My progress, the end of
+a lesson and the page a card opens say so in one plain line (`progress.notKept`, `restore.notKept`),
+nothing there says "saved", and the lessons work all the same. **Not found:** a wrong address answers in the language of the address (`/en/…` in
 English), its menu and footer too; under the amber "Go to home" key the two ways into the lessons,
 as on home ("See all lessons", "Where do I start?"), so nobody has to start over from the top.
 
@@ -757,7 +797,7 @@ for a task lets them say it in their own words (Duolingo study, [decision 010](d
 Four at most: more is a list, and home already has the list. An old config with the email
 question's keys (`start.noEmail`, `start.hasEmail`) stops the build with what to write instead;
 `npm run setup` takes them out. On a phone "Skip the questions" on "Where do I start?" (and
-"Continue where you stopped" on My progress) is as wide as the text and reads from the left, its
+"Continue from step n" on My progress) is as wide as the text and reads from the left, its
 arrow at the end: centred, its two or three lines looked like a sign.
 
 **Walking order.** Every list goes the same way: level by level (`content/<lang>/levels.yaml`),
@@ -786,8 +826,8 @@ level. Each level is a heading that links to its page, with one line on who it i
 cards. Big cards, the whole card is a link, nothing is locked and nothing is numbered (a number
 says "do these in order"); on a laptop (from 992px) they stand two by two, row by row in the
 walking order, here, on a level's page and in the list by topic (the ladder of levels stays one column), every card says how long it takes, its topic (icon + word) and, when
-it is for some devices only, "For: …". Done = green tick + the word "Done" (every task ticked);
-started ones, and ones whose end was reached with a task skipped, say "Continue from step n". A card is marked "next for you" with the amber key only after the learner
+it is for some devices only, "For: …". Done = green tick + the word "Done" (every task ticked), and
+"Updated" beside it when the lesson changed since (as on My progress); started ones, and ones whose end was reached with a task skipped, say "Continue from step n". A card is marked "next for you" with the amber key only after the learner
 has begun something: on a first visit nothing is pushed. It is the next lesson by the one rule
 above, the same one in every list, on home and at the end of a lesson; a level's page that does
 not hold it marks none. A lesson with only its short version says "Half a minute. Only the short version, for
@@ -935,7 +975,9 @@ then amber (amber from the start, following amber skipped the test). Back and Fi
 to the bottom as on a step, and with the page at its top their edge never cuts an answer or a
 zoom key in two: that one waits whole under them (`src/scripts/check-fit.ts`, as `fit.ts` does for
 a step's blocks; text twice as big at 768 and 1024px cut "Liko atverta…" in two, review
-2026-12-24), nor a question's words (its count goes with it; 1366 × 768, PR 292 review). The first
+2026-12-24), nor a question's words (its count goes with it; 1366 × 768, PR 292 review). On a laptop their bar runs
+across the questions, the keys keeping the reading width: narrower, a question beside its picture ran
+on beside it, its first words cut by the bar's end (PR 292 re-walk). The first
 screen shows the question and at least its first answer: on a phone where they do not fit the gaps
 close first, then the question and the answers take the body's size, 20px (320 × 568, PR 292
 review: lessons 12, 26 and 38 moved the first answer under the keys and left an empty band, a page
@@ -951,8 +993,9 @@ title (no intro line: `practicePage.intro` is only the page's description). Each
 plain sheet like home's (thin line, no edge), a row per lesson with a thin line between rows: the
 lesson's name, and right under it two plain links side by side, "Try it" (`pointer`, the step that
 holds it; a lesson with steps per device asks for the device there) and "Check yourself"
-(`list-checks`). Two sheets stand side by side where 24rem each fits (a laptop; look round 5: one
-long column left half the screen empty, `tests/e2e/look.spec.ts`). Nothing is locked, numbered or marked done, and there is no amber key: it is a door
+(`list-checks`). On a laptop each level is one sheet across the page, its lessons in two columns
+read down (look round 5: one long column left half the screen empty; then two sheets side by side
+left one column ~5,000px longer, walk 2026-12-26, `tests/e2e/look.spec.ts`). Nothing is locked, numbered or marked done, and there is no amber key: it is a door
 to each practice, not a list to finish. A static page that works without JavaScript, in the
 sitemap; a lesson whose switch is off is left out, as in the lists. Reached from the row on top of
 the lists ("Practise") and from My progress ("Practise what you learned", a plain key under the
@@ -1203,6 +1246,9 @@ page and the picture link opens the file. `min()` and `dvh` have plain fallbacks
 
 **Oldest browsers we support:** the scripts need Safari and iOS 15.4, Chrome and Edge 98, Samsung
 Internet 18, Firefox 94 (`structuredClone`, `Object.hasOwn`, `.at()`; Astro ships them as written).
+No script the browser gets holds a regular expression lookbehind (`(?<=…)`, `(?<!…)`; Safari and iOS
+read one only from 16.4): an older iPhone drops the whole script file that has one, and `check-dist`
+fails on it.
 The layout also uses `:has()` and container queries (Safari and iOS 16, Chrome and Edge 105, Firefox
 121); older browsers skip those rules (not tested). Checked automatically: only today's Chromium, as
 a desktop and an emulated Pixel 7 (`tests/config/playwright.config.ts`), and lesson 12 without

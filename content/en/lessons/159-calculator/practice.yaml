@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 159 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner works it out on the real phone.
+check:
+  - question: A job costs 400, and the client asks for 10 % off. How much is the discount?
+    answers:
+      - text: '10.'
+        why: That would be only 2.5 %. 400 × 10 % = 40.
+      - text: '40.'
+        right: true
+        why: 400 × 10 % = 40. The price with the discount is 360.
+      - text: '360.'
+        why: That’s the price with the discount, not the discount. The discount is 40.
+  - question: You typed 905 instead of 90. What do you do?
+    answers:
+      - text: I press the delete sign.
+        right: true
+        why: It removes the last digit, and 90 is left.
+      - text: I close the calculator and open it again.
+        why: No need. The delete sign removes one digit.
+      - text: I go on; the difference is small.
+        why: The answer would be ten times too big. Delete the digit.
+  - question: Five friends split an 85 bill. What do you press?
+    answers:
+      - text: 85 × 5 =
+        why: That’s 425, too much. Divide, 85 ÷ 5.
+      - text: 85 − 5 =
+        why: That takes off 5. Divide, 85 ÷ 5.
+      - text: 85 ÷ 5 =
+        right: true
+        why: Each pays 17.

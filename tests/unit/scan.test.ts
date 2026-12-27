@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -5,13 +6,19 @@ import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   cspProblems,
+  drawingProblems,
   externalRequestsInHtml,
   externalUrlsInAsset,
   findLeaks,
+  iconSpriteProblems,
+  inlineScripts,
   linksLeavingTheTab,
+  lookbehindsInScript,
   mailtoWithoutCopyKey,
   plainEmailAddresses,
+  strangeFiles,
   unlinkedMedia,
+  walk,
 } from '../../scripts/lib/scan.mjs';
 import { emailCopyHtml, emailWords } from '../../src/lib/email-copy';
 
@@ -41,6 +48,23 @@ describe('third-party request scanner', () => {
     expect(externalRequestsInHtml('<link rel="canonical" href="https://other.example/">', 'https://example.org')).toHaveLength(1);
   });
 
+  it('reads a tag as the browser does: no space between attributes, a written-out character, a tab in an address', () => {
+    for (const html of [
+      "<meta/http-equiv='refresh'/content='6;url=//evil.example/login'>",
+      '<meta http-equiv="refresh" content="0; url=&#47;&sol;evil.example">',
+      '<img alt=""src="&#104;ttps://evil.example/x.png">',
+      '<img src="/&#9;/evil.example/x.png" alt="">',
+      '<script src="/\\evil.example/x.js"></script>',
+      '<img alt="Settings > Wi-Fi" src="https://evil.example/x.png">',
+      '<img alt="" src="&#0000047;&#x000002F;evil.example/x.png">',
+    ])
+      expect(externalRequestsInHtml(html, 'https://example.org'), html).toHaveLength(1);
+    expect(externalRequestsInHtml('<img src="/media/a b.svg" alt="src=https://x.example">', 'https://example.org')).toEqual([]);
+    // A lone quote in a script does not hide the tags after it.
+    const page = `<script>if (a<b) say("it's")</script><img src="//evil.example/x.png"><p title="it's">x</p>`;
+    expect(externalRequestsInHtml(page, 'https://example.org')).toHaveLength(1);
+  });
+
   it('flags absolute URLs in bundles, ignores XML namespaces', () => {
     expect(externalUrlsInAsset('fetch("https://api.example.com/x")')).toEqual(['https://api.example.com/x']);
     expect(externalUrlsInAsset('"http://www.w3.org/2000/svg"')).toEqual([]);
@@ -60,6 +84,18 @@ describe('outside links open in a new tab', () => {
       '<a href="//x.example/" rel="noopener">',
       '<a href="http://old.example" target="_self" rel="noopener">',
     ]);
+  });
+
+  it('flags one written so that only a browser sees it leaves', () => {
+    for (const href of [
+      '/&#9;/evil.example/help',
+      '/\\evil.example',
+      '\\\\evil.example',
+      'ht&Tab;tps://evil.example',
+      '&sol;&sol;evil.example',
+    ])
+      expect(linksLeavingTheTab(`<a href="${href}">x</a>`, 'https://example.org'), href).toHaveLength(1);
+    expect(linksLeavingTheTab("<a/class='button'/href='//evil.example/login'>x</a>", 'https://example.org')).toHaveLength(1);
   });
 
   it("passes the key's and the renderer's links, the site's own links, mailto: and anchors", () => {
@@ -161,6 +197,106 @@ describe('cspProblems', () => {
   });
 });
 
+describe('no lookbehind in a script the browser gets (Safari and iOS before 16.4 drop the file)', () => {
+  it('finds a lookbehind written out and one built from a string', () => {
+    expect(lookbehindsInScript('const p=a.split(/(?<=[./])(?=.)/u);')).toEqual(['(?<=[./])']);
+    expect(lookbehindsInScript('new RegExp("(?<![\\\\p{L}])"+word,"u")')).toEqual(['(?<![\\\\p{L}])']);
+    expect(lookbehindsInScript('x.match(/(?<=^|\\s)a/g);y.match(/(?<!b)c/)')).toHaveLength(2);
+  });
+
+  it('lets through what those browsers read: lookahead, named groups, a plain "<"', () => {
+    expect(lookbehindsInScript('a.match(/[^./]*[./]|[^./]+$/gu)')).toEqual([]);
+    expect(lookbehindsInScript('/x(?=y)/.test(a)&&/x(?!y)/.test(b)&&/(?<year>\\d{4})/.test(c)&&(d?e<=f:g<!h)')).toEqual([]);
+  });
+
+  it('reads the inline scripts a page runs, not its data blocks or script files', () => {
+    const page =
+      '<script type="application/json">{"hint":"(?<=a)"}</script><script type="module" src="/_astro/a.js"></script>' +
+      '<p>(?<=text)</p><script>document.title.split(/(?<=-)/)</script><script type="module">go()</script>';
+    expect(inlineScripts(page)).toEqual(['document.title.split(/(?<=-)/)', 'go()']);
+    expect(inlineScripts(page).flatMap(lookbehindsInScript)).toEqual(['(?<=-)']);
+  });
+});
+
+describe('drawings: a document of the site without its policy when opened by its own address', () => {
+  const svg = (inside: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">${inside}</svg>`;
+
+  it('every drawing in public/ holds shapes, words and colours only', () => {
+    const files = walk('public').filter((f: string) => f.endsWith('.svg'));
+    expect(files.length).toBeGreaterThan(100);
+    const bad = files.flatMap((f: string) => drawingProblems(readFileSync(join('public', f), 'utf8')).map((p) => `${f}: ${p}`));
+    expect(bad).toEqual([]);
+  });
+
+  it('passes what a drawing program writes', () => {
+    for (const inside of [
+      '<!-- a <script> in a comment --><defs><linearGradient id="a"><stop offset="0" stop-color="#fff"/></linearGradient></defs><rect fill="url(#a)" width="10" height="10"/>',
+      "<style>@media (prefers-color-scheme:dark){.a{fill:url('#a')}}</style><use href=\"#b\"/><use xlink:href='#b'/>",
+      '<text x="1" y="2" style="font-weight:700">https://gmail.com &#38; 3 &lt; 4 <tspan>on</tspan></text>',
+    ])
+      expect(drawingProblems(`<?xml version="1.0" encoding="UTF-8"?>\n${svg(inside)}`), inside).toEqual([]);
+  });
+
+  it.each([
+    '<script>alert(1)</script>',
+    '<script href="#a"/>',
+    '<x:script xmlns:x="http://www.w3.org/2000/svg">alert(1)</x:script>',
+    '<h:script xmlns:h="http://www.w3.org/1999/xhtml" src="x.js"/>',
+    '<rect onload="alert(1)"/>',
+    '<rect ONCLICK="alert(1)"/>',
+    '<a href="#a"><rect/></a>',
+    '<foreignObject><p>Log in</p></foreignObject>',
+    '<image href="https://evil.example/x.png"/>',
+    '<use href="https://evil.example/x.svg#a"/>',
+    '<use xlink:href="other.svg#a"/>',
+    '<set attributeName="href" to="javascript:alert(1)"/>',
+    '<rect fill="url(https://evil.example/x.svg#a)"/>',
+    '<rect fill="u&#114;l(x.svg#a)"/>',
+    '<rect style="background:url(//evil.example/x)"/>',
+    '<style>@import "x.css";</style>',
+    '<style>.a{fill:u\\72l(x)}</style>',
+    '<style>.a{background:image-set("x.png" 1x)}</style>',
+    '<style><![CDATA[.a{}]]></style>',
+    '<![CDATA[<!--]]><script>1</script><!-- -->',
+    '<rect/ onload="alert(1)">',
+    '<rect id=a onload=alert(1) />',
+  ])('refuses %s', (inside) => expect(drawingProblems(svg(inside))).not.toEqual([]));
+
+  it('refuses a stylesheet, an entity and a script before the drawing', () => {
+    for (const before of [
+      '<?xml-stylesheet href="https://evil.example/x.css"?>',
+      '<!DOCTYPE svg [<!ENTITY x "<script>1</script>">]>',
+      '<?xml version="1.0"?><?xml-stylesheet href="x.css"?>',
+    ])
+      expect(drawingProblems(before + svg('<rect/>')), before).not.toEqual([]);
+  });
+
+  it('a kind of file that could be a page of its own is not published', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'dist-'));
+    try {
+      mkdirSync(join(dir, 'media/shared'), { recursive: true });
+      for (const f of ['index.html', '_headers', 'sitemap.xml', 'media/shared/a.svg', 'media/shared/a.webp'])
+        writeFileSync(join(dir, f), '');
+      expect(strangeFiles(dir)).toEqual([]);
+      for (const f of ['media/shared/a.xhtml', 'media/shared/b.pdf', 'other.xml', 'media/shared/c.svgz']) writeFileSync(join(dir, f), '');
+      expect(strangeFiles(dir).sort()).toEqual(['media/shared/a.xhtml', 'media/shared/b.pdf', 'media/shared/c.svgz', 'other.xml']);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('scripts/check-dist.mjs', () => {
+  it('stops the build on a page without its policy (the script runs these checks, and exits 1)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'check-dist-'));
+    writeFileSync(join(dir, 'index.html'), '<html lang="en"><head></head><body></body></html>');
+    const run = spawnSync(process.execPath, ['scripts/check-dist.mjs', dir], { encoding: 'utf8' });
+    rmSync(dir, { recursive: true });
+    expect(run.stderr).toContain('no Content-Security-Policy <meta> tag');
+    expect(run.status).toBe(1);
+  });
+});
+
 describe('media no page shows (finding 13 of the 2026-12-20 review)', () => {
   it('lists the pictures, clips and captions no built file names, with their .license sidecars', () => {
     const dist = mkdtempSync(join(tmpdir(), 'unlinked-'));
@@ -210,5 +346,20 @@ describe('media no page shows (finding 13 of the 2026-12-20 review)', () => {
     const astro = readFileSync('astro.config.ts', 'utf8');
     expect(astro).toMatch(/for \(const file of unlinkedMedia\(out\)\) rmSync\(join\(out, file\)\)/);
     expect(readFileSync('scripts/check-dist.mjs', 'utf8')).toMatch(/\.\.\.unlinkedMedia\(dist\)\.map/);
+  });
+});
+
+describe('icon sprite check', () => {
+  it('passes a page whose icons all have their symbol, once', () => {
+    const html =
+      '<svg class="icon-sprite"><symbol id="icon-clock" viewBox="0 0 24 24"></symbol></svg><svg><use href="#icon-clock"/></svg><svg><use href="#icon-clock"></use></svg>';
+    expect(iconSpriteProblems(html)).toEqual([]);
+  });
+  it('flags an icon without its symbol, and a symbol printed twice', () => {
+    const html = '<symbol id="icon-a"></symbol><symbol id="icon-a"></symbol><svg><use href="#icon-b"/></svg>';
+    expect(iconSpriteProblems(html)).toEqual([
+      '<symbol id="icon-a"> twice on the page',
+      '<use href="#icon-b"> without its <symbol> on the page (name the icon in <Base icons>)',
+    ]);
   });
 });

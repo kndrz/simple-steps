@@ -1,6 +1,7 @@
 /**
  * A list of lessons (by level, by topic, one level), in the browser: finished lessons (every task
- * done, src/lib/progress/state.ts) get the green tick, started ones a "Continue from step n" key
+ * done, src/lib/progress/state.ts) get the green tick, and "Updated" when we changed them since;
+ * started ones a "Continue from step n" key
  * (after the end with a task skipped: that task), and one lesson, the next one, gets the marker
  * key. The next one follows the site's one rule (src/lib/progress/state.ts › nextLessonId, over the
  * walking order of the whole site, the list's data-walk: every lesson with steps, with its steps,
@@ -16,7 +17,7 @@
 import { $ } from '../lib/client/ui';
 import { myDevices, onProgressChange, progressStore, syncInBackground, type ProgressData } from '../lib/progress';
 import { parseVariants } from '../lib/progress/devices';
-import { notForMine } from '../lib/progress/my-device';
+import { notForMine, ownHref } from '../lib/progress/my-device';
 import { continueHref, type LessonFacts, factsById, lessonView, nextLessonId, underWay } from '../lib/progress/state';
 
 const list = document.querySelector<HTMLElement>('[data-lesson-list]');
@@ -58,23 +59,28 @@ function render(data: ProgressData) {
     const id = card.dataset.lessonId ?? '';
     const p = at(id);
     const go = $<HTMLAnchorElement>('[data-go]', card);
-    const base = $<HTMLAnchorElement>('[data-lesson-link]', card).pathname;
+    const link = $<HTMLAnchorElement>('[data-lesson-link]', card);
+    card.dataset.base ??= link.pathname;
+    const base = card.dataset.base;
+    const first = ownHref(base, parseVariants(card.dataset.variants), mine);
+    link.href = first;
     // Back to the built state first, so drawing twice (after a sync) gives the same result.
     go.dataset.href ??= go.getAttribute('href') ?? '';
     go.dataset.text ??= go.textContent ?? '';
-    go.href = go.dataset.href;
+    go.href = first === base ? go.dataset.href : first;
     go.textContent = go.dataset.text;
     go.classList.remove('button-secondary');
     card.classList.remove('is-done', 'is-next');
-    $<HTMLElement>('[data-done]', card).hidden = true;
-    $<HTMLElement>('[data-next]', card).hidden = true;
+    show($<HTMLElement>('[data-done]', card), false);
+    show($<HTMLElement>('[data-next]', card), false);
 
     const lv = lessonView(p, facts.get(id) ?? { steps: parseVariants(card.dataset.variants) ?? Number(card.dataset.steps), ticks: [] });
     const { status, view } = lv;
     if (status.state === 'finished') {
       card.classList.add('is-done');
-      $<HTMLElement>('[data-done]', card).hidden = false;
-      go.hidden = true;
+      show($<HTMLElement>('[data-done]', card), true);
+      show($<HTMLElement>('[data-updated]', card), !!status.updated);
+      show(go, false);
       continue;
     }
     // Under way: "Continue" leads where they stopped, to the questions once only they are left, or
@@ -88,11 +94,11 @@ function render(data: ProgressData) {
     }
     if (isNext) {
       card.classList.add('is-next');
-      $<HTMLElement>('[data-next]', card).hidden = false;
+      show($<HTMLElement>('[data-next]', card), true);
     } else {
       go.classList.add('button-secondary');
     }
-    go.hidden = !(started || isNext);
+    show(go, started || isNext);
   }
 }
 
@@ -144,4 +150,15 @@ if (list) {
   document.querySelector('[data-list-next] a')?.addEventListener('click', afterJump);
   onProgressChange(() => render(progressStore().get()));
   syncInBackground(render);
+}
+
+/**
+ * Shows or hides a part of a card. `hidden` alone is not enough: a card out of sight is not styled
+ * (content-visibility), so Chrome would read its hidden parts to a screen reader ("Done", "Start the
+ * lesson" on every card); aria-hidden goes with it.
+ */
+function show(el: HTMLElement, on: boolean) {
+  el.hidden = !on;
+  if (on) el.removeAttribute('aria-hidden');
+  else el.setAttribute('aria-hidden', 'true');
 }

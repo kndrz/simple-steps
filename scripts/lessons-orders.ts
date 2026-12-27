@@ -16,7 +16,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
-import { answerHelp } from './lib/cli.ts';
+import { answerHelp, isMain } from './lib/cli.ts';
 import { contentLangs, lessonIds, readLesson } from './lib/lessons.ts';
 
 /** One lesson's order in one language, and where it is set: `here` (this tree) or a pull request. */
@@ -224,7 +224,7 @@ function main() {
   console.log(`lessons:orders: ${summary}: no clash: OK`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   try {
     main();
   } catch (e) {

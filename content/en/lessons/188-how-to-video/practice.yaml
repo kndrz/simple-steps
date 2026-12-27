@@ -1,0 +1,33 @@
+# Check yourself for lesson 188 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You need to clean the filter of a Bosch dishwasher. What do you type in YouTube's search?
+    image:
+      src: media/shared/howtovideo/search-type.svg
+      alt: "YouTube's search on a phone and in a browser (youtube.com): an empty search box with the cursor, a keyboard at the bottom of the phone."
+    answers:
+      - text: Bosch dishwasher review
+        why: A review tells you if it's worth buying, not how to clean the filter.
+      - text: how to clean dishwasher filter Bosch
+        right: true
+        why: "The job and the model: you'll find videos about your exact dishwasher."
+      - text: how to clean a filter at home
+        why: Which filter? You'll find everything from vacuum cleaners to fish tanks.
+  - question: The video has moved on to the next part, but you're still undoing a screw. What do you do?
+    answers:
+      - text: I keep watching and do it later from memory.
+        why: It's easy to forget. Pause and do the job a part at a time.
+      - text: I pause the video and finish my part.
+        right: true
+        why: The video will wait. When you're done, play it again.
+      - text: I hurry to keep up with it.
+        why: It's easy to make a mistake in a hurry. Pause the video.
+  - question: The video showed a move too fast and you missed it. What's quickest?
+    answers:
+      - text: Start the video again from the beginning.
+        why: You could, but it takes long. Going back 10 seconds is enough.
+      - text: Look for another, slower video.
+        why: No need. Go back 10 seconds and watch it again.
+      - text: Go back 10 seconds and watch it again.
+        right: true
+        why: On a phone, press the left side of the video twice; on a computer, press J.

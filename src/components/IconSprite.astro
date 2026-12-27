@@ -1,0 +1,19 @@
+---
+/**
+ * The page's icons, each drawn once (src/lib/icons.ts): `<Icon name="clock">` shows the symbol
+ * `#icon-clock`. Out of sight without `display: none`, which stops `<use>` drawing in some browsers.
+ */
+import { iconId, iconShapes } from '../lib/icons';
+
+interface Props {
+  names: readonly string[];
+}
+const names = [...new Set(Astro.props.names)];
+---
+{
+  names.length > 0 && (
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" class="icon-sprite">
+      {names.map((name) => <symbol id={iconId(name)} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" set:html={iconShapes(name)} />)}
+    </svg>
+  )
+}

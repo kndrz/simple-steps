@@ -22,7 +22,7 @@ teaches: [take-photo]
 platforms: [android, iphone]
 short:
   - Padėkite lapą prie lango. Telefoną laikykite tiesiai virš jo ir paspauskite didelį apvalų mygtuką.
-  - Paspauskite mažą paveikslėlį šalia mygtuko. Uždėkite du pirštus ant nuotraukos ir atitraukite juos vieną nuo kito. Neįskaitoma? Fotografuokite dar kartą.
+  - Paspauskite mažą paveikslėlį šalia mygtuko. Uždėkite du pirštus ant nuotraukos ir juos išskėskite. Neįskaitoma? Fotografuokite dar kartą.
   - Pokalbyje paspauskite paveikslėlio ženklą prie laukelio, pasirinkite nuotrauką ir ją išsiųskite.
 explain:
   diagram: flow
@@ -31,15 +31,15 @@ explain:
   lines:
     - Telefonas nuotraukas laiko taip, kaip batų dėžutėje laikomos popierinės nuotraukos.
     - Kiekviena nauja nuotrauka keliauja į tą pačią dėžutę.
-    - Kai siunčiate, programėlė atidaro dėžutę, o nuotrauką išsirenkate jūs.
+    - Kai siunčiate, programėlė atidaro dėžutę, o nuotrauką pasirenkate jūs.
     - Kol nepaspaudžiate siuntimo mygtuko, niekas iš dėžutės neiškeliauja.
 steps:
-  - title: Kurią nuotrauką galima perskaityti?
+  - title: Kuri nuotrauka įskaitoma?
     kind: read
     text: Kairėje nuotrauka kreiva ir neryški – jos neperskaitys nei žmogus, nei DI. Dešinėje – nufotografuota tiesiai iš viršaus, šviesoje, matyti visas lapas.
     image:
       src: media/shared/ai/sharp-photo.svg
-      alt: Du telefonai su tos pačios lentelės nuotrauka. Kairėje, su raudonu kryžiumi, – kreiva ir susiliejusi. Dešinėje, su žalia varnele, – tiesi, ryški ir visa telpa į kadrą, šalia – saulė.
+      alt: Du telefonai su tos pačios lentelės nuotrauka. Kairėje, su raudonu kryželiu, – kreiva ir susiliejusi. Dešinėje, su žalia varnele, – tiesi, ryški ir visa telpa į kadrą, šalia – saulė.
   - title: Nufotografuokite lapą
     kind: do
     away: true
@@ -51,10 +51,10 @@ steps:
   - title: Patikrinkite, ar įskaitoma
     kind: do
     away: true
-    text: Paspauskite mažą paveikslėlį šalia apvalaus mygtuko (1). Uždėkite du pirštus ant nuotraukos ir atitraukite juos vieną nuo kito (2) – nuotrauka padidės. Perskaitykite smulkiausią eilutę. Neįskaitoma? Fotografuokite dar kartą.
+    text: Paspauskite mažą paveikslėlį šalia apvalaus mygtuko (1). Uždėkite du pirštus ant nuotraukos ir juos išskėskite (2) – nuotrauka padidės. Perskaitykite smulkiausią eilutę. Neįskaitoma? Fotografuokite dar kartą.
     image:
       src: media/shared/basics/photo-zoom.svg
-      alt: 'Du telefonai. 1 – kameroje apibrėžtas mažas paveikslėlis šalia apvalaus mygtuko. 2 – atidaryta nuotrauka ir du pirštai, kurie skleidžiasi į šonus.'
+      alt: 'Du telefonai. 1 – kameroje apibrėžtas mažas paveikslėlis šalia apvalaus mygtuko. 2 – atidaryta nuotrauka ir du pirštai, skečiami į šonus.'
     tip: Suglauskite pirštus – nuotrauka vėl sumažės.
   - title: Nusiųskite artimam žmogui
     kind: do
@@ -63,6 +63,6 @@ steps:
     image:
       src: media/shared/basics/photo-send.svg
       alt: 'Du telefonai. 1 – žinučių programėlėje apibrėžtas nuotraukos ženklas laukelio gale. 2 – nuotraukų sąraše apibrėžta pirmoji nuotrauka.'
-    tip: Paveikslėlio ženklo nėra? Paspauskite pliuso ženklą ar sąvaržėlę prie laukelio. Taip nuotrauką pridėsite ir DI pamokose.
+    tip: Paveikslėlio ženklo nėra? Paspauskite pliuso ženklą arba sąvaržėlę prie laukelio. Taip nuotrauką pridėsite ir DI pamokose.
 ---
 Nuotraukos lieka jūsų telefone, kol jų niekam nenusiunčiate.

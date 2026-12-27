@@ -30,7 +30,7 @@ status: published
 order: 30
 group: safe
 reviewed: 2026-12-24
-title: 'Netikra reklama: žinomas veidas žada pelną'
+title: 'Netikra reklama: žinomas žmogus žada pelną'
 summary: Reklamoje žinomas žmogus žada pelną be rizikos ir prašo palikti numerį. Kaip tokią reklamą atpažinti ir ką daryti.
 minutes: 5
 recipe: stay-safe
@@ -60,7 +60,7 @@ steps:
   - title: Pažiūrėkite į šią reklamą
     kind: read
     text: |
-      Trys ženklai: žinomas veidas, pelnas be rizikos, prašymas palikti numerį. Kalba pats, savo balsu? Ir veidą, ir balsą gali sukurti DI.
+      Netikrą reklamą išduoda trys ženklai: žinomas žmogus, pelnas be rizikos, prašymas palikti numerį. Kalba pats, savo balsu? Ir veidą, ir balsą gali sukurti DI.
     example:
       got:
         from: Reklama
@@ -77,22 +77,22 @@ steps:
       Žinomas laidų vedėjas: „Įnešiau 250 €, po mėnesio atsiėmiau 4000 €.“ Jokios rizikos! Liko 9 vietos. Palikite numerį, konsultantas paskambins.
     image:
       src: media/shared/chatgpt/paste-devices.svg
-      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
+      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas ant laukelio, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje pelės žymeklis – laukelyje, apibrėžti klavišai Ctrl ir V.'
       marked: [Įklijuoti, Ctrl, V]
     tip: |
-      Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
+      Telefone palaikykite pirštą ant laukelio: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.
 
-      Matėte panašią? Aprašykite ją DI savais žodžiais ir paklauskite: „Ar tai sukčiai?“
+      Matėte panašią reklamą? Aprašykite ją DI savais žodžiais ir paklauskite: „Ar tai sukčiai?“
 
       Reklama veda į svetainę? Patikrinkite, ar jos nėra Lietuvos banko nelegalių svetainių sąraše: [lb.lt/illegalwww](https://www.lb.lt/illegalwww).
   - title: Kas būtų, jei paliktumėte numerį
     kind: read
     text: |
-      Palikus numerį, paskambina „konsultantas“ ir ragina pervesti pinigų. Padėkite ragelį. Skambina dar? Vėl padėkite.
+      Palikus numerį, paskambina „konsultantas“. Jis ragina pervesti pinigų ar įdiegti programėlę, kad „padėtų“. Padėkite ragelį. Skambina dar? Vėl padėkite.
     example:
       call:
         - them: Čia jūsų investicijų konsultantė. Pradžiai užtenka 250 €, padiktuokite kortelės numerį.
         - me: Ne, ačiū.
-    warning: 'Jau pervedėte pinigų? Tuoj pat skambinkite savo bankui (numeris ant kortelės): mokėjimą kartais dar galima sustabdyti.'
+    warning: 'Jau pervedėte pinigų? Tuoj pat skambinkite savo bankui (numeris – kortelėje): mokėjimą kartais dar galima sustabdyti.'
 ---
 Taip apgaunami ir atsargūs žmonės: reklama atrodo tikra, o veidas pažįstamas.

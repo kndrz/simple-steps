@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 166 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite žodžius,
+# palikite atsakymų tvarką ir right:. Be „Pabandykite“ ekrano: mokinys daro tikrame telefone.
+check:
+  - question: Kada geriausia daryti pirmąją kopiją?
+    answers:
+      - text: Namie, prisijungus prie „Wi-Fi“.
+        right: true
+        why: Kopija gali būti didelė, o per „Wi-Fi“ siųsti nieko nekainuoja.
+      - text: Kai telefonas jau bus sugedęs.
+        why: Tada bus per vėlu. Pasidarykite dabar.
+      - text: Kelyje, per mobilųjį internetą užsienyje.
+        why: Gali kainuoti brangiai. Geriau namie, per „Wi-Fi“.
+  - question: Kodėl verta pasirinkti dažnumą „Kasdien“?
+    answers:
+      - text: Kad telefonas veiktų greičiau.
+        why: Greičio tai nekeičia. Tiesiog kopija visada bus nauja.
+      - text: Kad kopijoje būtų ir naujausios žinutės.
+        right: true
+        why: Sugedus telefonui, prarasite daugiausia vienos dienos žinutes.
+      - text: Kad draugai matytų jūsų žinutes.
+        why: Ne, kopija – tik jums, jūsų paskyroje.
+  - question: Nusipirkote naują telefoną. Kaip susigrąžinti pokalbius?
+    answers:
+      - text: Paprašyti draugų atsiųsti žinutes iš naujo.
+        why: Nereikia. Kopija jau yra jūsų paskyroje.
+      - text: Įdiegti „WhatsApp“ ir paspausti „Atkurti“.
+        right: true
+        why: Prisijungus tuo pačiu numeriu ir prie tos pačios paskyros, „WhatsApp“ pats pasiūlys atkurti pokalbius.
+      - text: Nieko – pokalbiai atsiras patys.
+        why: Ne patys – reikia paspausti „Atkurti“, kai programėlė pasiūlys.

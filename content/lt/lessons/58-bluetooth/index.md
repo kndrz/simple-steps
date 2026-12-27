@@ -21,7 +21,7 @@ order: 280
 group: device
 reviewed: 2026-12-25
 title: Prijunkite belaides ausines
-summary: Nupirkote belaides ausines? Vieną kartą jas susiesite su telefonu, o vėliau jos prisijungs pačios.
+summary: Nusipirkote belaides ausines? Vieną kartą jas susiesite su telefonu, o vėliau jos prisijungs pačios.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -30,25 +30,25 @@ skills: {pair-bluetooth: Prijungti belaides ausines prie telefono}
 platforms: [android, iphone]
 short:
   - Atidarykite ausinių dėklą prie telefono. Iššoko langas su ausinėmis? Paspauskite jame mygtuką – ir viskas.
-  - Neiššoko? Palaikykite dėklo mygtuką, kol lemputė ims mirksėti.
-  - „Android“ telefone perbraukite nuo viršaus, palaikykite „Bluetooth“ ženklą ir paspauskite **Susieti naują įrenginį**.
-  - „iPhone“ telefone atidarykite **Nustatymai** ir paspauskite **„Bluetooth“**.
+  - Neiššoko? Palaikykite nuspaudę dėklo mygtuką, kol lemputė ims mirksėti.
+  - „Android“ telefone perbraukite nuo ekrano viršaus žemyn, palaikykite pirštą ant „Bluetooth“ ženklo ir paspauskite **Susieti naują įrenginį**.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai** ir paspauskite **„Bluetooth“**.
   - Sąraše paspauskite ausinių pavadinimą.
 steps:
   - title: Kaip tai veikia
     kind: read
-    text: Ausines su telefonu susiejate vieną kartą – vėliau jos prisijungs pačios. Susiejant ausinės turi ieškoti telefono – tada mirksi jų lemputė (2). Dažniausiai tam palaikote dėklo mygtuką (1).
+    text: Ausines su telefonu susiesite vieną kartą – vėliau jos prisijungs pačios. Kad susietumėte, ausinės turi ieškoti telefono – tada mirksi jų lemputė (2). Tam dažniausiai reikia palaikyti nuspaustą dėklo mygtuką (1).
     image:
       src: media/shared/bluetooth/earbuds-case.svg
       alt: 'Atidarytas ausinių dėklas su dviem ausinėmis. 1 – apačioje apibrėžtas mygtukas. 2 – priekyje apibrėžta mirksinti lemputė.'
   - title: Įjunkite susiejimą ausinėse
     kind: do
     away: none
-    text: Įdėkite ausines į dėklą ir atidarykite dangtelį prie telefono. Telefone iššoko langas su ausinių paveikslėliu? Paspauskite jame mygtuką ir eikite į paskutinį žingsnį. Neiššoko? Palaikykite dėklo mygtuką (1), kol lemputė (2) ims mirksėti.
+    text: Įdėkite ausines į dėklą ir atidarykite dangtelį prie telefono. Telefone iššoko langas su ausinių paveikslėliu? Paspauskite jame mygtuką, o šioje pamokoje spauskite **Toliau**, kol pateksite į paskutinį žingsnį. Neiššoko? Palaikykite nuspaudę dėklo mygtuką (1), kol lemputė (2) ims mirksėti.
     image:
       src: media/shared/bluetooth/earbuds-case.svg
       alt: 'Atidarytas ausinių dėklas su dviem ausinėmis. 1 – apačioje apibrėžtas mygtukas. 2 – priekyje apibrėžta mirksinti lemputė.'
-    tip: Ausinės be dėklo, ant galvos? Palaikykite jų įjungimo mygtuką, kol lemputė ims mirksėti. Dėkle mygtuko nėra? Pažiūrėkite instrukciją – kartais reikia du kartus paspausti dėklą.
+    tip: Ausinės be dėklo, dedamos ant galvos? Palaikykite nuspaudę jų įjungimo mygtuką, kol lemputė ims mirksėti. Dėkle mygtuko nėra? Pažiūrėkite instrukcijoje – kartais reikia du kartus paspausti dėklą.
   - title: Atidarykite „Bluetooth“
     kind: do
     only: [android]
@@ -77,14 +77,14 @@ steps:
     image:
       src: media/shared/bluetooth/bt-list-phone.svg
       alt: 'Telefone įrenginių sąrašas. 1 – apibrėžta eilutė su ausinių ženklu. Dešinėje ji padidinta.'
-    tip: Prašo PIN kodo? Įrašykite 0000 arba 1234. Ausinių sąraše nėra? Vėl palaikykite dėklo mygtuką.
+    tip: Telefonas prašo PIN kodo? Įrašykite 0000 arba 1234. Ausinių sąraše nėra? Vėl palaikykite nuspaudę dėklo mygtuką.
   - title: Pasiklausykite
     kind: do
     away: true
-    text: 'Prie ausinių pavadinimo dabar parašyta, kad jos prijungtos (1). Įsidėkite ausines ir paleiskite dainą – garsas eis į jas. Kitą kartą užteks atidaryti dėklą, jei telefone įjungtas „Bluetooth“. Grąžinsite ausines į dėklą – garsas grįš į telefoną.'
+    text: 'Prie ausinių pavadinimo dabar parašyta, kad jos prijungtos (1). Įsidėkite ausines ir paleiskite dainą – girdėsite ją ausinėse. Kitą kartą užteks atidaryti dėklą, jei telefone įjungtas „Bluetooth“. Grąžinsite ausines į dėklą – garsas vėl sklis iš telefono.'
     image:
       src: media/shared/bluetooth/bt-connected-phone.svg
       alt: 'Telefone įrenginių sąrašas. 1 – apibrėžta pirmoji eilutė su ausinių ženklu ir trumpu žodžiu gale. Dešinėje ji padidinta.'
-    tip: Garsas vis tiek telefone? Vėl atidarykite „Bluetooth“ ir sąraše paspauskite ausinių pavadinimą.
+    tip: Garsas vis tiek sklinda iš telefono? Vėl atidarykite „Bluetooth“ ir sąraše paspauskite ausinių pavadinimą.
 ---
-Ausines galite susieti ir su kompiuteriu – principas tas pats: susiejimo režimas, tada „Bluetooth“ sąraše jų pavadinimas.
+Ausines galite susieti ir su kompiuteriu. Eiga ta pati: įjunkite ausinių susiejimą, tada kompiuterio „Bluetooth“ sąraše pasirinkite jų pavadinimą.

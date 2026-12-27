@@ -6,9 +6,9 @@
 import { $, must, promoteHeading } from '../lib/client/ui';
 import { myDevices, onProgressChange, progressStore } from '../lib/progress';
 import type { Variants } from '../lib/progress/devices';
-import { notForMine } from '../lib/progress/my-device';
+import { notForMine, ownHref } from '../lib/progress/my-device';
 import { begun, continueHref, lessonView, nextLessonId, underWay } from '../lib/progress/state';
-import { nameOf, renderTiles, showPicture, wasAsked } from './learner';
+import { labelOf, nameOf, renderTiles, showPicture, wasAsked } from './learner';
 import { initLookBack } from './look-back';
 
 interface LessonInfo {
@@ -43,7 +43,10 @@ if (root) {
 
   const greet = () => {
     const profile = store.activeProfile();
-    const name = nameOf(profile);
+    // Several learners: one without a name goes by their picture's name ("Mokosi: Šuo"), so the
+    // page still says who is learning.
+    const list = pickerTemplate.content.querySelector<HTMLElement>('[data-who-list]');
+    const name = nameOf(profile) ?? (store.listProfiles().length > 1 && list ? labelOf(profile, list) : null);
     const greeting = $<HTMLElement>('[data-greeting]', hero);
     greeting.hidden = !name;
     if (!name) return;
@@ -82,17 +85,16 @@ if (root) {
     if (next && underWay(next.status.state)) {
       // Counted over the learner's device; not known from the steps seen: the lesson asks for it.
       // Every step done: its questions; reached the end with a task skipped: that task.
-      start.textContent = (next.status.state === 'questions' ? start.dataset.toCheck : start.dataset.continue) ?? '';
+      // "Continue from step n", the one name the lists and the lesson's cover use (walk 2026-12-26: four names).
+      start.textContent =
+        next.status.state === 'questions' ? (start.dataset.toCheck ?? '') : fillText(start.dataset.continue, { n: next.view.position });
       start.href = continueHref(next.url, next);
-      hint.textContent =
-        next.status.state === 'questions'
-          ? fillText(start.dataset.continueCheck, { title: next.title })
-          : fillText(start.dataset.continueHint, { title: next.title, n: next.view.position, total: next.view.total });
+      hint.textContent = next.status.state === 'questions' ? fillText(start.dataset.continueCheck, { title: next.title }) : next.title;
       return;
     }
     if (next) {
       start.textContent = start.dataset.next ?? '';
-      start.href = next.url;
+      start.href = ownHref(next.url, next.variants, mine);
       hint.textContent = next.title;
       return;
     }

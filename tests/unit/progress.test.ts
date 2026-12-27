@@ -54,6 +54,56 @@ describe('local progress store', () => {
     expect(new LocalProgressStore('site', bad, '🙂', clock).listProfiles()).toHaveLength(1);
   });
 
+  it('a broken record goes alone: the rest of the progress stays, and the learner can delete it', () => {
+    const good = { seenSteps: [1, 2], doneSteps: [1], updatedAt: '2026-12-01T00:00:00Z' };
+    const lessons = {
+      good,
+      'no-steps': {},
+      nothing: null,
+      'steps-a-word': { ...good, seenSteps: 'x' },
+      'ticks-a-number': { ...good, doneSteps: 4 },
+      'time-a-number': { ...good, updatedAt: 5 },
+      'added-a-word': { ...good, added: 'x' },
+    };
+    const state = {
+      version: 1,
+      generation: 'g',
+      activeProfileId: 'p1',
+      profiles: [null, { label: 'nobody' }, { id: 'p1', label: 7, createdAt: '' }, { id: 'p2', label: 'Ben', createdAt: '' }],
+      progress: { p1: { version: 1, lessons, updatedAt: '' }, p2: 'gone' },
+    };
+    const storage = new MemoryStorage();
+    storage.setItem('site:progress:v1', JSON.stringify(state));
+    const s = new LocalProgressStore('site', storage, '🙂', clock);
+    expect(s.listProfiles().map((p) => p.label)).toEqual(['smile', 'Ben']);
+    expect(s.get().lessons).toEqual({ good });
+    expect(s.get('p2').lessons).toEqual({});
+    s.markStepSeen('good', 3);
+    expect(s.get().lessons.good?.seenSteps).toEqual([1, 2, 3]);
+    s.reset();
+    expect(s.get().lessons).toEqual({});
+    // No learner left in it, or nothing of the shape: as an empty storage.
+    for (const text of ['null', '[]', '{"version":1,"profiles":[7]}', '{"version":1,"profiles":{}}']) {
+      storage.setItem('site:progress:v1', text);
+      expect(new LocalProgressStore('site', storage, '🙂', clock).get().lessons, text).toEqual({});
+    }
+  });
+
+  it('says whether this browser keeps the progress: not with its storage off, nor when it is full', () => {
+    expect(new LocalProgressStore('site', null, '🙂', clock).isKept()).toBe(false);
+    const storage = new MemoryStorage();
+    const s = new LocalProgressStore('site', storage, '🙂', clock);
+    expect(s.isKept()).toBe(true);
+    expect(storage.map.size).toBe(0); // asking leaves nothing behind
+    s.markStepSeen('x', 1);
+    storage.setItem = () => {
+      throw new Error('quota');
+    };
+    const full = new LocalProgressStore('site', storage, '🙂', clock);
+    expect(full.get().lessons.x?.seenSteps).toEqual([1]); // what was saved before is still read
+    expect(full.isKept()).toBe(false);
+  });
+
   it('remembers the "I did it" tick of a step, and lets it be taken away', () => {
     const storage = new MemoryStorage();
     const s = new LocalProgressStore('site', storage, '🙂', clock);
@@ -252,14 +302,35 @@ describe('two tabs on one device', () => {
     expect(orphan.isHeld()).toBe(true);
   });
 
-  it('a tick is the learner acting; a new tab and the tab that deleted record as usual', () => {
+  /** PAGES-10 of the 2026-12-26 review: a tab that only showed progress had no ticket yet, so it followed the pick. */
+  it('a tab that has only shown progress keeps its learner when another tab picks someone else', () => {
+    const storage = new MemoryStorage();
+    const session = { a: new MemoryStorage(), b: new MemoryStorage() };
+    const first = new LocalProgressStore('site', storage, '🙂', clock, () => {}, new MemoryStorage());
+    first.markStepSeen('05-ai', 1); // Ana's progress, saved in a tab closed since
+    const ana = first.activeProfile();
+    const tabA = () => new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    expect(tabA().get().lessons['05-ai']?.seenSteps).toEqual([1]); // My progress opened: only read
+    const b = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.b);
+    const ben = b.createProfile('Ben');
+    b.setActiveProfile(ben.id);
+    const reloaded = tabA(); // the first tab shown again
+    expect(reloaded.activeProfile().id).toBe(ana.id);
+    reloaded.adopt();
+    expect(reloaded.get().lessons['05-ai']?.seenSteps).toEqual([1]); // still Ana's page
+  });
+
+  it('a tick is the learner acting; a new tab records as usual, the tab that deleted from the next press on', () => {
     const storage = new MemoryStorage();
     const session = { a: new MemoryStorage(), b: new MemoryStorage() };
     const a = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
     a.markStepSeen('05-ai', 1);
     const b = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.b);
     b.reset();
-    b.markStepSeen('05-ai', 4); // the tab that deleted goes on
+    b.markStepSeen('05-ai', 3); // the browser's Back shows the page behind: it writes nothing by itself
+    expect(b.isHeld()).toBe(true);
+    b.adopt();
+    b.markStepSeen('05-ai', 4); // the learner pressed something: the tab that deleted goes on
     const reloaded = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
     reloaded.setStepDone('05-ai', 2, true); // ticked by the learner: written, and the tab records again
     expect(reloaded.isHeld()).toBe(false);
@@ -268,6 +339,34 @@ describe('two tabs on one device', () => {
     expect(fresh.isHeld()).toBe(false);
     fresh.markStepSeen('05-ai', 5);
     expect(fresh.get().lessons['05-ai']).toMatchObject({ seenSteps: [2, 4, 5], doneSteps: [2] });
+  });
+
+  it('the pages behind a deletion bring nothing back; removing another learner leaves the tab as it was', () => {
+    const storage = new MemoryStorage();
+    const session = new MemoryStorage();
+    const page = () => new LocalProgressStore('site', storage, '🙂', clock, () => {}, session); // each page of one tab
+    page().markLessonFinished('05-ai');
+    const ana = page().activeProfile();
+    const ben = page().createProfile('Ben');
+    // Another learner goes: this tab works for its own learner as before.
+    page().deleteProfile(ben.id);
+    expect(page().isHeld()).toBe(false);
+    page().markStepSeen('05-ai', 1);
+    expect(page().get().lessons['05-ai']?.seenSteps).toEqual([1]);
+    // Their own progress goes, then Back: the end page of the lesson loads again.
+    page().reset();
+    page().markLessonFinished('05-ai');
+    expect(page().get().lessons).toEqual({});
+    page().adopt();
+    page().markLessonFinished('05-ai');
+    expect(page().get().lessons['05-ai']?.finishedAt).toBeTruthy();
+    // The last learner goes: nothing in the storage, and Back writes nothing either.
+    page().deleteProfile(ana.id);
+    page().markLessonFinished('05-ai');
+    expect(storage.map.size).toBe(0);
+    page().adopt();
+    page().markStepSeen('05-ai', 1);
+    expect(storage.map.size).toBe(1);
   });
 
   it('after the last learner is removed, an old tab loaded again writes nothing until the learner acts', () => {
@@ -339,6 +438,17 @@ describe('merge + resume', () => {
     expect(m.lessons.y?.seenSteps).toEqual([1]);
     expect(m.updatedAt).toBe('2026-01-03T00:00:00Z');
     expect(mergeProgress(b, a)).toEqual(m);
+  });
+
+  it('finished on either side is finished: the steps that came in after the end are a union', () => {
+    const at = '2026-01-02T00:00:00Z';
+    const side = (l: object) => ({ ...emptyProgress(at), lessons: { x: { seenSteps: [], updatedAt: at, ...l } } });
+    const old = side({ finishedAt: at, added: [4, 5] });
+    const fresh = side({ finishedAt: '2026-01-03T00:00:00Z', doneSteps: [4], added: [3] });
+    expect(mergeProgress(old, fresh).lessons.x).toMatchObject({ finishedAt: at, doneSteps: [4], added: [3, 4, 5] });
+    expect(mergeProgress(fresh, old)).toEqual(mergeProgress(old, fresh));
+    expect(mergeProgress(side({ seenSteps: [1] }), old).lessons.x).toMatchObject({ finishedAt: at, added: [4, 5] });
+    expect(mergeProgress(side({}), side({})).lessons.x).not.toHaveProperty('added');
   });
 
   it('resumes at the first unseen step', () => {

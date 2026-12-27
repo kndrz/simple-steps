@@ -108,7 +108,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `lessons-orders.ts` | `npm run lessons:orders` | Each lesson's `order:` here and in every open pull request (GitHub CLI): two lessons on one number in a language fail the content test once both are merged, though each pull request passes alone. Names each clash with the nearest free numbers; `--list` prints every order. Run before auto-merge of a lesson pull request |
 | `i18n-status.ts` | `npm run i18n:status` | What is translated, missing or outdated per language ([TRANSLATING.md](TRANSLATING.md)); `--strict` (in the gate) fails on a published translation without `translatedFrom`, on a stamp that names no version of its source or cannot be checked (no whole git history; `--allow-shallow`), and on an outdated lesson of the template language. Stamps are git blob ids of the source's files (`scripts/lib/lessons.ts`), so a rebase never breaks them |
 | `step-moves-order.ts` | `npm run step-moves:order -- --base HEAD^1` | On a pull request (CI): main's step moves (`src/lib/progress/moves.ts`) come first in the merged list, each unchanged; the unit test `step-moves-shipped.test.ts` can only compare them with its own list |
-| `step-moves-needed.ts` | `npm run step-moves:needed -- --base HEAD^1` | On a pull request (CI): a lesson live on main whose steps changed places (one came in, went out or moved, or turned into a task or stopped being one) has new step moves that put each step where it is now, and a server migration that moves the server's ticks the same way (run on an in-memory copy of the progress table, `node:sqlite`) ([LESSONS.md](LESSONS.md#changing-a-published-lesson)) |
+| `step-moves-needed.ts` | `npm run step-moves:needed -- --base HEAD^1` | On a pull request (CI): a lesson live on main whose steps changed places (one came in, went out or moved, or turned into a task or stopped being one), or that got a new task at its end, has new step moves that put each step where it is now and, where a number moves, a server migration that moves the server's ticks the same way (run on an in-memory copy of the progress table, `node:sqlite`) ([LESSONS.md](LESSONS.md#changing-a-published-lesson)); no live lesson is gone unless a new `changes/` file says it was removed, and `siteId`, the name learners' progress is saved under, stays |
 | `changelog.ts` | `npm run changelog` | The changelog pieces in `changes/` ([changes/README.md](../changes/README.md)): checks them and shows Unreleased as it will read; `-- --release <x.y.z>` gathers them into `CHANGELOG.md` and deletes them |
 | `migrate.ts`, `migrations/` | `npm run migrate -- <name>` | One-time upgrades for forks and branches from before a change of the content model |
 | `lesson-sheet.mjs` | `npm run lesson:sheet -- <id>` | One lesson on one sheet (phone, light and dark), plus its review pack |
@@ -118,7 +118,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `screenshots.mjs` | `npm run shots` | The pictures in `docs/screenshots/` |
 | `ux-walk.mjs` | `npm run ux:walk` | A new learner walks several lessons in a row on phones and a laptop; flags what single-page checks miss ([ux-audit-checklist.md](ux-audit-checklist.md)) |
 | `picture-marks.mjs` | `npm run marks` | Finds the marks on step pictures for the phone's bigger window around them: `capture/picture-marks.json` ([CAPTURE.md](CAPTURE.md#run)) |
-| `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, every email address with its Copy key, sitemap and robots |
+| `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, every email address with its Copy key, every sprite icon with its symbol, drawings that are only drawings and no file of an unknown kind, no lookbehind in a script (old iPhones drop the file), sitemap and robots |
 | `check-media.mjs` | `npm run check:media` | The size budget of pictures and clips |
 | `check-doc-links.mjs` | `npm run check:docs` | Relative links and anchors in every Markdown file; full addresses only in the pull request and issue templates |
 | `python-tool.mjs`, `python/` | `npm run check:licenses`, `npm run check:workflows` | The gate's two Python tools, installed in the image from `python/requirements.txt` (versions and hashes pinned): `reuse lint` (every file licensed, `REUSE.toml`) and `zizmor` (the workflows' security). On a bare machine without them they say they skipped |
@@ -131,6 +131,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `in-container.sh` | `npm run gate:container` | Runs a command in the pinned image (the reference gate) |
 | `container-link-deps.sh` | (the image's entrypoint) | Links the image's dependencies into the mounted checkout |
 | `gate.sh` | `scripts/gate.sh` | The gate on the bare machine, from a clean `npm ci` |
+| `gate-scope.sh` | CI only (the scope job of `ci.yml`) | Which lessons a run walks page by page: a pull request of lessons' own files walks only theirs, in two browser jobs (`GATE_LESSONS`, `tests/e2e/helpers.ts` › `inScope`); anything else walks every lesson |
 | `lib/` | (imported) | Shared helpers: lesson files and git, config, emails, media budget, doc links, dist scans, free ports, `--help` of every tool (`cli.ts`), the command blocks of FORKING.md (`fork-steps.mjs`) |
 | `data/` | (read by `setup`) | The data protection authorities of the EU and EEA |
 | `templates/` | (read by `new-lesson`) | The lesson in the pattern (lesson 12's shape), its extra step and its Test (`practice.yaml`) |
@@ -193,13 +194,17 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
     the device's `generation`, and a tab that saw an older one reloads instead of writing.
   - One definition of done (`state.ts` › `lessonView`): finished = the end reached with every task
     ("I did it" step) of the learner's device ticked. Lesson lists, cover, home, My progress, the
-    printed card (v3 and v4 keep the ticks) and sync all use it.
+    printed card (v3 and v4 keep the ticks) and sync all use it. A finished lesson stays finished when
+    we change it ([decision 012](decisions/DECISIONS.md#012-a-finished-lesson-stays-finished)): the
+    device notes the steps that came in after its end (`added`, from the step moves below) and does not
+    ask for them; the lists say "Updated" until they were opened.
   - Sync sends the ticks (with the time each changed, a tick taken away too) and the lessons
     finished by that rule, never the steps only seen nor the end of a lesson with a task skipped
-    (`merge.ts` › `syncPayload`, with the site's lessons from `site-settings`); the later change of
-    each tick wins on both sides (`mergeProgress`, `server/pb_hooks/lib/core.js` › `planMerge`, one
-    test table). A word code keeps the same of the card (`card.ts` › `forServer`, the server's
-    `cardWithoutVisits`).
+    (`merge.ts` › `syncPayload`, with the site's lessons from `site-settings`); a finished lesson
+    that comes back with a task of today not ticked was finished before that task came in
+    (`fromAccount`); the later change of each tick wins on both sides (`mergeProgress`,
+    `server/pb_hooks/lib/core.js` › `planMerge`, one test table). A word code keeps the same of
+    the card (`card.ts` › `forServer`, the server's `cardWithoutVisits`).
   - A tab keeps a ticket in `sessionStorage` (the generation it last saw and the learner it works
     for). A tab whose generation is not what is stored now (it loaded again by itself, or came back
     after a browser restart) writes nothing by itself until the learner presses something
@@ -211,15 +216,18 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
     to offer (1, 7 and 30 days, fixed); the store keeps `lookBack: { count, at }` per lesson on the
     device only (never in `syncPayload` or on a card). The pages hand it the lessons with questions
     (`src/lib/practice-page.ts`, `src/components/LookBack.astro`, `src/scripts/look-back.ts`).
-  - Steps are saved by number, so a step inserted into (or removed from) a live lesson needs a row in
-    **`moves.ts`**: the device store renumbers its saved steps (seen, ticks and their times) once per
-    row and notes the row's id (a new device notes them all). A printed card names its revision (how
-    many rows it follows, `v4~m8~…`) and restoring it applies the rows that came after it, so a card
-    printed today keeps meaning the same tasks; its "f=" list ticks only the tasks the lesson had then
-    (`card.ts` › `tasksThen`), and a v3 card keeps what both of its possible histories agree on. A
-    step that becomes a task gets a row that takes it out and back in; a task's new version for other
-    devices gets the old tick copied (`copied`). The server doesn't know the rows; see `moves.ts` for
-    what such a row also needs there.
+  - Steps are saved by number, so a step inserted into (or removed from) a live lesson needs a row
+    in **`moves.ts`**: the device store renumbers its saved steps (seen, ticks and their times)
+    once per row and notes the row's id (a new device notes them all); in a lesson already
+    finished it also notes what the row brought in (`added`; `noteAdded` does it once for the
+    lessons rewritten before devices noted it). A printed card names its revision (how many rows
+    it follows, `v4~m8~…`) and restoring it applies the rows that came after it, so a card printed
+    today keeps meaning the same tasks; its "f=" list ticks only the tasks the lesson had then
+    (`card.ts` › `tasksThen`), a lesson in the list and written out as well keeps its own ticks,
+    and a v3 card keeps what both of its possible histories agree on. A step that becomes a task
+    gets a row that takes it out and back in; a task's new version for other devices gets the old
+    tick copied (`copied`). The server doesn't know the rows; see `moves.ts` for what such a row
+    also needs there.
 
 ## Addresses
 
@@ -349,7 +357,17 @@ How far the code goes as the site grows. Each number is checked by a test or was
   started or finished (about 25 fit one sheet, a longer list goes on to a second) and one line
   with how many are not started; the code is always on the first sheet.
 - **Saving with email (optional backend):** up to 1000 lessons and 12,000 rows (ticks and finished
-  lessons) per learner, 500 steps per lesson ([SECURITY-MODEL.md](SECURITY-MODEL.md)).
+  lessons) per learner, 500 steps per lesson ([SECURITY-MODEL.md](SECURITY-MODEL.md)). A full
+  account is read as plain SQL rows: nine parallel reads of one (the most a single learner was seen
+  to need to stop the server in its 512 MB, when the rows were read as records) stay far under that
+  limit, and `tests/e2e-sync/y-load.spec.ts` measures it. Site and backend sync only when they use
+  the same step numbering (`moves`, the number of rows in `STEP_MOVES`): a backend built from
+  another version answers 409, stores nothing, and the save page says the two are being updated.
+  Rebuild the backend whenever an update adds a row there ([FORKING.md](FORKING.md#staying-up-to-date)).
+- **Server log (optional backend):** only the server's own messages (a failed email, a limit
+  reached, a setting missing, one line per start). Requests are not logged, neither refused nor
+  failed ones (a 500 neither): every refused request used to add a row of up to 15 KB, so one
+  visitor could fill the disk.
 - **Word code of the card (optional backend, off by default):** the server keeps the same short
   text as the card's QR code (at most 1,800 characters, `CARD_MAX` in `src/lib/progress/card.ts`
   and `server/pb_hooks/lib/core.js`), so the words hold what the square code holds, however many

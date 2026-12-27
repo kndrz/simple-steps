@@ -42,7 +42,9 @@ const doStep = pages.find((p) => {
   // Not a phone task: its Copy key stays hidden on a computer (src/components/PromptCopy.astro › phonesOnly).
   return (
     /class="player-say"[\s\S]*data-prompt-copy[\s\S]*data-open[\s\S]*class="player-body"/.test(html) &&
-    !/data-prompt-copy[^>]*data-phones-only/.test(html)
+    !/data-prompt-copy[^>]*data-phones-only/.test(html) &&
+    // Short words, as the "no Show key" test needs (lesson 145's pasted notes run past three lines).
+    (/class="player-say"[\s\S]*?data-prompt-text[^>]*>([^<]*)/.exec(html)?.[1]?.length ?? 999) <= 120
   );
 });
 const exampleStep = pages.find(

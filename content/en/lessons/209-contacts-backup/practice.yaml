@@ -1,0 +1,28 @@
+check:
+  - question: You left your phone on the bus. Your contacts were kept in your account. How do you get them back?
+    answers:
+      - text: I sign in to the same account on a new phone.
+        right: true
+        why: Exactly. Your contacts come back by themselves.
+      - text: I ask my provider for a new SIM card with them.
+        why: A new SIM card is empty. Your contacts are in your account.
+      - text: I ask everyone I know for their numbers again.
+        why: No need. The numbers are still in your account.
+  - question: The backup is on. Today you saved a new plumber's number. What else do you need to do?
+    answers:
+      - text: Turn the backup on again.
+        why: No need. Once on, the backup works by itself.
+      - text: Nothing. It gets there by itself.
+        right: true
+        why: Yes. New contacts are saved to your account by themselves.
+      - text: Write the number down on paper.
+        why: You can, but you don't have to. The number is already in your account.
+  - question: On your phone, you delete an old contact you no longer need. What happens in your account?
+    answers:
+      - text: It stays in your account forever.
+        why: No. Your account shows the same as your phone.
+      - text: The phone won't let you delete it.
+        why: It will. So delete only what you no longer need.
+      - text: It goes from your account too.
+        right: true
+        why: Yes. Your account and your phone hold the same contacts.

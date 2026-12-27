@@ -11,12 +11,18 @@
  * Address: --domain example.org | --url https://example.org/sub | --github-pages owner/repo
  * Other flags: --default <lang> (first of --langs), --id <siteId>, --name-<lang> "<name>",
  * --company-code, --operator-website, --authority <country code> | --authority-name + --authority-url,
+ * --same-operator (a new address, the same people: the operator and the authority stay),
  * --host-outside-eea y|n, --host-safeguard, --host-log-days <n>, --host-privacy-url,
  * --host-log-retention "<how long, as the host's terms say>" (when it names no period: in the main
  * language; --host-log-retention-<lang> for the others),
  * --email-name/--email-country (sender of login emails, only with progress sync),
  * --config <file> (default: $SITE_CONFIG or site.config.yaml), --dry-run (print, don't write).
  * --list-authorities prints the built-in list.
+ *
+ * At a new address the operator and the authority are never taken from the file without a word: they
+ * are the old site's, and a public build prints them on the legal pages. With --yes, name them
+ * (--operator-name, --operator-address, --operator-email, --authority) or say --same-operator;
+ * with questions, setup asks whether the same people run the new site (missingOperatorFlags).
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
@@ -25,7 +31,7 @@ import { isMap, parseDocument, type Document } from 'yaml';
 import { GONE_START_KEYS, parseConfig } from '../src/lib/config.ts';
 import { missingLogRetention } from '../src/lib/context.ts';
 import { LOCALE_PATTERN } from '../src/lib/locale-code.ts';
-import { answerHelp } from './lib/cli.ts';
+import { answerHelp, isMain } from './lib/cli.ts';
 
 export interface Authority {
   country: string;
@@ -105,6 +111,25 @@ export function newSiteId(name: string, where: { url: string; basePath: string }
   return slugify(name) || slugify(`${new URL(where.url).host}${where.basePath}`) || 'site';
 }
 
+/** The site as its config names it now. */
+interface CurrentSite {
+  siteId?: string;
+  siteName?: Record<string, string>;
+  url?: string;
+  basePath?: string;
+}
+
+/**
+ * The identifier of the site after this run. The same site, by its name or its address, keeps the one
+ * it has: a learner's progress is saved in their browser under it, so with another one everybody
+ * starts from nothing. Any other site gets its own (newSiteId).
+ */
+export function siteIdFor(current: CurrentSite, name: string, where: { url: string; basePath: string }): string {
+  const sameName = Object.values(current.siteName ?? {}).includes(name);
+  const sameAddress = current.url === where.url && (current.basePath ?? '/') === where.basePath;
+  return current.siteId && (sameName || sameAddress) ? current.siteId : newSiteId(name, where);
+}
+
 /** Where the site lives: a domain, a full address, or GitHub Pages without a domain. */
 export function address(opts: { domain?: string; url?: string; githubPages?: string }): { url: string; basePath: string } {
   if (opts.githubPages) {
@@ -136,8 +161,12 @@ export function applySetup(doc: Document, a: SetupAnswers): Document {
   const locales = doc.createNode(a.locales, { flow: true });
   doc.set('locales', locales);
   doc.set('siteName', doc.createNode(a.siteName));
+  // The old address in other languages is not the new address's (operator.addressIn).
+  if (doc.getIn(['operator', 'address']) !== a.operator.address && doc.hasIn(['operator', 'addressIn']))
+    doc.deleteIn(['operator', 'addressIn']);
   for (const [key, value] of Object.entries(a.operator)) doc.setIn(['operator', key], value);
   // The details are this site's: a public build stops if the address changes by hand without them.
+  // main() gets here at a new address only with the operator named or confirmed (missingOperatorFlags).
   doc.setIn(['operator', 'forUrl'], a.url);
   doc.setIn(['legal', 'lastUpdated'], a.lastUpdated);
   doc.setIn(['legal', 'dataProtectionAuthority'], doc.createNode(a.authority));
@@ -170,6 +199,34 @@ export function missingLanguageFiles(locales: string[], root = '.'): string[] {
     }
   }
   return out;
+}
+
+/** The operator flags of a run, as parseArgs gives them. */
+type OperatorFlags = Partial<
+  Record<'operator-name' | 'operator-address' | 'operator-email' | 'authority' | 'authority-name' | 'authority-url', string>
+> & {
+  'same-operator'?: boolean;
+};
+
+/**
+ * What a run without questions (--yes) still has to name before it may write the operator for
+ * `url`: the file's operator details are for `detailsFor` (operator.forUrl, else the old url).
+ * At a new address they are the old site's, so they never stay by default: a fork that ran the
+ * guide's command would otherwise publish the first owner's name, address and email on its legal
+ * pages, and operator.forUrl, the guard against exactly that, would say they are the fork's.
+ * Empty when nothing is missing: the same address, every detail given, or `--same-operator`.
+ */
+export function missingOperatorFlags(
+  old: { name?: unknown; forUrl?: unknown },
+  oldUrl: unknown,
+  url: string,
+  flags: OperatorFlags,
+): string[] {
+  const detailsFor = typeof old.forUrl === 'string' && old.forUrl ? old.forUrl : oldUrl;
+  if (typeof old.name !== 'string' || !old.name.trim() || detailsFor === url || flags['same-operator']) return [];
+  const missing = (['operator-name', 'operator-address', 'operator-email'] as const).filter((k) => !flags[k]?.trim());
+  const authority = flags.authority?.trim() || (flags['authority-name']?.trim() && flags['authority-url']?.trim());
+  return [...missing, ...(authority ? [] : ['authority'])].map((k) => `--${k}`);
 }
 
 // ---------------------------------------------------------------- command line
@@ -216,6 +273,7 @@ async function main() {
       'operator-email': { type: 'string' },
       'company-code': { type: 'string' },
       'operator-website': { type: 'string' },
+      'same-operator': { type: 'boolean' },
       authority: { type: 'string' },
       'authority-name': { type: 'string' },
       'authority-url': { type: 'string' },
@@ -258,6 +316,13 @@ async function main() {
     const answer = String(next.value).trim();
     return answer || fallback;
   }
+  /** ask(), again while the answer is empty (a question without a default that the site needs). */
+  async function askNeeded(question: string, flag: string | undefined, fallback = ''): Promise<string> {
+    let answer = await ask(question, flag, fallback);
+    while (lines && !answer.trim()) answer = await ask(`${question} (needed)`, undefined, fallback);
+    return answer;
+  }
+  const yes = (a: string) => /^(y|yes|true|1|t|taip|s[ií]|ja|oui)$/i.test(a.trim());
 
   try {
     if (rl) console.log(`Setting up ${file}. Press Enter to keep the value in [brackets].\n`);
@@ -276,7 +341,7 @@ async function main() {
             ? undefined
             : await ask('Domain (e.g. pasosfaciles.es)', str('domain'), current.url ? new URL(current.url).host : ''),
         });
-    const siteId = str('id') ?? newSiteId(name, where);
+    const siteId = str('id') ?? siteIdFor(current, name, where);
     // A new site keeps none of the old site's names: its other languages start from its own name.
     const oldNames: Record<string, string> = siteId === current.siteId ? (current.siteName ?? {}) : {};
     const siteName: Record<string, string> = {};
@@ -286,21 +351,41 @@ async function main() {
     }
 
     const op = current.operator ?? {};
-    const operator = {
-      name: await ask('Who runs the site (person or organisation)', str('operator-name'), op.name),
-      address: await ask('Their postal address', str('operator-address'), op.address),
-      email: await ask('Contact email', str('operator-email'), op.email),
-      companyCode: await ask('Company / organisation code (optional)', str('company-code'), op.companyCode ?? ''),
-      website: await ask('Their website (optional)', str('operator-website'), op.website ?? ''),
-    };
-
-    let authority = current.legal?.dataProtectionAuthority ?? { name: '', url: '' };
     const authorityName = str('authority-name');
     const authorityUrl = str('authority-url');
+    if (!authorityName !== !authorityUrl) throw new Error('give both --authority-name and --authority-url (or --authority <country code>)');
+    // A new address: the file's operator and authority are the old site's, never kept without a word.
+    const missing = missingOperatorFlags(op, current.url, where.url, flags as OperatorFlags);
+    if (missing.length && !lines) {
+      throw new Error(
+        `${where.url} is a new address, and its legal pages name who runs it: give ${missing.join(', ')}, ` +
+          `or --same-operator if ${op.name} (${op.email}) runs this site too. Nothing was written.`,
+      );
+    }
+    // The same people: the file's details are the defaults. Otherwise every needed answer is new.
+    const keepOperator =
+      !missing.length || yes(await ask(`Does ${op.name} (${op.email}) also run the site at ${where.url}? (y/n)`, undefined, 'n'));
+    const kept = (value: unknown) => (keepOperator && typeof value === 'string' ? value : '');
+    const operatorName = await askNeeded('Who runs the site (person or organisation)', str('operator-name'), kept(op.name));
+    // A company code or website stays only with the operator it belongs to.
+    const sameOperator = keepOperator && operatorName === op.name;
+    const operator = {
+      name: operatorName,
+      address: await askNeeded('Their postal address', str('operator-address'), kept(op.address)),
+      email: await askNeeded('Contact email', str('operator-email'), kept(op.email)),
+      companyCode: await ask('Company / organisation code (optional)', str('company-code'), sameOperator ? (op.companyCode ?? '') : ''),
+      website: await ask('Their website (optional)', str('operator-website'), sameOperator ? (op.website ?? '') : ''),
+    };
+
+    const oldAuthority = current.legal?.dataProtectionAuthority ?? { name: '', url: '' };
+    let authority = oldAuthority;
     if (authorityName && authorityUrl) {
       authority = { name: authorityName, url: authorityUrl };
     } else {
-      const code = await ask('Country of the data protection authority (2 letters, "?" lists them)', str('authority'), '');
+      const question = 'Country of the data protection authority (2 letters, "?" lists them)';
+      const code = keepOperator
+        ? await ask(oldAuthority.name ? `${question}, Enter keeps ${oldAuthority.name}` : question, str('authority'), '')
+        : await askNeeded(question, str('authority'), '');
       if (code === '?') {
         for (const a of AUTHORITIES) console.log(`  ${a.country}  ${a.countryName}`);
         const again = await ask('Country (2 letters)', undefined, '');
@@ -316,7 +401,6 @@ async function main() {
     // A different host by flag: its other fields start empty (never keep the old host's transfer details).
     const otherHost = str('host-name') !== undefined && str('host-name') !== oldHost.name;
     const known: Partial<Provider> = str('github-pages') && !str('host-name') ? GITHUB_PAGES_HOST : otherHost ? {} : oldHost;
-    const yes = (a: string) => /^(y|yes|true|1|t|taip|s[ií]|ja|oui)$/i.test(a.trim());
     const hostName = await ask('Hosting provider (who serves the files)', str('host-name'), known.name);
     const hosting: Provider = {
       name: hostName,
@@ -371,25 +455,35 @@ async function main() {
     const text = applySetup(doc, answers).toString({ flowCollectionPadding: false });
     parseConfig(text, file); // same checks as the build; throws with a list of problems
 
+    // With --dry-run the config alone goes to stdout, so it can be piped into a file.
+    const say = v['dry-run'] ? console.error : console.log;
     if (v['dry-run']) {
       process.stdout.write(text);
     } else {
       writeFileSync(file, text);
-      console.log(`\nsetup: wrote ${file} (${answers.siteName[defaultLocale]}, ${answers.url}${answers.basePath}, ${langs.join(' + ')})`);
+      say(`\nsetup: wrote ${file} (${answers.siteName[defaultLocale]}, ${answers.url}${answers.basePath}, ${langs.join(' + ')})`);
+    }
+    if (siteId !== current.siteId) {
+      say(`  note: a new site, siteId ${siteId}: progress learners saved on ${current.siteId ?? 'an older one'} does not show on it`);
+    } else if (where.url !== current.url) {
+      say(`  note: the same site at a new address (siteId ${siteId} stays). A site of your own: give it --name or --id`);
+    }
+    if (authority === oldAuthority && oldAuthority.name) {
+      say(`  note: the data protection authority stays ${oldAuthority.name} (${oldAuthority.url}); another country: --authority <code>`);
     }
     if (oldStart.length) {
-      console.log(
+      say(
         `  note: took out start.${oldStart.join(' and start.')} (the old question "Do you have an email address?"). For the question "What do you want to do?", list its tasks under start.choices (docs/FORKING.md, "The start question")`,
       );
     }
-    for (const line of missingLanguageFiles(langs)) console.log(`  next: ${line}`);
+    for (const line of missingLanguageFiles(langs)) say(`  next: ${line}`);
     const noRetention = missingLogRetention(parseConfig(text, file));
     if (noRetention.length) {
-      console.log(
+      say(
         `  next: how long ${hosting.name} keeps its server logs (${noRetention.join(', ')}): --host-log-days <n>, or --host-log-retention "…" as its terms say; a public build stops until then`,
       );
     }
-    console.log('  next: check the legal pages for your country (docs/LEGAL-CHECKLIST.md), then npm run gate');
+    say('  next: check the legal pages for your country (docs/LEGAL-CHECKLIST.md), then npm run gate');
   } finally {
     rl?.close();
   }
@@ -402,7 +496,7 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   main().catch((e) => {
     console.error(`setup: ${e instanceof Error ? e.message : e}`);
     process.exit(1);

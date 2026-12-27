@@ -443,7 +443,9 @@ open with the Open button; addresses are practised in Try it.**
   small new-tab icon and, for screen readers, "(opens in a new tab)" (`open.newTab` in
   `locales/<lang>.json`). So a tip that sends the learner to a page links to it:
   `open [claude.ai/recents](https://claude.ai/recents)`. `check:dist` fails on any built page with
-  a link to another website that stays in the tab.
+  a link to another website that stays in the tab. **A link, or an Open key's `label:`, that names a
+  site opens that site**, whole or without its first part (wikipedia.org for lt.wikipedia.org): words
+  that name one address over a link to another are how a scam works (rules `link`, `open`).
 - **Typing an address is practised only in Try it**, on the look-alike browser
   ([Try it](#try-it-and-check-yourself)). The same step then has `open:` for the real visit, and the
   end text of the Try it hands over to the key ("Now do it for real: press **Open chatgpt.com**"):
@@ -778,6 +780,7 @@ uses. The whole model, with a diagram: [CURRICULUM.md](CURRICULUM.md).
 | `skills: {set-alarm: Set an alarm on the phone}` | a lesson with a new skill | The new skill it teaches, named in this language (each id is in `teaches:`). It counts as a skill of `content/skills.yaml`, so a lesson pull request touches no shared skill file. An id lives here or in `content/skills.yaml`, never both, in one lesson only, and that lesson names it in every language it is in (`lessons:check` errors otherwise). |
 | `uses: [email-address]` | no | What it builds on. A skill it also teaches itself does not count. |
 | `platforms: [windows, mac]` | no | The devices it is for; left out, it works on any device (it happens in a web page). Ids: `android`, `iphone`, `windows`, `mac`, `chromebook`. |
+| `phone: 110-reopen-tab-phone` | no | A lesson for computers only: the lesson that does the same on a phone. Opened on a phone or tablet, the lesson says it is done on a computer and links to it (rule `phone`). The same in every language. |
 | `only: [iphone]` on a step | no | The step is for these devices only ([below](#one-lesson-several-devices)). |
 | `control: tabs` on a step | no | The step teaches a control of the browser or the phone that sits in another place on each device: `tabs`, `back`, `address-bar` ([same device](#doing-it-on-the-same-device)). |
 
@@ -1352,6 +1355,10 @@ request is merged, however long the rewrite takes. (Setting a live lesson back t
 takes it off the site; back to `review` leaves only its short version.) Translations of a changed lesson show up as outdated in
 `i18n:status`.
 
+A learner who had finished the lesson keeps it finished, whatever you change
+([decision 012](decisions/DECISIONS.md#012-a-finished-lesson-stays-finished)): the rows below say which steps
+came in, the lesson says "Updated" beside "Done" until those were opened, and no page asks for them.
+
 Learners' devices save steps by number. A step inserted into, removed from or moved within a live
 lesson changes the numbers of the steps after it, so the same pull request adds a row at the end of
 `src/lib/progress/moves.ts` (a new id; never edit a row that has shipped). Without it, a learner who
@@ -1367,8 +1374,12 @@ end of its list (a row without one still passes, as two pull requests that add
 rows may merge in either order). It fails when a listed row moves or changes; when a merge conflicts there,
 main's lines stay first. On a pull request, CI also checks that main's own rows come first,
 unchanged (`npm run step-moves:order`), and that every live lesson whose steps changed places has its rows and its migration
-(`npm run step-moves:needed`). Steps only added at the end move no number and need neither, unless a step
-before them now serves other devices (a new one may be its other version, which gets its tick). The rows
+(`npm run step-moves:needed`). Steps to read added at the end move no number and need neither, unless a step
+before them now serves other devices (a new one may be its other version, which gets its tick). A **task**
+added at the end needs its row all the same (`inserted: [6]`; no migration, as no number moves). The same
+check fails when a live lesson is gone or shows no steps any more: its address and its ticks would lead
+nowhere. Meant? The pull request's note in `changes/` says so (`section: Removed`, the lesson's id in
+backticks). The rows
 must put each step of `main` where it is now (a step is known by its title and devices), and the new
 migrations, run on an in-memory copy of the server's progress table, must leave the ticks where the rows
 leave a device's. Before the pull request:

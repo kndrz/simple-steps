@@ -25,7 +25,7 @@ skills: {flashlight: Įjungti žibintuvėlį telefone}
 platforms: [android, iphone]
 short:
   - „Android“ telefone braukite nuo ekrano viršaus žemyn („Samsung“ telefone – nuo viršutinio dešiniojo kampo) ir paspauskite žibintuvėlio ženklą.
-  - „iPhone“ telefone braukite žemyn nuo viršutinio dešiniojo kampo (su apvaliu mygtuku apačioje – aukštyn nuo ekrano apačios) ir paspauskite žibintuvėlio ženklą.
+  - „iPhone“ telefone braukite žemyn nuo viršutinio dešiniojo kampo (telefone su apvaliu mygtuku apačioje – aukštyn nuo apačios) ir paspauskite žibintuvėlio ženklą.
   - Išjungsite paspaudę tą patį ženklą dar kartą.
 steps:
   - title: Kada to reikia
@@ -33,29 +33,29 @@ steps:
     text: Telefono nugarėlėje yra lemputė. Ji padės tamsoje rasti rakto skylutę, laiptus ar nukritusį daiktą.
     example:
       call:
-        - them: Laiptinėje vėl neveikia šviesa, nieko nematau.
+        - them: Laiptinėje vėl nedega šviesa, nieko nematau.
         - me: Įsijunk žibintuvėlį telefone.
   - title: Įjunkite šviesą
     kind: do
     only: [android]
     away: none
     text: |
-      Braukite pirštu nuo pat ekrano viršaus žemyn (1). Paspauskite žibintuvėlio ženklą (2). Išjungsite paspaudę jį dar kartą. Skydelį uždarysite braukę aukštyn.
+      Braukite pirštu nuo pat ekrano viršaus žemyn (1). Paspauskite žibintuvėlio ženklą (2). Išjungsite paspaudę jį dar kartą. Skydelį uždarysite perbraukę aukštyn.
 
       „Samsung“ telefone braukite žemyn nuo viršutinio dešiniojo kampo.
     image:
       src: media/shared/basics/torch-android.svg
-      alt: 'Du „Android“ telefonai. 1 – apibrėžtas ekrano viršus ir rodyklė žemyn. 2 – tamsiame skydelyje apibrėžtas mygtukas su žibintuvėlio ženklu.'
+      alt: 'Du „Android“ telefonai. 1 – apibrėžtas ekrano viršus ir rodyklė žemyn. 2 – tamsiame skydelyje mygtukas su žibintuvėlio ženklu padidintas ir apibrėžtas.'
     tip: Ženklo nematote? Braukite žemyn dar kartą, ir skydelis išsiskleis visas.
   - title: Įjunkite šviesą
     kind: do
     only: [iphone]
     away: none
     text: |
-      Braukite pirštu žemyn nuo viršutinio dešiniojo kampo (1). Telefone su apvaliu mygtuku apačioje braukite aukštyn nuo ekrano apačios. Paspauskite žibintuvėlio ženklą (2). Išjungsite paspaudę jį dar kartą. Skydelį uždarysite paspaudę tuščią vietą.
+      Braukite pirštu žemyn nuo viršutinio dešiniojo kampo (1). Paspauskite žibintuvėlio ženklą (2). Išjungsite paspaudę jį dar kartą. Skydelį uždarysite paspaudę tuščią vietą.
     image:
       src: media/shared/basics/torch-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – apibrėžtas viršutinis dešinysis ekrano kampas ir rodyklė žemyn. 2 – skydelyje apibrėžtas apvalus mygtukas su žibintuvėlio ženklu.'
-    tip: 'Užrakintame ekrane žibintuvėlio ženklas yra apačioje kairėje: paspauskite jį ir palaikykite. Dauguma „iPad“ planšečių žibintuvėlio neturi – pasinaudokite telefonu.'
+      alt: 'Du „iPhone“ telefonai. 1 – apibrėžtas viršutinis dešinysis ekrano kampas ir rodyklė žemyn. 2 – skydelyje apvalus mygtukas su žibintuvėlio ženklu padidintas ir apibrėžtas.'
+    tip: 'Telefone su apvaliu mygtuku apačioje braukite aukštyn nuo ekrano apačios. Užrakintame ekrane žibintuvėlio ženklas yra apačioje kairėje: paspauskite jį ir palaikykite. Dauguma „iPad“ planšečių žibintuvėlio neturi – pasinaudokite telefonu.'
 ---
-Šviesa dega, kol ją išjungsite, ir eikvoja akumuliatorių. Nebereikia? Išjunkite iš karto.
+Šviesa dega, kol jos neišjungiate, ir eikvoja akumuliatorių. Nebereikia? Išjunkite iš karto.

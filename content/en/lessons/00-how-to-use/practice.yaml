@@ -133,7 +133,7 @@ check:
         right: true
         why: The button opens the website in a new tab, and the lesson stays in its own tab.
       - text: It closed. I start again.
-        why: Nothing closed. The lesson is still open in its own tab. Press the tabs button to find it.
+        why: Nothing closed. The lesson is still open in its own tab. Go back to it.
       - text: The other website replaced it for good.
         why: The other website opened next to it, in a new tab. The lesson stayed.
   - question: A step is not clear, and you are stuck. What do you do?
@@ -150,7 +150,7 @@ check:
         why: Nothing here pops up by itself, and nothing has a timer. Press **Stuck?** at the top.
   - question: Yesterday you stopped halfway. Today you open the website on the same phone or computer. How do you continue the lesson?
     answers:
-      - text: On the home page, I press **Continue where you stopped**.
+      - text: On the home page, I press the yellow button **Continue from step …**.
         right: true
         why: On the same device the website remembers which steps you have seen. You don't need to do anything.
       - text: I open **My progress** and make an account first.

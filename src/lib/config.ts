@@ -41,7 +41,7 @@ function goneKeys(raw: unknown): string[] {
  * The websites of this site's country that a lesson may open in place of its general one
  * (site.config.yaml › countrySites; a lesson's `open: {url, site: doctorBooking}`, src/lib/schema.ts).
  */
-export const COUNTRY_SITES = ['doctorBooking', 'publicTv'] as const;
+export const COUNTRY_SITES = ['doctorBooking', 'publicTv', 'taxFiling'] as const;
 export type CountrySiteKey = (typeof COUNTRY_SITES)[number];
 
 /** One such website: where its Open key goes, the address on the key (label) and its own name. */
@@ -108,6 +108,8 @@ const configSchema = z
     operator: z.object({
       name: z.string().min(1),
       address: z.string().min(1),
+      /** The address as written in another language of the site ("en: Kaunas, Lithuania"); a language left out shows `address`. */
+      addressIn: z.record(z.string(), z.string().min(1)).default({}),
       email: z.email(),
       companyCode: z.string().default(''),
       website: z.string().default(''),
@@ -123,7 +125,12 @@ const configSchema = z
     }),
     legal: z.object({
       lastUpdated: z.union([z.string(), z.date()]).transform((d) => (d instanceof Date ? d.toISOString().slice(0, 10) : d)),
-      dataProtectionAuthority: z.object({ name: z.string().min(1), url: z.url() }),
+      dataProtectionAuthority: z.object({
+        name: z.string().min(1),
+        /** Its name in another language of the site; a language left out shows `name`. */
+        nameIn: z.record(z.string(), z.string().min(1)).default({}),
+        url: z.url(),
+      }),
       hostingProvider: provider,
       emailProvider: provider,
       inactiveAccountMonths: z.number().int().min(1).max(120).default(24),
@@ -176,12 +183,16 @@ const configSchema = z
     askAi: z.object({ url: z.url({ protocol: /^https$/ }), name: z.string().min(1), lesson: lessonId.optional() }).optional(),
     /**
      * This country's own websites for a task a lesson teaches: `doctorBooking`, the site that books
-     * doctors' visits (lesson 32); `publicTv`, the public broadcaster's free video site (lesson 73). Each lesson in every language opens it in place of its general
+     * doctors' visits (lesson 32); `publicTv`, the public broadcaster's free video site (lesson 73); `taxFiling`, the tax office's filing site (lesson 135). Each lesson in every language opens it in place of its general
      * site (a search engine), and its text names it ({{countrySites.doctorBooking.name}}). Left
      * out = the lessons stay general. A new site starts without them (npm run setup).
      */
     countrySites: z
-      .object({ doctorBooking: countrySite.optional(), publicTv: countrySite.optional() } satisfies Record<CountrySiteKey, unknown>)
+      .object({
+        doctorBooking: countrySite.optional(),
+        publicTv: countrySite.optional(),
+        taxFiling: countrySite.optional(),
+      } satisfies Record<CountrySiteKey, unknown>)
       .strict()
       .default({}),
     /** One lesson offered on home above the title, for those who came for it (lesson 5, a first AI question). Left out = none. */

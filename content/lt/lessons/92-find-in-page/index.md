@@ -8,6 +8,9 @@
 #   perkelta į apačią, kartu nusileidžia ir trys taškai (9to5google.com, 2025-06-24): tai 2 žingsnio tip.
 # - Kompiuteris („Chrome“): „Daugiau“ › „Rasti ir redaguoti“ › „Rasti...“ arba „Ctrl“ ir „F“ („Windows“,
 #   „Linux“, „ChromeOS“), „Cmd“ ir „F“ („Mac“); atitiktys paryškinamos geltonai (tas pats puslapis).
+#   „Mac“ „Safari“: rodyklės „Back“ / „Forward“ (kairėn, dešinėn) ir „Done“, ne rodyklė žemyn ir kryželis
+#   (https://support.apple.com/en-hk/guide/safari/find-text-on-a-web-page-in-safari-on-mac-ibrw289c9d99/mac; macOS neturi
+#   lietuviškos sąsajos) – 3 žingsnio tip.
 #   Klavišai rašomi kaip docs/TRANSLATING.md: „paspauskite „Ctrl“ ir „F““.
 # - „iPhone“ („Safari“): „Bakstelėkite [mygtukas „Puslapio meniu“], tada bakstelėkite [mygtuką „Dokumento
 #   paieška“]. Įveskite žodį arba frazę į paieškos lauką. Bakstelėkite [mygtuką „Kitas rezultatas“]“
@@ -16,7 +19,9 @@
 #   button, search field, Reload button, and More button“ (iph1fbef4daa), o „Dokumento paieška“ – lapas su
 #   didinamuoju stiklu („Apple“ bendruomenė, iOS 26: „a little page icon with a magnifying glass“). Senesnis
 #   kelias tip'e: trys taškai › „Bendrinti“ › „Ieškoti puslapyje“ (applelocalization.com, iOS 26.7.1,
-#   SafariServices · Find on Page).
+#   SafariServices · Find on Page). „iOS 27“ „Bendrinti“ perkėlė į „Puslapio meniu“ („Tap [the Page Menu button], then
+#   tap Share“, https://support.apple.com/guide/iphone/iph42ab2f3a7/27/ios/27, skaityta 2026-12-26): tip'as pirma siūlo
+#   bendrinimo mygtuką (kortelės apačioje ar viršuje), o trys taškai – senesniam „iPhone“.
 # - Kiekvienas žingsnis – atskiras puslapis, o paieškos juosta užsidaro, kai puslapis pasikeičia. Todėl
 #   2 žingsnis atidaro paiešką ir ieško tame pačiame puslapyje (Anos žinutėje „cukr“ randa „cukraus“ ir
 #   „cukrus“), o 3 žingsnis – jau jūsų puslapis kitame skirtuke. Tip'uose žodžio „cukr“ nėra: „Chrome“
@@ -43,7 +48,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - „Android“ telefone „Chrome“ naršyklėje paspauskite tris taškus viršuje, tada **Rasti puslapyje**.
   - „iPhone“ telefone paspauskite mažą ženklą prieš adresą, tada lapą su didinamuoju stiklu.
-  - Kompiuteryje paspauskite „Ctrl“ ir „F“ („Mac“ – „Cmd“ ir „F“).
+  - Kompiuteryje, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite F.
   - Parašykite žodį, geriau tik jo pradžią – rasite visas formas. Rodyklė žemyn nuves prie kito radinio.
 steps:
   - title: Kaip greitai rasti, ko reikia?
@@ -58,7 +63,7 @@ steps:
         why: Akys pavargsta, o žodis gali slėptis bet kur.
         good: false
       - text: Ieškoti žodžio puslapyje
-        why: Tinka. Naršyklė nuves tiesiai prie jo ir paryškins.
+        why: Tinka. Naršyklė nuves tiesiai prie jo ir jį paryškins.
         good: true
   - title: Raskite žodį čia pat
     kind: do
@@ -86,12 +91,12 @@ steps:
     image:
       src: media/shared/findpage/find-open-iphone.svg
       alt: '„iPhone“ telefonas su svetaine. 1 – apačioje, adreso eilutės kairėje, apibrėžtas mažas ženklas. 2 – atsidariusio meniu apačioje kairėje apibrėžtas lapas su didinamuoju stiklu.'
-    tip: Tokio ženklo nėra? Paspauskite tris taškus apačioje dešinėje, tada „Bendrinti“, o sąraše – „Ieškoti puslapyje“.
+    tip: Tokio ženklo nėra? Paspauskite kvadratą su rodykle aukštyn, o sąraše – „Ieškoti puslapyje“. Senesniame „iPhone“ pirma paspauskite tris taškus dešinėje, tada „Bendrinti“.
   - title: Raskite žodį čia pat
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Paspauskite „Ctrl“ ir „F“ (1). Atsidarys paieškos laukelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
+    text: Laikydami nuspaustą Ctrl, paspauskite F (1). Atsidarys paieškos laukelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
     example:
       got:
         from: Ana
@@ -104,7 +109,7 @@ steps:
     kind: do
     only: [mac]
     away: none
-    text: Paspauskite „Cmd“ ir „F“ (1). Atsidarys paieškos laukelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
+    text: Laikydami nuspaustą Cmd, paspauskite F (1). Atsidarys paieškos laukelis (2). Parašykite „cukr“ – naršyklė paryškins ir „cukraus“, ir „cukrus“.
     example:
       got:
         from: Ana
@@ -117,7 +122,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite ilgą puslapį, kurio jums reikia – receptą, tvarkaraštį ar taisykles. Atidarykite paiešką ir parašykite žodį (1). Rodyklė žemyn (2) nuves prie kito radinio.
+    text: Atidarykite ilgą jums reikalingą puslapį – receptą, tvarkaraštį ar taisykles. Atidarykite paiešką ir parašykite žodį (1). Rodyklė žemyn (2) nuves prie kito radinio.
     image:
       src: media/shared/findpage/find-type-android.svg
       alt: '„Android“ telefonas su puslapiu, viršuje – paieškos juosta, du žodžiai tekste paryškinti. 1 – apibrėžtas paieškos laukelis. 2 – apibrėžta rodyklė žemyn.'
@@ -126,19 +131,19 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite ilgą puslapį, kurio jums reikia – receptą, tvarkaraštį ar taisykles. Atidarykite paiešką ir parašykite žodį (1). Rodyklė žemyn (2) nuves prie kito radinio.
+    text: Atidarykite ilgą jums reikalingą puslapį – receptą, tvarkaraštį ar taisykles. Atidarykite paiešką ir parašykite žodį (1). Rodyklė žemyn (2) nuves prie kito radinio.
     image:
       src: media/shared/findpage/find-type-iphone.svg
       alt: '„iPhone“ telefonas su puslapiu, virš klaviatūros – paieškos juosta, du žodžiai tekste paryškinti. 1 – apibrėžtas paieškos laukelis. 2 – apibrėžta rodyklė žemyn.'
-    tip: Niekas neparyškinta? Tokio žodžio puslapyje nėra – patikrinkite raides arba parašykite tik žodžio pradžią.
+    tip: Nieko neparyškinta? Tokio žodžio puslapyje nėra – patikrinkite raides arba parašykite tik žodžio pradžią.
   - title: Dabar – jūsų puslapis
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Naujame skirtuke atidarykite ilgą puslapį, kurio jums reikia – receptą, tvarkaraštį ar taisykles. Atidarykite paiešką ir parašykite žodį. Rodyklė žemyn (1) nuves prie kito radinio, kryželis (2) uždarys paiešką.
+    text: Naujame skirtuke atidarykite ilgą jums reikalingą puslapį – receptą, tvarkaraštį ar taisykles. Atidarykite paiešką ir parašykite žodį. Rodyklė žemyn (1) nuves prie kito radinio, kryželis (2) uždarys paiešką.
     image:
       src: media/shared/findpage/find-next-computer.svg
       alt: 'Naršyklės langas su puslapiu, trys žodžiai tekste paryškinti, viršuje dešinėje – paieškos laukelis su 1/3. 1 – apibrėžta rodyklė žemyn. 2 – apibrėžtas kryželis.'
-    tip: Rodo 0/0? Tokio žodžio puslapyje nėra – patikrinkite raides arba parašykite tik žodžio pradžią. Klavišas „Enter“ irgi nuves prie kito radinio.
+    tip: Rodo 0/0? Tokio žodžio puslapyje nėra – patikrinkite raides arba parašykite tik žodžio pradžią. Klavišas Enter irgi nuves prie kito radinio. „Mac“ naršyklėje „Safari“ rodyklės rodo į kairę ir dešinę, o paiešką uždaro „Done“.
 ---
 Ieškote kelių žodžių? Parašykite retesnį – pavyzdžiui, stotelės pavadinimą, ne žodį „autobusas“.

@@ -1,0 +1,26 @@
+---
+/**
+ * A Lucide icon drawn from the page's sprite (IconSprite.astro, src/lib/icons.ts): the same
+ * `<svg>` as Lucide's own component (size, line width, classes, hidden from screen readers), with a
+ * `<use>` of the page's `<symbol>` inside instead of the drawing; the symbol carries the rest of
+ * Lucide's line (no fill, `currentColor`, round ends), so the icon still takes the text's colour. For the icons a list repeats on
+ * every lesson; the page names them in `<Base icons={...}>`. A one-off icon stays a Lucide component.
+ */
+import { iconClass, iconId } from '../lib/icons';
+
+interface Props {
+  name: string;
+  class?: string;
+  'stroke-width'?: number | string;
+  [attr: `data-${string}`]: string | undefined;
+}
+const { name, class: className, 'stroke-width': strokeWidth = 2, ...rest } = Astro.props;
+---
+<svg
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  stroke-width={strokeWidth}
+  class={iconClass(name, className)}
+  aria-hidden="true"
+  {...rest}><use href={`#${iconId(name)}`} /></svg>

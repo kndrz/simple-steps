@@ -5,7 +5,7 @@ order: 349
 group: device
 reviewed: 2026-12-26
 sensitive: true
-translatedFrom: {lang: lt, source: "3f47f67be70b", practice: "6dd78f2a7aae"}
+translatedFrom: {lang: lt, source: "71f84aedd6fc", practice: "28240219e574"}
 unverified: "Nobody has checked where the Android and iPhone keys are on a real phone"
 title: Let a guest on your Wi-Fi without the password
 summary: A guest asks for your Wi-Fi password? Show a code on your phone. They scan it and they're on.

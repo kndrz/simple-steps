@@ -1,0 +1,33 @@
+# Check yourself for lesson 205 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Late at night in bed, you're reading messages, and the white screen glares. What do you do?
+    image:
+      src: media/shared/dark/dark-glare.svg
+      alt: 'A dark room, the moon outside. The phone screen is white and shines brightly.'
+    answers:
+      - text: I turn on the dark screen.
+        right: true
+        why: The background goes dark, and the letters stay clear.
+      - text: I turn the brightness all the way down.
+        why: The letters get hard to read. A dark screen is better.
+      - text: I keep reading with my eyes half shut.
+        why: No need. A dark screen is easier on the eyes.
+  - question: You turned on the dark screen. What happens to the photos in your gallery?
+    answers:
+      - text: They stay the same.
+        right: true
+        why: The background and menus go dark, and photos don't change.
+      - text: They turn black and white.
+        why: No. The colours of photos don't change.
+      - text: They get darker.
+        why: No. Only the background and menus go dark.
+  - question: Outside in bright sun, the dark screen is hard to see. What do you do?
+    answers:
+      - text: I choose the light screen.
+        right: true
+        why: In bright light, a light screen is clearer.
+      - text: I restart the whole phone.
+        why: No need. Just choose the light screen.
+      - text: I turn the brightness down.
+        why: It gets even harder to see. Choose the light screen.

@@ -14,12 +14,12 @@ import ArrowRight from '@lucide/astro/icons/arrow-right';
 import BookOpen from '@lucide/astro/icons/book-open';
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
 import Check from '@lucide/astro/icons/check';
-import CircleCheck from '@lucide/astro/icons/circle-check';
 import Compass from '@lucide/astro/icons/compass';
 import Info from '@lucide/astro/icons/info';
 import Signpost from '@lucide/astro/icons/signpost';
 import Users from '@lucide/astro/icons/users';
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import GroupIcon from '../../components/GroupIcon.astro';
 import LearnerPictures from '../../components/LearnerPictures.astro';
 import LookBack from '../../components/LookBack.astro';
@@ -71,7 +71,7 @@ const data = jsonForScript(
   }))),
 );
 ---
-<Base lang={lang} title={config.siteName[lang] ?? config.siteName[config.defaultLocale] ?? ''} description={t('home.lead')}>
+<Base lang={lang} title={config.siteName[lang] ?? config.siteName[config.defaultLocale] ?? ''} description={t('home.lead')} icons={['circle-check']}>
   <div class="home" data-home data-lessons-url={lessonsHref}>
     <!-- "Who is learning?" on a shared device: put in place by the script only when it asks, so the
          page always has exactly one h1 (tests/e2e/a11y.spec.ts). An h2 here, the h1 once it is shown
@@ -84,18 +84,6 @@ const data = jsonForScript(
       </section>
     </template>
 
-    {/* Outside the hero: lesson 0's pictures show the hero (capture/lib/fingerprint.ts). */}
-    {
-      featured && (
-        <p class="home-featured" data-home-featured>
-          <a class="featured-link" href={localeHref(lang, 'lessons', featured.slug)} lang={featured.fallback ? featured.lang : undefined}>
-            {featuredIcon && <GroupIcon name={featuredIcon} />}
-            <span>{t('home.featured', { title: fill(featured.data.title, featured.lang, featured.source) })}</span>
-            <ArrowRight class="icon icon-dir" />
-          </a>
-        </p>
-      )
-    }
     <div data-home-hero>
       <p class="home-greeting" data-greeting data-text={t('home.greeting', { name: '{name}' })} hidden>
         <span class="home-greeting-picture" data-learner-picture aria-hidden="true"></span>
@@ -108,8 +96,7 @@ const data = jsonForScript(
           class="button button-giant"
           href={startHref}
           data-start
-          data-continue={t('home.continue')}
-          data-continue-hint={t('home.continueHint', { title: '{title}', n: '{n}', total: '{total}' })}
+          data-continue={t('lessons.continue', { n: '{n}' })}
           data-continue-check={t('home.continueCheck', { title: '{title}' })}
           data-to-check={t('lessons.toCheck')}
           data-next={t('home.nextLesson')}
@@ -131,6 +118,20 @@ const data = jsonForScript(
           )
         }
       </p>
+      {/* Under the giant key's line, never above the title: one start, with a quieter "or straight to" for the
+          visitor who came for that one lesson (walk 2026-12-26: two starts). On a phone the lead follows it, so it
+          stays on the first screen (tests/e2e/fold.spec.ts). */}
+      {
+        featured && (
+          <p class="home-featured" data-home-featured>
+            <a class="featured-link" href={localeHref(lang, 'lessons', featured.slug)} lang={featured.fallback ? featured.lang : undefined}>
+              {featuredIcon && <GroupIcon name={featuredIcon} />}
+              <span>{t('home.featured', { title: fill(featured.data.title, featured.lang, featured.source) })}</span>
+              <ArrowRight class="icon icon-dir" />
+            </a>
+          </p>
+        )
+      }
     </div>
     {/* The quick look back, when one is due: under the giant key, outside the hero (lesson 0's pictures show the hero). */}
     <LookBack lang={lang} from="home" />
@@ -159,7 +160,7 @@ const data = jsonForScript(
                         {fill(l.data.title, l.lang, l.source)}
                       </a>
                       {/* Finished: the same tick and word as on its card in the lists (src/scripts/home.ts). */}
-                      <span class="home-done" data-home-done hidden lang={lang}><CircleCheck class="icon" />{t('lessons.done')}</span>
+                      <span class="home-done" data-home-done hidden lang={lang}><Icon name="circle-check" class="icon" />{t('lessons.done')}</span>
                     </li>
                   ))}
                 </ul>

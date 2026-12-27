@@ -30,7 +30,7 @@ uses: [take-photo]
 platforms: [android, iphone]
 short:
   - QR kodas – juodų langelių kvadratėlis. Jis atidaro svetainę, adreso rašyti nereikia.
-  - Atidarykite programėlę su fotoaparato ženklu („Kamera“ arba „Fotoaparatas“) ir nukreipkite ją į kodą. Fotografuoti nereikia.
+  - Atidarykite programėlę su fotoaparato ženklu („Kamera“ arba „Fotoaparatas“) ir nukreipkite telefoną į kodą. Fotografuoti nereikia.
   - Ekrane atsiras nuoroda su adresu. Perskaitykite jį ir tik tada paspauskite.
   - Kodas ant stovėjimo automato ragina sumokėti? Mokėkite automate arba oficialioje programėlėje.
 steps:
@@ -47,7 +47,7 @@ steps:
     text: |
       Kai atsiras nuoroda, jos dar nespauskite – pirma perskaitykite adresą ir grįžkite čia.
 
-      Atidarykite programėlę su fotoaparato ženklu („Kamera“ arba „Fotoaparatas“). Raskite QR kodą ant pakuotės, kvito ar plakato. Nukreipkite telefoną į jį, kad visas kodas matytųsi ekrane (1). Fotografuoti nereikia.
+      Atidarykite programėlę su fotoaparato ženklu („Kamera“ arba „Fotoaparatas“). Raskite QR kodą ant pakuotės, kvito ar plakato. Nukreipkite telefoną į jį, kad visas kodas tilptų ekrane (1). Fotografuoti nereikia.
     image:
       src: media/shared/qr/qr-point.svg
       marked: [kodą]
@@ -56,11 +56,13 @@ steps:
   - title: Perskaitykite adresą
     kind: do
     away: true
+    sensitive: false
     text: |
-      Vėl nukreipkite kamerą į kodą. Adresas nuorodoje (1) panašus į vietos pavadinimą? Paspauskite nuorodą. Ilgas ar keistas? Nespauskite.
+      Vėl nukreipkite kamerą į kodą. Perskaitykite adresą nuorodoje (1) raidė po raidės. Spauskite, tik jei tai tikrai tos vietos adresas.
     image:
       src: media/shared/qr/qr-link.svg
       alt: 'Telefono kamera rodo QR kodą, po juo – nuoroda su gaublio ženklu ir adresu example.com. Dešinėje nuoroda padidinta ir apibrėžta (1).'
-    warning: 'Sukčiai gali užklijuoti savo kodą ant stovėjimo automato. Puslapis prašo kortelės? Nieko neįveskite: mokėkite automate arba oficialioje programėlėje.'
+    tip: Kodas ant stovėjimo automato? Mokėkite pačiame automate arba oficialioje programėlėje.
+    warning: Sukčiai ant tikrų kodų užklijuoja savus. Puslapyje prašoma kortelės duomenų ar slaptažodžio? Nieko nerašykite.
 ---
 Kitą kartą meniu, bilietą ar instrukciją atidarysite akimirksniu. Tik visada pirma perskaitykite adresą.

@@ -7,11 +7,18 @@
  * zoom key, the first line of the step's words and the Do block's amber key whole above them too.
  * As a learner first sees the step (the come-back card open) and once the card is closed.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { builtPages, config } from './helpers';
 
-const STEPS = ['lessons/00-how-to-use/1/', 'lessons/24-take-photo/2/', 'lessons/06-letter-photo/2/'];
+/** In every language of the site: a longer title or line moves the picture (English lesson 6 step 2 did). */
+const STEPS = [config.defaultLocale, ...config.locales.filter((l) => l !== config.defaultLocale)]
+  .flatMap((l) =>
+    ['lessons/00-how-to-use/1/', 'lessons/24-take-photo/2/', 'lessons/06-letter-photo/android/2/'].map(
+      (p) => `${l === config.defaultLocale ? '' : `${l}/`}${p}`,
+    ),
+  )
+  .filter((p) => existsSync(`dist/${p}index.html`));
 const PHONES = [
   { width: 360, height: 740 },
   { width: 390, height: 844 },
@@ -26,6 +33,10 @@ for (const size of PHONES) {
     page,
   }, info) => {
     test.skip(info.project.name !== 'phone', 'phone sizes');
+    expect(
+      STEPS.filter((p) => p.startsWith('lessons/')),
+      'the steps of the default language',
+    ).toHaveLength(3);
     await page.setViewportSize(size);
     const misses: string[] = [];
     for (const card of ['open', 'closed']) {

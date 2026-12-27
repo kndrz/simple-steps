@@ -24,7 +24,7 @@ group: safe
 reviewed: 2026-12-25
 unverified: "„Android“ „Chrome“ žodžiai – iš „Chromium“ vertimų, jungikliai sąraše – iš apžvalgos; kompiuterio meniu „Blokuoti“ – iš iššokančiųjų langų pagalbos; tikrame ekrane niekas nepatikrino"
 title: Sustabdykite svetainės pranešimus
-summary: Iššoka „virusų“ įspėjimai ir reklamos? Juos siunčia svetainė, kuriai kažkada paspaudėte „Leisti“. Uždrauskite jai siųsti pranešimus.
+summary: Iššoka „virusų“ įspėjimai ir reklamos? Juos siunčia svetainė, kurioje kažkada paspaudėte „Leisti“. Uždrauskite jai siųsti pranešimus.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -33,8 +33,8 @@ skills: {site-notifications: Sustabdyti svetainės pranešimus}
 platforms: [android, windows, mac, chromebook]
 short:
   - Netikrus „virusų“ įspėjimus dažnai siunčia svetainė, kuriai kažkada leidote siųsti pranešimus.
-  - „Android“ telefone „Chrome“ atidarykite „Nustatymai“ › „Svetainės nustatymai“ › „Pranešimai“ ir išjunkite tą svetainę.
-  - Kompiuteryje „Chrome“ atidarykite „Nustatymai“ › „Privatumas ir sauga“ › „Svetainės nustatymai“ › „Pranešimai“ ir prie svetainės pasirinkite „Blokuoti“.
+  - „Android“ telefone naršyklės „Chrome“ nustatymuose paspauskite „Svetainės nustatymai“ › „Pranešimai“ ir prie tos svetainės išjunkite jungiklį.
+  - Kompiuteryje naršyklės „Chrome“ nustatymuose paspauskite „Privatumas ir sauga“ › „Svetainės nustatymai“ › „Pranešimai“ ir prie svetainės pasirinkite „Blokuoti“.
   - Svetainė klausia, ar leisti pranešimus? Nespauskite „Leisti“.
 steps:
   - title: Iš kur tie „virusai“
@@ -43,7 +43,7 @@ steps:
     example:
       got:
         from: Chrome
-        text: '**pigus-prizas.example** · Jūsų telefonas užkrėstas! **Spauskite čia** ir išvalykite.'
+        text: '**pigus-prizas.example** · Jūsų įrenginys užkrėstas! **Spauskite čia** ir išvalykite.'
     tip: Tokio pranešimo nespauskite. Jis veda į reklamą arba apgaulę.
   - title: Atidarykite svetainių nustatymus
     kind: do
@@ -55,17 +55,17 @@ steps:
       alt: 'Du telefonai. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su krumpliaračiu. 3 – kitame ekrane apibrėžta trečioji eilutė.'
       marked: [tris taškus, Nustatymai, Svetainės nustatymai]
       unmarked: {Pranešimai: later}
-    tip: Pranešimą siunčia kita naršyklė, pavyzdžiui, „Samsung Internet“? Jos nustatymuose ieškokite žodžio „Pranešimai“. Naršyklės vardas parašytas pačiame pranešime.
-  - title: Išjunkite svetainę
+    tip: Pranešimą siunčia kita naršyklė, pavyzdžiui, „Samsung Internet“? Jos nustatymuose ieškokite žodžio „Pranešimai“. Naršyklės pavadinimas parašytas pačiame pranešime.
+  - title: Išjunkite svetainės pranešimus
     kind: do
     only: [android]
     away: true
-    text: Sąraše matysite svetaines, kurioms leidote siųsti pranešimus. Prie svetainės, kurios adresas buvo pranešime, išjunkite jungiklį (1). Neprisimenate adreso? Išjunkite visas nepažįstamas.
+    text: Sąraše matysite svetaines, kurioms leidote siųsti pranešimus. Prie svetainės, kurios adresas buvo pranešime, išjunkite jungiklį (1). Neprisimenate adreso? Išjunkite jungiklius prie visų nepažįstamų.
     image:
       src: media/shared/sitenotify/sitenotify-off-android.svg
       alt: 'Telefonas su svetainių sąrašu. 1 – apibrėžtas pirmosios svetainės įjungtas, žalias jungiklis.'
       marked: [jungiklį]
-    tip: Jungiklio nėra? Paspauskite svetainę ir jos puslapyje išjunkite pranešimus. Nenorite, kad svetainės apskritai klaustų? Išjunkite viršutinį jungiklį.
+    tip: Jungiklio nėra? Paspauskite svetainės eilutę ir jos puslapyje išjunkite pranešimus. Nenorite, kad svetainės apskritai klaustų? Išjunkite viršutinį jungiklį.
   - title: Atidarykite svetainių nustatymus
     kind: do
     only: [windows, mac, chromebook]

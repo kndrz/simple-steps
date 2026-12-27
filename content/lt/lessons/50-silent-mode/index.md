@@ -24,8 +24,8 @@ skills: {silent-mode: Nutildyti telefoną}
 platforms: [android, iphone]
 short:
   - „Android“ telefone paspauskite garsumo mygtuką šone, tada varpelį virš garsumo juostos. Pasirinkite vibruojantį telefoną arba perbrauktą varpelį.
-  - „iPhone“ telefone pastumkite jungiklį kairiajame šone, kad matytųsi oranžinė spalva. Naujesniame „iPhone“ palaikykite viršutinį mygtuką kairėje.
-  - Garsą grąžinsite tuo pačiu keliu.
+  - „iPhone“ telefone pastumkite jungiklį kairiajame šone, kad būtų matyti oranžinė spalva. Naujesniame „iPhone“ palaikykite nuspaudę viršutinį mygtuką kairėje.
+  - Garsą grąžinsite tuo pačiu būdu.
 steps:
   - title: Kada to reikia
     kind: read
@@ -44,19 +44,19 @@ steps:
       Garsą grąžinsite taip pat: pasirinkite paprastą varpelį. „Samsung“ telefone spauskite varpelį, kol atsiras reikiamas ženklas.
     image:
       src: media/shared/basics/silent-android.svg
-      alt: 'Du „Android“ telefonai. 1 – apibrėžtas mygtukas dešiniajame šone. 2 – garsumo juostos viršuje apibrėžtas varpelis. 3 – apibrėžti vibruojančio telefono ir perbraukto varpelio ženklai.'
+      alt: 'Du „Android“ telefonai, dalys padidintos. 1 – mygtukas dešiniajame šone. 2 – varpelis garsumo juostos viršuje. 3 – skydelyje vibruojantis telefonas ir perbrauktas varpelis. Visa apibrėžta.'
     tip: Juosta dingo, kol skaitėte? Paspauskite garsumo mygtuką dar kartą.
   - title: Nutildykite
     kind: do
     only: [iphone]
     away: none
     text: |
-      Telefono kairiajame šone yra jungiklis? Pastumkite jį, kad matytųsi oranžinė spalva (1). Naujesniame „iPhone“ jungiklio nėra: palaikykite viršutinį mygtuką kairėje (2).
+      Kairiajame šone yra jungiklis? Pastumkite jį, kad būtų matyti oranžinė spalva (1). Naujesniame „iPhone“ jungiklio nėra: palaikykite nuspaudę viršutinį mygtuką kairėje (2).
 
-      Nutildytas „iPhone“ vibruoja. Garsą grąžinsite taip pat: pastumkite jungiklį atgal arba vėl palaikykite mygtuką.
+      Nutildytas „iPhone“ vibruoja. Garsą grąžinsite taip pat: pastumkite jungiklį atgal arba vėl palaikykite nuspaudę mygtuką.
     image:
       src: media/shared/basics/silent-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – kairiajame šone apibrėžtas jungiklis su oranžine juostele. 2 – kitame telefone kairėje apibrėžtas viršutinis mygtukas. Abiejų ekrane – perbrauktas varpelis.'
-    tip: Ekrane trumpai pasirodys perbrauktas varpelis. Laikant mygtuką įvyksta kas kita? Perbraukite žemyn nuo viršaus dešinėje ir paspauskite varpelį.
+      alt: 'Du „iPhone“ telefonai. 1 – kairiajame šone apibrėžtas jungiklis su oranžine juostele. 2 – kito telefono kairėje apibrėžtas viršutinis mygtukas. Šonai padidinti apačioje, ekrane – perbrauktas varpelis.'
+    tip: Ekrane trumpai pasirodys perbrauktas varpelis. Laikant nuspaustą mygtuką, įvyksta kas kita? Perbraukite žemyn nuo viršutinio dešiniojo kampo ir paspauskite varpelį.
 ---
 Nutildykite telefoną iš anksto, prieš susitikimą ar spektaklį, ne tada, kai jis jau skamba.

@@ -16,10 +16,19 @@ import {
   untrackedTranslations,
 } from '../../scripts/i18n-status';
 import { checkAll, checkContent } from '../../scripts/lessons-check';
-import { lessonIds, readLesson, setFrontMatter, translatableText, wholeHistory } from '../../scripts/lib/lessons';
+import { blobId, lessonIds, readLesson, setFrontMatter, stampOf, translatableText, wholeHistory } from '../../scripts/lib/lessons';
 import { migrateStamps } from '../../scripts/migrations/stamps';
 import { newLesson, nextNumber, SCAFFOLD_STEPS, stepsProblem } from '../../scripts/new-lesson';
-import { direction, nativeName, newLocale, retargetMedia, setMetaString, WORD_FLAGS } from '../../scripts/new-locale';
+import {
+  direction,
+  draftCopy,
+  nativeName,
+  newLocale,
+  retargetMedia,
+  setMetaString,
+  updateLocale,
+  WORD_FLAGS,
+} from '../../scripts/new-locale';
 
 // The lessons and their media (several MB) are copied and committed once; each test gets a local
 // clone of that (git hard-links the objects). Timeouts for a busy machine: tests/config/vitest.config.ts.
@@ -228,6 +237,51 @@ describe('new-locale', () => {
     expect(Object.entries(WORD_FLAGS)).toEqual(
       Object.keys(spanishWords).map((k) => [k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`), k]),
     );
+  });
+
+  it('--update after a pull from upstream: untouched drafts follow their source, a started one stays, a new lesson comes', () => {
+    const spanish = { quotes: '«»', letters: 'aábcdeéfghiíjklmnñoópqrstuúüvwxyz', sameWords: 'sms', ...spanishWords };
+    newLocale('es', 'en', root, spanish);
+    // A Spanish site: Spanish first, English published (the template), Spanish still untranslated drafts.
+    writeFileSync(join(root, 'site.config.yaml'), 'defaultLocale: es\nlocales: [es, en]\n');
+    const other = lessonIds('en', root).find((id) => id !== '04-scams')!;
+    const file = (lang: string, id: string) => join(root, `content/${lang}/lessons/${id}/index.md`);
+    const edit = (path: string, from: RegExp, to: string) => {
+      const text = readFileSync(path, 'utf8');
+      expect(text, path).toMatch(from);
+      writeFileSync(path, text.replace(from, to));
+    };
+    // The translator has started on one lesson (a draft still).
+    edit(file('es', other), /^title: .*$/m, 'title: Empezado');
+    const started = readFileSync(file('es', other), 'utf8');
+    // Upstream, pulled: a step of 04-scams now holds a secret, the other lesson has a new title, a new lesson.
+    edit(file('en', '04-scams'), /^ {4}sensitive: false$/m, '    sensitive: true');
+    edit(file('en', other), /^title: .*$/m, 'title: New upstream title');
+    cpSync(join(root, 'content/en/lessons/04-scams'), join(root, 'content/en/lessons/60-new'), { recursive: true });
+    edit(file('en', '60-new'), /^id: 04-scams$/m, 'id: 60-new');
+    edit(join(root, 'locales/en.json'), /^\{\n/, '{\n  "zzUpstream": "A new word",\n');
+
+    // Before the update: the stale draft's difference is its own (a warning), never an error on the published English lesson.
+    const structure = (lang: string, id: string) =>
+      (checkAll(root, { lang, lesson: id })[0]?.issues ?? []).filter((i) => i.rule === 'structure' && /sensitive|secret/.test(i.message));
+    expect(structure('en', '04-scams')).toEqual([]);
+    expect(structure('es', '04-scams').map((i) => i.level)).toEqual(['warning']);
+
+    const u = updateLocale('es', 'en', root);
+    expect(u.added).toEqual(['60-new']);
+    expect(u.refreshed).toContain('04-scams');
+    expect(u.refreshed).not.toContain(other);
+    expect(u.kept).toEqual([other]);
+    expect(u.keys).toEqual({ missing: ['zzUpstream'], extra: [] });
+    // Made again from the source as it is now, as new-locale makes it; the started one as the translator left it.
+    const en = readFileSync(file('en', '04-scams'), 'utf8');
+    expect(readFileSync(file('es', '04-scams'), 'utf8')).toBe(draftCopy(en, stampOf('en', '04-scams', root), 'en', 'es'));
+    expect(structure('es', '04-scams')).toEqual([]);
+    expect(readFileSync(file('es', other), 'utf8')).toBe(started);
+    expect(readLesson('es', '60-new', root).data).toMatchObject({ status: 'draft', translatedFrom: { lang: 'en' } });
+    // Run again: nothing left to do.
+    expect(updateLocale('es', 'en', root)).toMatchObject({ added: [], refreshed: [], kept: [other] });
+    expect(() => updateLocale('pt', 'en', root)).toThrow(/new-locale -- pt --from en makes the language first/);
   });
 
   it("a copy names the source's text as it is (committed or not), never the source's own stamp", () => {
@@ -648,6 +702,25 @@ describe('lessons:check: levels, tracks and skills', () => {
   });
 });
 
+describe('blobId (the stamps of translations)', () => {
+  it('names a file as git does: its bytes, a Windows checkout as the committed text, a sha256 repository its own way', () => {
+    const says = (path: string, cwd = root) => execFileSync('git', ['hash-object', '--', path], { cwd, encoding: 'utf8' }).trim();
+    writeFileSync(join(root, 'a.md'), 'Ąžuolas – „čia“\n');
+    writeFileSync(join(root, 'empty.md'), '');
+    for (const f of ['a.md', 'empty.md', 'locales/en.json', 'public/media/placeholder.svg']) expect(blobId(f, root), f).toBe(says(f));
+    expect(blobId('nowhere.md', root)).toBeUndefined();
+    const committed = blobId('a.md', root);
+    git('config', 'core.autocrlf', 'true');
+    writeFileSync(join(root, 'a.md'), 'Ąžuolas – „čia“\r\n');
+    expect(blobId('a.md', root)).toBe(committed);
+    const other = join(root, 'other');
+    gitIn(root, 'init', '-q', '--object-format=sha256', other);
+    writeFileSync(join(other, 'a.md'), 'a\n');
+    expect(blobId('a.md', other)).toMatch(/^[0-9a-f]{64}$/);
+    expect(blobId('a.md', other)).toBe(says('a.md', other));
+  });
+});
+
 describe('front matter helpers', () => {
   it('setFrontMatter keeps everything else and places new fields', () => {
     const text = '---\nid: 01-a # keep me\nstatus: published\ntitle: A\n---\nBody\n';
@@ -850,9 +923,11 @@ describe('migrate step-kinds', () => {
     expect(own.recipe).toBeUndefined();
     expect(migrateStepKinds(root).changed).toEqual([]);
     // A branch that has the kinds already only gets the recipe.
-    writeFileSync(file('en', '13-what-is-ai'), (now.get('13-what-is-ai') ?? '').replace('recipe: understand\n', ''));
-    expect(migrateStepKinds(root)).toEqual({ changed: ['en/13-what-is-ai'], guessed: [] });
-    expect(readFileSync(file('en', '13-what-is-ai'), 'utf8')).toBe(now.get('13-what-is-ai'));
+    const sample = ids[0] ?? '';
+    expect(sample).not.toBe('');
+    writeFileSync(file('en', sample), (now.get(sample) ?? '').replace(/^recipe: .*\n/m, ''));
+    expect(migrateStepKinds(root)).toEqual({ changed: [`en/${sample}`], guessed: [] });
+    expect(readFileSync(file('en', sample), 'utf8')).toBe(now.get(sample));
   });
 
   it('a lesson from before says how to upgrade it', () => {

@@ -12,9 +12,9 @@ check:
       - text: Sumokėti už elektrą banko svetainėje.
         why: Banko puslapiuose agentui ne vieta. Mokate patys.
       - text: Užsakyti naują telefoną ir sumokėti jūsų banko kortele.
-        why: Kortelės numerį įvedate ir sumokate patys.
+        why: Kortelės numerį įrašote ir sumokate patys.
       - text: Atsakyti už jus į visus naujus el. laiškus.
-        why: Kiekvieną žinutę perskaitykite patys, prieš ją išsiųsdami.
+        why: Kiekvieną žinutę perskaitykite patys, kol ji dar neišsiųsta.
   - question: 'Agentas klausia: „Ar siųsti šią formą?“ Galite rinktis „visada“ arba „tik šį kartą“. Ką darote?'
     image:
       src: media/shared/ai-basics/agent-allow.svg
@@ -22,20 +22,20 @@ check:
     answers:
       - text: Perskaitau visą klausimą ir renkuosi „tik šį kartą“.
         right: true
-        why: Kitą kartą jis vėl paklaus, ir kiekvienas žingsnis liks jūsų sprendimas.
+        why: Kitą kartą jis vėl paklaus, ir dėl kiekvieno žingsnio spręsite jūs.
       - text: Renkuosi „visada“, kad daugiau neklaustų.
         why: Tada jis veiks jūsų neklausęs. Rinkitės „tik šį kartą“.
       - text: Greitai spaudžiu „taip“, kad agentas dirbtų toliau.
         why: Pirma perskaitykite visą klausimą. Tik tada atsakykite taip arba ne.
-  - question: Agentas atidarė puslapį, kurio neprašėte. Ką darysite?
+  - question: Agentas atidarė puslapį, kurio neprašėte atidaryti. Ką darysite?
     image:
       src: media/shared/ai-basics/agent-trick.svg
       alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento žymeklį. Šalia – įspėjamasis trikampis.
     answers:
-      - text: Spaudžiu stabdymo kvadratėlį, tada tikrinu, ką agentas padarė.
+      - text: Spaudžiu sustabdymo mygtuką su kvadratu, tada tikrinu, ką agentas padarė.
         right: true
         why: Kas jau padaryta, liks. Todėl pirma sustabdykite, tada žiūrėkite.
-      - text: Leidžiu baigti. Jis žino kelią.
-        why: Tinklalapis gali agentą apgauti. Kai kas nors atrodo keistai, sustabdykite.
+      - text: Leidžiu baigti. Jis žino, ką daro.
+        why: Tinklalapis gali agentą apgauti. Jei kas nors atrodo keistai, sustabdykite jį.
       - text: Leidžiu baigti, o paskui atšaukiu, ką jis padarė.
-        why: Pirkinį ar išsiųstą formą atšaukti gali būti nelengva. Spauskite kvadratėlį dabar.
+        why: Pirkinį ar išsiųstą formą atšaukti gali būti nelengva. Paspauskite kvadratą dabar.

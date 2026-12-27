@@ -4,7 +4,7 @@ status: published
 order: 381
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "435b3ecb137d", practice: "63598f2787e4"}
+translatedFrom: {lang: lt, source: "df4dce3d02fa", practice: "ed32df309fec"}
 title: A page says your computer has a virus? Close it
 summary: A red screen, a siren and a phone number are a scam. Don't call; just close the browser.
 minutes: 3

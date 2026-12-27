@@ -10,15 +10,15 @@ check:
         why: Negrįš, kol lėktuvo režimas įjungtas. Paspauskite mygtuką su lėktuvu.
       - text: Išjungiu lėktuvo režimą.
         right: true
-        why: Taip. Kol jis įjungtas, skambučiai neateina.
+        why: Taip. Kol jis įjungtas, skambučiai jūsų nepasiekia.
       - text: Nešu telefoną į taisyklą – sugedo ryšys.
         why: Telefonas nesugedęs, tik įjungtas lėktuvo režimas. Išjunkite jį.
-  - question: Skrendate, lėktuvo režimas įjungtas. Įgula sako, kad galima jungtis prie lėktuvo „Wi-Fi“. Ką darote?
+  - question: Skrendate, lėktuvo režimas įjungtas. Įgula sako, kad galima prisijungti prie lėktuvo „Wi-Fi“. Ką darote?
     answers:
       - text: Išjungiu lėktuvo režimą – kitaip „Wi-Fi“ neveiks.
-        why: Nereikia. „Wi-Fi“ galima įjungti ir lėktuvo režimu.
+        why: Nereikia. „Wi-Fi“ galima įjungti ir neišjungus lėktuvo režimo.
       - text: Nieko – lėktuve internetas neveikia.
-        why: Veikia, jei lėktuve yra „Wi-Fi“. Jį galima įjungti ir lėktuvo režimu.
+        why: Veikia, jei lėktuve yra „Wi-Fi“. Jį galima įjungti ir neišjungus lėktuvo režimo.
       - text: Palieku lėktuvo režimą ir įjungiu „Wi-Fi“.
         right: true
         why: Taip. Mobilusis ryšys liks išjungtas, o internetas veiks per lėktuvo „Wi-Fi“.
@@ -28,6 +28,6 @@ check:
         right: true
         why: Taip. Telefonas iš naujo prisijungs prie tinklo – dažnai to užtenka.
       - text: Ištrinu naršyklę.
-        why: Neveikia ir kitos programėlės, vadinasi, kalta ne naršyklė. Pirmiausia prisijunkite iš naujo.
-      - text: Skambinu operatoriui ir prašau brangesnio plano su daugiau interneto.
+        why: Neveikia ir kitos programėlės, vadinasi, kalta ne naršyklė. Pirmiausia iš naujo prisijunkite prie tinklo.
+      - text: Skambinu operatoriui ir prašau brangesnio plano, kuriame daugiau interneto.
         why: Per anksti. Pirmiausia pabandykite greitą būdą – jis dažnai padeda.

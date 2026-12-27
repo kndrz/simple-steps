@@ -785,9 +785,16 @@
 .player.check-player {
   max-width: var(--page);
 }
-.check-player > :is(.player-head, .player-nav) {
+.check-player > .player-head {
   width: 100%;
   max-width: var(--measure);
+}
+/* Back / Finish keep the reading width, their bar the page's (PR 292 re-walk, 1366 × 768): narrower,
+   a question beside a picture ran on beside it, its words cut by the bar's end; now what the bar
+   covers is under it all the way across, and check-fit.ts moves a cut question whole under it. */
+.check-player > .player-nav {
+  width: 100%;
+  padding-inline-end: max(0px, 100% - var(--measure));
 }
 .check-player > .player-say {
   padding-bottom: var(--s-4);
@@ -1306,4 +1313,25 @@
   padding: 0.5rem;
   color: var(--ink-soft);
   font-size: 0.85em;
+}
+
+/* Windows high contrast drops backgrounds and shadows: the hint and a switch's state get lines and
+   system colours of their own. */
+@media (forced-colors: active) {
+  .try-part.is-hinted,
+  .try-field.is-typing.is-hinted {
+    outline: 0.3rem dashed Highlight;
+    outline-offset: 0.2rem;
+  }
+  .try-switch span {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+  [data-switch='true'] .try-switch {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  [data-switch='true'] .try-switch span {
+    background: HighlightText;
+  }
 }

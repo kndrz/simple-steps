@@ -56,7 +56,6 @@ describe('the key', () => {
 
   it('only a real website, written whole; a label is an address, never words', () => {
     expect(openProblems('https://chatgpt.com')).toEqual([]);
-    expect(openProblems({ url: 'https://accounts.google.com/signup?hl=lt', label: 'gmail.com' })).toEqual([]);
     for (const bad of [
       'chatgpt.com',
       'http://chatgpt.com',
@@ -69,6 +68,26 @@ describe('the key', () => {
     }
     expect(openProblems({ url: 'https://gmail.com', label: 'Gmail' })).not.toEqual([]);
     expect(() => lesson({ open: 'gmail.com' })).toThrow(/https:\/\//);
+  });
+
+  it('the key never says one site and opens another', () => {
+    for (const [url, label] of [
+      ['https://lt.wikipedia.org/wiki/Sriuba', 'wikipedia.org'],
+      ['https://www.google.com', 'google.com'],
+      ['https://google.com', 'www.google.com'],
+      ['https://passwords.google.com/checkup/start', 'passwords.google.com'],
+    ] as const) {
+      expect(openProblems({ url, label }), label).toEqual([]);
+    }
+    for (const [url, label] of [
+      ['https://evil.example/login', 'chatgpt.com'],
+      ['https://chatgpt.com.evil.example', 'chatgpt.com'],
+      ['https://mychatgpt.com', 'chatgpt.com'],
+      ['https://accounts.google.com/signup', 'gmail.com'],
+      ['https://wikipedia.org', 'lt.wikipedia.org'],
+    ] as const) {
+      expect(openProblems({ url, label }), url).toEqual([expect.stringContaining(`would say ${label} but open`)]);
+    }
   });
 
   it("the site's name for the steps in its tab: name:, else the address on the key", () => {

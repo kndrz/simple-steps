@@ -11,8 +11,7 @@
  *
  * Every group that builds up carries `dg-in` and its turn (`dg-t1` … `dg-t9`): reading order.
  */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { type IconNode, lucideIcon } from './icons';
 import type { DiagramPart, DiagramSide, Explain } from './schema';
 
 // ------------------------------------------------------------------------------------- colours
@@ -58,32 +57,16 @@ const n = (v: number) => String(Math.round(v * 10) / 10);
 
 // --------------------------------------------------------------------------------------- icons
 
-type IconNode = [string, Record<string, string>][];
-const iconCache = new Map<string, IconNode>();
-
 /**
  * A Lucide icon's shapes, read from the installed @lucide/astro (the same pinned version the
- * site's keys use). Only the plain shapes Lucide draws with are let through.
+ * site's keys use; src/lib/icons.ts). Only the plain shapes Lucide draws with are let through.
  */
 export function iconNode(name: string): IconNode {
-  const cached = iconCache.get(name);
-  if (cached) return cached;
-  if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`diagram: "${name}" is not an icon name`);
-  const file = join(process.cwd(), 'node_modules', '@lucide', 'astro', 'src', 'icons', `${name}.ts`);
-  const source = readFileSync(file, 'utf8');
-  const data = source.match(/const iconData: LucideIconData = (\{.*\});/)?.[1];
-  if (!data) throw new Error(`diagram: cannot read the shapes of the icon "${name}" (${file})`);
-  const node = (JSON.parse(data) as { node: IconNode }).node;
-  for (const [tag, attrs] of node) {
-    if (!['path', 'circle', 'rect', 'line', 'ellipse', 'polyline', 'polygon'].includes(tag)) {
-      throw new Error(`diagram: the icon "${name}" has a <${tag}>`);
-    }
-    for (const [k, v] of Object.entries(attrs)) {
-      if (!/^[a-z][a-z0-9-]*$/.test(k) || /[<>"&]/.test(v)) throw new Error(`diagram: the icon "${name}" has an unexpected attribute ${k}`);
-    }
+  try {
+    return lucideIcon(name).node;
+  } catch (e) {
+    throw new Error(`diagram: ${(e as Error).message}`);
   }
-  iconCache.set(name, node);
-  return node;
 }
 
 /** A Lucide icon centred on (cx, cy), `size` wide, its line as thick as the drawing's ink line. */

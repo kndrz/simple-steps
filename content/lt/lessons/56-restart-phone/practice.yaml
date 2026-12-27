@@ -8,10 +8,10 @@ check:
         why: Per anksti. Pirma paleiskite iš naujo, dažniausiai to užtenka.
       - text: Paleidžiu telefoną iš naujo.
         right: true
-        why: Tai paprasčiausias ir dažniausiai veikiantis būdas.
+        why: Tai paprasčiausias būdas, ir dažniausiai jis padeda.
       - text: Ištrinu visas nuotraukas.
         why: Nereikia. Pirma paleiskite iš naujo – nuotraukos lieka.
-  - question: Ką praras telefonas, kai jį paleisite iš naujo?
+  - question: Ką prarasite, kai telefoną paleisite iš naujo?
     answers:
       - text: Nuotraukas ir žinutes.
         why: Ne. Jos lieka telefone.
@@ -24,8 +24,8 @@ check:
     answers:
       - text: Telefonas sugedo.
         why: Ne. Po paleidimo jis visada pirmą kartą prašo kodo.
-      - text: Po paleidimo pirmą kartą reikia įvesti kodą.
+      - text: Po paleidimo pirmą kartą reikia įrašyti kodą.
         right: true
-        why: Įveskite kodą, ir veidas vėl veiks.
+        why: Įrašykite kodą – kitą kartą telefonas atsirakins veidu.
       - text: Reikia paleisti iš naujo dar kartą.
-        why: Nereikia. Užtenka įvesti kodą.
+        why: Nereikia. Užtenka įrašyti kodą.

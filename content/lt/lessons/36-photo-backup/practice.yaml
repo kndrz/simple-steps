@@ -2,11 +2,11 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys įjungia atsarginę kopiją savo telefone (2–4 žingsniai).
 check:
-  - question: Telefonas įkrito į ežerą. Atsarginė kopija buvo įjungta. Kas su nuotraukomis?
+  - question: Telefonas įkrito į ežerą. Atsarginė kopija buvo įjungta. Kas nutiko nuotraukoms?
     answers:
       - text: Jos dingo kartu su telefonu ir jo atmintimi.
         why: Nedingo. Kopijos buvo jūsų paskyroje, ne tik telefone.
-      - text: Prisijungiu prie tos pačios paskyros naujame telefone.
+      - text: Jos liko paskyroje – prisijungsiu prie jos naujame telefone.
         right: true
         why: Būtent tam kopija ir yra. Nuotraukos atsiranda pačios.
       - text: Jos liko SIM kortelėje.
@@ -14,18 +14,18 @@ check:
   - question: Atsarginė kopija įjungta. Telefone ištrinate nuotrauką. Kas nutinka?
     answers:
       - text: Ji lieka atsarginėje kopijoje visam laikui.
-        why: Ne. Kopija rodo tą patį, ką telefonas, todėl ištrinta dingsta ir iš jos.
+        why: Ne. Kopija rodo tą patį, ką telefonas, todėl ištrinta nuotrauka dingsta ir iš jos.
       - text: Dingsta ir iš kopijos, bet 30 dienų ją galima susigrąžinti.
         right: true
-        why: Taip. Per klaidą ištrintą nuotrauką galima grąžinti per 30 dienų.
+        why: Taip. Per klaidą ištrintą nuotrauką galima susigrąžinti per 30 dienų.
       - text: Telefonas neleis jos ištrinti, kol kuriama kopija.
         why: Leis. Todėl ištrinkite tik tai, ko tikrai nereikia.
   - question: Ką tik įjungėte atsarginę kopiją, o telefone 3000 nuotraukų. Ką darote toliau?
     answers:
       - text: Kiekvieną nuotrauką nusiunčiu sau el. paštu.
-        why: Nereikia. Kopija visas nuotraukas įkels pati.
+        why: Nereikia. Telefonas visas nuotraukas įkels pats.
       - text: Kasdien kopiją įjungiu iš naujo.
         why: Nereikia. Įjungta kopija veikia pati, kol jos neišjungiate.
-      - text: Palieku prie „Wi-Fi“ ir kroviklio, vėliau patikrinu.
+      - text: Palieku telefoną prie „Wi-Fi“ ir įkroviklio, vėliau patikrinu.
         right: true
-        why: Pirmą kartą kopijos keliasi kelias valandas. Paskui naujos nuotraukos keliasi pačios.
+        why: Pirmą kartą nuotraukos įkeliamos kelias valandas. Paskui naujos įkeliamos savaime.

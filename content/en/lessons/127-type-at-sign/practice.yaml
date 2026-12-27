@@ -19,7 +19,7 @@ check:
         why: No. The keyboard types in your language; hold the right Alt too.
       - text: The computer needs new updates.
         why: No need. It's just your language's keyboard.
-  - question: You need the # sign, printed at the top of the 3 key. How do you type it?
+  - question: 'You need the # sign, printed at the top of the 3 key. How do you type it?'
     answers:
       - text: I hold Shift and press 3.
         right: true

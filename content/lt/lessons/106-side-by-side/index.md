@@ -19,7 +19,7 @@ order: 346
 group: device
 reviewed: 2026-12-26
 unverified: "„Mac“ meniu paveikslėlių ir „Chromebook“ klavišų niekas nepatikrino tikrame kompiuteryje"
-title: Padėkite du langus greta kompiuteryje
+title: Kompiuteryje padėkite du langus greta
 summary: Kopijuojate iš vieno lango į kitą? Padėkite juos greta – matysite abu iš karto.
 minutes: 3
 recipe: how-to
@@ -29,10 +29,10 @@ uses: [copy-paste]
 skills: {side-by-side: Padėti du langus greta}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – kartu paspauskite „Windows“ klavišą ir rodyklę kairėn. Dešinėje spustelėkite kitą langą.
+  - „Windows“ – laikydami nuspaustą „Windows“ klavišą, paspauskite rodyklę kairėn. Dešinėje spustelėkite kitą langą.
   - „Mac“ – užveskite pelę ant žalio mygtuko lango viršuje ir pasirinkite kairę pusę.
-  - „Chromebook“ – kartu paspauskite „Alt“ ir „[“, kitam langui – „Alt“ ir „]“.
-  - Abu langai matysis greta, ir kopijuoti bus lengviau.
+  - „Chromebook“ – laikydami nuspaustą Alt, paspauskite „[“, kitam langui – „]“.
+  - Abu langus matysite greta, ir kopijuoti bus patogiau.
 steps:
   - title: Kaip kopijuoti iš vieno lango į kitą?
     kind: read
@@ -40,7 +40,7 @@ steps:
       Reikia perrašyti adresą iš laiško į parduotuvės formą.
     compare:
       - text: Šokinėti tarp langų
-        why: Lengva pasimesti, kuris langas kuris.
+        why: Lengva susipainioti, kuris langas kuris.
         good: false
       - text: Užsirašyti ant popieriaus
         why: Ilgai, ir lengva suklysti.
@@ -52,35 +52,35 @@ steps:
     kind: do
     only: [windows]
     away: none
-    text: Kartu paspauskite „Windows“ klavišą ir rodyklę kairėn (1). Šis langas užims kairę ekrano pusę. Dešinėje spustelėkite kitą langą (2).
+    text: Laikydami nuspaustą „Windows“ klavišą, paspauskite rodyklę kairėn (1). Šis langas užims kairę ekrano pusę. Dešinėje spustelėkite kitą langą (2).
     image:
       src: media/shared/sidebyside/sbs-windows.svg
       alt: 'Klaviatūra ir ekranas. 1 – apibrėžti du klavišai: su keturių kvadratėlių ženklu ir su rodykle kairėn. 2 – dešinėje ekrano pusėje apibrėžtas vienas iš mažų langų paveikslėlių.'
-    tip: Dešinėje tuščia? Atidarykite kitą programą ir kartu paspauskite „Windows“ klavišą ir rodyklę dešinėn.
+    tip: Dešinėje tuščia? Atidarykite kitą programą ir, laikydami nuspaustą „Windows“ klavišą, paspauskite rodyklę dešinėn.
   - title: Padėkite šį langą kairėje
     kind: do
     only: [mac]
     away: none
-    text: Užveskite pelę ant žalio mygtuko šio lango viršuje kairėje (1). Atsiradusiame meniu spustelėkite paveikslėlį su užpildyta kaire puse (2). Kitą langą padėkite dešinėje taip pat – jo meniu spustelėkite paveikslėlį su užpildyta dešine puse.
+    text: Užveskite pelę ant žalio mygtuko šio lango viršuje kairėje (1). Atsiradusiame meniu spustelėkite paveikslėlį su užpildyta kaire puse (2). Kitą langą lygiai taip padėkite dešinėje – jo meniu spustelėkite paveikslėlį su užpildyta dešine puse.
     image:
       src: media/shared/sidebyside/sbs-mac.svg
       alt: 'Langas su meniu. 1 – viršuje kairėje apibrėžtas žalias mygtukas. 2 – meniu apibrėžtas paveikslėlis su užpildyta kaire puse.'
-    tip: Meniu – žodžiai, ne paveikslėliai? Pasirinkite eilutę apie kairę ekrano pusę, tada dešinėje spustelėkite kitą langą.
+    tip: Meniu matote žodžius, o ne paveikslėlius? Pasirinkite eilutę apie kairę ekrano pusę, tada dešinėje spustelėkite kitą langą.
   - title: Padėkite šį langą kairėje
     kind: do
     only: [chromebook]
     away: none
-    text: Kartu paspauskite „Alt“ ir „[“ (1). Šis langas užims kairę ekrano pusę. Tada atidarykite kitą langą ir kartu paspauskite „Alt“ ir „]“ (2).
+    text: Laikydami nuspaustą Alt, paspauskite „[“ (1). Šis langas užims kairę ekrano pusę. Tada atidarykite kitą langą ir, laikydami nuspaustą Alt, paspauskite „]“ (2).
     image:
       src: media/shared/sidebyside/sbs-chromebook.svg
-      alt: 'Klaviatūra ir ekranas su dviem langais greta. 1 – apibrėžti du klavišai: „Alt“ apačioje kairėje ir su kairiuoju laužtiniu skliaustu. 2 – apibrėžtas klavišas su dešiniuoju laužtiniu skliaustu.'
-    tip: Neveikia? Laikykite nuspaudę „Alt“ ir tik tada paspauskite skliaustą.
+      alt: 'Klaviatūra ir ekranas su dviem langais greta. 1 – apibrėžti du klavišai: Alt apačioje kairėje ir su kairiuoju laužtiniu skliaustu. 2 – apibrėžtas klavišas su dešiniuoju laužtiniu skliaustu.'
+    tip: Neveikia? Neatleiskite Alt, kol nepaspausite skliausto.
   - title: Dabar – jūsų darbas
     kind: do
     away: true
-    text: Padėkite greta laišką (1) ir langą, į kurį rašysite (2). Nukopijuokite tekstą iš kairės ir įklijuokite dešinėje.
+    text: Padėkite greta laišką (1) ir langą, kuriame rašysite (2). Nukopijuokite tekstą kairiajame lange ir įklijuokite dešiniajame.
     image:
       src: media/shared/sidebyside/sbs-two.svg
       alt: 'Ekranas su dviem langais greta. 1 – apibrėžtas kairysis langas. 2 – apibrėžtas dešinysis langas, rodyklė rodo iš kairės į dešinę.'
 ---
-Langą grąžinsite į įprastą dydį, kai patempsite jį už viršutinės juostos į ekrano vidurį.
+Įprastą dydį langui grąžinsite patempę jį už viršutinės juostos į ekrano vidurį.

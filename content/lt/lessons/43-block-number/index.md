@@ -37,7 +37,7 @@ short:
 steps:
   - title: Kada to reikia
     kind: read
-    text: Tas pats nepažįstamas numeris skambina vėl ir vėl, siūlo laimėjimus ar „investicijas“? Užblokuokite jį.
+    text: Vis skambina iš to paties nepažįstamo numerio, siūlo laimėjimus ar „investicijas“? Užblokuokite jį.
     example:
       call:
         - them: Sveiki, jūs laimėjote kelionę! Tik pasakykite kortelės numerį, kad patvirtintume.
@@ -61,13 +61,13 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite ⓘ šalia to numerio (1). Nėra ⓘ? Paspauskite patį numerį, ne mėlyną ragelį. Slinkite žemyn ir paspauskite raudoną užrašą **Blokuoti adresatą** (2).
+      Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite ⓘ šalia to numerio (1). Slinkite žemyn ir paspauskite raudoną užrašą **Blokuoti adresatą** (2).
     image:
       src: media/shared/basics/block-find-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – skambučių sąraše apibrėžtas raidės i ženklas apskritime šalia viršutinio numerio. 2 – atsidariusio puslapio apačioje apibrėžta raudona eilutė.'
       marked: [Blokuoti adresatą]
       unmarked: {Telefonas: earlier}
-    tip: Raudonos eilutės nematote? Slinkite puslapį žemyn.
+    tip: Nėra ⓘ? Paspauskite patį numerį, ne mėlyną ragelį. Raudonos eilutės nematote? Paslinkite puslapį žemyn.
   - title: Patvirtinkite
     kind: do
     only: [android]
@@ -78,7 +78,7 @@ steps:
       Užblokavote ne tą numerį? Toje pačioje vietoje dabar galėsite jį atblokuoti.
     image:
       src: media/shared/basics/block-confirm-android.svg
-      alt: 'Du „Android“ telefonai. 1 – lange su perbrauktu apskritimu apibrėžtas dešinysis mygtukas apačioje. Paskui skambučių sąraše prie viršutinio numerio – raudonas perbrauktas apskritimas.'
+      alt: 'Du „Android“ telefonai. 1 – lange su perbrauktu apskritimu apatiniai mygtukai padidinti šalia, apibrėžtas dešinysis. Paskui skambučių sąraše prie viršutinio numerio – raudonas perbrauktas apskritimas.'
       marked: [Blokuoti]
   - title: Patvirtinkite
     kind: do
@@ -87,10 +87,10 @@ steps:
     text: |
       Telefonas paklaus dar kartą. Paspauskite raudoną užrašą **Blokuoti adresatą** (1). Apačioje raudona eilutė taps mėlyna ir siūlys atblokuoti.
 
-      Užblokavote ne tą numerį? Paspauskite tą mėlyną eilutę – ji atblokuoja.
+      Užblokavote ne tą numerį? Paspauskite tą mėlyną eilutę – numeris bus atblokuotas.
     image:
       src: media/shared/basics/block-confirm-iphone.svg
-      alt: 'Du „iPhone“ telefonai. 1 – apačioje iškilusiame lange apibrėžta raudona eilutė. Paskui puslapio apačioje ta eilutė – mėlyna.'
+      alt: 'Du „iPhone“ telefonai. 1 – apačioje iškilęs langas padidintas viršuje, jame apibrėžta raudona eilutė. Paskui puslapio apačioje ta eilutė – mėlyna.'
       marked: [Blokuoti adresatą]
 ---
-Sukčiai kartais skambina iš kito numerio. Tada padėkite ragelį ir užblokuokite tą numerį taip pat.
+Sukčiai kartais skambina iš kito numerio. Tada padėkite ragelį ir tą numerį užblokuokite lygiai taip.

@@ -5,11 +5,11 @@
 import { CardCodeCache } from './card-cache';
 import { LocalProgressStore, progressKey } from './local';
 import { MyDeviceStore } from './my-device';
-import { syncPayload } from './merge';
+import { fromAccount, syncPayload } from './merge';
 import { PocketBaseSync } from './pocketbase';
 import { SessionStore } from './session';
 import { factsById, isFinished } from './state';
-import type { ProgressData, ProgressStore, ProgressSyncAdapter } from './types';
+import type { LessonProgress, ProgressData, ProgressStore, ProgressSyncAdapter } from './types';
 
 export type { ProgressData, ProgressStore, ProgressSyncAdapter } from './types';
 export { SyncError } from './types';
@@ -30,13 +30,13 @@ export function clientSettings(): ClientSettings {
   return JSON.parse(el?.textContent || '{}') as ClientSettings;
 }
 
+/**
+ * The browser's storage, or null when it is switched off for this site (asking for it throws). A full
+ * one is not null: what was saved before is read from it, only a write fails, which each store minds.
+ */
 function safeStorage(kind: 'localStorage' | 'sessionStorage'): Storage | null {
   try {
-    const s = window[kind];
-    const probe = '__probe__';
-    s.setItem(probe, probe);
-    s.removeItem(probe);
-    return s;
+    return window[kind];
   } catch {
     return null;
   }
@@ -69,7 +69,8 @@ if (typeof window !== 'undefined') {
   // The learner acts on the page: a tab that loaded again by itself records from now on, for its
   // own learner (local.ts › adopt; before it, the visit of a step and the end of a lesson are not
   // written; a learner picked in another tab never takes over this one, local.ts › learnerOf).
-  for (const type of ['pointerdown', 'keydown'] as const)
+  // A screen reader may press with a click alone.
+  for (const type of ['pointerdown', 'keydown', 'click'] as const)
     window.addEventListener(type, () => store?.adopt(), { capture: true, passive: true });
 }
 
@@ -172,9 +173,13 @@ export async function syncNow(): Promise<ProgressData | null> {
   // Ticks and finished lessons only (finished by the one rule, state.ts): the steps only seen and
   // the end of a lesson with a task skipped stay on this device.
   const facts = factsById(clientSettings().lessons);
-  const server = await sync.push(syncPayload(store.get(profileId), (id, lesson) => isFinished(facts, id, lesson)));
+  const finished = (id: string, lesson: LessonProgress) => isFinished(facts, id, lesson);
+  const server = await sync.push(syncPayload(store.get(profileId), finished));
   // Added to what is stored now (another tab may have changed it while the request ran).
-  store.mergeIn(server, profileId);
+  store.mergeIn(
+    fromAccount(server, finished, (id) => facts.get(id)?.ticks ?? []),
+    profileId,
+  );
   return store.get(profileId);
 }
 

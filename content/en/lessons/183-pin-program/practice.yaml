@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 183 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner does it on the real computer.
+check:
+  - question: You pinned the browser to the bar at the bottom and closed its window. What is left in the bar?
+    answers:
+      - text: Nothing. You'll have to search again.
+        why: No, a pinned icon stays after the program closes.
+      - text: The browser's icon.
+        right: true
+        why: Yes. Click it, and the browser opens again.
+      - text: All the pages you had open.
+        why: No, only the program's icon stays, not its pages.
+  - question: The bar at the bottom has too many icons, and you don't use some of them. What do you do?
+    answers:
+      - text: Delete those programs from the computer.
+        why: No need. An unpinned program stays on the computer and only leaves the bar.
+      - text: Nothing. The bar can't be changed.
+        why: It can. Unpin an icon you don't need from the same menu.
+      - text: Unpin the ones you don't use.
+        right: true
+        why: Yes. Right-click, then unpin (on a Mac, drag it out of the bar).
+  - question: Yesterday you closed the calculator, and today you can't find it. What do you do?
+    answers:
+      - text: Find it in search and pin it.
+        right: true
+        why: Yes. The program didn't go anywhere, and once pinned, it's always at hand.
+      - text: Install the calculator again.
+        why: No need, it's on the computer. Finding it in search is enough.
+      - text: Wait for it to come back by itself.
+        why: It won't. Find it in search.

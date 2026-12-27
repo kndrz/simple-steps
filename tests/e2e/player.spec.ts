@@ -1,5 +1,5 @@
 /** The lesson player: one step per screen, Back / Continue (it ticks a step to do), the bigger picture, video, help. */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { config, guide, guideStepWith, guideUrl, lang, root, storedProgress, t } from './helpers';
 
@@ -104,6 +104,69 @@ test('a step to do: its one key, "Continue", saves the tick on the way; no tick 
   expect((await storedProgress(page)).lessons[guide].doneSteps).toEqual([n]);
 });
 
+test('a second quick press on "Continue" skips no step: a step that has just opened takes no press on its keys yet', async ({ page }) => {
+  // A double click by habit, or one more press because nothing seemed to happen: the second press
+  // lands on the next step's keys, which stand in the same place. It skipped that step unread and
+  // ticked it as done. Now a clear sheet lies over Back / Next for a step's first half second
+  // (player.css › nav-arm). Here every step is held in its first moment, so the test does not
+  // race the clock: the half second ends when the test says so.
+  await page.addInitScript(() => {
+    document.addEventListener(
+      'animationstart',
+      (event) => {
+        if (event.animationName !== 'nav-arm') return;
+        for (const animation of document.getAnimations()) {
+          if ((animation as CSSAnimation).animationName !== 'nav-arm') continue;
+          animation.pause();
+          animation.currentTime = 0;
+        }
+      },
+      true,
+    );
+  });
+  /** The half second is over: the learner has read the step. */
+  const halfSecondOver = () =>
+    page.evaluate(() => {
+      for (const animation of document.getAnimations()) if ((animation as CSSAnimation).animationName === 'nav-arm') animation.finish();
+    });
+  const sheet = () => page.locator('.player-nav').evaluate((nav) => getComputedStyle(nav, '::after').visibility);
+  const ticks = async () => (await storedProgress(page)).lessons[guide]?.doneSteps ?? [];
+
+  const n = guideStepWith('data-did-it-next');
+  await page.goto(`${guideUrl}${n}/`);
+  await expect.poll(sheet).toBe('visible');
+  const box = (await mainKey(page).boundingBox())!;
+  const at = [box.x + box.width / 2, box.y + box.height / 2] as const;
+  // What a finger at the key's place presses (a press by place, as a finger's: not Playwright's click, which waits for the key).
+  const under = () => page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('a, nav')?.tagName, at);
+
+  // The step's first moment: the press meets the sheet, not the key. Nothing is ticked, the step stays.
+  expect(await under()).toBe('NAV');
+  await page.mouse.click(...at);
+  expect(await ticks()).toEqual([]);
+  await expect(page.locator('main')).toHaveAttribute('data-step', String(n));
+
+  // Half a second on, the same press works as ever: the tick, then the next step.
+  await halfSecondOver();
+  await expect.poll(sheet).toBe('hidden');
+  expect(await under()).toBe('A');
+  await page.mouse.click(...at);
+  await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
+  expect(await ticks()).toEqual([n]);
+
+  // The second press of the pair, at the same place on the step that has just opened: the learner
+  // stays on it, and it is not ticked.
+  await expect.poll(sheet).toBe('visible');
+  await page.mouse.click(...at);
+  expect(await ticks()).toEqual([n]);
+  await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
+  // The keyboard is not held: Enter on the key goes on at once.
+  const held = page.url();
+  await mainKey(page).focus();
+  await page.keyboard.press('Enter');
+  await expect(page).not.toHaveURL(held);
+});
+
 test('after "Continue" on a step to do, its stone shows the tick, also on a page the browser kept in memory', async ({ page }) => {
   const n = guideStepWith('data-did-it-next');
   // The stones shown: under "Step 3 of 8", or in the top bar on a laptop.
@@ -204,7 +267,11 @@ test('picture: a press opens it bigger, Bigger / Smaller / Close work', async ({
   const picture = page.locator('a[data-zoom]');
   // Named by what it does, short; what the picture shows is its description.
   await expect(picture).toHaveAccessibleName(new RegExp(`^(${t('player.zoom')}|${t('player.zoomWhole')})$`));
-  await expect(picture).toHaveAccessibleDescription((await picture.locator('img').getAttribute('alt')) ?? 'no alt');
+  // What it shows is read in order too: a line before the link (NVDA reads a named link's name only), the small picture itself silent.
+  const said = page.locator(`#${await picture.getAttribute('aria-describedby')}`);
+  await expect(said).toHaveText(/\S{3,}/);
+  await expect(picture).toHaveAccessibleDescription((await said.textContent())?.trim() ?? 'no description');
+  await expect(picture.locator('img')).toHaveAttribute('alt', '');
   const small = (await picture.locator('img').boundingBox())!.width;
   await picture.click();
 
@@ -401,4 +468,39 @@ test("the footer's links never stand right under Back / Next: a finger that slip
   const nav = (await page.locator('.player-nav').boundingBox())!;
   const first = (await page.locator('.site-footer a').first().boundingBox())!;
   expect(first.y - (nav.y + nav.height)).toBeGreaterThanOrEqual(64);
+});
+
+test('the lesson list: a hidden part of a card is hidden from a screen reader too (cards out of sight are not styled)', async ({
+  page,
+}) => {
+  await page.goto(`${guideUrl}1/`);
+  await page.goto(`lessons/`);
+  await expect(page.locator('.lesson-card.is-next')).toHaveCount(1);
+  const parts = page.locator('.lesson-card :is([data-done], [data-updated], [data-next], [data-go])');
+  const wrong = await parts.evaluateAll(
+    (els) => els.filter((e) => (e as HTMLElement).hidden !== (e.getAttribute('aria-hidden') === 'true')).length,
+  );
+  expect(wrong).toBe(0);
+});
+
+test('the printed lesson has what the steps show beside their words: examples and comparisons; no lazy picture', async ({
+  page: _,
+}, info) => {
+  test.skip(info.project.name === 'phone', 'built pages, the same for every device');
+  const missing: string[] = [];
+  const other = (config.locales as string[]).find((l) => l !== lang);
+  for (const base of ['dist/lessons', ...(other ? [`dist/${other}/lessons`] : [])]) {
+    for (const slug of readdirSync(base)) {
+      const print = `${base}/${slug}/print/index.html`;
+      if (!existsSync(print)) continue;
+      const sheet = readFileSync(print, 'utf8');
+      if (!sheet.includes('print-steps')) continue; // asks for the device first
+      const steps = readdirSync(`${base}/${slug}`).filter((n) => /^\d+$/.test(n));
+      const pages = steps.map((n) => readFileSync(`${base}/${slug}/${n}/index.html`, 'utf8')).join('');
+      if (pages.includes('class="example-') && !sheet.includes('class="example-')) missing.push(`${print}: example`);
+      if (pages.includes('class="compare') && !sheet.includes('class="compare')) missing.push(`${print}: compare`);
+      if (/loading="lazy"/.test(sheet.split('print-steps')[1] ?? '')) missing.push(`${print}: a lazy picture (Safari prints it empty)`);
+    }
+  }
+  expect(missing).toEqual([]);
 });

@@ -2,7 +2,8 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { CARD_MAX, encodeProgress } from '../../src/lib/progress/card';
-import { mergeProgress, syncPayload } from '../../src/lib/progress/merge';
+import { fromAccount, mergeProgress, syncPayload } from '../../src/lib/progress/merge';
+import { STEP_MOVES } from '../../src/lib/progress/moves';
 import { factsById, isFinished } from '../../src/lib/progress/state';
 import type { ProgressData } from '../../src/lib/progress/types';
 
@@ -31,6 +32,28 @@ describe('server input checks', () => {
     expect(core.normalizeWordCode('ŽUVIS ąžuolas čia')).toBe('zuvis-azuolas-cia');
     expect(core.normalizeWordCode('niño')).toBeNull(); // one word only
     expect(core.normalizeWordCode('a')).toBeNull();
+  });
+});
+
+describe('the server log keeps no email address (review O-18)', () => {
+  it('takes the addresses out of a mail error', () => {
+    expect(core.withoutAddresses(new Error('550 5.1.1 <ona.k@example.lt>: Recipient address rejected'))).toBe(
+      'Error: 550 5.1.1 <‹address›>: Recipient address rejected',
+    );
+    expect(core.withoutAddresses('dial tcp 127.0.0.1:25: connection refused')).toBe('dial tcp 127.0.0.1:25: connection refused');
+    expect(core.withoutAddresses('to a@b.lt, c.d+e@f.example (2)')).toBe('to ‹address›, ‹address› (2)');
+  });
+});
+
+describe('site and server name their step numbering (review O-19)', () => {
+  it('the server is on the numbering of the moves in its own tree, and the site sends that number', () => {
+    // A new row in STEP_MOVES needs a new server build: this fails until core.js says the same.
+    expect(core.STEP_REVISION).toBe(STEP_MOVES.length);
+    expect(syncPayload({ version: 1, lessons: {}, updatedAt: '' }, () => true).moves).toBe(STEP_MOVES.length);
+    expect(core.sameRevision(STEP_MOVES.length)).toBe(true);
+    for (const other of [undefined, null, STEP_MOVES.length - 1, STEP_MOVES.length + 1, String(STEP_MOVES.length), Number.NaN]) {
+      expect(core.sameRevision(other), String(other)).toBe(false);
+    }
   });
 });
 
@@ -118,6 +141,42 @@ describe('progress on the server: ticks and finished lessons only (finding 14 of
       done_at: at,
       undone: false,
     });
+  });
+
+  /**
+   * Decision 012 on a second device: the account keeps when the lesson was finished, a migration takes
+   * its old ticks out with the old steps, and the new steps have none. What it answers is finished all the same.
+   */
+  it('a lesson finished in the account stays finished on another device after it was rewritten', () => {
+    const at = '2026-12-13T10:00:00.000Z';
+    const id = '05-first-ai-question';
+    const before = factsById(JSON.stringify([{ id, steps: 5, ticks: [2, 3, 4] }]));
+    const today = factsById(
+      JSON.stringify([
+        { id, steps: 4, ticks: [2, 3] },
+        { id: '02-search', steps: 3, ticks: [3] },
+      ]),
+    );
+    const device: ProgressData = {
+      version: 1,
+      updatedAt: at,
+      lessons: { [id]: { seenSteps: [1, 2, 3, 4, 5], doneSteps: [2, 3, 4], finishedAt: at, updatedAt: at } },
+    };
+    const sent = syncPayload(device, (lesson, l) => isFinished(before, lesson, l));
+    const kept = core.progressToRows(core.cleanProgress(sent, NOW)).filter((r: { step: number }) => r.step === 0);
+    const tick = { lesson: '02-search', step: 1, done_at: at, undone: false };
+    const rule = (lesson: string, l: ProgressData['lessons'][string]) => isFinished(today, lesson, l);
+    const answer = fromAccount(core.rowsToProgress([...kept, tick]), rule, (lesson) => today.get(lesson)?.ticks ?? []);
+    expect(answer.lessons[id]).toMatchObject({ finishedAt: at, added: [2, 3] });
+    const other = mergeProgress({ version: 1, lessons: {}, updatedAt: at }, answer);
+    expect(isFinished(today, id, other.lessons[id])).toBe(true);
+    // It goes back as finished, and a lesson under way there stays as it was.
+    expect(syncPayload(other, rule).lessons[id]?.finishedAt).toBe(at);
+    expect(answer.lessons['02-search']).toEqual({ seenSteps: [], doneSteps: [1], tickedAt: { 1: at }, updatedAt: at });
+    // Finished with today's tasks: nothing to note.
+    const all = { lesson: id, done_at: at, undone: false };
+    const full = core.rowsToProgress([...kept, { ...all, step: 2 }, { ...all, step: 3 }]);
+    expect(fromAccount(full, rule, (lesson) => today.get(lesson)?.ticks ?? [])).toEqual(full);
   });
 
   it('rejects bad shapes', () => {

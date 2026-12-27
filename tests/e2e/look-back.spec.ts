@@ -82,9 +82,9 @@ test('a day, a week and a month after a lesson: one plain link on home, My progr
   await open(page, phone);
   await expect(page).toHaveURL(new RegExp(`lessons/${guide}/check/#from=home$`));
   await expect(page.locator('.lesson-name')).toHaveText(title ?? '');
-  const way = page.locator('[data-look-back-way]:visible');
+  const way = page.locator('[data-check-way]:visible');
   await expect(way).toHaveCount(1);
-  await expect(way).toHaveAttribute('data-look-back-way', 'home');
+  await expect(way).toHaveAttribute('data-check-way', 'home');
   // Back in the keys' bar goes there too, not to the lesson's last step (review of PR 292).
   await expect(page.locator('[data-check-back]')).toHaveAttribute('href', (await way.locator('a').getAttribute('href'))!);
   expect((await storedProgress(page)).lessons[guide]?.lookBack).toEqual({ count: 1, at: expect.any(String) });
@@ -100,7 +100,7 @@ test('a day, a week and a month after a lesson: one plain link on home, My progr
   await expect(box(page)).toBeVisible();
   await open(page, phone);
   await expect(page).toHaveURL(/check\/#from=progress$/);
-  await expect(page.locator('[data-look-back-way]:visible')).toHaveAttribute('data-look-back-way', 'progress');
+  await expect(page.locator('[data-check-way]:visible')).toHaveAttribute('data-check-way', 'progress');
   expect((await storedProgress(page)).lessons[guide]?.lookBack?.count).toBe(2);
   // The third a month after the second, then never again.
   await page.clock.setSystemTime(T0 + 25 * HOUR + 8 * DAY + 29 * DAY);
@@ -132,7 +132,7 @@ test('the questions did not load: the look back is not used up; it counts once t
   // Opened another way (a new tab from the link's menu, or its address pasted): counted on arrival.
   const href = (await link(page).getAttribute('href')) ?? '';
   await page.goto(href);
-  await expect(page.locator('[data-look-back-way]:visible')).toHaveAttribute('data-look-back-way', 'progress');
+  await expect(page.locator('[data-check-way]:visible')).toHaveAttribute('data-check-way', 'progress');
   await expect.poll(async () => (await storedProgress(page)).lessons[guide]?.lookBack?.count).toBe(1);
   // Loaded again: still one.
   await page.reload();

@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 157 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner signs a device out of the real account.
+check:
+  - question: You gave your old phone to your nephew. What do you do about your account?
+    answers:
+      - text: Nothing; he’s family.
+        why: He would still see your emails. Sign the phone out of your account.
+      - text: I sign the phone out of my account.
+        right: true
+        why: The phone stays, and your email won’t open on it.
+      - text: I ask him not to open my email.
+        why: You can ask, but signing it out is safer.
+  - question: In the list of devices you see two phones with the same name. What do you do?
+    answers:
+      - text: I sign out only the top one.
+        why: They may be one device or two. Sign both out.
+      - text: I sign both out.
+        right: true
+        why: That way neither is left.
+      - text: Nothing; it’s a mistake.
+        why: Not always. Sign both out to be safe.
+  - question: Your phone was stolen, and you signed it out. What else is worth doing?
+    answers:
+      - text: Change the password.
+        right: true
+        why: If the thief learned it, the old password won’t work any more.
+      - text: Delete the Google account.
+        why: No need to delete the account. Changing the password is enough.
+      - text: Nothing more is needed.
+        why: It’s safer to change the password too.

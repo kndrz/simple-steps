@@ -19,7 +19,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "Žingsniai – iš „Apple“ ir „Google“ telefonų aprašų; lietuviškų užrašų tikrame ekrane niekas nematė"
 title: Sužinokite savo „Wi-Fi“ slaptažodį
-summary: Naujam telefonui ar svečiui reikia slaptažodžio, o jo niekas neprisimena? Jis ant modemo arba jau prisijungusiame telefone.
+summary: Naujam telefonui ar svečiui reikia slaptažodžio, o jo niekas neprisimena? Jį rasite ant modemo arba jau prisijungusiame telefone.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -29,18 +29,18 @@ skills: {wifi-password: Sužinoti savo „Wi-Fi“ slaptažodį}
 platforms: [android, iphone]
 short:
   - Pažiūrėkite į lipduką ant modemo (interneto dėžutės) – prie žodžio „Password“ ar „Key“.
-  - Lipduko slaptažodis netinka? Jį atskleis telefonas, kuris jau prisijungęs.
-  - „iPhone“ – Nustatymai, „Wi-Fi“, mygtukas „i“ prie tinklo, tada „Slaptažodis“.
-  - „Android“ – Nustatymai, „Wi-Fi“, savo tinklas, tada kodo ženklas.
+  - Lipduko slaptažodis netinka? Jį parodys telefonas, kuris jau prisijungęs.
+  - „iPhone“ nustatymuose paspauskite „Wi-Fi“, mygtuką „i“ prie savo tinklo, tada „Slaptažodis“.
+  - „Android“ nustatymuose paspauskite „Wi-Fi“, savo tinklo pavadinimą, tada kodo ženklą.
 steps:
   - title: Pažiūrėkite į modemo lipduką
     kind: read
     text: |
-      Ant modemo (interneto dėžutės) šono ar apačios yra lipdukas. Tinklo pavadinimas (1) ir slaptažodis (2) – jame.
+      Ant modemo (interneto dėžutės) šono ar apačios yra lipdukas. Jame – tinklo pavadinimas (1) ir slaptažodis (2).
     image:
       src: media/shared/wifi/router-label.svg
       alt: 'Modemas su dviem antenomis ir jo lipdukas, padidintas. 1 – eilutė su „Wi-Fi“ ženklu, tinklo pavadinimas. 2 – eilutė su rakto ženklu, slaptažodis.'
-    tip: Slaptažodis pažymėtas „Password“, „Key“ ar rakto ženklu. Rašykite tiksliai – didžiosios ir mažosios raidės skiriasi, 0 (nulis) ir O (raidė) – ne tas pats.
+    tip: Slaptažodis pažymėtas žodžiu „Password“, „Key“ ar rakto ženklu. Rašykite tiksliai – didžiosios ir mažosios raidės skiriasi, o 0 (nulis) ir O (raidė) nėra tas pats.
   - title: Pažiūrėkite telefone
     kind: do
     only: [iphone]
@@ -49,17 +49,17 @@ steps:
     text: Lipduko slaptažodis netinka? Telefone, kuris jau prisijungęs, atidarykite „Wi-Fi“ nustatymus. Prie savo tinklo paspauskite „i“ (1), tada slaptažodžio eilutę (2).
     image:
       src: media/shared/wifi/wifi-pass-iphone.svg
-      alt: 'Du telefonai. Kairiajame „Wi-Fi“ sąrašas, 1 – prie prijungto tinklo apibrėžtas mėlynas „i“. Dešiniajame – tinklo duomenys, 2 – apibrėžta eilutė su taškeliais.'
+      alt: 'Du telefonai. Kairiajame „Wi-Fi“ sąrašas, prijungto tinklo eilutė šalia parodyta padidinta; 1 – joje apibrėžtas mėlynas „i“. Dešiniajame – tinklo duomenys, 2 – apibrėžta eilutė su taškeliais.'
     tip: Telefonas paprašys atrakinti – veidu, pirštu ar kodu. Tada vietoj taškelių atsiras slaptažodis. Reikia „iOS“ 16 ar naujesnės.
   - title: Pažiūrėkite telefone
     kind: do
     only: [android]
     away: true
     sensitive: true
-    text: Lipduko slaptažodis netinka? Telefone, kuris jau prisijungęs, atidarykite „Wi-Fi“ nustatymus ir savo tinklą. Paspauskite kodo ženklą (1). Po kodu parašytas slaptažodis (2).
+    text: Lipduko slaptažodis netinka? Telefone, kuris jau prisijungęs, atidarykite „Wi-Fi“ nustatymus ir paspauskite savo tinklo pavadinimą. Tada paspauskite kodo ženklą (1). Po kodu parašytas slaptažodis (2).
     image:
       src: media/shared/wifi/wifi-share-android.svg
-      alt: 'Du telefonai. Kairiajame tinklo duomenys, 1 – apibrėžtas mygtukas su kodo ženklu. Dešiniajame – didelis kodas, 2 – po juo apibrėžta eilutė.'
-    tip: „Samsung“ telefone paspauskite krumpliaratį prie tinklo. Slaptažodį atskleis akies ženklas, o „QR kodas“ parodys kodą svečiui (109 pamoka).
+      alt: 'Du telefonai. Kairiajame tinklo duomenys, jų du mygtukai šalia parodyti padidinti; 1 – apibrėžtas mygtukas su kodo ženklu. Dešiniajame – didelis kodas, 2 – po juo apibrėžta eilutė.'
+    tip: „Samsung“ telefone paspauskite krumpliaratį prie tinklo. Paspaudę akies ženklą, pamatysite slaptažodį, o paspaudę „QR kodas“ – kodą svečiui (109 pamoka).
 ---
 Niekur nerandate? Paskambinkite interneto tiekėjui. Mygtuko „Reset“ ant modemo nespauskite – jis ištrins visus nustatymus.

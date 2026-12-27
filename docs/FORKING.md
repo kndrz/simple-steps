@@ -85,27 +85,38 @@ name, operator, domain) shows up in the Spanish site. It is part of the gate, so
   stops; `npm run build:test` (`NOINDEX=true`) makes a hidden test site whose legal pages say
   "test site" instead ([DEPLOY.md](DEPLOY.md#settings-repository--settings--secrets-and-variables--actions)).
   The other languages' names start from the main one (Pasos Fáciles in English too); give one of
-  its own with `--name-en "Easy Steps"`.
+  its own with `--name-en "Easy Steps"`. The same goes for your address and the authority's name:
+  the English pages show them as written in Spanish unless you add `operator.addressIn` and
+  `legal.dataProtectionAuthority.nameIn` by hand (`en: Madrid, Spain`); setup drops upstream's.
   A new site starts with `allowUnverified: false`: the three lessons whose button names nobody has
   read off a real screen yet (`unverified:`) show only their short version until you decide
   ([below](#after-the-10-minutes-make-it-spanish), point 5).
   Editing `site.config.yaml` by hand instead of `npm run setup`? Change every value above, set
   `allowUnverified: false`, and take out `countrySites:` (upstream's country's websites). Upstream's line names upstream's address (`allowUnverified:
   https://…`), so on your address it already counts as false and `lessons:check` says so. Under
-  `operator:`, write your own name, address and email and set `forUrl:` to your `url`: it says
+  `operator:`, write your own name, address and email (and delete upstream's `addressIn:`) and set `forUrl:` to your `url`: it says
   whose site the details are for, and a public build stops while it still names upstream's address
   (so no site goes live with our name and email on its legal pages).
 
-  No domain yet? Start on GitHub Pages; run `npm run setup` with `--domain` once you have one (the
-  other answers stay):
+  At a new address setup never keeps the file's operator or authority on its own (they are
+  upstream's, and the legal pages print them): without questions it stops and names the flags
+  still missing, and with questions it asks whether the same people run the new site. Moving your
+  own site to a new address? Add `--same-operator`.
+
+  No domain yet? Start on GitHub Pages: the same command with `--github-pages` in place of
+  `--domain` and the host's flags:
   ```sh fork-option
-  npm run setup -- --yes --github-pages lucia/simple-steps \
+  npm run setup -- --yes --name "Pasos Fáciles" --github-pages lucia/simple-steps --langs es,en \
+    --operator-name "Asociación Ejemplo" --operator-address "Calle Mayor 1, 28013 Madrid, España" \
+    --operator-email hola@pasosfaciles.es --authority ES \
     --host-log-retention "GitHub no fija un plazo. Guarda los registros mientras los necesita para su seguridad, sus obligaciones legales y las disputas."
   ```
   The site is then at `https://lucia.github.io/simple-steps/`, and its privacy notice names GitHub,
   Inc. (USA) as the host. GitHub names no period for its logs, only criteria
   ([LEGAL-CHECKLIST.md › Hosting](LEGAL-CHECKLIST.md#hosting-what-is-checked-and-what-is-not)):
-  `--host-log-retention` says them in your main language (English is built in).
+  `--host-log-retention` says them in your main language (English is built in). Once you have a
+  domain: `npm run setup -- --yes --domain pasosfaciles.es --same-operator` (the other answers
+  stay; give the host's flags too if the files move to another host).
 
   Lithuanian stays in the tree but is not built (`lt` is not in `locales`), and `lessons:check` and
   `i18n:status` skip it with one line. Delete it if you like; the gate holds either way (the fork
@@ -191,7 +202,8 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
 6. **Your country's own websites:** `countrySites:` in `site.config.yaml` names them, and the
    English lessons open them in place of a general site. `doctorBooking` is the site that books
    doctors' visits (lesson 32: without it, its key opens a search engine and the text says to look
-   for your clinic). `npm run setup` takes upstream's out for a new site; add yours, with the address
+   for your clinic); `publicTv` the public broadcaster's video site (lesson 73); `taxFiling` the tax
+   office's site for filing the yearly return (lesson 135). `npm run setup` takes upstream's out for a new site; add yours, with the address
    on its key (`label:`) and the word on its tab (`name:`, about twelve letters).
 7. **Progress:** `npm run i18n:status` shows what is still missing, draft or outdated.
 8. **Tell us:** open a "New country" issue upstream so we can link to you.
@@ -264,6 +276,20 @@ otherwise `git remote add upstream https://github.com/kndrz/simple-steps.git`), 
 `npm run i18n:status` then shows which of your translations are outdated because the English
 lesson changed. Your files (`site.config.yaml`, `content/es/`, `locales/es.json`) rarely conflict
 with ours.
+
+Running the backend? Rebuild and restart it after a pull that adds a row to
+`src/lib/progress/moves.ts` ([Look after it](#look-after-it)): until then it stores nothing.
+
+After each pull, bring the lessons you have not translated yet along:
+```bash
+npm run new-locale -- es --update
+```
+It copies the lessons and pages that are new upstream as drafts, and makes every draft that is
+still word for word its first copy again from the English lesson as it is now. A lesson you have
+started (still a draft or published) stays as you left it. It lists the keys `locales/en.json` has
+and `locales/es.json` lacks: copy them over and translate them (the `changes/` files name them as
+"new words to translate"). A draft that has gone stale only gives warnings in `lessons:check`; it
+never stops the published English lesson it was copied from.
 
 ### Upgrading a fork from before the start question by task
 
@@ -450,8 +476,9 @@ Then build and upload the static site as in step 5.
 
 - **Backups:** the Docker volume `simple-steps_pb_data` (SQLite). Keep them encrypted and in the EU; they contain email addresses. Keep at most 30 days of backups, so a deleted account is gone from them within 30 days (the privacy page and [ROPA.md](ROPA.md) say so).
 - **Retention runs by itself** every night at 03:30. By hand: `docker compose -f deploy/docker-compose.yml exec pocketbase /pb/pocketbase simple-steps-purge --dir=/pb/pb_data --hooksDir=/pb/pb_hooks --migrationsDir=/pb/pb_migrations --encryptionEnv=PB_ENCRYPTION_KEY`.
-- **Logs** hold only warnings and errors (a mail that failed, a request PocketBase refused: time, method, path, status, browser name), no IP addresses, no account ids, 7 days (`LOG_MAX_DAYS`).
-- **Upgrades:** change the PocketBase version and checksums in `server/binaries.json` and `server/Dockerfile` together (a test checks they match), run the gate, rebuild.
+- **Logs** hold only the server's own messages (a mail that failed, a limit reached, a setting missing, one line per start), no requests, no IP or email addresses, no account ids, 7 days (`LOG_MAX_DAYS`). A refused request leaves no row: it used to, and one visitor could fill the disk with them.
+- **Upgrades:** change the PocketBase version and checksums in `server/binaries.json` and `server/Dockerfile` together (a test checks they match), run the gate, rebuild. Versions after 0.40.6 are published only at `ganigeorgiev.com/pocketbase/pocketbase`, no longer on GitHub ([SECURITY-MODEL.md](SECURITY-MODEL.md)).
+- **With every update of the site that adds a row to `src/lib/progress/moves.ts`** (`changes/` says so, and so does a new file in `server/pb_migrations/`): rebuild and restart the backend too. Until then the site and the backend use another step numbering, so the backend stores nothing (409), and the save page says the site and the server are being updated; the progress stays on each device meanwhile and is saved once both match.
 - **Paperwork:** fill [ROPA.md](ROPA.md), keep [BREACH-LOG.md](BREACH-LOG.md), list your email sender and host in `legal.*`.
 
 ### Another backend?

@@ -37,7 +37,7 @@ unverified: the first page, the sign-in window and the dictation keys were read 
 order: 16
 group: ai
 title: '„ChatGPT“ paskyra ir klausimas balsu'
-summary: Susikurkite nemokamą „ChatGPT“ paskyrą su „Google“, paklauskite balsu ir grįžkite prie pokalbio vėliau.
+summary: Prie „ChatGPT“ nemokamai prisijunkite naudodami „Google“ paskyrą, paklauskite balsu ir vėliau grįžkite prie pokalbio.
 minutes: 5
 recipe: app-tour
 level: confident
@@ -46,9 +46,9 @@ teaches: [ai-account, ai-voice]
 uses: [email-address]
 reviewed: 2026-12-24
 short:
-  - „ChatGPT“ – bendrovės „OpenAI“ DI programėlė. Klausti nemokama.
-  - Su nemokama paskyra pokalbiai išsaugomi, rytoj galite tęsti. Be paskyros rytoj pokalbio neberasite.
-  - Prisijungti paprasčiausia su „Google“ paskyra – ta pačia, kaip „Gmail“.
+  - „ChatGPT“ – bendrovės „OpenAI“ DI programėlė. Klausti galima nemokamai.
+  - Su nemokama paskyra pokalbiai išsaugomi, rytoj galėsite tęsti. Be paskyros rytoj pokalbio neberasite.
+  - Paprasčiausia prisijungti ta pačia „Google“ paskyra kaip prie „Gmail“.
   - Nenorite rašyti? Laukelyje spauskite mikrofoną ir pasakykite klausimą. Prieš siųsdami pataisykite neteisingą žodį.
   - 'Išbandykite: žemiau paspauskite **Atidaryti chatgpt.com**.'
 open: https://chatgpt.com
@@ -71,38 +71,38 @@ steps:
       - text: Su paskyra
         why: Pokalbiai lieka, galite tęsti.
         good: true
-  - title: Prisijunkite su „Google“
+  - title: Prisijunkite naudodami „Google“ paskyrą
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     sensitive: true
     text: |
-      Prie „ChatGPT“ prisijunkite ta pačia „Google“ paskyra, kaip prie „Gmail“.
+      Prie „ChatGPT“ prisijunkite ta pačia „Google“ paskyra kaip prie „Gmail“.
     there: Ten spauskite **Prisijungti** (1), **Tęsti su „Google“** (2) ir pasirinkite savo paskyrą.
     image:
       src: media/shared/chatgpt/sign-up.svg
       alt: „ChatGPT“ puslapis. 1 – tamsus mygtukas viršuje, dešinėje. 2 – atsidariusiame lange pirmasis iš trijų prisijungimo būdų. 3 – tamsus mygtukas po el. pašto laukeliu.
       marked: [Prisijungti, Tęsti su „Google“]
-    tip: „Google“ paskyros neturite? Lange įrašykite el. paštą, spauskite **Tęsti** (3) ir įrašykite kodą iš laiško. Siūlo mokamą planą? Jo nereikia.
+    tip: „Google“ paskyros neturite? Lange įrašykite el. pašto adresą, spauskite **Tęsti** (3) ir įrašykite kodą iš laiško. Siūlomas mokamas planas? Jo nereikia.
   - title: Paklauskite balsu
     kind: do
     text: |
       Laukelyje spauskite mikrofoną (1) ir pasakykite klausimą. Pavyzdžiui: „Kaip iškepti obuolių pyragą be cukraus?“
 
-      Spauskite kvadratėlį (2), pataisykite neteisingą žodį, tada siuntimo rodyklę.
+      Paspauskite kvadratėlį (2), pataisykite neteisingą žodį ir paspauskite siuntimo rodyklę.
     image:
       src: media/shared/chatgpt/voice.svg
-      alt: Du „ChatGPT“ teksto laukeliai. Viršutiniame 1 žymi mikrofoną. Apatiniame, kol kalbate, banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
+      alt: Du „ChatGPT“ teksto laukeliai. Viršutiniame 1 žymi mikrofoną. Apatiniame, kol kalbate, matyti banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
       marked: [mikrofoną, kvadratėlį]
     tip: Pirmą kartą leiskite naudotis mikrofonu. Mėlyna rodyklė šalia kvadratėlio išsiunčia žodžius iškart, nepatikrintus. Kryželis įrašą išmeta. Mikrofono nėra? Klausimą parašykite.
   - title: Tęskite seną pokalbį
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Rytoj šį pokalbį rasite sąraše. Pabandykite dabar. Telefone sąrašą ten atidaro dvi linijos viršuje kairėje (1).
-    there: Ten atidarykite pyrago pokalbį (2), parašykite „O be kiaušinių?“ (3), spauskite rodyklę (4).
+      Rytoj šį pokalbį rasite sąraše. Pabandykite dabar. Telefone sąrašą atidaro dvi linijos viršuje kairėje (1).
+    there: Ten atidarykite pokalbį apie pyragą (2), parašykite „O be kiaušinių?“ (3), spauskite rodyklę (4).
     image:
       src: media/shared/chatgpt/history.svg
-      alt: Kairėje kompiuteris su chatgpt.com. 2 žymi pokalbį sąraše kairėje, 3 – laukelyje įrašytą, dar neišsiųstą tęsinį, 4 – apvalų mygtuką su rodykle. Dešinėje telefonas, 1 žymi dvi linijas viršuje kairėje.
+      alt: Kairėje kompiuteris su chatgpt.com. 2 žymi pokalbį sąraše kairėje, 3 – laukelyje įrašytą, dar neišsiųstą tęsinį, 4 – apvalų mygtuką su rodykle. Dešinėje padidintas telefono kampas, 1 žymi dvi linijas.
       marked: [dvi linijas, rodyklę]
     tip: Kompiuteryje sąrašas matyti kairėje iš karto. Klausimo kartoti nereikia – DI prisimena pokalbį.
 ---

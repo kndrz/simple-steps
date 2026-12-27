@@ -1,0 +1,3 @@
+section: Fixed
+
+**Drawings readable on the smallest phones.** In lessons 0, 7, 9, 10, 13, 15, 16, 21, 22, 32 to 36, 39, 43, 45, 47 and 50 to 54 and 59, every ringed control is now big enough to see on a 320 px screen: enlarged insets of tiny buttons, one phone instead of three squeezed ones, and phone steps that no longer show a computer keyboard (lessons 7, 9, 10, 13 and 22 give phones and computers their own paste or search step). Computer steps name the Mac's ⌘ Cmd key. Lessons 7 and 13 now ask first which device you use, and lesson 53's first step is written per phone, so its iPhone step shows the iPhone's Files app; lesson 39's last step draws the ✕ it names.

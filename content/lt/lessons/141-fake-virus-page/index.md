@@ -16,7 +16,7 @@ status: published
 order: 381
 group: safe
 reviewed: 2026-12-26
-title: Puslapis sako, kad kompiuteryje virusas? Uždarykite jį
+title: Puslapyje rašoma, kad kompiuteryje virusas? Uždarykite jį
 summary: Raudonas ekranas, sirena ir telefono numeris – tai apgaulė. Neskambinkite, tiesiog uždarykite naršyklę.
 minutes: 3
 recipe: stay-safe
@@ -27,13 +27,13 @@ platforms: [windows, mac, chromebook]
 short:
   - Puslapis rėkia, kad kompiuteryje virusas, ir rodo telefono numerį? Tai apgaulė.
   - Tikri įspėjimai telefono numerio niekada nerodo. Neskambinkite.
-  - Uždarykite naršyklę – „Windows“ – „Alt“ ir F4, „Mac“ – „Command“ ir Q, „Chromebook“ – „Ctrl“, „Shift“ ir W.
-  - Jau paskambinote ar ką nors įdiegėte? Atjunkite internetą ir skambinkite į banką numeriu ant kortelės.
+  - 'Uždarykite naršyklę klavišais: „Windows“ – Alt ir F4, „Mac“ – Command ir Q, „Chromebook“ – Ctrl, Shift ir W.'
+  - Jau paskambinote ar ką nors įdiegėte? Atjunkite internetą ir skambinkite į banką kortelėje nurodytu numeriu.
 steps:
   - title: Kaip atrodo apgaulė
     kind: read
     text: |
-      Puslapis staiga paraudonuoja, kaukia sirena, rašo, kad kompiuteris užkrėstas, ir rodo telefono numerį (1). Tikri įspėjimai numerio nerodo.
+      Puslapis staiga paraudonuoja, ima kaukti sirena. Rašoma, kad kompiuteris užkrėstas, ir rodomas telefono numeris (1). Tikri įspėjimai numerio nerodo.
     image:
       src: media/shared/virus/virus-page.svg
       alt: 'Naršyklėje raudonas puslapis su įspėjimo trikampiu. 1 – apibrėžtas baltas laukelis su telefono ženklu ir numeriu.'
@@ -46,33 +46,33 @@ steps:
         why: Atsilieps sukčiai. Jie paprašys įsileisti juos į kompiuterį ar sumokėti.
         good: false
       - text: Uždaryti naršyklę
-        why: Tinka. Su uždarytu puslapiu dings ir sirena.
+        why: Tinka. Uždarius puslapį, nutils ir sirena.
         good: true
   - title: Uždarykite naršyklę
     kind: read
     only: [windows]
-    text: Dabar spausti nereikia – tik įsiminkite. Pamatę tokį puslapį, laikykite „Alt“ (1) ir paspauskite F4 (2). Klausia, ar išeiti? Spustelėkite „Išeiti“.
+    text: Dabar spausti nereikia – tik įsiminkite. Pamatę tokį puslapį, laikykite nuspaudę Alt (1) ir paspauskite F4 (2). Naršyklė klausia, ar išeiti? Spustelėkite „Išeiti“.
     image:
       src: media/shared/virus/close-windows.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje kairėje nuo tarpo apibrėžtas klavišas. 2 – viršutinėje eilėje apibrėžtas penktas mažas klavišas.'
-    tip: Nešiojamajame kompiuteryje gal reikės laikyti ir „Fn“. Neužsidaro? 120 pamoka parodo, kaip uždaryti užstrigusią programą.
+    tip: Nešiojamajame kompiuteryje gali tekti laikyti nuspaustą ir Fn. Neužsidaro? Kaip uždaryti užstrigusią programą, rodo 120 pamoka.
   - title: Uždarykite naršyklę
     kind: read
     only: [mac]
-    text: Dabar spausti nereikia – tik įsiminkite. Pamatę tokį puslapį, laikykite „Command“ (1) ir paspauskite Q (2). Klausia, ar išeiti? Spustelėkite „Išeiti“.
+    text: Dabar spausti nereikia – tik įsiminkite. Pamatę tokį puslapį, laikykite nuspaudę Command (1) ir paspauskite Q (2). Naršyklė klausia, ar išeiti? Spustelėkite „Išeiti“.
     image:
       src: media/shared/virus/close-mac.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje kairėje nuo tarpo apibrėžtas klavišas su keturlapio ženklu. 2 – raidžių eilėje kairėje apibrėžtas pirmasis klavišas.'
-    tip: „Chrome“ prašo laikyti ilgiau? Laikykite „Command“ ir Q, kol užsidarys. Vis tiek neužsidaro? 120 pamoka parodo, kaip uždaryti užstrigusią programą.
+    tip: „Chrome“ prašo laikyti ilgiau? Laikykite nuspaudę Command ir Q, kol užsidarys. Vis tiek neužsidaro? Kaip uždaryti užstrigusią programą, rodo 120 pamoka.
   - title: Uždarykite naršyklę
     kind: read
     only: [chromebook]
-    text: Dabar spausti nereikia – tik įsiminkite. Pamatę tokį puslapį, laikykite „Ctrl“ (1) ir „Shift“ (2), tada paspauskite W (3). Klausia, ar išeiti? Spustelėkite „Išeiti“.
+    text: Dabar spausti nereikia – tik įsiminkite. Pamatę tokį puslapį, laikykite nuspaudę Ctrl (1) ir Shift (2), tada paspauskite W (3). Naršyklė klausia, ar išeiti? Spustelėkite „Išeiti“.
     image:
       src: media/shared/virus/close-chromebook.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje kairėje apibrėžtas pirmasis klavišas. 2 – virš jo apibrėžtas klavišas su rodykle aukštyn. 3 – raidžių eilėje apibrėžtas antrasis klavišas.'
-    tip: Neužsidaro? Perkraukite kompiuterį – 125 pamoka parodo, kaip.
+    tip: Neužsidaro? Paleiskite kompiuterį iš naujo – kaip, rodo 125 pamoka.
 ---
-Jau paskambinote, leidote prisijungti prie kompiuterio ar sumokėjote? Atjunkite internetą („Wi-Fi“ ženklas prie laikrodžio arba ištraukite laidą). Paskambinkite į banką numeriu ant kortelės ar banko programėlėje ir pasakykite, kas nutiko – 04 pamoka parodo, kaip elgtis su sukčiais.
+Jau paskambinote, leidote prisijungti prie kompiuterio ar sumokėjote? Atjunkite internetą (spustelėkite „Wi-Fi“ ženklą prie laikrodžio arba ištraukite laidą). Paskambinkite į banką numeriu, nurodytu ant kortelės ar banko programėlėje, ir pasakykite, kas nutiko. Kaip elgtis su sukčiais, rodo 04 pamoka.
 
-Vėl atidarius naršyklę, nespauskite „Atkurti“ – puslapis grįžtų.
+Vėl atidarę naršyklę, nespauskite „Atkurti“ – puslapis grįžtų.

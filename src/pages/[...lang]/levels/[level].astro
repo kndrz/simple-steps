@@ -10,6 +10,7 @@ import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-colum
 import Signpost from '@lucide/astro/icons/signpost';
 import Base from '../../../layouts/Base.astro';
 import LessonCard from '../../../components/LessonCard.astro';
+import { cardIcons } from '../../../lib/icons';
 import { groupsFor, type LessonLevel, whereFor, walkFor } from '../../../lib/content';
 import { makeT } from '../../../lib/i18n';
 import { levelPaths } from '../../../lib/paths';
@@ -40,7 +41,7 @@ const [levelBefore, levelAfter] = around('lessons.level');
 const [prevBefore, prevAfter] = around('levels.before');
 const [nextBefore, nextAfter] = around('levels.after');
 ---
-<Base lang={lang} title={t('lessons.level', { level: level.title })} description={level.summary}>
+<Base lang={lang} title={t('lessons.level', { level: level.title })} description={level.summary} icons={cardIcons(true)}>
   <p class="cover-group">
     <a href={localeHref(lang, 'levels')}><ChartNoAxesColumnIncreasing class="icon" />{t('levels.title')}</a>
   </p>

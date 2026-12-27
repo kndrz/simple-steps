@@ -28,7 +28,7 @@ platforms: [android, iphone]
 short:
   - Įsidiekite nemokamą programėlę „Google vertėjas“ („Google Translate“).
   - Viršuje pasirinkite savo ir pašnekovo kalbas.
-  - Apačioje paspauskite mygtuką su dviem žmonėmis. Siūlo kelis būdus? Pasirinkite pokalbį.
+  - Apačioje paspauskite mygtuką su dviem žmonėmis. Programėlė siūlo kelis būdus? Pasirinkite pokalbį.
   - Kalbėkite pakaitomis – telefonas verčia garsiai. Reikia interneto.
 country:
   step 1 tip: what mobile internet costs abroad, by the country's roaming rules
@@ -36,7 +36,7 @@ steps:
   - title: Pasirinkite kalbas
     kind: do
     away: true
-    text: Įsidiekite ir atidarykite programėlę „Google vertėjas“. Viršuje paspauskite kalbas (1) ir pasirinkite savo bei pašnekovo kalbą. Tada apačioje dešinėje paspauskite mygtuką su dviem žmonėmis (2). Siūlo kelis būdus? Pasirinkite pokalbį.
+    text: Įsidiekite ir atidarykite programėlę „Google vertėjas“. Viršuje paspauskite kalbas (1) ir pasirinkite savo bei pašnekovo kalbą. Tada apačioje dešinėje paspauskite mygtuką su dviem žmonėmis (2). Programėlė siūlo kelis būdus? Pasirinkite pokalbį.
     image:
       src: media/shared/translate/translate-open.svg
       alt: 'Telefonas su vertimo programėle. 1 – viršuje apibrėžti du kalbų mygtukai su rodyklėmis tarp jų. 2 – apačioje dešinėje apibrėžtas apvalus mygtukas su dviem žmonėmis.'
@@ -48,7 +48,7 @@ steps:
     image:
       src: media/shared/translate/translate-talk.svg
       alt: 'Du telefonai su pokalbiu. 1 – apačioje apibrėžtas mėlynas mikrofonas su bangomis aplink. 2 – kitame telefone apibrėžtas teksto langelis su garsiakalbiu.'
-    tip: Matote du mikrofonus? Prieš kalbėdami paspauskite mikrofoną su savo kalba, o pašnekovas – su savąja. Telefoną laikykite tarp savęs ir pašnekovo.
+    tip: Matote du mikrofonus? Prieš kalbėdami paspauskite savo kalbos mikrofoną, o pašnekovas tegul paspaudžia savosios. Telefoną laikykite tarp savęs ir pašnekovo.
     warning: Pas gydytoją ar pasirašant sutartį programėlė gali suklysti. Svarbiems dalykams paprašykite tikro vertėjo.
   - title: Sustabdykite ir užbaikite
     kind: do

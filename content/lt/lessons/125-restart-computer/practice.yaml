@@ -3,14 +3,14 @@
 check:
   - question: Spausdintuvas nebespausdina, nors vakar veikė. Ką bandote pirmiausia?
     answers:
-      - text: Perkraunu kompiuterį per meniu.
+      - text: Paleidžiu kompiuterį iš naujo per meniu.
         right: true
-        why: Perkrovimas išsprendžia daug tokių keistų gedimų.
+        why: Paleidus kompiuterį iš naujo, daug tokių keistų gedimų dingsta.
       - text: Iškart perku naują spausdintuvą.
-        why: Per anksti. Pirmiausia perkraukite kompiuterį.
-      - text: Laikau įjungimo mygtuką, kol užges.
+        why: Per anksti. Pirmiausia paleiskite kompiuterį iš naujo.
+      - text: Laikau nuspaustą įjungimo mygtuką, kol kompiuteris užges.
         why: Taip gali dingti neišsaugotas darbas. Geriau per meniu.
-  - question: Ką padaryti prieš perkraunant?
+  - question: Ką reikia padaryti prieš paleidžiant kompiuterį iš naujo?
     answers:
       - text: Išsaugoti, ką rašau.
         right: true
@@ -18,13 +18,13 @@ check:
       - text: Ištraukti visus laidus iš kompiuterio.
         why: Nereikia. Užtenka išsaugoti darbą.
       - text: Ištrinti atsisiųstus failus.
-        why: Nereikia. Failai po perkrovimo lieka.
+        why: Nereikia. Paleidus kompiuterį iš naujo, failai niekur nedingsta.
   - question: Kompiuteris visai nereaguoja – nei pelė, nei klaviatūra. Ką darote?
     answers:
-      - text: Laikau įjungimo mygtuką, kol užges.
+      - text: Laikau nuspaustą įjungimo mygtuką, kol kompiuteris užges.
         right: true
         why: Kai meniu neatsidaro, lieka tik šis būdas.
       - text: Laukiu iki rytojaus, gal atsigaus.
-        why: Retai padeda. Laikykite įjungimo mygtuką.
+        why: Retai padeda. Laikykite nuspaustą įjungimo mygtuką.
       - text: Spaudinėju visus klavišus iš eilės, kol kas nors pasikeis.
-        why: Nepadės. Laikykite įjungimo mygtuką apie 10 sekundžių.
+        why: Nepadės. Apie 10 sekundžių laikykite nuspaustą įjungimo mygtuką.

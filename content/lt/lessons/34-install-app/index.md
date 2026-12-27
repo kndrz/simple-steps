@@ -55,7 +55,7 @@ short:
   - Spauskite didinamąjį stiklą ir parašykite programėlės pavadinimą.
   - Patikrinkite pavadinimą ir kūrėją. Pirma eilutė dažnai būna reklama.
   - Spauskite **Įdiegti** („iPhone“ – **Gauti**), palaukite ir atidarykite programėlę.
-  - Programėles imkite iš parduotuvės, ne iš nuorodos žinutėje.
+  - Programėles imkite iš parduotuvės, ne iš nuorodos žinutėje. Įdiegti liepia skambinantis žmogus? Padėkite ragelį.
 explain:
   diagram: flow
   parts: [store, {show: package, look: amber}, smartphone]
@@ -63,7 +63,7 @@ explain:
   lines:
     - Programėlių parduotuvė – kaip prekybos centras, tik telefone.
     - Susirandate lentyną, pasiimate, ko reikia, ir parsinešate namo – į telefoną.
-    - Nemokamos programėlės nieko nekainuoja.
+    - Įsidiegti nemokamą programėlę nieko nekainuoja. Bet kai kurios paskui siūlo mokamą prenumeratą.
     - Nebereikia? Išmetate. Vėliau galėsite pasiimti vėl.
 steps:
   - title: Kuri iš jų tikra?
@@ -71,7 +71,7 @@ steps:
     text: Ieškosite nemokamos enciklopedijos „Wikipedia“. Parduotuvė parodys kelias eilutes. Tikrą programėlę atpažinsite iš pavadinimo ir kūrėjo.
     compare:
       - text: '**Reklama** · žodžių žaidimas'
-        why: Reklama dažnai stovi pirma, nors jos neieškojote. „Android“ telefone jos žymė – **Remiama**, „iPhone“ – **Reklama**.
+        why: Reklama dažnai būna pirma, nors jos neieškojote. „Android“ telefone jos žymė – **Remiama**, „iPhone“ – **Reklama**.
         good: false
       - text: „Wikipidia“ · kūrėjas – nežinoma įmonė
         why: Pavadinime kita raidė, kūrėjas ne tas.
@@ -90,7 +90,7 @@ steps:
       alt: 'Du „Android“ telefonai. 1 – pradžios ekrane apibrėžta parduotuvės piktograma su trikampiu. 2 – atsidariusios parduotuvės viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu.'
       marked: [„Play“ parduotuvė, didinamąjį stiklą]
       unmarked: {Wikipedia: later}
-    tip: Ženklo nerandate? Pradžios ekraną braukite aukštyn – atsidarys visos programėlės. Didinamasis stiklas kartais būna ekrano apačioje. Parduotuvė prašo prisijungti? Jai reikia „Google“ paskyros.
+    tip: Piktogramos nerandate? Pradžios ekraną braukite aukštyn – pamatysite visas programėles. Didinamasis stiklas kartais būna ekrano apačioje. Parduotuvė prašo prisijungti? Jai reikia „Google“ paskyros.
   - title: Ieškokite parduotuvėje
     kind: do
     only: [iphone]
@@ -102,17 +102,17 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – pradžios ekrane apibrėžta parduotuvės piktograma su raide A. 2 – atsidariusios parduotuvės apačioje dešinėje apibrėžtas apskritas mygtukas su didinamuoju stiklu.'
       marked: [„App Store“, didinamąjį stiklą]
       unmarked: {Wikipedia: later}
-    tip: Ženklo nerandate? Pradžios ekraną braukite į kairę iki paskutinio puslapio – ten visos programėlės. Parduotuvė prašo prisijungti? Jai reikia „Apple“ paskyros.
+    tip: Piktogramos nerandate? Pradžios ekraną braukite į kairę iki paskutinio puslapio – ten visos programėlės. Parduotuvė prašo prisijungti? Jai reikia „Apple“ paskyros.
   - title: Patikrinkite ir įdiekite
     kind: do
     only: [android]
     away: true
-    text: Spauskite pavadinimą „Wikipedia“. Jos puslapyje po pavadinimu turi būti kūrėjas „Wikimedia Foundation“ (1). Jei taip, spauskite **Įdiegti** (2).
+    text: Spauskite pavadinimą „Wikipedia“. Programėlės puslapyje po pavadinimu turi būti kūrėjas „Wikimedia Foundation“ (1). Jei taip, spauskite **Įdiegti** (2).
     image:
       src: media/shared/apps/page-android.svg
       alt: 'Programėlės puslapis „Android“ parduotuvėje. Dešinėje padidinta: 1 – po pavadinimu „Wikipedia“ apibrėžtas kūrėjas „Wikimedia Foundation“, 2 – apibrėžtas platus tamsus mygtukas.'
       marked: [Įdiegti]
-    tip: Tikros programėlės puslapyje – milijonai atsisiuntimų. Vietoje **Įdiegti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
+    tip: „Wikipedia“ puslapyje – milijonai atsisiuntimų. Vietoje **Įdiegti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
   - title: Patikrinkite ir įdiekite
     kind: do
     only: [iphone]
@@ -120,14 +120,14 @@ steps:
     text: Sąraše spauskite pavadinimą „Wikipedia“, ne reklamą virš jo. Eilutėje su žvaigždutėmis raskite kūrėją (1). Jei tai „Wikimedia Foundation“, spauskite **Gauti** (2).
     image:
       src: media/shared/apps/page-iphone.svg
-      alt: 'Programėlės puslapis „iPhone“ parduotuvėje. Dešinėje padidinta: 1 – eilutės su žvaigždutėmis gale apibrėžtas žmogaus ženklas su kūrėjo vardu, 2 – prie pavadinimo apibrėžtas tamsus mygtukas.'
+      alt: 'Programėlės puslapis „iPhone“ parduotuvėje. Dešinėje padidinta: 1 – eilutės su žvaigždutėmis gale apibrėžtas žmogaus ženklas ir kūrėjo vardo pradžia, 2 – prie pavadinimo apibrėžtas tamsus mygtukas.'
       marked: [Gauti]
-    tip: Kūrėjo vardas nukirptas? Eilutę su žvaigždutėmis braukite į kairę. Vietoje **Gauti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
+    tip: Matote tik dalį kūrėjo vardo? Eilutę su žvaigždutėmis braukite į kairę. Vietoje **Gauti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
   - title: Atidarykite programėlę
     kind: do
     only: [android]
     away: true
-    text: Palaukite, kol programėlė įsidiegs. Vietoje vieno mygtuko atsiras du. Spauskite dešinįjį, ne „Pašalinti“ – programėlė atsidarys.
+    text: Palaukite, kol programėlė įsidiegs. Vietoje vieno mygtuko atsiras du. Spauskite dešinįjį, „Atidaryti“ (ne „Pašalinti“) – programėlė atsidarys.
     image:
       src: media/shared/apps/open-android.svg
       alt: 'Tas pats puslapis, kai programėlė įdiegta. Dešinėje padidinta: vietoje vieno mygtuko – du, apibrėžtas dešinysis, tamsus.'
@@ -147,10 +147,11 @@ steps:
   - title: Dabar – programėlė, kurios reikia jums
     kind: do
     away: true
-    text: Ieškokite programėlės, kurios reikia jums, pavyzdžiui, banko, orų ar autobusų bilietų. Reklamą (1) praleiskite. Atidarykite eilutę su tiksliu pavadinimu (2), patikrinkite kūrėją ir įdiekite.
+    text: Ieškokite jums reikalingos programėlės, pavyzdžiui, banko. Praleiskite reklamą (1), paspauskite eilutę su tiksliu pavadinimu (2), patikrinkite kūrėją ir įdiekite.
     image:
       src: media/shared/apps/results.svg
       alt: 'Paieškos rezultatai telefono parduotuvėje. Dešinėje padidinta: 1 – pirmoje eilutėje tamsi reklamos žymė, 2 – apibrėžta antroji eilutė.'
-    tip: Kūrėjas turi būti ta įmonė ar įstaiga, kurios programėlės ieškote, – pavyzdžiui, jūsų bankas.
+    tip: Kūrėjas turi būti ta įmonė ar įstaiga, kurios programėlės ieškote, – pavyzdžiui, jūsų bankas. Programėlė siūlo „3 dienas nemokamai“ ir prašo patvirtinti? Paskui pinigus ji nurašys pati. Tą langą uždarykite kryžiuku.
+    warning: 'Įdiegti liepia skambinantis žmogus? Padėkite ragelį: taip sukčiai perima telefoną.'
 ---
 Banko, orų ar autobusų bilietų programėlę įsidiegsite lygiai taip pat.

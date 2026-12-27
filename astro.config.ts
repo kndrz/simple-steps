@@ -7,6 +7,8 @@ import { loadConfig } from './src/lib/config';
 import { publicBuildProblem } from './src/lib/context';
 import { isLocaleCode } from './src/lib/locale-code';
 import { preloadFontsInBuild } from './scripts/lib/font-preload.mjs';
+import { frameGuardHash } from './scripts/lib/frame-guard.mjs';
+import { preloadModulesInBuild } from './scripts/lib/module-preload.mjs';
 import { unlinkedMedia } from './scripts/lib/scan.mjs';
 import { makeSmallCopies } from './scripts/lib/small-pictures.mjs';
 
@@ -80,6 +82,19 @@ const preloadFonts: AstroIntegration = {
   },
 };
 
+/** Start each page's scripts, and every file they import, together with its stylesheet (scripts/lib/module-preload.mjs). */
+const preloadModules: AstroIntegration = {
+  name: 'preload-modules',
+  hooks: { 'astro:build:done': ({ dir }) => preloadModulesInBuild(fileURLToPath(dir), site.basePath) },
+};
+
+/** The font either is there for the first drawing or waits for the next page: words never change under the reader. */
+const fontInTime = {
+  name: 'font-in-time',
+  transform: (code: string, id: string) =>
+    id.includes('@fontsource-variable') ? code.replaceAll('font-display: swap', 'font-display: optional') : undefined,
+};
+
 /** Remove the folders left empty under `path` (not `path` itself). */
 function removeEmptyDirs(path: string): void {
   if (!existsSync(path)) return;
@@ -101,7 +116,7 @@ function localeDirs(path: string): string[] {
 }
 
 export default defineConfig({
-  integrations: [noFakeOperator, dropDisabledLocaleMedia, smallPictures, preloadFonts],
+  integrations: [noFakeOperator, dropDisabledLocaleMedia, smallPictures, preloadFonts, preloadModules],
   site: site.url,
   base: site.basePath,
   output: 'static',
@@ -111,12 +126,14 @@ export default defineConfig({
   build: { format: 'directory' },
   // Lessons have no code blocks; Shiki's inline styles would also clash with the CSP.
   markdown: { syntaxHighlight: false },
+  vite: { plugins: [fontInTime] },
   security: {
     // Privacy by design: the browser may only talk to this site (plus the sync backend, if on).
     // Astro puts this in a <meta> tag on every page and adds hashes for its own scripts; there is
     // no 'unsafe-inline' or 'unsafe-eval' (check-dist fails on them). Headers a <meta> tag cannot
     // carry (frame-ancestors, Permissions-Policy, ...) are in public/_headers and docs/DEPLOY.md.
     csp: {
+      scriptDirective: { hashes: [frameGuardHash as `sha256-${string}`] },
       directives: [
         "default-src 'self'",
         "img-src 'self' data:",

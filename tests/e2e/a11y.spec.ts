@@ -16,6 +16,7 @@ import {
   guide,
   guideStepWith,
   guideUrl,
+  inScope,
   openStuck,
   scrollsSideways,
   switchedOffLessons,
@@ -116,7 +117,8 @@ async function axe(page: Page) {
 }
 
 test.describe('axe', () => {
-  for (const path of pages) {
+  // A lesson's pull request walks its own pages and every page that is no lesson's (helpers.ts, inScope).
+  for (const path of pages.filter((p) => mainScreens.includes(p) || inScope(p))) {
     // Phone run: the main screens are enough (the layout is the same template).
     test(`no serious issues: /${path}`, mainScreens.includes(path) ? {} : everyPage, async ({ page }) => {
       await page.goto(path);
@@ -388,9 +390,9 @@ test.describe('small screen (320px wide, the WCAG reflow size)', () => {
   // Every page, not only the main screens: a table on the privacy page was 20px too wide once.
   const others = config.locales.filter((l: string) => l !== config.defaultLocale);
   for (const l of config.locales as string[]) {
-    const ofLocale = pages.filter((p) =>
-      l === config.defaultLocale ? !others.some((o: string) => p.startsWith(`${o}/`)) : p.startsWith(`${l}/`),
-    );
+    const ofLocale = pages
+      .filter((p) => (l === config.defaultLocale ? !others.some((o: string) => p.startsWith(`${o}/`)) : p.startsWith(`${l}/`)))
+      .filter(inScope);
     // In parts of 50 pages: each part has its own time, and the two workers share them.
     const parts = Array.from({ length: Math.ceil(ofLocale.length / 50) }, (_, i) => ofLocale.slice(i * 50, (i + 1) * 50));
     // The desktop run only (everyPage): the screen size is the same in both runs.
@@ -514,8 +516,13 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
       ...(level ? [level] : []),
       'lessons/',
       'lessons/topics/',
+      ...at('practice/'),
       'who/',
       guideUrl,
+      // A lesson's first page whose level has a long name ("Lygis: Pažengusiems" ran past a 320px phone).
+      ...pages
+        .filter((p) => /^lessons\/[^/]+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('/levels/advanced/'))
+        .slice(0, 1),
       ...(learnFirst ? [learnFirst] : []),
       `${guideUrl}${guideStepWith('data-zoom')}/`,
       ...Object.values(steps).filter((p) => p !== undefined),
@@ -540,7 +547,8 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
     await page.setViewportSize({ width, height: 800 });
     for (const path of paths) {
       await page.goto(path);
-      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      // Twice the site's 20px root (base.css): 250%, not 200% (that is 1.6 times).
+      await page.evaluate(() => (document.documentElement.style.fontSize = '250%'));
       // The step fits itself again to the new text size (src/scripts/fit.ts).
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
       const found = await page.evaluate((doBlock) => {

@@ -1,0 +1,30 @@
+# Check yourself for lesson 208 (docs/LESSONS.md): every question is a new situation.
+# Translating: translate the words and names, keep the order of the answers and right:.
+check:
+  - question: You type “Dana”, and the phone at once makes it “Dane”. What do you do?
+    answers:
+      - text: I undo the change straight away.
+        right: true
+        why: The word you typed comes back.
+      - text: I delete the whole message.
+        why: No need. Undoing the one change is enough.
+      - text: I send it as it is; they'll get it.
+        why: They may not. Undo the change, then send.
+  - question: Every time, the phone changes the name of your street. What helps for good?
+    answers:
+      - text: Typing only in capital letters.
+        why: The phone corrects capitals too. Turn auto-correction off.
+      - text: Turning auto-correction off.
+        right: true
+        why: Then the phone stops changing words by itself.
+      - text: Getting another phone.
+        why: No need. One switch in the settings does it.
+  - question: You turned auto-correction off and typed “goof morning”. What happens?
+    answers:
+      - text: The phone corrects it anyway.
+        why: No. When it is off, it no longer changes words.
+      - text: The message won't send.
+        why: It sends. You just fix the typo yourself.
+      - text: “goof” stays; you fix it yourself.
+        right: true
+        why: The phone types exactly what you press.

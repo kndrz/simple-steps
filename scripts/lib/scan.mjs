@@ -5,9 +5,51 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-const EXTERNAL = /^(https?:)?\/\//i;
 /** Strings in bundled JS/CSS that are names, not requests. */
 const SAFE_URL_PREFIXES = ['http://www.w3.org/', 'https://www.w3.org/'];
+
+const NAMED_CHARACTERS = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", colon: ':', sol: '/', bsol: '\\', Tab: '\t', NewLine: '\n' };
+
+/** An attribute's value as the browser reads it: `&#47;`, `&#00047;` and `&sol;` are a slash. */
+const decoded = (value) =>
+  value.replace(/&(?:#0*(\d{1,6})|#x0*([\da-f]{1,5})|([a-z]+));?/gi, (all, dec, hex, name) =>
+    name ? (NAMED_CHARACTERS[name] ?? all) : String.fromCodePoint(dec ? Number(dec) : Number.parseInt(hex, 16)),
+  );
+
+/**
+ * The attributes of a tag (what stands between its name and its `>`), read as the browser reads
+ * them: `<a/href=x>` has one, and of two with the same name the first counts.
+ */
+function attributesOf(rest) {
+  const found = new Map();
+  for (const [, name, double, single, bare] of rest.matchAll(/([^\s"'>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g)) {
+    if (!found.has(name.toLowerCase())) found.set(name.toLowerCase(), decoded(double ?? single ?? bare ?? ''));
+  }
+  return found;
+}
+
+/**
+ * Every tag of a page with this name (a pattern): `[name, what stands before its ">"]`. A `>` in
+ * quotes does not end the tag; the next tag is looked for from the first one all the same, so a
+ * lone quote in a script hides nothing.
+ */
+function* tagsOf(html, name = '[a-zA-Z][\\w-]*') {
+  const quoted = /(?:[^>"']|"[^"]*"|'[^']*')*/.source;
+  for (const [, tag, whole, short] of html.matchAll(new RegExp(`<(${name})\\b(?=(${quoted}))([^>]*)`, 'gi')))
+    yield [tag.toLowerCase(), whole.length > short.length ? whole : short];
+}
+
+/**
+ * Does an address lead to another website? Asked of the browser's own rules (URL): `//host`, `/\\host`
+ * and `/<tab>/host` do too. Without `ownOrigin` every whole web address counts as another one.
+ */
+function leavesSite(address, ownOrigin) {
+  const base = ownOrigin || 'https://this-site.invalid';
+  if (/^[\w./#-]*$/.test(address) && !address.startsWith('//')) return false; // a plain path: most of them
+  if (!URL.canParse(address, base)) return false;
+  const url = new URL(address, base);
+  return /^https?:$/.test(url.protocol) && url.origin !== base;
+}
 
 /** Every file under a folder (relative paths). */
 export function walk(dir) {
@@ -63,35 +105,26 @@ export function unlinkedMedia(dist) {
  */
 export function externalRequestsInHtml(html, ownOrigin = '') {
   const found = [];
-  const tagRe = /<([a-zA-Z][\w-]*)\b([^>]*)>/g;
-  for (const m of html.matchAll(tagRe)) {
-    const tag = m[1].toLowerCase();
-    const attrs = m[2];
-    const attr = (name) => {
-      const a = attrs.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'));
-      return a ? (a[2] ?? a[3] ?? a[4]) : undefined;
-    };
-    if (tag === 'a') continue;
+  for (const [tag, rest] of tagsOf(html)) {
+    if (tag === 'a' || !/src|poster|data|action|background|manifest|href|http-equiv/i.test(rest)) continue;
+    const attrs = attributesOf(rest);
     for (const name of ['src', 'poster', 'data', 'action', 'formaction', 'background', 'manifest']) {
-      const v = attr(name);
-      if (v && EXTERNAL.test(v.trim())) found.push(`<${tag} ${name}="${v}">`);
+      const v = attrs.get(name);
+      if (v && leavesSite(v)) found.push(`<${tag} ${name}="${v}">`);
     }
-    const srcset = attr('srcset') ?? attr('imagesrcset');
-    if (srcset) {
-      for (const part of srcset.split(',')) {
-        const u = part.trim().split(/\s+/)[0];
-        if (EXTERNAL.test(u)) found.push(`<${tag} srcset="${u}">`);
-      }
+    for (const part of (attrs.get('srcset') ?? attrs.get('imagesrcset') ?? '').split(',')) {
+      const u = part.trim().split(/\s+/)[0];
+      if (u && leavesSite(u)) found.push(`<${tag} srcset="${u}">`);
     }
     if (tag === 'link') {
-      const v = attr('href');
-      const rel = (attr('rel') ?? '').toLowerCase();
+      const v = attrs.get('href');
+      const rel = (attrs.get('rel') ?? '').toLowerCase();
       const ownLink = ['canonical', 'alternate'].includes(rel) && ownOrigin && v?.startsWith(ownOrigin);
-      if (v && EXTERNAL.test(v.trim()) && !ownLink) found.push(`<link rel="${rel}" href="${v}">`);
+      if (v && leavesSite(v) && !ownLink) found.push(`<link rel="${rel}" href="${v}">`);
     }
-    if (tag === 'meta' && (attr('http-equiv') ?? '').toLowerCase() === 'refresh') {
-      const target = (attr('content') ?? '').replace(/^[^;]*;\s*url=/i, '');
-      if (EXTERNAL.test(target)) found.push(`<meta refresh to ${target}>`);
+    if (tag === 'meta' && attrs.get('http-equiv')?.toLowerCase() === 'refresh') {
+      const target = (attrs.get('content') ?? '').replace(/^[^;,]*[;,]?\s*(?:url\s*=\s*)?["']?/i, '');
+      if (leavesSite(target)) found.push(`<meta refresh to ${target}>`);
     }
   }
   for (const m of html.matchAll(/url\(\s*['"]?((?:https?:)?\/\/[^'")\s]+)/gi)) found.push(`url(${m[1]})`);
@@ -107,17 +140,14 @@ export function externalRequestsInHtml(html, ownOrigin = '') {
  */
 export function linksLeavingTheTab(html, ownOrigin = '') {
   const found = [];
-  for (const m of html.matchAll(/<a\b([^>]*)>/gi)) {
-    const attrs = m[1];
-    const attr = (name) => {
-      const a = attrs.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'));
-      return a ? (a[2] ?? a[3] ?? a[4]) : undefined;
-    };
-    const href = attr('href')?.trim();
-    if (!href || !EXTERNAL.test(href) || (ownOrigin && (href === ownOrigin || href.startsWith(`${ownOrigin}/`)))) continue;
-    const rel = (attr('rel') ?? '').toLowerCase().split(/\s+/);
-    if (attr('target') !== '_blank' || !rel.includes('noopener'))
-      found.push(`<a href="${href}"${attr('target') ? ` target="${attr('target')}"` : ''}${attr('rel') ? ` rel="${attr('rel')}"` : ''}>`);
+  for (const [, rest] of tagsOf(html, 'a')) {
+    const attrs = attributesOf(rest);
+    const href = attrs.get('href');
+    if (!href || !leavesSite(href, ownOrigin)) continue;
+    const target = attrs.get('target');
+    const rel = attrs.get('rel');
+    if (target !== '_blank' || !(rel ?? '').toLowerCase().split(/\s+/).includes('noopener'))
+      found.push(`<a href="${href}"${target ? ` target="${target}"` : ''}${rel ? ` rel="${rel}"` : ''}>`);
   }
   return found;
 }
@@ -185,6 +215,65 @@ export function findLeaks(text, { terms = [], patterns = [] }) {
   return hits;
 }
 
+/** What a drawing may be made of. Not among them: links, pictures, scripts, other documents, and what could change an address later (`set`, `animate`). */
+const DRAWING_ELEMENTS = new Set(
+  `svg g defs symbol use title desc metadata c2pa:manifest style
+  path rect circle ellipse line polyline polygon text tspan textPath marker
+  clipPath mask pattern linearGradient radialGradient stop
+  filter feBlend feColorMatrix feComposite feDropShadow feFlood feGaussianBlur feMerge feMergeNode feOffset`.split(/\s+/),
+);
+const TAG = /<\/?([A-Za-z][\w:.-]*)((?:\s+[A-Za-z_][\w:.-]*\s*=\s*(?:"[^"<]*"|'[^'<]*'))*)\s*\/?>/y;
+/** A way for a value or a style to reach another file, or to hide one: only `#part-of-this-drawing` is fine. */
+const REACHES_OUT = /url\((?!\s*['"]?#)|\/\/|@import|image-set|javascript:|data:|&#|\\/i;
+
+/**
+ * What is wrong in an SVG file of the site. Opened by its own address (a link sent to a learner, "Open
+ * image in new tab", the picture's link without JavaScript) it is a document of this site that no
+ * page's Content-Security-Policy covers: a script in it could read the progress kept in the browser
+ * and draw a sign-in page under the site's own address. So a drawing holds shapes, words and
+ * colours, each written the plain way, and nothing this does not know.
+ */
+export function drawingProblems(svg) {
+  const text = svg.replace(/^\uFEFF?<\?xml\s[^>]*\?>/, '').replace(/<!--[\s\S]*?-->/g, '');
+  const problems = new Set();
+  for (let at = text.indexOf('<'); at >= 0; at = text.indexOf('<', at)) {
+    TAG.lastIndex = at;
+    const tag = TAG.exec(text);
+    if (!tag) {
+      problems.add(`"${text.slice(at, at + 40).replace(/\s+/g, ' ')}": not a plain tag`);
+      at++;
+      continue;
+    }
+    at = TAG.lastIndex;
+    const [whole, name, attributes] = tag;
+    if (!DRAWING_ELEMENTS.has(name)) problems.add(`<${name}>: a drawing has shapes, words and colours only`);
+    for (const [, attribute, double, single] of attributes.matchAll(/([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+      const value = double ?? single;
+      const local = attribute.replace(/^.*:/, '').toLowerCase();
+      if (attribute === 'xmlns' || attribute.startsWith('xmlns:')) continue; // a name, never fetched
+      if (local.startsWith('on')) problems.add(`${attribute}="": no scripts in a drawing`);
+      else if (/^(href|src)$/.test(local) ? !/^#[\w-]+$/.test(value) : REACHES_OUT.test(value))
+        problems.add(`${attribute}="${value.slice(0, 60)}": a drawing uses its own parts only (#name)`);
+    }
+    if (name === 'style' && whole[1] !== '/' && !whole.endsWith('/>')) {
+      const end = text.indexOf('<', at);
+      const out = text.slice(at, end < 0 ? undefined : end).match(REACHES_OUT);
+      if (out) problems.add(`<style> with ${out[0]}: a drawing uses its own parts only (#name)`);
+    }
+  }
+  return [...problems];
+}
+
+/**
+ * Files of a kind the site does not publish: each kind below is read by a check, or shows nothing of
+ * its own in a browser. Another one (.xhtml, .pdf, .xml) may be a page without the pages' policy.
+ */
+export function strangeFiles(dist) {
+  const known =
+    /\.(html|js|mjs|css|json|webmanifest|txt|vtt|svg|webp|avif|png|jpe?g|gif|ico|mp4|webm|woff2|license)$|^(sitemap\.xml|_headers|_redirects|CNAME|\.nojekyll)$/;
+  return walk(dist).filter((f) => !known.test(f));
+}
+
 /** Run a check over every built file of some extensions; returns "file: problem" lines. */
 export function scanDist(dist, exts, check) {
   const problems = [];
@@ -198,6 +287,26 @@ export function scanDist(dist, exts, check) {
 
 /** Script types the browser does not run (data blocks); CSP does not apply to them. */
 const DATA_SCRIPT = /^(application\/(ld\+)?json|text\/plain)$/i;
+
+/** The inline scripts of a page that the browser runs: not a file (src), not a data block. */
+export function inlineScripts(html) {
+  const out = [];
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const type = m[1].match(/\stype="([^"]*)"/i)?.[1] ?? '';
+    if (!/\ssrc=/.test(m[1]) && !DATA_SCRIPT.test(type) && m[2].trim()) out.push(m[2]);
+  }
+  return out;
+}
+
+/**
+ * Lookbehinds ("(?<=…)", "(?<!…)") in a script the browser gets. Safari and iOS before 16.4 cannot
+ * read one: a regular expression written with it is a syntax error, and the browser drops the whole
+ * file (until 2026-12-26 one in src/lib/address-breaks.ts took the scripts of every step from those
+ * phones); one built from a string throws when it runs. Code that only the build runs may use them.
+ */
+export function lookbehindsInScript(text) {
+  return [...text.matchAll(/\(\?<[=!][^)\n]{0,40}\)?/g)].map((m) => m[0]);
+}
 
 /**
  * Content-Security-Policy problems in a built page: the policy must be there, must not allow
@@ -230,5 +339,25 @@ export function cspProblems(html) {
   if (handler) problems.push(`inline event handler ${handler[1]}=""`);
   if (/<[a-z][^>]*\sstyle\s*=/i.test(html)) problems.push('style="" attribute (blocked by the CSP; use a class)');
   if (/\shref\s*=\s*["']?\s*javascript:/i.test(html)) problems.push('javascript: link');
+  return problems;
+}
+
+/**
+ * Icons drawn from the page's sprite (src/lib/icons.ts): every `<use href="#…">` needs its
+ * `<symbol id="…">` on the same page, and each symbol is there once. A page that forgets to name an
+ * icon in `<Base icons>` would otherwise show an empty space where the icon was.
+ */
+export function iconSpriteProblems(html) {
+  const problems = [];
+  const symbols = [...html.matchAll(/<symbol\b[^>]*\sid="([^"]+)"/gi)].map((m) => m[1]);
+  const seen = new Set();
+  for (const id of symbols) {
+    if (seen.has(id)) problems.push(`<symbol id="${id}"> twice on the page`);
+    seen.add(id);
+  }
+  const used = new Set([...html.matchAll(/<use\b[^>]*\shref="#([^"]+)"/gi)].map((m) => m[1]));
+  for (const id of used) {
+    if (!seen.has(id)) problems.push(`<use href="#${id}"> without its <symbol> on the page (name the icon in <Base icons>)`);
+  }
   return problems;
 }

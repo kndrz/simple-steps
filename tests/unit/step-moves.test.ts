@@ -8,8 +8,8 @@
 import { describe, expect, it } from 'vitest';
 import { contentLangs, lessonIds, readLesson } from '../../scripts/lib/lessons';
 import { LocalProgressStore } from '../../src/lib/progress/local';
-import { applyMoves, moveLesson, STEP_MOVES, type StepMove } from '../../src/lib/progress/moves';
-import { lessonView } from '../../src/lib/progress/state';
+import { applyMoves, moveLesson, noteAdded, STEP_MOVES, type StepMove } from '../../src/lib/progress/moves';
+import { lessonToContinue, lessonView, nextLessonId } from '../../src/lib/progress/state';
 import type { KeyValueStorage, LessonProgress, ProgressData } from '../../src/lib/progress/types';
 
 class MemoryStorage implements KeyValueStorage {
@@ -69,7 +69,8 @@ describe('step moves on a device saved before them', () => {
     const lessons = new LocalProgressStore('site', storage).get().lessons;
     // Lessons 6 and 11 lose step 1: the later steps move one down. Lesson 11's step 1 later gets a
     // computer's version (2), which gets its tick too; rewritten, its step 2 gets a computer's version (3).
-    expect(lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 2], doneSteps: [1] });
+    // Lesson 6's photo step (2) later gets an iPhone's version (3), which counts as seen too (walk320-06).
+    expect(lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 2, 3], doneSteps: [1] });
     expect(lessons['11-explain-document']).toMatchObject({ seenSteps: [1, 2, 3], doneSteps: [1, 2, 3] });
     // Lessons 10 and 12 got a step and lost it again: back on the numbers the device had.
     expect(lessons['10-client-reply']).toMatchObject({ seenSteps: [1, 2, 3, 4], doneSteps: [1, 2, 3] });
@@ -209,6 +210,15 @@ describe('step moves on a device saved before them', () => {
     });
   });
 
+  it('lesson 80: an iPhone\'s "Open security" (2) after Android\'s; the later steps move on, the old tick of 1 goes to both', () => {
+    const before = STEP_MOVES.map((m) => m.id).filter((id) => id !== '2026-12-walk-80');
+    const data = progress({ '80-two-step': lesson([1, 2, 3], [1, 3]) });
+    expect(applyMoves(data, before).lessons['80-two-step']).toMatchObject({
+      seenSteps: [1, 2, 3, 4],
+      doneSteps: [1, 2, 4],
+    });
+  });
+
   it('never move twice: a second read changes nothing', () => {
     const storage = oldDevice({ a: oldLessons() });
     new LocalProgressStore('site', storage).get();
@@ -237,10 +247,11 @@ describe('step moves on a device saved before them', () => {
     });
     const store = new LocalProgressStore('site', storage);
     expect(store.get('a').lessons['06-letter-photo']?.doneSteps).toEqual([1]);
-    expect(store.get('b').lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 5], doneSteps: [5] });
+    // Lesson 6's later steps move up one more when its photo step splits per phone (walk320-06).
+    expect(store.get('b').lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 6], doneSteps: [6] });
     // Lesson 11 lost its step 1 (simple-11), then got a computer's step 2 (clear-11): 7 → 6 → 7; its
-    // computer's steps 3 and 5 (computer-11) put it at 9.
-    expect(store.get('c').lessons['11-explain-document']).toMatchObject({ seenSteps: [9], doneSteps: [9] });
+    // computer's steps 3 and 5 (computer-11) put it at 9, and the iPhone's photo step (walk320-11) at 10.
+    expect(store.get('c').lessons['11-explain-document']).toMatchObject({ seenSteps: [10], doneSteps: [10] });
   });
 
   it('keep a lesson without ticks without ticks, and its finish and dates', () => {
@@ -248,8 +259,130 @@ describe('step moves on a device saved before them', () => {
     expect(new LocalProgressStore('site', storage).get().lessons['06-letter-photo']).toEqual({
       seenSteps: [1],
       finishedAt: at,
+      added: [1, 2, 3], // it was rewritten whole since (below)
       updatedAt: at,
     });
+  });
+});
+
+/**
+ * Decision 012: a finished lesson stays finished when we change it later. From 23 to 26 December
+ * 2026 twenty-six lessons were rewritten whole: their old steps went out with their ticks, and a
+ * learner who had finished one found it at "Reached the end", 0 tasks done, with home's big key
+ * leading back to it (finding 13 of the 2026-12-26 review).
+ */
+describe('a finished lesson stays finished when we change it', () => {
+  const done = (l: LessonProgress, finishedAt = at): LessonProgress => ({ ...l, finishedAt });
+  /** A time after which devices note what comes in by themselves (moves.ts › noteAdded). */
+  const noted = '2026-12-27T10:00:00.000Z';
+  /** The rows a device had applied before row `id` came. */
+  const upTo = (id: string) =>
+    STEP_MOVES.slice(
+      0,
+      STEP_MOVES.findIndex((m) => m.id === id),
+    ).map((m) => m.id);
+  const state = (l: LessonProgress | undefined, steps: number, ticks: number[]) => lessonView(l, { steps, ticks }).status;
+  const read = (lessons: Record<string, LessonProgress>, moves: string[]) => {
+    const storage = new MemoryStorage();
+    const profiles = [{ id: 'a', label: 'a', createdAt: at }];
+    storage.setItem(KEY, JSON.stringify({ version: 1, moves, activeProfileId: 'a', profiles, progress: { a: progress(lessons) } }));
+    return { storage, lessons: new LocalProgressStore('site', storage).get().lessons };
+  };
+
+  it('a step that comes in after the end is noted, and moves along with the later rows', () => {
+    const row = (inserted: number[], removed?: number[], copied?: [number, number][]): StepMove => ({
+      id: 'x',
+      lesson: 'l',
+      inserted,
+      ...(removed ? { removed } : {}),
+      ...(copied ? { copied } : {}),
+    });
+    const one = moveLesson(done(lesson([1, 2], [1, 2])), row([2]));
+    expect(one).toEqual({ ...done(lesson([1, 3], [1, 3])), added: [2] });
+    expect(moveLesson(one, row([1])).added).toEqual([1, 3]);
+    expect(moveLesson(one, row([], [2])), 'a step that came in and went out again').toEqual(done(lesson([1, 2], [1, 2])));
+    // Rewritten whole: every step is new.
+    expect(moveLesson(one, row([1, 2], [1, 2, 3])).added).toEqual([1, 2]);
+    // Not reached to its end: nothing to note, the new step is asked for like the others.
+    expect(moveLesson(lesson([1, 2], [1, 2]), row([2])).added).toBeUndefined();
+    // Another device's version of an old step is not new (its tick came along); of a new step it is.
+    expect(moveLesson(done(lesson([1, 2], [1])), row([3], [], [[2, 3]])).added).toBeUndefined();
+    expect(moveLesson(one, row([3], [], [[2, 3]])).added).toEqual([2, 3]);
+  });
+
+  it('rewritten whole: finished, nothing leads back to it, and it says "Updated" until its steps were opened', () => {
+    // Lesson 5 before its rework: 5 steps, every task done.
+    const { lessons } = read({ '05-first-ai-question': done(lesson([1, 2, 3, 4, 5], [2, 3, 4])) }, upTo('2026-12-rework-05'));
+    const now = lessons['05-first-ai-question']!;
+    expect([now.seenSteps, now.doneSteps]).toEqual([[], []]);
+    expect(state(now, 7, [2, 3, 4, 5, 6, 7])).toEqual({ state: 'finished', ticked: 0, toDo: 6, updated: true });
+    const walk = [{ id: '05-first-ai-question' }, { id: '06-letter-photo' }];
+    expect(nextLessonId(walk, lessons, (id) => id === '05-first-ai-question')).toBe('06-letter-photo');
+    expect(lessonToContinue([{ id: '05-first-ai-question', state: 'finished' }], lessons)).toBeUndefined();
+    // Looked at again, no task done: still finished, and no longer "Updated".
+    expect(state({ ...now, seenSteps: [1, 2, 3, 4, 5, 6, 7] }, 7, [2, 3, 4, 5, 6, 7])).toEqual({ state: 'finished', ticked: 0, toDo: 6 });
+  });
+
+  it('one task added: finished stays finished; a task skipped before stays skipped', () => {
+    // Lesson 17 before its step 4 came in (2026-12-step4-17): tasks on steps 2 and 3.
+    const before = upTo('2026-12-step4-17');
+    const moved = (l: LessonProgress) => read({ '17-gemini': l }, before).lessons['17-gemini'];
+    const all = moved(done(lesson([1, 2, 3], [2, 3]), noted));
+    expect(all).toEqual({ ...done(lesson([1, 2, 3], [2, 3]), noted), added: [4] });
+    expect(state(all, 4, [2, 3, 4])).toEqual({ state: 'finished', ticked: 2, toDo: 3, updated: true });
+    const skipped = moved(done(lesson([1, 2, 3], [3]), noted));
+    expect(lessonView(skipped, { steps: 4, ticks: [2, 3, 4] })).toMatchObject({
+      status: { state: 'end', ticked: 1, toDo: 3 },
+      view: { resume: 2, position: 2 }, // the task they skipped, not the new one
+    });
+    // Not finished: the new task counts like the others.
+    expect(state(moved(lesson([1, 2, 3], [2, 3])), 4, [2, 3, 4])).toEqual({ state: 'started', ticked: 2, toDo: 3 });
+  });
+
+  it('a device that moved its steps before this was noted gets its finished lessons back, once', () => {
+    const every = STEP_MOVES.map((m) => m.id);
+    const old = {
+      '05-first-ai-question': done(lesson([1, 2], [])), // rewritten, then opened again up to step 2
+      '17-gemini': lesson([1], []), // begun, never finished
+      '01-email': done(lesson([1, 2, 3], [2]), noted), // its new version, a task skipped
+      '02-search': done(lesson([1, 2], [1])), // never moved
+    };
+    const { storage, lessons } = read(old, every);
+    expect(lessons['05-first-ai-question']).toEqual({ ...old['05-first-ai-question'], added: [1, 2, 3, 4, 5, 6, 7] });
+    expect(state(lessons['05-first-ai-question'], 7, [2, 3, 4, 5, 6, 7]).state).toBe('finished');
+    for (const id of ['17-gemini', '01-email', '02-search'] as const) expect(lessons[id], id).toEqual(old[id]);
+    // Written down, and read again without another change.
+    const saved = storage.getItem(KEY)!;
+    expect(JSON.parse(saved).progress.a.lessons['05-first-ai-question'].added).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    new LocalProgressStore('site', storage).get();
+    expect(storage.getItem(KEY)).toBe(saved);
+    const same = progress(lessons);
+    expect(noteAdded(same, every)).toBe(same);
+  });
+
+  it('every lesson rewritten whole so far is finished on a device that had finished it, whichever way it learns of it', () => {
+    const whole = STEP_MOVES.filter((m) => /-(rework|pattern)-/.test(m.id) && m.lesson !== '00-how-to-use');
+    expect(whole.length).toBeGreaterThanOrEqual(26);
+    for (const row of whole) {
+      const old = { [row.lesson]: done(lesson([...row.removed!], [...row.removed!])) };
+      // The steps of today, per device where they are.
+      const { steps, platforms } = readLesson('en', row.lesson).data as {
+        steps: { kind?: string; only?: string[] }[];
+        platforms?: string[];
+      };
+      const ticks = steps.flatMap((s, i) => (s.kind === 'do' ? [i + 1] : []));
+      const devices = platforms?.length ? platforms : ['windows'];
+      const lists = Object.fromEntries(devices.map((d) => [d, steps.flatMap((s, i) => (!s.only || s.only.includes(d) ? [i + 1] : []))]));
+      const fresh = read(old, upTo(row.id)).lessons[row.lesson];
+      // The same device, had it opened the site before devices noted it: its steps moved, no note.
+      const { added: _, ...moved } = fresh!;
+      const late = read(
+        { [row.lesson]: moved },
+        STEP_MOVES.map((m) => m.id),
+      ).lessons[row.lesson];
+      for (const l of [fresh, late])
+        for (const d of devices) expect(lessonView(l, { steps: lists, ticks }, d).status.state, `${row.id} on ${d}`).toBe('finished');
+    }
   });
 });
 

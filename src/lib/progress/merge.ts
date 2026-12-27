@@ -1,4 +1,5 @@
 import { mergeLookBack } from './look-back';
+import { STEP_MOVES } from './moves';
 import type { LessonProgress, ProgressData, SyncProgress } from './types';
 
 export function emptyProgress(now = new Date().toISOString()): ProgressData {
@@ -43,8 +44,9 @@ function pick(a: Tick, aLesson: string, b: Tick, bLesson: string): Tick {
 /**
  * Combine two copies of a learner's progress (the device and the account, or a card) without
  * losing anything: steps seen are a union, the first finish wins, each tick keeps its later
- * change (a tick taken away on one device goes away on the others too), and the look backs keep
- * the higher count (only the device has them: the account and a card never hold any).
+ * change (a tick taken away on one device goes away on the others too), the look backs keep
+ * the higher count (only the device has them: the account and a card never hold any), and the steps
+ * that came in after the end (`added`) are a union: finished on either side is finished.
  */
 export function mergeProgress(a: ProgressData, b: ProgressData): ProgressData {
   const lessons: Record<string, LessonProgress> = {};
@@ -76,6 +78,8 @@ export function mergeProgress(a: ProgressData, b: ProgressData): ProgressData {
     if (finishedAt) merged.finishedAt = finishedAt;
     const lookBack = mergeLookBack(x.lookBack, y.lookBack);
     if (lookBack) merged.lookBack = lookBack;
+    const added = [...new Set([...(x.added ?? []), ...(y.added ?? [])])].sort((m, n) => m - n);
+    if (added.length) merged.added = added;
     lessons[id] = merged;
   }
   return { version: 1, lessons, updatedAt: later(a.updatedAt, b.updatedAt)! };
@@ -113,7 +117,27 @@ export function syncPayload(p: ProgressData, finished: (id: string, lesson: Less
     if (!Object.keys(tickedAt).length && !finishedAt) continue;
     lessons[id] = { doneSteps: [...(l.doneSteps ?? [])], tickedAt, ...(finishedAt ? { finishedAt } : {}) };
   }
-  return { version: 1, lessons };
+  // The step numbering these ticks are in: a server on another one stores nothing (server/pb_hooks/lib/core.js › STEP_REVISION).
+  return { version: 1, moves: STEP_MOVES.length, lessons };
+}
+
+/**
+ * What the account answers, as this device keeps it. The account is only told of a lesson finished
+ * (syncPayload), so a task of today without a tick there came into the lesson after its end: it is
+ * noted (`added`), and the lesson is finished on the learner's other devices too.
+ */
+export function fromAccount(
+  server: ProgressData,
+  finished: (id: string, lesson: LessonProgress) => boolean,
+  /** The lesson's tasks today, on any device (state.ts › LessonFacts.ticks). */
+  tasks: (id: string) => readonly number[],
+): ProgressData {
+  const lessons: ProgressData['lessons'] = {};
+  for (const [id, l] of Object.entries(server.lessons)) {
+    const added = l.finishedAt && !finished(id, l) ? tasks(id).filter((n) => !l.doneSteps?.includes(n)) : [];
+    lessons[id] = added.length ? { ...l, added } : l;
+  }
+  return { ...server, lessons };
 }
 
 /** First step not seen yet (1-based), or null when every step is seen. */

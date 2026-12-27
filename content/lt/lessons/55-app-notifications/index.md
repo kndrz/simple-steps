@@ -25,9 +25,9 @@ skills: {app-notifications: Išjungti vienos programėlės pranešimus}
 platforms: [android, iphone]
 short:
   - Kiekviena programėlė turi savo pranešimų jungiklį. Išjungus vieną, kitos veikia kaip veikusios.
-  - „Android“ telefone atidarykite **Nustatymai** › **Pranešimai** › **Programų pranešimai** ir išjunkite jungiklį prie trukdančios programėlės.
-  - „iPhone“ telefone atidarykite **Nustatymai** › **Pranešimai**, paspauskite programėlę ir išjunkite **Leisti pranešimus**.
-  - Persigalvojote? Įjunkite tą patį jungiklį vėl.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Pranešimai**, tada **Programų pranešimai** ir išjunkite jungiklį prie trukdančios programėlės.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Pranešimai**, tada trukdančios programėlės pavadinimą ir išjunkite jungiklį **Leisti pranešimus**.
+  - Persigalvojote? Vėl įjunkite tą patį jungiklį.
 steps:
   - title: Kam to reikia
     kind: read
@@ -59,7 +59,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite telefono nustatymus – pradžios ekrane paspauskite pilką krumpliaratį. Paspauskite **Pranešimai** (1). Žemiau, skiltyje „Pranešimų stilius“, paspauskite programėlę, kuri jums trukdo (2).
+    text: Atidarykite telefono nustatymus – pradžios ekrane paspauskite pilką krumpliaratį. Paspauskite **Pranešimai** (1). Žemiau, skiltyje „Pranešimų stilius“, paspauskite jums trukdančios programėlės pavadinimą (2).
     image:
       src: media/shared/notifications/notifications-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – programėlių sąraše apibrėžta antroji eilutė.'
@@ -69,10 +69,10 @@ steps:
     only: [iphone]
     away: true
     sensitive: false
-    text: Viršuje išjunkite **Leisti pranešimus** (1). Jungiklis pasislinks į kairę ir taps pilkas, o žemiau esantys nustatymai dings. Banko ir „Smart-ID“ pranešimų neišjunkite.
+    text: Viršuje išjunkite jungiklį **Leisti pranešimus** (1). Jis pasislinks į kairę ir taps pilkas, o žemiau esantys nustatymai dings. Banko ir „Smart-ID“ pranešimų neišjunkite.
     image:
       src: media/shared/notifications/notifications-off-iphone.svg
       alt: '„iPhone“ ekranas. 1 – viršuje apibrėžtas išjungtas, pilkas jungiklis, žemiau tuščia.'
       marked: [Leisti pranešimus]
 ---
-Banko ir „Smart-ID“ pranešimais patvirtinate prisijungimą ir mokėjimus, todėl jų neišjunkite. Pasigedote tos programėlės pranešimų? Įjunkite jos jungiklį vėl. Norite tylos visam telefonui, pavyzdžiui, per susirinkimą? Tam yra telefono tylos režimas.
+Banko ir „Smart-ID“ pranešimais patvirtinate prisijungimą ir mokėjimus, todėl jų neišjunkite. Pasigedote tos programėlės pranešimų? Vėl įjunkite jos jungiklį. Norite tylos visam telefonui, pavyzdžiui, per susirinkimą? Tam yra telefono tylos režimas.

@@ -181,10 +181,11 @@ export interface View {
  * differs by device) or its number of steps (one list for every device, 1 … n). For a lesson that
  * is the same everywhere `seen` and `allSeen` mean what "Steps seen" and `resumeStep` always meant.
  * A ticked step counts as seen. `ticks` (the lesson's tasks): a lesson finished on one device
- * keeps that device when no address names one (deviceFor › `finished`).
+ * keeps that device when no address names one (deviceFor › `finished`): one with every task ticked,
+ * else one where only tasks that came in after its end (`added`, types.ts) are not.
  */
 export function viewFor(
-  progress: { seenSteps: readonly number[]; doneSteps?: readonly number[]; finishedAt?: string } | undefined,
+  progress: { seenSteps: readonly number[]; doneSteps?: readonly number[]; finishedAt?: string; added?: readonly number[] } | undefined,
   steps: Variants | number,
   urlDevice?: string,
   ticks?: readonly number[],
@@ -197,12 +198,14 @@ export function viewFor(
   if (typeof steps === 'number') {
     list = Array.from({ length: Math.max(0, steps) }, (_, i) => i + 1);
   } else {
-    // Finished (state.ts › lessonStatus): the end reached and every task of the device ticked.
-    const done = new Set(progress?.doneSteps ?? []);
-    const finished =
+    // Finished (state.ts › lessonStatus): the end reached and every task of the device ticked, or added since.
+    const on = (settled: readonly number[]) =>
       progress?.finishedAt && ticks
-        ? Object.keys(steps).filter((d) => (steps[d] ?? []).every((n) => !ticks.includes(n) || done.has(n)))
+        ? Object.keys(steps).filter((d) => (steps[d] ?? []).every((n) => !ticks.includes(n) || settled.includes(n)))
         : [];
+    const done = progress?.doneSteps ?? [];
+    const ticked = on(done);
+    const finished = ticked.length ? ticked : on([...done, ...(progress?.added ?? [])]);
     ({ device, known } = deviceFor(seenSteps, steps, urlDevice, finished));
     list = steps[device] ?? [];
   }

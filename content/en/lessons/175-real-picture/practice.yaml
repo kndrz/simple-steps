@@ -1,0 +1,30 @@
+# Check yourself for lesson 175 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: An ad shows a lovely flat. The search finds the same photos in an ad from another city. The owner wants a deposit. What do you do?
+    answers:
+      - text: I pay the deposit before someone else takes the flat.
+        why: The same photos in another city are a sign that the flat may not exist.
+      - text: I ask for more photos, and then I pay.
+        why: Other photos can be taken from elsewhere too. They don't prove there is a flat.
+      - text: I pay nothing until I have seen the flat.
+        right: true
+        why: The photos were taken from elsewhere, so only the flat itself can be trusted.
+  - question: A friend sends you a photo of a shark swimming down a flooded street. The search finds nothing. What does that mean?
+    answers:
+      - text: It's still not clear if it's real.
+        right: true
+        why: The photo may be new, or made by AI. Check whether well-known news websites write about it.
+      - text: It's real, because it isn't anywhere else.
+        why: The search shows only what it has already seen. It can miss a photo that is new or made by AI.
+      - text: It's fake, because the search would find a real one.
+        why: A real photo may not have been shown anywhere yet.
+  - question: Someone asks for money for Rex, a sick dog. The search finds the same dog in an article from two years ago, under a different name. What do you think?
+    answers:
+      - text: The article is old, so it doesn't matter.
+        why: It does matter. It shows that the photo existed before this request.
+      - text: The photo was taken from elsewhere, so I don't give.
+        right: true
+        why: The other name and the old date show that you can't trust the story.
+      - text: The dog is real, so the request is real too.
+        why: The dog may be real, but the story about it can be made up.

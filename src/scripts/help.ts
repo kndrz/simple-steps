@@ -4,6 +4,7 @@
  * Nothing is sent anywhere by this website.
  */
 import { canDialog, closeOnBackdrop, openDialog } from './dialog';
+import { shareKey } from './share';
 
 export function initHelp() {
   const section = document.querySelector<HTMLElement>('[data-help]');
@@ -50,24 +51,10 @@ function initShare(section: HTMLElement) {
   const button = section.querySelector<HTMLButtonElement>('[data-share]');
   const status = section.querySelector<HTMLElement>('[data-share-status]');
   if (!item || !button || !status) return;
-  const canShare = typeof navigator.share === 'function';
-  const canCopy = !!navigator.clipboard?.writeText;
-  if (!canShare && !canCopy) return;
-  item.hidden = false;
-
-  const url = location.href.split('#')[0] ?? location.href;
-  const copy = async () => {
-    await navigator.clipboard.writeText(url);
-    status.textContent = button.dataset.copied ?? '';
-  };
-  button.addEventListener('click', async () => {
-    status.textContent = '';
-    try {
-      if (canShare) await navigator.share({ title: document.title, text: button.dataset.shareText, url });
-      else await copy();
-    } catch (err) {
-      // Closing the share sheet is not an error. Anything else: fall back to copying the link.
-      if ((err as DOMException)?.name !== 'AbortError' && canCopy) await copy().catch(() => {});
-    }
+  // The step's own address, without what follows # (a fragment is this device's, not the helper's).
+  // A step whose screen holds something private (`sensitive:`, data-sensitive) writes nothing to the
+  // clipboard: a page that fills it is how a fake check robs people (the fake-captcha lesson).
+  item.hidden = !shareKey(button, status, () => location.href.split('#')[0] ?? location.href, {
+    copy: !section.hasAttribute('data-sensitive'),
   });
 }

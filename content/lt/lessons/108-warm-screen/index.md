@@ -12,9 +12,11 @@
 # - „Windows“: „Parametrai“ („Windows“ + I) › „Sistema“ › „Ekranas“ › naktinis apšvietimas su tvarkaraščiu
 #   (Microsoft „Set your display for night time in Windows“). Tikslūs lietuviški žodžiai nepatikrinti, todėl
 #   tekstas jų nevartoja.
-# - „Mac“: „System Settings“ › „Displays“ › „Night Shift…“ › „Schedule“ („Apple“ „Mac User Guide“, mchl97bc676d).
-# - „Chromebook“: laikrodis › krumpliaratis › „Įrenginys“ › „Ekranai“ › „Nakties šviesa“ su tvarkaraščiu (Google
-#   „Chromebook“ pagalba, support.google.com/chromebook/answer/7314478?hl=lt). Žodžiai nepatikrinti – tekstas aprašo.
+# - „Mac“: „System Settings“ › „Displays“ › mygtukas „Night Shift…“ › išskleidžiamasis meniu „Schedule“ › „Custom“
+#   („Apple“ „Mac User Guide“, mchl97bc676d). Jungiklis „Turn on until…“ įjungia iš karto, be tvarkaraščio.
+# - „Chromebook“: laikrodis › krumpliaratis › „Įrenginys“ › „Ekranai“ › jungiklis „Nakties šviesa“, po juo – tvarkaraščio
+#   pasirinkimai (savas laikas, nuo saulėlydžio iki saulėtekio, niekada) (Google „Chromebook“ pagalba,
+#   support.google.com/chromebook/answer/9145848). Žodžiai nepatikrinti – tekstas aprašo.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/warm/).
 id: 108-warm-screen
 status: published
@@ -22,8 +24,8 @@ order: 348
 group: device
 reviewed: 2026-12-26
 unverified: "Nakties ekrano nustatymų vietos kiekviename įrenginyje niekas nepatikrino tikrame įrenginyje"
-title: Pašiltinkite ekrano spalvas vakare
-summary: Vakare ekranas akina? Įjunkite šiltesnes spalvas – jos įsijungs pačios nustatytu laiku.
+title: Vakare įjunkite šiltesnes ekrano spalvas
+summary: Vakare ekranas akina? Nustatykite šiltesnes spalvas – jos įsijungs pačios pasirinktu laiku.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -33,7 +35,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Telefone ar kompiuteryje yra nakties režimas – vakare ekranas tampa gelsvesnis.
   - Įjunkite jį ir nustatykite laiką, pavyzdžiui, nuo 22:00 iki 7:00.
-  - Toliau jis įsijungs ir išsijungs pats.
+  - Paskui jis įsijungs ir išsijungs pats.
   - Spalvos tik pašiltėja – viskas veikia kaip anksčiau.
 steps:
   - title: Kas vakare patogiau akims?
@@ -47,8 +49,8 @@ steps:
       - text: Kas vakarą perjunginėti ranka
         why: Lengva pamiršti.
         good: false
-      - text: Įjungti šiltas spalvas pagal laiką
-        why: Tinka. Ekranas pats pašiltės vakare ir grįš ryte.
+      - text: Įjungti šiltas spalvas nustatytu laiku
+        why: Tinka. Vakare spalvos pačios pašiltės, o ryte vėl bus įprastos.
         good: true
   - title: Įjunkite nakties šviesą
     kind: do
@@ -63,18 +65,18 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai**, tada **Ekranas ir šviesumas**. Pasirinkite **Night Shift** (1). Įjunkite **Suplanuota** ir nustatykite laiką (2).
+    text: Atidarykite programėlę **Nustatymai**, tada skiltį **Ekranas ir šviesumas**. Pasirinkite **Night Shift** (1). Įjunkite jungiklį **Suplanuota** ir nustatykite laiką (2).
     image:
       src: media/shared/warm/warm-iphone.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su mėnuliu. 2 – kitame ekrane apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'
       marked: [Night Shift, Suplanuota]
       unmarked: {Nustatymai: earlier, Ekranas ir šviesumas: earlier}
-    tip: Norite savo laiko, ne nuo saulėlydžio? Pasirinkite pritaikytą grafiką.
+    tip: Norite patys pasirinkti laiką, o ne nuo saulėlydžio iki saulėtekio? Pasirinkite pritaikytą grafiką.
   - title: Įjunkite nakties šviesą
     kind: do
     only: [windows]
     away: true
-    text: Kartu paspauskite „Windows“ klavišą ir „I“. Atidarykite skiltį apie sistemą, tada apie ekraną. Pasirinkite eilutę su mėnuliu (1). Įjunkite tvarkaraštį ir nustatykite laiką (2).
+    text: Laikydami nuspaustą „Windows“ klavišą, paspauskite I. Atidarykite skiltį apie sistemą, tada apie ekraną. Pasirinkite eilutę su mėnuliu (1). Įjunkite tvarkaraštį ir nustatykite laiką (2).
     image:
       src: media/shared/warm/warm-computer.svg
       alt: 'Nustatymų langas. 1 – apibrėžta eilutė su mėnuliu. 2 – apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'
@@ -82,19 +84,19 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Atidarykite nustatymus (**System Settings**), tada **Displays**. Paspauskite **Night Shift** (1). Įjunkite tvarkaraštį ir nustatykite laiką (2).
+    text: Atidarykite nustatymus (**System Settings**), tada ekranus (**Displays**). Apačioje paspauskite **Night Shift** (1). Tvarkaraštyje (**Schedule**) pasirinkite savo laiką (**Custom**) ir jį nustatykite (2).
     image:
       src: media/shared/warm/warm-mac.svg
-      alt: 'Nustatymų langas. 1 – apibrėžta eilutė su mėnuliu. 2 – apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'
-      marked: [Night Shift]
-      unmarked: {System Settings: earlier, Displays: earlier}
+      alt: 'Nustatymų langas. 1 – apačioje apibrėžtas mygtukas su mėnuliu. 2 – atsidariusiame lange apibrėžtas išskleidžiamasis meniu ir laikas nuo 22:00 iki 7:00.'
+      marked: [Night Shift, Schedule]
+      unmarked: {System Settings: earlier, Displays: earlier, Custom: later}
   - title: Įjunkite nakties šviesą
     kind: do
     only: [chromebook]
     away: true
-    text: Apačioje dešinėje paspauskite laikrodį, tada krumpliaratį. Atidarykite skiltį apie įrenginį, tada apie ekranus. Pasirinkite eilutę su mėnuliu (1). Įjunkite tvarkaraštį ir nustatykite laiką (2).
+    text: Apačioje dešinėje paspauskite laikrodį, tada krumpliaratį. Atidarykite skiltį apie įrenginį, tada apie ekranus. Įjunkite nakties šviesą (1). Tvarkaraštyje pasirinkite savo laiką ir jį nustatykite (2).
     image:
-      src: media/shared/warm/warm-computer.svg
-      alt: 'Nustatymų langas. 1 – apibrėžta eilutė su mėnuliu. 2 – apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'
+      src: media/shared/warm/warm-chromebook.svg
+      alt: 'Nustatymų langas. 1 – apibrėžtas jungiklis eilutėje su mėnuliu. 2 – apibrėžtas pasirinkimų sąrašas ir laikas nuo 22:00 iki 7:00.'
 ---
 Per geltona? Tame pačiame lange slankikliu pasirinkite, kiek šiltos bus spalvos.

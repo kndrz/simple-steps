@@ -14,12 +14,12 @@ check:
   - question: Nuotraukoje netilpo eilutė su suma. Ką darote?
     answers:
       - text: Siunčiu. DI atspės.
-        why: DI neperskaitys to, ko nėra nuotraukoje, o spėjimas – ne jūsų laiškas.
-      - text: Fotografuoju dar kartą, kad tilptų visas lapas.
+        why: DI neperskaitys to, ko nėra nuotraukoje, todėl gali tik spėlioti.
+      - text: Fotografuoju dar kartą, kad tilptų ir eilutė su suma.
         right: true
         why: DI perskaito tik tai, kas yra nuotraukoje. Suma dažnai būna pačioje apačioje.
-      - text: Padidinu nuotrauką – gal suma matysis.
-        why: Padidinus eilutė su suma neatsiras. Nufotografuokite visą lapą dar kartą.
+      - text: Padidinu nuotrauką – gal suma bus matyti.
+        why: Padidinus nuotrauką, eilutė su suma neatsiras. Nufotografuokite tą lapo dalį dar kartą.
   - question: DI paaiškino laišką, bet nesuprantate žodžio „įsiskolinimas“. Ką darote?
     image:
       src: media/shared/chatgpt/phone-answer.svg

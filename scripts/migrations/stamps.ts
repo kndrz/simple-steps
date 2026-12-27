@@ -18,6 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { contentLangs, lessonFile, lessonIds, practiceFile, STAMP_DIGITS, setFrontMatter, splitFrontMatter } from '../lib/lessons.ts';
+import { isMain } from '../lib/cli.ts';
 
 /** The blob id of a file at a commit (abbreviated as stamps are), or undefined: no such commit here, or no such file in it. */
 function blobAt(rev: string, path: string, root: string): string | undefined {
@@ -79,4 +80,4 @@ export function main() {
   if (failed.length) process.exitCode = 1;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (isMain(import.meta.url)) main();

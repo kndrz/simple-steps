@@ -8,24 +8,24 @@ check:
         right: true
         why: Po savaitės jį rasite pagal vardą per kelias sekundes.
       - text: Nieko, po savaitės ieškosiu skambučių sąraše.
-        why: Per savaitę jame atsiras daug kitų skambučių. Numerį sunku atskirti.
+        why: Per savaitę jame atsiras daug kitų skambučių. Numerį bus sunku atskirti.
       - text: Įsimenu numerį.
-        why: Devynis skaitmenis lengva pamiršti. Išsaugokite jį telefone.
+        why: Devynis skaitmenis lengva pamiršti. Išsaugokite numerį telefone.
   - question: Kokį vardą rašyti, kad greitai rastumėte?
     answers:
       - text: Pavyzdžiui, „Elektrikas Tomas“.
         right: true
         why: Prisiminsite darbą ar vardą ir rasite.
       - text: Tik vieną raidę, pavyzdžiui, „T“, kad būtų trumpiau.
-        why: Po mėnesio sunku prisiminti, kas tai. Parašykite visą vardą.
+        why: Po mėnesio bus sunku prisiminti, kas tai. Parašykite visą vardą.
       - text: Nieko. Užtenka numerio.
-        why: Be vardo numeris – tik skaičiai. Vardas padeda jį rasti.
-  - question: 'Iš nežinomo numerio žinutė: „Mama, čia mano naujas numeris. Išsisaugok.“ Ką darote?'
+        why: Be vardo numeris – tik skaitmenys. Vardas padeda jį rasti.
+  - question: 'Iš nežinomo numerio atėjo žinutė: „Mama, čia mano naujas numeris. Išsisaugok.“ Ką darote?'
     answers:
       - text: Iškart išsaugau – juk rašo vaikas.
-        why: Taip dažnai prasideda sukčiai. Pirma patikrinkite.
+        why: Taip dažnai pradeda sukčiai. Pirma patikrinkite.
       - text: Paskambinu vaikui senuoju numeriu ir paklausiu.
         right: true
         why: Taip sužinosite, ar žinutę tikrai parašė jis. Išsaugokite tik patikrinę.
       - text: Atsakau ir paprašau paskambinti iš naujo numerio.
-        why: Sukčiai gali paskambinti. Skambinkite patys senuoju numeriu.
+        why: Paskambinti gali ir sukčiai. Skambinkite patys senuoju numeriu.

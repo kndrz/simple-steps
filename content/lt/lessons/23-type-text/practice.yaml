@@ -21,36 +21,36 @@ try:
         question: Tai Anos žinutė. Jūsų žodžiai rašomi laukelyje po ja.
       feedback:
         right: Laukelis paruoštas. Brūkšnelis rodo, kur atsiras raidės.
-        again: Laukelis – ilgas baltas laukas po žinutėmis.
-        hint: Paspauskite lauką su pilku žodžiu Žinutė.
+        again: Laukelis – ilgas laukas po žinutėmis, jame parašyta „Žinutė“.
+        hint: Paspauskite laukelį su pilku žodžiu „Žinutė“.
     - do: type
       target: box
-      ask: Parašykite **Atvažiuosiu** ir paspauskite „Enter“.
+      ask: Parašykite **Atvažiuosiu** ir paspauskite Enter.
       accept: [atvažiuosiu, atvažiuosim, atvažiuosime, taip atvažiuosiu]
       feedback:
         right: Jūsų žodžiai laukelyje.
-        again: Laukelyje po ekranu parašykite žodį **Atvažiuosiu**, tada paspauskite „Enter“.
+        again: Laukelyje po ekranu parašykite žodį **Atvažiuosiu**, tada paspauskite Enter.
         hint: Parašykite Atvažiuosiu. Maža rašybos klaida netrukdo.
     - do: type
       target: box
       start: Atvažiuosui
       typos: false
-      ask: 'Žodžio gale sukeistos dvi raidės: **atvažiuosui**. Ištrinkite jas rodykle su kryželiu (kompiuteryje – „Backspace“) ir parašykite **iu**.'
+      ask: 'Žodžio gale sukeistos dvi raidės: **atvažiuosui**. Ištrinkite jas rodykle su kryželiu (kompiuteryje – Backspace, „Mac“ – delete) ir parašykite **iu**.'
       accept: [atvažiuosiu]
       feedback:
-        right: Ištaisyta. Rodyklė su kryželiu ištrina, tada rašote iš naujo.
+        right: Ištaisyta – ištrynėte ir parašėte iš naujo.
         again: Laukelyje po ekranu turi likti **Atvažiuosiu**. Ištrinkite paskutines raides ir parašykite jas iš naujo.
         close: Dar viena raidė ne vietoje. Ištrinkite žodžio galą ir parašykite **iu**.
-        hint: Du kartus paspauskite rodyklę su kryželiu, tada parašykite i ir u.
+        hint: Ištrinkite dvi raides – telefone du kartus paspauskite rodyklę su kryželiu, kompiuteryje – Backspace („Mac“ – delete). Tada parašykite i ir u.
     - do: tap
       target: send
-      ask: Nusiųskite žinutę. Paspauskite apvalią rodyklę šalia laukelio.
+      ask: Išsiųskite žinutę. Paspauskite apvalų mygtuką su rodykle šalia laukelio.
       feedback:
         right: Išsiųsta. Tikrame pokalbyje Ana jau matytų jūsų atsakymą.
-        again: Siuntimo mygtukas – tamsus apskritimas su rodykle šalia laukelio.
-        hint: Paspauskite tamsų apskritimą dešinėje nuo laukelio.
+        again: Siuntimo mygtukas – apvalus, su rodykle, laukelio dešinėje.
+        hint: Paspauskite apvalų mygtuką su rodykle laukelio dešinėje.
   done:
-    text: Parašėte, ištaisėte klaidą ir nusiuntėte. Toliau tą patį darysite tikruose laukeliuose.
+    text: Parašėte, ištaisėte klaidą ir išsiuntėte. Toliau tą patį darysite tikruose laukeliuose.
     show: sent
 
 check:
@@ -63,15 +63,15 @@ check:
         why: Nereikia. Paspauskite iškart už klaidingo žodžio ir pataisykite tik jį.
       - text: Rašau visą žinutę iš naujo.
         why: Gaila darbo. Užtenka pataisyti vieną žodį.
-  - question: Telefone norite atsakyti į žinutę, bet klaviatūros ekrane nėra. Ką darote?
+  - question: Kompiuteryje parašėte „penktadeni“. Kaip ištaisote?
     answers:
-      - text: Vieną kartą paspaudžiu laukelį.
+      - text: Viską ištrinu ir rašau iš naujo.
+        why: Nereikia. Užtenka pataisyti vieną žodį.
+      - text: Spustelėju už žodžio ir trinu.
         right: true
-        why: Paspaudus laukelį, klaviatūra atsiranda pati.
-      - text: Ieškau klaviatūros tarp programėlių.
-        why: Klaviatūra – ne programėlė. Ji atsiranda, kai paspaudžiate laukelį.
-      - text: Išjungiu ir vėl įjungiu telefoną.
-        why: Nereikia. Užtenka vieną kartą paspausti laukelį.
+        why: Backspace („Mac“ – delete) ištrina raidę prieš brūkšnelį. Tada parašote žodį iš naujo.
+      - text: Paspaudžiu Enter ir siunčiu taip.
+        why: Taip žinutė išeis su klaida. Spustelėkite už žodžio ir pataisykite.
   - question: Telefone rašote „Ačiū, iki rytojaus“, bet nerandate raidės „ū“. Ką darote?
     answers:
       - text: Palaikau pirštą ant „u“.

@@ -1,0 +1,30 @@
+# “Check yourself” for lesson 150 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of the answers and right:. No “Try it” screen: the learner makes the album in the real app.
+check:
+  - question: After a wedding, everyone has their own photos. How do you gather them?
+    answers:
+      - text: Everyone sends them to me one by one in messages.
+        why: That way they scatter and lose quality. Make a shared album.
+      - text: I make a shared album and invite everyone.
+        right: true
+        why: Everyone adds their own, and all the photos are in one place.
+      - text: I ask everyone to post them publicly on a social network.
+        why: Then every stranger sees them. A shared album is for your own people.
+  - question: You want to send the album’s link. Where do you put it?
+    answers:
+      - text: In a public social network post.
+        why: Anyone with the link can see the album. Send it only to your own people.
+      - text: In the family chat.
+        right: true
+        why: Only the people you sent it to see the album.
+      - text: Anywhere; without a password nobody can open it.
+        why: No password is needed; the link is enough. Send it only to your own people.
+  - question: Your sister has an Android phone, and you have an iPhone. Can she see your album?
+    answers:
+      - text: No, only people with an iPhone.
+        why: She sees it through the link.
+      - text: Yes, if you send her the link.
+        right: true
+        why: The link works on any phone.
+      - text: Yes, but only once she buys an iPhone.
+        why: She doesn’t need to buy anything. The link is enough.

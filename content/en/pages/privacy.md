@@ -47,19 +47,19 @@ In your browser's local storage (*localStorage*), the website remembers the lear
 If you choose "Save my progress", we process:
 
 - your **email address**, to send you a 6-digit login code;
-- the **tasks you did (with "Continue")** (lesson, step and when you ticked it) and the **lessons you finished** (lesson and date; a lesson is finished when every task in it is ticked, so just reaching its end is not sent), so your progress follows you to another device. If you take a tick away, we record that it was taken away and when, so your other devices take it away too. The steps you only opened are never sent: they stay on each device;
+- the **tasks you did (with "Continue")** (lesson, step and when you ticked it) and the **lessons you finished** (lesson and date; a lesson is finished when every task in it is ticked, so just reaching its end is not sent; a lesson whose end you reached before we rewrote it counts as finished), so your progress follows you to another device. If you take a tick away, we record that it was taken away and when, so your other devices take it away too. The steps you only opened are never sent: they stay on each device;
 - when your account was made and last used, so we can delete accounts nobody uses;
 - the login codes we sent you, stored scrambled (as a hash), for at most two days, to stop abuse (for example too many codes or wrong tries for one address).
 
 - **Legal basis:** providing the service you asked for (GDPR Article 6(1)(b)); for security records, our legitimate interest (GDPR Article 6(1)(f)).
 - **Is it required:** no. Without an email address you can still use every lesson; your progress just stays on one device.
-- **How long:** as long as you keep the account. You can delete it yourself at any time on the "Save my progress" page; it is deleted from the service at once, and from our encrypted backups when they are replaced, within 30 days. If an account is not used for {{legal.inactiveAccountMonths}} months, we warn you by email 30 days before and then delete it. If you ask for a code but never type it, we delete the address after one day. A login code works for 10 minutes and only once. The service writes only errors and refused requests into its technical log (time, address of the request, browser type; no IP address, no email address), kept for 7 days.
+- **How long:** as long as you keep the account. You can delete it yourself at any time on the "Save my progress" page; it is deleted from the service at once, and from our encrypted backups when they are replaced, within 30 days. If an account is not used for {{legal.inactiveAccountMonths}} months, we warn you by email 30 days before and then delete it. If you ask for a code but never type it, we delete the address after one day. A login code works for 10 minutes and only once. The service's technical log keeps only its own messages (for example, that an email could not be sent), without any IP address or email address, for 7 days; requests are not logged.
 - The company that sends the login emails keeps its own delivery record (to which address, when, delivered or not) for as long as its terms say.
 - We only send you login emails and the one warning before deletion. No newsletters, no advertising.
 {{/if}}
 ### {{#if features.progressSync}}4{{else}}3{{/if}}. Printable progress card (optional)
 
-When you print your progress card, its square code (QR code) contains which lesson steps you opened, which tasks you ticked and which lessons you finished. It exists only on your paper and in the link it opens; nothing is sent to us. Opening such a link asks you before it adds anything.
+When you print your progress card, its square code (QR code) contains which lesson steps you opened, which tasks you ticked and which lessons you finished. It exists only on your paper and in the link it opens; nothing is sent to us. You can send yourself the same link with "Send the link to myself": it goes only where you send it (your email, say), not to us. Opening such a link asks you before it adds anything.
 {{#if features.progressSync}}
 If you press "Make the words", the card also gets a short word code. Only then do we store, under that code, the tasks you ticked and the lessons you finished (not the steps you only opened), with the day it was made, **without your email address, name or any other data about you**. It is not linked to an account, so deleting your account does not delete it; it is deleted when nobody has used it for {{legal.inactiveAccountMonths}} months.
 {{/if}}

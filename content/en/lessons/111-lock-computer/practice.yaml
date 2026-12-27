@@ -19,11 +19,11 @@ check:
         why: No. They only close when you turn the computer off.
       - text: Unsaved text is gone.
         why: No. Everything stays as you left it.
-  - question: You pressed the Windows key, let go, then pressed L. Nothing happened. Why?
+  - question: You pressed the first key, let go, and only then pressed the letter. Nothing happened. Why?
     answers:
       - text: The keys have to be pressed together.
         right: true
-        why: Hold down the Windows key, then press L.
+        why: Hold down the keys before the letter, then press the letter.
       - text: This computer can't lock.
         why: It can. The keys weren't pressed together.
       - text: The computer needs a restart.

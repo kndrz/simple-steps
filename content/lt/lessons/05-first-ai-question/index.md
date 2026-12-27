@@ -84,7 +84,7 @@ steps:
     prompt: Kaip pašalinti kalkes iš virdulio?
     image:
       src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą.
   - title: Paklauskite to paties
@@ -93,12 +93,12 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ galima naudotis ir be paskyros. Atsakymas atsiras per kelias sekundes.
-    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.
+    there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada – Enter.
     prompt: Kaip pašalinti kalkes iš virdulio?
     image:
       src: media/shared/chatgpt/type.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.'
-    tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir paspauskite „Ctrl“ ir „V“. „Mac“ kompiuteryje – „Cmd“ ir „V“.
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.'
+    tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.
   - title: 'Parašykite: Trumpiau'
     kind: do
     only: [android, iphone]
@@ -113,10 +113,10 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Tame pačiame pokalbyje parašykite „Trumpiau“ ir paspauskite „Enter“. Atsiras trumpesnis atsakymas.
+      Tame pačiame pokalbyje parašykite „Trumpiau“ ir paspauskite Enter. Atsiras trumpesnis atsakymas.
     image:
       src: media/shared/chatgpt/send.svg
-      alt: „ChatGPT“ puslapis, teksto laukelyje parašytas trumpas prašymas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle – jį spausti galima vietoj „Enter“.
+      alt: „ChatGPT“ puslapis, teksto laukelyje parašytas trumpas prašymas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle – jį spausti galima vietoj klavišo Enter.
     tip: Per sudėtinga? Parašykite „Paaiškink paprasčiau“. Klausimo kartoti nereikia – DI prisimena pokalbį.
   - title: Dabar – jūsų klausimas
     kind: do
@@ -135,7 +135,7 @@ steps:
     text: |
       Paklauskite to, kas jums šiandien rūpi. Pavyzdžiui: **Ką pagaminti vakarienei iš bulvių ir kiaušinių?**
 
-      Tame pačiame pokalbyje parašykite klausimą ir paspauskite „Enter“.
+      Tame pačiame pokalbyje parašykite klausimą ir paspauskite Enter.
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.

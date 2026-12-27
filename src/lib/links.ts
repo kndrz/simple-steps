@@ -16,6 +16,12 @@ export const SITE_SCREENS = ['progress', 'lessons'] as const;
  */
 export const NEW_TAB_TITLE = 'site:new-tab';
 
+/**
+ * A path of this site: one slash, then nothing a browser reads as another host (`//host`, `/\\host`,
+ * and `/<tab>/host`, whose tab it drops).
+ */
+export const OWN_PATH = /^\/(?![/\\])[^\s\\]*$/;
+
 const CONTENT_LINK = /\]\(\s*(lesson|page|tab):([a-z0-9-]+)(?:\/(\d+))?\s*\)/g;
 
 export function resolveContentLinks(markdown: string, lang: string, href: Href): string {

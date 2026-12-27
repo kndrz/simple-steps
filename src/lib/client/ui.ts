@@ -47,10 +47,27 @@ export function showOnly(sections: HTMLElement[], active: HTMLElement) {
   }
 }
 
+/** The page's script has drawn what it shows: its "this browser can't show this" note goes (base.css). */
+export function scriptsRan(root: ParentNode = document) {
+  for (const note of root.querySelectorAll('[data-needs-js]')) note.remove();
+}
+
 /** Message in a live region; kind decides the colour. */
 export function say(el: HTMLElement, text: string, kind: 'ok' | 'error' | 'info' = 'info') {
-  el.textContent = text;
   el.dataset.kind = kind;
+  if (el.hidden && text) {
+    // A region shown and filled in the same moment is not read out: shown first, filled a frame later.
+    el.textContent = '';
+    el.hidden = false;
+    const turn = String(Number(el.dataset.sayTurn ?? 0) + 1);
+    el.dataset.sayTurn = turn;
+    requestAnimationFrame(() => {
+      if (el.dataset.sayTurn === turn) el.textContent = text; // a later message wins
+    });
+    return;
+  }
+  el.dataset.sayTurn = String(Number(el.dataset.sayTurn ?? 0) + 1);
+  el.textContent = text;
   el.hidden = !text;
 }
 
@@ -107,5 +124,7 @@ export function confirmButton(root: HTMLElement, onYes: () => Promise<void> | vo
     await onYes();
     box.hidden = true;
     start.hidden = false;
+    // The key pressed is gone: the focus goes back to where the question began, not to the page's top.
+    start.focus();
   });
 }

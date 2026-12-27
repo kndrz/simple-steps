@@ -18,7 +18,7 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "246ad2ffcfdc", practice: "84c191072595"}
+translatedFrom: {lang: lt, source: "1fe7cb284c96", practice: "2b03070db521"}
 title: Lock your phone with a PIN
 summary: Lost your phone? If it is locked with a code, nobody can open your phone, your messages or your banking app.
 minutes: 3
@@ -31,6 +31,7 @@ short:
   - On Android, open **Settings**, search for “screen lock” and choose **PIN**.
   - On iPhone, open **Settings**, **Face ID & Passcode**, then **Turn Passcode On**.
   - Type 6 digits you will remember, and type them again when the phone asks.
+  - Asked what to show on the lock screen? Choose to hide what messages say.
   - Write the code down and keep it at home, not with the phone.
 steps:
   - title: Which code works
@@ -50,7 +51,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open **Settings** and press the magnifying glass (1). Type “screen lock” and press the first line (2). The phone asks for your current code or pattern? A lock is already set, so you don't need a new one. Press “Continue” twice.
+    text: Open **Settings** and press the magnifying glass (1). Type “screen lock” and press the first line (2). The phone asks for your current code or pattern? A lock is already set, so you don't need a new one – press **Continue** twice in this lesson.
     image:
       src: media/shared/lock/lock-find-android.svg
       alt: 'Two phones. 1: at the top of Settings, the search box with a magnifying glass, circled. 2: in the search results, the first line with a lock sign, circled.'
@@ -67,13 +68,13 @@ steps:
       src: media/shared/lock/lock-pin-android.svg
       alt: 'Two phones. 1: in the list of lock types, the line with the numbers 123, circled. 2: on the next screen, six dots above the number keys, circled. 3: the blue button at the bottom right, circled.'
       marked: [PIN]
-    tip: Asked what to show on the lock screen? Pick any option. Keep the slip with the code at home, not with the phone.
+    tip: Asked what to show on the lock screen? Choose to hide what messages say. Otherwise whoever finds the phone can read your text-message codes. Keep the slip with the code at home, not with the phone.
   - title: Turn on the passcode
     kind: do
     only: [iphone]
     away: true
     sensitive: false
-    text: Open **Settings**. Press **Face ID & Passcode** (1), then **Turn Passcode On** (2). The phone asks for your current code? A lock is already set, so you don't need a new one. Press “Continue” twice.
+    text: Open **Settings**. Press **Face ID & Passcode** (1), then **Turn Passcode On** (2). The phone asks for your current code? A lock is already set, so you don't need a new one – press **Continue** twice in this lesson.
     image:
       src: media/shared/lock/lock-open-iphone.svg
       alt: 'Two iPhone screens. 1: in the Settings list, the line with a face sign, circled. 2: on the next screen, the blue line, circled.'
@@ -92,3 +93,5 @@ steps:
     tip: Keep the slip with the code at home, not with the phone. Don't know your Apple Account password? Press “Cancel”; your code is already set.
 ---
 A locked phone asks for the code every time you turn it on or wake it up. Don't tell anyone the code.
+
+You can also hide what messages say later: [Hide your messages and codes on the lock screen](lesson:191-lock-screen-previews).

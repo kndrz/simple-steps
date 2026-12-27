@@ -3,23 +3,23 @@
 check:
   - question: Sodyboje reikia nusiųsti dokumentą iš nešiojamojo kompiuterio, o „Wi-Fi“ nėra. Ką darote?
     answers:
-      - text: Įjungiu telefono saitavietę.
+      - text: Įjungiu telefono saitvietę.
         right: true
         why: Kompiuteris naudosis telefono internetu.
       - text: Laukiu, kol grįšiu į miestą.
         why: Nebūtina. Telefonas gali pasidalyti internetu.
       - text: Prisijungiu prie kaimyno „Wi-Fi“, kuriam nereikia slaptažodžio.
-        why: Svetimas atviras tinklas dokumentams nesaugus. Įjunkite saitavietę.
-  - question: Kompiuteris prašo slaptažodžio telefono tinklui. Kur jį rasti?
+        why: Svetimas atviras tinklas dokumentams nesaugus. Įjunkite saitvietę.
+  - question: Kompiuteris prašo telefono tinklo slaptažodžio. Kur jį rasti?
     answers:
-      - text: Saitavietės puslapyje telefone.
+      - text: Saitvietės puslapyje telefone.
         right: true
         why: Ten matyti ir tinklo pavadinimas, ir slaptažodis.
       - text: Ant namų interneto dėžutės.
         why: Ten – namų „Wi-Fi“ slaptažodis. Telefono tinklo slaptažodis rodomas telefone.
       - text: Operatoriaus sąskaitoje.
-        why: Ne. Slaptažodį rodo telefonas, saitavietės puslapyje.
-  - question: Baigėte dirbti kompiuteriu. Ką darote su saitaviete?
+        why: Ne. Slaptažodį rodo telefonas, saitvietės puslapyje.
+  - question: Baigėte dirbti kompiuteriu. Ką darote su saitviete?
     answers:
       - text: Palieku įjungtą – gal prireiks.
         why: Kompiuteris gali toliau naudoti plano duomenis. Išjunkite.
@@ -27,4 +27,4 @@ check:
         right: true
         why: Taip kompiuteris nebenaudos telefono interneto.
       - text: Išjungiu tik kompiuterį.
-        why: Saitavietė lieka įjungta ir eikvoja bateriją. Išjunkite jungiklį.
+        why: Saitvietė lieka įjungta ir eikvoja bateriją. Išjunkite jungiklį.

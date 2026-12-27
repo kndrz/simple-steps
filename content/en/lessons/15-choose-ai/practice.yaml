@@ -5,7 +5,7 @@ check:
   - question: You want to start with AI, but you do not know which app to choose. What do you do?
     image:
       src: media/shared/ai-basics/choose-alike.svg
-      alt: 'Four phones side by side. Each shows the same kind of AI app; only the name at the top differs: ChatGPT, Gemini, Claude, Copilot.'
+      alt: 'Four phone screens, two in a row. Each shows the same kind of AI app; only the name at the top differs: ChatGPT, Gemini, Claude, Copilot.'
     answers:
       - text: I pick one and start. I can change at any time.
         right: true

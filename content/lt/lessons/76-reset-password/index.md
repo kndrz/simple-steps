@@ -23,34 +23,34 @@ uses: [email-address, strong-password]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Prisijungimo puslapyje po slaptažodžio laukeliu paspauskite „Pamiršote slaptažodį?“.
-  - Įrašykite savo el. paštą ir paspauskite mygtuką.
+  - Įrašykite savo el. pašto adresą ir paspauskite mygtuką.
   - Laiške raskite kodą ir įrašykite jį svetainėje.
   - Sugalvokite naują slaptažodį ir įrašykite jį du kartus.
 steps:
   - title: Paspauskite nuorodą
     kind: do
     away: true
-    text: Atidarykite svetainės prisijungimo puslapį. Po slaptažodžio laukeliu paspauskite nuorodą, pavyzdžiui, „Pamiršote slaptažodį?“ (1). Įrašykite el. paštą, kuriuo užsiregistravote (2), ir paspauskite didelį mygtuką.
+    text: Atidarykite svetainės prisijungimo puslapį. Po slaptažodžio laukeliu paspauskite nuorodą, pavyzdžiui, „Pamiršote slaptažodį?“ (1). Įrašykite el. pašto adresą, kuriuo užsiregistravote (2), ir paspauskite didelį mygtuką.
     image:
       src: media/shared/reset/reset-link.svg
       alt: 'Du svetainės ekranai. 1 – prisijungimo puslapyje po slaptažodžio laukeliu apibrėžta nuoroda. 2 – kitame puslapyje apibrėžtas el. pašto laukelis.'
-    tip: Nuoroda gali vadintis ir „Neprisimenu slaptažodžio“. Nebegalite prisijungti prie to el. pašto? Daug svetainių siūlo kodą žinute į telefoną.
+    tip: Nuoroda gali vadintis ir „Neprisimenu slaptažodžio“. Nebegalite prisijungti prie to el. pašto? Daug svetainių siūlo atsiųsti kodą žinute į telefoną.
   - title: Raskite kodą laiške
     kind: do
     away: true
     text: Atidarykite el. paštą. Svetainė atsiuntė laišką su kodu (1). Grįžkite į svetainę ir įrašykite kodą (2).
     image:
       src: media/shared/reset/reset-code.svg
-      alt: 'Du ekranai. 1 – laiške apibrėžtas šešių skaitmenų kodas 482 913. 2 – svetainėje apibrėžti šeši langeliai su tais pačiais skaitmenimis.'
+      alt: 'Du ekranai. 1 – laiške apibrėžtas šešių skaitmenų kodas 482 913. 2 – svetainėje apibrėžti šeši laukeliai su tais pačiais skaitmenimis.'
     tip: Laiško nėra? Palaukite minutę ir pažiūrėkite aplanke „Šlamštas“. Vietoj kodo laiške gali būti mygtukas – paspauskite jį tik tada, jei naujo slaptažodžio ką tik paprašėte patys.
     warning: Kodo niekam nesakykite – nei telefonu, nei žinute. Jo prašo tik sukčiai.
   - title: Sukurkite naują slaptažodį
     kind: do
     away: true
-    text: Įrašykite naują slaptažodį du kartus (1) ir paspauskite didelį mygtuką po jais (2). Akies ženklas parodo, ką įrašėte.
+    text: Naują slaptažodį įrašykite į abu laukelius (1) ir paspauskite didelį mygtuką po jais (2). Akies ženklas parodo, ką įrašėte.
     image:
       src: media/shared/reset/reset-new.svg
       alt: 'Svetainės puslapis. 1 – apibrėžti du slaptažodžio laukeliai su akies ženklu. 2 – po jais apibrėžtas mygtukas.'
-    tip: Naujas slaptažodis – ilgas ir kitoks nei kitur, kaip pamokoje „Saugūs slaptažodžiai“. Užsirašykite jį saugioje vietoje.
+    tip: Naujas slaptažodis turi būti ilgas ir kitoks nei kitur, kaip pamokoje „Saugūs slaptažodžiai“. Užsirašykite jį saugioje vietoje.
 ---
-Gavote kodą ar laišką, kurio neprašėte? Nieko nespauskite ir kodo niekam nesakykite. Laiškas sako, kad slaptažodis jau pakeistas, o jūs jo nekeitėte? Atidarykite svetainę patys, ne per laiško nuorodą, ir pasikeiskite slaptažodį.
+Gavote kodą ar laišką, kurio neprašėte? Nieko nespauskite ir kodo niekam nesakykite. Laiške rašoma, kad slaptažodis jau pakeistas, o jūs jo nekeitėte? Atidarykite svetainę patys, ne per laiško nuorodą, ir pasikeiskite slaptažodį.

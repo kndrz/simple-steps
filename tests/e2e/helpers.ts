@@ -50,6 +50,24 @@ export function builtPages(): string[] {
     .sort();
 }
 
+/**
+ * The lessons whose own pages the per-page checks walk (`GATE_LESSONS`, comma-separated ids): set by
+ * CI on a pull request that changes nothing but lessons' own files (.github/workflows/ci.yml, the
+ * scope job), so a lesson's pull request checks its own pages, not all of them. Pages that are no
+ * lesson's (home, the lists, the legal pages) are always walked; unset or empty, every lesson is.
+ */
+const scope = !process.env.GATE_LESSONS ? undefined : new Set(process.env.GATE_LESSONS.split(',').map((s) => s.trim()));
+const lessonIds = new Set(
+  readdirSync('content', { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(`content/${d.name}/lessons`))
+    .flatMap((d) => readdirSync(`content/${d.name}/lessons`)),
+);
+export function inScope(path: string): boolean {
+  if (!scope) return true;
+  const id = path.match(/(?:^|\/)lessons\/([^/]+)\//)?.[1];
+  return id === undefined || !lessonIds.has(id) || scope.has(id);
+}
+
 /** The lesson every site has: "How to use this website" (it has a picture, a video and a tick). */
 export const guide = '00-how-to-use';
 export const guideUrl = `lessons/${guide}/`;

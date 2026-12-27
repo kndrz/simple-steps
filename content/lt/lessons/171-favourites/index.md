@@ -29,8 +29,8 @@ skills: {favourites: Pažymėti mėgstamiausius kontaktus}
 platforms: [android, iphone]
 short:
   - Atidarykite žmogaus kontaktą.
-  - „Android“ – paspauskite žvaigždutę viršuje („Samsung“ – apačioje); „iPhone“ – apačioje **Įtraukti į sritį „Mėgstamiausieji“**, tada skambutį.
-  - Programėlėje „Telefonas“ šie žmonės dabar pirmi. Paspauskite žmogų – telefonas skambins.
+  - „Android“ telefone paspauskite žvaigždutę viršuje („Samsung“ – apačioje). „iPhone“ telefone apačioje paspauskite **Įtraukti į sritį „Mėgstamiausieji“**, tada pasirinkite skambutį.
+  - Programėlėje „Telefonas“ šie žmonės dabar pirmi. Paspauskite žmogaus vardą – telefonas jam paskambins.
 steps:
   - title: Kam to reikia
     kind: read
@@ -40,11 +40,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite programėlę „Telefonas“ ir kontaktus. Paspauskite žmogaus vardą, tada žvaigždutę viršuje (1) („Samsung“ – apačioje). Ji taps nuspalvinta.
+    text: Atidarykite programėlę „Telefonas“ ir kontaktus. Paspauskite žmogaus vardą, tada žvaigždutę viršuje (1) („Samsung“ – apačioje). Ji taps spalvota.
     image:
       src: media/shared/favourites/fav-star-android.svg
       alt: 'Du telefonai su kontakto puslapiu. 1 – apibrėžta tuščia žvaigždutė viršuje dešinėje. Kitame telefone ji geltona.'
-  - title: Įtraukite į mėgstamus
+  - title: Įtraukite į mėgstamiausius
     kind: do
     only: [iphone]
     away: true
@@ -53,12 +53,12 @@ steps:
       src: media/shared/favourites/fav-add-iphone.svg
       alt: 'Du telefonai. 1 – adresato kortelėje apibrėžta mėlyna eilutė apačioje. 2 – atsidariusiame sąraše apibrėžta antroji eilutė.'
       marked: ['Įtraukti į sritį „Mėgstamiausieji“']
-    tip: Tokios eilutės nėra? Skirtuke **Skambučiai** paspauskite **Redaguoti**, tada **Įtraukti mėgstamą** (jei mėgstamų jau yra – **Redaguoti mėgstamus** ir pliusą).
+    tip: Tokios eilutės nėra? Skirtuke **Skambučiai** paspauskite **Redaguoti**, tada **Įtraukti mėgstamą** (jei mėgstamiausių jau yra – **Redaguoti mėgstamus** ir pliusą).
   - title: Paskambinkite vienu paspaudimu
     kind: do
     only: [android]
     away: true
-    text: Atidarykite programėlę „Telefonas“. Pažymėti žmonės – sąrašo viršuje. Paspauskite žmogų (1). Atsidarė jo puslapis? Paspauskite ragelį.
+    text: Atidarykite programėlę „Telefonas“. Pažymėti žmonės – sąrašo viršuje. Paspauskite žmogaus vardą (1). Atsidarė jo puslapis? Paspauskite ragelį.
     image:
       src: media/shared/favourites/fav-call-android.svg
       alt: 'Telefonas. Viršuje – trys žmonės eilėje. 1 – apibrėžtas pirmasis.'
@@ -67,7 +67,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite programėlę „Telefonas“ ir apačioje paspauskite skirtuką **Skambučiai** (1). Tokio nėra? Paspauskite skirtuką su žvaigždute. Paspauskite žmogų viršuje (2) – telefonas skambins.
+    text: Atidarykite programėlę „Telefonas“ ir apačioje paspauskite skirtuką **Skambučiai** (1). Tokio skirtuko nėra? Paspauskite skirtuką su žvaigždute. Paspauskite žmogaus vardą viršuje (2) – telefonas jam paskambins.
     image:
       src: media/shared/favourites/fav-call-iphone.svg
       alt: 'Du telefonai. 1 – apačioje apibrėžtas pirmasis skirtukas. 2 – viršuje apibrėžtas pirmasis žmogus iš trijų eilėje.'

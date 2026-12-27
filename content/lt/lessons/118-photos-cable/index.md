@@ -6,6 +6,8 @@
 # - Telefonas turi būti atrakintas. „Android“ paklausia, kam skirtas USB ryšys – pasirinkti failų perkėlimą;
 #   „iPhone“ klausia, ar pasitikėti šiuo kompiuteriu, ir prašo kodo (Microsoft „Import photos and videos from phone
 #   to PC“; Apple „Transfer photos and videos from your iPhone or iPad to your Mac or PC“, 120267).
+#   „Pixel“ ir kiti „Android“ dažnai nieko neklausia: reikia paspausti pranešimą „Charging this device via USB“ ›
+#   „Use USB for“ › „File Transfer“ (Google support.google.com/android/answer/9064445).
 # - „Windows“: programa „Nuotraukos“, importavimo mygtukas viršuje dešinėje, pasirinkti telefoną, pažymėti, pridėti.
 # - „Mac“: Photos – šoninėje juostoje telefonas, tada Import All New Items (Apple 120267). Nustatymai „Mac“ –
 #   angliški, kaip 107 pamokoje.
@@ -30,8 +32,8 @@ platforms: [windows, mac]
 short:
   - Sujunkite telefoną su kompiuteriu laidu ir atrakinkite telefoną.
   - Telefone leiskite kompiuteriui matyti nuotraukas („Android“ – failų ar nuotraukų perkėlimas, „iPhone“ – pasitikėti).
-  - „Windows“ – programoje „Nuotraukos“ paspauskite importuoti ir pasirinkite telefoną.
-  - „Mac“ – programoje „Photos“ pasirinkite telefoną ir importuokite naujas nuotraukas.
+  - „Windows“ kompiuteryje atidarykite programą „Nuotraukos“, paspauskite importavimo mygtuką ir pasirinkite telefoną.
+  - „Mac“ kompiuteryje atidarykite programą „Photos“, pasirinkite telefoną ir importuokite naujas nuotraukas.
 steps:
   - title: Norite nuotraukų kompiuteryje
     kind: read
@@ -39,23 +41,23 @@ steps:
       Telefone – šimtas atostogų nuotraukų. Norite jas pasilikti kompiuteryje ir kelias atsispausdinti.
     compare:
       - text: Siųsti sau el. paštu po vieną
-        why: Ilgai, o daug nuotraukų į laišką netilps.
+        why: Ilgai truks, o daug nuotraukų į laišką netilps.
         good: false
       - text: Nufotografuoti telefono ekraną
-        why: Prasta kokybė, ir vis tiek po vieną.
+        why: Kokybė bus prasta, ir vis tiek teks fotografuoti po vieną.
         good: false
       - text: Prijungti telefoną laidu
-        why: Tinka. Visos nuotraukos – iš karto ir pilnos kokybės.
+        why: Tinka. Visos nuotraukos nukopijuojamos iš karto, o kokybė nenukenčia.
         good: true
   - title: Sujunkite laidu
     kind: do
     away: true
     sensitive: true
-    text: Sujunkite telefoną su kompiuteriu jo įkrovimo laidu ir atrakinkite telefoną. Telefone atsiras klausimas (1) – „Android“ pasirinkite failų perkėlimą (prie „Mac“ – nuotraukų perkėlimą), „iPhone“ paspauskite pasitikėti ir įrašykite telefono atrakinimo kodą.
+    text: Telefoną jo įkrovimo laidu prijunkite prie kompiuterio ir atrakinkite. Kai telefonas paklaus (1), „Android“ telefone paspauskite „Leisti“ arba pasirinkite „Failų perkėlimas“ (jungiate prie „Mac“ – nuotraukų perkėlimą). „iPhone“ telefone paspauskite „Pasitikėti“ ir įrašykite atrakinimo kodą.
     image:
       src: media/shared/photocable/cable-connect.svg
-      alt: 'Nešiojamasis kompiuteris, laidu sujungtas su telefonu. 1 – telefono ekrane iššokusiame lange apibrėžta pirmoji parinktis.'
-    tip: Telefonas tik kraunasi ir nieko neklausia? Kai kurie laidai tik krauna – pabandykite kitą.
+      alt: 'Nešiojamasis kompiuteris, laidu sujungtas su telefonu. Telefono ekrane iššokęs langas parodytas dar kartą, padidintas. 1 – jame apibrėžta pirmoji parinktis.'
+    tip: „Android“ nieko neklausia? Braukite nuo ekrano viršaus žemyn ir paspauskite pranešimą apie USB. Telefonas vis tiek tik kraunasi? Kai kurie laidai tik krauna – pabandykite kitą.
   - title: Importuokite nuotraukas
     kind: do
     only: [windows]
@@ -76,4 +78,4 @@ steps:
       marked: [Import All New Items]
     tip: „Android“ telefono čia nėra? Telefone pasirinkite nuotraukų perkėlimą, ne failų. Norite tik kelių nuotraukų? Pažymėkite jas ir paspauskite **Import Selected**.
 ---
-Nuotraukos telefone liks – kopijuojant jos neištrinamos. Nenorite laidų? Atsarginė kopija debesyje – 36 pamoka.
+Nuotraukos telefone liks – kopijuojant jos neištrinamos. Nenorite laidų? Kaip pasidaryti atsarginę kopiją debesyje, rodo 36 pamoka.

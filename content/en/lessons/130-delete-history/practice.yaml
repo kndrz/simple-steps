@@ -1,0 +1,33 @@
+# Check yourself for lesson 130 (docs/LESSONS.md): each question a new situation. When translating: translate the
+# words, keep the order of the answers and right:.
+check:
+  - question: You spent an hour reading about an illness on a shared computer. Which time range do you choose here?
+    image:
+      src: media/shared/history/history-dialog-plain.svg
+      alt: 'A window open in the browser: a box with a down arrow at the top, three ticked lines below, two buttons at the bottom.'
+    answers:
+      - text: All time.
+        why: You'd delete the history of everything else too. What you searched for is enough.
+      - text: The last hour.
+        right: true
+        why: Yes. Only what you searched for in that hour goes.
+      - text: None needed, the history goes by itself when I close the browser.
+        why: No. In an ordinary window the history stays until you delete it.
+  - question: You deleted the history. What's left in the browser?
+    answers:
+      - text: Saved passwords and bookmarks.
+        right: true
+        why: Yes. They stay unless you delete them separately.
+      - text: Nothing, the browser is like new now.
+        why: No. Passwords, bookmarks and downloaded files stay.
+      - text: Only the list of sites I visited.
+        why: The other way round. That's exactly what you deleted.
+  - question: A week ago you searched for a gift, and now websites show you ads for it. What do you do?
+    answers:
+      - text: I buy the gift so the ads go away.
+        why: No need. Some ads are picked using site data on your device.
+      - text: I delete the history and site data for the week.
+        right: true
+        why: Yes. The data some ads are picked by goes too.
+      - text: I turn the computer off and on, so everything goes.
+        why: No. After a restart the history and data stay.

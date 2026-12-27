@@ -5,7 +5,8 @@
  * went out), so the device's saved numbers move along with their steps, once.
  *
  * When to add a row: a step is inserted into, removed from or moved within a lesson that is live
- * (published on `main`); CI fails a pull request that does so without one, or with rows or a migration
+ * (published on `main`), or a task is added at its end (no number moves then, and the server needs
+ * nothing); CI fails a pull request that does so without one, or with rows or a migration
  * that don't match the change (scripts/step-moves-needed.ts). Add a row at the END with a new id (date
  * + what + lesson), and its line at the end of SHIPPED in tests/unit/step-moves-shipped.test.ts, which
  * fails when a listed row moves.
@@ -22,6 +23,10 @@
  * own version of such a lesson (without the change) deletes the row, and its line in SHIPPED, before
  * its first deploy.
  *
+ * A lesson the learner had finished stays finished (decision 012): each row notes the steps it
+ * brings in (`added`, types.ts), and those are not asked for. Lessons rewritten before devices noted
+ * them: noteAdded.
+ *
  * Where it runs: the device store (local.ts) applies the rows a device has not applied yet when it
  * reads the storage (steps seen, ticks and the times of the ticks), and a device that starts today
  * records every id at once (its numbers are already the new ones). A printed card names how many
@@ -31,9 +36,12 @@
  * before them (migration 1766220000_ticks_not_visits dropped its old step rows). A LATER row for a
  * lesson learners can tick needs more in the same pull request: a server migration that renumbers
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
+ * Every new row also raises `STEP_REVISION` in server/pb_hooks/lib/core.js to the number of rows
+ * (a unit test fails until it does): a site and a server built from different trees refuse to sync
+ * (409, review O-19) instead of storing ticks under each other's numbers.
  * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
  * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows); lesson 28's row (both at once)
- * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; lessons 12 and 26 per device, 1766801200_devices_12_26; lesson 28 per phone, 1766801300_devices_28; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; lessons 33 and 35, 1766801500_walk_33_35; lesson 25's copy step per device, 1766801700_devices_25; the computer steps of lessons 5, 11 and 31, 1766801400_computer_steps; batch 5's 1766800500_rework_batch5; lessons 17, 18 and 19's own step, 1766801600_own_17_18_19; batch 6a's 1766800600_rework_batch6a; lesson 23 per computer, 1766801800_devices_23; lesson 05 per device, 1766802000_devices_05; lesson 72's walk, 1766802100_walk_72; batch 6b's 1766800700_rework_batch6b.
+ * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; lessons 12 and 26 per device, 1766801200_devices_12_26; lesson 28 per phone, 1766801300_devices_28; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; lessons 33 and 35, 1766801500_walk_33_35; lesson 25's copy step per device, 1766801700_devices_25; the computer steps of lessons 5, 11 and 31, 1766801400_computer_steps; batch 5's 1766800500_rework_batch5; lessons 17, 18 and 19's own step, 1766801600_own_17_18_19; batch 6a's 1766800600_rework_batch6a; lesson 23 per computer, 1766801800_devices_23; lesson 05 per device, 1766802000_devices_05; lesson 72's walk, 1766802100_walk_72; batch 6b's 1766800700_rework_batch6b; lesson 80's walk, 1766802280_walk_80; the small-phone walk's lessons 6, 8, 11 and 72, 1766802400_walk320; the small-phone drawings' lessons 7, 9, 10, 13, 22 and 53, 1766802500_draw320; lesson 145's computer steps, 1766802600_devices_145.
  *
  * Pure: no storage, no clock.
  */
@@ -247,6 +255,43 @@ export const STEP_MOVES: readonly StepMove[] = [
   // 2026-12-devices-23; now 6, 4 on each device (the practice first).
   { id: '2026-12-rework-23', lesson: '23-type-text', removed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], inserted: [1, 2, 3, 4, 5, 6] },
   { id: '2026-12-rework-20', lesson: '20-browser-extensions', removed: [1, 2, 3, 4, 5, 6, 7, 8, 9], inserted: [1, 2, 3] },
+  // Lesson 80 (small-phone walk, 2026-12-26): "Open security" (1) splits per phone: Android's keeps 1, an
+  // iPhone's comes in as 2, so the later steps go from 2 and 3 to 3 and 4. The old tick of 1 goes to both.
+  { id: '2026-12-walk-80', lesson: '80-two-step', inserted: [2], copied: [[1, 2]] },
+  // Small-phone walk (2026-12-26): the photo step of lessons 6, 8 and 11 and lesson 72's stop step are written
+  // per phone. Android's keeps the old number, an iPhone's comes in right after it and gets the old tick too.
+  { id: '2026-12-walk320-06', lesson: '06-letter-photo', inserted: [3], copied: [[2, 3]] },
+  { id: '2026-12-walk320-08', lesson: '08-part-photo', inserted: [3], copied: [[2, 3]] },
+  { id: '2026-12-walk320-11', lesson: '11-explain-document', inserted: [5], copied: [[4, 5]] },
+  { id: '2026-12-walk320-72', lesson: '72-share-location', inserted: [6], copied: [[5, 6]] },
+  // Small-phone drawings (2026-12-26): the paste step of lessons 7, 9, 10 (twice) and 13 and the search step of
+  // lesson 22 are written per device, phones first, computers right after; lesson 53's first phone step splits per
+  // phone. The new step gets the old tick too.
+  { id: '2026-12-devices-07', lesson: '07-family-message', inserted: [3], copied: [[2, 3]] },
+  { id: '2026-12-devices-09', lesson: '09-quote-invoice', inserted: [3], copied: [[2, 3]] },
+  {
+    id: '2026-12-devices-10',
+    lesson: '10-client-reply',
+    inserted: [3, 5],
+    copied: [
+      [2, 3],
+      [4, 5],
+    ],
+  },
+  { id: '2026-12-devices-13', lesson: '13-what-is-ai', inserted: [3], copied: [[2, 3]] },
+  { id: '2026-12-devices-22', lesson: '22-find-a-recipe', inserted: [3], copied: [[2, 3]] },
+  { id: '2026-12-devices-53', lesson: '53-find-download', inserted: [3], copied: [[2, 3]] },
+  // Lesson 145 (2026-12-27): steps 3 and 4 are written per device, phones first, a computer's version right after
+  // each (4 and 6), so the copy step goes from 4 to 5. Each new step gets the old tick too.
+  {
+    id: '2026-12-devices-145',
+    lesson: '145-cv-with-ai',
+    inserted: [4, 6],
+    copied: [
+      [3, 4],
+      [5, 6],
+    ],
+  },
 ];
 
 /** One step number after a move, or null when its step went out. */
@@ -267,7 +312,11 @@ function movedAll(steps: readonly number[], move: StepMove): number[] {
   return [...out].sort((a, b) => a - b);
 }
 
-/** One lesson's progress with its seen and ticked steps (and tick times) renumbered by `move`. */
+/**
+ * One lesson's progress with its seen and ticked steps (and tick times) renumbered by `move`. A
+ * lesson whose end was reached notes the steps that come in now (`added`): the learner is not asked
+ * for them, so a lesson finished stays finished when it is rewritten (state.ts › lessonStatus).
+ */
 export function moveLesson(progress: LessonProgress, move: StepMove): LessonProgress {
   const next: LessonProgress = { ...progress, seenSteps: movedAll(progress.seenSteps ?? [], move) };
   if (progress.doneSteps) next.doneSteps = movedAll(progress.doneSteps, move);
@@ -279,6 +328,16 @@ export function moveLesson(progress: LessonProgress, move: StepMove): LessonProg
       if (m !== null) times[m] = at;
     }
     next.tickedAt = times;
+  }
+  if (progress.finishedAt) {
+    const added = new Set([...movedAll(progress.added ?? [], move), ...move.inserted]);
+    // Another device's version of a step (`copied`) is as new to the learner as the step itself.
+    for (const [from, to] of move.copied ?? []) {
+      if (added.has(from)) added.add(to);
+      else added.delete(to);
+    }
+    if (added.size) next.added = [...added].sort((a, b) => a - b);
+    else delete next.added;
   }
   return move.copied?.length ? copyTwins(next, move.copied) : next;
 }
@@ -319,4 +378,31 @@ export function applyMoves(
     if (progress) lessons[move.lesson] = moveLesson(progress, move);
   }
   return { ...data, lessons };
+}
+
+/** Before this moment the live site moved steps without noting what came in: the last whole rewrite was live by then. */
+const NOTED_SINCE = '2026-12-26T12:00:00.000Z';
+
+/**
+ * `data` with the steps that came into its finished lessons while devices did not note them yet
+ * (`added`, moveLesson). From 23 to 26 December 2026 twenty-six lessons were rewritten whole, and a
+ * learner who had finished one found it at "Reached the end", 0 tasks done. So a lesson finished
+ * before NOTED_SINCE gets every step that the rows this device follows (`applied`) brought in.
+ * Pure, and `data` itself when there is nothing to note, so it can run on every read.
+ */
+export function noteAdded(
+  data: ProgressData,
+  applied: readonly string[] | undefined,
+  moves: readonly StepMove[] = STEP_MOVES,
+): ProgressData {
+  let lessons: ProgressData['lessons'] | undefined;
+  for (const [id, l] of Object.entries(data.lessons)) {
+    if (!l.finishedAt || l.added || l.finishedAt >= NOTED_SINCE) continue;
+    let replay: LessonProgress = { seenSteps: [], finishedAt: l.finishedAt, updatedAt: l.updatedAt };
+    for (const move of moves) if (move.lesson === id && applied?.includes(move.id)) replay = moveLesson(replay, move);
+    if (!replay.added) continue;
+    lessons ??= { ...data.lessons };
+    lessons[id] = { ...l, added: replay.added };
+  }
+  return lessons ? { ...data, lessons } : data;
 }

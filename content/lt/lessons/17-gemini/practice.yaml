@@ -18,13 +18,13 @@ check:
         why: Mokėti nereikia. Tinka jūsų nemokama „Google“ paskyra.
   - question: Viena DI programėlė pataria česnaką sodinti spalį, kita – kovą. Ką darote?
     answers:
-      - text: Pasitikrinu ant pakuotės ar pas sodininką.
+      - text: Pažiūriu ant pakuotės arba klausiu sodininko.
         right: true
-        why: Gali būti teisingi abu – žieminis česnakas sodinamas rudenį, vasarinis pavasarį. Pakuotė ar sodininkas pasakys, kurį turite.
-      - text: Tikiu tuo, kurio atsakymas ilgesnis.
-        why: Ilgesnis nebūtinai teisingesnis. Pasitikrinkite ant pakuotės ar pas sodininką.
+        why: 'Teisingi gali būti abu atsakymai: žieminis česnakas sodinamas rudenį, vasarinis – pavasarį. Pakuotė ar sodininkas pasakys, kurį turite.'
+      - text: Tikiu ta, kurios atsakymas ilgesnis.
+        why: Ilgesnis nebūtinai teisingesnis. Pažiūrėkite ant pakuotės arba paklauskite sodininko.
       - text: Metu monetą.
-        why: Geriau pasitikrinti ant pakuotės ar pas sodininką. Tai užtruks minutę.
+        why: Geriau pažiūrėti ant pakuotės arba paklausti sodininko. Tai užtruks minutę.
   - question: „Gemini“ atsakymas per ilgas ir painus. Ką darote?
     answers:
       - text: 'Parašau: „Trumpiau ir paprasčiau.“'

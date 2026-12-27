@@ -297,6 +297,32 @@ test('lesson 29 (a bank\'s confirmation): "Stuck?" is titled "ask a person", say
 });
 
 /**
+ * A step whose screen holds something private (`sensitive:`) writes nothing to the clipboard: no
+ * email Copy key in the footer, and "Send this step" offers no copy-the-link fallback (a page that
+ * fills the clipboard is how a fake check robs people: the fake-captcha lesson). The browser's own
+ * share sheet, where there is one, may stay.
+ */
+test("a step with a secret: no key that writes to the clipboard (the email Copy key, the share key's copy fallback)", async ({ page }) => {
+  const step = steps.find(({ p }) => langOf(p) === config.defaultLocale && html(p).includes('data-help-secret'));
+  test.skip(!step, 'no step holds a secret');
+  // No share sheet: "Send this step" would copy the link instead.
+  await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }));
+  await page.goto(step!.p);
+  await page.evaluate(() => document.fonts.ready);
+  for (const key of await page.locator('[data-copy-email]').all()) await expect(key, step!.p).toBeHidden();
+  await expect(page.locator('[data-share-item]'), step!.p).toHaveAttribute('hidden', '');
+  // A step without one keeps both (the same page kind, so the test sees the keys at all).
+  const plain = steps.find(
+    ({ p }) => langOf(p) === config.defaultLocale && !html(p).includes('data-help-secret') && html(p).includes('data-copy-email'),
+  );
+  if (plain) {
+    await page.goto(plain.p);
+    await expect(page.locator('[data-copy-email]').first(), plain.p).toBeVisible();
+    await expect(page.locator('[data-share-item]'), plain.p).not.toHaveAttribute('hidden');
+  }
+});
+
+/**
  * A step done in another app (the camera, the phone's settings: `away: true`, no site's tab open)
  * speaks of apps, not tabs (walkthrough round 1, lessons 24, 27 and 29): "Stuck?"'s key is "How to
  * come back to this lesson", and its panel has the way from another app, no drawing of tabs.
@@ -305,7 +331,8 @@ test('a step in another app: "Stuck?" shows how to come back from an app, not ho
   const lang = config.defaultLocale;
   const desktop = info.project.name === 'desktop';
   const app = steps.find(({ p, id, n }) => {
-    if (langOf(p) !== lang) return false;
+    // Not on a device's own path (lesson 7's /android/5/): there the panel shows that device's way, whatever reads it.
+    if (langOf(p) !== lang || /\/[a-z]+\/\d+\/$/.test(p)) return false;
     const s = lessonOf(lang, id)?.steps?.[n - 1];
     if (s?.away !== true || s.open !== undefined || !html(p).includes('data-way-back-how') || html(p).includes('data-way-back="site"'))
       return false;

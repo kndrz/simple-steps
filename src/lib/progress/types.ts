@@ -28,6 +28,13 @@ export interface LessonProgress {
   /** ISO time the learner reached the end of the lesson. */
   finishedAt?: string;
   /**
+   * Steps that came into the lesson after the learner reached its end (moves.ts › moveLesson), by
+   * today's numbers: a finished lesson stays finished when we rewrite it, whatever it asks for now
+   * (state.ts › lessonStatus), and says "Updated" until these steps were opened. On this device
+   * only: never sent, and a printed card says it in its own way (card.ts).
+   */
+  added?: number[];
+  /**
    * The quick look backs at this lesson's questions (look-back.ts › dueLookBack): how many were
    * opened (1 to 3) and when the last one was. On this device only: never in the sync payload, on a
    * printed card or under a word code; it does not change `updatedAt`. Older saved progress has none.
@@ -55,6 +62,8 @@ export interface ProgressData {
  */
 export interface SyncProgress {
   version: 1;
+  /** The step numbering of these ticks: STEP_MOVES.length (moves.ts). The server refuses another one (409 "revision"). */
+  moves: number;
   lessons: Record<string, { doneSteps: number[]; tickedAt: Record<string, string>; finishedAt?: string }>;
 }
 
@@ -90,6 +99,8 @@ export interface ProgressStore {
    * of the device (finding 4 of the 2026-12-20 review).
    */
   exportProfile(profileId?: string): { learner: Profile | null; progress: ProgressData };
+  /** False when this browser keeps nothing (its storage switched off or full): never say "saved" then. */
+  isKept(): boolean;
   /** Another tab deleted progress, removed a learner or picked another one: this page shows an old state. */
   isStale(): boolean;
   /**

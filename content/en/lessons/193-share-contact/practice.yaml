@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 193 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# example and asks to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner sends a contact on their own phone (steps 2–5).
+check:
+  - question: A neighbour asks for your electrician's number. What's the quickest way to pass it on with no mistakes?
+    answers:
+      - text: I send it as a contact.
+        right: true
+        why: The number goes exactly as you saved it, and they save it with one press.
+      - text: I read the digits out over the phone; they write them down.
+        why: That's how two digits get swapped. A contact arrives without mistakes.
+      - text: I take a picture of my phone's screen and send it.
+        why: Then they still have to copy the digits. A contact saves at once.
+  - question: A colleague asks for your friend's number to offer them a job. What do you do first?
+    answers:
+      - text: Send it straight away. It's a decent offer.
+        why: Your friend may well be glad, but it's their number. Ask them first.
+      - text: Refuse. I never send numbers.
+        why: You can send it. Your friend's OK is enough.
+      - text: Ask my friend if that's OK.
+        right: true
+        why: Once they agree, send the contact. Then nobody is surprised by a call from a stranger.
+  - question: You're sending your doctor's contact from an iPhone. The phone offers to tick the address and the notes too. What do you leave?
+    answers:
+      - text: Everything. More is better.
+        why: The notes may hold private things. The number is enough.
+      - text: Only the phone number.
+        right: true
+        why: That's all they need. Leave the other fields unticked.
+      - text: Only the notes. They'll find the number.
+        why: Notes without the number won't get anyone through.

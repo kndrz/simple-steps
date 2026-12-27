@@ -4,7 +4,7 @@ status: published
 order: 387
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "89720cf30a5e", practice: "b71103dbb142"}
+translatedFrom: {lang: lt, source: "4742de608330", practice: "941f853ffe04"}
 unverified: "No one has seen the iPhone Gmail app's “Spam” and “Report not spam” lines in this language on a real screen"
 title: An email didn't arrive? Look in Spam
 summary: A code or a ticket “never came”? Often it's sitting in the Spam folder. Find it and mark it as not spam.

@@ -1,27 +1,27 @@
 # „Pasitikrinkite“ 114 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Kompiuteryje ieškote laiško iš savo banko. Kur rašote banko pavadinimą?
+  - question: Kompiuteryje ieškote savo banko laiško. Kur rašote banko pavadinimą?
     image:
       src: media/shared/email/email-search-where.svg
-      alt: 'El. paštas kompiuterio naršyklėje: viršuje adreso juosta, po ja – ilgas paieškos laukelis su didinamuoju stiklu.'
+      alt: 'El. paštas kompiuterio naršyklėje: viršuje adreso eilutė, po ja – ilgas paieškos laukelis su didinamuoju stiklu.'
     answers:
-      - text: Naršyklės adreso juostoje.
+      - text: Naršyklės adreso eilutėje.
         why: Ne. Ten ieškotumėte internete, ne savo laiškuose.
       - text: Pašto paieškos laukelyje.
         right: true
-        why: Taip. Jis po adreso juosta ir ieško tik jūsų laiškuose.
+        why: Taip. Jis po adreso eilute ir ieško tik jūsų laiškuose.
       - text: Naujo laiško lange.
         why: Ne. Ten rašomas naujas laiškas, o ne ieškoma.
   - question: Užsisakėte prekę internetu, bet parduotuvės patvirtinimo paieška neranda. Ką darote?
     answers:
-      - text: Pažiūriu šlamšto aplanke.
+      - text: Pažiūriu aplanke „Šlamštas“.
         right: true
-        why: Taip. Įprasta paieška į šlamštą nežiūri, o tokie laiškai ten kartais patenka.
+        why: Taip. Tokie laiškai kartais patenka į šį aplanką, o įprasta paieška jame neieško.
       - text: Laukiu rytojaus ir ieškau vėl.
-        why: Nebūtina. Laiškas jau gali būti šlamšto aplanke – pažiūrėkite ten.
+        why: Nebūtina. Laiškas jau gali būti aplanke „Šlamštas“ – pažiūrėkite ten.
       - text: Užsakau dar kartą.
-        why: Ne. Galite sumokėti du kartus. Pirma pažiūrėkite šlamšto aplanke.
+        why: Ne. Galite sumokėti du kartus. Pirma pažiūrėkite aplanke „Šlamštas“.
   - question: Ieškote laiško, kurį pernai pavasarį atsiuntė mokesčių inspekcija. Ką įrašote paieškoje?
     answers:
       - text: Žodį „pavasaris“ ir metus.

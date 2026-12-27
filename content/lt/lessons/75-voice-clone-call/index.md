@@ -44,7 +44,7 @@ explain:
     - Balsas telefone – kaip pažįstamas beldimas į duris.
     - Tokį beldimą gali išmokti ir svetimas.
     - Šeimos slaptas žodis – raktas, kurį turi tik savi.
-    - Kas rakto neturi, tas ne savas, kad ir kaip pažįstamai beldžia.
+    - Kas rakto neturi, tas ne savas, kad ir kaip pažįstamai belstų.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   step 1 warning: the police number, 112
@@ -59,7 +59,7 @@ steps:
         - them: Mama, čia aš! Patekau į avariją, šiandien reikia 3000 €, kitaip mane sulaikys.
         - me: Palauk, aš tau perskambinsiu.
         - them: Ne, neskambink, telefonas tuoj išsijungs! Pinigų atvažiuos mano draugas. Tik niekam nesakyk.
-    warning: Jau sumokėjote? Tuoj pat skambinkite savo bankui, paskui – policijai 112.
+    warning: Jau sumokėjote? Tuoj pat skambinkite savo bankui, paskui – policijai, numeriu 112.
     tip: Bankas kartais dar gali sustabdyti mokėjimą, todėl skambinkite iškart. Skambučių ir žinučių netrinkite. Lietuvoje policijai galite pranešti ir svetainėje epolicija.lt.
   - title: Patikrinkite artimųjų numerius
     kind: do
@@ -77,11 +77,11 @@ steps:
     sensitive: true
     text: |
       Atidarykite pokalbį su artimaisiais programėlėje, kuria jau naudojatės („Messenger“, „Viber“, „WhatsApp“ ar kita). Įklijuokite šią žinutę ir išsiųskite.
-    prompt: Susitarkime dėl šeimos slapto žodžio. Jei kas nors paskambins mano balsu ir prašys pinigų, paklausk šio žodžio. Tik ne vardas ir ne gimimo data – tokius sukčiai randa internete. Patį žodį sugalvokime susitikę.
+    prompt: Susitarkime dėl šeimos slapto žodžio. Jei kas nors paskambins mano balsu ir prašys pinigų, paklauskite šio žodžio. Tik tai neturi būti vardas ar gimimo data – juos sukčiai randa internete. Patį žodį sugalvokime susitikę.
     image:
       src: media/shared/phone/paste.svg
-      alt: 'Telefone pirštas laikomas tuščiame teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: 'Telefone pirštas laikomas ant tuščio teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Skaitote kompiuteriu? Atidarykite šią pamoką telefone arba parašykite žinutę savais žodžiais. Telefone nukopijuokite žinutę, palaikykite pirštą laukelyje ir spauskite **Įklijuoti**. Paskambinęs „artimasis“ žodžio nežino ar išsisukinėja? Padėkite ragelį.
+    tip: Skaitote kompiuteriu? Atidarykite šią pamoką telefone arba parašykite žinutę savais žodžiais. Telefone nukopijuokite žinutę, palaikykite pirštą ant laukelio ir spauskite **Įklijuoti**. Paskambinęs „artimasis“ žodžio nežino ar išsisukinėja? Padėkite ragelį.
 ---
-Pažįstamas balsas dar nėra įrodymas. Slaptas žodis ir skambutis patiems – yra.
+Pažįstamas balsas dar nėra įrodymas. Slaptas žodis ir jūsų pačių skambutis – yra.

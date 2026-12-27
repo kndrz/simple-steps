@@ -16,19 +16,19 @@ status: published
 order: 378
 group: device
 reviewed: 2026-12-26
-title: Raskite failą ar programą paieška
+title: Raskite failą ar programą per paiešką
 summary: Nerandate failo ar programos? Užtenka vieno žodžio iš pavadinimo – kompiuteris suras pats.
 minutes: 3
 recipe: how-to
 level: everyday
 teaches: [search-computer]
-skills: {search-computer: Rasti failą ar programą paieška}
+skills: {search-computer: Rasti failą ar programą per paiešką}
 uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
   - „Windows“ – paspauskite „Windows“ klavišą ir rašykite.
-  - „Mac“ – laikydami nuspaustą „Cmd“, paspauskite tarpą ir rašykite.
-  - „Chromebook“ – paieškos klavišas kairėje, kur kitur būna „Caps Lock“.
+  - „Mac“ – laikydami nuspaustą Cmd, paspauskite tarpą ir rašykite.
+  - „Chromebook“ – paspauskite paieškos klavišą kairėje, kur kitur būna Caps Lock, ir rašykite.
   - Užtenka vieno žodžio iš pavadinimo. Atsidarys tai, ką pasirinksite sąraše.
 steps:
   - title: Kur dingo sąskaita?
@@ -55,7 +55,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Laikydami nuspaustą „Cmd“, paspauskite tarpą. Ekrano viduryje atsiras paieška – rašykite žodį iš pavadinimo (1). Sąraše spustelėkite tai, ko ieškote (2).
+    text: Laikydami nuspaustą Cmd, paspauskite tarpą. Ekrano viduryje atsiras paieška – rašykite žodį iš pavadinimo (1). Sąraše spustelėkite tai, ko ieškote (2).
     image:
       src: media/shared/search/search-mac.svg
       alt: 'Ekrano viduryje paieškos langas. 1 – apibrėžtas paieškos laukelis su žodžiu. 2 – po juo apibrėžta pirmoji rasta eilutė.'
@@ -64,7 +64,7 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Paspauskite paieškos klavišą kairėje, kur kitur būna „Caps Lock“. Rašykite žodį iš pavadinimo (1). Sąraše spustelėkite tai, ko ieškote (2).
+    text: Paspauskite paieškos klavišą kairėje, kur kitur būna Caps Lock. Rašykite žodį iš pavadinimo (1). Sąraše spustelėkite tai, ko ieškote (2).
     image:
       src: media/shared/search/search-chromebook.svg
       alt: 'Ekrano apačioje kairėje atidarytas langas. 1 – viršuje apibrėžtas paieškos laukelis su žodžiu. 2 – po juo apibrėžta pirmoji rasta eilutė.'
@@ -72,10 +72,10 @@ steps:
   - title: Dabar patys
     kind: do
     away: true
-    text: Atidarykite skaičiuotuvą paieška. Įrašykite „skaičiuotuvas“ (1) ir sąraše spustelėkite jį (2).
+    text: Atidarykite skaičiuotuvą per paiešką. Įrašykite „skaičiuotuvas“ (1) ir sąraše spustelėkite jį (2).
     image:
       src: media/shared/search/search-calculator.svg
       alt: 'Paieškos langas. 1 – apibrėžtas laukelis su žodžiu. 2 – apibrėžta pirmoji eilutė su skaičiuotuvo ženklu.'
-    tip: Nieko neranda? Jei kompiuteris angliškas (o „Mac“ – visada), įrašykite „Calculator“.
+    tip: Paieška nieko neranda? Jei kompiuteris angliškas (o „Mac“ – visada), įrašykite „Calculator“.
 ---
-Nieko neranda? Pabandykite kitą žodį – pavyzdžiui, ne „sąskaita“, o įmonės pavadinimą. Atsisiųsti failai dažniausiai būna aplanke „Atsisiuntimai“ – kaip jį rasti, rodo 53 pamoka.
+Paieška nieko neranda? Pabandykite kitą žodį – pavyzdžiui, ne „sąskaita“, o įmonės pavadinimą. Atsisiųsti failai dažniausiai būna aplanke „Atsisiuntimai“ – kaip jį rasti, rodo 53 pamoka.

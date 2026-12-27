@@ -25,7 +25,7 @@ uses: [type-text]
 skills: {text-message: Nusiųsti SMS žinutę}
 platforms: [android, iphone]
 short:
-  - Atidarykite žinučių programėlę (burbulo ženklas).
+  - Atidarykite žinučių programėlę (jos piktograma – burbulas).
   - Paspauskite naujos žinutės mygtuką.
   - Viršuje parašykite vardą, apačioje – žinutę.
   - Paspauskite rodyklę – žinutė išsiųsta.
@@ -59,7 +59,7 @@ steps:
   - title: Perskaitykite atsakymą
     kind: do
     away: true
-    text: Atsakymas ateis į tą patį pokalbį (1). Norite atsakyti? Paspauskite apačioje laukelį (2) ir rašykite.
+    text: Atsakymas ateis į tą patį pokalbį (1). Norite atsakyti? Apačioje paspauskite laukelį (2) ir rašykite.
     image:
       src: media/shared/sms/sms-reply.svg
       alt: 'Telefonas su pokalbiu. 1 – kairėje apibrėžtas baltas atsakymo burbulas. 2 – apačioje apibrėžtas tuščias laukelis.'

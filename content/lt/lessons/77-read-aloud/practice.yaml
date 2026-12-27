@@ -5,7 +5,7 @@ check:
     answers:
       - text: Paleidžiu garsinį skaitymą ir klausausi.
         right: true
-        why: Telefonas perskaitys laišką, o jūs ilsėsite akis.
+        why: Telefonas perskaitys laišką, o akys pailsės.
       - text: Atidedu laišką savaitei.
         why: Laiške gali būti terminas. Paklausykite jo dabar.
       - text: Padidinu ekrano šviesumą iki galo.
@@ -25,6 +25,6 @@ check:
         why: Šalia sėdintys išgirs viską. Prijunkite ausines arba palaukite, kol grįšite namo.
       - text: Prijungiu ausines ir tada paleidžiu.
         right: true
-        why: Ausinėse laišką girdėsite tik jūs.
+        why: Per ausines laišką girdėsite tik jūs.
       - text: Paleidžiu, bet tyliau.
-        why: Šalia sėdintys vis tiek gali išgirsti. Geriau ausinės.
+        why: Šalia sėdintys vis tiek gali išgirsti. Geriau prijunkite ausines.

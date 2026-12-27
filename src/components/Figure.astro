@@ -43,6 +43,9 @@ page.figures = (page.figures ?? 0) + 1;
 const id = `figure-${page.figures}`;
 ---
 <figure class="step-figure">
+  {/* What the picture shows, in reading order: a screen reader reading the step meets it here. Inside the link it
+      would be skipped, because the link has a name of its own (NVDA reads only that while reading). */}
+  <p class="visually-hidden" id={`${id}-alt`} lang={contentLang}>{alt}</p>
   <a
     class:list={['zoom-link', { 'has-crop': crop }]}
     href={asset(src)}
@@ -51,7 +54,7 @@ const id = `figure-${page.figures}`;
     aria-labelledby={`${id}-key`}
     aria-describedby={`${id}-alt`}
   >
-    <img id={`${id}-alt`} src={asset(src)} srcset={srcset} sizes={sizes} alt={alt} width={size?.width} height={size?.height} loading="eager" decoding="async" />
+    <img src={asset(src)} srcset={srcset} sizes={sizes} alt="" width={size?.width} height={size?.height} loading="eager" decoding="async" />
     {
       crop && keep && size && (
         <svg
@@ -59,8 +62,7 @@ const id = `figure-${page.figures}`;
           viewBox={`${crop.x} ${crop.y} ${crop.width} ${crop.height}`}
           width={crop.width}
           height={crop.height}
-          role="img"
-          aria-label={alt}
+          aria-hidden="true"
           data-crop
           data-size={`${size.width} ${size.height}`}
           data-keep={`${keep.x} ${keep.y} ${keep.width} ${keep.height}`}

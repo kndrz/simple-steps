@@ -10,7 +10,8 @@
 # - Antras žingsnis gali būti „Google“ raginimas telefone, SMS ar balso kodas, autentifikavimo programėlė, atsarginiai
 #   kodai, saugos raktas ar slaptaraktis.
 # Ekranų niekas nematė (reikia prisijungti), todėl piešta bendrai ir unverified:.
-# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/twostep/): paskyros puslapis su skydo eilute;
+# Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/twostep/): paskyros puslapis su skydo eilute
+# („iPhone“ – twostep-open-iphone.svg);
 # sąrašo eilutė su telefono ženklu ir kitame puslapyje mėlynas mygtukas; klausimas telefone su įrenginio ir vietos
 # langeliu, dviem mygtukais (dešinysis mėlynas). Jokių žodžių, tekstas – juostos.
 id: 80-two-step
@@ -30,27 +31,38 @@ uses: [email-address, strong-password]
 skills: {two-step: Įjungti patvirtinimą dviem veiksmais}
 platforms: [android, iphone]
 short:
-  - Atidarykite „Google“ paskyrą ir „Sauga ir prisijungimas“.
+  - Atidarykite „Google“ paskyrą ir joje – skiltį „Sauga ir prisijungimas“.
   - Pasirinkite „Patvirtinimas dviem veiksmais“ ir paspauskite „Įjungti“.
-  - Toliau telefonas klaus, ar tai jūs prisijungiate.
+  - Nuo šiol telefonas klaus, ar tai jūs prisijungiate.
   - Ne jūs? Paspauskite „Ne“ ir pasikeiskite slaptažodį.
+  - Iškart gaukite atsarginius kodus ir laikykite juos namie – jų reikės, jei pamesite telefoną.
 steps:
   - title: Atidarykite saugos nustatymus
     kind: do
+    only: [android]
     away: true
-    text: Atidarykite „Google“ paskyrą. „Android“ telefone – nustatymuose paspauskite „Google“, tada „Tvarkyti „Google“ paskyrą“. „iPhone“ – „Gmail“ programėlėje paspauskite savo nuotrauką, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
+    text: Atidarykite „Google“ paskyrą. Nustatymuose paspauskite „Google“, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
     image:
       src: media/shared/twostep/twostep-open.svg
       alt: 'Telefonas su paskyros puslapiu. 1 – apibrėžta eilutė su skydo ženklu.'
     tip: Kompiuteryje ar telefono naršyklėje paskyra atsidaro adresu myaccount.google.com. Eilutės nematote? Viršutinę juostą perbraukite į kairę.
+  - title: Atidarykite saugos nustatymus
+    kind: do
+    only: [iphone]
+    away: true
+    text: Atidarykite „Google“ paskyrą. „Gmail“ programėlėje paspauskite savo nuotrauką, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
+    image:
+      src: media/shared/twostep/twostep-open-iphone.svg
+      alt: '„iPhone“ su paskyros puslapiu. 1 – apibrėžta eilutė su skydo ženklu.'
+    tip: Kompiuteryje ar telefono naršyklėje paskyra atsidaro adresu myaccount.google.com. Eilutės nematote? Viršutinę juostą perbraukite į kairę.
   - title: Įjunkite patvirtinimą dviem veiksmais
     kind: do
     away: true
-    text: Skiltyje „Kaip prisijungiate prie „Google““ paspauskite „Patvirtinimas dviem veiksmais“ (1). Paspauskite „Įjungti“ (2) ir atlikite, ką rodo ekranas.
+    text: Skiltyje „Kaip prisijungiate prie „Google““ paspauskite „Patvirtinimas dviem veiksmais“ (1). Paspauskite „Įjungti“ (2) ir darykite, ką nurodo ekranas. Įjungę ten pat paspauskite „Atsarginiai kodai“ ir užsirašykite juos. Laikykite namie – jų reikės, jei pamesite telefoną.
     image:
       src: media/shared/twostep/twostep-on.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su telefono ženklu. 2 – kitame puslapyje apačioje apibrėžtas mėlynas mygtukas.'
-    tip: Įjungę tame pačiame puslapyje paspauskite „Atsarginiai kodai“, tada „Gauti atsarginių kodų“. Atsispausdinkite ar užsirašykite ir laikykite namie – jie padės, jei pamesite telefoną.
+    tip: Kodus gausite paspaudę „Gauti atsarginių kodų“. Galima juos ir atsispausdinti. Be kodų ir be telefono prie pašto galite nebeprisijungti.
   - title: Patvirtinkite, kad tai jūs
     kind: do
     away: true
@@ -61,4 +73,4 @@ steps:
     tip: Telefonas rodo kelis skaičius? Paspauskite tą, kuris parašytas ekrane, kur prisijungiate.
     warning: Klausimas atėjo, o jūs neprisijungiate? Paspauskite „Ne“ ir pasikeiskite slaptažodį. Kodo niekam nesakykite.
 ---
-Slaptažodį galima išvogti, o jūsų telefoną – daug sunkiau. Antras žingsnis tai ir naudoja.
+Slaptažodį pavogti galima, o telefoną – daug sunkiau. Tuo ir remiasi antrasis veiksmas.

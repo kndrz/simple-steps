@@ -22,6 +22,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { isMap, isSeq, parseDocument } from 'yaml';
 import type { Recipe, StepKind } from '../../src/lib/schema.ts';
 import { contentLangs, lessonFile, lessonIds, setFrontMatter, splitFrontMatter } from '../lib/lessons.ts';
+import { isMain } from '../lib/cli.ts';
 
 /**
  * This project's lessons: their recipe, and one kind per step in order (the same in every
@@ -153,4 +154,4 @@ export function main() {
   );
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (isMain(import.meta.url)) main();

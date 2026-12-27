@@ -153,9 +153,10 @@ test.describe('where to continue (with JavaScript)', () => {
     await page.goto('');
     await expect(page.locator('[data-start]')).toHaveAttribute('href', `${config.basePath}${lesson}iphone/4/`);
     const name = (await page.locator(`[data-home-lesson][href="${config.basePath}${lesson}"]`).textContent())?.trim() ?? '';
-    await expect(page.locator('[data-start-hint]')).toHaveText(t('home.continueHint', { title: name, n: 4, total: 5 }));
+    await expect(page.locator('[data-start]')).toHaveText(t('lessons.continue', { n: 4 }));
+    await expect(page.locator('[data-start-hint]')).toHaveText(name);
     // My progress and the card count the device's tasks in the same words: the steps to do (with
-    // the tick) of the iPhone are 4 of the lesson's 5 (home above: step 4 of 5, never of 6).
+    // the tick) of the iPhone are 4 of the lesson's 5.
     await page.goto('progress/');
     await expect(card(page).locator('[data-state-text]')).toHaveText(t('progress.started'));
     await expect(card(page).locator('[data-count-text]')).toHaveText(t('progress.ticked', { n: 0, total: 4 }));

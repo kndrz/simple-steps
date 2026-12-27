@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 207 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando tikroje svetainėje.
+check:
+  - question: Patikra rado vieną pažeistą slaptažodį ir penkis pasikartojančius. Ką keičiate pirmiausia?
+    answers:
+      - text: Pasikartojančius – jų daugiau.
+        why: Jie irgi svarbūs, bet pažeistą jau gali žinoti kiti. Jį keiskite pirmą.
+      - text: Pažeistą – jis jau nutekėjęs.
+        right: true
+        why: Tokį slaptažodį gali žinoti svetimi, todėl jį keiskite pirmą.
+      - text: Nieko – kol kas niekas neprisijungė.
+        why: Geriau nelaukti. Pažeistą slaptažodį pakeiskite dabar.
+  - question: Banko ir el. pašto slaptažodis tas pats, patikra jį rodo tarp naudojamų keliose paskyrose. Ką darote?
+    answers:
+      - text: Palieku – taip lengviau prisiminti.
+        why: Nutekės vienoje svetainėje – atrakins ir kitą. Sugalvokite kiekvienai savo.
+      - text: Abiejose paskyrose slaptažodžio gale pridedu skaičių.
+        why: Abu liktų beveik vienodi ir lengvai atspėjami. Sugalvokite visai kitą.
+      - text: Vienoje pakeičiu į visai kitokį.
+        right: true
+        why: Tada vienas nutekėjęs slaptažodis neatrakins kitos paskyros.
+  - question: Atėjo laiškas „Jūsų slaptažodis nutekėjo, spauskite čia“. Kaip pasitikrinate?
+    answers:
+      - text: Paspaudžiu nuorodą laiške.
+        why: Taip dažnai apgaudinėja sukčiai. Patikrą atidarykite patys.
+      - text: Patikrą atidarau ne per laišką.
+        right: true
+        why: Patikra pati parodys, ar slaptažodis tikrai pažeistas.
+      - text: Atsakau į laišką ir paklausiu.
+        why: Atsakys tas pats siuntėjas. Patikrą atidarykite patys.
