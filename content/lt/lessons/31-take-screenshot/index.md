@@ -39,7 +39,7 @@ short:
   - „iPhone“ telefone vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.
   - „Windows“ kompiuteryje kartu paspauskite „Windows“ klavišą, Shift ir S, tada pele pažymėkite ekrano dalį.
   - „Mac“ kompiuteryje kartu paspauskite Control, Shift, Cmd ir 3. „Chromebook“ – kartu Ctrl ir langų rodymo klavišą.
-  - Telefone kopija atsiranda nuotraukose. Kompiuteryje ją įklijuokite: laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.
+  - 'Telefone kopija atsiranda nuotraukose. Kompiuteryje ją įklijuokite: laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
 explain:
   diagram: flow
   parts: [smartphone, {show: camera, look: amber}, helper]

@@ -29,7 +29,7 @@ platforms: [android, iphone]
 short:
   - Namuose tinklo pavadinimas ir slaptažodis dažnai būna ant modemo (interneto dėžutės) lipduko. Svečiuose paklauskite šeimininkų.
   - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite didinamąjį stiklą, parašykite „Wi-Fi“ ir paspauskite pirmąją eilutę **„Wi-Fi“**.
- - „iPhone“ telefone atidarykite programėlę **Nustatymai** ir paspauskite **„Wi-Fi“**.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai** ir paspauskite **„Wi-Fi“**.
   - Paspauskite tinklo pavadinimą ir įrašykite slaptažodį.
   - Ekrano viršuje atsirado „Wi-Fi“ ženklas – keli lankeliai? Vadinasi, prisijungėte. Kitą kartą telefonas prisijungs pats.
 steps:

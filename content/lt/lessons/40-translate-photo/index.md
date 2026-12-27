@@ -26,7 +26,7 @@ short:
   - Nufotografuokite užrašą svetima kalba, kad tilptų visas.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** („iPhone“ – **Nuotraukų biblioteka**) ir pasirinkite nuotrauką.
   - 'Paklauskite: „Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.“'
- - Ko nesuprantate, paklauskite tame pačiame pokalbyje.
+  - Ko nesuprantate, paklauskite tame pačiame pokalbyje.
   - Datas, sumas ir kiekius palyginkite su originalu. DI gali suklysti.
 open: https://chatgpt.com
 steps:

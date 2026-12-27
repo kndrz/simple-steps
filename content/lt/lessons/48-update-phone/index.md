@@ -66,7 +66,7 @@ steps:
     kind: do
     away: true
     text: |
-      Diegimas gali užtrukti iki valandos, tad pradėkite, kai turite laiko. Paspauskite mygtuką, kuris atsisiunčia ir įdiegia naujinį (1). Prašo telefono kodo? Įveskite. Kai telefonas įsijungs, atidarykite naršyklę ir paspauskite **Toliau**.
+      Diegimas gali užtrukti iki valandos. Paspauskite mygtuką, kuris atsisiunčia ir įdiegia naujinį (1). Prašo telefono kodo? Įrašykite. Kai telefonas įsijungs, grįžkite į šią pamoką naršyklėje ir paspauskite **Toliau**.
     image:
       src: media/shared/update/update-install.svg
       alt: 'Telefone – naujinio puslapis su apskritos rodyklės ženklu ir aprašymu. Apačioje – tamsus mygtukas. Dešinėje jis padidintas ir apibrėžtas (1).'

@@ -56,8 +56,8 @@ platforms: [android, iphone]
 short:
   - Ištrynus telefoną, nieko nebegrąžinsite. Pirma naujajame patikrinkite nuotraukas, adresatus, žinutes ir prisijunkite prie banko.
   - Iš senojo išimkite SIM ir atminties korteles. Pamoką skaitykite kitame įrenginyje.
-  - „Samsung“ telefone pašalinkite „Google“ paskyrą, tada atidarykite programėlę **Nustatymai**, **Bendrasis valdymas**, **Atkurti**, **Gamyklinių duomenų atkūrimas**.
-  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, **Bendrieji**, **Perkėlimas ar nustatymas iš naujo**, **Trinti visą turinį ir nustatymus**.
+  - „Samsung“ telefone pašalinkite „Google“ paskyrą, tada atidarykite programėlę **Nustatymai**, tada **Bendrasis valdymas**, **Atkurti** ir **Gamyklinių duomenų atkūrimas**.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, tada **Bendrieji**, **Perkėlimas ar nustatymas iš naujo** ir **Trinti visą turinį ir nustatymus**.
   - Prieš paskutinį mygtuką dar kartą pažiūrėkite, ar rankoje tikrai senasis telefonas.
 country:
   step 1 tip: the sign-in app that must work on the new phone first (Smart-ID)
@@ -96,7 +96,7 @@ steps:
     only: [android]
     away: true
     sensitive: true
-    text: Kitaip telefonas naujam žmogui gali užsirakinti. Senajame atidarykite programėlę **Nustatymai**, **Paskyros ir atsarginis kopijavimas**, **Tvarkyti paskyras** (1). Paspauskite „Google“ paskyrą (2) ir du kartus **Pašalinti paskyrą** (3). Pati paskyra lieka.
+    text: Kitaip telefonas naujam žmogui gali užsirakinti. Senajame atidarykite programėlę **Nustatymai**, tada **Paskyros ir atsarginis kopijavimas** ir **Tvarkyti paskyras** (1). Paspauskite „Google“ paskyrą (2) ir du kartus **Pašalinti paskyrą** (3). Pati paskyra lieka.
     image:
       src: media/shared/erase/account-android.svg
       alt: 'Trys „Android“ ekranai. 1 – apibrėžta viršutinė eilutė su žmogaus ženklu. 2 – sąraše apibrėžta eilutė su raide G. 3 – paskyros puslapio apačioje apibrėžtas mygtukas su šiukšline.'
@@ -110,7 +110,7 @@ steps:
     text: Senajame vėl atidarykite programėlę **Nustatymai**. Paspauskite **Bendrasis valdymas** (1), **Atkurti** (2) ir **Gamyklinių duomenų atkūrimas** (3). Dar niekas neištrinta. Norėjote tik pasižiūrėti? Sustokite čia.
     image:
       src: media/shared/erase/reset-android.svg
-      alt: 'Trys „Android“ nustatymų ekranai. 1 – apibrėžta eilutė su šliaužikliais. 2 – kitame ekrane apibrėžta apatinė eilutė. 3 – trečiame apibrėžta paskutinė eilutė.'
+      alt: 'Trys „Android“ nustatymų ekranai. 1 – apibrėžta eilutė su reguliavimo juostelėmis. 2 – kitame ekrane apibrėžta apatinė eilutė. 3 – trečiame apibrėžta paskutinė eilutė.'
       marked: [Bendrasis valdymas, Atkurti, Gamyklinių duomenų atkūrimas]
       unmarked: {Nustatymai: earlier}
     tip: Telefonas ne „Samsung“? Ieškokite „Sistema“, tada „Nustatymo iš naujo parinktys“ ir „Ištrinti visus duomenis“.

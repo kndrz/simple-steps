@@ -91,7 +91,7 @@ steps:
       Atidarykite parduotuvę. Patikrinkite adresą, tada padarykite puslapio apačios ekrano kopiją.
     only: [android]
     prompt: Ar ši parduotuvė patikima? Ką tikrinti prieš mokant?
-    there: Ten paspauskite **+** (1), tada **Nuotraukos** (2) ir pasirinkite kopiją. Palaikykite pirštą ant laukelio, įklijuokite klausimą ir paspauskite rodyklę.
+    there: Paspauskite **+** (1), **Nuotraukos** (2) ir pasirinkite kopiją. Palaikę pirštą ant laukelio, įklijuokite klausimą ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
@@ -105,7 +105,7 @@ steps:
       Atidarykite parduotuvę. Patikrinkite adresą, tada padarykite puslapio apačios ekrano kopiją.
     only: [iphone]
     prompt: Ar ši parduotuvė patikima? Ką tikrinti prieš mokant?
-    there: Ten paspauskite **+** (1), tada **Nuotraukų biblioteka** (2) ir pasirinkite kopiją. Palaikykite pirštą ant laukelio, įklijuokite klausimą ir paspauskite rodyklę.
+    there: Paspauskite **+** (1), **Nuotraukų biblioteka** (2) ir pasirinkite kopiją. Įklijuokite klausimą į laukelį ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
@@ -118,7 +118,7 @@ steps:
     text: |
       Atidarykite parduotuvę. Patikrinkite adresą, tada padarykite puslapio apačios ekrano kopiją.
     only: [windows, mac, chromebook]
-    there: Spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, parašykite **Ar parduotuvė tikra?** (1) ir paspauskite rodyklę (2).
+    there: Spustelėkite laukelį, laikydami Ctrl („Mac“ – Cmd), paspauskite V, parašykite **Ar parduotuvė tikra?** (1) ir paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'

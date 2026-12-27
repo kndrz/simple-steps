@@ -76,7 +76,7 @@ steps:
       src: media/shared/dark/dark-on-android.svg
       alt: '„Android“ ekrano nustatymai, šalia padidinta jų dalis. 1 – apibrėžta eilutė su mėnulio ženklu ir jungikliu.'
       marked: [Tamsioji tema]
-    tip: „Samsung“ telefone ekrano nustatymų viršuje pasirinkite tamsų paveikslėlį. Greičiau: braukite žemyn nuo ekrano viršaus ir paspauskite tamsiosios temos mygtuką. Norite tamsaus tik vakare? Paspauskite pačius žodžius **Tamsioji tema** ir nustatykite laiką.
+    tip: '„Samsung“ telefone ekrano nustatymų viršuje pasirinkite tamsų paveikslėlį. Greičiau: braukite žemyn nuo ekrano viršaus ir paspauskite tamsiosios temos mygtuką. Norite tamsaus tik vakare? Paspauskite pačius žodžius **Tamsioji tema** ir nustatykite laiką.'
   - title: Atidarykite ekrano nustatymus
     kind: do
     only: [iphone]
