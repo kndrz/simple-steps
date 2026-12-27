@@ -1,0 +1,35 @@
+# Check yourself for lesson 234 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new example
+# and asks the learner to judge it. Translating: translate the words, keep the order of the answers, the times and
+# right:. The cities in the questions have no names, so the time differences hold in any country.
+# No Try it screen: the learner adds a city on their own phone (steps 2 to 4).
+check:
+  - question: It is 9:00 in the morning where you are. You want to call a colleague, and next to their city the clock shows 1:00. What do you do?
+    image:
+      src: media/shared/worldclock/night.svg
+      alt: 'A phone with the world clock: a big 9:00 at the top and one city below, with the time 1:00 and the difference −8 next to it.'
+    answers:
+      - text: I call. The working day has started.
+        why: It has started for you. For your colleague it is one o'clock at night, and you would wake them.
+      - text: I send a message and call in the evening.
+        right: true
+        why: It is night there. They will read the message when they get up, and by your evening it is day there.
+      - text: The clock is wrong. It is morning now.
+        why: The clock is right. On the other side of the world it is night now.
+  - question: 'A friend abroad writes: “Call me at 19:00 my time.” It is 18:00 where you are. Next to her city, the clock shows 17:00. When do you call?'
+    answers:
+      - text: In an hour, when my clock shows 19:00.
+        why: Then it is only 18:00 for her. She asked for 19:00 her time.
+      - text: In two hours, when her city shows 19:00.
+        right: true
+        why: Go by her city's time. When it is 19:00 there, it is 20:00 for you.
+      - text: Right now. It is only an hour's difference.
+        why: It is 17:00 for her now, and you agreed on 19:00. Wait two hours.
+  - question: Your daughter lives in a small town. You type its name, but the clock finds no such city. What do you do?
+    answers:
+      - text: I look for another clock app.
+        why: No need. Add a bigger city nearby. The time there is the same.
+      - text: I add any city in that country.
+        why: In a big country the time differs from city to city. Pick a city nearby.
+      - text: I add a bigger city nearby.
+        right: true
+        why: The clock knows only bigger cities. A city nearby has the same time.

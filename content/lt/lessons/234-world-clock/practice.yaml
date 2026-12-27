@@ -1,0 +1,35 @@
+# „Pasitikrinkite“ 234 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką, laikus ir right:.
+# Miestai klausimuose be pavadinimų, kad laikų skirtumai tiktų bet kurioje šalyje.
+# „Try it“ ekrano nėra: mokinys miestą prideda savo telefone (2–4 žingsniai).
+check:
+  - question: Pas jus 9:00 ryto. Norite paskambinti kolegai, o prie jo miesto laikrodis rodo 1:00. Ką darote?
+    image:
+      src: media/shared/worldclock/night.svg
+      alt: 'Telefonas su pasaulio laikrodžiu: viršuje didelis laikas 9:00, žemiau – vienas miestas, prie jo laikas 1:00 ir skirtumas −8.'
+    answers:
+      - text: Skambinu – darbo diena jau prasidėjo.
+        why: Prasidėjo pas jus. Pas kolegą dabar pirma valanda nakties – pažadinsite.
+      - text: Parašau žinutę, o paskambinu vakare.
+        right: true
+        why: Pas kolegą naktis. Žinutę jis perskaitys atsikėlęs, o kai pas jus bus vakaras, ten jau bus diena.
+      - text: Laikrodis klysta – juk dabar rytas.
+        why: Laikrodis neklysta. Kitoje pasaulio pusėje dabar naktis.
+  - question: 'Draugė iš užsienio rašo: „Paskambink 19 valandą mano laiku.“ Pas jus dabar 18:00, o prie jos miesto laikrodis rodo 17:00. Kada skambinsite?'
+    answers:
+      - text: Po valandos, kai mano laikrodis rodys 19:00.
+        why: Tada pas ją bus tik 18:00. Ji prašė skambinti 19 valandą jos laiku.
+      - text: Po dviejų valandų, kai prie jos miesto bus 19:00.
+        right: true
+        why: Žiūrėkite į jos miesto laiką. Kai ten bus 19:00, pas jus bus 20:00.
+      - text: Tuoj pat – skirtumas juk tik viena valanda.
+        why: Pas ją dabar 17:00, o sutarta 19:00. Palaukite dvi valandas.
+  - question: Dukra gyvena mažame miestelyje. Įrašote jo pavadinimą, bet laikrodis tokio miesto neranda. Ką darote?
+    answers:
+      - text: Ieškau kitos laikrodžio programėlės.
+        why: Nereikia. Užtenka pridėti didesnį miestą netoliese – laikas ten tas pats.
+      - text: Pridedu bet kurį tos šalies miestą.
+        why: Didelėse šalyse laikas skirtinguose miestuose skiriasi. Rinkitės miestą netoliese.
+      - text: Pridedu didesnį miestą netoliese.
+        right: true
+        why: Laikrodis žino tik didesnius miestus. Netoliese esančiame mieste laikas tas pats.
