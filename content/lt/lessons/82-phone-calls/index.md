@@ -16,7 +16,7 @@ group: talk
 reviewed: 2026-12-25
 unverified: "Telefono programėlių ekranai nubraižyti bendrai; mygtukų vietų tikrame telefone niekas nepatikrino"
 title: Paskambinkite, atsiliepkite ir perskambinkite
-summary: Skambutis – trys mygtukai. Žalias ragelis – kalbėti, raudonas nuleistas – baigti, o praleistą skambutį rasite sąraše.
+summary: Žaliu rageliu atsiliepsite, raudonu baigsite pokalbį, o praleistą skambutį rasite sąraše.
 minutes: 3
 recipe: how-to
 level: start

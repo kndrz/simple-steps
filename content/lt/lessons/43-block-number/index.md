@@ -87,7 +87,7 @@ steps:
     text: |
       Telefonas paklaus dar kartą. Paspauskite raudoną užrašą **Blokuoti adresatą** (1). Apačioje raudona eilutė taps mėlyna ir siūlys atblokuoti.
 
-      Užblokavote ne tą numerį? Paspauskite tą mėlyną eilutę – ji atblokuoja.
+      Užblokavote ne tą numerį? Paspauskite tą mėlyną eilutę – numeris bus atblokuotas.
     image:
       src: media/shared/basics/block-confirm-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje iškilęs langas padidintas viršuje, jame apibrėžta raudona eilutė. Paskui puslapio apačioje ta eilutė – mėlyna.'

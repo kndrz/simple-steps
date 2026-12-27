@@ -18,7 +18,7 @@ status: published
 order: 112
 group: safe
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "ed884c299d2c", practice: "5aa0d6a77d2f"}
+translatedFrom: {lang: lt, source: "0b4d6c76df8b", practice: "5aa0d6a77d2f"}
 title: Block an unwanted number
 summary: The same unknown number keeps calling? Block it in a minute, and it can no longer get through.
 minutes: 3

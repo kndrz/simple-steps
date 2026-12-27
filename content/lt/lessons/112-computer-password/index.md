@@ -62,7 +62,7 @@ steps:
       marked: [PIN (Windows Hello)]
       unmarked: {Paskyros: earlier, Prisijungimo parinktys: earlier}
     tip: Kompiuteris pirma prašo dabartinio slaptažodžio? Įrašykite jį – tai jūsų paskyros slaptažodis (tinka ir „Microsoft“ paskyros slaptažodis). „Windows“ sako, kad pirma reikia slaptažodžio? Tame pačiame puslapyje, eilutėje apie slaptažodį, jį pridėkite ir grįžkite prie PIN kodo.
-  - title: Prašykite slaptažodžio iškart
+  - title: Nustatykite, kad slaptažodžio prašytų iškart
     kind: do
     only: [mac]
     away: true

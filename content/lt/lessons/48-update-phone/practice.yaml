@@ -23,7 +23,7 @@ check:
         why: Tikri naujiniai ateina per telefono nustatymus, ne per nuorodas žinutėse.
       - text: Atsakau ir klausiu, kas rašo.
         why: Atsakymas parodo, kad numeris veikia. Žinutę ištrinkite.
-  - question: Diegiant naujinį ekranas užgeso, telefonas išsijungia ir vėl įsijungia. Ką darote?
+  - question: Diegiant naujinį ekranas užgeso, o telefonas išsijungė ir vėl įsijungė. Ką darote?
     answers:
       - text: Palaukiu, kol baigs.
         right: true
