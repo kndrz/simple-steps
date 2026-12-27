@@ -9,7 +9,7 @@ check:
       - text: Atleidžiu ir tikiuosi, kad neišsiųs.
         why: Atleidus žinutė išsiunčiama. Pirma nuslinkite pirštu į kairę.
       - text: Išjungiu telefono ekraną mygtuku.
-        why: Taip žinutė gali išsisiųsti. Nuslinkite pirštu į kairę, kol laikote.
+        why: Taip žinutė gali išsisiųsti. Nuslinkite pirštu į kairę, dar nepaleidę mygtuko.
   - question: Norite papasakoti ilgą istoriją, o pirštas pavargsta laikyti. Ką darote?
     answers:
       - text: Įrašau kelias trumpas žinutes iš eilės.
@@ -21,10 +21,10 @@ check:
         why: Nereikia. Nuslinkite aukštyn iki spynos ir kalbėkite nelaikydami.
   - question: Vaikas atsiuntė žinutę su garso bangelėmis. Kaip ją išklausyti?
     answers:
-      - text: Paskambinu ir paprašau perskaityti.
+      - text: Paskambinu ir paprašau papasakoti.
         why: Nereikia skambinti. Paspauskite trikampį ant žinutės.
       - text: Palaikau mikrofoną.
-        why: Mikrofonas įrašo jūsų žinutę. Išklausyti – trikampis ant gautos žinutės.
+        why: Mikrofonas įrašo jūsų žinutę. Gautą žinutę išklausysite paspaudę trikampį.
       - text: Paspaudžiu trikampį ant žinutės.
         right: true
         why: Žinutė pasigirs. Negirdite? Pagarsinkite telefoną mygtuku šone.

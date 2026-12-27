@@ -33,7 +33,7 @@ short:
   - „Android“ nustatymuose ieškokite „prieigos taškas“ („Samsung“ – „saitvietė“), „iPhone“ – atidarykite „Asmeninis interneto prieigos taškas“.
   - Įjunkite jungiklį ir įsidėmėkite tinklo pavadinimą ir slaptažodį.
   - Kompiuteryje pasirinkite tą tinklą ir įrašykite slaptažodį.
-  - Baigę išjunkite – kitaip naudojami plano duomenys.
+  - Baigę išjunkite – kitaip bus toliau naudojami plano duomenys.
 steps:
   - title: Įjunkite saitvietę
     kind: do

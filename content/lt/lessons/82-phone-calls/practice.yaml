@@ -8,7 +8,7 @@ check:
         why: Užrakintame ekrane ragelį dažnai reikia nubraukti.
       - text: Laukiu, kol nustos skambėti.
         why: Tada praleisite skambutį. Nubraukite žalią ragelį.
-      - text: Spaudžiu šoninį mygtuką.
+      - text: Paspaudžiu šoninį mygtuką.
         why: Jis dažnai tik nutildo skambutį. Nubraukite žalią ragelį.
   - question: Grįžote namo ir matote raudoną įrašą su sesers vardu. Ką tai reiškia?
     answers:
@@ -21,10 +21,10 @@ check:
         why: Ne, tai skambučių sąrašas. Ji skambino.
   - question: Naktį buvo praleistas skambutis iš keisto užsienio numerio. Ką darote?
     answers:
-      - text: Parašau tuo numeriu ir klausiu, kas skambino.
+      - text: Parašau žinutę tuo numeriu ir klausiu, kas skambino.
         why: Ir žinutė į užsienį gali kainuoti, be to, sukčiai sužino, kad numeris veikia.
       - text: Neperskambinu – svarbus žmogus parašys.
         right: true
         why: Sukčiai tikisi, kad perskambinsite brangiu numeriu.
       - text: Perskambinu, bet tik trumpai.
-        why: Brangu nuo pirmos minutės. Neperskambinkite.
+        why: Brangiai kainuoja jau pirma minutė. Neperskambinkite.

@@ -17,7 +17,7 @@ check:
       - text: Šuns vardas, kurį visi žino.
         why: Augintinio vardą sukčius gali rasti socialiniuose tinkluose.
       - text: Mamos gimimo diena ir mėnuo.
-        why: Gimimo datą lengva rasti internete.
+        why: Gimimo datą sukčiai greitai randa internete.
       - text: Žodis, kurio niekur neskelbėte.
         right: true
         why: Jo nėra internete, jį žino tik jūsų šeima.

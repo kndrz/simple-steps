@@ -5,10 +5,10 @@ check:
     answers:
       - text: Kiekvieną vakarą visai išjungiu telefoną.
         why: Tada ir dukra neprisiskambins. Netrukdymo režimas ją praleis.
-      - text: Nustatau netrukdymo režimą, dukrai leidžiu.
+      - text: Nustatau netrukdymo režimą ir leidžiu skambinti dukrai.
         right: true
         why: Žinutės tylės, o dukros skambutis praeis.
-      - text: Paliekau garsą, nors ir nemiegu.
+      - text: Palieku garsą, nors ir negaliu užmigti.
         why: Nereikia kentėti. Telefonas gali tylėti pats.
   - question: Nustatėte netrukdymo režimą nuo 22 iki 7. Ar ryte suskambės žadintuvas?
     image:
@@ -28,6 +28,6 @@ check:
         why: Antras skambutis per kelias minutes praeina, jei įjungėte pakartotinius skambučius.
       - text: Telefonas išsijungs.
         why: Ne. Telefonas tik tyli arba skamba.
-      - text: Antras skambutis greičiausiai prisiskambins.
+      - text: Antrą kartą jis greičiausiai prisiskambins.
         right: true
         why: Kas skambina dar kartą, gali turėti skubų reikalą – telefonas jį praleidžia.

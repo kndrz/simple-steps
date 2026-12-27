@@ -22,7 +22,7 @@ group: device
 reviewed: 2026-12-25
 unverified: "Žodžiai paimti iš lietuviškų Google ir Apple pagalbos puslapių, bet tikrame telefone jų ir to, ar „iPhone“ turi lietuvišką balsą, niekas nepatikrino; „Samsung“ telefono kelias irgi nepatikrintas"
 title: Tegul telefonas perskaito tekstą garsiai
-summary: Ilgas laiškas ar pavargo akys? Telefonas perskaitys tekstą balsu – jūs tik klausykitės.
+summary: Laiškas ilgas ar akys pavargusios? Telefonas perskaitys tekstą balsu – jūs tik klausykitės.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -31,7 +31,7 @@ skills: {read-aloud: Įjungti garsinį ekrano skaitymą}
 platforms: [android, iphone]
 short:
   - Nustatymuose įjunkite garsinį skaitymą („Android“ – „Teksto ištarimas“, „iPhone“ – „Ekrano skaitymas“).
-  - „Android“ telefone paspauskite apvalų žmogaus mygtuką ir paspauskite tekstą.
+  - „Android“ telefone paspauskite apvalų mygtuką su žmogumi, tada – tekstą.
   - „iPhone“ telefone dviem pirštais nubraukite žemyn nuo ekrano viršaus.
   - Per greitai ar per lėtai? Grotuve pakeiskite greitį.
 steps:
@@ -39,7 +39,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite nustatymus. Viršuje paspauskite didinamąjį stiklą (1), parašykite „Teksto ištarimas“ ir atidarykite pirmąją eilutę (2). Įjunkite „Teksto ištarimo spartusis klavišas“.
+    text: Atidarykite nustatymus. Viršuje paspauskite didinamąjį stiklą (1), parašykite „Teksto ištarimas“ ir atidarykite pirmąją eilutę (2). Įjunkite jungiklį „Teksto ištarimo spartusis klavišas“.
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodžius, apibrėžta pirmoji rasta eilutė.'
@@ -52,7 +52,7 @@ steps:
     image:
       src: media/shared/basics/speak-on-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis. 2 – kitame puslapyje apibrėžtas žalias įjungtas jungiklis.'
-    tip: Paieška nieko nerado? Atidarykite „Prieinamumas“, tada „Skaitymas ir ištarimas“. Telefonas anglų kalba? Ieškokite „Speak Screen“.
+    tip: Paieška nieko nerado? Atidarykite skiltį „Prieinamumas“, tada „Skaitymas ir ištarimas“. Telefonas anglų kalba? Ieškokite „Speak Screen“.
   - title: Paklausykite teksto
     kind: do
     only: [android]

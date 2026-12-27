@@ -7,9 +7,9 @@ check:
         why: Neribotai – visada, ir po grybavimo. Pasirinkite tik tiek, kiek reikia.
       - text: Kelias valandas, kol grybausiu.
         right: true
-        why: Tiek, kiek reikia. Pasibaigus laikui vieta nebebus rodoma.
+        why: Tiek, kiek reikia. Pasibaigus laikui, vieta nebebus rodoma.
       - text: Visai nerodau – nėra reikalo.
-        why: Miške lengva pasiklysti. Kelioms valandoms parodyti vietą verta.
+        why: Miške galima pasiklysti. Kelioms valandoms parodyti vietą verta.
   - question: Socialiniame tinkle nepažįstamasis prašo bendrinti vietą „dėl siuntos“. Ką darote?
     answers:
       - text: Bendrinu valandą – greitai baigsis.
@@ -22,7 +22,7 @@ check:
   - question: Grįžote namo, o sūnus vis dar mato jūsų vietą. Ką darote?
     answers:
       - text: Ištrinu žemėlapių programėlę.
-        why: Ištrynus bendrinimas gali likti. Sustabdykite jį programėlėje.
+        why: Ištrynus programėlę, bendrinimas gali likti. Sustabdykite jį programėlėje.
       - text: Atidarau bendrinimą ir jį sustabdau.
         right: true
         why: Paspaudę žmogų ir mygtuką „Sustabdyti“, vietą rodyti nustosite.

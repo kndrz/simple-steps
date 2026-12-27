@@ -7,7 +7,7 @@ check:
         right: true
         why: Ji nuves prie kito radinio – taip pereisite visas tris vietas.
       - text: Uždarau paiešką ir skaitau viską.
-        why: Ilgai. Paieška jau rado vietas – tik pereikite prie kitos.
+        why: Tai užtruks. Paieška jau rado vietas – tik pereikite prie kitos.
       - text: Parašau tą patį žodį dar kartą.
         why: Tas pats žodis duos tą patį radinį. Rodyklė žemyn nuves toliau.
   - question: Recepte ieškote „morkos“, o paieška rodo 0/0, nors žinote, kad morkų ten yra. Kodėl?
@@ -28,6 +28,6 @@ check:
         right: true
         why: Ji ieško tik šiame puslapyje ir nuves prie žodžio.
       - text: Į adreso eilutę viršuje.
-        why: Iš ten ieškoma visame internete – iš taisyklių išeisite.
+        why: Iš ten ieškoma visame internete – iš taisyklių puslapio išeisite.
       - text: Į parduotuvės paieškos laukelį.
         why: Jis ieško prekių, o ne žodžių taisyklėse.

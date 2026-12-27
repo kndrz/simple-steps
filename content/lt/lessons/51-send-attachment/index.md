@@ -33,7 +33,7 @@ short:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Gavote tokį prašymą? Įvykdysite jį per kelias minutes. Pirmą laišką išbandysite sau, tada nusiųsite tikrą.
+    text: Gavote tokį prašymą? Įvykdysite jį per kelias minutes. Pirmą, bandomąjį laišką nusiųsite sau, tada – tikrą.
     example:
       got:
         from: Buhalterė Rasa
@@ -88,7 +88,7 @@ steps:
     text: |
       Pažiūrėkite, ar laiške matyti nuotrauka – tai priedas. Tada paspauskite rodyklę **Siųsti** (1) viršuje dešinėje.
 
-      Po minutės laiškas su nuotrauka atsiras tarp jūsų gautų laiškų. Atsirado? Pavyko.
+      Po minutės laiškas su nuotrauka atsiras tarp gautų laiškų. Atsirado? Pavyko.
     image:
       src: media/shared/email/email-send-phone.svg
       alt: 'Telefone naujas laiškas, jame – pridėta nuotrauka. 1 – viršuje dešinėje apibrėžta rodyklė. Dešinėje ji padidinta.'
@@ -100,7 +100,7 @@ steps:
     text: |
       Pažiūrėkite, ar laiško apačioje matyti failo pavadinimas – tai priedas. Tada spustelėkite **Siųsti** (1).
 
-      Po minutės laiškas atsiras tarp jūsų gautų laiškų. Atsirado? Pavyko.
+      Po minutės laiškas atsiras tarp gautų laiškų. Atsirado? Pavyko.
     image:
       src: media/shared/email/email-send-computer.svg
       alt: 'Naujo laiško langas, jame – pridėtas failas. 1 – apačioje kairėje apibrėžtas tamsus mygtukas.'
@@ -118,7 +118,7 @@ steps:
       src: media/shared/email/email-send-phone.svg
       alt: 'Telefone naujas laiškas, jame – pridėta nuotrauka. 1 – viršuje dešinėje apibrėžta rodyklė. Dešinėje ji padidinta.'
       marked: [Siųsti]
-    tip: Adresą atsiuntė žinute? Nukopijuokite jį ir įklijuokite – nesuklysite nė raide.
+    tip: Adresą atsiuntė žinute? Nukopijuokite jį ir įklijuokite – nesuklysite nė per raidę.
   - title: Dabar – tikras dokumentas
     kind: do
     only: [windows, mac, chromebook]
@@ -130,6 +130,6 @@ steps:
       src: media/shared/email/email-send-computer.svg
       alt: 'Naujo laiško langas, jame – pridėtas failas. 1 – apačioje kairėje apibrėžtas tamsus mygtukas.'
       marked: [Siųsti]
-    tip: Adresą atsiuntė žinute? Nukopijuokite jį ir įklijuokite – nesuklysite nė raide.
+    tip: Adresą atsiuntė žinute? Nukopijuokite jį ir įklijuokite – nesuklysite nė per raidę.
 ---
-Kitame el. pašte ieškokite pieštuko (naujas laiškas) ir sąvaržėlės (priedas).
+Kitoje el. pašto programėlėje ieškokite pieštuko (naujas laiškas) ir sąvaržėlės (priedas).

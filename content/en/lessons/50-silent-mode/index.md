@@ -15,7 +15,7 @@ status: published
 order: 111
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "0ca869f2adb9", practice: "e6f072e0fe9f"}
+translatedFrom: {lang: lt, source: "4ec4bcdd8f7a", practice: "b3dd97205200"}
 title: Silence your phone
 summary: At the doctor's, in a meeting or at the cinema, your phone should not ring. You silence it in a few seconds.
 minutes: 2

@@ -25,7 +25,7 @@ platforms: [android, iphone]
 short:
   - Žemiau paspauskite **Atidaryti google.com**, tada parašykite „orai“ ir miestą.
   - Po šiandienos orais paspauskite rytojaus dieną.
-  - Slinkite valandas – skaičius su % rodo lietaus tikimybę.
+  - Slinkite valandų eilę – skaičius su % rodo lietaus tikimybę.
 open: https://www.google.com
 steps:
   - title: Ieškokite orų
@@ -50,4 +50,4 @@ steps:
       alt: 'Telefonas su prognoze. 1 – apibrėžta valandų eilė su lietaus ženklais ir mėlynais skaičiais po jais.'
     tip: Nematote %? Paspauskite „Krituliai“ virš valandų. 70 % ir daugiau – pasiimkite skėtį.
 ---
-Prognozė rytojui dažniausiai pataiko. Po savaitės – tik spėjimas.
+Prognozė rytojui dažniausiai pataiko. Prognozė savaitei į priekį – tik spėjimas.

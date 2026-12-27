@@ -17,7 +17,7 @@ check:
         right: true
         why: Be mikrofono telefonas negirdi, ką sakote. Leidimą galima atšaukti nustatymuose.
       - text: Neleidžiu ir kalbu garsiau.
-        why: Neleidus telefonas negirdi, kad ir kaip garsiai kalbėtumėte.
+        why: Jei neleisite, telefonas negirdės, kad ir kaip garsiai kalbėtumėte.
       - text: Uždarau programėlę.
         why: Nereikia. Leiskite naudotis mikrofonu ir kalbėkite.
   - question: Kalbate, bet laukelyje atsiranda daug klaidų. Kas padės?
@@ -28,4 +28,4 @@ check:
         right: true
         why: Telefonas geriausiai supranta ramią, aiškią kalbą, kai aplink tylu.
       - text: Laikau telefoną kuo toliau.
-        why: Toli telefonas girdi prasčiau. Laikykite jį kaip kalbėdami telefonu.
+        why: Toli telefonas girdi prasčiau. Laikykite jį taip pat, kaip kalbėdami telefonu.

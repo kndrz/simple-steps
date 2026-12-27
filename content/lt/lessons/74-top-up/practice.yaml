@@ -21,10 +21,10 @@ check:
         why: Sukčius atsakys įtikinamai. Skambinkite vaikui jo tikru numeriu.
   - question: Paieškoje pirma eilutė – reklama „Papildymas pigiau“. Ką darote?
     answers:
-      - text: Spaudžiu reklamą – pigiau geriau.
+      - text: Paspaudžiu reklamą – kuo pigiau, tuo geriau.
         why: Reklama gali vesti į netikrą svetainę. Įrašykite operatoriaus adresą patys.
       - text: Operatoriaus adresą įrašau ranka.
         right: true
         why: Taip pateksite į tikrą operatoriaus svetainę.
-      - text: Spaudžiu, bet kortelės duomenų neįrašau.
+      - text: Paspaudžiu, bet kortelės duomenų neįrašau.
         why: Ir neįrašius kortelės duomenų, svetainė gali būti netikra. Įrašykite adresą patys.

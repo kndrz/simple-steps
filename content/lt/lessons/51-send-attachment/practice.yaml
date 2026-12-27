@@ -13,8 +13,8 @@ check:
     answers:
       - text: Nesiunčiu. Skambinu įstaigos oficialiu numeriu.
         right: true
-        why: Asmens dokumento kopija – brangus grobis sukčiams. Tikra įstaiga neskubins grasindama. Numerį susiraskite patys – oficialioje svetainėje ar savo kortelėje.
+        why: Asmens dokumento kopija – brangus grobis sukčiams. Tikra įstaiga neskubins grasindama. Numerį susiraskite patys – oficialioje svetainėje ar ant banko kortelės.
       - text: Nusiunčiu, bet tik paso nuotrauką, be kitų dokumentų.
         why: Ir vienos paso nuotraukos užtenka, kad kas nors bandytų apsimesti jumis.
-      - text: Atsakau į laišką ir paklausiu, ar tai tikrai jie.
-        why: Atsakys tas pats sukčius. Skambinkite numeriu, kurį randate patys.
+      - text: Atsakau į laišką ir klausiu, ar tai tikrai jie.
+        why: Atsakys tas pats sukčius. Skambinkite numeriu, kurį susirasite patys.

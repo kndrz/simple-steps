@@ -30,11 +30,11 @@ short:
   - Ištrinta nuotrauka 30 dienų guli šiukšliadėžėje. Per tą laiką ją galima grąžinti.
   - „Android“ telefone „Google“ nuotraukose palaikykite pirštą ant nuotraukos ir apačioje paspauskite **Šiukšliadėžė**.
   - „iPhone“ telefone programėlėje **Nuotraukos** atidarykite nuotrauką ir paspauskite šiukšliadėžės ženklą.
-  - Norėdami grąžinti, atidarykite **Kolekcijos**, tada šiukšliadėžę („iPhone“ – **Neseniai ištrinta**), pasirinkite nuotrauką ir paspauskite **Atkurti**.
+  - Norėdami grąžinti, atidarykite skiltį **Kolekcijos**, tada šiukšliadėžę („iPhone“ – **Neseniai ištrinta**), pasirinkite nuotrauką ir paspauskite **Atkurti**.
 steps:
   - title: Kam to reikia
     kind: read
-    text: Neryškios ir pasikartojančios nuotraukos užima vietą. Ištrinta nuotrauka dingsta ir iš atsarginės kopijos, bet dar 30 dienų guli šiukšliadėžėje, tad klaidą galima ištaisyti. Išbandysite su nereikalinga nuotrauka.
+    text: Neryškios ir pasikartojančios nuotraukos užima vietą. Ištrinta nuotrauka dingsta ir iš atsarginės kopijos, bet dar 30 dienų guli šiukšliadėžėje, tad klaidą galima ištaisyti. Išbandysite ištrindami nereikalingą nuotrauką.
     image:
       src: media/shared/deletephoto/deletephoto-idea.svg
       alt: 'Telefonas su nuotraukų tinkleliu. Brūkšninė rodyklė veda į šiukšliadėžę, žalia rodyklė – atgal į telefoną.'
@@ -62,7 +62,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Pirma nufotografuokite ką nors nereikalingo, pavyzdžiui, stalą. Atidarykite **Nuotraukos**, tada tą nuotrauką. Apačioje dešinėje paspauskite šiukšliadėžės ženklą (1), tada raudoną mygtuką, kuris ją ištrina (2).
+    text: Pirma nufotografuokite ką nors nereikalingo, pavyzdžiui, stalą. Atidarykite programėlę **Nuotraukos**, tada tą nuotrauką. Apačioje dešinėje paspauskite šiukšliadėžės ženklą (1), tada raudoną mygtuką, kuris ją ištrina (2).
     image:
       src: media/shared/deletephoto/deletephoto-delete-iphone.svg
       alt: 'Du „iPhone“ ekranai su atidaryta nuotrauka. 1 – apačioje dešinėje apibrėžtas šiukšliadėžės ženklas. 2 – iššokusiame lange apibrėžtas mygtukas raudonais žodžiais.'

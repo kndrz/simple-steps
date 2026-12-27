@@ -31,7 +31,7 @@ teaches: [zoom-page]
 skills: {zoom-page: Padidinti puslapį naršyklėje}
 platforms: [windows, mac, chromebook]
 short:
-  - Kartu paspauskite „Ctrl“ ir „+“ – puslapis padidės. Paspauskite kelis kartus, kol skaityti bus patogu.
+  - Laikydami nuspaustą „Ctrl“, paspauskite „+“ – puslapis padidės. Paspauskite kelis kartus, kol skaityti bus patogu.
   - Per didelis? „Ctrl“ ir „−“ sumažins, o „Ctrl“ ir „0“ grąžins įprastą dydį.
   - „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
   - Naršyklė įsimins dydį – kitą kartą ši svetainė atsidarys tokio pat dydžio.
@@ -54,7 +54,7 @@ steps:
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Kartu paspauskite „Ctrl“ ir „+“ (1) – šis puslapis padidės. Paspauskite dar kartą, kol skaityti bus patogu. Per didelis? „Ctrl“ ir „−“ (2) sumažins.
+    text: Laikydami nuspaustą „Ctrl“, paspauskite „+“ (1) – šis puslapis padidės. Paspauskite dar kartą, kol skaityti bus patogu. Per didelis? „Ctrl“ ir „−“ (2) sumažins.
     image:
       src: media/shared/zoom/zoom-keys-windows.svg
       alt: 'Klaviatūra. 1 – apibrėžti du klavišai: kairėje apačioje ir su pliusu viršutinės eilės gale. 2 – apibrėžtas klavišas su minusu šalia pliuso.'
@@ -63,7 +63,7 @@ steps:
     kind: do
     only: [mac]
     away: none
-    text: Kartu paspauskite „Cmd“ ir „+“ (1) – šis puslapis padidės. Paspauskite dar kartą, kol skaityti bus patogu. Per didelis? „Cmd“ ir „−“ (2) sumažins.
+    text: Laikydami nuspaustą „Cmd“, paspauskite „+“ (1) – šis puslapis padidės. Paspauskite dar kartą, kol skaityti bus patogu. Per didelis? „Cmd“ ir „−“ (2) sumažins.
     image:
       src: media/shared/zoom/zoom-keys-mac.svg
       alt: 'Klaviatūra. 1 – apibrėžti du klavišai: apačioje su keturlapiu ženklu ir su pliusu viršutinės eilės gale. 2 – apibrėžtas klavišas su minusu šalia pliuso.'
@@ -71,7 +71,7 @@ steps:
   - title: Dabar – jūsų svetainė
     kind: do
     away: true
-    text: Naujame skirtuke atidarykite svetainę, kurią skaitote dažnai – naujienas ar parduotuvę. Padidinkite ją taip pat. „Chrome“ adreso eilutėje atsiras didinamasis stiklas (1).
+    text: Naujame skirtuke atidarykite svetainę, kurią skaitote dažnai – naujienas ar parduotuvę. Padidinkite ją tuo pačiu būdu. „Chrome“ adreso eilutėje atsiras didinamasis stiklas (1).
     image:
       src: media/shared/zoom/zoom-site.svg
       alt: 'Naršyklės langas su didelėmis raidėmis. 1 – adreso eilutės dešinėje apibrėžtas didinamasis stiklas su pliusu.'

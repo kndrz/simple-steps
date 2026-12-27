@@ -41,7 +41,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite žinutes ir paspauskite laukelį apačioje – atsiras klaviatūra. Virš jos paspauskite krumpliaratį (1). Spauskite „Kalbos“, tada pliusą „Pridėti klaviatūrą“ (2). Pasirinkite lietuvių kalbą ir spauskite „Atlikta“.
+    text: Atidarykite žinutes ir paspauskite laukelį apačioje – atsiras klaviatūra. Virš jos paspauskite krumpliaratį (1). Paspauskite „Kalbos“, tada pliusą „Pridėti klaviatūrą“ (2). Pasirinkite lietuvių kalbą ir paspauskite „Atlikta“.
     image:
       src: media/shared/basics/keyboard-add-android.svg
       alt: 'Trys „Android“ telefono ekranai iš eilės. 1 – virš klaviatūros apibrėžtas krumpliaratis. Toliau – nustatymų sąrašas, paspausta pirmoji eilutė su gaublio ženklu. Paskutiniame ekrane 2 – po kalbos eilute apibrėžta mėlyna eilutė su pliusu.'
@@ -50,7 +50,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite „Nustatymai“, spauskite „Bendrieji“, tada „Klaviatūra“ (1). Spauskite „Klaviatūros“, tada „Įtraukti naują klaviatūrą“ (2). Pasirinkite lietuvių kalbą.
+    text: Atidarykite programėlę „Nustatymai“, paspauskite „Bendrieji“, tada „Klaviatūra“ (1). Paspauskite „Klaviatūros“, tada „Įtraukti naują klaviatūrą“ (2). Pasirinkite lietuvių kalbą.
     image:
       src: media/shared/basics/keyboard-add-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų sąraše apibrėžta eilutė. 2 – kitame puslapyje apibrėžta mėlyna eilutė.'

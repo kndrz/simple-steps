@@ -31,7 +31,7 @@ order: 277
 group: device
 reviewed: 2026-12-25
 title: Svetainė pradžios ekrane
-summary: Dažnai atidarote tą pačią svetainę? Pridėkite jos ženklą prie pradžios ekrano ir atversite ją vienu paspaudimu.
+summary: Dažnai atidarote tą pačią svetainę? Pridėkite jos ženklą prie pradžios ekrano ir atidarysite ją vienu paspaudimu.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -42,11 +42,11 @@ short:
   - Atidarykite svetainę, kurią lankote dažnai.
   - „Android“ telefone paspauskite tris taškus viršuje, tada **Pridėti prie pagrindinio ekrano** ir **Pridėti**.
   - „iPhone“ telefone apačioje paspauskite mažą ženklą adreso kairėje, **Bendrinti**, tada **Įtraukti į pradžios ekraną** ir **Įtraukti**.
-  - Svetainę atversite paspaudę jos ženklą pradžios ekrane.
+  - Svetainę atidarysite paspaudę jos ženklą pradžios ekrane.
 steps:
   - title: Kam to reikia
     kind: read
-    text: 'Dažnai lankomą svetainę atversite vienu paspaudimu, kaip programėlę: paspaudę jos ženklą (1) pradžios ekrane. Išbandysite su šia svetaine. Jei skaitote kompiuteryje, šią pamoką atsidarykite telefone.'
+    text: 'Dažnai lankomą svetainę atidarysite vienu paspaudimu, kaip programėlę: paspaudę jos ženklą (1) pradžios ekrane. Pirmiausia pridėsite šią svetainę. Jei skaitote kompiuteryje, šią pamoką atsidarykite telefone.'
     image:
       src: media/shared/homescreen/home-icon-phone.svg
       alt: 'Telefono pradžios ekranas su programėlių ženklais. 1 – apačioje apibrėžtas naujas ženklas. Dešinėje jis padidintas.'
@@ -89,7 +89,7 @@ steps:
       src: media/shared/homescreen/add-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – bendrinimo sąraše apibrėžta eilutė su kvadratu ir pliusu. 2 – kitame lange viršuje dešinėje apibrėžtas mygtukas.'
       marked: [Įtraukti į pradžios ekraną, Įtraukti]
-    tip: Tokios eilutės nėra? Sąrašo apačioje paspauskite „Redaguoti veiksmus“ ir ją pridėkite. Jungiklį išjungėte? Ženklas atsidarys „Safari“ naršyklėje, su jūsų pažanga.
+    tip: Tokios eilutės nėra? Sąrašo apačioje paspauskite „Redaguoti veiksmus“ ir ją pridėkite. Kai jungiklis išjungtas, svetainė atsidarys „Safari“ naršyklėje ir jūsų pažanga išliks.
   - title: Atidarykite iš ženklo
     kind: do
     away: true

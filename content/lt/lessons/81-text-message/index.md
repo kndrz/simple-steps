@@ -28,13 +28,13 @@ short:
   - Atidarykite žinučių programėlę (burbulo ženklas).
   - Paspauskite naujos žinutės mygtuką.
   - Viršuje parašykite vardą, apačioje – žinutę.
-  - Paspauskite rodyklę – žinutė išsiųsta.
+  - Paspauskite rodyklę – žinutė bus išsiųsta.
 steps:
   - title: Pradėkite naują žinutę
     kind: do
     only: [android]
     away: true
-    text: Atidarykite žinučių programėlę – jos piktograma yra burbulas. Apačioje dešinėje paspauskite didelį mygtuką su burbulu (1).
+    text: Atidarykite žinučių programėlę – jos ženklas – burbulas. Apačioje dešinėje paspauskite didelį mygtuką su burbulu (1).
     image:
       src: media/shared/sms/sms-new-android.svg
       alt: 'Telefonas su pokalbių sąrašu. 1 – apačioje dešinėje apibrėžtas didelis mygtukas su burbulu.'

@@ -10,15 +10,15 @@ check:
         right: true
         why: Ten matysite, kur siunta dabar ir kada ji bus paštomate.
       - text: Skambinu į parduotuvę ir klausiu, kur siunta.
-        why: Galima, bet ilgiau. Sekimo nuoroda laiške atsako iš karto.
+        why: Galima, bet tai užtruks ilgiau. Sekimo nuoroda laiške atsako iš karto.
   - question: 'Gavote žinutę: „Jūsų siunta sulaikyta. Sumokėkite 1,99 € per nuorodą.“ Nieko nelaukiate. Ką darote?'
     answers:
       - text: Nespaudžiu nuorodos ir žinutę ištrinu.
         right: true
         why: Tokias žinutes siunčia sukčiai. Tikrą siuntą matysite parduotuvės laiške ar siuntų tarnybos programėlėje.
       - text: Sumoku. Tai tik 1,99 €.
-        why: Nuoroda gali pavogti kortelės duomenis. Tada prarasite daug daugiau.
-      - text: Paspaudžiu nuorodą ir pažiūriu, kas ten parašyta.
+        why: Per nuorodą sukčiai gali pavogti kortelės duomenis. Tada prarasite daug daugiau.
+      - text: Paspaudžiu nuorodą ir pasižiūriu, kas ten parašyta.
         why: Puslapis gali atrodyti tikras ir paprašyti kortelės. Geriau nespauskite.
   - question: Prie paštomato įvedėte kodą, bet durelės neatsidarė. Ką darote?
     image:

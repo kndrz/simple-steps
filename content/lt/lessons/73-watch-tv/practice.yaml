@@ -25,6 +25,6 @@ check:
         why: Visuomeninio transliuotojo laidos nemokamos. Tai ne jo svetainė.
       - text: Uždarau ir atidarau tikrą svetainę.
         right: true
-        why: Įrašykite adresą patys. Tikroje svetainėje kortelės neprašo.
+        why: Įrašykite adresą patys. Tikroje svetainėje kortelės neprašoma.
       - text: Įrašau, bet tik senos kortelės numerį.
         why: Ir sena kortelė gali veikti. Kortelės čia nereikia visai.

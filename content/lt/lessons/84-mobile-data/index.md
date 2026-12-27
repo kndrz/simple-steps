@@ -56,7 +56,7 @@ steps:
   - title: Pažiūrėkite, kiek išnaudota
     kind: do
     away: true
-    text: Viršuje matysite, kiek duomenų išnaudota šį laikotarpį (1). Žemiau – programėlės; ta, kuri suvalgė daugiausia, dažnai būna pirma (2).
+    text: Viršuje matysite, kiek duomenų išnaudota per šį laikotarpį (1). Žemiau – programėlės; ta, kuri suvalgė daugiausia, dažnai būna pirma (2).
     image:
       src: media/shared/data/data-usage.svg
       alt: 'Telefonas su duomenų naudojimu, šalia – padidinta jo viršutinė dalis. 1 – viršuje apibrėžtas skaičius su juosta. 2 – apibrėžta pirmoji programėlė sąraše.'
@@ -65,11 +65,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite krumpliaratį (1). Jo nėra? Paspauskite eilutę „Įspėjimas dėl duomenų ir riba“. Įjunkite įspėjimą (2), paspauskite eilutę su skaičiumi ir įrašykite kiek mažiau, nei turite plane.
+    text: Paspauskite krumpliaratį (1). Jo nėra? Paspauskite eilutę „Įspėjimas dėl duomenų ir riba“. Įjunkite įspėjimą (2), paspauskite eilutę su skaičiumi ir įrašykite šiek tiek mažiau, nei turite plane.
     image:
       src: media/shared/data/data-warn-android.svg
       alt: 'Telefonas, šalia – padidintas jo viršutinis kampas, po juo – padidintas kitas puslapis. 1 – viršuje dešinėje apibrėžtas krumpliaratis. 2 – kitame puslapyje apibrėžta eilutė su įjungtu žaliu jungikliu.'
-    warning: Įjungtas „Nustatyti duomenų limitą“ pasiekus ribą išjungia mobilųjį internetą – veiks tik „Wi-Fi“.
+    warning: Įjungus „Nustatyti duomenų limitą“, pasiekus ribą mobilusis internetas išsijungs – veiks tik „Wi-Fi“.
   - title: Išjunkite godžią programėlę
     kind: do
     only: [iphone]

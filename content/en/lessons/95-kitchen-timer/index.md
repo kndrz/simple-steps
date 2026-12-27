@@ -16,7 +16,7 @@ status: published
 order: 330
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "a644dd590794", practice: "2a720e22e028"}
+translatedFrom: {lang: lt, source: "f1f747abc8f1", practice: "8455c2fb6835"}
 unverified: "Nobody has seen the iPhone timer's keys or the ringing timer on a real phone in this language"
 title: Set a timer on your phone
 summary: A cake in the oven, pills in an hour, or a car in a parking zone? Your phone rings when the time is up.

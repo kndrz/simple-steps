@@ -58,8 +58,8 @@ steps:
       src: media/shared/parcel/parcel-code.svg
       marked: [kodą]
       alt: 'Telefonas su žinutėmis. Apatinėje žinutėje – šešių ženklų kodas. Dešinėje ta žinutė padidinta, kodas apibrėžtas (1).'
-    tip: Siunta paštomate laukia tik kelias dienas. Kiek, parašyta žinutėje.
-    warning: 'Žinutė su nuoroda prašo sumokėti ar įvesti kortelę? Nespauskite – tai sukčiai.'
+    tip: Siunta paštomate laukia tik kelias dienas. Kiek dienų – parašyta žinutėje.
+    warning: 'Žinutė su nuoroda prašo sumokėti ar įvesti kortelės duomenis? Nespauskite – tai sukčiai.'
   - title: Atidarykite dureles
     kind: do
     away: none

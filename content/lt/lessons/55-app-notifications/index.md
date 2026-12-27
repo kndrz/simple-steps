@@ -25,8 +25,8 @@ skills: {app-notifications: Išjungti vienos programėlės pranešimus}
 platforms: [android, iphone]
 short:
   - Kiekviena programėlė turi savo pranešimų jungiklį. Išjungus vieną, kitos veikia kaip veikusios.
-  - „Android“ telefone atidarykite **Nustatymai** › **Pranešimai** › **Programų pranešimai** ir išjunkite jungiklį prie trukdančios programėlės.
-  - „iPhone“ telefone atidarykite **Nustatymai** › **Pranešimai**, paspauskite programėlę ir išjunkite **Leisti pranešimus**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai** › **Pranešimai** › **Programų pranešimai** ir išjunkite jungiklį prie trukdančios programėlės.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai** › **Pranešimai**, paspauskite programėlę ir išjunkite jungiklį **Leisti pranešimus**.
   - Persigalvojote? Įjunkite tą patį jungiklį vėl.
 steps:
   - title: Kam to reikia
@@ -69,7 +69,7 @@ steps:
     only: [iphone]
     away: true
     sensitive: false
-    text: Viršuje išjunkite **Leisti pranešimus** (1). Jungiklis pasislinks į kairę ir taps pilkas, o žemiau esantys nustatymai dings. Banko ir „Smart-ID“ pranešimų neišjunkite.
+    text: Viršuje išjunkite jungiklį **Leisti pranešimus** (1). Jungiklis pasislinks į kairę ir taps pilkas, o žemiau esantys nustatymai dings. Banko ir „Smart-ID“ pranešimų neišjunkite.
     image:
       src: media/shared/notifications/notifications-off-iphone.svg
       alt: '„iPhone“ ekranas. 1 – viršuje apibrėžtas išjungtas, pilkas jungiklis, žemiau tuščia.'

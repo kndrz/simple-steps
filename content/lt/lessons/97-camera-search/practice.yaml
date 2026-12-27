@@ -9,17 +9,17 @@ check:
       - text: Bandau aprašyti jį paieškoje žodžiais.
         why: Galima, bet sunku. Nuotrauka pasako daugiau.
       - text: Nuskinu ir nešu į parduotuvę paklausti.
-        why: Galima, bet ilgai. Nuotrauka atsakys iš karto.
+        why: Galima, bet tai užtruks. Nuotrauka atsakys iš karto.
   - question: Miške radote grybą. Paieška fotoaparatu sako, kad jis valgomas. Ką darote?
     answers:
-      - text: Kepu vakarienei.
+      - text: Iškepu vakarienei.
         why: Paieška spėja ir gali suklysti. Grybai gali būti nuodingi.
       - text: Parodau žmogui, kuris tikrai išmano grybus.
         right: true
         why: Telefono atsakymas – tik spėjimas. Valgykite tik tai, ką patvirtino žinovas.
       - text: Nufotografuoju dar kartą ir valgau.
         why: Antra nuotrauka nepadaro spėjimo patikimu. Pasitarkite su žinovu.
-  - question: Nufotografavote detalę, bet atsakymai visai ne apie ją. Ką bandote?
+  - question: Nufotografavote detalę, bet atsakymai visai ne apie ją. Ką darote?
     answers:
       - text: Perku pirmą parodytą daiktą.
         why: Jei atsakymai netinka, ir pirkinys gali netikti.

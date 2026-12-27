@@ -9,7 +9,7 @@ check:
         right: true
         why: Pasirinkite abi kalbas ir kalbėkite pakaitomis.
       - text: Rodau rankomis ir tikiuosi, kad supras.
-        why: Rankomis galima, bet lengva nesusikalbėti. Telefonas išvers.
+        why: Rankomis galima, bet galite vienas kito nesuprasti. Telefonas išvers.
   - question: Telefonas išvertė, bet pašnekovas neišgirdo. Ką darote?
     answers:
       - text: Pasakau viską iš naujo.

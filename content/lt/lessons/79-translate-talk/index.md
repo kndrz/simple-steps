@@ -44,12 +44,12 @@ steps:
   - title: Kalbėkite pakaitomis
     kind: do
     away: true
-    text: Kalbėkite trumpais sakiniais (1). Telefonas išvers ir pasakys garsiai, tada kalba pašnekovas. Neišgirdote? Paspauskite tekstą (2) – išgirsite dar kartą.
+    text: Kalbėkite trumpais sakiniais (1). Telefonas išvers ir pasakys garsiai. Tada kalba pašnekovas. Neišgirdote? Paspauskite tekstą (2) – išgirsite dar kartą.
     image:
       src: media/shared/translate/translate-talk.svg
       alt: 'Du telefonai su pokalbiu. 1 – apačioje apibrėžtas mėlynas mikrofonas su bangomis aplink. 2 – kitame telefone apibrėžtas teksto langelis su garsiakalbiu.'
     tip: Matote du mikrofonus? Prieš kalbėdami paspauskite mikrofoną su savo kalba, o pašnekovas – su savąja. Telefoną laikykite tarp savęs ir pašnekovo.
-    warning: Pas gydytoją ar pasirašant sutartį programėlė gali suklysti. Svarbiems dalykams paprašykite tikro vertėjo.
+    warning: Pas gydytoją ar pasirašydami sutartį žinokite, kad programėlė gali suklysti. Svarbiems dalykams paprašykite tikro vertėjo.
   - title: Sustabdykite ir užbaikite
     kind: do
     away: true
