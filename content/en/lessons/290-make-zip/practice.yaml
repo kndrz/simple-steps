@@ -1,0 +1,33 @@
+# Check yourself for lesson 290 (docs/LESSONS.md): each question gives a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Your insurer needs 15 photos and two documents. What's the simplest way to send them?
+    image:
+      src: media/shared/makezip/one-file.svg
+      alt: 'On the left, lots of photos and documents. An arrow to a yellow folder with a zip, and from it an arrow to an envelope with a paper clip.'
+    answers:
+      - text: Put everything in one ZIP and attach it to an email.
+        right: true
+        why: One attachment instead of seventeen, and nothing gets lost.
+      - text: Send 17 emails, one file in each.
+        why: The insurer may miss one. One ZIP is tidier.
+      - text: Attach every file to one email, one by one.
+        why: You can, but it takes ages and one is easy to miss. A ZIP is quicker.
+  - question: How do you select several files on a Windows computer?
+    answers:
+      - text: Hold down Ctrl and click each one.
+        right: true
+        why: That selects only the files you need.
+      - text: Double-click each file.
+        why: That opens the files instead of selecting them.
+      - text: Right-click each one.
+        why: That opens a menu, but doesn't select the files. Hold down Ctrl.
+  - question: A friend got your ZIP file. What do they need to do?
+    answers:
+      - text: Open it up.
+        right: true
+        why: Opening it up gives a folder with all the files.
+      - text: Nothing – the files will open by themselves.
+        why: A ZIP needs opening up first, then the files are in an ordinary folder.
+      - text: Ask you to send the files one by one.
+        why: No need. Once they open up the ZIP, they get all the files at once.
