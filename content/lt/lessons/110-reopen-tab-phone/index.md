@@ -26,8 +26,8 @@ teaches: [reopen-tab-phone]
 skills: {reopen-tab-phone: Grąžinti uždarytą skirtuką telefone}
 platforms: [android, iphone]
 short:
-  - „Android“ („Chrome“) – paspauskite tris taškus viršuje dešinėje, tada „Istorija“, ir pasirinkite svetainę.
-  - „iPhone“ („Safari“) – atidarykite skirtukus, palaikykite pirštą ant pliuso ir pasirinkite svetainę.
+  - „Android“ telefone („Chrome“) viršuje dešinėje paspauskite tris taškus, tada **Istorija** ir pasirinkite svetainę.
+  - „iPhone“ telefone („Safari“) atidarykite skirtukus, palaikykite pirštą ant pliuso ir pasirinkite svetainę.
   - Svetainė vėl atsidarys.
 steps:
   - title: Uždarėte ne tą skirtuką?
@@ -52,7 +52,7 @@ steps:
     image:
       src: media/shared/tabback/tabback-close-android.svg
       alt: 'Du telefonai, šalia kiekvieno padidinta jo dalis. 1 – padidintoje viršutinėje juostoje apibrėžtas kvadratėlis su skaičiumi. 2 – padidintame pirmame skirtuke apibrėžtas kryžiukas.'
-    tip: Neuždarykite šios pamokos skirtuko – uždarykite tą, kurį ką tik atidarėte. Iškart po uždarymo apačioje trumpam atsiras mygtukas grąžinti.
+    tip: Neuždarykite šios pamokos skirtuko – uždarykite tą, kurį ką tik atidarėte. Iškart uždarius skirtuką, apačioje trumpam atsiras grąžinimo mygtukas.
   - title: Grąžinkite jį
     kind: do
     only: [android]
@@ -75,9 +75,9 @@ steps:
     kind: do
     only: [iphone]
     away: browser
-    text: Skirtukų sąraše palaikykite pirštą ant pliuso apačioje (1). Atsiras neseniai uždarytų sąrašas – paspauskite ką tik uždarytą svetainę (2).
+    text: Skirtukų sąraše palaikykite pirštą ant pliuso apačioje (1). Atsiras neseniai uždarytų skirtukų sąrašas – paspauskite ką tik uždarytą svetainę (2).
     image:
       src: media/shared/tabback/tabback-open-iphone.svg
       alt: 'Du telefonai. 1 – šalia pirmo padidinta apatinė juosta, joje apibrėžtas pliusas. 2 – neseniai uždarytų sąraše apibrėžta pirma eilutė.'
 ---
-Kita naršyklė? Ieškokite istorijos – ten yra visos neseniai atidarytos svetainės.
+Naudojate kitą naršyklę? Atidarykite istoriją – ten rasite visas neseniai atidarytas svetaines.

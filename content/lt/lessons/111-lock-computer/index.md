@@ -24,15 +24,15 @@ teaches: [lock-computer]
 skills: {lock-computer: Užrakinti kompiuterį}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – kartu paspauskite „Windows“ klavišą ir L.
-  - „Mac“ – kartu paspauskite Control, Command ir Q.
-  - „Chromebook“ – kartu paspauskite paieškos klavišą ir L.
+  - „Windows“ kompiuteryje kartu paspauskite „Windows“ klavišą ir L.
+  - „Mac“ kompiuteryje kartu paspauskite Control, Command ir Q.
+  - „Chromebook“ kompiuteryje kartu paspauskite paieškos klavišą ir L.
   - Grįžę įrašykite savo slaptažodį ar PIN kodą – viskas bus taip, kaip palikote.
 steps:
   - title: Atsitraukiate penkioms minutėms?
     kind: read
     text: |
-      Bibliotekoje einate kavos, o ekrane – jūsų el. paštas.
+      Bibliotekoje išeinate kavos, o ekrane – jūsų el. paštas.
     compare:
       - text: Palikti kaip yra
         why: Bet kas praeidamas matys jūsų laiškus.
@@ -51,7 +51,7 @@ steps:
     image:
       src: media/shared/lockpc/lock-windows.svg
       alt: 'Klaviatūra ir užrakintas ekranas. 1 – apibrėžti du klavišai: su keturių kvadratėlių ženklu ir su raide L. 2 – užrakintame ekrane apibrėžtas slaptažodžio laukelis.'
-    tip: Neveikia? Laikykite nuspaudę „Windows“ klavišą ir tik tada paspauskite L.
+    tip: Neveikia? Laikydami nuspaustą „Windows“ klavišą, paspauskite L.
   - title: Užrakinkite ir atrakinkite
     kind: do
     only: [mac]
@@ -60,7 +60,7 @@ steps:
     image:
       src: media/shared/lockpc/lock-mac.svg
       alt: 'Klaviatūra ir užrakintas ekranas. 1 – apibrėžti trys klavišai: du apačioje kairėje ir su raide Q. 2 – užrakintame ekrane apibrėžtas slaptažodžio laukelis.'
-    tip: Neveikia? Laikykite nuspaudę Control ir Command, tada paspauskite Q.
+    tip: Neveikia? Laikydami nuspaustus Control ir Command, paspauskite Q.
   - title: Užrakinkite ir atrakinkite
     kind: do
     only: [chromebook]
@@ -73,4 +73,4 @@ steps:
 ---
 Kompiuteris įsijungia be slaptažodžio? Tada užraktas nieko nesaugo – nustatymuose įjunkite prisijungimo slaptažodį ar PIN kodą. Kaip jį įjungti, rodo 112 pamoka, o kokį slaptažodį sugalvoti – 3 pamoka.
 
-Telefoną užrakina šoninis mygtukas, o PIN kodą jam nustatysite 49 pamokoje.
+Telefoną užrakina šoninis mygtukas, o kaip nustatyti jam PIN kodą, rodo 49 pamoka.

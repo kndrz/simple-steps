@@ -7,7 +7,7 @@ check:
         right: true
         why: Niekas nematys banko svetainės, o grįžę tęsite ten pat.
       - text: Uždengiu ekraną popieriumi.
-        why: Popierių lengva nukelti. Užrakinkite kompiuterį.
+        why: Popierių bet kas gali nukelti. Užrakinkite kompiuterį.
       - text: Paprašau kolegos pažiūrėti.
         why: Nereikia. Užrakinkite – užtruks sekundę.
   - question: Užrakinote kompiuterį ir grįžote. Kas nutiko atidarytiems langams?
@@ -23,8 +23,8 @@ check:
     answers:
       - text: Spausti reikia kartu.
         right: true
-        why: Klavišus prieš raidę laikykite nuspaudę ir tik tada paspauskite raidę.
+        why: Laikykite nuspaustus pirmuosius klavišus ir tik tada paspauskite raidę.
       - text: Šis kompiuteris neužsirakina.
         why: Užsirakina. Klavišai buvo paspausti ne kartu.
-      - text: Reikia perkrauti kompiuterį.
+      - text: Reikia paleisti kompiuterį iš naujo.
         why: Nereikia. Paspauskite klavišus kartu.
