@@ -41,7 +41,7 @@ steps:
   - title: Sujunkite laidu
     kind: do
     away: none
-    text: Vieną HDMI laido galą įkiškite į kompiuterio lizdą (1), kitą – į televizoriaus lizdą (2). Prie lizdų parašyta HDMI. Kištukas įlenda tik viena puse – nespauskite per jėgą.
+    text: Vieną HDMI laido galą įkiškite į kompiuterio lizdą (1), kitą – į televizoriaus lizdą (2). Prie lizdų parašyta HDMI. Kištukas įlenda tik viena puse – jėga nekiškite.
     image:
       src: media/shared/hdmi/hdmi-connect.svg
       alt: 'Nešiojamasis kompiuteris ir televizorius, sujungti laidu. 1 – apibrėžtas kištukas kompiuterio šone. 2 – apibrėžtas kištukas televizoriaus gale.'
@@ -96,4 +96,4 @@ steps:
 ---
 Televizoriuje visi matys viską, kas rodoma kompiuterio ekrane, net iššokančius pranešimus. Baigę tiesiog ištraukite laidą. Įprastus kanalus vėl įjungsite tuo pačiu pultelio šaltinio mygtuku.
 
-Norite parodyti telefono nuotraukas be laido? Žr. pamoką [„Telefono nuotraukos televizoriuje“](lesson:212-photos-on-tv). Kaip atidaryti garso langą, rodo pamoka [„Sureguliuokite garsą kompiuteryje“](lesson:137-computer-sound).
+Norite parodyti telefono nuotraukas be laido? Tam skirta pamoka [„Telefono nuotraukos televizoriuje“](lesson:212-photos-on-tv). Kaip atidaryti garso langą, rodo pamoka [„Sureguliuokite garsą kompiuteryje“](lesson:137-computer-sound).

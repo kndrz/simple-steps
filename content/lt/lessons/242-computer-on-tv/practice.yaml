@@ -19,7 +19,7 @@ check:
         why: Nereikia. Užtenka pasirinkti tą patį vaizdą abiejuose ekranuose.
       - text: Renkuosi tą patį vaizdą abiem ekranams.
         right: true
-        why: „Windows“ – „Dubliuoti“, „Mac“ – „Mirror“. Televizorius rodys tą patį, ką kompiuteris.
+        why: „Windows“ kompiuteryje pasirinkite „Dubliuoti“, „Mac“ – „Mirror“. Televizorius rodys tą patį, ką kompiuteris.
       - text: Laukiu, kol filmas atsiras.
         why: Neatsiras. Televizorius veikia kaip antras ekranas – pasirinkite tą patį vaizdą.
   - question: Vaizdas televizoriuje yra, bet garsas sklinda iš kompiuterio. Ką darote?

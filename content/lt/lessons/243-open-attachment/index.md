@@ -37,7 +37,7 @@ steps:
     kind: read
     text: Laišką su failu sąraše žymi sąvaržėlė. Atidarykite priedą, kurio laukėte arba kurį atsiuntė pažįstamas žmogus.
     compare:
-      - text: Sąskaita, kurios laukėte, nuo įprasto siuntėjo
+      - text: Sąskaita, kurios laukėte, iš įprasto siuntėjo
         why: Atidarykite. Siuntėją pažįstate, laiško laukėte.
         good: true
       - text: Netikėtas „skubus“ failas iš nepažįstamojo

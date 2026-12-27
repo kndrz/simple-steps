@@ -46,7 +46,7 @@ steps:
             1. **Dinozaurų piešimo knyga** – ji moko piešti žingsnis po žingsnio.
             2. **Kasinėjimų rinkinys** – iš gipso reikės „iškasti“ dinozauro kaulus.
             3. **Spalvoti flomasteriai ir didelis bloknotas** – bus kur piešti dinozaurus.
-  - title: Pabandykite su mūsų pavyzdžiu
+  - title: Išbandykite mūsų pavyzdį
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -56,10 +56,10 @@ steps:
     prompt: 'Pasiūlyk 5 dovanų idėjas. Prie kiekvienos parašyk vieną sakinį, kodėl ji tiks. Kam: dešimties metų vaikui, kuriam patinka dinozaurai ir piešimas. Galiu išleisti iki 20 eurų.'
     image:
       src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašo prisijungti? Užteks nemokamos paskyros.
-  - title: Pabandykite su mūsų pavyzdžiu
+  - title: Išbandykite mūsų pavyzdį
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -69,7 +69,7 @@ steps:
     prompt: 'Pasiūlyk 5 dovanų idėjas. Prie kiekvienos parašyk vieną sakinį, kodėl ji tiks. Kam: dešimties metų vaikui, kuriam patinka dinozaurai ir piešimas. Galiu išleisti iki 20 eurų.'
     image:
       src: media/shared/chatgpt/type.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
     tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir įklijuokite. Prašo prisijungti? Užteks nemokamos paskyros.
   - title: Paprašykite kitų idėjų
     kind: do

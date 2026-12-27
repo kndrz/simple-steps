@@ -49,7 +49,7 @@ steps:
             Gerai, bet pridėkite pavyzdį: „Dešimt metų prižiūriu visus šeimos automobilius.“
 
             Kitas klausimas: ką darytumėte, jei klientas būtų nepatenkintas?
-  - title: Pabandykite su mūsų pavyzdžiu
+  - title: Išbandykite mūsų pavyzdį
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -62,7 +62,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašo prisijungti? Užteks nemokamos paskyros.
-  - title: Pabandykite su mūsų pavyzdžiu
+  - title: Išbandykite mūsų pavyzdį
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -98,7 +98,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Parašykite pareigas ir ką ten reikės daryti. Vardo, asmens kodo ir telefono nerašykite.
-    there: Ten įklijuokite prašymą, po juo parašykite savo darbą ir paspauskite rodyklę.
+    there: Ten įklijuokite prašymą, po juo parašykite pareigas ir paspauskite rodyklę.
     prompt: 'Padėk man pasiruošti darbo pokalbiui. Tu – darbdavys, aš – kandidatas. Užduok po vieną klausimą ir palauk mano atsakymo. Po kiekvieno atsakymo trumpai pasakyk, kas buvo gerai ir ką pagerinti. Darbas, į kurį kandidatuoju:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
@@ -110,7 +110,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Parašykite pareigas ir ką ten reikės daryti. Vardo, asmens kodo ir telefono nerašykite.
-    there: Ten įklijuokite prašymą, po juo parašykite savo darbą ir paspauskite Enter.
+    there: Ten įklijuokite prašymą, po juo parašykite pareigas ir paspauskite Enter.
     prompt: 'Padėk man pasiruošti darbo pokalbiui. Tu – darbdavys, aš – kandidatas. Užduok po vieną klausimą ir palauk mano atsakymo. Po kiekvieno atsakymo trumpai pasakyk, kas buvo gerai ir ką pagerinti. Darbas, į kurį kandidatuoju:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg

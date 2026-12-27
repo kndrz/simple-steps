@@ -1,33 +1,33 @@
 # „Pasitikrinkite“ 241 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Vakar įsidiegėte orų programėlę, o šiandien jos ženklo nerandate. Ką darote?
+  - question: Vakar įsidiegėte orų programėlę, o šiandien jos piktogramos nerandate. Ką darote?
     answers:
       - text: Diegiu ją iš naujo.
         why: Nereikia. Programėlė telefone yra – suraskite ją per paiešką.
       - text: Ieškau jos telefono paieškoje.
         right: true
-        why: Paieška ras programėlę, kad ir kur būtų jos ženklas.
+        why: Paieška ras programėlę, kad ir kur būtų jos piktograma.
       - text: Nešu telefoną į taisyklą.
-        why: Telefonas tvarkingas. Ženklą suras paieška.
+        why: Telefonas tvarkingas. Piktogramą suras paieška.
   - question: Įrašėte „Laik“, ir paieška rado laikrodį. Ką darote toliau?
     image:
       src: media/shared/findapp/find-app-android-type.svg
-      alt: 'Du „Android“ telefonai. 1 – apibrėžta paieškos juosta su įrašytu žodžiu. 2 – po ja apibrėžtas laikrodžio ženklas. Šalia – atsidaręs laikrodis.'
+      alt: 'Du „Android“ telefonai. 1 – apibrėžta paieškos juosta su įrašytu žodžiu. 2 – po ja apibrėžta laikrodžio piktograma. Šalia – atsidaręs laikrodis.'
     answers:
       - text: Rašau visą žodį iki galo.
-        why: Nebūtina. Programėlė jau rasta – paspauskite jos ženklą.
-      - text: Ieškau ženklo pradžios ekrane.
-        why: Nereikia. Paspauskite ženklą čia pat, paieškoje.
-      - text: Paspaudžiu laikrodžio ženklą.
+        why: Nebūtina. Programėlė jau rasta – paspauskite jos piktogramą.
+      - text: Ieškau piktogramos pradžios ekrane.
+        why: Nereikia. Paspauskite piktogramą čia pat, paieškoje.
+      - text: Paspaudžiu laikrodžio piktogramą.
         right: true
         why: Programėlė atsidarys.
   - question: Programėle naudojatės kasdien, o kaskart jos ieškoti nesinori. Ką darote?
     answers:
       - text: Kaskart ieškau iš naujo.
-        why: Galima, bet patogiau, kai ženklas pradžios ekrane.
-      - text: Nuvelku ženklą į pradžios ekraną.
+        why: Galima, bet patogiau, kai piktograma pradžios ekrane.
+      - text: Nuvelku piktogramą į pradžios ekraną.
         right: true
         why: Kitą kartą programėlę atidarysite vienu paspaudimu.
       - text: Įdiegiu ją dar kartą.
-        why: Nepadės – ji jau įdiegta. Nuvilkite ženklą į pradžios ekraną.
+        why: Nepadės – ji jau įdiegta. Nuvilkite piktogramą į pradžios ekraną.
