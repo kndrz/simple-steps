@@ -50,7 +50,7 @@ describe('gate-scope.sh', () => {
     const out = scope({ 'content/lt/lessons/02-other/index.md': 'new\n', 'changes/x.md': 'x\n' });
     // 03-detour names 02-other (a detour): its pages are walked too.
     expect(sorted(out.lessons ?? '')).toBe('02-other,03-detour');
-    expect(JSON.parse(out.matrix ?? '')).toEqual([1, 2, 3, 4].map((part) => ({ part, of: 4 })));
+    expect(JSON.parse(out.matrix ?? '')).toEqual([1, 2, 3, 4, 5].map((part) => ({ part, of: 5 })));
   });
 
   it('a changed picture walks the lessons that name it, in any language', () => {
@@ -62,7 +62,7 @@ describe('gate-scope.sh', () => {
     const many = Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`content/en/lessons/${String(i + 10)}-new/index.md`, 'new\n']));
     const out = scope(many);
     expect(out.lessons).toBe('');
-    expect(JSON.parse(out.matrix ?? '').length).toBe(8);
+    expect(JSON.parse(out.matrix ?? '').length).toBe(10);
   });
 
   it('notes only walk no lesson', () => {
@@ -78,7 +78,7 @@ describe('gate-scope.sh', () => {
       scope({ 'changes/x.md': 'x' }, 'push'),
     ]) {
       expect(out.lessons).toBe('');
-      expect(JSON.parse(out.matrix ?? '').length).toBe(8);
+      expect(JSON.parse(out.matrix ?? '').length).toBe(10);
     }
   });
 });

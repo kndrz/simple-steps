@@ -19,8 +19,8 @@
 set -euo pipefail
 
 out="${GITHUB_OUTPUT:-/dev/stdout}"
-full='[{"part":1,"of":8},{"part":2,"of":8},{"part":3,"of":8},{"part":4,"of":8},{"part":5,"of":8},{"part":6,"of":8},{"part":7,"of":8},{"part":8,"of":8}]'
-one='[{"part":1,"of":4},{"part":2,"of":4},{"part":3,"of":4},{"part":4,"of":4}]'
+full='[{"part":1,"of":10},{"part":2,"of":10},{"part":3,"of":10},{"part":4,"of":10},{"part":5,"of":10},{"part":6,"of":10},{"part":7,"of":10},{"part":8,"of":10},{"part":9,"of":10},{"part":10,"of":10}]'
+one='[{"part":1,"of":5},{"part":2,"of":5},{"part":3,"of":5},{"part":4,"of":5},{"part":5,"of":5}]'
 
 whole() {
   echo "Every lesson: $1" >&2
