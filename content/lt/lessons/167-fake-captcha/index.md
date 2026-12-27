@@ -16,7 +16,7 @@ order: 407
 group: safe
 reviewed: 2026-12-26
 title: Puslapis liepia spausti klavišus, kad įrodytumėte, jog nesate robotas? Tai apgaulė
-summary: Tikras „Aš ne robotas“ viską atlieka pačiame puslapyje. Liepia paspausti klavišų derinį ar ką nors įklijuoti? Uždarykite puslapį.
+summary: Tikras patikrinimas „Aš ne robotas“ vyksta pačiame puslapyje. Liepia paspausti klavišų derinį ar ką nors įklijuoti? Uždarykite puslapį.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -25,15 +25,15 @@ skills: {fake-captcha: Atpažinti netikrą „Aš ne robotas“ patikrinimą}
 platforms: [windows, mac]
 sensitive: true
 short:
-  - Tikras patikrinimas prašo pažymėti langelį, išsirinkti paveikslėlius ar sudėti dėlionę – visa tai pačiame puslapyje.
-  - Liepia paspausti klavišų derinį (pavyzdžiui, „Windows“ ir „R“), ką nors įklijuoti ar atidaryti „Terminal“? Tai apgaulė.
+  - Tikras patikrinimas prašo pažymėti langelį, pasirinkti paveikslėlius ar sudėti dėlionę – visa tai pačiame puslapyje.
+  - Liepia paspausti klavišų derinį (pavyzdžiui, „Windows“ ir R), ką nors įklijuoti ar atidaryti „Terminal“? Tai apgaulė.
   - Nieko nespauskite – uždarykite skirtuką.
   - Jau paspaudėte? Atjunkite internetą ir tame kompiuteryje nebeveskite slaptažodžių. Skambinkite į banką.
 steps:
   - title: Kaip atrodo apgaulė
     kind: read
     text: |
-      Langelis „Aš ne robotas“ jau pažymėtas, bet puslapis prašo dar „patvirtinti“ – paspausti kelis klavišus ir „Enter“ (1). Puslapis jau slapta nukopijavo sukčių komandą – įklijavę ją paleistumėte patys.
+      Langelis „Aš ne robotas“ jau pažymėtas, bet puslapis prašo dar „patvirtinti“ – paspausti kelis klavišus ir Enter (1). Puslapis jau slapta nukopijavo sukčių komandą – įklijavę ją paleistumėte patys.
     image:
       src: media/shared/fake-captcha/fake-check.svg
       alt: 'Naršyklės langas. Kortelėje – pažymėtas langelis, po juo – trys eilutės klavišų. 1 – apibrėžtos klavišų eilutės.'

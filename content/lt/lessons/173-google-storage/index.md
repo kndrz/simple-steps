@@ -37,7 +37,7 @@ steps:
   - title: Kodėl nebeateina laiškai
     kind: read
     text: |
-      Nemokamai gaunate iki 15 GB vietos. Ją dalijasi el. paštas, failai ir nuotraukos. Kai vieta baigiasi, laiškai nebeateina ir neišsiunčiami.
+      Nemokamai gaunate iki 15 GB vietos. Ja dalijasi el. paštas, failai ir nuotraukos. Kai vieta baigiasi, laiškai nebeateina ir neišsiunčiami.
     compare:
       - text: Išvalau šiukšliadėžę ir trinu senus laiškus su dideliais priedais
         why: Tinka, jei jų nebereikia. Vietos atsiranda daug.
@@ -70,23 +70,23 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Pažymėkite, ko nereikia (1), viršuje dešinėje – **Ištrinti** (2). Lange pažymėkite langelį ir **Ištrinti visam laikui** (3). Vieta atsilaisvins per 2–3 dienas.
+      Pažymėkite, ko nereikia (1), viršuje dešinėje paspauskite **Ištrinti** (2). Lange pažymėkite langelį ir paspauskite **Ištrinti visam laikui** (3). Vieta atsilaisvins per 2–3 dienas.
     image:
       src: media/shared/storage/storage-delete-phone.svg
       alt: 'Du telefonai. 1 – apibrėžtas pažymėtas langelis sąraše. 2 – viršuje dešinėje apibrėžtas mygtukas su šiukšliadėže. 3 – lange apibrėžtas pažymėtas langelis ir mėlynas mygtukas.'
       marked: [Ištrinti, Ištrinti visam laikui]
     warning: Atgauti nebepavyks. Nuotraukų, kurių neturite kitur, netrinkite.
-    tip: Nuotraukoms mygtukas vadinasi **Perkelti į šiukšliadėžę** – jos dar 30 dienų lieka šiukšliadėžėje. Vis tiek trūksta vietos? Pažiūrėkite didelius „Gmail“ laiškus.
+    tip: Nuotraukoms mygtukas vadinasi **Perkelti į šiukšliadėžę** – jos dar 30 dienų lieka šiukšliadėžėje. Vis tiek trūksta vietos? Peržiūrėkite didelius „Gmail“ laiškus.
   - title: Ištrinkite, ko nereikia
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Pažymėkite, ko nereikia (1), viršuje dešinėje – **Ištrinti** (2). Lange pažymėkite langelį ir **Ištrinti visam laikui** (3). Vieta atsilaisvins per 2–3 dienas.
+      Pažymėkite, ko nereikia (1), viršuje dešinėje paspauskite **Ištrinti** (2). Lange pažymėkite langelį ir paspauskite **Ištrinti visam laikui** (3). Vieta atsilaisvins per 2–3 dienas.
     image:
       src: media/shared/storage/storage-delete-computer.svg
       alt: 'Du naršyklės langai. 1 – apibrėžtas pažymėtas langelis sąraše. 2 – viršuje dešinėje apibrėžtas mygtukas su šiukšliadėže. 3 – lange apibrėžtas pažymėtas langelis ir mėlynas mygtukas.'
       marked: [Ištrinti, Ištrinti visam laikui]
     warning: Atgauti nebepavyks. Nuotraukų, kurių neturite kitur, netrinkite.
-    tip: Nuotraukoms mygtukas vadinasi **Perkelti į šiukšliadėžę** – jos dar 30 dienų lieka šiukšliadėžėje. Vis tiek trūksta vietos? Pažiūrėkite didelius „Gmail“ laiškus.
+    tip: Nuotraukoms mygtukas vadinasi **Perkelti į šiukšliadėžę** – jos dar 30 dienų lieka šiukšliadėžėje. Vis tiek trūksta vietos? Peržiūrėkite didelius „Gmail“ laiškus.
 ---
 Saugykla vėl artėja prie ribos? Tvarkytuvę atidarykite šios pamokos mygtuku, ne laiško nuoroda: tokius laiškus siunčia ir sukčiai.

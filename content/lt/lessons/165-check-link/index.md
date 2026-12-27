@@ -25,13 +25,13 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Telefone palaikykite pirštą ant nuorodos – lango viršuje bus adresas.
   - Kompiuteryje užveskite pelę ant nuorodos – adresas bus apačioje kairėje.
-  - Praleiskite „https://“ ir žiūrėkite vardo pabaigą iki kito „/“ – ji turi būti tikroji svetainė.
+  - Praleiskite „https://“ ir pažiūrėkite, kuo baigiasi tekstas iki pirmo „/“ – ten turi būti tikrosios svetainės vardas.
   - Adresas keistas? Nespauskite.
 steps:
   - title: Kaip skaityti adresą
     kind: read
     text: |
-      Praleiskite „https://“ ir žiūrėkite vardo pabaigą iki kito „/“. Kuri veda į „bank.example“?
+      Praleiskite „https://“ ir pažiūrėkite, kuo baigiasi tekstas iki pirmo „/“. Kuris adresas veda į „bank.example“?
     compare:
       - text: '`https://bank.example/`'
         why: Tinka.
@@ -63,9 +63,9 @@ steps:
     away: true
     only: [windows, mac, chromebook]
     text: Užveskite pelę ant nuorodos, bet nespauskite (1). Apačioje kairėje perskaitykite adresą (2).
-    tip: Pašto programoje adresas gali iššokti šalia pelės. „Mac“ „Safari“ apačioje nieko nerodo? Meniu „View“ pasirinkite „Show Status Bar“.
+    tip: Pašto programoje adresas gali iššokti šalia pelės. „Safari“ naršyklė („Mac“) apačioje nieko nerodo? Meniu „View“ pasirinkite „Show Status Bar“.
     image:
       src: media/shared/safety/link-computer.svg
       alt: 'Kompiuterio ekranas su laišku. 1 – apibrėžta mėlyna nuoroda su pelės rodykle ant jos. 2 – apačioje kairėje apibrėžtas langelis su adresu.'
 ---
-Adresas keistas ar nepažįstamas? Nespauskite. Į banką ar parduotuvę eikite patys, per savo žymę ar paiešką, ne per laišką. Abejojate? Pamoka „Ar tai sukčiai? Paklauskite DI“ padės.
+Adresas keistas ar nepažįstamas? Nespauskite. Į banką ar parduotuvę eikite patys, per savo žymę ar paiešką, ne per laišką. Abejojate? Padės pamoka „Ar tai sukčiai? Paklauskite DI“.

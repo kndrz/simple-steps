@@ -56,7 +56,7 @@ steps:
   - title: Pasidarykite kopiją
     kind: do
     away: true
-    text: Paspauskite žalią mygtuką (1) ir palaukite. Klausia „Google“ paskyros? Pasirinkite savąją („iPhone“ kopija eina į „iCloud“). Tada eilutėje su dažnumu pasirinkite **Kasdien** (2) – kopija darysis pati.
+    text: Paspauskite žalią mygtuką (1) ir palaukite. Klausia „Google“ paskyros? Pasirinkite savąją („iPhone“ kopija saugoma „iCloud“). Tada eilutėje su dažnumu pasirinkite **Kasdien** (2) – kopija darysis pati.
     image:
       src: media/shared/chat/wa-backup-now.svg
       alt: 'Du telefonai. 1 – apibrėžtas žalias mygtukas po debesėliu. 2 – lange su pasirinkimais apibrėžta eilutė „Kasdien“.'

@@ -19,7 +19,7 @@ order: 411
 group: talk
 reviewed: 2026-12-26
 title: Skambinkite artimiesiems vienu paspaudimu
-summary: Kasdien skambinate tiems patiems žmonėms? Pažymėkite juos žvaigždute – jie bus pirmi, nereikės ieškoti sąraše.
+summary: Kasdien skambinate tiems patiems žmonėms? Pažymėkite juos žvaigždute – jie bus sąrašo viršuje, ir ieškoti nereikės.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -30,7 +30,7 @@ platforms: [android, iphone]
 short:
   - Atidarykite žmogaus kontaktą.
   - „Android“ – paspauskite žvaigždutę viršuje („Samsung“ – apačioje); „iPhone“ – apačioje **Įtraukti į sritį „Mėgstamiausieji“**, tada skambutį.
-  - Programėlėje „Telefonas“ šie žmonės dabar pirmi. Paspauskite žmogų – telefonas skambins.
+  - Programėlėje „Telefonas“ šie žmonės dabar pirmi. Paspauskite žmogaus vardą – telefonas skambins.
 steps:
   - title: Kam to reikia
     kind: read
@@ -44,7 +44,7 @@ steps:
     image:
       src: media/shared/favourites/fav-star-android.svg
       alt: 'Du telefonai su kontakto puslapiu. 1 – apibrėžta tuščia žvaigždutė viršuje dešinėje. Kitame telefone ji geltona.'
-  - title: Įtraukite į mėgstamus
+  - title: Įtraukite į mėgstamiausius
     kind: do
     only: [iphone]
     away: true
@@ -58,7 +58,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite programėlę „Telefonas“. Pažymėti žmonės – sąrašo viršuje. Paspauskite žmogų (1). Atsidarė jo puslapis? Paspauskite ragelį.
+    text: Atidarykite programėlę „Telefonas“. Pažymėti žmonės – sąrašo viršuje. Paspauskite žmogaus vardą (1). Atsidarė jo puslapis? Paspauskite ragelį.
     image:
       src: media/shared/favourites/fav-call-android.svg
       alt: 'Telefonas. Viršuje – trys žmonės eilėje. 1 – apibrėžtas pirmasis.'
@@ -67,7 +67,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite programėlę „Telefonas“ ir apačioje paspauskite skirtuką **Skambučiai** (1). Tokio nėra? Paspauskite skirtuką su žvaigždute. Paspauskite žmogų viršuje (2) – telefonas skambins.
+    text: Atidarykite programėlę „Telefonas“ ir apačioje paspauskite skirtuką **Skambučiai** (1). Tokio nėra? Paspauskite skirtuką su žvaigždute. Paspauskite žmogaus vardą viršuje (2) – telefonas skambins.
     image:
       src: media/shared/favourites/fav-call-iphone.svg
       alt: 'Du telefonai. 1 – apačioje apibrėžtas pirmasis skirtukas. 2 – viršuje apibrėžtas pirmasis žmogus iš trijų eilėje.'

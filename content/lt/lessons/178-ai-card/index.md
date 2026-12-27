@@ -33,7 +33,7 @@ unverified: "niekas neprisijungė ir paveikslėlio neprašė: žingsniai – iš
 order: 418
 group: talk
 reviewed: 2026-12-26
-title: Paveikslėlis gimtadienio atvirukui su DI
+title: Paveikslėlis gimtadienio atvirukui – sukurs DI
 summary: Parašote vieną sakinį, ir DI sukuria paveikslėlį. Pridedate savo sveikinimą ir išsiunčiate.
 minutes: 5
 recipe: how-to
@@ -41,7 +41,7 @@ level: confident
 ai-stage: create
 teaches: [ai-picture]
 uses: [copy-paste, ask-ai]
-skills: {ai-picture: Sukurti paveikslėlį su DI}
+skills: {ai-picture: Paprašyti DI sukurti paveikslėlį}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Gali prašyti prisijungti – užteks nemokamos paskyros.
@@ -70,7 +70,7 @@ steps:
     sensitive: true
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Teko prisijungti prie „ChatGPT“? Įklijuokite vėl.
-    there: Palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
+    there: Palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
     prompt: 'Sukurk paveikslėlį gimtadienio atvirukui: lauko gėlių puokštė baltame ąsotyje, akvarelė, be jokių žodžių.'
     image:
       src: media/shared/chatgpt/phone-paste.svg
@@ -83,11 +83,11 @@ steps:
     sensitive: true
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Teko prisijungti prie „ChatGPT“? Įklijuokite vėl.
-    there: Spustelėkite laukelį, spauskite Ctrl ir V („Mac“ – Cmd ir V), tada Enter.
+    there: Spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: 'Sukurk paveikslėlį gimtadienio atvirukui: lauko gėlių puokštė baltame ąsotyje, akvarelė, be jokių žodžių.'
     image:
       src: media/shared/chatgpt/type.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas.'
     tip: Paveikslėlio gali tekti palaukti kelias minutes. Rašo, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. Bandykite vėliau – dažnai „ChatGPT“ parašo, kada. Mokėti nereikia.
   - title: Išsaugokite paveikslėlį
     kind: do
@@ -119,7 +119,7 @@ steps:
   - title: Išsaugokite paveikslėlį
     kind: do
     only: [mac]
-    text: Laikykite klavišą „Control“ (1) ir spustelėkite paveikslėlį (2). Meniu pasirinkite Išsaugoti vaizdą kaip (**Save Image As**) (3), tada Išsaugoti (**Save**).
+    text: Laikydami nuspaustą Control (1), spustelėkite paveikslėlį (2). Meniu pasirinkite Išsaugoti vaizdą kaip (**Save Image As**) (3), tada Išsaugoti (**Save**).
     image:
       src: media/shared/chatgpt/image-save-mac.svg
       alt: '„ChatGPT“ puslapis „Mac“ kompiuteryje, pokalbyje – nupieštos gėlės. 1 – klavišas su kampeliu, 2 – pelės rodyklė ant paveikslėlio, 3 – šalia atsiradusiame meniu apibrėžta eilutė.'
@@ -130,7 +130,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Atidarykite pokalbį su tuo žmogumi. Paspauskite paveikslėlio ženklą (1) ir pasirinkite naująjį paveikslėlį. Parašykite savo sveikinimą (2) ir siųskite (3).
+    text: Atidarykite pokalbį su tuo žmogumi. Paspauskite paveikslėlio ženklą (1) ir pasirinkite naująjį paveikslėlį. Parašykite savo sveikinimą (2) ir išsiųskite (3).
     image:
       src: media/shared/phone/card-send.svg
       alt: 'Du telefonai su tuo pačiu pokalbiu. 1 – laukelio gale apibrėžtas paveikslėlio ženklas. 2 – po pridėtu gėlių paveikslėliu apibrėžtas parašytas tekstas. 3 – siuntimo rodyklė.'
@@ -145,6 +145,6 @@ steps:
       alt: 'Naujo laiško langas kompiuteryje. 1 – lango apačioje apibrėžta sąvaržėlė.'
     tip: Nerandate paveikslėlio? Lango kairėje spustelėkite „Atsisiuntimai“ („Mac“ – „Downloads“).
 ---
-Gėlės, tortas, katinas su kepure – tinka viskas, ką galite apsakyti vienu sakiniu.
+Gėlės, tortas, katinas su kepure – tinka viskas, ką galite apibūdinti vienu sakiniu.
 
 Gėles šios pamokos paveikslėliuose nupiešėme patys. DI jums sukurs kitokias.

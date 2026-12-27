@@ -29,7 +29,7 @@ check:
     answers:
       - text: 'Parašau: „Trumpiau ir paprasčiau.“'
         right: true
-        why: DI perrašys trumpiau. Klausti galite kiek norite.
+        why: DI perrašys trumpiau. Klausti galite, kiek norite.
       - text: Uždarau, DI ne man.
         why: Užtenka paprašyti trumpiau. DI perrašys.
       - text: Skaitau iki galo, nors nesuprantu.

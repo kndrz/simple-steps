@@ -48,7 +48,7 @@ short:
   - Ta pati nuotrauka sename straipsnyje ar kitu vardu? Ji paimta iš kitur.
   - Nieko nerado? Tai dar nereiškia, kad nuotrauka tikra.
 steps:
-  - title: Nuotrauką lengva paimti iš kitur
+  - title: Nuotrauką galima paimti iš kitur
     kind: read
     text: Vaizdo paieška parodo, kur ta pati nuotrauka jau buvo. Prisijungti nereikia. Štai ką ji gali rasti.
     compare:
@@ -76,7 +76,7 @@ steps:
     only: [iphone]
     open: {url: https://lt.wikipedia.org/wiki/Mona_Liza, label: lt.wikipedia.org, name: Mona Liza}
     text: Paspauskite **Atidaryti lt.wikipedia.org**. Slinkite iki paveikslo „Mona Liza“.
-    there: Ten palaikykite pirštą ant paveikslo (1) ir spauskite išsaugojimo eilutę (2).
+    there: Ten palaikykite pirštą ant paveikslo (1) ir paspauskite išsaugojimo eilutę (2).
     image:
       src: media/shared/lens/lens-save-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – puslapyje apibrėžtas paveikslas. 2 – atsidariusiame meniu apibrėžta eilutė su rodykle žemyn.'
@@ -108,7 +108,7 @@ steps:
     image:
       src: media/shared/lens/lens-found-android.svg
       alt: 'Du „Android“ telefonai. 1 – ekrano apačioje, atsakymų sąraše, apibrėžtas tas pats paveikslas. 2 – atidarytoje svetainėje po paveikslu apibrėžta data ir tekstas.'
-    tip: Panašūs, bet kiti vaizdai nesiskaito. Ieškokite tos pačios nuotraukos.
+    tip: Panašūs, bet kitokie vaizdai neskaičiuojami. Ieškokite tos pačios nuotraukos.
   - title: Pažiūrėkite, kur jis dar yra
     kind: do
     only: [iphone]
@@ -116,7 +116,7 @@ steps:
     image:
       src: media/shared/lens/lens-found-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – atsakymų sąraše apibrėžtas tas pats paveikslas. 2 – atidarytoje svetainėje po paveikslu apibrėžta data ir tekstas.'
-    tip: Panašūs, bet kiti vaizdai nesiskaito. Ieškokite tos pačios nuotraukos.
+    tip: Panašūs, bet kitokie vaizdai neskaičiuojami. Ieškokite tos pačios nuotraukos.
   - title: Pažiūrėkite, kur jis dar yra
     kind: do
     only: [windows, mac, chromebook]
@@ -124,10 +124,10 @@ steps:
     image:
       src: media/shared/lens/lens-found-computer.svg
       alt: 'Naršyklės langas. Kairėje – puslapis su paveikslu. 1 – dešinėje, atsakymų sąraše, apibrėžtas tas pats paveikslas.'
-    tip: Panašūs, bet kiti vaizdai nesiskaito. Ieškokite tos pačios nuotraukos.
+    tip: Panašūs, bet kitokie vaizdai neskaičiuojami. Ieškokite tos pačios nuotraukos.
   - title: Ką reiškia atsakymas
     kind: read
     text: 'Nuotrauka jau buvo anksčiau, kitoje vietoje ar kitu vardu? Pasakojimu prie jos netikėkite. Jei nieko nerado, dar neaišku: ji gali būti nauja arba sukurta DI. Paieškokite, ką rašo kiti.'
     warning: Niekada nesiųskite pinigų žmogui, kurį pažįstate tik iš nuotraukų.
 ---
-Nuotrauka programėlėje ir palaikyti nepavyksta? Padarykite ekrano kopiją. „Chrome“ naujame skirtuke, paieškos laukelio dešinėje, paspauskite spalvotą fotoaparato ženklą ir pasirinkite tą kopiją.
+Nuotrauka programėlėje, o palaikyti pirštą ant jos nepavyksta? Padarykite ekrano kopiją. „Chrome“ naujame skirtuke, paieškos laukelio dešinėje, paspauskite spalvotą fotoaparato ženklą ir pasirinkite tą kopiją.

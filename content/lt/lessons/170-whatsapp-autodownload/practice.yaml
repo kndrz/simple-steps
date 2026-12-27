@@ -14,12 +14,12 @@ check:
     answers:
       - text: Paprašau atsiųsti jį dar kartą.
         why: Nereikia. Jis jau pokalbyje – tik dar neatsisiųstas.
-      - text: Įjungiu atsisiuntimą atgal.
+      - text: Vėl įjungiu automatinį atsisiuntimą.
         why: Nebūtina. Paspauskite tą vieną įrašą.
       - text: Paspaudžiu jį pokalbyje.
         right: true
         why: Atsisiųs tik tas vienas vaizdo įrašas.
-  - question: Kodėl vaizdo įrašai – pirmi, kuriuos verta išjungti?
+  - question: Kodėl pirmiausia verta išjungti vaizdo įrašus?
     answers:
       - text: Jie užima daugiausia vietos.
         right: true

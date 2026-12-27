@@ -6,14 +6,14 @@ check:
       - text: Namie, prisijungus prie „Wi-Fi“.
         right: true
         why: Kopija gali būti didelė – „Wi-Fi“ nekainuoja.
-      - text: Kai telefonas jau sugenda.
+      - text: Kai telefonas jau sugedęs.
         why: Tada bus per vėlu. Pasidarykite dabar.
       - text: Kelyje, per mobilųjį internetą užsienyje.
         why: Gali kainuoti brangiai. Geriau namie, per „Wi-Fi“.
   - question: Kodėl dažnumą nustatyti „Kasdien“?
     answers:
       - text: Kad telefonas veiktų greičiau.
-        why: Greičio tai nekeičia. Tiesiog kopija visada nauja.
+        why: Greičio tai nekeičia. Tiesiog kopija visada bus naujausia.
       - text: Kad kopija būtų šviežia.
         right: true
         why: Sugedus telefonui, prarasite daugiausia vienos dienos žinutes.
@@ -23,8 +23,8 @@ check:
     answers:
       - text: Paprašyti draugų atsiųsti žinutes iš naujo.
         why: Nereikia. Kopija jau yra jūsų paskyroje.
-      - text: Įdiegti „WhatsApp“ ir paspausti atkurti.
+      - text: Įdiegti „WhatsApp“ ir paspausti „Atkurti“.
         right: true
         why: Prisijungus tuo pačiu numeriu ir ta pačia paskyra, „WhatsApp“ pats pasiūlys.
       - text: Nieko – pokalbiai atsiras patys.
-        why: Ne patys – reikia paspausti atkurti, kai pasiūlys.
+        why: Ne patys – reikia paspausti „Atkurti“, kai pasiūlys.
