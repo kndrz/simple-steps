@@ -1,0 +1,31 @@
+check:
+  - question: You've opened a concert ticket on your phone, but the printer isn't in the list. What do you check first?
+    image:
+      src: media/shared/printphone/print-none-android.svg
+      alt: 'A phone with the print window. At the top, the box''s list is open: it holds only a row with a page sign, no printer.'
+    answers:
+      - text: That the printer is on and on the same Wi-Fi.
+        right: true
+        why: A phone can't see a printer that is off or on another network.
+      - text: That the phone has enough room for photos.
+        why: Room doesn't matter here. The phone has to see the printer on the network.
+      - text: That the ticket has finished downloading.
+        why: The ticket has already opened. The trouble is a printer the phone can't see.
+  - question: The app showing your order confirmation has no way to print. What do you do?
+    answers:
+      - text: I take a screenshot and print that.
+        right: true
+        why: A screenshot is a photo, and a photo can always be printed.
+      - text: I copy the confirmation onto paper by hand.
+        why: It's slow and easy to get wrong. A screenshot is quicker.
+      - text: I wait until I can get to a computer.
+        why: No need. You can print the screenshot from the phone.
+  - question: You're at a friend's place and want to print a photo on their printer. What do you need?
+    answers:
+      - text: To join their Wi-Fi.
+        right: true
+        why: The phone only sees the printer on the same network.
+      - text: A cable from the phone to the printer.
+        why: No cable needed. A Wi-Fi printer prints without one.
+      - text: A new app to control the printer.
+        why: Usually not. Printing is built into the phone.
