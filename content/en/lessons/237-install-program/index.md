@@ -22,7 +22,7 @@ status: published
 order: 506
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "42450cbbaf09", practice: "23aa852979c6"}
+translatedFrom: {lang: lt, source: "e1781d9a12ee", practice: "23aa852979c6"}
 unverified: "Nobody has seen on a real screen the label of the Microsoft Store's blue button, or the Mac's Install button after Get"
 title: Install a program on your computer safely
 summary: Need a new program? The safest place to get it is your computer's app store, where you can see who made it.
@@ -115,4 +115,4 @@ steps:
 ---
 The program isn't in the store? Download it only from the maker's own site. Type its address yourself, or scroll past the lines marked **Sponsored** in a search. [Find a downloaded file](lesson:53-find-download) shows where the file goes.
 
-A caller you don't know tells you to install a program? Hang up. To remove a program you no longer need, see [Remove a program you don't need from the computer](lesson:176-remove-program).
+A caller you don't know tells you to install a program? Hang up. [A caller says to install a program? Hang up](lesson:197-remote-access-scam) explains why. To remove a program you no longer need, see [Remove a program you don't need from the computer](lesson:176-remove-program).
