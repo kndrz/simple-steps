@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 246 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. DI žodžiai čia sugalvoti.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: DI parašė, kad dirbate ir sekmadieniais, nors sekmadieniais ilsitės. Ką darote?
+    answers:
+      - text: Palieku – klientų bus daugiau.
+        why: Klientas paskambins sekmadienį ir nusivils. Skelbime turi būti tik tiesa.
+      - text: 'Parašau DI: „Ištrink sekmadienius.“'
+        right: true
+        why: DI pataisys tekstą, ir skelbime liks tik tai, kas tiesa.
+      - text: Skelbimą išmetu ir daugiau DI neklausiu.
+        why: Nereikia. Užtenka paprašyti DI pataisyti.
+  - question: DI atsakė skelbimu. Ką darote prieš jį paskelbdami?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.'
+    answers:
+      - text: Iškart skelbiu – DI neklysta.
+        why: DI gali pridėti to, ko nedarote.
+      - text: Perskaitau ir patikrinu kiekvieną faktą.
+        right: true
+        why: Taip pamatysite, jei DI ką nors pridėjo ar supainiojo.
+      - text: Ištrinu viską ir rašau iš naujo.
+        why: Nebūtina. Užtenka pataisyti tai, kas netiksliai.
+  - question: Ko DI nereikia rašyti?
+    answers:
+      - text: Kokias paslaugas teikiate.
+        why: To DI kaip tik reikia, kitaip jis nežinos, apie ką rašyti.
+      - text: Savo asmens kodo.
+        right: true
+        why: Skelbimui jo nereikia. Telefono numerį pridėsite patys.
+      - text: Kada dirbate ir kiek kainuoja.
+        why: Tai svarbu klientui, todėl DI turi tai žinoti.
