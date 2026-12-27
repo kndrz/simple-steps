@@ -7,7 +7,7 @@ import { Lexer, marked, type Token, type Tokens } from 'marked';
 import { goesAway, ownTabName, unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
 import { contentLink, SITE_SCREENS } from './links.ts';
 import { isSensitive } from './stuck.ts';
-import { forwardKeys, PHONES } from './progress/devices.ts';
+import { forwardKeys, PHONES, variantsOf } from './progress/devices.ts';
 import {
   BROWSER_WAYS,
   type BackWay,
@@ -583,6 +583,7 @@ function linkProblem({ target, words }: { target: string; words: string }, lang:
     // Its step, numbered as the player numbers them: past the last one the link leads to no page.
     const total = step === undefined ? undefined : ctx.lessonSteps?.(lang, id);
     if (step === undefined || total === undefined || (step >= 1 && step <= total)) return undefined;
+    if (total === 0) return `${target}: lesson "${id}" has only its cover here; link to lesson:${id}`;
     return `${target}: lesson "${id}" has steps 1 to ${total}, so there is no step ${step}`;
   }
   if (link?.kind === 'tab') {
@@ -970,6 +971,19 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   }
 
   const budget = ctx.textBudget?.(lang);
+  // The same exercise on parallel device paths needs a box on each device (lessons 23 and 25).
+  const paths = Object.values(variantsOf(lesson) ?? {});
+  const fields = new Set<number>();
+  for (const path of paths) {
+    for (const [position, n] of path.entries()) {
+      if (!lesson.steps[n - 1]?.field) continue;
+      for (const other of paths) {
+        const peer = other[position];
+        if (peer && other.length === path.length) fields.add(peer);
+      }
+    }
+  }
+
   // Every step, then each of its versions for a browser (`browsers:`): checked as the learner reads it.
   const versions = lesson.steps.flatMap((step, i) => [
     { step, i, at: `step ${i + 1}`, own: true },
@@ -1012,6 +1026,8 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
           at,
           'fieldText: without field:: the words to fix stand in the box field: puts on the page; add field: with its label ("Fix the word here"), or drop fieldText:',
         );
+      else if (step.field === undefined && (step.interaction || fields.has(i + 1)))
+        add('error', 'field', at, 'Add field: with a label for the box used by this exercise on every device.');
       // A step for some devices only (`only:`) shows that device's screen in a picture of its own
       // (rule devices), and may keep the example the step works on next to it: lesson 25 copies the
       // message on the page, and the phone's way and the computer's way each have their picture.
@@ -2644,6 +2660,8 @@ export function stepShape(step: Step): { kind: string; media: string; notes: str
     [
       step.away ? `away: ${step.away}` : '',
       step.open !== undefined ? 'open:' : '',
+      step.field !== undefined ? 'field:' : '',
+      step.interaction ? `interaction: ${step.interaction}` : '',
       step.comeBack ? 'comeBack: true' : '',
       step.control ? `control: ${step.control}` : '',
       step.detour ? `detour: ${step.detour.lesson}` : '',

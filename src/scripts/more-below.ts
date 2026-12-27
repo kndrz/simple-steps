@@ -22,8 +22,8 @@
  */
 import { LAYOUT_CHANGED } from './come-back';
 
-/** The words' column beside the picture: the room player.css's container query gives two columns. */
-const TWO_COLUMNS_REM = 45.6;
+/** A phone, as player.css (a window around the marks instead of the whole picture): tablets and laptops keep the page's order. */
+export const PHONE = '(max-width: 39.99em)';
 /** A line ending less than this under the keys' top edge is not hidden (rounding, a descender). */
 export const SLACK = 4;
 /**
@@ -74,28 +74,26 @@ function bottomOf(part: HTMLElement): number {
 export function initMoreBelow() {
   const nav = document.querySelector<HTMLElement>('.player-nav[data-more]');
   const player = nav?.closest<HTMLElement>('.player');
-  const main = player?.parentElement;
-  if (!nav || !player || !main) return;
+  if (!nav || !player) return;
 
   // How far the bar's top edge stands above its keys while the line is off. The keys never move
   // when the line shows (the bar is stuck to the foot and grows upwards), so the plain edge is
   // always the keys' top less this, whatever height the line takes.
   let inset = 0;
   const update = () => {
-    const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     const bar = nav.getBoundingClientRect();
     const keys = nav.querySelector<HTMLElement>('.button')?.getBoundingClientRect();
     if (!nav.hasAttribute('data-more-below') && keys) inset = keys.top - bar.top;
     // The keys stand at the foot of the screen (stuck there): not where they wait after the step.
     const stuck = bar.bottom >= window.innerHeight - 1;
     let under = false;
-    const twoColumns = main.clientWidth >= TWO_COLUMNS_REM * rem;
-    if (!twoColumns && nav.hasAttribute('data-more-first')) {
+    if (window.matchMedia(PHONE).matches) {
+      if (!nav.hasAttribute('data-more-first')) return nav.removeAttribute('data-more-below');
       // A phone's Open step (fit.ts made room for the line): on at the page's top, then until the
       // parts it speaks of are in sight.
       const shown = nav.hasAttribute('data-more-below');
       under = stuck && phonePartsUnder((keys?.top ?? bar.top) - inset) && (shown || window.scrollY < 1);
-    } else if (twoColumns && stuck) {
+    } else if (stuck) {
       // Where the keys' bar starts without the line, so the line does not keep itself on.
       const keysTop = (keys?.top ?? bar.top) - inset;
       for (const part of player.querySelectorAll<HTMLElement>(':is(.player-say, .player-body) > *')) {
@@ -108,8 +106,11 @@ export function initMoreBelow() {
       // The column beside the words (an example chat, a practice box) runs on past the screen's foot,
       // beside the keys, not under them (PR 292 review: lesson 6 step 1 at 1366 × 768, its example
       // of the very question the step asks cut mid-list, the words' column short and looking done).
+      // In one column the media scrolls under the keys too. Read the grid's resolved tracks.
+      const twoColumns = getComputedStyle(player).gridTemplateColumns.split(' ').length > 1;
+      const mediaEdge = twoColumns ? window.innerHeight : keysTop;
       for (const part of player.querySelectorAll<HTMLElement>('.player-media > *'))
-        if (part.getClientRects().length && part.getBoundingClientRect().bottom > window.innerHeight + SLACK) under = true;
+        if (part.getClientRects().length && part.getBoundingClientRect().bottom > mediaEdge + SLACK) under = true;
     }
     nav.toggleAttribute('data-more-below', under);
   };

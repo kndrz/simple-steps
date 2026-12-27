@@ -45,6 +45,7 @@ import {
   type CheckContext,
   type Issue,
 } from '../src/lib/lesson-check.ts';
+import { asShown, pickVersions, shownAs } from '../src/lib/lesson-versions.ts';
 import type { z } from 'astro/zod';
 import { allSkillNames, allSkills, skillHomeIssues, type CurriculumLesson, curriculumIssues, type Ladder } from '../src/lib/curriculum.ts';
 import { offWordsOf, platformNamesOf, playerKeysOf, stepKeysOf } from '../src/lib/picture-checks.ts';
@@ -121,7 +122,14 @@ export function loadAll(root = '.', langs = siteLangs(root).langs): Loaded[] {
 }
 
 /** The language the others are compared with: defaultLocale of site.config.yaml (when readable). */
-function siteConfig(root: string): { defaultLocale?: string; allowUnverified?: unknown; url?: unknown; templateLocale?: unknown } {
+function siteConfig(root: string): {
+  locales?: string[];
+  features?: Record<string, boolean>;
+  defaultLocale?: string;
+  allowUnverified?: unknown;
+  url?: unknown;
+  templateLocale?: unknown;
+} {
   return readSiteConfig(root);
 }
 
@@ -266,6 +274,38 @@ function localeFile(root: string, lang: string): { meta?: Record<string, string>
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
 }
 
+/** Count only built routes, with the same full, short and fallback versions as content.ts. */
+export function lessonLinks(all: Pick<Loaded, 'lang' | 'id' | 'lesson'>[], config: ReturnType<typeof siteConfig>) {
+  const full = new Map<string, Map<string, Lesson>>();
+  const short = new Map<string, Map<string, Lesson>>();
+  const site = {
+    showUnpublished: process.env.SHOW_DRAFTS === 'true',
+    allowUnverified: unverifiedAllowed(config.allowUnverified, config.url),
+  };
+  for (const { lang, id, lesson } of all) {
+    if (!lesson) continue;
+    const how = shownAs(lesson, site);
+    if (how === 'none') continue;
+    const target = how === 'short' ? short : full;
+    const versions = target.get(lang) ?? new Map<string, Lesson>();
+    versions.set(id, asShown(lesson, config.features ?? {}, how === 'short'));
+    target.set(lang, versions);
+  }
+  const locales = config.locales ?? [...new Set(all.map((l) => l.lang))];
+  const routes = new Map<string, Map<string, number>>();
+  for (const lang of new Set(all.map((l) => l.lang).concat(locales))) {
+    const order = [...new Set([lang, config.defaultLocale ?? lang, ...locales])];
+    routes.set(
+      lang,
+      new Map(pickVersions(order, full, short).map(({ slug, version }) => [slug, version.draft ? 0 : version.steps.length])),
+    );
+  }
+  return {
+    lessonExists: (lang: string, id: string) => routes.get(lang)?.has(id) ?? false,
+    lessonSteps: (lang: string, id: string) => routes.get(lang)?.get(id),
+  };
+}
+
 /** Every lesson with its issues, and the issues of the files of levels, tracks and skills. */
 export function checkContent(
   root = '.',
@@ -287,9 +327,7 @@ export function checkContent(
   const ctx: CheckContext = {
     exists: (p) => existsSync(pub(p)),
     read: (p) => (existsSync(pub(p)) ? readFileSync(pub(p), 'utf8') : undefined),
-    lessonExists: (_lang, id) => all.some((l) => l.id === id),
-    // Its steps as the player numbers them (every step of the file): the link's language first, else any.
-    lessonSteps: (lang, id) => (all.find((l) => l.lang === lang && l.id === id) ?? all.find((l) => l.id === id))?.lesson?.steps.length,
+    ...lessonLinks(all, siteConfig(root)),
     pageExists: (lang, slug) => pages(lang).includes(slug) || langs.some((l) => pages(l).includes(slug)),
     quotes: (lang) => meta(lang).quotes,
     allowUnverified: unverifiedAllowed(siteConfig(root).allowUnverified, siteConfig(root).url),
@@ -396,10 +434,10 @@ function pageFiles(root: string, langs: string[]): { lang: string; file: string;
  * content/<lang>/pages/*.md: raw HTML, the links (as in a lesson), and rule open (a page never sends
  * the reader to a web address as plain words: a link opens in a new tab). One line per problem.
  */
-export function pageProblems(root = '.', langs = siteLangs(root).langs): string[] {
+export function pageProblems(root = '.', langs = siteLangs(root).langs, lessons = loadAll(root)): string[] {
   const all = siteLangs(root).langs;
   const ctx = {
-    lessonExists: (_lang: string, id: string) => all.some((l) => lessonIds(l, root).includes(id)),
+    ...lessonLinks(lessons, siteConfig(root)),
     pageExists: (_lang: string, slug: string) => all.some((l) => existsSync(join(root, 'content', l, 'pages', `${slug}.md`))),
   };
   return pageFiles(root, langs).flatMap(({ lang, file, text }) => {
@@ -431,7 +469,7 @@ function main() {
   const { lessons: results, files, others } = checkContent('.', { lang: values.lang, lesson: values.lesson });
   for (const lang of others) console.log(`skipped  ${notInLocales(lang)}`);
   const pageLangs = values.lesson ? [] : siteLangs('.', values.lang).langs;
-  const pages = pageProblems('.', pageLangs);
+  const pages = values.lesson ? [] : pageProblems('.', pageLangs, values.lang ? loadAll() : results);
   for (const p of pages) console.log(p);
   let errors = pages.length;
   let warnings = 0;

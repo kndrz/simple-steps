@@ -264,23 +264,12 @@ export function nearestStep(list: readonly number[], n: number): number {
   return before.at(-1) ?? list[0] ?? 1;
 }
 
-/**
- * The step a device shows for step `n` of the lesson: `n` itself when the device has it; else its
- * own version of that step (a step written once per device: in the run of steps for some devices
- * only around `n`, the first that is the device's); else nearestStep. The question "Which device
- * do you have?" on lesson 0's step 8 (Android) leads an iPhone to step 9, its own new tab.
- */
+/** Keep a shared step, otherwise use its position on the first path that has it (as in questionPlace). */
 export function stepOn(variants: Variants, device: string, n: number): number {
   const list = variants[device] ?? [];
   if (list.includes(n)) return n;
-  const lists = Object.values(variants);
-  const forAll = (m: number) => lists.every((l) => l.includes(m));
-  const last = Math.max(0, ...lists.flat());
-  let from = n;
-  let to = n;
-  while (from > 1 && !forAll(from - 1)) from--;
-  while (to < last && !forAll(to + 1)) to++;
-  return list.find((m) => m >= from && m <= to) ?? nearestStep(list, n);
+  const source = Object.values(variants).find((path) => path.includes(n));
+  return (source && list[source.indexOf(n)]) ?? nearestStep(list, n);
 }
 
 /**

@@ -369,6 +369,8 @@ export const stepSchema = z.object({
    * A box on the page to type or paste into, nothing saved: practising paste on a real field.
    * The words are its label ("Paste here").
    */
+  interaction: z.enum(['paste', 'type']).optional(),
+  /** Label of the on-page box, required for either interaction. */
   field: nonblank.max(60).optional(),
   /**
    * Words already in the `field:` box, for a step that has the learner fix them (lesson 23: one

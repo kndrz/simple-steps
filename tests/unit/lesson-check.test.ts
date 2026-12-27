@@ -1,4 +1,5 @@
 /** The lesson checks (src/lib/lesson-check.ts): what blocks publishing, what is only a hint. */
+import { lessonLinks } from '../../scripts/lessons-check';
 import { describe, expect, it } from 'vitest';
 import {
   bareForeignNames,
@@ -16,6 +17,7 @@ import {
   hintWordsOf,
   isNationalHost,
   linkTargets,
+  linkProblems,
   allowUnverifiedProblem,
   localeMetaProblems,
   META_WORDS,
@@ -400,6 +402,33 @@ describe('lesson checks', () => {
         (i) => i.rule === 'link',
       ),
     ).toEqual([]);
+  });
+
+  it('checks steps against the published fallback, including feature switches and cover-only lessons', () => {
+    const target = { lang: 'en', id: '02-y', lesson: lesson({ needs: 'emailCodeLogin' }) };
+    const links = (enabled: boolean, local: Lesson) => {
+      const versions = [target, { lang: 'es', id: target.id, lesson: local }];
+      const routes = lessonLinks(versions, { defaultLocale: 'en', features: { emailCodeLogin: enabled, progressSync: true } });
+      return linkProblems('[Cover](lesson:02-y) [Step](lesson:02-y/1)', 'es', { ...ctx, ...routes });
+    };
+    expect(links(false, lesson({ status: 'review' }))).toEqual([expect.stringContaining('only its cover')]);
+    expect(links(true, lesson({ status: 'review' }))).toEqual([]);
+    expect(links(true, lesson({ draft: true }))).toEqual([expect.stringContaining('only its cover')]);
+  });
+
+  it.each(['paste', 'type'])('requires a field for a %s exercise and its other device version', (interaction) => {
+    const errors = (l: Lesson) => run(l).filter((i) => i.rule === 'field' && i.level === 'error');
+    expect(errors(lesson({}, { interaction }))).toHaveLength(1);
+    expect(errors(lesson({}, { interaction, field: 'Here' }))).toEqual([]);
+    const task = lesson().steps[0];
+    const split = lesson({
+      platforms: ['iphone', 'windows'],
+      steps: [
+        { ...task, only: ['iphone'] },
+        { ...task, only: ['windows'], field: 'Here' },
+      ],
+    });
+    expect(errors(split).map((i) => i.where)).toEqual(['step 1']);
   });
 
   it('fieldText: without field: is an error; with it, fine', () => {
