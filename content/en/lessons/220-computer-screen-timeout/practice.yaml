@@ -12,7 +12,7 @@ check:
         why: That won't help. The screen goes dark again.
   - question: You changed the screen time, but without the charger the screen still goes dark fast. Why?
     answers:
-      - text: The battery is broken and needs replacing.
+      - text: The battery is broken, so it needs replacing.
         why: No. There's simply a separate time for when the computer runs on battery.
       - text: Only the time with the charger changed.
         right: true

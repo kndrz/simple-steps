@@ -10,11 +10,11 @@ check:
         why: Veikia, bet vargina. Geriau vieną kartą pakeisti nustatymą.
       - text: Kaskart paleidžiu kompiuterį iš naujo.
         why: Nepadės – ekranas vėl užges.
-  - question: Pakeitėte ekrano laiką, bet be kroviklio ekranas vis tiek užgęsta greitai. Kodėl?
+  - question: Pakeitėte ekrano užgesimo laiką, bet be kroviklio ekranas vis tiek užgęsta greitai. Kodėl?
     answers:
-      - text: Sugedo akumuliatorius, jį reikia keisti.
-        why: Ne. Tiesiog yra atskiras laikas, kai kompiuteris veikia su akumuliatoriumi.
-      - text: Pakeistas tik laikas su krovikliu.
+      - text: Sugedo akumuliatorius, todėl jį reikia pakeisti.
+        why: Ne. Laikas, kai kompiuteris veikia su akumuliatoriumi, tiesiog nustatomas atskirai.
+      - text: Pakeistas tik laikas, kai prijungtas kroviklis.
         right: true
         why: Taip. Pakeiskite ir laiką, kai kompiuteris veikia su akumuliatoriumi.
       - text: Nustatymas neišsisaugojo.

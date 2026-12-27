@@ -19,7 +19,7 @@ group: device
 reviewed: 2026-12-27
 unverified: "„Windows“ ir „Chromebook“ langų lietuviškų žodžių tikrame kompiuteryje niekas nematė"
 title: Sužinokite savo kompiuterio modelį ir sistemą
-summary: Meistras ar pagalbos puslapis klausia, koks jūsų kompiuteris ir kokia sistema? Atsakymas – nustatymuose, per minutę.
+summary: Taisykloje ar pagalbos puslapyje klausiama, koks jūsų kompiuteris ir kokia sistema? Atsakymą per minutę rasite nustatymuose.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -27,7 +27,7 @@ teaches: [which-computer]
 skills: {which-computer: Sužinoti kompiuterio modelį ir sistemos versiją}
 platforms: [windows, mac, chromebook]
 short:
-  - Meistrai, parduotuvės ir pagalbos puslapiai klausia kompiuterio modelio ir sistemos versijos.
+  - Taisyklose, parduotuvėse ir pagalbos puslapiuose klausiama kompiuterio modelio ir sistemos versijos.
   - „Windows“ – spustelėkite „Pradžia“, „Parametrai“, „Sistema“, tada „Apie“.
   - „Mac“ – spustelėkite obuolį, tada „About This Mac“.
   - „Chromebook“ – spustelėkite laiką, „Nustatymai“, tada „Apie „ChromeOS““. Modelis – lipduke apačioje.
@@ -74,6 +74,6 @@ steps:
       src: media/shared/computer-about/about-chromebook.svg
       alt: 'Nustatymų langas. 1 – kairėje apačioje apibrėžta eilutė su raidės i ženklu. 2 – dešinėje viršuje apibrėžta pilka eilutė po pavadinimu.'
       marked: ['Apie „ChromeOS“']
-    tip: Modelio pavadinimas parašytas lipduke kompiuterio apačioje. „Papildoma išsami informacija“ parodo, iki kada kompiuteris gaus naujinius.
+    tip: Modelio pavadinimas parašytas lipduke kompiuterio apačioje. Spustelėję „Papildoma išsami informacija“, pamatysite, iki kada kompiuteris gaus naujinius.
 ---
 Meistrui užtenka modelio ir sistemos versijos, slaptažodžio jam sakyti nereikia. Telefono modelį rasti padeda pamoka [Sužinokite savo telefono modelį](lesson:189-phone-model).

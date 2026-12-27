@@ -15,7 +15,7 @@
 # Pictures: drawings without words (media/shared/keyboard/caps-lock.svg, caps-lock-chromebook.svg, num-lock.svg).
 id: 184-caps-lock
 status: published
-translatedFrom: {lang: lt, source: "91ac65853a01", practice: "db689d1cf224"}
+translatedFrom: {lang: lt, source: "4c3a667738d9", practice: "bcfa2ecc59a2"}
 order: 453
 group: device
 reviewed: 2026-12-27
@@ -69,7 +69,7 @@ steps:
       src: media/shared/keyboard/caps-lock-chromebook.svg
       alt: 'The left part of a keyboard. 1: the second key in the bottom row outlined. 2: the key with a magnifying glass, above Shift, outlined.'
     tip: The search key is on the left, above Shift. It may show a circle instead of a magnifying glass. It's the same key.
-  - title: Digits on the right type nothing?
+  - title: The number block types nothing?
     kind: do
     only: [windows]
     away: none

@@ -10,12 +10,12 @@ check:
         why: Ne, istorija rodo tik aplankytus puslapius.
       - text: Paklausiu DI, koks mano kompiuteris.
         why: DI jūsų kompiuterio nemato. Pažiūrėkite nustatymuose.
-  - question: Pagalbos puslapis klausia, kokia jūsų sistemos versija. Kur ją rasti?
+  - question: Pagalbos puslapyje klausiama, kokia jūsų sistemos versija. Kur ją rasti?
     answers:
       - text: Kompiuterio nustatymuose, skiltyje „Apie“.
         right: true
         why: Taip. Ten parašyta ir sistema, ir jos versija.
-      - text: Ant kompiuterio dėžutės.
+      - text: Ant kompiuterio dėžės.
         why: Ten – versija, kuri buvo pirkimo dieną. Nuo tada sistema galėjo atsinaujinti.
       - text: Naršyklės pradžios puslapyje.
         why: Ne. Sistemos versija parašyta nustatymuose.

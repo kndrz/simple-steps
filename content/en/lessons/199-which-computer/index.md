@@ -14,7 +14,7 @@
 # Pictures: drawings without words (media/shared/computer-about/).
 id: 199-which-computer
 status: published
-translatedFrom: {lang: lt, source: "0c318b4e2cba", practice: "ed82161b0b62"}
+translatedFrom: {lang: lt, source: "8ef4f5b26767", practice: "305fda4e9292"}
 order: 459
 group: device
 reviewed: 2026-12-27

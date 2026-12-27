@@ -31,14 +31,14 @@ skills: {screen-timeout-computer: 'Pailginti laiką, po kurio kompiuterio ekrana
 platforms: [windows, mac, chromebook]
 short:
   - Ekranas užgęsta, kai kelias minutes nieko nespaudžiate. Tą laiką galima pailginti.
-  - „Windows“ – „Parametrai“, „Sistema“, „Maitinimas“, tada skiltyje su ekrano ženklu pasirinkite ilgesnį laiką.
+  - „Windows“ – spustelėkite „Pradžia“, „Parametrai“, „Sistema“, „Maitinimas“, tada skiltyje su ekrano ženklu pasirinkite ilgesnį laiką.
   - „Mac“ – spustelėkite obuolį, „System Settings“, „Lock Screen“ ir pirmajame meniu pasirinkite ilgesnį laiką.
-  - „Chromebook“ – „Nustatymai“, „Sistemos nuostatos“, „Maitinimas“, tada „Palikti ekraną įjungtą“.
+  - „Chromebook“ – spustelėkite laiką, „Nustatymai“, „Sistemos nuostatos“, „Maitinimas“, tada pasirinkite „Palikti ekraną įjungtą“.
   - Pasitraukdami nuo kompiuterio, vis tiek jį užrakinkite.
 steps:
   - title: Kodėl ekranas užgęsta?
     kind: read
-    text: Skaitote receptą nuo ekrano, o jis vis užgęsta. Ką daryti?
+    text: Skaitote receptą ekrane, o jis vis užgęsta. Ką daryti?
     compare:
       - text: Nustatymuose pailginti laiką, po kurio ekranas užgęsta
         why: Tinka. Ekranas lauks ilgiau, o pasitraukus vis tiek užges.
@@ -57,7 +57,7 @@ steps:
     image:
       src: media/shared/computer-screen-off/screen-off-windows.svg
       alt: 'Maitinimo nustatymai. 1 – viršuje apibrėžta išskleista skiltis su ekrano ženklu. 2 – po ja, pirmojoje eilutėje, apibrėžtas meniu.'
-    tip: Ekrano laikas nustatomas dviem atvejais – kai kompiuteris kraunasi ir kai veikia su akumuliatoriumi. Pakeiskite abu.
+    tip: Ekrano užgesimo laikas nustatomas atskirai dviem atvejams – kai kompiuteris kraunasi ir kai veikia su akumuliatoriumi. Pakeiskite abu.
   - title: Pailginkite laiką
     kind: do
     only: [mac]
@@ -72,11 +72,11 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Apačioje dešinėje spustelėkite laiką, tada „Nustatymai“. Kairėje spustelėkite „Sistemos nuostatos“, dešinėje – „Maitinimas“. Prie **Kai neaktyvus ir veikia su akumuliatoriumi** (1) pasirinkite **Palikti ekraną įjungtą** (2).
+    text: Apačioje dešinėje spustelėkite laiką, tada „Nustatymai“. Kairėje spustelėkite „Sistemos nuostatos“, dešinėje – „Maitinimas“. Prie eilutės **Kai neaktyvus ir veikia su akumuliatoriumi** (1) pasirinkite **Palikti ekraną įjungtą** (2).
     image:
       src: media/shared/computer-screen-off/screen-off-chromebook.svg
       alt: 'Nustatymų langas. 1 – dešinėje apibrėžta eilutė su akumuliatoriaus ženklu ir jos meniu. 2 – atsidariusiame meniu apibrėžtas paskutinis pasirinkimas.'
       marked: [Kai neaktyvus ir veikia su akumuliatoriumi, Palikti ekraną įjungtą]
     tip: „Chromebook“ minučių nesiūlo – ekranas neužges, kol kompiuteris atidarytas. Todėl pasitraukdami užrakinkite jį patys.
 ---
-Pasitraukiate nuo kompiuterio? Užrakinkite jį – kaip, rodo pamoka [Užrakinkite kompiuterį, kai nuo jo pasitraukiate](lesson:111-lock-computer). Telefone tą patį daro pamoka [Palikite ekraną įjungtą, kol skaitote](lesson:91-screen-timeout).
+Pasitraukiate nuo kompiuterio? Užrakinkite jį. Kaip tai padaryti, rodo pamoka [Užrakinkite kompiuterį, kai nuo jo pasitraukiate](lesson:111-lock-computer). Kaip ekraną ilgiau palikti įjungtą telefone, rodo pamoka [Palikite ekraną įjungtą, kol skaitote](lesson:91-screen-timeout).

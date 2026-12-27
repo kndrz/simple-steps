@@ -17,7 +17,7 @@
 # Pictures: drawings without words (media/shared/computer-screen-off/).
 id: 220-computer-screen-timeout
 status: published
-translatedFrom: {lang: lt, source: "31c741ead79b", practice: "66309dad61c0"}
+translatedFrom: {lang: lt, source: "4a19ae170f96", practice: "868126656d1c"}
 order: 461
 group: device
 reviewed: 2026-12-27
@@ -32,14 +32,14 @@ skills: {screen-timeout-computer: Give the computer screen more time before it g
 platforms: [windows, mac, chromebook]
 short:
   - The screen goes dark when you press nothing for a few minutes. You can make that time longer.
-  - On Windows, Settings, System, Power, then choose a longer time in the section with a screen sign.
+  - On Windows, click Start, Settings, System, Power, then choose a longer time in the section with a screen sign.
   - On a Mac, click the apple, System Settings, Lock Screen, and choose a longer time in the first menu.
-  - On a Chromebook, Settings, System preferences, Power, then Keep display on.
+  - On a Chromebook, click the time, Settings, System preferences, Power, then choose Keep display on.
   - When you step away from the computer, still lock it.
 steps:
   - title: Why does the screen go dark?
     kind: read
-    text: You're reading a recipe off the screen, and it keeps going dark. What do you do?
+    text: You're reading a recipe on the screen, and it keeps going dark. What do you do?
     compare:
       - text: Make the time before the screen goes dark longer, in settings
         why: That's it. The screen waits longer, and it still goes dark when you step away.

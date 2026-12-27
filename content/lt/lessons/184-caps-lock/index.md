@@ -21,7 +21,7 @@ group: device
 reviewed: 2026-12-27
 unverified: "Klavišų lempučių ir „Chromebook“ paieškos klavišo ženklo tikroje klaviatūroje niekas nematė"
 title: Visos raidės didžiosios? Išjunkite Caps Lock
-summary: Visos raidės staiga DIDŽIOSIOS, o slaptažodis netinka? Greičiausiai netyčia paspaudėte Caps Lock. Vienas paspaudimas tai ištaiso.
+summary: Visos raidės staiga DIDŽIOSIOS, o slaptažodis netinka? Greičiausiai netyčia paspaudėte Caps Lock. Tai ištaisysite vienu paspaudimu.
 minutes: 2
 recipe: how-to
 level: start
@@ -44,7 +44,7 @@ steps:
         why: Tinka. Šis klavišas įjungia didžiąsias raides, kol jo nepaspausite dar kartą.
         good: true
       - text: Sugedo klaviatūra
-        why: Retai. Pirmiausia vieną kartą paspauskite Caps Lock.
+        why: Taip būna retai. Pirmiausia vieną kartą paspauskite Caps Lock.
         good: false
       - text: Kompiuteris užkrėstas virusu
         why: Ne. Tai tik vienas klavišas, paspaustas netyčia.
@@ -69,7 +69,7 @@ steps:
       src: media/shared/keyboard/caps-lock-chromebook.svg
       alt: 'Kairė klaviatūros dalis. 1 – apatinėje eilėje apibrėžtas antras klavišas. 2 – virš Shift apibrėžtas klavišas su didinamuoju stiklu.'
     tip: Paieškos klavišas – kairėje, virš Shift. Ant jo gali būti nupieštas ne didinamasis stiklas, o apskritimas – tai tas pats klavišas.
-  - title: Skaičiai dešinėje nerašo?
+  - title: Skaičių blokas nerašo?
     kind: do
     only: [windows]
     away: none
@@ -78,6 +78,6 @@ steps:
     image:
       src: media/shared/keyboard/num-lock.svg
       alt: 'Skaičių blokas. 1 – viršuje kairėje apibrėžtas klavišas su spynos ženklu ir skaitmeniu 1; virš bloko – lemputės taškas.'
-    tip: Nešiojamajame kompiuteryje šio bloko dažnai nėra – tada skaičius rašo viršutinė klavišų eilė.
+    tip: Nešiojamajame kompiuteryje šio bloko dažnai nėra – tada skaičius rašykite viršutinės eilės klavišais.
 ---
-Slaptažodis vis tiek netinka? Gal įjungta kita klaviatūros kalba – tada vietoj skaičių rašosi raidės. Kaip ją perjungti, rodo pamoka [Rašykite raidėmis ą, č, š kompiuteryje](lesson:181-own-letters-computer).
+Slaptažodis vis tiek netinka? Gal įjungta kita klaviatūros kalba – tada klavišai vietoj skaičių rašo raides. Kaip ją perjungti, rodo pamoka [Rašykite raidėmis ą, č, š kompiuteryje](lesson:181-own-letters-computer).
