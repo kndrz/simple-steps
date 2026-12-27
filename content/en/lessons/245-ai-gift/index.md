@@ -18,7 +18,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 514
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "b25fb6a8a381", practice: "3f4d85d4ee03"}
+translatedFrom: {lang: lt, source: "dc33283e133a", practice: "3f4d85d4ee03"}
 title: Don't know what to give? Ask AI
 summary: A birthday coming up and no ideas? Tell AI who the gift is for and how much you can spend, and it suggests a few ideas.
 minutes: 4

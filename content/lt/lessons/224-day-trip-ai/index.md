@@ -78,7 +78,7 @@ steps:
     image:
       src: media/shared/chatgpt/trip-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: 'Vyksite autobusu ar su vaikais? Pakeiskite žodžius „automobiliu“ ir „dviese“. Užtenka miesto, namų adreso nereikia. Prašo prisijungti? Užteks nemokamos paskyros.'
+    tip: 'Vyksite autobusu ar su vaikais? Pakeiskite žodžius „automobiliu“ ir „dviese“. Užtenka miesto, namų adreso nereikia. Prašoma prisijungti? Užteks nemokamos paskyros.'
   - title: 'Paprašykite „ChatGPT“ plano'
     kind: do
     only: [windows, mac, chromebook]
@@ -89,7 +89,7 @@ steps:
     image:
       src: media/shared/chatgpt/trip-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: 'Vyksite autobusu ar su vaikais? Pakeiskite žodžius „automobiliu“ ir „dviese“. Užtenka miesto, namų adreso nereikia. Prašo prisijungti? Užteks nemokamos paskyros.'
+    tip: 'Vyksite autobusu ar su vaikais? Pakeiskite žodžius „automobiliu“ ir „dviese“. Užtenka miesto, namų adreso nereikia. Prašoma prisijungti? Užteks nemokamos paskyros.'
   - title: 'Paprašykite vieno pakeitimo'
     kind: do
     only: [android, iphone]
