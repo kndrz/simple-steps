@@ -17,16 +17,16 @@ levels:
     canAlready: Jau mokate atsidaryti svetainę ir parašyti kelis žodžius.
     ladder: Telefonas ar kompiuteris – jau pažįstami
     questions:
-      - Ar mokate atsidaryti svetainę ir joje judėti – slinkti, paspausti nuorodą, grįžti atgal?
+      - Ar mokate atsidaryti svetainę ir ja naudotis – slinkti, paspausti nuorodą, grįžti atgal?
       - Ar mokate savo įrenginyje parašyti kelis žodžius, pavyzdžiui, vardą paieškos laukelyje?
   - id: confident
     title: Drąsesni žingsniai
-    summary: Pirmieji klausimai DI ir kiek juo pasitikėti, nepažįstamų naršyklės plėtinių šalinimas ir pirkimas internetu.
-    canAlready: Jau mokate perskaityti savo el. laiškus ir prisijungti svetainėje.
+    summary: Pirmieji klausimai DI ir kiek juo galima pasitikėti, pirkimas internetu, nepažįstamų naršyklės plėtinių šalinimas.
+    canAlready: Jau mokate perskaityti savo el. laiškus ir prisijungti prie svetainės.
     ladder: Naršote laisvai, DI – dar naujiena
     questions:
       - Ar turite el. pašto adresą ir mokate atsidaryti bei perskaityti laiškus?
-      - Ar esate kur nors prisijungę su slaptažodžiu arba jums atsiųstu kodu?
+      - Ar esate kur nors prisijungę slaptažodžiu arba jums atsiųstu kodu?
   - id: advanced
     title: Pažengusiems
     summary: DI kaip pagalbininkas laiškams, klientams ir dokumentams – ir DI, kuris atlieka užduotis už jus.
@@ -36,7 +36,7 @@ levels:
       - Ar esate uždavę klausimą dirbtiniam intelektui (DI) ir gavę naudingą atsakymą?
       - Ar pasitikrinate, ką DI pasako, prieš tuo pasikliaudami?
 
-# DI laipteliai: kad ir apie ką būtų pamoka, įgūdžiai su DI auga tokia tvarka.
+# DI laipteliai: kad ir apie ką būtų pamoka, DI įgūdžiai auga tokia tvarka.
 aiStages:
   - id: understand
     title: Suprasti
@@ -49,7 +49,7 @@ aiStages:
     summary: Patikrinti atsakymą prieš juo pasikliaujant.
   - id: create
     title: Kurti
-    summary: Ką nors su juo sukurti – žinutę, laišką, kainos pasiūlymą.
+    summary: Padedant DI sukurti žinutę, laišką, kainos pasiūlymą.
   - id: delegate
     title: Pavesti
     summary: Leisti jam atlikti užduotį, o paskutinį žodį pasilikti sau.

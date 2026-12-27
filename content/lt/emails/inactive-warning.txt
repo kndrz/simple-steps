@@ -9,7 +9,7 @@ Kad apsaugotume jūsų privatumą, po {DAYS} dienų ištrinsime jūsų paskyrą:
 Norite paskyrą pasilikti? Užtenka vieną kartą prisijungti:
 {{site.home}}save/
 
-Paskyros nebereikia? Tada nieko nedarykite. Pamokos ir toliau liks nemokamos ir atviros visiems, be jokios paskyros.
+Paskyros nebereikia? Tada nieko nedarykite. Pamokos ir toliau bus nemokamos ir atviros visiems, be jokios paskyros.
 
 {{site.name}}
 {{site.url}}

@@ -10,7 +10,7 @@ Sveiki,
 
 Kodo neprašėte? Tada tiesiog nekreipkite dėmesio į šį laišką. Be kodo niekas negali prisijungti.
 
-Niekam nesakykite šio kodo, net telefonu. Mes niekada neskambinsime ir jo neklausime.
+Niekam nesakykite šio kodo, net telefonu. Mes niekada jums neskambinsime ir šio kodo neprašysime.
 
 Norite prisijungti kitame telefone ar kompiuteryje? Atidarykite šį laišką ten, paspauskite nuorodą ir įrašykite savo el. pašto adresą:
 {{site.home}}save/

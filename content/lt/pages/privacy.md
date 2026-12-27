@@ -7,7 +7,7 @@ Atnaujinta: {{legal.lastUpdated}}
 ## Trumpai
 
 - Visomis pamokomis galite naudotis **be paskyros**. Mums nereikia jūsų vardo, amžiaus ar telefono numerio.
-- Nėra reklamos, sekimo, analitikos įrankių ir kitų bendrovių įskiepių (pvz., „YouTube“ ar „Google“ šriftų).
+- Nėra reklamos, sekimo, analitikos įrankių ir kitų bendrovių įterptų dalių (pvz., „YouTube“ vaizdo įrašų ar „Google“ šriftų).
 {{#if features.progressSync}}- Jei patys norite išsaugoti pažangą keliuose įrenginiuose, saugome tik jūsų **el. pašto adresą, atliktas užduotis (pažymėtas paspaudus „Toliau“) ir baigtas pamokas**. Žingsniai, kuriuos tik atsidarėte, lieka jūsų įrenginyje.
 {{else}}- Šiuo metu svetainė neprašo jūsų el. pašto adreso ir jokių kitų asmens duomenų.
 {{/if}}- Savo duomenis galite bet kada peržiūrėti arba ištrinti.
@@ -47,19 +47,19 @@ Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, an
 Jei pasirenkate „Išsaugoti mano pažangą“, tvarkome:
 
 - jūsų **el. pašto adresą** – kad galėtume atsiųsti 6 skaitmenų prisijungimo kodą;
-- **atliktas užduotis (pažymėtas paspaudus „Toliau“)** (pamoka, žingsnis ir kada pažymėjote) ir **baigtas pamokas** (pamoka ir data; pamoka baigta, kai pažymėtos visos jos užduotys, todėl vien tai, kad pasiekėte pabaigą, nesiunčiama; jei pamoką perrašėme po to, kai pasiekėte jos pabaigą, ji laikoma baigta) – kad savo pažangą matytumėte ir kitame įrenginyje. Jei žymą nuimate, įsimename, kad ji nuimta ir kada, kad ji būtų nuimta ir kituose jūsų įrenginiuose. Žingsniai, kuriuos tik atsidarėte, niekur nesiunčiami: jie lieka kiekviename įrenginyje;
+- **atliktas užduotis (pažymėtas paspaudus „Toliau“)** (pamoka, žingsnis ir kada pažymėjote) ir **baigtas pamokas** (pamoka ir data; pamoka baigta, kai pažymėtos visos jos užduotys, todėl vien tai, kad pasiekėte pabaigą, nesiunčiama; jei pamoką perrašėme po to, kai pasiekėte jos pabaigą, ji laikoma baigta) – kad savo pažangą matytumėte ir kitame įrenginyje. Jei žymą nuimate, įsimename, kad ją nuėmėte ir kada. Taip ji nuimama ir kituose jūsų įrenginiuose. Žingsniai, kuriuos tik atsidarėte, niekur nesiunčiami: jie lieka kiekviename įrenginyje;
 - kada paskyra sukurta ir kada paskutinį kartą naudota – kad galėtume ištrinti nenaudojamas paskyras;
 - jums siųstus prisijungimo kodus, saugomus užšifruotus (maišos reikšme), ne ilgiau kaip dvi paras – kad apsisaugotume nuo piktnaudžiavimo (pvz., per daug kodų ar klaidingų bandymų vienam adresui).
 
 - **Teisinis pagrindas:** paslaugos, kurią patys užsisakote, teikimas (BDAR 6 straipsnio 1 dalies b punktas); saugumo įrašams – teisėtas interesas (BDAR 6 straipsnio 1 dalies f punktas).
 - **Ar privaloma:** ne. Be el. pašto galite naudotis visomis pamokomis, tik pažanga liks viename įrenginyje.
-- **Kiek laiko:** kol turite paskyrą. Ją bet kada galite ištrinti patys puslapyje „Išsaugoti mano pažangą“ – iš paslaugos ji ištrinama iš karto, o iš mūsų šifruotų atsarginių kopijų – kai jos pakeičiamos naujomis, per 30 dienų. Jei paskyra nenaudojama {{legal.inactiveAccountMonths}} mėn., likus 30 dienų įspėsime el. laišku ir tada ją ištrinsime. Jei paprašėte kodo, bet jo neįvedėte, adresą ištriname po vienos dienos. Prisijungimo kodas galioja 10 minučių ir tik vieną kartą. Į techninį žurnalą paslauga įrašo tik klaidas ir atmestas užklausas (laiką, užklausos adresą, naršyklės tipą; be IP ir el. pašto adresų), jis saugomas 7 dienas.
+- **Kiek laiko:** kol turite paskyrą. Ją bet kada galite ištrinti patys puslapyje „Išsaugoti mano pažangą“ – iš paslaugos ji ištrinama iš karto, o iš mūsų šifruotų atsarginių kopijų – kai jos pakeičiamos naujomis, per 30 dienų. Jei paskyra nenaudojama {{legal.inactiveAccountMonths}} mėn., likus 30 dienų įspėsime el. laišku ir tada ją ištrinsime. Jei paprašėte kodo, bet jo neįrašėte, adresą ištriname po vienos dienos. Prisijungimo kodas galioja 10 minučių ir tik vieną kartą. Į techninį žurnalą paslauga įrašo tik klaidas ir atmestas užklausas (laiką, užklausos adresą, naršyklės tipą; be IP ir el. pašto adresų), jis saugomas 7 dienas.
 - Prisijungimo laiškus siunčianti bendrovė saugo savo pristatymo įrašus (kokiu adresu, kada, ar pristatyta) tiek, kiek nurodyta jos sąlygose.
 - Jums siunčiame tik prisijungimo laiškus ir vieną įspėjimą prieš ištrynimą. Jokių naujienlaiškių ar reklamos.
 {{/if}}
 ### {{#if features.progressSync}}4{{else}}3{{/if}}. Spausdinama pažangos kortelė (neprivaloma)
 
-Kai atsispausdinate pažangos kortelę, jos kvadratiniame kode (QR kode) užrašyta, kuriuos pamokų žingsnius atsidarėte, kurias užduotis pažymėjote ir kurias pamokas baigėte. Šie duomenys yra tik jūsų popieriuje ir nuorodoje, kurią kodas atidaro; mums nieko nesiunčiama. Atidarius tokią nuorodą, prieš ką nors pridedant, jūsų pirmiausia paklausiama.
+Kai atsispausdinate pažangos kortelę, jos kvadratiniame kode (QR kode) užrašyta, kuriuos pamokų žingsnius atsidarėte, kurias užduotis pažymėjote ir kurias pamokas baigėte. Šie duomenys yra tik jūsų popieriuje ir nuorodoje, kurią kodas atidaro; mums nieko nesiunčiama. Atidarę tokią nuorodą, prieš pridedant pažangą pirmiausia būsite paklausti.
 {{#if features.progressSync}}
 Jei paspaudžiate „Sukurti žodžius“, kortelėje atsiranda ir trumpas žodžių kodas. Tik tada po šiuo kodu saugome pažymėtas užduotis ir baigtas pamokas (ne žingsnius, kuriuos tik atsidarėte) ir jo sukūrimo dieną, **be jūsų el. pašto adreso, vardo ar kitų duomenų apie jus**. Jis nesusietas su paskyra, todėl ištrynus paskyrą neištrinamas; jis ištrinamas, jei niekas juo nesinaudoja {{legal.inactiveAccountMonths}} mėn.
 {{/if}}
