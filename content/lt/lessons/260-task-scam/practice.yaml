@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 260 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. Sumas rašykite savo šalies pinigais.
+check:
+  - question: Nepažįstamasis rašo per „Telegram“ ir už kiekvieną viešbučio įvertinimą žada 3 €. Ką darote?
+    image:
+      src: media/shared/taskscam/offer.svg
+      alt: 'Telefone – pokalbis su nepažįstamuoju: žinutė, po ja – širdelė, rodyklė ir monetų krūvelė.'
+    answers:
+      - text: Neatsakau ir užblokuoju.
+        right: true
+        why: Tai užduočių apgaulė. Pirma sumokės kelis eurus, paskui prašys jūsų pinigų.
+      - text: Pabandau vieną dieną – nieko neprarasiu.
+        why: Pirmą dieną sumokės, kad patikėtumėte. Paskui prašys įmokėti.
+      - text: Paprašau sutarties ir tada pradedu.
+        why: Sukčiai mielai atsiųs netikrą sutartį. Darbas už įvertinimus – apgaulė.
+  - question: Po savaitės „darbo“ programėlė rodo 320 € uždarbį. Kad jį atsiimtumėte, prašo įmokėti 150 €. Ką darote?
+    answers:
+      - text: Nieko nemoku ir nutraukiu bendravimą.
+        right: true
+        why: Uždarbis – tik skaičius ekrane. Įmokėtų pinigų nebeatgausite.
+      - text: Įmoku – juk atgausiu daugiau.
+        why: Po šio mokėjimo paprašys dar daugiau, o neatgausite nieko.
+      - text: Paprašau 150 € atskaityti iš uždarbio.
+        why: Sugalvos priežastį, kodėl taip negalima. Uždarbio nėra.
+  - question: Sukčiams jau pervedėte 50 €. Ką darote pirmiausia?
+    answers:
+      - text: Skambinu savo bankui.
+        right: true
+        why: Bankas kartais dar spėja sustabdyti mokėjimą. Paskui praneškite policijai.
+      - text: Įmoku daugiau, kad atgaučiau tuos 50 €.
+        why: Taip prarasite dar daugiau.
+      - text: Gėdijuosi ir niekam nesakau.
+        why: Apgauna ir labai atsargius žmones. Kuo greičiau pranešite, tuo daugiau galima išgelbėti.

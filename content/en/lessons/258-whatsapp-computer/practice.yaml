@@ -1,0 +1,33 @@
+# Check yourself for lesson 258 (docs/LESSONS.md): every question gives a new example to judge.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: 'Your friend''s number messages you: “Scan this code with WhatsApp to see our photos.” A square code comes with it. What do you do?'
+    image:
+      src: media/shared/waweb/code-message.svg
+      alt: 'A chat with a friend on a phone: a message, and under it a square code.'
+    answers:
+      - text: I don't scan it, and I call my friend to ask.
+        right: true
+        why: It may be a linking code. Scan it, and a stranger's computer could read all your chats.
+      - text: I scan it – my friend means no harm.
+        why: A scammer may have taken over your friend's account. That's exactly how they'd get your chats.
+      - text: I scan it, but only through WhatsApp.
+        why: A stranger's code scanned in WhatsApp is what links their computer to your account.
+  - question: You wrote a few WhatsApp messages on a library computer. You're done. What do you do?
+    answers:
+      - text: On the phone, in Linked devices, I unlink that computer.
+        right: true
+        why: Otherwise the next person at that computer could read your chats.
+      - text: I close the browser tab with WhatsApp.
+        why: The computer stays linked. Open the page again, and your chats are back.
+      - text: I switch off my phone, so the computer logs out.
+        why: A linked computer works without the phone. You need to unlink it.
+  - question: In Linked devices, you see a computer you don't know. What do you do?
+    answers:
+      - text: I press it and log it out.
+        right: true
+        why: Someone may be reading your chats. Once logged out, that computer can't see them.
+      - text: I leave it – maybe it's my old computer.
+        why: You don't know whose it is. If it's yours, linking it again takes a minute.
+      - text: I delete WhatsApp from my phone.
+        why: The linked computer would stay signed in. Log it out in Linked devices.
