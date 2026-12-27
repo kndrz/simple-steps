@@ -19,7 +19,7 @@ check:
         why: Taip. Galite atiduoti ją aikštelės ar parduotuvės darbuotojams.
       - text: Įkišu į darbo kompiuterį – ten antivirusinė.
         why: Ne. Taip rizikuojate visu darbo tinklu.
-  - question: Spustelėjus „Išstumti“ rašo, kad įrenginys naudojamas. Ką darote?
+  - question: Spustelėjote „Išstumti“, o kompiuteris rašo, kad įrenginys naudojamas. Ką darote?
     answers:
       - text: Vis tiek ištraukiu ir tikiuosi geriausio.
         why: Failas gali sugesti. Pirma uždarykite, kas atidaryta.

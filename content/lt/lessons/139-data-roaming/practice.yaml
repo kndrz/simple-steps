@@ -29,5 +29,5 @@ check:
       - text: Išjungiu tarptinklinį ryšį.
         right: true
         why: Taip. Internetu naudositės per „Wi-Fi“ – viešbutyje ar kavinėje.
-      - text: Naršau tik žemėlapius.
+      - text: Naudojuosi tik žemėlapiais.
         why: Programėlės internetu naudojasi ir pačios, tad sąskaita augs ir taip.

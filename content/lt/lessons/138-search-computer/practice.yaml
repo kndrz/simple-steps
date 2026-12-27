@@ -12,7 +12,7 @@ check:
         why: Paieška ieško pagal pavadinimą. Rašykite žodį iš jo.
   - question: Norite atidaryti skaičiuotuvą, bet jo piktogramos nerandate. Ką darote?
     answers:
-      - text: Ieškau „skaičiuotuvas“ paieškoje.
+      - text: Paieškoje įrašau „skaičiuotuvas“.
         right: true
         why: Paieška randa ir programas.
       - text: Ieškau jo internete ir atsisiunčiu iš naujo.
@@ -23,8 +23,8 @@ check:
     answers:
       - text: Kitą žodį, pvz., įmonės pavadinimą.
         right: true
-        why: Gal failas pavadintas kitaip, pavyzdžiui, įmonės vardu.
-      - text: Laikau, kad failas dingo.
+        why: Gal failas pavadintas kitaip, pavyzdžiui, įmonės pavadinimu.
+      - text: Nusprendžiu, kad failas dingo.
         why: Per anksti. Pabandykite kitą žodį.
       - text: Rašau tą patį žodį dar kelis kartus.
         why: Rezultatas bus tas pats. Pabandykite kitą žodį.

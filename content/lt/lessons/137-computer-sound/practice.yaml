@@ -19,9 +19,9 @@ check:
         why: Ne. Garsas tik nutildytas – patraukite slankiklį.
       - text: Kompiuteris užkrėstas virusu.
         why: Ne. Tai tik nutildytas garsas.
-  - question: Įsijungėte ausines, bet muzika vis tiek groja per garsiakalbius. Ką darote?
+  - question: Prijungėte ausines, bet muzika vis tiek groja per garsiakalbius. Ką darote?
     answers:
-      - text: Rodyklė prie slankiklio, tada ausinės.
+      - text: Spustelėju rodyklę prie slankiklio ir pasirenku ausines.
         right: true
         why: Taip garsą nukreipsite į ausines.
       - text: Patraukiu slankiklį iki galo kairėn.

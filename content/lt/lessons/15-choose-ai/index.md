@@ -38,7 +38,7 @@ status: published
 order: 15
 group: ai
 title: Kurį DI pasirinkti
-summary: „ChatGPT“, „Gemini“, „Claude“ ar „Copilot“? Trumpas ir sąžiningas patarimas. Pradėkite nuo vieno, nemokamai, ir keiskite kada norite.
+summary: „ChatGPT“, „Gemini“, „Claude“ ar „Copilot“? Trumpas ir sąžiningas patarimas. Pradėkite nuo vieno, nemokamai, ir keiskite, kada panorėsite.
 minutes: 10
 recipe: understand
 level: confident
@@ -47,7 +47,7 @@ teaches: [choose-ai-app]
 reviewed: 2026-12-20
 short:
   - Pradedančiajam keturios didžiosios DI programėlės daro beveik tą patį. Pasirinkite vieną ir pradėkite. Pakeisti galėsite bet kada.
-  - 'Nenorite lyginti? [Pradėkite su „ChatGPT“](lesson:16-chatgpt). Jis žinomiausias, be to, jį galima išbandyti be paskyros.'
+  - 'Nenorite lyginti? [Pradėkite nuo „ChatGPT“](lesson:16-chatgpt). Jis žinomiausias, be to, jį galima išbandyti be paskyros.'
   - Turite „Google“ paskyrą („Android“ telefoną, „Gmail“)? Rinkitės [„Gemini“](lesson:17-gemini). Turite „Microsoft“ paskyrą („Outlook“ paštą)? Rinkitės [„Copilot“](lesson:19-copilot).
   - Nemokamos versijos užtenka. Kiekvieną pasiūlymą mokėti uždarykite.
   - Kurią berinktumėte, nustatymuose išjunkite jungiklius, kurie leidžia jai mokytis iš jūsų pokalbių ir juos įsiminti.
@@ -120,7 +120,7 @@ steps:
       alt: DI programėlė, kurią uždengęs pasiūlymas su žvaigžde ir monetomis. Šalia plataus mokėjimo mygtuko – raudonas kryželis. Mažas kryželis, kuris pasiūlymą uždaro, apibrėžtas.
     tip: Nemokama versija turi ribą. Po daugelio klausimų programėlė paprašys palaukti arba ims atsakinėti paprasčiau. Grįžkite po kelių valandų arba tuo metu klauskite kitoje programėlėje.
     warning: Nemokamai versijai banko kortelės niekada nereikia. Puslapis, kuris jos prašo, ką nors parduoda arba yra netikras.
-  - title: Du dalykai, kai jau naudosite
+  - title: Du dalykai, kai jau naudositės
     kind: read
     text: |
       Kai pradėsite naudotis, nustatymuose išjunkite jungiklius, kurie leidžia programėlei mokytis iš jūsų pokalbių ir juos įsiminti. Dažniausiai jie būna skiltyje apie duomenis, privatumą ar veiklą. Dabar nieko daryti nereikia.
@@ -133,7 +133,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Sugalvokite tikrą savo klausimą. Įsiminkite jį: paklausite ir antros programėlės. Paspauskite **Atidaryti chatgpt.com**, parašykite klausimą ir spauskite rodyklę.
+      Sugalvokite tikrą savo klausimą. Įsiminkite jį: paklausite ir antros programėlės. Paspauskite **Atidaryti chatgpt.com**, parašykite klausimą ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
@@ -143,7 +143,7 @@ steps:
     text: |
       Paspauskite **Atidaryti copilot.com** ir užduokite tą patį klausimą.
 
-      Tik „Sign into Copilot“? Nieko nespauskite. Atsakė abi? Rinkitės tą, kurios atsakymą supratote iš karto.
+      Matote tik „Sign into Copilot“? Nieko nespauskite. Atsakė abi? Rinkitės tą, kurios atsakymą supratote iš karto.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: Viršuje apibrėžtas tas pats klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Nė vienas nepažymėtas – renkatės jūs.

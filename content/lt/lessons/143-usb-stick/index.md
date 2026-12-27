@@ -26,13 +26,13 @@ platforms: [windows, mac, chromebook]
 short:
   - Įkiškite atmintinę ir atidarykite failų programą – atmintinė bus kairėje.
   - Nutempkite failą ant atmintinės.
-  - Prieš ištraukdami spustelėkite išstūmimo ženklą prie atmintinės („Windows“ – dešiniuoju pelės mygtuku ant jos, „Išstumti“).
-  - Rasta svetima atmintinė? Nekiškite jos į savo kompiuterį.
+  - Prieš ištraukdami spustelėkite išstūmimo ženklą prie atmintinės („Windows“ – spustelėkite ją dešiniuoju pelės mygtuku ir pasirinkite „Išstumti“).
+  - Radote svetimą atmintinę? Nekiškite jos į savo kompiuterį.
 steps:
-  - title: Atmintinė – ne kaip laidas
+  - title: Atmintinės netraukite iškart
     kind: read
     text: |
-      Failas į atmintinę rašomas kelias sekundes. Ištraukus per anksti, jis gali sugesti.
+      Failas į atmintinę rašomas kelias sekundes. Ištraukus atmintinę per anksti, failas gali sugesti.
     compare:
       - text: Nukopijavus iškart ištraukti
         why: Rizikinga. Failas gali likti neįrašytas iki galo.
@@ -44,7 +44,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Įkiškite atmintinę. Kartu paspauskite „Windows“ klavišą ir „E“ – kairėje atsiras atmintinė (1). Atidarykite aplanką su failu (dažnai „Atsisiuntimai“) ir nutempkite failą (2) ant atmintinės.
+    text: Įkiškite atmintinę. Laikydami nuspaustą „Windows“ klavišą, paspauskite E – kairėje atsiras atmintinė (1). Atidarykite aplanką su failu (dažnai „Atsisiuntimai“) ir nutempkite failą (2) ant atmintinės.
     image:
       src: media/shared/usb/usb-copy-windows.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su atmintinės ženklu. 2 – dešinėje apibrėžtas failas, nuo jo linija iki atmintinės.'
@@ -57,7 +57,7 @@ steps:
     image:
       src: media/shared/usb/usb-copy-mac.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su atmintinės ženklu. 2 – dešinėje apibrėžtas failas, nuo jo linija iki atmintinės.'
-    tip: Atmintinė netelpa? Kištukai būna platūs (USB-A) ar maži ovalūs (USB-C) – gali reikėti perėjimo. Sunku tempti? Dviem pirštais spustelėkite failą, „Copy“. Atidarykite atmintinę, dviem pirštais spustelėkite tuščią vietą, „Paste Item“.
+    tip: Atmintinė netelpa? Kištukai būna platūs (USB-A) ar maži ovalūs (USB-C) – gali reikėti perėjimo. Sunku tempti? Dviem pirštais spustelėkite failą ir pasirinkite „Copy“. Atidarykite atmintinę, taip pat spustelėkite tuščią vietą ir pasirinkite „Paste Item“.
   - title: Nutempkite failą
     kind: do
     only: [chromebook]
@@ -66,7 +66,7 @@ steps:
     image:
       src: media/shared/usb/usb-copy-chromebook.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su atmintinės ženklu. 2 – dešinėje apibrėžtas failas, nuo jo linija iki atmintinės.'
-    tip: Atmintinė netelpa? Kištukai būna platūs (USB-A) ar maži ovalūs (USB-C) – gali reikėti perėjimo. Sunku tempti? Dešiniuoju pelės mygtuku ar dviem pirštais spustelėkite failą, „Kopijuoti“. Atidarykite atmintinę ir taip pat spustelėkite tuščią vietą, „Įklijuoti“.
+    tip: Atmintinė netelpa? Kištukai būna platūs (USB-A) ar maži ovalūs (USB-C) – gali reikėti perėjimo. Sunku tempti? Dešiniuoju pelės mygtuku ar dviem pirštais spustelėkite failą ir pasirinkite „Kopijuoti“. Atidarykite atmintinę, taip pat spustelėkite tuščią vietą ir pasirinkite „Įklijuoti“.
   - title: Išstumkite ir ištraukite
     kind: do
     only: [windows]

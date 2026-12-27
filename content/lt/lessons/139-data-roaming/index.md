@@ -67,12 +67,12 @@ steps:
       - text: Išimti SIM kortelę
         why: Neateis nei skambučiai, nei SMS.
         good: false
-    tip: Kaip namie internetas kainuoja ES šalyse, Norvegijoje, Islandijoje, Lichtenšteine, Moldovoje ir Ukrainoje. Šveicarija ir Didžioji Britanija į šį sąrašą nepatenka. Kitur ir laive kainas sužinosite iš operatoriaus – jums atvykus, jis paprastai atsiunčia SMS.
+    tip: ES šalyse, Norvegijoje, Islandijoje, Lichtenšteine, Moldovoje ir Ukrainoje internetas kainuoja kaip namie. Šveicarija ir Didžioji Britanija į šį sąrašą nepatenka. Kitur ir laive kainas sužinosite iš operatoriaus – jums atvykus, jis paprastai atsiunčia SMS.
   - title: Raskite jungiklį
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir viršuje paspauskite didinamąjį stiklą (1). Parašykite „tarptinkl“ ir paspauskite rastą eilutę (2).
+    text: Atidarykite programėlę **Nustatymai** ir viršuje paspauskite didinamąjį stiklą (1). Parašykite „tarptinkl“ ir paspauskite rastą eilutę (2).
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodį, apibrėžta pirmoji rasta eilutė.'
@@ -83,13 +83,13 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite **Mobilusis ryšys** – eilutę su žaliu antenos ženklu (1). Tada paspauskite **Mobiliojo ryšio duomenų parinktys** (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite **Mobilusis ryšys** – eilutę su žaliu antenos ženklu (1). Tada paspauskite **Mobiliojo ryšio duomenų parinktys** (2).
     image:
       src: media/shared/roaming/roaming-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su žaliu antenos ženklu. 2 – kitame puslapyje apibrėžta antroji eilutė su rodykle dešinėn.'
       marked: [Mobilusis ryšys, Mobiliojo ryšio duomenų parinktys]
       unmarked: {Nustatymai: earlier}
-    tip: Telefone dvi SIM kortelės? Pirmiau paspauskite numerį, kurį naudosite kelionėje. Telefonas anglų kalba? „Cellular“ arba „Mobile Data“. „iPad“ tik su „Wi-Fi“ šio jungiklio neturi – nieko daryti nereikia.
+    tip: Telefone dvi SIM kortelės? Pirmiausia paspauskite numerį, kurį naudosite kelionėje. Telefonas anglų kalba? „Cellular“ arba „Mobile Data“. „iPad“ tik su „Wi-Fi“ šio jungiklio neturi – nieko daryti nereikia.
   - title: Išjunkite jungiklį
     kind: do
     away: true
@@ -97,6 +97,6 @@ steps:
     image:
       src: media/shared/roaming/roaming-switch.svg
       alt: 'Padidinta eilutė su jungikliu. 1 – apibrėžtas žalias įjungtas jungiklis. Rodyklė žemyn į tą pačią eilutę, kurioje jungiklis pilkas, rutuliukas kairėje; šalia – žalia varnelė.'
-    tip: Jungiklis jau pilkas? Tarptinklinis ryšys jau išjungtas – nieko daryti nereikia. Išjungus telefono internetas užsienyje neveiks, o „Wi-Fi“ veiks. Nenorite ir skambučių? Įjunkite lėktuvo režimą.
+    tip: Jungiklis jau pilkas? Tarptinklinis ryšys jau išjungtas – nieko daryti nereikia. Jį išjungus, telefono internetas užsienyje neveiks, o „Wi-Fi“ veiks. Nenorite ir skambučių? Įjunkite lėktuvo režimą.
 ---
 Grįžę ar atvykę ten, kur telefono internetas kainuoja kaip namie, jungiklį vėl įjunkite – kitaip telefono internetas ten neveiks. Lėktuvo režimas išjungia ir skambučius; „Wi-Fi“ jame galima įjungti atskirai.

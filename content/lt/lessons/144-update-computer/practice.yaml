@@ -13,12 +13,12 @@ check:
   - question: Kompiuteris diegia naujinį jau 20 minučių. Ką darote?
     answers:
       - text: Išjungiu – per ilgai užtruko.
-        why: Išjungus diegimo metu kompiuteris gali nebeįsijungti. Palaukite.
-      - text: Laukiu, kompiuteris prijungtas prie kroviklio.
+        why: Išjungus diegimo metu, kompiuteris gali nebeįsijungti. Palaukite.
+      - text: Laukiu, kompiuterį palikęs prijungtą prie kroviklio.
         right: true
         why: Didelis naujinys gali užtrukti ir valandą.
       - text: Uždarau dangtį ir einu miegoti, rytoj pažiūrėsiu.
-        why: Uždarius dangtį diegimas gali sustoti. Palikite atidarytą.
+        why: Uždarius dangtį, diegimas gali sustoti. Palikite atidarytą.
   - question: Nustatymuose parašyta „Jūsų įrenginys atnaujintas“. Ką tai reiškia?
     answers:
       - text: Naujausias naujinys jau įdiegtas.

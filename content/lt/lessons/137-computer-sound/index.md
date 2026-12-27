@@ -49,7 +49,7 @@ steps:
     image:
       src: media/shared/sound/sound-windows.svg
       alt: 'Ekranas. 1 – apačioje dešinėje apibrėžtas garsiakalbio ženklas. 2 – iššokusiame lange apibrėžtas garsumo slankiklis.'
-    tip: Garsiakalbis slankiklio kairėje su kryželiu? Spustelėkite jį – garsas įsijungs.
+    tip: Slankiklio kairėje garsiakalbis su kryželiu? Spustelėkite jį – garsas įsijungs.
   - title: Pagarsinkite
     kind: do
     only: [mac]

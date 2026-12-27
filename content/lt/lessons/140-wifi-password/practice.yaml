@@ -5,7 +5,7 @@ check:
     answers:
       - text: Į lipduką ant modemo.
         right: true
-        why: Taip. Ten prie „Password“ ar „Key“ dažniausiai jis ir yra.
+        why: Taip. Dažniausiai jis ten ir būna – prie „Password“ ar „Key“.
       - text: Į telefono žinutes.
         why: Ten jo paprastai nėra. Pažiūrėkite į modemo lipduką.
       - text: Į interneto sąskaitą paštu.
@@ -14,7 +14,7 @@ check:
     answers:
       - text: Paspaudžiu „Reset“ ant modemo.
         why: Ne. Tai ištrins visus modemo nustatymus.
-      - text: Žiūriu telefone.
+      - text: Pažiūriu prisijungusiame telefone.
         right: true
         why: Taip. Prisijungęs telefonas jį parodys.
       - text: Perku naują modemą.

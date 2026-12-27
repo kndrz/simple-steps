@@ -42,7 +42,7 @@ steps:
     text: |
       Pokalbyje jūs klausiate, DI parašo atsakymą, o visa kita darote patys.
 
-      DI agentas žengia žingsnį toliau. Jūs duodate jam užduotį, ir jis ją atlieka jūsų įrenginyje arba naršyklėje. Jis atidaro puslapius, spaudžia mygtukus ir pildo formas.
+      DI agentas eina toliau. Jūs duodate jam užduotį, ir jis ją atlieka jūsų įrenginyje arba naršyklėje. Jis atidaro puslapius, spaudžia mygtukus ir pildo formas.
 
       Paveikslėlyje: pokalbis (1) ir dirbantis agentas (2).
     image:
@@ -61,7 +61,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-steps.svg
       alt: Kairėje – trumpas prašymas. Rodyklė rodo į žingsnių sąrašą. Du pažymėti varnele, trečias atliekamas, dar du laukia.
-    tip: Kiekvienoje programėlėje agentas vadinasi kitaip, dažnai jo pavadinime yra žodis „agentas“ (agent). Šiandien jis dažniausiai yra mokamo plano dalis ir veikia ne visose šalyse.
+    tip: Kiekvienoje programėlėje agentas vadinasi kitaip, dažnai – su žodžiu „agentas“ (agent). Šiandien jis dažniausiai būna tik mokamame plane ir veikia ne visose šalyse.
   - title: Kam agentas praverčia
     kind: read
     text: |
@@ -98,9 +98,9 @@ steps:
     text: |
       Kol agentas dirba, stebėkite jį.
 
-      Sustabdymo mygtukas dažnai yra apvalus, su kvadratu. Jis būna ten, kur buvo siuntimo mygtukas.
+      Sustabdymo mygtukas dažnai apvalus, su kvadratu. Jis atsiranda ten, kur buvo siuntimo mygtukas.
 
-      Kas nors atrodo keistai? Spauskite kvadratą. Sustabdymas neatšaukia to, ką agentas jau spėjo padaryti, todėl patikrinkite.
+      Kas nors atrodo keistai? Paspauskite kvadratą. Sustabdymas neatšaukia to, ką agentas jau spėjo padaryti, todėl patikrinkite.
     image:
       src: media/shared/ai-basics/agent-stop.svg
       alt: DI programėlė, kurioje agentas atlieka žingsnius iš sąrašo. Jį stebi akis. Apačioje dešinėje apibrėžtas apvalus mygtukas su kvadratu.

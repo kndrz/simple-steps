@@ -27,8 +27,8 @@ uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
   - „Windows“ – paspauskite „Windows“ klavišą ir rašykite.
-  - „Mac“ – laikydami nuspaustą „Cmd“, paspauskite tarpą ir rašykite.
-  - „Chromebook“ – paieškos klavišas kairėje, kur kitur būna „Caps Lock“.
+  - „Mac“ – laikydami nuspaustą Cmd, paspauskite tarpą ir rašykite.
+  - „Chromebook“ – paieškos klavišas kairėje, kur kitur būna Caps Lock.
   - Užtenka vieno žodžio iš pavadinimo. Atsidarys tai, ką pasirinksite sąraše.
 steps:
   - title: Kur dingo sąskaita?
@@ -55,7 +55,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Laikydami nuspaustą „Cmd“, paspauskite tarpą. Ekrano viduryje atsiras paieška – rašykite žodį iš pavadinimo (1). Sąraše spustelėkite tai, ko ieškote (2).
+    text: Laikydami nuspaustą Cmd, paspauskite tarpą. Ekrano viduryje atsiras paieška – rašykite žodį iš pavadinimo (1). Sąraše spustelėkite tai, ko ieškote (2).
     image:
       src: media/shared/search/search-mac.svg
       alt: 'Ekrano viduryje paieškos langas. 1 – apibrėžtas paieškos laukelis su žodžiu. 2 – po juo apibrėžta pirmoji rasta eilutė.'
@@ -64,7 +64,7 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Paspauskite paieškos klavišą kairėje, kur kitur būna „Caps Lock“. Rašykite žodį iš pavadinimo (1). Sąraše spustelėkite tai, ko ieškote (2).
+    text: Paspauskite paieškos klavišą kairėje, kur kitur būna Caps Lock. Rašykite žodį iš pavadinimo (1). Sąraše spustelėkite tai, ko ieškote (2).
     image:
       src: media/shared/search/search-chromebook.svg
       alt: 'Ekrano apačioje kairėje atidarytas langas. 1 – viršuje apibrėžtas paieškos laukelis su žodžiu. 2 – po juo apibrėžta pirmoji rasta eilutė.'
