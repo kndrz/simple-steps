@@ -15,7 +15,7 @@ status: published
 order: 520
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "fe6b89342f0c", practice: "097879ec3e93"}
+translatedFrom: {lang: lt, source: "fe6b89342f0c", practice: "ce9c140517df"}
 unverified: "Shazam's screen is drawn from Apple's help pages, not from a real screen"
 title: What song is this? Let the phone tell you
 summary: A song you like is playing, but you don't know what it's called? The phone will tell you in a few seconds.

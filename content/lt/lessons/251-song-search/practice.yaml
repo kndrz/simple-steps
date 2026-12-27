@@ -18,7 +18,7 @@ check:
         why: Nereikia. Užtenka priartinti telefoną prie garso.
       - text: Prieinu arčiau ir bandau dar kartą.
         right: true
-        why: Kai muzika girdisi aiškiau, telefonas ją atpažįsta lengviau.
+        why: Kai muzika girdėti aiškiau, telefonas ją atpažįsta lengviau.
   - question: Kiek kainuoja sužinoti dainos pavadinimą?
     answers:
       - text: Nieko, tai nemokama.

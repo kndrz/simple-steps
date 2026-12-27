@@ -7,7 +7,7 @@ check:
         why: Atsakymą gauna ir nepažįstami. Nerašykite, kad namai tušti.
       - text: Kada grįšite ir kam skambinti skubiu atveju.
         right: true
-        why: Žmogus žinos, kada sulauks atsakymo ir ką daryti, jei skubu.
+        why: Žmogus žinos, kada sulauks atsakymo ir ką daryti, jei reikalas skubus.
       - text: Nieko, užtenka atsakiklį įjungti.
         why: Tuščias atsakymas nieko nepasako. Parašykite grįžimo datą.
   - question: Grįžote paskutinę dieną, kurią įrašėte. Ar reikia atsakiklį išjungti?

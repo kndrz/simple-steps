@@ -16,7 +16,7 @@ status: published
 order: 521
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "b6e7ce5a9ded", practice: "74c99f0e66da"}
+translatedFrom: {lang: lt, source: "99ac32f879ff", practice: "74c99f0e66da"}
 unverified: "The app's screens are drawn from Google's help pages, not from a real screen"
 title: Your name and phone number under every email
 summary: A client read your email but doesn't have your number? A signature adds it under every email for you.

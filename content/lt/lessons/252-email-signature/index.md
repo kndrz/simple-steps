@@ -33,7 +33,7 @@ short:
 steps:
   - title: Kas tinka parašui?
     kind: read
-    text: Parašas atsiras po kiekvienu laišku, kurį parašysite telefone. Užtenka vienos ar dviejų eilučių.
+    text: Parašas atsiras po kiekvienu laišku, kurį parašysite telefonu. Užtenka vienos ar dviejų eilučių.
     compare:
       - text: Jonas Petraitis, santechnikas, tel. 8 600 00000
         why: Tinka. Žmogus iškart žinos, kas rašo ir kaip paskambinti.
@@ -53,7 +53,7 @@ steps:
       src: media/shared/email/gmail-menu-android.svg
       alt: 'Du „Gmail“ ekranai. Pirmame – laiškų sąrašas, 1 – viršuje kairėje apibrėžtas meniu ženklas. Antrame – atidarytas meniu, 2 – apačioje apibrėžta eilutė su krumpliaračiu.'
       marked: [Nustatymai]
-    tip: Nustatymų nematote? Meniu nuslinkite žemyn – jie pačiame apačioje.
+    tip: Nustatymų nematote? Meniu nuslinkite žemyn – jie pačioje apačioje.
   - title: Atidarykite nustatymus
     kind: do
     away: true
@@ -63,7 +63,7 @@ steps:
       src: media/shared/email/gmail-menu-iphone.svg
       alt: 'Du „Gmail“ ekranai. Pirmame – laiškų sąrašas, 1 – viršuje kairėje apibrėžtas meniu ženklas. Antrame – atidarytas meniu, 2 – apačioje apibrėžta eilutė su krumpliaračiu.'
       marked: [Nustatymai]
-    tip: Nustatymų nematote? Meniu nuslinkite žemyn – jie pačiame apačioje.
+    tip: Nustatymų nematote? Meniu nuslinkite žemyn – jie pačioje apačioje.
   - title: Parašykite parašą
     kind: do
     away: true
@@ -87,4 +87,4 @@ steps:
 ---
 Norite pamatyti, kaip parašas atrodo? Parašykite laišką sau – jį gausite su parašu apačioje.
 
-Laiškus rašote ir kompiuteriu? Ten parašas nustatomas atskirai: krumpliaratis viršuje dešinėje › „Visų nustatymų peržiūra“ › „Parašas“, tada apačioje „Išsaugoti pakeitimus“.
+Laiškus rašote ir kompiuteriu? Ten parašas nustatomas atskirai: paspauskite krumpliaratį viršuje dešinėje › „Visų nustatymų peržiūra“ › „Parašas“, tada apačioje – „Išsaugoti pakeitimus“.

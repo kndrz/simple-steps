@@ -21,7 +21,7 @@ group: talk
 reviewed: 2026-12-27
 unverified: "Ekranai nupiešti pagal „Google“ pagalbą, ne pagal tikrą lietuvišką ekraną"
 title: Išvykstate? Tegul paštas atsako pats
-summary: Atostogos ar ligoninė? „Gmail“ kiekvienam, kas parašys, mandagiai atsakys, kada grįšite.
+summary: Atostogos ar ligoninė? „Gmail“ kiekvienam, kas parašys, mandagiai praneš, kada grįšite.
 minutes: 4
 recipe: how-to
 level: confident
@@ -66,7 +66,7 @@ steps:
       src: media/shared/email/gmail-menu-android.svg
       alt: 'Du „Gmail“ ekranai. Pirmame – laiškų sąrašas, 1 – viršuje kairėje apibrėžtas meniu ženklas. Antrame – atidarytas meniu, 2 – apačioje apibrėžta eilutė su krumpliaračiu.'
       marked: [Nustatymai]
-    tip: Nustatymų nematote? Meniu nuslinkite žemyn – jie pačiame apačioje.
+    tip: Nustatymų nematote? Meniu nuslinkite žemyn – jie pačioje apačioje.
   - title: Atidarykite nustatymus
     kind: do
     away: true
@@ -76,7 +76,7 @@ steps:
       src: media/shared/email/gmail-menu-iphone.svg
       alt: 'Du „Gmail“ ekranai. Pirmame – laiškų sąrašas, 1 – viršuje kairėje apibrėžtas meniu ženklas. Antrame – atidarytas meniu, 2 – apačioje apibrėžta eilutė su krumpliaračiu.'
       marked: [Nustatymai]
-    tip: Nustatymų nematote? Meniu nuslinkite žemyn – jie pačiame apačioje.
+    tip: Nustatymų nematote? Meniu nuslinkite žemyn – jie pačioje apačioje.
   - title: Įjunkite atsakiklį
     kind: do
     only: [windows, mac, chromebook]

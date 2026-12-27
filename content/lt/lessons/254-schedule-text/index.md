@@ -39,7 +39,7 @@ steps:
       - text: Sveikinimas, kuris išeis lygiai vidurnaktį
         why: Tinka. Jūs miegosite, o sveikinimas atkeliaus pirmas.
         good: true
-      - text: Priminimas klientui, kuris išeis rytoj 8 val.
+      - text: Priminimas, kurį klientas gaus rytoj 8 val.
         why: Tinka. Parašote vakare ir nepamirštate, o klientas gauna ryte.
         good: true
       - text: Skubi žinia, kurią žmogus turi gauti dabar
@@ -63,7 +63,7 @@ steps:
       src: media/shared/sms/schedule-later-iphone.svg
       alt: 'Du pokalbio ekranai. Pirmame 1 – apačioje kairėje apibrėžtas pliusas. Antrame – sąrašas su apvaliais ženklais, 2 – apibrėžta eilutė su laikrodžiu.'
       marked: [Siųsti vėliau]
-    tip: „Siųsti vėliau“ nėra? Taip suplanuoti galima tik žinutę kitam „Apple“ įrenginiui – tokių žinučių burbulai mėlyni.
+    tip: Eilutės „Siųsti vėliau“ nėra? Taip suplanuoti galima tik žinutę kitam „Apple“ įrenginiui – tokių žinučių burbulai mėlyni.
   - title: Išsiųskite
     kind: do
     away: true
@@ -72,7 +72,7 @@ steps:
     image:
       src: media/shared/sms/schedule-send-android.svg
       alt: 'Du pokalbio ekranai. Pirmame 1 – virš laukelio apibrėžta eilutė su laikrodžiu, 2 – apibrėžtas siuntimo mygtukas. Antrame – nauja žinutė, 3 – šalia jos apibrėžtas laikrodis.'
-    tip: Norite pakeisti ar ištrinti? Paspauskite laikrodžio ženklą prie žinutės.
+    tip: Norite žinutę pakeisti ar ištrinti? Paspauskite laikrodžio ženklą prie jos.
   - title: Pasirinkite laiką ir išsiųskite
     kind: do
     away: true
@@ -80,9 +80,9 @@ steps:
     text: Paspauskite laiką virš laukelio (1) ir pasirinkite dieną bei valandą. Parašykite žinutę ir paspauskite rodyklę. Žinutė su brūkšniniu kraštu (2) išeis tuo laiku.
     image:
       src: media/shared/sms/schedule-send-iphone.svg
-      alt: 'Du pokalbio ekranai. Pirmame 1 – virš laukelio apibrėžta mėlyna eilutė su laikrodžiu. Antrame 2 – apibrėžta nauja žinutė brūkšniniu kraštu.'
-    tip: Persigalvojote? Palaikykite žinutę pirštu ir ją ištrinkite – ji neišeis.
+      alt: 'Du pokalbio ekranai. Pirmame 1 – virš laukelio apibrėžta mėlyna eilutė su laikrodžiu. Antrame 2 – apibrėžta nauja žinutė su brūkšniniu kraštu.'
+    tip: Persigalvojote? Palaikykite pirštą ant žinutės ir ją ištrinkite – ji neišeis.
 ---
-Kol laikas neatėjo, žinutę galite pakeisti ar ištrinti. „Android“ telefone: jei tuo metu nebus ryšio, žinutė išeis, kai jis atsiras.
+Kol laikas neatėjo, žinutę galite pakeisti ar ištrinti. Jei „Android“ telefone tuo metu nebus ryšio, žinutė išeis, kai jis atsiras.
 
 Kaip parašyti ir išsiųsti žinutę, rodo [pamoka apie SMS žinutes](lesson:81-text-message).
