@@ -414,9 +414,7 @@ word next to them is the name.
   key the line is one way, "**Back to this lesson:** …", its number ("4.") in the line itself. The
   words to copy above the keys show three lines on every screen; when there are more, two lines end
   in "…" and **Show all the text** takes the third line of its own (never over a cut word). The Copy
-  key copies them all, and without JavaScript every line shows. A step's detour key ("Can't take a
-  screenshot?") stands right after the words on a phone, before Copy and Open, as the first sentence
-  asks for the skill; on a wide screen it follows them (line 3 stays above Back / Next). On a step for computers only, the
+  key copies them all, and without JavaScript every line shows. On a step for computers only, the
   screenshot box's key is a plain **Or choose a file** and the step's text says Ctrl and V; once the
   picture shows, Next turns amber. The site's line ends with a plain link
   (the Open key's arrow out of a box), "Tab gone? Open Google again", running on after its words
