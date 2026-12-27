@@ -1,0 +1,33 @@
+# Check yourself for lesson 239 (docs/LESSONS.md): every question is a new situation.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You want the AI to suggest dishes using only what you have. Which request do you choose?
+    answers:
+      - text: “What should I eat today?”
+        why: Too little. The AI doesn't know what you have.
+      - text: “What can I cook from eggs, potatoes and cheese?”
+        right: true
+        why: The AI sees what you have and won't suggest buying anything else.
+      - text: “What dish do the best chefs cook?”
+        why: The AI suggests anything, and you may have to go to the shop.
+  - question: The AI suggested a dish with nuts, and you can't eat them. What do you do?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
+    answers:
+      - text: I cook it; the AI knows best.
+        why: The AI doesn't know what you can't eat until you say.
+      - text: I stop asking the AI.
+        why: No need. Just say what you don't eat.
+      - text: 'I write to the AI: “No nuts.”'
+        right: true
+        why: The AI didn't know. Say it, and it suggests something else.
+  - question: The AI wrote that 5 minutes is enough for chicken, but it's still pink inside. What do you do?
+    answers:
+      - text: I keep cooking until the juices run clear.
+        right: true
+        why: Cook meat through, even if the AI gave a shorter time.
+      - text: I eat it, since the AI said so.
+        why: The AI can be wrong. Pink chicken isn't cooked yet.
+      - text: I throw it away and never cook it again.
+        why: No need. Just cook it longer.
