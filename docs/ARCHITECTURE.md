@@ -86,7 +86,7 @@ site.config.yaml  the one file a fork edits first
 | `scripts/` | Command-line tools: [the list](#command-line-tools-scripts) | developers |
 | `capture/` | Makes lesson pictures and clips from the real pages ([CAPTURE.md](CAPTURE.md)) | authors |
 | `server/`, `deploy/` | The optional progress backend: PocketBase hooks and migrations, its image, and the Docker Compose file + `.env.example` to run it ([FORKING.md](FORKING.md#optional-turn-on-saving-progress)) | operators who turn saving on |
-| `tests/unit/`, `tests/e2e/`, `tests/config/` | Vitest; Playwright + axe on the built site; the configs of both | developers |
+| `tests/unit/`, `tests/e2e/`, `tests/config/` | Vitest; Playwright + axe on the built site; the configs of both, and the browser tests' measured times (`browser-times.json`) | developers |
 | `tests/e2e-devices/`, `tests/fixtures/devices/`, `tests/fixtures/practice/` | Browser tests for steps per device and for the "Try it" screens no real lesson uses yet, on test lessons that only a scratch copy gets (`npm run devices-e2e`) | developers |
 | `tests/e2e-sync/` | Browser tests with the backend on (`npm run sync-e2e`) | developers |
 | `.github/` | CI (gate → deploy), Dependabot, issue and PR templates, [CONTRIBUTING](../.github/CONTRIBUTING.md), code of conduct, security policy | maintainers |
@@ -131,7 +131,8 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `in-container.sh` | `npm run gate:container` | Runs a command in the pinned image (the reference gate) |
 | `container-link-deps.sh` | (the image's entrypoint) | Links the image's dependencies into the mounted checkout |
 | `gate.sh` | `scripts/gate.sh` | The gate on the bare machine, from a clean `npm ci` |
-| `gate-scope.sh` | CI only (the scope job of `ci.yml`) | Which lessons a run walks page by page: a pull request of lessons' own files walks only theirs, in two browser jobs (`GATE_LESSONS`, `tests/e2e/helpers.ts` › `inScope`); anything else walks every lesson |
+| `gate-scope.sh` | CI only (the scope job of `ci.yml`) | Which lessons a run walks page by page: a pull request of lessons' own files walks only theirs, in four browser jobs (`GATE_LESSONS`, `tests/e2e/helpers.ts` › `inScope`); anything else walks every lesson, in eight |
+| `browser-part.ts` | `npm run a11y:part -- <part> <of>` (each browser job of `ci.yml`) | One part of the browser tests, cut by time: each test weighs what it took when last measured (`tests/config/browser-times.json`; `-- --times <report.json>` measures again), and the parts get about the same seconds; runs the part with Playwright's `--test-list` |
 | `lib/` | (imported) | Shared helpers: lesson files and git, config, emails, media budget, doc links, dist scans, free ports, `--help` of every tool (`cli.ts`), the command blocks of FORKING.md (`fork-steps.mjs`) |
 | `data/` | (read by `setup`) | The data protection authorities of the EU and EEA |
 | `templates/` | (read by `new-lesson`) | The lesson in the pattern (lesson 12's shape), its extra step and its Test (`practice.yaml`) |

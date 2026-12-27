@@ -3,7 +3,7 @@
 # Which lessons a Gate run walks page by page (.github/workflows/ci.yml, the scope job).
 #
 # A pull request that changes nothing but lessons' own files walks only those lessons' pages in the per-page
-# browser checks (tests/e2e/helpers.ts › inScope), in two browser jobs instead of eight (ten lessons at most; more walk every lesson). Lessons' own files: their folders
+# browser checks (tests/e2e/helpers.ts › inScope), in four browser jobs instead of eight (ten lessons at most; more walk every lesson). Lessons' own files: their folders
 # (content/<lang>/lessons/<id>/), the pictures they name (public/media/, public/third-party/, with their .license),
 # and the notes beside them (changes/, docs/, CHANGELOG.md, README.md). Any other file (capture/ too: its marks and
 # numbers feed every lesson's screenshots), or a run that is not a pull request (main, by hand), walks every lesson
@@ -15,12 +15,12 @@
 #
 # Reads the list of changed files with git (HEAD is the pull request's merge commit, HEAD^1 is main); runs no
 # project code. Writes `lessons` (comma-separated ids; empty: every lesson; `none`: no lesson's pages) and
-# `matrix` (the browser jobs) to $GITHUB_OUTPUT, or prints them.
+# `matrix` (the browser jobs: part n of N, each about the same time, scripts/browser-part.ts) to $GITHUB_OUTPUT, or prints them.
 set -euo pipefail
 
 out="${GITHUB_OUTPUT:-/dev/stdout}"
-full='[{"tests":"refit","part":1,"of":1},{"tests":"pages","part":1,"of":3},{"tests":"pages","part":2,"of":3},{"tests":"pages","part":3,"of":3},{"tests":"others","part":1,"of":4},{"tests":"others","part":2,"of":4},{"tests":"others","part":3,"of":4},{"tests":"others","part":4,"of":4}]'
-one='[{"tests":"all","part":1,"of":2},{"tests":"all","part":2,"of":2}]'
+full='[{"part":1,"of":8},{"part":2,"of":8},{"part":3,"of":8},{"part":4,"of":8},{"part":5,"of":8},{"part":6,"of":8},{"part":7,"of":8},{"part":8,"of":8}]'
+one='[{"part":1,"of":4},{"part":2,"of":4},{"part":3,"of":4},{"part":4,"of":4}]'
 
 whole() {
   echo "Every lesson: $1" >&2
@@ -64,8 +64,8 @@ for id in "${!ids[@]}"; do
   done < <(grep -rlE -- "^[^#]*\b$id\b" content/*/lessons/ 2>/dev/null || true) # not in a # comment: shown nowhere
 done
 
-# Two jobs walk a few lessons well inside the cap; 35 lessons in scope (PR 406) ran past it. More than ten: every job.
-[ "${#ids[@]}" -le 10 ] || whole "${#ids[@]} lessons in scope, more than two jobs walk inside the cap"
+# Each lesson in scope adds its own pages to the jobs; 35 lessons in scope (PR 406) ran past the cap. More than ten: every job.
+[ "${#ids[@]}" -le 10 ] || whole "${#ids[@]} lessons in scope, more than ten"
 
 list=""
 for id in "${!ids[@]}"; do

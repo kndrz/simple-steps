@@ -845,7 +845,7 @@ test('home on every phone and in every language: the title and the main key ("St
   expect(misses).toEqual([]);
 });
 
-test('home: the featured lesson (site.config.yaml › featured:) is a short link on the first screen of a phone (375x667), in every language', async ({
+test('home: the featured lesson (featured: in site.config.yaml) is a short link on the first screen of a phone (375x667), in every language', async ({
   page,
 }, info) => {
   test.skip(info.project.name !== 'phone', 'phone size');

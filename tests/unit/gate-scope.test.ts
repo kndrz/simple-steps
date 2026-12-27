@@ -46,11 +46,11 @@ function scope(files: Record<string, string>, event = 'pull_request'): Record<st
 const sorted = (list: string) => list.split(',').sort().join(',');
 
 describe('gate-scope.sh', () => {
-  it("a pull request of lessons' own files walks those lessons, in two jobs", () => {
+  it("a pull request of lessons' own files walks those lessons, in four jobs", () => {
     const out = scope({ 'content/lt/lessons/02-other/index.md': 'new\n', 'changes/x.md': 'x\n' });
     // 03-detour names 02-other (a detour): its pages are walked too.
     expect(sorted(out.lessons ?? '')).toBe('02-other,03-detour');
-    expect(JSON.parse(out.matrix ?? '').map((j: { tests: string }) => j.tests)).toEqual(['all', 'all']);
+    expect(JSON.parse(out.matrix ?? '')).toEqual([1, 2, 3, 4].map((part) => ({ part, of: 4 })));
   });
 
   it('a changed picture walks the lessons that name it, in any language', () => {

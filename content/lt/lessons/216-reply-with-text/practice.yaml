@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 216 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. 2 klausimo atsakymai – tikri paruošti atsakymai
+# („Android“: „Paskambinsiu vėliau.“, „Netrukus perskambinsiu.“; „iPhone“: „Aš pakeliui.“): imkite jų žodžius savo kalba.
+check:
+  - question: Esate pas gydytoją, kai suskamba telefonas. Skambina klientas, kuris laukia jūsų atsakymo. Ką darote?
+    image:
+      src: media/shared/callreply/reply-ring.svg
+      alt: 'Skambančio telefono ekranas: žmogaus ženklas, apvalus mygtukas su burbulu, raudonas ir žalias rageliai.'
+    answers:
+      - text: Atsakau žinute iš skambučio ekrano.
+        right: true
+        why: Telefonas nutils, o klientas žinos, kad perskambinsite.
+      - text: Atsiliepiu ir pašnibždomis paaiškinu.
+        why: Gydytojo kabinete tai nepatogu. Žinute pasakysite tą patį, o kalbėti nereikės.
+      - text: Leidžiu skambėti, kol nutils.
+        why: Klientas liks nežinioje ir gal skambins dar kartą. Žinutė užtruks kelias sekundes.
+  - question: Dirbate po kriaukle ir laisvi būsite tik vakare. Skambina draugas. Kurį paruoštą atsakymą renkatės?
+    answers:
+      - text: „Paskambinsiu vėliau.“
+        right: true
+        why: Tai tiesa – perskambinsite ne tuoj pat, o vakare.
+      - text: „Netrukus perskambinsiu.“
+        why: Draugas lauks skambučio po kelių minučių, o perskambinsite tik vakare.
+      - text: „Aš pakeliui.“
+        why: Draugas pagalvos, kad pas jį važiuojate. Rinkitės atsakymą, kuris tinka.
+  - question: Susirinkime atsakėte žinute „Paskambinsiu vėliau“. Susirinkimas baigėsi. Ką darote?
+    answers:
+      - text: Perskambinu iš skambučių sąrašo.
+        right: true
+        why: Pažadėjote paskambinti. Dabar pats laikas.
+      - text: Laukiu, kol vėl paskambins.
+        why: Perskambinti pažadėjote jūs – dabar jūsų eilė.
+      - text: Nusiunčiu tą pačią žinutę dar kartą.
+        why: Ji jau nuėjo. Dabar geriau perskambinti.

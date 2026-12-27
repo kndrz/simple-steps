@@ -18,6 +18,9 @@ const base = containerfile.match(/^FROM mcr\.microsoft\.com\/playwright:v(\S+)-n
 
 type Step = { uses?: string; run?: string; env?: Record<string, string> };
 const steps = (file: string, job: string): Step[] => parse(read(file)).jobs[job].steps;
+/** Browser jobs in scripts/gate-scope.sh: `full` (every lesson) or `one` (a pull request of lessons' own files). */
+const matrix = (name: string): { part: number; of: number }[] =>
+  JSON.parse(read('scripts/gate-scope.sh').match(new RegExp(`^${name}='(.*)'$`, 'm'))?.[1] ?? 'null');
 
 describe('dev/CI image', () => {
   it('base is the Playwright image of the pinned @playwright/test, pinned by digest', () => {
@@ -63,67 +66,58 @@ describe('dev/CI image', () => {
     expect(ci.jobs.rest.steps.some((s: Step) => s.run === 'scripts/in-container.sh npm run gate:rest')).toBe(true);
     // Every part of the browser tests has a job, and the check a pull request needs waits for all jobs.
     const { browser, gate } = ci.jobs;
-    // refit.spec.ts and the checks of every page (tag @every-page) have jobs of their own, the others leave
-    // out exactly those: no test falls between. Each group's jobs are parts 1 to n of n. The jobs come from
-    // the scope job (scripts/gate-scope.sh): those four for every lesson, all tests in two parts for a
-    // pull request of lessons' own files.
+    // The jobs come from the scope job (scripts/gate-scope.sh): one matrix for every lesson, one for a pull request
+    // of lessons' own files. Each job is part n of N (1 to N), cut by time (scripts/browser-part.ts): every job lists
+    // the same tests and cuts them the same way, so no test falls between parts or runs in two.
     expect(browser.strategy.matrix.include).toBe('${{ fromJSON(needs.scope.outputs.matrix) }}');
-    const scope = read('scripts/gate-scope.sh');
-    const matrix = (name: string) => JSON.parse(scope.match(new RegExp(`^${name}='(.*)'$`, 'm'))?.[1] ?? 'null');
-    const jobs: { tests: string; part: number; of: number }[] = matrix('full');
-    expect(matrix('one')).toEqual([
-      { tests: 'all', part: 1, of: 2 },
-      { tests: 'all', part: 2, of: 2 },
-    ]);
+    for (const name of ['full', 'one']) {
+      const jobs = matrix(name);
+      expect(jobs.length, name).toBeGreaterThan(1);
+      expect(
+        jobs.map((j) => j.part),
+        name,
+      ).toEqual(jobs.map((_, i) => i + 1));
+      for (const j of jobs) expect(j.of, name).toBe(jobs.length);
+    }
     expect(ci.jobs.scope.steps.some((s: Step) => s.run === 'scripts/gate-scope.sh')).toBe(true);
     expect(browser.needs).toBe('scope');
     const step = browser.steps.find((s: Step) => s.run?.includes('npm run a11y'));
-    expect(step.run).toBe('scripts/in-container.sh npm run a11y -- "$TESTS" "$WHICH" "--shard=$PART/$OF"');
-    expect(step.env.TESTS).toContain("(matrix.tests == 'others' || matrix.tests == 'all') && '--grep-invert' || '--grep'");
-    expect(step.env.WHICH).toContain(
-      "matrix.tests == 'refit' && 'refit\\.spec' || matrix.tests == 'pages' && '@every-page' || matrix.tests == 'all' && '@no-such-tag' || 'refit\\.spec|@every-page'",
-    );
+    expect(step.run).toBe('scripts/in-container.sh npm run a11y:part -- "$PART" "$OF"');
+    expect(pkg.scripts['a11y:part']).toBe('node scripts/browser-part.ts');
     // The lessons the per-page checks walk reach the tests inside the image.
     expect(step.env.GATE_LESSONS).toBe('${{ needs.scope.outputs.lessons }}');
     expect(read('scripts/in-container.sh')).toContain('-e GATE_LESSONS');
+    expect(step.env.PART).toContain('matrix.part');
     expect(step.env.OF).toContain('matrix.of');
-    expect([...new Set(jobs.map((j) => j.tests))]).toEqual(['refit', 'pages', 'others']);
-    expect(existsSync('tests/e2e/refit.spec.ts')).toBe(true);
-    // The tag of the pages job is the one the phone run leaves out: those checks run once, in the desktop run.
+    // The checks of every page (tag @every-page) run once, in the desktop run.
     expect(read('tests/e2e/a11y.spec.ts')).toContain("{ tag: '@every-page' }");
     expect(read('tests/config/playwright.config.ts')).toContain('grepInvert: /@every-page/');
-    for (const group of ['refit', 'pages', 'others']) {
-      const own = jobs.filter((j) => j.tests === group);
-      expect(
-        own.map((j) => j.part),
-        group,
-      ).toEqual(own.map((_, i) => i + 1));
-      for (const j of own) expect(j.of, group).toBe(own.length);
-    }
     expect(gate.needs).toEqual(['scope', 'rest', 'browser']);
     expect(gate.if).toBe('always()');
     expect(ci.jobs.deploy.needs).toBe('gate');
     expect(build.some((s) => s.run === 'scripts/in-container.sh npm run build')).toBe(true);
   });
 
-  // 2026-12-26: 147 lessons took the one pages job past its 30-minute cap and main went red after a merge whose
-  // pull request had just passed. The per-page checks and the others grow with every lesson, so a pull request that
-  // adds lessons fails here first, before any job hits the cap: add a part to that group in ci.yml.
-  it('each browser part of the per-lesson groups holds few enough lessons to finish well inside the cap', () => {
+  // 2026-12-26: 147 lessons took one browser job past its 30-minute cap and main went red after a merge whose pull
+  // request had just passed. The browser tests grow with every lesson (the tests that walk every lesson, in every run;
+  // the checks of each lesson's pages, in a run of every lesson), so a pull request that adds lessons fails here first,
+  // before any job hits the cap: add a part to that matrix in scripts/gate-scope.sh.
+  it('each browser part holds few enough lessons to finish well inside the cap', () => {
     const ci = parse(read('.github/workflows/ci.yml'));
-    // The matrix of a run that walks every lesson: scripts/gate-scope.sh › full.
-    const full = /^full='(.*)'$/m.exec(read('scripts/gate-scope.sh'))?.[1] ?? '[]';
-    const jobs: { tests: string; of: number }[] = JSON.parse(full);
     const lessons = Math.max(
       ...readdirSync('content', { withFileTypes: true })
         .filter((d) => d.isDirectory() && existsSync(join('content', d.name, 'lessons')))
         .map((d) => readdirSync(join('content', d.name, 'lessons'), { withFileTypes: true }).filter((l) => l.isDirectory()).length),
     );
-    // Measured on main: pages about 0.22 min a lesson, others about 0.33 min a lesson, plus about 2 min setup: about 20 min a part.
-    const perPart = { pages: 90, others: 60 };
-    for (const [group, max] of Object.entries(perPart)) {
-      const parts = jobs.filter((j) => j.tests === group).length;
-      expect(lessons / parts, `${lessons} lessons in ${parts} ${group} parts: add a ${group} part in ci.yml`).toBeLessThanOrEqual(max);
+    // Measured 2026-12-27 on 216 lessons with four workers (tests/config/browser-times.json, CI's jobs): a run of every
+    // lesson takes about 0.7 min of tests a lesson, a lesson's pull request about 0.33 (its tests that walk every lesson).
+    // At 22 min of tests a part (about 25 with setup, 15 under the cap), with some room:
+    const perPart = { full: 30, one: 60 };
+    for (const [name, max] of Object.entries(perPart)) {
+      const parts = matrix(name).length;
+      expect(lessons / parts, `${lessons} lessons in ${parts} parts: add a part to ${name} in scripts/gate-scope.sh`).toBeLessThanOrEqual(
+        max,
+      );
     }
     expect(ci.jobs.browser['timeout-minutes']).toBeGreaterThanOrEqual(30);
   });

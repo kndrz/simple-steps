@@ -1,0 +1,35 @@
+# Check yourself for lesson 215 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+# Sources are in the lesson's index.md comments: insert nothing into the port (Google, Apple), moisture harms the
+# port (Apple's and Google's cleaning advice), a swollen battery: stop using the phone (Apple's safety page).
+check:
+  - question: Yesterday your phone charged as usual; this morning it won't charge at all. What do you do first?
+    answers:
+      - text: Take it straight to a repair shop.
+        why: Too soon. Check the socket, the cable and the port first; you may not need the trip.
+      - text: Try another socket, then another cable.
+        right: true
+        why: The cheapest things first. Often the socket or the cable is to blame, not the phone.
+      - text: Buy a new phone; this one is old anyway.
+        why: A new cable or a clean port may be all it takes. Check the simple things first.
+  - question: You shine a light into the charging port and see this. What do you do?
+    image:
+      src: media/shared/charging/lint.svg
+      alt: 'A phone and its bottom edge up close: the charging port is full of grey lint.'
+    answers:
+      - text: Dig the lint out with a needle or a toothpick.
+        why: The makers say to put nothing into the port. Lint won't come out? A repair shop can clean it.
+      - text: Rinse the port under running water.
+        why: Moisture harms the port, and a wet phone has to dry before you charge it.
+      - text: Hold the port down and knock the phone against your hand.
+        right: true
+        why: That is what the makers advise. The lint falls out and the port stays unharmed.
+  - question: Your phone got very hot while charging, and its back has bulged. What do you do?
+    answers:
+      - text: Unplug the charger and take the phone to a repair shop.
+        right: true
+        why: A swollen battery is a job for a repair person. Until then, don't charge the phone.
+      - text: Keep charging until it's full.
+        why: Don't charge a swollen or very hot phone. Unplug the charger and take the phone to a repair shop.
+      - text: Put the phone in the fridge to cool it down.
+        why: A fridge won't fix a swollen battery. Unplug the charger and take the phone to a repair shop.
