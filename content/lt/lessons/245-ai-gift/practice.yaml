@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 245 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. DI žodžiai čia sugalvoti.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Norite, kad DI pasiūlytų dovaną kaimynei. Kurį prašymą rinktis?
+    answers:
+      - text: „Ką padovanoti?“
+        why: Per mažai. DI nežino, kam dovana ir kiek galite išleisti.
+      - text: „Dovana kaimynei, kuri augina gėles. Iki 15 eurų.“
+        right: true
+        why: DI žinos, kuo kaimynė domisi ir kiek galite išleisti.
+      - text: „Kokia dovana brangiausia pasaulyje?“
+        why: Toks atsakymas nepadės išsirinkti dovanos kaimynei.
+  - question: DI pasiūlė dovaną už 60 eurų, o galite išleisti tik 20. Ką darote?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.'
+    answers:
+      - text: Perku – DI žino geriau.
+        why: DI nežino, kiek galite išleisti, kol nepasakote.
+      - text: 'Parašau DI: „Iki 20 eurų.“'
+        right: true
+        why: DI pasiūlys pigesnių idėjų.
+      - text: Daugiau DI nebeklausiu.
+        why: Nereikia. Užtenka pasakyti kainą.
+  - question: DI parašė, kad žaislas kainuoja 10 eurų. Ką darote prieš eidami pirkti?
+    answers:
+      - text: Nieko – DI kainas žino.
+        why: DI gali suklysti ir nežinoti, kiek prekė kainuoja dabar.
+      - text: Kainą patikrinu parduotuvėje.
+        right: true
+        why: Taip sužinosite tikrą kainą.
+      - text: Imu tris kartus daugiau pinigų.
+        why: Nebūtina. Užtenka kainą patikrinti.
