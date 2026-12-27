@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 303 (docs/LESSONS.md): each question gives a new example.
+# Translated from the Lithuanian; keep the order of the answers and right:.
+check:
+  - question: A page “gives away” a phone if you pay a small delivery fee. What do you do?
+    answers:
+      - text: Pay; the phone is worth more.
+        why: The scammers want your card details, not the fee.
+      - text: Don't pay; a real prize costs nothing.
+        right: true
+        why: Right. A fee for a prize is a sign of scammers.
+      - text: Pay, but with another card.
+        why: Scammers will use any card's details.
+  - question: How do you check if the shop really gives away vouchers?
+    answers:
+      - text: Press the link in the post.
+        why: It may lead to a fake page. Find the website yourself.
+      - text: Look at how many people shared the post.
+        why: People who were fooled share it too. It proves nothing.
+      - text: Find the shop's website with a search.
+        right: true
+        why: Right. A real giveaway will be announced there too.
+  - question: You've already entered your card details in the form. What do you do first?
+    answers:
+      - text: Call the bank and ask them to block the card.
+        right: true
+        why: Right. The sooner you call, the less the scammers can take.
+      - text: Wait; maybe nothing will happen.
+        why: Scammers can take money within minutes. Call your bank.
+      - text: Write to the page and ask it to delete my details.
+        why: Scammers won't delete anything. Call your bank.
