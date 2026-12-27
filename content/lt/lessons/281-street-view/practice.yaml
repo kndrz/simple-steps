@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 281 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Žemėlapio kortelėje yra keli mygtukai ir nuotraukos. Kurią paspausti, kad pamatytumėte gatvę?
+  - question: Žemėlapio kortelėje yra keli mygtukai ir nuotraukos. Ką paspausti, kad pamatytumėte gatvę?
     answers:
       - text: Mygtuką su rageliu.
         why: Juo paskambintumėte į tą vietą.
@@ -9,7 +9,7 @@ check:
         right: true
         why: Teisingai. Ji atidaro gatvės vaizdą.
       - text: Mėlyną mygtuką su rodykle.
-        why: Juo gautumėte kelią iki ten.
+        why: Jis parodytų kelią iki tos vietos.
   - question: Gatvės nuotraukose matote parduotuvę, kurios jau seniai nebėra. Kodėl?
     answers:
       - text: Nuotraukos darytos prieš kelerius metus.

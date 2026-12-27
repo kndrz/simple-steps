@@ -13,7 +13,7 @@ check:
   - question: Ko nerašyti DI, kai prašote atsakymo į atsiliepimą?
     answers:
       - text: Ką klientas parašė ir kas nutiko.
-        why: Tai DI kaip tik reikia, kad atsakymas tiktų.
+        why: To DI kaip tik reikia, kad atsakymas tiktų.
       - text: Kliento vardo ir telefono numerio.
         right: true
         why: Teisingai. Jų DI nereikia, o atsakyme jie būtų viešai matomi.

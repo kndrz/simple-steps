@@ -4,12 +4,12 @@ check:
   - question: DI pataria pomidorus į lauką sodinti kitą savaitę, o prognozė tai savaitei žada šalnas. Ką darote?
     answers:
       - text: Sodinu – DI žino geriau.
-        why: DI nemato šių metų orų. Šalna pomidorus sušaldys.
+        why: DI nemato šių metų orų. Šalna pomidorus nušaldys.
       - text: Palaukiu, kol šalnos baigsis.
         right: true
-        why: Teisingai. Prognozė apie šiuos metus žino daugiau nei DI.
+        why: Teisingai. Prognozė apie šiuos metus pasako daugiau nei DI.
       - text: Sodinu dabar – vėliau bus per vėlu.
-        why: Savaitė nieko nepakeis, o šalna pomidorus sušaldys.
+        why: Savaitė nieko nepakeis, o šalna pomidorus nušaldys.
   - question: Kodėl prašyme verta parašyti, ar turite šiltnamį?
     answers:
       - text: Kitaip DI visai neatsakys.
@@ -25,6 +25,6 @@ check:
         right: true
         why: Teisingai. Pakelyje parašytas laikas tinka būtent tai veislei.
       - text: DI.
-        why: DI kalba bendrai, o pakelis – apie jūsų veislę.
+        why: DI kalba bendrai, o pakelyje rašoma apie jūsų veislę.
       - text: Tuo, kas skamba geriau.
-        why: Geriau pakeliu – jis žino veislę.
+        why: Geriau pakeliu – jame parašyta apie jūsų veislę.

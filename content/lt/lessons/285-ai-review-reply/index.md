@@ -91,7 +91,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Po prašymu įklijuokite atsiliepimą ir parašykite, kas nutiko iš tikrųjų.
-    there: Ten įklijuokite prašymą, po juo – atsiliepimą ir kas nutiko, tada paspauskite rodyklę.
+    there: Ten įklijuokite prašymą, tada atsiliepimą, parašykite, kas nutiko, ir paspauskite rodyklę.
     prompt: 'Parašyk trumpą, ramų viešą atsakymą į kliento atsiliepimą. Nesiginčyk, padėkok už nuomonę, atsiprašyk, jei yra už ką, ir pasiūlyk susisiekti. Iki 4 sakinių. Atsiliepimas ir kas nutiko:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
@@ -103,7 +103,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Po prašymu įklijuokite atsiliepimą ir parašykite, kas nutiko iš tikrųjų.
-    there: Ten įklijuokite prašymą, po juo – atsiliepimą ir kas nutiko, tada paspauskite Enter.
+    there: Ten įklijuokite prašymą, tada atsiliepimą, parašykite, kas nutiko, ir paspauskite Enter.
     prompt: 'Parašyk trumpą, ramų viešą atsakymą į kliento atsiliepimą. Nesiginčyk, padėkok už nuomonę, atsiprašyk, jei yra už ką, ir pasiūlyk susisiekti. Iki 4 sakinių. Atsiliepimas ir kas nutiko:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg

@@ -30,7 +30,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: trys daržovės'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Kiekvienam mėnesiui – ką daryti namie ir ką lauke.
+    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Prie kiekvieno mėnesio parašyta, ką daryti namie ir ką lauke.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -108,6 +108,6 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
     tip: Kalendorių galite atsispausdinti ir pasikabinti prie durų.
 ---
-DI nežino, kokie orai bus šiais metais. Prieš sodindami lauke pažiūrėkite orų prognozę – ar nežada šalnų, kaip rodo pamoka [„Sužinokite rytojaus orus“](lesson:86-weather).
+DI nežino, kokie orai bus šiais metais. Prieš sodindami lauke pažiūrėkite orų prognozę: ar nežadama šalnų. Kaip tai padaryti, rodo pamoka [„Sužinokite rytojaus orus“](lesson:86-weather).
 
 Sėklų pakelyje parašytas laikas tinka būtent tai veislei, todėl jis svarbesnis už DI patarimą.

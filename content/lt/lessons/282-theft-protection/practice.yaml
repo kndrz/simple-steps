@@ -10,11 +10,11 @@ check:
         why: Ne. Apsauga telefoną užrakina, o ne pypsi.
       - text: Telefonas iškart viską ištrins.
         why: Ne. Jis tik užsirakina, o duomenys lieka.
-  - question: Vagis nužiūrėjo jūsų kodą ir pavogė „iPhone“. Ko jis negalės padaryti be jūsų veido, kai telefonas toli nuo namų?
+  - question: Vagis nužiūrėjo jūsų kodą ir pavogė „iPhone“ telefoną. Ko jis negalės padaryti be jūsų veido, kai telefonas toli nuo namų?
     answers:
-      - text: Paskambinti į kitą numerį.
+      - text: Paskambinti kitu numeriu.
         why: Skambinti jis galės. Apsauga saugo slaptažodžius ir paskyrą.
-      - text: Atidaryti išsaugotų slaptažodžių.
+      - text: Atidaryti išsaugotus slaptažodžius.
         right: true
         why: Teisingai. Be jūsų veido ar piršto jų niekas nepamatys.
       - text: Pažiūrėti, kiek dabar valandų.
@@ -27,4 +27,4 @@ check:
         why: Ne. Apsauga nemokama, bet ne visi telefonai ją turi.
       - text: Šis telefonas tokios apsaugos neturi.
         right: true
-        why: Teisingai. Taip rašo ir „Google“ pagalba.
+        why: Teisingai. Taip rašoma ir „Google“ pagalboje.

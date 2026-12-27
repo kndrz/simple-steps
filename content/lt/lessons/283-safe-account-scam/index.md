@@ -64,7 +64,7 @@ steps:
     image:
       src: media/shared/safety/call-back.svg
       alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriuo šis numeris renkamas.
-    warning: Jau pervedėte pinigus? Tuoj pat skambinkite bankui – kartais pavedimą dar spėjama sustabdyti. Paskui – policijai 112.
+    warning: Jau pervedėte pinigus? Tuoj pat skambinkite bankui – kartais pavedimą dar spėjama sustabdyti. Paskui skambinkite policijai numeriu 112.
     tip: Numerį surinkite patys – ne tą, kurį padiktavo skambinantysis. Lietuvoje policijai galite pranešti ir svetainėje epolicija.lt.
 country:
   step 3 warning: the police number, 112
@@ -72,4 +72,4 @@ country:
 ---
 Sukčiai gali žinoti jūsų vardą, banką ir net paskutinius mokėjimus – tai dar neįrodo, kad skambina bankas. Jie apsimeta ir mokesčių inspekcijos darbuotojais ar prokurorais, o kartais siunčia kurjerį „paimti grynųjų saugoti“. Prašymas visada tas pats: pinigus perkelti, atiduoti ar ką nors patvirtinti.
 
-Kitas apgaules atpažinti padės pamoka [„Sukčiai: kaip juos atpažinti“](lesson:04-scams).
+Kitos apgaulės aprašytos pamokoje [„Sukčiai: kaip juos atpažinti“](lesson:04-scams).

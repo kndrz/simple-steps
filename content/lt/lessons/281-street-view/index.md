@@ -57,7 +57,7 @@ steps:
     image:
       src: media/shared/streetview/search-phone.svg
       alt: 'Du telefonai su žemėlapiu. 1 – viršuje apibrėžtas paieškos laukelis. 2 – antrame telefone apačioje apibrėžta vietos kortelė su pavadinimu ir mygtukais.'
-    tip: Adreso nerado? Parašykite ir miestą, pavyzdžiui, „Gedimino pr. 1, Vilnius“.
+    tip: Programėlė adreso nerado? Parašykite ir miestą, pavyzdžiui, „Gedimino pr. 1, Vilnius“.
   - title: Atidarykite gatvės nuotraukas
     kind: do
     only: [android, iphone]
@@ -65,8 +65,8 @@ steps:
     text: Kortelėje paslinkite nuotraukas ir paspauskite tą, ant kurios yra apskritos rodyklės ženklas (1). Atsidarys gatvė tokia, kokią matytumėte stovėdami šalia.
     image:
       src: media/shared/streetview/photo-phone.svg
-      alt: 'Du telefonai. 1 – pirmo telefono kortelėje, tarp nuotraukų, apibrėžta nuotrauka su apskritos rodyklės ženklu. Rodyklė veda į antrą telefoną – jame visas ekranas su gatvės vaizdu: namai ir kelias.'
-    tip: Tokios nuotraukos nėra? Vadinasi, ši gatvė nenufotografuota – pabandykite gretimą.
+      alt: 'Du telefonai. 1 – pirmo telefono kortelėje, tarp nuotraukų, apibrėžta nuotrauka su apskritos rodyklės ženklu. Rodyklė veda į antrą telefoną. Jame per visą ekraną – gatvė: namai ir kelias.'
+    tip: Tokios nuotraukos nėra? Vadinasi, ši gatvė nenufotografuota – pažiūrėkite gretimą.
   - title: Apsidairykite
     kind: do
     only: [android, iphone]
@@ -75,7 +75,7 @@ steps:
     image:
       src: media/shared/streetview/look-phone.svg
       alt: 'Telefonas su gatvės vaizdu. Pirštas braukia į šoną. 1 – ant kelio apibrėžta balta rodyklė į priekį. 2 – viršuje kairėje apibrėžta rodyklė atgal.'
-    tip: Norite pamatyti iš arčiau? Dviem pirštais vaizdą padidinkite.
+    tip: Norite pamatyti iš arčiau? Vaizdą padidinkite dviem pirštais.
   - title: Raskite vietą
     kind: do
     only: [windows, mac, chromebook]
@@ -90,7 +90,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Kairėje, vietos kortelės viršuje, spustelėkite nuotrauką su apskritos rodyklės ženklu (1). Tokios nėra? Nuvilkite žmogiuką iš apačios dešinėje (2) ant mėlynos gatvės.
+    text: Kairėje, vietos kortelės viršuje, spustelėkite nuotrauką su apskritos rodyklės ženklu (1). Tokios nėra? Žmogiuką apačioje dešinėje (2) nuvilkite ant mėlynos gatvės.
     image:
       src: media/shared/streetview/photo-computer.svg
       alt: 'Naršyklės langas su žemėlapiu. 1 – kairėje, vietos kortelės viršuje, apibrėžta nuotrauka su apskritos rodyklės ženklu. 2 – apačioje dešinėje apibrėžtas mažas geltonas žmogiukas.'
@@ -109,4 +109,4 @@ country:
 ---
 Gatvės nuotraukas daro „Google“ automobiliai, todėl jos gali būti kelerių metų senumo – iškabos, tvoros ar fasadai galėjo pasikeisti. Kiemuose ir mažose gatvėse nuotraukų kartais nėra.
 
-Kaip ten nuvykti, rodo pamoka [„Raskite kelią telefonu“](lesson:39-find-way), o ar vieta dirba – [„Pažiūrėkite darbo laiką prieš eidami“](lesson:117-opening-hours).
+Kaip ten nuvykti, rodo pamoka [„Raskite kelią telefonu“](lesson:39-find-way), o ar ten bus atidaryta – [„Pažiūrėkite darbo laiką prieš eidami“](lesson:117-opening-hours).
