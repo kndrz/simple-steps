@@ -1,0 +1,33 @@
+# Check yourself for lesson 224 (docs/LESSONS.md): every question gives a new case. AI's words here are made up.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: AI suggests a castle museum for Monday. The map and the museum's website say it is closed on Mondays. What do you do?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: ChatGPT on a phone, chatgpt.com at the top. On the right, a long answer is enlarged and ringed.
+    answers:
+      - text: I go. AI made the plan for a Monday.
+        why: AI can be wrong. The museum itself knows its opening hours better.
+      - text: I ask AI for another place for Monday.
+        right: true
+        why: AI has plenty of ideas. Check the new place on the map too.
+      - text: I ask AI again if the museum is really open.
+        why: AI can be wrong a second time, even when it sounds sure. Trust the museum's website.
+  - question: AI's plan has lunch at “The Café by the Mill”. The map finds no such café in that town. What do you do?
+    answers:
+      - text: I find another café in that town on the map.
+        right: true
+        why: You can check a café on the map at once, both its hours and the way.
+      - text: I go and look for the café when I get there.
+        why: AI can name a place that doesn't exist. You may end up without lunch.
+      - text: I delete the whole plan, because AI lies.
+        why: One mistake doesn't spoil everything. Change that place and check the others.
+  - question: AI says the drive from the lake to the manor takes 15 minutes. The map shows 50 minutes. What do you do?
+    answers:
+      - text: I keep the plan and just drive faster.
+        why: Rushing is dangerous. Plan less instead.
+      - text: I take the middle, about half an hour.
+        why: AI's number may simply be wrong. Trust the map.
+      - text: I count 50 minutes and drop one stop.
+        right: true
+        why: The map works out the time for a real route. Plan your day by it.

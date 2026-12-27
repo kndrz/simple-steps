@@ -1,0 +1,33 @@
+# Check yourself for lesson 223 (docs/LESSONS.md): every question gives a new case. The notes and AI's words here are made up.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: 'A friend wants to write to ChatGPT: “I am Tom Sample, born on 3 May. My shoulder has hurt since Monday. I take allergy medicine.” What should be left out?'
+    answers:
+      - text: The allergy medicine.
+        why: The doctor needs to know about every medicine, so it belongs in the note.
+      - text: The name and the birth date.
+        right: true
+        why: The note and the questions work without them, and it is better not to give AI your details.
+      - text: That it has hurt since Monday.
+        why: The doctor needs to know when it started. Without it the note is less useful.
+  - question: 'You asked only for questions, but AI added: “Your tablets are probably making you dizzy. Don''t take them for a few days.” What do you do?'
+    answers:
+      - text: I skip the tablets for one day and see how I feel.
+        why: Even one day without them changes your treatment. Talk to the doctor first.
+      - text: I ask AI exactly how many days to stop them for.
+        why: AI can be wrong a second time too. Medicines are for the doctor to decide.
+      - text: I take the tablets as prescribed and ask the doctor.
+        right: true
+        why: AI does not diagnose or prescribe. Add the dizziness to your note for the doctor.
+  - question: You asked for questions about your back, and AI wrote nine. The visit is short. What do you do?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: ChatGPT on a phone, chatgpt.com at the top. On the right, a long answer is enlarged and ringed.
+    answers:
+      - text: I choose three and start with the most important.
+        right: true
+        why: This way you ask what matters most to you, even if time runs out.
+      - text: I read out all nine in the order AI wrote them.
+        why: Time may run out, and the question that matters most to you may be the last.
+      - text: I ask AI to answer all nine questions.
+        why: AI has not examined you and can be wrong. These questions are for the doctor.
