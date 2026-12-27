@@ -21,7 +21,7 @@ check:
         why: Ne, aplankas atsiranda ten, kur ZIP failas.
   - question: Gavote laišką iš nepažįstamo siuntėjo su ZIP „Sąskaita“, kurio nelaukėte. Ką darote?
     answers:
-      - text: Atidarau – gal tikrai esu skolingas.
+      - text: Atidarau – gal tikrai turiu skolą.
         why: Taip dažnai atkeliauja virusai. Neatidarykite.
       - text: Neatidarau ir ištrinu laišką.
         right: true

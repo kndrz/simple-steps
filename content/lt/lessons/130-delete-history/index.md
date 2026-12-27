@@ -35,7 +35,7 @@ platforms: [windows, mac, chromebook, android, iphone]
 short:
   - Kompiuterio ar „Android“ telefono „Chrome“ naršyklėje paspauskite tris taškus, tada **Ištrinti naršymo duomenis**.
   - Pasirinkite laikotarpį, pavyzdžiui, „Pastaroji valanda“, ir paspauskite **Ištrinti duomenis**.
-  - „iPhone“ telefone atidarykite **Nustatymai**, **Programos**, „Safari“, o apačioje – istorijos išvalymą.
+  - „iPhone“ telefone atidarykite **Nustatymai** › **Programos** › „Safari“ ir apačioje paspauskite istorijos išvalymą.
   - Slaptažodžiai, žymės ir atsisiųsti failai lieka.
 steps:
   - title: Dovana – staigmena
@@ -60,7 +60,7 @@ steps:
       src: media/shared/history/history-menu-computer.svg
       alt: 'Naršyklės langas. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su šiukšlinės ženklu.'
       marked: [Ištrinti naršymo duomenis]
-    tip: Greičiau – kartu paspauskite Ctrl, Shift ir Delete („Mac“ – Command, Shift ir Delete). Kita naršyklė? Jos meniu ieškokite žodžio „istorija“. „Mac“ kompiuterio „Safari“ – **[History]**, tada **[Clear History…]**.
+    tip: Greičiau – kartu paspauskite Ctrl, Shift ir Delete („Mac“ – Command, Shift ir Delete). Naudojate kitą naršyklę? Jos meniu ieškokite žodžio „istorija“. „Mac“ kompiuterio „Safari“ – **[History]**, tada **[Clear History…]**.
   - title: Ištrinkite
     kind: do
     only: [windows, mac, chromebook]
@@ -95,7 +95,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite **Programos** (1), tada **Safari** (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite **Programos** (1), tada **Safari** (2).
     image:
       src: media/shared/history/history-iphone-apps.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymuose apibrėžta eilutė su keturių kvadratėlių ženklu. 2 – programų sąraše apibrėžta eilutė su kompaso ženklu.'
@@ -121,4 +121,4 @@ steps:
       marked: [Išvalyti istoriją]
     warning: Kartu ištrinami ir svetainių duomenys. Svetainės jus atjungs, o ši svetainė pamirš jūsų pažangą, jei jos neišsaugojote.
 ---
-Slaptažodžiai, žymės ir atsisiųsti failai lieka. Prisijungę prie „Google“ paskyros, paieškas ji gali saugoti atskirai – jas tvarkysite paskyroje. Kitą kartą, kai nenorite palikti pėdsakų, iškart naršykite [inkognito lange](lesson:89-private-window).
+Slaptažodžiai, žymės ir atsisiųsti failai lieka. Jei esate prisijungę prie „Google“ paskyros, ji gali paieškas saugoti atskirai – jas tvarkysite paskyroje. Kai nenorėsite palikti pėdsakų, iškart naršykite [inkognito lange](lesson:89-private-window).

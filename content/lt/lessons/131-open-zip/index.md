@@ -26,8 +26,8 @@ skills: {open-zip: Išskleisti ZIP failą}
 platforms: [windows, mac, chromebook]
 short:
   - ZIP – keli failai, supakuoti į vieną.
-  - „Windows“ ir „Chromebook“ – dešiniuoju pelės mygtuku spustelėkite ZIP, tada **Išskleisti viską**.
-  - „Mac“ – dukart spustelėkite ZIP. Šalia atsiras aplankas.
+  - „Windows“ ir „Chromebook“ kompiuteryje dešiniuoju pelės mygtuku spustelėkite ZIP, tada **Išskleisti viską**.
+  - „Mac“ kompiuteryje dukart spustelėkite ZIP. Šalia atsiras aplankas.
   - Dirbkite su failais iš to naujo aplanko.
 steps:
   - title: Atsiuntė ZIP su formomis
@@ -46,12 +46,12 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Raskite ZIP failą (1) – geltoną aplanką su užtrauktuku. Spustelėkite jį dešiniuoju pelės mygtuku ir pasirinkite **Išskleisti viską** (2). Lange patvirtinkite apačioje esančiu mygtuku. Naujas aplankas atsidarys pats.
+    text: Raskite ZIP failą (1) – geltoną aplanką su užtrauktuku. Spustelėkite jį dešiniuoju pelės mygtuku ir pasirinkite **Išskleisti viską** (2). Atsidariusiame lange spustelėkite mygtuką apačioje. Naujas aplankas atsidarys pats.
     image:
       src: media/shared/zip/zip-windows.svg
       alt: 'Failų langas. 1 – apibrėžtas geltonas aplankas su užtrauktuku. 2 – iššokusiame meniu apibrėžta antroji eilutė.'
       marked: [Išskleisti viską]
-    tip: Atsisiųstus failus rasite aplanke „Atsisiuntimai“ – 53 pamoka parodo, kaip.
+    tip: Atsisiųstus failus rasite aplanke „Atsisiuntimai“ – kaip, rodo 53 pamoka.
   - title: Išskleiskite ZIP
     kind: do
     only: [mac]
@@ -60,7 +60,7 @@ steps:
     image:
       src: media/shared/zip/zip-mac.svg
       alt: 'Failų langas. 1 – apibrėžtas baltas lapas su užtrauktuku. Rodyklė į dešinę, 2 – apibrėžtas paprastas geltonas aplankas.'
-    tip: Atsisiųstus failus rasite aplanke „Downloads“ – 53 pamoka parodo, kaip.
+    tip: Atsisiųstus failus rasite aplanke „Downloads“ – kaip, rodo 53 pamoka.
   - title: Išskleiskite ZIP
     kind: do
     only: [chromebook]
@@ -70,7 +70,7 @@ steps:
       src: media/shared/zip/zip-chromebook.svg
       alt: 'Failų langas. 1 – apibrėžtas geltonas aplankas su užtrauktuku. 2 – iššokusiame meniu apibrėžta viena eilutė.'
       marked: [Išskleisti viską]
-    tip: Jutiklinėje plokštėje dešinysis spustelėjimas – dviem pirštais.
+    tip: Jutiklinėje plokštėje dešiniuoju mygtuku spustelėsite paspaudę dviem pirštais.
   - title: Atidarykite failą iš naujo aplanko
     kind: do
     away: true

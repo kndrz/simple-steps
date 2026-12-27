@@ -19,7 +19,7 @@ check:
         why: Ne. Įrašai lieka tik išsaugojus.
       - text: PDF failai visada būna tik skaitomi, jų pildyti negalima.
         why: Formas galima pildyti. Tik reikia išsaugoti.
-  - question: Spustelite į tuščią vietą, bet niekas nesirašo. Kodėl?
+  - question: Spustelite tuščią vietą, bet niekas nesirašo. Kodėl?
     answers:
       - text: Tai nuskenuotas lapas, o ne forma.
         right: true

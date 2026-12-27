@@ -28,7 +28,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Dukart spustelėkite PDF – jis atsidarys.
   - Spustelėkite laukelį ir rašykite. Į kitą laukelį pereisite su Tab.
-  - Baigę išsaugokite nauju vardu, su pavarde – tą ir siųsite.
+  - Baigę išsaugokite nauju vardu, pridėję pavardę – šį failą ir siųsite.
   - Atidarykite naująjį failą ir patikrinkite, ar įrašai liko.
 steps:
   - title: Atsiuntė formą PDF
@@ -50,7 +50,7 @@ steps:
     image:
       src: media/shared/pdf/pdf-fill.svg
       alt: 'Atidarytas dokumentas su keturiais melsvais laukeliais. 1 – apibrėžtas pirmasis laukelis su tekstu ir mirksinčiu brūkšneliu.'
-    tip: Atsiųstą PDF rasite aplanke „Atsisiuntimai“ („Mac“ – „Downloads“) – 53 pamoka parodo, kaip. Įdiegta „Adobe Acrobat Reader“? Tada PDF atsidarys joje – pildoma taip pat.
+    tip: Atsiųstą PDF rasite aplanke „Atsisiuntimai“ („Mac“ – „Downloads“) – kaip, rodo 53 pamoka. Įdiegta „Adobe Acrobat Reader“? Tada PDF atsidarys joje – pildykite taip pat.
   - title: Išsaugokite
     kind: do
     only: [windows]
@@ -61,7 +61,7 @@ steps:
       src: media/shared/pdf/pdf-save-windows.svg
       alt: 'Atidarytas dokumentas. Viršuje dešinėje du diskelio ženklai, 1 – apibrėžtas antrasis, su pieštuku.'
       marked: [Įrašyti kaip]
-    tip: Atsidarė „Adobe Acrobat Reader“? Viršuje kairėje spustelėkite „Menu“, tada „Save as“ – ši programa lietuviškai nekalba.
+    tip: Atsidarė „Adobe Acrobat Reader“? Viršuje kairėje spustelėkite „Menu“, tada „Save as“ – lietuviškos šios programos nėra.
   - title: Išsaugokite
     kind: do
     only: [mac]
@@ -72,7 +72,7 @@ steps:
       src: media/shared/pdf/pdf-save-mac.svg
       alt: 'Viršutinė meniu juosta, 1 – apibrėžta antra eilutės dalis. 2 – atsidariusiame meniu apibrėžta viena eilutė.'
       marked: [File, Export as PDF]
-    tip: „Mac“ įrašo ir į senąjį failą – siųskite tą su pavarde.
+    tip: „Mac“ išsaugo įrašus ir senajame faile – siųskite tą, kuris su pavarde.
   - title: Išsaugokite
     kind: do
     only: [chromebook]
@@ -87,10 +87,10 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Aplanke, kur išsaugojote, dukart spustelėkite naują failą su pavarde (1). Įrašai turi būti.
+    text: Aplanke, kur išsaugojote, dukart spustelėkite naują failą su pavarde (1). Jūsų įrašai turi būti vietoje.
     image:
       src: media/shared/pdf/pdf-reopen.svg
       alt: 'Failų langas su dviem dokumentais. 1 – apibrėžtas antrasis, su mėlynomis eilutėmis.'
     tip: Atsidaro tuščias? Tikriausiai atidarėte senąjį failą iš laiško. Ieškokite to su pavarde.
 ---
-Spustelite, o laukelio nėra? Tai nuskenuotas lapas, ne forma. Tada išspausdinkite, užpildykite ranka ir nuskenuokite telefonu. Užpildytą formą išsiųsti padės 51 pamoka.
+Spustelite, o laukelio nėra? Tai nuskenuotas lapas, ne forma. Tada išspausdinkite, užpildykite ranka ir nuskenuokite telefonu. Kaip užpildytą formą išsiųsti, rodo 51 pamoka.
