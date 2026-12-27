@@ -5,7 +5,7 @@ check:
   - question: Striukė atkeliavo prieš penkias dienas ir yra per maža. Užsakymuose grąžinimo mygtuko nėra. Ką darote?
     answers:
       - text: Išsiunčiu striukę atgal ir parduotuvei nieko nerašau.
-        why: Parduotuvė gali nežinoti, kad atsisakote. Pirma praneškite raštu.
+        why: Parduotuvė gali nežinoti, kad atsisakote pirkinio. Pirma praneškite raštu.
       - text: Pasilieku ją. Be mygtuko grąžinti negalima.
         why: Mygtukas – tik patogumas. Parduotuvei galite parašyti laišką.
       - text: Randu grąžinimo taisykles ir parašau parduotuvei.
@@ -30,5 +30,5 @@ check:
       - text: Patvirtinimo laišką ir siuntimo kvitą.
         right: true
         why: Jei pinigai negrįžta, jais įrodysite, kad pranešėte ir išsiuntėte.
-      - text: Tik tuščią prekės dėžutę nuo pirkinio.
+      - text: Tik tuščią pirkinio dėžutę.
         why: Dėžutė nieko neįrodo. Svarbūs laiškas ir kvitas.

@@ -11,8 +11,8 @@ check:
       - text: Atsijungiu ir perduodu tik nuotrauką.
         right: true
         why: Tada televizorius rodys nuotrauką, o ne visą telefoną. Žinutės liks tik jums.
-      - text: Pritildau telefoną, kad žinutės neateitų.
-        why: Pritildytas telefonas tik neskamba. Žinutės vis tiek ateina ir gali pasirodyti ekrane.
+      - text: Nutildau telefoną, kad žinutės neateitų.
+        why: Nutildytas telefonas tik neskamba. Žinutės vis tiek ateina ir gali pasirodyti ekrane.
   - question: Esate pas seserį. Jos išmanusis televizorius įjungtas, bet jūsų telefono sąraše jo nėra. Telefonas naudoja mobilųjį internetą. Nuo ko pradedate?
     answers:
       - text: Prisijungiu prie sesers „Wi-Fi“.
@@ -21,7 +21,7 @@ check:
       - text: Patariu seseriai pirkti naują televizorių.
         why: Dar nežinote, ar šis netinka. Pirmiausia abu įrenginius prijunkite prie to paties „Wi-Fi“.
       - text: Įjungiu telefone „Bluetooth“ ir laukiu.
-        why: Nuotraukos čia keliauja per „Wi-Fi“. „Bluetooth“ to nepakeis.
+        why: Nuotraukos čia keliauja per „Wi-Fi“. „Bluetooth“ jo neatstoja.
   - question: Telefono sąraše – du televizoriai, „TV 55“ ir „TV 43“. Nežinote, kuris jūsų. Ką darote?
     answers:
       - text: Spaudžiu pirmą, juk jis turbūt arčiausiai.

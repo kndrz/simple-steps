@@ -13,7 +13,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "„Google“ dokumentų žodžių „Be pavadinimo dokumentas“, „Failas“, „Atsisiųsti“ ir „PDF dokumentas“ lietuviškai niekas nematė"
 title: Parašykite laišką kompiuteriu ir išsaugokite
-summary: Reikia surinkti prašymą ar laišką, o „Word“ nėra? „Google“ dokumentai nemokami naršyklėje ir išsaugo patys.
+summary: Reikia parašyti prašymą ar laišką, o „Word“ nėra? „Google“ dokumentai naršyklėje nemokami, o tekstą išsaugo patys.
 minutes: 5
 recipe: how-to
 level: everyday
@@ -23,14 +23,14 @@ platforms: [windows, mac, chromebook]
 short:
   - Paspauskite **Atidaryti docs.new** apačioje – naujame skirtuke atsidarys tuščias lapas.
   - Rašykite. Dokumentas išsisaugo pats.
-  - Viršuje kairėje spustelėkite „Be pavadinimo dokumentas“ ir įrašykite vardą.
-  - Reikia failo? „Failas“, „Atsisiųsti“, „PDF dokumentas“.
+  - Viršuje kairėje spustelėkite „Be pavadinimo dokumentas“ ir įrašykite pavadinimą.
+  - Reikia failo? Spustelėkite „Failas“, „Atsisiųsti“, tada „PDF dokumentas“.
 open: https://docs.new
 steps:
   - title: Reikia prašymo raštu
     kind: read
     text: |
-      Seniūnija prašo prašymo raštu. Kompiuteryje „Word“ nėra.
+      Seniūnijai reikia prašymo raštu. Kompiuteryje „Word“ nėra.
     compare:
       - text: Pirkti „Word“ vienam prašymui
         why: Nebūtina. Yra nemokamų programų.
@@ -42,20 +42,20 @@ steps:
     kind: do
     open: https://docs.new
     text: Paspauskite **Atidaryti docs.new** – naujame skirtuke atsidarys tuščias lapas (1).
-    there: Prašo prisijungti? Prisijunkite „Google“ paskyra – ta pačia, kaip „Gmail“. Tada rašykite.
+    there: Prašoma prisijungti? Prisijunkite prie „Google“ paskyros, kaip ir „Gmail“. Tada rašykite.
     image:
       src: media/shared/docs/docs-open.svg
       alt: 'Naršyklė. 1 – apibrėžtas tuščias lapas su mirksinčiu brūkšneliu.'
       marked: [Atidaryti docs.new]
-  - title: Duokite vardą
+  - title: Pavadinkite dokumentą
     kind: do
     away: true
-    text: Viršuje kairėje spustelėkite **Be pavadinimo dokumentas** (1). Įrašykite vardą, pavyzdžiui, „Prašymas seniūnijai“, ir paspauskite „Enter“.
+    text: Viršuje kairėje spustelėkite **Be pavadinimo dokumentas** (1). Įrašykite pavadinimą, pavyzdžiui, „Prašymas seniūnijai“, ir paspauskite Enter.
     image:
       src: media/shared/docs/docs-name.svg
-      alt: 'Dokumentas su keliomis teksto eilutėmis. 1 – viršuje kairėje apibrėžtas dokumento vardas.'
+      alt: 'Dokumentas su keliomis teksto eilutėmis. 1 – viršuje kairėje apibrėžtas dokumento pavadinimas.'
       marked: [Be pavadinimo dokumentas]
-    tip: Išsaugoti nereikia – viskas išsisaugo pats. Dokumentą vėl rasite adresu docs.google.com.
+    tip: Išsaugoti nereikia – viskas išsisaugo savaime. Dokumentą vėl rasite adresu docs.google.com.
   - title: Atsisiųskite PDF
     kind: do
     away: true

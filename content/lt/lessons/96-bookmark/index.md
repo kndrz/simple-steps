@@ -13,7 +13,7 @@ group: internet
 reviewed: 2026-12-26
 unverified: "Žymės lango mygtuko „Atlikta“ niekas nematė tikrame lietuviškame „Chrome“"
 title: Išsaugokite svetainę, kad greitai ją rastumėte
-summary: Gera svetainė, bet kitą kartą jos nerasite? Pažymėkite ją žvaigždute – ją rasite naujame skirtuke.
+summary: Radote gerą svetainę, bet ar rasite ją kitą kartą? Pažymėkite ją žvaigždute – rasite naujame skirtuke.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -22,7 +22,7 @@ skills: {bookmark: Išsaugoti svetainę žyme}
 platforms: [windows, mac, chromebook]
 short:
   - Atidarykite svetainę, kurią norite rasti vėliau.
-  - „Chrome“ žvaigždutė yra adreso eilutės dešinėje. Paspauskite ją, tada **Atlikta**.
+  - „Chrome“ naršyklėje žvaigždutė yra adreso eilutės dešinėje. Paspauskite ją, tada **Atlikta**.
   - Kitą kartą atidarykite naują skirtuką ir paspauskite svetainę žymių juostoje.
   - Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite D.
 steps:
@@ -41,10 +41,10 @@ steps:
   - title: Atidarykite žymę
     kind: do
     away: browser
-    text: Paspauskite pliusą ir atidarykite naują skirtuką. Žymė bus žymių juostoje po adreso eilute (1). Paspauskite ją – svetainė atsidarys.
+    text: Paspauskite pliusą – atsidarys naujas skirtukas. Žymė bus žymių juostoje po adreso eilute (1). Paspauskite ją – svetainė atsidarys.
     image:
       src: media/shared/bookmark/bookmark-bar.svg
       alt: 'Naršyklės langas. Po adreso eilute – žymių juosta. 1 – apibrėžta pirmoji žymė.'
-    tip: Norite juostą matyti visada? Paspauskite tris taškus viršuje dešinėje, „Žymės ir sąrašai“, tada „Rodyti žymių juostą“.
+    tip: Norite juostą matyti visada? Viršuje dešinėje paspauskite tris taškus, tada „Žymės ir sąrašai“ ir „Rodyti žymių juostą“.
 ---
 Žymės nebereikia? Atidarykite svetainę ir dar kartą paspauskite mėlyną žvaigždutę – lange bus mygtukas „Pašalinti“.

@@ -9,22 +9,22 @@ check:
       - text: Visą kelią iki aplanko, kuriame ji gali būti.
         why: Nereikia. Užtenka vieno žodžio iš pavadinimo.
       - text: Nuotraukos datą ir valandą.
-        why: Paieška ieško pagal pavadinimą. Rašykite žodį iš jo.
+        why: Ieškoma pagal pavadinimą. Rašykite žodį iš jo.
   - question: Norite atidaryti skaičiuotuvą, bet jo piktogramos nerandate. Ką darote?
     answers:
-      - text: Ieškau „skaičiuotuvas“ paieškoje.
+      - text: Į paiešką įrašau „skaičiuotuvas“.
         right: true
         why: Paieška randa ir programas.
       - text: Ieškau jo internete ir atsisiunčiu iš naujo.
-        why: Nereikia. Jis jau kompiuteryje – suraskite paieška.
-      - text: Perkraunu kompiuterį.
+        why: Nereikia. Jis jau kompiuteryje – suraskite per paiešką.
+      - text: Paleidžiu kompiuterį iš naujo.
         why: Nepadės. Įrašykite pavadinimą į paiešką.
   - question: Paieška nerado failo „sutartis“. Ką bandote toliau?
     answers:
       - text: Kitą žodį, pvz., įmonės pavadinimą.
         right: true
         why: Gal failas pavadintas kitaip, pavyzdžiui, įmonės vardu.
-      - text: Laikau, kad failas dingo.
+      - text: Nusprendžiu, kad failas dingo.
         why: Per anksti. Pabandykite kitą žodį.
       - text: Rašau tą patį žodį dar kelis kartus.
         why: Rezultatas bus tas pats. Pabandykite kitą žodį.

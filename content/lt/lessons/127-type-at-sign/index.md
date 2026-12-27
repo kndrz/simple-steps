@@ -19,7 +19,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "Lietuviškas išdėstymas patikrintas tik „Linux“ ir „Chromebook“ aprašuose; „Windows“ ir „Mac“ klaviatūros tikrame ekrane niekas nematė"
 title: Parašykite @ kompiuteryje
-summary: Rašote el. pašto adresą, o @ nerandate? Jis – ant klavišo 2, tik reikia laikyti dar vieną ar du klavišus.
+summary: Rašote el. pašto adresą, o @ nerandate? Jis – ant klavišo 2, tik reikia laikyti nuspaudus dar vieną ar du klavišus.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -29,9 +29,9 @@ uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
   - Ženklas @ nupieštas ant klavišo 2, viršuje.
-  - Laikykite „Shift“ ir paspauskite 2.
-  - Vietoj @ atsirado Č? Tai lietuviška klaviatūra – laikykite dar ir dešinįjį „Alt“ („Mac“ – „Option“).
-  - Lietuviškoje klaviatūroje skaičiai ir ženklai virš jų rašomi laikant dešinįjį „Alt“.
+  - Laikydami nuspaustą Shift, paspauskite 2.
+  - Vietoj @ atsirado Č? Tai lietuviška klaviatūra – laikykite nuspaudę dar ir dešinįjį Alt („Mac“ – Option).
+  - Lietuviškoje klaviatūroje skaičiai ir ženklai virš jų rašomi laikant nuspaustą dešinįjį Alt.
 country:
   short 1: where this country's keyboards print @ (on the 2 key in Lithuania)
   short 2: the keys that type @ on this country's keyboards
@@ -42,26 +42,26 @@ steps:
   - title: Kur yra @
     kind: read
     text: |
-      Ant klavišo apačioje – 2, viršuje – @. Viršutinį ženklą rašo „Shift“ (1): laikykite jį ir paspauskite klavišą su @ ir 2 (2).
+      Ant klavišo apačioje – 2, viršuje – @. Viršutinį ženklą parašysite su Shift (1): laikykite jį nuspaudę ir paspauskite klavišą su @ ir 2 (2).
     image:
       src: media/shared/keyboard/at-shift.svg
       alt: 'Klaviatūra. 1 – kairėje apibrėžtas klavišas su rodykle aukštyn. 2 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
   - title: Atsirado Č, o ne @
     kind: read
     text: |
-      Č vietoj @ reiškia, kad kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikykite dešinįjį „Alt“ (1) ir „Shift“ (2), tada paspauskite 2 (3). „Mac“ – vietoj „Alt“ antras klavišas į dešinę nuo tarpo, „Option“.
+      Č vietoj @ reiškia, kad kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikydami nuspaustus dešinįjį Alt (1) ir Shift (2), paspauskite 2 (3). „Mac“ kompiuteryje vietoj Alt – antras klavišas į dešinę nuo tarpo, Option.
     image:
       src: media/shared/keyboard/at-altgr.svg
       alt: 'Klaviatūra. 1 – dešinėje nuo tarpo apibrėžtas klavišas. 2 – kairėje apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
-    tip: Dešinysis „Alt“ kai kur vadinasi „Alt Gr“. Nepavyksta? Perjunkite į anglišką klaviatūrą – „Windows“ klavišas ir tarpas, „Mac“ – „Control“ ir tarpas, „Chromebook“ – „Ctrl“ ir tarpas.
+    tip: Dešinysis Alt kai kur vadinasi Alt Gr. Nepavyksta? Perjunkite klaviatūrą į anglišką – laikydami nuspaustą „Windows“ klavišą („Mac“ – Control, „Chromebook“ – Ctrl), paspauskite tarpą.
   - title: Parašykite savo adresą
     kind: do
     away: true
     text: |
-      Atidarykite „Užrašinę“ („Windows“), „Notes“ („Mac“) arba naują el. laišką („Chromebook“). Parašykite savo el. pašto adresą su @ – „Shift“ (2) ir 2 (3), lietuviškoje klaviatūroje – ir dešinysis „Alt“ (1) („Mac“ – „Option“).
+      Atidarykite programą „Užrašinė“ („Windows“), „Notes“ („Mac“) arba naują el. laišką („Chromebook“). Parašykite savo el. pašto adresą su @: laikykite nuspaudę Shift (2) ir paspauskite 2 (3), lietuviškoje klaviatūroje – dar ir dešinįjį Alt (1) („Mac“ – Option).
     image:
       src: media/shared/keyboard/at-altgr.svg
       alt: 'Klaviatūra. 1 – dešinėje nuo tarpo apibrėžtas klavišas. 2 – kairėje apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
-    tip: Nerandate, kur rašyti? 23 pamoka parodo, kaip atidaryti.
+    tip: Nerandate, kur rašyti? Kaip atidaryti programą, rodo 23 pamoka.
 ---
-Taip pat rašomi ir kiti ženklai virš skaičių: ! virš 1, # virš 3, ? dažnai šalia dešiniojo „Shift“.
+Lygiai taip rašomi ir kiti ženklai virš skaičių: ! – virš 1, # – virš 3. Ženklas ? dažnai būna šalia dešiniojo Shift.

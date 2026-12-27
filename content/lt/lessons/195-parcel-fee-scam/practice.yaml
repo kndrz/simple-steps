@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 195 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: 'Gaunate SMS: „Pristatymas nepavyko, patvirtinkite adresą ir sumokėkite 0,99 €“ su nuoroda. Nieko nelaukiate. Ką darote?'
+  - question: 'Gaunate SMS: „Pristatymas nepavyko, patvirtinkite adresą ir sumokėkite 0,99 €“ su nuoroda. Jokio siuntinio nelaukiate. Ką darote?'
     answers:
       - text: Sumoku – suma juk maža.
         why: Ne. Sukčiai nori kortelės duomenų, ne 99 centų.
@@ -14,16 +14,16 @@ check:
     answers:
       - text: Siuntą patikrinu parduotuvės laiške apie užsakymą.
         right: true
-        why: Teisingai. Ten matysite, kur siunta iš tikrųjų.
+        why: Teisingai. Ten matysite, kur siunta yra iš tikrųjų.
       - text: Paspaudžiu nuorodą, nes batų tikrai laukiu.
         why: Sukčiai rašo visiems iš eilės. Tikrinkite patys.
       - text: Persiunčiu žinutę draugams, kad ir jie sumokėtų.
         why: Ne. Įspėkite juos, kad tai apgaulė.
-  - question: Vakar suvedėte kortelės duomenis „kurjerio“ puslapyje. Ką darote dabar?
+  - question: Vakar įrašėte kortelės duomenis „kurjerio“ puslapyje. Ką darote dabar?
     answers:
       - text: Laukiu, gal nieko neatsitiks.
         why: Ne. Kuo greičiau skambinsite bankui, tuo geriau.
-      - text: Skambinu bankui numeriu nuo kortelės.
+      - text: Skambinu bankui ant kortelės parašytu numeriu.
         right: true
         why: Teisingai. Bankas kortelę užblokuos.
       - text: Rašau „kurjeriui“ ir prašau grąžinti pinigus.

@@ -25,8 +25,8 @@ teaches: [shared-album]
 skills: {shared-album: Sukurti bendrą nuotraukų albumą}
 platforms: [android, iphone]
 short:
-  - „Android“ – „Google“ nuotraukose pažymėkite nuotraukas, paspauskite pliusą ir sukurkite albumą.
-  - „iPhone“ – Nuotraukose raskite bendrus albumus ir paspauskite pliusą.
+  - „Android“ – programėlėje „Google“ nuotraukos pažymėkite nuotraukas, paspauskite pliusą ir sukurkite albumą.
+  - „iPhone“ – programėlėje „Nuotraukos“ raskite bendrus albumus ir paspauskite pliusą.
   - Pakvieskite artimuosius iš kontaktų arba nusiųskite albumo nuorodą.
   - Nuorodą turintis žmogus albumą mato, todėl siųskite ją tik saviems.
 steps:
@@ -34,7 +34,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Google“ nuotraukas. Palaikykite nuspaudę pirmą nuotrauką ir paspauskite kitas (1). Tada viršuje paspauskite pliusą ir albumo eilutę (2).
+    text: Atidarykite programėlę „Google“ nuotraukos. Palaikykite pirštą ant pirmos nuotraukos ir paspauskite kitas (1). Tada viršuje paspauskite pliusą ir albumo eilutę (2).
     image:
       src: media/shared/album/album-a-make.svg
       alt: 'Du telefonai su nuotraukomis. 1 – apibrėžtos trys nuotraukos su mėlynomis varnelėmis. 2 – apačioje iššokusiame sąraše apibrėžta pirmoji eilutė su albumo ženklu.'
@@ -51,7 +51,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite artimuosius (1) – jie gaus kvietimą. Arba paspauskite nuorodos eilutę (2) ir nusiųskite nuorodą žinute.
+    text: Pasirinkite artimuosius (1) – jie gaus kvietimą. Arba paspauskite nuorodos eilutę (2) ir nusiųskite nuorodą žinute.
     image:
       src: media/shared/album/album-a-share.svg
       alt: 'Telefonas su iššokusiu langu. 1 – apibrėžti du apskritimai su žmonėmis. 2 – apibrėžta eilutė su grandinės ženklu.'
@@ -60,11 +60,11 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite Nuotraukas. Apačioje paspauskite albumų ženklą (1). Slinkite iki bendrų albumų ir prie jų paspauskite pliusą (2).
+    text: Atidarykite programėlę „Nuotraukos“. Apačioje paspauskite albumų ženklą (1). Slinkite iki bendrų albumų ir prie jų paspauskite pliusą (2).
     image:
       src: media/shared/album/album-i-make.svg
       alt: 'Du telefonai. 1 – apatinėje juostoje apibrėžtas antrasis ženklas. 2 – kitame ekrane prie eilutės apibrėžtas mėlynas pliusas.'
-    tip: Bendrų albumų nėra? Įjunkite juos – Nustatymai, jūsų vardas, „iCloud“, Nuotraukos, „Bendrinami albumai“.
+    tip: 'Bendrų albumų nėra? Įjunkite juos: atidarykite programėlę „Nustatymai“, paspauskite savo vardą, „iCloud“, „Nuotraukos“ ir įjunkite jungiklį „Bendrinami albumai“.'
   - title: Pavadinkite ir pažymėkite
     kind: do
     only: [iphone]

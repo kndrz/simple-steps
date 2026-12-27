@@ -23,7 +23,7 @@
 # Translating: translate ChatGPT's answers in step 1 as they are, or ask once in your language, signed out.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "3baaddda53ed", practice: "55bc1a4d09f5"}
+translatedFrom: {lang: lt, source: "cc6485a97392", practice: "4b0398f273b0"}
 order: 6
 group: life
 reviewed: 2026-12-24
@@ -74,7 +74,7 @@ steps:
             **Late fees are extra money you have to pay if you pay a debt late.**
 
             For example, if you were 10 days late, the late fees would come to about **0.04**.
-  - title: Show AI your own sheet
+  - title: Show AI your sheet
     kind: do
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -87,7 +87,7 @@ steps:
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
     tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos**.
-  - title: Show AI your own sheet
+  - title: Show AI your sheet
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}

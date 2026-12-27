@@ -564,8 +564,18 @@ function setUp(root: HTMLElement) {
     }
     uncut();
     arrange(current, false);
-    if (current?.do === 'type') typeHere();
-    else if (current) {
+    if (current?.do === 'type') {
+      // Typing after typing: the field keeps the focus, so nothing announces the new task. Its words
+      // go into the status line after the verdict, for a screen reader only (they stand above already).
+      if (document.activeElement === input) {
+        const next = document.createElement('span');
+        next.className = 'visually-hidden';
+        next.lang = data!.lang;
+        next.textContent = ` ${clone(`ask-${key()}`)?.textContent ?? ''}`;
+        feedback!.append(next);
+      }
+      typeHere();
+    } else if (current) {
       ask!.focus({ preventScroll: true });
       bringIntoView(current);
       clearAfterPress();

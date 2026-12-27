@@ -5,12 +5,12 @@ check:
   - question: Padarėte ekrano kopiją telefone. Kur ją rasite?
     answers:
       - text: Niekur, ji dingsta.
-        why: Nedingsta. Telefonas ją išsaugo nuotraukose.
+        why: Nedingsta. Telefonas ją išsaugo tarp nuotraukų.
       - text: Nuotraukose, tarp kitų nuotraukų.
         right: true
         why: Telefonas kopiją išsaugo kaip nuotrauką. Naujausia būna pirma.
       - text: Atsisiuntimų aplanke, tarp failų.
-        why: Ten patenka failai iš interneto. Ekrano kopija laukia nuotraukose.
+        why: Ten patenka failai iš interneto. Ekrano kopija išsaugoma tarp nuotraukų.
   - question: Padarėte ekrano kopiją kompiuteryje. Kaip ją įdėti į pokalbį su DI?
     answers:
       - text: Ieškau jos tarp nuotraukų ir pridedu iš ten.
@@ -25,7 +25,7 @@ check:
       - text: Nusprendžiu, kad mano įrenginys to nemoka.
         why: Moka kiekvienas telefonas ir kompiuteris. Paspauskite dar kartą, visus tuo pačiu metu.
       - text: Išjungiu ir vėl įjungiu įrenginį.
-        why: Nieko nesugedo, perkrauti nereikia. Paspauskite dar kartą, visus tuo pačiu metu.
+        why: Nieko nesugedo, paleisti iš naujo nereikia. Paspauskite dar kartą, visus tuo pačiu metu.
       - text: Paspaudžiu juos dar kartą, visus kartu.
         right: true
         why: Juos reikia paspausti tuo pačiu metu. Dažnai pavyksta iš antro ar trečio karto.

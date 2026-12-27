@@ -15,16 +15,16 @@ check:
       - text: Paspausti rodyklę šalia laukelio.
         right: true
         why: Tik paspaudus rodyklę žinutė išsiunčiama.
-      - text: Palaukti, kol išsiųs pati.
-        why: Pati neišsiųs. Paspauskite rodyklę.
+      - text: Palaukti, kol išsisiųs pati.
+        why: Pati neišsisiųs. Paspauskite rodyklę.
       - text: Išjungti ir įjungti telefoną.
         why: Nereikia. Paspauskite rodyklę šalia laukelio.
-  - question: Nežinomas numeris rašo „Jūsų siuntinys sulaikytas, sumokėkite“ ir duoda nuorodą. Ką darote?
+  - question: Iš nežinomo numerio atėjo žinutė „Jūsų siuntinys sulaikytas, sumokėkite“ su nuoroda. Ką darote?
     answers:
       - text: Paspaudžiu nuorodą ir sumoku.
         why: Tai dažna sukčių žinutė. Nespauskite nuorodos.
       - text: Atsakau, kad nieko nelaukiu.
-        why: Atsakymas parodo, kad numeris tikras. Geriau nieko nedarykite.
+        why: Atsakę parodysite, kad jūsų numeris veikia. Geriau nieko nedarykite.
       - text: Nespaudžiu ir neatsakau.
         right: true
-        why: Siuntinį pasitikrinkite tik per siuntų bendrovės programėlę ar svetainę.
+        why: Siuntinį pasitikrinkite tik siuntų bendrovės programėlėje ar svetainėje.

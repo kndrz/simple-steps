@@ -36,8 +36,8 @@ skills: {battery-use: "Pažiūrėti, kas naudoja akumuliatorių"}
 uses: [free-space]
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atidarykite **Nustatymai**, tada **Akumuliatorius** ir **Akumuliatoriaus energijos vartojimas**.
-  - „iPhone“ telefone atidarykite **Nustatymai**, tada **Akumuliatorius** ir **Rodyti akumuliatoriaus naudojimo duomenis**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, tada paspauskite **Akumuliatorius** ir **Akumuliatoriaus energijos vartojimas**.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, tada paspauskite **Akumuliatorius** ir **Rodyti akumuliatoriaus naudojimo duomenis**.
   - Sąrašo viršuje – programėlė, kuri sunaudojo daugiausia.
   - Ekranas, žemėlapiai ar vaizdo įrašai viršuje – normalu. Programėlės nenaudojate? Pašalinkite ją.
 steps:
@@ -55,22 +55,22 @@ steps:
       - text: Žaidimas, kurio seniai neatidarėte
         why: Keista. Matyt, jis veikia fone – pašalinkite jį.
         good: false
-  - title: Atidarykite akumuliatorių
+  - title: Akumuliatoriaus nustatymai
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite **Akumuliatorius** (1). Tada paspauskite **Akumuliatoriaus energijos vartojimas** (2).
+    text: Programėlėje **Nustatymai** paspauskite **Akumuliatorius** (1). Tada paspauskite **Akumuliatoriaus energijos vartojimas** (2).
     image:
       src: media/shared/batteryuse/use-open-android.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų sąraše apibrėžta eilutė su akumuliatoriaus ženklu. 2 – akumuliatoriaus puslapyje po procentais apibrėžta eilutė su stulpelių ženklu.'
       marked: [Akumuliatorius, Akumuliatoriaus energijos vartojimas]
       unmarked: {Nustatymai: earlier}
     tip: Matote ne programėles? Paspauskite „Peržiūrėti pagal programas“. „Samsung“ telefone akumuliatorius yra skiltyje apie įrenginio priežiūrą.
-  - title: Atidarykite akumuliatorių
+  - title: Akumuliatoriaus nustatymai
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite **Akumuliatorius** (1). Po diagrama paspauskite **Rodyti akumuliatoriaus naudojimo duomenis** (2).
+    text: Programėlėje **Nustatymai** paspauskite **Akumuliatorius** (1). Po diagrama paspauskite **Rodyti akumuliatoriaus naudojimo duomenis** (2).
     image:
       src: media/shared/batteryuse/use-open-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų sąraše apibrėžta eilutė su akumuliatoriaus ženklu. 2 – akumuliatoriaus puslapyje po žalia stulpelių diagrama apibrėžta eilutė su mėlynu užrašu.'

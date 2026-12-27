@@ -21,10 +21,10 @@ check:
         why: Ne. Perkeltas failas vietos užims tiek pat. Be to, jis priklauso pačiam kompiuteriui.
       - text: Palieku jį ramybėje.
         right: true
-        why: Trinkite tik tai, ką pažįstate. Vietos ieškokite tarp savo failų.
+        why: Trinkite tik tai, ką atpažįstate. Vietos ieškokite tarp savo failų.
   - question: Ištrynėte didelį vaizdo įrašą, bet laisvos vietos nepadaugėjo. Kodėl?
     answers:
-      - text: Kompiuterį reikia perkrauti.
+      - text: Kompiuterį reikia paleisti iš naujo.
         why: Ne dėl to. Ištrintas įrašas perkeltas į šiukšlinę ir vis dar užima vietą.
       - text: Įrašas dar guli šiukšlinėje.
         right: true

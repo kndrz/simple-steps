@@ -10,11 +10,14 @@ import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
 import Printer from '@lucide/astro/icons/printer';
 import Base from '../layouts/Base.astro';
+import CompareCards from './CompareCards.astro';
+import ExampleChat from './ExampleChat.astro';
 import ExplainBlock from './ExplainBlock.astro';
 import Note from './Note.astro';
 import ShortVersion from './ShortVersion.astro';
 import { fill, practiceFor, renderInline, renderMarkdown, type LocalizedLesson } from '../lib/content';
 import { imageSize } from '../lib/image-size';
+import { openLabel, openLink } from '../lib/open-link';
 import { makeT } from '../lib/i18n';
 import { absolute, asset, localeHref } from '../lib/urls';
 
@@ -63,7 +66,7 @@ const steps = list.flatMap((n) => {
   {
     lesson.data.explain && (
       <div class="explain-print">
-        <ExplainBlock explain={lesson.data.explain} lesson={lesson} lang={lang} />
+        <ExplainBlock explain={lesson.data.explain} lesson={lesson} lang={lang} eager />
       </div>
     )
   }
@@ -83,17 +86,26 @@ const steps = list.flatMap((n) => {
               alt={f(step.image.alt)}
               width={imageSize(`public/${step.image.src}`)?.width}
               height={imageSize(`public/${step.image.src}`)?.height}
-              loading="lazy"
               decoding="async"
             />
           )}
           {step.image?.credit && <p class="figure-credit">{f(step.image.credit)}</p>}
           <div class="measure" set:html={renderMarkdown(step.text, lesson.lang, src)} />
+          {/* What the player shows beside the words: on paper too, or "Look at this message" has no message. */}
+          {step.example && <ExampleChat example={step.example} contentLang={lesson.lang} source={src} lang={lang} />}
+          {step.compare && (
+            <CompareCards items={step.compare.map((c) => ({ ...c, text: f(c.text), why: f(c.why) }))} contentLang={lesson.lang} source={src} lang={lang} />
+          )}
+          {step.open && (
+            <p class="measure" lang={labelLang}>
+              <b>{openLabel(t('open.button'), openLink(step.open)?.address ?? '')}</b>
+            </p>
+          )}
           {step.prompt && <blockquote class="measure print-prompt" lang={lesson.lang}>{f(step.prompt)}</blockquote>}
           {step.there && <p class="measure" set:html={renderInline(f(step.there), lesson.lang, src)} />}
           {step.explain && (
             <div class="explain-print">
-              <ExplainBlock explain={step.explain} lesson={lesson} lang={lang} level={3} />
+              <ExplainBlock explain={step.explain} lesson={lesson} lang={lang} level={3} eager />
             </div>
           )}
           {step.video && <p class="measure" lang={labelLang}>{t('print.video')}</p>}

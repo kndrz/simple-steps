@@ -33,7 +33,7 @@ test('My progress counts the ticked steps; a lesson is finished only when every 
 
   // Finish pressed with steps left unticked: the end is reached, the lesson is not finished.
   await page.goto(`${lesson}done/`);
-  await page.getByRole('link', { name: t('nav.progress') }).click();
+  await page.getByRole('link', { name: t('nav.progress'), exact: true }).click();
   await expect(row).toHaveAttribute('data-state', 'end');
   await expect(row.locator('[data-state-text]')).toHaveText(t('progress.reachedEnd'));
   await expect(row.locator('[data-count-text]')).toHaveText(t('progress.ticked', { n: 2, total: toDo.length }));
@@ -629,6 +629,65 @@ test('a card left open draws itself again after a tick in another tab, its squar
   await goOnFrom(page);
   await expect(line).toContainText(t('progress.ticked', { n: 1, total: toDo.length }));
   await expect(card.locator('[data-card]')).not.toHaveAttribute('data-restore', before);
+});
+
+// Safari deletes a site's storage after seven days of use without a visit, and a computer cannot scan
+// paper (review O-12): the card's own link, kept in the learner's email or messages, brings it back.
+test('"Send the link to myself" on the card: the link it shares brings the same progress back in a new browser', async ({
+  browser,
+  page,
+}) => {
+  await page.addInitScript(() => {
+    // The device's share sheet, as a phone has it: what it is given is kept for the test.
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: async (data: ShareData) => {
+        (window as unknown as { shared?: ShareData }).shared = data;
+      },
+    });
+  });
+  await finishGuide(page);
+  await page.goto('card/');
+  const send = page.getByRole('button', { name: t('card.sendButton') });
+  await expect(send).toBeVisible();
+  await send.click();
+  const shared = (await page.evaluate(() => (window as unknown as { shared?: ShareData }).shared))!;
+  expect(shared.text).toBe(t('card.sendText'));
+  expect(shared.url).toBe(await page.locator('[data-card]').getAttribute('data-restore'));
+  const link = new URL(shared.url!);
+  expect(`${link.origin}${link.pathname}`).toBe(`${config.url}${config.basePath}restore/`);
+  const before = await deviceProgress(page);
+  expect(before['00-how-to-use']?.finishedAt).toBeTruthy();
+
+  // Another browser with nothing in it: Safari a week later, or a computer.
+  const other = await browser.newContext();
+  const fresh = await other.newPage();
+  await fresh.goto(`restore/${link.hash}`);
+  await fresh.getByRole('button', { name: t('restore.askYes') }).click();
+  await expect(fresh.getByRole('status')).toHaveText(t('restore.fromQr'));
+  const after = await deviceProgress(fresh);
+  expect(Object.keys(after).sort()).toEqual(Object.keys(before).sort());
+  const sorted = (steps?: number[]) => [...(steps ?? [])].sort((a, b) => a - b);
+  for (const [id, was] of Object.entries(before) as [string, { finishedAt?: string; seenSteps?: number[]; doneSteps?: number[] }][]) {
+    expect(Boolean(after[id].finishedAt), id).toBe(Boolean(was.finishedAt));
+    expect(sorted(after[id].doneSteps), id).toEqual(sorted(was.doneSteps));
+    expect(sorted(after[id].seenSteps), id).toEqual(sorted(was.seenSteps));
+  }
+  await other.close();
+
+  // No share sheet (a computer's browser): the link is copied, and the line under the key says so.
+  const desk = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+  const deskPage = await desk.newPage();
+  await deskPage.goto(`restore/${link.hash}`);
+  await deskPage.getByRole('button', { name: t('restore.askYes') }).click();
+  await deskPage.goto('card/');
+  const copyKey = deskPage.getByRole('button', { name: t('card.sendButton') });
+  await copyKey.click();
+  await expect(deskPage.locator('[data-send-status]')).toHaveText(t('card.sendCopied'));
+  expect(await deskPage.evaluate(() => navigator.clipboard.readText())).toBe(
+    await deskPage.locator('[data-card]').getAttribute('data-restore'),
+  );
+  await desk.close();
 });
 
 test('progress that does not fit the code: the card says how many lessons are left out', async ({ page }) => {

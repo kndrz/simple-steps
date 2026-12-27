@@ -9,11 +9,11 @@ check:
       - text: Rašau žinutę iš naujo.
         why: Nereikia. Programėlė neuždaryta – grįžkite per sąrašą.
       - text: Išjungiu ir vėl įjungiu telefoną.
-        why: Tada galite prarasti, ką parašėte. Užtenka sąrašo.
+        why: Taip galite prarasti tai, ką parašėte. Užtenka sąrašo.
   - question: Žemėlapis sustingo ir nereaguoja į pirštą. Ką darote?
     answers:
       - text: Laukiu valandą.
-        why: Gali ir nepraeiti. Uždarykite ir atidarykite iš naujo.
+        why: Savaime gali ir nepraeiti. Uždarykite ir atidarykite iš naujo.
       - text: Ištrinu žemėlapių programėlę.
         why: Per daug. Užtenka ją uždaryti ir vėl atidaryti.
       - text: Sąraše braukiu jo kortelę aukštyn.

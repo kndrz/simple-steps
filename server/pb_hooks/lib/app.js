@@ -20,6 +20,19 @@
  */
 const core = require(`${__hooks}/lib/core.js`);
 
+/**
+ * The level of this server's own log messages (slog: 0 info, 4 warn, 8 error). PocketBase writes
+ * every refused request (404, 413, 429 …) as an error row of up to 15 KB, the URL and headers being
+ * the visitor's: with those in the log, one visitor filled the disk (review O-18). logs.minLevel
+ * stands above them (settings()), so only messages written at this level are kept.
+ */
+const OWN_LOG_LEVEL = 12;
+
+/** A message of this server's own in the log (a failed email, a limit reached, a setting missing). */
+function report(app, message, ...attrs) {
+  app.logger().log(null, OWN_LOG_LEVEL, message, ...attrs);
+}
+
 function env(name, fallback) {
   const v = $os.getenv(name);
   return v === '' || v === undefined || v === null ? fallback : v;
@@ -31,7 +44,7 @@ function emails() {
   try {
     return JSON.parse(toString($os.readFile(`${dir}/site.json`)));
   } catch (err) {
-    $app.logger().error('simple-steps: site.json missing, run `npm run build:server`', 'dir', dir);
+    report($app, 'simple-steps: site.json missing, run `npm run build:server`', 'dir', dir);
     return null;
   }
 }
@@ -80,10 +93,11 @@ function applySettings(app) {
   s.rateLimits.enabled = true;
   s.rateLimits.rules = core.RATE_LIMITS;
 
-  // Logs: warnings and errors only (a failed email, a limit hit), no IP, no account id, 7 days.
-  // Ordinary requests are not logged at all (GDPR minimisation; rate limits see IPs in memory only).
+  // Logs: this server's own messages only (a failed email, a limit hit), no IP, no account id, 7
+  // days. Requests are not logged at all, refused ones neither (GDPR minimisation; rate limits see
+  // IPs in memory only; a refused request's row let one visitor fill the disk: OWN_LOG_LEVEL).
   s.logs.maxDays = Number(env('LOG_MAX_DAYS', '7'));
-  s.logs.minLevel = 4; // slog: 0 info, 4 warn, 8 error
+  s.logs.minLevel = OWN_LOG_LEVEL - 3; // above PocketBase's error level (8), below ours
   s.logs.logIP = false;
   s.logs.logAuthId = false;
 
@@ -92,9 +106,11 @@ function applySettings(app) {
   s.trustedProxy.useLeftmostIP = false;
   s.batch.enabled = false;
   app.save(s);
-  if (!s.smtp.enabled) app.logger().warn('simple-steps: SMTP_HOST not set, login codes cannot be sent');
+  // One row per start: the log works, and keeps only this server's own messages (tests/e2e-sync/y-load.spec.ts).
+  report(app, 'simple-steps: started; the log keeps this server\'s own messages only');
+  if (!s.smtp.enabled) report(app, 'simple-steps: SMTP_HOST not set, login codes cannot be sent');
   if (!env('CODE_HASH_SECRET', '')) {
-    app.logger().warn('simple-steps: CODE_HASH_SECRET not set, login codes are stored as plain SHA-256 hashes');
+    report(app, 'simple-steps: CODE_HASH_SECRET not set, login codes are stored as plain SHA-256 hashes');
   }
 }
 
@@ -146,7 +162,7 @@ function requestCode(e) {
     const sent = tx.countRecords('login_codes', $dbx.exp('created > {:since}', { since: core.pbDate(now - 3600 * 1000) }));
     const cap = core.siteCodeCap(env('MAX_CODE_EMAILS_PER_HOUR', ''));
     if (sent >= cap) {
-      app.logger().error('simple-steps: site-wide limit of code emails per hour reached', 'limit', cap);
+      report(app, 'simple-steps: site-wide limit of code emails per hour reached', 'limit', cap);
       refusal = [503, { reason: 'busy' }];
       return;
     }
@@ -202,7 +218,7 @@ function requestCode(e) {
     } catch (_) {
       /* already gone */
     }
-    app.logger().error('simple-steps: could not send login code', 'error', String(err));
+    report(app, 'simple-steps: could not send login code', 'error', core.withoutAddresses(err));
     return e.json(502, { reason: 'send' });
   }
   return e.json(200, { ok: true, minutes: core.CODE_TTL_MINUTES });
@@ -276,28 +292,47 @@ function logout(e) {
   return e.noContent(204);
 }
 
+/**
+ * An account's progress rows as plain values, straight from SQL: as Record objects a full account
+ * took about 49 MB a read, and nine parallel reads of one account stopped the server in its 512 MB
+ * (review O-18; tests/e2e-sync/hardening.spec.ts measures it).
+ */
 function progressRows(app, userId) {
-  return app
-    .findRecordsByFilter('progress', 'user = {:user}', 'lesson,step', core.MAX_ROWS + 1, 0, { user: userId })
-    .map((r) => ({
-      id: r.id,
-      lesson: r.getString('lesson'),
-      step: r.getInt('step'),
-      done_at: r.getString('done_at'),
-      undone: r.getBool('undone'),
-    }));
+  const rows = arrayOf(new DynamicModel({ id: '', lesson: '', step: 0, done_at: '', undone: false }));
+  app
+    .db()
+    .newQuery('SELECT id, lesson, step, done_at, undone FROM progress WHERE user = {:user} ORDER BY lesson, step LIMIT {:limit}')
+    .bind({ user: userId, limit: core.MAX_ROWS + 1 })
+    .all(rows);
+  const out = [];
+  for (const r of rows) out.push({ id: r.id, lesson: r.lesson, step: r.step, done_at: r.done_at, undone: r.undone });
+  return out;
+}
+
+/**
+ * Answers 409 and says true when the site's step numbering is not this server's (core.STEP_REVISION,
+ * review O-19): the caller then stops, so nothing is read or stored. e.json() gives back no value once
+ * it has written the answer, so its result cannot tell the caller to stop.
+ */
+function otherRevision(e, moves) {
+  if (core.sameRevision(moves)) return false;
+  e.json(409, { reason: 'revision', moves: core.STEP_REVISION });
+  return true;
 }
 
 function getProgress(e) {
+  if (otherRevision(e, Number(e.request.url.query().get('moves') || NaN))) return;
   touch(e.app, e.auth);
   return e.json(200, core.rowsToProgress(progressRows(e.app, e.auth.id)));
 }
 
 function putProgress(e) {
   const app = e.app;
+  const sent = body(e);
+  if (otherRevision(e, sent && sent.moves)) return;
   let clean;
   try {
-    clean = core.cleanProgress(body(e), nowMs());
+    clean = core.cleanProgress(sent, nowMs());
   } catch (err) {
     return e.json(400, { reason: 'progress', message: String(err.message || err) });
   }
@@ -426,7 +461,7 @@ function purge(app) {
       try {
         sendMail(app, u.email(), '', 'inactive-warning', { MONTHS: c.months, DAYS: 30 });
       } catch (err) {
-        app.logger().error('simple-steps: inactivity warning not sent', 'error', String(err));
+        report(app, 'simple-steps: inactivity warning not sent', 'error', core.withoutAddresses(err));
         return false;
       }
       u.set('warned_at', d(nowMs()));
@@ -443,7 +478,7 @@ function purge(app) {
     { t: d(c.deleteBefore) },
     (r) => (app.delete(r), counts.snapshots++, true),
   );
-  app.logger().info('simple-steps: purge done', 'months', c.months, 'counts', JSON.stringify(counts));
+  report(app, 'simple-steps: purge done', 'months', c.months, 'counts', JSON.stringify(counts));
   return counts;
 }
 

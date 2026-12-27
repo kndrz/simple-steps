@@ -5,20 +5,20 @@ check:
     answers:
       - text: Nuskenuoju ir siunčiu PDF.
         right: true
-        why: Telefonas išsaugos tiesų PDF.
+        why: Telefonas lapą ištiesins ir išsaugos kaip PDF.
       - text: Važiuoju į biurą su popieriniu lapu.
         why: Nebūtina. Telefonas nuskenuos per minutę.
       - text: Nufotografuoju ir siunčiu nuotrauką.
         why: Prašė PDF, o nuotrauka – ne PDF. Nuskenuokite.
   - question: Dokumentas turi tris puslapius. Kaip juos nuskenuoti?
     answers:
-      - text: Visus puslapius iš eilės, tada **Atlikta**.
+      - text: Nuskenuoju visus puslapius iš eilės, tada paspaudžiu **Atlikta**.
         right: true
         why: Visi puslapiai liks viename PDF.
-      - text: Kiekvieną puslapį atskirai ir **Atlikta** po kiekvieno.
-        why: Gausite tris failus. Fotografuokite visus iš eilės, tada **Atlikta**.
+      - text: Skenuoju kiekvieną puslapį atskirai ir po kiekvieno paspaudžiu **Atlikta**.
+        why: Gausite tris failus. Fotografuokite visus iš eilės, tada paspauskite **Atlikta**.
       - text: Sudedu visus tris lapus vieną ant kito ir fotografuoju.
-        why: Matysis tik viršutinis. Fotografuokite po vieną.
+        why: Bus matyti tik viršutinis. Fotografuokite po vieną.
   - question: Nuskenuotas lapas tamsus ir kraštai neaiškūs. Kas padės?
     answers:
       - text: Daugiau šviesos ir tamsus stalas.

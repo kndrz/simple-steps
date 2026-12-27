@@ -47,10 +47,10 @@ teaches: [choose-ai-app]
 reviewed: 2026-12-20
 short:
   - Pradedančiajam keturios didžiosios DI programėlės daro beveik tą patį. Pasirinkite vieną ir pradėkite. Pakeisti galėsite bet kada.
-  - 'Nenorite lyginti? [Pradėkite su „ChatGPT“](lesson:16-chatgpt). Jis žinomiausias, be to, jį galima išbandyti be paskyros.'
+  - 'Nenorite lyginti? [Pradėkite nuo „ChatGPT“](lesson:16-chatgpt). Jis žinomiausias, be to, jį galima išbandyti be paskyros.'
   - Turite „Google“ paskyrą („Android“ telefoną, „Gmail“)? Rinkitės [„Gemini“](lesson:17-gemini). Turite „Microsoft“ paskyrą („Outlook“ paštą)? Rinkitės [„Copilot“](lesson:19-copilot).
   - Nemokamos versijos užtenka. Kiekvieną pasiūlymą mokėti uždarykite.
-  - Kurią berinktumėte, nustatymuose išjunkite jungiklius, kurie leidžia jai mokytis iš jūsų pokalbių ir juos įsiminti.
+  - Kurią bepasirinktumėte, nustatymuose išjunkite jungiklius, kurie leidžia jai mokytis iš jūsų pokalbių ir juos įsiminti.
 explain:
   image: media/shared/explain/four-counters.svg
   alt: 'Salė su keturiais langeliais greta. Už kiekvieno – toks pat pagalbininkas, virš jo – ženklas su paprasta figūra: apskritimu, kvadratu, trikampiu, rombu. Žmogus žiūri į juos.'
@@ -63,10 +63,10 @@ explain:
 country:
   step 4 tip: the age rule in the European Union
 steps:
-  - title: Jos labiau panašios nei skirtingos
+  - title: Tarp jų daugiau panašumų nei skirtumų
     kind: read
     text: |
-      „ChatGPT“, „Gemini“, „Claude“ ir „Copilot“ sukūrė skirtingos įmonės. Pradedančiajam jos daro beveik tą patį.
+      „ChatGPT“, „Gemini“, „Claude“ ir „Copilot“ – skirtingų įmonių programėlės. Pradedančiajam jos daro beveik tą patį.
 
       Kiekviena turi nemokamą versiją, atsako į parašytą ar pasakytą klausimą ir supranta nuotraukas.
 
@@ -74,13 +74,13 @@ steps:
     image:
       src: media/shared/ai-basics/choose-alike.svg
       alt: 'Keturių telefonų ekranai, po du eilėje. Kiekviename – tokia pati DI programėlė, skiriasi tik pavadinimas viršuje: ChatGPT, Gemini, Claude, Copilot.'
-    tip: DI programėlių yra ir daugiau, ne tik šios keturios, ir visos veikia taip pat. Išmokę naudotis viena, mokėsite ir kitomis.
-  - title: 'Greitas atsakymas: pradėkite nuo „ChatGPT“'
+    tip: DI programėlių yra ir daugiau, ne tik šios keturios, ir visos veikia lygiai taip pat. Išmokę naudotis viena, mokėsite ir kitomis.
+  - title: 'Trumpai: pradėkite nuo „ChatGPT“'
     kind: read
     text: |
       Jis žinomiausias, todėl aplinkiniai dažnai galės padėti. Be to, jį galima išbandyti be paskyros: atsidarote svetainę, parašote klausimą, perskaitote atsakymą.
 
-      Kiekvieną žingsnį parodys kita pamoka, apie „ChatGPT“. Ją pasiūlysime šios pamokos pabaigoje.
+      Kiekvienas žingsnis parodytas pamokoje apie „ChatGPT“. Ją pasiūlysime šios pamokos pabaigoje.
     image:
       src: media/shared/ai-basics/choose-one.svg
       alt: 'Keturių telefonų ekranai su DI programėlėmis, po du eilėje: ChatGPT, Gemini, Claude, Copilot. Pirmasis, ChatGPT, viršuje kairėje, apibrėžtas.'
@@ -99,9 +99,9 @@ steps:
   - title: Ko kiekviena prašo iš jūsų
     kind: read
     text: |
-      Paskyra visose nemokama ir išsaugo jūsų pokalbius.
+      Paskyra visur nemokama, joje išsaugomi jūsų pokalbiai.
 
-      - „ChatGPT“: atsako ir be paskyros, bet tada niekas neišsaugoma.
+      - „ChatGPT“: atsako ir be paskyros, bet tada nieko neišsaugoma.
       - „Gemini“: reikia „Google“ paskyros.
       - „Copilot“: gali pirmiausia paprašyti „Microsoft“ paskyros.
       - „Claude“: reikia paskyros. Registruojantis kodas ateina į mobilųjį telefoną.
@@ -114,18 +114,18 @@ steps:
     text: |
       Kiekviena siūlys mokamą planą. Mokytis ir kasdien klausinėti užtenka nemokamos versijos.
 
-      Pasiūlymą mokėti uždarykite mažu kryželiu arba žodžiais „Ne dabar“, „Ne, ačiū“.
+      Pasiūlymą mokėti uždarykite: spauskite mažą kryželį arba žodžius „Ne dabar“, „Ne, ačiū“.
     image:
       src: media/shared/ai-basics/free-enough.svg
       alt: DI programėlė, kurią uždengęs pasiūlymas su žvaigžde ir monetomis. Šalia plataus mokėjimo mygtuko – raudonas kryželis. Mažas kryželis, kuris pasiūlymą uždaro, apibrėžtas.
     tip: Nemokama versija turi ribą. Po daugelio klausimų programėlė paprašys palaukti arba ims atsakinėti paprasčiau. Grįžkite po kelių valandų arba tuo metu klauskite kitoje programėlėje.
-    warning: Nemokamai versijai banko kortelės niekada nereikia. Puslapis, kuris jos prašo, ką nors parduoda arba yra netikras.
-  - title: Du dalykai, kai jau naudosite
+    warning: Nemokamai versijai banko kortelės niekada nereikia. Jei jos prašoma, puslapis ką nors parduoda arba yra netikras.
+  - title: Du dalykai, kai jau naudositės
     kind: read
     text: |
       Kai pradėsite naudotis, nustatymuose išjunkite jungiklius, kurie leidžia programėlei mokytis iš jūsų pokalbių ir juos įsiminti. Dažniausiai jie būna skiltyje apie duomenis, privatumą ar veiklą. Dabar nieko daryti nereikia.
 
-      Niekada nerašykite DI slaptažodžių ir kortelės PIN kodų.
+      Slaptažodžių ar kortelės PIN kodų DI niekada nerašykite.
     image:
       src: media/shared/ai-basics/training-off.svg
       alt: DI programėlės nustatymų sąrašas. Vidurinio nustatymo – apie mokymąsi iš jūsų pokalbių – jungiklis dar įjungtas ir apibrėžtas.
@@ -133,17 +133,17 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Sugalvokite tikrą savo klausimą. Įsiminkite jį: paklausite ir antros programėlės. Paspauskite **Atidaryti chatgpt.com**, parašykite klausimą ir spauskite rodyklę.
+      Sugalvokite jums rūpimą klausimą. Įsiminkite jį: to paties paklausite ir kitos programėlės. Paspauskite **Atidaryti chatgpt.com**, parašykite klausimą ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-  - title: Tą patį paklauskite „Copilot“ ir palyginkite
+  - title: To paties paklauskite „Copilot“ ir palyginkite
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
       Paspauskite **Atidaryti copilot.com** ir užduokite tą patį klausimą.
 
-      Tik „Sign into Copilot“? Nieko nespauskite. Atsakė abi? Rinkitės tą, kurios atsakymą supratote iš karto.
+      Matote tik „Sign into Copilot“? Nieko nespauskite. Atsakė abi? Rinkitės tą, kurios atsakymą supratote iš karto.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: Viršuje apibrėžtas tas pats klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Nė vienas nepažymėtas – renkatės jūs.
@@ -152,4 +152,4 @@ steps:
 ---
 Niekas nemoka už tai, kad būtų paminėtas šioje pamokoje, ir ši svetainė iš jūsų pasirinkimo nieko neuždirba.
 
-Kiekviena iš keturių turi savo pamoką: [„ChatGPT“](lesson:16-chatgpt), [„Gemini“](lesson:17-gemini), [„Claude“](lesson:18-claude), [„Copilot“](lesson:19-copilot). Visos keturios pradžiai nemokamos.
+Kiekviena iš keturių turi savo pamoką: [„ChatGPT“](lesson:16-chatgpt), [„Gemini“](lesson:17-gemini), [„Claude“](lesson:18-claude), [„Copilot“](lesson:19-copilot). Visomis keturiomis pradėti naudotis galima nemokamai.

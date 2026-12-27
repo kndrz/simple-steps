@@ -27,7 +27,7 @@ skills: {connect-wifi-computer: Prijungti kompiuterį prie „Wi-Fi“}
 platforms: [windows, mac, chromebook]
 short:
   - Spustelėkite „Wi-Fi“ ženklą prie laikrodžio („Chromebook“ – patį laiką, „Mac“ – viršuje dešinėje).
-  - Sąraše spustelėkite savo tinklą.
+  - Sąraše spustelėkite savo tinklo pavadinimą.
   - Įrašykite slaptažodį ir spustelėkite „Prisijungti“ („Windows“ – „Toliau“, „Mac“ – „Join“).
   - Prie laikrodžio atsirado lankeliai? Prisijungėte. Kitą kartą kompiuteris prisijungs pats.
 steps:
@@ -38,12 +38,12 @@ steps:
     image:
       src: media/shared/wifi/router-label.svg
       alt: 'Modemas su dviem antenomis ir jo lipdukas, padidintas. 1 – eilutė su „Wi-Fi“ ženklu, tinklo pavadinimas. 2 – eilutė su rakto ženklu, slaptažodis.'
-    tip: Lipduko slaptažodis netinka? 140 pamoka parodo, kaip jį sužinoti telefone, kuris jau prisijungęs.
+    tip: Lipduko slaptažodis netinka? Kaip jį sužinoti telefone, kuris jau prisijungęs, rodo 140 pamoka.
   - title: Atidarykite tinklų sąrašą
     kind: do
     only: [windows]
     away: true
-    text: Apačioje dešinėje spustelėkite tinklo ženklą (1) – neprisijungus jis būna gaublys. Prie „Wi-Fi“ spustelėkite rodyklę (2), tada savo tinklą (3) ir **Prisijungti** (4).
+    text: Apačioje dešinėje spustelėkite tinklo ženklą (1) – neprisijungus jis atrodo kaip gaublys. Prie „Wi-Fi“ spustelėkite rodyklę (2), tada savo tinklo pavadinimą (3) ir **Prisijungti** (4).
     image:
       src: media/shared/laptop-wifi/wifi-windows.svg
       alt: 'Ekranas. 1 – ženklai prie laikrodžio. 2 – rodyklė mėlyname „Wi-Fi“ langelyje. 3 – pirmoji tinklo eilutė. 4 – po ja mėlynas mygtukas.'
@@ -53,7 +53,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Viršuje dešinėje spustelėkite „Wi-Fi“ ženklą (1), tada savo tinklą (2).
+    text: Viršuje dešinėje spustelėkite „Wi-Fi“ ženklą (1), tada savo tinklo pavadinimą (2).
     image:
       src: media/shared/laptop-wifi/wifi-mac.svg
       alt: 'Ekranas. 1 – viršutinėje juostoje dešinėje apibrėžtas „Wi-Fi“ ženklas. 2 – atsidariusiame sąraše apibrėžta pirmoji tinklo eilutė.'
@@ -62,7 +62,7 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Apačioje dešinėje spustelėkite laiką (1). Spustelėkite rodyklę „Wi-Fi“ langelyje (2), tada savo tinklą (3).
+    text: Apačioje dešinėje spustelėkite laiką (1). Spustelėkite rodyklę „Wi-Fi“ langelyje (2), tada savo tinklo pavadinimą (3).
     image:
       src: media/shared/laptop-wifi/wifi-chromebook.svg
       alt: 'Ekranas. 1 – apačioje dešinėje apibrėžtas laikas. 2 – atsidariusiame lange apibrėžta rodyklė mėlyname „Wi-Fi“ langelyje. 3 – sąraše apibrėžta pirmoji tinklo eilutė.'
@@ -74,7 +74,7 @@ steps:
     text: Įrašykite slaptažodį (1) tiksliai kaip lipduke („Windows“ jį vadina tinklo saugos raktu) ir spustelėkite mėlyną mygtuką (2). Prie laikrodžio atsiras „Wi-Fi“ lankeliai – prisijungėte.
     image:
       src: media/shared/laptop-wifi/wifi-password-computer.svg
-      alt: 'Ekranas. Lange 1 – apibrėžtas slaptažodžio laukelis su taškeliais. 2 – apačioje apibrėžtas mėlynas mygtukas. Langelis gali būti ir tame pačiame tinklų sąraše.'
+      alt: 'Ekranas. Lange 1 – apibrėžtas slaptažodžio laukelis su taškeliais. 2 – apačioje apibrėžtas mėlynas mygtukas. Laukelis gali būti ir tame pačiame tinklų sąraše.'
     tip: „Windows“ mygtukas – „Toliau“, „Chromebook“ – „Prisijungti“, „Mac“ – „Join“. Didžiosios ir mažosios raidės skiriasi. Viešbutyje dar gali atsidaryti puslapis, kuriame reikia sutikti su taisyklėmis.
 ---
-Viešajame „Wi-Fi“ (kavinėje, stotyje) nesijunkite prie banko, jei nebūtina – geriau namuose ar telefono internetu.
+Viešajame „Wi-Fi“ (kavinėje, stotyje) neprisijunkite prie banko, jei nebūtina – geriau tai daryti namuose arba per telefono internetą.

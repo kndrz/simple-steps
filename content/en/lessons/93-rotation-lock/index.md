@@ -14,7 +14,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/rotate/).
 id: 93-rotation-lock
 status: published
-translatedFrom: {lang: lt, source: "f586788a931e", practice: "3cd199e7237d"}
+translatedFrom: {lang: lt, source: "3b819f93cd59", practice: "a1b78b41b768"}
 order: 325
 group: device
 reviewed: 2026-12-26

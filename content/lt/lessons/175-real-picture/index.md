@@ -43,10 +43,10 @@ skills: {picture-search: "Rasti, kur dar yra nuotrauka"}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - „Android“ telefone „Chrome“ naršyklėje palaikykite pirštą ant nuotraukos ir pasirinkite eilutę su „Google Lens“.
-  - „iPhone“ telefone išsaugokite nuotrauką. Tada „Google“ paieškos laukelyje paspauskite fotoaparato ženklą, tada nuotraukų ženklą ir ją pasirinkite.
+  - „iPhone“ telefone išsaugokite nuotrauką. „Google“ paieškos laukelyje paspauskite fotoaparato ženklą, tada nuotraukų ženklą ir ją pasirinkite.
   - Kompiuteryje, „Chrome“ naršyklėje, spustelėkite nuotrauką dešiniuoju pelės mygtuku ir pasirinkite eilutę su „Google Lens“.
   - Ta pati nuotrauka sename straipsnyje ar kitu vardu? Ji paimta iš kitur.
-  - Nieko nerado? Tai dar nereiškia, kad nuotrauka tikra.
+  - Paieška nieko nerado? Tai dar nereiškia, kad nuotrauka tikra.
 steps:
   - title: Nuotrauką lengva paimti iš kitur
     kind: read
@@ -80,7 +80,7 @@ steps:
     image:
       src: media/shared/lens/lens-save-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – puslapyje apibrėžtas paveikslas. 2 – atsidariusiame meniu apibrėžta eilutė su rodykle žemyn.'
-    tip: Išsaugojimo eilutė turi rodyklės žemyn ženklą. Paveikslas atsiras tarp jūsų nuotraukų.
+    tip: Išsaugojimo eilutė pažymėta rodykle žemyn. Paveikslas atsiras tarp jūsų nuotraukų.
   - title: Ieškokite pagal išsaugotą paveikslą
     kind: do
     only: [iphone]
@@ -90,7 +90,7 @@ steps:
     image:
       src: media/shared/lens/lens-pick-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – „Google“ paieškos laukelio dešinėje apibrėžtas fotoaparato ženklas. 2 – tarp nuotraukų apibrėžtas išsaugotas paveikslas.'
-    tip: Atsidarė kamera? Nuotraukų ženklas – apačioje. Klausia, ar leisti pasiekti nuotraukas? Leiskite. Turite „Chrome“? Joje užtenka palaikyti pirštą ant paveikslo ir pasirinkti „Google“ vaizdo paiešką.
+    tip: Atsidarė fotoaparatas? Nuotraukų ženklas – apačioje. Klausia, ar leisti pasiekti nuotraukas? Leiskite. Turite „Chrome“? Joje užtenka palaikyti pirštą ant paveikslo ir pasirinkti „Google“ vaizdo paiešką.
   - title: Ieškokite pagal paveikslą
     kind: do
     only: [windows, mac, chromebook]
@@ -104,30 +104,30 @@ steps:
   - title: Pažiūrėkite, kur jis dar yra
     kind: do
     only: [android]
-    text: Braukite atsakymus ekrano apačioje aukštyn ir paspauskite tą patį paveikslą kitoje svetainėje (1). Pažiūrėkite, kas ir kada apie jį parašyta (2). Langas apie slapukus? Paspauskite **Atmesti viską**.
+    text: Braukite atsakymus ekrano apačioje aukštyn ir paspauskite tą patį paveikslą kitoje svetainėje (1). Pažiūrėkite, kas ir kada apie jį parašyta (2). Atsidarė langas apie slapukus? Paspauskite **Atmesti viską**.
     image:
       src: media/shared/lens/lens-found-android.svg
       alt: 'Du „Android“ telefonai. 1 – ekrano apačioje, atsakymų sąraše, apibrėžtas tas pats paveikslas. 2 – atidarytoje svetainėje po paveikslu apibrėžta data ir tekstas.'
-    tip: Panašūs, bet kiti vaizdai nesiskaito. Ieškokite tos pačios nuotraukos.
+    tip: Panašūs, bet kiti vaizdai netinka. Ieškokite tos pačios nuotraukos.
   - title: Pažiūrėkite, kur jis dar yra
     kind: do
     only: [iphone]
-    text: Slinkite per atsakymus ir paspauskite tą patį paveikslą kitoje svetainėje (1). Pažiūrėkite, kas ir kada apie jį parašyta (2).
+    text: Peržiūrėkite atsakymus ir paspauskite tą patį paveikslą kitoje svetainėje (1). Pažiūrėkite, kas ir kada apie jį parašyta (2).
     image:
       src: media/shared/lens/lens-found-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – atsakymų sąraše apibrėžtas tas pats paveikslas. 2 – atidarytoje svetainėje po paveikslu apibrėžta data ir tekstas.'
-    tip: Panašūs, bet kiti vaizdai nesiskaito. Ieškokite tos pačios nuotraukos.
+    tip: Panašūs, bet kiti vaizdai netinka. Ieškokite tos pačios nuotraukos.
   - title: Pažiūrėkite, kur jis dar yra
     kind: do
     only: [windows, mac, chromebook]
-    text: Klausia apie slapukus? Paspauskite **Atmesti viską**. Atsakymai – lango dešinėje. Spustelėkite tą patį paveikslą kitoje svetainėje (1). Pažiūrėkite, kas ir kada apie jį parašyta.
+    text: Atsidarė langas apie slapukus? Paspauskite **Atmesti viską**. Atsakymai – lango dešinėje. Spustelėkite tą patį paveikslą kitoje svetainėje (1). Pažiūrėkite, kas ir kada apie jį parašyta.
     image:
       src: media/shared/lens/lens-found-computer.svg
       alt: 'Naršyklės langas. Kairėje – puslapis su paveikslu. 1 – dešinėje, atsakymų sąraše, apibrėžtas tas pats paveikslas.'
-    tip: Panašūs, bet kiti vaizdai nesiskaito. Ieškokite tos pačios nuotraukos.
+    tip: Panašūs, bet kiti vaizdai netinka. Ieškokite tos pačios nuotraukos.
   - title: Ką reiškia atsakymas
     kind: read
-    text: 'Nuotrauka jau buvo anksčiau, kitoje vietoje ar kitu vardu? Pasakojimu prie jos netikėkite. Jei nieko nerado, dar neaišku: ji gali būti nauja arba sukurta DI. Paieškokite, ką rašo kiti.'
+    text: 'Nuotrauka jau buvo anksčiau, kitoje vietoje ar kitu vardu? Pasakojimu prie jos netikėkite. Jei paieška nieko nerado, dar neaišku: nuotrauka gali būti nauja arba sukurta DI. Paieškokite, ką rašo kiti.'
     warning: Niekada nesiųskite pinigų žmogui, kurį pažįstate tik iš nuotraukų.
 ---
-Nuotrauka programėlėje ir palaikyti nepavyksta? Padarykite ekrano kopiją. „Chrome“ naujame skirtuke, paieškos laukelio dešinėje, paspauskite spalvotą fotoaparato ženklą ir pasirinkite tą kopiją.
+Nuotrauka yra programėlėje, ir palaikius pirštą nieko neatsiranda? Padarykite ekrano kopiją. Naujame „Chrome“ skirtuke, paieškos laukelio dešinėje, paspauskite spalvotą fotoaparato ženklą ir pasirinkite tą kopiją.

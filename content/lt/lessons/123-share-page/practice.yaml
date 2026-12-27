@@ -18,11 +18,11 @@ check:
       - text: Ekrano kopiją su kaina.
         why: Ji matys tik kainą ir nuotrauką, ne visą skelbimą su telefono numeriu.
       - text: Skelbimo adresą, perrašytą į žinutę.
-        why: Ilgas adresas, lengva suklysti. „Bendrinti“ nusiųs jį be klaidų.
+        why: Adresas ilgas, nesunku suklysti. „Bendrinti“ nusiųs jį be klaidų.
       - text: Nuorodą per „Bendrinti“.
         right: true
         why: Taip. Ji atidarys visą skelbimą.
-  - question: 'Draugas „Messenger“ netikėtai atsiuntė: „Žiūrėk, čia tu!“ ir nuorodą. Ką darote?'
+  - question: 'Draugas per „Messenger“ netikėtai atsiuntė: „Žiūrėk, čia tu!“ ir nuorodą. Ką darote?'
     answers:
       - text: Atidarau – įdomu, kas ten.
         why: Tokias nuorodas siunčia sukčiai, perėmę draugų paskyras. Atidarę galite atsidurti netikroje svetainėje.

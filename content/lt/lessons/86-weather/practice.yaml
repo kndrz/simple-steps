@@ -5,11 +5,11 @@ check:
     answers:
       - text: „Orai“ ir miesto pavadinimą.
         right: true
-        why: Paieška parodys prognozę jūsų vietai.
+        why: Paieška parodys jūsų vietovės prognozę.
       - text: Tik žodį „rytoj“ – juk reikia rytojaus.
         why: Taip rasite ne orus. Parašykite „orai“ ir miestą.
       - text: „Orai Lietuvoje“.
-        why: Taip matysite visą šalį, ne savo vietą. Parašykite „orai“ ir miestą.
+        why: Taip matysite visą šalį, ne savo vietovę. Parašykite „orai“ ir miestą.
   - question: Rytojaus 9 valandą po lietaus ženklu parašyta 80 %. Ką tai reiškia?
     answers:
       - text: 80 % dangaus bus debesuota.
@@ -19,12 +19,12 @@ check:
         why: 80 % – greičiausiai lis. Pasiimkite skėtį.
       - text: Lis 80 minučių.
         why: Ne, tai tikimybė, ne trukmė.
-  - question: Prognozė po dešimties dienų rodo saulę. Ar planuojate iškylą tik pagal ją?
+  - question: Prognozė rodo, kad po dešimties dienų švies saulė. Ar planuojate iškylą tik pagal ją?
     answers:
       - text: Taip, prognozė visada teisinga.
-        why: Tolima prognozė dažnai keičiasi. Pasitikrinkite dieną prieš.
-      - text: Pasitikrinu dar kartą dieną prieš.
+        why: Tolima prognozė dažnai keičiasi. Pasitikrinkite išvakarėse.
+      - text: Pasitikrinu dar kartą išvakarėse.
         right: true
-        why: Rytojaus prognozė daug tikslesnė nei po dešimties dienų.
+        why: Rytojaus prognozė daug tikslesnė nei dešimtos dienos.
       - text: Ne, orų prognozėmis netikiu.
-        why: Rytojaus prognozė dažniausiai pataiko. Pasitikrinkite dieną prieš.
+        why: Rytojaus prognozė dažniausiai pataiko. Pasitikrinkite išvakarėse.

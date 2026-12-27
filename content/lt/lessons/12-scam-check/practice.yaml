@@ -6,19 +6,19 @@ check:
     answers:
       - text: Labai panašu į sukčius.
         right: true
-        why: Naujas numeris, skubinimas ir pinigai. Paskambinkite tam, kuo jis dedasi, senuoju numeriu.
+        why: Naujas numeris, skubinimas ir pinigai. Paskambinkite tam, kuo siuntėjas dedasi, senuoju numeriu.
       - text: Tikriausiai tikra. Artimam žmogui gali reikėti pagalbos.
         why: Sukčiai kaip tik to ir tikisi. Pirmiausia paskambinkite jam senuoju numeriu.
   - question: 'Gavote SMS: „Primename: rytoj 10:00 vizitas pas odontologą.“ Pas jį tikrai užsiregistravote. Kas tai?'
     answers:
       - text: Panašu į tikrą priminimą.
         right: true
-        why: Vizito laukėte, o žinutė neprašo nei pinigų, nei kodų, nei ko nors spausti.
+        why: Vizito laukėte, o žinutėje neprašoma nei pinigų, nei kodų, nei ko nors spausti.
       - text: Sukčiai. Visos tokios žinutės netikros.
-        why: Ne kiekviena žinutė – apgavystė. Ši nieko iš jūsų neprašo.
+        why: Ne kiekviena žinutė – apgavystė. Šioje iš jūsų nieko neprašoma.
   - question: DI sako, kad laiškas „iš banko“ atrodo tikras. Laiške prašoma prisijungti per nuorodą. Ką darote?
     answers:
-      - text: Nespaudžiu. Skambinu bankui numeriu iš kortelės.
+      - text: Nespaudžiu. Skambinu bankui kortelėje nurodytu numeriu.
         right: true
         why: DI gali suklysti. Bankas pasakys, ar laišką tikrai siuntė.
       - text: Spaudžiu nuorodą. DI sakė, kad laiškas tikras.

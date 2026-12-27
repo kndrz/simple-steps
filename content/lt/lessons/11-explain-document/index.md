@@ -73,7 +73,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ nurodys, į kuriuos punktus atkreipti dėmesį, ir paaiškins, kodėl.
+      „ChatGPT“ nurodys, į kuriuos punktus atkreipti dėmesį, ir paaiškins kodėl.
     prompt: |
       Į ką atkreipti dėmesį prieš pasirašant?
       „4.2. Sutartis sudaroma 24 mėnesiams. Nutraukęs ją anksčiau, klientas sumoka likusių mėnesių mokestį.
@@ -81,24 +81,24 @@ steps:
     there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
+    tip: 'Telefone įklijuosite taip: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
   - title: Pabandykite tą patį
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ nurodys, į kuriuos punktus atkreipti dėmesį, ir paaiškins, kodėl.
+      „ChatGPT“ nurodys, į kuriuos punktus atkreipti dėmesį, ir paaiškins kodėl.
     prompt: |
       Į ką atkreipti dėmesį prieš pasirašant?
       „4.2. Sutartis sudaroma 24 mėnesiams. Nutraukęs ją anksčiau, klientas sumoka likusių mėnesių mokestį.
       4.3. Terminui pasibaigus, sutartis pratęsiama 12 mėnesių, jei klientas prieš 30 dienų raštu nepraneša kitaip.“
-    there: Ten spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada – Enter.
+    there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada – Enter.
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.'
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
+    tip: 'Telefone įklijuosite taip: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
   - title: Parodykite savo sutartį
     kind: do
     only: [android]
@@ -132,7 +132,7 @@ steps:
     text: |
       Pridėkite sutarties failą. Jame yra asmens kodas? Vietoj failo įklijuokite tik pačius punktus.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
-    there: Ten spauskite pliusą ir pasirinkite failą (dažniausiai jis aplanke **Atsisiuntimai**). Įklijuokite klausimą ir spauskite „Enter“.
+    there: Ten spauskite pliusą ir pasirinkite failą (dažniausiai jis aplanke **Atsisiuntimai**). Įklijuokite klausimą ir spauskite Enter.
     image:
       src: media/shared/chatgpt/paste-picture.svg
       alt: '„ChatGPT“ naršyklės lange, viršuje – chatgpt.com. Apibrėžtas teksto laukelis: jame – pridėto failo paveikslėlis, apačioje kairėje – pliusas.'

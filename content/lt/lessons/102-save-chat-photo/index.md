@@ -22,7 +22,7 @@ skills: {save-chat-photo: Išsaugoti nuotrauką iš pokalbio}
 platforms: [android, iphone]
 short:
   - Pokalbyje paspauskite nuotrauką – ji atsidarys per visą ekraną.
-  - Paspauskite rodyklę žemyn, tris taškus ar dalijimosi ženklą.
+  - Paspauskite rodyklę žemyn, tris taškus ar bendrinimo ženklą.
   - Jei atsiras meniu, pasirinkite išsaugojimą.
   - Nuotrauka bus telefono galerijoje.
 steps:
@@ -32,10 +32,10 @@ steps:
   - title: Išsaugokite nuotrauką
     kind: do
     away: true
-    text: Pokalbyje paspauskite nuotrauką (1). Ji atsidarys per visą ekraną. Paspauskite rodyklę žemyn, tris taškus ar dalijimosi ženklą (2). Jei atsiras meniu, pasirinkite išsaugojimą.
+    text: Pokalbyje paspauskite nuotrauką (1). Ji atsidarys per visą ekraną. Paspauskite rodyklę žemyn, tris taškus ar bendrinimo ženklą (2). Jei atsiras meniu, pasirinkite išsaugojimą.
     image:
       src: media/shared/savephoto/save-photo.svg
-      alt: 'Du telefonai. 1 – pokalbyje apibrėžta nuotrauka. 2 – atidarytos nuotraukos viršuje apibrėžti trys ženklai: rodyklė žemyn, dalijimosi ženklas ir trys taškai.'
+      alt: 'Du telefonai. 1 – pokalbyje apibrėžta nuotrauka. 2 – atidarytos nuotraukos viršuje apibrėžti trys ženklai: rodyklė žemyn, bendrinimo ženklas ir trys taškai.'
     tip: Ženklų nematote? Vieną kartą paspauskite nuotrauką – jie atsiras. Jie gali būti ir ekrano apačioje.
   - title: Raskite ją galerijoje
     kind: do
@@ -46,4 +46,4 @@ steps:
       alt: 'Telefonas su nuotraukų tinkleliu. 1 – apibrėžta pirmoji, naujausia nuotrauka.'
     tip: Nerandate? Nuotrauka gali būti atskirame albume su pokalbių programėlės pavadinimu.
 ---
-Taip pat išsaugosite ir vaizdo įrašą.
+Lygiai taip išsaugosite ir vaizdo įrašą.

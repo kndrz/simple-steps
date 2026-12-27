@@ -27,7 +27,7 @@
 # Translating: take the button names from the same pages in your language.
 id: 204-photo-wallpaper
 status: published
-translatedFrom: {lang: lt, source: "0517ad88d8ac", practice: "f2afcb013465"}
+translatedFrom: {lang: lt, source: "1d6aeca76d01", practice: "f2afcb013465"}
 unverified: "nobody went through the steps on a real phone: the words come from Google's, Samsung's and Apple's help pages; not seen: whether the factory picture is among the ready-made ones on Android, and where exactly an iPhone shows the Add button"
 order: 474
 group: device

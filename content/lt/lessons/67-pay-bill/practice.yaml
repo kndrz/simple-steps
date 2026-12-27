@@ -8,24 +8,24 @@ check:
         right: true
         why: Pagal kodą įmonė žino, kad mokate būtent jūs.
       - text: Į gavėjo pavadinimo laukelį.
-        why: Ten rašomas įmonės pavadinimas. Kodas eina į paskirtį.
+        why: Ten rašomas įmonės pavadinimas. Kodą rašykite į paskirtį.
       - text: Niekur, jis skirtas tik įmonei.
         why: Be kodo įmonė gali nežinoti, kas sumokėjo.
   - question: 'Gavote laišką: „Mūsų sąskaitos numeris pasikeitė, mokėkite į naują.“ Ką darote?'
     answers:
-      - text: Moku į naują numerį, kaip prašo.
+      - text: Moku į naują numerį, kaip prašoma.
         why: Taip dažnai apgaudinėja sukčiai. Pirma pasitikrinkite.
       - text: Atsakau į laišką ir klausiu, ar tiesa.
         why: Į laišką gali atsakyti tas pats sukčius.
       - text: Paskambinu įmonei žinomu numeriu.
         right: true
-        why: Numerį imkite iš senos sąskaitos ar įmonės svetainės, ne iš laiško.
+        why: Numerio ieškokite senoje sąskaitoje ar įmonės svetainėje, ne laiške.
   - question: Prieš patvirtindami matote mokėjimo santrauką. Ką būtina patikrinti?
     answers:
       - text: Tik sumą – numerį tikrins bankas.
-        why: Bankas tikrina vardą, bet ne sumą ir ne jūsų klaidas. Patikrinkite patys.
-      - text: Numerį, sumą ir ar vardas sutampa.
+        why: Bankas tikrina pavadinimą, bet ne sumą ir ne jūsų klaidas. Patikrinkite patys.
+      - text: Numerį, sumą ir ar pavadinimas sutampa.
         right: true
-        why: Išsiųstus pinigus atgauti sunku. Vardas nesutampa? Nemokėkite – pirma paskambinkite įmonei.
+        why: Išsiųstus pinigus atgauti sunku. Pavadinimas nesutampa? Nemokėkite – pirma paskambinkite įmonei.
       - text: Tik gavėjo pavadinimą.
         why: 'Vien pavadinimo neužtenka: patikrinkite ir numerį, ir sumą.'

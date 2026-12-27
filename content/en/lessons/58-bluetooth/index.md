@@ -11,7 +11,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/bluetooth/*.svg).
 id: 58-bluetooth
 status: published
-translatedFrom: {lang: lt, source: "05b66d3cadee", practice: "0a44f23eaa27"}
+translatedFrom: {lang: lt, source: "748a63ee6e7a", practice: "71294fe74b69"}
 unverified: the phone menu names come from help pages, not from a real screen
 order: 280
 group: device

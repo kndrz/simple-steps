@@ -28,6 +28,6 @@ check:
         right: true
         why: Vienas pakeitimas galioja visame kompiuteryje, ne tik viename lange.
       - text: Pirkti kompiuterį su didesniu ekranu.
-        why: Nebūtina. Pirma verta pabandyti nustatymus – tai nieko nekainuoja.
+        why: Nebūtina. Pirma verta išbandyti nustatymus – tai nieko nekainuoja.
       - text: Pervadinti failus didžiosiomis raidėmis.
         why: Ilgas darbas, o meniu ir aplankai vis tiek liktų smulkūs.

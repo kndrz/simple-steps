@@ -15,7 +15,7 @@ order: 402
 group: safe
 reviewed: 2026-12-26
 title: Parduodate internetu? „Nuoroda pinigams gauti“ – apgaulė
-summary: Pirkėjas siunčia nuorodą, kur reikia įvesti kortelės duomenis, kad gautumėte pinigus? Tai sukčiai. Pinigams gauti kortelės numerio nereikia.
+summary: Pirkėjas siunčia nuorodą, kur reikia įrašyti kortelės duomenis, kad gautumėte pinigus? Tai sukčiai. Pinigams gauti kortelės numerio nereikia.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -24,15 +24,15 @@ skills: {selling-scam: Atpažinti netikrą „pinigų gavimo“ nuorodą}
 platforms: [android, iphone, windows, mac, chromebook]
 sensitive: true
 short:
-  - Pinigams gauti kortelės numerio ir kodų įvesti nereikia – niekada.
+  - Pinigams gauti kortelės numerio ar kodų įrašyti nereikia – niekada.
   - „Pirkėjas“ siunčia nuorodą pinigams gauti ar kurjerio puslapį? Tai sukčiai.
-  - Svetainė turi savo mokėjimą? Priimkite jį tik ten. Kitaip – grynais arba pavedimu. Pavedimui užtenka jūsų sąskaitos numerio.
-  - Jau įvedėte kortelę? Skambinkite į banką numeriu ant kortelės.
+  - Svetainėje galima atsiskaityti? Pinigus priimkite tik ten. Jei ne – grynais arba pavedimu. Pavedimui užtenka jūsų sąskaitos numerio.
+  - Jau įrašėte kortelės duomenis? Skambinkite į banką numeriu, nurodytu ant kortelės.
 steps:
   - title: Kaip atrodo apgaulė
     kind: read
     text: |
-      „Pirkėjas“ parašo kitoje programėlėje ir siunčia nuorodą (1): „Sumokėjau, pinigus gausite čia“. Puslapis panašus į kurjerio ir prašo kortelės duomenų (2).
+      „Pirkėjas“ parašo kitoje programėlėje ir siunčia nuorodą (1): „Sumokėjau, pinigus gausite čia“. Puslapis panašus į kurjerio, jame prašoma kortelės duomenų (2).
     image:
       src: media/shared/sell-scam/sell-scam.svg
       alt: 'Du telefonai. 1 – pokalbyje apibrėžta žinutė su nuoroda. 2 – kitame raudoname puslapyje apibrėžti laukeliai kortelės duomenims.'
@@ -41,10 +41,10 @@ steps:
     text: |
       Pirkėjas sako, kad jau sumokėjo, ir siunčia nuorodą.
     compare:
-      - text: Įvesti kortelės duomenis, kad gautumėte pinigus
-        why: Sukčiai nuskaitys pinigus iš jūsų sąskaitos.
+      - text: Įrašyti kortelės duomenis, kad gautumėte pinigus
+        why: Sukčiai nurašys pinigus nuo jūsų sąskaitos.
         good: false
-      - text: Nespausti ir nieko neįvesti
+      - text: Nespausti ir nieko neįrašyti
         why: Tinka. Tikras pirkėjas moka svetainėje, grynais arba pavedimu į jūsų sąskaitą.
         good: true
   - title: Turėkite banko numerį po ranka
@@ -55,9 +55,9 @@ steps:
       src: media/shared/sell-scam/card-back.svg
       alt: 'Kortelės nugarėlė. 1 – apibrėžta eilutė su telefono ženklu ir numeriu.'
     tip: Numerio ant kortelės nėra? Jis yra banko svetainėje ir programėlėje. Skambina „bankas“, ir ekrane rodomas išsaugotas vardas? Vis tiek padėkite ragelį ir paskambinkite šiuo numeriu patys.
-  - title: Jau įvedėte kortelės duomenis?
+  - title: Jau įrašėte kortelės duomenis?
     kind: read
     text: |
       Iškart skambinkite į banką numeriu, kurį ką tik išsaugojote. Paprašykite kortelę užblokuoti. Tada praneškite policijai.
 ---
-Tikras pirkėjas moka svetainėje, jei ji turi mokėjimą, arba grynais ar pavedimu. Pavedimui užtenka sąskaitos numerio. Kaip atpažinti kitus sukčius, rodo 4 pamoka.
+Tikras pirkėjas moka svetainėje, jei joje galima atsiskaityti, arba grynais ar pavedimu. Pavedimui užtenka sąskaitos numerio. Kaip atpažinti kitus sukčius, rodo 4 pamoka.

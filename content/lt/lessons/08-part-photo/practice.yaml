@@ -7,8 +7,8 @@ check:
       - text: Taip. DI įskaitys.
         why: DI gali spėti ir nurodyti ne tą detalę. Fotografuokite dar kartą.
       - text: Taip, tik prieš tai ją padidinu.
-        why: Padidinus neryškumas tik padidėja. Fotografuokite iš arčiau ir šviesiau.
-      - text: Ne. Fotografuoju iš arčiau, šviesiau.
+        why: Padidinta neryški nuotrauka taps dar neryškesnė. Fotografuokite iš arčiau ir prie šviesos.
+      - text: Ne. Fotografuoju iš arčiau, prie šviesos.
         right: true
         why: Ko neįskaitote jūs, dažnai neįskaitys ir DI. Ryški nuotrauka – tikslesnis atsakymas.
   - question: DI nurodė detalės numerį. Ką darote prieš užsakydami?
@@ -30,5 +30,5 @@ check:
       - text: Kviečiu meistrą.
         right: true
         why: Dujų ir elektros patys netaisykite. Klaida čia gali būti pavojinga.
-      - text: Paklausiu DI, kaip tai padaryti saugiai.
+      - text: Klausiu DI, kaip tai padaryti saugiai.
         why: Su dujomis klaida pavojinga net su išsamiu aprašymu. Kvieskite meistrą.

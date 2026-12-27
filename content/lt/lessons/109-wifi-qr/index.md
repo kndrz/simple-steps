@@ -19,13 +19,13 @@ reviewed: 2026-12-26
 sensitive: true
 unverified: "„Android“ ir „iPhone“ mygtukų vietų niekas nepatikrino tikrame telefone"
 title: Prijunkite svečią prie „Wi-Fi“ be slaptažodžio
-summary: Svečias klausia „Wi-Fi“ slaptažodžio? Parodykite kodą telefone – jis nuskaitys ir prisijungs.
+summary: Svečias klausia „Wi-Fi“ slaptažodžio? Parodykite kodą savo telefone – svečias jį nuskaitys ir prisijungs.
 minutes: 3
 recipe: how-to
 level: everyday
 teaches: [wifi-qr]
 uses: [scan-qr, connect-wifi]
-skills: {wifi-qr: Parodyti „Wi-Fi“ kaip kodą svečiui}
+skills: {wifi-qr: Parodyti svečiui „Wi-Fi“ kodą}
 platforms: [android, iphone]
 short:
   - Telefone atidarykite savo „Wi-Fi“ tinklą ir paspauskite kodo ženklą.
@@ -42,7 +42,7 @@ steps:
         why: Lengva suklysti, ir išgirs visi aplink.
         good: false
       - text: Užrašyti ant lapelio
-        why: Lapelis liks gulėti, o perrašant – klaidos.
+        why: Lapelis liks gulėti, o perrašydamas svečias gali suklysti.
         good: false
       - text: Parodyti kodą telefone
         why: Tinka. Svečias nuskaitys jį ir prisijungs iš karto.
@@ -51,7 +51,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite nustatymus ir „Wi-Fi“ sąrašą. Prie savo tinklo paspauskite krumpliaratį (1). Paspauskite kodo ženklą (2) ir atrakinkite telefoną. Atsiras kodas.
+    text: Atidarykite nustatymus ir „Wi-Fi“ tinklų sąrašą. Prie savo tinklo paspauskite krumpliaratį (1). Paspauskite kodo ženklą (2) ir atrakinkite telefoną. Atsiras kodas.
     image:
       src: media/shared/wifiqr/wifiqr-android.svg
       alt: 'Du telefonai. 1 – „Wi-Fi“ sąraše prie pirmo tinklo apibrėžtas krumpliaratis. 2 – tinklo puslapyje apibrėžtas mygtukas su kodo ženklu.'
@@ -66,7 +66,7 @@ steps:
       alt: 'Du telefonai. 1 – sąraše apibrėžtas pirmas tinklas. 2 – tinklo puslapyje apibrėžta mėlyna eilutė.'
       marked: [Rodyti tinklo QR kodą]
       unmarked: {Slaptažodžiai: earlier, Wi-Fi: earlier}
-    tip: Svečias irgi su „iPhone“? Kai jis pasirinks jūsų tinklą, jūsų telefonas pasiūlys **Bendrinti slaptažodį**. Programėlės **Slaptažodžiai** nėra? Atnaujinkite telefoną (48 pamoka).
+    tip: Svečias irgi turi „iPhone“? Kai jis pasirinks jūsų tinklą, jūsų telefonas pasiūlys **Bendrinti slaptažodį**. Programėlės **Slaptažodžiai** nėra? Atnaujinkite telefoną (48 pamoka).
   - title: Svečias nuskaito kodą
     kind: do
     away: true
@@ -76,4 +76,4 @@ steps:
       alt: 'Du telefonai. Kairėje – kodas ekrane. Dešinėje – fotoaparatas su tuo kodu, po juo apibrėžtas geltonas mygtukas su „Wi-Fi“ ženklu.'
     tip: Kode yra jūsų slaptažodis, todėl rodykite jį tik tiems, kam patys norite.
 ---
-Svečias jau prisijungęs? Kitą kartą jo telefonas prie jūsų „Wi-Fi“ prisijungs pats.
+Svečias jau prisijungė? Kitą kartą jo telefonas prie jūsų „Wi-Fi“ prisijungs pats.

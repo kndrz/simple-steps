@@ -25,9 +25,9 @@ teaches: [voice-note]
 skills: {voice-note: Įrašyti balsą telefonu}
 platforms: [android, iphone]
 short:
-  - Atidarykite „Diktofonas“ („Samsung“), „Garso įrašytuvas“ („Pixel“) ar „Balso pastabos“ („iPhone“).
+  - Atidarykite programėlę „Diktofonas“ („Samsung“), „Garso įrašytuvas“ („Pixel“) ar „Balso pastabos“ („iPhone“).
   - Paspauskite raudoną apskritą mygtuką ir kalbėkite.
-  - Baigę paspauskite sustabdymo mygtuką. „Android“ dar paprašys išsaugoti.
+  - Baigę paspauskite sustabdymo mygtuką. „Android“ telefonas dar paprašys įrašą išsaugoti.
   - Įrašą rasite sąraše – paspauskite trikampį ir klausykitės.
 steps:
   - title: Gydytojas pasakoja, kaip gerti vaistus
@@ -36,32 +36,32 @@ steps:
       Jis kalba greitai, o jums reikės viską prisiminti namie.
     compare:
       - text: Bandyti viską įsiminti
-        why: Namie pusė bus pamiršta.
+        why: Namie pusės nebeprisiminsite.
         good: false
       - text: Skubiai užsirašinėti
         why: Kol rašote, praleidžiate kitą sakinį.
         good: false
-      - text: Paklausti ir įrašyti telefonu
+      - text: Atsiklausti ir įrašyti telefonu
         why: Tinka. Namie išklausysite tiek kartų, kiek reikės.
         good: true
   - title: Įrašykite kelis žodžius
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Diktofonas“ („Samsung“) arba „Garso įrašytuvas“ („Pixel“). Paspauskite raudoną apskritą mygtuką (1) ir pasakykite kelis žodžius. Paspauskite sustabdymo mygtuką (2) ir išsaugokite.
+    text: Atidarykite programėlę „Diktofonas“ („Samsung“) arba „Garso įrašytuvas“ („Pixel“). Paspauskite raudoną apskritą mygtuką (1) ir pasakykite kelis žodžius. Paspauskite sustabdymo mygtuką (2) ir išsaugokite.
     image:
       src: media/shared/recorder/rec-android.svg
       alt: 'Du telefono ekranai. 1 – kairiajame apibrėžtas raudonas apskritas mygtukas. 2 – dešiniajame, kur skaičiuojamas laikas ir matyti garso banga, apibrėžtas mygtukas su raudonu kvadratėliu.'
-    tip: „Pixel“ sustabdymo mygtukas – pauzės ženklas (dvi juostelės). Neradote programos? Programų sąraše ieškokite „diktofonas“ arba „įrašytuvas“.
+    tip: „Pixel“ telefone sustabdymo mygtukas – pauzės ženklas (dvi juostelės). Neradote programėlės? Programėlių sąraše ieškokite žodžio „diktofonas“ arba „įrašytuvas“.
   - title: Įrašykite kelis žodžius
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite „Balso pastabos“ (raudona garso banga juodame fone). Paspauskite raudoną apskritą mygtuką (1) ir pasakykite kelis žodžius. Paspauskite raudoną kvadratėlį (2) – įrašas išsisaugos pats.
+    text: Atidarykite programėlę „Balso pastabos“ (raudona garso banga juodame fone). Paspauskite raudoną apskritą mygtuką (1) ir pasakykite kelis žodžius. Paspauskite raudoną kvadratėlį (2) – įrašas išsisaugos pats.
     image:
       src: media/shared/recorder/rec-iphone.svg
       alt: 'Du telefono ekranai. 1 – kairiajame apibrėžtas raudonas apskritas mygtukas. 2 – dešiniajame, kur skaičiuojamas laikas ir matyti garso banga, apibrėžtas mygtukas su raudonu kvadratėliu.'
-    tip: Neradote programos? Perbraukite pirštu žemyn per pradžios ekrano vidurį ir įrašykite „balso pastabos“.
+    tip: Neradote programėlės? Pradžios ekrano viduryje braukite pirštu žemyn ir įrašykite „balso pastabos“.
   - title: Paklausykite, ką įrašėte
     kind: do
     away: true
@@ -69,6 +69,6 @@ steps:
     image:
       src: media/shared/recorder/rec-listen.svg
       alt: 'Telefono ekrane įrašų sąrašas, viršutinis įrašas pažymėtas. 1 – apačioje apibrėžtas mygtukas su trikampiu.'
-    tip: Įrašą galite nusiųsti kitam per bendrinimo ženklą, kaip ir nuotrauką.
+    tip: Įrašą, kaip ir nuotrauką, galite nusiųsti kitam – paspauskite bendrinimo ženklą.
 ---
-Įrašote kitą žmogų? Pirmiausia jo paklauskite – taip mandagu, o kai kur to reikalauja ir įstatymas.
+Įrašote kitą žmogų? Pirmiausia jo atsiklauskite – taip mandagu, o kai kur to reikalauja ir įstatymas.

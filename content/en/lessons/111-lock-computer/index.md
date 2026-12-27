@@ -5,7 +5,7 @@ order: 351
 group: safe
 reviewed: 2026-12-26
 sensitive: true
-translatedFrom: {lang: lt, source: "fc80c3915d57", practice: "511b1ea56ada"}
+translatedFrom: {lang: lt, source: "90685abcaad0", practice: "230291ce916b"}
 title: Lock the computer when you step away
 summary: Getting up from a computer at work or in a library? Lock it, and nobody else can see your emails.
 minutes: 2

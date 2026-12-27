@@ -35,13 +35,13 @@ level: confident
 ai-stage: create
 teaches: [ai-fix-text]
 uses: [copy-paste, ask-ai]
-skills: {ai-fix-text: Ištaisyti savo teksto klaidas su DI}
+skills: {ai-fix-text: Ištaisyti savo teksto klaidas padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
   - 'Parašykite: „Pataisyk tik klaidas. Nekeisk nei prasmės, nei stiliaus. Surašyk, ką pakeitei.“'
-  - Po prašymu įrašykite savo tekstą – be vardų, adresų, asmens kodų ir sąskaitų numerių.
-  - Palyginkite su savo tekstu. Nepatinka pakeitimas? Palikite savo žodį.
+  - Po prašymu parašykite savo tekstą – be vardų, adresų, asmens kodų ir sąskaitų numerių.
+  - Atsakymą palyginkite su savo tekstu. Nepatinka pakeitimas? Palikite savo žodį.
   - DI gali praleisti klaidą ar pakeisti skaičių. Vardus, datas ir sumas patikrinkite patys.
 open: https://chatgpt.com
 steps:
@@ -55,34 +55,34 @@ steps:
       - text: Puikios būklės dviratis, kurį tikrai verta įsigyti!
         why: Klaidų nėra, bet dingo padangos. Pirkėjas apie jas nesužinos.
         good: false
-  - title: Pabandykite su mūsų skelbimu
+  - title: Pataisykite mūsų skelbimą
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Skelbime tyčia palikome 5 klaidas. „ChatGPT“ jį pataisys per kelias sekundes.
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti** ir rodyklę.
     prompt: |
       Pataisyk tik klaidas. Nekeisk nei prasmės, nei stiliaus. Pirma parašyk pataisytą tekstą, po juo surašyk, ką pakeitei.
       Mano tekstas: „Parduodu keturias kėdes kurios stovėjo virtuvėje. Kėdės tvirtos, tik vieną truputi subraižyta. Atsiimti galima šeštadieni nuo 10 valandos. Jei domina parašykite.“
     image:
       src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašo prisijungti? Užteks nemokamos paskyros.
-  - title: Pabandykite su mūsų skelbimu
+  - title: Pataisykite mūsų skelbimą
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Skelbime tyčia palikome 5 klaidas. „ChatGPT“ jį pataisys per kelias sekundes.
-    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.
+    there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), spauskite V, tada Enter.
     prompt: |
       Pataisyk tik klaidas. Nekeisk nei prasmės, nei stiliaus. Pirma parašyk pataisytą tekstą, po juo surašyk, ką pakeitei.
       Mano tekstas: „Parduodu keturias kėdes kurios stovėjo virtuvėje. Kėdės tvirtos, tik vieną truputi subraižyta. Atsiimti galima šeštadieni nuo 10 valandos. Jei domina parašykite.“
     image:
       src: media/shared/chatgpt/type.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
     tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir įklijuokite. Prašo prisijungti? Užteks nemokamos paskyros.
   - title: Palyginkite, kas pakeista
     kind: do
@@ -98,7 +98,7 @@ steps:
     text: 'Ar tekste (1) liko keturios kėdės, šeštadienis ir 10 valanda? Sąraše (2) ieškokite mūsų klaidų. Turi būti: „kėdes, kurios“, „viena“, „truputį“, „šeštadienį“, „domina, parašykite“.'
     image:
       src: media/shared/chatgpt/fix-check-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. 1 – apibrėžtas pataisytas tekstas, 2 – po juo apibrėžtas pakeitimų sąrašas: senas žodis, rodyklė, naujas žodis.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. 1 – apibrėžtas pataisytas tekstas, 2 – po juo apibrėžtas pakeitimų sąrašas: senas žodis, rodyklė, naujas žodis.'
     tip: Praleido klaidą? Tame pačiame pokalbyje parašykite, kurią. Pakeitė daugiau? Parašykite „Palik mano žodžius, taisyk tik klaidas“.
   - title: Dabar – jūsų tekstas
     kind: do
@@ -118,31 +118,31 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nerašykite vardų, adresų, asmens kodų ir sąskaitų numerių.
-    there: Ten įklijuokite prašymą, po juo parašykite savo tekstą ir paspauskite „Enter“.
+    there: Ten įklijuokite prašymą, po juo parašykite savo tekstą ir paspauskite Enter.
     prompt: 'Pataisyk tik klaidas. Nekeisk nei prasmės, nei stiliaus. Pirma parašyk pataisytą tekstą, po juo surašyk, ką pakeitei. Mano tekstas:'
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
     tip: Tekstas jau parašytas? Nukopijuokite jį ir įklijuokite po prašymu, tada ištrinkite vardus ir numerius. Neturite teksto? Parašykite du sakinius apie daiktą, kurį parduotumėte.
   - title: Patikrinkite ir naudokite
     kind: do
     only: [android, iphone]
     away: true
-    text: Po atsakymu spauskite du lapelius (1) ir įklijuokite į laišką ar skelbimą. Ištrinkite pakeitimų sąrašą (2), įrašykite vardus. Patikrinkite datas, sumas ir ar mintis liko jūsų.
+    text: Po atsakymu spauskite du lapelius (1) ir įklijuokite tekstą į laišką ar skelbimą. Ištrinkite pakeitimų sąrašą (2), įrašykite vardus. Patikrinkite datas ir sumas, pažiūrėkite, ar mintis liko jūsų.
     image:
       src: media/shared/chatgpt/fix-send-phone.svg
-      alt: 'Du telefonai. Pirmame – „ChatGPT“ atsakymas, 1 – po juo esantys du lapeliai, padidinti ir apibrėžti. Antrame – laiškas su įklijuotu tekstu, 2 – apibrėžtas trintinas pakeitimų sąrašas.'
-    tip: 'Nepatinka pakeistas žodis? Įrašykite savo. Įklijuoti: palaikykite pirštą rašymo laukelyje ir paspauskite **Įklijuoti**.'
+      alt: 'Du telefonai. Pirmame – „ChatGPT“ atsakymas, 1 – du lapeliai po juo, padidinti ir apibrėžti. Antrame – laiškas su įklijuotu tekstu, 2 – apibrėžtas pakeitimų sąrašas, kurį reikia ištrinti.'
+    tip: 'Nepatinka pakeistas žodis? Įrašykite savo. Norėdami įklijuoti, palaikykite pirštą ant rašymo laukelio ir paspauskite **Įklijuoti**.'
   - title: Patikrinkite ir naudokite
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Po atsakymu spauskite du lapelius (1) ir įklijuokite į laišką ar skelbimą. Ištrinkite pakeitimų sąrašą (2), įrašykite vardus. Patikrinkite datas, sumas ir ar mintis liko jūsų.
+    text: Po atsakymu spauskite du lapelius (1) ir įklijuokite tekstą į laišką ar skelbimą. Ištrinkite pakeitimų sąrašą (2), įrašykite vardus. Patikrinkite datas ir sumas, pažiūrėkite, ar mintis liko jūsų.
     image:
       src: media/shared/chatgpt/fix-send-computer.svg
-      alt: 'Du langai kompiuteryje. Pirmame – „ChatGPT“ atsakymas, 1 – po juo esantys du lapeliai, padidinti ir apibrėžti. Antrame – laiškas su įklijuotu tekstu, 2 – apibrėžtas trintinas pakeitimų sąrašas.'
-    tip: 'Nepatinka pakeistas žodis? Įrašykite savo. Įklijuoti: spustelėkite rašymo laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+      alt: 'Du langai kompiuteryje. Pirmame – „ChatGPT“ atsakymas, 1 – du lapeliai po juo, padidinti ir apibrėžti. Antrame – laiškas su įklijuotu tekstu, 2 – apibrėžtas pakeitimų sąrašas, kurį reikia ištrinti.'
+    tip: 'Nepatinka pakeistas žodis? Įrašykite savo. Norėdami įklijuoti, spustelėkite rašymo laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
 ---
-Laiškas įstaigai, skelbimas ar žinutė mokytojai. Rašote patys, savais žodžiais, o DI ištaiso tik klaidas.
+Laišką įstaigai, skelbimą ar žinutę mokytojai rašote patys, savais žodžiais, o DI ištaiso tik klaidas.
 
-DI gali klaidą praleisti arba pakeisti tai, ko neprašėte. Todėl paskutinį kartą tekstą perskaitote jūs.
+DI gali klaidą praleisti arba pakeisti tai, ko neprašėte. Todėl prieš siųsdami tekstą dar kartą perskaitykite patys.

@@ -14,7 +14,7 @@ order: 433
 group: safe
 reviewed: 2026-12-26
 title: Skambina ir liepia įsidiegti programą? Padėkite ragelį
-summary: „Bankas“ ar „technikas“ prašo įsidiegti programą, kad padėtų. Tada jis mato jūsų ekraną ir gali išvilioti pinigus.
+summary: „Bankas“ ar „technikas“ prašo įsidiegti programą – esą taip jums padės. Paskui jis mato jūsų ekraną ir gali išvilioti pinigus.
 minutes: 3
 sensitive: true
 recipe: stay-safe
@@ -25,25 +25,25 @@ uses: [spot-scam]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Skambinantysis liepia įsidiegti programą? Padėkite ragelį.
-  - Nė vienas bankas ar įmonė telefonu neprašo nieko diegti.
-  - Su tokia programa svetimas mato jūsų ekraną ir gali valdyti banką.
-  - Jau įsidiegėte? Išjunkite įrenginį ir skambinkite bankui numeriu nuo kortelės.
+  - Joks bankas ir jokia įmonė telefonu neprašo nieko diegti.
+  - Per tokią programą svetimas žmogus mato jūsų ekraną ir gali tvarkyti banko sąskaitą.
+  - Jau įsidiegėte? Išjunkite įrenginį ir skambinkite bankui ant kortelės parašytu numeriu.
 steps:
   - title: Skambina „bankas“
     kind: read
     text: |
-      Balsas mandagus ir skubus. Programos pavadinimas skamba nekaltai, bet ji atiduoda jūsų ekraną svetimam.
+      Balsas mandagus, bet skubina. Programos pavadinimas skamba nekaltai, bet ji atiduoda jūsų ekraną svetimam žmogui.
     example:
       call:
-        - them: Laba diena, banko saugumo skyrius. Jūsų sąskaitą bando apiplėšti. Įsidiekite „AnyDesk“, ir mes viską sutvarkysime.
-        - me: Ačiū. Bankui paskambinsiu numeriu nuo kortelės.
+        - them: Laba diena, banko saugumo skyrius. Kažkas bando pasisavinti pinigus iš jūsų sąskaitos. Įsidiekite „AnyDesk“, ir mes viską sutvarkysime.
+        - me: Ačiū. Bankui paskambinsiu ant kortelės parašytu numeriu.
   - title: Ką darote?
     kind: read
     text: |
       Jis sako, kad laiko nėra ir pinigai tuoj dings.
     compare:
       - text: Įsidiegti programą ir pasakyti jos kodą
-        why: Tada jis matys ekraną ir pats pervės pinigus.
+        why: Tada jis matys ekraną ir pats perves pinigus.
         good: false
       - text: Padėti ragelį ir paskambinti bankui patiems
         why: Tinka. Tikras bankas jūsų sąskaitą sutvarkys ir be programų.
@@ -61,4 +61,4 @@ country:
   step 3 warning: the police number, 112
   step 3 tip: 'where to report a scam in Lithuania: epolicija.lt'
 ---
-Skambinti gali ir „Microsoft“, „interneto tiekėjas“ ar „investicijų vadybininkas“ – žodžiai skiriasi, prašymas tas pats. Programą, kurią jums įvardija nepažįstamas skambinantysis, diekite tik tada, kai patys ieškojote pagalbos ir žinote, su kuo kalbate. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).
+Skambinti gali ir „Microsoft“, „interneto tiekėjas“ ar „investicijų vadybininkas“ – žodžiai skiriasi, prašymas tas pats. Programą, kurią jums įvardija skambinantysis, diekite tik tada, kai patys ieškojote pagalbos ir žinote, su kuo kalbate. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).

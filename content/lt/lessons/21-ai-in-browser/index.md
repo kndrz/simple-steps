@@ -41,7 +41,7 @@ group: safe
 reviewed: 2026-12-20
 unverified: "9 ir 10 žingsniai remiasi „Microsoft“ ir „Google“ pagalbos puslapiais bei „Chrome“ eilučių failais (skaityta 2026-12-20), ne tikru ekranu. Lietuviškų „Edge“ žodžių neturime, todėl 9 žingsnis vietas aprašo. Dar pamatyti: „Edge“ skyrių su „Copilot“ ir jo pirmąjį jungiklį, „Chrome“ DI puslapį ir „Gemini in Chrome“ jungiklį"
 title: "DI naršyklėje: ką jis mato ir kaip jį sustabdyti"
-summary: DI mygtukas naršyklėse „Chrome“ bei „Edge“ ir DI, kuris spaudžia už jus. Ką jis skaito, kur jam ne vieta ir kaip jį išjungti.
+summary: DI mygtukas naršyklėse „Chrome“ ir „Edge“, taip pat DI, kuris spaudžia mygtukus už jus. Ką jis skaito, kur jam ne vieta ir kaip jį išjungti.
 minutes: 20
 recipe: stay-safe
 level: advanced
@@ -52,9 +52,9 @@ platforms: [windows, mac, chromebook]
 short:
   - 'Naršyklėse dabar yra įdiegtas DI: „Copilot“ naršyklėje „Edge“, „Gemini“ naršyklėje „Chrome“ (Lietuvoje „Chrome“ jo dar neturi). Mygtukas viršuje dešinėje atidaro jį šalia puslapio.'
   - Kai ko nors paklausiate, jis perskaito jūsų atidarytą puslapį. Banko, sveikatos ir valstybės paslaugų puslapiuose jo neatidarykite.
-  - Kai kurie DI gali ir spausti bei rašyti už jus. Tai vadinama agentu. Jis gali viską, ką naršyklėje galite jūs.
-  - 'Trys taisyklės agentui: neleiskite jo prie pinigų ir dokumentų, stebėkite, kol jis dirba, slaptažodžius rašykite patys.'
-  - Naudoti to neprivalote. Agentą sustabdo mygtukas skydelyje, o DI išjungia jungiklis naršyklės nustatymuose.
+  - Kai kurie DI gali už jus ir spausti mygtukus, ir rašyti. Toks DI vadinamas agentu. Jis gali viską, ką naršyklėje galite jūs.
+  - 'Trys taisyklės agentui: neleiskite jo prie pinigų ar dokumentų, stebėkite, kol jis dirba, slaptažodžius rašykite patys.'
+  - Naudotis juo neprivalote. Agentą sustabdo mygtukas skydelyje, o DI išjungia jungiklis naršyklės nustatymuose.
 explain:
   image: media/shared/explain/at-your-desk.svg
   alt: Žmogus ir pagalbininkas sėdi prie stalo. Tarp jų – laikraštis, pažymėtas žalia varnele. Kitoje pagalbininko pusėje guli banko kortelė ir laiškas su raudonu kryžiuku.
@@ -62,7 +62,7 @@ explain:
     - DI naršyklėje – tarsi pagalbininkas, kuris skaito, kas guli ant jūsų stalo.
     - 'Laikraštis? Naudinga: jis pasako, kas straipsnyje parašyta.'
     - Banko išrašas? Jis perskaito ir jį – ir perduoda savo įmonei.
-    - Kai kurie pildo formas už jus. Niekada prie pinigų, niekada be priežiūros.
+    - Kai kurie pildo formas už jus. Niekada neleiskite jų prie pinigų ir nepalikite be priežiūros.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   short 1: 'Chrome in Lithuania has no AI button yet (source: the Google list above)'
@@ -80,18 +80,18 @@ steps:
     image:
       src: media/shared/browser/ai-panel.svg
       alt: Naršyklės langas su straipsniu. Viršuje dešinėje apibrėžtas ir skaičiumi 1 pažymėtas mygtukas su spalvota žvaigždute. Straipsnio dešinėje – skydelis su pokalbiu, pažymėtas skaičiumi 2.
-    tip: Su juo kalbate taip pat, kaip [pamokoje apie pirmąjį klausimą](lesson:05-first-ai-question). Tokio mygtuko nėra? Vadinasi, jūsų šalyje ar jūsų paskyrai jis dar neveikia. Lietuvoje 2026 m. gruodį „Copilot“ naršyklėje „Edge“ veikia, o „Gemini“ naršyklėje „Chrome“ – dar ne.
+    tip: Su juo kalbate taip pat kaip [pamokoje apie pirmąjį klausimą](lesson:05-first-ai-question). Tokio mygtuko nėra? Vadinasi, jūsų šalyje ar su jūsų paskyra jis dar neveikia. Lietuvoje 2026 m. gruodį „Copilot“ naršyklėje „Edge“ veikia, o „Gemini“ naršyklėje „Chrome“ – dar ne.
   - title: Paklauskite apie puslapį
     kind: do
     open: {url: https://lt.wikipedia.org, name: Vikipedija}
     text: |
-      Bankas ar el. paštas kitame skirtuke? Uždarykite jį.
+      Bankas ar el. paštas atidarytas kitame skirtuke? Uždarykite jį.
 
       Vikipedijoje atidarykite straipsnį, spauskite DI mygtuką (1), laukelyje (2) parašykite **Apie ką šis puslapis?** ir spauskite rodyklę (3). Nėra DI mygtuko? Spauskite **Toliau**.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'Naršyklė su straipsniu ir DI skydeliu. 1 – apibrėžtas žvaigždutės mygtukas viršuje dešinėje. 2 – laukelis skydelio apačioje su klausimu. 3 – apibrėžtas apvalus mygtukas su rodykle.'
-    tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. Mygtukas prašo prisijungti? Spauskite **Toliau**. „Copilot“ veikia tik tada, kai naršyklėje „Edge“ esate prisijungę su „Microsoft“ paskyra, o „Gemini“ – kai naršyklėje „Chrome“ esate prisijungę prie „Google“. Likusiai pamokai paskyros nereikia. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį.'
+    tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. Paspaudus mygtuką prašoma prisijungti? Spauskite **Toliau**. „Copilot“ veikia tik tada, kai naršyklėje „Edge“ esate prisijungę prie „Microsoft“ paskyros, o „Gemini“ – kai naršyklėje „Chrome“ esate prisijungę prie „Google“. Likusiai pamokai paskyros nereikia. Pirmą kartą pamatysite langą, kuriame parašyta, ką DI skaitys. Jis gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį.'
   - title: Ką jis mato
     kind: read
     text: |
@@ -120,13 +120,13 @@ steps:
   - title: 'DI, kuris spaudžia už jus: agentas'
     kind: read
     text: |
-      Kai kurie DI naršyklėje ne tik atsako. Jie atidaro puslapius, spaudžia mygtukus, pildo formas ir deda prekes į krepšelį. Tai vadinama agentu.
+      Kai kurie DI naršyklėje ne tik atsako. Jie atidaro puslapius, spaudžia mygtukus, pildo formas ir deda prekes į krepšelį. Toks DI vadinamas agentu.
 
       Agentas dirba jūsų naršyklėje, jūsų vardu. Kur esate prisijungę jūs, ten prisijungęs ir agentas.
     image:
       src: media/shared/browser/agent.svg
       alt: 'Interneto puslapis su forma. Pelės žymeklis, šalia kurio mažas pokalbio debesėlis, pats spaudžia mygtuką po forma. Skydelyje dešinėje – žingsnių sąrašas: du pažymėti varnele, vienas dar vykdomas.'
-    tip: 'Šiandien daugumai agentų reikia mokamo plano, o kai kurie veikia tik keliose šalyse. Kiti agento pavadinimai: agento režimas, automatinis naršymas, „naršyti už jus“, veiksmai. Visi reiškia tą patį.'
+    tip: 'Šiuo metu daugumai agentų reikia mokamo plano, o kai kurie veikia tik keliose šalyse. Kiti agento pavadinimai: agento režimas, automatinis naršymas, „naršyti už jus“, veiksmai. Visi reiškia tą patį.'
   - title: Trys taisyklės agentui
     kind: read
     text: |
@@ -170,12 +170,12 @@ steps:
 
       Išjunkite pirmąjį jungiklį (4) – jis leidžia „Copilot“ skaityti puslapius. Grįžkite į pamokos skirtuką lango viršuje.
 
-      Naudojate ne „Edge“? Spauskite **Toliau**.
+      Naudojatės ne „Edge“? Spauskite **Toliau**.
     image:
       src: media/shared/browser/ai-off-edge.svg
       alt: 'Naršyklės nustatymų puslapis. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – kairiojo meniu eilutė su kalbos debesėliu. 4 – pirmasis jungiklis dešinėje, dar įjungtas.'
       marked: [tris taškus, nustatymus su krumpliaračiu, skyrių su žodžiu „Copilot“, pirmąjį jungiklį]
-    tip: Išjungus jungiklį, „Copilot“ jūsų puslapių nebeskaito. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba „Copilot“.
+    tip: Išjungus jungiklį, „Copilot“ jūsų puslapių nebeskaitys. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba „Copilot“.
   - title: Išjunkite naršyklėje „Chrome“
     kind: do
     away: browser
@@ -187,7 +187,7 @@ steps:
       src: media/shared/browser/ai-off-chrome.svg
       alt: 'Naršyklės nustatymai. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – eilutė su žvaigžde kairėje. 4 – eilutė su rodykle ›. 5 – jos puslapio trečiasis jungiklis, įjungtas.'
       marked: [tris taškus, Nustatymai, DI naujovės, „Gemini“ narš. „Chrome“, Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką]
-    tip: Išjungus jungiklį, „Gemini“ nebegaus jūsų puslapio, nebent pats jį jam duosite. Ten pat galite paslėpti jo mygtuką. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba „Gemini“.
+    tip: Išjungus jungiklį, „Gemini“ nebegaus jūsų puslapio, nebent patys jį jam duosite. Ten pat galite paslėpti jo mygtuką. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba „Gemini“.
   - title: Kitų įmonių DI plėtiniai
     kind: read
     text: |
@@ -198,11 +198,11 @@ steps:
       Vis tiek norite plėtinio? Pirmiausia patikrinkite, kas jį sukūrė.
     image:
       src: media/shared/browser/store-maker.svg
-      alt: Vieno plėtinio puslapis parduotuvėje. Po pavadinimu apibrėžta eilutė su kūrėju ir mažu ženkleliu su varnele.
-    tip: Diekite tik iš įmonės svetainės arba „Chrome“ internetinės parduotuvės. Jei plėtinys prašo matyti ir keisti viską visose svetainėse, o jums neaišku kodėl, spauskite **Atšaukti**. Nebenaudojate DI plėtinio? Pašalinkite jį, kaip parodo [plėtinių pamokos 3 žingsnis](lesson:20-browser-extensions/3).
+      alt: Vieno plėtinio puslapis parduotuvėje. Po pavadinimu apibrėžta eilutė su kūrėju ir mažu ženklu su varnele.
+    tip: Diekite tik iš įmonės svetainės arba „Chrome“ internetinės parduotuvės. Jei plėtinys prašo leidimo matyti ir keisti viską visose svetainėse, o jums neaišku kodėl, spauskite **Atšaukti**. Nebenaudojate DI plėtinio? Pašalinkite jį, kaip parodyta [plėtinių pamokos 3 žingsnyje](lesson:20-browser-extensions/3).
 ---
 Naršyklėse „Chrome“, „Edge“ ir kitose dabar yra DI. Jis gali paaiškinti puslapį, kurį skaitote. Kai kurie netgi gali spausti mygtukus už jus.
 
-Ši pamoka parodo, ką tas DI mato, kur jam ne vieta ir kaip jį išjungti. Daugiausia čia skaitymo. Tik 2, 9 ir 10 žingsniuose reikia ką nors padaryti kompiuteryje.
+Šioje pamokoje parodyta, ką tas DI mato, kur jam ne vieta ir kaip jį išjungti. Daugiausia čia reikės skaityti. Tik 2, 9 ir 10 žingsniuose reikia ką nors padaryti kompiuteryje.
 
 Paveikslėliai – paprasti piešiniai. Tikrame ekrane žodžių daugiau, bet viskas yra tose pačiose vietose.

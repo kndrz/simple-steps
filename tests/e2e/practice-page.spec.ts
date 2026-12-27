@@ -90,6 +90,21 @@ test('linked from the lists of lessons and from My progress, as a plain link and
   await expect(page.locator('.site-header [href$="practice/"]')).toHaveCount(0);
 });
 
+test('"Check yourself" from Practise: the questions, then back to Practise; nothing finished or stored', async ({ page }) => {
+  await page.goto('practice/');
+  const check = page.locator('[data-practice-check]').first();
+  await check.click();
+  await expect(page).toHaveURL(/\/check\/#from=practice$/);
+  // Practise is a door to each practice, not a list to finish: no "Finish the lesson".
+  await expect(page.locator('[data-check-finish]')).toBeHidden();
+  const back = page.locator('[data-check-way="practice"]');
+  await expect(back).toBeVisible();
+  await back.locator('a').click();
+  await expect(page).toHaveURL(/\/practice\/$/);
+  const stored = await page.evaluate(() => JSON.stringify(Object.values(localStorage)));
+  expect(stored).not.toContain('finishedAt');
+});
+
 test('without JavaScript: the same rows and links', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();

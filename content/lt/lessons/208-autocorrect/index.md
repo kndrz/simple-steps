@@ -28,7 +28,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "Žodžiai paimti iš „Google“ ir „Apple“ puslapių bei sistemos vertimų, bet tikrame telefone niekas nematė „Gboard“ jungiklio žodžio, pasiūlymų juostos su savo žodžiu ir „Samsung“ klaviatūros kelio"
 title: Kad telefonas nekeistų jūsų žodžių
-summary: Telefonas vardus ir lietuviškus žodžius pakeičia į kitus? Atšaukite pakeitimą arba išjunkite automatinį taisymą.
+summary: Telefonas vardus ir lietuviškus žodžius pakeičia kitais? Atšaukite pakeitimą arba išjunkite automatinį taisymą.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -37,10 +37,10 @@ skills: {autocorrect: Išjungti automatinį žodžių taisymą telefone}
 uses: [type-text]
 platforms: [android, iphone]
 short:
-  - Telefonas pakeitė žodį į kitą? Iš karto atšaukite.
+  - Telefonas pakeitė žodį kitu? Iš karto atšaukite.
   - „Android“ telefone paspauskite rodyklę su kryželiu, „iPhone“ – pabrauktą žodį ir savo žodį virš jo.
   - Keičia per dažnai? Klaviatūros nustatymuose išjunkite automatinį taisymą.
-  - Toliau telefonas rašys tiksliai taip, kaip spausite.
+  - Nuo tol telefonas rašys tiksliai tai, ką spausite.
 steps:
   - title: Atšaukite vieną pakeitimą
     kind: do
@@ -59,22 +59,22 @@ steps:
     image:
       src: media/shared/autocorrect/undo-iphone.svg
       alt: 'Telefonas su žinute ir klaviatūra. Šalia padidinta: 1 – apibrėžtas mėlynai pabrauktas žodis, 2 – langelis virš jo su kitu žodžiu.'
-    tip: Pabraukimas trumpam. Dingo? Ištrinkite žodį ir parašykite iš naujo.
+    tip: Pabraukimas matomas trumpai. Dingo? Ištrinkite žodį ir parašykite iš naujo.
   - title: Išjunkite automatinį taisymą
     kind: do
     only: [android]
     away: true
-    text: Rašydami paspauskite krumpliaratį virš klaviatūros (1). Spauskite **Teksto taisymas** (2) ir išjunkite **Automatinis taisymas** (3).
+    text: Rašydami paspauskite krumpliaratį virš klaviatūros (1). Spauskite **Teksto taisymas** (2) ir išjunkite jungiklį **Automatinis taisymas** (3).
     image:
       src: media/shared/autocorrect/off-android.svg
       alt: 'Trys telefonai. 1 – virš klaviatūros apibrėžtas krumpliaratis. 2 – sąraše apibrėžta eilutė. 3 – kitame sąraše apibrėžtas įjungtas jungiklis.'
       marked: [Teksto taisymas, Automatinis taisymas]
-    tip: Krumpliaračio nėra? Paspauskite keturių kvadratėlių ženklą, tada „Daugiau“ ir „Nustatymai“. „Samsung“ klaviatūroje krumpliaratis veda į nustatymus – ieškokite išmaniojo rašymo ir išjunkite automatinį keitimą.
+    tip: Krumpliaračio nėra? Paspauskite keturių kvadratėlių ženklą, tada „Daugiau“ ir „Nustatymai“. „Samsung“ klaviatūroje krumpliaratis atidaro nustatymus – ieškokite išmaniojo rašymo ir išjunkite automatinį keitimą.
   - title: Išjunkite automatinį taisymą
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai**, tada **Bendrieji**. Spauskite **Klaviatūra** (1) ir išjunkite **Automatinis taisymas** (2).
+    text: Atidarykite programėlę **Nustatymai**, tada skiltį **Bendrieji**. Spauskite **Klaviatūra** (1) ir išjunkite jungiklį **Automatinis taisymas** (2).
     image:
       src: media/shared/autocorrect/off-iphone.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė. 2 – kitame puslapyje apibrėžtas įjungtas jungiklis.'
@@ -83,10 +83,10 @@ steps:
   - title: Parašykite savo žodį
     kind: do
     away: true
-    text: Žinutėse parašykite savo pavardę ar gatvę, pavyzdžiui, „Žemaitės gatvė“. Telefonas jos nebekeis.
+    text: Žinučių programėlėje parašykite savo pavardę ar gatvės pavadinimą, pavyzdžiui, „Žemaitės gatvė“. Telefonas jų nebekeis.
     image:
       src: media/shared/basics/type-box.svg
       alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsidariusi klaviatūra.
     tip: Siųsti nebūtina. Žodis vis tiek keičiasi? Gal įjungta kita klaviatūra – patikrinkite jos nustatymus.
 ---
-Norite, kad telefonas vėl taisytų? Tame pačiame lange jungiklį vėl įjunkite.
+Norite, kad telefonas vėl taisytų? Tame pačiame lange vėl įjunkite jungiklį.

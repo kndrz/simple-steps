@@ -33,7 +33,7 @@ unverified: "niekas neprisijungė ir paveikslėlio neprašė: žingsniai – iš
 order: 418
 group: talk
 reviewed: 2026-12-26
-title: Paveikslėlis gimtadienio atvirukui su DI
+title: Paveikslėlį gimtadienio atvirukui sukurs DI
 summary: Parašote vieną sakinį, ir DI sukuria paveikslėlį. Pridedate savo sveikinimą ir išsiunčiate.
 minutes: 5
 recipe: how-to
@@ -41,25 +41,25 @@ level: confident
 ai-stage: create
 teaches: [ai-picture]
 uses: [copy-paste, ask-ai]
-skills: {ai-picture: Sukurti paveikslėlį su DI}
+skills: {ai-picture: Paprašyti DI sukurti paveikslėlį}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Žemiau paspauskite **Atidaryti chatgpt.com**. Gali prašyti prisijungti – užteks nemokamos paskyros.
-  - Parašykite, kokiai progai paveikslėlis ir kas jame nupiešta. Pridėkite „be jokių žodžių“.
+  - Žemiau paspauskite **Atidaryti chatgpt.com**. „ChatGPT“ gali paprašyti prisijungti – užteks nemokamos paskyros.
+  - Parašykite, kokiai progai paveikslėlis ir ką jame nupiešti. Pabaigoje pridėkite „be jokių žodžių“.
   - Telefone palaikykite pirštą ant paveikslėlio, kompiuteryje spustelėkite jį dešiniuoju pelės mygtuku. Išsaugokite.
   - Nusiųskite jį su savo sveikinimu.
   - Nemokamų paveikslėlių skaičius ribotas. Pasiekėte ribą? Bandykite vėliau. Mokėti nereikia.
 open: https://chatgpt.com
 steps:
-  - title: 'Pažiūrėkite: koks prašymas tinka'
+  - title: Pažiūrėkite, koks prašymas tinka
     kind: read
-    text: „ChatGPT“ gali prašyti prisijungti. Užteks nemokamos paskyros, ją padės susikurti [16 pamoka](lesson:16-chatgpt). Žodžius paveikslėlyje DI kartais parašo su klaidomis, todėl sveikinimą rašysite patys.
+    text: „ChatGPT“ gali paprašyti prisijungti. Užteks nemokamos paskyros, ją padės susikurti [16 pamoka](lesson:16-chatgpt). Žodžius paveikslėlyje DI kartais parašo su klaidomis, todėl sveikinimą rašysite patys.
     compare:
       - text: Nupiešk atviruką.
-        why: DI nežino nei progos, nei ką piešti. Teks spėlioti.
+        why: DI nežino nei progos, nei ką piešti, todėl spėlios.
         good: false
       - text: 'Sukurk paveikslėlį gimtadienio atvirukui: lauko gėlių puokštė baltame ąsotyje, akvarelė, be jokių žodžių.'
-        why: Aišku, kokia proga, kas nupiešta ir kokiu stiliumi.
+        why: Aišku, kokia proga, ką piešti ir kokiu stiliumi.
         good: true
       - text: Padaryk atviruką iš kaimyno Jono nuotraukos.
         why: Kito žmogaus nuotraukos DI nesiųskite. Gražiai atrodys ir gėlės ar tortas.
@@ -69,12 +69,12 @@ steps:
     only: [android, iphone]
     sensitive: true
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: Teko prisijungti prie „ChatGPT“? Įklijuokite vėl.
-    there: Palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
+    text: Teko prisijungti prie „ChatGPT“? Prašymą įklijuokite dar kartą.
+    there: Palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada – rodyklę.
     prompt: 'Sukurk paveikslėlį gimtadienio atvirukui: lauko gėlių puokštė baltame ąsotyje, akvarelė, be jokių žodžių.'
     image:
       src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Paveikslėlio gali tekti palaukti kelias minutes. Rašo, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. Bandykite vėliau – dažnai „ChatGPT“ parašo, kada. Mokėti nereikia.
   - title: Paprašykite paveikslėlio
@@ -82,12 +82,12 @@ steps:
     only: [windows, mac, chromebook]
     sensitive: true
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: Teko prisijungti prie „ChatGPT“? Įklijuokite vėl.
-    there: Spustelėkite laukelį, spauskite Ctrl ir V („Mac“ – Cmd ir V), tada Enter.
+    text: Teko prisijungti prie „ChatGPT“? Prašymą įklijuokite dar kartą.
+    there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada – Enter.
     prompt: 'Sukurk paveikslėlį gimtadienio atvirukui: lauko gėlių puokštė baltame ąsotyje, akvarelė, be jokių žodžių.'
     image:
       src: media/shared/chatgpt/type.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas.'
     tip: Paveikslėlio gali tekti palaukti kelias minutes. Rašo, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. Bandykite vėliau – dažnai „ChatGPT“ parašo, kada. Mokėti nereikia.
   - title: Išsaugokite paveikslėlį
     kind: do
@@ -97,7 +97,7 @@ steps:
       src: media/shared/chatgpt/image-save-android.svg
       alt: '„ChatGPT“ „Android“ telefone, pokalbyje – nupieštos gėlės. Dešinėje padidinta: 1 – pirštas ant paveikslėlio, 2 – meniu apibrėžta eilutė su rodykle žemyn.'
       marked: [Atsisiųsti vaizdą]
-    tip: Meniu neatsirado? Paspauskite paveikslėlį, kad jis atsidarytų, ir ieškokite rodyklės žemyn. Norite kitokio? Tame pačiame pokalbyje parašykite, ką pakeisti.
+    tip: Meniu neatsirado? Paspauskite paveikslėlį, kad jis atsidarytų, ir ieškokite rodyklės žemyn. Norite kitokio paveikslėlio? Tame pačiame pokalbyje parašykite, ką pakeisti.
   - title: Išsaugokite paveikslėlį
     kind: do
     only: [iphone]
@@ -105,7 +105,7 @@ steps:
     image:
       src: media/shared/chatgpt/image-save-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com, pokalbyje – nupieštos gėlės. Dešinėje padidinta: 1 – pirštas ant paveikslėlio, 2 – meniu apibrėžta eilutė su rodykle žemyn.'
-    tip: Meniu neatsirado? Paspauskite paveikslėlį, kad jis atsidarytų, ir ieškokite rodyklės žemyn. Norite kitokio? Tame pačiame pokalbyje parašykite, ką pakeisti.
+    tip: Meniu neatsirado? Paspauskite paveikslėlį, kad jis atsidarytų, ir ieškokite rodyklės žemyn. Norite kitokio paveikslėlio? Tame pačiame pokalbyje parašykite, ką pakeisti.
   - title: Išsaugokite paveikslėlį
     kind: do
     only: [windows, chromebook]
@@ -115,11 +115,11 @@ steps:
       alt: '„ChatGPT“ puslapis kompiuteryje, pokalbyje – nupieštos gėlės. 1 – pelės rodyklė ant paveikslėlio, 2 – šalia atsiradusiame meniu apibrėžta eilutė.'
       marked: [Išsaugoti vaizdą kaip]
       unmarked: {Įrašyti: later, Išsaugoti: later}
-    tip: Be pelės? Jutikliniu pultu spustelėkite dviem pirštais. Norite kitokio paveikslėlio? Tame pačiame pokalbyje parašykite, ką pakeisti.
+    tip: Neturite pelės? Jutiklinį pultą spustelėkite dviem pirštais. Norite kitokio paveikslėlio? Tame pačiame pokalbyje parašykite, ką pakeisti.
   - title: Išsaugokite paveikslėlį
     kind: do
     only: [mac]
-    text: Laikykite klavišą „Control“ (1) ir spustelėkite paveikslėlį (2). Meniu pasirinkite Išsaugoti vaizdą kaip (**Save Image As**) (3), tada Išsaugoti (**Save**).
+    text: Laikydami nuspaustą klavišą Control (1), spustelėkite paveikslėlį (2). Meniu pasirinkite Išsaugoti vaizdą kaip (**Save Image As**) (3), tada Išsaugoti (**Save**).
     image:
       src: media/shared/chatgpt/image-save-mac.svg
       alt: '„ChatGPT“ puslapis „Mac“ kompiuteryje, pokalbyje – nupieštos gėlės. 1 – klavišas su kampeliu, 2 – pelės rodyklė ant paveikslėlio, 3 – šalia atsiradusiame meniu apibrėžta eilutė.'
@@ -130,16 +130,16 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Atidarykite pokalbį su tuo žmogumi. Paspauskite paveikslėlio ženklą (1) ir pasirinkite naująjį paveikslėlį. Parašykite savo sveikinimą (2) ir siųskite (3).
+    text: Atidarykite pokalbį su žmogumi, kurį sveikinate. Paspauskite paveikslėlio ženklą (1) ir pasirinkite naująjį paveikslėlį. Parašykite savo sveikinimą (2) ir išsiųskite (3).
     image:
       src: media/shared/phone/card-send.svg
       alt: 'Du telefonai su tuo pačiu pokalbiu. 1 – laukelio gale apibrėžtas paveikslėlio ženklas. 2 – po pridėtu gėlių paveikslėliu apibrėžtas parašytas tekstas. 3 – siuntimo rodyklė.'
-    tip: Paveikslėlio ženklo nėra? Paspauskite pliusą ar sąvaržėlę. Naujojo paveikslėlio nematyti? Ieškokite tarp atsisiuntimų. Išsisiuntė iš karto? Sveikinimą parašykite kita žinute.
+    tip: Paveikslėlio ženklo nėra? Paspauskite pliusą ar sąvaržėlę. Naujojo paveikslėlio nematyti? Ieškokite tarp atsisiuntimų. Paveikslėlis išsisiuntė iš karto? Sveikinimą parašykite kita žinute.
   - title: Nusiųskite su savo sveikinimu
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: El. pašte pradėkite laišką tam žmogui ir parašykite savo sveikinimą. Spustelėkite sąvaržėlę (1), pasirinkite išsaugotą paveikslėlį ir išsiųskite.
+    text: El. pašte pradėkite laišką žmogui, kurį sveikinate, ir parašykite savo sveikinimą. Spustelėkite sąvaržėlę (1), pasirinkite išsaugotą paveikslėlį ir išsiųskite.
     image:
       src: media/shared/email/email-attach-computer.svg
       alt: 'Naujo laiško langas kompiuteryje. 1 – lango apačioje apibrėžta sąvaržėlė.'

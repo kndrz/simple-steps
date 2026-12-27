@@ -26,7 +26,7 @@ status: published
 order: 6
 group: life
 reviewed: 2026-12-24
-title: Laiško nuotrauka – paklauskite DI
+title: Nufotografuokite laišką ir paklauskite DI
 summary: Neaiškus laiškas ar sąskaita? Nufotografuokite ir paklauskite DI, ką daryti ir iki kada.
 minutes: 5
 recipe: how-to

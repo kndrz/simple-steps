@@ -18,7 +18,7 @@
 # media/shared/basics/settings-search.svg).
 id: 134-search-settings
 status: published
-translatedFrom: {lang: lt, source: "6a0c3802d016", practice: "5ac1e4ae6d7e"}
+translatedFrom: {lang: lt, source: "aefeac9d48c5", practice: "ff3cfdc3c36f"}
 order: 374
 group: device
 reviewed: 2026-12-26

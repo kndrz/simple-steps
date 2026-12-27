@@ -178,7 +178,11 @@ const written = (l: string, key: string, device: string) =>
 
 test("the way back under the key follows the device: the address's device, else the browser's", async ({ browser }) => {
   const steps = openSteps().filter((s) => s.lang === config.defaultLocale);
-  const shared = steps.find((s) => !/\/(android|iphone|windows|mac|chromebook)\/\d+\/$/.test(s.path));
+  const shared = steps.find(
+    (s) =>
+      !/\/(android|iphone|windows|mac|chromebook)\/\d+\/$/.test(s.path) &&
+      !readFileSync(`dist/${s.path}index.html`, 'utf8').includes('data-phones-only'),
+  );
   test.skip(!shared, 'no step opens a website');
   const l = config.defaultLocale;
   for (const [family, userAgent] of Object.entries(agents)) {

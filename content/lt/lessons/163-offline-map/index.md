@@ -23,14 +23,14 @@ skills: {offline-map: Atsisiųsti žemėlapį naudoti be interneto}
 platforms: [android, iphone]
 short:
   - Namie, prisijungę prie „Wi-Fi“, atidarykite „Google“ žemėlapius.
-  - Profilio nuotrauka, „Neprisijungus pasiekiami žemėlapiai“, „Pasirinkite savo žemėlapį“.
+  - Paspauskite profilio nuotrauką, tada „Neprisijungus pasiekiami žemėlapiai“ ir „Pasirinkite savo žemėlapį“.
   - Į mėlyną rėmelį sutalpinkite sritį ir paspauskite „Atsisiųsti“.
-  - Be interneto veiks žemėlapis ir vairavimo nuorodos, bet ne ėjimo ar autobuso.
+  - Be interneto veiks žemėlapis ir maršrutas automobiliu, bet ne pėsčiomis ar autobusu.
 steps:
   - title: Raskite atsisiųstus žemėlapius
     kind: do
     away: true
-    text: Prisijunkite prie „Wi-Fi“ ir atidarykite „Google“ žemėlapius („iPhone“ – pirma įdiekite juos iš „App Store“). Dešinėje viršuje paspauskite profilio nuotrauką (1), tada **Neprisijungus pasiekiami žemėlapiai** (2).
+    text: Prisijunkite prie „Wi-Fi“ ir atidarykite „Google“ žemėlapius („iPhone“ telefone pirma įdiekite juos iš „App Store“). Dešinėje viršuje paspauskite profilio nuotrauką (1), tada **Neprisijungus pasiekiami žemėlapiai** (2).
     image:
       src: media/shared/maps/map-open.svg
       alt: 'Du telefonai. 1 – žemėlapyje, paieškos juostos gale, apibrėžta apvali profilio nuotrauka. 2 – meniu apibrėžta eilutė su perbrauktu debesėliu.'
@@ -38,7 +38,7 @@ steps:
   - title: Pasirinkite sritį
     kind: do
     away: true
-    text: Paspauskite **Pasirinkite savo žemėlapį** (1). Pastumkite žemėlapį ir suimkite jį dviem pirštais, kad visa kelionės vieta tilptų mėlyname rėmelyje (2).
+    text: Paspauskite **Pasirinkite savo žemėlapį** (1). Pastumkite žemėlapį ir suglauskite ant jo du pirštus, kad visa kelionės vieta tilptų mėlyname rėmelyje (2).
     image:
       src: media/shared/maps/map-select.svg
       alt: 'Du telefonai. 1 – viršuje apibrėžta mėlyna eilutė su žemėlapio ženklu. 2 – žemėlapyje apibrėžtas mėlynas rėmelis.'
@@ -46,11 +46,11 @@ steps:
   - title: Atsisiųskite
     kind: do
     away: true
-    text: Paspauskite **Atsisiųsti** (1) ir palaukite. Kai baigs, sritis atsiras sąraše (2).
+    text: Paspauskite **Atsisiųsti** (1) ir palaukite. Kai žemėlapis bus atsisiųstas, sritis atsiras sąraše (2).
     image:
       src: media/shared/maps/map-download.svg
       alt: 'Du telefonai. 1 – apačioje apibrėžtas mėlynas mygtukas. 2 – sąraše apibrėžta nauja sritis su žalia varnele.'
       marked: [Atsisiųsti]
     tip: Telefone mažai vietos? Rinkitės mažesnę sritį – miestą, ne visą šalį.
 ---
-Be interneto programėlę naudokite kaip įprasta. Vairavimo nuorodos veiks, jei visas kelias yra atsisiųstoje srityje; ėjimo ir viešojo transporto nuorodos – ne. Žemėlapis po kurio laiko pasensta, tad prieš kitą kelionę jį atnaujinkite.
+Be interneto programėle naudokitės kaip įprasta. Maršrutą automobiliu ji rodys, jei visas kelias yra atsisiųstoje srityje; maršruto pėsčiomis ar viešuoju transportu – ne. Žemėlapis po kurio laiko pasensta, tad prieš kitą kelionę jį atnaujinkite.

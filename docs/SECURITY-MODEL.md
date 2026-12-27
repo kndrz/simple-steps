@@ -70,7 +70,7 @@ section "Turn on saving progress". Records of processing: [ROPA.md](ROPA.md); br
 | Created / last active / warned dates | Purge idle accounts | Same |
 | Login codes (only an HMAC with `CODE_HASH_SECRET`, plain SHA-256 if unset, plus tries) | Log in; count send limits and wrong tries | 10 minutes valid; rows deleted by the nightly purge 24-48 h after creation |
 | Progress cards (word code → seen steps and finished flags by lesson number, the same short text as the card's QR code, at most 1,800 characters ([Known limits](ARCHITECTURE.md#known-limits)); no dates, email, name or device id in it; cards kept before hold the same as JSON, every date = the day the card was made) | Restore on a device without an account; made only when the learner presses "Make the words" | `inactiveAccountMonths` after the last use; not linked to an account, so they survive account deletion (the delete question says so) |
-| Technical log | Operations | Warnings and errors only (`logs.minLevel = 4`): time, method, path, status, User-Agent; **no IP, no account id, no body**; codes are never in a URL; 7 days |
+| Technical log | Operations | The server's own messages only (a failed email, a limit reached, a setting missing, one line per start; `logs.minLevel = 9`, ours at 12): **no request, no IP, no account id, no body**; a refused request (404, 413, 429 …) leaves no row, so no visitor can fill the disk with them; 7 days |
 | Encrypted backups (operator) | Restore after a failure | At most 30 days of rotation, so deleted accounts are gone from backups within 30 days |
 
 The email sender keeps its own delivery log (recipient, time, status) for its own retention; the
@@ -100,5 +100,5 @@ key lives in the browser's `localStorage` (`<siteId>:sessions:v1`), not in a coo
 - HTTPS proxy in front that **overwrites** `X-Forwarded-For` (nginx: `proxy_set_header X-Forwarded-For $remote_addr;`), `TRUSTED_PROXY_HEADERS` set, and only `/api/ss/*` + `/api/health` passed on ([FORKING.md](FORKING.md)).
 - Secrets in `deploy/.env`: `CODE_HASH_SECRET`, `PB_ENCRYPTION_KEY` (32 characters).
 - Encrypted backups, at most 30 days of rotation; test a restore once.
-- Keep PocketBase updated (Dependabot watches the Docker images, not `server/binaries.json`: check releases monthly).
+- Keep PocketBase updated (Dependabot watches the Docker images, not `server/binaries.json`: check releases monthly). PocketBase left GitHub after 0.40.6: its releases page on GitHub is archived, and new versions are published only at `ganigeorgiev.com/pocketbase/pocketbase` (PocketBase's own announcement in its 0.40.6 release notes). Look there, and take the archives and their checksums from there (`server/binaries.json` and `server/Dockerfile` name the download address).
 - Write a breach into [BREACH-LOG.md](BREACH-LOG.md) and tell the authority within 72 hours if it is likely to harm learners.

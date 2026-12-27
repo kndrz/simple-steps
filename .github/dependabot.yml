@@ -42,7 +42,8 @@ updates:
   # get no pull request at all, and a second, Playwright-only npm entry for / is not allowed (the
   # directories of one ecosystem must not overlap). So the two arrive as two pull requests: do them by
   # hand together in one branch (package.json + lock + Containerfile tag and digest), then close both.
-  # PocketBase itself (server/binaries.json) is not seen by Dependabot: check its releases monthly.
+  # PocketBase itself (server/binaries.json) is not seen by Dependabot: check its releases monthly, at
+  # ganigeorgiev.com/pocketbase/pocketbase (it left GitHub after 0.40.6; docs/SECURITY-MODEL.md).
   - package-ecosystem: docker
     directories: [/, /server, /deploy]
     schedule:

@@ -4,7 +4,7 @@ status: published
 order: 432
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "737f7f01d8cd", practice: "60d8fbcaeb14"}
+translatedFrom: {lang: lt, source: "54ab4772bcb3", practice: "83bf3e40eeee"}
 countryChecked: [step 3 warning, step 3 tip]
 title: An online friend asks for money? Stop
 summary: A new friend online, long chats, and then money is needed fast. How to spot a scammer, even when they feel close.

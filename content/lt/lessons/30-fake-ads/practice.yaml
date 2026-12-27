@@ -6,10 +6,10 @@ check:
   - question: Kuri reklama įtartina?
     answers:
       - text: „Žieminės padangos –20 % iki sekmadienio, visuose servisuose.“
-        why: 'Įprasta akcija: nei žinomo veido, nei pelno pažadų.'
+        why: 'Įprasta akcija: nėra nei žinomo žmogaus, nei pelno pažadų.'
       - text: '„Žinomas gydytojas: lašai išgydo sąnarius per savaitę. Palikite numerį.“'
         right: true
-        why: Žinomas veidas, stebuklas ir prašymas palikti numerį – netikros reklamos ženklai.
+        why: Žinomas žmogus, stebuklas ir prašymas palikti numerį – netikros reklamos ženklai.
       - text: „Kavinė Kaune ieško virėjos.“
         why: 'Įprastas darbo skelbimas: pelno nežada, numerio neprašo.'
   - question: 'Draugė sako: „Bet juk ji pati kalba vaizdo įraše!“ Ką atsakote?'
@@ -20,7 +20,7 @@ check:
       - text: Tada, matyt, tiesa. Juk vaizdo įrašo nesuklastosi.
         why: 'Šiandien veidas ir balsas nieko neįrodo: DI moka sukurti abu.'
       - text: Įnešk nedaug ir pažiūrėsi, ar išmoka.
-        why: Ir nedaug atitektų sukčiams, o paskui jie prašytų daugiau.
+        why: Ir ta nedidelė suma atitektų sukčiams, o paskui jie prašytų daugiau.
   - question: '„Konsultantas“ sako: pelną atsiimsite, kai pervesite 500 € mokestį. Ką darote?'
     answers:
       - text: Nepervedu ir skambinu savo bankui.
@@ -29,4 +29,4 @@ check:
       - text: Pervedu – pelnas juk didesnis.
         why: Pelno nėra. Po šio mokesčio bus kitas.
       - text: Deruosi dėl mažesnio mokesčio.
-        why: Bet koks mokestis atitektų sukčiams. Nieko nepervesdami skambinkite bankui.
+        why: Bet koks mokestis atitektų sukčiams. Nieko neperveskite ir skambinkite bankui.

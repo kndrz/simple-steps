@@ -8,7 +8,7 @@ check:
         why: Gali ir nesuprasti. Prieš siųsdami pataisykite žodį.
       - text: Pataisau tą žodį ir siunčiu.
         right: true
-        why: Telefonas kartais nugirsta ne tą žodį. Užtenka pataisyti vieną.
+        why: Telefonas kartais išgirsta ne tą žodį. Užtenka pataisyti vieną.
       - text: Ištrinu viską ir rašau ranka.
         why: Nereikia. Pataisykite tik neteisingą žodį.
   - question: Paspaudėte mikrofoną pirmą kartą, ir telefonas klausia, ar leisti naudotis mikrofonu. Ką darote?

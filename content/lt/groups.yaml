@@ -34,5 +34,5 @@ groups:
     icon: landmark
   - id: safe
     title: Saugumas
-    summary: Slaptažodžiai, sukčiai ir kaip pasitikrinti įtartiną žinutę.
+    summary: Slaptažodžiai, sukčiai ir kaip patikrinti įtartiną žinutę.
     icon: shield-check

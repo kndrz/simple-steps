@@ -17,7 +17,7 @@ order: 155
 group: life
 reviewed: 2026-12-24
 unverified: "Mygtukų žodžiai ir piešiniai paimti iš „Google“ ir „Apple“ pagalbos puslapių (skaityta 2026-12-24), ne iš tikro ekrano. Dar pamatyti: „iPhone“ maršruto pradžios mygtuką („Apple“ tekste – „Pradėti“, jo paveikslėlio aprašyme – „Pirmyn“) ir kaip baigti maršrutą, „Android“ mygtukus „Nuorodos“, „Pradėti“, „Uždaryti“ ir kelionės būdų eilutę"
-title: Raskite kelią su telefonu
+title: Raskite kelią telefonu
 summary: Telefonas parodo kelią pėsčiomis, automobiliu ar autobusu. Užtenka žemėlapių programėlės, kuri jau yra telefone.
 minutes: 5
 recipe: how-to
@@ -28,8 +28,8 @@ platforms: [android, iphone]
 short:
   - Atidarykite programėlę „Žemėlapiai“ ir paieškoje parašykite, kur norite nueiti.
   - 'Paspauskite maršruto mygtuką ir pasirinkite, kaip keliausite: automobiliu, autobusu ar pėsčiomis.'
-  - 'Paspauskite **Pradėti** („iPhone“ – žalią mygtuką) ir sekite nurodymus.'
-  - Pirmą kartą išbandykite su vieta, kurią žinote.
+  - 'Paspauskite **Pradėti** („iPhone“ – žalią mygtuką) ir keliaukite pagal nurodymus.'
+  - Pirmą kartą ieškokite kelio į vietą, kurią žinote.
 steps:
   - title: Taip telefonas rodo kelią
     kind: read
@@ -49,7 +49,7 @@ steps:
     image:
       src: media/shared/maps/search-android.svg
       alt: 'Žemėlapis „Android“ telefone. Apibrėžtas paieškos laukelis viršuje.'
-    tip: Programėlės nerandate? Visų programėlių sąraše ieškokite „Žemėlapių“ arba atidarykite aplanką „Google“.
+    tip: Programėlės nerandate? Visų programėlių sąraše ieškokite pavadinimo „Žemėlapiai“ arba atidarykite aplanką „Google“.
   - title: Suraskite vietą
     kind: do
     only: [iphone]
@@ -105,4 +105,4 @@ steps:
       alt: 'Maršrutai „iPhone“ telefone. Žalias mygtukas su rodykle prie pirmo maršruto padidintas šalia ir apibrėžtas.'
     tip: Nuklydote? Programėlė pati randa naują kelią.
 ---
-Taip pat rasite kelią į naują vietą: pas gydytoją, į svečius ar į stotį.
+Lygiai taip rasite kelią ir į naują vietą: pas gydytoją, į svečius ar į stotį.

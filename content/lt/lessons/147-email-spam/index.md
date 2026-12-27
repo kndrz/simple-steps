@@ -23,33 +23,33 @@ skills: {email-spam: Rasti laišką šlamšto aplanke}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Laukiamas laiškas neatėjo? Pirmiausia pažiūrėkite aplanke **Šlamštas**.
-  - Telefone – „Gmail“ meniu viršuje kairėje, tada **Šlamštas**.
-  - Kompiuteryje – kairėje **Daugiau**, tada **Šlamštas**.
+  - Telefone paspauskite „Gmail“ meniu viršuje kairėje, tada **Šlamštas**.
+  - Kompiuteryje kairėje spustelėkite **Daugiau**, tada **Šlamštas**.
   - Radote? Pažymėkite **Ne šlamštas** – kiti tokie laiškai ateis kaip įprasta.
   - Tikro šlamšto nuorodų nespauskite.
 steps:
   - title: Kodas neatėjo
     kind: read
     text: |
-      Svetainė sako, kad išsiuntė kodą el. paštu. Gautuosiuose jo nėra.
+      Svetainėje rašoma, kad kodas išsiųstas el. paštu. Gautuosiuose jo nėra.
     compare:
       - text: Prašyti naujo kodo vėl ir vėl
         why: Nauji kodai gali patekti ten pat. Tik sugaišite laiko.
         good: false
       - text: Pažiūrėti aplanke „Šlamštas“
-        why: Tinka. Pašto dėžutė kartais suklysta ir laišką padeda ten.
+        why: Tinka. Pašto dėžutė kartais suklysta ir laišką įdeda ten.
         good: true
-  - title: Atidarykite šlamštą
+  - title: Atidarykite šlamšto aplanką
     kind: do
     only: [android, iphone]
     away: true
-    text: Atidarykite „Gmail“. Viršuje kairėje paspauskite meniu (1), tada **Šlamštas** (2).
+    text: Atidarykite programėlę „Gmail“. Viršuje kairėje paspauskite meniu (1), tada **Šlamštas** (2).
     image:
       src: media/shared/spam/spam-phone.svg
       alt: 'Du telefonai. 1 – viršuje kairėje apibrėžtas trijų brūkšnių ženklas. 2 – atsidariusiame sąraše apibrėžta eilutė su šauktuko ženklu.'
       marked: [Šlamštas]
     tip: Nematote eilutės? Slinkite sąrašą žemyn.
-  - title: Atidarykite šlamštą
+  - title: Atidarykite šlamšto aplanką
     kind: do
     only: [windows, mac, chromebook]
     away: true
@@ -79,4 +79,4 @@ steps:
       marked: [Ne šlamštas]
     tip: Laiškas grįš į gautuosius, o kiti iš to siuntėjo ateis kaip įprasta.
 ---
-Šlamšte dažniausiai guli tikras šlamštas – reklamos ir sukčių laiškai. Jų nuorodų nespauskite ir nieko neatsisiųskite. Šlamšte radote laišką, kuris prašo prisijungti ar sumokėti, nors nieko nelaukėte? Netraukite jo iš ten – tai dažnas sukčių būdas (4 pamoka). Ne „Gmail“? Aplankas gali vadintis „Nepageidaujamas el. paštas“ arba „Junk“. Šlamšte laiškas irgi nerastas? Ieškokite paieška – 114 pamoka parodo, kaip.
+Šlamšte dažniausiai guli tikras šlamštas – reklamos ir sukčių laiškai. Jų nuorodų nespauskite ir nieko neatsisiųskite. Šlamšte radote laišką, kuriame prašoma prisijungti ar sumokėti, nors nieko nelaukėte? Netraukite jo iš ten – tai dažnas sukčių būdas (4 pamoka). Naudojatės ne „Gmail“? Aplankas gali vadintis „Nepageidaujamas el. paštas“ arba „Junk“. Laiško nėra ir šlamšte? Ieškokite per paiešką – kaip, rodo 114 pamoka.

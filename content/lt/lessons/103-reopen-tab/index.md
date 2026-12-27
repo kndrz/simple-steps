@@ -36,9 +36,9 @@ skills: {reopen-tab: Grąžinti uždarytą skirtuką}
 platforms: [windows, mac, chromebook]
 phone: 110-reopen-tab-phone
 short:
-  - Kartu paspauskite „Ctrl“, „Shift“ ir „T“ – ką tik uždarytas skirtukas grįš.
+  - Laikydami nuspaustus Ctrl ir Shift, paspauskite T – ką tik uždarytas skirtukas grįš.
   - Paspauskite dar kartą – grįš ir prieš jį uždarytas.
-  - „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
+  - „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd.
   - Uždarėte visą langą? Tie patys klavišai grąžins ir jį.
 steps:
   - title: Kaip grąžinti uždarytą skirtuką?
@@ -62,32 +62,32 @@ steps:
     image:
       src: media/shared/browser/reopen-close.svg
       alt: 'Naršyklės langas su dviem skirtukais. 1 – antrojo skirtuko, su gaubliu, dešinėje apibrėžtas kryželis.'
-    tip: Kryželio nematote? Užveskite pelę ant skirtuko – jis atsiras.
+    tip: Kryželio nematote? Užveskite pelės žymeklį ant skirtuko – kryželis atsiras.
   - title: Grąžinkite jį
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Kartu paspauskite „Ctrl“, „Shift“ ir „T“ (1) – Vikipedija grįš. Tada spustelėkite šios pamokos skirtuką.
+    text: Laikydami nuspaustus Ctrl ir Shift, paspauskite T (1) – Vikipedija grįš. Tada spustelėkite šios pamokos skirtuką.
     image:
       src: media/shared/browser/reopen-keys-windows.svg
-      alt: 'Klaviatūra. 1 – apibrėžti trys klavišai: kairėje apačioje, virš jo su rodykle aukštyn ir su raide T.'
-    tip: Neveikia? Laikykite „Ctrl“ ir „Shift“, tada paspauskite „T“.
+      alt: 'Klaviatūra. 1 – apibrėžti trys klavišai: apatinis kairėje, virš jo esantis su rodykle aukštyn ir klavišas su raide T.'
+    tip: Neveikia? Neatleiskite Ctrl ir Shift, kol nepaspausite T.
   - title: Grąžinkite jį
     kind: do
     only: [mac]
     away: none
-    text: Kartu paspauskite „Cmd“, „Shift“ ir „T“ (1) – Vikipedija grįš. Tada spustelėkite šios pamokos skirtuką.
+    text: Laikydami nuspaustus Cmd ir Shift, paspauskite T (1) – Vikipedija grįš. Tada spustelėkite šios pamokos skirtuką.
     image:
       src: media/shared/browser/reopen-keys-mac.svg
       alt: 'Klaviatūra. 1 – apibrėžti trys klavišai: apačioje su keturlapiu ženklu, kairėje su rodykle aukštyn ir su raide T.'
-    tip: Neveikia? Laikykite „Cmd“ ir „Shift“, tada paspauskite „T“.
+    tip: Neveikia? Neatleiskite Cmd ir Shift, kol nepaspausite T.
   - title: Dabar – jūsų svetainė
     kind: do
     away: true
-    text: Naujame skirtuke atidarykite svetainę, kurią lankote dažnai – naujienas ar orus. Uždarykite ją ir grąžinkite tais pačiais klavišais – ji grįš į savo vietą (1).
+    text: Naujame skirtuke atidarykite svetainę, kurią lankote dažnai, – naujienas ar orus. Uždarykite ją ir grąžinkite tais pačiais klavišais – ji grįš į savo vietą (1).
     image:
       src: media/shared/browser/reopen-own.svg
       alt: 'Naršyklės langas su trimis skirtukais. 1 – apibrėžtas paskutinis skirtukas, grįžęs į savo vietą.'
     tip: Uždarėte kelis? Spauskite klavišus dar kartą – grįš ir prieš tai uždarytas.
 ---
-Puslapį uždarėte seniau? Jis – naršyklės istorijoje: „Chrome“ paspauskite tris taškus viršuje dešinėje, tada **Istorija** ir dar kartą **Istorija**.
+Puslapį uždarėte seniau? Jis – naršyklės istorijoje: „Chrome“ lange paspauskite tris taškus viršuje dešinėje, tada **Istorija** ir dar kartą **Istorija**.

@@ -24,10 +24,10 @@ skills: {sign-out-device: Atjungti įrenginį nuo paskyros}
 uses: [strong-password]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Pametėte? Pirma pabandykite jį rasti.
+  - Pametėte telefoną? Pirma pabandykite jį rasti.
   - Kitame įrenginyje atidarykite „Google“ paskyros įrenginių sąrašą ir prisijunkite.
-  - Paspauskite seną ar pamestą telefoną, tada „Atsijungti“.
-  - Kelios eilutės tuo pačiu vardu? Atjunkite visas.
+  - Paspauskite seno ar pamesto telefono eilutę, tada „Atsijungti“.
+  - Kelios eilutės tuo pačiu pavadinimu? Atjunkite visas.
   - Telefoną pavogė? Pakeiskite ir slaptažodį.
 steps:
   - title: Kodėl atjungti
@@ -47,23 +47,23 @@ steps:
     open: {url: https://myaccount.google.com/device-activity, name: Google}
     text: |
       Mygtukas žemiau atidaro jūsų „Google“ paskyros įrenginių sąrašą.
-    there: Ten prisijunkite, paspauskite seną ar pamestą telefoną (1), tada **Atsijungti** (2).
+    there: Ten prisijunkite, paspauskite seno ar pamesto telefono eilutę (1), tada **Atsijungti** (2).
     image:
       src: media/shared/devices/devices-signout.svg
       alt: 'Du telefonai su paskyros puslapiu. 1 – įrenginių sąraše apibrėžta eilutė su telefono ženklu. 2 – įrenginio puslapyje apibrėžtas mėlynas mygtukas.'
       marked: [Atsijungti]
-    tip: Prašo patvirtinti pamestame telefone? Pasirinkite kitą būdą, pavyzdžiui, SMS. Kelios eilutės tuo pačiu telefono vardu? Atjunkite visas. Sąraše matote įrenginį, kurio nepažįstate? Atjunkite ir jį, tada pakeiskite slaptažodį.
+    tip: Prašoma patvirtinti pamestame telefone? Pasirinkite kitą būdą, pavyzdžiui, SMS. Kelios eilutės tuo pačiu telefono pavadinimu? Atjunkite visas. Sąraše matote įrenginį, kurio nepažįstate? Atjunkite ir jį, tada pakeiskite slaptažodį.
   - title: Atjunkite telefoną
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://myaccount.google.com/device-activity, name: Google}
     text: |
       Mygtukas žemiau atidaro jūsų „Google“ paskyros įrenginių sąrašą.
-    there: Ten prisijunkite, paspauskite seną ar pamestą telefoną (1), tada **Atsijungti** (2).
+    there: Ten prisijunkite, paspauskite seno ar pamesto telefono eilutę (1), tada **Atsijungti** (2).
     image:
       src: media/shared/devices/devices-signout-computer.svg
       alt: 'Du naršyklės langai su paskyros puslapiu. 1 – įrenginių sąraše apibrėžta eilutė su telefono ženklu. 2 – įrenginio puslapyje apibrėžtas mėlynas mygtukas.'
       marked: [Atsijungti]
-    tip: Prašo patvirtinti pamestame telefone? Pasirinkite kitą būdą, pavyzdžiui, SMS. Kelios eilutės tuo pačiu telefono vardu? Atjunkite visas. Sąraše matote įrenginį, kurio nepažįstate? Atjunkite ir jį, tada pakeiskite slaptažodį.
+    tip: Prašoma patvirtinti pamestame telefone? Pasirinkite kitą būdą, pavyzdžiui, SMS. Kelios eilutės tuo pačiu telefono pavadinimu? Atjunkite visas. Sąraše matote įrenginį, kurio nepažįstate? Atjunkite ir jį, tada pakeiskite slaptažodį.
 ---
-Pamestą telefoną pirma pabandykite rasti ar ištrinti – tai rodo pamoka „Pasiruoškite rasti pamestą telefoną“. Atjunkite po to: atjungto „Android“ telefono paieška nebematys. Telefoną pavogė? Pakeiskite ir „Google“ slaptažodį – sugalvokite naują, kaip pamokoje „Saugūs slaptažodžiai“.
+Pamestą telefoną pirma pabandykite rasti ar išvalyti – kaip, rodo pamoka „Pasiruoškite rasti pamestą telefoną“. Atjunkite po to: atjungto „Android“ telefono paieška nebematys. Telefoną pavogė? Pakeiskite ir „Google“ slaptažodį – sugalvokite naują, kaip pamokoje „Saugūs slaptažodžiai“.

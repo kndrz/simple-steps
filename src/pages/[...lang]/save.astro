@@ -200,6 +200,8 @@ const siteName = config.siteName[lang] ?? config.siteName[config.defaultLocale] 
           codeInput.focus();
         } else if (await sync.isSignedIn()) {
           showOnly(sections, steps.done); // logged in; the first sync retries on the next page
+          // Site and server on another step numbering: said, the progress stays on this device meanwhile.
+          if (err instanceof SyncError && err.reason === 'revision') say(status, message(err), 'error');
         } else say(status, message(err), 'error');
       }
     });

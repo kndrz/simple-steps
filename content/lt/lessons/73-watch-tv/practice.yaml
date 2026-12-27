@@ -10,7 +10,7 @@ check:
         why: Gal ir pakartos, bet svetainėje ją pažiūrėsite dabar.
       - text: Ieškau laidos nemokamų filmų svetainėse.
         why: Tokios svetainės dažnai pilnos apgaulingų reklamų. Žiūrėkite transliuotojo svetainėje.
-  - question: Vaizdas mažas telefono viduryje. Kaip jį padidinti?
+  - question: Telefone vaizdas mažas, ekrano viduryje. Kaip jį padidinti?
     answers:
       - text: Priartinu ekraną dviem pirštais.
         why: Taip padidinsite visą puslapį, ne vaizdą. Paspauskite keturis kampus.
@@ -18,8 +18,8 @@ check:
         right: true
         why: Vaizdas užpildys visą ekraną. Pasukite telefoną gulsčiai.
       - text: Padidinu telefono raides.
-        why: Raidės vaizdo nepadidina. Paspauskite keturis kampus po vaizdu.
-  - question: Svetainė prašo kortelės numerio „laidai pažiūrėti“. Ką darote?
+        why: Didesnės raidės vaizdo nepadidins. Paspauskite keturis kampus po vaizdu.
+  - question: Svetainėje prašoma kortelės numerio „laidai pažiūrėti“. Ką darote?
     answers:
       - text: Įrašau – laida to verta, kitaip nepažiūrėsiu.
         why: Visuomeninio transliuotojo laidos nemokamos. Tai ne jo svetainė.
@@ -27,4 +27,4 @@ check:
         right: true
         why: Įrašykite adresą patys. Tikroje svetainėje kortelės neprašo.
       - text: Įrašau, bet tik senos kortelės numerį.
-        why: Ir sena kortelė gali veikti. Kortelės čia nereikia visai.
+        why: Ir sena kortelė gali veikti. Kortelės čia visai nereikia.

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
 import { parseConfig } from '../../src/lib/config';
 import { formatMessage } from '../../src/lib/strings';
+import { STEP_MOVES } from '../../src/lib/progress/moves';
 
 export const config = parseConfig(readFileSync(process.env.SITE_CONFIG!, 'utf8'));
 export const lang: string = config.defaultLocale;
@@ -107,6 +108,6 @@ export async function tickFirstTask(page: Page, lesson: string): Promise<number>
 
 /** What the account holds now (GET /api/ss/progress with the device's login key). */
 export async function accountLessons(page: Page) {
-  const r = await fetch(`${backend}/api/ss/progress`, { headers: { Authorization: (await token(page))! } });
+  const r = await fetch(`${backend}/api/ss/progress?moves=${STEP_MOVES.length}`, { headers: { Authorization: (await token(page))! } });
   return (await r.json()).lessons as Record<string, { seenSteps: number[]; doneSteps?: number[]; finishedAt?: string }>;
 }

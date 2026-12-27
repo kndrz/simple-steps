@@ -48,7 +48,7 @@ steps:
       alt: 'Du „Android“ telefonai. 1 – apatinė juosta padidinta, joje apibrėžtas žadintuvo ženklas. 2 – žadintuvų sąraše apačioje apibrėžtas mygtukas su pliusu.'
       marked: [Signalas, +]
       unmarked: {Laikrodis: earlier}
-    tip: Programėlės nerandate? Pradiniame ekrane braukite aukštyn ir parašykite „Laikrodis“.
+    tip: Programėlės nerandate? Pradžios ekrane braukite aukštyn ir parašykite „Laikrodis“.
   - title: Atidarykite žadintuvus
     kind: do
     only: [iphone]
@@ -60,13 +60,13 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – apatinė juosta padidinta, joje apibrėžtas žadintuvo ženklas. 2 – žadintuvų puslapyje pliusas viršuje dešinėje padidintas ir apibrėžtas.'
       marked: [+]
       unmarked: {Laikrodis: earlier}
-    tip: Programėlės nerandate? Pradiniame ekrane braukite žemyn ir parašykite „Laikrodis“.
+    tip: Programėlės nerandate? Pradžios ekrane braukite žemyn ir parašykite „Laikrodis“.
   - title: Nustatykite laiką
     kind: do
     only: [android]
     away: true
     text: |
-      Ant apskrito laikrodžio paspauskite valandą, tada minutes (1). Paspauskite **Gerai** (2). Žadintuvas atsiras sąraše su įjungtu jungikliu.
+      Apskritame laikrodyje paspauskite valandą, tada minutes (1). Paspauskite **Gerai** (2). Žadintuvas atsiras sąraše su įjungtu jungikliu.
 
       „Samsung“ telefone pirštu sukite valandas ir minutes, tada apačioje paspauskite „Išsaugoti“.
     image:
@@ -85,4 +85,4 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžta paryškinta valandų ir minučių eilutė. 2 – viršuje dešinėje apibrėžta varnelė mėlyname apskritime.'
     tip: Kad skambėtų kasdien, paspauskite žadintuvą sąraše ir pažymėkite savaitės dienas. Žadintuvo nebereikia? Išjunkite jo jungiklį sąraše.
 ---
-Žadintuvas suskamba vieną kartą. Vaistams kasdien paspauskite jį sąraše ir pažymėkite savaitės dienas. Telefonas turi būti įjungtas, o interneto nereikia.
+Žadintuvas suskamba vieną kartą. Kad apie vaistus primintų kasdien, paspauskite jį sąraše ir pažymėkite savaitės dienas. Telefonas turi būti įjungtas, o interneto nereikia.

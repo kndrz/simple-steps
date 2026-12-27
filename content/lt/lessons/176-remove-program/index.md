@@ -41,7 +41,7 @@ skills: {remove-program: Pašalinti programą iš kompiuterio}
 platforms: [windows, mac, chromebook]
 short:
   - Ištrynus piktogramą, programa lieka. Ją reikia pašalinti.
-  - „Windows“ kompiuteryje atidarykite **Parametrai**, **Programėlės**, **Įdiegtos programėlės**. Prie programos spustelėkite tris taškus ir **Pašalinti**.
+  - „Windows“ kompiuteryje atidarykite nustatymus **Parametrai**, tada **Programėlės** ir **Įdiegtos programėlės**. Prie programos spustelėkite tris taškus ir **Pašalinti**.
   - „Mac“ kompiuteryje programų aplanke (**Applications**) pasirinkite programą ir perkelkite ją į šiukšlinę (**Move to Trash**).
   - „Chromebook“ kompiuteryje programų sąraše spustelėkite programą dešiniuoju pelės mygtuku ir pasirinkite **Pašalinti**.
   - Nepažįstamas programas palikite.

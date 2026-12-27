@@ -21,7 +21,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "„Android“ mygtuko vardas – iš „Samsung“ pagalbos; kituose telefonuose jo niekas nepatikrino"
 title: Neleiskite ekranui suktis ant šono
-summary: Atsigulus skaityti ekranas apsiverčia gulsčiai? Užrakinkite jo padėtį vienu mygtuku – ir jis liks stačias.
+summary: Atsigulus skaityti, ekranas apsiverčia gulsčiai? Užrakinkite jo padėtį vienu mygtuku – ir jis liks stačias.
 minutes: 2
 recipe: how-to
 level: start
@@ -30,7 +30,7 @@ skills: {rotation-lock: Užrakinti ekrano padėtį}
 platforms: [android, iphone]
 short:
   - „Android“ telefone perbraukite iš ekrano viršaus žemyn („Samsung“ telefone – nuo viršutinio dešiniojo kampo). Paspauskite „Automatinis pasukimas“ – mygtukas taps pilkas.
-  - „iPhone“ telefone perbraukite žemyn nuo viršutinio dešiniojo kampo (su apvaliu mygtuku apačioje – aukštyn nuo ekrano apačios). Paspauskite mygtuką su spyna ir rodykle ratu – jis taps raudonas.
+  - „iPhone“ telefone perbraukite žemyn nuo viršutinio dešiniojo kampo (telefone su apvaliu mygtuku apačioje – aukštyn nuo ekrano apačios). Paspauskite mygtuką su spyna ir rodykle ratu – jis taps raudonas.
   - Norite žiūrėti vaizdo įrašą gulsčiai? Paspauskite tą patį mygtuką dar kartą.
 steps:
   - title: Kodėl ekranas sukasi?
@@ -58,7 +58,7 @@ steps:
       src: media/shared/rotate/rotate-android.svg
       alt: 'Telefonas su greitųjų nustatymų mygtukais. 1 – rodyklė žemyn nuo ekrano viršaus. 2 – apibrėžtas spalvotas mygtukas su rodykle ratu.'
       marked: [Automatinis pasukimas]
-    tip: Mygtuko nematote? Perbraukite žemyn dar kartą – atsidarys visi mygtukai. „Samsung“ telefone jį pridėsite per „Daugiau parinkčių“ › „Redaguoti mygtukus“. Išjungus ant jo parašyta „Portreto režimas“ – taip ir turi būti.
+    tip: Mygtuko nematote? Perbraukite žemyn dar kartą – atsidarys visi mygtukai. „Samsung“ telefone jį pridėsite per „Daugiau parinkčių“ › „Redaguoti mygtukus“. Išjungus pasukimą, ant mygtuko parašyta „Portreto režimas“ – taip ir turi būti.
   - title: Užrakinkite padėtį
     kind: do
     only: [iphone]
@@ -76,6 +76,6 @@ steps:
     image:
       src: media/shared/rotate/rotate-check.svg
       alt: 'Telefonas ant šono. 1 – apibrėžtas visas telefonas, jo tekstas liko stačias kartu su telefonu. Šalia – žalia varnelė.'
-    tip: Vis tiek sukasi? Mygtukas dar neužrakino padėties – paspauskite jį dar kartą ir pažiūrėkite spalvą.
+    tip: Vis tiek sukasi? Mygtukas dar neužrakino padėties – paspauskite jį dar kartą ir pažiūrėkite, kokios jis spalvos.
 ---
 Norite žiūrėti vaizdo įrašą per visą ekraną gulsčiai? Paspauskite tą patį mygtuką dar kartą, o baigę – vėl užrakinkite.

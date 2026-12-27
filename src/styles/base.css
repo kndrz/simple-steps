@@ -441,6 +441,29 @@ main {
   transform: translateY(var(--edge));
   box-shadow: 0 0 0 var(--_line);
 }
+/* An unsteady mouse: the key counts on its thick bottom edge too, and while it sinks a press on its
+   top still lands on it (a box as big as the key and its edge, moved with it). :where() so any
+   other position given to a key wins. */
+:where(.button) {
+  position: relative;
+}
+.button::before {
+  content: '';
+  position: absolute;
+  /* Up and down only: wider than the key, it would make the key's own box overflow sideways. */
+  inset: calc(-1 * var(--bw)) 0 calc(-1 * var(--edge) - var(--bw));
+}
+.button:active::before {
+  inset: calc(-1 * var(--edge) - var(--bw)) 0 calc(-1 * var(--bw));
+}
+/* Links that look like keys never start a drag: a mouse that moves 4px while pressed still presses. */
+a.button,
+a.zoom-link,
+a.zoom-link img,
+.lesson-card a,
+.progress-row a {
+  -webkit-user-drag: none;
+}
 .button:focus-visible {
   outline-offset: 0.4rem;
   border-radius: var(--r-2);

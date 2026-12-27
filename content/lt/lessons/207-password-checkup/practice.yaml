@@ -12,19 +12,19 @@ check:
         why: Geriau nelaukti. Pažeistą slaptažodį pakeiskite dabar.
   - question: Banko ir el. pašto slaptažodis tas pats, patikra jį rodo tarp naudojamų keliose paskyrose. Ką darote?
     answers:
-      - text: Paliekate – taip lengviau prisiminti.
-        why: Nutekės vienoje svetainėje – atvers ir kitą. Sugalvokite kiekvienai savo.
-      - text: Pridedate skaičių gale abiejose.
+      - text: Palieku – taip lengviau prisiminti.
+        why: Nutekės vienoje svetainėje – atrakins ir kitą. Sugalvokite kiekvienai savo.
+      - text: Abiejose paskyrose slaptažodžio gale pridedu skaičių.
         why: Abu liktų beveik vienodi ir lengvai atspėjami. Sugalvokite visai kitą.
-      - text: Vienoje pakeičiate į visai kitokį.
+      - text: Vienoje pakeičiu į visai kitokį.
         right: true
-        why: Tada nutekėjęs vienas slaptažodis neatvers kitos paskyros.
-  - question: Atėjo laiškas „Jūsų slaptažodis nutekėjo, spauskite čia“. Kaip pasitikrinti?
+        why: Tada vienas nutekėjęs slaptažodis neatrakins kitos paskyros.
+  - question: Atėjo laiškas „Jūsų slaptažodis nutekėjo, spauskite čia“. Kaip pasitikrinate?
     answers:
-      - text: Paspaudžiate nuorodą laiške.
+      - text: Paspaudžiu nuorodą laiške.
         why: Taip dažnai apgaudinėja sukčiai. Patikrą atidarykite patys.
-      - text: Patys atidarote patikrą.
+      - text: Patikrą atidarau ne per laišką.
         right: true
         why: Patikra pati parodys, ar slaptažodis tikrai pažeistas.
-      - text: Atsakote į laišką ir paklausiate.
+      - text: Atsakau į laišką ir paklausiu.
         why: Atsakys tas pats siuntėjas. Patikrą atidarykite patys.

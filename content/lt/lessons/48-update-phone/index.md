@@ -17,7 +17,7 @@ order: 130
 group: device
 reviewed: 2026-12-24
 title: Atnaujinkite telefoną
-summary: Naujiniai užtaiso spragas, pro kurias lenda sukčiai. Raskite naujinį „Nustatymuose“ ir jį įdiekite.
+summary: Naujiniai užtaiso spragas, pro kurias lenda sukčiai. Raskite naujinį telefono nustatymuose ir jį įdiekite.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -28,9 +28,9 @@ platforms: [android, iphone]
 short:
   - Naujiniai taiso klaidas ir užtaiso spragas, pro kurias lenda sukčiai.
   - Prijunkite kroviklį ir prisijunkite prie „Wi-Fi“.
-  - „Android“ telefone atidarykite **Nustatymai**, **Sistema**, **Programinės įrangos naujiniai**. Nėra? „Nustatymų“ paieškoje parašykite „naujin“.
-  - „iPhone“ telefone atidarykite **Nustatymai**, **Bendrieji**, **Programinės įrangos atnaujinimas**.
-  - Yra naujinys? Spauskite mygtuką, kuris jį atsisiunčia ir įdiegia. Jei paprašys kodo, įveskite jį; parodys dar vieną mygtuką – paspauskite ir jį. Tai gali užtrukti iki valandos.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Sistema**, tada **Programinės įrangos naujiniai**. Tokios eilutės nėra? Nustatymų paieškoje parašykite „naujin“.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Bendrieji**, tada **Programinės įrangos atnaujinimas**.
+  - Yra naujinys? Spauskite mygtuką, kuris jį atsisiunčia ir įdiegia. Jei telefonas paprašys kodo, įrašykite jį; jei parodys dar vieną mygtuką, paspauskite ir jį. Tai gali užtrukti iki valandos.
 steps:
   - title: Kam to reikia
     kind: read
@@ -61,17 +61,17 @@ steps:
       alt: 'Du „iPhone“ telefonai su nustatymų sąrašu. 1 – apibrėžta eilutė su krumpliaračiu sąrašo viduryje. 2 – kitame puslapyje apibrėžta antroji eilutė su apskritos rodyklės ženklu.'
       marked: [Bendrieji, Programinės įrangos atnaujinimas]
       unmarked: {Nustatymai: earlier}
-    tip: Nerandate? „Nustatymuose“ paspauskite paiešką (ekrano apačioje, senesniame „iPhone“ – viršuje), parašykite „atnaujin“ ir spauskite eilutę, kuri atsiras.
+    tip: Nerandate? Nustatymuose paspauskite paiešką (ekrano apačioje, senesniame „iPhone“ – viršuje), parašykite „atnaujin“ ir spauskite eilutę, kuri atsiras.
   - title: Įdiekite naujinį, jei jis yra
     kind: do
     away: true
     text: |
-      Diegimas gali užtrukti iki valandos, tad pradėkite, kai turite laiko. Spauskite mygtuką, kuris atsisiunčia ir įdiegia naujinį (1). Prašo telefono kodo? Įveskite. Kai telefonas įsijungs, atidarykite naršyklę ir spauskite **Toliau**.
+      Diegimas gali užtrukti iki valandos, tad pradėkite, kai turite laiko. Spauskite mygtuką, kuris atsisiunčia ir įdiegia naujinį (1). Prašo telefono kodo? Įrašykite. Kai telefonas įsijungs, atidarykite naršyklę ir spauskite **Toliau**.
     image:
       src: media/shared/update/update-install.svg
       alt: 'Telefone – naujinio puslapis su apskritos rodyklės ženklu ir aprašymu. Apačioje – tamsus mygtukas. Dešinėje jis padidintas ir apibrėžtas (1).'
       marked: [mygtuką]
-    tip: Rašo, kad naujausia versija jau įdiegta? Viskas gerai, spauskite **Toliau**. Įsijungęs telefonas prašo SIM PIN? Tai SIM kortelės kodas, ne telefono. Tris kartus suklydus, kortelė užsiblokuoja.
+    tip: Telefone parašyta, kad naujausia versija jau įdiegta? Viskas gerai, spauskite **Toliau**. Įsijungęs telefonas prašo SIM PIN? Tai SIM kortelės kodas, ne telefono. Tris kartus suklydus, kortelė užsiblokuoja.
     warning: Kol diegiama, telefono neišjunkite ir neatjunkite kroviklio.
 ---
-Telefonas dažnai pasiūlo atnaujinti pats. Sutikite – geriausia vakare, prie kroviklio.
+Telefonas dažnai pats pasiūlo naujinį. Sutikite – geriausia vakare, prie kroviklio.

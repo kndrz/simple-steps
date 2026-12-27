@@ -335,7 +335,14 @@ export function checkContent(
   for (const id of ids) {
     const versions = all.filter((l) => l.id === id && l.lesson).map((l) => ({ lang: l.lang, lesson: l.lesson!, practice: l.practice }));
     const letters = (lang: string) => meta(lang).letters ?? '';
-    for (const issue of checkAcrossLanguages(versions, defaultLang(root), letters, langs)) {
+    // The version the others are held to: the default language's, unless it is not published. A
+    // copy nobody has translated yet (npm run new-locale) goes stale with each pull from upstream;
+    // its differences are its own then (warnings, as for any draft), never errors on the published
+    // lesson it was copied from (docs/FORKING.md › Staying up to date).
+    const published = versions.filter((v) => v.lesson.status === 'published');
+    const def = defaultLang(root);
+    const reference = published.some((v) => v.lang === def) ? def : (published[0]?.lang ?? def);
+    for (const issue of checkAcrossLanguages(versions, reference, letters, langs)) {
       const target = all.find((l) => l.id === id && (l.lang === issue.where || issue.where === 'all languages'));
       target?.issues.push(issue);
     }

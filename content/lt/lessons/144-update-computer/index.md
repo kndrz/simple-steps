@@ -27,9 +27,9 @@ platforms: [windows, mac, chromebook]
 short:
   - Naujiniai taiso klaidas ir užtaiso spragas, pro kurias lenda sukčiai.
   - Ieškokite jų tik kompiuterio nustatymuose. Svetainės langas „Atnaujinkite dabar“ – apgaulė.
-  - „Windows“ – „Parametrai“, „Windows Update“, „Tikrinti, ar yra naujinimų“.
-  - „Mac“ – obuolys, „System Settings“, „General“, „Software Update“.
-  - „Chromebook“ – laikas, „Nustatymai“, „Apie „ChromeOS““, „Patikrinkite, ar nėra naujinių“.
+  - „Windows“ – spustelėkite „Parametrai“, „Windows Update“, tada „Tikrinti, ar yra naujinimų“.
+  - „Mac“ – spustelėkite obuolį, „System Settings“, „General“, tada „Software Update“.
+  - „Chromebook“ – spustelėkite laiką, „Nustatymai“, „Apie „ChromeOS““, tada „Patikrinkite, ar nėra naujinių“.
 steps:
   - title: Kur ieškoti naujinių
     kind: read
@@ -51,7 +51,7 @@ steps:
       src: media/shared/computer-update/update-windows.svg
       alt: 'Nustatymų langas. 1 – kairėje apačioje apibrėžta eilutė su apskritos rodyklės ženklu. 2 – viršuje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Windows Update, 'Tikrinti, ar yra naujinimų']
-    tip: Nešiojamąjį kompiuterį prijunkite prie kroviklio. Senesnėje „Windows“ eilutė **Windows Update** yra skiltyje „Naujinimas ir sauga“.
+    tip: Nešiojamąjį kompiuterį prijunkite prie kroviklio. Senesnėje „Windows“ versijoje eilutė **Windows Update** yra skiltyje „Naujinimas ir sauga“.
   - title: Raskite naujinius
     kind: do
     only: [mac]
@@ -61,7 +61,7 @@ steps:
       src: media/shared/computer-update/update-mac.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta eilutė su krumpliaračiu. 2 – dešinėje apibrėžta antroji eilutė su apskritos rodyklės ženklu.'
       marked: [General, Software Update]
-    tip: Nešiojamąjį kompiuterį prijunkite prie kroviklio. Senesniame „Mac“ – obuolys, „System Preferences“, „Software Update“.
+    tip: Nešiojamąjį kompiuterį prijunkite prie kroviklio. Senesniame „Mac“ spustelėkite obuolį, „System Preferences“, tada „Software Update“.
   - title: Raskite naujinius
     kind: do
     only: [chromebook]
@@ -71,11 +71,11 @@ steps:
       src: media/shared/computer-update/update-chromebook.svg
       alt: 'Nustatymų langas. 1 – kairėje apačioje apibrėžta eilutė su raidės i ženklu. 2 – viršuje dešinėje apibrėžtas baltas mygtukas mėlynu kraštu.'
       marked: ['Apie „ChromeOS“', 'Patikrinkite, ar nėra naujinių']
-    tip: Rašo, kad kompiuteris atnaujintas? Nieko daryti nereikia. Mygtukas virto „Paleisti iš naujo“? Spustelėkite jį.
-  - title: Įdiekite ir perkraukite
+    tip: Parašyta, kad kompiuteris atnaujintas? Nieko daryti nereikia. Mygtukas virto „Paleisti iš naujo“? Spustelėkite jį.
+  - title: Įdiekite ir paleiskite iš naujo
     kind: read
     text: |
-      Rado naujinį? Spustelėkite mygtuką, kuris jį atsisiunčia ir įdiegia. Pabaigoje kompiuteris paprašys persikrauti – sutikite.
+      Kompiuteris rado naujinį? Spustelėkite mygtuką, kuris jį atsisiunčia ir įdiegia. Pabaigoje kompiuteris paprašys paleisti jį iš naujo – sutikite.
     warning: Kol diegiama, kompiuterio neišjunkite ir neuždarykite dangčio.
 ---
-Rašo, kad viskas atnaujinta? Tada nieko daryti nereikia. Kompiuteris dažnai pasiūlo atnaujinti pats – sutikite, kai turite laiko. Kaip perkrauti kompiuterį, rodo 125 pamoka.
+Parašyta, kad viskas atnaujinta? Tada nieko daryti nereikia. Kompiuteris dažnai pasiūlo atnaujinti pats – sutikite, kai turite laiko. Kaip paleisti kompiuterį iš naujo, rodo 125 pamoka.

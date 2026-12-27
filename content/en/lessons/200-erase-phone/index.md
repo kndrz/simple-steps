@@ -37,7 +37,7 @@ id: 200-erase-phone
 status: published
 unverified: "nobody erased a real phone: the button names come from Samsung's, Google's and Apple's help pages; not seen on a real screen: the layouts in the drawings, the welcome screen, whether a Samsung asks about the eSIM, and when an iPhone asks for the code (Apple's pages differ)"
 countryChecked: [step 1 tip]
-translatedFrom: {lang: lt, source: "5fcc7fcbd689", practice: "88bc82e0714c"}
+translatedFrom: {lang: lt, source: "c7512c858f7b", practice: "ecfb1c477b56"}
 order: 470
 group: device
 reviewed: 2026-12-26

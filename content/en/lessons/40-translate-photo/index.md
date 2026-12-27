@@ -11,7 +11,7 @@
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 id: 40-translate-photo
 status: published
-translatedFrom: {lang: lt, source: "e06d20c16aea", practice: "9b2ab11a1a95"}
+translatedFrom: {lang: lt, source: "7ab8c48f129e", practice: "fcd1312433ad"}
 order: 275
 group: life
 reviewed: 2026-12-24

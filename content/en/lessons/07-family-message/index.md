@@ -24,7 +24,7 @@
 #   out, and use that answer. Anna and Maria are made-up names: use names common in your language.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: "f5ffe679dab0", practice: "e9e117697d12"}
+translatedFrom: {lang: lt, source: "c8dcd11cc731", practice: "0d13a9362e56"}
 order: 7
 group: talk
 reviewed: 2026-12-24

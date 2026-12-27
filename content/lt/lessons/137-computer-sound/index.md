@@ -17,7 +17,7 @@ order: 377
 group: device
 reviewed: 2026-12-26
 title: Sureguliuokite garsą kompiuteryje
-summary: Vaizdo įrašas tylus arba skamba ne ausinėse? Viskas – viename ženkle prie laikrodžio.
+summary: Vaizdo įrašas tylus arba garsas eina ne į ausines? Viską sutvarkysite paspaudę ženklą prie laikrodžio.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -25,10 +25,10 @@ teaches: [computer-sound]
 skills: {computer-sound: Sureguliuoti garsą kompiuteryje}
 platforms: [windows, mac, chromebook]
 short:
-  - Garsas – ženkle prie laikrodžio. „Mac“ – du jungikliai viršuje dešinėje.
-  - Slankiklį dešinėn – garsiau, kairėn – tyliau.
+  - Garsą valdo ženklas prie laikrodžio. „Mac“ kompiuteryje tai du jungikliai viršuje dešinėje.
+  - Slankiklį traukite dešinėn – bus garsiau, kairėn – tyliau.
   - Prie slankiklio garsiakalbis perbrauktas? Spustelėkite jį arba patraukite slankiklį – garsas įsijungs.
-  - Rodyklė šalia slankiklio leidžia pasirinkti ausines.
+  - Spustelėję rodyklę šalia slankiklio, pasirinksite ausines.
 steps:
   - title: Vaizdo įrašas be garso
     kind: read
@@ -38,8 +38,8 @@ steps:
       - text: Pirkti naujus garsiakalbius
         why: Per anksti. Dažniausiai garsas tiesiog nutildytas.
         good: false
-      - text: Pažiūrėti ženklą prie laikrodžio
-        why: Tinka. Ten matysite, ar garsas įjungtas ir kiek jo.
+      - text: Pažiūrėti į ženklą prie laikrodžio
+        why: Tinka. Ten matysite, ar garsas įjungtas ir ar ne per tylus.
         good: true
   - title: Pagarsinkite
     kind: do
@@ -49,7 +49,7 @@ steps:
     image:
       src: media/shared/sound/sound-windows.svg
       alt: 'Ekranas. 1 – apačioje dešinėje apibrėžtas garsiakalbio ženklas. 2 – iššokusiame lange apibrėžtas garsumo slankiklis.'
-    tip: Garsiakalbis slankiklio kairėje su kryželiu? Spustelėkite jį – garsas įsijungs.
+    tip: Garsiakalbis kairėje nuo slankiklio – su kryželiu? Spustelėkite jį – garsas įsijungs.
   - title: Pagarsinkite
     kind: do
     only: [mac]
@@ -68,13 +68,13 @@ steps:
       src: media/shared/sound/sound-chromebook.svg
       alt: 'Ekranas. 1 – apačioje dešinėje apibrėžtas laikas. 2 – atsidariusiame lange apibrėžtas garsumo slankiklis.'
     tip: Garsumo klavišai yra ir viršutinėje klaviatūros eilėje – su garsiakalbio ženklais.
-  - title: Garsas skamba ne ausinėse?
+  - title: Garsas eina ne į ausines?
     kind: do
     away: true
-    text: Atidarykite garso langą kaip ankstesniame žingsnyje. Spustelėkite rodyklę šalia slankiklio (1) ir pasirinkite eilutę su ausinių ženklu (2).
+    text: Atidarykite garso langą, kaip ankstesniame žingsnyje. Spustelėkite rodyklę šalia slankiklio (1) ir pasirinkite eilutę su ausinių ženklu (2).
     image:
       src: media/shared/sound/sound-output.svg
       alt: 'Garso langas. 1 – dešinėje nuo slankiklio apibrėžta rodyklė. 2 – sąraše apibrėžta eilutė su ausinių ženklu.'
     tip: Rodyklės nematote („Mac“)? Spustelėkite patį garso langelį.
 ---
-Visur tylu, net slankiklis dešinėje? Patikrinkite, ar nenutildytas pats vaizdo įrašas – jo apačioje irgi yra garsiakalbio ženklas. Belaidės ausinės? Pirmiausia jas prijunkite prie kompiuterio.
+Visur tylu, nors slankiklis dešinėje? Patikrinkite, ar nenutildytas pats vaizdo įrašas – jo apačioje irgi yra garsiakalbio ženklas. Belaidės ausinės? Pirmiausia jas prijunkite prie kompiuterio.

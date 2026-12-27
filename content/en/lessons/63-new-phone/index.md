@@ -15,7 +15,7 @@
 id: 63-new-phone
 status: published
 countryChecked: [step 7 warning]
-translatedFrom: {lang: lt, source: "c7967255eb3b", practice: "82f612e69d62"}
+translatedFrom: {lang: lt, source: "0d7377be2272", practice: "42c2f4301791"}
 unverified: the phone words come from help pages, not from a real screen
 order: 290
 group: device

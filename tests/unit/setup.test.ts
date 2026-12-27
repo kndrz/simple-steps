@@ -4,7 +4,9 @@
  * ran setup, site.config.yaml is the fork's own (docs/FORKING.md), and these tests still hold there.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseDocument } from 'yaml';
 import { parseConfig } from '../../src/lib/config';
@@ -16,6 +18,7 @@ import {
   dropGoneStartKeys,
   findAuthority,
   GITHUB_PAGES_HOST,
+  missingOperatorFlags,
   newSiteId,
   siteIdFor,
   slugify,
@@ -122,6 +125,7 @@ describe('setup', () => {
         }).replace(/\nsetup: [\s\S]*$|\n {2}next: [\s\S]*$/, '\n'),
       );
     const answers = ['--domain', 'pasos.test', '--operator-name', 'Asociación Ejemplo', '--authority', 'ES'];
+    answers.push('--operator-address', 'Calle Mayor 1, Madrid', '--operator-email', 'hola@pasos.test'); // a new address names all of them
     expect(setup('--name', 'Pasos Fáciles', '--langs', 'es,en', ...answers).siteName).toEqual({ es: 'Pasos Fáciles', en: 'Pasos Fáciles' });
     expect(setup('--name', 'Pasos Fáciles', '--name-en', 'Easy Steps', '--langs', 'es,en', ...answers).siteName.en).toBe('Easy Steps');
     // The same site (its siteId stays): its other names stay too.
@@ -206,6 +210,84 @@ describe('setup', () => {
       'Seven days.',
     );
     expect(words.legal.hostingProvider.logRetention).toEqual({ es: 'Siete días.', en: 'Seven days.' });
+  });
+
+  it("a new address never keeps the old operator or authority without a word (the guide's GitHub Pages command alone)", () => {
+    const old = { name: 'Upstream Operator', forUrl: 'https://upstream.test' };
+    const all = { 'operator-name': 'A', 'operator-address': 'B', 'operator-email': 'c@d.test', authority: 'ES' };
+    const flags = ['--operator-name', '--operator-address', '--operator-email', '--authority'];
+    const fork = 'https://lucia.github.io';
+    expect(missingOperatorFlags(old, 'https://upstream.test', 'https://upstream.test', {})).toEqual([]); // the same address
+    expect(missingOperatorFlags(old, 'https://upstream.test', fork, {})).toEqual(flags);
+    expect(missingOperatorFlags(old, 'https://upstream.test', fork, all)).toEqual([]);
+    expect(missingOperatorFlags(old, 'https://upstream.test', fork, { 'same-operator': true })).toEqual([]);
+    expect(missingOperatorFlags(old, 'https://upstream.test', fork, { ...all, authority: undefined, 'authority-name': 'X' })).toEqual([
+      '--authority',
+    ]);
+    expect(missingOperatorFlags(old, 'https://upstream.test', fork, { ...all, 'operator-email': ' ' })).toEqual(['--operator-email']);
+    // A config copied by hand to the fork's url: its details are still for the address operator.forUrl names.
+    expect(missingOperatorFlags(old, fork, fork, {})).toEqual(flags);
+    // The template's empty operator: nothing to keep (a public build stops on the template values).
+    expect(missingOperatorFlags({ name: '' }, 'https://upstream.test', fork, {})).toEqual([]);
+
+    const setup = (...args: string[]) =>
+      spawnSync(
+        process.execPath,
+        ['scripts/setup.ts', '--yes', '--dry-run', '--config', 'tests/fixtures/config/upstream.site.config.yaml', ...args],
+        {
+          encoding: 'utf8',
+        },
+      );
+    const alone = setup('--github-pages', 'lucia/simple-steps', '--host-log-retention', 'GitHub no fija un plazo.');
+    expect(alone.status).toBe(1);
+    expect(alone.stdout).toBe(''); // nothing written
+    expect(alone.stderr).toContain(
+      `give ${flags.join(', ')}, or --same-operator if Upstream Operator (hello@upstream.test) runs this site too`,
+    );
+    const moved = setup('--github-pages', 'lucia/simple-steps', '--host-log-retention', 'GitHub no fija un plazo.', '--same-operator');
+    expect(moved.status, moved.stderr).toBe(0);
+    expect(parseConfig(moved.stdout).operator).toMatchObject({ name: 'Upstream Operator', forUrl: fork });
+    expect(moved.stderr).toContain('the data protection authority stays Upstream Data Protection Authority');
+    const half = setup('--github-pages', 'lucia/simple-steps', '--same-operator', '--authority-url', 'https://dpa.test');
+    expect(half.status).toBe(1);
+    expect(half.stderr).toContain('give both --authority-name and --authority-url');
+  });
+
+  it("a new operator keeps none of the old one's optional details; the same one at a new address keeps them", () => {
+    const file = join(mkdtempSync(join(tmpdir(), 'setup-')), 'site.config.yaml');
+    writeFileSync(
+      file,
+      shipped.replace(/^( {2}companyCode: )""/m, '$1"UP-123"').replace(/^( {2}website: )""/m, '$1https://upstream.test/about'),
+    );
+    const setup = (...args: string[]) =>
+      spawnSync(process.execPath, ['scripts/setup.ts', '--yes', '--dry-run', '--config', file, ...args], { encoding: 'utf8' });
+    expect(parseConfig(readFileSync(file, 'utf8')).operator.companyCode).toBe('UP-123');
+    const fork = setup(
+      '--domain',
+      'pasos.test',
+      '--operator-name',
+      'Asociación Ejemplo',
+      '--operator-address',
+      'Calle Mayor 1, Madrid',
+      '--operator-email',
+      'hola@pasos.test',
+      '--authority',
+      'ES',
+    );
+    expect(fork.status, fork.stderr).toBe(0);
+    expect(parseConfig(fork.stdout).operator).toMatchObject({
+      name: 'Asociación Ejemplo',
+      companyCode: '',
+      website: '',
+      forUrl: 'https://pasos.test',
+    });
+    const same = setup('--domain', 'new.upstream.test', '--same-operator');
+    expect(same.status, same.stderr).toBe(0);
+    expect(parseConfig(same.stdout).operator).toMatchObject({
+      companyCode: 'UP-123',
+      website: 'https://upstream.test/about',
+      forUrl: 'https://new.upstream.test',
+    });
   });
 
   it.each([

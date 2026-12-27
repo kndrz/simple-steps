@@ -23,17 +23,17 @@ group: device
 reviewed: 2026-12-26
 unverified: "Eiga paimta iš „WhatsApp“ pagalbos santraukos anglų kalba; lietuviškų žodžių („Saugykla ir duomenys“, „Vaizdo įrašai“, „Niekada“, „Gerai“, „Tvarkyti saugyklą“, „Įrašyti į nuotraukas“) tikrame telefone niekas nematė"
 title: Neleiskite „WhatsApp“ užpildyti telefono vaizdo įrašais
-summary: Grupės siunčia daug vaizdo įrašų? Tegul telefonas atsisiunčia tik tuos, kuriuos paspausite.
+summary: Grupėse siunčiama daug vaizdo įrašų? Tegul telefonas atsisiunčia tik tuos, kuriuos paspausite.
 minutes: 3
 recipe: how-to
 level: everyday
 teaches: [media-autodownload]
-skills: {media-autodownload: Išjungti automatinį vaizdo įrašų atsisiuntimą „WhatsApp“}
+skills: {media-autodownload: Išjungti „WhatsApp“ automatinį vaizdo įrašų atsisiuntimą}
 platforms: [android, iphone]
 short:
   - „WhatsApp“ nustatymuose paspauskite **Saugykla ir duomenys**.
-  - „Android“ – trijose eilutėse nuimkite varnelę prie **Vaizdo įrašai**.
-  - „iPhone“ – paspauskite **Vaizdo įrašai** ir pasirinkite **Niekada**.
+  - „Android“ telefone trijose eilutėse nuimkite varnelę prie žodžių **Vaizdo įrašai**.
+  - „iPhone“ telefone paspauskite **Vaizdo įrašai** ir pasirinkite **Niekada**.
   - Norimą vaizdo įrašą atsisiųsite paspaudę jį pokalbyje.
 steps:
   - title: Atidarykite nustatymus
@@ -76,12 +76,12 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Paspauskite antrą eilutę, su „Wi-Fi“ (1). Nuimkite varnelę prie **Vaizdo įrašai**, trečioje eilutėje (2), ir paspauskite **Gerai** (3). Kitose eilutėse ten varnelė? Nuimkite ir ją.
+    text: Paspauskite antrą eilutę, su „Wi-Fi“ (1). Trečioje eilutėje nuimkite varnelę prie žodžių **Vaizdo įrašai** (2) ir paspauskite **Gerai** (3). Kitose eilutėse prie vaizdo įrašų irgi yra varnelė? Nuimkite ir ją.
     image:
       src: media/shared/chat/wadl-android.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta antroji iš trijų eilučių. 2 – lange iš keturių pažymėtų eilučių apibrėžta trečioji. 3 – apačioje apibrėžtas žalias žodis dešinėje.'
       marked: [Vaizdo įrašai, Gerai]
-    tip: Ir nuotraukų per daug? Nuimkite varnelę ir prie „Nuotraukos“.
+    tip: Ir nuotraukų per daug? Nuimkite varnelę ir prie žodžio „Nuotraukos“.
   - title: Išjunkite vaizdo įrašus
     kind: do
     away: true
@@ -91,8 +91,8 @@ steps:
       src: media/shared/chat/wadl-iphone.svg
       alt: 'Du telefonai. 1 – sąraše iš keturių eilučių apibrėžta trečioji. 2 – kitame sąraše apibrėžta pirmoji eilutė su varnele.'
       marked: [Vaizdo įrašai, Niekada]
-    tip: Ir nuotraukų per daug? Tą patį padarykite eilutėje „Nuotraukos“. Be to, nustatymuose „Pokalbiai“ išjunkite „Įrašyti į nuotraukas“, kad įrašai nesikopijuotų dar ir į „Nuotraukas“.
+    tip: Ir nuotraukų per daug? Tą patį padarykite eilutėje „Nuotraukos“. Be to, nustatymų skiltyje „Pokalbiai“ išjunkite jungiklį „Įrašyti į nuotraukas“, kad įrašai nebūtų kopijuojami dar ir į programėlę „Nuotraukos“.
 ---
-Pokalbyje vaizdo įrašas dabar rodomas su rodykle žemyn. Norite pažiūrėti? Paspauskite jį – atsisiųs tik tą vieną.
+Pokalbyje vaizdo įrašas dabar rodomas su rodykle žemyn. Norite pažiūrėti? Paspauskite jį – telefonas atsisiųs tik tą vieną.
 
-Tai, kas jau atsisiųsta, lieka telefone. Telefonas jau pilnas? **Saugykla ir duomenys** › **Tvarkyti saugyklą** › **Didesni nei 5 MB** – ten ištrinkite didelius vaizdo įrašus. Daugiau – pamokoje [Atlaisvinkite vietos](lesson:33-free-space).
+Tai, kas jau atsisiųsta, lieka telefone. Telefonas jau pilnas? Paspauskite **Saugykla ir duomenys** › **Tvarkyti saugyklą** › **Didesni nei 5 MB** ir ten ištrinkite didelius vaizdo įrašus. Daugiau – pamokoje [Atlaisvinkite vietos](lesson:33-free-space).

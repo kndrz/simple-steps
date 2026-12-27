@@ -1,15 +1,15 @@
 # The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
 check:
-  - question: Perkeliant naujasis telefonas prašo kodo. Kurį įvedate?
+  - question: Perkeliant duomenis, naujasis telefonas prašo kodo. Kurį įrašote?
     answers:
       - text: Senojo telefono atrakinimo kodą.
         right: true
         why: Taip naujasis įsitikina, kad senasis tikrai jūsų.
       - text: SIM kortelės PIN kodą.
         why: Jo telefonas paprašo pačioje pradžioje, kai įdedate kortelę. Perkeliant reikia senojo telefono kodo.
-      - text: Bet kokį naują – telefonas naujas.
+      - text: Bet kokį naują – juk telefonas naujas.
         why: Naują kodą sukursite vėliau. Dabar reikia senojo telefono kodo.
-  - question: Perkėlimas rodo „liko 40 min.“, o jums reikia išeiti. Ką darote?
+  - question: Telefonas rodo „liko 40 min.“, o jums reikia išeiti. Ką darote?
     answers:
       - text: Palieku abu šalia, prie įkroviklio.
         right: true
@@ -18,12 +18,12 @@ check:
         why: Atskirti telefonai perkėlimą nutrauks. Palikite juos šalia.
       - text: Išjungiu naująjį ir pradėsiu rytoj iš naujo.
         why: Gaila darbo – geriau leiskite baigti. Palikite abu prie įkroviklio.
-  - question: Viskas persikėlė. Kada ištrinate senąjį telefoną?
+  - question: Viskas persikėlė. Kada išvalote senąjį telefoną?
     answers:
-      - text: Po kelių savaičių, kai viskas tikrai yra.
+      - text: Po kelių savaičių, kai įsitikinu, kad naujajame viskas yra.
         right: true
-        why: Kartais kažko pasigendama vėliau. Senasis – jūsų atsarginė kopija.
+        why: Kartais ko nors pasigendate tik vėliau. Senasis – jūsų atsarginė kopija.
       - text: Iškart, kad niekas nepasinaudotų.
         why: Dar palaukite – patikrinkite, ar naujajame tikrai yra viskas.
-      - text: Niekada, telefoną išmetu kaip yra.
+      - text: Niekada – telefoną išmetu tokį, koks yra.
         why: Prieš atiduodami ar išmesdami jį išvalykite – jame jūsų duomenys.

@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 165 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite žodžius,
 # palikite atsakymų tvarką ir right:. Adresai sugalvoti.
 check:
-  - question: 'SMS rašo „Siunta sulaikyta: siuntos-lt.example/mokestis“. Ką darote?'
+  - question: 'SMS žinutėje rašoma: „Siunta sulaikyta: siuntos-lt.example/mokestis“. Ką darote?'
     answers:
       - text: Paspaudžiu ir sumoku mokestį.
         why: Tai ne kurjerio svetainė. Taip sukčiai gauna kortelės duomenis.
@@ -23,7 +23,7 @@ check:
     answers:
       - text: Paspausti ir pažiūrėti, kas atsidarys.
         why: Tada jau būsite ten. Pirma perskaitykite adresą.
-      - text: Užvesti pelę, žiūrėti apačioje.
+      - text: Užvesti pelę ir pažiūrėti apačioje.
         right: true
         why: Ten matysite adresą jo nepaspaudę.
       - text: Patikėti – mygtukas atrodo tvarkingai.

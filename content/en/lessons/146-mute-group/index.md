@@ -12,7 +12,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/chat/mute-*.svg).
 id: 146-mute-group
 status: published
-translatedFrom: {lang: lt, source: "3119c83fd91d", practice: "281dd1365233"}
+translatedFrom: {lang: lt, source: "c2ff88ad9b58", practice: "5607e5f38331"}
 order: 386
 group: device
 reviewed: 2026-12-26

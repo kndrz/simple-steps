@@ -4,7 +4,7 @@ status: published
 order: 431
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "ea1be6d1fe32", practice: "1e6e55a56815"}
+translatedFrom: {lang: lt, source: "2e36c9558855", practice: "982a4cb24d62"}
 countryChecked: [short 4, step 4 tip, step 3 tip]
 title: A text says “pay for your parcel”? Check first
 summary: A message says your parcel is held and asks for a small amount. How to spot the trick and where to check the parcel yourself.

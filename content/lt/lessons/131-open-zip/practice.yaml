@@ -8,20 +8,20 @@ check:
         why: Tada visas nuotraukas rasite paprastame aplanke.
       - text: Prašau atsiųsti kiekvieną nuotrauką atskirai.
         why: Nereikia. Išskleiskite ZIP – visos nuotraukos bus aplanke.
-      - text: Ištrinu – atrodo kaip keistas failas.
+      - text: Ištrinu – failas atrodo keistas.
         why: Nuotraukos dingtų. Išskleiskite ZIP į aplanką.
   - question: Išskleidėte ZIP. Kur yra failai?
     answers:
       - text: Naujame aplanke šalia.
         right: true
-        why: Aplankas atsiranda ten pat, tuo pačiu vardu.
+        why: Aplankas atsiranda ten pat, tuo pačiu pavadinimu.
       - text: Jie dingo, liko tik ZIP failas.
         why: Ne. Ieškokite naujo aplanko šalia ZIP.
       - text: Kompiuterio darbalaukyje, apačioje.
         why: Ne, aplankas atsiranda ten, kur ZIP failas.
-  - question: Gavote laišką iš nepažįstamo siuntėjo su ZIP „Sąskaita“, kurio nelaukėte. Ką darote?
+  - question: Iš nepažįstamo siuntėjo gavote laišką, kurio nelaukėte, su ZIP failu „Sąskaita“. Ką darote?
     answers:
-      - text: Atidarau – gal tikrai esu skolingas.
+      - text: Atidarau – gal tikrai turiu skolą.
         why: Taip dažnai atkeliauja virusai. Neatidarykite.
       - text: Neatidarau ir ištrinu laišką.
         right: true

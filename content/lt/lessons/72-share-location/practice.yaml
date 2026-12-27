@@ -4,10 +4,10 @@ check:
   - question: Einate į mišką grybauti. Dukra nori matyti, kur esate. Kiek laiko rodote vietą?
     answers:
       - text: Neribotai, kad nereikėtų galvoti.
-        why: Neribotai – visada, ir po grybavimo. Pasirinkite tik tiek, kiek reikia.
+        why: Neribotai – tai visada, ir po grybavimo. Pasirinkite tik tiek, kiek reikia.
       - text: Kelias valandas, kol grybausiu.
         right: true
-        why: Tiek, kiek reikia. Pasibaigus laikui vieta nebebus rodoma.
+        why: Tiek, kiek reikia. Pasibaigus laikui, vieta nebebus rodoma.
       - text: Visai nerodau – nėra reikalo.
         why: Miške lengva pasiklysti. Kelioms valandoms parodyti vietą verta.
   - question: Socialiniame tinkle nepažįstamasis prašo bendrinti vietą „dėl siuntos“. Ką darote?
@@ -22,9 +22,9 @@ check:
   - question: Grįžote namo, o sūnus vis dar mato jūsų vietą. Ką darote?
     answers:
       - text: Ištrinu žemėlapių programėlę.
-        why: Ištrynus bendrinimas gali likti. Sustabdykite jį programėlėje.
+        why: Ištrynus programėlę, bendrinimas gali likti. Sustabdykite jį programėlėje.
       - text: Atidarau bendrinimą ir jį sustabdau.
         right: true
-        why: Paspaudę žmogų ir mygtuką „Sustabdyti“, vietą rodyti nustosite.
+        why: Paspaudę žmogaus vardą ir mygtuką „Sustabdyti“, vietą rodyti nustosite.
       - text: Išjungiu telefoną.
-        why: Įjungus telefoną vieta vėl bus rodoma. Sustabdykite bendrinimą.
+        why: Įjungus telefoną, vieta vėl bus rodoma. Sustabdykite bendrinimą.

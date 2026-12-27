@@ -16,7 +16,7 @@
     "sameWords": "sms",
     "computerWords": "kompiuter*, pele, pelės, ctrl",
     "hardWords": "jungiatės = prisijungiate, jungiasi = prisijungia",
-    "avoidWords": "atverk* = atidarykite, atsiver* = atsidaro / atsidarys, atsivėr* = atsidarė, neatverk* = neatidarykite, neatveri* = neatidaro / neatidarau, nebakstel* = nespauskite, atveri* = atidaro / atidarau, atvert* = atidaryti / atidarytas, ženkliuk* = piktograma (programėlės) arba ženklas (mygtuko), bakstel* = paspauskite, skrinšot* = ekrano kopija, aplikacij* = programėlė, prisilogin* = prisijunkite, papildin* = plėtinys, brukal* = šlamštas",
+    "avoidWords": "atverk* = atidarykite, atsiver* = atsidaro / atsidarys, atsivėr* = atsidarė, neatverk* = neatidarykite, neatveri* = neatidaro / neatidarau, nebakstel* = nespauskite, atveri* = atidaro / atidarau, atvert* = atidaryti / atidarytas, ženkliuk* = piktograma (programėlės) arba ženklas (mygtuko), bakstel* = paspauskite, skrinšot* = ekrano kopija, aplikacij* = programėlė, prisilogin* = prisijunkite, papildin* = plėtinys, brukal* = šlamštas, šliaužikl* = slankiklis, saitaviet* = saitvietė, žymikl* = žymeklis, pervardy* = pervadinti",
     "cookieWindows": "chatgpt.com = Atmesti nebūtinus, forumcinemas.lt = Atmesti, google.com = Atmesti viską, gemini.google.com = Atmesti viską + Skaityti daugiau, chromewebstore.google.com = Atmesti viską, copilot.com = Reject, claude.ai = Reject",
     "offWords": "išjunk*, nuimkite varnel*, atžymėk*",
     "phoneWords": "telefon*",
@@ -86,7 +86,7 @@
     "again": "Peržiūrėti dar kartą",
     "done": "Baigta",
     "updated": "Atnaujinta",
-    "updatedNote": "Nuo tada, kai baigėte šią pamoką, ją atnaujinome. Ji lieka baigta.",
+    "updatedNote": "Šią pamoką atnaujinome po to, kai ją baigėte. Ji lieka baigta.",
     "notTranslated": "Šis tekstas dar neišverstas. Jis rodomas kita kalba.",
     "unverified": "Dar nepatikrinta tikrame ekrane: mygtukas jūsų ekrane gali vadintis kitaip.",
     "whatYouDo": "Ką darysite",
@@ -108,7 +108,7 @@
   },
   "levels": {
     "title": "Pamokos pagal lygį",
-    "intro": "Nuo paties pirmo žingsnio iki darbo su DI. Niekas neužrakinta – pradėkite ten, kur jums tinka.",
+    "intro": "Nuo paties pirmo žingsnio iki darbo su DI. Nieko neužrakinome – pradėkite ten, kur jums tinka.",
     "lessons": "Pamokų:\u00a0{n}",
     "lessonsHere": "Šio lygio pamokos",
     "before": "Ankstesnis lygis: {level}",
@@ -118,7 +118,7 @@
   },
   "where": {
     "title": "Nuo ko pradėti?",
-    "intro": "Keli klausimai, į kuriuos atsakysite „taip“ arba „ne“. Niekas neišsaugoma ir niekur nesiunčiama.",
+    "intro": "Keli klausimai, į kuriuos atsakysite „taip“ arba „ne“. Nieko neišsaugome ir niekur nesiunčiame.",
     "count": "Klausimas\u00a0{n} iš\u00a0{total}",
     "yes": "Taip",
     "no": "Ne arba nežinau",
@@ -140,7 +140,7 @@
     "stepsFor": "Žingsniai šiam įrenginiui: {device}",
     "other": "Ne jūsų įrenginys? Pasirinkite kitą",
     "here": "Čia buvote praėjusį kartą",
-    "remember": "Atsakymą įsiminsime šiame įrenginyje, ir kitos pamokos to nebeklaus. Norėsite pakeisti – pamokos pradžioje paspauskite „Ne jūsų įrenginys? Pasirinkite kitą“.",
+    "remember": "Atsakymą įsiminsime šiame įrenginyje, tad kitose pamokose to nebeklausime. Norėsite pakeisti – pamokos pradžioje paspauskite „Ne jūsų įrenginys? Pasirinkite kitą“.",
     "computerOnly": "Ši pamoka – kompiuteriui. Atlikite ją kompiuteryje, o čia galite tik paskaityti žingsnius.",
     "phoneTwin": "Telefonui: {title}",
     "toLessons": "Į pamokų sąrašą",
@@ -160,7 +160,7 @@
       "pick": "Pasirinkti ekrano kopiją",
       "pickFile": "Arba pasirinkite failą",
       "again": "Pasirinkti kitą",
-      "paste": "Kompiuteryje paspauskite „Ctrl“ ir „V“ („Mac“ kompiuteryje – „Cmd“ ir „V“).",
+      "paste": "Kompiuteryje, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.",
       "done": "Štai jūsų ekrano kopija.",
       "alt": "Jūsų ekrano kopija",
       "wrong": "Tai ne paveikslėlis. Pirmiausia padarykite ekrano kopiją, tada bandykite dar kartą.",
@@ -170,8 +170,8 @@
     "stepOf": "Žingsnis\u00a0{n} iš\u00a0{total}",
     "back": "Atgal",
     "next": "Toliau",
-    "moreBelow": "Žemiau yra daugiau – paslinkite žemyn",
-    "moreBelowShort": "Žemiau yra daugiau",
+    "moreBelow": "Tęsinys žemiau – paslinkite žemyn",
+    "moreBelowShort": "Tęsinys žemiau",
     "finish": "Baigti",
     "replay": "Parodyti dar kartą",
     "tip": "Patarimas",
@@ -186,7 +186,7 @@
     "detourDone": "Grįžti prie {n} žingsnio",
     "detourBackShort": "Grįžti į ankstesnę pamoką",
     "detourHome": "Grįžote. Dabar šiame žingsnyje panaudokite tai, ką išmokote.",
-    "detourHomeHelp": "Grįžote. Padarykite ekrano kopiją ten, kur įstrigote, tada vėl paspauskite „{stuck}“ viršuje.",
+    "detourHomeHelp": "Grįžote. Padarykite ekrano kopiją ten, kur įstrigote, tada ekrano viršuje vėl paspauskite „{stuck}“.",
     "detourBack": "Grįžti prie {n} žingsnio: {title}",
     "nextLesson": "Kita pamoka: {title}",
     "backToLessons": "Grįžti į pamokų sąrašą",
@@ -195,7 +195,7 @@
     "lastLesson": "Kol kas tai paskutinė pamoka.",
     "play": "Paleisti",
     "pause": "Pristabdyti",
-    "videoError": "Vaizdo įrašo įkelti nepavyko. Žemiau esantis tekstas pasako tą patį.",
+    "videoError": "Vaizdo įrašo įkelti nepavyko. Tas pats parašyta tekste žemiau.",
     "didItNext": "Toliau",
     "didItFinish": "Baigti",
     "zoom": "Padidinti paveikslėlį",
@@ -227,14 +227,14 @@
   "wayBack": {
     "tab": {
       "label": "Norėdami grįžti į pamoką,",
-      "any": "perjunkite į jos skirtuką.",
+      "any": "pereikite į jos skirtuką.",
       "android": "paspauskite skirtukų mygtuką {icon} ir pasirinkite šią pamoką.",
-      "iphone": "paspauskite {icon}, tada „Visi skirtukai“ (arba du kvadratėlius) ir šią pamoką.",
+      "iphone": "paspauskite {icon}, tada „Visi skirtukai“ (arba du kvadratėlius) ir pasirinkite šią pamoką.",
       "iphoneOther": "paspauskite skirtukų mygtuką {icon} apačioje ir pasirinkite šią pamoką.",
       "computer": "paspauskite jos skirtuką lango viršuje."
     },
     "site": {
-      "label": "Perjunkite į „{site}“ skirtuką:",
+      "label": "Pereikite į „{site}“ skirtuką:",
       "any": "pasirinkite jį tarp naršyklės skirtukų. Į pamoką grįšite taip pat: pasirinkite šią pamoką.",
       "android": "paspauskite skirtukų mygtuką {icon} ir pasirinkite jį. Į pamoką grįšite taip pat: pasirinkite šią pamoką.",
       "iphone": "paspauskite {icon} (arba du kvadratėlius), tada „Visi skirtukai“, jei toks yra, ir pasirinkite jį. Jei telefoną laikote gulsčiai, skirtukai yra viršuje. Į pamoką grįšite taip pat: pasirinkite šią pamoką.",
@@ -252,9 +252,9 @@
       "label": "Jei atidarėte kitą programėlę:",
       "labelComputer": "Jei atidarėte kitą programą:",
       "any": "vėl atidarykite naršyklę.",
-      "android": "grįžkite į pradžios ekraną ir paspauskite naršyklę.",
+      "android": "grįžkite į pradžios ekraną ir paspauskite naršyklės piktogramą.",
       "iphone": "grįžkite į pradžios ekraną ir paspauskite „Safari“.",
-      "iphoneOther": "grįžkite į pradžios ekraną ir paspauskite naršyklę.",
+      "iphoneOther": "grįžkite į pradžios ekraną ir paspauskite naršyklės piktogramą.",
       "computer": "ekrano apačioje paspauskite naršyklės piktogramą – tą, kuria atidarėte šią pamoką.",
       "phoneOnly": "Tai darykite telefonu."
     },
@@ -265,22 +265,22 @@
     "how": {
       "open": "Parodyti, kaip perjungti skirtukus",
       "openApp": "Kaip grįžti į šią pamoką",
-      "title": "Kaip pereiti tarp šios pamokos ir svetainės",
+      "title": "Kaip pereiti iš šios pamokos į svetainę ir atgal",
       "titleApp": "Kaip grįžti čia iš kitos programėlės",
       "away": {
         "android": {
-          "1": "Perbraukite nuo apatinio ekrano krašto į viršų ir palaikykite pirštą. Paspauskite naršyklę: joje laukia ši pamoka.",
+          "1": "Perbraukite nuo apatinio ekrano krašto į viršų ir palaikykite pirštą. Paspauskite naršyklę: ši pamoka tebėra joje.",
           "2": "Apačioje trys mygtukai? Paspauskite kvadratėlį arba tris brūkšnelius ir pasirinkite naršyklę.",
           "3": "Naršyklėje kitas puslapis? Paspauskite skirtukų mygtuką ir pasirinkite šią pamoką."
         },
         "iphone": {
-          "1": "Perbraukite nuo apatinio ekrano krašto į viršų ir palaikykite pirštą. Paspauskite „Safari“ ar kitą naršyklę: joje laukia ši pamoka.",
+          "1": "Perbraukite nuo apatinio ekrano krašto į viršų ir palaikykite pirštą. Paspauskite „Safari“ ar kitą naršyklę: ši pamoka tebėra joje.",
           "2": "Telefono apačioje – apvalus mygtukas? Paspauskite jį du kartus ir pasirinkite naršyklę.",
           "3": "Naršyklėje kitas puslapis? Paspauskite skirtukų mygtuką ir pasirinkite šią pamoką."
         },
         "computer": {
           "1": "Ekrano apačioje paspauskite naršyklės piktogramą.",
-          "2": "Naršyklėje kitas puslapis? Viršuje paspauskite šios pamokos skirtuką."
+          "2": "Naršyklėje kitas puslapis? Lango viršuje paspauskite šios pamokos skirtuką."
         }
       },
       "close": "Grįžti prie žingsnio",
@@ -288,7 +288,7 @@
         "1": "Paspauskite kvadratėlį su skaičiumi viršuje dešinėje (1).",
         "2": "Paspauskite šios pamokos skirtuką (2).",
         "3": "Į svetainę pereisite taip pat: paspauskite jos skirtuką (3).",
-        "4": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite naršyklę (4).",
+        "4": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite pirštą ir paspauskite naršyklę (4).",
         "note": "Jei naudojate „Samsung Internet“ arba adreso eilutė yra apačioje, kvadratėlis su skaičiumi taip pat bus apačioje.",
         "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Į pamoką grįšite perbraukę nuo kairiojo arba dešiniojo ekrano krašto."
       },
@@ -297,7 +297,7 @@
         "1": "Paspauskite kvadratėlį su skaičiumi apačioje.",
         "2": "Paspauskite šios pamokos skirtuką.",
         "3": "Į svetainę pereisite taip pat: paspauskite jos skirtuką.",
-        "4": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite „Samsung Internet“.",
+        "4": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite pirštą ir paspauskite „Samsung Internet“.",
         "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Į pamoką grįšite perbraukę nuo kairiojo arba dešiniojo ekrano krašto."
       },
       "iphone": {
@@ -305,8 +305,8 @@
         "2": "Paspauskite „Visi skirtukai“ (2).",
         "3": "Paspauskite šios pamokos skirtuką (3).",
         "4": "Į svetainę pereisite taip pat: paspauskite jos skirtuką (4).",
-        "5": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite „Safari“ (5).",
-        "note": "Apačioje dešinėje vietoj ⋯ du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką. Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje.",
+        "5": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite pirštą ir paspauskite „Safari“ (5).",
+        "note": "Apačioje dešinėje vietoj ⋯ du kvadratėliai? Paspauskite juos, tada paspauskite šios pamokos skirtuką. Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje.",
         "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Į pamoką grįšite paspaudę „◀ Safari“ ekrano viršuje kairėje."
       },
       "iphoneOther": {
@@ -314,7 +314,7 @@
         "1": "Paspauskite kvadratėlį su skaičiumi apačioje.",
         "2": "Paspauskite šios pamokos skirtuką.",
         "3": "Į svetainę pereisite taip pat: paspauskite jos skirtuką.",
-        "4": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite naršyklę.",
+        "4": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite pirštą ir paspauskite naršyklę.",
         "note": "Telefoną laikote gulsčiai? Kvadratėlis su skaičiumi yra viršuje.",
         "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Į pamoką grįšite paspaudę ◀ ir naršyklės pavadinimą ekrano viršuje kairėje."
       },
@@ -343,29 +343,29 @@
     "openAi": "Atidarykite „{name}“ ir pridėkite ekrano kopiją.",
     "send": "„{name}“ laukelyje įklijuokite klausimą po ekrano kopija ir išsiųskite.",
     "askText": "Darau pamoką „{lesson}“, esu žingsnyje „{step}“. Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.",
-    "askTextRead": "Skaitau pamoką „{lesson}“, esu žingsnyje „{step}“. Ekrano kopijoje – mano ekranas. Paaiškink paprastais žodžiais, ką čia parašyta.",
+    "askTextRead": "Skaitau pamoką „{lesson}“, esu žingsnyje „{step}“. Ekrano kopijoje – mano ekranas. Paaiškink paprastais žodžiais, kas čia parašyta.",
     "askOnPhone": "Šį žingsnį darote telefonu, tad šio kompiuterio ekrano kopija nepadės. Paklauskite DI žodžiais: nukopijuokite šį klausimą.",
-    "openAiOnPhone": "Atidarykite „{name}“, spustelėkite teksto laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“) ir išsiųskite klausimą. DI paklaus, ką rodo jūsų telefonas.",
-    "askTextOnPhone": "Darau pamokos „{lesson}“ žingsnį „{step}“ telefonu. Paklausk, ką matau telefono ekrane, tada sakyk, ką spausti, po vieną žingsnį, paprastais žodžiais.",
+    "openAiOnPhone": "Atidarykite „{name}“, spustelėkite teksto laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Išsiųskite klausimą. DI paklaus, ką rodo jūsų telefonas.",
+    "askTextOnPhone": "Telefonu darau pamoką „{lesson}“, esu žingsnyje „{step}“. Paklausk, ką matau telefono ekrane, tada po vieną žingsnį, paprastais žodžiais sakyk, ką spausti.",
     "person": "Arba paprašykite žmogaus pagalbos",
     "inStep": "Šiame žingsnyje",
     "askAi": "Vis dar neaišku? Paklauskite DI",
     "askPerson": "Vis dar neaišku? Paklauskite žmogaus",
     "secret": "Šiame žingsnyje ekrane gali būti asmeninės informacijos. Ekrano nefotografuokite ir nesiųskite jokiai DI programėlei.",
     "secretPerson": "Paprašykite pagalbos žmogaus, kuriuo pasitikite – geriausia, kad jis būtų šalia jūsų. Asmeninės informacijos nesakykite niekam, net jam.",
-    "askNoShot": "Ekrano kopija nepavyksta? DI padės ir be jos. Nukopijuokite šį klausimą.",
+    "askNoShot": "Nepavyksta padaryti ekrano kopijos? DI padės ir be jos. Nukopijuokite šį klausimą.",
     "openAiNoShot": "Atidarykite „{name}“, įklijuokite klausimą ir išsiųskite. DI paklaus, kokį telefoną ar kompiuterį turite.",
     "askTextNoShot": "Mokausi padaryti ekrano kopiją, bet nepavyksta. Paklausk, kokį telefoną ar kompiuterį turiu, tada sakyk po vieną žingsnį, paprastais žodžiais.",
     "openKey": "Atidaryti „{name}“",
     "shotOn": {
       "android": "„Android“: vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.",
       "iphone": "„iPhone“: vienu metu paspauskite šoninį ir garsumo didinimo mygtukus. „iPad“: viršutinį ir bet kurį garsumo mygtuką.",
-      "computer": "Kompiuteryje vienu metu paspauskite klavišus. „Windows“: „Windows“ klavišą, „Shift“ ir „S“. „Mac“: „Control“, „Shift“, „Cmd“ ir „3“. „Chromebook“: „Ctrl“ ir langų rodymo klavišą."
+      "computer": "Kompiuteryje vienu metu paspauskite šiuos klavišus. „Windows“: „Windows“ klavišą, Shift ir S. „Mac“: Control, Shift, Cmd ir 3. „Chromebook“: Ctrl ir langų rodymo klavišą."
     },
     "addOn": {
       "android": "„Android“: paspauskite pliusą (+) šalia teksto laukelio ir pasirinkite ekrano kopiją.",
       "iphone": "„iPhone“: paspauskite pliusą (+) šalia teksto laukelio ir pasirinkite ekrano kopiją.",
-      "computer": "Kompiuteryje: spustelėkite teksto laukelį ir paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“)."
+      "computer": "Kompiuteryje: spustelėkite teksto laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V."
     }
   },
   "explain": {
@@ -375,7 +375,7 @@
   },
   "practice": {
     "title": "Išbandykite čia",
-    "intro": "Čia galite pasipraktikuoti ekrane, panašiame į tikrą. Viskas, ką darote, lieka šiame puslapyje. Niekas neskaičiuojama.",
+    "intro": "Čia galite pasipraktikuoti ekrane, panašiame į tikrą. Viskas, ką darote, lieka šiame puslapyje. Nieko neskaičiuojame.",
     "screen": "Praktikos ekranas: {name}",
     "screens": {
       "browser": "naršyklė",
@@ -490,8 +490,8 @@
     "noScript": "Ši naršyklė negali čia parodyti vardų. Visos pamokos vis tiek veikia."
   },
   "footer": {
-    "notAffiliated": "Ši svetainė nesusijusi su joje minimomis bendrovėmis ir jų neatstovauja. Gmail, Gemini, Chrome, Android, Google Maps ir Google Play yra Google LLC prekių ženklai; iPhone, Mac, Safari, App Store ir iCloud – Apple Inc.; Copilot, Windows ir Edge – Microsoft bendrovių grupės; WhatsApp ir Messenger – Meta Platforms, Inc.; ChatGPT – OpenAI; Claude – Anthropic; Viber – Rakuten Viber; Firefox – Mozilla Foundation; Samsung – Samsung Electronics Co., Ltd.; Smart-ID – SK ID Solutions AS. Kiti produktų pavadinimai priklauso jų savininkams.",
-    "licenses": "Svetainės kodas – MIT licencija. Pamokų tekstai – CC BY 4.0. Kitų bendrovių programų ekrano kopijos rodomos mokymo tikslais (citavimo išimtis) ir šioms licencijoms nepriklauso.",
+    "notAffiliated": "Ši svetainė nesusijusi su joje minimomis bendrovėmis ir joms neatstovauja. Gmail, Gemini, Chrome, Android, Google Maps ir Google Play yra Google LLC prekių ženklai; iPhone, Mac, Safari, App Store ir iCloud – Apple Inc.; Copilot, Windows ir Edge – Microsoft bendrovių grupės; WhatsApp ir Messenger – Meta Platforms, Inc.; ChatGPT – OpenAI; Claude – Anthropic; Viber – Rakuten Viber; Firefox – Mozilla Foundation; Samsung – Samsung Electronics Co., Ltd.; Smart-ID – SK ID Solutions AS. Kiti produktų pavadinimai priklauso jų savininkams.",
+    "licenses": "Svetainės kodas platinamas pagal MIT licenciją, pamokų tekstai – pagal CC BY 4.0. Kitų bendrovių programų ekrano kopijos rodomos mokymo tikslais (citavimo išimtis), šios licencijos joms netaikomos.",
     "thirdParty": "Šrifto, piktogramų ir spalvų licencijos",
     "contact": "Kontaktai:",
     "privacy": "Privatumas",
@@ -506,8 +506,8 @@
     "copied": "Nukopijuota",
     "copiedSay": "Adresas nukopijuotas. Dabar įklijuokite jį savo el. pašte.",
     "failed": "Nepavyko nukopijuoti. Pažymėkite adresą ir nukopijuokite jį patys.",
-    "hint": "Paspauskite „Kopijuoti“, tada įklijuokite adresą savo el. pašte, laukelyje „Kam“.",
-    "hintNoJs": "Pažymėkite adresą ir nukopijuokite, tada įklijuokite jį savo el. pašte, laukelyje „Kam“."
+    "hint": "Paspauskite „Kopijuoti“, tada savo el. pašte įklijuokite adresą į laukelį „Kam“.",
+    "hintNoJs": "Pažymėkite adresą ir nukopijuokite, tada savo el. pašte įklijuokite jį į laukelį „Kam“."
   },
   "notFound": {
     "title": "Tokio puslapio nėra",
@@ -520,7 +520,7 @@
   },
   "capture": {
     "pictureComing": "Paveikslėlis dar ruošiamas",
-    "pictureComingHint": "Šio žingsnio tekstas paaiškina, ką daryti."
+    "pictureComingHint": "Ką daryti, paaiškinta šio žingsnio tekste."
   },
   "progress": {
     "title": "Mano pažanga",
@@ -532,16 +532,16 @@
     "reachedEnd": "Pasiekta pabaiga",
     "checkLeft": "Žingsniai atlikti, liko klausimai",
     "checkCount": "Pamokų, kuriose liko tik klausimai: {n}.",
-    "updatedCount": "Atnaujintos po to, kai jas baigėte: {n}. Jos lieka baigtos.",
+    "updatedCount": "Pamokų, atnaujintų po to, kai jas baigėte: {n}. Jos lieka baigtos.",
     "notStarted": "Dar nepradėta",
     "done": "Baigta",
     "listStarted": "Pradėtos",
     "listDone": "Baigtos",
     "listNew": "Dar nepradėtos",
-    "onDevice": "Jūsų pažanga išsaugota šiame įrenginyje, šioje naršyklėje. Paskyros nereikia.",
+    "onDevice": "Jūsų pažanga išsaugota šiame įrenginyje, šioje naršyklėje. Paskyros nereikia. Naršyklė „Safari“ („iPhone“, „Mac“) ją gali ištrinti, jei svetainės neatidarote ilgiau nei savaitę.",
     "notKept": "Ši naršyklė jūsų pažangos neišsaugo. Pamokos veikia ir taip, tik kitą kartą savo pamoką susiraskite sąraše.",
     "otherDevice": "Tęsti kitame įrenginyje",
-    "otherDeviceText": "Atsispausdinkite pažangos kortelę: su ja galėsite mokytis toliau kitame įrenginyje, net be el. pašto.",
+    "otherDeviceText": "Atsispausdinkite pažangos kortelę arba nusiųskite sau jos nuorodą: su ja galėsite mokytis toliau kitame įrenginyje.",
     "otherDeviceEmail": "Arba išsaugokite pažangą su savo el. pašto adresu.",
     "print": "Spausdinti pažangos kortelę",
     "save": "Išsaugoti pažangą su el. paštu",
@@ -550,10 +550,10 @@
     "restore": "Turiu pažangos kortelę",
     "yourData": "Jūsų duomenys",
     "download": "Atsisiųsti mano duomenis",
-    "downloadHint": "Failas su viskuo, ką ši svetainė apie jus saugo.",
+    "downloadHint": "Faile bus viskas, ką ši svetainė apie jus saugo.",
     "exportAbout": "Viskas, ką ši svetainė apie jus saugo. 0 žingsnis: pasiekėte pamokos pabaigą. Kiti žingsniai: užduotys, kurias pažymėjote paspaudę „Toliau“ (žyma „undone“ reiškia, kad pažymėjimą vėliau nuėmėte).",
     "deleteDevice": "Ištrinti mano pažangą šiame įrenginyje",
-    "deleteDeviceAsk": "Ar tikrai? Žingsniai, baigti šiame įrenginyje, dings.",
+    "deleteDeviceAsk": "Ar tikrai? Šiame įrenginyje atlikti žingsniai dings.",
     "deleteDeviceYes": "Taip, ištrinti",
     "cancel": "Ne, palikti",
     "deletedDevice": "Atlikta. Jūsų pažanga šiame įrenginyje ištrinta.",
@@ -562,18 +562,18 @@
   },
   "save": {
     "title": "Išsaugoti mano pažangą",
-    "intro": "Įrašykite savo el. pašto adresą. Atsiųsime kodą iš 6 skaičių. Slaptažodžio nereikia.",
+    "intro": "Įrašykite savo el. pašto adresą. Atsiųsime kodą iš 6 skaitmenų. Slaptažodžio nereikia.",
     "why": "Tada pažangą matysite ir kituose įrenginiuose: pavyzdžiui, pradėję kompiuteryje, tęsite telefone.",
     "emailLabel": "Jūsų el. pašto adresas",
     "emailHint": "Pavyzdžiui: vardas@example.com",
     "send": "Atsiųsti man kodą",
     "codeTitle": "Įrašykite kodą iš laiško",
     "sent": "Išsiuntėme laišką adresu {email}. Atsidarykite el. paštą ir raskite naujausią „{site}“ laišką.",
-    "codeLabel": "Kodas iš laiško (6 skaičiai)",
+    "codeLabel": "Kodas iš laiško (6 skaitmenys)",
     "check": "Tikrinti kodą",
     "notArrived": "Po kelių minučių laiško vis dar nėra? Pažiūrėkite ir aplanke „Šlamštas“ (Spam).",
     "resend": "Atsiųsti naują kodą",
-    "resent": "Išsiuntėme naują kodą. Naudokite naujausią laišką.",
+    "resent": "Išsiuntėme naują kodą. Jį rasite naujausiame laiške.",
     "otherEmail": "Naudoti kitą el. pašto adresą",
     "doneTitle": "Atlikta. Jūsų pažanga išsaugota.",
     "doneText": "Kitame įrenginyje atsidarykite šią svetainę, pasirinkite „Išsaugoti mano pažangą“ ir įrašykite tą patį el. pašto adresą.",
@@ -592,7 +592,7 @@
     "busy": "Palaukite akimirką…",
     "err": {
       "email": "Tai nepanašu į el. pašto adresą. Jis atrodo taip: vardas@example.com. Patikrinkite.",
-      "format": "Kodą sudaro 6 skaičiai. Patikrinkite.",
+      "format": "Kodą sudaro 6 skaitmenys. Patikrinkite.",
       "wrong": "Kodas neteisingas. Dar galite bandyti {left, plural, one {# kartą} few {# kartus} other {# kartų}}.",
       "tries": "Per daug kartų įrašytas neteisingas kodas. Paprašykite naujo kodo.",
       "expired": "Šis kodas nebegalioja arba jau panaudotas. Paprašykite naujo kodo.",
@@ -604,17 +604,22 @@
       "send": "Nepavyko išsiųsti laiško. Patikrinkite adresą ir bandykite dar kartą.",
       "network": "Nėra ryšio. Patikrinkite internetą ir bandykite dar kartą.",
       "rate": "Per daug bandymų. Palaukite kelias minutes.",
-      "auth": "Jūsų prisijungimas baigėsi. Prisijunkite iš naujo.",
-      "server": "Mūsų pusėje kažkas nepavyko. Pabandykite vėliau."
+      "auth": "Prisijungimas nebegalioja. Prisijunkite iš naujo.",
+      "revision": "Svetainė ir mūsų serveris šiuo metu atnaujinami. Pažanga lieka šiame įrenginyje ir bus išsaugota vėliau.",
+      "server": "Kažkas sutriko mūsų serveryje. Pabandykite vėliau."
     }
   },
   "card": {
     "title": "Mano pažangos kortelė",
-    "intro": "Atsispausdinkite šį puslapį ir pasilikite. Su juo galėsite mokytis toliau kitame įrenginyje, net be el. pašto.",
+    "intro": "Atsispausdinkite šį puslapį arba nusiųskite sau kortelės nuorodą – tada galėsite mokytis toliau kitame įrenginyje.",
     "printButton": "Spausdinti šį puslapį",
+    "sendButton": "Nusiųsti nuorodą sau",
+    "sendHint": "Nusiųskite nuorodą sau el. laišku ar žinute. Atidarę ją bet kuriame telefone ar kompiuteryje, tęsite ten, kur baigėte.",
+    "sendText": "Mano pažanga. Ši nuoroda ją sugrąžins bet kuriame telefone ar kompiuteryje.",
+    "sendCopied": "Nuoroda nukopijuota. Įklijuokite ją į el. laišką ar žinutę sau.",
     "learner": "Kas mokosi: {name}",
     "date": "Atspausdinta: {date}",
-    "purpose": "Kortelė saugo, kurias pamokas jau baigėte. Laikykite ją saugioje vietoje. Pradėję kitame telefone ar kompiuteryje, nuskaitykite kodą – pažanga persikels. Paskyros nereikia.",
+    "purpose": "Kortelėje įrašyta, kurias pamokas jau baigėte. Laikykite ją saugioje vietoje. Kitame telefone nuskaitykite kodą – pažanga persikels. Paskyros nereikia.",
     "lessons": "Mano pamokos",
     "empty": "Dar nepradėjote nė vienos pamokos. Pradėkite, tada atsispausdinkite kortelę.",
     "notStarted": "Dar nepradėtos pamokos: {n}",
@@ -636,19 +641,19 @@
     "fromQr": "Atlikta. Pažanga iš jūsų kortelės dabar yra šiame įrenginyje.",
     "badQr": "Ši kortelės nuoroda neveikia. Gal trūksta jos dalies.",
     "askQr": "Pridėti pažangą iš šios kortelės?",
-    "askQrText": "Pamokų kortelėje: {n}. Niekas neištrinama.",
+    "askQrText": "Pamokų kortelėje: {n}. Nieko neištrinsime.",
     "askQrWho": "Pažanga bus pridėta šiam žmogui: {name}.",
     "askYes": "Taip, pridėti",
     "askNo": "Ne, nepridėti",
-    "askDeclined": "Niekas nepakeista.",
+    "askDeclined": "Nieko nepakeitėme.",
     "notKept": "Ši naršyklė pažangos neišsaugo, todėl kortelės čia pridėti nepavyks. Pabandykite kitoje naršyklėje ar kitame įrenginyje.",
     "wordTitle": "Įrašykite žodžius iš kortelės",
     "wordLabel": "Žodžiai iš kortelės",
-    "wordHint": "Įrašykite žodžius ir skaičių, tarp jų palikite tarpus. Vietoj ą, č, ė ir kitų raidžių galite rašyti a, c, e ir kt.",
+    "wordHint": "Įrašykite žodžius ir skaičių, tarp jų palikite tarpus. Vietoj ą, č, ė ir kitų tokių raidžių galite rašyti a, c, e.",
     "find": "Rasti mano pažangą",
     "found": "Atlikta. Pažanga iš jūsų kortelės dabar yra šiame įrenginyje.",
     "notFound": "Šių žodžių neradome. Patikrinkite juos kortelėje.",
-    "noWords": "Kortelėje yra kvadratinis kodas. Atidarykite telefono kamerą, nukreipkite ją į kodą ir paspauskite atsiradusią nuorodą.",
+    "noWords": "Kortelėje yra kvadratinis kodas. Atidarykite telefono kamerą, nukreipkite ją į kodą ir paspauskite atsiradusią nuorodą. Kompiuteryje atidarykite nuorodą, kurią nusiuntėte sau iš kortelės puslapio.",
     "toLessons": "Eiti į pamokas"
   },
   "prompt": {
@@ -659,7 +664,7 @@
     "more": "Rodyti visą tekstą",
     "less": "Rodyti mažiau",
     "noScript": "Pažymėkite tekstą ir nukopijuokite.",
-    "failed": "Nukopijuoti nepavyko. Tekstas pažymėtas: paspauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).",
+    "failed": "Nukopijuoti nepavyko. Tekstas pažymėtas: laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite C.",
     "failedTouch": "Nukopijuoti nepavyko. Palaikykite pirštą ant teksto ir meniu pasirinkite „Kopijuoti“.",
     "device": {
       "android": "Naudoju „Android“ telefoną.",
@@ -671,7 +676,7 @@
     "title": "Pavyzdys",
     "me": "Jūs:",
     "ai": "DI:",
-    "them": "Skambinantis:",
+    "them": "Skambinantysis:",
     "call": "Skambutis"
   },
   "compare": {

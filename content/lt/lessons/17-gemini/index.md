@@ -28,7 +28,7 @@ unverified: "the first page, the sign-in key and a question signed out were read
 order: 17
 group: ai
 title: 'Išbandykite „Gemini“'
-summary: „Gemini“ – „Google“ DI programėlė. Prisijunkite su savo „Google“ paskyra ir užduokite pirmą klausimą.
+summary: „Gemini“ – „Google“ DI programėlė. Prisijunkite prie savo „Google“ paskyros ir užduokite pirmą klausimą.
 minutes: 5
 recipe: app-tour
 level: confident
@@ -74,7 +74,7 @@ steps:
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mygtuką „Prisijungti“ viršuje, dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
       marked: [Prisijungti]
-    tip: Klausti galima ir neprisijungus, bet tada pokalbiai neišsaugomi. Prašo slaptažodžio? Įrašykite tą patį, kaip „Gmail“. Siūlo mokamą planą? Jo nereikia.
+    tip: Klausti galima ir neprisijungus, bet tada pokalbiai neišsaugomi. Prašoma slaptažodžio? Įrašykite tą patį kaip „Gmail“. Siūlomas mokamas planas? Jo nereikia.
   - title: Paklauskite „Gemini“
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
@@ -87,7 +87,7 @@ steps:
       alt: „Gemini“ puslapis, apačioje laukelyje įrašytas klausimas. Rodyklė rodo į apibrėžtą apvalų mygtuką su rodykle laukelio dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
       marked: [rodyklę]
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Atsakymas per ilgas? Parašykite „Trumpiau“. Svarbią datą pasitikrinkite ir kitur.'
+    tip: 'Telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Atsakymas per ilgas? Parašykite „Trumpiau“. Svarbią datą pasitikrinkite ir kitur.'
   - title: Dabar – jūsų klausimas
     kind: do
     text: |
@@ -100,4 +100,4 @@ steps:
 ---
 Viskas, kas čia aprašyta, nemokama. „Google“ turi ir mokamų planų – jų nereikia.
 
-Paveikslėliai – tikras „Gemini“ puslapis prieš prisijungiant. Prisijungus vietoje „Prisijungti“ bus jūsų paskyros ženklelis.
+Paveikslėliuose – tikras „Gemini“ puslapis prieš prisijungiant. Prisijungus vietoje „Prisijungti“ bus jūsų paskyros ženklas.

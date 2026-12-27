@@ -31,11 +31,11 @@ uses: [email-address, strong-password]
 skills: {two-step: Įjungti patvirtinimą dviem veiksmais}
 platforms: [android, iphone]
 short:
-  - Atidarykite „Google“ paskyrą ir „Sauga ir prisijungimas“.
+  - Atidarykite „Google“ paskyrą ir joje – skiltį „Sauga ir prisijungimas“.
   - Pasirinkite „Patvirtinimas dviem veiksmais“ ir paspauskite „Įjungti“.
-  - Toliau telefonas klaus, ar tai jūs prisijungiate.
+  - Nuo šiol telefonas klaus, ar tai jūs prisijungiate.
   - Ne jūs? Paspauskite „Ne“ ir pasikeiskite slaptažodį.
-  - Iškart pasidarykite atsarginius kodus ir laikykite namie – jų reikės, jei pamesite telefoną.
+  - Iškart gaukite atsarginius kodus ir laikykite juos namie – jų reikės, jei pamesite telefoną.
 steps:
   - title: Atidarykite saugos nustatymus
     kind: do
@@ -58,7 +58,7 @@ steps:
   - title: Įjunkite patvirtinimą dviem veiksmais
     kind: do
     away: true
-    text: Skiltyje „Kaip prisijungiate prie „Google““ paspauskite „Patvirtinimas dviem veiksmais“ (1). Paspauskite „Įjungti“ (2) ir atlikite, ką rodo ekranas. Įjungę ten pat paspauskite „Atsarginiai kodai“ ir užsirašykite juos. Laikykite namie – jų reikės, jei pamesite telefoną.
+    text: Skiltyje „Kaip prisijungiate prie „Google““ paspauskite „Patvirtinimas dviem veiksmais“ (1). Paspauskite „Įjungti“ (2) ir darykite, ką nurodo ekranas. Įjungę ten pat paspauskite „Atsarginiai kodai“ ir užsirašykite juos. Laikykite namie – jų reikės, jei pamesite telefoną.
     image:
       src: media/shared/twostep/twostep-on.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su telefono ženklu. 2 – kitame puslapyje apačioje apibrėžtas mėlynas mygtukas.'
@@ -73,4 +73,4 @@ steps:
     tip: Telefonas rodo kelis skaičius? Paspauskite tą, kuris parašytas ekrane, kur prisijungiate.
     warning: Klausimas atėjo, o jūs neprisijungiate? Paspauskite „Ne“ ir pasikeiskite slaptažodį. Kodo niekam nesakykite.
 ---
-Slaptažodį galima išvogti, o jūsų telefoną – daug sunkiau. Antras žingsnis tai ir naudoja.
+Slaptažodį pavogti galima, o telefoną – daug sunkiau. Tuo ir remiasi antrasis veiksmas.

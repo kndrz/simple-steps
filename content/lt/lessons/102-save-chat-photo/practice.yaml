@@ -7,18 +7,18 @@ check:
         right: true
         why: Ji liks telefone, net jei pokalbis bus ištrintas.
       - text: Nieko, ji liks pokalbyje.
-        why: Pokalbyje ją sunku rasti, o ištrynus – dingsta.
+        why: Pokalbyje ją sunku rasti, o ištrynus pokalbį ji dingsta.
       - text: Nufotografuoju ekraną kitu telefonu.
-        why: Nereikia. Išsaugojus nuotrauka liks tokios pat kokybės.
+        why: Nereikia. Išsaugota nuotrauka lieka tokios pat kokybės.
   - question: Atidarėte nuotrauką, bet rodyklės žemyn nematote. Ką bandote?
     answers:
-      - text: Paspaudžiu tris taškus ar dalijimosi ženklą.
+      - text: Paspaudžiu tris taškus ar bendrinimo ženklą.
         right: true
         why: Ten rasite išsaugojimą.
       - text: Prašau atsiųsti dar kartą.
-        why: Nereikia. Išsaugojimas yra po trimis taškais ar dalijimosi ženklu.
+        why: Nereikia. Išsaugojimą rasite paspaudę tris taškus ar bendrinimo ženklą.
       - text: Ištrinu programėlę ir įdiegiu iš naujo.
-        why: Per daug. Pabandykite tris taškus ar dalijimosi ženklą.
+        why: Per daug. Pabandykite paspausti tris taškus ar bendrinimo ženklą.
   - question: Išsaugojote nuotrauką. Kur ją rasite?
     answers:
       - text: Telefono nuotraukų programėlėje.

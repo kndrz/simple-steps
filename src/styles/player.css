@@ -733,6 +733,12 @@ html.has-bottom-keys {
 .help h2:focus {
   outline: none;
 }
+/* Until the script makes it a sheet, the help section stays out of the page: there it stood under
+   Back / Next and moved them up to 400px when it left, under a finger already on its way. Without
+   scripts it is in the page as ever; the "Stuck?" link (#help) shows it while the sheet is missing. */
+html[data-js] main .help:not(:target) {
+  display: none;
+}
 .help-actions {
   display: grid;
   gap: var(--s-5);
@@ -938,7 +944,7 @@ html.has-bottom-keys {
   font-size: var(--t-h3);
 }
 .explain-print .explain-drawing {
-  max-width: 22rem;
+  max-width: min(22rem, 100%); /* never wider than a 320px phone's column (it loads at once there now) */
 }
 
 /*

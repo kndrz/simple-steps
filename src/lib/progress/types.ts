@@ -62,6 +62,8 @@ export interface ProgressData {
  */
 export interface SyncProgress {
   version: 1;
+  /** The step numbering of these ticks: STEP_MOVES.length (moves.ts). The server refuses another one (409 "revision"). */
+  moves: number;
   lessons: Record<string, { doneSteps: number[]; tickedAt: Record<string, string>; finishedAt?: string }>;
 }
 

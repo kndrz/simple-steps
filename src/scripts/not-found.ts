@@ -5,6 +5,7 @@
  */
 import { promoteHeading } from '../lib/client/ui';
 import { splitLocalePath } from '../lib/locale-path';
+import { initEmailCopy } from './email-copy';
 
 const root = document.querySelector<HTMLElement>('[data-not-found]');
 if (root) {
@@ -31,6 +32,7 @@ if (root) {
     const text = parts.querySelector('[data-not-found-text]');
     if (header) document.querySelector('.site-header')?.replaceWith(header);
     if (footer) document.querySelector('.site-footer')?.replaceWith(footer);
+    initEmailCopy(); // the swapped-in footer's address gets its "Copy" key too
     if (text) root.replaceChildren(...text.childNodes);
   }
 }

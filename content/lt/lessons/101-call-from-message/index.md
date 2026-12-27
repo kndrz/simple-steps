@@ -18,7 +18,7 @@ group: talk
 reviewed: 2026-12-26
 unverified: "Ar „Samsung“ ir kiti „Android“ telefonai prieš skambinimą rodo meniu, niekas nepatikrino tikrame telefone"
 title: Paskambinkite numeriu iš žinutės
-summary: Numerį žinutėje ar svetainėje perrašinėti nereikia. Paspauskite jį – telefonas jį įrašys pats, liks tik paskambinti.
+summary: Numerio iš žinutės ar svetainės perrašinėti nereikia. Paspauskite jį – telefonas numerį įrašys pats, jums liks tik paskambinti.
 minutes: 2
 recipe: how-to
 level: start
@@ -28,7 +28,7 @@ skills: {call-from-message: Paskambinti numeriu iš žinutės}
 platforms: [android, iphone]
 short:
   - Žinutėje ar svetainėje paspauskite pabrauktą telefono numerį.
-  - „Android“ telefone atsidarys skambinimas su įrašytu numeriu – paspauskite žalią ragelį.
+  - „Android“ telefone atsidarys skambinimo ekranas su įrašytu numeriu – paspauskite žalią ragelį.
   - „iPhone“ telefone apačioje paspauskite juostą su numeriu.
   - Numerio iš įtartinos žinutės nespauskite.
 steps:
@@ -43,7 +43,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Žinutėje ar svetainėje paspauskite pabrauktą numerį (1). Atsidarys skambinimas su jau įrašytu numeriu. Patikrinkite jį ir paspauskite žalią ragelį (2).
+    text: Žinutėje ar svetainėje paspauskite pabrauktą numerį (1). Atsidarys skambinimo ekranas su jau įrašytu numeriu. Patikrinkite jį ir paspauskite žalią ragelį (2).
     image:
       src: media/shared/callnumber/call-android.svg
       alt: 'Du „Android“ telefonai. 1 – žinutėje apibrėžtas mėlynas pabrauktas numeris. 2 – skambinimo ekrane, po įrašytu numeriu, apibrėžtas žalias ragelio mygtukas.'
@@ -52,17 +52,17 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Žinutėje ar svetainėje paspauskite pabrauktą numerį (1). Apačioje atsiras juosta su numeriu ir ragelio ženklu. Paspauskite jį (2).
+    text: Žinutėje ar svetainėje paspauskite pabrauktą numerį (1). Apačioje atsiras juosta su numeriu ir ragelio ženklu. Paspauskite ją (2).
     image:
       src: media/shared/callnumber/call-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – žinutėje apibrėžtas mėlynas pabrauktas numeris. 2 – apačioje atsiradusioje juostoje apibrėžta eilutė su ragelio ženklu ir numeriu.'
     tip: Persigalvojote? Paspauskite mygtuką po juosta arba bet kur virš jos.
   - title: Numeris nepabrauktas?
     kind: read
-    text: Kartais numeris parašytas paprastu tekstu. Paspauskite ir palaikykite ant jo. Atsiradusiame meniu pasirinkite skambinimą arba kopijavimą (1).
+    text: Kartais numeris parašytas paprastu tekstu. Palaikykite ant jo pirštą. Atsiradusiame meniu pasirinkite skambinimą arba kopijavimą (1).
     image:
       src: media/shared/callnumber/call-hold.svg
       alt: 'Telefonas su žinute, numeris parašytas juodai. 1 – po juo apibrėžtas meniu su ragelio ir kopijavimo ženklais.'
     tip: Meniu neatsirado? Pažymėkite numerį, nukopijuokite ir įklijuokite skambinimo programėlėje.
 ---
-Taip pat veikia el. laiškuose, kalendoriuje ir žemėlapiuose – kur numeris mėlynas, ten jį galima paspausti.
+Taip paskambinsite ir iš el. laiško, kalendoriaus ar žemėlapio – kur numeris mėlynas, ten jį galima paspausti.

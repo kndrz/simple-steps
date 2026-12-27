@@ -31,7 +31,7 @@ short:
   - Po laišku paspauskite **Atsakyti** – atsakymas nueis tam, kas laišką atsiuntė.
   - '**Persiųsti** – tą patį laišką gaus kitas žmogus: įrašykite jo adresą.'
   - '**Atsakyti visiems** – tik kai atsakymą turi matyti visi, kam laiškas išsiųstas.'
-  - Parašykite žinutę ir paspauskite **Siųsti**.
+  - Parašykite tekstą ir paspauskite **Siųsti**.
 steps:
   - title: Kaip laišką nusiųsti kitam
     kind: read
@@ -64,7 +64,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://mail.google.com, name: Gmail}
     text: Pirma persiųsite „Gmail“ laišką sau – tada turėsite į ką atsakyti.
-    there: Ten atidarykite bet kurį laišką, apačioje spustelėkite **Persiųsti** (1). Eilutėje „Kam“ įrašykite savo adresą, spustelėkite **Siųsti**.
+    there: Ten atidarykite bet kurį laišką ir apačioje spustelėkite **Persiųsti** (1). Eilutėje „Kam“ įrašykite savo adresą ir spustelėkite **Siųsti**.
     image:
       src: media/shared/email/email-forward-computer.svg
       alt: 'El. paštas kompiuterio naršyklėje, atidarytas laiškas. 1 – po laišku apibrėžtas antrasis mygtukas su rodykle į dešinę.'
@@ -105,7 +105,7 @@ steps:
       src: media/shared/email/email-reply-phone.svg
       alt: 'Du telefonai. Kairėje atidarytas laiškas, 1 – apačioje apibrėžtas pirmasis mygtukas su rodykle į kairę. Dešinėje atsakymas, 2 – viršuje dešinėje apibrėžta rodyklė.'
       marked: [Atsakyti, Siųsti]
-    tip: Laiškas keliems žmonėms? „Atsakyti visiems“ spauskite tik tada, kai atsakymą turi matyti visi.
+    tip: Laiškas išsiųstas keliems žmonėms? „Atsakyti visiems“ spauskite tik tada, kai atsakymą turi matyti visi.
   - title: Dabar – tikras laiškas
     kind: do
     only: [windows, mac, chromebook]
@@ -115,6 +115,6 @@ steps:
       alt: 'El. paštas kompiuterio naršyklėje, atidarytas laiškas. 1 – po laišku apibrėžtas pirmasis mygtukas su rodykle į kairę.'
       marked: [Atsakyti]
       unmarked: {Siųsti: later}
-    tip: Laiškas keliems žmonėms? „Atsakyti visiems“ spauskite tik tada, kai atsakymą turi matyti visi.
+    tip: Laiškas išsiųstas keliems žmonėms? „Atsakyti visiems“ spauskite tik tada, kai atsakymą turi matyti visi.
 ---
-Atsakant adreso ieškoti nereikia – jį įrašo pats paštas. Siuntėjo adrese yra žodis „noreply“? Tokių atsakymų niekas neskaito – įmonei parašykite kitu būdu. Kitame el. pašte ieškokite rodyklės į kairę (atsakyti) ir rodyklės į dešinę (persiųsti).
+Atsakant adreso ieškoti nereikia – jį įrašo pats paštas. Siuntėjo adrese yra žodis „noreply“? Atsakymų tokiu adresu niekas neskaito – įmonei parašykite kitu būdu. Kitame el. pašte ieškokite rodyklės į kairę (atsakyti) ir rodyklės į dešinę (persiųsti).

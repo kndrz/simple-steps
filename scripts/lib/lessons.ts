@@ -216,6 +216,16 @@ export function wholeHistory(root = '.'): boolean {
   return git(['rev-parse', '--is-shallow-repository'], root) === 'false';
 }
 
+/** A file's text, byte for byte, by its blob id (a stamp's `source` or `practice`); undefined when git does not have it. */
+export function blobText(blob: string, root = '.'): string | undefined {
+  if (!/^[0-9a-f]{7,64}$/.test(blob)) return undefined;
+  try {
+    return execFileSync('git', ['cat-file', 'blob', blob], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {
+    return undefined;
+  }
+}
+
 /** A file's text at a commit (undefined: unknown commit, or the file did not exist there). */
 export function fileAt(rev: string, path: string, root = '.'): string | undefined {
   return git(['show', `${rev}:${path.replace(/^\.\//, '')}`], root);

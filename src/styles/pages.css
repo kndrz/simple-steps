@@ -475,8 +475,9 @@
     justify-content: space-between;
     text-align: start;
   }
-  /* "Print this page" on the card: its printer first, the words after it, from the left too. */
-  [data-print-row] .button {
+  /* "Print this page" and "Send the link to myself" on the card: the icon first, the words after it, from the left too. */
+  [data-print-row] .button,
+  .card-send .button {
     width: 100%;
     justify-content: flex-start;
     text-align: start;
@@ -1014,7 +1015,9 @@ main:has(> .cover) {
   font-size: var(--t-body);
 }
 /* Without JavaScript nothing is saved, so nothing says it is (data-js: public/frame-guard.js). */
-html:not([data-js]) .done-next [data-saved] {
+/* Nor offers the progress card, whose page needs JavaScript and has nothing to print without it. */
+html:not([data-js]) .done-next [data-saved],
+html:not([data-js]) .done-next .card-link {
   display: none;
 }
 /* Phones: a smaller tick, so the win and the next lesson's key stand higher on the first screen. */

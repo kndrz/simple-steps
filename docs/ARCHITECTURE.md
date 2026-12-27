@@ -357,7 +357,17 @@ How far the code goes as the site grows. Each number is checked by a test or was
   started or finished (about 25 fit one sheet, a longer list goes on to a second) and one line
   with how many are not started; the code is always on the first sheet.
 - **Saving with email (optional backend):** up to 1000 lessons and 12,000 rows (ticks and finished
-  lessons) per learner, 500 steps per lesson ([SECURITY-MODEL.md](SECURITY-MODEL.md)).
+  lessons) per learner, 500 steps per lesson ([SECURITY-MODEL.md](SECURITY-MODEL.md)). A full
+  account is read as plain SQL rows: nine parallel reads of one (the most a single learner was seen
+  to need to stop the server in its 512 MB, when the rows were read as records) stay far under that
+  limit, and `tests/e2e-sync/y-load.spec.ts` measures it. Site and backend sync only when they use
+  the same step numbering (`moves`, the number of rows in `STEP_MOVES`): a backend built from
+  another version answers 409, stores nothing, and the save page says the two are being updated.
+  Rebuild the backend whenever an update adds a row there ([FORKING.md](FORKING.md#staying-up-to-date)).
+- **Server log (optional backend):** only the server's own messages (a failed email, a limit
+  reached, a setting missing, one line per start). Requests are not logged, neither refused nor
+  failed ones (a 500 neither): every refused request used to add a row of up to 15 KB, so one
+  visitor could fill the disk.
 - **Word code of the card (optional backend, off by default):** the server keeps the same short
   text as the card's QR code (at most 1,800 characters, `CARD_MAX` in `src/lib/progress/card.ts`
   and `server/pb_hooks/lib/core.js`), so the words hold what the square code holds, however many

@@ -8,17 +8,17 @@ check:
       - text: Uždarau langą ir tikrinu nustatymuose.
         right: true
         why: Nustatymai rodo tik tikrus naujinius.
-      - text: Paskambinu numeriu lange.
+      - text: Paskambinu lange nurodytu numeriu.
         why: Atsilieps sukčiai. Uždarykite langą.
   - question: Kompiuteris diegia naujinį jau 20 minučių. Ką darote?
     answers:
       - text: Išjungiu – per ilgai užtruko.
-        why: Išjungus diegimo metu kompiuteris gali nebeįsijungti. Palaukite.
-      - text: Laukiu, kompiuteris prijungtas prie kroviklio.
+        why: Diegimo metu išjungtas kompiuteris gali nebeįsijungti. Palaukite.
+      - text: Laukiu, o kompiuterį palieku prijungtą prie kroviklio.
         right: true
         why: Didelis naujinys gali užtrukti ir valandą.
       - text: Uždarau dangtį ir einu miegoti, rytoj pažiūrėsiu.
-        why: Uždarius dangtį diegimas gali sustoti. Palikite atidarytą.
+        why: Uždarius dangtį, diegimas gali sustoti. Palikite atidarytą.
   - question: Nustatymuose parašyta „Jūsų įrenginys atnaujintas“. Ką tai reiškia?
     answers:
       - text: Naujausias naujinys jau įdiegtas.

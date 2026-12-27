@@ -22,8 +22,8 @@ skills: {calculator: Skaičiuoti procentus telefonu}
 platforms: [android, iphone]
 short:
   - Atidarykite programėlę su ženklais + − × =.
-  - 15 % nuo 200 – paspauskite 200 × 15 % =. Atsakymas – 30.
-  - Sąskaita trims – 90 ÷ 3 =.
+  - Kiek yra 15 %, kai suma – 200? Paspauskite 200 × 15 % =. Atsakymas – 30.
+  - 90 € sąskaitą dalijate trims? Paspauskite 90 ÷ 3 =.
   - Suklydote? Trynimo ženklas ištrina paskutinį skaitmenį.
 steps:
   - title: Atidarykite skaičiuotuvą
@@ -32,23 +32,23 @@ steps:
     text: Paspauskite programėlę su ženklais + − × = (1). Didžiausias skaičius viršuje – atsakymas (2).
     image:
       src: media/shared/calculator/calc-open.svg
-      alt: 'Du telefonai. 1 – pagrindiniame ekrane apibrėžta tamsi programėlė su ženklais + − × =. 2 – skaičiuotuve apibrėžtas didelis skaičius viršuje.'
-    tip: Nerandate? „iPhone“ – pagrindiniame ekrane braukite žemyn, „Android“ – aukštyn, ir įrašykite „Skaičiuotuvas“.
+      alt: 'Du telefonai. 1 – pradžios ekrane apibrėžta tamsi programėlė su ženklais + − × =. 2 – skaičiuotuve apibrėžtas didelis skaičius viršuje.'
+    tip: Nerandate? Pagrindiniame ekrane braukite žemyn („Android“ telefone – aukštyn) ir įrašykite „Skaičiuotuvas“.
   - title: Procentai
     kind: do
     away: true
-    text: Kiek sudaro 15 % nuo 200 €? Paspauskite 2, 0, 0, ×, 1, 5, % ir = (1). Atsakymas – 30 (2).
+    text: Kiek eurų yra 15 %, kai visa suma – 200 €? Paspauskite 2, 0, 0, ×, 1, 5, % ir = (1). Atsakymas – 30 (2).
     image:
       src: media/shared/calculator/calc-percent.svg
       alt: 'Skaičiuotuvas. 1 – viršuje apibrėžta eilutė 200×15%=. 2 – po ja apibrėžtas atsakymas 30.'
-    tip: Kaina su 15 % nuolaida – 200 − 15 % = 170.
+    tip: 'Kainą su 15 % nuolaida suskaičiuosite taip: 200 − 15 % = 170.'
   - title: Padalinkite sąskaitą
     kind: do
     away: true
-    text: Sąskaitą 90 € dalijatės trise – paspauskite 90 ÷ 3 = (1), kiekvienas moka 30. Trynimo ženklas (2) ištrina paskutinį skaitmenį, jei suklydote.
+    text: 90 € sąskaitą dalijatės trise? Paspauskite 90 ÷ 3 = (1) – kiekvienas moka po 30 €. Trynimo ženklas (2) ištrina paskutinį skaitmenį, jei suklydote.
     image:
       src: media/shared/calculator/calc-split.svg
       alt: 'Skaičiuotuvas su 90÷3 ir atsakymu 30. 1 – apibrėžtas oranžinis dalybos klavišas. 2 – apibrėžtas trynimo klavišas su kryželiu.'
-    tip: Viską išvalyti – klavišas „AC“ arba „C“. „iPhone“ – dar galite palaikyti trynimo klavišą.
+    tip: Viską išvalo klavišas „AC“ arba „C“. „iPhone“ telefone galite ir palaikyti pirštą ant trynimo klavišo.
 ---
 Pasukite telefoną gulsčiai – atsiras daugiau klavišų, jei pasukimas neužrakintas.
