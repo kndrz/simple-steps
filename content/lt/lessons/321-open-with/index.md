@@ -27,7 +27,7 @@ skills: {open-with: 'Pasirinkti, kokia programa atidaryti failą'}
 platforms: [windows, mac]
 short:
   - Failas atsidaro ne ta programa? Tai galima pakeisti vieną kartą visam laikui.
-  - „Windows“ kompiuteryje dešiniuoju pelės klavišu spustelėkite failą ir pasirinkite **Atidaryti naudojant**, tada **Pasirinkti kitą programą**.
+  - „Windows“ kompiuteryje dešiniuoju pelės mygtuku spustelėkite failą ir pasirinkite **Atidaryti naudojant**, tada **Pasirinkti kitą programą**.
   - Pasirinkite programą ir spustelėkite **Visada**.
   - „Mac“ kompiuteryje laikydami nuspaustą Control spustelėkite failą ir pasirinkite failo informaciją (**Get Info**).
   - Skiltyje „Atidaryti su“ (**Open with**) pasirinkite programą ir spustelėkite Pakeisti visiems (**Change All**).
@@ -46,7 +46,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Dešiniuoju pelės klavišu spustelėkite failą (1). Pasirinkite **Atidaryti naudojant** (2), tada **Pasirinkti kitą programą** (3).
+    text: Dešiniuoju pelės mygtuku spustelėkite failą (1). Pasirinkite **Atidaryti naudojant** (2), tada **Pasirinkti kitą programą** (3).
     image:
       src: media/shared/openwith/win-menu.svg
       alt: 'Failų langas. 1 – apibrėžtas failas su paveikslėlio ženklu. Šalia – meniu, 2 – apibrėžta antra eilutė. Dešiniau – dar vienas sąrašas, 3 – apibrėžta paskutinė jo eilutė.'
@@ -76,7 +76,7 @@ steps:
     text: Spustelėkite rodyklę prie skilties „Atidaryti su“ (**Open with**) (1). Sąraše pasirinkite programą (2), tada spustelėkite Pakeisti visiems (**Change All**) (3) ir patvirtinkite.
     image:
       src: media/shared/openwith/mac-info.svg
-      alt: 'Failo informacijos langas. 1 – apibrėžta rodyklė prie skilties. 2 – apibrėžtas sąrašas su programos ženklu. 3 – apačioje apibrėžtas mygtukas.'
+      alt: 'Failo informacijos langas. 1 – apibrėžta rodyklė prie skilties. 2 – apibrėžtas sąrašas su programos piktograma. 3 – apačioje apibrėžtas mygtukas.'
       marked: [Open with, Change All]
 ---
 Norite atidaryti kita programa tik šį kartą? „Windows“ programų lange spustelėkite ne **Visada**, o šalia esantį mygtuką. „Mac“ kompiuteryje laikydami nuspaustą Control spustelėkite failą ir pasirinkite Atidaryti su (**Open With**).

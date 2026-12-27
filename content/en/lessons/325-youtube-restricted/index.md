@@ -14,7 +14,7 @@ status: published
 order: 594
 group: services
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "500c7b66a3d3", practice: "a02739e5344d"}
+translatedFrom: {lang: lt, source: "56e68fea9d05", practice: "0417bb16684e"}
 title: A child watching YouTube? Turn on Restricted Mode
 summary: From cartoons to videos meant for adults is only a few clicks. Restricted Mode hides most of them.
 minutes: 2

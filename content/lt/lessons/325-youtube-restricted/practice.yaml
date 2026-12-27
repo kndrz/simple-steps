@@ -6,7 +6,7 @@ check:
       - text: Taip, jis veikia visame kompiuteryje.
         why: Ne. Jis veikia tik toje naršyklėje, kurioje jį įjungėte.
       - text: Taip, jei kompiuteris prijungtas prie to paties „Wi-Fi“.
-        why: „Wi-Fi“ čia nesvarbu. Svarbu, kurioje naršyklėje režimą įjungėte.
+        why: „Wi-Fi“ čia nesvarbus. Svarbu, kurioje naršyklėje režimą įjungėte.
       - text: Ne, kitoje naršyklėje jį reikia įjungti dar kartą.
         right: true
         why: Teisingai. Įjunkite jį kiekvienoje naršyklėje, kurią naudoja vaikas.

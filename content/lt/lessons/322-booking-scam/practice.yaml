@@ -5,7 +5,7 @@ check:
     answers:
       - text: Sumoku iš karto, kad neprarasčiau kambario.
         why: Skubinimas – dažnas sukčių ženklas. Pinigai atitektų jiems.
-      - text: Patys atidarau užsakymą programėlėje.
+      - text: Užsakymą atidarau programėlėje, ne per nuorodą.
         right: true
         why: Teisingai. Jei kas nors tikrai negerai, tai bus matyti užsakyme.
       - text: Atsakau žinute ir paprašau kito mokėjimo būdo.

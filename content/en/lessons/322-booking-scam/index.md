@@ -15,7 +15,7 @@ status: published
 order: 591
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "0405bcee20fb", practice: "956962c671d4"}
+translatedFrom: {lang: lt, source: "33f50ce19049", practice: "d93629294968"}
 title: The hotel asks for your card details in a message? Check your booking first
 summary: The hotel writes in the booking app that your card wasn't verified, and sends a link? That's how scammers write. Open the booking yourself.
 minutes: 3

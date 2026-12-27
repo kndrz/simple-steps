@@ -69,8 +69,8 @@ steps:
       src: media/shared/sharedcal/dialog.svg
       alt: 'Puslapis patamsėjęs, virš jo – langas. 1 – apibrėžtas laukelis su adresu. 2 – apibrėžtas sąrašas su rodykle. 3 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Siųsti]
-    tip: Žmogus gaus laišką. Kalendorius atsiras pas jį, kai jis spustelės nuorodą laiške.
+    tip: Žmogus gaus laišką. Kalendorių jis matys, kai spustelės nuorodą laiške.
 ---
-Kai žmogus spustelės nuorodą, jūsų kalendorius atsiras ir jo telefono „Google“ kalendoriuje. Laiško nerado? Tegul pažiūri šlamšte.
+Kai žmogus spustelės nuorodą, jūsų kalendorius atsiras ir jo telefono „Google“ kalendoriuje. Laiško nerado? Tegul pažiūri aplanke „Šlamštas“.
 
 Pakviestieji matys visus to kalendoriaus įvykius. Bendrinkite tik su tais, kuriems norite juos rodyti. Kaip įrašyti vizitą telefone, rodo pamoka [„Įrašykite vizitą į telefono kalendorių“](lesson:62-calendar).

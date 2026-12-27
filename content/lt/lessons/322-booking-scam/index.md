@@ -40,7 +40,7 @@ steps:
   - title: Ką darote?
     kind: read
     text: |
-      Nuoroda atidaro puslapį, kuris atrodo kaip užsakymų svetainė, ir prašo kortelės duomenų.
+      Nuoroda atidaro puslapį, kuris atrodo kaip užsakymų svetainė. Jame prašoma kortelės duomenų.
     compare:
       - text: Įrašyti kortelės duomenis, kad užsakymo neatšauktų
         why: Puslapis netikras. Kortelės duomenys atitektų sukčiams.

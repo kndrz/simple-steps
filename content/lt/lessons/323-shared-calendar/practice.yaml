@@ -10,11 +10,11 @@ check:
       - text: Atlikti pakeitimus ir matyti visą informaciją.
         right: true
         why: Teisingai. Ji matys vizitus ir galės įrašyti naujus.
-  - question: Pakvietėte sūnų, bet kalendorius pas jį neatsirado. Kas galėjo nutikti?
+  - question: Pakvietėte sūnų, bet kalendoriaus jis nemato. Kas galėjo nutikti?
     answers:
       - text: Jis dar nespustelėjo nuorodos laiške.
         right: true
-        why: Teisingai. Laiškas galėjo nukeliauti ir į šlamštą.
+        why: Teisingai. Laiškas galėjo nukeliauti ir į aplanką „Šlamštas“.
       - text: Kalendorių galima bendrinti tik su vienu žmogumi.
         why: Galima bendrinti su keliais žmonėmis.
       - text: Kalendorius atsiras tik po savaitės.
