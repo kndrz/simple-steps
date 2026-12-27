@@ -65,16 +65,20 @@ describe('dev/CI image', () => {
     const { browser, gate } = ci.jobs;
     // refit.spec.ts and the checks of every page (tag @every-page) have jobs of their own, the others leave
     // out exactly those: no test falls between. Each group's jobs are parts 1 to n of n. The jobs come from
-    // the scope job (scripts/gate-scope.sh): those four for every lesson, all tests in two parts for a
-    // pull request of lessons' own files.
+    // the scope job (scripts/gate-scope.sh): full for every lesson; for a pull request of lessons' own files, refit,
+    // its lessons' pages in one part and the others in the same parts as full.
     expect(browser.strategy.matrix.include).toBe('${{ fromJSON(needs.scope.outputs.matrix) }}');
     const scope = read('scripts/gate-scope.sh');
     const matrix = (name: string) => JSON.parse(scope.match(new RegExp(`^${name}='(.*)'$`, 'm'))?.[1] ?? 'null');
     const jobs: { tests: string; part: number; of: number }[] = matrix('full');
-    expect(matrix('one')).toEqual([
-      { tests: 'all', part: 1, of: 2 },
-      { tests: 'all', part: 2, of: 2 },
+    // All tests in two parts ran past the 40-minute cap (PR 449, 2026-12-27): the others take as long as for every
+    // lesson, so they keep full's parts, and only the per-page checks shrink to the lessons in scope.
+    const one: { tests: string; part: number; of: number }[] = matrix('one');
+    expect(one.filter((j) => j.tests !== 'others')).toEqual([
+      { tests: 'refit', part: 1, of: 1 },
+      { tests: 'pages', part: 1, of: 1 },
     ]);
+    expect(one.filter((j) => j.tests === 'others')).toEqual(jobs.filter((j) => j.tests === 'others'));
     expect(ci.jobs.scope.steps.some((s: Step) => s.run === 'scripts/gate-scope.sh')).toBe(true);
     expect(browser.needs).toBe('scope');
     const step = browser.steps.find((s: Step) => s.run?.includes('npm run a11y'));
