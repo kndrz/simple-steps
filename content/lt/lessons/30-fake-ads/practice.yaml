@@ -6,15 +6,15 @@ check:
   - question: Kuri reklama įtartina?
     answers:
       - text: „Žieminės padangos –20 % iki sekmadienio, visuose servisuose.“
-        why: 'Įprasta akcija: nei žinomo veido, nei pelno pažadų.'
+        why: 'Įprasta akcija: nei žinomo žmogaus, nei pelno pažadų.'
       - text: '„Žinomas gydytojas: lašai išgydo sąnarius per savaitę. Palikite numerį.“'
         right: true
-        why: Žinomas veidas, stebuklas ir prašymas palikti numerį – netikros reklamos ženklai.
+        why: Žinomas žmogus, stebuklas ir prašymas palikti numerį – netikros reklamos ženklai.
       - text: „Kavinė Kaune ieško virėjos.“
         why: 'Įprastas darbo skelbimas: pelno nežada, numerio neprašo.'
   - question: 'Draugė sako: „Bet juk ji pati kalba vaizdo įraše!“ Ką atsakote?'
     answers:
-      - text: DI gali padirbti ir veidą, ir balsą. Tikrink jos oficialioje paskyroje.
+      - text: DI gali padirbti ir veidą, ir balsą. Patikrink jos oficialią paskyrą.
         right: true
         why: Sukčiai tokį įrašą sukuria iš tikrų įrašų. Jos pačios paskyroje apie tai nebus nė žodžio.
       - text: Tada, matyt, tiesa. Juk vaizdo įrašo nesuklastosi.

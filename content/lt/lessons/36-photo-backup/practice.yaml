@@ -10,7 +10,7 @@ check:
         right: true
         why: Būtent tam kopija ir yra. Nuotraukos atsiranda pačios.
       - text: Jos liko SIM kortelėje.
-        why: SIM kortelė nuotraukų nelaiko. Jos jūsų paskyroje.
+        why: SIM kortelė nuotraukų nelaiko. Jos – jūsų paskyroje.
   - question: Atsarginė kopija įjungta. Telefone ištrinate nuotrauką. Kas nutinka?
     answers:
       - text: Ji lieka atsarginėje kopijoje visam laikui.
@@ -28,4 +28,4 @@ check:
         why: Nereikia. Įjungta kopija veikia pati, kol jos neišjungiate.
       - text: Palieku prie „Wi-Fi“ ir kroviklio, vėliau patikrinu.
         right: true
-        why: Pirmą kartą kopijos keliasi kelias valandas. Paskui naujos nuotraukos keliasi pačios.
+        why: Pirmą kartą kopijos įkeliamos kelias valandas. Paskui naujos nuotraukos įkeliamos savaime.
