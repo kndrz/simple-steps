@@ -1,0 +1,33 @@
+# Check yourself for lesson 260 (docs/LESSONS.md): every question gives a new example to judge.
+# Translating: translate the words, keep the order of the answers and right:. Write amounts in your country's money.
+check:
+  - question: A stranger writes on Telegram and promises 3 for every hotel rating. What do you do?
+    image:
+      src: media/shared/taskscam/offer.svg
+      alt: 'A chat with a stranger on a phone: a message, and under it a heart, an arrow and a small pile of coins.'
+    answers:
+      - text: I don't reply, and I block them.
+        right: true
+        why: It's a task scam. First they pay a little, then they ask for your money.
+      - text: I try it for one day – I've nothing to lose.
+        why: They pay on day one so you believe them. Then they ask you to pay in.
+      - text: I ask for a contract, then I start.
+        why: Scammers happily send a fake contract. A job rating hotels for pay is a scam.
+  - question: After a week of “work”, the app shows 320 in earnings. To withdraw them, it asks you to pay in 150. What do you do?
+    answers:
+      - text: I pay nothing and stop all contact.
+        right: true
+        why: The earnings are just a number on the screen. Money you pay in won't come back.
+      - text: I pay in – I'll get more back.
+        why: After this payment they'll ask for more, and you'll get nothing back.
+      - text: I ask them to take the 150 out of my earnings.
+        why: They'll find a reason why that's not possible. There are no earnings.
+  - question: You've already sent the scammers 50. What do you do first?
+    answers:
+      - text: I call my bank.
+        right: true
+        why: The bank can sometimes still stop the payment. Then report it to the police.
+      - text: I pay in more to get the 50 back.
+        why: That way you lose even more.
+      - text: I feel ashamed and tell no one.
+        why: Careful people get tricked too. The sooner you report it, the more can be saved.
