@@ -15,7 +15,7 @@
 # Pictures: wordless drawings (media/shared/support/).
 id: 288-support-number
 status: published
-translatedFrom: {lang: lt, source: "0dfe2512264a", practice: "e0cc77b92b56"}
+translatedFrom: {lang: lt, source: "92f02b6884fa", practice: "e0cc77b92b56"}
 order: 557
 group: safe
 reviewed: 2026-12-27
