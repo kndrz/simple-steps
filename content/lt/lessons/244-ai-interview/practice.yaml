@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 244 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują atvejį. DI žodžiai čia sugalvoti.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Rašote DI, į kokį darbą kandidatuojate. Ką geriau nurodyti?
+    answers:
+      - text: Savo vardą ir asmens kodą.
+        why: Šių duomenų DI nereikia. Užtenka pareigų.
+      - text: Pareigas ir ką reikės daryti.
+        right: true
+        why: Tada DI užduos tokius klausimus, kokių galima laukti tame darbe.
+      - text: Nieko – tegul DI spėja.
+        why: Tada klausimai bus bendri. Parašykite pareigas.
+  - question: 'Po jūsų atsakymo DI parašė: „Pridėkite pavyzdį iš savo darbo.“ Ką darote?'
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.'
+    answers:
+      - text: Pradedu viską iš naujo.
+        why: Nereikia. Tiesiog pataisykite šį atsakymą.
+      - text: Parašau atsakymą dar kartą, su pavyzdžiu.
+        right: true
+        why: Taip ir mokomasi. DI pasakys, ar dabar geriau.
+      - text: Išmokstu DI pavyzdį atmintinai, žodis į žodį.
+        why: Geriau savais žodžiais – tikrame pokalbyje skambės natūraliau.
+  - question: DI patarė pokalbyje pasakyti, kad mokate vokiškai. Jūs vokiškai nemokate. Ką darote?
+    answers:
+      - text: Taip ir pasakysiu – DI žino geriau.
+        why: DI gali patarti neteisingai. Darbdaviui sakykite tik tiesą.
+      - text: 'Parašau DI: „Vokiškai nemoku.“'
+        right: true
+        why: DI pataisys patarimą. Sakykite tik tai, kas tiesa.
+      - text: Į pokalbį nebeinu.
+        why: Nereikia. Tiesiog nesakykite to, kas netiesa.
