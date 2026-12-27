@@ -76,7 +76,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Skelbime tyčia palikome 5 klaidas. „ChatGPT“ jį pataisys per kelias sekundes.
-    there: Ten spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
+    there: Ten spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada – Enter.
     prompt: |
       Pataisyk tik klaidas. Nekeisk nei prasmės, nei stiliaus. Pirma parašyk pataisytą tekstą, po juo surašyk, ką pakeitei.
       Mano tekstas: „Parduodu keturias kėdes kurios stovėjo virtuvėje. Kėdės tvirtos, tik vieną truputi subraižyta. Atsiimti galima šeštadieni nuo 10 valandos. Jei domina parašykite.“

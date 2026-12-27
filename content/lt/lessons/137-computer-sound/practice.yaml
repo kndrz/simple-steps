@@ -21,7 +21,7 @@ check:
         why: Ne. Tai tik nutildytas garsas.
   - question: Prijungėte ausines, bet muzika vis tiek groja per garsiakalbius. Ką darote?
     answers:
-      - text: Spustelėju rodyklę prie slankiklio ir pasirenku ausines.
+      - text: Spusteliu rodyklę prie slankiklio ir pasirenku ausines.
         right: true
         why: Taip garsą nukreipsite į ausines.
       - text: Patraukiu slankiklį iki galo kairėn.

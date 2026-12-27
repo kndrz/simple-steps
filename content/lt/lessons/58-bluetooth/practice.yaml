@@ -24,6 +24,6 @@ check:
         right: true
         why: Daugelis ausinių naudoja vieną iš šių kodų. Jei netinka, pažiūrėkite instrukciją.
       - text: Savo banko kortelės PIN kodą.
-        why: Ausinės jo nežino, o šio kodo niekur kitur rašyti negalima. Bandykite 0000 arba 1234.
+        why: Ausinės jo nežino, o kortelės PIN kodo niekur kitur nerašykite. Bandykite 0000 arba 1234.
       - text: Telefono atrakinimo kodą.
         why: Ausinės jo nežino. Bandykite 0000 arba 1234.

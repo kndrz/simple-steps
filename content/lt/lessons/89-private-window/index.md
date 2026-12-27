@@ -48,7 +48,7 @@ steps:
       src: media/shared/private/private-open.svg
       alt: 'Naršyklės langas. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – jų meniu apibrėžta trečioji eilutė su kepurės ir akinių ženklu.'
       marked: [tris taškus, Naujas inkognito langas]
-    tip: Greičiau – laikydami nuspaustus „Ctrl“ ir „Shift“, paspauskite „N“ („Mac“ – „Cmd“ ir „Shift“, tada „N“). Naudojate kitą naršyklę? Jos meniu ieškokite žodžio „InPrivate“ arba „privatus“.
+    tip: Greičiau – laikydami nuspaustus Ctrl ir Shift, paspauskite N („Mac“ – Cmd ir Shift). Naudojate kitą naršyklę? Jos meniu ieškokite žodžio „InPrivate“ arba „privatus“.
   - title: Prisijunkite tamsiame lange
     kind: do
     away: true

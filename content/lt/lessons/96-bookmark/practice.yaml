@@ -9,7 +9,7 @@ check:
         right: true
         why: Kitą kartą ji atsidarys vienu paspaudimu iš žymių juostos.
       - text: Užsirašau adresą ant lapelio.
-        why: Ilgą adresą galite užsirašyti su klaida. Žymė jį įsimins tiksliai.
+        why: Rašydami ilgą adresą, galite suklysti. Žymė jį įsimins tiksliai.
   - question: Paspaudėte žvaigždutę, ji tapo mėlyna. Ką tai reiškia?
     answers:
       - text: Svetainė išsaugota žymėse.

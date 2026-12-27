@@ -36,7 +36,7 @@ steps:
   - title: Siuntinys „sulaikytas“
     kind: read
     text: |
-      Tokią žinutę gauna tūkstančiai žmonių vienu metu. Suma maža tyčia, kad nesusimąstytumėte. Nuoroda veda į netikrą puslapį, kuris prašo kortelės duomenų.
+      Tokią žinutę gauna tūkstančiai žmonių vienu metu. Suma tyčia maža, kad nesusimąstytumėte. Nuoroda veda į netikrą puslapį, kuris prašo kortelės duomenų.
     example:
       got:
         from: Kurjeris

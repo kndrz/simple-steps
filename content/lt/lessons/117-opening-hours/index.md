@@ -43,7 +43,7 @@ steps:
     text: Šalia namų jų kelios, bet kuri dirba sekmadienį?
     compare:
       - text: Eiti ir pažiūrėti
-        why: Galite rasti duris uždarytas – teks eiti toliau.
+        why: Durys gali būti uždarytos – teks eiti toliau.
         good: false
       - text: Paklausti kaimyno
         why: Jis gali nežinoti arba prisiminti seną darbo laiką.

@@ -11,7 +11,7 @@ check:
         right: true
         why: Aišku, kam ir už ką. Žinutė bus apie Joną ir jo pagalbą.
       - text: Parašyk ilgą ir labai gražią padėką.
-        why: Ilgesnė žinutė nebūtinai asmeniškesnė. Parašykite, kam žinutė ir kokia proga.
+        why: Ilgesnė žinutė nebūtinai šiltesnė. Parašykite, kam žinutė ir kokia proga.
   - question: 'DI parašė: „Štai jūsų žinutė: Mielas Jonai, ačiū už pagalbą! Jei norite, galiu parašyti linksmesnę.“ Ką siunčiate?'
     answers:
       - text: Tik pačią žinutę ir savo vardą.

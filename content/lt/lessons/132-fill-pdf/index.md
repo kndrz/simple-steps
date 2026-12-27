@@ -61,7 +61,7 @@ steps:
       src: media/shared/pdf/pdf-save-windows.svg
       alt: 'Atidarytas dokumentas. Viršuje dešinėje du diskelio ženklai, 1 – apibrėžtas antrasis, su pieštuku.'
       marked: [Įrašyti kaip]
-    tip: Atsidarė „Adobe Acrobat Reader“? Viršuje kairėje spustelėkite „Menu“, tada „Save as“ – lietuviškos šios programos nėra.
+    tip: Atsidarė „Adobe Acrobat Reader“? Viršuje kairėje spustelėkite „Menu“, tada „Save as“ – lietuviškos šios programos versijos nėra.
   - title: Išsaugokite
     kind: do
     only: [mac]

@@ -79,7 +79,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ bus padavėjas, jūs – klientas. Jis pasisveikins angliškai.
-    there: Ten spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
+    there: Ten spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada – Enter.
     prompt: Padėk man mokytis anglų kalbos, esu pradedantysis. Tu – padavėjas kavinėje, aš – klientas. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Pradėk.
     image:
       src: media/shared/chatgpt/type.svg

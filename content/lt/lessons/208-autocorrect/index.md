@@ -59,7 +59,7 @@ steps:
     image:
       src: media/shared/autocorrect/undo-iphone.svg
       alt: 'Telefonas su žinute ir klaviatūra. Šalia padidinta: 1 – apibrėžtas mėlynai pabrauktas žodis, 2 – langelis virš jo su kitu žodžiu.'
-    tip: Pabraukimas matyti neilgai. Dingo? Ištrinkite žodį ir parašykite iš naujo.
+    tip: Pabraukimas matomas neilgai. Dingo? Ištrinkite žodį ir parašykite iš naujo.
   - title: Išjunkite automatinį taisymą
     kind: do
     only: [android]

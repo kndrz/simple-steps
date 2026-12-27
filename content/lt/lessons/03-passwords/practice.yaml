@@ -14,7 +14,7 @@ check:
       - text: Petras1968Petras1968
         why: Vardas ir gimimo metai, net ir du kartus – tai pirmiausia ir bandoma. Tokį greitai atspės.
       - text: Zalgiris123Zalgiris123
-        why: Mėgstama komanda ir „123“, net ir du kartus, – tokį greitai atspės. Ilgas dar nereiškia saugus.
+        why: Mėgstama komanda ir „123“, net ir du kartus, – tokį greitai atspės. Ilgas dar nereiškia, kad saugus.
   - question: Parduotuvės svetainė prašo susikurti slaptažodį. Jūsų pašto slaptažodis labai geras. Ką rašote?
     answers:
       - text: Kitą, naują slaptažodį.

@@ -70,7 +70,7 @@ steps:
       src: media/shared/zip/zip-chromebook.svg
       alt: 'Failų langas. 1 – apibrėžtas geltonas aplankas su užtrauktuku. 2 – iššokusiame meniu apibrėžta viena eilutė.'
       marked: [Išskleisti viską]
-    tip: Jutiklinėje plokštėje dešiniuoju mygtuku spustelėsite paspaudę dviem pirštais.
+    tip: Jutiklinėje plokštėje spustelėkite dviem pirštais – tai tas pats, kas dešinysis pelės mygtukas.
   - title: Atidarykite failą iš naujo aplanko
     kind: do
     away: true

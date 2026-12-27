@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 213 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują atvejį. DI žodžiai čia sugalvoti.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Mokotės pokalbio viešbutyje. DI angliškai parašo dešimt ilgų eilučių, ir jūs pasimetate. Ką darote?
+  - question: Repetuojate pokalbį viešbutyje. DI angliškai parašo dešimt ilgų eilučių, ir jūs pasimetate. Ką darote?
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidintas ir apibrėžtas ilgas atsakymas.'

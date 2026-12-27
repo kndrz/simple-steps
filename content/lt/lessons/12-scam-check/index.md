@@ -129,7 +129,7 @@ steps:
       Raskite keistą laišką ar žinutę ir padarykite ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
 
       Tokios žinutės dabar neturite? Praleiskite šį žingsnį.
-    there: Spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Parašykite **Ar tai sukčiai?** (1), paspauskite rodyklę (2).
+    there: Spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Parašykite **Ar tai sukčiai?** (1), paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'

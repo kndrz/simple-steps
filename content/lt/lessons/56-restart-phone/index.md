@@ -23,7 +23,7 @@ order: 129
 group: device
 reviewed: 2026-12-25
 title: Telefonas užstrigo? Paleiskite jį iš naujo
-summary: Programėlė sustingo, telefonas lėtas ar keistai elgiasi? Dažniausiai padeda jį paleisti iš naujo. Niekas neištrinama.
+summary: Programėlė sustingo, telefonas lėtas ar keistai elgiasi? Dažniausiai padeda jį paleisti iš naujo. Nieko neištrinama.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -72,7 +72,7 @@ steps:
       src: media/shared/restart/restart-hold-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – apibrėžti šoninis mygtukas dešinėje ir garsumo mygtukas kairėje. 2 – viršuje apibrėžtas slankiklis su raudonu apskritimu ir rodykle į dešinę.'
       marked: [slankiklis]
-    tip: Pasigirdo signalas? Atleiskite mygtukus – skambutis neįvyks. Skambutis vis tiek prasidėjo? Neatsijunkite – pasakykite, kad paskambinote per klaidą. Telefonas su apvaliu mygtuku apačioje? Palaikykite vien šoninį. Ekranas nereaguoja? Greitai paspauskite ir atleiskite garsumo didinimo, tada mažinimo mygtuką, tada laikykite šoninį, kol atsiras „Apple“ logotipas. „iPad“ planšetėje šoninio mygtuko darbą atlieka viršutinis; jei ji turi pradžios mygtuką ir nereaguoja – laikykite viršutinį ir pradžios mygtuką kartu, kol atsiras „Apple“ logotipas.
+    tip: Pasigirdo signalas? Atleiskite mygtukus – skambutis neįvyks. Skambutis vis tiek prasidėjo? Nenutraukite skambučio – pasakykite, kad paskambinote per klaidą. Telefonas su apvaliu mygtuku apačioje? Palaikykite vien šoninį. Ekranas nereaguoja? Greitai paspauskite ir atleiskite garsumo didinimo, tada mažinimo mygtuką, tada laikykite šoninį, kol atsiras „Apple“ logotipas. „iPad“ planšetėje šoninio mygtuko darbą atlieka viršutinis; jei ji turi pradžios mygtuką ir nereaguoja – laikykite viršutinį ir pradžios mygtuką kartu, kol atsiras „Apple“ logotipas.
   - title: Įjunkite ir įveskite kodą
     kind: do
     only: [iphone]

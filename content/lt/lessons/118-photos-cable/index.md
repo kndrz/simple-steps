@@ -47,7 +47,7 @@ steps:
         why: Prasta kokybė, ir vis tiek po vieną.
         good: false
       - text: Prijungti telefoną laidu
-        why: Tinka. Visos nuotraukos iš karto ir geriausios kokybės.
+        why: Tinka. Visos nuotraukos iš karto ir originalios kokybės.
         good: true
   - title: Sujunkite laidu
     kind: do

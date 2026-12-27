@@ -57,7 +57,7 @@ short:
   - Banką visada atidarykite patys – jo programėlę ar adresą, kurį žinote. Ne per nuorodą žinutėje ir ne per reklamą paieškoje.
   - Prieš vesdami PIN1 palyginkite, ar kontrolinis kodas telefone toks pat kaip banko puslapyje.
   - Prieš PIN2 perskaitykite, ką tvirtinate, ir sumą.
-  - Prašymas atėjo, nors nieko nepradėjote? Papaspauskite **Atšaukti**.
+  - Prašymas atėjo, nors nieko nepradėjote? Paspauskite **Atšaukti**.
 explain:
   diagram: what-goes-where
   rows:
@@ -88,12 +88,12 @@ steps:
         why: Nieko nepradėjote – paspauskite **Atšaukti**.
         good: false
       - text: 'Žinutė: „Jūsų sąskaita užblokuota“, ir nuoroda. Atsidaro puslapis kaip banko. Jame ir telefone – tas pats kodas 5512.'
-        why: Puslapį atidarė nuoroda, ne jūs. Netikras puslapis irgi rodo tą patį kodą. Papaspauskite **Atšaukti**.
+        why: Puslapį atidarė nuoroda, ne jūs. Netikras puslapis irgi rodo tą patį kodą. Paspauskite **Atšaukti**.
         good: false
   - title: PIN1 ar PIN2?
     kind: read
     text: |
-      PIN1 – įeinate. PIN2 – pasirašote mokėjimą ar dokumentą. Prieš PIN2 perskaitykite sumą. Ne ta? Papaspauskite **Atšaukti**.
+      PIN1 – įeinate. PIN2 – pasirašote mokėjimą ar dokumentą. Prieš PIN2 perskaitykite sumą. Ne ta? Paspauskite **Atšaukti**.
     example:
       got:
         from: Smart-ID

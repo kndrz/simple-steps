@@ -62,7 +62,7 @@ explain:
     - DI naršyklėje – tarsi pagalbininkas, kuris skaito, kas guli ant jūsų stalo.
     - 'Laikraštis? Naudinga: jis pasako, kas straipsnyje parašyta.'
     - Banko išrašas? Jis perskaito ir jį – ir perduoda savo įmonei.
-    - Kai kurie net pildo formas už jus. Tokio neleiskite prie pinigų ir nepalikite be priežiūros.
+    - Kai kurie net pildo formas už jus. Tokių neleiskite prie pinigų ir nepalikite be priežiūros.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   short 1: 'Chrome in Lithuania has no AI button yet (source: the Google list above)'
@@ -180,7 +180,7 @@ steps:
     kind: do
     away: browser
     text: |
-      Paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Išjunkite jungiklį **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžkite į pamokos skirtuką viršuje.
+      Paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje atidarykite skiltį **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Išjunkite jungiklį **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5). Grįžkite į pamokos skirtuką viršuje.
 
       Ne „Chrome“ ar eilutės nėra? Paspauskite **Toliau**.
     image:

@@ -83,7 +83,7 @@ steps:
     sensitive: true
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Teko prisijungti prie „ChatGPT“? Įklijuokite vėl.
-    there: Spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
+    there: Spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada – Enter.
     prompt: 'Sukurk paveikslėlį gimtadienio atvirukui: lauko gėlių puokštė baltame ąsotyje, akvarelė, be jokių žodžių.'
     image:
       src: media/shared/chatgpt/type.svg
