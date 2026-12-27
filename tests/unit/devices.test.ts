@@ -283,6 +283,14 @@ describe('a lesson for every device: it asks on its first step that differs', ()
     expect(sharedStart(variantsOf(uneven))).toEqual([]);
   });
 
+  it('switches between successive device exercises by position (lesson 23)', () => {
+    const paths = { iphone: [1, 2, 3, 5], windows: [1, 2, 4, 6] };
+    expect(stepOn(paths, 'windows', 5)).toBe(6);
+    expect(stepOn(paths, 'iphone', 6)).toBe(5);
+    expect(stepOn(paths, 'windows', 3)).toBe(4);
+    expect(stepOn({ ...paths, short: [1, 2] }, 'short', 5)).toBe(2);
+  });
+
   it('the question on a step leads each device to its own version of it', () => {
     expect(stepOn(everyVariants, 'android', 8)).toBe(8);
     expect(stepOn(everyVariants, 'iphone', 8)).toBe(9);
