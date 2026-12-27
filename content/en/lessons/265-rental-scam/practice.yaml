@@ -1,0 +1,33 @@
+# "Test yourself" for lesson 265 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: An ad offers a two-room flat in the centre for 250 a month, when others cost 600. The owner says they live abroad. What do you do?
+    image:
+      src: media/shared/rental/ad.svg
+      alt: "A flat-to-rent ad on a phone: a photo of a room, a green price, and a small plane next to the owner's name."
+    answers:
+      - text: I pay nothing and search for the photo online.
+        right: true
+        why: A low price and an owner abroad – two scam signs.
+      - text: I send the deposit fast, before others do.
+        why: Rushing you is a scammer's trick. You won't get the money back.
+      - text: I ask for the keys first, then I pay.
+        why: No keys will come – maybe there's no flat. Pay only after seeing it.
+  - question: The search shows the same flat photos in an ad in another town, with another owner. What does it mean?
+    answers:
+      - text: The ad is most likely fake.
+        right: true
+        why: Scammers copy photos of real flats. Pay nothing.
+      - text: The owner has two identical flats.
+        why: Identical flats in two towns, with two different owners? That's a scam sign.
+      - text: Nothing, photos sometimes repeat.
+        why: When the owner is different, it's a scam sign. Don't pay.
+  - question: You sent the 400 deposit, and the “owner” has stopped answering. What do you do first?
+    answers:
+      - text: I call my bank straight away.
+        right: true
+        why: The bank can sometimes still stop the payment. Then report it to the police.
+      - text: I wait a few days – maybe they're busy.
+        why: Time works for the scammer. The sooner your bank knows, the better.
+      - text: I write to them again.
+        why: The scammer won't answer. Call your bank, then the police.

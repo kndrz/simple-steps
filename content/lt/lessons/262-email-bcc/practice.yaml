@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 262 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Bendruomenės pirmininkė siunčia kvietimą 40 kaimynų. Kur rašyti jų adresus?
+    answers:
+      - text: Laukelyje „Bcc“.
+        right: true
+        why: Kaimynai nematys vieni kitų adresų, o atsakymai ateis tik pirmininkei.
+      - text: Laukelyje „Kam“.
+        why: Visi 40 kaimynų pamatytų vieni kitų adresus.
+      - text: Laukelyje „Cc“.
+        why: „Cc“ adresus mato visi, kaip ir „Kam“.
+  - question: Gavote laišką, kuriame matote 30 svetimų adresų. Norite padėkoti siuntėjui. Ką spaudžiate?
+    image:
+      src: media/shared/bcc/many.svg
+      alt: 'Telefone atidarytas laiškas. Po siuntėjo vardu – daug gavėjų adresų keliomis eilėmis, po jais – laiško tekstas.'
+    answers:
+      - text: Atsakyti.
+        right: true
+        why: Padėka nueis tik siuntėjui.
+      - text: Atsakyti visiems.
+        why: Jūsų padėką gautų visi 30 žmonių.
+      - text: Persiųsti.
+        why: Persiųstas laiškas nueitų naujam gavėjui, ne siuntėjui.
+  - question: Klientams siunčiate naujas kainas. Ar jų adresus galima rašyti į „Cc“?
+    answers:
+      - text: Ne, „Cc“ adresus mato visi gavėjai.
+        right: true
+        why: „Cc“ – tik kopija, adresų ji neslepia. Rašykite juos į „Bcc“.
+      - text: Taip, „Cc“ adresai paslėpti.
+        why: Paslėpti tik „Bcc“ adresai. „Cc“ matomi kaip ir „Kam“.
+      - text: Taip, jei klientų mažiau nei dešimt.
+        why: Kiekis nesvarbus – „Cc“ adresus mato visi.

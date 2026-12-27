@@ -1,0 +1,33 @@
+# "Test yourself" for lesson 263 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Your sister sent a wedding photo to the family group. You want to send it to a friend. What's quickest?
+    answers:
+      - text: I hold my finger on the photo and forward it.
+        right: true
+        why: A few seconds, and your friend has the same photo.
+      - text: I take a screenshot and send that picture.
+        why: The screenshot shows the chat too, and the photo looks worse. Forwarding is quicker.
+      - text: I save the photo and send it from the gallery.
+        why: That works too, but takes longer. You can forward it straight away.
+  - question: 'Two arrows above a family group message: “The water is poisoned, pass it on!” What do you do?'
+    image:
+      src: media/shared/forward/rumor.svg
+      alt: 'A group chat on a phone. Above a long message, two arrows; at its start, a red warning triangle and red lines.'
+    answers:
+      - text: I check first whether it's true.
+        right: true
+        why: Two arrows mean many people have forwarded it. That doesn't make it true.
+      - text: I forward it to everyone to keep them safe.
+        why: If it's false, you'll scare people for nothing.
+      - text: I forward it to my family only.
+        why: False news scares your family too. Check first.
+  - question: A friend wrote to tell you she is ill. Can you forward that message to friends you both know?
+    answers:
+      - text: No, I ask her first.
+        right: true
+        why: She wrote to you. Whether to tell others is her call.
+      - text: Yes, they care about her too.
+        why: Maybe she doesn't want others to know. Ask first.
+      - text: Yes, if I delete her name.
+        why: They'll still work out who it's about. Ask her first.

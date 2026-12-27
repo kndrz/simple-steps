@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 280 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: DI parašė tostą, bet jis skamba kaip iš atviruko. Ką darote?
+    image:
+      src: media/shared/toast/glasses.svg
+      alt: 'Dvi susidaužiančios taurės ant stalo, virš jų – kalbos debesėlis su eilutėmis.'
+    answers:
+      - text: Prašau paprasčiau, pridedu prisiminimą.
+        right: true
+        why: Tikra smulkmena tostą padaro jūsų, o paprasti žodžiai skamba nuoširdžiai.
+      - text: Perskaitau taip, kaip parašyta.
+        why: Svečiai išgirs bendras frazes, tinkančias bet kam.
+      - text: Prašau parašyti ilgiau ir gražiau.
+        why: Ilgas iškilmingas tostas skamba dar labiau kaip atvirukas.
+  - question: Ko DI reikia, kad tostas būtų apie tą žmogų, o ne apie bet ką?
+    answers:
+      - text: Kelių faktų ir vieno prisiminimo.
+        right: true
+        why: Iš jų DI parašys tekstą, kuris tinka tik tam žmogui.
+      - text: Tik progos pavadinimo.
+        why: Iš vieno žodžio išeis tostas, tinkantis bet kam.
+      - text: Žmogaus asmens kodo ir adreso.
+        why: Tokių duomenų DI nereikia – jų niekam nerašykite.
+  - question: DI į tostą įrašė istoriją, kurios nebuvo. Ką darote?
+    answers:
+      - text: Ištrinu ją – sakysiu tik tai, kas buvo.
+        right: true
+        why: DI kartais prisigalvoja. Prie stalo sėdės žmonės, kurie žino, kaip buvo.
+      - text: Palieku – niekas nesužinos.
+        why: Sužinos tas, apie kurį kalbate. Išgalvota istorija sugadins tostą.
+      - text: Paprašau DI sugalvoti daugiau.
+        why: Tostas turi būti apie tikrą žmogų. Rinkitės tikrus prisiminimus.
