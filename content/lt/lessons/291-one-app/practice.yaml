@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 291 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kaimynės vaikas prašo telefono pažaisti žaidimą. Ką darote prieš duodami?
+    answers:
+      - text: Atidarau žaidimą ir jį prisegu.
+        right: true
+        why: Tada vaikas liks žaidime ir į kitas programėles nepateks.
+      - text: Paprašau, kad kitų programėlių neatidarytų.
+        why: Netyčia paspausti lengva. Prisegta programėlė saugo patikimiau.
+      - text: Atiduodu telefoną ir išeinu į kitą kambarį.
+        why: Be prisegimo vaikas pateks ir į žinutes, ir į nuotraukas.
+  - question: Vaikas baigė žiūrėti filmukus „Android“ telefone. Kaip grąžinti telefoną į įprastą darbą?
+    answers:
+      - text: Perbraukiu aukštyn ir įrašau PIN kodą.
+        right: true
+        why: Perbraukite ir palaikykite – atsiras užrakinimo ekranas. Įrašius PIN kodą, telefonas vėl veiks kaip visada.
+      - text: Išjungiu telefoną ir vėl įjungiu.
+        why: Nereikia. Užtenka perbraukti aukštyn ir įrašyti PIN kodą.
+      - text: Paprašau vaiko paspausti „Atgal“.
+        why: Prisegta programėlė vaiko neišleis. Atsegti galite tik jūs.
+  - question: „iPhone“ telefone įjungėte ribotąją prieigą. Kaip ją pradėti, kai programėlė jau atidaryta?
+    answers:
+      - text: Tris kartus spustelėju šoninį mygtuką ir paspaudžiu „Pradėti“.
+        right: true
+        why: Taip pradedama ribotoji prieiga. Baigsite taip pat – trimis spustelėjimais ir kodu.
+      - text: Laikau šoninį mygtuką, kol telefonas išsijungs.
+        why: Taip telefonas tik išsijungs. Reikia trijų greitų spustelėjimų.
+      - text: Programėlę uždarau ir atidarau iš naujo.
+        why: Taip nieko nepasikeis. Spustelėkite šoninį mygtuką tris kartus.

@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 291 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A neighbour's child asks for your phone to play a game. What do you do before handing it over?
+    answers:
+      - text: I open the game and pin it.
+        right: true
+        why: Then the child stays in the game and can't get into other apps.
+      - text: I ask them not to open any other apps.
+        why: It's easy to press something by accident. A pinned app protects better.
+      - text: I hand over the phone and go to another room.
+        why: Without pinning, the child can get into messages and photos.
+  - question: The child has finished watching cartoons on your Android phone. How do you get the phone back to normal?
+    answers:
+      - text: I swipe up and type my PIN.
+        right: true
+        why: Swipe up and hold, and the lock screen appears. Once you type your PIN, the phone works as usual again.
+      - text: I turn the phone off and on again.
+        why: No need. Swipe up and type your PIN.
+      - text: I ask the child to press Back.
+        why: A pinned app won't let the child out. Only you can unpin it.
+  - question: You've turned on Guided Access on your iPhone. How do you start it once the app is open?
+    answers:
+      - text: I click the side button three times and press Start.
+        right: true
+        why: That starts Guided Access. You end it the same way, with three clicks and your code.
+      - text: I hold the side button until the phone turns off.
+        why: That only turns the phone off. You need three quick clicks.
+      - text: I close the app and open it again.
+        why: Nothing changes that way. Click the side button three times.
