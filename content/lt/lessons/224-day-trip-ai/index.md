@@ -50,8 +50,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
   - 'Parašykite: „Suplanuok vienos dienos išvyką su 3 sustojimais“. Pridėkite, iš kur, į kur, kada, kuo ir su kuo vyksite.'
-  - Netinka? Paprašykite vieno pakeitimo, pavyzdžiui, „Mažiau vaikščioti“.
-  - DI gali suklysti. Žemėlapyje patikrinkite, ar kiekviena vieta yra, ar tą dieną dirba ir kiek truks kelias.
+  - Planas netinka? Paprašykite vieno pakeitimo, pavyzdžiui, „Mažiau vaikščioti“.
+  - DI gali suklysti. Žemėlapyje patikrinkite, ar kiekviena vieta tikrai yra, ar tą dieną dirba ir kiek truks kelias.
   - Planą užsirašykite. Prieš išvykdami darbo laiką patikrinkite dar kartą.
 open: https://chatgpt.com
 steps:
@@ -73,7 +73,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: 'Prašymo gale prirašykite, iš kur, į kur ir kada vyksite, pvz., „Iš Kauno į Birštoną, šeštadienį“.'
-    there: 'Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, prirašykite, tada rodyklę.'
+    there: 'Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, o prirašę paspauskite rodyklę.'
     prompt: 'Suplanuok vienos dienos išvyką su 3 sustojimais ir pietumis. Važiuosime dviese, automobiliu. Norime mažai vaikščioti ir išleisti nedaug. Parašyk tikslius vietų pavadinimus ir kiek laiko truks kelias. Planas tebūna trumpas. Iš kur, į kur ir kada:'
     image:
       src: media/shared/chatgpt/trip-own-phone.svg
@@ -84,7 +84,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: 'Prašymo gale prirašykite, iš kur, į kur ir kada vyksite, pvz., „Iš Kauno į Birštoną, šeštadienį“.'
-    there: 'Ten laukelyje spauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), prirašykite, tada „Enter“.'
+    there: 'Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Prirašę paspauskite Enter.'
     prompt: 'Suplanuok vienos dienos išvyką su 3 sustojimais ir pietumis. Važiuosime dviese, automobiliu. Norime mažai vaikščioti ir išleisti nedaug. Parašyk tikslius vietų pavadinimus ir kiek laiko truks kelias. Planas tebūna trumpas. Iš kur, į kur ir kada:'
     image:
       src: media/shared/chatgpt/trip-own-computer.svg
@@ -93,7 +93,7 @@ steps:
   - title: 'Paprašykite vieno pakeitimo'
     kind: do
     only: [android, iphone]
-    text: 'Laukelyje parašykite, ką pakeisti (1), pavyzdžiui, „Mažiau vaikščioti“ arba „Lis, reikia vietų po stogu“. Spauskite rodyklę (2).'
+    text: 'Laukelyje parašykite, ką pakeisti (1), pavyzdžiui, „Mažiau vaikščioti“ arba „Lis, reikia vietų po stogu“. Paspauskite rodyklę (2).'
     image:
       src: media/shared/chatgpt/trip-change-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbyje – planas su trimis smeigtukais. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas pakeitimas, 2 – apvalus mygtukas su rodykle.'
@@ -101,7 +101,7 @@ steps:
   - title: 'Paprašykite vieno pakeitimo'
     kind: do
     only: [windows, mac, chromebook]
-    text: 'Laukelyje parašykite, ką pakeisti (1), pavyzdžiui, „Mažiau vaikščioti“ arba „Lis, reikia vietų po stogu“. Spauskite rodyklę (2).'
+    text: 'Laukelyje parašykite, ką pakeisti (1), pavyzdžiui, „Mažiau vaikščioti“ arba „Lis, reikia vietų po stogu“. Paspauskite rodyklę (2).'
     image:
       src: media/shared/chatgpt/trip-change-computer.svg
       alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Pokalbyje – planas su trimis smeigtukais. 1 – laukelyje įrašytas trumpas pakeitimas, 2 – apvalus mygtukas su rodykle.'
@@ -111,32 +111,32 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite „Google Žemėlapiai“. Viršuje parašykite vietą iš plano ir miestą (1). Paspauskite darbo laiko eilutę (2) ir raskite savo dieną.
+      Atidarykite programėlę „Google Žemėlapiai“. Viršuje parašykite vietą iš plano ir miestą (1). Paspauskite darbo laiko eilutę (2) ir raskite savo dieną.
 
       Vietos nėra ar ji nedirba? Paprašykite DI kitos. Laiką patikrinkite ir vietos svetainėje.
     image:
       src: media/shared/chatgpt/trip-place-android.svg
       alt: 'Du priartinti „Android“ telefonai. 1 – žemėlapio viršuje apibrėžtas paieškos laukelis su įrašytais žodžiais. 2 – vietos kortelėje po pavadinimu apibrėžta darbo laiko eilutė.'
-    tip: 'Vietos svetainės ieškokite toje pačioje kortelėje, slinkite ją žemyn. Darbo laiko nėra? Paskambinkite.'
+    tip: 'Vietos svetainę rasite toje pačioje kortelėje, slinkę ją žemyn. Darbo laiko nėra? Paskambinkite.'
   - title: 'Patikrinkite kiekvieną vietą'
     kind: do
     only: [iphone]
     away: true
     text: |
-      Atidarykite „Žemėlapiai“. Apačioje parašykite vietą iš plano ir miestą (1). Paspauskite darbo laiko eilutę (2) ir raskite savo dieną.
+      Atidarykite programėlę „Žemėlapiai“. Apačioje parašykite vietą iš plano ir miestą (1). Paspauskite darbo laiko eilutę (2) ir raskite savo dieną.
 
       Vietos nėra ar ji nedirba? Paprašykite DI kitos. Laiką patikrinkite ir vietos svetainėje.
     image:
       src: media/shared/chatgpt/trip-place-iphone.svg
       alt: 'Du priartinti „iPhone“ telefonai. 1 – žemėlapio apačioje apibrėžtas paieškos laukelis su įrašytais žodžiais. 2 – vietos kortelėje po pavadinimu apibrėžta darbo laiko eilutė.'
-    tip: 'Vietos svetainės ieškokite toje pačioje kortelėje, slinkite ją žemyn. Darbo laiko nėra? Paskambinkite.'
+    tip: 'Vietos svetainę rasite toje pačioje kortelėje, slinkę ją žemyn. Darbo laiko nėra? Paskambinkite.'
   - title: 'Patikrinkite kiekvieną vietą'
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://www.google.com/maps, name: Google Žemėlapiai}
     text: |
       „Google Žemėlapiai“ parodys, ar vieta yra. Nėra ar tą dieną nedirba? Paprašykite DI kitos.
-    there: 'Ten parašykite vietą ir miestą (1), spauskite „Enter“, raskite tos dienos laiką (2).'
+    there: 'Ten parašykite vietą ir miestą (1), paspauskite Enter ir raskite, kada tą dieną dirba (2).'
     image:
       src: media/shared/chatgpt/trip-place-computer.svg
       alt: 'Žemėlapis naršyklėje, adreso juostoje – google.com/maps. 1 – viršuje kairėje apibrėžtas paieškos laukelis su įrašytais žodžiais. 2 – po vietos pavadinimu apibrėžta darbo laiko eilutė.'
@@ -153,7 +153,7 @@ steps:
       src: media/shared/chatgpt/trip-way-android.svg
       alt: 'Du priartinti „Android“ telefonai. 1 – vietos kortelėje apibrėžtas mėlynas mygtukas su rodykle rombe. 2 – po žemėlapiu su maršrutu apibrėžtas kelionės laikas prie laikrodžio ženklo.'
       marked: [Nuorodos]
-    tip: 'Rodomas kelias nuo jūsų. Norite sužinoti nuo vienos vietos iki kitos? Viršuje paspauskite „Jūsų vieta“ ir įrašykite pirmąją.'
+    tip: 'Kelias rodomas nuo ten, kur esate. Norite kelio tarp dviejų plano vietų? Viršuje paspauskite „Jūsų vieta“ ir įrašykite pirmąją.'
   - title: 'Patikrinkite kelią ir užsirašykite'
     kind: do
     only: [iphone]
@@ -165,20 +165,20 @@ steps:
     image:
       src: media/shared/chatgpt/trip-way-iphone.svg
       alt: 'Du priartinti „iPhone“ telefonai. 1 – vietos kortelėje apibrėžtas mėlynas mygtukas su automobiliu. 2 – prie pirmo maršruto apibrėžtas kelionės laikas prie laikrodžio ženklo.'
-    tip: 'Rodomas kelias nuo jūsų. Norite sužinoti nuo vienos vietos iki kitos? Paspauskite maršruto pradžią ir įrašykite pirmąją.'
+    tip: 'Kelias rodomas nuo ten, kur esate. Norite kelio tarp dviejų plano vietų? Paspauskite maršruto pradžią ir įrašykite pirmąją.'
   - title: 'Patikrinkite kelią ir užsirašykite'
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Prie vietos spauskite **Nuorodos** (1), įrašykite, iš kur vyksite (2). Pažiūrėkite, kiek truks kelias (3). Per ilgai? Vieną vietą išbraukite.
+      Prie vietos paspauskite **Nuorodos** (1) ir įrašykite, iš kur vyksite (2). Pažiūrėkite, kiek truks kelias (3). Per ilgai? Vieną vietą išbraukite.
 
       Planą užsirašykite ant popieriaus. Prieš išvykdami darbo laiką patikrinkite dar kartą.
     image:
       src: media/shared/chatgpt/trip-way-computer.svg
       alt: 'Du naršyklės langai, adresas – google.com/maps. Apibrėžta: 1 – mėlynas apskritas mygtukas su rodykle rombe, 2 – pradžios laukelis viršuje, 3 – kelionės laikas prie laikrodžio ženklo.'
       marked: [Nuorodos]
-    tip: 'Taip sužinosite ir kelią tarp dviejų vietų: pradžioje įrašykite pirmąją. Viršuje pasirinkite automobilį, autobusą ar ėjimą.'
+    tip: 'Taip sužinosite ir kelią tarp dviejų vietų: į pradžios laukelį įrašykite pirmąją. Viršuje pasirinkite, kuo vyksite: automobiliu, autobusu ar pėsčiomis.'
 ---
 DI duoda idėjų, o žemėlapis ir vietos svetainė – faktus. Per šventes darbo laikas gali skirtis, tada geriau paskambinkite.
 
-Plačiau: [kaip rasti kelią su telefonu](lesson:39-find-way) ir [kaip pažiūrėti darbo laiką](lesson:117-opening-hours).
+Daugiau apie tai sužinosite pamokose [„Raskite kelią telefonu“](lesson:39-find-way) ir [„Pažiūrėkite darbo laiką prieš eidami“](lesson:117-opening-hours).

@@ -12,7 +12,7 @@ check:
         right: true
         why: Idėjų DI turi daug. Naują vietą taip pat patikrinkite žemėlapyje.
       - text: Dar kartą klausiu DI, ar muziejus tikrai dirba.
-        why: DI gali suklysti ir antrą kartą, net jei kalba užtikrintai. Tikėkite muziejaus svetaine.
+        why: DI gali suklysti ir antrą kartą, net jei kalba užtikrintai. Remkitės muziejaus svetaine.
   - question: DI plane – pietūs „Kavinėje prie malūno“. Žemėlapis tame mieste tokios neranda. Ką darote?
     answers:
       - text: Žemėlapyje susirandu kitą kavinę tame mieste.
@@ -27,7 +27,7 @@ check:
       - text: Palieku planą, tik važiuosiu greičiau.
         why: Skubėti pavojinga. Geriau suplanuokite mažiau.
       - text: Imu vidurį – maždaug pusvalandį.
-        why: DI skaičius gali būti tiesiog neteisingas. Tikėkite žemėlapiu.
+        why: DI skaičius gali būti tiesiog neteisingas. Remkitės žemėlapiu.
       - text: Skaičiuoju 50 minučių ir vieną sustojimą išbraukiu.
         right: true
         why: Žemėlapis laiką skaičiuoja pagal tikrą maršrutą. Dieną planuokite pagal jį.

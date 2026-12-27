@@ -28,7 +28,7 @@
 id: 221-sim-pin
 status: published
 unverified: "nobody saw the SIM PIN and PUK screens on a real phone: they are drawn in general, and an Android phone's and an iPhone's screens and buttons may look different; no source says directly whether Wi-Fi works while the SIM is locked"
-translatedFrom: {lang: lt, source: "a88de930338c", practice: "b6a37a32613c"}
+translatedFrom: {lang: lt, source: "5d48feef8673", practice: "af8a39788067"}
 order: 490
 group: device
 reviewed: 2026-12-26

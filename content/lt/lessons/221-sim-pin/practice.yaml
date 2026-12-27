@@ -7,7 +7,7 @@ check:
       alt: 'Telefono ekranas su SIM kortelės ženklu, vieta keturiems skaitmenims ir skaičių mygtukais.'
     answers:
       - text: Įrašau kodą, kuriuo kasdien atrakinu ekraną.
-        why: Tai kitas kodas. Tik prarastumėte vieną iš kelių bandymų.
+        why: Tai kitas kodas. Tik iššvaistytumėte vieną iš trijų bandymų.
       - text: Ieškau plastikinės kortelės, iš kurios išimta SIM.
         right: true
         why: Ant jos ar kartu gautuose popieriuose būna SIM PIN ir PUK.
@@ -28,6 +28,6 @@ check:
         why: Skubina ir gąsdina sukčiai. Skambinančiajam kodų nesakykite.
       - text: Pasakau tik PIN, o PUK pasilieku sau.
         why: PIN irgi saugo jūsų numerį. Nesakykite nė vieno.
-      - text: Padedu ragelį ir operatoriui skambinu pats.
+      - text: Padedu ragelį ir skambinu operatoriui.
         right: true
         why: Numerį imkite iš operatoriaus svetainės ar sąskaitos, ne iš skambinusiojo.

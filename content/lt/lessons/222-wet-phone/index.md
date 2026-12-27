@@ -57,7 +57,7 @@ platforms: [android, iphone]
 short:
   - Perskaitykite iš anksto, o prireikus atidarykite kitame telefone ar kompiuteryje.
   - Jei telefonas prijungtas prie kroviklio, pirma sausomis rankomis ištraukite kištuką iš lizdo ir tik tada imkite telefoną.
-  - „Android“ telefoną iškart išjunkite. Nuimkite dėklą, nušluostykite, vandenį iškratykite į delną jungtimi žemyn.
+  - „Android“ telefoną iškart išjunkite. Nuimkite dėklą, nušluostykite ir, laikydami jungtimi žemyn, pastuksenkite į delną.
   - Palikite sausoje, vėdinamoje vietoje. Ryžiai, plaukų džiovintuvas ir krapštukai gali pakenkti.
   - Laidu nekraukite, kol visiškai išdžius. Jei telefonas kaista ar išsipūtė, neškite į taisyklą.
 steps:
@@ -68,17 +68,17 @@ steps:
     image:
       src: media/shared/wet/wet-plug.svg
       alt: 'Kairėje sieninis lizdas. 1 – po juo apibrėžtas ištrauktas kroviklio kištukas. 2 – dubenyje su vandeniu apibrėžtas telefonas, prie kurio prijungtas laidas.'
-    warning: Kol kištukas lizde, telefono iš vandens netraukite ir laido nelieskite. Šlapia ir prie lizdo? Išjunkite elektrą namų skydelyje.
+    warning: Kol kištukas lizde, telefono ir laido nelieskite. Sušlapo ir lizdas? Išjunkite elektrą namų skydelyje.
     tip: Sušlapo ir kroviklis? Jo nebenaudokite. Pamoką skaitote sušlapusiame telefone? Atidarykite ją kitame įrenginyje.
   - title: Išjunkite ir nušluostykite
     kind: do
     only: [android]
     away: true
-    text: Kelias sekundes palaikykite šoninį ir garsumo mygtuką (1). „Samsung“ – mažinimo, „Pixel“ – didinimo. Tada paspauskite išjungimo ženklą (2). Nuimkite dėklą ir nušluostykite telefoną sausa šluoste.
+    text: Kelias sekundes palaikykite nuspaustus šoninį ir garsumo mygtukus (1). „Samsung“ telefone tai mažinimo mygtukas, „Pixel“ – didinimo. Tada paspauskite išjungimo ženklą (2). Nuimkite dėklą ir nušluostykite telefoną sausa šluoste.
     image:
       src: media/shared/wet/wet-off-android.svg
       alt: 'Du telefonai. 1 – šlapio telefono dešiniajame šone apibrėžti mygtukai. 2 – patamsėjusiame ekrane apibrėžtas viršutinis apvalus mygtukas su išjungimo ženklu.'
-    tip: Kam išjungti? „Samsung“ aiškina, kad drėgmė gali sugadinti pagrindinę plokštę. Telefonas jau išsijungė pats? Neįjunkite.
+    tip: Kodėl išjungti? „Samsung“ aiškina, kad drėgmė gali sugadinti pagrindinę plokštę. Telefonas jau išsijungė pats? Neįjunkite.
   - title: Nuimkite dėklą ir nušluostykite
     kind: do
     only: [iphone]
@@ -87,24 +87,24 @@ steps:
     image:
       src: media/shared/wet/wet-wipe-iphone.svg
       alt: 'Du „iPhone“ su vandens lašais. 1 – apibrėžtas dėklas, iš kurio telefonas traukiamas aukštyn. 2 – apibrėžta šluostė ant telefono.'
-    tip: Kaip išjungti? Palaikykite šoninį ir bet kurį garsumo mygtuką ir perbraukite viršutinį slankiklį. Su apvaliu mygtuku apačioje – palaikykite vien šoninį. Tada „Apple“ pataria valyti vos drėgna šluoste.
+    tip: Kaip išjungti? Palaikykite nuspaustus šoninį ir bet kurį garsumo mygtuką, tada perbraukite viršutinį slankiklį. Jei apačioje yra apvalus mygtukas, palaikykite vien šoninį. Išjungtą „Apple“ pataria valyti vos drėgna šluoste.
   - title: Iškratykite vandenį ir džiovinkite
     kind: do
     away: none
-    text: Laikykite krovimo jungtimi žemyn ir švelniai pastuksenkite į delną (1). Palikite sausoje, vėdinamoje vietoje (2). Į jungtį nieko nekiškite. Netinka nei ryžiai, nei plaukų džiovintuvas, nei radiatorius, nei suslėgtas oras.
+    text: Laikykite telefoną krovimo jungtimi žemyn ir švelniai pastuksenkite juo į delną (1). Palikite sausoje, vėdinamoje vietoje (2). Į jungtį nieko nekiškite. Netinka nei ryžiai, nei plaukų džiovintuvas, nei radiatorius, nei suslėgtas oras.
     image:
       src: media/shared/wet/wet-dry.svg
       alt: '1 – virš delno apibrėžtas telefono apatinis kraštas, laša vanduo. 2 – ant stalo apibrėžtas telefonas ant šluostės. Dešinėje raudonais kryžiukais pažymėti ryžiai, plaukų džiovintuvas ir krapštukas.'
-    tip: Kodėl? Ryžių dalelės ir karštis gali telefoną sugadinti, o įkištas daiktas – pažeisti jungtį. „Samsung“ lietuviškas puslapis krapštukus leidžia, „Apple“ – ne. Saugiau jų nekišti. Vėsus ventiliatorius tinka.
+    tip: Kodėl? Ryžių dalelės ir karštis gali telefoną sugadinti, o įkištas daiktas – pažeisti jungtį. „Samsung“ lietuviškame puslapyje krapštukai leidžiami, „Apple“ jų neleidžia. Saugiau jų nekišti. Vėsus ventiliatorius tinka.
   - title: Kraukite tik sausą
     kind: do
     only: [android]
     away: true
-    text: Įjunkite ir laidu kraukite tik visiškai sausą telefoną. Ekrane lašelis ar įspėjimas apie skystį (1)? Atjunkite laidą (2) ir džiovinkite toliau. Jei telefonas neatsparus vandeniui arba to nežinote, neįjunkite, pirma parodykite taisyklai.
+    text: 'Įjunkite ir laidu kraukite tik visiškai sausą telefoną. Ekrane lašelis ar įspėjimas apie skystį (1)? Atjunkite laidą (2) ir džiovinkite toliau. Jei telefonas neatsparus vandeniui arba to nežinote, neįjunkite: pirma parodykite jį taisykloje.'
     image:
       src: media/shared/wet/wet-alert-android.svg
       alt: 'Telefonas su pranešimu viršuje. 1 – tas pats pranešimas su lašeliu padidintas ir apibrėžtas. 2 – apibrėžtas iš telefono jungties ištrauktas laido galas.'
-    tip: Kraunant drėgną, jungtis gali surūdyti. „Samsung“ rašo, kad vanduo iš jungties išgaruoja per 1–2 valandas. „Pixel“ telefone įspėjimas nedingsta ilgiau nei 2 valandas? Kreipkitės pagalbos.
+    tip: Kraunant drėgną, jungtis gali surūdyti. „Samsung“ rašo, kad vanduo iš jungties išgaruoja per 1–2 valandas. „Pixel“ telefone įspėjimas neišnyksta per 2 valandas? Kreipkitės pagalbos.
   - title: Kraukite tik sausą
     kind: do
     only: [iphone]
@@ -113,7 +113,7 @@ steps:
     image:
       src: media/shared/wet/wet-alert-iphone.svg
       alt: '„iPhone“ su pranešimo langu ekrano viduryje. 1 – tas pats pranešimas su lašeliu padidintas ir apibrėžtas. 2 – apibrėžtas iš telefono jungties ištrauktas laido galas.'
-    tip: Kraunant drėgną, jungtis gali surūdyti. Turite belaidį kroviklį? Jis tinka, kai telefono nugarėlė sausa. Senesnis nei „iPhone XS“ apie skystį neįspėja, tad tiesiog palaukite.
+    tip: Kraunant drėgną, jungtis gali surūdyti. Turite belaidį kroviklį? Jis tinka, kai telefono nugarėlė sausa. Senesni nei „iPhone XS“ telefonai apie skystį neįspėja, todėl tiesiog palaukite.
   - title: Kada nešti į taisyklą
     kind: spot
     text: 'Neškite, jei pateko jūros vandens ar saldaus gėrimo (1), išdžiūvęs telefonas nesikrauna (2), kaista (3) arba išsipūtė (4). Karšto ar išsipūtusio nekraukite, nespauskite ir nebenaudokite.'
@@ -122,4 +122,4 @@ steps:
       alt: 'Keturi paveikslėliai. 1 – telefonas bangose ir stiklinė gėrimo. 2 – telefonas su krovikliu ir kryžiukas. 3 – telefonas ir termometras. 4 – iš šono matomas telefonas išsipūtusia nugarėle.'
     tip: Druska ir nešvarumai spartina rūdijimą, todėl parodykite telefoną, net jei jis veikia. Vandeniui atsparų „Samsung“ po jūros vandens gamintojas pataria 1–3 minutes skalauti švariame vandenyje. Kitų telefonų taip neskalaukite.
 ---
-Telefonas vėl veikia? Rūdys viduje gali atsirasti ir vėliau. Šiandien patikrinkite, ar nuotraukos turi atsarginę kopiją: [Išsaugokite nuotraukas, jei telefonas suges](lesson:36-photo-backup).
+Telefonas vėl veikia? Rūdys viduje gali atsirasti ir vėliau. Šiandien patikrinkite, ar nuotraukos turi atsarginę kopiją: [Išsaugokite nuotraukas, jei telefonas sugestų](lesson:36-photo-backup).

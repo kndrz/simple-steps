@@ -36,7 +36,7 @@
 id: 224-day-trip-ai
 status: published
 unverified: "nobody sent this request to ChatGPT: not seen on a real screen: what the plan looks like and whether AI gives exact names. The map screens follow Google's and Apple's help pages: not seen are the hours line (on a computer, its place too), where the travel time stands and the name on the map's browser tab"
-translatedFrom: {lang: lt, source: "3fbcbdf2c308", practice: "6cff98aa0b70"}
+translatedFrom: {lang: lt, source: "d359af7e35a6", practice: "587011f0d30c"}
 order: 493
 group: talk
 reviewed: 2026-12-26
@@ -53,7 +53,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Press **Open chatgpt.com** below. You usually don't need an account.
   - 'Write: “Plan a one-day trip with 3 stops”. Add where from, where to, when, how you travel and who with.'
-  - Not right? Ask for one change, for example “Less walking”.
+  - Plan not right? Ask for one change, for example “Less walking”.
   - AI can be wrong. On the map, check that each place exists, that it is open that day, and how long the way takes.
   - Write the plan down. Before you leave, check the opening hours once more.
 open: https://chatgpt.com
@@ -87,7 +87,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: 'At the end, add where from, where to and when. A town near you is a good start.'
-    there: 'There, in the box, press Ctrl and V (on a Mac, Cmd and V), add your line, then Enter.'
+    there: 'There, hold down Ctrl (on a Mac, Cmd) and press V. Add your line, then press Enter.'
     prompt: 'Plan a one-day trip with 3 stops and lunch. Two of us are going by car. We want little walking and a small budget. Give the exact names of the places and how long the way takes. Keep the plan short. Where from, where to and when:'
     image:
       src: media/shared/chatgpt/trip-own-computer.svg
@@ -184,4 +184,4 @@ steps:
 ---
 AI gives ideas. The map and the place's own website give facts. Opening hours can differ on holidays, so call first.
 
-More: [find your way with your phone](lesson:39-find-way) and [check opening hours](lesson:117-opening-hours).
+More in [Find your way with your phone](lesson:39-find-way) and [Check opening hours before you go](lesson:117-opening-hours).

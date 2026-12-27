@@ -10,7 +10,7 @@ check:
         why: DI mato tik tekstą. Atsakyti gali tik pats meistras, o raštas liks jums.
       - text: Manau, kad garantija tokia pati, ir lyginu tik kainas.
         why: Tai spėjimas. Garantijos gali ir nebūti, todėl pirma paklauskite.
-  - question: 'Pasiūlyme: pirmus 2 mėnesius – 5 €, vėliau – 15 € per mėnesį. DI rašo, kad per 12 mėnesių mokėsite 120 €. Ką darote?'
+  - question: 'Pasiūlyme: pirmus 2 mėnesius – po 5 €, vėliau – po 15 € per mėnesį. DI rašo, kad per 12 mėnesių mokėsite 120 €. Ką darote?'
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidintas ir apibrėžtas ilgas atsakymas.'

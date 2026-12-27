@@ -44,7 +44,7 @@ skills: {ai-compare: Palyginti du pasiūlymus su DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
-  - 'Parašykite: „Palygink du pasiūlymus. Naudok tik jų tekstą. Ko trūksta, rašyk „nenurodyta“. Nerekomenduok, kurį rinktis.“'
+  - 'Parašykite: „Palygink du pasiūlymus. Naudok tik jų tekstą. Ko trūksta, rašyk: nenurodyta. Nerekomenduok, kurį rinktis.“'
   - Po prašymu įrašykite abu pasiūlymus – be vardų, adresų, sutarčių ir sąskaitų numerių.
   - Paklauskite, kiek kiekvienas kainuotų per 12 mėnesių. Skaičius patikrinkite patys, DI gali suklysti.
   - Ko trūksta, paklauskite pardavėjo. Renkatės jūs.
@@ -56,7 +56,7 @@ steps:
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
-        - me: 'Palygink. A: skalbyklės remontas 60 €, detalės atskirai. B: skalbyklės remontas 90 € su detalėmis, garantija 6 mėn.'
+        - me: 'Palygink. A: skalbimo mašinos remontas 60 €, detalės atskirai. B: skalbimo mašinos remontas 90 € su detalėmis, garantija 6 mėn.'
         - ai: |
             - Kaina: A – 60 €, B – 90 €.
             - Detalės: A – **kaina nenurodyta**, B – įskaičiuotos.
@@ -67,7 +67,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ palygins du mūsų sugalvotus telefono planus. A iš pradžių pigesnis. O per metus?
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Tada paspauskite rodyklę.
     prompt: |
       Palygink du pasiūlymus. Naudok tik jų tekstą. Ko trūksta, rašyk „nenurodyta“. Nerekomenduok, kurį rinktis. Rašyk sąrašą, ne lentelę: kaina, trukmė, kas įskaičiuota, kuo skiriasi.
       Planas A: pirmus 3 mėnesius – po 8 €, vėliau – po 18 € per mėnesį. Prijungimas nemokamas. 20 GB interneto.
@@ -83,7 +83,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ palygins du mūsų sugalvotus telefono planus. A iš pradžių pigesnis. O per metus?
-    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.
+    there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: |
       Palygink du pasiūlymus. Naudok tik jų tekstą. Ko trūksta, rašyk „nenurodyta“. Nerekomenduok, kurį rinktis. Rašyk sąrašą, ne lentelę: kaina, trukmė, kas įskaičiuota, kuo skiriasi.
       Planas A: pirmus 3 mėnesius – po 8 €, vėliau – po 18 € per mėnesį. Prijungimas nemokamas. 20 GB interneto.
@@ -96,31 +96,31 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Laukelyje (1) parašykite: „Kiek kiekvienas kainuotų per 12 mėnesių? Parodyk skaičiavimą.“ Spauskite rodyklę (2).
+      Laukelyje (1) parašykite: „Kiek kiekvienas kainuotų per 12 mėnesių? Parodyk skaičiavimą.“ Paspauskite rodyklę (2).
 
       Turi išeiti: A – 186 €, B – 166 €. Kitus skaičius palyginkite su pasiūlymais savo žinutėje.
     image:
       src: media/shared/chatgpt/offers-ask-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: atsakymo sąrašas, po juo 1 – laukelyje įrašytas klausimas, 2 – apvalus mygtukas su rodykle.'
-    tip: 'A: 3 × 8 + 9 × 18 = 186. B: 12 × 13 + 10 = 166. DI gavo kitaip? Parodykite jam klaidą. „Nenurodyta“ turi būti prie A sutarties trukmės ir B interneto kiekio.'
+    tip: 'A: 3 × 8 + 9 × 18 = 186. B: 12 × 13 + 10 = 166. DI gavo kitaip? Parašykite jam, kur klaida. „Nenurodyta“ turi būti prie A sutarties trukmės ir B interneto kiekio.'
   - title: Paklauskite, kiek kainuos per metus
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Laukelyje (1) parašykite: „Kiek kiekvienas kainuotų per 12 mėnesių? Parodyk skaičiavimą.“ Spauskite rodyklę (2).
+      Laukelyje (1) parašykite: „Kiek kiekvienas kainuotų per 12 mėnesių? Parodyk skaičiavimą.“ Paspauskite rodyklę (2).
 
       Turi išeiti: A – 186 €, B – 166 €. Kitus skaičius palyginkite su pasiūlymais savo žinutėje.
     image:
       src: media/shared/chatgpt/offers-ask-computer.svg
       alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Atsakymas – sąrašas. Po juo 1 – laukelyje įrašytas klausimas, 2 – apvalus mygtukas su rodykle.'
-    tip: 'A: 3 × 8 + 9 × 18 = 186. B: 12 × 13 + 10 = 166. DI gavo kitaip? Parodykite jam klaidą. „Nenurodyta“ turi būti prie A sutarties trukmės ir B interneto kiekio.'
+    tip: 'A: 3 × 8 + 9 × 18 = 186. B: 12 × 13 + 10 = 166. DI gavo kitaip? Parašykite jam, kur klaida. „Nenurodyta“ turi būti prie A sutarties trukmės ir B interneto kiekio.'
   - title: Dabar – jūsų pasiūlymai
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Vardų, adresų, sutarčių ir sąskaitų numerių „ChatGPT“ nerašykite.
-    there: Ten įklijuokite prašymą, po juo parašykite abu pasiūlymus ir spauskite rodyklę.
+    there: Ten įklijuokite prašymą, po juo parašykite abu pasiūlymus ir paspauskite rodyklę.
     prompt: 'Palygink du pasiūlymus. Naudok tik jų tekstą. Ko trūksta, rašyk „nenurodyta“. Nerekomenduok, kurį rinktis. Rašyk sąrašą, ne lentelę: kaina, trukmė, kas įskaičiuota, kuo skiriasi. Pasiūlymai:'
     image:
       src: media/shared/chatgpt/offers-own-phone.svg
@@ -144,7 +144,7 @@ steps:
     text: |
       Kiekvieną skaičių (1) suraskite savo pasiūlymuose. Kur „nenurodyta“ (2), paklauskite pardavėjo ir paprašykite atsakyti raštu.
 
-      DI tik surikiuoja. Kurį rinktis, sprendžiate jūs.
+      DI tik sudėlioja juos greta. Kurį rinktis, sprendžiate jūs.
     image:
       src: media/shared/chatgpt/offers-missing-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje atsakymo sąrašas padidintas: 1 – apibrėžti abiejų pasiūlymų skaičiai, 2 – apibrėžta pilka vieta, kur antrojo pasiūlymo skaičiaus nėra.'
@@ -155,7 +155,7 @@ steps:
     text: |
       Kiekvieną skaičių (1) suraskite savo pasiūlymuose. Kur „nenurodyta“ (2), paklauskite pardavėjo ir paprašykite atsakyti raštu.
 
-      DI tik surikiuoja. Kurį rinktis, sprendžiate jūs.
+      DI tik sudėlioja juos greta. Kurį rinktis, sprendžiate jūs.
     image:
       src: media/shared/chatgpt/offers-missing-computer.svg
       alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Atsakymas – sąrašas: 1 – apibrėžti abiejų pasiūlymų skaičiai, 2 – apibrėžta pilka vieta, kur antrojo pasiūlymo skaičiaus nėra.'

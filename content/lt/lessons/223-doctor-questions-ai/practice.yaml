@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 223 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują atvejį. Užrašai ir DI žodžiai čia sugalvoti.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: 'Draugas nori „ChatGPT“ parašyti: „Esu Tomas Pavyzdys, gimiau gegužės 3 d. Nuo pirmadienio skauda petį. Geriu vaistus nuo alergijos.“ Ką ištrinti?'
+  - question: 'Draugas nori „ChatGPT“ parašyti: „Esu Tomas Pavyzdys, gimiau gegužės 3 d. Nuo pirmadienio skauda petį. Geriu vaistus nuo alergijos.“ Ką jam patartumėte ištrinti?'
     answers:
       - text: Kad geria vaistus nuo alergijos.
         why: Gydytojui svarbu žinoti visus vaistus, todėl raštelyje jie reikalingi.
@@ -9,7 +9,7 @@ check:
         right: true
         why: Rašteliui ir klausimams jų nereikia, o savo duomenų DI geriau nerašyti.
       - text: Kad petį skauda nuo pirmadienio.
-        why: Kada prasidėjo, gydytojui svarbu. Be to raštelis būtų ne toks naudingas.
+        why: Kada prasidėjo, gydytojui svarbu. Be šios eilutės raštelis būtų mažiau naudingas.
   - question: 'Prašėte tik klausimų, bet DI dar parašė: „Galva svaigsta tikriausiai nuo jūsų tablečių, kelias dienas jų negerkite.“ Ką darote?'
     answers:
       - text: Vieną dieną tablečių negeriu ir stebiu savijautą.
@@ -26,7 +26,7 @@ check:
     answers:
       - text: Atsirenku tris ir pradedu nuo svarbiausio.
         right: true
-        why: Taip apie tai, kas jums rūpi labiausiai, spėsite paklausti, net jei laiko pritrūks.
+        why: Taip spėsite paklausti apie tai, kas jums rūpi labiausiai, net jei laiko pritrūks.
       - text: Skaitau visus devynis iš eilės, kaip surašė DI.
         why: Laiko gali pritrūkti, o jums svarbiausias klausimas gali būti paskutinis.
       - text: Paprašau, kad į visus devynis atsakytų DI.

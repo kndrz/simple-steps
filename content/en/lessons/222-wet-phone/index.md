@@ -41,7 +41,7 @@
 id: 222-wet-phone
 status: published
 unverified: "nobody tried this with a wet phone; the steps come from Apple, Samsung and Google help pages. Not seen: how the liquid warning and Samsung's power-off button look on a real screen"
-translatedFrom: {lang: lt, source: "03eddb674769", practice: "f263569bce7a"}
+translatedFrom: {lang: lt, source: "185b89a27d40", practice: "f263569bce7a"}
 order: 491
 group: device
 reviewed: 2026-12-26

@@ -43,10 +43,10 @@ skills: {sim-pin: 'Rasti SIM kortelės PIN ir PUK kodus ir jų neužblokuoti'}
 platforms: [android, iphone]
 sensitive: true
 short:
-  - Telefonas užrakintas dabar? Skaitykite šią pamoką kitame įrenginyje.
-  - SIM PIN nėra ekrano kodas. Jo telefonas prašo tik įjungtas ar paleistas iš naujo.
-  - Nespėliokite. Paprastai po trijų klaidų reikia PUK kodo, o suklydus ir su juo kortelė nebeveiks visam laikui.
-  - Abu kodai būna ant plastikinės kortelės, iš kurios išimta SIM. Kitaip – operatoriaus savitarnoje arba paskambinus jam.
+  - Telefonas jau užrakintas? Skaitykite šią pamoką kitame įrenginyje.
+  - SIM PIN nėra ekrano kodas. Telefonas jo prašo tik įjungtas ar paleistas iš naujo.
+  - Nespėliokite. Po trijų klaidų paprastai reikia PUK kodo, o spėliojant ir jį kortelę galima prarasti visam laikui.
+  - Abu kodai būna ant plastikinės kortelės, iš kurios išimta SIM. Jos neturite? Kodus rasite operatoriaus savitarnoje arba paskambinę jam.
   - Raskite tą kortelę šiandien ir laikykite namuose. Skambinančiam nepažįstamajam kodų nesakykite.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
@@ -54,38 +54,38 @@ country:
 steps:
   - title: Kurio kodo prašo telefonas?
     kind: spot
-    text: Po paleidimo iš naujo telefonas gali prašyti dviejų skirtingų kodų. SIM PIN (1) saugo jūsų telefono numerį, prie jo ieškokite žodžio „SIM“. Ekrano kodą (2) įvedate kasdien. Vienas kito jie nepakeičia.
+    text: Po paleidimo iš naujo telefonas gali prašyti dviejų skirtingų kodų. SIM PIN (1) saugo jūsų telefono numerį. Jį atpažinsite iš žodžio „SIM“. Ekrano kodą (2) naudojate kasdien. Vienas kito jie nepakeičia.
     image:
       src: media/shared/sim/which-code.svg
       alt: 'Du telefonai. 1 – pirmojo viršuje apibrėžtas SIM kortelės ženklas su spyna, po juo vieta keturiems skaitmenims. 2 – antrojo viršuje vien spyna, apibrėžta vieta ekrano kodui.'
-    tip: Užstrigote dabar? Skaitykite kitame įrenginyje. Atrakinus ekraną, telefone gali veikti ir „Wi-Fi“.
+    tip: Telefonas laukia kodo jau dabar? Skaitykite kitame įrenginyje. Atrakinus ekraną, „Wi-Fi“ gali veikti ir su užrakinta SIM.
   - title: Nespėliokite
     kind: read
-    text: Nežinote SIM PIN? Nespėkite. Paprastai po trijų klaidų SIM kortelė užsiblokuoja, ir telefonas prašo PUK – 8 skaitmenų kodo, kuris ją atblokuoja.
+    text: Nežinote SIM PIN? Nebandykite atspėti. Paprastai po trijų klaidų SIM kortelė užsiblokuoja. Tada telefonas prašo PUK – 8 skaitmenų kodo, kuris ją atblokuoja.
     image:
       src: media/shared/sim/tries.svg
       alt: 'Kairėje trys kryželiai, po jais SIM kortelė su spyna. Rodyklė į dešinę: skaičius 10 su kryželiu, po juo perbraukta SIM kortelė.'
-    warning: PUK irgi nespėkite. Dažniausiai po 10 klaidų kortelė nebeveiks visam laikui.
+    warning: 'PUK irgi nespėliokite: dažniausiai po 10 klaidų kortelė užsiblokuoja visam laikui.'
     tip: Kortelė jau nebeveikia? Paprašykite operatoriaus naujos.
   - title: Raskite kodus šiandien
     kind: do
     away: none
-    text: Suraskite plastikinę kortelę, iš kurios išimta SIM (1). Ant jos ar gautuose popieriuose būna PIN ir PUK (2). Neradote ar turite eSIM? Ieškokite operatoriaus savitarnoje arba skambinkite jam iš kito telefono.
+    text: Suraskite plastikinę kortelę, iš kurios išimta SIM (1). Ant jos arba kartu gautuose popieriuose būna PIN ir PUK (2). Neradote ar turite eSIM? Ieškokite operatoriaus savitarnoje arba skambinkite jam iš kito telefono.
     image:
       src: media/shared/sim/card.svg
       alt: 'Plastikinė kortelė. 1 – kairėje apibrėžta tuščia vieta, iš kurios išimta SIM. 2 – dešinėje apibrėžti du kodai: keturių ir aštuonių skaitmenų.'
-    tip: Savitarnos – „Mano Telia“, „Mano Bitė“, „Mano Tele2“. Jei savitarna siunčia kodą SMS žinute į užblokuotą telefoną, skambinkite. Operatorius paprašys patvirtinti, kas esate.
+    tip: Savitarnos vadinasi „Mano Telia“, „Mano Bitė“ ir „Mano Tele2“. Savitarna prisijungimui siunčia SMS kodą? Užrakinta SIM jo negaus, todėl skambinkite. Operatorius paprašys patvirtinti, kas esate.
   - title: Kai telefonas prašo kodo
     kind: read
-    text: Prašo PIN – įrašykite rastąjį. Prašo PUK – įrašykite jį (1), tada sugalvokite naują 4 skaitmenų PIN (2) ir pakartokite. Kodas netiko? Daugiau nebandykite, skambinkite operatoriui.
+    text: Jei telefonas prašo PIN, įrašykite rastąjį. Jei prašo PUK, įrašykite jį (1), tada sugalvokite naują 4 skaitmenų PIN ir įrašykite jį du kartus (2). Kodas netiko? Daugiau nebandykite, skambinkite operatoriui.
     image:
       src: media/shared/sim/puk.svg
       alt: 'Du telefonai su SIM kortelės ženklu. 1 – pirmajame apibrėžta vieta aštuoniems PUK skaitmenims. 2 – antrajame apibrėžta vieta keturiems naujo PIN skaitmenims.'
-    tip: PIN kada nors pasikeitėte? Tada ant plastikinės kortelės likęs senasis netinka. Galioja tas, kurį sugalvojote.
-  - title: Užsirašykite ir padėkite namuose
+    tip: 'Kada nors keitėte PIN? Tada kodas ant plastikinės kortelės nebetinka: galioja jūsų sugalvotas.'
+  - title: Užsirašykite ir laikykite namuose
     kind: do
     away: none
-    text: Užsirašykite SIM PIN ir PUK (1). Lapelį ir plastikinę kortelę laikykite namuose (2), ne prie telefono. Skambina nepažįstamas ir prašo šių kodų? Nesakykite, padėkite ragelį.
+    text: Užsirašykite SIM PIN ir PUK (1). Lapelį ir plastikinę kortelę laikykite namuose (2), ne prie telefono. Skambina nepažįstamas ir prašo šių kodų? Nesakykite – padėkite ragelį.
     image:
       src: media/shared/sim/at-home.svg
       alt: '1 – ant lapelio su SIM kortelės ženklu apibrėžti du kodai. Rodyklė į namą: 2 – apibrėžta spintelė, į kurios stalčių įdėtas lapelis.'

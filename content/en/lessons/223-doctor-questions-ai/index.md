@@ -30,7 +30,7 @@
 id: 223-doctor-questions-ai
 status: published
 unverified: "nobody sent these requests to ChatGPT: not seen on a real screen: whether AI writes the note and three questions, uses only the notes, guesses no illness and gives no advice about medicines"
-translatedFrom: {lang: lt, source: "eb98b4ca04c7", practice: "130ed3967245"}
+translatedFrom: {lang: lt, source: "f517c3196235", practice: "7ddc37219352"}
 order: 492
 group: talk
 reviewed: 2026-12-26
@@ -47,9 +47,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   short 5: the emergency number
-  step 6 warning: the emergency number
-  step 7 warning: the emergency number
-countryChecked: [short 5, step 6 warning, step 7 warning]
+  step 1 warning: the emergency number
+countryChecked: [short 5, step 1 warning]
 short:
   - 'Press **Open chatgpt.com** below. You usually don''t need an account.'
   - 'Write: “From my notes, write a short note for the doctor and the 3 most important questions. Do not guess the illness.”'
@@ -61,6 +60,7 @@ steps:
   - title: 'See it: notes become questions'
     kind: read
     text: 'We made up this example, and AI may answer differently. A few plain notes become a note for the doctor and three questions.'
+    warning: 'Suddenly unwell, or in severe pain? Don''t write to AI. Call the emergency number now.'
     example:
       app: An example we made up
       turns:
@@ -97,7 +97,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       The notes are from a made-up person. ChatGPT turns them into a note and questions.
-    there: 'There, click the box, press Ctrl and V (on a Mac, Cmd and V), then Enter.'
+    there: 'There, click the box, hold down Ctrl (on a Mac, Cmd) and press V, then press Enter.'
     prompt: |
       Help me prepare for a doctor's visit. From my notes, write a short, clear note for the doctor and the 3 most important questions. Use only my notes. Do not guess the illness or give advice about medicines.
       My notes: “My right knee hurts on the stairs, for three weeks now. Rest helps. I take a blood pressure medicine every morning. This summer I will travel and walk a lot.”
@@ -140,7 +140,6 @@ steps:
     image:
       src: media/shared/chatgpt/doctor-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them the three lines you wrote, ringed.'
-    warning: 'Suddenly unwell, or in severe pain? Don''t write to AI. Call the emergency number now.'
     tip: 'For example: “I have slept badly for two weeks, I take no medicines.” No visit planned? Skip this step.'
   - title: 'Now, your own notes'
     kind: do
@@ -155,7 +154,6 @@ steps:
     image:
       src: media/shared/chatgpt/doctor-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them the three lines you wrote, ringed.'
-    warning: 'Suddenly unwell, or in severe pain? Don''t write to AI. Call the emergency number now.'
     tip: 'For example: “I have slept badly for two weeks, I take no medicines.” No visit planned? Skip this step.'
   - title: 'Write down three questions'
     kind: do
@@ -182,4 +180,4 @@ steps:
 ---
 The note and three questions are written down. At the visit, you don't have to keep it all in your head. AI helps you prepare, and the doctor answers.
 
-No appointment yet? [The lesson about booking a doctor](lesson:32-book-doctor) shows how to find one online.
+Not booked yet? See [Book a doctor's visit online](lesson:32-book-doctor).

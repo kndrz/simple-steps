@@ -31,7 +31,7 @@
 id: 225-compare-offers-ai
 status: published
 unverified: "nobody sent these requests to ChatGPT: not seen on a real screen: whether AI writes a list and no table, writes “not stated”, recommends nothing and works out the 12-month cost correctly"
-translatedFrom: {lang: lt, source: "91a4387b4d1b", practice: "87932357c0bd"}
+translatedFrom: {lang: lt, source: "b35997e08cce", practice: "90cc51329f72"}
 order: 494
 group: talk
 reviewed: 2026-12-26
@@ -86,7 +86,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       ChatGPT will compare two phone plans we made up. A is cheaper at first. And over a year?
-    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then Enter.
+    there: There, click the box, hold down Ctrl (on a Mac, Cmd) and press V, then press Enter.
     prompt: |
       Compare two offers. Use only their text. Where something is missing, write “not stated”. Do not recommend one. Write a short list, not a table: price, length, what is included, how they differ.
       Plan A: 8 a month for the first 3 months, then 18 a month. Connection is free. 20 GB of data.
