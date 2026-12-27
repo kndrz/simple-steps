@@ -1,0 +1,33 @@
+# Check yourself for lesson 245 (docs/LESSONS.md): every question is a new situation. The AI's words here are made up.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You want AI to suggest a gift for your neighbour. Which request should you pick?
+    answers:
+      - text: “What should I give?”
+        why: Too little. The AI doesn't know who it's for or how much you can spend.
+      - text: “A gift for a neighbour who grows flowers. Up to 15.”
+        right: true
+        why: The AI will know what your neighbour is into and how much you can spend.
+      - text: “What is the most expensive gift in the world?”
+        why: That answer won't help you choose a gift for your neighbour.
+  - question: AI suggested a gift that costs 60, but you can spend only 20. What do you do?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Your question at the top right, the answer below it. On the right, the answer enlarged and ringed.'
+    answers:
+      - text: I buy it; the AI knows best.
+        why: The AI doesn't know how much you can spend until you say.
+      - text: 'I write to the AI: “Up to 20.”'
+        right: true
+        why: The AI suggests cheaper ideas.
+      - text: I stop asking AI.
+        why: No need. Just say the price.
+  - question: AI wrote that a toy costs 10. What do you do before you go and buy it?
+    answers:
+      - text: Nothing; AI knows the prices.
+        why: AI can be wrong and not know what it costs now.
+      - text: I check the price in the shop.
+        right: true
+        why: That way you find out the real price.
+      - text: I take three times as much money.
+        why: No need. Just check the price.

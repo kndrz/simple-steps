@@ -1,0 +1,33 @@
+# Check yourself for lesson 241 (docs/LESSONS.md): every question is a new situation.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Yesterday you installed a weather app, and today you can't find its icon. What do you do?
+    answers:
+      - text: I install it again.
+        why: No need. The app is on the phone; find it by searching.
+      - text: I search for it on the phone.
+        right: true
+        why: Search finds the app wherever its icon is.
+      - text: I take the phone in for repair.
+        why: The phone is fine. Search will find the icon.
+  - question: You typed “Clo”, and search found the clock. What do you do next?
+    image:
+      src: media/shared/findapp/find-app-android-type.svg
+      alt: 'Two Android phones. 1: the search bar with a typed word is ringed. 2: below it, the clock icon is ringed. Next to it, the clock app is open.'
+    answers:
+      - text: I type the whole word.
+        why: No need. The app is found; press its icon.
+      - text: I look for the icon on the Home screen.
+        why: No need. Press the icon right there, in the search.
+      - text: I press the clock icon.
+        right: true
+        why: The app opens.
+  - question: You use an app every day and don't want to search for it each time. What do you do?
+    answers:
+      - text: I search for it every time.
+        why: You can, but it's handier when the icon is on the Home screen.
+      - text: I drag its icon to the Home screen.
+        right: true
+        why: Next time the app opens with one press.
+      - text: I install it again.
+        why: That won't help; it's already installed. Drag its icon to the Home screen.
