@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 275 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kuris sakinys vadovą įtikins labiausiai?
+    answers:
+      - text: '„Kaimyno firmoje moka daugiau.“'
+        why: Lyginimas su kitais neįtikins. Kalbėkite apie savo darbą.
+      - text: '„Šiemet perėmiau tris naujus klientus.“'
+        right: true
+        why: Konkretus rezultatas – geriausias argumentas.
+      - text: '„Man labai reikia pinigų.“'
+        why: Vadovas moka už darbą, ne už poreikius. Pasakykite, ką nuveikėte.
+  - question: Ką verta parašyti DI, ruošiantis pokalbiui?
+    answers:
+      - text: Ką dirbu ir ką šiemet nuveikiau.
+        right: true
+        why: Iš to DI sudarys argumentus.
+      - text: Įmonės pavadinimą ir vadovo vardą.
+        why: Jų rašyti nereikia – DI užtenka, ką dirbate ir ką nuveikėte.
+      - text: Savo asmens kodą, kad DI žinotų, kas aš.
+        why: Asmens kodo DI niekada nerašykite. Užtenka papasakoti apie darbą.
+  - question: Repeticijoje DI, kaip vadovas, atsakė „ne dabar“. Ką darote?
+    answers:
+      - text: Uždarau pokalbį – vadovas vis tiek nesutiks.
+        why: Kaip tik tam ir repetuojate. Pabandykite atsakyti.
+      - text: Bandau atsakyti, paskui klausiu, kaip galėjau geriau.
+        right: true
+        why: Taip tikrame pokalbyje jau žinosite, ką sakyti.
+      - text: Pradedu iš naujo, kol DI pagaliau pasakys „taip“.
+        why: Tikras vadovas irgi gali pasakyti „ne dabar“. Repetuokite atsakymą.
