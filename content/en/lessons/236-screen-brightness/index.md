@@ -25,7 +25,7 @@ status: published
 order: 505
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "853bdd2a0bcc", practice: "778e4e5a7678"}
+translatedFrom: {lang: lt, source: "853bdd2a0bcc", practice: "e16585591381"}
 unverified: "Nobody has checked on a real device whether the Pixel and Samsung slider shows after the first swipe, or whether the Chromebook's panel behind the time has a brightness slider"
 title: Make the screen brighter or dimmer
 summary: You can hardly see the screen in the sun, and it glares at night? One slider with a sun makes it brighter or darker.

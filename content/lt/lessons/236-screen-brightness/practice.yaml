@@ -10,7 +10,7 @@ check:
         why: Ekranas pritems ir nebeakins.
       - text: Išjungiu telefoną.
         why: Nereikia. Ekraną galima tiesiog pritemdyti.
-  - question: Lauke šviečia saulė, ir nematote, kas parašyta ekrane. Kas padės?
+  - question: Lauke šviečia saulė ir nematote, kas parašyta ekrane. Kas padės?
     image:
       src: media/shared/brightness/bright-android.svg
       alt: 'Du „Android“ telefonai. 1 – pradžios ekrane rodyklė nuo viršaus žemyn. 2 – atsidariusio skydelio viršuje apibrėžtas platus slankiklis su saule.'
