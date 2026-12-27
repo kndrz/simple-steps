@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 320 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Tas pats virdulys dviejose parduotuvėse. Kuris pasiūlymas pigesnis?
+    image:
+      src: media/shared/prices/offers.svg
+      alt: 'Dvi parduotuvių kortelės su tuo pačiu virduliu. Kairėje – kaina 45, prie sunkvežimio 0. Dešinėje – kaina 39, prie sunkvežimio +9.'
+    answers:
+      - text: Kairysis.
+        right: true
+        why: 45 + 0 = 45, o dešinysis su pristatymu kainuoja 48.
+      - text: Dešinysis.
+        why: Su pristatymu jis kainuoja 48 – brangiau.
+      - text: Abu vienodi.
+        why: Ne – 45 ir 48.
+  - question: Paieškoje tas pats virdulys kainuoja 49, 62 ir 9. Ką darote su pigiausiu?
+    answers:
+      - text: Pirma patikrinu parduotuvę.
+        right: true
+        why: Kaina daug mažesnė nei visur – taip vilioja netikros parduotuvės.
+      - text: Iškart perku – pasisekė.
+        why: Per gera kaina dažnai reiškia apgaulę.
+      - text: Perku, jei galima kortele.
+        why: Mokėjimo būdas neparodo, ar parduotuvė tikra.
+  - question: Ką įrašyti į paiešką, kad rastumėte būtent šį virdulį?
+    answers:
+      - text: Modelio kodą.
+        right: true
+        why: Pagal kodą visose parduotuvėse rasite tą patį modelį.
+      - text: Žodį „virdulys“.
+        why: Rasite šimtus skirtingų virdulių.
+      - text: Spalvą ir dydį.
+        why: Rasite panašių, bet ne tą patį.
