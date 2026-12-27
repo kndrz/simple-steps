@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 298 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A product has 200 reviews – all five stars, short, written in the same week. What do you think?
+    image:
+      src: media/shared/reviews/stars.svg
+      alt: 'A reviews page on a phone: five stars at the top, below them short five-star reviews with exclamation marks and one longer one.'
+    answers:
+      - text: Suspicious – I'll check other sites.
+        right: true
+        why: Lots of similar reviews in a short time is a common sign of fake ones.
+      - text: Great – I'll buy it straight away.
+        why: They could have been bought. Check elsewhere first.
+      - text: Five stars means the product is good.
+        why: Stars prove nothing if the reviews are fake.
+  - question: Which reviews help most when choosing?
+    answers:
+      - text: Specific ones, good and bad points.
+        right: true
+        why: They tell you what's really good and what isn't.
+      - text: Only the ones with five stars.
+        why: They may be fake. Read the worse ones too.
+      - text: Whichever one I see first.
+        why: One review isn't enough. Read several.
+  - question: A review begins, “I got this free in exchange for a review.” What does that mean?
+    answers:
+      - text: It may be kinder – I read it with care.
+        right: true
+        why: People who get a gift often write better than it really is.
+      - text: It's the most reliable of all.
+        why: Not necessarily. Reviews for a gift are often kinder.
+      - text: The shop definitely wrote it.
+        why: Not necessarily. But read it with care – it was written for a gift.
