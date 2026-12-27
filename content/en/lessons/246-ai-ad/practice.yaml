@@ -1,0 +1,33 @@
+# Practice for lesson 246 (docs/LESSONS.md): each question is a new situation. The AI's words are made up.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: The AI wrote that you work on Sundays too, but Sunday is your day off. What do you do?
+    answers:
+      - text: Leave it; it'll bring more customers.
+        why: A customer will call on Sunday and be let down. The ad must say only what's true.
+      - text: 'Write to the AI: “Remove Sundays.”'
+        right: true
+        why: The AI fixes the text, and only what's true stays in the ad.
+      - text: Throw the ad away and never ask the AI again.
+        why: No need. Just ask the AI to fix it.
+  - question: The AI answered with an ad. What do you do before you post it?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Your question at the top right, the answer below it. On the right, the answer enlarged and ringed.'
+    answers:
+      - text: Post it at once; the AI doesn't make mistakes.
+        why: The AI may add things you don't do.
+      - text: Read it and check every fact.
+        right: true
+        why: That way you'll see if the AI added or mixed something up.
+      - text: Delete it all and start over.
+        why: No need. Just fix what's wrong.
+  - question: What doesn't the AI need from you?
+    answers:
+      - text: What services you offer.
+        why: The AI needs exactly that, or it won't know what to write about.
+      - text: Your ID number.
+        right: true
+        why: An ad doesn't need it. You'll add your phone number yourself.
+      - text: When you work and what it costs.
+        why: That matters to customers, so the AI needs to know it.
