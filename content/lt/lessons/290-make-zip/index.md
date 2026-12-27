@@ -76,7 +76,7 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Programoje „Failai“ dešiniuoju klavišu spustelėkite vieną pažymėtą failą. Pasirinkite **Supakuoti** (1). Šalia atsiras ZIP failas.
+    text: Programoje „Failai“ dešiniuoju mygtuku spustelėkite vieną pažymėtą failą. Pasirinkite **Supakuoti** (1). Šalia atsiras ZIP failas.
     image:
       src: media/shared/makezip/chromebook.svg
       alt: 'Failų langas, pažymėti trys failai. Ant pirmo – žymeklis, šalia – meniu. 1 – apibrėžta aštunta meniu eilutė.'

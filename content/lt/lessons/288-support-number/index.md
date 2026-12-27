@@ -59,6 +59,6 @@ steps:
     image:
       src: media/shared/support/card.svg
       alt: 'Banko kortelės nugarėlė: 1 – apačioje apibrėžta eilutė su ragelio ženklu. Šalia – sąskaita: 2 – viršuje, po įmonės ženklu, apibrėžta eilutė su ragelio ženklu.'
-    tip: Popierių po ranka nėra? Naujame skirtuke patys įrašykite įmonės adresą ir svetainėje ieškokite „Kontaktai“.
+    tip: Popierių šalia nėra? Naujame skirtuke patys įrašykite įmonės adresą ir svetainėje ieškokite „Kontaktai“.
 ---
 Tas pats tinka ir žinutėms: numeriu ar nuoroda iš netikėto laiško ar SMS nesinaudokite. Kaip atpažinti apgaulę, rodo [4 pamoka](lesson:04-scams).
