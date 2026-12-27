@@ -13,7 +13,7 @@ order: 408
 group: device
 reviewed: 2026-12-26
 unverified: "Telefono programėlės juosta paimta iš „Google“ tinklaraščio, ne iš lietuviško ekrano"
-title: Išsiuntėte per anksti? Atšaukite laišką „Gmail“
+title: Išsiuntėte per anksti? Atšaukite „Gmail“ laišką
 summary: Pamiršote priedą ar parašėte ne tam žmogui? Kelias sekundes po išsiuntimo laišką dar galite sugrąžinti.
 minutes: 2
 recipe: how-to
@@ -23,11 +23,11 @@ skills: {undo-send: Atšaukti ką tik išsiųstą laišką}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Išsiuntę laišką, iškart žiūrėkite į apačią.
-  - Paspauskite „Anuliuoti“ – laiškas grįš į rašymą.
+  - Paspauskite „Anuliuoti“ – laiškas vėl atsidarys ir galėsite jį taisyti.
   - Tam yra vos kelios sekundės.
   - Kompiuteryje laiką galite pailginti iki 30 sekundžių.
 steps:
-  - title: Kelios sekundės pataisymui
+  - title: Kelios sekundės pasitaisyti
     kind: read
     text: |
       „Gmail“ laišką išsiunčia ne iš karto, o po kelių sekundžių. Tuo metu apačioje rodo „Anuliuoti“.
@@ -42,7 +42,7 @@ steps:
     kind: do
     away: true
     only: [android, iphone]
-    text: Išsiuntę laišką, iškart pažiūrėkite į apačią. Juostoje dešinėje paspauskite **Anuliuoti** (1). Laiškas vėl atsidarys rašymui (2).
+    text: Išsiuntę laišką, iškart pažiūrėkite į apačią. Juostoje dešinėje paspauskite **Anuliuoti** (1). Laiškas vėl atsidarys – galėsite taisyti (2).
     image:
       src: media/shared/email/undo-phone.svg
       alt: 'Du telefonai. 1 – apačioje, tamsioje juostoje, apibrėžtas mėlynas žodis dešinėje. 2 – apibrėžtas vėl atidarytas laiškas.'
@@ -52,7 +52,7 @@ steps:
     kind: do
     away: true
     only: [windows, mac, chromebook]
-    text: Išsiuntę laišką, iškart pažiūrėkite į apačią kairėje. Tamsiame langelyje paspauskite **Anuliuoti** (1) – laiškas vėl atsidarys rašymui.
+    text: Išsiuntę laišką, iškart pažiūrėkite į apačią kairėje. Tamsiame langelyje paspauskite **Anuliuoti** (1) – laiškas vėl atsidarys ir galėsite jį taisyti.
     image:
       src: media/shared/email/undo-computer.svg
       alt: 'Kompiuterio ekranas su laiškų sąrašu. 1 – apačioje kairėje, tamsiame langelyje, apibrėžtas pirmasis mėlynas žodis.'

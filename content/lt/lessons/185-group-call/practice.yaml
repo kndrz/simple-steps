@@ -4,7 +4,7 @@ check:
   - question: Norite sekmadienį pasikalbėti su mama, broliu ir seserimi visi kartu. Ką darote?
     answers:
       - text: Paskambinu kiekvienam atskirai, vienam po kito.
-        why: Taip kalbėsitės po vieną, o kiti vienas kito negirdės. Grupės skambutis sujungia visus.
+        why: Taip kalbėsitės su kiekvienu atskirai, o jie vienas kito negirdės. Grupės skambutis sujungia visus.
       - text: Šeimos grupėje paspaudžiu vaizdo kameros ženklą.
         right: true
         why: Suskambės visiems iš karto, ir kalbėsitės visi kartu.
@@ -16,9 +16,9 @@ check:
         why: Laukti nereikia. Kol skambutis vyksta, prie jo prisijungsite patys.
       - text: Pradedu naują grupės skambutį.
         why: Kiti jau kalbasi. Paprasčiau grįžti į tą patį skambutį.
-      - text: Pokalbių sąraše paspaudžiu grupę.
+      - text: Pokalbių sąraše paspaudžiu grupės pavadinimą.
         right: true
-        why: Vykstantis skambutis matomas pokalbių sąraše. Paspaudę grupę, į jį grįšite.
+        why: Vykstantis skambutis matomas pokalbių sąraše. Paspaudę grupės pavadinimą, į jį grįšite.
   - question: Jums laikas eiti, o kiti dar nori pasikalbėti. Kurį ženklą paspaudžiate?
     image:
       src: media/shared/calls/group-signs.svg

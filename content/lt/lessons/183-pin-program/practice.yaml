@@ -18,7 +18,7 @@ check:
         why: Galima. Nereikalingą piktogramą atsegsite tuo pačiu meniu.
       - text: Atsegti tas, kurių nenaudojate.
         right: true
-        why: Taip. Dešiniuoju mygtuku – ir atsegti („Mac“ – nutempti iš juostos).
+        why: Taip. Spustelėkite piktogramą dešiniuoju pelės mygtuku ir atsekite („Mac“ – nutempkite iš juostos).
   - question: Vakar uždarėte skaičiuotuvą, o šiandien jo nerandate. Ką daryti?
     answers:
       - text: Rasti jį paieškoje ir prisegti.

@@ -104,7 +104,7 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite dalis apie kainą, terminą ir nutraukimą, be vardų ir asmens kodo.
+      Uždenkite vardus ir asmens kodą. Nufotografuokite dalis apie kainą, terminą ir nutraukimą.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
     there: Ten spauskite **+** (1), tada **Nuotraukos** (2). Įklijuokite klausimą ir spauskite rodyklę.
     image:
@@ -117,7 +117,7 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite dalis apie kainą, terminą ir nutraukimą, be vardų ir asmens kodo.
+      Uždenkite vardus ir asmens kodą. Nufotografuokite dalis apie kainą, terminą ir nutraukimą.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
     there: Ten spauskite **+** (1), tada **Nuotraukų biblioteka** (2). Įklijuokite klausimą ir spauskite rodyklę.
     image:

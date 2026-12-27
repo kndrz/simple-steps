@@ -13,7 +13,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "Eiga paimta iš „Apple“ ir „Google“ pagalbos anglų kalba; lietuviškų užrašų tikrame ekrane niekas nematė"
 title: Priminimas, kuris suskamba laiku
-summary: Išgerti vaistus, sumokėti sąskaitą, paskambinti? Telefonas primins žodžiais tą valandą, kurią nustatysite, ir kartos kasdien.
+summary: Išgerti vaistus, sumokėti sąskaitą, paskambinti? Telefonas primins žodžiais tą valandą, kurią nustatysite, jei reikia – kasdien.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -22,8 +22,8 @@ skills: {reminder: Nustatyti priminimą}
 uses: [set-alarm]
 platforms: [android, iphone]
 short:
-  - „iPhone“ – programėlė „Priminimai“, apačioje mėlynas pliusas, įrašykite, ką priminti.
-  - „Android“ – „Google“ kalendorius, pliusas, užduoties eilutė.
+  - „iPhone“ telefone atidarykite programėlę „Priminimai“, apačioje paspauskite mėlyną pliusą ir įrašykite, ką priminti.
+  - „Android“ telefone atidarykite „Google“ kalendorių, paspauskite pliusą, tada užduoties eilutę.
   - Nustatykite dieną ir valandą, o jei reikia kasdien – pasikartojimą.
   - Tą valandą telefonas parodys jūsų žodžius.
 steps:
@@ -39,11 +39,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Įrašykite, ką priminti, pavyzdžiui, „Išgerti vaistus“ (1). Paspauskite laikrodžio eilutę ir nustatykite dieną bei valandą (2).
+    text: Įrašykite, ką priminti, pavyzdžiui, „Išgerti vaistus“ (1). Paspauskite eilutę su laikrodžiu ir nustatykite dieną bei valandą (2).
     image:
       src: media/shared/reminder/rem-android-time.svg
       alt: 'Du telefonai su užduoties forma. 1 – viršuje apibrėžtas pavadinimas. 2 – apibrėžta eilutė su laikrodžiu ir mėlynu laiku.'
-  - title: Kartokite ir išsaugokite
+  - title: Nustatykite pasikartojimą
     kind: do
     only: [android]
     away: true
@@ -55,7 +55,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite „Priminimus“. Apačioje kairėje paspauskite mėlyną pliusą (1) ir įrašykite, ką priminti, pavyzdžiui, „Išgerti vaistus“ (2).
+    text: Atidarykite programėlę „Priminimai“. Apačioje kairėje paspauskite mėlyną pliusą (1) ir įrašykite, ką priminti, pavyzdžiui, „Išgerti vaistus“ (2).
     image:
       src: media/shared/reminder/rem-iphone-new.svg
       alt: 'Du telefonai su priminimų sąrašu. 1 – apačioje kairėje apibrėžtas mėlynas pliusas. 2 – sąrašo apačioje apibrėžta nauja eilutė.'
@@ -63,11 +63,11 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Prie naujo priminimo paspauskite „i“ (1). Įjunkite datą ir laiką (2), tada nustatykite dieną ir valandą. Klausia dėl pranešimų? Paspauskite „Leisti“.
+    text: Prie naujo priminimo paspauskite „i“ (1). Įjunkite datos ir laiko jungiklius (2), tada nustatykite dieną ir valandą. Klausia dėl pranešimų? Paspauskite „Leisti“.
     image:
       src: media/shared/reminder/rem-iphone-time.svg
       alt: 'Du telefonai. 1 – prie priminimo apibrėžtas mėlynas „i“. 2 – apibrėžtos dvi eilutės su kalendoriaus ir laikrodžio ženklais ir žaliais jungikliais.'
-  - title: Kartokite ir baikite
+  - title: Nustatykite pasikartojimą
     kind: do
     only: [iphone]
     away: true
@@ -76,4 +76,4 @@ steps:
       src: media/shared/reminder/rem-iphone-repeat.svg
       alt: 'Du telefonai. 1 – apibrėžta eilutė su dviem ratu einančiomis rodyklėmis. 2 – iššokusiame lange apibrėžta trečioji eilutė.'
 ---
-Kai priminimas suskambės, padarykite, kas parašyta, ir pažymėkite jį atliktu. Pasikartojantis priminimas sugrįš kitą dieną. Nutildytame telefone paprastas priminimas neskamba, todėl kai labai svarbu, nustatykite žadintuvą.
+Kai priminimas suskambės, padarykite, kas parašyta, ir pažymėkite jį kaip atliktą. Pasikartojantis priminimas sugrįš kitą dieną. Nutildytame telefone paprastas priminimas neskamba, todėl kai labai svarbu, nustatykite žadintuvą.

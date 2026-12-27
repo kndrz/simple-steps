@@ -21,8 +21,8 @@ order: 368
 group: device
 reviewed: 2026-12-26
 unverified: "Meniu žodžiai – iš „Google“ (per operatorių), „Samsung“ ir „Apple“ pagalbos; tikrame telefone jų niekas nepatikrino"
-title: Nustatykite telefoną savo kalba
-summary: Telefonas kalba svetima kalba? Nustatymuose pridėkite lietuvių kalbą ir padarykite ją pagrindine.
+title: Nustatykite telefone savo kalbą
+summary: Telefone viskas parašyta svetima kalba? Nustatymuose pridėkite lietuvių kalbą ir padarykite ją pagrindine.
 minutes: 3
 recipe: how-to
 level: start
@@ -30,10 +30,10 @@ teaches: [phone-language]
 skills: {phone-language: Pakeisti telefono kalbą}
 platforms: [android, iphone]
 short:
-  - Atidarykite nustatymus – krumpliaračio ženklas.
-  - „Android“ telefone paieškoje parašykite „lang“ ir paspauskite pirmą rezultatą.
+  - Atidarykite nustatymus – jų ženklas yra krumpliaratis.
+  - „Android“ telefone paieškoje įrašykite „lang“ ir paspauskite pirmą rezultatą.
   - „iPhone“ telefone paspauskite eilutę su krumpliaračiu, tada eilutę su gaubliu.
-  - Pridėkite kalbą – sąraše ji parašyta savo žodžiu, „Lietuvių“ – ir padarykite ją pagrindine.
+  - Pridėkite kalbą – sąraše ji parašyta lietuviškai, „Lietuvių“ – ir padarykite ją pagrindine.
 steps:
   - title: Ko ieškoti, kai meniu neperskaitote
     kind: read
@@ -42,18 +42,18 @@ steps:
       alt: 'Trys ženklai vienas šalia kito: krumpliaratis, gaublys ir pliusas.'
     text: |
       Ženklai visomis kalbomis tie patys: nustatymai – krumpliaratis, kalbos – gaublys, pridėti – pliusas.
-      Kalbų sąraše kiekviena kalba parašyta savo žodžiu, todėl „Lietuvių“ rasite. Paspaudėte ne tą? Rodyklė ‹ viršuje kairėje grąžina atgal. Niekas neišsitrins.
+      Kalbų sąraše kiekvienos kalbos pavadinimas parašytas ta kalba, todėl „Lietuvių“ rasite. Paspaudėte ne tą? Rodyklė ‹ viršuje kairėje grąžina atgal. Nieko neištrinsite.
   - title: Raskite kalbas
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „lang“ ir paspauskite pirmą rezultatą (2). Tokių raidžių nėra arba paieška nieko neranda? Paspauskite „Įstrigote?“ viršuje.
+    text: Programėlėje **Nustatymai** paspauskite didinamąjį stiklą (1). Įrašykite „lang“ ir paspauskite pirmą rezultatą (2). Tokių raidžių nėra arba paieška nieko neranda? Paspauskite „Įstrigote?“ viršuje.
     image:
       src: media/shared/language/lang-find-android.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su gaublio ženklu.'
       marked: [didinamąjį stiklą]
       unmarked: {Nustatymai: earlier}
-    tip: Nustatymų apačioje atidarykite eilutę su raide „i“ apskritime, tada eilutę su gaubliu. „Samsung“ telefone – eilutę su slankikliais, tada pačią pirmą eilutę.
+    tip: Nustatymų apačioje paspauskite eilutę su raide „i“ apskritime, tada eilutę su gaubliu. „Samsung“ telefone – eilutę su slankikliais, tada pačią pirmą eilutę.
   - title: Pridėkite lietuvių kalbą
     kind: do
     only: [android]
@@ -76,13 +76,13 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite eilutę su pilku krumpliaračiu (1). Toliau paspauskite eilutę su mėlynu gaubliu (2).
+    text: Programėlėje **Nustatymai** paspauskite eilutę su pilku krumpliaračiu (1). Toliau paspauskite eilutę su mėlynu gaubliu (2).
     image:
       src: media/shared/language/lang-open-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su krumpliaračio ženklu. 2 – kitame ekrane apibrėžta eilutė su mėlynu gaublio ženklu.'
       marked: [pilku krumpliaračiu, mėlynu gaubliu]
       unmarked: {Nustatymai: earlier}
-    tip: Gaublio nematote? Senesnėje „iPhone“ sistemoje ženklų gali nebūti. Tada ieškokite jos sąrašo viduryje, didžiausioje eilučių grupėje.
+    tip: Gaublio nematote? Senesnėje „iPhone“ sistemoje ženklų gali nebūti. Tada kalbų eilutės ieškokite sąrašo viduryje, didžiausioje eilučių grupėje.
   - title: Pridėkite lietuvių kalbą
     kind: do
     only: [iphone]
@@ -91,15 +91,15 @@ steps:
     image:
       src: media/shared/language/lang-add-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – po vienos kalbos eilute apibrėžta mėlyna eilutė. 2 – kitame ekrane, kalbų sąraše, apibrėžta viena eilutė.'
-    tip: Sąrašo viršuje yra paieška – galite parašyti „liet“.
+    tip: Sąrašo viršuje yra paieška – galite įrašyti „liet“.
   - title: Pasirinkite ją
     kind: do
     only: [iphone]
     away: true
-    text: Apačioje atsiras du mygtukai. Paspauskite viršutinį (1). Ekranas trumpam užges ir grįš jau lietuviškai.
+    text: Apačioje atsiras du mygtukai. Paspauskite viršutinį (1). Ekranas trumpam užges ir vėl įsijungs – jau lietuviškai.
     image:
       src: media/shared/language/lang-use-iphone.svg
       alt: '„iPhone“ ekranas, apačioje – du mygtukai vienas po kito. 1 – apibrėžtas viršutinis.'
     tip: Paspaudėte apatinį? Lietuvių kalba liko sąraše – nutempkite ją į viršų. Pasirinkote ne tą kalbą? Pakartokite tuos pačius žingsnius – ženklai liko tie patys.
 ---
-Programėlės dažniausiai pereina į tą pačią kalbą. Kuri nepereina, ta tos kalbos neturi. Klaviatūrą su lietuviškomis raidėmis rasite 69 pamokoje.
+Programėlės dažniausiai pereina į tą pačią kalbą. Kuri nepereina, ta tos kalbos neturi. Kaip įsijungti klaviatūrą su lietuviškomis raidėmis, rodo 69 pamoka.

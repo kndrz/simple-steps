@@ -7,16 +7,16 @@ check:
         right: true
         why: Vienas paspaudimas, ir jos laiškai nebeateis.
       - text: Kas vakarą po vieną ištrinu visus jos laiškus.
-        why: Galite. Bet atsisakius to daryti nebereikės.
+        why: Galite. Bet atsisakius laiškų, to daryti nebereikės.
       - text: Kuriu naują pašto dėžutę.
         why: Nereikia. Užtenka atsisakyti tos parduotuvės laiškų.
-  - question: Laiškas iš nepažįstamo siuntėjo siūlo „laimėti prizą“. Apačioje yra nuoroda „Atsisakyti“. Ką darote?
+  - question: Laiške iš nepažįstamo siuntėjo siūloma „laimėti prizą“. Apačioje yra nuoroda „Atsisakyti“. Ką darote?
     answers:
       - text: Spaudžiu „Atsisakyti“, kad daugiau nerašytų.
         why: Ne. Sukčiai taip sužino, kad adresas tikras.
       - text: Nieko jame nespaudžiu.
         right: true
-        why: Teisingai. Nepažįstamų laiškų nuorodos gali būti sukčių.
+        why: Teisingai. Nepažįstamų siuntėjų laiškų nuorodos gali būti sukčių.
       - text: Atsakau ir paprašau daugiau nerašyti.
         why: Ne. Atsakymas irgi parodo, kad adresas tikras.
   - question: Vakar atsisakėte naujienlaiškio, o šiandien jis vėl atėjo. Ką darote?

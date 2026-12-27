@@ -11,7 +11,7 @@ recipe: how-to
 level: advanced
 ai-stage: create
 teaches: [ai-cv]
-skills: {ai-cv: Parašyti gyvenimo aprašymą su DI}
+skills: {ai-cv: Parašyti gyvenimo aprašymą padedant DI}
 uses: [copy-paste, ask-ai, ai-draft]
 platforms: [android, iphone, windows, mac, chromebook]
 # Facts checked (not learner text), read 2026-12-26:
@@ -78,14 +78,14 @@ steps:
     there: Ten įklijuokite tekstą į laukelį ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-devices.svg
-      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
+      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas ant laukelio, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje pelės žymeklis – laukelyje, apibrėžti klavišai Ctrl ir V.'
       marked: [Įklijuoti, Ctrl, V]
-    tip: 'Telefone palaikykite pirštą ant laukelio: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
+    tip: 'Telefone palaikykite pirštą ant laukelio: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
   - title: Jūsų gyvenimo aprašymas – be asmens kodo ir adreso
     kind: do
     only: [android, iphone]
     text: |
-      Tame pačiame pokalbyje, laukelyje (1), parašykite savo darbus su metais ir ką mokate. Vardo, telefono, adreso, gimimo datos ir asmens kodo nerašykite. Pridėkite: „Parašyk trumpą gyvenimo aprašymą. Nieko nepridėk.“ Paspauskite rodyklę (2).
+      Tame pačiame pokalbyje, laukelyje (1), parašykite, kur ir kada dirbote ir ką mokate. Vardo, telefono, adreso, gimimo datos ir asmens kodo nerašykite. Pridėkite: „Parašyk trumpą gyvenimo aprašymą. Nieko nepridėk.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'
@@ -95,7 +95,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Tame pačiame pokalbyje, laukelyje (1), parašykite savo darbus su metais ir ką mokate. Vardo, telefono, adreso, gimimo datos ir asmens kodo nerašykite. Pridėkite: „Parašyk trumpą gyvenimo aprašymą. Nieko nepridėk.“ Paspauskite rodyklę (2).
+      Tame pačiame pokalbyje, laukelyje (1), parašykite, kur ir kada dirbote ir ką mokate. Vardo, telefono, adreso, gimimo datos ir asmens kodo nerašykite. Pridėkite: „Parašyk trumpą gyvenimo aprašymą. Nieko nepridėk.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/shorter.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'
@@ -110,7 +110,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
-    tip: Patogiau taisyti pokalbyje? Parašykite DI, ką ištrinti, pavyzdžiui, „Ištrink eilutę apie komandą“. Tada nukopijuokite naują atsakymą. Siunčiate į kitą darbą? Įklijuokite skelbimą ir paprašykite pritaikyti, bet nieko nepridėti.
+    tip: Patogiau taisyti pokalbyje? Parašykite DI, ką ištrinti, pavyzdžiui, „Ištrink eilutę apie komandą“. Tada nukopijuokite naują atsakymą. Siunčiate kitam darbdaviui? Įklijuokite skelbimą ir paprašykite pritaikyti, bet nieko nepridėti.
   - title: Nukopijuokite ir užbaikite
     kind: do
     only: [windows, mac, chromebook]
@@ -120,7 +120,7 @@ steps:
     image:
       src: media/shared/chatgpt/copy.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
-    tip: Patogiau taisyti pokalbyje? Parašykite DI, ką ištrinti, pavyzdžiui, „Ištrink eilutę apie komandą“. Tada nukopijuokite naują atsakymą. Siunčiate į kitą darbą? Įklijuokite skelbimą ir paprašykite pritaikyti, bet nieko nepridėti.
+    tip: Patogiau taisyti pokalbyje? Parašykite DI, ką ištrinti, pavyzdžiui, „Ištrink eilutę apie komandą“. Tada nukopijuokite naują atsakymą. Siunčiate kitam darbdaviui? Įklijuokite skelbimą ir paprašykite pritaikyti, bet nieko nepridėti.
 ---
 Ką dirbote, žinote jūs. DI iš jūsų užrašų padaro tvarkingą tekstą.
 

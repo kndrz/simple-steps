@@ -12,14 +12,14 @@ check:
       - text: Dėklas sugadintas gamykloje.
         why: Taip būna retai. Dažniausiai dėklas tiesiog skirtas kitam modeliui.
       - text: Telefonas per senas šiam dėklui.
-        why: Amžius nesvarbu. Svarbu, kad dėklas būtų skirtas jūsų modeliui.
+        why: Telefono amžius nesvarbus. Svarbu, kad dėklas būtų skirtas jūsų modeliui.
   - question: „iPhone“ nustatymuose parašyta „iPhone 13 Pro“. Kokio dėklo prašote parduotuvėje?
     answers:
       - text: „iPhone 13“ dėklo – „Pro“ nesvarbu.
-        why: Svarbu. „iPhone 13 Pro“ gale yra trys kameros, o „iPhone 13“ – dvi, todėl angos skiriasi.
+        why: Svarbu. „iPhone 13 Pro“ nugarėlėje yra trys kameros, o „iPhone 13“ – dvi, todėl angos skiriasi.
       - text: „iPhone 13 Pro“ dėklo.
         right: true
-        why: Visas pavadinimas, su „Pro“, – tada dėklas tiks.
+        why: Sakykite visą pavadinimą, su „Pro“, – tada dėklas tiks.
       - text: Bet kurio „iPhone“ dėklo.
         why: „iPhone“ modelių daug, o jų dydžiai ir kameros skiriasi.
   - question: Jūsų telefonas – „Galaxy A16“. Internete ieškote kroviklio. Ką rašote paieškoje?
@@ -28,6 +28,6 @@ check:
         why: Rasite tūkstančius kroviklių ir nežinosite, kuris tinka.
       - text: „Galaxy A16 kroviklis“
         right: true
-        why: Su modeliu paieška parodys kroviklius, kurie tinka būtent jūsų telefonui.
+        why: Parašius modelį, paieška parodys kroviklius, kurie tinka būtent jūsų telefonui.
       - text: „pigus kroviklis“
         why: Pigus nebūtinai tiks. Pridėkite modelio pavadinimą.

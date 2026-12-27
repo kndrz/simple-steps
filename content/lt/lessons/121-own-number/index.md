@@ -23,7 +23,7 @@ order: 363
 group: device
 reviewed: 2026-12-26
 title: Sužinokite savo telefono numerį
-summary: Forma klausia telefono numerio, o jo neatsimenate? Jis įrašytas telefono nustatymuose – rasite per pusę minutės.
+summary: Formoje reikia įrašyti telefono numerį, o jo neatsimenate? Jis įrašytas telefono nustatymuose – rasite per pusę minutės.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -34,9 +34,9 @@ short:
   - Atidarykite programėlę **Nustatymai**.
   - '„Android“: sąrašo apačioje paspauskite **Apie telefoną**. Numeris – viršuje.'
   - '„iPhone“: paspauskite **Programos**, tada **Telefonas**. Numeris – viršuje.'
-  - Numerio nėra? Paskambinkite artimam žmogui – jo telefone matysis jūsų numeris.
+  - Numerio nėra? Paskambinkite artimam žmogui – jo telefone bus matyti jūsų numeris.
 steps:
-  - title: Forma klausia jūsų numerio
+  - title: Formoje prašoma numerio
     kind: read
     text: |
       Registruojatės pas gydytoją. Formoje – eilutė telefono numeriui, o savo numerio atmintinai nežinote.
@@ -71,7 +71,7 @@ steps:
       alt: 'Trys telefonai. 1 – nustatymuose apibrėžta eilutė su keturių kvadratėlių ženklu. 2 – programų sąraše apibrėžta eilutė su žaliu ragelio ženklu. 3 – viršuje apibrėžta eilutė su numeriu dešinėje.'
       marked: [Programos, Telefonas]
       unmarked: {Nustatymai: earlier}
-    tip: '**Programos** nėra? Senesniame „iPhone“ **Telefonas** yra pačiame nustatymų sąraše.'
+    tip: 'Eilutės **Programos** nėra? Senesniame „iPhone“ eilutė **Telefonas** yra pačiame nustatymų sąraše.'
   - title: Užsirašykite jį
     kind: do
     away: none
@@ -81,4 +81,4 @@ steps:
       alt: 'Užrašų knygutė ir rašiklis. 1 – apibrėžta eilutė su ragelio ženklu ir numeriu.'
     tip: Norite įsiminti? Sakykite numerį garsiai po du ar tris skaitmenis – taip lengviau.
 ---
-Numerio nėra, eilutė tuščia? Kai kurios SIM kortelės jo nesaugo. Paskambinkite artimam žmogui – jo telefone matysis jūsų numeris. Numeris būna ir ant SIM kortelės pakuotės. Numeris – ne paslaptis, jį galite duoti gydytojui ar parduotuvei. Žinute gautų kodų niekam nesakykite.
+Numerio nėra, eilutė tuščia? Kai kurios SIM kortelės jo nesaugo. Paskambinkite artimam žmogui – jo telefone bus matyti jūsų numeris. Numeris būna ir ant SIM kortelės pakuotės. Numeris – ne paslaptis, jį galite duoti gydytojui ar parduotuvei. Žinute gautų kodų niekam nesakykite.

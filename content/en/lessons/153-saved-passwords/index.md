@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/passwords/pw-*.svg).
 id: 153-saved-passwords
 status: published
-translatedFrom: {lang: lt, source: "dcdea9adc8f3", practice: "821436bbaec3"}
+translatedFrom: {lang: lt, source: "7c4ce8d8e9a6", practice: "a807fd5140a9"}
 order: 393
 group: device
 reviewed: 2026-12-26

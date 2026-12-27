@@ -58,7 +58,7 @@ steps:
         why: „Samsung“ turi dešimtis modelių, o jų dėklai skiriasi.
         good: false
       - text: Dideliam, su trimis kameromis
-        why: Tokių telefonų daug, o dėklas turi tikti iki milimetro.
+        why: Tokių telefonų daug, o dėklas turi tikti milimetro tikslumu.
         good: false
       - text: „Galaxy A16“ – modelis iš nustatymų
         why: Tinka. Pagal tikslų modelį pardavėjas ras tinkamą dėklą ir kroviklį.
@@ -86,18 +86,18 @@ steps:
       alt: 'Trys „iPhone“ ekranai. 1 – nustatymuose apibrėžta eilutė su pilku krumpliaračiu. 2 – kitame apibrėžta pirmoji eilutė su raide „i“. 3 – trečiame apibrėžta trečioji eilutė su pavadinimu dešinėje.'
       marked: [Bendrieji, Apie]
       unmarked: {Nustatymai: earlier}
-    tip: Nerandate? „Nustatymuose“ paspauskite paiešką (ekrano apačioje, senesniame „iPhone“ – viršuje) ir parašykite „modelio“. Paspauskite eilutę, kuri atsiras.
+    tip: Nerandate? Nustatymuose paspauskite paiešką (ekrano apačioje, senesniame „iPhone“ – viršuje) ir parašykite „modelio“. Paspauskite eilutę, kuri atsiras.
   - title: Padarykite ekrano kopiją
     kind: do
     only: [android]
     away: true
     sensitive: true
-    text: Kol matote modelį, vienu metu paspauskite garsumo mažinimo (1) ir maitinimo (2) mygtukus. Kopija išsisaugos nuotraukose – parduotuvėje tereikės ją parodyti.
+    text: Kol matote modelį, vienu metu paspauskite garsumo mažinimo (1) ir maitinimo (2) mygtukus. Kopija bus išsaugota tarp nuotraukų – parduotuvėje tereikės ją parodyti.
     image:
       src: media/shared/phonemodel/shot-android.svg
       alt: '„Android“ telefonas iš priekio, ekrane – telefono informacija. Dešiniajame krašte apibrėžti du mygtukai: 1 – ilgo garsumo mygtuko apatinis galas, 2 – po juo trumpas maitinimo mygtukas.'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Nieko neįvyko? Palaikykite maitinimo mygtuką kelias sekundes ir paspauskite **Ekrano kopija**.
+    tip: Nieko neįvyko? Palaikykite nuspaudę maitinimo mygtuką kelias sekundes ir paspauskite **Ekrano kopija**.
   - title: Padarykite ekrano kopiją
     kind: do
     only: [iphone]
@@ -123,4 +123,4 @@ steps:
 ---
 Modelis – ne paslaptis: jį galite drąsiai sakyti pardavėjui ar meistrui. Sakykite visą pavadinimą, su „Pro“, „Plus“ ar „Ultra“, jei jie parašyti: kitam modeliui skirtas dėklas netiks.
 
-Ekrano kopijoje gali matytis ir telefono numeris, serijos numeris bei IMEI. Rodykite ją pardavėjui, bet nesiųskite nepažįstamiems ir nekelkite į internetą.
+Ekrano kopijoje gali būti matomas ir telefono numeris, serijos numeris bei IMEI. Rodykite ją pardavėjui, bet nesiųskite nepažįstamiems ir nekelkite į internetą.

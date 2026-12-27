@@ -10,7 +10,7 @@ check:
         why: Apžvalga pasakys, ar verta pirkti, bet ne kaip išvalyti filtrą.
       - text: kaip išvalyti indaplovės filtrą Bosch
         right: true
-        why: Darbas ir modelis – rasite vaizdo įrašų būtent apie jūsų indaplovę.
+        why: Darbas ir modelis – rasite vaizdo įrašų būtent apie savo indaplovę.
       - text: kaip išvalyti filtrą namuose
         why: Kokį filtrą? Rasite visko – nuo dulkių siurblio iki akvariumo.
   - question: Vaizdo įrašas jau rodo kitą dalį, o jūs dar atsukinėjate varžtą. Ką darote?
@@ -30,4 +30,4 @@ check:
         why: Nebūtina. Grįžkite 10 sekundžių ir pažiūrėkite dar kartą.
       - text: Grįžti 10 sekundžių ir pažiūrėti dar kartą.
         right: true
-        why: Telefone du kartus paspauskite kairę vaizdo pusę, kompiuteryje – J.
+        why: Telefone du kartus paspauskite kairę vaizdo pusę, kompiuteryje paspauskite J.

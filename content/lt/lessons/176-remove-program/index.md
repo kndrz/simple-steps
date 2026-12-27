@@ -95,10 +95,10 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Programa, kurios nereikia, atidaryta? Pirma ją uždarykite. Doke spustelėkite dviejų spalvų veidą (1). Atsidariusio lango kairėje spustelėkite programas (**Applications**) (2).
+    text: Programa, kurios nereikia, atidaryta? Pirma ją uždarykite. Apatinėje juostoje spustelėkite dviejų spalvų veidą (1). Atsidariusio lango kairėje spustelėkite programas (**Applications**) (2).
     image:
       src: media/shared/programs/list-mac.svg
-      alt: 'Kompiuterio ekranas. 1 – doko kairėje apibrėžtas dviejų spalvų veidas. 2 – atsidariusio lango kairėje apibrėžta eilutė su keturiais kvadratėliais.'
+      alt: 'Kompiuterio ekranas. 1 – apatinės juostos kairėje apibrėžtas dviejų spalvų veidas. 2 – atsidariusio lango kairėje apibrėžta eilutė su keturiais kvadratėliais.'
       marked: [Applications]
     tip: Kad programa tikrai užsidarytų, spustelėkite jos langą. Laikydami nuspaustą Cmd, paspauskite Q.
   - title: Perkelkite programą į šiukšlinę
@@ -116,10 +116,10 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Vieta atsilaisvins tik dabar. Doko gale spustelėkite šiukšlinę (1). Ar joje nėra nieko reikalingo? Ištuštinę nebegrąžinsite. Spustelėkite ištuštinti (**Empty**) (2) ir patvirtinkite (**Empty Trash**) (3).
+    text: Vieta atsilaisvins tik dabar. Apatinės juostos gale spustelėkite šiukšlinę (1). Ar joje nėra nieko reikalingo? Ištuštinę nebegrąžinsite. Spustelėkite ištuštinti (**Empty**) (2) ir patvirtinkite (**Empty Trash**) (3).
     image:
       src: media/shared/programs/empty-mac.svg
-      alt: 'Šiukšlinės langas. 1 – doko gale apibrėžta šiukšlinė. 2 – lango viršuje dešinėje apibrėžtas mygtukas. 3 – mažame lange apibrėžtas raudonas mygtukas.'
+      alt: 'Šiukšlinės langas. 1 – apatinės juostos gale apibrėžta šiukšlinė. 2 – lango viršuje dešinėje apibrėžtas mygtukas. 3 – mažame lange apibrėžtas raudonas mygtukas.'
       marked: [Empty, Empty Trash]
     tip: Yra kas nors reikalingo? Pirma tai grąžinkite, kaip parodyta 105 pamokoje.
   - title: Atidarykite programų sąrašą

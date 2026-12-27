@@ -7,7 +7,7 @@ check:
         why: Ne. „Chromebook“ šiukšliadėžę ištuština pats, po 30 dienų.
       - text: Ne, jo ten jau nebėra.
         right: true
-        why: Po 30 dienų „Chromebook“ ištrina failą visam laikui. Grąžinkite neatidėlioję.
+        why: Po 30 dienų „Chromebook“ ištrina failą visam laikui. Grąžinkite neatidėliodami.
       - text: Taip, jei jo per tą laiką neatidarinėjau.
         why: Ne. Svarbu tik laikas – po 30 dienų failas ištrinamas.
   - question: Šiukšlinė atrodo pilna. Ar ją reikia ištuštinti?

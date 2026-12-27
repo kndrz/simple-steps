@@ -142,7 +142,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Doke spustelėkite dviejų spalvų veidą, tada atsisiuntimus (**Downloads**) (1). Dešiniuoju pelės mygtuku spustelėkite didelį failą, kurį atpažįstate ir kurio nebereikia (2). Perkelkite jį į šiukšlinę (**Move to Trash**) (3).
+    text: Apatinėje juostoje spustelėkite dviejų spalvų veidą, tada atsisiuntimus (**Downloads**) (1). Dešiniuoju pelės mygtuku spustelėkite didelį failą, kurį atpažįstate ir kurio nebereikia (2). Perkelkite jį į šiukšlinę (**Move to Trash**) (3).
     image:
       src: media/shared/space/downloads-mac.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta eilutė su rodykle žemyn. 2 – apibrėžtas failas su kino juosta ir ilgiausiu brūkšniu. 3 – atsidariusiame meniu apibrėžta eilutė su šiukšliadėžės ženklu.'
@@ -152,10 +152,10 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Vieta atsilaisvins tik dabar. Doko gale spustelėkite šiukšlinę (1). Ar joje nėra nieko reikalingo? Ištuštinę failų nebegrąžinsite. Spustelėkite ištuštinimo mygtuką (**Empty**) (2) ir patvirtinkite (**Empty Trash**) (3).
+    text: Vieta atsilaisvins tik dabar. Apatinės juostos gale spustelėkite šiukšlinę (1). Ar joje nėra nieko reikalingo? Ištuštinę failų nebegrąžinsite. Spustelėkite ištuštinimo mygtuką (**Empty**) (2) ir patvirtinkite (**Empty Trash**) (3).
     image:
       src: media/shared/space/bin-mac.svg
-      alt: 'Šiukšlinės langas. 1 – doko gale apibrėžta šiukšlinė. 2 – lango viršuje dešinėje apibrėžtas mygtukas. 3 – mažame lange apibrėžtas raudonas mygtukas.'
+      alt: 'Šiukšlinės langas. 1 – apatinės juostos gale apibrėžta šiukšlinė. 2 – lango viršuje dešinėje apibrėžtas mygtukas. 3 – mažame lange apibrėžtas raudonas mygtukas.'
       marked: [Empty, Empty Trash]
     tip: Radote reikalingą failą? Pirma jį [grąžinkite](lesson:105-restore-deleted-file).
   - title: Atidarykite nustatymus

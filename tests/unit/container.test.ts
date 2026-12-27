@@ -138,6 +138,17 @@ describe('dev/CI image', () => {
     expect(runs).toContain('scripts/in-container.sh npm audit --audit-level=high');
   });
 
+  // 2026-12-27: a run by hand on main took the waiting place of the newest merge's push run, went green and
+  // published nothing (the deploy job asked for a push). Every event that can run on main must deploy.
+  it('every run on main that the gate can take deploys after it', () => {
+    const ci = parse(read('.github/workflows/ci.yml'));
+    const events = Object.keys(ci.on).filter((e) => e !== 'pull_request');
+    expect(events).toEqual(['push', 'workflow_dispatch']);
+    expect(ci.jobs.deploy.needs).toBe('gate');
+    for (const event of events) expect(ci.jobs.deploy.if, event).toContain(`github.event_name == '${event}'`);
+    expect(ci.jobs.deploy.if).toContain("github.ref == 'refs/heads/main'");
+  });
+
   it('every dependency has an exact version, and no package runs an install script', () => {
     const versions = Object.entries<string>({ ...pkg.dependencies, ...pkg.devDependencies });
     expect(versions.filter(([, version]) => !/^\d/.test(version))).toEqual([]);

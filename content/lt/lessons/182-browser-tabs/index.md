@@ -16,7 +16,7 @@ order: 455
 group: internet
 reviewed: 2026-12-26
 title: Atidarykite kelis puslapius skirtukuose
-summary: Norite pažiūrėti kitą puslapį, bet neprarasti šio? Atidarykite naują skirtuką – šis lauks greta.
+summary: Norite pažiūrėti kitą puslapį, bet neprarasti šio? Atidarykite naują skirtuką – šis puslapis lauks greta.
 minutes: 2
 recipe: how-to
 level: start
@@ -24,8 +24,8 @@ teaches: [browser-tabs]
 skills: {browser-tabs: Naudotis naršyklės skirtukais}
 platforms: [windows, mac, chromebook]
 short:
-  - Pliusas šalia skirtukų lango viršuje atidaro naują skirtuką.
-  - Spustelėkite skirtuką, ir būsite tame puslapyje.
+  - Pliusas lango viršuje, šalia skirtukų, atidaro naują skirtuką.
+  - Spustelėkite skirtuką, ir matysite jo puslapį.
   - Kryželis ant skirtuko uždaro tik jį.
   - Greičiau – laikydami nuspaustą Ctrl („Mac“ – Command), paspauskite T, ir atsiras naujas skirtukas. W jį uždarys.
 steps:
@@ -36,7 +36,7 @@ steps:
 
       Norite pažiūrėti orus, bet neprarasti šios pamokos.
     compare:
-      - text: Parašyti orų adresą šiame skirtuke
+      - text: Parašyti orų svetainės adresą šiame skirtuke
         why: Pamoka dings, ir reikės ją vėl susirasti.
         good: false
       - text: Atidaryti naują skirtuką
@@ -48,7 +48,7 @@ steps:
   - title: Atidarykite naują skirtuką ir grįžkite
     kind: do
     away: true
-    text: Spustelėkite pliusą (1) – atsiras naujas skirtukas. Viršuje parašykite orai ir paspauskite Enter. Tada spustelėkite šios pamokos skirtuką (2) – grįšite čia.
+    text: Spustelėkite pliusą (1) – atsiras naujas skirtukas. Viršuje parašykite „orai“ ir paspauskite Enter. Tada spustelėkite šios pamokos skirtuką (2) – grįšite čia.
     image:
       src: media/shared/browser/tabs-new.svg
       alt: 'Naršyklės langas su dviem skirtukais. 1 – dešinėje nuo antrojo, naujo skirtuko apibrėžtas pliusas. 2 – apibrėžtas pirmasis skirtukas, su laipteliais.'
@@ -60,6 +60,6 @@ steps:
     image:
       src: media/shared/browser/reopen-close.svg
       alt: 'Naršyklės langas su dviem skirtukais. 1 – antrojo skirtuko, su gaubliu, dešinėje apibrėžtas kryželis.'
-    tip: Kryželio nematote? Užveskite rodyklę ant skirtuko – jis atsiras („Safari“ – skirtuko kairėje). Greičiau – laikydami nuspaustą Ctrl („Mac“ – Command), paspauskite W.
+    tip: Kryželio nematote? Užveskite pelės žymeklį ant skirtuko – kryželis atsiras („Safari“ – skirtuko kairėje). Greičiau – laikydami nuspaustą Ctrl („Mac“ – Command), paspauskite W.
 ---
 Uždarėte ne tą skirtuką? [Grąžinkite jį](lesson:103-reopen-tab).

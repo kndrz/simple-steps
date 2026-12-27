@@ -31,7 +31,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "„Android“ žodžiai („Visos paslaugos“, „„Google“ kontaktų sinchronizavimas“, „Peržiūrėti nustatymus“, jungiklio pavadinimas) ir „iPhone“ („Rodyti viską“, „Adresatai“) – iš oficialių „Google“ ir „Apple“ pagalbos puslapių lietuviškai (2026-12-26); tikrame telefone niekas nepatikrino"
 title: Išsaugokite adresatus paskyroje
-summary: Telefonas dingo ar keičiate jį nauju, o visi numeriai lieka. Adresatai saugomi jūsų „Google“ ar „Apple“ paskyroje.
+summary: Pametėte telefoną ar perkate naują? Numeriai neišnyks, jei adresatai saugomi jūsų „Google“ ar „Apple“ paskyroje.
 minutes: 4
 recipe: how-to
 level: confident

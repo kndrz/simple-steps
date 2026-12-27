@@ -9,7 +9,7 @@
 # Pictures: drawings without words (media/shared/email/undo-*.svg).
 id: 168-undo-send
 status: published
-translatedFrom: {lang: lt, source: "d4fe07c1e7e8", practice: "94d3f1761469"}
+translatedFrom: {lang: lt, source: "2331b422d19c", practice: "b894b59883c0"}
 order: 408
 group: device
 reviewed: 2026-12-26

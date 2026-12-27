@@ -32,7 +32,7 @@ status: published
 order: 426
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "135f3e46dc51", practice: "66aa8eb16cc5"}
+translatedFrom: {lang: lt, source: "cbdaff79b75e", practice: "c1c53a215b28"}
 unverified: "Where the video mode sits differs between Android makers, and nobody has seen the iPhone's Video mode, the red button or its square while recording on a real phone in this language"
 title: Record a short video and send it
 summary: A strange noise from the washing machine or the car? Record it on your phone and send it to the repair person, who can hear it for themselves.

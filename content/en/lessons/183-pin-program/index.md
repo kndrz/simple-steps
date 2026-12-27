@@ -22,7 +22,7 @@
 # A fork: the screen words as your language's Windows and Chromebook show them, and the word to search for.
 id: 183-pin-program
 status: published
-translatedFrom: {lang: lt, source: "36937c387b25", practice: "733b16b1f128"}
+translatedFrom: {lang: lt, source: "c047c1d6a603", practice: "697158794dbe"}
 order: 458
 group: device
 reviewed: 2026-12-26

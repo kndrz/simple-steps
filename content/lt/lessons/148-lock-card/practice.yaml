@@ -18,7 +18,7 @@ check:
         right: true
         why: Kortelė vėl veikia.
       - text: Skambinu į banką, kad ją atrakintų.
-        why: Skambinti nereikia. Atrakinsite pats programėlėje.
+        why: Skambinti nereikia. Atrakinsite patys programėlėje.
   - question: Piniginę iš rankinės pavogė. Ką darote su kortele?
     answers:
       - text: Užrakinu ir laukiu, gal grąžins.

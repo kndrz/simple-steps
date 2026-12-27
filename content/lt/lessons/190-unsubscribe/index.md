@@ -16,7 +16,7 @@ group: internet
 reviewed: 2026-12-26
 unverified: "„Gmail“ programėlės telefone mygtuko „Atšaukti prenumeratą“ šalia siuntėjo vardo lietuviškai niekas nematė"
 title: Per daug parduotuvių laiškų? Atsisakykite jų
-summary: Reklamos laiškai užkemša pašto dėžutę, ir tikri laiškai pasimeta. Vienu mygtuku jų daugiau nebegausite.
+summary: Reklaminiai laiškai užkemša pašto dėžutę, ir tikri laiškai pasimeta. Paspauskite vieną mygtuką – ir reklamos nebegausite.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -25,17 +25,17 @@ skills: {unsubscribe-email: Atsisakyti reklaminių laiškų}
 uses: [email-address]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Atidarykite parduotuvės ar naujienlaiškio laišką „Gmail“ programoje.
-  - Šalia siuntėjo vardo paspauskite **Atšaukti prenumeratą**, tada dar kartą lange.
+  - „Gmail“ pašte atidarykite parduotuvės laišką ar naujienlaiškį.
+  - Šalia siuntėjo vardo paspauskite **Atšaukti prenumeratą**, tada dar kartą – atsidariusiame lange.
   - Laiškai gali ateiti dar kelias dienas.
-  - Tik pažįstamiems siuntėjams. Nepažįstamo laiško nuorodų nespauskite.
+  - Taip atsisakykite tik pažįstamų siuntėjų laiškų. Nepažįstamo siuntėjo laiške nuorodų nespauskite.
 steps:
   - title: Kas antrą dieną nauja akcija
     kind: read
     text: |
       Kartą pirkote internetu. Dabar ta parduotuvė rašo beveik kasdien. Tarp jos laiškų pasimeta sąskaita iš įstaigos.
     compare:
-      - text: Kiekvieną laišką trinti po vieną
+      - text: Trinti laiškus po vieną
         why: Rytoj ateis naujas. Darbas be galo.
         good: false
       - text: Vieną kartą atsisakyti tos parduotuvės laiškų
@@ -61,4 +61,4 @@ steps:
       alt: 'Pašto langas su atidarytu laišku. 1 – šalia siuntėjo vardo apibrėžtas mėlynas pabrauktas žodis. 2 – lange virš laiško apibrėžtas mėlynas mygtukas dešinėje.'
       marked: [Atšaukti prenumeratą]
 ---
-Atsisakius laiškai gali ateiti dar kelias dienas – siuntėjui reikia laiko. Jei vis tiek ateina, „Gmail“ juos padės į šlamštą. Mygtukas tinka tik siuntėjams, kuriuos pažįstate: parduotuvei, kurioje pirkote, ar naujienlaiškiui, kurį kažkada užsisakėte. Nepažįstamo siuntėjo laiške nieko nespauskite, net „atsisakyti“: sukčiai taip sužino, kad adresas tikras (4 pamoka). Lange parašyta „Eiti į svetainę“? Tada atsisakykite parduotuvės puslapyje; slaptažodžio ar kortelės tam nereikia. Kompiuteryje kairėje po „Daugiau“ gali būti eilutė „Tvarkyti prenumeratas“ – ten matyti visi siuntėjai vienoje vietoje.
+Atsisakius laiškų, jie gali ateiti dar kelias dienas – siuntėjui reikia laiko. Jei vis tiek ateina, „Gmail“ juos perkels į aplanką „Šlamštas“. Mygtukas tinka tik siuntėjams, kuriuos pažįstate: parduotuvei, kurioje pirkote, ar naujienlaiškiui, kurį kažkada užsisakėte. Nepažįstamo siuntėjo laiške nieko nespauskite, net „atsisakyti“: sukčiai taip sužino, kad adresas tikras (4 pamoka). Lange parašyta „Eiti į svetainę“? Tada laiškų atsisakykite parduotuvės puslapyje; slaptažodžio ar kortelės tam nereikia. Kompiuteryje kairėje po „Daugiau“ gali būti eilutė „Tvarkyti prenumeratas“ – ten matyti visi siuntėjai vienoje vietoje.

@@ -35,9 +35,9 @@ skills: {pin-program: Prisegti programą prie apatinės juostos}
 uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – atidarykite programą. Apatinėje juostoje dešiniuoju mygtuku spustelėkite jos piktogramą ir pasirinkite **Prisegti prie užduočių juostos**.
+  - „Windows“ – atidarykite programą. Apatinėje juostoje dešiniuoju pelės mygtuku spustelėkite jos piktogramą ir pasirinkite **Prisegti prie užduočių juostos**.
   - „Mac“ – atidarykite programą. Laikydami nuspaustą Control, spustelėkite jos piktogramą apatinėje juostoje ir pasirinkite Parinktys (**Options**) › Palikti juostoje (**Keep in Dock**).
-  - „Chromebook“ – paspauskite klavišą kairėje, virš Shift, ir parašykite programos pavadinimą. Dešiniuoju mygtuku spustelėkite jos piktogramą ir pasirinkite **Prisegti prie lentynos**.
+  - „Chromebook“ – paspauskite klavišą kairėje, virš Shift, ir parašykite programos pavadinimą. Dešiniuoju pelės mygtuku spustelėkite jos piktogramą ir pasirinkite **Prisegti prie lentynos**.
   - Piktograma liks juostoje ir uždarius programą. Spustelėsite ją – programa atsidarys.
 steps:
   - title: Kaip programą rasti greičiausiai?
@@ -57,17 +57,17 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Paspauskite „Windows“ klavišą, parašykite skaičiuotuvas ir paspauskite Enter. Apatinėje juostoje dešiniuoju mygtuku spustelėkite skaičiuotuvo piktogramą (1). Pasirinkite **Prisegti prie užduočių juostos** (2).
+    text: Paspauskite „Windows“ klavišą, parašykite „skaičiuotuvas“ ir paspauskite Enter. Apatinėje juostoje dešiniuoju pelės mygtuku spustelėkite skaičiuotuvo piktogramą (1). Pasirinkite **Prisegti prie užduočių juostos** (2).
     image:
       src: media/shared/window/pin-windows.svg
       alt: 'Ekranas su atidarytu skaičiuotuvu ir meniu. 1 – apatinėje juostoje apibrėžta skaičiuotuvo piktograma. 2 – meniu apibrėžta vidurinė eilutė su smeigtuko ženklu.'
       marked: [Prisegti prie užduočių juostos]
-    tip: Jutikliniu pultu dešinysis mygtukas – paspaudimas dviem pirštais. Meniu yra **Atsegti nuo užduočių juostos**? Programa jau prisegta.
+    tip: Neturite pelės? Jutiklinį pultą spustelėkite dviem pirštais. Meniu yra **Atsegti nuo užduočių juostos**? Programa jau prisegta.
   - title: Prisekite skaičiuotuvą
     kind: do
     only: [mac]
     away: true
-    text: Laikydami nuspaustą Command, paspauskite tarpą, parašykite calculator ir paspauskite Enter. Laikydami nuspaustą Control, spustelėkite skaičiuotuvo piktogramą apatinėje juostoje (1). Pasirinkite Parinktys (**Options**) (2) › Palikti juostoje (**Keep in Dock**) (3).
+    text: Laikydami nuspaustą Command, paspauskite tarpą, parašykite „calculator“ ir paspauskite Enter. Laikydami nuspaustą Control, spustelėkite skaičiuotuvo piktogramą apatinėje juostoje (1). Pasirinkite Parinktys (**Options**) (2) › Palikti juostoje (**Keep in Dock**) (3).
     image:
       src: media/shared/window/pin-mac.svg
       alt: 'Ekranas su skaičiuotuvu ir du meniu. 1 – juostoje apibrėžta skaičiuotuvo piktograma. 2 – meniu apibrėžta antroji eilutė su rodykle. 3 – šalia atsidariusiame meniu apibrėžta pirmoji eilutė.'
@@ -77,12 +77,12 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Paspauskite klavišą kairėje, virš Shift, ir parašykite skaičiuotuvas. Dešiniuoju mygtuku spustelėkite skaičiuotuvo piktogramą (1) ir pasirinkite **Prisegti prie lentynos** (2).
+    text: Paspauskite klavišą kairėje, virš Shift, ir parašykite „skaičiuotuvas“. Dešiniuoju pelės mygtuku spustelėkite skaičiuotuvo piktogramą (1) ir pasirinkite **Prisegti prie lentynos** (2).
     image:
       src: media/shared/window/pin-chromebook.svg
-      alt: 'Ekranas su paieškos langeliu ir meniu. 1 – paieškos rezultatuose apibrėžta pirmoji eilutė su skaičiuotuvo piktograma. 2 – meniu apibrėžta antroji eilutė su smeigtuko ženklu.'
+      alt: 'Ekranas su paieškos laukeliu ir meniu. 1 – paieškos rezultatuose apibrėžta pirmoji eilutė su skaičiuotuvo piktograma. 2 – meniu apibrėžta antroji eilutė su smeigtuko ženklu.'
       marked: [Prisegti prie lentynos]
-    tip: Jutikliniu pultu dešinysis mygtukas – paspaudimas dviem pirštais. Skaičiuotuvo paieška neranda? Parašykite calculator. Tokio pasirinkimo nėra? Ištrinkite, ką parašėte, ir dešiniuoju mygtuku spustelėkite skaičiuotuvą tarp visų programų.
+    tip: Neturite pelės? Jutiklinį pultą spustelėkite dviem pirštais. Skaičiuotuvo paieška neranda? Parašykite „calculator“. Tokio pasirinkimo nėra? Ištrinkite, ką parašėte, ir dešiniuoju pelės mygtuku spustelėkite skaičiuotuvą tarp visų programų.
   - title: Patikrinkite
     kind: do
     only: [windows, chromebook]
@@ -91,7 +91,7 @@ steps:
     image:
       src: media/shared/window/pin-check.svg
       alt: 'Ekranas be langų. 1 – apatinėje juostoje apibrėžta skaičiuotuvo piktograma.'
-    tip: Nebereikia? Dešiniuoju mygtuku spustelėkite piktogramą ir pasirinkite **Atsegti nuo užduočių juostos** („Chromebook“ – **Atsegti**).
+    tip: Piktogramos nebereikia? Dešiniuoju pelės mygtuku spustelėkite ją ir pasirinkite **Atsegti nuo užduočių juostos** („Chromebook“ – **Atsegti**).
   - title: Patikrinkite
     kind: do
     only: [mac]
@@ -100,6 +100,6 @@ steps:
     image:
       src: media/shared/window/pin-check-mac.svg
       alt: 'Ekranas be langų. 1 – apatinėje juostoje apibrėžta skaičiuotuvo piktograma.'
-    tip: Raudonas taškas uždaro tik langą, programa lieka veikti. Nebereikia? Nutempkite piktogramą iš juostos aukštyn, kol pasirodys užrašas Pašalinti (**Remove**), ir paleiskite.
+    tip: Raudonas taškas uždaro tik langą, programa lieka veikti. Piktogramos nebereikia? Nutempkite ją iš juostos aukštyn, kol pasirodys užrašas Pašalinti (**Remove**), ir paleiskite.
 ---
 Programa atidaryta, bet jos langas dingo? [Susigrąžinkite jį](lesson:180-hide-window).

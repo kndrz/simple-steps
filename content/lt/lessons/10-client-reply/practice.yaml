@@ -10,7 +10,7 @@ check:
       - text: Siunčiu, nes skamba mandagiai.
         why: Mandagu, bet netiesa. Klientas rytoj lauks ir jūsų, ir pinigų.
       - text: Pakeičiu „rytoj“ į ketvirtadienį.
-        why: Lieka pažadas grąžinti pinigus. Ištrinkite ir jį, įrašykite ketvirtadienį.
+        why: Lieka pažadas grąžinti pinigus. Ištrinkite ir jį.
   - question: Įklijavote tik kliento žinutę ir parašėte „atsakyk“. Kas gali nutikti?
     answers:
       - text: DI pats sugalvos, ką pažadėti.

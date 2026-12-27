@@ -19,7 +19,7 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [offline-map]
-skills: {offline-map: Atsisiųsti žemėlapį naudoti be interneto}
+skills: {offline-map: 'Atsisiųsti žemėlapį, kad veiktų be interneto'}
 platforms: [android, iphone]
 short:
   - Namie, prisijungę prie „Wi-Fi“, atidarykite „Google“ žemėlapius.

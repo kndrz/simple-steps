@@ -4,7 +4,7 @@ status: published
 order: 363
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "df6aab00e981", practice: "30860b805e61"}
+translatedFrom: {lang: lt, source: "b8a218c128d2", practice: "995dfd9c1d75"}
 title: Find your own phone number
 summary: A form asks for your phone number and you can't remember it? It's in the phone's settings. You'll find it in half a minute.
 minutes: 2
