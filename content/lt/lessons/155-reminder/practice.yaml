@@ -9,7 +9,7 @@ check:
         right: true
         why: Telefonas kasdien primins žodžiais, ką padaryti.
       - text: Prašau kaimyno kasdien paskambinti.
-        why: Galima, bet telefonas primins pats, ir kaimyno vargint nereikės.
+        why: Galima, bet telefonas primins pats, ir kaimyno varginti nereikės.
   - question: Telefonas nutildytas, o vaistus būtina išgerti laiku. Ką nustatote?
     answers:
       - text: Žadintuvą.

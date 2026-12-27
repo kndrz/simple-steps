@@ -24,7 +24,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Pažįstamos parduotuvės laiškas? Viršuje prie siuntėjo paspauskite „Atšaukti prenumeratą“.
   - Nepažįstamas siuntėjas? Nieko laiške nespauskite – pažymėkite jį kaip šlamštą.
-  - Visas prenumeratas rasite vienoje vietoje, „Tvarkyti prenumeratas“, ir atsisakysite iš eilės.
+  - Visas prenumeratas rasite vienoje vietoje, „Tvarkyti prenumeratas“, ir jų atsisakysite iš eilės.
 
 steps:
   - title: Atsisakykite parduotuvės laiškų
@@ -36,7 +36,7 @@ steps:
     image:
       src: media/shared/mail/unsub-link.svg
       alt: 'Du telefonai su laišku. 1 – šalia siuntėjo vardo apibrėžta nuoroda. 2 – atsidariusiame langelyje apibrėžtas mygtukas.'
-    tip: Kitose programose – „Atsisakyti prenumeratos“, dažnai laiško apačioje. Svetainė prašo slaptažodžio ar kortelės? Uždarykite – jų nereikia.
+    tip: Kitose programose ieškokite „Atsisakyti prenumeratos“ – dažnai laiško apačioje. Svetainėje prašoma slaptažodžio ar kortelės duomenų? Uždarykite ją – jų nereikia.
   - title: Atsisakykite parduotuvės laiškų
     kind: do
     only: [windows, mac, chromebook]
@@ -46,26 +46,26 @@ steps:
     image:
       src: media/shared/mail/unsub-link-computer.svg
       alt: 'Kompiuterio ekranas su laišku. 1 – šalia siuntėjo vardo apibrėžta nuoroda. 2 – langelyje dešinėje apibrėžtas mygtukas.'
-    tip: Kitose programose – „Atsisakyti prenumeratos“, dažnai laiško apačioje. Svetainė prašo slaptažodžio ar kortelės? Uždarykite – jų nereikia.
+    tip: Kitose programose ieškokite „Atsisakyti prenumeratos“ – dažnai laiško apačioje. Svetainėje prašoma slaptažodžio ar kortelės duomenų? Uždarykite ją – jų nereikia.
   - title: Nepažįstamas siuntėjas – į šlamštą
     kind: do
     only: [android, iphone]
     away: true
     sensitive: true
-    text: Laiškas iš nežinomo siuntėjo ar įtartinas? Laiške nieko nespauskite. Viršuje paspauskite tris taškus (1), tada „Pranešti apie šlamštą“ (2).
+    text: Siuntėjas nežinomas ar laiškas įtartinas? Laiške nieko nespauskite. Viršuje paspauskite tris taškus (1), tada „Pranešti apie šlamštą“ (2).
     image:
       src: media/shared/mail/unsub-spam.svg
-      alt: 'Du telefonai su laišku nuo pilko siuntėjo. 1 – dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė.'
+      alt: 'Du telefonai su laišku iš pilko siuntėjo. 1 – dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė.'
     tip: Nuorodos „Atšaukti prenumeratą“ tokiame laiške nespauskite – sukčiai sužinotų, kad adresas tikras.
   - title: Nepažįstamas siuntėjas – į šlamštą
     kind: do
     only: [windows, mac, chromebook]
     away: true
     sensitive: true
-    text: Laiškas iš nežinomo siuntėjo ar įtartinas? Laiške nieko nespauskite. Virš laiško paspauskite ženklą su šauktuku (1) – „Pranešti apie šlamštą“.
+    text: Siuntėjas nežinomas ar laiškas įtartinas? Laiške nieko nespauskite. Virš laiško paspauskite ženklą su šauktuku (1) – „Pranešti apie šlamštą“.
     image:
       src: media/shared/mail/unsub-spam-computer.svg
-      alt: 'Kompiuterio ekranas su laišku nuo pilko siuntėjo. 1 – mygtukų eilėje virš laiško apibrėžtas ženklas su šauktuku.'
+      alt: 'Kompiuterio ekranas su laišku iš pilko siuntėjo. 1 – mygtukų eilėje virš laiško apibrėžtas ženklas su šauktuku.'
     tip: Nuorodos „Atšaukti prenumeratą“ tokiame laiške nespauskite – sukčiai sužinotų, kad adresas tikras.
   - title: Visos prenumeratos vienoje vietoje
     kind: do
@@ -75,7 +75,7 @@ steps:
     image:
       src: media/shared/mail/unsub-manage-phone.svg
       alt: 'Du telefonai. 1 – atsidariusiame meniu apibrėžta eilutė. 2 – siuntėjų sąraše apibrėžtas pirmasis mygtukas dešinėje.'
-    tip: Ne „Gmail“? Šios eilutės gali nebūti – atsisakykite kiekvieno laiško atskirai.
+    tip: Naudojatės ne „Gmail“? Šios eilutės gali nebūti – prenumeratos atsisakykite kiekviename laiške atskirai.
   - title: Visos prenumeratos vienoje vietoje
     kind: do
     only: [windows, mac, chromebook]
@@ -87,4 +87,4 @@ steps:
     tip: Eilutės nematote? Kairėje paspauskite „Daugiau“.
 
 ---
-Laiškai liaujasi ne iškart – kartais per kelias dienas.
+Laiškai nustoja eiti ne iškart – kartais tik po kelių dienų.

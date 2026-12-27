@@ -27,9 +27,9 @@ skills: {public-wifi: Prisijungti prie viešo „Wi-Fi“}
 platforms: [android, iphone]
 short:
   - Paklauskite darbuotojų tinklo pavadinimo.
-  - „Wi-Fi“ sąraše paspauskite tą tinklą.
+  - „Wi-Fi“ sąraše paspauskite to tinklo pavadinimą.
   - Atsidarys tinklo puslapis – pažymėkite, kad sutinkate, ir paspauskite mygtuką.
-  - Nemokamam tinklui kortelės nereikia. Prašo? Uždarykite puslapį.
+  - Nemokamam tinklui kortelės nereikia. Jos prašoma? Uždarykite puslapį.
 steps:
   - title: Kurį tinklą rinktis
     kind: read
@@ -41,7 +41,7 @@ steps:
   - title: Prisijunkite prie tinklo
     kind: do
     away: true
-    text: „Wi-Fi“ sąraše paspauskite tinklą, kurį pasakė darbuotojai (1).
+    text: „Wi-Fi“ sąraše paspauskite darbuotojų pasakytą pavadinimą (1).
     image:
       src: media/shared/public-wifi/public-list.svg
       alt: 'Telefono „Wi-Fi“ sąrašas: keturi tinklai, trys su spynele. 1 – apibrėžtas tinklas be spynelės.'
@@ -50,21 +50,21 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Atsidarys tinklo puslapis. Pažymėkite langelį (1) ir paspauskite mygtuką (2). Neatsidarė? „Android“ – braukite žemyn nuo ekrano viršaus ir paspauskite pranešimą apie tinklą. „iPhone“ – paspauskite ⓘ prie tinklo ir prisijungimo eilutę.
+    text: Atsidarys tinklo puslapis. Pažymėkite langelį (1) ir paspauskite mygtuką (2). Neatsidarė? „Android“ telefone braukite žemyn nuo ekrano viršaus ir paspauskite pranešimą apie tinklą. „iPhone“ telefone paspauskite ⓘ prie tinklo ir prisijungimo eilutę.
     image:
       src: media/shared/public-wifi/public-portal.svg
       alt: 'Telefone – tinklo puslapis su „Wi-Fi“ ženklu. 1 – apibrėžtas tuščias langelis. 2 – apibrėžtas mėlynas mygtukas po juo.'
-    tip: Prašo telefono numerio? Įrašykite – atsiųs kodą SMS žinute.
-  - title: Puslapis prašo kortelės?
+    tip: Prašoma telefono numerio? Įrašykite – kodą atsiųs SMS žinute.
+  - title: Puslapyje prašoma kortelės?
     kind: read
     text: |
-      Tinklo puslapis prašo kortelės duomenų „patvirtinti“.
+      Tinklo puslapyje prašoma kortelės duomenų – „patvirtinti“.
     compare:
-      - text: Įvesti kortelę – juk tik patvirtinimas
+      - text: Įrašyti kortelės duomenis – juk tik patvirtinimas
         why: Kortelės nereikia. Taip duomenis renka sukčiai.
         good: false
       - text: Uždaryti puslapį ir paklausti darbuotojų
         why: Tinka. Jie pasakys, ar tinklas tikras.
         good: true
 ---
-Prisijungę naudokitės, kaip įprastai: beveik visos svetainės ir programėlės duomenis šifruoja, todėl toks tinklas paprastai saugus. Išeidami galite tinklą pamiršti – telefonas neprisijungs prie jo pats.
+Prisijungę naudokitės internetu kaip įprastai: beveik visos svetainės ir programėlės duomenis šifruoja, todėl toks tinklas paprastai saugus. Išeidami galite tinklą pamiršti – tada telefonas pats prie jo nebeprisijungs.

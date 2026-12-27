@@ -33,7 +33,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "Vaizdo įrašo režimo vieta „Android“ telefonuose skiriasi pagal gamintoją; „iPhone“ žodžio „Vaizdo įrašas“, raudono mygtuko ir kvadrato įrašant tikrame lietuviškame telefone niekas nematė"
 title: Nufilmuokite trumpą vaizdo įrašą ir nusiųskite
-summary: Keistas skalbimo mašinos ar automobilio garsas? Nufilmuokite jį telefonu ir nusiųskite meistrui – jis išgirs pats.
+summary: Keistas skalbimo mašinos ar automobilio garsas? Nufilmuokite telefonu ir nusiųskite meistrui – jis išgirs pats.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -51,9 +51,9 @@ steps:
     text: Keistą garsą sunku apsakyti žodžiais. Trumpas vaizdo įrašas parodo meistrui ar artimiesiems, kaip yra iš tikrųjų.
     example:
       call:
-        - them: Iš apibūdinimo sunku pasakyti. Nufilmuokite, kaip skalbimo mašina ūžia, ir atsiųskite man.
+        - them: Iš pasakojimo sunku suprasti. Nufilmuokite, kaip skalbimo mašina ūžia, ir atsiųskite man.
         - me: Gerai, nufilmuosiu kokias 20 sekundžių ir tuoj atsiųsiu.
-  - title: Perjunkite į vaizdo įrašo režimą
+  - title: Įjunkite vaizdo įrašo režimą
     kind: do
     only: [android]
     away: true
@@ -65,7 +65,7 @@ steps:
       src: media/shared/video/mode-android.svg
       alt: 'Telefono kamera, ekrane skalbimo mašina. Šalia padidinta ekrano apačia: virš apvalaus mygtuko žodžių eilutė, apibrėžtas žodis dešinėje nuo pasirinktojo.'
     tip: Kamerą rasite pradžios ekrane arba visų programėlių sąraše. Telefonas prašo leidimo naudotis kamera ar mikrofonu? Leiskite.
-  - title: Perjunkite į vaizdo įrašo režimą
+  - title: Įjunkite vaizdo įrašo režimą
     kind: do
     only: [iphone]
     away: true
@@ -82,7 +82,7 @@ steps:
     image:
       src: media/shared/video/record.svg
       alt: 'Du telefonai, ekrane skalbimo mašina. 1 – apibrėžtas apvalus mygtukas su raudonu skrituliu. 2 – įrašant viršuje raudonas laikas 0:12, apibrėžtas mygtukas su raudonu kvadratu.'
-    tip: Laikykite telefoną arti – garsas bus aiškesnis. Norite pažiūrėti, kas įsirašė? Paspauskite mažą paveikslėlį šalia apvalaus mygtuko.
+    tip: Laikykite telefoną arti – garsas bus aiškesnis. Norite pažiūrėti, kas įrašyta? Paspauskite mažą paveikslėlį šalia apvalaus mygtuko.
   - title: Nusiųskite vaizdo įrašą
     kind: do
     away: true
@@ -90,6 +90,6 @@ steps:
     image:
       src: media/shared/video/send.svg
       alt: 'Du telefonai. 1 – žinučių programėlėje apibrėžtas nuotraukos ženklas laukelio gale. 2 – nuotraukų sąraše apibrėžtas pirmasis vaizdo įrašas su skalbimo mašina ir trukme 0:20.'
-    tip: „WhatsApp“ kameros ženklas filmuoja iš naujo. Vietoj jo paspauskite sąvaržėlę ar pliusą ir pasirinkite galeriją.
+    tip: „WhatsApp“ programėlėje paspaudę kameros ženklą filmuotumėte iš naujo. Vietoj jo paspauskite sąvaržėlę ar pliusą ir pasirinkite galeriją.
 ---
 Vaizdo įrašas išsaugomas tarp nuotraukų, todėl jį galite nusiųsti ir vėliau. Ilgi įrašai užima daug vietos – nereikalingus ištrinkite.

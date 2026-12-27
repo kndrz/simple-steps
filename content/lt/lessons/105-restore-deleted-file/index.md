@@ -24,7 +24,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "„Windows“ meniu žodžio „Atkurti“ niekas nematė tikrame lietuviškame „Windows“"
 title: Grąžinkite ištrintą failą kompiuteryje
-summary: Netyčia ištrynėte dokumentą ar nuotrauką? Kompiuteryje failas tebėra šiukšlinėje – grąžinsite trimis spustelėjimais.
+summary: Netyčia ištrynėte dokumentą ar nuotrauką? Kompiuteryje failas tebėra šiukšlinėje – grąžinsite jį trimis spustelėjimais.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -35,7 +35,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Ištrintas failas pirmiausia patenka į šiukšlinę.
   - „Windows“ kompiuterio darbalaukyje atidarykite aplanką **Šiukšlinė**. Dešiniuoju pelės mygtuku spustelėkite failą ir pasirinkite **Atkurti**.
-  - „Mac“ kompiuteryje šiukšlinė (**Trash**) – doko gale. Dešiniuoju pelės mygtuku spustelėkite failą ir pasirinkite Grąžinti (**Put Back**).
+  - „Mac“ kompiuteryje šiukšlinė (**Trash**) – apatinės juostos gale. Dešiniuoju pelės mygtuku spustelėkite failą ir pasirinkite Grąžinti (**Put Back**).
   - „Chromebook“ kompiuteryje atidarykite programėlę **Failai**, kairėje – skiltį **Šiukšliadėžė**. Dešiniuoju pelės mygtuku spustelėkite failą ir pasirinkite **Atkurti iš šiukšliadėžės**.
   - Failas grįš į tą aplanką, iš kurio jį ištrynėte.
 steps:
@@ -99,10 +99,10 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Doko gale spustelėkite šiukšlinę (1). Dešiniuoju pelės mygtuku spustelėkite ką tik ištrintą failą (2) ir pasirinkite Grąžinti (**Put Back**) (3).
+    text: Apatinės juostos gale spustelėkite šiukšlinę (1). Dešiniuoju pelės mygtuku spustelėkite ką tik ištrintą failą (2) ir pasirinkite Grąžinti (**Put Back**) (3).
     image:
       src: media/shared/restore/restore-mac.svg
-      alt: 'Kompiuterio darbalaukis. 1 – apačioje, doko gale, apibrėžtas šiukšlinės ženklas. 2 – lange apibrėžtas failas. 3 – atsidariusiame meniu apibrėžta eilutė.'
+      alt: 'Kompiuterio darbalaukis. 1 – apatinės juostos gale apibrėžtas šiukšlinės ženklas. 2 – lange apibrėžtas failas. 3 – atsidariusiame meniu apibrėžta eilutė.'
       marked: [Put Back]
     tip: Pelė be dešiniojo mygtuko? Laikydami nuspaustą Control, spustelėkite failą.
   - title: Grąžinkite failą

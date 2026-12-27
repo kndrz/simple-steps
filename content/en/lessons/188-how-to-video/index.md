@@ -39,7 +39,7 @@ status: published
 order: 428
 group: life
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "60a258ef5d8d", practice: "1e187cd2ee08"}
+translatedFrom: {lang: lt, source: "c34a65d9f0d0", practice: "417ab70db268"}
 unverified: "Nobody has seen YouTube's cookie window in this language; where pause and search sit on a phone is drawn after the app's look"
 title: Follow a how-to video step by step
 summary: Wiper blades, a kettle or a bike chain? Find a video for your model and do the job a part at a time.

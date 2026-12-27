@@ -41,7 +41,7 @@ group: life
 reviewed: 2026-12-26
 unverified: "„YouTube“ slapukų lango lietuviškai niekas nematė; pauzės ir paieškos vieta telefone nubraižyta pagal programėlės išvaizdą"
 title: Darykite pagal vaizdo įrašą žingsnis po žingsnio
-summary: Valytuvai, virdulys ar dviračio grandinė? Raskite vaizdo įrašą su savo modeliu ir darykite po dalį.
+summary: Valytuvai, virdulys ar dviračio grandinė? Raskite vaizdo įrašą apie savo modelį ir darykite po dalį.
 minutes: 5
 recipe: how-to
 level: everyday
@@ -51,23 +51,23 @@ skills: {howto-video: Daryti pagal mokomąjį vaizdo įrašą}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti youtube.com**. Langas apie slapukus? Paspauskite **Atmesti viską**.
-  - 'Ieškokite darbo ir modelio, pavyzdžiui: „kaip pakeisti valytuvus Toyota Corolla“.'
-  - Žiūrėkite po dalį. Telefone sustabdysite vieną kartą paspaudę vaizdą, tada pauzę, kompiuteryje – tarpo klavišu.
-  - Nespėjote pamatyti? Telefone du kartus paspauskite kairę vaizdo pusę, kompiuteryje – J. Vaizdas grįš 10 sekundžių.
+  - 'Paieškoje parašykite darbą ir modelį, pavyzdžiui: „kaip pakeisti valytuvus Toyota Corolla“.'
+  - Žiūrėkite po dalį. Telefone įrašą sustabdysite vieną kartą paspaudę vaizdą, tada pauzę, kompiuteryje – tarpo klavišu.
+  - Nespėjote pamatyti? Telefone du kartus paspauskite kairę vaizdo pusę, kompiuteryje paspauskite J. Vaizdas grįš 10 sekundžių.
 open: https://www.youtube.com
 steps:
   - title: Kuri paieška ras tinkamą vaizdo įrašą?
     kind: read
-    text: Reikia pakeisti valytuvus, automobilis – „Toyota Corolla“. Štai trys „YouTube“ paieškos.
+    text: Reikia pakeisti valytuvus, automobilis – „Toyota Corolla“. Ką rašote „YouTube“ paieškoje?
     compare:
       - text: valytuvai
-        why: Per platu – rasite apžvalgų ir reklamų, ne darbą.
+        why: Per platu – rasite apžvalgų ir reklamų, o ne kaip juos pakeisti.
         good: false
       - text: kaip pakeisti valytuvus
-        why: Darbas tas, bet tvirtinimai skiriasi. Gali rodyti kitą automobilį.
+        why: Darbas tas, bet tvirtinimai skiriasi. Įraše gali būti kitas automobilis.
         good: false
       - text: kaip pakeisti valytuvus Toyota Corolla
-        why: Tinka – darbas ir modelis. Vaizdo įrašai būtent apie jūsų automobilį.
+        why: Tinka – darbas ir modelis. Rasite vaizdo įrašų būtent apie savo automobilį.
         good: true
   - title: Raskite vaizdo įrašą
     kind: do
@@ -116,7 +116,7 @@ steps:
     kind: do
     open: {url: https://www.youtube.com, name: YouTube}
     text: Ką norite padaryti? Dujų ir elektros patys netaisykite. Kvieskite meistrą.
-    there: Ten ieškokite darbo ir modelio (1), atidarykite vaizdo įrašą (2) ir darykite po dalį.
+    there: Ten parašykite darbą ir modelį (1), atidarykite vaizdo įrašą (2) ir darykite po dalį.
     image:
       src: media/shared/howtovideo/search.svg
       alt: '„YouTube“ telefone ir naršyklėje (youtube.com). 1 – telefone apibrėžtas didinamasis stiklas viršuje, kompiuteryje – paieškos laukelis. 2 – abiejuose apibrėžtas pirmasis vaizdo įrašas.'

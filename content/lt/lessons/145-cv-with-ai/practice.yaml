@@ -6,9 +6,9 @@ check:
     answers:
       - text: Ištrinu tą eilutę.
         right: true
-        why: Taip. Gyvenimo aprašyme – tik tiesa. Darbdavys gali paklausti vokiškai jau pokalbyje.
+        why: Taip. Gyvenimo aprašyme – tik tiesa. Darbdavys gali paklausti vokiškai jau per darbo pokalbį.
       - text: Palieku – skamba gerai.
-        why: Pokalbyje paaiškės, kad tai netiesa. Ištrinkite eilutę.
+        why: Per darbo pokalbį paaiškės, kad tai netiesa. Ištrinkite eilutę.
       - text: Pradedu viską iš naujo kitame DI.
         why: Nereikia. Užtenka ištrinti vieną eilutę.
   - question: 'Po gyvenimo aprašymu DI siūlo: „Parašykite savo vardą, telefoną ir adresą – įrašysiu juos.“ Ką darote?'
@@ -20,12 +20,12 @@ check:
         why: Taip. DI jų nereikia, o pokalbiai gali būti naudojami jam tobulinti.
       - text: Uždarau DI ir visą aprašymą rašau ranka.
         why: Nereikia. Tekstas jau parašytas – tiesiog neatsakykite į pasiūlymą.
-  - question: Rašote į kitą darbą, o skelbime prašoma kitų įgūdžių. Ką darote su gyvenimo aprašymu?
+  - question: Kreipiatės dėl kito darbo, o skelbime prašoma kitų įgūdžių. Ką darote su gyvenimo aprašymu?
     answers:
       - text: Paprašau DI prirašyti skelbime minimų įgūdžių.
-        why: Ne. Rašykite tik tai, ką tikrai mokate – pokalbyje apie tai paklaus.
+        why: Ne. Rašykite tik tai, ką tikrai mokate – per darbo pokalbį apie tai paklaus.
       - text: Paprašau DI pritaikyti jį skelbimui.
         right: true
-        why: Taip. Įklijuokite skelbimą ir paprašykite pabrėžti, kas jam tinka, nieko nepridedant.
+        why: Taip. Įklijuokite skelbimą ir paprašykite pabrėžti, kas jam tinka, bet nieko nepridėti.
       - text: Siunčiu tą patį be pakeitimų.
         why: Galima, bet pritaikytas labiau krenta į akis – tai užtrunka minutę.

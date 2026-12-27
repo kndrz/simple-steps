@@ -90,7 +90,7 @@ steps:
     image:
       src: media/shared/basics/computer-paste-field.svg
       alt: 'Baltas laukelis su užrašu virš jo. Jame trys įklijuotos eilutės, mirksintis brūkšnelis ir pelės žymeklis. Laukelis apibrėžtas ir pažymėtas 1.'
-    tip: Nieko neatsirado? Grįžkite atgal ir nukopijuokite žinutę dar kartą.
+    tip: Nieko neatsirado? Grįžkite į ankstesnį žingsnį ir nukopijuokite žinutę dar kartą.
   - title: Dabar – tikra žinutė
     kind: do
     only: [android, iphone]

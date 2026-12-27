@@ -1,7 +1,7 @@
 ---
 id: 145-cv-with-ai
 status: published
-translatedFrom: {lang: lt, source: "41cfebb3b6a6", practice: "e582758592d6"}
+translatedFrom: {lang: lt, source: "e8ffd34649b1", practice: "88d257f9994a"}
 order: 385
 group: work
 reviewed: 2026-12-26

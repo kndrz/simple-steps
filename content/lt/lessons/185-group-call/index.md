@@ -67,7 +67,7 @@ steps:
     image:
       src: media/shared/calls/group-start.svg
       alt: 'Du telefonai. 1 – grupės pokalbio viršuje, šalia grupės pavadinimo, apibrėžtas vaizdo kameros ženklas. 2 – narių sąraše su varnelėmis apačioje apibrėžtas platus mygtukas.'
-    tip: Norite skambinti ne visiems? Prieš skambindami paspauskite žmogų sąraše – varnelė dings, ir jis apie skambutį nesužinos.
+    tip: Norite skambinti ne visiems? Prieš skambindami paspauskite žmogaus vardą sąraše – varnelė dings, ir jis apie skambutį nesužinos.
   - title: Kalbėkitės, tada baikite
     kind: do
     away: true
@@ -78,7 +78,7 @@ steps:
     tip: Kiti jūsų nemato? Paspauskite vaizdo kameros ženklą – kamera gali būti išjungta.
   - title: Kai skambina kitas
     kind: read
-    text: Kai grupei skambina kitas, ekrane matysite grupės pavadinimą. Atsiliepkite žaliu mygtuku (1). Skambutis nutrūko? Kol jis vyksta, pokalbių sąraše paspauskite grupę (2).
+    text: Kai grupei skambina kitas, ekrane matysite grupės pavadinimą. Atsiliepkite žaliu mygtuku (1). Ryšys nutrūko? Kol kiti dar kalbasi, pokalbių sąraše paspauskite grupės pavadinimą (2).
     image:
       src: media/shared/calls/group-join.svg
       alt: 'Du telefonai. 1 – gaunamo skambučio ekrane su grupės ženklu apibrėžtas žalias mygtukas. 2 – pokalbių sąraše apibrėžta grupės eilutė su dviejų žmonių ženklu.'

@@ -6,9 +6,9 @@ check:
       - text: Paspaudžiu „Atšaukti prenumeratą“ prie siuntėjo.
         right: true
         why: Parduotuvė nustos siųsti naujienlaiškius. Užsakymų laiškai vis tiek ateis.
-      - text: Kas savaitę ištrinu ranka.
-        why: Taip galima, bet atsisakyti greičiau – laiškai liausis patys.
-      - text: Užsidarau pašto dėžutę ir kuriu naują.
+      - text: Kas savaitę juos ištrinu.
+        why: Taip galima, bet atsisakyti greičiau – laiškai nustos eiti.
+      - text: Uždarau pašto dėžutę ir kuriu naują.
         why: Prarasite visus kitus laiškus. Užtenka atsisakyti prenumeratos.
   - question: Laiškas iš nepažįstamo siuntėjo apie „laimėjimą“, apačioje – „Atsisakyti“. Ką darote?
     answers:
@@ -19,11 +19,11 @@ check:
       - text: Nieko nespaudžiu ir pažymiu kaip šlamštą.
         right: true
         why: Paštas tokius laiškus nukreips į šlamštą ir ateityje.
-  - question: Atsisakėte prenumeratos, bet rytoj atėjo dar vienas laiškas. Ką darote?
+  - question: Atsisakėte prenumeratos, bet kitą dieną atėjo dar vienas laiškas. Ką darote?
     answers:
       - text: Palaukiu kelias dienas.
         right: true
-        why: Parduotuvės sąrašą atnaujina ne iškart. Ateis toliau? Pažymėkite kaip šlamštą.
+        why: Parduotuvės sąrašą atnaujina ne iškart. Laiškai vis tiek eina? Pažymėkite juos kaip šlamštą.
       - text: Spaudžiu „Atsisakyti“ dešimt kartų.
         why: Pakartoti nereikia. Palaukite kelias dienas.
       - text: Parašau parduotuvei piktą laišką.

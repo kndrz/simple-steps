@@ -8,7 +8,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/reminder/rem-*.svg).
 id: 155-reminder
 status: published
-translatedFrom: {lang: lt, source: "24972a674478", practice: "3fd1188206cf"}
+translatedFrom: {lang: lt, source: "4f38d1c8cca0", practice: "ef65ab8f7c08"}
 order: 395
 group: device
 reviewed: 2026-12-26

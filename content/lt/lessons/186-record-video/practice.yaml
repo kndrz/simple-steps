@@ -6,7 +6,7 @@ check:
     answers:
       - text: Variklio nuotrauką iš arti.
         why: Nuotraukoje garso nėra, o meistrui reikia išgirsti barškesį.
-      - text: Trumpą vaizdo įrašą užvedant variklį.
+      - text: Trumpą vaizdo įrašą, kaip užvedamas variklis.
         right: true
         why: Meistras išgirs barškesį ir pamatys, iš kur jis sklinda.
       - text: Žinutę „Užvedant kažkas barška“.
@@ -21,7 +21,7 @@ check:
         why: Baltas mygtukas fotografuoja. Pirma pasirinkite vaizdo įrašo režimą – mygtukas taps raudonas.
       - text: Įrašas jau vyksta, viskas gerai.
         why: Kai įrašoma, viršuje bėga laikas, o mygtuke – kvadratas. Čia jų nėra.
-      - text: Telefone baigėsi vieta vaizdo įrašui.
+      - text: Telefone nebeliko vietos vaizdo įrašui.
         why: Tada telefonas apie tai praneštų. Spragtelėjimas reiškia, kad padaryta nuotrauka.
   - question: Skalbimo mašina keistai ūžia, kai gręžia skalbinius. Kiek laiko filmuojate meistrui?
     answers:

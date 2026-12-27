@@ -5,7 +5,7 @@ check:
     answers:
       - text: Įjungta lietuvių klaviatūra.
         right: true
-        why: Joje skaičių klavišai rašo raides. Skaičiams perjunkite klaviatūrą atgal.
+        why: Joje skaičių klavišai rašo raides. Norėdami rašyti skaičius, perjunkite klaviatūrą atgal.
       - text: Sugedo klavišas.
         why: Klavišas veikia, tik rašo kitos klaviatūros raidę.
       - text: Kompiuteris užsikrėtė virusu.
@@ -23,8 +23,8 @@ check:
     answers:
       - text: Paspaudžiu š du kartus.
         why: Taip parašysite dvi mažąsias š.
-      - text: Laikau Shift ir paspaudžiu š klavišą.
+      - text: Laikau nuspaustą Shift ir paspaudžiu š.
         right: true
-        why: Shift parašo didžiąją bet kurios raidės versiją.
+        why: Laikant nuspaustą Shift, bet kuri raidė rašoma didžioji.
       - text: Parašau S – vis tiek supras.
         why: Kartais supras, bet ne visada. Shift ir š parašys tikrą Š.

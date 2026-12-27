@@ -25,8 +25,8 @@ teaches: [saved-passwords]
 skills: {saved-passwords: Rasti išsaugotą slaptažodį}
 platforms: [android, iphone]
 short:
-  - „iPhone“ – programėlė „Slaptažodžiai“ (su raktu), tada svetainė ir taškeliai.
-  - „Android“ – Nustatymų paieškoje įrašykite „slaptažodžiai“, tada svetainė ir akies ženklas.
+  - „iPhone“ telefone atidarykite programėlę „Slaptažodžiai“ (su raktu), paspauskite svetainę, tada taškelius.
+  - „Android“ telefone nustatymų paieškoje įrašykite „slaptažodžiai“, paspauskite svetainę, tada akies ženklą.
   - Telefonas pirma paprašys patvirtinti, kad tai jūs – veidu, pirštu ar kodu.
   - Slaptažodžio niekam nesakykite telefonu – bankas ir „Google“ jo niekada neklausia.
 steps:
@@ -45,11 +45,11 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite Nustatymus ir viršuje paspauskite paiešką (1). Įrašykite „slaptažodžiai“ ir paspauskite „„Google“ slaptažodžių tvarkyklė“ (2).
+    text: Atidarykite nustatymus ir viršuje paspauskite paiešką (1). Įrašykite „slaptažodžiai“ ir paspauskite „Google“ slaptažodžių tvarkyklę (2).
     image:
       src: media/shared/passwords/pw-android-find.svg
-      alt: 'Du telefonai. 1 – Nustatymų viršuje apibrėžtas paieškos laukelis. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su rakto ženklu.'
-    tip: „Samsung“ telefone slaptažodžiai gali būti ir „Samsung Pass“ programoje – paieškoje įrašykite „Samsung Pass“. Nerandate tvarkyklės? Nustatymai, „Google“, „Visos paslaugos“, „Automatinis pildymas ir slaptažodžiai“. Arba naršyklėje atidarykite [passwords.google.com](https://passwords.google.com) ir prisijunkite.
+      alt: 'Du telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su rakto ženklu.'
+    tip: „Samsung“ telefone slaptažodžiai gali būti ir programėlėje „Samsung Pass“ – paieškoje įrašykite „Samsung Pass“. Nerandate tvarkyklės? Nustatymuose paspauskite „Google“, „Visos paslaugos“, tada „Automatinis pildymas ir slaptažodžiai“. Arba naršyklėje atidarykite [passwords.google.com](https://passwords.google.com) ir prisijunkite.
   - title: Parodykite slaptažodį
     kind: do
     only: [android]
@@ -61,15 +61,15 @@ steps:
       alt: 'Du telefonai. 1 – sąraše apibrėžta antroji svetainės eilutė. 2 – kitame ekrane prie taškelių apibrėžtas akies ženklas.'
     tip: Įrašę slaptažodį kitame įrenginyje, uždarykite tvarkyklę.
     warning: Pirma įsitikinkite, kad niekas nemato jūsų ekrano.
-  - title: Atidarykite „Slaptažodžius“
+  - title: Programėlė „Slaptažodžiai“
     kind: do
     only: [iphone]
     away: true
-    text: Paspauskite programėlę su raktu – „Slaptažodžiai“ (1). Patvirtinkite, kad tai jūs – veidu, pirštu ar kodu – ir paspauskite „Visi“ (2).
+    text: Paspauskite piktogramą su raktu – „Slaptažodžiai“ (1). Patvirtinkite, kad tai jūs – veidu, pirštu ar kodu – ir paspauskite „Visi“ (2).
     image:
       src: media/shared/passwords/pw-iphone-find.svg
-      alt: 'Du telefonai. 1 – pagrindiniame ekrane apibrėžta tamsi programėlė su raktu. 2 – kitame ekrane apibrėžtas pirmasis langelis su raktu.'
-    tip: Programėlės nerandate? Pagrindiniame ekrane braukite žemyn ir įrašykite „Slaptažodžiai“. Senesnėje sistemoje („iOS“ 17) – „Settings“, „Passwords“.
+      alt: 'Du telefonai. 1 – pagrindiniame ekrane apibrėžta tamsi piktograma su raktu. 2 – kitame ekrane apibrėžtas pirmasis langelis su raktu.'
+    tip: Programėlės nerandate? Pagrindiniame ekrane braukite žemyn ir įrašykite „Slaptažodžiai“. Senesnėje sistemoje („iOS“ 17) atidarykite „Settings“, tada „Passwords“.
   - title: Parodykite slaptažodį
     kind: do
     only: [iphone]
@@ -82,4 +82,4 @@ steps:
     tip: Įrašę slaptažodį kitame įrenginyje, uždarykite programėlę.
     warning: Pirma įsitikinkite, kad niekas nemato jūsų ekrano.
 ---
-Slaptažodžio nėra sąraše? „Samsung“ telefone patikrinkite ir „Samsung Pass“. Nėra ir ten – sukurkite naują, kaip pamokoje „Pamiršote slaptažodį? Susikurkite naują“.
+Slaptažodžio nėra sąraše? „Samsung“ telefone patikrinkite ir „Samsung Pass“. Nėra ir ten? Susikurkite naują – kaip tai padaryti, rodo pamoka „Pamiršote slaptažodį? Susikurkite naują“.

@@ -24,10 +24,10 @@ check:
         why: Spustelėkite jo piktogramą, ir langas grįš su visu tekstu.
   - question: Atidaryti du langai – laiškas ir naršyklė. Kaip greitai pereiti į kitą?
     answers:
-      - text: Paspaudžiu Alt ir Tab kartu.
+      - text: Laikau nuspaustą Alt ir paspaudžiu Tab.
         right: true
         why: Taip langai keičiasi vietomis. „Mac“ – Command ir Tab.
       - text: Uždarau vieną ir atidarau kitą.
         why: Lėta, ir neišsaugotas tekstas gali dingti.
-      - text: Iš naujo įjungiu kompiuterį.
+      - text: Paleidžiu kompiuterį iš naujo.
         why: Nereikia – užtenka dviejų klavišų.

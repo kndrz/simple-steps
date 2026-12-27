@@ -36,8 +36,8 @@ teaches: [hide-window]
 skills: {hide-window: Paslėpti langą ir jį susigrąžinti}
 platforms: [windows, mac, chromebook]
 short:
-  - "„Windows“ ir „Chromebook“ – langą paslepia brūkšnelis jo viršuje dešinėje, uždaro kryželis. Pereiti į kitą langą: laikydami nuspaustą Alt, paspauskite Tab."
-  - "„Mac“ – langą paslepia geltonas taškas jo viršuje kairėje, uždaro raudonas. Pereiti į kitą programą: laikydami nuspaustą Command, paspauskite Tab."
+  - "„Windows“ ir „Chromebook“ – langą paslepia brūkšnelis jo viršuje dešinėje, uždaro kryželis. Į kitą langą pereisite laikydami nuspaustą Alt ir paspaudę Tab."
+  - "„Mac“ – langą paslepia geltonas taškas jo viršuje kairėje, uždaro raudonas. Į kitą programą pereisite laikydami nuspaustą Command ir paspaudę Tab."
   - Paslėptas langas laukia apatinėje juostoje. Spustelėkite jo piktogramą, ir jis grįš.
 steps:
   - title: Paslėpti ar uždaryti?
@@ -75,11 +75,11 @@ steps:
     kind: do
     only: [windows, chromebook]
     away: true
-    text: Laikydami nuspaustą Ctrl, paspauskite N – atsidarys naujas, tuščias langas. Laikydami nuspaustą Alt (1), paspauskite Tab (2) – grįšite į pamoką. Taip pat grįžkite į tuščią langą ir uždarykite jį kryželiu.
+    text: Laikydami nuspaustą Ctrl, paspauskite N – atsidarys naujas, tuščias langas. Laikydami nuspaustą Alt (1), paspauskite Tab (2) – grįšite į pamoką. Lygiai taip grįžkite į tuščią langą ir uždarykite jį kryželiu.
     image:
       src: media/shared/window/window-switch.svg
       alt: 'Klaviatūra ir ekranas. 1 – apibrėžtas klavišas Alt apačioje. 2 – apibrėžtas kairysis antros eilės klavišas su rodykle. Ekrane – tamsi juosta su dviem langais, pirmasis apvestas.'
-    tip: Langų daugiau? Laikydami nuspaustą Alt, spauskite Tab, kol bus apvestas reikiamas, tada paleiskite.
+    tip: Langų daugiau nei du? Laikydami nuspaustą Alt, spauskite Tab, kol bus apvestas reikiamas, tada atleiskite Alt.
   - title: Pereikite iš lango į langą
     kind: do
     only: [mac]
@@ -88,6 +88,6 @@ steps:
     image:
       src: media/shared/window/window-switch-mac.svg
       alt: 'Klaviatūra ir ekranas. 1 – ekrano juostoje apibrėžta pirmoji piktograma, šypsenėlė. 2 – apibrėžtas klavišas su kilpų ženklu apatinėje eilėje. 3 – klavišas su rodykle į brūkšnį antroje eilėje.'
-    tip: Programų daugiau? Laikydami nuspaustą Command, spauskite Tab, kol bus pažymėta reikiama, tada paleiskite.
+    tip: Programų daugiau nei dvi? Laikydami nuspaustą Command, spauskite Tab, kol bus pažymėta reikiama, tada atleiskite Command.
 ---
 Langas vis tiek dingo? Laikydami nuspaustą Alt, spauskite Tab, kol jį rasite („Mac“ – Command ir Tab). Netyčia uždarėte naršyklės skirtuką? [Grąžinkite jį](lesson:103-reopen-tab).

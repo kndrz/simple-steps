@@ -39,7 +39,7 @@ steps:
     text: Atidarykite banko programėlę ir prisijunkite. Paspauskite kortelių ženklą (1) – dažniausiai jis apačioje, kai kur viršuje dešinėje – tada pamestą kortelę (2).
     image:
       src: media/shared/card/card-find.svg
-      alt: 'Du telefonai banko programėlėje. 1 – apatinėje juostoje apibrėžtas kortelės ženklas. 2 – kitame ekrane apibrėžta mėlyna kortelė.'
+      alt: 'Du telefonai su banko programėle. 1 – apatinėje juostoje apibrėžtas kortelės ženklas. 2 – kitame ekrane apibrėžta mėlyna kortelė.'
     tip: Kiekvieno banko programėlė atrodo šiek tiek kitaip. Ieškokite žodžio „Kortelės“.
   - title: Užrakinkite
     kind: do
@@ -48,7 +48,7 @@ steps:
     image:
       src: media/shared/card/card-lock.svg
       alt: 'Du telefonai. 1 – po kortele apibrėžtas apvalus mygtukas su spyna. 2 – kitame ekrane apibrėžta pilka kortelė su spyna.'
-    tip: Bankas tai gali vadinti „Užrakinti“, „Įšaldyti“ ar „Laikinai blokuoti“. Jei programėlė rašo, kad to atšaukti negalima, nepatvirtinkite.
+    tip: Bankas tai gali vadinti „Užrakinti“, „Įšaldyti“ ar „Laikinai blokuoti“. Jei programėlėje rašoma, kad to atšaukti negalima, nepatvirtinkite.
   - title: Atrakinkite
     kind: do
     away: true
@@ -64,6 +64,6 @@ steps:
       src: media/shared/card/card-block.svg
       alt: 'Telefonas su pilka kortele. 1 – apačioje apibrėžta raudona eilutė.'
     tip: Ši eilutė gali vadintis „Pakeisti kortelę“ ar „Blokuoti kortelę“. Banko svetainę atidarykite naujame skirtuke, ne paspaudę reklamą.
-    warning: Skambinkite bankui numeriu iš jo svetainės – adresą įrašykite patys. Bankas niekada neklausia PIN telefonu.
+    warning: Skambinkite bankui jo svetainėje nurodytu numeriu – adresą įrašykite patys. Bankas niekada neklausia PIN kodo telefonu.
 ---
-Kortelės, užblokuotos visam laikui, nebeatrakinsite – bankas pagamins naują. Užrakinta kortele galite naudotis vėl, vos ją atrakinsite.
+Kortelės, užblokuotos visam laikui, nebeatrakinsite – bankas pagamins naują. Užrakinta kortele galėsite naudotis vėl, vos ją atrakinsite.

@@ -5,25 +5,25 @@ check:
     answers:
       - text: Dar nesutikote su tinklo taisyklėmis.
         right: true
-        why: Atsidarys puslapis – pažymėkite ir paspauskite mygtuką.
+        why: Atsidarys puslapis – pažymėkite langelį ir paspauskite mygtuką.
       - text: Telefonas sugedo.
         why: Ne. Tinklas laukia, kol sutiksite su taisyklėmis.
       - text: Ligoninėje internetas uždraustas visiems lankytojams.
         why: Ne. Tinklas laukia, kol sutiksite su taisyklėmis.
-  - question: Kavinės „Wi-Fi“ puslapis prašo kortelės numerio. Ką darote?
+  - question: Kavinės „Wi-Fi“ puslapyje prašoma kortelės numerio. Ką darote?
     answers:
-      - text: Įvedu – kavinė tikra, kodėl gi ne.
+      - text: Įrašau – kavinė tikra, kodėl gi ne.
         why: Nemokamam tinklui kortelės nereikia.
       - text: Uždarau puslapį ir klausiu darbuotojų.
         right: true
         why: Jie pasakys, kuris tinklas tikras.
-      - text: Įvedu tik numerį, be kodo.
-        why: Neįveskite nieko. Kortelės čia nereikia.
+      - text: Įrašau tik numerį, be kodo.
+        why: Nieko neįrašykite. Kortelės čia nereikia.
   - question: Sąraše du tinklai – „Kavine_Svečiams“ ir „Kavine-Free“. Kurį rinktis?
     answers:
       - text: Tą, kurį pasakė darbuotojai.
         right: true
-        why: Panašų pavadinimą gali susikurti bet kas.
+        why: Tinklą panašiu pavadinimu gali susikurti bet kas.
       - text: Tą, kurio signalas stipresnis.
         why: Signalas nieko nepasako. Paklauskite darbuotojų.
       - text: Bet kurį – jie vienodi, juk abu vadinasi kavine.

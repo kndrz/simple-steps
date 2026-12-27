@@ -59,7 +59,7 @@ steps:
     image:
       src: media/shared/parcel/parcel-track.svg
       alt: 'Du telefonai. 1 – laiške apie užsakymą apibrėžtas mėlynas mygtukas. Paskui puslapis su siuntos keliu: trys žali taškai ir vienas tuščias.'
-    tip: Sukčių žinutę Lietuvoje galite persiųsti Nacionaliniam kibernetinio saugumo centrui – numeriu 1843.
+    tip: Apie sukčių žinutę Lietuvoje praneškite Nacionaliniam kibernetinio saugumo centrui – telefonu 1843 arba nksc.lt.
   - title: Jau įrašėte kortelės duomenis?
     kind: read
     text: |

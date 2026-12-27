@@ -27,7 +27,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "„Windows“ ir „Chromebook“ meniu žodžiai – iš lietuviškų pagalbos puslapių, „Mac“ – iš angliškų; „Mac“ lietuviškos klaviatūros ž vietos ir visų trijų ekranų tikrame kompiuteryje niekas nematė"
 title: Rašykite raidėmis ą, č, š kompiuteryje
-summary: Kompiuteris nerašo ą ir š, o vietoj 1 kartais rašo ą? Tai klaviatūros kalba. Perjunkite ją dviem klavišais.
+summary: Kompiuteris nerašo ą ir š, o vietoj 1 kartais rašo ą? Kalta klaviatūros kalba. Perjunkite ją dviem klavišais.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -36,10 +36,10 @@ skills: {own-letters-computer: Rašyti lietuviškomis raidėmis kompiuteryje}
 uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
-  - Lietuviškoje klaviatūroje ą, č, ę, ė, į, š, ų, ū yra ant skaičių 1–8, ž – ant klavišo =.
+  - Lietuvių klaviatūroje ą, č, ę, ė, į, š, ų, ū yra ant klavišų 1–8, ž – ant klavišo =.
   - Didžiąją raidę parašysite laikydami nuspaustą Shift.
   - Kitą klaviatūrą įjungsite laikydami nuspaustą „Windows“ klavišą ir paspaudę tarpą („Mac“ – Control ir tarpas, „Chromebook“ – Ctrl ir tarpas).
-  - Vietoj skaičių rašosi raidės? Perjunkite atgal tais pačiais klavišais.
+  - Vietoj skaičių rašomos raidės? Perjunkite klaviatūrą atgal tais pačiais klavišais.
   - Lietuvių klaviatūros sąraše nėra? Pridėkite ją nustatymuose.
 country:
   short 1: where this country's own layout puts its letters
@@ -49,7 +49,7 @@ steps:
   - title: Kur yra ą, č, š
     kind: read
     text: |
-      Raidės su ženklais turi savo klavišus (1) (2), dažnai jos ir nupieštos ant jų. Bet rašomos tik tada, kai įjungta lietuvių klaviatūra.
+      Raidės su ženklais turi savo klavišus (1) (2), dažnai jos ant jų ir užrašytos. Bet rašomos tik tada, kai įjungta lietuvių klaviatūra.
     image:
       src: media/shared/keyboard/own-letters.svg
       alt: 'Klaviatūra. 1 – viršutinėje eilėje apibrėžti aštuoni klavišai, ant jų skaičiai 1–8 ir raidės Ą, Č, Ę, Ė, Į, Š, Ų, Ū. 2 – apibrėžtas klavišas su = ir Ž.'
@@ -59,11 +59,11 @@ steps:
     only: [windows]
     away: none
     field: Parašykite čia
-    text: Laikykite nuspaudę „Windows“ klavišą (1) ir spauskite tarpą (2), kol rasite lietuvių. Parašykite ą – ji ant klavišo 1.
+    text: Laikykite nuspaudę „Windows“ klavišą (1) ir spauskite tarpą (2), kol rasite lietuvių klaviatūrą. Parašykite ą – ji ant klavišo 1.
     image:
       src: media/shared/keyboard/own-letters-windows.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas su „Windows“ ženklu. 2 – apibrėžtas tarpo klavišas.'
-    tip: 'Klaviatūrų sąrašas matomas, kol laikote „Windows“ klavišą. Lietuvių jame nėra? Nustatymuose atidarykite **Laikas ir kalba** › **Kalba ir regionas**. Prie kalbos paspauskite tris taškus › **Kalbos parinktys** › **Įtraukti klaviatūrą** › **Lietuvių**.'
+    tip: 'Klaviatūrų sąrašas matomas, kol laikote nuspaudę „Windows“ klavišą. Lietuvių klaviatūros jame nėra? Nustatymuose atidarykite skiltį **Laikas ir kalba** › **Kalba ir regionas**. Prie kalbos paspauskite tris taškus › **Kalbos parinktys** › **Įtraukti klaviatūrą** › **Lietuvių**.'
   - title: Įjunkite lietuvių klaviatūrą
     kind: do
     only: [mac]
@@ -73,7 +73,7 @@ steps:
     image:
       src: media/shared/keyboard/own-letters-mac.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje, antras iš kairės, apibrėžtas klavišas su stogeliu. 2 – apibrėžtas tarpo klavišas.'
-    tip: 'Kuri klaviatūra įjungta, rodo ženklas viršuje dešinėje. Lietuvių nėra? Nustatymuose (**System Settings**) atidarykite klaviatūrą (**Keyboard**). Prie įvesties šaltinių (**Input Sources**) paspauskite Redaguoti (**Edit**), tada pliusą ir lietuvių (**Lithuanian**).'
+    tip: 'Kuri klaviatūra įjungta, rodo ženklas viršuje dešinėje. Lietuvių klaviatūros nėra? Nustatymuose (**System Settings**) atidarykite klaviatūros skiltį (**Keyboard**). Prie įvesties šaltinių (**Input Sources**) paspauskite Redaguoti (**Edit**), tada pliusą ir pasirinkite lietuvių kalbą (**Lithuanian**).'
   - title: Įjunkite lietuvių klaviatūrą
     kind: do
     only: [chromebook]
@@ -83,15 +83,15 @@ steps:
     image:
       src: media/shared/keyboard/own-letters-chromebook.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje, pačioje kairėje, apibrėžtas klavišas. 2 – apibrėžtas tarpo klavišas.'
-    tip: 'Klaviatūrų daugiau nei dvi? Laikydami nuspaustus Ctrl ir Shift, spauskite tarpą, kol įsijungs lietuvių. Lietuvių nėra? Nustatymuose atidarykite **Įrenginys** › **Klaviatūra ir įvestys** › **Įvesties nustatymai** › **Pridėti įvesties metodus**.'
+    tip: 'Klaviatūrų daugiau nei dvi? Laikydami nuspaustus Ctrl ir Shift, spauskite tarpą, kol įsijungs lietuvių klaviatūra. Lietuvių klaviatūros nėra? Nustatymuose atidarykite skiltį **Įrenginys** › **Klaviatūra ir įvestys** › **Įvesties nustatymai** › **Pridėti įvesties metodus**.'
   - title: Parašykite savo žodį
     kind: do
     away: none
     field: Parašykite čia
-    text: Parašykite savo gatvę, pavyzdžiui, „Šiaulių gatvė“. Didžiąją raidę rašo Shift (1) ir raidė (2).
+    text: Parašykite savo gatvę, pavyzdžiui, „Šiaulių gatvė“. Didžiajai raidei reikia Shift (1) ir raidės (2).
     image:
       src: media/shared/keyboard/own-letters-shift.svg
       alt: 'Klaviatūra. 1 – kairėje apibrėžtas klavišas su rodykle aukštyn. 2 – viršutinėje eilėje apibrėžtas klavišas su 6 ir Š.'
-    tip: Laikykite nuspaudę Shift ir paspauskite raidės klavišą. Vietoj skaičių rašosi raidės? Perjunkite klaviatūrą atgal tais pačiais klavišais. „Windows“ ir „Chromebook“ skaičių gausite ir laikydami nuspaudę dešinįjį Alt.
+    tip: Laikykite nuspaudę Shift ir paspauskite raidės klavišą. Vietoj skaičių rašomos raidės? Perjunkite klaviatūrą atgal tais pačiais klavišais. „Windows“ ir „Chromebook“ kompiuteriuose skaičių parašysite ir laikydami nuspaustą dešinįjį Alt.
 ---
 Rašote telefonu? [Tos pačios raidės telefone](lesson:69-own-letters). Ženklo @ ieškote? [Parašykite @ kompiuteryje](lesson:127-type-at-sign).
